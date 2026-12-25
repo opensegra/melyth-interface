@@ -2,11 +2,11 @@ use super::*;
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
+use crate::user_state::user_state_path;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_hosting::ffi_screen::session_recovery::{
     asked_auto_save_select, kept_last_session, pruned_recovery_files, recovered_last_session, wrote_auto_save,
 };
-use crate::user_state::user_state_path;
 
 const STARTUP_FILE: &str = "startup.melyth";
 const RECOVERY_FOLDER: &str = "Recovery";
@@ -87,7 +87,7 @@ impl InterfaceSession {
         Some(Duration::from_secs_f64(minutes * SECONDS_PER_MINUTE))
     }
 
-    fn is_mid_gesture(&mut self) -> bool {
+    pub(super) fn is_mid_gesture(&mut self) -> bool {
         self.gesture.is_some()
             || self.region_gesture.is_some()
             || self.gizmo_drag.is_some()

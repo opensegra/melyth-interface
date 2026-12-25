@@ -1,14 +1,24 @@
 use super::*;
 use crate::interface_session::child_window_store::{ChildWindow, ChildWindowChange};
+use crate::interface_session::window_focus::SessionWindow;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface::screen::window_requests::{WindowLayoutRequest, WindowRole};
-use melyth_interface_draw::draw_list::DrawItem;
 
 const CHILD_WINDOW_BACKGROUND: Rgba = Rgba::new(0.0, 0.0, 0.0, 0.0);
 
 impl InterfaceSession {
     pub fn take_window_requests(&mut self) -> Vec<WindowLayoutRequest> {
-        self.entry.screen.take_window_requests()
+        let mut asked = self.entry.screen.take_window_requests();
+
+        if let Some(panel) = self.panel.as_mut() {
+            asked.extend(panel.screen.take_window_requests());
+        }
+
+        for window in self.child_windows.open.values_mut() {
+            asked.extend(window.entry.screen.take_window_requests());
+        }
+
+        asked
     }
 
     pub fn open_child_window(
@@ -66,6 +76,7 @@ impl InterfaceSession {
 
     pub fn close_child_window(&mut self, number: i64) {
         self.child_windows.open.remove(&number);
+        self.window_focus.forget(SessionWindow::Child(number));
 
         if self.child_windows.render_window == Some(number) {
             self.child_windows.render_window = None;
@@ -94,15 +105,19 @@ impl InterfaceSession {
     }
 
     pub fn child_window_responds(&mut self, number: i64, event: &RegionEvent) -> bool {
+        let place = SessionWindow::Child(number);
+
         if matches!(event, RegionEvent::KeyPressed { key, .. } if key == ESCAPE_KEY)
+            && !self.window_focus.shows_popups(place)
             && self.child_windows.dismiss_render_window(number)
         {
             return false;
         }
 
+        self.responded_in_window(place, event);
+
         let Some(window) = self.child_windows.open.get_mut(&number) else { return false };
 
-        routed_event(&mut self.melyth, &mut window.entry, event);
         refresh_reached_areas(&mut self.melyth, &mut window.entry);
 
         window.entry.screen.needs_paint()
@@ -115,31 +130,12 @@ impl InterfaceSession {
     }
 
     pub fn child_window_painted(&mut self, number: i64) -> Result<bool, HostError> {
-        let pixels_per_point = self.pixels_per_point;
-        let Some(window) = self.child_windows.open.get_mut(&number) else { return Ok(false) };
-        if !window.entry.screen.needs_paint() {
+        let place = SessionWindow::Child(number);
+        let Some(window) = self.child_windows.open.get(&number) else { return Ok(false) };
+        if !window.entry.screen.needs_paint() && !self.window_focus.popups_need_paint(place) {
             return Ok(false);
         }
-        if !window.entry.surface.paints_retained() {
-            return Err(HostError::NoPainter);
-        }
 
-        let paint = window.entry.screen.painted_groups(&mut self.atlas);
-        let mut wanted = BTreeSet::new();
-
-        for group in &paint.changed {
-            wanted.extend(group.items.iter().filter_map(|drawn| match drawn {
-                DrawItem::Icon(mark) => Some(mark.icon.clone()),
-                _ => None,
-            }));
-        }
-
-        supply_icons(&mut window.entry.surface, &mut window.icons, wanted, pixels_per_point)?;
-
-        let presented = window.entry.surface.paint_retained(&paint, CHILD_WINDOW_BACKGROUND);
-
-        window.entry.screen.note_painted();
-
-        Ok(presented)
+        self.in_window(place, |session| session.painted_over(CHILD_WINDOW_BACKGROUND)).unwrap_or(Ok(false))
     }
 }

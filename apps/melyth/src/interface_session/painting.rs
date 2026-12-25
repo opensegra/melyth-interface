@@ -1,7 +1,7 @@
 use super::*;
-use melyth_interface_draw::draw_list::DrawItem;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface::screen::paint_group::{POPUPS_GROUP, PaintGroup};
+use melyth_interface_draw::draw_list::DrawItem;
 
 const SEE_THROUGH_BACKGROUND: Rgba = Rgba::new(0.0, 0.0, 0.0, 0.0);
 
@@ -45,7 +45,7 @@ impl InterfaceSession {
         Ok((composed, width_pixels, height_pixels))
     }
 
-    fn painted_retained(&mut self) -> Result<bool, HostError> {
+    fn painted_retained(&mut self, background: Rgba) -> Result<bool, HostError> {
         let mut paint = self.entry.screen.painted_groups(&mut self.atlas);
         let popups_changed = self.popups.needs_paint() || self.popups_drawn_over;
         let over = self.popups.frame().and_then(|frame| {
@@ -75,7 +75,7 @@ impl InterfaceSession {
 
         supply_icons(&mut self.entry.surface, &mut self.supplied_icons, wanted, self.pixels_per_point)?;
 
-        let presented = self.entry.surface.paint_retained(&paint, SEE_THROUGH_BACKGROUND);
+        let presented = self.entry.surface.paint_retained(&paint, background);
 
         self.popups.note_painted();
         self.entry.screen.note_painted();
@@ -109,10 +109,14 @@ impl InterfaceSession {
     }
 
     pub fn painted(&mut self) -> Result<bool, HostError> {
+        self.painted_over(SEE_THROUGH_BACKGROUND)
+    }
+
+    pub(super) fn painted_over(&mut self, background: Rgba) -> Result<bool, HostError> {
         if !self.entry.surface.paints_retained() {
             return Err(HostError::NoPainter);
         }
 
-        self.painted_retained()
+        self.painted_retained(background)
     }
 }

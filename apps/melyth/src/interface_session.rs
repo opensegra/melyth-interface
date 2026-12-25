@@ -58,6 +58,7 @@ use crate::host_shot_composite::{ViewportPixels, composed_shot};
 use crate::host_shown_area::ShownArea;
 use crate::interface_session::session_dialogs::SessionDialogs;
 use crate::interface_session::session_recovery::SessionRecovery;
+use crate::interface_session::window_focus::WindowFocus;
 use crate::splash_popup::{laid_out_splash, splash_popup_spec, splash_properties, splash_size_points};
 use crate::user_state::{UserState, read_default_user_state, write_default_user_state};
 use melyth_actions::render_gpu_core::camera::orbit_camera_startup::{OrbitSettings, ZoomSettings};
@@ -150,6 +151,7 @@ mod value_drags;
 mod view_animation;
 mod viewports;
 pub mod window_commands;
+pub mod window_focus;
 mod workspace_rows;
 
 use child_window_store::ChildWindows;
@@ -190,6 +192,7 @@ pub struct InterfaceSession {
     panel_icons: SuppliedIcons,
     panel_wanted: Option<ScreenEditor>,
     child_windows: ChildWindows,
+    window_focus: WindowFocus,
     views_animating: bool,
     first_person_last_pixel: Option<Vec2>,
     last_pointer_point: Option<RegionPoint>,
@@ -259,6 +262,7 @@ impl InterfaceSession {
             panel_icons: SuppliedIcons::default(),
             panel_wanted: None,
             child_windows: ChildWindows::default(),
+            window_focus: WindowFocus::default(),
             views_animating: false,
             first_person_last_pixel: None,
             last_pointer_point: None,
@@ -438,6 +442,7 @@ impl InterfaceSession {
 
         self.cursor = outcome.cursor;
         self.hides_cursor = outcome.hides_cursor;
+        self.adopted_preference_sets(&outcome.preference_sets);
 
         if let Some(shown) = &outcome.workspace_shown {
             self.show_opening_mode(shown);
@@ -808,26 +813,17 @@ impl InterfaceSession {
 
         let published = self.melyth.delivered_published_keys();
 
-        advanced_screen(&mut self.melyth, &mut self.entry, elapsed_seconds);
-        self.open_requested_popups();
+        let redraws = self.advanced_popups(elapsed_seconds);
+        let others_redraw = self.advanced_secondary_windows(elapsed_seconds);
 
-        self.pumped_hosted_popups();
-
-        let reply = self.popups.respond(&PopupEvent::FrameTick, self.seconds(), &mut self.atlas);
-
-        self.dismissed_popup_openers(&reply);
-
-        if !reply.closed.is_empty() && self.popups.is_empty() {
-            self.repaint_every_region();
-        }
-
-        views_moved || jobs_advanced || published || reply.redraw || reply.animating || self.entry.screen.needs_paint()
+        views_moved || jobs_advanced || published || redraws || others_redraw
     }
 
     pub fn wants_frames(&self) -> bool {
         self.entry.screen.wants_frames()
             || !self.popups.is_empty()
             || self.blinks_a_caret()
+            || self.secondary_windows_want_frames()
             || self.views_animating
             || self.melyth.engine.evaluation_pending()
             || self.melyth.engine.jobs_running()
@@ -846,23 +842,6 @@ impl InterfaceSession {
 
     fn blinks_a_caret(&self) -> bool {
         self.entry.screen.text_editing_area().is_some()
-    }
-
-    pub fn blinked_caret(&mut self, seconds: f32) -> bool {
-        if !note_caret_phase(seconds) {
-            return false;
-        }
-        if !self.blinks_a_caret() && self.popups.is_empty() {
-            return false;
-        }
-
-        self.repaint_text_editing_region();
-
-        if !self.popups.is_empty() {
-            self.popups.forget_painting();
-        }
-
-        true
     }
 
     pub fn forget_painting(&mut self) {

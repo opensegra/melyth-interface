@@ -200,6 +200,8 @@ impl InterfaceSession {
 
             let outcome = routed_event(&mut self.melyth, &mut self.entry, &closed);
 
+            self.adopted_preference_sets(&outcome.preference_sets);
+
             if let Some((operation, area)) = outcome.operator {
                 self.ran_left_over_operator(&operation, area, &closed);
             }

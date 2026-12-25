@@ -2,7 +2,9 @@ use melyth_action_values::operator_connection::OperatorId;
 use melyth_app::component_shot::offscreen_surface;
 use melyth_app::interface_session::InterfaceSession;
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
+use melyth_interface::hit_path::region_event::{KeyModifiers, LogicalPointerButton, RegionEvent};
 use melyth_interface::screen::screen_area_tree::ScreenEditor;
+use melyth_interface_draw::point_rect::RegionPoint;
 
 const WIDTH_POINTS: f32 = 1280.0;
 const HEIGHT_POINTS: f32 = 772.0;
@@ -87,4 +89,56 @@ fn a_window_with_no_text_being_edited_neither_asks_for_frames_nor_repaints_for_t
     assert!(!session.wants_frames(), "an idle window asks for no frames");
     assert!(!session.blinked_caret(0.6), "with nothing being edited a phase flip repaints nothing");
     assert!(!session.blinked_caret(0.7), "a phase that did not flip repaints nothing either");
+}
+
+#[test]
+fn a_menu_pressed_in_the_preferences_window_opens_there_and_not_over_the_main_window() {
+    let Some(mut session) = opened_session() else {
+        return;
+    };
+    let Ok((panel_surface, _panel_layer)) =
+        offscreen_surface(PANEL_WIDTH_POINTS, PANEL_HEIGHT_POINTS, PIXELS_PER_POINT)
+    else {
+        return;
+    };
+
+    session.open_panel(
+        panel_surface,
+        PANEL_WIDTH_POINTS,
+        PANEL_HEIGHT_POINTS,
+        PIXELS_PER_POINT,
+        ScreenEditor::Preferences,
+    );
+    session.panel_refreshed();
+    session.panel_painted().expect("the panel paints");
+
+    let mut opened = false;
+
+    for step in 0..200 {
+        let row = (step / 20) as f32;
+        let column = (step % 20) as f32;
+        let point = RegionPoint { x: 8.0 + column * 38.0, y: PANEL_HEIGHT_POINTS - 12.0 - row };
+        let pressed = RegionEvent::PointerPressed {
+            point,
+            button: LogicalPointerButton::Primary,
+            modifiers: KeyModifiers::default(),
+            clicks: 1,
+        };
+
+        session.panel_responds(&pressed);
+        session.advance(0.0);
+
+        if session.panel_shows_popups() {
+            opened = true;
+
+            break;
+        }
+    }
+
+    assert!(opened, "a menu in the header of the Preferences window opens");
+    assert!(!session.popups_open(), "the main window shows no popup");
+
+    session.close_panel();
+
+    assert!(!session.panel_shows_popups(), "closing the window drops its popups");
 }
