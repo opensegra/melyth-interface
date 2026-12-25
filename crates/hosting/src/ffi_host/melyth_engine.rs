@@ -1,3 +1,4 @@
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_actions::render_viewport_tools::WalkMemory;
 use melyth_document_tools::model::other::Project;
 use melyth_engine_session::engine_host::EngineHost;
@@ -103,7 +104,7 @@ impl MelythEngine {
 }
 
 pub fn release_unshown_wire_edges(melyth: &mut MelythEngine) {
-    let objects_show_wires = melyth.engine.project().parts().iter().any(|part| part.display.shows_wire());
+    let objects_show_wires = melyth.engine.published_snapshot().any_object_shows_wire();
 
     if !objects_show_wires && !melyth.views.values().any(View::shows_wireframes) {
         melyth.engine.release_wire_edges();

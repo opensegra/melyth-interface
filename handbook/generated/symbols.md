@@ -475,6 +475,7 @@ Melyth hosting: the main-thread host that joins the interface's parts to the eng
 | `change_action_range` | fn | crates/hosting/src/ffi_editor_snapshots/melyth_animation_editors_edits.rs |
 | `assign_action` | fn | crates/hosting/src/ffi_editor_snapshots/melyth_animation_editors_edits.rs |
 | `change_anim_data` | fn | crates/hosting/src/ffi_editor_snapshots/melyth_animation_editors_edits.rs |
+| `change_shape_key` | fn | crates/hosting/src/ffi_editor_snapshots/melyth_animation_editors_edits.rs |
 | `rename_slot` | fn | crates/hosting/src/ffi_editor_snapshots/melyth_animation_editors_edits.rs |
 | `answer_area_request` | fn | crates/hosting/src/ffi_editor_snapshots/melyth_animation_editors_engine.rs |
 | `prepare_asset_browser` | fn | crates/hosting/src/ffi_editor_snapshots/melyth_asset_browser_snapshot.rs |
@@ -967,6 +968,12 @@ Melyth interface: 38 modules as one library
 | `STRIP_ACTION_END` | const | crates/interface/src/animation_editors/animation_editor_paths.rs |
 | `STRIP_SYNC_LENGTH` | const | crates/interface/src/animation_editors/animation_editor_paths.rs |
 | `NO_ACTION` | const | crates/interface/src/animation_editors/animation_editor_paths.rs |
+| `NO_VERTEX_GROUP` | const | crates/interface/src/animation_editors/animation_editor_paths.rs |
+| `SHAPE_KEY_VALUE` | const | crates/interface/src/animation_editors/animation_editor_paths.rs |
+| `SHAPE_KEY_SLIDER_MIN` | const | crates/interface/src/animation_editors/animation_editor_paths.rs |
+| `SHAPE_KEY_SLIDER_MAX` | const | crates/interface/src/animation_editors/animation_editor_paths.rs |
+| `SHAPE_KEY_VERTEX_GROUP` | const | crates/interface/src/animation_editors/animation_editor_paths.rs |
+| `SHAPE_KEY_RELATIVE_TO` | const | crates/interface/src/animation_editors/animation_editor_paths.rs |
 | `ACTION_RANGE_ROOT` | const | crates/interface/src/animation_editors/animation_editor_paths.rs |
 | `ACTION_MANUAL_RANGE` | const | crates/interface/src/animation_editors/animation_editor_paths.rs |
 | `ACTION_START` | const | crates/interface/src/animation_editors/animation_editor_paths.rs |
@@ -1333,6 +1340,7 @@ Melyth interface: 38 modules as one library
 | `ActionRangeField` | enum | crates/interface/src/animation_editors/editor_property.rs |
 | `DriverField` | enum | crates/interface/src/animation_editors/editor_property.rs |
 | `AnimDataField` | enum | crates/interface/src/animation_editors/editor_property.rs |
+| `ShapeKeyField` | enum | crates/interface/src/animation_editors/editor_property.rs |
 | `EditorProperty` | enum | crates/interface/src/animation_editors/editor_property.rs |
 | `EditorProperty::is_editor_path` | method | crates/interface/src/animation_editors/editor_property.rs |
 | `EditorProperty::of_path` | method | crates/interface/src/animation_editors/editor_property.rs |
@@ -1438,6 +1446,11 @@ Melyth interface: 38 modules as one library
 | `AnimationEditorsRegion::lasso_command` | method | crates/interface/src/animation_editors/selection_gestures.rs |
 | `AnimationEditorsRegion::press_marker` | method | crates/interface/src/animation_editors/selection_gestures.rs |
 | `AnimationEditorsRegion::start_rename` | method | crates/interface/src/animation_editors/selection_gestures.rs |
+| `shows_active_key` | fn | crates/interface/src/animation_editors/shape_key_sidebar.rs |
+| `takes_shape_values` | fn | crates/interface/src/animation_editors/shape_key_sidebar.rs |
+| `shape_key_facts_of` | fn | crates/interface/src/animation_editors/shape_key_sidebar.rs |
+| `edited_shape_key` | fn | crates/interface/src/animation_editors/shape_key_sidebar.rs |
+| `change_shape_key_plan` | fn | crates/interface/src/animation_editors/shape_key_sidebar.rs |
 | `CURVE_MODIFIERS_PANEL` | const | crates/interface/src/animation_editors/sidebar_cards.rs |
 | `DRIVEN_PROPERTY_PANEL` | const | crates/interface/src/animation_editors/sidebar_cards.rs |
 | `DRIVERS_PANEL` | const | crates/interface/src/animation_editors/sidebar_cards.rs |
@@ -1447,12 +1460,14 @@ Melyth interface: 38 modules as one library
 | `ACTION_CLIP_PANEL` | const | crates/interface/src/animation_editors/sidebar_cards.rs |
 | `STRIP_ACTION_PANEL` | const | crates/interface/src/animation_editors/sidebar_cards.rs |
 | `STRIP_MODIFIERS_PANEL` | const | crates/interface/src/animation_editors/sidebar_cards.rs |
+| `SHAPE_KEY_PANEL` | const | crates/interface/src/animation_editors/sidebar_cards.rs |
 | `STRIP_TAB_PANELS` | const | crates/interface/src/animation_editors/sidebar_cards.rs |
 | `card_panels` | fn | crates/interface/src/animation_editors/sidebar_cards.rs |
 | `ActiveCurveFacts` | struct | crates/interface/src/animation_editors/sidebar_facts.rs |
 | `ActiveKeyFacts` | struct | crates/interface/src/animation_editors/sidebar_facts.rs |
 | `ActiveStripFacts` | struct | crates/interface/src/animation_editors/sidebar_facts.rs |
 | `ActionRangeFacts` | struct | crates/interface/src/animation_editors/sidebar_facts.rs |
+| `ShapeKeyFacts` | struct | crates/interface/src/animation_editors/sidebar_facts.rs |
 | `SidebarChoices` | struct | crates/interface/src/animation_editors/sidebar_facts.rs |
 | `SidebarFacts` | struct | crates/interface/src/animation_editors/sidebar_facts.rs |
 | `FieldShown` | enum | crates/interface/src/animation_editors/sidebar_facts.rs |

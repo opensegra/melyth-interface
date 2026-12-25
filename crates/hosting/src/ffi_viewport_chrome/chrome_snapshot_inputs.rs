@@ -1,6 +1,7 @@
 use std::collections::hash_map::DefaultHasher;
 use std::hash::{Hash, Hasher};
 
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use crate::ffi_host::melyth_engine::MelythEngine;
 
 use melyth_interface::viewport_chrome::chrome_readings::{chrome_mode_of, chrome_object_kind_of};
@@ -13,10 +14,9 @@ pub fn chrome_inputs_digest(
 ) -> Option<u64> {
     let snapshot = melyth.engine.published_snapshot();
     let shown = melyth.views.get(&view)?;
-    let project = melyth.engine.project();
     let read = [
-        format!("{:?}", project.revision()),
-        format!("{:?}", project.geometry_revision()),
+        format!("{:?}", snapshot.project_revision()),
+        format!("{:?}", snapshot.geometry_revision()),
         format!("{:?}", chrome_mode_of(&snapshot)),
         format!("{:?}", chrome_object_kind_of(&snapshot)),
         format!("{:?}", shown.chosen_shading),

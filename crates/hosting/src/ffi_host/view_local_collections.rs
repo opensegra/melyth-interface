@@ -1,11 +1,12 @@
 use crate::ffi_host::melyth_engine::MelythEngine;
 use melyth_action_values::document::command::kinds::Command;
 use melyth_action_values::rigging::collection::CollectionId;
+use melyth_action_values::rigging::view_collections::{ViewCollections, view_collections};
 use melyth_actions::data::CollectionAction;
 use melyth_actions::operator_ids::Action;
 use melyth_actions::press_plan::PressPlan;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_interface_orchestrator::ffi_view::view::view_core::View;
-use melyth_action_values::rigging::view_collections::{ViewCollections, view_collections};
 use std::collections::HashSet;
 
 pub fn hidden_here_of(shown: &View) -> Option<HashSet<u64>> {
@@ -17,7 +18,9 @@ pub fn set_hidden_here(shown: &mut View, hidden: Option<HashSet<u64>>) {
 }
 
 pub fn use_local_collections(melyth: &mut MelythEngine, view: u32, local: bool) -> bool {
-    let starting = local.then(|| ViewCollections::starting_hidden_here(&view_collections(melyth.engine.project().collections())));
+    let starting = local.then(|| {
+        ViewCollections::starting_hidden_here(&view_collections(melyth.engine.published_snapshot().collections()))
+    });
     let Some(shown) = melyth.views.get_mut(&view) else { return false };
 
     set_hidden_here(shown, starting);
@@ -34,8 +37,11 @@ pub fn show_collection(melyth: &mut MelythEngine, view: u32, collection: u64, sh
         return engine.perform_press_plan(PressPlan::of_command(command, None));
     };
 
-    let Some(toggled) = ViewCollections::toggled_here(collection, &hidden_here, &view_collections(engine.project().collections()))
-    else {
+    let Some(toggled) = ViewCollections::toggled_here(
+        collection,
+        &hidden_here,
+        &view_collections(engine.published_snapshot().collections()),
+    ) else {
         return false;
     };
 
@@ -53,9 +59,12 @@ pub fn isolate_collection(melyth: &mut MelythEngine, view: u32, collection: u64,
         return engine.start_or_apply_action(action).is_ok();
     };
 
-    let Some(isolated) =
-        ViewCollections::isolated_here(collection, extend, &hidden_here, &view_collections(engine.project().collections()))
-    else {
+    let Some(isolated) = ViewCollections::isolated_here(
+        collection,
+        extend,
+        &hidden_here,
+        &view_collections(engine.published_snapshot().collections()),
+    ) else {
         return false;
     };
 

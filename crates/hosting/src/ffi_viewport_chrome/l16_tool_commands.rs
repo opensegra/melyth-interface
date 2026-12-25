@@ -1,21 +1,23 @@
 use glam::{Vec2, Vec3};
 use melyth_action_values::document::part::id::PartId;
 use melyth_action_values::rigging::geometric_constraint_kind::GeometricConstraintKind;
-use melyth_action_values::rigging::shape_keys::ShapeKeyBlend;
+use melyth_actions::operator_ids::Action;
 use melyth_actions::ui_tools::UiToolsAction;
 use melyth_actions::workflow::WorkflowAction;
+use melyth_engine_session::l16_tool_reads::{SculptSuggestionPreview, SimilarMatchMarker, SurfaceFindingMarker};
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_interface::view_state::file_select_operation::FileSelectOperation;
 use melyth_interface::view_state::l16_tools_host_state::{L16ToolsHostState, PoseJointGrab};
 use melyth_interface::view_state::melyth_screen_hosts::{AreaKey, ScreenHosts};
 use melyth_interface::viewport_chrome::chrome_command::{ChromeCommand, GesturePhase};
 use melyth_interface::viewport_chrome::viewport_chrome_region::ViewportChromeRegion;
-use melyth_actions::operator_ids::Action;
 use melyth_screen::l16_ui_tools_intents::{
     drawn_pose_frame_points, place_pose_frame_joint, pose_frame_joint_under, select_l16_viewport_tool,
     show_solved_pose_frame, show_two_suns_warning,
 };
-use melyth_screen_values::l16_ui_tools::{AnglePick, ConstraintGlyphView, L16ViewportTool, L16ViewportToolsViewState, TrackpadDrives};
-use melyth_engine_session::l16_tool_reads::{SculptSuggestionPreview, SimilarMatchMarker, SurfaceFindingMarker};
+use melyth_screen_values::l16_ui_tools::{
+    AnglePick, ConstraintGlyphView, L16ViewportTool, L16ViewportToolsViewState, ReferenceGuide, TrackpadDrives,
+};
 
 use crate::ffi_host::melyth_engine::MelythEngine;
 use crate::ffi_screen::file_select_actions::asked_file_select_of;
@@ -75,36 +77,18 @@ pub fn is_l16_tool_command(command: &ChromeCommand) -> bool {
     )
 }
 
-fn reference_guide(melyth: &MelythEngine, part: Option<PartId>) -> melyth_screen_values::l16_ui_tools::ReferenceGuide {
-    use melyth_action_values::document::reference::ViewKind;
-    use melyth_action_values::io::export::custom_property::CustomValue;
-    use melyth_screen_values::l16_ui_tools::ReferenceGuide;
-
-    let project = melyth.engine.project();
-    let checks = melyth.engine.reference_guide_checks();
-    let references = project.references();
-    let front = references.iter().find(|reference| reference.view == ViewKind::Front);
-    let side = references.iter().find(|reference| reference.view.is_side());
-    let pair = [front, side];
-    let missing = pair.into_iter().flatten().find(|reference| {
-        part.and_then(|id| project.outline_of(id, reference.id))
-            .is_none_or(|outline| !outline.closed || outline.points.len() < 3)
-    });
-    let dismissed = project.active_scene().is_some_and(|scene| {
-        scene.custom_properties.iter().any(|property| {
-            property.name == "maker_guided_dismissed" && matches!(&property.value, CustomValue::Bool(true))
-        })
-    });
+fn reference_guide(melyth: &MelythEngine, part: Option<PartId>) -> ReferenceGuide {
+    let checks = melyth.engine.reference_guide_checks(part);
 
     ReferenceGuide {
-        photos: references.len(),
-        has_front_and_side: front.is_some() && side.is_some(),
-        aligned: pair.into_iter().flatten().all(|reference| reference.is_aligned()),
+        photos: checks.photos,
+        has_front_and_side: checks.has_front_and_side,
+        aligned: checks.aligned,
         trace_part: part.map(|id| id.0),
-        missing_outline: missing.map(|reference| reference.id.0),
+        missing_outline: checks.missing_outline.map(|reference| reference.0),
         checked: checks.compared,
         exported: checks.exported,
-        dismissed,
+        dismissed: checks.dismissed,
     }
 }
 
@@ -119,10 +103,10 @@ pub fn refreshed_l16_view(
     state.bound_view = bound_view;
 
     let snapshot = melyth.engine.published_snapshot();
-    let tool_settings = snapshot.project.tool_settings();
+    let tool_settings = snapshot.tool_settings();
 
     state.view.alignment_guides_on = tool_settings.snap_alignment_guides;
-    state.view.has_saved_version = snapshot.document_path.is_some();
+    state.view.has_saved_version = melyth.engine.document_path().is_some();
     state.view.guide_angle_degrees = tool_settings.snap_guide_angle_degrees.round() as u16;
     state.view.guide_ring_centimetres = (tool_settings.snap_guide_distance_metres * 100.0).round() as u16;
     state.view.proposal_review = melyth.engine.proposal_review();
@@ -142,60 +126,30 @@ pub fn refreshed_l16_view(
         state.lasting_constraint_pairs = facts.lasting_constraint_pairs;
         refresh_pattern_editor(melyth, state);
 
-        let project = &snapshot.project;
-        let active = project.selection().active;
+        let selection = facts.selection;
 
-        let selection = project.selection();
-
-        state.view.can_compare_references =
-            project.references().iter().any(|reference| !reference.view.is_top_or_bottom());
-        state.view.can_frame_pair = selection.selected.len() == 2
-            && project
-                .active_scene()
-                .and_then(|scene| scene.camera)
-                .is_some_and(|camera| !selection.selected.contains(&camera));
+        state.view.can_compare_references = selection.can_compare_references;
+        state.view.can_frame_pair = selection.can_frame_pair;
         state.view.active_backdrop = facts.active_is_backdrop;
-        state.view.active_mesh_in_object_mode =
-            active.is_some_and(|id| project.mesh_of(id).is_some() && !project.editing_parts().contains(&id));
-        state.view.active_has_rigid_body = state.view.active_mesh_in_object_mode
-            && active.and_then(|id| project.part(id)).is_some_and(|part| part.physics.rigid_body.is_some());
-        state.view.in_object_mode = project.editing_parts().is_empty() && project.sculpting_parts().is_empty();
-
-        let active_mesh = active.and_then(|id| project.mesh_of(id));
-
-        state.view.active_has_volume_mesh = active_mesh.is_some_and(|mesh| mesh.volume_mesh.is_some());
-        state.view.active_shape_key_rigid = active_mesh
-            .and_then(|mesh| mesh.shape_keys.as_ref())
-            .filter(|keys| keys.active > 0)
-            .and_then(|keys| keys.keys.get(keys.active))
-            .map(|key| key.blend == ShapeKeyBlend::Rigid);
-
+        state.view.active_mesh_in_object_mode = selection.active_mesh_in_object_mode;
+        state.view.active_has_rigid_body = selection.active_has_rigid_body;
+        state.view.in_object_mode = selection.in_object_mode;
+        state.view.active_has_volume_mesh = selection.active_has_volume_mesh;
+        state.view.active_shape_key_rigid = selection.active_shape_key_rigid;
         state.view.active_has_recipe = facts.active_has_recipe;
-        state.view.constraint_pair_ready = state.view.in_object_mode
-            && selection.selected.len() == 2
-            && active.is_some_and(|id| selection.selected.contains(&id));
-
+        state.view.constraint_pair_ready = selection.constraint_pair_ready;
         state.view.frame_pin_count = facts.frame_pin_count;
         state.view.can_pin_active_in_frame = facts.can_pin_active_in_frame;
-        state.view.active_bone_name = active
-            .and_then(|id| project.armature_of(id))
-            .and_then(|armature| armature.active_bone.and_then(|index| armature.bones.get(index as usize)))
-            .map(|bone| bone.name.clone());
+        state.view.active_bone_name = selection.active_bone_name;
         state.view.active_parts_list_preset = facts.active_parts_list_preset;
         state.view.has_ghost_subject = facts.has_ghost_subject;
 
-        let preferences = snapshot.preferences.suggestion_preferences;
+        let preferences = snapshot.suggestion_preferences();
 
         state.view.suggestion_limit =
             if preferences.suggest_next_steps { preferences.most_offered as usize } else { 0 };
         state.view.guide = Some(reference_guide(melyth, facts.traceable_part));
-        state.view.selected_mesh_names = if state.view.active_mesh_in_object_mode
-            && selection.selected.iter().all(|&part| project.mesh_of(part).is_some())
-        {
-            selection.selected.iter().filter_map(|&part| project.part(part).map(|found| found.name.clone())).collect()
-        } else {
-            Vec::new()
-        };
+        state.view.selected_mesh_names = selection.selected_mesh_names;
         state.view.active_is_armature = facts.active_is_armature;
         state.view.gait_path_name = facts.gait_path_name;
         state.view.active_interference = facts.active_interference;
@@ -288,9 +242,8 @@ fn projected_constraint_glyphs(
 
     let projection = shown.view_projection();
     let points_per_pixel = 1.0 / shown.pixels_per_point.max(1.0);
-    let solved = &snapshot.evaluated_outputs.solved_facts;
     let anchor_of = |part: PartId| {
-        let world = solved.world_matrix(part)?;
+        let world = snapshot.world_matrix(part)?;
         let screen = projection.screen_point_of(world.w_axis.truncate())?;
 
         Some([screen.x * points_per_pixel, screen.y * points_per_pixel, 0.0])
@@ -508,7 +461,7 @@ pub fn applied_l16_tool_command(
         }
         ChromeCommand::ApplyMotionClip => {
             let (Some(name), Some(armature)) =
-                (state.view.motion_selected_clip.clone(), melyth.engine.project().selection().active)
+                (state.view.motion_selected_clip.clone(), melyth.engine.published_snapshot().active_part())
             else {
                 return false;
             };
@@ -672,7 +625,8 @@ pub fn glided_view_by_trackpad(
     let session = engine.session();
     let surface_hit_and_normal = |origin, direction| session.surface_hit_and_normal(origin, direction);
 
-    if let Some(glided) = glided_camera(surface_hit_and_normal, &view.camera, Vec2::from(finger_points), view_size_points)
+    if let Some(glided) =
+        glided_camera(surface_hit_and_normal, &view.camera, Vec2::from(finger_points), view_size_points)
     {
         view.camera = glided;
         view.tag_redraw();
