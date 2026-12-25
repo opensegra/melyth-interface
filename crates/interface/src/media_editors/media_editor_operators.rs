@@ -1,5 +1,6 @@
 use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::sequencer::strip::view::SequencerViewType;
+use melyth_actions::operator_ids::Action;
 use melyth_foundation::names::name_words::words_after;
 
 use crate::media_editors::clip_header_operation::ClipHeaderOperation;
@@ -35,6 +36,7 @@ pub enum MediaEditorOperator {
     SetViewType { view_type: SequencerViewType },
     SetPreviewTextCursor { location: [f32; 2] },
     ViewGhostBorder { region: [f32; 4] },
+    Annotate { action: Box<Action> },
     ToggleSnapPlayhead,
     ToggleSnapSequencer,
     ToggleShowOverlayFrame,
@@ -62,6 +64,7 @@ impl MediaEditorOperator {
             Self::SetViewType { .. } => "sequencer.view_properties".to_owned(),
             Self::SetPreviewTextCursor { location } => preview_text_cursor_operator(*location),
             Self::ViewGhostBorder { region } => preview_ghost_border_operator(*region),
+            Self::Annotate { .. } => OperatorId::GPENCIL_ANNOTATE.idname().to_owned(),
             Self::ToggleSnapPlayhead => TOGGLE_SNAP_PLAYHEAD.to_owned(),
             Self::ToggleSnapSequencer => TOGGLE_SNAP_SEQUENCER.to_owned(),
             Self::ToggleShowOverlayFrame => TOGGLE_SHOW_OVERLAY_FRAME.to_owned(),

@@ -28,7 +28,9 @@ use crate::image_editor::node_gizmo::paint_node_gizmo;
 use crate::image_editor::node_gizmo_shown::NodeGizmoShown;
 use crate::image_editor::render_guides::{paint_render_region, paint_text_info};
 use crate::image_editor::uv_layout_painter::{UvLayoutStyle, paint_uv_editing, paint_uv_guide};
+use crate::region::annotation_canvas::annotation_lines;
 use melyth_action_values::node_editor::compositor_gizmo_drag::CompositorGizmoHandle;
+use melyth_interface_orchestrator::annotation_gesture::AnnotationGesture;
 use melyth_screen_values::image_view_geometry::image_grid_lines::{grid_levels, grid_positions, grid_steps};
 use melyth_screen_values::workspace::image_editor_mode::ImageEditorMode;
 
@@ -55,6 +57,7 @@ pub struct CanvasInputs<'inputs> {
     pub drawn_lasso: Option<&'inputs [RegionPoint]>,
     pub drawn_line: Option<(RegionPoint, RegionPoint)>,
     pub brush_ring: Option<(RegionPoint, f32)>,
+    pub annotation: Option<&'inputs AnnotationGesture>,
     pub stretch: Option<(PictureId, UvBounds)>,
     pub node_gizmo: Option<(&'inputs NodeGizmoShown, Option<CompositorGizmoHandle>)>,
 }
@@ -221,6 +224,15 @@ fn paint_stretch(painter: &mut ImageEditorPainter<'_>, inputs: &CanvasInputs<'_>
         picture,
         inputs.settings.stretch_opacity * inputs.settings.uv_opacity,
     );
+}
+
+fn paint_annotations(painter: &mut ImageEditorPainter<'_>, inputs: &CanvasInputs<'_>) {
+    let canvas = &inputs.snapshot.annotation.canvas;
+    let lines = inputs.view.with_annotation_places(|places| annotation_lines(canvas, places, inputs.annotation));
+
+    for line in lines {
+        painter.push_line(line.from, line.to, line.width_points, line.colour);
+    }
 }
 
 fn paint_gestures(painter: &mut ImageEditorPainter<'_>, inputs: &CanvasInputs<'_>) {
@@ -408,6 +420,7 @@ pub fn lay_out_canvas(painter: &mut ImageEditorPainter<'_>, inputs: &CanvasInput
         paint_sample_line(painter, &inputs.view, line);
     }
 
+    paint_annotations(painter, inputs);
     paint_gestures(painter, inputs);
     if let Some((gizmo, dragged)) = inputs.node_gizmo {
         paint_node_gizmo(painter, &inputs.view, gizmo, dragged);

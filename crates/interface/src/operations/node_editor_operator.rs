@@ -1,5 +1,6 @@
 use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::rigging::part_selection::SelectAllAction;
+use melyth_actions::operator_ids::Action;
 use melyth_connection_values::node_select_mode::SelectMode;
 use melyth_foundation::names::name_words::words_after;
 use std::collections::HashMap;
@@ -78,6 +79,7 @@ pub struct GizmoDrag {
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum NodeEditorOperator {
+    Annotate { action: Box<Action> },
     SelectClick { node: Option<i32>, extend: bool, deselect_all: bool },
     SelectBox { corners: [[f32; 2]; 2], mode: SelectMode },
     SelectLasso { points: Vec<[f32; 2]>, mode: SelectMode },
@@ -392,6 +394,7 @@ impl NodeEditorOperator {
             Self::SelectSameType { next } => {
                 vec![OperatorId::NODE_SELECT_SAME_TYPE_STEP.idname().to_owned(), flag_word(*next).to_owned()]
             }
+            Self::Annotate { .. } => vec![OperatorId::GPENCIL_ANNOTATE.idname().to_owned()],
             Self::FindNode { node } => vec![OperatorId::NODE_FIND_NODE.idname().to_owned(), node_word(*node)],
             Self::Translate { offset, snap, detach_links, insert } => {
                 let mut words = vec![

@@ -2,6 +2,7 @@ use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::image_editor::engine_request::PaintFrame;
 use crate::image_editor::image_area_settings::ImageCentre;
+use crate::region::annotation_canvas::CanvasPlaces;
 use melyth_screen_values::image_view_geometry::image_view_fitting;
 
 pub const UV_SPACE_PIXELS: f64 = 256.0;
@@ -28,6 +29,13 @@ pub fn clamped_zoom(zoom: f64) -> f64 {
 }
 
 impl ImageViewTransform {
+    pub fn with_annotation_places<Shown>(&self, shown: impl FnOnce(&CanvasPlaces<'_>) -> Shown) -> Shown {
+        let to_canvas = |point| self.uv_at(point);
+        let to_region = |uv| self.point_of_uv(uv);
+
+        shown(&CanvasPlaces { area: self.canvas, to_canvas: &to_canvas, to_region: &to_region })
+    }
+
     pub fn fitting_zoom(
         canvas: PointRect,
         image_pixels: [f64; 2],

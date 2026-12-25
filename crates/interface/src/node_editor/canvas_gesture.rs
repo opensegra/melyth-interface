@@ -1,5 +1,6 @@
 use crate::hit_path::region_event::KeyModifiers;
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
+use melyth_interface_orchestrator::annotation_gesture::AnnotationGesture;
 use melyth_screen_values::node_editor_tools::NodeTool;
 
 use crate::node_editor::canvas_hit_test::{CanvasSpot, locate_canvas_spot};
@@ -110,6 +111,7 @@ pub enum CanvasGesture {
         factor: f32,
     },
     SamplingBackdrop,
+    Annotating(AnnotationGesture),
 }
 
 pub fn select_mode_held(modifiers: KeyModifiers) -> SelectMode {
@@ -178,6 +180,7 @@ pub fn sweep_of_tool(tool: NodeTool, modifiers: KeyModifiers) -> Option<(SweepKi
         NodeTool::LinksCut => Some((SweepKind::Path(PathTool::CutLinks), SelectMode::Set)),
         NodeTool::LinksMute => Some((SweepKind::Path(PathTool::MuteLinks), SelectMode::Set)),
         NodeTool::AddReroute => Some((SweepKind::Path(PathTool::AddReroute), SelectMode::Set)),
+        NodeTool::Annotate | NodeTool::AnnotateLine | NodeTool::AnnotatePolygon | NodeTool::AnnotateEraser => None,
     }
 }
 
@@ -307,7 +310,8 @@ pub fn move_gesture(gesture: &mut CanvasGesture, point: RegionPoint, view: &mut 
         CanvasGesture::Pending { .. }
         | CanvasGesture::MovingBackdrop { .. }
         | CanvasGesture::DraggingGizmo { .. }
-        | CanvasGesture::SamplingBackdrop => {}
+        | CanvasGesture::SamplingBackdrop
+        | CanvasGesture::Annotating(_) => {}
     }
 }
 

@@ -511,8 +511,7 @@ impl ImageEditorRegion {
             Some(CanvasGesture::Select { start, current, moved: true, .. }) => (Some((*start, *current)), None, None),
             Some(CanvasGesture::Boxing { start, current, .. }) => (Some((*start, *current)), None, None),
             Some(CanvasGesture::Lasso { points, .. }) => (None, Some(points.as_slice()), None),
-            Some(CanvasGesture::SampleLine { start, current })
-            | Some(CanvasGesture::AnnotateLine { start, current }) => (None, None, Some((*start, *current))),
+            Some(CanvasGesture::SampleLine { start, current }) => (None, None, Some((*start, *current))),
             _ => (None, None, None),
         };
         let mut draw = std::mem::take(&mut self.laid_out.draw);
@@ -539,6 +538,10 @@ impl ImageEditorRegion {
             drawn_lasso,
             drawn_line,
             brush_ring: self.brush_ring(),
+            annotation: match &self.gesture {
+                Some(CanvasGesture::Annotate(annotation)) => Some(annotation),
+                _ => None,
+            },
             stretch: self.generated.stretch.as_ref().map(|(picture, bounds)| (picture.id, *bounds)),
             node_gizmo: self.snapshot.node_gizmo.as_ref().filter(|_| self.shows_node_gizmo()).map(|gizmo| {
                 let dragged = match &self.gesture {

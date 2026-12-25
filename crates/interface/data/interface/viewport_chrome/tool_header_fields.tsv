@@ -136,3 +136,9 @@ sculpt.gesture.trim	choice	Solver	sculpt.trimSolver	MANIFOLD	EXACT=Exact;FLOAT=F
 sculpt.gesture.trim	toggle	Use Cursor for Depth	sculpt.trimUsesCursorDepth	0		
 sculpt.gesture_line	toggle	Limit to Segment	sculpt.limitToSegment	0		
 paint.weight_gradient	choice	Type	weight_gradient_type	linear	linear=Linear;radial=Radial	
+annotate	toggle	Stabilize Stroke	annotate.use_stabilizer	0		
+annotate	whole	Radius	annotate.stabilizer_radius	35	0,200	~annotate.use_stabilizer=true
+annotate	number	Factor	annotate.stabilizer_factor	0.75	0,0.99,3	~annotate.use_stabilizer=true
+annotate_line	choice	Start	annotate.arrow_start	NONE	NONE=None;ARROW=Arrow;ARROW_OPEN=Open Arrow;ARROW_OPEN_INVERTED=Segment;DIAMOND=Square	
+annotate_line	choice	End	annotate.arrow_end	NONE	NONE=None;ARROW=Arrow;ARROW_OPEN=Open Arrow;ARROW_OPEN_INVERTED=Segment;DIAMOND=Square	
+annotate_eraser	whole	Radius	annotate.eraser_radius	25	1,500	

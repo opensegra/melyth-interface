@@ -14,18 +14,12 @@ struct ToolDefinition {
 
 type ToolRow = &'static [ToolDefinition];
 
-const ANNOTATION_ARRIVES: &str = "#158";
-
 const fn wired(title: &'static str, icon: &'static str) -> ToolDefinition {
     ToolDefinition { title, icon, arrives: None, uses_brushes: false }
 }
 
 const fn brush(title: &'static str, icon: &'static str) -> ToolDefinition {
     ToolDefinition { title, icon, arrives: None, uses_brushes: true }
-}
-
-const fn annotation(title: &'static str, icon: &'static str) -> ToolDefinition {
-    ToolDefinition { title, icon, arrives: Some(ANNOTATION_ARRIVES), uses_brushes: false }
 }
 
 const SELECT_TOOLS: ToolRow = &[
@@ -41,10 +35,10 @@ const SCALE_TOOLS: ToolRow =
     &[wired("Scale", "ops.transform.resize"), wired("Scale Cage", "ops.transform.resize.cage")];
 const TRANSFORM_TOOL: ToolRow = &[wired("Transform", "ops.transform.transform")];
 const ANNOTATE_TOOLS: ToolRow = &[
-    annotation("Annotate", "ops.gpencil.draw"),
-    annotation("Annotate Line", "ops.gpencil.draw.line"),
-    annotation("Annotate Polygon", "ops.gpencil.draw.poly"),
-    annotation("Annotate Eraser", "ops.gpencil.draw.eraser"),
+    wired("Annotate", "ops.gpencil.draw"),
+    wired("Annotate Line", "ops.gpencil.draw.line"),
+    wired("Annotate Polygon", "ops.gpencil.draw.poly"),
+    wired("Annotate Eraser", "ops.gpencil.draw.eraser"),
 ];
 const MEASURE_TOOL: ToolRow = &[wired("Measure", "ops.view3d.ruler")];
 const ADD_TOOLS: ToolRow = &[

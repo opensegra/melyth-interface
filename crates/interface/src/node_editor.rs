@@ -29,6 +29,7 @@ pub mod node_sidebar_tab;
 pub mod node_value_path;
 pub mod node_view;
 pub mod node_view_navigation;
+mod region_annotation;
 mod region_commands;
 pub mod region_pointer;
 pub mod sidebar_layout;

@@ -3,10 +3,10 @@ use crate::hit_path::menu_choice::MenuChoice;
 use crate::hit_path::region_event::{KeyModifiers, LogicalPointerButton, RegionCommand, RegionEvent, RegionReply};
 use crate::interface_widgets::hit_lookup::find_enabled_target_at;
 use crate::panel_column_drag::{PanelColumnDrag, PanelDragAnswer};
-use melyth_interface_draw::layout_tree::PropertyControl;
-use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_interface_draw::point_rect::RegionPoint;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_foundation::interface_draw_list::shown_value::ShownValue;
+use melyth_interface_draw::layout_tree::PropertyControl;
+use melyth_interface_draw::point_rect::RegionPoint;
 use melyth_screen_values::node_editor_tools::NodeTool;
 
 use crate::hit_path::pressed_operation::PressedOperation;
@@ -23,6 +23,7 @@ use crate::node_editor::node_editor_snapshot::NodeShape;
 use crate::operations::node_editor_operator::{
     GizmoDrag, InsertRequest, NodeEditorOperator, NodeEditorViewOperation, PathTool, ViewOptionsEntry,
 };
+use crate::region::annotation_canvas::moved_annotation;
 use melyth_connection_values::node_select_mode::SelectMode;
 
 pub const CONTEXT_MENU: &str = "NODE_MT_context_menu";
@@ -135,7 +136,7 @@ impl NodeEditorRegion {
                 | CanvasGesture::MovingBackdrop { modal: true, .. }
                 | CanvasGesture::LazyConnecting { .. }
                 | CanvasGesture::ChangingFactor { .. }
-        )
+        ) || matches!(gesture, CanvasGesture::Annotating(annotation) if annotation.is_polygon())
     }
 
     fn colour_picker(&self, point: RegionPoint) -> Option<RegionCommand> {
@@ -166,6 +167,9 @@ impl NodeEditorRegion {
         event: &RegionEvent,
     ) -> RegionReply {
         self.pointer = Some(point);
+        if self.pressed_open_annotation(point, button, modifiers) {
+            return RegionReply { redraw: true, ..RegionReply::default() };
+        }
         if self.gesture.as_ref().is_some_and(Self::is_modal) {
             return if button == LogicalPointerButton::Primary {
                 self.confirm_modal(modifiers)
@@ -251,6 +255,10 @@ impl NodeEditorRegion {
 
                 return RegionReply { redraw: true, ..RegionReply::default() };
             }
+        }
+
+        if self.one_shot.is_none() && self.began_annotation(point, modifiers) {
+            return RegionReply { redraw: true, ..RegionReply::default() };
         }
 
         let path_sweep = if matches!(self.one_shot, Some((SweepKind::Path(_), _))) {
@@ -372,6 +380,7 @@ impl NodeEditorRegion {
             CanvasGesture::SamplingBackdrop => {
                 reply.commands.extend(self.sample_backdrop(point).commands);
             }
+            CanvasGesture::Annotating(annotation) => moved_annotation(annotation, point, modifiers),
             other => move_gesture(other, point, &mut view),
         }
 
@@ -431,6 +440,7 @@ impl NodeEditorRegion {
             }
             Some(gesture @ CanvasGesture::Linking { .. }) => finish_link(&self.snapshot, &view, gesture, point),
             Some(gesture @ CanvasGesture::Sweeping { .. }) => sweep_operator(gesture, &view),
+            Some(CanvasGesture::Annotating(annotation)) => self.annotation_operator(annotation),
             _ => None,
         };
 
@@ -462,6 +472,7 @@ impl NodeEditorRegion {
             Some(CanvasGesture::ChangingFactor { factor, .. }) => {
                 Some(NodeEditorOperator::ChangeMixFactor { factor: *factor })
             }
+            Some(CanvasGesture::Annotating(annotation)) => self.annotation_operator(annotation),
             _ => None,
         };
 

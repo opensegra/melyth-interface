@@ -36,7 +36,9 @@ const NODE_TREE_WORD: &str = "node_tree";
 const ACTIVE: &str = "active";
 const OPACITY: &str = "annotation_opacity";
 const OPACITY_PRECISION: u8 = 3;
-const LAYER_SETTINGS: [&str; 10] = [
+const COLOR: &str = "color";
+const LAYER_SETTINGS: [&str; 11] = [
+    COLOR,
     "lock",
     "lock_frame",
     OPACITY,
@@ -59,7 +61,7 @@ pub enum AnnotationSubject {
 }
 
 impl AnnotationSubject {
-    fn owner(self) -> Option<AnnotationOwnerKind> {
+    pub fn owner(self) -> Option<AnnotationOwnerKind> {
         Some(match self {
             Self::Scene => AnnotationOwnerKind::Scene,
             Self::Image(_) => AnnotationOwnerKind::Image,
@@ -69,7 +71,7 @@ impl AnnotationSubject {
         })
     }
 
-    fn owner_id(self) -> Option<u64> {
+    pub fn owner_id(self) -> Option<u64> {
         match self {
             Self::Scene => None,
             Self::Image(id) | Self::Clip(id) | Self::Track(id) | Self::NodeTree(id) => Some(id),
@@ -98,6 +100,10 @@ impl AnnotationSubject {
 
     fn layer_root(self) -> String {
         format!("{}.{LAYER_SUFFIX}", self.root())
+    }
+
+    pub fn color_path(self) -> String {
+        format!("{}.{COLOR}", self.layer_root())
     }
 
     pub fn setting_paths(self) -> Vec<String> {
@@ -133,7 +139,7 @@ impl AnnotationSubject {
         }
     }
 
-    fn annotation(self, engine: &dyn SnapshotReads) -> Option<AnnotationFacts> {
+    pub fn annotation(self, engine: &dyn SnapshotReads) -> Option<AnnotationFacts> {
         engine.annotation_facts(self.owner()?, self.owner_id())
     }
 }
@@ -148,6 +154,7 @@ fn shown_colour(channels: [f32; 3]) -> ShownValue {
 
 fn layer_setting(layer: &AnnotationLayerFacts, identifier: &str) -> Option<ShownValue> {
     Some(match identifier {
+        COLOR => shown_colour(layer.color),
         "lock" => ShownValue::Flag(layer.locked),
         "lock_frame" => ShownValue::Flag(layer.lock_frame),
         OPACITY => ShownValue::Real(f64::from(layer.opacity)),

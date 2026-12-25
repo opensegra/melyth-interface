@@ -12,15 +12,18 @@ use crate::image_editor::node_gizmo::{NodeGizmoPointerDrag, drag_request, find_h
 use crate::image_editor::uv_editor_tools::{BoxPurpose, OneShotSelect, UvEditorTool};
 use crate::image_editor::uv_modal::{UvModal, begin_gesture, end_gesture, nearest_corner};
 use crate::image_editor::uv_sculpt_radial::follow_sculpt_radial;
+use crate::region::annotation_canvas::{
+    annotate_mode_of_title, finished_annotation, moved_annotation, pressed_annotation,
+};
+use melyth_actions::actions_paint::PaintAction;
+use melyth_actions::annotation_action::AnnotateMode;
 use melyth_actions::interface::InterfaceAction;
+use melyth_actions::operator_ids::Action;
 use melyth_actions::workflow::WorkflowAction;
 use melyth_actions_core::uv::uv_action::{UvAction, UvSculptTool, UvSelectOperation};
-use melyth_action_values::grease_pencil::annotation::AnnotationSpace;
-use melyth_actions::annotation_action::{AnnotateMode, AnnotationAction};
-use melyth_actions::operator_ids::Action;
 use melyth_engine_session::radial_control::RadialControl;
+use melyth_interface_orchestrator::annotation_gesture::AnnotationGesture;
 use melyth_screen_values::workspace::image_editor_mode::ImageEditorMode;
-use melyth_actions::actions_paint::PaintAction;
 
 pub const ONE_SHOT_CIRCLE_RADIUS_POINTS: f32 = 25.0;
 const PRESSURE: f32 = 1.0;
@@ -47,9 +50,7 @@ pub enum CanvasGesture {
     Sample,
     SampleLine { start: RegionPoint, current: RegionPoint },
     Boxing { purpose: BoxPurpose, start: RegionPoint, current: RegionPoint },
-    Annotate { mode: AnnotateMode, points: Vec<RegionPoint> },
-    AnnotateLine { start: RegionPoint, current: RegionPoint },
-    AnnotatePoly { points: Vec<RegionPoint>, preview: RegionPoint },
+    Annotate(AnnotationGesture),
     NodeGizmo(NodeGizmoPointerDrag),
     Mask(MaskGesture),
     Radial(RadialControl),
@@ -267,16 +268,6 @@ fn press_uv(context: &mut GestureContext<'_>, point: RegionPoint) -> (Option<Can
     }
 }
 
-fn annotate_mode_of_title(title: &str) -> Option<AnnotateMode> {
-    match title {
-        "Annotate" => Some(AnnotateMode::Draw),
-        "Annotate Line" => Some(AnnotateMode::DrawStraight),
-        "Annotate Polygon" => Some(AnnotateMode::DrawPoly),
-        "Annotate Eraser" => Some(AnnotateMode::Eraser),
-        _ => None,
-    }
-}
-
 fn active_annotate_mode(snapshot: &ImageEditorSnapshot, settings: &ImageAreaSettings) -> Option<AnnotateMode> {
     if snapshot.shows_uv_editing() {
         return settings.uv_tool.annotate_mode();
@@ -292,52 +283,11 @@ fn active_annotate_mode(snapshot: &ImageEditorSnapshot, settings: &ImageAreaSett
     }
 }
 
-fn annotate_command(context: &GestureContext<'_>, mode: AnnotateMode, points: &[RegionPoint]) -> ImageEditorCommand {
-    let uv_points: Vec<[f32; 3]> = points
-        .iter()
-        .map(|point| {
-            let uv = context.view.uv_at(*point);
-            [uv[0], uv[1], 0.0]
-        })
-        .collect();
-    let eraser_radius_metres = (mode == AnnotateMode::Eraser).then(|| context.pick_radius());
+pub fn finish_annotate(context: &GestureContext<'_>, gesture: &AnnotationGesture) -> Vec<ImageEditorCommand> {
+    let canvas = &context.snapshot.annotation.canvas;
+    let finished = context.view.with_annotation_places(|places| finished_annotation(canvas, places, gesture));
 
-    ImageEditorCommand::Apply(Box::new(Action::Annotation(AnnotationAction::Annotate {
-        owner: None,
-        owner_id: None,
-        mode: Some(mode),
-        points: Some(uv_points),
-        space: Some(AnnotationSpace::Image),
-        use_stabilizer: None,
-        stabilizer_radius: None,
-        stabilizer_factor: None,
-        arrowstyle_start: None,
-        arrowstyle_end: None,
-        eraser_radius_metres,
-    })))
-}
-
-fn press_annotate(
-    context: &GestureContext<'_>,
-    point: RegionPoint,
-    mode: AnnotateMode,
-) -> (Option<CanvasGesture>, Vec<ImageEditorCommand>) {
-    let effective = if context.subtracts() { AnnotateMode::Eraser } else { mode };
-    let gesture = match effective {
-        AnnotateMode::Draw | AnnotateMode::Eraser => CanvasGesture::Annotate { mode: effective, points: vec![point] },
-        AnnotateMode::DrawStraight => CanvasGesture::AnnotateLine { start: point, current: point },
-        AnnotateMode::DrawPoly => CanvasGesture::AnnotatePoly { points: vec![point], preview: point },
-    };
-
-    (Some(gesture), Vec::new())
-}
-
-pub fn finish_annotate_poly(context: &GestureContext<'_>, points: Vec<RegionPoint>) -> Vec<ImageEditorCommand> {
-    if points.len() < 2 {
-        return Vec::new();
-    }
-
-    vec![annotate_command(context, AnnotateMode::DrawPoly, &points)]
+    finished.into_iter().map(|action| ImageEditorCommand::Apply(Box::new(action))).collect()
 }
 
 pub fn press_canvas(
@@ -368,7 +318,9 @@ pub fn press_canvas(
     if (!snapshot.shows_uv_editing() || context.settings.one_shot_select == OneShotSelect::None)
         && let Some(mode) = active_annotate_mode(snapshot, context.settings)
     {
-        return press_annotate(context, point, mode);
+        let annotation = pressed_annotation(mode, context.modifiers, point);
+
+        return (Some(CanvasGesture::Annotate(annotation)), Vec::new());
     }
     if snapshot.shows_uv_editing() {
         return press_uv(context, point);
@@ -543,16 +495,8 @@ pub fn move_canvas(
             *current = point;
             Vec::new()
         }
-        CanvasGesture::Annotate { points, .. } => {
-            points.push(point);
-            Vec::new()
-        }
-        CanvasGesture::AnnotateLine { current, .. } => {
-            *current = point;
-            Vec::new()
-        }
-        CanvasGesture::AnnotatePoly { preview, .. } => {
-            *preview = point;
+        CanvasGesture::Annotate(annotation) => {
+            moved_annotation(annotation, point, context.modifiers);
             Vec::new()
         }
         CanvasGesture::NodeGizmo(drag) => match context.snapshot.node_gizmo.as_ref() {
@@ -698,20 +642,14 @@ pub fn release_canvas(
             Vec::new()
         }
         CanvasGesture::Boxing { purpose, start, .. } => release_boxing(context, purpose, start, point),
-        CanvasGesture::Annotate { mode, mut points } => {
-            if mode == AnnotateMode::Draw && points.len() == 1 {
-                points.push(point);
-            }
+        CanvasGesture::Annotate(mut annotation) => {
+            moved_annotation(&mut annotation, point, context.modifiers);
 
-            vec![annotate_command(context, mode, &points)]
-        }
-        CanvasGesture::AnnotateLine { start, .. } => {
-            vec![annotate_command(context, AnnotateMode::DrawStraight, &[start, point])]
+            finish_annotate(context, &annotation)
         }
         CanvasGesture::NodeGizmo(drag) => vec![end_gesture(drag.gesture, false)],
         CanvasGesture::Mask(mask) => release_mask(context, mask, point),
-        CanvasGesture::AnnotatePoly { .. }
-        | CanvasGesture::Lasso { .. }
+        CanvasGesture::Lasso { .. }
         | CanvasGesture::Circle { .. }
         | CanvasGesture::Cursor { .. }
         | CanvasGesture::Pan { .. }

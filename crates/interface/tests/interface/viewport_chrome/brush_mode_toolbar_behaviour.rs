@@ -256,31 +256,22 @@ fn sculpt_and_paint_modes_use_their_own_tool_sets() {
 }
 
 #[test]
-fn only_brush_tools_use_brushes_and_annotation_waits_for_its_arrival() {
+fn only_brush_tools_use_brushes_and_annotation_works() {
     let sculpt = every_entry(ChromeMode::Sculpt);
     let uses = |title: &str| sculpt.iter().find(|entry| entry.title == title).is_some_and(|entry| entry.uses_brushes);
 
     assert!(uses("Brush") && uses("Draw Face Sets"));
     assert!(!uses("Box Mask") && !uses("Mesh Filter") && !uses("Move"));
-    assert!(
-        sculpt
-            .iter()
-            .filter(|entry| entry.title.starts_with("Annotate"))
-            .all(|entry| entry.arrives.as_deref() == Some("#158"))
-    );
+    assert!(sculpt.iter().filter(|entry| entry.title.starts_with("Annotate")).all(|entry| entry.arrives.is_none()));
     assert!(!every_entry(ChromeMode::WeightPaint).iter().any(|entry| entry.title == "Gradient" && entry.uses_brushes));
 }
 
 #[test]
-fn arriving_tools_draw_disabled_without_a_flyout() -> TestOutcome {
+fn annotate_tools_draw_enabled_behind_one_flyout() -> TestOutcome {
     let mut atlas = load_system_atlas()?;
     let region = laid_out_region(sculpt_snapshot("Brush"), &mut atlas);
-    let annotate =
-        region.targets().iter().find(|target| target.control_id == "tool.Annotate").ok_or("no annotate tool")?;
 
-    assert!(!annotate.enabled);
-    assert_eq!(annotate.tooltip.as_deref(), Some("Annotate arrives with #158"));
-    assert!(target_rect(&region, "viewport.tool_group.Annotate").is_err());
+    assert!(target_rect(&region, "viewport.tool_group.Annotate").is_ok());
     assert!(target_rect(&region, "viewport.tool_group.Box Mask").is_ok());
     assert!(target_rect(&region, "tool.Select Box").is_err());
 

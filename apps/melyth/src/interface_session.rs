@@ -100,6 +100,7 @@ use melyth_screen_values::screen_layout::object_mode_tools::ObjectModeTools;
 use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
 
 mod animation_framing;
+mod annotation_modal;
 mod area_refresh;
 mod area_tree_runs;
 mod batch_rename;
