@@ -12813,10 +12813,35 @@ mode is Remove.
 
 What the engine lacks waits for its issue #3092: the custom falloffs are listed and disabled, the Curve Falloff popover shows one
 disabled row, and Front Faces Only, pen pressure and the shared size and strength are absent. A slider drag records more than one
-undo step. The button that sets the minimum distance in the viewport is absent too; the number beside it sets the same value.
+undo step.
 
 The Symmetry panel is in the sidebar's Tool tab. The Particle Edit options no longer show there in the other modes.
 
 **Proved by** `a_curves_brush_row_edits_the_active_tools_brush_in_one_undo_step`,
 `the_toolbar_picks_the_brush_and_the_header_shows_its_settings`, `a_curves_stroke_smooths_with_shift_and_inverts_with_control` and
 the unit tests of the first two files: written, not yet run.
+
+## D-22437 · Voxel size, Dyntopo detail and minimum distance are set by moving the pointer in the viewport
+**Where:** crates/interface-orchestrator/src/size_edit.rs, crates/interface-orchestrator/src/ffi_view/view_size_edit.rs, apps/melyth/src/interface_session/size_edits.rs, crates/interface/src/viewport_chrome/curves_tool_header.rs
+
+2026-12-25. R edits the voxel size and the detail size in Sculpt mode and the minimum distance in Curves Sculpt mode. The button
+beside Distance Min starts the same edit. The interface owns the open edit: it reads the setting from the snapshot, follows the
+pointer and gives the engine one value on confirm, so an edit is one undo step and a cancelled edit changes nothing.
+
+The engine's radial control names these three targets and cannot start them. It is not used, because the reference changes
+each setting by its own rule: the voxel size and the detail by a fixed amount per pixel, a twentieth of it with Shift, and the
+minimum distance by doubling every 200 points. The voxel size stays between half the longer side of the bounding box face that
+faces the view and a five-hundredth of that. The first two confirm when the button is released, the third when it is pressed.
+
+The reference writes the minimum distance while the pointer moves; here the status bar shows it and the setting changes on
+confirm. The dots that show the distance reach at most 64 from the centre, where the reference allows 300, to bound the draw. Return
+also confirms the minimum distance.
+
+R is bound to both Sculpt edits, the detail first. The interface asks whether Dyntopo is on before it takes that binding, because the
+engine calls the detail edit available in all of Sculpt mode and R would never reach the voxel size.
+
+The engine's issue #3099 holds what it lacks: the grid previews of the voxel size and the detail, and sampling the detail
+with Ctrl. The bounding box is the shown one, with its modifiers, because the snapshot has no other.
+
+**Proved by** `the_voxel_size_edit_starts_from_the_mesh_and_the_face_seen`,
+`the_detail_size_edit_needs_dynamic_topology`, `the_minimum_distance_edit_is_only_for_the_density_brush` and the unit tests of the first two files: written, not yet run.

@@ -137,6 +137,7 @@ mod session_dialogs;
 pub mod session_recovery;
 mod shelf_popover;
 mod shortcut_capture;
+mod size_edits;
 mod tool_modals;
 mod tool_rows;
 pub mod twin_digest;
@@ -573,20 +574,7 @@ impl InterfaceSession {
 
         self.last_key_route = Some(key_route::KeyRoute::of(&pressed, "operator"));
 
-        let place = self
-            .last_pointer_point
-            .and_then(|point| pointer_place_of(&self.entry.screen, point, self.pixels_per_point, false, modifiers))
-            .or_else(|| {
-                self.entry.screen.every_shown_area().find(|area| Some(area.id) == hovered).and_then(|area| {
-                    let point = RegionPoint {
-                        x: area.content.x + area.content.width * 0.5,
-                        y: area.content.y + area.content.height * 0.5,
-                    };
-
-                    pointer_place_of(&self.entry.screen, point, self.pixels_per_point, false, modifiers)
-                })
-            });
-
+        let place = self.hovered_pointer_place(hovered, modifiers);
         let Some(operation) = pressed_operation_of_bound(&pressed.bound) else { return false };
 
         self.run_operator_at(&operation, place)

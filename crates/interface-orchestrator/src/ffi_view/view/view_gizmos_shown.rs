@@ -79,6 +79,7 @@ impl View {
             .or_else(|| session.transform_slide_overlay(self.view_id, &view))
             .or_else(|| self.brush_radial_overlay(session, &view))
             .or_else(|| self.captured_stroke_overlay(session, &view))
+            .or_else(|| self.size_edit_overlay(&view))
             .unwrap_or_default();
 
         self.viewport.set_tool_overlay(&self.gpu, &tool_overlay);

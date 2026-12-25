@@ -31,6 +31,9 @@ impl InterfaceSession {
             if view.has_modal_brush_radial(session) {
                 return Some((id, "brush_radial"));
             }
+            if view.size_edit.is_some() {
+                return Some((id, "size_edit"));
+            }
 
             None
         })
@@ -312,6 +315,8 @@ impl InterfaceSession {
                 }
                 _ => return false,
             },
+            "size_edit" if !self.responded_size_edit(view_id, event) => return false,
+            "size_edit" => {}
             "brush_radial" => match event {
                 RegionEvent::PointerMoved { point, modifiers } => {
                     let moved = self.gizmo_pixel_of(view_id, *point).unwrap_or(pixel);

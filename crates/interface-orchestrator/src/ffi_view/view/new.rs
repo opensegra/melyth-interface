@@ -54,6 +54,7 @@ impl View {
             redraw_tags: 0,
             stereo_composer: None,
             stroke_capture: None,
+            size_edit: None,
             first_person: None,
             ndof_centre: None,
             ndof_orbit: None,

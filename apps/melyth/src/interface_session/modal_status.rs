@@ -12,6 +12,10 @@ impl InterfaceSession {
             return Some(hints);
         }
 
+        if let Some(hints) = self.size_edit_hints() {
+            return Some(hints);
+        }
+
         if let Some(view_id) = self.modal_transform_view() {
             let MelythEngine { engine, views, .. } = &mut self.melyth;
             let items = views.get(&view_id)?.transform_modal_items(engine.session())?;
