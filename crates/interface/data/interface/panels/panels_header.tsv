@@ -251,22 +251,22 @@ node	body	3	when		active	View3DOverlay.show_overlays
 node	body	4			property	property.show_viewer_text	View3DOverlay.show_viewer_text	Attribute Text	toggle	0	
 panel	header.overlays	VIEW3D_PT_overlay_motion_tracking	Motion Tracking	VIEW3D_PT_overlay	1	0		
 node	header	0	when		active	View3DOverlay.show_overlays
-node	header	1			property	property.show_reconstruction	SpaceView3D.show_reconstruction	Motion Tracking	toggle	0	#1211
+node	header	1			property	property.show_reconstruction	SpaceView3D.show_reconstruction	Motion Tracking	toggle	0	
 node	body	0			column	0
 node	body	1			row	0
 node	body	2			column	1
 node	body	3	when		active	View3DOverlay.show_overlays && SpaceView3D.show_reconstruction
-node	body	4			property	property.show_camera_path	SpaceView3D.show_camera_path	Camera Path	toggle	0	#1211
+node	body	4			property	property.show_camera_path	SpaceView3D.show_camera_path	Camera Path	toggle	0	
 node	body	2			column	0
 node	body	3	when		active	View3DOverlay.show_overlays && SpaceView3D.show_reconstruction
-node	body	4			property	property.show_bundle_names	SpaceView3D.show_bundle_names	Marker Names	toggle	0	#1211
+node	body	4			property	property.show_bundle_names	SpaceView3D.show_bundle_names	Marker Names	toggle	0	
 node	body	0			column	0
 node	body	1			label	Tracks
 node	body	1			row	1
 node	body	2	when		active	View3DOverlay.show_overlays && SpaceView3D.show_reconstruction
-node	body	3			property	property.tracks_display_type	SpaceView3D.tracks_display_type		choice	Plain Axes	#1211
+node	body	3			property	property.tracks_display_type	SpaceView3D.tracks_display_type		choice	Plain Axes	
 node	body	2	when		active	View3DOverlay.show_overlays && SpaceView3D.show_reconstruction
-node	body	3			property	property.tracks_display_size	SpaceView3D.tracks_display_size	Size	number	0.200	#1211
+node	body	3			property	property.tracks_display_size	SpaceView3D.tracks_display_size	Size	number	0.200	
 panel	header.overlays	VIEW3D_PT_viewport_debug	Viewport Debug	VIEW3D_PT_overlay	0	0	when PreferencesExperimental.use_viewport_debug	
 node	body	0			property	property.use_debug_freeze_view_culling	View3DOverlay.use_debug_freeze_view_culling	Freeze Culling	toggle	0	#1974
 panel	header.overlays	VIEW3D_PT_overlay_edit_curve	Curve Edit Mode		0	0	state in objectCurveModeEdit|objectCurveModeEditParent|engineWorkbench|engineCycles|outputMovie|freestyleOn|viewsStereo|bakeMultiresNormals|bakeMultiresDisplacement|bakeMultiresVector|engineWorkbenchOutputMovie|engineWorkbenchFreestyleOn|engineWorkbenchViewsStereo|engineWorkbenchBakeMultiresNormals|engineWorkbenchBakeMultiresDisplacement|engineWorkbenchBakeMultiresVector|engineCyclesOutputMovie|engineCyclesFreestyleOn|engineCyclesViewsStereo|engineCyclesBakeMultiresNormals|engineCyclesBakeMultiresDisplacement|engineCyclesBakeMultiresVector|outputMovieFreestyleOn|outputMovieViewsStereo|outputMovieBakeMultiresNormals|outputMovieBakeMultiresDisplacement|outputMovieBakeMultiresVector|freestyleOnViewsStereo|freestyleOnBakeMultiresNormals|freestyleOnBakeMultiresDisplacement|freestyleOnBakeMultiresVector|viewsStereoBakeMultiresNormals|viewsStereoBakeMultiresDisplacement|viewsStereoBakeMultiresVector	
@@ -304,10 +304,10 @@ node	body	0			label	Curve Sculpt Overlays
 node	body	0	when		active	View3DOverlay.show_overlays
 node	body	1			property	property.sculpt_mode_mask_opacity	View3DOverlay.sculpt_mode_mask_opacity	Selection Opacity	number	0.750	
 node	body	0	when		active	View3DOverlay.show_overlays
-node	body	1			property	property.show_sculpt_curves_cage	View3DOverlay.show_sculpt_curves_cage	Sculpt Curves Cage	toggle	1	#154
+node	body	1			property	property.show_sculpt_curves_cage	View3DOverlay.show_sculpt_curves_cage	Sculpt Curves Cage	toggle	1	
 node	body	0	when		active	View3DOverlay.show_sculpt_curves_cage
 node	body	1	when		active	View3DOverlay.show_overlays
-node	body	2			property	property.sculpt_curves_cage_opacity	View3DOverlay.sculpt_curves_cage_opacity	Cage Opacity	number	0.500	#154
+node	body	2			property	property.sculpt_curves_cage_opacity	View3DOverlay.sculpt_curves_cage_opacity	Cage Opacity	number	0.500	
 panel	header.overlays	VIEW3D_PT_overlay_bones	Bones		0	0	state in objectArmatureModePose|objectArmatureModePoseParent|objectArmatureModePoseIksolverItasc|objectArmatureModePoseIksolverItascSimulation|objectArmatureModePoseIksolverItascSimulationStepsFixed|objectArmatureModePoseIksolverItascSolverDls|objectArmatureModePoseIksolverItascSimulationSolverDls|objectArmatureModePoseIksolverItascSimulationStepsFixedSolverDls|engineWorkbench|engineCycles|outputMovie|freestyleOn|viewsStereo|bakeMultiresNormals|bakeMultiresDisplacement|bakeMultiresVector|engineWorkbenchOutputMovie|engineWorkbenchFreestyleOn|engineWorkbenchViewsStereo|engineWorkbenchBakeMultiresNormals|engineWorkbenchBakeMultiresDisplacement|engineWorkbenchBakeMultiresVector|engineCyclesOutputMovie|engineCyclesFreestyleOn|engineCyclesViewsStereo|engineCyclesBakeMultiresNormals|engineCyclesBakeMultiresDisplacement|engineCyclesBakeMultiresVector|outputMovieFreestyleOn|outputMovieViewsStereo|outputMovieBakeMultiresNormals|outputMovieBakeMultiresDisplacement|outputMovieBakeMultiresVector|freestyleOnViewsStereo|freestyleOnBakeMultiresNormals|freestyleOnBakeMultiresDisplacement|freestyleOnBakeMultiresVector|viewsStereoBakeMultiresNormals|viewsStereoBakeMultiresDisplacement|viewsStereoBakeMultiresVector	
 node	body	0			label	Armature Overlays
 node	body	0			column	0
@@ -363,7 +363,7 @@ node	body	0			property	property.use_gpencil_edit_lines	View3DOverlay.use_gpencil
 node	body	0			property	property.use_gpencil_multiedit_line_only	View3DOverlay.use_gpencil_multiedit_line_only	Only in Multiframe	toggle	0	
 node	body	0			property	property.display_handle	View3DOverlay.display_handle	Handles	choice	Selected	
 node	body	0			property	property.use_gpencil_show_directions	View3DOverlay.use_gpencil_show_directions	Stroke Direction	toggle	0	
-node	body	0			property	property.use_gpencil_show_material_name	View3DOverlay.use_gpencil_show_material_name	Material Name	toggle	0	#158
+node	body	0			property	property.use_gpencil_show_material_name	View3DOverlay.use_gpencil_show_material_name	Material Name	toggle	0	
 node	body	0			label	Vertex Paint
 node	body	0	when		enabled	View3DShading.type != "WIREFRAME" && View3DShading.type != "RENDERED"
 node	body	1			property	property.gpencil_vertex_paint_opacity	View3DOverlay.gpencil_vertex_paint_opacity	Opacity	number	1.000	

@@ -5,7 +5,7 @@ use crate::viewport_chrome::panel_surface::LIST_EXCLUSIVE_CHOICE;
 use crate::viewport_chrome::setting_path::{
     CUSTOM_ORIENTATION_FIELD, CUSTOM_ORIENTATION_NAME, CUSTOM_ORIENTATION_PREFIX, DEGREES_SUFFIX,
     OPERATION_SETTING_PREFIX, ROTATION_INCREMENT_FIELD, ROTATION_PRECISION_FIELD, TOOL_SETTING_PREFIX,
-    orientation_slot_path,
+    VIEW_SETTING_PREFIX, orientation_slot_path,
 };
 use crate::viewport_chrome::setting_path::{
     LIST_MEMBER_SEPARATOR, OBJECT_SELECT_FLAG_PREFIX, OBJECT_VIEWPORT_FLAG_PREFIX,
@@ -33,12 +33,12 @@ use melyth_actions::render_gpu_core_shading_pipelines::SolidLighting;
 use melyth_engine_session::measurement_labels::MeshMeasurementLabel;
 use melyth_engine_session::object_type_filter::ViewObjectType;
 use melyth_engine_session::shown_motion_path::ShownMotionPath;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_engine_session::view_overlays::ViewOverlays;
 use melyth_foundation::interface_draw_list::field_reflect::FieldReflect;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface_orchestrator::ffi_view::view::view_core::View;
-use melyth_engine_session::snapshot_reads::SnapshotReads;
 use std::collections::HashMap;
 
 pub const ACTION_FIELD: &str = "action";
@@ -194,10 +194,19 @@ pub fn insert_engine_value(values: &mut HashMap<String, ShownValue>, engine: &dy
     values.insert(path, if in_degrees { degrees_of(shown) } else { shown });
 }
 
+pub fn insert_track_overlay_values(values: &mut HashMap<String, ShownValue>, overlays: &ViewOverlays) {
+    for field in TRACK_OVERLAY_FIELDS {
+        if let Some(shown) = overlays.field(field) {
+            values.insert(format!("{VIEW_SETTING_PREFIX}{field}"), shown);
+        }
+    }
+}
+
 pub fn insert_view_values(values: &mut HashMap<String, ShownValue>, shown: &View, lock_name: Option<String>) {
     let (_, lock_cursor, lock_rotation) = shown.lock_settings();
 
     insert_struct_values(values, "view.overlays.", &shown.scene_options.overlays);
+    insert_track_overlay_values(values, &shown.scene_options.overlays);
     insert_struct_values(values, "view.shading.", &shown.chosen_shading);
     insert_struct_values(values, "view.", &shown.gizmo_settings());
     values.insert(
@@ -309,6 +318,9 @@ pub fn insert_active_object(panels: &mut ViewportPanelsSnapshot, engine: &dyn Sn
 
 pub const GIZMO_FIELD_PREFIX: &str = "show_gizmo";
 
+pub const TRACK_OVERLAY_FIELDS: [&str; 5] =
+    ["show_reconstruction", "show_camera_path", "show_bundle_names", "tracks_display_type", "tracks_display_size"];
+
 pub enum ViewStructField<'field> {
     Overlay(&'field str),
     Shading { field: &'field str, in_degrees: bool },
@@ -325,6 +337,9 @@ pub fn parse_view_struct_field(field: &str) -> ViewStructField<'_> {
         let ReflectedField { name: field, in_degrees } = parse_reflected_field(shading);
 
         return ViewStructField::Shading { field, in_degrees };
+    }
+    if TRACK_OVERLAY_FIELDS.contains(&field) {
+        return ViewStructField::Overlay(field);
     }
     if field.starts_with(GIZMO_FIELD_PREFIX) {
         return ViewStructField::Gizmo(field);
