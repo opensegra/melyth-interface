@@ -125,7 +125,7 @@ fn centred(frame: f32, span: f32) -> FrameRange {
     FrameRange { first: frame - 0.5 * span, last: frame + 0.5 * span }
 }
 
-fn with_key_margin(frames: FrameRange, width_points: f32) -> FrameRange {
+pub fn with_key_margin(frames: FrameRange, width_points: f32) -> FrameRange {
     if width_points <= 0.0 {
         return widened(frames, LARGEST_KEY_MARGIN);
     }

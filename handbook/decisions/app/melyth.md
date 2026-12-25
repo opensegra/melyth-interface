@@ -12556,3 +12556,10 @@ interface, so no engine action runs. Menu rows and keys share the same entry.
 Frame All now fits the keys or strips there are, and falls back to the scene range only when there are none. A single key
 is centred at the zoom already shown. Go to Current Frame keeps the shown span; the preferences that show a number of
 seconds or neighbouring keys around it are not read yet.
+
+## D-22418 · Sequencer view rows run the navigation its keys run
+**Where:** crates/interface/src/media_editors/sequencer_preview_view.rs, apps/melyth/src/interface_session/sequencer_view.rs
+
+2026-12-25. Only the keys reached `SequencerViewNavigation`; the View menu rows named the same operators and stopped at the
+session. Both now read as one navigation, and a zoom row takes its ratio from the row. Frame Scene Range joined the list
+with the margin the animation editors use.

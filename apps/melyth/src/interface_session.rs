@@ -133,6 +133,7 @@ pub mod project_files;
 pub mod repeated_operations;
 pub mod save_prompt;
 mod screen_targets;
+mod sequencer_view;
 mod session_dialogs;
 pub mod session_recovery;
 mod shelf_popover;

@@ -1,6 +1,7 @@
 use std::collections::HashMap;
 
 use crate::animation_editors::animation_snapshot::FrameRange;
+use crate::animation_editors::view_framing::with_key_margin;
 use crate::glyph_atlas::text_measure::TextMeasure;
 use crate::hit_path::hit_list::{HitAction, HitTarget, WidgetId};
 use crate::hit_path::menu_choice::MenuChoice;
@@ -131,6 +132,7 @@ fn timing_of(snapshot: &MediaEditorSnapshot) -> Option<&FrameTiming> {
 
 mod media_editor_preview;
 mod media_part_tree;
+mod strip_scrolling;
 
 impl MediaEditorRegion {
     pub fn body_trees(&self) -> Vec<&crate::tree::placed_tree::PlacedTree> {
@@ -613,6 +615,19 @@ impl MediaEditorRegion {
         }
     }
 
+    pub fn navigate_view(&mut self, navigation: SequencerViewNavigation) -> bool {
+        if self.snapshot.editor() != MediaEditor::Sequencer {
+            return false;
+        }
+
+        let geometry = self.geometry();
+        let mut reply = RegionReply::default();
+
+        self.run_view_navigation(navigation, &geometry, &mut reply);
+
+        reply.redraw
+    }
+
     fn run_view_navigation(
         &mut self,
         navigation: SequencerViewNavigation,
@@ -624,6 +639,7 @@ impl MediaEditorRegion {
             SequencerViewNavigation::FrameSelected => self.frame_selected_strips(geometry),
             SequencerViewNavigation::GoToCurrentFrame => self.centre_on_current_frame(geometry),
             SequencerViewNavigation::FitPreviewInWindow => self.preview_view = None,
+            SequencerViewNavigation::FrameSceneRange => self.frame_scene_range(geometry),
             SequencerViewNavigation::ZoomRatio { ratio } => self.zoom_preview_to_ratio(geometry, ratio),
         }
 
@@ -650,6 +666,15 @@ impl MediaEditorRegion {
 
         self.frame_range = Some(FrameRange { first, last: last.max(first + 1.0) });
         self.channel_scroll_points = 0.0;
+    }
+
+    fn frame_scene_range(&mut self, geometry: &MediaGeometry) {
+        let Some(timing) = timing_of(&self.snapshot) else { return };
+
+        let first = timing.frame_start as f32;
+        let last = (timing.frame_end as f32).max(first + 1.0);
+
+        self.frame_range = Some(with_key_margin(FrameRange { first, last }, geometry.rows.width));
     }
 
     fn frame_selected_strips(&mut self, geometry: &MediaGeometry) {
@@ -899,77 +924,6 @@ impl MediaEditorRegion {
         self.frame_range = Some(frame_view.range);
         self.channel_scroll_points =
             (self.channel_scroll_points + delta.y).clamp(0.0, geometry.furthest_channel_scroll());
-        self.forget_layout();
-        reply.redraw = true;
-    }
-
-    fn scroll(
-        &mut self,
-        point: RegionPoint,
-        delta_x: f32,
-        delta_y: f32,
-        geometry: &MediaGeometry,
-        reply: &mut RegionReply,
-    ) {
-        if geometry.header.contains(point) {
-            if self.header.scrolled(delta_x, delta_y) {
-                self.forget_layout();
-                reply.redraw = true;
-            }
-
-            return;
-        }
-        if geometry.preview.is_some_and(|area| area.contains(point)) {
-            self.pan_preview_by(RegionPoint { x: delta_x, y: delta_y }, geometry, reply);
-
-            return;
-        }
-        if !self.shows_strips_at(point, geometry) || (delta_x == 0.0 && delta_y == 0.0) {
-            return;
-        }
-
-        let mut frame_view = self.frame_view(geometry);
-
-        frame_view.pan_by_points(delta_x);
-        frame_view.zoom_by_scroll(delta_y, point.x - geometry.rows.x);
-        self.frame_range = Some(frame_view.range);
-        self.forget_layout();
-        reply.redraw = true;
-    }
-
-    fn shows_strips_at(&self, point: RegionPoint, geometry: &MediaGeometry) -> bool {
-        self.snapshot.editor() == MediaEditor::Sequencer && geometry.strip_area.contains(point)
-    }
-
-    fn zoom(&mut self, point: RegionPoint, zoom_points: f32, geometry: &MediaGeometry, reply: &mut RegionReply) {
-        if geometry.preview.is_some_and(|area| area.contains(point)) {
-            self.zoom_preview(point, zoom_points, geometry, reply);
-
-            return;
-        }
-        if !self.shows_strips_at(point, geometry) || zoom_points == 0.0 || !zoom_points.is_finite() {
-            return;
-        }
-
-        let mut frame_view = self.frame_view(geometry);
-
-        frame_view.zoom_by_scroll(zoom_points, point.x - geometry.rows.x);
-        self.frame_range = Some(frame_view.range);
-        self.forget_layout();
-        reply.redraw = true;
-    }
-
-    fn scroll_channels(&mut self, point: RegionPoint, delta_y: f32, geometry: &MediaGeometry, reply: &mut RegionReply) {
-        if !self.shows_strips_at(point, geometry) {
-            return;
-        }
-
-        let scrolled = (self.channel_scroll_points + delta_y).clamp(0.0, geometry.furthest_channel_scroll());
-        if scrolled == self.channel_scroll_points {
-            return;
-        }
-
-        self.channel_scroll_points = scrolled;
         self.forget_layout();
         reply.redraw = true;
     }
