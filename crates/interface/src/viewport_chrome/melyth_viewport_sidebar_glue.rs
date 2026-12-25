@@ -18,7 +18,7 @@ use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_operators::editing_pose_tools::point_median::PointMedianReads;
 use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
-use crate::viewport_chrome::view_collections::ViewCollectionMark;
+use melyth_action_values::rigging::view_collections::ViewCollectionMark;
 
 pub fn mark_of(mark: ViewCollectionMark) -> CollectionMark {
     match mark {

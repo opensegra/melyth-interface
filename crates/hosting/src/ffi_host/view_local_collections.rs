@@ -4,27 +4,9 @@ use melyth_action_values::rigging::collection::CollectionId;
 use melyth_actions::data::CollectionAction;
 use melyth_actions::operator_ids::Action;
 use melyth_actions::press_plan::PressPlan;
-use melyth_document_tools::model::other::Project;
-use melyth_foundation::data_block_store::Store;
 use melyth_interface_orchestrator::ffi_view::view::view_core::View;
-use melyth_interface::viewport_chrome::view_collections::{ViewCollection, ViewCollections};
+use melyth_action_values::rigging::view_collections::{ViewCollections, view_collections};
 use std::collections::HashSet;
-
-pub fn view_collections_of(project: &Project) -> Store<ViewCollection> {
-    project
-        .collections()
-        .iter()
-        .map(|collection| ViewCollection {
-            id: collection.id.0,
-            parent: collection.parent.map(|parent| parent.0),
-            objects: collection.objects.iter().map(|part| part.0).collect(),
-            is_excluded: collection.excluded,
-            is_hidden: collection.hidden,
-            is_unselectable: collection.unselectable,
-            is_disabled_in_viewports: collection.disabled_in_viewports,
-        })
-        .collect()
-}
 
 pub fn hidden_here_of(shown: &View) -> Option<HashSet<u64>> {
     shown.local_collections().map(|hidden| hidden.iter().map(|collection| collection.0).collect())
@@ -35,7 +17,7 @@ pub fn set_hidden_here(shown: &mut View, hidden: Option<HashSet<u64>>) {
 }
 
 pub fn use_local_collections(melyth: &mut MelythEngine, view: u32, local: bool) -> bool {
-    let starting = local.then(|| ViewCollections::starting_hidden_here(&view_collections_of(melyth.engine.project())));
+    let starting = local.then(|| ViewCollections::starting_hidden_here(&view_collections(melyth.engine.project().collections())));
     let Some(shown) = melyth.views.get_mut(&view) else { return false };
 
     set_hidden_here(shown, starting);
@@ -52,7 +34,7 @@ pub fn show_collection(melyth: &mut MelythEngine, view: u32, collection: u64, sh
         return engine.perform_press_plan(PressPlan::of_command(command, None));
     };
 
-    let Some(toggled) = ViewCollections::toggled_here(collection, &hidden_here, &view_collections_of(engine.project()))
+    let Some(toggled) = ViewCollections::toggled_here(collection, &hidden_here, &view_collections(engine.project().collections()))
     else {
         return false;
     };
@@ -72,7 +54,7 @@ pub fn isolate_collection(melyth: &mut MelythEngine, view: u32, collection: u64,
     };
 
     let Some(isolated) =
-        ViewCollections::isolated_here(collection, extend, &hidden_here, &view_collections_of(engine.project()))
+        ViewCollections::isolated_here(collection, extend, &hidden_here, &view_collections(engine.project().collections()))
     else {
         return false;
     };

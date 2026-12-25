@@ -1,6 +1,6 @@
 use crate::ffi_host::melyth_engine::MelythEngine;
 use crate::ffi_host::view_local_collections::{
-    isolate_collection, show_collection, use_local_collections, view_collections_of,
+    isolate_collection, show_collection, use_local_collections,
 };
 use melyth_action_values::document::part::id::PartId;
 use melyth_interface::viewport_chrome::viewport_setting_press::{custom_setting_plan, point_median_setting_plan};
@@ -19,7 +19,7 @@ use melyth_interface::viewport_chrome::viewport_sidebar_snapshot::{CollectionRow
 
 use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
-use melyth_interface::viewport_chrome::view_collections::ViewCollections;
+use melyth_action_values::rigging::view_collections::{ViewCollections, view_collections};
 use melyth_rigging_core::project_values::defined_settings::DefinedSettingsRules;
 use std::collections::HashSet;
 
@@ -106,7 +106,7 @@ pub fn apply_point_median_setting(
 fn collections_of(engine: &EngineSnapshot, hidden_here: Option<&HashSet<u64>>) -> CollectionsFacts {
     let selected: HashSet<u64> = engine.project().selection().selected.iter().map(|part| part.0).collect();
     let name_of = |id: u64| engine.project().collections().by_id(CollectionId(id)).map(|found| found.name.clone());
-    let rows = ViewCollections::panel_rows(&view_collections_of(&engine.project), &selected, hidden_here)
+    let rows = ViewCollections::panel_rows(&view_collections(engine.project.collections()), &selected, hidden_here)
         .into_iter()
         .map(|row| CollectionRowFacts {
             id: row.collection,
