@@ -7190,7 +7190,6 @@ Melyth interface: 38 modules as one library
 | `property_animation_rows` | fn | crates/interface/src/region/property_animation_rows.rs |
 | `CurveSpan` | struct | crates/interface/src/region/property_curves.rs |
 | `driver_reference_of` | fn | crates/interface/src/region/property_curves.rs |
-| `property_curve_span` | fn | crates/interface/src/region/property_curves.rs |
 | `property_animation_action` | fn | crates/interface/src/region/property_curves.rs |
 | `BUTTON_CONTEXT_MENU` | const | crates/interface/src/region/property_field_menu.rs |
 | `UNSET_PROPERTY_ROW` | const | crates/interface/src/region/property_field_menu.rs |

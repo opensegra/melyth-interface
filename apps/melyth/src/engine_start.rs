@@ -13,6 +13,8 @@ use melyth_interface::operations::operator_routes::OperatorHost;
 use melyth_json_edge::rpc_server::RpcError;
 use melyth_operators::action_context::WindowView;
 
+const NO_HOSTED_ENGINE: &str = "the app holds no engine that a control server can serve";
+
 pub fn started_melyth_engine(physical_memory_bytes: u64) -> Result<MelythEngine, EngineSessionError> {
     accept_contract_schema(PINNED_SCHEMA_HASH)?;
     connect_application_engine()?;
@@ -34,8 +36,12 @@ pub struct EngineControl {
 }
 
 impl EngineControl {
-    pub fn start(&mut self, dir: &Path) -> std::io::Result<()> {
-        start_control(&mut self.edge, dir)
+    pub fn start(&mut self, melyth: &mut MelythEngine, dir: &Path) -> std::io::Result<()> {
+        let Some(engine) = hosted_engine_of(melyth.engine.as_mut()) else {
+            return Err(std::io::Error::other(NO_HOSTED_ENGINE));
+        };
+
+        start_control(engine, &mut self.edge, dir)
     }
 
     pub fn poll(&mut self, melyth: &mut MelythEngine) -> bool {

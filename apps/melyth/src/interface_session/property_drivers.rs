@@ -1,6 +1,8 @@
 use super::*;
 use crate::interface_session::batch_rename::shows_the_same_rows;
 use melyth_actions::operator_ids::Action;
+use melyth_actions_core::action_performed::caller_answer::CallerAnswer;
+use melyth_actions_core::action_performed::performed::Performed;
 use melyth_interface::animation_editors::animation_editors_region::AnimationEditorsRegion;
 use melyth_interface::animation_editors::driver_popover_form::{
     SHOW_DRIVERS_EDITOR_KEY, driver_popover_form, driver_popover_plan,
@@ -10,9 +12,7 @@ use melyth_interface::popup::form_rows::FormSpec;
 use melyth_interface::popup::popup_geometry::{PopupPlacement, SpecRect};
 use melyth_interface::popup::popup_reply::StackReply;
 use melyth_interface::popup::popup_spec::PopupSpec;
-use melyth_interface::region::property_curves::{
-    CurveSpan, driver_reference_of, property_animation_action, property_curve_span,
-};
+use melyth_interface::region::property_curves::{CurveSpan, driver_reference_of, property_animation_action};
 
 pub(super) struct DriverPopover {
     popup: PopupId,
@@ -32,29 +32,28 @@ impl InterfaceSession {
 
                 self.opened_driver_popover(path, self.popover_anchor())
             }
-            PropertyAnimation::ViewInGraphEditor { all } => {
-                let span = property_curve_span(&*self.melyth.engine.published_snapshot(), path, *all);
+            PropertyAnimation::ViewInGraphEditor { .. } => {
+                let answer = applied.and_then(|performed| performed.answer());
 
-                span.is_some_and(|span| self.framed_graph_editors(span))
+                answer.is_some_and(|range| self.framed_graph_editors(range))
             }
-            _ => applied,
+            _ => applied.is_some(),
         })
     }
 
-    fn applied_property_animation(&mut self, path: &str, edit: PropertyAnimation) -> bool {
-        let Some(action) = property_animation_action(path, edit) else { return false };
-
-        if self.melyth.engine.start_or_apply_action(Action::Animation(action)).is_err() {
-            return false;
-        }
+    fn applied_property_animation(&mut self, path: &str, edit: PropertyAnimation) -> Option<Performed> {
+        let action = property_animation_action(path, edit)?;
+        let performed = self.melyth.engine.start_or_apply_action(Action::Animation(action)).ok()?;
 
         self.melyth.note_unpublished_change();
         self.refreshed_areas();
 
-        true
+        performed
     }
 
-    fn framed_graph_editors(&mut self, span: CurveSpan) -> bool {
+    fn framed_graph_editors(&mut self, answer: CallerAnswer) -> bool {
+        let CallerAnswer::CurveRange { frames, values } = answer;
+        let span = CurveSpan { frames, values };
         let areas: Vec<i64> = self.entry.screen.every_shown_area().map(|area| area.id).collect();
         let mut framed = false;
 
