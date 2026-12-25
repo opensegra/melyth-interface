@@ -434,7 +434,7 @@ node	body	0			property	property.use_nodes	FreestyleLineStyle.use_nodes	Use Nodes
 node	body	0			property	property.texture_spacing	FreestyleLineStyle.texture_spacing	Spacing Along Stroke	number	1.000	
 node	body	0			operator	template.ID	Data-Block		
 panel	viewLayer	VIEWLAYER_PT_freestyle_animation	Freestyle Animation		1	0	1524000000000000000000000000000	
-node	body	0			operator	template.action	Action		#642
+node	body	0			operator	template.action	Action		
 panel	viewLayer	VIEWLAYER_PT_layer_custom_props	Custom Properties		1	0		
 node	body	0			operator	wm.properties_add.view_layer	New		
 node	body	0			separator

@@ -163,6 +163,6 @@ node	body	0			property	property.use_intersection_priority_override	ObjectLineArt
 node	body	0			active	ObjectLineArt.use_intersection_priority_override
 node	body	1			property	property.intersection_priority	ObjectLineArt.intersection_priority	Intersection Priority	number	0	
 panel	object	OBJECT_PT_animation	Animation		1	0	3fffffffffffffffffffffffdffffffff	
-node	body	0			operator	template.action	Action		#642
+node	body	0			operator	template.action	Action		
 panel	object	OBJECT_PT_custom_props	Custom Properties		1	0		
 node	body	0			operator	wm.properties_add.object	New		

@@ -119,6 +119,12 @@ fn template_family_of(operation: &PressedOperation, verb: ChoiceWord) -> Option<
     choice.part_name(1).filter(|family| !family.is_empty())
 }
 
+pub fn template_key_of(operation: &PressedOperation, verb: ChoiceWord) -> Option<String> {
+    let PressedOperation::Template { template: PanelTemplate::Id, choice } = operation else { return None };
+
+    words_after(&choice.text(), &[verb.name()], PATH_SEPARATOR).map(str::to_owned)
+}
+
 fn template_choice(verb: ChoiceWord, family: &str) -> OperatorChoice {
     OperatorChoice::parse_choice(&format!("{}.{family}", verb.name()))
 }
@@ -180,7 +186,8 @@ pub fn data_block_template(family: &str, content: &PropertiesContent, name_path:
 
 fn browse_node(family: &str, shape: &TemplateShape, content: &PropertiesContent) -> PanelRow {
     let tooltip = template_text(TemplateText::DataBlockBrowseTooltip).replace("{title}", shape.type_title);
-    let options = content.data_block_choices_of(family);
+    let options =
+        content.data_block_choices_of(family).or_else(|| content.data_block_choices_of(family_word_of(family)));
     let wired = shape.browse == TemplateAction::Wired && options.is_some();
 
     PanelRow::Tooltip {
@@ -220,11 +227,15 @@ fn template_button(family: &str, verb: ChoiceWord, label: &str, icon: TemplateTe
     }
 }
 
+fn family_word_of(family: &str) -> &str {
+    family.split(PATH_SEPARATOR).next().unwrap_or(family)
+}
+
 fn shape_line_of(family: &str) -> Option<&'static str> {
     let any = template_text(TemplateText::DataBlockAnyFamily);
     let line_of = |wanted: &str| SHAPES_TABLE.lines().find(|line| line.split('\t').next() == Some(wanted));
 
-    line_of(family).or_else(|| line_of(any))
+    line_of(family).or_else(|| line_of(family_word_of(family))).or_else(|| line_of(any))
 }
 
 fn type_icon_of(icon: &str, family: &str, data_table: &str) -> String {

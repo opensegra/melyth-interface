@@ -1,3 +1,4 @@
+pub mod animated_action_rows;
 pub mod annotation_panel;
 pub mod annotation_rows;
 pub mod clip_editor_rows;

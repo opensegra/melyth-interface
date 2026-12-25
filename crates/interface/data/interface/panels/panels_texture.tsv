@@ -217,7 +217,8 @@ node	body	0		245	operator	template.color_ramp	Color Ramp
 node	body	0		246	label	Enable the Color Ramp first
 panel	texture	TEXTURE_PT_animation	Animation		1	0	1fff800000000000000000008000085	
 node	body	0	1fff800000000000000000000000005		label	Object
-node	body	0	1fff800000000000000000008000085		operator	template.action	Action		#642
+node	body	0	1fff800000000000000000000000005		operator	template.action.object	Action		
 node	body	0	1fff800000000000000000008000085		label	Texture
+node	body	0	1fff800000000000000000008000085		operator	template.action	Action		
 panel	texture	TEXTURE_PT_custom_props	Custom Properties		1	0	1fff800000000000000000008000085	
 node	body	0			operator	wm.properties_add.texture	New		

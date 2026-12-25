@@ -1,3 +1,4 @@
+pub mod action_template;
 pub mod active_part_panel_context;
 pub mod collapsed_menus_icon;
 pub mod condition_clause;

@@ -85,7 +85,7 @@ node	body	0			operator	pose.selection_set_unassign	Remove
 node	body	0			operator	pose.selection_set_select	Select		
 node	body	0			operator	pose.selection_set_deselect	Deselect		
 panel	data.armature	DATA_PT_armature_animation	Animation		1	0	1fffbfff8000000e000000000000000	
-node	body	0			operator	template.action	Action		#642
+node	body	0			operator	template.action	Action		
 panel	data.armature	DATA_PT_custom_props_arm	Custom Properties		1	0	1fffbfff8000000e000000000000000	
 node	body	0			operator	wm.properties_add.object.data	New		
 panel	data.speaker	DATA_PT_context_speaker			0	1	state in objectSpeaker|objectSpeakerParent	
@@ -122,6 +122,7 @@ node	body	0	when		active	!Speaker.muted
 node	body	1	when		property	property.cone_volume_outer	Speaker.cone_volume_outer	Outer Cone Volume	number	1.000	
 panel	data.speaker	DATA_PT_speaker_animation	Animation		1	0	state in objectSpeaker|objectSpeakerParent	
 node	body	0	when !context.speaker		label	No animatable data-block, please report as bug	ERROR
+node	body	0			operator	template.action	Action		
 panel	data.speaker	DATA_PT_custom_props_speaker	Custom Properties		1	0	state in objectSpeaker|objectSpeakerParent	
 node	body	0			operator	wm.properties_add.object.data	New		
 panel	data.camera	DATA_PT_context_camera			0	1	30000000c00000000	
@@ -303,7 +304,7 @@ node	body	1	when		property	property.aperture_rotation	CameraDOFSettings.aperture
 node	body	0	when		active	CameraDOFSettings.use_dof
 node	body	1	when		property	property.aperture_ratio	CameraDOFSettings.aperture_ratio	Ratio	number	1.000	
 panel	data.camera	DATA_PT_camera_animation	Animation		1	0	30000000c00000000	
-node	body	0			operator	template.action	Action		#642
+node	body	0			operator	template.action	Action		
 panel	data.camera	DATA_PT_custom_props_camera	Custom Properties		1	0	30000000c00000000	
 node	body	0			operator	wm.properties_add.object.data	New		
 panel	data.curve	DATA_PT_context_curve			0	1	1fff80000181f0000607c0000000000	
@@ -447,7 +448,9 @@ panel	data.curve	DATA_PT_curve_animation	Animation		1	0	1fff80000181f0000607c000
 node	body	0	1fff80000000f0000003c0000000000		label	Curve
 node	body	0	1fff800000010000000400000000000		label	Surface Curve
 node	body	0	1fff800001800000060000000000000		label	Text Curve
-node	body	0	1fff80000181f0000607c0000000000		operator	template.action	Action		#642
+node	body	0	1fff80000181f0000607c0000000000		operator	template.action	Action		
+node	body	0	when Object.active_shape_key		label	Shape Keys
+node	body	0	when Object.active_shape_key		operator	template.action.shape_keys	Action		
 panel	data.curve	DATA_PT_custom_props_curve	Custom Properties		1	0	1fff80000181f0000607c0000000000	
 node	body	0			operator	wm.properties_add.object.data	New		
 panel	data.curves	DATA_PT_context_curves			0	1	6000000180000000000000	
@@ -466,7 +469,7 @@ node	body	0			property	property.surface	Curves.surface	Surface	reference	None
 node	body	0	when ID.surface		property	property.surface_uv_map	Curves.surface_uv_map	UV Map	search			GROUP_UVS
 node	body	0	when !ID.surface		property	property.surface_uv_map	Curves.surface_uv_map	UV Map	text		
 panel	data.curves	DATA_PT_curves_animation	Animation		1	0	6000000180000000000000	
-node	body	0			operator	template.action	Action		#642
+node	body	0			operator	template.action	Action		
 panel	data.curves	DATA_PT_custom_props_curves	Custom Properties		1	0	6000000180000000000000	
 node	body	0			operator	wm.properties_add.object.data	New		
 panel	data.empty	DATA_PT_empty	Empty		0	0	1fff800000000c00000030000000000	
@@ -547,7 +550,9 @@ node	body	0	when Object.active_shape_key && !Key.use_relative		active	Object.mod
 node	body	1			property	property.eval_time	Key.eval_time	Evaluation Time	number	0.000	
 panel	data.lattice	DATA_PT_lattice_animation	Animation		1	0	1fff800000180000006000000000000	
 node	body	0			label	Lattice
-node	body	0			operator	template.action	Action		#642
+node	body	0			operator	template.action	Action		
+node	body	0	when Object.active_shape_key		label	Shape Keys
+node	body	0	when Object.active_shape_key		operator	template.action.shape_keys	Action		
 panel	data.lattice	DATA_PT_custom_props_lattice	Custom Properties		1	0	1fff800000180000006000000000000	
 node	body	0			operator	wm.properties_add.object.data	New		
 panel	data.light	DATA_PT_context_light			0	1	3c000000f000000000	
@@ -629,8 +634,9 @@ node	body	1	when		property	property.is_caustics_light	CyclesLightSettings.is_cau
 node	body	0	when Light.type == "AREA"		property	property.is_portal	CyclesLightSettings.is_portal	Portal	toggle	0	
 panel	data.light	DATA_PT_light_animation	Animation		1	0	3c000000f000000000	
 node	body	0			label	Light
-node	body	0			operator	template.action	Action		#642
+node	body	0			operator	template.action	Action		
 node	body	0			label	Shader Node Tree
+node	body	0			operator	template.action.node_tree	Action		#3151
 panel	data.light	DATA_PT_custom_props_light	Custom Properties		1	0	3c000000f000000000	
 node	body	0			operator	wm.properties_add.object.data	New		
 panel	data.lightprobe	DATA_PT_context_lightprobe			0	1	70000001c00000000000000	
@@ -717,7 +723,7 @@ node	body	0	20000000800000000000000		property	property.use_data_display	LightPro
 node	body	0	70000001c00000000000000		property	property.show_influence	LightProbe.show_influence	Influence	toggle	1	
 node	body	0	10000000400000000000000		property	property.show_parallax	LightProbeSphere.show_parallax	Parallax	toggle	0	
 panel	data.lightprobe	DATA_PT_lightprobe_animation	Animation		1	0	70000001c00000000000000	
-node	body	0			operator	template.action	Action		#642
+node	body	0			operator	template.action	Action		
 panel	data.mesh	DATA_PT_context_mesh			0	1	3fffffc000000000000000001ffffffff	
 node	body	0			operator	template.ID	Data-Block		
 panel	data.mesh	DATA_PT_vertex_groups	Vertex Groups		0	0	3fffffc000001800000060001ffffffff	
@@ -816,8 +822,9 @@ node	body	0	when Mesh.has_custom_normals		operator	mesh.customdata_custom_splitn
 node	body	0			operator	mesh.customdata_custom_splitnormals_add	Add Custom Normals Data		
 panel	data.mesh	DATA_PT_mesh_animation	Animation		1	0	3fffffc000000000000000001ffffffff	
 node	body	0	3fffffc000000000000000001ffffffff		label	Mesh
-node	body	0	3fffffc000000000000000001ffffffff		operator	template.action	Action		#642
-node	body	0	3e002		label	Shape Keys
+node	body	0	3fffffc000000000000000001ffffffff		operator	template.action	Action		
+node	body	0	when Object.active_shape_key		label	Shape Keys
+node	body	0	when Object.active_shape_key		operator	template.action.shape_keys	Action		
 panel	data.mesh	DATA_PT_custom_props_mesh	Custom Properties		1	0	3fffffc000000000000000001ffffffff	
 node	body	0			operator	wm.properties_add.object.data	New		
 panel	data.metaball	DATA_PT_context_metaball			0	1	1fff800000600000018000000000000	
@@ -847,7 +854,7 @@ node	body	0	when MetaElement.type == "CAPSULE"		property	property.size_x	MetaEle
 node	body	0	when MetaElement.type == "PLANE"		property	property.size_x	MetaElement.size_x	Size X	number	0.000	
 node	body	0	when MetaElement.type == "PLANE"		property	property.size_y	MetaElement.size_y	Y	number	0.000	
 panel	data.metaball	DATA_PT_metaball_animation	Animation		1	0	1fff800000600000018000000000000	
-node	body	0			operator	template.action	Action		#642
+node	body	0			operator	template.action	Action		
 panel	data.metaball	DATA_PT_custom_props_metaball	Custom Properties		1	0	1fff800000600000018000000000000	
 node	body	0			operator	wm.properties_add.object.data	New		
 panel	data.pointcloud	DATA_PT_context_pointcloud			0	1	60000001800000000000	
@@ -894,7 +901,7 @@ node	body	0	when render.engine == "CYCLES"		property	property.velocity_grid	Volu
 node	body	0	when render.engine == "CYCLES"		property	property.velocity_unit	Volume.velocity_unit	Velocity Unit	choice	Frame	
 node	body	0	when render.engine == "CYCLES"		property	property.velocity_scale	Volume.velocity_scale	Velocity Scale	number	1.000	
 panel	data.volume	DATA_PT_volume_animation	Animation		1	0	8000000200000000000000	
-node	body	0			operator	template.action	Action		#642
+node	body	0			operator	template.action	Action		
 panel	data.volume	DATA_PT_custom_props_volume	Custom Properties		1	0	8000000200000000000000	
 node	body	0			operator	wm.properties_add.object.data	New		
 panel	data.grease_pencil	DATA_PT_context_grease_pencil			0	1		
@@ -976,4 +983,5 @@ node	body	0			list	attributes	Attributes	3	#158
 node	body	0			operator	geometry.attribute_add	Add Attribute	ADD	
 node	body	0			operator	geometry.attribute_remove	Remove Attribute	REMOVE	
 panel	data.grease_pencil	DATA_PT_grease_pencil_animation	Animation		1	0		
+node	body	0			operator	template.action	Action		#3151
 panel	data.grease_pencil	DATA_PT_grease_pencil_custom_props	Custom Properties		1	0		

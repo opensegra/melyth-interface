@@ -3,7 +3,7 @@ node	body	0			operator	template.ID	Data-Block
 panel	scene	SCENE_PT_scene	Scene		0	0		
 node	body	0			property	property.camera	Scene.camera	Camera	reference	Camera	
 node	body	0			property	property.background_set	Scene.background_set	Background Scene	reference	None	
-node	body	0			property	property.active_clip	Scene.active_clip	Active Clip	reference	None	#157
+node	body	0			property	property.active_clip	Scene.active_clip	Active Clip	reference	None	
 panel	scene	SCENE_PT_unit	Units		1	0		
 node	body	0			property	property.system	UnitSettings.system	Unit System	choice	Metric	
 node	body	0			property	property.scale_length	UnitSettings.scale_length	Unit Scale	number	1.00000	
@@ -59,13 +59,13 @@ node	body	0	when		active	KeyingSetPaths.active && KeyingSetPath.use_insertkey_ov
 node	body	1	when KeyingSetPaths.active		property	property.use_insertkey_visual		Visual	text		
 node	body	0	when KeyingSetPaths.active		property	property.use_insertkey_override_visual			text			STYLUS_PRESSURE
 panel	scene	SCENE_PT_audio	Audio		1	0		
-node	body	0			property	property.audio_volume	Scene.audio_volume	Volume	number	1.000	#157
+node	body	0			property	property.audio_volume	Scene.audio_volume	Volume	number	1.000	
 node	body	0			separator
-node	body	0			property	property.audio_distance_model	Scene.audio_distance_model	Distance Model	choice	Inverse Clamped	#157
-node	body	0			property	property.audio_doppler_speed	Scene.audio_doppler_speed	Doppler Speed	number	343.300	#157
-node	body	0			property	property.audio_doppler_factor	Scene.audio_doppler_factor	Doppler Factor	number	1.000	#157
+node	body	0			property	property.audio_distance_model	Scene.audio_distance_model	Distance Model	choice	Inverse Clamped	
+node	body	0			property	property.audio_doppler_speed	Scene.audio_doppler_speed	Doppler Speed	number	343.300	
+node	body	0			property	property.audio_doppler_factor	Scene.audio_doppler_factor	Doppler Factor	number	1.000	
 node	body	0			separator
-node	body	0			operator	sound.bake_animation	Update Animation Cache		#159
+node	body	0			operator	sound.bake_animation	Update Animation Cache		
 panel	scene	SCENE_PT_rigid_body_world	Rigid Body World		1	0		
 node	header	0	when Scene.rigidbody_world		property	property.enabled	RigidBodyWorld.enabled		toggle	1	
 node	body	0	when !Scene.rigidbody_world		operator	rigidbody.world_add	Add Rigid Body World		
@@ -86,6 +86,6 @@ node	body	0			operator	object.lightprobe_cache_bake	Bake All Light Probe Volumes
 node	body	0			operator	object.lightprobe_cache_free.all	Delete Light Cache	TRASH	
 panel	scene	SCENE_PT_animation	Animation		1	0		
 node	body	0			label	Scene
-node	body	0			operator	template.action	Action		#642
+node	body	0			operator	template.action	Action		
 panel	scene	SCENE_PT_custom_props	Custom Properties		1	0		
 node	body	0			operator	wm.properties_add.scene	New		

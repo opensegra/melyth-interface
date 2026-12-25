@@ -6,6 +6,7 @@ use crate::operations::row_operation::PanelTemplate;
 use crate::fields::panel_field::PanelField;
 use crate::hit_path::pressed_operation::PressedOperation;
 
+use crate::panels::action_template::action_template_rows;
 use crate::panels::custom_property_rows::with_custom_property_rows;
 use crate::panels::data_block_template::data_block_template;
 use crate::panels::decorator_columns::with_decorator_columns;
@@ -411,6 +412,11 @@ impl Expansion<'_> {
 
                 expanded.push(data_block_template(template_family, content, name_path.as_deref()));
             }
+            PanelRow::Operator {
+                operation: PressedOperation::Template { template: PanelTemplate::Action, choice },
+                enabled: true,
+                ..
+            } => expanded.extend(action_template_rows(family, choice, content)),
             PanelRow::Operator { operation, .. } => {
                 let Some(template) = operation.template() else {
                     expanded.push(node.clone());

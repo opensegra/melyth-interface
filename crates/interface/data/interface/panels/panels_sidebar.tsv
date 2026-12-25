@@ -775,7 +775,7 @@ node	body	0			property	property.show_options	Node.show_options	Show Options	togg
 node	body	0			property	property.mute	Node.mute	Mute	toggle	0	
 node	body	0			property	property.warning_propagation	Node.warning_propagation	Propagate	choice	All Messages	
 node	body	0			submenu	NODE_MT_node_color_context_menu	Node Color Specials	DOWNARROW_HLT	
-node	body	0			operator	node.nw_save_viewer	Save Viewer Image	FILE_IMAGE	#157
+node	body	0			operator	node.nw_save_viewer	Save Viewer Image	FILE_IMAGE	
 panel	sidebar.node.node	NODE_PT_active_node_properties	Properties		0	0	when context.active_node	
 node	body	0			operator	template.node_inputs	Node Inputs		#1956
 panel	sidebar.node.node	NODE_PT_texture_mapping	Texture Mapping		1	0	when context.active_node && Node.texture_mapping exists && render.engine == "BLENDER_RENDER" || context.active_node && Node.texture_mapping exists && render.engine == "BLENDER_WORKBENCH"	
@@ -811,7 +811,7 @@ node	body	0	when		active	SpaceNodeEditor.show_backdrop
 node	body	1			operator	node.backimage_move	Move		
 node	body	0	when		active	SpaceNodeEditor.show_backdrop
 node	body	1			operator	node.backimage_fit	Fit		
-node	body	0			operator	node.nw_bg_reset	Reset Backdrop		#157
+node	body	0			operator	node.nw_bg_reset	Reset Backdrop		
 panel	sidebar.node.view	NODE_PT_annotation	Annotations		1	0	when SpaceNodeEditor.node_tree	
 node	header	0	when Space.type != "VIEW_3D" && Space.type != "TOPBAR" && Space.type != "SEQUENCE_EDITOR" && Space.type != "IMAGE_EDITOR" && Space.type != "NODE_EDITOR" && Space.type != "PROPERTIES"		property	property.show_annotation	SpaceNodeEditor.show_annotation		toggle	0	
 node	body	0	when Space.type == "CLIP_EDITOR"		property	property.annotation_source	SpaceClipEditor.annotation_source	Annotation Source	expanded	Clip	

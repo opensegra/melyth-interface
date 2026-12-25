@@ -169,6 +169,7 @@ impl InterfaceRegion {
             || self.content.row_roots != content.row_roots
             || self.content.bare_paths != content.bare_paths
             || self.content.data_block_names != content.data_block_names
+            || self.content.animated_owners != content.animated_owners
             || self.content.modifiers != content.modifiers
             || self.content.object_constraints != content.object_constraints
             || self.content.bone_constraints != content.bone_constraints
