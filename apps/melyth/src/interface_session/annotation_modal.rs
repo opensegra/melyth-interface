@@ -1,7 +1,10 @@
 use super::*;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface::hit_path::region_event::LogicalPointerButton;
-use melyth_interface::view_state::annotate_options::ERASER_RADIUS_KEY;
+use melyth_interface::preferences_editor::preferences_values::rooted_preference_path;
+use melyth_interface::view_state::annotate_options::{
+    ANNOTATE_PREFERENCES, ERASER_RADIUS_KEY, ERASER_RADIUS_PREFERENCE, annotate_setting_of,
+};
 use melyth_interface::window_bars::status_bar_snapshot::StatusHint;
 use melyth_interface_orchestrator::annotation_gesture::{AnnotateKeys, AnnotationGesture};
 
@@ -17,7 +20,28 @@ impl InterfaceSession {
         self.melyth.views.get_mut(&view_id)?.annotation.as_mut()
     }
 
+    pub(super) fn adopted_annotate_preferences<'path>(&mut self, changed: impl Iterator<Item = &'path str>) {
+        let changed: Vec<String> = changed.map(rooted_preference_path).collect();
+
+        for (path, key) in &ANNOTATE_PREFERENCES {
+            if !changed.contains(&rooted_preference_path(path)) {
+                continue;
+            }
+            if let Some(setting) = annotate_setting_of(&self.shown_preference(path)) {
+                self.melyth.active_tool.change(key, setting);
+            }
+        }
+    }
+
+    fn kept_eraser_radius(&mut self, view_id: u32) {
+        let Some(gesture) = self.annotation_in(view_id).filter(|gesture| gesture.erases()) else { return };
+        let radius = ShownValue::Whole(gesture.eraser_radius_pixels().round() as i64);
+
+        self.preferences_state.window.values.insert(rooted_preference_path(ERASER_RADIUS_PREFERENCE), radius);
+    }
+
     fn finished_annotation(&mut self, view_id: u32) {
+        self.kept_eraser_radius(view_id);
         self.melyth.with_session(view_id, |view, session| {
             view.finish_annotation(session);
         });

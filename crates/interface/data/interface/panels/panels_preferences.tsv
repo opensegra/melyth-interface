@@ -255,18 +255,18 @@ panel	preferences.editing	USERPREF_PT_edit_gpencil	Grease Pencil		1	0
 node	body	0			row	0
 node	body	1			column	0
 node	body	2			column	0
-node	body	3			property	property.grease_pencil_manhattan_distance	PreferencesEdit.grease_pencil_manhattan_distance	Manhattan	number	1 px	#158
-node	body	3			property	property.grease_pencil_euclidean_distance	PreferencesEdit.grease_pencil_euclidean_distance	Euclidean	number	2 px	#158
+node	body	3			property	property.grease_pencil_manhattan_distance	PreferencesEdit.grease_pencil_manhattan_distance	Manhattan	number	1 px	
+node	body	3			property	property.grease_pencil_euclidean_distance	PreferencesEdit.grease_pencil_euclidean_distance	Euclidean	number	2 px	
 panel	preferences.editing	USERPREF_PT_edit_annotations	Annotations		0	0		
 node	body	0			row	0
 node	body	1			column	0
 node	body	2			column	0
-node	body	3			property	property.grease_pencil_default_color	PreferencesEdit.grease_pencil_default_color	Default Color	number	0.380|0.610|0.780|0.900	#158
-node	body	3			property	property.grease_pencil_eraser_radius	PreferencesEdit.grease_pencil_eraser_radius	Eraser Radius	number	25 px	#158
+node	body	3			property	property.grease_pencil_default_color	PreferencesEdit.grease_pencil_default_color	Default Color	number	0.380|0.610|0.780|0.900	
+node	body	3			property	property.grease_pencil_eraser_radius	PreferencesEdit.grease_pencil_eraser_radius	Eraser Radius	number	25 px	
 panel	preferences.editing	USERPREF_PT_edit_text_editor	Text Editor		1	0		
 node	body	0			row	0
 node	body	1			column	0
-node	body	2			property	property.use_text_edit_auto_close	PreferencesEdit.use_text_edit_auto_close	Auto Close Character Pairs	toggle	0	#157
+node	body	2			property	property.use_text_edit_auto_close	PreferencesEdit.use_text_edit_auto_close	Auto Close Character Pairs	toggle	0	
 panel	preferences.editing	USERPREF_PT_edit_node_editor	Node Editor		1	0		
 node	body	0			row	0
 node	body	1			column	0

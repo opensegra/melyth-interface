@@ -1,9 +1,12 @@
 use super::*;
+use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_hosting::ffi_screen::melyth_screen_tool_keys::shown_tool_record_mode;
+use melyth_hosting::ffi_viewport_chrome::melyth_viewport_chrome_snapshot::melyth_viewport_tool_header_glue::apply_tool_header_setting;
 use melyth_interface::screen::melyth_screen_operator::operator_area_of_screen;
 use melyth_interface::screen::screen_area::ScreenArea;
 use melyth_interface::screen::tool_rows::{IdentifiedTool, ToolRow};
 use melyth_interface::viewport_chrome::chrome_command::ChromeCommand;
+use melyth_interface::viewport_chrome::melyth_viewport_tool_header_glue::DRAG_KEY;
 use melyth_interface::viewport_chrome::viewport_chrome_region::ViewportChromeRegion;
 use melyth_screen_values::screen_layout::editor_kind::EditorFamily;
 use melyth_screen_values::screen_layout::editor_tool::ToolMember;
@@ -45,6 +48,10 @@ impl InterfaceSession {
         let groups = tools_shown_in(area, shown_tool_record_mode(&self.entry.screen));
         let active = self.entry.screen.active_tool_of(area.region().family());
         let title = row.title_in(&groups, active)?;
+
+        if row.falls_back {
+            return Some(apply_tool_header_setting(&mut self.melyth, DRAG_KEY, &ShownValue::Choice(title)));
+        }
 
         Some(self.run_operator(&PressedOperation::Chrome(ChromeCommand::ActivateTool { title })))
     }

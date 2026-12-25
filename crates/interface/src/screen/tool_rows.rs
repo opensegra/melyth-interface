@@ -10,6 +10,7 @@ const VIEWPORT_SUFFIX: &str = ".view_3d";
 pub struct ToolRow {
     pub tool: String,
     pub cycles: bool,
+    pub falls_back: bool,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -30,17 +31,17 @@ impl ToolRow {
     fn of_control(control_id: &str) -> Option<ToolRow> {
         let named = control_id.strip_prefix(TOOL_PREFIX)?;
 
-        if named.starts_with(FALLBACK_PREFIX) {
-            return None;
-        }
-
+        let (named, falls_back) = match named.strip_prefix(FALLBACK_PREFIX) {
+            Some(fallback) => (fallback, true),
+            None => (named, false),
+        };
         let (named, cycles) = match named.strip_prefix(CYCLE_PREFIX) {
             Some(cycled) => (cycled, true),
             None => (named, false),
         };
         let tool = named.strip_suffix(VIEWPORT_SUFFIX).unwrap_or(named);
 
-        Some(ToolRow { tool: tool.to_owned(), cycles })
+        Some(ToolRow { tool: tool.to_owned(), cycles, falls_back })
     }
 
     pub fn title_in(&self, groups: &[Vec<IdentifiedTool>], active: Option<&str>) -> Option<String> {
@@ -86,6 +87,14 @@ mod tests {
         assert_eq!(title_of("wm.tool_set_by_id.builtin.select_box", "Select Box").as_deref(), Some("Select Box"));
         assert_eq!(title_of("wm.tool_set_by_id.builtin.move.view_3d", "Select Box").as_deref(), Some("Move"));
         assert_eq!(title_of("wm.tool_set_by_id.builtin.knife", "Move"), None);
-        assert_eq!(ToolRow::of_control("wm.tool_set_by_id.as_fallback.builtin.select.view_3d"), None);
+        assert!(ToolRow::of_control("wm.tool_set_by_id.builtin.knife").is_some_and(|row| !row.falls_back));
+    }
+
+    #[test]
+    fn a_fallback_row_names_the_tool_a_drag_uses() {
+        let row = "wm.tool_set_by_id.as_fallback.builtin.select_circle.view_3d";
+
+        assert!(ToolRow::of_control(row).is_some_and(|row| row.falls_back));
+        assert_eq!(title_of(row, "Move").as_deref(), Some("Select Circle"));
     }
 }

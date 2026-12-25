@@ -3,13 +3,13 @@ use melyth_action_values::grease_pencil::annotation::{AnnotationOwnerKind, Annot
 use melyth_actions::annotation_action::{AnnotateMode, AnnotationAction};
 use melyth_actions::operator_ids::Action;
 
-const SMALLEST_AXIS_STEP_PIXELS: f32 = 1.0;
-const SMALLEST_STEP_PIXELS: f32 = 2.0;
 const ERASER_RADIUS_STEP_PIXELS: f32 = 5.0;
 const SMALLEST_ERASER_RADIUS_PIXELS: f32 = 1.0;
 
 pub const STANDARD_ERASER_RADIUS_PIXELS: f32 = 25.0;
 pub const LARGEST_ERASER_RADIUS_PIXELS: f32 = 500.0;
+pub const STANDARD_AXIS_STEP_PIXELS: f32 = 1.0;
+pub const STANDARD_STEP_PIXELS: f32 = 2.0;
 pub const STANDARD_STABILIZER_RADIUS_PIXELS: f32 = 35.0;
 pub const STANDARD_STABILIZER_FACTOR: f32 = 0.75;
 
@@ -20,6 +20,8 @@ pub struct AnnotateOptions {
     pub stabilizer_factor: f32,
     pub arrows: [ArrowEnd; 2],
     pub eraser_radius_pixels: f32,
+    pub axis_step_pixels: f32,
+    pub step_pixels: f32,
 }
 
 impl Default for AnnotateOptions {
@@ -30,6 +32,8 @@ impl Default for AnnotateOptions {
             stabilizer_factor: STANDARD_STABILIZER_FACTOR,
             arrows: [ArrowEnd::None; 2],
             eraser_radius_pixels: STANDARD_ERASER_RADIUS_PIXELS,
+            axis_step_pixels: STANDARD_AXIS_STEP_PIXELS,
+            step_pixels: STANDARD_STEP_PIXELS,
         }
     }
 }
@@ -128,9 +132,9 @@ impl AnnotationGesture {
 
     fn has_moved_enough(&self, pixel: Vec2) -> bool {
         let travelled = (pixel - self.anchor()).abs();
-        let both_axes = travelled.x > SMALLEST_AXIS_STEP_PIXELS && travelled.y > SMALLEST_AXIS_STEP_PIXELS;
+        let both_axes = travelled.x > self.options.axis_step_pixels && travelled.y > self.options.axis_step_pixels;
 
-        both_axes || travelled.length() > SMALLEST_STEP_PIXELS
+        both_axes || travelled.length() > self.options.step_pixels
     }
 
     pub fn move_to(&mut self, pixel: Vec2, keys: AnnotateKeys) {
@@ -289,5 +293,21 @@ mod tests {
 
         assert_eq!(gesture.eraser_radius_pixels(), SMALLEST_ERASER_RADIUS_PIXELS);
         assert_eq!(sent_points(&gesture), Some(vec![[0.0; 3]]));
+    }
+
+    #[test]
+    fn a_longer_point_distance_skips_the_points_between() {
+        let points_placed = |step_pixels: f32| {
+            let options = AnnotateOptions { axis_step_pixels: step_pixels, step_pixels, ..AnnotateOptions::default() };
+            let mut gesture = AnnotationGesture::started(AnnotateMode::Draw, options, Vec2::ZERO);
+
+            for across in 1..=40 {
+                gesture.move_to(Vec2::new(across as f32, 0.0), AnnotateKeys::default());
+            }
+
+            gesture.points.len()
+        };
+
+        assert!(points_placed(20.0) < points_placed(2.0));
     }
 }
