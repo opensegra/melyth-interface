@@ -5,18 +5,18 @@ use crate::hit_path::region_event::{CursorShape, RegionCommand, RegionEvent, Reg
 use crate::layout::default_theme::default_theme;
 use crate::layout::region_frame::RegionType;
 use crate::screen::screen_place::ScreenPlace;
+use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface_draw::draw_list::DrawList;
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
-use melyth_foundation::interface_draw_list::rgba::Rgba;
 
 use crate::popup::asset_shelf_spec::AssetShelfSpec;
 
 use crate::screen::area_dock::DOCK_DEFAULT_HEIGHT_POINTS;
 use crate::screen::area_family::AreaFamily;
-use crate::screen::docked_shelf::DockedShelf;
 use crate::screen::area_pick::AreaPick;
 use crate::screen::area_reader_index::AreaReaders;
 use crate::screen::corner_drag::CornerDrag;
+use crate::screen::docked_shelf::DockedShelf;
 use crate::screen::draw_list_translation::command_in_screen;
 use crate::screen::menu_hover_switch::{OpenMenu, switches_menu};
 use crate::screen::paint_tally::PaintTally;
@@ -32,8 +32,8 @@ use crate::screen::window_requests::WindowLayoutRequest;
 use crate::screen::window_tree::WindowTree;
 use crate::viewport_chrome::default_tool::DefaultToolContext;
 use melyth_foundation::data_block_store::Store;
-use melyth_interface_draw::draw_list::DrawItem;
 use melyth_foundation::interface_theme::drawn_theme::DrawnTheme;
+use melyth_interface_draw::draw_list::DrawItem;
 
 const SEE_THROUGH: Rgba = Rgba::new(0.0, 0.0, 0.0, 0.0);
 
@@ -43,9 +43,12 @@ mod area_tree_operations;
 mod corner_drags;
 mod focus_mode;
 mod region_context;
+pub mod render_view;
 mod screen_painting;
 mod window_opening;
 mod workspace_tools;
+
+use render_view::RenderViewArea;
 
 #[derive(Clone, Debug, Eq, Hash, PartialEq)]
 struct ToolKey {
@@ -95,6 +98,7 @@ pub struct InterfaceScreen {
     window_tree: WindowTree,
     focus_left_chrome: Option<WindowChrome>,
     window_requests: Vec<WindowLayoutRequest>,
+    render_view: Option<RenderViewArea>,
     area_pick: Option<AreaPick>,
 }
 
@@ -145,6 +149,7 @@ impl InterfaceScreen {
             window_tree: WindowTree::new(),
             focus_left_chrome: None,
             window_requests: Vec::new(),
+            render_view: None,
             area_pick: None,
         };
 

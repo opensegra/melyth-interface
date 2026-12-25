@@ -298,6 +298,12 @@ impl HostWindow {
         self.window.orderFront(None);
     }
 
+    pub fn raised(&self) {
+        if !windows_kept_behind() {
+            self.window.makeKeyAndOrderFront(None);
+        }
+    }
+
     pub fn toggle_full_screen(&self) {
         self.window.toggleFullScreen(None);
     }

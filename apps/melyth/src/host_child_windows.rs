@@ -9,6 +9,7 @@ use crate::host_error::HostError;
 use crate::host_panel_window::HostPanelWindow;
 use crate::host_region_events::region_events_at;
 use crate::interface_session::InterfaceSession;
+use crate::interface_session::child_window_store::ChildWindowChange;
 
 const MAIN_WINDOW_TITLE: &str = "Melyth";
 
@@ -61,6 +62,26 @@ impl HostChildWindows {
 
     pub fn ran(&mut self, session: &mut InterfaceSession, pixels_per_point: f32) -> Result<bool, HostError> {
         let mut acted = self.opened_asked(session, pixels_per_point)?;
+
+        for change in session.take_window_changes() {
+            acted = true;
+
+            match change {
+                ChildWindowChange::Raise(number) => {
+                    if let Some(window) = self.open.get(&number) {
+                        window.raised();
+                    }
+                }
+                ChildWindowChange::Close(number) => {
+                    if let Some(window) = self.open.remove(&number) {
+                        window.closed();
+                    }
+
+                    session.close_child_window(number);
+                }
+            }
+        }
+
         let closed: Vec<i64> =
             self.open.iter().filter(|(_, window)| window.closed_by_hand()).map(|(number, _)| *number).collect();
 

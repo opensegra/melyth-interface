@@ -48,6 +48,7 @@ pub mod recent_files_menu;
 pub mod region_context_menu;
 pub mod region_control_ids;
 pub mod region_frame_tables;
+pub mod render_view_facts;
 pub mod repeat_history_menu;
 pub mod screen_area;
 pub mod screen_area_panels;

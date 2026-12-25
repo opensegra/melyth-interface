@@ -1,8 +1,8 @@
 use super::*;
-use crate::interface_session::child_window_store::ChildWindow;
-use melyth_interface_draw::draw_list::DrawItem;
+use crate::interface_session::child_window_store::{ChildWindow, ChildWindowChange};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface::screen::window_requests::{WindowLayoutRequest, WindowRole};
+use melyth_interface_draw::draw_list::DrawItem;
 
 const CHILD_WINDOW_BACKGROUND: Rgba = Rgba::new(0.0, 0.0, 0.0, 0.0);
 
@@ -48,6 +48,16 @@ impl InterfaceSession {
             icons: SuppliedIcons::default(),
         };
 
+        if let Some(image) = request.render_image {
+            let areas: Vec<i64> = window.entry.screen.shown_areas().iter().map(|area| area.id).collect();
+
+            for area_id in areas {
+                window.entry.hosts.shown_images.insert((request.workspace.clone(), area_id), image);
+            }
+
+            self.child_windows.render_window = Some(number);
+        }
+
         refresh_reached_areas(&mut self.melyth, &mut window.entry);
         self.child_windows.open.insert(number, window);
 
@@ -56,6 +66,14 @@ impl InterfaceSession {
 
     pub fn close_child_window(&mut self, number: i64) {
         self.child_windows.open.remove(&number);
+
+        if self.child_windows.render_window == Some(number) {
+            self.child_windows.render_window = None;
+        }
+    }
+
+    pub fn take_window_changes(&mut self) -> Vec<ChildWindowChange> {
+        std::mem::take(&mut self.child_windows.changes)
     }
 
     pub fn child_window_resized(
@@ -76,6 +94,12 @@ impl InterfaceSession {
     }
 
     pub fn child_window_responds(&mut self, number: i64, event: &RegionEvent) -> bool {
+        if matches!(event, RegionEvent::KeyPressed { key, .. } if key == ESCAPE_KEY)
+            && self.child_windows.dismiss_render_window(number)
+        {
+            return false;
+        }
+
         let Some(window) = self.child_windows.open.get_mut(&number) else { return false };
 
         routed_event(&mut self.melyth, &mut window.entry, event);
