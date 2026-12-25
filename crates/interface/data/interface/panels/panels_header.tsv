@@ -1826,32 +1826,6 @@ node	body	0	when		active	NodeTree.is_tool
 node	body	1	when		property	property.is_type_grease_pencil	GeometryNodeTree.is_type_grease_pencil		toggle	0	
 node	body	0	when		active	NodeTree.is_tool
 node	body	1	when		property	property.is_type_pointcloud	GeometryNodeTree.is_type_pointcloud		toggle	0	
-panel	header.node.color_presets	NODE_PT_node_color_presets	Color Presets		0	0		
-node	body	0			label	* Missing Paths *
-node	body	0			separator
-node	body	0			row	0
-node	body	1			row	0
-node	body	2			property	property.preset_name	WindowManager.preset_name		text	New Preset	#2300
-node	body	1			operator	node.node_color_preset_add.new preset	Add Node Color Preset	ADD	#2300
-panel	header.clip.tracking_settings_presets	CLIP_PT_tracking_settings_presets	Tracking Presets		0	0		
-node	body	0			column	1
-node	body	1			row	1
-node	body	2			operator	script.execute_preset./applications/blender.app/contents/resources/5.2/scripts/presets/tracking_settings/blurry_footage.py.clip_pt_tracking_settings_presets	Blurry Footage		
-node	body	2			operator	clip.tracking_settings_preset_add.blurry footage.remove_name	Add Tracking Settings Preset	REMOVE	
-node	body	1			row	1
-node	body	2			operator	script.execute_preset./applications/blender.app/contents/resources/5.2/scripts/presets/tracking_settings/default.py.clip_pt_tracking_settings_presets	Default		
-node	body	2			operator	clip.tracking_settings_preset_add.default.remove_name	Add Tracking Settings Preset	REMOVE	
-node	body	1			row	1
-node	body	2			operator	script.execute_preset./applications/blender.app/contents/resources/5.2/scripts/presets/tracking_settings/fast_motion.py.clip_pt_tracking_settings_presets	Fast Motion		
-node	body	2			operator	clip.tracking_settings_preset_add.fast motion.remove_name	Add Tracking Settings Preset	REMOVE	
-node	body	1			row	1
-node	body	2			operator	script.execute_preset./applications/blender.app/contents/resources/5.2/scripts/presets/tracking_settings/planar.py.clip_pt_tracking_settings_presets	Planar		
-node	body	2			operator	clip.tracking_settings_preset_add.planar.remove_name	Add Tracking Settings Preset	REMOVE	
-node	body	0			separator
-node	body	0			row	0
-node	body	1			row	0
-node	body	2			property	property.preset_name	WindowManager.preset_name		text	New Preset	
-node	body	1			operator	clip.tracking_settings_preset_add.new preset	Add Tracking Settings Preset	ADD	
 panel	header.preferences.addons_filter	USERPREF_PT_addons_filter	Add-ons Filter		0	0		
 node	body	0			row	0
 node	body	1			property	property.addon_support	WindowManager.addon_support	Support	expanded		

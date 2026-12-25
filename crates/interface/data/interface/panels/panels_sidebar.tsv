@@ -768,6 +768,9 @@ node	body	2			property	property.color	Node.color	Color	number	0.051|0.051|0.051
 node	body	0	when		active	Node.use_custom_color
 node	body	1	when		active	Node.mel_idname != "NodeReroute"
 node	body	2			submenu	NODE_MT_node_color_context_menu	Node Color Specials	DOWNARROW_HLT	
+node	body	0	when		active	Node.use_custom_color
+node	body	1	when		active	Node.mel_idname != "NodeReroute"
+node	body	2			operator	popover.NODE_PT_node_color_presets		PRESET	
 node	body	0			property	property.show_options	Node.show_options	Show Options	toggle	0	
 node	body	0			property	property.mute	Node.mute	Mute	toggle	0	
 node	body	0			property	property.warning_propagation	Node.warning_propagation	Propagate	choice	All Messages	

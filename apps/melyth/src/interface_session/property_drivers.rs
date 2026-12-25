@@ -70,7 +70,7 @@ impl InterfaceSession {
         framed
     }
 
-    fn popover_anchor(&self) -> SpecRect {
+    pub(super) fn popover_anchor(&self) -> SpecRect {
         let bounds = self.entry.screen.bounds();
         let (x, y) =
             self.last_pointer_point.map_or((0.5 * bounds.width, 0.5 * bounds.height), |point| (point.x, point.y));

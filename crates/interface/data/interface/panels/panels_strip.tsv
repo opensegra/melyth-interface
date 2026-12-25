@@ -4,6 +4,7 @@ node	body	0	when		property	property.name	Strip.name		text
 node	body	0	when		separator
 node	body	0	when		property	property.mute	Strip.mute		toggle	0	
 panel	strip	STRIP_PT_effect	Effect Strip		0	0		
+node	header	0	when Strip.type == "TEXT"		operator	popover.STRIP_PT_effect_text_style_presets	Text Style Presets	PRESET	
 node	body	0	when		active	!Strip.mute
 node	body	1	when Strip.type == "COMPOSITOR"		operator	template.ID	Id		
 node	body	0	when		active	!Strip.mute

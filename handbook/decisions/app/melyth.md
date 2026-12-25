@@ -12899,3 +12899,16 @@ Settings panel under Viewport Display is not drawn: it belongs to an engine choi
 
 **Proved by** `new_edit_and_remove_reach_the_owner_the_tab_shows`, `a_row_path_finds_the_property_it_names` and the unit tests of the
 first four files: written, not yet run.
+
+## D-22441 · One popover serves every presets button, and the app keeps the saved presets
+**Where:** crates/interface/src/panels/preset_lists.rs, crates/interface/src/popup/preset_form.rs, apps/melyth/src/interface_session/preset_popover.rs
+
+2026-12-25. The presets buttons were drawn and did nothing. A press on a button whose menu or popover is in `preset_lists.tsv` now opens
+one form: the bundled presets in the reference's order, then the saved ones, then a name and Add Preset where the menu saves presets.
+The table holds names and keys only. The settings stay in the engine, which applies a preset by its key as one undo step.
+
+A preset the engine cannot apply now is disabled instead of failing when chosen (opensegra/melyth#3117). Only a saved preset has
+Remove: the reference draws it beside bundled ones too, where it cannot work. Saved presets are kept in the user state file and are
+read when the app starts, not by a session a test opens.
+
+**Proved by** the unit tests of `preset_lists.rs` and `preset_form.rs`: written, not yet run.

@@ -144,7 +144,7 @@ node	body	6		prop	domain_settings.fractions_distance	FluidDomainSettings.fractio
 node	body	6		prop	domain_settings.fractions_threshold	FluidDomainSettings.fractions_threshold	Threshold	
 subpanel	Diffusion	8	$domain_settings.domain_type == "LIQUID"	1	PHYSICS_PT_diffusion
 node	header	0		prop	domain_settings.use_diffusion	FluidDomainSettings.use_diffusion		
-node	header	0		operator	popover.FLUID_PT_presets	Presets	PRESET	#748
+node	header	0		operator	popover.FLUID_PT_presets		PRESET	
 node	body	0		column	0
 node	body	1		column	1
 node	body	2		prop	domain_settings.viscosity_base	FluidDomainSettings.viscosity_base	Base	

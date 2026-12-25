@@ -10,6 +10,7 @@ use crate::panels::enum_choices::enum_options_of;
 use crate::panels::list_site::ListSite;
 use crate::panels::panel_definition::PanelDefinition;
 use crate::panels::panel_row::PanelRow;
+use crate::panels::preset_lists::preset_list_of;
 use crate::panels::property_definitions::property_definition;
 use crate::panels::render_state_conditions::{RenderStateConditions, StateDomain};
 use crate::panels::row_availability::arriving_tooltip;
@@ -288,17 +289,11 @@ fn store_panel(tables: &mut PanelTables, open: OpenPanel) {
 }
 
 fn preset_panel_of(node: &PanelRow) -> Option<(PressedOperation, String)> {
-    let PanelRow::Property { field: path, label, control: PropertyControl::Choice { options, .. }, icon, .. } = node
-    else {
-        return None;
-    };
-    if !path.is_empty() || icon.as_deref() != Some(PRESET_LIST_ICON) {
-        return None;
-    }
+    let PanelRow::Operator { operation, label, icon, .. } = node else { return None };
+    let PressedOperation::Popover { panel } = operation else { return None };
 
-    let panel_id = options.first()?.identifier.strip_prefix(PRESET_PREFIX)?.split('.').next()?;
-
-    Some((PressedOperation::Popover { panel: panel_id.to_owned() }, label.clone()))
+    (icon.as_deref() == Some(PRESET_LIST_ICON) && preset_list_of(panel).is_some())
+        .then(|| (operation.clone(), label.clone()))
 }
 
 fn with_preset_popovers(header: Vec<PanelRow>) -> Vec<PanelRow> {
@@ -840,12 +835,15 @@ fn decimal_places_of(number_text: &str) -> u8 {
     u8::try_from(decimals).unwrap_or(u8::MAX)
 }
 
-fn preset_menu_of(options: &[ChoiceOption]) -> Option<String> {
-    let menu = options.first()?.identifier.strip_prefix(PRESET_PREFIX)?.split('.').next()?;
-    let prefix = format!("{PRESET_PREFIX}{menu}.");
-    let every_option_in_menu = options.iter().all(|option| option.identifier.starts_with(&prefix));
+fn preset_list_operation(options: &[ChoiceOption]) -> Option<PressedOperation> {
+    let listed = options.first()?.identifier.strip_prefix(PRESET_PREFIX)?.split('.').next()?;
 
-    (menu.contains(PRESET_MENU_MARK) && every_option_in_menu).then(|| menu.to_owned())
+    preset_list_of(listed)?;
+
+    Some(match listed.contains(PRESET_MENU_MARK) {
+        true => PressedOperation::Menu { menu: listed.to_owned() },
+        false => PressedOperation::Popover { panel: listed.to_owned() },
+    })
 }
 
 fn choices_node(columns: &[&str]) -> PanelRow {
@@ -863,8 +861,8 @@ fn choices_node(columns: &[&str]) -> PanelRow {
     let label = unescaped_field(columns[0]);
     let arrival = columns[2];
 
-    if let Some(preset_menu) = preset_menu_of(&options) {
-        return operator_node(PressedOperation::Menu { menu: preset_menu }, &label, optional_text(columns[1]), arrival);
+    if let Some(opens) = preset_list_operation(&options) {
+        return operator_node(opens, &label, optional_text(columns[1]), arrival);
     }
 
     let menu = PanelRow::Property {

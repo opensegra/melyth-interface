@@ -26,7 +26,7 @@ node	body	0	$settings.emit_from == "FACE" && $settings.distribution == "GRID" ||
 node	body	0	$settings.emit_from == "FACE" && $settings.distribution == "GRID" || $settings.emit_from == "VOLUME" && $settings.distribution == "GRID"	prop	settings.grid_random	ParticleSettings.grid_random	Random	
 subpanel	Hair Dynamics	-1	$settings.type == "HAIR"	1	PARTICLE_PT_hair_dynamics
 node	header	0		prop	use_hair_dynamics	ParticleSystem.use_hair_dynamics		
-node	header	0	$use_hair_dynamics	operator	popover.PARTICLE_PT_hair_dynamics_presets	Presets	PRESET	#748
+node	header	0	$use_hair_dynamics	operator	popover.PARTICLE_PT_hair_dynamics_presets		PRESET	
 node	body	0	$settings.physics_type == "NO" || !$use_hair_dynamics || $settings.child_type == "SIMPLE" || $settings.child_type == "INTERPOLATED"	label	Hair dynamics disabled
 node	body	0	$use_hair_dynamics	separator
 node	body	0	$use_hair_dynamics	column	0

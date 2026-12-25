@@ -27,6 +27,7 @@ pub struct UserState {
     pub recent_files: Vec<String>,
     pub interface_style: Option<String>,
     pub icon_set: Option<String>,
+    pub saved_presets: Option<String>,
 }
 
 impl UserState {
@@ -118,6 +119,7 @@ mod tests {
 
         state.interface_style = Some("CLASSIC".to_owned());
         state.icon_set = Some("squares".to_owned());
+        state.saved_presets = Some("{}".to_owned());
 
         write_user_state(&path, &state).expect("writes user state");
 
