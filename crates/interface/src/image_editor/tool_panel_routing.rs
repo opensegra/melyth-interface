@@ -3,20 +3,15 @@ use crate::region::draw_translation::moved_event;
 use crate::region::interface_region::InterfaceRegion;
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
-use crate::image_editor::image_area_settings::SidebarTab;
 use crate::image_editor::image_editor_region::ImageEditorRegion;
-use crate::image_editor::sidebar_layout::{shown_sidebar_tab, sidebar_body};
+use crate::image_editor::sidebar_layout::{hosts_paint_panels, sidebar_body};
 use crate::image_editor::tool_panels::{event_point, moved_command};
-use melyth_screen_values::workspace::image_editor_mode::ImageEditorMode;
 
 impl ImageEditorRegion {
     pub fn shows_tool_panels(&self) -> bool {
         let settings = &self.settings;
 
-        !self.is_uv_editor
-            && settings.shows_sidebar
-            && shown_sidebar_tab(&self.snapshot, settings) == SidebarTab::Tool
-            && settings.mode(self.snapshot.in_texture_paint) == ImageEditorMode::Paint
+        !self.is_uv_editor && settings.shows_sidebar && hosts_paint_panels(&self.snapshot, settings)
     }
 
     pub fn tool_panels_mut(&mut self) -> Option<&mut InterfaceRegion> {

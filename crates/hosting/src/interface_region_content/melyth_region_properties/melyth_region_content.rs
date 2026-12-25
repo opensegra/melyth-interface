@@ -10,8 +10,8 @@ use melyth_interface::region::brush_texture_rows::add_brush_textures;
 use melyth_interface::region::custom_property_owners::shown_property_owners;
 use melyth_interface::region::custom_property_reading::custom_properties_content;
 use melyth_interface::region::melyth_region_content::{
-    COLLECTION_FLAG_ROWS, HIDDEN_ROWS, PAINT_MODE_OWNERS, TEXTURE_OWNERS, WORLD_FAMILY, active_collection_name,
-    add_part_content, armature_edit_tool_table, grease_pencil_tool_table, paint_settings_name, part_facts_of, roots,
+    COLLECTION_FLAG_ROWS, HIDDEN_ROWS, TEXTURE_OWNERS, WORLD_FAMILY, active_collection_name, add_part_content,
+    armature_edit_tool_table, grease_pencil_tool_table, paint_owner_roots, paint_settings_name, part_facts_of, roots,
     scene_facts_of, viewport_mode_of,
 };
 use melyth_interface::region::melyth_region_data_blocks::add_data_block_choices;
@@ -25,7 +25,8 @@ use melyth_interface::region::melyth_region_physics_lists::add_physics_card_list
 use melyth_interface::region::melyth_region_previews::{PropertiesPreview, preview_picture_id};
 use melyth_interface::region::melyth_region_scene_tab_roots::scene_tab_owner_roots;
 use melyth_interface::region::melyth_region_texture_users::add_texture_users;
-use melyth_interface::region::melyth_region_widgets::add_widget_content;
+use melyth_interface::region::melyth_region_widgets::{add_widget_content, paint_mode_of};
+use melyth_interface::region::paint_curve_requests::add_paint_curves;
 use melyth_interface::region::palette_requests::add_palette;
 use melyth_interface::region::path_key_quoting::quoted;
 use melyth_interface::region::shape_key_rows::shape_key_owner_roots;
@@ -70,6 +71,9 @@ pub fn properties_content_of(
     add_data_block_choices(engine, (part, object.as_ref()), scene.as_ref(), &mut content);
     add_palette(engine, &mut content);
     add_brush_textures(engine, &mut content);
+    if let Some(paint_mode) = paint_mode_of(mode) {
+        add_paint_curves(engine, paint_mode, &mut content);
+    }
 
     let facts = object.as_ref().map(part_facts_of);
     let recorded = active_part_panel_states(facts.as_ref(), mode, engine.mode_facts().mesh_select_mode);
@@ -95,17 +99,7 @@ pub fn properties_content_of(
     ];
 
     if let Some(settings) = paint_settings_name(mode) {
-        let paint = format!("scene.tool_settings.{settings}");
-
-        owner_roots.extend(PAINT_MODE_OWNERS.iter().map(|owner| (*owner, paint.clone())));
-        owner_roots.extend([
-            ("texture:TextureSlot", format!("{paint}.brush.texture_slot")),
-            ("Brush", format!("{paint}.brush")),
-            ("BrushCurvesSculptSettings", format!("{paint}.brush.curves_sculpt_settings")),
-            ("BrushTextureSlot", format!("{paint}.brush.texture_slot")),
-            ("UnifiedPaintSettings", format!("{paint}.unified_paint_settings")),
-            ("MeshAutomaskingSettings", format!("{paint}.mesh_automasking_settings")),
-        ]);
+        owner_roots.extend(paint_owner_roots(settings));
     }
     if let Some(collection) = active_collection_name(engine) {
         let root = format!("collections[\"{}\"]", quoted(&collection));

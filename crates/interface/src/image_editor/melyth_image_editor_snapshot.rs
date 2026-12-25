@@ -60,8 +60,6 @@ use melyth_screen_values::screen_layout::other_editor::OtherEditor;
 use std::collections::HashMap;
 use std::sync::LazyLock;
 
-pub const TEXTURE_PAINT_TOOL_PANELS: &str = "tool.texture_paint";
-
 pub const RENDERING_WORKSPACE: &str = "rendering";
 
 pub const COMPOSITING_WORKSPACE: &str = "compositing";

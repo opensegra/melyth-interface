@@ -19,7 +19,7 @@ use crate::panels::modifier_command::ModifierCommand;
 use crate::panels::modifier_widget_keys::{
     CACHE_FILE_KEY, CACHE_FILE_RELOAD, CACHE_FILE_UNLINK, CACHE_LAYER_MOVE, CACHE_LAYER_REMOVE, modifier_widget_key,
 };
-use crate::panels::properties_content::StackKind;
+use crate::panels::properties_content::{PropertiesContent, StackKind};
 use crate::panels::stack_operator::{StackOperator, StackVerb};
 use crate::region::animated_action_rows::action_row_operator_request;
 use crate::region::brush_texture_rows::brush_texture_operator_request;
@@ -68,6 +68,19 @@ pub fn template_operator_request(engine: &dyn SnapshotReads, operation: &Pressed
         .or_else(|| brush_texture_operator_request(engine, operation))
 }
 
+pub fn panel_press_request(
+    engine: &dyn SnapshotReads,
+    content: &PropertiesContent,
+    operation: &PressedOperation,
+) -> Option<Action> {
+    match operation {
+        PressedOperation::RampStop { ramp, edit } => ramp_stop_request(content, ramp, *edit),
+        PressedOperation::AreaDrag(drag) => area_drag_request(content, drag),
+        PressedOperation::Template { .. } => template_operator_request(engine, operation),
+        _ => None,
+    }
+}
+
 fn press_action_of(
     engine: &dyn SnapshotReads,
     editor: &PropertiesEditor,
@@ -76,9 +89,9 @@ fn press_action_of(
     match operation {
         PressedOperation::Stack(operator) => stack_request_of(engine, editor, *operator),
         PressedOperation::Modifier(command) => modifier_command_request(engine, editor, command),
-        PressedOperation::RampStop { ramp, edit } => ramp_stop_request(editor.content(), ramp, *edit),
-        PressedOperation::AreaDrag(drag) => area_drag_request(editor.content(), drag),
-        PressedOperation::Template { .. } => template_operator_request(engine, operation),
+        PressedOperation::RampStop { .. } | PressedOperation::AreaDrag(_) | PressedOperation::Template { .. } => {
+            panel_press_request(engine, editor.content(), operation)
+        }
         PressedOperation::UnsetProperty { path } => {
             let path = parse_engine_path(path).ok()?;
 

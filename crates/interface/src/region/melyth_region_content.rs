@@ -54,6 +54,8 @@ pub const TEXTURE_OWNERS: [&str; 11] = [
 
 pub const PAINT_MODE_OWNERS: [&str; 4] = ["Paint", "Sculpt", "VertexPaint", "ImagePaint"];
 
+pub const IMAGE_PAINT_SETTINGS: &str = "image_paint";
+
 pub const HIDDEN_ROWS: [&str; 1] = ["MaterialSlot.link"];
 
 pub const COLLECTION_FLAG_ROWS: [&str; 3] = ["exclude", "holdout", "indirect_only"];
@@ -122,10 +124,26 @@ pub fn paint_settings_name(mode: ViewportMode) -> Option<&'static str> {
         ViewportMode::Sculpt => Some("sculpt"),
         ViewportMode::VertexPaint => Some("vertex_paint"),
         ViewportMode::WeightPaint => Some("weight_paint"),
-        ViewportMode::TexturePaint => Some("image_paint"),
+        ViewportMode::TexturePaint => Some(IMAGE_PAINT_SETTINGS),
         ViewportMode::SculptCurves => Some("curves_sculpt"),
         ViewportMode::Object | ViewportMode::Edit | ViewportMode::Pose => None,
     }
+}
+
+pub fn paint_owner_roots(settings: &str) -> Vec<(&'static str, String)> {
+    let paint = format!("scene.tool_settings.{settings}");
+    let mut owner_roots: Vec<(&str, String)> = PAINT_MODE_OWNERS.iter().map(|owner| (*owner, paint.clone())).collect();
+
+    owner_roots.extend([
+        ("texture:TextureSlot", format!("{paint}.brush.texture_slot")),
+        ("Brush", format!("{paint}.brush")),
+        ("BrushCurvesSculptSettings", format!("{paint}.brush.curves_sculpt_settings")),
+        ("BrushTextureSlot", format!("{paint}.brush.texture_slot")),
+        ("UnifiedPaintSettings", format!("{paint}.unified_paint_settings")),
+        ("MeshAutomaskingSettings", format!("{paint}.mesh_automasking_settings")),
+    ]);
+
+    owner_roots
 }
 
 fn panel_kind_of(object: &ObjectFacts) -> PanelObjectKind {

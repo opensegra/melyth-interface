@@ -136,6 +136,10 @@ impl InterfaceRegion {
         true
     }
 
+    pub fn content(&self) -> &PropertiesContent {
+        &self.content
+    }
+
     pub fn adopt_content(&mut self, content: &PropertiesContent) -> bool {
         if self.content.as_ref() == content {
             return false;

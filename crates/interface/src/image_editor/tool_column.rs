@@ -158,6 +158,15 @@ pub fn active_tool_title(snapshot: &ImageEditorSnapshot, settings: &ImageAreaSet
     }
 }
 
+pub fn paint_tool_icon(title: &str) -> Option<&'static str> {
+    paint_tool_groups()
+        .into_iter()
+        .flatten()
+        .flat_map(|slot| slot.members)
+        .find(|entry| entry.title == title)
+        .map(|entry| entry.icon)
+}
+
 pub fn tool_icons() -> Vec<&'static str> {
     let mut icons: Vec<&'static str> = uv_tool_groups()
         .into_iter()

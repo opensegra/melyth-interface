@@ -6,6 +6,7 @@ use melyth_interface::image_editor::image_editor_region::ImageEditorRegion;
 use melyth_interface::image_editor::image_reads::changes_patch_tool_pieces_only;
 use melyth_interface::popup::popup_identity::PopupIdentity;
 use melyth_interface::popup::popup_spec::PopupSpec;
+use melyth_interface::region::properties_press::panel_press_request;
 use melyth_interface::screen::part_region::typed_part_mut;
 use melyth_interface::screen::screen_area::ScreenArea;
 use melyth_interface::screen::screen_reply::AreaCommand;
@@ -24,6 +25,22 @@ use melyth_interface::image_editor::melyth_image_editor_snapshot::image_editor_p
 use melyth_interface::image_editor::melyth_image_editor_snapshot::image_editor_popup_spec;
 use melyth_interface::image_editor::melyth_image_editor_snapshot::start_image_editor_in_workspace;
 use melyth_interface::screen::melyth_screen_refresh::editor_area_key;
+
+fn applied_paint_panel_press(
+    area: &mut ScreenArea,
+    run: &mut AreaCommandRun<'_>,
+    operation: &PressedOperation,
+) -> bool {
+    let Some(region) = area.typed_region_mut::<ImageEditorRegion>() else { return false };
+    if !region.shows_tool_panels() {
+        return false;
+    }
+
+    let published = run.melyth.engine.published_snapshot();
+    let asked = panel_press_request(&*published, region.tool_panels.content(), operation);
+
+    asked.is_some_and(|action| run.melyth.engine.start_or_apply_action(action).is_ok())
+}
 
 pub struct ImagePartHost;
 
@@ -124,7 +141,7 @@ impl PartHost for ImagePartHost {
             PressedOperation::ImageEditor(command) => {
                 apply_image_editor_typed(run.melyth, &mut run.hosts.info_log, command.clone())
             }
-            _ => false,
+            operation => applied_paint_panel_press(area, run, operation),
         };
 
         run.outcome.adopt_applied(applied, press.operation, press.area_id);

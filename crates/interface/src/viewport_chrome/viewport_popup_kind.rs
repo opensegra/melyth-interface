@@ -211,7 +211,7 @@ pub const IMAGE_PAINT_OPTIONS: TablePopup =
 pub const IMAGE_PAINT_TILING: TablePopup =
     TablePopup { panel_id: "IMAGE_PT_tools_imagepaint_symmetry", title: "Tiling" };
 
-pub const IMAGE_PAINT_TILING_TAB: &str = "sidebar.image.paint";
+pub const IMAGE_PAINT_PANELS_TAB: &str = "sidebar.image.paint";
 
 pub const COLOR_ATTRIBUTE_SLOTS: TablePopup =
     TablePopup { panel_id: "VIEW3D_PT_slots_color_attributes", title: "Color Attributes" };

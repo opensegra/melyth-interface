@@ -13190,3 +13190,22 @@ The two brush texture slots have their own picker rows with a preview. They writ
 
 **Proved by** the unit tests of `colour_wheel_drag.rs`, `colour_wheel_painting.rs`, `palette_rows.rs` and `brush_texture_template.rs`:
 written, not yet run.
+
+## D-22458 · The Image editor's paint tab has its own panels, made for the image brush
+
+**Where:** `crates/interface/data/interface/panels/panels_sidebar.tsv` (`sidebar.image.paint`), `crates/hosting/src/interface_region_content/melyth_region_properties/image_paint_content.rs`, `crates/interface/src/region/{paint_curve_requests,palette_requests,brush_texture_rows,properties_press}.rs`, `crates/interface/src/image_editor/{sidebar_layout,tool_panel_routing,tool_column}.rs`, `crates/hosting/src/part_hosts/image_host.rs`
+
+2026-12-25: The Tool tab of the Image editor in Paint mode drew the 3D Viewport's Texture Paint panels, with the content of
+the object's mode. It was empty when the active object was not in Texture Paint, showed mesh symmetry and projection
+options that do not apply to an image, and its data-block buttons, ramp and curves did nothing. It now draws the 14
+panels of its own table, Tiling included. Their content is built for the image brush alone, whatever the object's mode,
+so the tab no longer builds the whole Properties content. `panel_press_request` is the one path for the presses of
+data-block templates, ramps and curves in the Properties editor and here.
+
+The brush's paint curve can now be chosen, added, renamed and unlinked under Stroke, in the 3D Viewport too. The curve
+picker has no fake user button, because a paint curve has no fake user flag in the engine.
+
+While an object is in another paint mode, a press on the palette, texture, ramp or curves here still edits the brush of that mode:
+the engine's actions do not name a paint mode.
+
+**Proved by** `the_image_editor_paint_panels_edit_the_image_brush_in_object_mode` (`image_paint_panels.rs`): written, not yet run.
