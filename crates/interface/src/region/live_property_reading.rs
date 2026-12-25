@@ -6,7 +6,6 @@ use crate::region::curves_brush_rows::curves_brush_property;
 use crate::region::custom_property_reading::custom_property_reading;
 use crate::region::live_property::LiveProperty;
 use crate::region::settings_row_reading::settings_row_property;
-use crate::region::shape_key_rows::shape_key_row_property;
 use melyth_action_values::io::export::property::PropertyKind;
 use melyth_action_values::io::export::property::PropertyValue;
 use melyth_action_values::io::export::property::{PropertyError, PropertyPath};
@@ -46,7 +45,6 @@ pub fn live_property_of(engine: &dyn SnapshotReads, path: &str) -> LiveProperty 
     let skipped = cpu_device_arrival_of(engine, path);
 
     let mapped = settings_row_property(engine, path)
-        .or_else(|| shape_key_row_property(engine, path))
         .or_else(|| curves_brush_property(engine, path))
         .or_else(|| annotation_property(engine, path))
         .or_else(|| custom_property_reading(engine, path));
@@ -110,7 +108,7 @@ fn control_of(reading: &PropertyReading, is_element: bool) -> Option<PropertyCon
             Some(PropertyControl::Number { minimum, maximum, step: reading.step, precision, unit, soft_range: None })
         }
         PropertyKind::Enum => Some(PropertyControl::Choice { options: offered_options_of(reading), expanded: false }),
-        PropertyKind::String if !reading.choices.is_empty() => {
+        PropertyKind::String | PropertyKind::Pointer if !reading.choices.is_empty() => {
             Some(PropertyControl::Search { options: offered_options_of(reading) })
         }
         PropertyKind::String => Some(PropertyControl::Text),

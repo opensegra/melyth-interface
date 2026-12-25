@@ -55,7 +55,11 @@ fn root_of(engine: &mut Engine, owner: &str) -> String {
 }
 
 fn edit_row(engine: &mut Engine, path: &str, edited: ShownValue) {
-    let action = property_action_of(&*engine.published_snapshot(), path, &edited, None)
+    drag_row(engine, path, edited, None);
+}
+
+fn drag_row(engine: &mut Engine, path: &str, edited: ShownValue, gesture: Option<u64>) {
+    let action = property_action_of(&*engine.published_snapshot(), path, &edited, gesture)
         .unwrap_or_else(|| panic!("`{path}` builds no action from {edited:?}"));
 
     perform(engine, action);
@@ -112,4 +116,24 @@ fn a_lattice_has_the_same_shape_key_rows_as_a_mesh() {
     );
     add_two_keys(&mut engine);
     check_rows_reach_the_active_key(&mut engine);
+}
+
+#[test]
+fn dragging_a_shape_key_value_is_one_undo_step() {
+    let mut engine = startup_engine();
+
+    add_two_keys(&mut engine);
+
+    let strength = format!("{}.value", root_of(&mut engine, "ShapeKey"));
+    let before = shown_value(&mut engine, &strength);
+
+    for dragged in [0.25, 0.5, 0.75] {
+        drag_row(&mut engine, &strength, ShownValue::Real(dragged), Some(77));
+    }
+
+    assert_eq!(shown_value(&mut engine, &strength), ShownValue::Real(0.75));
+
+    perform(&mut engine, Action::Interface(InterfaceAction::Undo));
+
+    assert_eq!(shown_value(&mut engine, &strength), before);
 }
