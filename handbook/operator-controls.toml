@@ -302,13 +302,13 @@ drawn_by = "crates/interface/src/outliner/outliner_region.rs"
 
 [[control]]
 operator = "graph.view_all"
-control = "fn view_all"
-drawn_by = "crates/interface/src/animation_editors/animation_editors_region.rs"
+control = "GRAPH_VIEW_ALL"
+drawn_by = "crates/interface/src/animation_editors/view_framing.rs"
 
 [[control]]
 operator = "nla.view_all"
-control = "fn view_all"
-drawn_by = "crates/interface/src/animation_editors/animation_editors_region.rs"
+control = "NLA_VIEW_ALL"
+drawn_by = "crates/interface/src/animation_editors/view_framing.rs"
 
 [[control]]
 operator = "view2d.pan"
@@ -792,13 +792,13 @@ drawn_by = "crates/actions/src/keymap/pressed_binding.rs"
 
 [[control]]
 operator = "nla.view_frame"
-control = "view_current_frame"
-drawn_by = "crates/interface/src/animation_editors/canvas_gestures.rs"
+control = "NLA_VIEW_FRAME"
+drawn_by = "crates/interface/src/animation_editors/view_framing.rs"
 
 [[control]]
 operator = "nla.view_selected"
-control = "view_selected_strips"
-drawn_by = "crates/interface/src/animation_editors/canvas_gestures.rs"
+control = "NLA_VIEW_SELECTED"
+drawn_by = "crates/interface/src/animation_editors/view_framing.rs"
 
 [[control]]
 operator = "paint.grab_clone"
@@ -1499,3 +1499,38 @@ drawn_by = "crates/interface/src/node_editor/region_commands.rs"
 operator = "view2d.scroller_activate"
 control = "fn takes_press"
 drawn_by = "crates/interface/src/text_editors/editor_scroll_bar.rs"
+
+[[control]]
+operator = "action.view_all"
+control = "ACTION_VIEW_ALL"
+drawn_by = "crates/interface/src/animation_editors/view_framing.rs"
+
+[[control]]
+operator = "action.view_selected"
+control = "ACTION_VIEW_SELECTED"
+drawn_by = "crates/interface/src/animation_editors/view_framing.rs"
+
+[[control]]
+operator = "action.view_frame"
+control = "ACTION_VIEW_FRAME"
+drawn_by = "crates/interface/src/animation_editors/view_framing.rs"
+
+[[control]]
+operator = "graph.view_selected"
+control = "GRAPH_VIEW_SELECTED"
+drawn_by = "crates/interface/src/animation_editors/view_framing.rs"
+
+[[control]]
+operator = "graph.view_frame"
+control = "GRAPH_VIEW_FRAME"
+drawn_by = "crates/interface/src/animation_editors/view_framing.rs"
+
+[[control]]
+operator = "anim.scene_range_frame"
+control = "ANIM_SCENE_RANGE_FRAME"
+drawn_by = "crates/interface/src/animation_editors/view_framing.rs"
+
+[[control]]
+operator = "anim.channels_view_selected"
+control = "ANIM_CHANNELS_VIEW_SELECTED"
+drawn_by = "crates/interface/src/animation_editors/view_framing.rs"

@@ -13,6 +13,7 @@ use crate::animation_editors::canvas_axes::{CanvasAxes, ValueRange};
 use crate::animation_editors::canvas_gesture::{CanvasGesture, moved_far};
 use crate::animation_editors::canvas_picking::CanvasPicker;
 use crate::animation_editors::editor_geometry::EditorGeometry;
+use crate::animation_editors::view_framing::ViewFraming;
 use crate::popup::hosted_key::HostedPopoverOpening;
 
 const SCRUB_GESTURE_BASE: u64 = 1 << 48;
@@ -102,7 +103,7 @@ impl AnimationEditorsRegion {
                     && *modifiers == KeyModifiers::default()
                     && self.editor == AnimationEditorKind::NonlinearAnimation =>
             {
-                self.view_current_frame()
+                self.reply_after_framing(ViewFraming::CurrentFrame)
             }
             RegionEvent::KeyPressed { key, modifiers }
                 if !editing_text
@@ -110,7 +111,7 @@ impl AnimationEditorsRegion {
                     && *modifiers == KeyModifiers::default()
                     && self.editor == AnimationEditorKind::NonlinearAnimation =>
             {
-                self.view_selected_strips()
+                self.reply_after_framing(ViewFraming::Selected)
             }
             RegionEvent::KeyPressed { key, modifiers }
                 if !editing_text
@@ -380,39 +381,8 @@ impl AnimationEditorsRegion {
         RegionReply { redraw: true, ..RegionReply::default() }
     }
 
-    fn view_current_frame(&mut self) -> RegionReply {
-        let geometry = self.geometry();
-        let shown = self.axes(&geometry).frames;
-        let half = 0.5 * (shown.last - shown.first);
-        let centre = self.snapshot.current_frame;
-
-        self.frames = Some(FrameRange { first: centre - half, last: centre + half });
-        self.forget_layout();
-
-        RegionReply { redraw: true, ..RegionReply::default() }
-    }
-
-    fn selected_strip_extent(&self) -> Option<(f32, f32)> {
-        let (first, last) = self
-            .snapshot
-            .channels
-            .iter()
-            .flat_map(|line| line.strips.iter())
-            .filter(|strip| strip.selected)
-            .fold((f32::MAX, f32::MIN), |(low, high), strip| (low.min(strip.start), high.max(strip.end)));
-
-        (first < last).then_some((first, last))
-    }
-
-    fn view_selected_strips(&mut self) -> RegionReply {
-        let Some((first, last)) = self.selected_strip_extent() else { return RegionReply::default() };
-
-        let margin = CHANNEL_VIEW_MARGIN * (last - first);
-
-        self.frames = Some(FrameRange { first: first - margin, last: last + margin });
-        self.forget_layout();
-
-        RegionReply { redraw: true, ..RegionReply::default() }
+    fn reply_after_framing(&mut self, framing: ViewFraming) -> RegionReply {
+        RegionReply { redraw: self.frame_view(framing), ..RegionReply::default() }
     }
 
     fn click_insert_at(&mut self, point: RegionPoint, geometry: &EditorGeometry) -> RegionReply {

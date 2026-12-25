@@ -1860,3 +1860,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22414 | Open Recent can be cleared, and web rows open Melyth's own pages | [app/melyth.md](app/melyth.md) |
 | D-22415 | Rows that set one value run as typed steps | [app/melyth.md](app/melyth.md) |
 | D-22416 | A tool row or key switches to the tool it names | [app/melyth.md](app/melyth.md) |
+| D-22417 | Animation editors frame their view through one closed list | [app/melyth.md](app/melyth.md) |

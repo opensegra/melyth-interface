@@ -347,28 +347,6 @@ impl AnimationEditorsRegion {
         self.channel_scroll_points = self.channel_scroll_points.clamp(0.0, largest);
     }
 
-    pub fn view_all(&mut self) {
-        let mut frames = opening_frames(self.snapshot.frame_start, self.snapshot.frame_end);
-        let mut wanted_values = None;
-
-        if self.editor.uses_values() {
-            let keyed = self.snapshot.curves.iter().filter(|curve| !curve.hidden).flat_map(|curve| curve.points.iter());
-            let (first, last) =
-                keyed.fold((f32::MAX, f32::MIN), |(low, high), point| (low.min(point.frame), high.max(point.frame)));
-
-            if first < last {
-                let margin = 0.1 * (last - first);
-                frames = FrameRange { first: first - margin, last: last + margin };
-            }
-
-            wanted_values = Some(fitted_values_of(&self.snapshot, Some(frames)));
-        }
-
-        self.fly_view_to(frames, wanted_values);
-        self.channel_scroll_points = 0.0;
-        self.forget_layout();
-    }
-
     pub fn fly_view_to(&mut self, frames: FrameRange, values: Option<ValueRange>) {
         let standing =
             self.frames.unwrap_or_else(|| opening_frames(self.snapshot.frame_start, self.snapshot.frame_end));

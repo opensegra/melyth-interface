@@ -12545,3 +12545,14 @@ typed property steps for the ones that belong to it. A setter row outside the li
 identity is looked up among the tools the pointer's editor shows now, so a key for a tool the mode does not have does
 nothing. A cycling key picks its own tool first, and moves to the next tool of that group only when one of the group is
 already active. Rows that set the fallback tool stay unrouted: the interface keeps no fallback tool yet.
+
+## D-22417 · Animation editors frame their view through one closed list
+**Where:** crates/interface/src/animation_editors/view_framing.rs, apps/melyth/src/interface_session/animation_framing.rs
+
+2026-12-25. Frame All, Frame Selected, Go to Current Frame, Frame Scene Range and Frame Selected Channels each name one
+entry of `ViewFraming`, and the Dope Sheet, Graph and NLA editors answer it in the region. The view belongs to the
+interface, so no engine action runs. Menu rows and keys share the same entry.
+
+Frame All now fits the keys or strips there are, and falls back to the scene range only when there are none. A single key
+is centred at the zoom already shown. Go to Current Frame keeps the shown span; the preferences that show a number of
+seconds or neighbouring keys around it are not read yet.
