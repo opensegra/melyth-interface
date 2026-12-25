@@ -22,6 +22,7 @@ pub struct PropertyAnimationFacts {
     pub keyed_now: bool,
     pub animated: bool,
     pub driven: bool,
+    pub has_copied_driver: bool,
 }
 
 impl PropertyAnimationFacts {
@@ -34,6 +35,7 @@ impl PropertyAnimationFacts {
             keyed_now: any(&[KeyState::Keyed]),
             animated: any(&[KeyState::Keyed, KeyState::Animated, KeyState::Changed]),
             driven: any(&[KeyState::Driven]),
+            has_copied_driver: false,
         }
     }
 }
@@ -42,7 +44,10 @@ pub fn property_animation_facts(engine: &dyn SnapshotReads, path: &str) -> Prope
     let Ok(parsed) = parse_engine_path(path) else { return PropertyAnimationFacts::default() };
     let states = engine.property_key_states(&parsed).unwrap_or_default();
 
-    PropertyAnimationFacts::of_states(&states, parsed.index.is_some())
+    PropertyAnimationFacts {
+        has_copied_driver: engine.has_copied_driver(),
+        ..PropertyAnimationFacts::of_states(&states, parsed.index.is_some())
+    }
 }
 
 struct SectionRows<'path> {
@@ -130,6 +135,12 @@ impl SectionRows<'_> {
         }
     }
 
+    fn add_paste_row(&mut self, facts: PropertyAnimationFacts) {
+        if facts.has_copied_driver {
+            self.add(PropertyAnimation::PasteDriver, "Paste Driver", None);
+        }
+    }
+
     fn add_driver_rows(&mut self, facts: PropertyAnimationFacts) {
         if facts.driven {
             self.begin_section();
@@ -140,7 +151,7 @@ impl SectionRows<'_> {
                 Some(REMOVE_ICON),
             );
             self.add(PropertyAnimation::CopyDriver, "Copy Driver", None);
-            self.add(PropertyAnimation::PasteDriver, "Paste Driver", None);
+            self.add_paste_row(facts);
             self.add(PropertyAnimation::CopyDriverToSelected { all: false }, "Copy Driver to Selected", None);
 
             if facts.is_element {
@@ -151,7 +162,7 @@ impl SectionRows<'_> {
         } else if !facts.animated {
             self.begin_section();
             self.add(PropertyAnimation::AddDriver, "Add Driver...", Some(DRIVER_ICON));
-            self.add(PropertyAnimation::PasteDriver, "Paste Driver", None);
+            self.add_paste_row(facts);
         } else {
             return;
         }
@@ -210,13 +221,25 @@ mod tests {
                 "Insert Keyframes",
                 "Insert Single Keyframe",
                 "Add Driver...",
-                "Paste Driver",
                 "Open Drivers Editor",
                 "Add All to Keying Set",
                 "Add Single to Keying Set",
                 "Remove from Keying Set",
             ]
         );
+    }
+
+    #[test]
+    fn paste_driver_shows_only_once_a_driver_is_copied() {
+        for state in [KeyState::None, KeyState::Driven] {
+            let still = PropertyAnimationFacts::of_states(&[state], true);
+            let copied = PropertyAnimationFacts { has_copied_driver: true, ..still };
+            let offers = |facts| {
+                property_animation_rows("scene.gravity[0]", facts).iter().any(|row| row.label == "Paste Driver")
+            };
+
+            assert!(!offers(still) && offers(copied));
+        }
     }
 
     #[test]

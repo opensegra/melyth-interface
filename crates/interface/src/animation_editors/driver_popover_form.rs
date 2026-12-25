@@ -9,10 +9,11 @@ use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface_draw::layout_tree::ChoiceOption;
 
 use crate::animation_editors::animation_editor_paths::{DRIVER_EXPRESSION, DRIVER_KIND, DRIVER_USE_SELF};
+use crate::animation_editors::driver_facts::{driver_facts_of, target_settings};
 use crate::animation_editors::editor_field_path::{DriverTargetSetting, FieldPath};
 use crate::animation_editors::editor_property::EditorProperty;
 use crate::animation_editors::melyth_animation_editors_edits::{AnimationCurveEdit, edited_curve};
-use crate::animation_editors::melyth_animation_editors_sidebar::{driver_facts_of, sidebar_choices_of, title_of};
+use crate::animation_editors::melyth_animation_editors_sidebar::{sidebar_choices_of, title_of};
 use crate::animation_editors::sidebar_facts::{DriverChoices, DriverFacts, DriverTargetFacts, DriverVariableFacts};
 use crate::popup::form_rows::{FormButton, FormOption, FormRow, FormSpec};
 use crate::popup::popup_reply::PickedValue;
@@ -26,9 +27,8 @@ const ENABLED_KEY: &str = "driver_popover.enabled";
 const ADD_VARIABLE_KEY: &str = "driver_popover.add_variable";
 const REMOVE_VARIABLE_PREFIX: &str = "driver_popover.remove_variable.";
 const SCRIPTED_KIND: &str = "scripted";
-const PATH_KINDS: [&str; 2] = ["single_property", "context_property"];
-const CHANNEL_KIND: &str = "transform_channel";
-const DISTANCE_KIND: &str = "distance";
+const FALLBACK_STEP: f64 = 0.1;
+const FALLBACK_PRECISION: u8 = 3;
 const SCENE_NAME: &str = "Scene";
 const AXES: [&str; 4] = ["X", "Y", "Z", "W"];
 const ROTATION_AXES: [&str; 4] = ["W", "X", "Y", "Z"];
@@ -85,6 +85,21 @@ fn toggle_row(key: &str, label: &str, on: bool) -> FormRow {
     FormRow::Toggle { key: key.to_owned(), label: label.to_owned(), on, enabled: true, arrives: None }
 }
 
+fn number_row(key: String, label: &str, number: f32) -> FormRow {
+    FormRow::Number {
+        key,
+        label: label.to_owned(),
+        number: f64::from(number),
+        step: FALLBACK_STEP,
+        minimum: None,
+        maximum: None,
+        integer: false,
+        precision: FALLBACK_PRECISION,
+        enabled: true,
+        arrives: None,
+    }
+}
+
 fn button_row(key: String, label: &str, closes: bool) -> FormRow {
     let button =
         FormButton { key, label: label.to_owned(), enabled: true, default: false, closes, disabled_while: None };
@@ -99,20 +114,21 @@ fn target_rows(
     facts: &DriverTargetFacts,
     choices: &DriverChoices,
 ) {
-    let key = |setting| FieldPath::Target { variable, target, setting }.path();
+    for (setting, label) in target_settings(kind, facts) {
+        let key = FieldPath::Target { variable, target, setting }.path();
 
-    rows.push(choice_row(key(DriverTargetSetting::Owner), "Object", &choices.objects, &facts.owner));
-
-    if PATH_KINDS.contains(&kind) {
-        rows.push(text_row(key(DriverTargetSetting::Path), "Path", &facts.path));
-    }
-
-    if kind == CHANNEL_KIND {
-        rows.push(choice_row(key(DriverTargetSetting::Channel), "Type", &choices.transform_channels, &facts.channel));
-    }
-
-    if kind == CHANNEL_KIND || kind == DISTANCE_KIND {
-        rows.push(choice_row(key(DriverTargetSetting::Space), "Space", &choices.transform_spaces, &facts.space));
+        rows.push(match setting {
+            DriverTargetSetting::BlockKind => choice_row(key, label, &facts.block_kinds, &facts.block_kind),
+            DriverTargetSetting::Owner => choice_row(key, label, &facts.owners, &facts.owner),
+            DriverTargetSetting::Bone => choice_row(key, label, &facts.bones, &facts.bone),
+            DriverTargetSetting::Path => text_row(key, label, &facts.path),
+            DriverTargetSetting::Channel => choice_row(key, label, &choices.transform_channels, &facts.channel),
+            DriverTargetSetting::RotationMode => choice_row(key, label, &choices.rotation_modes, &facts.rotation_mode),
+            DriverTargetSetting::Space => choice_row(key, label, &choices.transform_spaces, &facts.space),
+            DriverTargetSetting::Context => choice_row(key, label, &choices.contexts, &facts.context),
+            DriverTargetSetting::UseFallback => toggle_row(&key, label, facts.fallback.is_some()),
+            DriverTargetSetting::Fallback => number_row(key, label, facts.fallback.unwrap_or_default()),
+        });
     }
 }
 
@@ -123,6 +139,10 @@ fn variable_rows(rows: &mut Vec<FormRow>, index: usize, variable: &DriverVariabl
 
     for (target, facts) in variable.targets.iter().enumerate() {
         target_rows(rows, (index, target), &variable.kind, facts, choices);
+    }
+
+    if let Some(number) = &variable.shown_number {
+        rows.push(FormRow::Text { text: format!("Value: {number}"), secondary: true });
     }
 
     rows.push(button_row(format!("{REMOVE_VARIABLE_PREFIX}{index}"), "Remove Variable", false));
@@ -136,6 +156,10 @@ fn driver_form(driven: &str, enabled: bool, driver: &DriverFacts, choices: &Driv
         toggle_row(ENABLED_KEY, "Driver:", enabled),
         choice_row(DRIVER_KIND.to_owned(), "Type", &choices.kinds, &driver.kind),
     ];
+
+    if let Some(number) = &driver.shown_number {
+        rows.push(FormRow::Text { text: format!("Driver Value: {number}"), secondary: false });
+    }
 
     if driver.kind == SCRIPTED_KIND {
         rows.push(text_row(DRIVER_EXPRESSION.to_owned(), "Expression", &driver.expression));
@@ -160,7 +184,7 @@ fn driver_form(driven: &str, enabled: bool, driver: &DriverFacts, choices: &Driv
 
 pub fn driver_popover_form(engine: &dyn SnapshotReads, path: &str, reference: &CurveRef) -> Option<FormSpec> {
     let curve = engine.animated_curve(reference)?;
-    let driver = driver_facts_of(curve.driver.as_ref()?);
+    let driver = driver_facts_of(engine, curve.driver.as_ref()?, engine.driver_reading(reference));
     let choices = sidebar_choices_of(engine).driver;
 
     Some(driver_form(&driven_property_title(path)?, !curve.muted, &driver, &choices))
@@ -179,6 +203,7 @@ fn edited_driver_curve(curve: &FCurve, control_id: &str, picked: &PickedValue) -
         PickedValue::Flag(on) => ShownValue::Flag(*on),
         PickedValue::Choice(identifier) => ShownValue::Choice(identifier.clone()),
         PickedValue::Text(text) => ShownValue::Text(text.clone()),
+        PickedValue::Number(number) => ShownValue::Real(*number),
         _ => return None,
     };
 
@@ -241,10 +266,31 @@ mod tests {
         let path = FieldPath::Target { variable: 0, target: 0, setting: DriverTargetSetting::Path }.path();
         let channel = FieldPath::Target { variable: 0, target: 0, setting: DriverTargetSetting::Channel }.path();
         let read = driver_form("Cube", true, &driver_of("sum", "single_property"), &choices);
-        let moved = driver_form("Cube", true, &driver_of("sum", CHANNEL_KIND), &choices);
+        let moved = driver_form("Cube", true, &driver_of("sum", "transform_channel"), &choices);
 
         assert!(keys_of(&read).contains(&path.as_str()) && !keys_of(&read).contains(&channel.as_str()));
         assert!(keys_of(&moved).contains(&channel.as_str()) && !keys_of(&moved).contains(&path.as_str()));
+    }
+
+    #[test]
+    fn the_driver_and_each_variable_show_their_number() {
+        let mut driver = driver_of("sum", "single_property");
+
+        driver.shown_number = Some("2.000".to_owned());
+        driver.variables[0].shown_number = Some("1.571 (90.0\u{b0})".to_owned());
+
+        let shown = driver_form("Cube", true, &driver, &DriverChoices::default());
+        let texts: Vec<&str> = shown
+            .rows
+            .iter()
+            .filter_map(|row| match row {
+                FormRow::Text { text, .. } => Some(text.as_str()),
+                _ => None,
+            })
+            .collect();
+
+        assert!(texts.contains(&"Driver Value: 2.000"));
+        assert!(texts.contains(&"Value: 1.571 (90.0\u{b0})"));
     }
 
     #[test]

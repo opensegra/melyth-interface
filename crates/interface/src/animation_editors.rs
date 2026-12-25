@@ -21,6 +21,7 @@ mod canvas_gestures;
 mod canvas_picking;
 mod channel_list_layout;
 mod dope_sheet_canvas;
+pub mod driver_facts;
 pub mod driver_popover_form;
 pub(crate) mod editor_colours;
 pub mod editor_field_path;

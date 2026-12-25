@@ -17,9 +17,10 @@ use crate::animation_editors::animation_editor_paths::{
     STRIP_CYCLIC_TIME, STRIP_END, STRIP_EXTEND, STRIP_INERTIAL, STRIP_INFLUENCE, STRIP_MUTED, STRIP_NAME, STRIP_REPEAT,
     STRIP_REVERSED, STRIP_SCALE, STRIP_SLOT, STRIP_START, STRIP_SYNC_LENGTH, STRIP_TIME,
 };
+use crate::animation_editors::driver_facts::target_settings;
 use crate::animation_editors::editor_field_path::{DriverTargetSetting, FieldPath, ModifierOwner, ModifierSetting};
 use crate::animation_editors::sidebar_facts::{
-    ActiveStripFacts, FieldRow, FieldShown, ModifierCard, ShapeKeyFacts, SidebarFacts,
+    ActiveStripFacts, DriverTargetFacts, FieldRow, FieldShown, ModifierCard, ShapeKeyFacts, SidebarFacts,
 };
 use crate::app_windows::app_window_snapshot::{AppWindowSnapshot, ListedEntry};
 use crate::app_windows::form_table::form_of_table;
@@ -47,6 +48,7 @@ const NLA_EDITOR: &str = "editor.nla";
 const DRIVEN_SHOWN: &str = "driven.shown";
 const DRIVEN_NAME: &str = "driven.name";
 const DRIVER_SHOWN: &str = "driver.shown";
+const DRIVER_NUMBER: &str = "driver.number";
 const DRIVER_ISSUE: &str = "driver.issue";
 const DRIVER_VARIABLES: &str = "driver.variables";
 const DRIVER_ADD_VARIABLE: &str = "driver.add_variable";
@@ -175,6 +177,23 @@ fn supply_modifiers(form: &mut SidebarForm, sidebar: &SidebarFacts, owner: Modif
     form.list(&format!("{word}_modifiers"), shown);
 }
 
+fn shown_target_setting(setting: DriverTargetSetting, facts: &DriverTargetFacts) -> ShownValue {
+    let chosen = |identifier: &String| ShownValue::Choice(identifier.clone());
+
+    match setting {
+        DriverTargetSetting::BlockKind => chosen(&facts.block_kind),
+        DriverTargetSetting::Owner => chosen(&facts.owner),
+        DriverTargetSetting::Bone => chosen(&facts.bone),
+        DriverTargetSetting::Path => ShownValue::Text(facts.path.clone()),
+        DriverTargetSetting::Channel => chosen(&facts.channel),
+        DriverTargetSetting::RotationMode => chosen(&facts.rotation_mode),
+        DriverTargetSetting::Space => chosen(&facts.space),
+        DriverTargetSetting::Context => chosen(&facts.context),
+        DriverTargetSetting::UseFallback => ShownValue::Flag(facts.fallback.is_some()),
+        DriverTargetSetting::Fallback => ShownValue::Real(f64::from(facts.fallback.unwrap_or_default())),
+    }
+}
+
 fn supply_driver(form: &mut SidebarForm, sidebar: &SidebarFacts) {
     if let Some(name) = &sidebar.driven_property {
         form.text(DRIVEN_SHOWN, SHOWN);
@@ -188,6 +207,11 @@ fn supply_driver(form: &mut SidebarForm, sidebar: &SidebarFacts) {
     form.value(DRIVER_KIND, ShownValue::Choice(driver.kind.clone()));
     form.value(DRIVER_EXPRESSION, ShownValue::Text(driver.expression.clone()));
     form.value(DRIVER_USE_SELF, ShownValue::Flag(driver.use_self));
+
+    if let Some(number) = &driver.shown_number {
+        form.text(DRIVER_NUMBER, number);
+    }
+
     if let Some(issue) = &driver.issue {
         form.text(DRIVER_ISSUE, issue);
     }
@@ -205,20 +229,26 @@ fn supply_driver(form: &mut SidebarForm, sidebar: &SidebarFacts) {
         form.text(&format!("{id}.name"), &name_path);
         form.text(&format!("{id}.kind"), &kind_path);
         form.operation(&format!("{id}.remove"), AnimationEditorCommand::RemoveDriverVariable { index });
+
+        if let Some(number) = &variable.shown_number {
+            form.text(&format!("{id}.number"), number);
+        }
+
         for (target, facts) in variable.targets.iter().enumerate() {
             let target_id = format!("{id}.targets.{target}");
 
-            for (setting, word, shown) in [
-                (DriverTargetSetting::Owner, "owner", ShownValue::Choice(facts.owner.clone())),
-                (DriverTargetSetting::Path, "path", ShownValue::Text(facts.path.clone())),
-                (DriverTargetSetting::Channel, "channel", ShownValue::Choice(facts.channel.clone())),
-                (DriverTargetSetting::Space, "space", ShownValue::Choice(facts.space.clone())),
-            ] {
+            for (setting, label) in target_settings(&variable.kind, facts) {
                 let path = FieldPath::Target { variable: index, target, setting }.path();
+                let word = setting.word();
 
                 form.text(&format!("{target_id}.{word}"), &path);
-                form.value(&path, shown);
+                form.text(&format!("{target_id}.{word}_label"), label);
+                form.value(&path, shown_target_setting(setting, facts));
             }
+
+            form.options(&format!("{target_id}.block_kinds"), &facts.block_kinds);
+            form.options(&format!("{target_id}.owners"), &facts.owners);
+            form.options(&format!("{target_id}.bones"), &facts.bones);
 
             targets.push(listed_entry_of(target_id, String::new(), variable.kind.clone()));
         }
@@ -392,7 +422,8 @@ fn supply_choices(form: &mut SidebarForm, sidebar: &SidebarFacts) {
         ("modifier_types", &choices.modifier_types),
         ("driver_kinds", &choices.driver.kinds),
         ("driver_variable_kinds", &choices.driver.variable_kinds),
-        ("driver_objects", &choices.driver.objects),
+        ("driver_rotation_modes", &choices.driver.rotation_modes),
+        ("driver_contexts", &choices.driver.contexts),
         ("driver_transform_channels", &choices.driver.transform_channels),
         ("driver_transform_spaces", &choices.driver.transform_spaces),
         ("curve_colour_modes", &choices.colour_mode),

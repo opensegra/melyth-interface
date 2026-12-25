@@ -53,17 +53,33 @@ pub enum ModifierSetting {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum DriverTargetSetting {
+    BlockKind,
     Owner,
+    Bone,
     Path,
     Channel,
+    RotationMode,
     Space,
+    Context,
+    UseFallback,
+    Fallback,
 }
 
 impl DriverTargetSetting {
-    const ALL: [(DriverTargetSetting, &'static str); 4] =
-        [(Self::Owner, "owner"), (Self::Path, "path"), (Self::Channel, "channel"), (Self::Space, "space")];
+    const ALL: [(DriverTargetSetting, &'static str); 10] = [
+        (Self::BlockKind, "block_kind"),
+        (Self::Owner, "owner"),
+        (Self::Bone, "bone"),
+        (Self::Path, "path"),
+        (Self::Channel, "channel"),
+        (Self::RotationMode, "rotation_mode"),
+        (Self::Space, "space"),
+        (Self::Context, "context"),
+        (Self::UseFallback, "use_fallback"),
+        (Self::Fallback, "fallback"),
+    ];
 
-    fn word(self) -> &'static str {
+    pub fn word(self) -> &'static str {
         Self::ALL.iter().find(|(setting, _)| *setting == self).map_or("", |(_, word)| word)
     }
 

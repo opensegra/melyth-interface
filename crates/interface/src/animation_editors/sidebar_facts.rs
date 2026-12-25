@@ -131,16 +131,25 @@ pub struct ModifierCard {
 
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct DriverTargetFacts {
+    pub block_kind: String,
+    pub block_kinds: Vec<ChoiceOption>,
     pub owner: String,
+    pub owners: Vec<ChoiceOption>,
+    pub bone: String,
+    pub bones: Vec<ChoiceOption>,
     pub path: String,
     pub channel: String,
+    pub rotation_mode: String,
     pub space: String,
+    pub context: String,
+    pub fallback: Option<f32>,
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct DriverVariableFacts {
     pub name: String,
     pub kind: String,
+    pub shown_number: Option<String>,
     pub targets: Vec<DriverTargetFacts>,
 }
 
@@ -150,6 +159,7 @@ pub struct DriverFacts {
     pub expression: String,
     pub use_self: bool,
     pub issue: Option<String>,
+    pub shown_number: Option<String>,
     pub variables: Vec<DriverVariableFacts>,
 }
 
@@ -173,5 +183,6 @@ pub struct DriverChoices {
     pub variable_kinds: Vec<ChoiceOption>,
     pub transform_channels: Vec<ChoiceOption>,
     pub transform_spaces: Vec<ChoiceOption>,
-    pub objects: Vec<ChoiceOption>,
+    pub rotation_modes: Vec<ChoiceOption>,
+    pub contexts: Vec<ChoiceOption>,
 }
