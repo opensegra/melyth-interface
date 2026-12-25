@@ -62,7 +62,7 @@ pub fn ended_playback(melyth: &mut MelythEngine) -> bool {
 }
 
 pub fn started_new_project(melyth: &mut MelythEngine) -> bool {
-    let action = Action::File(FileAction::NewProject { startup: None, template: None });
+    let action = Action::File(FileAction::NewProject { startup: None, template: None, installed_template: None });
     let applied = melyth.engine.apply_action(action).is_ok();
 
     if applied {

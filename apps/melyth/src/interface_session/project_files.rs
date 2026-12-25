@@ -5,7 +5,7 @@ use melyth_action_values::operator_connection::choice::OperatorChoice;
 use melyth_action_values::operator_connection::choice_words::ChoiceWord;
 use melyth_action_values::rigging::startup_templates::BundledStartupTemplate;
 use melyth_hosting::ffi_screen::project_files::{
-    ProjectSave, saved_incremental, saved_project, saved_startup_file, started_project_from,
+    ProjectSave, saved_incremental, saved_project, saved_startup_file, started_installed_template, started_project_from,
 };
 
 const GENERAL_TEMPLATE: &str = "no_app_template";
@@ -48,7 +48,14 @@ impl InterfaceSession {
     }
 
     fn started_project(&mut self, choice: &OperatorChoice) -> bool {
-        match choice.text().as_str() {
+        let template = choice.text();
+        let installed = self.melyth.engine.installed_app_templates();
+
+        if installed.iter().any(|found| found.folder_name == template) {
+            return started_installed_template(&mut self.melyth, template);
+        }
+
+        match template.as_str() {
             "" | GENERAL_TEMPLATE => {
                 let startup = self.startup_file().filter(|path| path.exists());
 

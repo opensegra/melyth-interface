@@ -53,7 +53,13 @@ pub fn started_project_from(
     startup: Option<PathBuf>,
     template: Option<BundledStartupTemplate>,
 ) -> bool {
-    applied_action(melyth, Action::File(FileAction::NewProject { startup, template }))
+    applied_action(melyth, Action::File(FileAction::NewProject { startup, template, installed_template: None }))
+}
+
+pub fn started_installed_template(melyth: &mut MelythEngine, folder_name: String) -> bool {
+    let action = FileAction::NewProject { startup: None, template: None, installed_template: Some(folder_name) };
+
+    applied_action(melyth, Action::File(action))
 }
 
 pub fn saved_startup_file(melyth: &mut MelythEngine, path: PathBuf) -> bool {

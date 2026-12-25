@@ -407,7 +407,8 @@ The pure-Rust host: the window, its events and the run loop that drives the inte
 | `RegionProperties` | struct | apps/melyth/src/region_properties.rs |
 | `REGION_CONTROL` | const | apps/melyth/src/region_screen.rs |
 | `RegionScreen` | struct | apps/melyth/src/region_screen.rs |
-| `splash_properties` | fn | apps/melyth/src/splash_popup.rs |
+| `SplashRow` | struct | apps/melyth/src/splash_popup.rs |
+| `splash_rows` | fn | apps/melyth/src/splash_popup.rs |
 | `splash_size_points` | fn | apps/melyth/src/splash_popup.rs |
 | `splash_popup_spec` | fn | apps/melyth/src/splash_popup.rs |
 | `laid_out_splash` | fn | apps/melyth/src/splash_popup.rs |
@@ -597,6 +598,7 @@ Melyth hosting: the main-thread host that joins the interface's parts to the eng
 | `saved_project` | fn | crates/hosting/src/ffi_screen/project_files.rs |
 | `saved_incremental` | fn | crates/hosting/src/ffi_screen/project_files.rs |
 | `started_project_from` | fn | crates/hosting/src/ffi_screen/project_files.rs |
+| `started_installed_template` | fn | crates/hosting/src/ffi_screen/project_files.rs |
 | `saved_startup_file` | fn | crates/hosting/src/ffi_screen/project_files.rs |
 | `repeated_last_operation` | fn | crates/hosting/src/ffi_screen/repeated_operations.rs |
 | `repeated_recent_operation` | fn | crates/hosting/src/ffi_screen/repeated_operations.rs |
@@ -7669,6 +7671,7 @@ Melyth interface: 38 modules as one library
 | `AccessibleControl` | struct | crates/interface/src/screen/accessible_controls.rs |
 | `AccessibleControl::of_viewport` | method | crates/interface/src/screen/accessible_controls.rs |
 | `accessible_controls` | fn | crates/interface/src/screen/accessible_controls.rs |
+| `list_app_templates` | fn | crates/interface/src/screen/app_templates_menu.rs |
 | `DOCK_DEFAULT_HEIGHT_POINTS` | const | crates/interface/src/screen/area_dock.rs |
 | `DOCK_KEEPS_AREA_POINTS` | const | crates/interface/src/screen/area_dock.rs |
 | `AreaDock` | struct | crates/interface/src/screen/area_dock.rs |

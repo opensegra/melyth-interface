@@ -1,8 +1,7 @@
 use melyth_action_values::operator_connection::OperatorId;
 
 const VIEWPORT_ONLY_OPERATIONS: [&str; 1] = [OperatorId::SCREEN_REGION_QUADVIEW.idname()];
-const UNOWNED_OPERATIONS: [(&str, &str); 4] = [
-    ("TOPBAR_MT_blender", OperatorId::PREFERENCES_APP_TEMPLATE_INSTALL.idname()),
+const UNOWNED_OPERATIONS: [(&str, &str); 3] = [
     ("USERPREF_MT_save_load", "wm.read_factory_userpref.use_factory_startup_app_template_only"),
     ("TOPBAR_MT_blender_system", OperatorId::WM_DEBUG_MENU.idname()),
     ("TOPBAR_MT_blender_system", OperatorId::WM_OPERATOR_PRESETS_CLEANUP.idname()),
@@ -72,6 +71,11 @@ mod tests {
             vec!["wm.read_factory_userpref.use_factory_startup_app_template_only".to_owned()]
         );
         assert_eq!(hidden_operations_of("USERPREF_MT_view", true), Vec::<String>::new());
+    }
+
+    #[test]
+    fn the_application_menu_shows_install_application_template() {
+        assert_eq!(hidden_operations_of("TOPBAR_MT_blender", true), Vec::<String>::new());
     }
 
     #[test]

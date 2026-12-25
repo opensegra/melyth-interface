@@ -24,6 +24,7 @@ use melyth_hosting::part_hosts::properties_host::{properties_editor_of, properti
 use melyth_interface::glyph_atlas::GlyphAtlas;
 use melyth_interface::glyph_atlas::interface_font::INTERFACE_FONT_BYTES;
 use melyth_interface::hit_path::region_event::{CursorShape, KeyModifiers, RegionEvent};
+use melyth_interface::screen::app_templates_menu::list_app_templates;
 use melyth_interface::screen::melyth_popup_hosted::supply_hosted;
 use melyth_interface::screen::melyth_screen_commands::forget_window_bar_values;
 use melyth_interface::screen::melyth_screen_drop::drop_target_at;
@@ -57,7 +58,7 @@ use crate::host_shown_area::ShownArea;
 use crate::interface_session::session_dialogs::SessionDialogs;
 use crate::interface_session::session_recovery::SessionRecovery;
 use crate::interface_session::window_focus::WindowFocus;
-use crate::splash_popup::{laid_out_splash, splash_popup_spec, splash_properties, splash_size_points};
+use crate::splash_popup::{laid_out_splash, splash_popup_spec, splash_rows, splash_size_points};
 use crate::user_state::{UserState, read_default_user_state, write_default_user_state};
 use melyth_actions::render_gpu_core::camera::orbit_camera_startup::{OrbitSettings, ZoomSettings};
 use melyth_foundation::interface_theme::text_caret::note_caret_phase;

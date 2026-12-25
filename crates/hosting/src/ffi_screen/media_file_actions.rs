@@ -174,6 +174,9 @@ fn preference_action(operation: &MediaFileOperation, paths: &[String]) -> Option
             overwrite: None,
             enable_on_install: None,
         })),
+        MediaFileOperation::InstallAppTemplate => {
+            Some(Action::Extension(ExtensionAction::AppTemplateInstall { filepath, overwrite: None }))
+        }
         MediaFileOperation::InstallExtension => Some(Action::Extension(ExtensionAction::PackageInstallFiles {
             filepath,
             repo: None,
@@ -282,6 +285,7 @@ pub fn media_file_action(operation: &MediaFileOperation, paths: &[String], relat
         | MediaFileOperation::ImportImagePlanes => object_action(operation, paths),
         MediaFileOperation::InstallTheme
         | MediaFileOperation::InstallAddon
+        | MediaFileOperation::InstallAppTemplate
         | MediaFileOperation::InstallExtension
         | MediaFileOperation::InstallStudioLights { .. }
         | MediaFileOperation::SaveSystemReport => preference_action(operation, paths),
