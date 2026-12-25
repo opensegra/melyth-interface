@@ -14,6 +14,7 @@ pub mod status_bar_region;
 pub mod status_bar_shown_reads;
 pub mod status_bar_snapshot;
 pub mod transform_status_bar_hints;
+mod transform_status_hints;
 pub mod window_bar_icons;
 pub mod window_bar_operators;
 pub mod window_bar_reads;
