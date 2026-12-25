@@ -1,5 +1,6 @@
 use super::*;
 use crate::interface_session::batch_rename::BatchRenameDialog;
+use crate::interface_session::menu_search::MenuSearchDialog;
 use crate::interface_session::save_prompt::SavePrompt;
 use crate::interface_session::window_commands::WindowCommands;
 use melyth_interface::popup::popup_reply::StackReply;
@@ -9,10 +10,11 @@ pub(super) struct SessionDialogs {
     pub(super) save_prompt: SavePrompt,
     pub(super) window_commands: WindowCommands,
     pub(super) batch_rename: Option<BatchRenameDialog>,
+    pub(super) menu_search: MenuSearchDialog,
 }
 
 impl InterfaceSession {
     pub(super) fn answered_dialog(&mut self, reply: &StackReply) -> bool {
-        self.answered_save_prompt(reply) || self.answered_batch_rename(reply)
+        self.answered_save_prompt(reply) || self.answered_batch_rename(reply) || self.answered_menu_search(reply)
     }
 }

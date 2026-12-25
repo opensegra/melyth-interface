@@ -1,9 +1,9 @@
 use crate::glyph_atlas::text_measure::TextMeasure;
 use crate::hit_path::hit_list::WidgetKind;
 use crate::hit_path::region_event::{KeyModifiers, LogicalPointerButton, RegionEvent};
+use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface_draw::draw_list::RoundedCorners;
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
-use melyth_foundation::interface_draw_list::rgba::Rgba;
 
 use crate::popup::menu_accelerator_keys::assigned_accelerators;
 use crate::popup::menu_list_spec::{MenuListSpec, MenuRow, MenuSearchStart, ROW_HEIGHT_POINTS};
@@ -24,7 +24,7 @@ use crate::popup::popup_reply::{ChildPopupRequest, PickedValue, RegionPopupReply
 use crate::popup::popup_spec::PopupContent;
 
 pub const LIST_PADDING_POINTS: f32 = 0.2 * UNIT_POINTS;
-pub const MENU_SEARCH_CONTROL: &str = "menu_search";
+const MENU_SEARCH_PREFIX: &str = "menu_search.";
 pub const WHEEL_ROW_STEP_POINTS: f32 = 20.0;
 pub const PULLDOWN_BOUNDS_POINTS: f32 = 3.0 * UNIT_POINTS;
 pub const POPUP_BOUNDS_POINTS: f32 = 2.5 * UNIT_POINTS;
@@ -43,6 +43,14 @@ const SHORTCUT_GAP_POINTS: f32 = 16.0;
 pub const CLIP_ARROW_FROM_TOP_POINTS: f32 = 6.0;
 pub const CLIP_ARROW_FROM_BOTTOM_POINTS: f32 = 10.0;
 const ALT_ROW_OFFSET: usize = 10;
+
+pub fn searched_menu_control(menu: &str) -> String {
+    format!("{MENU_SEARCH_PREFIX}{menu}")
+}
+
+pub fn searched_menu_of(control_id: &str) -> Option<&str> {
+    control_id.strip_prefix(MENU_SEARCH_PREFIX)
+}
 
 pub struct MenuListRegion {
     spec: MenuListSpec,
@@ -212,6 +220,7 @@ impl MenuListRegion {
             rows: row.submenu.clone(),
             highlighted,
             search_start: self.spec.search_start,
+            searched_menu: Some(row.key.clone()),
             opened_as_submenu: true,
             ..MenuListSpec::default()
         };
@@ -249,8 +258,10 @@ impl MenuListRegion {
         RegionPopupReply::picked(row.key.clone(), picked, true)
     }
 
-    fn start_search(typed: &str) -> RegionPopupReply {
-        RegionPopupReply::picked(MENU_SEARCH_CONTROL, PickedValue::Text(typed.to_owned()), true)
+    fn start_search(&self, typed: &str) -> RegionPopupReply {
+        let Some(menu) = &self.spec.searched_menu else { return RegionPopupReply::default() };
+
+        RegionPopupReply::picked(searched_menu_control(menu), PickedValue::Text(typed.to_owned()), true)
     }
 
     pub fn respond(&mut self, event: &PopupEvent, now_seconds: f64) -> RegionPopupReply {
@@ -502,7 +513,7 @@ impl MenuListRegion {
                 Some(index) => self.choose(index, true),
                 None => RegionPopupReply::closing(),
             },
-            SPACE_KEY if plain && self.spec.search_start == Some(MenuSearchStart::Space) => Self::start_search(""),
+            SPACE_KEY if plain && self.spec.search_start == Some(MenuSearchStart::Space) => self.start_search(""),
             _ => self.press_letter(key, modifiers),
         }
     }
@@ -561,7 +572,7 @@ impl MenuListRegion {
 
         let types_to_search = self.spec.search_start == Some(MenuSearchStart::Letters);
         if types_to_search && letter.is_ascii_alphabetic() && !modifiers.option {
-            return Self::start_search(&letter.to_string());
+            return self.start_search(&letter.to_string());
         }
 
         RegionPopupReply::default()
