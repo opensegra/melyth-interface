@@ -1,6 +1,7 @@
 mod aligned_neighbours;
 pub mod bar_items;
 pub mod category_tabs;
+mod colour_wheel_painting;
 pub mod default_theme;
 mod header_number_field;
 pub mod header_side;

@@ -25,6 +25,7 @@ mod panel_tables_tests;
 const STATE_CONDITION_PREFIX: &str = "state ";
 const EXPANDED_CHOICE: &str = "expanded";
 const SEARCH_CONTROL: &str = "search";
+const WHEEL_CONTROL: &str = "wheel";
 const GRID_CHOICE_PREFIX: &str = "grid:";
 const NEVER_SHOWN_CONDITION: &str = "never";
 const DRAWN_WHEN: &str = "when";
@@ -780,6 +781,9 @@ fn with_recorded_options(control: PropertyControl, owner_property: &str) -> Prop
 fn shaped_choice(control: PropertyControl, control_kind: &str) -> PropertyControl {
     if control_kind == SEARCH_CONTROL {
         return PropertyControl::Search { options: Vec::new() };
+    }
+    if control_kind == WHEEL_CONTROL {
+        return PropertyControl::ColourWheel;
     }
 
     let options = match control {

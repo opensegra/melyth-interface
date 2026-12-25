@@ -431,7 +431,7 @@ node	body	0	1fff800000000000000000008000080	114	property	property.boundary_fallo
 node	body	0	1fff800000000000000000008000080	114	property	property.boundary_offset	Brush.boundary_offset	Boundary Origin Offset	number	0.000	
 panel	tool.sculpt	VIEW3D_PT_tools_brush_color	Color Picker	VIEW3D_PT_tools_brush_settings	0	0	1fff800000000000000000058000580	118
 node	body	0	1fff800000000000000000048000480	115	property	property.color_type	Brush.color_type	Color Type	choice	Color	
-node	body	0	1fff800000000000000000058000580	116	operator	template.color_picker	Color Picker		
+node	body	0	1fff800000000000000000058000580	116	property	property.color	Brush.color		wheel		
 node	body	0	1fff800000000000000000058000580	116	property	property.color	Brush.color	Color	number	0.000|0.000|0.000	
 node	body	0	1fff800000000000000000058000580	116	property	property.secondary_color	Brush.secondary_color	Secondary Color	number	1.000|1.000|1.000	
 node	body	0	1fff800000000000000000058000580		separator
@@ -447,7 +447,7 @@ node	body	0	1fff800000000000000000058000580	116	property	property.use_random_pre
 node	body	0	1fff800000000000000000058000580	116	property	property.value_jitter	Brush.value_jitter	Value	number	0.00	
 node	body	0	1fff800000000000000000058000580	116	property	property.use_stroke_random_val	Brush.use_stroke_random_val	Stroke Random	toggle	0	
 node	body	0	1fff800000000000000000058000580	116	property	property.use_random_press_val	Brush.use_random_press_val	Use Pressure	toggle	0	
-node	body	0	1fff800000000000000000008000080	117	operator	template.color_picker	Color Picker		
+node	body	0	1fff800000000000000000008000080	117	property	property.color	Brush.color		wheel		
 node	body	0	1fff800000000000000000008000080	117	property	property.color	Brush.color	Color	number	0.000|0.000|0.000	
 node	body	0	1fff800000000000000000008000080	117	property	property.secondary_color	Brush.secondary_color	Secondary Color	number	1.000|1.000|1.000	
 node	body	0	1fff800000000000000000008000080		separator
@@ -692,7 +692,7 @@ node	body	0	1fff800000000000000000050000500	172	operator	template.color_ramp	Col
 node	body	0	1fff800000000000000000040000400	173	property	property.secondary_color	Brush.secondary_color	Background Color	number	1.000|1.000|1.000	
 node	body	0	1fff800000000000000000040000400	173	property	property.gradient_stroke_mode	Brush.gradient_stroke_mode	Gradient Mapping	choice	Pressure	
 node	body	0	1fff800000000000000000048000480	115	property	property.color_type	Brush.color_type	Color Type	choice	Color	
-node	body	0	1fff800000000000000000058000580	116	operator	template.color_picker	Color Picker		
+node	body	0	1fff800000000000000000058000580	116	property	property.color	Brush.color		wheel		
 node	body	0	1fff800000000000000000058000580	116	property	property.color	Brush.color	Color	number	0.000|0.000|0.000	
 node	body	0	1fff800000000000000000058000580	116	property	property.secondary_color	Brush.secondary_color	Secondary Color	number	1.000|1.000|1.000	
 node	body	0	1fff800000000000000000058000580		separator
@@ -709,7 +709,7 @@ node	body	0	1fff800000000000000000058000580	116	property	property.value_jitter	B
 node	body	0	1fff800000000000000000058000580	116	property	property.use_stroke_random_val	Brush.use_stroke_random_val	Stroke Random	toggle	0	
 node	body	0	1fff800000000000000000058000580	116	property	property.use_random_press_val	Brush.use_random_press_val	Use Pressure	toggle	0	
 node	body	0	1fff800000000000000000008000080		separator
-node	body	0	1fff800000000000000000040000400	175	operator	template.color_picker	Color Picker		
+node	body	0	1fff800000000000000000040000400	175	property	property.color	Brush.color		wheel		
 node	body	0	1fff800000000000000000040000400	175	property	property.color	Brush.color	Color	number	0.000|0.000|0.000	
 node	body	0	1fff800000000000000000040000400	175	property	property.secondary_color	Brush.secondary_color	Secondary Color	number	1.000|1.000|1.000	
 node	body	0	1fff800000000000000000040000400		separator
@@ -907,7 +907,7 @@ panel	tool.vertex_paint	VIEW3D_PT_tools_brush_color	Color Picker	VIEW3D_PT_tools
 node	body	0	1fff800000000000000000050000500	172	operator	template.color_ramp	Color Ramp		
 node	body	0	1fff800000000000000000010000100	195	property	property.secondary_color	Brush.secondary_color	Background Color	number	1.000|1.000|1.000	
 node	body	0	1fff800000000000000000010000100	195	property	property.gradient_stroke_mode	Brush.gradient_stroke_mode	Gradient Mapping	choice	Pressure	
-node	body	0	1fff800000000000000000058000580	116	operator	template.color_picker	Color Picker		
+node	body	0	1fff800000000000000000058000580	116	property	property.color	Brush.color		wheel		
 node	body	0	1fff800000000000000000058000580	116	property	property.color	Brush.color	Color	number	0.000|0.000|0.000	
 node	body	0	1fff800000000000000000058000580	116	property	property.secondary_color	Brush.secondary_color	Secondary Color	number	1.000|1.000|1.000	
 node	body	0	1fff800000000000000000058000580		separator
@@ -925,7 +925,7 @@ node	body	0	1fff800000000000000000058000580	116	property	property.use_stroke_ran
 node	body	0	1fff800000000000000000058000580	116	property	property.use_random_press_val	Brush.use_random_press_val	Use Pressure	toggle	0	
 node	body	0	1fff800000000000000000008000080		separator
 node	body	0	1fff800000000000000000040000400		separator
-node	body	0	1fff800000000000000000010000100	197	operator	template.color_picker	Color Picker		
+node	body	0	1fff800000000000000000010000100	197	property	property.color	Brush.color		wheel		
 node	body	0	1fff800000000000000000010000100	197	property	property.color	Brush.color	Color	number	0.000|0.000|0.000	
 node	body	0	1fff800000000000000000010000100	197	property	property.secondary_color	Brush.secondary_color	Secondary Color	number	1.000|1.000|1.000	
 node	body	0	1fff800000000000000000010000100		separator

@@ -3,12 +3,14 @@ use crate::hit_path::menu_choice::MenuChoice;
 use crate::hit_path::region_event::{
     CursorShape, KeyModifiers, LogicalPointerButton, RegionCommand, RegionEvent, RegionReply,
 };
+use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface_draw::area_drag::{AreaDrag, AreaDragStep};
 use melyth_interface_draw::layout_tree::PropertyControl;
-use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface_draw::point_rect::PointRect;
 use melyth_interface_draw::point_rect::RegionPoint;
 
+use crate::interface_widgets::colour_wheel_drag::ColourWheelDrag;
 use crate::interface_widgets::edited_field::EditedField;
 use crate::interface_widgets::hit_lookup::{find_enabled_target_at, find_target_with_control, find_target_with_widget};
 use crate::interface_widgets::number_drag::{InterfaceNumberDrag, VECTOR_ELEMENT_STEP};
@@ -26,6 +28,7 @@ use crate::interface_widgets::text_undo_stack::TextUndoStack;
 pub struct WidgetBehaviour {
     states: WidgetStates,
     number_drag: Option<InterfaceNumberDrag>,
+    colour_drag: Option<ColourWheelDrag>,
     area_drag: Option<HeldArea>,
     edited_field: Option<EditedField>,
     undo: TextUndoStack,
@@ -64,6 +67,16 @@ impl HeldArea {
 
         RegionCommand::RunOperator { operation: drag.into() }
     }
+}
+
+fn rgba_of_shown(shown: &ShownValue) -> Rgba {
+    let channels = match shown {
+        ShownValue::Reals(channels) => channels.as_slice(),
+        _ => &[],
+    };
+    let channel = |index: usize, fallback: f32| channels.get(index).map_or(fallback, |found| *found as f32);
+
+    Rgba { red: channel(0, 0.0), green: channel(1, 0.0), blue: channel(2, 0.0), alpha: channel(3, 1.0) }
 }
 
 impl WidgetBehaviour {
@@ -153,6 +166,10 @@ impl WidgetBehaviour {
             reply.commands.push(held.command_at(point, AreaDragStep::Drag));
             return;
         }
+        if self.colour_drag.is_some() {
+            self.drag_colour(point, reply);
+            return;
+        }
         if let Some(drag) = self.number_drag.as_mut() {
             if let Some(shown) = drag.move_pointer(point, modifiers) {
                 reply.commands.push(RegionCommand::SetProperty {
@@ -183,7 +200,7 @@ impl WidgetBehaviour {
 
     fn leave_region(&mut self, reply: &mut RegionReply) {
         self.pointer = None;
-        if self.number_drag.is_some() || self.states.hovered.is_none() {
+        if self.number_drag.is_some() || self.colour_drag.is_some() || self.states.hovered.is_none() {
             return;
         }
 
@@ -203,7 +220,9 @@ impl WidgetBehaviour {
         self.pointer = Some(point);
 
         if button != LogicalPointerButton::Primary {
-            if self.number_drag.is_some() {
+            if self.colour_drag.is_some() {
+                self.cancel_colour_drag(reply);
+            } else if self.number_drag.is_some() {
                 self.cancel_number_drag(reply);
             } else if self.edited_field.is_some() {
                 self.cancel_text_editing(reply);
@@ -243,6 +262,14 @@ impl WidgetBehaviour {
             | PressBehaviour::RunOnRelease { .. }
             | PressBehaviour::ClearOnRelease { .. } => self.states.pressed = Some(target.widget),
             PressBehaviour::DragNumber => self.begin_number_drag(target, point),
+            PressBehaviour::DragColour => self.begin_colour_drag(target, point, reply),
+            PressBehaviour::PickColour { current } => {
+                reply.commands.push(RegionCommand::OpenColourPicker {
+                    control_id: target.control_id.clone(),
+                    colour: rgba_of_shown(current),
+                    below: target.rect,
+                });
+            }
             PressBehaviour::EditText => self.start_text_editing(target, reply),
             PressBehaviour::OpenMenu { options } => {
                 reply.commands.push(RegionCommand::OpenMenu {
@@ -302,6 +329,58 @@ impl WidgetBehaviour {
         self.number_drag = Some(drag);
     }
 
+    fn begin_colour_drag(&mut self, target: &HitTarget, point: RegionPoint, reply: &mut RegionReply) {
+        let gesture = self.last_gesture + 1;
+        let Some(drag) = ColourWheelDrag::begin(target, gesture) else {
+            return;
+        };
+
+        self.last_gesture = gesture;
+        self.states.pressed = Some(target.widget);
+        self.states.dragging = Some(target.widget);
+        self.colour_drag = Some(drag);
+        self.drag_colour(point, reply);
+    }
+
+    fn drag_colour(&mut self, point: RegionPoint, reply: &mut RegionReply) {
+        let Some(drag) = self.colour_drag.as_mut() else {
+            return;
+        };
+        let Some(shown) = drag.move_pointer(point) else {
+            return;
+        };
+
+        reply.commands.push(RegionCommand::SetProperty {
+            field: drag.field.clone(),
+            value: shown,
+            gesture: Some(drag.gesture),
+        });
+    }
+
+    fn end_colour_drag(&mut self, reply: &mut RegionReply) -> Option<ColourWheelDrag> {
+        let ended = self.colour_drag.take()?;
+
+        self.states.pressed = None;
+        self.states.dragging = None;
+        reply.redraw = true;
+
+        Some(ended)
+    }
+
+    fn cancel_colour_drag(&mut self, reply: &mut RegionReply) {
+        let Some(ended) = self.end_colour_drag(reply) else {
+            return;
+        };
+
+        if let Some(shown) = ended.starting_shown() {
+            reply.commands.push(RegionCommand::SetProperty {
+                field: ended.field,
+                value: shown,
+                gesture: Some(ended.gesture),
+            });
+        }
+    }
+
     fn release_pointer(
         &mut self,
         point: RegionPoint,
@@ -316,6 +395,9 @@ impl WidgetBehaviour {
 
         let clicked_at = self.clicked_point(point);
 
+        if self.end_colour_drag(reply).is_some() {
+            return;
+        }
         if let Some(drag) = self.number_drag.take() {
             self.finish_number_drag(&drag, clicked_at, hits, reply);
             return;
@@ -560,6 +642,13 @@ impl WidgetBehaviour {
     }
 
     fn press_key(&mut self, key: &str, modifiers: KeyModifiers, hits: &HitList, reply: &mut RegionReply) {
+        if self.colour_drag.is_some() {
+            if key == "escape" {
+                self.cancel_colour_drag(reply);
+            }
+
+            return;
+        }
         if self.number_drag.is_some() {
             match key {
                 "escape" => self.cancel_number_drag(reply),

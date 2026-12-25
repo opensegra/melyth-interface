@@ -6,6 +6,7 @@ use melyth_interface::panels::active_part_panel_context::{active_part_panel_stat
 use melyth_interface::panels::panel_state_context::PanelStateContext;
 use melyth_interface::panels::properties_content::PropertiesContent;
 use melyth_interface::region::animated_action_rows::add_action_rows;
+use melyth_interface::region::brush_texture_rows::add_brush_textures;
 use melyth_interface::region::custom_property_owners::shown_property_owners;
 use melyth_interface::region::custom_property_reading::custom_properties_content;
 use melyth_interface::region::melyth_region_content::{
@@ -25,6 +26,7 @@ use melyth_interface::region::melyth_region_previews::{PropertiesPreview, previe
 use melyth_interface::region::melyth_region_scene_tab_roots::scene_tab_owner_roots;
 use melyth_interface::region::melyth_region_texture_users::add_texture_users;
 use melyth_interface::region::melyth_region_widgets::add_widget_content;
+use melyth_interface::region::palette_requests::add_palette;
 use melyth_interface::region::path_key_quoting::quoted;
 use melyth_interface::region::shape_key_rows::shape_key_owner_roots;
 use melyth_interface::region::strip_modifier_content::add_strip_modifier_content;
@@ -66,6 +68,8 @@ pub fn properties_content_of(
     add_physics_card_lists(physics.part.as_ref(), &mut content);
     add_node_views(engine, part, &mut content);
     add_data_block_choices(engine, (part, object.as_ref()), scene.as_ref(), &mut content);
+    add_palette(engine, &mut content);
+    add_brush_textures(engine, &mut content);
 
     let facts = object.as_ref().map(part_facts_of);
     let recorded = active_part_panel_states(facts.as_ref(), mode, engine.mode_facts().mesh_select_mode);

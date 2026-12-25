@@ -3,6 +3,8 @@ use melyth_interface_draw::layout_tree::{ChoiceOption, PropertyControl};
 use crate::fields::panel_field::PanelField;
 use crate::hit_path::pressed_operation::PressedOperation;
 use crate::operations::row_operation::{PanelTemplate, RampEdit};
+use crate::panels::brush_texture_template::brush_texture_rows;
+use crate::panels::palette_rows::palette_template_rows;
 use crate::panels::panel_row::PanelRow;
 use crate::panels::physics_add_grid::{physics_add_grid, rigid_body_world_button};
 use crate::panels::properties_content::PropertiesContent;
@@ -87,6 +89,8 @@ pub fn template_widget_nodes(site: &TemplateSite<'_>, content: &PropertiesConten
         }
         PanelTemplate::Metadata => Some(metadata_nodes(&content.picture_metadata)),
         PanelTemplate::TextureUser => Some(texture_user_nodes(content)),
+        PanelTemplate::Palette => Some(palette_template_rows(content.palette)),
+        PanelTemplate::IdPreview => Some(brush_texture_rows(site.panel_id, content)),
         PanelTemplate::PhysicsButtons => physics_add_grid(content),
         PanelTemplate::RigidBodyWorld => rigid_body_world_button(content),
         PanelTemplate::AssetShelfPopover | PanelTemplate::ActiveToolName => {

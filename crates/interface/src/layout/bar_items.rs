@@ -286,9 +286,11 @@ impl BarTranslation<'_> {
             PropertyControl::Search { options } => {
                 HeaderItem::Menu(control.with_arrow().doing(choice_shown(path, options.clone(), shown)))
             }
-            PropertyControl::Vector { .. } | PropertyControl::IdPointer { .. } | PropertyControl::IconView { .. } => {
-                HeaderItem::Mark(control)
-            }
+            PropertyControl::Vector { .. }
+            | PropertyControl::IdPointer { .. }
+            | PropertyControl::IconView { .. }
+            | PropertyControl::ColourWheel
+            | PropertyControl::PaletteSwatch { .. } => HeaderItem::Mark(control),
         }
     }
 }

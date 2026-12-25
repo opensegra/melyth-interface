@@ -5,7 +5,6 @@ pub mod batch_rename_form;
 pub mod clear_recent_form;
 pub mod colour_picker_region;
 pub mod colour_picker_spec;
-pub mod colour_space;
 pub mod confirm_prompt_form;
 pub mod custom_property_form;
 pub mod form_readings;

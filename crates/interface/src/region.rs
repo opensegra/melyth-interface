@@ -1,6 +1,7 @@
 pub mod animated_action_rows;
 pub mod annotation_panel;
 pub mod annotation_rows;
+pub mod brush_texture_rows;
 pub mod clip_editor_rows;
 pub mod collection_exporter_rows;
 pub mod custom_property_owners;
@@ -29,6 +30,7 @@ pub mod melyth_region_texture_users;
 pub mod melyth_region_widgets;
 pub mod modifier_panel_commands;
 pub mod navigation_chrome;
+pub mod palette_requests;
 pub mod panel_engine_reads;
 pub mod path_key_quoting;
 pub mod physics_card_kind;

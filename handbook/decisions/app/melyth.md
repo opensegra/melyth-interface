@@ -13172,3 +13172,21 @@ chosen from the list; those rows stay disabled (#3151).
 The Scene tab's audio settings, active clip and Update Animation Cache, and the Node editor's Save Viewer Image and Reset Backdrop, work too.
 
 **Proved by** the unit tests of `action_template.rs` and `animated_action_rows.rs`: written, not yet run.
+
+## D-22457 · The colour wheel is a property control, and the palette and brush textures are edited in the Tool tab
+**Where:** crates/interface/src/interface_widgets/colour_wheel_drag.rs, crates/interface/src/layout/colour_wheel_painting.rs, crates/interface/src/panels/palette_rows.rs, crates/interface/src/panels/brush_texture_template.rs, crates/interface/src/region/palette_requests.rs, crates/interface/src/region/brush_texture_rows.rs, crates/interface-draw/src/hue_saturation_value.rs
+
+2026-12-25. The Tool tab and the paint context menus showed a colour picker, a palette and a texture picker that did nothing.
+
+The wheel with its brightness slider is a control of a colour property, `wheel` in the panel tables, so its drag is a property drag like a
+number's and works in every region without code of its own. The table names `Brush.color`; the shared colour takes its place when Unified
+Color is on. The drag holds hue, saturation and brightness itself, so the hue survives a pass through black. Choosing a hue on black gives the
+colour a brightness of 0.0001, or the choice would be lost. The colour popup uses the same wheel geometry.
+
+A click on a palette swatch gives the brush its colour, and Control-click edits the swatch, as in the reference. A palette shows ten
+swatches a row where the reference shows as many as fit, because a row's height is measured before its width is known.
+
+The two brush texture slots have their own picker rows with a preview. They write the slot, not the texture.
+
+**Proved by** the unit tests of `colour_wheel_drag.rs`, `colour_wheel_painting.rs`, `palette_rows.rs` and `brush_texture_template.rs`:
+written, not yet run.

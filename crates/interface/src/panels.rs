@@ -1,5 +1,6 @@
 pub mod action_template;
 pub mod active_part_panel_context;
+pub mod brush_texture_template;
 pub mod collapsed_menus_icon;
 pub mod condition_clause;
 pub mod content_panels;
@@ -30,6 +31,7 @@ pub mod node_modifier_keys;
 pub mod node_modifier_panel;
 pub mod node_view_rows;
 pub mod operator_row_facts;
+pub mod palette_rows;
 pub mod panel_definition;
 pub mod panel_property_split;
 pub mod panel_property_split_row;

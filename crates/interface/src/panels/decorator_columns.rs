@@ -10,7 +10,13 @@ pub fn with_decorator_columns(nodes: Vec<PanelRow>, content: &PropertiesContent)
 }
 
 fn is_animatable(control: &PropertyControl) -> bool {
-    !matches!(control, PropertyControl::Text | PropertyControl::IdPointer { .. })
+    !matches!(
+        control,
+        PropertyControl::Text
+            | PropertyControl::IdPointer { .. }
+            | PropertyControl::ColourWheel
+            | PropertyControl::PaletteSwatch { .. }
+    )
 }
 
 fn decorator_of_row(path: &str, control: &PropertyControl, enabled: bool, content: &PropertiesContent) -> PanelRow {
