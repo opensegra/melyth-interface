@@ -6648,7 +6648,7 @@ Melyth interface: 38 modules as one library
 | `pixel` | fn | crates/interface/src/reference_editor/melyth_reference_editor_snapshot.rs |
 | `reference_pictures` | fn | crates/interface/src/reference_editor/melyth_reference_editor_snapshot.rs |
 | `references_shown` | fn | crates/interface/src/reference_editor/melyth_reference_editor_snapshot.rs |
-| `outline_of` | fn | crates/interface/src/reference_editor/melyth_reference_editor_snapshot.rs |
+| `outline_shown` | fn | crates/interface/src/reference_editor/melyth_reference_editor_snapshot.rs |
 | `part_shown` | fn | crates/interface/src/reference_editor/melyth_reference_editor_snapshot.rs |
 | `fill_outlines` | fn | crates/interface/src/reference_editor/melyth_reference_editor_snapshot.rs |
 | `fill_skeleton` | fn | crates/interface/src/reference_editor/melyth_reference_editor_snapshot.rs |

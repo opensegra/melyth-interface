@@ -17,7 +17,7 @@ use melyth_operators::session_preset_core::l16_body_physics::{
     BodyMeasurementSheet, PhysicsIntentDials, PhysicsRealMaterial, evaluate_physics_intent, solve_body_measurements,
 };
 use melyth_operators::session_preset_core::l16_material_presets::{PrincipledPresetKind, principled_preset_values};
-use melyth_operators::session_preset_core::l16_reference_parts::ReferenceSheetViewKind;
+use melyth_action_values::document::reference_parts::ReferenceSheetViewKind;
 
 fn apply(engine: &mut Engine, action: Action) {
     apply_action(engine, ActionContext { window: None, source: Source::User }, action)

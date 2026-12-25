@@ -16,9 +16,9 @@ use crate::reference_editor::reference_command::{OutlineTarget, ReferenceCommand
 use crate::reference_editor::reference_snapshot::{OutlinePoint, PixelPoint};
 
 use melyth_actions::press_plan::PressPlan;
-use melyth_io_core::project_values_settings_core_export::editable_placement::EditablePlacement;
+use melyth_action_values::document::editable_placement::EditablePlacement;
 use melyth_actions::operator_ids::Action;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 pub enum ReferencePress {
@@ -55,7 +55,7 @@ fn set_placement_plan(
     flip: bool,
     gesture: Option<u64>,
 ) -> PressPlan {
-    let Some(found) = engine.project().references().by_id(ReferenceId(reference)) else {
+    let Some(found) = engine.reference(ReferenceId(reference)) else {
         return PressPlan::default();
     };
 

@@ -4,10 +4,9 @@ use melyth_action_values::data_keys::data_field::DataField;
 use melyth_action_values::data_keys::key_field::FieldKey;
 use melyth_action_values::document::part::id::PartId;
 use melyth_actions::workflow::WorkflowAction;
-use melyth_document_tools::model::other::Project;
 use melyth_actions::operator_ids::Action;
-use melyth_operators::session_preset_core::l16_reference_parts::{
-    PartSpecCategory, PartSpecEntry, PartSpecStatus, palette_spec_for, part_status_of,
+use melyth_action_values::document::reference_parts::{
+    PartSpecCategory, PartSpecEntry, PartSpecStatus, palette_spec_for,
 };
 use serde::{Deserialize, Serialize};
 
@@ -58,13 +57,13 @@ impl PartsListPanelState {
         Some(Action::Workflow(WorkflowAction::AdvancePartStatus { part: Some(part) }))
     }
 
-    pub fn adopt_statuses(&mut self, project: &Project) -> bool {
+    pub fn adopt_statuses(&mut self, status_of: impl Fn(PartId) -> PartSpecStatus) -> bool {
         let mut changed = false;
 
         for (entry, part) in self.items.iter_mut().zip(self.bound_parts.iter().copied()) {
             let Some(part) = part else { continue };
 
-            let status = part_status_of(project, part);
+            let status = status_of(part);
 
             if entry.status != status {
                 entry.status = status;
@@ -89,8 +88,12 @@ impl PartsListPanelState {
         changed.changed.iter().any(|written| reads.iter().any(|read| written.reaches(*read)))
     }
 
-    pub fn adopt_statuses_if_reached(&mut self, project: &Project, changed: &ChangedData) -> bool {
-        self.is_reached_by(changed) && self.adopt_statuses(project)
+    pub fn adopt_statuses_if_reached(
+        &mut self,
+        status_of: impl Fn(PartId) -> PartSpecStatus,
+        changed: &ChangedData,
+    ) -> bool {
+        self.is_reached_by(changed) && self.adopt_statuses(status_of)
     }
 
     pub fn add_bound_from_palette(&mut self, palette_id: &str, part: PartId) -> bool {
@@ -195,7 +198,7 @@ mod tests {
 
         panel.add_bound_from_palette("shirt", PartId(7));
 
-        assert!(!panel.adopt_statuses_if_reached(&Project::default(), &ChangedData::default()));
+        assert!(!panel.adopt_statuses_if_reached(|_| PartSpecStatus::Traced, &ChangedData::default()));
         assert_eq!(panel.items[0].status, PartSpecStatus::Pending);
     }
 }
