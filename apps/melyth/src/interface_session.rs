@@ -118,6 +118,7 @@ mod first_person;
 mod icon_supply;
 mod interface_choice;
 pub mod key_route;
+mod menu_search;
 mod modal_status;
 mod modal_transform;
 mod operator_outcomes;

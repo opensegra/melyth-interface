@@ -2167,3 +2167,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22410 | Commands that cannot be taken back ask first, in the words the engine records | [app/melyth.md](app/melyth.md) |
 | D-22411 | The Window menu goes full screen and saves screenshots | [app/melyth.md](app/melyth.md) |
 | D-22412 | Edit > Batch Rename opens its dialog | [app/melyth.md](app/melyth.md) |
+| D-22413 | Menu Search finds a command by typing | [app/melyth.md](app/melyth.md) |

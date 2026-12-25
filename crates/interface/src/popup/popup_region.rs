@@ -8,6 +8,7 @@ use crate::popup::hosted_region::HostedRegion;
 use crate::popup::icon_grid_region::IconGridRegion;
 use crate::popup::menu_list_region::MenuListRegion;
 use crate::popup::menu_list_spec::ROW_HEIGHT_POINTS;
+use crate::popup::menu_search_region::MenuSearchRegion;
 use crate::popup::pie_menu_region::PieMenuRegion;
 use crate::popup::popup_event::PopupEvent;
 use crate::popup::popup_geometry::{PopupPlacement, allowed_area, centre_of, menu_back_corners, place_popup};
@@ -56,6 +57,7 @@ impl DismissRules {
 pub enum PopupRegion {
     PieMenu(PieMenuRegion),
     MenuList(MenuListRegion),
+    MenuSearch(MenuSearchRegion),
     IconGrid(IconGridRegion),
     Form(FormRegion),
     TextBubble(TextBubbleRegion),
@@ -113,6 +115,12 @@ impl PopupRegion {
 
                 OpenedRegion { region: Self::MenuList(region), rect, rules: DismissRules::MODAL }
             }
+            PopupContent::MenuSearch(spec) => {
+                let region = MenuSearchRegion::new(spec);
+                let rect = placed(place, region.size_points(), region.field_centre());
+
+                OpenedRegion { region: Self::MenuSearch(region), rect, rules: DismissRules::MODAL }
+            }
             PopupContent::IconGrid(spec) => {
                 let region = IconGridRegion::new(spec);
                 let rect = placed(place, region.size_points(), origin);
@@ -162,6 +170,7 @@ impl PopupRegion {
         match self {
             Self::PieMenu(region) => region.laid_out(atlas),
             Self::MenuList(region) => region.laid_out(atlas),
+            Self::MenuSearch(region) => region.laid_out(atlas),
             Self::IconGrid(region) => region.laid_out(atlas),
             Self::Form(region) => region.laid_out(atlas),
             Self::TextBubble(region) => region.laid_out(atlas),
@@ -176,6 +185,7 @@ impl PopupRegion {
         match self {
             Self::PieMenu(region) => region.respond(event, now_seconds),
             Self::MenuList(region) => region.respond(event, now_seconds),
+            Self::MenuSearch(region) => region.respond(event),
             Self::IconGrid(region) => region.respond(event),
             Self::Form(region) => region.respond(event),
             Self::TextBubble(_) => RegionPopupReply::default(),
