@@ -682,7 +682,7 @@ impl InterfaceSession {
     }
 
     pub fn start_control(&mut self, dir: &std::path::Path) -> std::io::Result<()> {
-        self.control.start(dir)
+        self.control.start(&mut self.melyth, dir)
     }
 
     pub fn poll_control(&mut self) -> bool {

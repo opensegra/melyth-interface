@@ -97,29 +97,6 @@ pub fn driver_reference_of(engine: &dyn SnapshotReads, path: &str) -> Option<Cur
     is_driven.then_some(reference)
 }
 
-fn span_around(points: impl Iterator<Item = [f32; 2]>) -> Option<CurveSpan> {
-    points.fold(None, |span: Option<CurveSpan>, [frame, height]| {
-        let found = span.unwrap_or(CurveSpan { frames: [frame; 2], values: [height; 2] });
-
-        Some(CurveSpan {
-            frames: [found.frames[0].min(frame), found.frames[1].max(frame)],
-            values: [found.values[0].min(height), found.values[1].max(height)],
-        })
-    })
-}
-
-pub fn property_curve_span(engine: &dyn SnapshotReads, path: &str, all: bool) -> Option<CurveSpan> {
-    let parsed = parse_engine_path(path).ok()?;
-    let animation = engine.animation_data(owner_of(engine, &parsed.root)?)?;
-    let slot = engine.action(animation.action?)?.slot(animation.slot?)?;
-    let property = parsed.attributes.join(".");
-    let element = element_of(&parsed).filter(|_| !all);
-    let shown =
-        slot.curves.iter().filter(|curve| curve.path == property && element.is_none_or(|index| curve.index == index));
-
-    span_around(shown.flat_map(|curve| &curve.keys).flat_map(|key| [key.point, key.left, key.right]))
-}
-
 pub fn property_animation_action(path: &str, edit: PropertyAnimation) -> Option<AnimationAction> {
     let parsed = parse_engine_path(path).ok()?;
     let path = parsed.to_string();
@@ -164,13 +141,5 @@ mod tests {
 
             assert_eq!(target, KeyTarget::Property { path: LOCATION_Z.to_owned(), all });
         }
-    }
-
-    #[test]
-    fn a_span_covers_every_key_with_its_handles() {
-        let span = span_around([[1.0, 5.0], [-2.0, 0.0], [10.0, 7.5]].into_iter());
-
-        assert_eq!(span, Some(CurveSpan { frames: [-2.0, 10.0], values: [0.0, 7.5] }));
-        assert_eq!(span_around(std::iter::empty()), None);
     }
 }

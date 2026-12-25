@@ -55,6 +55,7 @@ melyth-json-edge.workspace = true
 melyth-engine-session.workspace = true
 melyth-screen-values.workspace = true
 melyth-action-values.workspace = true
+melyth-actions-core.workspace = true
 melyth-control.workspace = true
 melyth-engine-rpc.workspace = true
 melyth-screen.workspace = true
