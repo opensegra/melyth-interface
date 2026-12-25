@@ -15,8 +15,8 @@ use crate::viewport_chrome::table_popup::TablePopup;
 use crate::viewport_chrome::viewport_chrome_snapshot::ViewportChromeSnapshot;
 use crate::viewport_chrome::viewport_panels_snapshot::ViewportPanelsSnapshot;
 use crate::viewport_chrome::viewport_popup_kind::{
-    STROKE_AUTOMASKING, STROKE_LAYERS, STROKE_LOCK, STROKE_MATERIALS, STROKE_MULTI_FRAME, STROKE_PLACEMENT,
-    ViewportPopup,
+    STROKE_AUTOMASKING, STROKE_COLOR, STROKE_LAYERS, STROKE_LOCK, STROKE_MATERIALS, STROKE_MULTI_FRAME,
+    STROKE_PLACEMENT, STROKE_THICKNESS, ViewportPopup,
 };
 
 pub const STROKE_PLACEMENT_PATH: &str = "scene.tool_settings.gpencil_stroke_placement_view3d";
@@ -63,11 +63,14 @@ pub fn stroke_setting_path(field: &str) -> String {
 
 pub fn stroke_header_popups_of(mode: ChromeMode) -> Vec<TablePopup> {
     match mode {
-        ChromeMode::PaintGreasePencil => vec![STROKE_PLACEMENT, STROKE_LOCK, STROKE_LAYERS, STROKE_MATERIALS],
+        ChromeMode::PaintGreasePencil => {
+            vec![STROKE_PLACEMENT, STROKE_LOCK, STROKE_LAYERS, STROKE_MATERIALS, STROKE_THICKNESS, STROKE_COLOR]
+        }
         ChromeMode::SculptGreasePencil => {
             vec![STROKE_LOCK, STROKE_LAYERS, STROKE_AUTOMASKING, STROKE_MULTI_FRAME]
         }
-        ChromeMode::WeightGreasePencil | ChromeMode::VertexGreasePencil => vec![STROKE_LAYERS, STROKE_MULTI_FRAME],
+        ChromeMode::WeightGreasePencil => vec![STROKE_LAYERS, STROKE_MULTI_FRAME],
+        ChromeMode::VertexGreasePencil => vec![STROKE_LAYERS, STROKE_MULTI_FRAME, STROKE_COLOR],
         ChromeMode::Edit => vec![STROKE_MULTI_FRAME],
         ChromeMode::Object
         | ChromeMode::Sculpt

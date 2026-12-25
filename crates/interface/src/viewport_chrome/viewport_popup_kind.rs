@@ -130,7 +130,7 @@ pub const DECLARED_WIDTH_UNITS: [(&str, f32); 24] = [
     ("VIEW3D_PT_transform_orientations", 8.0),
 ];
 
-pub const TABLE_POPUPS: [TablePopup; 39] = [
+pub const TABLE_POPUPS: [TablePopup; 41] = [
     TEXTURE_PAINT_MASKING,
     COLOR_ATTRIBUTE_SLOTS,
     VERTEX_GROUP_SLOTS,
@@ -170,6 +170,8 @@ pub const TABLE_POPUPS: [TablePopup; 39] = [
     STROKE_AUTOMASKING,
     STROKE_LAYERS,
     STROKE_MATERIALS,
+    STROKE_THICKNESS,
+    STROKE_COLOR,
 ];
 
 pub const TOOL_HEADER_PANEL_ID: &str = "VIEW3D_PT_tools_active";
@@ -265,6 +267,12 @@ pub const STROKE_AUTOMASKING: TablePopup =
     TablePopup { panel_id: "VIEW3D_PT_grease_pencil_sculpt_automasking", title: "Auto-Masking" };
 
 pub const STROKE_LAYERS: TablePopup = TablePopup { panel_id: "TOPBAR_PT_grease_pencil_layers", title: "Layers" };
+
+pub const STROKE_THICKNESS: TablePopup =
+    TablePopup { panel_id: "TOPBAR_PT_gpencil_primitive", title: "Thickness Profile" };
+
+pub const STROKE_COLOR: TablePopup =
+    TablePopup { panel_id: "TOPBAR_PT_grease_pencil_vertex_color", title: "Color Attribute" };
 
 pub const STROKE_MATERIALS: TablePopup =
     TablePopup { panel_id: "TOPBAR_PT_grease_pencil_materials", title: "Materials" };

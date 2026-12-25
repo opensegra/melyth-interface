@@ -194,7 +194,7 @@ node	body	1	when		property	property.use_box_clip	RegionView3D.use_box_clip	Clip 
 panel	sidebar.view	VIEW3D_PT_grease_pencil	Annotations		1	0		
 node	header	0	when Space.type != "VIEW_3D" && Space.type != "TOPBAR" && Space.type != "SEQUENCE_EDITOR" && Space.type != "IMAGE_EDITOR" && Space.type != "NODE_EDITOR" && Space.type != "PROPERTIES"		property	property.show_annotation	SpaceClipEditor.show_annotation		toggle	1	
 node	body	0	when Space.type == "CLIP_EDITOR"		property	property.annotation_source	SpaceClipEditor.annotation_source	Annotation Source	expanded	Clip	
-node	body	0			operator	template.ID	Data-Block		#158
+node	body	0			operator	template.ID	Data-Block		
 node	body	0	when context.annotation_data_owner && context.annotation_data && Annotation.layers		list	layers		3
 node	body	0	when context.annotation_data_owner && context.annotation_data && Annotation.layers		operator	gpencil.layer_annotation_add		ADD	
 node	body	0	when context.annotation_data_owner && context.annotation_data && Annotation.layers		operator	gpencil.layer_annotation_remove		REMOVE	

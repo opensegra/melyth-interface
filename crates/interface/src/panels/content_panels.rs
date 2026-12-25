@@ -25,6 +25,7 @@ use crate::panels::stack_panels::{rooted_path, stack_panels};
 use crate::panels::template_widgets::{TemplateSite, template_widget_nodes};
 use crate::panels::transform_lock_rows::with_lock_columns;
 
+const MATERIAL_FAMILY: &str = "material";
 const SHAPE_KEY_LIST: &str = "shape_keys";
 const SHAPE_KEY_TITLE: &str = "Shape Keys";
 const BONE_CONSTRAINTS_TAB: &str = "bone_constraints";
@@ -45,8 +46,12 @@ const BOUND_TEMPLATES: [(&str, &str, &str, &str, &str); 7] = [
     ("DATA_PT_font", "Bold & Italic", "font", "Curve", "font_bold_italic"),
     ("PARTICLE_PT_context_particles", "", "particle", "ParticleSystem", "settings"),
 ];
-const BRUSH_BLOCK_PANELS: [(&str, &str); 4] = [
+const BRUSH_BLOCK_PANELS: [(&str, &str); 8] = [
+    ("TOPBAR_PT_grease_pencil_vertex_color", PALETTE_FAMILY),
     ("VIEW3D_PT_tools_brush_swatches", PALETTE_FAMILY),
+    ("VIEW3D_PT_tools_grease_pencil_brush_vertex_palette", PALETTE_FAMILY),
+    ("VIEW3D_PT_tools_grease_pencil_v3_brush_mix_palette", PALETTE_FAMILY),
+    ("VIEW3D_PT_tools_grease_pencil_v3_brush_settings", MATERIAL_FAMILY),
     ("IMAGE_PT_paint_swatches", PALETTE_FAMILY),
     ("VIEW3D_PT_tools_brush_stroke", PAINT_CURVE_FAMILY),
     ("IMAGE_PT_paint_stroke", PAINT_CURVE_FAMILY),

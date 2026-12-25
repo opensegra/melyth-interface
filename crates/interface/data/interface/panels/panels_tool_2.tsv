@@ -195,21 +195,26 @@ panel	tool.weight_paint	WORKSPACE_PT_custom_props	Custom Properties	WORKSPACE_PT
 node	body	0			operator	wm.properties_add.workspace	New		
 panel	tool.grease_pencil_paint	VIEW3D_PT_tools_grease_pencil_v3_brush_select	Brush Asset		0	0		
 panel	tool.grease_pencil_paint	VIEW3D_PT_tools_grease_pencil_v3_brush_settings	Brush Settings		1	0		
-node	header	0			choices	Brush Presets	PRESET	#158
-node	body	0	when Brush.gpencil_brush_type == "DRAW" || Brush.gpencil_brush_type == "FILL"		operator	template.ID	Data-Block		#158
-node	body	0	when Brush.gpencil_brush_type == "DRAW" || Brush.gpencil_brush_type == "FILL"		property	property.use_material_pin		Pin Material	toggle	0	#158
+node	header	0			operator	popover.VIEW3D_PT_gpencil_brush_presets	Brush Presets	PRESET	
+node	body	0	when Brush.gpencil_brush_type == "DRAW" && !BrushGpencilSettings.use_material_pin || Brush.gpencil_brush_type == "FILL" && !BrushGpencilSettings.use_material_pin		enabled	BrushGpencilSettings.use_material_pin
+node	body	1	when Brush.gpencil_brush_type == "DRAW" && !BrushGpencilSettings.use_material_pin || Brush.gpencil_brush_type == "FILL" && !BrushGpencilSettings.use_material_pin		operator	template.ID	Data-Block		
+node	body	0	when Brush.gpencil_brush_type == "DRAW" && BrushGpencilSettings.use_material_pin || Brush.gpencil_brush_type == "FILL" && BrushGpencilSettings.use_material_pin		property	property.material	BrushGpencilSettings.material	Material	reference		
+node	body	0	when Brush.gpencil_brush_type == "DRAW" || Brush.gpencil_brush_type == "FILL"		property	property.use_material_pin	BrushGpencilSettings.use_material_pin	Pin Material	toggle	0	
 node	body	0	when Brush.gpencil_brush_type == "DRAW" && Brush.use_locked_size == "SCENE"		property	property.unprojected_size	Brush.unprojected_size	Size	number	0.050	
 node	body	0	when Brush.gpencil_brush_type == "DRAW" && Brush.use_locked_size != "SCENE" || Brush.gpencil_brush_type == "ERASE" || Brush.gpencil_brush_type == "TINT"		property	property.size	Brush.size	Size	number	70	
 node	body	0	when Brush.gpencil_brush_type != "FILL"		property	property.use_pressure_size	Brush.use_pressure_size	Size Pressure	toggle	0	
-node	body	0	when Brush.gpencil_brush_type != "FILL"		property	property.show_size_curve		Show Size Curve	toggle	0	#158
-node	body	0	when Brush.gpencil_brush_type != "FILL"		operator	template.curve_mapping	Curve Mapping		#158
+node	body	0	when Brush.gpencil_brush_type != "FILL"		property	property.show_size_curve	Paint.show_size_curve	Show Size Curve	toggle	0	
+node	body	0	when Brush.gpencil_brush_type != "FILL" && Paint.show_size_curve		active	Brush.use_pressure_size
+node	body	1	when Brush.gpencil_brush_type != "FILL" && Paint.show_size_curve		operator	template.curve_mapping	Curve Mapping		
 node	body	0	when Brush.gpencil_brush_type != "FILL"		property	property.strength	Brush.strength	Strength	number	1.000	
 node	body	0	when Brush.gpencil_brush_type != "FILL"		property	property.use_pressure_strength	Brush.use_pressure_strength	Strength Pressure	toggle	1	
-node	body	0	when Brush.gpencil_brush_type != "FILL"		property	property.show_strength_curve		Show Strength Curve	toggle	0	#158
-node	body	0	when Brush.gpencil_brush_type == "DRAW"		property	property.subdivision		Subdivisions	number	3	#158
-node	body	0	when Brush.gpencil_brush_type == "DRAW"		property	property.stroke_type		Stroke Mode	choice	STROKE	#158
+node	body	0	when Brush.gpencil_brush_type != "FILL"		property	property.show_strength_curve	Paint.show_strength_curve	Show Strength Curve	toggle	0	
+node	body	0	when Brush.gpencil_brush_type != "FILL" && Paint.show_strength_curve		active	Brush.use_pressure_strength
+node	body	1	when Brush.gpencil_brush_type != "FILL" && Paint.show_strength_curve		operator	template.curve_mapping	Curve Mapping		
+node	body	0	when Brush.gpencil_brush_type == "DRAW"		property	property.stroke_type	BrushGpencilSettings.stroke_type	Stroke Mode	choice	STROKE	
 node	body	0	when Brush.gpencil_brush_type == "DRAW"		property	property.caps_type	BrushGpencilSettings.caps_type	Caps Type	choice	ROUND	
-node	body	0	when Brush.gpencil_brush_type == "DRAW"		property	property.use_thickness_curve		Use Curve	toggle	0	#158
+node	body	0	when context.shape_tool		property	property.use_thickness_curve	GPencilSculptSettings.use_thickness_curve	Use Thickness Profile	toggle	0	
+node	body	0	when context.shape_tool && GPencilSculptSettings.use_thickness_curve		operator	template.curve_mapping	Curve Mapping		
 node	body	0	when Brush.gpencil_brush_type == "FILL"		property	property.fill_direction	BrushGpencilSettings.fill_direction	Direction	expanded	NORMAL	
 node	body	0	when Brush.gpencil_brush_type == "FILL" && BrushGpencilSettings.fill_solver == "PIXEL"		property	property.fill_factor	BrushGpencilSettings.fill_factor	Precision	number	0.000	
 node	body	0	when Brush.gpencil_brush_type == "FILL" && BrushGpencilSettings.fill_solver == "PIXEL"		property	property.dilate	BrushGpencilSettings.dilate	Dilate/Contract	number	1	
@@ -271,7 +276,8 @@ node	body	1			property	property.use_trim	BrushGpencilSettings.use_trim	Trim Stro
 node	body	0			separator
 node	body	0	when		active	BrushGpencilSettings.use_settings_postprocess
 node	body	1			property	property.use_settings_outline	BrushGpencilSettings.use_settings_outline	Outline	toggle	0	
-node	body	0			property	property.material_alt		Material	reference		#158
+node	body	0	when		active	BrushGpencilSettings.use_settings_postprocess && BrushGpencilSettings.use_settings_outline
+node	body	1			property	property.material_alt	BrushGpencilSettings.material_alt	Material	reference		
 node	body	0	when		active	BrushGpencilSettings.use_settings_postprocess && BrushGpencilSettings.use_settings_outline
 node	body	1			property	property.outline_thickness_factor	BrushGpencilSettings.outline_thickness_factor	Thickness	number	0.000	
 node	body	0			separator
@@ -287,21 +293,24 @@ node	body	0	when		active	BrushGpencilSettings.use_settings_random
 node	body	1			property	property.use_stroke_random_radius	BrushGpencilSettings.use_stroke_random_radius	Stroke Random	toggle	0		GP_SELECT_STROKES
 node	body	0	when		active	BrushGpencilSettings.use_settings_random
 node	body	1			property	property.use_random_press_radius	BrushGpencilSettings.use_random_press_radius	Use Pressure	toggle	0		STYLUS_PRESSURE
-node	body	0	when BrushGpencilSettings.use_random_press_radius		operator	template.curve_mapping	Curve Mapping		#158
+node	body	0	when BrushGpencilSettings.use_random_press_radius		active	BrushGpencilSettings.use_settings_random
+node	body	1	when BrushGpencilSettings.use_random_press_radius		operator	template.curve_mapping	Curve Mapping		
 node	body	0	when		active	BrushGpencilSettings.use_settings_random
 node	body	1			property	property.random_strength	BrushGpencilSettings.random_strength	Strength	number	0.000	
 node	body	0	when		active	BrushGpencilSettings.use_settings_random
 node	body	1			property	property.use_stroke_random_strength	BrushGpencilSettings.use_stroke_random_strength	Stroke Random	toggle	0		GP_SELECT_STROKES
 node	body	0	when		active	BrushGpencilSettings.use_settings_random
 node	body	1			property	property.use_random_press_strength	BrushGpencilSettings.use_random_press_strength	Use Pressure	toggle	0		STYLUS_PRESSURE
-node	body	0	when BrushGpencilSettings.use_random_press_strength		operator	template.curve_mapping	Curve Mapping		#158
+node	body	0	when BrushGpencilSettings.use_random_press_strength		active	BrushGpencilSettings.use_settings_random
+node	body	1	when BrushGpencilSettings.use_random_press_strength		operator	template.curve_mapping	Curve Mapping		
 node	body	0	when		active	BrushGpencilSettings.use_settings_random
 node	body	1			property	property.uv_random	BrushGpencilSettings.uv_random	Rotation	number	0.000	
 node	body	0	when		active	BrushGpencilSettings.use_settings_random
 node	body	1			property	property.use_stroke_random_uv	BrushGpencilSettings.use_stroke_random_uv	Stroke Random	toggle	0		GP_SELECT_STROKES
 node	body	0	when		active	BrushGpencilSettings.use_settings_random
 node	body	1			property	property.use_random_press_uv	BrushGpencilSettings.use_random_press_uv	Use Pressure	toggle	0		STYLUS_PRESSURE
-node	body	0	when BrushGpencilSettings.use_random_press_uv		operator	template.curve_mapping	Curve Mapping		#158
+node	body	0	when BrushGpencilSettings.use_random_press_uv		active	BrushGpencilSettings.use_settings_random
+node	body	1	when BrushGpencilSettings.use_random_press_uv		operator	template.curve_mapping	Curve Mapping		
 node	body	0			separator
 node	body	0	when		active	BrushGpencilSettings.use_settings_random && GpPaint.color_mode == "VERTEXCOLOR"
 node	body	1			property	property.hue_jitter	Brush.hue_jitter	Hue Jitter	number	0.000	
@@ -326,7 +335,9 @@ node	body	0	when		active	BrushGpencilSettings.use_settings_random
 node	body	1			property	property.pen_jitter	BrushGpencilSettings.pen_jitter	Jitter	number	0.000	
 node	body	0	when		active	BrushGpencilSettings.use_settings_random
 node	body	1			property	property.use_jitter_pressure	BrushGpencilSettings.use_jitter_pressure	Use Pressure Jitter	toggle	0		STYLUS_PRESSURE
-node	body	0			property	property.show_jitter_curve		Show Jitter Curve	toggle	0	#158
+node	body	0			property	property.show_jitter_curve	Paint.show_jitter_curve	Show Jitter Curve	toggle	0	
+node	body	0	when Paint.show_jitter_curve		active	BrushGpencilSettings.use_settings_random && BrushGpencilSettings.use_jitter_pressure
+node	body	1	when Paint.show_jitter_curve		operator	template.curve_mapping	Curve Mapping		
 panel	tool.grease_pencil_paint	VIEW3D_PT_tools_grease_pencil_v3_brush_stabilizer	Stabilize Stroke	VIEW3D_PT_tools_grease_pencil_v3_brush_stroke	1	0	when Brush.gpencil_brush_type == "DRAW"	
 node	header	0			property	property.use_smooth_stroke	Brush.use_smooth_stroke		toggle	0	
 node	body	0	when		active	Brush.use_smooth_stroke
@@ -347,8 +358,8 @@ node	body	1			operator	paint.brush_colors_flip	Swap Colors	FILE_REFRESH
 node	body	0	when Brush.gpencil_brush_type == "DRAW" || Brush.gpencil_brush_type == "FILL"		active	GpPaint.color_mode == "VERTEXCOLOR"
 node	body	1	when Brush.gpencil_brush_type == "DRAW" || Brush.gpencil_brush_type == "FILL"		property	property.vertex_color_factor	BrushGpencilSettings.vertex_color_factor	Mix Factor	number	0.000	
 panel	tool.grease_pencil_paint	VIEW3D_PT_tools_grease_pencil_v3_brush_mix_palette	Palette	VIEW3D_PT_tools_grease_pencil_v3_brush_mixcolor	0	0		
-node	body	0			operator	template.ID	Data-Block		#158
-node	body	0			operator	template.palette	Palette		#158
+node	body	0			operator	template.ID	Data-Block		
+node	body	0			operator	template.palette	Palette		
 panel	tool.grease_pencil_sculpt	VIEW3D_PT_tools_grease_pencil_sculpt_brush_popover	Brush		0	0	when Brush.gpencil_sculpt_brush_type == "SMOOTH" || Brush.gpencil_sculpt_brush_type == "RANDOMIZE"	
 node	body	0			property	property.use_edit_position	BrushGpencilSettings.use_edit_position	Position	toggle	1	
 node	body	0			property	property.use_edit_strength	BrushGpencilSettings.use_edit_strength	Strength	toggle	1	
@@ -370,10 +381,10 @@ node	body	0			property	property.color	Brush.color		wheel
 node	body	0			property	property.color	Brush.color	Color	number	0.000|0.000|0.000	
 node	body	0			property	property.secondary_color	Brush.secondary_color	Secondary Color	number	0.000|0.000|0.000	
 node	body	0			operator	paint.brush_colors_flip	Swap Colors	FILE_REFRESH	
-node	body	0			property	property.use_unified_color		Use Unified Color	toggle	1	#158
+node	body	0			property	property.use_unified_color	UnifiedPaintSettings.use_unified_color	Use Unified Color	toggle	0	
 panel	tool.grease_pencil_vertex_paint	VIEW3D_PT_tools_grease_pencil_brush_vertex_palette	Palette	VIEW3D_PT_tools_grease_pencil_brush_vertex_color	0	0	when Brush.gpencil_vertex_brush_type == "DRAW" || Brush.gpencil_vertex_brush_type == "REPLACE"	
-node	body	0			operator	template.ID	Data-Block		#158
-node	body	0			operator	template.palette	Palette		#158
+node	body	0			operator	template.ID	Data-Block		
+node	body	0			operator	template.palette	Palette		
 panel	tool.grease_pencil_vertex_paint	VIEW3D_PT_tools_grease_pencil_brush_vertex_falloff	Falloff		1	0		
 panel	tool.grease_pencil_weight_paint	VIEW3D_PT_tools_grease_pencil_weight_paint_select	Brush Asset		0	0		
 panel	tool.grease_pencil_weight_paint	VIEW3D_PT_tools_grease_pencil_weight_paint_settings	Brush Settings		0	0		

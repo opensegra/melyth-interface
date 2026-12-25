@@ -106,6 +106,7 @@ pub fn viewport_poll_reads(
         ("context.weight_paint_object", ShownValue::Flag(mode == ChromeMode::WeightPaint)),
         ("context.vertex_paint_object", ShownValue::Flag(mode == ChromeMode::VertexPaint)),
         ("context.particle_edit_object", ShownValue::Flag(mode == ChromeMode::ParticleEdit)),
+        ("context.shape_tool", ShownValue::Flag(snapshot.active_tool_draws_stroke_shape())),
         ("Paint.brush", ShownValue::Flag(paints)),
         ("Area.type", choice(VIEWPORT_AREA)),
         ("Space.type", choice(VIEWPORT_AREA)),
@@ -132,6 +133,21 @@ mod tests {
     }
 
     #[test]
+    fn only_the_shape_tools_of_draw_mode_read_as_shape_tools() {
+        let mut snapshot =
+            ViewportChromeSnapshot::of_mode(ChromeMode::PaintGreasePencil, Some(ChromeObjectKind::Other));
+        let shape_read = |snapshot: &ViewportChromeSnapshot| {
+            read(&viewport_poll_reads(snapshot, RenderEngine::RealTime), "context.shape_tool").cloned()
+        };
+
+        snapshot.active_tool = Some("Arc".to_owned());
+        assert_eq!(shape_read(&snapshot), Some(ShownValue::Flag(true)));
+
+        snapshot.active_tool = Some("Brush".to_owned());
+        assert_eq!(shape_read(&snapshot), Some(ShownValue::Flag(false)));
+    }
+
+    #[test]
     fn the_viewport_supplies_its_object_and_mode_reads_from_the_chrome_facts() {
         let mut snapshot = ViewportChromeSnapshot::of_mode(ChromeMode::Edit, Some(ChromeObjectKind::Armature));
 
@@ -155,6 +171,7 @@ mod tests {
         assert_eq!(read(&reads, "context.active_object"), Some(&ShownValue::Flag(false)));
         assert_eq!(read(&reads, "Object.type"), Some(&ShownValue::Missing));
         assert_eq!(read(&reads, "Object.mode"), Some(&ShownValue::Missing));
+        assert_eq!(read(&reads, "context.shape_tool"), Some(&ShownValue::Flag(false)));
         assert_eq!(context_mode_of(ChromeMode::WeightPaint, Some("MESH")), "PAINT_WEIGHT");
         assert_eq!(context_mode_of(ChromeMode::Edit, Some("FONT")), "EDIT_TEXT");
     }

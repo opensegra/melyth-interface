@@ -20,6 +20,7 @@ use crate::viewport_chrome::curves_tool_header::curves_brush_popovers;
 use crate::viewport_chrome::header_layout::{VIEWPORT_SPACE, context_mode_of};
 use crate::viewport_chrome::header_transform_controls::flip_command;
 use crate::viewport_chrome::stroke_header_controls::{STROKE_MULTI_FRAME_PATH, stroke_header_operations};
+use crate::viewport_chrome::stroke_tool_header::STROKE_COLOR_MODE_PATH;
 use crate::viewport_chrome::table_popup::TablePopup;
 use crate::viewport_chrome::tool_header_items::{
     HeaderFlag, MIRROR_AXIS_SCALE_X, active_tool_settings, aligned, flag_pressed, live_tool_settings,
@@ -28,7 +29,7 @@ use crate::viewport_chrome::viewport_chrome_snapshot::ViewportChromeSnapshot;
 use crate::viewport_chrome::viewport_panels_snapshot::object_path;
 use crate::viewport_chrome::viewport_popup::{brush_popups_of, mode_popups_of, stroke_popups_of, symmetry_popup_of};
 use crate::viewport_chrome::viewport_popup_kind::{
-    SCULPT_DYNTOPO, STROKE_MATERIALS, STROKE_WEIGHT_OPTIONS, ViewportPopup,
+    SCULPT_DYNTOPO, STROKE_COLOR, STROKE_MATERIALS, STROKE_THICKNESS, STROKE_WEIGHT_OPTIONS, ViewportPopup,
 };
 
 pub const VIEWPORT_TOOL_HEADER_REGION: &str = "tool_header";
@@ -103,11 +104,22 @@ fn stroke_popovers(snapshot: &ViewportChromeSnapshot) -> Vec<BarOperation> {
         return Vec::new();
     }
 
-    match (snapshot.mode, snapshot.panels.tool_header.stroke_brush_type.as_deref()) {
-        (ChromeMode::PaintGreasePencil, Some("DRAW" | "FILL")) => vec![titled_popover(STROKE_MATERIALS)],
-        (ChromeMode::WeightGreasePencil, Some(_)) => vec![titled_popover(STROKE_WEIGHT_OPTIONS)],
-        _ => Vec::new(),
-    }
+    let paints_color = matches!(
+        snapshot.panels.value(STROKE_COLOR_MODE_PATH),
+        ShownValue::Choice(color_mode) if color_mode == "VERTEXCOLOR"
+    );
+    let popups = match (snapshot.mode, snapshot.panels.tool_header.stroke_brush_type.as_deref()) {
+        (ChromeMode::PaintGreasePencil, Some("DRAW" | "FILL")) => [
+            Some(STROKE_MATERIALS),
+            paints_color.then_some(STROKE_COLOR),
+            snapshot.active_tool_draws_stroke_shape().then_some(STROKE_THICKNESS),
+        ],
+        (ChromeMode::WeightGreasePencil, Some(_)) => [Some(STROKE_WEIGHT_OPTIONS), None, None],
+        (ChromeMode::VertexGreasePencil, Some("DRAW" | "REPLACE")) => [Some(STROKE_COLOR), None, None],
+        _ => [None; 3],
+    };
+
+    popups.into_iter().flatten().map(titled_popover).collect()
 }
 
 fn dyntopo_checkbox(on: bool) -> BarOperation {

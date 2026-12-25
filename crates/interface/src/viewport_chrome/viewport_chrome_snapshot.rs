@@ -1,6 +1,7 @@
 use crate::panels::header_menu::HeaderMenu;
-use crate::viewport_chrome::melyth_header_menus::header_menus_of;
 use crate::viewport_chrome::chrome_mode::{ChromeMode, ChromeObjectKind};
+use crate::viewport_chrome::melyth_header_menus::header_menus_of;
+use crate::viewport_chrome::melyth_tool_tables::draws_stroke_shape;
 use crate::viewport_chrome::suggested_steps::SuggestedSteps;
 use crate::viewport_chrome::tool_slots::{ToolEntry, ToolGroup};
 use crate::viewport_chrome::viewport_panels_snapshot::ViewportPanelsSnapshot;
@@ -20,6 +21,10 @@ impl ViewportChromeSnapshot {
 
     pub fn active_tool_uses_brushes(&self) -> bool {
         self.active_tool_entry().is_some_and(|entry| entry.uses_brushes)
+    }
+
+    pub fn active_tool_draws_stroke_shape(&self) -> bool {
+        self.mode == ChromeMode::PaintGreasePencil && self.active_tool.as_deref().is_some_and(draws_stroke_shape)
     }
 }
 

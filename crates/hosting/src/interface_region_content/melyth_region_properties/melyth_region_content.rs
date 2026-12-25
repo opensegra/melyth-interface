@@ -33,7 +33,7 @@ use melyth_interface::region::path_key_quoting::quoted;
 use melyth_interface::region::shape_key_rows::shape_key_owner_roots;
 use melyth_interface::region::strip_modifier_content::add_strip_modifier_content;
 use melyth_interface::region::strip_tab_content::add_strip_tab_content;
-use melyth_interface::region::stroke_brush_owner::stroke_owner_roots;
+use melyth_interface::region::stroke_brush_owner::{stroke_owner_roots, stroke_paint_root};
 use melyth_interface::region::unified_paint_owner::unified_row_roots;
 
 pub fn properties_content_of(
@@ -63,6 +63,9 @@ pub fn properties_content_of(
 
     if let Some(settings) = paint_settings_name(mode) {
         content.row_roots = unified_row_roots(engine, &format!("scene.tool_settings.{settings}"));
+    }
+    if let Some(paint) = engine.mode_facts().grease_pencil_mode.and_then(stroke_paint_root) {
+        content.row_roots = unified_row_roots(engine, paint);
     }
 
     add_decorators(engine, object.as_ref(), &mut content);
