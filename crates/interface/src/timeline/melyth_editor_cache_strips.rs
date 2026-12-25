@@ -4,7 +4,6 @@ use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_foundation::sim_cache_core::cache_owner::CacheKind;
 use melyth_foundation::sim_cache_core::cache_status::CacheSpanState;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_action_values::preference_values::timeline_settings;
 
 pub fn stored_flag(preferences: Option<&AppWindowSnapshot>, key: &str, standard: bool) -> bool {
@@ -52,7 +51,7 @@ fn strip_state_of(state: CacheSpanState) -> CacheStripState {
     }
 }
 
-pub fn active_object_cache_strips(engine: &EngineSnapshot) -> Vec<CacheStrip> {
+pub fn active_object_cache_strips(engine: &dyn SnapshotReads) -> Vec<CacheStrip> {
     engine
         .active_cache_spans()
         .into_iter()

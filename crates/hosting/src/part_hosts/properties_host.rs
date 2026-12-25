@@ -12,7 +12,6 @@ use melyth_interface::screen::screen_area::ScreenArea;
 use melyth_interface::screen::screen_reply::AreaCommand;
 use melyth_interface::screen::snapshot_read::SnapshotRead;
 use melyth_interface_draw::point_rect::PointRect;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 use crate::ffi_host::melyth_engine::MelythEngine;
 use crate::ffi_screen::melyth_screen_pictures::upload_properties_previews;
@@ -91,7 +90,7 @@ impl PartHost for PropertiesPartHost {
 
     fn popup_spec(
         &self,
-        engine: &EngineSnapshot,
+        engine: &dyn SnapshotReads,
         _area: &ScreenArea,
         popup: &PopupIdentity,
         anchor: PointRect,
@@ -121,7 +120,7 @@ impl PartHost for PropertiesPartHost {
             editor.toggle_pin(shown);
         } else if let Some(applied) = apply_properties_command(melyth, editor, press.operation) {
             run.outcome.engine_changed |= applied;
-        } else if let Some(request) = file_open_request(&melyth.engine.published_snapshot(), editor, press.operation) {
+        } else if let Some(request) = file_open_request(&*melyth.engine.published_snapshot(), editor, press.operation) {
             run.outcome.cache_file_open = Some((area_id, request));
         } else {
             run.outcome.operator = Some((press.operation.clone(), area_id));

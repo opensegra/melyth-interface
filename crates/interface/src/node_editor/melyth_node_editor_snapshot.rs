@@ -33,7 +33,6 @@ use melyth_action_values::node_editor::node_warnings::{NodeWarning, WarningKind}
 use melyth_engine_session::compositor_gizmo_shown::CompositorGizmoView;
 use melyth_engine_session::node_editor_object::NodeEditorObjectFacts;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_action_values::document::preview_subject::PreviewSubject;
 use melyth_screen_values::node_editor_tools::ShaderTreeKind;
 
@@ -93,13 +92,13 @@ pub fn edits_world(place: &NodeEditorPlace) -> bool {
     place.kind == NodeEditorKind::Shader && place.shader_kind == ShaderTreeKind::World
 }
 
-pub fn read_property(engine: &EngineSnapshot, path: &str) -> Option<PropertyValue> {
+pub fn read_property(engine: &dyn SnapshotReads, path: &str) -> Option<PropertyValue> {
     let parsed = PropertyPath::parse(path).ok()?;
 
     engine.property_value(&parsed)
 }
 
-pub fn followed_node_tree(engine: &EngineSnapshot, place: &NodeEditorPlace) -> Option<u64> {
+pub fn followed_node_tree(engine: &dyn SnapshotReads, place: &NodeEditorPlace) -> Option<u64> {
     match place.kind {
         NodeEditorKind::Shader if place.shader_kind == ShaderTreeKind::Object => {
             active_material_of(engine).map(|material| material.node_tree.0)
@@ -115,7 +114,7 @@ pub fn followed_node_tree(engine: &EngineSnapshot, place: &NodeEditorPlace) -> O
     }
 }
 
-pub fn active_material_of(engine: &EngineSnapshot) -> Option<&MaterialData> {
+pub fn active_material_of(engine: &dyn SnapshotReads) -> Option<&MaterialData> {
     let active = engine.node_editor_object()?.active_material?;
 
     engine.materials().into_iter().find(|material| material.id == active)
@@ -362,7 +361,7 @@ fn block(id: u64, name: &str, fake_user: bool) -> ListedBlock {
     ListedBlock { id, name: name.to_owned(), fake_user }
 }
 
-fn reference_choices(engine: &EngineSnapshot) -> ReferenceChoices {
+fn reference_choices(engine: &dyn SnapshotReads) -> ReferenceChoices {
     ReferenceChoices {
         objects: engine.every_object_row().iter().map(|part| block(part.id, &part.name, false)).collect(),
         collections: engine
@@ -388,7 +387,7 @@ fn reference_choices(engine: &EngineSnapshot) -> ReferenceChoices {
 }
 
 fn data_block_of(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     place: &NodeEditorPlace,
     references: &ReferenceChoices,
 ) -> Option<DataBlockTemplate> {
@@ -440,7 +439,7 @@ fn data_block_of(
     })
 }
 
-fn header_of(engine: &EngineSnapshot, place: &NodeEditorPlace, references: &ReferenceChoices) -> NodeHeaderSnapshot {
+fn header_of(engine: &dyn SnapshotReads, place: &NodeEditorPlace, references: &ReferenceChoices) -> NodeHeaderSnapshot {
     let line_style_use_nodes = (place.kind == NodeEditorKind::Shader && place.shader_kind == ShaderTreeKind::LineStyle)
         .then(|| read_property(engine, LINE_STYLE_USE_NODES))
         .flatten()
@@ -499,7 +498,7 @@ fn object_data_crumb(active: &NodeEditorObjectFacts) -> Option<PathCrumb> {
     Some(crumb(active.data_name_of_linked_slot.as_deref()?, icon))
 }
 
-fn owner_crumbs(engine: &EngineSnapshot, place: &NodeEditorPlace) -> Vec<PathCrumb> {
+fn owner_crumbs(engine: &dyn SnapshotReads, place: &NodeEditorPlace) -> Vec<PathCrumb> {
     let scene_owned = place.kind == NodeEditorKind::Compositor
         || (place.kind == NodeEditorKind::Shader && place.shader_kind != ShaderTreeKind::Object);
     if scene_owned {
@@ -517,7 +516,7 @@ fn owner_crumbs(engine: &EngineSnapshot, place: &NodeEditorPlace) -> Vec<PathCru
     }
 }
 
-fn tree_crumb(engine: &EngineSnapshot, tree: u64) -> Option<PathCrumb> {
+fn tree_crumb(engine: &dyn SnapshotReads, tree: u64) -> Option<PathCrumb> {
     let material = engine.materials().into_iter().find(|material| material.node_tree.0 == tree);
     let world = engine.worlds().into_iter().find(|world| world.node_tree.0 == tree);
 
@@ -527,17 +526,17 @@ fn tree_crumb(engine: &EngineSnapshot, tree: u64) -> Option<PathCrumb> {
         .or_else(|| engine.node_tree(NodeTreeId(tree)).map(|found| crumb(&found.name, "NODETREE")))
 }
 
-fn context_path(engine: &EngineSnapshot, place: &NodeEditorPlace) -> Vec<PathCrumb> {
+fn context_path(engine: &dyn SnapshotReads, place: &NodeEditorPlace) -> Vec<PathCrumb> {
     let trees = place.path.iter().filter_map(|tree| tree_crumb(engine, *tree));
 
     owner_crumbs(engine, place).into_iter().chain(trees).collect()
 }
 
-fn viewer_image(engine: &EngineSnapshot) -> Option<u64> {
+fn viewer_image(engine: &dyn SnapshotReads) -> Option<u64> {
     engine.images().into_iter().find(|image| image.image_type == ImageType::Compositing).map(|image| image.id.0)
 }
 
-fn preview_material(engine: &EngineSnapshot, place: &NodeEditorPlace) -> Option<(u64, String)> {
+fn preview_material(engine: &dyn SnapshotReads, place: &NodeEditorPlace) -> Option<(u64, String)> {
     let tree = place.path.first().copied()?;
     let material = engine.materials().into_iter().find(|material| material.node_tree.0 == tree)?;
     let shape = if place.options.previews_are_flat {
@@ -560,7 +559,7 @@ fn preview_subject((material, shape): (u64, &str), place: &NodeEditorPlace, node
 }
 
 pub fn node_editor_pictures(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     place: &NodeEditorPlace,
     snapshot: &NodeEditorSnapshot,
 ) -> Vec<NodePictureSource> {
@@ -589,7 +588,7 @@ pub fn node_editor_pictures(
     sources
 }
 
-fn backdrop_of(engine: &EngineSnapshot, place: &NodeEditorPlace) -> Option<BackdropSnapshot> {
+fn backdrop_of(engine: &dyn SnapshotReads, place: &NodeEditorPlace) -> Option<BackdropSnapshot> {
     if place.kind != NodeEditorKind::Compositor || !place.options.shows_backdrop {
         return None;
     }
@@ -605,7 +604,7 @@ fn backdrop_of(engine: &EngineSnapshot, place: &NodeEditorPlace) -> Option<Backd
     Some(BackdropSnapshot { picture: source.picture_id(), width_pixels, height_pixels })
 }
 
-fn gizmo_of(engine: &EngineSnapshot, place: &NodeEditorPlace) -> Option<CompositorGizmoShape> {
+fn gizmo_of(engine: &dyn SnapshotReads, place: &NodeEditorPlace) -> Option<CompositorGizmoShape> {
     let points_per_pixel = place.backdrop_points_per_pixel?;
     let view = CompositorGizmoView {
         surface: CompositorGizmoSurface::Backdrop,
@@ -647,7 +646,7 @@ fn drawn_format_rows(rows: &[FormatRow]) -> Vec<DrawnTreeRow> {
     rows.iter().map(|row| row.drawn()).collect()
 }
 
-fn file_output_of(engine: &EngineSnapshot, tree: u64, node: i32) -> Option<FileOutputSnapshot> {
+fn file_output_of(engine: &dyn SnapshotReads, tree: u64, node: i32) -> Option<FileOutputSnapshot> {
     let settings = engine.file_output_settings(NodeTreeId(tree), node)?;
 
     Some(FileOutputSnapshot {
@@ -666,7 +665,7 @@ fn file_output_of(engine: &EngineSnapshot, tree: u64, node: i32) -> Option<FileO
     })
 }
 
-fn compositor_settings_of(engine: &EngineSnapshot) -> CompositorSettings {
+fn compositor_settings_of(engine: &dyn SnapshotReads) -> CompositorSettings {
     let choice = |found: Option<PropertyValue>, fallback: &str| {
         found
             .and_then(|value_read| match value_read {
@@ -699,7 +698,7 @@ struct DrawingPart {
     has_viewer_image: bool,
 }
 
-fn drawing_part_of(engine: &EngineSnapshot, place: &NodeEditorPlace) -> DrawingPart {
+fn drawing_part_of(engine: &dyn SnapshotReads, place: &NodeEditorPlace) -> DrawingPart {
     let tree_drawing = match place.kind {
         NodeEditorKind::TextureNodes => None,
         _ => place.tree().and_then(|tree| engine.node_tree_drawing(NodeTreeId(tree))),
@@ -749,7 +748,7 @@ fn drawing_part_of(engine: &EngineSnapshot, place: &NodeEditorPlace) -> DrawingP
 }
 
 pub fn node_editor_snapshot_patch(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     place: &NodeEditorPlace,
     previous: &NodeEditorSnapshot,
     pieces: NodeSnapshotPieces,
@@ -783,7 +782,7 @@ pub fn node_editor_snapshot_patch(
     Some(next)
 }
 
-pub fn node_editor_snapshot(engine: &EngineSnapshot, place: &NodeEditorPlace) -> NodeEditorSnapshot {
+pub fn node_editor_snapshot(engine: &dyn SnapshotReads, place: &NodeEditorPlace) -> NodeEditorSnapshot {
     let drawing = drawing_part_of(engine, place);
     let references = reference_choices(engine);
     let compositing = place.kind == NodeEditorKind::Compositor;
@@ -807,6 +806,6 @@ pub fn node_editor_snapshot(engine: &EngineSnapshot, place: &NodeEditorPlace) ->
     }
 }
 
-fn render_engine_of(engine: &EngineSnapshot) -> RenderEngine {
+fn render_engine_of(engine: &dyn SnapshotReads) -> RenderEngine {
     engine.scene_facts().map(|scene| scene.render_engine).unwrap_or_default()
 }

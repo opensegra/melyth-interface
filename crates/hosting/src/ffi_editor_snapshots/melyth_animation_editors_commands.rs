@@ -52,13 +52,13 @@ pub fn apply_animation_editors_typed(
 
     if let AnimationEditorCommand::FlipChannelSetting { channel, setting } = &command
         && *setting == ChannelToggle::Expand
-        && channel_kind_of_key(&melyth.engine.published_snapshot(), &filter, channel)
+        && channel_kind_of_key(&*melyth.engine.published_snapshot(), &filter, channel)
             == Some(AnimationChannelKind::Summary)
     {
         return AnimationEditorsOutcome::with_preferences(flipped_summary_collapse(melyth, kind, area));
     }
 
-    let press = animation_command_press(&melyth.engine.published_snapshot(), kind, area, command);
+    let press = animation_command_press(&*melyth.engine.published_snapshot(), kind, area, command);
 
     AnimationEditorsOutcome::of_applied(perform_animation_press(melyth, press))
 }
@@ -69,8 +69,8 @@ pub fn apply_timeline_mode_keys(
     command: AnimationEditorCommand,
 ) -> AnimationEditorsOutcome {
     let snapshot = melyth.engine.published_snapshot();
-    let filter = timeline_mode_filter(shows_keys_from_selected_only(&snapshot));
-    let press = animation_command_press_in(&snapshot, (AnimationEditorKind::DopeSheet, filter), area, command);
+    let filter = timeline_mode_filter(shows_keys_from_selected_only(&*snapshot));
+    let press = animation_command_press_in(&*snapshot, (AnimationEditorKind::DopeSheet, filter), area, command);
 
     AnimationEditorsOutcome::of_applied(perform_animation_press(melyth, press))
 }
@@ -137,7 +137,7 @@ fn change_area_setting(
 }
 
 fn change_tool_flag(melyth: &mut MelythEngine, flag: ToolFlag, on: bool) -> bool {
-    let plan = change_tool_flag_plan(&melyth.engine.published_snapshot(), flag, on);
+    let plan = change_tool_flag_plan(&*melyth.engine.published_snapshot(), flag, on);
 
     melyth.engine.perform_press_plan(plan)
 }
@@ -159,7 +159,7 @@ pub fn apply_animation_editors_property(
 ) -> AnimationEditorsOutcome {
     let Some(property) = EditorProperty::of_path(path) else {
         let plan = FieldPath::of_path(path)
-            .and_then(|field| field_path_plan(&melyth.engine.published_snapshot(), kind, area, &field, shown));
+            .and_then(|field| field_path_plan(&*melyth.engine.published_snapshot(), kind, area, &field, shown));
         let applied = perform_plan(melyth, plan);
 
         return AnimationEditorsOutcome::of_applied(applied.unwrap_or(false));
@@ -200,7 +200,7 @@ pub fn apply_animation_editors_property(
         EditorProperty::SlotName => rename_slot(melyth, shown),
         EditorProperty::ShapeKey(field) => change_shape_key(melyth, field, shown),
         EditorProperty::AddModifier(owner) => {
-            let plan = add_modifier_plan(&melyth.engine.published_snapshot(), kind, area, owner, shown);
+            let plan = add_modifier_plan(&*melyth.engine.published_snapshot(), kind, area, owner, shown);
 
             perform_plan(melyth, plan)
         }

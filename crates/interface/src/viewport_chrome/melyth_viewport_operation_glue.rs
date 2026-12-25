@@ -23,7 +23,6 @@ use melyth_foundation::names::variant_names::variant_name_or_empty;
 use melyth_actions::actions_nodes::NodeAction;
 use melyth_actions::operator_ids::Action;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use std::sync::atomic::{AtomicBool, Ordering};
 
 pub const ACTION_FIELD: &str = "action";
@@ -148,7 +147,7 @@ pub fn insert_value(panels: &mut ViewportPanelsSnapshot, key: &str, shown: Shown
     panels.values.insert(operation_path(key), shown);
 }
 
-pub fn select_mode_name(engine: &EngineSnapshot) -> &'static str {
+pub fn select_mode_name(engine: &dyn SnapshotReads) -> &'static str {
     let mode = engine.mode_facts().mesh_select_mode;
 
     if mode.vertex {
@@ -160,11 +159,11 @@ pub fn select_mode_name(engine: &EngineSnapshot) -> &'static str {
     }
 }
 
-pub fn edits_a_mesh(engine: &EngineSnapshot) -> bool {
+pub fn edits_a_mesh(engine: &dyn SnapshotReads) -> bool {
     engine.active_object_type() == Some(ObjectType::Mesh) && !engine.edited_parts().is_empty()
 }
 
-pub fn similar_choices(engine: &EngineSnapshot) -> Vec<ChoiceOption> {
+pub fn similar_choices(engine: &dyn SnapshotReads) -> Vec<ChoiceOption> {
     let vertices = [
         ("vertex_normal", "Normal"),
         ("vertex_faces", "Amount of Adjacent Faces"),
@@ -256,7 +255,7 @@ pub fn mix_mode_choices(action: &Action) -> Vec<ChoiceOption> {
     choice_options(&listed)
 }
 
-pub fn transfer_layer_names(engine: &EngineSnapshot, action: &Action) -> Vec<String> {
+pub fn transfer_layer_names(engine: &dyn SnapshotReads, action: &Action) -> Vec<String> {
     let data_type = transfer_type(action);
     let Some(layers) = engine.attribute_layers() else {
         return Vec::new();
@@ -300,7 +299,7 @@ pub fn layer_choices(fixed: &[(&str, &str)], names: &[String]) -> Vec<ChoiceOpti
     options
 }
 
-pub fn insert_layer_choices(panels: &mut ViewportPanelsSnapshot, engine: &EngineSnapshot, action: &Action) {
+pub fn insert_layer_choices(panels: &mut ViewportPanelsSnapshot, engine: &dyn SnapshotReads, action: &Action) {
     let names = transfer_layer_names(engine, action);
     let reverse = flag_at(action, "use_reverse_transfer").unwrap_or(false);
     let source_single = is_single_layer(action, LAYER_KEYS[0]);
@@ -324,7 +323,7 @@ pub fn insert_layer_choices(panels: &mut ViewportPanelsSnapshot, engine: &Engine
     }
 }
 
-pub fn insert_collection_choices(panels: &mut ViewportPanelsSnapshot, engine: &EngineSnapshot, action: &Action) {
+pub fn insert_collection_choices(panels: &mut ViewportPanelsSnapshot, engine: &dyn SnapshotReads, action: &Action) {
     let options: Vec<ChoiceOption> = engine
         .every_collection_row()
         .into_iter()
@@ -349,7 +348,7 @@ pub fn insert_collection_choices(panels: &mut ViewportPanelsSnapshot, engine: &E
 
 pub fn insert_listed_choices(
     panels: &mut ViewportPanelsSnapshot,
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     kind: &str,
     action: &Action,
 ) {
@@ -378,7 +377,12 @@ pub fn insert_listed_choices(
     }
 }
 
-pub fn insert_field_values(panels: &mut ViewportPanelsSnapshot, engine: &EngineSnapshot, kind: &str, action: &Action) {
+pub fn insert_field_values(
+    panels: &mut ViewportPanelsSnapshot,
+    engine: &dyn SnapshotReads,
+    kind: &str,
+    action: &Action,
+) {
     let Some(fields) = operation_fields_of(kind) else { return };
 
     for field in fields {
@@ -437,7 +441,7 @@ pub fn insert_nested_values(panels: &mut ViewportPanelsSnapshot, action: &Action
 
 pub fn insert_synthetic_values(
     panels: &mut ViewportPanelsSnapshot,
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     kind: &str,
     action: &Action,
 ) {
@@ -495,7 +499,7 @@ pub fn listed_ids(rows: Vec<DataBlockRow>) -> NodeToolControl {
 }
 
 pub fn node_tool_control(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     socket_type: &str,
     minimum: Option<f32>,
     maximum: Option<f32>,
@@ -553,7 +557,7 @@ pub fn stored_setting<'a>(inputs: &'a [ModifierNodeInput], identifier: &str) -> 
     inputs.iter().find(|input| input.identifier == identifier)?.setting.as_ref()
 }
 
-pub fn insert_node_tool(panels: &mut ViewportPanelsSnapshot, engine: &EngineSnapshot, action: &Action) {
+pub fn insert_node_tool(panels: &mut ViewportPanelsSnapshot, engine: &dyn SnapshotReads, action: &Action) {
     let Some((tree_id, stored)) = node_tool_inputs(action) else { return };
     let Some(tree) = engine.node_tree(NodeTreeId(tree_id)) else { return };
 
@@ -575,7 +579,7 @@ pub fn insert_node_tool(panels: &mut ViewportPanelsSnapshot, engine: &EngineSnap
     panels.table_layouts.insert(NODE_TOOL_TABLE.to_owned(), node_tool_layout(&inputs));
 }
 
-pub fn insert_operation_specials(panels: &mut ViewportPanelsSnapshot, engine: &EngineSnapshot) {
+pub fn insert_operation_specials(panels: &mut ViewportPanelsSnapshot, engine: &dyn SnapshotReads) {
     let Some(action) = engine.shown_operation().filter(|last| last.adjustable).map(|last| last.action.clone()) else {
         return;
     };
@@ -637,7 +641,7 @@ pub fn socket_setting(socket_type: &str, shown: &ShownValue, current: Option<&So
 }
 
 pub fn changed_node_input(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     operation: &mut Action,
     identifier: &str,
     shown: &ShownValue,

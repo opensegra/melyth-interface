@@ -558,7 +558,7 @@ impl InterfaceSession {
             return self.open_named_menu(menu, hovered);
         }
         if let BoundOperation::Operator { operator, choice } = &pressed.bound
-            && let Some(menu) = opens_enum_menu_over(&self.melyth.engine.published_snapshot(), *operator, choice)
+            && let Some(menu) = opens_enum_menu_over(&*self.melyth.engine.published_snapshot(), *operator, choice)
         {
             self.last_key_route = Some(key_route::KeyRoute::of(&pressed, "operator menu"));
 
@@ -726,10 +726,10 @@ impl InterfaceSession {
 
     pub fn live_keymaps(&mut self, family: Option<AreaFamily>) -> HashSet<String> {
         let snapshot = self.melyth.engine.published_snapshot();
-        let engine_mode = engine_mode_identifier(&snapshot, self.shown_mode());
+        let engine_mode = engine_mode_identifier(&*snapshot, self.shown_mode());
         let tool = self.entry.screen.active_tool();
         let editor = self.hovered_screen_editor();
-        let named = live_keymaps(family, editor.as_ref(), engine_mode, active_object_data(&snapshot), tool);
+        let named = live_keymaps(family, editor.as_ref(), engine_mode, active_object_data(&*snapshot), tool);
         let mut live = polled_keymaps(named, &self.entry.screen);
         let over_control = self.last_pointer_point.and_then(|point| self.control_at(point)).is_some();
 
@@ -773,7 +773,7 @@ impl InterfaceSession {
     }
 
     fn engine_mode(&mut self) -> ViewportMode {
-        viewport_mode_of(&self.melyth.engine.published_snapshot())
+        viewport_mode_of(&*self.melyth.engine.published_snapshot())
     }
 
     pub fn show_opening_mode(&mut self, workspace: &str) -> bool {

@@ -6,11 +6,11 @@ use melyth_actions::data::FileAction;
 use melyth_actions::operator_ids::Action;
 use melyth_app::component_shot::offscreen_surface;
 use melyth_app::interface_session::InterfaceSession;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
 use melyth_interface::hit_path::region_event::{KeyModifiers, LogicalPointerButton, RegionEvent};
 use melyth_interface::popup::confirm_prompt_form::ConfirmAnswer;
 use melyth_interface::popup::save_prompt_form::SavePromptAnswer;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
 
 const WIDTH_POINTS: f32 = 1280.0;
 const HEIGHT_POINTS: f32 = 772.0;
@@ -56,7 +56,7 @@ fn ran(session: &mut InterfaceSession, operator: OperatorId, choice: &str) -> bo
 }
 
 fn object_count(session: &mut InterfaceSession) -> usize {
-    session.melyth().engine.published_snapshot().project().parts().len()
+    session.melyth().engine.published_snapshot().object_count()
 }
 
 fn holds_unsaved_work(session: &mut InterfaceSession) -> bool {

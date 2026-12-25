@@ -11,6 +11,7 @@ use melyth_action_values::video_editing::tracking::movie_clip::SceneActiveClipEd
 use melyth_action_values::video_editing::tracking::tracker_movie_clip_plane_track::PlaneMarker;
 use melyth_action_values::video_editing::tracking::tracker_movie_clip_plane_track::PlaneTrack;
 use melyth_application::engine_connection::connect_application_engine;
+use melyth_application::engine_host::hosted_project_of;
 use melyth_application::engine_host::started_engine_host;
 use melyth_document_tools::history::execute::Source;
 use melyth_hosting::ffi_host::melyth_engine::MelythEngine;
@@ -55,7 +56,12 @@ fn with_a_tracked_clip() -> MelythEngine {
         object.active_track = Some(0);
     }
 
-    let mut clips = melyth.engine.project().movie_clips().iter().cloned().collect::<Vec<_>>();
+    let mut clips = hosted_project_of(melyth.engine.as_ref())
+        .expect("the host holds an engine")
+        .movie_clips()
+        .iter()
+        .cloned()
+        .collect::<Vec<_>>();
 
     clips.push(clip);
     engine_of(&mut melyth)
@@ -73,7 +79,7 @@ fn with_a_tracked_clip() -> MelythEngine {
 
 fn shown_canvas(melyth: &mut MelythEngine) -> Option<ClipCanvas> {
     let Some(snapshot) =
-        media_editor_snapshot(&melyth.engine.published_snapshot(), OtherEditor::Clip, ShownRegions::default())
+        media_editor_snapshot(&*melyth.engine.published_snapshot(), OtherEditor::Clip, ShownRegions::default())
     else {
         panic!("the clip editor has a snapshot")
     };
@@ -169,7 +175,7 @@ fn the_graph_and_dope_sheet_views_draw_their_own_curves_and_no_clip_picture() {
 fn a_clip_whose_footage_will_not_decode_says_so_and_still_draws_its_tracks() {
     let mut melyth = with_a_tracked_clip();
     let snapshot =
-        media_editor_snapshot(&melyth.engine.published_snapshot(), OtherEditor::Clip, ShownRegions::default())
+        media_editor_snapshot(&*melyth.engine.published_snapshot(), OtherEditor::Clip, ShownRegions::default())
             .expect("the clip editor has a snapshot");
     let notice = snapshot.notice.clone().expect("a clip with no readable file says why");
 

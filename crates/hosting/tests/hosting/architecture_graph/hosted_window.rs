@@ -140,7 +140,8 @@ impl ShownWindow {
 
 fn refresh_through_host(melyth: &mut MelythEngine, hosted: &mut HostedScreen) -> BTreeSet<i64> {
     let snapshot = melyth.engine.published_snapshot();
-    let context = DefaultToolContext { mode: chrome_mode_of(&snapshot), object_kind: chrome_object_kind_of(&snapshot) };
+    let context =
+        DefaultToolContext { mode: chrome_mode_of(&*snapshot), object_kind: chrome_object_kind_of(&*snapshot) };
 
     hosted.screen.forget_tools_of_an_earlier_project(melyth.engine.project_epoch());
     hosted.screen.set_tool_context(context);

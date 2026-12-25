@@ -11,7 +11,6 @@ use melyth_actions::operator_ids::Action;
 use melyth_actions::press_plan::PressPlan;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 use crate::hit_path::pressed_operation::PressedOperation;
 use crate::operations::property_animation::PropertyAnimation;
@@ -61,7 +60,11 @@ fn needs_the_app(edit: PropertyAnimation) -> bool {
     )
 }
 
-fn press_action_of(engine: &EngineSnapshot, editor: &PropertiesEditor, operation: &PressedOperation) -> Option<Action> {
+fn press_action_of(
+    engine: &dyn SnapshotReads,
+    editor: &PropertiesEditor,
+    operation: &PressedOperation,
+) -> Option<Action> {
     match operation {
         PressedOperation::Stack(operator) => stack_request_of(engine, editor, *operator),
         PressedOperation::Modifier(command) => modifier_command_request(engine, editor, command),
@@ -92,7 +95,7 @@ fn press_action_of(engine: &EngineSnapshot, editor: &PropertiesEditor, operation
 }
 
 pub fn properties_command_plan(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     editor: &PropertiesEditor,
     operation: &PressedOperation,
 ) -> Option<PressPlan> {
@@ -113,7 +116,7 @@ pub fn properties_command_plan(
 }
 
 fn modifier_command_request(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     editor: &PropertiesEditor,
     command: &ModifierCommand,
 ) -> Option<Action> {
@@ -132,7 +135,7 @@ fn modifier_command_request(
 }
 
 fn cache_file_request(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     editor: &PropertiesEditor,
     (command, cache_command): (&ModifierCommand, CacheFileCommand),
     part: u64,
@@ -166,7 +169,7 @@ fn cache_file_request(
     Some(Action::Data(built))
 }
 
-fn stack_request_of(engine: &EngineSnapshot, editor: &PropertiesEditor, operator: StackOperator) -> Option<Action> {
+fn stack_request_of(engine: &dyn SnapshotReads, editor: &PropertiesEditor, operator: StackOperator) -> Option<Action> {
     let name = editor.content().stack(operator.kind).get(operator.index)?.name.clone();
     let part = engine.active_part()?;
     let bone =

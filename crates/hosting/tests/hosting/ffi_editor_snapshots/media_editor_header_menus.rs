@@ -16,7 +16,7 @@ use melyth_operators::select_core::engine::engine_core::Engine;
 use melyth_screen_values::screen_layout::other_editor::OtherEditor;
 
 fn menu_titles(engine: &mut Engine, editor: OtherEditor) -> Vec<String> {
-    media_editor_snapshot(&engine.published_snapshot(), editor, ShownRegions::default())
+    media_editor_snapshot(&*engine.published_snapshot(), editor, ShownRegions::default())
         .map(|snapshot| menu_titles_of(&header_rows(&snapshot, true)))
         .unwrap_or_default()
 }

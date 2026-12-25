@@ -78,14 +78,14 @@ fn assert_owned_by(paths: &[String], identifier: &str, owner: &str, other: &str)
 #[test]
 fn brush_settings_rows_read_the_owner_prop_unified_picks() {
     let mut engine = sculpting_cube();
-    let paths = brush_settings_paths(&engine.published_snapshot());
+    let paths = brush_settings_paths(&*engine.published_snapshot());
 
     assert_owned_by(&paths, "size", UNIFIED, BRUSH);
     assert_owned_by(&paths, "color", UNIFIED, BRUSH);
     assert_owned_by(&paths, "strength", BRUSH, UNIFIED);
     assert_owned_by(&paths, "use_pressure_size", BRUSH, UNIFIED);
     assert_eq!(
-        paint_owner_root_of(&engine.published_snapshot(), PAINT, "size"),
+        paint_owner_root_of(&*engine.published_snapshot(), PAINT, "size"),
         UNIFIED,
         "the header reads the same owner"
     );
@@ -98,13 +98,13 @@ fn brush_settings_rows_read_the_owner_prop_unified_picks() {
     unified.use_unified_color = false;
     engine.execute(Command::SetPaintModes { modes: Box::new(modes) }, Source::User, None).expect("the modes are set");
 
-    let paths = brush_settings_paths(&engine.published_snapshot());
+    let paths = brush_settings_paths(&*engine.published_snapshot());
 
     assert_owned_by(&paths, "size", BRUSH, UNIFIED);
     assert_owned_by(&paths, "color", BRUSH, UNIFIED);
     assert_owned_by(&paths, "strength", UNIFIED, BRUSH);
     assert_eq!(
-        paint_owner_root_of(&engine.published_snapshot(), PAINT, "size"),
+        paint_owner_root_of(&*engine.published_snapshot(), PAINT, "size"),
         BRUSH,
         "the header reads the same owner"
     );
@@ -114,7 +114,7 @@ fn brush_settings_rows_read_the_owner_prop_unified_picks() {
 fn the_sculpt_brush_header_reads_size_strength_their_pressure_and_the_direction_from_the_engine() {
     let mut engine = sculpting_cube();
     let snapshot = engine.published_snapshot();
-    let rows = live_header_rows(&snapshot, ChromeMode::Sculpt, &["sculpt.brush".to_owned()]);
+    let rows = live_header_rows(&*snapshot, ChromeMode::Sculpt, &["sculpt.brush".to_owned()]);
     let paths: Vec<&str> = rows.iter().map(|(row, _)| row.path.as_str()).collect();
     let labels: Vec<&str> = rows.iter().map(|(row, _)| row.label.as_str()).filter(|label| !label.is_empty()).collect();
 

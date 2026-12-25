@@ -45,13 +45,13 @@ fn with_a_colour_strip(view_type: SequencerViewType, display_mode: PreviewDispla
 fn the_preview_carries_the_rendered_frame_and_its_pixels() {
     let mut melyth = with_a_colour_strip(SequencerViewType::SequencerPreview, PreviewDisplayMode::Image);
     let content =
-        preview_content_of(&melyth.engine.published_snapshot()).unwrap_or_else(|| panic!("no preview content"));
+        preview_content_of(&*melyth.engine.published_snapshot()).unwrap_or_else(|| panic!("no preview content"));
 
     assert_eq!(content.shown.display_mode, PreviewDisplayShown::Image);
     assert!(content.shown.frame_width_pixels > 0 && content.shown.frame_height_pixels > 0);
     assert!(content.shown.picture.is_some(), "the preview carried no rendered frame");
 
-    let pictures = sequencer_preview_pixels(&melyth.engine.published_snapshot());
+    let pictures = sequencer_preview_pixels(&*melyth.engine.published_snapshot());
     let frame = pictures.first().unwrap_or_else(|| panic!("no uploaded preview pixels"));
 
     assert_eq!(frame.rgba.len() as u32, frame.width_pixels * frame.height_pixels * 4);
@@ -62,7 +62,7 @@ fn the_preview_carries_the_rendered_frame_and_its_pixels() {
 fn a_scope_display_carries_its_graticule_and_no_image_mode() {
     let mut melyth = with_a_colour_strip(SequencerViewType::Preview, PreviewDisplayMode::VectorScope);
     let content =
-        preview_content_of(&melyth.engine.published_snapshot()).unwrap_or_else(|| panic!("no preview content"));
+        preview_content_of(&*melyth.engine.published_snapshot()).unwrap_or_else(|| panic!("no preview content"));
 
     assert_eq!(content.shown.display_mode, PreviewDisplayShown::VectorScope);
     assert!(content.shown.display_mode.is_a_scope());
@@ -73,8 +73,8 @@ fn a_scope_display_carries_its_graticule_and_no_image_mode() {
 fn the_timeline_alone_carries_no_preview() {
     let mut melyth = with_a_colour_strip(SequencerViewType::Sequencer, PreviewDisplayMode::Image);
 
-    assert!(preview_content_of(&melyth.engine.published_snapshot()).is_none());
-    assert!(sequencer_preview_pixels(&melyth.engine.published_snapshot()).is_empty());
+    assert!(preview_content_of(&*melyth.engine.published_snapshot()).is_none());
+    assert!(sequencer_preview_pixels(&*melyth.engine.published_snapshot()).is_empty());
 }
 
 #[test]
@@ -91,8 +91,8 @@ fn choosing_each_sequencer_view_publishes_its_mode_and_preview_state() {
 
         let snapshot = melyth.engine.published_snapshot();
 
-        assert_eq!(sequencer_view_type_of(&snapshot), view_type);
-        assert_eq!(preview_content_of(&snapshot).is_some(), shows_preview);
+        assert_eq!(sequencer_view_type_of(&*snapshot), view_type);
+        assert_eq!(preview_content_of(&*snapshot).is_some(), shows_preview);
     }
 }
 
@@ -100,7 +100,7 @@ fn choosing_each_sequencer_view_publishes_its_mode_and_preview_state() {
 fn changing_the_sequencer_view_type_shows_and_hides_the_preview_frame() {
     let mut melyth = with_a_colour_strip(SequencerViewType::Sequencer, PreviewDisplayMode::Image);
 
-    assert!(!preview_region_shown(&melyth.engine.published_snapshot(), OtherEditor::Sequencer));
+    assert!(!preview_region_shown(&*melyth.engine.published_snapshot(), OtherEditor::Sequencer));
 
     for (view_type, shown) in [
         (SequencerViewType::Preview, true),
@@ -108,7 +108,7 @@ fn changing_the_sequencer_view_type_shows_and_hides_the_preview_frame() {
         (SequencerViewType::Sequencer, false),
     ] {
         assert!(apply_media_editor_operator(&mut melyth, MediaEditorOperator::SetViewType { view_type }));
-        assert_eq!(preview_region_shown(&melyth.engine.published_snapshot(), OtherEditor::Sequencer), shown);
+        assert_eq!(preview_region_shown(&*melyth.engine.published_snapshot(), OtherEditor::Sequencer), shown);
     }
 }
 
@@ -126,6 +126,6 @@ fn changing_the_clip_view_type_shows_the_preview_frame_for_graph_and_dope_sheet_
     ] {
         engine_of(&mut melyth).view.clip_editor.view_type = view_type;
 
-        assert_eq!(preview_region_shown(&melyth.engine.published_snapshot(), OtherEditor::Clip), shown);
+        assert_eq!(preview_region_shown(&*melyth.engine.published_snapshot(), OtherEditor::Clip), shown);
     }
 }

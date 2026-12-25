@@ -1157,6 +1157,10 @@ Melyth interface: 38 modules as one library
 | `paint_row_band` | fn | crates/interface/src/animation_editors/dope_sheet_canvas.rs |
 | `lay_out_dope_sheet` | fn | crates/interface/src/animation_editors/dope_sheet_canvas.rs |
 | `paint_key_row` | fn | crates/interface/src/animation_editors/dope_sheet_canvas.rs |
+| `SHOW_DRIVERS_EDITOR_KEY` | const | crates/interface/src/animation_editors/driver_popover_form.rs |
+| `driven_property_title` | fn | crates/interface/src/animation_editors/driver_popover_form.rs |
+| `driver_popover_form` | fn | crates/interface/src/animation_editors/driver_popover_form.rs |
+| `driver_popover_plan` | fn | crates/interface/src/animation_editors/driver_popover_form.rs |
 | `rgba_of_hex` | fn | crates/interface/src/animation_editors/editor_colours.rs |
 | `with_alpha` | fn | crates/interface/src/animation_editors/editor_colours.rs |
 | `lifted` | fn | crates/interface/src/animation_editors/editor_colours.rs |
@@ -1503,6 +1507,7 @@ Melyth interface: 38 modules as one library
 | `ViewFraming::of_operator` | method | crates/interface/src/animation_editors/view_framing.rs |
 | `with_key_margin` | fn | crates/interface/src/animation_editors/view_framing.rs |
 | `AnimationEditorsRegion::frame_view` | method | crates/interface/src/animation_editors/view_framing.rs |
+| `AnimationEditorsRegion::frame_curve_span` | method | crates/interface/src/animation_editors/view_framing.rs |
 | `AnimationEditorsRegion::frame_shown_keys` | method | crates/interface/src/animation_editors/view_framing.rs |
 | `AnimationEditorsRegion::view_all` | method | crates/interface/src/animation_editors/view_framing.rs |
 | `ANIMATION_PLAYER_WINDOW` | const | crates/interface/src/app_windows/animation_player_region.rs |
@@ -3554,6 +3559,7 @@ Melyth interface: 38 modules as one library
 | `ImageDetails::described_pixels` | method | crates/interface/src/image_editor/image_editor_shown.rs |
 | `MetadataShown` | struct | crates/interface/src/image_editor/image_editor_shown.rs |
 | `MetadataShown::is_empty` | method | crates/interface/src/image_editor/image_editor_shown.rs |
+| `MetadataShown::fields` | method | crates/interface/src/image_editor/image_editor_shown.rs |
 | `RenderSlotShown` | struct | crates/interface/src/image_editor/image_editor_shown.rs |
 | `RenderSlotsShown` | struct | crates/interface/src/image_editor/image_editor_shown.rs |
 | `ImageViewsShown` | struct | crates/interface/src/image_editor/image_editor_shown.rs |
@@ -3622,6 +3628,7 @@ Melyth interface: 38 modules as one library
 | `PAINT_HEADER_FORM` | const | crates/interface/src/image_editor/image_forms.rs |
 | `LIST_FORM` | const | crates/interface/src/image_editor/image_forms.rs |
 | `SCOPE_FORM` | const | crates/interface/src/image_editor/image_forms.rs |
+| `METADATA_FORM` | const | crates/interface/src/image_editor/image_forms.rs |
 | `LABEL_TEXT` | const | crates/interface/src/image_editor/image_forms.rs |
 | `TOOLTIP_TEXT` | const | crates/interface/src/image_editor/image_forms.rs |
 | `DrawnRows` | struct | crates/interface/src/image_editor/image_forms.rs |
@@ -3818,6 +3825,7 @@ Melyth interface: 38 modules as one library
 | `render_slot_list` | fn | crates/interface/src/image_editor/sidebar_template_rows.rs |
 | `tile_list` | fn | crates/interface/src/image_editor/sidebar_template_rows.rs |
 | `mask_layer_list` | fn | crates/interface/src/image_editor/sidebar_template_rows.rs |
+| `metadata_rows` | fn | crates/interface/src/image_editor/sidebar_template_rows.rs |
 | `histogram_rows` | fn | crates/interface/src/image_editor/sidebar_template_rows.rs |
 | `sample_line_histogram_rows` | fn | crates/interface/src/image_editor/sidebar_template_rows.rs |
 | `waveform_rows` | fn | crates/interface/src/image_editor/sidebar_template_rows.rs |
@@ -4633,6 +4641,7 @@ Melyth interface: 38 modules as one library
 | `drawn_channels` | fn | crates/interface/src/media_editors/melyth_media_editors_sequencer_content.rs |
 | `strip_named_by_id` | fn | crates/interface/src/media_editors/melyth_media_editors_sequencer_content.rs |
 | `shows_the_editors_clip` | fn | crates/interface/src/media_editors/melyth_media_editors_sidebar.rs |
+| `shows_the_sequencer_picture` | fn | crates/interface/src/media_editors/melyth_media_editors_sidebar.rs |
 | `sequencer_sidebar_tabs` | fn | crates/interface/src/media_editors/melyth_media_editors_sidebar.rs |
 | `clip_sidebar_tabs` | fn | crates/interface/src/media_editors/melyth_media_editors_sidebar.rs |
 | `clip_toolbar_tabs` | fn | crates/interface/src/media_editors/melyth_media_editors_sidebar.rs |
@@ -5196,6 +5205,11 @@ Melyth interface: 38 modules as one library
 | `key_modifiers_of` | fn | crates/interface/src/operations/place_modifiers.rs |
 | `tab_control_id` | fn | crates/interface/src/operations/properties_tab_id.rs |
 | `parse_properties_tab` | fn | crates/interface/src/operations/properties_tab_id.rs |
+| `PropertyAnimation` | enum | crates/interface/src/operations/property_animation.rs |
+| `PropertyAnimation::operator` | method | crates/interface/src/operations/property_animation.rs |
+| `PropertyAnimation::reaches_whole_array` | method | crates/interface/src/operations/property_animation.rs |
+| `PropertyAnimation::row_key` | method | crates/interface/src/operations/property_animation.rs |
+| `PropertyAnimation::control_id` | method | crates/interface/src/operations/property_animation.rs |
 | `FILE_OPEN_FAMILY` | const | crates/interface/src/operations/property_button_ids.rs |
 | `KEYFRAME_DECORATOR_PREFIX` | const | crates/interface/src/operations/property_button_ids.rs |
 | `UNKEY_DECORATOR_PREFIX` | const | crates/interface/src/operations/property_button_ids.rs |
@@ -7171,6 +7185,13 @@ Melyth interface: 38 modules as one library
 | `PropertiesEditor::adopt_changed_values` | method | crates/interface/src/region/properties_window_drawing.rs |
 | `PropertiesEditor::elements` | method | crates/interface/src/region/properties_window_drawing.rs |
 | `PropertiesEditor::draw_list` | method | crates/interface/src/region/properties_window_drawing.rs |
+| `PropertyAnimationFacts` | struct | crates/interface/src/region/property_animation_rows.rs |
+| `property_animation_facts` | fn | crates/interface/src/region/property_animation_rows.rs |
+| `property_animation_rows` | fn | crates/interface/src/region/property_animation_rows.rs |
+| `CurveSpan` | struct | crates/interface/src/region/property_curves.rs |
+| `driver_reference_of` | fn | crates/interface/src/region/property_curves.rs |
+| `property_curve_span` | fn | crates/interface/src/region/property_curves.rs |
+| `property_animation_action` | fn | crates/interface/src/region/property_curves.rs |
 | `BUTTON_CONTEXT_MENU` | const | crates/interface/src/region/property_field_menu.rs |
 | `UNSET_PROPERTY_ROW` | const | crates/interface/src/region/property_field_menu.rs |
 | `MENU_TITLE` | const | crates/interface/src/region/property_field_menu.rs |

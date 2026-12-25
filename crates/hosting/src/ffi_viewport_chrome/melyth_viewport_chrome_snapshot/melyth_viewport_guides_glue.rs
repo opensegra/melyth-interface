@@ -16,9 +16,8 @@ use melyth_interface_orchestrator::ffi_view::view::chrome_preferences::MiniAxesK
 use melyth_interface_orchestrator::ffi_view::view::orbit_pivot::OrbitPivot;
 use melyth_interface_orchestrator::ffi_view::view::view_core::View;
 use melyth_engine_session::l16_tool_reads::ViewTurnProgress;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
-fn playback_rate_of(snapshot: &EngineSnapshot, shown: &View) -> Option<PlaybackRateFacts> {
+fn playback_rate_of(snapshot: &dyn SnapshotReads, shown: &View) -> Option<PlaybackRateFacts> {
     let preferences = shown.chrome_preferences;
     let average = preferences.playback_fps.filter(|_| preferences.shows_playback_fps)?;
     let target = snapshot
@@ -69,7 +68,7 @@ pub fn guides_of(melyth: &mut MelythEngine, view: u32) -> ViewGuidesFacts {
         axes_style,
         axes_size_points: Some(preferences.gizmo_points),
         quad,
-        playback_rate: playback_rate_of(&melyth.engine.published_snapshot(), shown),
+        playback_rate: playback_rate_of(&*melyth.engine.published_snapshot(), shown),
         proportional_circle: proportional_circle.map(|(centre, radius)| {
             (RegionPoint { x: centre.x / pixels_per_point, y: centre.y / pixels_per_point }, radius / pixels_per_point)
         }),

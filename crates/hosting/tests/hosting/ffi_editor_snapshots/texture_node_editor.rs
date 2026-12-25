@@ -77,7 +77,7 @@ fn ran(melyth: &mut MelythEngine, place: &NodeEditorPlace, operator: &NodeEditor
 #[test]
 fn a_brush_texture_with_nodes_draws_its_default_tree() {
     let (mut melyth, place) = brush_texture_with_nodes();
-    let snapshot = node_editor_snapshot(&melyth.engine.published_snapshot(), &place);
+    let snapshot = node_editor_snapshot(&*melyth.engine.published_snapshot(), &place);
 
     assert_eq!(snapshot.notice, None, "a texture with a tree draws the tree, not a notice");
     assert_eq!(snapshot.nodes.len(), 2, "the reference's default tree is a Checker into an Output");
@@ -90,7 +90,7 @@ fn a_brush_texture_with_nodes_draws_its_default_tree() {
 fn each_texture_type_the_reference_resolves_nothing_for_says_so() {
     let (mut melyth, _) = brush_texture_with_nodes();
     let world = place_of(TextureTreeKind::World);
-    let world_snapshot = node_editor_snapshot(&melyth.engine.published_snapshot(), &world);
+    let world_snapshot = node_editor_snapshot(&*melyth.engine.published_snapshot(), &world);
 
     assert_eq!(world_snapshot.notice.as_deref(), Some(WORLD_TAKES_NO_TEXTURE));
     assert!(world_snapshot.nodes.is_empty());
@@ -101,12 +101,12 @@ fn each_texture_type_the_reference_resolves_nothing_for_says_so() {
     let brush = place_of(TextureTreeKind::Brush);
 
     assert_eq!(
-        node_editor_snapshot(&bare.engine.published_snapshot(), &brush).notice.as_deref(),
+        node_editor_snapshot(&*bare.engine.published_snapshot(), &brush).notice.as_deref(),
         Some(BRUSH_HAS_NO_TEXTURE)
     );
     assert!(applied(&mut bare, Action::Sculpt(SculptAction::NewBrushTexture { mask: Default::default() })));
     assert_eq!(
-        node_editor_snapshot(&bare.engine.published_snapshot(), &brush).notice.as_deref(),
+        node_editor_snapshot(&*bare.engine.published_snapshot(), &brush).notice.as_deref(),
         Some(USE_NODES_IS_OFF)
     );
 }
@@ -189,7 +189,7 @@ fn the_header_switches_texture_type_and_turns_nodes_off() {
         "Use Nodes off draws no tree"
     );
     assert_eq!(
-        node_editor_snapshot(&melyth.engine.published_snapshot(), &place).notice.as_deref(),
+        node_editor_snapshot(&*melyth.engine.published_snapshot(), &place).notice.as_deref(),
         Some(USE_NODES_IS_OFF),
         "the header's own toggle is how the reference turns the tree off"
     );

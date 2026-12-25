@@ -37,7 +37,6 @@ use melyth_action_values::rigging::drivers::action::ActionId;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface_draw::layout_tree::ChoiceOption;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use std::collections::BTreeMap;
 
 pub fn holds_to(key: &Keyframe, next: &Keyframe) -> bool {
@@ -48,7 +47,7 @@ pub fn holds_to(key: &Keyframe, next: &Keyframe) -> bool {
     same_value && flat
 }
 
-pub fn slider_of(engine: &EngineSnapshot, kind: &AnimationChannelKind) -> Option<ChannelSlider> {
+pub fn slider_of(engine: &dyn SnapshotReads, kind: &AnimationChannelKind) -> Option<ChannelSlider> {
     let AnimationChannelKind::Curve { curve } = kind else { return None };
 
     let root = engine.animated_owner_path(curve.owner)?;
@@ -64,7 +63,7 @@ pub fn slider_of(engine: &EngineSnapshot, kind: &AnimationChannelKind) -> Option
     Some(ChannelSlider { path, shown_value: f64::from(shown) })
 }
 
-pub fn can_push_down(engine: &EngineSnapshot, kind: &AnimationChannelKind) -> bool {
+pub fn can_push_down(engine: &dyn SnapshotReads, kind: &AnimationChannelKind) -> bool {
     let AnimationChannelKind::NlaAction { owner } = kind else { return false };
 
     engine.animation_data(*owner).is_some_and(|animation| animation.action.is_some() && animation.tweak.is_none())
@@ -77,7 +76,7 @@ pub struct TrackSoloFacts {
     pub owner_has_solo_track: bool,
 }
 
-pub fn track_solo_facts(engine: &EngineSnapshot, kind: &AnimationChannelKind) -> TrackSoloFacts {
+pub fn track_solo_facts(engine: &dyn SnapshotReads, kind: &AnimationChannelKind) -> TrackSoloFacts {
     let AnimationChannelKind::NlaTrack { owner, track } = kind else { return TrackSoloFacts::default() };
     let Some(animation) = engine.animation_data(*owner) else { return TrackSoloFacts::default() };
 
@@ -88,7 +87,7 @@ pub fn track_solo_facts(engine: &EngineSnapshot, kind: &AnimationChannelKind) ->
     }
 }
 
-pub fn display_of(engine: &EngineSnapshot, area: &str) -> DisplayFacts {
+pub fn display_of(engine: &dyn SnapshotReads, area: &str) -> DisplayFacts {
     let state = engine.animation_area();
     let defaults = &state.defaults;
 
@@ -123,7 +122,7 @@ pub fn ghost_lines_of(ghosts: &[GhostCurve]) -> Vec<GhostLine> {
         .collect()
 }
 
-pub fn diamonds_of(engine: &EngineSnapshot, rows: &[ChannelRow], index: usize) -> Vec<DiamondKey> {
+pub fn diamonds_of(engine: &dyn SnapshotReads, rows: &[ChannelRow], index: usize) -> Vec<DiamondKey> {
     let row = &rows[index];
     let curves: Vec<_> =
         curves_of_row(rows, index).iter().filter_map(|reference| engine.animated_curve(reference)).collect();
@@ -192,7 +191,7 @@ pub fn diamonds_of(engine: &EngineSnapshot, rows: &[ChannelRow], index: usize) -
         .collect()
 }
 
-pub fn strips_of(engine: &EngineSnapshot, kind: &AnimationChannelKind) -> Vec<StripBox> {
+pub fn strips_of(engine: &dyn SnapshotReads, kind: &AnimationChannelKind) -> Vec<StripBox> {
     let AnimationChannelKind::NlaTrack { owner, track } = kind else { return Vec::new() };
     let Some(found) = engine.animation_data(*owner).and_then(|animation| animation.tracks.get(*track)) else {
         return Vec::new();
@@ -220,7 +219,7 @@ pub fn strips_of(engine: &EngineSnapshot, kind: &AnimationChannelKind) -> Vec<St
 }
 
 pub fn channel_lines_of(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     rows: &[ChannelRow],
     shown: &[usize],
     kind: AnimationEditorKind,
@@ -272,7 +271,7 @@ pub fn curve_point_of(key: &Keyframe, shown: impl Fn(f32) -> f32) -> CurveKeyPoi
 }
 
 pub fn curve_lines_of(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     filter: &ChannelFilter,
     rows: &[ChannelRow],
     request: SnapshotRequest,
@@ -309,7 +308,7 @@ pub fn curve_lines_of(
         .collect()
 }
 
-pub fn action_choice_of(engine: &EngineSnapshot, mode: AnimationEditorMode) -> Option<ActionChoice> {
+pub fn action_choice_of(engine: &dyn SnapshotReads, mode: AnimationEditorMode) -> Option<ActionChoice> {
     let owner = MarkerTarget::action_owner(mode, engine.active_part_animation().as_ref())?;
     let current = owner.current.map(ActionId);
     let current_name = current.and_then(|id| engine.action(id)).map_or_else(String::new, |action| action.name.clone());
@@ -318,7 +317,7 @@ pub fn action_choice_of(engine: &EngineSnapshot, mode: AnimationEditorMode) -> O
 }
 
 pub fn header_of(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     kind: AnimationEditorKind,
     area: &str,
     settings: &AnimationAreaSettings,
@@ -371,7 +370,7 @@ pub fn header_of(
 }
 
 pub fn animation_editors_snapshot(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     kind: AnimationEditorKind,
     area: &str,
     request: SnapshotRequest,

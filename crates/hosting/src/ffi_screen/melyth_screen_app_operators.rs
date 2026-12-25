@@ -152,7 +152,7 @@ fn event_outcome_of(performed: &OperatorOutcome) -> OperatorEventOutcome {
 }
 
 fn picks_elements(melyth: &mut MelythEngine) -> bool {
-    matches!(chrome_mode_of(&melyth.engine.published_snapshot()), ChromeMode::Edit | ChromeMode::Pose)
+    matches!(chrome_mode_of(&*melyth.engine.published_snapshot()), ChromeMode::Edit | ChromeMode::Pose)
 }
 
 fn ran_click_select(melyth: &mut MelythEngine, place: PointerPlace, mode: ClickSelect) -> bool {

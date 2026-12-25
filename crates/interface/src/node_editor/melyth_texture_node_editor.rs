@@ -8,7 +8,6 @@ use melyth_action_values::sculpt_paint::modes::PaintMode;
 use melyth_foundation::data_block_store::Store;
 use melyth_action_values::node_editor::drawn_tree::DrawnNodes;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_action_values::rigging::object::kind::ObjectMode;
 
 pub const WORLD_TAKES_NO_TEXTURE: &str =
@@ -47,17 +46,17 @@ pub fn texture_tree_of_place<'engine>(
     found.common.use_nodes.then_some(found.node_tree.as_ref()).flatten()
 }
 
-pub fn texture_node_drawing(engine: &EngineSnapshot, place: &NodeEditorPlace) -> Option<DrawnNodes> {
+pub fn texture_node_drawing(engine: &dyn SnapshotReads, place: &NodeEditorPlace) -> Option<DrawnNodes> {
     texture_tree_of_place(engine, place).map(|tree| engine.texture_tree_drawing(tree))
 }
 
-pub fn texture_use_nodes(engine: &EngineSnapshot, place: &NodeEditorPlace) -> Option<bool> {
+pub fn texture_use_nodes(engine: &dyn SnapshotReads, place: &NodeEditorPlace) -> Option<bool> {
     let texture = texture_of_place(engine, place)?;
 
     engine.texture(texture).map(|held| held.common.use_nodes)
 }
 
-pub fn texture_data_block(engine: &EngineSnapshot, place: &NodeEditorPlace) -> DataBlockTemplate {
+pub fn texture_data_block(engine: &dyn SnapshotReads, place: &NodeEditorPlace) -> DataBlockTemplate {
     let listed: Store<ListedBlock> = engine
         .textures()
         .into_iter()
@@ -74,7 +73,7 @@ pub fn texture_data_block(engine: &EngineSnapshot, place: &NodeEditorPlace) -> D
     }
 }
 
-pub fn texture_notice(engine: &EngineSnapshot, place: &NodeEditorPlace) -> Option<String> {
+pub fn texture_notice(engine: &dyn SnapshotReads, place: &NodeEditorPlace) -> Option<String> {
     if place.texture_kind == TextureTreeKind::World {
         return Some(WORLD_TAKES_NO_TEXTURE.to_owned());
     }

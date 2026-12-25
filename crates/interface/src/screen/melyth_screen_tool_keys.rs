@@ -7,7 +7,6 @@ use crate::viewport_chrome::tool_slots::ToolEntry;
 use melyth_action_values::rigging::object::kind::ObjectType;
 use melyth_actions::keymap_requests::keymap_spaces::KeymapSpaces;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_screen_values::screen_layout::editor_kind::EditorFamily;
 use melyth_screen_values::screen_layout::editor_tool::ToolMember;
 use melyth_screen_values::screen_layout::mode_keymaps::ActiveObjectData;
@@ -17,7 +16,7 @@ use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
 use melyth_screen_values::workspace::pointer_keymaps::PointerKeymaps;
 use std::collections::HashSet;
 
-pub fn active_object_data(engine: &EngineSnapshot) -> ActiveObjectData {
+pub fn active_object_data(engine: &dyn SnapshotReads) -> ActiveObjectData {
     let edited = match engine.active_object_type() {
         Some(ObjectType::GreasePencil) => return ActiveObjectData::GreasePencil,
         Some(ObjectType::Curve) => EditedData::Curve,
@@ -34,7 +33,7 @@ pub fn active_object_data(engine: &EngineSnapshot) -> ActiveObjectData {
     ActiveObjectData::Edited(edited)
 }
 
-pub fn engine_mode_identifier(engine: &EngineSnapshot, shown: ViewportMode) -> &'static str {
+pub fn engine_mode_identifier(engine: &dyn SnapshotReads, shown: ViewportMode) -> &'static str {
     engine.mode_facts().grease_pencil_mode.map_or_else(|| shown.engine_mode(), |mode| mode.identifier())
 }
 

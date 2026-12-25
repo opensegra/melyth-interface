@@ -21,10 +21,9 @@ use melyth_actions::actions_animation::AnimationAction;
 use melyth_actions::press_plan::PressPlan;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 pub fn change_active_curve_plan(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     kind: AnimationEditorKind,
     area: &str,
     edit: &AnimationCurveEdit<'_>,
@@ -37,7 +36,7 @@ pub fn change_active_curve_plan(
     Some(PressPlan::of_action(AnimationAction::ReplaceCurve { curve: reference, with: Box::new(edited) }))
 }
 
-pub fn change_active_strip_plan(engine: &EngineSnapshot, edit: &StripEdit<'_>) -> Option<PressPlan> {
+pub fn change_active_strip_plan(engine: &dyn SnapshotReads, edit: &StripEdit<'_>) -> Option<PressPlan> {
     let (reference, strip) = engine.active_nla_strip()?;
     let mut edited = strip.clone();
 
@@ -86,7 +85,7 @@ pub fn change_active_strip_plan(engine: &EngineSnapshot, edit: &StripEdit<'_>) -
 }
 
 pub fn change_action_range_plan(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     kind: AnimationEditorKind,
     field: ActionRangeField,
     shown: &ShownValue,
@@ -110,7 +109,7 @@ pub fn change_action_range_plan(
 }
 
 pub fn assign_action_plan(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     kind: AnimationEditorKind,
     area: &str,
     shown: &ShownValue,
@@ -129,7 +128,11 @@ pub fn assign_action_plan(
     Some(edit_action_plan(ActionOperation::Assign { owner, action: Some(action) }))
 }
 
-pub fn change_anim_data_plan(engine: &EngineSnapshot, field: AnimDataField, shown: &ShownValue) -> Option<PressPlan> {
+pub fn change_anim_data_plan(
+    engine: &dyn SnapshotReads,
+    field: AnimDataField,
+    shown: &ShownValue,
+) -> Option<PressPlan> {
     let (owner, animation) = engine.active_owner_animation()?;
     let animation = animation.cloned().unwrap_or_default();
     let (mut blend, mut extend, mut influence) = (animation.blend, animation.extend, animation.influence);
@@ -143,7 +146,7 @@ pub fn change_anim_data_plan(engine: &EngineSnapshot, field: AnimDataField, show
     Some(edit_action_plan(ActionOperation::SetBlending { owner, blend, extend, influence }))
 }
 
-pub fn rename_slot_plan(engine: &EngineSnapshot, shown: &ShownValue) -> Option<PressPlan> {
+pub fn rename_slot_plan(engine: &dyn SnapshotReads, shown: &ShownValue) -> Option<PressPlan> {
     let (_, animation) = engine.active_owner_animation()?;
     let animation = animation?;
     let action = engine.action(animation.action?)?;

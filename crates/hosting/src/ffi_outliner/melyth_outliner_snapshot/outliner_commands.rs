@@ -30,7 +30,7 @@ fn apply_engine_operator(
     area: &str,
 ) -> bool {
     let view = view_request_of(state);
-    let press = outliner_operator_press(&melyth.engine.published_snapshot(), operator, &view, area);
+    let press = outliner_operator_press(&*melyth.engine.published_snapshot(), operator, &view, area);
 
     match press {
         OutlinerPress::Plan(plan) => melyth.engine.perform_press_plan(plan),

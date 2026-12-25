@@ -9,7 +9,6 @@ use melyth_action_values::io::export::property::PropertyValue;
 use melyth_engine_session::part_modifier_facts::ModifierFacts;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
 
 const MODIFIER_TEXTURE_FIELDS: [&str; 2] = ["texture", "mask_texture"];
@@ -31,7 +30,7 @@ fn paint_settings_path(mode: ViewportMode) -> Option<&'static str> {
     }
 }
 
-fn read_text(engine: &EngineSnapshot, path: &str) -> Option<String> {
+fn read_text(engine: &dyn SnapshotReads, path: &str) -> Option<String> {
     let parsed = PropertyPath::parse(path).ok()?;
 
     match engine.property_value(&parsed)? {
@@ -40,7 +39,7 @@ fn read_text(engine: &EngineSnapshot, path: &str) -> Option<String> {
     }
 }
 
-fn texture_users_of(engine: &EngineSnapshot, mode: ViewportMode, part: Option<PartId>) -> Vec<(String, String)> {
+fn texture_users_of(engine: &dyn SnapshotReads, mode: ViewportMode, part: Option<PartId>) -> Vec<(String, String)> {
     let mut users = Vec::new();
 
     if let Some(settings) = paint_settings_path(mode) {
@@ -71,7 +70,7 @@ fn texture_users_of(engine: &EngineSnapshot, mode: ViewportMode, part: Option<Pa
 }
 
 pub fn add_texture_users(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     mode: ViewportMode,
     part: Option<PartId>,
     chosen: Option<&str>,

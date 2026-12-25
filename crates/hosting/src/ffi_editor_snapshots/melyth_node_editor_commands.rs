@@ -29,7 +29,7 @@ fn create_tree(melyth: &mut MelythEngine, action: Action, tool: bool) -> NodeEdi
     melyth.note_unpublished_change();
 
     let created = performed.as_ref().map(|done| done.created().to_vec()).unwrap_or_default();
-    let outcome = created_tree_outcome(&melyth.engine.published_snapshot(), &created);
+    let outcome = created_tree_outcome(&*melyth.engine.published_snapshot(), &created);
 
     if tool && let NodeEditorOutcome::Area(NodeEditorAreaRequest::ShowTree(Some(tree))) = outcome {
         perform_node_plan(melyth, tool_tree_settings_plan(tree));
@@ -54,7 +54,7 @@ fn moved_and_inserted(
     }
 
     let request = insert?;
-    let (plan, inserted) = insert_on_link_plan(&engine.published_snapshot(), tree, &request);
+    let (plan, inserted) = insert_on_link_plan(&*engine.published_snapshot(), tree, &request);
 
     if !engine.perform_press_plan(plan) {
         return None;
@@ -78,11 +78,11 @@ fn translate(melyth: &mut MelythEngine, translation: NodeTranslation) -> NodeEdi
         return applied_outcome(true);
     };
 
-    let before = node_locations_x(&melyth.engine.published_snapshot(), tree);
+    let before = node_locations_x(&*melyth.engine.published_snapshot(), tree);
 
     perform_node_plan(melyth, insert_offset_plan(tree, &inserted, rightwards));
 
-    let after = node_locations_x(&melyth.engine.published_snapshot(), tree);
+    let after = node_locations_x(&*melyth.engine.published_snapshot(), tree);
 
     area(NodeEditorAreaRequest::AnimateInsertOffset(moved_offsets(&before, &after)))
 }
@@ -124,7 +124,7 @@ pub fn apply_node_editor_operation(
 ) -> NodeEditorOutcome {
     let PressedOperation::Operator { operator, choice } = operation else { return applied_outcome(false) };
 
-    let resolved = resolve_node_editor_operation(&melyth.engine.published_snapshot(), place, *operator, choice);
+    let resolved = resolve_node_editor_operation(&*melyth.engine.published_snapshot(), place, *operator, choice);
     let Some(operator) = resolved else { return applied_outcome(false) };
 
     apply_node_editor_operator(melyth, place, operator)
@@ -135,7 +135,7 @@ pub fn apply_node_editor_operator(
     place: &NodeEditorPlace,
     operator: NodeEditorOperator,
 ) -> NodeEditorOutcome {
-    let press = node_editor_operator_press(&melyth.engine.published_snapshot(), place, &operator);
+    let press = node_editor_operator_press(&*melyth.engine.published_snapshot(), place, &operator);
 
     perform_node_press(melyth, press)
 }
@@ -147,7 +147,7 @@ pub fn apply_node_editor_property(
     shown: &ShownValue,
     gesture: Option<u64>,
 ) -> NodeEditorOutcome {
-    let press = node_editor_property_press(&melyth.engine.published_snapshot(), place, path, shown, gesture);
+    let press = node_editor_property_press(&*melyth.engine.published_snapshot(), place, path, shown, gesture);
 
     perform_node_press(melyth, press)
 }

@@ -17,7 +17,6 @@ use melyth_actions::actions_text::text_editor_settings::TextEditorSettingsChange
 use melyth_actions::operator_ids::Action;
 use melyth_actions::press_plan::PressPlan;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use crate::text_editors::info_log::{InfoLog, InfoReportKind, ReportRangeMode, ReportSelectAll};
 use melyth_action_values::text_buffer::syntax_language::{SyntaxLanguage, language_of_text_name};
 use std::hash::{DefaultHasher, Hash, Hasher};
@@ -63,18 +62,18 @@ pub fn shown_text_of(text: &TextBlock) -> ShownText {
     }
 }
 
-pub fn shown_text_of_editor(engine: &EngineSnapshot) -> Option<ShownText> {
+pub fn shown_text_of_editor(engine: &dyn SnapshotReads) -> Option<ShownText> {
     engine.text(engine.shown_text()?).map(shown_text_of)
 }
 
-pub fn shown_text_reads_of(engine: &EngineSnapshot) -> Vec<DataKey> {
+pub fn shown_text_reads_of(engine: &dyn SnapshotReads) -> Vec<DataKey> {
     engine
         .shown_text()
         .map(|id| vec![DataKey::of(id.0, DataField::Contents), DataKey::of(id.0, DataField::Name)])
         .unwrap_or_default()
 }
 
-pub fn text_editor_snapshot(engine: &EngineSnapshot, shows_footer: bool, shows_sidebar: bool) -> TextEditorSnapshot {
+pub fn text_editor_snapshot(engine: &dyn SnapshotReads, shows_footer: bool, shows_sidebar: bool) -> TextEditorSnapshot {
     let needs_python = engine.missing_python_reason().map(str::to_owned);
 
     TextEditorSnapshot {

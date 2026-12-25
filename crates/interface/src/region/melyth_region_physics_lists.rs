@@ -5,7 +5,6 @@ use melyth_actions::operator_ids::Action;
 use crate::region::physics_card_kind::PhysicsCardKind;
 use melyth_engine_session::physics_facts::{PartPhysicsFacts, PhysicsListRows};
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_actions::actions_physics::dynamic_paint_action::DynamicPaintAction;
 use melyth_actions::actions_physics::point_cache_action::{PointCacheAction, PointCacheTarget};
 
@@ -80,7 +79,7 @@ pub fn card_lists_of(part: &PartPhysicsFacts, card: &PhysicsCard) -> Vec<(&'stat
 
 pub fn physics_card_row_request(
     content: &PropertiesContent,
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     (card, list): (usize, &str),
     row: usize,
 ) -> Option<ListRowRequest> {

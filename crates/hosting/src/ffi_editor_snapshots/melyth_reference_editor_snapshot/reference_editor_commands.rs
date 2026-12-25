@@ -31,7 +31,7 @@ fn auto_outline(melyth: &mut MelythEngine, action: Action) -> ReferenceEditorOut
 }
 
 pub fn apply_typed_reference_command(melyth: &mut MelythEngine, command: ReferenceCommand) -> ReferenceEditorOutcome {
-    match reference_command_press(&melyth.engine.published_snapshot(), command) {
+    match reference_command_press(&*melyth.engine.published_snapshot(), command) {
         ReferencePress::AutoOutline(action) => auto_outline(melyth, *action),
         ReferencePress::Plan(plan) => ReferenceEditorOutcome::Applied(melyth.engine.perform_press_plan(plan)),
     }

@@ -25,7 +25,6 @@ use melyth_interface::viewport_chrome::viewport_popup::table_popups_of;
 use melyth_interface::viewport_chrome::viewport_popup_kind::{IMAGE_PAINT_TILING, IMAGE_PAINT_TILING_TAB};
 use melyth_actions::operator_ids::Action;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 pub fn apply_median_setting(
     melyth: &mut MelythEngine,
@@ -51,8 +50,8 @@ pub fn apply_chrome_action(melyth: &mut MelythEngine, action: Action) -> bool {
 
 pub fn applied_list_row(melyth: &mut MelythEngine, row: &ListRowOperator) -> bool {
     let snapshot = melyth.engine.published_snapshot();
-    let content = properties_content_of(&snapshot, snapshot.active_part(), None);
-    let Some(ListRowRequest::Action(action)) = list_row_request(&content, &snapshot, row) else {
+    let content = properties_content_of(&*snapshot, snapshot.active_part(), None);
+    let Some(ListRowRequest::Action(action)) = list_row_request(&content, &*snapshot, row) else {
         return false;
     };
 
@@ -67,7 +66,7 @@ fn panels_once_each(panels: Vec<PanelDefinition>) -> Vec<PanelDefinition> {
 
 pub fn insert_table_layouts(
     panels: &mut ViewportPanelsSnapshot,
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     mode: ChromeMode,
     active_tool: Option<(String, String)>,
     poll_reads: &[(&'static str, ShownValue)],

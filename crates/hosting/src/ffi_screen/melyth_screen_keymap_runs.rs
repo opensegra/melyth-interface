@@ -30,7 +30,7 @@ pub fn binding_polls(melyth: &mut MelythEngine, bound: &BoundOperation) -> bool 
 }
 
 pub fn toggled_tool_setting(melyth: &mut MelythEngine, bound: &BoundOperation) -> bool {
-    let Some(action) = tool_setting_toggle(&melyth.engine.published_snapshot(), bound) else { return false };
+    let Some(action) = tool_setting_toggle(&*melyth.engine.published_snapshot(), bound) else { return false };
 
     melyth.engine.apply_action(action).is_ok()
 }

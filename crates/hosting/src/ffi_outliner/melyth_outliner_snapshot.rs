@@ -9,11 +9,11 @@ pub mod outliner_only_commands;
 pub mod outliner_override_rows;
 pub mod outliner_row_targets;
 pub mod outliner_view_rows;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_interface::outliner::outliner_context_menu::OutlinerPopup;
 use melyth_interface::outliner::outliner_data_api_rows::data_api_snapshot;
 use melyth_interface::outliner::outliner_outcome::OutlinerReplyOutcome;
 use melyth_interface::outliner::outliner_view_request::{CASE_SENSITIVE, EXACT_MATCH, OBJECT_STATE};
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 use melyth_action_values::data_keys::data_field::DataField;
 use melyth_action_values::data_keys::key_field::FieldKey;
@@ -52,7 +52,11 @@ pub fn outliner_view_state_from_saved(
     state
 }
 
-pub fn outliner_snapshot_in_view(engine: &EngineSnapshot, state: &OutlinerViewState, area: &str) -> OutlinerSnapshot {
+pub fn outliner_snapshot_in_view(
+    engine: &dyn SnapshotReads,
+    state: &OutlinerViewState,
+    area: &str,
+) -> OutlinerSnapshot {
     match state.display.as_str() {
         "blenderFile" | "unusedData" => outliner_file_rows::data_block_snapshot(engine, state),
         LIBRARY_OVERRIDES_DISPLAY => outliner_override_rows::override_snapshot(engine, state),
@@ -62,7 +66,7 @@ pub fn outliner_snapshot_in_view(engine: &EngineSnapshot, state: &OutlinerViewSt
 }
 
 pub fn outliner_snapshot_patch(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     state: &OutlinerViewState,
     area: &str,
     previous: &OutlinerSnapshot,
@@ -85,7 +89,7 @@ pub fn outliner_snapshot_patch(
     outliner_view_rows::view_layer_selection_patch(engine, state, area, previous)
 }
 
-pub fn outliner_popup_content(engine: &EngineSnapshot, popup: &OutlinerPopup) -> Option<MenuListSpec> {
+pub fn outliner_popup_content(engine: &dyn SnapshotReads, popup: &OutlinerPopup) -> Option<MenuListSpec> {
     outliner_menus::outliner_popup_content(engine, popup)
 }
 

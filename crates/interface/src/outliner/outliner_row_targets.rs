@@ -9,7 +9,6 @@ use melyth_action_values::rigging::light::data::LightType;
 use melyth_actions::outliner_view::outliner_data_blocks::OutlinerDataBlockKind;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::names::variant_names::named_variant;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum RowTarget {
@@ -135,15 +134,15 @@ pub fn parse_row_target(row_path: &str) -> RowTarget {
     target.unwrap_or(RowTarget::Unknown)
 }
 
-pub fn object_icon_word(engine: &EngineSnapshot, object: u64) -> &'static str {
+pub fn object_icon_word(engine: &dyn SnapshotReads, object: u64) -> &'static str {
     engine.object_row_facts(PartId(object)).map_or("EMPTY", |row| row.outliner_kind.icon_word())
 }
 
-pub fn object_icon(engine: &EngineSnapshot, object: u64) -> String {
+pub fn object_icon(engine: &dyn SnapshotReads, object: u64) -> String {
     format!("OUTLINER_OB_{}", object_icon_word(engine, object))
 }
 
-pub fn object_data_icon(engine: &EngineSnapshot, object: u64) -> String {
+pub fn object_data_icon(engine: &dyn SnapshotReads, object: u64) -> String {
     let light_icon = match engine.object_row_facts(PartId(object)).and_then(|row| row.light_type) {
         Some(LightType::Point) => "LIGHT_POINT",
         Some(LightType::Sun) => "LIGHT_SUN",
@@ -178,7 +177,7 @@ pub fn data_block_icon(kind: &str) -> &'static str {
     }
 }
 
-pub fn collection_icon(engine: &EngineSnapshot, id: CollectionId) -> String {
+pub fn collection_icon(engine: &dyn SnapshotReads, id: CollectionId) -> String {
     let tag = engine.collection(id).and_then(|collection| collection.color_tag.tag_number());
 
     match tag {
@@ -187,7 +186,7 @@ pub fn collection_icon(engine: &EngineSnapshot, id: CollectionId) -> String {
     }
 }
 
-pub fn icon_of(engine: &EngineSnapshot, target: &RowTarget) -> String {
+pub fn icon_of(engine: &dyn SnapshotReads, target: &RowTarget) -> String {
     let fixed = match target {
         RowTarget::Scene(_) => "SCENE_DATA",
         RowTarget::ViewLayer(_) => "RENDERLAYERS",
@@ -242,19 +241,19 @@ pub fn kind_of(target: &RowTarget) -> OutlinerRowKind {
     }
 }
 
-pub fn collection_name(engine: &EngineSnapshot, id: CollectionId) -> Option<String> {
+pub fn collection_name(engine: &dyn SnapshotReads, id: CollectionId) -> Option<String> {
     engine.data_block_name(DataBlockKey { kind: DataBlockKind::Collection, id: id.0 })
 }
 
-pub fn object_name(engine: &EngineSnapshot, id: PartId) -> Option<String> {
+pub fn object_name(engine: &dyn SnapshotReads, id: PartId) -> Option<String> {
     engine.data_block_name(DataBlockKey { kind: DataBlockKind::Object, id: id.0 })
 }
 
-pub fn bone_name(engine: &EngineSnapshot, object: u64, bone: usize) -> Option<String> {
+pub fn bone_name(engine: &dyn SnapshotReads, object: u64, bone: usize) -> Option<String> {
     engine.armature_of(PartId(object))?.bones.get(bone).map(|found| found.name.clone())
 }
 
-pub fn constraint_name(engine: &EngineSnapshot, object: u64, bone: usize, index: usize) -> Option<String> {
+pub fn constraint_name(engine: &dyn SnapshotReads, object: u64, bone: usize, index: usize) -> Option<String> {
     let bone_name = bone_name(engine, object, bone)?;
 
     engine
@@ -272,7 +271,7 @@ pub const LIBRARY_ICON: &str = "LIBRARY_DATA_DIRECT";
 
 pub const BROKEN_LIBRARY_ICON: &str = "LIBRARY_DATA_BROKEN";
 
-pub fn block_icon(engine: &EngineSnapshot, block: DataBlockKey) -> String {
+pub fn block_icon(engine: &dyn SnapshotReads, block: DataBlockKey) -> String {
     match block.kind {
         DataBlockKind::Object => object_icon(engine, block.id),
         DataBlockKind::Collection => collection_icon(engine, CollectionId(block.id)),
@@ -280,7 +279,7 @@ pub fn block_icon(engine: &EngineSnapshot, block: DataBlockKey) -> String {
     }
 }
 
-pub fn name_of(engine: &EngineSnapshot, target: &RowTarget, data_name: Option<&str>) -> Option<String> {
+pub fn name_of(engine: &dyn SnapshotReads, target: &RowTarget, data_name: Option<&str>) -> Option<String> {
     match target {
         RowTarget::Scene(id) => engine.data_block_name(DataBlockKey { kind: DataBlockKind::Scene, id: *id }),
         RowTarget::ViewLayer(index) => {

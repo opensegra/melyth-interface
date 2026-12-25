@@ -17,7 +17,6 @@ use melyth_actions::press_plan::PressPlan;
 use melyth_engine_session::animation_area_engine_requests::AnimationAreaEngineRequest;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 use crate::animation_editors::animation_command::{AnimationEditorCommand, DragTarget, StripPick};
 use crate::animation_editors::animation_edit_press::{change_active_curve_plan, change_active_strip_plan};
@@ -37,7 +36,7 @@ pub enum AnimationPress {
     AreaRequest(AnimationAreaEngineRequest),
 }
 
-fn strip_reference_of(engine: &EngineSnapshot, filter: &ChannelFilter, pick: &StripPick) -> Option<StripRef> {
+fn strip_reference_of(engine: &dyn SnapshotReads, filter: &ChannelFilter, pick: &StripPick) -> Option<StripRef> {
     let Some(AnimationChannelKind::NlaTrack { owner, track }) = channel_kind_of_key(engine, filter, &pick.channel)
     else {
         return None;
@@ -47,7 +46,7 @@ fn strip_reference_of(engine: &EngineSnapshot, filter: &ChannelFilter, pick: &St
 }
 
 fn drag_step_of(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     kind: AnimationEditorKind,
     area: &str,
     filter: ChannelFilter,
@@ -73,7 +72,7 @@ fn drag_step_of(
 }
 
 fn select_markers_plan(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     kind: AnimationEditorKind,
     area: &str,
     operation: MarkerOperation,
@@ -84,7 +83,7 @@ fn select_markers_plan(
 }
 
 fn list_command_plan(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     kind: AnimationEditorKind,
     area: &str,
     filter: &ChannelFilter,
@@ -155,7 +154,7 @@ fn list_command_plan(
 }
 
 fn canvas_command_press(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     kind: AnimationEditorKind,
     area: &str,
     filter: ChannelFilter,
@@ -278,7 +277,7 @@ fn canvas_command_press(
 }
 
 pub fn animation_command_press(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     kind: AnimationEditorKind,
     area: &str,
     command: AnimationEditorCommand,
@@ -289,7 +288,7 @@ pub fn animation_command_press(
 }
 
 pub fn animation_command_press_in(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     (kind, filter): (AnimationEditorKind, ChannelFilter),
     area: &str,
     command: AnimationEditorCommand,
@@ -302,7 +301,7 @@ pub fn animation_command_press_in(
 }
 
 pub fn add_modifier_plan(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     kind: AnimationEditorKind,
     area: &str,
     owner: ModifierOwner,
@@ -326,7 +325,7 @@ pub fn add_modifier_plan(
 }
 
 pub fn field_path_plan(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     kind: AnimationEditorKind,
     area: &str,
     field: &FieldPath,

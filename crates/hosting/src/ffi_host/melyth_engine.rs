@@ -1,6 +1,5 @@
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_actions::render_viewport_tools::WalkMemory;
-use melyth_document_tools::model::other::Project;
 use melyth_engine_session::engine_host::EngineHost;
 use melyth_engine_session::view_scope::ViewScope;
 use melyth_interface::view_state::active_tool_state::ActiveToolState;
@@ -11,15 +10,11 @@ use melyth_interface::view_state::screen_entry::ScreenEntry;
 use melyth_interface::view_state::shown_changes::ShownChanges;
 use melyth_interface::view_state::shown_changes::interface_change_key;
 use melyth_interface_orchestrator::ffi_view::view::view_core::View;
-use melyth_engine_session::snapshot_revision::SnapshotRevision;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_engine_session::next_steps::SuggestedNextSteps;
 use melyth_render::view_engine_session::ViewEngineSession;
 use std::collections::{BTreeMap, HashSet};
 
-pub type HostedEngine = Box<
-    dyn EngineHost<dyn ViewEngineSession, Snapshot = EngineSnapshot, Revision = SnapshotRevision, Project = Project>,
->;
+pub type HostedEngine = Box<dyn EngineHost<dyn ViewEngineSession>>;
 
 pub struct MelythEngine {
     pub engine: HostedEngine,

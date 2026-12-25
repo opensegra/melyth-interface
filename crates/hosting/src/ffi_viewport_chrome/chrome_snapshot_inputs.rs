@@ -17,8 +17,8 @@ pub fn chrome_inputs_digest(
     let read = [
         format!("{:?}", snapshot.project_revision()),
         format!("{:?}", snapshot.geometry_revision()),
-        format!("{:?}", chrome_mode_of(&snapshot)),
-        format!("{:?}", chrome_object_kind_of(&snapshot)),
+        format!("{:?}", chrome_mode_of(&*snapshot)),
+        format!("{:?}", chrome_object_kind_of(&*snapshot)),
         format!("{:?}", shown.chosen_shading),
         format!("{:?}", shown.scene_options.overlays),
         format!("{:?}", shown.camera),

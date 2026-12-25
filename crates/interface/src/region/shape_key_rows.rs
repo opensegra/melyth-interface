@@ -9,7 +9,6 @@ use melyth_actions::operator_ids::Action;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface_draw::layout_tree::{ChoiceOption, PropertyControl};
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 use crate::region::live_property::LiveProperty;
 use crate::region::path_key_quoting::quoted;
@@ -136,7 +135,7 @@ fn data_block_key_of(owner: ShapeKeyOwner) -> DataBlockKey {
 }
 
 fn active_keys_named<'engine>(
-    engine: &'engine EngineSnapshot,
+    engine: &'engine dyn SnapshotReads,
     name: &str,
 ) -> Option<(PartId, ShapeKeyOwner, &'engine ShapeKeys)> {
     let part = engine.active_part()?;
@@ -145,15 +144,15 @@ fn active_keys_named<'engine>(
     (engine.data_block_name(data_block_key_of(owner)).as_deref() == Some(name)).then_some((part, owner, keys))
 }
 
-fn part_named(engine: &EngineSnapshot, object: &str) -> Option<PartId> {
+fn part_named(engine: &dyn SnapshotReads, object: &str) -> Option<PartId> {
     engine.data_block_id(DataBlockKind::Object, object).map(PartId)
 }
 
-pub fn vertex_group_names(engine: &EngineSnapshot, part: PartId) -> Vec<String> {
+pub fn vertex_group_names(engine: &dyn SnapshotReads, part: PartId) -> Vec<String> {
     engine.part_lists(part).mesh_layers.map(|layers| layers.vertex_groups.names).unwrap_or_default()
 }
 
-pub fn shape_key_owner_roots(engine: &EngineSnapshot, part: PartId) -> Vec<(&'static str, String)> {
+pub fn shape_key_owner_roots(engine: &dyn SnapshotReads, part: PartId) -> Vec<(&'static str, String)> {
     let Some((owner, keys)) = engine.part_shape_keys(part) else { return Vec::new() };
     let Some(name) = engine.data_block_name(data_block_key_of(owner)) else { return Vec::new() };
     let root = format!("{SHAPE_KEYS_ROOT}{}\"]", quoted(&name));
@@ -270,7 +269,7 @@ fn object_property(keys: Option<&ShapeKeys>, row: ObjectRow) -> Option<LivePrope
     }
 }
 
-pub fn shape_key_row_property(engine: &EngineSnapshot, path: &str) -> Option<LiveProperty> {
+pub fn shape_key_row_property(engine: &dyn SnapshotReads, path: &str) -> Option<LiveProperty> {
     match parse_shape_key_row(path)? {
         ShapeKeyRow::Object { object, row: ObjectRow::Mode } => (engine.active_part()? == part_named(engine, &object)?)
             .then(|| read_only(ShownValue::Choice(engine.mode_facts().mode.identifier().to_owned()))),
@@ -394,7 +393,7 @@ fn object_operation(keys: &ShapeKeys, row: ObjectRow, shown: &ShownValue) -> Opt
     })
 }
 
-pub fn shape_key_row_request(engine: &EngineSnapshot, path: &str, shown: &ShownValue) -> Option<Action> {
+pub fn shape_key_row_request(engine: &dyn SnapshotReads, path: &str, shown: &ShownValue) -> Option<Action> {
     let (owner, operation) = match parse_shape_key_row(path)? {
         ShapeKeyRow::Object { object, row } => {
             let (owner, keys) = engine.part_shape_keys(part_named(engine, &object)?)?;

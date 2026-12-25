@@ -12,10 +12,9 @@ use melyth_interface::text_editors::text_editors_operators::ConsoleOperator;
 use melyth_interface::text_editors::text_operator_ids::TextOperator;
 
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_screen_values::screen_layout::other_editor::OtherEditor;
 
-pub fn console_snapshot(engine: &EngineSnapshot) -> ConsoleSnapshot {
+pub fn console_snapshot(engine: &dyn SnapshotReads) -> ConsoleSnapshot {
     let editor = OtherEditor::Console;
     let needs_python = engine.missing_python_reason().map(str::to_owned);
     let mut scrollback: Vec<ConsoleLine> = engine

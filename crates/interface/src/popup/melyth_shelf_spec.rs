@@ -1,7 +1,6 @@
 use crate::popup::asset_shelf_spec::{AssetShelfSpec, ShelfEntry, ShelfLibrary};
 use crate::popup::shelf_view::ShelfView;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_screen_values::screen_layout::asset_shelf_content::AssetShelfContent;
 
 const ALL_LIBRARIES: &str = "all";
@@ -13,7 +12,7 @@ const SHELF_LIBRARIES: [(&str, &str); 4] = [
     ("online", "Online Essentials"),
 ];
 
-pub fn shelf_libraries(engine: &EngineSnapshot) -> Vec<ShelfLibrary> {
+pub fn shelf_libraries(engine: &dyn SnapshotReads) -> Vec<ShelfLibrary> {
     let fixed = SHELF_LIBRARIES.iter().map(|(identifier, label)| ShelfLibrary {
         identifier: (*identifier).to_owned(),
         label: (*label).to_owned(),
@@ -33,7 +32,7 @@ pub fn starting_shelf_view(content: &AssetShelfContent) -> ShelfView {
 }
 
 pub fn shelf_spec_of(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     content: &AssetShelfContent,
     chosen: Option<String>,
     view: &ShelfView,

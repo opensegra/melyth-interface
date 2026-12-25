@@ -43,7 +43,7 @@ impl PartHost for NodeEditorPartHost {
         place.pixels_per_point = region.pixels_per_point();
         place.backdrop_points_per_pixel = region.backdrop_points_per_pixel();
         if !place.pinned
-            && let Some(tree) = followed_node_tree(&published, place)
+            && let Some(tree) = followed_node_tree(&*published, place)
             && place.path.first() != Some(&tree)
         {
             place.path = vec![tree];
@@ -130,7 +130,7 @@ impl PartHost for NodeEditorPartHost {
         let Some(place) = pictures.hosts.node_places.get(pictures.key) else { return };
 
         pictures.wanted.extend(
-            node_editor_pictures(&pictures.melyth.engine.published_snapshot(), place, animated.region.snapshot())
+            node_editor_pictures(&*pictures.melyth.engine.published_snapshot(), place, animated.region.snapshot())
                 .into_iter()
                 .map(|source| {
                     let picture = source.picture_id();

@@ -34,7 +34,7 @@ pub fn adopt_asset_browser_read(
 pub fn shown_asset_browser(engine: &mut HostedEngine, state: &mut AssetBrowserViewState) -> FileBrowserSnapshot {
     prepare_asset_browser(engine, state);
 
-    let (snapshot, facts) = built_asset_browser(&engine.published_snapshot(), state);
+    let (snapshot, facts) = built_asset_browser(&*engine.published_snapshot(), state);
 
     adopt_asset_browser_read(engine, state, facts);
 

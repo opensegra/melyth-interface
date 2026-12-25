@@ -16,7 +16,6 @@ use melyth_action_values::document::point_median::PointMedianField;
 use melyth_foundation::interface_draw_list::field_reflect::FieldReflect;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_action_values::rigging::view_collections::ViewCollectionMark;
 
 pub fn mark_of(mark: ViewCollectionMark) -> CollectionMark {
@@ -44,7 +43,7 @@ pub fn custom_kind_of(custom_value: &CustomValue) -> (CustomPropertyKind, ShownV
     }
 }
 
-pub fn insert_custom_properties(panels: &mut ViewportPanelsSnapshot, engine: &EngineSnapshot) {
+pub fn insert_custom_properties(panels: &mut ViewportPanelsSnapshot, engine: &dyn SnapshotReads) {
     let Some(part) = engine.active_part() else { return };
 
     for property in engine.custom_properties(part) {
@@ -55,7 +54,7 @@ pub fn insert_custom_properties(panels: &mut ViewportPanelsSnapshot, engine: &En
     }
 }
 
-pub fn insert_point_median(panels: &mut ViewportPanelsSnapshot, engine: &EngineSnapshot, global: bool) {
+pub fn insert_point_median(panels: &mut ViewportPanelsSnapshot, engine: &dyn SnapshotReads, global: bool) {
     let Some(median) = engine.point_median(global) else { return };
 
     panels.values.insert(point_median_path("location"), ShownValue::Reals(median.location.map(f64::from).to_vec()));
@@ -155,7 +154,7 @@ pub fn point_median_field(named: &str, real: Option<f32>, reals: Option<&Vec<f64
     Some(picked)
 }
 
-pub fn insert_meta_element(panels: &mut ViewportPanelsSnapshot, engine: &EngineSnapshot) {
+pub fn insert_meta_element(panels: &mut ViewportPanelsSnapshot, engine: &dyn SnapshotReads) {
     let Some(metaball) = engine.active_part().and_then(|part| engine.metaball_of(part)) else { return };
 
     let quoted = metaball.name.replace('\\', "\\\\").replace('"', "\\\"");

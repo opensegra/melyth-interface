@@ -207,7 +207,7 @@ fn route_command(
                 _ => None,
             };
             let spec = host
-                .popup_spec(&melyth.engine.published_snapshot(), area, popup, *anchor, bounds)
+                .popup_spec(&*melyth.engine.published_snapshot(), area, popup, *anchor, bounds)
                 .or_else(|| reference_menu_popup_spec(recorded?, *anchor, bounds, false));
 
             if let Some(spec) = spec {
@@ -307,7 +307,7 @@ fn route_operator(
     }
 
     if let PressedOperation::AssetShelf(pick) = operation
-        && let Some(content) = brush_shelf_content(&run.melyth.engine.published_snapshot())
+        && let Some(content) = brush_shelf_content(&*run.melyth.engine.published_snapshot())
         && area.dock.as_ref().and_then(|dock| dock.shelf_id()) == Some(content.id.as_str())
     {
         run.outcome.engine_changed |= applied_brush_shelf_pick(run.melyth, run.hosts, pick);

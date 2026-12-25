@@ -7,7 +7,6 @@ use melyth_actions::press_plan::PressPlan;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface_draw::layout_tree::ChoiceOption;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 use crate::animation_editors::animation_editor_paths::{DRIVER_EXPRESSION, DRIVER_KIND, DRIVER_USE_SELF};
 use crate::animation_editors::editor_field_path::{DriverTargetSetting, FieldPath};
@@ -159,7 +158,7 @@ fn driver_form(driven: &str, enabled: bool, driver: &DriverFacts, choices: &Driv
     FormSpec { title: Some(POPOVER_TITLE.to_owned()), rows, width_points: Some(POPOVER_WIDTH_POINTS) }
 }
 
-pub fn driver_popover_form(engine: &EngineSnapshot, path: &str, reference: &CurveRef) -> Option<FormSpec> {
+pub fn driver_popover_form(engine: &dyn SnapshotReads, path: &str, reference: &CurveRef) -> Option<FormSpec> {
     let curve = engine.animated_curve(reference)?;
     let driver = driver_facts_of(curve.driver.as_ref()?);
     let choices = sidebar_choices_of(engine).driver;
@@ -195,7 +194,7 @@ fn edited_driver_curve(curve: &FCurve, control_id: &str, picked: &PickedValue) -
 }
 
 pub fn driver_popover_plan(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     reference: &CurveRef,
     control_id: &str,
     picked: &PickedValue,

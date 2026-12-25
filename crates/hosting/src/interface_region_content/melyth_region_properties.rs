@@ -10,7 +10,6 @@ use melyth_interface::view_state::properties_subject::PropertiesSubject;
 use melyth_action_values::data_keys::key_field::FieldKey;
 use melyth_action_values::io::export::property::PropertyPath;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
 use melyth_screen_values::screen_layout::editor_kind::PropertiesTab;
 use melyth_screen_values::screen_layout::properties_context_path::{
@@ -34,18 +33,18 @@ pub fn refresh_properties_values(editor: &mut PropertiesEditor, melyth: &mut Mel
     let subject = PropertiesSubject { tab: tab.to_owned(), ..editor.shown_subject() };
 
     editor.request_tab(tab);
-    refresh_properties_editor(editor, &published, &subject);
+    refresh_properties_editor(editor, &*published, &subject);
 
     if editor.active_panels_mut().is_none() {
         return false;
     }
 
-    read_every_shown_value(editor, &published, revision);
+    read_every_shown_value(editor, &*published, revision);
 
     true
 }
 
-pub fn read_every_shown_value(editor: &mut PropertiesEditor, engine: &EngineSnapshot, revision: u64) {
+pub fn read_every_shown_value(editor: &mut PropertiesEditor, engine: &dyn SnapshotReads, revision: u64) {
     resolve_path_reads(editor, engine);
     editor.note_values_read_through(revision);
 
@@ -62,7 +61,7 @@ pub fn read_every_shown_value(editor: &mut PropertiesEditor, engine: &EngineSnap
 
 pub fn read_changed_values(
     editor: &mut PropertiesEditor,
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     revision: u64,
     changed: &[FieldKey],
 ) {
@@ -86,7 +85,7 @@ pub fn read_changed_values(
     editor.adopt_changed_values(revision, live, changed);
 }
 
-fn resolve_path_reads(editor: &mut PropertiesEditor, engine: &EngineSnapshot) {
+fn resolve_path_reads(editor: &mut PropertiesEditor, engine: &dyn SnapshotReads) {
     let Some(paths) = editor.paths_needing_reads() else { return };
 
     let resolved = paths
@@ -103,7 +102,7 @@ fn resolve_path_reads(editor: &mut PropertiesEditor, engine: &EngineSnapshot) {
 
 pub fn refresh_properties_editor(
     editor: &mut PropertiesEditor,
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     subject: &PropertiesSubject,
 ) -> bool {
     let part = shown_part_of(engine, editor, subject);
@@ -122,7 +121,11 @@ pub fn refresh_properties_editor(
     navigation_changed || tab_changed || content_changed
 }
 
-fn properties_context_of(engine: &EngineSnapshot, part: Option<PartId>, has_texture_user: bool) -> PropertiesContext {
+fn properties_context_of(
+    engine: &dyn SnapshotReads,
+    part: Option<PartId>,
+    has_texture_user: bool,
+) -> PropertiesContext {
     let part = part.and_then(|id| engine.object_facts(id));
     let collection = active_collection_name(engine);
     let mode = viewport_mode_of(engine);

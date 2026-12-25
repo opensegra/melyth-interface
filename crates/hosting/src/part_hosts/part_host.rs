@@ -10,7 +10,7 @@ use melyth_interface::screen::screen_area::ScreenArea;
 use melyth_interface::screen::screen_reply::AreaCommand;
 use melyth_interface_draw::draw_list::PictureId;
 use melyth_interface_draw::point_rect::PointRect;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 
 use crate::ffi_host::melyth_engine::MelythEngine;
 use crate::interface_region_content::property_apply::apply_property;
@@ -97,7 +97,7 @@ pub trait PartHost: Sync {
 
     fn popup_spec(
         &self,
-        _engine: &EngineSnapshot,
+        _engine: &dyn SnapshotReads,
         _area: &ScreenArea,
         _popup: &PopupIdentity,
         _anchor: PointRect,

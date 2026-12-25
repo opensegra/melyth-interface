@@ -4,7 +4,7 @@ use melyth_action_values::rigging::property_catalogue::property_definition;
 use melyth_action_values::rigging::property_catalogue::struct_definition;
 use melyth_interface_draw::layout_tree::PropertyControl;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 
 use crate::outliner::outliner_data_block_kinds::words_of;
 use melyth_action_values::assets::library::data::block_key::DataBlockKind;
@@ -27,7 +27,7 @@ fn typed_text_of(shown: &ShownValue) -> String {
     shown.shown_text().unwrap_or_default()
 }
 
-pub fn property_cell(engine: &EngineSnapshot, path: &str, label: &str) -> Option<RowValue> {
+pub fn property_cell(engine: &dyn SnapshotReads, path: &str, label: &str) -> Option<RowValue> {
     let shown = live_property_of(engine, path);
     let control = shown.control?;
     let settable = shown.settable && shown.arrives.is_none();

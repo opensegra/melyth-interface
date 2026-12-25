@@ -10,7 +10,6 @@ use melyth_actions::actions_animation::AnimationAction;
 use melyth_foundation::preference_defaults::PreferenceDefaults;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_action_values::animation_core_values::animation_channels::shown_rows_of;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_action_values::animation_core_values::animation_channels::ChannelFilter;
 use melyth_action_values::animation_core_values::animation_channels::CurveRef;
 use melyth_action_values::animation_core_values::channel_operations::ChannelOperation;
@@ -40,7 +39,7 @@ impl AnimationEditorsOutcome {
     }
 }
 
-pub fn editable_curves(engine: &EngineSnapshot, filter: &ChannelFilter) -> Vec<CurveRef> {
+pub fn editable_curves(engine: &dyn SnapshotReads, filter: &ChannelFilter) -> Vec<CurveRef> {
     let only_selected = only_selected_curve_keyframes(&engine.animation_area().defaults);
 
     engine
@@ -69,7 +68,7 @@ pub fn channel_setting_of(toggle: ChannelToggle) -> ChannelSetting {
     }
 }
 
-pub fn curves_between(engine: &EngineSnapshot, filter: &ChannelFilter, first: &str, last: &str) -> Vec<CurveRef> {
+pub fn curves_between(engine: &dyn SnapshotReads, filter: &ChannelFilter, first: &str, last: &str) -> Vec<CurveRef> {
     let rows = engine.channel_rows(filter);
     let shown = shown_rows_of(&rows);
     let position_of = |key: &str| {
@@ -83,7 +82,7 @@ pub fn curves_between(engine: &EngineSnapshot, filter: &ChannelFilter, first: &s
         .collect()
 }
 
-pub fn picked_keys_of(engine: &EngineSnapshot, filter: &ChannelFilter, keys: &[(String, f32)]) -> Vec<PickedKey> {
+pub fn picked_keys_of(engine: &dyn SnapshotReads, filter: &ChannelFilter, keys: &[(String, f32)]) -> Vec<PickedKey> {
     let rows = engine.channel_rows(filter);
 
     keys.iter()
@@ -107,7 +106,7 @@ pub fn select_keys_plan(filter: &ChannelFilter, selection: KeySelection) -> Pres
     PressPlan::of_action(AnimationAction::SelectKeys { filter: filter.clone(), selection })
 }
 
-pub fn change_tool_flag_plan(engine: &EngineSnapshot, flag: ToolFlag, on: bool) -> PressPlan {
+pub fn change_tool_flag_plan(engine: &dyn SnapshotReads, flag: ToolFlag, on: bool) -> PressPlan {
     let mut settings = engine.tool_settings().clone();
     let keyframing = &mut settings.keyframing;
 

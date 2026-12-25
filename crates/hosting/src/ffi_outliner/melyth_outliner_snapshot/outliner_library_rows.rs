@@ -1,3 +1,4 @@
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_interface::outliner::outliner_library_rows::appended_linked_groups;
 use melyth_interface::outliner::outliner_library_rows::library_row;
 use melyth_interface::outliner::outliner_project_libraries::ListedLibrary;
@@ -7,10 +8,9 @@ use melyth_interface::outliner::outliner_project_libraries::listed_linked_blocks
 use melyth_interface::outliner::outliner_row_targets::LIBRARY_PREFIX;
 use melyth_interface::outliner::outliner_snapshot::ShownOutlinerRow;
 use melyth_interface::outliner::outliner_view_state::OutlinerViewState;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 fn appended_library_rows(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     rows: &mut Vec<ShownOutlinerRow>,
     state: &OutlinerViewState,
     libraries: &[ListedLibrary],
@@ -36,7 +36,7 @@ fn appended_library_rows(
     }
 }
 
-pub fn file_library_rows(engine: &EngineSnapshot, state: &OutlinerViewState) -> Vec<ShownOutlinerRow> {
+pub fn file_library_rows(engine: &dyn SnapshotReads, state: &OutlinerViewState) -> Vec<ShownOutlinerRow> {
     let libraries = listed_libraries(engine);
     let mut rows = Vec::new();
 

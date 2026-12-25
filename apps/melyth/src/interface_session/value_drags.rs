@@ -7,15 +7,14 @@ use melyth_interface::text_editors::info_log::InfoReportKind;
 use melyth_interface::viewport_chrome::viewport_panels_snapshot::object_path;
 use melyth_interface::window_bars::status_bar_snapshot::StatusHint;
 use melyth_interface_orchestrator::value_drag::{DragRequest, ValueDrag};
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 const CANCEL_KEY: &str = "escape";
 
-fn number_at(snapshot: &EngineSnapshot, path: &PropertyPath) -> Option<f64> {
+fn number_at(snapshot: &dyn SnapshotReads, path: &PropertyPath) -> Option<f64> {
     snapshot.property_reading(path)?.value?.as_float()
 }
 
-fn dragged_objects(snapshot: &EngineSnapshot, attribute: &str) -> Vec<(PropertyPath, f64)> {
+fn dragged_objects(snapshot: &dyn SnapshotReads, attribute: &str) -> Vec<(PropertyPath, f64)> {
     let active = snapshot.active_part();
     let mut selected = snapshot.selected_parts();
 
@@ -46,7 +45,7 @@ impl InterfaceSession {
 
     fn started_value_drag(&mut self, request: DragRequest) -> bool {
         let snapshot = self.melyth.engine.published_snapshot();
-        let mut dragged = dragged_objects(&snapshot, request.setting.attribute).into_iter();
+        let mut dragged = dragged_objects(&*snapshot, request.setting.attribute).into_iter();
         let Some(first) = dragged.next() else {
             self.entry.hosts.info_log.record(InfoReportKind::Warning, &request.nothing_to_drag());
             self.refreshed_areas();
@@ -103,7 +102,7 @@ impl InterfaceSession {
 
         self.melyth.note_unpublished_change();
 
-        if let Some(shown) = number_at(&self.melyth.engine.published_snapshot(), drag.path()) {
+        if let Some(shown) = number_at(&*self.melyth.engine.published_snapshot(), drag.path()) {
             drag.note_shown(shown);
         }
 

@@ -59,7 +59,7 @@ impl PartHost for ReferencePartHost {
 
     fn want_pictures(&self, _area: &ScreenArea, pictures: &mut PictureRun<'_>) {
         pictures.wanted.extend(
-            reference_pictures(&pictures.melyth.engine.published_snapshot())
+            reference_pictures(&*pictures.melyth.engine.published_snapshot())
                 .into_iter()
                 .map(|(picture, reference)| (picture, PictureSource::Reference(ReferenceId(reference)))),
         );

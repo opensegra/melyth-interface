@@ -19,7 +19,7 @@ impl InterfaceSession {
     fn render_view_facts(&mut self) -> Option<RenderViewFacts> {
         self.melyth.engine.ensure_render_result_image().ok()?;
 
-        RenderViewFacts::of_engine(&self.melyth.engine.published_snapshot())
+        RenderViewFacts::of_engine(&*self.melyth.engine.published_snapshot())
     }
 
     pub(super) fn opened_render_view(&mut self) -> bool {

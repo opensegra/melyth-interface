@@ -3,7 +3,6 @@ use crate::viewport_chrome::viewport_panels_snapshot::object_path;
 use melyth_action_values::document::history_marker::HistoryMarker;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_engine_view::engine_view_core::unit_text::length_text;
 
 const SPOKEN_DIGITS: i32 = 3;
@@ -18,7 +17,7 @@ pub struct SpokenScene {
     pub scene: String,
 }
 
-fn lengths_of(engine: &EngineSnapshot, name: &str, field: &str) -> Option<[String; 3]> {
+fn lengths_of(engine: &dyn SnapshotReads, name: &str, field: &str) -> Option<[String; 3]> {
     let path = object_path(name, field);
     let units = engine.unit_settings();
     let mut lengths = [String::new(), String::new(), String::new()];
@@ -40,7 +39,7 @@ fn count_words(selected: usize) -> String {
     }
 }
 
-fn scene_words(engine: &EngineSnapshot) -> String {
+fn scene_words(engine: &dyn SnapshotReads) -> String {
     let counted = count_words(engine.selected_parts().len());
     let active = engine.active_part().and_then(|part| engine.object_facts(part));
     let Some(name) = active.map(|part| part.name) else {
@@ -53,7 +52,7 @@ fn scene_words(engine: &EngineSnapshot) -> String {
     format!("{name}{}{}, {counted}", size.unwrap_or_default(), place.unwrap_or_default())
 }
 
-pub fn spoken_scene_of(engine: &EngineSnapshot) -> SpokenScene {
+pub fn spoken_scene_of(engine: &dyn SnapshotReads) -> SpokenScene {
     let action = engine.shown_operation().filter(|shown| shown.is_current).map(|shown| shown.label.to_owned());
 
     SpokenScene { marker: engine.history_marker(), action, scene: scene_words(engine) }

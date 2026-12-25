@@ -23,7 +23,6 @@ use melyth_action_values::rigging::line_style::id::LineStyleId;
 use melyth_action_values::rigging::world_id::WorldId;
 use melyth_actions::actions_animation::AnimationAction;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 use crate::operations::property_animation::PropertyAnimation;
 use crate::region::live_property_reading::parse_engine_path;
@@ -63,7 +62,7 @@ pub struct CurveSpan {
     pub values: [f32; 2],
 }
 
-fn owner_of(engine: &EngineSnapshot, root: &PathRoot) -> Option<AnimatedOwner> {
+fn owner_of(engine: &dyn SnapshotReads, root: &PathRoot) -> Option<AnimatedOwner> {
     let PathRoot::DataBlock { collection, name } = root else {
         return engine.active_scene_id().map(AnimatedOwner::Scene);
     };
@@ -84,7 +83,7 @@ fn element_of(path: &PropertyPath) -> Option<u32> {
     path.index.and_then(|index| u32::try_from(index).ok())
 }
 
-pub fn driver_reference_of(engine: &EngineSnapshot, path: &str) -> Option<CurveRef> {
+pub fn driver_reference_of(engine: &dyn SnapshotReads, path: &str) -> Option<CurveRef> {
     let parsed = parse_engine_path(path).ok()?;
     let reference = CurveRef {
         owner: owner_of(engine, &parsed.root)?,
@@ -109,7 +108,7 @@ fn span_around(points: impl Iterator<Item = [f32; 2]>) -> Option<CurveSpan> {
     })
 }
 
-pub fn property_curve_span(engine: &EngineSnapshot, path: &str, all: bool) -> Option<CurveSpan> {
+pub fn property_curve_span(engine: &dyn SnapshotReads, path: &str, all: bool) -> Option<CurveSpan> {
     let parsed = parse_engine_path(path).ok()?;
     let animation = engine.animation_data(owner_of(engine, &parsed.root)?)?;
     let slot = engine.action(animation.action?)?.slot(animation.slot?)?;

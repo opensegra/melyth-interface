@@ -42,7 +42,6 @@ use melyth_interface_orchestrator::ffi_view::view::view_core::View;
 use melyth_engine_session::object_statistics::ObjectStatistics;
 use melyth_engine_session::statistics_rows::{ActiveObject, StatisticsCount, statistics_rows};
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use std::collections::HashMap;
 use std::hash::{DefaultHasher, Hash, Hasher};
 
@@ -95,7 +94,7 @@ pub fn sculpt_statistic_rows(objects: &ObjectStatistics) -> Vec<InfoRow> {
     ]
 }
 
-pub fn statistic_rows_of(engine: &EngineSnapshot, snapshot: &ViewportChromeSnapshot) -> Vec<InfoRow> {
+pub fn statistic_rows_of(engine: &dyn SnapshotReads, snapshot: &ViewportChromeSnapshot) -> Vec<InfoRow> {
     let is_light = engine.active_object_type() == Some(ObjectType::Light);
     let objects = engine.object_statistics();
     let active = active_object_of(snapshot.object_kind, is_light);
@@ -130,7 +129,7 @@ pub fn timing_rows_of(shown: &View) -> Vec<InfoRow> {
 pub fn table_layout_of(
     panels: &[PanelDefinition],
     wanted: Option<&[&str]>,
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     values: &mut HashMap<String, ShownValue>,
     states: &PanelStateContext,
     poll_reads: &[(&'static str, ShownValue)],
@@ -179,13 +178,13 @@ pub fn named_options(names: impl IntoIterator<Item = String>) -> Vec<ChoiceOptio
         .collect()
 }
 
-pub fn active_mesh_name(engine: &EngineSnapshot) -> Option<String> {
+pub fn active_mesh_name(engine: &dyn SnapshotReads) -> Option<String> {
     engine.object_facts(engine.active_part()?)?.mesh_name
 }
 
 pub fn insert_texture_masking(
     panels: &mut ViewportPanelsSnapshot,
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     content: &PropertiesContent,
 ) {
     for path in texture_masking_paths() {
@@ -214,7 +213,7 @@ pub fn insert_texture_masking(
     panels.table_layouts.insert(TEXTURE_PAINT_MASKING.panel_id.to_owned(), layout);
 }
 
-pub fn insert_automasking_values(panels: &mut ViewportPanelsSnapshot, engine: &EngineSnapshot) {
+pub fn insert_automasking_values(panels: &mut ViewportPanelsSnapshot, engine: &dyn SnapshotReads) {
     for field in AUTOMASKING_FIELDS {
         let path = automasking_path(field);
         let shown = live_property_of(engine, &path).value;
@@ -235,7 +234,7 @@ pub fn slot_choice(slot: &OrientationSlot, settings: &ToolSettings) -> String {
     variant_name_or_empty(&orientation)
 }
 
-pub fn insert_tool_extras(panels: &mut ViewportPanelsSnapshot, engine: &EngineSnapshot) {
+pub fn insert_tool_extras(panels: &mut ViewportPanelsSnapshot, engine: &dyn SnapshotReads) {
     let select_mode = engine.mode_facts().mesh_select_mode;
 
     for kind in MeshSelectKind::ALL {
@@ -323,7 +322,7 @@ pub fn studio_light_picture(kind: &str, name: &str, flipped: bool) -> u64 {
     hasher.finish()
 }
 
-pub fn insert_render_passes(panels: &mut ViewportPanelsSnapshot, engine: &EngineSnapshot) {
+pub fn insert_render_passes(panels: &mut ViewportPanelsSnapshot, engine: &dyn SnapshotReads) {
     let Some(scene) = engine.scene_facts() else { return };
 
     let real_time = scene.render_engine == RenderEngine::RealTime;
@@ -349,7 +348,7 @@ pub fn insert_render_passes(panels: &mut ViewportPanelsSnapshot, engine: &Engine
 
 pub fn insert_studio_lights(
     panels: &mut ViewportPanelsSnapshot,
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     matcap_flipped: bool,
     previewed_field: Option<&str>,
 ) {
@@ -414,7 +413,7 @@ pub fn viewport_chrome_pictures(snapshot: &ViewportChromeSnapshot) -> Vec<Studio
         .collect()
 }
 
-pub fn insert_median(panels: &mut ViewportPanelsSnapshot, engine: &EngineSnapshot, global: bool) {
+pub fn insert_median(panels: &mut ViewportPanelsSnapshot, engine: &dyn SnapshotReads, global: bool) {
     panels
         .values
         .insert(MEDIAN_GLOBAL_PATH.to_owned(), ShownValue::Choice(if global { "global" } else { "local" }.to_owned()));
@@ -434,7 +433,7 @@ pub fn insert_median(panels: &mut ViewportPanelsSnapshot, engine: &EngineSnapsho
     }
 }
 
-pub fn insert_vertex_weights(panels: &mut ViewportPanelsSnapshot, engine: &EngineSnapshot) {
+pub fn insert_vertex_weights(panels: &mut ViewportPanelsSnapshot, engine: &dyn SnapshotReads) {
     let Some(weights) = engine.vertex_weights() else { return };
 
     let rows: Vec<WeightRowFacts> = weights
@@ -530,7 +529,7 @@ pub fn apply_area_setting(
     Some(true)
 }
 
-pub fn slot_rows_of(content: &PropertiesContent, engine: &EngineSnapshot, list: &str) -> Vec<SlotRow> {
+pub fn slot_rows_of(content: &PropertiesContent, engine: &dyn SnapshotReads, list: &str) -> Vec<SlotRow> {
     let Some(listed) = content.list(list) else { return Vec::new() };
 
     listed

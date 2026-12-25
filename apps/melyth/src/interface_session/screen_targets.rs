@@ -45,7 +45,7 @@ impl InterfaceSession {
     }
 
     pub fn spoken_scene(&mut self) -> SpokenScene {
-        spoken_scene_of(&self.melyth.engine.published_snapshot())
+        spoken_scene_of(&*self.melyth.engine.published_snapshot())
     }
 
     pub fn accessible_controls(&mut self, scene: &str) -> Vec<AccessibleControl> {

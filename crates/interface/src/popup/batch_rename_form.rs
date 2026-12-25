@@ -3,7 +3,6 @@ use melyth_action_values::rigging::preferences::batch_rename::{
 };
 use melyth_actions::interface::InterfaceAction;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_action_values::preference_values::batch_rename::{RenameOperation, RenameStepDraft};
 use melyth_action_values::preference_values::batch_rename_form::BatchRenameFormWords;
 
@@ -149,7 +148,7 @@ impl BatchRenameDraft {
         }
     }
 
-    pub fn refusals(&self, engine: &EngineSnapshot) -> Vec<Option<String>> {
+    pub fn refusals(&self, engine: &dyn SnapshotReads) -> Vec<Option<String>> {
         self.steps.iter().map(|step| engine.rename_step_refusal(&step.rename_step())).collect()
     }
 

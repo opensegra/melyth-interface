@@ -18,7 +18,6 @@ use melyth_actions::data::DataAction;
 use melyth_actions::keymap::bound_operation::BoundOperation;
 use melyth_actions::operator_ids::Action;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_screen_values::screen_layout::editor_kind::EditorKind;
 use melyth_screen_values::screen_layout::object_mode_tools::ObjectModeTools;
 use melyth_screen_values::workspace::space_type_cycling::SpaceTypeCycling;
@@ -224,7 +223,7 @@ pub fn cycled_editor_shown(entry: &mut ScreenEntry, area_id: i64, kinds: &[Edito
     entry.screen.show_editor_in_area(area_id, &wanted)
 }
 
-pub fn tool_setting_toggle(engine: &EngineSnapshot, bound: &BoundOperation) -> Option<Action> {
+pub fn tool_setting_toggle(engine: &dyn SnapshotReads, bound: &BoundOperation) -> Option<Action> {
     let BoundOperation::Property { field } = bound else { return None };
 
     let text = match MESH_PAINT_MASKS.contains(field) {

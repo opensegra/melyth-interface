@@ -4,9 +4,8 @@ use melyth_action_values::assets::library::data::block_key::DataBlockKind;
 use melyth_action_values::document::scene_data::DEFAULT_VIEW_LAYER_NAME;
 use melyth_actions::data::DataAction;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
-pub fn top_bar_snapshot(engine: &EngineSnapshot) -> TopBarSnapshot {
+pub fn top_bar_snapshot(engine: &dyn SnapshotReads) -> TopBarSnapshot {
     let view_layers = engine.scene_facts().map(|scene| scene.view_layers).unwrap_or_default();
     let active_view_layer = view_layers.active.and_then(|index| view_layers.names.get(index)).cloned();
 
@@ -20,7 +19,7 @@ pub fn top_bar_snapshot(engine: &EngineSnapshot) -> TopBarSnapshot {
     }
 }
 
-pub fn top_bar_action_of(engine: &EngineSnapshot, operation: &TopBarOperation) -> Option<DataAction> {
+pub fn top_bar_action_of(engine: &dyn SnapshotReads, operation: &TopBarOperation) -> Option<DataAction> {
     match operation {
         TopBarOperation::ActivateScene { name } => {
             let scene = engine.data_block_id(DataBlockKind::Scene, name)?;

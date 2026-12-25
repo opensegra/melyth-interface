@@ -168,7 +168,7 @@ pub fn applied_region_gesture(melyth: &mut MelythEngine, gesture: &RegionGesture
     match gesture.kind {
         RegionGestureKind::Select { mode } => {
             let picks_elements =
-                matches!(chrome_mode_of(&melyth.engine.published_snapshot()), ChromeMode::Edit | ChromeMode::Pose);
+                matches!(chrome_mode_of(&*melyth.engine.published_snapshot()), ChromeMode::Edit | ChromeMode::Pose);
             let mut meshes_drawn = None;
 
             if !picks_elements && matches!(region, PlaceRegion::Box { .. }) {

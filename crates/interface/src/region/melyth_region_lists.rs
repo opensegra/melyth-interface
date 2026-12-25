@@ -16,7 +16,6 @@ use melyth_actions::operator_ids::Action;
 use melyth_engine_session::part_lists::NamedRows;
 use melyth_engine_session::physics_facts::PartPhysicsFacts;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
 
 pub const VERTEX_GROUPS: &str = "vertex_groups";
@@ -54,7 +53,7 @@ fn listed_rows(rows: NamedRows) -> ListContent {
 }
 
 pub fn engine_lists_of(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     part: Option<PartId>,
     mode: ViewportMode,
     physics: Option<&PartPhysicsFacts>,
@@ -96,7 +95,7 @@ pub fn engine_lists_of(
 
 pub fn list_row_request(
     content: &PropertiesContent,
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     row: &ListRowOperator,
 ) -> Option<ListRowRequest> {
     let name = content.list(&row.list)?.rows.get(row.index)?.clone();

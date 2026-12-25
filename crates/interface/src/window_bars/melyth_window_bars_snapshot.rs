@@ -11,7 +11,6 @@ use melyth_engine_session::modal_hints::{ModalHint, ModalInput};
 use melyth_foundation::heap_tally::heap_in_use_bytes;
 use melyth_engine_session::running_work::RunningWork;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_action_values::preference_values::animation_display_preferences::timecode_style;
 use melyth_action_values::preference_values::interface_preferences::RenderDisplay;
 
@@ -42,7 +41,7 @@ pub fn workspace_sidebar_snapshot(
     WorkspaceSidebarSnapshot { workspaces: workspaces.to_vec().into(), shown: shown.to_owned(), compact_below_points }
 }
 
-pub fn status_bar_snapshot(engine: &EngineSnapshot, hints: Vec<StatusHint>) -> StatusBarSnapshot {
+pub fn status_bar_snapshot(engine: &dyn SnapshotReads, hints: Vec<StatusHint>) -> StatusBarSnapshot {
     StatusBarSnapshot {
         hints,
         hover_description: None,
@@ -56,7 +55,7 @@ pub fn status_bar_snapshot(engine: &EngineSnapshot, hints: Vec<StatusHint>) -> S
     }
 }
 
-fn extensions_updates_of(engine: &EngineSnapshot) -> Option<ExtensionsUpdates> {
+fn extensions_updates_of(engine: &dyn SnapshotReads) -> Option<ExtensionsUpdates> {
     let blocked = engine.blocked_extension_count();
 
     if blocked > 0 {
@@ -72,7 +71,7 @@ fn extensions_updates_of(engine: &EngineSnapshot) -> Option<ExtensionsUpdates> {
     (upgrades > 0).then_some(ExtensionsUpdates::Available { count: upgrades as u32 })
 }
 
-fn scene_duration_of(engine: &EngineSnapshot) -> Option<String> {
+fn scene_duration_of(engine: &dyn SnapshotReads) -> Option<String> {
     let timing = engine.scene_timing()?;
     let frames_per_second = f64::from(timing.frames_per_second());
     let frame_count = i64::from(timing.frame_end - timing.frame_start) + 1;
@@ -86,7 +85,7 @@ fn scene_duration_of(engine: &EngineSnapshot) -> Option<String> {
     Some(format!("Duration: {timecode} (Frame {shown_frame}/{frame_count})"))
 }
 
-fn scene_statistics_of(engine: &EngineSnapshot) -> String {
+fn scene_statistics_of(engine: &dyn SnapshotReads) -> String {
     let counts = engine.mesh_counts();
     let active = engine.active_part().and_then(|part| engine.object_facts(part));
     let objects = format!("Objects:{}/{}", engine.selected_parts().len(), engine.object_count());
@@ -118,7 +117,7 @@ fn job_title_of(work: &RunningWork) -> String {
     }
 }
 
-pub fn running_job_of(engine: &EngineSnapshot) -> Option<RunningJob> {
+pub fn running_job_of(engine: &dyn SnapshotReads) -> Option<RunningJob> {
     let running = engine.running_work();
     let newest = running.first()?;
 

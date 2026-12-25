@@ -1,3 +1,4 @@
+use melyth_application::engine_host::hosted_project_of;
 use melyth_application::engine_connection::connect_application_engine;
 use melyth_application::engine_host::{hosted_engine_of, started_engine_host};
 use melyth_operators::select_core::engine::engine_core::Engine;
@@ -44,7 +45,7 @@ fn cube_with_mug_on_top() -> (MelythEngine, PartId, PartId) {
         }),
     );
 
-    let project = melyth.engine.project();
+    let project = hosted_project_of(melyth.engine.as_ref()).expect("the host holds an engine");
     let named = |name: &str| project.parts().iter().find(|part| part.name == name).map(|part| part.id);
     let (Some(cube), Some(mug)) = (named("Cube"), named("Mug")) else { panic!("the cube and the mug exist") };
 
@@ -57,7 +58,10 @@ fn cube_with_mug_on_top() -> (MelythEngine, PartId, PartId) {
             tool: None,
         }),
     );
-    assert_eq!(melyth.engine.project().selection().active, Some(cube));
+    assert_eq!(
+        hosted_project_of(melyth.engine.as_ref()).expect("the host holds an engine").selection().active,
+        Some(cube)
+    );
 
     (melyth, cube, mug)
 }

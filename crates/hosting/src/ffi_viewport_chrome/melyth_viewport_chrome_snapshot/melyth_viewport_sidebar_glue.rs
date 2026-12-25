@@ -20,7 +20,6 @@ use melyth_interface::viewport_chrome::viewport_panels_snapshot::ViewportPanelsS
 use melyth_interface::viewport_chrome::viewport_sidebar_snapshot::{CollectionRowFacts, CollectionsFacts};
 
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_action_values::rigging::view_collections::{ViewCollections, view_collections};
 use std::collections::HashSet;
 
@@ -31,7 +30,7 @@ pub fn insert_sidebar_view_facts(panels: &mut ViewportPanelsSnapshot, shown: &Vi
 
 pub fn insert_sidebar_facts(
     panels: &mut ViewportPanelsSnapshot,
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     local_camera: Option<u64>,
     hidden_here: Option<&HashSet<u64>>,
     median_global: bool,
@@ -86,7 +85,7 @@ pub fn apply_custom_setting(
     shown_value: &ShownValue,
     gesture: Option<u64>,
 ) -> bool {
-    let plan = custom_setting_plan(&melyth.engine.published_snapshot(), name, shown_value, gesture);
+    let plan = custom_setting_plan(&*melyth.engine.published_snapshot(), name, shown_value, gesture);
 
     melyth.engine.perform_press_plan(plan)
 }
@@ -103,7 +102,7 @@ pub fn apply_point_median_setting(
     melyth.engine.perform_press_plan(plan)
 }
 
-fn collections_of(engine: &EngineSnapshot, hidden_here: Option<&HashSet<u64>>) -> CollectionsFacts {
+fn collections_of(engine: &dyn SnapshotReads, hidden_here: Option<&HashSet<u64>>) -> CollectionsFacts {
     let selected: HashSet<u64> = engine.selected_parts().iter().map(|part| part.0).collect();
     let name_of = |id: u64| engine.collection(CollectionId(id)).map(|found| found.name.clone());
     let rows = ViewCollections::panel_rows(&view_collections(engine.collections()), &selected, hidden_here)

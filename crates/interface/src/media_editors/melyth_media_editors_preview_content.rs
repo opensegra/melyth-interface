@@ -12,7 +12,6 @@ use melyth_action_values::sequencer::strip::view::SequencerViewSettings;
 use melyth_action_values::sequencer::strip::view::SequencerViewType;
 use melyth_interface_draw::draw_list::PictureId;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_engine_session::camera_guides::{FrameShape, composition_segments, safe_area_boxes};
 use melyth_action_values::sequencer::scope_graticule::{GraticuleBlend, ScopeGraticule};
 use melyth_engine_session::preview_pictures::PreviewPicture;
@@ -109,11 +108,11 @@ fn guide_flags_of(guides: CompositionGuides) -> CompositionGuideFlags {
     }
 }
 
-fn sequencer_view_settings(engine: &EngineSnapshot) -> SequencerViewSettings {
+fn sequencer_view_settings(engine: &dyn SnapshotReads) -> SequencerViewSettings {
     engine.sequence_editor().map_or_else(SequencerViewSettings::default, |editor| editor.view)
 }
 
-fn preview_guides_of(engine: &EngineSnapshot, resolution: [u32; 2]) -> PreviewGuides {
+fn preview_guides_of(engine: &dyn SnapshotReads, resolution: [u32; 2]) -> PreviewGuides {
     let view = sequencer_view_settings(engine);
     let overlay = view.preview_overlay;
     let shape = FrameShape::of_resolution(resolution);
@@ -134,7 +133,7 @@ fn preview_guides_of(engine: &EngineSnapshot, resolution: [u32; 2]) -> PreviewGu
     }
 }
 
-fn frame_overlay_of(engine: &EngineSnapshot) -> Option<PreviewFrameOverlay> {
+fn frame_overlay_of(engine: &dyn SnapshotReads) -> Option<PreviewFrameOverlay> {
     let editor = engine.sequence_editor()?;
     let view = editor.view;
 
@@ -149,7 +148,7 @@ fn frame_overlay_of(engine: &EngineSnapshot) -> Option<PreviewFrameOverlay> {
     })
 }
 
-fn edits_text(engine: &EngineSnapshot) -> bool {
+fn edits_text(engine: &dyn SnapshotReads) -> bool {
     let Some(editor) = engine.sequence_editor() else { return false };
     let Some(active) = editor.active_strip else { return false };
 
@@ -187,7 +186,7 @@ pub struct PreviewContent {
     pub pictures: Vec<PreviewPicturePixels>,
 }
 
-pub fn preview_content_of(engine: &EngineSnapshot) -> Option<PreviewContent> {
+pub fn preview_content_of(engine: &dyn SnapshotReads) -> Option<PreviewContent> {
     let view = sequencer_view_settings(engine);
 
     if !view.view_type.shows_preview() {
@@ -251,6 +250,6 @@ pub fn preview_content_of(engine: &EngineSnapshot) -> Option<PreviewContent> {
     Some(PreviewContent { shown, pictures })
 }
 
-pub fn sequencer_preview_pixels(engine: &EngineSnapshot) -> Vec<PreviewPicturePixels> {
+pub fn sequencer_preview_pixels(engine: &dyn SnapshotReads) -> Vec<PreviewPicturePixels> {
     preview_content_of(engine).map(|content| content.pictures).unwrap_or_default()
 }

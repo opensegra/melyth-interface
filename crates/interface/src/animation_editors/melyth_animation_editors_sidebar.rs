@@ -24,7 +24,6 @@ use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::field_reflect::FieldReflect;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface_draw::layout_tree::ChoiceOption;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 pub const NO_OBJECT: &str = "none";
 
@@ -147,7 +146,7 @@ pub fn object_identifier_of(target: &DriverTarget) -> String {
     }
 }
 
-pub fn action_range_of(engine: &EngineSnapshot, action_id: ActionId) -> Option<ActionRangeFacts> {
+pub fn action_range_of(engine: &dyn SnapshotReads, action_id: ActionId) -> Option<ActionRangeFacts> {
     let action = engine.action(action_id)?;
     let keyed = action.slots.iter().flat_map(|slot| slot.curves.iter()).flat_map(|curve| curve.keys.iter());
     let (first, last) =
@@ -207,7 +206,7 @@ pub fn anim_data_facts_of(animation: Option<&AnimData>) -> AnimDataFacts {
     }
 }
 
-pub fn slot_facts_of(engine: &EngineSnapshot, animation: &AnimData) -> Option<SlotFacts> {
+pub fn slot_facts_of(engine: &dyn SnapshotReads, animation: &AnimData) -> Option<SlotFacts> {
     let action = engine.action(animation.action?)?;
     let slot = animation
         .slot
@@ -217,7 +216,7 @@ pub fn slot_facts_of(engine: &EngineSnapshot, animation: &AnimData) -> Option<Sl
     Some(SlotFacts { name: slot.name.clone(), id_type: title_of(&serde_name_of(&slot.id_type).to_lowercase()) })
 }
 
-fn suitable_slots_of(engine: &EngineSnapshot, owner: AnimatedOwner, strip: &NlaStrip) -> Vec<ChoiceOption> {
+fn suitable_slots_of(engine: &dyn SnapshotReads, owner: AnimatedOwner, strip: &NlaStrip) -> Vec<ChoiceOption> {
     let Some(action) = strip.action.and_then(|id| engine.action(id)) else { return Vec::new() };
 
     action
@@ -234,7 +233,7 @@ fn suitable_slots_of(engine: &EngineSnapshot, owner: AnimatedOwner, strip: &NlaS
         .collect()
 }
 
-pub fn sidebar_choices_of(engine: &EngineSnapshot) -> SidebarChoices {
+pub fn sidebar_choices_of(engine: &dyn SnapshotReads) -> SidebarChoices {
     let mut objects = vec![ChoiceOption {
         identifier: NO_OBJECT.to_owned(),
         label: "None".to_owned(),
@@ -272,7 +271,7 @@ pub fn sidebar_choices_of(engine: &EngineSnapshot) -> SidebarChoices {
 }
 
 pub fn fill_curve_facts(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     kind: AnimationEditorKind,
     rows: &[ChannelRow],
     facts: &mut SidebarFacts,
@@ -310,7 +309,7 @@ pub fn fill_curve_facts(
 }
 
 pub fn sidebar_of(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     kind: AnimationEditorKind,
     mode: AnimationEditorMode,
     rows: &[ChannelRow],

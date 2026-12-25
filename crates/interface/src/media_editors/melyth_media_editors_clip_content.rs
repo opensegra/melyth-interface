@@ -13,7 +13,6 @@ use melyth_action_values::video_editing::tracking::movie_clip::MovieClipId;
 use melyth_action_values::video_editing::tracking_tracker_movie_clip_object::TrackingObject;
 use melyth_interface_draw::draw_list::PictureId;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_action_values::video_editing::clip_editor_state::ClipMarkerDisplay;
 use melyth_action_values::video_editing::clip_graph_display::{ClipGraphDisplay, ClipGraphValueSource};
 use melyth_action_values::video_editing::dopesheet_rows::Coverage;
@@ -35,7 +34,7 @@ fn picture_id_of(clip: MovieClipId, clip_frame: i32) -> PictureId {
     PictureId((mixed ^ (clip_frame as i64 as u64)).wrapping_mul(PICTURE_PRIME))
 }
 
-fn current_clip_frame(engine: &EngineSnapshot, clip: &MovieClip) -> i32 {
+fn current_clip_frame(engine: &dyn SnapshotReads, clip: &MovieClip) -> i32 {
     let scene_frame = engine.scene_timing().map_or(1.0, |timing| timing.frame()).round() as i32;
 
     clip.clip_frame_from_scene_frame(scene_frame)
@@ -173,7 +172,7 @@ fn display_byte(channel: f32) -> u8 {
     (channel.clamp(0.0, 1.0) * 255.0).round() as u8
 }
 
-pub fn clip_picture_pixels(engine: &EngineSnapshot) -> Option<ClipPicturePixels> {
+pub fn clip_picture_pixels(engine: &dyn SnapshotReads) -> Option<ClipPicturePixels> {
     let clip = engine.editors_movie_clip()?;
     let shown_clip_frame = current_clip_frame(engine, clip);
     let loaded = engine.clip_picture(clip.id, shown_clip_frame)?.ok()?;
@@ -216,7 +215,7 @@ fn shown_curve_kind(source: ClipGraphValueSource) -> ClipGraphCurveKind {
     }
 }
 
-fn drawn_graph(engine: &EngineSnapshot) -> ClipGraphCanvas {
+fn drawn_graph(engine: &dyn SnapshotReads) -> ClipGraphCanvas {
     let Some(content) = engine.clip_graph() else { return ClipGraphCanvas::default() };
 
     let graph_view = engine.clip_editor().graph_view;
@@ -275,7 +274,7 @@ fn shown_sort_method(sort_method: DopesheetSort) -> &'static str {
     }
 }
 
-fn drawn_dopesheet(engine: &EngineSnapshot, clip: &MovieClip) -> ClipDopesheetCanvas {
+fn drawn_dopesheet(engine: &dyn SnapshotReads, clip: &MovieClip) -> ClipDopesheetCanvas {
     let settings = &clip.tracking.dopesheet;
     let display = ClipDopesheetDisplayShown {
         sort_method: shown_sort_method(settings.sort_method),
@@ -336,7 +335,7 @@ fn shown_aspect(clip: &MovieClip) -> Option<[f32; 2]> {
     Some(if height > 1.0 { [1.0, height] } else { [1.0 / height, 1.0] })
 }
 
-pub fn clip_canvas_of(engine: &EngineSnapshot) -> (Option<ClipCanvas>, Option<ContentNotice>) {
+pub fn clip_canvas_of(engine: &dyn SnapshotReads) -> (Option<ClipCanvas>, Option<ContentNotice>) {
     let Some(clip) = engine.editors_movie_clip() else {
         return (None, Some(ContentNotice { title: None, body: "No movie clip is open.".to_owned() }));
     };

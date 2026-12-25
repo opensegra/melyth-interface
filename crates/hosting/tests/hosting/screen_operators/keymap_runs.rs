@@ -1,6 +1,7 @@
 use melyth_action_values::operator_connection::OperatorId;
 use melyth_actions::keymap::bound_operation::BoundOperation;
 use melyth_application::engine_connection::connect_application_engine;
+use melyth_application::engine_host::hosted_project_of;
 use melyth_application::engine_host::{hosted_engine_of, started_engine_host};
 use melyth_hosting::ffi_host::melyth_engine::MelythEngine;
 use melyth_hosting::ffi_screen::melyth_screen_app_operators::ran_app_operator;
@@ -33,7 +34,10 @@ fn the_grease_pencil_select_mask_keys_toggle_one_mask_each_as_a_registered_step(
     ] {
         assert!(toggled_tool_setting(&mut melyth, &bound(text)));
 
-        let tool = &melyth.engine.project().tool_settings().grease_pencil_paint;
+        let tool = &hosted_project_of(melyth.engine.as_ref())
+            .expect("the host holds an engine")
+            .tool_settings()
+            .grease_pencil_paint;
         let sculpt_masks = tool.sculpt_selection_masking;
         let vertex_masks = tool.vertex_selection_masking;
 
@@ -43,7 +47,14 @@ fn the_grease_pencil_select_mask_keys_toggle_one_mask_each_as_a_registered_step(
 
     assert_eq!(history_of(&mut melyth).operator_history.len(), 3);
     assert!(toggled_tool_setting(&mut melyth, &bound("property.use_gpencil_select_mask_point")));
-    assert!(!melyth.engine.project().tool_settings().grease_pencil_paint.sculpt_selection_masking.point);
+    assert!(
+        !hosted_project_of(melyth.engine.as_ref())
+            .expect("the host holds an engine")
+            .tool_settings()
+            .grease_pencil_paint
+            .sculpt_selection_masking
+            .point
+    );
 }
 
 #[test]
@@ -51,10 +62,19 @@ fn a_tool_setting_toggle_is_one_registered_context_toggle() {
     connect_application_engine().unwrap_or_else(|error| panic!("the contract matches the engine: {error}"));
 
     let mut melyth = MelythEngine::started(started_engine_host(0));
-    let held = melyth.engine.project().tool_settings().proportional_objects;
+    let held = hosted_project_of(melyth.engine.as_ref())
+        .expect("the host holds an engine")
+        .tool_settings()
+        .proportional_objects;
 
     assert!(toggled_tool_setting(&mut melyth, &bound("property.use_proportional_edit_objects")));
-    assert_eq!(melyth.engine.project().tool_settings().proportional_objects, !held);
+    assert_eq!(
+        hosted_project_of(melyth.engine.as_ref())
+            .expect("the host holds an engine")
+            .tool_settings()
+            .proportional_objects,
+        !held
+    );
     assert_eq!(
         history_of(&mut melyth).operator_history.last().and_then(|operation| operation.action.operator_id()),
         Some(OperatorId::WM_CONTEXT_TOGGLE.idname())
@@ -68,13 +88,24 @@ fn the_animation_editors_snap_toggle_flips_the_keyframing_snap() {
     connect_application_engine().unwrap_or_else(|error| panic!("the contract matches the engine: {error}"));
 
     let mut melyth = MelythEngine::started(started_engine_host(0));
-    let held = melyth.engine.project().tool_settings().keyframing.snap_keys;
+    let held = hosted_project_of(melyth.engine.as_ref())
+        .expect("the host holds an engine")
+        .tool_settings()
+        .keyframing
+        .snap_keys;
 
     assert!(
         toggled_tool_setting(&mut melyth, &bound("property.use_snap_anim")),
         "Shift Tab in the Dope Sheet toggles tool_settings.use_snap_anim (melyth_default.py, rna_scene.cc)"
     );
-    assert_eq!(melyth.engine.project().tool_settings().keyframing.snap_keys, !held);
+    assert_eq!(
+        hosted_project_of(melyth.engine.as_ref())
+            .expect("the host holds an engine")
+            .tool_settings()
+            .keyframing
+            .snap_keys,
+        !held
+    );
 }
 
 #[test]
@@ -83,7 +114,7 @@ fn a_paint_mask_toggle_flips_the_active_mesh_s_mask() {
 
     let mut melyth = MelythEngine::started(started_engine_host(0));
     let active_mask = |melyth: &MelythEngine| {
-        let project = melyth.engine.project();
+        let project = hosted_project_of(melyth.engine.as_ref()).expect("the host holds an engine");
 
         project.active_part().and_then(|part| project.mesh_of(part)).map(|mesh| mesh.sculpt.use_paint_mask)
     };

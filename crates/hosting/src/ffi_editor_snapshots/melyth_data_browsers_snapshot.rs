@@ -12,7 +12,7 @@ pub fn prepare_spreadsheet(
     wanted_rows: Range<usize>,
 ) {
     let snapshot = engine.published_snapshot();
-    let part = shown_spreadsheet_part(&snapshot, settings);
+    let part = shown_spreadsheet_part(&*snapshot, settings);
 
     settings.is_pinned &= settings.shown_part.is_some_and(|kept| snapshot.object_row_facts(PartId(kept)).is_some());
     if settings.shown_part != part {

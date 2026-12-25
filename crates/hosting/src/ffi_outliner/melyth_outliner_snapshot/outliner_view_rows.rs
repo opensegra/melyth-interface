@@ -29,7 +29,6 @@ use melyth_interface::outliner::outliner_view_rows::{RowContext, mark_armature_r
 use melyth_interface::outliner::outliner_view_state::OutlinerViewState;
 use melyth_interface_draw::layout_tree::ChoiceOption;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_screen_values::screen_layout::editor_kind::OutlinerDisplay;
 use std::collections::BTreeMap;
 
@@ -64,7 +63,7 @@ fn collection_restrictions(engine: &(impl SnapshotReads + ?Sized), id: u64) -> [
     restrictions
 }
 
-fn mark_object(engine: &EngineSnapshot, id: u64, context: &RowContext<'_>, row: &mut ShownOutlinerRow) {
+fn mark_object(engine: &dyn SnapshotReads, id: u64, context: &RowContext<'_>, row: &mut ShownOutlinerRow) {
     let own = context.own_selection;
     let selected =
         if own.uses_sync_select { engine.selected_parts().contains(&PartId(id)) } else { own.objects.contains(&id) };
@@ -85,7 +84,7 @@ fn mark_object(engine: &EngineSnapshot, id: u64, context: &RowContext<'_>, row: 
         .then(|| engine.edited_parts().contains(&PartId(id)));
 }
 
-fn mark_collection(engine: &EngineSnapshot, id: u64, context: &RowContext<'_>, row: &mut ShownOutlinerRow) {
+fn mark_collection(engine: &dyn SnapshotReads, id: u64, context: &RowContext<'_>, row: &mut ShownOutlinerRow) {
     row.reads = COLLECTION_ROW_FIELDS.iter().map(|field| DataKey::of(id, *field)).collect();
 
     let own = context.own_selection;
@@ -113,7 +112,7 @@ fn mark_collection(engine: &EngineSnapshot, id: u64, context: &RowContext<'_>, r
     });
 }
 
-pub fn view_layer_snapshot(engine: &EngineSnapshot, state: &OutlinerViewState, area: &str) -> OutlinerSnapshot {
+pub fn view_layer_snapshot(engine: &dyn SnapshotReads, state: &OutlinerViewState, area: &str) -> OutlinerSnapshot {
     let (display, displays) = displays_shown(state);
     let chosen = OutlinerDisplay::of_id(&display.id);
     let chosen = chosen.unwrap_or(OutlinerDisplay::ViewLayer);
@@ -240,7 +239,7 @@ pub fn view_layer_snapshot(engine: &EngineSnapshot, state: &OutlinerViewState, a
 }
 
 pub fn view_layer_selection_patch(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     state: &OutlinerViewState,
     area: &str,
     previous: &OutlinerSnapshot,
@@ -285,7 +284,7 @@ pub fn view_layer_selection_patch(
     Some(snapshot)
 }
 
-fn mark_row(engine: &EngineSnapshot, target: &RowTarget, context: &RowContext<'_>, row: &mut ShownOutlinerRow) {
+fn mark_row(engine: &dyn SnapshotReads, target: &RowTarget, context: &RowContext<'_>, row: &mut ShownOutlinerRow) {
     match target {
         RowTarget::Object(id) => mark_object(engine, *id, context, row),
         RowTarget::Collection(id) => mark_collection(engine, *id, context, row),

@@ -1,7 +1,6 @@
 use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::rigging::key_state::KeyState;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 use crate::hit_path::menu_choice::ChoiceMenuOperation;
 use crate::hit_path::pressed_operation::PressedOperation;
@@ -39,7 +38,7 @@ impl PropertyAnimationFacts {
     }
 }
 
-pub fn property_animation_facts(engine: &EngineSnapshot, path: &str) -> PropertyAnimationFacts {
+pub fn property_animation_facts(engine: &dyn SnapshotReads, path: &str) -> PropertyAnimationFacts {
     let Ok(parsed) = parse_engine_path(path) else { return PropertyAnimationFacts::default() };
     let states = engine.property_key_states(&parsed).unwrap_or_default();
 

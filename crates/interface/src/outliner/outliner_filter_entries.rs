@@ -13,7 +13,6 @@ use melyth_actions::outliner_view::outliner_settings::OutlinerFilters;
 use melyth_foundation::names::variant_names::variant_name_or_empty;
 use melyth_interface_draw::layout_tree::ChoiceOption;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_screen_values::screen_layout::editor_kind::OutlinerDisplay;
 
 pub fn heading(label: &str) -> FilterEntry {
@@ -90,7 +89,7 @@ pub fn displays_shown(state: &OutlinerViewState) -> (OutlinerDisplayShown, Vec<O
 }
 
 pub fn filter_entries(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     state: &OutlinerViewState,
     filters: &OutlinerFilters,
     own_selection: &OutlinerOwnSelection,

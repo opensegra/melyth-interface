@@ -33,7 +33,7 @@ impl InterfaceSession {
                 self.opened_driver_popover(path, self.popover_anchor())
             }
             PropertyAnimation::ViewInGraphEditor { all } => {
-                let span = property_curve_span(&self.melyth.engine.published_snapshot(), path, *all);
+                let span = property_curve_span(&*self.melyth.engine.published_snapshot(), path, *all);
 
                 span.is_some_and(|span| self.framed_graph_editors(span))
             }
@@ -81,9 +81,9 @@ impl InterfaceSession {
 
     fn driver_form(&mut self, path: &str) -> Option<FormSpec> {
         let snapshot = self.melyth.engine.published_snapshot();
-        let reference = driver_reference_of(&snapshot, path)?;
+        let reference = driver_reference_of(&*snapshot, path)?;
 
-        driver_popover_form(&snapshot, path, &reference)
+        driver_popover_form(&*snapshot, path, &reference)
     }
 
     fn opened_driver_popover(&mut self, path: &str, anchor: SpecRect) -> bool {
@@ -107,8 +107,8 @@ impl InterfaceSession {
 
     fn edited_driver(&mut self, path: &str, control_id: &str, picked: &PickedValue) -> bool {
         let snapshot = self.melyth.engine.published_snapshot();
-        let plan = driver_reference_of(&snapshot, path)
-            .and_then(|reference| driver_popover_plan(&snapshot, &reference, control_id, picked));
+        let plan = driver_reference_of(&*snapshot, path)
+            .and_then(|reference| driver_popover_plan(&*snapshot, &reference, control_id, picked));
 
         if !plan.is_some_and(|plan| self.melyth.engine.perform_press_plan(plan)) {
             return false;

@@ -5,7 +5,6 @@ use melyth_action_values::video_editing::tracking::movie_tracking::MovieTracking
 use melyth_action_values::video_editing::tracking_tracker_movie_clip_object::TrackingObject;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 use crate::region::live_property::LiveProperty;
 
@@ -92,7 +91,7 @@ pub fn clip_tracking_reads(tracking: &MovieTracking) -> Vec<(&'static str, Shown
     reads
 }
 
-pub fn insert_clip_tracking_reads(live: &mut HashMap<String, LiveProperty>, engine: &EngineSnapshot) {
+pub fn insert_clip_tracking_reads(live: &mut HashMap<String, LiveProperty>, engine: &dyn SnapshotReads) {
     let Some(clip) = engine.editors_movie_clip() else { return };
 
     for (path, shown) in clip_tracking_reads(&clip.tracking) {

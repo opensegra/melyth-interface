@@ -20,7 +20,6 @@ use melyth_action_values::rigging::property_catalogue::property_definition;
 use melyth_actions::outliner_view::outliner_data_blocks::OutlinerDataBlockKind;
 use melyth_actions::outliner_view::outliner_settings::OutlinerSearch;
 use melyth_foundation::names::variant_names::named_variant;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_action_values::rigging::key_state::KeyState;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use std::collections::BTreeSet;
@@ -51,7 +50,7 @@ pub const CURRENT_FILE_NAME: &str = "Current File";
 pub const SYSTEM_OVERRIDES_TOOLTIP: &str =
     "Show the overridden properties the system keeps: matching data-block pointers and animated values";
 
-pub fn is_animated(engine: &EngineSnapshot, path: &str) -> bool {
+pub fn is_animated(engine: &dyn SnapshotReads, path: &str) -> bool {
     let Ok(path) = PropertyPath::try_from(path.to_owned()) else { return false };
     let Some(states) = engine.property_key_states(&path) else { return false };
 
@@ -144,7 +143,7 @@ pub fn system_override_filter(state: &OutlinerViewState) -> FilterEntry {
     }
 }
 
-pub fn unused_block_keys(engine: &EngineSnapshot) -> BTreeSet<DataBlockKey> {
+pub fn unused_block_keys(engine: &dyn SnapshotReads) -> BTreeSet<DataBlockKey> {
     listed_groups(engine, OutlinerSearch::default(), None, true)
         .iter()
         .flat_map(|group| group.blocks.iter())
@@ -201,7 +200,7 @@ pub struct BaseRowShown<'row> {
     pub value: Option<RowValue>,
 }
 
-pub fn base_row(engine: &EngineSnapshot, shown: BaseRowShown) -> ShownOutlinerRow {
+pub fn base_row(engine: &dyn SnapshotReads, shown: BaseRowShown) -> ShownOutlinerRow {
     let block = shown.block;
 
     ShownOutlinerRow {
@@ -219,7 +218,7 @@ pub fn base_row(engine: &EngineSnapshot, shown: BaseRowShown) -> ShownOutlinerRo
 }
 
 pub fn natural_children(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     parent: &ListedOverrideBlock,
     pool: &[&ListedOverrideBlock],
 ) -> Vec<DataBlockKey> {
@@ -259,7 +258,7 @@ pub struct HierarchyPass<'pass> {
 }
 
 pub fn appended_hierarchy_rows(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     rows: &mut Vec<ShownOutlinerRow>,
     pass: &HierarchyPass,
     block: &ListedOverrideBlock,
@@ -307,7 +306,7 @@ pub fn appended_hierarchy_rows(
 }
 
 pub fn hierarchy_root_rows(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     state: &OutlinerViewState,
     blocks: &[ListedOverrideBlock],
     library: Option<u64>,
@@ -349,7 +348,7 @@ pub fn hierarchy_root_rows(
 }
 
 pub fn hierarchies_rows(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     state: &OutlinerViewState,
     blocks: &[ListedOverrideBlock],
     libraries: &[ListedLibrary],

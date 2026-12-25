@@ -1,3 +1,4 @@
+use melyth_application::engine_host::hosted_project_of;
 use melyth_application::engine_connection::connect_application_engine;
 use melyth_application::engine_host::{hosted_engine_of, started_engine_host};
 use melyth_operators::select_core::engine::engine_core::Engine;
@@ -25,7 +26,11 @@ fn the_scatter_choice_places_the_selected_cube_on_the_active_ground_in_one_step(
 
     let mut melyth = MelythEngine::started(started_engine_host(0));
     let mut state = L16ToolsHostState::default();
-    let cube = melyth.engine.project().selection().active.unwrap_or_else(|| panic!("the startup cube"));
+    let cube = hosted_project_of(melyth.engine.as_ref())
+        .expect("the host holds an engine")
+        .selection()
+        .active
+        .unwrap_or_else(|| panic!("the startup cube"));
 
     assert!(!applied_l16_form(&mut melyth, &mut state, &L16FormCommand::ScatterSelected { count: 200 }));
 
@@ -43,7 +48,11 @@ fn the_scatter_choice_places_the_selected_cube_on_the_active_ground_in_one_step(
     )
     .unwrap_or_else(|error| panic!("{error}"));
 
-    let ground = melyth.engine.project().selection().active.unwrap_or_else(|| panic!("the ground"));
+    let ground = hosted_project_of(melyth.engine.as_ref())
+        .expect("the host holds an engine")
+        .selection()
+        .active
+        .unwrap_or_else(|| panic!("the ground"));
 
     engine_of(&mut melyth)
         .execute(Command::SetSelection { selected: vec![cube, ground], active: Some(ground) }, Source::User, None)
@@ -58,7 +67,7 @@ fn the_scatter_choice_places_the_selected_cube_on_the_active_ground_in_one_step(
     assert_eq!(engine_of(&mut melyth).history.undo_history.position(), steps + 1);
     assert_eq!(engine_of(&mut melyth).history.undo_history.next_undo().map(|(label, _)| label), Some(SCATTER_LABEL));
 
-    let project = melyth.engine.project();
+    let project = hosted_project_of(melyth.engine.as_ref()).expect("the host holds an engine");
     let instancer = project.parts().iter().find(|part| part.instancing.instance_type == InstanceType::Faces);
 
     assert!(instancer.is_some_and(|found| project.parts().iter().any(|child| child.parent == Some(found.id))));

@@ -5,6 +5,7 @@ use melyth_app::host_application::shown_workspaces;
 use melyth_app::host_chrome::chrome_of;
 use melyth_app::interface_session::InterfaceSession;
 use melyth_application::engine_host::hosted_engine_of;
+use melyth_application::engine_host::hosted_project_of;
 use melyth_interface::hit_path::region_event::{KeyModifiers, RegionEvent};
 use melyth_interface_draw::point_rect::RegionPoint;
 use melyth_render::renderer_core_viewport_new::gpu::shared_context;
@@ -67,7 +68,7 @@ fn a_over_the_viewport_in_object_mode_selects_every_object() {
 
     pressed_over_viewport(&mut session, "a", KeyModifiers::default());
 
-    let project = session.melyth().engine.project();
+    let project = hosted_project_of(session.melyth().engine.as_ref()).expect("the host holds an engine");
     let (selected, objects) = (project.selection().selected.len(), project.parts().len());
 
     assert_eq!(selected, objects, "A over the viewport left {selected} of {objects} objects selected");
@@ -236,13 +237,18 @@ fn shift_d_over_the_viewport_duplicates_and_registers_nothing_while_its_move_run
         return;
     };
 
-    let objects = session.melyth().engine.project().parts().len();
+    let objects = hosted_project_of(session.melyth().engine.as_ref()).expect("the host holds an engine").parts().len();
 
     pressed_over_viewport(&mut session, "d", KeyModifiers { shift: true, ..KeyModifiers::default() });
 
     let digest = session.twin_digest();
 
-    assert_eq!(session.melyth().engine.project().parts().len(), objects + 1, "{}", digest["key_route"]);
+    assert_eq!(
+        hosted_project_of(session.melyth().engine.as_ref()).expect("the host holds an engine").parts().len(),
+        objects + 1,
+        "{}",
+        digest["key_route"]
+    );
     assert_eq!(
         digest["operators_run"].as_u64(),
         Some(0),
@@ -280,12 +286,23 @@ fn c_over_the_viewport_waits_for_the_circle_and_registers_nothing() {
         return;
     };
 
-    let selected = session.melyth().engine.project().selection().selected.len();
+    let selected = hosted_project_of(session.melyth().engine.as_ref())
+        .expect("the host holds an engine")
+        .selection()
+        .selected
+        .len();
 
     pressed_over_viewport(&mut session, "c", KeyModifiers::default());
 
     let digest = session.twin_digest();
 
     assert_eq!(digest["operators_run"].as_u64(), Some(0), "{}", digest["key_route"]);
-    assert_eq!(session.melyth().engine.project().selection().selected.len(), selected);
+    assert_eq!(
+        hosted_project_of(session.melyth().engine.as_ref())
+            .expect("the host holds an engine")
+            .selection()
+            .selected
+            .len(),
+        selected
+    );
 }

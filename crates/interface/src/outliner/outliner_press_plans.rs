@@ -16,7 +16,6 @@ use melyth_actions::press_plan::PressPlan;
 use melyth_actions::actions_library::library_action::LibraryAction;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 use crate::outliner::outliner_actions::object_data_block;
 use crate::outliner::outliner_commands::{
@@ -62,12 +61,12 @@ pub fn outliner_own_selection(engine: &(impl SnapshotReads + ?Sized), area: &str
     }
 }
 
-fn shown_rows(engine: &EngineSnapshot, view: &OutlinerViewRequest) -> Vec<OutlinerShownRow> {
+fn shown_rows(engine: &dyn SnapshotReads, view: &OutlinerViewRequest) -> Vec<OutlinerShownRow> {
     OutlinerView::of(&engine.outliner_facts(), view).shown().rows
 }
 
 pub fn own_selection_drop_activation(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     area: &str,
     view: &OutlinerViewRequest,
     drop: &OwnSelectionDrop,
@@ -81,7 +80,7 @@ pub fn own_selection_drop_activation(
 }
 
 pub fn own_selection_drop_plan(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     area: &str,
     view: &OutlinerViewRequest,
     drop: OwnSelectionDrop,
@@ -103,7 +102,7 @@ pub fn own_selection_drop_plan(
     })
 }
 
-fn property_plan(engine: &EngineSnapshot, path: &str, shown: &ShownValue) -> PressPlan {
+fn property_plan(engine: &dyn SnapshotReads, path: &str, shown: &ShownValue) -> PressPlan {
     match property_action_of(engine, path, shown, None) {
         Some(action) => PressPlan::of_action(action),
         None => PressPlan::default(),
@@ -164,7 +163,7 @@ fn own_selection_press(operator: &OutlinerOperator, view: &OutlinerViewRequest, 
 }
 
 fn activate_row_plan(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     row: &str,
     flags: ActivateFlags,
     view: &OutlinerViewRequest,
@@ -243,7 +242,7 @@ fn activate_row_plan(
 }
 
 fn restrict_collection_render_pass_plan(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     collection: u64,
     column: OutlinerColumn,
     spread: RestrictionSpread,
@@ -270,7 +269,7 @@ fn restrict_collection_render_pass_plan(
 }
 
 fn restrict_row_plan(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     row: &str,
     column: OutlinerColumn,
     spread: RestrictionSpread,
@@ -289,7 +288,7 @@ fn restrict_row_plan(
     }
 }
 
-fn rename_data_block_plan(engine: &EngineSnapshot, renamed: DataBlockKey, name: &str) -> PressPlan {
+fn rename_data_block_plan(engine: &dyn SnapshotReads, renamed: DataBlockKey, name: &str) -> PressPlan {
     let id = renamed.id;
 
     match renamed.kind {
@@ -318,7 +317,7 @@ fn rename_data_block_plan(engine: &EngineSnapshot, renamed: DataBlockKey, name: 
     }
 }
 
-fn rename_row_plan(engine: &EngineSnapshot, row: &str, name: &str) -> PressPlan {
+fn rename_row_plan(engine: &dyn SnapshotReads, row: &str, name: &str) -> PressPlan {
     match parse_row_target(row) {
         RowTarget::Object(id) => rename_data_block_plan(engine, DataBlockKey { kind: DataBlockKind::Object, id }, name),
         RowTarget::Collection(id) => {
@@ -337,7 +336,7 @@ fn rename_row_plan(engine: &EngineSnapshot, row: &str, name: &str) -> PressPlan 
     }
 }
 
-fn toggle_fake_user_plan(engine: &EngineSnapshot, row: &str) -> PressPlan {
+fn toggle_fake_user_plan(engine: &dyn SnapshotReads, row: &str) -> PressPlan {
     let RowTarget::Block(toggled) = parse_row_target(row) else { return PressPlan::default() };
 
     let Some(block) = listed_block_of(engine, toggled.kind, toggled.id) else {
@@ -360,7 +359,7 @@ fn toggle_fake_user_plan(engine: &EngineSnapshot, row: &str) -> PressPlan {
 }
 
 fn drop_rows_plan(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     view: &OutlinerViewRequest,
     dragged: &str,
     over: Option<&str>,
@@ -400,7 +399,7 @@ fn icon_member_element(member: &str) -> Option<OutlinerRowElement> {
 }
 
 pub fn outliner_operator_press(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     operator: OutlinerOperator,
     view: &OutlinerViewRequest,
     area: &str,

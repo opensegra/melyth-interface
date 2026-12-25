@@ -9,7 +9,6 @@ use melyth_engine_session::object_facts::{ArmatureFacts, ObjectFacts, StackRow};
 use melyth_engine_session::scene_facts::SceneFacts;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::names::variant_names::variant_name;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
 
 pub const WORLD_FAMILY: &str = "world";
@@ -81,7 +80,7 @@ pub const GREASE_PENCIL_STYLE_PANELS: [&str; 4] = [
     "MATERIAL_PT_gpencil_settings",
 ];
 
-pub fn viewport_mode_of(engine: &EngineSnapshot) -> ViewportMode {
+pub fn viewport_mode_of(engine: &dyn SnapshotReads) -> ViewportMode {
     match engine.mode_facts().mode {
         ObjectMode::Edit => ViewportMode::Edit,
         ObjectMode::WeightPaint => ViewportMode::WeightPaint,
@@ -98,13 +97,13 @@ pub fn viewport_mode_of(engine: &EngineSnapshot) -> ViewportMode {
     }
 }
 
-pub fn active_collection_name(engine: &EngineSnapshot) -> Option<String> {
+pub fn active_collection_name(engine: &dyn SnapshotReads) -> Option<String> {
     let collection = engine.active_collection()?;
 
     engine.data_block_name(DataBlockKey { kind: DataBlockKind::Collection, id: collection.0 })
 }
 
-pub fn grease_pencil_tool_table(engine: &EngineSnapshot) -> Option<&'static str> {
+pub fn grease_pencil_tool_table(engine: &dyn SnapshotReads) -> Option<&'static str> {
     let mode = engine.mode_facts().grease_pencil_mode?;
 
     ViewportMode::grease_pencil_tool_panels_key(mode.identifier())

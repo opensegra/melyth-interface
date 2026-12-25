@@ -19,7 +19,6 @@ use melyth_actions::press_plan::PressPlan;
 use melyth_action_values::document::editable_placement::EditablePlacement;
 use melyth_actions::operator_ids::Action;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 pub enum ReferencePress {
     Plan(PressPlan),
@@ -47,7 +46,7 @@ fn part_and_reference(target: OutlineTarget) -> (PartId, ReferenceId) {
 }
 
 fn set_placement_plan(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     reference: u64,
     height_metres: f64,
     u: f64,
@@ -159,7 +158,7 @@ fn outline_command_plan(command: &ReferenceCommand) -> Option<PressPlan> {
     Some(applied)
 }
 
-fn other_command_plan(engine: &EngineSnapshot, command: ReferenceCommand) -> PressPlan {
+fn other_command_plan(engine: &dyn SnapshotReads, command: ReferenceCommand) -> PressPlan {
     match command {
         ReferenceCommand::SetBackgroundHidden { reference, hidden } => {
             PressPlan::of_command(Command::SetBackgroundHidden { id: ReferenceId(reference), hidden }, None)
@@ -237,7 +236,7 @@ fn other_command_plan(engine: &EngineSnapshot, command: ReferenceCommand) -> Pre
     }
 }
 
-pub fn reference_command_press(engine: &EngineSnapshot, command: ReferenceCommand) -> ReferencePress {
+pub fn reference_command_press(engine: &dyn SnapshotReads, command: ReferenceCommand) -> ReferencePress {
     if let ReferenceCommand::AutoOutline { target } = command {
         return ReferencePress::AutoOutline(Box::new(
             PipelineAction::AutoOutline {

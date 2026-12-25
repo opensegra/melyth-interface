@@ -7,7 +7,7 @@ use crate::outliner::outliner_row_targets::block_icon;
 use crate::outliner::outliner_row_targets::library_icon;
 use crate::outliner::outliner_snapshot::{OutlinerRowKind, ShownOutlinerRow};
 use crate::outliner::outliner_view_state::OutlinerViewState;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 
 pub const MISSING_TOOLTIP: &str = "This library file was not found";
 
@@ -27,7 +27,7 @@ pub fn library_tooltip(library: &ListedLibrary) -> String {
 }
 
 pub fn linked_block_row(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     block: &ListedLinkedBlock,
     parent: &str,
     depth: u32,
@@ -45,7 +45,7 @@ pub fn linked_block_row(
 }
 
 pub fn appended_linked_groups(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     rows: &mut Vec<ShownOutlinerRow>,
     state: &OutlinerViewState,
     blocks: &[&ListedLinkedBlock],
@@ -95,7 +95,7 @@ pub fn library_row(library: &ListedLibrary, depth: u32, open: bool, has_children
     }
 }
 
-pub fn unused_library_rows(engine: &EngineSnapshot, state: &OutlinerViewState) -> Vec<ShownOutlinerRow> {
+pub fn unused_library_rows(engine: &dyn SnapshotReads, state: &OutlinerViewState) -> Vec<ShownOutlinerRow> {
     let unused: Vec<ListedLibrary> =
         listed_libraries(engine).into_iter().filter(|library| library.linked_blocks == 0).collect();
     let mut rows = Vec::new();

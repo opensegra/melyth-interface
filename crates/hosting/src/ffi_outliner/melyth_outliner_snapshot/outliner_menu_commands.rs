@@ -15,7 +15,7 @@ pub fn apply_menu_pick(
 ) -> OutlinerReplyOutcome {
     let Some(pick) = OutlinerPick::parse_pick(operation) else { return applied(false) };
 
-    let press = outliner_menu_press(&melyth.engine.published_snapshot(), &pick, row, view, area);
+    let press = outliner_menu_press(&*melyth.engine.published_snapshot(), &pick, row, view, area);
 
     match press {
         OutlinerMenuPress::Outcome(outcome) => outcome,

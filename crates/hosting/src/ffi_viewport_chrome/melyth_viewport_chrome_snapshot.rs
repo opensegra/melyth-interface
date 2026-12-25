@@ -9,7 +9,6 @@ use melyth_interface::viewport_chrome::melyth_viewport_sidebar_glue::apply_view_
 use melyth_interface::viewport_chrome::suggested_steps::SuggestedSteps;
 use melyth_interface::viewport_chrome::viewport_setting_press::mode_switch_plan;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use std::collections::{HashMap, HashSet};
 
 use melyth_foundation::interface_draw_list::rgba::Rgba;
@@ -81,7 +80,7 @@ pub mod melyth_viewport_suggestions_glue;
 
 pub mod melyth_viewport_tool_header_glue;
 
-pub fn viewport_chrome_snapshot(engine: &EngineSnapshot) -> ViewportChromeSnapshot {
+pub fn viewport_chrome_snapshot(engine: &dyn SnapshotReads) -> ViewportChromeSnapshot {
     let mut snapshot = ViewportChromeSnapshot::of_mode(chrome_mode_of(engine), chrome_object_kind_of(engine));
 
     snapshot.adopt_tool_facts(engine.tool_mode_facts());
@@ -188,7 +187,7 @@ pub fn chrome_view_read(
     })
 }
 
-pub fn built_viewport_chrome(engine: &EngineSnapshot, read: &ChromeViewRead) -> ViewportChromeSnapshot {
+pub fn built_viewport_chrome(engine: &dyn SnapshotReads, read: &ChromeViewRead) -> ViewportChromeSnapshot {
     let mut snapshot = viewport_chrome_snapshot(engine);
     let seen = &read.view_fields;
 
@@ -238,13 +237,13 @@ pub fn built_viewport_chrome(engine: &EngineSnapshot, read: &ChromeViewRead) -> 
 pub fn viewport_chrome_snapshot_in_view(melyth: &mut MelythEngine, view: u32) -> Option<ViewportChromeSnapshot> {
     let read = chrome_view_read(melyth, view, None, true)?;
 
-    Some(built_viewport_chrome(&melyth.engine.published_snapshot(), &read))
+    Some(built_viewport_chrome(&*melyth.engine.published_snapshot(), &read))
 }
 
 fn apply_mode(melyth: &mut MelythEngine, target: ChromeMode) -> bool {
-    let plan = mode_switch_plan(&melyth.engine.published_snapshot(), target);
+    let plan = mode_switch_plan(&*melyth.engine.published_snapshot(), target);
 
-    melyth.engine.perform_press_plan(plan) && chrome_mode_of(&melyth.engine.published_snapshot()) == target
+    melyth.engine.perform_press_plan(plan) && chrome_mode_of(&*melyth.engine.published_snapshot()) == target
 }
 
 pub fn applied_pressed_in_chrome(melyth: &mut MelythEngine, view: Option<u32>, operation: &PressedOperation) -> bool {
@@ -446,7 +445,7 @@ fn overlay_panels_of(melyth: &mut MelythEngine, view: u32) -> Option<ViewportPan
     Some(panels)
 }
 
-fn built_panels(engine: &EngineSnapshot, read: &ChromeViewRead) -> ViewportPanelsSnapshot {
+fn built_panels(engine: &dyn SnapshotReads, read: &ChromeViewRead) -> ViewportPanelsSnapshot {
     let mut panels = read.view_fields.panels.clone();
     let tool_settings = engine.tool_settings();
 
@@ -483,13 +482,13 @@ fn built_panels(engine: &EngineSnapshot, read: &ChromeViewRead) -> ViewportPanel
 }
 
 fn apply_tool_setting(melyth: &mut MelythEngine, field: &str, shown: &ShownValue) -> bool {
-    let plan = tool_setting_plan(&melyth.engine.published_snapshot(), field, shown);
+    let plan = tool_setting_plan(&*melyth.engine.published_snapshot(), field, shown);
 
     melyth.engine.perform_press_plan(plan)
 }
 
 fn apply_operation_setting(melyth: &mut MelythEngine, key: &str, shown: &ShownValue) -> bool {
-    let plan = operation_setting_plan(&melyth.engine.published_snapshot(), key, shown);
+    let plan = operation_setting_plan(&*melyth.engine.published_snapshot(), key, shown);
 
     melyth.engine.perform_press_plan(plan)
 }
@@ -499,7 +498,7 @@ fn apply_view_setting(melyth: &mut MelythEngine, view: u32, field: &str, shown_v
         let ShownValue::Choice(text) = shown_value else { return false };
 
         let path = match engine_path {
-            "stencil_uv_layer" => match active_mesh_name(&melyth.engine.published_snapshot()) {
+            "stencil_uv_layer" => match active_mesh_name(&*melyth.engine.published_snapshot()) {
                 Some(mesh) => format!("meshes[\"{mesh}\"].uv_layer_stencil"),
                 None => return false,
             },

@@ -9,9 +9,9 @@ use melyth_interface::outliner::outliner_snapshot::{
 };
 use melyth_interface::outliner::outliner_view_request::search_of;
 use melyth_interface::outliner::outliner_view_state::OutlinerViewState;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 
-pub fn data_block_snapshot(engine: &EngineSnapshot, state: &OutlinerViewState) -> OutlinerSnapshot {
+pub fn data_block_snapshot(engine: &dyn SnapshotReads, state: &OutlinerViewState) -> OutlinerSnapshot {
     let (display, displays) = displays_shown(state);
     let unused_only = state.display == UNUSED_DATA;
     let type_filter = state.type_filter();

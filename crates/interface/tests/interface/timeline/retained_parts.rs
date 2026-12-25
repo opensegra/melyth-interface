@@ -183,15 +183,15 @@ fn a_frame_change_patches_the_playhead_and_keeps_the_keys_it_did_not_change() {
     let published = engine.published_snapshot();
     let kept_keys = vec![MarkedKey { frame: 3.0, selected: true }];
     let previous = TimelineSnapshot { key_frames: kept_keys.clone(), ..TimelineSnapshot::default() };
-    let patched = timeline_snapshot_patch(&published, &previous, &[FieldKey::whole(SCENE_FRAME)])
+    let patched = timeline_snapshot_patch(&*published, &previous, &[FieldKey::whole(SCENE_FRAME)])
         .unwrap_or_else(|| panic!("a frame change is patched"));
 
     assert_eq!(patched.current_frame, 7.0);
     assert_eq!(patched.key_frames, kept_keys, "the keys are not walked again");
     assert!(
-        timeline_snapshot_patch(&published, &previous, &[FieldKey::whole(SCENE_FRAME), FieldKey::whole(SCENE_TIMING)])
+        timeline_snapshot_patch(&*published, &previous, &[FieldKey::whole(SCENE_FRAME), FieldKey::whole(SCENE_TIMING)])
             .is_none(),
         "a timing change rebuilds the snapshot"
     );
-    assert!(timeline_snapshot_patch(&published, &previous, &[]).is_none(), "a first read rebuilds the snapshot");
+    assert!(timeline_snapshot_patch(&*published, &previous, &[]).is_none(), "a first read rebuilds the snapshot");
 }

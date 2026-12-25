@@ -6,6 +6,7 @@ use melyth_action_values::sequencer::strip::id::StripId;
 use melyth_action_values::sequencer::strip::kind::StripKind as EngineStripKind;
 use melyth_action_values::sequencer::strip::sequence_editor::SequenceEditor;
 use melyth_application::engine_connection::connect_application_engine;
+use melyth_application::engine_host::hosted_project_of;
 use melyth_application::engine_host::started_engine_host;
 use melyth_document_tools::history::execute::Source;
 use melyth_hosting::ffi_editor_snapshots::melyth_media_editors_snapshot::apply_media_editor_operator;
@@ -47,7 +48,7 @@ fn with_two_strips() -> MelythEngine {
 
 fn shown_strips(melyth: &mut MelythEngine) -> (Vec<SequencerStrip>, Vec<SequencerChannel>, bool) {
     let Some(snapshot) =
-        media_editor_snapshot(&melyth.engine.published_snapshot(), OtherEditor::Sequencer, ShownRegions::default())
+        media_editor_snapshot(&*melyth.engine.published_snapshot(), OtherEditor::Sequencer, ShownRegions::default())
     else {
         panic!("the sequencer has a snapshot")
     };
@@ -61,7 +62,11 @@ fn shown_strips(melyth: &mut MelythEngine) -> (Vec<SequencerStrip>, Vec<Sequence
 }
 
 fn editor_of(melyth: &MelythEngine) -> &SequenceEditor {
-    match melyth.engine.project().active_scene().and_then(|scene| scene.sequence_editor.as_ref()) {
+    match hosted_project_of(melyth.engine.as_ref())
+        .expect("the host holds an engine")
+        .active_scene()
+        .and_then(|scene| scene.sequence_editor.as_ref())
+    {
         Some(editor) => editor,
         None => panic!("the scene keeps its sequence editor"),
     }
@@ -176,7 +181,10 @@ fn a_strip_drag_moves_the_selected_strips_by_frames_and_channels() {
 fn a_moved_strip_that_lands_on_another_is_shuffled_out_of_the_overlap() {
     let mut melyth = with_two_strips();
 
-    let edited = melyth.engine.project().active_scene().and_then(|scene| scene.sequence_editor.clone());
+    let edited = hosted_project_of(melyth.engine.as_ref())
+        .expect("the host holds an engine")
+        .active_scene()
+        .and_then(|scene| scene.sequence_editor.clone());
 
     if let Some(mut editor) = edited {
         editor.strips[1].kind = EngineStripKind::Movie;

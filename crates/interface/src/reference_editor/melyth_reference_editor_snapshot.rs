@@ -18,7 +18,6 @@ use melyth_action_values::document::editable_placement::EditablePlacement;
 use melyth_action_values::document::image_grid::GridLine;
 use melyth_action_values::document::image_grid::ImageGrid;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_screen_values::screen_layout::editor_kind::ReferenceMode;
 use std::collections::HashSet;
 
@@ -44,11 +43,11 @@ pub fn pixel(point: [f32; 2]) -> PixelPoint {
     PixelPoint::new(point[0], point[1])
 }
 
-pub fn reference_pictures(engine: &EngineSnapshot) -> Vec<(PictureId, u64)> {
+pub fn reference_pictures(engine: &dyn SnapshotReads) -> Vec<(PictureId, u64)> {
     engine.references().into_iter().map(|reference| (PictureId(reference.id.0), reference.id.0)).collect()
 }
 
-pub fn references_shown(engine: &EngineSnapshot) -> Vec<ReferenceShown> {
+pub fn references_shown(engine: &dyn SnapshotReads) -> Vec<ReferenceShown> {
     engine
         .references()
         .into_iter()
@@ -97,7 +96,7 @@ pub fn outline_shown(outline: &Outline) -> OutlineShown {
     }
 }
 
-pub fn part_shown(engine: &EngineSnapshot) -> Option<PartShown> {
+pub fn part_shown(engine: &dyn SnapshotReads) -> Option<PartShown> {
     let part = engine.active_part()?;
     let is_mesh = engine.object_row_facts(part)?.is_mesh;
 
@@ -109,7 +108,11 @@ pub fn part_shown(engine: &EngineSnapshot) -> Option<PartShown> {
     })
 }
 
-pub fn fill_outlines(engine: &EngineSnapshot, snapshot: &mut ReferenceEditorSnapshot, reference: Option<ReferenceId>) {
+pub fn fill_outlines(
+    engine: &dyn SnapshotReads,
+    snapshot: &mut ReferenceEditorSnapshot,
+    reference: Option<ReferenceId>,
+) {
     let active = snapshot.part.as_ref().map(|part| PartId(part.id));
 
     if let Some(reference) = reference {
@@ -139,7 +142,7 @@ pub fn fill_outlines(engine: &EngineSnapshot, snapshot: &mut ReferenceEditorSnap
 }
 
 pub fn fill_skeleton(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     snapshot: &mut ReferenceEditorSnapshot,
     state: &ReferenceViewState,
     reference: Option<ReferenceId>,
@@ -221,7 +224,7 @@ pub fn fill_skeleton(
     }
 }
 
-pub fn fill_cage_handles(engine: &EngineSnapshot, snapshot: &mut ReferenceEditorSnapshot, reference: ReferenceId) {
+pub fn fill_cage_handles(engine: &dyn SnapshotReads, snapshot: &mut ReferenceEditorSnapshot, reference: ReferenceId) {
     snapshot.cage_handles = engine
         .cage_handles(reference)
         .into_iter()
@@ -235,7 +238,7 @@ pub fn fill_cage_handles(engine: &EngineSnapshot, snapshot: &mut ReferenceEditor
         .collect();
 }
 
-pub fn grid_shown(engine: &EngineSnapshot, reference: ReferenceId, rows: i64) -> Option<GridShown> {
+pub fn grid_shown(engine: &dyn SnapshotReads, reference: ReferenceId, rows: i64) -> Option<GridShown> {
     let reference = engine.reference(reference)?;
     let grid = ImageGrid::of_reference(reference, rows);
     let lines = |listed: Vec<GridLine>| {
@@ -255,7 +258,7 @@ pub fn grid_shown(engine: &EngineSnapshot, reference: ReferenceId, rows: i64) ->
     })
 }
 
-pub fn reference_editor_snapshot(engine: &EngineSnapshot, state: &ReferenceViewState) -> ReferenceEditorSnapshot {
+pub fn reference_editor_snapshot(engine: &dyn SnapshotReads, state: &ReferenceViewState) -> ReferenceEditorSnapshot {
     let references = references_shown(engine);
     let shown_ids: HashSet<_> = references.iter().map(|reference| reference.id).collect();
     let active = state

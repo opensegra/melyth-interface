@@ -1,4 +1,5 @@
 use melyth_action_values::assets::library::data::block_key::DataBlockKind;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_interface::outliner::outliner_context_menu::OutlinerPopup;
 use melyth_interface::outliner::outliner_menu_press::offers_library_pick;
 use melyth_interface::outliner::outliner_menu_tables::{
@@ -9,7 +10,6 @@ use melyth_interface::outliner::outliner_menus::{MenuFacts, is_object_row, menu_
 use melyth_interface::outliner::outliner_pick::OutlinerPick;
 use melyth_interface::outliner::outliner_row_targets::RowTarget;
 use melyth_interface::popup::menu_list_spec::{MenuListSpec, MenuRow};
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 fn is_available(key: &str, facts: &MenuFacts) -> bool {
     if key == RELOCATE_LIBRARY {
@@ -95,7 +95,7 @@ fn appended_rows(entries: &[MenuEntry], facts: &MenuFacts, rows: &mut Vec<MenuRo
     }
 }
 
-pub fn outliner_popup_content(engine: &EngineSnapshot, popup: &OutlinerPopup) -> Option<MenuListSpec> {
+pub fn outliner_popup_content(engine: &dyn SnapshotReads, popup: &OutlinerPopup) -> Option<MenuListSpec> {
     let facts = menu_facts(engine, popup.row.as_deref());
     let menu = match (&facts.target, popup.menu.as_str()) {
         (RowTarget::Block(block), "OUTLINER_MT_id_data") if block.kind == DataBlockKind::Object => "OUTLINER_MT_object",
