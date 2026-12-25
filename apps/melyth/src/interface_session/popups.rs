@@ -16,6 +16,7 @@ impl InterfaceSession {
 
         for (control_id, mut spec) in std::mem::take(&mut self.entry.opened_popups) {
             list_recent_files(&mut spec, &self.user_state.recent_files);
+            list_app_templates(&mut spec, || self.melyth.engine.installed_app_templates());
 
             let is_tooltip = matches!(spec.content, PopupContent::Tooltip(_));
 
@@ -95,7 +96,9 @@ impl InterfaceSession {
 
     pub fn open_splash(&mut self) -> bool {
         let bounds = self.entry.screen.bounds();
-        let line_count = splash_properties(&self.user_state.recent_files).lines.len();
+        let templates = self.melyth.engine.installed_app_templates();
+        let rows = splash_rows(&templates, &self.user_state.recent_files);
+        let line_count = rows.len();
         let (width_points, height_points) = splash_size_points(bounds.width, line_count);
         let spec = splash_popup_spec(bounds.width, bounds.height, line_count);
         let Ok((id, _)) = self.popups.open(spec, &mut self.atlas) else {
@@ -104,13 +107,7 @@ impl InterfaceSession {
 
         self.splash_popup = Some(id);
 
-        let laid = laid_out_splash(
-            &mut self.atlas,
-            self.pixels_per_point,
-            width_points,
-            height_points,
-            &self.user_state.recent_files,
-        );
+        let laid = laid_out_splash(&mut self.atlas, self.pixels_per_point, width_points, height_points, &rows);
 
         self.popups.supply_hosted(id, laid, (width_points, height_points))
     }

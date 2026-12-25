@@ -1,4 +1,5 @@
 pub mod accessible_controls;
+pub mod app_templates_menu;
 pub mod area_dock;
 pub mod area_family;
 pub mod area_pick;

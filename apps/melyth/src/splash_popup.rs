@@ -1,6 +1,7 @@
 use std::path::Path;
 
 use melyth_action_values::operator_connection::choice::{ChoicePart, OperatorChoice};
+use melyth_engine_session::installed_app_template::InstalledAppTemplate;
 use melyth_foundation::interface_theme::drawn_theme::drawn_theme;
 use melyth_interface::glyph_atlas::GlyphAtlas;
 use melyth_interface::hit_path::hit_list::{HitAction, HitList, HitTarget, WidgetId, WidgetKind};
@@ -17,45 +18,59 @@ use crate::splash_screen::{LINE_CONTROL, SplashProperties, SplashScreen};
 use melyth_action_values::operator_connection::OperatorId;
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
 
-const SPLASH_RECENT_START_INDEX: usize = 3;
-
 const WIDGET_POINTS: f32 = 11.0;
 const WIDTH_IN_WIDGETS: f32 = 45.0;
 const WIDEST_SHARE_OF_WINDOW: f32 = 0.7;
 const BASE_HEIGHT_POINTS: f32 = 112.0;
 const LINE_HEIGHT_POINTS: f32 = 22.0;
 const MAX_RECENT_ROWS: usize = 5;
+const MAX_TEMPLATE_ROWS: usize = 5;
 const TITLE_SIZE_POINTS: f32 = 28.0;
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct SplashRow {
+    pub line: String,
+    pub operation: PressedOperation,
+}
 
 fn recent_label(path: &str) -> String {
     Path::new(path).file_name().and_then(|name| name.to_str()).unwrap_or(path).to_owned()
 }
 
-pub fn splash_properties(recent_files: &[String]) -> SplashProperties {
-    let mut lines = vec!["New File".to_owned(), "Open...".to_owned(), "Recover Last Session".to_owned()];
+fn splash_row(line: &str, operator: OperatorId) -> SplashRow {
+    SplashRow { line: line.to_owned(), operation: PressedOperation::of_operator(operator) }
+}
 
-    for path in recent_files.iter().take(MAX_RECENT_ROWS) {
-        lines.push(recent_label(path));
-    }
+fn chosen_row(line: String, operator: OperatorId, chosen: &str) -> SplashRow {
+    let choice = OperatorChoice::of_parts(vec![ChoicePart::Text(chosen.to_owned())]);
 
+    SplashRow { line, operation: PressedOperation::of_choice(operator, choice) }
+}
+
+pub fn splash_rows(templates: &[InstalledAppTemplate], recent_files: &[String]) -> Vec<SplashRow> {
+    let mut rows = vec![splash_row("New File", OperatorId::WM_READ_HOMEFILE)];
+
+    rows.extend(templates.iter().take(MAX_TEMPLATE_ROWS).map(|template| {
+        chosen_row(format!("New {}", template.name), OperatorId::WM_READ_HOMEFILE, &template.folder_name)
+    }));
+    rows.push(splash_row("Open...", OperatorId::WM_OPEN_MAINFILE));
+    rows.push(splash_row("Recover Last Session", OperatorId::WM_RECOVER_LAST_SESSION));
+    rows.extend(
+        recent_files
+            .iter()
+            .take(MAX_RECENT_ROWS)
+            .map(|path| chosen_row(recent_label(path), OperatorId::WM_OPEN_MAINFILE, path)),
+    );
+
+    rows
+}
+
+fn splash_properties(rows: &[SplashRow]) -> SplashProperties {
     SplashProperties {
         title: "Melyth".to_owned(),
         version: env!("CARGO_PKG_VERSION").to_owned(),
-        lines,
+        lines: rows.iter().map(|row| row.line.clone()).collect(),
         title_size_points: TITLE_SIZE_POINTS,
-    }
-}
-
-fn splash_line_operation(at: usize, recent_files: &[String]) -> PressedOperation {
-    match at.checked_sub(SPLASH_RECENT_START_INDEX) {
-        None if at == 0 => PressedOperation::of_operator(OperatorId::WM_READ_HOMEFILE),
-        None if at == 1 => PressedOperation::of_operator(OperatorId::WM_OPEN_MAINFILE),
-        None => PressedOperation::of_operator(OperatorId::WM_RECOVER_LAST_SESSION),
-        Some(recent) => {
-            let path = recent_files.get(recent).map(|path| vec![ChoicePart::Text(path.clone())]).unwrap_or_default();
-
-            PressedOperation::of_choice(OperatorId::WM_OPEN_MAINFILE, OperatorChoice::of_parts(path))
-        }
     }
 }
 
@@ -86,12 +101,12 @@ pub fn laid_out_splash(
     pixels_per_point: f32,
     width_points: f32,
     height_points: f32,
-    recent_files: &[String],
+    rows: &[SplashRow],
 ) -> LaidOutPopup {
     let theme = drawn_theme();
     let mut context = PaintContext { theme, atlas, pixels_per_point };
     let inside = PointRect::new(0.0, 0.0, width_points, height_points);
-    let properties = splash_properties(recent_files);
+    let properties = splash_properties(rows);
     let layout = SplashScreen::laid_out(&properties, inside, &mut context);
     let mut draw = DrawList::default();
     let mut hits = HitList::default();
@@ -108,7 +123,7 @@ pub fn laid_out_splash(
 
     SplashScreen::painted(&properties, &layout, &mut context, &mut draw);
 
-    for (at, line) in properties.lines.iter().enumerate() {
+    for (at, row) in rows.iter().enumerate() {
         let control_id = format!("{LINE_CONTROL}.{at}");
 
         if let Some(frame) = layout.place(&control_id) {
@@ -118,9 +133,9 @@ pub fn laid_out_splash(
                 kind: WidgetKind::Button,
                 control_id: control_id.clone(),
                 tooltip: None,
-                label: Some(line.clone()),
-                drawn_text: line.clone(),
-                action: HitAction::RunOperator { operation: splash_line_operation(at, recent_files) },
+                label: Some(row.line.clone()),
+                drawn_text: row.line.clone(),
+                action: HitAction::RunOperator { operation: row.operation.clone() },
                 enabled: true,
             });
         }
@@ -154,13 +169,33 @@ mod tests {
     fn the_splash_writes_new_file_open_and_recent_rows() {
         let mut atlas = GlyphAtlas::new(INTERFACE_FONT_BYTES, 2.0).expect("the interface font reads");
         let recent = vec!["/tmp/demo.melyth".to_owned()];
-        let properties = splash_properties(&recent);
-        let (width, height) = splash_size_points(1280.0, properties.lines.len());
-        let laid = laid_out_splash(&mut atlas, 2.0, width, height, &recent);
+        let rows = splash_rows(&[], &recent);
+        let (width, height) = splash_size_points(1280.0, rows.len());
+        let laid = laid_out_splash(&mut atlas, 2.0, width, height, &rows);
 
-        assert_eq!(properties.lines, vec!["New File", "Open...", "Recover Last Session", "demo.melyth"]);
+        assert_eq!(splash_properties(&rows).lines, vec!["New File", "Open...", "Recover Last Session", "demo.melyth"]);
         assert_eq!(laid.draw.items.len(), 7);
         assert_eq!(laid.hits.targets.len(), 4);
         assert!(laid.draw.background.is_some());
+    }
+
+    #[test]
+    fn the_splash_starts_a_file_from_each_installed_template_up_to_five() {
+        let templates: Vec<InstalledAppTemplate> = (1..=7)
+            .map(|number| InstalledAppTemplate {
+                folder_name: format!("yard_{number}"),
+                name: format!("Yard {number}"),
+                has_startup_file: true,
+            })
+            .collect();
+        let rows = splash_rows(&templates, &[]);
+        let lines: Vec<&str> = rows.iter().map(|row| row.line.as_str()).collect();
+        let PressedOperation::Operator { operator, choice } = &rows[1].operation else {
+            panic!("a template starts a new file")
+        };
+
+        assert_eq!(lines[..2], ["New File", "New Yard 1"]);
+        assert_eq!(lines[5..], ["New Yard 5", "Open...", "Recover Last Session"]);
+        assert_eq!((*operator, choice.free_text()), (OperatorId::WM_READ_HOMEFILE, Some("yard_1")));
     }
 }
