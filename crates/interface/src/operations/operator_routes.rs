@@ -1,10 +1,9 @@
-use melyth_engine::operator_connection::OperatorIdRules;
 use std::sync::OnceLock;
 use std::sync::atomic::{AtomicU8, Ordering};
 
 use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::operator_connection::OperatorSide;
-use melyth_operators::engine_connection::engine_connection;
+use melyth_engine_session::operator_knowledge::installed_operator_knowledge;
 
 #[repr(u8)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -42,9 +41,8 @@ fn first_performer(id: OperatorId, host: OperatorHost, interface_performed: &[Op
         OperatorHost::ConnectedToReference if id.side() == OperatorSide::Engine => Performer::Melyth,
         OperatorHost::ConnectedToReference => Performer::Reference,
         OperatorHost::Melyth
-            if engine_connection().is_ok_and(|connection| {
-                connection.performs_any(id) || connection.performs_from_values_alone(id)
-            }) || interface_performed.contains(&id) =>
+            if installed_operator_knowledge().is_some_and(|knowledge| (knowledge.performs_operator)(id))
+                || interface_performed.contains(&id) =>
         {
             Performer::Melyth
         }

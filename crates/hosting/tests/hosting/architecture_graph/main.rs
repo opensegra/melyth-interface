@@ -2,7 +2,7 @@
 
 use std::time::{Duration, Instant};
 
-use melyth_engine::part_workers::prepare_parts_off_thread;
+use melyth_foundation::part_workers::prepare_parts_off_thread;
 use melyth_engine_library as _;
 
 mod editor_parts;
