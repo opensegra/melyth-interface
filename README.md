@@ -40,7 +40,7 @@ cargo test -j 2 -p <crate> --test <program> <filter>
 
 ## Business model
 
-The interface is open source. The engine is not. Melyth will earn money from official builds and paid services. [BUSINESS-MODEL.md](BUSINESS-MODEL.md) says what that means for you.
+Part of Melyth is open source: this interface. The engine is private. Melyth is free to use today, and later versions, official builds or services may cost money. See [BUSINESS-MODEL.md](BUSINESS-MODEL.md).
 
 ## Take part
 

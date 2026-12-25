@@ -1,22 +1,20 @@
 # Business model
 
-## What is open
+Part of Melyth is open source, and part is not.
 
-The interface in this repository is open source under the GNU General Public License, version 3 or later. You may read it, change it, share it and use it for paid work, under that licence.
+| Part | Terms |
+| --- | --- |
+| The interface, in this repository | Open source under the GNU General Public License, version 3 or later |
+| The Melyth engine | Private, with its own terms |
+| The Melyth name and logo | Reserved. See [TRADEMARK.md](TRADEMARK.md) |
 
-## What is not open
+## What it costs
 
-- The Melyth engine is private and has its own terms.
-- The Melyth name and logo are reserved. See [TRADEMARK.md](TRADEMARK.md).
+Melyth is free to use today. It may not always be free: later versions, official builds or services may cost money. Prices are not set, and nothing is on sale yet.
 
-## How Melyth plans to earn money
+We do not plan to sell the source code. We plan to earn money from official builds of the app, with the engine inside, and from services around it.
 
-- **Official builds:** signed, tested copies of the app with the engine inside.
-- **Paid services:** services around the app, such as support.
-
-Prices are not set, and nothing is on sale yet.
-
-## What we promise
+## What stays yours
 
 - What you make with Melyth is yours.
-- A version of the interface released under this licence stays under it. We cannot take that version back.
+- Interface code already released under this licence stays under it. A later change of terms applies only to later versions.

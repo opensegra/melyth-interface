@@ -28,4 +28,6 @@ Say what changed, why, and what you checked. If you could not build it, say so. 
 
 You keep the copyright in your work. By opening a pull request, you agree to license it under the GNU General Public License, version 3 or later, with the extra permission in [LICENSE-EXCEPTION.md](LICENSE-EXCEPTION.md), and you confirm that you have the right to do so.
 
-Sign each commit with `git commit -s`. The added line states that you accept the [Developer Certificate of Origin](https://developercertificate.org).
+You also allow Opensegra to publish your contribution under other terms, including in paid versions of Melyth. The version published here stays under the licence above.
+
+Sign each commit with `git commit -s`. The added line states that you accept the [Developer Certificate of Origin](https://developercertificate.org) and the terms in this section.
