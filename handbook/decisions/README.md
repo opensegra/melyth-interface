@@ -1880,3 +1880,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22438 | The Annotations panel edits the scene's notes, with Onion Skin under it | [app/melyth.md](app/melyth.md) |
 | D-22439 | One Annotations panel serves every editor that has notes, by the owner in its paths | [app/melyth.md](app/melyth.md) |
 | D-22440 | Custom Properties show in every tab, by the owner in their paths | [app/melyth.md](app/melyth.md) |
+| D-22441 | One popover serves every presets button, and the app keeps the saved presets | [app/melyth.md](app/melyth.md) |

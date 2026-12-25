@@ -4,6 +4,7 @@ use crate::interface_session::clear_recent::ClearRecentDialog;
 use crate::interface_session::custom_property_edit::CustomPropertyDialog;
 use crate::interface_session::extension_repositories::RepositoryDialog;
 use crate::interface_session::menu_search::MenuSearchDialog;
+use crate::interface_session::preset_popover::PresetPopover;
 use crate::interface_session::property_drivers::DriverPopover;
 use crate::interface_session::save_prompt::SavePrompt;
 use crate::interface_session::window_commands::WindowCommands;
@@ -19,6 +20,7 @@ pub(super) struct SessionDialogs {
     pub(super) repository_add: Option<RepositoryDialog>,
     pub(super) driver_popover: Option<DriverPopover>,
     pub(super) custom_property: Option<CustomPropertyDialog>,
+    pub(super) preset_popover: Option<PresetPopover>,
     pub(super) menu_search: MenuSearchDialog,
     pub(super) value_drag: Option<ValueDrag>,
 }
@@ -31,6 +33,7 @@ impl InterfaceSession {
             || self.answered_repository_add(reply)
             || self.answered_driver_popover(reply)
             || self.answered_custom_property_edit(reply)
+            || self.answered_preset_popover(reply)
             || self.answered_menu_search(reply)
     }
 }

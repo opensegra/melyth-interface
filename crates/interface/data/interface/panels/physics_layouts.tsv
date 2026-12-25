@@ -137,7 +137,7 @@ node	body	1		column	0
 node	body	2		prop	use_normal	CollisionSettings.use_normal	-	
 physics	CLOTH
 subpanel	Cloth	-1		0	PHYSICS_PT_cloth
-node	header	0		operator	popover.CLOTH_PT_presets	Presets	PRESET	#748
+node	header	0		operator	popover.CLOTH_PT_presets		PRESET	
 node	body	0		column	1
 node	body	1		column	0
 node	body	2		prop	settings.quality	ClothSettings.quality	Quality Steps	

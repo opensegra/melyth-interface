@@ -70,6 +70,7 @@ impl InterfaceSession {
             .or_else(|| self.ran_extension_repository(operation))
             .or_else(|| self.ran_property_animation(operation))
             .or_else(|| self.ran_custom_property_edit(operation))
+            .or_else(|| self.ran_preset_popover(operation))
             .or_else(|| self.ran_system_menu(operation))
     }
 

@@ -56,6 +56,7 @@ node	body	0			choices	Pixels/Inch			preset.RENDER_MT_pixeldensity_presets.custom
 node	body	0	when		active	render.save_output
 node	body	1	when		property	property.ppm_base	RenderSettings.ppm_base	Base	number	0.025	
 panel	output	RENDER_PT_encoding	Encoding	RENDER_PT_output	1	0	c92000000000000000000000000000	
+node	header	0			operator	popover.RENDER_PT_ffmpeg_presets	FFmpeg Presets	PRESET	
 node	body	0			property	property.format	FFmpegSettings.format	Container	choice	Matroska	
 node	body	0			property	property.use_autosplit	FFmpegSettings.use_autosplit	Autosplit Output	toggle	0	
 panel	output	RENDER_PT_encoding_video	Video	RENDER_PT_encoding	0	0	1fff800000000000000000000000000	
