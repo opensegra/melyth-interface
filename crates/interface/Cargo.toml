@@ -42,7 +42,6 @@ melyth-operators.workspace = true
 melyth-geometry.workspace = true
 melyth-document-tools.workspace = true
 melyth-io-formats.workspace = true
-melyth-io-core.workspace = true
 melyth-json-edge.workspace = true
 melyth-application.workspace = true
 melyth-engine-library.workspace = true
