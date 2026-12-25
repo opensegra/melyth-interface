@@ -35,6 +35,11 @@ The pure-Rust host: the window, its events and the run loop that drives the inte
 | `prepared_properties` | fn | apps/melyth/src/engine_properties.rs |
 | `started_melyth_engine` | fn | apps/melyth/src/engine_start.rs |
 | `connected_melyth_engine` | fn | apps/melyth/src/engine_start.rs |
+| `EngineControl` | struct | apps/melyth/src/engine_start.rs |
+| `EngineControl::start` | method | apps/melyth/src/engine_start.rs |
+| `EngineControl::poll` | method | apps/melyth/src/engine_start.rs |
+| `EngineControl::next_app_request` | method | apps/melyth/src/engine_start.rs |
+| `EngineControl::answer_app_request` | method | apps/melyth/src/engine_start.rs |
 | `PaintStep` | type | apps/melyth/src/gallery.rs |
 | `GalleryEntry` | struct | apps/melyth/src/gallery.rs |
 | `PaintedEntry` | struct | apps/melyth/src/gallery.rs |
@@ -422,12 +427,6 @@ The JSON edge: JSON-RPC requests decoded into the same typed calls the interface
 
 | Item | Kind | File |
 | --- | --- | --- |
-| `first_window_view` | fn | crates/control/src/control_pump.rs |
-| `start_control` | fn | crates/control/src/control_pump.rs |
-| `poll_control` | fn | crates/control/src/control_pump.rs |
-| `release_job_waits` | fn | crates/control/src/control_pump.rs |
-| `next_app_request` | fn | crates/control/src/control_pump.rs |
-| `answer_app_request` | fn | crates/control/src/control_pump.rs |
 | `answer_interface_window_area` | fn | crates/control/src/interface_window_areas.rs |
 | `window_facts_of` | fn | crates/control/src/window_facts_decoding.rs |
 
@@ -7048,6 +7047,10 @@ Melyth interface: 38 modules as one library
 | `PanelEngineReads::reached_since` | method | crates/interface/src/region/panel_engine_reads.rs |
 | `PanelEngineReads::note_read_through` | method | crates/interface/src/region/panel_engine_reads.rs |
 | `quoted` | fn | crates/interface/src/region/path_key_quoting.rs |
+| `PhysicsCardKind` | enum | crates/interface/src/region/physics_card_kind.rs |
+| `PhysicsCardKind::of_card` | method | crates/interface/src/region/physics_card_kind.rs |
+| `PhysicsCardKind::point_cache_kind` | method | crates/interface/src/region/physics_card_kind.rs |
+| `PhysicsCardKind::draws_a_cache_list` | method | crates/interface/src/region/physics_card_kind.rs |
 | `PropertiesEditor::shown_subject` | method | crates/interface/src/region/properties_area_state.rs |
 | `PropertiesEditor::set_region_sides` | method | crates/interface/src/region/properties_area_state.rs |
 | `PropertiesEditor::visible_tabs` | method | crates/interface/src/region/properties_area_state.rs |
@@ -7182,15 +7185,17 @@ Melyth interface: 38 modules as one library
 | `MOTION_PATH_SETTINGS` | const | crates/interface/src/region/settings_row_reading.rs |
 | `settings_row_property` | fn | crates/interface/src/region/settings_row_reading.rs |
 | `settings_row_request` | fn | crates/interface/src/region/settings_row_reading.rs |
+| `ShapeKeyEdit` | enum | crates/interface/src/region/shape_key_rows.rs |
+| `vertex_group_names` | fn | crates/interface/src/region/shape_key_rows.rs |
+| `shape_key_owner_roots` | fn | crates/interface/src/region/shape_key_rows.rs |
+| `shape_key_row_property` | fn | crates/interface/src/region/shape_key_rows.rs |
+| `changed_settings` | fn | crates/interface/src/region/shape_key_rows.rs |
+| `shape_key_row_request` | fn | crates/interface/src/region/shape_key_rows.rs |
 | `panels_of_tab` | fn | crates/interface/src/region/tab_layout.rs |
 | `panels_of_tabs` | fn | crates/interface/src/region/tab_layout.rs |
 | `property_paths_of` | fn | crates/interface/src/region/tab_layout.rs |
 | `region_layout_of` | fn | crates/interface/src/region/tab_layout.rs |
 | `visible_region_layout_of` | fn | crates/interface/src/region/tab_layout.rs |
-| `PhysicsCardKind` | enum | crates/interface/src/region/physics_card_kind.rs |
-| `PhysicsCardKind::of_card` | method | crates/interface/src/region/physics_card_kind.rs |
-| `PhysicsCardKind::point_cache_kind` | method | crates/interface/src/region/physics_card_kind.rs |
-| `PhysicsCardKind::draws_a_cache_list` | method | crates/interface/src/region/physics_card_kind.rs |
 | `TargetColourSpace` | enum | crates/interface/src/render_interface_painter/colour_space.rs |
 | `TargetColourSpace::for_format` | method | crates/interface/src/render_interface_painter/colour_space.rs |
 | `TargetColourSpace::shader_colour` | method | crates/interface/src/render_interface_painter/colour_space.rs |

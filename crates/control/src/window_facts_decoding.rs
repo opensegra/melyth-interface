@@ -12,8 +12,8 @@ use melyth_interface::view_state::window_facts::WindowFacts;
 use melyth_interface::window_bars::melyth_window_bars_snapshot::status_hint_of;
 use melyth_interface::window_bars::status_bar_snapshot::StatusHint;
 use melyth_interface::window_bars::workspace_sidebar_snapshot::{SidebarWorkspace, WorkspaceSection};
-use melyth_operators::camera_tools::first_person_hints::first_person_hints;
-use melyth_operators::tools_modal_core::look_at_surface_hints::LookAtSurfaceHints;
+use melyth_engine_session::first_person_hints::first_person_hints;
+use melyth_engine_session::look_at_surface_hints::LookAtSurfaceHints;
 use serde::Deserialize;
 use serde_json::Value;
 

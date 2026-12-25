@@ -6,9 +6,6 @@ use std::time::Instant;
 
 use glam::Vec2;
 use melyth_actions::keymap_requests::keymap_spaces::KeymapSpaces;
-use melyth_application::engine_host::hosted_engine_of;
-use melyth_control::control_pump::{poll_control, start_control};
-use melyth_engine_rpc::control_edge::ControlEdge;
 use melyth_hosting::ffi_host::melyth_engine::MelythEngine;
 use melyth_hosting::ffi_screen::file_select_actions::opened_project_file;
 use melyth_hosting::ffi_screen::melyth_popup_hosted::{adopt_hosted_events, hosted_popover_of};
@@ -56,7 +53,7 @@ use melyth_screen_values::gizmo_tool::GizmoTool;
 use melyth_screen_values::l16_ui_tools::AnglePick;
 
 use crate::component_shot::offscreen_surface_with_alpha;
-use crate::engine_start::started_melyth_engine;
+use crate::engine_start::{EngineControl, started_melyth_engine};
 use crate::host_shot_composite::{ViewportPixels, composed_shot};
 use crate::host_shown_area::ShownArea;
 use crate::interface_session::session_dialogs::SessionDialogs;
@@ -90,7 +87,6 @@ use crate::interface_style::InterfaceStyle;
 use melyth_actions::keymap::bound_operation::BoundOperation;
 use melyth_actions::keymap::pressed_binding::opened_menu_of_pressed;
 use melyth_actions::operator_names::help_links::property_guide_url;
-use melyth_control::control_pump;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::part_workers::any_part_preparing;
 use melyth_interface::region::melyth_region_content::viewport_mode_of;
@@ -159,7 +155,7 @@ const ESCAPE_KEY: &str = "escape";
 
 pub struct InterfaceSession {
     melyth: MelythEngine,
-    control: ControlEdge,
+    control: EngineControl,
     entry: ScreenEntry,
     popups: PopupStack,
     popup_openers: PopupOpeners,
@@ -219,7 +215,7 @@ impl InterfaceSession {
 
         Ok(Self {
             melyth,
-            control: ControlEdge::default(),
+            control: EngineControl::default(),
             entry: ScreenEntry {
                 screen,
                 drawn_theme_revision: 0,
@@ -698,16 +694,11 @@ impl InterfaceSession {
     }
 
     pub fn start_control(&mut self, dir: &std::path::Path) -> std::io::Result<()> {
-        start_control(&mut self.control, dir)
+        self.control.start(dir)
     }
 
     pub fn poll_control(&mut self) -> bool {
-        let MelythEngine { engine, views, .. } = &mut self.melyth;
-        let Some(engine) = hosted_engine_of(engine.as_mut()) else {
-            return false;
-        };
-
-        poll_control(engine, views, &mut self.control)
+        self.control.poll(&mut self.melyth)
     }
 
     pub fn hovered_family(&self) -> Option<AreaFamily> {
@@ -926,15 +917,11 @@ impl InterfaceSession {
     }
 
     pub fn next_app_request(&mut self) -> Option<(i64, serde_json::Value)> {
-        control_pump::next_app_request(&mut self.control).map(|(ticket, action)| (ticket as i64, action))
+        self.control.next_app_request().map(|(ticket, action)| (ticket as i64, action))
     }
 
     pub fn answer_app_request(&mut self, ticket: i64, answer: Result<serde_json::Value, RpcError>) {
-        let Some(engine) = hosted_engine_of(self.melyth.engine.as_mut()) else {
-            return;
-        };
-
-        control_pump::answer_app_request(engine, &mut self.control, ticket as u64, answer);
+        self.control.answer_app_request(&mut self.melyth, ticket as u64, answer);
     }
 
     pub fn area_families(&self) -> std::collections::BTreeMap<i64, &'static str> {
