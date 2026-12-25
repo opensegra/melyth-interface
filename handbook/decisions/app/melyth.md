@@ -16543,3 +16543,16 @@ newest first, and each row carries the operation's place in the engine's list, s
 
 Adjust Last Operation opens the fields the 3D view's own panel draws, in a popover at the pointer, so there is one
 description of an operation's fields. It opens nothing when the last step cannot be adjusted.
+
+## D-22408 · The File menu saves, starts and reopens projects
+
+**Where:** crates/hosting/src/ffi_screen/project_files.rs, crates/interface/src/screen/recent_files_menu.rs, apps/melyth/src/interface_session/project_files.rs
+
+2026-12-25. Save, Save Incremental, Save Startup File and File > New reached no action from the menu or the keys, Save
+Copy did what Save As does, and Open Recent held one empty row. All of them now run. A project that was never saved, or
+that was read from a `.blend`, asks where to save. File > New > General starts from `startup.melyth` in Melyth's support
+folder once Save Startup File has written it.
+
+Recent files are written to the person's folder only by the app itself, never by a test session.
+
+The 2D Animation, VFX and Video Editing templates still do nothing, because the engine builds only Sculpting.

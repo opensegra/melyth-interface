@@ -13,9 +13,7 @@ use melyth_hosting::ffi_host::melyth_engine::MelythEngine;
 use melyth_hosting::ffi_screen::file_select_actions::opened_project_file;
 use melyth_hosting::ffi_screen::melyth_popup_hosted::{adopt_hosted_events, hosted_popover_of};
 use melyth_hosting::ffi_screen::melyth_screen_app_operators::{PointerPlace, pointer_place_of, ran_app_operator};
-use melyth_hosting::ffi_screen::melyth_screen_commands::{
-    advanced_screen, drop_node_asset, routed_event, started_new_project,
-};
+use melyth_hosting::ffi_screen::melyth_screen_commands::{advanced_screen, drop_node_asset, routed_event};
 use melyth_hosting::ffi_screen::melyth_screen_drop::dropped_on_property;
 use melyth_hosting::ffi_screen::melyth_screen_keymap_runs::{binding_polls, ran_pressed_binding};
 use melyth_hosting::ffi_screen::melyth_screen_operator::{
@@ -44,6 +42,7 @@ use melyth_interface::screen::melyth_screen_operator_reach::OperatorReach;
 use melyth_interface::screen::melyth_screen_tool_keys::active_object_data;
 use melyth_interface::screen::melyth_screen_tool_keys::engine_mode_identifier;
 use melyth_interface::screen::melyth_screen_tool_keys::live_keymaps;
+use melyth_interface::screen::recent_files_menu::list_recent_files;
 use melyth_interface::view_state::file_select_operation::FileSelectOperation;
 use melyth_interface_draw::draw_list::DrawList;
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
@@ -124,6 +123,7 @@ mod painting;
 mod panels;
 mod pointer;
 mod popups;
+pub mod project_files;
 pub mod repeated_operations;
 mod screen_targets;
 pub mod session_recovery;
@@ -477,7 +477,7 @@ impl InterfaceSession {
             return self.open_splash();
         }
 
-        if let Some(ran) = self.ran_recovery_operator(operation).or_else(|| self.ran_repeat_operator(operation)) {
+        if let Some(ran) = self.ran_session_operator(operation) {
             return ran;
         }
 
@@ -631,9 +631,11 @@ impl InterfaceSession {
             .map(|shown| shown.content)
             .unwrap_or(bounds);
         let _control_id = PressedOperation::Menu { menu: menu.to_owned() }.control_id();
-        let Some(spec) = reference_menu_popup_spec(menu, anchor, bounds, false) else {
+        let Some(mut spec) = reference_menu_popup_spec(menu, anchor, bounds, false) else {
             return false;
         };
+
+        list_recent_files(&mut spec, &self.user_state.recent_files);
 
         self.popups.open(spec, &mut self.atlas).is_ok()
     }

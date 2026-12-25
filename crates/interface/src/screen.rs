@@ -42,6 +42,7 @@ pub mod part_regions;
 pub mod part_tree_view;
 pub mod part_work;
 pub mod preferences_area;
+pub mod recent_files_menu;
 pub mod region_context_menu;
 pub mod region_control_ids;
 pub mod region_frame_tables;

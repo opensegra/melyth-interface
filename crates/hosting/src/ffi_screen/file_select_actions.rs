@@ -181,6 +181,7 @@ pub fn file_select_action(
 
     match operation {
         FileSelectOperation::SaveProjectAs => Some(Action::File(FileAction::Save { path: first })),
+        FileSelectOperation::SaveProjectCopy => Some(Action::File(FileAction::SaveCopy { path: first })),
         FileSelectOperation::ImportReferences => {
             Some(Action::Pipeline(PipelineAction::Import { paths: paths.iter().map(PathBuf::from).collect() }))
         }
@@ -197,7 +198,7 @@ pub fn file_select_action(
     }
 }
 
-fn applied_action(melyth: &mut MelythEngine, action: Action) -> bool {
+pub fn applied_action(melyth: &mut MelythEngine, action: Action) -> bool {
     let applied = melyth.engine.apply_action(action).is_ok();
 
     if applied {

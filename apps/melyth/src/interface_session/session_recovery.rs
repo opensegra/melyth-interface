@@ -8,6 +8,7 @@ use melyth_hosting::ffi_screen::session_recovery::{
 };
 use melyth_session::user_state::user_state_path;
 
+const STARTUP_FILE: &str = "startup.melyth";
 const RECOVERY_FOLDER: &str = "Recovery";
 const AUTO_SAVES_PATH: &str = "PreferencesFilePaths.use_auto_save_temporary_files";
 const AUTO_SAVE_MINUTES_PATH: &str = "PreferencesFilePaths.auto_save_time";
@@ -60,6 +61,14 @@ impl InterfaceSession {
         }
 
         Some(recovered)
+    }
+
+    pub(super) fn startup_file(&self) -> Option<PathBuf> {
+        self.recovery.folder.as_ref()?.parent().map(|folder| folder.join(STARTUP_FILE))
+    }
+
+    pub(super) fn keeps_user_files(&self) -> bool {
+        self.recovery.folder.is_some() && self.recovery.folder == recovery_folder()
     }
 
     fn auto_save_interval(&self) -> Option<Duration> {

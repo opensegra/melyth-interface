@@ -18,6 +18,12 @@ impl InterfaceSession {
         crate::host_menu_choices::open_help_url(url)
     }
 
+    pub(super) fn ran_session_operator(&mut self, operation: &PressedOperation) -> Option<bool> {
+        self.ran_recovery_operator(operation)
+            .or_else(|| self.ran_project_operator(operation))
+            .or_else(|| self.ran_repeat_operator(operation))
+    }
+
     pub fn run_operator(&mut self, operation: &PressedOperation) -> bool {
         self.run_operator_at(operation, None)
     }
@@ -54,7 +60,7 @@ impl InterfaceSession {
             return OperatorEventOutcome::finished_when(self.open_splash());
         }
 
-        if let Some(ran) = self.ran_recovery_operator(operation).or_else(|| self.ran_repeat_operator(operation)) {
+        if let Some(ran) = self.ran_session_operator(operation) {
             return OperatorEventOutcome::finished_when(ran);
         }
 
