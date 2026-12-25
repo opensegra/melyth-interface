@@ -11,7 +11,7 @@ use crate::hit_path::pressed_operation::PressedOperation;
 use crate::panels::brush_texture_template::{BRUSH_MASK_TEXTURE_FAMILY, BRUSH_TEXTURE_FAMILY};
 use crate::panels::data_block_template::{browse_path, browsed_family_of, template_key_of};
 use crate::panels::properties_content::PropertiesContent;
-use crate::region::melyth_region_content::{paint_settings_name, viewport_mode_of};
+use crate::region::melyth_region_content::{IMAGE_PAINT_SETTINGS, paint_settings_name, viewport_mode_of};
 use crate::region::melyth_region_data_blocks::choices_of;
 use crate::region::melyth_region_previews::{PropertiesPreview, preview_picture_id};
 use crate::region::palette_requests::named_data_block;
@@ -21,7 +21,7 @@ const TEXTURE_SLOTS: [(&str, &str); 2] =
     [(BRUSH_TEXTURE_FAMILY, "texture_slot"), (BRUSH_MASK_TEXTURE_FAMILY, "mask_texture_slot")];
 
 fn slot_path_of(engine: &dyn SnapshotReads, family: &str) -> Option<PropertyPath> {
-    let settings = paint_settings_name(viewport_mode_of(engine))?;
+    let settings = paint_settings_name(viewport_mode_of(engine)).unwrap_or(IMAGE_PAINT_SETTINGS);
     let (_, slot) = TEXTURE_SLOTS.iter().find(|(listed, _)| *listed == family)?;
 
     PropertyPath::parse(&format!("scene.tool_settings.{settings}.brush.{slot}.texture")).ok()

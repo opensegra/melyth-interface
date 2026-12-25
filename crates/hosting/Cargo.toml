@@ -135,6 +135,10 @@ name = "hosting_region_properties_physics_lists"
 path = "tests/hosting/region_properties/physics_lists.rs"
 
 [[test]]
+name = "hosting_region_properties_image_paint_panels"
+path = "tests/hosting/region_properties/image_paint_panels.rs"
+
+[[test]]
 name = "hosting_region_properties_unified_paint_owner"
 path = "tests/hosting/region_properties/unified_paint_owner.rs"
 

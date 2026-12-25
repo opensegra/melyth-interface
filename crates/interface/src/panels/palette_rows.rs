@@ -8,6 +8,8 @@ use crate::fields::panel_field::PanelField;
 use crate::hit_path::pressed_operation::PressedOperation;
 use crate::panels::panel_row::PanelRow;
 
+pub const PAINT_CURVE_FAMILY: &str = "paint_curve";
+pub const PAINT_CURVE_NAME_PATH: &str = "paint_curve_block.name";
 pub const PALETTE_FAMILY: &str = "palette";
 pub const PALETTE_NAME_PATH: &str = "palette_block.name";
 pub const PALETTE_SORT_PATH: &str = "palette_block.sort_by";

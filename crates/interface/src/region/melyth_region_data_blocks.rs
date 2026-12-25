@@ -1,6 +1,6 @@
 use crate::hit_path::pressed_operation::PressedOperation;
 use crate::panels::data_block_template::{browse_path, browsed_family_of, new_family_of, unlinked_family_of};
-use crate::panels::palette_rows::PALETTE_FAMILY;
+use crate::panels::palette_rows::{PAINT_CURVE_FAMILY, PALETTE_FAMILY};
 use crate::panels::properties_content::PropertiesContent;
 use melyth_action_values::assets::library::data::block_key::DataBlockKind;
 use melyth_action_values::document::part::id::PartId;
@@ -65,12 +65,6 @@ pub fn add_data_block_choices(
     push_family(content, WORLD_FAMILY, choices_of(engine, DataBlockKind::World), world.map(|found| found.id));
     push_family(content, SCENE_FAMILY, choices_of(engine, DataBlockKind::Scene), scene.map(|found| found.id));
     push_family(content, VIEW_LAYER_FAMILY, layers, active_layer);
-    push_family(
-        content,
-        PALETTE_FAMILY,
-        choices_of(engine, DataBlockKind::Palette),
-        engine.active_palette().map(|palette| palette.id.0),
-    );
 
     if let Some(found) = world {
         content.data_block_names.push((WORLD_FAMILY.to_owned(), format!("worlds[\"{}\"].name", quoted(&found.name))));
@@ -104,6 +98,7 @@ pub fn data_block_operator_request(operation: &PressedOperation) -> Option<Actio
             VIEW_LAYER_FAMILY => Some(Action::Data(DataAction::AddViewLayer { kind: Default::default() })),
             ANNOTATION_FAMILY => Some(new_annotation_action(AnnotationSubject::Scene)),
             PALETTE_FAMILY => Some(Action::Paint(PaintAction::NewPalette)),
+            PAINT_CURVE_FAMILY => Some(Action::Paint(PaintAction::NewPaintCurve)),
             LINE_STYLE_FAMILY => Some(Action::Data(DataAction::NewFreestyleLineStyle)),
             LINE_STYLE_TEXTURE_FAMILY => Some(Action::Data(DataAction::NewLineStyleTexture)),
             _ => None,
@@ -116,6 +111,7 @@ pub fn data_block_operator_request(operation: &PressedOperation) -> Option<Actio
         }
         WORLD_FAMILY => Some(Action::MeshData(MeshDataAction::SetSceneWorld { world: None })),
         PALETTE_FAMILY => Some(Action::Paint(PaintAction::ChoosePalette { name: None })),
+        PAINT_CURVE_FAMILY => Some(Action::Paint(PaintAction::ChoosePaintCurve { name: None })),
         ANNOTATION_FAMILY => Some(unlinked_annotation_action(AnnotationSubject::Scene)),
         SCENE_FAMILY => Some(Action::Data(DataAction::DeleteScene { scene: None })),
         VIEW_LAYER_FAMILY => Some(Action::Data(DataAction::RemoveViewLayer { index: None })),

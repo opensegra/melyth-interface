@@ -17,6 +17,8 @@ use melyth_screen_values::screen_layout::properties_context_path::{
 };
 use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
 
+pub mod image_paint_content;
+
 pub mod melyth_region_brush_subject;
 
 pub mod melyth_region_content;

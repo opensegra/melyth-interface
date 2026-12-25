@@ -15,7 +15,7 @@ use crate::panels::list_box_node::list_node;
 use crate::panels::list_side_buttons::{is_list_button, list_side_column, list_with_side_column};
 use crate::panels::list_site::{ListSite, list_of_key};
 use crate::panels::node_view_rows::{node_view_rows, panel_input_of, whole_node_rows};
-use crate::panels::palette_rows::PALETTE_FAMILY;
+use crate::panels::palette_rows::{PAINT_CURVE_FAMILY, PALETTE_FAMILY};
 use crate::panels::panel_definition::PanelDefinition;
 use crate::panels::panel_row::PanelRow;
 use crate::panels::panel_tables::panels_of_tab;
@@ -29,13 +29,12 @@ const SHAPE_KEY_LIST: &str = "shape_keys";
 const SHAPE_KEY_TITLE: &str = "Shape Keys";
 const BONE_CONSTRAINTS_TAB: &str = "bone_constraints";
 const STRIP_MODIFIERS_TAB: &str = "stripModifier";
-const PANEL_TEMPLATES: [(&str, &str, &str, &str); 6] = [
+const PANEL_TEMPLATES: [(&str, &str, &str, &str); 5] = [
     ("CLIP_PT_annotation", "annotation", "AnnotationOwner", "annotation"),
     ("IMAGE_PT_annotation", "annotation", "AnnotationOwner", "annotation"),
     ("NODE_PT_annotation", "node_annotation", "AnnotationOwner", "annotation"),
     ("SEQUENCER_PT_annotation", "annotation", "AnnotationOwner", "annotation"),
     ("VIEW3D_PT_grease_pencil", "annotation", "AnnotationOwner", "annotation"),
-    ("VIEW3D_PT_tools_brush_stroke", "paint_curve", "Brush", "paint_curve"),
 ];
 const BOUND_TEMPLATES: [(&str, &str, &str, &str, &str); 7] = [
     ("DATA_PT_camera_background_image", "source", "image", "CameraBackgroundImage", "image"),
@@ -46,7 +45,12 @@ const BOUND_TEMPLATES: [(&str, &str, &str, &str, &str); 7] = [
     ("DATA_PT_font", "Bold & Italic", "font", "Curve", "font_bold_italic"),
     ("PARTICLE_PT_context_particles", "", "particle", "ParticleSystem", "settings"),
 ];
-const PALETTE_PANELS: [&str; 2] = ["VIEW3D_PT_tools_brush_swatches", "IMAGE_PT_paint_swatches"];
+const BRUSH_BLOCK_PANELS: [(&str, &str); 4] = [
+    ("VIEW3D_PT_tools_brush_swatches", PALETTE_FAMILY),
+    ("IMAGE_PT_paint_swatches", PALETTE_FAMILY),
+    ("VIEW3D_PT_tools_brush_stroke", PAINT_CURVE_FAMILY),
+    ("IMAGE_PT_paint_stroke", PAINT_CURVE_FAMILY),
+];
 const LINKED_COLLECTION_TEMPLATES: [(&str, &str); 2] = [
     ("OBJECT_PT_light_linking", "light_linking.receiver_collection"),
     ("OBJECT_PT_shadow_linking", "light_linking.blocker_collection"),
@@ -399,18 +403,17 @@ impl Expansion<'_> {
                     });
 
                 let bound = bound_template_of(self.panel_id, self.previous_word.as_deref());
+                let brush_block = BRUSH_BLOCK_PANELS.iter().find(|(panel, _)| *panel == self.panel_id);
                 let (template_family, name_path) = match bound.or_else(|| PANEL_MAP.get(self.panel_id).copied()) {
                     Some((key, owner, identifier)) => {
                         (key, content.root_of(family, owner).map(|root| format!("{root}.{identifier}.name")))
                     }
-                    None if PALETTE_PANELS.contains(&self.panel_id) => {
-                        (PALETTE_FAMILY, content.data_block_name_of(PALETTE_FAMILY).map(str::to_owned))
-                    }
-                    None => match LINKED_MAP.get(self.panel_id).copied() {
-                        Some(pointer) => {
+                    None => match (brush_block, LINKED_MAP.get(self.panel_id).copied()) {
+                        (Some((_, block)), _) => (*block, content.data_block_name_of(block).map(str::to_owned)),
+                        (None, Some(pointer)) => {
                             (LINKED_COLLECTION_FAMILY, content.data_block_name_of(pointer).map(str::to_owned))
                         }
-                        None => (family, content.data_block_name_of(family).map(str::to_owned)),
+                        (None, None) => (family, content.data_block_name_of(family).map(str::to_owned)),
                     },
                 };
 

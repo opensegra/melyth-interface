@@ -64,6 +64,12 @@ pub fn shown_sidebar_tab(snapshot: &ImageEditorSnapshot, settings: &ImageAreaSet
     chosen.or_else(|| tabs.first().copied()).unwrap_or(SidebarTab::Tool)
 }
 
+pub fn hosts_paint_panels(snapshot: &ImageEditorSnapshot, settings: &ImageAreaSettings) -> bool {
+    !snapshot.is_uv_editor
+        && shown_sidebar_tab(snapshot, settings) == SidebarTab::Tool
+        && settings.mode(snapshot.in_texture_paint) == ImageEditorMode::Paint
+}
+
 fn tab_column(sidebar: PointRect) -> PointRect {
     let width = TAB_COLUMN_POINTS.min(sidebar.width);
 
@@ -151,7 +157,7 @@ pub fn lay_out_sidebar(painter: &mut ImageEditorPainter<'_>, sidebar: PointRect,
         return 0.0;
     }
 
-    let content = shown_sidebar_content(inputs);
+    let content = (!hosts_paint_panels(inputs.snapshot, inputs.settings)).then(|| shown_sidebar_content(inputs));
     let body = sidebar_body(sidebar);
 
     painter.push_flat_box(sidebar, sidebar_back());
@@ -164,7 +170,8 @@ pub fn lay_out_sidebar(painter: &mut ImageEditorPainter<'_>, sidebar: PointRect,
     painter.push_clip(sidebar);
     place_tabs(painter, sidebar, inputs);
 
-    let content_height_points = place_panels(painter, content, body, inputs.scroll_points);
+    let content_height_points =
+        content.map_or(0.0, |content| place_panels(painter, content, body, inputs.scroll_points));
 
     painter.pop_clip();
 

@@ -5,14 +5,21 @@ use melyth_actions::operator_ids::Action;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 
-use crate::panels::data_block_template::browsed_family_of;
+use crate::panels::data_block_template::{browse_path, browsed_family_of};
 use crate::panels::palette_rows::{
     PALETTE_FAMILY, PALETTE_NAME_PATH, PALETTE_SORT_PATH, PaletteContent, swatch_index_of, swatch_path,
 };
 use crate::panels::properties_content::PropertiesContent;
+use crate::region::melyth_region_data_blocks::choices_of;
 
 pub fn add_palette(engine: &dyn SnapshotReads, content: &mut PropertiesContent) {
-    let Some(palette) = engine.active_palette() else { return };
+    let chosen = engine.active_palette();
+    let shown = chosen.map_or(ShownValue::Missing, |palette| ShownValue::Choice(palette.id.0.to_string()));
+
+    content.local_values.push((browse_path(PALETTE_FAMILY), shown));
+    content.data_block_choices.push((PALETTE_FAMILY.to_owned(), choices_of(engine, DataBlockKind::Palette)));
+
+    let Some(palette) = chosen else { return };
 
     content.palette = Some(PaletteContent { colour_count: palette.colors.len(), active_colour: palette.active_color });
     content.data_block_names.push((PALETTE_FAMILY.to_owned(), PALETTE_NAME_PATH.to_owned()));

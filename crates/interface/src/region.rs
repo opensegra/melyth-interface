@@ -30,6 +30,7 @@ pub mod melyth_region_texture_users;
 pub mod melyth_region_widgets;
 pub mod modifier_panel_commands;
 pub mod navigation_chrome;
+pub mod paint_curve_requests;
 pub mod palette_requests;
 pub mod panel_engine_reads;
 pub mod path_key_quoting;

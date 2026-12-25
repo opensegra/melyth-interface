@@ -30,7 +30,7 @@ use melyth_interface::viewport_chrome::slot_lists::{
 };
 use melyth_interface::viewport_chrome::viewport_panels_snapshot::ViewportPanelsSnapshot;
 use melyth_interface::viewport_chrome::viewport_popup::table_popups_of;
-use melyth_interface::viewport_chrome::viewport_popup_kind::{IMAGE_PAINT_TILING, IMAGE_PAINT_TILING_TAB};
+use melyth_interface::viewport_chrome::viewport_popup_kind::{IMAGE_PAINT_PANELS_TAB, IMAGE_PAINT_TILING};
 
 const TOOL_TAB: &str = "tool";
 
@@ -179,7 +179,7 @@ pub fn insert_table_layouts(
         panels.values.insert(IMAGE_PAINT_MODE_PATH.to_owned(), paint_mode);
         insert_texture_masking(panels, engine, &content);
 
-        let tiling = panels_of_tab(IMAGE_PAINT_TILING_TAB, &content);
+        let tiling = panels_of_tab(IMAGE_PAINT_PANELS_TAB, &content);
         let layout = table_layout_of(
             &tiling,
             Some(&[IMAGE_PAINT_TILING.panel_id]),

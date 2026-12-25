@@ -1,5 +1,6 @@
 use crate::ffi_host::melyth_engine::{HostedEngine, MelythEngine};
 use crate::ffi_viewport_chrome::melyth_viewport_chrome_snapshot::melyth_viewport_tool_header_glue::live_header_rows;
+use crate::interface_region_content::melyth_region_properties::image_paint_content::image_paint_content_of;
 use glam::Vec2;
 use melyth_action_values::grease_pencil::image::data::ImageId;
 use melyth_action_values::grease_pencil::image::data::ImageSource;
@@ -19,12 +20,11 @@ use melyth_interface::image_editor::image_editor_snapshot::{
     ImageEditorSnapshot, ImageEntry, MaskShown, PaintHeaderRow, SnapshotRequest,
 };
 use melyth_interface::image_editor::melyth_image_editor_snapshot::{
-    COMPOSITING_WORKSPACE, RENDERING_WORKSPACE, TEXTURE_PAINT_TOOL_PANELS, active_paint_tool, clones_from_image,
-    image_details, image_metadata_shown, image_views_shown, mask_shown, node_gizmo_of, paint_popovers,
-    render_slots_shown, sampled, scopes_of, shown_field_of, shown_line_histogram, shown_picture, uv_layout_request,
-    uv_meshes_of, uv_sculpt_shown, uv_tools_shown,
+    COMPOSITING_WORKSPACE, RENDERING_WORKSPACE, active_paint_tool, clones_from_image, image_details,
+    image_metadata_shown, image_views_shown, mask_shown, node_gizmo_of, paint_popovers, render_slots_shown, sampled,
+    scopes_of, shown_field_of, shown_line_histogram, shown_picture, uv_layout_request, uv_meshes_of, uv_sculpt_shown,
+    uv_tools_shown,
 };
-use melyth_interface::image_editor::tool_panels::TOOL_PANELS_TAB;
 use melyth_interface::region::annotation_panel::annotation_panel_shown;
 use melyth_interface::region::annotation_rows::AnnotationSubject;
 use melyth_interface::region::live_property_reading::live_property_of;
@@ -108,14 +108,8 @@ pub fn apply_image_editor_typed(
 pub fn refresh_image_editor_tool_panels(engine: &dyn SnapshotReads, region: &mut ImageEditorRegion, revision: u64) {
     let Some(panels) = region.tool_panels_mut() else { return };
 
-    let part = engine.active_part();
-    let mut content =
-        crate::interface_region_content::melyth_region_properties::melyth_region_content::properties_content_of(
-            engine, part, None,
-        );
+    let content = image_paint_content_of(engine);
 
-    content.tables.retain(|(tab, _)| tab != TOOL_PANELS_TAB);
-    content.tables.push((TOOL_PANELS_TAB.to_owned(), TEXTURE_PAINT_TOOL_PANELS.to_owned()));
     panels.adopt_content(&content);
 
     if panels.needs_values(revision) {
