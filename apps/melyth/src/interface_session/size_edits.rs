@@ -26,17 +26,17 @@ impl InterfaceSession {
         }
 
         let snapshot = self.melyth.engine.published_snapshot();
-        let start = self
-            .melyth
-            .views
-            .get(&place.view)
-            .and_then(|view| size_edit_start(&*snapshot, operator, &view.view_projection(), view.pixels_per_point));
-        let Some(start) = start else { return false };
-
         let pixel = Vec2::new(place.pixel.0 as f32, place.pixel.1 as f32);
-        let mut began = false;
+        let mut began = None;
 
-        self.melyth.with_session(place.view, |view, session| began = view.begin_size_edit(session, start, pixel));
+        self.melyth.with_session(place.view, |view, session| {
+            let frame = view.size_edit_frame(session, operator, pixel);
+            let start = size_edit_start(&*snapshot, operator, frame.as_ref(), view.pixels_per_point);
+
+            began = start.map(|start| view.begin_size_edit(session, (start, frame), pixel));
+        });
+
+        let Some(began) = began else { return false };
 
         if !began {
             self.entry.hosts.info_log.record(InfoReportKind::Error, NOT_OVER_THE_SURFACE);
@@ -60,7 +60,9 @@ impl InterfaceSession {
             RegionEvent::PointerMoved { point, modifiers } => {
                 let Some(pixel) = self.gizmo_pixel_of(view_id, *point) else { return true };
 
-                self.melyth.with_session(view_id, |view, _| view.follow_size_edit(pixel, modifiers.shift));
+                let held = (modifiers.shift, modifiers.control);
+
+                self.melyth.with_session(view_id, |view, session| view.follow_size_edit(session, pixel, held));
             }
             RegionEvent::PointerPressed { button: LogicalPointerButton::Primary, .. } if confirms_on_release => {}
             RegionEvent::PointerPressed { button: LogicalPointerButton::Primary, .. } => {
@@ -104,6 +106,10 @@ impl InterfaceSession {
 
         if open.edit.is_precise_with_shift() {
             hints.push(StatusHint::from_pair("shift", "Precision Mode"));
+        }
+
+        if open.edit.samples_with_control() {
+            hints.push(StatusHint::from_pair("ctrl", "Sample Detail Size"));
         }
 
         Some(hints)

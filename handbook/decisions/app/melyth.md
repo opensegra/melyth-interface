@@ -12837,11 +12837,11 @@ The reference writes the minimum distance while the pointer moves; here the stat
 confirm. The dots that show the distance reach at most 64 from the centre, where the reference allows 300, to bound the draw. Return
 also confirms the minimum distance.
 
-R is bound to both Sculpt edits, the detail first. The interface asks whether Dyntopo is on before it takes that binding, because the
-engine calls the detail edit available in all of Sculpt mode and R would never reach the voxel size.
+R is bound to both Sculpt edits, the detail first. The engine calls the detail edit available only with Dyntopo on, so R reaches the
+voxel size without it.
 
-The engine's issue #3099 holds what it lacks: the grid previews of the voxel size and the detail, and sampling the detail
-with Ctrl. The bounding box is the shown one, with its modifiers, because the snapshot has no other.
+When the edit starts the engine gives one frame: the seen face of the mesh's own bounding box, or the triangle under the pointer.
+The grid is drawn from that frame and the value being edited. Ctrl sets the detail to the average edge length under the pointer.
 
 **Proved by** `the_voxel_size_edit_starts_from_the_mesh_and_the_face_seen`,
 `the_detail_size_edit_needs_dynamic_topology`, `the_minimum_distance_edit_is_only_for_the_density_brush` and the unit tests of the first two files: written, not yet run.

@@ -1,19 +1,16 @@
-use glam::{Mat3, Mat4, Vec3};
-use melyth_action_values::document::part::id::PartId;
+use glam::Mat4;
 use melyth_action_values::document::property_scope::PropertyScope;
 use melyth_action_values::io::export::property::{PropertyPath, PropertyValue};
 use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::rigging::animated_owner::AnimatedOwner;
-use melyth_action_values::rigging::object::kind::ObjectMode;
 use melyth_action_values::rigging::unit_settings::UnitSettings;
-use melyth_action_values::sculpt_paint::brush::common_choices::BrushCurvesSculptBrushType;
 use melyth_action_values::sculpt_paint::choices::SculptDetailTypeMethod;
 use melyth_action_values::sculpt_paint::modes::PaintMode;
 use melyth_action_values::unit_text::length_text;
 use melyth_actions::data::DataAction;
 use melyth_actions::operator_ids::Action;
+use melyth_engine_session::size_edit_frame::{SizeEditFrame, SizeEditKind};
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_engine_session::view_projection::ViewProjection;
 
 const MOST_GRID_LINES: f64 = 500.0;
 const SMALLEST_VOXEL_METRES: f64 = 0.0001;
@@ -120,7 +117,15 @@ impl SizeEdit {
         };
 
         self.last_x_pixels = x_pixels;
-        self.current = unclamped.max(self.start.range[0]).min(self.start.range[1]);
+        self.take_size(unclamped);
+    }
+
+    pub fn take_size(&mut self, size: f64) {
+        self.current = size.max(self.start.range[0]).min(self.start.range[1]);
+    }
+
+    pub fn samples_with_control(&self) -> bool {
+        self.start.operator == OperatorId::SCULPT_DYNTOPO_DETAIL_SIZE_EDIT
     }
 
     pub fn status_text(&self) -> String {
@@ -143,45 +148,13 @@ impl SizeEdit {
     }
 }
 
-fn numbers_at(snapshot: &dyn SnapshotReads, path: &str) -> Option<Vec3> {
-    let numbers = snapshot.property_reading(&PropertyPath::parse(path).ok()?)?.value?.as_floats()?;
-    let [x, y, z] = numbers[..] else { return None };
-
-    Some(Vec3::new(x as f32, y as f32, z as f32))
-}
-
-fn own_extents(snapshot: &dyn SnapshotReads, part: PartId, object_to_world: Mat4) -> Option<Vec3> {
-    let object = snapshot.animated_owner_path(AnimatedOwner::Object(part))?;
-    let dimensions = numbers_at(snapshot, &format!("{object}.dimensions"))?;
-    let scale = object_to_world.to_scale_rotation_translation().0.abs();
-    let unscaled = Vec3::select(scale.cmpgt(Vec3::ZERO), dimensions / scale, Vec3::ZERO);
-
-    Some(unscaled)
-}
-
-pub fn largest_voxel_metres(extents: Vec3, toward_viewer: Vec3) -> f64 {
-    let facing = toward_viewer.abs();
-    let (first, second) = if facing.x >= facing.y && facing.x >= facing.z {
-        (extents.y, extents.z)
-    } else if facing.y >= facing.z {
-        (extents.x, extents.z)
-    } else {
-        (extents.x, extents.y)
-    };
-
-    f64::from(first.max(second)) * 0.5
-}
-
-fn voxel_size_start(snapshot: &dyn SnapshotReads, view: &ViewProjection) -> Option<SizeEditStart> {
+fn voxel_size_start(snapshot: &dyn SnapshotReads, frame: &SizeEditFrame) -> Option<SizeEditStart> {
     let part = snapshot.active_part()?;
     let mesh = snapshot.object_facts(part)?.mesh?;
     let mesh_path = snapshot.animated_owner_path(AnimatedOwner::Mesh(mesh))?;
     let path = PropertyPath::parse(&format!("{mesh_path}.remesh_voxel_size")).ok()?;
     let stored = snapshot.property_reading(&path)?.value?.as_float()?;
-    let object_to_world = snapshot.world_matrix(part)?;
-    let world_to_object = Mat3::from_mat4(object_to_world.inverse());
-    let toward_viewer = world_to_object * (view.camera.rotation() * Vec3::Z);
-    let largest = largest_voxel_metres(own_extents(snapshot, part, object_to_world)?, toward_viewer);
+    let largest = f64::from(frame.largest_voxel_size()?);
     let finest = largest / MOST_GRID_LINES;
     let range = [finest.max(SMALLEST_VOXEL_METRES), largest];
 
@@ -264,35 +237,22 @@ fn minimum_distance_start(snapshot: &dyn SnapshotReads, pixels_per_point: f32) -
     })
 }
 
-pub fn size_edit_polls(snapshot: &dyn SnapshotReads, operator: OperatorId) -> bool {
-    let mode = snapshot.mode_facts().mode;
-
+pub fn framed_size(operator: OperatorId) -> Option<SizeEditKind> {
     match operator {
-        OperatorId::SCULPT_DYNTOPO_DETAIL_SIZE_EDIT => {
-            mode == ObjectMode::Sculpt && snapshot.tool_mode_facts().dynamic_topology
-        }
-        OperatorId::SCULPT_CURVES_MIN_DISTANCE_EDIT => {
-            mode == ObjectMode::SculptCurves
-                && snapshot
-                    .active_brush(PaintMode::SculptCurves)
-                    .is_some_and(|brush| brush.common.curves_sculpt_brush_type == BrushCurvesSculptBrushType::Density)
-        }
-        _ => true,
+        OperatorId::OBJECT_VOXEL_SIZE_EDIT => Some(SizeEditKind::VoxelSize),
+        OperatorId::SCULPT_DYNTOPO_DETAIL_SIZE_EDIT => Some(SizeEditKind::DetailSize),
+        _ => None,
     }
 }
 
 pub fn size_edit_start(
     snapshot: &dyn SnapshotReads,
     operator: OperatorId,
-    view: &ViewProjection,
+    frame: Option<&SizeEditFrame>,
     pixels_per_point: f32,
 ) -> Option<SizeEditStart> {
-    if !size_edit_polls(snapshot, operator) {
-        return None;
-    }
-
     match operator {
-        OperatorId::OBJECT_VOXEL_SIZE_EDIT => voxel_size_start(snapshot, view),
+        OperatorId::OBJECT_VOXEL_SIZE_EDIT => voxel_size_start(snapshot, frame?),
         OperatorId::SCULPT_DYNTOPO_DETAIL_SIZE_EDIT => detail_size_start(snapshot),
         OperatorId::SCULPT_CURVES_MIN_DISTANCE_EDIT => minimum_distance_start(snapshot, pixels_per_point),
         _ => None,
@@ -369,12 +329,15 @@ mod tests {
     }
 
     #[test]
-    fn the_largest_voxel_is_half_the_longer_side_of_the_face_seen() {
-        let extents = Vec3::new(2.0, 4.0, 6.0);
+    fn a_sampled_size_stays_in_the_range() {
+        let motion = SizeMotion::Linear { change_per_pixel: DETAIL_PER_PIXEL };
+        let mut edit = SizeEdit::started(start(motion, 10.0, [1.0, 500.0]), 0.0);
 
-        assert_eq!(largest_voxel_metres(extents, Vec3::X), 3.0);
-        assert_eq!(largest_voxel_metres(extents, Vec3::NEG_Y), 3.0);
-        assert_eq!(largest_voxel_metres(extents, Vec3::new(0.1, 0.2, -0.9)), 2.0);
+        edit.take_size(120.0);
+        assert_size(&edit, 120.0);
+
+        edit.take_size(9000.0);
+        assert_size(&edit, 500.0);
     }
 
     #[test]

@@ -1,11 +1,14 @@
 use glam::{Vec2, Vec3};
+use melyth_action_values::operator_connection::OperatorId;
 use melyth_engine_session::engine_session_error::EngineSessionError;
+use melyth_engine_session::size_edit_frame::SizeEditFrame;
 use melyth_engine_session::view_projection::ViewProjection;
 use melyth_render::renderer_core_viewport_new::renderer::{MarkerShape, ScreenMarker, ToolOverlay};
 use melyth_render::view_engine_session::ViewEngineSession;
+use melyth_render_core::gpu_core::vertex_layouts::LineVertex;
 
 use crate::ffi_view::view::view_core::View;
-use crate::size_edit::{DottedBrush, SizeEdit, SizeEditStart};
+use crate::size_edit::{DottedBrush, SizeEdit, SizeEditStart, framed_size};
 
 const DOT_RADIUS_POINTS: f32 = 1.5;
 const DOT_GREY: f32 = 0.9;
@@ -13,6 +16,8 @@ const DOT_LIFT_METRES: f32 = 0.0001;
 const MOST_DOTS_FROM_CENTRE: f32 = 64.0;
 const FADING_PIXELS: f32 = 20.0;
 const RING_COLOR: [f32; 4] = [1.0, 1.0, 1.0, 0.9];
+const PREVIEW_GREY: f32 = 0.9;
+const OUTLINE_ALPHA: f32 = 0.8;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct DottedSurface {
@@ -25,6 +30,7 @@ pub struct DottedSurface {
 pub struct OpenSizeEdit {
     pub edit: SizeEdit,
     pub dotted_surface: Option<DottedSurface>,
+    pub frame: Option<SizeEditFrame>,
 }
 
 fn dotted_surface_of(brush: DottedBrush, (world_point, world_normal): (Vec3, Vec3)) -> DottedSurface {
@@ -69,8 +75,37 @@ fn surface_dots(surface: &DottedSurface, spacing: f32, view: &ViewProjection) ->
         .collect()
 }
 
+fn preview_vertices(lines: &[(Vec3, Vec3)], alpha: f32) -> impl Iterator<Item = LineVertex> + '_ {
+    let color = [PREVIEW_GREY, PREVIEW_GREY, PREVIEW_GREY, alpha];
+
+    lines.iter().flat_map(move |(start, end)| [LineVertex::new(*start, color), LineVertex::new(*end, color)])
+}
+
+fn frame_overlay(frame: &SizeEditFrame, chosen: f32) -> ToolOverlay {
+    let preview = frame.preview(chosen);
+    let front_lines = preview_vertices(&preview.outline, OUTLINE_ALPHA)
+        .chain(preview_vertices(&preview.grid, preview.grid_alpha))
+        .collect();
+
+    ToolOverlay { front_lines, ..ToolOverlay::default() }
+}
+
 impl View {
-    pub fn begin_size_edit(&mut self, session: &mut dyn ViewEngineSession, start: SizeEditStart, pixel: Vec2) -> bool {
+    pub fn size_edit_frame(
+        &self,
+        session: &mut dyn ViewEngineSession,
+        operator: OperatorId,
+        pixel: Vec2,
+    ) -> Option<SizeEditFrame> {
+        session.size_edit_frame(self.view_projection(), framed_size(operator)?, (pixel, self.pixels_per_point))
+    }
+
+    pub fn begin_size_edit(
+        &mut self,
+        session: &mut dyn ViewEngineSession,
+        (start, frame): (SizeEditStart, Option<SizeEditFrame>),
+        pixel: Vec2,
+    ) -> bool {
         self.sync(session);
 
         let dotted_surface = match start.dotted_brush {
@@ -83,14 +118,32 @@ impl View {
             None => None,
         };
 
-        self.size_edit = Some(OpenSizeEdit { edit: SizeEdit::started(start, f64::from(pixel.x)), dotted_surface });
+        let edit = SizeEdit::started(start, f64::from(pixel.x));
+
+        self.size_edit = Some(OpenSizeEdit { edit, dotted_surface, frame });
 
         true
     }
 
-    pub fn follow_size_edit(&mut self, pixel: Vec2, slow: bool) {
-        if let Some(open) = self.size_edit.as_mut() {
+    pub fn follow_size_edit(
+        &mut self,
+        session: &mut dyn ViewEngineSession,
+        pixel: Vec2,
+        (slow, sampling): (bool, bool),
+    ) {
+        let projection = self.view_projection();
+        let Some(open) = self.size_edit.as_mut() else { return };
+
+        if !(sampling && open.edit.samples_with_control()) {
             open.edit.move_to(f64::from(pixel.x), slow);
+
+            return;
+        }
+
+        let sampled = open.frame.and_then(|frame| frame.sampled_detail(session.average_edge_at(projection, pixel)?));
+
+        if let Some(detail) = sampled {
+            open.edit.take_size(f64::from(detail));
         }
     }
 
@@ -111,6 +164,11 @@ impl View {
 
     pub fn size_edit_overlay(&self, view: &ViewProjection) -> Option<ToolOverlay> {
         let open = self.size_edit.as_ref()?;
+
+        if let Some(frame) = &open.frame {
+            return Some(frame_overlay(frame, open.edit.current() as f32));
+        }
+
         let surface = open.dotted_surface.as_ref()?;
         let ring = ScreenMarker {
             center: surface.brush.curves_to_world.transform_point3(surface.point),
@@ -130,6 +188,7 @@ impl View {
 mod tests {
     use glam::Mat4;
     use melyth_actions::render_gpu_core::OrbitCamera;
+    use melyth_engine_session::size_edit_frame::SizeEditShape;
 
     use super::*;
 
@@ -164,6 +223,17 @@ mod tests {
 
             assert!(pixel.distance(centre) <= 51.0);
         }
+    }
+
+    #[test]
+    fn the_preview_draws_the_outline_and_the_grid_of_the_value_being_edited() {
+        let corners = [Vec3::ZERO, Vec3::X, Vec3::X + Vec3::Y, Vec3::Y];
+        let frame = SizeEditFrame { object_to_world: Mat4::IDENTITY, shape: SizeEditShape::VoxelFace { corners } };
+        let coarse = frame_overlay(&frame, 0.25).front_lines;
+        let fine = frame_overlay(&frame, 0.1).front_lines;
+
+        assert_eq!(coarse[..8], fine[..8], "the outline stays");
+        assert!(fine.len() > coarse.len());
     }
 
     #[test]

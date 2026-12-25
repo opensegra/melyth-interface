@@ -1,3 +1,4 @@
+use glam::Vec2;
 use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::sculpt_paint::brush::common_choices::BrushCurvesSculptBrushType;
 use melyth_actions::actions_physics::curves_sculpt_action::CurvesSculptAction;
@@ -7,9 +8,12 @@ use melyth_actions::object::object_add_actions::object_add_action::ObjectAddActi
 use melyth_actions::operator_ids::Action;
 use melyth_actions::render_gpu_core::OrbitCamera;
 use melyth_application::action_composition::apply_action;
+use melyth_application::engine_session::ApplicationSession;
+use melyth_application::operation_table::availability;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
+use melyth_engine_session::stroke_session::StrokeSession;
 use melyth_engine_session::view_projection::ViewProjection;
-use melyth_interface_orchestrator::size_edit::{SizeEditStart, size_edit_polls, size_edit_start};
+use melyth_interface_orchestrator::size_edit::{SizeEditStart, framed_size, size_edit_start};
 use melyth_operators::select_core::engine::engine_core::Engine;
 
 use crate::traced_property_edits::{startup_engine, user_context};
@@ -20,10 +24,18 @@ fn perform(engine: &mut Engine, action: Action) {
     apply_action(engine, user_context(), action).unwrap_or_else(|error| panic!("{}: {error}", error.kind()));
 }
 
+fn polls(engine: &mut Engine, operator: OperatorId) -> bool {
+    availability(engine, operator).is_some_and(|readiness| readiness.is_ready())
+}
+
 fn started(engine: &mut Engine, operator: OperatorId) -> Option<SizeEditStart> {
     let view = ViewProjection { camera: OrbitCamera::startup(), width_pixels: 1000.0, height_pixels: 800.0 };
 
-    size_edit_start(&*engine.published_snapshot(), operator, &view, 2.0)
+    let frame = framed_size(operator).and_then(|kind| {
+        ApplicationSession::for_user(engine).size_edit_frame(view, kind, (Vec2::new(500.0, 400.0), 2.0))
+    });
+
+    size_edit_start(&*engine.published_snapshot(), operator, frame.as_ref(), 2.0)
 }
 
 #[test]
@@ -46,11 +58,8 @@ fn the_detail_size_edit_needs_dynamic_topology() {
 
     perform(&mut engine, Action::Object(ObjectAction::ToggleSculptMode));
 
-    let polls = |engine: &mut Engine, operator| size_edit_polls(&*engine.published_snapshot(), operator);
-
     assert!(!polls(&mut engine, OperatorId::SCULPT_DYNTOPO_DETAIL_SIZE_EDIT));
     assert!(polls(&mut engine, OperatorId::OBJECT_VOXEL_SIZE_EDIT));
-    assert_eq!(started(&mut engine, OperatorId::SCULPT_DYNTOPO_DETAIL_SIZE_EDIT), None);
 
     perform(&mut engine, Action::Sculpt(SculptAction::DynamicTopologyToggle));
 
@@ -67,12 +76,13 @@ fn the_minimum_distance_edit_is_only_for_the_density_brush() {
     perform(&mut engine, Action::ObjectAdd(ObjectAddAction::AddEmptyHair { name: None }));
     perform(&mut engine, Action::CurvesSculpt(CurvesSculptAction::SculptmodeToggle));
 
-    assert_eq!(started(&mut engine, OperatorId::SCULPT_CURVES_MIN_DISTANCE_EDIT), None);
+    assert!(!polls(&mut engine, OperatorId::SCULPT_CURVES_MIN_DISTANCE_EDIT));
 
     perform(
         &mut engine,
         Action::CurvesSculpt(CurvesSculptAction::SetTool { tool: BrushCurvesSculptBrushType::Density }),
     );
+    assert!(polls(&mut engine, OperatorId::SCULPT_CURVES_MIN_DISTANCE_EDIT));
 
     let start = started(&mut engine, OperatorId::SCULPT_CURVES_MIN_DISTANCE_EDIT)
         .unwrap_or_else(|| panic!("a minimum distance edit"));
