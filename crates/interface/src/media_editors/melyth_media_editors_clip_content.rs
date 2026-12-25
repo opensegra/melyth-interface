@@ -3,6 +3,8 @@ use crate::media_editors::clip_canvas_snapshot::{
     ClipDopesheetStrip, ClipEditorView, ClipGraphCanvas, ClipGraphCurve, ClipGraphCurveKind, ClipGraphDisplayShown,
     ClipGraphKnot, ClipMarker, ClipMarkerDisplayShown, ClipPathPoint, ClipPlaneTrack, ClipTrack,
 };
+use crate::media_editors::clip_lens_reading::shown_lens_parts;
+use crate::media_editors::clip_stable_picture::{FramePixels, StableSampling, stabilized_pixels};
 use crate::media_editors::media_area_settings::{ClipPictureLook, MediaAreaFlag, MediaAreaSettings};
 use crate::media_editors::media_editor_snapshot::ContentNotice;
 use crate::region::clip_marker_rows::current_clip_frame;
@@ -16,6 +18,7 @@ use melyth_action_values::video_editing::dopesheet_rows::Coverage;
 use melyth_action_values::video_editing::tracking::movie_clip::MovieClip;
 use melyth_action_values::video_editing::tracking::movie_clip::MovieClipId;
 use melyth_action_values::video_editing::tracking_tracker_movie_clip_object::TrackingObject;
+use melyth_engine_session::clip_lens_view::ClipLensView;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_interface_draw::draw_list::PictureId;
 
@@ -44,6 +47,15 @@ fn picture_id_of(clip: MovieClipId, (clip_frame, load): (i32, u64), look: ClipPi
     let loaded = (framed ^ load).wrapping_mul(PICTURE_PRIME);
 
     PictureId((loaded ^ look_code(look)).wrapping_mul(PICTURE_PRIME))
+}
+
+fn stable_picture_id(picture: PictureId, stable: Option<StableSampling>) -> PictureId {
+    let Some(sampling) = stable else { return picture };
+
+    let mixed =
+        sampling.code_bits().into_iter().fold(picture.0, |code, bits| (code ^ bits).wrapping_mul(PICTURE_PRIME));
+
+    PictureId(mixed)
 }
 
 fn shown_display(display: &ClipMarkerDisplay) -> ClipMarkerDisplayShown {
@@ -198,7 +210,12 @@ pub fn pixel_in_look(pixel: &[f32], look: ClipPictureLook) -> [f32; 4] {
     [gray, gray, gray, pixel[3]]
 }
 
-pub fn clip_picture_pixels(engine: &dyn SnapshotReads, look: ClipPictureLook) -> Option<ClipPicturePixels> {
+pub fn clip_picture_pixels(
+    engine: &dyn SnapshotReads,
+    look: ClipPictureLook,
+    lens: &ClipLensView,
+    is_uploaded: impl Fn(PictureId) -> bool,
+) -> Option<ClipPicturePixels> {
     if look.muted {
         return None;
     }
@@ -206,10 +223,19 @@ pub fn clip_picture_pixels(engine: &dyn SnapshotReads, look: ClipPictureLook) ->
     let clip = engine.editors_movie_clip()?;
     let shown_clip_frame = current_clip_frame(engine, clip);
     let loaded = engine.clip_picture(clip.id, shown_clip_frame)?.ok()?;
-    let picture = picture_id_of(clip.id, (shown_clip_frame, loaded.load), look);
+    let stable = StableSampling::of(clip, lens);
+    let picture = stable_picture_id(picture_id_of(clip.id, (shown_clip_frame, loaded.load), look), stable);
+
+    if is_uploaded(picture) {
+        return None;
+    }
+
+    let source = FramePixels { rgba: loaded.rgba, width: loaded.width, height: loaded.height };
+    let stabilized = stable.map(|sampling| stabilized_pixels(source, sampling));
     let row_values = loaded.width.max(1) * 4;
-    let rgba = loaded
-        .rgba
+    let rgba = stabilized
+        .as_deref()
+        .unwrap_or(loaded.rgba)
         .chunks_exact(row_values)
         .rev()
         .flat_map(|row| row.chunks_exact(4))
@@ -395,10 +421,16 @@ pub fn clip_canvas_of(
         .and_then(|loaded| loaded.as_ref().err())
         .map(|error| ContentNotice { title: Some(clip.name.clone()), body: error.clone() });
     let decoded = loaded.and_then(Result::ok);
+    let lens = if draws_picture {
+        engine.clip_lens_view(clip.id, &shown_lens_parts(settings, shown_clip_frame, shows_overlays))
+    } else {
+        ClipLensView::default()
+    };
+    let stable = StableSampling::of(clip, &lens);
     let picture = decoded
         .as_ref()
         .filter(|_| !look.muted)
-        .map(|frame| picture_id_of(clip.id, (shown_clip_frame, frame.load), look));
+        .map(|frame| stable_picture_id(picture_id_of(clip.id, (shown_clip_frame, frame.load), look), stable));
     let (width_pixels, height_pixels) = match decoded {
         Some(frame) => (frame.width as u32, frame.height as u32),
         None => (clip.size[0], clip.size[1]),
@@ -430,6 +462,7 @@ pub fn clip_canvas_of(
         dopesheet: drawn_dopesheet(engine, clip),
         graph_display: shown_graph_display(&clip_editor.graph_display),
         solve_error_pixels: clip.solve_error_pixels(),
+        lens,
     };
 
     (Some(canvas), notice)

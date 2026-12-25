@@ -37,6 +37,7 @@ use crate::part_hosts::part_host::{
     AreaCommandRun, AreaRefresh, OperatorPress, PartHost, PictureRun, PropertySet, RefreshEnd, applied_property,
 };
 use melyth_interface::layout::region_frame::RegionType;
+use melyth_interface::media_editors::clip_lens_reading::calibrated_annotation;
 use melyth_interface::media_editors::melyth_media_editors_clip_content::{ClipPicturePixels, clip_picture_pixels};
 use melyth_interface::media_editors::melyth_media_editors_preview_content::sequencer_preview_pixels;
 use melyth_interface::media_editors::melyth_media_editors_sidebar::media_picture_metadata;
@@ -106,7 +107,10 @@ impl PartHost for MediaPartHost {
                 }
             };
 
-            media.adopt_annotation(AnnotationCanvasShown::of(engine, subject).shown_if(shows_annotations));
+            let annotation = AnnotationCanvasShown::of(engine, subject).shown_if(shows_annotations);
+            let clip_settings = MediaAreaSettings::of(engine, &area_key);
+
+            media.adopt_annotation(calibrated_annotation(engine, &clip_settings, annotation));
             media.adopt_side_panel_content(&content);
 
             if !media.side_panels_need_values(revision) {
@@ -190,16 +194,15 @@ impl PartHost for MediaPartHost {
             MediaEditorKind::Clip => {
                 let published = engine.published_snapshot();
                 let look = MediaAreaSettings::of(&*published, &area_key).picture_look();
-                let is_uploaded = |picture: PictureId| surface.picture_revision(picture) == Some(picture.0);
 
-                if let Some(preview) = track_preview_pixels(&*published, is_uploaded) {
+                if let Some(preview) = track_preview_pixels(&*published, |picture| is_uploaded(surface, picture)) {
                     upload_clip_picture(surface, &preview);
                 }
 
-                let Some(shown) = clip_picture_pixels(&*published, look) else { return };
-                if surface.picture_revision(shown.picture) == Some(shown.revision) {
-                    return;
-                }
+                let MediaContent::Clip { clip: Some(canvas) } = &media.region.snapshot().content else { return };
+                let shown =
+                    clip_picture_pixels(&*published, look, &canvas.lens, |picture| is_uploaded(surface, picture));
+                let Some(shown) = shown else { return };
 
                 upload_clip_picture(surface, &shown);
             }
@@ -219,6 +222,10 @@ impl PartHost for MediaPartHost {
             }
         }
     }
+}
+
+fn is_uploaded(surface: &RetainedWindow, picture: PictureId) -> bool {
+    surface.picture_revision(picture) == Some(picture.0)
 }
 
 fn upload_clip_picture(surface: &mut RetainedWindow, shown: &ClipPicturePixels) {

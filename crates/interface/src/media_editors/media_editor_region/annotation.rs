@@ -70,11 +70,12 @@ impl MediaEditorRegion {
             _ => [0.0, 0.0],
         };
         let to_canvas = |point: RegionPoint| {
-            let [across, up] = view.uv_at(point);
+            let [across, up] = clip.stored_position(view.uv_at(point));
 
             [across - anchor[0], up - anchor[1]]
         };
-        let to_region = |[across, up]: [f32; 2]| view.point_of_uv([across + anchor[0], up + anchor[1]]);
+        let to_region =
+            |[across, up]: [f32; 2]| view.point_of_uv(clip.stable_position([across + anchor[0], up + anchor[1]]));
 
         Some(shown(&CanvasPlaces { area: view.canvas, to_canvas: &to_canvas, to_region: &to_region }))
     }

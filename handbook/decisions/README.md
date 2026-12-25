@@ -1908,3 +1908,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22466 | Stroke, drawing and annotation settings that had no engine behind them are live | [app/melyth.md](app/melyth.md) |
 | D-22467 | Stroke brushes show their curves, materials, palette and thickness profile | [app/melyth.md](app/melyth.md) |
 | D-22468 | The overlay popover shows solved tracks, the curves cage and material names | [app/melyth.md](app/melyth.md) |
+| D-22469 | The Clip editor shows the stabilized frame, the lens grid and the solved tracks | [app/melyth.md](app/melyth.md) |

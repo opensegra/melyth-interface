@@ -79,7 +79,7 @@ fn selected_bounds(clip: &ClipCanvas) -> Option<([f64; 2], [f64; 2])> {
     let markers = clip.tracks.iter().filter(|track| track.selected).filter_map(|track| track.marker);
 
     markers.fold(None, |bounds, marker| {
-        let [x, y] = marker.offset_position.map(f64::from);
+        let [x, y] = clip.stable_position(marker.offset_position).map(f64::from);
 
         Some(bounds.map_or(([x, y], [x, y]), |(low, high): ([f64; 2], [f64; 2])| {
             ([low[0].min(x), low[1].min(y)], [high[0].max(x), high[1].max(y)])

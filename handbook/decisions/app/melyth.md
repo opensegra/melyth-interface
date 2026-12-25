@@ -13419,3 +13419,17 @@ overlays, so the view sends them there. Names of tracks and materials are drawn 
 Freeze Culling stays disabled: its panel shows only with a debug experiment that Melyth does not have.
 
 **Proved by** `track_overlay_settings.rs`: written, not yet run.
+
+## D-22469 · The Clip editor shows the stabilized frame, the lens grid and the solved tracks
+
+**Where:** `crates/interface/src/media_editors/clip_lens_reading.rs`, `clip_lens_layout.rs`, `clip_stable_picture.rs`,
+`media_area_settings.rs`
+
+2026-12-26: Show Stable, Calibration, Distortion Grid and 3D Markers are enabled. They belong to each area, like the
+other marker settings. The engine does the lens math; the interface only draws the places it gets.
+
+The stabilized picture is computed from the frame with the clip's own filter and stored as its own picture, so an
+unchanged frame is computed once. Markers, masks and annotations move with it. The 2D cursor and the filled mask
+overlay stay on the unmoved frame. Calibration bends only the strokes of the clip that are shown on the current frame.
+
+**Proved by** `clip_lens_overlays.rs` and the tests in `clip_stable_picture.rs`: written, not yet run.
