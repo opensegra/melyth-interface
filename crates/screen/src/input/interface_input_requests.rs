@@ -128,15 +128,6 @@ pub struct SpaceMouseMotionConstants {
     pub starting_seconds: f32,
 }
 
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema, melyth_field_reflect_derive::FieldReflect)]
-pub struct InterfaceInputMirroredTypes {
-    pub interaction_kind: InteractionKind,
-    pub space_mouse_phase: SpaceMousePhase,
-    pub space_mouse_button: SpaceMouseButton,
-    pub space_mouse_device: SpaceMouseDevice,
-    pub mouse_input: MouseInput,
-}
-
 pub fn answer_interface_input_request(request: InterfaceInputRequest) -> InterfaceInputReply {
     match request {
         InterfaceInputRequest::KeyboardCodesAll => InterfaceInputReply::KeyboardCodesAll(keyboard_codes()),

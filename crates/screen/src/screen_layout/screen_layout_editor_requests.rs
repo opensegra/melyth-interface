@@ -478,17 +478,6 @@ pub struct EditMeshToolsConstants {
     pub pose_keymap_names: Vec<String>,
 }
 
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema, melyth_field_reflect_derive::FieldReflect)]
-pub struct ScreenLayoutEditorMirroredTypes {
-    pub editor_kind: EditorKind,
-    pub edited_data: EditedData,
-    pub properties_crumb: PropertiesCrumb,
-    pub properties_object_facts: PropertiesObjectFacts,
-    pub properties_context: PropertiesContext,
-    pub tool_pick_modes: ToolPickModes,
-    pub active_tool_titles: ActiveToolTitles,
-}
-
 fn owned_menus(menus: Vec<(&'static str, &'static str)>) -> Vec<(String, String)> {
     menus.into_iter().map(|(id, title)| (id.to_owned(), title.to_owned())).collect()
 }

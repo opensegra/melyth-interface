@@ -19,7 +19,6 @@ use crate::operations::row_operation::AppWindowOperationName;
 use crate::panels::panel_row::RegionLayout;
 
 pub const SECTION_OPERATOR_PREFIX: &str = "preferences.section.";
-pub const SAVE_PREFERENCES_OPERATOR: &str = "preferences.save";
 pub const AUTO_SAVE_PATH: &str = "preferences.auto_save";
 pub const CHANGED_PATH: &str = "preferences.changed";
 pub const REQUESTED_SECTION_TEXT: &str = "preferences.requested_section";

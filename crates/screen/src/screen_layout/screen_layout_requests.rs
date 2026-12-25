@@ -465,24 +465,6 @@ pub struct RegionKindConstants {
     pub preferred_size_floor: f64,
 }
 
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema, melyth_field_reflect_derive::FieldReflect)]
-pub struct ScreenLayoutMirroredTypes {
-    pub area_node: AreaNode,
-    pub area_region_store: AreaRegionStore,
-    pub area_split_preview: AreaSplitPreview,
-    pub corner_gesture: CornerGesture,
-    pub corner_modifier: CornerModifier,
-    pub corner_preview: CornerPreview,
-    pub corner_tip: CornerTip,
-    pub edge_editor_snaps: EdgeEditorSnaps,
-    pub split_frame: SplitFrame,
-    pub leaf_frame: LeafFrame,
-    pub asset_shelf_content: AssetShelfContent,
-    pub asset_shelf_rows: AssetShelfRows,
-    pub region_drag: RegionDrag,
-    pub region_drag_outcome: RegionDragOutcome,
-}
-
 pub fn answer_screen_layout_request(request: ScreenLayoutRequest) -> ScreenLayoutReply {
     match request {
         ScreenLayoutRequest::ActiveItemKindInit { over } => {

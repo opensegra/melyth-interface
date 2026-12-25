@@ -28,11 +28,8 @@ pub const GENERIC_PANEL: &str = "NODE_PT_active_node_generic";
 pub const PROPERTIES_PANEL: &str = "NODE_PT_active_node_properties";
 pub const TEXTURE_MAPPING_PANEL: &str = "NODE_PT_texture_mapping";
 pub const CUSTOM_PROPERTIES_PANEL: &str = "NODE_PT_active_node_custom_properties";
-pub const BACKDROP_PANEL: &str = "NODE_PT_backdrop";
-pub const ANNOTATION_PANEL: &str = "NODE_PT_annotation";
 pub const QUALITY_PANEL: &str = "NODE_PT_quality";
 pub const GROUP_PANEL: &str = "NODE_PT_node_tree_properties";
-pub const GROUP_ANIMATION_PANEL: &str = "NODE_PT_node_tree_animation";
 pub const COMPOSITOR_DEVICE_PATH: &str = "scene.render.compositor_device";
 pub const COMPOSITOR_PRECISION_PATH: &str = "scene.render.compositor_precision";
 

@@ -7,7 +7,6 @@ use crate::viewport_chrome::viewport_panels_snapshot::object_path;
 pub const TRANSFORM_PANEL_ID: &str = "VIEW3D_PT_transform";
 pub const ROTATION_MODE_FIELD: &str = "rotation_mode";
 pub const LOCK_ICON: &str = "DECORATE_UNLOCKED";
-pub const FOUR_D_LOCK_LABEL: &str = "4L";
 pub const ROTATION_MODES: [(&str, &str); 8] = [
     ("QUATERNION", "Quaternion (WXYZ)"),
     ("XYZ", "XYZ Euler"),

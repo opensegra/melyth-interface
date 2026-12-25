@@ -2,7 +2,6 @@ use super::cycled_after::*;
 use super::view_core::*;
 use glam::Vec2;
 use melyth_action_values::document::part::id::PartId;
-use melyth_action_values::grease_pencil::tool::TransformOrientation;
 use melyth_action_values::modeling::mesh::loop_cut::LoopCutChoices;
 use melyth_engine_session::cursor_placement::CursorPlacementOptions;
 use melyth_engine_session::mesh_tool_kind::MeshToolKind;
@@ -12,7 +11,7 @@ use melyth_engine_session::transform_session::{
     TransformChange, TransformPress, TransformRunning, TransformStart, TransformTrack, TransformViewInputs,
 };
 use melyth_engine_session::transform_shown::{ConstraintLine, ShownModalItem, TransformHelpline};
-use melyth_engine_session::view_gizmo_handles::{CameraGizmoHandle, ImageEmptyCagePart, LightGizmoHandle};
+use melyth_engine_session::view_gizmo_handles::{CameraGizmoHandle, LightGizmoHandle};
 use melyth_foundation::names::variant_names::named_variant;
 
 use melyth_render::view_engine_session::ViewEngineSession;
@@ -155,18 +154,6 @@ impl View {
         self.begin_view_transform(session, TransformStart::Kind(kind), pixel, gesture)
     }
 
-    pub fn begin_oriented_transform(
-        &mut self,
-        session: &mut dyn ViewEngineSession,
-        (kind, pixel): (TransformKind, Vec2),
-        (orientation, custom_orientation): (TransformOrientation, u32),
-        gesture: u64,
-    ) -> bool {
-        let start = TransformStart::Oriented { kind, orientation, custom_orientation };
-
-        self.begin_view_transform(session, start, pixel, gesture)
-    }
-
     pub fn begin_cursor_transform(&mut self, session: &mut dyn ViewEngineSession, pixel: Vec2, gesture: u64) -> bool {
         self.begin_view_transform(session, TransformStart::Cursor, pixel, gesture)
     }
@@ -230,16 +217,6 @@ impl View {
         gesture: u64,
     ) -> bool {
         self.begin_view_transform(session, TransformStart::LightGizmo(handle), pixel, gesture)
-    }
-
-    pub fn begin_image_empty_cage_drag(
-        &mut self,
-        session: &mut dyn ViewEngineSession,
-        part: ImageEmptyCagePart,
-        pixel: Vec2,
-        gesture: u64,
-    ) -> bool {
-        self.begin_view_transform(session, TransformStart::ImageEmptyCage(part), pixel, gesture)
     }
 
     pub fn begin_camera_gizmo_drag(
