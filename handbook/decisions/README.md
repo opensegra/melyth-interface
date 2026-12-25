@@ -1877,3 +1877,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22435 | A right-click in the viewport opens the mode's menu or brush panel at the pointer | [app/melyth.md](app/melyth.md) |
 | D-22436 | Curves Sculpt mode has its brushes, their settings and strokes | [app/melyth.md](app/melyth.md) |
 | D-22437 | Voxel size, Dyntopo detail and minimum distance are set by moving the pointer in the viewport | [app/melyth.md](app/melyth.md) |
+| D-22438 | The Annotations panel edits the scene's notes, with Onion Skin under it | [app/melyth.md](app/melyth.md) |

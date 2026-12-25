@@ -24,7 +24,8 @@ use crate::panels::transform_lock_rows::with_lock_columns;
 const SHAPE_KEY_LIST: &str = "shape_keys";
 const SHAPE_KEY_TITLE: &str = "Shape Keys";
 const BONE_CONSTRAINTS_TAB: &str = "bone_constraints";
-const PANEL_TEMPLATES: [(&str, &str, &str, &str); 2] = [
+const PANEL_TEMPLATES: [(&str, &str, &str, &str); 3] = [
+    ("VIEW3D_PT_grease_pencil", "annotation", "AnnotationOwner", "annotation"),
     ("VIEW3D_PT_tools_brush_swatches", "palette", "Paint", "palette"),
     ("VIEW3D_PT_tools_brush_stroke", "paint_curve", "Brush", "paint_curve"),
 ];
@@ -51,7 +52,8 @@ pub fn panels_with_content(tab: &str, content: &PropertiesContent) -> Vec<PanelD
     for found in panels_of_tab(table) {
         let panel_root = content.panel_root_of(&found.id);
         let root_of_path = |path: &str| rooted_row_path(content, family, panel_root, path);
-        let row_owners = if panel_root.is_some() { owners_of_rows([&found.header, &found.body]) } else { HashSet::new() };
+        let row_owners =
+            if panel_root.is_some() { owners_of_rows([&found.header, &found.body]) } else { HashSet::new() };
         let root_of_read = |path: &str| rooted_read_path(content, family, panel_root, &row_owners, path);
         let mut expansion = Expansion {
             content,
@@ -122,7 +124,9 @@ pub fn rooted_row_path(
 }
 
 fn owner_of(path: &str) -> Option<&str> {
-    path.split_once('.').map(|(owner, _)| owner).filter(|owner| owner.starts_with(|first: char| first.is_ascii_uppercase()))
+    path.split_once('.')
+        .map(|(owner, _)| owner)
+        .filter(|owner| owner.starts_with(|first: char| first.is_ascii_uppercase()))
 }
 
 fn owners_of_rows(regions: [&Vec<PanelRow>; 2]) -> HashSet<String> {
@@ -492,9 +496,9 @@ fn holds_list_operator(node: &PanelRow) -> bool {
 mod tests {
     use super::*;
     use crate::panels::list_box_node::DEFAULT_LIST_ROWS;
-    use crate::panels::template_texts::{TemplateText, template_text};
-    use crate::panels::properties_content::{ListContent, ListRowOperator, StackEntry};
     use crate::panels::panel_state_context::PanelStateContext;
+    use crate::panels::properties_content::{ListContent, ListRowOperator, StackEntry};
+    use crate::panels::template_texts::{TemplateText, template_text};
     use melyth_foundation::interface_draw_list::shown_value::ShownValue;
     use std::collections::BTreeMap;
 
@@ -634,7 +638,8 @@ mod tests {
         let panels = panels_with_content("data", &cube_content());
         let groups = panels.iter().find(|panel| panel.id == "DATA_PT_vertex_groups");
         let listed = groups.is_some_and(|panel| {
-            format!("{:?}", panel.body).contains("Group") && format!("{:?}", panel.body).contains(template_text(TemplateText::ListActiveRowIcon))
+            format!("{:?}", panel.body).contains("Group")
+                && format!("{:?}", panel.body).contains(template_text(TemplateText::ListActiveRowIcon))
         });
 
         assert!(listed);

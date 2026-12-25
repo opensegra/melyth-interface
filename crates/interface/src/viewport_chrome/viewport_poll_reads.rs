@@ -39,6 +39,7 @@ fn object_type_of(kind: ChromeObjectKind, mode: ChromeMode) -> Option<&'static s
         ChromeObjectKind::Armature => Some("ARMATURE"),
         ChromeObjectKind::PointCloud => Some("POINTCLOUD"),
         ChromeObjectKind::HairCurves => Some("CURVES"),
+        ChromeObjectKind::Other if mode == ChromeMode::Edit => Some(GREASE_PENCIL_TYPE),
         ChromeObjectKind::Other => mode.grease_pencil_object_mode().map(|_| GREASE_PENCIL_TYPE),
     }
 }
@@ -107,6 +108,7 @@ pub fn viewport_poll_reads(
         ("context.particle_edit_object", ShownValue::Flag(mode == ChromeMode::ParticleEdit)),
         ("Paint.brush", ShownValue::Flag(paints)),
         ("Area.type", choice(VIEWPORT_AREA)),
+        ("Space.type", choice(VIEWPORT_AREA)),
         ("SpaceView3D.region_quadviews", ShownValue::Flag(panels.guides.quad.is_some())),
         ("View3DShading.type", panels.value(SHADING_TYPE_PATH).clone()),
         ("render.engine", choice(render_engine.identifier())),
@@ -143,6 +145,9 @@ mod tests {
         assert_eq!(read(&reads, "context.active_base"), Some(&ShownValue::Flag(true)));
         assert_eq!(read(&reads, "render.engine"), Some(&choice("CYCLES")));
         assert_eq!(read(&reads, "Mesh.use_paint_mask_vertex"), Some(&ShownValue::Missing));
+
+        assert_eq!(object_type_of(ChromeObjectKind::Other, ChromeMode::Edit), Some(GREASE_PENCIL_TYPE));
+        assert_eq!(object_type_of(ChromeObjectKind::Other, ChromeMode::Object), None);
 
         let empty = ViewportChromeSnapshot::of_mode(ChromeMode::Object, None);
         let reads = viewport_poll_reads(&empty, RenderEngine::RealTime);
