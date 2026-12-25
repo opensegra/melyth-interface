@@ -18,12 +18,11 @@ use melyth_interface::viewport_chrome::chrome_command::GesturePhase;
 use melyth_interface::viewport_chrome::l16_form_command::{L16FormCommand, MotionDetailSource, SlottedPrimitive};
 use melyth_actions::operator_ids::Action;
 use melyth_operators::l16_animation_row_values::{
-    breathing_row_action, creature_play_row_action, doodle_apply_row_action,
-    doodle_preview_row_action, drape_pattern_row_action, hand_over_row_action, legged_gait_row_action,
-    line_of_action_row_action, modal_wobble_row_action, mood_row_action, motion_detail_from_action_row_action,
-    motion_detail_from_clip_row_action, natural_idle_row_action, onion_row_action, plush_row_action,
-    puppet_performance_row_action, puppet_spot_row_action, shortest_rotation_row_action, spherical_rotation_row_action,
-    style_row_action, summary_image_row_action, synopsis_row_action, tcb_keys_row_action, text_pose_row_action,
+    breathing_row_action, creature_play_row_action, drape_pattern_row_action, hand_over_row_action,
+    legged_gait_row_action, modal_wobble_row_action, mood_row_action, motion_detail_from_action_row_action,
+    motion_detail_from_clip_row_action, natural_idle_row_action, onion_row_action, shortest_rotation_row_action,
+    spherical_rotation_row_action, style_row_action, summary_image_row_action, synopsis_row_action,
+    tcb_keys_row_action, text_pose_row_action,
 };
 use melyth_operators::l16_physics_row_values::{interference_row_action, physics_weight_row_action};
 use melyth_operators::motion_doodle_gait::DOODLE_FRAMES_PER_SECOND;
@@ -36,6 +35,10 @@ use melyth_screen::pattern_editor_intents::{
 };
 use melyth_screen_values::l16_ui_tools::{DoodleSegmentView, L16ViewportTool};
 
+use crate::ffi_viewport_chrome::stroke_actions::{
+    doodle_apply_row_action, doodle_preview_row_action, line_of_action_row_action,
+    plush_row_action, puppet_performance_row_action, puppet_spot_row_action,
+};
 use crate::ffi_host::melyth_engine::MelythEngine;
 use crate::ffi_screen::file_select_actions::asked_file_select_of;
 use crate::ffi_viewport_chrome::l16_cut_away::{hidden_cut_away, shown_cut_away};

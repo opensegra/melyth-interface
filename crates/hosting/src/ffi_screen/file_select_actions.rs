@@ -1,5 +1,7 @@
 use std::path::PathBuf;
 
+use crate::ffi_viewport_chrome::motion_clip_actions::motion_clip_import_action;
+use crate::ffi_viewport_chrome::tool_row_actions::pattern_svg_row_action;
 use crate::ffi_editor_snapshots::melyth_text_editors_snapshot::open_text_file;
 use crate::ffi_host::melyth_engine::MelythEngine;
 use crate::ffi_screen::session_recovery::recovered_project_file;
@@ -19,8 +21,7 @@ use melyth_interface::view_state::file_select_operation::{
     FileSelectFormat, FileSelectOperation, FileSelectProperties, FileSelectReply, FileSelectRequest, PROJECT_EXTENSION,
 };
 use melyth_interface::view_state::screen_entry::ScreenEntry;
-use melyth_operators::l16_animation_row_values::{dance_sync_row_action, pattern_svg_row_action};
-use melyth_operators::motion_library_host::motion_clip_import_action;
+use melyth_operators::l16_animation_row_values::dance_sync_row_action;
 
 const PATH_SEPARATOR: char = '/';
 

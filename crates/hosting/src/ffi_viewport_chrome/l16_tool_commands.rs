@@ -10,15 +10,14 @@ use melyth_interface::view_state::melyth_screen_hosts::{AreaKey, ScreenHosts};
 use melyth_interface::viewport_chrome::chrome_command::{ChromeCommand, GesturePhase};
 use melyth_interface::viewport_chrome::viewport_chrome_region::ViewportChromeRegion;
 use melyth_actions::operator_ids::Action;
-use melyth_operators::animation_panel_host::{animation_check_action, animation_panel_rows};
+use melyth_operators::animation_panel_host::animation_panel_rows;
 use melyth_operators::effort_dial_steps::{effort_action_name_of_active, effort_step_action};
 use melyth_operators::l16_animation_row_values::{
     active_is_armature, gait_path_name_of, has_ghost_subject, project_action_names, recorded_motion_names,
 };
 use melyth_operators::l16_physics_row_values::{active_interference_of, spring_chain_weight_of};
 use melyth_operators::lasting_part_constraints::lasting_constraint_pairs;
-use melyth_operators::loft_exponent_steps::{loft_of_active_part, loft_step_action};
-use melyth_operators::motion_library_host::{motion_clip_apply_action, motion_clip_remove_action};
+use melyth_operators::loft_exponent_steps::loft_of_active_part;
 use melyth_operators::pose_from_frame_application::pose_frame_depths_and_flips;
 use melyth_operators::rule_based_scatter::scatter_object_count_of;
 use melyth_operators::select_core::l16_ui_tools::outline_match_brush::can_match_to_outlines;
@@ -27,10 +26,7 @@ use melyth_operators::session_preset_core::frame_pins::{can_pin_another, frame_p
 use melyth_operators::session_preset_core::l16_reference_parts::parts_list_preset_of;
 use melyth_operators::session_preset_core::l16_workflows::recipe_of_object;
 use melyth_operators::sun_rig_application::scene_two_suns_warning;
-use melyth_operators::surface_check_markers::{
-    SURFACE_THRESHOLD_HIGHEST_MM, SURFACE_THRESHOLD_LOWEST_MM, SURFACE_THRESHOLD_STEP_MM, surface_settings_of_active_part,
-};
-use melyth_operators::surface_glide_navigation::{angle_pick_started, angle_picked_camera, glided_camera};
+use melyth_operators::surface_check_markers::surface_settings_of_active_part;
 use melyth_screen::l16_ui_tools_intents::{
     drawn_pose_frame_points, place_pose_frame_joint, pose_frame_joint_under, select_l16_viewport_tool,
     show_solved_pose_frame, show_two_suns_warning,
@@ -47,6 +43,12 @@ use crate::ffi_viewport_chrome::l16_prop_drag::{PropDragGesture, drag_prop};
 use crate::ffi_viewport_chrome::l16_version_changes::projected_version_change_boxes;
 use crate::ffi_viewport_chrome::melyth_viewport_chrome_snapshot::melyth_viewport_guides_glue::started_readable_view_turn;
 use crate::ffi_viewport_chrome::melyth_viewport_chrome_snapshot::melyth_viewport_panels_glue::apply_chrome_action;
+use crate::ffi_viewport_chrome::motion_clip_actions::{motion_clip_apply_action, motion_clip_remove_action};
+use crate::ffi_viewport_chrome::surface_navigation::{angle_pick_started, angle_picked_camera, glided_camera};
+use crate::ffi_viewport_chrome::tool_row_actions::{
+    SURFACE_THRESHOLD_HIGHEST_MM, SURFACE_THRESHOLD_LOWEST_MM, SURFACE_THRESHOLD_STEP_MM, animation_check_action,
+    loft_step_action,
+};
 use melyth_operators::view_tools::backdrop::is_backdrop;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 

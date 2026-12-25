@@ -16,6 +16,7 @@ use melyth_action_values::rigging::data_blocks::armature_pose::PoseChannel;
 use melyth_action_values::rigging::driver::drivers_fcurve::FCurve;
 use melyth_interface::viewport_chrome::l16_form_command::MotionDetailSource;
 use melyth_operators::armature_motion_clips::{commit_armature_clip, keys_of};
+use melyth_hosting::ffi_viewport_chrome::tool_row_actions::pattern_svg_row_action;
 use melyth_operators::l16_animation_row_values::{record_creature_motion_row_action, recorded_motion_names};
 use melyth_video_editing_core::audio_mix_core::pcm_buffer::PcmBuffer;
 use melyth_actions::media_action::MediaAction;
@@ -66,7 +67,7 @@ use melyth_action_values::animation_core_values::keying_targets::KeyTarget;
 use melyth_actions::actions_animation::animation_actions::AnimationAction;
 use melyth_operators::l16_animation_row_values::{
     creature_play_row_action, dance_sync_row_action, drape_pattern_row_action, motion_detail_from_action_row_action,
-    hand_over_row_action, natural_idle_row_action, pattern_svg_row_action, project_action_names, text_pose_row_action,
+    hand_over_row_action, natural_idle_row_action, project_action_names, text_pose_row_action,
 };
 use melyth_actions::object::object_add_actions::object_add_action::ObjectAddAction;
 use melyth_actions::object::object_actions::object_action::ObjectAction;

@@ -6,3 +6,7 @@ pub mod l16_prop_drag;
 pub mod l16_tool_commands;
 pub mod l16_version_changes;
 pub mod melyth_viewport_chrome_snapshot;
+pub mod motion_clip_actions;
+pub mod stroke_actions;
+pub mod surface_navigation;
+pub mod tool_row_actions;
