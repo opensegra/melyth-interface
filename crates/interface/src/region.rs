@@ -39,6 +39,7 @@ pub mod palette_requests;
 pub mod panel_engine_reads;
 pub mod path_key_quoting;
 pub mod physics_card_kind;
+pub mod preference_row_reading;
 pub mod properties_area_state;
 pub mod properties_context_row;
 pub mod properties_editor;

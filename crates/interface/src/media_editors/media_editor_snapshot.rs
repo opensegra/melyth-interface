@@ -3,6 +3,7 @@ use crate::timeline::timeline_snapshot::{DEFAULT_FRAMES_PER_SECOND, FIRST_DEFAUL
 use crate::layout::region_frame::PreviewPlacement;
 use crate::media_editors::clip_canvas_snapshot::{ClipCanvas, ClipEditorView};
 use crate::media_editors::media_area_settings::TimelineOverlays;
+use crate::media_editors::sequencer_cache_lines::SequencerCacheLines;
 use crate::media_editors::sequencer_preview_snapshot::{SequencerPreview, SequencerViewShown};
 use melyth_foundation::data_block_store::Store;
 use melyth_foundation::data_block_store::StoredBlock;
@@ -207,6 +208,7 @@ pub struct MediaEditorSnapshot {
     pub notice: Option<ContentNotice>,
     pub content: MediaContent,
     pub timeline_overlays: TimelineOverlays,
+    pub cache_lines: SequencerCacheLines,
 }
 
 impl MediaEditorSnapshot {

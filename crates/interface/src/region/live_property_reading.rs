@@ -9,6 +9,7 @@ use crate::region::live_property::LiveProperty;
 use crate::region::scene_list_rows::scene_list_check_property;
 use crate::region::selected_curve_rows::selected_curve_property;
 use crate::region::settings_row_reading::settings_row_property;
+use crate::region::preference_row_reading::preference_property;
 use crate::region::strip_tab_reading::{strip_element_path, strip_info_property};
 use crate::region::text_editor_rows::text_editor_property;
 use crate::region::workspace_rows::workspace_property;
@@ -56,6 +57,7 @@ pub fn live_property_of(engine: &dyn SnapshotReads, path: &str) -> LiveProperty 
         .or_else(|| annotation_property(engine, path))
         .or_else(|| custom_property_reading(engine, path))
         .or_else(|| strip_info_property(engine, path))
+        .or_else(|| preference_property(engine, path))
         .or_else(|| text_editor_property(engine, path))
         .or_else(|| clip_editor_property(engine, path))
         .or_else(|| clip_marker_property(engine, path))

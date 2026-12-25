@@ -11,6 +11,7 @@ const KEYMAP_FILE_NAME: &str = "keymap.json";
 const BACKGROUND_CHOICE: &str = "background";
 const MATCAP_CHOICE: &str = "matcap";
 const WORLD_CHOICE: &str = "world";
+const STRIP_CHOICE: &str = "strip";
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum MediaFileOperation {
@@ -22,6 +23,7 @@ pub enum MediaFileOperation {
     OpenMonoSound,
     MixdownSound,
     OpenFont,
+    OpenStripFont,
     PasteTextFile,
     AddMovieStrip,
     AddImageStrip,
@@ -68,6 +70,9 @@ impl MediaFileOperation {
             OperatorId::SEQUENCER_CHANGE_PATH => return Some(MediaFileOperation::ChangeStripPath),
             OperatorId::PREFERENCES_STUDIOLIGHT_INSTALL => {
                 return Some(MediaFileOperation::InstallStudioLights { kind: studio_light_kind(choice) });
+            }
+            OperatorId::FONT_OPEN if choice.first_name() == Some(STRIP_CHOICE) => {
+                return Some(MediaFileOperation::OpenStripFont);
             }
             OperatorId::OBJECT_EMPTY_IMAGE_ADD => {
                 let background = choice.first_name() == Some(BACKGROUND_CHOICE);
@@ -128,7 +133,7 @@ impl MediaFileOperation {
             MediaFileOperation::OpenSound => OperatorId::SOUND_OPEN,
             MediaFileOperation::OpenMonoSound => OperatorId::SOUND_OPEN_MONO,
             MediaFileOperation::MixdownSound => OperatorId::SOUND_MIXDOWN,
-            MediaFileOperation::OpenFont => OperatorId::FONT_OPEN,
+            MediaFileOperation::OpenFont | MediaFileOperation::OpenStripFont => OperatorId::FONT_OPEN,
             MediaFileOperation::PasteTextFile => OperatorId::FONT_TEXT_PASTE_FROM_FILE,
             MediaFileOperation::AddMovieStrip => OperatorId::SEQUENCER_MOVIE_STRIP_ADD,
             MediaFileOperation::AddImageStrip => OperatorId::SEQUENCER_IMAGE_STRIP_ADD,
@@ -243,7 +248,7 @@ impl MediaFileOperation {
             | MediaFileOperation::AddSoundStrip
             | MediaFileOperation::SoundToSamples => vec![FileKind::Sound, FileKind::Movie],
             MediaFileOperation::ChangeStripPath => vec![FileKind::Image, FileKind::Movie, FileKind::Sound],
-            MediaFileOperation::OpenFont => vec![FileKind::Font],
+            MediaFileOperation::OpenFont | MediaFileOperation::OpenStripFont => vec![FileKind::Font],
             MediaFileOperation::PasteTextFile | MediaFileOperation::SaveTextAs => {
                 vec![FileKind::Text, FileKind::Script]
             }
@@ -289,6 +294,13 @@ mod tests {
             operation_of(OperatorId::OBJECT_EMPTY_IMAGE_ADD, ""),
             Some(MediaFileOperation::AddEmptyImage { background: false })
         );
+    }
+
+    #[test]
+    fn a_font_is_opened_for_the_strip_only_when_the_strip_asks() {
+        assert_eq!(operation_of(OperatorId::FONT_OPEN, "strip"), Some(MediaFileOperation::OpenStripFont));
+        assert_eq!(operation_of(OperatorId::FONT_OPEN, ""), Some(MediaFileOperation::OpenFont));
+        assert_eq!(MediaFileOperation::OpenStripFont.operator(), OperatorId::FONT_OPEN);
     }
 
     #[test]

@@ -1,3 +1,4 @@
+use melyth_action_values::assets::library::data::block_key::{DataBlockKey, DataBlockKind};
 use melyth_action_values::io::export::property::{PropertyPath, PropertyValue};
 use melyth_action_values::rigging::driver::node_socket::SocketType;
 use melyth_action_values::rigging::node_tree::data::NodeTreeData;
@@ -118,10 +119,18 @@ fn sample_rate_text(engine: &dyn SnapshotReads) -> String {
         .map_or_else(|| UNKNOWN.to_owned(), |rate| format!("{rate} Hz"))
 }
 
-fn shows_active_scene(engine: &dyn SnapshotReads, strip: &Strip) -> bool {
-    let active = engine.scene_facts().map(|scene| scene.id);
+pub fn shown_scene_path(engine: &dyn SnapshotReads, strip: &Strip) -> Option<String> {
+    let scene = DataBlockKey { kind: DataBlockKind::Scene, id: strip.scene?.0 };
 
-    strip.scene.is_some_and(|scene| Some(scene.0) == active)
+    Some(format!("scenes[\"{}\"]", quoted(&engine.data_block_name(scene)?)))
+}
+
+fn scene_frame_range(engine: &dyn SnapshotReads, strip: &Strip) -> Option<String> {
+    let scene = shown_scene_path(engine, strip)?;
+    let first = whole_number(engine, &format!("{scene}.frame_start"))?;
+    let last = whole_number(engine, &format!("{scene}.frame_end"))?;
+
+    Some(frame_range_text(first, last))
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -166,7 +175,6 @@ fn strip_info_value(engine: &dyn SnapshotReads, field: &str) -> Option<ShownValu
 
     Some(match field {
         "is_effect" => ShownValue::Flag(strip.is_effect()),
-        "shows_active_scene" => ShownValue::Flag(shows_active_scene(engine, strip)),
         "shows_element" => ShownValue::Flag(element.is_some()),
         "has_frame_rate" => ShownValue::Flag(element.is_some_and(|found| found.original_fps > 0.0)),
         "holds_playhead" => ShownValue::Flag(offset >= 0 && offset <= strip.right_handle(rate) - strip.left_handle()),
@@ -175,11 +183,7 @@ fn strip_info_value(engine: &dyn SnapshotReads, field: &str) -> Option<ShownValu
         "node_group_lacks_output" => ShownValue::Flag(faults().lacks_output),
         "node_group_output_differs" => ShownValue::Flag(faults().output_differs),
         "frame_range" => ShownValue::Text(source_frame_range(engine, strip)?),
-        "scene_frame_range" => {
-            let timing = engine.scene_timing()?;
-
-            ShownValue::Text(frame_range_text(i64::from(timing.frame_start), i64::from(timing.frame_end)))
-        }
+        "scene_frame_range" => ShownValue::Text(scene_frame_range(engine, strip)?),
         "playhead_offset" => ShownValue::Text(format!("{}  {offset}", frame_timecode(offset, rate))),
         "pan_angle" => ShownValue::Text(format!("{:.2}°", f64::from(strip.pan) * PAN_DEGREES)),
         "sample_rate" => ShownValue::Text(sample_rate_text(engine)),

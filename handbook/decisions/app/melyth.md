@@ -13082,7 +13082,8 @@ The color tag is a menu, because a popover does not open inside the Properties e
 
 A sound opened from the Source panel is given to the strip it was opened for. The sound is found by its file, since the engine reports only its number.
 
-Still disabled: the size of a color strip, stereo views, opening a font for a text strip, and the settings of a scene that is not the active one (#3140).
+A font opened from the Style panel is given to the active text strip. The Transparent row and the scene frame range belong to the scene the strip
+shows, whether or not it is the active one. The stereo format is a boxed set of rows that follow the stereo mode (#3140).
 
 **Proved by** the unit tests of `strip_tab_content.rs`, `strip_tab_reading.rs` and `strip_operators.rs`: written, not yet run.
 

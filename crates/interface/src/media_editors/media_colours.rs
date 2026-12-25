@@ -58,6 +58,10 @@ pub fn major_grid() -> Rgba {
 pub const MINOR_GRID: Rgba = rgba_of_hex(0x2424_24ff);
 pub const OUTSIDE_RANGE: Rgba = rgba_of_hex(0x0000_0040);
 pub const OUTSIDE_PREVIEW: Rgba = rgba_of_hex(0x8834_0048);
+pub const CACHE_BACK: Rgba = rgba_of_hex(0x4e4e_91ff);
+pub const CACHED_FRAMES: Rgba = rgba_of_hex(0x6c6c_d2ff);
+pub const RAW_CACHE_BACK: Rgba = rgba_of_hex(0xff19_0519);
+pub const RAW_CACHED_FRAMES: Rgba = rgba_of_hex(0xff19_0564);
 pub const PLAYHEAD: Rgba = rgba_of_hex(0x4772_b3ff);
 pub const PLAYHEAD_SHADOW: Rgba = rgba_of_hex(0x1c1c_1cff);
 pub const PLAYHEAD_TEXT: Rgba = rgba_of_hex(0xffff_ffff);

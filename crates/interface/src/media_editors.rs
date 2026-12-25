@@ -29,6 +29,7 @@ pub mod melyth_media_editors_preview_content;
 pub mod melyth_media_editors_sequencer_content;
 pub mod melyth_media_editors_sidebar;
 pub mod melyth_media_editors_snapshot;
+pub mod sequencer_cache_lines;
 pub mod sequencer_key_bindings;
 mod sequencer_layout;
 pub mod sequencer_panel_content;

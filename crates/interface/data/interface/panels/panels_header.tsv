@@ -1184,7 +1184,7 @@ node	body	1			row	0
 node	body	2			column	0
 node	body	3			property	property.show_grid	SequencerTimelineOverlay.show_grid	Grid	toggle	0	
 node	body	2			column	0
-node	body	3			property	property.show_cache	SequencerCacheOverlay.show_cache	Cache	toggle	0	#3140
+node	body	3			property	property.show_cache	SequencerCacheOverlay.show_cache	Cache	toggle	1	
 panel	header.sequencer.overlays	SEQUENCER_PT_sequencer_overlay_strips	Strips	SEQUENCER_PT_overlay	0	0	when SpaceSequenceEditor.view_type == "SEQUENCER" || SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW"	
 node	body	0			column	0
 node	body	1			row	0

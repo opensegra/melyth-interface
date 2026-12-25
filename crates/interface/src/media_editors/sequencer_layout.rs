@@ -17,10 +17,10 @@ use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use crate::layout::layout_leaf::LeafNeighbours;
 use crate::media_editors::media_area_settings::TimelineOverlays;
 use crate::media_editors::media_colours::{
-    DISABLED_ALPHA, MINOR_GRID, MUTED_TEXT_ALPHA, OUTSIDE_PREVIEW, OUTSIDE_RANGE, PLAYHEAD, PLAYHEAD_SHADOW,
-    PLAYHEAD_TEXT, STRIP_TEXT, STRIP_TEXT_IDLE, STRIP_TEXT_MUTED, active_strip, channel_back, channel_text, faded,
-    lifted, major_grid, region_edge, row_alternate, scrub_back, scrub_text, selected_strip, sequencer_back,
-    strip_colour_of,
+    CACHE_BACK, CACHED_FRAMES, DISABLED_ALPHA, MINOR_GRID, MUTED_TEXT_ALPHA, OUTSIDE_PREVIEW, OUTSIDE_RANGE, PLAYHEAD,
+    PLAYHEAD_SHADOW, PLAYHEAD_TEXT, RAW_CACHE_BACK, RAW_CACHED_FRAMES, STRIP_TEXT, STRIP_TEXT_IDLE, STRIP_TEXT_MUTED,
+    active_strip, channel_back, channel_text, faded, lifted, major_grid, region_edge, row_alternate, scrub_back,
+    scrub_text, selected_strip, sequencer_back, strip_colour_of,
 };
 use crate::media_editors::media_editor_operators::{
     CHANNEL_LOCKED_ICON, CHANNEL_MUTED_ICON, CHANNEL_UNLOCKED_ICON, CHANNEL_UNMUTED_ICON, STRIP_LOCKED_ICON,
@@ -30,6 +30,9 @@ use crate::media_editors::media_editor_snapshot::{
 };
 use crate::media_editors::media_geometry::{CHANNEL_HEIGHT_POINTS, LARGEST_CHANNEL, MediaGeometry};
 use crate::media_editors::media_painter::MediaPainter;
+use crate::media_editors::sequencer_cache_lines::{
+    FINAL_LINE_HEIGHT_POINTS, FrameSpan, SequencerCacheLines, raw_line_rect,
+};
 use crate::window_bars::bar_cells::BarCell;
 
 const SMALLEST_GRID_GAP_POINTS: f32 = 45.0;
@@ -70,6 +73,7 @@ pub struct SequencerView<'shown> {
     pub channel_scroll_points: f32,
     pub offset: Option<&'shown StripOffset>,
     pub overlays: TimelineOverlays,
+    pub cache_lines: &'shown SequencerCacheLines,
 }
 
 fn channel_in(channels: &[SequencerChannel], index: u32) -> Option<&SequencerChannel> {
@@ -413,6 +417,44 @@ fn paint_strips(painter: &mut MediaPainter<'_>, geometry: &MediaGeometry, view: 
     }
 }
 
+fn span_rect(geometry: &MediaGeometry, view: &SequencerView<'_>, line: PointRect, span: FrameSpan) -> PointRect {
+    let left = (geometry.rows.x + view.frames.x_of_frame(span.first)).max(geometry.rows.x);
+    let right = (geometry.rows.x + view.frames.x_of_frame(span.end)).min(geometry.rows.max_x());
+
+    PointRect::new(left, line.y, (right - left).max(0.0), line.height)
+}
+
+fn paint_final_cache_line(painter: &mut MediaPainter<'_>, geometry: &MediaGeometry, view: &SequencerView<'_>) {
+    let Some(kept) = &view.cache_lines.final_frames else { return };
+
+    let line = PointRect { height: FINAL_LINE_HEIGHT_POINTS, ..geometry.rows };
+    let scene = FrameSpan { first: view.timing.frame_start as f32, end: view.timing.frame_end as f32 };
+
+    painter.push_flat_box(span_rect(geometry, view, line, scene), CACHE_BACK);
+
+    for span in kept {
+        painter.push_flat_box(span_rect(geometry, view, line, *span), CACHED_FRAMES);
+    }
+}
+
+fn paint_raw_cache_lines(painter: &mut MediaPainter<'_>, geometry: &MediaGeometry, view: &SequencerView<'_>) {
+    for strip in view.strips {
+        let Some(shown) = view.cache_lines.raw_line_of(&strip.id) else { continue };
+
+        let line = raw_line_rect(strip_rect_of(geometry, view, strip));
+        let (first, end) = shown_frames(strip, view);
+        let moved = first - strip.frame_start;
+
+        painter.push_flat_box(span_rect(geometry, view, line, FrameSpan { first, end }), RAW_CACHE_BACK);
+
+        for span in &shown.kept {
+            let moved_span = FrameSpan { first: span.first + moved, end: span.end + moved };
+
+            painter.push_flat_box(span_rect(geometry, view, line, moved_span), RAW_CACHED_FRAMES);
+        }
+    }
+}
+
 fn paint_playhead(painter: &mut MediaPainter<'_>, geometry: &MediaGeometry, view: &SequencerView<'_>) {
     let strip = geometry.scrub_strip;
     let rows = geometry.rows;
@@ -466,6 +508,8 @@ pub fn lay_out_sequencer(painter: &mut MediaPainter<'_>, geometry: &MediaGeometr
     paint_grid_and_ruler(painter, geometry, view);
     painter.push_clip(geometry.rows);
     paint_strips(painter, geometry, view);
+    paint_raw_cache_lines(painter, geometry, view);
+    paint_final_cache_line(painter, geometry, view);
     painter.pop_clip();
     paint_playhead(painter, geometry, view);
     painter.pop_clip();

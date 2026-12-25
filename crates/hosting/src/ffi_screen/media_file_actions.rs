@@ -10,6 +10,7 @@ use melyth_actions::actions_physics::rigid_body_action::RigidBodyAction;
 use melyth_actions::actions_script::extension_action::ExtensionAction;
 use melyth_actions::actions_script::script_action::ScriptAction;
 use melyth_actions::actions_sequencer::sequencer_action::SequencerAction;
+use melyth_actions::actions_sequencer::sequencer_text_action::SequencerTextAction;
 use melyth_actions::actions_text::text_action::TextAction;
 use melyth_actions::data::FileAction;
 use melyth_actions::data::data_actions::data_action::DataAction;
@@ -246,6 +247,9 @@ pub fn media_file_action(operation: &MediaFileOperation, paths: &[String], relat
         })),
         MediaFileOperation::OpenFont => {
             Some(Action::Curve(CurveAction::OpenFont { path: first, slot: regular_font_slot() }))
+        }
+        MediaFileOperation::OpenStripFont => {
+            Some(Action::SequencerText(SequencerTextAction::OpenStripFont { filepath: first }))
         }
         MediaFileOperation::PasteTextFile => Some(Action::Curve(CurveAction::PasteTextFile { filepath: first })),
         MediaFileOperation::ImportVolume => Some(Action::File(FileAction::ImportVolume {

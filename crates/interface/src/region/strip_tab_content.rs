@@ -6,7 +6,7 @@ use melyth_engine_session::snapshot_reads::SnapshotReads;
 
 use crate::panels::properties_content::{ListContent, PropertiesContent};
 use crate::region::path_key_quoting::quoted;
-use crate::region::strip_tab_reading::{ACTIVE_STRIP, active_strip_of, pointed_name};
+use crate::region::strip_tab_reading::{ACTIVE_STRIP, active_strip_of, pointed_name, shown_scene_path};
 
 pub const STRIP_CAMERAS: &str = "strip_cameras";
 
@@ -36,13 +36,15 @@ const STRIP_OWNERS: [&str; 20] = [
     "AdjustmentStrip",
 ];
 
-const STRIP_PARTS: [(&str, &str); 3] = [
+const STRIP_PARTS: [(&str, &str); 4] = [
     ("StripTransform", "transform"),
     ("StripCrop", "crop"),
     ("ColorManagedInputColorspaceSettings", "colorspace_settings"),
+    ("Stereo3dFormat", "stereo_3d_format"),
 ];
 
-fn strip_owner_roots(sound: Option<&str>) -> Vec<(String, String)> {
+fn strip_owner_roots(sound: Option<&str>, shown_scene: Option<&str>) -> Vec<(String, String)> {
+    let render_root = shown_scene.map_or_else(|| "scene.render".to_owned(), |scene| format!("{scene}.render"));
     let mut roots = Vec::new();
 
     for family in FAMILIES {
@@ -50,7 +52,7 @@ fn strip_owner_roots(sound: Option<&str>) -> Vec<(String, String)> {
 
         roots.extend(STRIP_OWNERS.iter().map(|owner| (family_owner(owner), ACTIVE_STRIP.to_owned())));
         roots.extend(STRIP_PARTS.iter().map(|(owner, part)| (family_owner(owner), format!("{ACTIVE_STRIP}.{part}"))));
-        roots.push((family_owner("RenderSettings"), "scene.render".to_owned()));
+        roots.push((family_owner("RenderSettings"), render_root.clone()));
         roots.extend(sound.map(|name| (family_owner("Sound"), format!("sounds[\"{}\"]", quoted(name)))));
     }
 
@@ -71,7 +73,10 @@ fn camera_rows(strip: &Strip) -> Option<ListContent> {
 pub fn add_strip_tab_content(engine: &dyn SnapshotReads, content: &mut PropertiesContent) {
     let Some(strip) = active_strip_of(engine) else { return };
 
-    content.owner_roots.extend(strip_owner_roots(pointed_name(engine, "sound").as_deref()));
+    let sound = pointed_name(engine, "sound");
+    let shown_scene = shown_scene_path(engine, strip);
+
+    content.owner_roots.extend(strip_owner_roots(sound.as_deref(), shown_scene.as_deref()));
 
     if let Some(cameras) = camera_rows(strip) {
         content.add_lists(vec![(STRIP_CAMERAS.to_owned(), cameras)]);
@@ -107,13 +112,25 @@ mod tests {
 
     #[test]
     fn the_sound_rows_need_a_sound() {
-        let silent = strip_owner_roots(None);
-        let sounding = strip_owner_roots(Some("a \"b\""));
+        let silent = strip_owner_roots(None, None);
+        let sounding = strip_owner_roots(Some("a \"b\""), None);
         let root_of = |roots: &[(String, String)]| {
             roots.iter().find(|(owner, _)| owner == "strip:Sound").map(|(_, root)| root.clone())
         };
 
         assert_eq!(root_of(&silent), None);
         assert_eq!(root_of(&sounding).as_deref(), Some("sounds[\"a \\\"b\\\"\"]"));
+    }
+
+    #[test]
+    fn the_render_rows_belong_to_the_scene_of_the_strip() {
+        let root_of = |shown: Option<&str>| {
+            let roots = strip_owner_roots(None, shown);
+
+            roots.into_iter().find(|(owner, _)| owner == "strip:RenderSettings").map(|(_, root)| root)
+        };
+
+        assert_eq!(root_of(None).as_deref(), Some("scene.render"));
+        assert_eq!(root_of(Some("scenes[\"Set\"]")).as_deref(), Some("scenes[\"Set\"].render"));
     }
 }

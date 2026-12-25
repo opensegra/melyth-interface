@@ -85,7 +85,7 @@ node	body	0	when		property	property.anchor_y	TextStrip.anchor_y	Y	choice
 panel	strip	STRIP_PT_effect_text_style	Style	STRIP_PT_effect	0	0	when Strip.type == "TEXT"	
 node	body	0	when		row	1
 node	body	1	when		property	property.font	TextStrip.font	Font	reference	None	
-node	body	1	when		operator	font.open		FILEBROWSER	#3140
+node	body	1	when		operator	font.open.strip		FILEBROWSER	
 node	body	1	when		property	property.use_bold	TextStrip.use_bold		toggle			BOLD
 node	body	1	when		property	property.use_italic	TextStrip.use_italic		toggle			ITALIC
 node	body	0	when		property	property.font_size	TextStrip.font_size	Size	number		
@@ -123,8 +123,7 @@ node	body	1	when		property	property.scene_input	SceneStrip.scene_input	Input	cho
 node	body	1	when SceneStrip.scene_input == "CAMERA"		property	property.scene_camera	SceneStrip.scene_camera	Camera	reference	None	
 node	body	1	when SceneStrip.scene_input == "CAMERA"		column	1	Show
 node	body	2	when		property	property.use_annotations	SceneStrip.use_annotations	Annotations	toggle	1	
-node	body	2	when SceneStrip.scene && strip_info.shows_active_scene		property	property.film_transparent	RenderSettings.film_transparent	Transparent	toggle	0	
-node	body	2	when SceneStrip.scene && !strip_info.shows_active_scene		property	property.film_transparent	RenderSettings.film_transparent	Transparent	toggle	0	#3140
+node	body	2	when SceneStrip.scene		property	property.film_transparent	RenderSettings.film_transparent	Transparent	toggle	0	
 panel	strip	STRIP_PT_scene_sound	Sound		0	0	when Strip.type == "SCENE"	
 node	body	0	when		active	!Strip.mute
 node	body	1	when		property	property.volume	MetaStrip.volume	Strip Volume	number	1.000	
@@ -152,8 +151,8 @@ node	body	1	when		column	1
 node	body	2	when		property	property.offset_x	StripTransform.offset_x	Position X	number	0.000	
 node	body	2	when		property	property.offset_y	StripTransform.offset_y	Y	number	0.000	
 node	body	1	when Strip.type == "COLOR"		column	1
-node	body	2	when		property	property.width	ColorStrip.width	Width	number		#3140
-node	body	2	when		property	property.height	ColorStrip.height	Height	number		#3140
+node	body	2	when		property	property.width	ColorStrip.width	Width	number		
+node	body	2	when		property	property.height	ColorStrip.height	Height	number		
 node	body	1	when		column	1
 node	body	2	when		property	property.scale_x	StripTransform.scale_x	Scale X	number	1.000	
 node	body	2	when		property	property.scale_y	StripTransform.scale_y	Y	number	1.000	
@@ -211,7 +210,7 @@ node	body	2	when		boxed
 node	body	3	when		active	strip_info.holds_playhead
 node	body	4	when		enabled	never
 node	body	5	when		property	property.playhead_offset	strip_info.playhead_offset	Playhead Offset	text		
-node	body	4	when Strip.type == "SCENE" && strip_info.shows_active_scene		enabled	never
+node	body	4	when Strip.type == "SCENE" && SceneStrip.scene		enabled	never
 node	body	5	when		property	property.scene_frame_range	strip_info.scene_frame_range	Scene Frame Range	text		
 node	body	2	when		property	property.show_retiming_keys	Strip.show_retiming_keys	Show Retiming Keys	toggle	0	
 panel	strip	STRIP_PT_source	Source		0	0	when Strip.type == "MOVIE" || Strip.type == "IMAGE" || Strip.type == "SOUND"	
@@ -243,8 +242,15 @@ node	body	2	when		property	property.use_deinterlace	ImageStrip.use_deinterlace	D
 node	body	1	when Strip.type != "SOUND" && render.use_multiview		column	1
 node	body	2	when		property	property.use_multiview	ImageStrip.use_multiview	Use Multi-View	toggle	0	
 node	body	2	when		active	ImageStrip.use_multiview
-node	body	3	when		property	property.views_format	ImageStrip.views_format	Views Format	expanded	Individual	#3140
-node	body	3	when		operator	template.image_stereo_3d	Image Stereo 3D		#3140
+node	body	3	when		property	property.views_format	ImageStrip.views_format	Views Format	expanded	Individual	
+node	body	3	when		boxed
+node	body	4	when		active	ImageStrip.views_format == "STEREO_3D"
+node	body	5	when		property	property.display_mode	Stereo3dFormat.display_mode	Stereo Mode	choice	Anaglyph	
+node	body	5	when Stereo3dFormat.display_mode == "ANAGLYPH"		property	property.anaglyph_type	Stereo3dFormat.anaglyph_type	Anaglyph Type	choice	Red-Cyan	
+node	body	5	when Stereo3dFormat.display_mode == "INTERLACE"		property	property.interlace_type	Stereo3dFormat.interlace_type	Interlace Type	choice	Row Interleaved	
+node	body	5	when Stereo3dFormat.display_mode == "INTERLACE"		property	property.use_interlace_swap	Stereo3dFormat.use_interlace_swap	Swap Left/Right	toggle	0	
+node	body	5	when Stereo3dFormat.display_mode == "SIDEBYSIDE"		property	property.use_sidebyside_crosseyed	Stereo3dFormat.use_sidebyside_crosseyed	Cross-Eyed	toggle	0	
+node	body	5	when Stereo3dFormat.display_mode == "SIDEBYSIDE" || Stereo3dFormat.display_mode == "TOPBOTTOM"		property	property.use_squeezed_frame	Stereo3dFormat.use_squeezed_frame	Squeezed Frame	toggle	0	
 node	body	1	when Strip.type != "SOUND"		boxed
 node	body	2	when		enabled	never
 node	body	3	when		property	property.resolution	strip_info.resolution	Resolution	text		

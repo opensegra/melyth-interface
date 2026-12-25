@@ -16,6 +16,7 @@ use crate::media_editors::melyth_media_editors_sequencer_content::{drawn_channel
 use crate::media_editors::melyth_media_editors_sidebar::{
     clip_sidebar_tabs, clip_toolbar_tabs, sequencer_sidebar_tabs, shows_the_editors_clip, shows_the_sequencer_picture,
 };
+use crate::media_editors::sequencer_cache_lines::SequencerCacheLines;
 use crate::region::property_press::property_action_of;
 use melyth_action_values::animation_core_values::marker_operations::MarkerOperation;
 use melyth_action_values::operator_connection::OperatorId;
@@ -286,6 +287,8 @@ pub fn media_editor_snapshot(
     let (content, notice) = content_of(engine, editor, &settings);
     let header = header_shown_of(engine, editor, &settings);
     let timeline_overlays = settings.timeline_overlays(header.shows_overlays);
+    let shows_cache_lines = header.shows_overlays && editor == OtherEditor::Sequencer;
+    let cache_lines = SequencerCacheLines::of(engine, shows_cache_lines);
 
     Some(MediaEditorSnapshot {
         regions,
@@ -297,6 +300,7 @@ pub fn media_editor_snapshot(
         notice,
         content,
         timeline_overlays,
+        cache_lines,
     })
 }
 
