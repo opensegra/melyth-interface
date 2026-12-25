@@ -45,7 +45,7 @@ impl View {
             capture.points.push(stroke_point(pixel));
         }
 
-        Some(session.apply_stroke_action(capture.finished_action()))
+        Some(session.apply_stroke_action(self.view_projection(), capture.finished_action()))
     }
 
     pub fn fill_grease_pencil_at(&mut self, session: &mut dyn ViewEngineSession, pixel: Vec2, invert: bool) -> bool {
@@ -67,7 +67,7 @@ impl View {
             frame: None,
         };
 
-        session.apply_stroke_action(Action::GreasePencilPaint(fill))
+        session.apply_stroke_action(self.view_projection(), Action::GreasePencilPaint(fill))
     }
 
     pub fn captured_stroke_overlay(

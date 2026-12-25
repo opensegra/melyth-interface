@@ -32,6 +32,6 @@ impl View {
             frame: None,
         });
 
-        session.apply_stroke_action(action)
+        session.apply_stroke_action(self.view_projection(), action)
     }
 }
