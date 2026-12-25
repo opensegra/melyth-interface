@@ -23,8 +23,8 @@ use crate::text_editors::header_press::HeaderPress;
 use crate::text_editors::python_syntax::{LineOpening, openings_of_python_lines};
 use crate::text_editors::text_buffer::{CharacterTextPosition, TextBuffer};
 use crate::text_editors::text_editor_body::{
-    DEFAULT_TEXT_POINTS, LARGEST_TEXT_POINTS, SMALLEST_TEXT_POINTS, TextBodyView, TextGeometry, TextGeometryInputs,
-    TextViewSettings, lay_out_text_body, lay_out_text_footer, line_height_of, text_scroll_track,
+    DEFAULT_TEXT_POINTS, LARGEST_TEXT_POINTS, SIDEBAR_WIDTH_POINTS, SMALLEST_TEXT_POINTS, TextBodyView, TextGeometry,
+    TextGeometryInputs, TextViewSettings, lay_out_text_body, lay_out_text_footer, line_height_of, text_scroll_track,
 };
 use crate::text_editors::text_editor_keys::{TextKeyOutcome, apply_text_editor_key};
 use crate::text_editors::text_editor_sidebar::TextSidebar;
@@ -42,6 +42,7 @@ use melyth_foundation::interface_theme::drawn_theme::DrawnTheme;
 use melyth_foundation::names::name_words::leads_with;
 
 mod text_editor_header_spec;
+mod text_view_rows;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum BodyGesture {
@@ -74,7 +75,7 @@ pub struct TextEditorRegion {
     openings: Vec<LineOpening>,
     openings_revision: Option<u64>,
     rows: TextRows,
-    rows_laid_for: Option<(u64, f32, f32, bool, usize)>,
+    rows_laid_for: Option<(u64, f32, f32, bool, usize, usize)>,
     settings: TextViewSettings,
     advances: CharAdvances,
     view: RegionView,
@@ -87,6 +88,7 @@ pub struct TextEditorRegion {
     presses: Vec<HeaderPress>,
     header_hits: HitList,
     sidebar: TextSidebar,
+    sidebar_width_points: f32,
     pending_zoom_points: f32,
     pending_paste: bool,
     pointer: Option<RegionPoint>,
@@ -142,6 +144,7 @@ impl TextEditorRegion {
             presses: Vec::new(),
             header_hits: HitList::default(),
             sidebar: TextSidebar::new(),
+            sidebar_width_points: SIDEBAR_WIDTH_POINTS,
             pending_zoom_points: 0.0,
             pending_paste: false,
             pointer: None,
@@ -220,7 +223,8 @@ impl TextEditorRegion {
         self.snapshot.shows_sidebar && self.sidebar.needs_values(revision)
     }
 
-    pub fn adopt_sidebar_values(&mut self, revision: u64, live: HashMap<String, LiveProperty>) {
+    pub fn adopt_sidebar_values(&mut self, revision: u64, mut live: HashMap<String, LiveProperty>) {
+        live.extend(self.view_rows());
         self.sidebar.adopt_values(revision, live);
         if self.sidebar.needs_paint() {
             self.forget_layout();
@@ -261,6 +265,7 @@ impl TextEditorRegion {
             self.gesture = None;
         }
 
+        self.advances.set_tab_width(snapshot.tab_width);
         self.snapshot = snapshot;
         self.refresh_openings();
         self.refresh_rows();
@@ -388,6 +393,7 @@ impl TextEditorRegion {
             height_points: self.view.height_points,
             shows_footer: self.snapshot.shows_footer,
             shows_sidebar: self.snapshot.shows_sidebar,
+            sidebar_width_points: self.sidebar_width_points,
             line_count: self.buffer.line_count(),
             settings: self.settings,
             header_side: self.header_side,
@@ -404,6 +410,7 @@ impl TextEditorRegion {
             let sidebar_reply = self.sidebar.respond(event);
 
             merge_reply(&mut reply, sidebar_reply);
+            self.focused &= !self.sidebar.is_editing_text();
             if matches!(event, RegionEvent::PointerPressed { button: LogicalPointerButton::Primary, .. }) {
                 self.gesture = Some(BodyGesture::InSidebar);
             }
@@ -825,10 +832,11 @@ impl TextEditorRegion {
 
         let top_line = self.scroll_y / line_height_of(before);
 
-        self.advances = CharAdvances::new(after);
+        self.advances = self.advances.resized(after);
         self.scroll_y = top_line * line_height_of(after);
         self.scroll_x = 0.0;
         self.clamp_scroll();
+        self.show_view_rows();
         reply.redraw = true;
     }
 
@@ -840,6 +848,7 @@ impl TextEditorRegion {
             geometry.text_points,
             self.settings.wraps_words,
             self.advances.measured_glyph_count(),
+            self.advances.tab_width(),
         );
 
         if self.rows_laid_for == Some(laid_for) {

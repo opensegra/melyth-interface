@@ -4,20 +4,21 @@ use crate::layout::laid_out_region::LaidOutRegion;
 use crate::layout::region_frame::RegionType;
 use crate::tree::placed_tree::{PlacedTree, PlacedWidget};
 use crate::tree::section_cuts::{DrawnSection, SectionCuts};
-use melyth_interface_draw::draw_list::{DrawItem, DrawList, IconMark, LineSegment, RoundBox, RoundedCorners, StyledTextRun, TextFace, TextRun};
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_draw_list::widget_colours::InterfaceTheme;
+use melyth_interface_draw::draw_list::{
+    DrawItem, DrawList, IconMark, LineSegment, RoundBox, RoundedCorners, StyledTextRun, TextFace, TextRun,
+};
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
+use crate::text_editors::char_advances::{DEFAULT_TAB_WIDTH, with_tabs_as_spaces};
 use crate::text_editors::editor_scroll_bar::scroll_thumb_rect;
 use crate::text_editors::header_press::HeaderPress;
 use crate::text_editors::text_editors_colours::TRANSPARENT;
 use melyth_action_values::data_keys::DataKey;
 
-pub const TAB_SPACES: &str = "    ";
-
 pub fn shown_line_text(line: &str) -> String {
-    if line.contains('\t') { line.replace('\t', TAB_SPACES) } else { line.to_owned() }
+    with_tabs_as_spaces(line, 0, DEFAULT_TAB_WIDTH)
 }
 
 pub struct EditorPainter<'pass> {

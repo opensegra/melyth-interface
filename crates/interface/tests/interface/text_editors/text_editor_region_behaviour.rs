@@ -47,6 +47,7 @@ fn snapshot_with(body: &str) -> TextEditorSnapshot {
         needs_python: None,
         shows_footer: true,
         shows_sidebar: false,
+        tab_width: 4,
         reads: Vec::new(),
     }
 }

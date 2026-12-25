@@ -15,6 +15,7 @@ use crate::region::melyth_region_node_view::node_view_request;
 use crate::region::melyth_region_widgets::parse_widget_property_request;
 use crate::region::settings_row_reading::settings_row_request;
 use crate::region::strip_tab_reading::strip_element_path;
+use crate::region::text_editor_rows::text_editor_request;
 
 pub fn property_action_of(
     engine: &dyn SnapshotReads,
@@ -35,7 +36,8 @@ pub fn property_action_of(
         .or_else(|| custom_property_request(engine, path, shown, gesture))
         .or_else(|| parse_widget_property_request(path, shown, gesture))
         .or_else(|| node_view_request(engine, engine.active_part(), path, shown, gesture))
-        .or_else(|| data_block_browse_request(path, shown));
+        .or_else(|| data_block_browse_request(path, shown))
+        .or_else(|| text_editor_request(path, shown));
     if mapped.is_some() {
         return mapped;
     }

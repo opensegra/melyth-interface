@@ -57,4 +57,5 @@ pub mod strip_modifier_content;
 pub mod strip_tab_content;
 pub mod strip_tab_reading;
 pub mod tab_layout;
+pub mod text_editor_rows;
 pub mod unified_paint_owner;

@@ -45,6 +45,7 @@ mod focus_mode;
 mod region_context;
 pub mod render_view;
 mod screen_painting;
+mod text_entry;
 mod window_opening;
 mod workspace_tools;
 

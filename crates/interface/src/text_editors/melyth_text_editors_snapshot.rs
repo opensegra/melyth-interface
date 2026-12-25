@@ -1,4 +1,5 @@
 use crate::text_editors::console_snapshot::ConsoleLineKind;
+use crate::text_editors::info_log::{InfoLog, InfoReportKind, ReportRangeMode, ReportSelectAll};
 use crate::text_editors::info_snapshot::{InfoRow, InfoRowKind, InfoSnapshot};
 use crate::text_editors::text_editor_snapshot::{ShownText, TextEditorSnapshot, TextSpot};
 use crate::text_editors::text_editors_operators::{InfoOperator, InfoSelectAll};
@@ -11,14 +12,13 @@ use melyth_action_values::document::text_buffer_block::TextPosition;
 use melyth_action_values::modeling::text_buffer_editing::DeleteKind;
 use melyth_action_values::scrollback_line::ScrollbackKind;
 use melyth_action_values::text_buffer::line_edit_kinds::LineMoveDirection;
+use melyth_action_values::text_buffer::syntax_language::{SyntaxLanguage, language_of_text_name};
 use melyth_action_values::text_buffer::text_cursor::CursorMove;
 use melyth_actions::actions_text::text_action::TextAction;
 use melyth_actions::actions_text::text_editor_settings::TextEditorSettingsChange;
 use melyth_actions::operator_ids::Action;
 use melyth_actions::press_plan::PressPlan;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use crate::text_editors::info_log::{InfoLog, InfoReportKind, ReportRangeMode, ReportSelectAll};
-use melyth_action_values::text_buffer::syntax_language::{SyntaxLanguage, language_of_text_name};
 use std::hash::{DefaultHasher, Hash, Hasher};
 
 pub const INFO_EMPTY_MESSAGE: &str = "Each operation you run, and each problem, is listed here.";
@@ -83,6 +83,7 @@ pub fn text_editor_snapshot(engine: &dyn SnapshotReads, shows_footer: bool, show
         needs_python,
         shows_footer,
         shows_sidebar,
+        tab_width: engine.text_editor_space().tab_width,
         reads: shown_text_reads_of(engine),
     }
 }

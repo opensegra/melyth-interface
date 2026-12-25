@@ -75,9 +75,7 @@ pub fn wrapped_row_spans(text: &str, advances: &CharAdvances, width_points: f32)
     let mut start = 0;
     let mut row_width = 0.0;
 
-    for (index, character) in text.chars().enumerate() {
-        let advance = advances.advance_of(character);
-
+    for (index, advance) in advances.advances_in(text).enumerate() {
         if row_width + advance > width_points && index > start {
             rows.push((start, index));
             start = index;

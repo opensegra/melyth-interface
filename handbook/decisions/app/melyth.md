@@ -13098,3 +13098,21 @@ A strip modifier is never applied, so its header has Set Active in place of Appl
 The Compositor card has the node group but not the inputs of the group, which the engine does not hold.
 
 **Proved by** the unit tests of `strip_modifier_layouts.rs`, `strip_modifier_content.rs` and `stack_operator.rs`: written, not yet run.
+
+## D-22453 · The Text editor's sidebar opens, and its rows work
+**Where:** crates/interface/src/region/text_editor_rows.rs, crates/interface/src/text_editors/text_editor_region/text_view_rows.rs, crates/interface/src/text_editors/char_advances.rs, crates/hosting/src/part_hosts/text_hosts.rs
+
+2026-12-25. The Text editor never read the regions of its area, so its sidebar could not be shown and its footer could not be hidden. It
+now follows both, and every row of Properties and Find & Replace works.
+
+The find and replace strings, the three search toggles and the tab width are the engine's, because its find and replace operations use them.
+The indentation is a property of the shown text. The margin and the font size change only how one editor is drawn, so each editor holds
+its own.
+
+Find & Replace opens the sidebar and starts editing the find field. The field exists only once the sidebar is laid out, so the request
+waits for the next layout. A host can now also tell the screen that an area started editing text; before, only an area's own event could.
+
+A tab reaches the next tab stop in place of always being four spaces wide. The font size stays between 8 and 32 points, the range the
+zoom already had, where the reference allows 1 to 256.
+
+**Proved by** the unit tests of `text_editor_rows.rs`, `text_view_rows.rs` and `char_advances.rs`: written, not yet run.
