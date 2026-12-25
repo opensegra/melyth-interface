@@ -53,6 +53,7 @@ impl InterfaceSession {
             .or_else(|| self.ran_menu_search(operation))
             .or_else(|| self.ran_web_operator(operation))
             .or_else(|| self.ran_context_setter(operation))
+            .or_else(|| self.ran_value_drag(operation))
             .or_else(|| self.ran_tool_row(operation))
             .or_else(|| self.ran_workspace_row(operation))
             .or_else(|| self.ran_animation_framing(operation))

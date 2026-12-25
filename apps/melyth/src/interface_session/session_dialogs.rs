@@ -6,6 +6,7 @@ use crate::interface_session::menu_search::MenuSearchDialog;
 use crate::interface_session::save_prompt::SavePrompt;
 use crate::interface_session::window_commands::WindowCommands;
 use melyth_interface::popup::popup_reply::StackReply;
+use melyth_interface_orchestrator::value_drag::ValueDrag;
 
 #[derive(Default)]
 pub(super) struct SessionDialogs {
@@ -15,6 +16,7 @@ pub(super) struct SessionDialogs {
     pub(super) clear_recent: Option<ClearRecentDialog>,
     pub(super) repository_add: Option<RepositoryDialog>,
     pub(super) menu_search: MenuSearchDialog,
+    pub(super) value_drag: Option<ValueDrag>,
 }
 
 impl InterfaceSession {

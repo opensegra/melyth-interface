@@ -8,6 +8,10 @@ use melyth_interface::window_bars::transform_status_bar_hints::transform_status_
 
 impl InterfaceSession {
     pub fn modal_status_hints(&mut self) -> Option<Vec<StatusHint>> {
+        if let Some(hints) = self.value_drag_hints() {
+            return Some(hints);
+        }
+
         if let Some(view_id) = self.modal_transform_view() {
             let MelythEngine { engine, views, .. } = &mut self.melyth;
             let items = views.get(&view_id)?.transform_modal_items(engine.session())?;
