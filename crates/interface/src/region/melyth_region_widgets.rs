@@ -87,7 +87,7 @@ pub fn add_widget_content(
         let stops: Vec<(f32, [f32; 4])> = brush.gradient.stops.iter().map(|stop| (stop.position, stop.color)).collect();
         let ramp = ramp_content_of(
             format!("{RAMP_PREFIX}{PAINT_BRUSH_OWNER}"),
-            ColorRampOwner::PaintBrush,
+            ColorRampOwner::PaintBrush { paint_mode: None },
             &stops,
             brush.gradient.active,
         );
@@ -111,7 +111,7 @@ pub fn add_widget_content(
                 name.to_owned(),
                 CurveContent {
                     control_id: format!("{CURVE_MAPPING_PREFIX}{PAINT_BRUSH_OWNER}.{name}"),
-                    owner: CurveWidgetOwner::Mapping(CurveMappingOwner::PaintBrush { curve }),
+                    owner: CurveWidgetOwner::Mapping(CurveMappingOwner::PaintBrush { curve, paint_mode: None }),
                     curves,
                     active_curve: mapping.active_curve,
                     view,
@@ -235,7 +235,7 @@ pub fn area_drag_request(content: &PropertiesContent, drag: &AreaDrag) -> Option
 fn parse_ramp_owner(control_id: &str) -> Option<ColorRampOwner> {
     let owner = control_id.strip_prefix(RAMP_PREFIX)?;
     if owner == PAINT_BRUSH_OWNER {
-        return Some(ColorRampOwner::PaintBrush);
+        return Some(ColorRampOwner::PaintBrush { paint_mode: None });
     }
 
     let texture: u64 = owner.strip_prefix(TEXTURE_OWNER)?.strip_prefix('.')?.parse().ok()?;

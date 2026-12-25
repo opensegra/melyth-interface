@@ -46,7 +46,7 @@ pub fn paint_curve_request(engine: &dyn SnapshotReads, path: &str, shown: &Shown
             let curves = &engine.paint_modes().paint_curves;
             let chosen = curves.iter().find(|curve| curve.id.0.to_string() == *identifier)?;
 
-            PaintAction::ChoosePaintCurve { name: Some(chosen.name.clone()) }
+            PaintAction::ChoosePaintCurve { name: Some(chosen.name.clone()), paint_mode: None }
         }
         ShownValue::Text(name) if path == PAINT_CURVE_NAME_PATH => {
             let mode = engine.active_paint_mode().unwrap_or(PaintMode::TexturePaint);

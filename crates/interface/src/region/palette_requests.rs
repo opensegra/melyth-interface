@@ -53,12 +53,17 @@ fn order_of(identifier: &str) -> Option<PaletteOrder> {
 
 fn swatch_edit(engine: &dyn SnapshotReads, index: usize, shown: &ShownValue) -> Option<PaintAction> {
     match shown {
-        ShownValue::Flag(true) => Some(PaintAction::SelectPaletteColor { index }),
+        ShownValue::Flag(true) => Some(PaintAction::SelectPaletteColor { index, paint_mode: None }),
         ShownValue::Reals(channels) => {
             let [red, green, blue, ..] = channels.as_slice() else { return None };
             let weight = engine.active_palette()?.colors.get(index)?.weight;
 
-            Some(PaintAction::SetPaletteColor { index, color: [*red, *green, *blue].map(|found| found as f32), weight })
+            Some(PaintAction::SetPaletteColor {
+                index,
+                color: [*red, *green, *blue].map(|found| found as f32),
+                weight,
+                paint_mode: None,
+            })
         }
         _ => None,
     }
@@ -68,7 +73,7 @@ pub fn palette_request(engine: &dyn SnapshotReads, path: &str, shown: &ShownValu
     if browsed_family_of(path) == Some(PALETTE_FAMILY) {
         let name = named_data_block(engine, DataBlockKind::Palette, shown)?;
 
-        return Some(Action::Paint(PaintAction::ChoosePalette { name: Some(name) }));
+        return Some(Action::Paint(PaintAction::ChoosePalette { name: Some(name), paint_mode: None }));
     }
     if let Some(index) = swatch_index_of(path) {
         return swatch_edit(engine, index, shown).map(Action::Paint);
@@ -79,7 +84,7 @@ pub fn palette_request(engine: &dyn SnapshotReads, path: &str, shown: &ShownValu
             PaintAction::RenamePalette { palette: engine.active_palette()?.name.clone(), name: name.clone() }
         }
         (PALETTE_SORT_PATH, ShownValue::Choice(identifier)) => {
-            PaintAction::SortPalette { order: order_of(identifier)? }
+            PaintAction::SortPalette { order: order_of(identifier)?, paint_mode: None }
         }
         _ => return None,
     };
