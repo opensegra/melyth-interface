@@ -1,3 +1,4 @@
+pub mod active_part_panel_context;
 pub mod condition_clause;
 pub mod content_panels;
 pub mod cpu_device_rows;

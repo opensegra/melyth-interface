@@ -4,7 +4,7 @@ use melyth_action_values::document::part::id::PartId;
 use melyth_action_values::io::export::property::PropertyValue;
 use crate::region::path_key_quoting::quoted;
 use melyth_foundation::names::variant_names::variant_name;
-use melyth_operators::properties_data_core::active_part_panel_context::{
+use crate::panels::active_part_panel_context::{
     ActivePartPanelFacts, PanelObjectKind, ScenePanelFacts,
 };
 use melyth_operators::properties_data_core::itasc_panel_state::ItascPanelState;
