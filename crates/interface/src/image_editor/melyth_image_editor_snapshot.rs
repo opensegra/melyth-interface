@@ -47,28 +47,15 @@ use melyth_foundation::names::variant_names::named_variant;
 use melyth_foundation::names::variant_names::variant_name;
 use melyth_foundation::names::variant_names::variant_name_or_empty;
 use melyth_foundation::raster::Histogram;
-use melyth_foundation::raster::line_histogram;
-use melyth_imaging::raster_aces_output_transform::{converts_to_scene_linear, image_colour_space_names};
-use melyth_io_formats::image_tools_tiled_texture_cache::image_files::DATA_COLOUR_SPACE;
 use melyth_action_values::node_editor::compositor_gizmo_drag::CompositorGizmoSurface;
-use melyth_operators::compositor_gizmo_engine::CompositorGizmoReads;
-use melyth_operators::compositor_gizmo_engine::CompositorGizmoView;
-use melyth_operators::editing_mesh_core::mesh_attribute_edits::mesh_attribute_reads::MeshAttributeReads;
+use melyth_engine_session::compositor_gizmo_shown::CompositorGizmoView;
+use melyth_engine_session::part_lists::NamedRows;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_engine_session::uv_layout_request::LayoutRequest;
-use melyth_operators::editing_uv_tools::uv_layout::UvLayoutMesh;
-use melyth_operators::editing_uv_tools::sculpt_settings_answer;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::uv_layout::UvLayoutMesh;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
-use melyth_operators::select_core::paint_brush_edits::PaintBrushReads;
-use melyth_operators::session_align_core::image_editor::{encodes_linear, measured_scopes_of, sampled_pixel_of};
-use melyth_operators::session_align_core::image_source_frames::{movie_decoding_available, movie_frame_count};
-use melyth_operators::session_element_core::engine_state::RenderSlotsView;
-use melyth_operators::session_interface_core::editors_engine_requests::{
-    EditorsEngineReply, EditorsEngineRequest, answer_editors_engine_request,
-};
-use melyth_operators::session_preset_core::scene_rendering::rendered_size;
 use melyth_screen_values::screen_layout::other_editor::OtherEditor;
-use melyth_video_editing_core::mask_core::point_transforming::selected_points_median;
+use melyth_action_values::mask::point_queries::selected_points_median;
 use std::collections::HashMap;
 use std::sync::LazyLock;
 
@@ -142,11 +129,20 @@ pub fn snap_base_options() -> Vec<ChoiceOption> {
         .collect()
 }
 
+fn active_uv_maps(engine: &EngineSnapshot) -> NamedRows {
+    engine
+        .active_part()
+        .and_then(|part| engine.part_lists(part).mesh_layers)
+        .map(|layers| layers.uv_maps)
+        .unwrap_or_default()
+}
+
 pub fn uv_tools_shown(engine: &EngineSnapshot, in_edit_mode: bool) -> UvToolsShown {
-    let settings = engine.project().tool_settings().clone();
+    let settings = engine.tool_settings();
     let uv = &settings.uv;
-    let select_modes = engine.project().mesh_select_mode();
-    let layers = if in_edit_mode { engine.mesh_attribute_layers(None) } else { None };
+    let select_modes = engine.mode_facts().mesh_select_mode;
+    let uv_maps = if in_edit_mode { active_uv_maps(engine) } else { NamedRows::default() };
+    let active_uv_map = uv_maps.active.and_then(|index| uv_maps.names.get(index)).cloned();
 
     UvToolsShown {
         sync_select: uv.sync_select,
@@ -163,8 +159,8 @@ pub fn uv_tools_shown(engine: &EngineSnapshot, in_edit_mode: bool) -> UvToolsSho
         proportional: settings.proportional_elements,
         proportional_falloff: identifier_of(settings.proportional_falloff),
         falloff_options: falloff_options(),
-        uv_maps: layers.as_ref().map(|found| found.uv_maps.clone()).unwrap_or_default(),
-        active_uv_map: layers.and_then(|found| found.active_uv_map),
+        uv_maps: uv_maps.names,
+        active_uv_map,
         use_custom_region: uv.use_custom_region,
         custom_region: uv.custom_region,
         show_same_image: uv.show_same_image,
@@ -184,8 +180,8 @@ pub fn empty_picture(
     image: u64,
     display_aspect: [f32; 2],
 ) -> Option<(ShownPicture, bool, bool)> {
-    let [width_pixels, height_pixels] = match engine.project().image(ImageId(image))?.image_type {
-        ImageType::RenderResult => rendered_size(engine.project().active_scene()?),
+    let [width_pixels, height_pixels] = match engine.image(ImageId(image))?.image_type {
+        ImageType::RenderResult => engine.rendered_size()?,
         ImageType::Compositing => [EMPTY_VIEWER_PIXELS; 2],
         _ => return None,
     };
@@ -196,8 +192,8 @@ pub fn empty_picture(
 }
 
 pub fn shown_picture(engine: &EngineSnapshot, image: u64) -> Option<(ShownPicture, bool, bool)> {
-    let display_aspect = engine.project().image(ImageId(image))?.display_aspect;
-    let Some(buffer) = engine.prepared_image(ImageId(image)) else {
+    let display_aspect = engine.image(ImageId(image))?.display_aspect;
+    let Some(buffer) = engine.image_pixels(ImageId(image)) else {
         return empty_picture(engine, image, display_aspect);
     };
 
@@ -246,7 +242,7 @@ pub fn uv_layout_request(request: &SnapshotRequest, in_edit_mode: bool) -> Optio
 
 pub fn uv_meshes_of(engine: &EngineSnapshot, request: &SnapshotRequest, in_edit_mode: bool) -> Vec<UvMeshShown> {
     let Some(layout_request) = uv_layout_request(request, in_edit_mode) else { return Vec::new() };
-    let Some(layout) = engine.prepared_reads.uv_layouts.answer(&layout_request) else { return Vec::new() };
+    let Some(layout) = engine.uv_layout(&layout_request) else { return Vec::new() };
 
     layout.meshes.iter().cloned().map(uv_mesh_of).collect()
 }
@@ -261,10 +257,7 @@ pub fn generated_kind_shown(kind: GeneratedImageType) -> GeneratedKindShown {
 
 pub fn animated_shown(engine: &EngineSnapshot, found: &ImageData) -> AnimatedImageShown {
     let settings = found.image_user;
-    let missing_driver = match found.source == ImageSource::Movie {
-        true => movie_decoding_available(engine).err().map(|error| error.to_string()),
-        false => None,
-    };
+    let movie = engine.image_movie_facts(found.id).unwrap_or_default();
 
     AnimatedImageShown {
         frame_duration: settings.frame_duration,
@@ -273,8 +266,8 @@ pub fn animated_shown(engine: &EngineSnapshot, found: &ImageData) -> AnimatedIma
         uses_cyclic: settings.use_cyclic,
         uses_auto_refresh: settings.use_auto_refresh,
         uses_deinterlace: found.use_deinterlace,
-        movie_frame_count: movie_frame_count(engine, found).unwrap_or_default(),
-        missing_driver,
+        movie_frame_count: movie.frame_count.unwrap_or_default(),
+        missing_driver: movie.missing_driver,
     }
 }
 
@@ -337,11 +330,11 @@ pub fn image_details(
 }
 
 pub fn render_slots_shown(engine: &EngineSnapshot) -> RenderSlotsShown {
-    let view = RenderSlotsView::of(engine.render_slots());
+    let view = engine.render_slots_view();
     let metadata = view.metadata;
     let slots: Vec<RenderSlotShown> =
         view.slots.into_iter().map(|slot| RenderSlotShown { name: slot.name, is_rendered: slot.rendered }).collect();
-    let last_rendered = slots.iter().any(|slot| slot.is_rendered).then_some(engine.render_slots().last_render);
+    let last_rendered = slots.iter().any(|slot| slot.is_rendered).then_some(engine.last_rendered_slot());
 
     RenderSlotsShown {
         slots,
@@ -365,7 +358,7 @@ pub fn render_slots_shown(engine: &EngineSnapshot) -> RenderSlotsShown {
 }
 
 pub fn image_views_shown(engine: &EngineSnapshot, image: u64) -> ImageViewsShown {
-    let Some(views) = engine.prepared_reads.image_views.answer(&ImageId(image)) else {
+    let Some(views) = engine.image_views(ImageId(image)) else {
         return ImageViewsShown::default();
     };
 
@@ -377,19 +370,11 @@ pub fn image_views_shown(engine: &EngineSnapshot, image: u64) -> ImageViewsShown
     }
 }
 
-pub fn colour_spaces() -> Vec<String> {
-    image_colour_space_names()
-        .iter()
-        .filter(|name| name.as_str() == DATA_COLOUR_SPACE || converts_to_scene_linear(name.as_str()))
-        .cloned()
-        .collect()
-}
-
 pub fn uv_sculpt_shown(engine: &EngineSnapshot) -> UvSculptShown {
-    let settings = sculpt_settings_answer(&engine.project().paint_modes().uv_sculpt);
+    let settings = engine.uv_sculpt_settings();
 
     let defaults = UvSculptShown::default();
-    let mapping = engine.project().paint_modes().uv_sculpt.curve_distance_falloff.clone();
+    let mapping = &engine.paint_modes().uv_sculpt.curve_distance_falloff;
 
     UvSculptShown {
         size_pixels: f64::from(settings.size),
@@ -414,16 +399,14 @@ pub fn active_paint_tool(engine: &EngineSnapshot) -> Option<String> {
     static PAINT_TOOL_MAP: LazyLock<HashMap<&'static str, &'static str>> =
         LazyLock::new(|| PAINT_TOOLS.iter().copied().collect());
 
-    let brush = engine.active_paint_brush(PaintMode::TexturePaint);
+    let brush = engine.active_brush(PaintMode::TexturePaint)?;
     let kind = identifier_of(brush.common.image_brush_type);
 
     PAINT_TOOL_MAP.get(kind.as_str()).map(|title| (*title).to_owned())
 }
 
 pub fn sampled(engine: &EngineSnapshot, image: u64, pixel: [u32; 2], size: u32) -> Option<ShownSampledPixel> {
-    let buffer = engine.prepared_image(ImageId(image))?;
-    let colour_space = &engine.project().image(ImageId(image))?.colour_space;
-    let found = sampled_pixel_of(buffer, colour_space, (pixel[0], pixel[1]), size.clamp(1, 128)).ok()?;
+    let found = engine.image_sample(ImageId(image), pixel, size)?;
 
     Some(ShownSampledPixel {
         x: pixel[0],
@@ -454,10 +437,8 @@ pub fn waveform_mode_stored(mode: WaveformModeShown) -> ScopeWaveformMode {
 
 pub fn scopes_of(engine: &EngineSnapshot, image: u64, request: &SnapshotRequest) -> Option<ScopesShown> {
     let wanted = request.scopes?;
-    let buffer = engine.prepared_image(ImageId(image))?;
-    let encodes = encodes_linear(buffer, &engine.project().image(ImageId(image))?.colour_space);
     let resolution = (wanted.accuracy_percent, wanted.full_resolution);
-    let scopes = measured_scopes_of(buffer, encodes, resolution, waveform_mode_stored(wanted.waveform_mode));
+    let scopes = engine.image_scopes(ImageId(image), resolution, waveform_mode_stored(wanted.waveform_mode))?;
 
     Some(ScopesShown {
         histogram: histogram_of(scopes.histogram),
@@ -470,25 +451,13 @@ pub fn scopes_of(engine: &EngineSnapshot, image: u64, request: &SnapshotRequest)
 }
 
 pub fn shown_line_histogram(engine: &EngineSnapshot, image: u64, line: [[f32; 2]; 2]) -> Option<HistogramShown> {
-    let buffer = engine.prepared_image(ImageId(image))?;
-    let encodes = encodes_linear(buffer, &engine.project().image(ImageId(image))?.colour_space);
-
-    Some(histogram_of(line_histogram(buffer, encodes, line[0], line[1])))
-}
-
-pub fn active_texture_image(engine: &EngineSnapshot) -> Option<u64> {
-    match answer_editors_engine_request(engine, EditorsEngineRequest::EngineActiveTextureImage) {
-        Ok(EditorsEngineReply::EngineActiveTextureImage(image)) => image,
-        Err(_) => None,
-    }
+    engine.image_line_histogram(ImageId(image), line).map(histogram_of)
 }
 
 pub fn node_gizmo_of(engine: &EngineSnapshot, points_per_pixel: f32) -> Option<NodeGizmoShown> {
     let view =
         CompositorGizmoView { surface: CompositorGizmoSurface::ViewerImage, points_per_pixel, display_scale: 1.0 };
-    let reply = engine.compositor_gizmos(None, view).ok()?;
-
-    let gizmo = reply.gizmo?;
+    let gizmo = engine.compositor_gizmo(None, view)?;
     let handles = gizmo
         .handles
         .iter()
@@ -512,9 +481,8 @@ pub fn node_gizmo_of(engine: &EngineSnapshot, points_per_pixel: f32) -> Option<N
 }
 
 pub fn mask_shown(engine: &EngineSnapshot) -> MaskShown {
-    let project = engine.project();
-    let masks = project.masks().iter().map(|mask| (mask.id.0, mask.name.clone())).collect();
-    let Some(mask) = project.mask_editing().mask.and_then(|id| project.masks().by_id(id)) else {
+    let masks = engine.masks().into_iter().map(|mask| (mask.id.0, mask.name.clone())).collect();
+    let Some(mask) = engine.edited_mask() else {
         return MaskShown { masks, ..MaskShown::default() };
     };
 
@@ -539,11 +507,11 @@ pub fn mask_shown(engine: &EngineSnapshot) -> MaskShown {
 }
 
 pub fn clones_from_image(engine: &EngineSnapshot) -> bool {
-    let brush = engine.active_paint_brush(PaintMode::TexturePaint);
-    let settings = &engine.project().paint_modes().image_paint_settings;
+    let clones = engine
+        .active_brush(PaintMode::TexturePaint)
+        .is_some_and(|brush| brush.common.image_brush_type == BrushImageBrushType::Clone);
 
-    brush.common.image_brush_type == BrushImageBrushType::Clone
-        && settings.clone_image.is_some_and(|id| engine.project().image(id).is_some())
+    clones && engine.paint_modes().image_paint_settings.clone_image.is_some_and(|id| engine.image(id).is_some())
 }
 
 pub fn paint_popovers() -> Vec<(String, String)> {
@@ -561,7 +529,7 @@ pub fn starting_image(engine: &EngineSnapshot, workspace_id: &str) -> Option<u64
         _ => return None,
     };
 
-    engine.project().images().iter().find(|image| image.image_type == image_type).map(|image| image.id.0)
+    engine.images().into_iter().find(|image| image.image_type == image_type).map(|image| image.id.0)
 }
 
 pub fn start_image_editor_in_workspace(engine: &EngineSnapshot, region: &mut ImageEditorRegion, workspace_id: &str) {
@@ -592,7 +560,7 @@ pub fn image_editor_pictures(
     snapshot: &ImageEditorSnapshot,
 ) -> Vec<(PictureId, ImageId, &'static str)> {
     let Some(picture) = snapshot.picture.as_ref().filter(|picture| picture.has_pixels) else { return Vec::new() };
-    if engine.project().image(ImageId(picture.image)).is_none() {
+    if engine.image(ImageId(picture.image)).is_none() {
         return Vec::new();
     }
 

@@ -1761,7 +1761,6 @@ dependencies = [
  "melyth-screen-values",
  "melyth-scripting-core",
  "melyth-session",
- "melyth-video-editing-core",
  "png",
  "pollster",
  "roxmltree",

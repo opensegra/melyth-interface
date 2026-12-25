@@ -8,7 +8,7 @@ use crate::image_editor::uv_modal::{begin_gesture, end_gesture};
 use melyth_actions::mask::mask_action::{MaskAction, MaskSelectAllAction, MaskSelectMode};
 use melyth_interface_draw::point_rect::RegionPoint;
 use melyth_actions::operator_ids::Action;
-use melyth_video_editing_core::mask_core::mask_parenting::coord_from_frame;
+use melyth_action_values::mask::point_queries::coord_from_frame;
 
 pub const MASK_CIRCLE_RADIUS_PIXELS: f32 = 25.0;
 

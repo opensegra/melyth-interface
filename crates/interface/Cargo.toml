@@ -37,7 +37,6 @@ melyth-nodes.workspace = true
 melyth-operators.workspace = true
 melyth-scripting-core.workspace = true
 melyth-screen-values.workspace = true
-melyth-video-editing-core.workspace = true
 melyth-session.workspace = true
 melyth-interface-orchestrator.workspace = true
 melyth-rigging-core.workspace = true
