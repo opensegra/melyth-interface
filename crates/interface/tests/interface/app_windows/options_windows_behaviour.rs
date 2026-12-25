@@ -1,7 +1,4 @@
-use melyth_interface_draw::draw_list::DrawItem;
-use melyth_interface_draw::layout_tree::PropertyControl;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_interface_draw::point_rect::RegionPoint;
 use melyth_interface::app_windows::app_window::AppWindow;
 use melyth_interface::app_windows::app_window_snapshot::{AppWindowSnapshot, ListedEntry};
 use melyth_interface::glyph_atlas::GlyphAtlas;
@@ -10,6 +7,9 @@ use melyth_interface::hit_path::menu_choice::MenuChoice;
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
 use melyth_interface::hit_path::region_event::{KeyModifiers, LogicalPointerButton, RegionCommand, RegionEvent};
 use melyth_interface::layout::region_view::RegionView;
+use melyth_interface_draw::draw_list::DrawItem;
+use melyth_interface_draw::layout_tree::PropertyControl;
+use melyth_interface_draw::point_rect::RegionPoint;
 
 fn app_press(id: &str) -> PressedOperation {
     PressedOperation::parsed(id).unwrap_or_else(|| panic!("{id} names no operation"))
@@ -437,65 +437,7 @@ fn image_export_rows_follow_the_format_choices() -> TestOutcome {
     Ok(())
 }
 
-#[test]
-fn collection_exporters_show_the_active_exporter_options_under_a_prefix() -> TestOutcome {
-    let snapshot =
-        snapshot_with(&[flag("panel_open.exporters.active_exporter", true), flag("exporter.export_uv", true)], &[])
-            .with_list("exporters", options(&["0", "1"]))
-            .with_list(
-                "exporters.handlers",
-                vec![
-                    ListedEntry {
-                        id: "IO_FH_obj".to_owned(),
-                        label: "Wavefront OBJ".to_owned(),
-                        detail: String::new(),
-                        enabled: true,
-                        picture: 0,
-                    },
-                    ListedEntry {
-                        id: "IO_FH_x".to_owned(),
-                        label: "X".to_owned(),
-                        detail: "#1".to_owned(),
-                        enabled: false,
-                        picture: 0,
-                    },
-                ],
-            )
-            .with_text("exporters.active", "0")
-            .with_text("exporter.kind", "obj")
-            .with_text("exporter.title", "Wavefront OBJ");
-    let mut window = open("collection_exporters", snapshot)?;
-
-    assert!(window.has("exporter.export_uv"));
-    assert!(window.has("exporter_file.filepath"));
-    assert!(window.has("exporters.name.1"));
-    assert_eq!(window.click("exporter.export_uv")?, vec![set_flag("exporter.export_uv", false)]);
-    assert_eq!(
-        window.click("exporters.export")?,
-        vec![RegionCommand::RunOperator { operation: app_press("exporters.export") }]
-    );
-    assert_eq!(
-        window.click("exporters.active_exporter")?,
-        vec![set_flag("panel_open.exporters.active_exporter", false)]
-    );
-    window.open_panel("exporters.add")?;
-    assert_eq!(window.target("exporters.add.IO_FH_x").map(|target| target.enabled), Some(false));
-    assert!(matches!(
-        window.target("exporters.add.IO_FH_obj").map(|target| target.action),
-        Some(HitAction::RunOperator { .. })
-    ));
-
-    Ok(())
-}
-
 impl OpenedWindow {
-    fn hover_tooltip(&mut self, control_id: &str) -> Result<Option<String>, Box<dyn std::error::Error>> {
-        let target = self.target(control_id).ok_or_else(|| format!("no control {control_id}"))?;
-        let point = RegionPoint { x: target.rect.x + 4.0, y: target.rect.y + target.rect.height * 0.5 };
-
-        Ok(self.window.respond(&RegionEvent::PointerMoved { point, modifiers: KeyModifiers::default() }).tooltip)
-    }
-
     fn text_left_of(&mut self, control_id: &str) -> Result<Vec<String>, Box<dyn std::error::Error>> {
         let target = self.target(control_id).ok_or_else(|| format!("no control {control_id}"))?;
         let laid = self.window.laid_out(&TALL_VIEW, &mut self.atlas);
@@ -574,18 +516,6 @@ fn image_export_codec_lists_come_from_the_setting_enums() -> TestOutcome {
 
         assert_eq!(options.iter().map(|option| option.label.as_str()).collect::<Vec<_>>(), expected);
     }
-
-    Ok(())
-}
-
-#[test]
-fn collection_exporter_buttons_show_their_tooltips() -> TestOutcome {
-    let snapshot =
-        AppWindowSnapshot::default().with_list("exporters", options(&["0"])).with_text("exporters.active", "0");
-    let mut window = open("collection_exporters", snapshot)?;
-
-    assert_eq!(window.hover_tooltip("exporters.move_up")?.as_deref(), Some("Move Exporter"));
-    assert_eq!(window.hover_tooltip("exporters.remove")?.as_deref(), Some("Remove Exporter"));
 
     Ok(())
 }

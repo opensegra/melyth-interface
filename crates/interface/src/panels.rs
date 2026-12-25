@@ -9,6 +9,7 @@ pub mod data_block_template;
 pub mod decorator_columns;
 pub mod drawn_keys;
 pub mod enum_choices;
+pub mod exporter_panels;
 pub mod header_bars;
 pub mod header_menu;
 pub mod id_pointer_types;

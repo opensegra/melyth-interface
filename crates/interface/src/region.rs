@@ -1,5 +1,6 @@
 pub mod annotation_panel;
 pub mod annotation_rows;
+pub mod collection_exporter_rows;
 pub mod curves_brush_rows;
 pub mod custom_property_owners;
 pub mod custom_property_reading;

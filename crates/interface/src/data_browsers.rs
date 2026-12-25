@@ -1,6 +1,7 @@
 pub mod asset_details_layout;
 pub(crate) mod browser_colours;
 pub mod browser_reads;
+pub mod collection_exporter_content;
 pub mod file_browser_commands;
 mod file_browser_execute_layout;
 mod file_browser_files_layout;

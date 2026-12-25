@@ -6,7 +6,7 @@ use crate::layout::region_frame::RegionType;
 use crate::region::properties_editor::PropertiesEditor;
 use crate::tree::read_keys::*;
 
-pub const PROPERTIES_STRUCTURE_FIELDS: [DataField; 41] = [
+pub const PROPERTIES_STRUCTURE_FIELDS: [DataField; 42] = [
     DataField::Exists,
     DataField::Name,
     DataField::Contents,
@@ -27,6 +27,7 @@ pub const PROPERTIES_STRUCTURE_FIELDS: [DataField; 41] = [
     DataField::ShaderEffects,
     DataField::ParticleSettings,
     DataField::Collections,
+    DataField::Exporters,
     DataField::Objects,
     DataField::Mode,
     DataField::ToolSettings,

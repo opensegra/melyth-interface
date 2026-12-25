@@ -12982,3 +12982,20 @@ Not here: saved presets (engine #3117), and choosing single actions in the glTF 
 
 **Proved by** the unit tests of the three interface files and `a_format_setting_changes_the_export_and_restore_defaults_brings_it_back`:
 written, not yet run.
+
+## D-22446 · The Exporters panel edits the exporters of a collection and of the Scene Collection
+**Where:** crates/interface/src/data_browsers/collection_exporter_content.rs, crates/interface/src/region/collection_exporter_rows.rs, crates/interface/src/panels/exporter_panels.rs, apps/melyth/src/interface_session/collection_exporters.rs
+
+2026-12-25. The panel was one button that did nothing. It now has the list of exporters, the Add Exporter menu, remove, move and Export All,
+and below them the selected exporter with its file, its Export button and its settings. The settings rows are the same option forms the
+file browser shows, so a format has one table for both places. A row change writes the whole exporter back through one action.
+
+The reference hides the Collection tab for the Scene Collection, so its exporters cannot be reached there. Melyth shows the tab with the title
+Scene Collection and hides the panels that only a real collection has.
+
+The option windows had an unused form with the same list and buttons under names of its own. It is gone, with its seven operation names.
+
+Not here: renaming an exporter in its row, saving whether its panel is open, choosing the file in a browser, the preset menu (engine
+#3117), and one undo step for a whole drag of a number, for which the engine's action has no gesture.
+
+**Proved by** the unit tests of `collection_exporter_content.rs` and `file_format_settings.rs`: written, not yet run.
