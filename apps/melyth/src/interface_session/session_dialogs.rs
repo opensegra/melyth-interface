@@ -1,6 +1,7 @@
 use super::*;
 use crate::interface_session::batch_rename::BatchRenameDialog;
 use crate::interface_session::clear_recent::ClearRecentDialog;
+use crate::interface_session::custom_property_edit::CustomPropertyDialog;
 use crate::interface_session::extension_repositories::RepositoryDialog;
 use crate::interface_session::menu_search::MenuSearchDialog;
 use crate::interface_session::property_drivers::DriverPopover;
@@ -17,6 +18,7 @@ pub(super) struct SessionDialogs {
     pub(super) clear_recent: Option<ClearRecentDialog>,
     pub(super) repository_add: Option<RepositoryDialog>,
     pub(super) driver_popover: Option<DriverPopover>,
+    pub(super) custom_property: Option<CustomPropertyDialog>,
     pub(super) menu_search: MenuSearchDialog,
     pub(super) value_drag: Option<ValueDrag>,
 }
@@ -28,6 +30,7 @@ impl InterfaceSession {
             || self.answered_clear_recent(reply)
             || self.answered_repository_add(reply)
             || self.answered_driver_popover(reply)
+            || self.answered_custom_property_edit(reply)
             || self.answered_menu_search(reply)
     }
 }

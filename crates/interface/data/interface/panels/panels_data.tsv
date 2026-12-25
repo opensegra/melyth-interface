@@ -122,6 +122,8 @@ node	body	0	when		active	!Speaker.muted
 node	body	1	when		property	property.cone_volume_outer	Speaker.cone_volume_outer	Outer Cone Volume	number	1.000	
 panel	data.speaker	DATA_PT_speaker_animation	Animation		1	0	state in objectSpeaker|objectSpeakerParent	
 node	body	0	when !context.speaker		label	No animatable data-block, please report as bug	ERROR
+panel	data.speaker	DATA_PT_custom_props_speaker	Custom Properties		1	0	state in objectSpeaker|objectSpeakerParent	
+node	body	0			operator	wm.properties_add.object.data	New		
 panel	data.camera	DATA_PT_context_camera			0	1	30000000c00000000	
 node	body	0			operator	template.ID	Data-Block		
 panel	data.camera	DATA_PT_lens	Lens		0	0	30000000c00000000	

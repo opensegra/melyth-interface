@@ -110,6 +110,7 @@ mod child_windows;
 mod clear_recent;
 mod clip_view;
 mod context_setters;
+mod custom_property_edit;
 mod extension_repositories;
 mod eyedropper;
 mod file_select;

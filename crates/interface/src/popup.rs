@@ -7,6 +7,7 @@ pub mod colour_picker_region;
 pub mod colour_picker_spec;
 pub mod colour_space;
 pub mod confirm_prompt_form;
+pub mod custom_property_form;
 pub mod form_readings;
 pub mod form_region;
 pub mod form_rows;
