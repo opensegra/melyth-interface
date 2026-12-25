@@ -199,6 +199,9 @@ fn route_command(
 
     let ScreenEntry { screen, hosts, opened_popups, .. } = entry;
     let bounds = screen.bounds();
+
+    screen.note_text_editing(area_id, &area_command.command);
+
     let Some(area) = screen.area_mut(area_id) else { return Vec::new() };
 
     let host = part_host_of(area.part());

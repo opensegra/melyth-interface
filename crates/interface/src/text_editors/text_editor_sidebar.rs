@@ -27,6 +27,8 @@ pub struct TextSidebar {
     panels: InterfaceRegion,
     rect: PointRect,
     editing_text: bool,
+    read_revision: Option<u64>,
+    asked_field: Option<String>,
 }
 
 impl TextSidebar {
@@ -36,7 +38,7 @@ impl TextSidebar {
         panels.adopt_content(&text_sidebar_content());
         panels.show_tab(TEXT_SIDEBAR_TAB);
 
-        Self { panels, rect: PointRect::default(), editing_text: false }
+        Self { panels, rect: PointRect::default(), editing_text: false, read_revision: None, asked_field: None }
     }
 
     pub fn place(&mut self, rect: PointRect) {
@@ -57,7 +59,30 @@ impl TextSidebar {
     }
 
     pub fn adopt_values(&mut self, revision: u64, live: HashMap<String, LiveProperty>) {
+        self.read_revision = Some(revision);
         self.panels.adopt_values(revision, live);
+    }
+
+    pub fn adopt_view_rows(&mut self, rows: HashMap<String, LiveProperty>) {
+        let Some(revision) = self.read_revision else { return };
+
+        self.panels.adopt_changed_values(revision, rows);
+    }
+
+    pub fn ask_to_edit(&mut self, panel: &str, path: &str) {
+        self.panels.open_panel(panel);
+        self.asked_field = Some(path.to_owned());
+        self.editing_text = true;
+    }
+
+    fn start_asked_field(&mut self, painter: &mut EditorPainter<'_>) {
+        let Some(path) = self.asked_field.take() else { return };
+
+        self.panels.laid_out(painter.atlas);
+
+        let reply = self.panels.edit_field_at(&path);
+
+        self.editing_text = !reply.commands.is_empty();
     }
 
     pub(super) fn widget_reads(&self) -> impl Iterator<Item = &WidgetReads> {
@@ -88,6 +113,8 @@ impl TextSidebar {
         if self.rect.width <= 0.0 || self.rect.height <= 0.0 {
             return;
         }
+
+        self.start_asked_field(painter);
 
         let origin = self.origin();
         let laid = self.panels.laid_out(painter.atlas);

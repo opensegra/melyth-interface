@@ -37,6 +37,10 @@ impl PartRegion for TextEditorRegion {
         TextEditorRegion::hovered_tooltip(self)
     }
 
+    fn sidebar_shown(&self) -> Option<bool> {
+        Some(self.shows_sidebar())
+    }
+
     fn set_shows_menus(&mut self, shows_menus: bool) {
         TextEditorRegion::set_shows_menus(self, shows_menus);
     }
@@ -45,7 +49,11 @@ impl PartRegion for TextEditorRegion {
         let footer_on_top =
             placed.iter().any(|shown| shown.region == RegionType::Footer && shown.alignment == RegionAlignment::Top);
 
+        let rect_of =
+            |region: RegionType| placed.iter().find(|shown| shown.region == region).and_then(|shown| shown.rect);
+
         self.set_region_sides(HeaderSide::of_placed(placed), footer_on_top);
+        self.set_regions_shown(rect_of(RegionType::Footer).is_some(), rect_of(RegionType::Ui).map(|rect| rect.width));
     }
 }
 

@@ -1,4 +1,5 @@
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
+use melyth_interface::layout::region_frame::RegionType;
 use melyth_interface::region::live_property_reading::live_property_of;
 use melyth_interface::screen::part_region::typed_part_mut;
 use melyth_interface::screen::screen_area::ScreenArea;
@@ -7,12 +8,15 @@ use melyth_interface::screen::snapshot_read::SnapshotRead;
 use melyth_interface::text_editors::console_region::ConsoleRegion;
 use melyth_interface::text_editors::info_region::InfoRegion;
 use melyth_interface::text_editors::text_editor_region::TextEditorRegion;
+use melyth_interface::text_editors::text_operator_ids::TextOperator;
 use melyth_interface::text_editors::text_reads::changes_patch_shown_text_only;
 
 use crate::ffi_editor_snapshots::melyth_text_editors_snapshot::{
     apply_console_operator, apply_text_operator, console_snapshot,
 };
-use crate::part_hosts::part_host::{AreaCommandRun, AreaRefresh, OperatorPress, PartHost, RefreshEnd};
+use crate::part_hosts::part_host::{
+    AreaCommandRun, AreaRefresh, OperatorPress, PartHost, PropertySet, RefreshEnd, applied_property,
+};
 use melyth_interface::screen::screen_command_outcome::CommandOutcome;
 use melyth_interface::text_editors::melyth_text_editors_snapshot::InfoCommandOutcome;
 use melyth_interface::text_editors::melyth_text_editors_snapshot::TextEditorsCommandOutcome;
@@ -41,24 +45,30 @@ impl PartHost for TextPartHost {
             let patches_text_only = !first && changed.as_deref().is_some_and(changes_patch_shown_text_only);
 
             if patches_text_only {
-                area.read_snapshot_on_part(SnapshotRead::new("text_editor_text", published.clone(), move |engine, region| {
-                    let Some(region) = typed_part_mut::<TextEditorRegion>(region) else { return };
+                area.read_snapshot_on_part(SnapshotRead::new(
+                    "text_editor_text",
+                    published.clone(),
+                    move |engine, region| {
+                        let Some(region) = typed_part_mut::<TextEditorRegion>(region) else { return };
 
-                    region.adopt_shown_text(shown_text_of_editor(engine), shown_text_reads_of(engine));
-                    region.note_values_read_through(revision);
-                }));
+                        region.adopt_shown_text(shown_text_of_editor(engine), shown_text_reads_of(engine));
+                        region.note_values_read_through(revision);
+                    },
+                ));
             } else {
-                area.read_snapshot_on_part(SnapshotRead::new("text_editor", published.clone(), move |engine, region| {
-                    let Some(region) = typed_part_mut::<TextEditorRegion>(region) else { return };
+                area.read_snapshot_on_part(SnapshotRead::new(
+                    "text_editor",
+                    published.clone(),
+                    move |engine, region| {
+                        let Some(region) = typed_part_mut::<TextEditorRegion>(region) else { return };
 
-                    let shown = region.snapshot();
-                    let first = region.values_read_through().is_none();
-                    let (shows_footer, shows_sidebar) =
-                        if first { (true, false) } else { (shown.shows_footer, shown.shows_sidebar) };
+                        let shown = region.snapshot();
+                        let (shows_footer, shows_sidebar) = (shown.shows_footer, shown.shows_sidebar);
 
-                    region.adopt(text_editor_snapshot(engine, shows_footer, shows_sidebar));
-                    region.note_values_read_through(revision);
-                }));
+                        region.adopt(text_editor_snapshot(engine, shows_footer, shows_sidebar));
+                        region.note_values_read_through(revision);
+                    },
+                ));
             }
         }
 
@@ -81,9 +91,26 @@ impl PartHost for TextPartHost {
         RefreshEnd::ReadRevision
     }
 
+    fn set_property(
+        &self,
+        area: &mut ScreenArea,
+        run: &mut AreaCommandRun<'_>,
+        property: &PropertySet<'_>,
+    ) -> Vec<AreaCommand> {
+        let set_in_view = area
+            .typed_region_mut::<TextEditorRegion>()
+            .is_some_and(|region| region.set_view_property(property.path, property.value));
+
+        if set_in_view {
+            return Vec::new();
+        }
+
+        applied_property(run, property)
+    }
+
     fn run_operator(
         &self,
-        _area: &mut ScreenArea,
+        area: &mut ScreenArea,
         run: &mut AreaCommandRun<'_>,
         press: &OperatorPress<'_>,
     ) -> Vec<AreaCommand> {
@@ -94,7 +121,15 @@ impl PartHost for TextPartHost {
 
         adopt_text_outcome(edited, press, run.outcome);
 
-        Vec::new()
+        if !matches!(press.operation, PressedOperation::Text(TextOperator::StartFind)) {
+            return Vec::new();
+        }
+
+        area.show_region(RegionType::Ui, true);
+
+        area.typed_region_mut::<TextEditorRegion>()
+            .map(|region| press.forwarded(region.start_find()))
+            .unwrap_or_default()
     }
 }
 

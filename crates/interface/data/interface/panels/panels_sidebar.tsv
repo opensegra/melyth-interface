@@ -1169,35 +1169,37 @@ node	body	0			property	property.sub_parent	MaskParent.sub_parent	Track	text
 node	body	0	when MaskParent.id_type == "MOVIECLIP" && MaskParent.id		property	property.sub_parent	MaskParent.sub_parent	Track	search			ANIM_DATA
 panel	sidebar.clip.mask	CLIP_PT_mask_animation	Animation		1	0	when SpaceClipEditor.mask && SpaceClipEditor.mode == "MASK"	
 panel	sidebar.text.text	TEXT_PT_properties	Properties		0	0		
-node	body	0			column	0
-node	body	1			row	1
+node	body	0			active	SpaceTextEditor.text
+node	body	1			column	0	Margin
 node	body	2			row	1
-node	body	3			property	property.show_margin	SpaceTextEditor.show_margin		toggle	0	#157
 node	body	3			row	1
-node	body	4	when		active	SpaceTextEditor.show_margin
-node	body	5			property	property.margin_column	SpaceTextEditor.margin_column		number	0	#157
-node	body	0			property	property.font_size	SpaceTextEditor.font_size	Font Size	number	0	#157
-node	body	0			property	property.tab_width	SpaceTextEditor.tab_width	Tab Width	number	0	#157
-node	body	0			property	property.indentation	Text.indentation	Indentation	choice	Tabs	#157
+node	body	4			property	property.show_margin	SpaceTextEditor.show_margin		toggle	0	
+node	body	4			row	1
+node	body	5			active	SpaceTextEditor.show_margin
+node	body	6			property	property.margin_column	SpaceTextEditor.margin_column		number	80	
+node	body	1			property	property.font_size	SpaceTextEditor.font_size	Font Size	number	12	
+node	body	1			property	property.tab_width	SpaceTextEditor.tab_width	Tab Width	number	4	
+node	body	1	when SpaceTextEditor.text		property	property.indentation	Text.indentation	Indentation	choice	Spaces	
 panel	sidebar.text.text	TEXT_PT_find	Find & Replace		0	0		
 node	body	0			column	0
 node	body	1			row	1
-node	body	2			property	property.find_text	SpaceTextEditor.find_text		text		#157	VIEWZOOM
-node	body	2			operator	text.find_set_selected	Find & Set Selection	EYEDROPPER	#157
-node	body	1			operator	text.find	Find Next		#157
+node	body	2			property	property.find_text	SpaceTextEditor.find_text		text			VIEWZOOM
+node	body	2			operator	text.find_set_selected	Find & Set Selection	EYEDROPPER	
+node	body	1			operator	text.find	Find Next		
 node	body	0			separator
 node	body	0			column	0
 node	body	1			row	1
-node	body	2			property	property.replace_text	SpaceTextEditor.replace_text		text		#157	DECORATE_OVERRIDE
-node	body	2			operator	text.replace_set_selected	Replace & Set Selection	EYEDROPPER	#157
+node	body	2			property	property.replace_text	SpaceTextEditor.replace_text		text			DECORATE_OVERRIDE
+node	body	2			operator	text.replace_set_selected	Replace & Set Selection	EYEDROPPER	
 node	body	1			row	1
-node	body	2			operator	text.replace	Replace		#157
-node	body	2			operator	text.replace.all	Replace All		#157
+node	body	2			operator	text.replace	Replace		
+node	body	2			operator	text.replace.all	Replace All		
 node	body	0			separator
-node	body	0			column	0
-node	body	1			property	property.use_match_case	SpaceTextEditor.use_match_case	Match Case	toggle	0	#157
-node	body	1			property	property.use_find_wrap	SpaceTextEditor.use_find_wrap	Wrap Around	toggle	0	#157
-node	body	1			property	property.use_find_all	SpaceTextEditor.use_find_all	All Data-Blocks	toggle	0	#157
+node	body	0			column	0	Search
+node	body	1			active	SpaceTextEditor.text
+node	body	2			property	property.use_match_case	SpaceTextEditor.use_match_case	Match Case	toggle	0	
+node	body	2			property	property.use_find_wrap	SpaceTextEditor.use_find_wrap	Wrap Around	toggle	1	
+node	body	2			property	property.use_find_all	SpaceTextEditor.use_find_all	All Data-Blocks	toggle	0	
 panel	sidebar.assetbrowser.metadata	ASSETBROWSER_PT_metadata	Asset Metadata		0	1	when SpaceFileBrowser.browse_mode == "ASSETS"	
 node	body	0	when !context.asset		label	No active asset	INFO
 node	body	0	when context.asset && AssetRepresentation.local_id		property	property.name	ID.name	Name	text		

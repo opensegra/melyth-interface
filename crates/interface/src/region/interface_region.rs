@@ -538,6 +538,26 @@ impl InterfaceRegion {
         self.forget_placement();
     }
 
+    pub fn open_panel(&mut self, id: &str) {
+        self.opened.insert(id.to_owned(), true);
+        self.forget_layout();
+    }
+
+    pub fn edit_field_at(&mut self, path: &str) -> RegionReply {
+        let Self { kept, placed, behaviour, .. } = self;
+        let Some(laid) = placed.as_ref().or_else(|| kept.current()) else { return RegionReply::default() };
+        let named = laid.hits.targets.iter().find_map(|target| match &target.action {
+            HitAction::SetProperty { field, .. } if field.path() == path => Some(target.control_id.clone()),
+            _ => None,
+        });
+        let Some(control_id) = named else { return RegionReply::default() };
+        let reply = behaviour.edit_named_field(&control_id, &laid.hits);
+
+        self.painted &= !reply.redraw;
+
+        reply
+    }
+
     fn toggle_panel(&mut self, id: &str) {
         let closed_at_first = self.panels.by_name(id).is_some_and(|panel| panel.closed_at_first);
         let open = self.opened.get(id).copied().unwrap_or(!closed_at_first);

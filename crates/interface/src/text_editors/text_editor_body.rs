@@ -1,17 +1,17 @@
 use crate::layout::header_side::HeaderSide;
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_theme::text_caret::caret_colour;
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
-use crate::text_editors::char_advances::CharAdvances;
+use crate::text_editors::char_advances::{CharAdvances, column_after, with_tabs_as_spaces};
 use crate::text_editors::editor_header::HEADER_HEIGHT_POINTS;
-use crate::text_editors::editor_painter::{EditorPainter, shown_line_text};
+use crate::text_editors::editor_painter::EditorPainter;
 use crate::text_editors::python_syntax::{LineOpening, SyntaxKind, colour_python_line};
 use crate::text_editors::text_buffer::{CharacterTextPosition, TextBuffer};
 use crate::text_editors::text_editors_colours::{
     LINE_NUMBER_CURRENT, TEXT_CURRENT_LINE, footer_text, header_back, header_rule, line_number_back, line_number_text,
     syntax_comment, syntax_decorator, syntax_keyword, syntax_number, syntax_special, syntax_string, syntax_symbol,
-    text_back, text_cursor, text_plain, text_selection,
+    text_back, text_cursor, text_plain, text_selection, with_alpha,
 };
 use crate::text_editors::text_rows::{TextRow, TextRows};
 
@@ -26,6 +26,10 @@ pub const SIDEBAR_WIDTH_POINTS: f32 = 280.0;
 const NUMBER_COLUMN_PAD_CHARS: f32 = 1.0;
 const BODY_LEFT_PAD_CHARS: f32 = 1.0;
 const CURSOR_WIDTH_POINTS: f32 = 2.0;
+const DEFAULT_MARGIN_COLUMN: usize = 80;
+pub const LARGEST_MARGIN_COLUMN: usize = 1_024;
+const MARGIN_WIDTH_POINTS: f32 = 1.0;
+const MARGIN_ALPHA: f32 = 0.2;
 const SCROLL_TRACK_WIDTH_POINTS: f32 = 6.0;
 const SCROLL_TRACK_MARGIN_POINTS: f32 = 3.0;
 
@@ -38,11 +42,19 @@ pub struct TextViewSettings {
     pub shows_line_numbers: bool,
     pub highlights_syntax: bool,
     pub wraps_words: bool,
+    pub shows_margin: bool,
+    pub margin_column: usize,
 }
 
 impl Default for TextViewSettings {
     fn default() -> Self {
-        Self { shows_line_numbers: true, highlights_syntax: true, wraps_words: false }
+        Self {
+            shows_line_numbers: true,
+            highlights_syntax: true,
+            wraps_words: false,
+            shows_margin: false,
+            margin_column: DEFAULT_MARGIN_COLUMN,
+        }
     }
 }
 
@@ -52,6 +64,7 @@ pub struct TextGeometryInputs {
     pub height_points: f32,
     pub shows_footer: bool,
     pub shows_sidebar: bool,
+    pub sidebar_width_points: f32,
     pub line_count: usize,
     pub settings: TextViewSettings,
     pub header_side: HeaderSide,
@@ -83,7 +96,7 @@ impl TextGeometry {
         let footer_side = if inputs.footer_on_top { HeaderSide::Top } else { HeaderSide::Bottom };
         let (footer_strip, middle) = footer_side.split(below_header, footer_height);
         let middle_height = middle.height;
-        let sidebar_width = if inputs.shows_sidebar { SIDEBAR_WIDTH_POINTS.min(0.5 * width) } else { 0.0 };
+        let sidebar_width = if inputs.shows_sidebar { inputs.sidebar_width_points.min(0.5 * width) } else { 0.0 };
         let body = PointRect::new(0.0, middle.y, (width - sidebar_width).max(0.0), middle_height);
         let sidebar = inputs.shows_sidebar.then(|| PointRect::new(body.max_x(), body.y, sidebar_width, middle_height));
         let footer = inputs.shows_footer.then_some(footer_strip);
@@ -148,10 +161,9 @@ impl TextGeometry {
 
         let row = rows.row(found);
         let text = buffer.line(row.line);
-        let row_text: String = text.chars().skip(row.start_chars).take(row.end_chars - row.start_chars).collect();
         let x = point.x - self.text_left + scroll_x;
 
-        rows.position_in(found, row.start_chars + advances.column_at(&row_text, x))
+        rows.position_in(found, advances.column_in_row(text, (row.start_chars, row.end_chars), x))
     }
 }
 
@@ -182,10 +194,16 @@ fn colour_of(kind: SyntaxKind) -> Rgba {
     }
 }
 
-fn span_text(characters: &[char], start: usize, end: usize) -> String {
-    let span: String = characters[start.min(characters.len())..end.min(characters.len())].iter().collect();
+fn span_text(characters: &[char], start: usize, end: usize, tab_width: usize) -> String {
+    let start = start.min(characters.len());
+    let span: String = characters[start..end.min(characters.len())].iter().collect();
+    if !span.contains('\t') {
+        return span;
+    }
 
-    shown_line_text(&span)
+    let start_column = column_after(characters[..start].iter().copied(), 0, tab_width);
+
+    with_tabs_as_spaces(&span, start_column, tab_width)
 }
 
 impl TextBodyView<'_> {
@@ -245,7 +263,7 @@ impl TextBodyView<'_> {
         let start_x = self.text_x();
         if !(self.settings.highlights_syntax && self.colours_python) {
             painter.push_mono_text(
-                span_text(&characters, row.start_chars, row.end_chars),
+                span_text(&characters, row.start_chars, row.end_chars, self.advances.tab_width()),
                 RegionPoint { x: start_x, y: baseline },
                 self.geometry.text_points,
                 text_plain(),
@@ -271,12 +289,26 @@ impl TextBodyView<'_> {
             let x = start_x + self.width_between(text, row.start_chars, from);
 
             painter.push_mono_text(
-                span_text(&characters, from, to),
+                span_text(&characters, from, to, self.advances.tab_width()),
                 RegionPoint { x, y: baseline },
                 self.geometry.text_points,
                 colour_of(span.kind),
             );
         }
+    }
+
+    fn paint_margin(&self, painter: &mut EditorPainter<'_>) {
+        let x = self.text_x() + self.advances.digit_width() * self.settings.margin_column as f32;
+        if x < self.geometry.body.x + self.geometry.text_left {
+            return;
+        }
+
+        let body = self.geometry.body;
+
+        painter.push_fill(
+            PointRect::new(x.round(), body.y, MARGIN_WIDTH_POINTS, body.height),
+            with_alpha(text_plain(), MARGIN_ALPHA),
+        );
     }
 
     fn paint_cursor(&self, painter: &mut EditorPainter<'_>) {
@@ -406,6 +438,10 @@ pub fn lay_out_text_body(painter: &mut EditorPainter<'_>, view: &TextBodyView<'_
 
     if visible.contains(&cursor_row) {
         view.paint_cursor(painter);
+    }
+
+    if view.settings.shows_margin {
+        view.paint_margin(painter);
     }
 
     painter.pop_clip();
