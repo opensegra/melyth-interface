@@ -207,7 +207,7 @@ fn route_command(
                 _ => None,
             };
             let spec = host
-                .popup_spec(area, popup, *anchor, bounds)
+                .popup_spec(&melyth.engine.published_snapshot(), area, popup, *anchor, bounds)
                 .or_else(|| reference_menu_popup_spec(recorded?, *anchor, bounds, false));
 
             if let Some(spec) = spec {

@@ -12754,3 +12754,22 @@ Group search is empty.
 **Proved by** `a_mesh_shape_key_row_shows_and_edits_the_active_key_in_one_undo_step`,
 `a_lattice_has_the_same_shape_key_rows_as_a_mesh`, `shape_key_settings_are_there_for_every_kind_that_has_shape_keys` and the unit
 tests of `shape_key_rows.rs`: written, not yet run.
+
+## D-22433 · A property's menu keys it, drives it and adds it to the keying set
+**Where:** crates/interface/src/region/property_animation_rows.rs, crates/interface/src/region/property_curves.rs, crates/interface/src/animation_editors/driver_popover_form.rs, apps/melyth/src/interface_session/property_drivers.rs
+
+2026-12-25. A right click on a property in the Properties editor starts with the reference's animation rows: insert, replace, delete
+and clear keyframes, view in the Graph Editor, the driver rows and the keying set rows. One element of an array has a row for the
+whole array and one for itself. The rows follow the property's key state in the snapshot, so a keyed property offers no driver and a
+driven one no key. A property that cannot be animated has none of them.
+
+Add Driver and Edit Driver open the Add/Edit Driver popover at the pointer. It shows the driven property and edits its driver with
+the same edits as the Drivers editor's sidebar, one undo step each. The popover finds the driver by the property's path on every
+edit, so it never edits another one. View in Graph Editor frames the property's curves in every open Graph Editor.
+
+Paste Driver is always offered and does nothing without a copied driver, because the snapshot does not say whether there is one. The
+popover does not show the driver's value or the reference's Update Dependencies button: the snapshot has no such value, and
+dependencies follow the data keys here.
+
+**Proved by** `a_driver_popover_edit_reaches_the_driver_in_one_undo_step` and the unit tests of the first three files: written, not
+yet run.

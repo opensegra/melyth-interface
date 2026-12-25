@@ -1875,3 +1875,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22430 | The NLA sidebar has the reference's strip panels, in tabs | [app/melyth.md](app/melyth.md) |
 | D-22431 | The Dope Sheet has the active shape key's settings in a tab | [app/melyth.md](app/melyth.md) |
 | D-22432 | The Shape Keys panel shows the active key's settings for meshes, curves and lattices | [app/melyth.md](app/melyth.md) |
+| D-22433 | A property's menu keys it, drives it and adds it to the keying set | [app/melyth.md](app/melyth.md) |

@@ -1,6 +1,4 @@
-use melyth_interface_draw::draw_list::PictureId;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_interface_draw::point_rect::PointRect;
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
 use melyth_interface::hit_path::region_event::{RegionCommand, RegionReply};
 use melyth_interface::popup::popup_identity::PopupIdentity;
@@ -10,6 +8,9 @@ use melyth_interface::screen::area_family::AreaFamily;
 use melyth_interface::screen::draw_list_translation::command_in_screen;
 use melyth_interface::screen::screen_area::ScreenArea;
 use melyth_interface::screen::screen_reply::AreaCommand;
+use melyth_interface_draw::draw_list::PictureId;
+use melyth_interface_draw::point_rect::PointRect;
+use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 use crate::ffi_host::melyth_engine::MelythEngine;
 use crate::interface_region_content::property_apply::apply_property;
@@ -96,6 +97,7 @@ pub trait PartHost: Sync {
 
     fn popup_spec(
         &self,
+        _engine: &EngineSnapshot,
         _area: &ScreenArea,
         _popup: &PopupIdentity,
         _anchor: PointRect,

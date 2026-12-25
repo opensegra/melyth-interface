@@ -6,6 +6,7 @@ pub mod operation_parsing;
 pub mod operator_routes;
 pub mod place_modifiers;
 pub mod properties_tab_id;
+pub mod property_animation;
 pub mod property_button_ids;
 pub mod row_operation;
 pub mod shelf_pick;
