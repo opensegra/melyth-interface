@@ -84,7 +84,7 @@ fn the_bar_opens_with_the_logo_and_the_editor_menus_before_the_tabs() -> TestOut
         menus.iter().map(|target| target.control_id.clone()).collect::<Vec<String>>(),
         expected,
         "TOPBAR_MT_editor_menus draws the logo menu, then File, Edit, Render, Window and Help \
-         (scripts/startup/bl_ui/space_topbar.py:105-118)"
+         (scripts/startup/mel_ui/space_topbar.py:105-118)"
     );
     assert_eq!(menus[0].rect.x, 4.0, "a global area's header starts 4 pt in (ED_region_header_layout)");
     assert_eq!(menus[1].rect.x, menus[0].rect.max_x(), "the editor menus are one aligned row");

@@ -274,7 +274,7 @@ mod tests {
             both.outline, brightened,
             "widget_active_color scales wcol->outline_sel by (1, 1.15, 1.15) before the selected state reads it, \
              so a selected hovered widget shows the brightened selected outline \
-             (source/blender/editors/interface/interface_widgets.cc:3060-3067, :5831-5836)"
+             (source/melyth/editors/interface/interface_widgets.cc:3060-3067, :5831-5836)"
         );
         assert_ne!(both.outline, selected_only.outline, "and it is not the unbrightened selected outline");
         assert_eq!(selected_only.outline, colours.outline_selected, "while an unhovered selected widget is unchanged");

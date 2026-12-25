@@ -90,7 +90,7 @@ fn the_first_channel_row_starts_a_channel_skip_below_the_scrub_strip() {
         below_the_body,
         SCRUB_HEIGHT_POINTS + channel_skip_points(),
         "ANIM_UI_get_first_channel_top is the scrub margin plus ANIM_UI_get_channel_skip, 23 + 2 = 25 \
-         (blender/source/blender/editors/animation/anim_channels_defines.cc:5158, :5152-5155), measured \
+         (melyth/source/melyth/editors/animation/anim_channels_defines.cc:5158, :5152-5155), measured \
          from the body below the editor's header band"
     );
     assert_eq!(below_the_body, 25.0, "25 points at the factory default widget unit of 20");
@@ -102,7 +102,7 @@ fn an_nla_track_is_one_and_a_fifth_units_tall_where_a_channel_row_is_four_fifths
         nla_track_points(),
         24.0,
         "NLATRACK_HEIGHT is 1.2 * U.widget_unit with strip curves on, the default SNLA_SHOW_MARKERS \
-         (blender/source/blender/editors/include/ED_anim_api.hh:534-538, space_nla/space_nla.cc:65)"
+         (melyth/source/melyth/editors/include/ED_anim_api.hh:534-538, space_nla/space_nla.cc:65)"
     );
     assert_eq!(
         row_step_points_of(AnimationEditorKind::NonlinearAnimation),
@@ -120,7 +120,7 @@ fn the_marker_band_is_the_reference_s_own_marker_margin() {
 
     assert_eq!(
         band.height, 34.0,
-        "UI_MARKER_MARGIN_Y is 34 * UI_SCALE_FAC (blender/source/blender/editors/include/UI_view2d.hh:490, \
+        "UI_MARKER_MARGIN_Y is 34 * UI_SCALE_FAC (melyth/source/melyth/editors/include/UI_view2d.hh:490, \
          used at editors/animation/anim_markers.cc:632)"
     );
 }
@@ -131,7 +131,7 @@ fn a_marker_name_sits_three_fifths_of_an_icon_from_its_line() {
         marker_name_offset_points(),
         9.6,
         "the marker name is drawn at UI_ICON_SIZE * 0.6 from the marker line \
-         (blender/source/blender/editors/animation/anim_markers.cc:499)"
+         (melyth/source/melyth/editors/animation/anim_markers.cc:499)"
     );
 }
 
@@ -141,7 +141,7 @@ fn a_key_mark_is_half_a_widget_unit_across() {
         key_icon_side_points(),
         10.0,
         "the keylist icon size is U.widget_unit * 0.5 * yscale_fac, yscale 1.0 at the factory default \
-         (blender/source/blender/editors/animation/keyframes_draw.cc:217, \
+         (melyth/source/melyth/editors/animation/keyframes_draw.cc:217, \
          anim_channels_defines.cc:5136-5144)"
     );
 }
@@ -152,7 +152,7 @@ fn the_channel_metrics_come_from_the_reference_s_own_fractions() {
         channel_indent_points(),
         7.0,
         "INDENT_STEP_SIZE is 0.35 * U.widget_unit \
-         (blender/source/blender/editors/animation/anim_channels_defines.cc:97)"
+         (melyth/source/melyth/editors/animation/anim_channels_defines.cc:97)"
     );
     assert_eq!(
         channel_no_expand_pad_points(),
@@ -189,7 +189,7 @@ fn the_channel_metrics_come_from_the_reference_s_own_fractions() {
         scroll_bar_width_points(),
         11.0,
         "V2D_SCROLL_WIDTH is 0.45 * U.widget_unit + 2 * U.pixelsize \
-         (blender/source/blender/editors/include/UI_view2d.hh:79, used at anim_channels_defines.cc:5349-5353)"
+         (melyth/source/melyth/editors/include/UI_view2d.hh:79, used at anim_channels_defines.cc:5349-5353)"
     );
 }
 
@@ -207,7 +207,7 @@ fn a_curve_row_takes_no_left_pad_and_an_unexpandable_row_takes_a_fifth_of_a_unit
     assert_eq!(
         curve_x, NAME_OFFSET_POINTS,
         "an F-Curve row takes neither the expand cell nor the padding, and the name is 3 points on \
-         (blender/source/blender/editors/animation/anim_channels_defines.cc:5228-5235, :5321)"
+         (melyth/source/melyth/editors/animation/anim_channels_defines.cc:5228-5235, :5321)"
     );
     assert_eq!(
         key_x,
@@ -277,7 +277,7 @@ fn an_nla_strip_fills_its_track_with_no_inset_and_no_corner_radius() -> TestOutc
 
     assert_eq!(
         rect.y, geometry.rows.y,
-        "the strip fills yminc..ymaxc with no inset (blender/source/blender/editors/space_nla/nla_draw.cc:495-497)"
+        "the strip fills yminc..ymaxc with no inset (melyth/source/melyth/editors/space_nla/nla_draw.cc:495-497)"
     );
     assert_eq!(rect.height, nla_track_points(), "and is as tall as NLATRACK_HEIGHT (ED_anim_api.hh:534-538)");
     assert_eq!(radius, 0.0, "draw_roundbox_4fv takes 0.0 for both the fill and the outline (nla_draw.cc:497, :558)");
@@ -315,8 +315,8 @@ fn a_key_s_outline_follows_its_handle_type_whether_or_not_interpolation_is_shown
             (rect.width - 2.0 * circle_radius).abs() < 0.01 && (*radius - circle_radius).abs() < 0.01
         }),
         "an auto-clamped handle draws GPU_KEYFRAME_SHAPE_CIRCLE at circle_scale sqrt(2/pi) \
-         (source/blender/editors/animation/keyframes_draw.cc:145-149, \
-         source/blender/gpu/shaders/gpu_shader_keyframe_shape_vert.glsl:10, :65), \
+         (source/melyth/editors/animation/keyframes_draw.cc:145-149, \
+         source/melyth/gpu/shaders/gpu_shader_keyframe_shape_vert.glsl:10, :65), \
          and drew {drawn_circles:?}"
     );
 

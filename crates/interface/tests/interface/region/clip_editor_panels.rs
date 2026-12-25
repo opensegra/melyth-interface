@@ -74,7 +74,7 @@ fn the_mask_tabs_settings_and_animation_panels_start_closed_as_the_reference_clo
             ("CLIP_PT_mask_animation", true),
         ],
         "properties_mask_common.py:55 and :235 give MASK_PT_mask and MASK_PT_animation \
-         bl_options = DEFAULT_CLOSED, and MASK_PT_layers, _spline and _point none"
+         mel_options = DEFAULT_CLOSED, and MASK_PT_layers, _spline and _point none"
     );
 
     Ok(())

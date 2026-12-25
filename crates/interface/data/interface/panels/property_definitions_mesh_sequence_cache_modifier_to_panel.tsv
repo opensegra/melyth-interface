@@ -419,7 +419,7 @@ NlaTrack.select	Select	NLA Track is selected	Boolean	NONE	NONE	0	-1.797693134862
 NlaTrack.mute	Muted	Disable NLA Track evaluation	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 NlaTrack.lock	Locked	NLA Track is locked	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 NlaTracks.active	Active Track	Active NLA Track	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Node.type	Type	Legacy unique node type identifier, redundant with bl_idname property	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Node.type	Type	Legacy unique node type identifier, redundant with mel_idname property	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
 Node.location	Location	Location of the node within its parent frame	Float	XYZ	NONE	2	-1000000.0	1000000.0	-1000000.0	1000000.0	10.0	3	fs:0.0,0.0
 Node.location_absolute	Absolute Location	Location of the node in the entire canvas	Float	XYZ	NONE	2	-1000000.0	1000000.0	-1000000.0	1000000.0	10.0	3	fs:0.0,0.0
 Node.width	Width	Width of the node	Float	XYZ	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
@@ -442,17 +442,17 @@ Node.show_preview	Show Preview		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.79
 Node.hide	Collapse	Node collapsed state	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 Node.mute	Mute		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 Node.show_texture	Show Texture	Display node in viewport textured shading mode	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Node.bl_idname	ID Name		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-Node.bl_label	Label	The node label	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-Node.bl_description	bl_description		String	TRANSLATION	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-Node.bl_icon	Icon	The node icon	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NODE
-Node.bl_static_type	Static Type	Legacy unique node type identifier, redundant with bl_idname property	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-Node.bl_width_default	Default Width	Default width of the node when it is created	Float	UNSIGNED	NONE	0	0.0	3.402823466385289e38	0.0	10000.0	10.0	3	f:0.0
-Node.bl_width_min	Minimum Width	When changing the node's size, it has at least this width	Float	UNSIGNED	NONE	0	0.0	3.402823466385289e38	0.0	10000.0	10.0	3	f:0.0
-Node.bl_width_max	Maximum Width	When changing the node's size, it can have at most this width	Float	UNSIGNED	NONE	0	0.0	3.402823466385289e38	0.0	10000.0	10.0	3	f:0.0
-Node.bl_height_default	Default Height	Default height of the node when it is created (mostly unused, see Height)	Float	UNSIGNED	NONE	0	0.0	3.402823466385289e38	0.0	10000.0	10.0	3	f:0.0
-Node.bl_height_min	Minimum Height	When changing the node's size, it has at least this height (mostly unused, see Height)	Float	UNSIGNED	NONE	0	0.0	3.402823466385289e38	0.0	10000.0	10.0	3	f:0.0
-Node.bl_height_max	Maximum Height	When changing the node's size, it can have at most this height (mostly unused, see Height)	Float	UNSIGNED	NONE	0	0.0	3.402823466385289e38	0.0	10000.0	10.0	3	f:0.0
+Node.mel_idname	ID Name		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Node.mel_label	Label	The node label	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Node.mel_description	mel_description		String	TRANSLATION	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Node.mel_icon	Icon	The node icon	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NODE
+Node.mel_static_type	Static Type	Legacy unique node type identifier, redundant with mel_idname property	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Node.mel_width_default	Default Width	Default width of the node when it is created	Float	UNSIGNED	NONE	0	0.0	3.402823466385289e38	0.0	10000.0	10.0	3	f:0.0
+Node.mel_width_min	Minimum Width	When changing the node's size, it has at least this width	Float	UNSIGNED	NONE	0	0.0	3.402823466385289e38	0.0	10000.0	10.0	3	f:0.0
+Node.mel_width_max	Maximum Width	When changing the node's size, it can have at most this width	Float	UNSIGNED	NONE	0	0.0	3.402823466385289e38	0.0	10000.0	10.0	3	f:0.0
+Node.mel_height_default	Default Height	Default height of the node when it is created (mostly unused, see Height)	Float	UNSIGNED	NONE	0	0.0	3.402823466385289e38	0.0	10000.0	10.0	3	f:0.0
+Node.mel_height_min	Minimum Height	When changing the node's size, it has at least this height (mostly unused, see Height)	Float	UNSIGNED	NONE	0	0.0	3.402823466385289e38	0.0	10000.0	10.0	3	f:0.0
+Node.mel_height_max	Maximum Height	When changing the node's size, it can have at most this height (mostly unused, see Height)	Float	UNSIGNED	NONE	0	0.0	3.402823466385289e38	0.0	10000.0	10.0	3	f:0.0
 NodeClosureInputItem.name	Name		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
 NodeClosureInputItem.socket_type	Socket Type		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:FLOAT
 NodeClosureInputItem.color	Color	Color of the corresponding socket type in the node editor	Float	COLOR_GAMMA	NONE	4	0.0	3.402823466385289e38	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
@@ -535,9 +535,9 @@ NodeSocket.node	Node	Node owning this socket	Pointer	NONE	NONE	0	-1.797693134862
 NodeSocket.type	Type	Data type	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:VALUE
 NodeSocket.display_shape	Shape	Socket shape	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:CIRCLE
 NodeSocket.inferred_structure_type	Inferred Structure Type	Best known structure type of the socket. This may not match the socket shape, e.g. for unlinked input sockets	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:AUTO
-NodeSocket.bl_idname	ID Name		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-NodeSocket.bl_label	Type Label	Label to display for the socket type in the UI	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-NodeSocket.bl_subtype_label	Subtype Label	Label to display for the socket subtype in the UI	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+NodeSocket.mel_idname	ID Name		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+NodeSocket.mel_label	Type Label	Label to display for the socket type in the UI	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+NodeSocket.mel_subtype_label	Subtype Label	Label to display for the socket subtype in the UI	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
 NodeTree.color_tag	Color Tag	Color tag of the node group which influences the header color	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NONE
 NodeTree.default_group_node_width	Default Group Node Width	The width for newly created group nodes	Int	NONE	NONE	0	60.0	700.0	60.0	700.0	1.0	0	i:140
 NodeTree.view_center	View Center	The current location (offset) of the view for this Node Tree	Float	XYZ	NONE	2	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0
@@ -546,13 +546,13 @@ NodeTree.animation_data	Animation Data	Animation data for this data-block	Pointe
 NodeTree.nodes	Nodes		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 NodeTree.links	Links		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 NodeTree.annotation	Annotation	Annotation data	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-NodeTree.type	Type	Node Tree type (deprecated, bl_idname is the actual node tree type identifier)	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:SHADER
+NodeTree.type	Type	Node Tree type (deprecated, mel_idname is the actual node tree type identifier)	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:SHADER
 NodeTree.interface	Interface	Interface declaration for this node tree	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-NodeTree.bl_idname	ID Name		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-NodeTree.bl_label	Label	The node tree label	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-NodeTree.bl_description	bl_description		String	TRANSLATION	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-NodeTree.bl_icon	Icon	The node tree icon	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NODETREE
-NodeTree.bl_use_group_interface	Use Group Interface	Determines the visibility of some UI elements related to node groups	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+NodeTree.mel_idname	ID Name		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+NodeTree.mel_label	Label	The node tree label	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+NodeTree.mel_description	mel_description		String	TRANSLATION	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+NodeTree.mel_icon	Icon	The node tree icon	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NODETREE
+NodeTree.mel_use_group_interface	Use Group Interface	Determines the visibility of some UI elements related to node groups	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
 NodeTreeInterface.items_tree	Items	Items in the node interface	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 NodeTreeInterface.active_index	Active Index	Index of the active item	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
 NodeTreeInterface.active	Active	Active item	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
@@ -585,7 +585,7 @@ NodeTreeInterfaceSocket.attribute_domain	Attribute Domain	Attribute domain used 
 NodeTreeInterfaceSocket.default_attribute_name	Default Attribute	The attribute name used by default when the node group is used by a geometry nodes modifier	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
 NodeTreeInterfaceSocket.structure_type	Structure Type	What kind of higher order types are expected to flow through this socket	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:AUTO
 NodeTreeInterfaceSocket.default_input	Default Input	Input to use when the socket is unconnected. Requires "Hide Value".	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:VALUE
-NodeTreeInterfaceSocket.bl_socket_idname	Socket Type Name	Name of the socket type	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+NodeTreeInterfaceSocket.mel_socket_idname	Socket Type Name	Name of the socket type	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
 NodeTreePath.node_tree	Node Tree	Base node tree from context	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 Nodes.active	Active Node	Active node in this tree	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 NodesModifier.node_group	Node Group	Node group that controls what this modifier does	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
@@ -798,17 +798,17 @@ OceanModifier.random_seed	Random Seed	Seed of the random generator	Int	UNSIGNED	
 OceanModifier.frame_start	Bake Start	Start frame of the ocean baking	Int	TIME	TIME	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:1
 OceanModifier.frame_end	Bake End	End frame of the ocean baking	Int	TIME	TIME	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:250
 OceanModifier.is_cached	Ocean is Cached	Whether the ocean is using cached data or simulating	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-OceanModifier.filepath	Cache Path	Path to a folder to store external baked images	String	DIR_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:/var/folders/6n/tk_kfn_x3xb25l9cx2nb52q40000gn/T/blender_qYME4k/cache_ocean
+OceanModifier.filepath	Cache Path	Path to a folder to store external baked images	String	DIR_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:/var/folders/6n/tk_kfn_x3xb25l9cx2nb52q40000gn/T/melyth_qYME4k/cache_ocean
 Operator.name	Name		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
 Operator.properties	Properties		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 Operator.has_reports	Has Reports	Operator has a set of reports (warnings and errors) from last execution	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Operator.bl_idname	bl_idname		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-Operator.bl_label	bl_label		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-Operator.bl_translation_context	bl_translation_context		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:Operator
-Operator.bl_description	bl_description		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-Operator.bl_undo_group	bl_undo_group		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-Operator.bl_options	Options	Options for this operator type	EnumFlags	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	flags:
-Operator.bl_cursor_pending	Idle Cursor	Cursor to use when waiting for the user to select a location to activate the operator (when ``bl_options`` has ``DEPENDS_ON_CURSOR`` set)	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:DEFAULT
+Operator.mel_idname	mel_idname		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Operator.mel_label	mel_label		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Operator.mel_translation_context	mel_translation_context		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:Operator
+Operator.mel_description	mel_description		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Operator.mel_undo_group	mel_undo_group		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Operator.mel_options	Options	Options for this operator type	EnumFlags	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	flags:
+Operator.mel_cursor_pending	Idle Cursor	Cursor to use when waiting for the user to select a location to activate the operator (when ``mel_options`` has ``DEPENDS_ON_CURSOR`` set)	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:DEFAULT
 Operator.layout	layout		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 Operator.options	Options	Runtime options	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 Operator.macros	Macros		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
@@ -865,16 +865,16 @@ PaletteColors.active	Active Palette Color		Pointer	NONE	NONE	0	-1.79769313486231
 Panel.layout	Layout	Defines the structure of the panel in the UI	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 Panel.text	Text	Override for the panel label in the UI	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
 Panel.custom_data	Custom Data	Panel data	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Panel.bl_idname	ID Name	If this is set, the panel gets a custom ID, otherwise it takes the name of the class used to define the panel. For example, if the class name is "OBJECT_PT_hello", and bl_idname is not set by the script, then bl_idname = "OBJECT_PT_hello".	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-Panel.bl_label	Label	The panel label, shows up in the panel header at the right of the triangle used to collapse the panel	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-Panel.bl_translation_context		Specific translation context, only define when the label needs to be disambiguated from others using the exact same label	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:*
-Panel.bl_description		The panel tooltip	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-Panel.bl_category		The category (tab) in which the panel will be displayed, when applicable	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-Panel.bl_icon	Icon	Icon override for the panel category tab	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NONE
-Panel.bl_icon_value	Icon Value	Icon value override for the panel category tab	Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
-Panel.bl_owner_id		The ID owning the data displayed in the panel, if any	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-Panel.bl_space_type	Space Type	The space where the panel is going to be used in	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:EMPTY
-Panel.bl_region_type	Region Type	The region where the panel is going to be used in	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:WINDOW
-Panel.bl_context	Context	The context in which the panel belongs to. (TODO: explain the possible combinations bl_context/bl_region_type/bl_space_type)	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-Panel.bl_options	Options	Options for this panel type	EnumFlags	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	flags:
-Panel.bl_parent_id	Parent ID Name	If this is set, the panel becomes a sub-panel	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Panel.mel_idname	ID Name	If this is set, the panel gets a custom ID, otherwise it takes the name of the class used to define the panel. For example, if the class name is "OBJECT_PT_hello", and mel_idname is not set by the script, then mel_idname = "OBJECT_PT_hello".	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Panel.mel_label	Label	The panel label, shows up in the panel header at the right of the triangle used to collapse the panel	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Panel.mel_translation_context		Specific translation context, only define when the label needs to be disambiguated from others using the exact same label	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:*
+Panel.mel_description		The panel tooltip	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Panel.mel_category		The category (tab) in which the panel will be displayed, when applicable	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Panel.mel_icon	Icon	Icon override for the panel category tab	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NONE
+Panel.mel_icon_value	Icon Value	Icon value override for the panel category tab	Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+Panel.mel_owner_id		The ID owning the data displayed in the panel, if any	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Panel.mel_space_type	Space Type	The space where the panel is going to be used in	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:EMPTY
+Panel.mel_region_type	Region Type	The region where the panel is going to be used in	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:WINDOW
+Panel.mel_context	Context	The context in which the panel belongs to. (TODO: explain the possible combinations mel_context/mel_region_type/mel_space_type)	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Panel.mel_options	Options	Options for this panel type	EnumFlags	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	flags:
+Panel.mel_parent_id	Parent ID Name	If this is set, the panel becomes a sub-panel	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:

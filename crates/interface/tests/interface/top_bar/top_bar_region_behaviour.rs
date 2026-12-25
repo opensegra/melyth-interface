@@ -345,7 +345,7 @@ fn optional_blocks_show_only_when_given() -> TestOutcome {
 }
 
 #[test]
-fn every_icon_is_a_listed_blender_icon() -> TestOutcome {
+fn every_icon_is_a_listed_melyth_icon() -> TestOutcome {
     let mut atlas = load_system_atlas()?;
     let mut snapshot = studio_snapshot();
 
@@ -715,8 +715,8 @@ fn the_top_bar_is_as_tall_as_the_reference_s_global_header_area() {
         roots.widget_unit_points() + HEADER_PADDING_Y_POINTS,
         "screen_global_topbar_area_refresh sizes the area by screen_global_header_size, which is \
          ED_area_headersize: U.widget_unit + int(UI_SCALE_FAC * HEADER_PADDING_Y) \
-         (blender/source/blender/editors/screen/screen_edit.cc:1271-1278, \
-         blender/source/blender/editors/screen/area.cc:4031-4035)"
+         (melyth/source/melyth/editors/screen/screen_edit.cc:1271-1278, \
+         melyth/source/melyth/editors/screen/area.cc:4031-4035)"
     );
     assert_eq!(region.preferred_height_points(), HEADER_POINTS, "a global header is an ordinary header's height");
 }

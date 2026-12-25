@@ -1112,8 +1112,8 @@ node	body	0	when Space.text		submenu	TEXT_MT_select	Select
 node	body	0	when Space.text		submenu	TEXT_MT_format	Format		
 node	body	0	when		submenu	TEXT_MT_templates	Templates		
 panel	bar.topbar.menus	TOPBAR_MT_editor_menus	TOPBAR_MT_editor_menus		0	0		
-node	body	0	when Area.show_menus		submenu	TOPBAR_MT_blender		BLENDER	
-node	body	0	when !Area.show_menus		submenu	TOPBAR_MT_blender	Blender		
+node	body	0	when Area.show_menus		submenu	TOPBAR_MT_blender		MELYTH	
+node	body	0	when !Area.show_menus		submenu	TOPBAR_MT_blender	Melyth		
 node	body	0	when		submenu	TOPBAR_MT_file	File		
 node	body	0	when		submenu	TOPBAR_MT_edit	Edit		
 node	body	0	when		submenu	TOPBAR_MT_render	Render		
