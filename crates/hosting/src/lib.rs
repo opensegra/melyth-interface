@@ -10,3 +10,4 @@ pub mod interface_orchestrator;
 pub mod interface_region_content;
 pub mod operator_connector;
 pub mod part_hosts;
+pub mod pinned_contract;
