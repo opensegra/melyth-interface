@@ -19,7 +19,7 @@ use melyth_interface::viewport_chrome::viewport_sidebar_snapshot::{CollectionRow
 
 use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
-use melyth_operators::session_view_layer_core::view_collections::ViewCollections;
+use melyth_interface::viewport_chrome::view_collections::ViewCollections;
 use melyth_rigging_core::project_values::defined_settings::DefinedSettingsRules;
 use std::collections::HashSet;
 

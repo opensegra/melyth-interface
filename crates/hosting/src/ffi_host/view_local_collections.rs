@@ -7,7 +7,7 @@ use melyth_actions::press_plan::PressPlan;
 use melyth_document_tools::model::other::Project;
 use melyth_foundation::data_block_store::Store;
 use melyth_interface_orchestrator::ffi_view::view::view_core::View;
-use melyth_operators::session_view_layer_core::view_collections::{ViewCollection, ViewCollections};
+use melyth_interface::viewport_chrome::view_collections::{ViewCollection, ViewCollections};
 use std::collections::HashSet;
 
 pub fn view_collections_of(project: &Project) -> Store<ViewCollection> {
