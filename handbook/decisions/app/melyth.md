@@ -13166,8 +13166,9 @@ in its path and in its button, `action.object.5`, and a press needs nothing else
 the action, not to the owner, so their paths name the action.
 
 The record keeps one row for a template that a panel draws twice. The missing second rows, Shape Keys and Texture, were added from the
-reference's source. Shader node trees, particle settings and Grease Pencil data are not animated owners in the engine yet, and a slot cannot be
-chosen from the list; those rows stay disabled (#3151).
+reference's source. Material, world and light tabs show the action of their shader node tree under their own, so the row's subject is looked
+up by tab first, `world.node_tree`. The slot list offers the slots of the assigned action made for that kind of data-block, or for none yet.
+A texture's own node tree has no animation in the engine, so its tab has no such row.
 
 The Scene tab's audio settings, active clip and Update Animation Cache, and the Node editor's Save Viewer Image and Reset Backdrop, work too.
 

@@ -1,14 +1,16 @@
 use melyth_action_values::animation_core_values::marker_operations::ActionOperation;
 use melyth_action_values::assets::library::data::block_key::DataBlockKind;
 use melyth_action_values::document::curve_id::CurveId;
+use melyth_action_values::document::id_type::IdType;
 use melyth_action_values::document::lattice_id::LatticeId;
 use melyth_action_values::document::mesh_id::MeshId;
 use melyth_action_values::document::property_owner_part_record::PropertyOwner;
 use melyth_action_values::io::export::property::PropertyValue;
 use melyth_action_values::operator_connection::choice_words::ChoiceWord;
 use melyth_action_values::rigging::animated_owner::AnimatedOwner;
-use melyth_action_values::rigging::drivers::action::{ActionId, SlotHandle};
+use melyth_action_values::rigging::drivers::action::{ActionDataBlock, ActionId, SlotHandle};
 use melyth_action_values::rigging::line_style::id::LineStyleId;
+use melyth_action_values::rigging::node_tree::id::NodeTreeId;
 use melyth_actions::actions_animation::AnimationAction;
 use melyth_actions::operator_ids::Action;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
@@ -17,7 +19,7 @@ use melyth_foundation::names::name_words::words_after;
 use melyth_interface_draw::layout_tree::ChoiceOption;
 
 use crate::hit_path::pressed_operation::PressedOperation;
-use crate::panels::action_template::{ACTION_FAMILY, ACTION_SLOT_FAMILY, action_row_key};
+use crate::panels::action_template::{ACTION_FAMILY, ACTION_SLOT_FAMILY, action_row_key, tab_subject};
 use crate::panels::data_block_template::{browse_path, browsed_family_of, template_key_of};
 use crate::panels::properties_content::PropertiesContent;
 use crate::region::custom_property_owners::{owner_text, parse_owner};
@@ -32,6 +34,7 @@ const OBJECT_DATA_OWNER: &str = "object.data";
 const SHAPE_KEYS_SUBJECT: &str = "shape_keys";
 const CURVE_SHAPE_KEYS_WORD: &str = "curve_shape_keys";
 const LATTICE_SHAPE_KEYS_WORD: &str = "lattice_shape_keys";
+const NODE_TREE_SUBJECT: &str = "node_tree";
 const LINE_STYLE_SUBJECT: &str = "viewLayer";
 const LINE_STYLE_WORD: &str = "line_style";
 const LINE_STYLE_NAME: &str = "scene.view_layer.freestyle_settings.linesets.active.linestyle.name";
@@ -55,9 +58,9 @@ fn animated_owner_of(owner: PropertyOwner) -> Option<AnimatedOwner> {
         PropertyOwner::Armature(id) => AnimatedOwner::Armature(id),
         PropertyOwner::Scene(id) => AnimatedOwner::Scene(id),
         PropertyOwner::Speaker(id) => AnimatedOwner::Speaker(id),
+        PropertyOwner::GreasePencil(id) => AnimatedOwner::GreasePencil(id),
+        PropertyOwner::ParticleSettings(id) => AnimatedOwner::ParticleSettings(id),
         PropertyOwner::Collection(_)
-        | PropertyOwner::GreasePencil(_)
-        | PropertyOwner::ParticleSettings(_)
         | PropertyOwner::ViewLayer(_)
         | PropertyOwner::Bone { .. }
         | PropertyOwner::PoseBone { .. }
@@ -89,6 +92,7 @@ fn parse_animated_owner(text: &str) -> Option<AnimatedOwner> {
         SHAPE_KEYS_SUBJECT => Some(AnimatedOwner::ShapeKeys(MeshId(id.parse().ok()?))),
         CURVE_SHAPE_KEYS_WORD => Some(AnimatedOwner::CurveShapeKeys(CurveId(id.parse().ok()?))),
         LATTICE_SHAPE_KEYS_WORD => Some(AnimatedOwner::LatticeShapeKeys(LatticeId(id.parse().ok()?))),
+        NODE_TREE_SUBJECT => Some(AnimatedOwner::NodeTree(NodeTreeId(id.parse().ok()?))),
         LINE_STYLE_WORD => Some(AnimatedOwner::LineStyle(LineStyleId(id.parse().ok()?))),
         _ => animated_owner_of(parse_owner(text)?),
     }
@@ -114,6 +118,22 @@ fn action_choices(engine: &dyn SnapshotReads) -> Vec<ChoiceOption> {
         .collect()
 }
 
+fn slot_choices(assigned: Option<&ActionDataBlock>, owner: AnimatedOwner) -> Vec<ChoiceOption> {
+    let slots = assigned.map(|action| action.slots.as_slice()).unwrap_or_default();
+
+    slots
+        .iter()
+        .filter(|slot| slot.id_type == owner.id_type() || slot.id_type == IdType::Unspecified)
+        .map(|slot| ChoiceOption {
+            identifier: slot.handle.0.to_string(),
+            label: slot.name.clone(),
+            icon: None,
+            tooltip: None,
+            arrives: None,
+        })
+        .collect()
+}
+
 fn add_owner(
     engine: &dyn SnapshotReads,
     subject: &str,
@@ -132,6 +152,7 @@ fn add_owner(
 
     content.local_values.push((browse_path(&action_key), shown_action));
     content.local_values.push((browse_path(&slot_key), shown_slot));
+    content.data_block_choices.push((slot_key.clone(), slot_choices(assigned, owner)));
 
     if let Some(action) = assigned {
         let block = format!("{ACTION_BLOCK}.{}", action.id.0);
@@ -164,6 +185,12 @@ pub fn add_action_rows(
             let subject = if *subject == OBJECT_DATA_OWNER { DATA_SUBJECT } else { *subject };
 
             add_owner(engine, subject, (animated, owner_text(*owner)), content);
+
+            if let Some(tree) = engine.embedded_node_tree(animated) {
+                let of_tree = (AnimatedOwner::NodeTree(tree), format!("{NODE_TREE_SUBJECT}.{}", tree.0));
+
+                add_owner(engine, &tab_subject(subject, NODE_TREE_SUBJECT), of_tree, content);
+            }
         }
     }
 
@@ -192,6 +219,13 @@ fn browsed_action(path: &str, shown: &ShownValue) -> Option<ActionOperation> {
     let ShownValue::Choice(identifier) = shown else { return None };
 
     Some(ActionOperation::Assign { owner, action: Some(ActionId(identifier.parse().ok()?)) })
+}
+
+fn browsed_slot(path: &str, shown: &ShownValue) -> Option<ActionOperation> {
+    let owner = owner_in_key(browsed_family_of(path)?, ACTION_SLOT_FAMILY)?;
+    let ShownValue::Choice(identifier) = shown else { return None };
+
+    Some(ActionOperation::AssignSlotTo { owner, slot: SlotHandle(identifier.parse().ok()?) })
 }
 
 fn edited_action_block(path: &str, shown: &ShownValue) -> Option<ActionOperation> {
@@ -224,6 +258,7 @@ fn renamed_slot(path: &str, shown: &ShownValue) -> Option<ActionOperation> {
 
 pub fn action_row_request(path: &str, shown: &ShownValue) -> Option<Action> {
     browsed_action(path, shown)
+        .or_else(|| browsed_slot(path, shown))
         .or_else(|| edited_action_block(path, shown))
         .or_else(|| renamed_slot(path, shown))
         .map(edited)
@@ -274,6 +309,7 @@ mod tests {
             ("curve_shape_keys.3", AnimatedOwner::CurveShapeKeys(CurveId(3))),
             ("lattice_shape_keys.4", AnimatedOwner::LatticeShapeKeys(LatticeId(4))),
             ("line_style.6", AnimatedOwner::LineStyle(LineStyleId(6))),
+            ("node_tree.7", AnimatedOwner::NodeTree(NodeTreeId(7))),
         ] {
             assert_eq!(parse_animated_owner(text), Some(owner), "{text}");
         }
@@ -289,8 +325,32 @@ mod tests {
             operation_of(action_row_request("template_id.action.object.5", &chosen)),
             ActionOperation::Assign { owner: AnimatedOwner::Object(PartId(5)), action: Some(ActionId(7)) }
         );
-        assert!(action_row_request("template_id.action_slot.object.5", &chosen).is_none());
         assert!(action_row_request("template_id.world", &chosen).is_none());
+    }
+
+    #[test]
+    fn choosing_a_slot_assigns_it_to_the_rows_owner() {
+        let chosen = ShownValue::Choice("2".to_owned());
+
+        assert_eq!(
+            operation_of(action_row_request("template_id.action_slot.node_tree.7", &chosen)),
+            ActionOperation::AssignSlotTo { owner: AnimatedOwner::NodeTree(NodeTreeId(7)), slot: SlotHandle(2) }
+        );
+    }
+
+    #[test]
+    fn the_slot_list_offers_the_slots_made_for_the_owner() {
+        let mut action = ActionDataBlock::named(ActionId(1), "Walk");
+
+        for (name, id_type) in [("Cube", IdType::Object), ("Paint", IdType::Material), ("Loose", IdType::Unspecified)] {
+            action.added_slot(name, id_type);
+        }
+
+        let choices = slot_choices(Some(&action), AnimatedOwner::Object(PartId(5)));
+        let labels: Vec<&str> = choices.iter().map(|choice| choice.label.as_str()).collect();
+
+        assert_eq!(labels, ["Cube", "Loose"]);
+        assert!(slot_choices(None, AnimatedOwner::Object(PartId(5))).is_empty());
     }
 
     #[test]

@@ -544,7 +544,7 @@ node	body	2		operator	menu.TEXTURE_MT_context_menu		DOWNARROW_HLT
 node	body	0		operator	template.ID	Data-Block		#748
 subpanel	Animation	-1		1	WORLD_PT_animation
 node	body	0		column	1
-node	body	1		operator	template.action	Action		#3151
+node	body	1		operator	template.action.particle_settings	Action		
 subpanel	Custom Properties	-1		1	WORLD_PT_custom_props
 node	body	0		row	0
 node	body	1		operator	wm.properties_add.particle_settings	New	ADD	

@@ -636,7 +636,7 @@ panel	data.light	DATA_PT_light_animation	Animation		1	0	3c000000f000000000
 node	body	0			label	Light
 node	body	0			operator	template.action	Action		
 node	body	0			label	Shader Node Tree
-node	body	0			operator	template.action.node_tree	Action		#3151
+node	body	0			operator	template.action.node_tree	Action		
 panel	data.light	DATA_PT_custom_props_light	Custom Properties		1	0	3c000000f000000000	
 node	body	0			operator	wm.properties_add.object.data	New		
 panel	data.lightprobe	DATA_PT_context_lightprobe			0	1	70000001c00000000000000	
@@ -983,5 +983,5 @@ node	body	0			list	attributes	Attributes	3	#158
 node	body	0			operator	geometry.attribute_add	Add Attribute	ADD	
 node	body	0			operator	geometry.attribute_remove	Remove Attribute	REMOVE	
 panel	data.grease_pencil	DATA_PT_grease_pencil_animation	Animation		1	0		
-node	body	0			operator	template.action	Action		#3151
+node	body	0			operator	template.action	Action		
 panel	data.grease_pencil	DATA_PT_grease_pencil_custom_props	Custom Properties		1	0		

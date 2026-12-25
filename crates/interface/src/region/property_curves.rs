@@ -6,6 +6,7 @@ use melyth_action_values::document::armature_id::ArmatureId;
 use melyth_action_values::document::cache_file_id::CacheFileId;
 use melyth_action_values::document::camera_id::CameraId;
 use melyth_action_values::document::curve_id::CurveId;
+use melyth_action_values::document::grease_pencil_id::GreasePencilId;
 use melyth_action_values::document::hair_curves_id::HairCurvesId;
 use melyth_action_values::document::lattice_id::LatticeId;
 use melyth_action_values::document::light_id::LightId;
@@ -22,6 +23,7 @@ use melyth_action_values::rigging::light::probe_id::LightProbeId;
 use melyth_action_values::rigging::line_style::id::LineStyleId;
 use melyth_action_values::rigging::node_tree::id::NodeTreeId;
 use melyth_action_values::rigging::world_id::WorldId;
+use melyth_action_values::simulation::physics::particle::ParticleSettingsId;
 use melyth_actions::actions_animation::AnimationAction;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 
@@ -30,7 +32,7 @@ use crate::region::live_property_reading::parse_engine_path;
 
 type OwnerOfId = fn(u64) -> AnimatedOwner;
 
-const OWNERS_BY_COLLECTION: [(&str, DataBlockKind, OwnerOfId); 18] = [
+const OWNERS_BY_COLLECTION: [(&str, DataBlockKind, OwnerOfId); 20] = [
     ("objects", DataBlockKind::Object, |id| AnimatedOwner::Object(PartId(id))),
     ("meshes", DataBlockKind::Mesh, |id| AnimatedOwner::Mesh(MeshId(id))),
     ("cameras", DataBlockKind::Camera, |id| AnimatedOwner::Camera(CameraId(id))),
@@ -49,6 +51,8 @@ const OWNERS_BY_COLLECTION: [(&str, DataBlockKind, OwnerOfId); 18] = [
     ("textures", DataBlockKind::Texture, |id| AnimatedOwner::Texture(TextureId(id))),
     ("linestyles", DataBlockKind::LineStyle, |id| AnimatedOwner::LineStyle(LineStyleId(id))),
     ("node_groups", DataBlockKind::NodeTree, |id| AnimatedOwner::NodeTree(NodeTreeId(id))),
+    ("particles", DataBlockKind::ParticleSettings, |id| AnimatedOwner::ParticleSettings(ParticleSettingsId(id))),
+    ("grease_pencils", DataBlockKind::GreasePencil, |id| AnimatedOwner::GreasePencil(GreasePencilId(id))),
 ];
 
 const SHAPE_KEYS_COLLECTION: &str = "shape_keys";

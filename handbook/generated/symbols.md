@@ -5885,6 +5885,8 @@ Melyth interface: 38 modules as one library
 | `ACTION_FAMILY` | const | crates/interface/src/panels/action_template.rs |
 | `ACTION_SLOT_FAMILY` | const | crates/interface/src/panels/action_template.rs |
 | `action_row_key` | fn | crates/interface/src/panels/action_template.rs |
+| `tab_subject` | fn | crates/interface/src/panels/action_template.rs |
+| `with_action_rows` | fn | crates/interface/src/panels/action_template.rs |
 | `action_template_rows` | fn | crates/interface/src/panels/action_template.rs |
 | `PanelObjectKind` | enum | crates/interface/src/panels/active_part_panel_context.rs |
 | `ActivePartPanelFacts` | struct | crates/interface/src/panels/active_part_panel_context.rs |
