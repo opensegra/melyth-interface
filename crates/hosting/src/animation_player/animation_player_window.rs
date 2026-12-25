@@ -1,13 +1,10 @@
-use melyth_engine::animation_player::animation_player_keys::player_key_named;
-use melyth_engine::animation_player::animation_player_state::AnimationPlayerState;
+use melyth_action_values::animation_player::animation_player_keys::player_key_named;
+use melyth_action_values::animation_player::animation_player_state::AnimationPlayerState;
+use melyth_engine_session::animation_playback::{FrameAsk, PlayerFootage, PlayerFrames, PlayerNews, PlayerPixels};
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface_draw::draw_list::PictureId;
 use melyth_interface_draw::point_rect::PointRect;
 
-use crate::animation_player::player_frame_reader::{
-    FrameAsk, PlayerFrameError, PlayerFrameReader, PlayerNews, PlayerPixels,
-};
-use crate::animation_player::rendered_playback::PlayerFootage;
 use melyth_interface::app_windows::animation_player_region::{
     AnimationPlayerRegion, CLOSE_WINDOW, FRACTION_PATH, KEY_PRESS, MISSING_TEXT, PICTURE_HEIGHT_PATH, PICTURE_PATH,
     PICTURE_WIDTH_PATH, SHIFTED_KEY_PRESS, SHOWS_INDICATOR_PATH,
@@ -27,7 +24,7 @@ const KEYPAD_RETURN_KEY: &str = "enter";
 const RETURN_KEY: &str = "return";
 
 pub struct AnimationPlayerWindow {
-    reader: PlayerFrameReader,
+    frames: Box<dyn PlayerFrames>,
     frame_step: i64,
     frames_per_second: f64,
     state: Option<AnimationPlayerState>,
@@ -41,9 +38,9 @@ pub struct AnimationPlayerWindow {
 }
 
 impl AnimationPlayerWindow {
-    pub fn opened(footage: PlayerFootage, (width_points, height_points): (f32, f32)) -> Result<Self, PlayerFrameError> {
-        Ok(Self {
-            reader: PlayerFrameReader::started(footage.source)?,
+    pub fn opened(footage: PlayerFootage, (width_points, height_points): (f32, f32)) -> Self {
+        Self {
+            frames: footage.frames,
             frame_step: footage.frame_step,
             frames_per_second: footage.frames_per_second,
             state: None,
@@ -54,7 +51,7 @@ impl AnimationPlayerWindow {
             shown: None,
             picture_size: None,
             refusal: String::new(),
-        })
+        }
     }
 
     pub fn wants_frames(&self) -> bool {
@@ -139,12 +136,12 @@ impl AnimationPlayerWindow {
     fn took_news(&mut self) -> Option<PlayerPixels> {
         let mut arrived = None;
 
-        while let Some(news) = self.reader.next_news() {
+        while let Some(news) = self.frames.next_news() {
             match news {
                 PlayerNews::Opened { frame_count } => {
                     self.state = Some(AnimationPlayerState::new(frame_count, self.frame_step, self.frames_per_second));
                 }
-                PlayerNews::Refused(refusal) => self.refusal = refusal.to_string(),
+                PlayerNews::Refused(refusal) => self.refusal = refusal,
                 PlayerNews::Frame { ask, picture } => {
                     self.asked = None;
                     self.shown = Some(ask);
@@ -155,7 +152,7 @@ impl AnimationPlayerWindow {
                             self.refusal.clear();
                             arrived = Some(pixels);
                         }
-                        Err(refusal) => self.refused_picture(&refusal.to_string()),
+                        Err(refusal) => self.refused_picture(&refusal),
                     }
                 }
             }
@@ -196,7 +193,7 @@ impl AnimationPlayerWindow {
 
         let wanted = FrameAsk { index: state.index(), flip: state.flipped() };
 
-        if self.asked.is_none() && self.shown != Some(wanted) && self.reader.ask(wanted) {
+        if self.asked.is_none() && self.shown != Some(wanted) && self.frames.ask(wanted) {
             self.asked = Some(wanted);
         }
     }

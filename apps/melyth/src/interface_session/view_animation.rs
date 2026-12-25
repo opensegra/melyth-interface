@@ -2,16 +2,12 @@ use super::*;
 use std::path::Path;
 use std::process::Command;
 
-use melyth_engine::animation_player::animation_player_command::AnimationPlayerLaunch;
-use melyth_hosting::animation_player::rendered_playback::{PlayerFootage, RenderedPlayback};
+use melyth_action_values::animation_player::animation_player_command::AnimationPlayerLaunch;
+use melyth_engine_session::animation_playback::{AnimationPlayer, PlayerFootage};
 use melyth_interface::text_editors::info_log::InfoReportKind;
 use melyth_interface::view_state::melyth_screen_hosts::home_directory;
 
 const COLOUR_CONFIGURATION_VARIABLE: &str = "OCIO";
-
-fn file_exists(path: &str) -> bool {
-    Path::new(path).exists()
-}
 
 fn started_player(launch: &AnimationPlayerLaunch) -> std::io::Result<()> {
     let Some((program, arguments)) = launch.arguments.split_first() else { return Ok(()) };
@@ -42,24 +38,28 @@ impl InterfaceSession {
 
     fn viewed_animation(&mut self) -> bool {
         let home = home_directory();
-        let playback =
-            match RenderedPlayback::of_engine(&self.melyth.engine.published_snapshot(), Some(Path::new(&home))) {
-                Ok(playback) => playback,
-                Err(refusal) => return self.reported_playback(InfoReportKind::Error, &refusal.to_string()),
-            };
-        let missing = playback.missing_file(file_exists).map(|path| format!("File '{path}' not found"));
+        let playback = match self.melyth.engine.play_rendered_animation(Some(Path::new(&home))) {
+            Ok(playback) => playback,
+            Err(refusal) => return self.reported_playback(InfoReportKind::Error, &refusal.to_string()),
+        };
 
-        if let Some(report) = &missing {
-            self.reported_playback(InfoReportKind::Warning, report);
+        if let Some(path) = &playback.missing_file {
+            self.reported_playback(InfoReportKind::Warning, &format!("File '{path}' not found"));
         }
 
-        if playback.plays_here() {
-            self.child_windows.player_wanted = missing.is_none().then(|| playback.footage());
+        let launch = match playback.player {
+            Some(AnimationPlayer::Program(launch)) => launch,
+            Some(AnimationPlayer::App(footage)) => {
+                self.child_windows.player_wanted = Some(footage);
 
-            return true;
-        }
+                return true;
+            }
+            None => {
+                self.child_windows.player_wanted = None;
 
-        let launch = playback.launch(file_exists);
+                return true;
+            }
+        };
 
         if let Err(refusal) = started_player(&launch) {
             let command = launch.arguments.join(" ");

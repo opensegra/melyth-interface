@@ -12650,7 +12650,7 @@ measured, and the scene's vertices and triangles. Clean Up Space Data forgets th
 now, in every workspace and window. Areas behind a maximized one count as shown.
 
 ## D-22425 · View Animation plays the rendered frames in a window of the app, or in the player the preference names
-**Where:** crates/hosting/src/animation_player/rendered_playback.rs, crates/hosting/src/animation_player/player_frame_reader.rs, crates/hosting/src/animation_player/animation_player_window.rs, apps/melyth/src/host_player_window.rs, apps/melyth/src/interface_session/view_animation.rs
+**Where:** crates/hosting/src/animation_player/animation_player_window.rs, apps/melyth/src/host_player_window.rs, apps/melyth/src/interface_session/view_animation.rs
 
 2026-12-25. View Animation reads the paths the last render settings write to from the published snapshot. With the Internal player
 a window of the app plays them; any other choice in Preferences, File Paths starts that program with the reference's arguments.

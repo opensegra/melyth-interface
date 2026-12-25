@@ -62,7 +62,6 @@ melyth-actions.workspace = true
 melyth-application.workspace = true
 melyth-interface-orchestrator.workspace = true
 melyth-hosting.workspace = true
-melyth-engine.workspace = true
 melyth-foundation.workspace = true
 melyth-interface-draw.workspace = true
 melyth-interface.workspace = true
