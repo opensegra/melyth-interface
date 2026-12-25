@@ -5751,6 +5751,7 @@ Melyth interface: 38 modules as one library
 | `selected_element_states` | fn | crates/interface/src/panels/active_part_panel_context.rs |
 | `active_part_panel_states` | fn | crates/interface/src/panels/active_part_panel_context.rs |
 | `scene_panel_states` | fn | crates/interface/src/panels/active_part_panel_context.rs |
+| `COLLAPSED_MENUS_ICON` | const | crates/interface/src/panels/collapsed_menus_icon.rs |
 | `Ordering` | enum | crates/interface/src/panels/condition_clause.rs |
 | `Ordering::holds` | method | crates/interface/src/panels/condition_clause.rs |
 | `Measure` | enum | crates/interface/src/panels/condition_clause.rs |
@@ -5771,6 +5772,12 @@ Melyth interface: 38 modules as one library
 | `cpu_device_row_arrival` | fn | crates/interface/src/panels/cpu_device_rows.rs |
 | `is_a_cpu_device_row` | fn | crates/interface/src/panels/cpu_device_rows.rs |
 | `render_device_path` | fn | crates/interface/src/panels/cpu_device_rows.rs |
+| `CustomPropertyShape` | enum | crates/interface/src/panels/custom_property_content.rs |
+| `CustomPropertyContent` | struct | crates/interface/src/panels/custom_property_content.rs |
+| `CustomPropertiesContent` | struct | crates/interface/src/panels/custom_property_content.rs |
+| `choice_of_path` | fn | crates/interface/src/panels/custom_property_rows.rs |
+| `path_of_choice` | fn | crates/interface/src/panels/custom_property_rows.rs |
+| `with_custom_property_rows` | fn | crates/interface/src/panels/custom_property_rows.rs |
 | `with_static_templates` | fn | crates/interface/src/panels/data_block_template.rs |
 | `browse_path` | fn | crates/interface/src/panels/data_block_template.rs |
 | `browsed_family_of` | fn | crates/interface/src/panels/data_block_template.rs |
@@ -5784,7 +5791,6 @@ Melyth interface: 38 modules as one library
 | `ShownEnumChoice::option` | method | crates/interface/src/panels/enum_choices.rs |
 | `enum_choices_of` | fn | crates/interface/src/panels/enum_choices.rs |
 | `enum_options_of` | fn | crates/interface/src/panels/enum_choices.rs |
-| `COLLAPSED_MENUS_ICON` | const | crates/interface/src/panels/collapsed_menus_icon.rs |
 | `DRAWN_LABEL_KEY` | const | crates/interface/src/panels/header_bars.rs |
 | `header_bar_tab` | fn | crates/interface/src/panels/header_bars.rs |
 | `header_bar` | fn | crates/interface/src/panels/header_bars.rs |
@@ -6212,6 +6218,13 @@ Melyth interface: 38 modules as one library
 | `ConfirmAnswer::of_control` | method | crates/interface/src/popup/confirm_prompt_form.rs |
 | `asked_confirmation` | fn | crates/interface/src/popup/confirm_prompt_form.rs |
 | `confirm_prompt_form` | fn | crates/interface/src/popup/confirm_prompt_form.rs |
+| `CustomPropertyAnswer` | enum | crates/interface/src/popup/custom_property_form.rs |
+| `CustomPropertyAnswer::of_control` | method | crates/interface/src/popup/custom_property_form.rs |
+| `CustomPropertyDraft` | struct | crates/interface/src/popup/custom_property_form.rs |
+| `CustomPropertyDraft::of` | method | crates/interface/src/popup/custom_property_form.rs |
+| `CustomPropertyDraft::action` | method | crates/interface/src/popup/custom_property_form.rs |
+| `CustomPropertyDraft::form` | method | crates/interface/src/popup/custom_property_form.rs |
+| `CustomPropertyDraft::adopted` | method | crates/interface/src/popup/custom_property_form.rs |
 | `READING_INDENT_POINTS` | const | crates/interface/src/popup/form_readings.rs |
 | `adopt_readings` | fn | crates/interface/src/popup/form_readings.rs |
 | `paint_reading` | fn | crates/interface/src/popup/form_readings.rs |
@@ -6914,6 +6927,16 @@ Melyth interface: 38 modules as one library
 | `curves_brush_owner_roots` | fn | crates/interface/src/region/curves_brush_rows.rs |
 | `curves_brush_property` | fn | crates/interface/src/region/curves_brush_rows.rs |
 | `curves_brush_request` | fn | crates/interface/src/region/curves_brush_rows.rs |
+| `owner_text` | fn | crates/interface/src/region/custom_property_owners.rs |
+| `parse_owner` | fn | crates/interface/src/region/custom_property_owners.rs |
+| `shown_property_owners` | fn | crates/interface/src/region/custom_property_owners.rs |
+| `CustomPropertyPath` | struct | crates/interface/src/region/custom_property_reading.rs |
+| `CustomPropertyPath::parse` | method | crates/interface/src/region/custom_property_reading.rs |
+| `CustomPropertyPath::property` | method | crates/interface/src/region/custom_property_reading.rs |
+| `custom_properties_content` | fn | crates/interface/src/region/custom_property_reading.rs |
+| `custom_property_reading` | fn | crates/interface/src/region/custom_property_reading.rs |
+| `custom_property_request` | fn | crates/interface/src/region/custom_property_reading.rs |
+| `custom_property_operator_request` | fn | crates/interface/src/region/custom_property_reading.rs |
 | `moved_rect` | fn | crates/interface/src/region/draw_translation.rs |
 | `moved_point` | fn | crates/interface/src/region/draw_translation.rs |
 | `moved_item` | fn | crates/interface/src/region/draw_translation.rs |
@@ -7042,7 +7065,6 @@ Melyth interface: 38 modules as one library
 | `boid_tab_action` | fn | crates/interface/src/region/melyth_region_physics_commands.rs |
 | `simulation_tab_action` | fn | crates/interface/src/region/melyth_region_physics_commands.rs |
 | `physics_tab_operator_request` | fn | crates/interface/src/region/melyth_region_physics_commands.rs |
-| `particle_settings_property_request` | fn | crates/interface/src/region/melyth_region_physics_commands.rs |
 | `add_physics_content` | fn | crates/interface/src/region/melyth_region_physics_content.rs |
 | `POINT_CACHES` | const | crates/interface/src/region/melyth_region_physics_lists.rs |
 | `TARGETS` | const | crates/interface/src/region/melyth_region_physics_lists.rs |
