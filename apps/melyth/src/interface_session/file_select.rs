@@ -1,6 +1,7 @@
 use super::*;
 use melyth_hosting::ffi_screen::file_select_actions::{asked_file_select_of, begun_file_select};
 use melyth_interface::view_state::file_select_operation::FileSelectReply;
+use melyth_interface::view_state::media_file_operation::MediaFileOperation;
 
 impl InterfaceSession {
     pub(super) fn asked_file_select(&mut self, operation: FileSelectOperation) {
@@ -42,6 +43,7 @@ impl InterfaceSession {
             operation: FileSelectOperation::OpenProject | FileSelectOperation::SaveProjectAs,
             paths,
             applied: true,
+            ..
         } = &reply
             && let Some(path) = paths.first()
         {
@@ -52,6 +54,17 @@ impl InterfaceSession {
             && let Some(path) = paths.first()
         {
             self.wrote_waiting_shot(path);
+        }
+
+        if let FileSelectReply::Executed {
+            operation: FileSelectOperation::Media(MediaFileOperation::OpenImages),
+            applied: true,
+            created,
+            ..
+        } = &reply
+            && let Some(image) = created.first()
+        {
+            self.showed_opened_image(*image);
         }
 
         self.refreshed_areas();

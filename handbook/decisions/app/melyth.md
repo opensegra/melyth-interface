@@ -13049,3 +13049,21 @@ The tables of property definitions were generated again and have new file names.
 Still disabled: the cache overlay and Scene Strip Display, which the engine does not hold (#159).
 
 **Proved by** the unit test of `sequencer_panel_content.rs` and the tests of the sidebar tabs: written, not yet run.
+
+## D-22450 · Media files are chosen in the file selector
+**Where:** crates/interface/src/view_state/media_file_operation.rs, crates/hosting/src/ffi_screen/media_file_actions.rs, apps/melyth/src/interface_session/image_host_operators.rs
+
+2026-12-25. Rows such as Open Image, Open Clip, Add Movie, Change Path, Render Audio and Install Theme ran without a file, so the engine refused
+them. They now open the file selector, which lists the kinds of file each one reads, and the chosen files are passed as one typed action.
+
+Replace and Save As work on the image shown in the area, so the app adds that image and starts in its folder. An opened image is shown in the
+Image Editor that asked for it.
+
+Several movies or sounds are placed one after another from the current frame. Each strip is its own action, so each is its own undo step.
+
+A refusal of the engine is written to the Info Log.
+
+Left out: the options that the reference shows beside the files, except Relative Path; textures for a Principled node; a custom preview for a
+data-block; export of Grease Pencil to SVG and PDF, which needs the view.
+
+**Proved by** the unit tests of `media_file_operation.rs` and the tests in `file_select_actions.rs`: written, not yet run.

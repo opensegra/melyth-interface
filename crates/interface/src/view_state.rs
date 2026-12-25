@@ -7,6 +7,7 @@ pub mod hosted_popover;
 pub mod l16_compare_board_state;
 pub mod l16_guided_workflow;
 pub mod l16_tools_host_state;
+pub mod media_file_operation;
 pub mod melyth_file_select;
 pub mod melyth_screen_hosts;
 pub mod node_editor_place;

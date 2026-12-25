@@ -1,12 +1,15 @@
 use std::path::{Path, PathBuf};
 
 use melyth_actions::actions_library::library_action::LibraryAction;
+use melyth_actions::actions_sequencer::sequencer_action::SequencerAction;
 use melyth_actions::data::FileAction;
 use melyth_actions::operator_ids::Action;
 use melyth_hosting::ffi_screen::file_select_actions::{file_select_action, library_place};
+use melyth_hosting::ffi_screen::media_file_actions::media_file_action;
 use melyth_interface::view_state::file_select_operation::{
     FileSelectFormat, FileSelectOperation, FileSelectProperties,
 };
+use melyth_interface::view_state::media_file_operation::MediaFileOperation;
 
 fn paths(listed: &[&str]) -> Vec<String> {
     listed.iter().map(|path| (*path).to_owned()).collect()
@@ -118,5 +121,43 @@ fn relocating_a_library_starts_in_its_folder_and_names_the_library() {
             files: Some(vec!["new.melyth".to_owned()]),
             relative_path: Some(true),
         }))
+    );
+}
+
+#[test]
+fn an_opened_image_is_one_action_and_several_images_are_one_action_too() {
+    assert_eq!(
+        media_file_action(&MediaFileOperation::OpenImages, &paths(&["/work/a.png"]), true),
+        Some(Action::File(FileAction::OpenImage { path: "/work/a.png".to_owned() }))
+    );
+    assert_eq!(
+        media_file_action(&MediaFileOperation::OpenImages, &paths(&["/work/a.png", "/work/b.png"]), true),
+        Some(Action::File(FileAction::OpenImages {
+            paths: vec![PathBuf::from("/work/a.png"), PathBuf::from("/work/b.png")]
+        }))
+    );
+    assert_eq!(media_file_action(&MediaFileOperation::OpenImages, &[], true), None);
+}
+
+#[test]
+fn changing_a_strip_path_names_the_folder_and_every_file() {
+    assert_eq!(
+        media_file_action(&MediaFileOperation::ChangeStripPath, &paths(&["/work/1.png", "/work/2.png"]), true),
+        Some(Action::Sequencer(SequencerAction::ChangePath {
+            filepath: Some("/work/1.png".to_owned()),
+            directory: Some("/work/".to_owned()),
+            files: Some(vec!["1.png".to_owned(), "2.png".to_owned()]),
+            use_placeholders: None,
+        }))
+    );
+}
+
+#[test]
+fn saving_an_image_copy_keeps_the_image_and_the_copy_choice() {
+    let saving = MediaFileOperation::SaveImageAs { image: 7, copy: true };
+
+    assert_eq!(
+        media_file_action(&saving, &paths(&["/work/copy.png"]), true),
+        Some(Action::File(FileAction::SaveImageAs { image: 7, path: "/work/copy.png".to_owned(), copy: true }))
     );
 }

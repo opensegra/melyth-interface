@@ -5,13 +5,15 @@ use std::process::Command;
 use crate::component_shot::encoded_png;
 use crate::host_window::write_pasteboard_png;
 use melyth_action_values::grease_pencil::image::data::{ImageData, ImageId, ImageSource};
+use melyth_action_values::operator_connection::choice_words::ChoiceWord;
 use melyth_action_values::rigging::volume_sequence::frame_file_path;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_foundation::raster::image_display::{DisplayChannels, display_bytes};
-use melyth_hosting::ffi_screen::file_select_actions::located_path;
+use melyth_hosting::ffi_screen::file_select_actions::{asked_file_select_near, located_path};
 use melyth_interface::image_editor::image_editor_region::ImageEditorRegion;
 use melyth_interface::screen::melyth_screen_operator::operator_area_of_screen;
 use melyth_interface::text_editors::info_log::InfoReportKind;
+use melyth_interface::view_state::media_file_operation::MediaFileOperation;
 
 const TILE_TOKEN: &str = "<UDIM>";
 const FIRST_TILE: i32 = 1001;
@@ -37,6 +39,9 @@ pub fn image_file_named(image: &ImageData) -> String {
 impl InterfaceSession {
     pub(super) fn ran_image_host_operator(&mut self, operation: &PressedOperation) -> Option<bool> {
         let ran = match operation.operator()? {
+            OperatorId::IMAGE_OPEN => return self.noted_image_open_area(),
+            OperatorId::IMAGE_REPLACE => Ok(self.asked_replacement_image()),
+            OperatorId::IMAGE_SAVE_AS => Ok(self.asked_image_save(operation)),
             OperatorId::IMAGE_CLIPBOARD_COPY => self.copied_shown_image(),
             OperatorId::IMAGE_EXTERNAL_EDIT => self.edited_image_externally(),
             _ => return None,
@@ -48,6 +53,55 @@ impl InterfaceSession {
         }
 
         Some(ran.unwrap_or(false))
+    }
+
+    fn noted_image_open_area(&mut self) -> Option<bool> {
+        let area_id = operator_area_of_screen(&self.entry.screen)?;
+        let area = self.entry.screen.every_shown_area().find(|area| area.id == area_id)?;
+        let shows_images = area.typed_region::<ImageEditorRegion>().is_some();
+
+        self.dialogs.image_open_area = self.shown_workspace().filter(|_| shows_images).map(|shown| (shown, area_id));
+
+        None
+    }
+
+    pub(super) fn showed_opened_image(&mut self, image: u64) {
+        let Some((workspace, area_id)) = self.dialogs.image_open_area.take() else { return };
+
+        self.entry.hosts.shown_images.insert((workspace, area_id), image);
+        self.entry.screen.forget_area_values(area_id);
+        self.entry.screen.ask_area(area_id);
+    }
+
+    fn shown_image_path(&self) -> Option<(u64, String)> {
+        let image = self.shown_image()?;
+        let snapshot = self.melyth.engine.published_snapshot();
+        let shown = snapshot.image(image)?;
+        let filepath = if shown.filepath.is_empty() { shown.name.clone() } else { shown.filepath.clone() };
+
+        Some((image.0, filepath))
+    }
+
+    fn asked_replacement_image(&mut self) -> bool {
+        let Some((image, filepath)) = self.shown_image_path() else { return false };
+
+        let replacing = FileSelectOperation::Media(MediaFileOperation::ReplaceImage { image });
+
+        asked_file_select_near(&mut self.melyth, replacing, &filepath);
+
+        true
+    }
+
+    fn asked_image_save(&mut self, operation: &PressedOperation) -> bool {
+        let PressedOperation::Operator { choice, .. } = operation else { return false };
+        let Some((image, filepath)) = self.shown_image_path() else { return false };
+
+        let copy = choice.names(ChoiceWord::Copy);
+        let saving = FileSelectOperation::Media(MediaFileOperation::SaveImageAs { image, copy });
+
+        asked_file_select_near(&mut self.melyth, saving, &filepath);
+
+        true
     }
 
     fn shown_image(&self) -> Option<ImageId> {

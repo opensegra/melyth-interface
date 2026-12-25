@@ -4,6 +4,7 @@ use melyth_actions::operator_names::name_of;
 use melyth_foundation::file_browser_view::file_browser_entry::FileKind;
 
 use crate::region::melyth_region_file_open::FileOpenRequest;
+use crate::view_state::media_file_operation::MediaFileOperation;
 use crate::view_state::melyth_file_select::FileSelectState;
 
 pub const PROJECT_EXTENSION: &str = "melyth";
@@ -123,6 +124,7 @@ pub enum FileSelectOperation {
     DanceMusic,
     ExportPatternSvg,
     SaveScreenshot,
+    Media(MediaFileOperation),
 }
 
 impl FileSelectOperation {
@@ -161,6 +163,7 @@ impl FileSelectOperation {
             FileSelectOperation::Import(format) => Some(format.import_operator()),
             FileSelectOperation::Export(format) => format.export_operator(),
             FileSelectOperation::OpenText => Some(OperatorId::TEXT_OPEN),
+            FileSelectOperation::Media(media) => Some(media.operator()),
             FileSelectOperation::OpenCacheFile(_)
             | FileSelectOperation::ImportMotionClip
             | FileSelectOperation::ImportReferences
@@ -188,6 +191,10 @@ impl FileSelectOperation {
     }
 
     pub fn saves(&self) -> bool {
+        if let FileSelectOperation::Media(media) = self {
+            return media.saves();
+        }
+
         matches!(
             self,
             FileSelectOperation::SaveProjectAs
@@ -202,6 +209,7 @@ impl FileSelectOperation {
         match self {
             FileSelectOperation::Link | FileSelectOperation::Append | FileSelectOperation::ImportReferences => true,
             FileSelectOperation::Import(format) => format.reads_many_files(),
+            FileSelectOperation::Media(media) => media.allows_multiple(),
             _ => false,
         }
     }
@@ -214,6 +222,10 @@ impl FileSelectOperation {
     }
 
     pub fn shows_operator_properties(&self) -> bool {
+        if let FileSelectOperation::Media(media) = self {
+            return media.offers_relative_path();
+        }
+
         matches!(
             self,
             FileSelectOperation::Link
@@ -240,6 +252,7 @@ impl FileSelectOperation {
             FileSelectOperation::DanceMusic => MUSIC_EXTENSIONS,
             FileSelectOperation::ExportPatternSvg => SVG_EXTENSIONS,
             FileSelectOperation::SaveScreenshot => SCREENSHOT_EXTENSIONS,
+            FileSelectOperation::Media(media) => media.extensions(),
             FileSelectOperation::Link
             | FileSelectOperation::Append
             | FileSelectOperation::RelocateLinkedBlock { .. }
@@ -252,6 +265,7 @@ impl FileSelectOperation {
     pub fn kinds(&self) -> Vec<FileKind> {
         match self {
             FileSelectOperation::OpenText => vec![FileKind::Text, FileKind::Script],
+            FileSelectOperation::Media(media) => media.kinds(),
             _ => Vec::new(),
         }
     }
@@ -263,6 +277,7 @@ impl FileSelectOperation {
             FileSelectOperation::RelocateLibrary { .. } | FileSelectOperation::RelocateLinkedBlock { .. } => {
                 &RELOCATE_FLAGS
             }
+            FileSelectOperation::Media(media) if media.offers_relative_path() => &RELOCATE_FLAGS,
             _ => &[],
         }
     }
@@ -270,6 +285,11 @@ impl FileSelectOperation {
     pub fn starting_filename(&self) -> String {
         if !self.saves() {
             return String::new();
+        }
+        if let FileSelectOperation::Media(media) = self
+            && let Some(name) = media.starting_filename()
+        {
+            return name.to_owned();
         }
 
         match self.extensions().first() {
@@ -283,7 +303,7 @@ impl FileSelectOperation {
         FileSelectState {
             action_title: self.title(),
             saves: self.saves(),
-            picks_directory: false,
+            picks_directory: matches!(self, FileSelectOperation::Media(media) if media.picks_directory()),
             allows_multiple: self.allows_multiple(),
             extensions: self.extensions(),
             kinds: self.kinds(),
@@ -463,6 +483,6 @@ impl FileSelectRequest {
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum FileSelectReply {
-    Executed { operation: FileSelectOperation, paths: Vec<String>, applied: bool },
+    Executed { operation: FileSelectOperation, paths: Vec<String>, applied: bool, created: Vec<u64> },
     Cancelled,
 }
