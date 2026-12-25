@@ -1,3 +1,4 @@
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_action_values::operator_connection::OperatorId;
 use melyth_actions::data::data_actions::data_reads::DataRead;
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
@@ -112,12 +113,12 @@ impl PartHost for PropertiesPartHost {
         if let PressedOperation::CopyDataPath { path, with_root } = press.operation {
             run.outcome.clipboard = copied_data_path(melyth, path, *with_root);
         } else if press.operation.operator() == Some(OperatorId::BUTTONS_TOGGLE_PIN) {
-            let shown = melyth.engine.project().active_part().map(|active| active.0);
+            let shown = melyth.engine.published_snapshot().active_part().map(|active| active.0);
 
             editor.toggle_pin(shown);
         } else if let Some(applied) = apply_properties_command(melyth, editor, press.operation) {
             run.outcome.engine_changed |= applied;
-        } else if let Some(request) = file_open_request(melyth, editor, press.operation) {
+        } else if let Some(request) = file_open_request(&melyth.engine.published_snapshot(), editor, press.operation) {
             run.outcome.cache_file_open = Some((area_id, request));
         } else {
             run.outcome.operator = Some((press.operation.clone(), area_id));

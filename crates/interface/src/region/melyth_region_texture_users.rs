@@ -1,14 +1,15 @@
 use crate::panels::panel_subject::PanelSubject;
 use crate::panels::properties_content::PropertiesContent;
 use crate::panels::template_widgets::texture_user_path;
+use melyth_action_values::assets::library::data::block_key::DataBlockKind;
 use melyth_action_values::document::part::id::PartId;
+use melyth_action_values::document::texture_id::TextureId;
 use melyth_action_values::io::export::property::PropertyPath;
 use melyth_action_values::io::export::property::PropertyValue;
 use melyth_engine_session::part_modifier_facts::ModifierFacts;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_operators::properties_property_tools::property_access::engine::PropertyReads;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
 
@@ -91,14 +92,15 @@ pub fn add_texture_users(
     content.local_values.push((texture_user_path().to_owned(), ShownValue::Choice(user_path.clone())));
 
     let name = read_text(engine, &user_path).filter(|name| !name.is_empty())?;
-    let texture = engine.project().textures().iter().find(|texture| texture.name == name)?;
+    let id = engine.data_block_id(DataBlockKind::Texture, &name)?;
+    let texture = engine.texture_facts(TextureId(id))?;
 
     Some(ShownTexture {
-        id: texture.id.0,
-        name: texture.name.clone(),
+        id,
+        name,
         subject: PanelSubject {
             mode: TEXTURE_SUBJECT_MODE.to_owned(),
-            subject_type: texture.settings.type_identifier().to_lowercase(),
+            subject_type: texture.type_identifier.to_lowercase(),
             fields: Vec::new(),
         },
     })

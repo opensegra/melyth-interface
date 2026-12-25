@@ -1,56 +1,51 @@
 use crate::viewport_chrome::chrome_mode::{ChromeMode, ChromeObjectKind};
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_action_values::rigging::object::kind::{ObjectMode, ObjectType};
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 pub fn chrome_mode_of(engine: &EngineSnapshot) -> ChromeMode {
-    let project = engine.project();
+    let facts = engine.mode_facts();
 
-    if !project.editing().is_empty() {
-        ChromeMode::Edit
-    } else if !project.weight_painting().is_empty() {
-        ChromeMode::WeightPaint
-    } else if !project.sculpting().is_empty() {
-        ChromeMode::Sculpt
-    } else if !project.vertex_painting().is_empty() {
-        ChromeMode::VertexPaint
-    } else if !project.texture_painting().is_empty() {
-        ChromeMode::TexturePaint
-    } else if !project.posing().is_empty() {
-        ChromeMode::Pose
-    } else if !project.curves_sculpting().is_empty() {
-        ChromeMode::SculptCurves
-    } else if !project.particle_editing().is_empty() {
-        ChromeMode::ParticleEdit
-    } else if let Some(mode) = project.active_grease_pencil_mode().and_then(ChromeMode::of_grease_pencil_mode) {
-        mode
-    } else {
-        ChromeMode::Object
+    match facts.mode {
+        ObjectMode::Edit => ChromeMode::Edit,
+        ObjectMode::WeightPaint => ChromeMode::WeightPaint,
+        ObjectMode::Sculpt => ChromeMode::Sculpt,
+        ObjectMode::VertexPaint => ChromeMode::VertexPaint,
+        ObjectMode::TexturePaint => ChromeMode::TexturePaint,
+        ObjectMode::Pose => ChromeMode::Pose,
+        ObjectMode::SculptCurves => ChromeMode::SculptCurves,
+        ObjectMode::Object
+        | ObjectMode::SculptGreasePencil
+        | ObjectMode::PaintGreasePencil
+        | ObjectMode::WeightGreasePencil
+        | ObjectMode::VertexGreasePencil => {
+            if facts.edits_particles {
+                return ChromeMode::ParticleEdit;
+            }
+
+            facts.grease_pencil_mode.and_then(ChromeMode::of_grease_pencil_mode).unwrap_or(ChromeMode::Object)
+        }
     }
 }
 
 pub fn chrome_object_kind_of(engine: &EngineSnapshot) -> Option<ChromeObjectKind> {
-    let project = engine.project();
-    let active = project.active_part().and_then(|id| project.parts().by_id(id))?;
-    let kind = &active.kind;
-
-    let chrome_kind = if kind.is_mesh() {
-        ChromeObjectKind::Mesh
-    } else if kind.is_text() {
-        ChromeObjectKind::Text
-    } else if kind.is_curve() {
-        ChromeObjectKind::Curve
-    } else if kind.is_metaball() {
-        ChromeObjectKind::Metaball
-    } else if kind.is_lattice() {
-        ChromeObjectKind::Lattice
-    } else if kind.is_armature() {
-        ChromeObjectKind::Armature
-    } else if kind.is_point_cloud() {
-        ChromeObjectKind::PointCloud
-    } else if kind.is_hair_curves() {
-        ChromeObjectKind::HairCurves
-    } else {
-        ChromeObjectKind::Other
+    let chrome_kind = match engine.active_object_type()? {
+        ObjectType::Mesh => ChromeObjectKind::Mesh,
+        ObjectType::Text => ChromeObjectKind::Text,
+        ObjectType::Curve => ChromeObjectKind::Curve,
+        ObjectType::Metaball => ChromeObjectKind::Metaball,
+        ObjectType::Lattice => ChromeObjectKind::Lattice,
+        ObjectType::Armature => ChromeObjectKind::Armature,
+        ObjectType::PointCloud => ChromeObjectKind::PointCloud,
+        ObjectType::HairCurves => ChromeObjectKind::HairCurves,
+        ObjectType::Empty
+        | ObjectType::Light
+        | ObjectType::Camera
+        | ObjectType::Surface
+        | ObjectType::Volume
+        | ObjectType::LightProbe
+        | ObjectType::GreasePencil
+        | ObjectType::Speaker => ChromeObjectKind::Other,
     };
 
     Some(chrome_kind)

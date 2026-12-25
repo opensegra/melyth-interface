@@ -1,17 +1,18 @@
 use crate::ffi_host::melyth_engine::MelythEngine;
 use melyth_action_values::document::part::id::PartId;
 use melyth_interface::region::live_property_reading::live_property_of;
-use melyth_interface::region::melyth_region_content::viewport_mode_of;
+use melyth_interface::region::melyth_region_content::{active_collection_name, viewport_mode_of};
 use melyth_interface::region::melyth_region_properties::{
     BRUSH_ICON, OBJECT_STRUCT_ICON, active_strip_crumb, navigation_of, shown_part_of,
 };
 use melyth_interface::region::properties_editor::PropertiesEditor;
 use melyth_interface::view_state::properties_subject::PropertiesSubject;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_action_values::data_keys::key_field::FieldKey;
 use melyth_action_values::io::export::property::PropertyPath;
 use melyth_operators::properties_property_tools::property_access::engine_property::engine_property_core::property_field_keys::property_field_keys;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
+use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
 use melyth_screen_values::screen_layout::editor_kind::PropertiesTab;
 use melyth_screen_values::screen_layout::properties_context_path::{
     PropertiesContext, PropertiesCrumb, PropertiesObjectFacts,
@@ -27,13 +28,9 @@ pub mod melyth_region_node_view;
 
 pub mod melyth_region_physics_commands;
 
-pub fn properties_revision(melyth: &MelythEngine) -> u64 {
-    melyth.engine.project().revision()
-}
-
 pub fn refresh_properties_values(editor: &mut PropertiesEditor, melyth: &mut MelythEngine, tab: &str) -> bool {
-    let revision = melyth.engine.project().revision();
     let published = melyth.engine.published_snapshot();
+    let revision = published.project_revision();
 
     let subject = PropertiesSubject { tab: tab.to_owned(), ..editor.shown_subject() };
 
@@ -128,13 +125,10 @@ pub fn refresh_properties_editor(
 }
 
 fn properties_context_of(engine: &EngineSnapshot, part: Option<PartId>, has_texture_user: bool) -> PropertiesContext {
-    let project = engine.project();
-    let part = part.and_then(|id| project.parts().by_id(id));
-    let collection = project
-        .active_collection_id()
-        .and_then(|id| project.collections().by_id(id))
-        .map(|collection| collection.name.clone());
-    let tool = viewport_mode_of(engine)
+    let part = part.and_then(|id| engine.object_facts(id));
+    let collection = active_collection_name(engine);
+    let mode = viewport_mode_of(engine);
+    let tool = mode
         .uses_brushes()
         .then(|| PropertiesCrumb { icon: BRUSH_ICON.to_owned(), title: "Brush".to_owned() });
     let active_strip = active_strip_crumb(engine);
@@ -151,26 +145,22 @@ fn properties_context_of(engine: &EngineSnapshot, part: Option<PartId>, has_text
     };
 
     let kind = &part.kind;
-    let mesh_name = part.mesh.and_then(|mesh| project.meshes().by_id(mesh)).map(|block| block.name.clone());
     let object_data = kind.data_title().map(|data_title| PropertiesCrumb {
         icon: kind.data_icon().unwrap_or_default().to_owned(),
-        title: mesh_name.unwrap_or_else(|| data_title.to_owned()),
+        title: part.mesh_name.clone().unwrap_or_else(|| data_title.to_owned()),
     });
-    let holds_bone = kind
-        .armature()
-        .and_then(|armature| project.armatures().by_id(armature))
-        .is_some_and(|block| block.active_bone.is_some());
+    let holds_bone = part.armature.as_ref().is_some_and(|armature| armature.active_bone.is_some());
     let facts = PropertiesObjectFacts {
         holds_modifiers: kind.holds_modifiers(),
         holds_particles: kind.holds_particles(),
         holds_materials: kind.holds_materials(),
         is_light_or_camera: kind.is_light_or_camera(),
         holds_bone,
-        holds_pose_bone: holds_bone && project.editing().is_empty(),
+        holds_pose_bone: holds_bone && mode != ViewportMode::Edit,
     };
 
     PropertiesContext {
-        object: Some(PropertiesCrumb { icon: OBJECT_STRUCT_ICON.to_owned(), title: part.name.clone() }),
+        object: Some(PropertiesCrumb { icon: OBJECT_STRUCT_ICON.to_owned(), title: part.name }),
         object_data,
         collection,
         tool,

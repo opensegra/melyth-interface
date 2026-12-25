@@ -1,3 +1,4 @@
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use crate::interface_region_content::unified_paint_owner::is_unified_owned;
 use melyth_interface::panels::panel_subject::PanelSubject;
 use melyth_interface::panels::properties_content::PropertiesContent;
@@ -6,7 +7,7 @@ use melyth_interface::panels::template_widgets::brush_card_key;
 use melyth_interface::region::melyth_region_brush_subject::{
     BrushSubjectSource, FIELD_IDENTIFIERS, read_word, source_of,
 };
-use melyth_interface::region::melyth_region_widgets::{active_brush_of, paint_mode_of};
+use melyth_interface::region::melyth_region_widgets::paint_mode_of;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_render_core::interface_icons::brush_previews::brush_preview_picture;
 use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
@@ -44,7 +45,7 @@ pub fn add_brush_card(
 
     let source = source_of(paint_mode);
 
-    if let Some(brush) = active_brush_of(engine, paint_mode) {
+    if let Some(brush) = engine.active_brush(paint_mode) {
         if let Some(picture) = brush_preview_picture(source.shelf, &brush.name) {
             content.pictures.push((brush_card_key().to_owned(), picture));
         }

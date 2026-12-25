@@ -1,5 +1,7 @@
 use crate::region::live_property::LiveProperty;
+use melyth_action_values::assets::library::data::block_key::DataBlockKind;
 use melyth_action_values::document::command::kinds::Command;
+use melyth_action_values::document::part::id::PartId;
 use melyth_action_values::rigging::collection::CollectionId;
 use melyth_action_values::rigging::mesh_marker_operations::BoneMotionPathOperation;
 use melyth_action_values::rigging::mesh_marker_operations::MotionPathOperation;
@@ -13,7 +15,7 @@ use melyth_actions::pipeline::PipelineAction;
 use melyth_interface_draw::layout_tree::{ChoiceOption, PropertyControl};
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_actions::operator_ids::Action;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 pub const MOTION_PATH_SETTINGS: &str = "motion_path_settings";
@@ -66,13 +68,16 @@ fn choices_of(identifier: &str) -> Option<&'static [(&'static str, &'static str)
 }
 
 fn motion_settings_of(engine: &EngineSnapshot, object: &str, posed: bool) -> Option<MotionPathSettings> {
-    let name = unquoted(object);
-    let part = engine.project().parts().iter().find(|part| part.name == name)?;
+    let part = PartId(engine.data_block_id(DataBlockKind::Object, &unquoted(object))?);
 
     match posed {
-        true => Some(part.pose.as_deref()?.motion_path_settings.clone()),
-        false => Some(part.motion_path_settings.clone()),
+        true => engine.pose_motion_paths(part),
+        false => engine.object_motion_paths(part),
     }
+}
+
+fn collection_named(engine: &EngineSnapshot, collection: &str) -> Option<CollectionId> {
+    engine.data_block_id(DataBlockKind::Collection, &unquoted(collection)).map(CollectionId)
 }
 
 fn shown_setting(settings: &MotionPathSettings, identifier: &str) -> Option<ShownValue> {
@@ -220,8 +225,7 @@ fn collection_flag_command(flag: &str, id: CollectionId, set: bool) -> Command {
 pub fn settings_row_property(engine: &EngineSnapshot, path: &str) -> Option<LiveProperty> {
     match parse_settings_row(path)? {
         SettingsRow::CollectionFlag { collection, flag } => {
-            let name = unquoted(collection);
-            let found = engine.project().collections().iter().find(|candidate| candidate.name == name)?;
+            let found = engine.collection_flags(collection_named(engine, collection)?)?;
             let shown = match flag {
                 "exclude" => found.excluded,
                 "holdout" => found.holdout,
@@ -260,12 +264,11 @@ pub fn settings_row_property(engine: &EngineSnapshot, path: &str) -> Option<Live
 pub fn settings_row_request(engine: &EngineSnapshot, path: &str, shown: &ShownValue) -> Option<Action> {
     match parse_settings_row(path)? {
         SettingsRow::CollectionFlag { collection, flag } => {
-            let name = unquoted(collection);
-            let found = engine.project().collections().iter().find(|candidate| candidate.name == name)?;
+            let id = collection_named(engine, collection)?;
             let set = flag_of(shown)?;
 
             Some(Action::Pipeline(PipelineAction::Execute {
-                command: Box::new(collection_flag_command(flag, found.id, set)),
+                command: Box::new(collection_flag_command(flag, id, set)),
                 gesture: None,
             }))
         }

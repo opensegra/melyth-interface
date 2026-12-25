@@ -5,8 +5,9 @@ use melyth_interface::region::path_key_quoting::quoted;
 use melyth_interface::panels::panel_state_context::PanelStateContext;
 use melyth_interface::panels::properties_content::PropertiesContent;
 use melyth_interface::region::melyth_region_content::{
-    COLLECTION_FLAG_ROWS, HIDDEN_ROWS, PAINT_MODE_OWNERS, TEXTURE_OWNERS, WORLD_FAMILY, add_part_content,
-    grease_pencil_tool_table, paint_settings_name, part_facts_of, roots, scene_facts_of, viewport_mode_of,
+    COLLECTION_FLAG_ROWS, HIDDEN_ROWS, PAINT_MODE_OWNERS, TEXTURE_OWNERS, WORLD_FAMILY, active_collection_name,
+    add_part_content, grease_pencil_tool_table, paint_settings_name, part_facts_of, roots, scene_facts_of,
+    viewport_mode_of,
 };
 use melyth_interface::region::melyth_region_data_blocks::add_data_block_choices;
 use melyth_interface::region::melyth_region_key_states::add_decorators;
@@ -22,7 +23,6 @@ use melyth_interface::region::melyth_region_texture_users::add_texture_users;
 use melyth_interface::region::melyth_region_widgets::add_widget_content;
 use melyth_interface::panels::active_part_panel_context::{active_part_panel_states, scene_panel_states};
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 pub fn properties_content_of(
@@ -37,6 +37,8 @@ pub fn properties_content_of(
         hidden_rows: HIDDEN_ROWS.iter().map(|row| (*row).to_owned()).collect(),
         ..PropertiesContent::default()
     };
+    let object = part.and_then(|id| engine.object_facts(id));
+    let scene = engine.scene_facts();
     let physics = engine.physics_facts(part);
     let texture = add_texture_users(engine, mode, part, chosen_texture_user, &mut content);
     let engine_lists = engine_lists_of(engine, part, mode, physics.part.as_ref());
@@ -50,17 +52,16 @@ pub fn properties_content_of(
         content.row_roots = unified_row_roots(engine, &format!("scene.tool_settings.{settings}"));
     }
 
-    add_decorators(engine, part, &mut content);
+    add_decorators(engine, object.as_ref(), &mut content);
 
     add_physics_content(&physics, &mut content);
     add_physics_card_lists(physics.part.as_ref(), &mut content);
     add_node_views(engine, part, &mut content);
-    add_data_block_choices(engine, part, &mut content);
+    add_data_block_choices(engine, (part, object.as_ref()), scene.as_ref(), &mut content);
 
-    let project = engine.project();
-    let facts = part.and_then(|found| part_facts_of(engine, found));
-    let recorded = active_part_panel_states(facts.as_ref(), mode, project.mesh_select_mode());
-    let scene_states = scene_panel_states(scene_facts_of(engine).as_ref());
+    let facts = object.as_ref().map(part_facts_of);
+    let recorded = active_part_panel_states(facts.as_ref(), mode, engine.mode_facts().mesh_select_mode);
+    let scene_states = scene_panel_states(scene.as_ref().map(scene_facts_of).as_ref());
 
     content.states = PanelStateContext::of_recorded(
         recorded.base,
@@ -92,8 +93,8 @@ pub fn properties_content_of(
             ("MeshAutomaskingSettings", format!("{paint}.mesh_automasking_settings")),
         ]);
     }
-    if let Some(collection) = project.active_collection_id().and_then(|id| project.collections().by_id(id)) {
-        let root = format!("collections[\"{}\"]", quoted(&collection.name));
+    if let Some(collection) = active_collection_name(engine) {
+        let root = format!("collections[\"{}\"]", quoted(&collection));
 
         content.data_block_names.push(("collection".to_owned(), format!("{root}.name")));
         content
@@ -108,13 +109,11 @@ pub fn properties_content_of(
         content.pictures.push(("texture".to_owned(), preview_picture_id(PropertiesPreview::Texture(shown.id))));
         owner_roots.extend(TEXTURE_OWNERS.iter().map(|owner| (*owner, root.clone())));
     }
-    if let Some(part) = part {
-        add_part_content(engine, part, &mut content, &mut owner_roots);
-        if let Some(found) = project.parts().by_id(part) {
-            let object_data = format!("objects[\"{}\"].data", quoted(&found.name));
+    if let Some(found) = &object {
+        let object_data = format!("objects[\"{}\"].data", quoted(&found.name));
 
-            owner_roots.push(("CameraStereoData", format!("{object_data}.stereo")));
-        }
+        add_part_content(found, &mut content, &mut owner_roots);
+        owner_roots.push(("CameraStereoData", format!("{object_data}.stereo")));
     }
 
     content.owner_roots = roots(&owner_roots);

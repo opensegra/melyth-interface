@@ -1,3 +1,4 @@
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use crate::ffi_host::melyth_engine::MelythEngine;
 use crate::interface_region_content::unified_paint_owner::paint_owner_root_of;
 use melyth_action_values::document::workspace_tool_type::WorkspaceToolType;
@@ -13,7 +14,6 @@ use melyth_foundation::names::variant_names::variant_name;
 use melyth_interface_draw::area_drag::AreaDrag;
 use melyth_interface_draw::layout_tree::PropertyControl;
 
-use melyth_interface::region::melyth_region_widgets::active_brush_of;
 
 use melyth_interface::viewport_chrome::chrome_mode::ChromeMode;
 use melyth_interface::viewport_chrome::chrome_readings::chrome_mode_of;
@@ -81,7 +81,7 @@ pub fn insert_tool_header(
     );
     insert_live_rows(panels, engine, mode);
     panels.tool_header.brush_name =
-        brush_paint_mode(mode).and_then(|paint| active_brush_of(engine, paint)).map(|brush| brush.name);
+        brush_paint_mode(mode).and_then(|paint| engine.active_brush(paint)).map(|brush| brush.name);
     panels.tool_header.dynamic_topology =
         (mode == ChromeMode::Sculpt).then(|| tool_mode_facts_of(engine).dynamic_topology);
     panels.tool_header.bevel_profile = bevel_profile_of(&settings);

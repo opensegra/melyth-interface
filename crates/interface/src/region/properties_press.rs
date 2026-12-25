@@ -10,7 +10,6 @@ use melyth_action_values::animation_core_values::keying_targets::KeyTarget;
 use melyth_actions::actions_animation::AnimationAction;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_actions::operator_ids::Action;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
@@ -157,12 +156,9 @@ fn cache_file_request(
 
 fn stack_request_of(engine: &EngineSnapshot, editor: &PropertiesEditor, operator: StackOperator) -> Option<Action> {
     let name = editor.content().stack(operator.kind).get(operator.index)?.name.clone();
-    let project = engine.project();
-    let part = project.active_part()?;
-    let bone = project
-        .armature_of(part)
-        .and_then(|armature| armature.active_bone.and_then(|index| armature.bones.get(index as usize)))
-        .map(|bone| bone.name.clone());
+    let part = engine.active_part()?;
+    let bone =
+        engine.object_facts(part).and_then(|object| object.armature?.active_bone).map(|active_bone| active_bone.name);
 
     Some(stack_action_request(operator, part.0, &name, bone.as_deref()))
 }
