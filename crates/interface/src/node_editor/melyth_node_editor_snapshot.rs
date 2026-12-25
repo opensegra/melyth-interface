@@ -13,29 +13,27 @@ use crate::node_editor::node_row_snapshot::{
     DrawnRow, GizmoMark, ReferenceKind, RowChoice, RowSetting, ShownNodeRowKind, VectorKind,
 };
 use crate::view_state::node_editor_place::NodeEditorPlace;
-use melyth_action_values::document::mesh_id::MeshId;
+use melyth_action_values::assets::library::data::block_key::DataBlockKind;
 use melyth_action_values::engine::render_engine::RenderEngine;
 use melyth_action_values::grease_pencil::image::data::ImageType;
 use melyth_action_values::io::export::property::PropertyValue;
 use melyth_action_values::rigging::driver::node_socket::SocketShape as DrawnSocketShape;
 use melyth_action_values::rigging::driver::node_socket::SocketShape;
 use melyth_action_values::rigging::driver::node_socket::SocketValue;
-use melyth_action_values::rigging::material_data::MaterialLink;
+use melyth_action_values::rigging::material_data::MaterialData;
 use melyth_action_values::rigging::node_tree::data::NodeTreeType;
 use melyth_action_values::rigging::node_tree::id::NodeTreeId;
 use melyth_action_values::rigging::object::kind::ObjectKind;
-use melyth_document_tools::material_owner_project_part_record::PartRules;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface_draw::draw_list::PictureId;
-use melyth_nodes_core::node_editor_display::drawn_tree::{
+use melyth_action_values::node_editor::drawn_tree::{
     DrawnGizmoMark, DrawnItemList, DrawnTreeLink, DrawnTreeNode, DrawnTreeRow, DrawnTreeSocket, DrawnZone, TreeDrawing,
 };
 use melyth_action_values::node_editor::node_warnings::{NodeWarning, WarningKind};
 use melyth_engine_session::compositor_gizmo_shown::CompositorGizmoView;
-use melyth_operators::compositor_gizmo_engine::CompositorGizmoReads;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::node_editor_object::NodeEditorObjectFacts;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
-use melyth_operators::session_element_core::node_editing::node_tree_drawing_reads::NodeTreeDrawingReads;
 use melyth_action_values::document::preview_subject::PreviewSubject;
 use melyth_screen_values::node_editor_tools::ShaderTreeKind;
 
@@ -49,8 +47,7 @@ use melyth_foundation::data_block_store::Store;
 use melyth_foundation::names::variant_names::named_variant;
 use melyth_foundation::names::variant_names::variant_name;
 use melyth_foundation::names::variant_names::variant_name_or_empty;
-use melyth_operators::session_preset_core::file_output_settings_view::FormatRow;
-use melyth_operators::session_preset_core::file_output_settings_view::file_output_settings;
+use melyth_engine_session::file_output_settings::FormatRow;
 
 const VECTOR_SHOWN_COMPONENTS: usize = 3;
 const FIRST_UDIM_TILE: i32 = 1001;
@@ -97,33 +94,31 @@ pub fn edits_world(place: &NodeEditorPlace) -> bool {
 }
 
 pub fn read_property(engine: &EngineSnapshot, path: &str) -> Option<PropertyValue> {
-    use melyth_operators::properties_property_tools::property_access::engine::PropertyReads;
-
     let parsed = PropertyPath::parse(path).ok()?;
 
-    engine.property(&parsed).ok()?.value
+    engine.property_value(&parsed)
 }
 
 pub fn followed_node_tree(engine: &EngineSnapshot, place: &NodeEditorPlace) -> Option<u64> {
-    let project = engine.project();
-    let active = project.selection().active.and_then(|part| project.part(part));
-
     match place.kind {
         NodeEditorKind::Shader if place.shader_kind == ShaderTreeKind::Object => {
-            let material = active.and_then(|part| project.active_material(part))?;
-
-            project.material(material).map(|found| found.node_tree.0)
+            active_material_of(engine).map(|material| material.node_tree.0)
         }
         NodeEditorKind::Shader if place.shader_kind == ShaderTreeKind::World => {
-            project.scene_world().map(|world| world.node_tree.0)
+            engine.scene_world().map(|world| world.node_tree.0)
         }
-        NodeEditorKind::GeometryNodes if place.geometry_context == GeometryNodesContext::Modifier => active
-            .and_then(|part| part.modifiers.iter().find(|modifier| modifier.is_active && modifier.node_group.is_some()))
-            .and_then(|modifier| modifier.node_group)
-            .map(|tree| tree.0),
-        NodeEditorKind::Compositor => project.active_scene()?.compositing_node_group.map(|tree| tree.0),
+        NodeEditorKind::GeometryNodes if place.geometry_context == GeometryNodesContext::Modifier => {
+            engine.node_editor_object()?.nodes_modifier_tree.map(|tree| tree.0)
+        }
+        NodeEditorKind::Compositor => engine.compositing_tree().map(|tree| tree.0),
         _ => None,
     }
+}
+
+pub fn active_material_of(engine: &EngineSnapshot) -> Option<&MaterialData> {
+    let active = engine.node_editor_object()?.active_material?;
+
+    engine.materials().into_iter().find(|material| material.id == active)
 }
 
 fn shape_of(shape: DrawnSocketShape) -> SocketShape {
@@ -368,29 +363,27 @@ fn block(id: u64, name: &str, fake_user: bool) -> ListedBlock {
 }
 
 fn reference_choices(engine: &EngineSnapshot) -> ReferenceChoices {
-    let project = engine.project();
-
     ReferenceChoices {
-        objects: project.every_part().map(|part| block(part.id.0, &part.name, false)).collect(),
-        collections: project
-            .collections()
+        objects: engine.every_object_row().iter().map(|part| block(part.id, &part.name, false)).collect(),
+        collections: engine
+            .data_block_rows(DataBlockKind::Collection)
             .iter()
-            .map(|collection| block(collection.id.0, &collection.name, false))
+            .map(|collection| block(collection.id, &collection.name, false))
             .collect(),
-        materials: project
+        materials: engine
             .materials()
-            .iter()
+            .into_iter()
             .map(|material| block(material.id.0, &material.name, material.fake_user))
             .collect(),
-        images: project.images().iter().map(|image| block(image.id.0, &image.name, image.fake_user)).collect(),
-        node_trees: project
+        images: engine.images().into_iter().map(|image| block(image.id.0, &image.name, image.fake_user)).collect(),
+        node_trees: engine
             .node_trees()
-            .iter()
+            .into_iter()
             .filter(|tree| !tree.embedded)
             .map(|tree| block(tree.id.0, &tree.name, tree.fake_user))
             .collect(),
-        worlds: project.worlds().iter().map(|world| block(world.id.0, &world.name, world.fake_user)).collect(),
-        textures: project.textures().iter().map(|texture| block(texture.id.0, &texture.name, false)).collect(),
+        worlds: engine.worlds().into_iter().map(|world| block(world.id.0, &world.name, world.fake_user)).collect(),
+        textures: engine.textures().into_iter().map(|texture| block(texture.id.0, &texture.name, false)).collect(),
     }
 }
 
@@ -399,13 +392,9 @@ fn data_block_of(
     place: &NodeEditorPlace,
     references: &ReferenceChoices,
 ) -> Option<DataBlockTemplate> {
-    let project = engine.project();
-    let active = project.selection().active.and_then(|part| project.part(part));
     if edits_materials(place) {
-        let holds_materials = active.is_some_and(|part| part.material_owner().is_some());
-        let current = active
-            .and_then(|part| project.active_material(part))
-            .and_then(|material| project.material(material))
+        let holds_materials = engine.node_editor_object().is_some_and(|active| active.holds_materials);
+        let current = active_material_of(engine)
             .map(|material| block(material.id.0, &material.name, material.fake_user));
 
         return holds_materials.then(|| DataBlockTemplate {
@@ -417,7 +406,7 @@ fn data_block_of(
         });
     }
     if edits_world(place) {
-        let current = project.scene_world().map(|world| block(world.id.0, &world.name, world.fake_user));
+        let current = engine.scene_world().map(|world| block(world.id.0, &world.name, world.fake_user));
 
         return Some(DataBlockTemplate {
             kind: ReferenceKind::World,
@@ -435,9 +424,9 @@ fn data_block_of(
     }
 
     let tree_type = tree_type_of(place.kind);
-    let listed: Store<ListedBlock> = project
+    let listed: Store<ListedBlock> = engine
         .node_trees()
-        .iter()
+        .into_iter()
         .filter(|tree| tree.tree_type == tree_type && !tree.embedded)
         .map(|tree| block(tree.id.0, &tree.name, tree.fake_user))
         .collect();
@@ -462,27 +451,15 @@ fn header_of(engine: &EngineSnapshot, place: &NodeEditorPlace, references: &Refe
     let texture_tree_use_nodes =
         (place.kind == NodeEditorKind::TextureNodes).then(|| texture_use_nodes(engine, place)).flatten();
     let data_block = data_block_of(engine, place, references);
-    let project = engine.project();
-    let active = project.selection().active.and_then(|part| project.part(part));
-    let holds_materials = active.is_some_and(|part| part.material_owner().is_some());
-    let slots = (edits_materials(place) && holds_materials).then(|| {
-        let (count, active_slot) =
-            active.map(|part| (part.material_slots.len(), part.active_material_index)).unwrap_or_default();
-        let names = (0..count)
-            .map(|slot| {
-                active
-                    .and_then(|found| project.slot_material(found, slot))
-                    .and_then(|material| project.material(material))
-                    .map(|material| material.name.clone())
-                    .unwrap_or_default()
-            })
-            .collect();
-
-        SlotMenu { active: active_slot, names }
+    let active = engine.node_editor_object();
+    let shows_menus = place.kind != NodeEditorKind::Shader || active.is_some();
+    let slots = active.filter(|active| edits_materials(place) && active.holds_materials).map(|active| SlotMenu {
+        active: active.material_slots.active.unwrap_or_default(),
+        names: active.material_slots.names,
     });
 
     NodeHeaderSnapshot {
-        shows_menus: place.kind != NodeEditorKind::Shader || active.is_some(),
+        shows_menus,
         shader_kind: place.shader_kind,
         geometry_context: place.geometry_context,
         texture_kind: place.texture_kind,
@@ -506,55 +483,48 @@ fn crumb(title: &str, icon: &str) -> PathCrumb {
     PathCrumb { title: title.to_owned(), icon: icon.to_owned() }
 }
 
-fn object_data_crumb(engine: &EngineSnapshot, kind: ObjectKind, mesh: Option<MeshId>) -> Option<PathCrumb> {
-    let project = engine.project();
-    let (title, icon) = match kind {
-        ObjectKind::Mesh => (&project.mesh(mesh?)?.name, "MESH_DATA"),
-        ObjectKind::Curve { data: block } => (&project.curve(block)?.name, "CURVE_DATA"),
-        ObjectKind::Surface { data: block } => (&project.curve(block)?.name, "SURFACE_DATA"),
-        ObjectKind::Text { data: block } => (&project.curve(block)?.name, "FONT_DATA"),
-        ObjectKind::Metaball { data: block } => (&project.metaball(block)?.name, "META_DATA"),
-        ObjectKind::PointCloud { data: block } => (&project.point_clouds().by_id(block)?.name, "POINTCLOUD_DATA"),
-        ObjectKind::HairCurves { data: block } => (&project.hair_curves().by_id(block)?.name, "CURVES_DATA"),
-        ObjectKind::Volume { data: block } => (&project.volume(block)?.name, "VOLUME_DATA"),
+fn object_data_crumb(active: &NodeEditorObjectFacts) -> Option<PathCrumb> {
+    let icon = match active.kind {
+        ObjectKind::Mesh => "MESH_DATA",
+        ObjectKind::Curve { .. } => "CURVE_DATA",
+        ObjectKind::Surface { .. } => "SURFACE_DATA",
+        ObjectKind::Text { .. } => "FONT_DATA",
+        ObjectKind::Metaball { .. } => "META_DATA",
+        ObjectKind::PointCloud { .. } => "POINTCLOUD_DATA",
+        ObjectKind::HairCurves { .. } => "CURVES_DATA",
+        ObjectKind::Volume { .. } => "VOLUME_DATA",
         _ => return None,
     };
 
-    Some(crumb(title, icon))
+    Some(crumb(active.data_name_of_linked_slot.as_deref()?, icon))
 }
 
 fn owner_crumbs(engine: &EngineSnapshot, place: &NodeEditorPlace) -> Vec<PathCrumb> {
-    let project = engine.project();
     let scene_owned = place.kind == NodeEditorKind::Compositor
         || (place.kind == NodeEditorKind::Shader && place.shader_kind != ShaderTreeKind::Object);
     if scene_owned {
-        return vec![crumb(project.active_scene_name(), "SCENE_DATA")];
+        return vec![crumb(engine.active_scene_name(), "SCENE_DATA")];
     }
 
-    let Some(part) = project.selection().active.and_then(|part| project.part(part)) else { return Vec::new() };
+    let Some(active) = engine.node_editor_object() else { return Vec::new() };
 
     match place.kind {
         NodeEditorKind::Shader => {
-            let linked_to_data =
-                part.material_slots.get(part.active_material_index).is_some_and(|slot| slot.link == MaterialLink::Data);
-            let data_crumb = linked_to_data.then(|| object_data_crumb(engine, part.kind, part.mesh)).flatten();
-
-            std::iter::once(crumb(&part.name, "OBJECT_DATA")).chain(data_crumb).collect()
+            std::iter::once(crumb(&active.name, "OBJECT_DATA")).chain(object_data_crumb(&active)).collect()
         }
-        NodeEditorKind::GeometryNodes => vec![crumb(&part.name, "OBJECT_DATA")],
+        NodeEditorKind::GeometryNodes => vec![crumb(&active.name, "OBJECT_DATA")],
         NodeEditorKind::Compositor | NodeEditorKind::TextureNodes => Vec::new(),
     }
 }
 
 fn tree_crumb(engine: &EngineSnapshot, tree: u64) -> Option<PathCrumb> {
-    let project = engine.project();
-    let material = project.materials().iter().find(|material| material.node_tree.0 == tree);
-    let world = project.worlds().iter().find(|world| world.node_tree.0 == tree);
+    let material = engine.materials().into_iter().find(|material| material.node_tree.0 == tree);
+    let world = engine.worlds().into_iter().find(|world| world.node_tree.0 == tree);
 
     material
         .map(|material| crumb(&material.name, "MATERIAL"))
         .or_else(|| world.map(|world| crumb(&world.name, "WORLD")))
-        .or_else(|| project.node_tree(NodeTreeId(tree)).map(|found| crumb(&found.name, "NODETREE")))
+        .or_else(|| engine.node_tree(NodeTreeId(tree)).map(|found| crumb(&found.name, "NODETREE")))
 }
 
 fn context_path(engine: &EngineSnapshot, place: &NodeEditorPlace) -> Vec<PathCrumb> {
@@ -564,12 +534,12 @@ fn context_path(engine: &EngineSnapshot, place: &NodeEditorPlace) -> Vec<PathCru
 }
 
 fn viewer_image(engine: &EngineSnapshot) -> Option<u64> {
-    engine.project().images().iter().find(|image| image.image_type == ImageType::Compositing).map(|image| image.id.0)
+    engine.images().into_iter().find(|image| image.image_type == ImageType::Compositing).map(|image| image.id.0)
 }
 
 fn preview_material(engine: &EngineSnapshot, place: &NodeEditorPlace) -> Option<(u64, String)> {
     let tree = place.path.first().copied()?;
-    let material = engine.project().materials().iter().find(|material| material.node_tree.0 == tree)?;
+    let material = engine.materials().into_iter().find(|material| material.node_tree.0 == tree)?;
     let shape = if place.options.previews_are_flat {
         "FLAT".to_owned()
     } else {
@@ -625,7 +595,7 @@ fn backdrop_of(engine: &EngineSnapshot, place: &NodeEditorPlace) -> Option<Backd
     }
 
     let image = viewer_image(engine)?;
-    let [width_pixels, height_pixels] = engine.compositing_viewer_size()?;
+    let [width_pixels, height_pixels] = engine.viewer_image_size()?;
     let source = NodePictureSource::ViewerImage {
         image,
         tile: FIRST_UDIM_TILE,
@@ -642,9 +612,7 @@ fn gizmo_of(engine: &EngineSnapshot, place: &NodeEditorPlace) -> Option<Composit
         points_per_pixel,
         display_scale: place.pixels_per_point,
     };
-    let reply = engine.compositor_gizmos(place.tree(), view).ok()?;
-
-    let gizmo = reply.gizmo?;
+    let gizmo = engine.compositor_gizmo(place.tree().map(NodeTreeId), view)?;
     let handle_name = |handle| variant_name_or_empty(&handle);
 
     Some(CompositorGizmoShape {
@@ -680,7 +648,7 @@ fn drawn_format_rows(rows: &[FormatRow]) -> Vec<DrawnTreeRow> {
 }
 
 fn file_output_of(engine: &EngineSnapshot, tree: u64, node: i32) -> Option<FileOutputSnapshot> {
-    let settings = file_output_settings(engine, tree, node).ok()?;
+    let settings = engine.file_output_settings(NodeTreeId(tree), node)?;
 
     Some(FileOutputSnapshot {
         format_rows: rows_in(&drawn_format_rows(&settings.format_rows), &[]),
@@ -734,7 +702,7 @@ struct DrawingPart {
 fn drawing_part_of(engine: &EngineSnapshot, place: &NodeEditorPlace) -> DrawingPart {
     let tree_drawing = match place.kind {
         NodeEditorKind::TextureNodes => None,
-        _ => place.tree().and_then(|tree| engine.node_tree_drawing(tree).ok()),
+        _ => place.tree().and_then(|tree| engine.node_tree_drawing(NodeTreeId(tree))),
     };
     let drawn = match place.kind {
         NodeEditorKind::TextureNodes => texture_node_drawing(engine, place).unwrap_or_default(),
@@ -743,12 +711,11 @@ fn drawing_part_of(engine: &EngineSnapshot, place: &NodeEditorPlace) -> DrawingP
     let mut nodes: Vec<DrawnNode> = drawn.nodes.iter().map(node_of).collect();
     let links = drawn.links.iter().map(link_of).collect();
     let zones = drawn.zones.iter().map(zone_of).collect();
-    let tree_type =
-        place.tree().and_then(|tree| engine.project().node_tree(NodeTreeId(tree)).map(|found| found.tree_type));
+    let tree_type = place.tree().and_then(|tree| engine.node_tree(NodeTreeId(tree))).map(|found| found.tree_type);
     let group = tree_type.zip(tree_drawing.as_ref()).map(|(tree_type, drawing)| group_of(drawing, tree_type));
     let notice = match place.kind {
         NodeEditorKind::TextureNodes => texture_notice(engine, place),
-        NodeEditorKind::Compositor => engine.compositing_failure().map(str::to_owned),
+        NodeEditorKind::Compositor => engine.compositing_notice().map(str::to_owned),
         _ => None,
     };
 
@@ -841,5 +808,5 @@ pub fn node_editor_snapshot(engine: &EngineSnapshot, place: &NodeEditorPlace) ->
 }
 
 fn render_engine_of(engine: &EngineSnapshot) -> RenderEngine {
-    engine.project().active_scene().map(|scene| scene.render_engine).unwrap_or_default()
+    engine.scene_facts().map(|scene| scene.render_engine).unwrap_or_default()
 }

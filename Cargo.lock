@@ -1753,7 +1753,6 @@ dependencies = [
  "melyth-io-core",
  "melyth-io-formats",
  "melyth-nodes",
- "melyth-nodes-core",
  "melyth-operators",
  "melyth-render",
  "melyth-render-core",

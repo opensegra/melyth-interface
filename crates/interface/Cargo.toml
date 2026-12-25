@@ -29,7 +29,6 @@ melyth-geometry.workspace = true
 melyth-grease-pencil-core.workspace = true
 melyth-imaging.workspace = true
 melyth-io-core.workspace = true
-melyth-nodes-core.workspace = true
 melyth-render.workspace = true
 melyth-render-core.workspace = true
 melyth-document-tools.workspace = true
