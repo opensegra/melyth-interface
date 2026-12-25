@@ -3689,7 +3689,6 @@ Melyth interface: 38 modules as one library
 | `image_details` | fn | crates/interface/src/image_editor/melyth_image_editor_snapshot.rs |
 | `render_slots_shown` | fn | crates/interface/src/image_editor/melyth_image_editor_snapshot.rs |
 | `image_views_shown` | fn | crates/interface/src/image_editor/melyth_image_editor_snapshot.rs |
-| `colour_spaces` | fn | crates/interface/src/image_editor/melyth_image_editor_snapshot.rs |
 | `uv_sculpt_shown` | fn | crates/interface/src/image_editor/melyth_image_editor_snapshot.rs |
 | `active_paint_tool` | fn | crates/interface/src/image_editor/melyth_image_editor_snapshot.rs |
 | `sampled` | fn | crates/interface/src/image_editor/melyth_image_editor_snapshot.rs |
@@ -3697,7 +3696,6 @@ Melyth interface: 38 modules as one library
 | `waveform_mode_stored` | fn | crates/interface/src/image_editor/melyth_image_editor_snapshot.rs |
 | `scopes_of` | fn | crates/interface/src/image_editor/melyth_image_editor_snapshot.rs |
 | `shown_line_histogram` | fn | crates/interface/src/image_editor/melyth_image_editor_snapshot.rs |
-| `active_texture_image` | fn | crates/interface/src/image_editor/melyth_image_editor_snapshot.rs |
 | `node_gizmo_of` | fn | crates/interface/src/image_editor/melyth_image_editor_snapshot.rs |
 | `mask_shown` | fn | crates/interface/src/image_editor/melyth_image_editor_snapshot.rs |
 | `clones_from_image` | fn | crates/interface/src/image_editor/melyth_image_editor_snapshot.rs |

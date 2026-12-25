@@ -4,10 +4,12 @@ use glam::Vec2;
 use melyth_action_values::grease_pencil::image::data::ImageId;
 use melyth_action_values::grease_pencil::image::data::ImageSource;
 use melyth_action_values::grease_pencil::image::data::ImageType;
+use melyth_action_values::rigging::object::kind::ObjectMode;
 use melyth_actions::data::DataAction;
 use melyth_actions::operator_ids::Action;
 use melyth_engine_session::engine_session_error::EngineSessionError;
 use melyth_engine_session::image_paint_step::{ImageEditorFrame, ImagePaintStep};
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::field_reflect::FieldReflect;
 use melyth_foundation::names::shown_fields::ShownField;
 use melyth_interface::image_editor::engine_request::{ImageEditorCommand, RequestArgument};
@@ -17,21 +19,19 @@ use melyth_interface::image_editor::image_editor_snapshot::{
     ImageEditorSnapshot, ImageEntry, MaskShown, PaintHeaderRow, SnapshotRequest,
 };
 use melyth_interface::image_editor::melyth_image_editor_snapshot::{
-    COMPOSITING_WORKSPACE, RENDERING_WORKSPACE, TEXTURE_PAINT_TOOL_PANELS, active_paint_tool, active_texture_image,
-    clones_from_image, colour_spaces, image_details, image_views_shown, mask_shown, node_gizmo_of, paint_popovers,
+    COMPOSITING_WORKSPACE, RENDERING_WORKSPACE, TEXTURE_PAINT_TOOL_PANELS, active_paint_tool,
+    clones_from_image, image_details, image_views_shown, mask_shown, node_gizmo_of, paint_popovers,
     render_slots_shown, sampled, scopes_of, shown_field_of, shown_line_histogram, shown_picture, uv_layout_request,
     uv_meshes_of, uv_sculpt_shown, uv_tools_shown,
 };
 use melyth_interface::image_editor::tool_panels::TOOL_PANELS_TAB;
 use melyth_interface::region::live_property_reading::live_property_of;
 use melyth_interface::viewport_chrome::chrome_mode::ChromeMode;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
-use melyth_operators::select_core::image_pixels::drawn_view_request;
 use melyth_interface::text_editors::info_log::{InfoLog, InfoReportKind};
 
 pub fn prepare_image_editor_reads(engine: &mut HostedEngine, request: &SnapshotRequest) {
-    let in_edit_mode = !engine.project().editing().is_empty();
+    let in_edit_mode = !engine.published_snapshot().edited_parts().is_empty();
     let image = request.shown_image.map(ImageId);
 
     engine.prepare_image_reads(image, uv_layout_request(request, in_edit_mode));
@@ -58,7 +58,7 @@ fn applied_action(engine: &mut HostedEngine, info_log: &mut InfoLog, action: Act
 fn apply_tool_setting(engine: &mut HostedEngine, path: &str, setting: &RequestArgument) -> bool {
     let ShownField::Value(shown) = shown_field_of(setting) else { return false };
 
-    let mut changed = engine.project().tool_settings().clone();
+    let mut changed = engine.published_snapshot().tool_settings().clone();
 
     if !changed.set_field(path, &shown) {
         return false;
@@ -104,7 +104,7 @@ pub fn apply_image_editor_typed(
 pub fn refresh_image_editor_tool_panels(engine: &EngineSnapshot, region: &mut ImageEditorRegion, revision: u64) {
     let Some(panels) = region.tool_panels_mut() else { return };
 
-    let part = engine.project().active_part();
+    let part = engine.active_part();
     let mut content =
         crate::interface_region_content::melyth_region_properties::melyth_region_content::properties_content_of(
             engine, part, None,
@@ -138,7 +138,7 @@ pub fn image_editor_tool_patch(
     previous: &ImageEditorSnapshot,
     request: SnapshotRequest,
 ) -> Option<ImageEditorSnapshot> {
-    let in_edit_mode = !engine.project().editing().is_empty();
+    let in_edit_mode = !engine.edited_parts().is_empty();
 
     if previous.answered != request || previous.in_edit_mode != in_edit_mode {
         return None;
@@ -158,12 +158,11 @@ pub fn image_editor_tool_patch(
 }
 
 pub fn image_editor_snapshot(engine: &EngineSnapshot, area: &str, request: SnapshotRequest) -> ImageEditorSnapshot {
-    let in_edit_mode = !engine.project().editing().is_empty();
-    let in_texture_paint = !in_edit_mode && !engine.project().texture_painting().is_empty();
+    let in_edit_mode = !engine.edited_parts().is_empty();
+    let in_texture_paint = engine.mode_facts().mode == ObjectMode::TexturePaint;
     let images = engine
-        .project()
         .images()
-        .iter()
+        .into_iter()
         .map(|image| ImageEntry {
             id: image.id.0,
             name: image.name.clone(),
@@ -172,11 +171,11 @@ pub fn image_editor_snapshot(engine: &EngineSnapshot, area: &str, request: Snaps
             is_viewer: image.source == ImageSource::Viewer,
         })
         .collect();
-    let active_texture_image = active_texture_image(engine);
+    let active_texture_image = engine.active_texture_image().map(|image| image.0);
     let shown = request.shown_image.and_then(|image| shown_picture(engine, image));
-    let scene_uses_views = !drawn_view_request(engine, None).scene_views.is_empty();
+    let scene_uses_views = engine.renders_several_views();
     let details = request.shown_image.and_then(|image| {
-        let found = engine.project().image(ImageId(image))?;
+        let found = engine.image(ImageId(image))?;
         let (is_float, has_alpha) =
             shown.as_ref().map_or((false, true), |(_, is_float, has_alpha)| (*is_float, *has_alpha));
 
@@ -206,7 +205,7 @@ pub fn image_editor_snapshot(engine: &EngineSnapshot, area: &str, request: Snaps
         details,
         views,
         render_slots: render_slots_shown(engine),
-        colour_spaces: colour_spaces(),
+        colour_spaces: engine.image_colour_spaces(),
         uv_sculpt: if in_edit_mode { uv_sculpt_shown(engine) } else { UvSculptShown::default() },
         active_paint_tool: paints.then(|| active_paint_tool(engine)).flatten(),
         paint_header: if paints { paint_header_of(engine) } else { Vec::new() },
@@ -218,7 +217,7 @@ pub fn image_editor_snapshot(engine: &EngineSnapshot, area: &str, request: Snaps
         node_gizmo: request
             .node_gizmo_points_per_pixel
             .and_then(|points_per_pixel| node_gizmo_of(engine, points_per_pixel)),
-        holds_other_areas_during_drag: !engine.tools().realtime_update_hold.uses_realtime_update(area),
+        holds_other_areas_during_drag: !engine.updates_in_real_time(area),
         mask: if request.is_uv_editor { MaskShown::default() } else { mask_shown(engine) },
         answered: request,
     }
