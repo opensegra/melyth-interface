@@ -1046,6 +1046,7 @@ Melyth interface: 38 modules as one library
 | `KeySliderFacts` | struct | crates/interface/src/animation_editors/animation_snapshot.rs |
 | `AnimationEditorsSnapshot` | struct | crates/interface/src/animation_editors/animation_snapshot.rs |
 | `AnimationEditorsSnapshot::shows_visible_keyframes` | method | crates/interface/src/animation_editors/animation_snapshot.rs |
+| `AnimationEditorsSnapshot::average_selected_key_value` | method | crates/interface/src/animation_editors/animation_snapshot.rs |
 | `AnimationEditorsSnapshot::has_active_curve` | method | crates/interface/src/animation_editors/animation_snapshot.rs |
 | `SnapshotRequest` | struct | crates/interface/src/animation_editors/animation_snapshot.rs |
 | `canvas_foot_cache_strips` | fn | crates/interface/src/animation_editors/cache_strip_canvas.rs |
@@ -2386,6 +2387,7 @@ Melyth interface: 38 modules as one library
 | `FileBrowserRegion::laid_out` | method | crates/interface/src/data_browsers/file_browser_region.rs |
 | `FileBrowserRegion::adopt_options_region` | method | crates/interface/src/data_browsers/file_browser_region.rs |
 | `FileBrowserRegion::respond` | method | crates/interface/src/data_browsers/file_browser_region.rs |
+| `FileBrowserRegion::frame_selected` | method | crates/interface/src/data_browsers/file_browser_region.rs |
 | `FileBrowserRegion::forget_painting` | method | crates/interface/src/data_browsers/file_browser_region.rs |
 | `FileBrowserRegion::set_shows_menus` | method | crates/interface/src/data_browsers/file_browser_region.rs |
 | `FileBrowserCommand::of_region_command` | method | crates/interface/src/data_browsers/file_browser_region_commands.rs |
@@ -7847,6 +7849,7 @@ Melyth interface: 38 modules as one library
 | `WindowLayoutRequest` | struct | crates/interface/src/screen/window_requests.rs |
 | `WindowLayoutRequest::duplicating_area` | method | crates/interface/src/screen/window_requests.rs |
 | `WindowLayoutRequest::of_biggest_area` | method | crates/interface/src/screen/window_requests.rs |
+| `WindowLayoutRequest::showing_editor` | method | crates/interface/src/screen/window_requests.rs |
 | `WindowLayoutRequest::copying_window` | method | crates/interface/src/screen/window_requests.rs |
 | `WindowLayoutRequest::titled_editor` | method | crates/interface/src/screen/window_requests.rs |
 | `WindowLayoutRequest::placed_in_window` | method | crates/interface/src/screen/window_requests.rs |
@@ -9845,6 +9848,7 @@ Melyth interface: 38 modules as one library
 | `StatusBarRegion::reads_of` | method | crates/interface/src/window_bars/window_bar_reads.rs |
 | `WorkspaceSidebarRegion::reads_of` | method | crates/interface/src/window_bars/window_bar_reads.rs |
 | `WorkspaceOperation` | enum | crates/interface/src/window_bars/workspace_operation.rs |
+| `WorkspaceOperation::on_tab` | method | crates/interface/src/window_bars/workspace_operation.rs |
 | `WorkspaceOperation::operator_id` | method | crates/interface/src/window_bars/workspace_operation.rs |
 | `WorkspaceOperation::engine_action` | method | crates/interface/src/window_bars/workspace_operation.rs |
 | `SidebarFrame` | struct | crates/interface/src/window_bars/workspace_sidebar_layout.rs |
