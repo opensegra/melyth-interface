@@ -103,7 +103,7 @@ impl ViewportPopup {
 
 const LAST_OPERATION_WIDTH_UNITS: f32 = 15.0;
 
-pub const DECLARED_WIDTH_UNITS: [(&str, f32); 21] = [
+pub const DECLARED_WIDTH_UNITS: [(&str, f32); 24] = [
     ("VIEW3D_PT_curves_sculpt_grow_shrink_scaling", 12.0),
     ("VIEW3D_PT_gizmo_display", 8.0),
     ("VIEW3D_PT_object_type_visibility", 8.0),
@@ -123,11 +123,14 @@ pub const DECLARED_WIDTH_UNITS: [(&str, f32); 21] = [
     ("VIEW3D_PT_tools_brush_settings_advanced", 14.0),
     ("VIEW3D_PT_tools_brush_stroke", 14.0),
     ("VIEW3D_PT_tools_brush_texture", 13.0),
+    ("VIEW3D_PT_tools_grease_pencil_v3_brush_advanced", 13.0),
+    ("VIEW3D_PT_tools_grease_pencil_v3_brush_fill_advanced", 14.0),
+    ("VIEW3D_PT_tools_grease_pencil_v3_brush_stroke", 12.0),
     ("VIEW3D_PT_tools_mask_texture", 13.0),
     ("VIEW3D_PT_transform_orientations", 8.0),
 ];
 
-pub const TABLE_POPUPS: [TablePopup; 28] = [
+pub const TABLE_POPUPS: [TablePopup; 39] = [
     TEXTURE_PAINT_MASKING,
     COLOR_ATTRIBUTE_SLOTS,
     VERTEX_GROUP_SLOTS,
@@ -156,6 +159,17 @@ pub const TABLE_POPUPS: [TablePopup; 28] = [
     VERTEX_PAINT_CONTEXT,
     WEIGHT_PAINT_CONTEXT,
     TEXTURE_PAINT_CONTEXT,
+    STROKE_ADVANCED,
+    STROKE_FILL_ADVANCED,
+    STROKE_SETTINGS,
+    STROKE_SCULPT_BRUSH,
+    STROKE_WEIGHT_OPTIONS,
+    STROKE_PLACEMENT,
+    STROKE_LOCK,
+    STROKE_MULTI_FRAME,
+    STROKE_AUTOMASKING,
+    STROKE_LAYERS,
+    STROKE_MATERIALS,
 ];
 
 pub const TOOL_HEADER_PANEL_ID: &str = "VIEW3D_PT_tools_active";
@@ -223,3 +237,34 @@ pub const TEXTURE_PAINT_SLOTS: TablePopup =
     TablePopup { panel_id: "VIEW3D_PT_slots_projectpaint", title: "Texture Slots" };
 
 pub const TEXTURE_PAINT_MASKING: TablePopup = TablePopup { panel_id: "VIEW3D_PT_mask", title: "Masking" };
+
+pub const STROKE_ADVANCED: TablePopup =
+    TablePopup { panel_id: "VIEW3D_PT_tools_grease_pencil_v3_brush_advanced", title: "Advanced" };
+
+pub const STROKE_FILL_ADVANCED: TablePopup =
+    TablePopup { panel_id: "VIEW3D_PT_tools_grease_pencil_v3_brush_fill_advanced", title: "Advanced" };
+
+pub const STROKE_SETTINGS: TablePopup =
+    TablePopup { panel_id: "VIEW3D_PT_tools_grease_pencil_v3_brush_stroke", title: "Stroke" };
+
+pub const STROKE_SCULPT_BRUSH: TablePopup =
+    TablePopup { panel_id: "VIEW3D_PT_tools_grease_pencil_sculpt_brush_popover", title: "Brush" };
+
+pub const STROKE_WEIGHT_OPTIONS: TablePopup =
+    TablePopup { panel_id: "VIEW3D_PT_tools_grease_pencil_weight_options", title: "Options" };
+
+pub const STROKE_PLACEMENT: TablePopup =
+    TablePopup { panel_id: "VIEW3D_PT_grease_pencil_origin", title: "Stroke Placement" };
+
+pub const STROKE_LOCK: TablePopup = TablePopup { panel_id: "VIEW3D_PT_grease_pencil_lock", title: "Drawing Plane" };
+
+pub const STROKE_MULTI_FRAME: TablePopup =
+    TablePopup { panel_id: "VIEW3D_PT_grease_pencil_multi_frame", title: "Multi Frame" };
+
+pub const STROKE_AUTOMASKING: TablePopup =
+    TablePopup { panel_id: "VIEW3D_PT_grease_pencil_sculpt_automasking", title: "Auto-Masking" };
+
+pub const STROKE_LAYERS: TablePopup = TablePopup { panel_id: "TOPBAR_PT_grease_pencil_layers", title: "Layers" };
+
+pub const STROKE_MATERIALS: TablePopup =
+    TablePopup { panel_id: "TOPBAR_PT_grease_pencil_materials", title: "Materials" };

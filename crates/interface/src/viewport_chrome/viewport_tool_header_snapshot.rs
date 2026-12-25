@@ -16,6 +16,7 @@ pub struct ToolHeaderFacts {
     pub live_rows: Vec<LiveHeaderRow>,
     pub curves_brush_type: Option<BrushCurvesSculptBrushType>,
     pub bevel_profile: Option<crate::viewport_chrome::bevel_profile::ProfileCurveFacts>,
+    pub stroke_brush_type: Option<String>,
     pub brush_name: Option<String>,
     pub dynamic_topology: Option<bool>,
 }

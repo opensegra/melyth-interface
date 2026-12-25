@@ -19,14 +19,17 @@ use crate::viewport_chrome::chrome_mode::ChromeMode;
 use crate::viewport_chrome::curves_tool_header::curves_brush_popovers;
 use crate::viewport_chrome::header_layout::{VIEWPORT_SPACE, context_mode_of};
 use crate::viewport_chrome::header_transform_controls::flip_command;
+use crate::viewport_chrome::stroke_header_controls::{STROKE_MULTI_FRAME_PATH, stroke_header_operations};
 use crate::viewport_chrome::table_popup::TablePopup;
 use crate::viewport_chrome::tool_header_items::{
     HeaderFlag, MIRROR_AXIS_SCALE_X, active_tool_settings, aligned, flag_pressed, live_tool_settings,
 };
 use crate::viewport_chrome::viewport_chrome_snapshot::ViewportChromeSnapshot;
 use crate::viewport_chrome::viewport_panels_snapshot::object_path;
-use crate::viewport_chrome::viewport_popup::{brush_popups_of, mode_popups_of, symmetry_popup_of};
-use crate::viewport_chrome::viewport_popup_kind::{SCULPT_DYNTOPO, ViewportPopup};
+use crate::viewport_chrome::viewport_popup::{brush_popups_of, mode_popups_of, stroke_popups_of, symmetry_popup_of};
+use crate::viewport_chrome::viewport_popup_kind::{
+    SCULPT_DYNTOPO, STROKE_MATERIALS, STROKE_WEIGHT_OPTIONS, ViewportPopup,
+};
 
 pub const VIEWPORT_TOOL_HEADER_REGION: &str = "tool_header";
 
@@ -51,14 +54,11 @@ fn brush_shelf_of(mode: ChromeMode) -> Option<&'static str> {
         ChromeMode::VertexPaint => Some("view3d_ast_brush_vertex_paint"),
         ChromeMode::WeightPaint => Some("view3d_ast_brush_weight_paint"),
         ChromeMode::SculptCurves => Some("view3d_ast_brush_sculpt_curves"),
-        ChromeMode::Object
-        | ChromeMode::Edit
-        | ChromeMode::Pose
-        | ChromeMode::ParticleEdit
-        | ChromeMode::SculptGreasePencil
-        | ChromeMode::PaintGreasePencil
-        | ChromeMode::WeightGreasePencil
-        | ChromeMode::VertexGreasePencil => None,
+        ChromeMode::SculptGreasePencil => Some("view3d_ast_brush_gpencil_sculpt"),
+        ChromeMode::PaintGreasePencil => Some("view3d_ast_brush_gpencil_paint"),
+        ChromeMode::WeightGreasePencil => Some("view3d_ast_brush_gpencil_weight"),
+        ChromeMode::VertexGreasePencil => Some("view3d_ast_brush_gpencil_vertex"),
+        ChromeMode::Object | ChromeMode::Edit | ChromeMode::Pose | ChromeMode::ParticleEdit => None,
     }
 }
 
@@ -96,6 +96,18 @@ fn curves_popovers(snapshot: &ViewportChromeSnapshot) -> Vec<BarOperation> {
     let popovers = snapshot.panels.tool_header.curves_brush_type.map(curves_brush_popovers).unwrap_or_default();
 
     popovers.into_iter().map(|(popup, label)| labelled_popover(popup, label)).collect()
+}
+
+fn stroke_popovers(snapshot: &ViewportChromeSnapshot) -> Vec<BarOperation> {
+    if !snapshot.active_tool_uses_brushes() {
+        return Vec::new();
+    }
+
+    match (snapshot.mode, snapshot.panels.tool_header.stroke_brush_type.as_deref()) {
+        (ChromeMode::PaintGreasePencil, Some("DRAW" | "FILL")) => vec![titled_popover(STROKE_MATERIALS)],
+        (ChromeMode::WeightGreasePencil, Some(_)) => vec![titled_popover(STROKE_WEIGHT_OPTIONS)],
+        _ => Vec::new(),
+    }
 }
 
 fn dyntopo_checkbox(on: bool) -> BarOperation {
@@ -178,7 +190,7 @@ fn symmetry_operation(mode: ChromeMode) -> Option<(String, BarOperation)> {
 
 fn brush_popover_operations(mode: ChromeMode) -> Vec<(String, BarOperation)> {
     if !mode.paints_mesh() {
-        return Vec::new();
+        return stroke_popups_of(mode);
     }
 
     brush_popups_of(mode)
@@ -188,6 +200,8 @@ fn brush_popover_operations(mode: ChromeMode) -> Vec<(String, BarOperation)> {
 }
 
 fn read_values(snapshot: &ViewportChromeSnapshot) -> HashMap<String, ShownValue> {
+    let stroke_type =
+        snapshot.panels.tool_header.stroke_brush_type.clone().map_or(ShownValue::Missing, ShownValue::Choice);
     let pairs = [
         ("SpaceView3D.show_region_toolbar", ShownValue::Flag(true)),
         ("draw_settings", ShownValue::Flag(true)),
@@ -197,7 +211,12 @@ fn read_values(snapshot: &ViewportChromeSnapshot) -> HashMap<String, ShownValue>
         ("Paint.brush", ShownValue::Flag(snapshot.panels.tool_header.brush_name.is_some())),
         ("GpSculptPaint.brush", ShownValue::Flag(snapshot.panels.tool_header.brush_name.is_some())),
         ("ID.use_sculpt_collision", ShownValue::Flag(false)),
-        ("ToolSettings.use_grease_pencil_multi_frame_editing", ShownValue::Flag(false)),
+        (
+            "ToolSettings.use_grease_pencil_multi_frame_editing",
+            ShownValue::Flag(snapshot.panels.flag(STROKE_MULTI_FRAME_PATH)),
+        ),
+        ("Brush.gpencil_brush_type", stroke_type.clone()),
+        ("gpencil_sculpt_paint.brush.gpencil_sculpt_brush_type", stroke_type),
     ];
 
     pairs.into_iter().map(|(path, shown)| (path.to_owned(), shown)).collect()
@@ -222,6 +241,7 @@ impl ViewportToolHeaderBar {
 
         mode_settings.extend(live.operations);
         mode_settings.extend(curves_popovers(snapshot));
+        mode_settings.extend(stroke_popovers(snapshot));
         values.extend(live.values);
         values.extend(active.values);
 
@@ -232,6 +252,7 @@ impl ViewportToolHeaderBar {
         ]);
 
         operations.extend(brush_popover_operations(snapshot.mode));
+        operations.extend(stroke_header_operations(snapshot));
         operations.extend(mirror_operations(snapshot));
         operations.extend(symmetry_operation(snapshot.mode));
 

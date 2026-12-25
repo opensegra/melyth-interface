@@ -14,6 +14,7 @@ use crate::region::unified_paint_owner::paint_owner_root_of;
 use crate::viewport_chrome::chrome_header_rows::icon_toggle_pressed;
 use crate::viewport_chrome::chrome_mode::ChromeMode;
 use crate::viewport_chrome::chrome_readings::chrome_mode_of;
+use crate::viewport_chrome::header_setting::{HeaderLook, HeaderSetting, expanded, plain, pressure};
 use crate::viewport_chrome::melyth_viewport_tool_header_glue::{
     DIRECTION_IDENTIFIER, PRESSURE_ICON, expanded_direction,
 };
@@ -33,32 +34,6 @@ const DENSITY_MODE: &str = "curves_sculpt_settings.density_mode";
 const DENSITY_ADD_ATTEMPTS: &str = "curves_sculpt_settings.density_add_attempts";
 const MINIMUM_DISTANCE: &str = "curves_sculpt_settings.minimum_distance";
 const REMOVE_MODE: &str = "REMOVE";
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-enum HeaderLook {
-    Plain,
-    Expanded,
-    Pressure,
-}
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct HeaderSetting {
-    identifier: &'static str,
-    label: &'static str,
-    look: HeaderLook,
-}
-
-const fn plain(identifier: &'static str, label: &'static str) -> HeaderSetting {
-    HeaderSetting { identifier, label, look: HeaderLook::Plain }
-}
-
-const fn expanded(identifier: &'static str) -> HeaderSetting {
-    HeaderSetting { identifier, label: "", look: HeaderLook::Expanded }
-}
-
-const fn pressure(identifier: &'static str) -> HeaderSetting {
-    HeaderSetting { identifier, label: "", look: HeaderLook::Pressure }
-}
 
 const DIRECTION: HeaderSetting = expanded(DIRECTION_IDENTIFIER);
 const FALLOFF_SHAPE: HeaderSetting = expanded("falloff_shape");

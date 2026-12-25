@@ -22,6 +22,9 @@ use crate::viewport_chrome::header_left_controls::left_operations;
 use crate::viewport_chrome::header_transform_controls::centre_operations;
 use crate::viewport_chrome::mode_overlay::ModeOverlay;
 use crate::viewport_chrome::setting_path::{PROPORTIONAL_ELEMENTS_SETTING_PATH, PROPORTIONAL_OBJECTS_SETTING_PATH};
+use crate::viewport_chrome::stroke_header_controls::{
+    STROKE_GUIDE_PATH, STROKE_PLACEMENT_PATH, stroke_header_operations, stroke_setting_path,
+};
 use crate::viewport_chrome::viewport_chrome_snapshot::ViewportChromeSnapshot;
 use crate::viewport_chrome::viewport_panels_snapshot::object_path;
 use crate::viewport_chrome::viewport_popup_kind::ViewportPopup;
@@ -39,7 +42,7 @@ const XRAY_OPERATOR: &str = "view3d.toggle_xray";
 const COLOR_TYPE_PATH: &str = "view.shading.color_type";
 const DEFAULT_COLOR_TYPE: &str = "MATERIAL";
 const DISPLAY_TYPE: &str = "TEXTURED";
-const STROKE_PLACEMENT: &str = "ORIGIN";
+const DEFAULT_STROKE_PLACEMENT: &str = "ORIGIN";
 const GREASE_PENCIL_TYPE: &str = "GREASEPENCIL";
 
 fn object_type_of(snapshot: &ViewportChromeSnapshot) -> &'static str {
@@ -79,6 +82,8 @@ fn header_read_values(snapshot: &ViewportChromeSnapshot) -> HashMap<String, Show
     let has_object = snapshot.panels.active_object.is_some() || mode != ChromeMode::Object;
     let context_mode = context_mode_of(snapshot);
     let color_type = snapshot.panels.choice(COLOR_TYPE_PATH).unwrap_or(DEFAULT_COLOR_TYPE);
+    let placement = snapshot.panels.choice(STROKE_PLACEMENT_PATH).unwrap_or(DEFAULT_STROKE_PLACEMENT);
+    let stroke_flag = |field: &str| ShownValue::Flag(snapshot.panels.flag(&stroke_setting_path(field)));
     let pairs = [
         ("context.active_object", ShownValue::Flag(has_object)),
         ("context.edit_object", ShownValue::Flag(mode == ChromeMode::Edit)),
@@ -101,11 +106,11 @@ fn header_read_values(snapshot: &ViewportChromeSnapshot) -> HashMap<String, Show
             "ToolSettings.use_proportional_edit_objects",
             ShownValue::Flag(snapshot.panels.flag(PROPORTIONAL_OBJECTS_SETTING_PATH)),
         ),
-        ("ToolSettings.gpencil_stroke_placement_view3d", choice(STROKE_PLACEMENT)),
-        ("GPencilSculptGuide.use_guide", ShownValue::Flag(false)),
-        ("ToolSettings.use_gpencil_select_mask_point", ShownValue::Flag(false)),
-        ("ToolSettings.use_gpencil_select_mask_stroke", ShownValue::Flag(false)),
-        ("ToolSettings.use_gpencil_select_mask_segment", ShownValue::Flag(false)),
+        ("ToolSettings.gpencil_stroke_placement_view3d", choice(placement)),
+        ("GPencilSculptGuide.use_guide", ShownValue::Flag(snapshot.panels.flag(STROKE_GUIDE_PATH))),
+        ("ToolSettings.use_gpencil_select_mask_point", stroke_flag("use_gpencil_select_mask_point")),
+        ("ToolSettings.use_gpencil_select_mask_stroke", stroke_flag("use_gpencil_select_mask_stroke")),
+        ("ToolSettings.use_gpencil_select_mask_segment", stroke_flag("use_gpencil_select_mask_segment")),
         ("ID.use_paint_mask", ShownValue::Flag(paint_mask_flag(snapshot, "use_paint_mask"))),
         ("ID.use_paint_mask_vertex", ShownValue::Flag(paint_mask_flag(snapshot, "use_paint_mask_vertex"))),
     ];
@@ -212,6 +217,7 @@ impl ViewportHeaderBar {
         let mut operations: HashMap<String, BarOperation> = left_operations(snapshot).into_iter().collect();
 
         operations.extend(centre_operations(snapshot));
+        operations.extend(stroke_header_operations(snapshot));
         operations.extend(right_operations(snapshot));
 
         ViewportHeaderBar { read: header_read_values(snapshot), operations, states: PanelStateContext::default() }

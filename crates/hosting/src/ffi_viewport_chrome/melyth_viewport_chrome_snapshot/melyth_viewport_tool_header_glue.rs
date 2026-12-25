@@ -13,9 +13,10 @@ use melyth_foundation::names::variant_names::variant_name;
 use melyth_interface_draw::area_drag::AreaDrag;
 use melyth_interface_draw::layout_tree::PropertyControl;
 
+use melyth_interface::region::stroke_brush_owner::{stroke_brush_name, stroke_brush_type};
+use melyth_interface::region::unified_paint_owner::paint_owner_root_of;
 use melyth_interface::viewport_chrome::chrome_mode::ChromeMode;
 use melyth_interface::viewport_chrome::chrome_readings::chrome_mode_of;
-use melyth_interface::region::unified_paint_owner::paint_owner_root_of;
 use melyth_interface::viewport_chrome::curves_tool_header::curves_header_rows;
 use melyth_interface::viewport_chrome::melyth_viewport_panels_glue::parse_orientation_slot;
 use melyth_interface::viewport_chrome::melyth_viewport_panels_glue::slot_choice;
@@ -25,6 +26,7 @@ use melyth_interface::viewport_chrome::melyth_viewport_tool_header_glue::{
     live_identifiers, orientation_slot_of, paint_settings_path, shown_tool_values, stored_change,
 };
 use melyth_interface::viewport_chrome::setting_path::DEGREES_SUFFIX;
+use melyth_interface::viewport_chrome::stroke_tool_header::stroke_header_rows;
 use melyth_interface::viewport_chrome::tool_header_kinds::tool_header_kinds_of;
 use melyth_interface::viewport_chrome::tool_header_layout::{
     ORIENTATION_KEY, tool_header_orientation_options, tool_header_path, tool_header_popup_layout,
@@ -83,7 +85,10 @@ pub fn insert_tool_header(
 
     panels.tool_header.curves_brush_type =
         brush.as_ref().filter(|_| mode == ChromeMode::SculptCurves).map(|brush| brush.common.curves_sculpt_brush_type);
-    panels.tool_header.brush_name = brush.map(|brush| brush.name);
+    let stroke_mode = mode.grease_pencil_object_mode();
+
+    panels.tool_header.stroke_brush_type = stroke_mode.and_then(|stroke| stroke_brush_type(engine, stroke));
+    panels.tool_header.brush_name = brush.map(|brush| brush.name).or_else(|| stroke_brush_name(engine, stroke_mode?));
     panels.tool_header.dynamic_topology =
         (mode == ChromeMode::Sculpt).then(|| engine.tool_mode_facts().dynamic_topology);
     panels.tool_header.bevel_profile = bevel_profile_of(settings);
@@ -187,6 +192,9 @@ pub fn live_header_rows(
 ) -> Vec<(LiveHeaderRow, ShownValue)> {
     if mode == ChromeMode::SculptCurves {
         return curves_header_rows(engine);
+    }
+    if let Some(stroke_mode) = mode.grease_pencil_object_mode() {
+        return stroke_header_rows(engine, stroke_mode);
     }
 
     let Some(settings) = paint_settings_path(mode) else { return Vec::new() };

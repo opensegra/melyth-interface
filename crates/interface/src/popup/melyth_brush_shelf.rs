@@ -1,11 +1,17 @@
 use crate::popup::asset_shelf_spec::AssetShelfSpec;
 use crate::popup::melyth_shelf_spec::shelf_spec_of;
 use crate::popup::shelf_view::ShelfView;
+use crate::popup::stroke_brush_shelf::stroke_shelf_content;
+use crate::region::stroke_brush_owner::stroke_brush_name;
 use melyth_action_values::sculpt_paint::modes::PaintMode;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_screen_values::screen_layout::asset_shelf_content::AssetShelfContent;
 
 pub fn brush_shelf_content(engine: &dyn SnapshotReads) -> Option<AssetShelfContent> {
+    if let Some(mode) = engine.mode_facts().grease_pencil_mode {
+        return stroke_shelf_content(mode);
+    }
+
     match engine.active_paint_mode()? {
         PaintMode::Sculpt => Some(AssetShelfContent::sculpt()),
         PaintMode::TexturePaint => Some(AssetShelfContent::texture_paint()),
@@ -16,7 +22,10 @@ pub fn brush_shelf_content(engine: &dyn SnapshotReads) -> Option<AssetShelfConte
 }
 
 pub fn brush_shelf_spec(engine: &dyn SnapshotReads, content: &AssetShelfContent, view: &ShelfView) -> AssetShelfSpec {
-    let chosen = engine.active_paint_mode().and_then(|mode| engine.active_brush(mode)?.bundled);
+    let chosen = match engine.mode_facts().grease_pencil_mode {
+        Some(mode) => stroke_brush_name(engine, mode),
+        None => engine.active_paint_mode().and_then(|mode| engine.active_brush(mode)?.bundled),
+    };
 
     shelf_spec_of(engine, content, chosen, view)
 }

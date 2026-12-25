@@ -16,6 +16,9 @@ use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
 use melyth_screen_values::workspace::pointer_keymaps::PointerKeymaps;
 use std::collections::HashSet;
 
+const EDIT_MODE: &str = "EDIT";
+const STROKE_EDIT_CONTEXT: &str = "EDIT_GREASE_PENCIL";
+
 pub fn active_object_data(engine: &dyn SnapshotReads) -> ActiveObjectData {
     let edited = match engine.active_object_type() {
         Some(ObjectType::GreasePencil) => return ActiveObjectData::GreasePencil,
@@ -37,6 +40,14 @@ pub fn engine_mode_identifier(engine: &dyn SnapshotReads, shown: ViewportMode) -
     engine.mode_facts().grease_pencil_mode.map_or_else(|| shown.engine_mode(), |mode| mode.identifier())
 }
 
+fn stroke_tool_keymap(tool: &str, engine_mode: &str) -> String {
+    let context_mode = if engine_mode == EDIT_MODE { STROKE_EDIT_CONTEXT } else { engine_mode };
+    let context = PointerKeymaps::context_title(context_mode);
+    let in_context = format!("{}{context}, {tool}", PointerKeymaps::TOOL_KEYMAP_PREFIX);
+
+    if KeymapSpaces::is_recorded_tool_keymap(&in_context) { in_context } else { PointerKeymaps::tool_keymap(tool) }
+}
+
 pub fn live_keymaps(
     family: Option<AreaFamily>,
     hovered: Option<&ScreenEditor>,
@@ -56,7 +67,7 @@ pub fn live_keymaps(
                 ViewportMode::from_engine_mode(engine_mode).unwrap_or(ViewportMode::Object),
                 edited,
             ),
-            ActiveObjectData::GreasePencil => PointerKeymaps::tool_keymap(tool),
+            ActiveObjectData::GreasePencil => stroke_tool_keymap(tool, engine_mode),
         });
     }
 
@@ -80,4 +91,16 @@ pub fn active_keymaps(family: Option<AreaFamily>, mode: ViewportMode, tool: Opti
 
 pub fn member_of(entry: &ToolEntry) -> ToolMember {
     ToolMember::new(&entry.title, &entry.icon, entry.arrives.as_deref())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_trim_tool_reads_its_own_keymap_in_draw_mode() {
+        assert_eq!(stroke_tool_keymap("Trim", "PAINT_GREASE_PENCIL"), "3D View Tool: Paint Grease Pencil, Trim");
+        assert_eq!(stroke_tool_keymap("Pen", "EDIT"), "3D View Tool: Edit Grease Pencil, Pen");
+        assert_eq!(stroke_tool_keymap("Cursor", "PAINT_GREASE_PENCIL"), PointerKeymaps::tool_keymap("Cursor"));
+    }
 }

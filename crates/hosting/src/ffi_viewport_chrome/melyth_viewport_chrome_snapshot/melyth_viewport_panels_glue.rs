@@ -5,11 +5,13 @@ use crate::ffi_host::melyth_engine::MelythEngine;
 use crate::interface_region_content::melyth_region_properties::melyth_region_content::properties_content_of;
 use melyth_interface::viewport_chrome::viewport_setting_press::{median_setting_plan, weight_setting_plan};
 
+use melyth_action_values::rigging::object::kind::ObjectType;
 use melyth_action_values::sculpt_paint::modes::PaintMode;
 use melyth_actions::operator_ids::Action;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface::panels::panel_definition::PanelDefinition;
+use melyth_interface::panels::panel_tables::tab_of_panel;
 use melyth_interface::panels::properties_content::{ListRowOperator, PropertiesContent};
 use melyth_interface::panels::template_widgets::with_active_tool_texts;
 use melyth_interface::region::annotation_rows::{AnnotationSubject, add_annotation_content};
@@ -27,6 +29,9 @@ use melyth_interface::viewport_chrome::paint_context_panels::paint_context_panel
 use melyth_interface::viewport_chrome::sidebar_panels::SIDEBAR_TOOL_TABLE;
 use melyth_interface::viewport_chrome::slot_lists::{
     IMAGE_PAINT_MODE_PATH, SLOT_POPUPS, slot_label_path, slot_list_layout, slot_popup_of,
+};
+use melyth_interface::viewport_chrome::stroke_header_controls::{
+    insert_stroke_header_values, stroke_header_popups_of, with_popover_owners,
 };
 use melyth_interface::viewport_chrome::viewport_panels_snapshot::ViewportPanelsSnapshot;
 use melyth_interface::viewport_chrome::viewport_popup::table_popups_of;
@@ -123,6 +128,33 @@ fn insert_curves_brush_popovers(
     }
 }
 
+fn insert_stroke_header(
+    panels: &mut ViewportPanelsSnapshot,
+    engine: &dyn SnapshotReads,
+    content: PropertiesContent,
+    mode: ChromeMode,
+    poll_reads: &[(&'static str, ShownValue)],
+) {
+    insert_stroke_header_values(panels, engine);
+
+    let content = with_popover_owners(content);
+
+    for popup in stroke_header_popups_of(mode) {
+        let Some(tab) = tab_of_panel(popup.panel_id) else { continue };
+
+        let layout = table_layout_of(
+            &panels_of_tab(tab, &content),
+            Some(&[popup.panel_id]),
+            engine,
+            &mut panels.values,
+            &content.states,
+            poll_reads,
+        );
+
+        panels.table_layouts.insert(popup.panel_id.to_owned(), layout);
+    }
+}
+
 pub fn insert_table_layouts(
     panels: &mut ViewportPanelsSnapshot,
     engine: &dyn SnapshotReads,
@@ -190,5 +222,8 @@ pub fn insert_table_layouts(
         );
 
         panels.table_layouts.insert(IMAGE_PAINT_TILING.panel_id.to_owned(), layout);
+    }
+    if engine.active_object_type() == Some(ObjectType::GreasePencil) {
+        insert_stroke_header(panels, engine, content, mode, poll_reads);
     }
 }

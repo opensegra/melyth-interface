@@ -139,22 +139,22 @@ node	header	0			choices	Material Presets	PRESET		preset.MATERIAL_PT_gpencil_mate
 panel	material.grease_pencil	MATERIAL_PT_gpencil_strokecolor	Stroke	MATERIAL_PT_gpencil_surface	0	0		
 node	body	0			property	property.mode	MaterialGPencilStyle.mode	Line Type	choice	RGB	
 node	body	0			property	property.stroke_style	MaterialGPencilStyle.stroke_style	Style	choice	SOLID	
-node	body	0			property	property.placement_mode	MaterialGPencilStyle.placement_mode	Placement	choice	RADIUS	#158
-node	body	0			property	property.placement_count	MaterialGPencilStyle.placement_count	Count	number	0	#158
-node	body	0			separator
-node	body	0			property	property.placement_density	MaterialGPencilStyle.placement_density	Density	number	10.000	#158
-node	body	0			separator
-node	body	0			property	property.placement_radius_spacing	MaterialGPencilStyle.placement_radius_spacing	Spacing	number	100.000	#158
-node	body	0			separator
+node	body	0	when MaterialGPencilStyle.mode == "DOTS" || MaterialGPencilStyle.mode == "BOX"		property	property.placement_mode	MaterialGPencilStyle.placement_mode	Placement	choice	RADIUS	#158
+node	body	0	when MaterialGPencilStyle.mode == "DOTS" && MaterialGPencilStyle.placement_mode == "COUNT" || MaterialGPencilStyle.mode == "BOX" && MaterialGPencilStyle.placement_mode == "COUNT"		property	property.placement_count	MaterialGPencilStyle.placement_count	Count	number	0	#158
+node	body	0	when MaterialGPencilStyle.mode == "DOTS" && MaterialGPencilStyle.placement_mode == "COUNT" || MaterialGPencilStyle.mode == "BOX" && MaterialGPencilStyle.placement_mode == "COUNT"		separator
+node	body	0	when MaterialGPencilStyle.mode == "DOTS" && MaterialGPencilStyle.placement_mode == "DENSITY" || MaterialGPencilStyle.mode == "BOX" && MaterialGPencilStyle.placement_mode == "DENSITY"		property	property.placement_density	MaterialGPencilStyle.placement_density	Density	number	10.000	#158
+node	body	0	when MaterialGPencilStyle.mode == "DOTS" && MaterialGPencilStyle.placement_mode == "DENSITY" || MaterialGPencilStyle.mode == "BOX" && MaterialGPencilStyle.placement_mode == "DENSITY"		separator
+node	body	0	when MaterialGPencilStyle.mode == "DOTS" && MaterialGPencilStyle.placement_mode == "RADIUS" || MaterialGPencilStyle.mode == "BOX" && MaterialGPencilStyle.placement_mode == "RADIUS"		property	property.placement_radius_spacing	MaterialGPencilStyle.placement_radius_spacing	Spacing	number	100.000	#158
+node	body	0	when MaterialGPencilStyle.mode == "DOTS" && MaterialGPencilStyle.placement_mode == "RADIUS" || MaterialGPencilStyle.mode == "BOX" && MaterialGPencilStyle.placement_mode == "RADIUS"		separator
 node	body	0			property	property.color	MaterialGPencilStyle.color	Base Color	number	0.000|0.000|0.000	
 node	body	0			property	property.use_stroke_holdout	MaterialGPencilStyle.use_stroke_holdout	Holdout	toggle	0	
-node	body	0			operator	template.ID	Data-Block		#158
-node	body	0			property	property.mix_stroke_factor	MaterialGPencilStyle.mix_stroke_factor	Blend	number	0.000	
-node	body	0			property	property.pixel_size	MaterialGPencilStyle.pixel_size	UV Factor	number	0.000	
-node	body	0			property	property.alignment_mode	MaterialGPencilStyle.alignment_mode	Alignment	choice	PATH	
-node	body	0			property	property.alignment_rotation	MaterialGPencilStyle.alignment_rotation	Rotation	number	0.000	
-node	body	0			property	property.use_overlap_strokes	MaterialGPencilStyle.use_overlap_strokes	Self Overlap	toggle	0	
-panel	material.grease_pencil	MATERIAL_PT_gpencil_random	Randomize	MATERIAL_PT_gpencil_strokecolor	1	0		
+node	body	0	when MaterialGPencilStyle.stroke_style == "TEXTURE"		property	property.stroke_image	MaterialGPencilStyle.stroke_image	Image	reference	None	
+node	body	0	when MaterialGPencilStyle.stroke_style == "TEXTURE"		property	property.mix_stroke_factor	MaterialGPencilStyle.mix_stroke_factor	Blend	number	0.000	
+node	body	0	when MaterialGPencilStyle.stroke_style == "TEXTURE" && MaterialGPencilStyle.mode == "LINE"		property	property.pixel_size	MaterialGPencilStyle.pixel_size	UV Factor	number	0.000	
+node	body	0	when MaterialGPencilStyle.mode == "DOTS" || MaterialGPencilStyle.mode == "BOX"		property	property.alignment_mode	MaterialGPencilStyle.alignment_mode	Alignment	choice	PATH	
+node	body	0	when MaterialGPencilStyle.mode == "DOTS" || MaterialGPencilStyle.mode == "BOX"		property	property.alignment_rotation	MaterialGPencilStyle.alignment_rotation	Rotation	number	0.000	
+node	body	0	when MaterialGPencilStyle.mode == "LINE"		property	property.use_overlap_strokes	MaterialGPencilStyle.use_overlap_strokes	Self Overlap	toggle	0	
+panel	material.grease_pencil	MATERIAL_PT_gpencil_random	Randomize	MATERIAL_PT_gpencil_strokecolor	1	0	when MaterialGPencilStyle.mode == "DOTS" || MaterialGPencilStyle.mode == "BOX"	
 node	body	0			property	property.use_randomization		Randomization	toggle	0	#158
 node	body	0			property	property.random_size_factor	MaterialGPencilStyle.random_size_factor	Size	number	0.000	#158
 node	body	0			property	property.random_strength_factor	MaterialGPencilStyle.random_strength_factor	Strength	number	0.000	#158
@@ -169,15 +169,16 @@ panel	material.grease_pencil	MATERIAL_PT_gpencil_fillcolor	Fill	MATERIAL_PT_gpen
 node	body	0			property	property.fill_style	MaterialGPencilStyle.fill_style	Style	choice	SOLID	
 node	body	0			property	property.fill_color	MaterialGPencilStyle.fill_color	Base Color	number	0.000|0.000|0.000|0.000	
 node	body	0			property	property.use_fill_holdout	MaterialGPencilStyle.use_fill_holdout	Holdout	toggle	0	
-node	body	0			property	property.gradient_type	MaterialGPencilStyle.gradient_type	Gradient Type	choice	LINEAR	
-node	body	0			property	property.mix_color	MaterialGPencilStyle.mix_color	Secondary Color	number	0.000|0.000|0.000|0.000	
-node	body	0			property	property.mix_factor	MaterialGPencilStyle.mix_factor	Blend	number	0.000	
-node	body	0			property	property.flip	MaterialGPencilStyle.flip	Flip Colors	toggle	0	
-node	body	0			property	property.texture_offset	MaterialGPencilStyle.texture_offset	Location	number	0.000	
-node	body	0			property	property.texture_angle	MaterialGPencilStyle.texture_angle	Rotation	number	0.000	
-node	body	0			property	property.texture_scale	MaterialGPencilStyle.texture_scale	Scale	number	0.000|0.000	
-node	body	0			operator	template.ID	Data-Block		#158
-node	body	0			property	property.texture_clamp	MaterialGPencilStyle.texture_clamp	Clip Image	toggle	0	#158
+node	body	0	when MaterialGPencilStyle.fill_style == "GRADIENT"		property	property.gradient_type	MaterialGPencilStyle.gradient_type	Gradient Type	choice	LINEAR	
+node	body	0	when MaterialGPencilStyle.fill_style == "GRADIENT"		property	property.mix_color	MaterialGPencilStyle.mix_color	Secondary Color	number	0.000|0.000|0.000|0.000	
+node	body	0	when MaterialGPencilStyle.fill_style == "GRADIENT" || MaterialGPencilStyle.fill_style == "TEXTURE"		property	property.mix_factor	MaterialGPencilStyle.mix_factor	Blend	number	0.000	
+node	body	0	when MaterialGPencilStyle.fill_style == "GRADIENT"		property	property.flip	MaterialGPencilStyle.flip	Flip Colors	toggle	0	
+node	body	0	when MaterialGPencilStyle.fill_style == "GRADIENT" || MaterialGPencilStyle.fill_style == "TEXTURE"		property	property.texture_offset	MaterialGPencilStyle.texture_offset	Location	number	0.000	
+node	body	0	when MaterialGPencilStyle.fill_style == "GRADIENT" || MaterialGPencilStyle.fill_style == "TEXTURE"		active	MaterialGPencilStyle.fill_style == "TEXTURE" || MaterialGPencilStyle.gradient_type == "LINEAR"
+node	body	1	when MaterialGPencilStyle.fill_style == "GRADIENT" || MaterialGPencilStyle.fill_style == "TEXTURE"		property	property.texture_angle	MaterialGPencilStyle.texture_angle	Rotation	number	0.000	
+node	body	0	when MaterialGPencilStyle.fill_style == "GRADIENT" || MaterialGPencilStyle.fill_style == "TEXTURE"		property	property.texture_scale	MaterialGPencilStyle.texture_scale	Scale	number	0.000|0.000	
+node	body	0	when MaterialGPencilStyle.fill_style == "TEXTURE"		property	property.fill_image	MaterialGPencilStyle.fill_image	Image	reference	None	
+node	body	0	when MaterialGPencilStyle.fill_style == "TEXTURE"		property	property.texture_clamp	MaterialGPencilStyle.texture_clamp	Clip Image	toggle	0	
 panel	material.grease_pencil	MATERIAL_PT_gpencil_settings	Settings		1	0		
 node	body	0			property	property.pass_index	MaterialGPencilStyle.pass_index	Pass Index	number	0	
 panel	material.grease_pencil	MATERIAL_PT_gpencil_animation	Animation		1	0		
