@@ -4,6 +4,8 @@ use crate::panels::template_widgets::texture_user_path;
 use melyth_action_values::document::part::id::PartId;
 use melyth_action_values::io::export::property::PropertyPath;
 use melyth_action_values::io::export::property::PropertyValue;
+use melyth_engine_session::part_modifier_facts::ModifierFacts;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_operators::properties_property_tools::property_access::engine::PropertyReads;
 use melyth_operators::select_core::engine::engine_reads::EngineReads;
@@ -48,14 +50,12 @@ fn texture_users_of(engine: &EngineSnapshot, mode: ViewportMode, part: Option<Pa
         }
     }
 
-    let Some(found) = part.and_then(|id| engine.project().parts().by_id(id)) else {
-        return users;
-    };
+    let Some(part) = part else { return users };
 
-    let object = format!("objects[\"{}\"]", found.name.replace('\\', "\\\\").replace('"', "\\\""));
-    let modifiers: Vec<String> = found.modifiers.iter().map(|modifier| modifier.name.clone()).collect();
+    let facts = engine.part_modifier_facts(part);
+    let object = format!("objects[\"{}\"]", facts.object_name.replace('\\', "\\\\").replace('"', "\\\""));
 
-    for name in modifiers {
+    for ModifierFacts { name, .. } in facts.modifiers {
         let owner = format!("{object}.modifiers[\"{}\"]", name.replace('\\', "\\\\").replace('"', "\\\""));
         for field in MODIFIER_TEXTURE_FIELDS {
             let path = format!("{owner}.{field}");

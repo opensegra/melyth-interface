@@ -4273,7 +4273,6 @@ Melyth interface: 38 modules as one library
 | `menu_arrow_text_room_points` | fn | crates/interface/src/layout/widget_shape_presets.rs |
 | `number_arrow_polygon` | fn | crates/interface/src/layout/widget_shape_presets.rs |
 | `hold_action_polygon` | fn | crates/interface/src/layout/widget_shape_presets.rs |
-| `clip_picture_rect` | fn | crates/interface/src/media_editors/canvas_layout.rs |
 | `lay_out_clip_canvas` | fn | crates/interface/src/media_editors/canvas_layout.rs |
 | `lay_out_notice` | fn | crates/interface/src/media_editors/canvas_layout.rs |
 | `track_control` | fn | crates/interface/src/media_editors/clip_canvas_snapshot.rs |
@@ -4330,6 +4329,14 @@ Melyth interface: 38 modules as one library
 | `ClipHeaderOperation` | enum | crates/interface/src/media_editors/clip_header_operation.rs |
 | `ClipHeaderOperation::operator_id` | method | crates/interface/src/media_editors/clip_header_operation.rs |
 | `lay_out_clip_overlays` | fn | crates/interface/src/media_editors/clip_overlay_layout.rs |
+| `ClipViewNavigation` | enum | crates/interface/src/media_editors/clip_view_navigation.rs |
+| `ClipViewNavigation::of_operation` | method | crates/interface/src/media_editors/clip_view_navigation.rs |
+| `ClipViewPlace` | struct | crates/interface/src/media_editors/clip_view_navigation.rs |
+| `ClipViewPlace::transform_in` | method | crates/interface/src/media_editors/clip_view_navigation.rs |
+| `ClipViewPlace::zoomed` | method | crates/interface/src/media_editors/clip_view_navigation.rs |
+| `ClipViewPlace::zoomed_by_drag` | method | crates/interface/src/media_editors/clip_view_navigation.rs |
+| `ClipViewPlace::panned` | method | crates/interface/src/media_editors/clip_view_navigation.rs |
+| `ClipViewPlace::navigated` | method | crates/interface/src/media_editors/clip_view_navigation.rs |
 | `FooterControls` | struct | crates/interface/src/media_editors/footer_controls.rs |
 | `FooterControls::new` | method | crates/interface/src/media_editors/footer_controls.rs |
 | `FooterControls::states` | method | crates/interface/src/media_editors/footer_controls.rs |
@@ -4432,7 +4439,6 @@ Melyth interface: 38 modules as one library
 | `MediaEditorRegion::view_range` | method | crates/interface/src/media_editors/media_editor_region.rs |
 | `MediaEditorRegion::channel_scroll_points` | method | crates/interface/src/media_editors/media_editor_region.rs |
 | `MediaEditorRegion::sidebar_tab` | method | crates/interface/src/media_editors/media_editor_region.rs |
-| `MediaEditorRegion::clip_picture_rect` | method | crates/interface/src/media_editors/media_editor_region.rs |
 | `MediaEditorRegion::sidebar_property_paths` | method | crates/interface/src/media_editors/media_editor_region.rs |
 | `MediaEditorRegion::sidebar_needs_values` | method | crates/interface/src/media_editors/media_editor_region.rs |
 | `MediaEditorRegion::adopt_sidebar_values` | method | crates/interface/src/media_editors/media_editor_region.rs |
@@ -4446,6 +4452,9 @@ Melyth interface: 38 modules as one library
 | `MediaEditorRegion::navigate_view` | method | crates/interface/src/media_editors/media_editor_region.rs |
 | `MediaEditorRegion::forget_painting` | method | crates/interface/src/media_editors/media_editor_region.rs |
 | `MediaEditorRegion::set_shows_menus` | method | crates/interface/src/media_editors/media_editor_region.rs |
+| `MediaEditorRegion::clip_view_transform` | method | crates/interface/src/media_editors/media_editor_region/clip_view.rs |
+| `MediaEditorRegion::clip_picture_rect` | method | crates/interface/src/media_editors/media_editor_region/clip_view.rs |
+| `MediaEditorRegion::navigate_clip_view` | method | crates/interface/src/media_editors/media_editor_region/clip_view.rs |
 | `MediaEditorRegion::preview_rect` | method | crates/interface/src/media_editors/media_editor_region/media_editor_preview.rs |
 | `MediaEditorRegion::preview_view` | method | crates/interface/src/media_editors/media_editor_region/media_editor_preview.rs |
 | `MediaEditorRegion::preview_of` | method | crates/interface/src/media_editors/media_editor_region/media_editor_preview.rs |
@@ -4527,6 +4536,11 @@ Melyth interface: 38 modules as one library
 | `clip_picture_pixels` | fn | crates/interface/src/media_editors/melyth_media_editors_clip_content.rs |
 | `shown_view` | fn | crates/interface/src/media_editors/melyth_media_editors_clip_content.rs |
 | `clip_canvas_of` | fn | crates/interface/src/media_editors/melyth_media_editors_clip_content.rs |
+| `MediaPollFacts` | enum | crates/interface/src/media_editors/melyth_media_editors_poll_reads.rs |
+| `ClipPollFacts` | struct | crates/interface/src/media_editors/melyth_media_editors_poll_reads.rs |
+| `SequencerPollFacts` | struct | crates/interface/src/media_editors/melyth_media_editors_poll_reads.rs |
+| `media_poll_reads` | fn | crates/interface/src/media_editors/melyth_media_editors_poll_reads.rs |
+| `insert_media_poll_reads` | fn | crates/interface/src/media_editors/melyth_media_editors_poll_reads.rs |
 | `PreviewPicturePixels` | struct | crates/interface/src/media_editors/melyth_media_editors_preview_content.rs |
 | `sequencer_view_shown` | fn | crates/interface/src/media_editors/melyth_media_editors_preview_content.rs |
 | `PreviewContent` | struct | crates/interface/src/media_editors/melyth_media_editors_preview_content.rs |
@@ -4536,11 +4550,6 @@ Melyth interface: 38 modules as one library
 | `drawn_strips` | fn | crates/interface/src/media_editors/melyth_media_editors_sequencer_content.rs |
 | `drawn_channels` | fn | crates/interface/src/media_editors/melyth_media_editors_sequencer_content.rs |
 | `strip_named_by_id` | fn | crates/interface/src/media_editors/melyth_media_editors_sequencer_content.rs |
-| `MediaPollFacts` | enum | crates/interface/src/media_editors/melyth_media_editors_poll_reads.rs |
-| `ClipPollFacts` | struct | crates/interface/src/media_editors/melyth_media_editors_poll_reads.rs |
-| `SequencerPollFacts` | struct | crates/interface/src/media_editors/melyth_media_editors_poll_reads.rs |
-| `media_poll_reads` | fn | crates/interface/src/media_editors/melyth_media_editors_poll_reads.rs |
-| `insert_media_poll_reads` | fn | crates/interface/src/media_editors/melyth_media_editors_poll_reads.rs |
 | `shows_the_editors_clip` | fn | crates/interface/src/media_editors/melyth_media_editors_sidebar.rs |
 | `sequencer_sidebar_tabs` | fn | crates/interface/src/media_editors/melyth_media_editors_sidebar.rs |
 | `clip_sidebar_tabs` | fn | crates/interface/src/media_editors/melyth_media_editors_sidebar.rs |
@@ -6870,8 +6879,6 @@ Melyth interface: 38 modules as one library
 | `GRIDS` | const | crates/interface/src/region/melyth_region_lists.rs |
 | `listed` | fn | crates/interface/src/region/melyth_region_lists.rs |
 | `engine_lists_of` | fn | crates/interface/src/region/melyth_region_lists.rs |
-| `paint_slots_of` | fn | crates/interface/src/region/melyth_region_lists.rs |
-| `volume_grids_of` | fn | crates/interface/src/region/melyth_region_lists.rs |
 | `list_row_request` | fn | crates/interface/src/region/melyth_region_lists.rs |
 | `MODIFIER_CURVE_OWNER` | const | crates/interface/src/region/melyth_region_modifier_content.rs |
 | `CURVE_MAPPING_PREFIX` | const | crates/interface/src/region/melyth_region_modifier_content.rs |
