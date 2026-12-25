@@ -137,6 +137,7 @@ pub mod session_recovery;
 mod shelf_popover;
 mod shortcut_capture;
 mod tool_modals;
+mod tool_rows;
 pub mod twin_digest;
 mod twin_digest_replies;
 mod twin_regions;
