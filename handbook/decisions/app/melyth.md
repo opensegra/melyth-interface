@@ -17194,3 +17194,13 @@ history and the context menus are left out, except the Outliner's, which has no 
 The best match is found by the start of a word, then by the first letters of words, then by a close spelling. A match in
 the entry's own name counts more than one in its path. With nothing typed the entries chosen last come first. That list
 lives for the session and is not written to disk.
+
+## D-22414 · Open Recent can be cleared, and web rows open Melyth's own pages
+**Where:** crates/interface/src/popup/clear_recent_form.rs, crates/interface/src/screen/recent_files_menu.rs, apps/melyth/src/interface_session/clear_recent.rs, apps/melyth/src/interface_session/operator_outcomes.rs
+
+2026-12-25. Open Recent ends with Clear Recent Files List, which asks whether to remove every item or only the files that
+no longer exist, then writes the shortened list. The list holds ten files and the menu shows all of them, so it has no
+More row.
+
+The web rows named an operation that nothing performed outside the native menu bar. They now go through the same table as
+the menu bar. A row with no page of its own yet opens the guide when it explains something, and the home page otherwise.

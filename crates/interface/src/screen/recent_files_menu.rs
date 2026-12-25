@@ -9,6 +9,8 @@ use crate::popup::menu_list_spec::MenuRow;
 use crate::popup::popup_spec::{PopupContent, PopupSpec};
 
 const RECENT_FILES_ROW: &str = "menu.TOPBAR_MT_file_open_recent";
+const CLEAR_RECENT_FILES: &str = "Clear Recent Files List...";
+const CLEAR_RECENT_ICON: &str = "TRASH";
 const NO_RECENT_FILES: &str = "No Recent Files";
 
 fn recent_file_row(path: &str) -> MenuRow {
@@ -27,12 +29,26 @@ fn recent_file_row(path: &str) -> MenuRow {
     }
 }
 
+fn clear_recent_row() -> MenuRow {
+    MenuRow {
+        key: OperatorId::WM_CLEAR_RECENT_FILES.idname().to_owned(),
+        label: CLEAR_RECENT_FILES.to_owned(),
+        icon: Some(CLEAR_RECENT_ICON.to_owned()),
+        starts_group: true,
+        operation: Some(ChoiceMenuOperation::Session(PressedOperation::of_choice(
+            OperatorId::WM_CLEAR_RECENT_FILES,
+            OperatorChoice::NONE,
+        ))),
+        ..MenuRow::default()
+    }
+}
+
 fn recent_file_rows(recent_files: &[String]) -> Vec<MenuRow> {
     if recent_files.is_empty() {
         return vec![MenuRow { label: NO_RECENT_FILES.to_owned(), enabled: false, ..MenuRow::default() }];
     }
 
-    recent_files.iter().map(|path| recent_file_row(path)).collect()
+    recent_files.iter().map(|path| recent_file_row(path)).chain([clear_recent_row()]).collect()
 }
 
 fn listed_in_rows(rows: &mut Vec<MenuRow>, recent_files: &[String]) {
@@ -74,7 +90,11 @@ mod tests {
     #[test]
     fn open_recent_lists_the_files_by_name_in_the_file_menu_and_on_its_own() {
         let recent = ["/work/first.melyth".to_owned(), "/work/second.blend".to_owned()];
-        let expected = vec![("first.melyth".to_owned(), true), ("second.blend".to_owned(), true)];
+        let expected = vec![
+            ("first.melyth".to_owned(), true),
+            ("second.blend".to_owned(), true),
+            (CLEAR_RECENT_FILES.to_owned(), true),
+        ];
 
         assert_eq!(labels_of("TOPBAR_MT_file", &recent), expected);
         assert_eq!(labels_of("TOPBAR_MT_file_open_recent", &recent), expected);
