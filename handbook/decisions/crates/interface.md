@@ -14202,3 +14202,14 @@ definition: `operations`, `controls`, `looks` and `scopes`, read by `bound_opera
 `presented` and `scope`. `operator` keeps reading a text operation id, so a table names a typed command only
 through a key. `styled` draws an aligned or dimmed label and `bar` a header bar container, both generic.
 
+## D-22402 · A control with no words of its own says what its action is recorded as
+
+**Where:** crates/interface/src/screen/silent_control_words.rs, crates/interface/src/screen/screen_tooltips.rs
+
+2026-12-25. An icon-only control with neither a tooltip nor a label was dropped before the tooltip was built, so the
+operator names the host adds later never reached it (#3). The words are now found at that one point instead of at each
+place a control is drawn, so a new icon-only control cannot be silent by oversight. An operator says its recorded name
+and description, looked up by the operator and not by the id with its choice. A modifier or cache button says a
+listed sentence, and a property says the last name in its path. Words a control already carries always win. A list
+that scrolls and a mark that is only looked at stay silent. The colour ramp, the curve, the stroke pad and the
+outliner row carry their own words where they are drawn: the row says its full name, which the column can cut short.

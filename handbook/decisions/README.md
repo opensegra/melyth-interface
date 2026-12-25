@@ -1932,3 +1932,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22184 | The interface side of D-1686: Extrude Region's buttons follow the selection's normal or the scene's axes | [crates/interface-orchestrator.md](crates/interface-orchestrator.md) |
 | D-22185 | The interface side of D-1687: Spin's rings start a spin, and its redo gizmo adjusts the last one | [crates/interface-orchestrator.md](crates/interface-orchestrator.md) |
 | D-22211 | The engine refuses an interface generated from another contract, the other repository's half | [app/melyth.md](app/melyth.md) |
+| D-22402 | A control with no words of its own says what its action is recorded as | [crates/interface.md](crates/interface.md) |
