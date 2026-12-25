@@ -279,7 +279,7 @@ fn a_workspace_row_carries_the_reference_tab_metrics() -> TestOutcome {
         next.rect.y - row.rect.y,
         22.0,
         "the row pitch stays the reference's tab height, int(UI_UNIT_Y * 1.1) = 22, kept when the labels went left \
-         aligned (blender/source/blender/editors/interface/templates/interface_template_id.cc:1469) (D-7340)"
+         aligned (melyth/source/melyth/editors/interface/templates/interface_template_id.cc:1469) (D-7340)"
     );
 
     Ok(())
@@ -332,7 +332,7 @@ fn a_workspace_name_is_left_aligned_in_the_row_label_column() -> TestOutcome {
         name_x, 32.0,
         "the label is left aligned at 4 + 4 + 16 + 8 = 32 points, not centred. The reference centres its tab text \
          in a pill sized name_width + UI_UNIT_X \
-         (blender/source/blender/editors/interface/templates/interface_template_id.cc:1469, :1475-1489); Melyth's \
+         (melyth/source/melyth/editors/interface/templates/interface_template_id.cc:1469, :1475-1489); Melyth's \
          sidebar is vertical and its labels are left aligned by the person's decision of 2026-11-29 (D-7340)"
     );
     assert_eq!(

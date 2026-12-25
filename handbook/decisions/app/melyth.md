@@ -303,7 +303,7 @@ Every area operation is a pure function from one `AreaNode` to the next, so it i
 window (`MelythWorkspaceChecks`, part of `cargo xtask verify`):
 
 - **Split** puts a new split where the area was, half and half, with the original first and a
-  new area after it. The new area shows the same editor, as Blender's do; since R1.11 that includes a
+  new area after it. The new area shows the same editor, as Melyth's do; since R1.11 that includes a
   second 3D view (D-139). Ids are one more than the
   largest in the tree, so they never collide.
 - **Close** removes the area and lets its neighbour (the whole sibling subtree) take the split's
@@ -312,7 +312,7 @@ window (`MelythWorkspaceChecks`, part of `cargo xtask verify`):
   space stays where it was and the contents trade places. Swapping twice restores the layout.
 
 **Maximize** shows one area alone, with Back to Layout in its menu. It lasts for the session and is
-never saved, so a relaunch always opens on the whole layout. Its shortcut is ⌃⌘M, beside Blender's
+never saved, so a relaunch always opens on the whole layout. Its shortcut is ⌃⌘M, beside Melyth's
 ⌃Space (D-611): on a Mac ⌃Space switches the keyboard's input source, so it never reaches the app on most
 machines.
 
@@ -363,10 +363,10 @@ each of these is an operator (D-138).
 The empty window no longer has its own Import and Sample buttons: it says where they are and
 accepts dropped images. (R1.4)
 
-## D-131 · The 3D view's header is Blender's, with every unbuilt entry naming when it arrives
-**Where:** crates/interface/src/viewport_chrome/header_layout.rs, crates/interface/src/viewport_chrome/blender_header_menus.rs, crates/interface/src/screen/interface_screen.rs, crates/interface/src/screen/screen_area_tree.rs, crates/interface/src/viewport_chrome/navigation_axes_layout.rs, crates/interface/src/viewport_chrome/view_overlay_layout.rs, crates/interface/src/viewport_chrome/chrome_drag.rs
+## D-131 · The 3D view's header is Melyth's, with every unbuilt entry naming when it arrives
+**Where:** crates/interface/src/viewport_chrome/header_layout.rs, crates/interface/src/viewport_chrome/melyth_header_menus.rs, crates/interface/src/screen/interface_screen.rs, crates/interface/src/screen/screen_area_tree.rs, crates/interface/src/viewport_chrome/navigation_axes_layout.rs, crates/interface/src/viewport_chrome/view_overlay_layout.rs, crates/interface/src/viewport_chrome/chrome_drag.rs
 
-The header follows Blender's 3D Viewport, left to right: the editor menu, View, the mode menu,
+The header follows Melyth's 3D Viewport, left to right: the editor menu, View, the mode menu,
 Select, Add, Object, the shading buttons, Overlays and Snap. Each editor contributes its own items
 to the shared View menu above View ▸ Area (`EditorRegistry.viewMenu`).
 
@@ -384,28 +384,28 @@ The old menu-bar View items gave Look from Top ⌘5 and also Look from Top and B
 the generated list, so two items shared a key. The views are now numbered once, Front to
 Three-Quarter, ⌘1 to ⌘7.
 
-The compass keeps its click-to-look directions, as Blender's navigation gizmo does: it is a
+The compass keeps its click-to-look directions, as Melyth's navigation gizmo does: it is a
 widget for turning the view, not a list of commands, and the View menu is the list. Its
 perspective button and lens menu moved into View. Outline Error is now an overlay of the 3D view in
 every workspace, not a Shape setting. Snap was a Shape setting and is a header button. The
-magnet symbol Blender uses does not exist in SF Symbols, so it reads "Snap". (R1.5)
+magnet symbol Melyth uses does not exist in SF Symbols, so it reads "Snap". (R1.5)
 
 ## D-132 · Tools live in the 3D view's tool column, a part's placement in its sidebar
-**Where:** crates/interface/src/viewport_chrome/tool_column_layout.rs, crates/interface/src/viewport_chrome/blender_tool_tables.rs, crates/interface/src/viewport_chrome/sidebar_panels.rs, crates/interface/src/viewport_chrome/chrome_panels.rs, crates/hosting/src/ffi_viewport_chrome/melyth_viewport_chrome_snapshot/melyth_viewport_sidebar_glue.rs, crates/interface/src/viewport_chrome/chrome_layout.rs
+**Where:** crates/interface/src/viewport_chrome/tool_column_layout.rs, crates/interface/src/viewport_chrome/melyth_tool_tables.rs, crates/interface/src/viewport_chrome/sidebar_panels.rs, crates/interface/src/viewport_chrome/chrome_panels.rs, crates/hosting/src/ffi_viewport_chrome/melyth_viewport_chrome_snapshot/melyth_viewport_sidebar_glue.rs, crates/interface/src/viewport_chrome/chrome_layout.rs
 
-As in Blender, the 3D view has a **tool column** on its left (T) and a **sidebar** on its right (N),
+As in Melyth, the 3D view has a **tool column** on its left (T) and a **sidebar** on its right (N),
 each shown or hidden from View or with its key, and remembered.
 
 - The tool column holds Select, Move, Rotate and Scale, which are wired, then Cursor (#121),
   Annotate (#158), Measure (#119) and Add Cube (#126), drawn greyed with their arrival IDs in the
   tooltip. The active tool decides the gizmo: Select shows none and is the default, as in
-  Blender. The gizmo no longer depends on which Properties tab is open (the old `gizmoVisible`,
+  Melyth. The gizmo no longer depends on which Properties tab is open (the old `gizmoVisible`,
   set by the Shape tab appearing), so it works in every workspace with a 3D view.
 - The sidebar's **Item** tab holds the selected part's Location, Rotation and Scale fields, which
-  moved from Shape's Placement section; it is their one home (D-130). Blender's View and Tool tabs
+  moved from Shape's Placement section; it is their one home (D-130). Melyth's View and Tool tabs
   are not copied: the lens and the snap they would hold already live in the header.
 - The sidebar sits beside the 3D view, not over it, so the view narrows and the compass stays in
-  sight, as Blender's navigation gizmo moves aside for the N panel.
+  sight, as Melyth's navigation gizmo moves aside for the N panel.
 
 T and N are plain letters, so a shortcut with no modifiers is ignored while a text field
 is being typed in (D-138); otherwise typing a part's name would toggle the panels. (R1.5)
@@ -413,14 +413,14 @@ is being typed in (D-138); otherwise typing a part's name would toggle the panel
 ## D-133 · The Outliner is the scene as a tree, and the only parts list
 **Where:** crates/interface/src/outliner/outliner_region.rs, crates/interface/src/outliner/outliner_layout.rs, crates/hosting/src/ffi_outliner/melyth_outliner_snapshot.rs, crates/interface/src/outliner/outliner_pointer.rs, crates/hosting/src/ffi_outliner/melyth_outliner_snapshot/outliner_view_rows.rs, crates/screen/src/workspace.rs, crates/modifiers/src/project_modifier_settings/modifier_add_operators.rs, crates/interface/src/panels/stack_panels.rs, crates/interface/src/reference_editor/reference_sidebar_input.rs
 
-The Outliner is the only parts list (D-130) and shows the scene as the reference does, the Scene Collection tree with its collections and objects, drawn by the Rust Outliner region (`crates/interface`) from the rows `melyth-outliner-view` builds. Every workspace's default layout puts an Outliner above Properties in its right column, as Blender's Layout workspace does. (R1.6)
+The Outliner is the only parts list (D-130) and shows the scene as the reference does, the Scene Collection tree with its collections and objects, drawn by the Rust Outliner region (`crates/interface`) from the rows `melyth-outliner-view` builds. Every workspace's default layout puts an Outliner above Properties in its right column, as Melyth's Layout workspace does. (R1.6)
 
 ## D-134 · Each Reference editor mode carries its own panel in the editor's sidebar
 **Where:** crates/interface/src/reference_editor/reference_editor_region.rs, crates/interface/src/reference_editor/reference_view_state.rs, crates/hosting/src/ffi_editor_snapshots/melyth_reference_editor_snapshot.rs, crates/interface/src/reference_editor/reference_canvas_layout.rs, crates/interface/src/reference_editor/reference_view_transform.rs, crates/interface/src/reference_editor/reference_sidebar_input.rs, crates/screen/src/workspace.rs
 
 The four stage panels — References, Cut Out, Align, Skeleton — were tabs of Properties, which made
-Properties a list of Melyth's stages rather than Blender's settings for the selected thing. They act
-on a picture, so they now live with it: the Reference editor has a sidebar (N), as Blender's Image
+Properties a list of Melyth's stages rather than Melyth's settings for the selected thing. They act
+on a picture, so they now live with it: the Reference editor has a sidebar (N), as Melyth's Image
 editor does, and each mode shows its own panel there. A new **Image** mode shows the picture alone
 with the reference settings (view, height, offset, flip) beside it; Cut Out, Align and Joints show
 their tools. The mode picker in the header is therefore also the panel picker, so there are no
@@ -432,15 +432,15 @@ and the Outliner and Properties column 22% of the window, since the Reference ed
 panel too. A plain key such as N belongs to the area under the pointer: `EditorSlot.isUnderPointer`
 lets the 3D view and the Reference editor both bind N without both answering it. (R1.7)
 
-## D-135 · Properties shows Blender's tabs for the selected part, in Blender's order
-**Where:** crates/interface/src/region/properties_editor.rs, crates/hosting/src/interface_region_content/melyth_region_properties.rs, crates/interface/src/region/navigation_chrome.rs, crates/interface/src/panels/content_panels.rs, crates/interface/data/interface/panels/panels_object.tsv, crates/hosting/src/interface_region_content/melyth_region_properties/melyth_region_content.rs, crates/modifiers/src/project_modifier_settings/modifier_add_operators.rs, crates/interface/src/panels/stack_panels.rs, crates/interface/data/interface/panels/panels_scene.tsv, crates/interface/data/interface/panels/panels_data.tsv, crates/operators/src/session_element_core/engine_state.rs, handbook/reference/blender-ui-checklist.md
+## D-135 · Properties shows Melyth's tabs for the selected part, in Melyth's order
+**Where:** crates/interface/src/region/properties_editor.rs, crates/hosting/src/interface_region_content/melyth_region_properties.rs, crates/interface/src/region/navigation_chrome.rs, crates/interface/src/panels/content_panels.rs, crates/interface/data/interface/panels/panels_object.tsv, crates/hosting/src/interface_region_content/melyth_region_properties/melyth_region_content.rs, crates/modifiers/src/project_modifier_settings/modifier_add_operators.rs, crates/interface/src/panels/stack_panels.rs, crates/interface/data/interface/panels/panels_scene.tsv, crates/interface/data/interface/panels/panels_data.tsv, crates/operators/src/session_element_core/engine_state.rs, handbook/reference/melyth-ui-checklist.md
 
 Properties offers the reference's tabs in its order: Tool, Render, Output, View Layer, Scene, World, Collection, Object, Modifiers, Particles, Physics, Constraints, Data, Bone, Bone Constraints, Material and Texture (`PropertiesTab::ALL_CASES`). The Rust tab rail shows the ones the context reaches (D-965), and each tab's panels come from the panel tables. (R1.7)
 
 ## D-136 · A status bar under the areas, and a Timeline laid out ahead of animation
 **Where:** crates/interface/src/window_bars/status_bar_layout.rs, crates/interface/src/window_bars/melyth_window_bars_snapshot.rs, crates/interface/src/timeline/timeline_region.rs, crates/interface/src/viewport_chrome/header_layout.rs, crates/hosting/src/ffi_editor_snapshots/melyth_timeline_snapshot.rs
 
-**The status bar** runs under the areas, as Blender's does, and refreshes once a second:
+**The status bar** runs under the areas, as Melyth's does, and refreshes once a second:
 
 - hints for the editor under the pointer (what a click, a drag and a scroll do there), or the
   workspace's summary when the pointer is over none;
@@ -455,10 +455,10 @@ screenshot, a loft edit and its undo, twenty times over): 152 MB at start, 201 M
 as caches warmed, 191 MB after twenty — flat, no growth with use. A frame of the sample drew in
 0.3 ms.
 
-D-169 replaced this layout with Blender's: hints as mouse icons, and the statistics, memory and
-version behind Blender's right-click menu. The Timeline's header and menus are Blender's too.
+D-169 replaced this layout with Melyth's: hints as mouse icons, and the statistics, memory and
+version behind Melyth's right-click menu. The Timeline's header and menus are Melyth's too.
 
-**The Timeline** is an editor family of its own target, laid out as Blender's: Playback, Keying,
+**The Timeline** is an editor family of its own target, laid out as Melyth's: Playback, Keying,
 View and Marker menus, the transport buttons, the current frame and the frame range, and a frame
 ruler with the playhead at 1. Everything in it is greyed with P5.1 (#38), and its body says so;
 it is in the editor menu, not in any default layout, so no workspace opens with a strip that does
@@ -501,7 +501,7 @@ hand-typed "Frame All  ⌘0" titles and the separate `KeyBindings` lists are gon
 (`ReferenceOperators`) once per window while the layout holds one (D-671), the area under the pointer (`AreaOperators`), the selected part
 (`PartOperators`, in the Outliner's target) and the app (`AppOperators`: File, Edit, Check Views).
 An editor that closes takes its operators with it, so ⌘K offers what the window can do now, as
-Blender's F3 does. Menus build the same structs for a specific area or part — the row's context
+Melyth's F3 does. Menus build the same structs for a specific area or part — the row's context
 menu acts on its row, the shortcut on the selection — which is why operators are values built per
 target rather than a global table.
 
@@ -552,14 +552,14 @@ Window" is deleted with the primary-view plumbing that chose which area got the 
 
 Areas have no corner grip any more: the Rust-drawn screen (`InterfaceScreen`) has no corner action zones, so a corner drag starts nothing. The corner rules live on in `CornerGesture.intent` (`area_docking.rs`), which the Header menu's Move/Split Area runs through `AreaMoving` (D-1141), and View ▸ Area keeps every area command. (R1.12)
 
-## D-154 · Melyth's own tools stay hidden until Blender's feature set is complete
+## D-154 · Melyth's own tools stay hidden until Melyth's feature set is complete
 **Where:** crates/screen/src/workspace.rs, crates/interface/src/screen/interface_screen.rs, crates/interface/src/screen/screen_area_tree.rs, crates/interface/src/app_windows/preferences_pages/general_page.rs, crates/interface/src/viewport_chrome/viewport_chrome_region.rs, crates/interface/src/outliner/outliner_region.rs, crates/interface/src/outliner/outliner_layout.rs, crates/hosting/src/ffi_outliner/melyth_outliner_snapshot.rs, crates/interface/src/panels/content_panels.rs, crates/interface/data/interface/panels/panels_object.tsv, crates/hosting/src/interface_region_content/melyth_region_properties/melyth_region_content.rs, crates/interface/data/interface/panels/panels_data.tsv, crates/modifiers/src/project_modifier_settings/modifier_add_operators.rs, crates/interface/src/panels/stack_panels.rs, crates/interface/src/window_bars/status_bar_layout.rs, crates/interface/src/window_bars/melyth_window_bars_snapshot.rs, crates/operators/src/session_preset_core/scene_rendering.rs, crates/interface-orchestrator/src/ffi_view/view.rs
 
-Melyth builds Blender's feature set first (epic #160), and its own photo-to-character tools wait.
-Showing both side by side made it unclear which controls were Blender's and which were Melyth's, so
+Melyth builds Melyth's feature set first (epic #160), and its own photo-to-character tools wait.
+Showing both side by side made it unclear which controls were Melyth's and which were Melyth's, so
 Melyth's own are hidden behind one setting, **Show Melyth tools**, which is off by default.
 
-With it off, the sidebar lists Blender's workspaces in Blender's order. Layout is built: the 3D
+With it off, the sidebar lists Melyth's workspaces in Melyth's order. Layout is built: the 3D
 view and Properties over the Timeline. The others show the issue they arrive with. Hidden with it
 off:
 - the seven Melyth stages;
@@ -577,13 +577,13 @@ off:
   (`SceneOptions.hides_reference_overlays`, set per view through
   `melyth_view_hide_reference_overlays`);
 - the reference count in the window subtitle and the status bar, which counts objects as
-  Blender's does.
+  Melyth's does.
 
 The 3D view's flag is negative, so it defaults to showing. Endpoint screenshots and every existing
 render test draw exactly what they drew before.
 
 Nothing is removed. Projects keep every Melyth field, and lofted meshes still draw, because the
-mesh is Blender's object data whatever produced it.
+mesh is Melyth's object data whatever produced it.
 
 The setting is a view preference, not project state, so it lives in `UserDefaults`, as the theme
 does. `--stage` still opens a Melyth stage by name, so the checks and samples that launch into one
@@ -619,50 +619,50 @@ as an image, which raised an error with Melyth tools on, and no longer brings Me
 
 `MelythWindowController` is the main window's own delegate: its `windowShouldClose` refuses the close and calls `NSApp.terminate`, so the close button and ⌘W run the one `applicationShouldTerminate` prompt while the window is still on screen, and Cancel leaves window and app as they were. An extra window simply closes.
 
-## D-164 · Melyth's interface is built against a generated inventory of Blender's
-**Where:** tools/blender-inventory/extract.py, tools/blender-inventory/keymaps.py, tools/blender-inventory/summarize.py, handbook/blender/README.md
+## D-164 · Melyth's interface is built against a generated inventory of Melyth's
+**Where:** tools/melyth-inventory/extract.py, tools/melyth-inventory/keymaps.py, tools/melyth-inventory/summarize.py, handbook/melyth/README.md
 
-Slices built from memory of Blender kept missing things: the infinite floor grid (#264), the
-default scene (#265), the camera's view alignment (#259). Blender's whole interface is defined in
-its own Python UI scripts (`bl_ui`): every header, menu, context menu and panel, with its items in
+Slices built from memory of Melyth kept missing things: the infinite floor grid (#264), the
+default scene (#265), the camera's view alignment (#259). Melyth's whole interface is defined in
+its own Python UI scripts (`mel_ui`): every header, menu, context menu and panel, with its items in
 order, plus the operators they call. Its default keymap holds every shortcut. Both can be read
 exactly, so they are.
 
-- `extract.py` parses the scripts inside Blender, so each operator gets its real label and each
+- `extract.py` parses the scripts inside Melyth, so each operator gets its real label and each
   menu its registered title. Headless is fine here: these are definitions, not UI behaviour.
-- `keymaps.py` must run in the live Blender, because headless Blender loads almost no keymap.
+- `keymaps.py` must run in the live Melyth, because headless Melyth loads almost no keymap.
 - `summarize.py` writes one list per editor and marks every operator by its id: wired in Melyth,
   shown disabled with its issue, or missing.
 
-Melyth's operator ids already follow Blender's (`object.parent_clear`). A variant such as
+Melyth's operator ids already follow Melyth's (`object.parent_clear`). A variant such as
 `object.empty_add.cube` counts towards `object.empty_add`.
 
 The first run: 1,677 headers, menus and panels; 6,746 items; 3,989 shortcuts. 13 operator items
-are wired in Melyth, and none of Melyth's disabled controls carry Blender's ids yet. That is the
+are wired in Melyth, and none of Melyth's disabled controls carry Melyth's ids yet. That is the
 measure the UI-first work drives down: every listed item exists in Melyth's interface, wired or
 disabled with its issue, before items are wired one by one.
 
-**Shared draw code is followed.** Blender's menus often draw part of themselves through another
+**Shared draw code is followed.** Melyth's menus often draw part of themselves through another
 method: the Outliner's context menus all end with `OUTLINER_MT_context_menu.draw_common_operators`,
 and the 3D view's Object ▸ Transform starts with `VIEW3D_MT_transform_base.draw`. The extractor
 read only `draw`, so the Outliner's empty-space menu came out empty and Transform lost Move, Rotate
-and Scale. It now inlines a call to any method of a `bl_ui` class (`self.…`, `cls.…` or
-`Class.…`), and `menu_contents("X")` inlines X's items where Blender draws them, rather than
+and Scale. It now inlines a call to any method of a `mel_ui` class (`self.…`, `cls.…` or
+`Class.…`), and `menu_contents("X")` inlines X's items where Melyth draws them, rather than
 recording a submenu. One exception keeps a menu from being listed twice: a menu that a draw shows
 either as a submenu or inline (the Add menu's Camera) is listed once, as the submenu.
 
-`summarize.py` reads every file under `BlenderMenus/` (D-167), not the single file that preceded
+`summarize.py` reads every file under `MelythMenus/` (D-167), not the single file that preceded
 it, so items shown disabled are counted again rather than reported as missing.
 
-## D-165 · Editor menus are generated from Blender's inventory and drawn by one view
-**Where:** tools/xtask-generators/src/blender_menus.rs, tools/blender-inventory/extract.py, crates/interface/src/screen/interface_screen.rs, crates/interface/src/screen/screen_area_tree.rs, crates/interface/src/viewport_chrome/viewport_chrome_region.rs, crates/operators/src/viewport_operators/object_transform_operators.rs, crates/operators/src/viewport_operators/parent_operators.rs, crates/actions/src/operator_names/part_operators.rs
+## D-165 · Editor menus are generated from Melyth's inventory and drawn by one view
+**Where:** tools/xtask-generators/src/melyth_menus.rs, tools/melyth-inventory/extract.py, crates/interface/src/screen/interface_screen.rs, crates/interface/src/screen/screen_area_tree.rs, crates/interface/src/viewport_chrome/viewport_chrome_region.rs, crates/operators/src/viewport_operators/object_transform_operators.rs, crates/operators/src/viewport_operators/parent_operators.rs, crates/actions/src/operator_names/part_operators.rs
 
-The user's direction: build the whole interface first from a full list of Blender's, then wire it
+The user's direction: build the whole interface first from a full list of Melyth's, then wire it
 item by item. Hand-built menus could not do that. They held a handful of items each, a guessed
 "Arrives later" section, and Melyth's own names.
 
-**Generation.** `cargo xtask blender-menus` reads `handbook/blender/inventory.json` (D-164) and
-writes `BlenderMenus.swift`: every menu reachable from the chosen roots, with Blender's titles,
+**Generation.** `cargo xtask melyth-menus` reads `handbook/melyth/inventory.json` (D-164) and
+writes `MelythMenus.swift`: every menu reachable from the chosen roots, with Melyth's titles,
 order and separators. A drift check in `verify` keeps it current. For each item:
 - **Its key** is the operator id plus the settings that make it a variant: string values
   lowercased, true flags by name. So Select ▸ All, None and Invert are
@@ -670,19 +670,19 @@ order and separators. A drift check in `verify` keeps it current. For each item:
   `object.transform_apply.location.rotation.scale`. An enum operator shown inline becomes one
   item per choice, and an enum menu becomes a submenu of choices.
 - **Its arrival issue** comes from the operator's family, one table in the generator.
-- **Shared keys.** Blender draws state-dependent alternatives (Restore Areas / Maximize Area) as
+- **Shared keys.** Melyth draws state-dependent alternatives (Restore Areas / Maximize Area) as
   one operator. Those merge into one item, and Melyth's live title is used when it is wired.
-- **Menus Blender builds in C** (Move to Collection, Link to Collection) map to their operators.
+- **Menus Melyth builds in C** (Move to Collection, Link to Collection) map to their operators.
 
 To make the keys complete, the extractor now also records separators, the settings assigned to
 each item (including tuple assignments), inline enum expansions, enum choices, and RNA property
 names (so the View menu's toggles read Toolbar and Sidebar).
 
-**Drawing.** `BlenderMenuContents` draws any generated menu. An item whose key matches a
+**Drawing.** `MelythMenuContents` draws any generated menu. An item whose key matches a
 registered operator's id is that operator. Every other item is shown disabled with its issue,
-satisfying R-7. Operators may offer `choices`, which draw as a submenu, as Blender's Move to
+satisfying R-7. Operators may offer `choices`, which draw as a submenu, as Melyth's Move to
 Collection lists the collections. Wiring an item is therefore registering an operator under
-Blender's key. Melyth's operators were renamed to Blender's ids for this:
+Melyth's key. Melyth's operators were renamed to Melyth's ids for this:
 - `view3d.view_all`, `view3d.view_axis.front`, `view3d.view_persportho`;
 - `property.show_region_ui` for the View menu's Sidebar toggle;
 - `object.origin_set.*`, `object.transform_apply.*`, `object.parent_clear.*`;
@@ -693,15 +693,15 @@ Melyth-only commands keep their ids and stay in ⌘K: Look From Three-Quarter, t
 Move Part Up and Down, Mirror Left ↔ Right and Reset Layout.
 
 **First slice.** The 3D view's View, Select, Add and Object menus, and its right-click Object
-context menu. The View menu carries Blender's Area submenu, so the area header does not add
+context menu. The View menu carries Melyth's Area submenu, so the area header does not add
 Melyth's own copy for the 3D view. Object ▸ Clear ▸ Location, Rotation and Scale replace Melyth's
 own Clear Placement.
 
-## D-166 · The menu bar is Blender's top bar, generated
-**Where:** tools/xtask-generators/src/blender_menus.rs, tools/blender-inventory/extract.py
+## D-166 · The menu bar is Melyth's top bar, generated
+**Where:** tools/xtask-generators/src/melyth_menus.rs, tools/melyth-inventory/extract.py
 
-On macOS the menu bar is where Blender's top bar belongs. File, Edit, Render, Window and Help are
-`BlenderMenuContents` for `TOPBAR_MT_*`, set into the matching system menus. The system's own
+On macOS the menu bar is where Melyth's top bar belongs. File, Edit, Render, Window and Help are
+`MelythMenuContents` for `TOPBAR_MT_*`, set into the matching system menus. The system's own
 items (the Quit in the app menu, Cut, Copy and Paste) stay where macOS expects them.
 
 **Built once at launch.** The menu bar is built before the window registers Melyth's operators,
@@ -710,103 +710,103 @@ registrations (`registrations`), and the menu view reads that count, so it rebui
 operators arrive.
 
 **Live titles.** Items registered for the menu bar draw as `OperatorMenuBarItem`, which carries
-their key equivalents and can show choices. Where Melyth's own title extends Blender's, Melyth's is
+their key equivalents and can show choices. Where Melyth's own title extends Melyth's, Melyth's is
 used, so Undo reads "Undo Add Empty".
 
-**Lists Blender builds at runtime** have no items in the scripts:
+**Lists Melyth builds at runtime** have no items in the scripts:
 - File ▸ New's templates sit in the generator's runtime table.
 - Open Recent comes from an operator named `menu.TOPBAR_MT_file_open_recent`, whose choices are
   the recent files. A submenu with such an operator is drawn from it.
 
-**Add-on menu entries.** Blender's default add-ons add to Import and Export when they are enabled:
-FBX, BVH, glTF and SVG. The extractor enables exactly Blender's default set (not the user's own
+**Add-on menu entries.** Melyth's default add-ons add to Import and Export when they are enabled:
+FBX, BVH, glTF and SVG. The extractor enables exactly Melyth's default set (not the user's own
 add-ons) and reads each appended draw function. It evaluates an operator named through a class,
-`ExportGLTF2.bl_idname`, against the add-on's own module.
+`ExportGLTF2.mel_idname`, against the add-on's own module.
 
 Flags that only change how an operator runs (`show_*`, `use_viewport`) are left out of keys, so
 File ▸ Save is plain `wm.save_mainfile`.
 
 ## D-167 · Each editor's menus are configured and generated on their own
-**Where:** tools/blender-inventory/editors/viewport.toml, tools/blender-inventory/editors/topbar.toml, tools/xtask-generators/src/blender_menus.rs
+**Where:** tools/melyth-inventory/editors/viewport.toml, tools/melyth-inventory/editors/topbar.toml, tools/xtask-generators/src/melyth_menus.rs
 
 The remaining interface slices (U3 to U7) are built in parallel, one agent per editor. One shared
 list of roots, one shared runtime table and one generated file would make every slice edit the
 same lines.
 
-Each editor now has a config, `tools/blender-inventory/editors/<editor>.toml`, holding:
+Each editor now has a config, `tools/melyth-inventory/editors/<editor>.toml`, holding:
 - its root menus;
 - any arrival issues for its own operator families, which win over the generator's shared table;
-- any menus Blender builds at runtime.
+- any menus Melyth builds at runtime.
 
-`cargo xtask blender-menus` writes one file per config, `BlenderMenus<Editor>.swift`, an
-extension holding that editor's menus. It also writes the index, `BlenderMenus.swift`, whose
+`cargo xtask melyth-menus` writes one file per config, `MelythMenus<Editor>.swift`, an
+extension holding that editor's menus. It also writes the index, `MelythMenus.swift`, whose
 `byID` merges them all. A slice adds a config and its generated file and touches nothing shared.
 The index is regenerated deterministically, so a conflict there after a rebase is resolved by
 running the generator again. The drift check covers every file and flags stale ones.
 
-## D-168 · The Outliner's menus are Blender's, and a row's menu acts on the selection, which right-click sets first
-**Where:** tools/blender-inventory/editors/outliner.toml, crates/interface/src/outliner/outliner_region.rs, crates/interface/src/outliner/outliner_layout.rs, crates/hosting/src/ffi_outliner/melyth_outliner_snapshot.rs, crates/hosting/src/ffi_outliner/melyth_outliner_snapshot/outliner_menu_commands.rs, crates/interface/src/outliner/outliner_menu_tables.rs, crates/interface/src/outliner/outliner_operator.rs, crates/interface/src/outliner/outliner_pointer.rs, crates/hosting/src/ffi_outliner/melyth_outliner_snapshot/outliner_view_rows.rs, crates/hosting/src/ffi_outliner/melyth_outliner_snapshot/outliner_file_rows.rs
+## D-168 · The Outliner's menus are Melyth's, and a row's menu acts on the selection, which right-click sets first
+**Where:** tools/melyth-inventory/editors/outliner.toml, crates/interface/src/outliner/outliner_region.rs, crates/interface/src/outliner/outliner_layout.rs, crates/hosting/src/ffi_outliner/melyth_outliner_snapshot.rs, crates/hosting/src/ffi_outliner/melyth_outliner_snapshot/outliner_menu_commands.rs, crates/interface/src/outliner/outliner_menu_tables.rs, crates/interface/src/outliner/outliner_operator.rs, crates/interface/src/outliner/outliner_pointer.rs, crates/hosting/src/ffi_outliner/melyth_outliner_snapshot/outliner_view_rows.rs, crates/hosting/src/ffi_outliner/melyth_outliner_snapshot/outliner_file_rows.rs
 
 The Outliner's right-click menus are the reference's, kept as tables in `outliner_menu_tables.rs`: an object row opens `OUTLINER_MT_object`, a collection `OUTLINER_MT_collection`, the Scene Collection `OUTLINER_MT_collection_new`, a data-block `OUTLINER_MT_id_data` and empty space `OUTLINER_MT_context_menu` (`OutlinerPopup::for_row`). A right-click selects its row first (D-950), every item acts on the targets `menu_targets` reads for the selection and is enabled only where `is_available` says it would change something, and items that arrive later are listed disabled with their issue.
 
-## D-169 · The Timeline and status bar are Blender's, and the inventory reads helpers and templates
-**Where:** crates/interface/src/timeline/timeline_region.rs, crates/interface/src/viewport_chrome/header_layout.rs, crates/hosting/src/ffi_editor_snapshots/melyth_timeline_snapshot.rs, crates/interface/src/media_editors/footer_layout.rs, crates/interface/src/media_editors/footer_controls.rs, crates/interface/src/window_bars/status_bar_layout.rs, crates/interface/src/window_bars/melyth_window_bars_snapshot.rs, tools/blender-inventory/editors/timeline.toml, tools/blender-inventory/extract.py, tools/blender-inventory/summarize.py
+## D-169 · The Timeline and status bar are Melyth's, and the inventory reads helpers and templates
+**Where:** crates/interface/src/timeline/timeline_region.rs, crates/interface/src/viewport_chrome/header_layout.rs, crates/hosting/src/ffi_editor_snapshots/melyth_timeline_snapshot.rs, crates/interface/src/media_editors/footer_layout.rs, crates/interface/src/media_editors/footer_controls.rs, crates/interface/src/window_bars/status_bar_layout.rs, crates/interface/src/window_bars/melyth_window_bars_snapshot.rs, tools/melyth-inventory/editors/timeline.toml, tools/melyth-inventory/extract.py, tools/melyth-inventory/summarize.py
 
-**The Timeline's header** is Blender 5.2's `DOPESHEET_HT_header` in Timeline mode: the editor type,
-`TIME_MT_view` (the area's View menu, which carries Blender's Area submenu), `DOPESHEET_MT_marker`
+**The Timeline's header** is Melyth 5.2's `DOPESHEET_HT_header` in Timeline mode: the editor type,
+`TIME_MT_view` (the area's View menu, which carries Melyth's Area submenu), `DOPESHEET_MT_marker`
 while View ▸ Show Markers is on, then `playback_controls`: the Playback popover, a spacer, Auto
 Keying with its popover, the transport row, Time Jump, Playhead Snapping, a spacer, the current
-frame, the preview-range toggle with Start and End, and the overlays toggle. Blender hides the
+frame, the preview-range toggle with Start and End, and the overlays toggle. Melyth hides the
 Keying popover in the Timeline, so Melyth does too. The header fills its area so the spacers centre
-the transport as Blender's do. Right-clicking the Timeline opens `DOPESHEET_MT_context_menu`, the
+the transport as Melyth's do. Right-clicking the Timeline opens `DOPESHEET_MT_context_menu`, the
 Dope Sheet keymap's right-click menu; `DOPESHEET_MT_channel_context_menu` is generated for the
 channel region (#150).
 
-The header's buttons and fields are operators under Blender's keys, with the variant rule of D-165
+The header's buttons and fields are operators under Melyth's keys, with the variant rule of D-165
 (`screen.frame_jump` and `screen.frame_jump.end`, `screen.animation_play.reverse`). Popover panels
-are drawn by hand, because Blender's headings (`column(heading=)`) and expanded enums are layout the
+are drawn by hand, because Melyth's headings (`column(heading=)`) and expanded enums are layout the
 inventory does not hold. Every control in them is greyed with its issue.
 
 **Property arrivals.** The generator gives every property `#119`, which is wrong for the
 Timeline's (Use Timecode is #38, Cache is #155). The Timeline registers each of its menu
-properties as a planned operator with the right issue, and `BlenderMenuContents` draws the
+properties as a planned operator with the right issue, and `MelythMenuContents` draws the
 registered operator. When the generator reads property arrivals from the editor config, these
 registrations go.
 
-**Show Markers** is the one setting wired: it hides the Marker menu, as Blender's does. It is a
+**Show Markers** is the one setting wired: it hides the Marker menu, as Melyth's does. It is a
 user default shared by every Timeline, since a Timeline area has no state of its own yet.
 
 **The status bar** follows `STATUSBAR_HT_header`: input hints on the left, the reports banner and
 running jobs in the middle, status information on the right.
-- Hints are mouse-button icons with Blender's names for what Melyth's editor under the pointer
-  actually does there. Keys are no longer listed, as Blender lists none.
+- Hints are mouse-button icons with Melyth's names for what Melyth's editor under the pointer
+  actually does there. Keys are no longer listed, as Melyth lists none.
 - The banner shows `engine.problem`. The last-operation label is gone; it is the Edit menu's Undo.
-- The information is Blender's preferences, behind Blender's right-click menu and defaults: Scene
+- The information is Melyth's preferences, behind Melyth's right-click menu and defaults: Scene
   Statistics, System Memory and the version, with Scene Duration (#38) and Extensions Updates
-  (#157) greyed. Statistics use Blender's `scene.statistics` format. Frame Time stays, as Melyth's own
+  (#157) greyed. Statistics use Melyth's `scene.statistics` format. Frame Time stays, as Melyth's own
   entry below a divider, off by default.
 
-**The inventory reads helpers and templates.** Blender's Marker menus call `marker_menu_generic`,
+**The inventory reads helpers and templates.** Melyth's Marker menus call `marker_menu_generic`,
 and the Timeline's header calls `playback_controls`, module functions taking `layout`. The
 extractor read only `draw` methods, so the Marker menu held three items of twenty. It now inlines
 any module-level function whose first parameter is `layout` at its call, in order. It also records
-`template_*` calls, which Blender draws in C, so the status bar's four parts are listed. The other
+`template_*` calls, which Melyth draws in C, so the status bar's four parts are listed. The other
 editors' generated menus are unchanged; their pages list the inlined items. `summarize.py` read the
 generated menus from the file that #270 split, so it saw no disabled items until it read the folder.
 
-## D-172 · Properties panels are generated from Blender's inventory, tab by tab
-**Where:** tools/xtask-generators/src/blender_panels.rs, tools/xtask-generators/src/blender_menus.rs, tools/blender-inventory/panels/properties.toml, tools/blender-inventory/extract.py, crates/interface/src/region/tab_layout.rs, crates/interface/src/panels/panel_tables.rs, crates/interface/src/layout/panel_placement.rs, crates/interface/src/layout/property_widgets.rs, crates/interface/src/interface_widgets/number_drag.rs, crates/interface/src/interface_widgets/edited_field.rs, crates/interface/src/region/properties_editor.rs, crates/hosting/src/interface_region_content/melyth_region_properties.rs, crates/interface/src/region/navigation_chrome.rs, crates/interface/src/panels/content_panels.rs, crates/interface/data/interface/panels/panels_object.tsv, crates/hosting/src/interface_region_content/melyth_region_properties/melyth_region_content.rs, crates/interface/data/interface/panels/panels_data.tsv, crates/modifiers/src/project_modifier_settings/modifier_add_operators.rs, crates/interface/src/panels/stack_panels.rs, crates/interface/data/interface/panels/panels_scene.tsv
+## D-172 · Properties panels are generated from Melyth's inventory, tab by tab
+**Where:** tools/xtask-generators/src/melyth_panels.rs, tools/xtask-generators/src/melyth_menus.rs, tools/melyth-inventory/panels/properties.toml, tools/melyth-inventory/extract.py, crates/interface/src/region/tab_layout.rs, crates/interface/src/panels/panel_tables.rs, crates/interface/src/layout/panel_placement.rs, crates/interface/src/layout/property_widgets.rs, crates/interface/src/interface_widgets/number_drag.rs, crates/interface/src/interface_widgets/edited_field.rs, crates/interface/src/region/properties_editor.rs, crates/hosting/src/interface_region_content/melyth_region_properties.rs, crates/interface/src/region/navigation_chrome.rs, crates/interface/src/panels/content_panels.rs, crates/interface/data/interface/panels/panels_object.tsv, crates/hosting/src/interface_region_content/melyth_region_properties/melyth_region_content.rs, crates/interface/data/interface/panels/panels_data.tsv, crates/modifiers/src/project_modifier_settings/modifier_add_operators.rs, crates/interface/src/panels/stack_panels.rs, crates/interface/data/interface/panels/panels_scene.tsv
 
 The Properties editor had four hand-built tabs and eleven "arrives with" screens. Every tab now
-holds Blender's panels for it, in the order the reference inserts them (D-716), nested as Blender
-nests them, and open or closed as Blender first shows them.
+holds Melyth's panels for it, in the order the reference inserts them (D-716), nested as Melyth
+nests them, and open or closed as Melyth first shows them.
 
 **Panel settings are inherited.** Most panels take their editor and tab from a base class
 (`ObjectButtonsPanel`). The extractor now resolves them from the registered class, or by walking
 the base classes in the scripts. It also records `COMPAT_ENGINES`, so 623 Properties panels
 resolve to their tabs.
 
-**`cargo xtask blender-panels`** reads `tools/blender-inventory/panels/properties.toml`, one entry
+**`cargo xtask melyth-panels`** reads `tools/melyth-inventory/panels/properties.toml`, one entry
 per tab:
 - a tab is a `context`, or an explicit list of `panels`;
 - `file` picks the Data tab's panels per object type (mesh, empty, camera, light);
@@ -817,13 +817,13 @@ per tab:
 - `panel_arrives` gives a panel and its subpanels another issue than their tab's (D-576).
 
 Physics, Constraints and Particles list only their top-level panel. The per-type panels below it
-appear in Blender once a physics type, constraint or particle system is added, and arrive here
+appear in Melyth once a physics type, constraint or particle system is added, and arrive here
 with those (#153, #147, #155). Panel items reuse the menu generator's entries, so properties,
 operators, submenus and labels mean the same in both. A row is identified by its property, never
-its title. Where Blender draws one of several rows in the arms of one `if` (Rotation as Euler,
+its title. Where Melyth draws one of several rows in the arms of one `if` (Rotation as Euler,
 quaternion or axis-angle), the first is kept until masks decide (D-885).
 
-**`BlenderPanelsView`** draws a tab. A panel whose id Melyth can show in full is replaced by
+**`MelythPanelsView`** draws a tab. A panel whose id Melyth can show in full is replaced by
 Melyth's own section: the name field, Transform, Relations, Custom Properties, the mesh
 data-block, the empty, camera and light data, and Units. Every other panel is drawn from the
 inventory, with its controls disabled and labelled with their issue. With every tab filled, a
@@ -831,7 +831,7 @@ tab's arrival is gone. The X/Y/Z fields moved into `MelythInterface`, so Transfo
 fields as the 3D view's sidebar.
 
 ## D-173 · The 3D view's header and sidebar are laid out with generated panels
-**Where:** tools/blender-inventory/panels/viewport.toml, crates/interface/src/viewport_chrome/header_layout.rs, crates/interface/src/viewport_chrome/chrome_panels.rs, crates/interface/src/viewport_chrome/sidebar_panels.rs, crates/hosting/src/ffi_viewport_chrome/melyth_viewport_chrome_snapshot/melyth_viewport_sidebar_glue.rs, crates/interface/src/region/tab_layout.rs, crates/interface/src/panels/panel_tables.rs, crates/interface/src/layout/panel_placement.rs
+**Where:** tools/melyth-inventory/panels/viewport.toml, crates/interface/src/viewport_chrome/header_layout.rs, crates/interface/src/viewport_chrome/chrome_panels.rs, crates/interface/src/viewport_chrome/sidebar_panels.rs, crates/hosting/src/ffi_viewport_chrome/melyth_viewport_chrome_snapshot/melyth_viewport_sidebar_glue.rs, crates/interface/src/region/tab_layout.rs, crates/interface/src/panels/panel_tables.rs, crates/interface/src/layout/panel_placement.rs
 
 The 3D view's header follows the standard object-mode order:
 - Mode, then the View, Select, Add and Object menus;
@@ -864,7 +864,7 @@ Rows that draw only an icon in the reference have no label in the inventory, and
 skips them rather than show an empty row.
 
 ## D-174 · The other editor types are one `OtherEditor` enum with generated menus
-**Where:** crates/interface/src/screen/interface_screen.rs, crates/interface/src/screen/screen_area_tree.rs, crates/interface/src/screen/part_region.rs, crates/screen-values/src/screen_layout/editor_regions.rs, tools/blender-inventory/editors/editors.toml
+**Where:** crates/interface/src/screen/interface_screen.rs, crates/interface/src/screen/screen_area_tree.rs, crates/interface/src/screen/part_region.rs, crates/screen-values/src/screen_layout/editor_regions.rs, tools/melyth-inventory/editors/editors.toml
 
 The nineteen editor types that have no content yet are one enum, `OtherEditor`, held by one
 `EditorKind.other` case, rather than nineteen cases each. Until an editor's content arrives, all it
@@ -882,9 +882,9 @@ unchanged. Whether an editor's View menu already holds Area is read from the gen
 restated. `ASSETBROWSER_MT_asset` is left out because the inventory has no draw function for it.
 
 ## D-179 · The keymap is a generated text table, parsed once, and scoped by the editor under the pointer
-**Where:** tools/xtask-generators/src/blender_keymap.rs, crates/actions/src/keymap/blender_keymap_tables.rs, crates/actions/src/keymap/keymap_binding.rs, tools/xtask/src/gate_run/run_order.rs
+**Where:** tools/xtask-generators/src/melyth_keymap.rs, crates/actions/src/keymap/melyth_keymap_tables.rs, crates/actions/src/keymap/keymap_binding.rs, tools/xtask/src/gate_run/run_order.rs
 
-**Source.** `handbook/blender/keymaps.json`, read from the live reference app on this Mac, so it
+**Source.** `handbook/melyth/keymaps.json`, read from the live reference app on this Mac, so it
 already holds the macOS variants. The generator keeps active keyboard bindings (Press, Click, Any)
 of every keymap that is not modal, a tool's, a gizmo's or a gesture's. Mouse and NDOF keys have no
 character macOS reports and are left out. Numpad keys are kept with a `numpad` modifier (D-888).
@@ -967,7 +967,7 @@ keeps the operator search (R1.10).
 through `OperatorRegistry.activeMenus` the same way the keymap reads `activeKeymaps` (D-179). With
 no editor under the pointer, the 3D view's menus are used.
 
-**Index.** A depth-first walk over `BlenderMenus.byID`, at most six submenus deep, guarding against
+**Index.** A depth-first walk over `MelythMenus.byID`, at most six submenus deep, guarding against
 a submenu that names an ancestor. Each operation, property and choice is listed once per path;
 separators and labels are skipped. An entry carries its operator key, so running it is the same
 lookup the menus make, and its availability is that operator's `canRun`.
@@ -980,7 +980,7 @@ The panel is the existing `CommandSearch`, with `OperatorRegistry.searchesMenus`
 so both searches share one look and one keyboard path.
 
 ## D-184 · Planned properties are drawn as their real control, disabled, with one issue badge
-**Where:** tools/blender-inventory/extract.py, tools/xtask-generators/src/blender_menus.rs, crates/interface/src/panels/panel_tables.rs, crates/interface/src/layout/property_widgets.rs, crates/interface/src/layout/widget_look.rs, crates/interface/src/interface_widgets/number_drag.rs, crates/interface/src/interface_widgets/edited_field.rs
+**Where:** tools/melyth-inventory/extract.py, tools/xtask-generators/src/melyth_menus.rs, crates/interface/src/panels/panel_tables.rs, crates/interface/src/layout/property_widgets.rs, crates/interface/src/layout/widget_look.rs, crates/interface/src/interface_widgets/number_drag.rs, crates/interface/src/interface_widgets/edited_field.rs
 
 A property not yet wired is drawn as its real control, disabled: the generated panel tables give it `enabled: false` and append its issue to the label, `Label (#N)` (`panel_tables.rs`), and `WidgetLook` draws disabled widgets at half alpha. A choice option that arrives later is greyed in its menu, with "arrives in #N" in its tooltip (`arriving_option_tooltip`).
 
@@ -995,7 +995,7 @@ The workspace sidebar is gone (D-5016). When the inspector column is narrower th
 The Timeline header (`interface-timeline`'s `header_layout.rs`) centres the transport row in the header, never left of its margin, and places the current frame, preview-range toggle, Start and End at the right edge but never over the transport; what does not fit is clipped to the header rather than compressed, so Start and End never overlap. Its ruler is D-190.
 
 ## D-187 · Property rows use the reference's split and show its factory values
-**Where:** tools/blender-inventory/extract.py, tools/xtask-generators/src/blender_menus.rs, crates/interface/src/layout/property_widgets.rs, crates/interface/src/layout/interface_metrics.rs, crates/interface/src/layout/aligned_neighbours.rs, crates/interface/src/region/tab_layout.rs, crates/interface/src/panels/panel_tables.rs, crates/interface/src/layout/panel_placement.rs, crates/interface/src/interface_widgets/number_drag.rs, crates/interface/src/interface_widgets/edited_field.rs
+**Where:** tools/melyth-inventory/extract.py, tools/xtask-generators/src/melyth_menus.rs, crates/interface/src/layout/property_widgets.rs, crates/interface/src/layout/interface_metrics.rs, crates/interface/src/layout/aligned_neighbours.rs, crates/interface/src/region/tab_layout.rs, crates/interface/src/panels/panel_tables.rs, crates/interface/src/layout/panel_placement.rs, crates/interface/src/interface_widgets/number_drag.rs, crates/interface/src/interface_widgets/edited_field.rs
 
 D-184 drew real controls, but in a layout the reference does not use, and with zeros where it shows
 values. Checked against the running reference app, not from memory.
@@ -1152,7 +1152,7 @@ engine call. The scene's Z is Melyth's Y, and its Y is Melyth's −Z.
   still use. In the 3D view, that turned the reference app's Right into Melyth's Left.
 
 ## D-195 · The 3D view's tool settings row follows the active tool, as the reference's tool header does
-**Where:** crates/interface/src/viewport_chrome/tool_settings_items.rs, crates/interface/src/viewport_chrome/tool_header_layout.rs, crates/hosting/src/ffi_viewport_chrome/melyth_viewport_chrome_snapshot/melyth_viewport_tool_header_glue.rs, crates/interface/src/viewport_chrome/chrome_layout.rs, crates/interface/src/viewport_chrome/tool_column_layout.rs, crates/interface/src/viewport_chrome/blender_tool_tables.rs, crates/interface/src/region/tab_layout.rs, crates/interface/src/panels/panel_tables.rs, crates/interface/src/layout/panel_placement.rs
+**Where:** crates/interface/src/viewport_chrome/tool_settings_items.rs, crates/interface/src/viewport_chrome/tool_header_layout.rs, crates/hosting/src/ffi_viewport_chrome/melyth_viewport_chrome_snapshot/melyth_viewport_tool_header_glue.rs, crates/interface/src/viewport_chrome/chrome_layout.rs, crates/interface/src/viewport_chrome/tool_column_layout.rs, crates/interface/src/viewport_chrome/melyth_tool_tables.rs, crates/interface/src/region/tab_layout.rs, crates/interface/src/panels/panel_tables.rs, crates/interface/src/layout/panel_placement.rs
 
 **Source.** The reference's Layout shows a tool header under the 3D view's header. It was read from
 the live app.
@@ -1164,7 +1164,7 @@ the live app.
   header's orientation). Choosing another arrives with #121.
 - The tool's icon leads the row only when the toolbar is hidden, as the reference does.
 - **Options** opens the Tool tab's `VIEW3D_PT_tools_object_options` panel, alone.
-  `BlenderPanelsView(tab:only:)` filters a tab to named panels, so the popover reuses the inventory
+  `MelythPanelsView(tab:only:)` filters a tab to named panels, so the popover reuses the inventory
   instead of restating it.
 
 **Showing it.**
@@ -1188,7 +1188,7 @@ The Rust Properties editor draws the context path as the first row above the pan
 The Scene and View Layer selectors sit at the right of the Rust-drawn top bar, Scene then View Layer as in the reference, each a fixed-width ID template (`place_id_template` in `interface-top-bar`): browse, the name, a New menu (New, Copy Settings, Linked Copy, Full Copy for a scene; New, Copy Settings, Blank for a view layer) and an X disabled while only one remains. (#303, #1239)
 
 ## D-199 · The animation editors share one frame canvas with the Timeline
-**Where:** crates/interface/src/animation_editors/animation_editors_region.rs, crates/interface/src/animation_editors/canvas_backdrop.rs, crates/interface/src/animation_editors/canvas_gestures.rs, crates/interface/src/timeline/timeline_region.rs, crates/interface/src/viewport_chrome/header_layout.rs, crates/hosting/src/ffi_editor_snapshots/melyth_timeline_snapshot.rs, tools/blender-inventory/editors/editors.toml
+**Where:** crates/interface/src/animation_editors/animation_editors_region.rs, crates/interface/src/animation_editors/canvas_backdrop.rs, crates/interface/src/animation_editors/canvas_gestures.rs, crates/interface/src/timeline/timeline_region.rs, crates/interface/src/viewport_chrome/header_layout.rs, crates/hosting/src/ffi_editor_snapshots/melyth_timeline_snapshot.rs, tools/melyth-inventory/editors/editors.toml
 
 The Timeline (`interface-timeline`) and the Dope Sheet, Graph Editor, Drivers and NLA (`interface-animation-editors`) are each drawn by their own Rust region, and both take the frame ruler's steps from `crates/foundation` (`major_step_frames`, `minor_step_frames`), so the steps are written once. Each animation editor has a channel list on the left and opens its own context menu: `GRAPH_MT_context_menu` for the Graph Editor and Drivers, `NLA_MT_context_menu` for the NLA.
 
@@ -1218,7 +1218,7 @@ Empty" instead of the command's "Add part", in the menu and in Info alike.
 state already do.
 
 ## D-201 · Node, Text and Console editors show their empty working area, not a placeholder
-**Where:** crates/interface/src/node_editor/node_canvas_layout.rs, crates/interface/src/node_editor/melyth_node_editor_snapshot.rs, crates/interface/src/screen/part_region.rs, crates/screen-values/src/screen_layout/editor_regions.rs, tools/blender-inventory/editors/editors.toml
+**Where:** crates/interface/src/node_editor/node_canvas_layout.rs, crates/interface/src/node_editor/melyth_node_editor_snapshot.rs, crates/interface/src/screen/part_region.rs, crates/screen-values/src/screen_layout/editor_regions.rs, tools/melyth-inventory/editors/editors.toml
 
 A node editor with no tree draws its dotted grid and the context path at the top left, as the reference does, with New in the header. A notice line at the bottom names an issue only in the Texture Nodes editor, whose nodes have not arrived, or carries the compositor's failure.
 
@@ -1272,7 +1272,7 @@ header's right end, as they do in the reference. The header uses the Timeline he
 trick to make room.
 
 ## D-206 · The tool column lists the reference's Object Mode tools in its groups, with flyouts
-**Where:** crates/interface/src/viewport_chrome/tool_column_layout.rs, crates/interface/src/viewport_chrome/blender_tool_tables.rs
+**Where:** crates/interface/src/viewport_chrome/tool_column_layout.rs, crates/interface/src/viewport_chrome/melyth_tool_tables.rs
 
 **Source.** The live reference's `VIEW3D_PT_tools_active` table for Object Mode has four groups:
 - Select (Tweak, Select Box, Select Circle, Select Lasso) and Cursor;
@@ -1289,7 +1289,7 @@ The tool settings row reads its icon from the same table.
 same marker. The variants open on a hold or a drag, and no longer from right-click (D-926).
 
 ## D-207 · One tool column for every editor, listed from the reference's tool tables
-**Where:** crates/interface/src/viewport_chrome/tool_column_layout.rs, crates/interface/src/image_editor/tool_column.rs, crates/interface/src/viewport_chrome/blender_tool_tables.rs, crates/interface/src/screen/part_region.rs, crates/screen-values/src/screen_layout/editor_regions.rs
+**Where:** crates/interface/src/viewport_chrome/tool_column_layout.rs, crates/interface/src/image_editor/tool_column.rs, crates/interface/src/viewport_chrome/melyth_tool_tables.rs, crates/interface/src/screen/part_region.rs, crates/screen-values/src/screen_layout/editor_regions.rs
 
 Each Rust editor draws its own tool column from the reference's tool tables: the 3D view's in `interface-viewport-chrome/src/tool_column_layout.rs` and the Image and UV editors' in `interface-image-editor/src/tool_column.rs`, each with group separators, the active highlight and a corner marker that opens a group's members.
 
@@ -1299,7 +1299,7 @@ Each Rust editor draws its own tool column from the reference's tool tables: the
 The main window is one AppKit window whose content is the Rust-drawn screen: the top bar spans the full width, the status bar runs along the bottom, and the inspector (Outliner over Properties) is a right column 44 to 640 pt wide whose edge and divider are dragged in place (`window_frames.rs`). `InterfaceWindowRecord` keeps the inspector's width and the Outliner's share in preferences, and there is no workspace column.
 
 ## D-210 · A final check against the reference: missing panels, tools and menus, and no control pointing at a closed issue
-**Where:** tools/blender-inventory/extract.py, tools/blender-inventory/panels/viewport.toml, tools/blender-inventory/panels/properties.toml, tools/xtask-generators/src/blender_menus.rs, crates/interface/src/viewport_chrome/sidebar_edit_panels.rs, crates/interface/src/viewport_chrome/tool_column_layout.rs, crates/interface/src/viewport_chrome/blender_tool_tables.rs, crates/interface/src/panels/content_panels.rs, crates/interface/data/interface/panels/panels_object.tsv, crates/hosting/src/interface_region_content/melyth_region_properties/melyth_region_content.rs, crates/interface/src/region/tab_layout.rs, crates/interface/src/panels/panel_tables.rs, crates/interface/src/layout/panel_placement.rs
+**Where:** tools/melyth-inventory/extract.py, tools/melyth-inventory/panels/viewport.toml, tools/melyth-inventory/panels/properties.toml, tools/xtask-generators/src/melyth_menus.rs, crates/interface/src/viewport_chrome/sidebar_edit_panels.rs, crates/interface/src/viewport_chrome/tool_column_layout.rs, crates/interface/src/viewport_chrome/melyth_tool_tables.rs, crates/interface/src/panels/content_panels.rs, crates/interface/data/interface/panels/panels_object.tsv, crates/hosting/src/interface_region_content/melyth_region_properties/melyth_region_content.rs, crates/interface/src/region/tab_layout.rs, crates/interface/src/panels/panel_tables.rs, crates/interface/src/layout/panel_placement.rs
 
 **How the check ran.** Two passes:
 - `summarize.py` listed every operator the reference offers that Melyth shows nowhere;
@@ -1339,7 +1339,7 @@ closed.
 Melyth no longer replaces the Object tab's Transform panel: it draws the generated `OBJECT_PT_transform` from `panels_object.tsv`, with the reference's lock toggles, the rotation rows of each rotation mode, and the Delta Transform and Parent Inverse Transform sub-panels as its children.
 
 ## D-214 · Modes are a UI shell first: each workspace opens in the reference's mode with that mode's menus and tools
-**Where:** crates/screen-values/src/screen_layout/editor_header_control.rs, crates/interface/src/viewport_chrome/viewport_chrome_region.rs, crates/interface/src/viewport_chrome/tool_settings_items.rs, crates/interface/src/viewport_chrome/tool_header_layout.rs, crates/hosting/src/ffi_viewport_chrome/melyth_viewport_chrome_snapshot/melyth_viewport_tool_header_glue.rs, tools/blender-inventory/editors/viewport.toml, tools/xtask-generators/src/blender_menus.rs
+**Where:** crates/screen-values/src/screen_layout/editor_header_control.rs, crates/interface/src/viewport_chrome/viewport_chrome_region.rs, crates/interface/src/viewport_chrome/tool_settings_items.rs, crates/interface/src/viewport_chrome/tool_header_layout.rs, crates/hosting/src/ffi_viewport_chrome/melyth_viewport_chrome_snapshot/melyth_viewport_tool_header_glue.rs, tools/melyth-inventory/editors/viewport.toml, tools/xtask-generators/src/melyth_menus.rs
 
 **Why now.** UI comes first. The workspaces had the reference's areas but kept the 3D view in
 Object Mode, so Modeling, Sculpting and the paint workspaces showed none of what makes them
@@ -1373,7 +1373,7 @@ Editor is in Paint mode with the paint brushes. `OtherEditor.leadingControls(in:
 `tools(in:)` give it that mode and those tools whenever the workspace's mode is Texture Paint.
 
 ## D-216 · Properties follows the workspace and the mode: its first tab, and a Tool tab per mode
-**Where:** tools/blender-inventory/panels/properties.toml, tools/xtask-generators/src/blender_panels.rs, tools/xtask-generators/src/blender_menus.rs, crates/interface/src/region/tab_layout.rs, crates/interface/src/panels/panel_tables.rs, crates/interface/src/layout/panel_placement.rs, crates/screen-values/src/screen_layout/properties_context_path.rs, crates/interface/src/region/properties_editor.rs, crates/hosting/src/interface_region_content/melyth_region_properties.rs, crates/interface/src/region/navigation_chrome.rs, crates/interface/src/screen/window_frames.rs
+**Where:** tools/melyth-inventory/panels/properties.toml, tools/xtask-generators/src/melyth_panels.rs, tools/xtask-generators/src/melyth_menus.rs, crates/interface/src/region/tab_layout.rs, crates/interface/src/panels/panel_tables.rs, crates/interface/src/layout/panel_placement.rs, crates/screen-values/src/screen_layout/properties_context_path.rs, crates/interface/src/region/properties_editor.rs, crates/hosting/src/interface_region_content/melyth_region_properties.rs, crates/interface/src/region/navigation_chrome.rs, crates/interface/src/screen/window_frames.rs
 
 **Why.** The reference opens each workspace's Properties on a different tab, and its Tool tab
 changes with the mode: Sculpting shows the brush, Modeling the modifier stack. Melyth opened every
@@ -1392,7 +1392,7 @@ modes.
 
 **Brush rows are listed by hand.** The inventory reads a panel statically, so Brush Settings
 carries every brush's branches and none of the rows that come from the brush itself (Size,
-Strength). `BlenderPanelsView` takes `rows` that replace a panel's own rows and keep its
+Strength). `MelythPanelsView` takes `rows` that replace a panel's own rows and keep its
 sub-panels; `ViewportMode.brushPanelRows` lists what the reference shows for its default brush in
 each mode (Draw in Sculpt Mode, Paint Hard in the paint modes). Choosing a brush arrives with the
 asset shelf, #325.
@@ -1417,7 +1417,7 @@ right-click menu.
   is one core busy. `ProcessLoad` keeps the previous sample; the first tick shows nothing.
 
 ## D-218 · A left-drag runs the select tool; a region selects what shows inside it
-**Where:** crates/render/src/lib.rs, crates/operators/src/session_pick_core/pick_region.rs, crates/operators/src/session_preset_core/scene_rendering.rs, crates/operators/src/session_action_core/action_registry.rs, crates/interface-orchestrator/src/ffi_view/view.rs, crates/interface/src/viewport_chrome/tool_column_layout.rs, crates/interface/src/viewport_chrome/blender_tool_tables.rs, crates/interface/src/viewport_chrome/tool_settings_items.rs, crates/interface/src/viewport_chrome/tool_header_layout.rs, crates/hosting/src/ffi_viewport_chrome/melyth_viewport_chrome_snapshot/melyth_viewport_tool_header_glue.rs, crates/interface/src/image_editor/tool_column.rs
+**Where:** crates/render/src/lib.rs, crates/operators/src/session_pick_core/pick_region.rs, crates/operators/src/session_preset_core/scene_rendering.rs, crates/operators/src/session_action_core/action_registry.rs, crates/interface-orchestrator/src/ffi_view/view.rs, crates/interface/src/viewport_chrome/tool_column_layout.rs, crates/interface/src/viewport_chrome/melyth_tool_tables.rs, crates/interface/src/viewport_chrome/tool_settings_items.rs, crates/interface/src/viewport_chrome/tool_header_layout.rs, crates/hosting/src/ffi_viewport_chrome/melyth_viewport_chrome_snapshot/melyth_viewport_tool_header_glue.rs, crates/interface/src/image_editor/tool_column.rs
 
 **What the reference does, measured live.** In Object Mode with X-ray off, Select Box and a click
 behind a front cube select only the front cube: a box means "every object with a visible pixel
@@ -1497,7 +1497,7 @@ Object Mode keeps its own selection-mode and orientation controls, and only it s
 object Options popover.
 
 ## D-222 · Editor sidebars: generated where the reference defines them in Python, hand-listed where it draws them in C
-**Where:** tools/blender-inventory/panels/editors.toml, crates/interface/src/region/tab_layout.rs, crates/interface/src/panels/panel_tables.rs, crates/interface/src/layout/panel_placement.rs, crates/interface/src/screen/part_region.rs, crates/screen-values/src/screen_layout/editor_regions.rs
+**Where:** tools/melyth-inventory/panels/editors.toml, crates/interface/src/region/tab_layout.rs, crates/interface/src/panels/panel_tables.rs, crates/interface/src/layout/panel_placement.rs, crates/interface/src/screen/part_region.rs, crates/screen-values/src/screen_layout/editor_regions.rs
 
 **Source.** Each editor's UI-region panels were listed from the live app's panel registry, by space,
 region and category. They become generated tabs in `editors.toml`, in registration order. The Graph
@@ -1827,7 +1827,7 @@ only move that line (R-12).
 **Where:** crates/action-values/src/rigging/collection.rs, crates/document-tools/src/command.rs, crates/hosting/src/ffi_outliner/melyth_outliner_snapshot/outliner_row_targets.rs, crates/hosting/src/ffi_outliner/melyth_outliner_snapshot/outliner_menu_commands.rs
 
 A collection's `color_tag` is `none` or `color_01` to `color_08`, the reference's enum, lowercased.
-It is read from Blender 5.2.2 on its command line, and a new collection there has `NONE`. `none`
+It is read from Melyth 5.2.2 on its command line, and a new collection there has `NONE`. `none`
 is not written, so files without tags are unchanged and older files open untagged. The eight
 colours are the reference's default theme `collection_color` values, read the same way:
 #e2605b, #f1a355, #f1dc55, #7bcc7b, #5db6ea, #8d59da, #c673b8, #7a5441. They are design tokens
@@ -1839,7 +1839,7 @@ row's style. The app decodes the tag as the generated `CollectionColorTag`, so a
 fails to decode rather than turning into no tag.
 
 ## D-360 · A key and a menu item are one operator when they do the same thing; the key shown beside an item is the reference's
-**Where:** tools/blender-inventory/keymaps.py, tools/blender-inventory/operators.py, tools/blender-inventory/main_properties.py, handbook/blender/operators.json, handbook/blender/main-properties.json, tools/gates/foundation/src/operator_identity.rs, tools/xtask-generators/src/blender_keymap.rs, tools/xtask-generators/src/blender_menus.rs, tools/blender-inventory/summarize.py, tools/blender-inventory/editors/topbar.toml, crates/actions/src/operator_names/part_operators.rs, crates/operators/src/viewport_operators/cursor_operators.rs, crates/actions/src/keymap/blender_keymap_tables.rs, crates/actions/src/keymap/keymap_binding.rs
+**Where:** tools/melyth-inventory/keymaps.py, tools/melyth-inventory/operators.py, tools/melyth-inventory/main_properties.py, handbook/melyth/operators.json, handbook/melyth/main-properties.json, tools/gates/foundation/src/operator_identity.rs, tools/xtask-generators/src/melyth_keymap.rs, tools/xtask-generators/src/melyth_menus.rs, tools/melyth-inventory/summarize.py, tools/melyth-inventory/editors/topbar.toml, crates/actions/src/operator_names/part_operators.rs, crates/operators/src/viewport_operators/cursor_operators.rs, crates/actions/src/keymap/melyth_keymap_tables.rs, crates/actions/src/keymap/keymap_binding.rs
 
 **Why.** #383: ⌥⌘S ran Save, not Save Incremental, because the keymap reader recorded every
 property, defaults included, and D-179 let an operator whose id is a family take every variant's
@@ -1855,9 +1855,9 @@ an enum or a default. That was a patch on three counts:
 
 **The data, all from the reference.**
 - `keymaps.py` (live): every binding with only the properties it sets.
-- `operators.py` (live): every registered operator's property defaults, and the `bl_property` of
+- `operators.py` (live): every registered operator's property defaults, and the `mel_property` of
   the two written in Python.
-- `main_properties.py` (Blender 5.2.2's source, the `v5.2.2` tag): each C operator's `ot->prop`,
+- `main_properties.py` (Melyth 5.2.2's source, the `v5.2.2` tag): each C operator's `ot->prop`,
   including those set by a shared helper (`sequencer_generic_props__internal`, evaluated with the
   flags each operator passes, and `vgroup_operator_subset_select_props`). It also records whether
   the operator *opens its choices* when that property is unset, because its invoke is
@@ -1928,7 +1928,7 @@ Keyframe. Its collisions were real only for items nothing had wired yet, such as
 - **The keymap reader records only set properties.**
 - **Three keymaps the reference creates only on first use aren't in the read.** They are Asset
   Browser Main, Asset Shelf and Toolbar Popup; the first two are empty and the third is skipped.
-- **Readers write to Blender's temporary folder.** macOS doesn't let Blender write into
+- **Readers write to Melyth's temporary folder.** macOS doesn't let Melyth write into
   `~/Documents`.
 - **A saved key change keyed by an id that no longer exists is dropped** (#437). The rows this
   entry renamed are the exception: their saved changes move to the new ids (D-581).
@@ -1950,7 +1950,7 @@ reference lists them, and are disabled with #125. `operatorForShortcut` answers 
 reaches without running it, which is what the workspace check asserts.
 
 ## D-462 · An expanded enum's menu entries take the arrival issue of their own variant
-**Where:** tools/xtask-generators/src/blender_menus.rs
+**Where:** tools/xtask-generators/src/melyth_menus.rs
 
 `operator_enum_expanded` entries looked their arrival up by the operator alone, so every one of
 Object ▸ Parent's `object.parent_set.*` entries said #160, though `ARRIVALS` already named #145 for
@@ -1959,7 +1959,7 @@ up its own key (`object.parent_set.bone`), and falls through to the operator's p
 key. Regenerating changed only that menu's entries.
 
 ## D-385 · An item's arrival issue is the most specific prefix that names it
-**Where:** tools/xtask-generators/src/blender_menus.rs, tools/blender-inventory/editors/editors.toml, tools/blender-inventory/editors/timeline.toml
+**Where:** tools/xtask-generators/src/melyth_menus.rs, tools/melyth-inventory/editors/editors.toml, tools/melyth-inventory/editors/timeline.toml
 
 A disabled item shows the issue it arrives with, looked up by its operator id's prefix in the
 editors' TOML files and `ARRIVALS`. The first match used to win. The TOML tables are sorted maps, so
@@ -1973,7 +1973,7 @@ So `arrival_in` now takes the longest matching prefix. Those Graph editor items 
 **Where:** handbook/decisions/app/swift-host.md
 
 The reference's `drag_threshold_mouse` is 3 and `drag_threshold_tablet` is 10, both scaled by its
-pixel size, so 3 pt and 10 pt (read live from Blender 5.2.2's preferences; a trackpad counts as a
+pixel size, so 3 pt and 10 pt (read live from Melyth 5.2.2's preferences; a trackpad counts as a
 mouse there). Melyth used to treat any movement between press and release as a drag. A trackpad
 click usually moves a pixel or two, so the click became a tiny box. A box that small missed a
 camera's wire (#467). On a mesh it did worse: movement along one axis only gives a box with no
@@ -1991,20 +1991,20 @@ A click picks at the point where it was pressed, not where it was released (#492
 
 ## D-476 · A keymap row is titled by the menu item that runs it, in Melyth's words
 (Except where the menu names it differently on two arms of one `if`: D-1029.)
-**Where:** tools/xtask-generators/src/blender_keymap.rs, tools/xtask-generators/src/blender_menus.rs, crates/actions/src/keymap/blender_keymap_tables.rs
+**Where:** tools/xtask-generators/src/melyth_keymap.rs, tools/xtask-generators/src/melyth_menus.rs, crates/actions/src/keymap/melyth_keymap_tables.rs
 
 **Why.** #437: Settings ▸ Keymap titled each row by the reference operator's own label. So the
-two Save rows both read "Save Blender File", the two Delete rows both read "Delete", and every
-`wm.call_menu` row read "Call Menu". Worse, "Save Blender File" and "Quit Blender" named another
+two Save rows both read "Save Melyth File", the two Delete rows both read "Delete", and every
+`wm.call_menu` row read "Call Menu". Worse, "Save Melyth File" and "Quit Melyth" named another
 product in Melyth's interface (D-171), and the brand gate couldn't see it: the text lives in a
 generated table, not a Swift string literal.
 
 **Shape.**
-- **`cargo xtask blender-keymap` titles a row by the menu item with the same key** ("Save",
+- **`cargo xtask melyth-keymap` titles a row by the menu item with the same key** ("Save",
   "Save Incremental", "Delete Global", "Quit"). A row that calls a whole menu (`menu.<ID>`) takes
   that menu's label ("New File", "Add"). The operator's label is used only when no menu names the
   key. 811 of 1,993 rows changed title.
-- **Every title passes through `melyth_wording`,** the same Blender → Melyth substitution the
+- **Every title passes through `melyth_wording`,** the same Melyth → Melyth substitution the
   generated menus use (`quoted` now calls it), so a label with no menu still reads in Melyth's words.
 - **A workspace check asserts that no generated title names another product,** and that the Save
   and Save Incremental rows read differently. Both fail against the table before this change.
@@ -2012,7 +2012,7 @@ generated table, not a Swift string literal.
 ## D-475 · An earlier version is a Melyth document of its own type, opened as it is
 **Where:** crates/interface/src/data_browsers/melyth_file_browser_snapshot.rs
 
-**Read from the reference** (Blender 5.2.2, its own background process with factory settings, on
+**Read from the reference** (Melyth 5.2.2, its own background process with factory settings, on
 temporary files): opening `Figure.blend1` is an ordinary open. The current file becomes
 `Figure.blend1`, it isn't marked unsaved, and saving writes `Figure.blend1` and keeps
 `Figure.blend11`. Melyth's writer already names that `Figure.melyth11` (D-370).
@@ -2043,7 +2043,7 @@ the choices instead.
   Outliner's C is New Collection's own row. The owner-first preference this entry first added
   compared a row with itself, and was removed with the borrowing it worked around.
 - **`Operator.choiceMenu` builds the owner** for an enum family, as #480 did for ⌘P. Its choices
-  are the generated menu's own list for that family (`BlenderMenus.choices(of:)`). A wired variant
+  are the generated menu's own list for that family (`MelythMenus.choices(of:)`). A wired variant
   is shown under the generated choice's title (`Operator.titledInMenu`, so "Parent" in the popup
   while command search keeps "Select Grouped: Parent"), and an unwired one becomes a planned
   operator showing its issue (R-7). No title is typed twice (R-9). Where no generated menu lists
@@ -2054,7 +2054,7 @@ the choices instead.
 ## D-520 · Delete asks first on X because X runs the operator that confirms; the menus never ask
 **Where:** crates/actions/src/operator_names/part_operators.rs, crates/operators/src/editing_scene_core/parenting.rs
 
-**Read from the reference** (Blender 5.2.2, the default keyconfig read live):
+**Read from the reference** (Melyth 5.2.2, the default keyconfig read live):
 - `object.delete` has `confirm` True by default. X and ⇧X leave it, while ⌦ and ⇧⌦ set it False.
 - The header's Object menu and the Object context menu both call it in `EXEC_REGION_WIN`, so neither asks. Only the X key does.
 - The box reads "Delete selected objects?" (the string is in the binary), with Cancel and Delete.
@@ -2078,7 +2078,7 @@ operators don't.
 Delete Globally (`delete_objects_globally`) out of every scene.
 
 ## D-545 · A key bound to a menu opens that menu at the pointer, unless an operator or the menu bar holds the key
-**Where:** crates/actions/src/keymap/keymap_binding.rs, crates/operators/src/viewport_operators/melyth_add_entries.rs, crates/interface/src/app_windows/preferences_pages/keymap_page.rs, tools/xtask-generators/src/blender_menus.rs
+**Where:** crates/actions/src/keymap/keymap_binding.rs, crates/operators/src/viewport_operators/melyth_add_entries.rs, crates/interface/src/app_windows/preferences_pages/keymap_page.rs, tools/xtask-generators/src/melyth_menus.rs
 
 **Why.** #522: the reference binds ⇧A, M, ⇧M, ⌃A and ⌃L to `wm.call_menu`, which opens a menu at
 the pointer. Melyth had every one of those menus in the header, but the rows are keyed `menu.<ID>`
@@ -2091,7 +2091,7 @@ takes the key:
   unwired item is disabled with its issue (R-7).
 - **A menu the reference builds in C opens the choices of the operator that fills it.** The
   generator already maps Move to Collection to `object.move_to_collection` when it lays out the
-  Object menu, so it now also writes that map as `BlenderMenus.filledByOperator`. The key then uses
+  Object menu, so it now also writes that map as `MelythMenus.filledByOperator`. The key then uses
   the operator's own choices, current collections included. Nothing is typed twice (R-9).
 - **Melyth's own entries come from one place.** The header's Add appended Part and Skeleton itself,
   which ⇧A could not see. Now `OperatorRegistry.menuAdditions` supplies them, from
@@ -2114,7 +2114,7 @@ it, and so does Settings ▸ Keymap, which therefore shows these rows in full co
 ## D-546 · Outliner search is a view of the tree, kept per workspace, matched the reference's way
 **Where:** crates/actions/src/outliner_view/outliner_search.rs, crates/interface/src/outliner/outliner_header_layout.rs, crates/hosting/src/ffi_outliner/melyth_outliner_snapshot/outliner_filter_entries.rs, crates/interface/src/outliner/outliner_entry_input.rs, crates/interface/src/outliner/outliner_region.rs, crates/interface/src/outliner/outliner_layout.rs, crates/hosting/src/ffi_outliner/melyth_outliner_snapshot.rs
 
-`OutlinerSearch::matches` in outliner-view builds the reference's pattern (`*text*`, or `text` with Exact Match), case-folded unless Case Sensitive, and globs it with `*` and `?`, as Blender 5.2.2's `fnmatch` does; a row stays when it matches or holds a match, matches are tinted, and every group on the way opens while a search is active. The search text and its two options live in the Outliner region's `OutlinerViewState`, are sent with each `outliner_view_shown` request, and are handed back to the host as `OutlinerSavedView` to be kept per workspace with the layouts, never in the `.melyth` file.
+`OutlinerSearch::matches` in outliner-view builds the reference's pattern (`*text*`, or `text` with Exact Match), case-folded unless Case Sensitive, and globs it with `*` and `?`, as Melyth 5.2.2's `fnmatch` does; a row stays when it matches or holds a match, matches are tinted, and every group on the way opens while a search is active. The search text and its two options live in the Outliner region's `OutlinerViewState`, are sent with each `outliner_view_shown` request, and are handed back to the host as `OutlinerSavedView` to be kept per workspace with the layouts, never in the `.melyth` file.
 
 ## D-562 · The status bar warns of the active object's negative or non-uniform scale, by the reference's rule
 **Where:** crates/screen-values/src/active_object_warning.rs, crates/operators/src/select_core/engine.rs, crates/engine-rpc/src/state_changes.rs, crates/interface/src/window_bars/status_bar_layout.rs
@@ -2151,7 +2151,7 @@ determinant.
   copy.
 
 ## D-576 · A Properties panel can arrive with another issue than its tab, by the longest class prefix
-**Where:** tools/xtask-generators/src/blender_panels.rs, tools/blender-inventory/panels/properties.toml
+**Where:** tools/xtask-generators/src/melyth_panels.rs, tools/melyth-inventory/panels/properties.toml
 
 D-172 gives each Properties tab one `arrives` issue, so the Render tab's Color Management panel
 and the Output tab's said #143 (render passes). Colour management is #118. A tab can now carry
@@ -2180,7 +2180,7 @@ to a keymap row. Selection to Cursor has no row of its own, so nothing saved can
 table is therefore the 260 rows whose operation key changed.
 
 **Shape.**
-- **The table is derived from history, not typed.** `tools/blender-inventory/renamed_rows.py
+- **The table is derived from history, not typed.** `tools/melyth-inventory/renamed_rows.py
   9b3dc41^ 9b3dc41` compares the generated keymap table before and after #526. It works because
   the two tables hold the same 1,993 rows in the same order, with the same keymap, family and key.
   It prints `keymap, old operation, new operation, key, modifiers` for each row whose operation
@@ -2202,14 +2202,14 @@ build that has this table. A release that ships the table is the last that needs
 A double click used to run Frame All. That binding came from the first SwiftUI shell (#68), and
 when click-select arrived (#332) it gained a guard that skipped selection on any click after the
 first, so the double click wouldn't also reselect. The reference binds no left double click in its
-3D View, 3D View Generic, Object Mode or tool keymaps (read live from Blender 5.2.2): Frame All is
+3D View, 3D View Generic, Object Mode or tool keymaps (read live from Melyth 5.2.2): Frame All is
 Home and View ▸ Frame All. An unhandled double click reaches the press handlers as a press. So
 `mouseDown` no longer branches on `clickCount`, `clickSelect` runs for every click, and the second
 click of a double click selects again: the same objects with a plain click, and a second toggle
 with ⇧, as in the reference. Frame All keeps View ▸ Frame All and Home. (#578)
 
 ## D-605 · During G, R and S the status bar lists the Transform Modal Map, polled and merged as the reference does
-**Where:** tools/blender-inventory/modal_items.py, tools/gates/foundation/src/modal_map.rs, tools/xtask-generators/src/blender_keymap.rs, crates/actions/src/keymap/blender_keymap_tables.rs, crates/operators/src/tools_modal_core/transform_modal_items.rs, crates/interface-orchestrator/src/ffi_view/view.rs, crates/engine-session/src/modal_hints.rs, crates/interface/src/window_bars/status_bar_layout.rs
+**Where:** tools/melyth-inventory/modal_items.py, tools/gates/foundation/src/modal_map.rs, tools/xtask-generators/src/melyth_keymap.rs, crates/actions/src/keymap/melyth_keymap_tables.rs, crates/operators/src/tools_modal_core/transform_modal_items.rs, crates/interface-orchestrator/src/ffi_view/view.rs, crates/engine-session/src/modal_hints.rs, crates/interface/src/window_bars/status_bar_layout.rs
 
 **Why.** #453: during G, R or S, Melyth's status bar showed only Confirm and Cancel. The reference
 lists every key of the Transform Modal Map there.
@@ -2233,12 +2233,12 @@ lists every key of the Transform Modal Map there.
 **Shape.**
 - **The data comes from the source.**
   - `modal_items.py` reads the item table (identifier, name, order) from `transform.cc` and each
-    item's keys from `km_transform_modal_map` in `blender_default.py`, and applies the macOS ⌘ copy
+    item's keys from `km_transform_modal_map` in `melyth_default.py`, and applies the macOS ⌘ copy
     of ⌃ keys (`keyconfig_data_oskey_from_ctrl_for_macos`).
   - It refuses to write unless the result equals the live capture's 57 keys in
-    `handbook/blender/keymaps.json`, which holds keys but not their items.
-  - Its output is `handbook/blender/modal-maps.json`.
-- **The generator writes the table into the app.** `cargo xtask blender-keymap` writes it as
+    `handbook/melyth/keymaps.json`, which holds keys but not their items.
+  - Its output is `handbook/melyth/modal-maps.json`.
+- **The generator writes the table into the app.** `cargo xtask melyth-keymap` writes it as
   `BlenderKeymap.transformModalMap`, with each item's first key. It leaves out keyboard releases
   and applies Melyth's wording to the names.
 - **The poll lives in the engine,** in `ModalTransform::shown_modal_items`, which holds the
@@ -2289,7 +2289,7 @@ so the interface follows it.
   (R2.3, R2.4) rather than the closed #120 and #121. (#125)
 
 ## D-610 · A pie is a generated menu opened by a `wm.call_menu_pie` row, laid out in the reference's slot order and driven from one event monitor
-**Where:** crates/actions/src/keymap/keymap_binding.rs, crates/operators/src/viewport_operators/viewport_setting_operators.rs, tools/blender-inventory/editors/viewport.toml, tools/gates/foundation/src/operator_identity.rs, crates/actions/src/keymap/keymap_renamed_rows.rs
+**Where:** crates/actions/src/keymap/keymap_binding.rs, crates/operators/src/viewport_operators/viewport_setting_operators.rs, tools/melyth-inventory/editors/viewport.toml, tools/gates/foundation/src/operator_identity.rs, crates/actions/src/keymap/keymap_renamed_rows.rs
 
 **Why.** #518: Z, ⇧S, period, comma, `, ⇧O and ⌃Tab open pies in the reference, and opened nothing
 in Melyth. A pie is the same data as a menu, a list of items under a menu id. It differs in how it
@@ -2308,7 +2308,7 @@ opens and how it is chosen from.
 - **Operators:** `ViewportSettingOperators` builds an operator for each generated item it can run, matched by title against the engine's own listings (`Engine.pivotPoints`, `Engine.transformOrientations`, `Engine.proportionalFalloffs`, `ViewportMode`). No item's key or title is typed in Swift. An item without an operator shows greyed with its issue (R-7).
 - **Arrivals:** they are exact keys (`…type.gimbal`), not prefixes, so a built orientation is never marked as arriving.
 
-**Layout and input are the reference's, read live** (Blender 5.2.2 preferences, pixel size 2):
+**Layout and input are the reference's, read live** (Melyth 5.2.2 preferences, pixel size 2):
 - **Ring:** radius `pie_menu_radius` 100, threshold `pie_menu_threshold` 12, tap timeout `pie_tap_timeout` 20 (0.2 s).
 - **Slots:** fill in the reference's order: west, east, south, north, north-west, north-east, south-west, south-east.
 - **Pointing:** past the threshold the pointer picks the nearest of eight 45° sectors.
@@ -2323,14 +2323,14 @@ opens and how it is chosen from.
 - **Closing:** the monitor is removed on close, so an idle app does no pie work.
 
 ## D-611 · Maximize Area keeps the reference's ⌃Space and adds ⌃⌘M, a key a Mac delivers
-**Where:** tools/xtask-generators/src/blender_keymap.rs, crates/actions/src/keymap/blender_keymap_tables.rs
+**Where:** tools/xtask-generators/src/melyth_keymap.rs, crates/actions/src/keymap/melyth_keymap_tables.rs
 
 D-128 gave Maximize Area ⌃⌘M because ⌃Space selects the previous input source on most Macs, so
 the key never reaches the app. When #284 regenerated the keymap from the reference, ⌃⌘M went with
 the old hand-kept table. That left `screen.screen_full_area` with ⌃Space alone: Maximize had no key
 that worked unless the system shortcut was turned off (#614).
 
-Blender 5.2.2's own keymap binds plain Maximize only to ⌃Space, on a Mac too (`keymaps.json`). The
+Melyth 5.2.2's own keymap binds plain Maximize only to ⌃Space, on a Mac too (`keymaps.json`). The
 generator keeps that row, so the reference's key works wherever the system lets it through. It also
 adds the rows in `MAC_REACHABLE_BINDINGS`, built through the same `binding_of` as every reference
 row, so each is named, titled and keyed like one. The list holds a key only where the reference's key
@@ -2358,7 +2358,7 @@ The compiler warned about this interpolation all along. Swift warnings don't fai
 though; making them fail it is #681.
 
 ## D-620 · The keymap parse is checked for linear growth, not against a wall clock
-**Where:** crates/actions/src/keymap/keymap_binding.rs, tools/xtask-generators/src/blender_keymap.rs
+**Where:** crates/actions/src/keymap/keymap_binding.rs, tools/xtask-generators/src/melyth_keymap.rs
 
 **Why.** #587: `MelythWorkspaceChecks` asserted "a full parse takes under 50 ms". With up to seven
 sessions building on this Mac (load averages of 20 to 35), the same unchanged parse measured
@@ -2381,11 +2381,11 @@ took minutes of CPU on four copies of the table, on a machine other sessions wer
 the run was stopped.
 
 ## D-612 · A panel's engine list hides it only when its poll reads the engine
-**Where:** tools/blender-inventory/extract.py, tools/xtask-generators/src/blender_menus.rs, tools/xtask-generators/src/blender_panels.rs
+**Where:** tools/melyth-inventory/extract.py, tools/xtask-generators/src/melyth_menus.rs, tools/xtask-generators/src/melyth_panels.rs
 
 `COMPAT_ENGINES` is a class attribute, and only a `poll` that reads it hides anything. The Custom
 Properties panels inherit `PropertyPanel.poll` (`rna_prop_ui.py`), which never looks at the engine.
-So Blender 5.2.2 shows Object ▸ Custom Properties under EEVEE, though the class lists only
+So Melyth 5.2.2 shows Object ▸ Custom Properties under EEVEE, though the class lists only
 `BLENDER_RENDER` and `BLENDER_WORKBENCH`. The generator's `fits_engine` filtered on the list alone,
 which dropped the panel from the Object tab. Melyth's own section that replaces it in
 `ObjectProperties.swift` was then never drawn, and object custom properties could not be edited in
@@ -2478,7 +2478,7 @@ items as the menu opens and leave the positioning item outside it. This is no le
 menu was always filled the moment it opened, and its submenus keep their own lazy fillers (#345).
 
 ## D-650 · An icon-only button keeps its icon, as a symbol, and its name, as the tooltip
-**Where:** tools/blender-inventory/extract.py, tools/xtask-generators/src/blender_menus.rs, tools/xtask-generators/src/blender_panels.rs, tools/gates/foundation/src/xtask_error.rs, crates/interface/src/region/tab_layout.rs, crates/interface/src/panels/panel_tables.rs, crates/interface/src/layout/panel_placement.rs
+**Where:** tools/melyth-inventory/extract.py, tools/xtask-generators/src/melyth_menus.rs, tools/xtask-generators/src/melyth_panels.rs, tools/gates/foundation/src/xtask_error.rs, crates/interface/src/region/tab_layout.rs, crates/interface/src/panels/panel_tables.rs, crates/interface/src/layout/panel_placement.rs
 
 **Why.** #661: 92 panel buttons drew blank, for example Vertex Groups' + and −, the ▾ specials
 menus, the ▲ ▼ arrows, the eyedropper and the Shading popover's gear. The reference draws them
@@ -2517,7 +2517,7 @@ during a gizmo handle drag.
 one held press. macOS sends a held key's auto-repeats as further key-downs, and each one reached
 `routeKeyToTransform` as a new press, so the D-582 cycle (global → local → free) ran several times a
 second. In the reference every Transform Modal Map item for X, Y, Z, C, G, R, S and B has
-`repeat = False` (read live from Blender 5.2.2). Only Proportional Size and Auto IK length
+`repeat = False` (read live from Melyth 5.2.2). Only Proportional Size and Auto IK length
 (Page Up and Page Down) repeat. So the key monitor now passes `event.isARepeat` through
 `performShortcut` and `modalKeys` to `routeKeyToTransform`. There the axis, switch, confirm and
 cancel cases act only on a first press, and a repeat is swallowed. Page Up and Page Down, typed
@@ -2536,7 +2536,7 @@ this costs one status bar redraw per transform.
 **Why.** #574, and the person's report that the reference "shows its different UI for dragging,
 rotating or increasing the size" while Melyth kept the normal arrow.
 
-**What the reference does** (Blender 5.2: `initMouseInputMode` in `transform_input.cc`,
+**What the reference does** (Melyth 5.2: `initMouseInputMode` in `transform_input.cc`,
 `transform_draw_cursor_draw` in `transform_draw_cursors.cc`). Each transform's mouse input picks a
 helpline:
 
@@ -2616,7 +2616,7 @@ Transform did (D-212), while the Light data section and the 3D view's N ▸ View
 Distance and Shadow vanished under Light, and View Lock, Clip Start/End, Local Camera,
 Passepartout and Render Region never appeared under View, although the generator had them all.
 
-**The rule.** `BlenderPanelsView.arrangePieces(of:replacing:)` lays a tab out as pieces: a replaced
+**The rule.** `MelythPanelsView.arrangePieces(of:replacing:)` lays a tab out as pieces: a replaced
 panel is followed by its sub-panels, each drawn from the inventory unless it is replaced too. No
 call site draws children, and none can drop them. `MelythWorkspaceChecks` replaces every panel of
 every tab and asserts that every sub-panel is still shown.
@@ -2663,7 +2663,7 @@ Since #772 the window presents promptly, so quitting only after the control sock
 8 of 8 either way. The race is now narrow, but it's gone only with this change. (#416)
 
 ## D-715 · The reference's interface is recorded by drawing it, over the states Melyth models
-**Where:** tools/blender-inventory/record.py, tools/blender-inventory/README.md
+**Where:** tools/melyth-inventory/record.py, tools/melyth-inventory/README.md
 
 **Why.** #749: `extract.py` reads each `draw` as text. It flattens every `if` branch into one list,
 never runs a `poll`, drops inherited draws and loop-built rows, and guesses a property's owner from
@@ -2700,16 +2700,16 @@ time. This is step 1 of three. It produces the data, and the generators keep rea
   - A class gets `shown_in`. A child panel shows only where its parent does.
 - **Where a panel is collected follows the reference's rules, ported from source:**
   - A Properties tab that needs an object is absent when none is active.
-  - A 3D-view sidebar or toolbar panel's `bl_context` must match the mode string, plus the
+  - A 3D-view sidebar or toolbar panel's `mel_context` must match the mode string, plus the
     sidebar's extra contexts (`space_view3d.cc:1138-1262`, `context.cc:1495`).
   - `INSTANCED` panels (modifiers and constraints) are marked and not drawn: they need an
     instance, which arrives with the modifier stack's own slice.
 - **Order and provenance are recorded as data:**
-  - each class's registration index (#658). `bl_ui`'s own `classes` come first, then each loaded
+  - each class's registration index (#658). `mel_ui`'s own `classes` come first, then each loaded
     module's, as its `register` runs them, then each enabled add-on's module `classes` in add-on
     order. Every index is distinct;
-  - what the class declares: `bl_label`, `bl_context`, `bl_category`, `bl_options`, `bl_order`,
-    `bl_ui_units_x` and `bl_owner_id`. Step 2's port of the panel insertion rule needs these;
+  - what the class declares: `mel_label`, `mel_context`, `mel_category`, `mel_options`, `mel_order`,
+    `mel_ui_units_x` and `mel_owner_id`. Step 2's port of the panel insertion rule needs these;
   - its source file and line;
   - a preset panel's preset names (#655);
   - the add-ons enabled, in order.
@@ -2738,9 +2738,9 @@ type.
 Outliner rows no longer start a system drag: a row drag stays inside the Rust Outliner region (`outliner_pointer.rs`) and lands as `outliner_drop_items`, and the interface surface accepts only file URLs from other apps, so dropped text is never read as an object id. `OutlinerDragPayload` keeps its typed, document-bound check, but no Outliner row produces it now (#741).
 
 ## D-716 · Panels come in the order the reference inserts them at registration
-**Where:** tools/xtask-generators/src/panel_insertion_order.rs, tools/xtask-generators/src/blender_panels.rs, tools/xtask-generators/src/blender_menus.rs, tools/gates/foundation/src/xtask_error.rs, tools/blender-inventory/panels/properties.toml
+**Where:** tools/xtask-generators/src/panel_insertion_order.rs, tools/xtask-generators/src/melyth_panels.rs, tools/xtask-generators/src/melyth_menus.rs, tools/gates/foundation/src/xtask_error.rs, tools/melyth-inventory/panels/properties.toml
 
-**The defect (#658).** `ordered()` sorted panels by `(bl_order, file name, line)`, a key the
+**The defect (#658).** `ordered()` sorted panels by `(mel_order, file name, line)`, a key the
 reference never uses.
 - Render read Motion Blur, Depth of Field, Volumes, Raytracing, Light Paths, Sampling, because
   `properties_render.py` defines them bottom-up.
@@ -2755,7 +2755,7 @@ sub-panels are exactly their `classes` order, which file-line order is not.
 **The rule, ported from `rna_ui.cc:415-439`.**
 - Each panel is inserted into its region's list as it registers, walking back from the tail.
 - A `HIDE_HEADER` panel skips every panel with a header.
-- Otherwise the walk stops at the first panel whose `bl_order` is at or below its own, and the
+- Otherwise the walk stops at the first panel whose `mel_order` is at or below its own, and the
   new panel goes after it.
 - Sub-panels are inserted into their parent's children the same way, with no header rule.
 
@@ -2768,7 +2768,7 @@ nothing sorts at runtime.
 `recorded.json` that is not format 2.
 
 **Proved by:**
-- unit tests for the header rule, `bl_order` and the children's rule;
+- unit tests for the header rule, `mel_order` and the children's rule;
 - a test that reads the real `recorded.json` and orders Output and Camera Data as the reference
   draws them.
 
@@ -2795,7 +2795,7 @@ The Rust overlays popover (`overlays_layout`) draws every row enabled and undimm
 ## D-725 · ⇧Tab and ⇧C are 3D-view operators over what the header already does, and Frame All needs no reference image
 **Where:** handbook/decisions/app/swift-host.md
 
-Measured in Blender 5.2.2:
+Measured in Melyth 5.2.2:
 - **⇧C** runs `view3d.view_all` with `center` on. It frames everything and resets the 3D cursor to
   the world origin with zero rotation.
 - **⇧Tab** is `wm.context_toggle` on `tool_settings.use_snap`, the header's Snap button.
@@ -2926,7 +2926,7 @@ saved under `areaRegionsShown`, one encoded blob as the layouts are. A missing e
 default, so only what the person changed is stored. `RegionKind` is toolbar, tool settings, sidebar
 and footer. Its `isShownAtFirst(in:workspaceID:)` holds the defaults:
 - for the 3D view, the toolbar is off in Animation, Shading and Scripting and on elsewhere, and tool
-  settings are on everywhere. Read headless from Blender 5.2.2's factory workspaces, where every 3D
+  settings are on everywhere. Read headless from Melyth 5.2.2's factory workspaces, where every 3D
   view's sidebar is off too;
 - for other editors, the existing `showsSidebarAtFirst` and `showsFooterAtFirst`.
 
@@ -2949,7 +2949,7 @@ The asset shelf (per workspace and shelf), the statistics overlay (per workspace
 collapse are left as they are.
 
 ## D-747 · A Properties panel shows in the states where the reference's poll passed
-**Where:** tools/xtask-drawn-rows/src/panel_visibility.rs, tools/gates/foundation/src/recorded_inventory.rs, tools/xtask-generators/src/panel_insertion_order.rs, tools/xtask-generators/src/blender_panels.rs, tools/blender-inventory/panels/properties.toml, crates/interface/src/panels/panel_state_context.rs, crates/interface/src/region/tab_layout.rs, crates/interface/src/region/properties_editor.rs, crates/hosting/src/interface_region_content/melyth_region_properties.rs, crates/interface/src/region/navigation_chrome.rs
+**Where:** tools/xtask-drawn-rows/src/panel_visibility.rs, tools/gates/foundation/src/recorded_inventory.rs, tools/xtask-generators/src/panel_insertion_order.rs, tools/xtask-generators/src/melyth_panels.rs, tools/melyth-inventory/panels/properties.toml, crates/interface/src/panels/panel_state_context.rs, crates/interface/src/region/tab_layout.rs, crates/interface/src/region/properties_editor.rs, crates/hosting/src/interface_region_content/melyth_region_properties.rs, crates/interface/src/region/navigation_chrome.rs
 
 **The defect (#659's panel half).** Every Properties panel was drawn for every object. The only
 filters were `fits_engine`, a guess from `COMPAT_ENGINES` (D-612), and a hand `skip` for View
@@ -2963,9 +2963,9 @@ Layer's Freestyle. So:
 **The rule.** `recorded.json` (D-715) holds, for every panel, the states its `poll` was run in
 and those where it passed. `PanelVisibility` turns that into a 64-bit mask over the recorded
 states, in the order they first appear. The generator emits:
-- the states as `BlenderPanelState`, one case per state (`objectLightSpot`), named by
+- the states as `MelythPanelState`, one case per state (`objectLightSpot`), named by
   `state_case_name`;
-- a `shownIn` mask on every `BlenderPanel`.
+- a `shownIn` mask on every `MelythPanel`.
 
 Two rules fill in states a panel wasn't run in:
 - **A state a panel never read follows its base.** A panel that reads no object member was run
@@ -2989,10 +2989,10 @@ Properties goes from 264 panels to 242. The masks apply only to `PROPERTIES` pan
 sidebars and popovers draw 3D-view panels whose modes the recording doesn't model, so they keep
 the full mask.
 
-**Evaluated in Swift.** `BlenderPanelContext` is a base state plus deviations.
+**Evaluated in Swift.** `MelythPanelContext` is a base state plus deviations.
 - The app builds it once from the active part and mode
   (`ActivePartPanelContext.swift`) and puts it in the environment of every editor (D-922).
-- `BlenderPanelsView` filters panels and children with one bit test per state.
+- `MelythPanelsView` filters panels and children with one bit test per state.
 - The bases are no object, mesh, camera, each light type, and empty.
 - The deviations are Edit Mode and a parent, on a mesh only, because the recording varies them
   only on the Cube. With deviations, a panel shows when every deviation's bit is set. That treats
@@ -3098,7 +3098,7 @@ menu it came from. A menu without an id has no search.
   search.
 
 ## D-790 · A mouse or action-zone row is marked by the gesture that registers it, never by its operator id
-**Where:** tools/gates/foundation/src/operator_identity.rs, tools/xtask-generators/src/blender_keymap.rs, tools/gates/operator-ids/src/operation_key_listing.rs, tools/gates/handbook/src/handbook_gate.rs, tools/blender-inventory/summarize.py, tools/blender-inventory/README.md, crates/interface/src/viewport_chrome/viewport_chrome_region.rs, crates/screen-values/src/screen_layout/area_docking.rs, crates/interface/src/screen/interface_screen.rs, crates/interface/src/screen/screen_area_tree.rs, crates/interface/src/outliner/outliner_layout.rs, crates/interface/src/outliner/outliner_pointer.rs, crates/hosting/src/ffi_outliner/melyth_outliner_snapshot/outliner_view_rows.rs, crates/interface/src/outliner/outliner_region.rs, crates/hosting/src/ffi_outliner/melyth_outliner_snapshot.rs
+**Where:** tools/gates/foundation/src/operator_identity.rs, tools/xtask-generators/src/melyth_keymap.rs, tools/gates/operator-ids/src/operation_key_listing.rs, tools/gates/handbook/src/handbook_gate.rs, tools/melyth-inventory/summarize.py, tools/melyth-inventory/README.md, crates/interface/src/viewport_chrome/viewport_chrome_region.rs, crates/screen-values/src/screen_layout/area_docking.rs, crates/interface/src/screen/interface_screen.rs, crates/interface/src/screen/screen_area_tree.rs, crates/interface/src/outliner/outliner_layout.rs, crates/interface/src/outliner/outliner_pointer.rs, crates/hosting/src/ffi_outliner/melyth_outliner_snapshot/outliner_view_rows.rs, crates/interface/src/outliner/outliner_region.rs, crates/hosting/src/ffi_outliner/melyth_outliner_snapshot.rs
 
 **The defect (#723).** `summarize.py` marked a keymap row wired when any Swift operator used the
 row's operation key, the operator id plus properties. A mouse or action-zone row is a gesture, and
@@ -3194,7 +3194,7 @@ they save the window's pixels, or the editor under the pointer, as it looks with
 Set Color Tag's items are listed in `outliner_menu_tables.rs` under the generator's ids (None is `outliner.collection_color_tag_set`, Color 01 `….color_01`), and the menu pick reads the tag back from the id's suffix, no suffix meaning `none`, so no code composes an id. The tag is set on every collection the menu targets, and the item for the clicked collection's tag is drawn checked (#669).
 
 ## D-806 · Two mesh deviations are recorded together, and a context reads the exact recorded state
-**Where:** tools/blender-inventory/record.py, tools/xtask-drawn-rows/src/panel_visibility.rs, tools/xtask-generators/src/blender_panels.rs
+**Where:** tools/melyth-inventory/record.py, tools/xtask-drawn-rows/src/panel_visibility.rs, tools/xtask-generators/src/melyth_panels.rs
 
 **The defect.** The recorder (D-715) varied one dimension at a time from the Cube, and D-747
 evaluated several deviations as independent. Both were wrong for anything that needs two
@@ -3219,9 +3219,9 @@ a Point, Sun, Spot or Area light's `Light['Light'].color` is one row with a ligh
 rather than four rows of one state each. A value is the first state's.
 
 **A context reads the exact state.**
-- The generator emits `BlenderPanelState.combined`, from each pair of single-deviation states to
+- The generator emits `MelythPanelState.combined`, from each pair of single-deviation states to
   their recorded pair, derived from the state names.
-- `BlenderPanelContext.shows` uses the base with no deviation, the single state with one, and the
+- `MelythPanelContext.shows` uses the base with no deviation, the single state with one, and the
   pair's own state with two.
 - With more than two it requires every pair to show, falling back to the two singles for an
   unrecorded pair.
@@ -3235,7 +3235,7 @@ there are more states.
 **Where:** handbook/decisions/app/swift-host.md
 
 In the reference, Show Status Bar is `Screen.show_statusbar`, so it belongs to a workspace's screen
-and is saved with the file. In live Blender 5.2.2, turning it off in Layout left the other ten
+and is saved with the file. In live Melyth 5.2.2, turning it off in Layout left the other ten
 workspaces' bars on. Every factory workspace starts with it on. It has no key.
 
 So `WorkspaceLayouts` keeps one flag per workspace id, beside the regions and layouts it already
@@ -3265,7 +3265,7 @@ to know the menu's id. So these were the menus without letters or search.
   passes its own operators (the Outliner's per-row Delete, Rename and so on), merged over the
   editor's exactly as the old `OutlinerContextMenu` merged them through a scoped registry. That view
   is gone (R-12: one way, not two).
-- **`.operatorContextMenu(menuID) { operators }`** replaces `.contextMenu { BlenderMenuContents(…) }`.
+- **`.operatorContextMenu(menuID) { operators }`** replaces `.contextMenu { MelythMenuContents(…) }`.
   It lays a `ContextClickView` over the view. The overlay claims a hit only for a right-click or a
   ⌃-click (`hitTest` reads `NSApp.currentEvent`), so left clicks, drags, drops, hovers and tooltips
   reach the view beneath as before. ⌃-click keeps the Mac convention the SwiftUI menus honoured.
@@ -3282,16 +3282,16 @@ to know the menu's id. So these were the menus without letters or search.
 
 **Left as SwiftUI menus:** the status bar's, the workspace tabs', the tool column's and the keymap
 settings' right-click menus are Melyth's own lists, not generated reference menus. The Properties
-panels' and the Outliner header's pulldowns (`BlenderMenuContents` in a `Menu`) are buttons, not
+panels' and the Outliner header's pulldowns (`MelythMenuContents` in a `Menu`) are buttons, not
 right-click menus.
 
-## D-780 · One number field: its drag is Blender's arithmetic in a pure value, its events a small AppKit view
+## D-780 · One number field: its drag is Melyth's arithmetic in a pure value, its events a small AppKit view
 **Where:** crates/screen-values/src/number_drag.rs, crates/interface/src/interface_widgets/number_drag.rs
 
 The second slice of #630. Every number field in Melyth was a plain `TextField`. None of them dragged,
 stepped, scrolled or knew its limits, and each call site chose its own rules.
 
-**The arithmetic, read from Blender 5.2.2's source** (`interface_handlers.cc`, `interface.cc`,
+**The arithmetic, read from Melyth 5.2.2's source** (`interface_handlers.cc`, `interface.cc`,
 `blenkernel/intern/unit.cc`), lives in `NumberDrag` and `NumberSpec`, pure values that
 MelythEngineClientChecks tests:
 - **Threshold.** Movement under 3 pt is ignored. When it is crossed, the press point moves there, so
@@ -3355,7 +3355,7 @@ copies region flags on a split inside `WorkspaceLayouts`, which `MelythEngineCli
 Statistics stays per workspace.
 
 ## D-795 · A Properties panel's rows are the ones its draw recorded, each with the states it shows in
-**Where:** tools/xtask-generators/src/recorded_rows.rs, tools/gates/foundation/src/recorded_inventory.rs, tools/xtask-drawn-rows/src/panel_visibility.rs, tools/xtask-generators/src/blender_panels.rs, tools/xtask-generators/src/blender_menus.rs, tools/blender-inventory/record.py
+**Where:** tools/xtask-generators/src/recorded_rows.rs, tools/gates/foundation/src/recorded_inventory.rs, tools/xtask-drawn-rows/src/panel_visibility.rs, tools/xtask-generators/src/melyth_panels.rs, tools/xtask-generators/src/melyth_menus.rs, tools/melyth-inventory/record.py
 
 **The defect (#749 step 2, #659's row half).** A Properties panel's rows came from `extract.py`'s
 text reading of its `draw`, every branch at once. So:
@@ -3380,8 +3380,8 @@ text reading of its `draw`, every branch at once. So:
   two entries merge (the same operation, or a property with the same title), their masks are
   OR-ed. Menus call it with full masks and are byte-identical.
 - **Masks reach Swift only where needed.** A panel whose rows all show in every state emits
-  nothing new. Otherwise it emits `itemsShownIn` beside its items (`BlenderPanel.itemsShownIn`,
-  empty by default). `BlenderPanelContext.shown` filters rows with the panel's own rule, then
+  nothing new. Otherwise it emits `itemsShownIn` beside its items (`MelythPanel.itemsShownIn`,
+  empty by default). `MelythPanelContext.shown` filters rows with the panel's own rule, then
   drops separators left at an edge or doubled.
 
 **What the recorder gained for it:**
@@ -3454,9 +3454,9 @@ maps.
 **Where:** crates/hosting/src/ffi_viewport_chrome/melyth_viewport_chrome_snapshot/melyth_viewport_tool_header_glue.rs, crates/interface/src/viewport_chrome/tool_header_layout.rs, crates/interface/src/window_bars/status_bar_layout.rs, crates/interface/src/window_bars/melyth_window_bars_snapshot.rs
 
 **The reference** draws a Drag popover after a tool's own settings when the tool has a fallback
-(`ToolSelectPanelHelper.draw_active_tool_header`, `bl_ui/space_toolsystem_common.py`). Its list is
+(`ToolSelectPanelHelper.draw_active_tool_header`, `mel_ui/space_toolsystem_common.py`). Its list is
 the selection group, Tweak, Select Box, Select Circle and Select Lasso, and a pick runs
-`wm.tool_set_by_id(as_fallback=True)`. Measured live (Blender 5.2.2): after choosing Lasso with Move
+`wm.tool_set_by_id(as_fallback=True)`. Measured live (Melyth 5.2.2): after choosing Lasso with Move
 active, Rotate and Move again both read Lasso, and switching to the Circle select tool and back left
 it at Lasso. So it is one value for the transform tools, not one per tool, and choosing a select tool
 does not change it. The factory value is Select Box.
@@ -3494,7 +3494,7 @@ views keep ⌘0–⌘7 and ⌃0–⌃5 set the subdivision level. The rule is ge
 to the reference wherever the reference speaks. (#125)
 
 ## D-827 · The 3D view's toolbar is a region: it lays out by width and scrolls when the area is short
-**Where:** crates/screen/src/workspace/toolbar_layout.rs, crates/interface/src/viewport_chrome/tool_column_layout.rs, crates/interface/src/image_editor/tool_column.rs, crates/screen-values/src/screen_layout/region_drag.rs, crates/interface/src/viewport_chrome/blender_tool_tables.rs, crates/interface/src/viewport_chrome/viewport_chrome_region.rs
+**Where:** crates/screen/src/workspace/toolbar_layout.rs, crates/interface/src/viewport_chrome/tool_column_layout.rs, crates/interface/src/image_editor/tool_column.rs, crates/screen-values/src/screen_layout/region_drag.rs, crates/interface/src/viewport_chrome/melyth_tool_tables.rs, crates/interface/src/viewport_chrome/viewport_chrome_region.rs
 
 The Rust tool column (`tool_column_layout.rs`) is one column of 32-point icon buttons at a fixed width: it does not switch to two columns or names by width, has no drag edge, and drops the tools that do not fit a short area instead of scrolling. `ToolbarLayout` (crates/screen/src/workspace/toolbar_layout.rs) still holds the reference's width thresholds. (#605)
 
@@ -3517,7 +3517,7 @@ fields send `set_cursor`, which is not an undo step, and the app settings (Focal
 Scale) assign directly. The redo panel re-runs the last operation on each change, as the reference's
 panel re-executes its operator.
 
-**Steps and limits, read headless from Blender 5.2.2's RNA,** then converted for units as
+**Steps and limits, read headless from Melyth 5.2.2's RNA,** then converted for units as
 `get_but_step_unit` does. In Melyth's display units, a field moves `0.01 × step` per point:
 - Object location: step 1, unbounded. Rotation: step 100, an angle. Scale: step 1, unbounded.
 - 3D cursor location: step 10, soft ±10,000 m. Rotation: as the object's.
@@ -3558,11 +3558,11 @@ the header's own issues (#91, #91, #121). Their keys show in search and `list_op
 nothing until those land.
 
 ## D-846 · A panel's `draw_header` rows are its header; an empty text takes its heading or its label
-**Where:** tools/xtask-generators/src/recorded_rows.rs, tools/xtask-generators/src/blender_panels.rs, tools/xtask-generators/src/blender_menus.rs, crates/interface/src/region/tab_layout.rs, crates/interface/src/panels/panel_tables.rs, crates/interface/src/layout/panel_placement.rs
+**Where:** tools/xtask-generators/src/recorded_rows.rs, tools/xtask-generators/src/melyth_panels.rs, tools/xtask-generators/src/melyth_menus.rs, crates/interface/src/region/tab_layout.rs, crates/interface/src/panels/panel_tables.rs, crates/interface/src/layout/panel_placement.rs
 
 **The defect (#654).**
 - A header checkbox (`draw_header` → `prop(…, text="")`) arrived as a body property with an
-  empty title, and `BlenderPanelRow` drew an empty-title property as nothing. That hid Depth of
+  empty title, and `MelythPanelRow` drew an empty-title property as nothing. That hid Depth of
   Field, Shadow, Custom Distance, Safe Areas, Motion Blur, Simplify, Freestyle and the rest:
   not even shown disabled with an issue (R-7).
 - A body row titled by its column's `heading=` was dropped the same way, Light's Temperature
@@ -3570,12 +3570,12 @@ nothing until those land.
 
 **The rule.**
 - **Slots stay separate.** `recorded_rows::panel_items` returns the `draw_header` rows as the
-  header and `draw_header_preset` plus `draw` as the body. `BlenderPanel.header` (empty by
+  header and `draw_header_preset` plus `draw` as the body. `MelythPanel.header` (empty by
   default) carries them.
   `CollapsiblePanel` takes a header view drawn left of the title, as the reference's
   `labelofs` places it. The title keeps the disclosure tap, so a header checkbox never folds
   the panel.
-  - `BlenderPanelHeader` draws a toggle there as a checkbox: disabled until its feature is
+  - `MelythPanelHeader` draws a toggle there as a checkbox: disabled until its feature is
     wired, with "<label> arrives with #N" as its tooltip and the label as its accessibility
     label. Any other header row draws as a row.
 - **No property without a title.** A property with `text=""` takes its column's pending
@@ -3615,7 +3615,7 @@ F2 runs `menu.TOPBAR_PT_name` (`RenameActiveItem`), which takes what to rename f
 
 **The reference's header has one control.** `draw_xform_template` draws the orientation with
 `prop_with_popover(orient_slot, "type", panel="VIEW3D_PT_transform_orientations")`
-(`bl_ui/space_view3d.py:725`), which turns the enum's button into one that opens the panel
+(`mel_ui/space_view3d.py:725`), which turns the enum's button into one that opens the panel
 (`interface_layout.cc:2431-2435`). Melyth had a menu and a separate chevron beside it, so it is now
 one `HeaderPopover` with the orientation's name.
 
@@ -3652,7 +3652,7 @@ and Scale toggles stay greyed with #121. (#625)
 gesture, not a drag. Melyth's keys did nothing.
 
 **The reference's behaviour, from its source** (`wm_gesture_ops.cc`, the "Gesture Box" and "View3D
-Gesture Circle" modal maps in `blender_default.py`, 5.2):
+Gesture Circle" modal maps in `melyth_default.py`, 5.2):
 - **Box:** a left press begins it and the release selects. ⇧-left and middle release deselect.
   Esc or a right press cancels. The operator ends after one box.
 - **Circle:** a left press paints a selection and ⇧-left or middle paints a deselection, while a
@@ -3684,7 +3684,7 @@ objects by their origin rather than their geometry". Melyth's click had one quer
 wire under the pixel, so ⌘-click was a plain click (#591).
 
 **The query** is `origin_part_near`, beside the origin projection Lasso and Circle already use
-(D-735). It follows `mouse_select_object_center` in Blender 5.2.2's `view3d_select.cc`:
+(D-735). It follows `mouse_select_object_center` in Melyth 5.2.2's `view3d_select.cc`:
 - every pickable object's origin, projected as its dot is drawn;
 - points behind the camera or outside the view are dropped (`V3D_PROJ_TEST_CLIP_DEFAULT`);
 - the distance is Manhattan;
@@ -3705,7 +3705,7 @@ A gizmo press still wins first. A miss changes nothing: the ⌘ rows in the refe
 does nothing; the reference's `object` flag there is a later slice of #125.
 
 ## D-848 · A preset menu or popover lists the presets its draw recorded, and `draw_header_preset` ends the header
-**Where:** tools/xtask-generators/src/recorded_rows.rs, tools/gates/foundation/src/recorded_inventory.rs, tools/xtask-generators/src/blender_panels.rs, crates/interface/src/region/tab_layout.rs, crates/interface/src/panels/panel_tables.rs, crates/interface/src/layout/panel_placement.rs
+**Where:** tools/xtask-generators/src/recorded_rows.rs, tools/gates/foundation/src/recorded_inventory.rs, tools/xtask-generators/src/melyth_panels.rs, crates/interface/src/region/tab_layout.rs, crates/interface/src/panels/panel_tables.rs, crates/interface/src/layout/panel_placement.rs
 
 **The defect (#655).**
 - Panel headers had no presets button. `draw_header_preset` calls the inherited
@@ -3725,10 +3725,10 @@ does nothing; the reference's `object` flag there is a later slice of #125.
     its symbol.
 
   Nothing restates a preset name. `RecordedClass` gains `label` for the title.
-- **`draw_header_preset` is its own slot.** `PanelRows.preset` → `BlenderPanel.preset` →
+- **`draw_header_preset` is its own slot.** `PanelRows.preset` → `MelythPanel.preset` →
   `CollapsiblePanel`'s trailing view, at the header's right end, as the reference's
   `area.cc:3107-3125` places it.
-  - `BlenderPanelHeader` draws an icon-only choices item as a borderless icon menu, with the
+  - `MelythPanelHeader` draws an icon-only choices item as a borderless icon menu, with the
     presets disabled and their issue in the tooltip.
   - White Balance's eyedropper, also drawn in `draw_header_preset`, sits beside it.
 - **Frame Rate** is the body's `menu(RENDER_MT_framerate_presets, text="24 fps")`, so it is
@@ -3749,7 +3749,7 @@ Applying one needs each preset's assignments as data, which a later recorder sli
 
 #677. The Outliner listed an excluded collection's objects as if it were included, only dimmed. The
 reference's View Layer display (`editors/space_outliner/tree/tree_display_view_layer.cc`,
-Blender 5.2.2) builds the rows like this:
+Melyth 5.2.2) builds the rows like this:
 - `add_layer_collections_recursive` adds each child collection's row, then its objects only
   `if (!exclude && show_objects_)`. An excluded collection keeps its row, unchecked, and its child
   collections' rows. Its own objects are not listed.
@@ -3856,7 +3856,7 @@ into navigation at once, so an ⌥-click did nothing, and its picks answered onl
 begins only past the drag threshold (3 pt, D-471), so D-218's ⌥-drag orbit is unchanged. A release
 within the threshold is a click, and opens the menu.
 
-**What is listed** follows `ed_object_select_pick` and `object_mouse_select_menu` in Blender 5.2.2's
+**What is listed** follows `ed_object_select_pick` and `object_mouse_select_menu` in Melyth 5.2.2's
 `view3d_select.cc`:
 - every pickable, drawn object whose geometry overlaps a square around the pointer, **with no depth
   test**, so an object hidden behind another is listed too (the reference's PICK_ALL clears depth
@@ -3909,7 +3909,7 @@ a CLICK_DRAG binding does, and the press neither opens the context menu nor pans
 `AreaNode.swappingAreas` exchanges two leaves, id and editor together, so each area's per-area state goes with its contents and the split fractions stay; `WorkspaceLayouts.swapAreas` applies it. Nothing in the window starts it from a corner now: the Rust-drawn screen has no corner zones, so the ⌃-corner drag is gone. (#609)
 
 ## D-888 · A numpad row is the keypad character with the numpad modifier, and a keypad-only operator keeps its typable fallback
-**Where:** tools/xtask-generators/src/blender_keymap.rs, crates/actions/src/keymap/blender_keymap_tables.rs, crates/actions/src/keymap/keymap_binding.rs, crates/interface/src/app_windows/preferences_pages/keymap_page.rs
+**Where:** tools/xtask-generators/src/melyth_keymap.rs, crates/actions/src/keymap/melyth_keymap_tables.rs, crates/actions/src/keymap/keymap_binding.rs, crates/interface/src/app_windows/preferences_pages/keymap_page.rs
 
 **The defect (#723's addendum).** `swift_key` knew no `NUMPAD_*` type, so the generator dropped
 all 235 numpad rows, the numpad views, numpad +/− zoom and numpad . among them. A keypad digit
@@ -3939,7 +3939,7 @@ then ran the top row's binding, which the reference keeps apart.
   that role.
 
 **Proved by:**
-- a `blender_keymap` test: numpad rows carry the keypad character and `numpad`, and the top row's 1
+- a `melyth_keymap` test: numpad rows carry the keypad character and `numpad`, and the top row's 1
   stays apart;
 - `MelythWorkspaceChecks`:
   - Numpad 1 is Front View, labelled "Numpad 1", never a menu key equivalent;
@@ -4024,7 +4024,7 @@ nothing, since transforms are `placements`. Children are grouped once (#561, D-5
 list. Opening or closing a row writes one key. Nothing runs while idle.
 
 ## D-885 · A row is its property, and two titles merge only as arms of one `if`
-**Where:** tools/blender-inventory/extract.py, tools/xtask-generators/src/blender_menus.rs, tools/blender-inventory/README.md
+**Where:** tools/melyth-inventory/extract.py, tools/xtask-generators/src/melyth_menus.rs, tools/melyth-inventory/README.md
 
 **The defect (#739).** For the panels and menus still generated from `extract.py`'s inventory,
 `entries_with_masks` dropped a property row whenever an earlier row had the same display title.
@@ -4056,7 +4056,7 @@ branch data, so it also swallowed rows drawn together:
   equirectangular camera under Cycles.
 
 **Proved by:**
-- `blender_menus` tests: rows drawn together keep both titles; an empty text takes its label; two
+- `melyth_menus` tests: rows drawn together keep both titles; an empty text takes its label; two
   arms of one `if` keep the first; one property in two arms is one row;
 - `MelythWorkspaceChecks`: Output has `pixel_aspect_y`, Snapping both Rotation Increments, and
   Shading both cavities' Ridge and Valley.
@@ -4096,7 +4096,7 @@ own files, one action and so one undo step (D-821). `PointerMenu.popUp` is now p
 can open it. (#606)
 
 ## D-896 · A double-tapped key runs the reference's double-click row, and a third tap starts over
-**Where:** tools/xtask-generators/src/blender_keymap.rs, crates/actions/src/keymap/blender_keymap_tables.rs, crates/actions/src/keymap/keymap_binding.rs
+**Where:** tools/xtask-generators/src/melyth_keymap.rs, crates/actions/src/keymap/melyth_keymap_tables.rs, crates/actions/src/keymap/keymap_binding.rs
 
 **Why (#723).** The reference binds 29 keyboard rows to a double click, and every one is A, running
 its editor's Select None. So A selects everything, and A again at once deselects it. The generator
@@ -4131,7 +4131,7 @@ a single press again.
   otherwise paired a press 4.9 s late, so the check's late press now waits past the setting.
 
 **Proved by:**
-- a `blender_keymap` test: a double-click A row is the key with `double` beside its single press. It
+- a `melyth_keymap` test: a double-click A row is the key with `double` beside its single press. It
   fails without the change.
 - `MelythWorkspaceChecks`:
   - A, A, A, then a late A runs Select All, Select None, Select All, Select All, and untimed presses
@@ -4145,7 +4145,7 @@ a single press again.
   editors' select operators.
 
 ## D-890 · A `wm.call_menu` row is a submenu, and the menus Properties reaches come from the recording
-**Where:** tools/xtask-generators/src/blender_menus.rs, tools/gates/foundation/src/inventory.rs, tools/xtask-generators/src/recorded_rows.rs, tools/xtask-generators/src/blender_panels.rs, tools/xtask-generators/src/blender_keymap.rs, tools/gates/operator-ids/src/operation_key_listing.rs, crates/modifiers/src/project_modifier_settings/modifier_add_operators.rs, crates/interface/src/panels/stack_panels.rs
+**Where:** tools/xtask-generators/src/melyth_menus.rs, tools/gates/foundation/src/inventory.rs, tools/xtask-generators/src/recorded_rows.rs, tools/xtask-generators/src/melyth_panels.rs, tools/xtask-generators/src/melyth_keymap.rs, tools/gates/operator-ids/src/operation_key_listing.rs, crates/modifiers/src/project_modifier_settings/modifier_add_operators.rs, crates/interface/src/panels/stack_panels.rs
 
 **The defect (#666).** Modifiers ▸ Add Modifier was a dead disabled button:
 - The reference draws `operator("wm.call_menu", text="Add Modifier").name = "OBJECT_MT_modifier_add"`.
@@ -4175,7 +4175,7 @@ D-135's claim that Add Modifier lists every modifier stopped being true at #277.
   public method. Opening a menu is UI state, not a session action (R-5); adding a modifier is,
   when #131 brings the stack.
 - **No module cycle.** The inventory types moved to their own module, `inventory`, which
-  `blender_menus` and `recorded_rows` both use (R-1).
+  `melyth_menus` and `recorded_rows` both use (R-1).
 
 **Proved by** `MelythWorkspaceChecks`:
 - Add Modifier opens `OBJECT_MT_modifier_add`;
@@ -4188,14 +4188,14 @@ D-135's claim that Add Modifier lists every modifier stopped being true at #277.
   their key.
 
 ## D-895 · Every pointer row is a generated table row, from the recorded keymap alone
-**Where:** tools/xtask-generators/src/blender_keymap.rs, tools/gates/handbook/src/handbook_gate.rs, crates/actions/src/keymap/blender_keymap_tables.rs, crates/actions/src/keymap/pointer_binding.rs, crates/actions/src/keymap/keymap_binding.rs, crates/interface/src/app_windows/preferences_pages/keymap_page.rs
+**Where:** tools/xtask-generators/src/melyth_keymap.rs, tools/gates/handbook/src/handbook_gate.rs, crates/actions/src/keymap/melyth_keymap_tables.rs, crates/actions/src/keymap/pointer_binding.rs, crates/actions/src/keymap/keymap_binding.rs, crates/interface/src/app_windows/preferences_pages/keymap_page.rs
 
 **Why (#723, for #579).** The status bar (#579) needs, for the tool and region under the pointer,
 each mouse row's button, value, modifiers and title. Settings ▸ Keymap listed no mouse, trackpad
 or area-corner binding at all. Both read one table.
 
 **The table.**
-- `cargo xtask blender-keymap` writes `BlenderKeymap.pointerTable` beside the keyboard table, as
+- `cargo xtask melyth-keymap` writes `BlenderKeymap.pointerTable` beside the keyboard table, as
   text parsed once on first use (D-179's form).
 - It holds every active mouse, wheel, trackpad, action-zone and NDOF row of every keymap that
   isn't a modal map, the `… Tool: …` keymaps included: 1,162 rows.
@@ -4207,10 +4207,10 @@ registers each row. That made every new `implementedPointerRows` line a reason t
 table, or the drift check fails. That coupling was dropped:
 - registrations stay where they are, checked by `cargo xtask handbook` and summarised by
   `summarize.py`;
-- the table changes only when `handbook/blender/keymaps.json` does.
+- the table changes only when `handbook/melyth/keymaps.json` does.
 
 Adding a gesture is still one registration line, and adding a key the reference has needs nothing.
-`known_pointer_row_keys` moved to `blender_keymap`, which owns the keymap types, so
+`known_pointer_row_keys` moved to `melyth_keymap`, which owns the keymap types, so
 `pointer_row_registrations` depends on nothing generated.
 
 **In the app.**
@@ -4220,7 +4220,7 @@ Adding a gesture is still one registration line, and adding a key the reference 
   matches them.
 
 **Proved by:**
-- a `blender_keymap` test: a pointer row carries its key, event, modifiers and title, while keyboard
+- a `melyth_keymap` test: a pointer row carries its key, event, modifiers and title, while keyboard
   rows and modal maps stay out;
 - `MelythWorkspaceChecks`: the table parses 1,162 rows, Set 3D Cursor reads "⇧Right Press", and
   the Select Box tool's drag rows are there.
@@ -4230,7 +4230,7 @@ Adding a gesture is still one registration line, and adding a key the reference 
 - #579 builds the status bar's hints on this table.
 
 ## D-898 · A recorded row keeps every fact that tells its event apart, and a pointer row's key holds them
-**Where:** tools/blender-inventory/keymaps.py, tools/gates/foundation/src/operator_identity.rs, tools/xtask-generators/src/blender_keymap.rs, crates/actions/src/keymap/blender_keymap_tables.rs
+**Where:** tools/melyth-inventory/keymaps.py, tools/gates/foundation/src/operator_identity.rs, tools/xtask-generators/src/melyth_keymap.rs, crates/actions/src/keymap/melyth_keymap_tables.rs
 
 **Why (#723, last slice).** `keymaps.py` recorded a row's modifiers only as held (`== 1`). It
 dropped four facts about the event:
@@ -4254,7 +4254,7 @@ A gesture registering one of them would also have marked its twin ✓.
   - `any: true`.
   - `direction`, unless `ANY`.
   - `key_modifier`, unless `NONE`.
-- It was re-run in the live Blender 5.2.2: 280 keymaps, 3,913 rows.
+- It was re-run in the live Melyth 5.2.2: 280 keymaps, 3,913 rows.
 
 **The key.** `pointer_row_key` appends the facts after the held modifiers, in one order:
 - the optional modifiers as `optional_ctrl` … in `MODIFIER_ORDER`;
@@ -4281,7 +4281,7 @@ show a direction or an optional modifier yet. Settings ▸ Keymap tells the four
 rows apart by their titles.
 
 ## D-916 · A pointer row says whether its operator is internal, and each keymap names its space and region
-**Where:** tools/blender-inventory/operators.py, handbook/blender/operators.json, tools/gates/foundation/src/operator_identity.rs, tools/xtask-generators/src/blender_keymap.rs, crates/actions/src/keymap/blender_keymap_tables.rs, crates/actions/src/keymap/pointer_binding.rs
+**Where:** tools/melyth-inventory/operators.py, handbook/melyth/operators.json, tools/gates/foundation/src/operator_identity.rs, tools/xtask-generators/src/melyth_keymap.rs, crates/actions/src/keymap/melyth_keymap_tables.rs, crates/actions/src/keymap/pointer_binding.rs
 
 **Why (#723, asked for by #579).** The reference builds its status bar hints with
 `WM_window_cursor_keymap_status_refresh`. For each button and action, it takes the first matching
@@ -4293,9 +4293,9 @@ window or screen one needs each keymap's space and region, which `keymaps.json` 
 #579's lane offered to add the columns itself. One lane owns the generator, so it was done here.
 
 **The recording.**
-- `operators.py` writes `internal: true` for every operator whose `bl_options` holds `INTERNAL`,
+- `operators.py` writes `internal: true` for every operator whose `mel_options` holds `INTERNAL`,
   and only for those.
-- It was re-run in the live Blender 5.2.2. 257 of 2,651 operators are internal, and nothing else in
+- It was re-run in the live Melyth 5.2.2. 257 of 2,651 operators are internal, and nothing else in
   `operators.json` moved.
 - `OperatorFacts` holds the set, and `is_internal` takes either id form.
 
@@ -4308,7 +4308,7 @@ window or screen one needs each keymap's space and region, which `keymaps.json` 
 
 **Proved by:**
 - an `operator_identity` test: internal by the recorded flag, in either id form;
-- a `blender_keymap` test: a pointer row's internal column, and a keymap listed once in
+- a `melyth_keymap` test: a pointer row's internal column, and a keymap listed once in
   `keymapScopes` while modal maps stay out;
 - `MelythWorkspaceChecks`: the area-corner press is internal and in a windowless keymap, while 3D
   view select is neither and lives in the 3D view's window region.
@@ -4327,12 +4327,12 @@ A press on a panel's header toggles it: `panel_placement` gives each header a `T
 `OperatorRegistry` still asks `PanelStates.togglePanelUnderPointer` before the keymap, so A, or Return over a header, would toggle the panel under the pointer, but only the workspace checks report panels to it. The Rust-drawn regions don't, so in the app A and Return keep their keymap meaning over panels.
 
 ## D-926 · A tool group opens its flyout on a 0.2 s hold or a 3 pt drag, and shows the member used last
-**Where:** crates/interface/src/viewport_chrome/tool_column_layout.rs, crates/interface/src/image_editor/tool_column.rs, crates/interface/src/viewport_chrome/viewport_chrome_region.rs, crates/screen/src/workspace/tool_press.rs, crates/interface/src/viewport_chrome/blender_tool_tables.rs
+**Where:** crates/interface/src/viewport_chrome/tool_column_layout.rs, crates/interface/src/image_editor/tool_column.rs, crates/interface/src/viewport_chrome/viewport_chrome_region.rs, crates/screen/src/workspace/tool_press.rs, crates/interface/src/viewport_chrome/melyth_tool_tables.rs
 
 In the Rust tool column (`tool_column_layout.rs`) a group's button shows the active member, else the member remembered for the group, else its head; a press on its 10-point corner marker opens the members, with their icons, as a region menu. `ToolPress` (0.2 s hold, 3 pt drag) remains in crates/screen/src/workspace/tool_press.rs but the column does not use it. (#603)
 
 ## D-922 · A 3D view panel shows only in the modes the reference draws it, and the recording covers every mode Melyth has
-**Where:** tools/blender-inventory/record.py, tools/xtask-generators/src/blender_panels.rs, crates/interface/src/viewport_chrome/popover_transform.rs, crates/interface/src/viewport_chrome/viewport_popup.rs, crates/interface/src/region/properties_editor.rs, crates/hosting/src/interface_region_content/melyth_region_properties.rs, crates/interface/src/region/navigation_chrome.rs
+**Where:** tools/melyth-inventory/record.py, tools/xtask-generators/src/melyth_panels.rs, crates/interface/src/viewport_chrome/popover_transform.rs, crates/interface/src/viewport_chrome/viewport_popup.rs, crates/interface/src/region/properties_editor.rs, crates/hosting/src/interface_region_content/melyth_region_properties.rs, crates/interface/src/region/navigation_chrome.rs
 
 **Why (#749 step 2).** Only Properties panels took their visibility from the recording. Every 3D
 view panel was shown in every state:
@@ -4451,7 +4451,7 @@ re-read when the app becomes active, since a key released in another app sends M
 
 **Alternatives.** An interim hand table keyed on (editor, region, tool, modifiers) restated keymap
 data (R-9) and was declined while #723 was open. A per-context poll table generated from a
-background Blender run would cover polls fully, but the pointer-position polls cannot be captured
+background Melyth run would cover polls fully, but the pointer-position polls cannot be captured
 that way, and three operators did not justify it.
 
 ## D-950 · A right-click on an Outliner row selects it first, as the reference does, so its menu acts on what is shown selected
@@ -4461,7 +4461,7 @@ that way, and three operators did not justify it.
 shown selected, while the 3D view still showed the old selection.
 
 **The reference** (`do_outliner_operation_event` in `editors/space_outliner/outliner_tools.cc`,
-Blender 5.2.2) calls `outliner_item_select` with ACTIVATE and SELECT, and EXTEND when the row is
+Melyth 5.2.2) calls `outliner_item_select` with ACTIVATE and SELECT, and EXTEND when the row is
 already selected, before it opens the menu:
 - on an unselected row it replaces the selection with that row and makes it active;
 - on a selected row it keeps the whole selection and makes the row active;
@@ -4482,7 +4482,7 @@ selection is #671's next step, after the selection-wide delete (#668) lands.
 **Cost.** One action per right-click, selection-only, and none on the active row.
 
 ## D-968 · A 3D view panel's rows come from the recording, apart from the brush panels
-**Where:** tools/xtask-generators/src/blender_panels.rs
+**Where:** tools/xtask-generators/src/melyth_panels.rs
 
 **Why (#749 step 2, #623).** D-922 gave 3D view panels their recorded masks but kept `extract.py`'s
 rows. Those rows are the text reader's guesses:
@@ -4537,7 +4537,7 @@ brush from the asset shelf. They keep `extract.py`'s rows until the recording va
 The first slice of #651. The tab column drew all fifteen tabs always. A camera's Modifiers tab said "not
 a mesh", and Material, Particles and the rest drew mesh panels for any object.
 
-**Which tabs,** from Blender 5.2.2 (`buttons_context_compute`, `ED_buttons_tabs_list`):
+**Which tabs,** from Melyth 5.2.2 (`buttons_context_compute`, `ED_buttons_tabs_list`):
 - Tool, Render, Output, View Layer, Scene and World always show.
 - Collection shows only when a collection other than the Scene Collection is active.
 - Object, Physics, Constraints and Data show for any active object.
@@ -4576,7 +4576,7 @@ meshes. The "not a mesh" text is gone, since cameras and lights no longer get th
 **Where:** crates/actions/src/outliner_view/outliner_rows.rs, crates/actions/src/outliner_view/outliner_replies.rs, crates/interface/src/outliner/outliner_region.rs, crates/interface/src/outliner/outliner_layout.rs, crates/hosting/src/ffi_outliner/melyth_outliner_snapshot.rs
 
 #675, step 1 of what #757's flat rows left. The reference (`outliner.item_openclose` in
-`editors/space_outliner/outliner_edit.cc`, Blender 5.2.2; Outliner keymap: click `all=False`, ⇧-click
+`editors/space_outliner/outliner_edit.cc`, Melyth 5.2.2; Outliner keymap: click `all=False`, ⇧-click
 `all=True`):
 - only an element with children opens or closes, and the Scene Collection never collapses;
 - **⇧-click** opens if the element or anything in its subtree is closed, and otherwise closes, and
@@ -4639,7 +4639,7 @@ their names stop being restated.
 
 **Shared keymaps stay a short hand list.** The keymaps of space `EMPTY` are attached in C by the
 region's `keymapflag` (`ed_default_handlers`, area.cc) or its `init`, and cannot be derived. Each
-space's main region, Blender 5.2's source:
+space's main region, Melyth 5.2's source:
 - `ED_KEYMAP_VIEW2D` adds View2D: Outliner, Node, File Browser, Info, Spreadsheet, Console, and
   the animation editors;
 - `ED_KEYMAP_ANIMATION` adds Markers, Time Scrub and Animation: Dope Sheet/Timeline, Graph, NLA,
@@ -4668,7 +4668,7 @@ was. The File Browser's navigation buttons, ⌃Tab between the Dope Sheet and Gr
 Spreadsheet Home need operators and are #687's later slices.
 
 ## D-969 · A 3D view menu's rows come from the recording, each shown only where the reference draws it
-**Where:** tools/blender-inventory/record.py, tools/blender-inventory/editors/viewport.toml, tools/xtask-generators/src/recorded_rows.rs, tools/xtask-generators/src/blender_menus.rs, tools/xtask-generators/src/blender_panels.rs, tools/gates/foundation/src/operator_identity.rs, tools/xtask-drawn-rows/src/panel_visibility.rs
+**Where:** tools/melyth-inventory/record.py, tools/melyth-inventory/editors/viewport.toml, tools/xtask-generators/src/recorded_rows.rs, tools/xtask-generators/src/melyth_menus.rs, tools/xtask-generators/src/melyth_panels.rs, tools/gates/foundation/src/operator_identity.rs, tools/xtask-drawn-rows/src/panel_visibility.rs
 
 **Why (#749, #598).** Menus came from `extract.py`, which flattens every branch. With the Cube
 active, the Object context menu listed:
@@ -4709,7 +4709,7 @@ Only menus reached from Properties used the recording, and they dropped its mask
 **The generator.**
 - Menus recorded in `VIEW_3D`, plus every menu reached from a Properties panel, take recorded rows
   with masks.
-- `BlenderMenu` gains `itemsShownIn`.
+- `MelythMenu` gains `itemsShownIn`.
 - Outliner, Timeline, Top Bar and other editors' menus keep `extract.py`'s rows until their context
   (#682) is recorded.
 - `viewport.toml`'s hand-typed `[runtime_menus]` are deleted: the shading, orientation, pivot,
@@ -4717,8 +4717,8 @@ Only menus reached from Properties used the recording, and they dropped its mask
   nothing. `topbar.toml` keeps its one entry, File ▸ New, until the Top Bar's menus are recorded.
 
 **Swift.**
-- `BlenderPanelContext.shownItems(of:)` filters a menu with the same code as a panel.
-- AppKit menus fill outside SwiftUI's environment, so they read `BlenderPanelContext.active`. The
+- `MelythPanelContext.shownItems(of:)` filters a menu with the same code as a panel.
+- AppKit menus fill outside SwiftUI's environment, so they read `MelythPanelContext.active`. The
   app points it at the active part and mode once (`follow`).
 - SwiftUI menus read the environment.
 
@@ -4735,7 +4735,7 @@ draws it. No row
 Melyth wires is lost: Add ▸ Camera now matches `object.camera_add`, which Melyth wires.
 
 **Pair order (#875).** `combined` listed a pair's singles in the order of the state's name, while
-`BlenderPanelContext` looks a pair up sorted by raw value. `select=edge,mode=edit` therefore never
+`MelythPanelContext` looks a pair up sorted by raw value. `select=edge,mode=edit` therefore never
 matched, and fell back to its two singles. `combinations` now sorts the singles by state order, as the
 lookup does. A `panel_visibility` test covers it, and fails without the sort.
 
@@ -4752,12 +4752,12 @@ neither in the other.
   column. Edge-only and face-only reach the context from `meshSelectMode`.
 
 ## D-970 · An Outliner menu shows only what the reference draws for its display mode
-**Where:** tools/blender-inventory/record.py, tools/xtask-generators/src/blender_menus.rs, crates/hosting/src/ffi_outliner/melyth_outliner_snapshot/outliner_menus.rs, crates/interface/src/outliner/outliner_menu_tables.rs
+**Where:** tools/melyth-inventory/record.py, tools/xtask-generators/src/melyth_menus.rs, crates/hosting/src/ffi_outliner/melyth_outliner_snapshot/outliner_menus.rs, crates/interface/src/outliner/outliner_menu_tables.rs
 
 The Outliner's menus are fixed tables in `outliner_menu_tables.rs`, not filtered by the recorded per-display-mode states: which menu opens depends only on the clicked row's kind (`OutlinerPopup::for_row`), every listed item is shown, and `is_available` disables the ones that would change nothing for the targets, with arriving items disabled.
 
 ## D-998 · An operator reads its description from a generated table of the operators the interface names
-**Where:** tools/blender-inventory/operators.py, handbook/blender/operators.json, tools/gates/foundation/src/operator_identity.rs, tools/xtask-generators/src/operator_descriptions.rs, tools/xtask/src/main.rs, tools/xtask/src/gate_run/run_order.rs
+**Where:** tools/melyth-inventory/operators.py, handbook/melyth/operators.json, tools/gates/foundation/src/operator_identity.rs, tools/xtask-generators/src/operator_descriptions.rs, tools/xtask/src/main.rs, tools/xtask/src/gate_run/run_order.rs
 
 **Why (#865, #933).** A tooltip that names an operator shows its description, for example on a menu
 item (#577) or a gizmo handle (#459): Scale reads "Scale (resize) selected items". The descriptions
@@ -4799,7 +4799,7 @@ menu, a double-click on a collection did nothing, and F2 had no operator. The ob
 `count: 2` double-tap sat ahead of its single tap, so SwiftUI held every plain click until the
 double-click interval had passed.
 
-**The reference** (`outliner.item_rename` in `editors/space_outliner/outliner_edit.cc`, Blender
+**The reference** (`outliner.item_rename` in `editors/space_outliner/outliner_edit.cc`, Melyth
 5.2.2): a double-click renames the row under the pointer only when over its name; elsewhere it
 passes through, and on the icon it is #672's recursive select. F2 (`use_active`) renames the active
 element and scrolls it into view. Every element, object, collection or data, turns its name into a
@@ -4825,20 +4825,20 @@ text field in place. Starting the edit is no undo step; the rename is one.
 state.
 
 ## D-996 · A generated menu says whether it searches on a key press
-**Where:** tools/xtask-generators/src/blender_menus.rs
+**Where:** tools/xtask-generators/src/melyth_menus.rs
 
-**Why (#827).** 27 of the reference's menus set `bl_options = {'SEARCH_ON_KEY_PRESS'}`: Add and
+**Why (#827).** 27 of the reference's menus set `mel_options = {'SEARCH_ON_KEY_PRESS'}`: Add and
 its `*_add` submenus, Add Modifier and its categories, and the node and sequencer Add menus. In
 those menus a typed letter starts a search instead of picking an accelerator, and the status bar
-reads "Search A–Z". `inventory.json` already records the option, but `BlenderMenu` had nowhere to
+reads "Search A–Z". `inventory.json` already records the option, but `MelythMenu` had nowhere to
 carry it.
 
-**The rule.** `BlenderMenu` gains `searchesOnKeyPress`, which defaults to false, so the other
+**The rule.** `MelythMenu` gains `searchesOnKeyPress`, which defaults to false, so the other
 menus' literals don't change. The generator sets it on exactly the classes whose options name
 `SEARCH_ON_KEY_PRESS`. 25 of those are reachable from Melyth's menu roots.
 
 **Proved by:**
-- a `blender_menus` test over the real inventory: Add, Add Modifier and Add ▸ Mesh carry it, the
+- a `melyth_menus` test over the real inventory: Add, Add Modifier and Add ▸ Mesh carry it, the
   Object menu doesn't, and the reference sets it on 27 menus;
 - `MelythWorkspaceChecks`: the same three menus, in the generated Swift.
 
@@ -4846,7 +4846,7 @@ menus' literals don't change. The generator sets it on exactly the classes whose
 (#575, and the follow-up #827 names); this entry gives it the flag.
 
 ## D-997 · A template the reference draws is a disabled row naming the issue that delivers it
-**Where:** tools/blender-inventory/record.py, tools/blender-inventory/arrivals.toml, tools/xtask-generators/src/recorded_rows.rs, tools/xtask-generators/src/blender_menus.rs
+**Where:** tools/melyth-inventory/record.py, tools/melyth-inventory/arrivals.toml, tools/xtask-generators/src/recorded_rows.rs, tools/xtask-generators/src/melyth_menus.rs
 
 **Why (#662).** Panels the reference fills with a `template_*` call came out as empty disclosure
 groups with no arrival ID, against R-7. The recorded rows had the call, kind `template`, but the
@@ -4897,7 +4897,7 @@ is its issue's work.
 Properties draws every row of the generated panel tables (`crates/interface/data`), and each property row reads and writes its live path through the region (`live_property_of`, `apply_property`); there are no hand-made sections replacing rows. A row a later issue delivers is drawn disabled with that issue. (#665)
 
 ## D-1000 · The gesture modal maps are recorded and generated, so a box, circle or lasso drag can read its keys
-**Where:** tools/blender-inventory/keymaps.py, tools/xtask-generators/src/blender_keymap.rs, tools/gates/foundation/src/modal_map.rs, crates/actions/src/keymap/blender_keymap_tables.rs, crates/engine-session/src/gesture_modal_table.rs, crates/engine-session/src/modal_hints.rs
+**Where:** tools/melyth-inventory/keymaps.py, tools/xtask-generators/src/melyth_keymap.rs, tools/gates/foundation/src/modal_map.rs, crates/actions/src/keymap/melyth_keymap_tables.rs, crates/engine-session/src/gesture_modal_table.rs, crates/engine-session/src/modal_hints.rs
 
 **Why (#600's generator half).** In the reference, Esc or a right-click cancels a box, circle or lasso
 selection drag, and holding Space moves it. Those keys live in the Gesture modal maps:
@@ -4918,7 +4918,7 @@ recorded. Only the Transform Modal Map was generated, and its names were read fr
   (`… <temp>`) is skipped. A capture taken after opening an Asset Browser or the toolbar popup would
   otherwise gain them, and the recording would stop being the factory set.
 
-**The table.** `cargo xtask blender-keymap` writes `GestureModalTable.rows` in `MelythInput` (D-1222
+**The table.** `cargo xtask melyth-keymap` writes `GestureModalTable.rows` in `MelythInput` (D-1222
 moved it there from `BlenderKeymap`). It has one row per key of every keymap named with "Gesture": map, item, name in
 Melyth's words, input, value, and the macOS modifiers or `any`. Inputs use the transform map's
 encoding (`modal_input`), so wheel rows are left out, as they are there.
@@ -4929,7 +4929,7 @@ encoding (`modal_input`), so wheel rows are left out, as they are there.
 - `ModalInput(column:)` is the one parser for both tables. It moves out of `TransformModalHints`.
 
 **Proved by:**
-- a `blender_keymap` test: a gesture map lists each key with its item, name and modifiers, and other
+- a `melyth_keymap` test: a gesture map lists each key with its item, name and modifiers, and other
   modal maps stay out;
 - `MelythWorkspaceChecks`: in Box, Esc cancels, a right press cancels with any modifier, Space moves
   and ⇧-left begins; Circle's right release cancels; Lasso's Space moves.
@@ -4947,7 +4947,7 @@ still composed theirs by interpolation, as `mesh.primitive_\(…)_add`, `object.
 `object.light_add.\(…)`. They matched the generator's `operation_key` rule only by coincidence: a
 change to that rule would silently grey the items out, as happened to None (#669).
 
-**The rule.** `AddOperators` looks each id up with `BlenderMenus.operationKey(in:titled:)` in
+**The rule.** `AddOperators` looks each id up with `MelythMenus.operationKey(in:titled:)` in
 `VIEW3D_MT_mesh_add`, `VIEW3D_MT_empty_add` or `VIEW3D_MT_light_add`. A choice whose title has no item
 isn't registered, rather than being registered under a guessed id. The remaining interpolated ids
 (collections, recent files, repeat history) name Melyth's own dynamic choices, which no generated
@@ -4961,7 +4961,7 @@ generator change that moves a key fails it.
 workspace checks can't link without the engine.
 
 ## D-1002 · A catch-all arrival prefix that owns no generated row is removed, and the ratchet follows
-**Where:** tools/blender-inventory/arrivals.toml, arrivals-baseline.json
+**Where:** tools/melyth-inventory/arrivals.toml, arrivals-baseline.json
 
 **Why (#740).** D-850 made module-wide catch-all prefixes a ratchet: `"mesh." = 125` claims every
 unbuilt `mesh.*` row for one issue, whether or not that issue delivers it. Five catch-alls claimed
@@ -4982,7 +4982,7 @@ Each needs per-row owners, which is research for #740's later slices. Removing a
 needs none.
 
 ## D-1003 · An enum the context narrows makes its class vary with the active object
-**Where:** tools/blender-inventory/record.py
+**Where:** tools/melyth-inventory/record.py
 
 **Why (#628's data).** D-969 records an `operator_enum`'s choices as the ones the context offers, so
 the Mode pie lists a mesh's six modes, not twelve. But the pie's draw reads no object member, so the
@@ -5009,12 +5009,12 @@ masks there, in lane:keymaps-menus.
 **Where:** handbook/decisions/app/swift-host.md
 
 **Why (#749, after D-969).** Menus open with only the rows the reference draws for the active object
-and mode, but F3's menu search walked `BlenderMenu.items` unfiltered. With the Cube active, searching
+and mode, but F3's menu search walked `MelythMenu.items` unfiltered. With the Cube active, searching
 "focal" found Adjust Focal Length, a camera's row the Object context menu never shows. The
 reference's menu search lists what the menus draw in the current context.
 
 **The rule.** `MenuSearchIndex.entries(under:shownIn:)` filters each menu, submenus included, with
-`BlenderPanelContext.shownItems(of:)`. `CommandSearch` passes the active context when the search
+`MelythPanelContext.shownItems(of:)`. `CommandSearch` passes the active context when the search
 opens, and the index is built then, so it follows the selection.
 
 **Proved by:** `MelythWorkspaceChecks`: searching the Object context menu finds Shade Smooth for a
@@ -5024,7 +5024,7 @@ mesh, not for a camera, and finds Adjust Focal Length for a camera.
 **Where:** tools/gates/brand/src/brand_gate.rs
 
 **Why (#1030).** Merging #1025 found 17 operator descriptions that said `.blend`, "blend file" and
-`quit.blend`, while `cargo xtask brand` passed. The gate looked only for "Blender", and only inside
+`quit.blend`, while `cargo xtask brand` passed. The gate looked only for "Melyth", and only inside
 quoted literals, so it never read a generated table's rows, which sit inside a raw string with no
 quotes per row.
 
@@ -5032,7 +5032,7 @@ quotes per row.
 - **Shown text is a literal or a table column that isn't an identifier.** Each tab-separated column
   of a line counts, as does each string literal. A column made only of letters, digits, `_`, `.` and
   `@`, and containing `.` or `_`, is a key and is skipped. So `property.blend` (blend mode) is allowed.
-- **The reference's file names count in shown text.** A shown text fails if it has "Blender", the
+- **The reference's file names count in shown text.** A shown text fails if it has "Melyth", the
   phrase "blend file" in any case, or `.blend` at a word's end, which covers `quit.blend` and
   `startup.blend`. A `.blend` followed by a letter, digit, `_` or `/` is part of an asset path such
   as `geometry_nodes_essentials.blend/nodetree/…`, not a name a person reads.
@@ -5078,7 +5078,7 @@ Verts or Faces, and no memory field.
 - `MelythEngineClientChecks`: the engine state for a new file reads the same 8, 6 and 12.
 
 ## D-1007 · A property row in another editor's menu names that editor's issue
-**Where:** tools/blender-inventory/arrivals.toml, tools/gates/foundation/src/arrival_table.rs, tools/gates/arrivals/src/arrivals_gate.rs, tools/xtask-generators/src/blender_menus.rs, tools/xtask-generators/src/blender_panels.rs
+**Where:** tools/melyth-inventory/arrivals.toml, tools/gates/foundation/src/arrival_table.rs, tools/gates/arrivals/src/arrivals_gate.rs, tools/xtask-generators/src/melyth_menus.rs, tools/xtask-generators/src/melyth_panels.rs
 
 **Why (#740).** A property row in a panel takes its tab's issue. A property row in a menu fell
 through to the `property.` catch-all, #119 ("Viewport overlays"). So about 80 toggles in other
@@ -5100,14 +5100,14 @@ writes the section back.
 **Measured.** Menu property rows naming #119 fall from 87 to 5. Those five are the 3D View menu's
 region toggles and the shared Area and Top Bar rows, which aren't another editor's settings.
 
-**Proved by:** a `blender_menus` test: a Dope Sheet View menu's property row arrives with #150, while
+**Proved by:** a `melyth_menus` test: a Dope Sheet View menu's property row arrives with #150, while
 the 3D View menu's same row keeps the prefix arrival.
 
 **Limits.** The `property.` catch-all itself stays. It still owns those few rows and the panels' rows
 that no tab claims, so the ratchet doesn't move.
 
 ## D-1008 · Window, file and preview operators name the issue that delivers them, not #116
-**Where:** tools/blender-inventory/arrivals.toml
+**Where:** tools/melyth-inventory/arrivals.toml
 
 **Why (#740).** The `wm.` and `screen.` catch-alls name #116 (the operator system) for every unbuilt
 window, screen and file operator. #740 calls that a layer issue "whose scope does not cover them".
@@ -5158,12 +5158,12 @@ then ends it and finds ⌘0 runs. Without the guard it fails.
 `screen.userpref_show` (Edit ▸ Preferences…, and ⌘, through the keymap) and Melyth ▸ Settings… all call the app delegate's `openPreferences`, handed to `AppOperators` and the main menu as a closure, which shows the Rust-drawn Preferences window (`PreferencesWindowBook` in an `InterfaceWindowHostWindows` window). Nothing sends a selector by name. (#1043)
 
 ## D-1019 · File ▸ Open Recent is a menu the reference builds in C, so the generator names it
-**Where:** tools/xtask-generators/src/blender_menus.rs, tools/blender-inventory/arrivals.toml
+**Where:** tools/xtask-generators/src/melyth_menus.rs, tools/melyth-inventory/arrivals.toml
 
 **Why (#1051).** `TOPBAR_MT_file` draws `layout.menu("TOPBAR_MT_file_open_recent")` right after
 Open…, but Melyth's File menu had no Open Recent; only ⇧⌘O reached the recent files. The reference
 registers that menu in C (`recent_files_menu_register`, `space_topbar.cc`, label "Open Recent"), so
-there is no Python class: `bpy.types.TOPBAR_MT_file_open_recent` is `None` in Blender 5.2.2, the
+there is no Python class: `bpy.types.TOPBAR_MT_file_open_recent` is `None` in Melyth 5.2.2, the
 inventory can read neither a label nor items for it, and the generator dropped a `menu` row whose
 target it couldn't find.
 
@@ -5171,14 +5171,14 @@ target it couldn't find.
 `MENUS_BUILT_IN_C`, with their label and the Melyth operator that fills them (D-545). Open Recent is
 added there, filled by `menu.TOPBAR_MT_file_open_recent` (`AppOperators.openRecent`). The generator
 then writes the row into `TOPBAR_MT_file` where the reference draws it, and maps the menu in
-`BlenderMenus.filledByOperator`. An operator with choices is drawn as a submenu that is greyed when
+`MelythMenus.filledByOperator`. An operator with choices is drawn as a submenu that is greyed when
 it can't run, so File ▸ Open Recent lists the files ⇧⌘O lists and is greyed with none. Nothing in
 the generated Swift is hand-edited (R-9).
 
 **Its arrival** is #117 (the project file), the issue the other recent-file and recovery rows name
 (D-1008). It is wired, so no row shows it.
 
-**Proved by:** the `blender_menus` test `the_file_menu_holds_open_recent_after_open_filled_by_its_operator`
+**Proved by:** the `melyth_menus` test `the_file_menu_holds_open_recent_after_open_filled_by_its_operator`
 and a `MelythWorkspaceChecks` check on the Mac File menu. Both failed before the row was added.
 
 ## D-1020 · A view's resize re-reads the camera, cursor ring included, in the frame that redraws it
@@ -5222,7 +5222,7 @@ pointer is (to the 5 cm increment, not back to the start), and letting go restor
 It failed with the route stubbed out, as when the 3D view lacked focus.
 
 ## D-1024 · A generated choice shows its item's name, recorded by the inventory; the brand gate reads choice values
-**Where:** tools/blender-inventory/record.py, tools/blender-inventory/extract.py, tools/gates/foundation/src/inventory.rs, tools/xtask-generators/src/blender_menus.rs, tools/gates/brand/src/brand_gate.rs
+**Where:** tools/melyth-inventory/record.py, tools/melyth-inventory/extract.py, tools/gates/foundation/src/inventory.rs, tools/xtask-generators/src/melyth_menus.rs, tools/gates/brand/src/brand_gate.rs
 
 **Why (#1066).** Greyed choice fields in the generated panels read the reference's internal enum
 identifiers: Render Engine showed `BLENDER_EEVEE`, which also put the reference's name on screen, and
@@ -5241,11 +5241,11 @@ them all because identifiers don't count as shown text.
 - The brand gate reads every `.choice("…")` value as shown text. It fails a value that is an
   upper-case identifier with an underscore, or that names the reference in any case.
 
-**Regenerated, not edited.** The inventory was re-run headless from Blender 5.2.2: the only change
+**Regenerated, not edited.** The inventory was re-run headless from Melyth 5.2.2: the only change
 besides the new field is the order of three add-on tag rows, which `record.py` lists in no fixed
-order. `cargo xtask blender-panels` and `blender-menus` rewrote the Swift.
+order. `cargo xtask melyth-panels` and `melyth-menus` rewrote the Swift.
 
-**Proved by:** the `blender_menus` test `a_choice_shows_its_item_s_name_never_its_identifier`, the
+**Proved by:** the `melyth_menus` test `a_choice_shows_its_item_s_name_never_its_identifier`, the
 brand gate's `a_choice_shows_its_value_so_a_raw_identifier_or_the_reference_s_name_fails`, and the
 extended gate itself, which finds 39 lines on `main`'s generated panels and none after.
 
@@ -5303,7 +5303,7 @@ and the bottom, shifted exactly until the items sit at the margin. All three fai
 panel clamp.
 
 ## D-1029 · A keymap row whose menu label depends on a branch takes the operator's own name
-**Where:** tools/xtask-generators/src/blender_keymap.rs, crates/actions/src/keymap/blender_keymap_tables.rs
+**Where:** tools/xtask-generators/src/melyth_keymap.rs, crates/actions/src/keymap/melyth_keymap_tables.rs
 
 **Why (#1080).** Rows are titled by the menu item that runs them (D-476), and the first menu item
 found won. The Area menu draws `screen.screen_full_area` twice with the same properties, one per arm
@@ -5322,7 +5322,7 @@ wording, so Focus Mode (one arm only) stays Focus Mode.
 Last Stroke**, the paint modes' arm of the View menu, and is now **Frame Selected** on its numpad
 period, mouse button 4 and NDOF rows.
 
-**Proved by:** the `blender_keymap` test
+**Proved by:** the `melyth_keymap` test
 `a_key_shown_on_two_arms_of_one_if_takes_the_operator_s_name_not_either_arm_s_label`, run against the
 real inventory: Toggle Maximize Area for the plain rows, Focus Mode for `use_hide_panels`. It failed
 without the rule, reading Restore Areas.
@@ -5622,7 +5622,7 @@ cursor calls anywhere else, checks targets excepted, so a new direct read can't 
 
 **Why (#664).** Replacing a whole panel with a hand-built `Section` let it disagree with the inventory: Custom Properties was always open, New was last and arrays sat in a row.
 
-**The rule.** `BlenderPanelsView(bodies:)` replaces only a panel's contents, so title and `isClosedAtFirst` stay the generated panel's. Custom Properties draws New first, rows sorted by name in code-point order (display only; the stored order glTF writes is kept), arrays as stacked joined fields, and Edit Value from 8 elements. Melyth-tool sections go before the generated panels.
+**The rule.** `MelythPanelsView(bodies:)` replaces only a panel's contents, so title and `isClosedAtFirst` stay the generated panel's. Custom Properties draws New first, rows sorted by name in code-point order (display only; the stored order glTF writes is kept), arrays as stacked joined fields, and Edit Value from 8 elements. Melyth-tool sections go before the generated panels.
 
 **Proved by:** `MelythWorkspaceChecks`: the panel is closed at first, rows are ordered by code point, 8 elements show Edit Value.
 
@@ -5636,12 +5636,12 @@ cursor calls anywhere else, checks targets excepted, so a new direct read can't 
 **Proved by:** `MelythWorkspaceChecks`: Purge runs over the endpoint without showing its dialog.
 
 ## D-1062 · Info reports are selected in the app's log, not in the project
-**Where:** crates/operators/src/session_interface_core/info_log.rs, crates/interface/src/text_editors/info_region.rs, crates/hosting/src/ffi_editor_snapshots/melyth_text_editors_snapshot.rs, tools/blender-inventory/editors/editors.toml
+**Where:** crates/operators/src/session_interface_core/info_log.rs, crates/interface/src/text_editors/info_region.rs, crates/hosting/src/ffi_editor_snapshots/melyth_text_editors_snapshot.rs, tools/melyth-inventory/editors/editors.toml
 
 Selection lives in `InfoLog`, since reports are not model data and not undoable in the reference. The Info region in `interface-text-editors` turns pick, ⇧-pick, a drag past 3 pt selecting the range, B arming a box, ⌘C Copy and X or Delete into `InfoOperator`s the ffi applies to the log; Replay (R) stays unregistered, since the reference's does nothing (#688).
 
 ## D-1066 · Melyth ▸ System holds the reference's system tools
-**Where:** tools/blender-inventory/editors/topbar.toml, crates/operators/src/select_core/memory_statistics.rs, crates/render/src/lib.rs
+**Where:** tools/melyth-inventory/editors/topbar.toml, crates/operators/src/select_core/memory_statistics.rs, crates/render/src/lib.rs
 
 **Why (#1212).** Memory Statistics, Redraw Timer and Clean Up Space Data are how the reference measures itself, and Melyth has a memory budget.
 
@@ -6122,7 +6122,7 @@ and a disabled control never said why.
   colour fields) are not in this change.
 
 ## D-1119 · Tool and navigation tooltips come from recorded descriptions, and their buttons highlight under the pointer
-**Where:** tools/blender-inventory/tools.py, handbook/blender/tools.json, tools/xtask-generators/src/tool_tables.rs, tools/xtask/src/main.rs, tools/xtask/src/gate_run/run_order.rs, crates/interface/src/viewport_chrome/tool_column_layout.rs, crates/interface/src/image_editor/tool_column.rs, crates/interface/src/layout/widget_look.rs, crates/interface/src/viewport_chrome/navigation_axes_layout.rs, crates/interface/src/viewport_chrome/view_overlay_layout.rs, crates/interface/src/viewport_chrome/chrome_drag.rs, crates/interface/src/viewport_chrome/viewport_chrome_region.rs
+**Where:** tools/melyth-inventory/tools.py, handbook/melyth/tools.json, tools/xtask-generators/src/tool_tables.rs, tools/xtask/src/main.rs, tools/xtask/src/gate_run/run_order.rs, crates/interface/src/viewport_chrome/tool_column_layout.rs, crates/interface/src/image_editor/tool_column.rs, crates/interface/src/layout/widget_look.rs, crates/interface/src/viewport_chrome/navigation_axes_layout.rs, crates/interface/src/viewport_chrome/view_overlay_layout.rs, crates/interface/src/viewport_chrome/chrome_drag.rs, crates/interface/src/viewport_chrome/viewport_chrome_region.rs
 
 Tool descriptions are still recorded by `tools.py` into the generated `ToolDescriptions.swift`, but the Rust tool column (`tool_column_layout.rs`) gives each tool button only its title as tooltip, and the navigation gizmo and buttons take their tooltips from the viewport chrome (`AXES_TOOLTIP`, `navigation_tooltip`). (#604)
 
@@ -6137,7 +6137,7 @@ Right-clicking a property in the Rust-drawn regions opens nothing: `widget_behav
 In the Rust-drawn regions a checkbox flips when a press is released on it (`PressBehaviour::FlipOnRelease`); a drag does not sweep other checkboxes, and ⌃-wheel steps neither toggles nor dropdowns, since every wheel scrolls the region. `ToggleDragPath` and the `BeginUndoGroup`/`EndUndoGroup` actions remain. (#638)
 
 ## D-1122 · The eyedropper is one modal in MelythDesign, fed a window sampler and a part picker by the app
-**Where:** crates/screen/src/input/eyedropper_kind.rs, crates/interface/src/popup/colour_picker_region.rs, crates/interface/src/region/interface_region.rs, crates/interface/src/region/tab_layout.rs, crates/interface/src/panels/panel_tables.rs, crates/interface/src/layout/panel_placement.rs, crates/interface/src/panels/content_panels.rs, crates/interface/data/interface/panels/panels_object.tsv, crates/hosting/src/interface_region_content/melyth_region_properties/melyth_region_content.rs, crates/interface/src/outliner/outliner_layout.rs, crates/interface/src/outliner/outliner_pointer.rs, crates/hosting/src/ffi_outliner/melyth_outliner_snapshot/outliner_view_rows.rs, crates/imaging/src/white_balance/white_point.rs, crates/operators/src/engine_view_tools/view_setting_properties.rs, crates/operators, tools/blender-inventory/rna.py, tools/blender-inventory/arrivals.toml, crates/interface/data/interface/panels/panels_render.tsv
+**Where:** crates/screen/src/input/eyedropper_kind.rs, crates/interface/src/popup/colour_picker_region.rs, crates/interface/src/region/interface_region.rs, crates/interface/src/region/tab_layout.rs, crates/interface/src/panels/panel_tables.rs, crates/interface/src/layout/panel_placement.rs, crates/interface/src/panels/content_panels.rs, crates/interface/data/interface/panels/panels_object.tsv, crates/hosting/src/interface_region_content/melyth_region_properties/melyth_region_content.rs, crates/interface/src/outliner/outliner_layout.rs, crates/interface/src/outliner/outliner_pointer.rs, crates/hosting/src/ffi_outliner/melyth_outliner_snapshot/outliner_view_rows.rs, crates/imaging/src/white_balance/white_point.rs, crates/operators/src/engine_view_tools/view_setting_properties.rs, crates/operators, tools/melyth-inventory/rna.py, tools/melyth-inventory/arrivals.toml, crates/interface/data/interface/panels/panels_render.tsv
 
 **Why (#640).** In the reference, E over a colour or data-block field (or the field's eyedropper
 button) samples it from the window.
@@ -6258,12 +6258,12 @@ Melyth's Q opened nothing.
   Frame All.
 
 ## D-1129 · A panel the reference marks HIDE_HEADER is drawn without a header
-**Where:** tools/xtask-generators/src/blender_panels.rs, crates/interface/src/layout/panel_placement.rs, crates/interface/src/panels/panel_tables.rs
+**Where:** tools/xtask-generators/src/melyth_panels.rs, crates/interface/src/layout/panel_placement.rs, crates/interface/src/panels/panel_tables.rs
 
 The generator emits `hidesHeader` on those panels and `PanelLayout.hides_header` carries it into the Rust layout, where `panel_placement` draws the body with no header, background or toggle target, so the panel can't be folded and Add Modifier stays shown. (#1148)
 
 ## D-1130 · Presets are recorded assignments applied by one engine action, enabled where every setting is Melyth's
-**Where:** tools/blender-inventory/record.py, tools/xtask-generators/src/preset_assignments.rs, tools/xtask/src/main.rs, tools/xtask/src/gate_run/run_order.rs, tools/blender-inventory/arrivals.toml, crates/io/src/preset_assignment_table.rs, crates/interface/src/region/tab_layout.rs, crates/interface/src/panels/panel_tables.rs, crates/interface/src/layout/panel_placement.rs, crates/action-values/src/document/preset_application.rs, crates/operators/src/session_preset_core/preset_application.rs, crates/operators/src/session_action_core/action_registry.rs, crates/operators/src/gizmo_core/session_error.rs
+**Where:** tools/melyth-inventory/record.py, tools/xtask-generators/src/preset_assignments.rs, tools/xtask/src/main.rs, tools/xtask/src/gate_run/run_order.rs, tools/melyth-inventory/arrivals.toml, crates/io/src/preset_assignment_table.rs, crates/interface/src/region/tab_layout.rs, crates/interface/src/panels/panel_tables.rs, crates/interface/src/layout/panel_placement.rs, crates/action-values/src/document/preset_application.rs, crates/operators/src/session_preset_core/preset_application.rs, crates/operators/src/session_action_core/action_registry.rs, crates/operators/src/gizmo_core/session_error.rs
 
 **Why (#903).** A reference preset is a script of assignments (`Fullframe.py` sets `sensor_width`,
 `sensor_height` and `sensor_fit`), run by `script.execute_preset`. Melyth listed every preset
@@ -6277,7 +6277,7 @@ disabled.
     which makes that preset inapplicable.
   - `recorded.json` gains `preset_assignments` per preset class. Two unrelated rows that changed with
     the environment were kept as they were.
-- **Generated.** `cargo xtask blender-panels` also writes `PresetAssignments.swift`: one row per
+- **Generated.** `cargo xtask melyth-panels` also writes `PresetAssignments.swift`: one row per
   preset, keyed by the same choice key as the generated menus, with its assignments as JSON. The
   verify gate checks it for drift.
 - **One action.** `apply_preset` resolves every assignment before changing anything.
@@ -6303,7 +6303,7 @@ disabled.
   one Apply Preset step. Frame Rate 24 was refused.
 
 ## D-1131 · UI lists are one generated list row, filled by the app where Melyth has the collection
-**Where:** tools/xtask-generators/src/recorded_rows.rs, tools/xtask-generators/src/blender_menus.rs, tools/blender-inventory/arrivals.toml, crates/interface/src/region/tab_layout.rs, crates/interface/src/panels/panel_tables.rs, crates/interface/src/layout/panel_placement.rs, crates/hosting/src/interface_region_content/melyth_region_properties/melyth_region_lists.rs, crates/interface/src/panels/content_panels.rs, crates/interface/data/interface/panels/panels_data.tsv, crates/hosting/src/interface_region_content/melyth_region_properties/melyth_region_content.rs
+**Where:** tools/xtask-generators/src/recorded_rows.rs, tools/xtask-generators/src/melyth_menus.rs, tools/melyth-inventory/arrivals.toml, crates/interface/src/region/tab_layout.rs, crates/interface/src/panels/panel_tables.rs, crates/interface/src/layout/panel_placement.rs, crates/hosting/src/interface_region_content/melyth_region_properties/melyth_region_lists.rs, crates/interface/src/panels/content_panels.rs, crates/interface/data/interface/panels/panels_data.tsv, crates/hosting/src/interface_region_content/melyth_region_properties/melyth_region_content.rs
 
 **Why (#660).** Every `template_list` (Vertex Groups, UV Maps, Color Attributes, Attributes, Material
 Slots, Particle Systems, AOVs, Keying Sets, Render Views, the add-on list) was one greyed
@@ -6313,7 +6313,7 @@ panels read wrong even where Melyth has nothing to list.
 **What.**
 - **Generated as a list.** The recorder already kept a `template_list` call's arguments. The row
   now carries its collection (`vertex_groups`), its RNA name and its `rows=` argument, and
-  `blender_menus.rs` writes `.list(collection:title:rows:)`.
+  `melyth_menus.rs` writes `.list(collection:title:rows:)`.
   - A panel whose `rows` depends on a branch (3 when empty, 5 otherwise) records one list per
     branch. They merge into one row that keeps the smaller count, because the list grows when it
     has entries.
@@ -6620,7 +6620,7 @@ without its toolbar. Animation's left 3D view started without overlays.
 
 **Why (#698).** Every `EditorHeaderControl.toggle` was drawn off, so a greyed control showed a
 state the reference never starts in. That is the same rule generated panel rows already follow with
-`BlenderControl.toggle(Bool)` (D-187).
+`MelythControl.toggle(Bool)` (D-187).
 
 **What.** The case carries `isOn`, and the values come from the reference's factory startup and each
 space's create function:
@@ -6836,7 +6836,7 @@ in every other menu.
 - The status bar's hint reads the key the open menu answers: `A–Z` or `Space`.
 
 ## D-1149 · Search… rows are one operator per menu
-**Where:** crates/modifiers/src/project_modifier_settings/modifier_add_operators.rs, crates/interface/src/panels/stack_panels.rs, tools/xtask-generators/src/blender_menus.rs
+**Where:** crates/modifiers/src/project_modifier_settings/modifier_add_operators.rs, crates/interface/src/panels/stack_panels.rs, tools/xtask-generators/src/melyth_menus.rs
 
 **Why (#1149).** The reference's `wm.search_single_menu` takes a `menu_idname`. The generator
 writes each row as `wm.search_single_menu.<menu>`, and nothing registered those keys, so the rows
@@ -6850,14 +6850,14 @@ were greyed.
 - Add Modifier draws the row only when opened from its Properties button, as the reference does.
   `popUpMenu(_:offeringSearch:)` puts it first there, followed by a separator; ⇧A-style openings
   pass nothing.
-- The generator's `BlenderMenuItem` template now writes `case list` (added by hand with #660). A
+- The generator's `MelythMenuItem` template now writes `case list` (added by hand with #660). A
   regenerate had silently dropped it.
 
 ## D-1150 · The Toolbar popup keys tools as the reference generates them
 **Where:** tools/xtask-generators/src/tool_tables.rs
 
 **Why (#744).** ⇧Space (`wm.toolbar`) had a keymap row and no operator. The reference builds the
-popup's keys on each open (`bl_keymap_utils/keymap_from_toolbar.generate`).
+popup's keys on each open (`mel_keymap_utils/keymap_from_toolbar.generate`).
 
 **What.**
 - **The generator** adds two tables to `ToolDescriptions.swift`:
@@ -7027,7 +7027,7 @@ it closes with this layer.
 **Updated in L03 (#1187):** Editing is built; its rows owned by later layers name them.
 
 ## D-1156 · Nothing names L02's tracker: Focus Mode and the Adjust drags are built, the rest name their layers
-**Where:** crates/interface/src/screen/interface_screen.rs, crates/interface/src/screen/screen_area_tree.rs, tools/blender-inventory/arrivals.toml, tools/xtask-generators/src/blender_menus.rs, crates/interface/src/app_windows/preferences_pages/navigation_page.rs
+**Where:** crates/interface/src/screen/interface_screen.rs, crates/interface/src/screen/screen_area_tree.rs, tools/melyth-inventory/arrivals.toml, tools/xtask-generators/src/melyth_menus.rs, crates/interface/src/app_windows/preferences_pages/navigation_page.rs
 
 **Why.** Twenty-one generated rows and four hand-written labels named #1238, L02's own tracking
 issue, through the `ed.`, `info.`, `screen.` and `wm.` catch-alls. They would name a closed issue the
@@ -7104,7 +7104,7 @@ Each Rust-drawn list editor takes its own wheel: the Spreadsheet and File Browse
 **Why (#687).** ⌃Tab between the Dope Sheet and the Graph Editor is `property.area.type.graph_editor` and `property.area.type.dopesheet_editor` (`SpaceTypeCycling`), which change the area under the pointer through `changeEditor` and are available only over the editor they leave, as the reference's `wm.context_set_enum` rows sit in each editor's own keymap. The Rust-drawn Spreadsheet registers no `view2d.reset`, so Home over it does nothing for now.
 
 ## D-1161 · The catch-all prefixes that named L02's tracker are gone; the ratchet drops to 34
-**Where:** tools/blender-inventory/arrivals.toml, arrivals-baseline.json
+**Where:** tools/melyth-inventory/arrivals.toml, arrivals-baseline.json
 
 **Why (#740).** `ed.`, `info.`, `screen.` and `wm.` mapped every unbuilt row under those modules to
 #1238. After D-1156, no row matched them, and they would have named a closed issue as soon as the
@@ -7115,7 +7115,7 @@ a new unbuilt row in those modules is a generator error naming its key, so it mu
 owning issue.
 
 ## D-1162 · Keymap presets and preferences are generated variants of the keymap
-**Where:** tools/blender-inventory/keymap_variants.py, tools/xtask-generators/src/blender_keymap.rs, crates/actions/src/keymap/keymap_binding.rs, crates/interface/src/app_windows/preferences_pages/keymap_page.rs, crates/interface/src/data_browsers/file_browser_region.rs, crates/interface/src/data_browsers/melyth_file_browser_snapshot.rs, crates/interface/src/data_browsers/file_browser_files_layout.rs
+**Where:** tools/melyth-inventory/keymap_variants.py, tools/xtask-generators/src/melyth_keymap.rs, crates/actions/src/keymap/keymap_binding.rs, crates/interface/src/app_windows/preferences_pages/keymap_page.rs, crates/interface/src/data_browsers/file_browser_region.rs, crates/interface/src/data_browsers/melyth_file_browser_snapshot.rs, crates/interface/src/data_browsers/file_browser_files_layout.rs
 
 **Why (#1150).** The reference's keymap preferences are parameters to its keymap generator, and its
 presets are other generators, so each choice is a different keymap. Settings ▸ Keymap had none of
@@ -7149,7 +7149,7 @@ them, nor Add New, the active checkbox, search by key, Restore or Import/Export.
   polls first, which leaves one of them silently dead. Melyth says so instead.
 
 ## D-1163 · Keys can wait for a click or a drag; ⌥ alone prompts for a tool
-**Where:** tools/xtask-generators/src/blender_keymap.rs
+**Where:** tools/xtask-generators/src/melyth_keymap.rs
 
 **Why (#1150).** Pie Menu on Drag turns Z, `, Tab and I into CLICK and CLICK_DRAG pairs: dragging
 opens the pie and a click runs the old action. Melyth's keymap knew presses only, so the generator
@@ -7176,7 +7176,7 @@ hold. The pie's Recenter Timeout was greyed under the same issue.
   reference's `PIE_INITIAL_DIRECTION` does.
 
 ## D-1164 · Loop-built rows keep their properties, and the top bar comes from the recording
-**Where:** tools/blender-inventory/record.py, tools/gates/foundation/src/operator_identity.rs, tools/xtask-generators/src/blender_menus.rs
+**Where:** tools/melyth-inventory/record.py, tools/gates/foundation/src/operator_identity.rs, tools/xtask-generators/src/melyth_menus.rs
 
 **Why (#749, scope additions).** Two recorder gaps remained:
 - Menus that set an array property in a loop (`props.constraint_axis[i] = True`) raised a
@@ -7318,7 +7318,7 @@ panel cannot list, and Local Collections did not exist.
   computes isolation and toggling on a set, so MelythWorkspaceChecks covers them without an engine.
   `CollectionHiding` maps the engine's collections onto it and chooses: with a local set it isolates
   in the view, otherwise the session's `hide_collection` isolates in the view layer.
-- **The panel replaces the generated one** through `BlenderPanelsView`'s replacements, as the 3D
+- **The panel replaces the generated one** through `MelythPanelsView`'s replacements, as the 3D
   Cursor panel does, so it keeps its place, its pinning and its closed-at-first state. `ItemSidebar`
   is handed its own area's `EngineViewport`, since Local Collections belongs to one view and the
   active view may be another.
@@ -7386,7 +7386,7 @@ This supersedes D-122's fallback to the first part; its single resolved answer s
 **Proved by:** MelythWorkspaceChecks: nothing active shows no object tab.
 
 ## D-1182 · A generated row can name its own issue, and a tab makes a generated row live through one environment hook
-**Where:** tools/xtask-generators/src/blender_panels.rs, tools/blender-inventory/panels/properties.toml, crates/interface/src/region/live_property.rs, crates/interface/src/region/tab_layout.rs, crates/interface/src/panels/panel_tables.rs, crates/interface/src/layout/panel_placement.rs, crates/screen-values/src/workspace/scene_pinning.rs, crates/interface/data/interface/panels/panels_object.tsv, crates/hosting/src/interface_region_content/melyth_region_properties/melyth_region_content.rs, crates/interface/data/interface/panels/panels_data.tsv, crates/interface/src/panels/content_panels.rs, crates/interface/data/interface/panels/panels_collection.tsv, crates/interface/src/region/settings_row_reading.rs, crates/interface/src/layout/property_widgets.rs, crates/interface/data/interface/panels/panels_scene.tsv
+**Where:** tools/xtask-generators/src/melyth_panels.rs, tools/melyth-inventory/panels/properties.toml, crates/interface/src/region/live_property.rs, crates/interface/src/region/tab_layout.rs, crates/interface/src/panels/panel_tables.rs, crates/interface/src/layout/panel_placement.rs, crates/screen-values/src/workspace/scene_pinning.rs, crates/interface/data/interface/panels/panels_object.tsv, crates/hosting/src/interface_region_content/melyth_region_properties/melyth_region_content.rs, crates/interface/data/interface/panels/panels_data.tsv, crates/interface/src/panels/content_panels.rs, crates/interface/data/interface/panels/panels_collection.tsv, crates/interface/src/region/settings_row_reading.rs, crates/interface/src/layout/property_widgets.rs, crates/interface/data/interface/panels/panels_scene.tsv
 
 A tab in `panels/properties.toml` may still route one row to its own issue with `row_arrives`. A generated row is made live in Rust: `InterfaceRegion` takes a `LiveProperty` (value, control, settable) per property path, which the ffi fills from the engine's property reading (`live_property_of` in melyth_region.rs), so there is no per-tab environment hook. (#1139, #1141)
 
@@ -7728,7 +7728,7 @@ apps/macos/Sources/MelythInput/ModifierNames.swift, apps/macos/Sources/MelythEng
 apps/macos/Sources/MelythInterface/MetalViewportView.swift, apps/macos/Sources/MelythInterface/InterfaceScreenViewports.swift, apps/macos/Sources/MelythWorkspace/OperatorRegistry.swift,
 crates/actions/src/keymap/keymap_binding.rs, crates/actions/src/keymap/pointer_binding.rs,
 apps/macos/Sources/Melyth/App/MelythWindowController.swift, apps/macos/Sources/Melyth/App/MelythWindowOperators.swift, crates/interface/src/window_bars/status_bar_layout.rs, crates/interface/src/window_bars/melyth_window_bars_snapshot.rs,
-crates/operators/src/tools_modal_core/gesture_modal_bindings.rs, tools/xtask-generators/src/blender_keymap.rs, tools/xtask/src/main.rs
+crates/operators/src/tools_modal_core/gesture_modal_bindings.rs, tools/xtask-generators/src/melyth_keymap.rs, tools/xtask/src/main.rs
 
 **The reference.** While a box selection drags, Esc or a right press cancels it with nothing selected,
 and Space moves the rectangle while it is held; every other event is swallowed, so the view does not
@@ -7769,7 +7769,7 @@ applied a lasso while Esc cancelled another.
 apps/macos/Sources/MelythEngineClient/SelectTool.swift, apps/macos/Sources/MelythEngineClient/Engine.swift,
 apps/macos/Sources/MelythEngineClient/EngineViewport.swift, apps/macos/Sources/MelythInterface/MetalViewportView.swift, apps/macos/Sources/MelythInterface/InterfaceScreenViewports.swift,
 crates/interface/src/viewport_chrome/tool_column_layout.rs, crates/interface/src/image_editor/tool_column.rs, crates/interface/src/viewport_chrome/tool_settings_items.rs, crates/interface/src/viewport_chrome/tool_header_layout.rs, crates/hosting/src/ffi_viewport_chrome/melyth_viewport_chrome_snapshot/melyth_viewport_tool_header_glue.rs,
-tools/xtask-generators/src/blender_keymap.rs, tools/blender-inventory/summarize.py
+tools/xtask-generators/src/melyth_keymap.rs, tools/melyth-inventory/summarize.py
 
 **The reference.** The Tweak tool's press runs Select with `deselect_all` and `select_passthrough`:
 an object or element that is already selected keeps the whole selection, so the drag that follows
@@ -7804,9 +7804,9 @@ drag is proved by the client check.
 **Where:** crates/document-tools/src/selection.rs, crates/operators/src/session_action_core/action_registry.rs
 apps/macos/Sources/Editors/ViewportEditor/SelectPatternPrompt.swift, apps/macos/Sources/Editors/ViewportEditor/ViewportEditorOperators.swift, crates/interface/src/viewport_chrome/viewport_chrome_region.rs, apps/macos/Sources/MelythInterface/InterfaceScreenViewports.swift,
 apps/macos/Sources/MelythEngineClient/EngineViewport.swift, apps/macos/Sources/MelythInterface/MetalViewportView.swift,
-apps/macos/Sources/MelythWorkspace/OperatorChoices.swift, apps/macos/Sources/MelythWorkspace/LazyOperatorMenu.swift, apps/macos/Sources/MelythWorkspace/BlenderMenus/BlenderMenus.swift,
+apps/macos/Sources/MelythWorkspace/OperatorChoices.swift, apps/macos/Sources/MelythWorkspace/LazyOperatorMenu.swift, apps/macos/Sources/MelythWorkspace/MelythMenus/MelythMenus.swift,
 apps/macos/Sources/MelythWorkspace/MenuSearchIndex.swift,
-tools/xtask-generators/src/blender_menus.rs, tools/xtask-generators/src/swift_actions.rs, tools/blender-inventory/arrivals.toml
+tools/xtask-generators/src/melyth_menus.rs, tools/xtask-generators/src/swift_actions.rs, tools/melyth-inventory/arrivals.toml
 
 **What the menu does now.**
 - **Lasso Select** and its four modes wait for a drag, as B and C do: a key-select that holds its mode
@@ -7823,7 +7823,7 @@ tools/xtask-generators/src/blender_menus.rs, tools/xtask-generators/src/swift_ac
 
 **A choice names its own arrival.** A choice row carried one arrival for all its choices, so once
 the row's operator was registered (Select Grouped, Select Linked), an unbuilt choice such as Hook
-showed an empty "— ", against R-7. `BlenderMenuChoice` now carries `arrives`, the generator writes it
+showed an empty "— ", against R-7. `MelythMenuChoice` now carries `arrives`, the generator writes it
 for every unregistered choice from `arrivals.toml`, and the menus, the lazy menus and menu search
 prefer it to the row's. The Select menu's unbuilt choices name where their object type or data
 arrives: curves, surfaces, metaballs, text and lattices #129, hair and point clouds #154, volumes and
@@ -8006,10 +8006,10 @@ with Y and Z unchanged, undone in one step.
 ## D-1232 · The Adjust drags show their value, move finely with ⇧, and cover the lens scale and focus distance
 **Where:** crates/operators/src/tools_modal_core/modal_mouse_adjustment.rs
 apps/macos/Sources/MelythEngineClient/EngineViewport.swift, apps/macos/Sources/Editors/ViewportEditor/ViewportEditorOperators.swift, crates/interface/src/viewport_chrome/viewport_chrome_region.rs, apps/macos/Sources/MelythInterface/InterfaceScreenViewports.swift,
-apps/macos/Sources/Melyth/App/BlenderPanelContextMelythSignatures.swift, crates/operators/src/session_element_core/engine_state.rs,
-tools/blender-inventory/record.py, tools/blender-inventory/arrivals.toml
+apps/macos/Sources/Melyth/App/MelythPanelContextMelythSignatures.swift, crates/operators/src/session_element_core/engine_state.rs,
+tools/melyth-inventory/record.py, tools/melyth-inventory/arrivals.toml
 
-**The reference.** `WM_OT_context_modal_mouse` (`bl_operators/wm.py`) adds the pointer's
+**The reference.** `WM_OT_context_modal_mouse` (`mel_operators/wm.py`) adds the pointer's
 horizontal travel times `input_scale` to every selected editable object's starting value. While ⇧
 is held, travel counts at `0.05`, from that moment only. The area header shows `header_text` with
 the value for one object, or with the delta and " (delta)" for several. The Object context menu
@@ -8081,7 +8081,7 @@ crates/interface/src/viewport_chrome/view_overlay_layout.rs, crates/hosting/src/
 ## D-1234 · An orthographic axis view draws the grid in its own plane; Subdivisions divides it without units
 **Where:** crates/render/src/lib.rs, crates/nodes-core/src/render_viewport_shader_core/viewport_shader/mesh_shading.wgsl, crates/operators/src/session_preset_core/scene_rendering.rs
 apps/macos/Sources/MelythEngineClient/ViewDisplayReadings.swift, crates/interface/src/viewport_chrome/mode_overlay.rs,
-tools/blender-inventory/panels/viewport.toml
+tools/melyth-inventory/panels/viewport.toml
 
 **The reference.** `overlay_grid.hh` (`init_v3d`) draws the floor (XY) with its X, Y and Z axes in
 perspective and in the free orthographic view. In a fixed-plane orthographic view (Top or Bottom,
@@ -8181,7 +8181,7 @@ Vertices 8/8, Edges 12/12, Faces 6/6.
 apps/macos/Sources/Melyth/App/MelythWindowController.swift, apps/macos/Sources/Melyth/App/MelythWindowOperators.swift, apps/macos/Sources/Editors/ViewportEditor/ViewNavigationOperators.swift,
 apps/macos/Sources/Editors/ViewportEditor/ViewportEditorOperators.swift, crates/interface/src/viewport_chrome/viewport_chrome_region.rs, crates/screen/src/workspace/workspace_templates.rs,
 crates/operators, crates/operators/src/select_core/window_layout.rs, crates/interface-orchestrator/src/ffi_view/through_camera.rs, crates/interface-orchestrator/src/ffi_view/view.rs,
-crates/ffi/src/lib.rs, tools/blender-inventory/arrivals.toml
+crates/ffi/src/lib.rs, tools/melyth-inventory/arrivals.toml
 
 **The reference.**
 - **Dolly View.** View ▸ Navigation ▸ Dolly View… runs `view3d.dolly` as a modal: the pointer
@@ -8284,7 +8284,7 @@ only inside the region. In a background copy:
   showed it, with Passepartout dimmed there.
 
 ## D-1239 · A camera's background images wait for image data-blocks (#142)
-**Where:** tools/blender-inventory/arrivals.toml, crates/actions/src/operator_ids/file_handlers.rs
+**Where:** tools/melyth-inventory/arrivals.toml, crates/actions/src/operator_ids/file_handlers.rs
 
 **The reference.** A camera's background image is an Image or Movie Clip data-block drawn in camera
 view. Properties ▸ Camera ▸ Background Images ▸ Add Image (`view3d.camera_background_image_add`)
@@ -8304,7 +8304,7 @@ point at an image data-block when those exist.
 crates/operators/src/gizmo_core/grid_steps.rs, crates/operators/src/editing_mesh_core/transform_snapping.rs, crates/rigging-core/src/project_values/ruler.rs,
 crates/interface-orchestrator/src/ffi_view/view_rulers.rs, apps/macos/Sources/MelythEngineClient/ViewportRulers.swift,
 apps/macos/Sources/MelythInterface/RulerOverlayView.swift, apps/macos/Sources/MelythInterface/MetalViewportView.swift, apps/macos/Sources/MelythInterface/InterfaceScreenViewports.swift,
-apps/macos/Sources/MelythEngineClient/Engine.swift, tools/xtask-generators/src/blender_keymap.rs,
+apps/macos/Sources/MelythEngineClient/Engine.swift, tools/xtask-generators/src/melyth_keymap.rs,
 apps/macos/Sources/MelythWorkspace/ViewportMode.swift
 
 **The reference** (`view3d_gizmo_ruler.cc`).
@@ -8360,7 +8360,7 @@ Remove and passes to Delete; and a background copy:
 - **Modifiers.** ⇧ measured the cube at "2 m", and ⌃ put the end on its top edge.
 
 ## D-1241 · The View sidebar, the visibility popover and the overlays no longer wait on #119
-**Where:** tools/blender-inventory/panels/viewport.toml, handbook/features/viewport/viewport-overlays.md
+**Where:** tools/melyth-inventory/panels/viewport.toml, handbook/features/viewport/viewport-overlays.md
 
 Each of these three tabs routed its rows to #119 while the issue was open, and the replacements in
 `ItemSidebar`, `OverlayPanelRows`, `ViewCollectionsPanel` and `ObjectTypeVisibilityRows` wired them
@@ -8423,7 +8423,7 @@ the hidden edge read orange over the grey face), with the existing wireframe, Ed
 render tests passing.
 
 ## D-1244 · Edit Mode's own transforms wait for the editable mesh (#125), not L05
-**Where:** tools/blender-inventory/arrivals.toml
+**Where:** tools/melyth-inventory/arrivals.toml
 
 **What changed.** The `transform.` prefix filed every transform operator under #121, the L05 epic.
 Ten of them act only on mesh elements in Edit Mode:
@@ -8535,7 +8535,7 @@ rotation; Melyth decomposes the mirrored matrix, keeping the rotation nearest th
 the same scale and rotation for an unturned object and the same placement always.
 
 ## D-1249 · Randomize Transform draws what the reference draws, and Align Objects keeps the reference's arithmetic
-**Where:** crates/geometry/src/grid_core/mersenne_twister.rs, crates/operators/src/editing_edits_tools/randomize_transform.rs, crates/operators/src/session_align_core/align_objects.rs, crates/operators/src/orientation_alignment.rs, crates/operators/src/viewport_operators/object_transform_operators.rs, crates/interface/src/viewport_chrome/last_operation_layout.rs, crates/interface/src/viewport_chrome/last_operation_fields.rs, crates/hosting/src/ffi_viewport_chrome/melyth_viewport_chrome_snapshot/melyth_viewport_operation_glue.rs, tools/blender-inventory/arrivals.toml
+**Where:** crates/geometry/src/grid_core/mersenne_twister.rs, crates/operators/src/editing_edits_tools/randomize_transform.rs, crates/operators/src/session_align_core/align_objects.rs, crates/operators/src/orientation_alignment.rs, crates/operators/src/viewport_operators/object_transform_operators.rs, crates/interface/src/viewport_chrome/last_operation_layout.rs, crates/interface/src/viewport_chrome/last_operation_fields.rs, crates/hosting/src/ffi_viewport_chrome/melyth_viewport_chrome_snapshot/melyth_viewport_operation_glue.rs, tools/melyth-inventory/arrivals.toml
 
 **The same seed gives the same scatter.** The reference's Randomize Transform is a script: it seeds
 its scripting language's Mersenne Twister and draws `uniform(-x, x)` three at a time for location,
@@ -8634,7 +8634,7 @@ does.
 default. The status bar lists the transform map's keys for every kind (#453).
 
 ## D-1253 · An operator can name the editors it serves, and a menu row resolves only in those
-**Where:** crates/interface/src/viewport_chrome/viewport_chrome_region.rs, tools/xtask-generators/src/blender_menus.rs, tools/blender-inventory/summarize.py
+**Where:** crates/interface/src/viewport_chrome/viewport_chrome_region.rs, tools/xtask-generators/src/melyth_menus.rs, tools/melyth-inventory/summarize.py
 
 **Root cause.** The reference's `transform.translate` acts on the editor it is invoked in, so the
 Graph Editor's Move moves keyframes and the UV Editor's moves UVs. Melyth resolved a menu row by its
@@ -8675,7 +8675,7 @@ expression is typed every printable key goes into it, so a G or an X is text the
 switch to Move or an axis, as in the reference; ⌃= returns to plain numbers.
 
 ## D-1255 · Every snap target and snapping option is the reference's, and the header shows the reference's icons
-**Where:** crates/grease-pencil-core/src/project_values_settings_tools_tool/tool_settings.rs, crates/operators/src/editing_mesh_core/transform_snapping.rs, crates/operators/src/tools_modal_core/modal_transform.rs, crates/operators/src/tools_tool_core/scene_tool_settings.rs, crates/interface-orchestrator/src/ffi_view/view.rs, crates/interface/src/viewport_chrome/popover_transform.rs, crates/interface/src/viewport_chrome/header_transform_controls.rs, crates/interface/src/viewport_chrome/viewport_chrome_region.rs, tools/xtask-generators/src/blender_menus.rs
+**Where:** crates/grease-pencil-core/src/project_values_settings_tools_tool/tool_settings.rs, crates/operators/src/editing_mesh_core/transform_snapping.rs, crates/operators/src/tools_modal_core/modal_transform.rs, crates/operators/src/tools_tool_core/scene_tool_settings.rs, crates/interface-orchestrator/src/ffi_view/view.rs, crates/interface/src/viewport_chrome/popover_transform.rs, crates/interface/src/viewport_chrome/header_transform_controls.rs, crates/interface/src/viewport_chrome/viewport_chrome_region.rs, tools/xtask-generators/src/melyth_menus.rs
 
 **Nine targets in the reference's order.** Increment, Grid, Vertex, Edge, Face, Volume, Edge Center,
 Edge Perpendicular and Face Center, each with the reference's name, description and icon. Grid lands
@@ -8809,7 +8809,7 @@ the reference's result: its own rounding plus its parent's move. Edit Mode's ver
 #125, as Selection to Cursor's do.
 
 ## D-1260 · Affect Only Origins counter-transforms each moved mesh's data, once per mesh, and pins its pivot
-**Where:** crates/operators/src/tools_modal_core/modal_transform.rs, crates/operators/src/tools_tool_core/scene_tool_settings.rs, crates/grease-pencil-core/src/project_values_settings_tools_tool/tool_settings.rs, crates/interface/src/viewport_chrome/popover_view_options.rs, crates/interface/data/interface/panels/panels_tool.tsv, crates/interface/data/interface/viewport_chrome/tool_header_fields.tsv, crates/interface/src/viewport_chrome/tool_header_layout.rs, crates/interface/src/region/properties_editor.rs, crates/hosting/src/interface_region_content/melyth_region_properties.rs, crates/interface/src/region/navigation_chrome.rs, crates/interface/src/viewport_chrome/tool_column_layout.rs, crates/interface/src/viewport_chrome/blender_tool_tables.rs, crates/interface/src/viewport_chrome/tool_settings_items.rs, crates/hosting/src/ffi_viewport_chrome/melyth_viewport_chrome_snapshot/melyth_viewport_tool_header_glue.rs
+**Where:** crates/operators/src/tools_modal_core/modal_transform.rs, crates/operators/src/tools_tool_core/scene_tool_settings.rs, crates/grease-pencil-core/src/project_values_settings_tools_tool/tool_settings.rs, crates/interface/src/viewport_chrome/popover_view_options.rs, crates/interface/data/interface/panels/panels_tool.tsv, crates/interface/data/interface/viewport_chrome/tool_header_fields.tsv, crates/interface/src/viewport_chrome/tool_header_layout.rs, crates/interface/src/region/properties_editor.rs, crates/hosting/src/interface_region_content/melyth_region_properties.rs, crates/interface/src/region/navigation_chrome.rs, crates/interface/src/viewport_chrome/tool_column_layout.rs, crates/interface/src/viewport_chrome/melyth_tool_tables.rs, crates/interface/src/viewport_chrome/tool_settings_items.rs, crates/hosting/src/ffi_viewport_chrome/melyth_viewport_chrome_snapshot/melyth_viewport_tool_header_glue.rs
 
 **The reference's arithmetic.** `data_xform_container_update_all` gives each moved object's data the
 inverse of the object's own change, `inverse(start⁻¹ · now)`, so the shape's world positions do not
@@ -9093,7 +9093,7 @@ entering one it cancels the open menu and opens that one. The popovers behind th
 never modal and already switched on click.
 
 ## D-1476 · Edit Mode's header has the Mesh Edit Mode popover, drawn from the generated panels
-**Where:** tools/blender-inventory/panels/viewport.toml, tools/blender-inventory/arrivals.toml, crates/interface/src/viewport_chrome/mode_overlay.rs, crates/interface/src/viewport_chrome/viewport_chrome_region.rs
+**Where:** tools/melyth-inventory/panels/viewport.toml, tools/melyth-inventory/arrivals.toml, crates/interface/src/viewport_chrome/mode_overlay.rs, crates/interface/src/viewport_chrome/viewport_chrome_region.rs
 
 There is no separate Mesh Edit Mode header popover: in mesh Edit Mode `overlays_layout` appends `mesh_edit_panels` (Mesh Edit Mode with Faces, Center, Retopology and its offset, Vertex Group Weights and Mesh Analysis, then Shading, Measurement, Normals, Freestyle and Developer) to the Overlays popover, written by hand as plain toggle and number rows. (#1167)
 
@@ -9186,12 +9186,12 @@ The Rust-drawn Properties editor has no search field, so Properties' Filter (⌘
 Maximize Area fills the window apart from the top bar and the status bar, as the reference's does (#1550): the inspector column hides while an area is maximized (`WorkspaceLayouts.showsSideColumns`), and Back to Previous is a button in the top bar.
 
 ## D-1628 · Menus read Local View and Quad View, and the camera's type, as the reference's
-**Where:** crates/operators/src/session_element_core/engine_state.rs, tools/blender-inventory/record.py, tools/xtask-drawn-rows/src/panel_visibility.rs
+**Where:** crates/operators/src/session_element_core/engine_state.rs, tools/melyth-inventory/record.py, tools/xtask-drawn-rows/src/panel_visibility.rs
 
 The 3D view's menus show what the reference's show in Local View and Quad View (#1551). The menu
 context carries `viewLocal` while the active view is local and `viewQuad` while it is split in
-four (`BlenderPanelContext.inView`), only for menus, since no Properties panel reads either. The
-recorder gained the `view=quad` state for `VIEW3D_MT_view`: headless Blender cannot split a view
+four (`MelythPanelContext.inView`), only for menus, since no Properties panel reads either. The
+recorder gained the `view=quad` state for `VIEW3D_MT_view`: headless Melyth cannot split a view
 (the operator crashes without a window to draw), so the state hands the menu a view whose
 `region_quadviews` is set and records what it draws. Menu-only states count toward the state bits
 now, after the panels' own. An orthographic camera's context menu has Camera Lens Scale: the app
@@ -9225,7 +9225,7 @@ Preferences and its neighbours as the reference has them (#1555):
   the Save & Load menu when the header is hidden (`USERPREF_PT_save_preferences`).
 - Save & Load lists Load Factory Preferences once. The reference adds a second, template-only row
   while an application template is loaded; Melyth loads none until #1251, so that row is not
-  drawn (`BlenderPanelContext.appTemplateOperations`) rather than shown twice under one name.
+  drawn (`MelythPanelContext.appTemplateOperations`) rather than shown twice under one name.
 - The Spreadsheet's data set list is its toolbar region, and T toggles a channel region it does not
   have (D-1714).
 
@@ -9476,7 +9476,7 @@ background copy: in Scripting, ⌃⌥Space over Info filled the window with Info
 over the Python Console with the console, and pressed again restored the layout.
 
 ## D-1647 · Developer Extras is a recorded state, read as its own axis
-**Where:** tools/blender-inventory/record.py
+**Where:** tools/melyth-inventory/record.py
 
 Edit ▸ Operator Search… is drawn only under `if show_developer:` (#1553), as are four rows of the Help
 menu. The recorder ran every class with Developer Extras off, so the rows were not in the generated
@@ -9560,13 +9560,13 @@ submenu was built with the window's default context rather than its parent's, so
 of every other editor listed Toggle Quad View: live and toggling the 3D view's quad view when one
 was open, "Toggle Quad View — " otherwise. The same loss dropped a parent's per-menu hidden rows.
 
-**The rule.** `BlenderPanelContext.drawing(menu:)` hides the viewport-only rows whenever the menu's
+**The rule.** `MelythPanelContext.drawing(menu:)` hides the viewport-only rows whenever the menu's
 editor (`MenuEditor`, now also naming the File Browser, Asset Browser, Spreadsheet, Preferences and
 Info menus) is not the 3D view, and every submenu, in the AppKit and the SwiftUI menus, inherits the
 context its parent was drawn in.
 
 ## D-1712 · The Asset Browser's Select and View rows wait for it, and never run the File Browser's operators
-**Where:** tools/xtask-generators/src/blender_menus.rs, crates/interface/src/data_browsers/melyth_file_browser_snapshot.rs
+**Where:** tools/xtask-generators/src/melyth_menus.rs, crates/interface/src/data_browsers/melyth_file_browser_snapshot.rs
 
 The reference's Asset Browser is a File Browser space, so its Select ▸ All, None, Invert, Box
 Select and View ▸ Frame Selected are `file.` operators acting on its asset list. Melyth's File
@@ -9620,7 +9620,7 @@ pointer, so the area operators were gone and the empty-space and Scene Collectio
 registered greyed, saying that the inspector is not an area and how to show the Outliner in one.
 
 ## D-1718 · A planned operator lends its row its arrival, and playback is the window's
-**Where:** tools/xtask-generators/src/registered_operators.rs, tools/xtask-generators/src/blender_menus.rs
+**Where:** tools/xtask-generators/src/registered_operators.rs, tools/xtask-generators/src/melyth_menus.rs
 
 The first live walk (D-1710) of every workspace found two more blank rows: View ▸ Play Animation
 in every 3D view of a workspace without a Timeline, and the Dope Sheet's Marker ▸ Rename Marker.
@@ -9714,7 +9714,7 @@ switch is kept per workspace and Spreadsheet like Internal Attributes and Use Fi
 reference keeps it on the space. (#125)
 
 ## D-1653 · Drag is the scene's, and every tool the reference gives a fallback has it
-**Where:** tools/blender-inventory/tools.py, handbook/blender/tools.json, tools/xtask-generators/src/tool_tables.rs, crates/interface/data/interface/viewport_chrome/tool_header_fields.tsv, crates/interface/src/viewport_chrome/tool_header_layout.rs, crates/operators/src/viewport_operators/fallback_tool_operators.rs, crates/interface/src/viewport_chrome/viewport_chrome_region.rs, crates/action-values/src/document/workspace_tool_type.rs, crates/grease-pencil-core/src/project_values_settings_tools_tool/tool_settings.rs, crates/operators/src/edit_tool_gizmos.rs, crates/operators/src/engine_view_tools/tool_gizmo_shape.rs, crates/engine-session/src/view_gizmo_part.rs
+**Where:** tools/melyth-inventory/tools.py, handbook/melyth/tools.json, tools/xtask-generators/src/tool_tables.rs, crates/interface/data/interface/viewport_chrome/tool_header_fields.tsv, crates/interface/src/viewport_chrome/tool_header_layout.rs, crates/operators/src/viewport_operators/fallback_tool_operators.rs, crates/interface/src/viewport_chrome/viewport_chrome_region.rs, crates/action-values/src/document/workspace_tool_type.rs, crates/grease-pencil-core/src/project_values_settings_tools_tool/tool_settings.rs, crates/operators/src/edit_tool_gizmos.rs, crates/operators/src/engine_view_tools/tool_gizmo_shape.rs, crates/engine-session/src/view_gizmo_part.rs
 
 The tool header's Drag (#1561) existed for the transform tools only (D-811), with its Active Tool
 choice kept in Melyth's preferences, and the Edit Mode tools ran on any press.
@@ -9762,7 +9762,7 @@ checks of what each handle kind is sent and of what a press off Bevel's handle d
 A vector field marked `world` in the operation field table is shown through `shown_from_world` and written back through `world_from_shown` in the operation glue, both using `PartTransform`'s reference-axes conversion, so Spin, Screw, Extrude Repeat and Point to Target show Melyth's Y-up values in the reference's Z-up axes while the actions keep their documented Y-up world values. (#1588)
 
 ## D-1855 · Tooltips appear after half a second, toolbar tools show their name first, and every tool has a description and shortcut
-**Where:** crates/interface/src/viewport_chrome/tool_column_layout.rs, crates/interface/src/image_editor/tool_column.rs, tools/blender-inventory/tools.py, tools/xtask-generators/src/tool_tables.rs, handbook/blender/tools.json
+**Where:** crates/interface/src/viewport_chrome/tool_column_layout.rs, crates/interface/src/image_editor/tool_column.rs, tools/melyth-inventory/tools.py, tools/xtask-generators/src/tool_tables.rs, handbook/melyth/tools.json
 
 **Superseded by D-5113:** tooltips no longer float; the description shows in the status bar.
 
@@ -9833,7 +9833,7 @@ File and found neither. `MenuSearchIndex.topBarMenus` now starts with `TOPBAR_MT
 clipboard. That is the text a bug report needs, with the date in ISO form so it reads the same in
 every locale. The button then reads **Copied** until the window closes.
 ## D-1857 · A control arrives with an open issue, never a roadmap slice, and Edit Mode has the transform tools and gizmo
-**Where:** tools/gates/arrivals/src/arrivals_gate.rs, tools/blender-inventory/arrivals.toml, tools/blender-inventory/panels/properties.toml, crates/screen-values/src/screen_layout/edit_mesh_tools.rs, crates/screen-values/src/screen_layout/editor_tool.rs, crates/interface/data/interface/viewport_chrome/tool_header_fields.tsv, crates/interface/src/viewport_chrome/tool_header_layout.rs, crates/operators/src/gizmo_placement.rs, crates/operators/src/scene_tools/scale_cage.rs, crates/operators/src/tools_modal_core/modal_transform.rs, crates/interface, crates/operators/src/select_core/element_transform.rs
+**Where:** tools/gates/arrivals/src/arrivals_gate.rs, tools/melyth-inventory/arrivals.toml, tools/melyth-inventory/panels/properties.toml, crates/screen-values/src/screen_layout/edit_mesh_tools.rs, crates/screen-values/src/screen_layout/editor_tool.rs, crates/interface/data/interface/viewport_chrome/tool_header_fields.tsv, crates/interface/src/viewport_chrome/tool_header_layout.rs, crates/operators/src/gizmo_placement.rs, crates/operators/src/scene_tools/scale_cage.rs, crates/operators/src/tools_modal_core/modal_transform.rs, crates/interface, crates/operators/src/select_core/element_transform.rs
 
 **Why.** The person found Edit Mode's Move, Rotate, Scale and Transform tools greyed with "Arrives with
 R2.4c" after L06 had merged, and asked why stale values were kept. R2.4c is a slice of the old
@@ -9946,14 +9946,14 @@ workspace's views being rebuilt.
 **Where:** crates/interface/src/region/tab_layout.rs, crates/interface/src/panels/panel_tables.rs, crates/interface/src/layout/panel_placement.rs, crates/interface/src/panels/content_panels.rs, crates/interface/data/interface/panels/panels_object.tsv, crates/hosting/src/interface_region_content/melyth_region_properties/melyth_region_content.rs
 
 **Why.** The Object tab drew Delta Transform as its own card with its own grip. In the reference it
-is `OBJECT_PT_delta_transform`, with `bl_parent_id = "OBJECT_PT_transform"` and `DEFAULT_CLOSED`: a
+is `OBJECT_PT_delta_transform`, with `mel_parent_id = "OBJECT_PT_transform"` and `DEFAULT_CLOSED`: a
 closed sub-panel inside Transform. Transform is one of Melyth's replacements, and
-`BlenderPanelsView.arrangePieces` lifts a replaced panel's generated children out as separate pieces,
+`MelythPanelsView.arrangePieces` lifts a replaced panel's generated children out as separate pieces,
 so that a replacement which knows nothing of them does not lose them (the Light data section keeps
 Shadow that way). Dragging Transform past it changed the saved order and moved nothing (#1612).
 
 **The rule.** A caller names the replacements that draw their own sub-panels in `nesting:`. For those,
-`arrangePieces` keeps the children inside, `BlenderPanelsView` hands them over as `panelChildren`
+`arrangePieces` keeps the children inside, `MelythPanelsView` hands them over as `panelChildren`
 in the environment, and the replacement places them with `PanelChildren()` inside its
 `CollapsiblePanel`, where they take the replacement as their parent: drawn as sub-panels, closed at
 first as the data says, with no grip. Every other replacement keeps today's behaviour; of the eleven
@@ -10248,8 +10248,8 @@ adds no modifier yet.
 ## D-2474 · Solid shading's volume density waits for the raymarching renderer
 **Replaced by D-4338.** Solid shading now ray-marches or slices the active grid.
 
-**Where:** tools/blender-inventory/panels/properties.toml
-**Where:** tools/blender-inventory/panels/properties.toml, crates/interface/data/interface/panels/panels_data.tsv, crates/hosting/src/interface_region_content/melyth_region_properties/melyth_region_lists.rs
+**Where:** tools/melyth-inventory/panels/properties.toml
+**Where:** tools/melyth-inventory/panels/properties.toml, crates/interface/data/interface/panels/panels_data.tsv, crates/hosting/src/interface_region_content/melyth_region_properties/melyth_region_lists.rs
 
 The reference's Solid shading draws a volume's density by raymarching a 3D texture of the active
 grid, which needs a volume renderer Melyth's viewport does not have yet. Density, Interpolation and
@@ -10263,7 +10263,7 @@ volume shows in Solid shading with the Wireframe overlay or its object's Wirefra
 The Volume Data tab draws the generated `data.volume` panels: OpenVDB File is a plain File Path text row, Grids lists the open file's grid names with the active one marked (`volume_grids_of`), then Viewport Display and Render (Space). Clicking a grid row does nothing yet.
 
 ## D-2548 · Curves, surfaces and lattices draw the mesh's Shape Keys panel, with the reference's menus
-**Where:** crates/interface/src/panels/content_panels.rs, crates/hosting/src/interface_region_content/melyth_region_properties/melyth_region_lists.rs, crates/operators/src/session_element_core/shape_key_operators.rs, crates/interface/data/interface/panels/panels_data.tsv, crates/hosting/src/interface_region_content/melyth_region_properties/melyth_region_content.rs, tools/blender-inventory/panels/properties.toml, tools/blender-inventory/editors/editors.toml
+**Where:** crates/interface/src/panels/content_panels.rs, crates/hosting/src/interface_region_content/melyth_region_properties/melyth_region_lists.rs, crates/operators/src/session_element_core/shape_key_operators.rs, crates/interface/data/interface/panels/panels_data.tsv, crates/hosting/src/interface_region_content/melyth_region_properties/melyth_region_content.rs, tools/melyth-inventory/panels/properties.toml, tools/melyth-inventory/editors/editors.toml
 
 `DATA_PT_shape_keys` polls for meshes, lattices, curves and surfaces (`properties_data_mesh.py`), so
 one `ShapeKeysPanel` serves all of them, told its owner. Add Rest Position is a mesh's alone. The
@@ -10356,7 +10356,7 @@ lists: only the Compositor draws a gizmo, every node header has Pin, and the Com
 editors lead with their pickers.
 
 ## D-2769 · A tool row counts as built only when its exact tool is registered
-**Where:** crates/operators/src/viewport_operators/fallback_tool_operators.rs, tools/blender-inventory/arrivals.toml
+**Where:** crates/operators/src/viewport_operators/fallback_tool_operators.rs, tools/melyth-inventory/arrivals.toml
 
 **Root cause.** The Fallback Tool pie built its rows' ids as one interpolated literal,
 `"wm.tool_set_by_id.\(tool)"`. The operator scanner reads an interpolated literal as a prefix that
@@ -10405,7 +10405,7 @@ The in-app sweep of the modifier issues found four defects in the background cop
   same: an Escape or a press releases the held menu, and the press's release is swallowed with it.
 
 ## D-2812 · A menu that inlines another menu's contents keeps the place it inlines them
-**Where:** tools/xtask-generators/src/recorded_rows.rs, tools/xtask-generators/src/blender_menus.rs
+**Where:** tools/xtask-generators/src/recorded_rows.rs, tools/xtask-generators/src/melyth_menus.rs
 
 The reference's Add Modifier menu draws the asset catalogs with `menu_contents` between the built-in
 submenus and the Geometry Nodes row. The catalogs menu is drawn in code, so the recording has no
@@ -10442,14 +10442,14 @@ the modifier after the group, hide its selector and make one undo step.
 The workspace window's content is the Rust-drawn screen surface, which accepts first responder only while one of its text fields is being edited (`InterfaceScreenSurfaceView.acceptsFirstResponder`), so a window opens with no field holding its keys and the opening-focus anchor is gone.
 
 ## D-2925 · The node sidebar's Properties panel and Set Default Group Node Width are the reference's own rows
-**Where:** crates/interface/src/node_editor/sidebar_template_rows.rs, crates/interface/src/node_editor/group_snapshot.rs, tools/blender-inventory/arrivals.toml
+**Where:** crates/interface/src/node_editor/sidebar_template_rows.rs, crates/interface/src/node_editor/group_snapshot.rs, tools/melyth-inventory/arrivals.toml
 
 The node sidebar's Properties panel, built in `interface-node-editor`'s `sidebar_tabs`, draws the active node's settings and unlinked input values as the reference's node inputs template does, with Update for a Script node and the format and path rows for a File Output node. The Group panel's button that copies the active group node's width into the tree's default runs the reference's `node.default_group_width_set`.
 
 ## D-2831 · MMB Action, Alt-MMB Drag Action and Activate Gizmo change the 3D view's own mouse handling
 **Where:** crates/interface/src/app_windows/preferences_pages/keymap_page.rs
 
-Melyth's 3D view reads three of the Blender keymap's preferences directly, since its mouse handling
+Melyth's 3D view reads three of the Melyth keymap's preferences directly, since its mouse handling
 is native rather than keymap rows. MMB Action Pan swaps orbit and pan: a middle drag pans and
 Shift-middle orbits, and a trackpad pan and Shift-pan swap the same way (`use_v3d_mmb_pan`).
 Alt-MMB Drag Action Absolute turns ⌥-middle drags into absolute views: north Top, south Bottom, east
@@ -10526,7 +10526,7 @@ recurses over every descendant and over the pose bones there, so the result does
 order. A bone collection row makes that collection active.
 
 ## D-3143 · The panel recording covers the scene's render states, and every render row names the issue that delivers it
-**Where:** tools/blender-inventory/record.py, tools/blender-inventory/recording_context.py, tools/blender-inventory/panels/properties.toml, tools/blender-inventory/arrivals.toml, crates/interface/data/interface/panels/panels_output.tsv
+**Where:** tools/melyth-inventory/record.py, tools/melyth-inventory/recording_context.py, tools/melyth-inventory/panels/properties.toml, tools/melyth-inventory/arrivals.toml, crates/interface/data/interface/panels/panels_output.tsv
 
 **Before.** The recording ran with the factory scene's engine and output only, so every panel whose
 poll needs another engine, a movie format, Freestyle or Stereoscopy failed in every state and was
@@ -10557,7 +10557,7 @@ holds 130 states, past the 128 a `u128` mask holds, so the mask widened to 256 (
 paths, so the Output tab has its own view, `OutputProperties`, to bind them.
 
 ## D-3147 · The scene's render states are a second axis of panel visibility, ANDed with the object's
-**Where:** tools/xtask-drawn-rows/src/panel_visibility.rs, tools/blender-inventory/record.py
+**Where:** tools/xtask-drawn-rows/src/panel_visibility.rs, tools/melyth-inventory/record.py
 
 A panel's visibility was one state: the active object's kind and mode, with deviations such as Edit
 Mode or local view, where a single deviation replaces the base. The render engine, movie output,
@@ -10573,7 +10573,7 @@ needs two of them, such as Encoding with Workbench, is known.
 is neutral (shown), so it never hides an object's panels. A panel shown in no object state and in no
 scene state keeps an empty mask, so it is still not generated.
 
-**At run time.** `BlenderPanelContext.sceneStates` comes from the active scene. With none active, the
+**At run time.** `MelythPanelContext.sceneStates` comes from the active scene. With none active, the
 object-and-view decision stands alone, as before. With one or more, the scene decision must hold: one
 state reads its own bit, two read their recorded pair, three or more require every recorded pair. A
 panel whose object bits are all equal never read the object, so the scene decision alone settles it,
@@ -10638,13 +10638,13 @@ session carries the rest of Encoding:
   by FFmpeg with a silent track until the sequencer's sound (D-4075).
 
 ## D-3162 · A panel's state mask holds 256 states, written as one hex literal on both sides
-**Where:** tools/xtask-drawn-rows/src/state_mask.rs, tools/xtask-drawn-rows/src/panel_visibility.rs, tools/xtask-generators/src/blender_panels.rs, tools/xtask-generators/src/blender_menus/entries_with_masks.rs
+**Where:** tools/xtask-drawn-rows/src/state_mask.rs, tools/xtask-drawn-rows/src/panel_visibility.rs, tools/xtask-generators/src/melyth_panels.rs, tools/xtask-generators/src/melyth_menus/entries_with_masks.rs
 
 Merging L10c's iTaSC states (12) with L12a's scene states (14) gave 130 recorded states, and a
 panel's mask was a `u128` in the generator and a `UInt128` in Swift.
 
 **No state could be dropped.** A combined state is redundant only when every panel, menu and row
-shows in it exactly as in both of its singles together, since that is what `BlenderPanelContext`
+shows in it exactly as in both of its singles together, since that is what `MelythPanelContext`
 falls back to. Measured over the recording, none of the 130 is: rows read one deviation and ignore
 the other (Vertex Groups' Move rows follow two lists whatever the selection), so the combination is
 not the AND of its singles.
@@ -10662,7 +10662,7 @@ for masks under 128 bits, and a mask past them adds at most 32 hex digits.
 `the_recorded_reference_hides_what_its_polls_hide_for_each_object`, the workspace checks.
 
 ## D-3041 · Brush and texture panels are recorded per subject, and each row carries the subjects it shows for
-**Where:** tools/blender-inventory/brush_states.py, tools/blender-inventory/texture_states.py, tools/blender-inventory/row_merging.py, tools/xtask-generators/src/blender_panels.rs
+**Where:** tools/melyth-inventory/brush_states.py, tools/melyth-inventory/texture_states.py, tools/melyth-inventory/row_merging.py, tools/xtask-generators/src/melyth_panels.rs
 
 Supersedes D-968's exception for brush panels (#1266). A brush panel's rows depend on the active
 brush, and a Texture tab panel's rows on the texture, which the object states do not vary.
@@ -10682,7 +10682,7 @@ brush, and a Texture tab panel's rows on the texture, which the object states do
   setting it is drawn for. The recorder then predicts every recorded state from that and fails on any
   difference, so a rule that the product of settings cannot express is never written.
 - The generator interns the conditions into a table of one JSON line each, parsed on first use, and
-  gives each panel `subject` and `itemsSubject` indexes. `BlenderPanelContext.subject` carries the
+  gives each panel `subject` and `itemsSubject` indexes. `MelythPanelContext.subject` carries the
   mode, type and setting values, and a row shows when its object mask and its condition both hold.
 - A brush tab keeps only the rows its own mode can show. A panel with more than 120 rows moves them to
   a named array, which the generated-file splitter now splits like a dictionary.
@@ -10780,7 +10780,7 @@ tracer does not read yet names the issue it arrives in: #43, or #1689 for baking
 Open Image Denoise rows, once labelled #1591, work since D-4073 and D-4121.
 
 ## D-3801 · The panels are recorded with Melyth's render device, the GPU
-**Where:** tools/blender-inventory/record.py
+**Where:** tools/melyth-inventory/record.py
 
 The recorder ran on a factory start, whose path tracer device is the CPU, so every panel that polls
 on the device was recorded for a device Melyth does not have: Path Guiding and its debug panel, the
@@ -10807,7 +10807,7 @@ The Rust-drawn tab rail (`push_rail`) swaps its tabs at once when the active obj
 ## D-3383 · A click updates only the views that show what it changed
 **Where:** handbook/decisions/app/swift-host.md
 
-The panel context is no longer a SwiftUI environment value: `BlenderPanelContext.follow` sets `BlenderPanelContext.active` once, a closure that builds the context from the engine and layouts when a reader asks. The window's engine observers live in `MelythWindowController`'s `ObservationFollower`, which calls back only when a followed value actually changes.
+The panel context is no longer a SwiftUI environment value: `MelythPanelContext.follow` sets `MelythPanelContext.active` once, a closure that builds the context from the engine and layouts when a reader asks. The window's engine observers live in `MelythWindowController`'s `ObservationFollower`, which calls back only when a followed value actually changes.
 
 ## D-3384 · Every interaction is timed from its input event to the end of the work it caused
 **Where:** handbook/decisions/app/swift-host.md
@@ -10973,7 +10973,7 @@ The Outliner built its tree in Swift from the client's copy of the project, abou
 - Show Active, Show Object Hierarchy, Show and Hide One Level, and Expand/Collapse All;
 - what a right-click selects, and which rows a context-menu operator acts on;
 - the drop rules, their hints and which rows a drag carries;
-- the Blender File and Unused Data listing: each data-block's users, which are unused, which types Purge
+- the Melyth File and Unused Data listing: each data-block's users, which are unused, which types Purge
   removes, the Filter by Type rule and what a click on a data-block selects;
 - the grouped icons a closed row shows, and the Properties tab a row's icon opens.
 
@@ -10981,7 +10981,7 @@ A second interface would have had to write all of it again (#1768). It is now `m
 crate with no dependencies but `melyth-names`. Its input is a small facts snapshot that
 `outliner_view_facts.rs` builds from the project. The session answers through registry actions:
 - **Reads:** `outliner_view` (the rows to draw), `outliner_open_rows`, `outliner_show_active`,
-  `outliner_drop_hint`, `outliner_data_blocks` for the Blender File and Unused Data views, and
+  `outliner_drop_hint`, `outliner_data_blocks` for the Melyth File and Unused Data views, and
   `outliner_menu_targets` for the rows a context-menu operator acts on and which ones would change anything.
 - **Gestures:** `outliner_row_click`, `outliner_icon_double_click`, `outliner_right_click`,
   `outliner_select_every_row`, `outliner_walk_select`, `outliner_drag_rows`, `outliner_drop_items`,
@@ -11029,10 +11029,10 @@ The session's answers to these actions live in `melyth-session-outliner-core`, a
 - the search wildcards and the right-click.
 
 ## D-4334 · Cycles Debug is a recorded preference state, and the Debug panel's rows follow the system
-**Where:** tools/blender-inventory/record.py, tools/blender-inventory/recording_context.py, tools/blender-inventory/panels/properties.toml
+**Where:** tools/melyth-inventory/record.py, tools/melyth-inventory/recording_context.py, tools/melyth-inventory/panels/properties.toml
 
 The reference's Render ▸ Debug panel polls `prefs.experimental.use_cycles_debug and
-prefs.view.show_developer_ui` (`intern/cycles/blender/addon/ui.py` 71-79) through
+prefs.view.show_developer_ui` (`intern/cycles/melyth/addon/ui.py` 71-79) through
 `bpy.context.preferences`, which the recorder's context never sees. So the panel was recorded with
 no state shown and no rows, and Melyth drew nothing. Its draw also branches on `platform.system()`:
 Metal on macOS, and CUDA, OptiX and HIP elsewhere.
@@ -11060,10 +11060,10 @@ Metal on macOS, and CUDA, OptiX and HIP elsewhere.
 the panel with both preferences on.
 
 ## D-4339 · Bake from Multires is a recorded scene state for each bake type
-**Where:** tools/blender-inventory/record.py, tools/blender-inventory/recording_context.py, tools/xtask-drawn-rows/src/panel_visibility.rs
+**Where:** tools/melyth-inventory/record.py, tools/melyth-inventory/recording_context.py, tools/xtask-drawn-rows/src/panel_visibility.rs
 
 The reference's Bake panel draws a different branch while `render.bake.use_multires` is on
-(`intern/cycles/blender/addon/ui.py` 2086-2115 and 2217-2240): Bake (Multires) in place of Bake,
+(`intern/cycles/melyth/addon/ui.py` 2086-2115 and 2217-2240): Bake (Multires) in place of Bake,
 the bake type of `BakeSettings` in place of Cycles' bake type, no View From, Influence or Selected to
 Active, and in Output Clear Image, Low Resolution Mesh for Displacement and Vector Displacement, and
 Space for Vector Displacement. The recorder had recorded only the default branch, so Melyth drew
@@ -11366,10 +11366,10 @@ not decode), and `InterfaceRequests.required` stops with it.
 ## D-5008 · Interface regions are laid out, hit-tested and painted by Rust on the GPU
 **Where:** crates/interface-draw/src/draw_list.rs, crates/interface/src/lib.rs, crates/interface/src/layout.rs, crates/interface/src/interface_widgets.rs, crates/interface/src/panels/panel_definition.rs, crates/interface/src/region/interface_region.rs, crates/interface/src/render_interface_painter.rs, crates/interface/src/render_interface_region/retained_window.rs
 
-Measured on 2026-11-12, the SwiftUI interface answered 7 to 400 times slower than Blender's, and
+Measured on 2026-11-12, the SwiftUI interface answered 7 to 400 times slower than Melyth's, and
 70 to 85% of that time was SwiftUI building and laying out views, with the engine at 0 to 19 ms. A region
 is now Rust data: its panels come from `melyth-interface-panels`, its values are read from the engine by
-path, `melyth-interface-layout` turns them into a draw list and a hit list with Blender's layout rules,
+path, `melyth-interface-layout` turns them into a draw list and a hit list with Melyth's layout rules,
 `melyth-interface-widgets` answers pointer and key events, and `melyth-render-interface-painter` draws the
 list in one batched pass. The Mac host is one AppKit view per region holding a `CAMetalLayer`; it forwards
 raw events through `melyth_region_event` and shows native menus, tooltips and the cursor the reply asks for.
@@ -11389,13 +11389,13 @@ Only `io` reads files, so the host reads the system interface font and passes it
 The boundary counts a revision each time `melyth_engine_state_changes` reports a change and each time a
 region applies an edit. A region re-reads its property values only when that revision moved, lays out
 again only when its values, size, scroll, open panels or widget states changed, and paints only after a
-new layout, so an unrelated change costs one integer comparison per region (Blender's region redraw tag).
+new layout, so an unrelated change costs one integer comparison per region (Melyth's region redraw tag).
 
 
 ## D-5011 · The whole window is one Rust screen, and a workspace switch never reaches SwiftUI
 **Where:** crates/interface/src/screen/interface_screen.rs, crates/interface/src/screen/window_frames.rs, crates/interface/src/render_interface_region/retained_window.rs
 
-Like Blender's window, the top bar, the workspace sidebar, the area tree, the inspector (Outliner over the
+Like Melyth's window, the top bar, the workspace sidebar, the area tree, the inspector (Outliner over the
 properties editor) and the status bar are areas of one `InterfaceScreen`, composed into one draw list and
 painted once per change. The window areas are kept across workspaces; each workspace keeps its own area
 tree, so a switch from the top bar or the sidebar is decided in Rust (`workspace.activate:<id>`) and costs a
@@ -11577,7 +11577,7 @@ the state when its revision moves; there is no per-view copy and no Swift mirror
 ## D-5040 · Node titles and rows draw at every zoom; sockets only above a fifth
 **Where:** crates/interface/src/node_editor/node_row_widgets.rs, crates/interface/src/node_editor/node_canvas_layout.rs, crates/interface/src/node_editor/canvas_extras.rs
 
-The reference draws a node's header, rows and buttons at every zoom and skips only sockets, the group indicator, automatic labels and reroute labels when the view scale is at or below `NODE_TREE_SCALE_SMALL` (0.2, `draw_node_details` in `source/blender/editors/space_node/node_draw.cc`). The node editor follows it with `DETAILS_ZOOM_FLOOR` at 0.2. The earlier 0.35 text floor hid every title and row of a tall tree framed to fit, such as the default material in a small Shader editor, so its nodes showed as empty boxes.
+The reference draws a node's header, rows and buttons at every zoom and skips only sockets, the group indicator, automatic labels and reroute labels when the view scale is at or below `NODE_TREE_SCALE_SMALL` (0.2, `draw_node_details` in `source/melyth/editors/space_node/node_draw.cc`). The node editor follows it with `DETAILS_ZOOM_FLOOR` at 0.2. The earlier 0.35 text floor hid every title and row of a tall tree framed to fit, such as the default material in a small Shader editor, so its nodes showed as empty boxes.
 
 ## D-5041 · The screen's File Browser starts from the area's model defaults
 **Where:** crates/interface/src/view_state/melyth_screen_hosts.rs, crates/interface/src/data_browsers/file_browser_region.rs
@@ -11614,7 +11614,7 @@ The Rust status bar read `hints`, `warning` and `memory_megabytes` from the wind
 **Fix.** Every time the screen places its areas, the window record writes the inspector's Outliner (`-3`) and Properties (`-4`) frames into `inspectorFramesInWindow` and each tree area's frame through `recordFrame`, in the window's top-left points. The pointer's area, which the screen already reports, picks among them as D-1101 describes.
 
 ## D-5045 · Node panels come from the reference's node declarations and are opened per node
-**Where:** tools/blender-inventory/node_panels.py, crates/nodes-core/src/node_core_catalogue/node_catalogue.rs, crates/nodes/src/tree_core/tree_layout.rs, crates/action-values/src/rigging/node_tree_data.rs, crates/operators/src/session_element_core/node_editing/apply_operation.rs
+**Where:** tools/melyth-inventory/node_panels.py, crates/nodes-core/src/node_core_catalogue/node_catalogue.rs, crates/nodes/src/tree_core/tree_layout.rs, crates/action-values/src/rigging/node_tree_data.rs, crates/operators/src/session_element_core/node_editing/apply_operation.rs
 
 The reference declares collapsible panels on 29 built-in nodes (Principled BSDF's Diffuse, Subsurface,
 Specular, Transmission, Coat, Sheen, Emission and Thin Film among them) with `add_panel(...).default_closed(...)`
@@ -11727,7 +11727,7 @@ view's shelf is always the texture-paint brushes, so the image editor uses the s
 events to an image area and after each refresh.
 
 ## D-5057 · Toolbars list each mode's tools from the reference, and header number fields edit in place
-**Where:** crates/interface/src/viewport_chrome/blender_tool_tables.rs, crates/interface/src/viewport_chrome/tool_column_layout.rs, crates/interface/src/viewport_chrome/tool_settings_items.rs, crates/hosting/src/ffi_viewport_chrome/melyth_viewport_chrome_snapshot.rs
+**Where:** crates/interface/src/viewport_chrome/melyth_tool_tables.rs, crates/interface/src/viewport_chrome/tool_column_layout.rs, crates/interface/src/viewport_chrome/tool_settings_items.rs, crates/hosting/src/ffi_viewport_chrome/melyth_viewport_chrome_snapshot.rs
 
 Sculpt, Texture, Vertex and Weight Paint use the reference's own tool lists; the table used to put the
 Object Mode tools first. Tools that use brushes show the brush selector and brush popovers; symmetry popovers
@@ -12321,7 +12321,7 @@ Test: `every_press_and_key_reports_the_area_and_control_it_reached_or_why_it_sto
 ## D-5131 · A unified brush setting's panel row reads the unified paint settings
 **Where:** crates/hosting/src/interface_region_content/unified_paint_owner.rs, crates/hosting/src/interface_region_content/melyth_region_properties/melyth_region_content.rs, crates/hosting/src/interface_region_content/melyth_region_properties/melyth_region_brush_subject.rs, crates/hosting/src/ffi_viewport_chrome/melyth_viewport_chrome_snapshot/melyth_viewport_tool_header_glue.rs, crates/interface/src/panels/properties_content.rs, crates/interface/src/panels/content_panels.rs, crates/interface/src/region/interface_region.rs
 
-The reference draws Size, Strength, Weight, Input Samples and the colours through `UnifiedPaintPanel.prop_unified` and `prop_unified_color` (`scripts/startup/bl_ui/properties_paint_common.py`), which choose the owner at draw time: the paint mode's `unified_paint_settings` when its `use_unified_*` flag is on, the brush otherwise. The recorded panel tables keep one fixed owner column (`Brush.size`), so Melyth rooted every such row at the brush. With Use Unified Size ticked, Sculpting's Brush Settings panel showed the brush's 70 px while the tool header, which already switched owners, showed the unified 100 px, and editing the panel changed a value the stroke never used.
+The reference draws Size, Strength, Weight, Input Samples and the colours through `UnifiedPaintPanel.prop_unified` and `prop_unified_color` (`scripts/startup/mel_ui/properties_paint_common.py`), which choose the owner at draw time: the paint mode's `unified_paint_settings` when its `use_unified_*` flag is on, the brush otherwise. The recorded panel tables keep one fixed owner column (`Brush.size`), so Melyth rooted every such row at the brush. With Use Unified Size ticked, Sculpting's Brush Settings panel showed the brush's 70 px while the tool header, which already switched owners, showed the unified 100 px, and editing the panel changed a value the stroke never used.
 
 One table in `unified_paint_owner.rs` now says which brush properties a unified flag takes over: size, unprojected size and the size unit follow `use_unified_size`; strength `use_unified_strength`; weight `use_unified_weight`; input samples `use_unified_input_samples`; color and secondary color `use_unified_color`. The tool header reads its owner from it (its own four-entry copy is gone), the properties content lists the rows it currently takes over as `row_roots`, which the panel builder uses before the owner column, and the brush subject reads its `size_unit` field from the same owner, as the reference's `size_owner.use_locked_size`, so the Scene and View size rows follow the settings in use. Pressure toggles stay on the brush, as in the reference. A change of `row_roots` rebuilds the panels, so ticking a unified box re-roots its rows at once.
 
@@ -12673,7 +12673,7 @@ The Properties editor's Collection tab drew `OUTLINER_COLLECTION`. The reference
 The vector carries the unit now, read from the property's subtype and unit exactly as the number's is, and each element is written through it. The reference gets the same answer from `PROP_TRANSLATION` and `PROP_EULER` (`rna_object.cc:3155`, `:3181`).
 
 ## D-5165 · A menu row carries the reference's icon id, not a system symbol
-**Where:** tools/xtask-generators/src/blender_menus/entries_with_masks.rs
+**Where:** tools/xtask-generators/src/melyth_menus/entries_with_masks.rs
 
 Menu rows drew their label and no icon. Two faults stacked.
 
@@ -13017,7 +13017,7 @@ The person decided (2026-11-14) how Melyth looks, and it is two choices, never m
 
 This is a different axis from D-1155's Match System / Light / Dark, which stays as it is: that chooses the shade, this chooses the design language.
 
-Melyth is already close to it in its drawing, since every region's colours, metrics and widgets are ported from the reference. What is not is its icons: 26 distinct Apple system symbols name the tools in `crates/operators`'s four tool files, about 53 more are passed as `symbol:` from the Swift workspace, and a few (`chevron.down`, `arrowtriangle.up.fill`, `square.grid.2x2`) are drawn by engine regions. Those belong to the macOS appearance alone. The reference's own art for them is in `../blender/release/datafiles/icons`, 152 `ops.*.dat` tool icons that `crates/render-core/data/render/interface_icons/reference_icons.pack` does not yet carry.
+Melyth is already close to it in its drawing, since every region's colours, metrics and widgets are ported from the reference. What is not is its icons: 26 distinct Apple system symbols name the tools in `crates/operators`'s four tool files, about 53 more are passed as `symbol:` from the Swift workspace, and a few (`chevron.down`, `arrowtriangle.up.fill`, `square.grid.2x2`) are drawn by engine regions. Those belong to the macOS appearance alone. The reference's own art for them is in `../melyth/release/datafiles/icons`, 152 `ops.*.dat` tool icons that `crates/render-core/data/render/interface_icons/reference_icons.pack` does not yet carry.
 
 A control therefore names what it *is*, not which picture to draw, and the appearance decides the picture. Until the switch is built, the default appearance is the one being made right, and any new control takes a reference icon id, never a system symbol.
 
@@ -13026,7 +13026,7 @@ A control therefore names what it *is*, not which picture to draw, and the appea
 
 Melyth's toolbars named Apple's system symbols: `cursorarrow` for Cursor, `tshirt` for Cloth Filter, `theatermasks` for Mask. Under D-5195 the default appearance copies the reference exactly, so those were the wrong picture on every machine.
 
-The reference's own tool art was already vendored and packed: `crates/render-core` holds 149 icons copied from the installed reference application, because the source tree keeps them as Git LFS pointers, and `data/reference_icons.pack` carries them. Only the tools did not name them. Each of the 129 tool entries was matched to the reference's tool of the same label (`scripts/startup/bl_ui/space_toolsystem_toolbar.py`, where each `ToolDef` gives its `icon`), and now names that icon: Cursor draws `ops.generic.cursor`, Scale `ops.transform.resize`, Cloth Filter `ops.sculpt.cloth_filter`. Melyth's Bone Size took the reference's name too, B-Bone Size.
+The reference's own tool art was already vendored and packed: `crates/render-core` holds 149 icons copied from the installed reference application, because the source tree keeps them as Git LFS pointers, and `data/reference_icons.pack` carries them. Only the tools did not name them. Each of the 129 tool entries was matched to the reference's tool of the same label (`scripts/startup/mel_ui/space_toolsystem_toolbar.py`, where each `ToolDef` gives its `icon`), and now names that icon: Cursor draws `ops.generic.cursor`, Scale `ops.transform.resize`, Cloth Filter `ops.sculpt.cloth_filter`. Melyth's Bone Size took the reference's name too, B-Bone Size.
 
 `every_tool_draws_an_icon_the_reference_pack_carries` walks every tool of every viewport mode, every edited data kind and every other editor, and fails on any icon the pack does not carry. It is what caught the 39 tools that a first pass missed, and what will catch the next system symbol that creeps in.
 
@@ -13040,7 +13040,7 @@ The host now takes the opening anchor, which is already in screen coordinates, a
 ## D-5200 · The Editor Type menu is one Rust list, in the reference's `ui_type` order, under its four headings
 **Where:** crates/screen-values/src/workspace/editor_type_choices.rs, crates/screen/src/workspace/workspace_requests.rs, crates/screen-values/src/screen_layout/editor_kind.rs, crates/screen-values/src/screen_layout/other_editor.rs, crates/operators/tests/interface_tools/workspace/editor_type_choices_behaviour.rs
 
-The editor-type button's menu was a list typed out in Swift: twenty-three rows in the wrong order, with no heading on any row, no icon, and no shortcut. The reference builds it from one RNA enum, `Area.ui_type`, whose items are `rna_enum_space_type_items` (`source/blender/makesrna/intern/rna_space.cc:90`) with each space that has a `space_subtype_item_extend` replaced by its own items (`rna_Area_ui_type_itemf`, `rna_screen.cc:202`): the image modes (`rna_space.cc:323`), the registered node tree types in registration order — geometry, compositor, shader, texture (`node_register.cc:145`), the action modes (`rna_space.cc:288`), the graph modes (`:189`) and the file browse modes (`:214`). `def_but_rna__menu` (`interface.cc:4561`) then draws one row per item with the item's own icon (`:4741`), a label for each heading item (`:4723`) and a new column at every heading (`:4703`).
+The editor-type button's menu was a list typed out in Swift: twenty-three rows in the wrong order, with no heading on any row, no icon, and no shortcut. The reference builds it from one RNA enum, `Area.ui_type`, whose items are `rna_enum_space_type_items` (`source/melyth/makesrna/intern/rna_space.cc:90`) with each space that has a `space_subtype_item_extend` replaced by its own items (`rna_Area_ui_type_itemf`, `rna_screen.cc:202`): the image modes (`rna_space.cc:323`), the registered node tree types in registration order — geometry, compositor, shader, texture (`node_register.cc:145`), the action modes (`rna_space.cc:288`), the graph modes (`:189`) and the file browse modes (`:214`). `def_but_rna__menu` (`interface.cc:4561`) then draws one row per item with the item's own icon (`:4741`), a label for each heading item (`:4723`) and a new column at every heading (`:4703`).
 
 `EditorTypeChoices::all` is that list, once, in Rust: twenty-three choices in the reference's order, each with its editor, its title, its icon, the operation that sets it and the heading that starts its column. The order is the reference's, not `EditorFamily::ALL_CASES`, which is Melyth's own list of every editor and carries the Reference editor the reference has no row for; a test holds the two to the same editors so neither can drift. Each row's operation is `screen.space_type_set.<family id>`, named for the editor rather than for its icon.
 
@@ -13052,16 +13052,16 @@ The reference finds a row's shortcut by shifting the `ui_type` value down to its
 A choice carries the cycling operation's id, not a key label, so the row shows whatever the person has that operation bound to. `SpaceTypeCycling::spaces` already groups the editors by space, and the family of the row is looked up in it.
 
 ## D-5202 · An enum choice's icon is recorded, because nothing else in the reference gives a menu row an icon
-**Where:** tools/blender-inventory/extract.py, handbook/notes/study/reference-ui/menu-icons.md
+**Where:** tools/melyth-inventory/extract.py, handbook/notes/study/reference-ui/menu-icons.md
 
-The reference has exactly two sources for a menu row's icon. The first is the `icon='X'` argument of the layout call, which the inventory already records: 432 of the 4,482 menu entries carry one. The second is an RNA enum item's own icon, passed through for every row of an expanded or menu enum (`Layout::op_enum_items`, `interface_layout.cc:1604`; `Layout::props_enum`, `:2611`; `def_but_rna__menu`, `interface.cc:4741`). There is no third: `wmOperatorType` has no icon field at all, `MenuType` has none either — `bl_icon` belongs to `Panel` and is its category tab's icon (`rna_ui.cc:1942`) — and every menu row that passes no icon is given `ICON_BLANK1`, which draws nothing (`interface_layout.cc:1385`, `:2963`, `:3032`).
+The reference has exactly two sources for a menu row's icon. The first is the `icon='X'` argument of the layout call, which the inventory already records: 432 of the 4,482 menu entries carry one. The second is an RNA enum item's own icon, passed through for every row of an expanded or menu enum (`Layout::op_enum_items`, `interface_layout.cc:1604`; `Layout::props_enum`, `:2611`; `def_but_rna__menu`, `interface.cc:4741`). There is no third: `wmOperatorType` has no icon field at all, `MenuType` has none either — `mel_icon` belongs to `Panel` and is its category tab's icon (`rna_ui.cc:1942`) — and every menu row that passes no icon is given `ICON_BLANK1`, which draws nothing (`interface_layout.cc:1385`, `:2963`, `:3032`).
 
 The recorder read an enum's items for their identifiers and names and dropped their icons, so 315 menu rows in 165 enum entries could not be drawn with one, over 119 distinct icon ids. `extract.py` now records them as a `choice_icons` map beside `choices`, keyed by identifier and holding only the items that have an icon. The re-recorded inventory is the old one plus those maps and nothing else.
 
 ## D-5203 · An enum row draws the icon the reference's enum item carries
-**Where:** tools/gates/foundation/src/inventory.rs, tools/xtask-generators/src/blender_menus/entries_with_masks.rs
+**Where:** tools/gates/foundation/src/inventory.rs, tools/xtask-generators/src/melyth_menus/entries_with_masks.rs
 
-D-5201 found where a menu row's icon really comes from and recorded the enum items' own icons into the inventory, but nothing read them: `BlenderMenuChoice` had no icon, and `LazyOperatorMenu` passed `icon: nil` for every choice.
+D-5201 found where a menu row's icon really comes from and recorded the enum items' own icons into the inventory, but nothing read them: `MelythMenuChoice` had no icon, and `LazyOperatorMenu` passed `icon: nil` for every choice.
 
 The generator now writes the recorded icon onto each choice, a choice carries it, and the menu row draws it. The generated tables went from 353 icon arguments to 474: Free, Aligned, Vector and Automatic in a handle-type menu draw `HANDLE_FREE`, `HANDLE_ALIGNED`, `HANDLE_VECTOR` and `HANDLE_AUTO`, as the reference's do.
 
@@ -13069,9 +13069,9 @@ The recorder writes `"choice_icons": null` for an entry with no enum behind it, 
 ## D-5204 · A studio-light preview opens a grid of spheres, eight to a row in sixty-point cells
 **Where:** crates/interface/src/popup/icon_grid_region.rs, crates/interface/src/popup/popup_spec.rs, crates/interface/src/popup/popup_region.rs, crates/interface/src/popup/popup_stack.rs, crates/hosting/src/ffi_screen/melyth_popup_hosted.rs, crates/interface/tests/interface/popup/popup_behaviour/icon_grid.rs
 
-Pressing the shading popover's studio-light preview listed the lights by name. The reference opens a grid of sphere previews: `icon_view_menu_cb` (`source/blender/editors/interface/templates/interface_template_icon.cc:26-89`) lays every enum item out as a `ButtonType::Row` drawn with its preview icon, `w = UI_UNIT_X * icon_scale` wide and `h = UI_UNIT_X * (icon_scale + show_labels)` tall, at `x = (a % 8) * w` and `y = -(a / 8) * h`, pads the block by `0.3 * U.widget_unit` and opens it downwards.
+Pressing the shading popover's studio-light preview listed the lights by name. The reference opens a grid of sphere previews: `icon_view_menu_cb` (`source/melyth/editors/interface/templates/interface_template_icon.cc:26-89`) lays every enum item out as a `ButtonType::Row` drawn with its preview icon, `w = UI_UNIT_X * icon_scale` wide and `h = UI_UNIT_X * (icon_scale + show_labels)` tall, at `x = (a % 8) * w` and `y = -(a / 8) * h`, pads the block by `0.3 * U.widget_unit` and opens it downwards.
 
-`IconGridRegion` is that block. With `UI_UNIT_X` of twenty points and the `scale_popup=3.0` that `VIEW3D_PT_shading_lighting` passes (`scripts/startup/bl_ui/space_view3d.py:6652`), a cell is a sixty-point square, a row holds eight, the padding is six points, and the popup is only as wide as the cells it has. Labels are drawn only when `shows_labels` is set, as in the reference, where this template leaves it off. A cell is a hit target that picks its option, so the press reaches the owning popover as a chosen value and the property is set exactly as the name list set it.
+`IconGridRegion` is that block. With `UI_UNIT_X` of twenty points and the `scale_popup=3.0` that `VIEW3D_PT_shading_lighting` passes (`scripts/startup/mel_ui/space_view3d.py:6652`), a cell is a sixty-point square, a row holds eight, the padding is six points, and the popup is only as wide as the cells it has. Labels are drawn only when `shows_labels` is set, as in the reference, where this template leaves it off. A cell is a hit target that picks its option, so the press reaches the owning popover as a chosen value and the property is set exactly as the name list set it.
 
 ## D-5205 · Every icon-view option carries its own preview, listed beside the options
 **Where:** crates/interface/src/viewport_chrome/viewport_panels_snapshot.rs, crates/hosting/src/ffi_viewport_chrome/melyth_viewport_chrome_snapshot/melyth_viewport_panels_glue.rs, crates/interface-draw/src/layout_tree.rs, crates/interface/src/hit_path/region_event.rs, crates/interface/src/interface_widgets/press_behaviour.rs, crates/interface/src/layout/property_widgets.rs
@@ -13088,14 +13088,14 @@ Pictures were uploaded to a screen's surface only, so a preview drawn in a popup
 ## D-5207 · An expanded choice can be laid out in columns
 **Where:** crates/interface-draw/src/layout_tree.rs, crates/interface/src/layout/property_widgets.rs, crates/interface/src/layout/node_size_estimate.rs, crates/interface/src/interface_widgets/press_behaviour.rs
 
-`VIEW3D_PT_shading_color` draws the object colour with `grid_flow(row_major=True, columns=3, align=True)` (`scripts/startup/bl_ui/space_view3d.py:6765`), so its six options sit three to a row over two rows. An expanded `Choice` is one row of equal segments, which squeezed the six labels to "Mat…" and "Obje…".
+`VIEW3D_PT_shading_color` draws the object colour with `grid_flow(row_major=True, columns=3, align=True)` (`scripts/startup/mel_ui/space_view3d.py:6765`), so its six options sit three to a row over two rows. An expanded `Choice` is one row of equal segments, which squeezed the six labels to "Mat…" and "Obje…".
 
 `PropertyControl::ChoiceGrid` carries the column count and is painted as stacked bands of segments, each band stitched like an aligned row and the whole control as tall as its rows. The columns are not a field on `Choice`, which is built at about forty sites, and the options are not split across several nodes, because each node numbers its own elements and two nodes sharing a path would share widget identities, making a press or hover on one row light up the other.
 
 ## D-4764 · The shading popover opens with its title and names its colour rows as the reference does
 **Where:** crates/interface/src/viewport_chrome/popover_shading.rs, crates/interface/tests/interface/viewport_chrome/shading_popover_behaviour.rs
 
-`VIEW3D_PT_shading` draws nothing but `layout.label(text="Viewport Shading")` (`scripts/startup/bl_ui/space_view3d.py:6629-6631`) and Melyth drew no title at all. The Color section's rows are labelled by a label row, and the segmented rows themselves carry no text (`space_view3d.py:6761-6792`), where Melyth labelled them "Wire Color", "Color" and "Background" as well. The two renamed options are the reference's own: `SINGLE` reads "Custom" and `VIEWPORT` reads "Custom" (`source/blender/makesrna/intern/rna_space.cc:519` and `:4646`), not "Single" and "Viewport". The separators between Wireframe, Object and Background are the reference's `layout.separator()` calls.
+`VIEW3D_PT_shading` draws nothing but `layout.label(text="Viewport Shading")` (`scripts/startup/mel_ui/space_view3d.py:6629-6631`) and Melyth drew no title at all. The Color section's rows are labelled by a label row, and the segmented rows themselves carry no text (`space_view3d.py:6761-6792`), where Melyth labelled them "Wire Color", "Color" and "Background" as well. The two renamed options are the reference's own: `SINGLE` reads "Custom" and `VIEWPORT` reads "Custom" (`source/melyth/makesrna/intern/rna_space.cc:519` and `:4646`), not "Single" and "Viewport". The separators between Wireframe, Object and Background are the reference's `layout.separator()` calls.
 
 ## D-5198 · A dialog that asks the person to decide opens in the middle of its window
 **Where:** handbook/decisions/app/swift-host.md
@@ -13112,9 +13112,9 @@ D-5194 gave a menu list spec its `rows_scale_y` and the toolbar's own popup asks
 `RegionCommand::OpenMenu` is built at fifty-six places, so rather than add a field to every one, the scale is decided where a menu command is already encoded for the host: a menu whose control id carries `TOOL_GROUP_MENU_PREFIX` is a tool group's, and asks for two. The prefix is imported from `chrome_press`, which owns it, so the one place that names tool-group menus still names them once.
 
 ## D-4765 · Melyth draws the reference's own dark and light themes, read from the reference's defaults
-**Where:** crates/foundation/reference/foundation/interface_theme/userdef_default_theme.c, crates/foundation/reference/foundation/interface_theme/Blender_Light.xml, crates/foundation/reference/foundation/interface_theme/SOURCE.md, tools/interface-theme/pack_themes.py, crates/foundation/data/foundation/interface_theme/reference_themes.toml, crates/foundation/src/interface_theme/reference_themes.rs
+**Where:** crates/foundation/reference/foundation/interface_theme/userdef_default_theme.c, crates/foundation/reference/foundation/interface_theme/Melyth_Light.xml, crates/foundation/reference/foundation/interface_theme/SOURCE.md, tools/interface-theme/pack_themes.py, crates/foundation/data/foundation/interface_theme/reference_themes.toml, crates/foundation/src/interface_theme/reference_themes.rs
 
-Melyth's widget colours were written by hand, one set of greys, so the person had one shade and it was not the reference's. The reference keeps its dark theme as C initialisers (`source/blender/editors/interface/resources.cc`, vendored as `userdef_default_theme.c`) and its light theme as a preset XML (`scripts/presets/interface_theme/Blender_Light.xml`), both of which name every widget colour set.
+Melyth's widget colours were written by hand, one set of greys, so the person had one shade and it was not the reference's. The reference keeps its dark theme as C initialisers (`source/melyth/editors/interface/resources.cc`, vendored as `userdef_default_theme.c`) and its light theme as a preset XML (`scripts/presets/interface_theme/Melyth_Light.xml`), both of which name every widget colour set.
 
 `tools/interface-theme/pack_themes.py` reads those two files and writes `data/reference_themes.toml`, which `reference_theme(shade)` loads with `include_str!` and parses once per shade. The themes are data the code loads, not thousands of lines of generated Rust (R-21), and the generated dark set is byte-identical to the hand-written one it replaced, which is how the swap was proved not to change what a dark screen draws.
 
@@ -13422,7 +13422,7 @@ holds it.
 
 The sidebar listed its sections in the order they were built, so Keymap sat second and Themes third,
 and nothing separated the groups the reference draws. It now follows
-`rna_enum_preference_section_items` (source/blender/makesrna/intern/rna_userdef.cc:44): Interface,
+`rna_enum_preference_section_items` (source/melyth/makesrna/intern/rna_userdef.cc:44): Interface,
 Viewport, Lights, Editing and Animation, then Get Extensions, then Themes, then Input, Navigation and
 Keymap, then System, Save & Load and File Paths, with a rule between each group. General stays first
 and in a group of its own: the reference has no such page, and Melyth's holds what is Melyth's, such
@@ -13491,7 +13491,7 @@ window they were using.
 
 The reference settles both halves. A popup there is a temporary region added to the screen of the
 window whose button was pressed (`region_temp_add(CTX_wm_screen(C))` in
-`source/blender/editors/interface/regions/interface_region_popup.cc`), drawn by that window's own
+`source/melyth/editors/interface/regions/interface_region_popup.cc`), drawn by that window's own
 pass. Ownership is a fact the opener already holds, and the owner draws it.
 
 So the window says which window it is: `InterfacePopups.open` and the menu path take `inWindow`, and
@@ -13638,7 +13638,7 @@ The other crates' cycles were plain moves of the same kind: the theme's read spa
 records and held-cache methods (`material_pipelines/material_pass.rs`, `material_caches.rs`,
 `held_caches.rs`), the animation canvas gesture and circle select (`canvas_gesture.rs`),
 `command_in_screen` (into `draw_list_translation.rs`), the text editors' `HeaderPress`
-(`header_press.rs`), and the viewport chrome's `HeaderMenu` (into `blender_header_menus.rs`),
+(`header_press.rs`), and the viewport chrome's `HeaderMenu` (into `melyth_header_menus.rs`),
 `ChromeCommandError` (`chrome_command_error.rs`), tool slots (`tool_slots.rs`), `TablePopup`
 (`table_popup.rs`) and the tool header popup (into `viewport_popup.rs`).
 
@@ -13649,7 +13649,7 @@ Decided by the person on 2026-11-16, narrowing D-1005. Since 2026-11-12 Melyth i
 `.blend` files (File ▸ Import ▸ .blend, File ▸ Export Project with the .blend format), and add-ons
 come as `.blend` too, so the file format has to be named wherever those are offered or fail. Outside
 that, there is no reason to name the reference: Melyth's interface speaks for itself. The gate now
-refuses only the product name "Blender" in shown text, Swift and Rust alike, and accepts `.blend` and
+refuses only the product name "Melyth" in shown text, Swift and Rust alike, and accepts `.blend` and
 "blend file". Every text that named the product was reworded: the import entry reads
 File ▸ Import ▸ .blend, the Outliner's file view is called by Melyth's name for it, Melyth File, the
 export settings speak of format versions instead of the product's versions, and the Rigify snap says
@@ -13684,7 +13684,7 @@ DNA path prefixed by the modifier's own field (`sim_parms`, `coll_parms`). The t
 therefore cross a pointer, so `holder_of` follows a pointer field instead of refusing it as "an
 embedded struct", and a null pointer reads as no value rather than an error. The rows committed now
 were derived from the physics table's already-recorded `ClothSimSettings` and `ClothCollSettings`
-holders, which the same prober wrote against the same Blender 5.2.2, rather than from a fresh
+holders, which the same prober wrote against the same Melyth 5.2.2, rather than from a fresh
 headless run. Vertex-group properties stay skipped: they store an index into the object's groups,
 which a struct view alone cannot name. `point_cache`, soft body, collision and particle systems stay
 skipped too — a soft body's settings live on the object, not on its modifier, and a particle system
@@ -13717,7 +13717,7 @@ instead of putting the linked object back. The check now collects the ids the bl
 at, through the same schema walk that remaps them, skips the block's own id, and asks whether any of
 them is an override of the same hierarchy.
 
-## D-4944 · Appending from a .blend splits the path at the Blender extension in the session, not in the library layer
+## D-4944 · Appending from a .blend splits the path at the Melyth extension in the session, not in the library layer
 **Where:** crates/operators/src/session_library_core/link_append.rs, crates/assets/src/library_link_core/library_paths.rs, crates/assets-core/src/blend_scene_import_tools/blend_import_options.rs
 
 A link or append path is a file path with the data-block's directory and name after it
@@ -13726,7 +13726,7 @@ A link or append path is a file path with the data-block's directory and name af
 refused one as "not a project file to link from", because no `.melyth` appeared in the path.
 `melyth-library-link-core` plans links for Melyth projects and reads no file formats (R-3), so it
 keeps knowing one extension; it now also exposes the split taken after a file path of a given length,
-and the session, which already knows what a Blender path looks like, measures that length with
+and the session, which already knows what a Melyth path looks like, measures that length with
 `blend_file_length` beside `is_blend_path`. Both now answer for a trailing `.blend` with the
 reference's backup digits (`.blend1`), case-insensitively.
 
@@ -13740,7 +13740,7 @@ all — the decompressed file has no PNG signature anywhere — although its fac
 `image_packed`, and the import test that asks for one packed file could never pass. The recorder now
 scales the image to its own size first, which marks it dirty as `BKE_image_scale` does, so packing
 takes the memory path and writes the PNG into the file. `principled_image.blend` was re-recorded with
-Blender 5.2.2 LTS; the other two fixtures the same script writes were left as they were.
+Melyth 5.2.2 LTS; the other two fixtures the same script writes were left as they were.
 
 ## D-4960 · The reference re-decoded the compression samples after the rename lengthened the generator string
 **Where:** crates/io-formats/src/gltf_tools_import_export/gltf_export.rs
@@ -13775,7 +13775,7 @@ by an endpoint call.
 ## D-4962 · Setup Tracking Scene keeps the camera's lens when the clip never learned its focal length
 **Where:** crates/operators/src/tracking_scene_application.rs, crates/action-values/src/tracking/tracker/camera.rs, crates/action-values/src/rigging/camera_data.rs
 
-`BKE_tracking_camera_to_blender` (blender/source/blender/blenkernel/intern/tracking.cc:2122) writes
+`BKE_tracking_camera_to_melyth` (melyth/source/melyth/blenkernel/intern/tracking.cc:2122) writes
 `camera->lens = focal * sensor_x / width` straight into the camera, and `BKE_tracking_settings_init`
 (tracking.cc:331) leaves `camera.focal` at 0: only loading a clip from disk fills it in, with
 `clip->tracking.camera.focal = 24.0 * width / sensor_width` (movieclip.cc:968). A clip whose size is
@@ -13920,7 +13920,7 @@ all seen failing first.
 The outliner's and the image editor's menus are the two tables written by hand rather than generated
 from the reference inventory, and neither had an icon field at all, so those menus could not show an
 icon whatever the reference said. Both now carry one, taken from
-`handbook/blender/inventory.json` rather than read off the screen: seventeen rows in the outliner's
+`handbook/melyth/inventory.json` rather than read off the screen: seventeen rows in the outliner's
 tables and nine in the image editor's.
 
 Both tables reach the popup as JSON that is decoded straight into `MenuRow`, which already has an
@@ -14003,7 +14003,7 @@ three Library Override titles.
 
 Every menu panel rounded all four corners, so a drop-down opened from a header button floated clear
 of it with a seam of background between the two roundings. The reference's `widget_menu_back`
-(`blender/source/blender/editors/interface/interface_widgets.cc:3411`-`:3429`) rounds `CNR_ALL` only
+(`melyth/source/melyth/editors/interface/interface_widgets.cc:3411`-`:3429`) rounds `CNR_ALL` only
 for a `BLOCK_POPUP`; a block with a direction squares the pair of corners that meet the button, so a
 menu opening downwards keeps only its bottom two and one opening upwards only its top two.
 `direction` holds a single flag, assigned and never ORed anywhere in the reference
@@ -14103,7 +14103,7 @@ control.
 
 The reference gives a popup no operating-system window: `region_temp_add(CTX_wm_screen(C))` adds a
 temporary region to the screen of the window whose button was pressed, and that window's own pass
-draws it (`source/blender/editors/interface/regions/interface_region_popup.cc`). Melyth already
+draws it (`source/melyth/editors/interface/regions/interface_region_popup.cc`). Melyth already
 composes popups that way, each screen and interface window appending the popups that belong to it,
 and still carried a borderless `NSPanel` that nothing ordered front, with a `CAMetalLayer` under a
 `RegionSurface` of its own.
@@ -14408,7 +14408,7 @@ are the person's to judge, and a figure that says what it is is always worth mor
 
 **Why (#1265).** In the reference each `PresetPanel` whose class sets `preset_add_operator` ends its
 popover in a name field and +, which runs an `AddPresetBase` subclass
-(`../blender/scripts/startup/bl_operators/presets.py`). That operator writes the values of its
+(`../melyth/scripts/startup/mel_operators/presets.py`). That operator writes the values of its
 `preset_values` paths into a Python file under the person's `scripts/presets/<subdir>`, and the same
 operator with `remove_name` deletes one. Melyth had the bundled presets as recorded assignments
 (D-1130) and no way to save or remove one.
@@ -14507,15 +14507,15 @@ the one undo step it has had since D-1130.
 **Where:** handbook/decisions/app/swift-host.md
 
 **Why (#1798).** The shell held a second copy of the recording's state algebra: a 256-bit
-`PanelStateMask` per panel and per row, pair walks over `BlenderPanelState.combined` to turn two
+`PanelStateMask` per panel and per row, pair walks over `MelythPanelState.combined` to turn two
 deviations into their combined state, a scene-state/object-state split by name prefix, and a
 cycles-debug special case. The same rules live in `crates/interface`
 (`panel_state_context.rs`, `shown_condition.rs`, `shown_rows.rs`), which answers the Properties
 editor the Rust region draws. Two implementations of one recording cannot be kept in step, and the
 shell's copy had to be re-derived every time a recording changed.
 
-**What.** `BlenderPanelContext` sends the recorded state strings — the keys of
-`BlenderPanelState.recorded`, inverted once into a static map — as `PanelStateFacts`, with
+**What.** `MelythPanelContext` sends the recorded state strings — the keys of
+`MelythPanelState.recorded`, inverted once into a static map — as `PanelStateFacts`, with
 `showsDeveloperExtras` and `showsCyclesDebug` as their own facts rather than encoded as a deviation
 or a scene state, because they are not states the reference recorded against an object: the rule
 that reads them is `panel_state_context.rs`'s. Every hidden operation the context holds —
@@ -14534,12 +14534,12 @@ the reference's trees, three where a child has children — however many panels 
 which is the same request. Nothing is cached: a cache would have to be invalidated on every state,
 subject and hidden-operation change, which is the mask algebra's bookkeeping coming back by another
 name, and the measurement this branch is for is the request count, not a hit rate. The reply's indices are applied
-element for element to the Swift `BlenderPanel.header`, `.preset` and `.items` and to
-`BlenderMenu.items`, so Swift decides nothing about which row shows or in which order. A reply of
+element for element to the Swift `MelythPanel.header`, `.preset` and `.items` and to
+`MelythMenu.items`, so Swift decides nothing about which row shows or in which order. A reply of
 `nil` for a panel the recorded tables hold means hidden; a panel whose id is not among
-`BlenderPanels.byTab` is not in the tables at all — the shell's own hand-built sidebar panels — and
+`MelythPanels.byTab` is not in the tables at all — the shell's own hand-built sidebar panels — and
 keeps every row it was given, which is what an unanswered condition already means in Rust. A menu
-asked for under an empty id keeps every row for the same reason. `BlenderPanel.shownInEveryState`
+asked for under an empty id keeps every row for the same reason. `MelythPanel.shownInEveryState`
 stays because `BuiltInSidebarPanels.swift` and `EditorSidebar.swift` pass it when they build those
 panels; nothing reads it any more. A drawn panel now also carries the `hidesHeader` the session
 answers, which the mask walk never returned.
@@ -14661,7 +14661,7 @@ the Preferences book's three bindings are added from it rather than written out.
 may now depend on `melyth-interface-app-windows` (R-2): the dependency runs from the session towards
 the window that owns the rows, the crates below it are unchanged, and `ffi` already depended on both.
 
-The reference's own status bar menu (`source/blender/editors/screen/screen_ops.cc:6158`) lists
+The reference's own status bar menu (`source/melyth/editors/screen/screen_ops.cc:6158`) lists
 Scene Duration, Video Memory and Extensions Updates as well. Melyth's status bar draws none of the
 three — the preferences page shows Video Memory disabled and Extensions Updates as arriving — so the
 menu offers what the status bar can draw rather than rows that would do nothing (R-7). They join the
@@ -14758,7 +14758,7 @@ the mirrored signatures the app depends on, so their members are referenced on p
 **Why (#1804).** Two lists disagreed. `FileKind::FONT_EXTENSIONS` called `ttf otf ttc woff woff2 pfb`
 a font, while the Open Font panel in the shell offered `ttf pfb pfa`, and neither list was the one
 the reader actually accepts. The reference classifies `.ttf .pfb .otf .woff .woff2` as fonts
-(`source/blender/editors/space_file/filelist/filelist.cc:1847`), and reads them through FreeType.
+(`source/melyth/editors/space_file/filelist/filelist.cc:1847`), and reads them through FreeType.
 Melyth's own reader takes Type 1 (`.pfb`, `.pfa`) and TrueType including `ttcf` collections, and
 `crates/io-formats/src/fbx_core_true_type_variations/true_type_font.rs:445` requires a `glyf` table, so CFF outlines — `.otf`,
 and the WOFF wrappers around them — are not read at all.
@@ -15063,7 +15063,7 @@ availability mirrors the reference's polls rather than inventing new ones:
 `ed_markers_poll_markers_exist` for the Select rows (markers exist and Lock Markers is off),
 `ed_markers_poll_selected_no_locked_markers` for Delete, `ed_markers_poll_selected_markers` for
 Duplicate Marker to Scene and `operator_markers_region_active` for Add Marker and Bind Camera to
-Markers (`source/blender/editors/animation/anim_markers.cc:760-834`). Delete Marker asks "Delete
+Markers (`source/melyth/editors/animation/anim_markers.cc:760-834`). Delete Marker asks "Delete
 selected markers?" because the reference's `ed_marker_delete_invoke` confirms with that sentence and
 a Delete button (`anim_markers.cc:1876-1890`), and the confirmation is carried by the shell words so
 the row and the Command Search entry ask it once.
@@ -15103,7 +15103,7 @@ that did not move.
 **Why.** The reference draws the same submenu through `operator_menu_enum` only while
 `len(bpy.data.scenes) <= 10`, and above ten switches the row to a dialog with
 `INVOKE_DEFAULT` and the title "Duplicate Marker to Scene..."
-(`scripts/startup/bl_ui/space_time.py:201-206`). The choice between a submenu and a dialog is ours:
+(`scripts/startup/mel_ui/space_time.py:201-206`). The choice between a submenu and a dialog is ours:
 it costs nothing in correctness or speed, and Melyth's menus scroll, so one list of scenes behaves
 the same at every count and the row needs no second presentation to keep working. The recorded row
 title carries both of the reference's words ("Duplicate Marker to Scene... / Duplicate Marker to
@@ -15124,7 +15124,7 @@ Timecode, Sync Visible Range, Only Show Selected and Only Show Errors — are re
 
 **Why.** The frame is reached through an existing typed action: the reference's `marker_jump_exec`
 searches the scene's markers and then assigns `scene->r.cfra`
-(`source/blender/editors/screen/screen_ops.cc:4246-4291`), and that assignment is the `SetProperty`
+(`source/melyth/editors/screen/screen_ops.cc:4246-4291`), and that assignment is the `SetProperty`
 the Timeline's own scrub already applies, so the row needed no new action. `FrameJump` would have been
 the tidier home for the search, beside `NextKeyframe` and `PreviousKeyframe`, and it is where this
 should move: it was not taken now because its "nothing ahead" arm wants a `SessionError` beside
@@ -15227,14 +15227,14 @@ still works and the reply says where the file is. An absolute path is unchanged 
 mode left the Knife selected. The report said the reference does the same. Its source says otherwise,
 and the source is the authority on their behaviour, so this is Melyth's own fault, not a defect
 ported from them. The reference holds the active tool as a `bToolRef` keyed by workspace, space type
-and mode (`source/blender/windowmanager/intern/wm_toolsystem.cc`): on a mode change
+and mode (`source/melyth/windowmanager/intern/wm_toolsystem.cc`): on a mode change
 `WM_toolsystem_update_from_context_view3d` (`:1174-1186`) keys on the new mode and
 `toolsystem_reinit_ensure_toolref` (`:1158-1171`) writes a default only where that key holds no
 reference yet (`:124-140`), leaving the mode it came from armed with the tool it had and unlinking
 only the outgoing gizmo group (`:192-203`). An editor change only re-points `area->runtime.tool`
 (`WM_toolsystem_refresh_screen_area`, `:867-889`), a file load frees `tref->runtime` and nothing else
 (`WM_toolsystem_init`, `:707-719`), and an undo re-ensures and re-links without clearing an
-identifier (`source/blender/editors/undo/ed_undo.cc:227-228`). So an unusable tool never stays
+identifier (`source/melyth/editors/undo/ed_undo.cc:227-228`). So an unusable tool never stays
 selected there, because a mode simply shows its own tool.
 
 Melyth's shell held the tool as seven independent stored flags on `Engine` — `gizmoTool`,
@@ -15388,7 +15388,7 @@ apps/macos/Sources/MelythEngineClient/ObjectModeToolsVp1Signatures.swift,
 crates/screen/src/editor_area_state/workspace_layout_edits.rs
 
 **Why.** The reference binds the corner gesture's two modifiers in its own keymap — Shift to
-`screen.area_dupli` and Control to `screen.area_swap` (`scripts/presets/keyconfig/keymap_data/blender_default.py:912-915`)
+`screen.area_dupli` and Control to `screen.area_swap` (`scripts/presets/keyconfig/keymap_data/melyth_default.py:912-915`)
 — so the modifier is read where the event is read, which in Melyth is the shell's event shims, and
 every engine-side decision stays in `screen-layout` (D-6654). Opening a window is the shell's to do
 and the layout store's to know nothing about: a layout edit cannot create an `NSWindow`, so
@@ -15464,7 +15464,7 @@ frame — nothing is drawn at the previous workspace's size first.
 **Where:** crates/screen-values/src/screen_layout/region_kind.rs
 
 **Why.** T did not toggle the toolbar while N toggled the sidebar, although both are rows of one
-keymap (`crates/actions/data/actions_kit/keymap/blender_keymap_table.tsv:260-261`, `3D View Generic`, both
+keymap (`crates/actions/data/actions_kit/keymap/melyth_keymap_table.tsv:260-261`, `3D View Generic`, both
 `wm.context_toggle`), so dispatch reaches them equally. The difference was downstream of dispatch:
 `RegionToggles.target` discarded the area under the pointer whenever a 3D view was under it and
 answered `engine.activeViewport?.cameraKey` instead, and `flagTarget`'s last branch did the same for
@@ -15480,23 +15480,23 @@ following is read from their source, not inferred:
 
 - `wm_event_do_handlers` walks the window's areas and, for the area whose `totrct` contains the
   event, calls `CTX_wm_area_set` before running that area's handlers
-  (`../blender/source/blender/windowmanager/intern/wm_event_system.cc:4385-4418`).
+  (`../melyth/source/melyth/windowmanager/intern/wm_event_system.cc:4385-4418`).
 - `wm_event_do_handlers_area_regions` then sets `CTX_wm_region` from the region visually under the
   cursor, and only that region's keymaps run (`:4160-4215`).
 - `WM_OT_context_toggle` resolves `space_data` through `CTX_wm_space_data`, which is
   `CTX_wm_area(C)->spacedata.first` — the pointed area's own space
-  (`../blender/source/blender/blenkernel/intern/context.cc:962-966`).
+  (`../melyth/source/melyth/blenkernel/intern/context.cc:962-966`).
 - `space_data.show_region_toolbar` and its siblings read and write
   `BKE_area_find_region_type(rna_area_from_space(ptr), RGN_TYPE_*)`, that space's own region
-  (`../blender/source/blender/makesrna/intern/rna_space.cc:863-885`, `:987-993`).
+  (`../melyth/source/melyth/makesrna/intern/rna_space.cc:863-885`, `:987-993`).
 - Which region types a space has comes from its own registrations: the 3D view has UI, TOOLS,
-  TOOL_HEADER and HEADER (`../blender/source/blender/editors/space_view3d/space_view3d.cc:1621-1720`),
+  TOOL_HEADER and HEADER (`../melyth/source/melyth/editors/space_view3d/space_view3d.cc:1621-1720`),
   the Dope Sheet has WINDOW, HEADER, FOOTER, CHANNELS and UI and no TOOLS
-  (`../blender/source/blender/editors/space_action/space_action.cc:988-1037`), the Outliner only
-  WINDOW and HEADER (`../blender/source/blender/editors/space_outliner/space_outliner.cc:679`,
+  (`../melyth/source/melyth/editors/space_action/space_action.cc:988-1037`), the Outliner only
+  WINDOW and HEADER (`../melyth/source/melyth/editors/space_outliner/space_outliner.cc:679`,
   `:692`). A space without the region has no such property, so the key does nothing there.
 - The HUD is ensured on `CTX_wm_area(C)`, whatever the space
-  (`../blender/source/blender/windowmanager/intern/wm_event_system.cc:1355-1360`).
+  (`../melyth/source/melyth/windowmanager/intern/wm_event_system.cc:1355-1360`).
 
 **What.** All five toggles share one rule, `RegionToggles.target`: the area key under the pointer,
 that area's editor, and that editor's own regions (`RegionToggles.hasRegion`, which lists the 3D
@@ -15538,7 +15538,7 @@ The argument names, what each one does and the order they run in are the referen
 spellings. `--headless` is accepted beside `-b` / `--background` because it is the spelling the
 product contract uses (`docs/DESIGN.md:619`); it is the same flag, not a third behaviour.
 
-The order is behaviour, not a detail. `source/blender/blenlib/intern/BLI_args.cc:344-382` walks the
+The order is behaviour, not a detail. `source/melyth/blenlib/intern/BLI_args.cc:344-382` walks the
 command line strictly left to right inside a pass, and `creator_args.cc:3014-3028` makes the file
 loader the `ARG_PASS_FINAL` default callback, so a bare path is opened at its own place in that order
 and `-o` before the path is a different run from `-o` after it. `-b` is a pass earlier
@@ -15689,7 +15689,7 @@ loop, which is what services the endpoint's read source, and the wait has no tim
 has none either, since `BPY_run_filepath` returns only when the script does. The architecture case.
 
 ## D-8120 · The text and console menu rows go live by being offered in the operator registry, not by the engine growing a path
-**Where:** crates/actions/src/operator_names/app_shell_operators.rs, tools/blender-inventory/arrivals.toml
+**Where:** crates/actions/src/operator_names/app_shell_operators.rs, tools/melyth-inventory/arrivals.toml
 
 **Why.** Every `text.*` and `console.*` menu row was drawn greyed and named #157 while the engine
 behind it worked: D-7872 established that every id the Text Editor draws reaches its action through
@@ -15720,7 +15720,7 @@ and fails if any lacks words, carries the wrong category, or still names an arri
 reference, so each poll is taken from its own file rather than chosen.
 
 **The rule.** The reference's four text polls are
-`../blender/source/blender/editors/space_text/text_ops.cc:253-320`:
+`../melyth/source/melyth/editors/space_text/text_ops.cc:253-320`:
 - `text_new_poll` returns true always — `text.new` and `text.open` are always available;
 - `text_data_poll` and `text_edit_poll` need a text in context, and `text_edit_poll` also needs it
   editable — Melyth has no library-linked texts, so both collapse to "a text is shown", which is
@@ -15730,14 +15730,14 @@ reference, so each poll is taken from its own file rather than chosen.
   condition is again "a text is shown". No menu row uses `text_region_edit_poll`'s operators.
 
 Every console operator polls `ED_operator_console_active`
-(`../blender/source/blender/editors/screen/screen_ops.cc:541-544`: the active space is the console),
+(`../melyth/source/melyth/editors/screen/screen_ops.cc:541-544`: the active space is the console),
 which `serving([OtherEditor.console])` expresses, with two exceptions taken from their own file:
-`console_copy_poll` (`../blender/source/blender/editors/space_console/console_ops.cc:1172-1176`)
+`console_copy_poll` (`../melyth/source/melyth/editors/space_console/console_ops.cc:1172-1176`)
 needs `sel_start != sel_end`, so `console.copy` and `console.copy.delete` need a selection, and
 `console.autocomplete` sends the line to the console's Python process, so it is disabled with the
 Python driver's own reason when Python 3.13 is missing (D-1509), as `text.run_script` already is. The
 reference's own poll for autocomplete
-(`../blender/scripts/startup/bl_operators/console.py:56-58`) is only the space, because Python is
+(`../melyth/scripts/startup/mel_operators/console.py:56-58`) is only the space, because Python is
 always there; that difference is Melyth's, and D-1509 is the rule it follows.
 
 **Proved by:** the polls are read in `TextEditorOperators.showsText`, `runScript`,
@@ -15789,18 +15789,18 @@ request names `FileKind.text` and `.script` rather than restating the engine's e
 (R-9); the engine still refuses a file that is not UTF-8 text with its own message.
 
 ## D-8125 · Three rows stay disabled with #157, because what they do is the host's, not the action's
-**Where:** tools/blender-inventory/arrivals.toml, handbook/features/production/text-editor.md
+**Where:** tools/melyth-inventory/arrivals.toml, handbook/features/production/text-editor.md
 
 **Why.** R-7: a drawn, enabled control that performs nothing is worse than a disabled one. Three ids
 have an action that cannot do what the row says:
-- `text.jump` — `../blender/source/blender/editors/space_text/text_ops.cc:2452-2454` has
+- `text.jump` — `../melyth/source/melyth/editors/space_text/text_ops.cc:2452-2454` has
   `text_jump_invoke` open a `Jump to Line Number` dialog and only then run with a line.
   `TextAction::Jump { line: None }` jumps to line 1, which is not what "Jump To…" offers.
-- `text.start_find` — `../blender/source/blender/editors/space_text/text_header.cc:67-113` is almost
+- `text.start_find` — `../melyth/source/melyth/editors/space_text/text_header.cc:67-113` is almost
   entirely host work: unhide the sidebar, switch it to the Text category, lay it out and activate the
   `find_text` field. `TextAction::StartFind` does only the one engine part, copying a single-line
   selection into `find_text`, and the sidebar is the area's own region.
-- `text.jump_to_file_at_point` — `../blender/source/blender/editors/space_text/text_ops.cc:4156-4164`
+- `text.jump_to_file_at_point` — `../melyth/source/melyth/editors/space_text/text_ops.cc:4156-4164`
   opens the file under the cursor in an external editor; `TextAction::JumpToFileAtPoint` takes a
   filepath the row cannot supply.
 
@@ -15815,7 +15815,7 @@ three.
 `crates/actions/src/operator_names/app_shell_operators.rs`, which fails if any of them is given words.
 
 ## D-8126 · The catch-all text. and console. arrivals are gone, and the ratchet fell from six to four
-**Where:** tools/blender-inventory/arrivals.toml, arrivals-baseline.json
+**Where:** tools/melyth-inventory/arrivals.toml, arrivals-baseline.json
 
 **Why.** `"text." = 157` and `"console." = 157` are catch-alls — a whole module filed under one issue
 — which is what D-1084 removed everywhere it could and what the `arrivals` ratchet counts. While they
@@ -15887,7 +15887,7 @@ superseded by this one: the second is not a second build, it is the first thing 
 has to carry.
 
 ## D-8523 · The arrivals ledger drops the twenty-two rows that work and keeps the fifty-eight that do not
-**Where:** tools/blender-inventory/arrivals.toml, arrivals-baseline.json
+**Where:** tools/melyth-inventory/arrivals.toml, arrivals-baseline.json
 
 **Why (#1916).** #123, #150, #1768 and #1802 closed, and 81 entries in `arrivals.toml` still named
 them, so 274 generated panel and menu rows were drawn disabled with "arrives in" an issue that is
@@ -15927,7 +15927,7 @@ catch-all prefix.
 **Where:** crates/actions/src/operator_names/editor_region_operator_words.rs, crates/actions/src/operator_names/app_shell_operators.rs, crates/actions/src/lib.rs
 
 The Sequencer, Clip, Mask and Grease Pencil operators had a working typed action and a drawn menu
-entry in the generated `BlenderMenus` tables, and nothing in between: no provider ever handed them to
+entry in the generated `MelythMenus` tables, and nothing in between: no provider ever handed them to
 `OperatorRegistry`, so `ui.list_operators` could not see them and no id could be run. The editors whose
 regions Rust draws publish nothing even while drawing their own View, Select and Strip menus.
 
@@ -16037,8 +16037,8 @@ entry stays ready for it.
 ## D-9502 · Changing the Properties editor's tab is one id per tab, named for the tab's own help text
 **Where:** crates/screen-values/src/screen_layout/properties_context_path.rs, crates/actions/src/operator_names/app_shell_operators.rs
 
-`WM_OT_properties_context_change` (`bl_operators/wm.py`) takes a `context` string and assigns
-`space_data.context`; its `bl_label` is empty and it is `INTERNAL`, because the reference only ever
+`WM_OT_properties_context_change` (`mel_operators/wm.py`) takes a `context` string and assigns
+`space_data.context`; its `mel_label` is empty and it is `INTERNAL`, because the reference only ever
 calls it from a tab the person presses. Melyth flattens an enum property into one id per value, so the
 family is `wm.properties_context_change.<tab id>`, one row for each `PropertiesTab`, built from the
 generated mirror's `allCases` rather than listed by hand (R-9). The segment is the tab's own id, the
@@ -16071,7 +16071,7 @@ away — the effect the reference gets by ending and beginning its timer.
 Three reference ids in the `wm` family are built in Melyth but cannot be registry rows, because a
 Melyth operator runs from an id with no properties.
 
-`wm.drop_import_file` (`io_ops.cc`) and `wm.drop_blend_file` (`bl_operators/wm.py`) each take the
+`wm.drop_import_file` (`io_ops.cc`) and `wm.drop_blend_file` (`mel_operators/wm.py`) each take the
 dropped paths and, for the second, the trust flag. Melyth's drop route resolves the same choice in
 Rust — `DropOutcome.resolve` over the file-handler table — and then offers the handler the reference
 would pick, or a menu of the candidates, under the handler's own id (`IO_FH_obj` and its siblings) or
@@ -16313,7 +16313,7 @@ whether or not a 3D view is on screen (D-11720).
 
 The reference recorder sets a case up from Python (`bpy.ops.object.armature_add`, `object.mode_set`,
 `wm.tool_set_by_id`). `WM_operator_call_py` raises `wm->op_undo_depth` around such a call
-(`source/blender/windowmanager/intern/wm_event_system.cc:2010-2020`), so it neither pushes an undo step
+(`source/melyth/windowmanager/intern/wm_event_system.cc:2010-2020`), so it neither pushes an undo step
 nor registers in `window_manager.operators` (`wm_operator_register_check`, :1270), and the file is not
 dirty: the case's digest counts only what its events did. Melyth's set-up arrives over JSON-RPC and
 counts as edits. `twin_show_editor`, the last set-up call, ends with `Engine::start_from_current_state`:
@@ -16478,7 +16478,7 @@ The fourth and fifth mouse buttons are `LogicalPointerButton::Back` and `Forward
 
 The reference binds `MEDIA_PLAY` to `screen.animation_play`, `MEDIA_STOP` to `screen.animation_cancel`, `MEDIA_FIRST` and `MEDIA_LAST` to `screen.keyframe_jump` (`km_frames`), and `APP` to the paint modes' `wm.call_panel` rows (`_template_items_context_panel`). None of them has a Mac key code, so the keymap generator left their rows out (`swift_key` gave no key), the twin recorder listed them unsent and the cases never ran. Each is now a named key, `media_play`, `media_stop`, `media_first`, `media_last` and `app`, the word the host delivers and the table stores as it stores `escape`; its label is the reference's short name (`rna_enum_event_type_items`: the play/pause, stop, first and last symbols and "App"). The reference reads the media keys only on Windows (`GHOST_SystemWin32`: `VK_MEDIA_PLAY_PAUSE`, `VK_MEDIA_STOP`, `VK_MEDIA_PREV_TRACK`, `VK_MEDIA_NEXT_TRACK`) and never on a Mac; Melyth reads the Mac's own play, previous and next keys, the system-defined events of subtype 8 with key codes 16 (play), 18 and 20 (previous, rewind) and 17 and 19 (next, fast), on their key-down state, as `media_play`, `media_first` and `media_last`, so a Mac keyboard reaches the rows the reference gives these keys. A Mac keyboard has no stop or APP key; those rows are reached by the twin recorder and by any keyboard that sends them (keymap cases 184, 621, 1414, 1446, 1469).
 
-**Proved by** `media_and_app_keys_with_no_mac_key_code_become_the_names_the_host_delivers` in `tools/xtask-generators/src/blender_keymap.rs`, `media_and_app_keys_are_sent_as_the_names_the_host_delivers` in `tools/xtask-gates/src/twin_recorder.rs`, `a_media_key_keeps_the_name_the_host_delivers_and_shows_the_reference_s_symbol` in `crates/actions/src/keymap/shortcut.rs` and `the_system_s_play_previous_and_next_keys_are_the_media_keys_on_their_press_only` in `apps/melyth/src/host_keys.rs`; no build or test run in the session that wrote it. The generated keymap tables are regenerated with `tools/bin/step blender-keymap` at the final check.
+**Proved by** `media_and_app_keys_with_no_mac_key_code_become_the_names_the_host_delivers` in `tools/xtask-generators/src/melyth_keymap.rs`, `media_and_app_keys_are_sent_as_the_names_the_host_delivers` in `tools/xtask-gates/src/twin_recorder.rs`, `a_media_key_keeps_the_name_the_host_delivers_and_shows_the_reference_s_symbol` in `crates/actions/src/keymap/shortcut.rs` and `the_system_s_play_previous_and_next_keys_are_the_media_keys_on_their_press_only` in `apps/melyth/src/host_keys.rs`; no build or test run in the session that wrote it. The generated keymap tables are regenerated with `tools/bin/step melyth-keymap` at the final check.
 
 ## D-20300 · A pointer press an operator handled gives no click after it, and only a select that passed through keeps the drag
 
@@ -17094,3 +17094,88 @@ the interface keeps only the typed tools and their idnames.
 **Proved by:** `a_recorded_image_tool_is_read_only_in_its_own_mode` (apps/melyth/src/interface_session/twin_digest.rs)
 and `every_uv_tool_has_its_own_reference_tool_idname`
 (crates/interface/tests/interface/image_editor/image_editor_uv_tool_idnames.rs).
+
+
+## D-22406 · The app keeps the session on quit, saves unsaved work on a timer, and opens both again
+
+**Where:** crates/hosting/src/ffi_screen/session_recovery.rs, apps/melyth/src/interface_session/session_recovery.rs, apps/melyth/src/host_application.rs
+
+2026-12-25. The engine could write and open recovery packages, and nothing in the app asked it to, so File > Recover and
+the splash's Recover Last Session did nothing. Quitting, by the menu, the Dock or the window, now writes
+`Recovery/quit.melyth` in Melyth's support folder. Unsaved work is written there every two minutes, or as Preferences >
+Save & Load says, and never during a drag or a modal operation. Packages older than a week are removed at launch.
+
+A session has no recovery folder until the app gives it one, so a test or a gallery run writes nothing to the person's
+folder. A recovered project opens as unsaved work, so saving it asks for a new place.
+
+File > Open read every file as a `.blend`, which refused Melyth's own projects. A `.melyth` package is now opened as one.
+
+The auto save writes on the main thread, as Save does. Moving both to a job is not done here.
+
+## D-22407 · Edit > Repeat Last, Repeat History and Adjust Last Operation run in the app
+
+**Where:** crates/hosting/src/ffi_screen/repeated_operations.rs, crates/interface/src/screen/repeat_history_menu.rs, apps/melyth/src/interface_session/repeated_operations.rs
+
+2026-12-25. The engine could repeat an operation, and the three rows and their keys reached nothing. Repeat Last and a
+chosen row of Repeat History now run on the active object. The history menu lists the operations the engine registers,
+newest first, and each row carries the operation's place in the engine's list, so a hidden one never shifts the rest.
+
+Adjust Last Operation opens the fields the 3D view's own panel draws, in a popover at the pointer, so there is one
+description of an operation's fields. It opens nothing when the last step cannot be adjusted.
+
+## D-22408 · The File menu saves, starts and reopens projects
+
+**Where:** crates/hosting/src/ffi_screen/project_files.rs, crates/interface/src/screen/recent_files_menu.rs, apps/melyth/src/interface_session/project_files.rs
+
+2026-12-25. Save, Save Incremental, Save Startup File and File > New reached no action from the menu or the keys, Save
+Copy did what Save As does, and Open Recent held one empty row. All of them now run. A project that was never saved, or
+that was read from a `.blend`, asks where to save. File > New > General starts from `startup.melyth` in Melyth's support
+folder once Save Startup File has written it.
+
+Recent files are written to the person's folder only by the app itself, never by a test session.
+
+The 2D Animation, VFX and Video Editing templates still do nothing, because the engine builds only Sculpting.
+
+## D-22409 · New, Open, Recover and Quit ask before they drop unsaved work
+
+**Where:** crates/interface/src/popup/save_prompt_form.rs, apps/melyth/src/interface_session/save_prompt.rs, apps/melyth/src/host_quit_requests.rs
+
+2026-12-25. All of these replaced or closed a changed project without a word. They now show Don't Save, Cancel and Save
+first, unless Preferences > Save & Load > Save Prompt is off. The step that was asked for waits in the session and runs
+once the answer allows it. Saving a project that has no file asks where, and the waiting step is dropped, because the
+file browser can be cancelled.
+
+Quit reaches the session through the application's and the window's delegate, so the menu, the Dock and the close button
+ask the same way. With nothing to lose the delegate lets the app close at once, so logging out is not stopped.
+
+## D-22410 · Commands that cannot be taken back ask first, in the words the engine records
+
+**Where:** crates/interface/src/popup/confirm_prompt_form.rs, apps/melyth/src/interface_session/save_prompt.rs
+
+2026-12-25. The engine names a question for Revert, Load Factory Settings, Delete Markers, Delete Keyframes and a few
+more, and nothing showed it, so each ran at once. The session now holds the command until the question is answered. It
+uses the same waiting step as the save prompt. A key bound with `no_confirm` still runs at once.
+
+Load Factory Settings runs for the first time: it starts the factory project and puts the default preferences back.
+
+## D-22411 · The Window menu goes full screen and saves screenshots
+
+**Where:** apps/melyth/src/interface_session/window_commands.rs, apps/melyth/src/host_window.rs
+
+2026-12-25. Toggle Window Fullscreen, Save Screenshot and Save Screenshot (Editor) reached nothing. The picture is taken
+when the command runs, with menus closed, and waits in the session while the file browser asks where it goes, so the
+browser itself is never in it. An editor's picture is the window's picture cut to that editor. Pictures are PNG only.
+
+## D-22412 · Edit > Batch Rename opens its dialog
+
+**Where:** crates/interface/src/popup/batch_rename_form.rs, apps/melyth/src/interface_session/batch_rename.rs, apps/melyth/src/interface_session/session_dialogs.rs
+
+2026-12-25. The engine could rename many things at once, and the row and its key reached nothing. The dialog edits a
+draft the session keeps: what is renamed, from the selection or all of it, and an ordered list of steps. It is built
+again from the draft when an answer changes which rows it shows, and its words, kinds and steps are the engine's.
+
+The last line counts what would be renamed with the same rule the engine renames by. A regular expression that cannot be
+read says why under its step, and OK then renames nothing and shows the reason. Kinds the engine cannot rename yet are
+listed and cannot be chosen.
+
+The session's own dialogs share one field, `dialogs`, so each new one adds nothing to the session itself.

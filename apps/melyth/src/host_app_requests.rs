@@ -218,7 +218,7 @@ fn every_id(controls: &[ShownControl]) -> BTreeSet<String> {
     controls.iter().map(|control| control.id.clone()).collect()
 }
 
-fn pressed_at(session: &mut InterfaceSession, point: RegionPoint) {
+pub(crate) fn pressed_at(session: &mut InterfaceSession, point: RegionPoint) {
     session.respond(&RegionEvent::PointerMoved { point, modifiers: KeyModifiers::default() });
     session.respond(&RegionEvent::PointerPressed {
         point,

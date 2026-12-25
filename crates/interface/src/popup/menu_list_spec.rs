@@ -141,6 +141,8 @@ pub struct MenuListSpec {
     pub opened_as_pulldown: bool,
     #[serde(skip)]
     pub minimum_width_points: f32,
+    #[serde(skip)]
+    pub early_rows: Vec<String>,
 }
 
 impl MenuListSpec {

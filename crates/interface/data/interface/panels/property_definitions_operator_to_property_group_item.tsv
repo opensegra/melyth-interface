@@ -1,12 +1,12 @@
 Operator.properties	Properties		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 Operator.has_reports	Has Reports	Operator has a set of reports (warnings and errors) from last execution	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Operator.bl_idname	bl_idname		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-Operator.bl_label	bl_label		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-Operator.bl_translation_context	bl_translation_context		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:Operator
-Operator.bl_description	bl_description		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-Operator.bl_undo_group	bl_undo_group		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-Operator.bl_options	Options	Options for this operator type	EnumFlags	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	flags:
-Operator.bl_cursor_pending	Idle Cursor	Cursor to use when waiting for the user to select a location to activate the operator (when ``bl_options`` has ``DEPENDS_ON_CURSOR`` set)	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:DEFAULT
+Operator.mel_idname	mel_idname		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Operator.mel_label	mel_label		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Operator.mel_translation_context	mel_translation_context		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:Operator
+Operator.mel_description	mel_description		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Operator.mel_undo_group	mel_undo_group		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Operator.mel_options	Options	Options for this operator type	EnumFlags	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	flags:
+Operator.mel_cursor_pending	Idle Cursor	Cursor to use when waiting for the user to select a location to activate the operator (when ``mel_options`` has ``DEPENDS_ON_CURSOR`` set)	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:DEFAULT
 Operator.layout	layout		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 Operator.options	Options	Runtime options	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 Operator.macros	Macros		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
@@ -63,21 +63,21 @@ PaletteColors.active	Active Palette Color		Pointer	NONE	NONE	0	-1.79769313486231
 Panel.layout	Layout	Defines the structure of the panel in the UI	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 Panel.text	Text	Override for the panel label in the UI	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
 Panel.custom_data	Custom Data	Panel data	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Panel.bl_idname	ID Name	If this is set, the panel gets a custom ID, otherwise it takes the name of the class used to define the panel. For example, if the class name is "OBJECT_PT_hello", and bl_idname is not set by the script, then bl_idname = "OBJECT_PT_hello".	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-Panel.bl_label	Label	The panel label, shows up in the panel header at the right of the triangle used to collapse the panel	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-Panel.bl_translation_context		Specific translation context, only define when the label needs to be disambiguated from others using the exact same label	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:*
-Panel.bl_description		The panel tooltip	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-Panel.bl_category		The category (tab) in which the panel will be displayed, when applicable	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-Panel.bl_icon	Icon	Icon override for the panel category tab	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NONE
-Panel.bl_icon_value	Icon Value	Icon value override for the panel category tab	Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
-Panel.bl_owner_id		The ID owning the data displayed in the panel, if any	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-Panel.bl_space_type	Space Type	The space where the panel is going to be used in	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:EMPTY
-Panel.bl_region_type	Region Type	The region where the panel is going to be used in	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:WINDOW
-Panel.bl_context	Context	The context in which the panel belongs to. (TODO: explain the possible combinations bl_context/bl_region_type/bl_space_type)	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-Panel.bl_options	Options	Options for this panel type	EnumFlags	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	flags:
-Panel.bl_parent_id	Parent ID Name	If this is set, the panel becomes a sub-panel	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-Panel.bl_ui_units_x	Units X	When set, defines popup panel width	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
-Panel.bl_order	Order	Panels with lower numbers are default ordered before panels with higher numbers	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+Panel.mel_idname	ID Name	If this is set, the panel gets a custom ID, otherwise it takes the name of the class used to define the panel. For example, if the class name is "OBJECT_PT_hello", and mel_idname is not set by the script, then mel_idname = "OBJECT_PT_hello".	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Panel.mel_label	Label	The panel label, shows up in the panel header at the right of the triangle used to collapse the panel	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Panel.mel_translation_context		Specific translation context, only define when the label needs to be disambiguated from others using the exact same label	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:*
+Panel.mel_description		The panel tooltip	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Panel.mel_category		The category (tab) in which the panel will be displayed, when applicable	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Panel.mel_icon	Icon	Icon override for the panel category tab	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NONE
+Panel.mel_icon_value	Icon Value	Icon value override for the panel category tab	Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+Panel.mel_owner_id		The ID owning the data displayed in the panel, if any	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Panel.mel_space_type	Space Type	The space where the panel is going to be used in	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:EMPTY
+Panel.mel_region_type	Region Type	The region where the panel is going to be used in	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:WINDOW
+Panel.mel_context	Context	The context in which the panel belongs to. (TODO: explain the possible combinations mel_context/mel_region_type/mel_space_type)	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Panel.mel_options	Options	Options for this panel type	EnumFlags	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	flags:
+Panel.mel_parent_id	Parent ID Name	If this is set, the panel becomes a sub-panel	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Panel.mel_ui_units_x	Units X	When set, defines popup panel width	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+Panel.mel_order	Order	Panels with lower numbers are default ordered before panels with higher numbers	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
 Panel.use_pin	Pin Panel	Show the panel on all tabs	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 Panel.is_popover	Popover		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 Particle.location	Particle Location		Float	TRANSLATION	LENGTH	3	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0
@@ -764,7 +764,7 @@ PreferencesSystem.audio_sample_format	Audio Sample Format	Audio sample format	En
 PreferencesSystem.audio_channels	Audio Channels	Audio channel count	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:STEREO
 PreferencesSystem.legacy_compute_device_type	Legacy Compute Device Type	For backwards compatibility only	Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
 PreferencesSystem.register_all_users	Register for All Users	Make this Melyth version open .melyth files for all users. Requires elevated privileges.	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-PreferencesSystem.is_microsoft_store_install	Is Microsoft Store Install	Whether this blender installation is a sandboxed Microsoft Store version	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesSystem.is_microsoft_store_install	Is Microsoft Store Install	Whether this melyth installation is a sandboxed Microsoft Store version	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 PreferencesView.ui_scale	UI Scale	Changes the size of the fonts and widgets in the interface	Float	NONE	NONE	0	0.5	6.0	0.5	3.0	1.0	2	f:1.0
 PreferencesView.border_width	Border Width	Size of the padding around each editor.	Int	NONE	NONE	0	1.0	10.0	1.0	10.0	1.0	0	i:2
 PreferencesView.ui_line_width	UI Line Width	Changes the thickness of widget outlines, lines and dots in the interface	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:AUTO

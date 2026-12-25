@@ -3208,7 +3208,7 @@
         "D-3887"
       ],
       "pages": [
-        "handbook/features/interface/blender-workspaces.md",
+        "handbook/features/interface/melyth-workspaces.md",
         "handbook/features/project/scenes.md"
       ]
     },
@@ -15303,7 +15303,7 @@
       "pages": [
         "handbook/features/endpoint/client-access.md",
         "handbook/features/endpoint/control-endpoint.md",
-        "handbook/features/interface/blender-workspaces.md"
+        "handbook/features/interface/melyth-workspaces.md"
       ]
     },
     "crates/interface/src/app_windows/preferences_pages/get_extensions_page.rs": {
@@ -39362,7 +39362,7 @@
         "D-20451"
       ],
       "pages": [
-        "handbook/features/interface/blender-menus.md",
+        "handbook/features/interface/melyth-menus.md",
         "handbook/features/interface/properties-panels.md"
       ]
     },
@@ -39589,7 +39589,7 @@
         "D-6007"
       ],
       "pages": [
-        "handbook/features/interface/blender-menus.md"
+        "handbook/features/interface/melyth-menus.md"
       ]
     },
     "crates/interface/src/panels/modifier_command.rs": {
@@ -40009,7 +40009,7 @@
         "D-9037"
       ],
       "pages": [
-        "handbook/features/interface/blender-menus.md"
+        "handbook/features/interface/melyth-menus.md"
       ]
     },
     "crates/interface/src/panels/panel_definition.rs": {
@@ -40797,7 +40797,7 @@
         "D-5485"
       ],
       "pages": [
-        "handbook/features/interface/blender-menus.md"
+        "handbook/features/interface/melyth-menus.md"
       ]
     },
     "crates/interface/src/panels/row_look.rs": {
@@ -41069,7 +41069,7 @@
         "D-5484"
       ],
       "pages": [
-        "handbook/features/interface/blender-menus.md",
+        "handbook/features/interface/melyth-menus.md",
         "handbook/features/interface/properties-panels.md"
       ]
     },
@@ -55660,7 +55660,7 @@
         "D-7344"
       ],
       "pages": [
-        "handbook/features/interface/blender-workspaces.md",
+        "handbook/features/interface/melyth-workspaces.md",
         "handbook/features/interface/my-workspaces.md",
         "handbook/features/interface/timeline-and-status-bar.md",
         "handbook/features/project/scenes.md"
@@ -58163,7 +58163,7 @@
         "handbook/features/project/curve-objects.md"
       ]
     },
-    "crates/interface/src/viewport_chrome/blender_header_menus.rs": {
+    "crates/interface/src/viewport_chrome/melyth_header_menus.rs": {
       "crate": "melyth-interface",
       "lines": 96,
       "symbols": [
@@ -58178,7 +58178,7 @@
         "D-2795"
       ]
     },
-    "crates/interface/src/viewport_chrome/blender_tool_tables.rs": {
+    "crates/interface/src/viewport_chrome/melyth_tool_tables.rs": {
       "crate": "melyth-interface",
       "lines": 441,
       "symbols": [
@@ -63635,7 +63635,7 @@
       ],
       "pages": [
         "handbook/features/interface/areas-and-editors.md",
-        "handbook/features/interface/blender-menus.md",
+        "handbook/features/interface/melyth-menus.md",
         "handbook/features/interface/next-step-suggestions.md",
         "handbook/features/interface/region-context-menu.md",
         "handbook/features/interface/region-resizing.md",
@@ -65255,7 +65255,7 @@
           "line": 48
         },
         {
-          "name": "is_blender_icon_name",
+          "name": "is_melyth_icon_name",
           "kind": "fn",
           "line": 50
         },
@@ -67059,7 +67059,7 @@
       ],
       "pages": [
         "handbook/features/interface/areas-and-editors.md",
-        "handbook/features/interface/blender-workspaces.md",
+        "handbook/features/interface/melyth-workspaces.md",
         "handbook/features/interface/my-workspaces.md",
         "handbook/features/interface/viewport-header-and-sidebar.md"
       ]
@@ -67288,7 +67288,7 @@
         "D-750"
       ],
       "pages": [
-        "handbook/features/interface/blender-menus.md"
+        "handbook/features/interface/melyth-menus.md"
       ]
     },
     "crates/screen/src/workspace/menu_editor.rs": {

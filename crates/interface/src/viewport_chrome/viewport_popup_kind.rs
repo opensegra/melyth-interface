@@ -1,3 +1,4 @@
+use crate::viewport_chrome::last_operation_layout::LAST_OPERATION_PANEL_ID;
 use crate::viewport_chrome::mode_overlay::ModeOverlay;
 use crate::viewport_chrome::table_popup::TablePopup;
 use melyth_foundation::interface_theme::interface_scale::reference_scale_roots;
@@ -17,6 +18,7 @@ pub enum ViewportPopup {
     ToolOptions,
     SculptSnapping,
     SculptAutomasking,
+    LastOperation,
     Table(TablePopup),
     ModeOverlays(ModeOverlay),
 }
@@ -56,12 +58,17 @@ impl ViewportPopup {
             Self::ToolOptions => "VIEW3D_PT_tools_options",
             Self::SculptSnapping => "VIEW3D_PT_sculpt_snapping",
             Self::SculptAutomasking => "VIEW3D_PT_sculpt_automasking",
+            Self::LastOperation => LAST_OPERATION_PANEL_ID,
             Self::Table(table) => table.panel_id,
             Self::ModeOverlays(overlay) => overlay.popup_id(),
         }
     }
 
     pub fn width_units(self) -> f32 {
+        if self == Self::LastOperation {
+            return LAST_OPERATION_WIDTH_UNITS;
+        }
+
         static WIDTHS: OnceLock<HashMap<&'static str, f32>> = OnceLock::new();
 
         WIDTHS
@@ -84,11 +91,14 @@ impl ViewportPopup {
             Self::ToolOptions => "Options",
             Self::SculptSnapping => "Snapping",
             Self::SculptAutomasking => "Auto-Masking",
+            Self::LastOperation => "Adjust Last Operation",
             Self::Table(table) => table.title,
             Self::ModeOverlays(overlay) => overlay.title(),
         }
     }
 }
+
+const LAST_OPERATION_WIDTH_UNITS: f32 = 15.0;
 
 pub const DECLARED_WIDTH_UNITS: [(&str, f32); 20] = [
     ("VIEW3D_PT_gizmo_display", 8.0),

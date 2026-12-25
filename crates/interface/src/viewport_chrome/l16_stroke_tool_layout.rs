@@ -22,6 +22,7 @@ pub const STROKE_TOOLS: [(L16ViewportTool, &str); 6] = [
 ];
 
 const STROKE_PAD_CONTROL_ID: &str = "l16.tool_stroke.pad";
+const STROKE_PAD_TOOLTIP: &str = "Drag to draw a stroke with the chosen tool";
 const PAD_INSET_POINTS: f32 = 40.0;
 const ROW_HEIGHT_POINTS: f32 = 22.0;
 const ROW_PADDING_POINTS: f32 = 16.0;
@@ -160,7 +161,7 @@ pub fn lay_out_stroke_tool_pad(canvas: &mut ChromeCanvas<'_>, tools: &L16Viewpor
             rect: pad,
             control_id: STROKE_PAD_CONTROL_ID.to_owned(),
             kind: WidgetKind::Button,
-            tooltip: None,
+            tooltip: Some(STROKE_PAD_TOOLTIP.to_owned()),
             operation: ChromeCommand::Drag { gesture: ChromeDragKind::DrawToolStroke }.into(),
         });
     }

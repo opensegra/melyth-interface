@@ -2,7 +2,7 @@ use std::time::Instant;
 
 use crate::window_bars::byte_unit_format::format_byte_unit;
 use crate::window_bars::window_bar_icons::{
-    OFFLINE_ICON, ONLINE_ICON, WARNING_ICON, is_blender_icon_name, modifier_icon_of, mouse_icon_of,
+    OFFLINE_ICON, ONLINE_ICON, WARNING_ICON, is_melyth_icon_name, modifier_icon_of, mouse_icon_of,
 };
 use melyth_action_values::document::running_work_ids::JobKind;
 use melyth_action_values::operator_connection::OperatorId;
@@ -64,7 +64,7 @@ pub enum HintInput {
 
 impl HintInput {
     pub fn from_token(token: &str) -> Self {
-        if is_blender_icon_name(token) {
+        if is_melyth_icon_name(token) {
             return HintInput::Icon(token.to_owned());
         }
 

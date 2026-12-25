@@ -1,4 +1,5 @@
 use super::*;
+use crate::host_window::system_reduces_motion;
 use melyth_interface::hit_path::region_event::LogicalPointerButton;
 use melyth_interface::popup::popup_openers::PopupOpener;
 use melyth_interface::popup::popup_reply::StackReply;
@@ -9,7 +10,13 @@ impl InterfaceSession {
     pub(super) fn open_requested_popups(&mut self) {
         let area = self.entry.screen.keyed_area();
 
-        for (control_id, spec) in std::mem::take(&mut self.entry.opened_popups) {
+        if !self.entry.opened_popups.is_empty() {
+            self.popups.note_fading_menus(!system_reduces_motion());
+        }
+
+        for (control_id, mut spec) in std::mem::take(&mut self.entry.opened_popups) {
+            list_recent_files(&mut spec, &self.user_state.recent_files);
+
             let is_tooltip = matches!(spec.content, PopupContent::Tooltip(_));
 
             if is_tooltip && self.popups.shows_a_popup_over_the_screen() {
@@ -71,33 +78,17 @@ impl InterfaceSession {
     }
 
     pub(super) fn responded_splash_choice(&mut self, operation: &PressedOperation) -> bool {
-        let PressedOperation::Operator { operator, choice } = operation else { return false };
+        let PressedOperation::Operator { operator, .. } = operation else { return false };
 
-        let path = match (*operator, choice.free_text()) {
-            (OperatorId::WM_READ_HOMEFILE, _) => {
-                started_new_project(&mut self.melyth);
-                self.closed_popups();
-
-                return true;
-            }
-            (OperatorId::WM_OPEN_MAINFILE, Some(recent)) => Some(recent.to_owned()),
-            (OperatorId::WM_OPEN_MAINFILE, None) => {
-                self.asked_file_select(FileSelectOperation::OpenProject);
-
-                None
-            }
-            _ => return false,
-        };
-
-        if let Some(path) = path
-            && opened_project_file(&mut self.melyth, std::path::PathBuf::from(&path))
-        {
-            self.user_state.record_recent_file(&path);
-
-            let _ = write_default_user_state(&self.user_state);
+        if !matches!(
+            *operator,
+            OperatorId::WM_READ_HOMEFILE | OperatorId::WM_RECOVER_LAST_SESSION | OperatorId::WM_OPEN_MAINFILE
+        ) {
+            return false;
         }
 
         self.closed_popups();
+        self.run_operator(operation);
 
         true
     }

@@ -107,7 +107,7 @@ fn moved(at: RegionPoint) -> RegionEvent {
 }
 
 #[test]
-fn hint_tokens_become_blender_icons_or_keys() {
+fn hint_tokens_become_melyth_icons_or_keys() {
     let hint = StatusHint::from_pair("⌘ ⇧ click:left Tab", "Extend");
 
     assert_eq!(
@@ -143,7 +143,7 @@ fn memory_is_formatted_in_binary_byte_units_as_the_reference_does() {
         ["0 B", "1023 B", "1 KiB", "1 KiB", "247.8 MiB", "1.0 GiB", "1.86 GiB", "1.0 TiB"],
         "BLI_str_format_byte_unit with base_10 false divides by 1024 into B, KiB, MiB, GiB, TiB, PiB, prints \
          max(order - 1, 0) decimals and strips trailing zeros down to the first decimal place \
-         (blender/source/blender/blenlib/intern/string.cc:1209-1237 and :994-1012); Melyth used to print \
+         (melyth/source/melyth/blenlib/intern/string.cc:1209-1237 and :994-1012); Melyth used to print \
          {{megabytes:.1}} MiB at every size, so 1073741824 bytes read \"1024.0 MiB\" (D-7342)"
     );
 }

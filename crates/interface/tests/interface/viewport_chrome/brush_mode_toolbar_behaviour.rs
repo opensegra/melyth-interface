@@ -9,7 +9,7 @@ use melyth_interface::hit_path::hit_list::WidgetKind;
 use melyth_interface::hit_path::menu_choice::MenuChoice;
 use melyth_interface::hit_path::region_event::{KeyModifiers, LogicalPointerButton, RegionCommand, RegionEvent};
 use melyth_interface::layout::region_view::RegionView;
-use melyth_interface::viewport_chrome::blender_tool_tables::{ToolModeFacts, tool_groups_of};
+use melyth_interface::viewport_chrome::melyth_tool_tables::{ToolModeFacts, tool_groups_of};
 use melyth_interface::viewport_chrome::chrome_command::ChromeCommand;
 use melyth_interface::viewport_chrome::chrome_mode::{ChromeMode, ChromeObjectKind};
 use melyth_interface::viewport_chrome::chrome_panels::ChromeRegionsShown;

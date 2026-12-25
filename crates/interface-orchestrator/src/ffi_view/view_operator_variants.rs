@@ -75,7 +75,7 @@ mod tests {
         assert_eq!(
             shading_kind_named(&OperatorChoice::default()),
             Some(ShadingKind::Wireframe),
-            "Shift Z passes type WIREFRAME (blender_default.py)"
+            "Shift Z passes type WIREFRAME (melyth_default.py)"
         );
         assert_eq!(shading_kind_named(&OperatorChoice::parse_choice("rendered")), Some(ShadingKind::Rendered));
         assert_eq!(shading_kind_named(&OperatorChoice::parse_choice("sideways")), None);

@@ -7,7 +7,7 @@ use melyth_interface::popup::text_bubble_region::TextBubbleSpec;
 
 use crate::host_keymap::bound_key_of;
 
-fn centred_popup_spec(width_points: f32, height_points: f32, content: PopupContent) -> PopupSpec {
+pub(super) fn centred_popup_spec(width_points: f32, height_points: f32, content: PopupContent) -> PopupSpec {
     PopupSpec {
         anchor: SpecRect { x: 0.5 * width_points, y: 0.5 * height_points, width: 0.0, height: 0.0 },
         confine: SpecRect { x: 0.0, y: 0.0, width: width_points, height: height_points },
@@ -80,7 +80,7 @@ impl InterfaceSession {
         self.opened_centred_report(refusal);
     }
 
-    fn opened_centred_report(&mut self, report: TextBubbleSpec) -> Option<PopupId> {
+    pub(super) fn opened_centred_report(&mut self, report: TextBubbleSpec) -> Option<PopupId> {
         let bounds = self.entry.screen.bounds();
         let spec = centred_popup_spec(bounds.width, bounds.height, PopupContent::Report(report));
         let (id, reply) = self.popups.open(spec, &mut self.atlas).ok()?;

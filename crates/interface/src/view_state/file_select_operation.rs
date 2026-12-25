@@ -18,6 +18,10 @@ const GLTF_EXTENSIONS: &[&str] = &["glb", "gltf"];
 const MOTION_CAPTURE_EXTENSIONS: &[&str] = &["bvh"];
 const SVG_EXTENSIONS: &[&str] = &["svg"];
 const IMPORT_MOTION_CLIP_TITLE: &str = "Import Motion Clip";
+const SCREENSHOT_TITLE: &str = "Save Screenshot";
+const SCREENSHOT_NAME: &str = "screen";
+const SCREENSHOT_EXTENSIONS: &[&str] = &["png"];
+const SAVE_COPY_TITLE: &str = "Save Copy";
 const DANCE_MUSIC_TITLE: &str = "Sync Dance to Music";
 const PATTERN_SVG_TITLE: &str = "Export Pattern SVG";
 const MUSIC_EXTENSIONS: &[&str] = &["wav", "mp3", "ogg", "flac", "aiff"];
@@ -102,7 +106,9 @@ impl FileSelectFormat {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum FileSelectOperation {
     OpenProject,
+    RecoverAutoSave,
     SaveProjectAs,
+    SaveProjectCopy,
     Link,
     Append,
     Import(FileSelectFormat),
@@ -113,12 +119,14 @@ pub enum FileSelectOperation {
     ImportReferences,
     DanceMusic,
     ExportPatternSvg,
+    SaveScreenshot,
 }
 
 impl FileSelectOperation {
     pub fn of_operator(operator: OperatorId) -> Option<FileSelectOperation> {
         let fixed = match operator {
             OperatorId::WM_OPEN_MAINFILE => Some(FileSelectOperation::OpenProject),
+            OperatorId::WM_RECOVER_AUTO_SAVE => Some(FileSelectOperation::RecoverAutoSave),
             OperatorId::WM_SAVE_AS_MAINFILE => Some(FileSelectOperation::SaveProjectAs),
             OperatorId::WM_LINK => Some(FileSelectOperation::Link),
             OperatorId::WM_APPEND => Some(FileSelectOperation::Append),
@@ -140,7 +148,9 @@ impl FileSelectOperation {
     pub fn operator(&self) -> Option<OperatorId> {
         match self {
             FileSelectOperation::OpenProject => Some(OperatorId::WM_OPEN_MAINFILE),
+            FileSelectOperation::RecoverAutoSave => Some(OperatorId::WM_RECOVER_AUTO_SAVE),
             FileSelectOperation::SaveProjectAs => Some(OperatorId::WM_SAVE_AS_MAINFILE),
+            FileSelectOperation::SaveProjectCopy => Some(OperatorId::WM_SAVE_AS_MAINFILE),
             FileSelectOperation::Link => Some(OperatorId::WM_LINK),
             FileSelectOperation::Append => Some(OperatorId::WM_APPEND),
             FileSelectOperation::Import(format) => Some(format.import_operator()),
@@ -150,7 +160,8 @@ impl FileSelectOperation {
             | FileSelectOperation::ImportMotionClip
             | FileSelectOperation::ImportReferences
             | FileSelectOperation::DanceMusic
-            | FileSelectOperation::ExportPatternSvg => None,
+            | FileSelectOperation::ExportPatternSvg
+            | FileSelectOperation::SaveScreenshot => None,
         }
     }
 
@@ -159,7 +170,9 @@ impl FileSelectOperation {
             FileSelectOperation::OpenCacheFile(request) => return request.title.to_owned(),
             FileSelectOperation::ImportMotionClip => return IMPORT_MOTION_CLIP_TITLE.to_owned(),
             FileSelectOperation::ImportReferences => return "Import References".to_owned(),
+            FileSelectOperation::SaveProjectCopy => return SAVE_COPY_TITLE.to_owned(),
             FileSelectOperation::DanceMusic => return DANCE_MUSIC_TITLE.to_owned(),
+            FileSelectOperation::SaveScreenshot => return SCREENSHOT_TITLE.to_owned(),
             FileSelectOperation::ExportPatternSvg => return PATTERN_SVG_TITLE.to_owned(),
             _ => {}
         }
@@ -172,7 +185,11 @@ impl FileSelectOperation {
     pub fn saves(&self) -> bool {
         matches!(
             self,
-            FileSelectOperation::SaveProjectAs | FileSelectOperation::Export(_) | FileSelectOperation::ExportPatternSvg
+            FileSelectOperation::SaveProjectAs
+                | FileSelectOperation::SaveProjectCopy
+                | FileSelectOperation::Export(_)
+                | FileSelectOperation::ExportPatternSvg
+                | FileSelectOperation::SaveScreenshot
         )
     }
 
@@ -201,13 +218,16 @@ impl FileSelectOperation {
     pub fn extensions(&self) -> Vec<String> {
         let listed: &[&str] = match self {
             FileSelectOperation::OpenProject => &[PROJECT_EXTENSION, BLEND_EXTENSION],
-            FileSelectOperation::SaveProjectAs => &[PROJECT_EXTENSION],
+            FileSelectOperation::SaveProjectAs
+            | FileSelectOperation::SaveProjectCopy
+            | FileSelectOperation::RecoverAutoSave => &[PROJECT_EXTENSION],
             FileSelectOperation::Import(format) | FileSelectOperation::Export(format) => format.extensions(),
             FileSelectOperation::OpenCacheFile(request) => request.extensions,
             FileSelectOperation::ImportMotionClip => MOTION_CAPTURE_EXTENSIONS,
             FileSelectOperation::ImportReferences => &["png", "jpg", "jpeg", "webp"],
             FileSelectOperation::DanceMusic => MUSIC_EXTENSIONS,
             FileSelectOperation::ExportPatternSvg => SVG_EXTENSIONS,
+            FileSelectOperation::SaveScreenshot => SCREENSHOT_EXTENSIONS,
             FileSelectOperation::Link | FileSelectOperation::Append | FileSelectOperation::OpenText => &[],
         };
 
@@ -235,6 +255,7 @@ impl FileSelectOperation {
         }
 
         match self.extensions().first() {
+            Some(extension) if *self == FileSelectOperation::SaveScreenshot => format!("{SCREENSHOT_NAME}.{extension}"),
             Some(extension) => format!("{UNTITLED_NAME}.{extension}"),
             None => UNTITLED_NAME.to_owned(),
         }

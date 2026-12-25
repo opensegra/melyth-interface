@@ -280,7 +280,7 @@ fn an_extension_row_offers_install_then_update_and_uninstall() -> TestOutcome {
 
     assert!(
         has_target(&mut window, &format!("{}{key}", get_extensions_page::PACKAGE_INSTALL_OPERATOR_PREFIX), &mut atlas),
-        "bl_extension_ui.py:1377-1381 draws Install for a package that is not installed"
+        "mel_extension_ui.py:1377-1381 draws Install for a package that is not installed"
     );
 
     let installed = listed
@@ -292,7 +292,7 @@ fn an_extension_row_offers_install_then_update_and_uninstall() -> TestOutcome {
 
     assert!(
         has_target(&mut window, &format!("{}{key}", get_extensions_page::PACKAGE_INSTALL_OPERATOR_PREFIX), &mut atlas),
-        "bl_extension_ui.py:1368-1374 reuses extensions.package_install as Update"
+        "mel_extension_ui.py:1368-1374 reuses extensions.package_install as Update"
     );
     assert!(
         has_target(
@@ -300,7 +300,7 @@ fn an_extension_row_offers_install_then_update_and_uninstall() -> TestOutcome {
             &format!("{}{key}", get_extensions_page::PACKAGE_UNINSTALL_OPERATOR_PREFIX),
             &mut atlas
         ),
-        "bl_extension_ui.py:2008-2016 offers Uninstall for an installed package"
+        "mel_extension_ui.py:2008-2016 offers Uninstall for an installed package"
     );
 
     Ok(())
@@ -314,7 +314,7 @@ fn the_online_notice_is_shown_until_the_question_is_answered() -> TestOutcome {
     assert!(
         has_target(&mut window, get_extensions_page::ALLOW_ONLINE_OPERATOR, &mut atlas)
             && has_target(&mut window, get_extensions_page::CONTINUE_OFFLINE_OPERATOR, &mut atlas),
-        "bl_extension_ui.py:1249-1257 offers Continue Offline and Allow Online Access"
+        "mel_extension_ui.py:1249-1257 offers Continue Offline and Allow Online Access"
     );
 
     window.adopt(
