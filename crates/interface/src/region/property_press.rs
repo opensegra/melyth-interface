@@ -3,7 +3,6 @@ use melyth_action_values::io::export::property::PropertyValue;
 use melyth_actions::data::DataAction;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_actions::operator_ids::Action;
-use melyth_operators::properties_property_tools::property_access::engine::PropertyReads;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
@@ -33,7 +32,7 @@ pub fn property_action_of(
     }
 
     let path = parse_engine_path(path).ok()?;
-    let element_kind = engine.property(&path).ok().map(|reading| reading.kind);
+    let element_kind = engine.property_reading(&path).map(|reading| reading.kind);
     let property_value = property_value_of(shown, element_kind)?;
 
     Some(Action::Data(DataAction::SetProperty { path, value: property_value, scope: Default::default(), gesture }))

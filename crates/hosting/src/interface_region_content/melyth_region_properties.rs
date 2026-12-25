@@ -9,7 +9,6 @@ use melyth_interface::region::properties_editor::PropertiesEditor;
 use melyth_interface::view_state::properties_subject::PropertiesSubject;
 use melyth_action_values::data_keys::key_field::FieldKey;
 use melyth_action_values::io::export::property::PropertyPath;
-use melyth_operators::properties_property_tools::property_access::engine_property::engine_property_core::property_field_keys::property_field_keys;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
@@ -93,8 +92,7 @@ fn resolve_path_reads(editor: &mut PropertiesEditor, engine: &EngineSnapshot) {
     let resolved = paths
         .into_iter()
         .map(|path| {
-            let keys =
-                PropertyPath::parse(&path).map(|parsed| property_field_keys(engine, &parsed)).unwrap_or_default();
+            let keys = PropertyPath::parse(&path).map(|parsed| engine.property_keys(&parsed)).unwrap_or_default();
 
             (path, keys)
         })

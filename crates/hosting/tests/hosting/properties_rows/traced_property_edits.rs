@@ -28,7 +28,8 @@ use melyth_io_formats::project_core::project_package::read_project_package::{
 use melyth_io_formats::project_core::project_package::write_staging::write_project_package;
 use melyth_actions::operator_ids::Action;
 use melyth_operators::action_context::ActionContext;
-use melyth_operators::properties_property_tools::property_access::engine::{PropertyReading, PropertyReads};
+use melyth_engine_session::property_reading::PropertyReading;
+use melyth_operators::properties_property_tools::property_access::engine::PropertyReads;
 use melyth_operators::select_core::engine::engine_core::Engine;
 use melyth_operators::select_core::engine::engine_reads::EngineReads;
 

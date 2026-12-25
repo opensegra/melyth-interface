@@ -8,7 +8,8 @@ use melyth_action_values::io::export::property::PropertyValue;
 use melyth_action_values::io::export::property::{PropertyError, PropertyPath};
 use melyth_interface_draw::layout_tree::{ChoiceOption, PropertyControl};
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_operators::properties_property_tools::property_access::engine::{PropertyReading, PropertyReads};
+use melyth_engine_session::property_reading::PropertyReading;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 pub fn parse_engine_path(path: &str) -> Result<PropertyPath, PropertyError> {
@@ -20,7 +21,7 @@ pub fn parse_engine_path(path: &str) -> Result<PropertyPath, PropertyError> {
 
 fn chosen_render_device(engine: &EngineSnapshot) -> Option<String> {
     let parsed = PropertyPath::parse(render_device_path()).ok()?;
-    let reading = engine.property(&parsed).ok()?;
+    let reading = engine.property_reading(&parsed)?;
 
     match reading.value.or(reading.reference_default)? {
         PropertyValue::Choice(choice) => Some(choice),
@@ -50,7 +51,7 @@ pub fn live_property_of(engine: &EngineSnapshot, path: &str) -> LiveProperty {
 
     let parsed = parse_engine_path(path).ok();
     let is_element = parsed.as_ref().is_some_and(|found| found.index.is_some());
-    let reading = parsed.and_then(|found| engine.property(&found).ok());
+    let reading = parsed.and_then(|found| engine.property_reading(&found));
 
     match reading {
         Some(reading) => LiveProperty {
