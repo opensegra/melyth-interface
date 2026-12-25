@@ -189,7 +189,7 @@ node	body	0	when		active	LineStyleTextureSlot.use_map_alpha
 node	body	1	when !context.brush && context.line_style || !context.brush && !context.line_style && !context.particle_system		property	property.alpha_factor	LineStyleTextureSlot.alpha_factor	Alpha	number	1.000	
 node	body	0	when		active	LineStyleTextureSlot.use_map_alpha
 node	body	1	when !context.brush && context.line_style || !context.brush && !context.line_style && !context.particle_system		property	property.use_map_alpha	LineStyleTextureSlot.use_map_alpha		toggle	0	
-node	body	0			property	property.blend_type	TextureSlot.blend_type	Blend	choice	Mix	#155
+node	body	0			property	property.blend_type	TextureSlot.blend_type	Blend	choice	Mix	
 node	body	0			property	property.color	TextureSlot.color	Color	number	1.000|0.000|1.000	#155
 panel	texture	TEXTURE_PT_mapping	Mapping		0	0	1fff800000000000000000008000080	
 node	body	0			property	property.texture_coords	LineStyleTextureSlot.texture_coords	Coordinates	text		#155

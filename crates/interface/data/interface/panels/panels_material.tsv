@@ -80,11 +80,23 @@ node	body	0			property	property.volume_sampling	CyclesMaterialSettings.volume_sa
 node	body	0			property	property.volume_interpolation	CyclesMaterialSettings.volume_interpolation	Interpolation	choice	Linear	
 node	body	0	when CyclesRenderSettings.volume_biased		property	property.volume_step_rate		Step Rate	text		
 panel	material	MATERIAL_PT_lineart	Line Art		1	0	3fffffc000000000000000001ffffffff	
-node	body	0			property	property.use_material_mask	MaterialLineArt.use_material_mask	Material Mask	toggle	0	#158
-node	body	0			property	property.use_material_mask_bits	MaterialLineArt.use_material_mask_bits	 	toggle	0	#158
-node	body	0			property	property.mat_occlusion	MaterialLineArt.mat_occlusion	Levels	number	1	#158
-node	body	0			property	property.use_intersection_priority_override	MaterialLineArt.use_intersection_priority_override	Intersection Priority	toggle	0	#158
-node	body	0			property	property.intersection_priority	MaterialLineArt.intersection_priority	Intersection Priority	number	0	#158
+node	body	0			property	property.use_material_mask	MaterialLineArt.use_material_mask	Material Mask	toggle	0	
+node	body	0			active	MaterialLineArt.use_material_mask
+node	body	1			column	1	Masks
+node	body	2			row	1
+node	body	3			property	property.use_material_mask_bits	MaterialLineArt.use_material_mask_bits[0]	 	toggle	0	
+node	body	3			property	property.use_material_mask_bits	MaterialLineArt.use_material_mask_bits[1]	 	toggle	0	
+node	body	3			property	property.use_material_mask_bits	MaterialLineArt.use_material_mask_bits[2]	 	toggle	0	
+node	body	3			property	property.use_material_mask_bits	MaterialLineArt.use_material_mask_bits[3]	 	toggle	0	
+node	body	2			row	1
+node	body	3			property	property.use_material_mask_bits	MaterialLineArt.use_material_mask_bits[4]	 	toggle	0	
+node	body	3			property	property.use_material_mask_bits	MaterialLineArt.use_material_mask_bits[5]	 	toggle	0	
+node	body	3			property	property.use_material_mask_bits	MaterialLineArt.use_material_mask_bits[6]	 	toggle	0	
+node	body	3			property	property.use_material_mask_bits	MaterialLineArt.use_material_mask_bits[7]	 	toggle	0	
+node	body	0			property	property.mat_occlusion	MaterialLineArt.mat_occlusion	Levels	number	1	
+node	body	0			property	property.use_intersection_priority_override	MaterialLineArt.use_intersection_priority_override	Intersection Priority	toggle	0	
+node	body	0			active	MaterialLineArt.use_intersection_priority_override
+node	body	1			property	property.intersection_priority	MaterialLineArt.intersection_priority	Intersection Priority	number	0	
 panel	material	MATERIAL_PT_viewport	Viewport Display		1	0	3fffffc000000000000000001ffffffff	
 node	body	0			property	property.diffuse_color	Material.diffuse_color	Color	number	0.800|0.800|0.800|1.000	
 node	body	0			property	property.metallic	Material.metallic	Metallic	number	0.000	

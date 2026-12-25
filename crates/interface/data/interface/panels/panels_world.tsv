@@ -16,12 +16,12 @@ panel	world	EEVEE_WORLD_PT_sun	Sun	EEVEE_WORLD_PT_settings	0	0	3ffc0e7ffffffffff
 node	body	0			property	property.sun_threshold	World.sun_threshold	Threshold	number	10.000	
 node	body	0			property	property.sun_angle	World.sun_angle	Angle	number	0.526°	
 panel	world	EEVEE_WORLD_PT_sun_shadow	Shadow	EEVEE_WORLD_PT_sun	1	0	3ffc0e7ffffffffffffffffffffffffff	
-node	header	0			property	property.use_sun_shadow	World.use_sun_shadow	Use Shadow	toggle	1	#1709
-node	body	0			property	property.use_sun_shadow_jitter	World.use_sun_shadow_jitter	Jitter	toggle	0	#1709
-node	body	0			property	property.sun_shadow_jitter_overblur	World.sun_shadow_jitter_overblur	Overblur	number	0%	#1709
+node	header	0			property	property.use_sun_shadow	World.use_sun_shadow	Use Shadow	toggle	1	
+node	body	0			property	property.use_sun_shadow_jitter	World.use_sun_shadow_jitter	Jitter	toggle	0	
+node	body	0			property	property.sun_shadow_jitter_overblur	World.sun_shadow_jitter_overblur	Overblur	number	0%	
 node	body	0			separator
-node	body	0			property	property.sun_shadow_filter_radius	World.sun_shadow_filter_radius	Filter	number	1.00	#1709
-node	body	0			property	property.sun_shadow_maximum_resolution	World.sun_shadow_maximum_resolution	Resolution Limit	number	0.001 m	#1709
+node	body	0			property	property.sun_shadow_filter_radius	World.sun_shadow_filter_radius	Filter	number	1.00	
+node	body	0			property	property.sun_shadow_maximum_resolution	World.sun_shadow_maximum_resolution	Resolution Limit	number	0.001 m	
 panel	world	CYCLES_WORLD_PT_preview	Preview		1	0	381000000000000000000000000000	
 node	body	0			operator	template.preview	Preview		
 panel	world	CYCLES_WORLD_PT_surface	Surface		0	0	381000000000000000000000000000	

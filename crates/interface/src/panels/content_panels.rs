@@ -115,7 +115,9 @@ pub fn rooted_row_path(
 ) -> Option<String> {
     let root_word = path.split(['.', '[']).next().unwrap_or(path);
 
-    if root_word == "scene" || root_word == "render" || path.contains('[') {
+    let holds_element = owner_of(path).is_none() && path.contains('[');
+
+    if root_word == "scene" || root_word == "render" || holds_element {
         return None;
     }
     if let Some(root) = panel_root {
@@ -557,6 +559,18 @@ mod tests {
 
         assert!(paths.iter().any(|path| path == "objects[\"Cube\"].location[0]"));
         assert!(paths.iter().any(|path| path == "objects[\"Cube\"].lock_location[2]"));
+    }
+
+    #[test]
+    fn an_element_row_reads_one_element_of_its_owner() {
+        let content = PropertiesContent {
+            owner_roots: vec![("Object".to_owned(), "objects[\"Cube\"]".to_owned())],
+            ..PropertiesContent::default()
+        };
+        let rooted = |path: &str| rooted_row_path(&content, "object", None, path);
+
+        assert_eq!(rooted("Object.lock_location[2]"), Some("objects[\"Cube\"].lock_location[2]".to_owned()));
+        assert_eq!(rooted("objects[\"Cube\"].lock_location[2]"), None);
     }
 
     #[test]
