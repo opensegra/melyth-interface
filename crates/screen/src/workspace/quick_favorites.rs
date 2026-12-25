@@ -1,7 +1,7 @@
 use std::collections::BTreeMap;
 
-use melyth_io_core::embedded_data::decoded_document;
-use melyth_io_core::embedded_data::encoded_document;
+use melyth_json_edge::embedded_data::decoded_document;
+use melyth_json_edge::embedded_data::encoded_document;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 

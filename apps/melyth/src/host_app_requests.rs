@@ -4,7 +4,7 @@ use std::collections::BTreeSet;
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_interface::hit_path::hit_list::{HitAction, HitTarget, WidgetKind};
 use melyth_interface::hit_path::region_event::{KeyModifiers, LogicalPointerButton, RegionEvent};
-use melyth_io_core::rpc_server::{RpcError, code};
+use melyth_json_edge::rpc_server::{RpcError, code};
 use serde_json::Value;
 
 use crate::host_app_replies::{
@@ -25,7 +25,7 @@ use melyth_foundation::names::variant_names::variant_name;
 use melyth_hosting::interface_orchestrator::view_operators::unrouted_operators;
 use melyth_interface::screen::paint_tally::PaintTally;
 use melyth_interface::screen::screen_reply::ScreenRoute;
-use melyth_io_core::text_file_reading::read_utf8_text;
+use melyth_foundation::file_system::text_file_reading::read_utf8_text;
 use melyth_screen::input::interaction_timings::{InteractionPercentiles, InteractionRecord, InteractionRing};
 
 const SMART_ZOOM_STEP: &str = "smart_zoom";

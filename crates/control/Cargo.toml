@@ -14,12 +14,12 @@ test = false
 doctest = false
 
 [dependencies]
+melyth-json-edge.workspace = true
 melyth-action-wire.workspace = true
 melyth-screen.workspace = true
 melyth-interface-orchestrator.workspace = true
 melyth-engine-rpc.workspace = true
 melyth-interface.workspace = true
-melyth-io-core.workspace = true
 melyth-operators.workspace = true
 melyth-engine-session.workspace = true
 serde = { workspace = true }

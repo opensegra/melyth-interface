@@ -40,6 +40,7 @@ serde.workspace = true
 thiserror.workspace = true
 
 [dev-dependencies]
+melyth-json-edge.workspace = true
 melyth-scripting-core.workspace = true
 melyth-actions-core.workspace = true
 melyth-action-wire.workspace = true

@@ -18,7 +18,6 @@ pub mod panel_column_drag;
 pub mod panels;
 pub mod popup;
 pub mod preferences_editor;
-pub mod record;
 pub mod reference_editor;
 pub mod region;
 pub mod render_interface_painter;

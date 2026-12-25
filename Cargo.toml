@@ -52,6 +52,7 @@ melyth-modifiers = { path = "../melyth-engine/crates/modifiers" }
 melyth-modeling-core = { path = "../melyth-engine/crates/modeling-core" }
 melyth-modeling = { path = "../melyth-engine/crates/modeling" }
 melyth-io-core = { path = "../melyth-engine/crates/io-core" }
+melyth-json-edge = { path = "../melyth-engine/crates/json-edge" }
 melyth-io = { path = "../melyth-engine/crates/io" }
 melyth-io-formats = { path = "../melyth-engine/crates/io-formats" }
 melyth-interface = { path = "crates/interface" }

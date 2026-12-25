@@ -1,4 +1,5 @@
 use melyth_interface_draw::draw_list::DrawItem;
+use melyth_json_edge::embedded_data::decoded_document;
 use melyth_interface::popup::form_rows::FormRow;
 use melyth_interface::popup::form_rows::FormSpec;
 use melyth_interface::popup::popup_error::PopupError;
@@ -79,7 +80,6 @@ fn bad_descriptions_are_refused_where_they_enter() {
     let no_area = PopupSpec { confine: SpecRect { x: 0.0, y: 0.0, width: 0.0, height: 10.0 }, ..empty.clone() };
     let nothing = PopupSpec { content: PopupContent::Report(TextBubbleSpec::default()), ..empty.clone() };
 
-    assert!(matches!(PopupSpec::from_json("{"), Err(PopupError::SpecUnreadable(_))));
     assert!(matches!(no_area.validated(), Err(PopupError::InvalidArea)));
     assert!(matches!(nothing.validated(), Err(PopupError::NothingToShow)));
     assert!(empty.validated().is_ok());
@@ -95,7 +95,8 @@ fn a_description_reads_from_json() -> TestOutcome {
         "content": {"kind": "menu_list", "rows": [{"key": "tool.move", "label": "Move", "chord": {"key": "g"}}]}
     }"#;
 
-    let spec = PopupSpec::from_json(text)?;
+    let spec: PopupSpec = decoded_document(text)?;
+    let spec = spec.validated()?;
 
     assert_eq!(spec.placement, PopupPlacement::FirstRowOnAnchor);
     assert!(matches!(spec.content, PopupContent::MenuList(ref list) if list.rows.len() == 1));

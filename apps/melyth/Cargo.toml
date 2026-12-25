@@ -51,8 +51,8 @@ name = "melyth-host"
 path = "src/bin/host.rs"
 
 [dependencies]
+melyth-json-edge.workspace = true
 melyth-engine-session.workspace = true
-melyth-io-core.workspace = true
 melyth-screen-values.workspace = true
 melyth-action-values.workspace = true
 melyth-control.workspace = true
@@ -69,7 +69,6 @@ melyth-interface.workspace = true
 melyth-render.workspace = true
 melyth-render-core.workspace = true
 melyth-operators.workspace = true
-melyth-session.workspace = true
 base64 = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
