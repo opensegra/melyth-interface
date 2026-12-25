@@ -16,6 +16,7 @@ use crate::host_facts::facts_of;
 use crate::host_interaction_timings::{HostInteractionTimings, interaction_kind_of};
 use crate::host_menu_choices::picked_operators;
 use crate::host_panel_window::HostPanelWindow;
+use crate::host_quit_requests::{ask_before_quitting, quit_was_asked};
 use crate::host_region_events::region_events_at;
 use crate::host_viewport::{modifier_flags_of, viewport_reach};
 use crate::host_viewport_layers::ViewportLayers;
@@ -109,7 +110,7 @@ impl HostTurn {
     }
 
     pub fn closed_by_hand(&self) -> bool {
-        self.was_on_screen && self.window.closed_by_hand()
+        self.session.quits() || self.was_on_screen && self.window.closed_by_hand()
     }
 
     fn resized(&mut self) -> bool {
@@ -387,6 +388,10 @@ impl HostTurn {
 
         self.shown_workspace_changed();
 
+        if quit_was_asked() {
+            self.session.asked_to_quit();
+        }
+
         for id in picked_operators() {
             let ran = match help_destination(&id) {
                 Some((page, url)) => self.session.open_help_page(page, url),
@@ -408,6 +413,7 @@ impl HostTurn {
         self.child_windows.ran(&mut self.session, self.pixels_per_point)?;
         self.session.poll_control();
         self.drained_app_requests();
+        ask_before_quitting(self.session.asks_before_closing());
 
         let mut facts = facts_of(
             self.session.interface_style().workspaces(),

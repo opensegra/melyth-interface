@@ -16556,3 +16556,15 @@ folder once Save Startup File has written it.
 Recent files are written to the person's folder only by the app itself, never by a test session.
 
 The 2D Animation, VFX and Video Editing templates still do nothing, because the engine builds only Sculpting.
+
+## D-22409 · New, Open, Recover and Quit ask before they drop unsaved work
+
+**Where:** crates/interface/src/popup/save_prompt_form.rs, apps/melyth/src/interface_session/save_prompt.rs, apps/melyth/src/host_quit_requests.rs
+
+2026-12-25. All of these replaced or closed a changed project without a word. They now show Don't Save, Cancel and Save
+first, unless Preferences > Save & Load > Save Prompt is off. The step that was asked for waits in the session and runs
+once the answer allows it. Saving a project that has no file asks where, and the waiting step is dropped, because the
+file browser can be cancelled.
+
+Quit reaches the session through the application's and the window's delegate, so the menu, the Dock and the close button
+ask the same way. With nothing to lose the delegate lets the app close at once, so logging out is not stopped.

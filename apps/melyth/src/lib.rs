@@ -25,6 +25,7 @@ pub mod host_menu_sections;
 pub mod host_panel_window;
 pub mod host_pointer_gesture;
 pub mod host_preferences;
+pub mod host_quit_requests;
 pub mod host_region_events;
 pub mod host_shot_composite;
 pub mod host_shown_area;

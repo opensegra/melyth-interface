@@ -78,18 +78,17 @@ impl InterfaceSession {
     }
 
     pub(super) fn responded_splash_choice(&mut self, operation: &PressedOperation) -> bool {
-        let PressedOperation::Operator { operator, choice } = operation else { return false };
+        let PressedOperation::Operator { operator, .. } = operation else { return false };
 
-        match (*operator, choice.free_text()) {
-            (OperatorId::WM_READ_HOMEFILE | OperatorId::WM_RECOVER_LAST_SESSION, _)
-            | (OperatorId::WM_OPEN_MAINFILE, Some(_)) => {
-                self.ran_session_operator(operation);
-            }
-            (OperatorId::WM_OPEN_MAINFILE, None) => self.asked_file_select(FileSelectOperation::OpenProject),
-            _ => return false,
+        if !matches!(
+            *operator,
+            OperatorId::WM_READ_HOMEFILE | OperatorId::WM_RECOVER_LAST_SESSION | OperatorId::WM_OPEN_MAINFILE
+        ) {
+            return false;
         }
 
         self.closed_popups();
+        self.run_operator(operation);
 
         true
     }
