@@ -8,18 +8,18 @@ use melyth_action_values::operator_connection::OperatorId;
 use melyth_foundation::names::name_words::words_after;
 
 static RECORDED_PANEL_SOURCES: [&str; 4] = [
-    include_str!("../../../../../maker/crates/engine/reference-record/panels/recorded_panels_properties.tsv"),
-    include_str!("../../../../../maker/crates/engine/reference-record/panels/recorded_panels_viewport.tsv"),
-    include_str!("../../../../../maker/crates/engine/reference-record/panels/recorded_panels_editors.tsv"),
-    include_str!("../../../../../maker/crates/engine/reference-record/panels/recorded_panels_preferences.tsv"),
+    include_str!("../../../../../melyth-engine/crates/engine/reference-record/panels/recorded_panels_properties.tsv"),
+    include_str!("../../../../../melyth-engine/crates/engine/reference-record/panels/recorded_panels_viewport.tsv"),
+    include_str!("../../../../../melyth-engine/crates/engine/reference-record/panels/recorded_panels_editors.tsv"),
+    include_str!("../../../../../melyth-engine/crates/engine/reference-record/panels/recorded_panels_preferences.tsv"),
 ];
 
 static RECORDED_MENU_SOURCES: [&str; 5] = [
-    include_str!("../../../../../maker/crates/engine/reference-record/panels/recorded_menus_editors.tsv"),
-    include_str!("../../../../../maker/crates/engine/reference-record/panels/recorded_menus_outliner.tsv"),
-    include_str!("../../../../../maker/crates/engine/reference-record/panels/recorded_menus_timeline.tsv"),
-    include_str!("../../../../../maker/crates/engine/reference-record/panels/recorded_menus_topbar.tsv"),
-    include_str!("../../../../../maker/crates/engine/reference-record/panels/recorded_menus_viewport.tsv"),
+    include_str!("../../../../../melyth-engine/crates/engine/reference-record/panels/recorded_menus_editors.tsv"),
+    include_str!("../../../../../melyth-engine/crates/engine/reference-record/panels/recorded_menus_outliner.tsv"),
+    include_str!("../../../../../melyth-engine/crates/engine/reference-record/panels/recorded_menus_timeline.tsv"),
+    include_str!("../../../../../melyth-engine/crates/engine/reference-record/panels/recorded_menus_topbar.tsv"),
+    include_str!("../../../../../melyth-engine/crates/engine/reference-record/panels/recorded_menus_viewport.tsv"),
 ];
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

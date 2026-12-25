@@ -13,7 +13,7 @@ use melyth_interface::render_interface_painter::retained_region::RetainedRegion;
 const WIDTH_PIXELS: u32 = 1280;
 const HEIGHT_PIXELS: u32 = 800;
 const FORMAT: wgpu::TextureFormat = wgpu::TextureFormat::Rgba8UnormSrgb;
-const INTER_FONT: &[u8] = include_bytes!("../../../../../../maker/crates/io-formats/assets/fonts/Inter.ttf");
+const INTER_FONT: &[u8] = include_bytes!("../../../../../../melyth-engine/crates/io-formats/assets/fonts/Inter.ttf");
 const BACKGROUND: Rgba = Rgba::new(0.16, 0.16, 0.16, 1.0);
 const FRAMES: usize = 40;
 

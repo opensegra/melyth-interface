@@ -2,7 +2,7 @@
 MACOSX_DEPLOYMENT_TARGET = "26.0"
 
 [build]
-target-dir = "../maker/target"
+target-dir = "../melyth-engine/target"
 incremental = false
-rustc-wrapper = "../maker/tools/build-slot.sh"
+rustc-wrapper = "../melyth-engine/tools/build-slot.sh"
 rustc-workspace-wrapper = "clippy-driver"

@@ -6,7 +6,7 @@ use melyth_interface::hit_path::hit_list::HitTarget;
 use melyth_interface::screen::preferences_area::PreferencesArea;
 
 const DISPLAY_PANEL: &str = "USERPREF_PT_interface_display";
-const RECORD: &str = include_str!("../../../../../../maker/crates/engine/reference-record/panels/recorded_panels_preferences.tsv");
+const RECORD: &str = include_str!("../../../../../../melyth-engine/crates/engine/reference-record/panels/recorded_panels_preferences.tsv");
 const AREA: PointRect = PointRect { x: 0.0, y: 0.0, width: 900.0, height: 600.0 };
 
 #[derive(Debug)]

@@ -6,7 +6,7 @@ paths:
 
 - A decision entry is `## D-n · <sentence>`, then `**Where:** <paths>` (every path exists), then the why and the rule.
 - Add its row to `handbook/decisions/README.md` in ID order.
-- Claim IDs from a block in `../maker/handbook/decisions/id-blocks.toml`, with the branch listed in the block's `branches`.
+- Claim IDs from a block in `../melyth-engine/handbook/decisions/id-blocks.toml`, with the branch listed in the block's `branches`.
 - When a decision replaces another, edit the old entry's rule or say "superseded by D-n" in it; never leave two live rules.
 - When the handbook disagrees with the code, the code is right: fix the handbook in the same PR.
 - `handbook/generated/*` is written by generators only.

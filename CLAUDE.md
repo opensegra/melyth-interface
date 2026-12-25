@@ -1,7 +1,7 @@
 # CLAUDE.md: melyth-interface (the app and its interface)
 
 Melyth's app and interface: the retained tree, components, recorded panels, editors as parts, the window
-renderer and the composition root. It reaches the engine in `../maker` only through the generated contract,
+renderer and the composition root. It reaches the engine in `../melyth-engine` only through the generated contract,
 by path dependencies until #2697 (D-22189), so both
 folders sit side by side.
 
@@ -20,7 +20,7 @@ folders sit side by side.
    readers. Nothing walks the tree or rebuilds a region.
 3. **Generic components** (`ComponentKind`): stateless `measure`, `paint`, `hit` and `event → Intent`.
 4. **Panels are data:** every row of every panel, menu, header bar and popover is loaded from the recorded tables
-   (`../maker/crates/engine/reference-record/panels/` and `crates/interface/data/interface/panels/`).
+   (`../melyth-engine/crates/engine/reference-record/panels/` and `crates/interface/data/interface/panels/`).
    *Gate: `hand-built-rows`.*
 5. **Retained renderer:** one surface per window, per-widget GPU ranges, damage-only drawing.
 6. **Parts:** each editor prepares its draw data on its own worker and restarts alone.
@@ -48,7 +48,7 @@ folders sit side by side.
 2. **Architecture:** every line is placed by `apps/melyth/docs/architecture/TARGET-ARCHITECTURE.md`, in
    its working form, `.claude/rules/architecture.md`.
 3. **The reference is a specification only.** Read its source from `../blender` (`MELYTH_REFERENCE`) and
-   its behaviour from the record: operators in `../maker/crates/engine/reference-record/`, the interface in
+   its behaviour from the record: operators in `../melyth-engine/crates/engine/reference-record/`, the interface in
    `apps/melyth/reference/record/` (D-21916). Never connect, copy, mirror or rebuild it in the repository.
 4. **The newest decision of the person wins.** Record it in the owning rule file and a decision entry the
    same day. Delete the rule it replaces; never stack "superseded" notes.
@@ -61,7 +61,7 @@ folders sit side by side.
   1. Write all the code and its tests.
   2. Run one `cargo clippy -j 2 --all-targets --keep-going --message-format=short -p <each changed crate>`.
      The result must be 0 errors and 0 warnings. Fix every error in one pass.
-  3. Run the gates that cover the change (`../maker/tools/bin/gate <steps>`) and the `--check` of every generator
+  3. Run the gates that cover the change (`../melyth-engine/tools/bin/gate <steps>`) and the `--check` of every generator
      whose output it touches.
   4. Run only the test programs and filters that the batch's issues name
      (`cargo test -j 2 -p <crate> --test <program> <filter>`).
@@ -90,12 +90,12 @@ Every interaction under 1 ms, a window draw under 2 ms, heap peak under 130 MB.
 export PATH=/opt/homebrew/opt/rustup/bin:$PATH
 cargo clippy -j 2 --all-targets --keep-going --message-format=short -p <crate>    # from melyth-interface/
 cargo test -j 2 -p <crate> --test <program> <filter>
-../maker/tools/bin/gate <step>
+../melyth-engine/tools/bin/gate <step>
 ```
 
-Both repositories build into `../maker/target` (`.cargo/config.toml`).
+Both repositories build into `../melyth-engine/target` (`.cargo/config.toml`).
 
 ## Where detail lives
 
 `.claude/rules/workflow.md` (always), `architecture.md` and `rust.md` (`crates/`, `apps/`, `tools/`), `handbook.md`
-(`handbook/`). The gates, generators, ID blocks and skills are in `../maker`.
+(`handbook/`). The gates, generators, ID blocks and skills are in `../melyth-engine`.

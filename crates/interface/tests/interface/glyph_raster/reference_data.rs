@@ -1,7 +1,7 @@
 use melyth_interface::glyph_raster::glyph_outline::{OutlineVector, RasterGlyphOutline};
 
 pub const INTERFACE_FONT_BYTES: &[u8] =
-    include_bytes!("../../../../../../maker/crates/io-formats/assets/fonts/Inter-variable.ttf");
+    include_bytes!("../../../../../../melyth-engine/crates/io-formats/assets/fonts/Inter-variable.ttf");
 pub const WEIGHT_DESIGN: i64 = 400;
 
 const REFERENCE_TEXT: &str = include_str!("data/inter_reference.txt");
