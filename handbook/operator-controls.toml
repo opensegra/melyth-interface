@@ -1618,4 +1618,4 @@ drawn_by = "crates/interface/src/window_bars/workspace_operation.rs"
 [[control]]
 operator = "screen.workspace_cycle"
 control = "SCREEN_WORKSPACE_CYCLE"
-drawn_by = "crates/interface/src/screen/melyth_screen_menus.rs"
+drawn_by = "apps/melyth/src/interface_session/workspace_rows.rs"

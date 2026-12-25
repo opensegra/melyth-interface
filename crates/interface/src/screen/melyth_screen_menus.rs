@@ -10,9 +10,6 @@ use crate::popup::popup_geometry::{PopupPlacement, SpecRect};
 use crate::popup::popup_spec::{PopupContent, PopupSpec};
 use crate::viewport_chrome::chrome_press::menu_rows_scale_y;
 use crate::window_bars::workspace_operation::WorkspaceOperation;
-use melyth_action_values::operator_connection::OperatorId;
-use melyth_action_values::operator_connection::choice::{ChoicePart, OperatorChoice};
-use melyth_action_values::operator_connection::choice_words::ChoiceWord;
 use melyth_actions::operator_names::app_shell_operators::{app_shell_operator_words, arrival_of};
 use melyth_interface_draw::layout_tree::ChoiceOption;
 use melyth_interface_draw::point_rect::PointRect;
@@ -65,6 +62,7 @@ pub fn operation_menu_popup_spec(
     spec
 }
 
+const WORKSPACE_MENU: &str = "TOPBAR_MT_workspace_menu";
 const DEEPEST_SUBMENU: usize = 6;
 
 fn operator_titles() -> HashMap<String, String> {
@@ -137,42 +135,19 @@ pub fn rows_of_recorded_menu(menu: &str) -> Vec<MenuRow> {
 }
 
 fn workspace_context_rows(workspace_id: &str) -> Vec<MenuRow> {
-    let workspace = || workspace_id.to_owned();
-    let on_tab = PressedOperation::Workspace;
-    let backwards = OperatorChoice::of_parts(vec![ChoicePart::Word(ChoiceWord::Prev)]);
-    let previous = PressedOperation::of_choice(OperatorId::SCREEN_WORKSPACE_CYCLE, backwards);
-    let next = PressedOperation::of_operator(OperatorId::SCREEN_WORKSPACE_CYCLE);
-    let rows = [
-        (on_tab(WorkspaceOperation::Duplicate { workspace: workspace() }), "Duplicate", Some("DUPLICATE"), false),
-        (on_tab(WorkspaceOperation::Delete { workspace: workspace() }), "Delete", Some("REMOVE"), false),
-        (
-            on_tab(WorkspaceOperation::ReorderToFront { workspace: workspace() }),
-            "Reorder to Front",
-            Some("TRIA_LEFT_BAR"),
-            true,
-        ),
-        (
-            on_tab(WorkspaceOperation::ReorderToBack { workspace: workspace() }),
-            "Reorder to Back",
-            Some("TRIA_RIGHT_BAR"),
-            false,
-        ),
-        (previous, "Previous Workspace", None, true),
-        (next, "Next Workspace", None, false),
-        (on_tab(WorkspaceOperation::DeleteOthers { workspace: workspace() }), "Delete Other Workspaces", None, true),
-    ];
+    let mut rows = rows_of_recorded_menu(WORKSPACE_MENU);
 
-    rows.into_iter()
-        .map(|(operation, label, icon, starts_group)| MenuRow {
-            key: operation.control_id(),
-            operation: Some(ChoiceMenuOperation::Session(operation)),
-            label: label.to_owned(),
-            icon: icon.map(str::to_owned),
-            enabled: true,
-            starts_group,
-            ..MenuRow::default()
-        })
-        .collect()
+    for row in &mut rows {
+        let pressed = row.operation.as_ref().and_then(|operation| operation.operation().operator());
+        let Some(on_tab) = pressed.and_then(|operator| WorkspaceOperation::on_tab(operator, workspace_id)) else {
+            continue;
+        };
+
+        row.key = on_tab.operator_id();
+        row.operation = Some(ChoiceMenuOperation::Session(PressedOperation::Workspace(on_tab)));
+    }
+
+    rows
 }
 
 pub fn workspace_context_popup_spec(workspace_id: &str, below: PointRect, confine: PointRect) -> PopupSpec {

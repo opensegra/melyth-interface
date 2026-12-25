@@ -18,6 +18,19 @@ pub enum WorkspaceOperation {
 }
 
 impl WorkspaceOperation {
+    pub fn on_tab(operator: OperatorId, workspace: &str) -> Option<Self> {
+        let workspace = workspace.to_owned();
+
+        match operator {
+            OperatorId::WORKSPACE_DUPLICATE => Some(Self::Duplicate { workspace }),
+            OperatorId::WORKSPACE_DELETE => Some(Self::Delete { workspace }),
+            OperatorId::WORKSPACE_DELETE_ALL_OTHERS => Some(Self::DeleteOthers { workspace }),
+            OperatorId::WORKSPACE_REORDER_TO_FRONT => Some(Self::ReorderToFront { workspace }),
+            OperatorId::WORKSPACE_REORDER_TO_BACK => Some(Self::ReorderToBack { workspace }),
+            _ => None,
+        }
+    }
+
     pub fn operator_id(&self) -> String {
         match self {
             WorkspaceOperation::Activate { workspace } => compose_workspace_activation(workspace),
