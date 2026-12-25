@@ -13345,3 +13345,28 @@ While a shape is open, moving the view keeps its points at their pixels. The Eye
 `every_draw_mode_tool_works` (`stroke_and_particle_toolbar.rs`),
 `a_property_of_the_active_node_is_listed_with_its_live_value` (`sidebar_tables_behaviour.rs`) and
 `new_edit_and_remove_reach_the_owner_the_tab_shows` (`custom_property_rows.rs`): written, not yet run.
+
+## D-22465 · One annotate gesture draws in the 3D view and in every 2D editor
+
+**Where:** `crates/interface-orchestrator/src/annotation_gesture.rs`, `ffi_view/view_annotation.rs`,
+`crates/interface/src/region/annotation_canvas.rs`, `node_editor/region_annotation.rs`,
+`media_editors/media_editor_region/annotation.rs`, `viewport_chrome/annotation_tool_header.rs`,
+`apps/melyth/src/interface_session/annotation_modal.rs`
+
+2026-12-26: Annotate, Annotate Line, Annotate Polygon and Annotate Eraser share one gesture that keeps region points
+only. An editor gives it two functions, from the region to its canvas and back, and the owner of its strokes: the
+scene, the image, the clip, the active track or the node tree. A stroke placed on the view is stored in percent of the
+area. A track's stroke is stored relative to the track's marker, so it follows the track.
+
+The Clip editor's Annotation buttons arm one stroke. The Sequencer preview chooses an annotate tool in its toolbar and
+stores pixels from the centre of the frame. Return, Escape, Space and E finish a stroke and never discard it.
+
+An app command reached the Clip, Sequencer and Node regions by the type of the region inside the part. Only the part
+itself is registered with the screen, so the command could not find it; it now asks for the part.
+
+The 2D editors have no stabilizer rows yet and use the reference's standard settings. The 2D eraser only erases strokes
+of the placement that is chosen.
+
+**Proved by** the tests of `annotation_gesture.rs`, `annotation_canvas.rs` and `annotate_options.rs`,
+`media_annotation.rs`, `node_annotation.rs`, and the annotate tests of `image_editor_gesture_behaviour.rs` and
+`brush_mode_toolbar_behaviour.rs`: written, not yet run.

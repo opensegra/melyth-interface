@@ -1,3 +1,4 @@
+pub mod annotation_gesture;
 pub mod ffi_view;
 pub mod fly_navigation;
 pub mod interpolation_drag;

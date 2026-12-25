@@ -15,6 +15,7 @@ use melyth_interface_draw::layout_tree::PropertyControl;
 
 use melyth_interface::region::stroke_brush_owner::{stroke_brush_name, stroke_brush_type};
 use melyth_interface::region::unified_paint_owner::paint_owner_root_of;
+use melyth_interface::viewport_chrome::annotation_tool_header::annotation_header_rows;
 use melyth_interface::viewport_chrome::chrome_mode::ChromeMode;
 use melyth_interface::viewport_chrome::chrome_readings::chrome_mode_of;
 use melyth_interface::viewport_chrome::curves_tool_header::curves_header_rows;
@@ -79,7 +80,13 @@ pub fn insert_tool_header(
         tool_header_path(DRAG_KEY),
         ShownValue::Choice(if uses_active { ACTIVE_DRAG.to_owned() } else { drag_tool }),
     );
-    insert_live_rows(panels, engine, mode);
+
+    let live_rows = match tools.annotate_tool_title {
+        Some(title) => annotation_header_rows(engine, title),
+        None => live_header_rows(engine, mode, &panels.tool_header.kinds),
+    };
+
+    insert_live_rows(panels, live_rows);
 
     let brush = brush_paint_mode(mode).and_then(|paint| engine.active_brush(paint));
 
@@ -227,8 +234,8 @@ pub fn live_header_rows(
     rows
 }
 
-fn insert_live_rows(panels: &mut ViewportPanelsSnapshot, engine: &dyn SnapshotReads, mode: ChromeMode) {
-    for (row, shown) in live_header_rows(engine, mode, &panels.tool_header.kinds) {
+fn insert_live_rows(panels: &mut ViewportPanelsSnapshot, live_rows: Vec<(LiveHeaderRow, ShownValue)>) {
+    for (row, shown) in live_rows {
         panels.values.insert(row.path.clone(), shown);
         panels.tool_header.live_rows.push(row);
     }

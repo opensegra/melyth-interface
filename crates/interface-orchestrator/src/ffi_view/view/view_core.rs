@@ -1,3 +1,4 @@
+use crate::annotation_gesture::AnnotationGesture;
 use crate::ffi_view::stroke_capture::StrokeCapture;
 use crate::ffi_view::view::capture_review::XrCaptureReview;
 use crate::ffi_view::view_gizmo_control::GizmoControl;
@@ -98,6 +99,7 @@ pub struct View {
     pub size_edit: Option<OpenSizeEdit>,
     pub shape_edit: Option<ShapeEdit>,
     pub interpolation_drag: Option<InterpolationDrag>,
+    pub annotation: Option<AnnotationGesture>,
 }
 
 pub const GRID_UNIT_PIXELS: f32 = 6.0;

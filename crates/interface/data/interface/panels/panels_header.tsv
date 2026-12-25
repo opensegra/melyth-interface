@@ -171,7 +171,7 @@ node	body	3			row	0
 node	body	4	when		active	View3DOverlay.show_overlays
 node	body	5			property	property.show_cursor	View3DOverlay.show_cursor	3D Cursor	toggle	1	
 node	body	4	when		active	View3DOverlay.show_overlays
-node	body	5			property	property.show_annotation	View3DOverlay.show_annotation	Annotations	toggle	1	#158
+node	body	5			property	property.show_annotation	View3DOverlay.show_annotation	Annotations	toggle	1	
 node	body	1			row	0
 node	body	2	when		active	View3DOverlay.show_overlays
 node	body	3	when RegionView3D.view_perspective == "CAMERA"		property	property.show_camera_guides	View3DOverlay.show_camera_guides	Camera Guides	toggle	1	
@@ -348,47 +348,47 @@ node	body	2			property	property.show_wpaint_contours	View3DOverlay.show_wpaint_c
 node	body	1	when		active	View3DOverlay.show_overlays
 node	body	2			property	property.show_paint_wire	View3DOverlay.show_paint_wire	Show Wire	toggle	0	
 panel	header.overlays	VIEW3D_PT_overlay_grease_pencil_options	Grease Pencil Options		0	0	when context.object && Object.type == "GREASEPENCIL"	
-node	body	0			property	property.use_gpencil_onion_skin	View3DOverlay.use_gpencil_onion_skin	Onion Skin	toggle	0	#158
+node	body	0			property	property.use_gpencil_onion_skin	View3DOverlay.use_gpencil_onion_skin	Onion Skin	toggle	0	
 node	body	0	when		active	View3DOverlay.use_gpencil_onion_skin
-node	body	1			property	property.use_gpencil_onion_skin_active_object	View3DOverlay.use_gpencil_onion_skin_active_object	Active Object Only	toggle	0	#158
-node	body	0			property	property.use_gpencil_fade_layers	View3DOverlay.use_gpencil_fade_layers	Fade Layers	toggle	0	#158
+node	body	1			property	property.use_gpencil_onion_skin_active_object	View3DOverlay.use_gpencil_onion_skin_active_object	Active Object Only	toggle	0	
+node	body	0			property	property.use_gpencil_fade_layers	View3DOverlay.use_gpencil_fade_layers	Fade Layers	toggle	0	
 node	body	0	when		active	View3DOverlay.use_gpencil_fade_layers
-node	body	1			property	property.gpencil_fade_layer	View3DOverlay.gpencil_fade_layer	Fade Inactive Layers	number	0.500	#158
-node	body	0			property	property.use_gpencil_fade_objects	View3DOverlay.use_gpencil_fade_objects	Fade Objects	toggle	0	#158
+node	body	1			property	property.gpencil_fade_layer	View3DOverlay.gpencil_fade_layer	Fade Inactive Layers	number	0.500	
+node	body	0			property	property.use_gpencil_fade_objects	View3DOverlay.use_gpencil_fade_objects	Fade Objects	toggle	0	
 node	body	0	when		active	View3DOverlay.use_gpencil_fade_objects
-node	body	1			property	property.gpencil_fade_objects	View3DOverlay.gpencil_fade_objects	Fade Inactive Objects	number	0.500	#158
+node	body	1			property	property.gpencil_fade_objects	View3DOverlay.gpencil_fade_objects	Fade Inactive Objects	number	0.500	
 node	body	0	when		active	View3DOverlay.use_gpencil_fade_objects
-node	body	1			property	property.use_gpencil_fade_gp_objects	View3DOverlay.use_gpencil_fade_gp_objects	Fade Grease Pencil Objects	toggle	0	#158
+node	body	1			property	property.use_gpencil_fade_gp_objects	View3DOverlay.use_gpencil_fade_gp_objects	Fade Grease Pencil Objects	toggle	0	
 node	body	0			property	property.use_gpencil_edit_lines	View3DOverlay.use_gpencil_edit_lines	Edit Lines	toggle	1	
 node	body	0			property	property.use_gpencil_multiedit_line_only	View3DOverlay.use_gpencil_multiedit_line_only	Only in Multiframe	toggle	0	
 node	body	0			property	property.display_handle	View3DOverlay.display_handle	Handles	choice	Selected	
-node	body	0			property	property.use_gpencil_show_directions	View3DOverlay.use_gpencil_show_directions	Stroke Direction	toggle	0	#158
+node	body	0			property	property.use_gpencil_show_directions	View3DOverlay.use_gpencil_show_directions	Stroke Direction	toggle	0	
 node	body	0			property	property.use_gpencil_show_material_name	View3DOverlay.use_gpencil_show_material_name	Material Name	toggle	0	#158
 node	body	0			label	Vertex Paint
 node	body	0	when		enabled	View3DShading.type != "WIREFRAME" && View3DShading.type != "RENDERED"
-node	body	1			property	property.gpencil_vertex_paint_opacity	View3DOverlay.gpencil_vertex_paint_opacity	Opacity	number	1.000	#158
+node	body	1			property	property.gpencil_vertex_paint_opacity	View3DOverlay.gpencil_vertex_paint_opacity	Opacity	number	1.000	
 panel	header.overlays	VIEW3D_PT_overlay_grease_pencil_canvas_options	Canvas	VIEW3D_PT_overlay_grease_pencil_options	0	0	when context.object && Object.type == "GREASEPENCIL"	
 node	body	0	when		active	View3DOverlay.use_gpencil_grid
-node	body	1			property	property.use_gpencil_grid	View3DOverlay.use_gpencil_grid	Use Grid	toggle	0	#158
+node	body	1			property	property.use_gpencil_grid	View3DOverlay.use_gpencil_grid	Use Grid	toggle	0	
 node	body	0	when		active	View3DOverlay.use_gpencil_grid
-node	body	1			property	property.gpencil_grid_opacity	View3DOverlay.gpencil_grid_opacity	Canvas	number	0.500	#158
+node	body	1			property	property.gpencil_grid_opacity	View3DOverlay.gpencil_grid_opacity	Canvas	number	0.500	
 node	body	0	when		active	View3DOverlay.use_gpencil_grid
-node	body	1			property	property.use_gpencil_canvas_xray	View3DOverlay.use_gpencil_canvas_xray	Canvas X-Ray	toggle	0	#158
-node	body	0			property	property.gpencil_grid_subdivisions	View3DOverlay.gpencil_grid_subdivisions	Subdivisions	number	4	#158
-node	body	0			property	property.gpencil_grid_color	View3DOverlay.gpencil_grid_color	Grid Color	number	0.500|0.500|0.500	#158
-node	body	0			property	property.gpencil_grid_scale	View3DOverlay.gpencil_grid_scale	Scale	number	1.000|1.000	#158
-node	body	0			property	property.gpencil_grid_offset	View3DOverlay.gpencil_grid_offset	Offset	number	0 m|0 m	#158
+node	body	1			property	property.use_gpencil_canvas_xray	View3DOverlay.use_gpencil_canvas_xray	Canvas X-Ray	toggle	0	
+node	body	0			property	property.gpencil_grid_subdivisions	View3DOverlay.gpencil_grid_subdivisions	Subdivisions	number	4	
+node	body	0			property	property.gpencil_grid_color	View3DOverlay.gpencil_grid_color	Grid Color	number	0.500|0.500|0.500	
+node	body	0			property	property.gpencil_grid_scale	View3DOverlay.gpencil_grid_scale	Scale	number	1.000|1.000	
+node	body	0			property	property.gpencil_grid_offset	View3DOverlay.gpencil_grid_offset	Offset	number	0 m|0 m	
 panel	header.overlays	VIEW3D_PT_overlay_grease_pencil_canvas_options	Canvas		0	0	when context.object && Object.type == "GREASEPENCIL"	
 node	body	0	when		active	View3DOverlay.use_gpencil_grid
-node	body	1			property	property.use_gpencil_grid	View3DOverlay.use_gpencil_grid	Use Grid	toggle	0	#158
+node	body	1			property	property.use_gpencil_grid	View3DOverlay.use_gpencil_grid	Use Grid	toggle	0	
 node	body	0	when		active	View3DOverlay.use_gpencil_grid
-node	body	1			property	property.gpencil_grid_opacity	View3DOverlay.gpencil_grid_opacity	Canvas	number	0.500	#158
+node	body	1			property	property.gpencil_grid_opacity	View3DOverlay.gpencil_grid_opacity	Canvas	number	0.500	
 node	body	0	when		active	View3DOverlay.use_gpencil_grid
-node	body	1			property	property.use_gpencil_canvas_xray	View3DOverlay.use_gpencil_canvas_xray	Canvas X-Ray	toggle	0	#158
-node	body	0			property	property.gpencil_grid_subdivisions	View3DOverlay.gpencil_grid_subdivisions	Subdivisions	number	4	#158
-node	body	0			property	property.gpencil_grid_color	View3DOverlay.gpencil_grid_color	Grid Color	number	0.500|0.500|0.500	#158
-node	body	0			property	property.gpencil_grid_scale	View3DOverlay.gpencil_grid_scale	Scale	number	1.000|1.000	#158
-node	body	0			property	property.gpencil_grid_offset	View3DOverlay.gpencil_grid_offset	Offset	number	0 m|0 m	#158
+node	body	1			property	property.use_gpencil_canvas_xray	View3DOverlay.use_gpencil_canvas_xray	Canvas X-Ray	toggle	0	
+node	body	0			property	property.gpencil_grid_subdivisions	View3DOverlay.gpencil_grid_subdivisions	Subdivisions	number	4	
+node	body	0			property	property.gpencil_grid_color	View3DOverlay.gpencil_grid_color	Grid Color	number	0.500|0.500|0.500	
+node	body	0			property	property.gpencil_grid_scale	View3DOverlay.gpencil_grid_scale	Scale	number	1.000|1.000	
+node	body	0			property	property.gpencil_grid_offset	View3DOverlay.gpencil_grid_offset	Offset	number	0 m|0 m	
 panel	header.overlays	VIEW3D_PT_viewport_debug	Viewport Debug		0	0	when PreferencesExperimental.use_viewport_debug	
 node	body	0			property	property.use_debug_freeze_view_culling	View3DOverlay.use_debug_freeze_view_culling	Freeze Culling	toggle	0	#1974
 panel	header.edit_mesh_overlays	VIEW3D_PT_overlay_edit_mesh	Mesh Edit Mode		0	0	state in objectMeshModeEdit|objectMeshLists2ModeEdit|objectMeshParentModeEdit|objectMeshRotationQuaternionModeEdit|objectMeshRotationAxisAngleModeEdit|objectMeshSelected2ModeEdit|objectMeshSelectEdgeModeEdit|objectMeshSelectFaceModeEdit|engineWorkbench|engineCycles|outputMovie|freestyleOn|viewsStereo|bakeMultiresNormals|bakeMultiresDisplacement|bakeMultiresVector|engineWorkbenchOutputMovie|engineWorkbenchFreestyleOn|engineWorkbenchViewsStereo|engineWorkbenchBakeMultiresNormals|engineWorkbenchBakeMultiresDisplacement|engineWorkbenchBakeMultiresVector|engineCyclesOutputMovie|engineCyclesFreestyleOn|engineCyclesViewsStereo|engineCyclesBakeMultiresNormals|engineCyclesBakeMultiresDisplacement|engineCyclesBakeMultiresVector|outputMovieFreestyleOn|outputMovieViewsStereo|outputMovieBakeMultiresNormals|outputMovieBakeMultiresDisplacement|outputMovieBakeMultiresVector|freestyleOnViewsStereo|freestyleOnBakeMultiresNormals|freestyleOnBakeMultiresDisplacement|freestyleOnBakeMultiresVector|viewsStereoBakeMultiresNormals|viewsStereoBakeMultiresDisplacement|viewsStereoBakeMultiresVector	
@@ -950,7 +950,7 @@ panel	header.clip.overlays	CLIP_PT_overlay_guides	Guides	CLIP_PT_overlay	0	0
 node	body	0			column	0
 node	body	1			property	property.show_grid	SpaceClipEditor.show_grid	Distortion Grid	toggle	0	#1211
 node	body	1			property	property.show_cursor	SpaceClipOverlay.show_cursor	Cursor	toggle	0	
-node	body	1			property	property.show_annotation	SpaceClipEditor.show_annotation	Annotations	toggle	0	#3176
+node	body	1			property	property.show_annotation	SpaceClipEditor.show_annotation	Annotations	toggle	0	
 panel	header.clip.overlays	CLIP_PT_overlay_mask	Mask Display	CLIP_PT_overlay	0	0	when SpaceClipEditor.mode == "MASK"	
 node	body	0			property	property.show_mask_spline	SpaceClipEditor.show_mask_spline	Spline	toggle	1	
 node	body	0	when		active	SpaceClipEditor.show_mask_spline

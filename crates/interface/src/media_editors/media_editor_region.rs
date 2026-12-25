@@ -19,6 +19,9 @@ use crate::tree::section_cuts::SectionCuts;
 use crate::tree::sectioned_part_tree::SectionedPartTree;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
+use melyth_interface_orchestrator::annotation_gesture::AnnotationGesture;
+
+use self::annotation::{MediaAnnotation, lay_out_annotations};
 
 use crate::media_editors::canvas_layout::{lay_out_clip_canvas, lay_out_notice};
 use crate::media_editors::clip_view_navigation::ClipViewPlace;
@@ -62,6 +65,7 @@ enum PointerGesture {
     PreviewBorder { start: Option<[f32; 2]>, corner: [f32; 2] },
     ClipPan { last: RegionPoint },
     ClipZoom { start: RegionPoint, view: ImageViewTransform },
+    Annotate(AnnotationGesture),
 }
 
 #[derive(Clone)]
@@ -90,6 +94,7 @@ pub struct MediaEditorRegion {
     pixels_per_point: f64,
     last_pointer: Option<RegionPoint>,
     part_tree: SectionedPartTree,
+    annotation: MediaAnnotation,
 }
 
 impl Default for MediaEditorRegion {
@@ -143,6 +148,7 @@ fn timing_of(snapshot: &MediaEditorSnapshot) -> Option<&FrameTiming> {
     }
 }
 
+mod annotation;
 mod clip_view;
 mod media_editor_preview;
 mod media_part_tree;
@@ -184,6 +190,7 @@ impl MediaEditorRegion {
             pixels_per_point: 1.0,
             last_pointer: None,
             part_tree: SectionedPartTree::new(TreePartId::MEDIA),
+            annotation: MediaAnnotation::default(),
         }
     }
 
@@ -301,6 +308,7 @@ impl MediaEditorRegion {
         let geometry = self.geometry();
         let clip_picture = self.clip_picture_rect();
         let frame_view = self.frame_view(&geometry);
+        let annotations = self.shown_annotations();
         let mut draw = std::mem::take(&mut self.laid_out.draw);
         let mut hits = std::mem::take(&mut self.laid_out.hits);
 
@@ -367,9 +375,13 @@ impl MediaEditorRegion {
             }
         }
 
+        if let Some((area, lines)) = &annotations {
+            lay_out_annotations(&mut painter, *area, lines);
+        }
+
         painter.cut(&mut cuts, RegionType::Window);
         if let Some(toolbar) = geometry.toolbar {
-            lay_out_tool_column(&mut painter, toolbar, &self.snapshot.tools);
+            lay_out_tool_column(&mut painter, toolbar, &self.snapshot.tools, self.annotation.tool.as_deref());
         }
         if geometry.toolbar_panels.is_some() {
             self.tool_panels.append_into(&mut painter);
@@ -441,6 +453,8 @@ impl MediaEditorRegion {
                 self.forget_layout();
                 reply.redraw = true;
             }
+            RegionEvent::KeyPressed { .. } | RegionEvent::Scrolled { .. } | RegionEvent::ModifiedScroll { .. }
+                if !self.footer.is_editing() && self.annotation_event(event, &mut reply) => {}
             RegionEvent::PointerPressed { point, .. }
                 if self.footer.is_editing() || geometry.footer.is_some_and(|footer| footer.contains(*point)) =>
             {
@@ -547,7 +561,9 @@ impl MediaEditorRegion {
         geometry: &MediaGeometry,
         reply: &mut RegionReply,
     ) {
-        if self.pressed_preview_border(point, button, geometry, reply) {
+        if self.pressed_preview_border(point, button, geometry, reply)
+            || self.pressed_open_annotation(point, button, modifiers, reply)
+        {
             return;
         }
         if let Some(side) = self.panels_at(point) {
@@ -561,6 +577,11 @@ impl MediaEditorRegion {
         }
 
         let in_preview = geometry.preview.is_some_and(|area| area.contains(point));
+        if self.began_clip_annotation(point, button, modifiers, reply)
+            || (in_preview && self.began_preview_annotation(point, button, modifiers, reply))
+        {
+            return;
+        }
         if in_preview {
             self.press_in_preview(point, button, geometry, reply);
             return;
@@ -593,7 +614,9 @@ impl MediaEditorRegion {
                 self.forget_layout();
                 reply.redraw = true;
             }
-            Some((_, true, PressedOperation::MediaWidget(MediaWidgetPress::Tool { .. }))) => {}
+            Some((_, true, PressedOperation::MediaWidget(MediaWidgetPress::Tool { title }))) => {
+                self.choose_tool(&title, reply)
+            }
             Some((_, true, PressedOperation::OpenChoices { menu, choices })) => {
                 let below = self.target_at(point).map_or_else(PointRect::default, |target| target.rect);
 
@@ -753,6 +776,10 @@ impl MediaEditorRegion {
         geometry: &MediaGeometry,
         reply: &mut RegionReply,
     ) {
+        if self.moved_open_annotation(event, point, reply) {
+            return;
+        }
+
         let points_per_frame = self.frame_view(geometry).points_per_frame();
         let preview_corner = geometry.preview.map(|area| self.preview_view_in(area).frame_point_at(area, point));
 
@@ -822,7 +849,7 @@ impl MediaEditorRegion {
                     reply.redraw = true;
                 }
             }
-            Some(PointerGesture::BackgroundPress | PointerGesture::Widget { .. }) => {}
+            Some(PointerGesture::BackgroundPress | PointerGesture::Widget { .. } | PointerGesture::Annotate(_)) => {}
             None => {
                 let hovered = self.target_at(point).map(|target| target.widget);
 
@@ -843,6 +870,7 @@ impl MediaEditorRegion {
             | PointerGesture::PreviewPan { .. }
             | PointerGesture::ClipPan { .. }
             | PointerGesture::ClipZoom { .. } => {}
+            PointerGesture::Annotate(annotation) => self.release_annotation(annotation, reply),
             PointerGesture::PreviewBorder { start: None, .. } => self.gesture = Some(gesture),
             PointerGesture::PreviewBorder { start: Some(start), corner } => {
                 self.finish_preview_border(start, corner, reply);

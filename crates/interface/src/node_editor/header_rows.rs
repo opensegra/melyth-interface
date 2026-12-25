@@ -338,6 +338,7 @@ fn overlay_options(kind: NodeEditorKind, options: &NodeAreaOptions) -> Vec<Choic
         option_entry(menu, ViewOption::WireColours, "Wire Colors", options.shows_wire_colours),
         option_entry(menu, ViewOption::RerouteLabels, "Reroute Auto Labels", options.shows_reroute_labels),
         option_entry(menu, ViewOption::ContextPath, "Context Path", options.shows_context_path),
+        option_entry(menu, ViewOption::Annotations, "Annotations", options.shows_annotations),
     ];
 
     if kind == NodeEditorKind::Shader {

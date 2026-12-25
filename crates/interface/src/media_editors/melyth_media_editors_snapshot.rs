@@ -1,3 +1,5 @@
+use std::iter;
+
 use crate::media_editors::media_area_settings::{MediaAreaFlag, MediaAreaSettings};
 use crate::media_editors::media_editor_operators::MediaEditorOperator;
 use crate::media_editors::media_editor_snapshot::{
@@ -33,6 +35,7 @@ use melyth_actions::operator_ids::Action;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::data_block_store::Store;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
+use melyth_screen_values::screen_layout::editor_tool::EditorTool;
 use melyth_screen_values::screen_layout::other_editor::OtherEditor;
 
 const DISPLAY_MODE_PATH: &str = "scene.sequence_editor.view.display_mode";
@@ -110,6 +113,19 @@ pub fn sequencer_view_type_of(engine: &dyn SnapshotReads) -> SequencerViewType {
     engine.sequence_editor().map_or_else(Default::default, |editor| editor.view.view_type)
 }
 
+fn tool_button(title: &str, arrives: Option<&str>) -> ToolButton {
+    ToolButton { icon: tool_icon_of(title).to_owned(), title: title.to_owned(), arrives: arrives.map(str::to_owned) }
+}
+
+fn tool_buttons_of(tool: &EditorTool) -> Vec<ToolButton> {
+    let working_members =
+        tool.members.iter().filter(|member| member.arrives.is_none() && member.title != tool.head.title);
+
+    iter::once(tool_button(tool.title(), tool.arrives()))
+        .chain(working_members.map(|member| tool_button(&member.title, None)))
+        .collect()
+}
+
 pub fn tools_of(engine: &dyn SnapshotReads, editor: OtherEditor) -> Vec<ToolButton> {
     let view_type = sequencer_view_type_of(engine);
 
@@ -117,11 +133,7 @@ pub fn tools_of(engine: &dyn SnapshotReads, editor: OtherEditor) -> Vec<ToolButt
         .media_tools(view_type.shows_timeline(), view_type.shows_preview())
         .into_iter()
         .flatten()
-        .map(|tool| ToolButton {
-            icon: tool_icon_of(tool.title()).to_owned(),
-            title: tool.title().to_owned(),
-            arrives: tool.arrives().map(str::to_owned),
-        })
+        .flat_map(|tool| tool_buttons_of(&tool))
         .collect()
 }
 
@@ -354,6 +366,7 @@ pub fn sequencer_action_of(engine: &dyn SnapshotReads, operator: MediaEditorOper
                 select_text: None,
             }))
         }
+        MediaEditorOperator::Annotate { action } => Some(*action),
         MediaEditorOperator::ViewGhostBorder { region } => edit(SequencerAction::ViewGhostBorder { region }),
         MediaEditorOperator::ToggleSnapPlayhead => {
             let mut settings = engine.tool_settings().clone();

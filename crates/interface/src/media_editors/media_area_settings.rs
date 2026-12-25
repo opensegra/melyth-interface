@@ -31,6 +31,7 @@ pub enum MediaAreaFlag {
     MutedFootage,
     ClipCursor,
     ClipOverlays,
+    ClipAnnotations,
     TimelineGrid,
     StripNames,
     StripSources,
@@ -39,7 +40,7 @@ pub enum MediaAreaFlag {
 }
 
 impl MediaAreaFlag {
-    pub const EVERY: [MediaAreaFlag; 18] = [
+    pub const EVERY: [MediaAreaFlag; 19] = [
         MediaAreaFlag::MarkerPattern,
         MediaAreaFlag::MarkerSearch,
         MediaAreaFlag::TrackPath,
@@ -53,6 +54,7 @@ impl MediaAreaFlag {
         MediaAreaFlag::MutedFootage,
         MediaAreaFlag::ClipCursor,
         MediaAreaFlag::ClipOverlays,
+        MediaAreaFlag::ClipAnnotations,
         MediaAreaFlag::TimelineGrid,
         MediaAreaFlag::StripNames,
         MediaAreaFlag::StripSources,
@@ -75,6 +77,7 @@ impl MediaAreaFlag {
             MediaAreaFlag::MutedFootage => "SpaceClipEditor.use_mute_footage",
             MediaAreaFlag::ClipCursor => "SpaceClipOverlay.show_cursor",
             MediaAreaFlag::ClipOverlays => "SpaceClipOverlay.show_overlays",
+            MediaAreaFlag::ClipAnnotations => "SpaceClipEditor.show_annotation",
             MediaAreaFlag::TimelineGrid => "SequencerTimelineOverlay.show_grid",
             MediaAreaFlag::StripNames => "SequencerTimelineOverlay.show_strip_name",
             MediaAreaFlag::StripSources => "SequencerTimelineOverlay.show_strip_source",

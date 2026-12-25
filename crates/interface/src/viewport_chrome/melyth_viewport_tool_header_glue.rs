@@ -8,9 +8,9 @@ use crate::viewport_chrome::viewport_panels_snapshot::ViewportPanelsSnapshot;
 use melyth_action_values::grease_pencil::tool::ToolSettings;
 use melyth_action_values::sculpt_paint::modes::PaintMode;
 use melyth_foundation::interface_draw_list::field_reflect::FieldReflect;
-use melyth_interface_draw::layout_tree::{ChoiceOption, PropertyControl};
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_foundation::names::variant_names::named_variant;
+use melyth_interface_draw::layout_tree::{ChoiceOption, PropertyControl};
 use melyth_screen_values::gizmo_tool::GizmoTool;
 use std::collections::BTreeMap;
 
@@ -198,6 +198,7 @@ pub fn chosen_tools_of(chosen: &ChosenToolNames) -> ChosenTools<'_> {
         placement_primitive: text(&chosen.placement_primitive),
         cursor_chosen: chosen.cursor_chosen,
         measure_chosen: chosen.measure_chosen,
+        annotate_tool_title: text(&chosen.annotate_tool_title),
         sculpt_tool: chosen_sculpt_tool_of(chosen),
         paint_tool_title: text(&chosen.paint_tool_title),
         shown_edit_curve_tool_title: text(&chosen.shown_edit_curve_tool_title),

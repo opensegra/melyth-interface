@@ -1,6 +1,6 @@
-use melyth_interface_draw::draw_list::{RoundBox, RoundedCorners};
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_interface_draw::draw_list::{LineSegment, RoundBox, RoundedCorners};
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::node_editor::canvas_extras::{BackdropPlacement, SweepShape};
 use crate::node_editor::canvas_gesture::DraggedLink;
@@ -47,6 +47,7 @@ pub struct CanvasOverlay {
     pub insert_link: Option<usize>,
     pub grabbed_handle: Option<String>,
     pub readout: Option<String>,
+    pub annotations: Vec<LineSegment>,
 }
 
 pub struct CanvasLook {
@@ -449,6 +450,10 @@ impl NodePainter<'_> {
     }
 
     fn paint_overlay(&mut self, overlay: &CanvasOverlay, zoom: f32) {
+        for line in &overlay.annotations {
+            self.push_line(line.from, line.to, line.width_points, line.colour);
+        }
+
         if let Some(dragged) = &overlay.dragged_link {
             let colour = socket_colour(&dragged.socket_type);
             let look = LinkLook {

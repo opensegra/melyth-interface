@@ -58,6 +58,7 @@ impl HeaderField {
 pub enum ViewOption {
     Snap,
     Overlays,
+    Annotations,
     WireColours,
     ContextPath,
     RerouteLabels,
@@ -75,9 +76,10 @@ pub enum ViewOption {
 }
 
 impl ViewOption {
-    pub const ALL: [ViewOption; 16] = [
+    pub const ALL: [ViewOption; 17] = [
         Self::Snap,
         Self::Overlays,
+        Self::Annotations,
         Self::WireColours,
         Self::ContextPath,
         Self::RerouteLabels,
@@ -98,6 +100,7 @@ impl ViewOption {
         match self {
             Self::Snap => "use_snap",
             Self::Overlays => "show_overlays",
+            Self::Annotations => "show_annotation",
             Self::WireColours => "show_wire_colors",
             Self::ContextPath => "show_context_path",
             Self::RerouteLabels => "show_reroute_auto_labels",

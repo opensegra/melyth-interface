@@ -13,7 +13,7 @@ use melyth_interface_draw::point_rect::RegionPoint;
 
 use crate::hit_path::menu_choice::MenuChoice;
 use crate::image_editor::canvas_gestures::{
-    CanvasGesture, cancel_canvas, finish_annotate_poly, move_canvas, press_canvas, press_grab_clone, release_canvas,
+    CanvasGesture, cancel_canvas, finish_annotate, move_canvas, press_canvas, press_grab_clone, release_canvas,
     repeat_held_dab, repeats_while_held,
 };
 use crate::image_editor::engine_request::ImageEditorCommand;
@@ -33,6 +33,7 @@ use crate::image_editor::uv_sculpt_radial::{begin_sculpt_radial, confirm_sculpt_
 use crate::image_editor::widget_commands::{
     WidgetCommandContext, open_new_image_dialog, open_resize_dialog, translate_widget_command,
 };
+use crate::region::annotation_canvas::moved_annotation;
 use melyth_actions::data::file_actions::file_action::CurvesPoint;
 use melyth_actions::operator_ids::Action;
 use melyth_engine_session::radial_control::RadialControlTarget;
@@ -166,7 +167,8 @@ impl ImageEditorRegion {
 
     fn follows_pointer(&self) -> bool {
         matches!(&self.gesture, Some(CanvasGesture::Modal(modal)) if modal.follows_pointer)
-            || matches!(&self.gesture, Some(CanvasGesture::AnnotatePoly { .. } | CanvasGesture::Radial(_)))
+            || matches!(&self.gesture, Some(CanvasGesture::Annotate(annotation)) if annotation.is_polygon())
+            || matches!(&self.gesture, Some(CanvasGesture::Radial(_)))
     }
 
     fn move_pointer(&mut self, event: &RegionEvent, point: RegionPoint) -> RegionReply {
@@ -215,10 +217,10 @@ impl ImageEditorRegion {
     fn press_pointer(&mut self, event: &RegionEvent, point: RegionPoint, button: LogicalPointerButton) -> RegionReply {
         if self.follows_pointer() {
             if button == LogicalPointerButton::Primary
-                && let Some(CanvasGesture::AnnotatePoly { points, preview }) = &mut self.gesture
+                && let Some(CanvasGesture::Annotate(annotation)) = &mut self.gesture
             {
-                points.push(point);
-                *preview = point;
+                moved_annotation(annotation, point, self.modifiers);
+                annotation.add_corner();
                 self.forget_layout();
 
                 return redraw_with(Vec::new());
@@ -419,10 +421,7 @@ impl ImageEditorRegion {
                     cancel: cancels,
                 })))]
             }
-            Some(CanvasGesture::AnnotatePoly { points, .. }) if !cancels => {
-                let context = self.gesture_context();
-                finish_annotate_poly(&context, points)
-            }
+            Some(CanvasGesture::Annotate(annotation)) => finish_annotate(&self.gesture_context(), &annotation),
             Some(CanvasGesture::Radial(radial)) if !cancels => confirm_sculpt_radial(&radial),
             Some(other) if cancels => cancel_canvas(&mut self.settings, other),
             _ => Vec::new(),

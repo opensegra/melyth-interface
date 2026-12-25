@@ -755,7 +755,7 @@ pub fn answer_screen_layout_editor_request(request: ScreenLayoutEditorRequest) -
             ScreenLayoutEditorReply::EditorToolTransformTools(EditorTool::transform_tools())
         }
         ScreenLayoutEditorRequest::EditorToolAnnotate { arrives } => {
-            ScreenLayoutEditorReply::EditorToolAnnotate(EditorTool::annotate(&arrives))
+            ScreenLayoutEditorReply::EditorToolAnnotate(EditorTool::annotate(Some(&arrives)))
         }
         ScreenLayoutEditorRequest::EditorToolAddCube { arrives } => {
             ScreenLayoutEditorReply::EditorToolAddCube(EditorTool::add_cube(arrives.as_deref()))

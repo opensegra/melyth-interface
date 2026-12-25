@@ -1,4 +1,5 @@
 pub mod active_tool_state;
+pub mod annotate_options;
 pub mod asset_browser_view_state;
 pub mod file_browser_view_state;
 pub mod file_format_settings;
