@@ -1,6 +1,5 @@
 use crate::view_state::active_tool_state::{ActiveToolState, ChosenToolNames};
 use crate::viewport_chrome::bevel_profile::ProfileCurveFacts;
-use crate::viewport_chrome::melyth_tool_tables::ToolModeFacts;
 use crate::viewport_chrome::chrome_mode::ChromeMode;
 use crate::viewport_chrome::setting_path::DEGREES_SUFFIX;
 use crate::viewport_chrome::tool_header_kinds::{ChosenSculptTool, ChosenTools, tool_header_orientation_gizmo};
@@ -12,8 +11,6 @@ use melyth_foundation::interface_draw_list::field_reflect::FieldReflect;
 use melyth_interface_draw::layout_tree::{ChoiceOption, PropertyControl};
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_foundation::names::variant_names::named_variant;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_screen_values::gizmo_tool::GizmoTool;
 use std::collections::BTreeMap;
 
@@ -41,8 +38,6 @@ pub const SCULPT_BRUSH_KIND: &str = "sculpt.brush";
 pub const WEIGHT_VALUE_KIND: &str = "paint.weight_value";
 
 pub const DIRECTION_IDENTIFIER: &str = "direction";
-
-pub const MULTIRES_TYPE: &str = "MULTIRES";
 
 pub const DIRECTION_ICONS: [(&str, &str); 2] = [("ADD", "ADD"), ("SUBTRACT", "REMOVE")];
 
@@ -166,22 +161,6 @@ pub fn brush_paint_mode(mode: ChromeMode) -> Option<PaintMode> {
         | ChromeMode::PaintGreasePencil
         | ChromeMode::WeightGreasePencil
         | ChromeMode::VertexGreasePencil => None,
-    }
-}
-
-pub fn tool_mode_facts_of(engine: &EngineSnapshot) -> ToolModeFacts {
-    let project = engine.project();
-    let part = project.active_part().and_then(|part| project.part(part));
-    let sculpt = part.and_then(|part| part.mesh).and_then(|mesh| project.mesh(mesh)).map(|mesh| &mesh.sculpt);
-
-    ToolModeFacts {
-        dynamic_topology: sculpt.is_some_and(|sculpt| sculpt.use_dynamic_topology),
-        multires: part.is_some_and(|part| {
-            part.modifiers.iter().any(|modifier| modifier.settings.type_identifier() == MULTIRES_TYPE)
-        }),
-        face_mask: sculpt.is_some_and(|sculpt| sculpt.use_paint_mask),
-        vertex_mask: sculpt.is_some_and(|sculpt| sculpt.use_paint_mask_vertex),
-        posing: !project.posing().is_empty(),
     }
 }
 

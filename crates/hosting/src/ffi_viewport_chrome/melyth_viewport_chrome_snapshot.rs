@@ -6,10 +6,9 @@ use melyth_interface::viewport_chrome::melyth_viewport_panels_glue::{
     LOCAL_CAMERA_FIELD, active_mesh_name, viewport_chrome_pictures,
 };
 use melyth_interface::viewport_chrome::melyth_viewport_sidebar_glue::apply_view_extra_setting;
-use melyth_interface::viewport_chrome::melyth_viewport_tool_header_glue::tool_mode_facts_of;
 use melyth_interface::viewport_chrome::suggested_steps::SuggestedSteps;
 use melyth_interface::viewport_chrome::viewport_setting_press::mode_switch_plan;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use std::collections::{HashMap, HashSet};
 
@@ -55,6 +54,7 @@ use melyth_interface::viewport_chrome::melyth_viewport_typed_commands::typed_chr
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
 use melyth_interface_draw::point_rect::RegionPoint;
 
+use melyth_action_values::assets::library::data::block_key::DataBlockKind;
 use melyth_action_values::grease_pencil::onion_skinning::OnionSkinningSettings;
 use melyth_interface::viewport_chrome::melyth_viewport_chrome_snapshot::insert_tool_values;
 use melyth_interface::viewport_chrome::melyth_viewport_chrome_snapshot::{
@@ -83,7 +83,7 @@ pub mod melyth_viewport_tool_header_glue;
 pub fn viewport_chrome_snapshot(engine: &EngineSnapshot) -> ViewportChromeSnapshot {
     let mut snapshot = ViewportChromeSnapshot::of_mode(chrome_mode_of(engine), chrome_object_kind_of(engine));
 
-    snapshot.adopt_tool_facts(tool_mode_facts_of(engine));
+    snapshot.adopt_tool_facts(engine.tool_mode_facts());
     snapshot.view_info_lines = vec![object_line_of(engine)];
 
     snapshot
@@ -212,7 +212,7 @@ pub fn built_viewport_chrome(engine: &EngineSnapshot, read: &ChromeViewRead) -> 
     snapshot.active_tool = read.active_tool_name.clone();
 
     let active_tool = snapshot.active_tool_entry().map(|entry| (entry.title.clone(), entry.icon.clone()));
-    let render_engine = engine.project().active_scene().map(|scene| scene.render_engine).unwrap_or_default();
+    let render_engine = engine.scene_facts().map(|scene| scene.render_engine).unwrap_or_default();
     let poll_reads = viewport_poll_reads(&snapshot, render_engine);
 
     snapshot.panels.values.extend(poll_reads.iter().map(|(path, shown)| ((*path).to_owned(), shown.clone())));
@@ -444,17 +444,16 @@ fn overlay_panels_of(melyth: &mut MelythEngine, view: u32) -> Option<ViewportPan
 
 fn built_panels(engine: &EngineSnapshot, read: &ChromeViewRead) -> ViewportPanelsSnapshot {
     let mut panels = read.view_fields.panels.clone();
-    let project = engine.project();
-    let tool_settings = project.tool_settings().clone();
+    let tool_settings = engine.tool_settings();
 
-    insert_tool_values(&mut panels.values, &tool_settings);
+    insert_tool_values(&mut panels.values, tool_settings);
     insert_tool_extras(&mut panels, engine);
     insert_render_passes(&mut panels, engine);
     insert_studio_lights(&mut panels, engine, read.matcap_flipped, read.previewed_field);
     panels.values.extend(read.view_values.iter().map(|(path, shown)| (path.clone(), shown.clone())));
     panels.custom_orientations = tool_settings.custom_orientations.iter().map(|custom| custom.name.clone()).collect();
-    panels.objects = project.parts().iter().map(|part| part.name.clone()).collect();
-    panels.in_edit_mode = !project.editing().is_empty();
+    panels.objects = engine.data_block_rows(DataBlockKind::Object).into_iter().map(|part| part.name).collect();
+    panels.in_edit_mode = !engine.edited_parts().is_empty();
 
     let in_edit_mode = panels.in_edit_mode;
 

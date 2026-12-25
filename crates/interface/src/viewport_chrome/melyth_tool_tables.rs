@@ -2,6 +2,7 @@ use melyth_screen_values::screen_layout::edit_curve_tools::EditCurveTools;
 
 use crate::viewport_chrome::chrome_mode::{ChromeMode, ChromeObjectKind};
 use crate::viewport_chrome::tool_slots::{ToolEntry, ToolGroup, ToolSlot};
+use melyth_engine_session::tool_mode_facts::ToolModeFacts;
 
 #[derive(Clone, Copy)]
 struct ToolDefinition {
@@ -150,15 +151,6 @@ const fn stroke_brush(title: &'static str, icon: &'static str) -> ToolDefinition
 
 const fn stroke_tool(title: &'static str, icon: &'static str) -> ToolDefinition {
     ToolDefinition { title, icon, arrives: Some(GREASE_PENCIL_ARRIVES), uses_brushes: false }
-}
-
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub struct ToolModeFacts {
-    pub dynamic_topology: bool,
-    pub multires: bool,
-    pub face_mask: bool,
-    pub vertex_mask: bool,
-    pub posing: bool,
 }
 
 const SCULPT_BRUSH_TOOLS: &[ToolRow] = &[

@@ -6,8 +6,10 @@ use melyth_action_values::document::part::id::PartId;
 use melyth_interface::viewport_chrome::viewport_setting_press::{custom_setting_plan, point_median_setting_plan};
 
 use melyth_action_values::rigging::collection::CollectionId;
+use melyth_action_values::rigging::object::kind::ObjectType;
 
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
+use melyth_interface::viewport_chrome::melyth_viewport_chrome_snapshot::object_key;
 use melyth_interface::viewport_chrome::melyth_viewport_sidebar_glue::{
     insert_custom_properties, insert_meta_element, insert_point_median, insert_view_values, mark_of,
 };
@@ -17,10 +19,9 @@ use melyth_interface::viewport_chrome::sidebar_view_panels::{LOCAL_CAMERA_PATH, 
 use melyth_interface::viewport_chrome::viewport_panels_snapshot::ViewportPanelsSnapshot;
 use melyth_interface::viewport_chrome::viewport_sidebar_snapshot::{CollectionRowFacts, CollectionsFacts};
 
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_action_values::rigging::view_collections::{ViewCollections, view_collections};
-use melyth_rigging_core::project_values::defined_settings::DefinedSettingsRules;
 use std::collections::HashSet;
 
 pub fn insert_sidebar_view_facts(panels: &mut ViewportPanelsSnapshot, shown: &View) {
@@ -35,19 +36,18 @@ pub fn insert_sidebar_facts(
     hidden_here: Option<&HashSet<u64>>,
     median_global: bool,
 ) {
-    let project = engine.project();
-    let cameras = project.parts().iter().filter(|part| part.kind.camera().is_some()).map(|part| part.name.clone());
-    let chosen_camera = local_camera.and_then(|id| project.parts().by_id(PartId(id))).map(|part| part.name.clone());
-    let views_format = project.active_scene().and_then(|scene| scene.render.choice("RenderSettings", "views_format"));
+    let cameras = engine.object_rows_of_type(ObjectType::Camera);
+    let chosen_camera = local_camera.and_then(|id| engine.data_block_name(object_key(PartId(id))));
+    let views_format = engine.views_format();
 
-    panels.sidebar.cameras = cameras.collect();
+    panels.sidebar.cameras = cameras.into_iter().map(|camera| camera.name).collect();
     panels.sidebar.collections = Some(collections_of(engine, hidden_here));
     panels.values.insert(VIEWS_FORMAT_PATH.to_owned(), ShownValue::Choice(views_format.unwrap_or_default()));
     panels.values.insert(LOCAL_CAMERA_PATH.to_owned(), ShownValue::Choice(chosen_camera.unwrap_or_default()));
 
-    let in_edit_mode = !project.editing().is_empty();
+    let in_edit_mode = !engine.edited_parts().is_empty();
     let edits_mesh =
-        project.active_part().and_then(|id| project.parts().by_id(id)).is_some_and(|part| part.mesh.is_some());
+        engine.active_part().and_then(|part| engine.object_facts(part)).is_some_and(|facts| facts.mesh.is_some());
 
     insert_custom_properties(panels, engine);
     if in_edit_mode {
@@ -104,9 +104,9 @@ pub fn apply_point_median_setting(
 }
 
 fn collections_of(engine: &EngineSnapshot, hidden_here: Option<&HashSet<u64>>) -> CollectionsFacts {
-    let selected: HashSet<u64> = engine.project().selection().selected.iter().map(|part| part.0).collect();
-    let name_of = |id: u64| engine.project().collections().by_id(CollectionId(id)).map(|found| found.name.clone());
-    let rows = ViewCollections::panel_rows(&view_collections(engine.project.collections()), &selected, hidden_here)
+    let selected: HashSet<u64> = engine.selected_parts().iter().map(|part| part.0).collect();
+    let name_of = |id: u64| engine.collection(CollectionId(id)).map(|found| found.name.clone());
+    let rows = ViewCollections::panel_rows(&view_collections(engine.collections()), &selected, hidden_here)
         .into_iter()
         .map(|row| CollectionRowFacts {
             id: row.collection,

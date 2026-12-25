@@ -22,7 +22,7 @@ use melyth_interface::viewport_chrome::melyth_viewport_panels_glue::slot_choice;
 use melyth_interface::viewport_chrome::melyth_viewport_tool_header_glue::{
     ACTIVE_DRAG, DIRECTION_IDENTIFIER, DRAG_KEY, PRESSURE_ICON, SCENE_PREFIX, bevel_profile_of, brush_paint_mode,
     chosen_tools_of, expanded_direction, insert_scene_values, is_header_shown, kept_kind, listed_choices,
-    live_identifiers, orientation_slot_of, paint_settings_path, shown_tool_values, stored_change, tool_mode_facts_of,
+    live_identifiers, orientation_slot_of, paint_settings_path, shown_tool_values, stored_change,
 };
 use melyth_interface::viewport_chrome::setting_path::DEGREES_SUFFIX;
 use melyth_interface::viewport_chrome::tool_header_kinds::tool_header_kinds_of;
@@ -35,7 +35,6 @@ use melyth_interface::viewport_chrome::viewport_popup_kind::TOOL_HEADER_PANEL_ID
 use melyth_interface::viewport_chrome::viewport_tool_header_snapshot::LiveHeaderRow;
 
 use melyth_interface::view_state::active_tool_state::ActiveToolState;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 pub fn insert_tool_header(
@@ -44,7 +43,7 @@ pub fn insert_tool_header(
     active_tool: &ActiveToolState,
 ) {
     let shown_values = shown_tool_values(active_tool);
-    let settings = engine.project().tool_settings().clone();
+    let settings = engine.tool_settings();
     let mode = snapshot.mode;
     let panels = &mut snapshot.panels;
 
@@ -60,12 +59,12 @@ pub fn insert_tool_header(
         panels.choices.insert(tool_header_path(key), listed_choices(titles));
     }
 
-    insert_scene_values(panels, &settings);
+    insert_scene_values(panels, settings);
 
     let slot = orientation_slot_of(mode, &tools);
 
     if let Some(found) = slot.and_then(|slot| settings.tool_orientations.get(slot)) {
-        panels.values.insert(tool_header_path(ORIENTATION_KEY), ShownValue::Choice(slot_choice(found, &settings)));
+        panels.values.insert(tool_header_path(ORIENTATION_KEY), ShownValue::Choice(slot_choice(found, settings)));
     }
 
     let custom_names: Vec<String> = settings.custom_orientations.iter().map(|custom| custom.name.clone()).collect();
@@ -83,8 +82,8 @@ pub fn insert_tool_header(
     panels.tool_header.brush_name =
         brush_paint_mode(mode).and_then(|paint| engine.active_brush(paint)).map(|brush| brush.name);
     panels.tool_header.dynamic_topology =
-        (mode == ChromeMode::Sculpt).then(|| tool_mode_facts_of(engine).dynamic_topology);
-    panels.tool_header.bevel_profile = bevel_profile_of(&settings);
+        (mode == ChromeMode::Sculpt).then(|| engine.tool_mode_facts().dynamic_topology);
+    panels.tool_header.bevel_profile = bevel_profile_of(settings);
 
     let layout = tool_header_popup_layout(snapshot);
 

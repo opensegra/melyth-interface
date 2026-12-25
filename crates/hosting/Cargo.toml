@@ -31,7 +31,6 @@ melyth-interface.workspace = true
 melyth-operators.workspace = true
 melyth-render.workspace = true
 melyth-render-core.workspace = true
-melyth-rigging-core.workspace = true
 melyth-screen.workspace = true
 melyth-screen-values.workspace = true
 glam.workspace = true

@@ -24,7 +24,7 @@ use melyth_interface::viewport_chrome::viewport_panels_snapshot::ViewportPanelsS
 use melyth_interface::viewport_chrome::viewport_popup::table_popups_of;
 use melyth_interface::viewport_chrome::viewport_popup_kind::{IMAGE_PAINT_TILING, IMAGE_PAINT_TILING_TAB};
 use melyth_actions::operator_ids::Action;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 pub fn apply_median_setting(
@@ -73,7 +73,7 @@ pub fn insert_table_layouts(
     active_tool: Option<(String, String)>,
     poll_reads: &[(&'static str, ShownValue)],
 ) {
-    let part = engine.project().active_part();
+    let part = engine.active_part();
     let mut content = properties_content_of(engine, part, None);
 
     if let Some((name, icon)) = active_tool {

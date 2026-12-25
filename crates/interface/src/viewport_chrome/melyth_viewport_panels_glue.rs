@@ -31,6 +31,7 @@ use melyth_action_values::grease_pencil::tool::OrientationSlot;
 use melyth_action_values::grease_pencil::tool::ToolSettings;
 use melyth_action_values::grease_pencil::tool::TransformOrientation;
 use melyth_action_values::rigging::element::median::MedianChange;
+use melyth_action_values::rigging::object::kind::ObjectType;
 use melyth_action_values::rigging::studio_light_library::StudioLightKind;
 use melyth_foundation::interface_draw_list::field_reflect::FieldReflect;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
@@ -38,13 +39,10 @@ use melyth_foundation::names::variant_names::named_variant;
 use melyth_foundation::names::variant_names::variant_name_or_empty;
 use melyth_interface_draw::layout_tree::ChoiceOption;
 use melyth_interface_orchestrator::ffi_view::view::view_core::View;
-use melyth_operators::editing_mesh_core::mesh_attribute_edits::mesh_attribute_reads::MeshAttributeReads;
-use melyth_operators::editing_pose_tools::element_median::ElementMedianReads;
-use melyth_operators::engine::object_statistics::ObjectStatistics;
-use melyth_operators::engine::statistics_rows::{ActiveObject, StatisticsCount, statistics_rows};
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::object_statistics::ObjectStatistics;
+use melyth_engine_session::statistics_rows::{ActiveObject, StatisticsCount, statistics_rows};
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
-use melyth_operators::session_preset_core::material_render_passes::valid_aov_names;
 use std::collections::HashMap;
 use std::hash::{DefaultHasher, Hash, Hasher};
 
@@ -98,18 +96,15 @@ pub fn sculpt_statistic_rows(objects: &ObjectStatistics) -> Vec<InfoRow> {
 }
 
 pub fn statistic_rows_of(engine: &EngineSnapshot, snapshot: &ViewportChromeSnapshot) -> Vec<InfoRow> {
-    let edit = engine.statistics.edit;
-    let project = engine.project();
-    let is_light =
-        project.active_part().and_then(|id| project.part(id)).is_some_and(|part| part.kind.light().is_some());
-    let objects = engine.statistics.objects;
+    let is_light = engine.active_object_type() == Some(ObjectType::Light);
+    let objects = engine.object_statistics();
     let active = active_object_of(snapshot.object_kind, is_light);
 
     if snapshot.mode == ChromeMode::Sculpt && active == ActiveObject::Mesh {
-        return sculpt_statistic_rows(&objects);
+        return sculpt_statistic_rows(objects);
     }
 
-    statistics_rows(&objects, edit.as_ref(), active, snapshot.mode == ChromeMode::Object)
+    statistics_rows(objects, engine.edit_statistics(), active, snapshot.mode == ChromeMode::Object)
         .into_iter()
         .map(|row| InfoRow { label: row.label, value: count_text(row.count), alarming: false })
         .collect()
@@ -185,10 +180,7 @@ pub fn named_options(names: impl IntoIterator<Item = String>) -> Vec<ChoiceOptio
 }
 
 pub fn active_mesh_name(engine: &EngineSnapshot) -> Option<String> {
-    let project = engine.project();
-    let part = project.active_part().and_then(|id| project.parts().by_id(id))?;
-
-    part.mesh.and_then(|mesh| project.mesh(mesh)).map(|mesh| mesh.name.clone())
+    engine.object_facts(engine.active_part()?)?.mesh_name
 }
 
 pub fn insert_texture_masking(
@@ -203,7 +195,7 @@ pub fn insert_texture_masking(
     }
 
     let stencil_image = live_property_of(engine, &format!("{IMAGE_PAINT_PATH}.stencil_image")).value;
-    let images = named_options(engine.project().images().iter().map(|image| image.name.clone()));
+    let images = named_options(engine.images().into_iter().map(|image| image.name.clone()));
     let uv_maps = content.list("uv_layers").map(|listed| listed.rows.clone()).unwrap_or_default();
     let stencil_uv = active_mesh_name(engine)
         .map(|mesh| live_property_of(engine, &format!("meshes[\"{mesh}\"].uv_layer_stencil")).value);
@@ -244,7 +236,7 @@ pub fn slot_choice(slot: &OrientationSlot, settings: &ToolSettings) -> String {
 }
 
 pub fn insert_tool_extras(panels: &mut ViewportPanelsSnapshot, engine: &EngineSnapshot) {
-    let select_mode = engine.project().mesh_select_mode();
+    let select_mode = engine.mode_facts().mesh_select_mode;
 
     for kind in MeshSelectKind::ALL {
         let on = match kind {
@@ -332,10 +324,10 @@ pub fn studio_light_picture(kind: &str, name: &str, flipped: bool) -> u64 {
 }
 
 pub fn insert_render_passes(panels: &mut ViewportPanelsSnapshot, engine: &EngineSnapshot) {
-    let Some(scene) = engine.project().active_scene() else { return };
+    let Some(scene) = engine.scene_facts() else { return };
 
     let real_time = scene.render_engine == RenderEngine::RealTime;
-    let aovs = valid_aov_names(scene);
+    let aovs = engine.valid_aov_names();
     let mut options = Vec::new();
 
     for choice in enum_choices_of(RENDER_PASS_CHOICES) {
@@ -363,7 +355,7 @@ pub fn insert_studio_lights(
 ) {
     for (field, kind) in STUDIO_LIGHT_FIELDS {
         let path = format!("view.shading.{field}");
-        let listing = engine.studio_light_listing(kind);
+        let listing = engine.studio_lights(kind);
         let options: Vec<ChoiceOption> = listing
             .iter()
             .map(|entry| ChoiceOption {
@@ -443,7 +435,7 @@ pub fn insert_median(panels: &mut ViewportPanelsSnapshot, engine: &EngineSnapsho
 }
 
 pub fn insert_vertex_weights(panels: &mut ViewportPanelsSnapshot, engine: &EngineSnapshot) {
-    let Some(weights) = engine.active_vertex_weights(None) else { return };
+    let Some(weights) = engine.vertex_weights() else { return };
 
     let rows: Vec<WeightRowFacts> = weights
         .weights

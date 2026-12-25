@@ -12,7 +12,7 @@ use melyth_engine_session::modal_hints::{ModalHint, ModalInput};
 use melyth_foundation::heap_tally::heap_in_use_bytes;
 use melyth_operators::animate_animation_core::scene_clock::SceneTimeClock;
 use melyth_operators::jobs_core::jobs::{JobStatus, LedgerJobSummary};
-use melyth_operators::jobs_core::mesh_spreadsheet::EditStatistics;
+use melyth_engine_session::object_statistics::EditStatistics;
 use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;

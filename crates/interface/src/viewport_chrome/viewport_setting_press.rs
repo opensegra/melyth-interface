@@ -20,7 +20,7 @@ use melyth_interface_draw::area_drag::{AreaDrag, AreaDragStep};
 
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 
-use melyth_grease_pencil_core::project_values_settings_tools_tool::tool_settings::ToolSettingsRules;
+use melyth_action_values::grease_pencil::tool_settings_rules::ToolSettingsRules;
 
 use crate::viewport_chrome::melyth_viewport_chrome_snapshot::changed_struct;
 
@@ -36,22 +36,22 @@ use crate::viewport_chrome::setting_path::{
 use melyth_actions::operator_ids::Action;
 use melyth_actions::operator_ids::ComposedAction;
 
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 use melyth_actions::press_plan::PressPlan;
 
 pub fn operation_setting_plan(engine: &EngineSnapshot, key: &str, shown: &ShownValue) -> PressPlan {
-    let Some(operation) = engine.last_operation().map(|last| last.action.clone()) else {
+    let Some(operation) = engine.shown_operation().map(|last| last.action) else {
         return PressPlan::default();
     };
-    let Some(operation) = changed_struct(&operation, key, shown) else { return PressPlan::default() };
+    let Some(operation) = changed_struct(operation, key, shown) else { return PressPlan::default() };
 
     PressPlan::of_action(Action::Composed(ComposedAction::AdjustLastOperation { operation: Box::new(operation) }))
 }
 
 pub fn tool_setting_plan(engine: &EngineSnapshot, field: &str, shown: &ShownValue) -> PressPlan {
-    let mut settings = engine.project().tool_settings().clone();
+    let mut settings = engine.tool_settings().clone();
     let extra = changed_tool_extra(&mut settings, field, shown);
     let changed = match (field, shown) {
         _ if extra == Some(true) => settings,
@@ -98,7 +98,7 @@ pub fn tool_setting_plan(engine: &EngineSnapshot, field: &str, shown: &ShownValu
 }
 
 pub fn profile_edit_plan(engine: &EngineSnapshot, drag: &AreaDrag, adjusts_last_operation: bool) -> PressPlan {
-    let [x_min, x_max, y_min, y_max] = engine.project().tool_settings().custom_bevel_profile.view;
+    let [x_min, x_max, y_min, y_max] = engine.tool_settings().custom_bevel_profile.view;
 
     let (width_units, height_units) = (x_max - x_min, y_max - y_min);
     if width_units <= 0.0 || height_units <= 0.0 {
@@ -166,13 +166,12 @@ pub fn custom_setting_plan(
     shown_value: &ShownValue,
     gesture: Option<u64>,
 ) -> PressPlan {
-    let project = &engine.project();
-    let Some(part) = project.active_part() else { return PressPlan::default() };
+    let Some(part) = engine.active_part() else { return PressPlan::default() };
 
-    let current = project
-        .parts()
-        .by_id(part)
-        .and_then(|found| found.custom_properties.iter().find(|property| property.name == name))
+    let current = engine
+        .custom_properties(part)
+        .iter()
+        .find(|property| property.name == name)
         .map(|property| property.value.clone());
     let to = match (current, shown_value) {
         (Some(CustomValue::Int(_)), ShownValue::Real(real)) => CustomValue::Int(real.round() as i64),
