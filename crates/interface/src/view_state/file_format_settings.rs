@@ -9,6 +9,7 @@ use melyth_action_values::io::import::{
     StlImportSettings,
 };
 use melyth_action_values::rigging::alembic::{AlembicExportSettings, AlembicImportSettings};
+use melyth_action_values::rigging::collection::exporter::ExporterSettings;
 use melyth_action_values::rigging::usd_settings::{UsdExportSettings, UsdImportSettings};
 use melyth_foundation::interface_draw_list::field_reflect::FieldReflect;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
@@ -16,6 +17,7 @@ use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use crate::view_state::file_select_operation::{FileSelectFormat, FileSelectOperation};
 
 pub const FORMAT_SETTING_PREFIX: &str = "file_browser.format.";
+pub const EXPORTER_SETTING_PREFIX: &str = "exporter.";
 pub const OBJECT_TYPE_PREFIX: &str = "object_types.";
 const AXIS_PAIRS: [(&str, &str); 3] = [
     ("forward_axis", "up_axis"),
@@ -86,6 +88,31 @@ impl FileFormatSettings {
         };
 
         Some(settings)
+    }
+
+    pub fn of_exporter(export: &ExporterSettings) -> FileFormatSettings {
+        match export {
+            ExporterSettings::Obj(settings) => Self::ExportObj(settings.clone()),
+            ExporterSettings::Stl(settings) => Self::ExportStl(settings.clone()),
+            ExporterSettings::Ply(settings) => Self::ExportPly(settings.clone()),
+            ExporterSettings::Fbx(settings) => Self::ExportFbx(settings.clone()),
+            ExporterSettings::Usd(settings) => Self::ExportUsd(settings.clone()),
+            ExporterSettings::Alembic(settings) => Self::ExportAlembic(settings.clone()),
+            ExporterSettings::Gltf(settings) => Self::ExportGltf(settings.clone()),
+        }
+    }
+
+    pub fn into_exporter(self) -> Option<ExporterSettings> {
+        match self {
+            Self::ExportObj(settings) => Some(ExporterSettings::Obj(settings)),
+            Self::ExportStl(settings) => Some(ExporterSettings::Stl(settings)),
+            Self::ExportPly(settings) => Some(ExporterSettings::Ply(settings)),
+            Self::ExportFbx(settings) => Some(ExporterSettings::Fbx(settings)),
+            Self::ExportUsd(settings) => Some(ExporterSettings::Usd(settings)),
+            Self::ExportAlembic(settings) => Some(ExporterSettings::Alembic(settings)),
+            Self::ExportGltf(settings) => Some(ExporterSettings::Gltf(settings)),
+            _ => None,
+        }
     }
 
     pub fn form_id(&self) -> &'static str {
@@ -248,6 +275,16 @@ mod tests {
         assert!(settings.set_setting("forward_axis", &up));
         assert_eq!(settings.axis_at("forward_axis"), Some(IoAxis::Y));
         assert_eq!(settings.axis_at("up_axis"), Some(IoAxis::Z));
+    }
+
+    #[test]
+    fn an_exporter_s_settings_return_unchanged() {
+        for handler in ["obj", "stl", "ply", "fbx", "usd", "alembic", "gltf2"] {
+            let export = ExporterSettings::for_handler(&format!("IO_FH_{handler}"))
+                .unwrap_or_else(|| panic!("{handler} has no settings"));
+
+            assert_eq!(FileFormatSettings::of_exporter(&export).into_exporter(), Some(export));
+        }
     }
 
     #[test]

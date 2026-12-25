@@ -2,6 +2,7 @@ use crate::interface_region_content::melyth_region_properties::melyth_region_bru
 use crate::interface_region_content::unified_paint_owner::unified_row_roots;
 use melyth_action_values::document::part::id::PartId;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
+use melyth_interface::data_browsers::collection_exporter_content::add_collection_exporters;
 use melyth_interface::panels::active_part_panel_context::{active_part_panel_states, scene_panel_states};
 use melyth_interface::panels::panel_state_context::PanelStateContext;
 use melyth_interface::panels::properties_content::PropertiesContent;
@@ -79,6 +80,7 @@ pub fn properties_content_of(
         content.states = std::mem::take(&mut content.states).with_subject(subject);
     }
 
+    add_collection_exporters(engine, &mut content);
     add_widget_content(engine, mode, texture.as_ref().map(|shown| shown.id), &mut content);
 
     let mut owner_roots: Vec<(&str, String)> = vec![

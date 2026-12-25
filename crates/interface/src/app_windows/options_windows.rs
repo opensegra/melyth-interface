@@ -13,7 +13,6 @@ pub mod option_rows;
 pub mod usd_options;
 
 use alembic_options::{alembic_export_layout, alembic_import_layout};
-use collection_exporters_options::collection_exporters_layout;
 use fbx_options::{fbx_export_layout, fbx_import_layout, fbx_legacy_import_layout};
 use file_options::{find_missing_files_layout, open_project_layout};
 use gltf_export_options::gltf_export_layout;
@@ -27,7 +26,7 @@ use usd_options::{usd_export_layout, usd_import_layout};
 
 use crate::app_windows::form_definition::FormDefinition;
 
-pub static OPTIONS_WINDOWS: [(&str, FormDefinition); 23] = [
+pub static OPTIONS_WINDOWS: [(&str, FormDefinition); 22] = [
     ("import.obj", FormDefinition::plain(obj_import_layout)),
     ("export.obj", FormDefinition::plain(obj_export_layout)),
     ("import.stl", FormDefinition::plain(stl_import_layout)),
@@ -46,7 +45,6 @@ pub static OPTIONS_WINDOWS: [(&str, FormDefinition); 23] = [
     ("import.motion_capture", FormDefinition::plain(motion_capture_import_layout)),
     ("export.motion_capture", FormDefinition::plain(motion_capture_export_layout)),
     ("export.image", FormDefinition::plain(image_export_layout)),
-    ("collection_exporters", FormDefinition::plain(collection_exporters_layout)),
     ("file.open", FormDefinition::plain(open_project_layout)),
     ("file.find_missing", FormDefinition::plain(find_missing_files_layout)),
     ("library.link", FormDefinition::plain(link_layout)),

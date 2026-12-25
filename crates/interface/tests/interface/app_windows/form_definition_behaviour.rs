@@ -1,12 +1,10 @@
-use melyth_interface_draw::draw_list::{DrawItem, PictureId};
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_interface_draw::point_rect::RegionPoint;
 use melyth_interface::app_windows::app_window_snapshot::AppWindowSnapshot;
 use melyth_interface::app_windows::form_definition::FormDefinition;
 use melyth_interface::app_windows::form_nodes::{form, panel};
 use melyth_interface::app_windows::form_pictures::shown_pictures;
-use melyth_interface::app_windows::form_table::{operator, pressable_picture, text_field, toggle};
 use melyth_interface::app_windows::form_region::FormRegion;
+use melyth_interface::app_windows::form_table::{operator, pressable_picture, text_field, toggle};
 use melyth_interface::glyph_atlas::GlyphAtlas;
 use melyth_interface::hit_path::hit_list::HitTarget;
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
@@ -15,6 +13,8 @@ use melyth_interface::layout::region_view::RegionView;
 use melyth_interface::operations::row_operation::AppWindowOperationName;
 use melyth_interface::panels::panel_row::{PanelRow, RegionLayout};
 use melyth_interface::popup::popup_identity::PopupIdentity;
+use melyth_interface_draw::draw_list::{DrawItem, PictureId};
+use melyth_interface_draw::point_rect::RegionPoint;
 
 fn app_press(id: &str) -> PressedOperation {
     PressedOperation::parsed(id).unwrap_or_else(|| panic!("{id} names no operation"))
@@ -40,7 +40,7 @@ fn sample_layout(_snapshot: &AppWindowSnapshot) -> RegionLayout {
             vec![
                 toggle("flag", "Flag"),
                 text_field(FILTER_PATH, "Filter"),
-                PressedOperation::parsed("exporters.select.3")
+                PressedOperation::parsed("extensions.repository_activate.3")
                     .map_or(PanelRow::Separator, |operation| operator(operation, "Row Three")),
                 pressable_picture(PictureId(7), 64.0, 64.0, "studio_light.choose.7"),
             ],
@@ -50,9 +50,9 @@ fn sample_layout(_snapshot: &AppWindowSnapshot) -> RegionLayout {
 }
 
 static TOOLTIPS: [(&str, &str); 1] = [("flag", "Flag: turns the sample on")];
-static POPUPS: [(&str, &str); 1] = [("exporters.", "sample.row_menu")];
+static POPUPS: [(&str, &str); 1] = [("extensions.", "sample.row_menu")];
 static DOUBLE_CLICKS: [(&str, AppWindowOperationName); 1] =
-    [("exporters.select.", AppWindowOperationName::of("exporters.export"))];
+    [("extensions.repository_activate.", AppWindowOperationName::of("extensions.package_show"))];
 static LIVE: [&str; 1] = [FILTER_PATH];
 
 fn sample_region() -> FormRegion {
@@ -116,14 +116,17 @@ fn right_click_opens_the_row_popup_with_its_subject() -> TestOutcome {
 
     region.adopt(AppWindowSnapshot::default());
 
-    let row = target(&mut region, "exporters.select.3", &mut atlas)?;
+    let row = target(&mut region, "extensions.repository_activate.3", &mut atlas)?;
 
     let reply = region.respond(&press(centre(&row), LogicalPointerButton::Secondary, 1));
 
     assert_eq!(
         reply.commands,
         vec![RegionCommand::OpenPopup {
-            popup: PopupIdentity::FormContext { popup: "sample.row_menu", subject: "exporters.select.3".to_owned() },
+            popup: PopupIdentity::FormContext {
+                popup: "sample.row_menu",
+                subject: "extensions.repository_activate.3".to_owned()
+            },
             anchor: row.rect
         }]
     );
@@ -138,14 +141,14 @@ fn double_click_runs_the_open_operator() -> TestOutcome {
 
     region.adopt(AppWindowSnapshot::default());
 
-    let row = target(&mut region, "exporters.select.3", &mut atlas)?;
+    let row = target(&mut region, "extensions.repository_activate.3", &mut atlas)?;
 
     region.respond(&press(centre(&row), LogicalPointerButton::Primary, 1));
     region.respond(&release(centre(&row)));
 
     let reply = region.respond(&press(centre(&row), LogicalPointerButton::Primary, 2));
 
-    assert!(reply.commands.contains(&RegionCommand::RunOperator { operation: app_press("exporters.export.3") }));
+    assert!(reply.commands.contains(&RegionCommand::RunOperator { operation: app_press("extensions.package_show.3") }));
 
     Ok(())
 }

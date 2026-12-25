@@ -1,27 +1,6 @@
 form	split
-panel	exporters.list		headless
-node	body	0		each	exporters
-node	body	1		row
-node	body	2	text:exporters.active=={id}	operator	exporters.select.{id}	▸
-node	body	2	!text:exporters.active=={id}	operator	exporters.select.{id}	 
-node	body	2		text	exporters.name.{id}	
-node	body	0		row
-node	body	1		tooltip	Remove Exporter
-node	body	2		enabled	list:exporters
-node	body	3		operator	exporters.remove		REMOVE
-node	body	1		tooltip	Move Exporter
-node	body	2		operator	exporters.move_up		TRIA_UP
-node	body	1		tooltip	Move Exporter
-node	body	2		operator	exporters.move_down		TRIA_DOWN
-node	body	0		enabled	list:exporters
-node	body	1		operator	exporters.export_all	Export All
-panel	exporters.add	Add Exporter	closed
-node	body	0		each	exporters.handlers
-node	body	1		enabled	entry.enabled
-node	body	2	!entry.detail	operator	exporters.add.{id}	{label}
-node	body	2	entry.detail	operator	exporters.add.{id}	{label} (arrives with {detail})
-panel	exporters.active_exporter	{text:exporter.title}	closed_when:!panel_open.exporters.active_exporter	text:exporter.kind
+panel	exporters.active_exporter	{text:exporter.title}	closed_when:!exporter_file.is_open	text:exporter.kind
 node	header	0		tooltip	Export
-node	header	1		operator	exporters.export	Export
+node	header	1		operator	collection.exporter_export		EXPORT
 node	body	0		text	exporter_file.filepath	File Path
-node	body	0		label	//{text:exporter.default_file}
+node	body	0	!exporter_file.filepath	dimmed	//{text:exporter.default_file}

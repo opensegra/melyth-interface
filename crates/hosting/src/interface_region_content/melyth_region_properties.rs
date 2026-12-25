@@ -1,5 +1,8 @@
 use crate::ffi_host::melyth_engine::MelythEngine;
+use melyth_action_values::data_keys::key_field::FieldKey;
 use melyth_action_values::document::part::id::PartId;
+use melyth_action_values::io::export::property::PropertyPath;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_interface::region::live_property_reading::live_property_of;
 use melyth_interface::region::melyth_region_content::{active_collection_name, viewport_mode_of};
 use melyth_interface::region::melyth_region_properties::{
@@ -7,14 +10,12 @@ use melyth_interface::region::melyth_region_properties::{
 };
 use melyth_interface::region::properties_editor::PropertiesEditor;
 use melyth_interface::view_state::properties_subject::PropertiesSubject;
-use melyth_action_values::data_keys::key_field::FieldKey;
-use melyth_action_values::io::export::property::PropertyPath;
-use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
+use melyth_interface::viewport_chrome::melyth_viewport_chrome_snapshot::SCENE_COLLECTION_NAME;
 use melyth_screen_values::screen_layout::editor_kind::PropertiesTab;
 use melyth_screen_values::screen_layout::properties_context_path::{
     PropertiesContext, PropertiesCrumb, PropertiesObjectFacts,
 };
+use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
 
 pub mod melyth_region_brush_subject;
 
@@ -121,17 +122,19 @@ pub fn refresh_properties_editor(
     navigation_changed || tab_changed || content_changed
 }
 
+fn scene_collection_title(engine: &dyn SnapshotReads) -> Option<String> {
+    engine.active_scene_id().map(|_| SCENE_COLLECTION_NAME.to_owned())
+}
+
 fn properties_context_of(
     engine: &dyn SnapshotReads,
     part: Option<PartId>,
     has_texture_user: bool,
 ) -> PropertiesContext {
     let part = part.and_then(|id| engine.object_facts(id));
-    let collection = active_collection_name(engine);
+    let collection = active_collection_name(engine).or_else(|| scene_collection_title(engine));
     let mode = viewport_mode_of(engine);
-    let tool = mode
-        .uses_brushes()
-        .then(|| PropertiesCrumb { icon: BRUSH_ICON.to_owned(), title: "Brush".to_owned() });
+    let tool = mode.uses_brushes().then(|| PropertiesCrumb { icon: BRUSH_ICON.to_owned(), title: "Brush".to_owned() });
     let active_strip = active_strip_crumb(engine);
     let Some(part) = part else {
         return PropertiesContext {
