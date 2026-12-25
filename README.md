@@ -19,7 +19,7 @@ cargo test -j 2 -p <crate> --test <program> <filter>
 
 | Folder | What it holds |
 | --- | --- |
-| `apps/melyth` | The app, which starts the engine and opens the windows. Its window code is written for macOS so far; the crates below have no macOS code |
+| `apps/melyth` | The app, which starts the engine and opens the windows. Its window code is written for macOS so far, and other systems need their own |
 | `crates/interface` | The interface tree, components, panels and editors |
 | `crates/interface-orchestrator` | Turns a press or a key into an operation with its values |
 | `crates/interface-draw` | Drawing and text |
