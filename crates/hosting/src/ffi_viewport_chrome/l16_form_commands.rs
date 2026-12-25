@@ -18,14 +18,11 @@ use melyth_interface::viewport_chrome::chrome_command::GesturePhase;
 use melyth_interface::viewport_chrome::l16_form_command::{L16FormCommand, MotionDetailSource, SlottedPrimitive};
 use melyth_actions::operator_ids::Action;
 use melyth_engine_session::active_part_request::ActivePartRequest;
-use melyth_operators::motion_doodle_gait::DOODLE_FRAMES_PER_SECOND;
-use melyth_operators::motion_doodle_segments::segment_motion_doodle;
-use melyth_operators::select_core::l16_ui_tools::outline_match_brush::DEFAULT_OUTLINE_FAIRNESS;
 use melyth_screen::pattern_editor_intents::{
     add_pattern_piece, move_pattern_point, pattern_point_under, pick_pattern_edge, remove_last_pattern_piece,
     spaced_outline_metres, toggle_pattern_side,
 };
-use melyth_screen_values::l16_ui_tools::{DoodleSegmentView, L16ViewportTool};
+use melyth_screen_values::l16_ui_tools::L16ViewportTool;
 
 use crate::ffi_viewport_chrome::stroke_actions::{
     doodle_apply_row_action, doodle_preview_row_action, line_of_action_row_action,
@@ -116,24 +113,15 @@ pub fn draw_tool_stroke(state: &mut L16ToolsHostState, phase: GesturePhase, poin
             if drafts_pattern {
                 finish_pattern_stroke(state, point);
             }
-
-            if state.view.active_tool == L16ViewportTool::MotionDoodle {
-                state.view.doodle_segments =
-                    doodle_segment_views(&state.view.tool_stroke_px, state.view.tool_stroke_seconds);
-            }
         }
     }
 }
 
-fn doodle_segment_views(stroke_px: &[[f32; 2]], draw_duration_s: f32) -> Vec<DoodleSegmentView> {
-    segment_motion_doodle(stroke_px, draw_duration_s, DOODLE_FRAMES_PER_SECOND)
-        .into_iter()
-        .map(|segment| DoodleSegmentView {
-            motion: format!("{:?}", segment.parsed.kind),
-            first_point: segment.first_point,
-            last_point: segment.last_point,
-        })
-        .collect()
+pub fn read_doodle_motions(melyth: &MelythEngine, state: &mut L16ToolsHostState) {
+    if state.view.active_tool == L16ViewportTool::MotionDoodle {
+        state.view.doodle_segments =
+            melyth.engine.doodle_segments(&state.view.tool_stroke_px, state.view.tool_stroke_seconds);
+    }
 }
 
 fn applied_optional(melyth: &mut MelythEngine, action: Option<Action>) -> bool {
@@ -211,7 +199,7 @@ pub fn applied_l16_form(melyth: &mut MelythEngine, state: &mut L16ToolsHostState
         }
         L16FormCommand::MatchToOutlines => {
             let Some(part) = melyth.engine.project().selection().active else { return false };
-            let Some(region) = melyth.engine.whole_part_match_region(part, DEFAULT_OUTLINE_FAIRNESS) else {
+            let Some(region) = melyth.engine.whole_part_match_region(part) else {
                 return false;
             };
 
@@ -692,6 +680,5 @@ mod tests {
         assert_eq!(state.view.tool_stroke_px, vec![[0.0, 0.0], [50.0, -30.0], [100.0, 0.0]]);
         assert!(state.view.tool_stroke_seconds >= 0.0);
         assert!(doodle_preview_row_action(&state.view.tool_stroke_px, state.view.tool_stroke_seconds).is_some());
-        assert_eq!(state.view.doodle_segments.len(), 1, "the stroke is read into its motions as it ends");
     }
 }

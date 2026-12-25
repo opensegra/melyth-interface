@@ -1,7 +1,8 @@
 use melyth_interface_draw::point_rect::PointRect;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_screen_values::effort_dial::EffortDial;
-use melyth_screen_values::l16_ui_tools::{AnimationRowKind, AnimationRowView, L16ViewportToolsViewState};
+use melyth_engine_session::l16_tool_reads::{AnimationRowKind, AnimationRowView};
+use melyth_screen_values::l16_ui_tools::L16ViewportToolsViewState;
 
 use crate::layout::layout_leaf::LeafNeighbours;
 use crate::viewport_chrome::chrome_canvas::ChromeCanvas;

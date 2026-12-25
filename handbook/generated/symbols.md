@@ -7289,6 +7289,11 @@ Melyth interface: 38 modules as one library
 | `AreaWidgetTree::every_group` | method | crates/interface/src/screen/area_widget_tree.rs |
 | `prepare_bound_presses` | fn | crates/interface/src/screen/bound_presses.rs |
 | `pressed_operation_of_bound` | fn | crates/interface/src/screen/bound_presses.rs |
+| `ContextSetter` | enum | crates/interface/src/screen/context_setters.rs |
+| `toggled_choice` | fn | crates/interface/src/screen/context_setters.rs |
+| `toggled_sequencer_view` | fn | crates/interface/src/screen/context_setters.rs |
+| `toggled_clip_mode` | fn | crates/interface/src/screen/context_setters.rs |
+| `ContextSetter::of_operation` | method | crates/interface/src/screen/context_setters.rs |
 | `WIDGET_UNIT_POINTS` | const | crates/interface/src/screen/corner_drag.rs |
 | `SPLIT_THRESHOLD_POINTS` | const | crates/interface/src/screen/corner_drag.rs |
 | `JOIN_THRESHOLD_POINTS` | const | crates/interface/src/screen/corner_drag.rs |
@@ -7856,6 +7861,7 @@ Melyth interface: 38 modules as one library
 | `ConsoleRegion::hovered_tooltip` | method | crates/interface/src/text_editors/console_region.rs |
 | `ConsoleRegion::set_header_side` | method | crates/interface/src/text_editors/console_region.rs |
 | `ConsoleRegion::respond` | method | crates/interface/src/text_editors/console_region.rs |
+| `ConsoleRegion::stepped_text_size` | method | crates/interface/src/text_editors/console_region.rs |
 | `ConsoleRegion::forget_painting` | method | crates/interface/src/text_editors/console_region.rs |
 | `ConsoleRegion::set_shows_menus` | method | crates/interface/src/text_editors/console_region.rs |
 | `ScrollbackSpot` | struct | crates/interface/src/text_editors/console_scrollback.rs |
@@ -8034,6 +8040,7 @@ Melyth interface: 38 modules as one library
 | `TextEditorRegion::note_painted` | method | crates/interface/src/text_editors/text_editor_region.rs |
 | `TextEditorRegion::hovered_tooltip` | method | crates/interface/src/text_editors/text_editor_region.rs |
 | `TextEditorRegion::respond` | method | crates/interface/src/text_editors/text_editor_region.rs |
+| `TextEditorRegion::stepped_text_size` | method | crates/interface/src/text_editors/text_editor_region.rs |
 | `TextEditorRegion::forget_painting` | method | crates/interface/src/text_editors/text_editor_region.rs |
 | `TextEditorRegion::set_region_sides` | method | crates/interface/src/text_editors/text_editor_region.rs |
 | `TextEditorRegion::set_shows_menus` | method | crates/interface/src/text_editors/text_editor_region.rs |
