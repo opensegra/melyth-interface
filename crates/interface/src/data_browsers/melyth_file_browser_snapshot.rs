@@ -24,8 +24,8 @@ use melyth_foundation::file_browser_view::file_name_number::incremented_file_nam
 use melyth_foundation::file_browser_view::file_selection::{FileBoxMode, FileSelectionAllAction, FileWalkDirection};
 use melyth_foundation::file_browser_view::library_browse_place::library_browse_place_of;
 use melyth_interface_draw::draw_list::PictureId;
-use melyth_session::file_system::file_operations::{FileOperationFailure, FileOperationOutcome, PathKind};
-use melyth_session::file_system::io_requests::{IoReply, IoRequest, answer_io_request};
+use melyth_foundation::file_system::file_operations::{FileOperationFailure, FileOperationOutcome, PathKind};
+use melyth_foundation::file_system::io_requests::{IoReply, IoRequest, answer_io_request};
 
 use crate::data_browsers::library_browse_listing::{LibraryBrowseCategory, library_browse_entries};
 use melyth_foundation::names::variant_names::named_variant;

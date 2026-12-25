@@ -4388,6 +4388,8 @@ Melyth interface: 38 modules as one library
 | `ClipHeaderOperation` | enum | crates/interface/src/media_editors/clip_header_operation.rs |
 | `ClipHeaderOperation::operator_id` | method | crates/interface/src/media_editors/clip_header_operation.rs |
 | `lay_out_clip_overlays` | fn | crates/interface/src/media_editors/clip_overlay_layout.rs |
+| `clip_tracking_reads` | fn | crates/interface/src/media_editors/clip_tracking_reads.rs |
+| `insert_clip_tracking_reads` | fn | crates/interface/src/media_editors/clip_tracking_reads.rs |
 | `ClipViewNavigation` | enum | crates/interface/src/media_editors/clip_view_navigation.rs |
 | `ClipViewNavigation::of_operation` | method | crates/interface/src/media_editors/clip_view_navigation.rs |
 | `ClipViewPlace` | struct | crates/interface/src/media_editors/clip_view_navigation.rs |
@@ -4465,6 +4467,7 @@ Melyth interface: 38 modules as one library
 | `MENU_PREFIX` | const | crates/interface/src/media_editors/media_editor_operators.rs |
 | `STRIP_CONTROL_PREFIX` | const | crates/interface/src/media_editors/media_editor_operators.rs |
 | `SIDEBAR_TAB_PREFIX` | const | crates/interface/src/media_editors/media_editor_operators.rs |
+| `TOOLBAR_TAB_PREFIX` | const | crates/interface/src/media_editors/media_editor_operators.rs |
 | `CLIP_GRAPH_KNOT_PREFIX` | const | crates/interface/src/media_editors/media_editor_operators.rs |
 | `CLIP_CHANNEL_PREFIX` | const | crates/interface/src/media_editors/media_editor_operators.rs |
 | `MediaEditorOperator` | enum | crates/interface/src/media_editors/media_editor_operators.rs |
@@ -4497,10 +4500,6 @@ Melyth interface: 38 modules as one library
 | `MediaEditorRegion::adopt` | method | crates/interface/src/media_editors/media_editor_region.rs |
 | `MediaEditorRegion::view_range` | method | crates/interface/src/media_editors/media_editor_region.rs |
 | `MediaEditorRegion::channel_scroll_points` | method | crates/interface/src/media_editors/media_editor_region.rs |
-| `MediaEditorRegion::sidebar_tab` | method | crates/interface/src/media_editors/media_editor_region.rs |
-| `MediaEditorRegion::sidebar_property_paths` | method | crates/interface/src/media_editors/media_editor_region.rs |
-| `MediaEditorRegion::sidebar_needs_values` | method | crates/interface/src/media_editors/media_editor_region.rs |
-| `MediaEditorRegion::adopt_sidebar_values` | method | crates/interface/src/media_editors/media_editor_region.rs |
 | `MediaEditorRegion::needs_paint` | method | crates/interface/src/media_editors/media_editor_region.rs |
 | `MediaEditorRegion::note_painted` | method | crates/interface/src/media_editors/media_editor_region.rs |
 | `MediaEditorRegion::adopt_region_sides` | method | crates/interface/src/media_editors/media_editor_region.rs |
@@ -4525,6 +4524,12 @@ Melyth interface: 38 modules as one library
 | `MediaEditorRegion::begin_preview_border` | method | crates/interface/src/media_editors/media_editor_region/media_editor_preview.rs |
 | `MediaEditorRegion::zoom_preview_to_ratio` | method | crates/interface/src/media_editors/media_editor_region/media_editor_preview.rs |
 | `MediaEditorRegion::part_tree` | method | crates/interface/src/media_editors/media_editor_region/media_part_tree.rs |
+| `MediaEditorRegion::sidebar_tab` | method | crates/interface/src/media_editors/media_editor_region/side_panels.rs |
+| `MediaEditorRegion::toolbar_tab` | method | crates/interface/src/media_editors/media_editor_region/side_panels.rs |
+| `MediaEditorRegion::adopt_side_regions` | method | crates/interface/src/media_editors/media_editor_region/side_panels.rs |
+| `MediaEditorRegion::side_panel_property_paths` | method | crates/interface/src/media_editors/media_editor_region/side_panels.rs |
+| `MediaEditorRegion::side_panels_need_values` | method | crates/interface/src/media_editors/media_editor_region/side_panels.rs |
+| `MediaEditorRegion::adopt_side_panel_values` | method | crates/interface/src/media_editors/media_editor_region/side_panels.rs |
 | `MediaEditor` | enum | crates/interface/src/media_editors/media_editor_snapshot.rs |
 | `MediaHeaderShown` | struct | crates/interface/src/media_editors/media_editor_snapshot.rs |
 | `ToolButton` | struct | crates/interface/src/media_editors/media_editor_snapshot.rs |
@@ -4610,6 +4615,7 @@ Melyth interface: 38 modules as one library
 | `shows_the_editors_clip` | fn | crates/interface/src/media_editors/melyth_media_editors_sidebar.rs |
 | `sequencer_sidebar_tabs` | fn | crates/interface/src/media_editors/melyth_media_editors_sidebar.rs |
 | `clip_sidebar_tabs` | fn | crates/interface/src/media_editors/melyth_media_editors_sidebar.rs |
+| `clip_toolbar_tabs` | fn | crates/interface/src/media_editors/melyth_media_editors_sidebar.rs |
 | `is_media_editor` | fn | crates/interface/src/media_editors/melyth_media_editors_snapshot.rs |
 | `editor_icon_of` | fn | crates/interface/src/media_editors/melyth_media_editors_snapshot.rs |
 | `tool_icon_of` | fn | crates/interface/src/media_editors/melyth_media_editors_snapshot.rs |
@@ -4618,6 +4624,7 @@ Melyth interface: 38 modules as one library
 | `sequencer_view_type_of` | fn | crates/interface/src/media_editors/melyth_media_editors_snapshot.rs |
 | `tools_of` | fn | crates/interface/src/media_editors/melyth_media_editors_snapshot.rs |
 | `sidebar_tabs_of` | fn | crates/interface/src/media_editors/melyth_media_editors_snapshot.rs |
+| `toolbar_tabs_of` | fn | crates/interface/src/media_editors/melyth_media_editors_snapshot.rs |
 | `media_poll_facts_of` | fn | crates/interface/src/media_editors/melyth_media_editors_snapshot.rs |
 | `frame_timing_of` | fn | crates/interface/src/media_editors/melyth_media_editors_snapshot.rs |
 | `playback_state_of` | fn | crates/interface/src/media_editors/melyth_media_editors_snapshot.rs |
@@ -4701,6 +4708,7 @@ Melyth interface: 38 modules as one library
 | `SequencerViewNavigation::is_a_view_navigation` | method | crates/interface/src/media_editors/sequencer_preview_view.rs |
 | `lay_out_tool_column` | fn | crates/interface/src/media_editors/side_columns_layout.rs |
 | `lay_out_tab_strip` | fn | crates/interface/src/media_editors/side_columns_layout.rs |
+| `PanelSide` | enum | crates/interface/src/media_editors/sidebar_panels.rs |
 | `SidebarPanels` | struct | crates/interface/src/media_editors/sidebar_panels.rs |
 | `SidebarPanels::new` | method | crates/interface/src/media_editors/sidebar_panels.rs |
 | `SidebarPanels::tab` | method | crates/interface/src/media_editors/sidebar_panels.rs |

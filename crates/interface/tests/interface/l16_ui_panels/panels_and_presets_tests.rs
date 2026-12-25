@@ -43,7 +43,7 @@ fn reference_parts_materials_compare_body_physics_sun_and_pixel_chain() {
     let png = encode_png(12, 1, &pixels).unwrap_or_else(|error| panic!("{error}"));
     let step = engine.history.undo_history.position();
 
-    melyth_io_core::file_system::write(&path, &png).unwrap_or_else(|error| panic!("{error}"));
+    melyth_foundation::file_system::write(&path, &png).unwrap_or_else(|error| panic!("{error}"));
     apply(
         &mut engine,
         Action::Workflow(WorkflowAction::SplitReferenceSheet {
@@ -52,7 +52,7 @@ fn reference_parts_materials_compare_body_physics_sun_and_pixel_chain() {
             rects_norm: vec![[0.0, 0.0, 0.33, 1.0], [0.33, 0.0, 0.33, 1.0], [0.66, 0.0, 0.33, 1.0]],
         }),
     );
-    melyth_io_core::file_system::remove_file(&path).unwrap_or_else(|error| panic!("{error}"));
+    melyth_foundation::file_system::remove_file(&path).unwrap_or_else(|error| panic!("{error}"));
 
     assert_eq!(engine.history.undo_history.position(), step + 1);
     assert_eq!(engine.document.project.references().len(), 3);

@@ -7,15 +7,14 @@ use melyth_action_values::asset_catalog::data_block::AssetIdType;
 use melyth_action_values::asset_catalog::id::CatalogId;
 use melyth_action_values::document::material_id::MaterialId;
 use melyth_action_values::asset_catalog::library_reference::AssetLibraryReference;
-use melyth_assets::asset_catalog_core::catalog_tree::{CatalogTree, CatalogTreeItem};
+use melyth_action_values::asset_catalog::catalog_tree::{CatalogTree, CatalogTreeItem};
 use melyth_action_values::asset_catalog::active_asset_browser::ActiveAssetBrowser;
-use melyth_assets::asset_library_core::active_asset_browser::browsed_asset_of_listed;
-use melyth_assets::asset_library_core::asset_library_listing::AssetListEntry;
+use melyth_action_values::asset_catalog::active_asset_browser::browsed_asset_of_listed;
+use melyth_action_values::asset_catalog::library_listing::AssetListEntry;
 use melyth_action_values::asset_catalog::list_filter::{AssetListFilter, CatalogChoice};
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::file_browser_view::file_selection::{FileBoxMode, FileWalkDirection};
 use melyth_interface_draw::draw_list::PictureId;
-use melyth_operators::asset_library_loading::list_asset_libraries;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_action_values::document::preview_subject::PreviewSubject;
 
@@ -111,7 +110,8 @@ pub fn asset_key(entry: &AssetListEntry) -> String {
 }
 
 pub fn listed_libraries(engine: &EngineSnapshot) -> Vec<BrowserChoice> {
-    list_asset_libraries(engine)
+    engine
+        .asset_libraries()
         .libraries
         .iter()
         .map(|library| BrowserChoice {
@@ -134,7 +134,7 @@ pub fn listing_request(state: &AssetBrowserViewState) -> (AssetLibraryReference,
 }
 
 pub fn listed_assets(engine: &EngineSnapshot, state: &AssetBrowserViewState) -> ListedAssets {
-    let Some(listing) = engine.prepared_reads.asset_listings.answer(&listing_request(state)) else {
+    let Some(listing) = engine.asset_listing(&listing_request(state)) else {
         return ListedAssets::default();
     };
 
@@ -202,7 +202,7 @@ pub fn material_preview_subject(engine: &EngineSnapshot, entry: &AssetListEntry)
         return None;
     }
 
-    let found = engine.project().materials().by_id(MaterialId(block.id))?;
+    let found = engine.material(MaterialId(block.id))?;
 
     Some(PreviewSubject::Material { material: found.id, shape: found.preview_render_type })
 }

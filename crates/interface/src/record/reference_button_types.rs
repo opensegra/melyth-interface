@@ -1,4 +1,4 @@
-use melyth_io_core::file_system as fs;
+use melyth_foundation::file_system as fs;
 use std::path::Path;
 
 use crate::record::record_error::RecordError;

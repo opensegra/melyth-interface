@@ -1,6 +1,6 @@
 use std::path::{Path, PathBuf};
 
-use melyth_io_core::file_system;
+use melyth_foundation::file_system;
 #[cfg(debug_assertions)]
 use melyth_render_core::interface_icons::icon_set::REFERENCE_ICON_SET;
 use melyth_render_core::interface_icons::icon_set::{MELYTH_ICON_SET, install_icon_set};
