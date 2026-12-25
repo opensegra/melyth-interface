@@ -13224,8 +13224,9 @@ The track preview is the marker's pattern straightened into a square of 128 pixe
 sampled once per frame, marker and channel choice, and only while it is not on the graphics card yet. It has a fixed
 height: the grip that resizes it is not there, nor are the mask and alpha of the track.
 
-The clip's file path and colour space are shown but cannot be edited until #3163. For the same reason the information
-does not name the picture's channels. The background clip of a camera waits for it too.
+The information names the picture's channels and whether they are bytes or floats, as the engine gives them. The clip's
+file path and colour space can be set in the engine since #3163; their rows and the background clip of a camera are not
+connected yet.
 
 **Proved by** `the_marker_rows_show_pixels`, `a_typed_number_becomes_the_movement_from_the_shown_one`
 (`clip_marker_rows.rs`), `the_preview_samples_the_pattern_and_marks_its_anchor`, `the_information_names_the_size_the_frame_and_the_file`

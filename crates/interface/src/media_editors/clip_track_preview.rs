@@ -29,12 +29,17 @@ fn preview_look(settings: &TrackSettings) -> ClipPictureLook {
     }
 }
 
-fn preview_id(clip: &MovieClip, clip_frame: i32, track: &TrackingTrack, marker: &TrackingMarker) -> PictureId {
+fn preview_id(
+    clip: &MovieClip,
+    (clip_frame, load): (i32, u64),
+    track: &TrackingTrack,
+    marker: &TrackingMarker,
+) -> PictureId {
     let look = preview_look(&track.settings);
     let places = marker.pattern_corners.into_iter().chain([marker.position, track.offset]);
     let place_bits = places.flat_map(|place| [place.x.to_bits(), place.y.to_bits()]).map(u64::from);
     let flags = look.channels.into_iter().chain([look.grayscale, marker.disabled]).map(u64::from);
-    let parts = [clip.id.0, clip_frame as i64 as u64].into_iter().chain(place_bits).chain(flags);
+    let parts = [clip.id.0, clip_frame as i64 as u64, load].into_iter().chain(place_bits).chain(flags);
 
     PictureId(parts.fold(PREVIEW_SEED, |mixed, part| (mixed ^ part).wrapping_mul(PREVIEW_PRIME)))
 }
@@ -124,6 +129,10 @@ fn pattern_pixels(loaded: &ClipPicture<'_>, track: &TrackingTrack, marker: &Trac
     rgba
 }
 
+fn load_of(loaded: Option<&ClipPicture<'_>>) -> u64 {
+    loaded.map_or(0, |picture| picture.load)
+}
+
 pub fn track_preview_pixels(
     engine: &dyn SnapshotReads,
     is_uploaded: impl FnOnce(PictureId) -> bool,
@@ -131,7 +140,8 @@ pub fn track_preview_pixels(
     let clip = engine.editors_movie_clip()?;
     let clip_frame = current_clip_frame(engine, clip);
     let (track, marker) = active_marker_of(clip, clip_frame)?;
-    let picture = preview_id(clip, clip_frame, track, marker);
+    let loaded = engine.clip_picture(clip.id, clip_frame).and_then(Result::ok);
+    let picture = preview_id(clip, (clip_frame, load_of(loaded.as_ref())), track, marker);
 
     if is_uploaded(picture) {
         return None;
@@ -140,7 +150,7 @@ pub fn track_preview_pixels(
     let rgba = if marker.disabled {
         DISABLED_PIXEL.repeat(PREVIEW_SIDE_PIXELS * PREVIEW_SIDE_PIXELS)
     } else {
-        pattern_pixels(&engine.clip_picture(clip.id, clip_frame)?.ok()?, track, marker)
+        pattern_pixels(&loaded?, track, marker)
     };
 
     Some(ClipPicturePixels {
@@ -164,15 +174,22 @@ fn shown_file_name(clip: &MovieClip, clip_frame: i32) -> String {
     format!("{head}{number:0width$}{extension}", width = digits.len())
 }
 
-fn information_lines(clip: &MovieClip, clip_frame: i32, failed: bool) -> Vec<String> {
+fn samples_text(channels: u8, is_float: bool) -> String {
+    let names = if channels == 4 { "RGBA" } else { "RGB" };
+    let depth = if is_float { "float" } else { "byte" };
+
+    format!(", {names} {depth}")
+}
+
+fn information_lines(clip: &MovieClip, clip_frame: i32, (samples, failed): (&str, bool)) -> Vec<String> {
     let [width, height] = clip.size;
     let is_sequence = clip.source == MovieClipSource::Sequence;
     let ending = if failed {
         ", failed to load".to_owned()
     } else if !is_sequence && clip.fps > 0.0 {
-        format!(", {:.2} fps", clip.fps)
+        format!("{samples}, {:.2} fps", clip.fps)
     } else {
-        String::new()
+        samples.to_owned()
     };
     let is_inside = clip_frame <= clip.frame_duration;
     let frame = if is_inside { clip_frame.to_string() } else { "-".to_owned() };
@@ -189,14 +206,17 @@ fn information_lines(clip: &MovieClip, clip_frame: i32, failed: bool) -> Vec<Str
 
 pub fn add_clip_frame_content(engine: &dyn SnapshotReads, clip: &MovieClip, content: &mut PropertiesContent) {
     let clip_frame = current_clip_frame(engine, clip);
-    let failed = engine.clip_picture(clip.id, clip_frame).is_some_and(|loaded| loaded.is_err());
+    let loaded = engine.clip_picture(clip.id, clip_frame);
+    let failed = loaded.as_ref().is_some_and(Result::is_err);
+    let picture = loaded.and_then(Result::ok);
+    let samples = picture.as_ref().map(|shown| samples_text(shown.channels, shown.is_float)).unwrap_or_default();
     let information = template_text(TemplateText::ClipInformationKey);
-    let lines = information_lines(clip, clip_frame, failed);
+    let lines = information_lines(clip, clip_frame, (&samples, failed));
 
     content.computed_texts.extend(lines.into_iter().map(|line| (information.to_owned(), line)));
 
     if let Some((track, marker)) = active_marker_of(clip, clip_frame) {
-        let preview = preview_id(clip, clip_frame, track, marker);
+        let preview = preview_id(clip, (clip_frame, load_of(picture.as_ref())), track, marker);
 
         content.pictures.push((template_text(TemplateText::TrackPreviewKey).to_owned(), preview.0));
     }
@@ -218,22 +238,33 @@ mod tests {
 
     #[test]
     fn the_information_names_the_size_the_frame_and_the_file() {
-        assert_eq!(information_lines(&sequence(), 3, false), ["640 x 360", "Frame: 3 / 20", "File: plate_0103.png"]);
-        assert_eq!(information_lines(&sequence(), 21, true), ["640 x 360, failed to load", "Frame: - / 20", "File: -"]);
+        let float = samples_text(4, true);
+
+        assert_eq!(
+            information_lines(&sequence(), 3, (&float, false)),
+            ["640 x 360, RGBA float", "Frame: 3 / 20", "File: plate_0103.png"]
+        );
+        assert_eq!(
+            information_lines(&sequence(), 21, ("", true)),
+            ["640 x 360, failed to load", "Frame: - / 20", "File: -"]
+        );
     }
 
     #[test]
     fn a_movie_names_its_frame_rate() {
         let movie = MovieClip { source: MovieClipSource::Movie, fps: 23.976, ..sequence() };
 
-        assert_eq!(information_lines(&movie, 1, false), ["640 x 360, 23.98 fps", "Frame: 1 / 20"]);
+        assert_eq!(
+            information_lines(&movie, 1, (&samples_text(3, false), false)),
+            ["640 x 360, RGB byte, 23.98 fps", "Frame: 1 / 20"]
+        );
     }
 
     #[test]
     fn the_preview_samples_the_pattern_and_marks_its_anchor() {
         let marker = TrackingMarker::with_sizes(1, Vec2::splat(0.5), Vec2::splat(0.25), Vec2::splat(0.5));
         let rgba: Vec<f32> = [0.0, 1.0, 0.0, 1.0].repeat(16);
-        let loaded = ClipPicture { width: 4, height: 4, rgba: &rgba };
+        let loaded = ClipPicture { width: 4, height: 4, rgba: &rgba, channels: 4, is_float: false, load: 1 };
         let pixels = pattern_pixels(&loaded, &TrackingTrack::default(), &marker);
         let pixel_at = |column: usize, row: usize| {
             let start = (row * PREVIEW_SIDE_PIXELS + column) * 4;

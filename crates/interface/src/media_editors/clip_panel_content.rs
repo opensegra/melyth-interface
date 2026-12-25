@@ -12,8 +12,9 @@ const OBJECTS_LIST: &str = "objects";
 const LOCATION_TRACKS_LIST: &str = "tracks";
 const ROTATION_TRACKS_LIST: &str = "rotation_tracks";
 const PLANE_TRACK_ROOT: &str = "tracking.plane_tracks.active";
-const CLIP_OWNER_ROOTS: [(&str, &str); 10] = [
+const CLIP_OWNER_ROOTS: [(&str, &str); 11] = [
     ("MovieClip", ""),
+    ("ColorManagedInputColorspaceSettings", "colorspace_settings"),
     ("MovieClipProxy", "proxy"),
     ("MovieClipUser", "user"),
     ("MovieTrackingSettings", "tracking.settings"),
