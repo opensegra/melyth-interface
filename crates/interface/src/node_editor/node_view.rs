@@ -41,6 +41,21 @@ impl NodeView {
         }
     }
 
+    pub fn centred_on(&self, bounds: &TreeRect) -> Self {
+        let middle_x = bounds.left + 0.5 * bounds.width;
+        let middle_y = bounds.top - 0.5 * bounds.height;
+
+        Self {
+            offset_x: 0.5 * self.canvas.width - middle_x * self.zoom,
+            offset_y: 0.5 * self.canvas.height + middle_y * self.zoom,
+            ..*self
+        }
+    }
+
+    pub fn shows_more_than(&self, bounds: &TreeRect) -> bool {
+        self.canvas.width * self.canvas.height > bounds.width * bounds.height * self.zoom * self.zoom
+    }
+
     pub fn region_point(&self, tree_x: f32, tree_y: f32) -> RegionPoint {
         RegionPoint {
             x: self.canvas.x + self.offset_x + tree_x * self.zoom,

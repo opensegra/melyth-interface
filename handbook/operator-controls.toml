@@ -1619,3 +1619,68 @@ drawn_by = "crates/interface/src/window_bars/workspace_operation.rs"
 operator = "screen.workspace_cycle"
 control = "SCREEN_WORKSPACE_CYCLE"
 drawn_by = "apps/melyth/src/interface_session/workspace_rows.rs"
+
+[[control]]
+operator = "image.view_all"
+control = "IMAGE_VIEW_ALL"
+drawn_by = "crates/interface/src/image_editor/image_view_actions.rs"
+
+[[control]]
+operator = "image.view_selected"
+control = "IMAGE_VIEW_SELECTED"
+drawn_by = "crates/interface/src/image_editor/image_view_actions.rs"
+
+[[control]]
+operator = "image.view_center_cursor"
+control = "IMAGE_VIEW_CENTER_CURSOR"
+drawn_by = "crates/interface/src/image_editor/image_view_actions.rs"
+
+[[control]]
+operator = "image.view_zoom_in"
+control = "IMAGE_VIEW_ZOOM_IN"
+drawn_by = "crates/interface/src/image_editor/image_view_actions.rs"
+
+[[control]]
+operator = "image.view_zoom_out"
+control = "IMAGE_VIEW_ZOOM_OUT"
+drawn_by = "crates/interface/src/image_editor/image_view_actions.rs"
+
+[[control]]
+operator = "image.view_zoom_ratio"
+control = "IMAGE_VIEW_ZOOM_RATIO"
+drawn_by = "crates/interface/src/image_editor/image_view_actions.rs"
+
+[[control]]
+operator = "image.view_zoom_border"
+control = "IMAGE_VIEW_ZOOM_BORDER"
+drawn_by = "apps/melyth/src/interface_session/canvas_views.rs"
+
+[[control]]
+operator = "node.view_all"
+control = "NODE_VIEW_ALL"
+drawn_by = "crates/interface/src/node_editor/node_view_navigation.rs"
+
+[[control]]
+operator = "node.view_selected"
+control = "NODE_VIEW_SELECTED"
+drawn_by = "crates/interface/src/node_editor/node_view_navigation.rs"
+
+[[control]]
+operator = "node.backimage_move"
+control = "NODE_BACKIMAGE_MOVE"
+drawn_by = "crates/interface/src/node_editor/node_view_navigation.rs"
+
+[[control]]
+operator = "node.backimage_zoom"
+control = "NODE_BACKIMAGE_ZOOM"
+drawn_by = "crates/interface/src/node_editor/node_view_navigation.rs"
+
+[[control]]
+operator = "node.backimage_fit"
+control = "NODE_BACKIMAGE_FIT"
+drawn_by = "crates/interface/src/node_editor/node_view_navigation.rs"
+
+[[control]]
+operator = "node.group_edit"
+control = "NODE_GROUP_EDIT"
+drawn_by = "crates/interface/src/node_editor/node_view_navigation.rs"

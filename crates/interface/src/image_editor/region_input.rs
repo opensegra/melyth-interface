@@ -7,9 +7,9 @@ use crate::popup::popup_identity::PopupIdentity;
 use melyth_actions::data::file_actions::file_action::FileAction;
 use melyth_actions::interface::interface_actions::InterfaceAction;
 use melyth_actions_core::uv::uv_action::{UvAction, UvSelectOperation};
+use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface_draw::point_rect::RegionPoint;
-use melyth_foundation::interface_draw_list::rgba::Rgba;
 
 use crate::hit_path::menu_choice::MenuChoice;
 use crate::image_editor::canvas_gestures::{
@@ -23,7 +23,7 @@ use crate::image_editor::image_editor_region::ImageEditorRegion;
 use crate::image_editor::image_field::ImageField;
 use crate::image_editor::image_menu_effect::{ImageCursorSnapTarget, LocalToggle, MenuEffect};
 use crate::image_editor::image_menu_item::ImageMenuItem;
-use crate::image_editor::image_view_actions::{apply_view_action, navigates, pan_view, zoom_view};
+use crate::image_editor::image_view_actions::{ImageViewAction, apply_view_action, navigates, pan_view, zoom_view};
 use crate::image_editor::menu_operations::menu_effect;
 use crate::image_editor::paint_header_layout::{colour_of, paint_row_of};
 use crate::image_editor::popover_layout::{OpenPopover, PopoverKind};
@@ -548,6 +548,28 @@ impl ImageEditorRegion {
         vec![engine(&ImageEditorCommand::Apply(Box::new(Action::File(picked))))]
     }
 
+    pub fn navigate_view(&mut self, action: ImageViewAction) -> bool {
+        let transform = self.view_transform();
+        let navigated = apply_view_action(&mut self.settings, &self.snapshot, &transform, action, self.pointer);
+
+        if navigated {
+            self.forget_layout();
+        }
+
+        navigated
+    }
+
+    pub fn arm_zoom_box(&mut self) -> bool {
+        if !navigates(&self.snapshot) {
+            return false;
+        }
+
+        self.settings.boxing = Some(BoxPurpose::Zoom);
+        self.forget_layout();
+
+        true
+    }
+
     pub fn apply_menu_item(&mut self, menu_item: ImageMenuItem) -> Vec<RegionCommand> {
         let effect = menu_effect(menu_item, &self.menu_context());
 
@@ -604,7 +626,7 @@ impl ImageEditorRegion {
             let factor = 1.0 + f64::from(delta_y) * SCROLL_ZOOM_PER_POINT;
             zoom_view(&mut self.settings, &transform, transform.zoom * factor, Some(point));
         } else {
-            pan_view(&mut self.settings, &transform, -delta_x, -delta_y);
+            pan_view(&mut self.settings, &transform, delta_x, delta_y);
         }
 
         self.forget_layout();

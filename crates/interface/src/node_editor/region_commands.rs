@@ -11,6 +11,7 @@ use crate::node_editor::node_editor_region::{NodeEditorRegion, menu_opened_at, r
 use crate::node_editor::node_editor_snapshot::{DrawnNode, NodeShape, TreeRect};
 use crate::node_editor::node_value_path::{NodeValuePath, ViewOption};
 use crate::node_editor::node_view::{NodeView, WHEEL_ZOOM_STEP};
+use crate::node_editor::node_view_navigation::{BACKDROP_ZOOM_STEP, NodeViewNavigation};
 
 use crate::hit_path::pressed_operation::PressedOperation;
 use crate::operations::node_editor_operator::{NodeEditorOperator, NodeEditorViewOperation, PathTool};
@@ -23,7 +24,6 @@ use melyth_foundation::names::name_words::words_before;
 use melyth_foundation::raster::DisplayChannels;
 
 const KEY_ZOOM_FACTOR: f32 = 1.25;
-const BACKDROP_ZOOM_STEP: f32 = 1.2;
 const VIEWER_SHORTCUT_SET: &str = "node.viewer_shortcut_set.";
 const VIEWER_SHORTCUT_GET: &str = "node.viewer_shortcut_get.";
 
@@ -403,6 +403,48 @@ impl NodeEditorRegion {
         reply
     }
 
+    fn frame_nodes(&mut self, only_selected: bool) -> Option<RegionReply> {
+        let bounds = self.snapshot.bounds(only_selected)?;
+        let shown = self.node_view();
+
+        if self.snapshot.lone_node(only_selected).is_some() && shown.shows_more_than(&bounds) {
+            self.store_view(shown.centred_on(&bounds));
+
+            return Some(redraw());
+        }
+
+        Some(self.frame(Some(bounds)))
+    }
+
+    pub fn navigate_node_view(&mut self, navigation: NodeViewNavigation) -> Option<RegionReply> {
+        let wheel = 2.0 * WHEEL_ZOOM_STEP;
+
+        match navigation {
+            NodeViewNavigation::FrameAll => self.frame_nodes(false),
+            NodeViewNavigation::FrameSelected => self.frame_nodes(true),
+            NodeViewNavigation::ZoomIn => Some(self.zoom_view(1.0 / (1.0 - wheel))),
+            NodeViewNavigation::ZoomOut => Some(self.zoom_view(1.0 - wheel)),
+            NodeViewNavigation::MoveBackdrop => {
+                self.backdrop_placement()?;
+                self.start_backdrop_move();
+
+                Some(redraw())
+            }
+            NodeViewNavigation::ZoomBackdrop { factor } => Some(self.zoom_backdrop(factor)),
+            NodeViewNavigation::FitBackdrop => {
+                self.snapshot.backdrop.filter(|_| self.shows_backdrop())?;
+                self.fit_backdrop();
+
+                Some(redraw())
+            }
+            NodeViewNavigation::EditGroup => Some(self.edit_group()),
+        }
+    }
+
+    fn navigated(&mut self, navigation: NodeViewNavigation) -> RegionReply {
+        self.navigate_node_view(navigation).unwrap_or_default()
+    }
+
     pub fn perform_operator(&mut self, id: &str) -> RegionReply {
         if let Some(found) = words_after(id, &["node", "find_node"], '.').and_then(|word| word.parse().ok()) {
             return self.find_node(found);
@@ -415,8 +457,6 @@ impl NodeEditorRegion {
         if let Some(NodeEditorViewOperation::ResetBackdrop) = NodeEditorViewOperation::parse(id) {
             return self.reset_backdrop();
         }
-
-        let wheel = 2.0 * WHEEL_ZOOM_STEP;
 
         match id {
             "node.select_all.select" => {
@@ -453,7 +493,7 @@ impl NodeEditorRegion {
             "node.links_cut" => self.arm_one_shot(SweepKind::Path(PathTool::CutLinks), SelectMode::Set),
             "node.links_mute" => self.arm_one_shot(SweepKind::Path(PathTool::MuteLinks), SelectMode::Set),
             "node.add_reroute" => self.arm_one_shot(SweepKind::Path(PathTool::AddReroute), SelectMode::Set),
-            "node.group_edit" => self.edit_group(),
+            "node.group_edit" => self.navigated(NodeViewNavigation::EditGroup),
             "node.group_enter_exit" => self.enter_or_exit_group_under_pointer(),
             "node.nw_lazy_connect" => self.start_lazy_connect(LazyConnectKind::Connect),
             "node.nw_lazy_mix" => self.start_lazy_connect(LazyConnectKind::Mix),
@@ -481,26 +521,22 @@ impl NodeEditorRegion {
             "node.group_edit.exit" => running(vec![NodeEditorOperator::ExitGroup]),
             "node.group_separate.copy" => running(vec![NodeEditorOperator::SeparateFromGroup { copy: true }]),
             "node.group_separate.move" => running(vec![NodeEditorOperator::SeparateFromGroup { copy: false }]),
-            "node.backimage_move" => {
-                self.start_backdrop_move();
-                redraw()
+            "node.backimage_move" => self.navigated(NodeViewNavigation::MoveBackdrop),
+            "node.backimage_zoom" => self.navigated(NodeViewNavigation::ZoomBackdrop { factor: BACKDROP_ZOOM_STEP }),
+            "node.backimage_zoom.factor_0.8333333" => {
+                self.navigated(NodeViewNavigation::ZoomBackdrop { factor: 1.0 / BACKDROP_ZOOM_STEP })
             }
-            "node.backimage_zoom" => self.zoom_backdrop(BACKDROP_ZOOM_STEP),
-            "node.backimage_zoom.factor_0.8333333" => self.zoom_backdrop(1.0 / BACKDROP_ZOOM_STEP),
-            "node.backimage_fit" => {
-                self.fit_backdrop();
-                redraw()
-            }
+            "node.backimage_fit" => self.navigated(NodeViewNavigation::FitBackdrop),
             "property.use_snap_node" => {
                 self.options.snaps = !self.options.snaps;
                 self.forget_layout();
 
                 redraw()
             }
-            "node.view_all" => self.frame(self.snapshot.bounds(false)),
-            "node.view_selected" => self.frame(self.snapshot.bounds(true)),
-            "view2d.zoom_in" => self.zoom_view(1.0 / (1.0 - wheel)),
-            "view2d.zoom_out" => self.zoom_view(1.0 - wheel),
+            "node.view_all" => self.navigated(NodeViewNavigation::FrameAll),
+            "node.view_selected" => self.navigated(NodeViewNavigation::FrameSelected),
+            "view2d.zoom_in" => self.navigated(NodeViewNavigation::ZoomIn),
+            "view2d.zoom_out" => self.navigated(NodeViewNavigation::ZoomOut),
             "wm.tool_set_by_id.cycle.builtin.select_box" => {
                 self.options.tool = self.options.tool.next_select_tool();
                 self.forget_layout();

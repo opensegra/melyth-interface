@@ -1,3 +1,4 @@
+mod image_canvas_control_tables;
 mod image_editor_chosen_mode;
 mod image_editor_command_ids;
 mod image_editor_gesture_behaviour;
@@ -7,7 +8,7 @@ mod image_editor_panels_behaviour;
 mod image_editor_region_behaviour;
 mod image_editor_tools_behaviour;
 mod image_editor_uv_tool_idnames;
-mod image_canvas_control_tables;
 mod image_menu_table_source;
 mod image_sidebar_tables_behaviour;
+mod image_view_operators;
 mod retained_parts;

@@ -316,6 +316,13 @@ impl NodeEditorSnapshot {
         self.nodes.iter().find(|node| node.active)
     }
 
+    pub fn lone_node(&self, only_selected: bool) -> Option<&DrawnNode> {
+        let mut framed = self.nodes.iter().filter(|node| !only_selected || node.selected);
+        let lone = framed.next()?;
+
+        (framed.next().is_none() && lone.shape != NodeShape::Frame).then_some(lone)
+    }
+
     pub fn bounds(&self, only_selected: bool) -> Option<TreeRect> {
         self.nodes
             .iter()
