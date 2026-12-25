@@ -3,11 +3,11 @@
 The plan, tracked by #2300 (the person, 2026-12-14 and 2026-12-15). It is the only plan.
 
 The reference is a specification only:
-- its source, read from `../blender` (`MELYTH_REFERENCE`, v5.2.2);
+- its source, read from `../melyth` (`MELYTH_REFERENCE`, v5.2.2);
 - its recorded behaviour, in `apps/melyth/reference/record/`.
 
 Nothing of it is connected, mirrored, copied into the repository or rebuilt. The connected app, its bridge and
-`blender-ui` were deleted on 2026-12-15 so that no work can route through them again.
+`melyth-ui` were deleted on 2026-12-15 so that no work can route through them again.
 
 ## 0. The principle
 
@@ -95,7 +95,7 @@ the graph builder; it reads the reference from `MELYTH_REFERENCE`.
 ### 3.1 The reference's interface toolkit
 
 The reference uses no UI package. Its interface is its own toolkit:
-- `source/blender/editors/interface`: 34 files, about 87,500 lines;
+- `source/melyth/editors/interface`: 34 files, about 87,500 lines;
 - windowing through its own GHOST layer;
 - no imgui, Qt, GTK or similar in `extern/`.
 

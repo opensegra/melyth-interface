@@ -44,7 +44,7 @@ mod tests {
             20.0,
             "a header popover with neither icon nor text keeps text_pad_compact, whose icon_only factor is 0, so \
              text_icon_width_ex returns unit_x * (1 + 0) = one widget unit \
-             (blender/source/blender/editors/interface/interface_layout.cc:415, :2965-2976, :428-441)"
+             (melyth/source/melyth/editors/interface/interface_layout.cc:415, :2965-2976, :428-441)"
         );
         assert_eq!(swatch_width_points(), 40.0);
         assert_eq!(number_text_pad_points(), 30.0);

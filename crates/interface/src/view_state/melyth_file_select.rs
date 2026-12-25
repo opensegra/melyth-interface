@@ -185,7 +185,7 @@ mod tests {
 
         assert!(
             state.lists(&library) && state.lists(&folder) && state.lists(&block),
-            "wm_files_link.cc:485-491 asks for FILE_TYPE_FOLDER | FILE_TYPE_BLENDER | FILE_TYPE_BLENDERLIB"
+            "wm_files_link.cc:485-491 asks for FILE_TYPE_FOLDER | FILE_TYPE_MELYTH | FILE_TYPE_MELYTHLIB"
         );
         assert!(!state.lists(&file("notes.txt")), "the same filter leaves out an unrelated file");
         assert!(state.enters_library_file(&library) && !state.enters_library_file(&block));

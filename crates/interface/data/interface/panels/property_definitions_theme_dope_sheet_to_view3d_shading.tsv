@@ -573,7 +573,7 @@ UILayout.ui_units_y	Units Y	Fixed size along the Y for items in this (sub)layout
 UILayout.emboss	emboss		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NORMAL
 UILayout.use_property_split	use_property_split		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 UILayout.use_property_decorate	use_property_decorate		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-UIList.bl_idname	ID Name	If this is set, the uilist gets a custom ID, otherwise it takes the name of the class used to define the uilist (for example, if the class name is "OBJECT_UL_vgroups", and bl_idname is not set by the script, then bl_idname = "OBJECT_UL_vgroups")	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+UIList.mel_idname	ID Name	If this is set, the uilist gets a custom ID, otherwise it takes the name of the class used to define the uilist (for example, if the class name is "OBJECT_UL_vgroups", and mel_idname is not set by the script, then mel_idname = "OBJECT_UL_vgroups")	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
 UIList.list_id	List Name	Identifier of the list, if any was passed to the "list_id" parameter of "template_list()"	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
 UIList.layout_type	layout_type		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:DEFAULT
 UIList.use_filter_show	Show Filter	Show filtering options	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
@@ -584,9 +584,9 @@ UIList.use_filter_sort_reverse	Reverse	Reverse the order of shown items	Boolean	
 UIList.use_filter_sort_lock	Lock Order	Lock the order of shown items (user cannot change it)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 UIList.bitflag_filter_item	FILTER_ITEM	The value of the reserved bitflag 'FILTER_ITEM' (in filter_flags values)	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
 UIList.bitflag_item_never_show	ITEM_NEVER_SHOW	Skip the item from displaying in the list	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
-USDHook.bl_idname	ID Name		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-USDHook.bl_label	UI Name		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-USDHook.bl_description	Description	A short description of the USD hook	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+USDHook.mel_idname	ID Name		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+USDHook.mel_label	UI Name		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+USDHook.mel_description	Description	A short description of the USD hook	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
 UVLoopLayers.active	Active UV Map Layer	Active UV Map layer	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 UVLoopLayers.active_index	Active UV Map Index	Active UV map index	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
 UVLoopLayers.active_render	Active Render UV Map Layer	Active Render UV Map layer	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none

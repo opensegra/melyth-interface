@@ -46,7 +46,7 @@ use melyth_interface_orchestrator::ffi_view::view::view_core::View;
 
 const DIGITS_SCALE: f64 = 10_000.0;
 const STARTING_WORKSPACE: &str = "layout";
-const BLENDER_TO_MELYTH_AXES: Mat4 = Mat4::from_cols(Vec4::X, Vec4::NEG_Z, Vec4::Y, Vec4::W);
+const SOURCE_TO_MELYTH_AXES: Mat4 = Mat4::from_cols(Vec4::X, Vec4::NEG_Z, Vec4::Y, Vec4::W);
 
 #[derive(Debug, thiserror::Error)]
 pub enum TwinSetUpRefusal {
@@ -378,7 +378,7 @@ impl InterfaceSession {
             (false, true) => "ORTHO",
             (false, false) => "PERSP",
         };
-        let matrix = view.region_view_matrix() * BLENDER_TO_MELYTH_AXES;
+        let matrix = view.region_view_matrix() * SOURCE_TO_MELYTH_AXES;
         let rows: Vec<Vec<f64>> =
             (0..4).map(|row| matrix.row(row).to_array().iter().map(|cell| rounded(*cell as f64)).collect()).collect();
         let shading = serde_json::to_value(view.shading.kind)

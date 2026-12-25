@@ -76,7 +76,7 @@ fn a_tool_picked_in_one_mode_does_not_outlive_a_change_to_another() -> TestOutco
         Some(SELECT_BOX_TITLE),
         "the reference keys bToolRef by bToolKey {{space_type, mode}} and fills an empty key with \
          toolsystem_default_tool, so Object Mode shows Select Box, not the knife \
-         (blender/source/blender/windowmanager/intern/wm_toolsystem.cc:1109-1153, :1158-1171, :124-140)"
+         (melyth/source/melyth/windowmanager/intern/wm_toolsystem.cc:1109-1153, :1158-1171, :124-140)"
     );
     assert_eq!(
         screen.active_tools_of_shown_editors().get(&AreaFamily::Viewport).map(String::as_str),
@@ -115,7 +115,7 @@ fn every_mode_holds_an_active_tool_of_its_own() -> TestOutcome {
         screen.active_tool(),
         Some(KNIFE),
         "and Edit Mode still holds the knife: one toolref per (workspace, space type, mode) \
-         (blender/source/blender/windowmanager/intern/wm_toolsystem.cc:124-140)"
+         (melyth/source/melyth/windowmanager/intern/wm_toolsystem.cc:124-140)"
     );
 
     Ok(())

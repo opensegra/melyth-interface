@@ -47,7 +47,7 @@ pub const STATUS_BAR_ICONS: [&str; 20] = [
 
 pub const WORKSPACE_SIDEBAR_ICONS: [&str; 1] = [ADD_WORKSPACE_ICON];
 
-pub fn is_blender_icon_name(token: &str) -> bool {
+pub fn is_melyth_icon_name(token: &str) -> bool {
     leads_with(token, &["MOUSE"], '_') || leads_with(token, &["EVENT"], '_')
 }
 

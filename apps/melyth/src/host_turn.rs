@@ -3,11 +3,11 @@ use melyth_foundation::interface_theme::space_colours::{SpaceKind, space_colours
 use melyth_interface::hit_path::region_event::RegionEvent;
 use melyth_render::renderer_core_viewport_new::gpu::GpuContext;
 use melyth_screen_values::editor_area_state::workspace_layout_store::WorkspaceLayoutStore;
-use melyth_screen_values::workspace::Workspace;
 use objc2::MainThreadMarker;
 use objc2_app_kit::{NSEvent, NSEventType};
 
-use crate::host_app_requests::answered_app_request;
+use crate::host_accessibility::{HostAccessibility, assistive_reader_runs, pressed_points};
+use crate::host_app_requests::{answered_app_request, pressed_at};
 use crate::host_child_windows::HostChildWindows;
 use crate::host_chrome::chrome_of;
 use crate::host_error::HostError;
@@ -16,6 +16,7 @@ use crate::host_facts::facts_of;
 use crate::host_interaction_timings::{HostInteractionTimings, interaction_kind_of};
 use crate::host_menu_choices::picked_operators;
 use crate::host_panel_window::HostPanelWindow;
+use crate::host_quit_requests::{ask_before_quitting, quit_was_asked};
 use crate::host_region_events::region_events_at;
 use crate::host_viewport::{modifier_flags_of, viewport_reach};
 use crate::host_viewport_layers::ViewportLayers;
@@ -24,6 +25,7 @@ use crate::interface_session::{InterfaceSession, parse_bound_operation};
 use crate::layer_transaction::HeldLayerTransaction;
 use melyth_actions::operator_names::help_links::help_destination;
 use melyth_interface::hit_path::region_event::CursorShape;
+use melyth_interface::screen::spoken_scene::SceneSpeaker;
 
 const PANEL_TITLE: &str = "Preferences";
 
@@ -47,6 +49,8 @@ pub struct HostTurn {
     turned_at: std::time::Instant,
     panel: Option<HostPanelWindow>,
     child_windows: HostChildWindows,
+    accessibility: HostAccessibility,
+    speaker: SceneSpeaker,
 }
 
 impl HostTurn {
@@ -84,6 +88,8 @@ impl HostTurn {
             turned_at: std::time::Instant::now(),
             panel: None,
             child_windows: HostChildWindows::default(),
+            accessibility: HostAccessibility::default(),
+            speaker: SceneSpeaker::default(),
         }
     }
 
@@ -104,7 +110,7 @@ impl HostTurn {
     }
 
     pub fn closed_by_hand(&self) -> bool {
-        self.was_on_screen && self.window.closed_by_hand()
+        self.session.quits() || self.was_on_screen && self.window.closed_by_hand()
     }
 
     fn resized(&mut self) -> bool {
@@ -179,6 +185,22 @@ impl HostTurn {
         true
     }
 
+    fn twisted_the_objects(&mut self, event: &NSEvent, main: MainThreadMarker) -> bool {
+        if event.r#type() != NSEventType::Rotate {
+            return false;
+        }
+
+        let Some(point) = self.window.point_in_view(event.locationInWindow(), event.window(main).is_some()) else {
+            return true;
+        };
+
+        if let Some(area_id) = self.session.turned_objects_by_twist(point, event.rotation()) {
+            self.touched_viewports.insert(area_id);
+        }
+
+        true
+    }
+
     fn noted_reach(&mut self, region: &RegionEvent) {
         let Some((tagged, dragged)) = viewport_reach(region, &self.session.viewport_areas(), self.dragged_viewport)
         else {
@@ -194,7 +216,10 @@ impl HostTurn {
             return;
         }
 
-        if self.scrolled_the_view(event, main) || self.smart_zoomed(event, main) {
+        if self.scrolled_the_view(event, main)
+            || self.smart_zoomed(event, main)
+            || self.twisted_the_objects(event, main)
+        {
             return;
         }
 
@@ -353,11 +378,23 @@ impl HostTurn {
         answered
     }
 
+    pub fn keep_session_on_quit(&mut self) -> bool {
+        self.session.keep_session_on_quit()
+    }
+
     pub fn ran(&mut self) -> Result<(), HostError> {
         let _held = HeldLayerTransaction::begun();
         let resized = self.resized();
 
         self.shown_workspace_changed();
+
+        if self.session.took_full_screen_toggle() {
+            self.window.toggle_full_screen();
+        }
+
+        if quit_was_asked() {
+            self.session.asked_to_quit();
+        }
 
         for id in picked_operators() {
             let ran = match help_destination(&id) {
@@ -370,15 +407,20 @@ impl HostTurn {
             }
         }
 
+        for point in pressed_points() {
+            pressed_at(&mut self.session, point);
+        }
+
         self.session.stepped_region_blends();
         self.session.blinked_caret(self.opened_at.elapsed().as_secs_f32());
         self.ran_the_panel()?;
         self.child_windows.ran(&mut self.session, self.pixels_per_point)?;
         self.session.poll_control();
         self.drained_app_requests();
+        ask_before_quitting(self.session.asks_before_closing());
 
         let mut facts = facts_of(
-            Workspace::blender(),
+            self.session.interface_style().workspaces(),
             (self.session.hovered_family(), self.session.pointer_place()),
             self.session.shown_viewport_mode(),
             self.session.active_tool().as_deref(),
@@ -395,7 +437,7 @@ impl HostTurn {
 
         if self.shown_workspace_changed() {
             let mut updated_facts = facts_of(
-                Workspace::blender(),
+                self.session.interface_style().workspaces(),
                 (self.session.hovered_family(), self.session.pointer_place()),
                 self.session.shown_viewport_mode(),
                 self.session.active_tool().as_deref(),
@@ -463,8 +505,27 @@ impl HostTurn {
         }
 
         self.timings.noted_layers(self.layers.changes());
+        self.spoke(shown);
 
         Ok(())
+    }
+
+    fn spoke(&mut self, painted: bool) {
+        if !assistive_reader_runs() {
+            return;
+        }
+
+        let scene = self.session.spoken_scene();
+
+        if painted || self.accessibility.is_empty() {
+            let controls = self.session.accessible_controls(&scene.scene);
+
+            self.accessibility.shows(&self.window, controls);
+        }
+
+        if let Some(said) = self.speaker.said(scene, self.opened_at.elapsed().as_secs_f64()) {
+            self.accessibility.announces(&self.window, &said);
+        }
     }
 }
 

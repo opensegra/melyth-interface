@@ -7,5 +7,5 @@
 - **The control map:** [map/controls.tsv](map/controls.tsv), written by `tools/control-map/trace_controls.py`.
 - **The reference's recorded behaviour:** `apps/melyth/reference/record/`.
 
-The reference is a specification only. Its source is read from `../blender` (`MELYTH_REFERENCE`); nothing of
+The reference is a specification only. Its source is read from `../melyth` (`MELYTH_REFERENCE`); nothing of
 it is connected to Melyth or copied into this repository.

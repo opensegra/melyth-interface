@@ -38,12 +38,20 @@ impl InterfaceSession {
             return false;
         };
 
-        if let FileSelectReply::Executed { operation: FileSelectOperation::OpenProject, paths, applied: true } = &reply
+        if let FileSelectReply::Executed {
+            operation: FileSelectOperation::OpenProject | FileSelectOperation::SaveProjectAs,
+            paths,
+            applied: true,
+        } = &reply
             && let Some(path) = paths.first()
         {
-            self.user_state.record_recent_file(path);
+            self.noted_recent_file(path);
+        }
 
-            let _ = write_default_user_state(&self.user_state);
+        if let FileSelectReply::Executed { operation: FileSelectOperation::SaveScreenshot, paths, .. } = &reply
+            && let Some(path) = paths.first()
+        {
+            self.wrote_waiting_shot(path);
         }
 
         self.refreshed_areas();

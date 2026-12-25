@@ -1574,7 +1574,7 @@ node	body	1			row	0
 node	body	2	when		active	FileSelectParams.use_filter
 node	body	3	when !FileSelectParams.filter_glob		label		FILE_BLEND
 node	body	2	when		active	FileSelectParams.use_filter
-node	body	3	when !FileSelectParams.filter_glob		property	property.use_filter_blender	FileSelectParams.use_filter_blender	.blend Files	toggle	0	
+node	body	3	when !FileSelectParams.filter_glob		property	property.use_filter_melyth	FileSelectParams.use_filter_melyth	.blend Files	toggle	0	
 node	body	1			row	0
 node	body	2	when		active	FileSelectParams.use_filter
 node	body	3	when !FileSelectParams.filter_glob		label		FILE_BACKUP
@@ -1621,7 +1621,7 @@ node	body	1			row	0
 node	body	2	when		active	FileSelectParams.use_filter
 node	body	3	when FileSelectParams.use_library_browsing		label		BLANK1
 node	body	2	when		active	FileSelectParams.use_filter
-node	body	3	when FileSelectParams.use_library_browsing		property	property.use_filter_blendid	FileSelectParams.use_filter_blendid	Blender IDs	toggle	0	
+node	body	3	when FileSelectParams.use_library_browsing		property	property.use_filter_blendid	FileSelectParams.use_filter_blendid	Melyth IDs	toggle	0	
 node	body	1			row	0
 node	body	2	when		active	FileSelectParams.use_filter
 node	body	3	when FileSelectParams.use_library_browsing && FileSelectParams.use_filter_blendid		label		BLANK1

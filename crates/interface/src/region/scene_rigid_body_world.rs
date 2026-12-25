@@ -160,8 +160,8 @@ mod tests {
             drawn.matches("IdPointer").count(),
             3,
             "the world's collection and constraints and the field weights' collection draw as collection pointers, \
-             the way ../blender/scripts/startup/bl_ui/properties_scene.py:383-385 and \
-             ../blender/source/blender/editors/interface/interface_utils.cc:251-275 draw them: {drawn}"
+             the way ../melyth/scripts/startup/mel_ui/properties_scene.py:383-385 and \
+             ../melyth/source/melyth/editors/interface/interface_utils.cc:251-275 draw them: {drawn}"
         );
         assert!(drawn.contains("scene.rigid_body_world.collection"), "{drawn}");
         assert!(drawn.contains("scene.rigid_body_world.constraints"), "{drawn}");

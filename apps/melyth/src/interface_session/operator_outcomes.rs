@@ -18,6 +18,18 @@ impl InterfaceSession {
         crate::host_menu_choices::open_help_url(url)
     }
 
+    pub(super) fn ran_session_operator(&mut self, operation: &PressedOperation) -> Option<bool> {
+        if self.held_for_save_prompt(operation) {
+            return Some(true);
+        }
+
+        self.ran_recovery_operator(operation)
+            .or_else(|| self.ran_project_operator(operation))
+            .or_else(|| self.ran_repeat_operator(operation))
+            .or_else(|| self.ran_window_operator(operation))
+            .or_else(|| self.ran_batch_rename(operation))
+    }
+
     pub fn run_operator(&mut self, operation: &PressedOperation) -> bool {
         self.run_operator_at(operation, None)
     }
@@ -52,6 +64,10 @@ impl InterfaceSession {
 
         if operation.operator() == Some(OperatorId::WM_SPLASH) {
             return OperatorEventOutcome::finished_when(self.open_splash());
+        }
+
+        if let Some(ran) = self.ran_session_operator(operation) {
+            return OperatorEventOutcome::finished_when(ran);
         }
 
         if let Some(editor) = panel_operator_editor(operation) {

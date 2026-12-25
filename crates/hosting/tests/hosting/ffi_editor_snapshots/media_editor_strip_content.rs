@@ -91,7 +91,7 @@ fn the_snapshot_draws_the_scenes_strips_and_channels() {
         (first.frame_start, first.frame_end),
         (10.0, 30.0),
         "the drawn range is the strip's handles, left_handle to right_handle \
-         (source/blender/sequencer/intern/strip_time.cc)"
+         (source/melyth/sequencer/intern/strip_time.cc)"
     );
     assert!(!first.active, "the editor's active_strip is the second strip");
 

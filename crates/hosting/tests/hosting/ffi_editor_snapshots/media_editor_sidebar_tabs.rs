@@ -53,7 +53,7 @@ fn the_sequencer_sidebar_lists_proxy_and_cache_only_with_an_active_strip() {
         without_active,
         ["Tool", "View"],
         "SequencerButtonsPanel.poll is view_type and active_strip is not None \
-         (scripts/startup/bl_ui/space_sequencer.py:1543-1545), so strips without an active one hide Proxy and Cache"
+         (scripts/startup/mel_ui/space_sequencer.py:1543-1545), so strips without an active one hide Proxy and Cache"
     );
     assert_eq!(
         with_active,
@@ -77,7 +77,7 @@ fn the_clip_sidebar_tabs_follow_the_editors_own_clip() {
     assert_eq!(
         titles_of(clip_sidebar_tabs(&engine.published_snapshot())),
         ["Footage"],
-        "every clip poll reads sc.clip (scripts/startup/bl_ui/space_clip.py:308-336), so with no clip \
+        "every clip poll reads sc.clip (scripts/startup/mel_ui/space_clip.py:308-336), so with no clip \
          assigned to the editor only Footage stands"
     );
 

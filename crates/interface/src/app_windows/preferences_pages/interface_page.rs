@@ -2,6 +2,8 @@ use crate::app_windows::app_window_snapshot::AppWindowSnapshot;
 use crate::app_windows::form_table::form_of_table;
 use crate::panels::panel_row::RegionLayout;
 
+pub const INTERFACE_STYLE_PATH: &str = "interface.style";
+pub const ICON_SET_PATH: &str = "interface.icon_set";
 pub const SPLASH_SCREEN_PATH: &str = "interface.splash_screen";
 pub const DEVELOPER_EXTRAS_PATH: &str = "interface.developer_extras";
 pub const USER_TOOLTIPS_PATH: &str = "interface.user_tooltips";

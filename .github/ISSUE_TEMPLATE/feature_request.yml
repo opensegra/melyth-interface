@@ -1,0 +1,16 @@
+name: Feature request
+description: Propose one change to the interface.
+labels: ['enhancement']
+body:
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters
+    validations:
+      required: true

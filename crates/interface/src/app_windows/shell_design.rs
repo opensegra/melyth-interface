@@ -260,7 +260,7 @@ mod tests {
             numbers.sizes.window_step,
             f64::from(HEADER_POINTS),
             "the area header strip is 26 points (ED_area_headersize(), \
-             blender/source/blender/editors/screen/area.cc:4034); the shell's step is a different measure and must \
+             melyth/source/melyth/editors/screen/area.cc:4034); the shell's step is a different measure and must \
              not be read as that height"
         );
     }
