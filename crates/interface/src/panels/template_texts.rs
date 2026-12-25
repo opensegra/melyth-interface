@@ -32,6 +32,8 @@ pub enum TemplateText {
     ActiveToolNameKey,
     ActiveToolIconKey,
     ActiveToolIconSpacing,
+    ClipInformationKey,
+    TrackPreviewKey,
     CurvePanels,
     CurveFields,
     NoTextureUsers,
@@ -164,7 +166,7 @@ pub fn template_pairs(text: TemplateText) -> impl Iterator<Item = (&'static str,
 mod tests {
     use super::*;
 
-    const EVERY_TEXT: [TemplateText; 135] = [
+    const EVERY_TEXT: [TemplateText; 137] = [
         TemplateText::DecoratorBlankIcon,
         TemplateText::ListActiveRowIcon,
         TemplateText::ListRowIcon,
@@ -189,6 +191,8 @@ mod tests {
         TemplateText::ActiveToolNameKey,
         TemplateText::ActiveToolIconKey,
         TemplateText::ActiveToolIconSpacing,
+        TemplateText::ClipInformationKey,
+        TemplateText::TrackPreviewKey,
         TemplateText::CurvePanels,
         TemplateText::CurveFields,
         TemplateText::NoTextureUsers,

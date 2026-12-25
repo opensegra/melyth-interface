@@ -9,6 +9,7 @@ use crate::region::animated_action_rows::action_row_request;
 use crate::region::annotation_rows::annotation_request;
 use crate::region::brush_texture_rows::brush_texture_request;
 use crate::region::clip_editor_rows::clip_editor_request;
+use crate::region::clip_marker_rows::clip_marker_request;
 use crate::region::collection_exporter_rows::exporter_request;
 use crate::region::custom_property_reading::custom_property_request;
 use crate::region::live_property_reading::parse_engine_path;
@@ -47,7 +48,8 @@ pub fn property_action_of(
         .or_else(|| brush_texture_request(engine, path, shown))
         .or_else(|| data_block_browse_request(path, shown))
         .or_else(|| text_editor_request(path, shown))
-        .or_else(|| clip_editor_request(path, shown));
+        .or_else(|| clip_editor_request(path, shown))
+        .or_else(|| clip_marker_request(engine, path, shown));
     if mapped.is_some() {
         return mapped;
     }
