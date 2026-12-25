@@ -5851,6 +5851,10 @@ Melyth interface: 38 modules as one library
 | `PanelColumnDrag::sorted_ids` | method | crates/interface/src/panel_column_drag.rs |
 | `PanelColumnDrag::respond` | method | crates/interface/src/panel_column_drag.rs |
 | `sort_panels` | fn | crates/interface/src/panel_column_drag/sorted_panels.rs |
+| `ACTION_FAMILY` | const | crates/interface/src/panels/action_template.rs |
+| `ACTION_SLOT_FAMILY` | const | crates/interface/src/panels/action_template.rs |
+| `action_row_key` | fn | crates/interface/src/panels/action_template.rs |
+| `action_template_rows` | fn | crates/interface/src/panels/action_template.rs |
 | `PanelObjectKind` | enum | crates/interface/src/panels/active_part_panel_context.rs |
 | `ActivePartPanelFacts` | struct | crates/interface/src/panels/active_part_panel_context.rs |
 | `ActivePartPanelStates` | struct | crates/interface/src/panels/active_part_panel_context.rs |
@@ -5888,6 +5892,7 @@ Melyth interface: 38 modules as one library
 | `with_static_templates` | fn | crates/interface/src/panels/data_block_template.rs |
 | `browse_path` | fn | crates/interface/src/panels/data_block_template.rs |
 | `browsed_family_of` | fn | crates/interface/src/panels/data_block_template.rs |
+| `template_key_of` | fn | crates/interface/src/panels/data_block_template.rs |
 | `new_family_of` | fn | crates/interface/src/panels/data_block_template.rs |
 | `unlinked_family_of` | fn | crates/interface/src/panels/data_block_template.rs |
 | `data_block_template` | fn | crates/interface/src/panels/data_block_template.rs |
@@ -6109,6 +6114,7 @@ Melyth interface: 38 modules as one library
 | `PropertiesContent::row_root_of` | method | crates/interface/src/panels/properties_content.rs |
 | `PropertiesContent::bare_path_of` | method | crates/interface/src/panels/properties_content.rs |
 | `PropertiesContent::data_block_name_of` | method | crates/interface/src/panels/properties_content.rs |
+| `PropertiesContent::animated_owner_of` | method | crates/interface/src/panels/properties_content.rs |
 | `PropertiesContent::panel_root_of` | method | crates/interface/src/panels/properties_content.rs |
 | `PropertiesContent::picture_of` | method | crates/interface/src/panels/properties_content.rs |
 | `PropertiesContent::ramp_of` | method | crates/interface/src/panels/properties_content.rs |
@@ -7030,6 +7036,9 @@ Melyth interface: 38 modules as one library
 | `distance_points` | fn | crates/interface/src/reference_editor/reference_view_transform.rs |
 | `segment_point` | fn | crates/interface/src/reference_editor/reference_view_transform.rs |
 | `snapped_to_grid` | fn | crates/interface/src/reference_editor/reference_view_transform.rs |
+| `add_action_rows` | fn | crates/interface/src/region/animated_action_rows.rs |
+| `action_row_request` | fn | crates/interface/src/region/animated_action_rows.rs |
+| `action_row_operator_request` | fn | crates/interface/src/region/animated_action_rows.rs |
 | `AnnotationPanelShown` | struct | crates/interface/src/region/annotation_panel.rs |
 | `side_panel_annotation_content` | fn | crates/interface/src/region/annotation_panel.rs |
 | `annotation_panel_shown` | fn | crates/interface/src/region/annotation_panel.rs |
