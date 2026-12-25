@@ -1884,3 +1884,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22442 | A secondary window takes the session's place while it responds, ticks or paints | [app/melyth.md](app/melyth.md) |
 | D-22443 | Preferences reach the engine and are kept in one file | [app/melyth.md](app/melyth.md) |
 | D-22444 | The System menu, the shown image and linked data-blocks act on what the interface already holds | [app/melyth.md](app/melyth.md) |
+| D-22445 | Import and export show their settings beside the files, and use them | [app/melyth.md](app/melyth.md) |

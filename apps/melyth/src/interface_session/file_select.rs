@@ -28,7 +28,7 @@ impl InterfaceSession {
         let Some(request) = self.melyth.file_select_wanted.take() else { return };
         let Some(panel) = self.panel.as_mut() else { return };
 
-        if begun_file_select(panel, request) {
+        if begun_file_select(panel, request, &self.melyth.used_file_formats) {
             self.panel_refreshed();
         }
     }

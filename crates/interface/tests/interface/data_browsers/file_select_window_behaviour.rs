@@ -329,6 +329,29 @@ fn an_operator_flag_toggles_through_its_typed_command_and_reaches_both_areas() -
 }
 
 #[test]
+fn a_format_setting_changes_the_export_and_restore_defaults_brings_it_back() {
+    let mut state = selecting(FileSelectOperation::Export(FileSelectFormat::Gltf));
+    let set = RegionCommand::SetProperty {
+        field: "file_browser.format.export_format".to_owned().into(),
+        value: ShownValue::Choice("GLTF_SEPARATE".to_owned()),
+        gesture: None,
+    };
+    let starting = state.format_settings.clone();
+    let name_of = |state: &FileBrowserViewState| state.select.as_ref().map(|select| select.filename.clone());
+
+    assert!(starting.is_some());
+    assert_eq!(apply_file_browser_command(&mut state, &set), FileBrowserOutcome::Changed);
+    assert_ne!(state.format_settings, starting);
+    assert!(name_of(&state).is_some_and(|name| name.ends_with(".gltf")));
+
+    let restore = pressed(OperatorId::WM_OPERATOR_DEFAULTS, "");
+
+    assert_eq!(apply_file_browser_command(&mut state, &restore), FileBrowserOutcome::Changed);
+    assert_eq!(state.format_settings, starting);
+    assert!(name_of(&state).is_some_and(|name| name.ends_with(".glb")));
+}
+
+#[test]
 fn the_operator_mode_window_meets_the_draw_and_interaction_budgets() -> TestOutcome {
     let mut atlas = load_system_atlas()?;
     let mut state = selecting(FileSelectOperation::Link);

@@ -1,6 +1,7 @@
 pub mod active_tool_state;
 pub mod asset_browser_view_state;
 pub mod file_browser_view_state;
+pub mod file_format_settings;
 pub mod file_select_operation;
 pub mod hosted_popover;
 pub mod l16_compare_board_state;

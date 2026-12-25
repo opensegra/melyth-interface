@@ -1,3 +1,4 @@
+use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 
 use crate::ffi_editor_snapshots::melyth_text_editors_snapshot::open_text_file;
@@ -16,9 +17,11 @@ use melyth_actions::data::{DataAction, FileAction};
 use melyth_actions::operator_ids::Action;
 use melyth_actions::pipeline::PipelineAction;
 use melyth_engine_session::active_part_request::ActivePartRequest;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_interface::data_browsers::file_browser_region::FileBrowserRegion;
 use melyth_interface::layout::region_frame::RegionType;
 use melyth_interface::region::melyth_region_file_open::FileOpenTarget;
+use melyth_interface::view_state::file_format_settings::FileFormatSettings;
 use melyth_interface::view_state::file_select_operation::{
     FileSelectFormat, FileSelectOperation, FileSelectProperties, FileSelectReply, FileSelectRequest, PROJECT_EXTENSION,
 };
@@ -27,8 +30,12 @@ use melyth_interface::view_state::screen_entry::ScreenEntry;
 const PATH_SEPARATOR: char = '/';
 const PROJECT_FOLDER_PREFIX: &str = "//";
 
-fn started_request(melyth: &MelythEngine, operation: FileSelectOperation) -> FileSelectRequest {
+fn started_request(melyth: &mut MelythEngine, operation: FileSelectOperation) -> FileSelectRequest {
     let mut request = FileSelectRequest::of_operation(operation);
+
+    request.frame_range =
+        melyth.engine.published_snapshot().scene_timing().map(|timing| (timing.frame_start, timing.frame_end));
+
     let Some(document) = melyth.engine.document_path() else { return request };
 
     request.directory = document.parent().map(|parent| parent.display().to_string());
@@ -98,7 +105,11 @@ pub fn asked_linked_block_relocate(melyth: &mut MelythEngine, target: DataBlockK
     melyth.file_select_wanted = Some(request);
 }
 
-pub fn begun_file_select(entry: &mut ScreenEntry, request: FileSelectRequest) -> bool {
+pub fn begun_file_select(
+    entry: &mut ScreenEntry,
+    request: FileSelectRequest,
+    used_formats: &HashMap<&'static str, FileFormatSettings>,
+) -> bool {
     let Some(workspace) = entry.screen.shown_workspace().map(str::to_owned) else { return false };
     let Some(area) =
         entry.screen.every_shown_area_mut().find(|area| area.typed_region::<FileBrowserRegion>().is_some())
@@ -109,7 +120,16 @@ pub fn begun_file_select(entry: &mut ScreenEntry, request: FileSelectRequest) ->
     area.show_region(RegionType::Execute, true);
     area.show_region(RegionType::ToolProps, request.operation.shows_operator_properties());
     area.read_revision = None;
-    entry.hosts.file_browser(&(workspace, area.id)).begin_file_select(request);
+
+    let state = entry.hosts.file_browser(&(workspace, area.id));
+
+    state.begin_file_select(request);
+
+    let used = state.format_settings.as_ref().and_then(|settings| used_formats.get(settings.form_id()));
+
+    if let Some(used) = used {
+        state.show_format_settings(Some(used.clone()));
+    }
 
     true
 }
@@ -119,8 +139,14 @@ pub fn finished_file_select(run: &mut AreaCommandRun<'_>, paths: Vec<String>) {
     let Some(operation) = state.select_operation.clone() else { return };
 
     let properties = state.select_properties;
+    let applied = match state.format_settings.clone() {
+        Some(settings) => {
+            run.melyth.used_file_formats.insert(settings.form_id(), settings.clone());
 
-    let applied = applied_file_select(run.melyth, &operation, &paths, properties);
+            format_action(settings, &paths).is_some_and(|action| applied_action(run.melyth, action))
+        }
+        None => applied_file_select(run.melyth, &operation, &paths, properties),
+    };
 
     run.hosts.file_select_reply = Some(FileSelectReply::Executed { operation, paths, applied });
 }
@@ -194,36 +220,27 @@ fn library_action(
     }
 }
 
-fn import_action(format: FileSelectFormat, paths: Vec<PathBuf>) -> Option<Action> {
-    let file_action = match format {
-        FileSelectFormat::Obj => FileAction::ImportObj { paths, settings: Default::default() },
-        FileSelectFormat::Ply => FileAction::ImportPly { paths, settings: Default::default() },
-        FileSelectFormat::Stl => FileAction::ImportStl { paths, settings: Default::default() },
-        FileSelectFormat::Usd => FileAction::ImportUsd { paths, settings: Default::default() },
-        FileSelectFormat::Alembic => FileAction::ImportAlembic { paths, settings: Default::default() },
-        FileSelectFormat::Fbx => FileAction::ImportFbx { paths, settings: Default::default() },
-        FileSelectFormat::FbxLegacy => FileAction::ImportFbxLegacy { paths, settings: Default::default() },
-        FileSelectFormat::Gltf => FileAction::ImportGltf { paths, settings: Default::default() },
-        FileSelectFormat::MotionCapture => {
-            FileAction::ImportMotionCapture { path: paths.into_iter().next()?, settings: Default::default() }
-        }
-        FileSelectFormat::Svg => FileAction::ImportSvg { paths },
-    };
-
-    Some(Action::File(file_action))
-}
-
-fn export_action(format: FileSelectFormat, path: PathBuf) -> Option<Action> {
-    let file_action = match format {
-        FileSelectFormat::Obj => FileAction::ExportObj { path, settings: Default::default() },
-        FileSelectFormat::Ply => FileAction::ExportPly { path, settings: Default::default() },
-        FileSelectFormat::Stl => FileAction::ExportStl { path, settings: Default::default() },
-        FileSelectFormat::Usd => FileAction::ExportUsd { path, settings: Default::default() },
-        FileSelectFormat::Alembic => FileAction::ExportAlembic { path, settings: Default::default() },
-        FileSelectFormat::Fbx => FileAction::ExportFbx { path, settings: Default::default() },
-        FileSelectFormat::Gltf => FileAction::ExportGltf { path, settings: Default::default() },
-        FileSelectFormat::MotionCapture => FileAction::ExportMotionCapture { path, settings: Default::default() },
-        FileSelectFormat::FbxLegacy | FileSelectFormat::Svg => return None,
+fn format_action(settings: FileFormatSettings, paths: &[String]) -> Option<Action> {
+    let path = PathBuf::from(paths.first()?);
+    let paths: Vec<PathBuf> = paths.iter().map(PathBuf::from).collect();
+    let file_action = match settings {
+        FileFormatSettings::ImportObj(settings) => FileAction::ImportObj { paths, settings },
+        FileFormatSettings::ExportObj(settings) => FileAction::ExportObj { path, settings },
+        FileFormatSettings::ImportStl(settings) => FileAction::ImportStl { paths, settings },
+        FileFormatSettings::ExportStl(settings) => FileAction::ExportStl { path, settings },
+        FileFormatSettings::ImportPly(settings) => FileAction::ImportPly { paths, settings },
+        FileFormatSettings::ExportPly(settings) => FileAction::ExportPly { path, settings },
+        FileFormatSettings::ImportGltf(settings) => FileAction::ImportGltf { paths, settings },
+        FileFormatSettings::ExportGltf(settings) => FileAction::ExportGltf { path, settings },
+        FileFormatSettings::ImportFbx(settings) => FileAction::ImportFbx { paths, settings },
+        FileFormatSettings::ImportFbxLegacy(settings) => FileAction::ImportFbxLegacy { paths, settings },
+        FileFormatSettings::ExportFbx(settings) => FileAction::ExportFbx { path, settings },
+        FileFormatSettings::ImportUsd(settings) => FileAction::ImportUsd { paths, settings },
+        FileFormatSettings::ExportUsd(settings) => FileAction::ExportUsd { path, settings },
+        FileFormatSettings::ImportAlembic(settings) => FileAction::ImportAlembic { paths, settings },
+        FileFormatSettings::ExportAlembic(settings) => FileAction::ExportAlembic { path, settings },
+        FileFormatSettings::ImportMotionCapture(settings) => FileAction::ImportMotionCapture { path, settings },
+        FileFormatSettings::ExportMotionCapture(settings) => FileAction::ExportMotionCapture { path, settings },
     };
 
     Some(Action::File(file_action))
@@ -242,8 +259,12 @@ pub fn file_select_action(
         FileSelectOperation::ImportReferences => {
             Some(Action::Pipeline(PipelineAction::Import { paths: paths.iter().map(PathBuf::from).collect() }))
         }
-        FileSelectOperation::Import(format) => import_action(*format, paths.iter().map(PathBuf::from).collect()),
-        FileSelectOperation::Export(format) => export_action(*format, first),
+        FileSelectOperation::Import(FileSelectFormat::Svg) => {
+            Some(Action::File(FileAction::ImportSvg { paths: paths.iter().map(PathBuf::from).collect() }))
+        }
+        FileSelectOperation::Import(_) | FileSelectOperation::Export(_) => {
+            format_action(FileFormatSettings::of_operation(operation)?, paths)
+        }
         FileSelectOperation::Link
         | FileSelectOperation::Append
         | FileSelectOperation::RelocateLibrary { .. }
