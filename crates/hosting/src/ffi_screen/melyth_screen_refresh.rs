@@ -1,6 +1,7 @@
 use crate::ffi_host::melyth_engine::MelythEngine;
 use crate::part_hosts::part_host::{AreaRefresh, RefreshEnd, WindowBarRefresh, WindowBarShown};
 use crate::part_hosts::part_host_factory::part_host_of;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_interface::popup::asset_shelf_spec::AssetShelfSpec;
 use melyth_interface::popup::melyth_brush_shelf::brush_shelf_content;
 use melyth_interface::popup::melyth_brush_shelf::brush_shelf_spec;
@@ -16,7 +17,7 @@ use melyth_interface::viewport_chrome::default_tool::DefaultToolContext;
 
 fn claim_last_operation(melyth: &mut MelythEngine, screen: &InterfaceScreen, hosts: &mut ScreenHosts, workspace: &str) {
     let snapshot = melyth.engine.published_snapshot();
-    let Some(marker) = snapshot.last_operation.as_ref().map(|last| last.marker) else {
+    let Some(marker) = snapshot.shown_operation().map(|shown| shown.marker) else {
         hosts.last_operation_owner = None;
         return;
     };

@@ -1,4 +1,5 @@
 use crate::layout::region_frame::RegionType;
+use crate::region::path_key_quoting::quoted;
 use crate::screen::area_family::AreaFamily;
 use crate::screen::melyth_screen_tree::screen_editor_of_kind;
 use crate::screen::screen_area_tree::ScreenEditor;
@@ -16,9 +17,8 @@ use melyth_action_values::rigging::property_steps::PropertyStep;
 use melyth_actions::data::DataAction;
 use melyth_actions::keymap::bound_operation::BoundOperation;
 use melyth_actions::operator_ids::Action;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
-use melyth_operators::viewport_operators::paint_masks::paint_mask_mesh_path;
 use melyth_screen_values::screen_layout::editor_kind::EditorKind;
 use melyth_screen_values::screen_layout::object_mode_tools::ObjectModeTools;
 use melyth_screen_values::workspace::space_type_cycling::SpaceTypeCycling;
@@ -229,10 +229,9 @@ pub fn tool_setting_toggle(engine: &EngineSnapshot, bound: &BoundOperation) -> O
 
     let text = match MESH_PAINT_MASKS.contains(field) {
         true => {
-            let project = engine.project();
-            let active_mesh = project.active_part().and_then(|part| project.mesh_of(part));
+            let mesh = engine.object_facts(engine.active_part()?)?.mesh_name?;
 
-            format!("{}.{}", paint_mask_mesh_path(active_mesh.map(|mesh| mesh.name.as_str()))?, field.name())
+            format!("meshes[\"{}\"].{}", quoted(&mesh), field.name())
         }
         false => format!("{TOOL_SETTINGS_PATH}{}", field.name()),
     };

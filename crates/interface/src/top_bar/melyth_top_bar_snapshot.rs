@@ -1,39 +1,34 @@
 use crate::top_bar::top_bar_operation::TopBarOperation;
 use crate::top_bar::top_bar_snapshot::TopBarSnapshot;
+use melyth_action_values::assets::library::data::block_key::DataBlockKind;
+use melyth_action_values::document::scene_data::DEFAULT_VIEW_LAYER_NAME;
 use melyth_actions::data::DataAction;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
-use melyth_screen_values::workspace::workspace_shelf::WorkspaceShelf;
 
 pub fn top_bar_snapshot(engine: &EngineSnapshot) -> TopBarSnapshot {
-    let project = engine.project();
-    let active_scene = project.scenes().get(project.active_scene_index());
+    let view_layers = engine.scene_facts().map(|scene| scene.view_layers).unwrap_or_default();
+    let active_view_layer = view_layers.active.and_then(|index| view_layers.names.get(index)).cloned();
 
     TopBarSnapshot {
-        scenes: project.scenes().iter().map(|scene| scene.name.clone()).collect(),
-        active_scene: active_scene.map(|scene| scene.name.clone()).unwrap_or_default(),
-        scene_pinned: WorkspaceShelf::active_id(&engine.view().workspace_pins)
-            .is_some_and(|workspace| engine.view().workspace_pins.pins_scene(&workspace)),
-        view_layers: active_scene
-            .map(|scene| scene.view_layers.iter().map(|layer| layer.name.clone()).collect())
-            .unwrap_or_default(),
-        active_view_layer: active_scene.map(|scene| scene.active_view_layer_name().to_owned()).unwrap_or_default(),
+        scenes: engine.data_block_rows(DataBlockKind::Scene).into_iter().map(|scene| scene.name).collect(),
+        active_scene: engine.active_scene_name().to_owned(),
+        scene_pinned: engine.scene_is_pinned(),
+        active_view_layer: active_view_layer.unwrap_or_else(|| DEFAULT_VIEW_LAYER_NAME.to_owned()),
+        view_layers: view_layers.names,
         ..TopBarSnapshot::default()
     }
 }
 
 pub fn top_bar_action_of(engine: &EngineSnapshot, operation: &TopBarOperation) -> Option<DataAction> {
-    let project = engine.project();
-
     match operation {
         TopBarOperation::ActivateScene { name } => {
-            let scene = project.scenes().iter().find(|scene| &scene.name == name)?;
+            let scene = engine.data_block_id(DataBlockKind::Scene, name)?;
 
-            Some(DataAction::SetActiveScene { scene: scene.id.0 })
+            Some(DataAction::SetActiveScene { scene })
         }
         TopBarOperation::ActivateViewLayer { name } => {
-            let scene = project.scenes().get(project.active_scene_index())?;
-            let index = scene.view_layers.iter().position(|layer| &layer.name == name)?;
+            let index = engine.scene_facts()?.view_layers.names.iter().position(|layer| layer == name)?;
 
             Some(DataAction::SetActiveViewLayer { index })
         }

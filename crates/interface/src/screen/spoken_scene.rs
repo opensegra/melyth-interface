@@ -1,9 +1,10 @@
 use crate::region::live_property_reading::live_property_of;
 use crate::viewport_chrome::viewport_panels_snapshot::object_path;
-use melyth_document_tools::history::execute::HistoryMarker;
+use melyth_action_values::document::history_marker::HistoryMarker;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
-use melyth_operators::transform_tools::unit_text::length_text;
+use melyth_engine_view::engine_view_core::unit_text::length_text;
 
 const SPOKEN_DIGITS: i32 = 3;
 const NOTHING_ACTIVE: &str = "Nothing is active";
@@ -19,7 +20,7 @@ pub struct SpokenScene {
 
 fn lengths_of(engine: &EngineSnapshot, name: &str, field: &str) -> Option<[String; 3]> {
     let path = object_path(name, field);
-    let units = engine.project.unit_settings();
+    let units = engine.unit_settings();
     let mut lengths = [String::new(), String::new(), String::new()];
 
     for (axis, length) in lengths.iter_mut().enumerate() {
@@ -40,10 +41,9 @@ fn count_words(selected: usize) -> String {
 }
 
 fn scene_words(engine: &EngineSnapshot) -> String {
-    let project = &engine.project;
-    let counted = count_words(project.selected_parts().len());
-    let active = project.active_part().and_then(|part| project.parts().by_id(part));
-    let Some(name) = active.map(|part| part.name.to_string()) else {
+    let counted = count_words(engine.selected_parts().len());
+    let active = engine.active_part().and_then(|part| engine.object_facts(part));
+    let Some(name) = active.map(|part| part.name) else {
         return format!("{NOTHING_ACTIVE}, {counted}");
     };
 
@@ -54,13 +54,9 @@ fn scene_words(engine: &EngineSnapshot) -> String {
 }
 
 pub fn spoken_scene_of(engine: &EngineSnapshot) -> SpokenScene {
-    let action = engine
-        .last_operation
-        .as_ref()
-        .filter(|last| last.marker == engine.undo_marker)
-        .map(|last| last.label.clone().into_owned());
+    let action = engine.shown_operation().filter(|shown| shown.is_current).map(|shown| shown.label.to_owned());
 
-    SpokenScene { marker: engine.undo_marker, action, scene: scene_words(engine) }
+    SpokenScene { marker: engine.history_marker(), action, scene: scene_words(engine) }
 }
 
 #[derive(Debug, Default)]

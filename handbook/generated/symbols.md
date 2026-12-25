@@ -9815,7 +9815,6 @@ Melyth interface: 38 modules as one library
 | `status_hint_of` | fn | crates/interface/src/window_bars/melyth_window_bars_snapshot.rs |
 | `workspace_sidebar_snapshot` | fn | crates/interface/src/window_bars/melyth_window_bars_snapshot.rs |
 | `status_bar_snapshot` | fn | crates/interface/src/window_bars/melyth_window_bars_snapshot.rs |
-| `edit_statistics_of` | fn | crates/interface/src/window_bars/melyth_window_bars_snapshot.rs |
 | `running_job_of` | fn | crates/interface/src/window_bars/melyth_window_bars_snapshot.rs |
 | `knife_status_bar_hints` | fn | crates/interface/src/window_bars/modal_tool_status_hints.rs |
 | `bevel_status_bar_hints` | fn | crates/interface/src/window_bars/modal_tool_status_hints.rs |
