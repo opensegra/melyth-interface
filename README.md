@@ -1,6 +1,6 @@
 # Melyth interface
 
-Melyth is a 3D suite for macOS, written in Rust on its own architecture. This repository holds its app and interface: the windows, editors, panels, menus and tools you see and use. Melyth is in active development, and there is no download yet.
+Melyth is a 3D suite written in Rust on its own architecture. It is not tied to one operating system. This repository holds its app and interface: the windows, editors, panels, menus and tools you see and use. Melyth is in active development, and there is no download yet.
 
 Website: [melyth.opensegra.com](https://melyth.opensegra.com)
 
@@ -19,7 +19,7 @@ cargo test -j 2 -p <crate> --test <program> <filter>
 
 | Folder | What it holds |
 | --- | --- |
-| `apps/melyth` | The macOS app, which starts the engine and opens the windows |
+| `apps/melyth` | The app, which starts the engine and opens the windows. Its window code is written for macOS so far; the crates below have no macOS code |
 | `crates/interface` | The interface tree, components, panels and editors |
 | `crates/interface-orchestrator` | Turns a press or a key into an operation with its values |
 | `crates/interface-draw` | Drawing and text |
