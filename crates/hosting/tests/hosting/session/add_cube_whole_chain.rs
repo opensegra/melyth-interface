@@ -119,9 +119,8 @@ fn reading_tree(
 
 #[test]
 fn a_cube_added_from_the_add_menu_reaches_the_engine_in_one_undo_step_and_only_its_readers_refresh() {
-    prepare_operators(OperatorHost::Melyth, &[]);
-
     connect_application_engine().unwrap_or_else(|error| panic!("the contract matches the engine: {error}"));
+    prepare_operators(OperatorHost::Melyth, &[]);
 
     let mut melyth = MelythEngine::started(started_engine_host(0));
 

@@ -254,20 +254,6 @@ fn hidden_menus_load_one_collapsed_menu_button() {
     assert_eq!(collapsed, 1);
 }
 
-#[test]
-fn a_header_choice_runs_only_when_it_comes_from_a_header_menu() {
-    let operation = clip_press(ClipHeaderOperation::SetView(ClipEditorView::Graph));
-    let chosen = MenuChoice::Region(operation.clone());
-    let picked = MenuChoice::Value("GRAPH".to_owned());
-
-    assert_eq!(
-        header_choice_command("media.header_choices.clip_view", &chosen),
-        Some(RegionCommand::RunOperator { operation })
-    );
-    assert_eq!(header_choice_command("sidebar.menu", &chosen), None);
-    assert_eq!(header_choice_command("media.header_choices.clip_view", &picked), None);
-}
-
 fn laid_once(
     atlas: &mut GlyphAtlas,
     theme: &InterfaceTheme,

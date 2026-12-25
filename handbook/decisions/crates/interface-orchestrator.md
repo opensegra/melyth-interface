@@ -790,3 +790,146 @@
 **Why.** D-12202 (`maker`) holds every function's debug stack frame under 64 KB. Its why and its ratchet stay in D-12202; this entry holds the part the interface repository carries, so each repository keeps its own entry.
 
 **The rule.** On the interface side, `View` holds its viewport behind a box like the render holders, so building a view and moving it never puts a `Viewport` inline in a frame.
+
+## D-11467 · A view that cannot present does no work
+
+**Where:** crates/interface-orchestrator/src/ffi_view/view/set_text_cursor.rs
+
+`View::render` advanced the accumulation and only then asked the surface for a drawable, so a window
+covered by another window — where `get_current_texture` answers `Occluded` and there is nothing to
+present — still paid for a full accumulation step on every turn. The drawable is asked for first now,
+and a view that cannot present returns without touching the accumulation, keeping its tag for when
+the window is shown again.
+
+## D-11490 · Redraws are counted as they are asked for, not as they stand
+
+**Where:** crates/interface-orchestrator/src/ffi_view/view/view_tagged_redraw.rs, apps/melyth/src/host_interaction_timings.rs
+
+The first count of viewport redraws reported how many views were tagged at that moment. A window
+covered by another window cannot present, so its view keeps its tag, and the count sat at one
+whatever was happening — it could not tell a view that is asked to draw ten times a second from one
+that was asked once and has not been able to. `tag_redraw` counts each time it turns a view's tag on,
+and the reply carries that count since the last reset, so the measurement reads the same whether the
+window is in front, behind or covered.
+
+## D-19405 · The view distance through the camera is the free view's
+
+**Where:** crates/interface-orchestrator/src/ffi_view/through_camera.rs, apps/melyth/src/interface_session/twin_digest.rs
+
+Looking through the camera does not change the region's view distance in the reference: `rv3d->dist` keeps the free view's, which is what `RegionView3D.view_distance` reads and what leaving the camera returns to (keymap case 1600: the matrices agree, the distance reads 18.39 in the reference). Melyth's view keeps the free view in `ThroughCamera::own_view` and moves its working camera onto the scene camera, so the distance it reported was the camera's (11.24). `View::view_distance_metres` gives the free view's distance while the view is through the camera and the working camera's otherwise; the twin digest reads it.
+
+**Proved by** `numpad_0_looks_through_the_camera_and_keeps_the_free_view_s_distance` in `apps/melyth/tests/viewport_keymap_runs.rs` and the twin keymap run; no build or test run in the session that wrote it.
+
+## D-20505 · A press in a Grease Pencil paint mode captures the drag and strokes once at the release
+
+**Where:** crates/interface-orchestrator/src/ffi_view/stroke_capture.rs, crates/interface-orchestrator/src/ffi_view/view_grease_pencil_stroke.rs, crates/interface-orchestrator/src/ffi_view/view_sculpt.rs, crates/interface-orchestrator/src/ffi_view/view/view_core.rs, crates/hosting/src/interface_orchestrator/pointer_picks/stroke_brush.rs, crates/hosting/src/interface_orchestrator/pointer_picks.rs, crates/hosting/src/interface_orchestrator/pointer_picks/sculpt_stroke.rs
+
+The reference's `grease_pencil.brush_stroke`, `sculpt_paint`, `vertex_brush_stroke` and `weight_brush_stroke` are
+modal strokes started by a left press in Draw, Sculpt, Vertex Paint and Weight Paint, and `grease_pencil.fill` fills
+at a click. Melyth's engine had each as one typed action over a whole stroke (`GreasePencilPaintAction`), but no
+pointer row reached them, so the presses did nothing. A press now starts a `StrokeCapture` in the view (view state,
+never the engine's) holding the brush kind, the row's mode (Invert for Ctrl and Cmd) and brush toggle (Smooth for
+Shift, Erase for Ctrl in Draw), and every pointer position of the drag; the release applies the one action with the
+view's own projection, which is the one undo step and registers the operator, as the reference's stroke does when it
+ends. Moves and the release reach the capture through the same view routes as a mesh paint stroke. Erase Lasso
+(Ctrl Alt right-drag) and the Trim tool capture their lasso path the same way and apply `EraseLasso` or `StrokeTrim`
+at the release. The Fill tool's press fills at once. The stroke is applied at the release rather than point by point, which keeps the main thread to
+one engine call per stroke; while it is dragged the view draws the captured path as a preview (D-20655).
+
+**Proved by** `a_finished_capture_strokes_with_its_brush_mode_and_toggle_through_every_point`,
+`a_lasso_capture_finishes_as_its_path_in_draw_mode`, `a_stroke_row_s_variant_picks_its_mode_and_brush_toggle` and
+`weight_and_vertex_paint_presses_drive_the_same_stroke_as_a_sculpt_brush`; no build or test run in the session that
+wrote it.
+
+## D-20655 · The Pen and Gradient tools capture their drag, and a captured stroke draws as a preview while it is dragged
+
+**Where:** crates/interface-orchestrator/src/ffi_view/stroke_capture.rs, crates/interface-orchestrator/src/ffi_view/view_grease_pencil_stroke.rs, crates/interface-orchestrator/src/ffi_view/view/new.rs, crates/hosting/src/interface_orchestrator/pointer_picks/stroke_brush.rs, crates/hosting/src/interface_orchestrator/pointer_picks.rs
+
+The "3D View Tool: Edit Grease Pencil, Pen" keymap starts `grease_pencil.pen` at a left press with the row's options
+(a plain press extrudes with vector handles, moves segments, selects and moves points; Shift extrudes with automatic
+handles; Ctrl and Command insert and delete; a double click cycles handle types, `km_3d_view_tool_edit_grease_pencil_pen`),
+and the Gradient tool starts `grease_pencil.texture_gradient`, a gesture whose start and end are the press and the
+release. Melyth answered both presses with an invented gesture at the press (an 8-pixel press, move and release with
+default options for the pen, a 32-pixel line for the gradient), so the result never followed the pointer (keymap
+cases 1801 to 1805 and 1807). Both are now view operators that start a `StrokeCapture` in the view, the same capture
+the paint strokes use (D-20505): the pen with the options its row names (`pen_options_of`), applied at the release
+as one `GreasePencilEditAction::Pen` whose events are the press, each move and the release; the gradient as one
+`TextureGradient` from the first to the last captured point. Moves and the release reach the capture through the
+paint-stroke route, since both operators are among `STROKE_BRUSH_OPERATORS`.
+
+While any capture is held the view draws its path in the tool overlay, each point placed at the 3D cursor's depth,
+so a stroke, lasso, trim, pen drag or gradient shows as it is dragged, as the reference draws its stroke during the
+modal; the stroke itself still lands once, at the release.
+
+**Proved by** `a_pen_drag_presses_moves_and_releases_where_the_pointer_went_and_a_gradient_spans_the_drag` and
+`a_pen_row_s_variant_picks_the_reference_s_press_options`; the drag and the preview are proved by the twin
+re-record; no build or test run in the session that wrote it.
+
+## D-43 · The window surface is sRGB, FIFO, and keeps one frame in flight
+**Where:** crates/interface-orchestrator/src/ffi_view/view.rs
+
+`View::new` picks the first sRGB format the layer offers, and the first format of any kind when
+none is sRGB, and builds its viewport for that format (D-33). It presents with
+`PresentMode::Fifo`. `desired_maximum_frame_latency` is 1, not the default two or three: the
+picture follows the pointer a frame or two sooner, which is what makes orbiting feel attached to
+the hand. (F-9)
+
+## D-44 · The view syncs GPU resources by revision, and drops its images on a new epoch
+**Where:** crates/interface-orchestrator/src/ffi_view/view.rs
+
+Every `render` first brings the GPU resources up to date with the project. When the project's
+revision is the one last synced, nothing is uploaded, so an unchanged frame costs only the draw.
+When the engine's epoch changes, a different project is open and its reference ids may repeat with
+different images, so the view drops every uploaded image and syncs from scratch. (F-9)
+
+## D-46 · Only `ffi` carries `unsafe`, and its safety contract lives in the handbook
+**Where:** crates/interface-orchestrator/src/ffi_view/view.rs
+
+`ffi` is the only crate that does not inherit the workspace's `unsafe_code = "forbid"`: crossing
+into C is what `unsafe` is for (R-3). Each export checks its pointers for null and converts at the
+edge, then calls ordinary safe Rust in the session or the view.
+
+R-14 keeps prose out of source, so the `# Safety` sections that `clippy::missing_safety_doc` asks
+for are not written on the functions. The contract they would carry is in
+handbook/notes/ffi-boundary.md, and `lib.rs` allows that one lint for the crate. It is the only
+`allow` in the crate. (F-9)
+
+## D-2828 · A click within the Motion Threshold of the last one cycles through the objects under it
+**Where:** crates/interface-orchestrator/src/ffi_view/view.rs, crates/screen/src/input/click_motion.rs, crates/interface/src/app_windows/preferences_pages/input_page.rs
+
+The reference remembers the last click (`WM_cursor_test_motion_and_update`, one position for every
+editor) and treats a click within Preferences ▸ Input ▸ Motion Threshold (2 px, Manhattan) of it as
+unmoved. An unmoved click in Object Mode, or any click with X-ray on, takes every object under the
+pointer from its depth-sorted pick-all list and selects the one after the active object when that is
+selected, wrapping, or the nearest otherwise. Melyth keeps the last click in `ClickMotion`, in points,
+and builds the list with the ⌥-click Select Menu's pick (D-865), which is the same pick-all with
+the same 29, 19 and 11 px squares. A moved click without X-ray keeps Melyth's nearest pick. The
+reference's nearest pick also searches those squares, and Melyth's looks only at the pixel under the
+pointer; that difference is older than this layer and is tracked in L11's study sheet.
+
+## D-20653 · F and Shift F open a radial control on the active mode's brush size and strength in the 3D View
+
+**Where:** crates/interface-orchestrator/src/ffi_view/view_brush_radial.rs, crates/interface-orchestrator/src/ffi_view/view/view_core.rs, crates/interface-orchestrator/src/ffi_view/view/new.rs, crates/hosting/src/interface_orchestrator/pointer_picks/brush_radial.rs, crates/hosting/src/interface_orchestrator/pointer_picks.rs, apps/melyth/src/interface_session/tool_modals.rs
+
+The reference binds F and Shift F to `wm.radial_control` in Sculpt, Vertex, Weight and Image Paint and the four
+Grease Pencil brush modes, on the brush's size and strength, or the unified value where the mode shares it
+(`blender_default.py`'s `_template_paint_radial_control`). The control opens at the pointer with the current value
+as its ring, follows the pointer (Shift slow, Control snapping), a left press or Return sets the property and
+registers the operator (`OPTYPE_REGISTER | OPTYPE_BLOCKING`, `wm_operators.cc`), and a right press or Escape leaves
+it as it was. Melyth's viewport bridge had these rows as a `BeginRadialControl` effect, which nothing consumed after
+the connected app was deleted, so F did nothing in the 3D View. `wm.radial_control` is now a view operator: the
+press reads the target from the row's data path (strength when it names `strength`, otherwise size) and the value
+and its property path from the mode (`brush_value_of`: the unified setting when Unified Size or Strength is on,
+otherwise the active brush; the Grease Pencil mode's active brush by name), and holds the radial control in the
+view, which is view state; the application's tool modal follows it, confirms it as one `DataAction::SetProperty`,
+or cancels it, and the view draws its ring in the tool overlay. The maths is the one radial control
+(`RadialControl`, D-20202).
+
+Left, each with its reason: the texture angle and weight rows (Ctrl and Command F), which need the angle kind's
+value reads; confirming registers the property set rather than `wm.radial_control` itself, which needs an
+operation-table entry for the radial control's confirmed value; and the Shift Space asset shelf popover, which
+opens from no route at all (neither the key nor the header's brush selector), so it waits on the popover itself.
+
+**Proved by** `f_reads_the_size_shift_f_the_strength_and_outside_a_paint_mode_nothing`
+(crates/interface-orchestrator/src/ffi_view/view_brush_radial.rs); the modal path is proved by the twin re-record of the F
+and Shift F keymap cases; no build or test run in the session that wrote it.

@@ -240,3 +240,34 @@ crate that defines it.
 nothing, so `use melyth_engine_library as _;` in engine-rpc's tests linked a crate above engine-rpc and
 changed no behaviour (the merge agent ran `object_add_cube_rpc` without it: 1 of 1). The test-only
 upward edge the static-graph gate refused (#2663) is removed rather than listed.
+
+## D-22187 · The control edge answers JSON-RPC on the engine it reaches through the host
+
+**Where:** crates/control/src/control_pump.rs, crates/control/Cargo.toml, architecture.toml
+
+2026-12-25 (#2259). The JSON-RPC edge decodes requests into the engine's own operations (`melyth-engine-rpc`), so it
+needs the engine itself, not the interface's contract. Since the engine host (D-22112) owns the engine, the control
+pump takes it from the host with `hosted_engine_of` once per drain and answers every request on it. `melyth-control`
+therefore depends on `melyth-application` as a normal dependency. The rule: only an edge that speaks the engine's own
+operations (JSON-RPC, MCP) reaches the engine through `hosted_engine_of`; interface code uses the contract.
+
+## D-11439 · The Rust host answers the interface requests the control socket queues
+
+**Where:** crates/control/src/control_pump.rs, apps/melyth/src/host_app_requests.rs, apps/melyth/src/host_application.rs
+
+`melyth_session::app_request` puts every interface action — `ui`, `press`, `ui.set_value`,
+`ui.type_text`, `ui.scroll_control`, `run_operator`, `ui.layout_faults`, `ui.inject_input` — on
+`MelythEngine::app_requests` with a ticket, for the app to answer. The Swift app drained that queue
+through `melyth_control_next_app_request`. The Rust host drained nothing, so every one of those calls
+waited until the client gave up: the interface could not be read or driven from outside at all, and a
+fault could only be found by a person clicking.
+
+The host now drains the queue each turn and answers from the session it already holds. `ui` lists
+every control from the areas' hit targets and the popup stack's, each with its id, role, the action
+behind it, the operator or property it carries, whether it is enabled and its rect. `press` finds the
+control by id, sends a move, press and release at its centre through the same path a click takes, and
+replies with the ids that appeared and disappeared. `ui.layout_faults` reports shared ids, controls
+with no id, controls outside the window and overlapping controls. Every reply carries the route the
+event took, from `InterfaceScreen::route_of`, so a press that does nothing says where it stopped.
+
+An action the host does not answer yet is refused by name at once. Nothing waits.

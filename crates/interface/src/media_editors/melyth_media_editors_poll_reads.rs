@@ -1,15 +1,33 @@
 use std::collections::HashMap;
 
+use melyth_action_values::sequencer::strip::kind::StripKind;
 use melyth_action_values::sequencer::strip::view::{PreviewDisplayMode, SequencerViewType};
 use melyth_action_values::video_editing::clip_editor_kinds::{ClipEditorMode, ClipEditorViewType};
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
-use melyth_screen_values::screen_layout::other_editor::OtherEditor;
 
-use crate::media_editors::melyth_media_editors_sequencer_content::sequence_editor_of;
-use crate::media_editors::melyth_media_editors_sidebar::shows_the_editors_clip;
 use crate::region::live_property::LiveProperty;
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum MediaPollFacts {
+    Clip(ClipPollFacts),
+    Sequencer(SequencerPollFacts),
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ClipPollFacts {
+    pub shows_a_clip: bool,
+    pub view_type: ClipEditorViewType,
+    pub mode: ClipEditorMode,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct SequencerPollFacts {
+    pub view_type: SequencerViewType,
+    pub display_mode: PreviewDisplayMode,
+    pub has_scene: bool,
+    pub has_sequence_editor: bool,
+    pub active_strip: Option<StripKind>,
+}
 
 const UNSHOWN_CLIP_READS: [&str; 6] = [
     "SpaceClipEditor.pivot_point",
@@ -58,12 +76,11 @@ fn display_mode_identifier(display_mode: PreviewDisplayMode) -> &'static str {
     }
 }
 
-fn clip_poll_reads(engine: &EngineSnapshot) -> Vec<(&'static str, ShownValue)> {
-    let clip_editor = &engine.view().clip_editor;
+fn clip_poll_reads(facts: &ClipPollFacts) -> Vec<(&'static str, ShownValue)> {
     let mut reads = vec![
-        ("SpaceClipEditor.clip", ShownValue::Flag(shows_the_editors_clip(engine))),
-        ("SpaceClipEditor.view", choice(clip_view_identifier(clip_editor.view_type))),
-        ("SpaceClipEditor.mode", choice(clip_mode_identifier(clip_editor.mode))),
+        ("SpaceClipEditor.clip", ShownValue::Flag(facts.shows_a_clip)),
+        ("SpaceClipEditor.view", choice(clip_view_identifier(facts.view_type))),
+        ("SpaceClipEditor.mode", choice(clip_mode_identifier(facts.mode))),
     ];
 
     reads.extend(UNSHOWN_CLIP_READS.map(|read| (read, ShownValue::Missing)));
@@ -71,17 +88,14 @@ fn clip_poll_reads(engine: &EngineSnapshot) -> Vec<(&'static str, ShownValue)> {
     reads
 }
 
-fn sequencer_poll_reads(engine: &EngineSnapshot) -> Vec<(&'static str, ShownValue)> {
-    let editor = sequence_editor_of(engine);
-    let view = editor.map_or_else(Default::default, |editor| editor.view);
-    let active_strip = editor.and_then(|editor| editor.active_strip.and_then(|id| editor.strips.by_id(id)));
+fn sequencer_poll_reads(facts: &SequencerPollFacts) -> Vec<(&'static str, ShownValue)> {
     let mut reads = vec![
-        ("SpaceSequenceEditor.view_type", choice(sequencer_view_identifier(view.view_type))),
-        ("SpaceSequenceEditor.display_mode", choice(display_mode_identifier(view.display_mode))),
-        ("context.sequencer_scene", ShownValue::Flag(engine.project().active_scene().is_some())),
-        ("Scene.sequence_editor", ShownValue::Flag(editor.is_some())),
-        ("context.active_strip", ShownValue::Flag(active_strip.is_some())),
-        ("Strip.type", active_strip.map_or(ShownValue::Missing, |strip| choice(strip.kind.identifier()))),
+        ("SpaceSequenceEditor.view_type", choice(sequencer_view_identifier(facts.view_type))),
+        ("SpaceSequenceEditor.display_mode", choice(display_mode_identifier(facts.display_mode))),
+        ("context.sequencer_scene", ShownValue::Flag(facts.has_scene)),
+        ("Scene.sequence_editor", ShownValue::Flag(facts.has_sequence_editor)),
+        ("context.active_strip", ShownValue::Flag(facts.active_strip.is_some())),
+        ("Strip.type", facts.active_strip.map_or(ShownValue::Missing, |kind| choice(kind.identifier()))),
     ];
 
     reads.extend(UNSHOWN_SEQUENCER_READS.map(|read| (read, ShownValue::Missing)));
@@ -89,15 +103,60 @@ fn sequencer_poll_reads(engine: &EngineSnapshot) -> Vec<(&'static str, ShownValu
     reads
 }
 
-pub fn media_poll_reads(engine: &EngineSnapshot, editor: OtherEditor) -> Vec<(&'static str, ShownValue)> {
-    match editor {
-        OtherEditor::Clip => clip_poll_reads(engine),
-        _ => sequencer_poll_reads(engine),
+pub fn media_poll_reads(facts: &MediaPollFacts) -> Vec<(&'static str, ShownValue)> {
+    match facts {
+        MediaPollFacts::Clip(clip) => clip_poll_reads(clip),
+        MediaPollFacts::Sequencer(sequencer) => sequencer_poll_reads(sequencer),
     }
 }
 
-pub fn insert_media_poll_reads(live: &mut HashMap<String, LiveProperty>, engine: &EngineSnapshot, editor: OtherEditor) {
+pub fn insert_media_poll_reads(live: &mut HashMap<String, LiveProperty>, facts: &MediaPollFacts) {
     let unsettable = |shown: ShownValue| LiveProperty { value: shown, control: None, settable: false, arrives: None };
 
-    live.extend(media_poll_reads(engine, editor).into_iter().map(|(path, shown)| (path.to_owned(), unsettable(shown))));
+    live.extend(media_poll_reads(facts).into_iter().map(|(path, shown)| (path.to_owned(), unsettable(shown))));
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn shown_at(facts: &MediaPollFacts, path: &str) -> Option<ShownValue> {
+        media_poll_reads(facts).into_iter().find(|(read, _)| *read == path).map(|(_, shown)| shown)
+    }
+
+    #[test]
+    fn a_sequencer_without_an_active_strip_shows_no_strip_type() {
+        let empty = SequencerPollFacts {
+            view_type: SequencerViewType::Preview,
+            display_mode: PreviewDisplayMode::Waveform,
+            has_scene: true,
+            has_sequence_editor: true,
+            active_strip: None,
+        };
+        let sound = SequencerPollFacts { active_strip: Some(StripKind::Sound), ..empty };
+
+        assert_eq!(shown_at(&MediaPollFacts::Sequencer(empty), "Strip.type"), Some(ShownValue::Missing));
+        assert_eq!(shown_at(&MediaPollFacts::Sequencer(empty), "context.active_strip"), Some(ShownValue::Flag(false)));
+        assert_eq!(
+            shown_at(&MediaPollFacts::Sequencer(sound), "Strip.type"),
+            Some(ShownValue::Choice(StripKind::Sound.identifier().to_owned()))
+        );
+        assert_eq!(
+            shown_at(&MediaPollFacts::Sequencer(sound), "SpaceSequenceEditor.view_type"),
+            Some(ShownValue::Choice("PREVIEW".to_owned()))
+        );
+    }
+
+    #[test]
+    fn a_clip_editor_shows_its_own_mode_and_no_sequencer_values() {
+        let facts = MediaPollFacts::Clip(ClipPollFacts {
+            shows_a_clip: true,
+            view_type: ClipEditorViewType::Graph,
+            mode: ClipEditorMode::Mask,
+        });
+
+        assert_eq!(shown_at(&facts, "SpaceClipEditor.mode"), Some(ShownValue::Choice("MASK".to_owned())));
+        assert_eq!(shown_at(&facts, "SpaceClipEditor.clip"), Some(ShownValue::Flag(true)));
+        assert_eq!(shown_at(&facts, "context.sequencer_scene"), None);
+    }
 }

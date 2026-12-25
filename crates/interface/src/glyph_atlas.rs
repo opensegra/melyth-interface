@@ -10,6 +10,7 @@ pub mod interface_font;
 mod kerning_key;
 pub mod line_metrics;
 mod printable_characters;
+mod stand_in_glyph;
 pub mod text_measure;
 
 use std::collections::HashMap;

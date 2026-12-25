@@ -239,6 +239,9 @@ fn the_magnetic_lasso_toggle_traces_from_the_last_point_to_the_click() -> TestOu
     let target = OutlineTarget { part: 7, reference: 1 };
     let (mut region, mut atlas) =
         region_in("cutOut", ReferenceEditorSnapshot { outline: Some(open_outline()), ..base_snapshot() })?;
+
+    region.respond(&key("n"));
+
     let toggle = region
         .laid_out(&view(), &mut atlas)
         .hits
@@ -253,6 +256,7 @@ fn the_magnetic_lasso_toggle_traces_from_the_last_point_to_the_click() -> TestOu
 
     assert!(region.view_state().traces_magnetically);
 
+    region.respond(&key("n"));
     region.laid_out(&view(), &mut atlas);
 
     let traced = commands(&region.respond(&press(at_pixel(500.0, 400.0), 1)));
@@ -291,6 +295,7 @@ fn an_option_click_places_the_pen_point_on_the_edge_and_refine_is_offered_once_c
     let closed = OutlineShown { closed: true, ..open_outline() };
 
     region.adopt(ReferenceEditorSnapshot { outline: Some(closed), ..base_snapshot() });
+    region.respond(&key("n"));
 
     let refine = region
         .laid_out(&view(), &mut atlas)
@@ -300,7 +305,6 @@ fn an_option_click_places_the_pen_point_on_the_edge_and_refine_is_offered_once_c
         .find(|target| target.control_id == "sidebar.refine_outline")
         .map(|target| RegionPoint { x: target.rect.x + 4.0, y: target.rect.y + 4.0 });
     let Some(refine) = refine else { return Err("a closed outline offers Refine".into()) };
-
 
     let refined = commands(&region.respond(&press(refine, 1)));
     let refined = if refined.is_empty() { commands(&region.respond(&release(refine))) } else { refined };

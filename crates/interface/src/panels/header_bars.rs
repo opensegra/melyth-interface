@@ -11,7 +11,7 @@ use crate::panels::header_menu::HeaderMenu;
 use crate::panels::panel_definition::{PanelDefinition, PanelsById};
 use crate::panels::panel_row::PanelRow;
 use crate::panels::panel_state_context::PanelStateContext;
-use crate::panels::panel_tables::{panels_of_tab, tab_of_panel};
+use crate::panels::panel_tables::{panel_of_tab, panels_of_tab, tab_of_panel};
 use crate::panels::recorded_tables::{RecordedRowKind, recorded_menu};
 use crate::panels::row_look::{BarWidth, RowLook};
 use crate::panels::shown_condition::Condition;
@@ -34,7 +34,7 @@ pub fn header_bar(space: &str, region: &str) -> Option<&'static PanelDefinition>
 }
 
 pub fn header_menus_bar(space: &str, menu: &str) -> Option<&'static PanelDefinition> {
-    panels_of_tab(&header_bar_tab(space, MENUS_REGION)).iter().find(|panel| panel.id == menu)
+    panel_of_tab(&header_bar_tab(space, MENUS_REGION), menu)
 }
 
 pub fn icon_keyed(control_id: &str, icon: &str) -> String {

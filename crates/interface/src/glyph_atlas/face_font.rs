@@ -11,6 +11,7 @@ use ttf_parser::{Face, GlyphId};
 use crate::glyph_atlas::glyph_atlas_error::GlyphAtlasError;
 use crate::glyph_atlas::glyph_size::GlyphSize;
 use crate::glyph_atlas::line_metrics::LineMetrics;
+use crate::glyph_atlas::stand_in_glyph::stand_in_of;
 
 const SAMPLED_BYTES: usize = 65_536;
 const KERNING_FULL_PPEM: i64 = 25;
@@ -161,7 +162,10 @@ impl FaceFont {
     }
 
     pub fn glyph_index(&self, character: char) -> u16 {
-        self.face.glyph_index(character).map_or(0, |glyph| glyph.0)
+        self.face
+            .glyph_index(character)
+            .or_else(|| stand_in_of(character).and_then(|drawn_with| self.face.glyph_index(drawn_with)))
+            .map_or(0, |glyph| glyph.0)
     }
 
     pub fn kerning_26_6(&self, left_glyph: u16, right_glyph: u16, size: GlyphSize) -> i64 {

@@ -3,6 +3,7 @@ use std::collections::HashMap;
 use crate::animation_editors::animation_snapshot::FrameRange;
 use crate::glyph_atlas::text_measure::TextMeasure;
 use crate::hit_path::hit_list::{HitAction, HitTarget, WidgetId};
+use crate::hit_path::menu_choice::MenuChoice;
 use crate::hit_path::pressed_operation::PressedOperation;
 use crate::hit_path::region_event::{KeyModifiers, LogicalPointerButton, RegionCommand, RegionEvent, RegionReply};
 use crate::layout::default_theme::default_theme;
@@ -28,7 +29,7 @@ use crate::media_editors::media_editor_snapshot::{
     FrameTiming, MediaContent, MediaEditor, MediaEditorSnapshot, SequencerStrip,
 };
 use crate::media_editors::media_geometry::{CHANNEL_HEIGHT_POINTS, MediaGeometry};
-use crate::media_editors::media_header_rows::{HEADER_CHOICES_PREFIX, header_choice_command, lay_out_header};
+use crate::media_editors::media_header_rows::lay_out_header;
 use crate::media_editors::media_painter::MediaPainter;
 use crate::media_editors::media_widget_press::MediaWidgetPress;
 use crate::media_editors::sequencer_key_bindings::{
@@ -90,8 +91,8 @@ impl Default for MediaEditorRegion {
     }
 }
 
-fn run_operator(reply: &mut RegionReply, operator: &MediaEditorOperator) {
-    reply.commands.push(RegionCommand::RunOperator { operation: operator.clone().into() });
+fn run_operator(reply: &mut RegionReply, operation: PressedOperation) {
+    reply.commands.push(RegionCommand::RunOperator { operation });
     reply.redraw = true;
 }
 
@@ -493,9 +494,8 @@ impl MediaEditorRegion {
                 self.zoom(*point, ZOOM_SCROLL_PER_DOUBLING * (1.0 + *scale_delta).ln(), &geometry, &mut reply)
             }
             RegionEvent::Magnified { .. } => {}
-            RegionEvent::MenuChosen { control_id, choice } if control_id.starts_with(HEADER_CHOICES_PREFIX) => {
-                reply.commands.extend(header_choice_command(control_id, choice));
-                reply.redraw = true;
+            RegionEvent::MenuChosen { choice: MenuChoice::Region(operation), .. } => {
+                run_operator(&mut reply, operation.clone())
             }
             RegionEvent::ColourChosen { .. }
             | RegionEvent::KeyPressed { .. }
@@ -584,10 +584,7 @@ impl MediaEditorRegion {
 
                 reply.commands.push(RegionCommand::OpenOperationMenu { control_id: menu.id(), choices, below });
             }
-            Some((_, true, operation)) => {
-                reply.commands.push(RegionCommand::RunOperator { operation });
-                reply.redraw = true;
-            }
+            Some((_, true, operation)) => run_operator(reply, operation),
             Some(_) => {}
             None if geometry.scrub_strip.contains(point) => self.begin_scrub(point, geometry, reply),
             None if geometry.rows.contains(point) && in_strips => self.gesture = Some(PointerGesture::BackgroundPress),
@@ -612,10 +609,7 @@ impl MediaEditorRegion {
         match key_operation {
             SequencerKeyOperation::DrawPreviewBorder => self.begin_preview_border(geometry, reply),
             SequencerKeyOperation::Navigate(navigation) => self.run_view_navigation(navigation, geometry, reply),
-            SequencerKeyOperation::Run(operation) => {
-                reply.commands.push(RegionCommand::RunOperator { operation });
-                reply.redraw = true;
-            }
+            SequencerKeyOperation::Run(operation) => run_operator(reply, operation),
         }
     }
 
@@ -698,7 +692,7 @@ impl MediaEditorRegion {
         let was_selected = strip.selected;
 
         if !was_selected || extend {
-            run_operator(reply, &MediaEditorOperator::SelectStrip { strip: strip_id.clone(), extend });
+            run_operator(reply, MediaEditorOperator::SelectStrip { strip: strip_id.clone(), extend }.into());
         }
 
         let offset =
@@ -812,11 +806,11 @@ impl MediaEditorRegion {
                 if dragging && (offset.frames != 0 || offset.channels != 0) && self.moves_a_strip(&offset) {
                     let operator = MediaEditorOperator::MoveStrips { frames: offset.frames, channels: offset.channels };
 
-                    run_operator(reply, &operator);
+                    run_operator(reply, operator.into());
                 } else if !dragging && was_selected && !extend {
                     run_operator(
                         reply,
-                        &MediaEditorOperator::SelectStrip { strip: offset.pressed_strip, extend: false },
+                        MediaEditorOperator::SelectStrip { strip: offset.pressed_strip, extend: false }.into(),
                     );
                 }
 
@@ -825,14 +819,14 @@ impl MediaEditorRegion {
             }
             PointerGesture::BackgroundPress => {
                 if self.target_at(point).is_none() {
-                    run_operator(reply, &MediaEditorOperator::DeselectAllStrips);
+                    run_operator(reply, MediaEditorOperator::DeselectAllStrips.into());
                 }
             }
             PointerGesture::Widget { widget, press } => {
                 if self.target_at(point).is_some_and(|target| target.widget == widget) {
                     self.choose_local(&press);
                     if let Some(operator) = self.channel_operator_of(&press) {
-                        run_operator(reply, &operator);
+                        run_operator(reply, operator.into());
                     }
                 }
 
