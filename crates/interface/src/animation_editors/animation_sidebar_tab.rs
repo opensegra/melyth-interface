@@ -6,17 +6,22 @@ const TAB_CONTROL_PREFIX: &str = "animation_editors_sidebar_tab:";
 pub enum AnimationSidebarTab {
     FCurve,
     Drivers,
+    EditedAction,
+    Strip,
     Modifiers,
     View,
 }
 
 impl AnimationSidebarTab {
-    pub const ALL: [AnimationSidebarTab; 4] = [Self::FCurve, Self::Drivers, Self::Modifiers, Self::View];
+    pub const ALL: [AnimationSidebarTab; 6] =
+        [Self::FCurve, Self::Drivers, Self::EditedAction, Self::Strip, Self::Modifiers, Self::View];
 
     pub fn title(self) -> &'static str {
         match self {
             Self::FCurve => "F-Curve",
             Self::Drivers => "Drivers",
+            Self::EditedAction => "Edited Action",
+            Self::Strip => "Strip",
             Self::Modifiers => "Modifiers",
             Self::View => "View",
         }
@@ -38,7 +43,8 @@ impl AnimationSidebarTab {
         match editor {
             AnimationEditorKind::Graph => Some(Self::FCurve),
             AnimationEditorKind::Drivers => Some(Self::Drivers),
-            AnimationEditorKind::DopeSheet | AnimationEditorKind::NonlinearAnimation => None,
+            AnimationEditorKind::NonlinearAnimation => Some(Self::Strip),
+            AnimationEditorKind::DopeSheet => None,
         }
     }
 }
@@ -57,11 +63,15 @@ mod tests {
     }
 
     #[test]
-    fn only_the_graph_and_drivers_editors_open_on_a_tab() {
+    fn every_editor_but_the_dope_sheet_opens_on_a_tab() {
         assert_eq!(AnimationSidebarTab::opening_tab_of(AnimationEditorKind::Graph), Some(AnimationSidebarTab::FCurve));
         assert_eq!(
             AnimationSidebarTab::opening_tab_of(AnimationEditorKind::Drivers),
             Some(AnimationSidebarTab::Drivers)
+        );
+        assert_eq!(
+            AnimationSidebarTab::opening_tab_of(AnimationEditorKind::NonlinearAnimation),
+            Some(AnimationSidebarTab::Strip)
         );
         assert_eq!(AnimationSidebarTab::opening_tab_of(AnimationEditorKind::DopeSheet), None);
     }

@@ -1,4 +1,5 @@
 use crate::animation_editors::animation_editor_kind::AnimationEditorKind;
+use crate::animation_editors::animation_editor_paths::NO_ACTION;
 use crate::animation_editors::editor_property::{ActionRangeField, AnimDataField, StripField};
 use crate::animation_editors::melyth_animation_editors_edits::edit_action_plan;
 use crate::animation_editors::melyth_animation_editors_edits::{
@@ -13,13 +14,14 @@ use crate::animation_editors::melyth_animation_editors_engine::named_of;
 use crate::animation_editors::melyth_animation_editors_engine::number_of;
 use crate::animation_editors::melyth_animation_editors_engine::text_of;
 use crate::animation_editors::melyth_animation_editors_sidebar::action_range_of;
-use melyth_actions::press_plan::PressPlan;
-use melyth_actions::actions_animation::AnimationAction;
-use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
-use melyth_action_values::rigging::animation_area::marker_target::MarkerTarget;
 use melyth_action_values::animation_core_values::marker_operations::ActionOperation;
+use melyth_action_values::rigging::animation_area::marker_target::MarkerTarget;
+use melyth_action_values::rigging::drivers::action::SlotHandle;
+use melyth_actions::actions_animation::AnimationAction;
+use melyth_actions::press_plan::PressPlan;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
+use melyth_foundation::interface_draw_list::shown_value::ShownValue;
+use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 pub fn change_active_curve_plan(
     engine: &EngineSnapshot,
@@ -42,21 +44,38 @@ pub fn change_active_strip_plan(engine: &EngineSnapshot, edit: &StripEdit<'_>) -
     match edit {
         StripEdit::Field(field, shown) => match field {
             StripField::Name => edited.name = text_of(shown)?.to_owned(),
-            StripField::Start => edited.start = number_of(shown)?.min(strip.end - SMALLEST_STRIP_LENGTH_FRAMES),
+            StripField::Start => {
+                edited.start = number_of(shown)?;
+                edited.end = edited.start + strip.length();
+            }
             StripField::End => edited.end = number_of(shown)?.max(strip.start + SMALLEST_STRIP_LENGTH_FRAMES),
             StripField::Extend => edited.extend = named_of(text_of(shown)?)?,
             StripField::Blend => edited.blend = named_of(text_of(shown)?)?,
-            StripField::BlendIn => edited.blend_in = number_of(shown)?,
-            StripField::BlendOut => edited.blend_out = number_of(shown)?,
+            StripField::BlendIn => edited.blend_in = number_of(shown)?.max(0.0),
+            StripField::BlendOut => edited.blend_out = number_of(shown)?.max(0.0),
             StripField::AutoBlend => edited.auto_blend = flag_of(shown)?,
             StripField::Reversed => edited.reversed = flag_of(shown)?,
             StripField::CyclicTime => edited.cyclic_time = flag_of(shown)?,
             StripField::Inertial => edited.inertial = flag_of(shown)?,
-            StripField::Influence => edited.influence = number_of(shown)?,
+            StripField::Influence => edited.influence = number_of(shown)?.clamp(0.0, 1.0),
             StripField::AnimatedInfluence => edited.animated_influence = flag_of(shown)?,
             StripField::Repeat => edited.repeat = number_of(shown)?,
             StripField::Scale => edited.scale = number_of(shown)?,
+            StripField::Muted => edited.muted = flag_of(shown)?,
+            StripField::AnimatedTime => edited.animated_time = flag_of(shown)?,
+            StripField::StripTime => edited.strip_time = Some(number_of(shown)?),
+            StripField::Action => {
+                edited.action = match text_of(shown)? {
+                    NO_ACTION => None,
+                    identifier => Some(action_of_identifier(identifier)?),
+                }
+            }
+            StripField::Slot => edited.slot = Some(SlotHandle(text_of(shown)?.parse().ok()?)),
+            StripField::ActionStart => edited.action_start = number_of(shown)?.min(strip.action_end),
+            StripField::ActionEnd => edited.action_end = number_of(shown)?.max(strip.action_start),
+            StripField::SyncLength => edited.sync_length = flag_of(shown)?,
         },
+        StripEdit::UnassignSlot => edited.slot = None,
         StripEdit::Modifier(index, setting, shown) => {
             edited.modifiers = edited_modifiers(&strip.modifiers, *index, setting, shown)?;
         }
@@ -68,11 +87,14 @@ pub fn change_active_strip_plan(engine: &EngineSnapshot, edit: &StripEdit<'_>) -
 
 pub fn change_action_range_plan(
     engine: &EngineSnapshot,
+    kind: AnimationEditorKind,
     field: ActionRangeField,
     shown: &ShownValue,
 ) -> Option<PressPlan> {
-    let (_, animation) = engine.active_owner_animation()?;
-    let action_id = animation?.action?;
+    let action_id = match kind {
+        AnimationEditorKind::NonlinearAnimation => engine.active_nla_strip()?.1.action?,
+        _ => engine.active_owner_animation()?.1?.action?,
+    };
     let range = action_range_of(engine, action_id)?;
 
     let (manual, start, end, cyclic) = match field {

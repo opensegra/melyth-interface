@@ -1,6 +1,9 @@
 use crate::animation_editors::animation_editor_kind::AnimationEditorKind;
 use crate::animation_editors::animation_sidebar_tab::AnimationSidebarTab;
-use crate::animation_editors::sidebar_cards::{CURVE_MODIFIERS_PANEL, DRIVEN_PROPERTY_PANEL, DRIVERS_PANEL};
+use crate::animation_editors::sidebar_cards::{
+    ANIM_DATA_PANEL, CURVE_MODIFIERS_PANEL, DRIVEN_PROPERTY_PANEL, DRIVERS_PANEL, STRIP_MODIFIERS_PANEL,
+    STRIP_TAB_PANELS,
+};
 use crate::animation_editors::sidebar_tables::VIEW_PANEL;
 use crate::panels::panel_row::PanelLayout;
 
@@ -13,8 +16,10 @@ pub fn tab_of_panel(panel_id: &str) -> Option<AnimationSidebarTab> {
     match panel_id {
         CURVE_PANEL | KEY_PANEL => Some(AnimationSidebarTab::FCurve),
         DRIVEN_PROPERTY_PANEL | DRIVERS_PANEL => Some(AnimationSidebarTab::Drivers),
-        CURVE_MODIFIERS_PANEL => Some(AnimationSidebarTab::Modifiers),
+        ANIM_DATA_PANEL => Some(AnimationSidebarTab::EditedAction),
+        CURVE_MODIFIERS_PANEL | STRIP_MODIFIERS_PANEL => Some(AnimationSidebarTab::Modifiers),
         VIEW_PANEL => Some(AnimationSidebarTab::View),
+        strip_panel if STRIP_TAB_PANELS.contains(&strip_panel) => Some(AnimationSidebarTab::Strip),
         _ => None,
     }
 }
@@ -44,11 +49,8 @@ pub fn shown_tabs_of(
         .into_iter()
         .filter(|tab| panels.iter().any(|panel| tab_of_panel(&panel.id) == Some(*tab)))
         .collect();
-    let active = [wanted, Some(opening)]
-        .into_iter()
-        .flatten()
-        .find(|tab| tabs.contains(tab))
-        .or_else(|| tabs.first().copied());
+    let active =
+        [wanted, Some(opening)].into_iter().flatten().find(|tab| tabs.contains(tab)).or_else(|| tabs.first().copied());
 
     ShownSidebarTabs { tabs, active }
 }
@@ -123,7 +125,7 @@ mod tests {
     }
 
     #[test]
-    fn the_dope_sheet_and_nla_sidebars_have_no_tabs_and_keep_every_panel() {
+    fn the_dope_sheet_sidebar_has_no_tabs_and_keeps_every_panel() {
         let shown = shown_tabs_of(AnimationEditorKind::DopeSheet, &graph_panels(), None);
 
         assert!(shown.tabs.is_empty() && !shown.draws_tab_strip());

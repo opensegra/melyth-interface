@@ -1,18 +1,23 @@
 use std::collections::BTreeSet;
 
+use melyth_action_values::rigging::anim_data::NlaStripKind;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_interface_draw::point_rect::RegionPoint;
 use melyth_interface::animation_editors::animation_editor_kind::AnimationEditorKind;
 use melyth_interface::animation_editors::animation_editor_paths::{
     ACTION_CYCLIC, ACTION_END, ACTION_MANUAL_RANGE, ACTION_START, CURSOR_FRAME, CURSOR_VALUE, SHOW_CURSOR, SLOT_NAME,
-    STRIP_INERTIAL,
+    STRIP_ACTION, STRIP_INERTIAL, STRIP_INFLUENCE, STRIP_SLOT, STRIP_TIME,
 };
 use melyth_interface::animation_editors::animation_editors_region::AnimationEditorsRegion;
 use melyth_interface::animation_editors::animation_sidebar_tab::AnimationSidebarTab;
 use melyth_interface::animation_editors::animation_snapshot::{AnimationEditorsSnapshot, FrameRange};
 use melyth_interface::animation_editors::editor_property::{ActionRangeField, EditorProperty, StripField};
-use melyth_interface::animation_editors::sidebar_facts::{ActionRangeFacts, ActiveStripFacts, SlotFacts};
-use melyth_interface::animation_editors::sidebar_layout::{STRIP_PANEL, sidebar_content_of};
+use melyth_interface::animation_editors::sidebar_cards::{
+    ACTION_CLIP_PANEL, ANIM_DATA_PANEL, STRIP_ACTION_PANEL, STRIP_MODIFIERS_PANEL, STRIP_NAME_PANEL, STRIP_PANEL,
+};
+use melyth_interface::animation_editors::sidebar_facts::{
+    ActionRangeFacts, ActiveStripFacts, AnimDataFacts, SlotFacts,
+};
+use melyth_interface::animation_editors::sidebar_layout::sidebar_content_of;
 use melyth_interface::animation_editors::sidebar_tables::{
     ACTION_PANEL, ACTION_PROPERTIES_PANEL, DOPE_SHEET_ACTION_TAB, GRAPH_VIEW_TAB, SLOT_PANEL, SidebarTables, VIEW_PANEL,
 };
@@ -21,6 +26,7 @@ use melyth_interface::hit_path::region_event::{KeyModifiers, LogicalPointerButto
 use melyth_interface::layout::region_view::RegionView;
 use melyth_interface::panels::panel_row::{PanelLayout, PanelRow};
 use melyth_interface::panels::recorded_tables::{RecordedRowKind, recorded_panels_of_tab};
+use melyth_interface_draw::point_rect::RegionPoint;
 
 const SYSTEM_FONT_PATH: &str = "/System/Library/Fonts/SFNS.ttf";
 const REGION_VIEW: RegionView = RegionView { width_points: 1200.0, height_points: 600.0, scroll_y_points: 0.0 };
@@ -266,4 +272,124 @@ fn the_strip_panel_shows_the_inertial_transition_toggle_only_for_a_transition_st
     assert!(clip_rows.iter().all(|(path, _)| path != STRIP_INERTIAL), "a clip has no inertial toggle: {clip_rows:?}");
     assert_eq!(clip_shown, None);
     assert_eq!(EditorProperty::of_path(STRIP_INERTIAL), Some(EditorProperty::Strip(StripField::Inertial)));
+}
+
+fn nla_with_strip(strip: ActiveStripFacts) -> AnimationEditorsSnapshot {
+    let mut snapshot = dope_sheet_with_action();
+
+    if strip.kind != NlaStripKind::Clip {
+        snapshot.sidebar.action_range = None;
+    }
+
+    snapshot.sidebar.active_strip = Some(strip);
+
+    snapshot
+}
+
+fn nla_panels(
+    snapshot: &AnimationEditorsSnapshot,
+    toggled: &BTreeSet<String>,
+    tab: AnimationSidebarTab,
+) -> Vec<PanelLayout> {
+    let tables = SidebarTables::of_editor(AnimationEditorKind::NonlinearAnimation);
+
+    sidebar_content_of(AnimationEditorKind::NonlinearAnimation, snapshot, toggled, &tables, Some(tab))
+        .layout
+        .panels
+        .into_vec()
+}
+
+fn ids_of(panels: &[PanelLayout]) -> Vec<&str> {
+    panels.iter().map(|panel| panel.id.as_str()).collect()
+}
+
+#[test]
+fn the_nla_strip_tab_shows_the_panels_its_strip_type_has() {
+    let shown = |kind: NlaStripKind| {
+        let snapshot = nla_with_strip(ActiveStripFacts { kind, ..Default::default() });
+
+        nla_panels(&snapshot, &BTreeSet::new(), AnimationSidebarTab::Strip)
+    };
+    let clip = shown(NlaStripKind::Clip);
+    let sound = shown(NlaStripKind::Sound);
+
+    assert_eq!(ids_of(&clip), [STRIP_NAME_PANEL, STRIP_PANEL, ACTION_CLIP_PANEL, STRIP_ACTION_PANEL]);
+    assert_eq!(ids_of(&clip[1].children), ["NLA_PT_evaluation", "NLA_PT_animated_strip_time"]);
+    assert_eq!(ids_of(&shown(NlaStripKind::Meta)), [STRIP_NAME_PANEL, STRIP_PANEL]);
+    assert_eq!(ids_of(&sound), [STRIP_NAME_PANEL, STRIP_PANEL]);
+    assert!(sound[1].children.is_empty());
+    assert_eq!(panel_properties(&sound[1]).len(), 2, "a sound strip has only its extent");
+}
+
+#[test]
+fn the_nla_tabs_follow_the_active_strip() {
+    let clip = nla_with_strip(ActiveStripFacts::default());
+    let mut without_strip = AnimationEditorsSnapshot::default();
+
+    without_strip.sidebar.anim_data = Some(AnimDataFacts::default());
+
+    assert_eq!(ids_of(&nla_panels(&clip, &BTreeSet::new(), AnimationSidebarTab::Modifiers)), [STRIP_MODIFIERS_PANEL]);
+    assert_eq!(
+        ids_of(&nla_panels(&without_strip, &BTreeSet::new(), AnimationSidebarTab::Strip)),
+        [ANIM_DATA_PANEL],
+        "without a strip the Edited Action tab is the only one"
+    );
+}
+
+#[test]
+fn a_strips_child_panels_start_closed_and_open_when_toggled() {
+    let clip = nla_with_strip(ActiveStripFacts::default());
+    let toggled = BTreeSet::from(["NLA_PT_evaluation".to_owned(), ACTION_CLIP_PANEL.to_owned()]);
+    let closed = |toggled: &BTreeSet<String>| {
+        let panels = nla_panels(&clip, toggled, AnimationSidebarTab::Strip);
+
+        [panels[1].closed, panels[1].children[0].closed, panels[1].children[1].closed, panels[2].closed]
+    };
+
+    assert_eq!(closed(&BTreeSet::new()), [false, true, true, true]);
+    assert_eq!(closed(&toggled), [false, false, true, false]);
+}
+
+#[test]
+fn influence_and_strip_time_are_editable_only_while_they_are_animated() {
+    let editable = |animated: bool| {
+        let strip =
+            ActiveStripFacts { animated_influence: animated, animated_time: animated, ..ActiveStripFacts::default() };
+        let panels = nla_panels(&nla_with_strip(strip), &BTreeSet::new(), AnimationSidebarTab::Strip);
+
+        panels[1]
+            .children
+            .iter()
+            .flat_map(|panel| &panel.body)
+            .map(|row| match row {
+                PanelRow::Property { field, enabled, .. } => (field.path().to_owned(), *enabled),
+                other => panic!("{other:?} is not a setting"),
+            })
+            .collect::<Vec<_>>()
+    };
+
+    for animated in [false, true] {
+        assert_eq!(editable(animated), [(STRIP_INFLUENCE.to_owned(), animated), (STRIP_TIME.to_owned(), animated)]);
+    }
+}
+
+#[test]
+fn the_action_clip_panel_offers_a_slot_only_with_an_action_and_locks_while_tweaking() {
+    let action_rows = |snapshot: &AnimationEditorsSnapshot| {
+        let panels = nla_panels(snapshot, &BTreeSet::new(), AnimationSidebarTab::Strip);
+
+        panels.into_iter().find(|panel| panel.id == ACTION_CLIP_PANEL).unwrap_or_else(|| panic!("no Action Clip"))
+    };
+    let locked = nla_with_strip(ActiveStripFacts { action_locked: true, ..Default::default() });
+    let mut empty = nla_with_strip(ActiveStripFacts::default());
+
+    empty.sidebar.action_range = None;
+
+    let has_slot = |panel: &PanelLayout| panel_properties(panel).iter().any(|(path, _)| path == STRIP_SLOT);
+
+    assert!(has_slot(&action_rows(&locked)) && !has_slot(&action_rows(&empty)));
+    assert!(matches!(
+        &action_rows(&locked).body[0],
+        PanelRow::Property { field, enabled: false, .. } if field.path() == STRIP_ACTION
+    ));
 }

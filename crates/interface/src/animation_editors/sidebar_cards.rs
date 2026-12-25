@@ -1,20 +1,23 @@
 use std::collections::{BTreeSet, HashMap};
 
+use melyth_action_values::rigging::anim_data::NlaStripKind;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface_draw::layout_tree::ChoiceOption;
 
 use crate::animation_editors::animation_command::AnimationEditorCommand;
 use crate::animation_editors::animation_editor_kind::AnimationEditorKind;
 use crate::animation_editors::animation_editor_paths::{
-    ADD_CURVE_MODIFIER, ADD_STRIP_MODIFIER, ANIM_DATA_BLEND, ANIM_DATA_EXTEND, ANIM_DATA_INFLUENCE, ASSIGNED_ACTION,
-    CURVE_COLOUR_MODE, CURVE_INDEX, CURVE_PATH, CURVE_SMOOTHING, DRIVER_EXPRESSION, DRIVER_KIND, DRIVER_USE_SELF,
-    KEY_EASING, KEY_FRAME, KEY_INTERPOLATION, KEY_LEFT_FRAME, KEY_LEFT_HANDLE, KEY_LEFT_VALUE, KEY_RIGHT_FRAME,
-    KEY_RIGHT_HANDLE, KEY_RIGHT_VALUE, KEY_VALUE, STRIP_ANIMATED_INFLUENCE, STRIP_AUTO_BLEND, STRIP_BLEND,
-    STRIP_BLEND_IN, STRIP_BLEND_OUT, STRIP_CYCLIC_TIME, STRIP_END, STRIP_EXTEND, STRIP_INERTIAL, STRIP_INFLUENCE,
-    STRIP_NAME, STRIP_REPEAT, STRIP_REVERSED, STRIP_SCALE, STRIP_START,
+    ACTION_CYCLIC, ACTION_END, ACTION_MANUAL_RANGE, ACTION_START, ADD_CURVE_MODIFIER, ADD_STRIP_MODIFIER,
+    ANIM_DATA_BLEND, ANIM_DATA_EXTEND, ANIM_DATA_INFLUENCE, ASSIGNED_ACTION, CURVE_COLOUR_MODE, CURVE_INDEX,
+    CURVE_PATH, CURVE_SMOOTHING, DRIVER_EXPRESSION, DRIVER_KIND, DRIVER_USE_SELF, KEY_EASING, KEY_FRAME,
+    KEY_INTERPOLATION, KEY_LEFT_FRAME, KEY_LEFT_HANDLE, KEY_LEFT_VALUE, KEY_RIGHT_FRAME, KEY_RIGHT_HANDLE,
+    KEY_RIGHT_VALUE, KEY_VALUE, NO_ACTION, STRIP_ACTION, STRIP_ACTION_END, STRIP_ACTION_START,
+    STRIP_ANIMATED_INFLUENCE, STRIP_ANIMATED_TIME, STRIP_AUTO_BLEND, STRIP_BLEND, STRIP_BLEND_IN, STRIP_BLEND_OUT,
+    STRIP_CYCLIC_TIME, STRIP_END, STRIP_EXTEND, STRIP_INERTIAL, STRIP_INFLUENCE, STRIP_MUTED, STRIP_NAME, STRIP_REPEAT,
+    STRIP_REVERSED, STRIP_SCALE, STRIP_SLOT, STRIP_START, STRIP_SYNC_LENGTH, STRIP_TIME,
 };
 use crate::animation_editors::editor_field_path::{DriverTargetSetting, FieldPath, ModifierOwner, ModifierSetting};
-use crate::animation_editors::sidebar_facts::{FieldRow, FieldShown, ModifierCard, SidebarFacts};
+use crate::animation_editors::sidebar_facts::{ActiveStripFacts, FieldRow, FieldShown, ModifierCard, SidebarFacts};
 use crate::app_windows::app_window_snapshot::{AppWindowSnapshot, ListedEntry};
 use crate::app_windows::form_table::form_of_table;
 use crate::hit_path::pressed_operation::PressedOperation;
@@ -23,6 +26,13 @@ use crate::panels::panel_row::PanelLayout;
 pub const CURVE_MODIFIERS_PANEL: &str = "GRAPH_PT_modifiers";
 pub const DRIVEN_PROPERTY_PANEL: &str = "GRAPH_PT_driven_property";
 pub const DRIVERS_PANEL: &str = "GRAPH_PT_drivers";
+pub const ANIM_DATA_PANEL: &str = "NLA_PT_animdata";
+pub const STRIP_NAME_PANEL: &str = "NLA_PT_stripname";
+pub const STRIP_PANEL: &str = "NLA_PT_properties";
+pub const ACTION_CLIP_PANEL: &str = "NLA_PT_actionclip";
+pub const STRIP_ACTION_PANEL: &str = "NLA_PT_action";
+pub const STRIP_MODIFIERS_PANEL: &str = "NLA_PT_modifiers";
+pub const STRIP_TAB_PANELS: [&str; 4] = [STRIP_NAME_PANEL, STRIP_PANEL, ACTION_CLIP_PANEL, STRIP_ACTION_PANEL];
 
 const SIDEBAR_FORM: &str = include_str!("../../data/interface/forms/editor_animation_sidebar.tsv");
 const SHOWN: &str = "1";
@@ -41,7 +51,16 @@ const CURVE_NAME: &str = "curve.name";
 const KEY_SHOWN: &str = "key.shown";
 const KEY_USES_EASING: &str = "key.easing";
 const ANIM_DATA_SHOWN: &str = "anim_data.shown";
+const ANIM_DATA_HIDDEN: &str = "anim_data.hidden";
 const STRIP_SHOWN: &str = "strip.shown";
+const STRIP_ICON: &str = "strip.icon";
+const STRIP_IS_CLIP: &str = "strip.clip";
+const STRIP_IS_SOUND: &str = "strip.sound";
+const STRIP_HAS_ACTION: &str = "strip.has_action";
+const STRIP_HAS_SLOT: &str = "strip.has_slot";
+const STRIP_ACTION_NAME: &str = "strip.action_name";
+const STRIP_ACTION_LOCKED: &str = "strip.action_locked";
+const STRIP_UNASSIGN_SLOT: &str = "strip.unassign_slot";
 const STRIP_HAS_INERTIAL: &str = "strip.inertial";
 
 #[derive(Default)]
@@ -236,6 +255,57 @@ fn supply_curve(form: &mut SidebarForm, sidebar: &SidebarFacts) {
     }
 }
 
+fn supply_strip_kind(form: &mut SidebarForm, kind: NlaStripKind) {
+    let icon = match kind {
+        NlaStripKind::Clip => "ANIM",
+        NlaStripKind::Transition => "ARROW_LEFTRIGHT",
+        NlaStripKind::Meta => "SEQ_STRIP_META",
+        NlaStripKind::Sound => "SOUND",
+    };
+
+    form.text(STRIP_ICON, icon);
+    if kind == NlaStripKind::Clip {
+        form.text(STRIP_IS_CLIP, SHOWN);
+    }
+    if kind == NlaStripKind::Sound {
+        form.text(STRIP_IS_SOUND, SHOWN);
+    }
+}
+
+fn supply_strip_action(form: &mut SidebarForm, sidebar: &SidebarFacts, strip: &ActiveStripFacts) {
+    let mut actions = vec![ChoiceOption {
+        identifier: NO_ACTION.to_owned(),
+        label: "None".to_owned(),
+        icon: None,
+        tooltip: None,
+        arrives: None,
+    }];
+
+    actions.extend(sidebar.choices.actions.iter().cloned());
+    form.options("strip_actions", &actions);
+    form.options("strip_slots", &strip.slots);
+    form.value(STRIP_ACTION, ShownValue::Choice(strip.action.clone().unwrap_or_else(|| NO_ACTION.to_owned())));
+    form.value(STRIP_SLOT, ShownValue::Choice(strip.slot.clone().unwrap_or_default()));
+    form.operation(STRIP_UNASSIGN_SLOT, AnimationEditorCommand::UnassignStripSlot);
+
+    if strip.action_locked {
+        form.text(STRIP_ACTION_LOCKED, SHOWN);
+    }
+
+    if strip.slot.is_some() {
+        form.text(STRIP_HAS_SLOT, SHOWN);
+    }
+
+    let Some(range) = &sidebar.action_range else { return };
+
+    form.text(STRIP_HAS_ACTION, SHOWN);
+    form.text(STRIP_ACTION_NAME, &range.name);
+    form.value(ACTION_MANUAL_RANGE, ShownValue::Flag(range.manual));
+    form.value(ACTION_START, ShownValue::Real(f64::from(range.start)));
+    form.value(ACTION_END, ShownValue::Real(f64::from(range.end)));
+    form.value(ACTION_CYCLIC, ShownValue::Flag(range.cyclic));
+}
+
 fn supply_nla(form: &mut SidebarForm, sidebar: &SidebarFacts) {
     if let Some(animation) = &sidebar.anim_data {
         form.text(ANIM_DATA_SHOWN, SHOWN);
@@ -247,6 +317,12 @@ fn supply_nla(form: &mut SidebarForm, sidebar: &SidebarFacts) {
 
     let Some(strip) = &sidebar.active_strip else { return };
 
+    if sidebar.anim_data.is_none() {
+        form.text(ANIM_DATA_HIDDEN, SHOWN);
+    }
+
+    supply_strip_kind(form, strip.kind);
+    supply_strip_action(form, sidebar, strip);
     form.text(STRIP_SHOWN, SHOWN);
     for (path, shown) in [
         (STRIP_NAME, ShownValue::Text(strip.name.clone())),
@@ -263,6 +339,12 @@ fn supply_nla(form: &mut SidebarForm, sidebar: &SidebarFacts) {
         (STRIP_ANIMATED_INFLUENCE, ShownValue::Flag(strip.animated_influence)),
         (STRIP_REPEAT, ShownValue::Real(f64::from(strip.repeat))),
         (STRIP_SCALE, ShownValue::Real(f64::from(strip.scale))),
+        (STRIP_MUTED, ShownValue::Flag(strip.muted)),
+        (STRIP_ANIMATED_TIME, ShownValue::Flag(strip.animated_time)),
+        (STRIP_TIME, ShownValue::Real(f64::from(strip.strip_time))),
+        (STRIP_ACTION_START, ShownValue::Real(f64::from(strip.action_start))),
+        (STRIP_ACTION_END, ShownValue::Real(f64::from(strip.action_end))),
+        (STRIP_SYNC_LENGTH, ShownValue::Flag(strip.sync_length)),
     ] {
         form.value(path, shown);
     }
@@ -296,11 +378,18 @@ fn supply_choices(form: &mut SidebarForm, sidebar: &SidebarFacts) {
     }
 }
 
+fn toggle_closed(panels: &mut [PanelLayout], toggled: &BTreeSet<String>) {
+    for shown in panels {
+        shown.closed ^= toggled.contains(&shown.id);
+        toggle_closed(&mut shown.children, toggled);
+    }
+}
+
 pub fn card_panels(
     editor: AnimationEditorKind,
     sidebar: &SidebarFacts,
     values: &mut HashMap<String, ShownValue>,
-    closed: &BTreeSet<String>,
+    toggled: &BTreeSet<String>,
 ) -> Vec<PanelLayout> {
     let mut form = SidebarForm::default();
 
@@ -329,9 +418,7 @@ pub fn card_panels(
 
     let mut panels = form_of_table(SIDEBAR_FORM, &form.snapshot).panels.into_vec();
 
-    for shown in &mut panels {
-        shown.closed = closed.contains(&shown.id);
-    }
+    toggle_closed(&mut panels, toggled);
 
     values.extend(form.snapshot.values);
 

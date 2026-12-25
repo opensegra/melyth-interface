@@ -9,19 +9,21 @@ use crate::animation_editors::sidebar_facts::{
     ActiveCurveFacts, ActiveKeyFacts, ActiveStripFacts, AnimDataFacts, DriverChoices, DriverFacts, DriverTargetFacts,
     DriverVariableFacts, SidebarChoices, SidebarFacts, SlotFacts,
 };
+use melyth_action_values::animation::fcurve_modifier_choices::ModifierEditing;
+use melyth_action_values::animation_core_values::animation_channels::ChannelRow;
+use melyth_action_values::document::id_type::IdType;
 use melyth_action_values::rigging::anim_data::AnimData;
+use melyth_action_values::rigging::anim_data::NlaStrip;
 use melyth_action_values::rigging::anim_data::NlaStripKind;
 use melyth_action_values::rigging::animated_owner::AnimatedOwner;
 use melyth_action_values::rigging::drivers::action::ActionId;
 use melyth_action_values::rigging::drivers::driver::Driver;
 use melyth_action_values::rigging::drivers::driver::DriverTarget;
-use melyth_foundation::interface_draw_list::field_reflect::FieldReflect;
-use melyth_interface_draw::layout_tree::ChoiceOption;
-use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
+use melyth_foundation::interface_draw_list::field_reflect::FieldReflect;
+use melyth_foundation::interface_draw_list::shown_value::ShownValue;
+use melyth_interface_draw::layout_tree::ChoiceOption;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
-use melyth_action_values::animation_core_values::animation_channels::ChannelRow;
-use melyth_action_values::animation::fcurve_modifier_choices::ModifierEditing;
 
 pub const NO_OBJECT: &str = "none";
 
@@ -214,6 +216,23 @@ pub fn slot_facts_of(engine: &EngineSnapshot, animation: &AnimData) -> Option<Sl
     Some(SlotFacts { name: slot.name.clone(), id_type: title_of(&serde_name_of(&slot.id_type).to_lowercase()) })
 }
 
+fn suitable_slots_of(engine: &EngineSnapshot, owner: AnimatedOwner, strip: &NlaStrip) -> Vec<ChoiceOption> {
+    let Some(action) = strip.action.and_then(|id| engine.action(id)) else { return Vec::new() };
+
+    action
+        .slots
+        .iter()
+        .filter(|slot| slot.id_type == owner.id_type() || slot.id_type == IdType::Unspecified)
+        .map(|slot| ChoiceOption {
+            identifier: slot.handle.0.to_string(),
+            label: slot.name.clone(),
+            icon: None,
+            tooltip: None,
+            arrives: None,
+        })
+        .collect()
+}
+
 pub fn sidebar_choices_of(engine: &EngineSnapshot) -> SidebarChoices {
     let mut objects = vec![ChoiceOption {
         identifier: NO_OBJECT.to_owned(),
@@ -298,10 +317,23 @@ pub fn sidebar_of(engine: &EngineSnapshot, kind: AnimationEditorKind, rows: &[Ch
             let owner_animation = engine.active_owner_animation();
 
             facts.has_active_object = owner_animation.is_some();
-            facts.anim_data = owner_animation.map(|(_, animation)| anim_data_facts_of(animation));
 
-            if let Some((_, strip)) = engine.active_nla_strip() {
+            let active_strip = engine.active_nla_strip();
+            let strip_owner = active_strip.as_ref().map(|(reference, _)| reference.owner);
+
+            facts.anim_data = owner_animation
+                .filter(|(owner, _)| strip_owner != Some(*owner))
+                .map(|(_, animation)| anim_data_facts_of(animation));
+
+            if let Some((reference, strip)) = active_strip {
+                let tweaking =
+                    owner_animation.and_then(|(_, animation)| animation).is_some_and(|held| held.tweak.is_some());
+
                 facts.strip_modifiers = modifier_cards_of(&strip.modifiers, |modifier| &modifier.kind);
+                facts.action_range = strip
+                    .action
+                    .filter(|_| strip.kind == NlaStripKind::Clip)
+                    .and_then(|action| action_range_of(engine, action));
                 facts.active_strip = Some(ActiveStripFacts {
                     name: strip.name.clone(),
                     start: strip.start,
@@ -318,6 +350,17 @@ pub fn sidebar_of(engine: &EngineSnapshot, kind: AnimationEditorKind, rows: &[Ch
                     animated_influence: strip.animated_influence,
                     repeat: strip.repeat,
                     scale: strip.scale,
+                    kind: strip.kind,
+                    muted: strip.muted,
+                    animated_time: strip.animated_time,
+                    strip_time: strip.strip_time.unwrap_or_default(),
+                    action: strip.action.map(action_identifier),
+                    action_locked: tweaking,
+                    slot: strip.slot.map(|handle| handle.0.to_string()),
+                    slots: suitable_slots_of(engine, reference.owner, strip),
+                    action_start: strip.action_start,
+                    action_end: strip.action_end,
+                    sync_length: strip.sync_length,
                 });
             }
         }
@@ -329,9 +372,8 @@ pub fn sidebar_of(engine: &EngineSnapshot, kind: AnimationEditorKind, rows: &[Ch
             let animation = owner_animation.and_then(|(_, animation)| animation);
 
             facts.anim_data = facts.has_active_object.then(|| anim_data_facts_of(animation));
-            facts.action_range = animation
-                .and_then(|animation| animation.action)
-                .and_then(|action| action_range_of(engine, action));
+            facts.action_range =
+                animation.and_then(|animation| animation.action).and_then(|action| action_range_of(engine, action));
             facts.slot = animation.and_then(|animation| slot_facts_of(engine, animation));
         }
     }

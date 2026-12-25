@@ -12703,3 +12703,18 @@ row. The tracking settings show the clip's own values. They cannot be edited yet
 The Clip editor and the Sequencer never took over which regions their area shows, so their sidebar, toolbar and footer stayed
 hidden after they were switched on. They now follow the area like every other editor. In the Graph and Dope Sheet views the Clip
 editor has neither toolbar nor sidebar. The text of the tabs on the right now runs down, as in the reference; it ran up before.
+
+## D-22430 · The NLA sidebar has the reference's strip panels, in tabs
+**Where:** crates/interface/data/interface/forms/editor_animation_sidebar.tsv, crates/interface/src/animation_editors/sidebar_cards.rs, crates/interface/src/animation_editors/animation_edit_press.rs
+
+2026-12-25. The sidebar of the NLA editor has the tabs Edited Action, Strip and Modifiers. The Strip tab shows the strip's name with
+its type and mute, Active Strip with Animated Influence and Animated Strip Time under it, Action Clip and Action. The strip's type
+decides which panels it has: a sound strip shows only its extent. As in the reference the Edited Action tab goes away while the
+active strip belongs to the same object, and without a strip it is the only tab. The Action panel shows and edits the action of the
+strip, not the one the object is editing.
+
+Frame Start moves the strip and keeps its length; before it cut the strip. What else follows an edit is decided once, in the
+engine: a new scale or repeat moves the end, a new end changes the action's last frame. The X beside the slot takes the slot from
+the active strip only, whatever else is selected. The action cannot be changed while a strip is being tweaked.
+
+Influence and Strip Time show the stored setting, not the one their curve gives at the current frame.

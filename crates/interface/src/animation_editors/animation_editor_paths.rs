@@ -55,6 +55,16 @@ pub const STRIP_INFLUENCE: &str = "animation_editor.strip.influence";
 pub const STRIP_ANIMATED_INFLUENCE: &str = "animation_editor.strip.animated_influence";
 pub const STRIP_REPEAT: &str = "animation_editor.strip.repeat";
 pub const STRIP_SCALE: &str = "animation_editor.strip.scale";
+pub const STRIP_MUTED: &str = "animation_editor.strip.muted";
+pub const STRIP_ANIMATED_TIME: &str = "animation_editor.strip.animated_time";
+pub const STRIP_TIME: &str = "animation_editor.strip.strip_time";
+pub const STRIP_ACTION: &str = "animation_editor.strip.action";
+pub const STRIP_SLOT: &str = "animation_editor.strip.slot";
+pub const STRIP_ACTION_START: &str = "animation_editor.strip.action_start";
+pub const STRIP_ACTION_END: &str = "animation_editor.strip.action_end";
+pub const STRIP_SYNC_LENGTH: &str = "animation_editor.strip.sync_length";
+
+pub const NO_ACTION: &str = "none";
 
 pub const ACTION_RANGE_ROOT: &str = "animation_editor.action_range";
 pub const ACTION_MANUAL_RANGE: &str = "animation_editor.action_range.use_frame_range";

@@ -586,6 +586,11 @@ control = "push_down"
 drawn_by = "crates/interface/src/animation_editors/animation_command.rs"
 
 [[control]]
+operator = "anim.slot_unassign_from_nla_strip"
+control = "unassign_strip_slot"
+drawn_by = "crates/interface/src/animation_editors/animation_command.rs"
+
+[[control]]
 operator = "preferences.start_filter"
 control = "preferences.start_filter"
 drawn_by = "crates/interface/src/app_windows/preferences_region.rs"

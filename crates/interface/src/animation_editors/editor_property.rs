@@ -14,9 +14,10 @@ use crate::animation_editors::animation_editor_paths::{
     CURVE_INDEX, CURVE_PATH, CURVE_SMOOTHING, DRIVER_EXPRESSION, DRIVER_KIND, DRIVER_USE_SELF, EDITOR_PATH_WORD,
     KEY_EASING, KEY_FRAME, KEY_INTERPOLATION, KEY_LEFT_FRAME, KEY_LEFT_HANDLE, KEY_LEFT_VALUE, KEY_RIGHT_FRAME,
     KEY_RIGHT_HANDLE, KEY_RIGHT_VALUE, KEY_SLIDER_FACTOR, KEY_VALUE, PROPORTIONAL_ACTION, PROPORTIONAL_CURVES,
-    SHOW_CURSOR, SLOT_NAME, SNAP_DRIVER_KEYS, SNAP_KEYS, STRIP_ANIMATED_INFLUENCE, STRIP_AUTO_BLEND, STRIP_BLEND,
-    STRIP_BLEND_IN, STRIP_BLEND_OUT, STRIP_CYCLIC_TIME, STRIP_END, STRIP_EXTEND, STRIP_INERTIAL, STRIP_INFLUENCE, STRIP_NAME,
-    STRIP_REPEAT, STRIP_REVERSED, STRIP_SCALE, STRIP_START,
+    SHOW_CURSOR, SLOT_NAME, SNAP_DRIVER_KEYS, SNAP_KEYS, STRIP_ACTION, STRIP_ACTION_END, STRIP_ACTION_START,
+    STRIP_ANIMATED_INFLUENCE, STRIP_ANIMATED_TIME, STRIP_AUTO_BLEND, STRIP_BLEND, STRIP_BLEND_IN, STRIP_BLEND_OUT,
+    STRIP_CYCLIC_TIME, STRIP_END, STRIP_EXTEND, STRIP_INERTIAL, STRIP_INFLUENCE, STRIP_MUTED, STRIP_NAME, STRIP_REPEAT,
+    STRIP_REVERSED, STRIP_SCALE, STRIP_SLOT, STRIP_START, STRIP_SYNC_LENGTH, STRIP_TIME,
 };
 use melyth_foundation::names::name_words::leads_with;
 
@@ -104,6 +105,14 @@ pub enum StripField {
     AnimatedInfluence,
     Repeat,
     Scale,
+    Muted,
+    AnimatedTime,
+    StripTime,
+    Action,
+    Slot,
+    ActionStart,
+    ActionEnd,
+    SyncLength,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -147,7 +156,7 @@ pub enum EditorProperty {
     SlotName,
 }
 
-const PROPERTIES: [(&str, EditorProperty); 62] = [
+const PROPERTIES: [(&str, EditorProperty); 70] = [
     (AREA_ONLY_SELECTED, EditorProperty::Area(AreaSetting::OnlySelected)),
     (AREA_SEARCH, EditorProperty::Area(AreaSetting::Search)),
     (AREA_SHOW_HIDDEN, EditorProperty::Area(AreaSetting::ShowHidden)),
@@ -192,6 +201,14 @@ const PROPERTIES: [(&str, EditorProperty); 62] = [
     (STRIP_ANIMATED_INFLUENCE, EditorProperty::Strip(StripField::AnimatedInfluence)),
     (STRIP_REPEAT, EditorProperty::Strip(StripField::Repeat)),
     (STRIP_SCALE, EditorProperty::Strip(StripField::Scale)),
+    (STRIP_MUTED, EditorProperty::Strip(StripField::Muted)),
+    (STRIP_ANIMATED_TIME, EditorProperty::Strip(StripField::AnimatedTime)),
+    (STRIP_TIME, EditorProperty::Strip(StripField::StripTime)),
+    (STRIP_ACTION, EditorProperty::Strip(StripField::Action)),
+    (STRIP_SLOT, EditorProperty::Strip(StripField::Slot)),
+    (STRIP_ACTION_START, EditorProperty::Strip(StripField::ActionStart)),
+    (STRIP_ACTION_END, EditorProperty::Strip(StripField::ActionEnd)),
+    (STRIP_SYNC_LENGTH, EditorProperty::Strip(StripField::SyncLength)),
     (ACTION_MANUAL_RANGE, EditorProperty::ActionRange(ActionRangeField::Manual)),
     (ACTION_START, EditorProperty::ActionRange(ActionRangeField::Start)),
     (ACTION_END, EditorProperty::ActionRange(ActionRangeField::End)),

@@ -193,7 +193,7 @@ pub fn apply_animation_editors_property(
             change_active_curve(melyth, kind, area, &AnimationCurveEdit::Property(property, shown))
         }
         EditorProperty::Strip(field) => change_active_strip(melyth, &StripEdit::Field(field, shown)),
-        EditorProperty::ActionRange(field) => change_action_range(melyth, field, shown),
+        EditorProperty::ActionRange(field) => change_action_range(melyth, kind, field, shown),
         EditorProperty::AssignedAction => assign_action(melyth, kind, area, shown),
         EditorProperty::AnimData(field) => change_anim_data(melyth, field, shown),
         EditorProperty::SlotName => rename_slot(melyth, shown),

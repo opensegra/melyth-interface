@@ -13,8 +13,8 @@ use melyth_action_values::rigging::animated_owner::AnimatedOwner;
 use melyth_action_values::rigging::driver::drivers_fcurve::FCurve;
 use melyth_action_values::rigging::drivers::driver::DriverTarget;
 use melyth_action_values::rigging::drivers::driver::DriverVariable;
-use melyth_actions::press_plan::PressPlan;
 use melyth_actions::actions_animation::AnimationAction;
+use melyth_actions::press_plan::PressPlan;
 use melyth_foundation::interface_draw_list::field_reflect::FieldReflect;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 
@@ -58,6 +58,7 @@ pub enum AnimationCurveEdit<'edit> {
 
 pub enum StripEdit<'edit> {
     Field(StripField, &'edit ShownValue),
+    UnassignSlot,
     Modifier(usize, &'edit ModifierSetting, &'edit ShownValue),
     RemoveModifier(usize),
 }
