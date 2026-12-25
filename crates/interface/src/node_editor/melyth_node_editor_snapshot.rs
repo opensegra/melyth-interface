@@ -15,9 +15,11 @@ use crate::node_editor::node_row_snapshot::{
 use crate::node_editor::sidebar_tables::NODE_SPACE;
 use crate::region::annotation_panel::{AnnotationPanelShown, annotation_panel_shown};
 use crate::region::annotation_rows::AnnotationSubject;
+use crate::region::custom_property_panel::{ACTIVE_NODE_MEMBER, CustomPropertyPanelShown};
 use crate::view_state::node_editor_place::NodeEditorPlace;
 use melyth_action_values::assets::library::data::block_key::DataBlockKind;
 use melyth_action_values::document::preview_subject::PreviewSubject;
+use melyth_action_values::document::property_owner_part_record::PropertyOwner;
 use melyth_action_values::engine::render_engine::RenderEngine;
 use melyth_action_values::grease_pencil::image::data::ImageType;
 use melyth_action_values::io::export::property::PropertyValue;
@@ -774,6 +776,7 @@ pub fn node_editor_snapshot_patch(
     next.render_engine = render_engine_of(engine);
     next.root_tree = place.path.first().copied();
     next.annotation = annotation_of(engine, next.root_tree);
+    next.active_node_properties = active_node_properties_of(engine, place, &next.nodes);
 
     if pieces.context {
         next.references = reference_choices(engine);
@@ -797,6 +800,7 @@ pub fn node_editor_snapshot(engine: &dyn SnapshotReads, place: &NodeEditorPlace)
         tree: place.tree(),
         root_tree: place.path.first().copied(),
         annotation: annotation_of(engine, place.path.first().copied()),
+        active_node_properties: active_node_properties_of(engine, place, &drawing.nodes),
         header: header_of(engine, place, &references),
         nodes: drawing.nodes,
         links: drawing.links,
@@ -815,6 +819,20 @@ pub fn node_editor_snapshot(engine: &dyn SnapshotReads, place: &NodeEditorPlace)
 
 fn annotation_of(engine: &dyn SnapshotReads, root_tree: Option<u64>) -> AnnotationPanelShown {
     annotation_panel_shown(engine, root_tree.map(AnnotationSubject::NodeTree), NODE_SPACE)
+}
+
+fn active_node_properties_of(
+    engine: &dyn SnapshotReads,
+    place: &NodeEditorPlace,
+    nodes: &[DrawnNode],
+) -> CustomPropertyPanelShown {
+    let active = nodes.iter().find(|node| node.active);
+    let owner = place
+        .tree()
+        .zip(active)
+        .map(|(tree, node)| PropertyOwner::Node { tree: NodeTreeId(tree), node: node.identifier });
+
+    CustomPropertyPanelShown::of_owner(engine, ACTIVE_NODE_MEMBER, owner)
 }
 
 fn render_engine_of(engine: &dyn SnapshotReads) -> RenderEngine {

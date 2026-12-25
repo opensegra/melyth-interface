@@ -5,6 +5,7 @@ use melyth_interface::node_editor::node_editor_snapshot::NodeEditorKind;
 use melyth_interface::node_editor::node_reads::node_pieces_reached;
 use melyth_interface::operations::node_editor_operator::NodeEditorOperator;
 use melyth_interface::region::annotation_rows::is_annotation_row_path;
+use melyth_interface::region::custom_property_reading::CustomPropertyPath;
 use melyth_interface::screen::part_region::typed_part_mut;
 use melyth_interface::screen::part_regions::node_editor_part::AnimatedNodeEditor;
 use melyth_interface::screen::screen_area::ScreenArea;
@@ -86,7 +87,7 @@ impl PartHost for NodeEditorPartHost {
         run: &mut AreaCommandRun<'_>,
         property: &PropertySet<'_>,
     ) -> Vec<AreaCommand> {
-        if is_annotation_row_path(property.path) {
+        if is_annotation_row_path(property.path) || CustomPropertyPath::parse(property.path).is_some() {
             return applied_property(run, property);
         }
 

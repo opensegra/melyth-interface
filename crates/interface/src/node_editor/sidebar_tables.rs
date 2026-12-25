@@ -535,6 +535,13 @@ impl NodeSidebarTables {
                 if panel.definition.id == ANNOTATION_PANEL {
                     return annotation_definition(panel, facts, live);
                 }
+                if panel.definition.id == CUSTOM_PROPERTIES_PANEL {
+                    let shown = &facts.snapshot.active_node_properties;
+
+                    live.extend(shown.live.iter().map(|(path, property)| (path.clone(), property.clone())));
+
+                    return shown.filled_panel(&panel.definition);
+                }
 
                 PanelDefinition {
                     header: resolved_rows(&panel.definition.header, panel, facts, live),

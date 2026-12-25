@@ -25,4 +25,5 @@ pub mod view_render_region;
 pub mod view_rulers;
 pub mod view_sculpt;
 pub mod view_size_edit;
+pub mod view_stroke_tools;
 pub mod view_tool_gizmos;

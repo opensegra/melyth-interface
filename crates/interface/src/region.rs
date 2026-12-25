@@ -6,6 +6,7 @@ pub mod clip_editor_rows;
 pub mod clip_marker_rows;
 pub mod collection_exporter_rows;
 pub mod custom_property_owners;
+pub mod custom_property_panel;
 pub mod custom_property_reading;
 pub mod draw_translation;
 pub mod image_paint_requests;

@@ -14,7 +14,7 @@ node	body	0			row	0
 node	body	1			boxed
 node	body	2			list	addons	Add-on	8
 panel	tool.vertex_paint	WORKSPACE_PT_custom_props	Custom Properties	WORKSPACE_PT_main	1	0		
-node	body	0			operator	wm.properties_add.workspace	New		#157
+node	body	0			operator	wm.properties_add.workspace	New		
 panel	tool.weight_paint	VIEW3D_PT_tools_brush_select	Brush Asset		0	0	1fff800000000000000000078000780	
 node	body	0	1fff800000000000000000078000780		operator	template.asset_shelf_popover	Asset Shelf Popover		
 node	body	0	1fff800000000000000000078000780		submenu	VIEW3D_MT_brush_context_menu	Brush Specials	DOWNARROW_HLT
@@ -192,7 +192,7 @@ node	body	0			row	0
 node	body	1			boxed
 node	body	2			list	addons	Add-on	8
 panel	tool.weight_paint	WORKSPACE_PT_custom_props	Custom Properties	WORKSPACE_PT_main	1	0		
-node	body	0			operator	wm.properties_add.workspace	New		#157
+node	body	0			operator	wm.properties_add.workspace	New		
 panel	tool.grease_pencil_paint	VIEW3D_PT_tools_grease_pencil_v3_brush_select	Brush Asset		0	0		
 panel	tool.grease_pencil_paint	VIEW3D_PT_tools_grease_pencil_v3_brush_settings	Brush Settings		1	0		
 node	header	0			choices	Brush Presets	PRESET	#158

@@ -2,6 +2,8 @@ use crate::ffi_view::stroke_capture::StrokeCapture;
 use crate::ffi_view::view::capture_review::XrCaptureReview;
 use crate::ffi_view::view_gizmo_control::GizmoControl;
 use crate::ffi_view::view_size_edit::OpenSizeEdit;
+use crate::interpolation_drag::InterpolationDrag;
+use crate::shape_edit::ShapeEdit;
 use glam::Vec2;
 use melyth_action_values::area_view_settings::LocalCameraSettings;
 use melyth_action_values::area_view_settings::QuadViewSettings;
@@ -94,6 +96,8 @@ pub struct View {
     pub stereo_composer: Option<StereoComposer>,
     pub stroke_capture: Option<StrokeCapture>,
     pub size_edit: Option<OpenSizeEdit>,
+    pub shape_edit: Option<ShapeEdit>,
+    pub interpolation_drag: Option<InterpolationDrag>,
 }
 
 pub const GRID_UNIT_PIXELS: f32 = 6.0;

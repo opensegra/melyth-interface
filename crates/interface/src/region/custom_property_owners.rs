@@ -27,6 +27,9 @@ use melyth_action_values::simulation::physics::particle::ParticleSettingsId;
 use melyth_engine_session::object_facts::ObjectFacts;
 use melyth_engine_session::scene_facts::SceneFacts;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
+use melyth_screen_values::workspace::workspace_shelf::WorkspaceShelf;
+
+use crate::region::strip_tab_reading::active_strip_of;
 
 const OBJECT_WORD: &str = "object";
 const MESH_WORD: &str = "mesh";
@@ -207,10 +210,18 @@ pub fn shown_property_owners(
         owners.push(("scene", PropertyOwner::Scene(SceneId(scene.id))));
         owners.extend(scene.world.as_ref().map(|row| ("world", PropertyOwner::World(WorldId(row.id)))));
         owners.extend(scene.view_layers.active.map(|index| ("view_layer", PropertyOwner::ViewLayer(index))));
+        owners.extend(
+            active_strip_of(engine)
+                .map(|strip| ("active_strip", PropertyOwner::Strip { scene: SceneId(scene.id), strip: strip.id })),
+        );
     }
 
     owners.extend(texture.map(|id| ("texture", PropertyOwner::Texture(TextureId(id)))));
     owners.extend(engine.active_collection().map(|id| ("collection", PropertyOwner::Collection(id))));
+    owners.extend(
+        WorkspaceShelf::active_id(engine.workspace_pins())
+            .map(|entered| ("workspace", PropertyOwner::Workspace(WorkspaceId::of_identifier(&entered)))),
+    );
 
     owners
 }

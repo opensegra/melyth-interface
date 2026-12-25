@@ -251,4 +251,4 @@ node	body	3	when		property	property.resolution	strip_info.resolution	Resolution	
 node	body	2	when strip_info.has_frame_rate		enabled	never
 node	body	3	when		property	property.frame_rate	strip_info.frame_rate	FPS	text		
 panel	strip	STRIP_PT_custom_props	Custom Properties		1	0	when Strip.type exists	
-node	body	0			operator	wm.properties_add.active_strip	New	ADD	#3113
+node	body	0			operator	wm.properties_add.active_strip	New	ADD	

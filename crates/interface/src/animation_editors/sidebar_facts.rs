@@ -1,3 +1,4 @@
+use crate::region::custom_property_panel::CustomPropertyPanelShown;
 use melyth_action_values::rigging::anim_data::NlaStripKind;
 use melyth_interface_draw::layout_tree::ChoiceOption;
 
@@ -94,6 +95,7 @@ pub struct SidebarFacts {
     pub active_key: Option<ActiveKeyFacts>,
     pub active_strip: Option<ActiveStripFacts>,
     pub action_range: Option<ActionRangeFacts>,
+    pub action_properties: CustomPropertyPanelShown,
     pub has_active_object: bool,
     pub curve_modifiers: Vec<ModifierCard>,
     pub strip_modifiers: Vec<ModifierCard>,

@@ -6,7 +6,7 @@ use melyth_interface::panels::custom_property_rows::path_of_choice;
 use melyth_interface::popup::custom_property_form::{CustomPropertyAnswer, CustomPropertyDraft};
 use melyth_interface::popup::form_rows::FormSpec;
 use melyth_interface::popup::popup_reply::StackReply;
-use melyth_interface::region::custom_property_reading::CustomPropertyPath;
+use melyth_interface::region::custom_property_reading::{CustomPropertyPath, custom_property_operator_request};
 
 pub(super) struct CustomPropertyDialog {
     popup: PopupId,
@@ -17,6 +17,11 @@ pub(super) struct CustomPropertyDialog {
 impl InterfaceSession {
     pub(super) fn ran_custom_property_edit(&mut self, operation: &PressedOperation) -> Option<bool> {
         let PressedOperation::Operator { operator, choice } = operation else { return None };
+
+        if let Some(action) = custom_property_operator_request(*operator, choice) {
+            return Some(self.applied_custom_property_action(action));
+        }
+
         let drafted = match *operator {
             OperatorId::WM_PROPERTIES_EDIT => CustomPropertyDraft::of,
             OperatorId::WM_PROPERTIES_EDIT_VALUE => CustomPropertyDraft::of_value,
@@ -43,11 +48,15 @@ impl InterfaceSession {
         true
     }
 
-    fn applied_custom_property_edit(&mut self, draft: &CustomPropertyDraft) {
-        if self.melyth.engine.start_or_apply_action(Action::Data(draft.action())).is_ok() {
+    fn applied_custom_property_action(&mut self, action: Action) -> bool {
+        let applied = self.melyth.engine.start_or_apply_action(action).is_ok();
+
+        if applied {
             self.melyth.note_unpublished_change();
             self.refreshed_areas();
         }
+
+        applied
     }
 
     pub(super) fn answered_custom_property_edit(&mut self, reply: &StackReply) -> bool {
@@ -64,7 +73,7 @@ impl InterfaceSession {
             self.repaint_every_region();
 
             if answer == Some(CustomPropertyAnswer::Confirm) {
-                self.applied_custom_property_edit(&dialog.draft);
+                self.applied_custom_property_action(Action::Data(dialog.draft.action()));
             }
 
             return true;

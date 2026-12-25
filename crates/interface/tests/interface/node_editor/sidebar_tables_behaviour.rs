@@ -13,8 +13,15 @@ use melyth_interface::node_editor::sidebar_tables::{
     panels_closed_at_first, sidebar_content,
 };
 use melyth_interface::node_editor::sidebar_template_rows::GROUP_SOCKETS_PANEL;
+use melyth_interface::panels::custom_property_content::{
+    CustomPropertiesContent, CustomPropertyContent, CustomPropertyShape,
+};
 use melyth_interface::panels::panel_row::{PanelLayout, PanelRow};
+use melyth_interface::panels::properties_content::PropertiesContent;
 use melyth_interface::panels::recorded_tables::{RecordedRowKind, recorded_panels_of_tab};
+use melyth_interface::region::custom_property_panel::{ACTIVE_NODE_MEMBER, CustomPropertyPanelShown};
+use melyth_interface::region::live_property::LiveProperty;
+use melyth_interface_draw::layout_tree::PropertyControl;
 
 const ACTIVE_NODE: i32 = 4;
 
@@ -221,4 +228,40 @@ fn the_annotation_panel_offers_a_new_annotation_until_the_tree_has_one() {
 
     assert!(panel_ids(&content).contains(&ANNOTATION_PANEL.to_owned()));
     assert!(!content.values.contains_key("annotated.node_tree.9.annotation.name"));
+}
+
+#[test]
+fn a_property_of_the_active_node_is_listed_with_its_live_value() {
+    let path = "custom_property.node.2.7:fade".to_owned();
+    let fade = CustomPropertyContent {
+        path: path.clone(),
+        name: "fade".to_owned(),
+        shape: CustomPropertyShape::Single(PropertyControl::Toggle),
+    };
+    let owned = CustomPropertiesContent {
+        member: ACTIVE_NODE_MEMBER,
+        owner: "custom_property.node.2.7".to_owned(),
+        properties: vec![fade],
+    };
+    let live = LiveProperty {
+        value: ShownValue::Flag(true),
+        control: Some(PropertyControl::Toggle),
+        settable: true,
+        arrives: None,
+    };
+    let mut snapshot = compositor_snapshot("GPU");
+
+    snapshot.active_node_properties = CustomPropertyPanelShown {
+        content: PropertiesContent { custom_properties: vec![owned], ..PropertiesContent::default() },
+        live: [(path.clone(), live)].into_iter().collect(),
+    };
+
+    let content = content_of(&snapshot, SidebarTab::Node);
+
+    assert_eq!(content.values.get(&path), Some(&ShownValue::Flag(true)));
+
+    let opened = sidebar_content(&snapshot, SidebarTab::Node, &NodeAreaOptions::default(), &BTreeSet::new());
+    let shown = panel_properties(&opened, CUSTOM_PROPERTIES_PANEL);
+
+    assert_eq!(shown.first().map(|(shown_path, _)| shown_path.as_str()), Some(path.as_str()));
 }

@@ -13321,3 +13321,27 @@ shelf while the Brush tool is active does not change the tool.
 `stroke_header_controls.rs`, `melyth_screen_tool_keys.rs` and `stroke_brush_panel_rows.rs`, and
 `particle_brushes_name_the_part_they_arrive_in_and_stroke_brushes_work` (`stroke_and_particle_toolbar.rs`): written, not
 yet run.
+
+## D-22464 · Every Draw mode tool works, and strips, nodes, actions and workspaces list their own properties
+
+**Where:** `crates/interface-orchestrator/src/shape_edit.rs`, `src/interpolation_drag.rs`, `src/stroke_eyedropper.rs`,
+`src/ffi_view/view_stroke_tools.rs`, `crates/hosting/src/interface_orchestrator/pointer_picks/stroke_shape.rs`,
+`apps/melyth/src/interface_session/stroke_tool_modals.rs`, `apps/melyth/src/interface_session/stroke_eyedropper.rs`,
+`crates/interface/src/region/custom_property_panel.rs`, `crates/interface/src/region/custom_property_owners.rs`
+
+2026-12-25: Line, Polyline, Arc, Curve, Box and Circle stay open after the drag. Their points can be moved, the
+subdivision changed and the shape extruded until it is confirmed. The outline comes from the engine, so what is drawn
+is what is kept. Interpolate follows the pointer sideways and shows its factor. The Eyedropper reads the colour that
+the viewport shows, in linear light, and adds a material with it.
+
+The strip tab, the Node sidebar, the Dope Sheet sidebar and the workspace panels list the custom properties of what
+they show. New, edit and remove carry the owner in their choice, so they act on the owner that the panel shows, not on
+the owner another editor has active. New and Remove are answered once, in the session, for every editor.
+
+The Eyedropper always makes a material: its Palette and Brush modes have no rows yet. Shapes have no thickness curve.
+While a shape is open, moving the view keeps its points at their pixels. The Eyedropper waits for one captured frame.
+
+**Proved by** the tests of `shape_edit.rs`, `interpolation_drag.rs`, `stroke_eyedropper.rs` and `view_stroke_tools.rs`,
+`every_draw_mode_tool_works` (`stroke_and_particle_toolbar.rs`),
+`a_property_of_the_active_node_is_listed_with_its_live_value` (`sidebar_tables_behaviour.rs`) and
+`new_edit_and_remove_reach_the_owner_the_tab_shows` (`custom_property_rows.rs`): written, not yet run.

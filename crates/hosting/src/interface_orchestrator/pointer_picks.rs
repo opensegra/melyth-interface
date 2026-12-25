@@ -7,9 +7,11 @@ mod ruler;
 mod sample_color;
 mod sculpt_stroke;
 mod stroke_brush;
+mod stroke_shape;
 
 use crate::interface_orchestrator::view_operators::ViewOperator;
 use melyth_action_values::operator_connection::OperatorId;
+use melyth_interface_orchestrator::shape_edit::StrokeShape;
 
 pub use region_gesture::{RegionGesture, applied_region_gesture};
 pub use sculpt_stroke::drives_paint_stroke;
@@ -46,6 +48,37 @@ pub const ROWS: &[ViewOperator] = &[
     ViewOperator { id: OperatorId::GREASE_PENCIL_STROKE_TRIM, choice: "", run: stroke_brush::began_trim },
     ViewOperator { id: OperatorId::GREASE_PENCIL_PEN, choice: "", run: stroke_brush::began_pen },
     ViewOperator { id: OperatorId::GREASE_PENCIL_TEXTURE_GRADIENT, choice: "", run: stroke_brush::began_gradient },
+    ViewOperator {
+        id: OperatorId::GREASE_PENCIL_PRIMITIVE_LINE,
+        choice: "",
+        run: |melyth, place, _| stroke_shape::began_shape(melyth, place, StrokeShape::Line),
+    },
+    ViewOperator {
+        id: OperatorId::GREASE_PENCIL_PRIMITIVE_POLYLINE,
+        choice: "",
+        run: |melyth, place, _| stroke_shape::began_shape(melyth, place, StrokeShape::Polyline),
+    },
+    ViewOperator {
+        id: OperatorId::GREASE_PENCIL_PRIMITIVE_ARC,
+        choice: "",
+        run: |melyth, place, _| stroke_shape::began_shape(melyth, place, StrokeShape::Arc),
+    },
+    ViewOperator {
+        id: OperatorId::GREASE_PENCIL_PRIMITIVE_CURVE,
+        choice: "",
+        run: |melyth, place, _| stroke_shape::began_shape(melyth, place, StrokeShape::Curve),
+    },
+    ViewOperator {
+        id: OperatorId::GREASE_PENCIL_PRIMITIVE_BOX,
+        choice: "",
+        run: |melyth, place, _| stroke_shape::began_shape(melyth, place, StrokeShape::Box),
+    },
+    ViewOperator {
+        id: OperatorId::GREASE_PENCIL_PRIMITIVE_CIRCLE,
+        choice: "",
+        run: |melyth, place, _| stroke_shape::began_shape(melyth, place, StrokeShape::Circle),
+    },
+    ViewOperator { id: OperatorId::GREASE_PENCIL_INTERPOLATE, choice: "", run: stroke_shape::began_interpolation },
     ViewOperator { id: OperatorId::SCULPT_CURVES_BRUSH_STROKE, choice: "", run: stroke_brush::began_curves_stroke },
     ViewOperator { id: OperatorId::WM_RADIAL_CONTROL, choice: "", run: brush_radial::began_brush_radial },
 ];
