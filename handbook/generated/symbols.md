@@ -4512,6 +4512,7 @@ Melyth interface: 38 modules as one library
 | `FooterControls::respond` | method | crates/interface/src/media_editors/footer_controls.rs |
 | `FooterInputs` | struct | crates/interface/src/media_editors/footer_layout.rs |
 | `lay_out_footer` | fn | crates/interface/src/media_editors/footer_layout.rs |
+| `ANNOTATION_SOURCE_PATH` | const | crates/interface/src/media_editors/media_area_settings.rs |
 | `MediaAreaFlag` | enum | crates/interface/src/media_editors/media_area_settings.rs |
 | `MediaAreaFlag::EVERY` | const | crates/interface/src/media_editors/media_area_settings.rs |
 | `MediaAreaFlag::path` | method | crates/interface/src/media_editors/media_area_settings.rs |
@@ -4523,6 +4524,7 @@ Melyth interface: 38 modules as one library
 | `MediaAreaSettings::of` | method | crates/interface/src/media_editors/media_area_settings.rs |
 | `MediaAreaSettings::shows` | method | crates/interface/src/media_editors/media_area_settings.rs |
 | `MediaAreaSettings::path_length` | method | crates/interface/src/media_editors/media_area_settings.rs |
+| `MediaAreaSettings::annotates_track` | method | crates/interface/src/media_editors/media_area_settings.rs |
 | `MediaAreaSettings::marker_display` | method | crates/interface/src/media_editors/media_area_settings.rs |
 | `MediaAreaSettings::picture_look` | method | crates/interface/src/media_editors/media_area_settings.rs |
 | `MediaAreaSettings::timeline_overlays` | method | crates/interface/src/media_editors/media_area_settings.rs |
@@ -5277,8 +5279,10 @@ Melyth interface: 38 modules as one library
 | `CUSTOM_PROPERTIES_PANEL` | const | crates/interface/src/node_editor/sidebar_tables.rs |
 | `QUALITY_PANEL` | const | crates/interface/src/node_editor/sidebar_tables.rs |
 | `GROUP_PANEL` | const | crates/interface/src/node_editor/sidebar_tables.rs |
+| `ANNOTATION_PANEL` | const | crates/interface/src/node_editor/sidebar_tables.rs |
 | `COMPOSITOR_DEVICE_PATH` | const | crates/interface/src/node_editor/sidebar_tables.rs |
 | `COMPOSITOR_PRECISION_PATH` | const | crates/interface/src/node_editor/sidebar_tables.rs |
+| `NODE_SPACE` | const | crates/interface/src/node_editor/sidebar_tables.rs |
 | `SidebarContent` | struct | crates/interface/src/node_editor/sidebar_tables.rs |
 | `panels_closed_at_first` | fn | crates/interface/src/node_editor/sidebar_tables.rs |
 | `tab_is_shown` | fn | crates/interface/src/node_editor/sidebar_tables.rs |
@@ -7474,6 +7478,10 @@ Melyth interface: 38 modules as one library
 | `scene_list_check_property` | fn | crates/interface/src/region/scene_list_rows.rs |
 | `scene_list_check_request` | fn | crates/interface/src/region/scene_list_rows.rs |
 | `with_rigid_body_world` | fn | crates/interface/src/region/scene_rigid_body_world.rs |
+| `selected_curve_row` | fn | crates/interface/src/region/selected_curve_rows.rs |
+| `selected_curve_property` | fn | crates/interface/src/region/selected_curve_rows.rs |
+| `selected_curve_request` | fn | crates/interface/src/region/selected_curve_rows.rs |
+| `selected_curve_poll_reads` | fn | crates/interface/src/region/selected_curve_rows.rs |
 | `MOTION_PATH_SETTINGS` | const | crates/interface/src/region/settings_row_reading.rs |
 | `settings_row_property` | fn | crates/interface/src/region/settings_row_reading.rs |
 | `settings_row_request` | fn | crates/interface/src/region/settings_row_reading.rs |
