@@ -1331,13 +1331,10 @@ Melyth interface: 38 modules as one library
 | `rgba_of` | fn | crates/interface/src/animation_editors/melyth_animation_editors_engine.rs |
 | `curves_of_row` | fn | crates/interface/src/animation_editors/melyth_animation_editors_engine.rs |
 | `choices_of` | fn | crates/interface/src/animation_editors/melyth_animation_editors_engine.rs |
-| `active_owner_animation` | fn | crates/interface/src/animation_editors/melyth_animation_editors_engine.rs |
-| `active_strip` | fn | crates/interface/src/animation_editors/melyth_animation_editors_engine.rs |
 | `active_curve_reference` | fn | crates/interface/src/animation_editors/melyth_animation_editors_engine.rs |
 | `flag_of` | fn | crates/interface/src/animation_editors/melyth_animation_editors_engine.rs |
 | `number_of` | fn | crates/interface/src/animation_editors/melyth_animation_editors_engine.rs |
 | `text_of` | fn | crates/interface/src/animation_editors/melyth_animation_editors_engine.rs |
-| `active_part_animation` | fn | crates/interface/src/animation_editors/melyth_animation_editors_engine.rs |
 | `marker_target_of` | fn | crates/interface/src/animation_editors/melyth_animation_editors_engine.rs |
 | `action_identifier` | fn | crates/interface/src/animation_editors/melyth_animation_editors_engine.rs |
 | `action_of_identifier` | fn | crates/interface/src/animation_editors/melyth_animation_editors_engine.rs |
@@ -8255,7 +8252,6 @@ Melyth interface: 38 modules as one library
 | `cache_display_in` | fn | crates/interface/src/timeline/melyth_editor_cache_strips.rs |
 | `active_object_cache_strips` | fn | crates/interface/src/timeline/melyth_editor_cache_strips.rs |
 | `shows_keys_from_selected_only` | fn | crates/interface/src/timeline/melyth_timeline_snapshot.rs |
-| `timeline_owners` | fn | crates/interface/src/timeline/melyth_timeline_snapshot.rs |
 | `marked_keys_of` | fn | crates/interface/src/timeline/melyth_timeline_snapshot.rs |
 | `shows_markers_in` | fn | crates/interface/src/timeline/melyth_timeline_snapshot.rs |
 | `timeline_snapshot` | fn | crates/interface/src/timeline/melyth_timeline_snapshot.rs |

@@ -2,8 +2,6 @@ use crate::animation_editors::animation_editor_kind::AnimationEditorKind;
 use crate::animation_editors::melyth_animation_editors_engine::action_identifier;
 use crate::animation_editors::melyth_animation_editors_engine::action_options;
 use crate::animation_editors::melyth_animation_editors_engine::active_curve_reference;
-use crate::animation_editors::melyth_animation_editors_engine::active_owner_animation;
-use crate::animation_editors::melyth_animation_editors_engine::active_strip;
 use crate::animation_editors::melyth_animation_editors_engine::choices_of;
 use crate::animation_editors::melyth_animation_editors_engine::serde_name_of;
 use crate::animation_editors::sidebar_facts::{ActionRangeFacts, FieldRow, FieldShown, ModifierCard};
@@ -20,8 +18,7 @@ use melyth_action_values::rigging::drivers::driver::DriverTarget;
 use melyth_foundation::interface_draw_list::field_reflect::FieldReflect;
 use melyth_interface_draw::layout_tree::ChoiceOption;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_operators::animate_animation_core::animation_channels::listed_curve;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_action_values::animation_core_values::animation_channels::ChannelRow;
 use melyth_action_values::animation::fcurve_modifier_choices::ModifierEditing;
@@ -148,7 +145,7 @@ pub fn object_identifier_of(target: &DriverTarget) -> String {
 }
 
 pub fn action_range_of(engine: &EngineSnapshot, action_id: ActionId) -> Option<ActionRangeFacts> {
-    let action = engine.project().action(action_id)?;
+    let action = engine.action(action_id)?;
     let keyed = action.slots.iter().flat_map(|slot| slot.curves.iter()).flat_map(|curve| curve.keys.iter());
     let (first, last) =
         keyed.fold((f32::MAX, f32::MIN), |(low, high), key| (low.min(key.point[0]), high.max(key.point[0])));
@@ -208,7 +205,7 @@ pub fn anim_data_facts_of(animation: Option<&AnimData>) -> AnimDataFacts {
 }
 
 pub fn slot_facts_of(engine: &EngineSnapshot, animation: &AnimData) -> Option<SlotFacts> {
-    let action = engine.project().action(animation.action?)?;
+    let action = engine.action(animation.action?)?;
     let slot = animation
         .slot
         .and_then(|handle| action.slots.iter().find(|slot| slot.handle == handle))
@@ -226,9 +223,9 @@ pub fn sidebar_choices_of(engine: &EngineSnapshot) -> SidebarChoices {
         arrives: None,
     }];
 
-    objects.extend(engine.project().every_part().map(|part| ChoiceOption {
-        identifier: part.id.0.to_string(),
-        label: part.name.clone(),
+    objects.extend(engine.every_object_row().into_iter().map(|object| ChoiceOption {
+        identifier: object.id.to_string(),
+        label: object.name,
         icon: None,
         tooltip: None,
         arrives: None,
@@ -261,7 +258,7 @@ pub fn fill_curve_facts(
     facts: &mut SidebarFacts,
 ) {
     let Some(reference) = active_curve_reference(engine, rows) else { return };
-    let Some(found) = listed_curve(engine.project(), &reference) else { return };
+    let Some(found) = engine.animated_curve(&reference) else { return };
 
     let name =
         rows.iter().find(|row| row.kind.curve() == Some(&reference)).map_or_else(String::new, |row| row.name.clone());
@@ -298,12 +295,12 @@ pub fn sidebar_of(engine: &EngineSnapshot, kind: AnimationEditorKind, rows: &[Ch
     match kind {
         AnimationEditorKind::Graph | AnimationEditorKind::Drivers => fill_curve_facts(engine, kind, rows, &mut facts),
         AnimationEditorKind::NonlinearAnimation => {
-            let owner_animation = active_owner_animation(engine);
+            let owner_animation = engine.active_owner_animation();
 
             facts.has_active_object = owner_animation.is_some();
-            facts.anim_data = owner_animation.map(|(_, animation)| anim_data_facts_of(animation.as_ref()));
+            facts.anim_data = owner_animation.map(|(_, animation)| anim_data_facts_of(animation));
 
-            if let Some((_, strip)) = active_strip(engine) {
+            if let Some((_, strip)) = engine.active_nla_strip() {
                 facts.strip_modifiers = modifier_cards_of(&strip.modifiers, |modifier| &modifier.kind);
                 facts.active_strip = Some(ActiveStripFacts {
                     name: strip.name.clone(),
@@ -325,18 +322,17 @@ pub fn sidebar_of(engine: &EngineSnapshot, kind: AnimationEditorKind, rows: &[Ch
             }
         }
         AnimationEditorKind::DopeSheet => {
-            let owner_animation = active_owner_animation(engine);
+            let owner_animation = engine.active_owner_animation();
 
             facts.has_active_object = owner_animation.is_some();
 
             let animation = owner_animation.and_then(|(_, animation)| animation);
 
-            facts.anim_data = facts.has_active_object.then(|| anim_data_facts_of(animation.as_ref()));
+            facts.anim_data = facts.has_active_object.then(|| anim_data_facts_of(animation));
             facts.action_range = animation
-                .as_ref()
                 .and_then(|animation| animation.action)
                 .and_then(|action| action_range_of(engine, action));
-            facts.slot = animation.as_ref().and_then(|animation| slot_facts_of(engine, animation));
+            facts.slot = animation.and_then(|animation| slot_facts_of(engine, animation));
         }
     }
 

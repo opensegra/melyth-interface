@@ -14,6 +14,7 @@ use melyth_operators::animate_animation_core::scene_clock::SceneTimeClock;
 use melyth_operators::jobs_core::jobs::{JobStatus, LedgerJobSummary};
 use melyth_operators::jobs_core::mesh_spreadsheet::EditStatistics;
 use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_action_values::preference_values::animation_display_preferences::timecode_style;
 use melyth_action_values::preference_values::interface_preferences::RenderDisplay;
@@ -86,7 +87,7 @@ fn scene_duration_of(engine: &EngineSnapshot) -> Option<String> {
         frame_count as f64 / frames_per_second,
         frames_per_second,
         DURATION_BREVITY,
-        timecode_style(&engine.view().animation_area.defaults),
+        timecode_style(&engine.animation_area().defaults),
     );
 
     Some(format!("Duration: {timecode} (Frame {shown_frame}/{frame_count})"))
@@ -144,7 +145,7 @@ pub fn running_job_of(engine: &EngineSnapshot) -> Option<RunningJob> {
         kind: newest.kind,
         stopping: newest.cancel_requested,
         shows_render_view: newest.kind == JobKind::Render
-            && RenderDisplay::chosen(&engine.view().animation_area.defaults) != RenderDisplay::None,
+            && RenderDisplay::chosen(&engine.animation_area().defaults) != RenderDisplay::None,
         started: newest.started,
     })
 }
