@@ -2,13 +2,14 @@ use crate::panels::modifier_widget_keys::{
     CACHE_FILE_KEY, CACHE_LAYERS_KEY, FALLOFF_CURVE_KEY, PROFILE_KEY, PROJECTORS_KEY, modifier_widget_key,
 };
 use crate::panels::properties_content::{CurveContent, CurveWidgetOwner, ListContent, PropertiesContent};
+use melyth_action_values::curve_mapping::tables::CurveMapping;
 use melyth_action_values::document::part::id::PartId;
 use melyth_action_values::document::preferences::mapping_edits::CurveMappingOwner;
 use melyth_action_values::document::preferences::profile_edits::ProfileOwner;
 use melyth_engine_session::part_modifier_facts::{ModifierFacts, PartModifierFacts};
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_interface_draw::layout_tree::CurvePoints;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
+use melyth_interface_draw::layout_tree::CurvePoints;
 use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
 
 use crate::region::live_property_reading::live_property_of;
@@ -86,13 +87,10 @@ fn profile_curve_of(part: PartId, shown: &ShownModifier<'_>) -> Option<CurveCont
     })
 }
 
-fn falloff_curve_of(part: PartId, shown: &ShownModifier<'_>) -> Option<CurveContent> {
-    let index = shown.index;
-    let mapping = shown.facts.falloff_curve.as_ref()?;
-
-    Some(CurveContent {
-        control_id: modifier_control_id(CURVE_MAPPING_PREFIX, part, index),
-        owner: CurveWidgetOwner::Mapping(CurveMappingOwner::Modifier { part: part.0, index: index as u32 }),
+pub fn mapping_curve_content(control_id: String, owner: CurveMappingOwner, mapping: &CurveMapping) -> CurveContent {
+    CurveContent {
+        control_id,
+        owner: CurveWidgetOwner::Mapping(owner),
         curves: mapping
             .curves
             .iter()
@@ -103,7 +101,15 @@ fn falloff_curve_of(part: PartId, shown: &ShownModifier<'_>) -> Option<CurveCont
             .collect(),
         active_curve: mapping.active_curve,
         view: [mapping.view.x_min, mapping.view.y_min, mapping.view.x_max, mapping.view.y_max],
-    })
+    }
+}
+
+fn falloff_curve_of(part: PartId, shown: &ShownModifier<'_>) -> Option<CurveContent> {
+    let index = shown.index;
+    let mapping = shown.facts.falloff_curve.as_ref()?;
+    let owner = CurveMappingOwner::Modifier { part: part.0, index: index as u32 };
+
+    Some(mapping_curve_content(modifier_control_id(CURVE_MAPPING_PREFIX, part, index), owner, mapping))
 }
 
 fn add_projectors(engine: &dyn SnapshotReads, shown: &ShownModifier<'_>, content: &mut PropertiesContent) {
@@ -124,10 +130,9 @@ fn add_cache_file(engine: &dyn SnapshotReads, shown: &ShownModifier<'_>, content
     let Some(name) = shown_text(engine, &format!("{}.{CACHE_FILE_KEY}", shown.path)) else { return };
     let Some(cache_file) = engine.cache_file_facts(&name) else { return };
 
-    content.panel_roots.push((
-        modifier_widget_key(shown.index, CACHE_FILE_KEY),
-        format!("cache_files[\"{}\"]", quoted(&name)),
-    ));
+    content
+        .panel_roots
+        .push((modifier_widget_key(shown.index, CACHE_FILE_KEY), format!("cache_files[\"{}\"]", quoted(&name))));
     content.add_list((
         modifier_widget_key(shown.index, CACHE_LAYERS_KEY),
         ListContent { rows: cache_file.layers.names, active: cache_file.layers.active, arrival: None },

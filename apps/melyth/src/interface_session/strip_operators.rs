@@ -4,6 +4,7 @@ use std::path::Path;
 use melyth_action_values::io::export::property::PropertyValue;
 use melyth_action_values::sequencer::strip::StripColorTag;
 use melyth_actions::actions_sequencer::sequencer_action::SequencerAction;
+use melyth_actions::actions_sequencer::sequencer_action_values::ModifierCopyType;
 use melyth_actions::operator_ids::Action;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
@@ -54,6 +55,19 @@ impl InterfaceSession {
                 let color = color_tag_of(choice.first_name())?;
 
                 Some(self.applied_strip_action(SequencerAction::StripColorTagSet { color: Some(color) }))
+            }
+            OperatorId::SEQUENCER_STRIP_MODIFIER_ADD => {
+                let kind = choice.first_name()?.to_ascii_uppercase();
+
+                Some(self.applied_strip_action(SequencerAction::StripModifierAdd { kind }))
+            }
+            OperatorId::SEQUENCER_STRIP_MODIFIER_COPY => {
+                let kind = match choice.first_name()? {
+                    "append" => ModifierCopyType::Append,
+                    _ => ModifierCopyType::Replace,
+                };
+
+                Some(self.applied_strip_action(SequencerAction::StripModifierCopy { kind: Some(kind) }))
             }
             OperatorId::SOUND_OPEN => {
                 let snapshot = self.melyth.engine.published_snapshot();

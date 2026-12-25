@@ -69,6 +69,8 @@ pub enum TemplateText {
     StackBaseFields,
     StackModifierToggles,
     StackConstraintToggles,
+    StackStripModifierToggles,
+    StackSoundModifierToggles,
     StackConstraintOwner,
     BrowsePrefix,
     DataBlockFakeUserIcon,
@@ -162,7 +164,7 @@ pub fn template_pairs(text: TemplateText) -> impl Iterator<Item = (&'static str,
 mod tests {
     use super::*;
 
-    const EVERY_TEXT: [TemplateText; 133] = [
+    const EVERY_TEXT: [TemplateText; 135] = [
         TemplateText::DecoratorBlankIcon,
         TemplateText::ListActiveRowIcon,
         TemplateText::ListRowIcon,
@@ -224,6 +226,8 @@ mod tests {
         TemplateText::StackBaseFields,
         TemplateText::StackModifierToggles,
         TemplateText::StackConstraintToggles,
+        TemplateText::StackStripModifierToggles,
+        TemplateText::StackSoundModifierToggles,
         TemplateText::StackConstraintOwner,
         TemplateText::BrowsePrefix,
         TemplateText::DataBlockFakeUserIcon,

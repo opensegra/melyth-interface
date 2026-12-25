@@ -33,6 +33,7 @@ use crate::region::modifier_panel_commands::modifier_panel_action;
 use crate::region::properties_editor::PropertiesEditor;
 use crate::region::property_curves::property_animation_action;
 use crate::region::property_press::property_action_of;
+use crate::region::strip_modifier_content::strip_modifier_action;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum CacheFileCommand {
@@ -170,30 +171,37 @@ fn cache_file_request(
 
 fn stack_request_of(engine: &dyn SnapshotReads, editor: &PropertiesEditor, operator: StackOperator) -> Option<Action> {
     let name = editor.content().stack(operator.kind).get(operator.index)?.name.clone();
+
+    if operator.kind == StackKind::StripModifier {
+        return strip_modifier_action(operator.verb, name);
+    }
+
     let part = engine.active_part()?;
     let bone =
         engine.object_facts(part).and_then(|object| object.armature?.active_bone).map(|active_bone| active_bone.name);
 
-    Some(stack_action_request(operator, part.0, &name, bone.as_deref()))
+    stack_action_request(operator, part.0, &name, bone.as_deref())
 }
 
-fn stack_action_request(operator: StackOperator, part: u64, name: &str, bone: Option<&str>) -> Action {
+fn stack_action_request(operator: StackOperator, part: u64, name: &str, bone: Option<&str>) -> Option<Action> {
     let (part, modifier) = (Some(part), name.to_owned());
 
     if operator.kind == StackKind::Modifier {
-        return Action::Modifier(match operator.verb {
+        return Some(Action::Modifier(match operator.verb {
+            StackVerb::Activate => return None,
             StackVerb::Apply => ModifierAction::ApplyModifier { part, modifier },
             StackVerb::MoveUp => ModifierAction::MoveModifierUp { part, modifier },
             StackVerb::MoveDown => ModifierAction::MoveModifierDown { part, modifier },
             StackVerb::Duplicate => ModifierAction::DuplicateModifier { part, modifier },
             StackVerb::Remove => ModifierAction::RemoveModifier { part, modifier },
-        });
+        }));
     }
 
     let bone = (operator.kind == StackKind::BoneConstraint).then_some(bone).flatten().map(str::to_owned);
     let constraint = modifier;
 
-    Action::Modifier(match operator.verb {
+    Some(Action::Modifier(match operator.verb {
+        StackVerb::Activate => return None,
         StackVerb::Apply => ModifierAction::ApplyConstraint { part, bone, constraint },
         StackVerb::MoveUp => {
             ModifierAction::MoveConstraint { part, bone, constraint, direction: ConstraintDirection::Up, index: 0 }
@@ -203,5 +211,5 @@ fn stack_action_request(operator: StackOperator, part: u64, name: &str, bone: Op
         }
         StackVerb::Duplicate => ModifierAction::DuplicateConstraint { part, bone, constraint },
         StackVerb::Remove => ModifierAction::RemoveConstraint { part, bone, constraint },
-    })
+    }))
 }

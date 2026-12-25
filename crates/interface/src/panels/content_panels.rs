@@ -26,6 +26,7 @@ use crate::panels::transform_lock_rows::with_lock_columns;
 const SHAPE_KEY_LIST: &str = "shape_keys";
 const SHAPE_KEY_TITLE: &str = "Shape Keys";
 const BONE_CONSTRAINTS_TAB: &str = "bone_constraints";
+const STRIP_MODIFIERS_TAB: &str = "stripModifier";
 const PANEL_TEMPLATES: [(&str, &str, &str, &str); 7] = [
     ("CLIP_PT_annotation", "annotation", "AnnotationOwner", "annotation"),
     ("IMAGE_PT_annotation", "annotation", "AnnotationOwner", "annotation"),
@@ -250,6 +251,7 @@ fn root_rows(rows: &mut Vec<PanelRow>, root_of_path: &dyn Fn(&str) -> Option<Str
 
 fn stack_kind_of(operation: &PressedOperation, family: &str) -> Option<StackKind> {
     match operation.template()? {
+        PanelTemplate::Modifiers if family == STRIP_MODIFIERS_TAB => Some(StackKind::StripModifier),
         PanelTemplate::Modifiers => Some(StackKind::Modifier),
         PanelTemplate::Constraints if family == BONE_CONSTRAINTS_TAB => Some(StackKind::BoneConstraint),
         PanelTemplate::Constraints => Some(StackKind::ObjectConstraint),

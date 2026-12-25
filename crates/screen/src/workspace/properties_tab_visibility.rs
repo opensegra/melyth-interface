@@ -90,7 +90,7 @@ impl PropertiesTabVisibilityRow {
             Self::shown(PropertiesTab::Material, "material"),
             Self::shown(PropertiesTab::Texture, "texture"),
             Self::shown(PropertiesTab::Strip, "strip"),
-            Self::planned("strip_modifier", "#159"),
+            Self::shown(PropertiesTab::StripModifiers, "strip_modifier"),
         ]
     }
 }

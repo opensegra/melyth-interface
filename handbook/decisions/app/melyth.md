@@ -13085,3 +13085,16 @@ A sound opened from the Source panel is given to the strip it was opened for. Th
 Still disabled: the size of a color strip, stereo views, opening a font for a text strip, and the settings of a scene that is not the active one (#3140).
 
 **Proved by** the unit tests of `strip_tab_content.rs`, `strip_tab_reading.rs` and `strip_operators.rs`: written, not yet run.
+
+## D-22452 · Strip modifiers are cards in the Properties editor
+**Where:** crates/interface/data/interface/panels/strip_modifier_layouts.tsv, crates/interface/src/panels/strip_modifier_layouts.rs, crates/interface/src/region/strip_modifier_content.rs
+
+2026-12-25. The Strip Modifiers tab was hidden and had only an Add row. It now shows one card for each modifier of the active strip. The cards use the
+same tables and the same drawing as object modifiers, so no second kind of card exists. Add Modifier offers sound modifiers for a sound strip and
+picture modifiers for every other strip.
+
+A strip modifier is never applied, so its header has Set Active in place of Apply. The name is a row in the card, because the header shows it as a title.
+
+The Compositor card has the node group but not the inputs of the group, which the engine does not hold.
+
+**Proved by** the unit tests of `strip_modifier_layouts.rs`, `strip_modifier_content.rs` and `stack_operator.rs`: written, not yet run.
