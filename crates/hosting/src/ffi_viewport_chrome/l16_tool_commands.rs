@@ -36,7 +36,7 @@ use melyth_engine_session::l16_tool_reads::{SculptSuggestionPreview, SimilarMatc
 
 use crate::ffi_host::melyth_engine::MelythEngine;
 use crate::ffi_screen::file_select_actions::asked_file_select_of;
-use crate::ffi_viewport_chrome::l16_animation_row_values::l16_animation_row_action;
+use crate::ffi_viewport_chrome::l16_animation_row_values::l16_animation_row_request;
 use crate::ffi_viewport_chrome::l16_cut_away::{cut_away_is_stale, hidden_cut_away, projected_cut_away_lines};
 use crate::ffi_viewport_chrome::l16_form_commands::{applied_l16_form, draw_tool_stroke, refresh_pattern_editor};
 use crate::ffi_viewport_chrome::l16_prop_drag::{PropDragGesture, drag_prop};
@@ -580,7 +580,7 @@ pub fn applied_l16_tool_command(
             false
         }
         ChromeCommand::RunL16AnimationRow { row } => {
-            let action = l16_animation_row_action(melyth.engine.published_snapshot().as_ref(), *row);
+            let action = melyth.engine.action_on_active_part(l16_animation_row_request(*row));
 
             action.is_some_and(|action| apply_chrome_action(melyth, action))
         }

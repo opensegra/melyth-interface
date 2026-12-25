@@ -17,17 +17,9 @@ use melyth_interface::view_state::l16_tools_host_state::L16ToolsHostState;
 use melyth_interface::viewport_chrome::chrome_command::GesturePhase;
 use melyth_interface::viewport_chrome::l16_form_command::{L16FormCommand, MotionDetailSource, SlottedPrimitive};
 use melyth_actions::operator_ids::Action;
-use melyth_operators::l16_animation_row_values::{
-    breathing_row_action, creature_play_row_action, drape_pattern_row_action, hand_over_row_action,
-    legged_gait_row_action, modal_wobble_row_action, mood_row_action, motion_detail_from_action_row_action,
-    motion_detail_from_clip_row_action, natural_idle_row_action, onion_row_action, shortest_rotation_row_action,
-    spherical_rotation_row_action, style_row_action, summary_image_row_action, synopsis_row_action,
-    tcb_keys_row_action, text_pose_row_action,
-};
-use melyth_operators::l16_physics_row_values::{interference_row_action, physics_weight_row_action};
+use melyth_engine_session::active_part_request::ActivePartRequest;
 use melyth_operators::motion_doodle_gait::DOODLE_FRAMES_PER_SECOND;
 use melyth_operators::motion_doodle_segments::segment_motion_doodle;
-use melyth_operators::rule_based_scatter::scatter_row_action;
 use melyth_operators::select_core::l16_ui_tools::outline_match_brush::DEFAULT_OUTLINE_FAIRNESS;
 use melyth_screen::pattern_editor_intents::{
     add_pattern_piece, move_pattern_point, pattern_point_under, pick_pattern_edge, remove_last_pattern_piece,
@@ -148,16 +140,19 @@ fn applied_optional(melyth: &mut MelythEngine, action: Option<Action>) -> bool {
     action.is_some_and(|action| apply_chrome_action(melyth, action))
 }
 
-pub fn applied_l16_form(melyth: &mut MelythEngine, state: &mut L16ToolsHostState, form: &L16FormCommand) -> bool {
-    let snapshot = melyth.engine.published_snapshot();
-    let engine = snapshot.as_ref();
+fn applied_request(melyth: &mut MelythEngine, request: ActivePartRequest) -> bool {
+    let action = melyth.engine.action_on_active_part(request);
 
+    applied_optional(melyth, action)
+}
+
+pub fn applied_l16_form(melyth: &mut MelythEngine, state: &mut L16ToolsHostState, form: &L16FormCommand) -> bool {
     match form {
         L16FormCommand::ApplyMotionDetail { source: MotionDetailSource::Action(name) } => {
-            applied_optional(melyth, motion_detail_from_action_row_action(engine, name))
+            applied_request(melyth, ActivePartRequest::MotionDetailFromAction { action_name: name.clone() })
         }
         L16FormCommand::ApplyMotionDetail { source: MotionDetailSource::Clip(name) } => {
-            applied_optional(melyth, motion_detail_from_clip_row_action(engine, name))
+            applied_request(melyth, ActivePartRequest::MotionDetailFromClip { clip_name: name.clone() })
         }
         L16FormCommand::SetBackdrop { enabled } => apply_chrome_action(
             melyth,
@@ -430,22 +425,29 @@ pub fn applied_l16_form(melyth: &mut MelythEngine, state: &mut L16ToolsHostState
             Action::Workflow(WorkflowAction::ApplyMaterialPreset { part: None, preset: None, roughness: None }),
         ),
         L16FormCommand::OnionSkins { neighbours, frame_step } => {
-            applied_optional(melyth, onion_row_action(engine, *neighbours, *frame_step))
+            applied_request(melyth, ActivePartRequest::OnionSkins { neighbours: *neighbours, frame_step: *frame_step })
         }
         L16FormCommand::TcbKeys { preset } => {
-            applied_optional(melyth, tcb_keys_row_action(engine, preset.tension_continuity_bias()))
+            let tension_continuity_bias = preset.tension_continuity_bias();
+
+            applied_request(melyth, ActivePartRequest::TcbKeys { tension_continuity_bias })
         }
         L16FormCommand::ShortestPathRotationKeys => {
-            applied_optional(melyth, shortest_rotation_row_action(engine))
+            applied_request(melyth, ActivePartRequest::ShortestPathRotationKeys)
         }
         L16FormCommand::SphericalRotation { bone, spherical } => {
-            applied_optional(melyth, spherical_rotation_row_action(engine, bone, *spherical))
+            let request = ActivePartRequest::SphericalRotation {
+                bone_name: bone.clone(),
+                spherical: *spherical,
+            };
+
+            applied_request(melyth, request)
         }
         L16FormCommand::ActionSynopsis { pose_count } => {
-            applied_optional(melyth, synopsis_row_action(engine, *pose_count))
+            applied_request(melyth, ActivePartRequest::ActionSynopsis { pose_count: *pose_count })
         }
         L16FormCommand::MotionSummaryImage { pose_count, view } => {
-            applied_optional(melyth, summary_image_row_action(engine, *pose_count, *view))
+            applied_request(melyth, ActivePartRequest::MotionSummaryImage { pose_count: *pose_count, view: *view })
         }
         L16FormCommand::SyncDanceToMusic => {
             asked_file_select_of(melyth, FileSelectOperation::DanceMusic);
@@ -453,13 +455,14 @@ pub fn applied_l16_form(melyth: &mut MelythEngine, state: &mut L16ToolsHostState
             false
         }
         L16FormCommand::PlayCreatureMotion { motion_action } => {
-            applied_optional(melyth, creature_play_row_action(engine, motion_action))
+            applied_request(melyth, ActivePartRequest::PlayCreatureMotion { action_name: motion_action.clone() })
         }
         L16FormCommand::DrapePattern => {
             let pattern = &state.view.pattern_editor;
-            let action = drape_pattern_row_action(engine, pattern.pieces.clone(), pattern.seams.clone());
+            let request =
+                ActivePartRequest::DrapePattern { pieces: pattern.pieces.clone(), seams: pattern.seams.clone() };
 
-            applied_optional(melyth, action)
+            applied_request(melyth, request)
         }
         L16FormCommand::ExportPatternSvg => {
             asked_file_select_of(melyth, FileSelectOperation::ExportPatternSvg);
@@ -536,39 +539,54 @@ pub fn applied_l16_form(melyth: &mut MelythEngine, state: &mut L16ToolsHostState
             applied
         }
         L16FormCommand::GenerateBreathing { calm, talking } => {
-            applied_optional(melyth, breathing_row_action(engine, (*calm, *talking)))
+            applied_request(melyth, ActivePartRequest::BreathingCycle { calm: *calm, talking: *talking })
         }
         L16FormCommand::ModalWobble { preset, pace } => {
-            let settings = (pace.speed_factor(), pace.amplitude_factor(), pace.stays_in_place());
+            let request = ActivePartRequest::ModalWobble {
+                mode_weights: preset.mode_weights(),
+                speed_factor: pace.speed_factor(),
+                amplitude_factor: pace.amplitude_factor(),
+                in_place: pace.stays_in_place(),
+            };
 
-            applied_optional(melyth, modal_wobble_row_action(engine, preset.mode_weights(), settings))
+            applied_request(melyth, request)
         }
         L16FormCommand::GenerateNaturalIdle { personality } => {
-            applied_optional(melyth, natural_idle_row_action(engine, *personality))
+            applied_request(melyth, ActivePartRequest::NaturalIdle { personality: *personality })
         }
         L16FormCommand::SetInterference { enabled } => {
-            applied_optional(melyth, interference_row_action(engine, *enabled))
+            applied_request(melyth, ActivePartRequest::Interference { enabled: *enabled })
         }
         L16FormCommand::ScatterSelected { count } => {
-            applied_optional(melyth, scatter_row_action(engine, usize::from(*count)))
+            applied_request(melyth, ActivePartRequest::ScatterSelected { count: usize::from(*count) })
         }
         L16FormCommand::PhysicsWeight { percent } => {
-            applied_optional(melyth, physics_weight_row_action(engine, f32::from(*percent) / 100.0))
+            applied_request(melyth, ActivePartRequest::PhysicsWeight { weight: f32::from(*percent) / 100.0 })
         }
         L16FormCommand::LeggedGait { gait, along_path } => {
-            applied_optional(melyth, legged_gait_row_action(engine, *gait, *along_path))
+            applied_request(melyth, ActivePartRequest::LeggedGait { gait: *gait, along_path: *along_path })
         }
         L16FormCommand::ApplyMood { neutral_cycle, mood_cycle } => {
-            applied_optional(melyth, mood_row_action(engine, (neutral_cycle, mood_cycle)))
+            let request = ActivePartRequest::MoodDial {
+                neutral_cycle: neutral_cycle.clone(),
+                mood_cycle: mood_cycle.clone(),
+            };
+
+            applied_request(melyth, request)
         }
         L16FormCommand::TranslateStyle { plain_example, styled_example } => {
-            applied_optional(melyth, style_row_action(engine, (plain_example, styled_example)))
+            let request = ActivePartRequest::TranslateStyle {
+                plain_example: plain_example.clone(),
+                styled_example: styled_example.clone(),
+            };
+
+            applied_request(melyth, request)
         }
         L16FormCommand::PoseFromText { prompt } => {
-            applied_optional(melyth, text_pose_row_action(engine, prompt))
+            applied_request(melyth, ActivePartRequest::PoseFromText { prompt: prompt.clone() })
         }
         L16FormCommand::InertialHandOver { from_action } => {
-            applied_optional(melyth, hand_over_row_action(engine, from_action))
+            applied_request(melyth, ActivePartRequest::HandOverFrom { action_name: from_action.clone() })
         }
     }
 }
