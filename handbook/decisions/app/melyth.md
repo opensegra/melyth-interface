@@ -13390,3 +13390,20 @@ The 2D editors still place annotation points at the standard distances and erase
 
 **Proved by** the tests of `annotation_gesture.rs`, `annotate_options.rs`, `engine_preferences_tests.rs` and
 `tool_rows.rs`: written, not yet run.
+
+## D-22467 · Stroke brushes show their curves, materials, palette and thickness profile
+
+**Where:** `crates/interface/data/interface/panels/panels_tool_2.tsv`, `crates/interface/data/interface/panels/panels_header.tsv`, `crates/interface/src/region/melyth_region_widgets.rs`, `crates/interface/src/region/stroke_brush_owner.rs`, `crates/interface/src/viewport_chrome/stroke_tool_header.rs`, `crates/interface/src/viewport_chrome/tool_settings_items.rs`
+
+2026-12-26: the rows of a stroke brush that waited for the engine are enabled: the size, strength, jitter and randomize
+curves, the pinned material, the outline material, the stroke mode, presets, and the palette. In Vertex Paint the colour
+rows and the tool header read the shared colour while Use Unified Color is on.
+
+The thickness profile belongs to the shape tools alone. The viewport tells its panels whether a shape tool is active
+(`context.shape_tool`); the Properties editor has no active tool, so it leaves the rows out. The shape tools count as
+brush tools, so the header shows the brush, its settings and the profile.
+
+Without a pinned material the row shows the object's material and cannot be changed there. The Subdivisions row is
+removed: it belongs to a shape being drawn, not to the brush.
+
+**Proved by** the tests of `stroke_brush_panel_rows.rs` and `viewport_poll_reads.rs`: written, not yet run.

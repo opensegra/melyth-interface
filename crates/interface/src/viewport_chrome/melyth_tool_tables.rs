@@ -232,13 +232,17 @@ const PARTICLE_BRUSH_TOOLS: &[ToolRow] = &[
 ];
 const PARTICLE_GROUPS: &[&[ToolRow]] = &[&[PARTICLE_SELECT_TOOLS, CURSOR_TOOL]];
 const STROKE_PRIMITIVE_TOOLS: ToolRow = &[
-    wired("Box", "ops.gpencil.primitive_box"),
-    wired("Circle", "ops.gpencil.primitive_circle"),
-    wired("Line", "ops.gpencil.primitive_line"),
-    wired("Polyline", "ops.gpencil.primitive_polyline"),
-    wired("Arc", "ops.gpencil.primitive_arc"),
-    wired("Curve", "ops.gpencil.primitive_curve"),
+    brush("Box", "ops.gpencil.primitive_box"),
+    brush("Circle", "ops.gpencil.primitive_circle"),
+    brush("Line", "ops.gpencil.primitive_line"),
+    brush("Polyline", "ops.gpencil.primitive_polyline"),
+    brush("Arc", "ops.gpencil.primitive_arc"),
+    brush("Curve", "ops.gpencil.primitive_curve"),
 ];
+pub fn draws_stroke_shape(title: &str) -> bool {
+    STROKE_PRIMITIVE_TOOLS.iter().any(|tool| tool.title == title)
+}
+
 const STROKE_PAINT_GROUPS: &[&[ToolRow]] = &[
     &[CURSOR_TOOL],
     &[

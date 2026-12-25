@@ -27,7 +27,7 @@ use melyth_interface::viewport_chrome::melyth_viewport_tool_header_glue::{
     live_identifiers, orientation_slot_of, paint_settings_path, shown_tool_values, stored_change,
 };
 use melyth_interface::viewport_chrome::setting_path::DEGREES_SUFFIX;
-use melyth_interface::viewport_chrome::stroke_tool_header::stroke_header_rows;
+use melyth_interface::viewport_chrome::stroke_tool_header::{stroke_header_rows, stroke_shape_header_row};
 use melyth_interface::viewport_chrome::tool_header_kinds::tool_header_kinds_of;
 use melyth_interface::viewport_chrome::tool_header_layout::{
     ORIENTATION_KEY, tool_header_orientation_options, tool_header_path, tool_header_popup_layout,
@@ -47,6 +47,7 @@ pub fn insert_tool_header(
     let shown_values = shown_tool_values(active_tool);
     let settings = engine.tool_settings();
     let mode = snapshot.mode;
+    let draws_shape = snapshot.active_tool_draws_stroke_shape();
     let panels = &mut snapshot.panels;
 
     let chosen = active_tool.chosen.clone();
@@ -87,6 +88,9 @@ pub fn insert_tool_header(
     };
 
     insert_live_rows(panels, live_rows);
+    if draws_shape {
+        insert_live_rows(panels, vec![stroke_shape_header_row(engine)]);
+    }
 
     let brush = brush_paint_mode(mode).and_then(|paint| engine.active_brush(paint));
 

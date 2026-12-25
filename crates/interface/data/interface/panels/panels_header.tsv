@@ -917,12 +917,12 @@ node	body	0			operator	grease_pencil.material_select.deselect	Deselect
 node	body	0			property	property.color	MaterialGPencilStyle.color	Stroke Color	number	1.000|1.000|1.000|1.000	
 node	body	0			property	property.fill_color	MaterialGPencilStyle.fill_color	Fill Color	number	0.000|0.000|0.000|0.000	
 panel	header.grease_pencil.layers	TOPBAR_PT_grease_pencil_vertex_color	Color Attribute		0	0	when context.object && Object.type == "GREASEPENCIL"	
-node	body	0			operator	template.color_picker	Color Picker		#158
-node	body	0			property	property.color		Color	number	1.000|1.000|1.000|1.000	
-node	body	0			property	property.secondary_color		Secondary Color	number	0.000|0.000|0.000	
+node	body	0			property	property.color	Brush.color		wheel		
+node	body	0			property	property.color	Brush.color	Color	number	0.000|0.000|0.000	
+node	body	0			property	property.secondary_color	Brush.secondary_color	Secondary Color	number	0.000|0.000|0.000	
 node	body	0			operator	paint.brush_colors_flip	Swap Colors	FILE_REFRESH	
 node	body	0			operator	template.ID	Data-Block		
-node	body	0			operator	template.palette	Palette		#158
+node	body	0			operator	template.palette	Palette		
 node	body	0			property	property.vertex_mode	BrushGpencilSettings.vertex_mode	Mode	choice	Stroke	
 node	body	0			property	property.vertex_color_factor	BrushGpencilSettings.vertex_color_factor	Mix Factor	number	0.000	
 panel	header.clip.display	CLIP_PT_display	Clip Display		0	0		

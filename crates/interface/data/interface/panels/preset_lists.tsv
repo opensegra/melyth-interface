@@ -171,3 +171,4 @@ STRIP_PT_effect_text_style_presets	Text Style Presets	preset.STRIP_PT_effect_tex
 USERPREF_PT_text_editor_presets	Text Editor Presets	preset.USERPREF_PT_text_editor_presets.internal	Internal
 USERPREF_PT_text_editor_presets	Text Editor Presets	preset.USERPREF_PT_text_editor_presets.visual_studio_code	Visual Studio Code
 NODE_PT_node_color_presets	Color Presets		
+VIEW3D_PT_gpencil_brush_presets	Brush Presets		

@@ -7,8 +7,10 @@ use melyth_actions::interface::InterfaceAction;
 use melyth_actions::operator_ids::Action;
 use melyth_application::action_composition::apply_action;
 use melyth_document_tools::history::execute::Source;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_hosting::ffi_viewport_chrome::melyth_viewport_chrome_snapshot::melyth_viewport_tool_header_glue::live_header_rows;
+use melyth_hosting::interface_region_content::melyth_region_properties::melyth_region_content::properties_content_of;
 use melyth_interface::popup::melyth_brush_shelf::brush_shelf_content;
 use melyth_interface::region::property_press::property_action_of;
 use melyth_interface::region::stroke_brush_owner::{stroke_brush_name, stroke_brush_type};
@@ -94,4 +96,29 @@ fn draw_mode_offers_its_own_brush_shelf() {
     let shelf = brush_shelf_content(&*engine.published_snapshot()).unwrap_or_else(|| panic!("a brush shelf"));
 
     assert_eq!(shelf.id, "brush_gpencil_paint");
+}
+
+#[test]
+fn draw_mode_reads_the_curves_and_owners_of_its_brush() {
+    let mut engine = drawn_strokes();
+    let snapshot = engine.published_snapshot();
+    let content = properties_content_of(&*snapshot, snapshot.active_part(), None);
+
+    for curve in ["size", "strength", "jitter", "random_pressure", "random_strength", "random_uv", "stroke_thickness"] {
+        assert!(content.curve_of(curve).is_some(), "{curve}");
+    }
+
+    assert_eq!(content.root_of("tool", "Paint"), Some("scene.tool_settings.gpencil_paint"));
+}
+
+#[test]
+fn pinning_the_material_of_a_stroke_brush_is_one_edit() {
+    let mut engine = drawn_strokes();
+    let pin = "scene.tool_settings.gpencil_paint.brush.gpencil_settings.use_material_pin";
+    let action = property_action_of(&*engine.published_snapshot(), pin, &ShownValue::Flag(true), None)
+        .unwrap_or_else(|| panic!("the pin builds no action"));
+
+    perform(&mut engine, action);
+
+    assert_eq!(shown_value(&mut engine, pin), ShownValue::Flag(true));
 }

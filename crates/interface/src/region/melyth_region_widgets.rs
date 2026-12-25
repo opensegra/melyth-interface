@@ -10,6 +10,7 @@ use melyth_action_values::document::preferences::mapping_edits::CurveMappingEdit
 use melyth_action_values::document::preferences::mapping_edits::CurveMappingOwner;
 use melyth_action_values::document::preferences::profile_edits::ProfileEdit;
 use melyth_action_values::document::preferences::profile_edits::ProfileOwner;
+use melyth_action_values::grease_pencil::brush::StrokeBrushCurve;
 use melyth_action_values::sculpt_paint::brush::BrushCurve;
 use melyth_action_values::sculpt_paint::modes::PaintMode;
 use melyth_actions::data::DataAction;
@@ -17,13 +18,16 @@ use melyth_actions::operator_ids::Action;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface_draw::area_drag::{AreaDrag, AreaDragStep};
-use melyth_interface_draw::layout_tree::{CurvePoints, RampStop};
+use melyth_interface_draw::layout_tree::RampStop;
 use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
 
 const RAMP_PREFIX: &str = "colour_ramp.";
-use crate::region::melyth_region_modifier_content::CURVE_MAPPING_PREFIX;
+use crate::region::melyth_region_modifier_content::{CURVE_MAPPING_PREFIX, mapping_curve_content};
+use crate::region::stroke_brush_owner::active_stroke_brush;
 
 const PAINT_BRUSH_OWNER: &str = "paint_brush";
+const STROKE_BRUSH_OWNER: &str = "stroke_brush";
+const STROKE_THICKNESS: &str = "stroke_thickness";
 const TEXTURE_OWNER: &str = "texture";
 const TOOL_FAMILY: &str = "tool";
 const TEXTURE_FAMILY: &str = "texture";
@@ -34,6 +38,15 @@ const SHOWN_BRUSH_CURVES: [(BrushCurve, &str); 5] = [
     (BrushCurve::Size, "size"),
     (BrushCurve::Strength, "strength"),
     (BrushCurve::CurveParameterFalloff, "curve_parameter_falloff"),
+];
+
+const SHOWN_STROKE_CURVES: [(StrokeBrushCurve, &str); 6] = [
+    (StrokeBrushCurve::Size, "size"),
+    (StrokeBrushCurve::Strength, "strength"),
+    (StrokeBrushCurve::Jitter, "jitter"),
+    (StrokeBrushCurve::RandomPressure, "random_pressure"),
+    (StrokeBrushCurve::RandomStrength, "random_strength"),
+    (StrokeBrushCurve::RandomUv, "random_uv"),
 ];
 
 pub fn paint_mode_of(mode: ViewportMode) -> Option<PaintMode> {
@@ -77,6 +90,26 @@ fn ramp_locals(ramp: &RampContent, content: &mut PropertiesContent) {
     ]);
 }
 
+fn add_stroke_curves(engine: &dyn SnapshotReads, content: &mut PropertiesContent) {
+    let Some(mode) = engine.mode_facts().grease_pencil_mode else { return };
+    let Some(brush) = active_stroke_brush(engine, mode) else { return };
+
+    let paint = &engine.tool_settings().grease_pencil_paint;
+    let settings = paint.settings_of(brush);
+
+    for (curve, name) in SHOWN_STROKE_CURVES {
+        let control_id = format!("{CURVE_MAPPING_PREFIX}{STROKE_BRUSH_OWNER}.{name}");
+        let owner = CurveMappingOwner::StrokeBrush { curve };
+
+        content.curves.push((name.to_owned(), mapping_curve_content(control_id, owner, settings.curve(curve))));
+    }
+
+    let control_id = format!("{CURVE_MAPPING_PREFIX}{STROKE_THICKNESS}");
+    let thickness = mapping_curve_content(control_id, CurveMappingOwner::StrokeThickness, &paint.thickness_curve);
+
+    content.curves.push((STROKE_THICKNESS.to_owned(), thickness));
+}
+
 pub fn add_widget_content(
     engine: &dyn SnapshotReads,
     mode: ViewportMode,
@@ -97,28 +130,14 @@ pub fn add_widget_content(
         content.ramps.push((TOOL_FAMILY.to_owned(), ramp));
 
         for (curve, name) in SHOWN_BRUSH_CURVES {
-            let mapping = brush.curves.curve(curve);
-            let curves = mapping
-                .curves
-                .iter()
-                .map(|map| CurvePoints {
-                    points: map.points.iter().map(|point| [point.x, point.y]).collect(),
-                    selected: map.points.iter().map(|point| point.selected).collect(),
-                })
-                .collect();
-            let view = [mapping.view.x_min, mapping.view.y_min, mapping.view.x_max, mapping.view.y_max];
+            let control_id = format!("{CURVE_MAPPING_PREFIX}{PAINT_BRUSH_OWNER}.{name}");
+            let owner = CurveMappingOwner::PaintBrush { curve, paint_mode };
 
-            content.curves.push((
-                name.to_owned(),
-                CurveContent {
-                    control_id: format!("{CURVE_MAPPING_PREFIX}{PAINT_BRUSH_OWNER}.{name}"),
-                    owner: CurveWidgetOwner::Mapping(CurveMappingOwner::PaintBrush { curve, paint_mode }),
-                    curves,
-                    active_curve: mapping.active_curve,
-                    view,
-                },
-            ));
+            content.curves.push((name.to_owned(), mapping_curve_content(control_id, owner, brush.curves.curve(curve))));
         }
+    }
+    if paint_mode.is_none() {
+        add_stroke_curves(engine, content);
     }
 
     let Some(texture) = texture else { return };

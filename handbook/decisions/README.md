@@ -1906,3 +1906,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22464 | Every Draw mode tool works, and strips, nodes, actions and workspaces list their own properties | [app/melyth.md](app/melyth.md) |
 | D-22465 | One annotate gesture draws in the 3D view and in every 2D editor | [app/melyth.md](app/melyth.md) |
 | D-22466 | Stroke, drawing and annotation settings that had no engine behind them are live | [app/melyth.md](app/melyth.md) |
+| D-22467 | Stroke brushes show their curves, materials, palette and thickness profile | [app/melyth.md](app/melyth.md) |

@@ -6,17 +6,24 @@ use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface_draw::layout_tree::{ChoiceOption, PropertyControl};
 
 use crate::region::live_property_reading::live_property_of;
-use crate::region::stroke_brush_owner::{stroke_brush_type, stroke_paint_root};
+use crate::region::stroke_brush_owner::{STROKE_SCULPT_ROOT, stroke_brush_type, stroke_paint_root};
+use crate::region::unified_paint_owner::paint_owner_root_of;
 use crate::viewport_chrome::header_setting::{HeaderLook, HeaderSetting, expanded, plain, pressure};
 use crate::viewport_chrome::melyth_viewport_tool_header_glue::{PRESSURE_ICON, expanded_direction};
 use crate::viewport_chrome::viewport_tool_header_snapshot::LiveHeaderRow;
 
+pub const STROKE_COLOR_MODE_PATH: &str = "scene.tool_settings.gpencil_paint.color_mode";
+
+const BRUSH_PREFIX: &str = "brush.";
+const THICKNESS_CURVE_FIELD: &str = "use_thickness_curve";
+const THICKNESS_CURVE_ICON: &str = "SPHERECURVE";
 const COLOR_MODE: &str = "color_mode";
 const COLOR: &str = "brush.color";
 const DIRECTION: &str = "brush.direction";
 const LOCKED_SIZE: &str = "brush.use_locked_size";
 const FILL_SOLVER: &str = "brush.gpencil_settings.fill_solver";
 const ERASER_MODE: &str = "brush.gpencil_settings.eraser_mode";
+const STROKE_TYPE: &str = "brush.gpencil_settings.stroke_type";
 const VERTEX_MODE: &str = "brush.gpencil_settings.vertex_mode";
 const ACTIVE_LAYER_ONLY: HeaderSetting = plain("brush.gpencil_settings.use_active_layer_only", "Active Layer");
 const SIZE: HeaderSetting = plain("brush.size", "Size");
@@ -24,9 +31,12 @@ const SIZE_PRESSURE: HeaderSetting = pressure("brush.use_pressure_size");
 const STRENGTH: HeaderSetting = plain("brush.strength", "Strength");
 const STRENGTH_PRESSURE: HeaderSetting = pressure("brush.use_pressure_strength");
 
-const CHOICE_ICONS: [(&str, &str, &str); 5] = [
+const CHOICE_ICONS: [(&str, &str, &str); 8] = [
     (COLOR_MODE, "MATERIAL", "MATERIAL"),
     (COLOR_MODE, "VERTEXCOLOR", "VPAINT_HLT"),
+    (STROKE_TYPE, "STROKE", "GP_DRAW_STROKE"),
+    (STROKE_TYPE, "FILL", "GP_DRAW_FILL"),
+    (STROKE_TYPE, "BOTH", "GP_DRAW_BOTH"),
     (VERTEX_MODE, "STROKE", "GP_DRAW_STROKE"),
     (VERTEX_MODE, "FILL", "GP_DRAW_FILL"),
     (VERTEX_MODE, "BOTH", "GP_DRAW_BOTH"),
@@ -80,7 +90,7 @@ fn draw_settings(facts: &DrawBrushFacts) -> Vec<HeaderSetting> {
     settings.extend([SIZE_PRESSURE, STRENGTH, STRENGTH_PRESSURE]);
 
     match facts.brush_type.as_str() {
-        "DRAW" => settings.push(expanded("brush.gpencil_settings.caps_type")),
+        "DRAW" => settings.extend([expanded(STROKE_TYPE), expanded("brush.gpencil_settings.caps_type")]),
         "ERASE" => {
             settings.extend([expanded(ERASER_MODE), ACTIVE_LAYER_ONLY]);
 
@@ -198,7 +208,10 @@ pub fn stroke_header_rows(engine: &dyn SnapshotReads, mode: ObjectMode) -> Vec<(
     settings_of(engine, mode, root)
         .into_iter()
         .filter_map(|setting| {
-            let path = format!("{root}.{}", setting.identifier);
+            let path = match setting.identifier.strip_prefix(BRUSH_PREFIX) {
+                Some(field) => format!("{}.{field}", paint_owner_root_of(engine, root, field)),
+                None => format!("{root}.{}", setting.identifier),
+            };
             let property = live_property_of(engine, &path);
             let row = LiveHeaderRow {
                 label: setting.label.to_owned(),
@@ -211,6 +224,20 @@ pub fn stroke_header_rows(engine: &dyn SnapshotReads, mode: ObjectMode) -> Vec<(
             Some((row, property.value))
         })
         .collect()
+}
+
+pub fn stroke_shape_header_row(engine: &dyn SnapshotReads) -> (LiveHeaderRow, ShownValue) {
+    let path = format!("{STROKE_SCULPT_ROOT}.{THICKNESS_CURVE_FIELD}");
+    let shown = live_property_of(engine, &path).value;
+    let row = LiveHeaderRow {
+        label: String::new(),
+        path,
+        control: PropertyControl::Toggle,
+        icon: Some(THICKNESS_CURVE_ICON.to_owned()),
+        enabled: true,
+    };
+
+    (row, shown)
 }
 
 fn toolbar_brush_of(mode: ObjectMode, title: &str, brush_type: &str) -> Option<&'static str> {

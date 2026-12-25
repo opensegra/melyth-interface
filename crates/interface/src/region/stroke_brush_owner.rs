@@ -1,4 +1,5 @@
 use melyth_action_values::assets::library::data::block_key::{DataBlockKey, DataBlockKind};
+use melyth_action_values::document::brush_id::BrushId;
 use melyth_action_values::rigging::object::kind::ObjectMode;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
@@ -52,9 +53,10 @@ pub fn stroke_brush_type(engine: &dyn SnapshotReads, mode: ObjectMode) -> Option
     }
 }
 
-pub fn stroke_brush_name(engine: &dyn SnapshotReads, mode: ObjectMode) -> Option<String> {
+pub fn active_stroke_brush(engine: &dyn SnapshotReads, mode: ObjectMode) -> Option<BrushId> {
     let brushes = &engine.tool_settings().grease_pencil_paint.active_brushes;
-    let active = match mode {
+
+    match mode {
         ObjectMode::PaintGreasePencil => brushes.draw,
         ObjectMode::SculptGreasePencil => brushes.sculpt,
         ObjectMode::WeightGreasePencil => brushes.weight,
@@ -67,9 +69,13 @@ pub fn stroke_brush_name(engine: &dyn SnapshotReads, mode: ObjectMode) -> Option
         | ObjectMode::TexturePaint
         | ObjectMode::Pose
         | ObjectMode::SculptCurves => None,
-    };
+    }
+}
 
-    engine.data_block_name(DataBlockKey { kind: DataBlockKind::Brush, id: active?.0 })
+pub fn stroke_brush_name(engine: &dyn SnapshotReads, mode: ObjectMode) -> Option<String> {
+    let active = active_stroke_brush(engine, mode)?;
+
+    engine.data_block_name(DataBlockKey { kind: DataBlockKind::Brush, id: active.0 })
 }
 
 pub fn stroke_owner_roots(mode: Option<ObjectMode>) -> Vec<(&'static str, String)> {
@@ -83,6 +89,8 @@ pub fn stroke_owner_roots(mode: Option<ObjectMode>) -> Vec<(&'static str, String
             ("Brush", format!("{paint}.brush")),
             ("BrushGpencilSettings", format!("{paint}.brush.gpencil_settings")),
             ("GpPaint", STROKE_DRAW_ROOT.to_owned()),
+            ("Paint", paint.to_owned()),
+            ("UnifiedPaintSettings", format!("{paint}.unified_paint_settings")),
         ]);
     }
 
