@@ -14237,3 +14237,17 @@ and description, looked up by the operator and not by the id with its choice. A 
 listed sentence, and a property says the last name in its path. Words a control already carries always win. A list
 that scrolls and a mark that is only looked at stay silent. The colour ramp, the curve, the stroke pad and the
 outliner row carry their own words where they are drawn: the row says its full name, which the column can cut short.
+
+## D-22403 · VoiceOver reads the list of shown controls, in the words the tooltips use
+
+**Where:** crates/interface/src/screen/accessible_controls.rs, crates/interface/src/screen/spoken_scene.rs, apps/melyth/src/host_accessibility.rs, apps/melyth/src/host_turn.rs
+
+2026-12-25. The window is one drawn layer, so macOS sees no controls in it (#9). Each painted frame already keeps the
+list of controls that takes the pointer, so the accessibility elements are made from that list: a control is never
+drawn and left unspoken, and its words are the tooltip's (D-22402). An element is kept by its key from frame to frame,
+so the VoiceOver cursor stays where it is. A press from VoiceOver is a pointer press in the middle of the control and
+takes the ordinary route. A viewport is one element that says the active object, its size, its place and how many
+objects are selected. A change is announced after it has rested for 0.3 s, so a drag says where it ended and not every
+step; the action's name is said only when the undo history moved. Nothing is built or read while neither VoiceOver nor
+Switch Control runs. The elements inside a mesh, the Preferences and other child windows, and sounds for alignment and
+contact are not covered yet.
