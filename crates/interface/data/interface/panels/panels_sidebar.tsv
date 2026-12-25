@@ -828,9 +828,9 @@ panel	sidebar.clip.track	CLIP_PT_track	Track		0	0	when SpaceClipEditor.clip && S
 node	body	0	when !MovieTrackingTracks.active		label	No active track
 node	body	0			row	0
 node	body	1	when MovieTrackingTracks.active		property	property.name	MovieTrackingTrack.name		text		
-node	body	1	when MovieTrackingTracks.active		operator	template.marker	Marker		#159
+node	body	1	when MovieTrackingTracks.active		property	property.enabled	MovieTrackingMarker.enabled		toggle	1		HIDE_OFF
 node	body	1	when MovieTrackingTracks.active		property	property.lock	MovieTrackingTrack.lock		toggle	0	
-node	body	0	when MovieTrackingTracks.active		operator	template.track	Track		#159
+node	body	0	when MovieTrackingTracks.active		operator	template.track	Track		
 node	body	0			row	1
 node	body	1	when MovieTrackingTracks.active		property	property.use_red_channel	MovieTrackingTrack.use_red_channel	R	toggle	1	
 node	body	1	when MovieTrackingTracks.active		property	property.use_green_channel	MovieTrackingTrack.use_green_channel	G	toggle	1	
@@ -896,7 +896,26 @@ node	body	1	when MovieTrackingCamera.distortion_model == "BROWN"		separator
 node	body	1	when MovieTrackingCamera.distortion_model == "BROWN"		property	property.brown_p1	MovieTrackingCamera.brown_p1	P1	number	0.000	
 node	body	1	when MovieTrackingCamera.distortion_model == "BROWN"		property	property.brown_p2	MovieTrackingCamera.brown_p2	P2	number	0.000	
 panel	sidebar.clip.track	CLIP_PT_marker	Marker		1	0	when SpaceClipEditor.clip && SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.view == "CLIP"	
-node	body	0	when MovieTrackingTracks.active		operator	template.marker	Marker		#159
+node	body	0	when MovieTrackingTracks.active && MovieTrackingTrack.lock		label	Track is locked
+node	body	0	when MovieTrackingTracks.active && !MovieTrackingTrack.lock		property	property.enabled	MovieTrackingMarker.enabled	Enabled	toggle	1	
+node	body	0	when		active	MovieTrackingMarker.enabled
+node	body	1	when MovieTrackingTracks.active && !MovieTrackingTrack.lock		label	Position:
+node	body	0	when		active	MovieTrackingMarker.enabled
+node	body	1	when MovieTrackingTracks.active && !MovieTrackingTrack.lock		property	property.position	MovieTrackingMarker.position		number	0.00|0.00	
+node	body	0	when		active	MovieTrackingMarker.enabled
+node	body	1	when MovieTrackingTracks.active && !MovieTrackingTrack.lock		label	Offset:
+node	body	0	when		active	MovieTrackingMarker.enabled
+node	body	1	when MovieTrackingTracks.active && !MovieTrackingTrack.lock		property	property.offset	MovieTrackingMarker.offset		number	0.00|0.00	
+node	body	0	when		active	MovieTrackingMarker.enabled
+node	body	1	when MovieTrackingTracks.active && !MovieTrackingTrack.lock		label	Pattern Area:
+node	body	0	when		active	MovieTrackingMarker.enabled
+node	body	1	when MovieTrackingTracks.active && !MovieTrackingTrack.lock		property	property.pattern_size	MovieTrackingMarker.pattern_size		number	0.00|0.00	
+node	body	0	when		active	MovieTrackingMarker.enabled
+node	body	1	when MovieTrackingTracks.active && !MovieTrackingTrack.lock		label	Search Area:
+node	body	0	when		active	MovieTrackingMarker.enabled
+node	body	1	when MovieTrackingTracks.active && !MovieTrackingTrack.lock		property	property.search_position	MovieTrackingMarker.search_position		number	0.00|0.00	
+node	body	0	when		active	MovieTrackingMarker.enabled
+node	body	1	when MovieTrackingTracks.active && !MovieTrackingTrack.lock		property	property.search_size	MovieTrackingMarker.search_size		number	0.00|0.00	
 node	body	0	when !MovieTrackingTracks.active		label	No active track
 panel	sidebar.clip.stabilization	CLIP_PT_stabilization	2D Stabilization		0	0	when SpaceClipEditor.clip && SpaceClipEditor.view == "CLIP" && SpaceClipEditor.mode == "TRACKING"	
 node	header	0			property	property.use_2d_stabilization	MovieTrackingStabilization.use_2d_stabilization		toggle	0	
@@ -978,9 +997,19 @@ node	body	0			operator	clip.rebuild_proxy	Build Proxy
 node	body	0			separator
 node	body	0			property	property.proxy_render_size	MovieClipUser.proxy_render_size	Proxy Size	choice	None, full render	
 panel	sidebar.clip.footage	CLIP_PT_footage	Footage Settings		0	0	when SpaceClipEditor.view == "CLIP"	
-node	body	0			label	No active movie clip	INFO
-node	body	0			operator	template.movieclip	Movieclip		#159
-node	body	0			operator	template.movieclip_information	Movieclip Information		#159
+node	body	0	when !SpaceClipEditor.clip		label	No active movie clip	INFO
+node	body	0	when !SpaceClipEditor.clip		operator	clip.open	Open	FILEBROWSER	
+node	body	0			row	1
+node	body	1	when SpaceClipEditor.clip		property	property.name	MovieClip.name		text		
+node	body	1	when SpaceClipEditor.clip		operator	clip.open		FILEBROWSER	
+node	body	0	when SpaceClipEditor.clip		label	File Path:
+node	body	0			row	1
+node	body	1	when SpaceClipEditor.clip		property	property.filepath	MovieClip.filepath		text		#3163
+node	body	1	when SpaceClipEditor.clip		operator	clip.reload		FILE_REFRESH	
+node	body	0	when SpaceClipEditor.clip		property	property.frame_start	MovieClip.frame_start	Start Frame	number	1	
+node	body	0	when SpaceClipEditor.clip		property	property.frame_offset	MovieClip.frame_offset	Frame Offset	number	0	
+node	body	0	when SpaceClipEditor.clip		property	property.name	ColorManagedInputColorspaceSettings.name	Color Space	choice	sRGB	#3163
+node	body	0	when SpaceClipEditor.clip		operator	template.movieclip_information	Movieclip Information		
 panel	sidebar.clip.footage	CLIP_PT_animation	Animation		0	0	when SpaceClipEditor.clip && SpaceClipEditor.view == "CLIP"	
 panel	sidebar.clip.footage	CLIP_PT_metadata	Metadata		1	0	when SpaceClipEditor.clip	
 node	body	0			operator	template.metadata	Metadata		

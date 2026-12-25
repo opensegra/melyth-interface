@@ -241,7 +241,7 @@ node	body	1	when		active	Camera.show_background_images
 node	body	2	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP"		operator	template.ID	Id		
 node	body	0	when		active	!CameraBackgroundImage.use_camera_clip
 node	body	1	when		active	Camera.show_background_images
-node	body	2	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.clip		operator	template.movieclip	Movieclip		
+node	body	2	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.clip		operator	template.movieclip	Movieclip		#3163
 node	body	0	when		active	CameraBackgroundImage.use_camera_clip || CameraBackgroundImage.clip
 node	body	1	when		active	Camera.show_background_images
 node	body	2	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP"		property	property.use_render_undistorted	MovieClipUser.use_render_undistorted	Render Undistorted	toggle	0	

@@ -2,6 +2,7 @@ use melyth_interface::hit_path::pressed_operation::PressedOperation;
 use std::collections::HashMap;
 
 use melyth_interface::media_editors::clip_panel_content::{add_clip_panel_content, clip_list_action, clip_panel_reads};
+use melyth_interface::media_editors::clip_track_preview::{add_clip_frame_content, track_preview_pixels};
 use melyth_interface::media_editors::media_area_settings::{MediaAreaSettings, changed_area_flag};
 use melyth_interface::media_editors::media_editor_kind::MediaEditorKind;
 use melyth_interface::media_editors::media_editor_operators::MediaEditorOperator;
@@ -14,6 +15,7 @@ use melyth_interface::region::annotation_rows::annotation_poll_reads;
 use melyth_interface::region::live_property::LiveProperty;
 use melyth_interface::region::live_property_reading::live_property_of;
 use melyth_interface::region::strip_tab_reading::active_strip_of;
+use melyth_interface::render_interface_region::retained_window::RetainedWindow;
 use melyth_interface::screen::melyth_screen_refresh::editor_area_key;
 use melyth_interface::screen::part_region::typed_part_mut;
 use melyth_interface::screen::part_regions::media_part::MediaPartRegion;
@@ -29,13 +31,14 @@ use crate::part_hosts::annotation_presses::media_annotation_subject;
 use crate::part_hosts::mask_overlay_upload::upload_mask_overlay;
 use crate::part_hosts::part_host::{AreaCommandRun, AreaRefresh, OperatorPress, PartHost, PictureRun, RefreshEnd};
 use melyth_interface::layout::region_frame::RegionType;
-use melyth_interface::media_editors::melyth_media_editors_clip_content::clip_picture_pixels;
+use melyth_interface::media_editors::melyth_media_editors_clip_content::{ClipPicturePixels, clip_picture_pixels};
 use melyth_interface::media_editors::melyth_media_editors_preview_content::sequencer_preview_pixels;
 use melyth_interface::media_editors::melyth_media_editors_sidebar::media_picture_metadata;
 use melyth_interface::media_editors::melyth_media_editors_snapshot::{
     media_editor_snapshot, media_poll_facts_of, preview_region_shown,
 };
 use melyth_interface::screen::melyth_screen_tree::other_editor_of_media;
+use melyth_interface_draw::draw_list::PictureId;
 
 pub struct MediaPartHost;
 
@@ -80,6 +83,7 @@ impl PartHost for MediaPartHost {
 
             if let Some(clip) = shown_clip {
                 add_clip_panel_content(clip, &mut content);
+                add_clip_frame_content(engine, clip, &mut content);
             }
             if part.kind == MediaEditorKind::Sequencer {
                 add_sequencer_panel_content(active_strip_of(engine).map(|strip| strip.kind), &mut content);
@@ -144,17 +148,18 @@ impl PartHost for MediaPartHost {
             MediaEditorKind::Clip => {
                 let published = engine.published_snapshot();
                 let look = MediaAreaSettings::of(&*published, &area_key).picture_look();
+                let is_uploaded = |picture: PictureId| surface.picture_revision(picture) == Some(picture.0);
+
+                if let Some(preview) = track_preview_pixels(&*published, is_uploaded) {
+                    upload_clip_picture(surface, &preview);
+                }
+
                 let Some(shown) = clip_picture_pixels(&*published, look) else { return };
                 if surface.picture_revision(shown.picture) == Some(shown.revision) {
                     return;
                 }
 
-                let uploaded =
-                    surface.set_picture(shown.picture, &shown.rgba, shown.width_pixels, shown.height_pixels, false);
-
-                if uploaded.is_ok() {
-                    surface.set_picture_revision(shown.picture, shown.revision);
-                }
+                upload_clip_picture(surface, &shown);
             }
             MediaEditorKind::Sequencer => {
                 for shown in sequencer_preview_pixels(&*engine.published_snapshot()) {
@@ -171,6 +176,14 @@ impl PartHost for MediaPartHost {
                 }
             }
         }
+    }
+}
+
+fn upload_clip_picture(surface: &mut RetainedWindow, shown: &ClipPicturePixels) {
+    let uploaded = surface.set_picture(shown.picture, &shown.rgba, shown.width_pixels, shown.height_pixels, false);
+
+    if uploaded.is_ok() {
+        surface.set_picture_revision(shown.picture, shown.revision);
     }
 }
 

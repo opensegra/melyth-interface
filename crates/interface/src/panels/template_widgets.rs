@@ -13,6 +13,7 @@ use melyth_interface_draw::layout_tree::RampStop;
 
 const PREVIEW_HEIGHT_POINTS: f32 = 200.0;
 const BRUSH_CARD_POINTS: f32 = 136.0;
+const TRACK_PREVIEW_POINTS: f32 = 120.0;
 
 pub fn texture_user_path() -> &'static str {
     template_text(TemplateText::TextureUserPath)
@@ -88,6 +89,13 @@ pub fn template_widget_nodes(site: &TemplateSite<'_>, content: &PropertiesConten
             }])
         }
         PanelTemplate::Metadata => Some(metadata_nodes(&content.picture_metadata)),
+        PanelTemplate::Track => {
+            let preview = content.picture_of(template_text(TemplateText::TrackPreviewKey));
+            let shown = preview.map(|picture| PanelRow::Picture { picture, height_points: TRACK_PREVIEW_POINTS });
+
+            Some(shown.into_iter().collect())
+        }
+        PanelTemplate::MovieclipInformation => Some(clip_information_nodes(content)),
         PanelTemplate::TextureUser => Some(texture_user_nodes(content)),
         PanelTemplate::Palette => Some(palette_template_rows(content.palette)),
         PanelTemplate::IdPreview => Some(brush_texture_rows(site.panel_id, content)),
@@ -110,6 +118,17 @@ fn metadata_nodes(fields: &[(String, String)]) -> Vec<PanelRow> {
     fields
         .iter()
         .map(|(name, text)| PanelRow::Row { children: vec![labelled(name), labelled(text)], aligned: false })
+        .collect()
+}
+
+fn clip_information_nodes(content: &PropertiesContent) -> Vec<PanelRow> {
+    let key = template_text(TemplateText::ClipInformationKey);
+
+    content
+        .computed_texts
+        .iter()
+        .filter(|(found, _)| found == key)
+        .map(|(_, text)| PanelRow::Label { text: text.clone(), icon: None })
         .collect()
 }
 
@@ -253,6 +272,29 @@ mod tests {
 
         assert_eq!(template_widget_nodes(&site, &content), Some(vec![row("Frame", "001"), row("Hostname", "studio")]));
         assert_eq!(template_widget_nodes(&site, &PropertiesContent::default()), Some(Vec::new()));
+    }
+
+    #[test]
+    fn the_clip_templates_show_the_preview_and_one_label_per_line() {
+        let line = |text: &str| ("movieclip_information".to_owned(), text.to_owned());
+        let content = PropertiesContent {
+            pictures: vec![("track_preview".to_owned(), 7)],
+            computed_texts: vec![line("640 x 360"), line("Frame: 3 / 20")],
+            ..PropertiesContent::default()
+        };
+        let label = |text: &str| PanelRow::Label { text: text.to_owned(), icon: None };
+        let information = site(PanelTemplate::MovieclipInformation, "CLIP_PT_footage", None);
+        let track = site(PanelTemplate::Track, "CLIP_PT_track", None);
+
+        assert_eq!(
+            template_widget_nodes(&information, &content),
+            Some(vec![label("640 x 360"), label("Frame: 3 / 20")])
+        );
+        assert_eq!(
+            template_widget_nodes(&track, &content),
+            Some(vec![PanelRow::Picture { picture: 7, height_points: TRACK_PREVIEW_POINTS }])
+        );
+        assert_eq!(template_widget_nodes(&track, &PropertiesContent::default()), Some(Vec::new()));
     }
 
     #[test]

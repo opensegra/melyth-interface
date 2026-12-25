@@ -1898,3 +1898,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22456 | An Animation panel picks, names and unlinks the action of its data-block | [app/melyth.md](app/melyth.md) |
 | D-22457 | The colour wheel is a property control, and the palette and brush textures are edited in the Tool tab | [app/melyth.md](app/melyth.md) |
 | D-22458 | The Image editor's paint tab has its own panels, made for the image brush | [app/melyth.md](app/melyth.md) |
+| D-22459 | The Clip editor's marker, track and footage panels are table rows over the active marker | [app/melyth.md](app/melyth.md) |

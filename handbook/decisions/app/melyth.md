@@ -13209,3 +13209,23 @@ While an object is in another paint mode, a press on the palette, texture, ramp 
 the engine's actions do not name a paint mode.
 
 **Proved by** `the_image_editor_paint_panels_edit_the_image_brush_in_object_mode` (`image_paint_panels.rs`): written, not yet run.
+
+## D-22459 · The Clip editor's marker, track and footage panels are table rows over the active marker
+
+**Where:** `crates/interface/src/region/clip_marker_rows.rs`, `crates/interface/src/media_editors/clip_track_preview.rs`, `crates/interface/src/panels/template_widgets.rs`, `crates/interface/data/interface/panels/panels_sidebar.tsv`
+
+2026-12-25: The marker, track, clip and information templates were buttons that did nothing. The marker and the footage
+settings are now rows of the table. `MovieTrackingMarker.*` paths show the active track's marker on the current frame in
+pixels, and an edit becomes the movement from the shown number, sent as `slide_marker`. Typing a position makes the
+marker a keyframe, as dragging it does.
+
+The track preview is the marker's pattern straightened into a square of 128 pixels with a cross at the anchor. It is
+sampled once per frame, marker and channel choice, and only while it is not on the graphics card yet. It has a fixed
+height: the grip that resizes it is not there, nor are the mask and alpha of the track.
+
+The clip's file path and colour space are shown but cannot be edited until #3163. For the same reason the information
+does not name the picture's channels. The background clip of a camera waits for it too.
+
+**Proved by** `the_marker_rows_show_pixels`, `a_typed_number_becomes_the_movement_from_the_shown_one`
+(`clip_marker_rows.rs`), `the_preview_samples_the_pattern_and_marks_its_anchor`, `the_information_names_the_size_the_frame_and_the_file`
+(`clip_track_preview.rs`) and `the_clip_templates_show_the_preview_and_one_label_per_line` (`template_widgets.rs`): written, not yet run.

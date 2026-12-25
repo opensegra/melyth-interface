@@ -5,6 +5,7 @@ use crate::media_editors::clip_canvas_snapshot::{
 };
 use crate::media_editors::media_area_settings::{ClipPictureLook, MediaAreaFlag, MediaAreaSettings};
 use crate::media_editors::media_editor_snapshot::ContentNotice;
+use crate::region::clip_marker_rows::current_clip_frame;
 use melyth_action_values::tracking::tracker::DopesheetSort;
 use melyth_action_values::tracking::tracker::marker::TrackingMarker;
 use melyth_action_values::tracking::tracker::track::TrackingTrack;
@@ -41,12 +42,6 @@ fn picture_id_of(clip: MovieClipId, clip_frame: i32, look: ClipPictureLook) -> P
     let framed = (mixed ^ (clip_frame as i64 as u64)).wrapping_mul(PICTURE_PRIME);
 
     PictureId((framed ^ look_code(look)).wrapping_mul(PICTURE_PRIME))
-}
-
-fn current_clip_frame(engine: &dyn SnapshotReads, clip: &MovieClip) -> i32 {
-    let scene_frame = engine.scene_timing().map_or(1.0, |timing| timing.frame()).round() as i32;
-
-    clip.clip_frame_from_scene_frame(scene_frame)
 }
 
 fn shown_display(display: &ClipMarkerDisplay) -> ClipMarkerDisplayShown {
@@ -177,11 +172,11 @@ fn drawn_plane_tracks(object: &TrackingObject, clip_frame: i32) -> Vec<ClipPlane
         .collect()
 }
 
-fn display_byte(channel: f32) -> u8 {
+pub fn display_byte(channel: f32) -> u8 {
     (channel.clamp(0.0, 1.0) * 255.0).round() as u8
 }
 
-fn pixel_in_look(pixel: &[f32], look: ClipPictureLook) -> [f32; 4] {
+pub fn pixel_in_look(pixel: &[f32], look: ClipPictureLook) -> [f32; 4] {
     let shown = |channel: usize| if look.channels[channel] { pixel[channel] } else { 0.0 };
     let [red, green, blue] = [shown(0), shown(1), shown(2)];
 
