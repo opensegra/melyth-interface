@@ -1,3 +1,4 @@
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use crate::ffi_host::melyth_engine::MelythEngine;
 use melyth_actions::operator_ids::{Action, ComposedAction};
 use melyth_engine_view::engine_view_core::blender_axes::view_aligned_rotation;
@@ -19,13 +20,13 @@ fn view_rotation_of(melyth: &MelythEngine, view: Option<u32>) -> Option<ShownVal
     Some(ShownValue::Reals(shown.camera.rotation.to_array().into_iter().map(f64::from).collect()))
 }
 
-fn aligned_rotation_of(melyth: &MelythEngine, view: Option<u32>, align: &str) -> ShownValue {
+fn aligned_rotation_of(melyth: &mut MelythEngine, view: Option<u32>, align: &str) -> ShownValue {
     let radians = match align {
         "view" => view
             .and_then(|view| melyth.views.get(&view))
             .map(|shown| view_aligned_rotation(&shown.camera))
             .unwrap_or([0.0, 0.0, 0.0]),
-        "cursor" => melyth.engine.project().cursor().reference_euler_radians,
+        "cursor" => melyth.engine.published_snapshot().cursor().reference_euler_radians,
         _ => [0.0, 0.0, 0.0],
     };
 
@@ -89,8 +90,7 @@ pub fn apply_special_operation_setting(
     }
 
     let snapshot = melyth.engine.published_snapshot();
-    let current = snapshot.undo_marker;
-    let mut operation = snapshot.last_operation.as_ref().filter(|last| last.marker == current)?.action.clone();
+    let mut operation = snapshot.shown_operation().filter(|last| last.is_current)?.action.clone();
     let kind = text_at(&operation, ACTION_FIELD)?;
     let changed = changed_operation(melyth, view, &mut operation, &kind, key, shown)?;
 

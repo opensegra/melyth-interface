@@ -1,5 +1,6 @@
 use std::time::Instant;
 
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_action_values::rigging::align_objects::{AlignMode, AlignRelativeTo};
 use melyth_action_values::rigging::part_selection::RegionSelect;
 use melyth_action_values::rigging::shape_keys::ShapeKeyBlend;
@@ -147,12 +148,13 @@ pub fn applied_l16_form(melyth: &mut MelythEngine, state: &mut L16ToolsHostState
             Action::Workflow(WorkflowAction::SetObjectBackdrop { part: None, is_backdrop: *enabled }),
         ),
         L16FormCommand::FramePair { preset, keep_framed } => {
-            let selection = melyth.engine.project().selection();
-            let Some(subject_a) = selection.active else { return false };
-            if selection.selected.len() != 2 || !selection.selected.contains(&subject_a) {
+            let snapshot = melyth.engine.published_snapshot();
+            let selected = snapshot.selected_parts();
+            let Some(subject_a) = snapshot.active_part() else { return false };
+            if selected.len() != 2 || !selected.contains(&subject_a) {
                 return false;
             }
-            let Some(subject_b) = selection.selected.into_iter().find(|id| *id != subject_a) else { return false };
+            let Some(subject_b) = selected.into_iter().find(|id| *id != subject_a) else { return false };
 
             let shot = if *keep_framed {
                 WorkflowAction::KeepTwoSubjectsFramed { subject_a, subject_b, preset: *preset, distance_m: None }
@@ -175,7 +177,7 @@ pub fn applied_l16_form(melyth: &mut MelythEngine, state: &mut L16ToolsHostState
             Action::Workflow(WorkflowAction::ReviewClientChanges { step_count: usize::from(*step_count), keep: *keep }),
         ),
         L16FormCommand::MirrorPart => {
-            let Some(part) = melyth.engine.project().selection().active else { return false };
+            let Some(part) = melyth.engine.published_snapshot().active_part() else { return false };
 
             apply_chrome_action(melyth, Action::Pipeline(PipelineAction::MirrorPart { part: part.0 }))
         }
@@ -198,7 +200,7 @@ pub fn applied_l16_form(melyth: &mut MelythEngine, state: &mut L16ToolsHostState
             apply_chrome_action(melyth, Action::Pipeline(PipelineAction::AutoAlign { height: None }))
         }
         L16FormCommand::MatchToOutlines => {
-            let Some(part) = melyth.engine.project().selection().active else { return false };
+            let Some(part) = melyth.engine.published_snapshot().active_part() else { return false };
             let Some(region) = melyth.engine.whole_part_match_region(part) else {
                 return false;
             };
@@ -274,7 +276,7 @@ pub fn applied_l16_form(melyth: &mut MelythEngine, state: &mut L16ToolsHostState
             }),
         ),
         L16FormCommand::FaceCursor => {
-            let cursor = melyth.engine.project().cursor();
+            let cursor = melyth.engine.published_snapshot().cursor();
 
             apply_chrome_action(
                 melyth,
@@ -376,9 +378,9 @@ pub fn applied_l16_form(melyth: &mut MelythEngine, state: &mut L16ToolsHostState
             }),
         ),
         L16FormCommand::LastingConstraint { kind } => {
-            let selection = melyth.engine.project().selection();
-            let Some(active) = selection.active else { return false };
-            let Some(other) = selection.selected.iter().copied().find(|part| *part != active) else { return false };
+            let snapshot = melyth.engine.published_snapshot();
+            let Some(active) = snapshot.active_part() else { return false };
+            let Some(other) = snapshot.selected_parts().into_iter().find(|part| *part != active) else { return false };
 
             apply_chrome_action(
                 melyth,
@@ -400,7 +402,7 @@ pub fn applied_l16_form(melyth: &mut MelythEngine, state: &mut L16ToolsHostState
             }),
         ),
         L16FormCommand::AlignmentGuides { choice } => {
-            let guides_on = melyth.engine.project().tool_settings().snap_alignment_guides;
+            let guides_on = melyth.engine.published_snapshot().tool_settings().snap_alignment_guides;
             let (on, angle_degrees, distance_metres) = choice.on_angle_and_distance(guides_on);
 
             apply_chrome_action(

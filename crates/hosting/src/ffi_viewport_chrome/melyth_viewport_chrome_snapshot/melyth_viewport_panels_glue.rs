@@ -50,9 +50,8 @@ pub fn apply_chrome_action(melyth: &mut MelythEngine, action: Action) -> bool {
 }
 
 pub fn applied_list_row(melyth: &mut MelythEngine, row: &ListRowOperator) -> bool {
-    let part = melyth.engine.project().active_part();
     let snapshot = melyth.engine.published_snapshot();
-    let content = properties_content_of(&snapshot, part, None);
+    let content = properties_content_of(&snapshot, snapshot.active_part(), None);
     let Some(ListRowRequest::Action(action)) = list_row_request(&content, &snapshot, row) else {
         return false;
     };

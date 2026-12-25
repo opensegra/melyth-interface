@@ -1,11 +1,12 @@
 use glam::{Vec2, Vec3};
 use melyth_action_values::document::part::id::PartId;
 use melyth_action_values::document::part::transform_reference_axes::reference_vector;
+use melyth_actions::operator_ids::Action;
 use melyth_actions::ui_tools::UiToolsAction;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
+use melyth_engine_session::view_projection::ViewProjection;
 use melyth_interface::view_state::l16_tools_host_state::{L16ToolsHostState, PropDragGrab};
 use melyth_interface::viewport_chrome::chrome_command::GesturePhase;
-use melyth_actions::operator_ids::Action;
-use melyth_engine_session::view_projection::ViewProjection;
 
 use crate::ffi_host::melyth_engine::MelythEngine;
 use crate::ffi_viewport_chrome::melyth_viewport_chrome_snapshot::melyth_viewport_panels_glue::apply_chrome_action;
@@ -23,12 +24,7 @@ pub struct PropDragGesture {
     pub held_shift: bool,
 }
 
-fn ground_point_at(
-    melyth: &MelythEngine,
-    view: &PropDragView,
-    point: [f32; 2],
-    height_metres: f32,
-) -> Option<Vec3> {
+fn ground_point_at(melyth: &MelythEngine, view: &PropDragView, point: [f32; 2], height_metres: f32) -> Option<Vec3> {
     melyth.engine.ground_point_under(&view.projection, Vec2::from(point) * view.pixels_per_point, height_metres)
 }
 
@@ -41,12 +37,11 @@ fn shown_drag_markers(melyth: &mut MelythEngine, state: &mut L16ToolsHostState, 
     let offset = Vec3::from(grab.now_world) - Vec3::from(grab.start_world);
     let carried: &[PartId] = if grab.bypass_carry { &[] } else { &grab.carried };
     let snapshot = melyth.engine.published_snapshot();
-    let solved = &snapshot.evaluated_outputs.solved_facts;
 
     state.view.prop_drag_markers = std::iter::once(grab.subject)
         .chain(carried.iter().copied())
         .filter_map(|part| {
-            let origin = solved.world_matrix(part)?.w_axis.truncate();
+            let origin = snapshot.world_matrix(part)?.w_axis.truncate();
             let screen = view.projection.screen_point_of(origin + offset)?;
 
             Some((screen / view.pixels_per_point).to_array())
@@ -55,9 +50,10 @@ fn shown_drag_markers(melyth: &mut MelythEngine, state: &mut L16ToolsHostState, 
 }
 
 fn began_prop_drag(melyth: &mut MelythEngine, view: &PropDragView, point: [f32; 2]) -> Option<PropDragGrab> {
-    let subject = melyth.engine.project().selection().active?;
+    let snapshot = melyth.engine.published_snapshot();
+    let subject = snapshot.active_part()?;
     let carried = melyth.engine.carried_parts(subject);
-    let height_metres = melyth.engine.published_snapshot().evaluated_outputs.solved_facts.world_matrix(subject)?.w_axis.y;
+    let height_metres = snapshot.world_matrix(subject)?.w_axis.y;
     let start = ground_point_at(melyth, view, point, height_metres)?;
 
     Some(PropDragGrab {

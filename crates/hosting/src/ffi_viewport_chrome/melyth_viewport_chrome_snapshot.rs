@@ -54,7 +54,8 @@ use melyth_interface::viewport_chrome::melyth_viewport_typed_commands::typed_chr
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
 use melyth_interface_draw::point_rect::RegionPoint;
 
-use melyth_action_values::assets::library::data::block_key::DataBlockKind;
+use melyth_action_values::document::part::id::PartId;
+use melyth_action_values::assets::library::data::block_key::{DataBlockKey, DataBlockKind};
 use melyth_action_values::grease_pencil::onion_skinning::OnionSkinningSettings;
 use melyth_interface::viewport_chrome::melyth_viewport_chrome_snapshot::insert_tool_values;
 use melyth_interface::viewport_chrome::melyth_viewport_chrome_snapshot::{
@@ -118,8 +119,11 @@ pub fn chrome_view_read(
     let mut panels = overlay_panels_of(melyth, view)?;
     let next_steps = melyth_viewport_suggestions_glue::next_steps_of(melyth);
     let shown = melyth.views.get(&view)?;
-    let project = melyth.engine.project();
-    let lock_name = shown.lock_settings().0.and_then(|id| project.parts().by_id(id)).map(|part| part.name.clone());
+    let snapshot = melyth.engine.published_snapshot();
+    let lock_name = shown
+        .lock_settings()
+        .0
+        .and_then(|part| snapshot.data_block_name(DataBlockKey { kind: DataBlockKind::Object, id: part.0 }));
     let mut view_values = HashMap::new();
 
     insert_view_values(&mut view_values, shown, lock_name);
@@ -369,8 +373,9 @@ pub fn applied_chrome_command_in_view(melyth: &mut MelythEngine, view: u32, comm
 
 fn overlay_panels_of(melyth: &mut MelythEngine, view: u32) -> Option<ViewportPanelsSnapshot> {
     let mut panels = ViewportPanelsSnapshot::default();
-    let auto_keying = melyth.engine.project().tool_settings().keyframing.auto_keying;
-    let in_edit_mode = !melyth.engine.project().editing().is_empty();
+    let snapshot = melyth.engine.published_snapshot();
+    let auto_keying = snapshot.tool_settings().keyframing.auto_keying;
+    let in_edit_mode = !snapshot.edited_parts().is_empty();
     let MelythEngine { engine, views, .. } = melyth;
     let shown = views.get_mut(&view)?;
     let pixels_per_point = shown.pixels_per_point.max(1.0);
@@ -419,8 +424,7 @@ fn overlay_panels_of(melyth: &mut MelythEngine, view: u32) -> Option<ViewportPan
                 .map(|pixel| RegionPoint { x: pixel.x / pixels_per_point, y: pixel.y / pixels_per_point })
         };
 
-        let part_opacity =
-            ghost_opacity_of(engine.project().part(overlay.part).and_then(|part| part.onion_skinning.as_deref()));
+        let part_opacity = ghost_opacity_of(snapshot.onion_skinning(overlay.part));
 
         panels.ghost_lines = overlay
             .strokes
@@ -516,13 +520,13 @@ fn apply_view_setting(melyth: &mut MelythEngine, view: u32, field: &str, shown_v
 
     let lock_target = match (field, shown_value) {
         ("lock_object", ShownValue::Choice(name)) => {
-            Some(melyth.engine.project().parts().iter().find(|part| part.name == *name).map(|part| part.id))
+            Some(melyth.engine.published_snapshot().data_block_id(DataBlockKind::Object, name).map(PartId))
         }
         _ => None,
     };
     let camera_target = match (field, shown_value) {
         (LOCAL_CAMERA_FIELD, ShownValue::Choice(name)) => {
-            melyth.engine.project().parts().iter().find(|part| part.name == *name).map(|part| part.id.0)
+            melyth.engine.published_snapshot().data_block_id(DataBlockKind::Object, name)
         }
         _ => None,
     };
@@ -591,7 +595,7 @@ fn apply_view_setting(melyth: &mut MelythEngine, view: u32, field: &str, shown_v
 
 fn flipped_setting(melyth: &mut MelythEngine, path: &str) -> bool {
     let Some(field) = path.strip_prefix(TOOL_SETTING_PREFIX) else { return false };
-    let Some(ShownValue::Flag(held)) = melyth.engine.project().tool_settings().field(field) else {
+    let Some(ShownValue::Flag(held)) = melyth.engine.published_snapshot().tool_settings().field(field) else {
         return false;
     };
 

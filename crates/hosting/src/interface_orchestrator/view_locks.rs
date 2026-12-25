@@ -1,3 +1,4 @@
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use crate::ffi_host::melyth_engine::MelythEngine;
 use melyth_action_values::document::part::id::PartId;
 use melyth_action_values::operator_connection::OperatorId;
@@ -30,7 +31,7 @@ fn cleared_view_lock(melyth: &mut MelythEngine, place: ViewOperatorPlace, _varia
 
 fn locked_view_to_active(melyth: &mut MelythEngine, place: ViewOperatorPlace, _variant: &OperatorChoice) -> bool {
     let mut locked = false;
-    let active = melyth.engine.project().active_part();
+    let active = melyth.engine.published_snapshot().active_part();
 
     melyth.with_session(place.view, |view, session| {
         let rotation = view.lock.rotation;
@@ -60,7 +61,7 @@ fn flipped_matcap(melyth: &mut MelythEngine, place: ViewOperatorPlace, _variant:
 
 fn looked_through_active(melyth: &mut MelythEngine, place: ViewOperatorPlace, _variant: &OperatorChoice) -> bool {
     let mut looked = false;
-    let active = melyth.engine.project().active_part();
+    let active = melyth.engine.published_snapshot().active_part();
 
     melyth.with_session(place.view, |view, session| {
         let Some(active) = active else {

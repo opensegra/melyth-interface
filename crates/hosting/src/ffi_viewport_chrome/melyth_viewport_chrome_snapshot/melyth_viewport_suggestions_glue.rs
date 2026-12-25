@@ -1,3 +1,4 @@
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use crate::ffi_host::melyth_engine::MelythEngine;
 use melyth_interface::viewport_chrome::melyth_viewport_suggestions_glue::{
     SCRIPT_UNDO_LABEL, is_script, suggested_steps_of,
@@ -19,7 +20,7 @@ pub fn applied_suggested_step(melyth: &mut MelythEngine, index: usize) -> bool {
 }
 
 pub fn next_steps_of(melyth: &mut MelythEngine) -> SuggestedSteps {
-    let revision = melyth.engine.project().revision();
+    let revision = melyth.engine.published_snapshot().project_revision();
 
     if melyth.next_steps.as_ref().map(|(held, _)| *held) != Some(revision) {
         let suggested = melyth.engine.next_steps();

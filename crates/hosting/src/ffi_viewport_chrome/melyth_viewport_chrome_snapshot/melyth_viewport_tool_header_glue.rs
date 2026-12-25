@@ -104,7 +104,7 @@ fn changed_scene_setting(melyth: &mut MelythEngine, key: &str, shown: &ShownValu
         },
         None => (key, shown.clone()),
     };
-    let mut settings = melyth.engine.project().tool_settings().clone();
+    let mut settings = melyth.engine.published_snapshot().tool_settings().clone();
 
     if shown == ShownValue::Missing || !settings.set_field(key, &shown) {
         return false;
@@ -120,7 +120,7 @@ fn changed_orientation(melyth: &mut MelythEngine, shown: &ShownValue) -> bool {
     let mode = chrome_mode_of(&melyth.engine.published_snapshot());
     let Some(slot) = orientation_slot_of(mode, &chosen_tools_of(&chosen)) else { return false };
 
-    let mut settings = melyth.engine.project().tool_settings().clone();
+    let mut settings = melyth.engine.published_snapshot().tool_settings().clone();
     let Some(chosen) = parse_orientation_slot(choice, &settings) else { return false };
     let Some(entry) = settings.tool_orientations.get_mut(slot) else { return false };
 
@@ -133,7 +133,7 @@ fn changed_drag(melyth: &mut MelythEngine, shown: &ShownValue) -> bool {
     let ShownValue::Choice(choice) = shown else { return false };
 
     let uses_active = choice == ACTIVE_DRAG;
-    let mut settings = melyth.engine.project().tool_settings().clone();
+    let mut settings = melyth.engine.published_snapshot().tool_settings().clone();
 
     settings.workspace_tool_type = if uses_active { WorkspaceToolType::Default } else { WorkspaceToolType::Fallback };
 

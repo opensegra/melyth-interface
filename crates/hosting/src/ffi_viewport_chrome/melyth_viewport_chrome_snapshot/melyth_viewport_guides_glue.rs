@@ -1,3 +1,4 @@
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use crate::ffi_host::melyth_engine::MelythEngine;
 use glam::Vec2;
 use melyth_action_values::document::running_work_ids::JobId;
@@ -15,15 +16,14 @@ use melyth_interface_orchestrator::ffi_view::view::chrome_preferences::MiniAxesK
 use melyth_interface_orchestrator::ffi_view::view::orbit_pivot::OrbitPivot;
 use melyth_interface_orchestrator::ffi_view::view::view_core::View;
 use melyth_engine_session::l16_tool_reads::ViewTurnProgress;
+use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
-fn playback_rate_of(melyth: &MelythEngine, shown: &View) -> Option<PlaybackRateFacts> {
+fn playback_rate_of(snapshot: &EngineSnapshot, shown: &View) -> Option<PlaybackRateFacts> {
     let preferences = shown.chrome_preferences;
     let average = preferences.playback_fps.filter(|_| preferences.shows_playback_fps)?;
-    let project = melyth.engine.project();
-    let target = project
-        .scenes()
-        .get(project.active_scene_index())
-        .map_or(24.0, |scene| f64::from(scene.timing.fps) / f64::from(scene.timing.fps_base.max(f32::EPSILON)));
+    let target = snapshot
+        .scene_timing()
+        .map_or(24.0, |timing| f64::from(timing.fps) / f64::from(timing.fps_base.max(f32::EPSILON)));
     let fractional = target.round() != (target * FRACTION_STEPS).round() / FRACTION_STEPS;
     let falls_behind = average + BEHIND_MARGIN_FPS < target;
     let text = if fractional || falls_behind {
@@ -69,7 +69,7 @@ pub fn guides_of(melyth: &mut MelythEngine, view: u32) -> ViewGuidesFacts {
         axes_style,
         axes_size_points: Some(preferences.gizmo_points),
         quad,
-        playback_rate: playback_rate_of(melyth, shown),
+        playback_rate: playback_rate_of(&melyth.engine.published_snapshot(), shown),
         proportional_circle: proportional_circle.map(|(centre, radius)| {
             (RegionPoint { x: centre.x / pixels_per_point, y: centre.y / pixels_per_point }, radius / pixels_per_point)
         }),
@@ -183,7 +183,7 @@ pub fn apply_look_along(melyth: &mut MelythEngine, view: u32, axis_index: usize,
 }
 
 pub fn started_readable_view_turn(melyth: &mut MelythEngine) -> Option<JobId> {
-    let part = melyth.engine.project().selection().active?;
+    let part = melyth.engine.published_snapshot().active_part()?;
 
     Some(melyth.engine.start_readable_view_turn(part))
 }
