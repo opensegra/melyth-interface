@@ -14202,7 +14202,7 @@ definition: `operations`, `controls`, `looks` and `scopes`, read by `bound_opera
 `presented` and `scope`. `operator` keeps reading a text operation id, so a table names a typed command only
 through a key. `styled` draws an aligned or dimmed label and `bar` a header bar container, both generic.
 
-## D-22300 · A trackpad twist turns the selection only while the trackpad moves objects
+## D-22400 · A trackpad twist turns the selection only while the trackpad moves objects
 
 **Where:** apps/melyth/src/host_turn.rs, apps/melyth/src/interface_session/viewports.rs, crates/hosting/src/ffi_viewport_chrome/l16_tool_commands.rs
 
