@@ -8,7 +8,7 @@ use crate::popup::shelf_view::ShelfView;
 use melyth_actions::outliner_view::outliner_settings::{OutlinerFilters, OutlinerSearch};
 use melyth_foundation::file_browser_view::file_browser_settings::FileBrowserSettings;
 use melyth_foundation::file_browser_view::file_browser_settings_store::FileBrowserSettingsStore;
-use melyth_operators::session_interface_core::info_log::{InfoLog, InfoReportKind};
+use crate::text_editors::info_log::{InfoLog, InfoReportKind};
 use melyth_screen_values::screen_layout::other_editor::OtherEditor;
 use std::collections::BTreeMap;
 

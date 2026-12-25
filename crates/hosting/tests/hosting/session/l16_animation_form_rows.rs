@@ -57,7 +57,7 @@ use melyth_interface::view_state::melyth_screen_hosts::ScreenHosts;
 use melyth_screen_values::l16_ui_tools::TrackpadDrives;
 use melyth_interface::viewport_chrome::chrome_command::ChromeCommand;
 use melyth_interface::image_editor::engine_request::ImageEditorCommand;
-use melyth_operators::session_interface_core::info_log::{InfoLog, InfoReportKind};
+use melyth_interface::text_editors::info_log::{InfoLog, InfoReportKind};
 use melyth_operators::session_preset_core::scene_rendering::rendered_size;
 use melyth_operators::action_context::ActionContext;
 use melyth_action_values::io::export::property::{PropertyPath, PropertyValue};

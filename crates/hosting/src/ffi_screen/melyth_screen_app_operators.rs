@@ -24,7 +24,7 @@ use melyth_interface::viewport_chrome::chrome_readings::chrome_mode_of;
 use melyth_interface_draw::point_rect::RegionPoint;
 
 pub fn record_bug_draft(melyth: &MelythEngine, entry: &mut ScreenEntry) {
-    use melyth_operators::session_interface_core::info_log::InfoReportKind;
+    use melyth_interface::text_editors::info_log::InfoReportKind;
 
     let report = melyth.engine.bug_report_body();
 

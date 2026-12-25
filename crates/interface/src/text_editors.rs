@@ -6,6 +6,7 @@ mod editor_header;
 mod editor_painter;
 mod editor_scroll_bar;
 pub mod header_press;
+pub mod info_log;
 pub mod info_region;
 pub mod info_snapshot;
 pub mod melyth_text_editors_snapshot;

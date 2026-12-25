@@ -28,7 +28,7 @@ use melyth_interface::viewport_chrome::chrome_mode::ChromeMode;
 use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_operators::select_core::image_pixels::drawn_view_request;
-use melyth_operators::session_interface_core::info_log::{InfoLog, InfoReportKind};
+use melyth_interface::text_editors::info_log::{InfoLog, InfoReportKind};
 
 pub fn prepare_image_editor_reads(engine: &mut HostedEngine, request: &SnapshotRequest) {
     let in_edit_mode = !engine.project().editing().is_empty();

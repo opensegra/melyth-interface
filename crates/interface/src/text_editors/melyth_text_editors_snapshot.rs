@@ -18,10 +18,7 @@ use melyth_actions::operator_ids::Action;
 use melyth_actions::press_plan::PressPlan;
 use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
-use melyth_operators::session_interface_core::info_log::{InfoLog, InfoReportKind, ReportRangeMode, ReportSelectAll};
-use melyth_operators::session_interface_core::info_log_requests::{
-    InfoLogReply, InfoLogRequest, answer_info_log_request,
-};
+use crate::text_editors::info_log::{InfoLog, InfoReportKind, ReportRangeMode, ReportSelectAll};
 use melyth_scripting_core::script_runner_core_scripting_state::python_driver::PythonDriverStatus;
 use melyth_scripting_core::text_format_core_python_formatting::syntax_language::{
     SyntaxLanguage, language_of_text_name,
@@ -150,37 +147,21 @@ pub fn report_select_all_of(select_all: InfoSelectAll) -> ReportSelectAll {
     }
 }
 
-pub fn info_log_request_of(info_log: &InfoLog, operator: InfoOperator) -> Option<InfoLogRequest> {
-    let info_log = info_log.clone();
+pub fn apply_info_operator(info_log: &InfoLog, operator: InfoOperator) -> Option<InfoCommandOutcome> {
+    let mut updated = info_log.clone();
 
     match operator {
-        InfoOperator::Pick { id, extend } => Some(InfoLogRequest::InfoLogPick { info_log, id: Some(id), extend }),
-        InfoOperator::SelectRange { start, end, adds } => Some(InfoLogRequest::InfoLogSelectRange {
-            info_log,
-            start,
-            end,
-            mode: if adds { ReportRangeMode::Add } else { ReportRangeMode::Set },
-        }),
-        InfoOperator::SelectAll(select_all) => {
-            Some(InfoLogRequest::InfoLogSelectAll { info_log, action: report_select_all_of(select_all) })
+        InfoOperator::Pick { id, extend } => updated.pick(Some(id), extend),
+        InfoOperator::SelectRange { start, end, adds } => {
+            updated.select_range(start, end, if adds { ReportRangeMode::Add } else { ReportRangeMode::Set });
         }
-        InfoOperator::Delete => Some(InfoLogRequest::InfoLogDeleteSelected { info_log }),
-        InfoOperator::Copy => Some(InfoLogRequest::InfoLogSelectedText { info_log }),
-        InfoOperator::SelectBox => None,
+        InfoOperator::SelectAll(select_all) => updated.select_all(report_select_all_of(select_all)),
+        InfoOperator::Delete => updated.delete_selected(),
+        InfoOperator::Copy => return Some(InfoCommandOutcome::Copied(info_log.selected_text())),
+        InfoOperator::SelectBox => return None,
     }
-}
 
-pub fn apply_info_operator(info_log: &InfoLog, operator: InfoOperator) -> Option<InfoCommandOutcome> {
-    let request = info_log_request_of(info_log, operator)?;
-
-    match answer_info_log_request(request) {
-        InfoLogReply::InfoLogPick { updated }
-        | InfoLogReply::InfoLogSelectRange { updated }
-        | InfoLogReply::InfoLogSelectAll { updated }
-        | InfoLogReply::InfoLogDeleteSelected { updated } => Some(InfoCommandOutcome::Updated(updated)),
-        InfoLogReply::InfoLogSelectedText(text) => Some(InfoCommandOutcome::Copied(text)),
-        _ => None,
-    }
+    Some(InfoCommandOutcome::Updated(updated))
 }
 
 pub fn delete_kind_of(step: TextDeleteStep) -> DeleteKind {
