@@ -158,7 +158,7 @@ fn a_click_sends_the_clicked_byte_column_to_the_engine() -> TestOutcome {
     assert_eq!(
         ran(&commands),
         vec![TextOperator::CursorSet { line: 1, column_bytes: 7 }.operator_id()],
-        "blender_default.py:3060 binds a press to text.cursor_set, so a click sets the engine's caret"
+        "melyth_default.py:3060 binds a press to text.cursor_set, so a click sets the engine's caret"
     );
     assert!(commands.contains(&RegionCommand::StartTextEditing { control_id: TEXT_BODY_CONTROL.to_owned() }));
     assert!(region.is_focused());
@@ -192,7 +192,7 @@ fn dragging_and_double_clicking_send_the_engines_selection_operators() -> TestOu
     assert_eq!(
         dragged,
         vec![TextOperator::SelectionSet { line: 1, column_bytes: 11 }.operator_id()],
-        "blender_default.py:3059 binds a click-drag to text.selection_set"
+        "melyth_default.py:3059 binds a click-drag to text.selection_set"
     );
     region.respond(&release(end));
 
@@ -204,7 +204,7 @@ fn dragging_and_double_clicking_send_the_engines_selection_operators() -> TestOu
             TextOperator::CursorSet { line: 0, column_bytes: 10 }.operator_id(),
             TextOperator::SelectWord.operator_id(),
         ],
-        "blender_default.py:2984 binds a double click to text.select_word, which selects at the caret"
+        "melyth_default.py:2984 binds a double click to text.select_word, which selects at the caret"
     );
 
     region.adopt(snapshot_at("alpha beta\ngamma delta\n", TextSpot::new(1, 11), TextSpot::new(0, 0)));
@@ -225,7 +225,7 @@ fn typing_and_editing_keys_become_the_engines_text_actions() -> TestOutcome {
     assert_eq!(
         ran(&region.respond(&RegionEvent::TextTyped { text: "pass".to_owned() }).commands),
         vec![TextOperator::Insert { text: "pass".to_owned() }.operator_id()],
-        "blender_default.py:3070 binds typing to text.insert, one undo step each (text_ops.cc:3742)"
+        "melyth_default.py:3070 binds typing to text.insert, one undo step each (text_ops.cc:3742)"
     );
     assert_eq!(
         ran_key(&mut region, "delete", no_modifiers()),
@@ -234,7 +234,7 @@ fn typing_and_editing_keys_become_the_engines_text_actions() -> TestOutcome {
     assert_eq!(
         ran_key(&mut region, "delete", command()),
         vec![TextOperator::Delete { step: TextDeleteStep::PreviousWord }.operator_id()],
-        "blender_default.py:3052 binds ctrl with Backspace to PREVIOUS_WORD"
+        "melyth_default.py:3052 binds ctrl with Backspace to PREVIOUS_WORD"
     );
     assert_eq!(
         ran_key(&mut region, "forward_delete", no_modifiers()),
@@ -247,7 +247,7 @@ fn typing_and_editing_keys_become_the_engines_text_actions() -> TestOutcome {
     assert_eq!(
         ran_key(&mut region, "up", shift),
         vec![TextOperator::Move { step: TextMoveStep::PreviousLine, extends_selection: true }.operator_id()],
-        "blender_default.py:3032 binds shift with an arrow to text.move_select"
+        "melyth_default.py:3032 binds shift with an arrow to text.move_select"
     );
     assert_eq!(
         ran_key(&mut region, "end", command()),
@@ -259,7 +259,7 @@ fn typing_and_editing_keys_become_the_engines_text_actions() -> TestOutcome {
     assert_eq!(
         ran_key(&mut region, "d", command()),
         vec![TextOperator::DuplicateLine.operator_id()],
-        "blender_default.py:2981 binds ctrl D to text.duplicate_line"
+        "melyth_default.py:2981 binds ctrl D to text.duplicate_line"
     );
     assert_eq!(
         ran_key(&mut region, "up", KeyModifiers { shift: true, command: true, ..no_modifiers() }),
@@ -382,7 +382,7 @@ fn scrolling_moves_and_clamps_the_body() -> TestOutcome {
     assert_eq!(
         ran_key(&mut region, "home", command()),
         vec![TextOperator::Move { step: TextMoveStep::FileTop, extends_selection: false }.operator_id()],
-        "blender_default.py:3016-3017 binds ctrl Home to text.move FILE_TOP"
+        "melyth_default.py:3016-3017 binds ctrl Home to text.move FILE_TOP"
     );
 
     region.adopt(snapshot_at(&numbered_file(2_000), TextSpot::default(), TextSpot::default()));

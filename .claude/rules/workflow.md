@@ -19,7 +19,7 @@
   built from `git log origin/main..HEAD | grep -o 'Fixes #[0-9]*'`.
 - An issue is done only when its `../melyth-engine/handbook/done-when/<N>.toml` bullets hold (`../melyth-engine/tools/bin/step done <N>`).
 - After a merge, confirm each issue reads CLOSED. Close any that stay open by hand ("Fixed in #PR (sha)")
-  and set the issue's state in `../melyth-engine/tools/blender-inventory/arrivals.toml`.
+  and set the issue's state in `../melyth-engine/tools/melyth-inventory/arrivals.toml`.
 - Read an issue's newest comment before working on it; it is the state. Record findings on the issue.
 - The moment an issue is done on the working branch (its test passes there), write it into the issue's
   description: a first line `**State:** done on <branch> (PR #N), <date>; test <name>`. Read that line

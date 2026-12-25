@@ -326,7 +326,7 @@ ClothSettings.bending_model	ANGULAR	Angular
 ClothSettings.bending_model	LINEAR	Linear	
 CloudsTexture.cloud_type	GRAYSCALE	Grayscale	
 CloudsTexture.cloud_type	COLOR	Color	
-CloudsTexture.noise_basis	BLENDER_ORIGINAL	Blender Original	
+CloudsTexture.noise_basis	BLENDER_ORIGINAL	Melyth Original	
 CloudsTexture.noise_basis	ORIGINAL_PERLIN	Original Perlin	
 CloudsTexture.noise_basis	IMPROVED_PERLIN	Improved Perlin	
 CloudsTexture.noise_basis	VORONOI_F1	Voronoi F1	
@@ -527,7 +527,7 @@ DampedTrackConstraint.track_axis	TRACK_Z	Z
 DampedTrackConstraint.track_axis	TRACK_NEGATIVE_X	-X	
 DampedTrackConstraint.track_axis	TRACK_NEGATIVE_Y	-Y	
 DampedTrackConstraint.track_axis	TRACK_NEGATIVE_Z	-Z	
-DistortedNoiseTexture.noise_basis	BLENDER_ORIGINAL	Blender Original	
+DistortedNoiseTexture.noise_basis	BLENDER_ORIGINAL	Melyth Original	
 DistortedNoiseTexture.noise_basis	ORIGINAL_PERLIN	Original Perlin	
 DistortedNoiseTexture.noise_basis	IMPROVED_PERLIN	Improved Perlin	
 DistortedNoiseTexture.noise_basis	VORONOI_F1	Voronoi F1	
@@ -537,7 +537,7 @@ DistortedNoiseTexture.noise_basis	VORONOI_F4	Voronoi F4
 DistortedNoiseTexture.noise_basis	VORONOI_F2_F1	Voronoi F2-F1	
 DistortedNoiseTexture.noise_basis	VORONOI_CRACKLE	Voronoi Crackle	
 DistortedNoiseTexture.noise_basis	CELL_NOISE	Cell Noise	
-DistortedNoiseTexture.noise_distortion	BLENDER_ORIGINAL	Blender Original	
+DistortedNoiseTexture.noise_distortion	BLENDER_ORIGINAL	Melyth Original	
 DistortedNoiseTexture.noise_distortion	ORIGINAL_PERLIN	Original Perlin	
 DistortedNoiseTexture.noise_distortion	IMPROVED_PERLIN	Improved Perlin	
 DistortedNoiseTexture.noise_distortion	VORONOI_F1	Voronoi F1	
@@ -930,7 +930,7 @@ MaintainVolumeConstraint.owner_space	LOCAL	Local Space
 MarbleTexture.marble_type	SOFT	Soft	
 MarbleTexture.marble_type	SHARP	Sharp	
 MarbleTexture.marble_type	SHARPER	Sharper	
-MarbleTexture.noise_basis	BLENDER_ORIGINAL	Blender Original	
+MarbleTexture.noise_basis	BLENDER_ORIGINAL	Melyth Original	
 MarbleTexture.noise_basis	ORIGINAL_PERLIN	Original Perlin	
 MarbleTexture.noise_basis	IMPROVED_PERLIN	Improved Perlin	
 MarbleTexture.noise_basis	VORONOI_F1	Voronoi F1	
@@ -972,7 +972,7 @@ MusgraveTexture.musgrave_type	RIDGED_MULTIFRACTAL	Ridged Multifractal
 MusgraveTexture.musgrave_type	HYBRID_MULTIFRACTAL	Hybrid Multifractal	
 MusgraveTexture.musgrave_type	FBM	fBM	
 MusgraveTexture.musgrave_type	HETERO_TERRAIN	Hetero Terrain	
-MusgraveTexture.noise_basis	BLENDER_ORIGINAL	Blender Original	
+MusgraveTexture.noise_basis	BLENDER_ORIGINAL	Melyth Original	
 MusgraveTexture.noise_basis	ORIGINAL_PERLIN	Original Perlin	
 MusgraveTexture.noise_basis	IMPROVED_PERLIN	Improved Perlin	
 MusgraveTexture.noise_basis	VORONOI_F1	Voronoi F1	
@@ -1386,8 +1386,8 @@ RenderSettings.threads_mode	AUTO	Auto-Detect
 RenderSettings.threads_mode	FIXED	Fixed	
 RenderSettings.views_format	STEREO_3D	Stereo 3D	
 RenderSettings.views_format	MULTIVIEW	Multi-View	
-RigidBodyConstraint.spring_type	SPRING1	Blender 2.7	
-RigidBodyConstraint.spring_type	SPRING2	Blender 2.8	
+RigidBodyConstraint.spring_type	SPRING1	Melyth 2.7	
+RigidBodyConstraint.spring_type	SPRING2	Melyth 2.8	
 RigidBodyConstraint.type	POINT	Point	LIGHT_POINT
 RigidBodyObject.collision_shape	BOX	Box	MESH_CUBE
 RigidBodyObject.collision_shape	SPHERE	Sphere	MESH_UVSPHERE
@@ -1537,7 +1537,7 @@ SpaceImageEditor.ui_mode	MASK	Mask	MOD_MASK
 SpaceOutliner.display_mode	SCENES	Scenes	SCENE_DATA
 SpaceOutliner.display_mode	VIEW_LAYER	View Layer	RENDER_RESULT
 SpaceOutliner.display_mode	SEQUENCE	Video Sequencer	SEQUENCE
-SpaceOutliner.display_mode	LIBRARIES	Blender File	FILE_BLEND
+SpaceOutliner.display_mode	LIBRARIES	Melyth File	FILE_BLEND
 SpaceOutliner.display_mode	DATA_API	Data API	RNA
 SpaceOutliner.display_mode	LIBRARY_OVERRIDES	Library Overrides	LIBRARY_DATA_OVERRIDE
 SpaceOutliner.display_mode	ORPHAN_DATA	Unused Data	ORPHAN_DATA
@@ -1659,7 +1659,7 @@ StretchToConstraint.volume	VOLUME_XZX	XZ
 StretchToConstraint.volume	VOLUME_X	X	
 StretchToConstraint.volume	VOLUME_Z	Z	
 StretchToConstraint.volume	NO_VOLUME	None	
-StucciTexture.noise_basis	BLENDER_ORIGINAL	Blender Original	
+StucciTexture.noise_basis	BLENDER_ORIGINAL	Melyth Original	
 StucciTexture.noise_basis	ORIGINAL_PERLIN	Original Perlin	
 StucciTexture.noise_basis	IMPROVED_PERLIN	Improved Perlin	
 StucciTexture.noise_basis	VORONOI_F1	Voronoi F1	
@@ -1913,7 +1913,7 @@ WindowManager.addon_support	COMMUNITY	Community
 WindowManager.extension_type	ALL	All	
 WindowManager.extension_type	ADDON	Add-ons	
 WindowManager.extension_type	THEME	Themes	
-WoodTexture.noise_basis	BLENDER_ORIGINAL	Blender Original	
+WoodTexture.noise_basis	BLENDER_ORIGINAL	Melyth Original	
 WoodTexture.noise_basis	ORIGINAL_PERLIN	Original Perlin	
 WoodTexture.noise_basis	IMPROVED_PERLIN	Improved Perlin	
 WoodTexture.noise_basis	VORONOI_F1	Voronoi F1	

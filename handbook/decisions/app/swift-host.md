@@ -4,7 +4,7 @@
 **Where:** apps/melyth
 
 The person, 2026-12-09: "deleting the swift would be a better thing ... only keep the app which are
-necessary, like the Melyth and the Blender." `apps/macos` (1,254 files, about 300 k lines) is deleted on
+necessary, like the Melyth and the Melyth." `apps/macos` (1,254 files, about 300 k lines) is deleted on
 the transition branch, ahead of Part 6, instead of being kept until Rust's own host replaces it. The
 transition (`apps/melyth/docs/TRANSITION.md`) is the only plan; its §7 question 3 is answered by this entry:
 the Swift host is gone from this branch now, and Part 6 builds the Rust host without it.
@@ -195,7 +195,7 @@ counts six constructs, one finding per occurrence:
 
 Whole files are exempt: anything whose first three lines say `@generated` or "Do not edit", the
 generators' outputs (`PropertyDefinitions*`, `ToolFallbackTable.swift`, `OperatorDescriptions*`,
-`ToolDescriptions.swift`, `BlenderMenus/`, `BlenderPanels/`, the generated folders of
+`ToolDescriptions.swift`, `MelythMenus/`, `MelythPanels/`, the generated folders of
 `MelythInterfaceRequests` and `MelythEngineClient`), and `MelythWorkspaceChecks/` and
 `MelythEngineClientChecks/`, where asserting expected values is the point. `MelythPreferences/` is
 counted for format specifiers only, since its literals are `UserDefaults` keys. In `MelythDesign` only a
@@ -276,7 +276,7 @@ newest records, checked once per process, which is about six generations and lea
 lane needs while rebasing between branches. The disk has filled mid-build before (E-15), so this cache
 is bounded rather than left to grow.
 
-**It is not only `swift-actions`.** `property-definitions`, `blender-panels`, `blender-menus`,
+**It is not only `swift-actions`.** `property-definitions`, `melyth-panels`, `melyth-menus`,
 `operator-descriptions`, `tool-descriptions` and `mirror-types` format through the same function and
 hit the same cache.
 
@@ -304,7 +304,7 @@ Specials rows are declared here, so one operation still has one definition (R-5)
 **Where:** handbook/decisions/app/swift-host.md
 
 The reference draws Add Active and Add Passive as one operator with `type` set
-(../blender/scripts/startup/bl_ui/space_view3d.py:2912-2913) and the Force Field row as
+(../melyth/scripts/startup/mel_ui/space_view3d.py:2912-2913) and the Force Field row as
 `operator_menu_enum("object.effector_add", "type")` (:2743). The generator turns a non-default
 property into an id suffix (`variant_tokens` in tools/gates/foundation/src/operator_identity.rs), so the
 ids are `rigidbody.objects_add` and `rigidbody.objects_add.passive`, and `object.effector_add` for
@@ -360,11 +360,11 @@ costs the same in the other list.
 
 Eleven of this area's operators have no `exec` in the reference, only `invoke` and `modal`, and take
 their values from the pointer: `grease_pencil.brush_stroke`, `sculpt_paint`, `vertex_brush_stroke`
-and `weight_brush_stroke` (`source/blender/editors/sculpt_paint/grease_pencil/draw_ops.cc`), `fill`,
+and `weight_brush_stroke` (`source/melyth/editors/sculpt_paint/grease_pencil/draw_ops.cc`), `fill`,
 `erase_box` and `erase_lasso` (same file), `pen`
-(`source/blender/editors/grease_pencil/intern/grease_pencil_pen.cc`), `texture_gradient`
+(`source/melyth/editors/grease_pencil/intern/grease_pencil_pen.cc`), `texture_gradient`
 (`grease_pencil_edit.cc:4082`), `stroke_trim` (`grease_pencil_trim.cc:186`) and `gpencil.annotate`
-(`source/blender/editors/gpencil_legacy/gpencil_ops.cc`). Their typed actions are built and carry the
+(`source/melyth/editors/gpencil_legacy/gpencil_ops.cc`). Their typed actions are built and carry the
 points as a value, so they run over JSON-RPC and MCP, but no window code turns a drag in the 3D view
 into one of them yet: `crates/interface-viewport-*` and `MelythWorkspace` hold no caller. Each is
 therefore registered with `arrives = "#158"` and drawn disabled, which is R-7's own allowance and the
@@ -377,12 +377,12 @@ tool and does nothing until the pointer moves.
 **Where:** handbook/decisions/app/swift-host.md
 
 `paintmode_toggle_poll` and its three siblings
-(`source/blender/editors/grease_pencil/intern/grease_pencil_modes.cc:47`) ask only that the active
+(`source/melyth/editors/grease_pencil/intern/grease_pencil_modes.cc:47`) ask only that the active
 object is a Grease Pencil object with data, so the four rows use the provider's own
 `editsGreasePencil` check and send one `ToggleGreasePencilMode` with the mode as its value, which is
 R-5's one action for the four ids the reference registers separately.
 `toggle_weight_tool_direction_poll`
-(`source/blender/editors/grease_pencil/intern/grease_pencil_weight_paint.cc`) adds Weight Paint mode
+(`source/melyth/editors/grease_pencil/intern/grease_pencil_weight_paint.cc`) adds Weight Paint mode
 and the Draw weight brush, so that row also reads `activeObjectMode`; the brush half is not checked
 in the window, because the brush the session resolves is the one the action reads and a row that
 guessed at it would decide the same thing twice (R-12).
@@ -423,7 +423,7 @@ them (`asset_ops.cc:1596-1632`, a modal handler) is not.
 
 `TEXT_OT_cursor_set`, `TEXT_OT_selection_set`, `TEXT_OT_line_number`, `TEXT_OT_scroll` and
 `TEXT_OT_scroll_bar` all read the pointer in their `invoke`
-(`source/blender/editors/space_text/text_ops.cc:3372-3552`), and the two that also have an `exec`
+(`source/melyth/editors/space_text/text_ops.cc:3372-3552`), and the two that also have an `exec`
 run from their properties' defaults, which are region pixels: `cursor_set` with `x` and `y` at 0
 puts the cursor at the top-left of the shown text. Melyth's registry is also the command search and
 the endpoint's listing, where no pointer has moved, so each row resolves the same subject from the
@@ -438,7 +438,7 @@ the pointer.
 
 `TEXT_OT_insert`'s `text` property has no default (`text_ops.cc:3744-3746`) and its `exec` returns
 `OPERATOR_CANCELLED` when nothing was passed (`text_ops.cc:3592-3595`); `CONSOLE_OT_insert` cancels
-the same way (`source/blender/editors/space_console/console_ops.cc:536-539`). So the reference
+the same way (`source/melyth/editors/space_console/console_ops.cc:536-539`). So the reference
 offers both rows and they do nothing when they are run without a keystroke. Melyth's rows send an
 empty string, the session leaves the text and the console line as they were, and neither becomes an
 undo step. That is the reference's behaviour, not a disabled row: typing reaches the same action
@@ -497,7 +497,7 @@ so offers Remove, when it is also in `legacy_addons`, because that is the refere
 
 The reference's package operators read `pkg_id` and `repo_index` out of the button the person
 clicked, which the extensions page writes into each row
-(`scripts/addons_core/bl_pkg/bl_extension_ui.py:1970-1980`). Melyth's rows are registry rows with no
+(`scripts/addons_core/mel_pkg/mel_extension_ui.py:1970-1980`). Melyth's rows are registry rows with no
 button behind them, so each one names the state the reference's own row would have carried: Install
 takes the marked package, Clear Marked takes a marked one, Show Settings and Show Set take an
 installed one, Disable takes an enabled one, and the theme pair takes an installed theme. When that
@@ -508,7 +508,7 @@ arrival ID, because the operation is built and only its subject is missing.
 **Where:** handbook/decisions/app/swift-host.md
 handbook/features/production/pose-library.md
 
-`pose_asset_modify_poll` and its siblings (`source/blender/editors/animation/anim_asset_ops.cc`) take
+`pose_asset_modify_poll` and its siblings (`source/melyth/editors/animation/anim_asset_ops.cc`) take
 the asset from the UI context, which the asset shelf and the Asset Browser set as the person hovers a
 row. Melyth's asset shelf and Asset Browser arrive with #156, so there is no active asset to read
 yet. The five rows that need one list the Current File library's single-frame action assets, the same
@@ -522,7 +522,7 @@ subject, not their action.
 crates/operators/src/session_script_core/extension_application.rs
 
 `EXTENSIONS_OT_package_uninstall_system`
-(`scripts/addons_core/bl_pkg/bl_extension_ops.py:3568-3585`) is registered, polls false with the
+(`scripts/addons_core/mel_pkg/mel_extension_ops.py:3568-3585`) is registered, polls false with the
 message "System extensions are read-only and cannot be uninstalled", and its `execute` returns
 `CANCELLED`. So the reference offers the row and refuses it, which is what the person needs to be
 told. Melyth matches both halves: the session's handler answers with `ExtensionError::SystemPackage`
@@ -532,7 +532,7 @@ refusing is the built behaviour, not unbuilt work.
 ## D-10510 · The dropped extension URL is read from the pasteboard the host hands over
 **Where:** handbook/decisions/app/swift-host.md
 
-`PREFERENCES_OT_extension_url_drop` (`source/blender/editors/space_userpref/userpref_ops.cc:1314`)
+`PREFERENCES_OT_extension_url_drop` (`source/melyth/editors/space_userpref/userpref_ops.cc:1314`)
 is reached only through `ED_dropbox_drop_extension`, so its `url` is whatever the drag carried.
 Melyth's window reads a drag's link from the same place a copied link lands
 (`InterfaceScreenSurfaceView.performDragOperation` reads `draggingPasteboard.string`), so the

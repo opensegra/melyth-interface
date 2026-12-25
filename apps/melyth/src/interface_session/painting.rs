@@ -33,7 +33,7 @@ impl InterfaceSession {
         };
 
         let (mut surface, _layer) = offscreen_surface_with_alpha(bounds.width, bounds.height, self.pixels_per_point)?;
-        let packed = packed_icon_atlas(&self.supplied_icons, self.pixels_per_point)?;
+        let packed = packed_icon_atlas(&self.supplied_icons.names, self.pixels_per_point)?;
         let atlas = packed.atlas;
 
         surface.set_icon_atlas(&atlas.rgba, atlas.width_pixels, atlas.height_pixels, atlas.cells)?;

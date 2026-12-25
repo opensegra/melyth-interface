@@ -78,6 +78,7 @@ fn median_milliseconds(mut timings: Vec<f64>) -> f64 {
 fn file_select_operations() -> Vec<(FileSelectOperation, &'static str, bool)> {
     vec![
         (FileSelectOperation::OpenProject, "Open", false),
+        (FileSelectOperation::RecoverAutoSave, "Recover Auto Save", false),
         (FileSelectOperation::SaveProjectAs, "Save As", false),
         (FileSelectOperation::Link, "Link", true),
         (FileSelectOperation::Append, "Append", true),

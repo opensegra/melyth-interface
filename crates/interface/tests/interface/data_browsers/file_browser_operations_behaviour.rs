@@ -456,7 +456,7 @@ fn the_popovers_follow_the_recorded_draw_code_for_display_mode_and_library_brows
     assert!(find_target(&thumbnail_targets, "file_browser.display_size").is_some());
     assert!(find_target(&thumbnail_targets, "file_browser.show_details_size").is_none());
     assert!(find_target(&file_targets, "file_browser.use_filter_blendid").is_none());
-    assert!(find_target(&file_targets, "file_browser.use_filter_blender").is_some());
+    assert!(find_target(&file_targets, "file_browser.use_filter_melyth").is_some());
     assert_eq!(
         parsed(&objects),
         vec![FileBrowserCommand::SetDataBlockKindShown { identifier: "category_object".to_owned(), shown: false }]
@@ -472,7 +472,7 @@ fn the_file_popovers_read_their_traced_poll_and_hide_in_the_asset_browser() -> T
 
     for (popover, control_id) in [
         (FileBrowserPopover::DisplaySettings, "file_browser.sort_method"),
-        (FileBrowserPopover::FilterSettings, "file_browser.use_filter_blender"),
+        (FileBrowserPopover::FilterSettings, "file_browser.use_filter_melyth"),
     ] {
         let mut files = FileBrowserPopoverRegion::new(popover);
         let mut assets = FileBrowserPopoverRegion::new(popover);

@@ -7,6 +7,7 @@ mod menu_list;
 mod menu_list_metrics;
 mod menu_list_navigation;
 mod menu_list_submenu;
+mod menu_onset;
 mod pie_menu;
 mod popup_block_geometry;
 mod popup_placement;

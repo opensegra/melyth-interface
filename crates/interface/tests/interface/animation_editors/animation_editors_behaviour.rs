@@ -933,18 +933,18 @@ fn every_animation_editor_draws_the_one_playhead_s_reference_measures() -> TestO
         assert!(
             box_heights.contains(&19.0),
             "{editor:?} leaves the reference's two-point box margin in the 23-point scrub strip \
-             (box_margin = 2.0f * UI_SCALE_FAC, blender/source/blender/editors/animation/time_scrub_ui.cc:113): \
+             (box_margin = 2.0f * UI_SCALE_FAC, melyth/source/melyth/editors/animation/time_scrub_ui.cc:113): \
              {box_heights:?}"
         );
         assert!(
             stalk_widths.contains(&3.0),
             "{editor:?} fills the stalk with the reference's 2 * U.pixelsize + 1 points \
-             (blender/source/blender/editors/animation/time_scrub_ui.cc:152-160): {stalk_widths:?}"
+             (melyth/source/melyth/editors/animation/time_scrub_ui.cc:152-160): {stalk_widths:?}"
         );
         assert!(
             stalk_widths.contains(&5.0),
             "{editor:?} adds the reference's one-point shadow each side of the stalk \
-             (blender/source/blender/editors/animation/time_scrub_ui.cc:152-165): {stalk_widths:?}"
+             (melyth/source/melyth/editors/animation/time_scrub_ui.cc:152-165): {stalk_widths:?}"
         );
     }
 

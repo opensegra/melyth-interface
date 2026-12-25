@@ -52,9 +52,9 @@ op	image.read_viewlayers	Open Cached Render
 separator
 op	image.replace	Replace...
 op	image.reload	Reload
-op	image.external_edit	Edit Externally	#2757
+op	image.external_edit	Edit Externally	#2783
 separator
-op	image.clipboard_copy	Copy	#2757
+op	image.clipboard_copy	Copy	#2783
 op	image.clipboard_paste	Paste
 separator
 op	image.save	Save		FILE_TICK

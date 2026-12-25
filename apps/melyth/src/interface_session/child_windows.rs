@@ -45,7 +45,7 @@ impl InterfaceSession {
                 popups_drawn: 0,
                 areas_read_through: 0,
             },
-            icons: BTreeSet::new(),
+            icons: SuppliedIcons::default(),
         };
 
         refresh_reached_areas(&mut self.melyth, &mut window.entry);

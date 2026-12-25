@@ -754,6 +754,27 @@ pub fn moved_objects_by_trackpad(
     )
 }
 
+pub fn turned_objects_by_trackpad(
+    melyth: &mut MelythEngine,
+    hosts: &ScreenHosts,
+    key: &AreaKey,
+    anticlockwise_degrees: f32,
+) -> bool {
+    if anticlockwise_degrees == 0.0 || trackpad_drives_of(hosts, key) != TrackpadDrives::Objects {
+        return false;
+    }
+
+    apply_chrome_action(
+        melyth,
+        Action::UiTools(UiToolsAction::ApplyTrackpadObjectGesture {
+            finger_count: 2,
+            delta_xy: [0.0, 0.0],
+            twist_rad: Some(anticlockwise_degrees.to_radians()),
+            lift_delta: None,
+        }),
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
