@@ -8,8 +8,8 @@ use crate::app_windows::options_windows::mesh_export_options::{
 };
 use crate::app_windows::options_windows::usd_options::usd_export_panels;
 use crate::panels::panel_row::{PanelLayout, RegionLayout};
+use crate::view_state::file_format_settings::EXPORTER_SETTING_PREFIX;
 
-pub const EXPORTER_PREFIX: &str = "exporter.";
 pub const EXPORTER_KIND_TEXT: &str = "exporter.kind";
 pub const ACTIVE_EXPORTER_PANEL: &str = "exporters.active_exporter";
 
@@ -17,13 +17,13 @@ const COLLECTION_EXPORTERS_FORM: &str = include_str!("../../../data/interface/fo
 
 fn active_exporter_panels(snapshot: &AppWindowSnapshot) -> Vec<PanelLayout> {
     match snapshot.text(EXPORTER_KIND_TEXT) {
-        "obj" => obj_export_panels(snapshot, EXPORTER_PREFIX),
-        "stl" => stl_export_panels(snapshot, EXPORTER_PREFIX),
-        "ply" => ply_export_panels(snapshot, EXPORTER_PREFIX),
-        "fbx" => fbx_export_panels(snapshot, EXPORTER_PREFIX),
-        "gltf" => gltf_export_panels(snapshot, EXPORTER_PREFIX),
-        "usd" => usd_export_panels(snapshot, EXPORTER_PREFIX),
-        "alembic" => alembic_export_panels(snapshot, EXPORTER_PREFIX),
+        "obj" => obj_export_panels(snapshot, EXPORTER_SETTING_PREFIX),
+        "stl" => stl_export_panels(snapshot, EXPORTER_SETTING_PREFIX),
+        "ply" => ply_export_panels(snapshot, EXPORTER_SETTING_PREFIX),
+        "fbx" => fbx_export_panels(snapshot, EXPORTER_SETTING_PREFIX),
+        "gltf" => gltf_export_panels(snapshot, EXPORTER_SETTING_PREFIX),
+        "usd" => usd_export_panels(snapshot, EXPORTER_SETTING_PREFIX),
+        "alembic" => alembic_export_panels(snapshot, EXPORTER_SETTING_PREFIX),
         _ => Vec::new(),
     }
 }

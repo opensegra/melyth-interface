@@ -9,6 +9,7 @@ use crate::hit_path::pressed_operation::PressedOperation;
 use crate::panels::custom_property_rows::with_custom_property_rows;
 use crate::panels::data_block_template::data_block_template;
 use crate::panels::decorator_columns::with_decorator_columns;
+use crate::panels::exporter_panels::{EXPORTERS_PANEL, exporter_panels};
 use crate::panels::list_box_node::list_node;
 use crate::panels::list_side_buttons::{is_list_button, list_side_column, list_with_side_column};
 use crate::panels::list_site::{ListSite, list_of_key};
@@ -94,6 +95,9 @@ pub fn panels_with_content(tab: &str, content: &PropertiesContent) -> Vec<PanelD
 
         if let Some(kind) = expansion.stack {
             panels.extend(stack_panels(kind, content, tab));
+        }
+        if found.id == EXPORTERS_PANEL {
+            panels.extend(exporter_panels(&content.exporter_panels, tab));
         }
         if expansion.shows_physics {
             panels.extend(physics_panels(content, tab));

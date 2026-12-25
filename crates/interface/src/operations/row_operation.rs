@@ -188,7 +188,7 @@ impl PanelTemplate {
     }
 }
 
-const APP_WINDOW_OPERATIONS: [&str; 93] = [
+const APP_WINDOW_OPERATIONS: [&str; 86] = [
     "about.copy_version",
     "addons.disable",
     "addons.documentation",
@@ -215,13 +215,6 @@ const APP_WINDOW_OPERATIONS: [&str; 93] = [
     "drivers.refresh",
     "drivers.remove",
     "drivers.uninstall",
-    "exporters.add",
-    "exporters.export",
-    "exporters.export_all",
-    "exporters.move_down",
-    "exporters.move_up",
-    "exporters.remove",
-    "exporters.select",
     "extensions.continue_offline",
     "extensions.package_details",
     "extensions.package_hide",
