@@ -24,8 +24,8 @@ use melyth_interface::viewport_chrome::slot_lists::{SlotRow, slot_list_layout, s
 use melyth_interface::viewport_chrome::viewport_chrome_region::ViewportChromeRegion;
 use melyth_interface::viewport_chrome::viewport_chrome_snapshot::ViewportChromeSnapshot;
 use melyth_interface::viewport_chrome::viewport_guides_snapshot::{
-    AxesStyle, HelplineFacts, HelplineShape, ModalPointer, PlaybackRateFacts, QuadFacts, ScreenAxisFacts,
-    ViewportQuadCorner,
+    AxesStyle, CursorFacts, CursorStroke, HelplineFacts, HelplineShape, ModalPointer, PlaybackRateFacts, QuadFacts,
+    ScreenAxisFacts, ViewportQuadCorner,
 };
 use melyth_interface::viewport_chrome::viewport_poll_reads::viewport_poll_reads;
 use melyth_interface::viewport_chrome::viewport_popup::mode_popups_of;
@@ -417,6 +417,32 @@ fn paint_modes_offer_slot_lists_and_keep_texture_masking_out_of_the_tool_header(
     assert!(matches!(&body[1], PanelRow::Label { .. }));
 }
 
+fn crossed_cursor() -> CursorFacts {
+    let centre = RegionPoint { x: 200.0, y: 200.0 };
+    let stroke = CursorStroke {
+        from: RegionPoint { x: 205.0, y: 200.0 },
+        to: RegionPoint { x: 217.0, y: 200.0 },
+        colour: Rgba::new(0.0, 0.0, 0.0, 1.0),
+    };
+
+    CursorFacts { centre, strokes: vec![stroke; 12] }
+}
+
+#[test]
+fn the_scene_cursor_draws_a_dashed_ring_and_its_arms() -> TestOutcome {
+    let mut atlas = load_system_atlas()?;
+    let mut region = region_with(guided_snapshot(), &mut atlas);
+    let without = line_count(&mut region, &mut atlas);
+    let mut shown = guided_snapshot();
+
+    shown.panels.guides.cursor = Some(crossed_cursor());
+    region.adopt(shown);
+
+    assert_eq!(line_count(&mut region, &mut atlas), without + 24);
+
+    Ok(())
+}
+
 #[test]
 fn guided_chrome_lays_out_in_under_a_millisecond() -> TestOutcome {
     let mut atlas = load_system_atlas()?;
@@ -426,6 +452,7 @@ fn guided_chrome_lays_out_in_under_a_millisecond() -> TestOutcome {
     snapshot.panels.guides.helpline =
         Some(HelplineFacts { shape: HelplineShape::Trackball, ..HelplineFacts::default() });
     snapshot.panels.guides.proportional_circle = Some((RegionPoint { x: 300.0, y: 300.0 }, 120.0));
+    snapshot.panels.guides.cursor = Some(crossed_cursor());
 
     let mut region = region_with(snapshot.clone(), &mut atlas);
     let mut slowest = Duration::ZERO;

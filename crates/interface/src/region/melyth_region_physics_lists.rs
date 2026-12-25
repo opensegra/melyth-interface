@@ -1,12 +1,12 @@
 use crate::panels::list_site::card_list_key;
 use crate::panels::properties_content::{ListContent, PhysicsCard, PropertiesContent};
 use crate::region::melyth_region_list_rows::ListRowRequest;
-use melyth_actions::operator_ids::Action;
 use crate::region::physics_card_kind::PhysicsCardKind;
-use melyth_engine_session::physics_facts::{PartPhysicsFacts, PhysicsListRows};
-use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_actions::actions_physics::dynamic_paint_action::DynamicPaintAction;
 use melyth_actions::actions_physics::point_cache_action::{PointCacheAction, PointCacheTarget};
+use melyth_actions::operator_ids::Action;
+use melyth_engine_session::physics_facts::{PartPhysicsFacts, PhysicsListRows};
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 
 pub const POINT_CACHES: &str = "point_caches";
 
@@ -27,7 +27,7 @@ pub const DYNAMIC_PAINT_CARD: &str = "DYNAMIC_PAINT";
 pub fn listed(rows: PhysicsListRows) -> ListContent {
     let active = Some(rows.active).filter(|index| *index < rows.rows.len());
 
-    ListContent { rows: rows.rows, active, arrival: None }
+    ListContent { rows: rows.rows, active, arrival: None, checks: Vec::new() }
 }
 
 pub fn add_physics_card_lists(part: Option<&PartPhysicsFacts>, content: &mut PropertiesContent) {

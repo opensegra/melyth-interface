@@ -14,7 +14,8 @@ use melyth_interface::hit_path::region_event::{KeyModifiers, LogicalPointerButto
 use melyth_interface::image_editor::image_editor_controls::{
     MODE_MENU, SCULPT_FALLOFF_CURVE, SHOW_PIXEL_COORDINATES, SIDEBAR_TAB, SLOT_RENAME, SLOT_ROW_PREFIX,
     SNAP_AFFECT_MOVE, SNAP_AFFECT_ROTATE, SNAP_AFFECT_SCALE, SNAP_BASE, SNAP_MENU, SNAP_ROTATION_INCREMENT,
-    SNAP_TARGET_GRID, SNAP_TARGET_INCREMENT, SNAP_TARGET_VERTEX, STEREO_DISPLAY_MODE, TOOL_GROUP_PREFIX,
+    SNAP_ROTATION_PRECISION, SNAP_TARGET_GRID, SNAP_TARGET_INCREMENT, SNAP_TARGET_VERTEX, STEREO_DISPLAY_MODE,
+    TOOL_GROUP_PREFIX,
 };
 use melyth_interface::image_editor::image_editor_region::ImageEditorRegion;
 use melyth_interface::image_editor::image_editor_shown::{
@@ -455,6 +456,7 @@ fn the_snapping_popover_draws_its_recorded_rows_with_the_rotation_increment_in_d
         SNAP_AFFECT_ROTATE,
         SNAP_AFFECT_SCALE,
         SNAP_ROTATION_INCREMENT,
+        SNAP_ROTATION_PRECISION,
     ] {
         assert!(shown.contains(&control_id), "{control_id} is drawn from the recorded rows: {shown:?}");
     }

@@ -17,8 +17,9 @@ use crate::image_editor::image_editor_controls::{
     OVERLAY_SHOW_MODIFIED_EDGES, OVERLAY_SHOW_RENDER_REGION, OVERLAY_SHOW_STRETCH, OVERLAY_SHOW_TEXT_INFO,
     OVERLAY_SHOW_UV, OVERLAY_STRETCH_KIND, OVERLAY_STRETCH_OPACITY, OVERLAY_SUBDIVISIONS_X, OVERLAY_SUBDIVISIONS_Y,
     OVERLAY_TILES_X, OVERLAY_TILES_Y, OVERLAY_UV_EDGE_OPACITY, OVERLAY_UV_FACE_OPACITY, OVERLAY_UV_OPACITY,
-    PROPORTIONAL_CONNECTED, PROPORTIONAL_FALLOFF, SNAP_AFFECT_MOVE, SNAP_AFFECT_ROTATE, SNAP_AFFECT_SCALE, SNAP_BASE,
-    SNAP_ROTATION_INCREMENT, SNAP_TARGET_GRID, SNAP_TARGET_INCREMENT, SNAP_TARGET_VERTEX,
+    PROPORTIONAL_CONNECTED, PROPORTIONAL_FALLOFF, PROPORTIONAL_SIZE, SNAP_AFFECT_MOVE, SNAP_AFFECT_ROTATE,
+    SNAP_AFFECT_SCALE, SNAP_BASE, SNAP_ROTATION_INCREMENT, SNAP_ROTATION_PRECISION, SNAP_TARGET_GRID,
+    SNAP_TARGET_INCREMENT, SNAP_TARGET_VERTEX,
 };
 use crate::image_editor::image_editor_shown::StretchKindShown;
 use crate::image_editor::image_editor_snapshot::ImageEditorSnapshot;
@@ -58,6 +59,8 @@ const MASK_OVERLAY_MODE_FIELD: &str = "SpaceImageEditor.mask_overlay_mode";
 const SNAP_ELEMENT_FIELD: &str = "ToolSettings.snap_uv_element";
 const SNAP_TARGET_FIELD: &str = "ToolSettings.snap_target";
 const ROTATION_INCREMENT_FIELD: &str = "ToolSettings.snap_angle_increment_2d";
+const ROTATION_PRECISION_FIELD: &str = "ToolSettings.snap_angle_increment_2d_precision";
+const PROPORTIONAL_SIZE_FIELD: &str = "ToolSettings.proportional_size";
 const FALLOFF_FIELD: &str = "ToolSettings.proportional_edit_falloff";
 
 const FLAG_FIELDS: [(&str, &str); 17] = [
@@ -90,6 +93,7 @@ const FACTOR_FIELDS: [(&str, &str); 6] = [
 const FACTOR_STEP: f64 = 0.01;
 const FACTOR_PRECISION: u8 = 3;
 const LARGEST_INCREMENT_DEGREES: f64 = 180.0;
+pub const PROPORTIONAL_SIZE_LIMITS: (f64, f64) = (0.000_01, 5_000.0);
 const DEGREE_UNIT: &str = "°";
 
 #[derive(Default)]
@@ -117,6 +121,17 @@ fn whole_control(limits: (i64, i64)) -> PropertyControl {
         maximum: limits.1 as f64,
         step: 1.0,
         precision: 0,
+        unit: None,
+        soft_range: None,
+    }
+}
+
+fn size_control() -> PropertyControl {
+    PropertyControl::Number {
+        minimum: PROPORTIONAL_SIZE_LIMITS.0,
+        maximum: PROPORTIONAL_SIZE_LIMITS.1,
+        step: FACTOR_STEP,
+        precision: FACTOR_PRECISION,
         unit: None,
         soft_range: None,
     }
@@ -278,10 +293,14 @@ fn bind_tool_settings(bindings: &mut PopoverBindings, snapshot: &ImageEditorSnap
         .shown(SNAP_TARGET_GRID, ShownValue::Flag(tools.snap_grid))
         .shown(SNAP_TARGET_VERTEX, ShownValue::Flag(tools.snap_vertex));
     let increment = ShownValue::Real(f64::from(tools.snap_rotation_increment_degrees.round()));
+    let precision = ShownValue::Real(f64::from(tools.snap_rotation_precision_degrees.round()));
+    let size = ShownValue::Real(f64::from(tools.proportional_size));
 
     bindings.draw_form(SNAP_ELEMENT_FIELD, SNAP_ELEMENTS_FORM, elements);
     bindings.bind_choice(SNAP_TARGET_FIELD, SNAP_BASE, &tools.snap_base, tools.snap_base_options.clone());
     bindings.bind(ROTATION_INCREMENT_FIELD, SNAP_ROTATION_INCREMENT, increment, Some(degree_control()));
+    bindings.bind(ROTATION_PRECISION_FIELD, SNAP_ROTATION_PRECISION, precision, Some(degree_control()));
+    bindings.bind(PROPORTIONAL_SIZE_FIELD, PROPORTIONAL_SIZE, size, Some(size_control()));
     bindings.bind_choice(
         FALLOFF_FIELD,
         PROPORTIONAL_FALLOFF,

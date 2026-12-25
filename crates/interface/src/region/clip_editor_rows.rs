@@ -28,7 +28,7 @@ fn cursor_row(location: [f32; 2]) -> LiveProperty {
     settable_row(ShownValue::Reals(location.iter().map(|along| f64::from(*along)).collect()), control)
 }
 
-fn choice_row<Kind: Copy + PartialEq>(choices: &[(&str, &str, Kind)], current: Kind) -> LiveProperty {
+pub fn choice_row<Kind: Copy + PartialEq>(choices: &[(&str, &str, Kind)], current: Kind) -> LiveProperty {
     let chosen = choices.iter().find(|(_, _, kind)| *kind == current).map_or("", |(identifier, _, _)| *identifier);
     let options = choices
         .iter()

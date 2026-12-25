@@ -1,6 +1,6 @@
 use melyth_actions::render_viewport_tools::first_person_navigation::FirstPersonMode;
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum HelplineShape {
@@ -141,8 +141,22 @@ pub struct PlaybackRateFacts {
     pub falls_behind: bool,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct CursorStroke {
+    pub from: RegionPoint,
+    pub to: RegionPoint,
+    pub colour: Rgba,
+}
+
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct CursorFacts {
+    pub centre: RegionPoint,
+    pub strokes: Vec<CursorStroke>,
+}
+
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct ViewGuidesFacts {
+    pub cursor: Option<CursorFacts>,
     pub helpline: Option<HelplineFacts>,
     pub first_person: Option<FirstPersonFacts>,
     pub ndof: Option<NdofGuideFacts>,

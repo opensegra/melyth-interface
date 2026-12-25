@@ -6,9 +6,11 @@ use crate::region::clip_editor_rows::clip_editor_property;
 use crate::region::clip_marker_rows::clip_marker_property;
 use crate::region::custom_property_reading::custom_property_reading;
 use crate::region::live_property::LiveProperty;
+use crate::region::scene_list_rows::scene_list_check_property;
 use crate::region::settings_row_reading::settings_row_property;
 use crate::region::strip_tab_reading::{strip_element_path, strip_info_property};
 use crate::region::text_editor_rows::text_editor_property;
+use crate::region::workspace_rows::workspace_property;
 use melyth_action_values::io::export::property::PropertyKind;
 use melyth_action_values::io::export::property::PropertyValue;
 use melyth_action_values::io::export::property::{PropertyError, PropertyPath};
@@ -55,7 +57,9 @@ pub fn live_property_of(engine: &dyn SnapshotReads, path: &str) -> LiveProperty 
         .or_else(|| strip_info_property(engine, path))
         .or_else(|| text_editor_property(engine, path))
         .or_else(|| clip_editor_property(engine, path))
-        .or_else(|| clip_marker_property(engine, path));
+        .or_else(|| clip_marker_property(engine, path))
+        .or_else(|| workspace_property(engine, path))
+        .or_else(|| scene_list_check_property(engine, path));
 
     if let Some(property) = mapped {
         return match skipped {

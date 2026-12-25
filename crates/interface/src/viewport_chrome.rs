@@ -12,6 +12,7 @@ pub mod chrome_mode;
 pub mod chrome_panels;
 pub mod chrome_press;
 pub mod chrome_readings;
+pub mod cursor_guide;
 pub mod curves_tool_header;
 pub mod default_tool;
 pub mod flag_set_rows;

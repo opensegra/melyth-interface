@@ -136,8 +136,10 @@ pub const SNAP_AFFECT_MOVE: &str = "image_editor.snap.affect_move";
 pub const SNAP_AFFECT_ROTATE: &str = "image_editor.snap.affect_rotate";
 pub const SNAP_AFFECT_SCALE: &str = "image_editor.snap.affect_scale";
 pub const SNAP_ROTATION_INCREMENT: &str = "image_editor.snap.rotation_increment";
+pub const SNAP_ROTATION_PRECISION: &str = "image_editor.snap.rotation_precision";
 pub const PROPORTIONAL_MENU: &str = "image_editor.proportional_menu";
 pub const PROPORTIONAL_CONNECTED: &str = "image_editor.proportional.connected";
+pub const PROPORTIONAL_SIZE: &str = "image_editor.proportional.size";
 
 pub const SAMPLE_SIZE: &str = "image_editor.tool_settings.sample_size";
 pub const TOOL_SELECT_MODE: &str = "image_editor.tool_settings.select_mode";
