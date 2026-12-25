@@ -5,6 +5,8 @@ use crate::image_editor_drawing::image_editor_colours::{
     canvas_back, faded,
 };
 use crate::image_editor_drawing::image_editor_painter::ImageEditorPainter;
+use crate::mask_overlay::mask_overlay_picture::mask_overlay_mark;
+use crate::mask_overlay::mask_spline_drawing::mask_spline_items;
 use crate::panels::row_look::RowLook;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_theme::interface_scale::reference_scale_roots;
@@ -21,8 +23,10 @@ use crate::image_editor::image_editor_controls::{FRAME_ALL_ICON, ImageEditorPres
 use crate::image_editor::image_editor_snapshot::ImageEditorSnapshot;
 use crate::image_editor::image_pictures::{picture_id_of, picture_placements};
 use crate::image_editor::image_view_transform::ImageViewTransform;
+use crate::image_editor::mask_gestures::point_of_mask;
 use crate::image_editor::node_gizmo::paint_node_gizmo;
 use crate::image_editor::node_gizmo_shown::NodeGizmoShown;
+use crate::image_editor::render_guides::{paint_render_region, paint_text_info};
 use crate::image_editor::uv_layout_painter::{UvLayoutStyle, paint_uv_editing, paint_uv_guide};
 use melyth_action_values::node_editor::compositor_gizmo_drag::CompositorGizmoHandle;
 use melyth_screen_values::image_view_geometry::image_grid_lines::{grid_levels, grid_positions, grid_steps};
@@ -331,6 +335,15 @@ fn paint_navigate_gizmo(painter: &mut ImageEditorPainter<'_>, canvas: PointRect)
     }
 }
 
+fn paint_mask(painter: &mut ImageEditorPainter<'_>, inputs: &CanvasInputs<'_>) {
+    let shown = &inputs.snapshot.mask.canvas;
+    let scale = reference_scale_roots().ui_scale_factor;
+    let place = |position: [f32; 2]| point_of_mask(&inputs.view, position);
+
+    painter.draw.items.extend(mask_overlay_mark(shown, inputs.view.image_rect()));
+    painter.draw.items.extend(mask_spline_items(shown, scale, &place));
+}
+
 pub fn lay_out_canvas(painter: &mut ImageEditorPainter<'_>, inputs: &CanvasInputs<'_>) {
     let canvas = inputs.view.canvas;
     if canvas.width <= 0.0 || canvas.height <= 0.0 {
@@ -371,6 +384,24 @@ pub fn lay_out_canvas(painter: &mut ImageEditorPainter<'_>, inputs: &CanvasInput
         paint_custom_region(painter, inputs);
     } else if shows_uv_guide(snapshot, settings) && settings.shows_overlays {
         paint_uv_guide(painter, &snapshot.uv_meshes, &inputs.view, settings.uv_face_opacity, settings.uv_edge_opacity);
+    }
+
+    let mode = settings.mode(snapshot.in_texture_paint);
+    let shows_guides = settings.shows_overlays
+        && !snapshot.is_uv_editor
+        && snapshot.shows_compositing()
+        && matches!(mode, ImageEditorMode::View | ImageEditorMode::Mask);
+
+    if picture_rect.is_some() && shows_guides {
+        if settings.shows_render_region {
+            paint_render_region(painter, &inputs.view, snapshot.render_size, settings.passepartout_alpha);
+        }
+        if settings.shows_text_info {
+            paint_text_info(painter, &inputs.view, snapshot.render_size, settings.shows_toolbar);
+        }
+    }
+    if !snapshot.is_uv_editor && mode == ImageEditorMode::Mask {
+        paint_mask(painter, inputs);
     }
 
     if let Some(line) = settings.sample_line {

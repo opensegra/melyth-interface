@@ -6,6 +6,7 @@ use crate::image_editor::image_editor_shown::{
     StretchRequest, UvSculptShown,
 };
 use crate::image_editor::node_gizmo_shown::NodeGizmoShown;
+use crate::mask_overlay::mask_canvas_shown::MaskCanvasShown;
 use crate::region::annotation_panel::AnnotationPanelShown;
 use melyth_foundation::data_block_store::Store;
 use melyth_foundation::data_block_store::StoredBlock;
@@ -165,6 +166,7 @@ pub struct MaskShown {
     pub selection_median: Option<[f32; 2]>,
     pub has_active_spline: bool,
     pub has_active_point: bool,
+    pub canvas: MaskCanvasShown,
 }
 
 impl MaskShown {
@@ -194,6 +196,7 @@ pub struct ImageEditorSnapshot {
     pub details: Option<ImageDetails>,
     pub views: ImageViewsShown,
     pub render_slots: RenderSlotsShown,
+    pub render_size: [u32; 2],
     pub picture_metadata: Vec<(String, String)>,
     pub colour_spaces: Vec<String>,
     pub uv_sculpt: UvSculptShown,
@@ -215,6 +218,7 @@ pub struct ImageEditorSnapshot {
 pub struct SnapshotRequest {
     pub is_uv_editor: bool,
     pub in_paint_mode: bool,
+    pub edits_masks: bool,
     pub shown_image: Option<u64>,
     pub channels: ShownChannels,
     pub wants_uv_layout: bool,

@@ -1,5 +1,7 @@
 use melyth_interface_draw::draw_list::PictureId;
 
+use crate::mask_overlay::mask_canvas_shown::MaskCanvasShown;
+
 const TRACK_CONTROL_PREFIX: &str = "clip.track.";
 const PLANE_TRACK_CONTROL_PREFIX: &str = "clip.plane_track.";
 
@@ -213,6 +215,7 @@ pub struct ClipCanvas {
     pub cursor: Option<[f32; 2]>,
     pub display: ClipMarkerDisplayShown,
     pub masking: bool,
+    pub mask: MaskCanvasShown,
     pub view: ClipEditorView,
     pub graph: ClipGraphCanvas,
     pub dopesheet: ClipDopesheetCanvas,

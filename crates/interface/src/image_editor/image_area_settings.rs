@@ -2,9 +2,9 @@ use crate::image_editor::image_editor_shown::{StretchKindShown, WaveformModeShow
 use crate::image_editor::mask_editor_tools::MaskEditorTool;
 use crate::image_editor::uv_editor_tools::{BoxPurpose, OneShotSelect, UvEditorTool};
 use crate::layout::header_side::HeaderSide;
+use melyth_actions::annotation_action::AnnotateMode;
 use melyth_actions_core::uv::uv_action::UvSelectOperation;
 use melyth_screen_values::image_view_geometry::image_grid_lines::ImageGridShape;
-use melyth_actions::annotation_action::AnnotateMode;
 use melyth_screen_values::workspace::image_editor_mode::ImageEditorMode;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -188,6 +188,9 @@ pub struct ImageAreaSettings {
     pub shows_toolbar: bool,
     pub shows_tool_settings: bool,
     pub shows_metadata: bool,
+    pub shows_text_info: bool,
+    pub shows_render_region: bool,
+    pub passepartout_alpha: f32,
     pub shows_uv: bool,
     pub grid_subdivisions: [i64; 2],
     pub tile_grid: [i64; 2],
@@ -252,6 +255,9 @@ impl Default for ImageAreaSettings {
             shows_toolbar: true,
             shows_tool_settings: false,
             shows_metadata: false,
+            shows_text_info: false,
+            shows_render_region: false,
+            passepartout_alpha: 0.5,
             shows_uv: true,
             grid_subdivisions: [10, 10],
             tile_grid: [1, 1],

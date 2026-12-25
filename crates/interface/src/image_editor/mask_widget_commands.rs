@@ -4,8 +4,8 @@ use crate::image_editor::image_editor_controls::MaskPress;
 use crate::image_editor::image_editor_snapshot::MaskShown;
 use crate::image_editor::image_field::ImageField;
 use melyth_actions::mask::mask_action::{MaskAction, MaskLayerDirection, MaskPropertyOwner};
-use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_actions::operator_ids::Action;
+use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 
 fn applied(action: MaskAction) -> Vec<RegionCommand> {
     vec![RegionCommand::RunOperator { operation: ImageEditorCommand::Apply(Box::new(Action::Mask(action))).into() }]
@@ -61,6 +61,21 @@ pub fn mask_field_commands(mask: &MaskShown, field: ImageField, shown: &ShownVal
         (ImageField::MaskLayerInvert, ShownValue::Flag(flag)) => {
             set_property(MaskPropertyOwner::Layer, "invert", ShownValue::Flag(*flag))
         }
+        (ImageField::OverlayShowMaskSpline, ShownValue::Flag(_)) => {
+            set_property(MaskPropertyOwner::Editing, "show_mask_spline", shown.clone())
+        }
+        (ImageField::OverlayShowMaskOverlay, ShownValue::Flag(_)) => {
+            set_property(MaskPropertyOwner::Editing, "show_mask_overlay", shown.clone())
+        }
+        (ImageField::OverlayMaskDisplay, ShownValue::Choice(_)) => {
+            set_property(MaskPropertyOwner::Editing, "mask_display_type", shown.clone())
+        }
+        (ImageField::OverlayMaskOverlayMode, ShownValue::Choice(_)) => {
+            set_property(MaskPropertyOwner::Editing, "mask_overlay_mode", shown.clone())
+        }
+        (ImageField::OverlayMaskBlendFactor, _) => real_of(shown).map_or_else(Vec::new, |factor| {
+            set_property(MaskPropertyOwner::Editing, "blend_factor", ShownValue::Real(factor.clamp(0.0, 1.0)))
+        }),
         _ => return None,
     };
 

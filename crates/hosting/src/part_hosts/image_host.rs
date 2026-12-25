@@ -1,5 +1,6 @@
 use melyth_action_values::grease_pencil::image::data::ImageId;
 use melyth_action_values::operator_connection::OperatorId;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
 use melyth_interface::image_editor::image_editor_region::ImageEditorRegion;
 use melyth_interface::image_editor::image_reads::changes_patch_tool_pieces_only;
@@ -11,12 +12,12 @@ use melyth_interface::screen::screen_reply::AreaCommand;
 use melyth_interface::screen::snapshot_read::SnapshotRead;
 use melyth_interface_draw::draw_list::PictureId;
 use melyth_interface_draw::point_rect::PointRect;
-use melyth_engine_session::snapshot_reads::SnapshotReads;
 
 use crate::ffi_editor_snapshots::melyth_image_editor_snapshot::{
     apply_image_editor_typed, ensure_workspace_image, image_editor_snapshot, image_editor_tool_patch,
     prepare_image_editor_reads, refresh_image_editor_tool_panels,
 };
+use crate::part_hosts::mask_overlay_upload::upload_mask_overlay;
 use crate::part_hosts::part_host::{AreaCommandRun, AreaRefresh, OperatorPress, PartHost, PictureRun, RefreshEnd};
 use melyth_engine_session::picture_source::PictureSource;
 use melyth_interface::image_editor::melyth_image_editor_snapshot::image_editor_pictures;
@@ -145,6 +146,10 @@ impl PartHost for ImagePartHost {
                 false => (picture, PictureSource::Image(image, channels.to_owned())),
             },
         ));
+
+        if let Some(overlay) = region.mask_overlay() {
+            upload_mask_overlay(surface, overlay);
+        }
 
         for generated in region.generated_pictures() {
             if surface.picture_revision(generated.id) == Some(melyth.shown_changes.latest()) {

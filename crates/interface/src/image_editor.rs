@@ -41,6 +41,7 @@ pub mod paint_header_layout;
 mod popover_bindings;
 pub mod popover_layout;
 mod region_input;
+mod render_guides;
 pub mod sidebar_layout;
 pub mod sidebar_tables;
 pub mod sidebar_template_rows;

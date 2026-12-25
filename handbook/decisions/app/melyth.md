@@ -13116,3 +13116,20 @@ A tab reaches the next tab stop in place of always being four spaces wide. The f
 zoom already had, where the reference allows 1 to 256.
 
 **Proved by** the unit tests of `text_editor_rows.rs`, `text_view_rows.rs` and `char_advances.rs`: written, not yet run.
+
+## D-22454 · Masks are drawn in the Image and Clip editors
+
+**Where:** `crates/interface/src/mask_overlay/`, `crates/interface/src/image_editor/render_guides.rs`, `crates/interface/src/image_editor/popover_bindings.rs`, `crates/interface/src/region/clip_editor_rows.rs`, `crates/hosting/src/part_hosts/mask_overlay_upload.rs`
+
+2026-12-25. Mask mode let you select and edit points, but neither editor drew them. The engine now gives the curves, feathers, points and
+handles, and the coverage of the mask. One module turns them into lines, discs and a picture, and both editors use it with their own way
+of placing a mask point.
+
+The overlay picture has at most 1024 pixels on its longest side and is made only while the overlay is shown. Its id comes from its size
+and mode, so a changed mask replaces the uploaded picture; an id made from the content would leave one picture behind per edit. The blend
+factor is the picture's opacity, so changing it makes no new picture.
+
+The Image editor's Mask Display and Guides rows work. The guides are view settings of one editor; the mask rows are the engine's mask
+settings. The Clip editor's 2D cursor location, the Graph editor's Show Cursor and the Sequencer preview's 2D Cursor rows work too.
+
+**Proved by** the unit tests of `mask_overlay_picture.rs`, `mask_spline_drawing.rs`, `render_guides.rs` and `clip_editor_rows.rs`, and `image_editor_mask_mode.rs`: written, not yet run.

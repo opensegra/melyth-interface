@@ -1091,7 +1091,7 @@ node	body	3			property	property.influence_rotation	MovieTrackingStabilization.in
 node	body	3			property	property.influence_scale	MovieTrackingStabilization.influence_scale	Scale Influence	number	0.000	
 node	body	1			property	property.filter_type	MovieTrackingStabilization.filter_type	Interpolate	choice	Nearest	
 panel	sidebar.clip.view	CLIP_PT_2d_cursor	2D Cursor		0	0	when SpaceClipEditor.clip && SpaceClipEditor.view == "CLIP" && SpaceClipEditor.pivot_point == "CURSOR" || SpaceClipEditor.clip && SpaceClipEditor.view == "CLIP" && SpaceClipEditor.mode == "MASK"	
-node	body	0			property	property.cursor_location	SpaceClipEditor.cursor_location	Location	number	0.000|0.000	#159
+node	body	0			property	property.cursor_location	SpaceClipEditor.cursor_location	Location	number	0.000|0.000	
 panel	sidebar.clip.view	CLIP_PT_annotation	Annotations		0	0	when SpaceClipEditor.clip && SpaceClipEditor.view == "CLIP"	
 node	header	0	when Space.type != "VIEW_3D" && Space.type != "TOPBAR" && Space.type != "SEQUENCE_EDITOR" && Space.type != "IMAGE_EDITOR" && Space.type != "NODE_EDITOR" && Space.type != "PROPERTIES"		property	property.show_annotation	SpaceClipEditor.show_annotation		toggle	1	
 node	body	0	when Space.type == "CLIP_EDITOR"		property	property.annotation_source	SpaceClipEditor.annotation_source	Annotation Source	expanded	Clip	
@@ -1246,7 +1246,7 @@ node	body	2			row	1
 node	body	3	when		active	AssetMetaData.use_preferred_import_method
 node	body	4	when AssetMetaData.use_preferred_import_method editable		property	property.preferred_import_method	AssetMetaData.preferred_import_method		choice	Append	
 panel	sidebar.graph.view	GRAPH_PT_view	Show Cursor		0	0		
-node	body	0			property	property.show_cursor	SpaceGraphEditor.show_cursor	Show Cursor	toggle	1	#2300
+node	body	0			property	property.show_cursor	SpaceGraphEditor.show_cursor	Show Cursor	toggle	1	
 node	body	0			property	property.cursor_position_x	SpaceGraphEditor.cursor_position_x	Cursor X	number	0.000	
 node	body	0			property	property.cursor_position_y	SpaceGraphEditor.cursor_position_y	Y	number	0.000	
 node	body	0			operator	graph.frame_jump	Cursor to Selection		

@@ -3,6 +3,7 @@ use std::collections::HashMap;
 
 use melyth_interface::media_editors::clip_panel_content::{add_clip_panel_content, clip_list_action, clip_panel_reads};
 use melyth_interface::media_editors::media_editor_kind::MediaEditorKind;
+use melyth_interface::media_editors::media_editor_snapshot::MediaContent;
 use melyth_interface::media_editors::melyth_media_editors_poll_reads::{insert_media_poll_reads, insert_shown_reads};
 use melyth_interface::media_editors::sequencer_panel_content::add_sequencer_panel_content;
 use melyth_interface::panels::properties_content::PropertiesContent;
@@ -22,6 +23,7 @@ use crate::ffi_editor_snapshots::melyth_media_editors_snapshot::{
 };
 use crate::ffi_editor_snapshots::melyth_timeline_snapshot::apply_timeline_operation;
 use crate::part_hosts::annotation_presses::media_annotation_subject;
+use crate::part_hosts::mask_overlay_upload::upload_mask_overlay;
 use crate::part_hosts::part_host::{AreaCommandRun, AreaRefresh, OperatorPress, PartHost, PictureRun, RefreshEnd};
 use melyth_interface::layout::region_frame::RegionType;
 use melyth_interface::media_editors::melyth_media_editors_clip_content::clip_picture_pixels;
@@ -113,6 +115,12 @@ impl PartHost for MediaPartHost {
 
     fn want_pictures(&self, area: &ScreenArea, pictures: &mut PictureRun<'_>) {
         let Some(media) = area.typed_region::<MediaPartRegion>() else { return };
+
+        if let MediaContent::Clip { clip: Some(canvas) } = &media.region.snapshot().content
+            && let Some(overlay) = &canvas.mask.overlay
+        {
+            upload_mask_overlay(pictures.surface, overlay);
+        }
 
         let engine = &mut pictures.melyth.engine;
         let surface = &mut *pictures.surface;

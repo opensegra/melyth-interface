@@ -10,6 +10,7 @@ pub mod image_editor;
 pub mod image_editor_drawing;
 pub mod interface_widgets;
 pub mod layout;
+pub mod mask_overlay;
 pub mod media_editors;
 pub mod node_editor;
 pub mod operations;

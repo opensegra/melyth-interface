@@ -21,6 +21,7 @@ use melyth_screen_values::workspace::image_editor_mode::ImageEditorMode;
 pub const TOOL_BUTTON_POINTS: f32 = 32.0;
 pub const TOOL_ICON_POINTS: f32 = 26.0;
 const COLUMN_MARGIN_POINTS: f32 = 4.0;
+pub const TOOL_COLUMN_WIDTH_POINTS: f32 = TOOL_BUTTON_POINTS + 2.0 * COLUMN_MARGIN_POINTS;
 const BACKDROP_PADDING_POINTS: f32 = 2.0;
 const TOOL_GAP_POINTS: f32 = 2.0;
 const GROUP_SEPARATOR_POINTS: f32 = 8.0;

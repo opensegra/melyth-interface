@@ -32,6 +32,7 @@ use melyth_interface::text_editors::info_log::{InfoLog, InfoReportKind};
 use melyth_interface::viewport_chrome::chrome_mode::ChromeMode;
 
 const IMAGE_SPACE: &str = "IMAGE_EDITOR";
+const EMPTY_FRAME_PIXELS: [u32; 2] = [256, 256];
 
 pub fn prepare_image_editor_reads(engine: &mut HostedEngine, request: &SnapshotRequest) {
     let in_edit_mode = !engine.published_snapshot().edited_parts().is_empty();
@@ -189,6 +190,9 @@ pub fn image_editor_snapshot(engine: &dyn SnapshotReads, area: &str, request: Sn
     let uv_meshes = uv_meshes_of(engine, &request, in_edit_mode);
     let paints = request.in_paint_mode;
     let image = picture.as_ref().map(|found| found.image);
+    let mask_frame = request
+        .edits_masks
+        .then(|| picture.as_ref().map_or(EMPTY_FRAME_PIXELS, |found| [found.width_pixels, found.height_pixels]));
     let views = image.map(|image| image_views_shown(engine, image)).unwrap_or_default();
     let sample =
         image.zip(request.sample_pixel).and_then(|(image, pixel)| sampled(engine, image, pixel, request.sample_size));
@@ -208,6 +212,7 @@ pub fn image_editor_snapshot(engine: &dyn SnapshotReads, area: &str, request: Sn
         details,
         views,
         render_slots: render_slots_shown(engine),
+        render_size: engine.render_resolution(),
         picture_metadata: request
             .shown_image
             .map(|image| image_metadata_shown(engine, ImageId(image)))
@@ -225,7 +230,7 @@ pub fn image_editor_snapshot(engine: &dyn SnapshotReads, area: &str, request: Sn
             .node_gizmo_points_per_pixel
             .and_then(|points_per_pixel| node_gizmo_of(engine, points_per_pixel)),
         holds_other_areas_during_drag: !engine.updates_in_real_time(area),
-        mask: if request.is_uv_editor { MaskShown::default() } else { mask_shown(engine) },
+        mask: if request.is_uv_editor { MaskShown::default() } else { mask_shown(engine, mask_frame) },
         annotation: annotation_panel_shown(engine, request.shown_image.map(AnnotationSubject::Image), IMAGE_SPACE),
         answered: request,
     }
