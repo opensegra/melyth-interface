@@ -8,6 +8,7 @@ use crate::region::annotation_rows::{ANNOTATION_LAYERS, AnnotationSubject, annot
 use crate::region::collection_exporter_rows::{EXPORTERS, exporter_row_action};
 use crate::region::melyth_region_list_rows::ListRowRequest;
 use crate::region::melyth_region_physics_lists::physics_card_row_request;
+use crate::region::scene_list_rows::{scene_list_row_request, scene_lists_of};
 use crate::region::strip_tab_content::{STRIP_CAMERAS, camera_cut_action};
 use melyth_action_values::document::part::id::PartId;
 use melyth_action_values::rigging::mesh_marker_operations::ShapeKeyOperation;
@@ -48,7 +49,7 @@ pub const GRIDS: &str = "grids";
 pub fn listed(rows: Vec<String>, active: Option<usize>) -> ListContent {
     let active = active.filter(|index| *index < rows.len());
 
-    ListContent { rows, active, arrival: None }
+    ListContent { rows, active, arrival: None, checks: Vec::new() }
 }
 
 fn listed_rows(rows: NamedRows) -> ListContent {
@@ -63,6 +64,9 @@ pub fn engine_lists_of(
 ) -> Vec<(String, ListContent)> {
     let mut lists =
         vec![(ADD_ONS.to_owned(), ListContent { arrival: Some(ADD_ONS_ARRIVAL.to_owned()), ..ListContent::default() })];
+
+    lists.extend(engine.scene_facts().iter().flat_map(scene_lists_of));
+
     let Some(part_id) = part else { return lists };
 
     if let Some(systems) = physics.map(|part| &part.particle_systems) {
@@ -120,6 +124,10 @@ pub fn list_row_request(
 
     if list == STRIP_CAMERAS {
         return camera_cut_action(row.index).map(|built| ListRowRequest::Action(Box::new(built)));
+    }
+
+    if let Some(built) = scene_list_row_request(engine, list, row.index) {
+        return Some(ListRowRequest::Action(Box::new(built)));
     }
 
     let part = engine.active_part()?;

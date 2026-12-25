@@ -216,6 +216,7 @@ fn layer_list(facts: &AnnotationFacts) -> ListContent {
         rows: facts.layers.iter().rev().map(|layer| layer.name.clone()).collect(),
         active: facts.active_layer.and_then(|index| listed_index(facts.layers.len(), index)),
         arrival: None,
+        checks: Vec::new(),
     }
 }
 

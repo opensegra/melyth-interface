@@ -543,7 +543,7 @@ mod tests {
             }],
             lists: BTreeMap::from([(
                 "vertex_groups".to_owned(),
-                ListContent { rows: vec!["Group".to_owned()], active: Some(0), arrival: None },
+                ListContent { rows: vec!["Group".to_owned()], active: Some(0), arrival: None, checks: Vec::new() },
             )]),
             ..PropertiesContent::default()
         }
@@ -637,7 +637,7 @@ mod tests {
 
         content.add_list((
             "shape_keys".to_owned(),
-            ListContent { rows: vec!["Basis".to_owned()], active: Some(0), arrival: None },
+            ListContent { rows: vec!["Basis".to_owned()], active: Some(0), arrival: None, checks: Vec::new() },
         ));
 
         let panels = panels_with_content("data", &content);
@@ -713,7 +713,10 @@ mod tests {
     fn listed_rows(panel_id: &str, list_id: &str, rows: Vec<String>) -> Vec<PanelRow> {
         let mut content = cube_content();
 
-        content.lists = BTreeMap::from([(list_id.to_owned(), ListContent { rows, active: None, arrival: None })]);
+        content.lists = BTreeMap::from([(
+            list_id.to_owned(),
+            ListContent { rows, active: None, arrival: None, checks: Vec::new() },
+        )]);
 
         let panels = panels_with_content("data", &content);
         let found = panels.iter().find(|panel| panel.id == panel_id).expect("the panel holding the list");

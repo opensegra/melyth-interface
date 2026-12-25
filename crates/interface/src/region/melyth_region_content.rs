@@ -289,7 +289,12 @@ pub fn add_part_content(part: &ObjectFacts, content: &mut PropertiesContent, own
 
     content.add_list((
         "material_slots".to_owned(),
-        ListContent { active: part.material_slots.active, rows: part.material_slots.names.clone(), arrival: None },
+        ListContent {
+            active: part.material_slots.active,
+            rows: part.material_slots.names.clone(),
+            arrival: None,
+            checks: Vec::new(),
+        },
     ));
 
     if let Some(armature) = &part.armature {

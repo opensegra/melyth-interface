@@ -1,7 +1,6 @@
 use std::collections::BTreeMap;
 use std::collections::HashMap;
 
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_interface::glyph_atlas::GlyphAtlas;
 use melyth_interface::hit_path::hit_list::HitAction;
 use melyth_interface::hit_path::region_event::{KeyModifiers, LogicalPointerButton, RegionEvent};
@@ -9,6 +8,7 @@ use melyth_interface::panels::panel_state_context::PanelStateContext;
 use melyth_interface::panels::properties_content::{ListContent, PropertiesContent};
 use melyth_interface::region::interface_region::InterfaceRegion;
 use melyth_interface::region::properties_editor::PropertiesEditor;
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 const SYSTEM_FONT_PATH: &str = "/System/Library/Fonts/SFNS.ttf";
 const REVISION: u64 = 7;
@@ -36,7 +36,7 @@ fn object_content() -> PropertiesContent {
         data_block_names: vec![("data".to_owned(), format!("{data_root}.name"))],
         lists: BTreeMap::from([(
             "material_slots".to_owned(),
-            ListContent { rows: vec!["Material".to_owned()], active: Some(0), arrival: None },
+            ListContent { rows: vec!["Material".to_owned()], active: Some(0), arrival: None, checks: Vec::new() },
         )]),
         ..PropertiesContent::default()
     }

@@ -169,7 +169,7 @@ node	body	1			row	0
 node	body	2			column	0
 node	body	3			row	0
 node	body	4	when		active	View3DOverlay.show_overlays
-node	body	5			property	property.show_cursor	View3DOverlay.show_cursor	3D Cursor	toggle	1	#2300
+node	body	5			property	property.show_cursor	View3DOverlay.show_cursor	3D Cursor	toggle	1	
 node	body	4	when		active	View3DOverlay.show_overlays
 node	body	5			property	property.show_annotation	View3DOverlay.show_annotation	Annotations	toggle	1	#158
 node	body	1			row	0
@@ -1094,13 +1094,13 @@ node	body	2	when		property	property.use_snap_scale	ToolSettings.use_snap_scale	S
 node	body	1	when		label	Rotation Increment
 node	body	1			row	1
 node	body	2	when		property	property.snap_angle_increment_2d	ToolSettings.snap_angle_increment_2d		number	0.087	
-node	body	2	when		property	property.snap_angle_increment_2d_precision	ToolSettings.snap_angle_increment_2d_precision		number	0.017	#2300
+node	body	2	when		property	property.snap_angle_increment_2d_precision	ToolSettings.snap_angle_increment_2d_precision		number	0.017	
 panel	header.image.proportional	IMAGE_PT_proportional_edit	Proportional Editing		0	0		
 node	body	0			column	0
 node	body	1	when		property	property.use_proportional_connected	ToolSettings.use_proportional_connected	Connected Only	toggle	0	
 node	body	1	when		separator
 node	body	1	when		property	property.proportional_edit_falloff	ToolSettings.proportional_edit_falloff	Proportional Editing Falloff	expanded	Smooth	
-node	body	1	when		property	property.proportional_size	ToolSettings.proportional_size	Proportional Size	number	1.000	#2300
+node	body	1	when		property	property.proportional_size	ToolSettings.proportional_size	Proportional Size	number	1.000	
 panel	header.node.overlays	NODE_PT_overlay	Overlays		0	0		
 node	body	0			label	Node Editor Overlays
 node	body	0			column	0

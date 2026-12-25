@@ -171,6 +171,7 @@ pub fn uv_tools_shown(engine: &dyn SnapshotReads, in_edit_mode: bool) -> UvTools
         snap_rotation_increment_degrees: uv.snap_rotation_increment_degrees,
         snap_rotation_precision_degrees: uv.snap_rotation_precision_degrees,
         proportional_connected: settings.proportional_connected,
+        proportional_size: settings.proportional_size_metres,
     }
 }
 

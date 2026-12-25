@@ -651,6 +651,12 @@ fn translate_number(
         ImageField::AnimatedStart => image_settings(context, ImageSetting::FrameStart(signed)),
         ImageField::AnimatedOffset => image_settings(context, ImageSetting::FrameOffset(signed)),
         ImageField::SnapRotationIncrement => tool_setting(ImageToolField::UvSnapRotationIncrementDegrees, whole.max(1)),
+        ImageField::SnapRotationPrecision => tool_setting(ImageToolField::UvSnapRotationPrecisionDegrees, whole.max(1)),
+        ImageField::ProportionalSize => {
+            let (smallest, largest) = PROPORTIONAL_SIZE_LIMITS;
+
+            tool_setting(ImageToolField::ProportionalSize, wanted.clamp(smallest, largest))
+        }
         _ => Vec::new(),
     }
 }

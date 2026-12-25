@@ -15,15 +15,16 @@ use crate::image_editor::image_editor_controls::{
     OVERLAY_SHOW_MODIFIED_EDGES, OVERLAY_SHOW_RENDER_REGION, OVERLAY_SHOW_STRETCH, OVERLAY_SHOW_TEXT_INFO,
     OVERLAY_SHOW_UV, OVERLAY_STRETCH_KIND, OVERLAY_STRETCH_OPACITY, OVERLAY_SUBDIVISIONS_X, OVERLAY_SUBDIVISIONS_Y,
     OVERLAY_TILES_X, OVERLAY_TILES_Y, OVERLAY_UV_EDGE_OPACITY, OVERLAY_UV_FACE_OPACITY, OVERLAY_UV_OPACITY, PIN,
-    PIVOT_POINT, PROPORTIONAL_CONNECTED, PROPORTIONAL_EDIT, PROPORTIONAL_FALLOFF, RENDER_PASS_MENU, RENDER_SLOT_MENU,
-    RENDER_VIEW_MENU, RESIZE_HEIGHT, RESIZE_WIDTH, SAMPLE_LINE_LINE, SAMPLE_LINE_MODE, SAMPLE_SIZE, SCOPE_ACCURACY,
-    SCOPE_FULL_SAMPLE, SCULPT_ALL_ISLANDS, SCULPT_FALLOFF, SCULPT_LOCK_BORDERS, SCULPT_RELAX_METHOD, SCULPT_SIZE,
-    SCULPT_STRENGTH, SEAM_MARGIN, SELECT_ISLAND, SHOW_GIZMO, SHOW_OVERLAYS, SHOW_PIXEL_COORDINATES, SHOW_REPEAT,
-    SIDEBAR_TAB, SNAP_AFFECT_MOVE, SNAP_AFFECT_ROTATE, SNAP_AFFECT_SCALE, SNAP_BASE, SNAP_ROTATION_INCREMENT,
-    SNAP_TARGET_GRID, SNAP_TARGET_INCREMENT, SNAP_TARGET_VERTEX, STEREO_ANAGLYPH, STEREO_CROSSEYED,
-    STEREO_DISPLAY_MODE, STEREO_INTERLACE, STEREO_INTERLACE_SWAP, STEREO_SQUEEZED, STICKY_SELECT, SYNC_SELECT,
-    TOOL_CIRCLE_RADIUS, TOOL_SELECT_MODE, USE_MULTIVIEW, USE_SNAP, UV_CURSOR_X, UV_CURSOR_Y, UV_MAP, UV_SELECT_MODE,
-    UV_VERTEX_X, UV_VERTEX_Y, VECTORSCOPE_ALPHA, VIEW_AS_RENDER, VIEWS_FORMAT, WAVEFORM_ALPHA, WAVEFORM_MODE,
+    PIVOT_POINT, PROPORTIONAL_CONNECTED, PROPORTIONAL_EDIT, PROPORTIONAL_FALLOFF, PROPORTIONAL_SIZE, RENDER_PASS_MENU,
+    RENDER_SLOT_MENU, RENDER_VIEW_MENU, RESIZE_HEIGHT, RESIZE_WIDTH, SAMPLE_LINE_LINE, SAMPLE_LINE_MODE, SAMPLE_SIZE,
+    SCOPE_ACCURACY, SCOPE_FULL_SAMPLE, SCULPT_ALL_ISLANDS, SCULPT_FALLOFF, SCULPT_LOCK_BORDERS, SCULPT_RELAX_METHOD,
+    SCULPT_SIZE, SCULPT_STRENGTH, SEAM_MARGIN, SELECT_ISLAND, SHOW_GIZMO, SHOW_OVERLAYS, SHOW_PIXEL_COORDINATES,
+    SHOW_REPEAT, SIDEBAR_TAB, SNAP_AFFECT_MOVE, SNAP_AFFECT_ROTATE, SNAP_AFFECT_SCALE, SNAP_BASE,
+    SNAP_ROTATION_INCREMENT, SNAP_ROTATION_PRECISION, SNAP_TARGET_GRID, SNAP_TARGET_INCREMENT, SNAP_TARGET_VERTEX,
+    STEREO_ANAGLYPH, STEREO_CROSSEYED, STEREO_DISPLAY_MODE, STEREO_INTERLACE, STEREO_INTERLACE_SWAP, STEREO_SQUEEZED,
+    STICKY_SELECT, SYNC_SELECT, TOOL_CIRCLE_RADIUS, TOOL_SELECT_MODE, USE_MULTIVIEW, USE_SNAP, UV_CURSOR_X,
+    UV_CURSOR_Y, UV_MAP, UV_SELECT_MODE, UV_VERTEX_X, UV_VERTEX_Y, VECTORSCOPE_ALPHA, VIEW_AS_RENDER, VIEWS_FORMAT,
+    WAVEFORM_ALPHA, WAVEFORM_MODE,
 };
 use melyth_action_values::data_keys::DataKey;
 
@@ -92,6 +93,7 @@ pub enum ImageField {
     Pin,
     PivotPoint,
     ProportionalConnected,
+    ProportionalSize,
     ProportionalEdit,
     ProportionalFalloff,
     RenderPassMenu,
@@ -122,6 +124,7 @@ pub enum ImageField {
     SnapAffectScale,
     SnapBase,
     SnapRotationIncrement,
+    SnapRotationPrecision,
     SnapTargetGrid,
     SnapTargetIncrement,
     SnapTargetVertex,
@@ -162,7 +165,7 @@ static FIELDS_BY_PATH: LazyLock<HashMap<&'static str, ImageField>> =
     LazyLock::new(|| ImageField::ALL.into_iter().map(|field| (field.path(), field)).collect());
 
 impl ImageField {
-    pub const ALL: [ImageField; 126] = [
+    pub const ALL: [ImageField; 128] = [
         ImageField::AlphaMode,
         ImageField::AnimatedAutoRefresh,
         ImageField::AnimatedCyclic,
@@ -225,6 +228,7 @@ impl ImageField {
         ImageField::Pin,
         ImageField::PivotPoint,
         ImageField::ProportionalConnected,
+        ImageField::ProportionalSize,
         ImageField::ProportionalEdit,
         ImageField::ProportionalFalloff,
         ImageField::RenderPassMenu,
@@ -255,6 +259,7 @@ impl ImageField {
         ImageField::SnapAffectScale,
         ImageField::SnapBase,
         ImageField::SnapRotationIncrement,
+        ImageField::SnapRotationPrecision,
         ImageField::SnapTargetGrid,
         ImageField::SnapTargetIncrement,
         ImageField::SnapTargetVertex,
@@ -355,6 +360,7 @@ impl ImageField {
             ImageField::Pin => PIN,
             ImageField::PivotPoint => PIVOT_POINT,
             ImageField::ProportionalConnected => PROPORTIONAL_CONNECTED,
+            ImageField::ProportionalSize => PROPORTIONAL_SIZE,
             ImageField::ProportionalEdit => PROPORTIONAL_EDIT,
             ImageField::ProportionalFalloff => PROPORTIONAL_FALLOFF,
             ImageField::RenderPassMenu => RENDER_PASS_MENU,
@@ -385,6 +391,7 @@ impl ImageField {
             ImageField::SnapAffectScale => SNAP_AFFECT_SCALE,
             ImageField::SnapBase => SNAP_BASE,
             ImageField::SnapRotationIncrement => SNAP_ROTATION_INCREMENT,
+            ImageField::SnapRotationPrecision => SNAP_ROTATION_PRECISION,
             ImageField::SnapTargetGrid => SNAP_TARGET_GRID,
             ImageField::SnapTargetIncrement => SNAP_TARGET_INCREMENT,
             ImageField::SnapTargetVertex => SNAP_TARGET_VERTEX,

@@ -1,15 +1,31 @@
+use melyth_interface_draw::layout_tree::PropertyControl;
+
+use crate::fields::panel_field::PanelField;
 use crate::hit_path::pressed_operation::PressedOperation;
 use crate::panels::panel_row::PanelRow;
 use crate::panels::properties_content::{ListContent, ListRowOperator};
 use crate::panels::template_texts::{TemplateText, template_text};
 
 pub const DEFAULT_LIST_ROWS: usize = 5;
+const CHECKED_NAME_SHARE: f32 = 0.88;
 
 fn row_icon_of(active: bool) -> TemplateText {
     match active {
         true => TemplateText::ListActiveRowIcon,
         false => TemplateText::ListRowIcon,
     }
+}
+
+fn checked_row(row: PanelRow, check: &str) -> PanelRow {
+    let toggle = PanelRow::Property {
+        field: PanelField::of(check.to_owned()),
+        label: String::new(),
+        control: PropertyControl::Toggle,
+        icon: None,
+        enabled: true,
+    };
+
+    PanelRow::Split { factor: CHECKED_NAME_SHARE, children: vec![row, toggle] }
 }
 
 pub fn list_node(list_id: &str, title: &str, list: Option<&ListContent>, least_rows: usize) -> PanelRow {
@@ -26,11 +42,18 @@ pub fn list_node(list_id: &str, title: &str, list: Option<&ListContent>, least_r
             .rows
             .iter()
             .enumerate()
-            .map(|(index, name)| PanelRow::Operator {
-                operation: PressedOperation::ListRow(ListRowOperator { list: list_id.to_owned(), index }),
-                label: name.clone(),
-                icon: Some(template_text(row_icon_of(found.active == Some(index))).to_owned()),
-                enabled: true,
+            .map(|(index, name)| {
+                let row = PanelRow::Operator {
+                    operation: PressedOperation::ListRow(ListRowOperator { list: list_id.to_owned(), index }),
+                    label: name.clone(),
+                    icon: Some(template_text(row_icon_of(found.active == Some(index))).to_owned()),
+                    enabled: true,
+                };
+
+                match found.checks.get(index) {
+                    Some(check) => checked_row(row, check),
+                    None => row,
+                }
             })
             .collect(),
         None => vec![PanelRow::Label { text: title.to_owned(), icon: None }],

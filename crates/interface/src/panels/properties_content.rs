@@ -69,6 +69,7 @@ pub struct ListContent {
     pub rows: Vec<String>,
     pub active: Option<usize>,
     pub arrival: Option<String>,
+    pub checks: Vec<String>,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq)]

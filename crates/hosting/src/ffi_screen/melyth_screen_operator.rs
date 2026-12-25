@@ -5,9 +5,6 @@ use melyth_interface::hit_path::region_event::RegionCommand;
 use melyth_interface::screen::melyth_screen_operator::{OperatorRun, operator_area_of_screen};
 use melyth_interface::screen::screen_reply::{AreaCommand, ScreenReply};
 use melyth_interface::view_state::screen_entry::ScreenEntry;
-use melyth_interface::viewport_chrome::chrome_command::ChromeCommand;
-use melyth_interface::viewport_chrome::chrome_mode::ChromeMode;
-use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
 
 pub fn ran_operator_in_area(
     melyth: &mut MelythEngine,
@@ -33,13 +30,4 @@ pub fn ran_operator_in_screen(
     let area_id = operator_area_of_screen(&entry.screen)?;
 
     ran_operator_in_area(melyth, entry, area_id, operation)
-}
-
-pub fn set_engine_mode(melyth: &mut MelythEngine, mode: ViewportMode) -> bool {
-    let chrome = ChromeMode::from_identifier(mode.engine_mode()).unwrap_or(ChromeMode::Object);
-
-    crate::ffi_viewport_chrome::melyth_viewport_chrome_snapshot::applied_chrome_command(
-        melyth,
-        ChromeCommand::SetMode { mode: chrome },
-    )
 }

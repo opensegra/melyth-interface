@@ -13,9 +13,7 @@ use melyth_hosting::ffi_screen::melyth_screen_app_operators::{PointerPlace, poin
 use melyth_hosting::ffi_screen::melyth_screen_commands::{advanced_screen, drop_node_asset, routed_event};
 use melyth_hosting::ffi_screen::melyth_screen_drop::dropped_on_property;
 use melyth_hosting::ffi_screen::melyth_screen_keymap_runs::{binding_polls, ran_pressed_binding};
-use melyth_hosting::ffi_screen::melyth_screen_operator::{
-    ran_operator_in_area, ran_operator_in_screen, set_engine_mode,
-};
+use melyth_hosting::ffi_screen::melyth_screen_operator::{ran_operator_in_area, ran_operator_in_screen};
 use melyth_hosting::ffi_screen::melyth_screen_operator_reach::operator_reach;
 use melyth_hosting::ffi_screen::melyth_screen_pointer_keys::pointer_operation_of;
 use melyth_hosting::ffi_screen::melyth_screen_refresh::refresh_reached_areas;
@@ -32,7 +30,7 @@ use melyth_interface::screen::melyth_screen_drop::drop_target_at;
 use melyth_interface::screen::melyth_screen_editor_types::shown_editor_chosen;
 use melyth_interface::screen::melyth_screen_keymap_runs::{KeymapRun, binding_polls_over};
 use melyth_interface::screen::melyth_screen_menus::{chosen_session_operation, reference_menu_popup_spec};
-use melyth_interface::screen::melyth_screen_operator::{mode_operation, viewport_area_of_screen};
+use melyth_interface::screen::melyth_screen_operator::viewport_area_of_screen;
 use melyth_interface::screen::melyth_screen_operator_reach::OperatorReach;
 use melyth_interface::screen::melyth_screen_tool_keys::{active_object_data, engine_mode_identifier, live_keymaps};
 use melyth_interface::screen::recent_files_menu::list_recent_files;
@@ -90,13 +88,12 @@ use melyth_actions::keymap::pressed_binding::opened_menu_of_pressed;
 use melyth_actions::operator_names::help_links::property_guide_url;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::part_workers::any_part_preparing;
-use melyth_interface::region::melyth_region_content::viewport_mode_of;
 use melyth_interface::screen::interface_screen::InterfaceScreen;
 use melyth_interface::screen::operator_enum_menus::opens_enum_menu_over;
 use melyth_interface::screen::paint_tally::PaintTally;
+use melyth_interface::viewport_chrome::chrome_mode::ChromeMode;
 use melyth_json_edge::rpc_server::RpcError;
 use melyth_render::renderer_core_viewport_new::{gpu::Gpu, window_surface::WindowSurface};
-use melyth_screen_values::editor_area_state::workspace_layout_store::WorkspaceLayoutStore;
 use melyth_screen_values::screen_layout::edit_mesh_tools::EditMeshTools;
 use melyth_screen_values::screen_layout::object_mode_tools::ObjectModeTools;
 use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
@@ -125,6 +122,7 @@ mod keymap_page;
 mod menu_search;
 mod modal_status;
 mod modal_transform;
+mod opening_mode;
 mod operator_outcomes;
 mod painting;
 mod panels;
@@ -603,25 +601,13 @@ impl InterfaceSession {
             KeymapRun::ShowNextWorkspace { backwards } => self.shown_next_workspace(backwards),
             KeymapRun::ToggleEditMode => {
                 let wanted = match self.shown_mode() {
-                    ViewportMode::Object => ViewportMode::Edit,
-                    _ => ViewportMode::Object,
+                    ViewportMode::Object => ChromeMode::Edit,
+                    _ => ChromeMode::Object,
                 };
 
                 self.shown_in_mode(wanted)
             }
         }
-    }
-
-    fn shown_in_mode(&mut self, wanted: ViewportMode) -> bool {
-        let Some(area_id) = viewport_area_of_screen(&self.entry.screen) else {
-            return set_engine_mode(&mut self.melyth, wanted);
-        };
-
-        let ran = ran_operator_in_area(&mut self.melyth, &mut self.entry, area_id, &mode_operation(wanted));
-
-        self.open_requested_popups();
-
-        ran.is_some()
     }
 
     fn shown_next_workspace(&mut self, backwards: bool) -> bool {
@@ -770,20 +756,6 @@ impl InterfaceSession {
                 .map(EditMeshTools::gizmo)
                 .unwrap_or(EditToolGizmoKind::Hidden),
         }
-    }
-
-    fn engine_mode(&mut self) -> ViewportMode {
-        viewport_mode_of(&*self.melyth.engine.published_snapshot())
-    }
-
-    pub fn show_opening_mode(&mut self, workspace: &str) -> bool {
-        let wanted = WorkspaceLayoutStore::default().object_mode_of(workspace);
-
-        if self.engine_mode() == wanted {
-            return false;
-        }
-
-        self.shown_in_mode(wanted)
     }
 
     pub fn passes_through_at(&self, point: RegionPoint) -> bool {

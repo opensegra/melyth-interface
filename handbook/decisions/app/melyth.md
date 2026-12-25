@@ -13255,3 +13255,25 @@ A changed key publishes no data key, so the session asks the Preferences areas o
 **Proved by** the tests of `keymap_hierarchy.rs`, `keymap_search.rs`, `keymap_listing.rs`, `keymap_rows.rs`,
 `keymap_preset_form.rs`, `keymap_page.rs` and `changing_an_added_key_keeps_it_an_added_key` (`shortcut_edit.rs`):
 written, not yet run.
+
+## D-22461 · The 3D cursor is drawn, and a workspace has its own scene pin and mode
+
+**Where:** `crates/interface/src/viewport_chrome/cursor_guide.rs`, `crates/interface/src/region/workspace_rows.rs`, `crates/interface/src/region/scene_list_rows.rs`, `apps/melyth/src/interface_session/opening_mode.rs`
+
+2026-12-25: The overlay setting for the 3D cursor was stored, but nothing drew it. The viewport guides now draw its ring
+of twelve red and white pieces and three axes that turn with the cursor. The size stays the same on screen. It is hidden
+with the overlays and in the sculpt and paint modes. The reference still shows it in Weight Paint beside a posed
+armature and in Texture Paint with a clone brush; those two cases are not covered.
+
+Pin Scene and Mode in the workspace panel act on the engine's active workspace. A click on a tab changed only the shown
+workspace, so the session now enters it in the engine before it applies the workspace's mode. The mode list leaves out
+Particle Edit and the separate Grease Pencil edit mode: the engine has no such object modes, and Edit Mode covers Grease
+Pencil objects.
+
+The stereo views, the render views and the Freestyle line sets are listed with their check boxes. The stereo list shows
+only the left and right views. In the Image editor, the UV rotation snap has its precision and the proportional edit its
+size.
+
+**Proved by** the tests of `cursor_guide.rs`, `workspace_rows.rs` and `scene_list_rows.rs`,
+`the_scene_cursor_draws_a_dashed_ring_and_its_arms` (`viewport_guides_behaviour.rs`) and the control list in
+`image_editor_panels_behaviour.rs`: written, not yet run.

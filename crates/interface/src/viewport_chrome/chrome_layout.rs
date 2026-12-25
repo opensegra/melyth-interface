@@ -27,8 +27,8 @@ use crate::viewport_chrome::suggestion_strip::lay_out_suggestion_strip;
 use crate::viewport_chrome::tool_column_layout::{RememberedMember, ToolColumn, ToolColumnBand};
 use crate::viewport_chrome::tool_settings_strip::{ToolSettingsBand, lay_out_tool_settings};
 use crate::viewport_chrome::view_guides_layout::{
-    QUAD_HANDLE_CONTROL_ID, lay_out_first_person, lay_out_helpline, lay_out_ndof_guide, lay_out_proportional_circle,
-    lay_out_quad_separators, quad_handle_rect,
+    QUAD_HANDLE_CONTROL_ID, lay_out_cursor, lay_out_first_person, lay_out_helpline, lay_out_ndof_guide,
+    lay_out_proportional_circle, lay_out_quad_separators, quad_handle_rect,
 };
 use crate::viewport_chrome::view_labels_layout::{lay_out_auto_keying_warning, lay_out_view_labels};
 use crate::viewport_chrome::view_overlay_layout::{lay_out_navigation, lay_out_view_info};
@@ -109,6 +109,11 @@ pub fn lay_out_chrome(
 
     let guides = &snapshot.panels.guides;
     let scene_area = PointRect::new(0.0, top, width, (bottom - top).max(0.0));
+
+    if let Some(cursor) = &guides.cursor {
+        lay_out_cursor(&mut canvas, cursor);
+    }
+
     let quad_area = guides.quad.map(|quad| {
         lay_out_quad_separators(&mut canvas, &quad, scene_area);
         scene_area

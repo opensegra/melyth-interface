@@ -4,8 +4,8 @@ node	body	0			property	property.use_mesh_mirror_y	Object.use_mesh_mirror_y	Y	tog
 node	body	0			property	property.use_mesh_mirror_z	Object.use_mesh_mirror_z	Z	toggle	0	
 node	body	0			property	property.radial_symmetry	Mesh.radial_symmetry	Radial	number	1|1|1	
 panel	tool.vertex_paint	WORKSPACE_PT_main	Workspace		1	0		
-node	body	0			property	property.use_pin_scene		Pin Scene	toggle	0	#1972
-node	body	0			property	property.object_mode		Mode	choice	Object Mode	#1972
+node	body	0			property	property.use_pin_scene	workspace.use_pin_scene	Pin Scene	toggle	0	
+node	body	0			property	property.object_mode	workspace.object_mode	Mode	choice	Object Mode	
 node	body	0			property	property.sequencer_scene		Sequencer Scene	reference	None	#159
 node	body	0			property	property.use_scene_time_sync		Sync Scene Time	toggle	0	#159
 panel	tool.vertex_paint	WORKSPACE_PT_addons	Filter Add-ons	WORKSPACE_PT_main	0	0		
@@ -182,8 +182,8 @@ node	body	0			property	property.use_lock_relative	ToolSettings.use_lock_relative
 node	body	0			property	property.use_multipaint	ToolSettings.use_multipaint	Multi-Paint	toggle	0	
 node	body	0			property	property.use_group_restrict	VertexPaint.use_group_restrict	Restrict	toggle	0	
 panel	tool.weight_paint	WORKSPACE_PT_main	Workspace		1	0		
-node	body	0			property	property.use_pin_scene		Pin Scene	toggle	0	#1972
-node	body	0			property	property.object_mode		Mode	choice	Object Mode	#1972
+node	body	0			property	property.use_pin_scene	workspace.use_pin_scene	Pin Scene	toggle	0	
+node	body	0			property	property.object_mode	workspace.object_mode	Mode	choice	Object Mode	
 node	body	0			property	property.sequencer_scene		Sequencer Scene	reference	None	#159
 node	body	0			property	property.use_scene_time_sync		Sync Scene Time	toggle	0	#159
 panel	tool.weight_paint	WORKSPACE_PT_addons	Filter Add-ons	WORKSPACE_PT_main	0	0		
