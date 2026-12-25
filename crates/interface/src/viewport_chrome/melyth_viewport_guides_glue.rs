@@ -5,7 +5,7 @@ use glam::Vec2;
 use melyth_actions::render_gpu_core::AXIS_THEME_SRGB;
 use melyth_actions::render_viewport_tools::first_person_navigation::FirstPersonMode;
 use melyth_engine_session::transform_shown::{HelplineKind, TransformHelpline};
-use melyth_engine_view::view_core::area_view_settings::QuadViewSettings;
+use melyth_action_values::area_view_settings::QuadViewSettings;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface_draw::point_rect::RegionPoint;

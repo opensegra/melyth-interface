@@ -1,4 +1,5 @@
 use crate::ffi_view::stroke_capture::StrokeCapture;
+use crate::ffi_view::view::capture_review::XrCaptureReview;
 use crate::ffi_view::view_gizmo_control::GizmoControl;
 use glam::Vec2;
 use melyth_action_values::document::part::id::PartId;
@@ -15,9 +16,8 @@ use melyth_engine_session::tool_gizmo_values::EditToolGizmos;
 use melyth_engine_session::view_gizmo_part::ViewGizmoPart;
 use melyth_engine_session::view_scene_options::SceneOptions;
 use melyth_engine_session::view_session_ids::ViewId;
-use melyth_engine_view::engine_view_core::xr_capture_review::XrCaptureReview;
-use melyth_engine_view::view_core::area_view_settings::LocalCameraSettings;
-use melyth_engine_view::view_core::area_view_settings::QuadViewSettings;
+use melyth_action_values::area_view_settings::LocalCameraSettings;
+use melyth_action_values::area_view_settings::QuadViewSettings;
 use melyth_render::realtime_core::light_shadow_faces::LightShadowSource;
 use melyth_render::realtime_core::light_shadow_faces::ShadowPlan;
 use melyth_render::render::CameraFlight;

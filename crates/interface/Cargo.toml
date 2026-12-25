@@ -28,7 +28,6 @@ melyth-render.workspace = true
 melyth-render-core.workspace = true
 melyth-screen-values.workspace = true
 melyth-interface-orchestrator.workspace = true
-melyth-engine-view.workspace = true
 glam.workspace = true
 roxmltree = { workspace = true, default-features = false, features = ["std"] }
 schemars.workspace = true

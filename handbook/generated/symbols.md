@@ -10170,6 +10170,10 @@ Melyth interface orchestrator: view state and open operations, calling the engin
 | `View::set_local_camera_settings` | method | crates/interface-orchestrator/src/ffi_view/view/area_settings.rs |
 | `View::set_quad_view` | method | crates/interface-orchestrator/src/ffi_view/view/area_settings.rs |
 | `View::set_lock_settings` | method | crates/interface-orchestrator/src/ffi_view/view/area_settings.rs |
+| `XrCaptureReview` | struct | crates/interface-orchestrator/src/ffi_view/view/capture_review.rs |
+| `XrCaptureReview::reviewing` | method | crates/interface-orchestrator/src/ffi_view/view/capture_review.rs |
+| `XrCaptureReview::previous_camera` | method | crates/interface-orchestrator/src/ffi_view/view/capture_review.rs |
+| `XrCaptureReview::reviews` | method | crates/interface-orchestrator/src/ffi_view/view/capture_review.rs |
 | `View::toggle_capture_review` | method | crates/interface-orchestrator/src/ffi_view/view/capture_review.rs |
 | `View::follow_capture_review` | method | crates/interface-orchestrator/src/ffi_view/view/capture_review.rs |
 | `MiniAxesKind` | enum | crates/interface-orchestrator/src/ffi_view/view/chrome_preferences.rs |

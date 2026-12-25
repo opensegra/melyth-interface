@@ -1,7 +1,27 @@
-use melyth_engine_view::engine_view_core::xr_capture_review::XrCaptureReview;
+use melyth_actions::render_gpu_core::OrbitCamera;
+use melyth_render::view_engine_session::ViewEngineSession;
 
 use crate::ffi_view::view::view_core::View;
-use melyth_render::view_engine_session::ViewEngineSession;
+
+#[derive(Clone, Debug)]
+pub struct XrCaptureReview {
+    pub capture: String,
+    pub previous_camera: OrbitCamera,
+}
+
+impl XrCaptureReview {
+    pub fn reviewing(capture: &str, previous_camera: OrbitCamera) -> Self {
+        Self { capture: capture.to_owned(), previous_camera }
+    }
+
+    pub fn previous_camera(&self) -> OrbitCamera {
+        self.previous_camera
+    }
+
+    pub fn reviews(&self, capture: &str) -> bool {
+        self.capture == capture
+    }
+}
 
 impl View {
     pub fn toggle_capture_review(&mut self, session: &dyn ViewEngineSession) -> bool {

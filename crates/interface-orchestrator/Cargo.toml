@@ -20,7 +20,6 @@ melyth-engine-session.workspace = true
 melyth-action-values.workspace = true
 melyth-actions.workspace = true
 melyth-actions-core.workspace = true
-melyth-engine-view.workspace = true
 melyth-field-reflect-derive.workspace = true
 melyth-foundation.workspace = true
 melyth-render.workspace = true
