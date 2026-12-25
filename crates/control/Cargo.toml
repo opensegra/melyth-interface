@@ -32,5 +32,4 @@ melyth-action-values.workspace = true
 melyth-actions.workspace = true
 melyth-document-tools.workspace = true
 melyth-engine-library.workspace = true
-melyth-nodes.workspace = true
 melyth-render.workspace = true

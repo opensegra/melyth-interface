@@ -1,4 +1,4 @@
-use melyth_rigging_core::action_values_preferences_tools_requests::interface_preferences::RenderDisplay;
+use melyth_action_values::preference_values::interface_preferences::RenderDisplay;
 
 use super::InterfaceScreen;
 use crate::image_editor::image_editor_region::ImageEditorRegion;

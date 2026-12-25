@@ -3,8 +3,8 @@ use melyth_action_values::rigging::preferences::batch_rename::{
 };
 use melyth_actions::interface::InterfaceAction;
 use melyth_operators::select_core::batch_rename::compiled_step;
-use melyth_rigging_core::action_values_preferences_tools_requests::batch_rename::{RenameOperation, RenameStepDraft};
-use melyth_rigging_core::action_values_preferences_tools_requests::batch_rename_form::BatchRenameFormWords;
+use melyth_action_values::preference_values::batch_rename::{RenameOperation, RenameStepDraft};
+use melyth_action_values::preference_values::batch_rename_form::BatchRenameFormWords;
 
 use crate::popup::form_rows::{FormButton, FormOption, FormRow, FormSpec};
 use crate::popup::popup_reply::PickedValue;
