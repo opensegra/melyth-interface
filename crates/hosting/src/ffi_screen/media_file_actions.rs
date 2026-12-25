@@ -24,7 +24,7 @@ use melyth_actions::sound_action::SoundAction;
 use melyth_actions_core::uv::uv_action::UvAction;
 use melyth_engine_session::engine_session_error::EngineSessionError;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_interface::media_editors::melyth_media_editors_sequencer_content::scene_frames_per_second;
+use melyth_interface::region::strip_tab_reading::scene_frames_per_second;
 use melyth_interface::view_state::media_file_operation::MediaFileOperation;
 
 use crate::ffi_host::melyth_engine::MelythEngine;

@@ -145,6 +145,7 @@ pub mod session_recovery;
 mod shelf_popover;
 mod shortcut_capture;
 mod size_edits;
+mod strip_operators;
 mod tool_modals;
 mod tool_rows;
 pub mod twin_digest;

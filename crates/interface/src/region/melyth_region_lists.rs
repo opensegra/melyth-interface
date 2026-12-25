@@ -8,6 +8,7 @@ use crate::region::annotation_rows::{ANNOTATION_LAYERS, AnnotationSubject, annot
 use crate::region::collection_exporter_rows::{EXPORTERS, exporter_row_action};
 use crate::region::melyth_region_list_rows::ListRowRequest;
 use crate::region::melyth_region_physics_lists::physics_card_row_request;
+use crate::region::strip_tab_content::{STRIP_CAMERAS, camera_cut_action};
 use melyth_action_values::document::part::id::PartId;
 use melyth_action_values::rigging::mesh_marker_operations::ShapeKeyOperation;
 use melyth_actions::actions_paint::paint_action::PaintAction;
@@ -115,6 +116,10 @@ pub fn list_row_request(
 
     if list == EXPORTERS {
         return Some(ListRowRequest::Action(Box::new(exporter_row_action(engine, row.index))));
+    }
+
+    if list == STRIP_CAMERAS {
+        return camera_cut_action(row.index).map(|built| ListRowRequest::Action(Box::new(built)));
     }
 
     let part = engine.active_part()?;

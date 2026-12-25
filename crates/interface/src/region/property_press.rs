@@ -14,6 +14,7 @@ use crate::region::melyth_region_node_modifier::node_modifier_property_request;
 use crate::region::melyth_region_node_view::node_view_request;
 use crate::region::melyth_region_widgets::parse_widget_property_request;
 use crate::region::settings_row_reading::settings_row_request;
+use crate::region::strip_tab_reading::strip_element_path;
 
 pub fn property_action_of(
     engine: &dyn SnapshotReads,
@@ -21,6 +22,9 @@ pub fn property_action_of(
     shown: &ShownValue,
     gesture: Option<u64>,
 ) -> Option<Action> {
+    let element = strip_element_path(engine, path);
+    let path = element.as_deref().unwrap_or(path);
+
     if let Some(built) = node_modifier_property_request(engine, path, shown) {
         return Some(built);
     }

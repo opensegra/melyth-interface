@@ -1,4 +1,5 @@
 use crate::media_editors::media_editor_snapshot::{SequencerChannel, SequencerStrip, ShownStripKind, StripColourTag};
+use crate::region::strip_tab_reading::scene_frames_per_second;
 use melyth_action_values::sequencer::strip::Strip;
 use melyth_action_values::sequencer::strip::StripColorTag;
 use melyth_action_values::sequencer::strip::kind::StripKind as EngineStripKind;
@@ -6,12 +7,6 @@ use melyth_action_values::sequencer::strip::sequence_editor::SequenceEditor;
 use melyth_action_values::sequencer::strip::timeline_channel::MAX_CHANNELS;
 use melyth_action_values::sequencer::strip::timeline_channel::clamp_channel;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-
-pub fn scene_frames_per_second(engine: &dyn SnapshotReads) -> f32 {
-    let Some(timing) = engine.scene_timing() else { return 1.0 };
-
-    if timing.fps_base > 0.0 { timing.fps as f32 / timing.fps_base } else { timing.fps as f32 }
-}
 
 fn drawn_kind_and_hue_offset(kind: EngineStripKind) -> (ShownStripKind, f32) {
     match kind {
