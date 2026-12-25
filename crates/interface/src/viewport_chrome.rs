@@ -1,7 +1,7 @@
 pub mod automasking_settings;
 pub mod bevel_profile;
-pub mod blender_header_menus;
-pub mod blender_tool_tables;
+pub mod melyth_header_menus;
+pub mod melyth_tool_tables;
 mod chrome_canvas;
 mod chrome_colours;
 pub mod chrome_command;

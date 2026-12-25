@@ -372,7 +372,7 @@ fn playing_shows_one_wide_pause_button() -> TestOutcome {
 }
 
 #[test]
-fn every_drawn_icon_is_a_listed_blender_icon() -> TestOutcome {
+fn every_drawn_icon_is_a_listed_melyth_icon() -> TestOutcome {
     let mut atlas = load_system_atlas()?;
     let mut region = region_with(keyed_snapshot(), &mut atlas);
 

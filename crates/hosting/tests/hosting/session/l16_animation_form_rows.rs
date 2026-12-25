@@ -49,7 +49,9 @@ use melyth_interface::viewport_chrome::l16_form_command::{GuideChoice, L16FormCo
 use melyth_actions::operator_ids::Action;
 use melyth_actions::workflow::WorkflowAction;
 use melyth_hosting::ffi_editor_snapshots::melyth_image_editor_snapshot::apply_image_editor_typed;
-use melyth_hosting::ffi_viewport_chrome::l16_tool_commands::{applied_l16_tool_command, moved_objects_by_trackpad};
+use melyth_hosting::ffi_viewport_chrome::l16_tool_commands::{
+    applied_l16_tool_command, moved_objects_by_trackpad, turned_objects_by_trackpad,
+};
 use melyth_interface::view_state::melyth_screen_hosts::ScreenHosts;
 use melyth_screen_values::l16_ui_tools::TrackpadDrives;
 use melyth_interface::viewport_chrome::chrome_command::ChromeCommand;
@@ -816,6 +818,38 @@ fn a_two_finger_scroll_moves_the_selected_cube_over_the_ground_only_while_the_tr
     assert!((moved[0] - start[0] - 0.2).abs() < 1e-4, "ten points right is 0.2 m along X: {moved:?}");
     assert!((moved[1] - start[1]).abs() < 1e-4, "the cube stays on the ground (Y up here): {moved:?}");
     assert!((moved[2] - start[2] + 0.1).abs() < 1e-4, "five points away is 0.1 m along the reference's Y: {moved:?}");
+    assert_eq!(engine_of(&mut melyth).history.undo_history.position(), steps + 1);
+    assert_eq!(engine_of(&mut melyth).history.undo_history.next_undo().map(|(label, _)| label), Some("Trackpad Object Gesture"));
+}
+
+#[test]
+fn a_twist_turns_the_selected_cube_about_up_in_one_undo_step_only_while_the_trackpad_moves_objects() {
+    let mut melyth = connected_melyth();
+    let mut hosts = ScreenHosts::default();
+    let key = ("Layout".to_owned(), 1);
+    let cube = melyth.engine.project().selection().active.unwrap_or_else(|| panic!("the start-up cube is active"));
+    let placed = |melyth: &MelythEngine| {
+        melyth.engine.project().part(cube).map(|part| part.transform).unwrap_or_else(|| panic!("the cube"))
+    };
+    let start = placed(&melyth);
+    let steps = engine_of(&mut melyth).history.undo_history.position();
+
+    assert!(!turned_objects_by_trackpad(&mut melyth, &hosts, &key, 30.0), "the trackpad drives the view at first");
+    assert_eq!(placed(&melyth), start);
+
+    let state = hosts.l16_tools.entry(key.clone()).or_default();
+
+    assert!(!applied_l16_tool_command(&mut melyth, state, &ChromeCommand::CycleTrackpadDrives));
+    assert!(!turned_objects_by_trackpad(&mut melyth, &hosts, &key, 0.0), "a resting twist is no step");
+    assert_eq!(engine_of(&mut melyth).history.undo_history.position(), steps);
+    assert!(turned_objects_by_trackpad(&mut melyth, &hosts, &key, 30.0));
+
+    let turned = placed(&melyth);
+    let [about_x, about_y, about_z] = turned.reference_euler_radians;
+
+    assert!((about_z - start.reference_euler_radians[2] - 30.0_f32.to_radians()).abs() < 1e-4, "30° anticlockwise about the reference's Z: {about_z}");
+    assert!((about_x - start.reference_euler_radians[0]).abs() < 1e-4 && (about_y - start.reference_euler_radians[1]).abs() < 1e-4);
+    assert_eq!(turned.translation_metres, start.translation_metres, "a twist does not move the cube");
     assert_eq!(engine_of(&mut melyth).history.undo_history.position(), steps + 1);
     assert_eq!(engine_of(&mut melyth).history.undo_history.next_undo().map(|(label, _)| label), Some("Trackpad Object Gesture"));
 }

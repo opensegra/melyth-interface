@@ -69,18 +69,18 @@ fn the_sequencer_playhead_takes_the_one_playhead_s_reference_measures() -> TestO
     assert!(
         box_heights.contains(&19.0),
         "the frame box leaves the reference's two-point margin in the 23-point scrub strip \
-         (box_margin = 2.0f * UI_SCALE_FAC, blender/source/blender/editors/animation/time_scrub_ui.cc:113): \
+         (box_margin = 2.0f * UI_SCALE_FAC, melyth/source/melyth/editors/animation/time_scrub_ui.cc:113): \
          {box_heights:?}"
     );
     assert!(
         stalk_widths.contains(&3.0),
         "the stalk fills the reference's 2 * U.pixelsize + 1 points \
-         (blender/source/blender/editors/animation/time_scrub_ui.cc:152-160): {stalk_widths:?}"
+         (melyth/source/melyth/editors/animation/time_scrub_ui.cc:152-160): {stalk_widths:?}"
     );
     assert!(
         stalk_widths.contains(&5.0),
         "the stalk's shadow adds the reference's one point each side \
-         (blender/source/blender/editors/animation/time_scrub_ui.cc:152-165): {stalk_widths:?}"
+         (melyth/source/melyth/editors/animation/time_scrub_ui.cc:152-165): {stalk_widths:?}"
     );
 
     Ok(())
@@ -105,14 +105,14 @@ fn no_header_or_footer_popover_draws_the_panel_disclosure_icon_for_its_chevron()
     assert!(
         !icons.contains(&"DOWNARROW_HLT"),
         "ICON_DOWNARROW_HLT is the panel disclosure icon alone \
-         (blender/source/blender/editors/interface/interface_layout.cc:5021, \
-         blender/source/blender/editors/interface/interface_panel.cc:1151): {icons:?}"
+         (melyth/source/melyth/editors/interface/interface_layout.cc:5021, \
+         melyth/source/melyth/editors/interface/interface_panel.cc:1151): {icons:?}"
     );
     assert!(
         chevrons > 0,
         "an icon-less forced menu draws shape_preset_trias_from_rect_menu pairs \
-         (blender/source/blender/editors/interface/interface_layout.cc:2966-2998, \
-         blender/source/blender/editors/interface/interface_widgets.cc:4160-4186)"
+         (melyth/source/melyth/editors/interface/interface_layout.cc:2966-2998, \
+         melyth/source/melyth/editors/interface/interface_widgets.cc:4160-4186)"
     );
 
     Ok(())

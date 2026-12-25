@@ -88,6 +88,7 @@ use crate::host_error::HostError;
 use crate::host_keymap::pressed_operators;
 use crate::host_pointer_gesture::HostPointerGesture;
 use crate::host_preferences::{PreferencesState, default_preferences_state};
+use crate::interface_style::InterfaceStyle;
 use crate::host_viewport::{ViewportDrag, ViewportScroll, modifier_flags_of};
 use crate::host_window::write_pasteboard_text;
 use melyth_actions::keymap::bound_operation::BoundOperation;
@@ -113,6 +114,7 @@ mod eyedropper;
 mod file_select;
 mod first_person;
 mod icon_supply;
+mod interface_choice;
 pub mod key_route;
 mod modal_status;
 mod modal_transform;
@@ -132,7 +134,7 @@ mod twin_steps;
 mod viewports;
 
 use child_window_store::ChildWindows;
-use icon_supply::supply_icons;
+use icon_supply::{SuppliedIcons, supply_icons};
 
 const GIZMO_REACH_POINTS: f32 = 10.0;
 const ESCAPE_KEY: &str = "escape";
@@ -148,7 +150,7 @@ pub struct InterfaceSession {
     popups_drawn_over: bool,
     opened_at: Instant,
     pixels_per_point: f32,
-    supplied_icons: BTreeSet<String>,
+    supplied_icons: SuppliedIcons,
     atlas: GlyphAtlas,
     cursor: CursorShape,
     hides_cursor: bool,
@@ -165,7 +167,7 @@ pub struct InterfaceSession {
     gizmo_drag: Option<u32>,
     next_gizmo_gesture: u64,
     panel: Option<ScreenEntry>,
-    panel_icons: BTreeSet<String>,
+    panel_icons: SuppliedIcons,
     panel_wanted: Option<ScreenEditor>,
     child_windows: ChildWindows,
     views_animating: bool,
@@ -174,6 +176,7 @@ pub struct InterfaceSession {
     sculpt_stroke: Option<u32>,
     user_state: UserState,
     preferences_state: PreferencesState,
+    interface_style: InterfaceStyle,
     areas_asked: bool,
     areas_refreshed_through: u64,
 }
@@ -211,7 +214,7 @@ impl InterfaceSession {
             cursor: CursorShape::Arrow,
             hides_cursor: false,
             pixels_per_point,
-            supplied_icons: BTreeSet::new(),
+            supplied_icons: SuppliedIcons::default(),
             popups: PopupStack::new(),
             popup_openers: PopupOpeners::default(),
             eyedropper: None,
@@ -231,7 +234,7 @@ impl InterfaceSession {
             gizmo_drag: None,
             next_gizmo_gesture: 1,
             panel: None,
-            panel_icons: BTreeSet::new(),
+            panel_icons: SuppliedIcons::default(),
             panel_wanted: None,
             child_windows: ChildWindows::default(),
             views_animating: false,
@@ -240,6 +243,7 @@ impl InterfaceSession {
             sculpt_stroke: None,
             user_state: read_default_user_state(),
             preferences_state,
+            interface_style: InterfaceStyle::default(),
             areas_asked: true,
             areas_refreshed_through: 0,
         })

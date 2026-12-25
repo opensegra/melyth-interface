@@ -27,7 +27,7 @@ node	body	2			list	keying_sets	Absolute Keying Sets	1
 node	body	1			column	1
 node	body	2			operator	anim.keying_set_add	Add Empty Keying Set	ADD	
 node	body	2			operator	anim.keying_set_remove	Remove Active Keying Set	REMOVE	
-node	body	0	when KeyingSets.active && KeyingSet.is_path_absolute		property	property.bl_description	KeyingSet.bl_description	Description	text		
+node	body	0	when KeyingSets.active && KeyingSet.is_path_absolute		property	property.mel_description	KeyingSet.mel_description	Description	text		
 node	body	0	when KeyingSets.active && KeyingSet.is_path_absolute		operator	anim.keying_set_export	Export to File		
 panel	scene	SCENE_PT_keying_set_paths	Active Keying Set	SCENE_PT_keying_sets	0	0		
 node	body	0	when		label	Paths:

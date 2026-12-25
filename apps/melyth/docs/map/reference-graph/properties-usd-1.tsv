@@ -1,7 +1,7 @@
 layer	from	edge	to	where
-property	property:USDHook.bl_description	stores-in	dna:USDHook.description	blender/source/blender/makesrna/intern/rna_usd.cc:158
-property	property:USDHook.bl_idname	stores-in	dna:USDHook.idname	blender/source/blender/makesrna/intern/rna_usd.cc:147
-property	property:USDHook.bl_label	stores-in	dna:USDHook.name	blender/source/blender/makesrna/intern/rna_usd.cc:152
-property	struct:USDHook	has-property	property:USDHook.bl_description	blender/source/blender/makesrna/intern/rna_usd.cc:157
-property	struct:USDHook	has-property	property:USDHook.bl_idname	blender/source/blender/makesrna/intern/rna_usd.cc:146
-property	struct:USDHook	has-property	property:USDHook.bl_label	blender/source/blender/makesrna/intern/rna_usd.cc:151
+property	property:USDHook.mel_description	stores-in	dna:USDHook.description	melyth/source/melyth/makesrna/intern/rna_usd.cc:158
+property	property:USDHook.mel_idname	stores-in	dna:USDHook.idname	melyth/source/melyth/makesrna/intern/rna_usd.cc:147
+property	property:USDHook.mel_label	stores-in	dna:USDHook.name	melyth/source/melyth/makesrna/intern/rna_usd.cc:152
+property	struct:USDHook	has-property	property:USDHook.mel_description	melyth/source/melyth/makesrna/intern/rna_usd.cc:157
+property	struct:USDHook	has-property	property:USDHook.mel_idname	melyth/source/melyth/makesrna/intern/rna_usd.cc:146
+property	struct:USDHook	has-property	property:USDHook.mel_label	melyth/source/melyth/makesrna/intern/rna_usd.cc:151

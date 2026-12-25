@@ -6,6 +6,7 @@ use melyth_engine_session::view_session_ids::ViewId;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_hosting::ffi_viewport_chrome::l16_tool_commands::{
     angle_pick_started_by_trackpad, angle_picked_view, glided_view_by_trackpad, moved_objects_by_trackpad,
+    turned_objects_by_trackpad,
 };
 use melyth_hosting::operator_connector::forget_closed_views;
 use melyth_interface::app_windows::preferences_pages::input_page;
@@ -306,6 +307,23 @@ impl InterfaceSession {
         }
 
         moved
+    }
+
+    pub fn turned_objects_by_twist(&mut self, point: RegionPoint, anticlockwise_degrees: f32) -> Option<i64> {
+        if self.popups_open() || !self.passes_through_at(point) {
+            return None;
+        }
+
+        let (area_id, _) = area_under(point, &self.viewport_areas())?;
+        let key = (self.entry.screen.shown_workspace().map(str::to_owned).unwrap_or_default(), area_id);
+
+        if !turned_objects_by_trackpad(&mut self.melyth, &self.entry.hosts, &key, anticlockwise_degrees) {
+            return None;
+        }
+
+        self.tag_views_changed_by(None);
+
+        Some(area_id)
     }
 
     pub fn scroll_viewport(

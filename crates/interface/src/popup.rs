@@ -20,6 +20,7 @@ pub mod menu_accelerator_keys;
 pub mod menu_list_region;
 pub mod menu_list_spec;
 pub mod menu_motion_towards;
+pub mod menu_onset;
 pub mod menu_row_places;
 pub mod pie_menu_region;
 pub mod pie_menu_spec;

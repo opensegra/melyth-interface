@@ -45,7 +45,7 @@ impl InterfaceSession {
             popups_drawn: 0,
             areas_read_through: 0,
         });
-        self.panel_icons = BTreeSet::new();
+        self.panel_icons = SuppliedIcons::default();
         self.panel_refreshed();
     }
 
@@ -74,13 +74,22 @@ impl InterfaceSession {
         for entry in &outcome.preference_sets {
             changed |= self.preferences_state.apply_set(entry);
         }
+        for entry in &outcome.preference_sets {
+            if let Err(error) = self.chose_interface(entry) {
+                println!("the interface was not changed: {error}");
+            }
+        }
 
         if changed {
             let values = self.preferences_state.snapshot();
 
-            panel.hosts.preferences_values = Some(values.clone());
-            self.entry.hosts.preferences_values = Some(values);
-            panel.screen.forget_painting();
+            self.entry.hosts.preferences_values = Some(values.clone());
+
+            if let Some(panel) = self.panel.as_mut() {
+                panel.hosts.preferences_values = Some(values);
+                panel.screen.forget_painting();
+            }
+
             self.panel_refreshed();
         }
 

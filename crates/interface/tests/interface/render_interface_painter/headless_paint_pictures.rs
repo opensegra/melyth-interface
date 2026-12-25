@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 use std::time::{Duration, Instant};
 
-use melyth_interface_draw::draw_list::{DrawItem, DrawList, FilledPolygon, MaskedPictureMark, PictureId, PictureMark, PictureMask, RoundBox, RoundedCorners, StyledTextRun, TextFace, TextRun};
+use melyth_interface_draw::draw_list::{DrawItem, DrawList, FilledPolygon, IconMark, MaskedPictureMark, PictureId, PictureMark, PictureMask, RoundBox, RoundedCorners, StyledTextRun, TextFace, TextRun};
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface::glyph_atlas::GlyphAtlas;
@@ -392,4 +392,41 @@ fn two_hundred_pictures_and_two_thousand_glyphs_paint_in_under_a_millisecond() {
     assert!(painter.take_missing_pictures().is_empty());
     assert!(glyph_count >= 2000);
     assert!(slowest < Duration::from_millis(1), "painting took {slowest:?} in the slowest frame");
+}
+
+#[test]
+fn a_dark_tint_darkens_the_white_of_an_icon_and_keeps_its_green_green() {
+    let Some((device, queue)) = requested_gpu() else { return };
+    let mut painter = InterfacePainter::new(&device, TARGET_FORMAT);
+    let mut atlas = GlyphAtlas::new(INTER_FONT, 1.0).expect("the font reads");
+    let mut texels = Vec::new();
+
+    for _row in 0..8 {
+        texels.extend([255, 255, 255, 255].repeat(8));
+        texels.extend([90, 220, 120, 255].repeat(8));
+    }
+
+    let cells = HashMap::from([
+        ("WHITE".to_owned(), [0.0, 0.0, 0.5, 1.0]),
+        ("GREEN".to_owned(), [0.5, 0.0, 1.0, 1.0]),
+    ]);
+
+    painter.set_icon_atlas(&device, &queue, &texels, 16, 8, cells).expect("the atlas uploads");
+
+    let ink = Rgba::new(0.05, 0.05, 0.05, 1.0);
+    let icon = |name: &str, x: f32| {
+        DrawItem::Icon(IconMark { rect: PointRect::new(x, 0.0, 32.0, 32.0), icon: name.to_owned(), tint: ink })
+    };
+    let list = DrawList { background: Some(Rgba::new(1.0, 1.0, 1.0, 1.0)), items: vec![icon("WHITE", 0.0), icon("GREEN", 64.0)] };
+    let Some(pixels) = painted_pixels(&device, &queue, &mut painter, &list, &mut atlas) else { return };
+    let pixel_at = |x: usize| {
+        let offset = (16 * TARGET_WIDTH as usize + x) * 4;
+
+        [pixels[offset], pixels[offset + 1], pixels[offset + 2]]
+    };
+    let white = pixel_at(16);
+    let green = pixel_at(80);
+
+    assert!(white.iter().all(|channel| *channel < 80), "the white part takes the ink: {white:?}");
+    assert!(green[1] > 120 && green[1] > green[0] + 50 && green[1] > green[2] + 40, "the green stays: {green:?}");
 }

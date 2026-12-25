@@ -1,5 +1,5 @@
 use crate::panels::header_menu::HeaderMenu;
-use crate::viewport_chrome::blender_header_menus::header_menus_of;
+use crate::viewport_chrome::melyth_header_menus::header_menus_of;
 use crate::viewport_chrome::chrome_mode::{ChromeMode, ChromeObjectKind};
 use crate::viewport_chrome::suggested_steps::SuggestedSteps;
 use crate::viewport_chrome::tool_slots::{ToolEntry, ToolGroup};
@@ -13,9 +13,9 @@ impl ViewportChromeSnapshot {
         self.tool_groups.iter().flat_map(|group| group.slots.iter()).find_map(|slot| slot.member_titled(title))
     }
 
-    pub fn adopt_tool_facts(&mut self, facts: crate::viewport_chrome::blender_tool_tables::ToolModeFacts) {
+    pub fn adopt_tool_facts(&mut self, facts: crate::viewport_chrome::melyth_tool_tables::ToolModeFacts) {
         self.tool_groups =
-            crate::viewport_chrome::blender_tool_tables::tool_groups_of(self.mode, self.object_kind, facts);
+            crate::viewport_chrome::melyth_tool_tables::tool_groups_of(self.mode, self.object_kind, facts);
     }
 
     pub fn active_tool_uses_brushes(&self) -> bool {
@@ -74,10 +74,10 @@ impl ViewportChromeSnapshot {
             available_modes: ChromeObjectKind::available_modes(object_kind),
             object_kind,
             active_tool: None,
-            tool_groups: crate::viewport_chrome::blender_tool_tables::tool_groups_of(
+            tool_groups: crate::viewport_chrome::melyth_tool_tables::tool_groups_of(
                 mode,
                 object_kind,
-                crate::viewport_chrome::blender_tool_tables::ToolModeFacts::default(),
+                crate::viewport_chrome::melyth_tool_tables::ToolModeFacts::default(),
             ),
             shading: ViewportShading::Solid,
             overlays_shown: true,

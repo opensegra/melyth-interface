@@ -1,142 +1,142 @@
 layer	from	edge	to	where
-back-to-screen	function:topbar_header_listener	hears	notifier:NC_SCENE	blender/source/blender/editors/space_topbar/space_topbar.cc:143
-back-to-screen	function:topbar_header_listener	hears	notifier:NC_SCREEN	blender/source/blender/editors/space_topbar/space_topbar.cc:143
-back-to-screen	function:topbar_header_listener	hears	notifier:NC_SPACE	blender/source/blender/editors/space_topbar/space_topbar.cc:143
-back-to-screen	function:topbar_header_listener	hears	notifier:NC_WM	blender/source/blender/editors/space_topbar/space_topbar.cc:143
-back-to-screen	function:topbar_header_listener	hears	notifier:NC_WORKSPACE	blender/source/blender/editors/space_topbar/space_topbar.cc:143
-back-to-screen	function:topbar_main_region_listener	hears	notifier:NC_GPENCIL	blender/source/blender/editors/space_topbar/space_topbar.cc:113
-back-to-screen	function:topbar_main_region_listener	hears	notifier:NC_SCENE	blender/source/blender/editors/space_topbar/space_topbar.cc:113
-back-to-screen	function:topbar_main_region_listener	hears	notifier:NC_SPACE	blender/source/blender/editors/space_topbar/space_topbar.cc:113
-back-to-screen	function:topbar_main_region_listener	hears	notifier:NC_WM	blender/source/blender/editors/space_topbar/space_topbar.cc:113
-editor	region:TOPBAR/HEADER	draw	function:ED_region_header_draw	blender/source/blender/editors/space_topbar/space_topbar.cc:327
-editor	region:TOPBAR/HEADER	init	function:topbar_header_region_init	blender/source/blender/editors/space_topbar/space_topbar.cc:105
-editor	region:TOPBAR/HEADER	layout	function:ED_region_header_layout	blender/source/blender/editors/space_topbar/space_topbar.cc:326
-editor	region:TOPBAR/HEADER	listener	function:topbar_header_listener	blender/source/blender/editors/space_topbar/space_topbar.cc:143
-editor	region:TOPBAR/HEADER	message_subscribe	function:topbar_header_region_message_subscribe	blender/source/blender/editors/space_topbar/space_topbar.cc:176
-editor	region:TOPBAR/HEADER	prefsizey	function:HEADERY	blender/source/blender/editors/space_topbar/space_topbar.cc:320
-editor	region:TOPBAR/WINDOW	draw	function:ED_region_header_draw	blender/source/blender/editors/space_topbar/space_topbar.cc:310
-editor	region:TOPBAR/WINDOW	init	function:topbar_main_region_init	blender/source/blender/editors/space_topbar/space_topbar.cc:85
-editor	region:TOPBAR/WINDOW	layout	function:ED_region_header_layout	blender/source/blender/editors/space_topbar/space_topbar.cc:309
-editor	region:TOPBAR/WINDOW	listener	function:topbar_main_region_listener	blender/source/blender/editors/space_topbar/space_topbar.cc:113
-editor	space:TOPBAR	blend_write	function:topbar_space_blend_write	blender/source/blender/editors/space_topbar/space_topbar.cc:284
-editor	space:TOPBAR	create	function:topbar_create	blender/source/blender/editors/space_topbar/space_topbar.cc:43
-editor	space:TOPBAR	duplicate	function:topbar_duplicate	blender/source/blender/editors/space_topbar/space_topbar.cc:75
-editor	space:TOPBAR	free	function:topbar_free	blender/source/blender/editors/space_topbar/space_topbar.cc:70
-editor	space:TOPBAR	has-region	region:TOPBAR/HEADER	blender/source/blender/editors/space_topbar/space_topbar.cc:319
-editor	space:TOPBAR	has-region	region:TOPBAR/WINDOW	blender/source/blender/editors/space_topbar/space_topbar.cc:307
-editor	space:TOPBAR	init	function:topbar_init	blender/source/blender/editors/space_topbar/space_topbar.cc:73
-editor	space:TOPBAR	keymap	function:topbar_keymap	blender/source/blender/editors/space_topbar/space_topbar.cc:102
-editor	space:TOPBAR	operatortypes	function:topbar_operatortypes	blender/source/blender/editors/space_topbar/space_topbar.cc:100
-editor	window	has-space	space:TOPBAR	blender/source/blender/editors/space_topbar/space_topbar.cc:294
-layout	region:TOPBAR/HEADER	shows	header:TOPBAR_HT_upper_bar	blender/scripts/startup/bl_ui/space_topbar.py
-layout	region:TOPBAR/HEADER	shows	panel:IMAGE_PT_uv_sculpt_curve	blender/scripts/startup/bl_ui/space_image.py
-layout	region:TOPBAR/HEADER	shows	panel:IMAGE_PT_uv_sculpt_options	blender/scripts/startup/bl_ui/space_image.py
-layout	region:TOPBAR/HEADER	shows	panel:TOPBAR_PT_name	blender/scripts/startup/bl_ui/space_topbar.py
-layout	region:TOPBAR/HEADER	shows	panel:TOPBAR_PT_name_marker	blender/scripts/startup/bl_ui/space_topbar.py
-layout	region:TOPBAR/HEADER	shows	panel:USERPREF_PT_extensions_repos	blender/scripts/startup/bl_ui/space_userpref.py
-layout	region:TOPBAR/HEADER	shows	panel:USERPREF_PT_ndof_settings	blender/scripts/startup/bl_ui/space_userpref.py
-layout	region:TOPBAR/HEADER	shows	panel:VIEW3D_PT_tools_weight_gradient	blender/scripts/startup/bl_ui/space_view3d_toolbar.py
-widget	header:TOPBAR_HT_upper_bar	places-operator	operator:screen.back_to_previous	blender/scripts/startup/bl_ui/space_topbar.py:38
-widget	header:TOPBAR_HT_upper_bar	places-template	template:template_ID	blender/scripts/startup/bl_ui/space_topbar.py:53
-widget	header:TOPBAR_HT_upper_bar	places-template	template:template_ID_tabs	blender/scripts/startup/bl_ui/space_topbar.py:36
-widget	header:TOPBAR_HT_upper_bar	places-template	template:template_reports_banner	blender/scripts/startup/bl_ui/space_topbar.py:49
-widget	header:TOPBAR_HT_upper_bar	places-template	template:template_running_jobs	blender/scripts/startup/bl_ui/space_topbar.py:50
-widget	header:TOPBAR_HT_upper_bar	places-template	template:template_search	blender/scripts/startup/bl_ui/space_topbar.py:56
-widget	panel:IMAGE_PT_uv_sculpt_curve	places-property	property:props.curve_distance_falloff_preset	blender/scripts/startup/bl_ui/space_image.py:1429
-widget	panel:IMAGE_PT_uv_sculpt_curve	places-template	template:template_curve_mapping	blender/scripts/startup/bl_ui/space_image.py:1433
-widget	panel:IMAGE_PT_uv_sculpt_options	places-property	property:tool_settings.uv_sculpt_all_islands	blender/scripts/startup/bl_ui/space_image.py:1451
-widget	panel:IMAGE_PT_uv_sculpt_options	places-property	property:tool_settings.uv_sculpt_lock_borders	blender/scripts/startup/bl_ui/space_image.py:1450
-widget	panel:TOPBAR_PT_name	places-property	property:item.label	blender/scripts/startup/bl_ui/space_topbar.py:735
-widget	panel:TOPBAR_PT_name	places-property	property:item.name	blender/scripts/startup/bl_ui/space_topbar.py:728
-widget	panel:TOPBAR_PT_name	places-property	property:item.name	blender/scripts/startup/bl_ui/space_topbar.py:743
-widget	panel:TOPBAR_PT_name	places-property	property:item.name	blender/scripts/startup/bl_ui/space_topbar.py:751
-widget	panel:TOPBAR_PT_name	places-property	property:item.name	blender/scripts/startup/bl_ui/space_topbar.py:758
-widget	panel:TOPBAR_PT_name	places-property	property:item.name	blender/scripts/startup/bl_ui/space_topbar.py:765
-widget	panel:TOPBAR_PT_name_marker	places-property	property:marker.name	blender/scripts/startup/bl_ui/space_topbar.py:837
-widget	panel:USERPREF_PT_extensions_repos	places-menu	menu:USERPREF_MT_extensions_active_repo	blender/scripts/startup/bl_ui/space_userpref.py:2293
-widget	panel:USERPREF_PT_extensions_repos	places-menu	menu:USERPREF_MT_extensions_active_repo_remove	blender/scripts/startup/bl_ui/space_userpref.py:2289
-widget	panel:USERPREF_PT_extensions_repos	places-operator	operator:preferences.extension_repo_add	blender/scripts/startup/bl_ui/space_userpref.py:2288
-widget	panel:USERPREF_PT_extensions_repos	places-property	property:active_repo.access_token	blender/scripts/startup/bl_ui/space_userpref.py:2321
-widget	panel:USERPREF_PT_extensions_repos	places-property	property:active_repo.custom_directory	blender/scripts/startup/bl_ui/space_userpref.py:2342
-widget	panel:USERPREF_PT_extensions_repos	places-property	property:active_repo.directory	blender/scripts/startup/bl_ui/space_userpref.py:2348
-widget	panel:USERPREF_PT_extensions_repos	places-property	property:active_repo.module	blender/scripts/startup/bl_ui/space_userpref.py:2360
-widget	panel:USERPREF_PT_extensions_repos	places-property	property:active_repo.remote_url	blender/scripts/startup/bl_ui/space_userpref.py:2314
-widget	panel:USERPREF_PT_extensions_repos	places-property	property:active_repo.source	blender/scripts/startup/bl_ui/space_userpref.py:2356
-widget	panel:USERPREF_PT_extensions_repos	places-property	property:active_repo.use_access_token	blender/scripts/startup/bl_ui/space_userpref.py:2352
-widget	panel:USERPREF_PT_extensions_repos	places-property	property:active_repo.use_cache	blender/scripts/startup/bl_ui/space_userpref.py:2354
-widget	panel:USERPREF_PT_extensions_repos	places-property	property:active_repo.use_custom_directory	blender/scripts/startup/bl_ui/space_userpref.py:2336
-widget	panel:USERPREF_PT_extensions_repos	places-property	property:active_repo.use_sync_on_startup	blender/scripts/startup/bl_ui/space_userpref.py:2324
-widget	panel:USERPREF_PT_extensions_repos	places-template	template:template_list	blender/scripts/startup/bl_ui/space_userpref.py:2281
-widget	panel:USERPREF_PT_ndof_settings	places-property	property:props.attr	blender/scripts/startup/bl_ui/space_userpref.py:2163
-widget	panel:USERPREF_PT_ndof_settings	places-property	property:props.attr	blender/scripts/startup/bl_ui/space_userpref.py:2172
-widget	panel:USERPREF_PT_ndof_settings	places-property	property:props.ndof_deadzone	blender/scripts/startup/bl_ui/space_userpref.py:2151
-widget	panel:USERPREF_PT_ndof_settings	places-property	property:props.ndof_fly_speed_auto	blender/scripts/startup/bl_ui/space_userpref.py:2122
-widget	panel:USERPREF_PT_ndof_settings	places-property	property:props.ndof_lock_camera_pan_zoom	blender/scripts/startup/bl_ui/space_userpref.py:2175
-widget	panel:USERPREF_PT_ndof_settings	places-property	property:props.ndof_lock_horizon	blender/scripts/startup/bl_ui/space_userpref.py:2118
-widget	panel:USERPREF_PT_ndof_settings	places-property	property:props.ndof_navigation_mode	blender/scripts/startup/bl_ui/space_userpref.py:2113
-widget	panel:USERPREF_PT_ndof_settings	places-property	property:props.ndof_orbit_center_auto	blender/scripts/startup/bl_ui/space_userpref.py:2129
-widget	panel:USERPREF_PT_ndof_settings	places-property	property:props.ndof_orbit_center_selected	blender/scripts/startup/bl_ui/space_userpref.py:2132
-widget	panel:USERPREF_PT_ndof_settings	places-property	property:props.ndof_rotation_sensitivity	blender/scripts/startup/bl_ui/space_userpref.py:2150
-widget	panel:USERPREF_PT_ndof_settings	places-property	property:props.ndof_show_guide_orbit_axis	blender/scripts/startup/bl_ui/space_userpref.py:2137
-widget	panel:USERPREF_PT_ndof_settings	places-property	property:props.ndof_show_guide_orbit_center	blender/scripts/startup/bl_ui/space_userpref.py:2140
-widget	panel:USERPREF_PT_ndof_settings	places-property	property:props.ndof_translation_sensitivity	blender/scripts/startup/bl_ui/space_userpref.py:2149
-widget	panel:USERPREF_PT_ndof_settings	places-property	property:props.ndof_zoom_direction	blender/scripts/startup/bl_ui/space_userpref.py:2154
-widget	panel:VIEW3D_PT_tools_weight_gradient	places-property	property:brush.curve_distance_falloff_preset	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:868
-widget	panel:VIEW3D_PT_tools_weight_gradient	places-template	template:template_curve_mapping	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:871
-widget	property:active_repo.access_token	resolves-to	property:UserExtensionRepo.access_token	blender/scripts/startup/bl_ui/space_userpref.py:2321
-widget	property:active_repo.custom_directory	resolves-to	property:UserExtensionRepo.custom_directory	blender/scripts/startup/bl_ui/space_userpref.py:2342
-widget	property:active_repo.directory	resolves-to	property:UserExtensionRepo.directory	blender/scripts/startup/bl_ui/space_userpref.py:2348
-widget	property:active_repo.module	resolves-to	property:UserExtensionRepo.module	blender/scripts/startup/bl_ui/space_userpref.py:2360
-widget	property:active_repo.remote_url	resolves-to	property:UserExtensionRepo.remote_url	blender/scripts/startup/bl_ui/space_userpref.py:2314
-widget	property:active_repo.source	resolves-to	property:UserExtensionRepo.source	blender/scripts/startup/bl_ui/space_userpref.py:2356
-widget	property:active_repo.use_access_token	resolves-to	property:UserExtensionRepo.use_access_token	blender/scripts/startup/bl_ui/space_userpref.py:2352
-widget	property:active_repo.use_cache	resolves-to	property:UserExtensionRepo.use_cache	blender/scripts/startup/bl_ui/space_userpref.py:2354
-widget	property:active_repo.use_custom_directory	resolves-to	property:UserExtensionRepo.use_custom_directory	blender/scripts/startup/bl_ui/space_userpref.py:2336
-widget	property:active_repo.use_sync_on_startup	resolves-to	property:UserExtensionRepo.use_sync_on_startup	blender/scripts/startup/bl_ui/space_userpref.py:2324
-widget	property:brush.curve_distance_falloff_preset	resolves-to	property:Brush.curve_distance_falloff_preset	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:868
-widget	property:item.label	resolves-to	property:Node.label	blender/scripts/startup/bl_ui/space_topbar.py:735
-widget	property:item.name	resolves-to	property:Bone.name	blender/scripts/startup/bl_ui/space_topbar.py:758
-widget	property:item.name	resolves-to	property:EditBone.name	blender/scripts/startup/bl_ui/space_topbar.py:758
-widget	property:item.name	resolves-to	property:ID.name	blender/scripts/startup/bl_ui/space_topbar.py:765
-widget	property:item.name	resolves-to	property:PoseBone.name	blender/scripts/startup/bl_ui/space_topbar.py:751
-widget	property:item.name	resolves-to	property:Strip.name	blender/scripts/startup/bl_ui/space_topbar.py:728
-widget	property:item.name	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_topbar.py:743 item.name	blender/scripts/startup/bl_ui/space_topbar.py:743
-widget	property:marker.name	resolves-to	property:TimelineMarker.name	blender/scripts/startup/bl_ui/space_topbar.py:837
-widget	property:props.attr	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:2163 props.attr	blender/scripts/startup/bl_ui/space_userpref.py:2163
-widget	property:props.attr	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:2172 props.attr	blender/scripts/startup/bl_ui/space_userpref.py:2172
-widget	property:props.curve_distance_falloff_preset	resolves-to	property:UvSculpt.curve_distance_falloff_preset	blender/scripts/startup/bl_ui/space_image.py:1429
-widget	property:props.ndof_deadzone	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:2151 props.ndof_deadzone	blender/scripts/startup/bl_ui/space_userpref.py:2151
-widget	property:props.ndof_fly_speed_auto	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:2122 props.ndof_fly_speed_auto	blender/scripts/startup/bl_ui/space_userpref.py:2122
-widget	property:props.ndof_lock_camera_pan_zoom	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:2175 props.ndof_lock_camera_pan_zoom	blender/scripts/startup/bl_ui/space_userpref.py:2175
-widget	property:props.ndof_lock_horizon	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:2118 props.ndof_lock_horizon	blender/scripts/startup/bl_ui/space_userpref.py:2118
-widget	property:props.ndof_navigation_mode	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:2113 props.ndof_navigation_mode	blender/scripts/startup/bl_ui/space_userpref.py:2113
-widget	property:props.ndof_orbit_center_auto	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:2129 props.ndof_orbit_center_auto	blender/scripts/startup/bl_ui/space_userpref.py:2129
-widget	property:props.ndof_orbit_center_selected	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:2132 props.ndof_orbit_center_selected	blender/scripts/startup/bl_ui/space_userpref.py:2132
-widget	property:props.ndof_rotation_sensitivity	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:2150 props.ndof_rotation_sensitivity	blender/scripts/startup/bl_ui/space_userpref.py:2150
-widget	property:props.ndof_show_guide_orbit_axis	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:2137 props.ndof_show_guide_orbit_axis	blender/scripts/startup/bl_ui/space_userpref.py:2137
-widget	property:props.ndof_show_guide_orbit_center	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:2140 props.ndof_show_guide_orbit_center	blender/scripts/startup/bl_ui/space_userpref.py:2140
-widget	property:props.ndof_translation_sensitivity	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:2149 props.ndof_translation_sensitivity	blender/scripts/startup/bl_ui/space_userpref.py:2149
-widget	property:props.ndof_zoom_direction	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:2154 props.ndof_zoom_direction	blender/scripts/startup/bl_ui/space_userpref.py:2154
-widget	property:tool_settings.uv_sculpt_all_islands	resolves-to	property:ToolSettings.uv_sculpt_all_islands	blender/scripts/startup/bl_ui/space_image.py:1451
-widget	property:tool_settings.uv_sculpt_lock_borders	resolves-to	property:ToolSettings.uv_sculpt_lock_borders	blender/scripts/startup/bl_ui/space_image.py:1450
-widget	template:template_ID	resolves-to	property:Window.scene	blender/scripts/startup/bl_ui/space_topbar.py:53
-widget	template:template_ID_tabs	resolves-to	property:Window.workspace	blender/scripts/startup/bl_ui/space_topbar.py:36
-widget	template:template_curve_mapping	resolves-to	property:Brush.curve_distance_falloff	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:871
-widget	template:template_curve_mapping	resolves-to	property:UvSculpt.curve_distance_falloff	blender/scripts/startup/bl_ui/space_image.py:1433
-widget	template:template_list	resolves-to	property:PreferencesExtensions.repos	blender/scripts/startup/bl_ui/space_userpref.py:2281
-widget	template:template_search	resolves-to	property:Window.view_layer	blender/scripts/startup/bl_ui/space_topbar.py:56
-widget	unresolved:blender/scripts/startup/bl_ui/space_topbar.py:743 item.name	because	reason:a call of next has no static type	blender/scripts/startup/bl_ui/space_topbar.py:743
-widget	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:2113 props.ndof_navigation_mode	because	reason:UILayout and its subtypes define no RNA property ndof_navigation_mode in the C sources	blender/scripts/startup/bl_ui/space_userpref.py:2113
-widget	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:2118 props.ndof_lock_horizon	because	reason:UILayout and its subtypes define no RNA property ndof_lock_horizon in the C sources	blender/scripts/startup/bl_ui/space_userpref.py:2118
-widget	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:2122 props.ndof_fly_speed_auto	because	reason:UILayout and its subtypes define no RNA property ndof_fly_speed_auto in the C sources	blender/scripts/startup/bl_ui/space_userpref.py:2122
-widget	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:2129 props.ndof_orbit_center_auto	because	reason:UILayout and its subtypes define no RNA property ndof_orbit_center_auto in the C sources	blender/scripts/startup/bl_ui/space_userpref.py:2129
-widget	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:2132 props.ndof_orbit_center_selected	because	reason:UILayout and its subtypes define no RNA property ndof_orbit_center_selected in the C sources	blender/scripts/startup/bl_ui/space_userpref.py:2132
-widget	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:2137 props.ndof_show_guide_orbit_axis	because	reason:UILayout and its subtypes define no RNA property ndof_show_guide_orbit_axis in the C sources	blender/scripts/startup/bl_ui/space_userpref.py:2137
-widget	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:2140 props.ndof_show_guide_orbit_center	because	reason:UILayout and its subtypes define no RNA property ndof_show_guide_orbit_center in the C sources	blender/scripts/startup/bl_ui/space_userpref.py:2140
-widget	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:2149 props.ndof_translation_sensitivity	because	reason:UILayout and its subtypes define no RNA property ndof_translation_sensitivity in the C sources	blender/scripts/startup/bl_ui/space_userpref.py:2149
-widget	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:2150 props.ndof_rotation_sensitivity	because	reason:UILayout and its subtypes define no RNA property ndof_rotation_sensitivity in the C sources	blender/scripts/startup/bl_ui/space_userpref.py:2150
-widget	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:2151 props.ndof_deadzone	because	reason:UILayout and its subtypes define no RNA property ndof_deadzone in the C sources	blender/scripts/startup/bl_ui/space_userpref.py:2151
-widget	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:2154 props.ndof_zoom_direction	because	reason:UILayout and its subtypes define no RNA property ndof_zoom_direction in the C sources	blender/scripts/startup/bl_ui/space_userpref.py:2154
-widget	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:2163 props.attr	because	reason:the property name is computed at run time	blender/scripts/startup/bl_ui/space_userpref.py:2163
-widget	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:2172 props.attr	because	reason:the property name is computed at run time	blender/scripts/startup/bl_ui/space_userpref.py:2172
-widget	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:2175 props.ndof_lock_camera_pan_zoom	because	reason:UILayout and its subtypes define no RNA property ndof_lock_camera_pan_zoom in the C sources	blender/scripts/startup/bl_ui/space_userpref.py:2175
+back-to-screen	function:topbar_header_listener	hears	notifier:NC_SCENE	melyth/source/melyth/editors/space_topbar/space_topbar.cc:143
+back-to-screen	function:topbar_header_listener	hears	notifier:NC_SCREEN	melyth/source/melyth/editors/space_topbar/space_topbar.cc:143
+back-to-screen	function:topbar_header_listener	hears	notifier:NC_SPACE	melyth/source/melyth/editors/space_topbar/space_topbar.cc:143
+back-to-screen	function:topbar_header_listener	hears	notifier:NC_WM	melyth/source/melyth/editors/space_topbar/space_topbar.cc:143
+back-to-screen	function:topbar_header_listener	hears	notifier:NC_WORKSPACE	melyth/source/melyth/editors/space_topbar/space_topbar.cc:143
+back-to-screen	function:topbar_main_region_listener	hears	notifier:NC_GPENCIL	melyth/source/melyth/editors/space_topbar/space_topbar.cc:113
+back-to-screen	function:topbar_main_region_listener	hears	notifier:NC_SCENE	melyth/source/melyth/editors/space_topbar/space_topbar.cc:113
+back-to-screen	function:topbar_main_region_listener	hears	notifier:NC_SPACE	melyth/source/melyth/editors/space_topbar/space_topbar.cc:113
+back-to-screen	function:topbar_main_region_listener	hears	notifier:NC_WM	melyth/source/melyth/editors/space_topbar/space_topbar.cc:113
+editor	region:TOPBAR/HEADER	draw	function:ED_region_header_draw	melyth/source/melyth/editors/space_topbar/space_topbar.cc:327
+editor	region:TOPBAR/HEADER	init	function:topbar_header_region_init	melyth/source/melyth/editors/space_topbar/space_topbar.cc:105
+editor	region:TOPBAR/HEADER	layout	function:ED_region_header_layout	melyth/source/melyth/editors/space_topbar/space_topbar.cc:326
+editor	region:TOPBAR/HEADER	listener	function:topbar_header_listener	melyth/source/melyth/editors/space_topbar/space_topbar.cc:143
+editor	region:TOPBAR/HEADER	message_subscribe	function:topbar_header_region_message_subscribe	melyth/source/melyth/editors/space_topbar/space_topbar.cc:176
+editor	region:TOPBAR/HEADER	prefsizey	function:HEADERY	melyth/source/melyth/editors/space_topbar/space_topbar.cc:320
+editor	region:TOPBAR/WINDOW	draw	function:ED_region_header_draw	melyth/source/melyth/editors/space_topbar/space_topbar.cc:310
+editor	region:TOPBAR/WINDOW	init	function:topbar_main_region_init	melyth/source/melyth/editors/space_topbar/space_topbar.cc:85
+editor	region:TOPBAR/WINDOW	layout	function:ED_region_header_layout	melyth/source/melyth/editors/space_topbar/space_topbar.cc:309
+editor	region:TOPBAR/WINDOW	listener	function:topbar_main_region_listener	melyth/source/melyth/editors/space_topbar/space_topbar.cc:113
+editor	space:TOPBAR	blend_write	function:topbar_space_blend_write	melyth/source/melyth/editors/space_topbar/space_topbar.cc:284
+editor	space:TOPBAR	create	function:topbar_create	melyth/source/melyth/editors/space_topbar/space_topbar.cc:43
+editor	space:TOPBAR	duplicate	function:topbar_duplicate	melyth/source/melyth/editors/space_topbar/space_topbar.cc:75
+editor	space:TOPBAR	free	function:topbar_free	melyth/source/melyth/editors/space_topbar/space_topbar.cc:70
+editor	space:TOPBAR	has-region	region:TOPBAR/HEADER	melyth/source/melyth/editors/space_topbar/space_topbar.cc:319
+editor	space:TOPBAR	has-region	region:TOPBAR/WINDOW	melyth/source/melyth/editors/space_topbar/space_topbar.cc:307
+editor	space:TOPBAR	init	function:topbar_init	melyth/source/melyth/editors/space_topbar/space_topbar.cc:73
+editor	space:TOPBAR	keymap	function:topbar_keymap	melyth/source/melyth/editors/space_topbar/space_topbar.cc:102
+editor	space:TOPBAR	operatortypes	function:topbar_operatortypes	melyth/source/melyth/editors/space_topbar/space_topbar.cc:100
+editor	window	has-space	space:TOPBAR	melyth/source/melyth/editors/space_topbar/space_topbar.cc:294
+layout	region:TOPBAR/HEADER	shows	header:TOPBAR_HT_upper_bar	melyth/scripts/startup/mel_ui/space_topbar.py
+layout	region:TOPBAR/HEADER	shows	panel:IMAGE_PT_uv_sculpt_curve	melyth/scripts/startup/mel_ui/space_image.py
+layout	region:TOPBAR/HEADER	shows	panel:IMAGE_PT_uv_sculpt_options	melyth/scripts/startup/mel_ui/space_image.py
+layout	region:TOPBAR/HEADER	shows	panel:TOPBAR_PT_name	melyth/scripts/startup/mel_ui/space_topbar.py
+layout	region:TOPBAR/HEADER	shows	panel:TOPBAR_PT_name_marker	melyth/scripts/startup/mel_ui/space_topbar.py
+layout	region:TOPBAR/HEADER	shows	panel:USERPREF_PT_extensions_repos	melyth/scripts/startup/mel_ui/space_userpref.py
+layout	region:TOPBAR/HEADER	shows	panel:USERPREF_PT_ndof_settings	melyth/scripts/startup/mel_ui/space_userpref.py
+layout	region:TOPBAR/HEADER	shows	panel:VIEW3D_PT_tools_weight_gradient	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py
+widget	header:TOPBAR_HT_upper_bar	places-operator	operator:screen.back_to_previous	melyth/scripts/startup/mel_ui/space_topbar.py:38
+widget	header:TOPBAR_HT_upper_bar	places-template	template:template_ID	melyth/scripts/startup/mel_ui/space_topbar.py:53
+widget	header:TOPBAR_HT_upper_bar	places-template	template:template_ID_tabs	melyth/scripts/startup/mel_ui/space_topbar.py:36
+widget	header:TOPBAR_HT_upper_bar	places-template	template:template_reports_banner	melyth/scripts/startup/mel_ui/space_topbar.py:49
+widget	header:TOPBAR_HT_upper_bar	places-template	template:template_running_jobs	melyth/scripts/startup/mel_ui/space_topbar.py:50
+widget	header:TOPBAR_HT_upper_bar	places-template	template:template_search	melyth/scripts/startup/mel_ui/space_topbar.py:56
+widget	panel:IMAGE_PT_uv_sculpt_curve	places-property	property:props.curve_distance_falloff_preset	melyth/scripts/startup/mel_ui/space_image.py:1429
+widget	panel:IMAGE_PT_uv_sculpt_curve	places-template	template:template_curve_mapping	melyth/scripts/startup/mel_ui/space_image.py:1433
+widget	panel:IMAGE_PT_uv_sculpt_options	places-property	property:tool_settings.uv_sculpt_all_islands	melyth/scripts/startup/mel_ui/space_image.py:1451
+widget	panel:IMAGE_PT_uv_sculpt_options	places-property	property:tool_settings.uv_sculpt_lock_borders	melyth/scripts/startup/mel_ui/space_image.py:1450
+widget	panel:TOPBAR_PT_name	places-property	property:item.label	melyth/scripts/startup/mel_ui/space_topbar.py:735
+widget	panel:TOPBAR_PT_name	places-property	property:item.name	melyth/scripts/startup/mel_ui/space_topbar.py:728
+widget	panel:TOPBAR_PT_name	places-property	property:item.name	melyth/scripts/startup/mel_ui/space_topbar.py:743
+widget	panel:TOPBAR_PT_name	places-property	property:item.name	melyth/scripts/startup/mel_ui/space_topbar.py:751
+widget	panel:TOPBAR_PT_name	places-property	property:item.name	melyth/scripts/startup/mel_ui/space_topbar.py:758
+widget	panel:TOPBAR_PT_name	places-property	property:item.name	melyth/scripts/startup/mel_ui/space_topbar.py:765
+widget	panel:TOPBAR_PT_name_marker	places-property	property:marker.name	melyth/scripts/startup/mel_ui/space_topbar.py:837
+widget	panel:USERPREF_PT_extensions_repos	places-menu	menu:USERPREF_MT_extensions_active_repo	melyth/scripts/startup/mel_ui/space_userpref.py:2293
+widget	panel:USERPREF_PT_extensions_repos	places-menu	menu:USERPREF_MT_extensions_active_repo_remove	melyth/scripts/startup/mel_ui/space_userpref.py:2289
+widget	panel:USERPREF_PT_extensions_repos	places-operator	operator:preferences.extension_repo_add	melyth/scripts/startup/mel_ui/space_userpref.py:2288
+widget	panel:USERPREF_PT_extensions_repos	places-property	property:active_repo.access_token	melyth/scripts/startup/mel_ui/space_userpref.py:2321
+widget	panel:USERPREF_PT_extensions_repos	places-property	property:active_repo.custom_directory	melyth/scripts/startup/mel_ui/space_userpref.py:2342
+widget	panel:USERPREF_PT_extensions_repos	places-property	property:active_repo.directory	melyth/scripts/startup/mel_ui/space_userpref.py:2348
+widget	panel:USERPREF_PT_extensions_repos	places-property	property:active_repo.module	melyth/scripts/startup/mel_ui/space_userpref.py:2360
+widget	panel:USERPREF_PT_extensions_repos	places-property	property:active_repo.remote_url	melyth/scripts/startup/mel_ui/space_userpref.py:2314
+widget	panel:USERPREF_PT_extensions_repos	places-property	property:active_repo.source	melyth/scripts/startup/mel_ui/space_userpref.py:2356
+widget	panel:USERPREF_PT_extensions_repos	places-property	property:active_repo.use_access_token	melyth/scripts/startup/mel_ui/space_userpref.py:2352
+widget	panel:USERPREF_PT_extensions_repos	places-property	property:active_repo.use_cache	melyth/scripts/startup/mel_ui/space_userpref.py:2354
+widget	panel:USERPREF_PT_extensions_repos	places-property	property:active_repo.use_custom_directory	melyth/scripts/startup/mel_ui/space_userpref.py:2336
+widget	panel:USERPREF_PT_extensions_repos	places-property	property:active_repo.use_sync_on_startup	melyth/scripts/startup/mel_ui/space_userpref.py:2324
+widget	panel:USERPREF_PT_extensions_repos	places-template	template:template_list	melyth/scripts/startup/mel_ui/space_userpref.py:2281
+widget	panel:USERPREF_PT_ndof_settings	places-property	property:props.attr	melyth/scripts/startup/mel_ui/space_userpref.py:2163
+widget	panel:USERPREF_PT_ndof_settings	places-property	property:props.attr	melyth/scripts/startup/mel_ui/space_userpref.py:2172
+widget	panel:USERPREF_PT_ndof_settings	places-property	property:props.ndof_deadzone	melyth/scripts/startup/mel_ui/space_userpref.py:2151
+widget	panel:USERPREF_PT_ndof_settings	places-property	property:props.ndof_fly_speed_auto	melyth/scripts/startup/mel_ui/space_userpref.py:2122
+widget	panel:USERPREF_PT_ndof_settings	places-property	property:props.ndof_lock_camera_pan_zoom	melyth/scripts/startup/mel_ui/space_userpref.py:2175
+widget	panel:USERPREF_PT_ndof_settings	places-property	property:props.ndof_lock_horizon	melyth/scripts/startup/mel_ui/space_userpref.py:2118
+widget	panel:USERPREF_PT_ndof_settings	places-property	property:props.ndof_navigation_mode	melyth/scripts/startup/mel_ui/space_userpref.py:2113
+widget	panel:USERPREF_PT_ndof_settings	places-property	property:props.ndof_orbit_center_auto	melyth/scripts/startup/mel_ui/space_userpref.py:2129
+widget	panel:USERPREF_PT_ndof_settings	places-property	property:props.ndof_orbit_center_selected	melyth/scripts/startup/mel_ui/space_userpref.py:2132
+widget	panel:USERPREF_PT_ndof_settings	places-property	property:props.ndof_rotation_sensitivity	melyth/scripts/startup/mel_ui/space_userpref.py:2150
+widget	panel:USERPREF_PT_ndof_settings	places-property	property:props.ndof_show_guide_orbit_axis	melyth/scripts/startup/mel_ui/space_userpref.py:2137
+widget	panel:USERPREF_PT_ndof_settings	places-property	property:props.ndof_show_guide_orbit_center	melyth/scripts/startup/mel_ui/space_userpref.py:2140
+widget	panel:USERPREF_PT_ndof_settings	places-property	property:props.ndof_translation_sensitivity	melyth/scripts/startup/mel_ui/space_userpref.py:2149
+widget	panel:USERPREF_PT_ndof_settings	places-property	property:props.ndof_zoom_direction	melyth/scripts/startup/mel_ui/space_userpref.py:2154
+widget	panel:VIEW3D_PT_tools_weight_gradient	places-property	property:brush.curve_distance_falloff_preset	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:868
+widget	panel:VIEW3D_PT_tools_weight_gradient	places-template	template:template_curve_mapping	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:871
+widget	property:active_repo.access_token	resolves-to	property:UserExtensionRepo.access_token	melyth/scripts/startup/mel_ui/space_userpref.py:2321
+widget	property:active_repo.custom_directory	resolves-to	property:UserExtensionRepo.custom_directory	melyth/scripts/startup/mel_ui/space_userpref.py:2342
+widget	property:active_repo.directory	resolves-to	property:UserExtensionRepo.directory	melyth/scripts/startup/mel_ui/space_userpref.py:2348
+widget	property:active_repo.module	resolves-to	property:UserExtensionRepo.module	melyth/scripts/startup/mel_ui/space_userpref.py:2360
+widget	property:active_repo.remote_url	resolves-to	property:UserExtensionRepo.remote_url	melyth/scripts/startup/mel_ui/space_userpref.py:2314
+widget	property:active_repo.source	resolves-to	property:UserExtensionRepo.source	melyth/scripts/startup/mel_ui/space_userpref.py:2356
+widget	property:active_repo.use_access_token	resolves-to	property:UserExtensionRepo.use_access_token	melyth/scripts/startup/mel_ui/space_userpref.py:2352
+widget	property:active_repo.use_cache	resolves-to	property:UserExtensionRepo.use_cache	melyth/scripts/startup/mel_ui/space_userpref.py:2354
+widget	property:active_repo.use_custom_directory	resolves-to	property:UserExtensionRepo.use_custom_directory	melyth/scripts/startup/mel_ui/space_userpref.py:2336
+widget	property:active_repo.use_sync_on_startup	resolves-to	property:UserExtensionRepo.use_sync_on_startup	melyth/scripts/startup/mel_ui/space_userpref.py:2324
+widget	property:brush.curve_distance_falloff_preset	resolves-to	property:Brush.curve_distance_falloff_preset	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:868
+widget	property:item.label	resolves-to	property:Node.label	melyth/scripts/startup/mel_ui/space_topbar.py:735
+widget	property:item.name	resolves-to	property:Bone.name	melyth/scripts/startup/mel_ui/space_topbar.py:758
+widget	property:item.name	resolves-to	property:EditBone.name	melyth/scripts/startup/mel_ui/space_topbar.py:758
+widget	property:item.name	resolves-to	property:ID.name	melyth/scripts/startup/mel_ui/space_topbar.py:765
+widget	property:item.name	resolves-to	property:PoseBone.name	melyth/scripts/startup/mel_ui/space_topbar.py:751
+widget	property:item.name	resolves-to	property:Strip.name	melyth/scripts/startup/mel_ui/space_topbar.py:728
+widget	property:item.name	resolves-to	unresolved:melyth/scripts/startup/mel_ui/space_topbar.py:743 item.name	melyth/scripts/startup/mel_ui/space_topbar.py:743
+widget	property:marker.name	resolves-to	property:TimelineMarker.name	melyth/scripts/startup/mel_ui/space_topbar.py:837
+widget	property:props.attr	resolves-to	unresolved:melyth/scripts/startup/mel_ui/space_userpref.py:2163 props.attr	melyth/scripts/startup/mel_ui/space_userpref.py:2163
+widget	property:props.attr	resolves-to	unresolved:melyth/scripts/startup/mel_ui/space_userpref.py:2172 props.attr	melyth/scripts/startup/mel_ui/space_userpref.py:2172
+widget	property:props.curve_distance_falloff_preset	resolves-to	property:UvSculpt.curve_distance_falloff_preset	melyth/scripts/startup/mel_ui/space_image.py:1429
+widget	property:props.ndof_deadzone	resolves-to	unresolved:melyth/scripts/startup/mel_ui/space_userpref.py:2151 props.ndof_deadzone	melyth/scripts/startup/mel_ui/space_userpref.py:2151
+widget	property:props.ndof_fly_speed_auto	resolves-to	unresolved:melyth/scripts/startup/mel_ui/space_userpref.py:2122 props.ndof_fly_speed_auto	melyth/scripts/startup/mel_ui/space_userpref.py:2122
+widget	property:props.ndof_lock_camera_pan_zoom	resolves-to	unresolved:melyth/scripts/startup/mel_ui/space_userpref.py:2175 props.ndof_lock_camera_pan_zoom	melyth/scripts/startup/mel_ui/space_userpref.py:2175
+widget	property:props.ndof_lock_horizon	resolves-to	unresolved:melyth/scripts/startup/mel_ui/space_userpref.py:2118 props.ndof_lock_horizon	melyth/scripts/startup/mel_ui/space_userpref.py:2118
+widget	property:props.ndof_navigation_mode	resolves-to	unresolved:melyth/scripts/startup/mel_ui/space_userpref.py:2113 props.ndof_navigation_mode	melyth/scripts/startup/mel_ui/space_userpref.py:2113
+widget	property:props.ndof_orbit_center_auto	resolves-to	unresolved:melyth/scripts/startup/mel_ui/space_userpref.py:2129 props.ndof_orbit_center_auto	melyth/scripts/startup/mel_ui/space_userpref.py:2129
+widget	property:props.ndof_orbit_center_selected	resolves-to	unresolved:melyth/scripts/startup/mel_ui/space_userpref.py:2132 props.ndof_orbit_center_selected	melyth/scripts/startup/mel_ui/space_userpref.py:2132
+widget	property:props.ndof_rotation_sensitivity	resolves-to	unresolved:melyth/scripts/startup/mel_ui/space_userpref.py:2150 props.ndof_rotation_sensitivity	melyth/scripts/startup/mel_ui/space_userpref.py:2150
+widget	property:props.ndof_show_guide_orbit_axis	resolves-to	unresolved:melyth/scripts/startup/mel_ui/space_userpref.py:2137 props.ndof_show_guide_orbit_axis	melyth/scripts/startup/mel_ui/space_userpref.py:2137
+widget	property:props.ndof_show_guide_orbit_center	resolves-to	unresolved:melyth/scripts/startup/mel_ui/space_userpref.py:2140 props.ndof_show_guide_orbit_center	melyth/scripts/startup/mel_ui/space_userpref.py:2140
+widget	property:props.ndof_translation_sensitivity	resolves-to	unresolved:melyth/scripts/startup/mel_ui/space_userpref.py:2149 props.ndof_translation_sensitivity	melyth/scripts/startup/mel_ui/space_userpref.py:2149
+widget	property:props.ndof_zoom_direction	resolves-to	unresolved:melyth/scripts/startup/mel_ui/space_userpref.py:2154 props.ndof_zoom_direction	melyth/scripts/startup/mel_ui/space_userpref.py:2154
+widget	property:tool_settings.uv_sculpt_all_islands	resolves-to	property:ToolSettings.uv_sculpt_all_islands	melyth/scripts/startup/mel_ui/space_image.py:1451
+widget	property:tool_settings.uv_sculpt_lock_borders	resolves-to	property:ToolSettings.uv_sculpt_lock_borders	melyth/scripts/startup/mel_ui/space_image.py:1450
+widget	template:template_ID	resolves-to	property:Window.scene	melyth/scripts/startup/mel_ui/space_topbar.py:53
+widget	template:template_ID_tabs	resolves-to	property:Window.workspace	melyth/scripts/startup/mel_ui/space_topbar.py:36
+widget	template:template_curve_mapping	resolves-to	property:Brush.curve_distance_falloff	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:871
+widget	template:template_curve_mapping	resolves-to	property:UvSculpt.curve_distance_falloff	melyth/scripts/startup/mel_ui/space_image.py:1433
+widget	template:template_list	resolves-to	property:PreferencesExtensions.repos	melyth/scripts/startup/mel_ui/space_userpref.py:2281
+widget	template:template_search	resolves-to	property:Window.view_layer	melyth/scripts/startup/mel_ui/space_topbar.py:56
+widget	unresolved:melyth/scripts/startup/mel_ui/space_topbar.py:743 item.name	because	reason:a call of next has no static type	melyth/scripts/startup/mel_ui/space_topbar.py:743
+widget	unresolved:melyth/scripts/startup/mel_ui/space_userpref.py:2113 props.ndof_navigation_mode	because	reason:UILayout and its subtypes define no RNA property ndof_navigation_mode in the C sources	melyth/scripts/startup/mel_ui/space_userpref.py:2113
+widget	unresolved:melyth/scripts/startup/mel_ui/space_userpref.py:2118 props.ndof_lock_horizon	because	reason:UILayout and its subtypes define no RNA property ndof_lock_horizon in the C sources	melyth/scripts/startup/mel_ui/space_userpref.py:2118
+widget	unresolved:melyth/scripts/startup/mel_ui/space_userpref.py:2122 props.ndof_fly_speed_auto	because	reason:UILayout and its subtypes define no RNA property ndof_fly_speed_auto in the C sources	melyth/scripts/startup/mel_ui/space_userpref.py:2122
+widget	unresolved:melyth/scripts/startup/mel_ui/space_userpref.py:2129 props.ndof_orbit_center_auto	because	reason:UILayout and its subtypes define no RNA property ndof_orbit_center_auto in the C sources	melyth/scripts/startup/mel_ui/space_userpref.py:2129
+widget	unresolved:melyth/scripts/startup/mel_ui/space_userpref.py:2132 props.ndof_orbit_center_selected	because	reason:UILayout and its subtypes define no RNA property ndof_orbit_center_selected in the C sources	melyth/scripts/startup/mel_ui/space_userpref.py:2132
+widget	unresolved:melyth/scripts/startup/mel_ui/space_userpref.py:2137 props.ndof_show_guide_orbit_axis	because	reason:UILayout and its subtypes define no RNA property ndof_show_guide_orbit_axis in the C sources	melyth/scripts/startup/mel_ui/space_userpref.py:2137
+widget	unresolved:melyth/scripts/startup/mel_ui/space_userpref.py:2140 props.ndof_show_guide_orbit_center	because	reason:UILayout and its subtypes define no RNA property ndof_show_guide_orbit_center in the C sources	melyth/scripts/startup/mel_ui/space_userpref.py:2140
+widget	unresolved:melyth/scripts/startup/mel_ui/space_userpref.py:2149 props.ndof_translation_sensitivity	because	reason:UILayout and its subtypes define no RNA property ndof_translation_sensitivity in the C sources	melyth/scripts/startup/mel_ui/space_userpref.py:2149
+widget	unresolved:melyth/scripts/startup/mel_ui/space_userpref.py:2150 props.ndof_rotation_sensitivity	because	reason:UILayout and its subtypes define no RNA property ndof_rotation_sensitivity in the C sources	melyth/scripts/startup/mel_ui/space_userpref.py:2150
+widget	unresolved:melyth/scripts/startup/mel_ui/space_userpref.py:2151 props.ndof_deadzone	because	reason:UILayout and its subtypes define no RNA property ndof_deadzone in the C sources	melyth/scripts/startup/mel_ui/space_userpref.py:2151
+widget	unresolved:melyth/scripts/startup/mel_ui/space_userpref.py:2154 props.ndof_zoom_direction	because	reason:UILayout and its subtypes define no RNA property ndof_zoom_direction in the C sources	melyth/scripts/startup/mel_ui/space_userpref.py:2154
+widget	unresolved:melyth/scripts/startup/mel_ui/space_userpref.py:2163 props.attr	because	reason:the property name is computed at run time	melyth/scripts/startup/mel_ui/space_userpref.py:2163
+widget	unresolved:melyth/scripts/startup/mel_ui/space_userpref.py:2172 props.attr	because	reason:the property name is computed at run time	melyth/scripts/startup/mel_ui/space_userpref.py:2172
+widget	unresolved:melyth/scripts/startup/mel_ui/space_userpref.py:2175 props.ndof_lock_camera_pan_zoom	because	reason:UILayout and its subtypes define no RNA property ndof_lock_camera_pan_zoom in the C sources	melyth/scripts/startup/mel_ui/space_userpref.py:2175

@@ -26,6 +26,7 @@ use crate::host_turn::HostTurn;
 use crate::host_viewport_layers::ViewportLayers;
 use crate::host_window::HostWindow;
 use crate::interface_session::InterfaceSession;
+use crate::interface_style::{icon_sets_folder, install_icon_sets_in};
 use melyth_actions::keymap::shortcut::ModifierFlags;
 use melyth_engine::part_workers::prepare_parts_off_thread;
 
@@ -37,9 +38,13 @@ const FRAME_SECONDS: f64 = 1.0 / 60.0;
 const WINDOW_POINTS_ARGUMENT: &str = "-windowPoints";
 
 pub fn shown_workspaces() -> Vec<(String, ScreenAreaTree, bool)> {
+    workspace_screens(Workspace::blender())
+}
+
+pub fn workspace_screens(workspaces: &[Workspace]) -> Vec<(String, ScreenAreaTree, bool)> {
     let store = WorkspaceLayoutStore::default();
 
-    Workspace::blender()
+    workspaces
         .iter()
         .filter_map(|workspace| {
             let layout = workspace.default_layout.as_ref()?;
@@ -101,12 +106,15 @@ pub fn opened_window(seconds: Option<f64>) -> Result<(), HostError> {
 
     let mut session = InterfaceSession::started(surface, width_points, height_points, PIXELS_PER_POINT)?;
 
-    let workspaces = shown_workspaces();
-
-    for (id, layout, uses_inspector) in &workspaces {
-        session.adopt_workspace(id, layout.clone(), *uses_inspector);
+    if let Some(folder) = icon_sets_folder() {
+        for refusal in install_icon_sets_in(&folder) {
+            println!("{refusal}");
+        }
     }
 
+    session.open_with_chosen_interface(&std::env::args().collect::<Vec<String>>())?;
+
+    let workspaces = workspace_screens(session.interface_style().workspaces());
     let opened = workspaces.first().map_or("layout", |(id, _, _)| id.as_str()).to_owned();
 
     session.show_workspace(&opened, None);
@@ -125,7 +133,7 @@ pub fn opened_window(seconds: Option<f64>) -> Result<(), HostError> {
     let held = ModifierFlags::NONE;
 
     session.set_facts(facts_of(
-        Workspace::blender(),
+        session.interface_style().workspaces(),
         (session.hovered_family(), session.pointer_place()),
         session.shown_viewport_mode(),
         session.active_tool().as_deref(),

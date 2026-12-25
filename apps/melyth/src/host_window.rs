@@ -7,7 +7,7 @@ use objc2_app_kit::{
     NSAppearance, NSAppearanceCustomization, NSAppearanceNameVibrantDark, NSAppearanceNameVibrantLight, NSApplication,
     NSApplicationActivationPolicy, NSBackingStoreType, NSColor, NSColorSpace, NSCursor, NSPasteboard, NSPasteboardTypeString,
     NSScreen, NSView, NSWindow,
-    NSWindowOcclusionState, NSWindowStyleMask,
+    NSWindowOcclusionState, NSWindowStyleMask, NSWorkspace,
 };
 use std::sync::atomic::{AtomicBool, Ordering};
 
@@ -24,6 +24,10 @@ pub struct ShownTitleBar {
     pub blue: f32,
     pub transparent: bool,
     pub dark: bool,
+}
+
+pub fn system_reduces_motion() -> bool {
+    NSWorkspace::sharedWorkspace().accessibilityDisplayShouldReduceMotion()
 }
 
 pub fn write_pasteboard_text(text: &str) -> bool {
@@ -265,6 +269,14 @@ impl HostWindow {
 
     pub fn layer_pointer(&self) -> *mut std::ffi::c_void {
         Retained::as_ptr(&self.layer).cast_mut().cast()
+    }
+
+    pub fn view(&self) -> Option<Retained<NSView>> {
+        self.window.contentView()
+    }
+
+    pub fn native_window(&self) -> &NSWindow {
+        &self.window
     }
 
     pub fn number(&self) -> isize {

@@ -42,6 +42,7 @@ const SHAPE_TRIANGLE: u32 = 5u;
 const SHAPE_PICTURE_TRIANGLE: u32 = 6u;
 const SHAPE_MENU_CHEVRON: u32 = 7u;
 const SHAPE_HORIZONTAL_FADE: u32 = 8u;
+const ICON_LIGHTNESS_UNDER_DARK_TINT: f32 = 0.6;
 
 fn shape_code(shape_parameters: vec4<f32>) -> u32 {
     return u32(shape_parameters.x + 0.5);
@@ -242,6 +243,17 @@ fn picture_colour(painted: PaintVarying, origin: vec2<f32>) -> vec4<f32> {
     return shown + under * (1.0 - shown.a);
 }
 
+fn tinted_icon(texel: vec4<f32>, tint: vec4<f32>) -> vec4<f32> {
+    let brightest = max(texel.r, max(texel.g, texel.b));
+    let dimmest = min(texel.r, min(texel.g, texel.b));
+    let colourfulness = (brightest - dimmest) / max(brightest, 0.001);
+    let keeps_hue = smoothstep(0.1, 0.4, colourfulness);
+    let tint_lightness = dot(tint.rgb, vec3<f32>(0.2126, 0.7152, 0.0722));
+    let kept_colour = texel.rgb * mix(ICON_LIGHTNESS_UNDER_DARK_TINT, 1.0, tint_lightness);
+
+    return vec4<f32>(mix(texel.rgb * tint.rgb, kept_colour, keeps_hue), texel.a * tint.a);
+}
+
 @fragment
 fn interface_fs(painted: PaintVarying) -> @location(0) vec4<f32> {
     let frag_point = painted.clip_position.xy;
@@ -281,5 +293,5 @@ fn interface_fs(painted: PaintVarying) -> @location(0) vec4<f32> {
 
     let icon_texel = textureSampleLevel(icon_atlas, atlas_sampler, painted.atlas_point, 0.0);
 
-    return premultiplied(icon_texel * painted.fill_top);
+    return premultiplied(tinted_icon(icon_texel, painted.fill_top));
 }

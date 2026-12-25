@@ -110,13 +110,13 @@ mod tests {
         assert!(
             still.is_heading_towards(),
             "len_squared_v2v2(oldp, newp) < 4 * 4 keeps dotowards \
-             (blender/source/blender/editors/interface/interface_handlers.cc:11098-11102); a three-and-two step is \
+             (melyth/source/melyth/editors/interface/interface_handlers.cc:11098-11102); a three-and-two step is \
              3.61 points away, inside the radius, though it sums to five"
         );
         assert!(
             !moved.is_heading_towards(),
             "a step past the radius away from the rect clears dotowards \
-             (blender/source/blender/editors/interface/interface_handlers.cc:11098-11120)"
+             (melyth/source/melyth/editors/interface/interface_handlers.cc:11098-11120)"
         );
     }
 
