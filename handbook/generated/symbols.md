@@ -8541,9 +8541,9 @@ Melyth interface: 38 modules as one library
 | `ProfileCurveFacts` | struct | crates/interface/src/viewport_chrome/bevel_profile.rs |
 | `PROFILE_CURVE_KEY` | const | crates/interface/src/viewport_chrome/bevel_profile.rs |
 | `with_profile_curve` | fn | crates/interface/src/viewport_chrome/bevel_profile.rs |
-| `header_menus_of` | fn | crates/interface/src/viewport_chrome/blender_header_menus.rs |
-| `ToolModeFacts` | struct | crates/interface/src/viewport_chrome/blender_tool_tables.rs |
-| `tool_groups_of` | fn | crates/interface/src/viewport_chrome/blender_tool_tables.rs |
+| `header_menus_of` | fn | crates/interface/src/viewport_chrome/melyth_header_menus.rs |
+| `ToolModeFacts` | struct | crates/interface/src/viewport_chrome/melyth_tool_tables.rs |
+| `tool_groups_of` | fn | crates/interface/src/viewport_chrome/melyth_tool_tables.rs |
 | `ICON_POINTS` | const | crates/interface/src/viewport_chrome/chrome_canvas.rs |
 | `ButtonSpec` | struct | crates/interface/src/viewport_chrome/chrome_canvas.rs |
 | `ChromeCanvas` | struct | crates/interface/src/viewport_chrome/chrome_canvas.rs |
@@ -9602,7 +9602,7 @@ Melyth interface: 38 modules as one library
 | `OFFLINE_ICON` | const | crates/interface/src/window_bars/window_bar_icons.rs |
 | `STATUS_BAR_ICONS` | const | crates/interface/src/window_bars/window_bar_icons.rs |
 | `WORKSPACE_SIDEBAR_ICONS` | const | crates/interface/src/window_bars/window_bar_icons.rs |
-| `is_blender_icon_name` | fn | crates/interface/src/window_bars/window_bar_icons.rs |
+| `is_melyth_icon_name` | fn | crates/interface/src/window_bars/window_bar_icons.rs |
 | `modifier_icon_of` | fn | crates/interface/src/window_bars/window_bar_icons.rs |
 | `mouse_icon_of` | fn | crates/interface/src/window_bars/window_bar_icons.rs |
 | `STATUS_BAR_CONTEXT_MENU` | const | crates/interface/src/window_bars/window_bar_operators.rs |

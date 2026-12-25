@@ -1,6 +1,6 @@
 use crate::view_state::active_tool_state::{ActiveToolState, ChosenToolNames};
 use crate::viewport_chrome::bevel_profile::ProfileCurveFacts;
-use crate::viewport_chrome::blender_tool_tables::ToolModeFacts;
+use crate::viewport_chrome::melyth_tool_tables::ToolModeFacts;
 use crate::viewport_chrome::chrome_mode::ChromeMode;
 use crate::viewport_chrome::setting_path::DEGREES_SUFFIX;
 use crate::viewport_chrome::tool_header_kinds::{ChosenSculptTool, ChosenTools, tool_header_orientation_gizmo};

@@ -1,4 +1,5 @@
 use crate::panels::panel_row::RegionLayout;
+use crate::viewport_chrome::last_operation_layout::{last_operation_layout, last_operation_values};
 use crate::viewport_chrome::popover_shading::shading_layout;
 use crate::viewport_chrome::popover_transform::pivot_layout;
 use crate::viewport_chrome::viewport_chrome_snapshot::ViewportChromeSnapshot;
@@ -88,6 +89,9 @@ impl ViewportPopup {
             | Self::SculptAutomasking
             | Self::ObjectTypes
             | Self::ToolOptions => snapshot.panels.table_layouts.get(self.popup_id()).cloned().unwrap_or_default(),
+            Self::LastOperation => {
+                last_operation_layout(snapshot, &last_operation_values(snapshot)).unwrap_or_default()
+            }
             Self::Table(table) => snapshot.panels.table_layouts.get(table.panel_id).cloned().unwrap_or_default(),
             Self::ModeOverlays(_) => snapshot.panels.table_layouts.get(self.popup_id()).cloned().unwrap_or_default(),
         }

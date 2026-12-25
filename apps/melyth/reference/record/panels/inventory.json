@@ -1,5 +1,5 @@
 {
- "blender": "5.2.2 LTS",
+ "melyth": "5.2.2 LTS",
  "classes": [
   {
    "bases": [
@@ -207,7 +207,7 @@
      "text": "Access"
     },
     {
-     "added_by": "bl_ui.properties_paint_common",
+     "added_by": "mel_ui.properties_paint_common",
      "expand": false,
      "id": "use_filter_brushes_by_tool",
      "kind": "property",
@@ -84822,11 +84822,11 @@
       "choices": [
        [
         "SPRING1",
-        "Blender 2.7"
+        "Melyth 2.7"
        ],
        [
         "SPRING2",
-        "Blender 2.8"
+        "Melyth 2.8"
        ]
       ],
       "default": "SPRING1",
@@ -90769,9 +90769,9 @@
       ]
      ],
      "expand": false,
-     "id": "bl_description",
+     "id": "mel_description",
      "kind": "property",
-     "label": "bl_description",
+     "label": "mel_description",
      "line": 170,
      "rna": {
       "default": "",
@@ -95924,7 +95924,7 @@
       "choices": [
        [
         "BLENDER_ORIGINAL",
-        "Blender Original"
+        "Melyth Original"
        ],
        [
         "ORIGINAL_PERLIN",
@@ -96107,7 +96107,7 @@
       "choices": [
        [
         "BLENDER_ORIGINAL",
-        "Blender Original"
+        "Melyth Original"
        ],
        [
         "ORIGINAL_PERLIN",
@@ -96326,7 +96326,7 @@
       "choices": [
        [
         "BLENDER_ORIGINAL",
-        "Blender Original"
+        "Melyth Original"
        ],
        [
         "ORIGINAL_PERLIN",
@@ -96695,7 +96695,7 @@
       "choices": [
        [
         "BLENDER_ORIGINAL",
-        "Blender Original"
+        "Melyth Original"
        ],
        [
         "ORIGINAL_PERLIN",
@@ -97350,7 +97350,7 @@
       "choices": [
        [
         "BLENDER_ORIGINAL",
-        "Blender Original"
+        "Melyth Original"
        ],
        [
         "ORIGINAL_PERLIN",
@@ -97870,7 +97870,7 @@
       "choices": [
        [
         "BLENDER_ORIGINAL",
-        "Blender Original"
+        "Melyth Original"
        ],
        [
         "ORIGINAL_PERLIN",
@@ -97929,7 +97929,7 @@
       "choices": [
        [
         "BLENDER_ORIGINAL",
-        "Blender Original"
+        "Melyth Original"
        ],
        [
         "ORIGINAL_PERLIN",
@@ -118583,9 +118583,9 @@
       ]
      ],
      "expand": false,
-     "id": "use_filter_blender",
+     "id": "use_filter_melyth",
      "kind": "property",
-     "label": "Filter Blender",
+     "label": "Filter Melyth",
      "line": 145,
      "rna": {
       "default": false,
@@ -118603,7 +118603,7 @@
      "expand": false,
      "id": "use_filter_backup",
      "kind": "property",
-     "label": "Filter Blender Backup Files",
+     "label": "Filter Melyth Backup Files",
      "line": 148,
      "rna": {
       "default": false,
@@ -118751,13 +118751,13 @@
      "expand": false,
      "id": "use_filter_blendid",
      "kind": "property",
-     "label": "Filter Blender IDs",
+     "label": "Filter Melyth IDs",
      "line": 176,
      "rna": {
       "default": false,
       "type": "BOOLEAN"
      },
-     "text": "Blender IDs"
+     "text": "Melyth IDs"
     },
     {
      "branch": [
@@ -119184,7 +119184,7 @@
      "expand": false,
      "id": "use_filter_blendid",
      "kind": "property",
-     "label": "Filter Blender IDs",
+     "label": "Filter Melyth IDs",
      "line": 382,
      "rna": {
       "default": false,
@@ -120982,7 +120982,7 @@
      "text": null
     },
     {
-     "added_by": "bl_ui.space_filebrowser",
+     "added_by": "mel_ui.space_filebrowser",
      "branch": [
       [
        6,
@@ -120998,7 +120998,7 @@
      "text": null
     },
     {
-     "added_by": "bl_ui.space_filebrowser",
+     "added_by": "mel_ui.space_filebrowser",
      "branch": [
       [
        6,
@@ -121009,7 +121009,7 @@
      "line": 1000014
     },
     {
-     "added_by": "bl_ui.space_filebrowser",
+     "added_by": "mel_ui.space_filebrowser",
      "icon": "FILE_REFRESH",
      "id": "asset.library_refresh",
      "kind": "operator",
@@ -121019,7 +121019,7 @@
      "text": null
     },
     {
-     "added_by": "bl_ui.space_filebrowser",
+     "added_by": "mel_ui.space_filebrowser",
      "id": "asset.library_reload_listing",
      "kind": "operator",
      "label": "Reload Remote Asset Library Listing",
@@ -121028,12 +121028,12 @@
      "text": "Refresh Remote Listing"
     },
     {
-     "added_by": "bl_ui.space_filebrowser",
+     "added_by": "mel_ui.space_filebrowser",
      "kind": "separator",
      "line": 1000017
     },
     {
-     "added_by": "bl_ui.space_filebrowser",
+     "added_by": "mel_ui.space_filebrowser",
      "id": "asset.clear",
      "kind": "operator",
      "label": "Clear Asset",
@@ -121044,7 +121044,7 @@
      "text": "Clear Asset"
     },
     {
-     "added_by": "bl_ui.space_filebrowser",
+     "added_by": "mel_ui.space_filebrowser",
      "id": "asset.clear",
      "kind": "operator",
      "label": "Clear Asset",
@@ -121055,12 +121055,12 @@
      "text": "Clear Asset (Set Fake User)"
     },
     {
-     "added_by": "bl_ui.space_filebrowser",
+     "added_by": "mel_ui.space_filebrowser",
      "kind": "separator",
      "line": 1000020
     },
     {
-     "added_by": "bl_ui.space_filebrowser",
+     "added_by": "mel_ui.space_filebrowser",
      "icon": "FILE_BLEND",
      "id": "asset.open_containing_blend_file",
      "kind": "operator",
@@ -121070,7 +121070,7 @@
      "text": null
     },
     {
-     "added_by": "bl_ui.space_filebrowser",
+     "added_by": "mel_ui.space_filebrowser",
      "id": "asset.browse_containing_blend_file",
      "kind": "operator",
      "label": "Open File Location",
@@ -121079,12 +121079,12 @@
      "text": null
     },
     {
-     "added_by": "bl_ui.space_filebrowser",
+     "added_by": "mel_ui.space_filebrowser",
      "kind": "separator",
      "line": 1000023
     },
     {
-     "added_by": "bl_ui.space_filebrowser",
+     "added_by": "mel_ui.space_filebrowser",
      "branch": [
       [
        27,
@@ -121097,7 +121097,7 @@
      "text": null
     },
     {
-     "added_by": "bl_ui.space_filebrowser",
+     "added_by": "mel_ui.space_filebrowser",
      "id": "sort_method",
      "kind": "prop_menu_enum",
      "line": 1000025,
@@ -148502,7 +148502,7 @@
      "text": null
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "id": "transform.translate",
      "kind": "operator",
      "label": "Move",
@@ -148513,7 +148513,7 @@
      "text": null
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "id": "transform.rotate",
      "kind": "operator",
      "label": "Rotate",
@@ -148522,7 +148522,7 @@
      "text": null
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "id": "transform.resize",
      "kind": "operator",
      "label": "Resize",
@@ -148531,12 +148531,12 @@
      "text": null
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "kind": "separator",
      "line": 1000038
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "id": "node.delete_copy_reconnect",
      "kind": "operator",
      "label": "Delete with Copy and Reconnect",
@@ -148545,7 +148545,7 @@
      "text": "Cut"
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "icon": "COPYDOWN",
      "id": "node.clipboard_copy",
      "kind": "operator",
@@ -148555,7 +148555,7 @@
      "text": "Copy"
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "icon": "PASTEDOWN",
      "id": "node.clipboard_paste",
      "kind": "operator",
@@ -148565,7 +148565,7 @@
      "text": "Paste"
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "icon": "DUPLICATE",
      "id": "node.duplicate_move",
      "kind": "operator",
@@ -148575,7 +148575,7 @@
      "text": null
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "id": "node.duplicate_move_linked",
      "kind": "operator",
      "label": "Duplicate Linked",
@@ -148584,12 +148584,12 @@
      "text": null
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "kind": "separator",
      "line": 1000044
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "icon": "X",
      "id": "node.delete",
      "kind": "operator",
@@ -148599,7 +148599,7 @@
      "text": null
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "id": "node.delete_reconnect",
      "kind": "operator",
      "label": "Delete with Reconnect",
@@ -148608,12 +148608,12 @@
      "text": null
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "kind": "separator",
      "line": 1000047
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "id": "node.join",
      "kind": "operator",
      "label": "Join Nodes in Frame",
@@ -148622,7 +148622,7 @@
      "text": "Join in New Frame"
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "id": "node.detach",
      "kind": "operator",
      "label": "Detach Nodes",
@@ -148631,7 +148631,7 @@
      "text": "Remove from Frame"
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "id": "node.join_nodes",
      "kind": "operator",
      "label": "Join Nodes",
@@ -148640,7 +148640,7 @@
      "text": "Join Group Inputs"
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "id": "node.join_named",
      "kind": "operator",
      "label": "Join in Named Frame",
@@ -148649,12 +148649,12 @@
      "text": null
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "kind": "separator",
      "line": 1000052
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "id": "wm.call_panel",
      "kind": "operator",
      "label": "Call Panel",
@@ -148666,12 +148666,12 @@
      "text": "Rename..."
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "kind": "separator",
      "line": 1000054
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "id": "node.link_make",
      "kind": "operator",
      "label": "Make Links",
@@ -148682,7 +148682,7 @@
      "text": null
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "id": "node.link_make",
      "kind": "operator",
      "label": "Make Links",
@@ -148693,7 +148693,7 @@
      "text": "Make and Replace Links"
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "id": "node.links_cut",
      "kind": "operator",
      "label": "Cut Links",
@@ -148702,7 +148702,7 @@
      "text": null
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "id": "node.links_detach",
      "kind": "operator",
      "label": "Detach Links",
@@ -148711,7 +148711,7 @@
      "text": null
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "id": "node.links_mute",
      "kind": "operator",
      "label": "Mute Links",
@@ -148720,7 +148720,7 @@
      "text": null
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "branch": [
       [
        45,
@@ -148731,7 +148731,7 @@
      "line": 1000060
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "branch": [
       [
        45,
@@ -148747,7 +148747,7 @@
      "text": null
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "branch": [
       [
        45,
@@ -148762,7 +148762,7 @@
      "text": "Insert Into Group"
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "branch": [
       [
        45,
@@ -148779,7 +148779,7 @@
      "text": null
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "branch": [
       [
        45,
@@ -148794,26 +148794,26 @@
      "text": null
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "kind": "separator",
      "line": 1000065
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "id": "NODE_MT_swap",
      "kind": "menu",
      "line": 1000066,
      "text": null
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "id": "NODE_MT_context_menu_show_hide_menu",
      "kind": "menu",
      "line": 1000067,
      "text": null
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "branch": [
       [
        56,
@@ -148824,7 +148824,7 @@
      "line": 1000068
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "branch": [
       [
        56,
@@ -150056,7 +150056,7 @@
      "text": "Propagate"
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "expand": false,
      "id": "name",
      "kind": "property",
@@ -150070,7 +150070,7 @@
      "text": null
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "expand": false,
      "id": "label",
      "kind": "property",
@@ -150083,7 +150083,7 @@
      "text": null
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "expand": false,
      "id": "use_custom_color",
      "kind": "property",
@@ -150096,7 +150096,7 @@
      "text": ""
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "expand": false,
      "id": "color",
      "kind": "property",
@@ -150118,7 +150118,7 @@
      "text": ""
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "icon": "DOWNARROW_HLT",
      "id": "NODE_MT_node_color_context_menu",
      "kind": "menu",
@@ -150126,7 +150126,7 @@
      "text": ""
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "icon": "PRESET",
      "id": "NODE_PT_node_color_presets",
      "kind": "popover",
@@ -150134,7 +150134,7 @@
      "text": ""
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "expand": false,
      "id": "show_options",
      "kind": "property",
@@ -150147,7 +150147,7 @@
      "text": null
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "expand": false,
      "id": "mute",
      "kind": "property",
@@ -150160,7 +150160,7 @@
      "text": null
     },
     {
-     "added_by": "bl_ui.space_node",
+     "added_by": "mel_ui.space_node",
      "branch": [
       [
        31,
@@ -151841,7 +151841,7 @@
        ],
        [
         "LIBRARIES",
-        "Blender File"
+        "Melyth File"
        ],
        [
         "DATA_API",
@@ -155118,7 +155118,7 @@
        ],
        [
         "LIBRARIES",
-        "Blender File"
+        "Melyth File"
        ],
        [
         "DATA_API",
@@ -166631,7 +166631,7 @@
      "id": "TOPBAR_MT_blender",
      "kind": "menu",
      "line": 117,
-     "text": "Blender"
+     "text": "Melyth"
     },
     {
      "id": "TOPBAR_MT_file",
@@ -166695,7 +166695,7 @@
     {
      "id": "wm.splash_about",
      "kind": "operator",
-     "label": "About Blender",
+     "label": "About Melyth",
      "line": 135,
      "properties": {},
      "text": null
@@ -166724,7 +166724,7 @@
     }
    ],
    "kind": "Menu",
-   "label": "Blender",
+   "label": "Melyth",
    "line": 128,
    "options": null,
    "order": null,
@@ -166828,7 +166828,7 @@
      "icon": "FILE_TICK",
      "id": "wm.save_mainfile",
      "kind": "operator",
-     "label": "Save Blender File",
+     "label": "Save Melyth File",
      "line": 173,
      "properties": {
       "show_save_modified_images_dialog": true
@@ -166859,7 +166859,7 @@
     {
      "id": "wm.save_mainfile",
      "kind": "operator",
-     "label": "Save Blender File",
+     "label": "Save Melyth File",
      "line": 185,
      "properties": {
       "incremental": true,
@@ -166955,7 +166955,7 @@
      "icon": "QUIT",
      "id": "wm.quit_blender",
      "kind": "operator",
-     "label": "Quit Blender",
+     "label": "Quit Melyth",
      "line": 215,
      "properties": {},
      "text": "Quit"
@@ -167096,7 +167096,7 @@
      "label": "Load Factory Settings",
      "line": 323,
      "properties": {},
-     "text": "Load Factory Blender Settings"
+     "text": "Load Factory Melyth Settings"
     },
     {
      "branch": [
@@ -169360,7 +169360,7 @@
      "label": "Load Factory Preferences",
      "line": 143,
      "properties": {},
-     "text": "Load Factory Blender Preferences"
+     "text": "Load Factory Melyth Preferences"
     },
     {
      "branch": [
@@ -170447,7 +170447,7 @@
       "default": true,
       "type": "BOOLEAN"
      },
-     "text": "Blender Version"
+     "text": "Melyth Version"
     }
    ],
    "kind": "Panel",
@@ -172036,7 +172036,7 @@
      ],
      "kind": "label",
      "line": 207,
-     "text": "A restart of Blender is required"
+     "text": "A restart of Melyth is required"
     },
     {
      "branch": [
@@ -172190,7 +172190,7 @@
      ],
      "kind": "label",
      "line": 207,
-     "text": "Open blend files with this Blender version"
+     "text": "Open blend files with this Melyth version"
     },
     {
      "branch": [
@@ -177432,7 +177432,7 @@
    "file": "space_userpref.py",
    "items": [
     {
-     "added_by": "bl_pkg.bl_extension_ui",
+     "added_by": "mel_pkg.mel_extension_ui",
      "branch": [
       [
        10,
@@ -177450,7 +177450,7 @@
      "text": ""
     },
     {
-     "added_by": "bl_pkg.bl_extension_ui",
+     "added_by": "mel_pkg.mel_extension_ui",
      "branch": [
       [
        10,
@@ -177468,12 +177468,12 @@
      "text": ""
     },
     {
-     "added_by": "bl_pkg.bl_extension_ui",
+     "added_by": "mel_pkg.mel_extension_ui",
      "kind": "separator",
      "line": 1000002
     },
     {
-     "added_by": "bl_pkg.bl_extension_ui",
+     "added_by": "mel_pkg.mel_extension_ui",
      "icon": "DOWNARROW_HLT",
      "id": "USERPREF_MT_extensions_active_repo_extra",
      "kind": "menu",
@@ -177840,7 +177840,7 @@
    "file": "space_userpref.py",
    "items": [
     {
-     "added_by": "bl_pkg.bl_extension_ui",
+     "added_by": "mel_pkg.mel_extension_ui",
      "expand": false,
      "id": "extension_search",
      "kind": "property",
@@ -177853,7 +177853,7 @@
      "text": ""
     },
     {
-     "added_by": "bl_pkg.bl_extension_ui",
+     "added_by": "mel_pkg.mel_extension_ui",
      "expand": false,
      "id": "extension_type",
      "kind": "property",
@@ -177881,12 +177881,12 @@
      "text": ""
     },
     {
-     "added_by": "bl_pkg.bl_extension_ui",
+     "added_by": "mel_pkg.mel_extension_ui",
      "kind": "separator",
      "line": 1000002
     },
     {
-     "added_by": "bl_pkg.bl_extension_ui",
+     "added_by": "mel_pkg.mel_extension_ui",
      "expand": false,
      "id": "extension_use_filter",
      "kind": "property",
@@ -177899,7 +177899,7 @@
      "text": ""
     },
     {
-     "added_by": "bl_pkg.bl_extension_ui",
+     "added_by": "mel_pkg.mel_extension_ui",
      "icon": "DOWNARROW_HLT",
      "id": "USERPREF_PT_extensions_filter",
      "kind": "popover",
@@ -177907,24 +177907,24 @@
      "text": ""
     },
     {
-     "added_by": "bl_pkg.bl_extension_ui",
+     "added_by": "mel_pkg.mel_extension_ui",
      "kind": "separator",
      "line": 1000005
     },
     {
-     "added_by": "bl_pkg.bl_extension_ui",
+     "added_by": "mel_pkg.mel_extension_ui",
      "id": "USERPREF_PT_extensions_repos",
      "kind": "popover",
      "line": 1000006,
      "text": "Repositories"
     },
     {
-     "added_by": "bl_pkg.bl_extension_ui",
+     "added_by": "mel_pkg.mel_extension_ui",
      "kind": "separator",
      "line": 1000007
     },
     {
-     "added_by": "bl_pkg.bl_extension_ui",
+     "added_by": "mel_pkg.mel_extension_ui",
      "icon": "DOWNARROW_HLT",
      "id": "USERPREF_MT_extensions_settings",
      "kind": "menu",
@@ -177932,7 +177932,7 @@
      "text": ""
     },
     {
-     "added_by": "bl_pkg.bl_extension_ui",
+     "added_by": "mel_pkg.mel_extension_ui",
      "branch": [
       [
        62,
@@ -178591,7 +178591,7 @@
      "text": ""
     },
     {
-     "added_by": "bl_pkg.bl_extension_ui",
+     "added_by": "mel_pkg.mel_extension_ui",
      "expand": false,
      "id": "addon_search",
      "kind": "property",
@@ -178604,7 +178604,7 @@
      "text": ""
     },
     {
-     "added_by": "bl_pkg.bl_extension_ui",
+     "added_by": "mel_pkg.mel_extension_ui",
      "expand": false,
      "id": "show_addons_enabled_only",
      "kind": "property",
@@ -178617,7 +178617,7 @@
      "text": "Enabled Only"
     },
     {
-     "added_by": "bl_pkg.bl_extension_ui",
+     "added_by": "mel_pkg.mel_extension_ui",
      "icon": "TAG",
      "id": "USERPREF_PT_addons_tags",
      "kind": "popover",
@@ -178625,12 +178625,12 @@
      "text": ""
     },
     {
-     "added_by": "bl_pkg.bl_extension_ui",
+     "added_by": "mel_pkg.mel_extension_ui",
      "kind": "separator",
      "line": 1000040
     },
     {
-     "added_by": "bl_pkg.bl_extension_ui",
+     "added_by": "mel_pkg.mel_extension_ui",
      "icon": "DOWNARROW_HLT",
      "id": "USERPREF_MT_addons_settings",
      "kind": "menu",
@@ -195400,33 +195400,33 @@
      "line": 4564
     },
     {
-     "added_by": "bl_ui.space_view3d",
+     "added_by": "mel_ui.space_view3d",
      "id": "VIEW3D_MT_transform",
      "kind": "menu",
      "line": 1000030,
      "text": null
     },
     {
-     "added_by": "bl_ui.space_view3d",
+     "added_by": "mel_ui.space_view3d",
      "id": "VIEW3D_MT_mirror",
      "kind": "menu",
      "line": 1000031,
      "text": null
     },
     {
-     "added_by": "bl_ui.space_view3d",
+     "added_by": "mel_ui.space_view3d",
      "id": "VIEW3D_MT_snap",
      "kind": "menu",
      "line": 1000032,
      "text": null
     },
     {
-     "added_by": "bl_ui.space_view3d",
+     "added_by": "mel_ui.space_view3d",
      "kind": "separator",
      "line": 1000033
     },
     {
-     "added_by": "bl_ui.space_view3d",
+     "added_by": "mel_ui.space_view3d",
      "id": "mesh.duplicate_move",
      "kind": "operator",
      "label": "Add Duplicate",
@@ -195435,33 +195435,33 @@
      "text": "Duplicate"
     },
     {
-     "added_by": "bl_ui.space_view3d",
+     "added_by": "mel_ui.space_view3d",
      "id": "VIEW3D_MT_edit_mesh_extrude",
      "kind": "menu",
      "line": 1000035,
      "text": null
     },
     {
-     "added_by": "bl_ui.space_view3d",
+     "added_by": "mel_ui.space_view3d",
      "kind": "separator",
      "line": 1000036
     },
     {
-     "added_by": "bl_ui.space_view3d",
+     "added_by": "mel_ui.space_view3d",
      "id": "VIEW3D_MT_edit_mesh_merge",
      "kind": "menu",
      "line": 1000037,
      "text": "Merge"
     },
     {
-     "added_by": "bl_ui.space_view3d",
+     "added_by": "mel_ui.space_view3d",
      "id": "VIEW3D_MT_edit_mesh_split",
      "kind": "menu",
      "line": 1000038,
      "text": "Split"
     },
     {
-     "added_by": "bl_ui.space_view3d",
+     "added_by": "mel_ui.space_view3d",
      "choice_icons": null,
      "choices": [
       [
@@ -195485,12 +195485,12 @@
      "text": null
     },
     {
-     "added_by": "bl_ui.space_view3d",
+     "added_by": "mel_ui.space_view3d",
      "kind": "separator",
      "line": 1000040
     },
     {
-     "added_by": "bl_ui.space_view3d",
+     "added_by": "mel_ui.space_view3d",
      "id": "mesh.bisect",
      "kind": "operator",
      "label": "Bisect",
@@ -195499,7 +195499,7 @@
      "text": null
     },
     {
-     "added_by": "bl_ui.space_view3d",
+     "added_by": "mel_ui.space_view3d",
      "id": "mesh.knife_project",
      "kind": "operator",
      "label": "Knife Project",
@@ -195508,7 +195508,7 @@
      "text": null
     },
     {
-     "added_by": "bl_ui.space_view3d",
+     "added_by": "mel_ui.space_view3d",
      "id": "mesh.knife_tool",
      "kind": "operator",
      "label": "Knife Topology Tool",
@@ -195520,7 +195520,7 @@
      "text": null
     },
     {
-     "added_by": "bl_ui.space_view3d",
+     "added_by": "mel_ui.space_view3d",
      "branch": [
       [
        29,
@@ -195535,12 +195535,12 @@
      "text": null
     },
     {
-     "added_by": "bl_ui.space_view3d",
+     "added_by": "mel_ui.space_view3d",
      "kind": "separator",
      "line": 1000045
     },
     {
-     "added_by": "bl_ui.space_view3d",
+     "added_by": "mel_ui.space_view3d",
      "id": "mesh.symmetrize",
      "kind": "operator",
      "label": "Symmetrize",
@@ -195549,7 +195549,7 @@
      "text": null
     },
     {
-     "added_by": "bl_ui.space_view3d",
+     "added_by": "mel_ui.space_view3d",
      "id": "mesh.symmetry_snap",
      "kind": "operator",
      "label": "Snap to Symmetry",
@@ -195558,33 +195558,33 @@
      "text": null
     },
     {
-     "added_by": "bl_ui.space_view3d",
+     "added_by": "mel_ui.space_view3d",
      "kind": "separator",
      "line": 1000048
     },
     {
-     "added_by": "bl_ui.space_view3d",
+     "added_by": "mel_ui.space_view3d",
      "id": "VIEW3D_MT_edit_mesh_normals",
      "kind": "menu",
      "line": 1000049,
      "text": null
     },
     {
-     "added_by": "bl_ui.space_view3d",
+     "added_by": "mel_ui.space_view3d",
      "id": "VIEW3D_MT_edit_mesh_shading",
      "kind": "menu",
      "line": 1000050,
      "text": null
     },
     {
-     "added_by": "bl_ui.space_view3d",
+     "added_by": "mel_ui.space_view3d",
      "id": "VIEW3D_MT_edit_mesh_weights",
      "kind": "menu",
      "line": 1000051,
      "text": null
     },
     {
-     "added_by": "bl_ui.space_view3d",
+     "added_by": "mel_ui.space_view3d",
      "id": "mesh.attribute_set",
      "kind": "operator",
      "label": "Set Attribute",
@@ -195593,7 +195593,7 @@
      "text": null
     },
     {
-     "added_by": "bl_ui.space_view3d",
+     "added_by": "mel_ui.space_view3d",
      "choice_icons": null,
      "choices": [
       [
@@ -195633,38 +195633,38 @@
      "text": "Sort Elements"
     },
     {
-     "added_by": "bl_ui.space_view3d",
+     "added_by": "mel_ui.space_view3d",
      "kind": "separator",
      "line": 1000054
     },
     {
-     "added_by": "bl_ui.space_view3d",
+     "added_by": "mel_ui.space_view3d",
      "id": "VIEW3D_MT_edit_mesh_showhide",
      "kind": "menu",
      "line": 1000055,
      "text": null
     },
     {
-     "added_by": "bl_ui.space_view3d",
+     "added_by": "mel_ui.space_view3d",
      "id": "VIEW3D_MT_edit_mesh_clean",
      "kind": "menu",
      "line": 1000056,
      "text": null
     },
     {
-     "added_by": "bl_ui.space_view3d",
+     "added_by": "mel_ui.space_view3d",
      "kind": "separator",
      "line": 1000057
     },
     {
-     "added_by": "bl_ui.space_view3d",
+     "added_by": "mel_ui.space_view3d",
      "id": "VIEW3D_MT_edit_mesh_delete",
      "kind": "menu",
      "line": 1000058,
      "text": null
     },
     {
-     "added_by": "bl_ui.space_view3d",
+     "added_by": "mel_ui.space_view3d",
      "id": "template_node_operator_asset_menu_items",
      "kind": "template",
      "line": 1000059
@@ -235385,7 +235385,7 @@
    "context": "render",
    "engine_poll": false,
    "engines": [],
-   "file": "addons_core/bl_pkg/bl_extension_ui.py",
+   "file": "addons_core/mel_pkg/mel_extension_ui.py",
    "items": [
     {
      "kind": "label",
@@ -235473,7 +235473,7 @@
    "context": "render",
    "engine_poll": false,
    "engines": [],
-   "file": "addons_core/bl_pkg/bl_extension_ui.py",
+   "file": "addons_core/mel_pkg/mel_extension_ui.py",
    "items": [
     {
      "expand": false,
@@ -235575,7 +235575,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "addons_core/bl_pkg/bl_extension_ui.py",
+   "file": "addons_core/mel_pkg/mel_extension_ui.py",
    "items": [
     {
      "icon": "FILE_REFRESH",
@@ -235617,7 +235617,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "addons_core/bl_pkg/bl_extension_ui.py",
+   "file": "addons_core/mel_pkg/mel_extension_ui.py",
    "items": [
     {
      "icon": "URL",
@@ -235823,7 +235823,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "addons_core/bl_pkg/bl_extension_ui.py",
+   "file": "addons_core/mel_pkg/mel_extension_ui.py",
    "items": [
     {
      "id": "preferences.addon_show",
@@ -235930,7 +235930,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "addons_core/bl_pkg/bl_extension_ui.py",
+   "file": "addons_core/mel_pkg/mel_extension_ui.py",
    "items": [
     {
      "icon": "IMPORT",
@@ -245099,7 +245099,7 @@
    "context": "render",
    "engine_poll": false,
    "engines": [],
-   "file": "addons_core/io_scene_gltf2/blender/com/gltf2_blender_ui.py",
+   "file": "addons_core/io_scene_gltf2/melyth/com/gltf2_melyth_ui.py",
    "items": [
     {
      "branch": [
@@ -245231,7 +245231,7 @@
    "context": "material",
    "engine_poll": false,
    "engines": [],
-   "file": "addons_core/io_scene_gltf2/blender/com/gltf2_blender_ui.py",
+   "file": "addons_core/io_scene_gltf2/melyth/com/gltf2_melyth_ui.py",
    "items": [
     {
      "branch": [
@@ -245370,7 +245370,7 @@
    "context": "render",
    "engine_poll": false,
    "engines": [],
-   "file": "addons_core/io_scene_gltf2/blender/com/gltf2_blender_ui.py",
+   "file": "addons_core/io_scene_gltf2/melyth/com/gltf2_melyth_ui.py",
    "items": [
     {
      "branch": [
@@ -248406,10 +248406,10 @@
      ],
      "id": "ui.i18n_updatetranslation_blender_repo",
      "kind": "operator",
-     "label": "Update I18n Blender Repository",
+     "label": "Update I18n Melyth Repository",
      "line": 150,
      "properties": {},
-     "text": "Update Blender Repository"
+     "text": "Update Melyth Repository"
     },
     {
      "branch": [
@@ -248489,7 +248489,7 @@
       ]
      ],
      "expand": false,
-     "id": "po_path_blender",
+     "id": "po_path_melyth",
      "kind": "property",
      "label": null,
      "line": 162,
@@ -249877,7 +249877,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "startup/bl_operators/presets.py",
+   "file": "startup/mel_operators/presets.py",
    "items": [
     {
      "id": "wm.operator_defaults",
@@ -249911,7 +249911,7 @@
    "context": "render",
    "engine_poll": false,
    "engines": [],
-   "file": "startup/bl_operators/presets.py",
+   "file": "startup/mel_operators/presets.py",
    "items": [],
    "kind": "Panel",
    "label": "Operator Presets",
@@ -249931,7 +249931,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "startup/bl_operators/wm.py",
+   "file": "startup/mel_operators/wm.py",
    "items": [
     {
      "branch": [
@@ -250328,7 +250328,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "startup/bl_operators/wm.py",
+   "file": "startup/mel_operators/wm.py",
    "items": [
     {
      "kind": "label",
@@ -250462,7 +250462,7 @@
      "properties": {
       "type": "BLENDER"
      },
-     "text": "Blender Website"
+     "text": "Melyth Website"
     },
     {
      "kind": "separator",
@@ -250514,7 +250514,7 @@
      "properties": {
       "type": "FUND"
      },
-     "text": "Donate to Blender"
+     "text": "Donate to Melyth"
     },
     {
      "kind": "separator",
@@ -250554,7 +250554,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "startup/bl_operators/wm.py",
+   "file": "startup/mel_operators/wm.py",
    "items": [
     {
      "kind": "separator",
@@ -250567,7 +250567,7 @@
     {
      "kind": "label",
      "line": 3541,
-     "text": "Blender is free software"
+     "text": "Melyth is free software"
     },
     {
      "kind": "label",
@@ -250631,7 +250631,7 @@
      "properties": {
       "url": "https://store.blender.org"
      },
-     "text": "Blender Store"
+     "text": "Melyth Store"
     },
     {
      "icon": "URL",
@@ -250642,7 +250642,7 @@
      "properties": {
       "type": "BLENDER"
      },
-     "text": "Blender Website"
+     "text": "Melyth Website"
     }
    ],
    "kind": "Menu",
@@ -250663,7 +250663,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "startup/bl_operators/wm.py",
+   "file": "startup/mel_operators/wm.py",
    "items": [
     {
      "branch": [
@@ -270074,7 +270074,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/asset/intern/asset_shelf.cc",
+   "file": "source/melyth/editors/asset/intern/asset_shelf.cc",
    "items": [],
    "kind": "Header",
    "label": null,
@@ -270094,7 +270094,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/asset/intern/asset_shelf_catalog_selector.cc",
+   "file": "source/melyth/editors/asset/intern/asset_shelf_catalog_selector.cc",
    "items": [],
    "kind": "Panel",
    "label": "Catalog Selector",
@@ -270114,7 +270114,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/asset/intern/asset_shelf_popover.cc",
+   "file": "source/melyth/editors/asset/intern/asset_shelf_popover.cc",
    "items": [
     {
      "expand": false,
@@ -270147,7 +270147,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_clip/clip_buttons.cc",
+   "file": "source/melyth/editors/space_clip/clip_buttons.cc",
    "items": [],
    "kind": "Panel",
    "label": "Metadata",
@@ -270169,7 +270169,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/object/object_collection.cc",
+   "file": "source/melyth/editors/object/object_collection.cc",
    "items": [],
    "kind": "Menu",
    "label": "Add Exporter",
@@ -270189,7 +270189,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/object/object_collection.cc",
+   "file": "source/melyth/editors/object/object_collection.cc",
    "items": [],
    "kind": "Menu",
    "label": "Add Importer",
@@ -270209,7 +270209,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_file/file_ops.cc",
+   "file": "source/melyth/editors/space_file/file_ops.cc",
    "items": [],
    "kind": "Menu",
    "label": "External",
@@ -270229,7 +270229,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_file/file_panels.cc",
+   "file": "source/melyth/editors/space_file/file_panels.cc",
    "items": [
     {
      "expand": false,
@@ -270295,7 +270295,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_file/file_panels.cc",
+   "file": "source/melyth/editors/space_file/file_panels.cc",
    "items": [],
    "kind": "Panel",
    "label": "Execute Buttons",
@@ -270317,7 +270317,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_file/file_panels.cc",
+   "file": "source/melyth/editors/space_file/file_panels.cc",
    "items": [],
    "kind": "Panel",
    "label": "Operator",
@@ -270339,7 +270339,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/geometry/node_group_operator.cc",
+   "file": "source/melyth/editors/geometry/node_group_operator.cc",
    "items": [],
    "kind": "Menu",
    "label": null,
@@ -270361,7 +270361,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/geometry/node_group_operator.cc",
+   "file": "source/melyth/editors/geometry/node_group_operator.cc",
    "items": [],
    "kind": "Menu",
    "label": null,
@@ -270383,7 +270383,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_graph/graph_buttons.cc",
+   "file": "source/melyth/editors/space_graph/graph_buttons.cc",
    "items": [],
    "kind": "Panel",
    "label": "Driven Property",
@@ -270403,7 +270403,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_graph/graph_buttons.cc",
+   "file": "source/melyth/editors/space_graph/graph_buttons.cc",
    "items": [],
    "kind": "Panel",
    "label": "Driver",
@@ -270423,7 +270423,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_graph/graph_buttons.cc",
+   "file": "source/melyth/editors/space_graph/graph_buttons.cc",
    "items": [
     {
      "kind": "label",
@@ -270465,7 +270465,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_graph/graph_buttons.cc",
+   "file": "source/melyth/editors/space_graph/graph_buttons.cc",
    "items": [
     {
      "kind": "label",
@@ -270577,7 +270577,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_graph/graph_buttons.cc",
+   "file": "source/melyth/editors/space_graph/graph_buttons.cc",
    "items": [
     {
      "id": "graph.fmodifier_copy",
@@ -270616,7 +270616,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_graph/graph_buttons.cc",
+   "file": "source/melyth/editors/space_graph/graph_buttons.cc",
    "items": [
     {
      "expand": false,
@@ -270737,7 +270737,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_graph/graph_buttons.cc",
+   "file": "source/melyth/editors/space_graph/graph_buttons.cc",
    "items": [
     {
      "expand": false,
@@ -270816,7 +270816,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_image/image_buttons.cc",
+   "file": "source/melyth/editors/space_image/image_buttons.cc",
    "items": [],
    "kind": "Panel",
    "label": "Metadata",
@@ -270838,7 +270838,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/uvedit/uvedit_buttons.cc",
+   "file": "source/melyth/editors/uvedit/uvedit_buttons.cc",
    "items": [],
    "kind": "Panel",
    "label": "UV Vertex",
@@ -270858,7 +270858,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_nla/nla_buttons.cc",
+   "file": "source/melyth/editors/space_nla/nla_buttons.cc",
    "items": [
     {
      "expand": false,
@@ -270974,7 +270974,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_nla/nla_buttons.cc",
+   "file": "source/melyth/editors/space_nla/nla_buttons.cc",
    "items": [
     {
      "expand": false,
@@ -271024,7 +271024,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_nla/nla_buttons.cc",
+   "file": "source/melyth/editors/space_nla/nla_buttons.cc",
    "items": [
     {
      "kind": "label",
@@ -271138,7 +271138,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_nla/nla_buttons.cc",
+   "file": "source/melyth/editors/space_nla/nla_buttons.cc",
    "items": [
     {
      "expand": false,
@@ -271188,7 +271188,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_nla/nla_buttons.cc",
+   "file": "source/melyth/editors/space_nla/nla_buttons.cc",
    "items": [
     {
      "id": "nla.fmodifier_copy",
@@ -271227,7 +271227,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_nla/nla_buttons.cc",
+   "file": "source/melyth/editors/space_nla/nla_buttons.cc",
    "items": [
     {
      "expand": false,
@@ -271490,7 +271490,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_nla/nla_buttons.cc",
+   "file": "source/melyth/editors/space_nla/nla_buttons.cc",
    "items": [
     {
      "kind": "label",
@@ -271542,7 +271542,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_node/add_menu_assets.cc",
+   "file": "source/melyth/editors/space_node/add_menu_assets.cc",
    "items": [],
    "kind": "Menu",
    "label": null,
@@ -271562,7 +271562,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_node/add_menu_assets.cc",
+   "file": "source/melyth/editors/space_node/add_menu_assets.cc",
    "items": [],
    "kind": "Menu",
    "label": null,
@@ -271584,7 +271584,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_node/add_menu_assets.cc",
+   "file": "source/melyth/editors/space_node/add_menu_assets.cc",
    "items": [],
    "kind": "Menu",
    "label": null,
@@ -271604,7 +271604,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_node/add_menu_assets.cc",
+   "file": "source/melyth/editors/space_node/add_menu_assets.cc",
    "items": [],
    "kind": "Menu",
    "label": null,
@@ -271626,7 +271626,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_node/node_tree_interface_ui.cc",
+   "file": "source/melyth/editors/space_node/node_tree_interface_ui.cc",
    "items": [],
    "kind": "Panel",
    "label": "Group Sockets",
@@ -271646,7 +271646,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/object/add_modifier_assets.cc",
+   "file": "source/melyth/editors/object/add_modifier_assets.cc",
    "items": [],
    "kind": "Menu",
    "label": null,
@@ -271668,7 +271668,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/object/add_modifier_assets.cc",
+   "file": "source/melyth/editors/object/add_modifier_assets.cc",
    "items": [],
    "kind": "Menu",
    "label": null,
@@ -271688,7 +271688,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/object/object_edit.cc",
+   "file": "source/melyth/editors/object/object_edit.cc",
    "items": [],
    "kind": "Menu",
    "label": "Link to Collection",
@@ -271710,7 +271710,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/object/object_edit.cc",
+   "file": "source/melyth/editors/object/object_edit.cc",
    "items": [],
    "kind": "Menu",
    "label": "Link to Collection Recursive",
@@ -271732,7 +271732,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/object/add_modifier_assets.cc",
+   "file": "source/melyth/editors/object/add_modifier_assets.cc",
    "items": [],
    "kind": "Menu",
    "label": null,
@@ -271754,7 +271754,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/object/object_edit.cc",
+   "file": "source/melyth/editors/object/object_edit.cc",
    "items": [],
    "kind": "Menu",
    "label": "Move to Collection",
@@ -271776,7 +271776,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/object/object_edit.cc",
+   "file": "source/melyth/editors/object/object_edit.cc",
    "items": [],
    "kind": "Menu",
    "label": "Move to Collection Recursive",
@@ -271798,7 +271798,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/interface/regions/interface_region_hud.cc",
+   "file": "source/melyth/editors/interface/regions/interface_region_hud.cc",
    "items": [],
    "kind": "Panel",
    "label": "Redo",
@@ -271820,7 +271820,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_buttons/buttons_context.cc",
+   "file": "source/melyth/editors/space_buttons/buttons_context.cc",
    "items": [
     {
      "kind": "label",
@@ -271848,7 +271848,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/screen/screen_user_menu.cc",
+   "file": "source/melyth/editors/screen/screen_user_menu.cc",
    "items": [],
    "kind": "Menu",
    "label": "Quick Favorites",
@@ -271868,7 +271868,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_sequencer/sequencer_add_modifier_assets.cc",
+   "file": "source/melyth/editors/space_sequencer/sequencer_add_modifier_assets.cc",
    "items": [],
    "kind": "Menu",
    "label": null,
@@ -271890,7 +271890,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_sequencer/sequencer_add_modifier_assets.cc",
+   "file": "source/melyth/editors/space_sequencer/sequencer_add_modifier_assets.cc",
    "items": [],
    "kind": "Menu",
    "label": null,
@@ -271910,7 +271910,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_sequencer/sequencer_add_menu_scene.cc",
+   "file": "source/melyth/editors/space_sequencer/sequencer_add_menu_scene.cc",
    "items": [],
    "kind": "Menu",
    "label": null,
@@ -271930,7 +271930,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_sequencer/sequencer_add_modifier_assets.cc",
+   "file": "source/melyth/editors/space_sequencer/sequencer_add_modifier_assets.cc",
    "items": [],
    "kind": "Menu",
    "label": null,
@@ -271952,7 +271952,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_sequencer/sequencer_add_menu_scene.cc",
+   "file": "source/melyth/editors/space_sequencer/sequencer_add_menu_scene.cc",
    "items": [],
    "kind": "Menu",
    "label": null,
@@ -271974,7 +271974,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_sequencer/sequencer_add_menu_scene.cc",
+   "file": "source/melyth/editors/space_sequencer/sequencer_add_menu_scene.cc",
    "items": [],
    "kind": "Menu",
    "label": null,
@@ -271996,7 +271996,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_sequencer/sequencer_buttons.cc",
+   "file": "source/melyth/editors/space_sequencer/sequencer_buttons.cc",
    "items": [],
    "kind": "Panel",
    "label": "Metadata",
@@ -272016,7 +272016,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_spreadsheet/spreadsheet_panels.cc",
+   "file": "source/melyth/editors/space_spreadsheet/spreadsheet_panels.cc",
    "items": [],
    "kind": "Panel",
    "label": "Data Set",
@@ -272038,7 +272038,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_spreadsheet/spreadsheet_row_filter_ui.cc",
+   "file": "source/melyth/editors/space_spreadsheet/spreadsheet_row_filter_ui.cc",
    "items": [
     {
      "kind": "separator",
@@ -272598,7 +272598,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_spreadsheet/spreadsheet_row_filter_ui.cc",
+   "file": "source/melyth/editors/space_spreadsheet/spreadsheet_row_filter_ui.cc",
    "items": [
     {
      "id": "spreadsheet.add_row_filter_rule",
@@ -272629,7 +272629,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_topbar/space_topbar.cc",
+   "file": "source/melyth/editors/space_topbar/space_topbar.cc",
    "items": [],
    "kind": "Menu",
    "label": "Open Recent",
@@ -272649,7 +272649,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_topbar/space_topbar.cc",
+   "file": "source/melyth/editors/space_topbar/space_topbar.cc",
    "items": [],
    "kind": "Menu",
    "label": "Undo History",
@@ -272669,7 +272669,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/interface/interface_ops_color.cc",
+   "file": "source/melyth/editors/interface/interface_ops_color.cc",
    "items": [],
    "kind": "Menu",
    "label": null,
@@ -272691,7 +272691,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/interface/interface_ops.cc",
+   "file": "source/melyth/editors/interface/interface_ops.cc",
    "items": [],
    "kind": "Menu",
    "label": "Library Override",
@@ -272711,7 +272711,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_userpref/userpref_panels.cc",
+   "file": "source/melyth/editors/space_userpref/userpref_panels.cc",
    "items": [],
    "kind": "Panel",
    "label": "Asset Libraries",
@@ -272731,7 +272731,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_view3d/view3d_buttons.cc",
+   "file": "source/melyth/editors/space_view3d/view3d_buttons.cc",
    "items": [
     {
      "kind": "label",
@@ -272757,7 +272757,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_view3d/view3d_buttons.cc",
+   "file": "source/melyth/editors/space_view3d/view3d_buttons.cc",
    "items": [],
    "kind": "Panel",
    "label": "Transform",
@@ -272777,7 +272777,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/space_view3d/view3d_buttons.cc",
+   "file": "source/melyth/editors/space_view3d/view3d_buttons.cc",
    "items": [],
    "kind": "Panel",
    "label": "Vertex Weights",
@@ -272797,7 +272797,7 @@
    "context": null,
    "engine_poll": false,
    "engines": [],
-   "file": "source/blender/editors/screen/workspace_edit.cc",
+   "file": "source/melyth/editors/screen/workspace_edit.cc",
    "items": [],
    "kind": "Menu",
    "label": "Add Workspace",

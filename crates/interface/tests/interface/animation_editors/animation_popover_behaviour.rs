@@ -249,14 +249,14 @@ fn a_header_popover_draws_the_reference_s_chevron_pair_and_no_disclosure_icon() 
     assert!(
         !icons.contains(&"DOWNARROW_HLT"),
         "ICON_DOWNARROW_HLT is the panel disclosure icon alone \
-         (blender/source/blender/editors/interface/interface_layout.cc:5021, \
-         blender/source/blender/editors/interface/interface_panel.cc:1151): {icons:?}"
+         (melyth/source/melyth/editors/interface/interface_layout.cc:5021, \
+         melyth/source/melyth/editors/interface/interface_panel.cc:1151): {icons:?}"
     );
     assert!(
         chevrons > 0,
         "an icon-less forced menu draws shape_preset_trias_from_rect_menu pairs \
-         (blender/source/blender/editors/interface/interface_layout.cc:2966-2998, \
-         blender/source/blender/editors/interface/interface_widgets.cc:4160-4186)"
+         (melyth/source/melyth/editors/interface/interface_layout.cc:2966-2998, \
+         melyth/source/melyth/editors/interface/interface_widgets.cc:4160-4186)"
     );
 
     Ok(())

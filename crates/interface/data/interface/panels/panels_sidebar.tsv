@@ -734,13 +734,13 @@ node	body	0			operator	gpencil.annotation_active_frame_delete	Delete Active Fram
 panel	sidebar.node.node	NODE_PT_active_node_generic	Node		0	0	when context.active_node	
 node	body	0			property	property.name	Node.name	Name	text	Scene	
 node	body	0			property	property.label	Node.label	Label	text		
-node	body	0	when		active	Node.bl_idname != "NodeReroute"
+node	body	0	when		active	Node.mel_idname != "NodeReroute"
 node	body	1			property	property.use_custom_color	Node.use_custom_color	Custom Color	toggle	0	
 node	body	0	when		active	Node.use_custom_color
-node	body	1	when		active	Node.bl_idname != "NodeReroute"
+node	body	1	when		active	Node.mel_idname != "NodeReroute"
 node	body	2			property	property.color	Node.color	Color	number	0.051|0.051|0.051	
 node	body	0	when		active	Node.use_custom_color
-node	body	1	when		active	Node.bl_idname != "NodeReroute"
+node	body	1	when		active	Node.mel_idname != "NodeReroute"
 node	body	2			submenu	NODE_MT_node_color_context_menu	Node Color Specials	DOWNARROW_HLT	
 node	body	0			property	property.show_options	Node.show_options	Show Options	toggle	0	
 node	body	0			property	property.mute	Node.mute	Mute	toggle	0	

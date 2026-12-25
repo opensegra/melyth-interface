@@ -6,6 +6,7 @@ use crate::popup::tooltip_timing::{TooltipPass, TooltipResting, TooltipTiming};
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::screen::screen_reply::TooltipPopupRequest;
+use crate::screen::silent_control_words::words_of_silent_control;
 
 pub struct HoveredControl {
     pub area: i64,
@@ -16,10 +17,11 @@ pub struct HoveredControl {
 pub fn hovered_control_of(area: i64, target: &HitTarget) -> Option<HoveredControl> {
     let said = target.tooltip.as_deref().map(str::trim).filter(|text| !text.is_empty());
     let label = target.label.as_deref().map(str::trim).filter(|text| !text.is_empty());
+    let is_silent = said.is_none() && label.is_none();
+    let recorded = if is_silent { Some(words_of_silent_control(target)?) } else { None };
 
-    if said.is_none() && label.is_none() {
-        return None;
-    }
+    let label = label.or(recorded.as_ref().map(|words| words.label.as_str()));
+    let said = said.or(recorded.as_ref().and_then(|words| words.description.as_deref()));
 
     let spec = TooltipSpec {
         control_id: target.control_id.clone(),

@@ -54,8 +54,8 @@ mod tests {
             OPERATOR_PAD.padded_width_points(20.0, true, false, 40.9),
             70.0,
             "text_icon_width_ex adds fontstyle_string_width_with_block_aspect, which truncates BLF_width, to \
-             ceilf(unit_x * margin) (blender/source/blender/editors/interface/interface_layout.cc:452-454, \
-             blender/source/blender/editors/interface/interface_style.cc:459-467)"
+             ceilf(unit_x * margin) (melyth/source/melyth/editors/interface/interface_layout.cc:452-454, \
+             melyth/source/melyth/editors/interface/interface_style.cc:459-467)"
         );
         assert_eq!(OPERATOR_PAD.padded_width_points(20.0, true, false, 41.0), 71.0);
     }
@@ -69,7 +69,7 @@ mod tests {
             POPOVER_PAD.padded_width_points(20.0, true, false, 40.0),
             65.0,
             "text_pad_compact is {{1.25, 0.35}} and a header popover with no icon keeps it, so 40 + ceil(1.25 * 20) \
-             (blender/source/blender/editors/interface/interface_layout.cc:415, :2965-2976)"
+             (melyth/source/melyth/editors/interface/interface_layout.cc:415, :2965-2976)"
         );
         assert_eq!(ICON_MENU_PAD.padded_width_points(20.0, true, true, 40.0), 84.0);
         assert_eq!(LABEL_PAD.padded_width_points(20.0, true, false, 40.0), 45.0);

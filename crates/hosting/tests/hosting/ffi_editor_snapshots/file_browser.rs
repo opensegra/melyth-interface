@@ -262,7 +262,7 @@ fn a_library_browsing_select_lists_library_files_and_folders_only() {
 
     assert!(
         listed.contains(&library_name),
-        "wm_files_link.cc:485-491 asks for FILE_TYPE_FOLDER | FILE_TYPE_BLENDER | FILE_TYPE_BLENDERLIB, so a library \
+        "wm_files_link.cc:485-491 asks for FILE_TYPE_FOLDER | FILE_TYPE_MELYTH | FILE_TYPE_MELYTHLIB, so a library \
          file is listed"
     );
     assert!(

@@ -14,18 +14,23 @@ use melyth_render::renderer_core_viewport_new::gpu::shared_context;
 use melyth_screen_values::editor_area_state::workspace_layout_store::WorkspaceLayoutStore;
 use melyth_screen_values::workspace::Workspace;
 use objc2::MainThreadMarker;
-use objc2_app_kit::{NSApplication, NSEvent, NSEventMask};
-use objc2_foundation::{NSDate, NSDefaultRunLoopMode, NSRunLoop, NSRunLoopCommonModes, NSTimer};
+use objc2_app_kit::{NSApplication, NSApplicationWillTerminateNotification, NSEvent, NSEventMask};
+use objc2_foundation::{
+    NSDate, NSDefaultRunLoopMode, NSNotification, NSNotificationCenter, NSRunLoop, NSRunLoopCommonModes, NSTimer,
+};
 
 use crate::host_chrome::chrome_of;
 use crate::host_error::HostError;
 use crate::host_facts::facts_of;
 use crate::host_menu_bar::placed_main_menu_bar;
+use crate::host_quit_requests::HostQuitRequests;
 use crate::host_region_events::region_events_at;
 use crate::host_turn::HostTurn;
 use crate::host_viewport_layers::ViewportLayers;
 use crate::host_window::HostWindow;
 use crate::interface_session::InterfaceSession;
+use crate::interface_session::session_recovery::recovery_folder;
+use crate::interface_style::{icon_sets_folder, install_icon_sets_in};
 use melyth_actions::keymap::shortcut::ModifierFlags;
 use melyth_engine::part_workers::prepare_parts_off_thread;
 
@@ -37,9 +42,13 @@ const FRAME_SECONDS: f64 = 1.0 / 60.0;
 const WINDOW_POINTS_ARGUMENT: &str = "-windowPoints";
 
 pub fn shown_workspaces() -> Vec<(String, ScreenAreaTree, bool)> {
+    workspace_screens(Workspace::blender())
+}
+
+pub fn workspace_screens(workspaces: &[Workspace]) -> Vec<(String, ScreenAreaTree, bool)> {
     let store = WorkspaceLayoutStore::default();
 
-    Workspace::blender()
+    workspaces
         .iter()
         .filter_map(|workspace| {
             let layout = workspace.default_layout.as_ref()?;
@@ -83,6 +92,7 @@ pub fn opened_window(seconds: Option<f64>) -> Result<(), HostError> {
         asked_height_points,
         PIXELS_PER_POINT,
     )?;
+    let _quit_requests = HostQuitRequests::answering(&application, window.native_window(), main);
     let (width_points, height_points) = window.size_points();
     let context = shared_context().ok_or(HostError::NoGpu)?;
     let target = wgpu::SurfaceTargetUnsafe::CoreAnimationLayer(window.layer_pointer());
@@ -101,12 +111,19 @@ pub fn opened_window(seconds: Option<f64>) -> Result<(), HostError> {
 
     let mut session = InterfaceSession::started(surface, width_points, height_points, PIXELS_PER_POINT)?;
 
-    let workspaces = shown_workspaces();
-
-    for (id, layout, uses_inspector) in &workspaces {
-        session.adopt_workspace(id, layout.clone(), *uses_inspector);
+    if let Some(folder) = icon_sets_folder() {
+        for refusal in install_icon_sets_in(&folder) {
+            println!("{refusal}");
+        }
     }
 
+    if let Some(folder) = recovery_folder() {
+        session.keep_recovery_files_in(&folder);
+    }
+
+    session.open_with_chosen_interface(&std::env::args().collect::<Vec<String>>())?;
+
+    let workspaces = workspace_screens(session.interface_style().workspaces());
     let opened = workspaces.first().map_or("layout", |(id, _, _)| id.as_str()).to_owned();
 
     session.show_workspace(&opened, None);
@@ -125,7 +142,7 @@ pub fn opened_window(seconds: Option<f64>) -> Result<(), HostError> {
     let held = ModifierFlags::NONE;
 
     session.set_facts(facts_of(
-        Workspace::blender(),
+        session.interface_style().workspaces(),
         (session.hovered_family(), session.pointer_place()),
         session.shown_viewport_mode(),
         session.active_tool().as_deref(),
@@ -172,6 +189,21 @@ pub fn opened_window(seconds: Option<f64>) -> Result<(), HostError> {
 
     unsafe { NSRunLoop::currentRunLoop().addTimer_forMode(&timer, NSRunLoopCommonModes) };
 
+    let quitting = Rc::clone(&turn);
+    let kept = RcBlock::new(move |_note: NonNull<NSNotification>| {
+        if let Ok(mut turn) = quitting.try_borrow_mut() {
+            turn.keep_session_on_quit();
+        }
+    });
+    let quit_observer = unsafe {
+        NSNotificationCenter::defaultCenter().addObserverForName_object_queue_usingBlock(
+            Some(NSApplicationWillTerminateNotification),
+            None,
+            None,
+            &kept,
+        )
+    };
+
     loop {
         let waiting = match (turn.borrow().needs_paint(), turn.borrow().waits_for_a_frame()) {
             (true, _) => NSDate::distantPast(),
@@ -209,6 +241,8 @@ pub fn opened_window(seconds: Option<f64>) -> Result<(), HostError> {
     }
 
     timer.invalidate();
+    unsafe { NSNotificationCenter::defaultCenter().removeObserver(quit_observer.as_ref()) };
+    turn.borrow_mut().keep_session_on_quit();
     println!("painted {} frames in {:.1} s", turn.borrow().painted_frames(), opened.elapsed().as_secs_f64());
 
     Ok(())

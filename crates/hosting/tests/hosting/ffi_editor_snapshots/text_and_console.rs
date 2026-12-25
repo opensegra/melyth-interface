@@ -237,7 +237,7 @@ fn typing_in_the_body_edits_the_engines_text_and_each_insert_is_one_undo_step() 
     assert_eq!(
         performed(&mut melyth, &mut region, &RegionEvent::TextTyped { text: "def main():".to_owned() }),
         vec!["text.insert:def main():"],
-        "blender_default.py:3070 binds typing to text.insert"
+        "melyth_default.py:3070 binds typing to text.insert"
     );
     performed(&mut melyth, &mut region, &pressed_key("return", KeyModifiers::default()));
     performed(&mut melyth, &mut region, &RegionEvent::TextTyped { text: "pass".to_owned() });

@@ -47,20 +47,20 @@ mod tests {
     fn the_playhead_takes_the_reference_s_own_box_margin_and_stalk() {
         assert_eq!(
             PLAYHEAD_BOX_MARGIN_POINTS, 2.0,
-            "box_margin = 2.0f * UI_SCALE_FAC (blender/source/blender/editors/animation/time_scrub_ui.cc:113)"
+            "box_margin = 2.0f * UI_SCALE_FAC (melyth/source/melyth/editors/animation/time_scrub_ui.cc:113)"
         );
         assert_eq!(
             PLAYHEAD_SHADOW_POINTS, 1.0,
-            "shadow_width = UI_SCALE_FAC (blender/source/blender/editors/animation/time_scrub_ui.cc:114)"
+            "shadow_width = UI_SCALE_FAC (melyth/source/melyth/editors/animation/time_scrub_ui.cc:114)"
         );
         assert_eq!(
             PLAYHEAD_STALK_POINTS, 3.0,
-            "2 * U.pixelsize + 1 of fill (blender/source/blender/editors/animation/time_scrub_ui.cc:152-160)"
+            "2 * U.pixelsize + 1 of fill (melyth/source/melyth/editors/animation/time_scrub_ui.cc:152-160)"
         );
         assert_eq!(
             playhead_stalk_shadow_width_points(),
             5.0,
-            "the fill plus a shadow each side (blender/source/blender/editors/animation/time_scrub_ui.cc:152-165)"
+            "the fill plus a shadow each side (melyth/source/melyth/editors/animation/time_scrub_ui.cc:152-165)"
         );
     }
 

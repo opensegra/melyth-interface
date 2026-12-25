@@ -54,7 +54,7 @@ pub fn property_cell(engine: &EngineSnapshot, path: &str, label: &str) -> Option
     Some(RowValue { shown: cell, settable, tooltip })
 }
 
-fn titled_words(segment: &str) -> String {
+pub fn titled_words(segment: &str) -> String {
     segment
         .split('_')
         .filter(|word| !word.is_empty())

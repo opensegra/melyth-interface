@@ -313,8 +313,8 @@ mod tests {
         assert!(
             (ROTATION_ANGLE_RADIANS.to_degrees() - 15.0).abs() < 1e-4,
             "view_orbit and view_roll fall back to U.pad_rot_angle, 15 degrees by default \
-             (blender/source/blender/editors/space_view3d/view3d_navigate_view_orbit.cc:53, \
-             blender/source/blender/blenloader/intern/versioning_userdef.cc:845)"
+             (melyth/source/melyth/editors/space_view3d/view3d_navigate_view_orbit.cc:53, \
+             melyth/source/melyth/blenloader/intern/versioning_userdef.cc:845)"
         );
     }
 

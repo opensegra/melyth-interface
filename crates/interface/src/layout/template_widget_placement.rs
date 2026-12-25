@@ -9,6 +9,8 @@ use crate::layout::layout_pass::{BoxPaint, HitSpec, LayoutPass};
 use crate::layout::widget_identity::widget_id_of;
 use crate::panels::scope_shape::{ScopeCurve, ScopeShape};
 
+const RAMP_TOOLTIP: &str = "Drag a stop to move it along the ramp";
+const CURVE_TOOLTIP: &str = "Drag a point to shape the curve";
 const RAMP_SLICES: usize = 64;
 const RAMP_MARKER_POINTS: f32 = 5.0;
 const CURVE_POINT_POINTS: f32 = 3.0;
@@ -197,7 +199,7 @@ impl LayoutPass<'_> {
             }));
         }
 
-        self.push_area_hit(ramp.control_id, rect, ramp.enabled);
+        self.push_area_hit(ramp.control_id, RAMP_TOOLTIP, rect, ramp.enabled);
     }
 
     pub fn paint_curve_mapping(&mut self, curve: &CurveWidget<'_>, rect: PointRect) {
@@ -273,16 +275,16 @@ impl LayoutPass<'_> {
             }
         }
 
-        self.push_area_hit(curve.control_id, rect, curve.enabled);
+        self.push_area_hit(curve.control_id, CURVE_TOOLTIP, rect, curve.enabled);
     }
 
-    fn push_area_hit(&mut self, control_id: &str, rect: PointRect, enabled: bool) {
+    fn push_area_hit(&mut self, control_id: &str, tooltip: &str, rect: PointRect, enabled: bool) {
         self.push_hit(HitSpec {
             rect,
             widget: widget_id_of(control_id),
             kind: WidgetKind::Button,
             control_id,
-            tooltip: "",
+            tooltip,
             action: HitAction::DragArea { control_id: control_id.to_owned() },
             enabled,
         });

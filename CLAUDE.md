@@ -47,7 +47,7 @@ folders sit side by side.
    tests, split into one slice per part (D-11970). A worse measurement is fixed before new work.
 2. **Architecture:** every line is placed by `apps/melyth/docs/architecture/TARGET-ARCHITECTURE.md`, in
    its working form, `.claude/rules/architecture.md`.
-3. **The reference is a specification only.** Read its source from `../blender` (`MELYTH_REFERENCE`) and
+3. **The reference is a specification only.** Read its source from `../melyth` (`MELYTH_REFERENCE`) and
    its behaviour from the record: operators in `../melyth-engine/crates/engine/reference-record/`, the interface in
    `apps/melyth/reference/record/` (D-21916). Never connect, copy, mirror or rebuild it in the repository.
 4. **The newest decision of the person wins.** Record it in the owning rule file and a decision entry the
