@@ -9123,6 +9123,9 @@ Melyth interface: 38 modules as one library
 | `ActiveToolState::change_placement` | method | crates/interface/src/view_state/active_tool_state.rs |
 | `ActiveToolState::change_drag_tool` | method | crates/interface/src/view_state/active_tool_state.rs |
 | `ERASER_RADIUS_KEY` | const | crates/interface/src/view_state/annotate_options.rs |
+| `ERASER_RADIUS_PREFERENCE` | const | crates/interface/src/view_state/annotate_options.rs |
+| `ANNOTATE_PREFERENCES` | static | crates/interface/src/view_state/annotate_options.rs |
+| `annotate_setting_of` | fn | crates/interface/src/view_state/annotate_options.rs |
 | `annotate_options_of` | fn | crates/interface/src/view_state/annotate_options.rs |
 | `ALL_LIBRARIES` | const | crates/interface/src/view_state/asset_browser_view_state.rs |
 | `ALL_CATALOGUES` | const | crates/interface/src/view_state/asset_browser_view_state.rs |
@@ -10572,6 +10575,8 @@ Melyth interface orchestrator: view state and open operations, calling the engin
 | --- | --- | --- |
 | `STANDARD_ERASER_RADIUS_PIXELS` | const | crates/interface-orchestrator/src/annotation_gesture.rs |
 | `LARGEST_ERASER_RADIUS_PIXELS` | const | crates/interface-orchestrator/src/annotation_gesture.rs |
+| `STANDARD_AXIS_STEP_PIXELS` | const | crates/interface-orchestrator/src/annotation_gesture.rs |
+| `STANDARD_STEP_PIXELS` | const | crates/interface-orchestrator/src/annotation_gesture.rs |
 | `STANDARD_STABILIZER_RADIUS_PIXELS` | const | crates/interface-orchestrator/src/annotation_gesture.rs |
 | `STANDARD_STABILIZER_FACTOR` | const | crates/interface-orchestrator/src/annotation_gesture.rs |
 | `AnnotateOptions` | struct | crates/interface-orchestrator/src/annotation_gesture.rs |
