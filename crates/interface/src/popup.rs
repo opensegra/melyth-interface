@@ -2,6 +2,7 @@ pub mod asset_shelf_dock_region;
 pub mod asset_shelf_region;
 pub mod asset_shelf_spec;
 pub mod batch_rename_form;
+pub mod clear_recent_form;
 pub mod colour_picker_region;
 pub mod colour_picker_spec;
 pub mod colour_space;
