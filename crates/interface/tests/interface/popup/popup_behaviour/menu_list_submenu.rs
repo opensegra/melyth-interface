@@ -1,13 +1,13 @@
 use melyth_action_values::operator_connection::OperatorId;
-use melyth_interface_draw::draw_list::DrawItem;
 use melyth_interface::hit_path::region_event::KeyModifiers;
-use melyth_interface::popup::menu_list_region::{LIST_PADDING_POINTS, MENU_SEARCH_CONTROL, SUBMENU_OPEN_SECONDS};
+use melyth_interface::popup::menu_list_region::{LIST_PADDING_POINTS, SUBMENU_OPEN_SECONDS, searched_menu_control};
 use melyth_interface::popup::menu_list_spec::{MenuListSpec, MenuRow, MenuSearchStart, ROW_HEIGHT_POINTS};
 use melyth_interface::popup::popup_geometry::PopupPlacement;
 use melyth_interface::popup::popup_region::PopupRegion;
 use melyth_interface::popup::popup_reply::{PickedValue, PopupId, StackReply};
 use melyth_interface::popup::popup_spec::PopupContent;
 use melyth_interface::popup::popup_stack::PopupStack;
+use melyth_interface_draw::draw_list::DrawItem;
 
 use crate::support::{
     SCREEN_WIDTH_POINTS, TestOutcome, at, key, key_with, load_system_atlas, moved, open_in, pressed, spec_of,
@@ -17,6 +17,8 @@ use crate::support::{
 fn row(key: &str, label: &str) -> MenuRow {
     MenuRow { key: key.to_owned(), label: label.to_owned(), ..MenuRow::default() }
 }
+
+const SEARCHED_MENU: &str = "VIEW3D_MT_add";
 
 fn add_menu() -> MenuListSpec {
     let mut cube = row(OperatorId::MESH_PRIMITIVE_CUBE_ADD.idname(), "Cube");
@@ -209,6 +211,7 @@ fn accelerators_choose_and_typing_starts_the_menu_search() -> TestOutcome {
     let mut by_letters = add_menu();
 
     by_letters.search_start = Some(MenuSearchStart::Letters);
+    by_letters.searched_menu = Some(SEARCHED_MENU.to_owned());
     for shown in &mut by_letters.rows {
         shown.accelerator = None;
     }
@@ -219,16 +222,23 @@ fn accelerators_choose_and_typing_starts_the_menu_search() -> TestOutcome {
     let typed = stack.respond(&key("q"), 0.5, &mut atlas);
 
     assert!(commanded.choices.is_empty());
-    assert_eq!(chosen(&typed), Some((lettered, MENU_SEARCH_CONTROL, &PickedValue::Text("q".to_owned()))));
+    assert_eq!(
+        chosen(&typed),
+        Some((lettered, searched_menu_control(SEARCHED_MENU).as_str(), &PickedValue::Text("q".to_owned())))
+    );
 
     let mut by_space = add_menu();
 
     by_space.search_start = Some(MenuSearchStart::Space);
+    by_space.searched_menu = Some(SEARCHED_MENU.to_owned());
 
     let spaced = open_add(&mut stack, by_space)?;
     let space = stack.respond(&key("space"), 0.5, &mut atlas);
 
-    assert_eq!(chosen(&space), Some((spaced, MENU_SEARCH_CONTROL, &PickedValue::Text(String::new()))));
+    assert_eq!(
+        chosen(&space),
+        Some((spaced, searched_menu_control(SEARCHED_MENU).as_str(), &PickedValue::Text(String::new())))
+    );
 
     Ok(())
 }
