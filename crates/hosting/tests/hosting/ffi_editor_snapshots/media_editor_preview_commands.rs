@@ -24,7 +24,6 @@ use melyth_interface::media_editors::melyth_media_editors_snapshot::media_editor
 use melyth_interface::media_editors::melyth_media_editors_snapshot::parse_sequencer_preview_action;
 use melyth_interface::panels::panel_row::PanelRow;
 use melyth_screen_values::screen_layout::other_editor::OtherEditor;
-use melyth_video_editing_core::sequencer_strip_core::sequence_editor::SequenceEditorRules;
 
 fn with_a_sequencer() -> MelythEngine {
     connect_application_engine().unwrap_or_else(|error| panic!("the contract matches the engine: {error}"));

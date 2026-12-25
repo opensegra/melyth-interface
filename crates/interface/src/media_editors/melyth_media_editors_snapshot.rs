@@ -7,9 +7,7 @@ use crate::media_editors::melyth_media_editors_clip_commands::clip_header_action
 use crate::media_editors::melyth_media_editors_clip_content::{clip_canvas_of, shown_view};
 use crate::media_editors::melyth_media_editors_poll_reads::{ClipPollFacts, MediaPollFacts, SequencerPollFacts};
 use crate::media_editors::melyth_media_editors_preview_content::{preview_content_of, sequencer_view_shown};
-use crate::media_editors::melyth_media_editors_sequencer_content::{
-    drawn_channels, drawn_strips, sequence_editor_of, strip_named_by_id,
-};
+use crate::media_editors::melyth_media_editors_sequencer_content::{drawn_channels, drawn_strips, strip_named_by_id};
 use crate::media_editors::melyth_media_editors_sidebar::{
     clip_sidebar_tabs, sequencer_sidebar_tabs, shows_the_editors_clip,
 };
@@ -29,7 +27,7 @@ use melyth_actions::actions_sequencer::sequencer_text_action::SequencerTextActio
 use melyth_actions::data::DataAction;
 use melyth_actions::operator_ids::Action;
 use melyth_foundation::data_block_store::Store;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_screen_values::screen_layout::other_editor::OtherEditor;
 
@@ -58,28 +56,28 @@ pub fn tool_icon_of(title: &str) -> &'static str {
 pub fn preview_region_shown(engine: &EngineSnapshot, editor: OtherEditor) -> bool {
     match editor {
         OtherEditor::Clip => {
-            matches!(engine.view().clip_editor.view_type, ClipEditorViewType::Graph | ClipEditorViewType::DopeSheet)
+            matches!(engine.clip_editor().view_type, ClipEditorViewType::Graph | ClipEditorViewType::DopeSheet)
         }
-        _ => sequence_editor_of(engine).map_or_else(Default::default, |editor| editor.view).view_type.shows_preview(),
+        _ => engine.sequence_editor().map_or_else(Default::default, |editor| editor.view).view_type.shows_preview(),
     }
 }
 
 pub fn header_shown_of(engine: &EngineSnapshot, editor: OtherEditor) -> MediaHeaderShown {
-    let view = sequence_editor_of(engine).map_or_else(Default::default, |editor| editor.view);
-    let clip_editor = &engine.view().clip_editor;
+    let view = engine.sequence_editor().map_or_else(Default::default, |editor| editor.view);
+    let clip_editor = engine.clip_editor();
 
     MediaHeaderShown {
         arrives: editor.arrives().to_owned(),
-        has_a_sequencer_scene: engine.project().active_scene().is_some_and(|scene| scene.sequence_editor.is_some()),
+        has_a_sequencer_scene: engine.sequence_editor().is_some(),
         shows_markers: view.shows_markers,
-        snaps: engine.project().tool_settings().snap,
+        snaps: engine.tool_settings().snap,
         masks_the_clip: editor == OtherEditor::Clip && clip_editor.mode == ClipEditorMode::Mask,
         clip_view: shown_view(clip_editor.view_type),
     }
 }
 
 pub fn sequencer_view_type_of(engine: &EngineSnapshot) -> SequencerViewType {
-    sequence_editor_of(engine).map_or_else(Default::default, |editor| editor.view.view_type)
+    engine.sequence_editor().map_or_else(Default::default, |editor| editor.view.view_type)
 }
 
 pub fn tools_of(engine: &EngineSnapshot, editor: OtherEditor) -> Vec<ToolButton> {
@@ -108,7 +106,7 @@ pub fn sidebar_tabs_of(engine: &EngineSnapshot, editor: OtherEditor, content: &M
 pub fn media_poll_facts_of(engine: &EngineSnapshot, editor: OtherEditor) -> MediaPollFacts {
     match editor {
         OtherEditor::Clip => {
-            let clip_editor = &engine.view().clip_editor;
+            let clip_editor = engine.clip_editor();
 
             MediaPollFacts::Clip(ClipPollFacts {
                 shows_a_clip: shows_the_editors_clip(engine),
@@ -117,14 +115,14 @@ pub fn media_poll_facts_of(engine: &EngineSnapshot, editor: OtherEditor) -> Medi
             })
         }
         _ => {
-            let shown = sequence_editor_of(engine);
+            let shown = engine.sequence_editor();
             let view = shown.map_or_else(Default::default, |shown| shown.view);
             let active_strip = shown.and_then(|shown| shown.active_strip.and_then(|id| shown.strips.by_id(id)));
 
             MediaPollFacts::Sequencer(SequencerPollFacts {
                 view_type: view.view_type,
                 display_mode: view.display_mode,
-                has_scene: engine.project().active_scene().is_some(),
+                has_scene: engine.active_scene_id().is_some(),
                 has_sequence_editor: shown.is_some(),
                 active_strip: active_strip.map(|strip| strip.kind),
             })
@@ -133,10 +131,8 @@ pub fn media_poll_facts_of(engine: &EngineSnapshot, editor: OtherEditor) -> Medi
 }
 
 pub fn frame_timing_of(engine: &EngineSnapshot) -> FrameTiming {
-    let project = engine.project();
-    let Some(scene) = project.scenes().get(project.active_scene_index()) else { return FrameTiming::default() };
+    let Some(timing) = engine.scene_timing() else { return FrameTiming::default() };
 
-    let timing = &scene.timing;
     let (frame_start, frame_end) = if timing.use_preview_range {
         (timing.preview_start, timing.preview_end)
     } else {
@@ -154,10 +150,10 @@ pub fn frame_timing_of(engine: &EngineSnapshot) -> FrameTiming {
 }
 
 pub fn playback_state_of(engine: &EngineSnapshot) -> PlaybackState {
-    let keyframing = &engine.project().tool_settings().keyframing;
+    let keyframing = &engine.tool_settings().keyframing;
 
     PlaybackState {
-        playing: engine.tools().playback_start.is_some(),
+        playing: engine.is_playing(),
         auto_keying: keyframing.auto_keying,
         snap_playhead: keyframing.snap_playhead,
     }
@@ -168,7 +164,7 @@ pub fn sequencer_content_of(engine: &EngineSnapshot) -> (MediaContent, Option<Co
     let preview = preview_content_of(engine).map(|content| content.shown);
     let timing = frame_timing_of(engine);
     let playback = playback_state_of(engine);
-    let Some(editor) = sequence_editor_of(engine) else {
+    let Some(editor) = engine.sequence_editor() else {
         return (
             MediaContent::Sequencer {
                 timing,
@@ -241,7 +237,7 @@ pub fn sequencer_action_of(engine: &EngineSnapshot, operator: MediaEditorOperato
 
     match operator {
         MediaEditorOperator::SelectStrip { strip, extend } => {
-            let named = strip_named_by_id(sequence_editor_of(engine)?, &strip)?;
+            let named = strip_named_by_id(engine.sequence_editor()?, &strip)?;
 
             select(SequencerSelectAction::Select {
                 strip: Some(named),
@@ -303,21 +299,21 @@ pub fn sequencer_action_of(engine: &EngineSnapshot, operator: MediaEditorOperato
         }
         MediaEditorOperator::ViewGhostBorder { region } => edit(SequencerAction::ViewGhostBorder { region }),
         MediaEditorOperator::ToggleSnapPlayhead => {
-            let mut settings = engine.project().tool_settings().clone();
+            let mut settings = engine.tool_settings().clone();
 
             settings.keyframing.snap_playhead = !settings.keyframing.snap_playhead;
 
             Some(Action::Data(DataAction::SetToolSettings { settings: Box::new(settings) }))
         }
         MediaEditorOperator::ToggleSnapSequencer => {
-            let mut settings = engine.project().tool_settings().clone();
+            let mut settings = engine.tool_settings().clone();
 
             settings.snap = !settings.snap;
 
             Some(Action::Data(DataAction::SetToolSettings { settings: Box::new(settings) }))
         }
         MediaEditorOperator::ToggleShowOverlayFrame => {
-            let editor = sequence_editor_of(engine)?;
+            let editor = engine.sequence_editor()?;
 
             edit(SequencerAction::SetEditorSettings {
                 overlap_mode: None,
@@ -331,7 +327,7 @@ pub fn sequencer_action_of(engine: &EngineSnapshot, operator: MediaEditorOperato
             })
         }
         MediaEditorOperator::ResetOverlayFrame => {
-            let editor = sequence_editor_of(engine)?;
+            let editor = engine.sequence_editor()?;
 
             edit(SequencerAction::SetEditorSettings {
                 overlap_mode: None,

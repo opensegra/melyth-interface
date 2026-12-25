@@ -16,7 +16,6 @@ use melyth_interface::media_editors::media_editor_snapshot::{
 };
 use melyth_interface::media_editors::melyth_media_editors_snapshot::media_editor_snapshot;
 use melyth_screen_values::screen_layout::other_editor::OtherEditor;
-use melyth_video_editing_core::sequencer_strip_core::sequence_editor::SequenceEditorRules;
 
 fn with_two_strips() -> MelythEngine {
     connect_application_engine().unwrap_or_else(|error| panic!("the contract matches the engine: {error}"));

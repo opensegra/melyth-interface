@@ -1,5 +1,5 @@
 use crate::media_editors::media_editor_snapshot::{SequencerStrip, SidebarTab};
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_action_values::video_editing::clip_editor_kinds::{ClipEditorMode, ClipEditorViewType};
 
@@ -23,10 +23,7 @@ fn tabs_of(shown: &[((&str, &str), bool)]) -> Vec<SidebarTab> {
 }
 
 pub fn shows_the_editors_clip(engine: &EngineSnapshot) -> bool {
-    let Some(scene) = engine.project().active_scene() else { return false };
-    let Some(clip) = scene.active_clip else { return false };
-
-    engine.project().movie_clips().contains_id(clip)
+    engine.editors_movie_clip().is_some()
 }
 
 pub fn sequencer_sidebar_tabs(strips: &[SequencerStrip]) -> Vec<SidebarTab> {
@@ -41,10 +38,10 @@ pub fn sequencer_sidebar_tabs(strips: &[SequencerStrip]) -> Vec<SidebarTab> {
 }
 
 pub fn clip_sidebar_tabs(engine: &EngineSnapshot) -> Vec<SidebarTab> {
-    let shows_the_clip_view = engine.view().clip_editor.view_type == ClipEditorViewType::Clip;
+    let shows_the_clip_view = engine.clip_editor().view_type == ClipEditorViewType::Clip;
     let shows_clip = shows_the_editors_clip(engine) && shows_the_clip_view;
-    let tracking = shows_clip && engine.view().clip_editor.mode == ClipEditorMode::Tracking;
-    let masking = shows_clip && engine.view().clip_editor.mode == ClipEditorMode::Mask;
+    let tracking = shows_clip && engine.clip_editor().mode == ClipEditorMode::Tracking;
+    let masking = shows_clip && engine.clip_editor().mode == ClipEditorMode::Mask;
 
     tabs_of(&[
         (CLIP_TRACK_TAB, tracking),

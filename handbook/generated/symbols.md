@@ -2162,6 +2162,8 @@ Melyth interface: 38 modules as one library
 | `system_report_words` | fn | crates/interface/src/app_windows/system_report_words.rs |
 | `MemoryReportParts` | struct | crates/interface/src/app_windows/system_report_words.rs |
 | `memory_statistics_report` | fn | crates/interface/src/app_windows/system_report_words.rs |
+| `HeapReportParts` | struct | crates/interface/src/app_windows/system_report_words.rs |
+| `heap_statistics_report` | fn | crates/interface/src/app_windows/system_report_words.rs |
 | `redraw_timer_report` | fn | crates/interface/src/app_windows/system_report_words.rs |
 | `unused_editor_settings_report` | fn | crates/interface/src/app_windows/system_report_words.rs |
 | `host_report_lines` | fn | crates/interface/src/app_windows/system_report_words.rs |
@@ -4548,7 +4550,6 @@ Melyth interface: 38 modules as one library
 | `clip_header_action` | fn | crates/interface/src/media_editors/melyth_media_editors_clip_commands.rs |
 | `clip_widget_action` | fn | crates/interface/src/media_editors/melyth_media_editors_clip_commands.rs |
 | `ClipPicturePixels` | struct | crates/interface/src/media_editors/melyth_media_editors_clip_content.rs |
-| `editors_clip` | fn | crates/interface/src/media_editors/melyth_media_editors_clip_content.rs |
 | `clip_picture_pixels` | fn | crates/interface/src/media_editors/melyth_media_editors_clip_content.rs |
 | `shown_view` | fn | crates/interface/src/media_editors/melyth_media_editors_clip_content.rs |
 | `clip_canvas_of` | fn | crates/interface/src/media_editors/melyth_media_editors_clip_content.rs |
@@ -4562,7 +4563,6 @@ Melyth interface: 38 modules as one library
 | `PreviewContent` | struct | crates/interface/src/media_editors/melyth_media_editors_preview_content.rs |
 | `preview_content_of` | fn | crates/interface/src/media_editors/melyth_media_editors_preview_content.rs |
 | `sequencer_preview_pixels` | fn | crates/interface/src/media_editors/melyth_media_editors_preview_content.rs |
-| `sequence_editor_of` | fn | crates/interface/src/media_editors/melyth_media_editors_sequencer_content.rs |
 | `drawn_strips` | fn | crates/interface/src/media_editors/melyth_media_editors_sequencer_content.rs |
 | `drawn_channels` | fn | crates/interface/src/media_editors/melyth_media_editors_sequencer_content.rs |
 | `strip_named_by_id` | fn | crates/interface/src/media_editors/melyth_media_editors_sequencer_content.rs |
@@ -6484,6 +6484,20 @@ Melyth interface: 38 modules as one library
 | `popover_arrow_of` | fn | crates/interface/src/popup/popup_stack.rs |
 | `LEAVE_SAFETY_POINTS` | const | crates/interface/src/popup/popup_stack.rs |
 | `LEAVE_SAFETY_TOWARDS_ANCHOR_POINTS` | const | crates/interface/src/popup/popup_stack.rs |
+| `RepositoryAddAnswer` | enum | crates/interface/src/popup/repository_add_form.rs |
+| `RepositoryAddAnswer::ALL` | const | crates/interface/src/popup/repository_add_form.rs |
+| `RepositoryAddAnswer::control_id` | method | crates/interface/src/popup/repository_add_form.rs |
+| `RepositoryAddAnswer::of_control` | method | crates/interface/src/popup/repository_add_form.rs |
+| `RepositoryDraft` | struct | crates/interface/src/popup/repository_add_form.rs |
+| `RepositoryDraft::of` | method | crates/interface/src/popup/repository_add_form.rs |
+| `RepositoryDraft::adopt` | method | crates/interface/src/popup/repository_add_form.rs |
+| `RepositoryDraft::refusal` | method | crates/interface/src/popup/repository_add_form.rs |
+| `RepositoryDraft::action` | method | crates/interface/src/popup/repository_add_form.rs |
+| `RepositoryDraft::form` | method | crates/interface/src/popup/repository_add_form.rs |
+| `RepositoryRemoval` | struct | crates/interface/src/popup/repository_removal.rs |
+| `RepositoryRemoval::of_active` | method | crates/interface/src/popup/repository_removal.rs |
+| `RepositoryRemoval::confirmation` | method | crates/interface/src/popup/repository_removal.rs |
+| `RepositoryRemoval::action` | method | crates/interface/src/popup/repository_removal.rs |
 | `SavePromptAnswer` | enum | crates/interface/src/popup/save_prompt_form.rs |
 | `SavePromptAnswer::ALL` | const | crates/interface/src/popup/save_prompt_form.rs |
 | `SavePromptAnswer::control_id` | method | crates/interface/src/popup/save_prompt_form.rs |
@@ -7425,6 +7439,7 @@ Melyth interface: 38 modules as one library
 | `InterfaceScreen::note_area_read` | method | crates/interface/src/screen/interface_screen/area_readers.rs |
 | `InterfaceScreen::note_readers_changed` | method | crates/interface/src/screen/interface_screen/area_readers.rs |
 | `InterfaceScreen::shown_area_mut` | method | crates/interface/src/screen/interface_screen/area_readers.rs |
+| `InterfaceScreen::kept_settings` | method | crates/interface/src/screen/interface_screen/area_tree_operations.rs |
 | `InterfaceScreen::ran_area_tree_operation` | method | crates/interface/src/screen/interface_screen/area_tree_operations.rs |
 | `InterfaceScreen::is_focus_mode` | method | crates/interface/src/screen/interface_screen/focus_mode.rs |
 | `InterfaceScreen::region_menu_facts` | method | crates/interface/src/screen/interface_screen/region_context.rs |
@@ -7743,6 +7758,8 @@ Melyth interface: 38 modules as one library
 | `corner_zones_of` | fn | crates/interface/src/screen/screen_area_tree.rs |
 | `SplitDirection` | enum | crates/interface/src/screen/screen_area_tree.rs |
 | `ScreenEditor` | enum | crates/interface/src/screen/screen_area_tree.rs |
+| `KeptSettings` | enum | crates/interface/src/screen/screen_area_tree.rs |
+| `ScreenEditor::kept_settings` | method | crates/interface/src/screen/screen_area_tree.rs |
 | `ScreenEditor::is_top_bar` | method | crates/interface/src/screen/screen_area_tree.rs |
 | `ScreenEditor::is_global` | method | crates/interface/src/screen/screen_area_tree.rs |
 | `ScreenEditor::is_file_browser` | method | crates/interface/src/screen/screen_area_tree.rs |
@@ -7796,6 +7813,7 @@ Melyth interface: 38 modules as one library
 | `ScreenState::set_uses_inspector` | method | crates/interface/src/screen/screen_state.rs |
 | `ScreenState::placed_in` | method | crates/interface/src/screen/screen_state.rs |
 | `ScreenState::adopt_tree` | method | crates/interface/src/screen/screen_state.rs |
+| `ScreenState::placed_editors` | method | crates/interface/src/screen/screen_state.rs |
 | `ScreenState::is_maximized` | method | crates/interface/src/screen/screen_state.rs |
 | `ScreenState::edit_tree` | method | crates/interface/src/screen/screen_state.rs |
 | `ScreenState::toggle_maximized` | method | crates/interface/src/screen/screen_state.rs |
@@ -8745,6 +8763,7 @@ Melyth interface: 38 modules as one library
 | `SavedOutlinerView` | struct | crates/interface/src/view_state/melyth_screen_hosts.rs |
 | `SpreadsheetHost` | struct | crates/interface/src/view_state/melyth_screen_hosts.rs |
 | `ScreenHosts` | struct | crates/interface/src/view_state/melyth_screen_hosts.rs |
+| `ScreenHosts::forget_unshown_settings` | method | crates/interface/src/view_state/melyth_screen_hosts.rs |
 | `ScreenHosts::node_place` | method | crates/interface/src/view_state/melyth_screen_hosts.rs |
 | `ScreenHosts::file_browser` | method | crates/interface/src/view_state/melyth_screen_hosts.rs |
 | `ScreenHosts::asset_browser` | method | crates/interface/src/view_state/melyth_screen_hosts.rs |

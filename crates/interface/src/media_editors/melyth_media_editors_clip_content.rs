@@ -12,12 +12,11 @@ use melyth_action_values::video_editing::tracking::movie_clip::MovieClip;
 use melyth_action_values::video_editing::tracking::movie_clip::MovieClipId;
 use melyth_action_values::video_editing::tracking_tracker_movie_clip_object::TrackingObject;
 use melyth_interface_draw::draw_list::PictureId;
-use melyth_operators::clip_graph_evaluation::{clip_dopesheet_layout, clip_graph_content, clip_solve_error_pixels};
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
-use melyth_operators::select_core::engine::engine_snapshot::{EngineSnapshot, ShownClipFrame};
-use melyth_video_editing_core::tracking_tracker_core::clip_editor_state::ClipMarkerDisplay;
-use melyth_video_editing_core::tracking_tracker_core::clip_graph_display::{ClipGraphDisplay, ClipGraphValueSource};
-use melyth_video_editing_core::tracking_tracker_core::dopesheet_channels::Coverage;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
+use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
+use melyth_action_values::video_editing::clip_editor_state::ClipMarkerDisplay;
+use melyth_action_values::video_editing::clip_graph_display::{ClipGraphDisplay, ClipGraphValueSource};
+use melyth_action_values::video_editing::dopesheet_rows::Coverage;
 
 const PICTURE_SEED: u64 = 0xcbf2_9ce4_8422_2325;
 const PICTURE_PRIME: u64 = 0x100_0000_01b3;
@@ -36,19 +35,8 @@ fn picture_id_of(clip: MovieClipId, clip_frame: i32) -> PictureId {
     PictureId((mixed ^ (clip_frame as i64 as u64)).wrapping_mul(PICTURE_PRIME))
 }
 
-pub fn editors_clip(engine: &EngineSnapshot) -> Option<&MovieClip> {
-    let wanted = engine.project().active_scene()?.active_clip?;
-
-    engine.project().movie_clips().by_id(wanted)
-}
-
 fn current_clip_frame(engine: &EngineSnapshot, clip: &MovieClip) -> i32 {
-    let scene_frame = engine
-        .project()
-        .scenes()
-        .get(engine.project().active_scene_index())
-        .map_or(1.0, |scene| scene.timing.frame())
-        .round() as i32;
+    let scene_frame = engine.scene_timing().map_or(1.0, |timing| timing.frame()).round() as i32;
 
     clip.clip_frame_from_scene_frame(scene_frame)
 }
@@ -185,22 +173,10 @@ fn display_byte(channel: f32) -> u8 {
     (channel.clamp(0.0, 1.0) * 255.0).round() as u8
 }
 
-fn published_clip_frame<'snapshot>(
-    engine: &'snapshot EngineSnapshot,
-    clip: &MovieClip,
-    clip_frame: i32,
-) -> Option<&'snapshot ShownClipFrame> {
-    engine
-        .evaluated_views
-        .shown_clip_frame
-        .as_ref()
-        .filter(|shown| shown.clip == clip.id && shown.clip_frame == clip_frame)
-}
-
 pub fn clip_picture_pixels(engine: &EngineSnapshot) -> Option<ClipPicturePixels> {
-    let clip = editors_clip(engine)?;
+    let clip = engine.editors_movie_clip()?;
     let shown_clip_frame = current_clip_frame(engine, clip);
-    let loaded = published_clip_frame(engine, clip, shown_clip_frame)?.decoded.as_ref().ok()?;
+    let loaded = engine.clip_picture(clip.id, shown_clip_frame)?.ok()?;
     let picture = picture_id_of(clip.id, shown_clip_frame);
     let row_values = loaded.width.max(1) * 4;
     let rgba = loaded.rgba.chunks_exact(row_values).rev().flatten().copied().map(display_byte).collect();
@@ -241,9 +217,9 @@ fn shown_curve_kind(source: ClipGraphValueSource) -> ClipGraphCurveKind {
 }
 
 fn drawn_graph(engine: &EngineSnapshot) -> ClipGraphCanvas {
-    let Some(content) = clip_graph_content(engine, None) else { return ClipGraphCanvas::default() };
+    let Some(content) = engine.clip_graph() else { return ClipGraphCanvas::default() };
 
-    let graph_view = engine.view().clip_editor.graph_view;
+    let graph_view = engine.clip_editor().graph_view;
     let mut curves: Vec<ClipGraphCurve> = content
         .segments
         .iter()
@@ -284,7 +260,7 @@ fn drawn_graph(engine: &EngineSnapshot) -> ClipGraphCanvas {
         curves,
         frame_range: [graph_view.frame_min, graph_view.frame_max],
         value_range: [graph_view.value_min, graph_view.value_max],
-        shows_knots: engine.view().clip_editor.graph_display.show_tracks_motion,
+        shows_knots: engine.clip_editor().graph_display.show_tracks_motion,
     }
 }
 
@@ -307,11 +283,11 @@ fn drawn_dopesheet(engine: &EngineSnapshot, clip: &MovieClip) -> ClipDopesheetCa
         show_only_selected: settings.show_only_selected,
         show_hidden: settings.show_hidden,
     };
-    let Some(layout) = clip_dopesheet_layout(engine, None) else {
+    let Some(layout) = engine.clip_dopesheet() else {
         return ClipDopesheetCanvas { display, ..ClipDopesheetCanvas::default() };
     };
 
-    let frames = engine.view().clip_editor.dopesheet_frames;
+    let frames = engine.clip_editor().dopesheet_frames;
     let channels = layout
         .rows
         .iter()
@@ -361,21 +337,23 @@ fn shown_aspect(clip: &MovieClip) -> Option<[f32; 2]> {
 }
 
 pub fn clip_canvas_of(engine: &EngineSnapshot) -> (Option<ClipCanvas>, Option<ContentNotice>) {
-    let Some(clip) = editors_clip(engine).cloned() else {
+    let Some(clip) = engine.editors_movie_clip() else {
         return (None, Some(ContentNotice { title: None, body: "No movie clip is open.".to_owned() }));
     };
 
-    let shown_clip_frame = current_clip_frame(engine, &clip);
-    let display = engine.view().clip_editor.marker_display;
-    let masks = engine.view().clip_editor.mode == ClipEditorMode::Mask;
-    let cursor = masks.then_some([engine.view().clip_editor.cursor.x, engine.view().clip_editor.cursor.y]);
-    let view = shown_view(engine.view().clip_editor.view_type);
+    let shown_clip_frame = current_clip_frame(engine, clip);
+    let clip_editor = engine.clip_editor();
+    let display = clip_editor.marker_display;
+    let masks = clip_editor.mode == ClipEditorMode::Mask;
+    let cursor = masks.then_some([clip_editor.cursor.x, clip_editor.cursor.y]);
+    let view = shown_view(clip_editor.view_type);
     let draws_picture = view == ClipEditorView::Clip;
-    let loaded = draws_picture.then(|| published_clip_frame(engine, &clip, shown_clip_frame)).flatten();
+    let loaded = draws_picture.then(|| engine.clip_picture(clip.id, shown_clip_frame)).flatten();
     let notice = loaded
-        .and_then(|loaded| loaded.decoded.as_ref().err())
-        .map(|error| ContentNotice { title: Some(clip.name.clone()), body: error.to_string() });
-    let decoded = loaded.and_then(|loaded| loaded.decoded.as_ref().ok());
+        .as_ref()
+        .and_then(|loaded| loaded.as_ref().err())
+        .map(|error| ContentNotice { title: Some(clip.name.clone()), body: error.clone() });
+    let decoded = loaded.and_then(Result::ok);
     let picture = decoded.is_some().then(|| picture_id_of(clip.id, shown_clip_frame));
     let (width_pixels, height_pixels) = match decoded {
         Some(frame) => (frame.width as u32, frame.height as u32),
@@ -390,7 +368,7 @@ pub fn clip_canvas_of(engine: &EngineSnapshot) -> (Option<ClipCanvas>, Option<Co
         picture,
         width_pixels,
         height_pixels,
-        display_aspect: shown_aspect(&clip),
+        display_aspect: shown_aspect(clip),
         tracks,
         plane_tracks,
         cursor,
@@ -398,9 +376,9 @@ pub fn clip_canvas_of(engine: &EngineSnapshot) -> (Option<ClipCanvas>, Option<Co
         masking: masks,
         view,
         graph: drawn_graph(engine),
-        dopesheet: drawn_dopesheet(engine, &clip),
-        graph_display: shown_graph_display(&engine.view().clip_editor.graph_display),
-        solve_error_pixels: clip_solve_error_pixels(&clip),
+        dopesheet: drawn_dopesheet(engine, clip),
+        graph_display: shown_graph_display(&clip_editor.graph_display),
+        solve_error_pixels: clip.solve_error_pixels(),
     };
 
     (Some(canvas), notice)
