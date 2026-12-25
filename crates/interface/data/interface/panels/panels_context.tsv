@@ -1,0 +1,60 @@
+panel	context.sculpt	VIEW3D_PT_sculpt_context_menu	Sculpt		0	0		
+node	body	0			row	0
+node	body	1	when BrushCapabilitiesSculpt.has_color		property	property.color	Brush.color		number	1.0,1.0,1.0	
+node	body	1	when BrushCapabilitiesSculpt.has_color		operator	template.color_picker	Color Picker		#1956
+node	body	0	when BrushCapabilitiesSculpt.has_color		property	property.blend	Brush.blend		choice	Mix	
+node	body	0			row	1
+node	body	1	when Brush.use_locked_size == "SCENE"		property	property.unprojected_size	Brush.unprojected_size	Size	number	0.100		NONE
+node	body	1	when Brush.use_locked_size != "SCENE"		property	property.size	Brush.size	Size	number	70		NONE
+node	body	1	when		property	property.use_unified_size	UnifiedPaintSettings.use_unified_size		toggle	1		BRUSHES_ALL
+node	body	1	when		property	property.use_pressure_size	Brush.use_pressure_size		toggle	0		STYLUS_PRESSURE
+node	body	0			row	1
+node	body	1	when		property	property.strength	Brush.strength	Strength	number	1.000		NONE
+node	body	1	when		property	property.use_unified_strength	UnifiedPaintSettings.use_unified_strength		toggle	0		BRUSHES_ALL
+node	body	1	when		property	property.use_pressure_strength	Brush.use_pressure_strength		toggle	1		STYLUS_PRESSURE
+node	body	0	when BrushCapabilitiesSculpt.has_auto_smooth		property	property.auto_smooth_factor	Brush.auto_smooth_factor	Auto-Smooth	number	0.000	
+node	body	0	when BrushCapabilitiesSculpt.has_normal_weight		property	property.normal_weight	Brush.normal_weight	Normal Weight	number	0.000	
+node	body	0	when BrushCapabilitiesSculpt.has_pinch_factor && Brush.sculpt_brush_type == "BLOB" || BrushCapabilitiesSculpt.has_pinch_factor && Brush.sculpt_brush_type == "SNAKE_HOOK"		property	property.crease_pinch_factor	Brush.crease_pinch_factor	Magnify	number	0.500	
+node	body	0	when BrushCapabilitiesSculpt.has_pinch_factor && Brush.sculpt_brush_type != "BLOB" && Brush.sculpt_brush_type != "SNAKE_HOOK"		property	property.crease_pinch_factor	Brush.crease_pinch_factor	Pinch	number	0.500	
+node	body	0	when BrushCapabilitiesSculpt.has_rake_factor		property	property.rake_factor	Brush.rake_factor	Rake	number	0.000	
+node	body	0	when BrushCapabilitiesSculpt.has_plane_offset		property	property.plane_offset	Brush.plane_offset	Plane Offset	number	0.000	
+node	body	0	when BrushCapabilitiesSculpt.has_plane_offset		property	property.plane_trim	Brush.plane_trim	Distance	number	0.500	
+node	body	0	when BrushCapabilitiesSculpt.has_height		property	property.height	Brush.height	Height	number	0.500	
+panel	context.vertex_paint	VIEW3D_PT_paint_vertex_context_menu	Vertex Paint		0	0		
+node	body	0			row	0
+node	body	1	when BrushCapabilitiesVertexPaint.has_color		property	property.color	Brush.color		number	1.0,1.0,1.0	
+node	body	1	when BrushCapabilitiesVertexPaint.has_color		operator	template.color_picker	Color Picker		#1956
+node	body	0	when BrushCapabilitiesVertexPaint.has_color		property	property.blend	Brush.blend		choice	Mix	
+node	body	0			row	1
+node	body	1	when		property	property.size	Brush.size	Size	number	70		NONE
+node	body	1	when		property	property.use_unified_size	UnifiedPaintSettings.use_unified_size		toggle	1		BRUSHES_ALL
+node	body	1	when		property	property.use_pressure_size	Brush.use_pressure_size		toggle	0		STYLUS_PRESSURE
+node	body	0			row	1
+node	body	1	when		property	property.strength	Brush.strength	Strength	number	1.000		NONE
+node	body	1	when		property	property.use_unified_strength	UnifiedPaintSettings.use_unified_strength		toggle	0		BRUSHES_ALL
+node	body	1	when		property	property.use_pressure_strength	Brush.use_pressure_strength		toggle	1		STYLUS_PRESSURE
+panel	context.weight_paint	VIEW3D_PT_paint_weight_context_menu	Weights		0	0		
+node	body	0			row	1
+node	body	1	when		property	property.weight	Brush.weight	Weight	number	1.000		NONE
+node	body	1	when		property	property.use_unified_weight	UnifiedPaintSettings.use_unified_weight		toggle	0		BRUSHES_ALL
+node	body	0			row	1
+node	body	1	when		property	property.size	Brush.size	Size	number	70		NONE
+node	body	1	when		property	property.use_unified_size	UnifiedPaintSettings.use_unified_size		toggle	1		BRUSHES_ALL
+node	body	1	when		property	property.use_pressure_size	Brush.use_pressure_size		toggle	0		STYLUS_PRESSURE
+node	body	0			row	1
+node	body	1	when		property	property.strength	Brush.strength	Strength	number	1.000		NONE
+node	body	1	when		property	property.use_unified_strength	UnifiedPaintSettings.use_unified_strength		toggle	0		BRUSHES_ALL
+node	body	1	when		property	property.use_pressure_strength	Brush.use_pressure_strength		toggle	1		STYLUS_PRESSURE
+panel	context.texture_paint	VIEW3D_PT_paint_texture_context_menu	Texture Paint		0	0		
+node	body	0			row	0
+node	body	1	when BrushCapabilitiesImagePaint.has_color		property	property.color	Brush.color		number	1.0,1.0,1.0	
+node	body	1	when BrushCapabilitiesImagePaint.has_color		operator	template.color_picker	Color Picker		#1956
+node	body	0	when BrushCapabilitiesImagePaint.has_color		property	property.blend	Brush.blend		choice	Mix	
+node	body	0			row	1
+node	body	1	when BrushCapabilitiesImagePaint.has_radius		property	property.size	Brush.size	Size	number	70		NONE
+node	body	1	when BrushCapabilitiesImagePaint.has_radius		property	property.use_unified_size	UnifiedPaintSettings.use_unified_size		toggle	1		BRUSHES_ALL
+node	body	1	when BrushCapabilitiesImagePaint.has_radius		property	property.use_pressure_size	Brush.use_pressure_size		toggle	0		STYLUS_PRESSURE
+node	body	0			row	1
+node	body	1	when BrushCapabilitiesImagePaint.has_radius		property	property.strength	Brush.strength	Strength	number	1.000		NONE
+node	body	1	when BrushCapabilitiesImagePaint.has_radius		property	property.use_unified_strength	UnifiedPaintSettings.use_unified_strength		toggle	0		BRUSHES_ALL
+node	body	1	when BrushCapabilitiesImagePaint.has_radius		property	property.use_pressure_strength	Brush.use_pressure_strength		toggle	1		STYLUS_PRESSURE

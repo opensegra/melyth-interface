@@ -12778,3 +12778,22 @@ editor.
 **Proved by** `the_metadata_panel_lists_the_render_results_fields_as_name_and_text`,
 `an_image_from_a_file_shows_one_row_that_waits_for_its_metadata` and `the_sequencer_metadata_tab_needs_the_preview_picture`:
 written, not yet run.
+
+## D-22435 · A right-click in the viewport opens the mode's menu or brush panel at the pointer
+**Where:** apps/melyth/src/interface_session/pointer_popovers.rs, apps/melyth/src/interface_session/pointer.rs, crates/interface/src/viewport_chrome/paint_context_panels.rs, crates/interface/src/viewport_chrome/brush_capability_reads.rs, crates/interface/data/interface/panels/panels_context.tsv
+
+2026-12-25. The keymap bound the right button to each mode's context menu, but nothing opened. The menu was placed below the
+control that asked for it, and a click in the viewport has no control. A menu bound to a pointer press now opens at the pointer.
+
+In Sculpt, Vertex Paint, Weight Paint and Texture Paint the reference opens a panel with the brush's main settings. Those four panels
+come from the panel table, in a `context` family of their own, and open as viewport popovers. Their rows read the brush or the
+unified paint settings, the same choice as the brush settings panel. The sculpt panel shows a setting only when the brush's type has
+it, for example Plane Offset for the clay brushes. Those rules are the reference's and live in one file.
+
+The colour wheel inside the panel is a disabled row that names the open issue; the colour opens the picker as in the other
+panels. The Image Editor's Paint mode opens the texture panel only while the object is in Texture Paint mode, because the panel is
+hosted by the viewport. The four grease pencil panels wait for the interface's grease pencil modes.
+
+**Proved by** `a_right_click_in_object_mode_opens_the_object_context_menu`,
+`a_right_click_in_sculpt_mode_opens_the_brush_panel`, `every_paint_mode_has_its_recorded_context_panel` and
+`the_sculpt_context_panel_reads_the_same_owners_as_the_brush_settings`: written, not yet run.

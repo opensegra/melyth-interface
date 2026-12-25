@@ -29,7 +29,7 @@ const NEVER_SHOWN_CONDITION: &str = "never";
 const DRAWN_WHEN: &str = "when";
 const REGION_SCALE: &str = "region";
 const VIEWPORT_HEADER_TAB_PREFIX: &str = "header.";
-const PANEL_FAMILIES: [(&str, &[&str]); 27] = [
+const PANEL_FAMILIES: [(&str, &[&str]); 28] = [
     ("bar", &[include_str!("../../data/interface/panels/panels_header_bars.tsv")]),
     ("bone", &[include_str!("../../data/interface/panels/panels_bone.tsv")]),
     ("bone_constraint", &[include_str!("../../data/interface/panels/panels_bone_constraint.tsv")]),
@@ -37,6 +37,7 @@ const PANEL_FAMILIES: [(&str, &[&str]); 27] = [
     ("collection", &[include_str!("../../data/interface/panels/panels_collection.tsv")]),
     ("constraint", &[include_str!("../../data/interface/panels/panels_constraint.tsv")]),
     ("constraints", &[include_str!("../../data/interface/panels/panels_constraints.tsv")]),
+    ("context", &[include_str!("../../data/interface/panels/panels_context.tsv")]),
     ("data", &[include_str!("../../data/interface/panels/panels_data.tsv")]),
     (
         "header",

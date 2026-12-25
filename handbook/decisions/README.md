@@ -1874,3 +1874,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22432 | The Shape Keys panel shows the active key's settings for meshes, curves and lattices | [app/melyth.md](app/melyth.md) |
 | D-22433 | A property's menu keys it, drives it and adds it to the keying set | [app/melyth.md](app/melyth.md) |
 | D-22434 | The Image, Clip and Sequencer sidebars have their Metadata panels | [app/melyth.md](app/melyth.md) |
+| D-22435 | A right-click in the viewport opens the mode's menu or brush panel at the pointer | [app/melyth.md](app/melyth.md) |

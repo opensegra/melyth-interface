@@ -1,8 +1,6 @@
 use super::*;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_hosting::ffi_screen::repeated_operations::{repeated_last_operation, repeated_recent_operation};
-use melyth_interface::popup::hosted_key::HostedKey;
-use melyth_interface::screen::melyth_popup_hosted::hosted_popover_spec;
 use melyth_interface::screen::repeat_history_menu::{repeat_history_menu, repeated_index};
 use melyth_interface::viewport_chrome::viewport_popup_kind::ViewportPopup;
 
@@ -43,22 +41,6 @@ impl InterfaceSession {
             return false;
         }
 
-        let bounds = self.entry.screen.bounds();
-        let anchor = match self.last_pointer_point {
-            Some(point) => PointRect::new(point.x, point.y, 0.0, 0.0),
-            None => bounds,
-        };
-        let view = viewport_area_of_screen(&self.entry.screen)
-            .and_then(|area| self.entry.screen.every_shown_area().find(|shown| shown.id == area))
-            .and_then(|shown| shown.bound_view);
-        let host = HostedKey::Viewport { view, popup: ViewportPopup::LastOperation };
-
-        if self.popups.open(hosted_popover_spec(host, anchor, bounds), &mut self.atlas).is_err() {
-            return false;
-        }
-
-        self.pumped_hosted_popups();
-
-        true
+        self.open_viewport_popover_at_pointer(ViewportPopup::LastOperation)
     }
 }

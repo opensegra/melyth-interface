@@ -1,6 +1,7 @@
 mod active_tool_mode_change;
 mod brush_mode_toolbar_behaviour;
 mod last_operation_behaviour;
+mod paint_context_behaviour;
 mod shading_popover_behaviour;
 mod sidebar_template_panels_behaviour;
 mod stroke_and_particle_toolbar;

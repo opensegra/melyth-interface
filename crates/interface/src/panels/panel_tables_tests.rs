@@ -22,7 +22,7 @@ use super::prepare_panel_tables;
 use crate::panels::panel_row::PanelRow;
 use crate::panels::property_definitions::property_definition;
 
-const SWIFT_PANEL_COUNT: usize = 976;
+const SWIFT_PANEL_COUNT: usize = 980;
 const RECORDED_MENU_BAR_COUNT: usize = 18;
 const SWIFT_ROWS_WITHOUT_DEFINITION: usize = 552;
 

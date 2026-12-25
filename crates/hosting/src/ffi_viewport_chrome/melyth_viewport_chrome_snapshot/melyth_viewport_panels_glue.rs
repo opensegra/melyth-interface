@@ -5,17 +5,23 @@ use crate::ffi_host::melyth_engine::MelythEngine;
 use crate::interface_region_content::melyth_region_properties::melyth_region_content::properties_content_of;
 use melyth_interface::viewport_chrome::viewport_setting_press::{median_setting_plan, weight_setting_plan};
 
+use melyth_action_values::sculpt_paint::modes::PaintMode;
+use melyth_actions::operator_ids::Action;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface::panels::panel_definition::PanelDefinition;
-use melyth_interface::panels::properties_content::ListRowOperator;
+use melyth_interface::panels::properties_content::{ListRowOperator, PropertiesContent};
 use melyth_interface::panels::template_widgets::with_active_tool_texts;
 use melyth_interface::region::live_property_reading::live_property_of;
 use melyth_interface::region::melyth_region_list_rows::ListRowRequest;
 use melyth_interface::region::melyth_region_lists::list_row_request;
 use melyth_interface::region::tab_layout::{panels_of_tab, panels_of_tabs};
+use melyth_interface::viewport_chrome::brush_capability_reads::brush_capability_reads;
 use melyth_interface::viewport_chrome::chrome_mode::ChromeMode;
 use melyth_interface::viewport_chrome::melyth_viewport_panels_glue::slot_rows_of;
 use melyth_interface::viewport_chrome::melyth_viewport_panels_glue::{insert_texture_masking, table_layout_of};
+use melyth_interface::viewport_chrome::melyth_viewport_tool_header_glue::brush_paint_mode;
+use melyth_interface::viewport_chrome::paint_context_panels::paint_context_panel_of;
 use melyth_interface::viewport_chrome::sidebar_panels::SIDEBAR_TOOL_TABLE;
 use melyth_interface::viewport_chrome::slot_lists::{
     IMAGE_PAINT_MODE_PATH, SLOT_POPUPS, slot_label_path, slot_list_layout, slot_popup_of,
@@ -23,8 +29,6 @@ use melyth_interface::viewport_chrome::slot_lists::{
 use melyth_interface::viewport_chrome::viewport_panels_snapshot::ViewportPanelsSnapshot;
 use melyth_interface::viewport_chrome::viewport_popup::table_popups_of;
 use melyth_interface::viewport_chrome::viewport_popup_kind::{IMAGE_PAINT_TILING, IMAGE_PAINT_TILING_TAB};
-use melyth_actions::operator_ids::Action;
-use melyth_engine_session::snapshot_reads::SnapshotReads;
 
 pub fn apply_median_setting(
     melyth: &mut MelythEngine,
@@ -62,6 +66,32 @@ fn panels_once_each(panels: Vec<PanelDefinition>) -> Vec<PanelDefinition> {
     let mut seen_ids = HashSet::new();
 
     panels.into_iter().filter(|panel| seen_ids.insert(panel.id.clone())).collect()
+}
+
+fn insert_paint_context_panel(
+    panels: &mut ViewportPanelsSnapshot,
+    engine: &dyn SnapshotReads,
+    content: &PropertiesContent,
+    mode: PaintMode,
+    poll_reads: &[(&'static str, ShownValue)],
+) {
+    let Some(brush) = engine.active_brush(mode) else { return };
+
+    let shown = paint_context_panel_of(mode);
+    let mut reads = poll_reads.to_vec();
+
+    reads.extend(brush_capability_reads(&brush.common));
+
+    let layout = table_layout_of(
+        &panels_of_tab(shown.tab, content),
+        Some(&[shown.popup.panel_id]),
+        engine,
+        &mut panels.values,
+        &content.states,
+        &reads,
+    );
+
+    panels.table_layouts.insert(shown.popup.panel_id.to_owned(), layout);
 }
 
 pub fn insert_table_layouts(
@@ -103,6 +133,9 @@ pub fn insert_table_layouts(
 
         panels.table_layouts.insert(popup.panel_id.to_owned(), slot_list_layout(popup, &rows));
         panels.values.insert(slot_label_path(popup), ShownValue::Text(active_label));
+    }
+    if let Some(paint_mode) = brush_paint_mode(mode) {
+        insert_paint_context_panel(panels, engine, &content, paint_mode, poll_reads);
     }
     if mode == ChromeMode::TexturePaint {
         let paint_mode = live_property_of(engine, IMAGE_PAINT_MODE_PATH).value;
