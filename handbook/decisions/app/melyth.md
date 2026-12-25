@@ -16600,3 +16600,18 @@ read says why under its step, and OK then renames nothing and shows the reason. 
 listed and cannot be chosen.
 
 The session's own dialogs share one field, `dialogs`, so each new one adds nothing to the session itself.
+
+## D-22413 · Menu Search finds a command by typing
+
+**Where:** crates/interface/src/popup/text_search.rs, crates/interface/src/popup/menu_search_region.rs, crates/interface/src/screen/menu_search.rs, apps/melyth/src/interface_session/menu_search.rs
+
+2026-12-25. F3, Edit > Menu Search, the Search rows of the Add menus and typing in an open menu all reached nothing. They
+now open one search popup over the menus the interface already builds, so an entry runs exactly what its row runs.
+
+A search covers the top bar and the editor under the pointer. Opened from the top bar it covers every editor in the
+window, the largest of each kind, and each entry says which editor it is from and runs there. Open Recent, the undo
+history and the context menus are left out, except the Outliner's, which has no other place for its commands.
+
+The best match is found by the start of a word, then by the first letters of words, then by a close spelling. A match in
+the entry's own name counts more than one in its path. With nothing typed the entries chosen last come first. That list
+lives for the session and is not written to disk.

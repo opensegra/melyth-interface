@@ -27,6 +27,15 @@ impl InterfaceScreen {
         self.every_shown_area().map(|area| area.id).collect()
     }
 
+    pub fn point_at_area(&mut self, area_id: i64) {
+        if self.hovered_area == Some(area_id) {
+            return;
+        }
+
+        self.leave_hovered_area();
+        self.hovered_area = Some(area_id);
+    }
+
     pub fn ask_area(&mut self, area_id: i64) {
         self.asked_areas.insert(area_id);
     }
