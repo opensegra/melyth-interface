@@ -3,7 +3,7 @@ use crate::ffi_host::melyth_engine::MelythEngine;
 use melyth_action_values::document::part::id::PartId;
 use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::operator_connection::choice::OperatorChoice;
-use melyth_engine_view::view_core::area_view_settings::LocalCameraSettings;
+use melyth_action_values::area_view_settings::LocalCameraSettings;
 
 use crate::interface_orchestrator::view_operators::{ViewOperator, ViewOperatorPlace};
 

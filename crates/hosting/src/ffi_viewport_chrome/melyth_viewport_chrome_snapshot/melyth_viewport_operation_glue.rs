@@ -1,7 +1,7 @@
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use crate::ffi_host::melyth_engine::MelythEngine;
 use melyth_actions::operator_ids::{Action, ComposedAction};
-use melyth_engine_view::engine_view_core::blender_axes::view_aligned_rotation;
+use melyth_actions::reference_axes::view_aligned_rotation;
 use melyth_foundation::interface_draw_list::field_reflect::FieldReflect;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface::viewport_chrome::last_operation_fields::AXIS_SEPARATOR;

@@ -1,6 +1,6 @@
 use crate::ffi_view::view::view_core::View;
 use melyth_action_values::document::part::id::PartId;
-use melyth_engine_view::view_core::area_view_settings::{LocalCameraSettings, QuadViewSettings, ViewLockSettings};
+use melyth_action_values::area_view_settings::{LocalCameraSettings, QuadViewSettings, ViewLockSettings};
 
 impl View {
     pub fn note_settings_changed(&mut self) {

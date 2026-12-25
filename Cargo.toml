@@ -9,89 +9,36 @@ rust-version = "1.90"
 publish = false
 
 [workspace.dependencies]
-melyth-engine-view = { path = "../melyth-engine/crates/engine-view" }
 melyth-screen = { path = "crates/screen" }
 melyth-screen-values = { path = "../melyth-engine/crates/screen-values" }
 melyth-action-wire = { path = "../melyth-engine/crates/action-wire" }
 melyth-control = { path = "crates/control" }
 melyth-engine-rpc = { path = "../melyth-engine/crates/engine-rpc" }
 melyth-field-reflect-derive = { path = "../melyth-engine/crates/field-reflect-derive" }
-xtask-control-ledger = { path = "../melyth-engine/tools/control-ledger" }
-melyth-animation-operations = { path = "../melyth-engine/crates/animation-operations" }
-melyth-curves-operations = { path = "../melyth-engine/crates/curves-operations" }
-melyth-grease-pencil-operations = { path = "../melyth-engine/crates/grease-pencil-operations" }
-melyth-io-operations = { path = "../melyth-engine/crates/io-operations" }
-melyth-modeling-operations = { path = "../melyth-engine/crates/modeling-operations" }
-melyth-nodes-operations = { path = "../melyth-engine/crates/nodes-operations" }
-melyth-objects-operations = { path = "../melyth-engine/crates/objects-operations" }
-melyth-render-operations = { path = "../melyth-engine/crates/render-operations" }
-melyth-rigging-operations = { path = "../melyth-engine/crates/rigging-operations" }
-melyth-sculpt-paint-operations = { path = "../melyth-engine/crates/sculpt-paint-operations" }
-melyth-simulation-operations = { path = "../melyth-engine/crates/simulation-operations" }
-melyth-video-editing-operations = { path = "../melyth-engine/crates/video-editing-operations" }
-melyth-workspace-operations = { path = "../melyth-engine/crates/workspace-operations" }
-melyth-grease-pencil = { path = "../melyth-engine/crates/grease-pencil" }
 melyth-video-editing-core = { path = "../melyth-engine/crates/video-editing-core" }
-melyth-video-editing = { path = "../melyth-engine/crates/video-editing" }
-melyth-uv-core = { path = "../melyth-engine/crates/uv-core" }
-melyth-simulation-core = { path = "../melyth-engine/crates/simulation-core" }
-melyth-simulation = { path = "../melyth-engine/crates/simulation" }
-melyth-session = { path = "../melyth-engine/crates/session" }
-melyth-sculpt-paint-core = { path = "../melyth-engine/crates/sculpt-paint-core" }
-melyth-sculpt-paint = { path = "../melyth-engine/crates/sculpt-paint" }
 melyth-scripting-core = { path = "../melyth-engine/crates/scripting-core" }
-melyth-rigging-core = { path = "../melyth-engine/crates/rigging-core" }
-melyth-rigging = { path = "../melyth-engine/crates/rigging" }
 melyth-render-core = { path = "../melyth-engine/crates/render-core" }
 melyth-render = { path = "../melyth-engine/crates/render" }
 melyth-operators = { path = "../melyth-engine/crates/operators" }
-melyth-nodes-core = { path = "../melyth-engine/crates/nodes-core" }
-melyth-nodes = { path = "../melyth-engine/crates/nodes" }
-melyth-modifiers-core = { path = "../melyth-engine/crates/modifiers-core" }
-melyth-modifiers = { path = "../melyth-engine/crates/modifiers" }
-melyth-modeling-core = { path = "../melyth-engine/crates/modeling-core" }
-melyth-modeling = { path = "../melyth-engine/crates/modeling" }
 melyth-io-core = { path = "../melyth-engine/crates/io-core" }
 melyth-json-edge = { path = "../melyth-engine/crates/json-edge" }
-melyth-io = { path = "../melyth-engine/crates/io" }
 melyth-io-formats = { path = "../melyth-engine/crates/io-formats" }
 melyth-interface = { path = "crates/interface" }
-melyth-imaging = { path = "../melyth-engine/crates/imaging" }
-melyth-grease-pencil-core = { path = "../melyth-engine/crates/grease-pencil-core" }
 melyth-geometry = { path = "../melyth-engine/crates/geometry" }
-melyth-freestyle-core = { path = "../melyth-engine/crates/freestyle-core" }
 melyth-foundation = { path = "../melyth-engine/crates/foundation" }
 melyth-interface-draw = { path = "crates/interface-draw" }
-melyth-engine-foundation = { path = "../melyth-engine/crates/engine-foundation" }
 melyth-action-values = { path = "../melyth-engine/crates/action-values" }
-melyth-message-digest = { path = "../melyth-engine/crates/message-digest" }
-melyth-engine = { path = "../melyth-engine/crates/engine" }
 melyth-document-tools = { path = "../melyth-engine/crates/document-tools" }
 melyth-document = { path = "../melyth-engine/crates/document" }
-melyth-curves-core = { path = "../melyth-engine/crates/curves-core" }
-melyth-curves = { path = "../melyth-engine/crates/curves" }
-melyth-compositing-core = { path = "../melyth-engine/crates/compositing-core" }
-melyth-compositing = { path = "../melyth-engine/crates/compositing" }
-melyth-assets-core = { path = "../melyth-engine/crates/assets-core" }
 melyth-assets = { path = "../melyth-engine/crates/assets" }
 melyth-application = { path = "../melyth-engine/crates/application" }
 melyth-interface-orchestrator = { path = "crates/interface-orchestrator" }
 melyth-hosting = { path = "crates/hosting" }
-melyth-animation-core = { path = "../melyth-engine/crates/animation-core" }
 melyth-actions-core = { path = "../melyth-engine/crates/actions-core" }
 melyth-connection-values = { path = "../melyth-engine/crates/connection-values" }
 melyth-engine-session = { path = "../melyth-engine/crates/engine-session" }
 melyth-actions = { path = "../melyth-engine/crates/actions" }
-melyth-project-data-blocks-volume = { path = "../melyth-engine/packages/project-data-blocks-volume", version = "0.0.1" }
-melyth-project-part-record = { path = "../melyth-engine/packages/project-part-record", version = "0.0.1" }
-melyth-evaluate-primitives-core-curve-strands = { path = "../melyth-engine/packages/evaluate-primitives-core-curve-strands", version = "0.0.1" }
-melyth-mcp = { path = "../melyth-engine/crates/mcp" }
 melyth-engine-library = { path = "../melyth-engine/crates/engine-library" }
-melyth-nodes-geometry-core-mesh-to-curves = { path = "../melyth-engine/packages/nodes-geometry-core-mesh-to-curves", version = "0.0.1" }
-melyth-nodes-bundle-core-curve-primitive = { path = "../melyth-engine/packages/nodes-bundle-core-curve-primitive", version = "0.0.1" }
-melyth-nodes-operation-core-curve-write = { path = "../melyth-engine/packages/nodes-operation-core-curve-write", version = "0.0.1" }
-melyth-nodes-operation-core-curve = { path = "../melyth-engine/packages/nodes-operation-core-curve", version = "0.0.1" }
-melyth-nodes-add-core-xpbd-effectors = { path = "../melyth-engine/packages/nodes-add-core-xpbd-effectors", version = "0.0.1" }
 glam = { version = "0.33", features = ["serde", "bytemuck"] }
 bytemuck = { version = "1", features = ["derive"] }
 serde = { version = "1", features = ["derive"] }
