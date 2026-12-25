@@ -2,15 +2,30 @@ use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::operator_connection::choice::OperatorChoice;
 use melyth_action_values::operator_connection::choice_words::ChoiceWord;
 
+use std::collections::HashSet;
+
 use super::InterfaceScreen;
 use crate::hit_path::pressed_operation::PressedOperation;
 use crate::layout::region_frame::RegionType;
 use crate::screen::area_tree_edits::HALF_SPLIT_FRACTION;
 use crate::screen::screen_area::ScreenArea;
-use crate::screen::screen_area_tree::SplitDirection;
+use crate::screen::screen_area_tree::{KeptSettings, SplitDirection};
 use crate::screen::screen_place::ScreenPlace;
+use crate::view_state::melyth_screen_hosts::AreaKey;
 
 impl InterfaceScreen {
+    pub fn kept_settings(&self) -> HashSet<(AreaKey, KeptSettings)> {
+        self.screens
+            .iter()
+            .flat_map(|(workspace, screen)| {
+                screen
+                    .placed_editors()
+                    .into_iter()
+                    .filter_map(|(area, editor)| Some(((workspace.clone(), area), editor.kept_settings()?)))
+            })
+            .collect()
+    }
+
     pub fn ran_area_tree_operation(&mut self, area_id: i64, operation: &PressedOperation) -> Option<bool> {
         match operation {
             PressedOperation::InArea { area, operation } => return self.ran_area_tree_operation(*area, operation),

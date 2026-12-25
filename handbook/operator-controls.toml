@@ -1714,3 +1714,23 @@ drawn_by = "apps/melyth/src/interface_session/render_view.rs"
 operator = "render.view_cancel"
 control = "RENDER_VIEW_CANCEL"
 drawn_by = "apps/melyth/src/interface_session/render_view.rs"
+
+[[control]]
+operator = "preferences.extension_repo_add"
+control = "PREFERENCES_EXTENSION_REPO_ADD"
+drawn_by = "apps/melyth/src/interface_session/extension_repositories.rs"
+
+[[control]]
+operator = "preferences.extension_repo_remove"
+control = "PREFERENCES_EXTENSION_REPO_REMOVE"
+drawn_by = "apps/melyth/src/interface_session/extension_repositories.rs"
+
+[[control]]
+operator = "wm.memory_statistics"
+control = "WM_MEMORY_STATISTICS"
+drawn_by = "apps/melyth/src/interface_session/system_menu_runs.rs"
+
+[[control]]
+operator = "screen.spacedata_cleanup"
+control = "SCREEN_SPACEDATA_CLEANUP"
+drawn_by = "apps/melyth/src/interface_session/system_menu_runs.rs"

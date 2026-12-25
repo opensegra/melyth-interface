@@ -1,18 +1,19 @@
 use melyth_actions::render_gpu_core::OrbitCamera;
 use melyth_document_tools::history::execute::HistoryMarker;
-use std::collections::{BTreeSet, HashMap};
+use std::collections::{BTreeSet, HashMap, HashSet};
 use std::ops::Range;
 
 use crate::node_editor::node_editor_snapshot::NodeEditorKind;
 use crate::popup::shelf_view::ShelfView;
+use crate::text_editors::info_log::{InfoLog, InfoReportKind};
 use melyth_actions::outliner_view::outliner_settings::{OutlinerFilters, OutlinerSearch};
 use melyth_foundation::file_browser_view::file_browser_settings::FileBrowserSettings;
 use melyth_foundation::file_browser_view::file_browser_settings_store::FileBrowserSettingsStore;
-use crate::text_editors::info_log::{InfoLog, InfoReportKind};
 use melyth_screen_values::screen_layout::other_editor::OtherEditor;
 use std::collections::BTreeMap;
 
 use crate::app_windows::app_window_snapshot::AppWindowSnapshot;
+use crate::screen::screen_area_tree::KeptSettings;
 use crate::view_state::asset_browser_view_state::AssetBrowserViewState;
 use crate::view_state::file_browser_view_state::FileBrowserViewState;
 use crate::view_state::file_select_operation::{FileSelectReply, PROJECT_EXTENSION};
@@ -85,7 +86,29 @@ impl Default for ScreenHosts {
     }
 }
 
+fn forget_unshown<Settings>(
+    held: &mut HashMap<AreaKey, Settings>,
+    kind: KeptSettings,
+    shown: &HashSet<(AreaKey, KeptSettings)>,
+) -> usize {
+    let held_before = held.len();
+
+    held.retain(|key, _| shown.contains(&(key.clone(), kind)));
+
+    held_before - held.len()
+}
+
 impl ScreenHosts {
+    pub fn forget_unshown_settings(&mut self, shown: &HashSet<(AreaKey, KeptSettings)>) -> usize {
+        forget_unshown(&mut self.chrome_digests, KeptSettings::Viewport, shown);
+
+        forget_unshown(&mut self.l16_tools, KeptSettings::Viewport, shown)
+            + forget_unshown(&mut self.node_places, KeptSettings::Nodes, shown)
+            + forget_unshown(&mut self.file_browsers, KeptSettings::Files, shown)
+            + forget_unshown(&mut self.asset_browsers, KeptSettings::Assets, shown)
+            + forget_unshown(&mut self.spreadsheets, KeptSettings::Spreadsheet, shown)
+    }
+
     pub fn node_place(&mut self, key: &AreaKey, kind: NodeEditorKind) -> &mut NodeEditorPlace {
         let preview_side = self.preview_side;
         let place = self
@@ -147,4 +170,25 @@ impl ScreenHosts {
 
 pub fn home_directory() -> String {
     std::env::var("HOME").unwrap_or_else(|_| "/".to_owned())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn settings_of_an_area_are_forgotten_once_it_shows_another_editor() {
+        let mut hosts = ScreenHosts::default();
+        let key = |area| ("layout".to_owned(), area);
+
+        hosts.spreadsheet(&key(1));
+        hosts.spreadsheet(&key(2));
+        hosts.spreadsheet(&key(3));
+
+        let shown = HashSet::from([(key(1), KeptSettings::Spreadsheet), (key(2), KeptSettings::Nodes)]);
+
+        assert_eq!(hosts.forget_unshown_settings(&shown), 2);
+        assert!(hosts.spreadsheets.contains_key(&key(1)));
+        assert_eq!(hosts.forget_unshown_settings(&shown), 0);
+    }
 }

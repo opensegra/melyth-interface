@@ -43,6 +43,8 @@ pub mod popup_reply;
 pub mod popup_requests;
 pub mod popup_spec;
 pub mod popup_stack;
+pub mod repository_add_form;
+pub mod repository_removal;
 pub mod save_prompt_form;
 pub mod shelf_view;
 pub mod statistics_form;

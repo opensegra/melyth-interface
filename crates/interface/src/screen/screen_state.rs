@@ -1,8 +1,8 @@
 use crate::glyph_atlas::text_measure::TextMeasure;
-use melyth_interface_draw::draw_list::{DrawItem, DrawList};
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_draw_list::widget_colours::InterfaceTheme;
+use melyth_interface_draw::draw_list::{DrawItem, DrawList};
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::screen::area_spacing::{AREA_EDGE_REACH_POINTS, SCREEN_GAP_COLOUR};
 use crate::screen::draw_list_translation::filled_box;
@@ -93,6 +93,12 @@ impl ScreenState {
         self.place_areas();
 
         true
+    }
+
+    pub fn placed_editors(&self) -> Vec<(i64, ScreenEditor)> {
+        let behind = self.maximized_from.iter().flat_map(ScreenAreaTree::editors);
+
+        self.tree.editors().into_iter().chain(behind).collect()
     }
 
     pub fn is_maximized(&self) -> bool {

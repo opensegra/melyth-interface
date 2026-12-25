@@ -65,6 +65,26 @@ pub fn memory_statistics_report(parts: MemoryReportParts) -> String {
     .join(" ")
 }
 
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct HeapReportParts {
+    pub footprint_megabytes: Option<f64>,
+    pub in_use_bytes: u64,
+    pub peak_bytes: u64,
+    pub vertices: u64,
+    pub triangles: u64,
+}
+
+pub fn heap_statistics_report(parts: HeapReportParts) -> String {
+    format!(
+        "Memory Statistics: heap in use {} MiB (peak {} MiB), footprint {} MiB, {} vertices, {} triangles",
+        megabytes(parts.in_use_bytes),
+        megabytes(parts.peak_bytes),
+        measured(parts.footprint_megabytes),
+        parts.vertices,
+        parts.triangles
+    )
+}
+
 pub fn redraw_timer_report(title: &str, iterations: u32, average_milliseconds: f64, each: Vec<f64>) -> String {
     let listed = if each.is_empty() {
         String::new()
@@ -135,6 +155,22 @@ mod tests {
             memory_statistics_report(parts),
             "Memory Statistics: footprint 412.2 MiB (peak — MiB), heap in use 120.0 MiB, GPU 64.0 MiB, \
 3 meshes 1.0 MiB (120 vertices, 60 triangles), 2 reference images 2.0 MiB, 7 undo steps 0.0 MiB"
+        );
+    }
+
+    #[test]
+    fn the_heap_report_says_what_the_app_measures_itself() {
+        let parts = HeapReportParts {
+            footprint_megabytes: None,
+            in_use_bytes: 2_097_152,
+            peak_bytes: 3_145_728,
+            vertices: 8,
+            triangles: 12,
+        };
+
+        assert_eq!(
+            heap_statistics_report(parts),
+            "Memory Statistics: heap in use 2.0 MiB (peak 3.0 MiB), footprint — MiB, 8 vertices, 12 triangles"
         );
     }
 
