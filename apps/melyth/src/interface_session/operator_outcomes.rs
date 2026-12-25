@@ -19,6 +19,10 @@ impl InterfaceSession {
     }
 
     pub(super) fn ran_session_operator(&mut self, operation: &PressedOperation) -> Option<bool> {
+        if self.held_for_save_prompt(operation) {
+            return Some(true);
+        }
+
         self.ran_recovery_operator(operation)
             .or_else(|| self.ran_project_operator(operation))
             .or_else(|| self.ran_repeat_operator(operation))

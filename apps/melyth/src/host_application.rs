@@ -23,6 +23,7 @@ use crate::host_chrome::chrome_of;
 use crate::host_error::HostError;
 use crate::host_facts::facts_of;
 use crate::host_menu_bar::placed_main_menu_bar;
+use crate::host_quit_requests::HostQuitRequests;
 use crate::host_region_events::region_events_at;
 use crate::host_turn::HostTurn;
 use crate::host_viewport_layers::ViewportLayers;
@@ -91,6 +92,7 @@ pub fn opened_window(seconds: Option<f64>) -> Result<(), HostError> {
         asked_height_points,
         PIXELS_PER_POINT,
     )?;
+    let _quit_requests = HostQuitRequests::answering(&application, window.native_window(), main);
     let (width_points, height_points) = window.size_points();
     let context = shared_context().ok_or(HostError::NoGpu)?;
     let target = wgpu::SurfaceTargetUnsafe::CoreAnimationLayer(window.layer_pointer());

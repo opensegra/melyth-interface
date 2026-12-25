@@ -64,6 +64,7 @@ use crate::component_shot::offscreen_surface_with_alpha;
 use crate::engine_start::started_melyth_engine;
 use crate::host_shot_composite::{ViewportPixels, composed_shot};
 use crate::host_shown_area::ShownArea;
+use crate::interface_session::save_prompt::SavePrompt;
 use crate::interface_session::session_recovery::SessionRecovery;
 use crate::splash_popup::{laid_out_splash, splash_popup_spec, splash_properties, splash_size_points};
 use melyth_actions::render_gpu_core::camera::orbit_camera_startup::{OrbitSettings, ZoomSettings};
@@ -125,6 +126,7 @@ mod pointer;
 mod popups;
 pub mod project_files;
 pub mod repeated_operations;
+pub mod save_prompt;
 mod screen_targets;
 pub mod session_recovery;
 mod shelf_popover;
@@ -166,6 +168,7 @@ pub struct InterfaceSession {
     region_gesture: Option<RegionGesture>,
     waiting_region_operation: Option<PressedOperation>,
     splash_popup: Option<PopupId>,
+    save_prompt: SavePrompt,
     last_key_route: Option<key_route::KeyRoute>,
     gizmo_drag: Option<u32>,
     next_gizmo_gesture: u64,
@@ -234,6 +237,7 @@ impl InterfaceSession {
             region_gesture: None,
             waiting_region_operation: None,
             splash_popup: None,
+            save_prompt: SavePrompt::default(),
             last_key_route: None,
             gizmo_drag: None,
             next_gizmo_gesture: 1,
@@ -356,6 +360,10 @@ impl InterfaceSession {
             let reply = self.popups.respond(&PopupEvent::Region(event.clone()), self.seconds(), &mut self.atlas);
 
             self.dismissed_popup_openers(&reply);
+
+            if self.answered_save_prompt(&reply) {
+                return true;
+            }
 
             let splash_picks: Vec<PressedOperation> = reply
                 .choices

@@ -38,6 +38,7 @@ pub mod popup_reply;
 pub mod popup_requests;
 pub mod popup_spec;
 pub mod popup_stack;
+pub mod save_prompt_form;
 pub mod shelf_view;
 pub mod statistics_form;
 pub mod text_bubble_region;

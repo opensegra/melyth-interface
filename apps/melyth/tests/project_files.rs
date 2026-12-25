@@ -7,6 +7,8 @@ use melyth_actions::operator_ids::Action;
 use melyth_app::component_shot::offscreen_surface;
 use melyth_app::interface_session::InterfaceSession;
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
+use melyth_interface::hit_path::region_event::{KeyModifiers, LogicalPointerButton, RegionEvent};
+use melyth_interface::popup::save_prompt_form::SavePromptAnswer;
 use melyth_operators::select_core::engine::engine_reads::EngineReads;
 
 const WIDTH_POINTS: f32 = 1280.0;
@@ -60,6 +62,17 @@ fn holds_unsaved_work(session: &mut InterfaceSession) -> bool {
     session.melyth().engine.history_facts().holds_unsaved_work
 }
 
+fn pressed(session: &mut InterfaceSession, answer: SavePromptAnswer) -> bool {
+    let place = session.popup_targets().into_iter().find(|target| target.control_id == answer.control_id());
+    let Some(point) = place.map(|target| target.rect.centre()) else { return false };
+    let (button, modifiers) = (LogicalPointerButton::Primary, KeyModifiers::default());
+
+    session.respond(&RegionEvent::PointerPressed { point, button, modifiers, clicks: 1 });
+    session.respond(&RegionEvent::PointerReleased { point, button, modifiers });
+
+    true
+}
+
 #[test]
 fn save_asks_where_once_and_then_writes_the_same_file() -> TestOutcome {
     let folder = WorkFolder::named("save")?;
@@ -106,12 +119,14 @@ fn new_starts_from_the_saved_startup_file() -> TestOutcome {
 
     assert!(ran(&mut session, OperatorId::MESH_PRIMITIVE_CUBE_ADD, ""));
     assert!(ran(&mut session, OperatorId::WM_READ_HOMEFILE, "no_app_template"));
+    assert!(pressed(&mut session, SavePromptAnswer::Discard));
     assert_eq!(object_count(&mut session), factory);
 
     assert!(ran(&mut session, OperatorId::MESH_PRIMITIVE_CUBE_ADD, ""));
     assert!(ran(&mut session, OperatorId::WM_SAVE_HOMEFILE, ""));
     assert!(ran(&mut session, OperatorId::MESH_PRIMITIVE_CUBE_ADD, ""));
     assert!(ran(&mut session, OperatorId::WM_READ_HOMEFILE, "no_app_template"));
+    assert!(pressed(&mut session, SavePromptAnswer::Discard));
     assert_eq!(object_count(&mut session), factory + 1);
 
     Ok(())
