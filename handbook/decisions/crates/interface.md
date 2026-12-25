@@ -14213,3 +14213,16 @@ ordinary Rotate about the reference's Z (D-21738), with the scene's pivot and sn
 step, as each scroll event is. An event with no turn, which the trackpad sends as fingers come to rest and lift, runs
 nothing. With View or Glide chosen a twist still does nothing: neither names a turn for it. A twist over an open popup
 or a strip button is not passed to the viewport, as a scroll is not.
+
+## D-22401 · A long menu shows the rows chosen most at once and fades the rest in
+
+**Where:** crates/interface/src/popup/menu_onset.rs, crates/interface/src/popup/menu_list_region.rs, crates/interface/src/popup/popup_stack.rs, apps/melyth/src/host_window.rs
+
+2026-12-25. Ephemeral adaptation (Findlater and others, 2009) helps only when the guess is good, so the guess is what
+the person chose before: the popup stack counts each menu row chosen since the app started, and up to three rows, by
+count and then by the latest choice, show at once. The other rows fade in over 0.2 s from the first frame tick after
+the menu opens (#8). A menu of under eight rows, or one with nothing chosen in it before, opens whole. Only the drawn
+alpha changes: rows keep their places and take a press, a hover or a key from the first moment, and the row under the
+pointer is drawn whole. Headings, separators and the title never fade. The counts are view state: they are not saved
+and not sent. The app turns the fade off while macOS asks for reduced motion. A saved preference needs a field in the
+engine's preferences and is not there yet.

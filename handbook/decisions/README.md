@@ -1933,3 +1933,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22185 | The interface side of D-1687: Spin's rings start a spin, and its redo gizmo adjusts the last one | [crates/interface-orchestrator.md](crates/interface-orchestrator.md) |
 | D-22211 | The engine refuses an interface generated from another contract, the other repository's half | [app/melyth.md](app/melyth.md) |
 | D-22400 | A trackpad twist turns the selection only while the trackpad moves objects | [crates/interface.md](crates/interface.md) |
+| D-22401 | A long menu shows the rows chosen most at once and fades the rest in | [crates/interface.md](crates/interface.md) |
