@@ -13013,3 +13013,18 @@ The Line Art masks are eight switches, one for each element, as the reference dr
 The object's Line Art rows named the material's type, so they could never be read; they name the object's own now.
 
 **Proved by** the unit test `an_element_row_reads_one_element_of_its_owner`: written, not yet run.
+
+## D-22448 · The Clip editor's side panels edit the shown clip
+**Where:** crates/interface/src/media_editors/clip_panel_content.rs, crates/hosting/src/part_hosts/media_host.rs, crates/interface/data/interface/panels/panels_sidebar.tsv, crates/interface/data/interface/panels/panels_toolbar.tsv
+
+2026-12-25. The rows of the sidebar and the toolbar named a type, such as the tracking camera, and nothing said which clip it belongs to. The
+region host now gives both panels the path of each type inside the shown clip, so a row is read and written like any other property. The
+earlier file that supplied a few values by hand is gone.
+
+The rows had been recorded without an active track, so their conditions were missing. Track, plane track and marker panels are now disabled
+without an active track, the lens rows follow the distortion model, and 2D Stabilization and Proxy have their switch in the header. The
+objects and the two stabilization track lists are lists of the clip, and a press in one selects that row in the clip.
+
+Not here: the marker, track preview and plane track image templates (#159).
+
+**Proved by** the unit tests of `clip_panel_content.rs`: written, not yet run.

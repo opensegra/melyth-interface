@@ -1,7 +1,7 @@
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
 use std::collections::HashMap;
 
-use melyth_interface::media_editors::clip_tracking_reads::insert_clip_tracking_reads;
+use melyth_interface::media_editors::clip_panel_content::{add_clip_panel_content, clip_list_action, clip_panel_reads};
 use melyth_interface::media_editors::media_editor_kind::MediaEditorKind;
 use melyth_interface::media_editors::melyth_media_editors_poll_reads::{insert_media_poll_reads, insert_shown_reads};
 use melyth_interface::panels::properties_content::PropertiesContent;
@@ -23,8 +23,8 @@ use crate::part_hosts::annotation_presses::media_annotation_subject;
 use crate::part_hosts::part_host::{AreaCommandRun, AreaRefresh, OperatorPress, PartHost, PictureRun, RefreshEnd};
 use melyth_interface::layout::region_frame::RegionType;
 use melyth_interface::media_editors::melyth_media_editors_clip_content::clip_picture_pixels;
-use melyth_interface::media_editors::melyth_media_editors_sidebar::media_picture_metadata;
 use melyth_interface::media_editors::melyth_media_editors_preview_content::sequencer_preview_pixels;
+use melyth_interface::media_editors::melyth_media_editors_sidebar::media_picture_metadata;
 use melyth_interface::media_editors::melyth_media_editors_snapshot::{
     media_editor_snapshot, media_poll_facts_of, preview_region_shown,
 };
@@ -63,12 +63,18 @@ impl PartHost for MediaPartHost {
             let subject = media_annotation_subject(engine, part.kind);
             let media = &mut part.region;
 
-            let content = PropertiesContent {
+            let mut content = PropertiesContent {
                 picture_metadata: media_picture_metadata(engine, part.kind),
                 ..side_panel_annotation_content(engine, subject)
             };
 
-            media.adopt_sidebar_content(&content);
+            let shown_clip = engine.editors_movie_clip().filter(|_| part.kind == MediaEditorKind::Clip);
+
+            if let Some(clip) = shown_clip {
+                add_clip_panel_content(clip, &mut content);
+            }
+
+            media.adopt_side_panel_content(&content);
 
             if !media.side_panels_need_values(revision) {
                 return;
@@ -79,8 +85,10 @@ impl PartHost for MediaPartHost {
 
             insert_media_poll_reads(&mut live, &media_poll_facts_of(engine, editor));
             insert_shown_reads(&mut live, annotation_poll_reads(engine, subject));
-            if part.kind == MediaEditorKind::Clip {
-                insert_clip_tracking_reads(&mut live, engine);
+            if let Some(clip) = shown_clip {
+                live.extend(clip_panel_reads(clip).map(|(path, shown)| {
+                    (path, LiveProperty { value: shown, control: None, settable: false, arrives: None })
+                }));
             }
 
             media.adopt_side_panel_values(revision, live);
@@ -136,11 +144,18 @@ impl PartHost for MediaPartHost {
     }
 }
 
+fn applied_clip_list_press(run: &mut AreaCommandRun<'_>, operation: &PressedOperation) -> bool {
+    let action = clip_list_action(&*run.melyth.engine.published_snapshot(), operation);
+
+    action.is_some_and(|action| run.melyth.engine.start_or_apply_action(action).is_ok())
+}
+
 pub fn applied_media_operator(run: &mut AreaCommandRun<'_>, press: &OperatorPress<'_>) -> Vec<AreaCommand> {
     let applied = match press.operation {
         PressedOperation::MediaEditor(operator) => apply_media_editor_operator(run.melyth, operator.clone()),
         PressedOperation::MediaWidget(widget) => apply_media_widget_press(run.melyth, widget),
         PressedOperation::Timeline(operation) => apply_timeline_operation(run.melyth, *operation),
+        PressedOperation::ListRow(_) => applied_clip_list_press(run, press.operation),
         _ => false,
     };
 
