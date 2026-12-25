@@ -136,7 +136,7 @@ fn layer_setting(layer: &AnnotationLayerFacts, identifier: &str) -> Option<Shown
         OPACITY => ShownValue::Real(f64::from(layer.opacity)),
         "thickness" => ShownValue::Whole(i64::from(layer.thickness_pixels)),
         "use_annotation_onion_skinning" => ShownValue::Flag(layer.use_onion_skinning),
-        CUSTOM_COLORS => ShownValue::Flag(true),
+        CUSTOM_COLORS => ShownValue::Flag(layer.use_custom_onion_colors),
         "annotation_onion_before_range" => ShownValue::Whole(i64::from(layer.onion_before_range)),
         "annotation_onion_after_range" => ShownValue::Whole(i64::from(layer.onion_after_range)),
         "annotation_onion_before_color" => shown_colour(layer.onion_before_color),
@@ -192,6 +192,7 @@ fn layer_setting_action(subject: AnnotationSubject, layer: &str, identifier: &st
         layer: Some(layer.to_owned()),
         property: Some(identifier.to_owned()),
         value: Some(shown),
+        gesture: None,
     })
 }
 
@@ -318,12 +319,13 @@ mod tests {
             locked: false,
             lock_frame: false,
             frame_count: 0,
-            shows_keyframe: false,
+            shown_keyframe: None,
             color: [0.38, 0.61, 0.78],
             opacity: 1.0,
             thickness_pixels: 3,
             show_in_front: true,
             use_onion_skinning: false,
+            use_custom_onion_colors: false,
             onion_before_range: 4,
             onion_after_range: 1,
             onion_before_color: [0.302, 0.851, 0.302],
@@ -334,6 +336,7 @@ mod tests {
     #[test]
     fn the_list_shows_the_newest_layer_first_and_marks_the_active_one() {
         let facts = AnnotationFacts {
+            id: 0,
             name: "Annotations".to_owned(),
             users: 1,
             layers: vec![layer_named("Note"), layer_named("Note.001"), layer_named("Note.002")],
