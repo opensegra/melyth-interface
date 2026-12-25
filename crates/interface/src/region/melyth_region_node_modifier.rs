@@ -15,7 +15,6 @@ use melyth_interface_draw::layout_tree::{ChoiceOption, PropertyControl};
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_actions::operator_ids::Action;
 use melyth_action_values::node_editor::node_warnings::WarningKind;
-use melyth_operators::editing_mesh_core::mesh_attribute_edits::mesh_attribute_reads::MeshAttributeReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_engine_session::modifier_node_listing::{ModifierNodeListing, ModifierNodeRow, ModifierNodeRowKind};
 
@@ -206,10 +205,7 @@ pub fn add_node_modifier_content(engine: &EngineSnapshot, part: Option<PartId>, 
         return;
     }
 
-    let attribute_names: Vec<String> = engine
-        .mesh_attribute_layers(Some(part.0))
-        .map(|layers| layers.attributes.iter().map(|attribute| attribute.name.clone()).collect())
-        .unwrap_or_default();
+    let attribute_names = engine.part_lists(part).mesh_layers.map(|layers| layers.attributes.names).unwrap_or_default();
 
     for index in indices {
         let Some(listing) = engine.modifier_node_listing(part, index) else { continue };

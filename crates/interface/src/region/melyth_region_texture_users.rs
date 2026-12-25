@@ -9,7 +9,6 @@ use melyth_action_values::io::export::property::PropertyValue;
 use melyth_engine_session::part_modifier_facts::ModifierFacts;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_operators::properties_property_tools::property_access::engine::PropertyReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
 
@@ -35,7 +34,7 @@ fn paint_settings_path(mode: ViewportMode) -> Option<&'static str> {
 fn read_text(engine: &EngineSnapshot, path: &str) -> Option<String> {
     let parsed = PropertyPath::parse(path).ok()?;
 
-    match engine.property(&parsed).ok()?.value? {
+    match engine.property_value(&parsed)? {
         PropertyValue::Text(text) | PropertyValue::Choice(text) => Some(text),
         _ => None,
     }
@@ -60,7 +59,7 @@ fn texture_users_of(engine: &EngineSnapshot, mode: ViewportMode, part: Option<Pa
         let owner = format!("{object}.modifiers[\"{}\"]", name.replace('\\', "\\\\").replace('"', "\\\""));
         for field in MODIFIER_TEXTURE_FIELDS {
             let path = format!("{owner}.{field}");
-            let readable = PropertyPath::parse(&path).ok().is_some_and(|parsed| engine.property(&parsed).is_ok());
+            let readable = PropertyPath::parse(&path).ok().and_then(|parsed| engine.property_reading(&parsed)).is_some();
 
             if readable {
                 users.push((name.clone(), path));

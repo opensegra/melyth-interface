@@ -430,6 +430,34 @@ Melyth hosting: the main-thread host that joins the interface's parts to the eng
 
 | Item | Kind | File |
 | --- | --- | --- |
+| `PLAYER_PICTURE` | const | crates/hosting/src/animation_player/animation_player_window.rs |
+| `AnimationPlayerWindow` | struct | crates/hosting/src/animation_player/animation_player_window.rs |
+| `AnimationPlayerWindow::opened` | method | crates/hosting/src/animation_player/animation_player_window.rs |
+| `AnimationPlayerWindow::wants_frames` | method | crates/hosting/src/animation_player/animation_player_window.rs |
+| `AnimationPlayerWindow::needs_paint` | method | crates/hosting/src/animation_player/animation_player_window.rs |
+| `AnimationPlayerWindow::resized` | method | crates/hosting/src/animation_player/animation_player_window.rs |
+| `AnimationPlayerWindow::closes_after` | method | crates/hosting/src/animation_player/animation_player_window.rs |
+| `AnimationPlayerWindow::stepped` | method | crates/hosting/src/animation_player/animation_player_window.rs |
+| `AnimationPlayerWindow::refused_picture` | method | crates/hosting/src/animation_player/animation_player_window.rs |
+| `AnimationPlayerWindow::painted` | method | crates/hosting/src/animation_player/animation_player_window.rs |
+| `PlayerFrameError` | enum | crates/hosting/src/animation_player/player_frame_reader.rs |
+| `FootageSource` | enum | crates/hosting/src/animation_player/player_frame_reader.rs |
+| `FrameAsk` | struct | crates/hosting/src/animation_player/player_frame_reader.rs |
+| `PlayerPixels` | struct | crates/hosting/src/animation_player/player_frame_reader.rs |
+| `PlayerNews` | enum | crates/hosting/src/animation_player/player_frame_reader.rs |
+| `PlayerFrameReader` | struct | crates/hosting/src/animation_player/player_frame_reader.rs |
+| `PlayerFrameReader::started` | method | crates/hosting/src/animation_player/player_frame_reader.rs |
+| `PlayerFrameReader::ask` | method | crates/hosting/src/animation_player/player_frame_reader.rs |
+| `PlayerFrameReader::next_news` | method | crates/hosting/src/animation_player/player_frame_reader.rs |
+| `unbroken_files` | fn | crates/hosting/src/animation_player/player_frame_reader.rs |
+| `turned` | fn | crates/hosting/src/animation_player/player_frame_reader.rs |
+| `PlayerFootage` | struct | crates/hosting/src/animation_player/rendered_playback.rs |
+| `RenderedPlayback` | struct | crates/hosting/src/animation_player/rendered_playback.rs |
+| `RenderedPlayback::of_engine` | method | crates/hosting/src/animation_player/rendered_playback.rs |
+| `RenderedPlayback::plays_here` | method | crates/hosting/src/animation_player/rendered_playback.rs |
+| `RenderedPlayback::missing_file` | method | crates/hosting/src/animation_player/rendered_playback.rs |
+| `RenderedPlayback::footage` | method | crates/hosting/src/animation_player/rendered_playback.rs |
+| `RenderedPlayback::launch` | method | crates/hosting/src/animation_player/rendered_playback.rs |
 | `apply_animation_editors_typed` | fn | crates/hosting/src/ffi_editor_snapshots/melyth_animation_editors_commands.rs |
 | `apply_timeline_mode_keys` | fn | crates/hosting/src/ffi_editor_snapshots/melyth_animation_editors_commands.rs |
 | `apply_animation_editors_property` | fn | crates/hosting/src/ffi_editor_snapshots/melyth_animation_editors_commands.rs |
@@ -507,6 +535,8 @@ Melyth hosting: the main-thread host that joins the interface's parts to the eng
 | `applied_brush_shelf_pick` | fn | crates/hosting/src/ffi_screen/brush_shelf_popover.rs |
 | `asked_file_select` | fn | crates/hosting/src/ffi_screen/file_select_actions.rs |
 | `asked_file_select_of` | fn | crates/hosting/src/ffi_screen/file_select_actions.rs |
+| `library_place` | fn | crates/hosting/src/ffi_screen/file_select_actions.rs |
+| `asked_library_relocate` | fn | crates/hosting/src/ffi_screen/file_select_actions.rs |
 | `begun_file_select` | fn | crates/hosting/src/ffi_screen/file_select_actions.rs |
 | `finished_file_select` | fn | crates/hosting/src/ffi_screen/file_select_actions.rs |
 | `cancelled_file_select` | fn | crates/hosting/src/ffi_screen/file_select_actions.rs |
@@ -1478,16 +1508,6 @@ Melyth interface: 38 modules as one library
 | `AnimationPlayerRegion::forget_painting` | method | crates/interface/src/app_windows/animation_player_region.rs |
 | `AnimationPlayerRegion::hovered_tooltip` | method | crates/interface/src/app_windows/animation_player_region.rs |
 | `AnimationPlayerRegion::respond` | method | crates/interface/src/app_windows/animation_player_region.rs |
-| `PLAYER_PICTURE` | const | crates/interface/src/app_windows/animation_player_window.rs |
-| `AnimationPlayerWindow` | struct | crates/interface/src/app_windows/animation_player_window.rs |
-| `AnimationPlayerWindow::opened` | method | crates/interface/src/app_windows/animation_player_window.rs |
-| `AnimationPlayerWindow::wants_frames` | method | crates/interface/src/app_windows/animation_player_window.rs |
-| `AnimationPlayerWindow::needs_paint` | method | crates/interface/src/app_windows/animation_player_window.rs |
-| `AnimationPlayerWindow::resized` | method | crates/interface/src/app_windows/animation_player_window.rs |
-| `AnimationPlayerWindow::closes_after` | method | crates/interface/src/app_windows/animation_player_window.rs |
-| `AnimationPlayerWindow::stepped` | method | crates/interface/src/app_windows/animation_player_window.rs |
-| `AnimationPlayerWindow::refused_picture` | method | crates/interface/src/app_windows/animation_player_window.rs |
-| `AnimationPlayerWindow::painted` | method | crates/interface/src/app_windows/animation_player_window.rs |
 | `PREFERENCES_WINDOW` | const | crates/interface/src/app_windows/app_window.rs |
 | `COMMAND_SEARCH_WINDOW` | const | crates/interface/src/app_windows/app_window.rs |
 | `AppWindow` | enum | crates/interface/src/app_windows/app_window.rs |
@@ -1730,17 +1750,6 @@ Melyth interface: 38 modules as one library
 | `usd_import_layout` | fn | crates/interface/src/app_windows/options_windows/usd_options.rs |
 | `usd_export_panels` | fn | crates/interface/src/app_windows/options_windows/usd_options.rs |
 | `usd_export_layout` | fn | crates/interface/src/app_windows/options_windows/usd_options.rs |
-| `PlayerFrameError` | enum | crates/interface/src/app_windows/player_frame_reader.rs |
-| `FootageSource` | enum | crates/interface/src/app_windows/player_frame_reader.rs |
-| `FrameAsk` | struct | crates/interface/src/app_windows/player_frame_reader.rs |
-| `PlayerPixels` | struct | crates/interface/src/app_windows/player_frame_reader.rs |
-| `PlayerNews` | enum | crates/interface/src/app_windows/player_frame_reader.rs |
-| `PlayerFrameReader` | struct | crates/interface/src/app_windows/player_frame_reader.rs |
-| `PlayerFrameReader::started` | method | crates/interface/src/app_windows/player_frame_reader.rs |
-| `PlayerFrameReader::ask` | method | crates/interface/src/app_windows/player_frame_reader.rs |
-| `PlayerFrameReader::next_news` | method | crates/interface/src/app_windows/player_frame_reader.rs |
-| `unbroken_files` | fn | crates/interface/src/app_windows/player_frame_reader.rs |
-| `turned` | fn | crates/interface/src/app_windows/player_frame_reader.rs |
 | `TAGS_HEADING` | const | crates/interface/src/app_windows/preferences_pages/addons_page.rs |
 | `TAGS_ARRIVAL` | const | crates/interface/src/app_windows/preferences_pages/addons_page.rs |
 | `ADDONS_LIST` | const | crates/interface/src/app_windows/preferences_pages/addons_page.rs |
@@ -2141,13 +2150,6 @@ Melyth interface: 38 modules as one library
 | `SEARCH_TEXT` | const | crates/interface/src/app_windows/preferences_sections.rs |
 | `PREFERENCES_SECTIONS` | static | crates/interface/src/app_windows/preferences_sections.rs |
 | `preferences_page_form` | fn | crates/interface/src/app_windows/preferences_sections.rs |
-| `PlayerFootage` | struct | crates/interface/src/app_windows/rendered_playback.rs |
-| `RenderedPlayback` | struct | crates/interface/src/app_windows/rendered_playback.rs |
-| `RenderedPlayback::of_engine` | method | crates/interface/src/app_windows/rendered_playback.rs |
-| `RenderedPlayback::plays_here` | method | crates/interface/src/app_windows/rendered_playback.rs |
-| `RenderedPlayback::missing_file` | method | crates/interface/src/app_windows/rendered_playback.rs |
-| `RenderedPlayback::footage` | method | crates/interface/src/app_windows/rendered_playback.rs |
-| `RenderedPlayback::launch` | method | crates/interface/src/app_windows/rendered_playback.rs |
 | `CURSOR_RING_UNITS` | const | crates/interface/src/app_windows/shell_design.rs |
 | `CURSOR_TICK_INNER_UNITS` | const | crates/interface/src/app_windows/shell_design.rs |
 | `CURSOR_TICK_OUTER_UNITS` | const | crates/interface/src/app_windows/shell_design.rs |
@@ -5419,6 +5421,7 @@ Melyth interface: 38 modules as one library
 | `outliner_menu_press` | fn | crates/interface/src/outliner/outliner_menu_press.rs |
 | `MenuEntry` | enum | crates/interface/src/outliner/outliner_menu_tables.rs |
 | `MenuTable` | struct | crates/interface/src/outliner/outliner_menu_tables.rs |
+| `RELOCATE_LIBRARY` | const | crates/interface/src/outliner/outliner_menu_tables.rs |
 | `menu_table` | fn | crates/interface/src/outliner/outliner_menu_tables.rs |
 | `has_shared_tail` | fn | crates/interface/src/outliner/outliner_menu_tables.rs |
 | `shared_tail` | fn | crates/interface/src/outliner/outliner_menu_tables.rs |
@@ -5525,6 +5528,7 @@ Melyth interface: 38 modules as one library
 | `OutlinerPick` | struct | crates/interface/src/outliner/outliner_pick.rs |
 | `OutlinerPick::parse_pick` | method | crates/interface/src/outliner/outliner_pick.rs |
 | `OutlinerPick::is` | method | crates/interface/src/outliner/outliner_pick.rs |
+| `OutlinerPick::relocates_library` | method | crates/interface/src/outliner/outliner_pick.rs |
 | `OutlinerPick::words` | method | crates/interface/src/outliner/outliner_pick.rs |
 | `OutlinerRegion::move_pointer` | method | crates/interface/src/outliner/outliner_pointer.rs |
 | `OutlinerRegion::press_at` | method | crates/interface/src/outliner/outliner_pointer.rs |
@@ -5606,6 +5610,7 @@ Melyth interface: 38 modules as one library
 | `last_key` | fn | crates/interface/src/outliner/outliner_row_targets.rs |
 | `armature_target` | fn | crates/interface/src/outliner/outliner_row_targets.rs |
 | `override_target` | fn | crates/interface/src/outliner/outliner_row_targets.rs |
+| `relocatable_library` | fn | crates/interface/src/outliner/outliner_row_targets.rs |
 | `parse_row_target` | fn | crates/interface/src/outliner/outliner_row_targets.rs |
 | `object_icon_word` | fn | crates/interface/src/outliner/outliner_row_targets.rs |
 | `object_icon` | fn | crates/interface/src/outliner/outliner_row_targets.rs |
@@ -10395,6 +10400,17 @@ Melyth interface orchestrator: view state and open operations, calling the engin
 | `OpenEyedropper::sampled_value` | method | crates/interface-orchestrator/src/open_eyedropper.rs |
 | `OpenEyedropper::finish` | method | crates/interface-orchestrator/src/open_eyedropper.rs |
 | `OpenEyedropper::cancel` | method | crates/interface-orchestrator/src/open_eyedropper.rs |
+| `DraggedSetting` | struct | crates/interface-orchestrator/src/value_drag.rs |
+| `DragRequest` | struct | crates/interface-orchestrator/src/value_drag.rs |
+| `DragRequest::of_row` | method | crates/interface-orchestrator/src/value_drag.rs |
+| `DragRequest::nothing_to_drag` | method | crates/interface-orchestrator/src/value_drag.rs |
+| `ValueDrag` | struct | crates/interface-orchestrator/src/value_drag.rs |
+| `ValueDrag::started` | method | crates/interface-orchestrator/src/value_drag.rs |
+| `ValueDrag::path` | method | crates/interface-orchestrator/src/value_drag.rs |
+| `ValueDrag::gesture` | method | crates/interface-orchestrator/src/value_drag.rs |
+| `ValueDrag::moved_to` | method | crates/interface-orchestrator/src/value_drag.rs |
+| `ValueDrag::note_shown` | method | crates/interface-orchestrator/src/value_drag.rs |
+| `ValueDrag::status_text` | method | crates/interface-orchestrator/src/value_drag.rs |
 
 ## melyth-screen
 
