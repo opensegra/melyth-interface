@@ -1,5 +1,4 @@
 mod addons_and_extensions_behaviour;
-mod animation_player_behaviour;
 mod app_window_behaviour;
 mod dialog_tables_behaviour;
 mod dialog_windows_behaviour;

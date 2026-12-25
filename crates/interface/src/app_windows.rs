@@ -1,5 +1,4 @@
 pub mod animation_player_region;
-pub mod animation_player_window;
 pub mod app_window;
 pub mod app_window_catalogue;
 pub mod app_window_error;
@@ -15,11 +14,9 @@ pub mod form_table;
 pub mod interface_app_windows_requests;
 pub mod laid_out_shift;
 pub mod options_windows;
-pub mod player_frame_reader;
 pub mod preferences_pages;
 pub mod preferences_region;
 pub mod preferences_sections;
-pub mod rendered_playback;
 pub mod shell_design;
 pub mod shell_menu_words;
 pub mod shown_value_kinds;

@@ -12650,7 +12650,7 @@ measured, and the scene's vertices and triangles. Clean Up Space Data forgets th
 now, in every workspace and window. Areas behind a maximized one count as shown.
 
 ## D-22425 · View Animation plays the rendered frames in a window of the app, or in the player the preference names
-**Where:** crates/interface/src/app_windows/rendered_playback.rs, crates/interface/src/app_windows/player_frame_reader.rs, crates/interface/src/app_windows/animation_player_window.rs, apps/melyth/src/host_player_window.rs, apps/melyth/src/interface_session/view_animation.rs
+**Where:** crates/hosting/src/animation_player/rendered_playback.rs, crates/hosting/src/animation_player/player_frame_reader.rs, crates/hosting/src/animation_player/animation_player_window.rs, apps/melyth/src/host_player_window.rs, apps/melyth/src/interface_session/view_animation.rs
 
 2026-12-25. View Animation reads the paths the last render settings write to from the published snapshot. With the Internal player
 a window of the app plays them; any other choice in Preferences, File Paths starts that program with the reference's arguments.
@@ -12666,3 +12666,6 @@ starts from the first frame of the range that is played. Like the reference it s
 needs the video driver the preferences choose; without it the window says so.
 
 Not done: sound of a movie, zoom, and the file name and speed the reference writes over the picture.
+
+The frame reader and the player window are in `melyth-hosting`, because the interface crate does not reach the media engine; the
+interface crate keeps only the player's region, which draws a picture it is given.
