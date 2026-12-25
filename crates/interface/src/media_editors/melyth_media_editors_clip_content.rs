@@ -37,11 +37,13 @@ fn look_code(look: ClipPictureLook) -> u64 {
     (hidden << 1) | u64::from(look.grayscale)
 }
 
-fn picture_id_of(clip: MovieClipId, clip_frame: i32, look: ClipPictureLook) -> PictureId {
+fn picture_id_of(clip: MovieClipId, (clip_frame, load): (i32, u64), look: ClipPictureLook) -> PictureId {
     let mixed = (PICTURE_SEED ^ clip.0).wrapping_mul(PICTURE_PRIME);
     let framed = (mixed ^ (clip_frame as i64 as u64)).wrapping_mul(PICTURE_PRIME);
 
-    PictureId((framed ^ look_code(look)).wrapping_mul(PICTURE_PRIME))
+    let loaded = (framed ^ load).wrapping_mul(PICTURE_PRIME);
+
+    PictureId((loaded ^ look_code(look)).wrapping_mul(PICTURE_PRIME))
 }
 
 fn shown_display(display: &ClipMarkerDisplay) -> ClipMarkerDisplayShown {
@@ -204,7 +206,7 @@ pub fn clip_picture_pixels(engine: &dyn SnapshotReads, look: ClipPictureLook) ->
     let clip = engine.editors_movie_clip()?;
     let shown_clip_frame = current_clip_frame(engine, clip);
     let loaded = engine.clip_picture(clip.id, shown_clip_frame)?.ok()?;
-    let picture = picture_id_of(clip.id, shown_clip_frame, look);
+    let picture = picture_id_of(clip.id, (shown_clip_frame, loaded.load), look);
     let row_values = loaded.width.max(1) * 4;
     let rgba = loaded
         .rgba
@@ -393,7 +395,10 @@ pub fn clip_canvas_of(
         .and_then(|loaded| loaded.as_ref().err())
         .map(|error| ContentNotice { title: Some(clip.name.clone()), body: error.clone() });
     let decoded = loaded.and_then(Result::ok);
-    let picture = (decoded.is_some() && !look.muted).then(|| picture_id_of(clip.id, shown_clip_frame, look));
+    let picture = decoded
+        .as_ref()
+        .filter(|_| !look.muted)
+        .map(|frame| picture_id_of(clip.id, (shown_clip_frame, frame.load), look));
     let (width_pixels, height_pixels) = match decoded {
         Some(frame) => (frame.width as u32, frame.height as u32),
         None => (clip.size[0], clip.size[1]),
@@ -452,10 +457,11 @@ mod tests {
     }
 
     #[test]
-    fn each_look_of_a_frame_is_its_own_picture() {
+    fn each_look_and_each_load_of_a_frame_is_its_own_picture() {
         let gray = ClipPictureLook { grayscale: true, ..ClipPictureLook::default() };
-        let picture_in = |look| picture_id_of(MovieClipId(3), 10, look);
+        let picture_in = |look| picture_id_of(MovieClipId(3), (10, 1), look);
 
         assert_ne!(picture_in(gray), picture_in(ClipPictureLook::default()));
+        assert_ne!(picture_in(gray), picture_id_of(MovieClipId(3), (10, 2), gray));
     }
 }
