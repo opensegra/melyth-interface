@@ -18,8 +18,8 @@ use melyth_interface::media_editors::media_geometry::{
 };
 use melyth_interface::media_editors::sequencer_preview_snapshot::SequencerViewShown;
 use melyth_interface::timeline::timeline_operators::{
-    FRAME_CURRENT_PATH, JUMP_TO_END, JUMP_TO_START, PLAY, PLAY_REVERSE, TOGGLE_AUTO_KEYING, TOGGLE_OVERLAYS,
-    TimelineOperation, USE_PREVIEW_RANGE_PATH,
+    FRAME_CURRENT_PATH, JUMP_TO_END, JUMP_TO_START, PLAY, PLAY_REVERSE, TOGGLE_AUTO_KEYING, TimelineOperation,
+    USE_PREVIEW_RANGE_PATH,
 };
 use melyth_interface_draw::draw_list::{DrawItem, TextFace};
 use melyth_interface_draw::point_rect::RegionPoint;
@@ -531,13 +531,10 @@ fn the_footer_sits_at_the_bottom_with_the_playback_controls() -> TestOutcome {
         USE_PREVIEW_RANGE_PATH,
         "scene.frame_start",
         "scene.frame_end",
-        TOGGLE_OVERLAYS,
     ] {
         let found = target(&laid.hits.targets, control_id).ok_or(format!("missing {control_id}"))?;
         assert!(found.rect.y >= footer_top && found.rect.max_y() <= REGION_VIEW.height_points, "{control_id}");
     }
-
-    assert_eq!(target(&laid.hits.targets, TOGGLE_OVERLAYS).map(|found| found.enabled), Some(false));
 
     let mut on_top = footer_snapshot();
 

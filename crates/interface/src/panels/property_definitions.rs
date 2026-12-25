@@ -24,17 +24,15 @@ const DEFINITION_FIELD_COUNT: usize = 14;
 const DEFINITION_SOURCES: [&str; 11] = [
     include_str!("../../data/interface/panels/property_definitions_aov_to_cache_file.tsv"),
     include_str!("../../data/interface/panels/property_definitions_cache_file_to_dynamic_paint_surface.tsv"),
-    include_str!(
-        "../../data/interface/panels/property_definitions_dynamic_paint_surface_to_grease_pencil_color_modifier.tsv"
-    ),
-    include_str!("../../data/interface/panels/property_definitions_grease_pencil_color_modifier_to_keyframe.tsv"),
-    include_str!("../../data/interface/panels/property_definitions_keyframe_to_mesh_sequence_cache_modifier.tsv"),
-    include_str!("../../data/interface/panels/property_definitions_mesh_sequence_cache_modifier_to_panel.tsv"),
-    include_str!("../../data/interface/panels/property_definitions_panel_to_render_layer.tsv"),
-    include_str!("../../data/interface/panels/property_definitions_render_layer_to_space_graph_editor.tsv"),
-    include_str!("../../data/interface/panels/property_definitions_space_graph_editor_to_theme_node_editor.tsv"),
-    include_str!("../../data/interface/panels/property_definitions_theme_node_editor_to_volume.tsv"),
-    include_str!("../../data/interface/panels/property_definitions_volume_to_view3d_ot_select_box.tsv"),
+    include_str!("../../data/interface/panels/property_definitions_dynamic_paint_surface_to_grease_pencil.tsv"),
+    include_str!("../../data/interface/panels/property_definitions_grease_pencil_to_int2attribute_value.tsv"),
+    include_str!("../../data/interface/panels/property_definitions_int_attribute_to_mesh_automasking_settings.tsv"),
+    include_str!("../../data/interface/panels/property_definitions_mesh_automasking_settings_to_operator.tsv"),
+    include_str!("../../data/interface/panels/property_definitions_operator_to_property_group_item.tsv"),
+    include_str!("../../data/interface/panels/property_definitions_property_group_item_to_space_clip_editor.tsv"),
+    include_str!("../../data/interface/panels/property_definitions_space_clip_editor_to_theme_dope_sheet.tsv"),
+    include_str!("../../data/interface/panels/property_definitions_theme_dope_sheet_to_view3d_shading.tsv"),
+    include_str!("../../data/interface/panels/property_definitions_view3d_shading_to_view3d_ot_select_box.tsv"),
 ];
 
 struct DefinitionSlot {

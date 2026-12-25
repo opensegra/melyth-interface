@@ -186,25 +186,25 @@ node	body	1	when context.annotation_data_owner && context.annotation_data && Ann
 panel	sidebar.view	VIEW3D_PT_view3d_stereo	Stereoscopy		1	0	state in viewsStereo|engineWorkbenchViewsStereo|engineCyclesViewsStereo|outputMovieViewsStereo|freestyleOnViewsStereo|viewsStereoBakeMultiresNormals|viewsStereoBakeMultiresDisplacement|viewsStereoBakeMultiresVector	
 node	body	0			column	0
 node	body	1			row	0
-node	body	2			property	property.stereo_3d_camera	SpaceView3D.stereo_3d_camera	Camera	expanded	3D	#2300
+node	body	2			property	property.stereo_3d_camera	SpaceView3D.stereo_3d_camera	Camera	expanded	3D	
 node	body	1			label	Display
 node	body	1			row	0
 node	body	2	when		active	render.views_format == "STEREO_3D"
-node	body	3			property	property.show_stereo_3d_cameras	SpaceView3D.show_stereo_3d_cameras	Cameras	toggle	0	#2300
+node	body	3			property	property.show_stereo_3d_cameras	SpaceView3D.show_stereo_3d_cameras	Cameras	toggle	0	
 node	body	1			row	0
 node	body	2			row	0
 node	body	3	when		active	render.views_format == "STEREO_3D"
-node	body	4			property	property.show_stereo_3d_convergence_plane	SpaceView3D.show_stereo_3d_convergence_plane	Plane	toggle	1	#2300
+node	body	4			property	property.show_stereo_3d_convergence_plane	SpaceView3D.show_stereo_3d_convergence_plane	Plane	toggle	1	
 node	body	2			row	0
 node	body	3	when		active	SpaceView3D.show_stereo_3d_convergence_plane
 node	body	4	when		active	render.views_format == "STEREO_3D"
-node	body	5			property	property.stereo_3d_convergence_plane_alpha	SpaceView3D.stereo_3d_convergence_plane_alpha	Alpha	number	0.150	#2300
+node	body	5			property	property.stereo_3d_convergence_plane_alpha	SpaceView3D.stereo_3d_convergence_plane_alpha	Alpha	number	0.150	
 node	body	1			row	0
 node	body	2			row	0
-node	body	3			property	property.show_stereo_3d_volume	SpaceView3D.show_stereo_3d_volume	Volume	toggle	0	#2300
+node	body	3			property	property.show_stereo_3d_volume	SpaceView3D.show_stereo_3d_volume	Volume	toggle	0	
 node	body	2			row	0
 node	body	3	when		active	SpaceView3D.show_stereo_3d_volume
-node	body	4			property	property.stereo_3d_volume_alpha	SpaceView3D.stereo_3d_volume_alpha	Alpha	number	0.050	#2300
+node	body	4			property	property.stereo_3d_volume_alpha	SpaceView3D.stereo_3d_volume_alpha	Alpha	number	0.050	
 panel	sidebar.animation	VIEW3D_PT_copy_global_transform	Global Transform		0	0		
 node	body	0			operator	object.copy_global_transform	Copy	COPYDOWN	
 node	body	0			column	1

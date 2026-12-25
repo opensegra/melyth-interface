@@ -98,7 +98,9 @@ pub fn prepare_panel_tables() {
     panel_tabs_by_id();
     lines_by_tab();
 
-    let _ = panel_subject_condition(0);
+    for line in &panel_state_tables().subject_conditions {
+        line.condition();
+    }
 
     panels_of_tab("render");
 }
@@ -375,16 +377,31 @@ const PANEL_STATE_NAMES: &str = include_str!("../../data/interface/panels/panel_
 
 const PANEL_SUBJECT_CONDITIONS: &str = include_str!("../../data/interface/panels/panel_subject_conditions.tsv");
 
+struct SubjectLine {
+    text: &'static str,
+    condition: OnceLock<Condition>,
+}
+
+impl SubjectLine {
+    fn new(text: &'static str) -> SubjectLine {
+        SubjectLine { text, condition: OnceLock::new() }
+    }
+
+    fn condition(&self) -> &Condition {
+        self.condition.get_or_init(|| Condition::from(format!("subject {}", self.text)))
+    }
+}
+
 struct PanelStateTables {
     state_names: Vec<&'static str>,
-    subject_conditions: Vec<&'static str>,
+    subject_conditions: Vec<SubjectLine>,
     render_state_conditions: RenderStateConditions,
 }
 
 static PANEL_STATE_TABLES: OnceLock<PanelStateTables> = OnceLock::new();
 
 pub fn panel_subject_condition(line_number: usize) -> Option<&'static str> {
-    panel_state_tables().subject_conditions.get(line_number.checked_sub(1)?).copied()
+    panel_state_tables().subject_conditions.get(line_number.checked_sub(1)?).map(|line| line.text)
 }
 
 fn panel_state_tables() -> &'static PanelStateTables {
@@ -394,7 +411,7 @@ fn panel_state_tables() -> &'static PanelStateTables {
         PanelStateTables {
             render_state_conditions: RenderStateConditions::new(&state_names),
             state_names,
-            subject_conditions: PANEL_SUBJECT_CONDITIONS.lines().collect(),
+            subject_conditions: PANEL_SUBJECT_CONDITIONS.lines().map(SubjectLine::new).collect(),
         }
     })
 }
@@ -402,10 +419,10 @@ fn panel_state_tables() -> &'static PanelStateTables {
 struct PanelLineReader {
     line_fields: Vec<&'static str>,
     state_tables: &'static PanelStateTables,
-    text_by_condition: HashMap<(&'static str, &'static str), Option<String>>,
+    condition_by_states: HashMap<&'static str, Condition>,
     panel_shown_in_hex: &'static str,
     domain: StateDomain,
-    item_condition_by_states: HashMap<(StateDomain, &'static str, &'static str), Option<String>>,
+    item_condition_by_states: HashMap<(StateDomain, &'static str, &'static str), Option<Condition>>,
     placed_condition_by_fields: HashMap<PlacedConditionFields, Option<Condition>>,
 }
 
@@ -416,7 +433,7 @@ impl PanelLineReader {
         Self {
             line_fields: Vec::with_capacity(64),
             state_tables: panel_state_tables(),
-            text_by_condition: HashMap::new(),
+            condition_by_states: HashMap::new(),
             panel_shown_in_hex: "",
             domain: StateDomain::Properties,
             item_condition_by_states: HashMap::new(),
@@ -434,83 +451,90 @@ impl PanelLineReader {
             return known.clone();
         }
 
-        let condition = self.placed_condition(item_shown_in_hex, subject_index).map(Condition::from);
+        let condition = self.placed_condition(item_shown_in_hex, subject_index);
 
         self.placed_condition_by_fields.insert(fields, condition.clone());
 
         condition
     }
 
-    fn item_condition(&mut self, item_shown_in_hex: &'static str) -> Option<String> {
+    fn item_condition(&mut self, item_shown_in_hex: &'static str) -> Option<Condition> {
         if let Some(drawn) = drawn_condition(item_shown_in_hex) {
-            return drawn.map(str::to_owned);
+            return drawn.map(Condition::from);
         }
         if is_condition_text(item_shown_in_hex) {
-            return Some(item_shown_in_hex.to_owned());
+            return Some(Condition::from(item_shown_in_hex));
         }
 
-        let panel_shown_in_hex = self.panel_shown_in_hex;
-        if let Some(known) = self.item_condition_by_states.get(&(self.domain, panel_shown_in_hex, item_shown_in_hex)) {
+        let states = (self.domain, self.panel_shown_in_hex, item_shown_in_hex);
+        if let Some(known) = self.item_condition_by_states.get(&states) {
             return known.clone();
         }
 
         let conditions = &self.state_tables.render_state_conditions;
-        let condition = conditions.item_condition(panel_shown_in_hex, item_shown_in_hex, self.domain).or_else(|| {
-            conditions
-                .restricts(panel_shown_in_hex, item_shown_in_hex, self.domain)
-                .then(|| self.state_condition_text(item_shown_in_hex))
-                .flatten()
-        });
+        let condition = match conditions.item_condition(self.panel_shown_in_hex, item_shown_in_hex, self.domain) {
+            Some(text) => Some(Condition::from(text)),
+            None if conditions.restricts(self.panel_shown_in_hex, item_shown_in_hex, self.domain) => {
+                self.state_condition(item_shown_in_hex)
+            }
+            None => None,
+        };
 
-        self.item_condition_by_states.insert((self.domain, panel_shown_in_hex, item_shown_in_hex), condition.clone());
+        self.item_condition_by_states.insert(states, condition.clone());
 
         condition
     }
 
-    fn placed_condition(&mut self, item_shown_in_hex: &'static str, subject_index: &'static str) -> Option<String> {
+    fn placed_condition(&mut self, item_shown_in_hex: &'static str, subject_index: &'static str) -> Option<Condition> {
         let state_condition = self.item_condition(item_shown_in_hex);
-        let subject_condition =
-            if subject_index.is_empty() { None } else { self.shown_when_text("", subject_index).flatten() };
+        let subject_condition = if subject_index.is_empty() { None } else { self.subject_condition(subject_index) };
 
         match (state_condition, subject_condition) {
-            (Some(state), Some(subject)) => Some(format!("{state} && {subject}")),
+            (Some(state), Some(subject)) => Some(Condition::joined(&state, &subject)),
             (state, subject) => state.or(subject),
         }
     }
 
-    fn shown_when_text(&mut self, shown_in_hex: &'static str, subject_index: &'static str) -> Option<Option<String>> {
-        if is_condition_text(shown_in_hex) {
-            let subject = if subject_index.is_empty() { None } else { self.shown_when_text("", subject_index)? };
+    fn panel_condition(
+        &mut self,
+        shown_in_hex: &'static str,
+        subject_index: &'static str,
+    ) -> Option<Option<Condition>> {
+        let states = if is_condition_text(shown_in_hex) {
+            let text = condition_text_of(shown_in_hex);
+            let is_drawn = drawn_condition(shown_in_hex).is_some();
 
-            let shown = condition_text_of(shown_in_hex);
+            Some(if is_drawn { Condition::polled(text) } else { Condition::from(text) })
+        } else if shown_in_hex.is_empty() {
+            None
+        } else {
+            Some(self.state_condition(shown_in_hex)?)
+        };
+        let subject = if subject_index.is_empty() { None } else { Some(self.subject_condition(subject_index)?) };
 
-            return Some(Some(match subject {
-                Some(subject) => format!("{shown} && {subject}"),
-                None => shown.to_owned(),
-            }));
-        }
+        Some(match (states, subject) {
+            (Some(states), Some(subject)) => Some(Condition::joined(&states, &subject)),
+            (states, subject) => states.or(subject),
+        })
+    }
 
-        if let Some(known) = self.text_by_condition.get(&(shown_in_hex, subject_index)) {
+    fn state_condition(&mut self, shown_in_hex: &'static str) -> Option<Condition> {
+        if let Some(known) = self.condition_by_states.get(shown_in_hex) {
             return Some(known.clone());
         }
 
-        let mut parts = Vec::new();
+        let condition = Condition::from(self.state_condition_text(shown_in_hex)?);
 
-        if !shown_in_hex.is_empty() {
-            parts.push(self.state_condition_text(shown_in_hex)?);
-        }
-        if !subject_index.is_empty() {
-            let index = subject_index.parse::<usize>().ok()?;
-            let subject = self.state_tables.subject_conditions.get(index.checked_sub(1)?)?;
+        self.condition_by_states.insert(shown_in_hex, condition.clone());
 
-            parts.push(format!("subject {subject}"));
-        }
+        Some(condition)
+    }
 
-        let text = (!parts.is_empty()).then(|| parts.join(" && "));
+    fn subject_condition(&self, subject_index: &str) -> Option<Condition> {
+        let index = subject_index.parse::<usize>().ok()?;
+        let line = self.state_tables.subject_conditions.get(index.checked_sub(1)?)?;
 
-        self.text_by_condition.insert((shown_in_hex, subject_index), text.clone());
-
-        Some(text)
+        Some(line.condition().clone())
     }
 
     fn state_condition_text(&self, shown_in_hex: &str) -> Option<String> {
@@ -584,7 +608,7 @@ fn parsed_panel(fields: &[&'static str], line_reader: &mut PanelLineReader) -> O
         return None;
     }
 
-    let shown_when = line_reader.shown_when_text(fields[7], fields[8])?;
+    let shown_when = line_reader.panel_condition(fields[7], fields[8])?;
 
     line_reader.panel_shown_in_hex = fields[7];
     line_reader.domain = if fields[1].starts_with(VIEWPORT_HEADER_TAB_PREFIX) {
@@ -600,10 +624,7 @@ fn parsed_panel(fields: &[&'static str], line_reader: &mut PanelLineReader) -> O
         parent: optional_text(fields[4]),
         closed_at_first: fields[5] == "1",
         hides_header: fields[6] == "1",
-        shown_when: shown_when.map(|text| match drawn_condition(fields[7]) {
-            Some(Some(_)) => Condition::polled(&text),
-            _ => Condition::from(text),
-        }),
+        shown_when,
         header: Vec::new(),
         body: Vec::new(),
     })
@@ -714,12 +735,17 @@ fn operator_node(operation: PressedOperation, label: &str, icon: Option<String>,
     PanelRow::Tooltip { text: arriving_tooltip(label, arrival), children: vec![operator] }
 }
 
+fn reads_through_a_pointer(owner_property: &str) -> bool {
+    owner_property.split('.').count() > 2
+}
+
 fn property_node(columns: &[&str]) -> PanelRow {
     let key = columns[0];
     let definition = property_definition(columns[1]);
 
     let path = match definition {
         Some(found) => found.path.clone(),
+        None if reads_through_a_pointer(columns[1]) => unescaped_field(columns[1]),
         None => unescaped_field(key.strip_prefix("property.").unwrap_or(key)),
     };
     let control = match definition {

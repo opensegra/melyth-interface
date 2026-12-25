@@ -1,3 +1,81 @@
+PropertyGroupItem.double	double		Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+PropertyGroupItem.double_array	double_array		Float	NONE	NONE	1	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0
+PropertyGroupItem.bool	bool		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PropertyGroupItem.bool_array	bool_array		Boolean	NONE	NONE	1	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	bs:0
+PropertyGroupItem.enum	enum		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:DEFAULT
+PropertyGroupItem.group	group		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+PropertyGroupItem.collection	collection		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+PropertyGroupItem.idp_array	idp_array		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+PropertyGroupItem.id	id		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+QuaternionAttribute.data	data		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+QuaternionAttributeValue.value	Value	Quaternion	Float	NONE	NONE	4	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0,0.0
+RaytraceEEVEE.resolution_scale	Resolution	Determines the number of rays per pixel. Higher resolution uses more memory.	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:2
+RaytraceEEVEE.use_backface_hit	Hit Backfaces	Consider rays hitting backfaces as valid	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+RaytraceEEVEE.backface_radiance_scale	Backface Radiance Scale	Amount of the front face lighting to reuse for backface lighting approximation	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.25
+RaytraceEEVEE.use_denoise	Denoise	Enable noise reduction techniques for raytraced effects	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+RaytraceEEVEE.denoise_spatial	Spatial Reuse	Reuse neighbor pixels' rays	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+RaytraceEEVEE.denoise_temporal	Temporal Accumulation	Accumulate samples by reprojecting last tracing results	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+RaytraceEEVEE.denoise_bilateral	Bilateral Filter	Blur the resolved radiance using a bilateral filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+RaytraceEEVEE.screen_trace_thickness	Screen-Trace Thickness	Surface thickness used to detect intersection when using screen-tracing	Float	DISTANCE	LENGTH	0	1e-6	3.402823466385289e38	0.001	3.402823466385289e38	5.0	3	f:0.1
+RaytraceEEVEE.trace_max_roughness	Raytrace Max Roughness	Maximum roughness to use the tracing pipeline for. Higher roughness surfaces will use fast GI approximation. A value of 1 will disable fast GI approximation.	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.5
+RaytraceEEVEE.screen_trace_quality	Screen-Trace Precision	Precision of the screen space ray-tracing	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.25
+ReadOnlyInteger.value	Value		Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+Region.type	Region Type	Type of this region	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:WINDOW
+Region.x	X Position	The window relative vertical location of the region	Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+Region.y	Y Position	The window relative horizontal location of the region	Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+Region.width	Width	Region width	Int	UNSIGNED	NONE	0	0.0	32767.0	0.0	32767.0	1.0	0	i:0
+Region.height	Height	Region height	Int	UNSIGNED	NONE	0	0.0	32767.0	0.0	32767.0	1.0	0	i:0
+Region.view2d	View2D	2D view of the region	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Region.alignment	Alignment	Alignment of the region within the area	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NONE
+Region.data	Region Data	Region specific data (the type depends on the region type)	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Region.active_panel_category	Active Panel Category	The current active panel category, may be Null if the region does not support this feature (NOTE: these categories are generated at runtime, so list may be empty at initialization, before any drawing took place)	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:UNSUPPORTED
+RegionView3D.lock_rotation	Lock Rotation	Lock view rotation of side views to Top/Front/Right	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+RegionView3D.show_sync_view	Sync Zoom/Pan	Sync view position between side views	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+RegionView3D.use_box_clip	Clip Contents	Clip view contents based on what is visible in other side views	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+RegionView3D.perspective_matrix	Perspective Matrix	Current perspective matrix (``window_matrix * view_matrix``)	Float	MATRIX	NONE	16	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+RegionView3D.window_matrix	Window Matrix	Current window matrix	Float	MATRIX	NONE	16	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+RegionView3D.view_matrix	View Matrix	Current view matrix	Float	MATRIX	NONE	16	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+RegionView3D.view_perspective	Perspective	View Perspective	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ORTHO
+RegionView3D.is_perspective	Is Perspective		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+RegionView3D.is_orthographic_side_view	Is Axis Aligned	Whether the current view is aligned to an axis (does not check whether the view is orthographic, use "is_perspective" for that). Setting this will rotate the view to the closest axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+RegionView3D.use_clip_planes	Use Clip Planes		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+RegionView3D.clip_planes	Clip Planes		Float	NONE	NONE	24	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+RegionView3D.view_location	View Location	View pivot location	Float	TRANSLATION	LENGTH	3	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	5	fs:0.0,0.0,0.0
+RegionView3D.view_rotation	View Rotation	Rotation in quaternions (keep normalized)	Float	QUATERNION	NONE	4	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0,0.0
+RegionView3D.view_distance	Distance	Distance to the view location	Float	UNSIGNED	NONE	0	0.0	3.402823466385289e38	0.0	10000.0	10.0	3	f:0.0
+RegionView3D.view_camera_zoom	Camera Zoom	Zoom factor in camera view	Float	UNSIGNED	NONE	0	-30.0	600.0	-30.0	600.0	10.0	3	f:0.0
+RegionView3D.view_camera_offset	Camera Offset	View shift in camera view	Float	NONE	NONE	2	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0
+RemeshModifier.mode	Mode		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:VOXEL
+RemeshModifier.scale	Scale	The ratio of the largest dimension of the model over the size of the grid	Float	NONE	NONE	0	0.0	0.99	0.0	0.99	0.01	3	f:0.9
+RemeshModifier.threshold	Threshold	If removing disconnected pieces, minimum size of components to preserve as a ratio of the number of polygons in the largest component	Float	NONE	NONE	0	0.0	1.0	0.0	1.0	0.1	3	f:1.0
+RemeshModifier.octree_depth	Octree Depth	Resolution of the octree. Higher values give finer details	Int	NONE	NONE	0	1.0	24.0	1.0	12.0	1.0	0	i:4
+RemeshModifier.sharpness	Sharpness	Tolerance for outliers. Lower values filter noise while higher values will reproduce edges closer to the input	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	0.0	2.0	0.1	3	f:1.0
+RemeshModifier.voxel_size	Voxel Size	Size of the voxel in object space used for volume evaluation. Lower values preserve finer details.	Float	DISTANCE	LENGTH	0	0.0	3.402823466385289e38	0.0001	2.0	0.1	3	f:0.1
+RemeshModifier.adaptivity	Adaptivity	Reduces the final face count by simplifying geometry where detail is not needed, generating triangles. A value greater than 0 disables Fix Poles.	Float	DISTANCE	LENGTH	0	-3.402823466385289e38	3.402823466385289e38	0.0	1.0	0.1	3	f:0.0
+RemeshModifier.use_remove_disconnected	Remove Disconnected		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+RemeshModifier.use_smooth_shade	Smooth Shading	Output faces with smooth shading rather than flat shaded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+RenderEngine.is_animation	is_animation		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+RenderEngine.is_preview	is_preview		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+RenderEngine.camera_override	camera_override		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+RenderEngine.layer_override	layer_override		Boolean	LAYER_MEMBER	NONE	20	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	bs:0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+RenderEngine.resolution_x	resolution_x		Int	PIXEL	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+RenderEngine.resolution_y	resolution_y		Int	PIXEL	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+RenderEngine.temporary_directory	temporary_directory		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+RenderEngine.render	Render Data		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+RenderEngine.use_highlight_tiles	use_highlight_tiles		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+RenderEngine.bl_idname	bl_idname		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+RenderEngine.bl_label	bl_label		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+RenderEngine.bl_use_preview	Use Preview Render	Render engine supports being used for rendering previews of materials, lights and worlds	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+RenderEngine.bl_use_postprocess	Use Post Processing	Apply compositing on render results	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+RenderEngine.bl_use_eevee_viewport	Use EEVEE Viewport	Uses EEVEE for viewport shading in Material Preview shading mode	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+RenderEngine.bl_use_custom_freestyle	Use Custom Freestyle	Handles freestyle rendering on its own, instead of delegating it to EEVEE	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+RenderEngine.bl_use_image_save	Use Image Save	Save images/movie to disk while rendering an animation. Disabling image saving is only supported when bl_use_postprocess is also disabled.	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+RenderEngine.bl_use_gpu_context	Use GPU Context	Enable OpenGL context for the render method, for engines that render using OpenGL	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+RenderEngine.bl_use_shading_nodes_custom	Use Custom Shading Nodes	Don't expose Cycles and EEVEE shading nodes in the node editor user interface, so separate nodes can be used instead	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+RenderEngine.bl_use_spherical_stereo	Use Spherical Stereo	Support spherical stereo camera models	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+RenderEngine.bl_use_stereo_viewport	Use Stereo Viewport	Support rendering stereo 3D viewport	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+RenderEngine.bl_use_materialx	Use MaterialX	Use MaterialX for exporting materials to Hydra	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+RenderLayer.name	Name	View layer name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
 RenderLayer.use_solid	Solid	Render Solid faces in this Layer	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 RenderLayer.use_sky	Sky	Render Sky in this Layer	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 RenderLayer.use_ao	Ambient Occlusion	Render Ambient Occlusion in this Layer	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
@@ -800,81 +878,3 @@ SpaceClipEditor.show_bundles	Show Bundles	Show projection of 3D markers into foo
 SpaceClipEditor.use_mute_footage	Mute Footage	Mute footage and show black background instead	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 SpaceClipEditor.show_disabled	Show Disabled	Show disabled tracks from the footage	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
 SpaceClipEditor.show_metadata	Show Metadata	Show metadata of clip	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-SpaceClipEditor.scopes	Scopes	Scopes to visualize movie clip statistics	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-SpaceClipEditor.show_names	Show Names	Show track names and status	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-SpaceClipEditor.show_grid	Show Grid	Show grid showing lens distortion	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-SpaceClipEditor.show_stable	Show Stable	Show stable footage in editor (if stabilization is enabled)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-SpaceClipEditor.use_manual_calibration	Manual Calibration	Use manual calibration helpers	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-SpaceClipEditor.show_annotation	Show Annotation	Show annotations for this view	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
-SpaceClipEditor.show_filters	Show Filters	Show filters for graph editor	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-SpaceClipEditor.show_graph_frames	Show Frames	Show curve for per-frame average error (camera motion should be solved first)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
-SpaceClipEditor.show_graph_tracks_motion	Show Tracks Motion	Display speed curves for the selected tracks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
-SpaceClipEditor.show_graph_tracks_error	Show Tracks Error	Display the reprojection error curve for selected tracks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-SpaceClipEditor.show_graph_only_selected	Only Show Selected	Only include channels relating to selected objects and data	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-SpaceClipEditor.show_graph_hidden	Display Hidden	Include channels from objects/bone that are not visible	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-SpaceClipEditor.show_red_channel	Show Red Channel	Show red channel in the frame	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
-SpaceClipEditor.show_green_channel	Show Green Channel	Show green channel in the frame	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
-SpaceClipEditor.show_blue_channel	Show Blue Channel	Show blue channel in the frame	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
-SpaceClipEditor.use_grayscale_preview	Grayscale	Display frame in grayscale mode	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-SpaceClipEditor.show_seconds	Use Timecode	Show timing as a timecode instead of frames	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-SpaceClipEditor.annotation_source	Annotation Source	Where the annotation comes from	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:CLIP
-SpaceClipEditor.cursor_location	2D Cursor Location	2D cursor location for this view	Float	XYZ	NONE	2	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0
-SpaceClipEditor.pivot_point	Pivot Point	Pivot center for rotation/scaling	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:MEDIAN_POINT
-SpaceClipEditor.show_gizmo	Show Gizmo	Show gizmos of all types	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
-SpaceClipEditor.show_gizmo_navigate	Navigate Gizmo	Viewport navigation gizmo	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
-SpaceClipEditor.zoom_percentage	Zoom	Zoom percentage	Float	PERCENTAGE	NONE	0	0.4	80000.0	25.0	400.0	100.0	0	f:100.0
-SpaceClipEditor.overlay	Overlay Settings	Settings for display of overlays in the Movie Clip editor	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-SpaceClipOverlay.show_overlays	Show Overlays	Display overlays like cursor and annotations	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
-SpaceClipOverlay.show_cursor	Show Overlays	Display 2D cursor	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
-SpaceConsole.font_size	Font Size	Font size to use for displaying the text	Int	NONE	NONE	0	1.0	256.0	1.0	256.0	1.0	0	i:0
-SpaceConsole.select_start	select_start		Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
-SpaceConsole.select_end	select_end		Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
-SpaceConsole.prompt	Prompt	Command line prompt	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-SpaceConsole.language	Language	Command line prompt language	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-SpaceConsole.history	History	Command history	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-SpaceConsole.scrollback	Output	Command output	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-SpaceDopeSheetEditor.show_region_footer	Footer		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-SpaceDopeSheetEditor.show_region_channels	Channels		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-SpaceDopeSheetEditor.show_region_ui	Sidebar		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-SpaceDopeSheetEditor.show_region_hud	Adjust Last Operation		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-SpaceDopeSheetEditor.mode	Mode	Editing context being displayed	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ACTION
-SpaceDopeSheetEditor.ui_mode	Mode	Editing context being displayed	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ACTION
-SpaceDopeSheetEditor.show_seconds	Use Timecode	Show timing as a timecode instead of frames	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-SpaceDopeSheetEditor.show_sliders	Show Sliders	Show sliders beside F-Curve channels	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-SpaceDopeSheetEditor.show_pose_markers	Show Pose Markers	Show markers belonging to the active action instead of Scene markers (Action and Shape Key Editors only)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-SpaceDopeSheetEditor.show_interpolation	Show Handles and Interpolation	Display keyframe handle types and non-Bézier interpolation modes	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-SpaceDopeSheetEditor.show_extremes	Show Curve Extremes	Mark keyframes where the key value flow changes direction, based on comparison with adjacent keys	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-SpaceDopeSheetEditor.show_markers	Show Markers	If any exists, show markers in a separate row at the bottom of the editor	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-SpaceDopeSheetEditor.use_auto_merge_keyframes	Auto-Merge Keyframes	Automatically merge nearby keyframes	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
-SpaceDopeSheetEditor.use_realtime_update	Realtime Updates	When transforming keyframes, changes to the animation data are flushed to other views	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
-SpaceDopeSheetEditor.use_marker_sync	Sync Markers	Sync Markers with keyframe edits	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-SpaceDopeSheetEditor.dopesheet	Dope Sheet	Settings for filtering animation data	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-SpaceDopeSheetEditor.show_cache	Show Cache	Show the status of cached frames in the timeline	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-SpaceDopeSheetEditor.cache_softbody	Softbody	Show the active object's softbody point cache	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-SpaceDopeSheetEditor.cache_particles	Particles	Show the active object's particle point cache	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-SpaceDopeSheetEditor.cache_cloth	Cloth	Show the active object's cloth point cache	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-SpaceDopeSheetEditor.cache_smoke	Smoke	Show the active object's smoke cache	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-SpaceDopeSheetEditor.cache_simulation_nodes	Simulation Nodes	Show the active object's simulation nodes cache and bake data	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-SpaceDopeSheetEditor.cache_dynamicpaint	Dynamic Paint	Show the active object's Dynamic Paint cache	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-SpaceDopeSheetEditor.cache_rigidbody	Rigid Body	Show the active object's Rigid Body cache	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-SpaceDopeSheetEditor.overlays	Overlay Settings	Settings for display of overlays	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-SpaceDopeSheetOverlay.show_overlays	Show Overlays	Display overlays	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
-SpaceDopeSheetOverlay.show_scene_strip_range	Show Scene Strip Range	When using scene time synchronization in the sequence editor, display the range of the current scene strip	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-SpaceFileBrowser.show_region_toolbar	Toolbar		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-SpaceFileBrowser.show_region_tool_props	Toolbar		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-SpaceFileBrowser.show_region_ui	Sidebar		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-SpaceFileBrowser.browse_mode	Browsing Mode	Type of the File Editor view (regular file browsing or asset browsing)	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:FILES
-SpaceFileBrowser.params	Filebrowser Parameter	Parameters and Settings for the Filebrowser	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-SpaceFileBrowser.active_operator	Active Operator		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-SpaceFileBrowser.operator	Active Operator		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-SpaceFileBrowser.system_folders	System Folders	System's folders (usually root, available hard drives, etc)	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-SpaceFileBrowser.system_folders_active	Active System Folder	Index of active system folder (-1 if none)	Int	NONE	NONE	0	-32768.0	32767.0	-32768.0	32767.0	1.0	0	i:0
-SpaceFileBrowser.system_bookmarks	System Bookmarks	System's bookmarks	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-SpaceFileBrowser.system_bookmarks_active	Active System Bookmark	Index of active system bookmark (-1 if none)	Int	NONE	NONE	0	-32768.0	32767.0	-32768.0	32767.0	1.0	0	i:0
-SpaceFileBrowser.bookmarks	Bookmarks	User's bookmarks	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-SpaceFileBrowser.bookmarks_active	Active Bookmark	Index of active bookmark (-1 if none)	Int	NONE	NONE	0	-32768.0	32767.0	-32768.0	32767.0	1.0	0	i:0
-SpaceFileBrowser.recent_folders	Recent Folders		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-SpaceFileBrowser.recent_folders_active	Active Recent Folder	Index of active recent folder (-1 if none)	Int	NONE	NONE	0	-32768.0	32767.0	-32768.0	32767.0	1.0	0	i:0
-SpaceGraphEditor.show_region_footer	Footer		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-SpaceGraphEditor.show_region_channels	Channels		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-SpaceGraphEditor.show_region_ui	Sidebar		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0

@@ -1,3 +1,81 @@
+Operator.properties	Properties		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Operator.has_reports	Has Reports	Operator has a set of reports (warnings and errors) from last execution	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Operator.bl_idname	bl_idname		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Operator.bl_label	bl_label		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Operator.bl_translation_context	bl_translation_context		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:Operator
+Operator.bl_description	bl_description		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Operator.bl_undo_group	bl_undo_group		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Operator.bl_options	Options	Options for this operator type	EnumFlags	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	flags:
+Operator.bl_cursor_pending	Idle Cursor	Cursor to use when waiting for the user to select a location to activate the operator (when ``bl_options`` has ``DEPENDS_ON_CURSOR`` set)	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:DEFAULT
+Operator.layout	layout		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Operator.options	Options	Runtime options	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Operator.macros	Macros		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+OperatorFileListElement.name	Name	Name of a file or directory within a file list	String	FILE_NAME	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+OperatorMacro.properties	Properties		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+OperatorMousePath.loc	Location	Mouse location	Float	XYZ	NONE	2	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0
+OperatorMousePath.time	Time	Time of mouse location	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+OperatorOptions.is_grab_cursor	Grab Cursor	True when the cursor is grabbed	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+OperatorOptions.is_invoke	Invoke	True when invoked (even if only the execute callbacks available)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+OperatorOptions.is_repeat	Repeat	True when run from the 'Adjust Last Operation' panel	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+OperatorOptions.is_repeat_last	Repeat Call	True when run from the operator 'Repeat Last'	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+OperatorOptions.use_cursor_region	Focus Region	Enable to use the region under the cursor for modal execution	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+OperatorStrokeElement.location	Location		Float	XYZ	NONE	3	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0
+OperatorStrokeElement.mouse	Mouse		Float	XYZ	NONE	2	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0
+OperatorStrokeElement.mouse_event	Mouse Event		Float	XYZ	NONE	2	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0
+OperatorStrokeElement.pressure	Pressure	Tablet pressure	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+OperatorStrokeElement.size	Brush Size	Brush size in screen space	Float	NONE	NONE	0	0.0	3.402823466385289e38	0.0	3.402823466385289e38	10.0	3	f:0.0
+OperatorStrokeElement.x_tilt	Tilt X	Pen tilt from left (-1.0) to right (+1.0)	Float	FACTOR	NONE	0	-1.0	1.0	-1.0	1.0	10.0	3	f:0.0
+OperatorStrokeElement.y_tilt	Tilt Y	Pen tilt from backward (-1.0) to forward (+1.0)	Float	FACTOR	NONE	0	-1.0	1.0	-1.0	1.0	10.0	3	f:0.0
+OperatorStrokeElement.time	Time		Float	UNSIGNED	NONE	0	0.0	3.402823466385289e38	0.0	10000.0	10.0	3	f:0.0
+OperatorStrokeElement.is_start	Is Stroke Start		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PackedFile.size	Size	Size of packed file in bytes	Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+PackedFile.data	Data	Raw data (bytes, exact content of the embedded file)	String	BYTE_STRING	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Paint.brush	Brush	Active brush	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Paint.brush_asset_reference	Brush Asset Reference	A weak reference to the matching brush asset, used e.g. to restore the last used brush on file load	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Paint.palette	Palette	Active Palette	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Paint.show_brush	Show Brush		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+Paint.show_brush_on_surface	Show Brush On Surface		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Paint.show_low_resolution	Fast Navigate	For multires, show low resolution while navigating the view	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Paint.use_sculpt_delay_updates	Delay Viewport Updates	Update the geometry when it enters the view, providing faster view navigation	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Paint.show_bvh_nodes	Show BVH Nodes	Show the underlying BVH nodes as differently colored faces	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Paint.use_symmetry_x	Symmetry X	Mirror brush across the X axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Paint.use_symmetry_y	Symmetry Y	Mirror brush across the Y axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Paint.use_symmetry_z	Symmetry Z	Mirror brush across the Z axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Paint.use_symmetry_feather	Symmetry Feathering	Reduce the strength of the brush where it overlaps symmetrical daubs	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+Paint.cavity_curve	Curve	Editable cavity curve	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Paint.use_cavity	Cavity Mask	Mask painting according to mesh geometry cavity	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Paint.tile_offset	Tiling offset for the X Axis	Stride at which tiled strokes are copied	Float	XYZ_LENGTH	LENGTH	3	0.01	3.402823466385289e38	0.01	100.0	100.0	2	fs:1.0,1.0,1.0
+Paint.tile_x	Tile X	Tile along X axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Paint.tile_y	Tile Y	Tile along Y axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Paint.tile_z	Tile Z	Tile along Z axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Paint.show_strength_curve	Show Strength Curve		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Paint.show_size_curve	Show Size Curve		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Paint.show_jitter_curve	Show Jitter Curve		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Paint.unified_paint_settings	Unified Paint Settings		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Paint.mesh_automasking_settings	Mesh Automasking Settings		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+PaintModeSettings.canvas_source	Source	Source to select canvas from	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:MATERIAL
+PaintModeSettings.canvas_image	Texture	Image used as painting target	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Palette.colors	colors		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+PaletteColor.color	Color		Float	COLOR	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
+PaletteColor.strength	Value		Float	NONE	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+PaletteColor.weight	Weight		Float	NONE	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+PaletteColors.active	Active Palette Color		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Panel.layout	Layout	Defines the structure of the panel in the UI	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Panel.text	Text	Override for the panel label in the UI	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Panel.custom_data	Custom Data	Panel data	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Panel.bl_idname	ID Name	If this is set, the panel gets a custom ID, otherwise it takes the name of the class used to define the panel. For example, if the class name is "OBJECT_PT_hello", and bl_idname is not set by the script, then bl_idname = "OBJECT_PT_hello".	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Panel.bl_label	Label	The panel label, shows up in the panel header at the right of the triangle used to collapse the panel	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Panel.bl_translation_context		Specific translation context, only define when the label needs to be disambiguated from others using the exact same label	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:*
+Panel.bl_description		The panel tooltip	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Panel.bl_category		The category (tab) in which the panel will be displayed, when applicable	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Panel.bl_icon	Icon	Icon override for the panel category tab	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NONE
+Panel.bl_icon_value	Icon Value	Icon value override for the panel category tab	Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+Panel.bl_owner_id		The ID owning the data displayed in the panel, if any	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Panel.bl_space_type	Space Type	The space where the panel is going to be used in	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:EMPTY
+Panel.bl_region_type	Region Type	The region where the panel is going to be used in	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:WINDOW
+Panel.bl_context	Context	The context in which the panel belongs to. (TODO: explain the possible combinations bl_context/bl_region_type/bl_space_type)	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Panel.bl_options	Options	Options for this panel type	EnumFlags	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	flags:
+Panel.bl_parent_id	Parent ID Name	If this is set, the panel becomes a sub-panel	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
 Panel.bl_ui_units_x	Units X	When set, defines popup panel width	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
 Panel.bl_order	Order	Panels with lower numbers are default ordered before panels with higher numbers	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
 Panel.use_pin	Pin Panel	Show the panel on all tabs	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
@@ -800,81 +878,3 @@ PropertyGroupItem.int	int		Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	1
 PropertyGroupItem.int_array	int_array		Int	NONE	NONE	1	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	is:0
 PropertyGroupItem.float	float		Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
 PropertyGroupItem.float_array	float_array		Float	NONE	NONE	1	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0
-PropertyGroupItem.double	double		Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
-PropertyGroupItem.double_array	double_array		Float	NONE	NONE	1	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0
-PropertyGroupItem.bool	bool		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-PropertyGroupItem.bool_array	bool_array		Boolean	NONE	NONE	1	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	bs:0
-PropertyGroupItem.enum	enum		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:DEFAULT
-PropertyGroupItem.group	group		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-PropertyGroupItem.collection	collection		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-PropertyGroupItem.idp_array	idp_array		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-PropertyGroupItem.id	id		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-QuaternionAttribute.data	data		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-QuaternionAttributeValue.value	Value	Quaternion	Float	NONE	NONE	4	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0,0.0
-RaytraceEEVEE.resolution_scale	Resolution	Determines the number of rays per pixel. Higher resolution uses more memory.	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:2
-RaytraceEEVEE.use_backface_hit	Hit Backfaces	Consider rays hitting backfaces as valid	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
-RaytraceEEVEE.backface_radiance_scale	Backface Radiance Scale	Amount of the front face lighting to reuse for backface lighting approximation	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.25
-RaytraceEEVEE.use_denoise	Denoise	Enable noise reduction techniques for raytraced effects	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
-RaytraceEEVEE.denoise_spatial	Spatial Reuse	Reuse neighbor pixels' rays	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
-RaytraceEEVEE.denoise_temporal	Temporal Accumulation	Accumulate samples by reprojecting last tracing results	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
-RaytraceEEVEE.denoise_bilateral	Bilateral Filter	Blur the resolved radiance using a bilateral filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
-RaytraceEEVEE.screen_trace_thickness	Screen-Trace Thickness	Surface thickness used to detect intersection when using screen-tracing	Float	DISTANCE	LENGTH	0	1e-6	3.402823466385289e38	0.001	3.402823466385289e38	5.0	3	f:0.1
-RaytraceEEVEE.trace_max_roughness	Raytrace Max Roughness	Maximum roughness to use the tracing pipeline for. Higher roughness surfaces will use fast GI approximation. A value of 1 will disable fast GI approximation.	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.5
-RaytraceEEVEE.screen_trace_quality	Screen-Trace Precision	Precision of the screen space ray-tracing	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.25
-ReadOnlyInteger.value	Value		Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
-Region.type	Region Type	Type of this region	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:WINDOW
-Region.x	X Position	The window relative vertical location of the region	Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
-Region.y	Y Position	The window relative horizontal location of the region	Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
-Region.width	Width	Region width	Int	UNSIGNED	NONE	0	0.0	32767.0	0.0	32767.0	1.0	0	i:0
-Region.height	Height	Region height	Int	UNSIGNED	NONE	0	0.0	32767.0	0.0	32767.0	1.0	0	i:0
-Region.view2d	View2D	2D view of the region	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Region.alignment	Alignment	Alignment of the region within the area	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NONE
-Region.data	Region Data	Region specific data (the type depends on the region type)	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Region.active_panel_category	Active Panel Category	The current active panel category, may be Null if the region does not support this feature (NOTE: these categories are generated at runtime, so list may be empty at initialization, before any drawing took place)	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:UNSUPPORTED
-RegionView3D.lock_rotation	Lock Rotation	Lock view rotation of side views to Top/Front/Right	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-RegionView3D.show_sync_view	Sync Zoom/Pan	Sync view position between side views	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-RegionView3D.use_box_clip	Clip Contents	Clip view contents based on what is visible in other side views	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-RegionView3D.perspective_matrix	Perspective Matrix	Current perspective matrix (``window_matrix * view_matrix``)	Float	MATRIX	NONE	16	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-RegionView3D.window_matrix	Window Matrix	Current window matrix	Float	MATRIX	NONE	16	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-RegionView3D.view_matrix	View Matrix	Current view matrix	Float	MATRIX	NONE	16	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-RegionView3D.view_perspective	Perspective	View Perspective	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ORTHO
-RegionView3D.is_perspective	Is Perspective		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-RegionView3D.is_orthographic_side_view	Is Axis Aligned	Whether the current view is aligned to an axis (does not check whether the view is orthographic, use "is_perspective" for that). Setting this will rotate the view to the closest axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-RegionView3D.use_clip_planes	Use Clip Planes		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-RegionView3D.clip_planes	Clip Planes		Float	NONE	NONE	24	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-RegionView3D.view_location	View Location	View pivot location	Float	TRANSLATION	LENGTH	3	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	5	fs:0.0,0.0,0.0
-RegionView3D.view_rotation	View Rotation	Rotation in quaternions (keep normalized)	Float	QUATERNION	NONE	4	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0,0.0
-RegionView3D.view_distance	Distance	Distance to the view location	Float	UNSIGNED	NONE	0	0.0	3.402823466385289e38	0.0	10000.0	10.0	3	f:0.0
-RegionView3D.view_camera_zoom	Camera Zoom	Zoom factor in camera view	Float	UNSIGNED	NONE	0	-30.0	600.0	-30.0	600.0	10.0	3	f:0.0
-RegionView3D.view_camera_offset	Camera Offset	View shift in camera view	Float	NONE	NONE	2	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0
-RemeshModifier.mode	Mode		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:VOXEL
-RemeshModifier.scale	Scale	The ratio of the largest dimension of the model over the size of the grid	Float	NONE	NONE	0	0.0	0.99	0.0	0.99	0.01	3	f:0.9
-RemeshModifier.threshold	Threshold	If removing disconnected pieces, minimum size of components to preserve as a ratio of the number of polygons in the largest component	Float	NONE	NONE	0	0.0	1.0	0.0	1.0	0.1	3	f:1.0
-RemeshModifier.octree_depth	Octree Depth	Resolution of the octree. Higher values give finer details	Int	NONE	NONE	0	1.0	24.0	1.0	12.0	1.0	0	i:4
-RemeshModifier.sharpness	Sharpness	Tolerance for outliers. Lower values filter noise while higher values will reproduce edges closer to the input	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	0.0	2.0	0.1	3	f:1.0
-RemeshModifier.voxel_size	Voxel Size	Size of the voxel in object space used for volume evaluation. Lower values preserve finer details.	Float	DISTANCE	LENGTH	0	0.0	3.402823466385289e38	0.0001	2.0	0.1	3	f:0.1
-RemeshModifier.adaptivity	Adaptivity	Reduces the final face count by simplifying geometry where detail is not needed, generating triangles. A value greater than 0 disables Fix Poles.	Float	DISTANCE	LENGTH	0	-3.402823466385289e38	3.402823466385289e38	0.0	1.0	0.1	3	f:0.0
-RemeshModifier.use_remove_disconnected	Remove Disconnected		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
-RemeshModifier.use_smooth_shade	Smooth Shading	Output faces with smooth shading rather than flat shaded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-RenderEngine.is_animation	is_animation		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-RenderEngine.is_preview	is_preview		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-RenderEngine.camera_override	camera_override		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-RenderEngine.layer_override	layer_override		Boolean	LAYER_MEMBER	NONE	20	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	bs:0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-RenderEngine.resolution_x	resolution_x		Int	PIXEL	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
-RenderEngine.resolution_y	resolution_y		Int	PIXEL	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
-RenderEngine.temporary_directory	temporary_directory		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-RenderEngine.render	Render Data		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-RenderEngine.use_highlight_tiles	use_highlight_tiles		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-RenderEngine.bl_idname	bl_idname		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-RenderEngine.bl_label	bl_label		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-RenderEngine.bl_use_preview	Use Preview Render	Render engine supports being used for rendering previews of materials, lights and worlds	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-RenderEngine.bl_use_postprocess	Use Post Processing	Apply compositing on render results	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-RenderEngine.bl_use_eevee_viewport	Use EEVEE Viewport	Uses EEVEE for viewport shading in Material Preview shading mode	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-RenderEngine.bl_use_custom_freestyle	Use Custom Freestyle	Handles freestyle rendering on its own, instead of delegating it to EEVEE	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-RenderEngine.bl_use_image_save	Use Image Save	Save images/movie to disk while rendering an animation. Disabling image saving is only supported when bl_use_postprocess is also disabled.	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
-RenderEngine.bl_use_gpu_context	Use GPU Context	Enable OpenGL context for the render method, for engines that render using OpenGL	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-RenderEngine.bl_use_shading_nodes_custom	Use Custom Shading Nodes	Don't expose Cycles and EEVEE shading nodes in the node editor user interface, so separate nodes can be used instead	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
-RenderEngine.bl_use_spherical_stereo	Use Spherical Stereo	Support spherical stereo camera models	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-RenderEngine.bl_use_stereo_viewport	Use Stereo Viewport	Support rendering stereo 3D viewport	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-RenderEngine.bl_use_materialx	Use MaterialX	Use MaterialX for exporting materials to Hydra	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-RenderLayer.name	Name	View layer name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:

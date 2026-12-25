@@ -1,3 +1,6 @@
+use std::collections::HashMap;
+use std::sync::OnceLock;
+
 use crate::app_windows::app_window_snapshot::AppWindowSnapshot;
 use crate::app_windows::form_table::form_of_table;
 use crate::hit_path::pressed_operation::PressedOperation;
@@ -8,6 +11,31 @@ use melyth_interface_draw::layout_tree::{ChoiceOption, PropertyControl};
 
 const WINDOW_BAR_CELLS_FORM: &str = include_str!("../../data/interface/forms/window_bar_cells.tsv");
 const PRESS_KEY: &str = "cell.press";
+const PANEL_LINE_START: &str = "panel\t";
+
+static FORM_BY_CELL: OnceLock<HashMap<&'static str, String>> = OnceLock::new();
+
+fn form_by_cell() -> &'static HashMap<&'static str, String> {
+    FORM_BY_CELL.get_or_init(|| {
+        let first_panel = WINDOW_BAR_CELLS_FORM.find(PANEL_LINE_START).unwrap_or_default();
+        let (opening, panels) = WINDOW_BAR_CELLS_FORM.split_at(first_panel);
+        let mut forms: HashMap<&'static str, String> = HashMap::new();
+        let mut cell = "";
+
+        for line in panels.lines() {
+            if let Some(panel) = line.strip_prefix(PANEL_LINE_START) {
+                cell = panel.split('\t').next().unwrap_or_default();
+            }
+
+            let form = forms.entry(cell).or_insert_with(|| opening.to_owned());
+
+            form.push_str(line);
+            form.push('\n');
+        }
+
+        forms
+    })
+}
 
 #[derive(Clone, Debug, Default)]
 pub struct BarCell<'cell> {
@@ -48,9 +76,8 @@ pub fn bar_cell_layout(cell: &BarCell<'_>) -> RegionLayout {
         shown.operations.insert(PRESS_KEY.to_owned(), press.clone());
     }
 
-    let mut layout = form_of_table(WINDOW_BAR_CELLS_FORM, &shown);
-
-    layout.panels = layout.panels.iter().filter(|panel| panel.id == cell.cell).cloned().collect();
+    let form = form_by_cell().get(cell.cell).map_or("", String::as_str);
+    let mut layout = form_of_table(form, &shown);
 
     for panel in layout.panels.iter_mut() {
         supply_choice(&mut panel.body, cell);
@@ -88,6 +115,22 @@ mod tests {
         assert_eq!(text, "Layout");
         assert_eq!(look.pressed, Some(true));
         assert!(matches!(children.as_slice(), [PanelRow::Operator { icon: Some(icon), .. }] if icon == "WORKSPACE"));
+    }
+
+    #[test]
+    fn every_cell_of_the_table_has_a_form_of_its_own() {
+        let listed: Vec<&str> = WINDOW_BAR_CELLS_FORM
+            .lines()
+            .filter_map(|line| line.strip_prefix(PANEL_LINE_START)?.split('\t').next())
+            .collect();
+
+        assert_eq!(listed.len(), form_by_cell().len());
+
+        for cell in listed {
+            let layout = bar_cell_layout(&BarCell { cell, ..BarCell::default() });
+
+            assert!(layout.panels.iter().map(|panel| panel.id.as_str()).eq([cell]), "{cell}");
+        }
     }
 
     #[test]

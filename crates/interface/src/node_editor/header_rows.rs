@@ -12,7 +12,7 @@ use crate::layout::header_strip::{EDGE_INSET_POINTS, HeaderShown, HeaderStrip};
 use crate::layout::kept_header::{KeptHeader, lay_out_kept_header};
 use crate::node_editor::node_area_options::NodeAreaOptions;
 use crate::node_editor::node_editor_snapshot::{
-    DataBlockTemplate, GeometryNodesContext, NodeEditorKind, NodeEditorSnapshot, TextureTreeKind,
+    DataBlockTemplate, GeometryNodesContext, NodeEditorKind, NodeEditorSnapshot, NodeHeaderSnapshot, TextureTreeKind,
 };
 use crate::node_editor::node_painter::NodePainter;
 use crate::node_editor::node_row_snapshot::ReferenceKind;
@@ -26,6 +26,7 @@ use crate::panels::row_look::RowLook;
 
 const NODE_SPACE: &str = "node_editor";
 const HEADER_REGION: &str = "header";
+const EDITED_ID_USE_NODES: &str = "SpaceNodeEditor.id.use_nodes";
 const NAME_FIELD_LEAST_UNITS: f32 = 4.0;
 const NAME_FIELD_MOST_UNITS: f32 = 8.0;
 const NAME_FIELD_PADDING_POINTS: f32 = 8.0;
@@ -167,7 +168,7 @@ fn read_values(snapshot: &NodeEditorSnapshot, options: &NodeAreaOptions) -> Show
         ("context.object".to_owned(), flag(header.shows_menus)),
         ("Scene.world".to_owned(), flag(held)),
         ("World.use_eevee_finite_volume".to_owned(), flag(header.world_converts_volume)),
-        ("freestyle_settings.linesets.active".to_owned(), flag(header.line_style_use_nodes.is_some())),
+        ("Linesets.active".to_owned(), flag(header.line_style_use_nodes.is_some())),
         ("Scene.compositing_node_group".to_owned(), flag(held)),
         ("modifiers.active".to_owned(), flag(held)),
         ("Modifier.type".to_owned(), word("NODES")),
@@ -230,6 +231,23 @@ fn use_nodes_field(field: HeaderField, tooltip: &str, uses_nodes: Option<bool>, 
     }
 }
 
+fn edited_id_use_nodes_field(header: &NodeHeaderSnapshot) -> BarField {
+    match header.line_style_use_nodes {
+        Some(uses_nodes) => use_nodes_field(
+            HeaderField::LineStyleUseNodes,
+            "Use Nodes: use shader nodes for the line style",
+            Some(uses_nodes),
+            header.pinned,
+        ),
+        None => use_nodes_field(
+            HeaderField::TextureUseNodes,
+            "Use Nodes: use texture nodes for this texture",
+            header.texture_use_nodes,
+            header.pinned,
+        ),
+    }
+}
+
 fn view_field(option: ViewOption, icon: Option<&str>, tooltip: &str) -> BarField {
     BarField { icon: icon.map(str::to_owned), tooltip: Some(tooltip.to_owned()), ..BarField::bound(view_path(option)) }
 }
@@ -269,24 +287,7 @@ fn bar_fields(snapshot: &NodeEditorSnapshot, options: &NodeAreaOptions) -> HashM
             ),
         ),
         ("SpaceNodeEditor.node_tree_sub_type", sub_type_field(snapshot)),
-        (
-            "FreestyleLineStyle.use_nodes",
-            use_nodes_field(
-                HeaderField::LineStyleUseNodes,
-                "Use Nodes: use shader nodes for the line style",
-                header.line_style_use_nodes,
-                header.pinned,
-            ),
-        ),
-        (
-            "SpaceNodeEditor.id.use_nodes",
-            use_nodes_field(
-                HeaderField::TextureUseNodes,
-                "Use Nodes: use texture nodes for this texture",
-                header.texture_use_nodes,
-                header.pinned,
-            ),
-        ),
+        (EDITED_ID_USE_NODES, edited_id_use_nodes_field(header)),
         (
             "SpaceNodeEditor.show_backdrop",
             view_field(ViewOption::Backdrop, None, "Backdrop: use active Viewer node output as backdrop"),

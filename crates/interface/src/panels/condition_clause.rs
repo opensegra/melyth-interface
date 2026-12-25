@@ -99,6 +99,21 @@ impl Bound {
         })
     }
 
+    fn rooted(&self, root_of_path: &dyn Fn(&str) -> Option<String>) -> Bound {
+        let terms = self
+            .terms
+            .iter()
+            .map(|(sign, term)| match term {
+                BoundTerm::Path(path) => {
+                    (*sign, BoundTerm::Path(root_of_path(path).unwrap_or_else(|| path.to_owned())))
+                }
+                BoundTerm::Number(number) => (*sign, BoundTerm::Number(*number)),
+            })
+            .collect();
+
+        Bound { terms }
+    }
+
     pub fn total(&self, values: &HashMap<String, ShownValue>) -> Option<f64> {
         self.terms.iter().try_fold(0.0, |sum, (sign, term)| {
             let amount = match term {
@@ -131,6 +146,30 @@ pub struct ConditionClause {
     pub compared_path: String,
     pub read_paths: Vec<String>,
     pub test: ClauseTest,
+}
+
+impl ConditionClause {
+    pub fn rooted(&self, root_of_path: &dyn Fn(&str) -> Option<String>) -> Option<ConditionClause> {
+        let bound_paths_rooted = match &self.test {
+            ClauseTest::Ordered { bound, .. } => bound.paths().any(|path| root_of_path(path).is_some()),
+            _ => false,
+        };
+        let compared = root_of_path(&self.compared_path);
+
+        if compared.is_none() && !bound_paths_rooted {
+            return None;
+        }
+
+        let compared = compared.unwrap_or_else(|| self.compared_path.clone());
+        let test = match &self.test {
+            ClauseTest::Ordered { measure, ordering, bound } => {
+                ClauseTest::Ordered { measure: *measure, ordering: *ordering, bound: bound.rooted(root_of_path) }
+            }
+            unbound => unbound.clone(),
+        };
+
+        Some(clause_of(&self.source, &compared, test))
+    }
 }
 
 fn quoted(expected: &str) -> String {

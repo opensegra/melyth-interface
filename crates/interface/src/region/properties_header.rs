@@ -94,15 +94,18 @@ pub fn header_items(
 mod tests {
     use crate::glyph_atlas::GlyphAtlas;
     use crate::layout::default_theme::default_theme;
-    use crate::layout::header_strip::{HeaderShown, LaidOutHeader, lay_out_header, region_scale_of};
-    use melyth_interface_draw::point_rect::PointRect;
+    use crate::layout::header_strip::{
+        EDGE_INSET_POINTS, HeaderShown, ITEM_GAP_POINTS, LaidOutHeader, lay_out_header, region_scale_of,
+    };
     use melyth_foundation::interface_theme::space_colours::SpaceKind;
+    use melyth_interface_draw::point_rect::PointRect;
 
     use super::*;
     use melyth_interface_draw::draw_list::DrawItem;
 
     const SYSTEM_FONT_PATH: &str = "/System/Library/Fonts/SFNS.ttf";
     const DUMMY_CONTENT_UNITS: f32 = 8.0;
+    const SPACER_UNITS: f32 = 0.3;
 
     fn system_atlas() -> GlyphAtlas {
         let font_bytes = std::fs::read(SYSTEM_FONT_PATH).unwrap_or_default();
@@ -148,22 +151,26 @@ mod tests {
     }
 
     #[test]
-    fn the_search_field_sits_in_the_middle_of_a_wide_header() {
+    fn the_search_field_and_its_blank_float_where_the_reference_s_two_spacers_put_them() {
         let mut atlas = system_atlas();
         let theme = default_theme();
         let header = laid(600.0, &mut atlas);
         let field = search_rect(&header);
         let unit = theme.widget_unit_points;
-        let offset = region_scale_of(600.0, DUMMY_CONTENT_UNITS, unit) * unit / 2.0;
+        let blank_points = region_scale_of(600.0, DUMMY_CONTENT_UNITS, unit) * unit;
+        let group_centre = 300.0 - SPACER_UNITS * unit / 2.0 - EDGE_INSET_POINTS;
+        let field_centre = group_centre + (blank_points + ITEM_GAP_POINTS) / 2.0;
 
-        assert!(((field.x + field.max_x()) / 2.0 - (300.0 + offset)).abs() < 1.0, "{field:?}");
+        assert_eq!(blank_points, unit);
+        assert!(((field.x + field.max_x()) / 2.0 - field_centre).abs() < 1.0, "{field:?}, centre {field_centre}");
         assert!(!header.scrolls());
     }
 
     #[test]
     fn a_narrow_header_leaves_the_search_field_beside_the_editor_menu() {
         let mut atlas = system_atlas();
-        let header = laid(170.0, &mut atlas);
+        let theme = default_theme();
+        let header = laid(150.0, &mut atlas);
         let editor_type = header
             .targets
             .iter()
@@ -172,7 +179,10 @@ mod tests {
             .unwrap_or_default();
 
         assert_eq!(region_scale_of(150.0, DUMMY_CONTENT_UNITS, 20.0), 0.0);
-        assert!(search_rect(&header).x - editor_type.max_x() < 8.0);
+
+        let spacer_and_gaps = SPACER_UNITS * theme.widget_unit_points + 2.0 * ITEM_GAP_POINTS;
+
+        assert!((search_rect(&header).x - editor_type.max_x() - spacer_and_gaps).abs() < 0.01);
     }
 
     #[test]

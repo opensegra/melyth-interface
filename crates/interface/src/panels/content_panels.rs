@@ -1,4 +1,4 @@
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::sync::LazyLock;
 
 use crate::operations::row_operation::PanelTemplate;
@@ -51,6 +51,8 @@ pub fn panels_with_content(tab: &str, content: &PropertiesContent) -> Vec<PanelD
     for found in panels_of_tab(table) {
         let panel_root = content.panel_root_of(&found.id);
         let root_of_path = |path: &str| rooted_row_path(content, family, panel_root, path);
+        let row_owners = if panel_root.is_some() { owners_of_rows([&found.header, &found.body]) } else { HashSet::new() };
+        let root_of_read = |path: &str| rooted_read_path(content, family, panel_root, &row_owners, path);
         let mut expansion = Expansion {
             content,
             family,
@@ -65,6 +67,8 @@ pub fn panels_with_content(tab: &str, content: &PropertiesContent) -> Vec<PanelD
 
         root_rows(&mut header, &root_of_path, true);
         root_rows(&mut body, &root_of_path, true);
+        root_conditions(&mut header, &root_of_read);
+        root_conditions(&mut body, &root_of_read);
 
         let header = expansion.expanded_nodes(&header);
         let body = with_decorator_columns(with_lock_columns(expansion.expanded_nodes(&body), content), content);
@@ -76,7 +80,7 @@ pub fn panels_with_content(tab: &str, content: &PropertiesContent) -> Vec<PanelD
             parent: found.parent.clone(),
             closed_at_first: found.closed_at_first,
             hides_header: found.hides_header,
-            shown_when: found.shown_when.clone(),
+            shown_when: found.shown_when.as_ref().map(|condition| condition.rooted(&root_of_read)),
             header,
             body,
         });
@@ -115,6 +119,59 @@ pub fn rooted_row_path(
     let root = content.row_root_of(path).or_else(|| content.root_of(family, owner));
 
     root.map(|root| rooted_path(path, root))
+}
+
+fn owner_of(path: &str) -> Option<&str> {
+    path.split_once('.').map(|(owner, _)| owner).filter(|owner| owner.starts_with(|first: char| first.is_ascii_uppercase()))
+}
+
+fn owners_of_rows(regions: [&Vec<PanelRow>; 2]) -> HashSet<String> {
+    let mut owners = HashSet::new();
+    let mut waiting: Vec<&PanelRow> = regions.into_iter().flatten().collect();
+
+    while let Some(row) = waiting.pop() {
+        owners.extend(row.property_path().and_then(owner_of).map(str::to_owned));
+        waiting.extend(row.child_rows());
+    }
+
+    owners
+}
+
+fn rooted_read_path(
+    content: &PropertiesContent,
+    family: &str,
+    panel_root: Option<&str>,
+    row_owners: &HashSet<String>,
+    path: &str,
+) -> Option<String> {
+    let owner = owner_of(path)?;
+    let shared_root = panel_root.filter(|_| row_owners.contains(owner));
+
+    rooted_row_path(content, family, shared_root, path)
+}
+
+fn root_conditions(rows: &mut [PanelRow], root_of_read: &dyn Fn(&str) -> Option<String>) {
+    for row in rows {
+        match row {
+            PanelRow::Shown { condition, children }
+            | PanelRow::ActiveWhen { condition, children }
+            | PanelRow::EnabledWhen { condition, children } => {
+                *condition = condition.rooted(root_of_read);
+                root_conditions(children, root_of_read);
+            }
+            PanelRow::Row { children, .. }
+            | PanelRow::Column { children, .. }
+            | PanelRow::Split { children, .. }
+            | PanelRow::Boxed { children }
+            | PanelRow::Tooltip { children, .. }
+            | PanelRow::Inactive { children }
+            | PanelRow::Pulldown { children }
+            | PanelRow::Bar { children }
+            | PanelRow::Presented { children, .. }
+            | PanelRow::Indented { children, .. } => root_conditions(children, root_of_read),
+            _ => {}
+        }
+    }
 }
 
 fn visible_rows(nodes: &[PanelRow], content: &PropertiesContent) -> Vec<PanelRow> {
@@ -437,6 +494,8 @@ mod tests {
     use crate::panels::list_box_node::DEFAULT_LIST_ROWS;
     use crate::panels::template_texts::{TemplateText, template_text};
     use crate::panels::properties_content::{ListContent, ListRowOperator, StackEntry};
+    use crate::panels::panel_state_context::PanelStateContext;
+    use melyth_foundation::interface_draw_list::shown_value::ShownValue;
     use std::collections::BTreeMap;
 
     fn cube_content() -> PropertiesContent {
@@ -485,6 +544,40 @@ mod tests {
 
         assert!(paths.iter().any(|path| path == "objects[\"Cube\"].location[0]"));
         assert!(paths.iter().any(|path| path == "objects[\"Cube\"].lock_location[2]"));
+    }
+
+    #[test]
+    fn a_light_s_conditions_read_the_same_light_as_its_rows() {
+        let root = "objects[\"Light\"].data";
+        let content = PropertiesContent {
+            tables: vec![("data".to_owned(), "data.light".to_owned())].into(),
+            owner_roots: ["Light", "AreaLight", "SpotLight", "SunLight", "PointLight"]
+                .map(|owner| (format!("data:{owner}"), root.to_owned()))
+                .to_vec(),
+            ..PropertiesContent::default()
+        };
+        let panels = panels_with_content("data", &content);
+        let light = panels.iter().find(|panel| panel.id == "CYCLES_LIGHT_PT_light").expect("the light panel");
+        let shown_fields = |kind: &str| {
+            let values = HashMap::from([(format!("{root}.type"), ShownValue::Choice(kind.to_owned()))]);
+
+            light
+                .body
+                .iter()
+                .filter_map(|row| match row {
+                    PanelRow::Shown { condition, children } => condition
+                        .is_met(&values, &PanelStateContext::default())
+                        .then(|| children[0].property_path().map(str::to_owned))
+                        .flatten(),
+                    _ => None,
+                })
+                .collect::<Vec<String>>()
+        };
+
+        assert!(shown_fields("AREA").contains(&format!("{root}.shape")));
+        assert!(!shown_fields("POINT").contains(&format!("{root}.shape")));
+        assert!(!shown_fields("POINT").contains(&format!("{root}.angle")));
+        assert!(shown_fields("SUN").contains(&format!("{root}.angle")));
     }
 
     #[test]

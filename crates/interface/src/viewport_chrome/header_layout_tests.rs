@@ -9,7 +9,7 @@ use crate::viewport_chrome::viewport_popup_kind::VERTEX_GROUP_SLOTS;
 fn operations_of(rows: &[PanelRow]) -> Vec<String> {
     rows.iter()
         .flat_map(|row| match row {
-            PanelRow::Operator { operation, .. } => vec![operation.control_id()],
+            PanelRow::Operator { operation, .. } => vec![operation.widget_name()],
             other => operations_of(other.child_rows()),
         })
         .collect()

@@ -9,7 +9,7 @@ use crate::panels::panel_state_context::PanelStateContext;
 #[derive(Debug)]
 struct ParsedCondition {
     source: String,
-    alternatives: Vec<Vec<ConditionClause>>,
+    alternatives: Vec<Vec<Arc<ConditionClause>>>,
     unsupplied_reads_fail: bool,
 }
 
@@ -58,11 +58,64 @@ impl Condition {
     fn prepared(source: &str, unsupplied_reads_fail: bool) -> Condition {
         let alternatives = source
             .split("||")
-            .map(|alternative| alternative.split("&&").map(|clause| parsed_clause(clause.trim())).collect())
+            .map(|alternative| alternative.split("&&").map(|clause| Arc::new(parsed_clause(clause.trim()))).collect())
             .collect();
 
         Condition {
             prepared: Arc::new(ParsedCondition { source: source.to_owned(), alternatives, unsupplied_reads_fail }),
+        }
+    }
+
+    pub fn joined(first: &Condition, second: &Condition) -> Condition {
+        let mut alternatives = first.prepared.alternatives.clone();
+        let mut following = second.prepared.alternatives.iter().cloned();
+
+        if let (Some(last), Some(next)) = (alternatives.last_mut(), following.next()) {
+            last.extend(next);
+        }
+
+        alternatives.extend(following);
+
+        Condition {
+            prepared: Arc::new(ParsedCondition {
+                source: format!("{} && {}", first.source(), second.source()),
+                alternatives,
+                unsupplied_reads_fail: first.prepared.unsupplied_reads_fail || second.prepared.unsupplied_reads_fail,
+            }),
+        }
+    }
+
+    pub fn rooted(&self, root_of_path: &dyn Fn(&str) -> Option<String>) -> Condition {
+        let mut rooted_paths = Vec::new();
+        let alternatives = self
+            .prepared
+            .alternatives
+            .iter()
+            .map(|alternative| {
+                alternative
+                    .iter()
+                    .map(|clause| match clause.rooted(root_of_path) {
+                        Some(rooted) => {
+                            rooted_paths.extend(rooted.read_paths.iter().cloned());
+
+                            Arc::new(rooted)
+                        }
+                        None => Arc::clone(clause),
+                    })
+                    .collect()
+            })
+            .collect();
+
+        if rooted_paths.is_empty() {
+            return self.clone();
+        }
+
+        Condition {
+            prepared: Arc::new(ParsedCondition {
+                source: format!("{} [{}]", self.source(), rooted_paths.join(", ")),
+                alternatives,
+                unsupplied_reads_fail: self.prepared.unsupplied_reads_fail,
+            }),
         }
     }
 
@@ -103,6 +156,53 @@ pub fn is_condition_met(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn joined_conditions_read_as_their_joined_text() {
+        let texts = [
+            "state in objectMesh|objectCamera",
+            "a.b == \"X\" || !c.d",
+            "subject {\"brush\": true}",
+            "e.f || g.h && i.j",
+        ];
+
+        for first in texts {
+            for second in texts {
+                let joined = Condition::joined(&Condition::from(first), &Condition::from(second));
+                let written = Condition::from(format!("{first} && {second}"));
+
+                assert_eq!(joined, written);
+                assert_eq!(format!("{:?}", joined.prepared), format!("{:?}", written.prepared));
+            }
+        }
+    }
+
+    #[test]
+    fn a_rooted_condition_reads_the_paths_of_its_owner() {
+        let root_of_path = |path: &str| path.strip_prefix("Light.").map(|field| format!("objects[\"Is it\"].data.{field}"));
+        let written = Condition::from("Light.type == \"AREA\" && context.scene || Light.size > Light.shape + 1");
+        let rooted = written.rooted(&root_of_path);
+        let states = PanelStateContext::default();
+        let point = HashMap::from([
+            ("objects[\"Is it\"].data.type".to_owned(), ShownValue::Choice("POINT".to_owned())),
+            ("objects[\"Is it\"].data.size".to_owned(), ShownValue::Real(1.0)),
+            ("objects[\"Is it\"].data.shape".to_owned(), ShownValue::Real(1.0)),
+        ]);
+
+        assert!(written.is_met(&point, &states));
+        assert!(!rooted.is_met(&point, &states));
+        assert_ne!(written, rooted);
+        assert_eq!(
+            rooted.read_paths(),
+            [
+                "objects[\"Is it\"].data.type",
+                "context.scene",
+                "objects[\"Is it\"].data.size",
+                "objects[\"Is it\"].data.shape"
+            ]
+        );
+        assert_eq!(Condition::from("context.scene").rooted(&root_of_path), Condition::from("context.scene"));
+    }
 
     #[test]
     fn a_choice_condition_matches_its_value_and_unknown_paths_show() {
