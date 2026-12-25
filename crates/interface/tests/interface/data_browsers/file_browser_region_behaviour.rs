@@ -2,8 +2,6 @@ use melyth_action_values::operator_connection::OperatorId;
 use std::collections::BTreeSet;
 use std::time::Instant;
 
-use melyth_interface_draw::draw_list::{DrawItem, PictureId};
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_interface::data_browsers::file_browser_commands::{
     BrowserBoxMode, BrowserWalk, BrowserWalkDirection, FileBrowserCommand,
 };
@@ -18,6 +16,8 @@ use melyth_interface::hit_path::pressed_operation::PressedOperation;
 use melyth_interface::hit_path::region_event::{KeyModifiers, LogicalPointerButton, RegionCommand, RegionEvent};
 use melyth_interface::layout::region_view::RegionView;
 use melyth_interface::panels::recorded_tables::recorded_menu;
+use melyth_interface_draw::draw_list::{DrawItem, PictureId};
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 const SYSTEM_FONT_PATH: &str = "/System/Library/Fonts/SFNS.ttf";
 const VIEW: RegionView = RegionView { width_points: 900.0, height_points: 600.0, scroll_y_points: 0.0 };
@@ -701,13 +701,9 @@ fn the_header_popovers_draw_the_reference_s_chevron_pair_and_no_disclosure_icon(
 
 #[test]
 fn recorded_file_browser_and_color_space_menus_have_their_reference_rows() -> TestOutcome {
-    let operations =
-        recorded_menu("FILEBROWSER_MT_operations_menu")
-            .ok_or("FILEBROWSER_MT_operations_menu missing")?;
-    let view_pie = recorded_menu("FILEBROWSER_MT_view_pie")
-        .ok_or("FILEBROWSER_MT_view_pie missing")?;
-    let color_space = recorded_menu("UI_MT_color_space_select")
-        .ok_or("UI_MT_color_space_select missing")?;
+    let operations = recorded_menu("FILEBROWSER_MT_operations_menu").ok_or("FILEBROWSER_MT_operations_menu missing")?;
+    let view_pie = recorded_menu("FILEBROWSER_MT_view_pie").ok_or("FILEBROWSER_MT_view_pie missing")?;
+    let color_space = recorded_menu("UI_MT_color_space_select").ok_or("UI_MT_color_space_select missing")?;
 
     assert!(operations.rows.iter().any(|row| row.key == "file.external_operation.folder_open"));
     assert!(operations.rows.iter().any(|row| row.key == "file.external_operation.properties"));
@@ -717,6 +713,59 @@ fn recorded_file_browser_and_color_space_menus_have_their_reference_rows() -> Te
     );
     assert!(color_space.rows.iter().any(|row| row.title == "sRGB"));
     assert!(color_space.rows.iter().any(|row| row.title == "Linear Rec.709"));
+
+    Ok(())
+}
+
+#[test]
+fn frame_selected_shows_the_first_selected_entry_and_as_much_of_the_rest_as_fits() -> TestOutcome {
+    let mut atlas = load_system_atlas()?;
+    let mut snapshot = files_snapshot(200);
+
+    snapshot.active = Some(65);
+    for (index, entry) in snapshot.entries.iter_mut().enumerate() {
+        entry.selected = index == 60 || index == 70;
+    }
+
+    let mut region = region_with(snapshot, &mut atlas);
+
+    assert!(region.frame_selected());
+
+    let scrolled = region.entries_scroll_points();
+    let shown_height = VIEW.height_points - ENTRIES_TOP;
+
+    assert!(scrolled <= 60.0 * ROW_POINTS, "the first selected entry is in view at {scrolled}");
+    assert!(scrolled + shown_height >= 71.0 * ROW_POINTS, "the last selected entry is in view at {scrolled}");
+
+    let mut spread = files_snapshot(200);
+
+    spread.active = None;
+    for (index, entry) in spread.entries.iter_mut().enumerate() {
+        entry.selected = index == 10 || index == 190;
+    }
+
+    let mut region = region_with(spread, &mut atlas);
+
+    assert!(region.frame_selected());
+    assert_eq!(region.entries_scroll_points(), 10.0 * ROW_POINTS, "the first entry wins when both cannot fit");
+
+    Ok(())
+}
+
+#[test]
+fn frame_selected_without_a_selection_or_an_active_entry_moves_nothing() -> TestOutcome {
+    let mut atlas = load_system_atlas()?;
+    let mut snapshot = files_snapshot(200);
+
+    snapshot.active = None;
+    for entry in &mut snapshot.entries {
+        entry.selected = false;
+    }
+
+    let mut region = region_with(snapshot, &mut atlas);
+
+    assert!(!region.frame_selected());
+    assert_eq!(region.entries_scroll_points(), 0.0);
 
     Ok(())
 }

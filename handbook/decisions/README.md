@@ -1863,3 +1863,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22417 | Animation editors frame their view through one closed list | [app/melyth.md](app/melyth.md) |
 | D-22418 | Sequencer view rows run the navigation its keys run | [app/melyth.md](app/melyth.md) |
 | D-22419 | The Clip editor places its picture with a zoom and a centre | [app/melyth.md](app/melyth.md) |
+| D-22420 | Frame Selected, the cursor snap, editor windows and workspace rows run in the interface | [app/melyth.md](app/melyth.md) |

@@ -5,6 +5,9 @@ use crate::screen::screen_area_tree::{ScreenAreaTree, ScreenEditor};
 pub const NEW_WINDOW_WIDTH_SHARE: f32 = 0.95;
 pub const NEW_WINDOW_HEIGHT_SHARE: f32 = 0.9;
 pub const WINDOW_AREA_ID_STRIDE: i64 = 1_000_000;
+const TEMPORARY_WINDOW_WIDTH_POINTS: f32 = 800.0;
+const TEMPORARY_WINDOW_HEIGHT_POINTS: f32 = 600.0;
+const TEMPORARY_AREA_ID: i64 = 1;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum WindowRole {
@@ -18,16 +21,32 @@ pub struct WindowLayoutRequest {
     pub workspace: String,
     pub tree: ScreenAreaTree,
     pub frame: PointRect,
+    pub title: Option<&'static str>,
 }
 
 impl WindowLayoutRequest {
-    pub fn duplicating_area(workspace: &str, tree: &ScreenAreaTree, area_id: i64, area_frame: PointRect) -> Option<Self> {
+    pub fn duplicating_area(
+        workspace: &str,
+        tree: &ScreenAreaTree,
+        area_id: i64,
+        area_frame: PointRect,
+    ) -> Option<Self> {
         let only = tree.only_area(area_id)?;
 
-        Some(Self { role: WindowRole::Child, workspace: workspace.to_owned(), tree: only, frame: area_frame })
+        Some(Self {
+            role: WindowRole::Child,
+            workspace: workspace.to_owned(),
+            tree: only,
+            frame: area_frame,
+            title: None,
+        })
     }
 
-    pub fn of_biggest_area(workspace: &str, areas: &[(i64, ScreenEditor, PointRect)], window: PointRect) -> Option<Self> {
+    pub fn of_biggest_area(
+        workspace: &str,
+        areas: &[(i64, ScreenEditor, PointRect)],
+        window: PointRect,
+    ) -> Option<Self> {
         let (area_id, editor, _) = areas
             .iter()
             .filter(|(_, editor, _)| !editor.family().belongs_to_window())
@@ -44,11 +63,22 @@ impl WindowLayoutRequest {
             workspace: workspace.to_owned(),
             tree: ScreenAreaTree::Area { id: *area_id, editor: editor.clone() },
             frame,
+            title: None,
         })
     }
 
+    pub fn showing_editor(workspace: &str, editor: ScreenEditor, title: &'static str) -> Self {
+        Self {
+            role: WindowRole::Child,
+            workspace: workspace.to_owned(),
+            tree: ScreenAreaTree::Area { id: TEMPORARY_AREA_ID, editor },
+            frame: PointRect::new(0.0, 0.0, TEMPORARY_WINDOW_WIDTH_POINTS, TEMPORARY_WINDOW_HEIGHT_POINTS),
+            title: Some(title),
+        }
+    }
+
     pub fn copying_window(workspace: &str, tree: &ScreenAreaTree, window: PointRect) -> Self {
-        Self { role: WindowRole::Main, workspace: workspace.to_owned(), tree: tree.clone(), frame: window }
+        Self { role: WindowRole::Main, workspace: workspace.to_owned(), tree: tree.clone(), frame: window, title: None }
     }
 
     pub fn titled_editor(&self) -> Option<&ScreenEditor> {

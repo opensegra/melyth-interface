@@ -736,11 +736,30 @@ impl FileBrowserRegion {
     }
 
     fn scroll_active_into_view(&mut self) {
-        let Some(active) = self.snapshot.active else { return };
+        if let Some(active) = self.snapshot.active {
+            self.scroll_entry_into_view(active);
+        }
+    }
 
+    pub fn frame_selected(&mut self) -> bool {
+        let selected = self.snapshot.entries.iter().enumerate().filter(|(_, entry)| entry.selected);
+        let framed = selected.map(|(index, _)| index).chain(self.snapshot.active);
+        let ends = framed.fold(None, |ends: Option<(usize, usize)>, index| {
+            Some(ends.map_or((index, index), |(first, last)| (first.min(index), last.max(index))))
+        });
+        let Some((first, last)) = ends else { return false };
+
+        self.scroll_entry_into_view(last);
+        self.scroll_entry_into_view(first);
+        self.forget_layout();
+
+        true
+    }
+
+    fn scroll_entry_into_view(&mut self, index: usize) {
         let geometry = self.geometry();
         let grid = self.grid(&geometry);
-        let entry = grid.entry_rect(active);
+        let entry = grid.entry_rect(index);
         let (nearest, furthest, start, end) = if grid.scrolls_sideways() {
             (entry.x, entry.max_x(), geometry.entries.x, geometry.entries.max_x())
         } else {
