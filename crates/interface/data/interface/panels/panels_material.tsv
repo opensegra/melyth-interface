@@ -139,12 +139,12 @@ node	header	0			choices	Material Presets	PRESET		preset.MATERIAL_PT_gpencil_mate
 panel	material.grease_pencil	MATERIAL_PT_gpencil_strokecolor	Stroke	MATERIAL_PT_gpencil_surface	0	0		
 node	body	0			property	property.mode	MaterialGPencilStyle.mode	Line Type	choice	RGB	
 node	body	0			property	property.stroke_style	MaterialGPencilStyle.stroke_style	Style	choice	SOLID	
-node	body	0	when MaterialGPencilStyle.mode == "DOTS" || MaterialGPencilStyle.mode == "BOX"		property	property.placement_mode	MaterialGPencilStyle.placement_mode	Placement	choice	RADIUS	#158
-node	body	0	when MaterialGPencilStyle.mode == "DOTS" && MaterialGPencilStyle.placement_mode == "COUNT" || MaterialGPencilStyle.mode == "BOX" && MaterialGPencilStyle.placement_mode == "COUNT"		property	property.placement_count	MaterialGPencilStyle.placement_count	Count	number	0	#158
+node	body	0	when MaterialGPencilStyle.mode == "DOTS" || MaterialGPencilStyle.mode == "BOX"		property	property.placement_mode	MaterialGPencilStyle.placement_mode	Placement	choice	RADIUS	
+node	body	0	when MaterialGPencilStyle.mode == "DOTS" && MaterialGPencilStyle.placement_mode == "COUNT" || MaterialGPencilStyle.mode == "BOX" && MaterialGPencilStyle.placement_mode == "COUNT"		property	property.placement_count	MaterialGPencilStyle.placement_count	Count	number	0	
 node	body	0	when MaterialGPencilStyle.mode == "DOTS" && MaterialGPencilStyle.placement_mode == "COUNT" || MaterialGPencilStyle.mode == "BOX" && MaterialGPencilStyle.placement_mode == "COUNT"		separator
-node	body	0	when MaterialGPencilStyle.mode == "DOTS" && MaterialGPencilStyle.placement_mode == "DENSITY" || MaterialGPencilStyle.mode == "BOX" && MaterialGPencilStyle.placement_mode == "DENSITY"		property	property.placement_density	MaterialGPencilStyle.placement_density	Density	number	10.000	#158
+node	body	0	when MaterialGPencilStyle.mode == "DOTS" && MaterialGPencilStyle.placement_mode == "DENSITY" || MaterialGPencilStyle.mode == "BOX" && MaterialGPencilStyle.placement_mode == "DENSITY"		property	property.placement_density	MaterialGPencilStyle.placement_density	Density	number	10.000	
 node	body	0	when MaterialGPencilStyle.mode == "DOTS" && MaterialGPencilStyle.placement_mode == "DENSITY" || MaterialGPencilStyle.mode == "BOX" && MaterialGPencilStyle.placement_mode == "DENSITY"		separator
-node	body	0	when MaterialGPencilStyle.mode == "DOTS" && MaterialGPencilStyle.placement_mode == "RADIUS" || MaterialGPencilStyle.mode == "BOX" && MaterialGPencilStyle.placement_mode == "RADIUS"		property	property.placement_radius_spacing	MaterialGPencilStyle.placement_radius_spacing	Spacing	number	100.000	#158
+node	body	0	when MaterialGPencilStyle.mode == "DOTS" && MaterialGPencilStyle.placement_mode == "RADIUS" || MaterialGPencilStyle.mode == "BOX" && MaterialGPencilStyle.placement_mode == "RADIUS"		property	property.placement_radius_spacing	MaterialGPencilStyle.placement_radius_spacing	Spacing	number	100.000	
 node	body	0	when MaterialGPencilStyle.mode == "DOTS" && MaterialGPencilStyle.placement_mode == "RADIUS" || MaterialGPencilStyle.mode == "BOX" && MaterialGPencilStyle.placement_mode == "RADIUS"		separator
 node	body	0			property	property.color	MaterialGPencilStyle.color	Base Color	number	0.000|0.000|0.000	
 node	body	0			property	property.use_stroke_holdout	MaterialGPencilStyle.use_stroke_holdout	Holdout	toggle	0	
@@ -155,16 +155,16 @@ node	body	0	when MaterialGPencilStyle.mode == "DOTS" || MaterialGPencilStyle.mod
 node	body	0	when MaterialGPencilStyle.mode == "DOTS" || MaterialGPencilStyle.mode == "BOX"		property	property.alignment_rotation	MaterialGPencilStyle.alignment_rotation	Rotation	number	0.000	
 node	body	0	when MaterialGPencilStyle.mode == "LINE"		property	property.use_overlap_strokes	MaterialGPencilStyle.use_overlap_strokes	Self Overlap	toggle	0	
 panel	material.grease_pencil	MATERIAL_PT_gpencil_random	Randomize	MATERIAL_PT_gpencil_strokecolor	1	0	when MaterialGPencilStyle.mode == "DOTS" || MaterialGPencilStyle.mode == "BOX"	
-node	body	0			property	property.use_randomization		Randomization	toggle	0	#158
-node	body	0			property	property.random_size_factor	MaterialGPencilStyle.random_size_factor	Size	number	0.000	#158
-node	body	0			property	property.random_strength_factor	MaterialGPencilStyle.random_strength_factor	Strength	number	0.000	#158
-node	body	0			property	property.random_rotation_factor	MaterialGPencilStyle.random_rotation_factor	Rotation	number	0.000	#158
+node	body	0			property	property.use_randomization	MaterialGPencilStyle.use_randomization	Randomization	toggle	0	
+node	body	0			property	property.random_size_factor	MaterialGPencilStyle.random_size_factor	Size	number	0.000	
+node	body	0			property	property.random_strength_factor	MaterialGPencilStyle.random_strength_factor	Strength	number	0.000	
+node	body	0			property	property.random_rotation_factor	MaterialGPencilStyle.random_rotation_factor	Rotation	number	0.000	
 node	body	0			separator
-node	body	0			property	property.random_hue_factor	MaterialGPencilStyle.random_hue_factor	Hue	number	0.000	#158
-node	body	0			property	property.random_saturation_factor	MaterialGPencilStyle.random_saturation_factor	Saturation	number	0.000	#158
-node	body	0			property	property.random_value_factor	MaterialGPencilStyle.random_value_factor	Value	number	0.000	#158
+node	body	0			property	property.random_hue_factor	MaterialGPencilStyle.random_hue_factor	Hue	number	0.000	
+node	body	0			property	property.random_saturation_factor	MaterialGPencilStyle.random_saturation_factor	Saturation	number	0.000	
+node	body	0			property	property.random_value_factor	MaterialGPencilStyle.random_value_factor	Value	number	0.000	
 node	body	0			separator
-node	body	0			property	property.random_noise_scale	MaterialGPencilStyle.random_noise_scale	Noise Scale	number	1.000	#158
+node	body	0			property	property.random_noise_scale	MaterialGPencilStyle.random_noise_scale	Noise Scale	number	1.000	
 panel	material.grease_pencil	MATERIAL_PT_gpencil_fillcolor	Fill	MATERIAL_PT_gpencil_surface	0	0		
 node	body	0			property	property.fill_style	MaterialGPencilStyle.fill_style	Style	choice	SOLID	
 node	body	0			property	property.fill_color	MaterialGPencilStyle.fill_color	Base Color	number	0.000|0.000|0.000|0.000	

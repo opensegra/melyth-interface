@@ -966,7 +966,7 @@ node	body	0			property	property.channel_color	GreasePencilTreeNode.channel_color
 panel	data.grease_pencil	DATA_PT_grease_pencil_onion_skinning	Onion Skinning		0	0		
 node	body	0			property	property.onion_mode	GreasePencil.onion_mode	Mode	choice	ABSOLUTE	
 node	body	0			property	property.onion_factor	GreasePencil.onion_factor	Opacity	number	0.500	
-node	body	0			property	property.onion_keyframe_type	GreasePencil.onion_keyframe_type	Filter by Type	choice	ALL	#158
+node	body	0			property	property.onion_keyframe_type	GreasePencil.onion_keyframe_type	Filter by Type	choice	ALL	
 node	body	0			property	property.ghost_before_range	GreasePencil.ghost_before_range	Frames Before	number	1	
 node	body	0			property	property.ghost_after_range	GreasePencil.ghost_after_range	Frames After	number	1	
 panel	data.grease_pencil	DATA_PT_grease_pencil_onion_skinning_custom_colors	Custom Colors	DATA_PT_grease_pencil_onion_skinning	1	0		

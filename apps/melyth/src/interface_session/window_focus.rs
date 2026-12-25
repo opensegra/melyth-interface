@@ -219,6 +219,7 @@ impl InterfaceSession {
         let groups = PreferenceGroup::changed_by(sets.iter().map(|entry| entry.path.as_str()));
 
         self.sent_preferences(&groups);
+        self.adopted_annotate_preferences(sets.iter().map(|entry| entry.path.as_str()));
         self.note_changed_preferences(sets.iter().map(|entry| entry.path.as_str()));
         self.repaint_every_window();
         self.refreshed_areas();

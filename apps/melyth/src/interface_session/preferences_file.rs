@@ -11,6 +11,7 @@ use melyth_interface::app_windows::preferences_pages::interface_page::{ICON_SET_
 use melyth_interface::preferences_editor::engine_preferences::PreferenceGroup;
 use melyth_interface::preferences_editor::preferences_header::{AUTO_SAVE_PATH, DIRTY_PATH, SKIP_SAVE_ON_EXIT_PATH};
 use melyth_interface::preferences_editor::preferences_values::preference_value;
+use melyth_interface::view_state::annotate_options::ANNOTATE_PREFERENCES;
 use melyth_json_edge::json_files::{read_json_file, write_json_file};
 use serde::{Deserialize, Serialize};
 
@@ -111,6 +112,7 @@ impl InterfaceSession {
         HeldKeymap::mark_active_preset(saved.active_keymap_preset.as_deref());
         adopted_theme(saved.theme);
         self.sent_preferences(&PreferenceGroup::ALL);
+        self.adopted_annotate_preferences(ANNOTATE_PREFERENCES.iter().map(|(path, _)| *path));
     }
 
     fn redrawn_preferences(&mut self) {

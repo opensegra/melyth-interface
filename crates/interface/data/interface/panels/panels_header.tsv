@@ -824,7 +824,7 @@ panel	header.grease_pencil.guide	VIEW3D_PT_grease_pencil_guide	Guides		0	0
 node	body	0			label	Guides
 node	body	0			column	0
 node	body	1	when		active	GPencilSculptGuide.use_guide
-node	body	2			property	property.type	GPencilSculptGuide.type	Type	expanded	Circular	#158
+node	body	2			property	property.type	GPencilSculptGuide.type	Type	expanded	Circular	
 node	body	1	when		active	GPencilSculptGuide.use_guide
 node	body	2	when GPencilSculptGuide.type == "ISO" || GPencilSculptGuide.type == "PARALLEL" || GPencilSculptGuide.type == "RADIAL"		property	property.angle	GPencilSculptGuide.angle	Angle	number	0.000	
 node	body	1	when		active	GPencilSculptGuide.use_guide
@@ -836,11 +836,11 @@ node	body	3	when GPencilSculptGuide.use_snapping && GPencilSculptGuide.type == "
 node	body	2	when		active	GPencilSculptGuide.use_guide
 node	body	3	when GPencilSculptGuide.use_snapping && GPencilSculptGuide.type != "RADIAL"		property	property.spacing	GPencilSculptGuide.spacing	Spacing	number	20.000	
 node	body	2	when		active	GPencilSculptGuide.use_guide
-node	body	3			property	property.reference_point	GPencilSculptGuide.reference_point	Type	expanded	Cursor	#158
+node	body	3			property	property.reference_point	GPencilSculptGuide.reference_point	Type	expanded	Cursor	
 node	body	0	when		active	GPencilSculptGuide.use_guide
-node	body	1	when GPencilSculptGuide.type == "CIRCULAR" && GPencilSculptGuide.reference_point == "CUSTOM" || GPencilSculptGuide.type == "RADIAL" && GPencilSculptGuide.reference_point == "CUSTOM" || GPencilSculptGuide.use_snapping && GPencilSculptGuide.reference_point == "CUSTOM"		property	property.location	GPencilSculptGuide.location	Custom Location	number	0.0,0.0,0.0	#158
+node	body	1	when GPencilSculptGuide.type == "CIRCULAR" && GPencilSculptGuide.reference_point == "CUSTOM" || GPencilSculptGuide.type == "RADIAL" && GPencilSculptGuide.reference_point == "CUSTOM" || GPencilSculptGuide.use_snapping && GPencilSculptGuide.reference_point == "CUSTOM"		property	property.location	GPencilSculptGuide.location	Custom Location	number	0.0,0.0,0.0	
 node	body	0	when		active	GPencilSculptGuide.use_guide
-node	body	1	when GPencilSculptGuide.type == "CIRCULAR" && GPencilSculptGuide.reference_point == "OBJECT" || GPencilSculptGuide.type == "RADIAL" && GPencilSculptGuide.reference_point == "OBJECT" || GPencilSculptGuide.use_snapping && GPencilSculptGuide.reference_point == "OBJECT"		property	property.reference_object	GPencilSculptGuide.reference_object	Object Location	reference		#158
+node	body	1	when GPencilSculptGuide.type == "CIRCULAR" && GPencilSculptGuide.reference_point == "OBJECT" || GPencilSculptGuide.type == "RADIAL" && GPencilSculptGuide.reference_point == "OBJECT" || GPencilSculptGuide.use_snapping && GPencilSculptGuide.reference_point == "OBJECT"		property	property.reference_object	GPencilSculptGuide.reference_object	Object Location	reference		
 panel	header.grease_pencil.lock	VIEW3D_PT_grease_pencil_lock	Drawing Plane		0	0		
 node	body	0			label	Drawing Plane
 node	body	0			row	0
@@ -1813,10 +1813,10 @@ panel	header.topbar.tool_settings_extra	TOPBAR_PT_tool_settings_extra	Extra Opti
 panel	header.topbar.tool_fallback	TOPBAR_PT_tool_fallback	Layers		0	0		
 node	body	0	when		property	property.workspace_tool_type	ToolSettings.workspace_tool_type	Active Tool	choice	Select	
 node	body	0			column	1
-node	body	1	state not in objectMeshModeSculpt|objectMeshModeVertexPaint|objectMeshModeWeightPaint|objectMeshModeTexturePaint|objectMeshParentModeSculpt|objectMeshParentModeVertexPaint|objectMeshParentModeWeightPaint|objectMeshParentModeTexturePaint|objectFontModeEdit|objectFontModeEditParent		operator	wm.tool_set_by_id.as_fallback.builtin.select.view_3d	Tweak		#2300
-node	body	1	state not in objectMeshModeSculpt|objectMeshModeVertexPaint|objectMeshModeWeightPaint|objectMeshModeTexturePaint|objectMeshParentModeSculpt|objectMeshParentModeVertexPaint|objectMeshParentModeWeightPaint|objectMeshParentModeTexturePaint|objectFontModeEdit|objectFontModeEditParent		operator	wm.tool_set_by_id.as_fallback.builtin.select_box.view_3d	Select Box		#2300
-node	body	1	state not in objectMeshModeSculpt|objectMeshModeVertexPaint|objectMeshModeWeightPaint|objectMeshModeTexturePaint|objectMeshParentModeSculpt|objectMeshParentModeVertexPaint|objectMeshParentModeWeightPaint|objectMeshParentModeTexturePaint|objectFontModeEdit|objectFontModeEditParent		operator	wm.tool_set_by_id.as_fallback.builtin.select_circle.view_3d	Select Circle		#2300
-node	body	1	state not in objectMeshModeSculpt|objectMeshModeVertexPaint|objectMeshModeWeightPaint|objectMeshModeTexturePaint|objectMeshParentModeSculpt|objectMeshParentModeVertexPaint|objectMeshParentModeWeightPaint|objectMeshParentModeTexturePaint|objectFontModeEdit|objectFontModeEditParent		operator	wm.tool_set_by_id.as_fallback.builtin.select_lasso.view_3d	Select Lasso		#2300
+node	body	1	state not in objectMeshModeSculpt|objectMeshModeVertexPaint|objectMeshModeWeightPaint|objectMeshModeTexturePaint|objectMeshParentModeSculpt|objectMeshParentModeVertexPaint|objectMeshParentModeWeightPaint|objectMeshParentModeTexturePaint|objectFontModeEdit|objectFontModeEditParent		operator	wm.tool_set_by_id.as_fallback.builtin.select.view_3d	Tweak		
+node	body	1	state not in objectMeshModeSculpt|objectMeshModeVertexPaint|objectMeshModeWeightPaint|objectMeshModeTexturePaint|objectMeshParentModeSculpt|objectMeshParentModeVertexPaint|objectMeshParentModeWeightPaint|objectMeshParentModeTexturePaint|objectFontModeEdit|objectFontModeEditParent		operator	wm.tool_set_by_id.as_fallback.builtin.select_box.view_3d	Select Box		
+node	body	1	state not in objectMeshModeSculpt|objectMeshModeVertexPaint|objectMeshModeWeightPaint|objectMeshModeTexturePaint|objectMeshParentModeSculpt|objectMeshParentModeVertexPaint|objectMeshParentModeWeightPaint|objectMeshParentModeTexturePaint|objectFontModeEdit|objectFontModeEditParent		operator	wm.tool_set_by_id.as_fallback.builtin.select_circle.view_3d	Select Circle		
+node	body	1	state not in objectMeshModeSculpt|objectMeshModeVertexPaint|objectMeshModeWeightPaint|objectMeshModeTexturePaint|objectMeshParentModeSculpt|objectMeshParentModeVertexPaint|objectMeshParentModeWeightPaint|objectMeshParentModeTexturePaint|objectFontModeEdit|objectFontModeEditParent		operator	wm.tool_set_by_id.as_fallback.builtin.select_lasso.view_3d	Select Lasso		
 panel	header.node.tool_object_types	NODE_PT_geometry_node_tool_object_types	Object Types		0	0		
 node	body	0	when		active	NodeTree.is_tool
 node	body	1	when		property	property.is_type_mesh	GeometryNodeTree.is_type_mesh		toggle	0	

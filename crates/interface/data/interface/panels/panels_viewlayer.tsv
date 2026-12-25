@@ -54,7 +54,7 @@ node	body	0			property	property.use_sky	ViewLayer.use_sky	Environment	toggle	1
 node	body	0			property	property.use_solid	ViewLayer.use_solid	Surfaces	toggle	1	
 node	body	0			property	property.use_strand	ViewLayer.use_strand	Curves	toggle	1	
 node	body	0			property	property.use_volumes	ViewLayer.use_volumes	Volumes	toggle	1	
-node	body	0			property	property.use_grease_pencil	ViewLayer.use_grease_pencil	Grease Pencil	toggle	1	#158
+node	body	0			property	property.use_grease_pencil	ViewLayer.use_grease_pencil	Grease Pencil	toggle	1	
 node	body	0			property	property.use_motion_blur	ViewLayer.use_motion_blur	Motion Blur	toggle	1	
 panel	viewLayer	VIEWLAYER_PT_override	Override		1	0	3fff8f7ffffffffffffffffffffffffff	
 node	body	0			property	property.material_override	ViewLayer.material_override	Material Override	reference	None	
@@ -125,7 +125,7 @@ node	body	0			property	property.use_sky	ViewLayer.use_sky	Environment	toggle	1
 node	body	0			property	property.use_solid	ViewLayer.use_solid	Surfaces	toggle	1	
 node	body	0			property	property.use_strand	ViewLayer.use_strand	Curves	toggle	1	
 node	body	0			property	property.use_volumes	ViewLayer.use_volumes	Volumes	toggle	1	
-node	body	0			property	property.use_grease_pencil	ViewLayer.use_grease_pencil	Grease Pencil	toggle	1	#158
+node	body	0			property	property.use_grease_pencil	ViewLayer.use_grease_pencil	Grease Pencil	toggle	1	
 node	body	0			property	property.use_motion_blur	ViewLayer.use_motion_blur	Motion Blur	toggle	1	
 node	body	0			property	property.use_denoising	CyclesRenderLayerSettings.use_denoising	Denoising	toggle	1	
 panel	viewLayer	VIEWLAYER_PT_freestyle	Freestyle		0	0	1524000000000000000000000000000	

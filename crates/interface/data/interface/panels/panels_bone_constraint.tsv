@@ -53,7 +53,7 @@ node	header	0			operator	template.constraint_header	Constraint Header
 node	body	0			property	property.use_active_clip	CameraSolverConstraint.use_active_clip	Active Clip	toggle	1	
 node	body	0			operator	clip.constraint_to_fcurve	Constraint to F-Curve		
 node	body	0			separator
-node	body	0			property	property.influence	Constraint.influence	Influence	number	1.000	#158
+node	body	0			property	property.influence	Constraint.influence	Influence	number	1.000	
 node	body	0			operator	constraint.disable_keep_transform	Disable and Keep Transform		
 node	body	0	when !CameraSolverConstraint.use_active_clip		property	property.clip	CameraSolverConstraint.clip	Movie Clip	reference		
 panel	bone_constraint.CHILD_OF	BONE_PT_bChildOfConstraint			0	0	1fff800000000008000000000000000	
@@ -223,7 +223,7 @@ node	body	0			property	property.camera	FollowTrackConstraint.camera	Camera	refer
 node	body	0			property	property.depth_object	FollowTrackConstraint.depth_object	Depth Object	reference	None	
 node	body	0			operator	clip.constraint_to_fcurve	Constraint to F-Curve		
 node	body	0			separator
-node	body	0			property	property.influence	Constraint.influence	Influence	number	1.000	#158
+node	body	0			property	property.influence	Constraint.influence	Influence	number	1.000	
 node	body	0			operator	constraint.disable_keep_transform	Disable and Keep Transform		
 node	body	0	when !FollowTrackConstraint.use_active_clip		property	property.clip	FollowTrackConstraint.clip	Movie Clip	reference		
 node	body	0	when FollowTrackConstraint.use_active_clip && Scene.active_clip || !FollowTrackConstraint.use_active_clip && FollowTrackConstraint.clip		property	property.object	FollowTrackConstraint.object	Object	search			OBJECT_DATA
@@ -404,7 +404,7 @@ node	body	0			operator	constraint.objectsolver_set_inverse	Set Inverse
 node	body	0			operator	constraint.objectsolver_clear_inverse	Clear Inverse		
 node	body	0			operator	clip.constraint_to_fcurve	Constraint to F-Curve		
 node	body	0			separator
-node	body	0			property	property.influence	Constraint.influence	Influence	number	1.000	#158
+node	body	0			property	property.influence	Constraint.influence	Influence	number	1.000	
 node	body	0			operator	constraint.disable_keep_transform	Disable and Keep Transform		
 node	body	0	when !ObjectSolverConstraint.use_active_clip		property	property.clip	ObjectSolverConstraint.clip	Movie Clip	reference		
 node	body	0	when ObjectSolverConstraint.use_active_clip && Scene.active_clip || !ObjectSolverConstraint.use_active_clip && ObjectSolverConstraint.clip		property	property.object	ObjectSolverConstraint.object	Object	search			OBJECT_DATA

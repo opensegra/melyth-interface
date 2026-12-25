@@ -13370,3 +13370,22 @@ of the placement that is chosen.
 **Proved by** the tests of `annotation_gesture.rs`, `annotation_canvas.rs` and `annotate_options.rs`,
 `media_annotation.rs`, `node_annotation.rs`, and the annotate tests of `image_editor_gesture_behaviour.rs` and
 `brush_mode_toolbar_behaviour.rs`: written, not yet run.
+
+## D-22466 · Stroke, drawing and annotation settings that had no engine behind them are live
+
+**Where:** `crates/interface/data/interface/panels/`, `crates/interface/src/preferences_editor/engine_preferences.rs`, `crates/interface/src/view_state/annotate_options.rs`, `crates/interface/src/screen/tool_rows.rs`, `apps/melyth/src/interface_session/annotation_modal.rs`, `apps/melyth/src/interface_session/tool_rows.rs`
+
+2026-12-26: the rows for simplifying strokes, placing and varying material dots, stroke guides, onion skin key types,
+constraint influence, child particle limits and motion blur steps are enabled, because the engine now reads them.
+
+The annotation distances and the eraser radius stay in the interface: a stroke reads them from the tool's settings, and
+changing the preference changes the tool's setting. Finishing an eraser stroke stores its radius in the preferences, as
+the reference does. The default colour goes to the engine, which makes the layers. Closing bracket and quote pairs is
+sent to the text editor's settings.
+
+The rows of the fallback tool popover choose what a drag does, the same setting as Drag in the tool header.
+
+The 2D editors still place annotation points at the standard distances and erase with the standard radius.
+
+**Proved by** the tests of `annotation_gesture.rs`, `annotate_options.rs`, `engine_preferences_tests.rs` and
+`tool_rows.rs`: written, not yet run.

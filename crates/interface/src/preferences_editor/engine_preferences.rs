@@ -7,6 +7,9 @@ use melyth_action_values::document::system_preferences::SystemPreferences;
 use melyth_action_values::rigging::preferences::animation::AnimationPreferences;
 use melyth_action_values::rigging::preferences::editing::EditingPreferences;
 use melyth_action_values::rigging::preferences::viewport::ViewportPreferences;
+use melyth_action_values::text_buffer::text_editor_space::TextEditorSpace;
+use melyth_actions::actions_text::text_action::TextAction;
+use melyth_actions::actions_text::text_editor_settings::TextEditorSettingsChange;
 use melyth_actions::data::FileAction;
 use melyth_actions::interface::InterfaceAction;
 use melyth_actions::operator_ids::Action;
@@ -26,8 +29,10 @@ pub enum PreferenceGroup {
     FilePaths,
     Save,
     Undo,
+    Text,
 }
 
+const AUTO_CLOSE_PATH: &str = "PreferencesEdit.use_text_edit_auto_close";
 const KEY_CHANNELS_PATH: &str = "PreferencesEdit.key_insert_channels";
 const CHANNEL_SEPARATOR: char = '|';
 
@@ -41,7 +46,7 @@ static KEY_CHANNELS: [EngineField; 5] = [
 
 static ENGINE_WORDS: [(&str, &str); 2] = [("OBDATA", "DATA"), ("CONT_ACCEL", "continuous_acceleration")];
 
-static EDITING: [EngineField; 25] = [
+static EDITING: [EngineField; 26] = [
     ("PreferencesEdit.use_enter_edit_mode", "enter_edit_mode"),
     ("PreferencesEdit.object_align", "new_object_align"),
     ("PreferencesEdit.collection_instance_empty_size", "collection_instance_empty_size"),
@@ -67,6 +72,7 @@ static EDITING: [EngineField; 25] = [
     ("PreferencesEdit.node_use_insert_offset", "node_insert_offset"),
     ("PreferencesEdit.node_margin", "node_margin"),
     ("PreferencesEdit.material_link", "material_link"),
+    ("PreferencesEdit.grease_pencil_default_color", "annotation_color"),
 ];
 
 static ANIMATION: [EngineField; 12] = [
@@ -123,8 +129,10 @@ static UNDO: [EngineField; 3] = [
     ("PreferencesEdit.use_global_undo", "global"),
 ];
 
+static TEXT: [EngineField; 1] = [(AUTO_CLOSE_PATH, "auto_close")];
+
 impl PreferenceGroup {
-    pub const ALL: [PreferenceGroup; 7] = [
+    pub const ALL: [PreferenceGroup; 8] = [
         PreferenceGroup::Editing,
         PreferenceGroup::Animation,
         PreferenceGroup::Viewport,
@@ -132,6 +140,7 @@ impl PreferenceGroup {
         PreferenceGroup::FilePaths,
         PreferenceGroup::Save,
         PreferenceGroup::Undo,
+        PreferenceGroup::Text,
     ];
 
     fn fields(self) -> &'static [EngineField] {
@@ -143,6 +152,7 @@ impl PreferenceGroup {
             PreferenceGroup::FilePaths => &FILE_PATHS,
             PreferenceGroup::Save => &SAVE,
             PreferenceGroup::Undo => &UNDO,
+            PreferenceGroup::Text => &TEXT,
         }
     }
 
@@ -185,6 +195,12 @@ impl PreferenceGroup {
             PreferenceGroup::Undo => {
                 Action::Interface(InterfaceAction::SetUndoLimits { limits: self.overlaid(values) })
             }
+            PreferenceGroup::Text => Action::Text(TextAction::EditorSet {
+                settings: TextEditorSettingsChange {
+                    auto_close: Some(closes_pairs(values)),
+                    ..TextEditorSettingsChange::default()
+                },
+            }),
         }
     }
 
@@ -208,6 +224,13 @@ impl PreferenceGroup {
                 values.insert(rooted_preference_path(path), preference_shown(standard));
             }
         }
+    }
+}
+
+fn closes_pairs(values: &HashMap<String, ShownValue>) -> bool {
+    match values.get(&rooted_preference_path(AUTO_CLOSE_PATH)) {
+        Some(ShownValue::Flag(closes)) => *closes,
+        _ => TextEditorSpace::default().auto_close,
     }
 }
 
@@ -262,6 +285,7 @@ pub fn engine_standard_preferences() -> HashMap<String, ShownValue> {
     PreferenceGroup::FilePaths.standard_values::<FilePathPreferences>(&mut values);
     PreferenceGroup::Save.standard_values::<SavePreferences>(&mut values);
     PreferenceGroup::Undo.standard_values::<UndoLimits>(&mut values);
+    values.insert(rooted_preference_path(AUTO_CLOSE_PATH), ShownValue::Flag(TextEditorSpace::default().auto_close));
 
     values
 }

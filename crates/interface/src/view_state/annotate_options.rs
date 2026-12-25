@@ -6,10 +6,28 @@ use melyth_foundation::names::variant_names::named_variant;
 use melyth_interface_orchestrator::annotation_gesture::AnnotateOptions;
 
 pub const ERASER_RADIUS_KEY: &str = "annotate.eraser_radius";
+const AXIS_STEP_KEY: &str = "annotate.axis_step";
+const STEP_KEY: &str = "annotate.step";
 const STABILIZES_KEY: &str = "annotate.use_stabilizer";
 const STABILIZER_RADIUS_KEY: &str = "annotate.stabilizer_radius";
 const STABILIZER_FACTOR_KEY: &str = "annotate.stabilizer_factor";
 const ARROW_KEYS: [&str; 2] = ["annotate.arrow_start", "annotate.arrow_end"];
+
+pub const ERASER_RADIUS_PREFERENCE: &str = "PreferencesEdit.grease_pencil_eraser_radius";
+
+pub static ANNOTATE_PREFERENCES: [(&str, &str); 3] = [
+    (ERASER_RADIUS_PREFERENCE, ERASER_RADIUS_KEY),
+    ("PreferencesEdit.grease_pencil_manhattan_distance", AXIS_STEP_KEY),
+    ("PreferencesEdit.grease_pencil_euclidean_distance", STEP_KEY),
+];
+
+pub fn annotate_setting_of(preference: &ShownValue) -> Option<ShownValue> {
+    match preference {
+        ShownValue::Real(real) => Some(ShownValue::Whole(real.round() as i64)),
+        ShownValue::Whole(whole) => Some(ShownValue::Whole(*whole)),
+        _ => None,
+    }
+}
 
 fn number_of(values: &BTreeMap<String, ShownValue>, key: &str) -> Option<f32> {
     match values.get(key)? {
@@ -37,12 +55,15 @@ pub fn annotate_options_of(values: &BTreeMap<String, ShownValue>) -> AnnotateOpt
         stabilizer_factor: number_of(values, STABILIZER_FACTOR_KEY).unwrap_or(standard.stabilizer_factor),
         arrows: ARROW_KEYS.map(|key| arrow_of(values, key)),
         eraser_radius_pixels: number_of(values, ERASER_RADIUS_KEY).unwrap_or(standard.eraser_radius_pixels),
+        axis_step_pixels: number_of(values, AXIS_STEP_KEY).unwrap_or(standard.axis_step_pixels),
+        step_pixels: number_of(values, STEP_KEY).unwrap_or(standard.step_pixels),
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::panels::property_definitions::property_definition;
     use crate::viewport_chrome::last_operation_fields::tool_header_fields_of;
 
     #[test]
@@ -56,6 +77,21 @@ mod tests {
             .collect();
 
         assert!(keys.iter().chain(&ARROW_KEYS).all(|key| rows.contains(key)), "{rows:?}");
+    }
+
+    #[test]
+    fn the_annotate_preferences_are_recorded_and_start_at_the_standard_options() {
+        let values: BTreeMap<String, ShownValue> = ANNOTATE_PREFERENCES
+            .iter()
+            .filter_map(|(path, key)| {
+                let recorded = property_definition(path)?;
+
+                Some(((*key).to_owned(), annotate_setting_of(&recorded.default)?))
+            })
+            .collect();
+
+        assert_eq!(values.len(), ANNOTATE_PREFERENCES.len());
+        assert_eq!(annotate_options_of(&values), AnnotateOptions::default());
     }
 
     #[test]

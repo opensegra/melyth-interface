@@ -49,3 +49,14 @@ fn the_named_channels_are_the_ones_keyed() {
     assert!(preferences.key_channels.location && preferences.key_channels.scale);
     assert!(!preferences.key_channels.rotation && !preferences.key_channels.custom_properties);
 }
+
+#[test]
+fn closing_pairs_is_sent_to_the_text_editor() {
+    let settings = TextEditorSettingsChange { auto_close: Some(true), ..TextEditorSettingsChange::default() };
+
+    assert_eq!(PreferenceGroup::changed_by([AUTO_CLOSE_PATH]), vec![PreferenceGroup::Text]);
+    assert_eq!(
+        PreferenceGroup::Text.action(&held(AUTO_CLOSE_PATH, ShownValue::Flag(true))),
+        Action::Text(TextAction::EditorSet { settings })
+    );
+}
