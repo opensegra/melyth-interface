@@ -8,6 +8,7 @@ use crate::hit_path::pressed_operation::PressedOperation;
 use crate::media_editors::media_editor_operators::MediaEditorOperator;
 use crate::media_editors::sequencer_preview_view::SequencerViewNavigation;
 use crate::operations::cache_operator_site::{CACHE_FAMILY, CacheOperatorSite};
+use crate::operations::editor_switch::EditorSwitch;
 use crate::operations::node_editor_operator::{NodeEditorOperator, NodeEditorViewOperation};
 use crate::operations::properties_tab_id::parse_properties_tab;
 use crate::operations::property_button_ids::{
@@ -79,6 +80,7 @@ impl PressedOperation {
             MediaEditorOperator::parse(control_id).map(PressedOperation::MediaEditor),
             SequencerViewNavigation::parse(control_id).map(PressedOperation::SequencerView),
             OutlinerOperator::parse(control_id).map(PressedOperation::Outliner),
+            EditorSwitch::parse(control_id).map(PressedOperation::SwitchEditor),
             parse_properties_tab(control_id).map(|tab| PressedOperation::PropertiesTab { tab }),
         ];
 

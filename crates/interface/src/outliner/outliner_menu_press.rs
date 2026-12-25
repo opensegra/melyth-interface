@@ -37,7 +37,7 @@ use crate::outliner::outliner_outcome::OutlinerReplyOutcome;
 use crate::outliner::outliner_pick::OutlinerPick;
 use crate::outliner::outliner_press_plans::outliner_own_selection;
 use crate::outliner::outliner_project_libraries::{listed_libraries, listed_overrides};
-use crate::outliner::outliner_row_targets::{RowTarget, parse_row_target, relocatable_library};
+use crate::outliner::outliner_row_targets::{RowTarget, clicked_linked_block, parse_row_target, relocatable_library};
 use crate::outliner::outliner_view_rows::open_changes_of;
 use crate::region::property_press::property_action_of;
 
@@ -46,6 +46,14 @@ pub enum OutlinerMenuPress {
     Plan(PressPlan),
     Walk { plan: PressPlan, reveal: OutlinerAreaRequest },
     RelocateLibrary { library: String, filepath: String },
+    RelocateLinkedBlock { target: DataBlockKey, filepath: String },
+}
+
+fn linked_block_relocation(engine: &dyn SnapshotReads, target: &RowTarget) -> Option<OutlinerMenuPress> {
+    let linked = clicked_linked_block(engine, target).filter(|linked| !linked.is_indirect)?;
+    let library = listed_libraries(engine).into_iter().find(|library| library.id == linked.library)?;
+
+    Some(OutlinerMenuPress::RelocateLinkedBlock { target: linked.key, filepath: library.filepath })
 }
 
 fn library_names(engine: &dyn SnapshotReads, target: &RowTarget) -> Vec<String> {
@@ -366,6 +374,10 @@ pub fn outliner_menu_press(
             Some(found) => OutlinerMenuPress::RelocateLibrary { library: found.name, filepath: found.filepath },
             None => OutlinerMenuPress::Outcome(OutlinerReplyOutcome::Applied(false)),
         };
+    }
+    if pick.relocates_linked_block() {
+        return linked_block_relocation(engine, &target)
+            .unwrap_or(OutlinerMenuPress::Outcome(OutlinerReplyOutcome::Applied(false)));
     }
     if let Some(plan) = library_pick_plan(engine, pick, &target) {
         return OutlinerMenuPress::Plan(plan);

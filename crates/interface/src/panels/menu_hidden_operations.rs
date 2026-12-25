@@ -1,8 +1,12 @@
 use melyth_action_values::operator_connection::OperatorId;
 
 const VIEWPORT_ONLY_OPERATIONS: [&str; 1] = [OperatorId::SCREEN_REGION_QUADVIEW.idname()];
-const APP_TEMPLATE_OPERATIONS: [(&str, &str); 1] =
-    [("USERPREF_MT_save_load", "wm.read_factory_userpref.use_factory_startup_app_template_only")];
+const UNOWNED_OPERATIONS: [(&str, &str); 4] = [
+    ("TOPBAR_MT_blender", OperatorId::PREFERENCES_APP_TEMPLATE_INSTALL.idname()),
+    ("USERPREF_MT_save_load", "wm.read_factory_userpref.use_factory_startup_app_template_only"),
+    ("TOPBAR_MT_blender_system", OperatorId::WM_DEBUG_MENU.idname()),
+    ("TOPBAR_MT_blender_system", OperatorId::WM_OPERATOR_PRESETS_CLEANUP.idname()),
+];
 
 pub fn hidden_operations_of(menu: &str, drawn_in_viewport: bool) -> Vec<String> {
     let mut hidden: Vec<String> = Vec::new();
@@ -12,10 +16,7 @@ pub fn hidden_operations_of(menu: &str, drawn_in_viewport: bool) -> Vec<String> 
     }
 
     hidden.extend(
-        APP_TEMPLATE_OPERATIONS
-            .iter()
-            .filter(|(owner, _)| *owner == menu)
-            .map(|(_, operation)| (*operation).to_owned()),
+        UNOWNED_OPERATIONS.iter().filter(|(owner, _)| *owner == menu).map(|(_, operation)| (*operation).to_owned()),
     );
 
     hidden.sort_unstable();
@@ -71,5 +72,16 @@ mod tests {
             vec!["wm.read_factory_userpref.use_factory_startup_app_template_only".to_owned()]
         );
         assert_eq!(hidden_operations_of("USERPREF_MT_view", true), Vec::<String>::new());
+    }
+
+    #[test]
+    fn the_system_menu_hides_the_two_rows_with_nothing_to_act_on() {
+        assert_eq!(
+            hidden_operations_of("TOPBAR_MT_blender_system", true),
+            vec![
+                OperatorId::WM_DEBUG_MENU.idname().to_owned(),
+                OperatorId::WM_OPERATOR_PRESETS_CLEANUP.idname().to_owned()
+            ]
+        );
     }
 }

@@ -59,11 +59,7 @@ fn rows_without_a_performer_are_shown_disabled_with_the_issue_they_arrive_in_and
     let snapshot = ImageEditorSnapshot::default();
     let settings = ImageAreaSettings::default();
     let context = MenuContext { snapshot: &snapshot, settings: &settings, image_size_pixels: [0.0, 0.0], area_key: "" };
-    let arriving = [
-        (ImageMenuName::InfoMtArea, ImageMenuItem::ScreenRegionQuadview, "#2300"),
-        (ImageMenuName::ImageMtImage, ImageMenuItem::ImageExternalEdit, "#2783"),
-        (ImageMenuName::ImageMtImage, ImageMenuItem::ImageClipboardCopy, "#2783"),
-    ];
+    let arriving = [(ImageMenuName::InfoMtArea, ImageMenuItem::ScreenRegionQuadview, "#2300")];
 
     for (name, menu_item, issue) in arriving {
         let menu = image_menu(name, &context);

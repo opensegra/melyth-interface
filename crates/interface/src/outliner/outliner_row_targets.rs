@@ -1,5 +1,7 @@
 use crate::outliner::outliner_data_block_kinds::words_of;
-use crate::outliner::outliner_project_libraries::{ListedLibrary, listed_libraries};
+use crate::outliner::outliner_project_libraries::{
+    ListedLibrary, ListedLinkedBlock, listed_libraries, listed_linked_blocks,
+};
 use crate::outliner::outliner_snapshot::OutlinerRowKind;
 use melyth_action_values::assets::library::data::block_key::{DataBlockKey, DataBlockKind};
 use melyth_action_values::document::part::id::PartId;
@@ -95,6 +97,19 @@ pub fn relocatable_library(engine: &(impl SnapshotReads + ?Sized), target: &RowT
     let RowTarget::Library(id) = target else { return None };
 
     listed_libraries(engine).into_iter().find(|library| library.id == *id && library.parent.is_none())
+}
+
+pub fn clicked_linked_block(engine: &(impl SnapshotReads + ?Sized), target: &RowTarget) -> Option<ListedLinkedBlock> {
+    let clicked = match target {
+        RowTarget::Object(id) | RowTarget::StoredObject(id) => DataBlockKey { kind: DataBlockKind::Object, id: *id },
+        RowTarget::Collection(id) | RowTarget::StoredCollection(id) => {
+            DataBlockKey { kind: DataBlockKind::Collection, id: *id }
+        }
+        RowTarget::Block(block) => *block,
+        _ => return None,
+    };
+
+    listed_linked_blocks(engine).into_iter().find(|linked| linked.key == clicked)
 }
 
 pub fn parse_row_target(row_path: &str) -> RowTarget {

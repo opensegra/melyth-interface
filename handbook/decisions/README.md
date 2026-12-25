@@ -1883,3 +1883,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22441 | One popover serves every presets button, and the app keeps the saved presets | [app/melyth.md](app/melyth.md) |
 | D-22442 | A secondary window takes the session's place while it responds, ticks or paints | [app/melyth.md](app/melyth.md) |
 | D-22443 | Preferences reach the engine and are kept in one file | [app/melyth.md](app/melyth.md) |
+| D-22444 | The System menu, the shown image and linked data-blocks act on what the interface already holds | [app/melyth.md](app/melyth.md) |

@@ -27,6 +27,10 @@ impl OutlinerPick {
         self.operator == OperatorId::OUTLINER_LIB_OPERATION && self.choice.first_name() == Some(RELOCATE)
     }
 
+    pub fn relocates_linked_block(&self) -> bool {
+        self.operator == OperatorId::OUTLINER_ID_LINKED_RELOCATE
+    }
+
     pub fn words(&self) -> Vec<ChoiceWord> {
         self.choice.parts().iter().filter_map(word_of).collect()
     }

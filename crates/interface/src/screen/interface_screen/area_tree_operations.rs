@@ -8,6 +8,7 @@ use super::InterfaceScreen;
 use crate::hit_path::pressed_operation::PressedOperation;
 use crate::layout::region_frame::RegionType;
 use crate::screen::area_tree_edits::HALF_SPLIT_FRACTION;
+use crate::screen::melyth_screen_tree::screen_editor_of_kind;
 use crate::screen::screen_area::ScreenArea;
 use crate::screen::screen_area_tree::{KeptSettings, SplitDirection};
 use crate::screen::screen_place::ScreenPlace;
@@ -30,6 +31,11 @@ impl InterfaceScreen {
         match operation {
             PressedOperation::InArea { area, operation } => return self.ran_area_tree_operation(*area, operation),
             PressedOperation::ToggleAreaRegion { region } => return Some(self.toggle_area_region(area_id, *region)),
+            PressedOperation::SwitchEditor(switch) => {
+                let shown = screen_editor_of_kind(switch.editor());
+
+                return Some(shown.is_some_and(|editor| self.show_editor_in_area(area_id, &editor)));
+            }
             PressedOperation::FlipRegion { region } => return Some(self.flip_area_region(area_id, *region)),
             PressedOperation::ToggleVisibleTab { tab } => {
                 return Some(self.area_mut(area_id).is_some_and(|area| area.region_mut().toggle_visible_tab(*tab)));
