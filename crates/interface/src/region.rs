@@ -1,3 +1,4 @@
+pub mod annotation_rows;
 pub mod curves_brush_rows;
 pub mod draw_translation;
 pub mod interface_region;

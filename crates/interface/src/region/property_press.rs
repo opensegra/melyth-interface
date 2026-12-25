@@ -5,6 +5,7 @@ use melyth_actions::operator_ids::Action;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 
+use crate::region::annotation_rows::annotation_request;
 use crate::region::curves_brush_rows::curves_brush_request;
 use crate::region::live_property_reading::parse_engine_path;
 use crate::region::melyth_region_data_blocks::data_block_browse_request;
@@ -27,6 +28,7 @@ pub fn property_action_of(
     let mapped = settings_row_request(engine, path, shown)
         .or_else(|| shape_key_row_request(engine, path, shown))
         .or_else(|| curves_brush_request(engine, path, shown))
+        .or_else(|| annotation_request(engine, path, shown))
         .or_else(|| parse_widget_property_request(path, shown, gesture))
         .or_else(|| node_view_request(engine, engine.active_part(), path, shown, gesture))
         .or_else(|| data_block_browse_request(path, shown));

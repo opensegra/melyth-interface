@@ -12,6 +12,7 @@ use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface::panels::panel_definition::PanelDefinition;
 use melyth_interface::panels::properties_content::{ListRowOperator, PropertiesContent};
 use melyth_interface::panels::template_widgets::with_active_tool_texts;
+use melyth_interface::region::annotation_rows::add_annotation_content;
 use melyth_interface::region::live_property_reading::live_property_of;
 use melyth_interface::region::melyth_region_list_rows::ListRowRequest;
 use melyth_interface::region::melyth_region_lists::list_row_request;
@@ -55,7 +56,10 @@ pub fn apply_chrome_action(melyth: &mut MelythEngine, action: Action) -> bool {
 
 pub fn applied_list_row(melyth: &mut MelythEngine, row: &ListRowOperator) -> bool {
     let snapshot = melyth.engine.published_snapshot();
-    let content = properties_content_of(&*snapshot, snapshot.active_part(), None);
+    let mut content = properties_content_of(&*snapshot, snapshot.active_part(), None);
+
+    add_annotation_content(&*snapshot, &mut content);
+
     let Some(ListRowRequest::Action(action)) = list_row_request(&content, &*snapshot, row) else {
         return false;
     };

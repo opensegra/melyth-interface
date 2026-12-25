@@ -24,6 +24,17 @@ node	body	2	when		active	ID.dimensions == "3D"
 node	body	3			property	property.tilt_interpolation	Spline.tilt_interpolation	Interpolation Tilt	choice	Linear	
 node	body	1			property	property.radius_interpolation	Spline.radius_interpolation	Radius	choice	Linear	
 node	body	0			property	property.use_smooth	Spline.use_smooth	Smooth	toggle	1	
+panel	sidebar.item	VIEW3D_PT_curves	Curve Data		0	0	when context.mode == "EDIT_CURVES" || context.mode == "EDIT_GREASE_PENCIL"	
+node	body	0			property	property.cyclic		Cyclic	toggle	0	#3101
+node	body	0			property	property.knot_mode		Knot Mode	choice	Normal	#3101
+node	body	0			property	property.order		Order	number	4	#3101
+node	body	0			property	property.resolution		Resolution	number	12	#3101
+node	body	0	when context.mode == "EDIT_GREASE_PENCIL"		property	property.fill_opacity		Fill Opacity	number	1.000	#3101
+node	body	0	when context.mode == "EDIT_GREASE_PENCIL"		property	property.start_cap		Start Cap	choice	Round	#3101
+node	body	0	when context.mode == "EDIT_GREASE_PENCIL"		property	property.end_cap		End Cap	choice	Round	#3101
+node	body	0	when context.mode == "EDIT_GREASE_PENCIL"		property	property.softness		Softness	number	0.000	#3101
+node	body	0	when context.mode == "EDIT_GREASE_PENCIL"		property	property.u_scale		U Scale	number	1.000	#3101
+node	body	0	when context.mode == "EDIT_GREASE_PENCIL"		property	property.aspect_ratio		Aspect Ratio	number	1.000	#3101
 panel	sidebar.tool	VIEW3D_PT_active_tool	Active Tool		0	0	when Area.type == "VIEW_3D"	
 node	body	0			column	0
 node	body	1	state not in objectMeshModeEdit|objectMeshModeSculpt|objectMeshModeVertexPaint|objectMeshModeWeightPaint|objectMeshModeTexturePaint|objectMeshLists2ModeEdit|objectMeshParentModeEdit|objectMeshRotationQuaternionModeEdit|objectMeshRotationAxisAngleModeEdit|objectMeshSelected2ModeEdit|objectMeshParentModeSculpt|objectMeshParentModeVertexPaint|objectMeshParentModeWeightPaint|objectMeshParentModeTexturePaint|objectMeshSelectEdgeModeEdit|objectMeshSelectFaceModeEdit|objectCurveModeEdit|objectPointcloudModeEdit|objectLatticeModeEdit|objectMetaModeEdit|objectFontModeEdit|objectCurvesModeEdit|objectArmatureModeEdit|objectArmatureModePose|objectCurveModeEditParent|objectPointcloudModeEditParent|objectLatticeModeEditParent|objectMetaModeEditParent|objectFontModeEditParent|objectCurvesModeEditParent|objectArmatureModeEditParent|objectArmatureModePoseParent|objectArmatureModePoseIksolverItasc|objectArmatureModePoseIksolverItascSimulation|objectArmatureModePoseIksolverItascSimulationStepsFixed|objectArmatureModePoseIksolverItascSolverDls|objectArmatureModePoseIksolverItascSimulationSolverDls|objectArmatureModePoseIksolverItascSimulationStepsFixedSolverDls		operator	template.active_tool_name	Select Box		
@@ -181,7 +192,7 @@ node	body	0	when context.annotation_data_owner && context.annotation_data && Ann
 node	body	0	when context.annotation_data_owner && context.annotation_data && Annotation.layers		operator	gpencil.layer_annotation_add		ADD	
 node	body	0	when context.annotation_data_owner && context.annotation_data && Annotation.layers		operator	gpencil.layer_annotation_remove		REMOVE	
 node	body	0	when context.annotation_data_owner && context.annotation_data && Annotation.layers && context.active_annotation_layer && #Annotation.layers > 1		operator	gpencil.layer_annotation_move		TRIA_UP	
-node	body	0	when context.annotation_data_owner && context.annotation_data && Annotation.layers && context.active_annotation_layer && #Annotation.layers > 1		operator	gpencil.layer_annotation_move		TRIA_DOWN	
+node	body	0	when context.annotation_data_owner && context.annotation_data && Annotation.layers && context.active_annotation_layer && #Annotation.layers > 1		operator	gpencil.layer_annotation_move.down		TRIA_DOWN	
 node	body	0	when context.annotation_data_owner && context.annotation_data && Annotation.layers && context.active_annotation_layer		property	property.annotation_opacity	AnnotationLayer.annotation_opacity	Opacity	number	0.000	
 node	body	0	when context.annotation_data_owner && context.annotation_data && Annotation.layers && context.active_annotation_layer		property	property.thickness	AnnotationLayer.thickness	Thickness	number	0	
 node	body	0	when context.annotation_data_owner && context.annotation_data && Annotation.layers && !context.active_annotation_layer		property	property.annotation_thickness	ToolSettings.annotation_thickness	Thickness	number	3	
@@ -189,6 +200,17 @@ node	body	0	when		active	!AnnotationLayer.lock
 node	body	1	when context.annotation_data_owner && context.annotation_data && Annotation.layers && context.active_annotation_layer		property	property.lock_frame	AnnotationLayer.lock_frame	Frame Locked	toggle	0		UNLOCKED
 node	body	0	when		active	!AnnotationLayer.lock
 node	body	1	when context.annotation_data_owner && context.annotation_data && Annotation.layers && context.active_annotation_layer		operator	gpencil.annotation_active_frame_delete		X	
+panel	sidebar.view	VIEW3D_PT_annotation_onion	Onion Skin	VIEW3D_PT_grease_pencil	1	0	when context.annotation_data_owner && context.annotation_data_owner is not "Object" && context.active_annotation_layer	
+node	header	0			property	property.use_annotation_onion_skinning	AnnotationLayer.use_annotation_onion_skinning		toggle	0	
+node	body	0			property	property.annotation_onion_use_custom_color	AnnotationLayer.annotation_onion_use_custom_color	Custom Onion Skin Colors	toggle	0	#3104
+node	body	0	when		active	AnnotationLayer.use_annotation_onion_skinning
+node	body	1			property	property.annotation_onion_before_color	AnnotationLayer.annotation_onion_before_color	Before Color	number	0.302|0.851|0.302	
+node	body	0	when		active	AnnotationLayer.use_annotation_onion_skinning
+node	body	1			property	property.annotation_onion_before_range	AnnotationLayer.annotation_onion_before_range	Before	number	0	
+node	body	0	when		active	AnnotationLayer.use_annotation_onion_skinning
+node	body	1			property	property.annotation_onion_after_color	AnnotationLayer.annotation_onion_after_color	After Color	number	0.250|0.100|1.000	
+node	body	0	when		active	AnnotationLayer.use_annotation_onion_skinning
+node	body	1			property	property.annotation_onion_after_range	AnnotationLayer.annotation_onion_after_range	After	number	0	
 panel	sidebar.view	VIEW3D_PT_view3d_stereo	Stereoscopy		1	0	state in viewsStereo|engineWorkbenchViewsStereo|engineCyclesViewsStereo|outputMovieViewsStereo|freestyleOnViewsStereo|viewsStereoBakeMultiresNormals|viewsStereoBakeMultiresDisplacement|viewsStereoBakeMultiresVector	
 node	body	0			column	0
 node	body	1			row	0

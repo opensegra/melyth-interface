@@ -12845,3 +12845,22 @@ with Ctrl. The bounding box is the shown one, with its modifiers, because the sn
 
 **Proved by** `the_voxel_size_edit_starts_from_the_mesh_and_the_face_seen`,
 `the_detail_size_edit_needs_dynamic_topology`, `the_minimum_distance_edit_is_only_for_the_density_brush` and the unit tests of the first two files: written, not yet run.
+
+## D-22438 · The Annotations panel edits the scene's notes, with Onion Skin under it
+**Where:** crates/interface/src/region/annotation_rows.rs, crates/interface/src/viewport_chrome/viewport_poll_reads.rs,
+crates/hosting/src/ffi_viewport_chrome/melyth_viewport_chrome_snapshot.rs
+
+2026-12-25. The panel was in the sidebar's table and read nothing, so it showed every row at a default value. Its rows now read the
+scene's annotation from the snapshot and write the active layer through `annotation_property_set`. The list shows the newest layer
+first and a press makes a layer active. New and Unlink work from the data-block row. Move Down has its direction; both buttons moved up.
+
+Onion Skin is a new panel under it, with its switch in the header. Curve Data is a new panel on the Item tab, in Edit Mode of hair
+curves and Grease Pencil objects. All its rows are disabled until the engine reads and sets the selected curves (#3101). An object
+that is none of the listed kinds and is in Edit Mode is a Grease Pencil object, which the sidebar's conditions did not know.
+
+Custom Colors is shown on and disabled, because the engine always uses the layer's own ghost colours (#3104). The same issue holds the
+data-block's name and browsing, and one undo step for a slider drag. The layer list shows names only: colour, In Front and Hide per
+row are not there yet.
+
+**Proved by** `an_onion_skin_row_edits_the_active_layer_in_one_undo_step`,
+`a_press_on_a_listed_layer_makes_it_the_active_one` and the unit tests of the first file: written, not yet run.

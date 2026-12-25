@@ -1,4 +1,5 @@
 use crate::ffi_host::view_local_collections::hidden_here_of;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_interface::view_state::active_tool_state::ActiveToolState;
 use melyth_interface::viewport_chrome::melyth_viewport_guides_glue::apply_quad_centre;
 use melyth_interface::viewport_chrome::melyth_viewport_operation_glue::insert_operation_specials;
@@ -8,7 +9,6 @@ use melyth_interface::viewport_chrome::melyth_viewport_panels_glue::{
 use melyth_interface::viewport_chrome::melyth_viewport_sidebar_glue::apply_view_extra_setting;
 use melyth_interface::viewport_chrome::suggested_steps::SuggestedSteps;
 use melyth_interface::viewport_chrome::viewport_setting_press::mode_switch_plan;
-use melyth_engine_session::snapshot_reads::SnapshotReads;
 use std::collections::{HashMap, HashSet};
 
 use melyth_foundation::interface_draw_list::rgba::Rgba;
@@ -51,10 +51,12 @@ use melyth_interface::viewport_chrome::melyth_viewport_panels_glue::timing_rows_
 use melyth_interface::viewport_chrome::melyth_viewport_typed_commands::typed_chrome_action;
 
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
+use melyth_interface::region::annotation_rows::annotation_poll_reads;
+use melyth_interface::region::melyth_region_data_blocks::data_block_operator_request;
 use melyth_interface_draw::point_rect::RegionPoint;
 
-use melyth_action_values::document::part::id::PartId;
 use melyth_action_values::assets::library::data::block_key::{DataBlockKey, DataBlockKind};
+use melyth_action_values::document::part::id::PartId;
 use melyth_action_values::grease_pencil::onion_skinning::OnionSkinningSettings;
 use melyth_interface::viewport_chrome::melyth_viewport_chrome_snapshot::insert_tool_values;
 use melyth_interface::viewport_chrome::melyth_viewport_chrome_snapshot::{
@@ -216,7 +218,9 @@ pub fn built_viewport_chrome(engine: &dyn SnapshotReads, read: &ChromeViewRead) 
 
     let active_tool = snapshot.active_tool_entry().map(|entry| (entry.title.clone(), entry.icon.clone()));
     let render_engine = engine.scene_facts().map(|scene| scene.render_engine).unwrap_or_default();
-    let poll_reads = viewport_poll_reads(&snapshot, render_engine);
+    let mut poll_reads = viewport_poll_reads(&snapshot, render_engine);
+
+    poll_reads.extend(annotation_poll_reads(engine));
 
     snapshot.panels.values.extend(poll_reads.iter().map(|(path, shown)| ((*path).to_owned(), shown.clone())));
     insert_table_layouts(&mut snapshot.panels, engine, mode, active_tool, &poll_reads);
@@ -254,6 +258,9 @@ pub fn applied_pressed_in_chrome(melyth: &mut MelythEngine, view: Option<u32>, o
             ChromeCommand::EditProfile { drag: drag.clone(), adjusts_last_operation: false }
         }
         PressedOperation::ListRow(row) => return melyth_viewport_panels_glue::applied_list_row(melyth, row),
+        PressedOperation::Template { .. } => {
+            return data_block_operator_request(operation).is_some_and(|action| apply_chrome_action(melyth, action));
+        }
         _ => return false,
     };
 

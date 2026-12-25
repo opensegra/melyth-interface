@@ -1,5 +1,6 @@
 use melyth_engine_library as _;
 
+mod annotation_panel_rows;
 mod curves_brush_panel_rows;
 mod property_driver_popover;
 mod property_row_regressions;
