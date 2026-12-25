@@ -132,6 +132,8 @@ pub struct MenuListSpec {
     #[serde(default)]
     pub search_start: Option<MenuSearchStart>,
     #[serde(default)]
+    pub searched_menu: Option<String>,
+    #[serde(default)]
     pub column_per_heading: bool,
     #[serde(default)]
     pub rows_scale_y: Option<f32>,
