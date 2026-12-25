@@ -252,7 +252,6 @@ The pure-Rust host: the window, its events and the run loop that drives the inte
 | `InterfaceSession::active_tool` | method | apps/melyth/src/interface_session.rs |
 | `InterfaceSession::viewport_tool_gizmo` | method | apps/melyth/src/interface_session.rs |
 | `InterfaceSession::viewport_edit_tool_gizmo` | method | apps/melyth/src/interface_session.rs |
-| `InterfaceSession::show_opening_mode` | method | apps/melyth/src/interface_session.rs |
 | `InterfaceSession::passes_through_at` | method | apps/melyth/src/interface_session.rs |
 | `InterfaceSession::shown_screen_again` | method | apps/melyth/src/interface_session.rs |
 | `InterfaceSession::shown_viewport_mode` | method | apps/melyth/src/interface_session.rs |
@@ -307,6 +306,7 @@ The pure-Rust host: the window, its events and the run loop that drives the inte
 | `KeyRoute::reading` | method | apps/melyth/src/interface_session/key_route.rs |
 | `InterfaceSession::load_saved_keymap_presets` | method | apps/melyth/src/interface_session/keymap_page.rs |
 | `InterfaceSession::modal_status_hints` | method | apps/melyth/src/interface_session/modal_status.rs |
+| `InterfaceSession::show_opening_mode` | method | apps/melyth/src/interface_session/opening_mode.rs |
 | `InterfaceSession::run_operator` | method | apps/melyth/src/interface_session/operator_outcomes.rs |
 | `InterfaceSession::run_operator_at` | method | apps/melyth/src/interface_session/operator_outcomes.rs |
 | `InterfaceSession::operator_outcome_at` | method | apps/melyth/src/interface_session/operator_outcomes.rs |
@@ -573,7 +573,6 @@ Melyth hosting: the main-thread host that joins the interface's parts to the eng
 | `ran_pressed_binding` | fn | crates/hosting/src/ffi_screen/melyth_screen_keymap_runs.rs |
 | `ran_operator_in_area` | fn | crates/hosting/src/ffi_screen/melyth_screen_operator.rs |
 | `ran_operator_in_screen` | fn | crates/hosting/src/ffi_screen/melyth_screen_operator.rs |
-| `set_engine_mode` | fn | crates/hosting/src/ffi_screen/melyth_screen_operator.rs |
 | `operator_reach` | fn | crates/hosting/src/ffi_screen/melyth_screen_operator_reach.rs |
 | `upload_engine_pictures` | fn | crates/hosting/src/ffi_screen/melyth_screen_pictures.rs |
 | `upload_properties_previews` | fn | crates/hosting/src/ffi_screen/melyth_screen_pictures.rs |
@@ -3440,8 +3439,10 @@ Melyth interface: 38 modules as one library
 | `SNAP_AFFECT_ROTATE` | const | crates/interface/src/image_editor/image_editor_controls.rs |
 | `SNAP_AFFECT_SCALE` | const | crates/interface/src/image_editor/image_editor_controls.rs |
 | `SNAP_ROTATION_INCREMENT` | const | crates/interface/src/image_editor/image_editor_controls.rs |
+| `SNAP_ROTATION_PRECISION` | const | crates/interface/src/image_editor/image_editor_controls.rs |
 | `PROPORTIONAL_MENU` | const | crates/interface/src/image_editor/image_editor_controls.rs |
 | `PROPORTIONAL_CONNECTED` | const | crates/interface/src/image_editor/image_editor_controls.rs |
+| `PROPORTIONAL_SIZE` | const | crates/interface/src/image_editor/image_editor_controls.rs |
 | `SAMPLE_SIZE` | const | crates/interface/src/image_editor/image_editor_controls.rs |
 | `TOOL_SELECT_MODE` | const | crates/interface/src/image_editor/image_editor_controls.rs |
 | `TOOL_CIRCLE_RADIUS` | const | crates/interface/src/image_editor/image_editor_controls.rs |
@@ -3830,6 +3831,7 @@ Melyth interface: 38 modules as one library
 | `paint_row_of` | fn | crates/interface/src/image_editor/paint_header_layout.rs |
 | `colour_of` | fn | crates/interface/src/image_editor/paint_header_layout.rs |
 | `paint_header_rows` | fn | crates/interface/src/image_editor/paint_header_layout.rs |
+| `PROPORTIONAL_SIZE_LIMITS` | const | crates/interface/src/image_editor/popover_bindings.rs |
 | `PopoverBindings` | struct | crates/interface/src/image_editor/popover_bindings.rs |
 | `popover_bindings` | fn | crates/interface/src/image_editor/popover_bindings.rs |
 | `NewImageDraft` | struct | crates/interface/src/image_editor/popover_layout.rs |
@@ -7114,6 +7116,7 @@ Melyth interface: 38 modules as one library
 | `brush_texture_request` | fn | crates/interface/src/region/brush_texture_rows.rs |
 | `brush_texture_operator_request` | fn | crates/interface/src/region/brush_texture_rows.rs |
 | `CLIP_SPACE_PREFIX` | const | crates/interface/src/region/clip_editor_rows.rs |
+| `choice_row` | fn | crates/interface/src/region/clip_editor_rows.rs |
 | `clip_editor_property` | fn | crates/interface/src/region/clip_editor_rows.rs |
 | `clip_editor_request` | fn | crates/interface/src/region/clip_editor_rows.rs |
 | `current_clip_frame` | fn | crates/interface/src/region/clip_marker_rows.rs |
@@ -7466,6 +7469,10 @@ Melyth interface: 38 modules as one library
 | `copy_data_path_operator_id` | fn | crates/interface/src/region/property_field_menu.rs |
 | `property_field_menu_spec` | fn | crates/interface/src/region/property_field_menu_spec.rs |
 | `property_action_of` | fn | crates/interface/src/region/property_press.rs |
+| `scene_lists_of` | fn | crates/interface/src/region/scene_list_rows.rs |
+| `scene_list_row_request` | fn | crates/interface/src/region/scene_list_rows.rs |
+| `scene_list_check_property` | fn | crates/interface/src/region/scene_list_rows.rs |
+| `scene_list_check_request` | fn | crates/interface/src/region/scene_list_rows.rs |
 | `with_rigid_body_world` | fn | crates/interface/src/region/scene_rigid_body_world.rs |
 | `MOTION_PATH_SETTINGS` | const | crates/interface/src/region/settings_row_reading.rs |
 | `settings_row_property` | fn | crates/interface/src/region/settings_row_reading.rs |
@@ -7502,6 +7509,9 @@ Melyth interface: 38 modules as one library
 | `is_unified_owned` | fn | crates/interface/src/region/unified_paint_owner.rs |
 | `paint_owner_root_of` | fn | crates/interface/src/region/unified_paint_owner.rs |
 | `unified_row_roots` | fn | crates/interface/src/region/unified_paint_owner.rs |
+| `opening_mode_of` | fn | crates/interface/src/region/workspace_rows.rs |
+| `workspace_property` | fn | crates/interface/src/region/workspace_rows.rs |
+| `workspace_request` | fn | crates/interface/src/region/workspace_rows.rs |
 | `TargetColourSpace` | enum | crates/interface/src/render_interface_painter/colour_space.rs |
 | `TargetColourSpace::for_format` | method | crates/interface/src/render_interface_painter/colour_space.rs |
 | `TargetColourSpace::shader_colour` | method | crates/interface/src/render_interface_painter/colour_space.rs |
@@ -7892,7 +7902,6 @@ Melyth interface: 38 modules as one library
 | `OperatorEventOutcome::ran` | method | crates/interface/src/screen/melyth_screen_operator.rs |
 | `OperatorEventOutcome::consumes_click` | method | crates/interface/src/screen/melyth_screen_operator.rs |
 | `OperatorEventOutcome::consumes_drag` | method | crates/interface/src/screen/melyth_screen_operator.rs |
-| `mode_operation` | fn | crates/interface/src/screen/melyth_screen_operator.rs |
 | `OperatorReach` | enum | crates/interface/src/screen/melyth_screen_operator_reach.rs |
 | `OperatorReach::word` | method | crates/interface/src/screen/melyth_screen_operator_reach.rs |
 | `OperatorReach::is_reachable` | method | crates/interface/src/screen/melyth_screen_operator_reach.rs |
@@ -9398,6 +9407,8 @@ Melyth interface: 38 modules as one library
 | `ChromeWidgetStates::is_pressed` | method | crates/interface/src/viewport_chrome/chrome_press.rs |
 | `chrome_mode_of` | fn | crates/interface/src/viewport_chrome/chrome_readings.rs |
 | `chrome_object_kind_of` | fn | crates/interface/src/viewport_chrome/chrome_readings.rs |
+| `hides_cursor` | fn | crates/interface/src/viewport_chrome/cursor_guide.rs |
+| `cursor_facts` | fn | crates/interface/src/viewport_chrome/cursor_guide.rs |
 | `CURVES_BRUSH_TAB` | const | crates/interface/src/viewport_chrome/curves_tool_header.rs |
 | `CURVES_BRUSH_POPUPS` | const | crates/interface/src/viewport_chrome/curves_tool_header.rs |
 | `curves_brush_popovers` | fn | crates/interface/src/viewport_chrome/curves_tool_header.rs |
@@ -10000,6 +10011,7 @@ Melyth interface: 38 modules as one library
 | `lay_out_helpline` | fn | crates/interface/src/viewport_chrome/view_guides_layout.rs |
 | `lay_out_first_person` | fn | crates/interface/src/viewport_chrome/view_guides_layout.rs |
 | `lay_out_ndof_guide` | fn | crates/interface/src/viewport_chrome/view_guides_layout.rs |
+| `lay_out_cursor` | fn | crates/interface/src/viewport_chrome/view_guides_layout.rs |
 | `lay_out_proportional_circle` | fn | crates/interface/src/viewport_chrome/view_guides_layout.rs |
 | `quad_centre_of` | fn | crates/interface/src/viewport_chrome/view_guides_layout.rs |
 | `quad_handle_rect` | fn | crates/interface/src/viewport_chrome/view_guides_layout.rs |
@@ -10071,6 +10083,8 @@ Melyth interface: 38 modules as one library
 | `ViewportQuadCorner::side_name` | method | crates/interface/src/viewport_chrome/viewport_guides_snapshot.rs |
 | `QuadFacts::corner_rects` | method | crates/interface/src/viewport_chrome/viewport_guides_snapshot.rs |
 | `PlaybackRateFacts` | struct | crates/interface/src/viewport_chrome/viewport_guides_snapshot.rs |
+| `CursorStroke` | struct | crates/interface/src/viewport_chrome/viewport_guides_snapshot.rs |
+| `CursorFacts` | struct | crates/interface/src/viewport_chrome/viewport_guides_snapshot.rs |
 | `ViewGuidesFacts` | struct | crates/interface/src/viewport_chrome/viewport_guides_snapshot.rs |
 | `PanelLabelAnchor` | enum | crates/interface/src/viewport_chrome/viewport_panels_snapshot.rs |
 | `ViewLabel` | struct | crates/interface/src/viewport_chrome/viewport_panels_snapshot.rs |
