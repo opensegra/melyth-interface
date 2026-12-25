@@ -42,7 +42,6 @@ fn apply_panel_openness(panels: &mut [PanelLayout], opened: &HashMap<String, boo
 
 pub const DIALOG_CONFIRM: &str = "dialog.confirm";
 pub const DIALOG_CANCEL: &str = "dialog.cancel";
-pub const DIALOG_ACTION_TEXT: &str = "dialog.action";
 const DIALOG_BUTTONS_FORM: &str = include_str!("../../data/interface/forms/dialog_buttons.tsv");
 
 fn dialog_buttons(snapshot: &AppWindowSnapshot) -> Option<PanelLayout> {

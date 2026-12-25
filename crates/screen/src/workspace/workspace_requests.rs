@@ -560,28 +560,6 @@ pub struct WorkspaceConstants {
     pub viewports_in_material_preview: Vec<String>,
 }
 
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema, melyth_field_reflect_derive::FieldReflect)]
-pub struct WorkspaceMirroredTypes {
-    pub horizontal_axis: HorizontalAxis,
-    pub canvas_click: CanvasClick,
-    pub canvas_box: CanvasBox,
-    pub lasso_phase: LassoPhase,
-    pub canvas_view_request: CanvasViewRequest,
-    pub held_menu_choice: HeldMenuChoice,
-    pub operator_request_answer: OperatorRequestAnswer,
-    pub panel_states_snapshot: PanelStatesSnapshot,
-    pub shown_panel: ShownPanel,
-    pub strip_visibility: StripVisibility,
-    pub menu_accelerator_row: MenuAcceleratorRow,
-    pub panel_list_entry: PanelListEntry,
-    pub panel_list_filter: PanelListFilter,
-    pub spreadsheet_scroll: SpreadsheetScroll,
-    pub tool_press: ToolPress,
-    pub text_draft: TextDraft,
-    pub window_request: WindowRequest,
-    pub workspace: Workspace,
-}
-
 fn owned_texts(texts: &[&str]) -> Vec<String> {
     texts.iter().map(|text| (*text).to_owned()).collect()
 }

@@ -7,7 +7,6 @@ pub const STUDIO_LIGHT_CHOOSER_WINDOW: &str = "studio_light_chooser";
 pub const LIGHTS_LIST: &str = "studio_light.lights";
 pub const CHOSEN_PATH: &str = "studio_light.chosen";
 pub const OPEN_CHOOSER_OPERATOR: &str = "studio_light.open";
-pub const CHOOSE_PREFIX: &str = "studio_light.choose.";
 const SHOWN_PICTURE_TEXT: &str = "studio_light.shown_picture";
 const SHOWN_LABEL_TEXT: &str = "studio_light.shown_label";
 

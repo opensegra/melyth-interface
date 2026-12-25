@@ -209,12 +209,6 @@ pub enum EditorAreaStateReply {
     AreaEmphasisToggledFocus(AreaEmphasis),
 }
 
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema, melyth_field_reflect_derive::FieldReflect)]
-pub struct EditorAreaStateMirroredTypes {
-    pub node_hit: NodeHit,
-    pub maximize_allowance: MaximizeAllowance,
-}
-
 pub fn answer_editor_area_state_request(request: EditorAreaStateRequest) -> EditorAreaStateReply {
     match request {
         EditorAreaStateRequest::NodeViewTransformScreen { node_view_transform, tree_point } => {

@@ -4,17 +4,12 @@ use crate::panels::panel_row::RegionLayout;
 
 pub const CHECK_VIEWS_WINDOW: &str = "check_views";
 pub const SUMMARY_TEXT: &str = "check.summary";
-pub const LEGEND_LIST: &str = "check.legend";
 pub const VIEWS_LIST: &str = "check.views";
 pub const LINES_LIST_PREFIX: &str = "check.lines.";
-pub const SCORE_TEXT_PREFIX: &str = "check.score.";
 pub const SCORE_PICTURE_PREFIX: &str = "check.score_picture.";
 pub const PICTURE_WIDTH_PREFIX: &str = "check.picture_width.";
 pub const PICTURE_HEIGHT_PREFIX: &str = "check.picture_height.";
 pub const RUNNING_PATH: &str = "check.running";
-pub const PROGRESS_PATH: &str = "check.progress";
-pub const CHECK_AGAIN_OPERATOR: &str = "check.again";
-pub const STOP_OPERATOR: &str = "check.stop";
 pub const DONE_OPERATOR: &str = "check.done";
 const CARD_WIDTH_PREFIX: &str = "check.card_width.";
 const CARD_HEIGHT_PREFIX: &str = "check.card_height.";

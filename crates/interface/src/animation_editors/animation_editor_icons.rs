@@ -34,8 +34,6 @@ pub const NUMBER_LEFT_ARROW_ICON: &str = "LEFTARROW_THIN";
 pub const NUMBER_RIGHT_ARROW_ICON: &str = "RIGHTARROW_THIN";
 pub const ADD_ICON: &str = "ADD";
 pub const REMOVE_ICON: &str = "X";
-pub const COPY_ICON: &str = "COPYDOWN";
-pub const PASTE_ICON: &str = "PASTEDOWN";
 
 pub fn pivot_icon_of(pivot: &str) -> &'static str {
     match pivot {

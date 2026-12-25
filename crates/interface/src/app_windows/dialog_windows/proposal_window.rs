@@ -5,7 +5,6 @@ use crate::app_windows::form_table::form_of_table;
 use crate::panels::panel_row::RegionLayout;
 
 pub const PROPOSAL_WINDOW: &str = "proposal";
-pub const TITLE_TEXT: &str = "proposal.title";
 pub const SUMMARY_TEXT: &str = "proposal.summary";
 pub const PARTS_LIST: &str = "proposal.parts";
 pub const REASONS_LIST: &str = "proposal.reasons";
@@ -13,7 +12,6 @@ pub const PART_PATH_PREFIX: &str = "proposal.part.";
 pub const ROUGH_OUTLINE_SUFFIX: &str = ".rough";
 pub const DISMISS_OPERATOR: &str = "proposal.dismiss";
 pub const ADD_OPERATOR: &str = "proposal.add";
-pub const TITLE_PICTURE: u64 = 1;
 const PART_TITLE_PREFIX: &str = "proposal.part_title.";
 const REASON_TEXT_PREFIX: &str = "proposal.reason.";
 const ADD_TITLE_TEXT: &str = "proposal.add_title";
