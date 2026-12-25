@@ -5,10 +5,10 @@ use crate::hit_path::hit_list::{HitList, WidgetStates};
 use crate::layout::panel_reordering::PanelReordering;
 use crate::layout::region_view::RegionView;
 use crate::tree::kept_region::{KeptRegion, RegionInputs};
-use melyth_interface_draw::draw_list::DrawItem;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_foundation::interface_draw_list::widget_colours::InterfaceTheme;
+use melyth_interface_draw::draw_list::DrawItem;
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::animation_editors::animation_editor_kind::AnimationEditorKind;
 use crate::animation_editors::animation_sidebar_tab::AnimationSidebarTab;
@@ -22,8 +22,6 @@ use crate::panels::panel_row::RegionLayout;
 use melyth_interface_draw::draw_list::LineSegment;
 use melyth_interface_draw::draw_list::RoundBox;
 use melyth_interface_draw::draw_list::RoundedCorners;
-
-pub const STRIP_PANEL: &str = "NLA_PT_stripname";
 
 pub const TAB_STRIP_POINTS: f32 = 22.0;
 

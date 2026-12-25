@@ -1,3 +1,4 @@
+use melyth_action_values::rigging::anim_data::NlaStripKind;
 use melyth_interface_draw::layout_tree::ChoiceOption;
 
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -39,6 +40,17 @@ pub struct ActiveStripFacts {
     pub animated_influence: bool,
     pub repeat: f32,
     pub scale: f32,
+    pub kind: NlaStripKind,
+    pub muted: bool,
+    pub animated_time: bool,
+    pub strip_time: f32,
+    pub action: Option<String>,
+    pub action_locked: bool,
+    pub slot: Option<String>,
+    pub slots: Vec<ChoiceOption>,
+    pub action_start: f32,
+    pub action_end: f32,
+    pub sync_length: bool,
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]

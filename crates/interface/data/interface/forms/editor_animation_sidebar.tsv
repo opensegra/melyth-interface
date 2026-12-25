@@ -59,32 +59,66 @@ node	body	3	entry.detail==number	real	{id}	{label}	-1048574	1048574	0.1	3
 node	body	3	entry.detail==choice	options_choice	{id}	{label}	{id}
 node	body	3	entry.detail==text	text	{id}	{label}
 node	body	3	entry.detail==unset	toggle	{id}	Use {label}
-panel	NLA_PT_animdata	Animation Data		text:editor.nla
+panel	NLA_PT_animdata	Animation Data		text:editor.nla&&!text:anim_data.hidden
 node	body	0	!text:anim_data.shown	label	No active object. Click an object to make it active.
 node	body	0	text:anim_data.shown	group
 node	body	1		options_choice	animation_editor.action	Action	actions
 node	body	1		options_choice	animation_editor.anim_data.extend	Extrapolation	strip_extend
 node	body	1		options_choice	animation_editor.anim_data.blend	Blending	strip_blend
-node	body	1		real	animation_editor.anim_data.influence	Influence	-1048574	1048574	0.01	3
-panel	NLA_PT_stripname	Strip		text:editor.nla
-node	body	0	!text:strip.shown	label	No active strip. Click a strip to make it active.
-node	body	0	text:strip.shown	group
-node	body	1		text	animation_editor.strip.name	Name
-node	body	1		real	animation_editor.strip.start	Strip Extents	-1048574	1048574	1	3
+node	body	1		slider	animation_editor.anim_data.influence	Influence	0	1	3
+panel	NLA_PT_stripname	Active Strip Name	headless	text:strip.shown
+node	body	0		row
+node	body	1		label_icon		{text:strip.icon}
+node	body	1		icon_text	animation_editor.strip.name	NLA
+node	body	1	!animation_editor.strip.muted	icon_toggle	animation_editor.strip.muted	CHECKBOX_HLT
+node	body	1	animation_editor.strip.muted	icon_toggle	animation_editor.strip.muted	CHECKBOX_DEHLT
+panel	NLA_PT_properties	Active Strip		text:strip.shown
+node	body	0		column
+node	body	1		real	animation_editor.strip.start	Frame Start	-1048574	1048574	1	3
 node	body	1		real	animation_editor.strip.end	End	-1048574	1048574	1	3
+node	body	0	!text:strip.sound	group
 node	body	1		options_choice	animation_editor.strip.extend	Extrapolation	strip_extend
 node	body	1		options_choice	animation_editor.strip.blend	Blending	strip_blend
-node	body	1		real	animation_editor.strip.blend_in	Blend In	-1048574	1048574	0.1	3
-node	body	1		real	animation_editor.strip.blend_out	Out	-1048574	1048574	0.1	3
-node	body	1		toggle	animation_editor.strip.auto_blend	Auto Blend In/Out
-node	body	1		toggle	animation_editor.strip.reversed	Reversed
-node	body	1		toggle	animation_editor.strip.cyclic_time	Cyclic Strip Time
-node	body	1		real	animation_editor.strip.influence	Influence	-1048574	1048574	0.01	3
-node	body	1		toggle	animation_editor.strip.animated_influence	Animated Influence
-node	body	1		real	animation_editor.strip.repeat	Repeat	-1048574	1048574	0.1	3
-node	body	1		real	animation_editor.strip.scale	Playback Scale	-1048574	1048574	0.1	3
+node	body	1		separator
+node	body	1		inactive_when	animation_editor.strip.auto_blend
+node	body	2		real	animation_editor.strip.blend_in	Blend In	0	1048574	0.1	3
+node	body	2		real	animation_editor.strip.blend_out	Out	0	1048574	0.1	3
+node	body	1		inactive_when	animation_editor.strip.animated_influence
+node	body	2		toggle	animation_editor.strip.auto_blend	Auto Blend In/Out
+node	body	1		headed	Playback
+node	body	2		inactive_when	animation_editor.strip.animated_influence||animation_editor.strip.animated_time
+node	body	3		toggle	animation_editor.strip.reversed	Reversed
+node	body	2		toggle	animation_editor.strip.cyclic_time	Cyclic Strip Time
 node	body	1	text:strip.inertial	toggle	animation_editor.strip.inertial	Inertial Transition
-panel	NLA_PT_modifiers	Modifiers		text:editor.nla
+panel	NLA_PT_evaluation	Animated Influence	closed,switched:animation_editor.strip.animated_influence	text:strip.shown&&!text:strip.sound	NLA_PT_properties
+node	body	0		slider	animation_editor.strip.influence	Influence	0	1	3
+panel	NLA_PT_animated_strip_time	Animated Strip Time	closed,switched:animation_editor.strip.animated_time	text:strip.shown&&!text:strip.sound	NLA_PT_properties
+node	body	0		real	animation_editor.strip.strip_time	Strip Time	-1048574	1048574	1	3
+panel	NLA_PT_actionclip	Action Clip	closed	text:strip.clip
+node	body	0		enabled	!text:strip.action_locked
+node	body	1		options_choice	animation_editor.strip.action	Action	strip_actions
+node	body	0	text:strip.has_action	row
+node	body	1		options_choice	animation_editor.strip.slot	Slot	strip_slots
+node	body	1	text:strip.has_slot	bound_operator	strip.unassign_slot		X
+node	body	0		column
+node	body	1		real	animation_editor.strip.action_start	Frame Start	-1048574	1048574	1	3
+node	body	1		real	animation_editor.strip.action_end	End	-1048574	1048574	1	3
+node	body	0		headed	Sync Length
+node	body	1		spaced_row
+node	body	2		toggle	animation_editor.strip.sync_length	
+node	body	2		operator	nla.action_sync_length	Now	FILE_REFRESH
+node	body	0		inactive_when	animation_editor.strip.animated_time
+node	body	1		real	animation_editor.strip.scale	Playback Scale	0.0001	1000	0.1	4
+node	body	1		real	animation_editor.strip.repeat	Repeat	0.1	1000	0.1	3
+panel	NLA_PT_action	Action	closed	text:strip.has_action
+node	body	0		label_icon	{text:strip.action_name}	ACTION
+node	body	0		toggle	animation_editor.action_range.use_frame_range	Manual Frame Range
+node	body	0		inactive_when	!animation_editor.action_range.use_frame_range
+node	body	1		row
+node	body	2		real	animation_editor.action_range.frame_start	Start	-1048574	1048574	1	3
+node	body	2		real	animation_editor.action_range.frame_end	End	-1048574	1048574	1	3
+node	body	1		toggle	animation_editor.action_range.use_cyclic	Cyclic Animation
+panel	NLA_PT_modifiers	Modifiers		text:strip.shown&&!text:strip.sound
 node	body	0		row
 node	body	1		options_choice	animation_editor.add_strip_modifier	Add Modifier	modifier_types
 node	body	1		bound_operator	strip_modifiers.copy		COPYDOWN

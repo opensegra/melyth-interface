@@ -1,19 +1,23 @@
-use melyth_action_values::rigging::drivers::action::ActionId;
-use melyth_action_values::rigging::part_selection::SelectAllAction;
-use melyth_actions::press_plan::PressPlan;
-use melyth_action_values::animation_core_values::nla_operations::{NlaOperation, StripRef};
-use melyth_actions::actions_animation::AnimationAction;
-use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
-use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_engine_session::animation_area_engine_requests::AnimationAreaEngineRequest;
 use melyth_action_values::animation_core_values::animation_channels::{AnimationChannelKind, ChannelFilter};
-use melyth_action_values::animation_core_values::channel_operations::{ChannelOperation, ChannelSettingChange, ModifierType};
+use melyth_action_values::animation_core_values::channel_operations::{
+    ChannelOperation, ChannelSettingChange, ModifierType,
+};
+use melyth_action_values::animation_core_values::key_operations::{
+    EditorKeyInsert, KeyOperation, KeyPart, KeySelection,
+};
+use melyth_action_values::animation_core_values::marker_operations::{ActionOperation, MarkerOperation};
+use melyth_action_values::animation_core_values::nla_operations::{NlaOperation, StripRef};
 use melyth_action_values::rigging::animation_area::animation_view_toggles::AnimationViewToggle;
 use melyth_action_values::rigging::animation_area::editor_drag_step::EditorDragStep;
 use melyth_action_values::rigging::animation_area::marker_target::MarkerTarget;
-use melyth_action_values::animation_core_values::key_operations::{EditorKeyInsert, KeyOperation, KeyPart, KeySelection};
-use melyth_action_values::animation_core_values::marker_operations::{ActionOperation, MarkerOperation};
+use melyth_action_values::rigging::drivers::action::ActionId;
+use melyth_action_values::rigging::part_selection::SelectAllAction;
+use melyth_actions::actions_animation::AnimationAction;
+use melyth_actions::press_plan::PressPlan;
+use melyth_engine_session::animation_area_engine_requests::AnimationAreaEngineRequest;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
+use melyth_foundation::interface_draw_list::shown_value::ShownValue;
+use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 use crate::animation_editors::animation_command::{AnimationEditorCommand, DragTarget, StripPick};
 use crate::animation_editors::animation_edit_press::{change_active_curve_plan, change_active_strip_plan};
@@ -52,8 +56,8 @@ fn drag_step_of(
     let keyframing = &engine.tool_settings().keyframing;
     let snaps = if kind == AnimationEditorKind::Drivers { keyframing.snap_driver_keys } else { keyframing.snap_keys };
     let merge = engine.animation_area().is_on(AnimationViewToggle::AutoMergeKeys, area);
-    let syncs = kind == AnimationEditorKind::DopeSheet
-        && engine.animation_area().is_on(AnimationViewToggle::MarkerSync, area);
+    let syncs =
+        kind == AnimationEditorKind::DopeSheet && engine.animation_area().is_on(AnimationViewToggle::MarkerSync, area);
 
     match target {
         DragTarget::Strips => EditorDragStep::StripMove { filter, snaps },
@@ -123,6 +127,7 @@ fn list_command_plan(
             area,
             MarkerOperation::Select { frame: *frame, extend: *extend, camera: *camera },
         ),
+        Command::UnassignStripSlot => change_active_strip_plan(engine, &StripEdit::UnassignSlot)?,
         Command::RemoveModifier { owner: ModifierOwner::Curve, index } => {
             change_active_curve_plan(engine, kind, area, &AnimationCurveEdit::RemoveModifier(*index))?
         }

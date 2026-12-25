@@ -27,8 +27,13 @@ pub fn change_active_strip(melyth: &mut MelythEngine, edit: &StripEdit<'_>) -> O
     Some(melyth.engine.perform_press_plan(plan))
 }
 
-pub fn change_action_range(melyth: &mut MelythEngine, field: ActionRangeField, shown: &ShownValue) -> Option<bool> {
-    let plan = change_action_range_plan(&melyth.engine.published_snapshot(), field, shown)?;
+pub fn change_action_range(
+    melyth: &mut MelythEngine,
+    kind: AnimationEditorKind,
+    field: ActionRangeField,
+    shown: &ShownValue,
+) -> Option<bool> {
+    let plan = change_action_range_plan(&melyth.engine.published_snapshot(), kind, field, shown)?;
 
     Some(melyth.engine.perform_press_plan(plan))
 }

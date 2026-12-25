@@ -103,6 +103,7 @@ pub enum AnimationEditorCommand {
     CancelKeySlider,
     SelectMarker { frame: Option<i32>, extend: bool, camera: bool },
     PickKeys { keys: Vec<KeyPick>, extend: bool, deselect: bool },
+    UnassignStripSlot,
     RemoveModifier { owner: ModifierOwner, index: usize },
     CopyModifiers { owner: ModifierOwner },
     PasteModifiers { owner: ModifierOwner },
@@ -150,6 +151,7 @@ impl AnimationEditorCommand {
             Self::ApplyKeySlider => "apply_key_slider",
             Self::SelectMarker { .. } => "select_marker",
             Self::PickKeys { .. } => "pick_keys",
+            Self::UnassignStripSlot => "unassign_strip_slot",
             Self::RemoveModifier { .. } => "remove_modifier",
             Self::CopyModifiers { .. } => "copy_modifiers",
             Self::PasteModifiers { .. } => "paste_modifiers",
@@ -189,9 +191,11 @@ impl AnimationEditorCommand {
             }
             Self::SetGraphCursor { frame, cursor_value } => vec![frame.to_string(), cursor_value.to_string()],
             Self::DuplicateStrips { linked } => vec![flag_text(*linked).to_owned()],
-            Self::DeselectAllKeys | Self::ApplyKeySlider | Self::CancelKeySlider | Self::AddDriverVariable => {
-                Vec::new()
-            }
+            Self::DeselectAllKeys
+            | Self::ApplyKeySlider
+            | Self::CancelKeySlider
+            | Self::AddDriverVariable
+            | Self::UnassignStripSlot => Vec::new(),
             Self::SelectMarker { frame, extend, camera } => {
                 let mut fields = vec![flag_text(*extend).to_owned(), flag_text(*camera).to_owned()];
 
@@ -446,6 +450,7 @@ impl FieldReader<'_> {
 
                 Command::PickKeys { extend: self.flag(0)?, deselect: self.flag(1)?, keys }
             }
+            "unassign_strip_slot" => Command::UnassignStripSlot,
             "remove_modifier" => Command::RemoveModifier { owner: self.owner(0)?, index: self.index(1)? },
             "copy_modifiers" => Command::CopyModifiers { owner: self.owner(0)? },
             "paste_modifiers" => Command::PasteModifiers { owner: self.owner(0)? },
