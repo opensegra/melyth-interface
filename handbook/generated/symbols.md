@@ -713,6 +713,7 @@ Melyth hosting: the main-thread host that joins the interface's parts to the eng
 | `perform` | fn | crates/hosting/src/interface_orchestrator/operator_calls.rs |
 | `knows` | fn | crates/hosting/src/interface_orchestrator/operator_calls.rs |
 | `ROWS` | const | crates/hosting/src/interface_orchestrator/pointer_picks.rs |
+| `began_annotation` | fn | crates/hosting/src/interface_orchestrator/pointer_picks/annotation.rs |
 | `began_brush_radial` | fn | crates/hosting/src/interface_orchestrator/pointer_picks/brush_radial.rs |
 | `placed_cursor` | fn | crates/hosting/src/interface_orchestrator/pointer_picks/cursor_placement.rs |
 | `changed_face_set_visibility` | fn | crates/hosting/src/interface_orchestrator/pointer_picks/face_set_visibility.rs |
@@ -3257,7 +3258,7 @@ Melyth interface: 38 modules as one library
 | `ONE_SHOT_CIRCLE_RADIUS_POINTS` | const | crates/interface/src/image_editor/canvas_gestures.rs |
 | `BoxSelectKind` | enum | crates/interface/src/image_editor/canvas_gestures.rs |
 | `CanvasGesture` | enum | crates/interface/src/image_editor/canvas_gestures.rs |
-| `finish_annotate_poly` | fn | crates/interface/src/image_editor/canvas_gestures.rs |
+| `finish_annotate` | fn | crates/interface/src/image_editor/canvas_gestures.rs |
 | `press_canvas` | fn | crates/interface/src/image_editor/canvas_gestures.rs |
 | `press_grab_clone` | fn | crates/interface/src/image_editor/canvas_gestures.rs |
 | `move_canvas` | fn | crates/interface/src/image_editor/canvas_gestures.rs |
@@ -3745,6 +3746,7 @@ Melyth interface: 38 modules as one library
 | `LARGEST_ZOOM` | const | crates/interface/src/image_editor/image_view_transform.rs |
 | `ImageViewTransform` | struct | crates/interface/src/image_editor/image_view_transform.rs |
 | `clamped_zoom` | fn | crates/interface/src/image_editor/image_view_transform.rs |
+| `ImageViewTransform::with_annotation_places` | method | crates/interface/src/image_editor/image_view_transform.rs |
 | `ImageViewTransform::fitting_zoom` | method | crates/interface/src/image_editor/image_view_transform.rs |
 | `ImageViewTransform::points_per_pixel` | method | crates/interface/src/image_editor/image_view_transform.rs |
 | `ImageViewTransform::image_rect` | method | crates/interface/src/image_editor/image_view_transform.rs |
@@ -4639,6 +4641,8 @@ Melyth interface: 38 modules as one library
 | `MediaEditorRegion::navigate_view` | method | crates/interface/src/media_editors/media_editor_region.rs |
 | `MediaEditorRegion::forget_painting` | method | crates/interface/src/media_editors/media_editor_region.rs |
 | `MediaEditorRegion::set_shows_menus` | method | crates/interface/src/media_editors/media_editor_region.rs |
+| `MediaEditorRegion::adopt_annotation` | method | crates/interface/src/media_editors/media_editor_region/annotation.rs |
+| `MediaEditorRegion::arm_annotation` | method | crates/interface/src/media_editors/media_editor_region/annotation.rs |
 | `MediaEditorRegion::clip_view_transform` | method | crates/interface/src/media_editors/media_editor_region/clip_view.rs |
 | `MediaEditorRegion::clip_picture_rect` | method | crates/interface/src/media_editors/media_editor_region/clip_view.rs |
 | `MediaEditorRegion::navigate_clip_view` | method | crates/interface/src/media_editors/media_editor_region/clip_view.rs |
@@ -7106,6 +7110,16 @@ Melyth interface: 38 modules as one library
 | `add_action_rows` | fn | crates/interface/src/region/animated_action_rows.rs |
 | `action_row_request` | fn | crates/interface/src/region/animated_action_rows.rs |
 | `action_row_operator_request` | fn | crates/interface/src/region/animated_action_rows.rs |
+| `AnnotationCanvasShown` | struct | crates/interface/src/region/annotation_canvas.rs |
+| `AnnotationCanvasShown::of` | method | crates/interface/src/region/annotation_canvas.rs |
+| `AnnotationCanvasShown::shown_if` | method | crates/interface/src/region/annotation_canvas.rs |
+| `CanvasPlaces` | struct | crates/interface/src/region/annotation_canvas.rs |
+| `annotate_mode_of` | fn | crates/interface/src/region/annotation_canvas.rs |
+| `annotate_mode_of_title` | fn | crates/interface/src/region/annotation_canvas.rs |
+| `pressed_annotation` | fn | crates/interface/src/region/annotation_canvas.rs |
+| `moved_annotation` | fn | crates/interface/src/region/annotation_canvas.rs |
+| `finished_annotation` | fn | crates/interface/src/region/annotation_canvas.rs |
+| `annotation_lines` | fn | crates/interface/src/region/annotation_canvas.rs |
 | `AnnotationPanelShown` | struct | crates/interface/src/region/annotation_panel.rs |
 | `side_panel_annotation_content` | fn | crates/interface/src/region/annotation_panel.rs |
 | `annotation_panel_shown` | fn | crates/interface/src/region/annotation_panel.rs |
@@ -7113,7 +7127,11 @@ Melyth interface: 38 modules as one library
 | `ANNOTATION_FAMILY` | const | crates/interface/src/region/annotation_rows.rs |
 | `TOOL_THICKNESS_PATH` | const | crates/interface/src/region/annotation_rows.rs |
 | `AnnotationSubject` | enum | crates/interface/src/region/annotation_rows.rs |
+| `AnnotationSubject::owner` | method | crates/interface/src/region/annotation_rows.rs |
+| `AnnotationSubject::owner_id` | method | crates/interface/src/region/annotation_rows.rs |
+| `AnnotationSubject::color_path` | method | crates/interface/src/region/annotation_rows.rs |
 | `AnnotationSubject::setting_paths` | method | crates/interface/src/region/annotation_rows.rs |
+| `AnnotationSubject::annotation` | method | crates/interface/src/region/annotation_rows.rs |
 | `is_annotation_row_path` | fn | crates/interface/src/region/annotation_rows.rs |
 | `annotation_property` | fn | crates/interface/src/region/annotation_rows.rs |
 | `annotation_request` | fn | crates/interface/src/region/annotation_rows.rs |
@@ -9102,6 +9120,8 @@ Melyth interface: 38 modules as one library
 | `ActiveToolState::change_select_mode` | method | crates/interface/src/view_state/active_tool_state.rs |
 | `ActiveToolState::change_placement` | method | crates/interface/src/view_state/active_tool_state.rs |
 | `ActiveToolState::change_drag_tool` | method | crates/interface/src/view_state/active_tool_state.rs |
+| `ERASER_RADIUS_KEY` | const | crates/interface/src/view_state/annotate_options.rs |
+| `annotate_options_of` | fn | crates/interface/src/view_state/annotate_options.rs |
 | `ALL_LIBRARIES` | const | crates/interface/src/view_state/asset_browser_view_state.rs |
 | `ALL_CATALOGUES` | const | crates/interface/src/view_state/asset_browser_view_state.rs |
 | `ASSET_THUMBNAIL_POINTS` | const | crates/interface/src/view_state/asset_browser_view_state.rs |
@@ -9240,6 +9260,7 @@ Melyth interface: 38 modules as one library
 | `interface_change_key` | fn | crates/interface/src/view_state/shown_changes.rs |
 | `SpreadsheetViewSettings` | struct | crates/interface/src/view_state/spreadsheet_view_settings.rs |
 | `WindowFacts` | struct | crates/interface/src/view_state/window_facts.rs |
+| `annotation_header_rows` | fn | crates/interface/src/viewport_chrome/annotation_tool_header.rs |
 | `AUTOMASKING_PATH` | const | crates/interface/src/viewport_chrome/automasking_settings.rs |
 | `AUTOMASKING_FIELDS` | const | crates/interface/src/viewport_chrome/automasking_settings.rs |
 | `automasking_path` | fn | crates/interface/src/viewport_chrome/automasking_settings.rs |
@@ -10547,6 +10568,25 @@ Melyth interface orchestrator: view state and open operations, calling the engin
 
 | Item | Kind | File |
 | --- | --- | --- |
+| `STANDARD_ERASER_RADIUS_PIXELS` | const | crates/interface-orchestrator/src/annotation_gesture.rs |
+| `LARGEST_ERASER_RADIUS_PIXELS` | const | crates/interface-orchestrator/src/annotation_gesture.rs |
+| `STANDARD_STABILIZER_RADIUS_PIXELS` | const | crates/interface-orchestrator/src/annotation_gesture.rs |
+| `STANDARD_STABILIZER_FACTOR` | const | crates/interface-orchestrator/src/annotation_gesture.rs |
+| `AnnotateOptions` | struct | crates/interface-orchestrator/src/annotation_gesture.rs |
+| `AnnotateKeys` | struct | crates/interface-orchestrator/src/annotation_gesture.rs |
+| `AnnotateTarget` | struct | crates/interface-orchestrator/src/annotation_gesture.rs |
+| `AnnotationGesture` | struct | crates/interface-orchestrator/src/annotation_gesture.rs |
+| `AnnotationGesture::started` | method | crates/interface-orchestrator/src/annotation_gesture.rs |
+| `AnnotationGesture::mode` | method | crates/interface-orchestrator/src/annotation_gesture.rs |
+| `AnnotationGesture::is_polygon` | method | crates/interface-orchestrator/src/annotation_gesture.rs |
+| `AnnotationGesture::erases` | method | crates/interface-orchestrator/src/annotation_gesture.rs |
+| `AnnotationGesture::pointer` | method | crates/interface-orchestrator/src/annotation_gesture.rs |
+| `AnnotationGesture::eraser_radius_pixels` | method | crates/interface-orchestrator/src/annotation_gesture.rs |
+| `AnnotationGesture::change_eraser_radius` | method | crates/interface-orchestrator/src/annotation_gesture.rs |
+| `AnnotationGesture::move_to` | method | crates/interface-orchestrator/src/annotation_gesture.rs |
+| `AnnotationGesture::add_corner` | method | crates/interface-orchestrator/src/annotation_gesture.rs |
+| `AnnotationGesture::shown_points` | method | crates/interface-orchestrator/src/annotation_gesture.rs |
+| `AnnotationGesture::finished_action` | method | crates/interface-orchestrator/src/annotation_gesture.rs |
 | `FirstPersonInput` | enum | crates/interface-orchestrator/src/ffi_view/first_person.rs |
 | `decoded_input` | fn | crates/interface-orchestrator/src/ffi_view/first_person.rs |
 | `View::begin_first_person` | method | crates/interface-orchestrator/src/ffi_view/first_person.rs |
@@ -10779,6 +10819,9 @@ Melyth interface orchestrator: view state and open operations, calling the engin
 | `View::tag_redraw` | method | crates/interface-orchestrator/src/ffi_view/view/view_tagged_redraw.rs |
 | `View::redraw_tags` | method | crates/interface-orchestrator/src/ffi_view/view/view_tagged_redraw.rs |
 | `drawn_shade_frame_settings` | fn | crates/interface-orchestrator/src/ffi_view/view/viewport_shade.rs |
+| `View::begin_annotation` | method | crates/interface-orchestrator/src/ffi_view/view_annotation.rs |
+| `View::finish_annotation` | method | crates/interface-orchestrator/src/ffi_view/view_annotation.rs |
+| `View::annotation_overlay` | method | crates/interface-orchestrator/src/ffi_view/view_annotation.rs |
 | `View::begin_bevel` | method | crates/interface-orchestrator/src/ffi_view/view_bevel.rs |
 | `View::hold_bevel_keys` | method | crates/interface-orchestrator/src/ffi_view/view_bevel.rs |
 | `View::pan_bevel` | method | crates/interface-orchestrator/src/ffi_view/view_bevel.rs |
