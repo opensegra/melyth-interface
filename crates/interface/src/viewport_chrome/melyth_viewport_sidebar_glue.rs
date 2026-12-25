@@ -39,7 +39,10 @@ pub fn custom_kind_of(custom_value: &CustomValue) -> (CustomPropertyKind, ShownV
             CustomPropertyKind::Reals(u8::try_from(wholes.len()).unwrap_or(u8::MAX)),
             ShownValue::Reals(wholes.iter().map(|whole| *whole as f64).collect()),
         ),
-        CustomValue::BoolArray(_) | CustomValue::DataBlock(_) => (CustomPropertyKind::Other, ShownValue::Missing),
+        CustomValue::BoolArray(_)
+        | CustomValue::DataBlock(_)
+        | CustomValue::Dictionary(_)
+        | CustomValue::Dictionaries(_) => (CustomPropertyKind::Other, ShownValue::Missing),
     }
 }
 

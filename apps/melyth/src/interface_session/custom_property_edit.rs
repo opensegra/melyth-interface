@@ -16,13 +16,16 @@ pub(super) struct CustomPropertyDialog {
 
 impl InterfaceSession {
     pub(super) fn ran_custom_property_edit(&mut self, operation: &PressedOperation) -> Option<bool> {
-        let PressedOperation::Operator { operator: OperatorId::WM_PROPERTIES_EDIT, choice } = operation else {
-            return None;
+        let PressedOperation::Operator { operator, choice } = operation else { return None };
+        let drafted = match *operator {
+            OperatorId::WM_PROPERTIES_EDIT => CustomPropertyDraft::of,
+            OperatorId::WM_PROPERTIES_EDIT_VALUE => CustomPropertyDraft::of_value,
+            _ => return None,
         };
 
         let path = CustomPropertyPath::parse(path_of_choice(choice)?)?;
         let snapshot = self.melyth.engine.published_snapshot();
-        let draft = CustomPropertyDraft::of(path.owner, path.property(&*snapshot)?);
+        let draft = drafted(path.owner, path.property(&*snapshot)?);
 
         self.closed_popups();
 

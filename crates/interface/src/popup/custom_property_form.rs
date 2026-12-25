@@ -7,6 +7,7 @@ use crate::popup::form_rows::{FormButton, FormOption, FormRow, FormSpec};
 use crate::popup::popup_reply::PickedValue;
 
 const DIALOG_TITLE: &str = "Edit Property";
+const VALUE_DIALOG_TITLE: &str = "Edit Property Value";
 const DIALOG_WIDTH_POINTS: f32 = 320.0;
 const TYPE_KEY: &str = "custom_property.type";
 const NAME_KEY: &str = "custom_property.name";
@@ -22,6 +23,8 @@ const PRECISION_KEY: &str = "custom_property.precision";
 const SUBTYPE_KEY: &str = "custom_property.subtype";
 const BLOCK_TYPE_KEY: &str = "custom_property.id_type";
 const DESCRIPTION_KEY: &str = "custom_property.description";
+const VALUE_KEY: &str = "custom_property.eval_string";
+const OVERRIDABLE_KEY: &str = "custom_property.is_overridable_library";
 const CANCEL_KEY: &str = "custom_property.cancel";
 const CONFIRM_KEY: &str = "custom_property.confirm";
 const PLAIN_SUBTYPE: &str = "NONE";
@@ -29,7 +32,7 @@ const LONGEST_ARRAY: usize = 32;
 const HIGHEST_PRECISION: u8 = 8;
 const REAL_STEP: f64 = 0.1;
 const LOWEST_REAL_STEP: f64 = 0.001;
-const CUSTOM_TYPES: [(CustomType, &str, &str); 8] = [
+const CUSTOM_TYPES: [(CustomType, &str, &str); 9] = [
     (CustomType::Float, "FLOAT", "Float"),
     (CustomType::FloatArray, "FLOAT_ARRAY", "Float Array"),
     (CustomType::Int, "INT", "Integer"),
@@ -38,6 +41,7 @@ const CUSTOM_TYPES: [(CustomType, &str, &str); 8] = [
     (CustomType::BoolArray, "BOOL_ARRAY", "Boolean Array"),
     (CustomType::String, "STRING", "String"),
     (CustomType::DataBlock, "DATA_BLOCK", "Data-Block"),
+    (CustomType::Python, "PYTHON", "Python"),
 ];
 const NUMBER_SUBTYPES: [(&str, &str); 9] = [
     (PLAIN_SUBTYPE, "Plain Data"),
@@ -87,6 +91,7 @@ pub struct CustomPropertyDraft {
     owner: PropertyOwner,
     name: String,
     edit: CustomPropertyEdit,
+    only_value: bool,
 }
 
 struct NumberField {
@@ -117,7 +122,7 @@ fn converted_default(held: Option<&CustomValue>, to: CustomType, length: usize) 
             Some(CustomValue::String(text)) => CustomValue::String(text.clone()),
             _ => CustomValue::String(String::new()),
         },
-        CustomType::DataBlock => return None,
+        CustomType::DataBlock | CustomType::Python => return None,
     })
 }
 
@@ -170,6 +175,10 @@ fn closing_button(key: &str, label: &str) -> FormButton {
     }
 }
 
+fn closing_row() -> FormRow {
+    FormRow::Buttons { buttons: vec![closing_button(CANCEL_KEY, "Cancel"), closing_button(CONFIRM_KEY, "OK")] }
+}
+
 fn ordered(low: &mut f64, high: &mut f64) {
     if *low > *high {
         std::mem::swap(low, high);
@@ -184,7 +193,13 @@ impl CustomPropertyDraft {
             edit.default = converted_default(None, edit.property_type, edit.array_length);
         }
 
-        CustomPropertyDraft { owner, name: property.name.clone(), edit }
+        CustomPropertyDraft { owner, name: property.name.clone(), edit, only_value: false }
+    }
+
+    pub fn of_value(owner: PropertyOwner, property: &CustomProperty) -> CustomPropertyDraft {
+        let edit = CustomPropertyEdit { property_type: CustomType::Python, ..CustomPropertyEdit::editing(property) };
+
+        CustomPropertyDraft { owner, name: property.name.clone(), edit, only_value: true }
     }
 
     pub fn action(&self) -> DataAction {
@@ -242,7 +257,9 @@ impl CustomPropertyDraft {
             Some(CustomValue::BoolArray(flags)) => {
                 flags.iter().enumerate().map(|(index, flag)| toggle_row(key(index), label(index), *flag)).collect()
             }
-            Some(CustomValue::DataBlock(_)) | None => Vec::new(),
+            Some(CustomValue::DataBlock(_) | CustomValue::Dictionary(_) | CustomValue::Dictionaries(_)) | None => {
+                Vec::new()
+            }
             Some(numeric) => numeric
                 .numbers()
                 .into_iter()
@@ -296,7 +313,17 @@ impl CustomPropertyDraft {
         rows
     }
 
+    fn value_form(&self) -> FormSpec {
+        let rows = vec![text_row(VALUE_KEY.to_owned(), "Value", &self.edit.eval_string), closing_row()];
+
+        FormSpec { title: Some(VALUE_DIALOG_TITLE.to_owned()), rows, width_points: Some(DIALOG_WIDTH_POINTS) }
+    }
+
     pub fn form(&self) -> FormSpec {
+        if self.only_value {
+            return self.value_form();
+        }
+
         let edit = &self.edit;
         let type_word =
             CUSTOM_TYPES.iter().find(|(listed, ..)| *listed == edit.property_type).map_or("", |(_, word, _)| *word);
@@ -323,10 +350,12 @@ impl CustomPropertyDraft {
             rows.push(choice_row(BLOCK_TYPE_KEY, "ID Type", options, word));
         }
 
-        rows.push(text_row(DESCRIPTION_KEY.to_owned(), "Description", &edit.description));
-        rows.push(FormRow::Buttons {
-            buttons: vec![closing_button(CANCEL_KEY, "Cancel"), closing_button(CONFIRM_KEY, "OK")],
+        rows.push(match edit.property_type {
+            CustomType::Python => text_row(VALUE_KEY.to_owned(), "Value", &edit.eval_string),
+            _ => text_row(DESCRIPTION_KEY.to_owned(), "Description", &edit.description),
         });
+        rows.push(toggle_row(OVERRIDABLE_KEY.to_owned(), "Library Overridable", edit.is_overridable_library));
+        rows.push(closing_row());
 
         FormSpec { title: Some(DIALOG_TITLE.to_owned()), rows, width_points: Some(DIALOG_WIDTH_POINTS) }
     }
@@ -401,6 +430,8 @@ impl CustomPropertyDraft {
             (_, PickedValue::Number(number)) => return self.adopt_number(control_id, *number),
             (NAME_KEY, PickedValue::Text(text)) => self.edit.property_name.clone_from(text),
             (DESCRIPTION_KEY, PickedValue::Text(text)) => self.edit.description.clone_from(text),
+            (VALUE_KEY, PickedValue::Text(text)) => self.edit.eval_string.clone_from(text),
+            (OVERRIDABLE_KEY, PickedValue::Flag(on)) => self.edit.is_overridable_library = *on,
             (SOFT_LIMITS_KEY, PickedValue::Flag(on)) => self.edit.use_soft_limits = *on,
             (SUBTYPE_KEY, PickedValue::Choice(word)) => self.edit.subtype.clone_from(word),
             (BLOCK_TYPE_KEY, PickedValue::Choice(word)) => {
@@ -465,6 +496,29 @@ mod tests {
 
         assert!(draft.adopted(LENGTH_KEY, &PickedValue::Number(4.0)));
         assert!(shows(&draft, "custom_property.default.3") && !shows(&draft, "custom_property.default.4"));
+    }
+
+    #[test]
+    fn a_python_value_is_edited_as_text_and_the_overridable_flag_is_kept() {
+        let mut draft = draft_of(CustomValue::Float(1.0));
+
+        assert!(!shows(&draft, VALUE_KEY) && shows(&draft, OVERRIDABLE_KEY));
+        assert!(draft.adopted(TYPE_KEY, &PickedValue::Choice("PYTHON".to_owned())));
+        assert!(shows(&draft, VALUE_KEY) && !shows(&draft, DESCRIPTION_KEY) && !shows(&draft, MINIMUM_KEY));
+        assert!(draft.adopted(VALUE_KEY, &PickedValue::Text("{\"a\": 1}".to_owned())));
+        assert!(draft.adopted(OVERRIDABLE_KEY, &PickedValue::Flag(true)));
+        assert_eq!(draft.edit.eval_string, "{\"a\": 1}");
+        assert!(draft.edit.is_overridable_library);
+    }
+
+    #[test]
+    fn the_value_dialog_shows_only_the_value() {
+        let property = CustomProperty { name: "fade".to_owned(), value: CustomValue::Int(3), settings: None };
+        let draft = CustomPropertyDraft::of_value(PropertyOwner::Object(PartId(1)), &property);
+
+        assert_eq!(keys_of(&draft).first().map(String::as_str), Some(VALUE_KEY));
+        assert!(!shows(&draft, TYPE_KEY) && !shows(&draft, OVERRIDABLE_KEY));
+        assert_eq!(draft.edit.property_type, CustomType::Python);
     }
 
     #[test]
