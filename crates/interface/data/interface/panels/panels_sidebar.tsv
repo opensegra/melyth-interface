@@ -488,7 +488,7 @@ node	body	1			row	1
 node	body	2			property	property.tile_x	ImagePaint.tile_x	X	toggle	0	
 node	body	2			property	property.tile_y	ImagePaint.tile_y	Y	toggle	0	
 panel	sidebar.image.image	IMAGE_PT_image_properties	Image		0	0	when SpaceImageEditor.image	
-node	body	0			operator	template.image	Image		#1956
+node	body	0			operator	template.image	Image		
 panel	sidebar.image.image	IMAGE_PT_render_slots	Render Slots		0	0	when SpaceImageEditor.image && SpaceImageEditor.show_render	
 node	body	0			list		List	5
 node	body	0			operator	image.add_render_slot	Add Render Slot	ADD	
@@ -555,20 +555,20 @@ node	body	0			property	property.parent		Object	reference	None
 node	body	0			property	property.sub_parent		Track	text		
 panel	sidebar.image.mask	IMAGE_PT_mask_animation	Animation		1	0	when SpaceImageEditor.mask && SpaceImageEditor.mode == "MASK"	
 panel	sidebar.image.scopes	IMAGE_PT_view_histogram	Histogram		0	0	when SpaceImageEditor.image && SpaceImageEditor.mode != "PAINT" && !context.active_object || SpaceImageEditor.image && SpaceImageEditor.mode != "PAINT" && Object.mode != "TEXTURE_PAINT" && Object.mode != "EDIT"	
-node	body	0			operator	template.histogram	Histogram		#159
+node	body	0			operator	template.histogram	Histogram		
 node	body	0			property	property.mode		Mode	choice	Object Mode	
 node	body	0			property	property.show_line		Show Line	toggle	0	
 panel	sidebar.image.scopes	IMAGE_PT_view_waveform	Waveform		0	0	when SpaceImageEditor.image && SpaceImageEditor.mode != "PAINT" && !context.active_object || SpaceImageEditor.image && SpaceImageEditor.mode != "PAINT" && Object.mode != "TEXTURE_PAINT" && Object.mode != "EDIT"	
-node	body	0			operator	template.waveform	Waveform		#159
+node	body	0			operator	template.waveform	Waveform		
 node	body	0			property	property.waveform_alpha		Waveform Opacity	number	0.000	
 node	body	0			property	property.waveform_mode		Waveform Mode	choice	Luma	
 panel	sidebar.image.scopes	IMAGE_PT_view_vectorscope	Vectorscope		0	0	when SpaceImageEditor.image && SpaceImageEditor.mode != "PAINT" && !context.active_object || SpaceImageEditor.image && SpaceImageEditor.mode != "PAINT" && Object.mode != "TEXTURE_PAINT" && Object.mode != "EDIT"	
-node	body	0			operator	template.vectorscope	Vectorscope		#159
+node	body	0			operator	template.vectorscope	Vectorscope		
 node	body	0			property	property.vectorscope_alpha		Vectorscope Opacity	number	0.000	
 node	body	0			property	property.vectorscope_mode		Vectorscope Mode	choice	Red Green Blue	
 panel	sidebar.image.scopes	IMAGE_PT_sample_line	Sample Line		0	0	when SpaceImageEditor.image && SpaceImageEditor.mode != "PAINT" && !context.active_object || SpaceImageEditor.image && SpaceImageEditor.mode != "PAINT" && Object.mode != "TEXTURE_PAINT" && Object.mode != "EDIT"	
 node	body	0			operator	image.sample_line	Sample Line		
-node	body	0			operator	template.histogram	Histogram		#159
+node	body	0			operator	template.histogram	Histogram		
 node	body	0			property	property.mode		Mode	choice	Object Mode	
 node	body	0			property	property.show_line		Show Line	toggle	0	
 panel	sidebar.image.scopes	IMAGE_PT_scope_sample	Samples		1	0	when SpaceImageEditor.image && SpaceImageEditor.mode != "PAINT" && !context.active_object || SpaceImageEditor.image && SpaceImageEditor.mode != "PAINT" && Object.mode != "TEXTURE_PAINT" && Object.mode != "EDIT"	
@@ -577,7 +577,7 @@ node	body	0			property	property.accuracy		Accuracy	number	0%
 panel	sidebar.uv.tool	IMAGE_PT_active_tool	Active Tool		0	0		
 node	body	0			operator	template.icon	Icon		
 panel	sidebar.uv.image	IMAGE_PT_image_properties	Image		0	0	when SpaceImageEditor.image	
-node	body	0			operator	template.image	Image		#1956
+node	body	0			operator	template.image	Image		
 panel	sidebar.uv.image	IMAGE_PT_udim_tiles	UDIM Tiles		0	0	when SpaceImageEditor.image && Image.source == "TILED"	
 node	body	0			list		List	5
 node	body	0			operator	image.tile_add	Add Tile	ADD	
@@ -625,7 +625,7 @@ node	body	0			property	property.warning_propagation	Node.warning_propagation	Pro
 node	body	0			submenu	NODE_MT_node_color_context_menu	Node Color Specials	DOWNARROW_HLT	
 node	body	0			operator	node.nw_save_viewer	Save Viewer Image	FILE_IMAGE	
 panel	sidebar.node.node	NODE_PT_active_node_properties	Properties		0	0	when context.active_node	
-node	body	0			operator	template.node_inputs	Node Inputs		#1956
+node	body	0			operator	template.node_inputs	Node Inputs		
 panel	sidebar.node.node	NODE_PT_texture_mapping	Texture Mapping		1	0	when context.active_node && Node.texture_mapping exists && render.engine == "BLENDER_RENDER" || context.active_node && Node.texture_mapping exists && render.engine == "BLENDER_WORKBENCH"	
 node	body	0			property	property.vector_type	TexMapping.vector_type	Type	choice	Point	
 node	body	0			separator

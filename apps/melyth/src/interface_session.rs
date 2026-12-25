@@ -121,6 +121,7 @@ mod icon_supply;
 pub mod image_host_operators;
 mod interface_choice;
 pub mod key_route;
+mod keymap_page;
 mod menu_search;
 mod modal_status;
 mod modal_transform;

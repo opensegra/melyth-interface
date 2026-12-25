@@ -11,8 +11,9 @@ impl PartHost for PreferencesPartHost {
     fn refresh_values(&self, area: &mut ScreenArea, refresh: &mut AreaRefresh<'_>) -> RefreshEnd {
         let Some(values) = refresh.hosts.preferences_values.as_ref() else { return RefreshEnd::ReadRevision };
 
-        let held =
-            area.typed_region::<PreferencesArea>().is_none_or(|shown| shown.holds_preference_values(&values.values));
+        let held = area
+            .typed_region::<PreferencesArea>()
+            .is_none_or(|shown| shown.holds_preference_values(&values.values) && shown.holds_current_keymap());
 
         if held {
             return RefreshEnd::ReadRevision;
@@ -20,6 +21,7 @@ impl PartHost for PreferencesPartHost {
 
         if let Some(preferences) = area.typed_region_mut::<PreferencesArea>() {
             preferences.adopt_preference_values(&values.values);
+            preferences.adopt_current_keymap();
         }
 
         RefreshEnd::ReadRevision

@@ -16,6 +16,7 @@ pub mod hosted_region;
 pub mod hosted_region_spec;
 pub mod icon_grid_region;
 pub mod icon_grid_spec;
+pub mod keymap_preset_form;
 pub mod melyth_brush_shelf;
 pub mod melyth_compositor_shelf;
 pub mod melyth_shelf_spec;

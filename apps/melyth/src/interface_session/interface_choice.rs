@@ -1,5 +1,6 @@
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface::app_windows::preferences_pages::interface_page::{ICON_SET_PATH, INTERFACE_STYLE_PATH};
+use melyth_interface::screen::preferences_area::PreferencesArea;
 use melyth_interface::screen::screen_command_outcome::PreferenceSet;
 use melyth_render_core::interface_icons::icon_set::{draw_icon_set, drawn_icon_set};
 use melyth_screen_values::workspace::Workspace;
@@ -110,6 +111,7 @@ impl InterfaceSession {
             }
 
             entry.screen.forget_painting();
+            entry.screen.ask_areas_holding::<PreferencesArea>();
         }
     }
 }

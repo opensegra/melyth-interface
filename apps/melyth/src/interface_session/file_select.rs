@@ -78,6 +78,12 @@ impl InterfaceSession {
             self.gave_opened_sound_to_strip(path);
         }
 
+        if let FileSelectReply::Executed { operation: FileSelectOperation::Media(media), paths, .. } = &reply
+            && let Some(path) = paths.first()
+        {
+            self.ran_keymap_file(media, path);
+        }
+
         self.refreshed_areas();
 
         true

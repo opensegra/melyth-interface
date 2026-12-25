@@ -3,6 +3,7 @@ use melyth_interface_draw::layout_tree::{ChoiceOption, CurvePoints, PropertyCont
 use std::collections::BTreeMap;
 
 use crate::panels::custom_property_content::CustomPropertiesContent;
+use crate::panels::keymap_rows::KeymapContent;
 use crate::panels::palette_rows::PaletteContent;
 use crate::panels::panel_row::PanelLayout;
 use crate::panels::panel_state_context::PanelStateContext;
@@ -186,6 +187,7 @@ pub struct PropertiesContent {
     pub custom_properties: Vec<CustomPropertiesContent>,
     pub picture_metadata: Vec<(String, String)>,
     pub palette: Option<PaletteContent>,
+    pub keymap: Option<KeymapContent>,
     pub exporter_panels: Vec<PanelLayout>,
 }
 

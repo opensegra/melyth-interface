@@ -6,7 +6,7 @@ node	body	1			column	1
 node	body	2	3ffc7effffffffffffffffffdffffffff		operator	object.material_slot_add	Add Material Slot	ADD	
 node	body	2	3ffc7effffffffffffffffffdffffffff		operator	object.material_slot_remove	Remove Material Slot	REMOVE	
 node	body	2	3ffc7effffffffffffffffffdffffffff		separator
-node	body	2	3ffc7effffffffffffffffffdffffffff		submenu	MATERIAL_MT_context_menu	Material Specials	DOWNARROW_HLT	#2300
+node	body	2	3ffc7effffffffffffffffffdffffffff		submenu	MATERIAL_MT_context_menu	Material Specials	DOWNARROW_HLT	
 node	body	2	3e002		separator
 node	body	2	3e002		operator	object.material_slot_move	Move Material	TRIA_UP	
 node	body	2	3e002		operator	object.material_slot_move.down	Move Material	TRIA_DOWN	
@@ -23,7 +23,7 @@ node	body	1			column	1
 node	body	2			operator	object.material_slot_add	Add Material Slot	ADD	
 node	body	2			operator	object.material_slot_remove	Remove Material Slot	REMOVE	
 node	body	2			separator
-node	body	2			submenu	MATERIAL_MT_context_menu	Material Specials	DOWNARROW_HLT	#2300
+node	body	2			submenu	MATERIAL_MT_context_menu	Material Specials	DOWNARROW_HLT	
 node	body	0	when context.object && #Object.material_slots > 1		operator	object.material_slot_move		TRIA_UP	
 node	body	0	when context.object && #Object.material_slots > 1		operator	object.material_slot_move		TRIA_DOWN	
 node	body	0	when context.object && Object.mode == "EDIT"		operator	object.material_slot_assign	Assign		

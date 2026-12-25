@@ -51,7 +51,7 @@ node	body	1	when		property	property.weight	ConstraintTargetBone.weight	Weight	nu
 panel	bone_constraint.CAMERA_SOLVER	BONE_PT_bCameraSolverConstraint			0	0	1fff800000000008000000000000000	
 node	header	0			operator	template.constraint_header	Constraint Header		
 node	body	0			property	property.use_active_clip	CameraSolverConstraint.use_active_clip	Active Clip	toggle	1	
-node	body	0			operator	clip.constraint_to_fcurve	Constraint to F-Curve		#159
+node	body	0			operator	clip.constraint_to_fcurve	Constraint to F-Curve		
 node	body	0			separator
 node	body	0			property	property.influence	Constraint.influence	Influence	number	1.000	#158
 node	body	0			operator	constraint.disable_keep_transform	Disable and Keep Transform		
@@ -221,7 +221,7 @@ node	body	0			property	property.use_undistorted_position	FollowTrackConstraint.u
 node	body	0			property	property.frame_method	FollowTrackConstraint.frame_method	Frame Method	choice	Stretch	
 node	body	0			property	property.camera	FollowTrackConstraint.camera	Camera	reference	None	
 node	body	0			property	property.depth_object	FollowTrackConstraint.depth_object	Depth Object	reference	None	
-node	body	0			operator	clip.constraint_to_fcurve	Constraint to F-Curve		#159
+node	body	0			operator	clip.constraint_to_fcurve	Constraint to F-Curve		
 node	body	0			separator
 node	body	0			property	property.influence	Constraint.influence	Influence	number	1.000	#158
 node	body	0			operator	constraint.disable_keep_transform	Disable and Keep Transform		
@@ -402,7 +402,7 @@ node	body	0			property	property.use_active_clip	ObjectSolverConstraint.use_activ
 node	body	0			property	property.camera	ObjectSolverConstraint.camera	Camera	reference	None	
 node	body	0			operator	constraint.objectsolver_set_inverse	Set Inverse		
 node	body	0			operator	constraint.objectsolver_clear_inverse	Clear Inverse		
-node	body	0			operator	clip.constraint_to_fcurve	Constraint to F-Curve		#159
+node	body	0			operator	clip.constraint_to_fcurve	Constraint to F-Curve		
 node	body	0			separator
 node	body	0			property	property.influence	Constraint.influence	Influence	number	1.000	#158
 node	body	0			operator	constraint.disable_keep_transform	Disable and Keep Transform		

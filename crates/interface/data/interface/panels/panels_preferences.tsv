@@ -555,12 +555,13 @@ panel	preferences.keymap	USERPREF_PT_keymap	Keymap		0	1
 node	body	0			row	0
 node	body	1			row	0
 node	body	2			row	1
-node	body	3			submenu	USERPREF_MT_keyconfigs	Melyth		
-node	body	3			operator	wm.keyconfig_preset_add	Add Custom Keymap Configuration	ADD	#2300
-node	body	3			operator	wm.keyconfig_preset_remove	Remove Keymap Configuration	REMOVE	#2300
+node	body	3			operator	template.keymap_presets	Keymap Presets		
+node	body	3			operator	wm.keyconfig_preset_add	Add Custom Keymap Configuration	ADD	
+node	body	3			operator	wm.keyconfig_preset_remove	Remove Keymap Configuration	REMOVE	
 node	body	1			row	1
-node	body	2			operator	preferences.keyconfig_import	Import...	IMPORT	#2300
-node	body	2			operator	preferences.keyconfig_export	Export...	EXPORT	#2300
+node	body	2			operator	preferences.keyconfig_import	Import...	IMPORT	
+node	body	2			operator	preferences.keyconfig_export	Export...	EXPORT	
+node	body	0			operator	template.keymap_settings	Preferences		
 node	body	0			row	0
 node	body	1			row	1
 node	body	2			row	1
@@ -568,186 +569,7 @@ node	body	3			property	property.filter_type	SpacePreferences.filter_type	Filter 
 node	body	2			row	1
 node	body	3			property	property.filter_text	SpacePreferences.filter_text		text			VIEWZOOM
 node	body	0			separator
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			row	1
-node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
-node	body	3			label	Window
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			row	1
-node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
-node	body	3			label	Screen
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			row	1
-node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
-node	body	3			label	View2D
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			row	1
-node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
-node	body	3			label	User Interface
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			row	1
-node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
-node	body	3			label	3D View
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			row	1
-node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
-node	body	3			label	Graph Editor
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			row	1
-node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
-node	body	3			label	Dopesheet
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			row	1
-node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
-node	body	3			label	NLA Editor
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			row	1
-node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
-node	body	3			label	Image
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			row	1
-node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
-node	body	3			label	Outliner
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			row	1
-node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
-node	body	3			label	Node Editor
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			row	1
-node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
-node	body	3			label	Spreadsheet Generic
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			row	1
-node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
-node	body	3			label	Video Sequence Editor
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			row	1
-node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
-node	body	3			label	File Browser
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			row	1
-node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
-node	body	3			label	Info
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			row	1
-node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
-node	body	3			label	Property Editor
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			row	1
-node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
-node	body	3			label	Text
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			row	1
-node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
-node	body	3			label	Console
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			row	1
-node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
-node	body	3			label	Clip
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			row	1
-node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
-node	body	3			label	Grease Pencil
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			row	1
-node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
-node	body	3			label	Mask Editing
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			row	1
-node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
-node	body	3			label	Frames
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			row	1
-node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
-node	body	3			label	Markers
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			row	1
-node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
-node	body	3			label	Animation
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			row	1
-node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
-node	body	3			label	Animation Channels
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			row	1
-node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
-node	body	3			label	View3D Gesture Circle
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			row	1
-node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
-node	body	3			label	Gesture Straight Line
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			row	1
-node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
-node	body	3			label	Gesture Zoom Border
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			row	1
-node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
-node	body	3			label	Gesture Box
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			row	1
-node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
-node	body	3			label	Standard Modal Map
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			row	1
-node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
-node	body	3			label	Transform Modal Map
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			row	1
-node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
-node	body	3			label	Eyedropper Modal Map
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			row	1
-node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
-node	body	3			label	Eyedropper ColorRamp PointSampling Map
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			row	1
-node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
-node	body	3			label	Mesh Filter Modal Map
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			row	1
-node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
-node	body	3			label	Fill Tool Modal Map
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			row	1
-node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
-node	body	3			label	Generic Gizmo
+node	body	0			operator	template.keymap_lines	Keymaps		
 panel	preferences.system	USERPREF_PT_system_cycles_devices	Cycles Render Devices		0	0		
 node	body	0			row	0
 node	body	1			column	0

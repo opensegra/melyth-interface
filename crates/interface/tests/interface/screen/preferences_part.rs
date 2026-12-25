@@ -205,6 +205,7 @@ fn choosing_a_section_is_the_typed_press_of_its_option() {
 
     assert_eq!(area.section(), CHOSEN_SECTION);
     assert!(!area.page_panel_titles().is_empty(), "the Keymap section shows its recorded panel");
+    assert!(area.holds_current_keymap(), "the Keymap section shows the keymap in use");
 }
 
 #[test]

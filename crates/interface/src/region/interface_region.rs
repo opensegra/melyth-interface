@@ -191,6 +191,7 @@ impl InterfaceRegion {
             || self.content.data_block_choices != content.data_block_choices
             || self.content.decorators != content.decorators
             || self.content.custom_properties != content.custom_properties
+            || self.content.keymap != content.keymap
             || self.content.exporter_panels != content.exporter_panels
             || self.content.physics != content.physics
             || self.content.physics_buttons != content.physics_buttons;

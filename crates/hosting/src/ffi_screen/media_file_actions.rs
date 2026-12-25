@@ -291,6 +291,7 @@ pub fn media_file_action(operation: &MediaFileOperation, paths: &[String], relat
         | MediaFileOperation::SaveTextAs
         | MediaFileOperation::ExportKeyingSet
         | MediaFileOperation::ExportRigidBodyWorld => written_file_action(operation, first),
+        MediaFileOperation::ImportKeymap | MediaFileOperation::ExportKeymap => None,
     }
 }
 
