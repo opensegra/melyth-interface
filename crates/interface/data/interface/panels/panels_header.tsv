@@ -941,25 +941,25 @@ node	body	1			column	0
 node	body	2			property	property.use_render_undistorted	MovieClipUser.use_render_undistorted	Render Undistorted	toggle	0	
 node	body	1			column	0
 node	body	2			property	property.show_stable	SpaceClipEditor.show_stable	Show Stable	toggle	0	#1211
-node	body	2			property	property.use_manual_calibration	SpaceClipEditor.use_manual_calibration	Calibration	toggle	0	
+node	body	2			property	property.use_manual_calibration	SpaceClipEditor.use_manual_calibration	Calibration	toggle	0	#1211
 node	body	0			separator
 node	body	0			property	property.display_aspect	MovieClip.display_aspect	Aspect Ratio	number	1.00|1.00	
 panel	header.clip.overlays	CLIP_PT_overlay	Overlays		0	0		
 node	body	0			label	Viewport Overlays
 panel	header.clip.overlays	CLIP_PT_overlay_guides	Guides	CLIP_PT_overlay	0	0		
 node	body	0			column	0
-node	body	1			property	property.show_grid	SpaceClipEditor.show_grid	Distortion Grid	toggle	0	
-node	body	1			property	property.show_cursor	SpaceClipOverlay.show_cursor	Cursor	toggle	0	#2300
-node	body	1			property	property.show_annotation	SpaceClipEditor.show_annotation	Annotations	toggle	0	
+node	body	1			property	property.show_grid	SpaceClipEditor.show_grid	Distortion Grid	toggle	0	#1211
+node	body	1			property	property.show_cursor	SpaceClipOverlay.show_cursor	Cursor	toggle	0	
+node	body	1			property	property.show_annotation	SpaceClipEditor.show_annotation	Annotations	toggle	0	#3104
 panel	header.clip.overlays	CLIP_PT_overlay_mask	Mask Display	CLIP_PT_overlay	0	0	when SpaceClipEditor.mode == "MASK"	
-node	body	0			property	property.show_mask_spline	SpaceClipEditor.show_mask_spline	Spline	toggle	1	#1210
+node	body	0			property	property.show_mask_spline	SpaceClipEditor.show_mask_spline	Spline	toggle	1	
 node	body	0	when		active	SpaceClipEditor.show_mask_spline
-node	body	1			property	property.mask_display_type	SpaceClipEditor.mask_display_type	Edge Display Type	choice	Outline	#1210
-node	body	0			property	property.show_mask_overlay	SpaceClipEditor.show_mask_overlay	Overlay	toggle	0	#1210
+node	body	1			property	property.mask_display_type	SpaceClipEditor.mask_display_type	Edge Display Type	choice	Outline	
+node	body	0			property	property.show_mask_overlay	SpaceClipEditor.show_mask_overlay	Overlay	toggle	0	
 node	body	0	when		active	SpaceClipEditor.show_mask_overlay
-node	body	1			property	property.mask_overlay_mode	SpaceClipEditor.mask_overlay_mode	Overlay Mode	choice	Alpha Channel	#1210
+node	body	1			property	property.mask_overlay_mode	SpaceClipEditor.mask_overlay_mode	Overlay Mode	choice	Alpha Channel	
 node	body	0	when		active	SpaceClipEditor.show_mask_overlay && SpaceClipEditor.mask_overlay_mode == "COMBINED"
-node	body	1			property	property.blend_factor	SpaceClipEditor.blend_factor	Blending Factor	number	0.000	#1210
+node	body	1			property	property.blend_factor	SpaceClipEditor.blend_factor	Blending Factor	number	0.000	
 panel	header.clip.overlays	CLIP_PT_overlay_display	Marker Display	CLIP_PT_overlay	0	0		
 node	body	0			row	0
 node	body	1			column	0
@@ -972,7 +972,7 @@ node	body	4			property	property.path_length	SpaceClipEditor.path_length	Length	n
 node	body	1			column	0
 node	body	2			property	property.show_disabled	SpaceClipEditor.show_disabled	Show Disabled	toggle	1	
 node	body	2			property	property.show_names	SpaceClipEditor.show_names	Info	toggle	0	
-node	body	2			property	property.show_bundles	SpaceClipEditor.show_bundles	3D Markers	toggle	0	
+node	body	2			property	property.show_bundles	SpaceClipEditor.show_bundles	3D Markers	toggle	0	#1211
 node	body	2			property	property.show_tiny_markers	SpaceClipEditor.show_tiny_markers	Display Thin	toggle	0	
 panel	header.clip.gizmos	CLIP_PT_gizmo_display	Gizmos		0	0		
 node	body	0			column	0
@@ -980,7 +980,7 @@ node	body	1			label	Viewport Gizmos
 node	body	1			separator
 node	body	1			column	0
 node	body	2	when		active	SpaceClipEditor.show_gizmo
-node	body	3			property	property.show_gizmo_navigate	SpaceClipEditor.show_gizmo_navigate	Navigate	toggle	1	
+node	body	3			property	property.show_gizmo_navigate	SpaceClipEditor.show_gizmo_navigate	Navigate	toggle	1	#3149
 panel	header.clip.proportional	CLIP_PT_proportional_edit	Proportional Editing		0	0		
 node	body	0			column	0
 node	body	1	when		active	ToolSettings.use_proportional_edit_mask
@@ -1184,7 +1184,7 @@ node	body	1			row	0
 node	body	2			column	0
 node	body	3			property	property.show_grid	SequencerTimelineOverlay.show_grid	Grid	toggle	0	
 node	body	2			column	0
-node	body	3			property	property.show_cache	SequencerCacheOverlay.show_cache	Cache	toggle	0	
+node	body	3			property	property.show_cache	SequencerCacheOverlay.show_cache	Cache	toggle	0	#3140
 panel	header.sequencer.overlays	SEQUENCER_PT_sequencer_overlay_strips	Strips	SEQUENCER_PT_overlay	0	0	when SpaceSequenceEditor.view_type == "SEQUENCER" || SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW"	
 node	body	0			column	0
 node	body	1			row	0
@@ -1192,45 +1192,45 @@ node	body	2			column	0
 node	body	3			property	property.show_strip_name	SequencerTimelineOverlay.show_strip_name	Name	toggle	0	
 node	body	3			property	property.show_strip_source	SequencerTimelineOverlay.show_strip_source	Source	toggle	0	
 node	body	3			property	property.show_strip_duration	SequencerTimelineOverlay.show_strip_duration	Duration	toggle	0	
-node	body	3			property	property.show_fcurves	SequencerTimelineOverlay.show_fcurves	Animation Curves	toggle	0	
+node	body	3			property	property.show_fcurves	SequencerTimelineOverlay.show_fcurves	Animation Curves	toggle	0	#3149
 node	body	2			column	0
 node	body	3			property	property.show_strip_tag_color	SequencerTimelineOverlay.show_strip_tag_color	Color Tags	toggle	0	
-node	body	3			property	property.show_strip_offset	SequencerTimelineOverlay.show_strip_offset	Offsets	toggle	0	
-node	body	3			property	property.show_strip_retiming	SequencerTimelineOverlay.show_strip_retiming	Retiming	toggle	0	
+node	body	3			property	property.show_strip_offset	SequencerTimelineOverlay.show_strip_offset	Offsets	toggle	0	#3149
+node	body	3			property	property.show_strip_retiming	SequencerTimelineOverlay.show_strip_retiming	Retiming	toggle	0	#3149
 panel	header.sequencer.overlays	SEQUENCER_PT_sequencer_overlay_thumbnails	Thumbnails	SEQUENCER_PT_overlay	0	0	when SpaceSequenceEditor.view_type == "SEQUENCER" || SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW"	
 node	body	0			row	0
 node	body	1	when		active	SpaceSequenceEditor.show_overlays
-node	body	2			property	property.thumbnail_display_style	SequencerTimelineOverlay.thumbnail_display_style	Thumbnail style	expanded	None	
+node	body	2			property	property.thumbnail_display_style	SequencerTimelineOverlay.thumbnail_display_style	Thumbnail style	expanded	None	#3149
 panel	header.sequencer.overlays	SEQUENCER_PT_sequencer_overlay_waveforms	Waveforms	SEQUENCER_PT_overlay	0	0	when SpaceSequenceEditor.view_type == "SEQUENCER" || SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW"	
 node	body	0			row	0
-node	body	1			property	property.waveform_display_type	SequencerTimelineOverlay.waveform_display_type	Waveform Display	expanded	Strip	
+node	body	1			property	property.waveform_display_type	SequencerTimelineOverlay.waveform_display_type	Waveform Display	expanded	Strip	#3149
 node	body	0			row	0
 node	body	1	when		active	SequencerTimelineOverlay.waveform_display_type != "NO_WAVEFORMS"
 node	body	2	when		active	SpaceSequenceEditor.show_overlays
-node	body	3			property	property.waveform_display_style	SequencerTimelineOverlay.waveform_display_style	Waveform Style	expanded	Full	
+node	body	3			property	property.waveform_display_style	SequencerTimelineOverlay.waveform_display_style	Waveform Style	expanded	Full	#3149
 panel	header.sequencer.snapping	SEQUENCER_PT_snapping			0	0		
 panel	header.sequencer.snapping	SEQUENCER_PT_preview_snapping	Preview Snapping	SEQUENCER_PT_snapping	0	0	when SpaceSequenceEditor.view_type == "PREVIEW" && context.sequencer_scene || SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW" && context.sequencer_scene	
-node	body	0			property	property.snap_to_borders	SequencerToolSettings.snap_to_borders	Borders	toggle	0	
-node	body	0			property	property.snap_to_center	SequencerToolSettings.snap_to_center	Center	toggle	0	
-node	body	0			property	property.snap_to_strips_preview	SequencerToolSettings.snap_to_strips_preview	Other Strips	toggle	0	
+node	body	0			property	property.snap_to_borders	SequencerToolSettings.snap_to_borders	Borders	toggle	0	#3149
+node	body	0			property	property.snap_to_center	SequencerToolSettings.snap_to_center	Center	toggle	0	#3149
+node	body	0			property	property.snap_to_strips_preview	SequencerToolSettings.snap_to_strips_preview	Other Strips	toggle	0	#3149
 panel	header.sequencer.snapping	SEQUENCER_PT_sequencer_snapping	Sequencer Snapping	SEQUENCER_PT_snapping	0	0	when SpaceSequenceEditor.view_type == "SEQUENCER" && context.sequencer_scene || SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW" && context.sequencer_scene	
-node	body	0			property	property.snap_to_frame_range	SequencerToolSettings.snap_to_frame_range	Frame Range	toggle	0	
-node	body	0			property	property.snap_to_current_frame	SequencerToolSettings.snap_to_current_frame	Current Frame	toggle	0	
-node	body	0			property	property.snap_to_hold_offset	SequencerToolSettings.snap_to_hold_offset	Holds	toggle	0	
-node	body	0			property	property.snap_to_markers	SequencerToolSettings.snap_to_markers	Markers	toggle	0	
-node	body	0			property	property.snap_to_retiming_keys	SequencerToolSettings.snap_to_retiming_keys	Retiming Keys	toggle	0	
-node	body	0			property	property.snap_to_all_channels	SequencerToolSettings.snap_to_all_channels	All Channels	toggle	0	
-node	body	0			property	property.snap_ignore_muted	SequencerToolSettings.snap_ignore_muted	Muted Strips	toggle	0	
-node	body	0			property	property.snap_ignore_sound	SequencerToolSettings.snap_ignore_sound	Sound Strips	toggle	0	
+node	body	0			property	property.snap_to_frame_range	SequencerToolSettings.snap_to_frame_range	Frame Range	toggle	0	#3149
+node	body	0			property	property.snap_to_current_frame	SequencerToolSettings.snap_to_current_frame	Current Frame	toggle	0	#3149
+node	body	0			property	property.snap_to_hold_offset	SequencerToolSettings.snap_to_hold_offset	Holds	toggle	0	#3149
+node	body	0			property	property.snap_to_markers	SequencerToolSettings.snap_to_markers	Markers	toggle	0	#3149
+node	body	0			property	property.snap_to_retiming_keys	SequencerToolSettings.snap_to_retiming_keys	Retiming Keys	toggle	0	#3149
+node	body	0			property	property.snap_to_all_channels	SequencerToolSettings.snap_to_all_channels	All Channels	toggle	0	#3149
+node	body	0			property	property.snap_ignore_muted	SequencerToolSettings.snap_ignore_muted	Muted Strips	toggle	0	#3149
+node	body	0			property	property.snap_ignore_sound	SequencerToolSettings.snap_ignore_sound	Sound Strips	toggle	0	#3149
 panel	header.sequencer.gizmos	SEQUENCER_PT_gizmo_display	Gizmos		0	0		
 node	body	0			column	0
 node	body	1			label	Viewport Gizmos
 node	body	1			separator
 node	body	1			column	0
 node	body	2	when		active	SpaceSequenceEditor.show_gizmo
-node	body	3			property	property.show_gizmo_navigate	SpaceSequenceEditor.show_gizmo_navigate	Navigate	toggle	1	
+node	body	3			property	property.show_gizmo_navigate	SpaceSequenceEditor.show_gizmo_navigate	Navigate	toggle	1	#3149
 node	body	2	when		active	SpaceSequenceEditor.show_gizmo
-node	body	3			property	property.show_gizmo_tool	SpaceSequenceEditor.show_gizmo_tool	Active Tools	toggle	1	
+node	body	3			property	property.show_gizmo_tool	SpaceSequenceEditor.show_gizmo_tool	Active Tools	toggle	1	#3149
 panel	header.dopesheet.filters	DOPESHEET_PT_filters	Filters		0	0		
 node	body	0			property	property.show_summary	DopeSheet.show_summary	Summary	toggle	0	
 node	body	0			column	1

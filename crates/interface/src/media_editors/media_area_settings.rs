@@ -1,0 +1,271 @@
+use melyth_action_values::video_editing::clip_editor_state::ClipMarkerDisplay;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
+use melyth_foundation::interface_draw_list::shown_value::ShownValue;
+use melyth_foundation::preference_defaults::PreferenceDefaults;
+use melyth_interface_draw::layout_tree::PropertyControl;
+
+use crate::region::live_property::LiveProperty;
+use crate::region::text_editor_rows::{settable_row, whole_number_of};
+
+const PATH_LENGTH_PATH: &str = "SpaceClipEditor.path_length";
+const STANDARD_PATH_LENGTH: i64 = 20;
+const LONGEST_PATH: i64 = 50;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum MediaAreaFlag {
+    MarkerPattern,
+    MarkerSearch,
+    TrackPath,
+    DisabledMarkers,
+    MarkerNames,
+    TinyMarkers,
+    RedChannel,
+    GreenChannel,
+    BlueChannel,
+    GrayscalePreview,
+    MutedFootage,
+    ClipCursor,
+    ClipOverlays,
+    TimelineGrid,
+    StripNames,
+    StripSources,
+    StripDurations,
+    StripColourTags,
+}
+
+impl MediaAreaFlag {
+    pub const EVERY: [MediaAreaFlag; 18] = [
+        MediaAreaFlag::MarkerPattern,
+        MediaAreaFlag::MarkerSearch,
+        MediaAreaFlag::TrackPath,
+        MediaAreaFlag::DisabledMarkers,
+        MediaAreaFlag::MarkerNames,
+        MediaAreaFlag::TinyMarkers,
+        MediaAreaFlag::RedChannel,
+        MediaAreaFlag::GreenChannel,
+        MediaAreaFlag::BlueChannel,
+        MediaAreaFlag::GrayscalePreview,
+        MediaAreaFlag::MutedFootage,
+        MediaAreaFlag::ClipCursor,
+        MediaAreaFlag::ClipOverlays,
+        MediaAreaFlag::TimelineGrid,
+        MediaAreaFlag::StripNames,
+        MediaAreaFlag::StripSources,
+        MediaAreaFlag::StripDurations,
+        MediaAreaFlag::StripColourTags,
+    ];
+
+    pub const fn path(self) -> &'static str {
+        match self {
+            MediaAreaFlag::MarkerPattern => "SpaceClipEditor.show_marker_pattern",
+            MediaAreaFlag::MarkerSearch => "SpaceClipEditor.show_marker_search",
+            MediaAreaFlag::TrackPath => "SpaceClipEditor.show_track_path",
+            MediaAreaFlag::DisabledMarkers => "SpaceClipEditor.show_disabled",
+            MediaAreaFlag::MarkerNames => "SpaceClipEditor.show_names",
+            MediaAreaFlag::TinyMarkers => "SpaceClipEditor.show_tiny_markers",
+            MediaAreaFlag::RedChannel => "SpaceClipEditor.show_red_channel",
+            MediaAreaFlag::GreenChannel => "SpaceClipEditor.show_green_channel",
+            MediaAreaFlag::BlueChannel => "SpaceClipEditor.show_blue_channel",
+            MediaAreaFlag::GrayscalePreview => "SpaceClipEditor.use_grayscale_preview",
+            MediaAreaFlag::MutedFootage => "SpaceClipEditor.use_mute_footage",
+            MediaAreaFlag::ClipCursor => "SpaceClipOverlay.show_cursor",
+            MediaAreaFlag::ClipOverlays => "SpaceClipOverlay.show_overlays",
+            MediaAreaFlag::TimelineGrid => "SequencerTimelineOverlay.show_grid",
+            MediaAreaFlag::StripNames => "SequencerTimelineOverlay.show_strip_name",
+            MediaAreaFlag::StripSources => "SequencerTimelineOverlay.show_strip_source",
+            MediaAreaFlag::StripDurations => "SequencerTimelineOverlay.show_strip_duration",
+            MediaAreaFlag::StripColourTags => "SequencerTimelineOverlay.show_strip_tag_color",
+        }
+    }
+
+    pub const fn standard(self) -> bool {
+        !matches!(
+            self,
+            MediaAreaFlag::MarkerSearch
+                | MediaAreaFlag::MarkerNames
+                | MediaAreaFlag::TinyMarkers
+                | MediaAreaFlag::GrayscalePreview
+                | MediaAreaFlag::MutedFootage
+        )
+    }
+
+    pub fn of_path(path: &str) -> Option<MediaAreaFlag> {
+        Self::EVERY.into_iter().find(|flag| flag.path() == path)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub struct ClipPictureLook {
+    pub channels: [bool; 3],
+    pub grayscale: bool,
+    pub muted: bool,
+}
+
+impl Default for ClipPictureLook {
+    fn default() -> Self {
+        Self { channels: [true; 3], grayscale: false, muted: false }
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct TimelineOverlays {
+    pub grid: bool,
+    pub strip_names: bool,
+    pub strip_sources: bool,
+    pub strip_durations: bool,
+    pub strip_colour_tags: bool,
+}
+
+impl Default for TimelineOverlays {
+    fn default() -> Self {
+        Self { grid: true, strip_names: true, strip_sources: true, strip_durations: true, strip_colour_tags: true }
+    }
+}
+
+#[derive(Clone, Copy)]
+pub struct MediaAreaSettings<'read> {
+    defaults: &'read PreferenceDefaults,
+    area: &'read str,
+}
+
+fn stored_key(area: &str, path: &str) -> String {
+    format!("media.{area}.{path}")
+}
+
+impl<'read> MediaAreaSettings<'read> {
+    pub fn of(engine: &'read dyn SnapshotReads, area: &'read str) -> Self {
+        Self { defaults: &engine.animation_area().defaults, area }
+    }
+
+    pub fn shows(&self, flag: MediaAreaFlag) -> bool {
+        self.defaults.flag(&stored_key(self.area, flag.path()), flag.standard())
+    }
+
+    pub fn path_length(&self) -> i64 {
+        self.defaults.whole_number(&stored_key(self.area, PATH_LENGTH_PATH), STANDARD_PATH_LENGTH)
+    }
+
+    pub fn marker_display(&self) -> ClipMarkerDisplay {
+        ClipMarkerDisplay {
+            show_marker_pattern: self.shows(MediaAreaFlag::MarkerPattern),
+            show_marker_search: self.shows(MediaAreaFlag::MarkerSearch),
+            show_track_path: self.shows(MediaAreaFlag::TrackPath),
+            show_tiny_markers: self.shows(MediaAreaFlag::TinyMarkers),
+            show_names: self.shows(MediaAreaFlag::MarkerNames),
+            hide_disabled: !self.shows(MediaAreaFlag::DisabledMarkers),
+            path_length_frames: self.path_length() as i32,
+        }
+    }
+
+    pub fn picture_look(&self) -> ClipPictureLook {
+        ClipPictureLook {
+            channels: [MediaAreaFlag::RedChannel, MediaAreaFlag::GreenChannel, MediaAreaFlag::BlueChannel]
+                .map(|channel| self.shows(channel)),
+            grayscale: self.shows(MediaAreaFlag::GrayscalePreview),
+            muted: self.shows(MediaAreaFlag::MutedFootage),
+        }
+    }
+
+    pub fn timeline_overlays(&self, shows_overlays: bool) -> TimelineOverlays {
+        TimelineOverlays {
+            grid: shows_overlays && self.shows(MediaAreaFlag::TimelineGrid),
+            strip_names: shows_overlays && self.shows(MediaAreaFlag::StripNames),
+            strip_sources: shows_overlays && self.shows(MediaAreaFlag::StripSources),
+            strip_durations: shows_overlays && self.shows(MediaAreaFlag::StripDurations),
+            strip_colour_tags: self.shows(MediaAreaFlag::StripColourTags),
+        }
+    }
+
+    pub fn row_at(&self, path: &str) -> Option<LiveProperty> {
+        if path == PATH_LENGTH_PATH {
+            let control = PropertyControl::Number {
+                minimum: 0.0,
+                maximum: LONGEST_PATH as f64,
+                step: 1.0,
+                precision: 0,
+                unit: None,
+                soft_range: None,
+            };
+
+            return Some(settable_row(ShownValue::Whole(self.path_length()), control));
+        }
+
+        let flag = MediaAreaFlag::of_path(path)?;
+
+        Some(settable_row(ShownValue::Flag(self.shows(flag)), PropertyControl::Toggle))
+    }
+}
+
+pub fn changed_area_flag(area: &str, flag: MediaAreaFlag, shown: bool) -> PreferenceDefaults {
+    let mut changed = PreferenceDefaults::default();
+
+    changed.set(&stored_key(area, flag.path()), shown);
+
+    changed
+}
+
+pub fn changed_area_row(area: &str, path: &str, shown: &ShownValue) -> Option<PreferenceDefaults> {
+    if path == PATH_LENGTH_PATH {
+        let mut changed = PreferenceDefaults::default();
+
+        changed.set(&stored_key(area, path), whole_number_of(shown)?.clamp(0, LONGEST_PATH));
+
+        return Some(changed);
+    }
+
+    let (Some(flag), ShownValue::Flag(on)) = (MediaAreaFlag::of_path(path), shown) else { return None };
+
+    Some(changed_area_flag(area, flag, *on))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const AREA: &str = "Editing#4";
+
+    fn shown_after(changed: &PreferenceDefaults, area: &str, flag: MediaAreaFlag) -> bool {
+        MediaAreaSettings { defaults: changed, area }.shows(flag)
+    }
+
+    #[test]
+    fn a_changed_row_reaches_only_its_own_area() {
+        let changed = changed_area_row(AREA, "SpaceClipEditor.show_names", &ShownValue::Flag(true))
+            .unwrap_or_else(|| panic!("the row is a setting of the area"));
+
+        assert!(shown_after(&changed, AREA, MediaAreaFlag::MarkerNames));
+        assert!(!shown_after(&changed, "Editing#5", MediaAreaFlag::MarkerNames));
+    }
+
+    #[test]
+    fn a_new_area_shows_the_reference_s_standard_markers() {
+        let stored = PreferenceDefaults::default();
+        let settings = MediaAreaSettings { defaults: &stored, area: AREA };
+
+        assert_eq!(settings.marker_display(), ClipMarkerDisplay::default());
+        assert_eq!(settings.picture_look(), ClipPictureLook::default());
+        assert_eq!(settings.timeline_overlays(true), TimelineOverlays::default());
+    }
+
+    #[test]
+    fn hidden_overlays_keep_the_colour_tags() {
+        let stored = PreferenceDefaults::default();
+        let overlays = MediaAreaSettings { defaults: &stored, area: AREA }.timeline_overlays(false);
+
+        assert!(overlays.strip_colour_tags);
+        assert!(!overlays.grid && !overlays.strip_names && !overlays.strip_durations);
+    }
+
+    #[test]
+    fn the_path_length_stays_in_its_range() {
+        let changed = changed_area_row(AREA, PATH_LENGTH_PATH, &ShownValue::Whole(90))
+            .unwrap_or_else(|| panic!("the row is a setting of the area"));
+
+        assert_eq!(MediaAreaSettings { defaults: &changed, area: AREA }.path_length(), LONGEST_PATH);
+    }
+
+    #[test]
+    fn a_row_of_the_engine_is_left_to_it() {
+        assert!(changed_area_row(AREA, "SpaceClipEditor.show_mask_spline", &ShownValue::Flag(true)).is_none());
+    }
+}

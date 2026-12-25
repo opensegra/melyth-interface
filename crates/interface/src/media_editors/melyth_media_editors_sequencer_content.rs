@@ -1,7 +1,13 @@
+use crate::media_editors::media_editor_snapshot::STRIP_TEXT_SEPARATOR;
 use crate::media_editors::media_editor_snapshot::{SequencerChannel, SequencerStrip, ShownStripKind, StripColourTag};
-use crate::region::strip_tab_reading::scene_frames_per_second;
+use crate::region::path_key_quoting::quoted;
+use crate::region::strip_tab_reading::{read_property, scene_frames_per_second};
+use melyth_action_values::assets::library::data::block_key::{DataBlockKey, DataBlockKind};
+use melyth_action_values::io::export::property::PropertyValue;
+use melyth_action_values::sequencer::strip::SceneInput;
 use melyth_action_values::sequencer::strip::Strip;
 use melyth_action_values::sequencer::strip::StripColorTag;
+use melyth_action_values::sequencer::strip::effect::EffectSettings;
 use melyth_action_values::sequencer::strip::kind::StripKind as EngineStripKind;
 use melyth_action_values::sequencer::strip::sequence_editor::SequenceEditor;
 use melyth_action_values::sequencer::strip::timeline_channel::MAX_CHANNELS;
@@ -53,6 +59,48 @@ fn drawn_colour_tag(tag: StripColorTag) -> StripColourTag {
     }
 }
 
+fn strip_property(strip: &Strip, field: &str) -> String {
+    format!("scene.sequence_editor.strips_all[\"{}\"].{field}", quoted(&strip.name))
+}
+
+fn text_at(engine: &dyn SnapshotReads, path: &str) -> Option<String> {
+    match read_property(engine, path)? {
+        PropertyValue::Text(text) | PropertyValue::Choice(text) if !text.is_empty() => Some(text),
+        _ => None,
+    }
+}
+
+fn scene_source(engine: &dyn SnapshotReads, strip: &Strip) -> Option<String> {
+    let name_of = |kind: DataBlockKind, id: u64| engine.data_block_name(DataBlockKey { kind, id });
+    let scene = name_of(DataBlockKind::Scene, strip.scene?.0)?;
+    let camera = strip.scene_camera.and_then(|camera| name_of(DataBlockKind::Object, camera.0));
+    let shown = camera.map_or_else(|| scene.clone(), |camera| format!("{scene} ({camera})"));
+
+    match (&strip.scene_view_layer, strip.scene_input) {
+        (Some(layer), SceneInput::Camera) => Some(format!("{shown}{STRIP_TEXT_SEPARATOR}{layer}")),
+        _ => Some(shown),
+    }
+}
+
+fn strip_source_text(engine: &dyn SnapshotReads, strip: &Strip) -> String {
+    let source = match strip.kind {
+        EngineStripKind::Image | EngineStripKind::Movie => strip.media.file_path_of(0),
+        EngineStripKind::Sound | EngineStripKind::SoundHd => text_at(engine, &strip_property(strip, "sound"))
+            .and_then(|sound| text_at(engine, &format!("sounds[\"{}\"].filepath", quoted(&sound)))),
+        EngineStripKind::Multicam => Some(format!("Channel: {}", strip.multicam_source)),
+        EngineStripKind::Text => match &strip.effect {
+            EffectSettings::Text(text) => Some(text.text.clone()),
+            _ => None,
+        },
+        EngineStripKind::Scene => scene_source(engine, strip),
+        EngineStripKind::MovieClip => text_at(engine, &strip_property(strip, "clip")),
+        EngineStripKind::Mask => text_at(engine, &strip_property(strip, "mask")),
+        _ => None,
+    };
+
+    source.unwrap_or_default()
+}
+
 fn drawn_strip(
     engine: &dyn SnapshotReads,
     editor: &SequenceEditor,
@@ -78,6 +126,7 @@ fn drawn_strip(
         active: editor.active_strip == Some(strip.id),
         muted: strip.flags.muted,
         locked: strip.flags.locked,
+        source: strip_source_text(engine, strip),
     }
 }
 

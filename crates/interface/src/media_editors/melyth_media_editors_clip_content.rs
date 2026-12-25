@@ -3,6 +3,7 @@ use crate::media_editors::clip_canvas_snapshot::{
     ClipDopesheetStrip, ClipEditorView, ClipGraphCanvas, ClipGraphCurve, ClipGraphCurveKind, ClipGraphDisplayShown,
     ClipGraphKnot, ClipMarker, ClipMarkerDisplayShown, ClipPathPoint, ClipPlaneTrack, ClipTrack,
 };
+use crate::media_editors::media_area_settings::{ClipPictureLook, MediaAreaFlag, MediaAreaSettings};
 use crate::media_editors::media_editor_snapshot::ContentNotice;
 use melyth_action_values::tracking::tracker::DopesheetSort;
 use melyth_action_values::tracking::tracker::marker::TrackingMarker;
@@ -18,6 +19,7 @@ use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_interface_draw::draw_list::PictureId;
 
 const PICTURE_SEED: u64 = 0xcbf2_9ce4_8422_2325;
+const LUMINANCE_WEIGHTS: [f32; 3] = [0.2126, 0.7152, 0.0722];
 const PICTURE_PRIME: u64 = 0x100_0000_01b3;
 
 pub struct ClipPicturePixels {
@@ -28,10 +30,17 @@ pub struct ClipPicturePixels {
     pub height_pixels: u32,
 }
 
-fn picture_id_of(clip: MovieClipId, clip_frame: i32) -> PictureId {
-    let mixed = (PICTURE_SEED ^ clip.0).wrapping_mul(PICTURE_PRIME);
+fn look_code(look: ClipPictureLook) -> u64 {
+    let hidden = look.channels.iter().rev().fold(0, |code, shown| (code << 1) | u64::from(!shown));
 
-    PictureId((mixed ^ (clip_frame as i64 as u64)).wrapping_mul(PICTURE_PRIME))
+    (hidden << 1) | u64::from(look.grayscale)
+}
+
+fn picture_id_of(clip: MovieClipId, clip_frame: i32, look: ClipPictureLook) -> PictureId {
+    let mixed = (PICTURE_SEED ^ clip.0).wrapping_mul(PICTURE_PRIME);
+    let framed = (mixed ^ (clip_frame as i64 as u64)).wrapping_mul(PICTURE_PRIME);
+
+    PictureId((framed ^ look_code(look)).wrapping_mul(PICTURE_PRIME))
 }
 
 fn current_clip_frame(engine: &dyn SnapshotReads, clip: &MovieClip) -> i32 {
@@ -172,13 +181,43 @@ fn display_byte(channel: f32) -> u8 {
     (channel.clamp(0.0, 1.0) * 255.0).round() as u8
 }
 
-pub fn clip_picture_pixels(engine: &dyn SnapshotReads) -> Option<ClipPicturePixels> {
+fn pixel_in_look(pixel: &[f32], look: ClipPictureLook) -> [f32; 4] {
+    let shown = |channel: usize| if look.channels[channel] { pixel[channel] } else { 0.0 };
+    let [red, green, blue] = [shown(0), shown(1), shown(2)];
+
+    if !look.grayscale {
+        return [red, green, blue, pixel[3]];
+    }
+
+    let shown_weight: f32 =
+        LUMINANCE_WEIGHTS.iter().zip(look.channels).filter(|(_, shown)| *shown).map(|(weight, _)| weight).sum();
+    if shown_weight <= 0.0 {
+        return [0.0, 0.0, 0.0, pixel[3]];
+    }
+
+    let weighed = LUMINANCE_WEIGHTS[0] * red + LUMINANCE_WEIGHTS[1] * green + LUMINANCE_WEIGHTS[2] * blue;
+    let gray = weighed / shown_weight;
+
+    [gray, gray, gray, pixel[3]]
+}
+
+pub fn clip_picture_pixels(engine: &dyn SnapshotReads, look: ClipPictureLook) -> Option<ClipPicturePixels> {
+    if look.muted {
+        return None;
+    }
+
     let clip = engine.editors_movie_clip()?;
     let shown_clip_frame = current_clip_frame(engine, clip);
     let loaded = engine.clip_picture(clip.id, shown_clip_frame)?.ok()?;
-    let picture = picture_id_of(clip.id, shown_clip_frame);
+    let picture = picture_id_of(clip.id, shown_clip_frame, look);
     let row_values = loaded.width.max(1) * 4;
-    let rgba = loaded.rgba.chunks_exact(row_values).rev().flatten().copied().map(display_byte).collect();
+    let rgba = loaded
+        .rgba
+        .chunks_exact(row_values)
+        .rev()
+        .flat_map(|row| row.chunks_exact(4))
+        .flat_map(|pixel| pixel_in_look(pixel, look).map(display_byte))
+        .collect();
 
     Some(ClipPicturePixels {
         picture,
@@ -335,16 +374,22 @@ fn shown_aspect(clip: &MovieClip) -> Option<[f32; 2]> {
     Some(if height > 1.0 { [1.0, height] } else { [1.0 / height, 1.0] })
 }
 
-pub fn clip_canvas_of(engine: &dyn SnapshotReads) -> (Option<ClipCanvas>, Option<ContentNotice>) {
+pub fn clip_canvas_of(
+    engine: &dyn SnapshotReads,
+    settings: &MediaAreaSettings<'_>,
+) -> (Option<ClipCanvas>, Option<ContentNotice>) {
     let Some(clip) = engine.editors_movie_clip() else {
         return (None, Some(ContentNotice { title: None, body: "No movie clip is open.".to_owned() }));
     };
 
     let shown_clip_frame = current_clip_frame(engine, clip);
     let clip_editor = engine.clip_editor();
-    let display = clip_editor.marker_display;
+    let display = settings.marker_display();
+    let look = settings.picture_look();
+    let shows_overlays = settings.shows(MediaAreaFlag::ClipOverlays);
     let masks = clip_editor.mode == ClipEditorMode::Mask;
-    let cursor = masks.then_some([clip_editor.cursor.x, clip_editor.cursor.y]);
+    let shows_cursor = masks && shows_overlays && settings.shows(MediaAreaFlag::ClipCursor);
+    let cursor = shows_cursor.then_some([clip_editor.cursor.x, clip_editor.cursor.y]);
     let view = shown_view(clip_editor.view_type);
     let draws_picture = view == ClipEditorView::Clip;
     let loaded = draws_picture.then(|| engine.clip_picture(clip.id, shown_clip_frame)).flatten();
@@ -353,18 +398,18 @@ pub fn clip_canvas_of(engine: &dyn SnapshotReads) -> (Option<ClipCanvas>, Option
         .and_then(|loaded| loaded.as_ref().err())
         .map(|error| ContentNotice { title: Some(clip.name.clone()), body: error.clone() });
     let decoded = loaded.and_then(Result::ok);
-    let picture = decoded.is_some().then(|| picture_id_of(clip.id, shown_clip_frame));
+    let picture = (decoded.is_some() && !look.muted).then(|| picture_id_of(clip.id, shown_clip_frame, look));
     let (width_pixels, height_pixels) = match decoded {
         Some(frame) => (frame.width as u32, frame.height as u32),
         None => (clip.size[0], clip.size[1]),
     };
     let display_aspect = shown_aspect(clip);
-    let mask_frame = (masks && draws_picture).then(|| {
+    let mask_frame = (masks && draws_picture && shows_overlays).then(|| {
         let [across, up] = display_aspect.unwrap_or([1.0, 1.0]);
 
         [(width_pixels as f32 * across).round() as u32, (height_pixels as f32 * up).round() as u32]
     });
-    let object = clip.tracking.active_object();
+    let object = clip.tracking.active_object().filter(|_| shows_overlays);
     let tracks = object.map(|object| drawn_tracks(object, shown_clip_frame, &display)).unwrap_or_default();
     let plane_tracks = object.map(|object| drawn_plane_tracks(object, shown_clip_frame)).unwrap_or_default();
 
@@ -388,4 +433,34 @@ pub fn clip_canvas_of(engine: &dyn SnapshotReads) -> (Option<ClipCanvas>, Option
     };
 
     (Some(canvas), notice)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const PIXEL: [f32; 4] = [0.8, 0.4, 0.2, 1.0];
+
+    #[test]
+    fn a_hidden_channel_is_black() {
+        let look = ClipPictureLook { channels: [true, false, true], ..ClipPictureLook::default() };
+
+        assert_eq!(pixel_in_look(&PIXEL, look), [0.8, 0.0, 0.2, 1.0]);
+    }
+
+    #[test]
+    fn a_gray_picture_of_one_channel_keeps_that_channel_s_brightness() {
+        let look = ClipPictureLook { channels: [false, false, true], grayscale: true, muted: false };
+        let [red, green, blue, _] = pixel_in_look(&PIXEL, look);
+
+        assert!((red - 0.2).abs() < 1e-6 && red == green && green == blue);
+    }
+
+    #[test]
+    fn each_look_of_a_frame_is_its_own_picture() {
+        let gray = ClipPictureLook { grayscale: true, ..ClipPictureLook::default() };
+        let picture_in = |look| picture_id_of(MovieClipId(3), 10, look);
+
+        assert_ne!(picture_in(gray), picture_in(ClipPictureLook::default()));
+    }
 }

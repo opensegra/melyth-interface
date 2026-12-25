@@ -248,10 +248,14 @@ fn route_command(
                 HostedPopoverOpening::Animation { popover, search_focused } => {
                     HostedKey::Animation { popover, area_key: editor_area_key(workspace, area_id), search_focused }
                 }
+                HostedPopoverOpening::Media(popover) => {
+                    HostedKey::Media { popover, area_key: editor_area_key(workspace, area_id) }
+                }
             };
             let popup_id = match *popover {
                 HostedPopoverOpening::Viewport(popup) => ChromeMenu::Popover(popup).id(),
                 HostedPopoverOpening::Animation { popover, .. } => popover.control_id().to_owned(),
+                HostedPopoverOpening::Media(popover) => popover.panel_id().to_owned(),
             };
 
             opened_popups.push((popup_id, hosted_popover_spec(hosted, *below, bounds)));

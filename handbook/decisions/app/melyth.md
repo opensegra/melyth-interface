@@ -13133,3 +13133,23 @@ The Image editor's Mask Display and Guides rows work. The guides are view settin
 settings. The Clip editor's 2D cursor location, the Graph editor's Show Cursor and the Sequencer preview's 2D Cursor rows work too.
 
 **Proved by** the unit tests of `mask_overlay_picture.rs`, `mask_spline_drawing.rs`, `render_guides.rs` and `clip_editor_rows.rs`, and `image_editor_mask_mode.rs`: written, not yet run.
+
+## D-22455 · The Clip and Sequencer header popovers are table panels with settings of their own area
+
+**Where:** `crates/interface/src/media_editors/media_popover_region.rs`, `crates/interface/src/media_editors/media_area_settings.rs`, `crates/interface/src/viewport_chrome/popover_block.rs`, `crates/interface/src/media_editors/media_header_rows.rs`
+
+2026-12-25. Every popover button in the two headers was disabled. A third kind of hosted popover now draws a recorded table tab with live
+values, and the 3D viewport's popover draws its box with the same block.
+
+The marker, colour channel, muted footage and timeline overlay settings change only how one editor is drawn. They are stored per area, as
+the animation editors' settings are, so two Clip editors can differ. The Clip editor used one marker display of the engine before; it now
+reads its own area's settings. A changed colour channel makes another picture id, because the pixels change while the frame does not.
+
+A strip's text is its name, source and duration, as in the reference, and each part can be hidden. Colour tags stay when the overlays are
+off; the grid and the text do not.
+
+The headers' mode, display mode, preview channels, overlays, Open and mask pickers work. The clip picker is not offered: the engine's
+Set Active Clip also changes the render size, which choosing a shown clip must not do. The snapping rows, the strip curves, offsets,
+retiming, thumbnails and waveforms, and the gizmo rows wait for the engine (#3149).
+
+**Proved by** the unit tests of `media_area_settings.rs`, `media_popover_region.rs`, `melyth_media_editors_clip_content.rs`, `sequencer_layout.rs` and `media_header_rows_tests.rs`: written, not yet run.

@@ -16,7 +16,9 @@ use melyth_interface::media_editors::media_editor_snapshot::{
 use melyth_interface::media_editors::media_geometry::{
     CHANNEL_COLUMN_WIDTH_POINTS, CHANNEL_HEIGHT_POINTS, FOOTER_HEIGHT_POINTS, HEADER_HEIGHT_POINTS, SCRUB_HEIGHT_POINTS,
 };
+use melyth_interface::media_editors::media_popover_kind::MediaPopover;
 use melyth_interface::media_editors::sequencer_preview_snapshot::SequencerViewShown;
+use melyth_interface::popup::hosted_key::HostedPopoverOpening;
 use melyth_interface::timeline::timeline_operators::{
     FRAME_CURRENT_PATH, JUMP_TO_END, JUMP_TO_START, PLAY, PLAY_REVERSE, TOGGLE_AUTO_KEYING, TimelineOperation,
     USE_PREVIEW_RANGE_PATH,
@@ -154,7 +156,7 @@ fn header_offers_editor_type_and_menus_and_shows_unbuilt_controls_disabled() -> 
         ("media.header_choices.view_type", true),
         ("arriving.#159.New", false),
         ("property.use_snap_sequencer", true),
-        ("arriving.#159.Snapping", false),
+        ("popover.SEQUENCER_PT_snapping", true),
     ] {
         let found = header_targets.iter().find(|target| target.control_id == control_id);
         assert_eq!(found.map(|target| target.enabled), Some(enabled), "{control_id}");
@@ -167,8 +169,9 @@ fn header_offers_editor_type_and_menus_and_shows_unbuilt_controls_disabled() -> 
 
     assert!(menus.windows(2).all(|pair| pair[0] < pair[1]), "menus run left to right: {menus:?}");
 
-    let overlays =
-        target(&laid.hits.targets, "arriving.#159.Overlay").map(|target| target.rect.max_x()).unwrap_or_default();
+    let overlays = target(&laid.hits.targets, "popover.SEQUENCER_PT_overlay")
+        .map(|target| target.rect.max_x())
+        .unwrap_or_default();
 
     assert!(overlays > 0.8 * REGION_VIEW.width_points, "the overlay popover ends the header, at {overlays}");
 
@@ -212,16 +215,34 @@ fn pressing_a_menu_asks_the_host_to_open_it() -> TestOutcome {
 }
 
 #[test]
+fn pressing_a_popover_button_opens_its_popover_below_it() -> TestOutcome {
+    let mut atlas = load_system_atlas()?;
+    let mut region = region_with(sequencer_with(Vec::new()), &mut atlas);
+    let at = centre_of_control(&mut region, &mut atlas, "popover.SEQUENCER_PT_overlay").ok_or("no overlay popover")?;
+    let commands = region.respond(&press(at)).commands;
+
+    assert!(matches!(
+        commands.as_slice(),
+        [RegionCommand::OpenHostedPopover {
+            popover: HostedPopoverOpening::Media(MediaPopover::SequencerOverlays),
+            below
+        }] if below.contains(at)
+    ));
+
+    Ok(())
+}
+
+#[test]
 fn hovering_a_disabled_control_names_its_arrival() -> TestOutcome {
     let mut atlas = load_system_atlas()?;
     let mut region = region_with(sequencer_with(Vec::new()), &mut atlas);
-    let at = centre_of_control(&mut region, &mut atlas, "arriving.#159.Snapping").ok_or("no snapping popover")?;
+    let at = centre_of_control(&mut region, &mut atlas, "arriving.#159.New").ok_or("no scene button")?;
 
     let reply = region.respond(&moved(at));
     let commands = region.respond(&press(at)).commands;
 
-    assert_eq!(reply.tooltip.as_deref(), Some("Snapping arrives with #159"));
-    assert_eq!(region.hovered_tooltip(), Some("Snapping arrives with #159"));
+    assert_eq!(reply.tooltip.as_deref(), Some("New arrives with #159"));
+    assert_eq!(region.hovered_tooltip(), Some("New arrives with #159"));
     assert!(commands.is_empty());
 
     Ok(())

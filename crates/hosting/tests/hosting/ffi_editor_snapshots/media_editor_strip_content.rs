@@ -47,9 +47,12 @@ fn with_two_strips() -> MelythEngine {
 }
 
 fn shown_strips(melyth: &mut MelythEngine) -> (Vec<SequencerStrip>, Vec<SequencerChannel>, bool) {
-    let Some(snapshot) =
-        media_editor_snapshot(&*melyth.engine.published_snapshot(), OtherEditor::Sequencer, ShownRegions::default())
-    else {
+    let Some(snapshot) = media_editor_snapshot(
+        &*melyth.engine.published_snapshot(),
+        OtherEditor::Sequencer,
+        ShownRegions::default(),
+        "Layout#1",
+    ) else {
         panic!("the sequencer has a snapshot")
     };
 

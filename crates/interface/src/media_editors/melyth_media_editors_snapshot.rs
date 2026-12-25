@@ -1,3 +1,4 @@
+use crate::media_editors::media_area_settings::{MediaAreaFlag, MediaAreaSettings};
 use crate::media_editors::media_editor_operators::MediaEditorOperator;
 use crate::media_editors::media_editor_snapshot::{
     ContentNotice, FrameTiming, MediaContent, MediaEditorSnapshot, MediaHeaderShown, PlaybackState, ShownRegions,
@@ -5,12 +6,15 @@ use crate::media_editors::media_editor_snapshot::{
 };
 use crate::media_editors::melyth_media_editors_clip_commands::clip_header_action;
 use crate::media_editors::melyth_media_editors_clip_content::{clip_canvas_of, shown_view};
-use crate::media_editors::melyth_media_editors_poll_reads::{ClipPollFacts, MediaPollFacts, SequencerPollFacts};
+use crate::media_editors::melyth_media_editors_poll_reads::{
+    ClipPollFacts, MediaPollFacts, SequencerPollFacts, display_mode_identifier, preview_channels_identifier,
+};
 use crate::media_editors::melyth_media_editors_preview_content::{preview_content_of, sequencer_view_shown};
 use crate::media_editors::melyth_media_editors_sequencer_content::{drawn_channels, drawn_strips, strip_named_by_id};
 use crate::media_editors::melyth_media_editors_sidebar::{
     clip_sidebar_tabs, clip_toolbar_tabs, sequencer_sidebar_tabs, shows_the_editors_clip, shows_the_sequencer_picture,
 };
+use crate::region::property_press::property_action_of;
 use melyth_action_values::animation_core_values::marker_operations::MarkerOperation;
 use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::sequencer::strip::view::OverlayFrameType;
@@ -24,10 +28,16 @@ use melyth_actions::actions_sequencer::sequencer_action::SequencerAction;
 use melyth_actions::actions_sequencer::sequencer_select_action::SequencerSelectAction;
 use melyth_actions::actions_sequencer::sequencer_text_action::SequencerTextAction;
 use melyth_actions::data::DataAction;
+use melyth_actions::mask::mask_action::MaskAction;
 use melyth_actions::operator_ids::Action;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::data_block_store::Store;
+use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_screen_values::screen_layout::other_editor::OtherEditor;
+
+const DISPLAY_MODE_PATH: &str = "scene.sequence_editor.view.display_mode";
+const PREVIEW_CHANNELS_PATH: &str = "scene.sequence_editor.view.preview_channels";
+const SHOW_OVERLAYS_PATH: &str = "scene.sequence_editor.view.show_overlays";
 
 pub fn is_media_editor(editor: OtherEditor) -> bool {
     matches!(editor, OtherEditor::Sequencer | OtherEditor::Clip)
@@ -60,17 +70,39 @@ pub fn preview_region_shown(engine: &dyn SnapshotReads, editor: OtherEditor) -> 
     }
 }
 
-pub fn header_shown_of(engine: &dyn SnapshotReads, editor: OtherEditor) -> MediaHeaderShown {
+fn offered_masks(engine: &dyn SnapshotReads, masks_the_clip: bool) -> Vec<(u64, String)> {
+    if !masks_the_clip {
+        return Vec::new();
+    }
+
+    engine.masks().into_iter().map(|mask| (mask.id.0, mask.name.clone())).collect()
+}
+
+pub fn header_shown_of(
+    engine: &dyn SnapshotReads,
+    editor: OtherEditor,
+    settings: &MediaAreaSettings<'_>,
+) -> MediaHeaderShown {
     let view = engine.sequence_editor().map_or_else(Default::default, |editor| editor.view);
     let clip_editor = engine.clip_editor();
+    let masks_the_clip = editor == OtherEditor::Clip && clip_editor.mode == ClipEditorMode::Mask;
+    let shows_overlays = match editor {
+        OtherEditor::Clip => settings.shows(MediaAreaFlag::ClipOverlays),
+        _ => view.shows_overlay,
+    };
 
     MediaHeaderShown {
         arrives: editor.arrives().to_owned(),
         has_a_sequencer_scene: engine.sequence_editor().is_some(),
         shows_markers: view.shows_markers,
         snaps: engine.tool_settings().snap,
-        masks_the_clip: editor == OtherEditor::Clip && clip_editor.mode == ClipEditorMode::Mask,
+        masks_the_clip,
         clip_view: shown_view(clip_editor.view_type),
+        shows_overlays,
+        display_mode: display_mode_identifier(view.display_mode),
+        preview_channels: preview_channels_identifier(view.preview_channels),
+        masks: offered_masks(engine, masks_the_clip),
+        active_mask: engine.edited_mask().map(|mask| mask.id.0),
     }
 }
 
@@ -208,15 +240,22 @@ pub fn sequencer_content_of(engine: &dyn SnapshotReads) -> (MediaContent, Option
     )
 }
 
-pub fn clip_content_of(engine: &dyn SnapshotReads) -> (MediaContent, Option<ContentNotice>) {
-    let (clip, notice) = clip_canvas_of(engine);
+pub fn clip_content_of(
+    engine: &dyn SnapshotReads,
+    settings: &MediaAreaSettings<'_>,
+) -> (MediaContent, Option<ContentNotice>) {
+    let (clip, notice) = clip_canvas_of(engine, settings);
 
     (MediaContent::Clip { clip }, notice)
 }
 
-pub fn content_of(engine: &dyn SnapshotReads, editor: OtherEditor) -> (MediaContent, Option<ContentNotice>) {
+pub fn content_of(
+    engine: &dyn SnapshotReads,
+    editor: OtherEditor,
+    settings: &MediaAreaSettings<'_>,
+) -> (MediaContent, Option<ContentNotice>) {
     match editor {
-        OtherEditor::Clip => clip_content_of(engine),
+        OtherEditor::Clip => clip_content_of(engine, settings),
         _ => sequencer_content_of(engine),
     }
 }
@@ -225,22 +264,27 @@ pub fn media_editor_snapshot(
     engine: &dyn SnapshotReads,
     editor: OtherEditor,
     regions: ShownRegions,
+    area: &str,
 ) -> Option<MediaEditorSnapshot> {
     if !is_media_editor(editor) {
         return None;
     }
 
-    let (content, notice) = content_of(engine, editor);
+    let settings = MediaAreaSettings::of(engine, area);
+    let (content, notice) = content_of(engine, editor, &settings);
+    let header = header_shown_of(engine, editor, &settings);
+    let timeline_overlays = settings.timeline_overlays(header.shows_overlays);
 
     Some(MediaEditorSnapshot {
         regions,
         editor_icon: editor_icon_of(editor).to_owned(),
-        header: header_shown_of(engine, editor),
+        header,
         tools: tools_of(engine, editor),
         sidebar_tabs: sidebar_tabs_of(engine, editor, &content),
         toolbar_tabs: toolbar_tabs_of(engine, editor),
         notice,
         content,
+        timeline_overlays,
     })
 }
 
@@ -358,7 +402,18 @@ pub fn sequencer_action_of(engine: &dyn SnapshotReads, operator: MediaEditorOper
             pose_markers_of: None,
         })),
         MediaEditorOperator::ClipHeader(operation) => Some(clip_header_action(operation)),
-        MediaEditorOperator::OpenMenu { .. } => None,
+        MediaEditorOperator::SetDisplayMode { mode } => {
+            property_action_of(engine, DISPLAY_MODE_PATH, &ShownValue::Choice(mode.to_owned()), None)
+        }
+        MediaEditorOperator::SetPreviewChannels { channels } => {
+            property_action_of(engine, PREVIEW_CHANNELS_PATH, &ShownValue::Choice(channels.to_owned()), None)
+        }
+        MediaEditorOperator::ShowSequencerOverlays { shown } => {
+            property_action_of(engine, SHOW_OVERLAYS_PATH, &ShownValue::Flag(shown), None)
+        }
+        MediaEditorOperator::EditMask { mask } => Some(Action::Mask(MaskAction::SetActiveMask { mask: Some(mask) })),
+        MediaEditorOperator::NewMask => Some(Action::Mask(MaskAction::New { name: None })),
+        MediaEditorOperator::OpenMenu { .. } | MediaEditorOperator::SetAreaFlag { .. } => None,
     }
 }
 

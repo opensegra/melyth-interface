@@ -16,7 +16,7 @@ use melyth_operators::select_core::engine::engine_core::Engine;
 use melyth_screen_values::screen_layout::other_editor::OtherEditor;
 
 fn tab_titles(engine: &mut Engine, editor: OtherEditor) -> Vec<String> {
-    media_editor_snapshot(&*engine.published_snapshot(), editor, ShownRegions::default())
+    media_editor_snapshot(&*engine.published_snapshot(), editor, ShownRegions::default(), "Layout#1")
         .map(|snapshot| snapshot.sidebar_tabs.into_iter().map(|tab| tab.title).collect())
         .unwrap_or_default()
 }

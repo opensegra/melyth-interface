@@ -1894,3 +1894,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22452 | Strip modifiers are cards in the Properties editor | [app/melyth.md](app/melyth.md) |
 | D-22453 | The Text editor's sidebar opens, and its rows work | [app/melyth.md](app/melyth.md) |
 | D-22454 | Masks are drawn in the Image and Clip editors | [app/melyth.md](app/melyth.md) |
+| D-22455 | The Clip and Sequencer header popovers are table panels with settings of their own area | [app/melyth.md](app/melyth.md) |

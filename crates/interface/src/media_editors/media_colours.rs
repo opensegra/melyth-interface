@@ -1,9 +1,9 @@
 use crate::layout::default_theme::default_theme;
 use glam::Vec3;
+use melyth_foundation::color_models::{hsv_to_rgb, rgb_to_hsv};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_theme::space_colours::{SpaceKind, space_colours};
 use melyth_foundation::interface_theme::space_theme_colour::SpaceThemeColour;
-use melyth_foundation::color_models::{hsv_to_rgb, rgb_to_hsv};
 
 use crate::media_editors::media_editor_snapshot::{SequencerStrip, ShownStripKind, StripColourTag};
 
@@ -219,8 +219,8 @@ pub fn hue_offset_applied(colour: Rgba, hue_offset_turns: f32) -> Rgba {
     Rgba::new(shifted.x, shifted.y, shifted.z, colour.alpha)
 }
 
-pub fn strip_colour_of(strip: &SequencerStrip) -> Rgba {
-    if let Some(tagged) = colour_tag_fill(strip.colour_tag) {
+pub fn strip_colour_of(strip: &SequencerStrip, shows_tags: bool) -> Rgba {
+    if let Some(tagged) = colour_tag_fill(strip.colour_tag).filter(|_| shows_tags) {
         return tagged;
     }
 

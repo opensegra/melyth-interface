@@ -51,6 +51,7 @@ mod navigation_axes_layout;
 mod outlined_text;
 pub mod paint_context_panels;
 pub mod panel_surface;
+pub mod popover_block;
 mod popover_shading;
 pub mod popover_transform;
 pub mod popover_view_options;

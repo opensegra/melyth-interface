@@ -12,6 +12,7 @@ use crate::layout::kept_header::KeptHeader;
 use crate::layout::laid_out_region::LaidOutRegion;
 use crate::layout::region_frame::RegionType;
 use crate::layout::region_view::RegionView;
+use crate::popup::hosted_key::HostedPopoverOpening;
 use crate::timeline::frame_view::FrameView;
 use crate::timeline::timeline_operators::FRAME_CURRENT_PATH;
 use crate::tree::section_cuts::SectionCuts;
@@ -30,6 +31,7 @@ use crate::media_editors::media_editor_snapshot::{
 use crate::media_editors::media_geometry::{CHANNEL_HEIGHT_POINTS, MediaGeometry};
 use crate::media_editors::media_header_rows::lay_out_header;
 use crate::media_editors::media_painter::MediaPainter;
+use crate::media_editors::media_popover_kind::MediaPopover;
 use crate::media_editors::media_widget_press::MediaWidgetPress;
 use crate::media_editors::sequencer_key_bindings::{
     EDITOR_SCOPE, PREVIEW_SCOPE, SEQUENCER_SCOPE, SequencerKeyOperation, sequencer_key_operation,
@@ -99,6 +101,12 @@ impl Default for MediaEditorRegion {
 fn run_operator(reply: &mut RegionReply, operation: PressedOperation) {
     reply.commands.push(RegionCommand::RunOperator { operation });
     reply.redraw = true;
+}
+
+fn popover_opening(panel: &str, below: PointRect) -> Option<RegionCommand> {
+    let popover = HostedPopoverOpening::Media(MediaPopover::of_panel(panel)?);
+
+    Some(RegionCommand::OpenHostedPopover { popover, below })
 }
 
 fn press_of(target: &HitTarget) -> Option<(WidgetId, bool, PressedOperation)> {
@@ -325,6 +333,7 @@ impl MediaEditorRegion {
                         frames: frame_view,
                         channel_scroll_points: self.channel_scroll_points,
                         offset,
+                        overlays: self.snapshot.timeline_overlays,
                     };
 
                     lay_out_sequencer(&mut painter, &geometry, &shown);
@@ -589,6 +598,11 @@ impl MediaEditorRegion {
                 let below = self.target_at(point).map_or_else(PointRect::default, |target| target.rect);
 
                 reply.commands.push(RegionCommand::OpenOperationMenu { control_id: menu.id(), choices, below });
+            }
+            Some((_, true, PressedOperation::Popover { panel })) => {
+                let below = self.target_at(point).map_or_else(PointRect::default, |target| target.rect);
+
+                reply.commands.extend(popover_opening(&panel, below));
             }
             Some((_, true, operation)) => run_operator(reply, operation),
             Some(_) => {}

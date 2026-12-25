@@ -15,6 +15,7 @@ use melyth_interface_draw::frame_ruler::playhead_measures::{
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::layout::layout_leaf::LeafNeighbours;
+use crate::media_editors::media_area_settings::TimelineOverlays;
 use crate::media_editors::media_colours::{
     DISABLED_ALPHA, MINOR_GRID, MUTED_TEXT_ALPHA, OUTSIDE_PREVIEW, OUTSIDE_RANGE, PLAYHEAD, PLAYHEAD_SHADOW,
     PLAYHEAD_TEXT, STRIP_TEXT, STRIP_TEXT_IDLE, STRIP_TEXT_MUTED, active_strip, channel_back, channel_text, faded,
@@ -24,7 +25,9 @@ use crate::media_editors::media_colours::{
 use crate::media_editors::media_editor_operators::{
     CHANNEL_LOCKED_ICON, CHANNEL_MUTED_ICON, CHANNEL_UNLOCKED_ICON, CHANNEL_UNMUTED_ICON, STRIP_LOCKED_ICON,
 };
-use crate::media_editors::media_editor_snapshot::{FrameTiming, SequencerChannel, SequencerStrip};
+use crate::media_editors::media_editor_snapshot::{
+    FrameTiming, STRIP_TEXT_SEPARATOR, SequencerChannel, SequencerStrip,
+};
 use crate::media_editors::media_geometry::{CHANNEL_HEIGHT_POINTS, LARGEST_CHANNEL, MediaGeometry};
 use crate::media_editors::media_painter::MediaPainter;
 use crate::window_bars::bar_cells::BarCell;
@@ -66,6 +69,7 @@ pub struct SequencerView<'shown> {
     pub frames: FrameView,
     pub channel_scroll_points: f32,
     pub offset: Option<&'shown StripOffset>,
+    pub overlays: TimelineOverlays,
 }
 
 fn channel_in(channels: &[SequencerChannel], index: u32) -> Option<&SequencerChannel> {
@@ -261,7 +265,7 @@ fn paint_grid_and_ruler(painter: &mut MediaPainter<'_>, geometry: &MediaGeometry
     let minor = minor_step_frames(major)
         .filter(|minor| points_per_frame * (*minor as f32) > SMALLEST_GRID_GAP_POINTS / MINOR_GAP_DIVISOR);
 
-    if let Some(minor) = minor {
+    if let Some(minor) = minor.filter(|_| view.overlays.grid) {
         let every = major / minor.max(1);
         for multiple in visible_multiples(frames, minor).filter(|multiple| every <= 0 || multiple % every != 0) {
             let x = rows.x + frames.x_of_frame((multiple * minor) as f32).floor() + 0.5;
@@ -269,9 +273,11 @@ fn paint_grid_and_ruler(painter: &mut MediaPainter<'_>, geometry: &MediaGeometry
         }
     }
 
-    for multiple in visible_multiples(frames, major) {
-        let x = rows.x + frames.x_of_frame((multiple * major) as f32).floor() + 0.5;
-        painter.push_vertical_line(x, rows.y, rows.max_y(), 1.0, major_grid());
+    if view.overlays.grid {
+        for multiple in visible_multiples(frames, major) {
+            let x = rows.x + frames.x_of_frame((multiple * major) as f32).floor() + 0.5;
+            painter.push_vertical_line(x, rows.y, rows.max_y(), 1.0, major_grid());
+        }
     }
 
     if strip.height <= 0.0 {
@@ -302,15 +308,33 @@ fn strip_outline_of(strip: &SequencerStrip, selected: bool, moving: bool) -> Rgb
     if moving && selected { lifted(outline, MOVING_OUTLINE_SHADE) } else { outline }
 }
 
+pub fn strip_text_of(strip: &SequencerStrip, overlays: TimelineOverlays) -> String {
+    let duration = (strip.frame_end - strip.frame_start).round() as i64;
+    let mut parts = Vec::new();
+
+    if overlays.strip_names {
+        parts.push(strip.name.clone());
+    }
+    if overlays.strip_sources && !strip.source.is_empty() {
+        parts.push(strip.source.clone());
+    }
+    if overlays.strip_durations {
+        parts.push(duration.to_string());
+    }
+
+    parts.join(STRIP_TEXT_SEPARATOR)
+}
+
 fn paint_strip(
     painter: &mut MediaPainter<'_>,
     rect: PointRect,
     strip: &SequencerStrip,
     pressed: bool,
     settings: (bool, bool),
+    overlays: TimelineOverlays,
 ) {
     let (muted, locked) = settings;
-    let mut fill = strip_colour_of(strip);
+    let mut fill = strip_colour_of(strip, overlays.strip_colour_tags);
 
     if muted {
         fill = faded(fill, DISABLED_ALPHA);
@@ -337,7 +361,7 @@ fn paint_strip(
         emboss: None,
     });
 
-    let duration = (strip.frame_end - strip.frame_start).round() as i64;
+    let shown_text = strip_text_of(strip, overlays);
     let text_rect = PointRect::new(
         rect.x + STRIP_TEXT_INSET_POINTS,
         rect.y,
@@ -345,8 +369,8 @@ fn paint_strip(
         rect.height,
     );
 
-    if text_rect.width > 0.0 {
-        painter.push_clipped_text(format!("{} | {duration}", strip.name), text_rect, text);
+    if text_rect.width > 0.0 && !shown_text.is_empty() {
+        painter.push_clipped_text(shown_text, text_rect, text);
     }
     if locked && rect.width > 2.0 * STRIP_ICON_SIDE_POINTS {
         let icon = PointRect::new(
@@ -371,7 +395,7 @@ fn paint_strips(painter: &mut MediaPainter<'_>, geometry: &MediaGeometry, view: 
         let pressed = view.offset.is_some_and(|offset| offset.moves(strip, view.channels));
         let settings = (is_muted(strip, view.channels), is_locked(strip, view.channels));
 
-        paint_strip(painter, rect, strip, pressed, settings);
+        paint_strip(painter, rect, strip, pressed, settings, view.overlays);
 
         let press = MediaWidgetPress::Strip { strip: strip.id.clone() };
         let control_id = press.control_id();
@@ -445,4 +469,35 @@ pub fn lay_out_sequencer(painter: &mut MediaPainter<'_>, geometry: &MediaGeometr
     painter.pop_clip();
     paint_playhead(painter, geometry, view);
     painter.pop_clip();
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn movie_strip() -> SequencerStrip {
+        SequencerStrip {
+            name: "Shot".to_owned(),
+            source: "/film/shot.mp4".to_owned(),
+            frame_start: 1.0,
+            frame_end: 51.0,
+            ..SequencerStrip::default()
+        }
+    }
+
+    #[test]
+    fn a_strip_shows_its_name_source_and_duration() {
+        let overlays = TimelineOverlays::default();
+        let sourceless = SequencerStrip { source: String::new(), ..movie_strip() };
+
+        assert_eq!(strip_text_of(&movie_strip(), overlays), "Shot | /film/shot.mp4 | 50");
+        assert_eq!(strip_text_of(&sourceless, overlays), "Shot | 50");
+    }
+
+    #[test]
+    fn a_hidden_part_leaves_no_separator() {
+        let overlays = TimelineOverlays { strip_names: false, strip_sources: false, ..TimelineOverlays::default() };
+
+        assert_eq!(strip_text_of(&movie_strip(), overlays), "50");
+    }
 }

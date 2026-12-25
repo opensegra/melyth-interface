@@ -116,12 +116,12 @@ fn the_sequencer_header_draws_the_recorded_rows_in_the_reference_s_order() {
             "arriving.#159.New",
             "arriving.#159.Overlap Mode",
             "property.use_snap_sequencer",
-            "arriving.#159.Snapping",
-            "arriving.#159.Show Overlays@OVERLAY",
-            "arriving.#159.Overlay",
+            "popover.SEQUENCER_PT_snapping",
+            "sequencer.show_overlays_set:true",
+            "popover.SEQUENCER_PT_overlay",
         ],
     );
-    assert!(!found.iter().any(|control_id| control_id == "arriving.#159.Display Mode"), "{found:?}");
+    assert!(!found.iter().any(|control_id| control_id == "media.header_choices.display_mode"), "{found:?}");
 }
 
 #[test]
@@ -133,10 +133,10 @@ fn the_preview_view_draws_the_recorded_preview_rows_instead_of_the_scene_templat
         &[
             "arriving.#159.Pivot Point",
             "property.use_snap_sequencer",
-            "arriving.#159.Display Mode",
-            "arriving.#159.Preview Channels",
+            "media.header_choices.display_mode",
+            "media.header_choices.preview_channels",
             "arriving.#159.Show Gizmo@GIZMO",
-            "arriving.#159.Gizmo Display",
+            "popover.SEQUENCER_PT_gizmo_display",
         ],
     );
     assert!(!found.iter().any(|control_id| control_id == "arriving.#159.New"), "{found:?}");
@@ -178,16 +178,16 @@ fn the_clip_header_draws_the_recorded_tracking_rows_and_the_solve_error() {
         &control_ids_of(&snapshot, true),
         &[
             "menu.editor_type",
-            "arriving.#159.Tracking",
+            "media.header_choices.clip_mode",
             "media.header_choices.clip_view",
             "menu.CLIP_MT_view",
             "menu.CLIP_MT_select",
             "menu.CLIP_MT_clip",
             "menu.CLIP_MT_track",
             "menu.CLIP_MT_reconstruction",
-            "arriving.#159.Open",
+            "clip.open",
             "arriving.#159.Pivot Point",
-            "arriving.#159.Display",
+            "popover.CLIP_PT_display",
         ],
     );
     assert!(labels_of(&header_rows(&snapshot, true)).contains(&"Solve error: 0.50 px".to_owned()));
@@ -240,8 +240,35 @@ fn mask_mode_draws_the_recorded_masking_menus_and_no_view_menu() {
     let snapshot = clip_snapshot(ClipCanvas { masking: true, ..ClipCanvas::default() });
     let found = control_ids_of(&snapshot, true);
 
-    assert_in_order(&found, &["arriving.#159.Mask", "menu.CLIP_MT_view", "menu.MASK_MT_select", "menu.MASK_MT_mask"]);
+    assert_in_order(
+        &found,
+        &["media.header_choices.clip_mode", "menu.CLIP_MT_view", "menu.MASK_MT_select", "menu.MASK_MT_mask"],
+    );
     assert!(!found.iter().any(|control_id| control_id == "media.header_choices.clip_view"), "{found:?}");
+}
+
+#[test]
+fn the_mask_picker_offers_every_mask_beside_the_new_button() {
+    let mut snapshot = clip_snapshot(ClipCanvas { masking: true, ..ClipCanvas::default() });
+
+    snapshot.header.masks = vec![(3, "Sky".to_owned()), (5, "Face".to_owned())];
+    snapshot.header.active_mask = Some(5);
+
+    let offered = choices_of(&snapshot, "media.header_choices.mask");
+
+    assert_eq!(offered.len(), 2);
+    assert_eq!(offered[0].operation, PressedOperation::MediaEditor(MediaEditorOperator::EditMask { mask: 3 }));
+    assert!(control_ids_of(&snapshot, true).iter().any(|control_id| control_id == "mask.new"));
+}
+
+#[test]
+fn the_mode_menu_switches_between_tracking_and_mask() {
+    let modes: Vec<String> = choices_of(&clip_snapshot(ClipCanvas::default()), "media.header_choices.clip_mode")
+        .iter()
+        .map(|choice| choice.operation.control_id())
+        .collect();
+
+    assert_eq!(modes, ["clip.mode_set:TRACKING", "clip.mode_set:MASK"]);
 }
 
 #[test]

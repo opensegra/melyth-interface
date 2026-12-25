@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 
 use melyth_action_values::sequencer::strip::kind::StripKind;
-use melyth_action_values::sequencer::strip::view::{PreviewDisplayMode, SequencerViewType};
+use melyth_action_values::sequencer::strip::view::{PreviewChannels, PreviewDisplayMode, SequencerViewType};
 use melyth_action_values::video_editing::clip_editor_kinds::{ClipEditorMode, ClipEditorViewType};
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 
@@ -68,13 +68,20 @@ fn sequencer_view_identifier(view_type: SequencerViewType) -> &'static str {
     }
 }
 
-fn display_mode_identifier(display_mode: PreviewDisplayMode) -> &'static str {
+pub fn display_mode_identifier(display_mode: PreviewDisplayMode) -> &'static str {
     match display_mode {
         PreviewDisplayMode::Image => "IMAGE",
         PreviewDisplayMode::Waveform => "WAVEFORM",
         PreviewDisplayMode::RgbParade => "RGB_PARADE",
         PreviewDisplayMode::VectorScope => "VECTOR_SCOPE",
         PreviewDisplayMode::Histogram => "HISTOGRAM",
+    }
+}
+
+pub fn preview_channels_identifier(channels: PreviewChannels) -> &'static str {
+    match channels {
+        PreviewChannels::ColorAlpha => "COLOR_ALPHA",
+        PreviewChannels::Color => "COLOR",
     }
 }
 

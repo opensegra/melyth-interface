@@ -1,7 +1,9 @@
+use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::sequencer::strip::view::SequencerViewType;
 use melyth_foundation::names::name_words::words_after;
 
 use crate::media_editors::clip_header_operation::ClipHeaderOperation;
+use crate::media_editors::media_area_settings::MediaAreaFlag;
 
 pub const MENU_PREFIX: &str = "menu.";
 pub const STRIP_CONTROL_PREFIX: &str = "sequencer.strip.";
@@ -14,6 +16,11 @@ pub const CLIP_CHANNEL_PREFIX: &str = "clip.channel.";
 const SELECT: &str = "sequencer.select:";
 const SELECT_EXTEND: &str = "sequencer.select_extend:";
 const DESELECT_ALL: &str = "sequencer.select_all:deselect";
+const DISPLAY_MODE_PREFIX: &str = "sequencer.display_mode_set:";
+const PREVIEW_CHANNELS_PREFIX: &str = "sequencer.preview_channels_set:";
+const SEQUENCER_OVERLAYS_PREFIX: &str = "sequencer.show_overlays_set:";
+const AREA_FLAG_PREFIX: &str = "media.area_flag_set:";
+const EDIT_MASK_PREFIX: &str = "mask.active_mask_set:";
 const SLIDE: &str = "transform.seq_slide:";
 
 #[derive(Clone, Debug, PartialEq)]
@@ -33,6 +40,12 @@ pub enum MediaEditorOperator {
     ToggleShowOverlayFrame,
     ResetOverlayFrame,
     AddMarker,
+    SetDisplayMode { mode: &'static str },
+    SetPreviewChannels { channels: &'static str },
+    ShowSequencerOverlays { shown: bool },
+    SetAreaFlag { flag: MediaAreaFlag, shown: bool },
+    EditMask { mask: u64 },
+    NewMask,
 }
 
 impl MediaEditorOperator {
@@ -54,6 +67,12 @@ impl MediaEditorOperator {
             Self::ToggleShowOverlayFrame => TOGGLE_SHOW_OVERLAY_FRAME.to_owned(),
             Self::ResetOverlayFrame => RESET_OVERLAY_FRAME.to_owned(),
             Self::AddMarker => ADD_MARKER.to_owned(),
+            Self::SetDisplayMode { mode } => format!("{DISPLAY_MODE_PREFIX}{mode}"),
+            Self::SetPreviewChannels { channels } => format!("{PREVIEW_CHANNELS_PREFIX}{channels}"),
+            Self::ShowSequencerOverlays { shown } => format!("{SEQUENCER_OVERLAYS_PREFIX}{shown}"),
+            Self::SetAreaFlag { flag, shown } => format!("{AREA_FLAG_PREFIX}{}:{shown}", flag.path()),
+            Self::EditMask { mask } => format!("{EDIT_MASK_PREFIX}{mask}"),
+            Self::NewMask => OperatorId::MASK_NEW.idname().to_owned(),
         }
     }
 

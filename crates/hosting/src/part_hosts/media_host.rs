@@ -2,7 +2,9 @@ use melyth_interface::hit_path::pressed_operation::PressedOperation;
 use std::collections::HashMap;
 
 use melyth_interface::media_editors::clip_panel_content::{add_clip_panel_content, clip_list_action, clip_panel_reads};
+use melyth_interface::media_editors::media_area_settings::{MediaAreaSettings, changed_area_flag};
 use melyth_interface::media_editors::media_editor_kind::MediaEditorKind;
+use melyth_interface::media_editors::media_editor_operators::MediaEditorOperator;
 use melyth_interface::media_editors::media_editor_snapshot::MediaContent;
 use melyth_interface::media_editors::melyth_media_editors_poll_reads::{insert_media_poll_reads, insert_shown_reads};
 use melyth_interface::media_editors::sequencer_panel_content::add_sequencer_panel_content;
@@ -12,6 +14,7 @@ use melyth_interface::region::annotation_rows::annotation_poll_reads;
 use melyth_interface::region::live_property::LiveProperty;
 use melyth_interface::region::live_property_reading::live_property_of;
 use melyth_interface::region::strip_tab_reading::active_strip_of;
+use melyth_interface::screen::melyth_screen_refresh::editor_area_key;
 use melyth_interface::screen::part_region::typed_part_mut;
 use melyth_interface::screen::part_regions::media_part::MediaPartRegion;
 use melyth_interface::screen::screen_area::ScreenArea;
@@ -19,7 +22,7 @@ use melyth_interface::screen::screen_reply::AreaCommand;
 use melyth_interface::screen::snapshot_read::SnapshotRead;
 
 use crate::ffi_editor_snapshots::melyth_media_editors_snapshot::{
-    apply_media_editor_operator, apply_media_widget_press,
+    apply_media_editor_operator, apply_media_widget_press, store_media_area_settings,
 };
 use crate::ffi_editor_snapshots::melyth_timeline_snapshot::apply_timeline_operation;
 use crate::part_hosts::annotation_presses::media_annotation_subject;
@@ -40,6 +43,7 @@ impl PartHost for MediaPartHost {
     fn refresh_values(&self, area: &mut ScreenArea, refresh: &mut AreaRefresh<'_>) -> RefreshEnd {
         let published = refresh.melyth.engine.published_snapshot();
         let revision = refresh.revision;
+        let area_key = editor_area_key(&refresh.key.0, refresh.key.1);
 
         if refresh.stale {
             if let Some(media) = area.typed_region::<MediaPartRegion>() {
@@ -48,13 +52,13 @@ impl PartHost for MediaPartHost {
                 area.show_region(RegionType::Preview, shown);
             }
 
-            area.read_snapshot_on_part(SnapshotRead::new("media_editor", published.clone(), |engine, region| {
+            area.read_snapshot_on_part(SnapshotRead::new("media_editor", published.clone(), move |engine, region| {
                 let Some(media) = typed_part_mut::<MediaPartRegion>(region) else { return };
 
                 let regions = media.region.snapshot().regions;
                 let editor = other_editor_of_media(media.kind);
 
-                if let Some(snapshot) = media_editor_snapshot(engine, editor, regions) {
+                if let Some(snapshot) = media_editor_snapshot(engine, editor, regions, &area_key) {
                     media.region.adopt(snapshot);
                 }
             }));
@@ -110,10 +114,21 @@ impl PartHost for MediaPartHost {
         run: &mut AreaCommandRun<'_>,
         press: &OperatorPress<'_>,
     ) -> Vec<AreaCommand> {
+        if let PressedOperation::MediaEditor(MediaEditorOperator::SetAreaFlag { flag, shown }) = press.operation {
+            let changed = changed_area_flag(&editor_area_key(&run.key.0, run.key.1), *flag, *shown);
+            let stored = store_media_area_settings(run.melyth, changed);
+
+            run.melyth.note_unpublished_change();
+            run.outcome.adopt_applied(stored, press.operation, press.area_id);
+
+            return Vec::new();
+        }
+
         applied_media_operator(run, press)
     }
 
     fn want_pictures(&self, area: &ScreenArea, pictures: &mut PictureRun<'_>) {
+        let area_key = editor_area_key(&pictures.key.0, pictures.key.1);
         let Some(media) = area.typed_region::<MediaPartRegion>() else { return };
 
         if let MediaContent::Clip { clip: Some(canvas) } = &media.region.snapshot().content
@@ -127,7 +142,9 @@ impl PartHost for MediaPartHost {
 
         match media.kind {
             MediaEditorKind::Clip => {
-                let Some(shown) = clip_picture_pixels(&*engine.published_snapshot()) else { return };
+                let published = engine.published_snapshot();
+                let look = MediaAreaSettings::of(&*published, &area_key).picture_look();
+                let Some(shown) = clip_picture_pixels(&*published, look) else { return };
                 if surface.picture_revision(shown.picture) == Some(shown.revision) {
                     return;
                 }

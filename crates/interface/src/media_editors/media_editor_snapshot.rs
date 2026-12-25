@@ -2,9 +2,12 @@ use crate::timeline::timeline_snapshot::{DEFAULT_FRAMES_PER_SECOND, FIRST_DEFAUL
 
 use crate::layout::region_frame::PreviewPlacement;
 use crate::media_editors::clip_canvas_snapshot::{ClipCanvas, ClipEditorView};
+use crate::media_editors::media_area_settings::TimelineOverlays;
 use crate::media_editors::sequencer_preview_snapshot::{SequencerPreview, SequencerViewShown};
 use melyth_foundation::data_block_store::Store;
 use melyth_foundation::data_block_store::StoredBlock;
+
+pub const STRIP_TEXT_SEPARATOR: &str = " | ";
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
 pub enum MediaEditor {
@@ -21,6 +24,11 @@ pub struct MediaHeaderShown {
     pub snaps: bool,
     pub masks_the_clip: bool,
     pub clip_view: ClipEditorView,
+    pub shows_overlays: bool,
+    pub display_mode: &'static str,
+    pub preview_channels: &'static str,
+    pub masks: Vec<(u64, String)>,
+    pub active_mask: Option<u64>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -105,6 +113,7 @@ pub struct SequencerStrip {
     pub active: bool,
     pub muted: bool,
     pub locked: bool,
+    pub source: String,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -197,6 +206,7 @@ pub struct MediaEditorSnapshot {
     pub toolbar_tabs: Vec<SidebarTab>,
     pub notice: Option<ContentNotice>,
     pub content: MediaContent,
+    pub timeline_overlays: TimelineOverlays,
 }
 
 impl MediaEditorSnapshot {
