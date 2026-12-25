@@ -12586,6 +12586,7 @@ a title of its own. Load Factory Preferences resets the preferences and keeps th
 
 Delete Other Workspaces is one engine delete per workspace. The entered workspace goes last, so the engine enters the kept one
 once and never steps through the others. Previous and Next Workspace skip deleted workspaces.
+The tab menu now comes from its recorded rows; each row that names a workspace takes the one of the tab.
 
 The Drivers window does not open its Drivers tab or pick the curve of the hovered value yet. Revert to Saved Preferences does
 nothing yet, because no preferences file is written.
