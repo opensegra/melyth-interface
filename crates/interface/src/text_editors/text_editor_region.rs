@@ -808,6 +808,14 @@ impl TextEditorRegion {
         }
     }
 
+    pub fn stepped_text_size(&mut self, steps_points: f32) -> bool {
+        let mut reply = RegionReply::default();
+
+        self.zoom_by(steps_points, &mut reply);
+
+        reply.redraw
+    }
+
     fn zoom_by(&mut self, steps_points: f32, reply: &mut RegionReply) {
         let before = self.advances.size_points();
         let after = (before + steps_points).round().clamp(SMALLEST_TEXT_POINTS, LARGEST_TEXT_POINTS);

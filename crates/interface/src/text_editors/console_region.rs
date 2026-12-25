@@ -705,6 +705,14 @@ impl ConsoleRegion {
         self.scroll_from_bottom = scrolled;
     }
 
+    pub fn stepped_text_size(&mut self, steps_points: f32) -> bool {
+        let mut reply = RegionReply::default();
+
+        self.zoom_by(steps_points, &mut reply);
+
+        reply.redraw
+    }
+
     fn zoom_by(&mut self, steps_points: f32, reply: &mut RegionReply) {
         let after =
             (self.font_size_points + steps_points).round().clamp(SMALLEST_FONT_SIZE_POINTS, LARGEST_FONT_SIZE_POINTS);
