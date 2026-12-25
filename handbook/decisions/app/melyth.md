@@ -16578,3 +16578,11 @@ more, and nothing showed it, so each ran at once. The session now holds the comm
 uses the same waiting step as the save prompt. A key bound with `no_confirm` still runs at once.
 
 Load Factory Settings runs for the first time: it starts the factory project and puts the default preferences back.
+
+## D-22411 · The Window menu goes full screen and saves screenshots
+
+**Where:** apps/melyth/src/interface_session/window_commands.rs, apps/melyth/src/host_window.rs
+
+2026-12-25. Toggle Window Fullscreen, Save Screenshot and Save Screenshot (Editor) reached nothing. The picture is taken
+when the command runs, with menus closed, and waits in the session while the file browser asks where it goes, so the
+browser itself is never in it. An editor's picture is the window's picture cut to that editor. Pictures are PNG only.

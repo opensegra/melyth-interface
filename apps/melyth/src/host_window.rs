@@ -1,13 +1,12 @@
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface::hit_path::region_event::CursorShape;
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use objc2::rc::Retained;
 use objc2::{MainThreadMarker, MainThreadOnly};
 use objc2_app_kit::{
     NSAppearance, NSAppearanceCustomization, NSAppearanceNameVibrantDark, NSAppearanceNameVibrantLight, NSApplication,
-    NSApplicationActivationPolicy, NSBackingStoreType, NSColor, NSColorSpace, NSCursor, NSPasteboard, NSPasteboardTypeString,
-    NSScreen, NSView, NSWindow,
-    NSWindowOcclusionState, NSWindowStyleMask, NSWorkspace,
+    NSApplicationActivationPolicy, NSBackingStoreType, NSColor, NSColorSpace, NSCursor, NSPasteboard,
+    NSPasteboardTypeString, NSScreen, NSView, NSWindow, NSWindowOcclusionState, NSWindowStyleMask, NSWorkspace,
 };
 use std::sync::atomic::{AtomicBool, Ordering};
 
@@ -297,6 +296,10 @@ impl HostWindow {
 
     pub fn shown(&self) {
         self.window.orderFront(None);
+    }
+
+    pub fn toggle_full_screen(&self) {
+        self.window.toggleFullScreen(None);
     }
 
     pub fn closed_by_hand(&self) -> bool {

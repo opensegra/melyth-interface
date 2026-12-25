@@ -26,6 +26,7 @@ impl InterfaceSession {
         self.ran_recovery_operator(operation)
             .or_else(|| self.ran_project_operator(operation))
             .or_else(|| self.ran_repeat_operator(operation))
+            .or_else(|| self.ran_window_operator(operation))
     }
 
     pub fn run_operator(&mut self, operation: &PressedOperation) -> bool {

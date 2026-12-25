@@ -194,7 +194,8 @@ pub fn file_select_action(
         | FileSelectOperation::OpenCacheFile(_)
         | FileSelectOperation::ImportMotionClip
         | FileSelectOperation::DanceMusic
-        | FileSelectOperation::ExportPatternSvg => None,
+        | FileSelectOperation::ExportPatternSvg
+        | FileSelectOperation::SaveScreenshot => None,
     }
 }
 
