@@ -14202,3 +14202,14 @@ definition: `operations`, `controls`, `looks` and `scopes`, read by `bound_opera
 `presented` and `scope`. `operator` keeps reading a text operation id, so a table names a typed command only
 through a key. `styled` draws an aligned or dimmed label and `bar` a header bar container, both generic.
 
+## D-22300 · A trackpad twist turns the selection only while the trackpad moves objects
+
+**Where:** apps/melyth/src/host_turn.rs, apps/melyth/src/interface_session/viewports.rs, crates/hosting/src/ffi_viewport_chrome/l16_tool_commands.rs
+
+2026-12-25. Apply Trackpad Object Gesture took a twist, but the host dropped the trackpad's rotate event, so nothing
+could send one (#11). The host now reads the event's anticlockwise degrees and, over a viewport whose trackpad choice
+is Objects (D-21739), runs the same gesture with two fingers, no travel and the twist in radians. It is therefore the
+ordinary Rotate about the reference's Z (D-21738), with the scene's pivot and snapping, and each event is one undo
+step, as each scroll event is. An event with no turn, which the trackpad sends as fingers come to rest and lift, runs
+nothing. With View or Glide chosen a twist still does nothing: neither names a turn for it. A twist over an open popup
+or a strip button is not passed to the viewport, as a scroll is not.

@@ -179,6 +179,22 @@ impl HostTurn {
         true
     }
 
+    fn twisted_the_objects(&mut self, event: &NSEvent, main: MainThreadMarker) -> bool {
+        if event.r#type() != NSEventType::Rotate {
+            return false;
+        }
+
+        let Some(point) = self.window.point_in_view(event.locationInWindow(), event.window(main).is_some()) else {
+            return true;
+        };
+
+        if let Some(area_id) = self.session.turned_objects_by_twist(point, event.rotation()) {
+            self.touched_viewports.insert(area_id);
+        }
+
+        true
+    }
+
     fn noted_reach(&mut self, region: &RegionEvent) {
         let Some((tagged, dragged)) = viewport_reach(region, &self.session.viewport_areas(), self.dragged_viewport)
         else {
@@ -194,7 +210,10 @@ impl HostTurn {
             return;
         }
 
-        if self.scrolled_the_view(event, main) || self.smart_zoomed(event, main) {
+        if self.scrolled_the_view(event, main)
+            || self.smart_zoomed(event, main)
+            || self.twisted_the_objects(event, main)
+        {
             return;
         }
 
