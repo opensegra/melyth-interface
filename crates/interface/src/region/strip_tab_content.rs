@@ -10,7 +10,7 @@ use crate::region::strip_tab_reading::{ACTIVE_STRIP, active_strip_of, pointed_na
 
 pub const STRIP_CAMERAS: &str = "strip_cameras";
 
-const FAMILY: &str = "strip";
+const FAMILIES: [&str; 2] = ["strip", "stripModifier"];
 const FEWEST_CAMERAS: i32 = 2;
 
 const STRIP_OWNERS: [&str; 20] = [
@@ -43,13 +43,16 @@ const STRIP_PARTS: [(&str, &str); 3] = [
 ];
 
 fn strip_owner_roots(sound: Option<&str>) -> Vec<(String, String)> {
-    let family_owner = |owner: &str| format!("{FAMILY}:{owner}");
-    let mut roots: Vec<(String, String)> =
-        STRIP_OWNERS.iter().map(|owner| (family_owner(owner), ACTIVE_STRIP.to_owned())).collect();
+    let mut roots = Vec::new();
 
-    roots.extend(STRIP_PARTS.iter().map(|(owner, part)| (family_owner(owner), format!("{ACTIVE_STRIP}.{part}"))));
-    roots.push((family_owner("RenderSettings"), "scene.render".to_owned()));
-    roots.extend(sound.map(|name| (family_owner("Sound"), format!("sounds[\"{}\"]", quoted(name)))));
+    for family in FAMILIES {
+        let family_owner = |owner: &str| format!("{family}:{owner}");
+
+        roots.extend(STRIP_OWNERS.iter().map(|owner| (family_owner(owner), ACTIVE_STRIP.to_owned())));
+        roots.extend(STRIP_PARTS.iter().map(|(owner, part)| (family_owner(owner), format!("{ACTIVE_STRIP}.{part}"))));
+        roots.push((family_owner("RenderSettings"), "scene.render".to_owned()));
+        roots.extend(sound.map(|name| (family_owner("Sound"), format!("sounds[\"{}\"]", quoted(name)))));
+    }
 
     roots
 }

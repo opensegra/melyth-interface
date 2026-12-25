@@ -3,6 +3,7 @@ use melyth_interface_draw::layout_tree::PropertyControl;
 use crate::fields::panel_field::PanelField;
 use crate::hit_path::pressed_operation::PressedOperation;
 use crate::operations::row_operation::PanelTemplate;
+use crate::panels::layout_table::CardSubpanel;
 use crate::panels::modifier_layouts::modifier_layout;
 use crate::panels::node_modifier_panel::node_modifier_nodes;
 use crate::panels::panel_definition::PanelDefinition;
@@ -12,6 +13,7 @@ use crate::panels::properties_content::{PropertiesContent, StackEntry, StackKind
 use crate::panels::property_definitions::definitions_of_owner;
 use crate::panels::shown_condition::Condition;
 use crate::panels::stack_operator::{StackOperator, StackVerb};
+use crate::panels::strip_modifier_layouts::{is_sound_modifier, strip_modifier_layout};
 use crate::panels::template_texts::{TemplateText, template_pairs, template_text, template_words};
 
 fn header_toggles(entry: &StackEntry, toggles: TemplateText) -> Vec<PanelRow> {
@@ -31,6 +33,7 @@ fn header_toggle(path: String, icon: &str) -> PanelRow {
 fn header_operators(kind: StackKind, index: usize, count: usize) -> Vec<PanelRow> {
     StackVerb::ALL
         .into_iter()
+        .filter(|verb| verb.is_offered_by(kind))
         .map(|verb| {
             let enabled = match verb {
                 StackVerb::MoveUp => index > 0,
@@ -109,6 +112,7 @@ pub fn stack_panels(kind: StackKind, content: &PropertiesContent, tab: &str) -> 
             StackKind::ObjectConstraint | StackKind::BoneConstraint => {
                 constraint_panels(kind, entry, index, entries.len(), tab)
             }
+            StackKind::StripModifier => strip_modifier_panels(entry, index, entries.len(), tab, content),
         })
         .collect()
 }
@@ -147,21 +151,61 @@ fn modifier_panels(
         body,
     }];
 
-    for (number, subpanel) in layout.map(|found| found.subpanels).unwrap_or_default().into_iter().enumerate() {
-        let parent = subpanel.parent.map_or_else(|| panel_id.clone(), |parent| format!("{panel_id}.{parent}"));
+    panels.extend(subpanels_of(&panel_id, tab, layout.map(|found| found.subpanels).unwrap_or_default()));
 
-        panels.push(PanelDefinition {
+    panels
+}
+
+fn subpanels_of(panel_id: &str, tab: &str, subpanels: Vec<CardSubpanel>) -> Vec<PanelDefinition> {
+    subpanels
+        .into_iter()
+        .enumerate()
+        .map(|(number, subpanel)| PanelDefinition {
             id: format!("{panel_id}.{number}"),
             tab: tab.to_owned(),
             title: subpanel.title,
-            parent: Some(parent),
+            parent: Some(subpanel.parent.map_or_else(|| panel_id.to_owned(), |parent| format!("{panel_id}.{parent}"))),
             closed_at_first: subpanel.closed_at_first,
             hides_header: false,
             shown_when: subpanel.condition.map(Condition::from),
             header: subpanel.header,
             body: subpanel.body,
-        });
-    }
+        })
+        .collect()
+}
+
+fn strip_modifier_panels(
+    entry: &StackEntry,
+    index: usize,
+    count: usize,
+    tab: &str,
+    content: &PropertiesContent,
+) -> Vec<PanelDefinition> {
+    let toggles = if is_sound_modifier(&entry.type_identifier) {
+        TemplateText::StackSoundModifierToggles
+    } else {
+        TemplateText::StackStripModifierToggles
+    };
+    let mut header = header_toggles(entry, toggles);
+
+    header.extend(header_operators(StackKind::StripModifier, index, count));
+
+    let panel_id = format!("{}.{index}", StackKind::StripModifier.id());
+    let layout = strip_modifier_layout(entry, index, content);
+    let (body, subpanels) = layout.map_or_else(Default::default, |found| (found.body, found.subpanels));
+    let mut panels = vec![PanelDefinition {
+        id: panel_id.clone(),
+        tab: tab.to_owned(),
+        title: entry.name.clone(),
+        parent: None,
+        closed_at_first: false,
+        hides_header: false,
+        shown_when: None,
+        header,
+        body,
+    }];
+
+    panels.extend(subpanels_of(&panel_id, tab, subpanels));
 
     panels
 }

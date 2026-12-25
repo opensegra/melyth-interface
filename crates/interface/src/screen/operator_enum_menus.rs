@@ -1,6 +1,7 @@
 use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::operator_connection::choice::{ChoicePart, OperatorChoice};
 use melyth_action_values::operator_connection::choice_words::ChoiceWord;
+use melyth_action_values::sequencer::strip::kind::StripKind;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_interface_draw::point_rect::PointRect;
 
@@ -12,6 +13,7 @@ use crate::popup::popup_spec::{PopupContent, PopupSpec};
 use crate::screen::operator_enum_menu::OperatorEnumMenu;
 use crate::screen::operator_enum_menu_rows::OPERATOR_ENUM_MENUS;
 
+const SOUND_MODIFIER_CHOICES: [&str; 3] = ["sound_equalizer", "pitch", "echo"];
 const ALL_COLLECTIONS_LABEL: &str = "All Collections";
 const SCENE_COLLECTION_MENUS: [OperatorId; 3] = [
     OperatorId::COLLECTION_OBJECTS_ADD_ACTIVE,
@@ -63,9 +65,26 @@ pub fn opens_enum_menu_over(
     operator: OperatorId,
     choice: &OperatorChoice,
 ) -> Option<OpenedEnumMenu> {
-    opens_enum_menu(operator, choice, || {
+    let mut opened = opens_enum_menu(operator, choice, || {
         snapshot.active_part().map(|part| snapshot.collection_names_holding(part)).unwrap_or_default()
-    })
+    })?;
+
+    if operator == OperatorId::SEQUENCER_STRIP_MODIFIER_ADD {
+        let is_sound = active_strip_is_sound(snapshot)?;
+
+        opened.items.retain(|listed| {
+            listed.choice.first_name().is_some_and(|name| SOUND_MODIFIER_CHOICES.contains(&name)) == is_sound
+        });
+    }
+
+    Some(opened)
+}
+
+fn active_strip_is_sound(snapshot: &dyn SnapshotReads) -> Option<bool> {
+    let editor = snapshot.sequence_editor()?;
+    let strip = editor.strip(editor.active_strip?)?;
+
+    Some(matches!(strip.kind, StripKind::Sound | StripKind::SoundHd))
 }
 
 fn fixed_enum_items(menu: &OperatorEnumMenu) -> Vec<OperatorEnumItem> {
@@ -168,7 +187,10 @@ mod tests {
 
         assert_eq!(menu.as_ref().map(|menu| menu.title), Some("Select Similar"));
         assert_eq!(menu.as_ref().map(|menu| menu.items.len()), Some(10));
-        assert_eq!(menu.and_then(|menu| menu.items.first().map(|enum_item| enum_item.label.clone())), Some("Children".to_owned()));
+        assert_eq!(
+            menu.and_then(|menu| menu.items.first().map(|enum_item| enum_item.label.clone())),
+            Some("Children".to_owned())
+        );
     }
 
     #[test]

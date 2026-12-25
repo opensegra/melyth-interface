@@ -17,6 +17,7 @@ pub enum StackKind {
     Modifier,
     ObjectConstraint,
     BoneConstraint,
+    StripModifier,
 }
 
 impl StackKind {
@@ -25,11 +26,12 @@ impl StackKind {
             StackKind::Modifier => "modifier",
             StackKind::ObjectConstraint => "constraint",
             StackKind::BoneConstraint => "bone_constraint",
+            StackKind::StripModifier => "strip_modifier",
         }
     }
 
     pub fn of_id(id: &str) -> Option<Self> {
-        [StackKind::Modifier, StackKind::ObjectConstraint, StackKind::BoneConstraint]
+        [StackKind::Modifier, StackKind::ObjectConstraint, StackKind::BoneConstraint, StackKind::StripModifier]
             .into_iter()
             .find(|kind| kind.id() == id)
     }
@@ -164,6 +166,7 @@ pub struct PropertiesContent {
     pub physics_buttons: Vec<PhysicsEnableButton>,
     pub object_constraints: Vec<StackEntry>,
     pub bone_constraints: Vec<StackEntry>,
+    pub strip_modifiers: Vec<StackEntry>,
     pub lists: BTreeMap<String, ListContent>,
     pub panel_roots: Vec<(String, String)>,
     pub hidden_rows: Vec<String>,
@@ -267,6 +270,7 @@ impl PropertiesContent {
             StackKind::Modifier => &self.modifiers,
             StackKind::ObjectConstraint => &self.object_constraints,
             StackKind::BoneConstraint => &self.bone_constraints,
+            StackKind::StripModifier => &self.strip_modifiers,
         }
     }
 }

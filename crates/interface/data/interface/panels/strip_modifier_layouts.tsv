@@ -1,0 +1,113 @@
+stripmodifier	BRIGHT_CONTRAST
+node	body	0		prop	name	Name	
+node	body	0		prop	bright	-	
+node	body	0		prop	contrast	-	
+subpanel	Mask Input			1	open_mask_input_panel
+node	body	0		prop	input_mask_type	Type	expands
+node	body	0	$input_mask_type == "STRIP"	prop	input_mask_strip	Mask	
+node	body	0	$input_mask_type == "ID"	prop	input_mask_id	Mask	pointer=Mask
+node	body	0	$input_mask_type == "ID"	prop	mask_time	-	expands
+endsubpanel
+stripmodifier	COLOR_BALANCE
+node	body	0		prop	name	Name	
+node	body	0		prop	color_multiply	-	
+node	body	0		prop	color_balance.correction_method	Correction Method	
+node	body	0	$color_balance.correction_method == "LIFT_GAMMA_GAIN"	column	1
+node	body	1		prop	color_balance.lift	Lift	
+node	body	1		prop	color_balance.invert_lift	Invert	icon=ARROW_LEFTRIGHT
+node	body	0	$color_balance.correction_method == "LIFT_GAMMA_GAIN"	column	1
+node	body	1		prop	color_balance.gamma	Gamma	
+node	body	1		prop	color_balance.invert_gamma	Invert	icon=ARROW_LEFTRIGHT
+node	body	0	$color_balance.correction_method == "LIFT_GAMMA_GAIN"	column	1
+node	body	1		prop	color_balance.gain	Gain	
+node	body	1		prop	color_balance.invert_gain	Invert	icon=ARROW_LEFTRIGHT
+node	body	0	$color_balance.correction_method == "OFFSET_POWER_SLOPE"	column	1
+node	body	1		prop	color_balance.offset	Offset	
+node	body	1		prop	color_balance.invert_offset	Invert	icon=ARROW_LEFTRIGHT
+node	body	0	$color_balance.correction_method == "OFFSET_POWER_SLOPE"	column	1
+node	body	1		prop	color_balance.power	Power	
+node	body	1		prop	color_balance.invert_power	Invert	icon=ARROW_LEFTRIGHT
+node	body	0	$color_balance.correction_method == "OFFSET_POWER_SLOPE"	column	1
+node	body	1		prop	color_balance.slope	Slope	
+node	body	1		prop	color_balance.invert_slope	Invert	icon=ARROW_LEFTRIGHT
+subpanel	Mask Input			1	open_mask_input_panel
+node	body	0		prop	input_mask_type	Type	expands
+node	body	0	$input_mask_type == "STRIP"	prop	input_mask_strip	Mask	
+node	body	0	$input_mask_type == "ID"	prop	input_mask_id	Mask	pointer=Mask
+node	body	0	$input_mask_type == "ID"	prop	mask_time	-	expands
+endsubpanel
+stripmodifier	COMPOSITOR
+node	body	0		prop	name	Name	
+node	body	0		row	1
+node	body	1		prop	node_group	Node Group	pointer=NodeTree
+node	body	1		operator	node.new_compositor_sequencer_node_group	New	ADD	
+stripmodifier	CURVES
+node	body	0		prop	name	Name	
+node	body	0		mapping	strip_curve_0
+subpanel	Mask Input			1	open_mask_input_panel
+node	body	0		prop	input_mask_type	Type	expands
+node	body	0	$input_mask_type == "STRIP"	prop	input_mask_strip	Mask	
+node	body	0	$input_mask_type == "ID"	prop	input_mask_id	Mask	pointer=Mask
+node	body	0	$input_mask_type == "ID"	prop	mask_time	-	expands
+endsubpanel
+stripmodifier	HUE_CORRECT
+node	body	0		prop	name	Name	
+node	body	0		mapping	strip_curve_0
+subpanel	Mask Input			1	open_mask_input_panel
+node	body	0		prop	input_mask_type	Type	expands
+node	body	0	$input_mask_type == "STRIP"	prop	input_mask_strip	Mask	
+node	body	0	$input_mask_type == "ID"	prop	input_mask_id	Mask	pointer=Mask
+node	body	0	$input_mask_type == "ID"	prop	mask_time	-	expands
+endsubpanel
+stripmodifier	MASK
+node	body	0		prop	name	Name	
+node	body	0		prop	input_mask_type	Type	expands
+node	body	0	$input_mask_type == "STRIP"	prop	input_mask_strip	Mask	
+node	body	0	$input_mask_type == "ID"	prop	input_mask_id	Mask	pointer=Mask
+node	body	0	$input_mask_type == "ID"	prop	mask_time	-	expands
+stripmodifier	TONEMAP
+node	body	0		prop	name	Name	
+node	body	0		prop	tonemap_type	-	
+node	body	0	$tonemap_type == "RD_PHOTORECEPTOR"	prop	intensity	-	
+node	body	0	$tonemap_type == "RD_PHOTORECEPTOR"	prop	contrast	-	
+node	body	0	$tonemap_type == "RD_PHOTORECEPTOR"	prop	adaptation	-	
+node	body	0	$tonemap_type == "RD_PHOTORECEPTOR"	prop	correction	-	
+node	body	0	$tonemap_type == "RH_SIMPLE"	prop	key	-	
+node	body	0	$tonemap_type == "RH_SIMPLE"	prop	offset	-	
+node	body	0	$tonemap_type == "RH_SIMPLE"	prop	gamma	-	
+subpanel	Mask Input			1	open_mask_input_panel
+node	body	0		prop	input_mask_type	Type	expands
+node	body	0	$input_mask_type == "STRIP"	prop	input_mask_strip	Mask	
+node	body	0	$input_mask_type == "ID"	prop	input_mask_id	Mask	pointer=Mask
+node	body	0	$input_mask_type == "ID"	prop	mask_time	-	expands
+endsubpanel
+stripmodifier	WHITE_BALANCE
+node	body	0		prop	name	Name	
+node	body	0		prop	white_value	-	
+subpanel	Mask Input			1	open_mask_input_panel
+node	body	0		prop	input_mask_type	Type	expands
+node	body	0	$input_mask_type == "STRIP"	prop	input_mask_strip	Mask	
+node	body	0	$input_mask_type == "ID"	prop	input_mask_id	Mask	pointer=Mask
+node	body	0	$input_mask_type == "ID"	prop	mask_time	-	expands
+endsubpanel
+stripmodifier	SOUND_EQUALIZER
+node	body	0		prop	name	Name	
+node	body	0		computed	strip_band_0	
+node	body	0		mapping	strip_curve_0
+node	body	0		computed	strip_band_1	
+node	body	0		mapping	strip_curve_1
+node	body	0		computed	strip_band_2	
+node	body	0		mapping	strip_curve_2
+stripmodifier	PITCH
+node	body	0		prop	name	Name	
+node	body	0		prop	mode	-	
+node	body	0	$mode == "SEMITONES"	prop	semitones	-	
+node	body	0	$mode == "SEMITONES"	prop	cents	-	
+node	body	0	$mode == "RATIO"	prop	ratio	-	
+node	body	0		prop	preserve_formant	-	
+node	body	0		prop	quality	-	
+stripmodifier	ECHO
+node	body	0		prop	name	Name	
+node	body	0		prop	delay	-	
+node	body	0		prop	feedback	-	
+node	body	0		prop	mix	-	

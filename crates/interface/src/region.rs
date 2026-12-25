@@ -53,6 +53,7 @@ pub mod property_press;
 pub mod scene_rigid_body_world;
 pub mod settings_row_reading;
 pub mod shape_key_rows;
+pub mod strip_modifier_content;
 pub mod strip_tab_content;
 pub mod strip_tab_reading;
 pub mod tab_layout;
