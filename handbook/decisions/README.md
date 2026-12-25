@@ -507,7 +507,6 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-4782 | Binding the view an area already has keeps the values it has read | [app/melyth.md](app/melyth.md) |
 | D-4783 | A tool's icon is checked against the reference pack, not against the system's symbols | [app/melyth.md](app/melyth.md) |
 | D-4786 | The interface's latency is measured by a script in the repository | [app/melyth.md](app/melyth.md) |
-| D-4787 | A refresh whose project has not moved builds and encodes none of it | [app/melyth.md](app/melyth.md) |
 | D-4788 | A number field being dragged is lifted by a shadow behind it | [app/melyth.md](app/melyth.md) |
 | D-4789 | The sidebar's section press reaches the host as well as the page it switches | [app/melyth.md](app/melyth.md) |
 | D-4805 | Quit closes the window it is pressed in when that window is one Melyth draws | [app/melyth.md](app/melyth.md) |
@@ -1223,7 +1222,6 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-11354 | Viewport Debug is drawn disabled because Melyth has no experimental viewport preference | [crates/interface.md](crates/interface.md) |
 | D-11355 | The shell-decisions baseline records the files no scoped run had ever read | [crates/interface.md](crates/interface.md) |
 | D-11357 | The app build uses every core, and says what the crates cost | [app/swift-host.md](app/swift-host.md) |
-| D-11373 | The drawn picture is premultiplied, so reading a pixel straight divides by its alpha | [crates/interface.md](crates/interface.md) |
 | D-11376 | A pie of choices is read from the property reply the shell already asks for | [app/melyth.md](app/melyth.md) |
 | D-11377 | A drawn scroll bar scrolls its region, with the reference's content-over-track ratio | [crates/interface.md](crates/interface.md) |
 | D-11378 | An overlapping region fades with the reference's timer, stepped by screen.region_blend | [crates/interface.md](crates/interface.md) |
@@ -1348,7 +1346,6 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-11570 | The operator sweep reads what Melyth draws and registers, never what was scraped out of Swift | [crates/interface.md](crates/interface.md) |
 | D-11571 | A choices row, a control id and an argument variant each reach an operator, and the sweep counts them apart | [crates/interface.md](crates/interface.md) |
 | D-11572 | A shortcut reaches an operator only where a key press runs it, and the keymap's bound ids are swept too | [crates/interface.md](crates/interface.md) |
-| D-11573 | A gizmo adjusts the last operation by typed field, never by name | [crates/interface.md](crates/interface.md) |
 | D-11574 | The viewport chrome names a control with a typed command, never with an encoded action | [crates/interface.md](crates/interface.md) |
 | D-11575 | The pose panel's iTASC state is read typed, and the request that carried it is gone | [crates/interface.md](crates/interface.md) |
 | D-11576 | An event that reached no viewport tags no viewport | [crates/interface.md](crates/interface.md) |

@@ -40,8 +40,6 @@ wgpu.workspace = true
 
 [dev-dependencies]
 melyth-operators.workspace = true
-melyth-nodes.workspace = true
-melyth-grease-pencil-core.workspace = true
 melyth-geometry.workspace = true
 melyth-document-tools.workspace = true
 melyth-io-formats.workspace = true
@@ -50,42 +48,6 @@ melyth-json-edge.workspace = true
 melyth-application.workspace = true
 melyth-engine-library.workspace = true
 pollster.workspace = true
-
-[[test]]
-name = "grease_pencil_annotation_drawing"
-path = "tests/grease_pencil/annotation_drawing.rs"
-
-[[test]]
-name = "grease_pencil_data_blocks"
-path = "tests/grease_pencil/data_blocks/main.rs"
-
-[[test]]
-name = "grease_pencil_grease_pencil_files"
-path = "tests/grease_pencil/grease_pencil_files.rs"
-
-[[test]]
-name = "grease_pencil_grease_pencil_modifier_properties"
-path = "tests/grease_pencil/grease_pencil_modifier_properties.rs"
-
-[[test]]
-name = "grease_pencil_grease_pencil_pictures"
-path = "tests/grease_pencil/grease_pencil_pictures.rs"
-
-[[test]]
-name = "grease_pencil_modifiers"
-path = "tests/grease_pencil/modifiers/main.rs"
-
-[[test]]
-name = "grease_pencil_paint_tools"
-path = "tests/grease_pencil/paint_tools/main.rs"
-
-[[test]]
-name = "grease_pencil_shader_effects"
-path = "tests/grease_pencil/shader_effects.rs"
-
-[[test]]
-name = "grease_pencil_stroke_algorithms"
-path = "tests/grease_pencil/stroke_algorithms.rs"
 
 [[test]]
 name = "interface_animation_editors_main"

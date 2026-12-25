@@ -9929,20 +9929,6 @@ timings, reporting the time to the drawn frame, the main-thread work and the tim
 median of the run medians. The site's rows are its `drawn` figures, measured the same way the standard
 suite's are: from the input until the regions that changed have drawn.
 
-## D-4787 · A refresh whose project has not moved builds and encodes none of it
-**Where:** crates/control/tests/state_timing_probe.rs
-
-Every engine refresh built eleven project listings and serialised sixty-five project sections to
-JSON so it could compare the bytes with what it had sent last time. A properties tab switch or a
-workspace switch changes nothing in the project, so all of that was thrown away for an empty reply,
-and the host asks for a refresh from sixty-four places. The snapshot now carries a stamp — the
-project's revision, its geometry revision, its animation revision and a counter that ticks whenever
-the solved meshes are evaluated again — and the project half is skipped when the stamp has not
-moved: a refresh that changes nothing costs 0.054 ms where it cost 0.298 ms, measured by
-`state_timing_probe`. Debug builds still encode every project section and assert that none changed
-behind the stamp's back, so a mutation that forgets to mark the project fails the tests that
-exercise it instead of showing stale state.
-
 ## D-4789 · The sidebar's section press reaches the host as well as the page it switches
 
 **Where:** crates/interface/src/app_windows/preferences_region.rs, crates/interface/tests/interface/app_windows/app_window_behaviour.rs

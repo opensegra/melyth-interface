@@ -2,7 +2,7 @@
 
 ## D-22197 · Tests that run the interface over the real engine live in hosting's connection tests
 
-**Where:** crates/hosting/src/operator_connector.rs, crates/hosting/tests/hosting/view_sessions/main.rs, crates/hosting/tests/hosting/edit_tool_gizmos/main.rs, crates/hosting/tests/hosting/brush_shelf/shelf_commands.rs, crates/hosting/tests/hosting/screen_operators/keymap_runs.rs, crates/hosting/tests/hosting/region_properties/value_sweep.rs
+**Where:** crates/hosting/src/operator_connector.rs, crates/hosting/tests/hosting/view_sessions/main.rs, crates/hosting/tests/hosting/brush_shelf/shelf_commands.rs, crates/hosting/tests/hosting/screen_operators/keymap_runs.rs, crates/hosting/tests/hosting/region_properties/value_sweep.rs
 
 2026-12-24 (#2259). A test that installs the engine connection and drives an interface path over a real `Engine`
 runs both halves, so it is a connection test. Kept as a `#[cfg(test)]` module in an interface source file or as an

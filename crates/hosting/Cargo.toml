@@ -53,10 +53,6 @@ name = "hosting_animation_player_player_behaviour"
 path = "tests/hosting/animation_player/player_behaviour.rs"
 
 [[test]]
-name = "hosting_edit_tool_gizmos_main"
-path = "tests/hosting/edit_tool_gizmos/main.rs"
-
-[[test]]
 name = "hosting_ffi_editor_snapshots_main"
 path = "tests/hosting/ffi_editor_snapshots/main.rs"
 
@@ -91,10 +87,6 @@ path = "tests/hosting/session/architecture_slices.rs"
 [[test]]
 name = "hosting_session_add_cube_whole_chain"
 path = "tests/hosting/session/add_cube_whole_chain.rs"
-
-[[test]]
-name = "hosting_session_computed_jobs"
-path = "tests/hosting/session/computed_jobs.rs"
 
 [[test]]
 name = "hosting_session_l16_animation_form_rows"

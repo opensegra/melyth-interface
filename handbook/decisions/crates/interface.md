@@ -7156,20 +7156,6 @@ zero while being byte-identical to main. Their words were never judged, only nev
 baseline records them at today's count, which the ratchet may lower and never raise, so the debt is
 listed rather than hidden and the gate measures what a branch does to it.
 
-## D-11373 · The drawn picture is premultiplied, so reading a pixel straight divides by its alpha
-
-**Where:** crates/interface/tests/grease_pencil/grease_pencil_pictures.rs
-
-`composite_object_over_pixels` writes premultiplied colour, which is what the viewport composites and
-what the reference's grease-pencil passes produce. The test helper named `straight_pixel` read the
-four floats as they lay, so a fully opaque vertex colour on a layer at half opacity read
-`(0.5, 0, 0, 0.5)` and the assertion that the vertex colour replaces the material's failed on a
-renderer that was right.
-
-The helper now does what its name says: it divides the colour by the alpha, and returns the pixel
-unchanged when the alpha is zero. The renderer is untouched. Every other assertion in the file
-checks an alpha or a colour at full alpha, so none of them moved.
-
 ## D-11377 · A drawn scroll bar scrolls its region, with the reference's content-over-track ratio
 
 **Where:** crates/interface/src/text_editors/editor_scroll_bar.rs
@@ -8589,25 +8575,6 @@ does nothing, while the 177 table, 352 blocked, 109 region and 20 shortcut ones 
 is as far as an id-level sweep can go, exactly as it cannot tell a drawn row that works from one that
 does not, so the number is owed a key-press sweep that presses each binding and records whether
 anything changed. That measurement, not the wm family, is the next thing worth building.
-
-## D-11573 · A gizmo adjusts the last operation by typed field, never by name
-
-**Where:** crates/hosting/tests/hosting/edit_tool_gizmos/main.rs
-
-`ToolGizmoDrag` remembered the operation it was adjusting as a `serde_json::Value` and edited it by
-field name — `angle_degrees` for a spin, `plane_co` and `plane_no` for a bisect — so every frame of a
-gizmo drag encoded the action, replaced one key and decoded it back. A misspelt key was a silent
-no-op, and the field names lived in a second place beside the action's own definition.
-
-`started_from` is an `Action`. `adjusted_spin` and `adjusted_bisect` take the remembered action,
-match the one variant each adjusts, hand the caller the fields it may change and rebuild the variant
-with every other field kept. An operation the gizmo does not adjust answers `None` and is left alone,
-which the compiler now holds rather than a missing key. `three` and `listed`, the two Vec3-to-JSON
-helpers, went with their last caller.
-
-**Proved by:** `adjusting_a_spin_changes_one_field_and_keeps_every_other`,
-`adjusting_a_bisect_moves_its_plane_and_keeps_its_fill_and_threshold` and
-`an_operation_the_gizmo_does_not_adjust_is_left_alone`.
 
 ## D-11574 · The viewport chrome names a control with a typed command, never with an encoded action
 
