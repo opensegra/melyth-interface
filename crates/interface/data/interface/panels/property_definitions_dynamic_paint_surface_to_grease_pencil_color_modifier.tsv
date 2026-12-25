@@ -297,11 +297,11 @@ FileBrowserFSMenuEntry.path	Path		String	FILE_PATH	NONE	0	-1.7976931348623157e30
 FileBrowserFSMenuEntry.name	Name		String	FILE_NAME	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
 FileBrowserFSMenuEntry.icon	Icon		Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
 FileBrowserFSMenuEntry.use_save	Save	Whether this path is saved in bookmarks, or generated from OS	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-FileHandler.bl_idname	ID Name	If this is set, the file handler gets a custom ID, otherwise it takes the name of the class used to define the file handler (for example, if the class name is "OBJECT_FH_hello", and bl_idname is not set by the script, then bl_idname = "OBJECT_FH_hello")	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-FileHandler.bl_import_operator	Operator	Operator that can handle import for files with the extensions given in bl_file_extensions	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-FileHandler.bl_export_operator	Operator	Operator that can handle export for files with the extensions given in bl_file_extensions	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-FileHandler.bl_label	Label	The file handler label	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-FileHandler.bl_file_extensions	File Extensions	Formatted string of file extensions supported by the file handler, each extension should start with a "." and be separated by ";".\nFor Example: ``".blend;.ble"``	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+FileHandler.mel_idname	ID Name	If this is set, the file handler gets a custom ID, otherwise it takes the name of the class used to define the file handler (for example, if the class name is "OBJECT_FH_hello", and mel_idname is not set by the script, then mel_idname = "OBJECT_FH_hello")	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+FileHandler.mel_import_operator	Operator	Operator that can handle import for files with the extensions given in mel_file_extensions	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+FileHandler.mel_export_operator	Operator	Operator that can handle export for files with the extensions given in mel_file_extensions	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+FileHandler.mel_label	Label	The file handler label	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+FileHandler.mel_file_extensions	File Extensions	Formatted string of file extensions supported by the file handler, each extension should start with a "." and be separated by ";".\nFor Example: ``".blend;.ble"``	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
 FileSelectEntry.name	Name		String	FILE_NAME	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
 FileSelectEntry.relative_path	Relative Path	Path relative to the directory currently displayed in the File Browser (includes the file name)	String	FILE_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
 FileSelectEntry.preview_icon_id	Icon ID	Unique integer identifying the preview of this file as an icon (zero means invalid)	Int	NONE	NONE	0	-2147483648.0	2147483647.0	-2147483648.0	2147483647.0	1.0	0	i:0
@@ -319,7 +319,7 @@ FileSelectParams.show_hidden	Show Hidden	Show hidden dot files	Boolean	NONE	NONE
 FileSelectParams.sort_method	Sort		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:FILE_SORT_ALPHA
 FileSelectParams.use_sort_invert	Reverse Sorting	Sort items descending, from highest value to lowest	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 FileSelectParams.use_filter_image	Filter Images	Show image files	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-FileSelectParams.use_filter_blender	Filter Melyth	Show .melyth files	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectParams.use_filter_melyth	Filter Melyth	Show .melyth files	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 FileSelectParams.use_filter_backup	Filter Melyth Backup Files	Show .blend1, .blend2, etc. files	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 FileSelectParams.use_filter_movie	Filter Movies	Show movie files	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 FileSelectParams.use_filter_script	Filter Script	Show script files	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
@@ -470,7 +470,7 @@ FluidDomainSettings.cache_particle_format	File Format	Select the file format to 
 FluidDomainSettings.cache_noise_format	File Format	Select the file format to be used for caching noise data	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:OPENVDB
 FluidDomainSettings.cache_type	Type	Change the cache type of the simulation	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:REPLAY
 FluidDomainSettings.cache_resumable	Resumable	Additional data will be saved so that the bake jobs can be resumed after pausing. Because more data will be written to disk it is recommended to avoid enabling this option when baking at high resolutions.	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-FluidDomainSettings.cache_directory	Cache directory	Directory that contains fluid cache files	String	DIR_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:/var/folders/6n/tk_kfn_x3xb25l9cx2nb52q40000gn/T/blender_qYME4k/cache_fluid_4b85f272
+FluidDomainSettings.cache_directory	Cache directory	Directory that contains fluid cache files	String	DIR_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:/var/folders/6n/tk_kfn_x3xb25l9cx2nb52q40000gn/T/melyth_qYME4k/cache_fluid_4b85f272
 FluidDomainSettings.is_cache_baking_data	is_cache_baking_data		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 FluidDomainSettings.has_cache_baked_data	has_cache_baked_data		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 FluidDomainSettings.is_cache_baking_noise	is_cache_baking_noise		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
@@ -749,7 +749,7 @@ GeometryNodeTree.use_wait_for_click	Wait for Click	Wait for mouse click input be
 GeometryNodeTree.is_type_grease_pencil	Grease Pencil	The node group is used for Grease Pencil	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 GeometryNodeTree.show_modifier_manage_panel	Show Manage Panel	Turn on the option to display the manage panel when creating a modifier	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
 Gizmo.properties	Properties		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Gizmo.bl_idname	bl_idname		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Gizmo.mel_idname	mel_idname		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
 Gizmo.group		Gizmo group this gizmo is a member of	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 Gizmo.color	color		Float	COLOR_GAMMA	NONE	3	0.0	3.402823466385289e38	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
 Gizmo.alpha	Alpha		Float	NONE	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
@@ -779,12 +779,12 @@ Gizmo.use_undo	Use Undo	Push an undo step after each use of the gizmo	Boolean	NO
 Gizmo.is_highlight	Highlight		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 Gizmo.is_modal	Highlight		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 Gizmo.select	Select		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-GizmoGroup.bl_idname	bl_idname		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-GizmoGroup.bl_label	bl_label		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-GizmoGroup.bl_space_type	Space Type	The space where the panel is going to be used in	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:EMPTY
-GizmoGroup.bl_region_type	Region Type	The region where the panel is going to be used in	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:WINDOW
-GizmoGroup.bl_owner_id	bl_owner_id		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-GizmoGroup.bl_options	Options	Options for this operator type	EnumFlags	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	flags:
+GizmoGroup.mel_idname	mel_idname		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GizmoGroup.mel_label	mel_label		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GizmoGroup.mel_space_type	Space Type	The space where the panel is going to be used in	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:EMPTY
+GizmoGroup.mel_region_type	Region Type	The region where the panel is going to be used in	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:WINDOW
+GizmoGroup.mel_owner_id	mel_owner_id		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GizmoGroup.mel_options	Options	Options for this operator type	EnumFlags	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	flags:
 GizmoGroup.name	Name		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
 GizmoGroup.gizmos	Gizmos	List of gizmos in the Gizmo Map	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 GpPaint.color_mode	Mode	Paint Mode	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:MATERIAL

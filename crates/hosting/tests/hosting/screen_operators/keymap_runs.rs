@@ -72,7 +72,7 @@ fn the_animation_editors_snap_toggle_flips_the_keyframing_snap() {
 
     assert!(
         toggled_tool_setting(&mut melyth, &bound("property.use_snap_anim")),
-        "Shift Tab in the Dope Sheet toggles tool_settings.use_snap_anim (blender_default.py, rna_scene.cc)"
+        "Shift Tab in the Dope Sheet toggles tool_settings.use_snap_anim (melyth_default.py, rna_scene.cc)"
     );
     assert_eq!(melyth.engine.project().tool_settings().keyframing.snap_keys, !held);
 }

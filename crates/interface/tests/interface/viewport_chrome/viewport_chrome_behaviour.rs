@@ -340,7 +340,7 @@ fn mode_dropdown_offers_the_object_modes() -> TestOutcome {
 }
 
 #[test]
-fn header_menus_open_native_menus_by_blender_id() -> TestOutcome {
+fn header_menus_open_native_menus_by_melyth_id() -> TestOutcome {
     let mut atlas = load_system_atlas()?;
     let mut region = laid_out_region(&mut atlas);
 

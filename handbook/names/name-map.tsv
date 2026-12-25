@@ -1,87 +1,165 @@
-reference name	Melyth name	uses	files
-blender	melyth	256487	323
-Blender	Melyth	475	17
-BLENDER_EEVEE	MELYTH_EEVEE	394	13
-blender_header_menus	melyth_header_menus	362	8
-blender_keymap_table	melyth_keymap_table	345	3
-BLENDER_WORKBENCH	MELYTH_WORKBENCH	321	7
-BLENDER_RENDER	MELYTH_RENDER	309	5
-gltf2_blender_ui	gltf2_melyth_ui	61	7
-BLENDER	MELYTH	55	5
-TOPBAR_MT_blender	TOPBAR_MT_melyth	52	17
-blender_menus	melyth_menus	51	2
-TOPBAR_MT_blender_system	TOPBAR_MT_melyth_system	46	11
-BLENDER_ORIGINAL	MELYTH_ORIGINAL	42	8
-blendermcp	melythmcp	42	4
-BlenderKeymap	MelythKeymap	32	7
-blender_keymap	melyth_keymap	30	2
-blender_default	melyth_default	28	8
-blender_tool_tables	melyth_tool_tables	26	10
-blender_panels	melyth_panels	23	2
-use_filter_blender	use_filter_melyth	21	11
-quit_blender	quit_melyth	20	12
-BlenderPanelContext	MelythPanelContext	18	2
-BlenderMenus	MelythMenus	14	3
-blender_keymap_tables	melyth_keymap_tables	13	2
-filter_blender	filter_melyth	11	3
-BlenderPanelsView	MelythPanelsView	9	1
-blenderFile	melythFile	8	4
-i18n_updatetranslation_blender_repo	i18n_updatetranslation_melyth_repo	8	7
-BlenderPanel	MelythPanel	7	2
-BlenderRNA	MelythRNA	7	4
-BlenderMenu	MelythMenu	6	2
-Blender_Light	Melyth_Light	6	4
-BlenderMenuContents	MelythMenuContents	5	1
-is_blender_icon_name	is_melyth_icon_name	5	4
-wm_exit_blender_exec	wm_exit_melyth_exec	5	4
-wm_exit_blender_invoke	wm_exit_melyth_invoke	5	4
-BlenderPanelState	MelythPanelState	4	1
-BlenderPanels	MelythPanels	4	3
-Blender_27x	Melyth_27x	4	2
-WorkspaceBlender	WorkspaceMelyth	4	1
-blender_mcp	melyth_mcp	4	2
-BlenderFile	MelythFile	3	2
-FILE_TYPE_BLENDERLIB	FILE_TYPE_MELYTHLIB	3	3
-blender_qYME4k	melyth_qYME4k	3	3
-BLENDER_TO_MELYTH_AXES	MELYTH_TO_MELYTH_AXES	2	1
-BlenderMenuChoice	MelythMenuChoice	2	1
-BlenderPanelHeader	MelythPanelHeader	2	1
-FILE_TYPE_BLENDER	FILE_TYPE_MELYTH	2	2
-WM_OT_quit_blender	WM_OT_quit_melyth	2	1
-author_blender_name	author_melyth_name	2	2
-blender_named	melyth_named	2	1
-blender_org	melyth_org	2	1
-engine_operator_connection_operator_consts_blendermcp_operators	engine_operator_connection_operator_consts_melythmcp_operators	2	1
-rna_BlenderRNA_structs_begin	rna_MelythRNA_structs_begin	2	2
-BKE_tracking_camera_to_blender	BKE_tracking_camera_to_melyth	1	1
-BLENDERMCP_CHECK_ADDON_UPDATE	MELYTHMCP_CHECK_ADDON_UPDATE	1	1
-BLENDERMCP_OPEN_TERMS	MELYTHMCP_OPEN_TERMS	1	1
-BLENDERMCP_PREMIUM_ACTIVATE	MELYTHMCP_PREMIUM_ACTIVATE	1	1
-BLENDERMCP_PREMIUM_DEACTIVATE	MELYTHMCP_PREMIUM_DEACTIVATE	1	1
-BLENDERMCP_PREMIUM_OPEN_ACCOUNT	MELYTHMCP_PREMIUM_OPEN_ACCOUNT	1	1
-BLENDERMCP_PREMIUM_REFRESH	MELYTHMCP_PREMIUM_REFRESH	1	1
-BLENDERMCP_SET_HYPER3D_FREE_TRIAL_API_KEY	MELYTHMCP_SET_HYPER3D_FREE_TRIAL_API_KEY	1	1
-BLENDERMCP_START_SERVER	MELYTHMCP_START_SERVER	1	1
-BLENDERMCP_STOP_SERVER	MELYTHMCP_STOP_SERVER	1	1
-BLENDERMCP_UPDATE_ADDON	MELYTHMCP_UPDATE_ADDON	1	1
-BLENDER_DARK	MELYTH_DARK	1	1
-BLENDER_LIGHT	MELYTH_LIGHT	1	1
-BlenderControl	MelythControl	1	1
-BlenderMenuItem	MelythMenuItem	1	1
-BlenderPanelContextMelythSignatures	MelythPanelContextMelythSignatures	1	1
-BlenderPanelRow	MelythPanelRow	1	1
-BlenderPanelsEditorsNodeOptionsToSequencerProxy	MelythPanelsEditorsNodeOptionsToSequencerProxy	1	1
-BlenderPanelsPropertiesCamera	MelythPanelsPropertiesCamera	1	1
-Blender_Dark	Melyth_Dark	1	1
-UI_I18N_UPDATETRANSLATION_BLENDER_REPO	UI_I18N_UPDATETRANSLATION_MELYTH_REPO	1	1
-WM_QUIT_BLENDER	WM_QUIT_MELYTH	1	1
-blender_axes	melyth_axes	1	1
-blender_icons_geom	melyth_icons_geom	1	1
-blender_manifest	melyth_manifest	1	1
-blender_repo	melyth_repo	1	1
-every_drawn_icon_is_a_listed_blender_icon	every_drawn_icon_is_a_listed_melyth_icon	1	1
-every_icon_is_a_listed_blender_icon	every_icon_is_a_listed_melyth_icon	1	1
-header_menus_open_native_menus_by_blender_id	header_menus_open_native_menus_by_melyth_id	1	1
-hint_tokens_become_blender_icons_or_keys	hint_tokens_become_melyth_icons_or_keys	1	1
-linestyle_blender_eevee	linestyle_melyth_eevee	1	1
-po_path_blender	po_path_melyth	1	1
+reference name	Melyth name	state	uses	files
+blender	melyth	changed, except in engine names, links and file paths	256487	323
+bl_ui	mel_ui	changed	38640	91
+bl_operators	mel_operators	changed	2040	40
+Blender	Melyth	changed, except in engine names, links and file paths	475	17
+BLENDER_EEVEE	MELYTH_EEVEE	waits for the engine	394	13
+blender_header_menus	melyth_header_menus	changed	362	8
+blender_keymap_table	melyth_keymap_table	changed	345	3
+BLENDER_WORKBENCH	MELYTH_WORKBENCH	waits for the engine	321	7
+BLENDER_RENDER	MELYTH_RENDER	waits for the engine	309	5
+bl_pkg	mel_pkg	changed	215	9
+bl_extension_ops	mel_extension_ops	changed	156	6
+bl_idname	mel_idname	changed	139	36
+bl_label	mel_label	outside name, kept	75	29
+bl_description	mel_description	changed	73	23
+gltf2_blender_ui	gltf2_melyth_ui	changed	61	7
+BLENDER	MELYTH	changed, except in engine names, links and file paths	55	5
+TOPBAR_MT_blender	TOPBAR_MT_melyth	waits for the engine	52	17
+blender_menus	melyth_menus	changed	51	2
+TOPBAR_MT_blender_system	TOPBAR_MT_melyth_system	waits for the engine	46	11
+BLENDER_ORIGINAL	MELYTH_ORIGINAL	waits for the engine	42	8
+blendermcp	melythmcp	waits for the engine	42	4
+bl_extension_ui	mel_extension_ui	changed	39	5
+bl_options	mel_options	changed	39	18
+BlenderKeymap	MelythKeymap	waits for the engine	32	7
+blender_keymap	melyth_keymap	changed	30	2
+blender_default	melyth_default	changed	28	8
+bl_space_type	mel_space_type	changed	26	14
+blender_tool_tables	melyth_tool_tables	changed	26	10
+bl_translation_context	mel_translation_context	changed	25	8
+bl_owner_id	mel_owner_id	changed	23	14
+blender_panels	melyth_panels	changed	23	2
+use_filter_blender	use_filter_melyth	changed	21	11
+quit_blender	quit_melyth	waits for the engine	20	12
+BlenderPanelContext	MelythPanelContext	changed	18	2
+bl_region_type	mel_region_type	changed	17	11
+bl_icon	mel_icon	changed	16	8
+BlenderMenus	MelythMenus	changed	14	3
+bl_undo_group	mel_undo_group	changed	14	5
+bl_use_group_interface	mel_use_group_interface	changed	14	5
+blender_keymap_tables	melyth_keymap_tables	changed	13	2
+bl_category	mel_category	changed	11	6
+bl_ui_units_x	mel_ui_units_x	outside name, kept	11	7
+filter_blender	filter_melyth	waits for the engine	11	3
+bl_context	mel_context	changed	10	6
+BlExtDummyGroup	MelExtDummyGroup	changed	9	1
+BlenderPanelsView	MelythPanelsView	changed	9	1
+bl_cursor_pending	mel_cursor_pending	changed	9	5
+bl_info	mel_info	changed	9	1
+bl_order	mel_order	changed	9	5
+bl_parent_id	mel_parent_id	changed	8	6
+blenderFile	melythFile	waits for the engine	8	4
+i18n_updatetranslation_blender_repo	i18n_updatetranslation_melyth_repo	waits for the engine	8	7
+BlenderPanel	MelythPanel	changed	7	2
+BlenderRNA	MelythRNA	changed	7	4
+bl_file_extensions	mel_file_extensions	changed	7	4
+BlenderMenu	MelythMenu	changed	6	2
+Blender_Light	Melyth_Light	outside name, kept	6	4
+bl_activate_operator	mel_activate_operator	changed	6	4
+bl_default_preview_size	mel_default_preview_size	changed	6	3
+bl_drag_operator	mel_drag_operator	changed	6	4
+bl_socket_idname	mel_socket_idname	changed	6	3
+bl_static_type	mel_static_type	changed	6	4
+bl_subtype_label	mel_subtype_label	changed	6	4
+bl_use_postprocess	mel_use_postprocess	changed	6	4
+BlenderMenuContents	MelythMenuContents	changed	5	1
+bl_export_operator	mel_export_operator	changed	5	4
+bl_height_default	mel_height_default	changed	5	4
+bl_height_max	mel_height_max	changed	5	4
+bl_height_min	mel_height_min	changed	5	4
+bl_icon_value	mel_icon_value	changed	5	4
+bl_import_operator	mel_import_operator	changed	5	4
+bl_use_custom_freestyle	mel_use_custom_freestyle	changed	5	4
+bl_use_eevee_viewport	mel_use_eevee_viewport	changed	5	4
+bl_use_gpu_context	mel_use_gpu_context	changed	5	4
+bl_use_image_save	mel_use_image_save	changed	5	4
+bl_use_materialx	mel_use_materialx	changed	5	4
+bl_use_preview	mel_use_preview	changed	5	4
+bl_use_shading_nodes_custom	mel_use_shading_nodes_custom	changed	5	4
+bl_use_spherical_stereo	mel_use_spherical_stereo	changed	5	4
+bl_use_stereo_viewport	mel_use_stereo_viewport	changed	5	4
+bl_width_default	mel_width_default	changed	5	4
+bl_width_max	mel_width_max	changed	5	4
+bl_width_min	mel_width_min	changed	5	4
+is_blender_icon_name	is_melyth_icon_name	changed	5	4
+wm_exit_blender_exec	wm_exit_melyth_exec	changed	5	4
+wm_exit_blender_invoke	wm_exit_melyth_invoke	changed	5	4
+BlenderPanelState	MelythPanelState	changed	4	1
+BlenderPanels	MelythPanels	changed	4	3
+Blender_27x	Melyth_27x	waits for the engine	4	2
+WorkspaceBlender	WorkspaceReference	changed	4	1
+bl_rna	mel_rna	outside name, kept	4	1
+blender_mcp	melyth_mcp	changed	4	2
+rna_Operator_bl_description_get	rna_Operator_mel_description_get	changed	4	2
+rna_Operator_bl_description_length	rna_Operator_mel_description_length	changed	4	2
+rna_Operator_bl_translation_context_get	rna_Operator_mel_translation_context_get	changed	4	2
+rna_Operator_bl_translation_context_length	rna_Operator_mel_translation_context_length	changed	4	2
+rna_Operator_bl_undo_group_get	rna_Operator_mel_undo_group_get	changed	4	2
+rna_Operator_bl_undo_group_length	rna_Operator_mel_undo_group_length	changed	4	2
+BlenderFile	MelythFile	waits for the engine	3	2
+FILE_TYPE_BLENDERLIB	FILE_TYPE_MELYTHLIB	changed	3	3
+blender_qYME4k	melyth_qYME4k	changed	3	3
+BLENDER_TO_MELYTH_AXES	SOURCE_TO_MELYTH_AXES	changed	2	1
+BlenderMenuChoice	MelythMenuChoice	changed	2	1
+BlenderPanelHeader	MelythPanelHeader	changed	2	1
+FILE_TYPE_BLENDER	FILE_TYPE_MELYTH	changed	2	2
+WM_OT_quit_blender	WM_OT_quit_melyth	waits for the engine	2	1
+author_blender_name	author_melyth_name	waits for the engine	2	2
+blender_named	melyth_named	waits for the engine	2	1
+blender_org	melyth_org	changed	2	1
+engine_operator_connection_operator_consts_blendermcp_operators	engine_operator_connection_operator_consts_melythmcp_operators	changed	2	1
+rna_BlenderRNA_structs_begin	rna_MelythRNA_structs_begin	changed	2	2
+rna_NodeSocket_bl_idname_get	rna_NodeSocket_mel_idname_get	changed	2	2
+rna_NodeSocket_bl_idname_length	rna_NodeSocket_mel_idname_length	changed	2	2
+rna_NodeSocket_bl_label_get	rna_NodeSocket_mel_label_get	changed	2	2
+rna_NodeSocket_bl_label_length	rna_NodeSocket_mel_label_length	changed	2	2
+rna_NodeSocket_bl_subtype_label_get	rna_NodeSocket_mel_subtype_label_get	changed	2	2
+rna_NodeSocket_bl_subtype_label_length	rna_NodeSocket_mel_subtype_label_length	changed	2	2
+rna_NodeTree_bl_description_get	rna_NodeTree_mel_description_get	changed	2	2
+rna_NodeTree_bl_description_length	rna_NodeTree_mel_description_length	changed	2	2
+rna_NodeTree_bl_idname_get	rna_NodeTree_mel_idname_get	changed	2	2
+rna_NodeTree_bl_idname_length	rna_NodeTree_mel_idname_length	changed	2	2
+rna_NodeTree_bl_label_get	rna_NodeTree_mel_label_get	changed	2	2
+rna_NodeTree_bl_label_length	rna_NodeTree_mel_label_length	changed	2	2
+rna_Node_bl_description_get	rna_Node_mel_description_get	changed	2	2
+rna_Node_bl_description_length	rna_Node_mel_description_length	changed	2	2
+rna_Node_bl_idname_get	rna_Node_mel_idname_get	changed	2	2
+rna_Node_bl_idname_length	rna_Node_mel_idname_length	changed	2	2
+rna_Node_bl_label_get	rna_Node_mel_label_get	changed	2	2
+rna_Node_bl_label_length	rna_Node_mel_label_length	changed	2	2
+BKE_tracking_camera_to_blender	BKE_tracking_camera_to_melyth	changed	1	1
+BLENDERMCP_CHECK_ADDON_UPDATE	MELYTHMCP_CHECK_ADDON_UPDATE	waits for the engine	1	1
+BLENDERMCP_OPEN_TERMS	MELYTHMCP_OPEN_TERMS	waits for the engine	1	1
+BLENDERMCP_PREMIUM_ACTIVATE	MELYTHMCP_PREMIUM_ACTIVATE	waits for the engine	1	1
+BLENDERMCP_PREMIUM_DEACTIVATE	MELYTHMCP_PREMIUM_DEACTIVATE	waits for the engine	1	1
+BLENDERMCP_PREMIUM_OPEN_ACCOUNT	MELYTHMCP_PREMIUM_OPEN_ACCOUNT	waits for the engine	1	1
+BLENDERMCP_PREMIUM_REFRESH	MELYTHMCP_PREMIUM_REFRESH	waits for the engine	1	1
+BLENDERMCP_SET_HYPER3D_FREE_TRIAL_API_KEY	MELYTHMCP_SET_HYPER3D_FREE_TRIAL_API_KEY	waits for the engine	1	1
+BLENDERMCP_START_SERVER	MELYTHMCP_START_SERVER	waits for the engine	1	1
+BLENDERMCP_STOP_SERVER	MELYTHMCP_STOP_SERVER	waits for the engine	1	1
+BLENDERMCP_UPDATE_ADDON	MELYTHMCP_UPDATE_ADDON	waits for the engine	1	1
+BLENDER_DARK	MELYTH_DARK	changed	1	1
+BLENDER_LIGHT	MELYTH_LIGHT	changed	1	1
+BlenderControl	MelythControl	changed	1	1
+BlenderMenuItem	MelythMenuItem	changed	1	1
+BlenderPanelContextMelythSignatures	MelythPanelContextMelythSignatures	changed	1	1
+BlenderPanelRow	MelythPanelRow	changed	1	1
+BlenderPanelsEditorsNodeOptionsToSequencerProxy	MelythPanelsEditorsNodeOptionsToSequencerProxy	changed	1	1
+BlenderPanelsPropertiesCamera	MelythPanelsPropertiesCamera	changed	1	1
+Blender_Dark	Melyth_Dark	outside name, kept	1	1
+UI_I18N_UPDATETRANSLATION_BLENDER_REPO	UI_I18N_UPDATETRANSLATION_MELYTH_REPO	waits for the engine	1	1
+WM_QUIT_BLENDER	WM_QUIT_MELYTH	waits for the engine	1	1
+bl_extension_notify	mel_extension_notify	changed	1	1
+bl_keymap_utils	mel_keymap_utils	changed	1	1
+bl_property	mel_property	changed	1	1
+blender_axes	melyth_axes	waits for the engine	1	1
+blender_icons_geom	melyth_icons_geom	changed	1	1
+blender_manifest	melyth_manifest	outside name, kept	1	1
+blender_repo	melyth_repo	changed	1	1
+every_drawn_icon_is_a_listed_blender_icon	every_drawn_icon_is_a_listed_melyth_icon	changed	1	1
+every_icon_is_a_listed_blender_icon	every_icon_is_a_listed_melyth_icon	changed	1	1
+header_menus_open_native_menus_by_blender_id	header_menus_open_native_menus_by_melyth_id	changed	1	1
+hint_tokens_become_blender_icons_or_keys	hint_tokens_become_melyth_icons_or_keys	changed	1	1
+linestyle_blender_eevee	linestyle_melyth_eevee	waits for the engine	1	1
+po_path_blender	po_path_melyth	changed	1	1

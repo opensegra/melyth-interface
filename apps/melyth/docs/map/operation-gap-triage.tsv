@@ -14,183 +14,183 @@ armature.rigify_encode_metarig_sample	python-addon-deferred	the Rigify add-on (s
 armature.rigify_upgrade_layers	python-addon-deferred	the Rigify add-on (scripts/addons_core/rigify)	scripts/addons_core/rigify/ui.py
 armature.rigify_use_standard_colors	python-addon-deferred	the Rigify add-on (scripts/addons_core/rigify)	scripts/addons_core/rigify/ui.py
 armature.rigify_validate_layers	python-addon-deferred	the Rigify add-on (scripts/addons_core/rigify)	scripts/addons_core/rigify/ui.py
-blendermcp.check_addon_update	python-addon-deferred	an external add-on; ../blender holds no code for it	-
-blendermcp.open_terms	python-addon-deferred	an external add-on; ../blender holds no code for it	-
-blendermcp.premium_activate	python-addon-deferred	an external add-on; ../blender holds no code for it	-
-blendermcp.premium_deactivate	python-addon-deferred	an external add-on; ../blender holds no code for it	-
-blendermcp.premium_open_account	python-addon-deferred	an external add-on; ../blender holds no code for it	-
-blendermcp.premium_refresh	python-addon-deferred	an external add-on; ../blender holds no code for it	-
-blendermcp.set_hyper3d_free_trial_api_key	python-addon-deferred	an external add-on; ../blender holds no code for it	-
-blendermcp.start_server	python-addon-deferred	an external add-on; ../blender holds no code for it	-
-blendermcp.stop_server	python-addon-deferred	an external add-on; ../blender holds no code for it	-
-blendermcp.update_addon	python-addon-deferred	an external add-on; ../blender holds no code for it	-
-camera.preset_add	python-addon-deferred	a preset adder the Python preset class factory registers	scripts/startup/bl_operators/presets.py
-camera.safe_areas_preset_add	python-addon-deferred	a preset adder the Python preset class factory registers	scripts/startup/bl_operators/presets.py
-cloth.preset_add	python-addon-deferred	a preset adder the Python preset class factory registers	scripts/startup/bl_operators/presets.py
+blendermcp.check_addon_update	python-addon-deferred	an external add-on; ../melyth holds no code for it	-
+blendermcp.open_terms	python-addon-deferred	an external add-on; ../melyth holds no code for it	-
+blendermcp.premium_activate	python-addon-deferred	an external add-on; ../melyth holds no code for it	-
+blendermcp.premium_deactivate	python-addon-deferred	an external add-on; ../melyth holds no code for it	-
+blendermcp.premium_open_account	python-addon-deferred	an external add-on; ../melyth holds no code for it	-
+blendermcp.premium_refresh	python-addon-deferred	an external add-on; ../melyth holds no code for it	-
+blendermcp.set_hyper3d_free_trial_api_key	python-addon-deferred	an external add-on; ../melyth holds no code for it	-
+blendermcp.start_server	python-addon-deferred	an external add-on; ../melyth holds no code for it	-
+blendermcp.stop_server	python-addon-deferred	an external add-on; ../melyth holds no code for it	-
+blendermcp.update_addon	python-addon-deferred	an external add-on; ../melyth holds no code for it	-
+camera.preset_add	python-addon-deferred	a preset adder the Python preset class factory registers	scripts/startup/mel_operators/presets.py
+camera.safe_areas_preset_add	python-addon-deferred	a preset adder the Python preset class factory registers	scripts/startup/mel_operators/presets.py
+cloth.preset_add	python-addon-deferred	a preset adder the Python preset class factory registers	scripts/startup/mel_operators/presets.py
 export_scene.fbx	python-addon-deferred	defined by an add-on bundled with the reference's scripts	scripts/addons_core/io_scene_fbx/__init__.py
 export_scene.gltf	python-addon-deferred	an exporter add-on of the reference's scripts	-
-extensions.package_disable	python-addon-deferred	the extension manager add-on (scripts/addons_core/bl_pkg)	scripts/addons_core/bl_pkg/bl_extension_ops.py
-extensions.package_install	python-addon-deferred	the extension manager add-on (scripts/addons_core/bl_pkg)	scripts/addons_core/bl_pkg/bl_extension_ops.py
-extensions.package_install_files	python-addon-deferred	the extension manager add-on (scripts/addons_core/bl_pkg)	scripts/addons_core/bl_pkg/bl_extension_ops.py
-extensions.package_install_marked	python-addon-deferred	the extension manager add-on (scripts/addons_core/bl_pkg)	scripts/addons_core/bl_pkg/bl_extension_ops.py
-extensions.package_mark_clear	python-addon-deferred	the extension manager add-on (scripts/addons_core/bl_pkg)	scripts/addons_core/bl_pkg/bl_extension_ops.py
-extensions.package_mark_clear_all	python-addon-deferred	the extension manager add-on (scripts/addons_core/bl_pkg)	scripts/addons_core/bl_pkg/bl_extension_ops.py
-extensions.package_mark_set	python-addon-deferred	the extension manager add-on (scripts/addons_core/bl_pkg)	scripts/addons_core/bl_pkg/bl_extension_ops.py
-extensions.package_mark_set_all	python-addon-deferred	the extension manager add-on (scripts/addons_core/bl_pkg)	scripts/addons_core/bl_pkg/bl_extension_ops.py
-extensions.package_obsolete_marked	python-addon-deferred	the extension manager add-on (scripts/addons_core/bl_pkg)	scripts/addons_core/bl_pkg/bl_extension_ops.py
-extensions.package_show_clear	python-addon-deferred	the extension manager add-on (scripts/addons_core/bl_pkg)	scripts/addons_core/bl_pkg/bl_extension_ops.py
-extensions.package_show_set	python-addon-deferred	the extension manager add-on (scripts/addons_core/bl_pkg)	scripts/addons_core/bl_pkg/bl_extension_ops.py
-extensions.package_show_settings	python-addon-deferred	the extension manager add-on (scripts/addons_core/bl_pkg)	scripts/addons_core/bl_pkg/bl_extension_ops.py
-extensions.package_theme_disable	python-addon-deferred	the extension manager add-on (scripts/addons_core/bl_pkg)	scripts/addons_core/bl_pkg/bl_extension_ops.py
-extensions.package_theme_enable	python-addon-deferred	the extension manager add-on (scripts/addons_core/bl_pkg)	scripts/addons_core/bl_pkg/bl_extension_ops.py
-extensions.package_uninstall	python-addon-deferred	the extension manager add-on (scripts/addons_core/bl_pkg)	scripts/addons_core/bl_pkg/bl_extension_ops.py
-extensions.package_uninstall_marked	python-addon-deferred	the extension manager add-on (scripts/addons_core/bl_pkg)	scripts/addons_core/bl_pkg/bl_extension_ops.py
-extensions.package_uninstall_system	python-addon-deferred	the extension manager add-on (scripts/addons_core/bl_pkg)	scripts/addons_core/bl_pkg/bl_extension_ops.py
-extensions.package_upgrade_all	python-addon-deferred	the extension manager add-on (scripts/addons_core/bl_pkg)	scripts/addons_core/bl_pkg/bl_extension_ops.py
-extensions.repo_enable_from_drop	python-addon-deferred	the extension manager add-on (scripts/addons_core/bl_pkg)	scripts/addons_core/bl_pkg/bl_extension_ops.py
-extensions.repo_lock_all	python-addon-deferred	the extension manager add-on (scripts/addons_core/bl_pkg)	scripts/addons_core/bl_pkg/bl_extension_ops.py
-extensions.repo_refresh_all	python-addon-deferred	the extension manager add-on (scripts/addons_core/bl_pkg)	scripts/addons_core/bl_pkg/bl_extension_ops.py
-extensions.repo_sync	python-addon-deferred	the extension manager add-on (scripts/addons_core/bl_pkg)	scripts/addons_core/bl_pkg/bl_extension_ops.py
-extensions.repo_sync_all	python-addon-deferred	the extension manager add-on (scripts/addons_core/bl_pkg)	scripts/addons_core/bl_pkg/bl_extension_ops.py
-extensions.repo_unlock	python-addon-deferred	the extension manager add-on (scripts/addons_core/bl_pkg)	scripts/addons_core/bl_pkg/bl_extension_ops.py
-extensions.repo_unlock_all	python-addon-deferred	the extension manager add-on (scripts/addons_core/bl_pkg)	scripts/addons_core/bl_pkg/bl_extension_ops.py
-extensions.userpref_allow_online	python-addon-deferred	the extension manager add-on (scripts/addons_core/bl_pkg)	scripts/addons_core/bl_pkg/bl_extension_ops.py
+extensions.package_disable	python-addon-deferred	the extension manager add-on (scripts/addons_core/mel_pkg)	scripts/addons_core/mel_pkg/mel_extension_ops.py
+extensions.package_install	python-addon-deferred	the extension manager add-on (scripts/addons_core/mel_pkg)	scripts/addons_core/mel_pkg/mel_extension_ops.py
+extensions.package_install_files	python-addon-deferred	the extension manager add-on (scripts/addons_core/mel_pkg)	scripts/addons_core/mel_pkg/mel_extension_ops.py
+extensions.package_install_marked	python-addon-deferred	the extension manager add-on (scripts/addons_core/mel_pkg)	scripts/addons_core/mel_pkg/mel_extension_ops.py
+extensions.package_mark_clear	python-addon-deferred	the extension manager add-on (scripts/addons_core/mel_pkg)	scripts/addons_core/mel_pkg/mel_extension_ops.py
+extensions.package_mark_clear_all	python-addon-deferred	the extension manager add-on (scripts/addons_core/mel_pkg)	scripts/addons_core/mel_pkg/mel_extension_ops.py
+extensions.package_mark_set	python-addon-deferred	the extension manager add-on (scripts/addons_core/mel_pkg)	scripts/addons_core/mel_pkg/mel_extension_ops.py
+extensions.package_mark_set_all	python-addon-deferred	the extension manager add-on (scripts/addons_core/mel_pkg)	scripts/addons_core/mel_pkg/mel_extension_ops.py
+extensions.package_obsolete_marked	python-addon-deferred	the extension manager add-on (scripts/addons_core/mel_pkg)	scripts/addons_core/mel_pkg/mel_extension_ops.py
+extensions.package_show_clear	python-addon-deferred	the extension manager add-on (scripts/addons_core/mel_pkg)	scripts/addons_core/mel_pkg/mel_extension_ops.py
+extensions.package_show_set	python-addon-deferred	the extension manager add-on (scripts/addons_core/mel_pkg)	scripts/addons_core/mel_pkg/mel_extension_ops.py
+extensions.package_show_settings	python-addon-deferred	the extension manager add-on (scripts/addons_core/mel_pkg)	scripts/addons_core/mel_pkg/mel_extension_ops.py
+extensions.package_theme_disable	python-addon-deferred	the extension manager add-on (scripts/addons_core/mel_pkg)	scripts/addons_core/mel_pkg/mel_extension_ops.py
+extensions.package_theme_enable	python-addon-deferred	the extension manager add-on (scripts/addons_core/mel_pkg)	scripts/addons_core/mel_pkg/mel_extension_ops.py
+extensions.package_uninstall	python-addon-deferred	the extension manager add-on (scripts/addons_core/mel_pkg)	scripts/addons_core/mel_pkg/mel_extension_ops.py
+extensions.package_uninstall_marked	python-addon-deferred	the extension manager add-on (scripts/addons_core/mel_pkg)	scripts/addons_core/mel_pkg/mel_extension_ops.py
+extensions.package_uninstall_system	python-addon-deferred	the extension manager add-on (scripts/addons_core/mel_pkg)	scripts/addons_core/mel_pkg/mel_extension_ops.py
+extensions.package_upgrade_all	python-addon-deferred	the extension manager add-on (scripts/addons_core/mel_pkg)	scripts/addons_core/mel_pkg/mel_extension_ops.py
+extensions.repo_enable_from_drop	python-addon-deferred	the extension manager add-on (scripts/addons_core/mel_pkg)	scripts/addons_core/mel_pkg/mel_extension_ops.py
+extensions.repo_lock_all	python-addon-deferred	the extension manager add-on (scripts/addons_core/mel_pkg)	scripts/addons_core/mel_pkg/mel_extension_ops.py
+extensions.repo_refresh_all	python-addon-deferred	the extension manager add-on (scripts/addons_core/mel_pkg)	scripts/addons_core/mel_pkg/mel_extension_ops.py
+extensions.repo_sync	python-addon-deferred	the extension manager add-on (scripts/addons_core/mel_pkg)	scripts/addons_core/mel_pkg/mel_extension_ops.py
+extensions.repo_sync_all	python-addon-deferred	the extension manager add-on (scripts/addons_core/mel_pkg)	scripts/addons_core/mel_pkg/mel_extension_ops.py
+extensions.repo_unlock	python-addon-deferred	the extension manager add-on (scripts/addons_core/mel_pkg)	scripts/addons_core/mel_pkg/mel_extension_ops.py
+extensions.repo_unlock_all	python-addon-deferred	the extension manager add-on (scripts/addons_core/mel_pkg)	scripts/addons_core/mel_pkg/mel_extension_ops.py
+extensions.userpref_allow_online	python-addon-deferred	the extension manager add-on (scripts/addons_core/mel_pkg)	scripts/addons_core/mel_pkg/mel_extension_ops.py
 mesh.rigify_encode_mesh_widget	python-addon-deferred	the Rigify add-on (scripts/addons_core/rigify)	scripts/addons_core/rigify/ui.py
-mpfb.add_corrective_smooth	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.add_custom_rig	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.add_helpers	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.add_rigify_rig	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.add_standard_rig	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.apply_fur_operator	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.apply_hair_operator	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.apply_material_operator	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.apply_pose	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.auto_transfer_weights	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.bake_hair_operator	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.bake_shapekeys	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.basemesh_xref	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.boundingbox	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.compose_expression_load	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.compose_expression_reset	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.compose_expression_save	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.configure_lip_sync	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.convert_to_rigify	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.copy_connected_strategy	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.copy_pose	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.create_groups	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.create_human	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.create_ink	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.create_makeskin_material	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.create_maketarget_target	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.create_random_human	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.create_random_human_batch	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.create_uv_map	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.create_v2_skin	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.delete_hair_operator	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.delete_helpers	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.destroy_groups	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.enhancedsettings_apply_settings	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.export_copy	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.export_log	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.extract_makeclothes_clothes	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.eyesettings_apply_settings	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.generate_hair_cards_operator	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.generate_rigify_rig	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.genuuid	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.human_from_mhm	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.human_from_presets	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.import_makeskin_material	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.import_maketarget_ptarget	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.import_maketarget_target	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.import_makeweight_weight	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.import_uv_map	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.importer_import_body	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.importerpresets_load_importer_presets	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.importerpresets_overwrite_importer_presets	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.importerpresets_save_new_importer_presets	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.install_target	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.legacy_makeclothes_import	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.load_animation	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.load_clothes	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.load_face_shape_keys	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.load_library_clothes	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.load_library_ink	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.load_library_material	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.load_library_pose	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.load_library_proxy	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.load_library_skin	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.load_makeup_presets	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.load_mhbvh_pose	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.load_nodes	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.load_pack	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.load_partial	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.load_pose	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.load_rig	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.load_target	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.load_weights	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.make_cyclic	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.makeclothes_gendelete	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.map_mixamo	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.mark_makeclothes_clothes	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.move_bone_to_cube	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.openpose_scene_settings	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.openpose_visible_bones	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.overwrite_enhanced_settings	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.overwrite_eye_settings	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.overwrite_human_presets	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.overwrite_makeup_presets	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.prune_human	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.randomize_detail_apply_all	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.randomize_load_preset	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.randomize_overwrite_preset	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.randomize_save_new_preset	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.reapply_strategy	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.reduced_doll	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.refit_human	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.remove_helpers	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.remove_makeup	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.repeat_animation	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.replace_with_skin	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.rewrite_node_types	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.save_animation	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.save_makeweight_weight	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.save_new_enhanced_settings	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.save_new_eye_settings	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.save_new_human_presets	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.save_new_makeup_presets	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.save_nodes	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.save_openpose	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.save_pose	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.save_rig	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.save_rig_to_library	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.save_strategy_vertices	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.save_target	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.save_weights	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.set_bone_end_offset	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.set_bone_end_strategy	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.set_normalmap	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.set_roll_strategy	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.setup_hair_operator	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.setup_sculpt	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.symmetrize_maketarget_left	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.symmetrize_maketarget_right	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.symmetrize_makeweight_left	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.symmetrize_makeweight_right	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.truncate_weights	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.unload_library_clothes	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.write_alternate	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.write_composite	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.write_ink_layer	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.write_library_target	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.write_makeclothes_clothes	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.write_makeclothes_library	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.write_makeskin_material	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.write_makeskin_to_library	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.write_maketarget_ptarget	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.write_maketarget_target	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.write_material	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-mpfb.write_uv_map	python-addon-deferred	the MakeHuman add-on; ../blender holds no mpfb code, so no function can be written from the reference	-
-node.node_color_preset_add	python-addon-deferred	a preset adder the Python preset class factory registers	scripts/startup/bl_operators/presets.py
+mpfb.add_corrective_smooth	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.add_custom_rig	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.add_helpers	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.add_rigify_rig	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.add_standard_rig	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.apply_fur_operator	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.apply_hair_operator	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.apply_material_operator	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.apply_pose	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.auto_transfer_weights	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.bake_hair_operator	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.bake_shapekeys	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.basemesh_xref	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.boundingbox	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.compose_expression_load	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.compose_expression_reset	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.compose_expression_save	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.configure_lip_sync	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.convert_to_rigify	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.copy_connected_strategy	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.copy_pose	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.create_groups	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.create_human	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.create_ink	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.create_makeskin_material	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.create_maketarget_target	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.create_random_human	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.create_random_human_batch	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.create_uv_map	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.create_v2_skin	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.delete_hair_operator	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.delete_helpers	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.destroy_groups	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.enhancedsettings_apply_settings	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.export_copy	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.export_log	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.extract_makeclothes_clothes	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.eyesettings_apply_settings	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.generate_hair_cards_operator	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.generate_rigify_rig	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.genuuid	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.human_from_mhm	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.human_from_presets	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.import_makeskin_material	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.import_maketarget_ptarget	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.import_maketarget_target	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.import_makeweight_weight	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.import_uv_map	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.importer_import_body	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.importerpresets_load_importer_presets	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.importerpresets_overwrite_importer_presets	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.importerpresets_save_new_importer_presets	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.install_target	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.legacy_makeclothes_import	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.load_animation	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.load_clothes	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.load_face_shape_keys	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.load_library_clothes	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.load_library_ink	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.load_library_material	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.load_library_pose	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.load_library_proxy	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.load_library_skin	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.load_makeup_presets	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.load_mhbvh_pose	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.load_nodes	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.load_pack	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.load_partial	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.load_pose	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.load_rig	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.load_target	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.load_weights	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.make_cyclic	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.makeclothes_gendelete	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.map_mixamo	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.mark_makeclothes_clothes	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.move_bone_to_cube	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.openpose_scene_settings	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.openpose_visible_bones	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.overwrite_enhanced_settings	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.overwrite_eye_settings	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.overwrite_human_presets	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.overwrite_makeup_presets	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.prune_human	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.randomize_detail_apply_all	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.randomize_load_preset	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.randomize_overwrite_preset	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.randomize_save_new_preset	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.reapply_strategy	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.reduced_doll	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.refit_human	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.remove_helpers	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.remove_makeup	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.repeat_animation	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.replace_with_skin	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.rewrite_node_types	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.save_animation	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.save_makeweight_weight	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.save_new_enhanced_settings	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.save_new_eye_settings	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.save_new_human_presets	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.save_new_makeup_presets	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.save_nodes	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.save_openpose	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.save_pose	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.save_rig	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.save_rig_to_library	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.save_strategy_vertices	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.save_target	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.save_weights	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.set_bone_end_offset	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.set_bone_end_strategy	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.set_normalmap	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.set_roll_strategy	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.setup_hair_operator	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.setup_sculpt	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.symmetrize_maketarget_left	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.symmetrize_maketarget_right	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.symmetrize_makeweight_left	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.symmetrize_makeweight_right	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.truncate_weights	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.unload_library_clothes	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.write_alternate	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.write_composite	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.write_ink_layer	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.write_library_target	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.write_makeclothes_clothes	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.write_makeclothes_library	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.write_makeskin_material	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.write_makeskin_to_library	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.write_maketarget_ptarget	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.write_maketarget_target	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.write_material	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+mpfb.write_uv_map	python-addon-deferred	the MakeHuman add-on; ../melyth holds no mpfb code, so no function can be written from the reference	-
+node.node_color_preset_add	python-addon-deferred	a preset adder the Python preset class factory registers	scripts/startup/mel_operators/presets.py
 node.nw_add_reroutes	python-addon-deferred	defined by an add-on bundled with the reference's scripts	scripts/addons_core/node_wrangler/operators/add_reroutes.py
 node.nw_add_sequence	python-addon-deferred	a Node Wrangler operator (scripts/addons_core/node_wrangler) without an operator row	-
 node.nw_add_texture	python-addon-deferred	defined by an add-on bundled with the reference's scripts	scripts/addons_core/node_wrangler/operators/add_texture_setup.py
@@ -215,7 +215,7 @@ node.nw_save_viewer	python-addon-deferred	defined by an add-on bundled with the 
 node.nw_select_parent_child	python-addon-deferred	defined by an add-on bundled with the reference's scripts	scripts/addons_core/node_wrangler/operators/select_hierarchy.py
 object.rigify_action_create	python-addon-deferred	the Rigify add-on (scripts/addons_core/rigify)	scripts/addons_core/rigify/operators/action_layers.py
 object.rigify_jump_to_action_slot	python-addon-deferred	the Rigify add-on (scripts/addons_core/rigify)	scripts/addons_core/rigify/operators/action_layers.py
-particle.hair_dynamics_preset_add	python-addon-deferred	a preset adder the Python preset class factory registers	scripts/startup/bl_operators/presets.py
+particle.hair_dynamics_preset_add	python-addon-deferred	a preset adder the Python preset class factory registers	scripts/startup/mel_operators/presets.py
 pose.rigify_arm_fk2ik	python-addon-deferred	the Rigify add-on (scripts/addons_core/rigify)	-
 pose.rigify_arm_fk2ik_	python-addon-deferred	the Rigify add-on (scripts/addons_core/rigify)	scripts/addons_core/rigify/rig_ui_template.py
 pose.rigify_arm_ik2fk	python-addon-deferred	the Rigify add-on (scripts/addons_core/rigify)	-
@@ -264,13 +264,13 @@ pose.rigify_switch_parent_bake	python-addon-deferred	the Rigify add-on (scripts/
 pose.rigify_switch_parent_bake_	python-addon-deferred	the Rigify add-on (scripts/addons_core/rigify)	scripts/addons_core/rigify/utils/switch_parent.py
 pose.rigify_upgrade_face	python-addon-deferred	the Rigify add-on (scripts/addons_core/rigify)	scripts/addons_core/rigify/operators/upgrade_face.py
 pose.rigify_upgrade_types	python-addon-deferred	the Rigify add-on (scripts/addons_core/rigify)	scripts/addons_core/rigify/ui.py
-render.color_management_white_balance_preset_add	python-addon-deferred	a preset adder the Python preset class factory registers	scripts/startup/bl_operators/presets.py
+render.color_management_white_balance_preset_add	python-addon-deferred	a preset adder the Python preset class factory registers	scripts/startup/mel_operators/presets.py
 render.cycles_integrator_preset_add	python-addon-deferred	a preset adder the Python preset class factory registers	-
 render.cycles_performance_preset_add	python-addon-deferred	a preset adder the Python preset class factory registers	-
 render.cycles_sampling_preset_add	python-addon-deferred	a preset adder the Python preset class factory registers	-
 render.cycles_viewport_sampling_preset_add	python-addon-deferred	a preset adder the Python preset class factory registers	-
-render.eevee_raytracing_preset_add	python-addon-deferred	a preset adder the Python preset class factory registers	scripts/startup/bl_operators/presets.py
-render.preset_add	python-addon-deferred	a preset adder the Python preset class factory registers	scripts/startup/bl_operators/presets.py
+render.eevee_raytracing_preset_add	python-addon-deferred	a preset adder the Python preset class factory registers	scripts/startup/mel_operators/presets.py
+render.preset_add	python-addon-deferred	a preset adder the Python preset class factory registers	scripts/startup/mel_operators/presets.py
 rigify.clear_animation	python-addon-deferred	the Rigify add-on (scripts/addons_core/rigify)	scripts/addons_core/rigify/ui.py
 rigify.fk2ik	python-addon-deferred	the Rigify add-on (scripts/addons_core/rigify)	scripts/addons_core/rigify/ui.py
 rigify.get_frame_range	python-addon-deferred	the Rigify add-on (scripts/addons_core/rigify)	scripts/addons_core/rigify/utils/animation.py
@@ -278,18 +278,18 @@ rigify.ik2fk	python-addon-deferred	the Rigify add-on (scripts/addons_core/rigify
 rigify.rotation_pole	python-addon-deferred	the Rigify add-on (scripts/addons_core/rigify)	scripts/addons_core/rigify/ui.py
 rigify.transfer_fk_to_ik	python-addon-deferred	the Rigify add-on (scripts/addons_core/rigify)	scripts/addons_core/rigify/ui.py
 rigify.transfer_ik_to_fk	python-addon-deferred	the Rigify add-on (scripts/addons_core/rigify)	scripts/addons_core/rigify/ui.py
-scene.gltf2_animation_apply	python-addon-deferred	defined by an add-on bundled with the reference's scripts	scripts/addons_core/io_scene_gltf2/blender/com/gltf2_blender_ui.py
-scene.gltf2_assign_as_original	python-addon-deferred	defined by an add-on bundled with the reference's scripts	scripts/addons_core/io_scene_gltf2/blender/com/gltf2_blender_ui.py
-scene.gltf2_assign_to_variant	python-addon-deferred	defined by an add-on bundled with the reference's scripts	scripts/addons_core/io_scene_gltf2/blender/com/gltf2_blender_ui.py
-scene.gltf2_display_variant	python-addon-deferred	defined by an add-on bundled with the reference's scripts	scripts/addons_core/io_scene_gltf2/blender/com/gltf2_blender_ui.py
-scene.gltf2_material_to_variant	python-addon-deferred	defined by an add-on bundled with the reference's scripts	scripts/addons_core/io_scene_gltf2/blender/com/gltf2_blender_ui.py
-scene.gltf2_remove_material_variant	python-addon-deferred	defined by an add-on bundled with the reference's scripts	scripts/addons_core/io_scene_gltf2/blender/com/gltf2_blender_ui.py
-scene.gltf2_reset_to_original	python-addon-deferred	defined by an add-on bundled with the reference's scripts	scripts/addons_core/io_scene_gltf2/blender/com/gltf2_blender_ui.py
-scene.gltf2_variant_add	python-addon-deferred	defined by an add-on bundled with the reference's scripts	scripts/addons_core/io_scene_gltf2/blender/com/gltf2_blender_ui.py
-scene.gltf2_variant_remove	python-addon-deferred	defined by an add-on bundled with the reference's scripts	scripts/addons_core/io_scene_gltf2/blender/com/gltf2_blender_ui.py
-scene.gltf2_variants_slot_add	python-addon-deferred	defined by an add-on bundled with the reference's scripts	scripts/addons_core/io_scene_gltf2/blender/com/gltf2_blender_ui.py
-scene.gpencil_brush_preset_add	python-addon-deferred	a preset adder the Python preset class factory registers	scripts/startup/bl_operators/presets.py
-scene.gpencil_material_preset_add	python-addon-deferred	a preset adder the Python preset class factory registers	scripts/startup/bl_operators/presets.py
+scene.gltf2_animation_apply	python-addon-deferred	defined by an add-on bundled with the reference's scripts	scripts/addons_core/io_scene_gltf2/melyth/com/gltf2_melyth_ui.py
+scene.gltf2_assign_as_original	python-addon-deferred	defined by an add-on bundled with the reference's scripts	scripts/addons_core/io_scene_gltf2/melyth/com/gltf2_melyth_ui.py
+scene.gltf2_assign_to_variant	python-addon-deferred	defined by an add-on bundled with the reference's scripts	scripts/addons_core/io_scene_gltf2/melyth/com/gltf2_melyth_ui.py
+scene.gltf2_display_variant	python-addon-deferred	defined by an add-on bundled with the reference's scripts	scripts/addons_core/io_scene_gltf2/melyth/com/gltf2_melyth_ui.py
+scene.gltf2_material_to_variant	python-addon-deferred	defined by an add-on bundled with the reference's scripts	scripts/addons_core/io_scene_gltf2/melyth/com/gltf2_melyth_ui.py
+scene.gltf2_remove_material_variant	python-addon-deferred	defined by an add-on bundled with the reference's scripts	scripts/addons_core/io_scene_gltf2/melyth/com/gltf2_melyth_ui.py
+scene.gltf2_reset_to_original	python-addon-deferred	defined by an add-on bundled with the reference's scripts	scripts/addons_core/io_scene_gltf2/melyth/com/gltf2_melyth_ui.py
+scene.gltf2_variant_add	python-addon-deferred	defined by an add-on bundled with the reference's scripts	scripts/addons_core/io_scene_gltf2/melyth/com/gltf2_melyth_ui.py
+scene.gltf2_variant_remove	python-addon-deferred	defined by an add-on bundled with the reference's scripts	scripts/addons_core/io_scene_gltf2/melyth/com/gltf2_melyth_ui.py
+scene.gltf2_variants_slot_add	python-addon-deferred	defined by an add-on bundled with the reference's scripts	scripts/addons_core/io_scene_gltf2/melyth/com/gltf2_melyth_ui.py
+scene.gpencil_brush_preset_add	python-addon-deferred	a preset adder the Python preset class factory registers	scripts/startup/mel_operators/presets.py
+scene.gpencil_material_preset_add	python-addon-deferred	a preset adder the Python preset class factory registers	scripts/startup/mel_operators/presets.py
 ui.i18n_addon_translation_export	python-addon-deferred	defined by an add-on bundled with the reference's scripts	scripts/addons_core/ui_translate/update_addon.py
 ui.i18n_addon_translation_import	python-addon-deferred	defined by an add-on bundled with the reference's scripts	scripts/addons_core/ui_translate/update_addon.py
 ui.i18n_addon_translation_update	python-addon-deferred	defined by an add-on bundled with the reference's scripts	scripts/addons_core/ui_translate/update_addon.py

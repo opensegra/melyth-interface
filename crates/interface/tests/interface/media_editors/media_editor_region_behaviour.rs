@@ -277,13 +277,13 @@ fn pressing_a_strip_selects_it_and_a_background_click_deselects_every_strip() ->
         clicked,
         vec![MediaEditorOperator::SelectStrip { strip: "7".to_owned(), extend: false }],
         "a click runs sequencer.select with deselect_all, as the Sequencer keymap's leftmouse.click row does \
-         (scripts/presets/keyconfig/keymap_data/blender_default.py:3116, sequencer_select.cc:1393)"
+         (scripts/presets/keyconfig/keymap_data/melyth_default.py:3116, sequencer_select.cc:1393)"
     );
     assert_eq!(
         extended,
         vec![MediaEditorOperator::SelectStrip { strip: "7".to_owned(), extend: true }],
         "a shift-click runs sequencer.select with toggle, as the leftmouse.click.shift row does \
-         (blender_default.py:3116)"
+         (melyth_default.py:3116)"
     );
     assert_eq!(
         cleared,

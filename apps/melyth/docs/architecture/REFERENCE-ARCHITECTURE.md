@@ -1,6 +1,6 @@
 # The reference application's architecture, measured (2026-12-12)
 
-Figures from `python3 tools/architecture-measure/measure_reference.py apps/blender/source/blender
+Figures from `python3 tools/architecture-measure/measure_reference.py apps/melyth/source/melyth
 apps/melyth/docs/architecture/reference-measured.md` (text matches per call kind; the per-area table is in that
 file).
 
@@ -20,7 +20,7 @@ file).
 | Operators | `editors/*` + `windowmanager` | 2,192 registrations: poll, invoke, exec, modal | the engine orchestrator's named functions |
 | Window manager | `windowmanager` (54 K) | events, keymaps, operators, notifiers, files | Melyth's app loop, keymaps, interface orchestrator |
 | Interface | `editors/interface`, `editors/screen`, `space_*` | widgets, regions, 80 C panel registrations, 179 region draw callbacks | retained tree, components, panels as data |
-| Python interface | `scripts/startup/bl_ui` | 726 interface classes reading `bpy` | panels as data generated from the interface record |
+| Python interface | `scripts/startup/mel_ui` | 726 interface classes reading `bpy` | panels as data generated from the interface record |
 | Drawing | `draw` (117 K), `gpu` (68 K) | viewport and region drawing | retained renderer, viewport layer, `render*` |
 | Undo and files | `editors/undo`, `blenloader` | memfile undo, `.blend` | `project/history/action_transaction.rs`, `io*` |
 

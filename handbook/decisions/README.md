@@ -44,27 +44,27 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-128 | Areas split, close and swap as edits to the tree; layouts are saved per user, maximize is not | [app/melyth.md](app/melyth.md) |
 | D-129 | My Workspaces sit in the sidebar under the seven stages, not in toolbar tabs | [app/melyth.md](app/melyth.md) |
 | D-130 | Every command has exactly one home, and a shortcut never needs a second copy | [app/melyth.md](app/melyth.md) |
-| D-131 | The 3D view's header is Blender's, with every unbuilt entry naming when it arrives | [app/melyth.md](app/melyth.md) |
+| D-131 | The 3D view's header is Melyth's, with every unbuilt entry naming when it arrives | [app/melyth.md](app/melyth.md) |
 | D-132 | Tools live in the 3D view's tool column, a part's placement in its sidebar | [app/melyth.md](app/melyth.md) |
 | D-133 | The Outliner is the scene as a tree, and the only parts list | [app/melyth.md](app/melyth.md) |
 | D-134 | Each Reference editor mode carries its own panel in the editor's sidebar | [app/melyth.md](app/melyth.md) |
-| D-135 | Properties shows Blender's tabs for the selected part, in Blender's order | [app/melyth.md](app/melyth.md) |
+| D-135 | Properties shows Melyth's tabs for the selected part, in Melyth's order | [app/melyth.md](app/melyth.md) |
 | D-136 | A status bar under the areas, and a Timeline laid out ahead of animation | [app/melyth.md](app/melyth.md) |
 | D-137 | One design system, held by a gate | [app/melyth.md](app/melyth.md) |
 | D-138 | Every command is an operator, and ⌘K searches them | [app/melyth.md](app/melyth.md) |
 | D-139 | Every 3D area is its own view, over one GPU device | [app/melyth.md](app/melyth.md) |
 | D-140 | An area's corner splits it where you let go, or takes over its neighbour | [app/melyth.md](app/melyth.md) |
-| D-154 | Melyth's own tools stay hidden until Blender's feature set is complete | [app/melyth.md](app/melyth.md) |
+| D-154 | Melyth's own tools stay hidden until Melyth's feature set is complete | [app/melyth.md](app/melyth.md) |
 | D-156 | An area clips its editor, and the Properties tab column scrolls | [app/melyth.md](app/melyth.md) |
 | D-157 | Launch flags follow AppKit's pairing, and an open request that is not a file is ignored | [app/melyth.md](app/melyth.md) |
 | D-161 | Closing the window is quitting, and it asks before anything closes | [app/melyth.md](app/melyth.md) |
-| D-164 | Melyth's interface is built against a generated inventory of Blender's | [app/melyth.md](app/melyth.md) |
-| D-165 | Editor menus are generated from Blender's inventory and drawn by one view | [app/melyth.md](app/melyth.md) |
-| D-166 | The menu bar is Blender's top bar, generated | [app/melyth.md](app/melyth.md) |
+| D-164 | Melyth's interface is built against a generated inventory of Melyth's | [app/melyth.md](app/melyth.md) |
+| D-165 | Editor menus are generated from Melyth's inventory and drawn by one view | [app/melyth.md](app/melyth.md) |
+| D-166 | The menu bar is Melyth's top bar, generated | [app/melyth.md](app/melyth.md) |
 | D-167 | Each editor's menus are configured and generated on their own | [app/melyth.md](app/melyth.md) |
-| D-168 | The Outliner's menus are Blender's, and a row's menu acts on the selection, which right-click sets first | [app/melyth.md](app/melyth.md) |
-| D-169 | The Timeline and status bar are Blender's, and the inventory reads helpers and templates | [app/melyth.md](app/melyth.md) |
-| D-172 | Properties panels are generated from Blender's inventory, tab by tab | [app/melyth.md](app/melyth.md) |
+| D-168 | The Outliner's menus are Melyth's, and a row's menu acts on the selection, which right-click sets first | [app/melyth.md](app/melyth.md) |
+| D-169 | The Timeline and status bar are Melyth's, and the inventory reads helpers and templates | [app/melyth.md](app/melyth.md) |
+| D-172 | Properties panels are generated from Melyth's inventory, tab by tab | [app/melyth.md](app/melyth.md) |
 | D-173 | The 3D view's header and sidebar are laid out with generated panels | [app/melyth.md](app/melyth.md) |
 | D-174 | The other editor types are one `OtherEditor` enum with generated menus | [app/melyth.md](app/melyth.md) |
 | D-179 | The keymap is a generated text table, parsed once, and scoped by the editor under the pointer | [app/melyth.md](app/melyth.md) |
@@ -169,7 +169,7 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-765 | Set Color Tag's operators take their ids from the generated menu, never compose them | [app/melyth.md](app/melyth.md) |
 | D-775 | Space in an open menu searches that menu and its submenus, and the status bar says so | [app/melyth.md](app/melyth.md) |
 | D-776 | A gizmo handle grabs on a drag, not a press: a click on it selects what's under it | [app/melyth.md](app/melyth.md) |
-| D-780 | One number field: its drag is Blender's arithmetic in a pure value, its events a small AppKit view | [app/melyth.md](app/melyth.md) |
+| D-780 | One number field: its drag is Melyth's arithmetic in a pure value, its events a small AppKit view | [app/melyth.md](app/melyth.md) |
 | D-783 | Window ▸ Show Status Bar hides the bar in the shown workspace only, and the choice is saved with the layouts | [app/melyth.md](app/melyth.md) |
 | D-790 | A mouse or action-zone row is marked by the gesture that registers it, never by its operator id | [app/melyth.md](app/melyth.md) |
 | D-795 | A Properties panel's rows are the ones its draw recorded, each with the states it shows in | [app/melyth.md](app/melyth.md) |
@@ -637,7 +637,7 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-4941 | Cloth's settings reach the scene field table through its pointers, recorded from the physics probe | [app/melyth.md](app/melyth.md) |
 | D-4942 | An override's property paths are checked against the data-block's schema, because its JSON leaves defaults out | [app/melyth.md](app/melyth.md) |
 | D-4943 | A hierarchy leaf is an override that uses no other override of its hierarchy, not one that none uses | [app/melyth.md](app/melyth.md) |
-| D-4944 | Appending from a .blend splits the path at the Blender extension in the session, not in the library layer | [app/melyth.md](app/melyth.md) |
+| D-4944 | Appending from a .blend splits the path at the Melyth extension in the session, not in the library layer | [app/melyth.md](app/melyth.md) |
 | D-4945 | The packed-image fixture was re-recorded, because packing a clean generated image packs nothing | [app/melyth.md](app/melyth.md) |
 | D-4960 | The reference re-decoded the compression samples after the rename lengthened the generator string | [app/melyth.md](app/melyth.md) |
 | D-4961 | The gltfpack driver's absence is carried into the write as a typed step, not raised before it | [app/melyth.md](app/melyth.md) |
@@ -1218,7 +1218,7 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-8057 | The eight Cache settings stay one stored set in R14.12 | [crates/interface.md](crates/interface.md) |
 | D-8080 | The Asset Browser's tiles are the reference's widget-unit geometry, read from one tile metric | [crates/interface.md](crates/interface.md) |
 | D-8081 | A library chooser row and a catalogue row are places, with a depth | [crates/interface.md](crates/interface.md) |
-| D-8082 | The reference's "Blender IDs" filter row is named "Data-Blocks" | [crates/interface.md](crates/interface.md) |
+| D-8082 | The reference's "Melyth IDs" filter row is named "Data-Blocks" | [crates/interface.md](crates/interface.md) |
 | D-8083 | An unreadable library file is a warning row above the tiles | [crates/interface.md](crates/interface.md) |
 | D-8084 | The Asset Browser opens with its Source List shown | [crates/interface.md](crates/interface.md) |
 | D-8085 | The Link and Append option panels are Rust layouts, and their defaults are the app's one copy | [crates/interface.md](crates/interface.md) |
@@ -1936,3 +1936,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22401 | A long menu shows the rows chosen most at once and fades the rest in | [crates/interface.md](crates/interface.md) |
 | D-22402 | A control with no words of its own says what its action is recorded as | [crates/interface.md](crates/interface.md) |
 | D-22403 | VoiceOver reads the list of shown controls, in the words the tooltips use | [crates/interface.md](crates/interface.md) |
+| D-22404 | The interface uses Melyth's names, and one table maps each reference name to it | [crates/interface.md](crates/interface.md) |

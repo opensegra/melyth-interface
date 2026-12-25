@@ -1,382 +1,382 @@
 layer	from	edge	to	where
-evaluation	evaluation:depsgraph	builds	function:build_action	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1857
-evaluation	evaluation:depsgraph	builds	function:build_animation_images	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1804
-evaluation	evaluation:depsgraph	builds	function:build_animdata	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1611
-evaluation	evaluation:depsgraph	builds	function:build_animdata_action_targets	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1710
-evaluation	evaluation:depsgraph	builds	function:build_animdata_curves	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1628
-evaluation	evaluation:depsgraph	builds	function:build_animdata_drivers	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1774
-evaluation	evaluation:depsgraph	builds	function:build_animdata_fcurve_target	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1673
-evaluation	evaluation:depsgraph	builds	function:build_animdata_force	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1839
-evaluation	evaluation:depsgraph	builds	function:build_animdata_nlastrip_targets	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1753
-evaluation	evaluation:depsgraph	builds	function:build_armature	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2914
-evaluation	evaluation:depsgraph	builds	function:build_armature_bone_collections	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2939
-evaluation	evaluation:depsgraph	builds	function:build_armature_bones	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2930
-evaluation	evaluation:depsgraph	builds	function:build_cachefile	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3323
-evaluation	evaluation:depsgraph	builds	function:build_camera	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2947
-evaluation	evaluation:depsgraph	builds	function:build_collection	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:641
-evaluation	evaluation:depsgraph	builds	function:build_constraints	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1423
-evaluation	evaluation:depsgraph	builds	function:build_copy_on_write_relations	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3609
-evaluation	evaluation:depsgraph	builds	function:build_copy_on_write_relations	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3652
-evaluation	evaluation:depsgraph	builds	function:build_dimensions	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2254
-evaluation	evaluation:depsgraph	builds	function:build_driver	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1877
-evaluation	evaluation:depsgraph	builds	function:build_driver_data	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1899
-evaluation	evaluation:depsgraph	builds	function:build_driver_id_property	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2199
-evaluation	evaluation:depsgraph	builds	function:build_driver_relations	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_drivers.cc:145
-evaluation	evaluation:depsgraph	builds	function:build_driver_relations	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_drivers.cc:152
-evaluation	evaluation:depsgraph	builds	function:build_driver_rna_path_variable	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2142
-evaluation	evaluation:depsgraph	builds	function:build_driver_scene_camera_variable	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2117
-evaluation	evaluation:depsgraph	builds	function:build_driver_variables	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2018
-evaluation	evaluation:depsgraph	builds	function:build_freestyle_lineset	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_view_layer.cc:80
-evaluation	evaluation:depsgraph	builds	function:build_freestyle_linestyle	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3397
-evaluation	evaluation:depsgraph	builds	function:build_generic_id	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:620
-evaluation	evaluation:depsgraph	builds	function:build_id	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:518
-evaluation	evaluation:depsgraph	builds	function:build_idproperties	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:634
-evaluation	evaluation:depsgraph	builds	function:build_ik_pose	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:49
-evaluation	evaluation:depsgraph	builds	function:build_image	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3310
-evaluation	evaluation:depsgraph	builds	function:build_inter_ik_chains	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:264
-evaluation	evaluation:depsgraph	builds	function:build_layer_collections	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_view_layer.cc:38
-evaluation	evaluation:depsgraph	builds	function:build_light	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2975
-evaluation	evaluation:depsgraph	builds	function:build_light_linking_collection	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1371
-evaluation	evaluation:depsgraph	builds	function:build_lightprobe	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3428
-evaluation	evaluation:depsgraph	builds	function:build_mask	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3356
-evaluation	evaluation:depsgraph	builds	function:build_material	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3219
-evaluation	evaluation:depsgraph	builds	function:build_materials	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3254
-evaluation	evaluation:depsgraph	builds	function:build_movieclip	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3413
-evaluation	evaluation:depsgraph	builds	function:build_nested_datablock	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3622
-evaluation	evaluation:depsgraph	builds	function:build_nested_nodetree	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3633
-evaluation	evaluation:depsgraph	builds	function:build_nested_shapekey	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3644
-evaluation	evaluation:depsgraph	builds	function:build_nodetree	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3068
-evaluation	evaluation:depsgraph	builds	function:build_nodetree_socket	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3004
-evaluation	evaluation:depsgraph	builds	function:build_object	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:737
-evaluation	evaluation:depsgraph	builds	function:build_object_data	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:988
-evaluation	evaluation:depsgraph	builds	function:build_object_data_camera	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1064
-evaluation	evaluation:depsgraph	builds	function:build_object_data_empty	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2894
-evaluation	evaluation:depsgraph	builds	function:build_object_data_geometry	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2609
-evaluation	evaluation:depsgraph	builds	function:build_object_data_geometry_datablock	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2720
-evaluation	evaluation:depsgraph	builds	function:build_object_data_light	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1073
-evaluation	evaluation:depsgraph	builds	function:build_object_data_lightprobe	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1084
-evaluation	evaluation:depsgraph	builds	function:build_object_data_speaker	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1095
-evaluation	evaluation:depsgraph	builds	function:build_object_from_view_layer_base	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:877
-evaluation	evaluation:depsgraph	builds	function:build_object_instance_collection	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1309
-evaluation	evaluation:depsgraph	builds	function:build_object_layer_component_relations	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:906
-evaluation	evaluation:depsgraph	builds	function:build_object_light_linking	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1352
-evaluation	evaluation:depsgraph	builds	function:build_object_modifiers	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:931
-evaluation	evaluation:depsgraph	builds	function:build_object_parent	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1104
-evaluation	evaluation:depsgraph	builds	function:build_object_pointcache	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1229
-evaluation	evaluation:depsgraph	builds	function:build_object_shading	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1335
-evaluation	evaluation:depsgraph	builds	function:build_parameters	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2245
-evaluation	evaluation:depsgraph	builds	function:build_particle_settings	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2504
-evaluation	evaluation:depsgraph	builds	function:build_particle_system_visualization_object	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2549
-evaluation	evaluation:depsgraph	builds	function:build_particle_systems	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2395
-evaluation	evaluation:depsgraph	builds	function:build_rig	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:289
-evaluation	evaluation:depsgraph	builds	function:build_rigidbody	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2292
-evaluation	evaluation:depsgraph	builds	function:build_scene_audio	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3570
-evaluation	evaluation:depsgraph	builds	function:build_scene_camera	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_scene.cc:38
-evaluation	evaluation:depsgraph	builds	function:build_scene_compositor	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_scene.cc:71
-evaluation	evaluation:depsgraph	builds	function:build_scene_parameters	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_scene.cc:50
-evaluation	evaluation:depsgraph	builds	function:build_scene_render	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_scene.cc:20
-evaluation	evaluation:depsgraph	builds	function:build_scene_sequencer	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3546
-evaluation	evaluation:depsgraph	builds	function:build_scene_speakers	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3584
-evaluation	evaluation:depsgraph	builds	function:build_shapekeys	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2565
-evaluation	evaluation:depsgraph	builds	function:build_sound	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3462
-evaluation	evaluation:depsgraph	builds	function:build_speaker	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3442
-evaluation	evaluation:depsgraph	builds	function:build_splineik_pose	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:209
-evaluation	evaluation:depsgraph	builds	function:build_texture	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3265
-evaluation	evaluation:depsgraph	builds	function:build_vfont	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3596
-evaluation	evaluation:depsgraph	builds	function:build_view_layer	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_view_layer.cc:90
-evaluation	evaluation:depsgraph	builds	function:build_view_layer_collections	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_view_layer.cc:71
-evaluation	evaluation:depsgraph	builds	function:build_world	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2263
-evaluation	function:build_action	relation	relation:TimeSrc -> Animation	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1873
-evaluation	function:build_animation_images	relation	relation:Material Update -> Image Animation	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1826
-evaluation	function:build_animation_images	relation	relation:NTree Output -> Image Animation	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1834
-evaluation	function:build_animation_images	relation	relation:TimeSrc -> Image Animation	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1820
-evaluation	function:build_animation_images	relation	relation:World Update -> Image Animation	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1830
-evaluation	function:build_animdata	relation	relation:Animation -> Parameters	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1623
-evaluation	function:build_animdata_curves	relation	relation:Action -> Animation	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1651
-evaluation	function:build_animdata_curves	relation	relation:Eval -> Exit	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1645
-evaluation	function:build_animdata_curves	relation	relation:Init -> Eval	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1644
-evaluation	function:build_animdata_drivers	relation	relation:AnimData Before Drivers	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1795
-evaluation	function:build_animdata_drivers	relation	relation:Un-share shared data before drivers	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1799
-evaluation	function:build_animdata_fcurve_target	relation	relation:Animation -> Prop	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1692
-evaluation	function:build_animdata_fcurve_target	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1703
-evaluation	function:build_animdata_force	relation	relation:Animation -> Rigid Body	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1854
-evaluation	function:build_animdata_nlastrip_targets	relation	relation:Action -> Animation	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1763
-evaluation	function:build_cachefile	relation	relation:Datablock Animation	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3339
-evaluation	function:build_cachefile	relation	relation:Drivers -> Cache Eval	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3344
-evaluation	function:build_cachefile	relation	relation:TimeSrc -> Cache File Eval	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3352
-evaluation	function:build_camera	relation	relation:Camera DOF	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2963
-evaluation	function:build_camera	relation	relation:Camera DOF subtarget	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2969
-evaluation	function:build_collection	relation	relation:Collection Geometry	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:716
-evaluation	function:build_collection	relation	relation:Collection Geometry	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:724
-evaluation	function:build_collection	relation	relation:Collection Geometry	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:733
-evaluation	function:build_constraints	relation	relation:TimeSrc -> Animation	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1478
-evaluation	function:build_constraints	relation	relation:TimeSrc -> Animation	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1484
-evaluation	function:build_constraints	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1464
-evaluation	function:build_constraints	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1465
-evaluation	function:build_constraints	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1473
-evaluation	function:build_constraints	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1488
-evaluation	function:build_constraints	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1503
-evaluation	function:build_constraints	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1505
-evaluation	function:build_constraints	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1522
-evaluation	function:build_constraints	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1531
-evaluation	function:build_constraints	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1532
-evaluation	function:build_constraints	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1533
-evaluation	function:build_constraints	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1540
-evaluation	function:build_constraints	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1545
-evaluation	function:build_constraints	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1552
-evaluation	function:build_constraints	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1557
-evaluation	function:build_constraints	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1562
-evaluation	function:build_constraints	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1578
-evaluation	function:build_constraints	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1583
-evaluation	function:build_constraints	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1590
-evaluation	function:build_constraints	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1603
-evaluation	function:build_copy_on_write_relations	relation	relation:Fluxgate capacitor hack	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3664
-evaluation	function:build_copy_on_write_relations	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3763
-evaluation	function:build_copy_on_write_relations	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3784
-evaluation	function:build_dimensions	relation	relation:Geometry -> Dimensions	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2259
-evaluation	function:build_dimensions	relation	relation:Transform -> Dimensions	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2260
-evaluation	function:build_driver	relation	relation:TimeSrc -> Driver	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1895
-evaluation	function:build_driver_data	relation	relation:Arm Bone -> Driver -> Bone	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1964
-evaluation	function:build_driver_data	relation	relation:Driven Property -> Properties	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2000
-evaluation	function:build_driver_data	relation	relation:Driver -> Driven Property	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1977
-evaluation	function:build_driver_data	relation	relation:Drivers -> NTree Geo Preprocess	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2013
-evaluation	function:build_driver_data	relation	relation:Drivers -> NTree Output	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2009
-evaluation	function:build_driver_data	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1969
-evaluation	function:build_driver_data	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1989
-evaluation	function:build_driver_id_property	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2232
-evaluation	function:build_driver_id_property	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2241
-evaluation	function:build_driver_rna_path_variable	relation	relation:RNA Target -> Driver	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2157
-evaluation	function:build_driver_rna_path_variable	relation	relation:Target ID -> Driver	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2194
-evaluation	function:build_driver_scene_camera_variable	relation	relation:TimeSrc -> Driver Camera Ref	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2138
-evaluation	function:build_driver_variables	relation	relation:Bone Target -> Driver	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2068
-evaluation	function:build_driver_variables	relation	relation:ID -> Driver	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2104
-evaluation	function:build_driver_variables	relation	relation:Target -> Driver	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2079
-evaluation	function:build_ik_pose	relation	relation:IK Chain Parent	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:179
-evaluation	function:build_ik_pose	relation	relation:IK Chain Result	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:182
-evaluation	function:build_ik_pose	relation	relation:IK Constraint -> Init IK Tree	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:78
-evaluation	function:build_ik_pose	relation	relation:IK Solver -> Cleanup	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:82
-evaluation	function:build_ik_pose	relation	relation:IK Solver Owner	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:168
-evaluation	function:build_ik_pose	relation	relation:IK Solver Result	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:187
-evaluation	function:build_ik_pose	relation	relation:Init IK -> IK Solver	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:80
-evaluation	function:build_ik_pose	relation	relation:PoseEval Result-Bone Link	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:202
-evaluation	function:build_ik_pose	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:106
-evaluation	function:build_ik_pose	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:113
-evaluation	function:build_ik_pose	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:114
-evaluation	function:build_ik_pose	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:128
-evaluation	function:build_ik_pose	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:131
-evaluation	function:build_ik_pose	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:141
-evaluation	function:build_ik_pose	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:148
-evaluation	function:build_ik_pose	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:149
-evaluation	function:build_ik_pose	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:93
-evaluation	function:build_ik_pose	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:96
-evaluation	function:build_inter_ik_chains	relation	relation:IK Chain Overlap	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:285
-evaluation	function:build_layer_collections	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_view_layer.cc:59
-evaluation	function:build_light	relation	relation:Light Shading Parameters	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2992
-evaluation	function:build_light	relation	relation:NTree->Light Parameters	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2999
-evaluation	function:build_light_linking_collection	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1400
-evaluation	function:build_light_linking_collection	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1404
-evaluation	function:build_light_linking_collection	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1409
-evaluation	function:build_light_linking_collection	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1418
-evaluation	function:build_mask	relation	relation:Mask Animation -> Mask Eval	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3376
-evaluation	function:build_mask	relation	relation:Movie Clip -> Mask Eval	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3390
-evaluation	function:build_mask	relation	relation:TimeSrc -> Mask Animation	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3373
-evaluation	function:build_material	relation	relation:Material -> Owner Shading	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3224
-evaluation	function:build_material	relation	relation:Material's NTree	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3249
-evaluation	function:build_material	relation	relation:Material's parameters	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3242
-evaluation	function:build_nested_datablock	relation	relation:Eval Order	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3630
-evaluation	function:build_nodetree	relation	relation:Clip -> Node	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3163
-evaluation	function:build_nodetree	relation	relation:Copy-on-Eval -> Preprocess	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3088
-evaluation	function:build_nodetree	relation	relation:Group Node	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3186
-evaluation	function:build_nodetree	relation	relation:Group Node Preprocess	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3191
-evaluation	function:build_nodetree	relation	relation:Image -> Node	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3130
-evaluation	function:build_nodetree	relation	relation:Mask -> Node	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3158
-evaluation	function:build_nodetree	relation	relation:Material -> Node	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3120
-evaluation	function:build_nodetree	relation	relation:NTree Animation -> Preprocess	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3213
-evaluation	function:build_nodetree	relation	relation:NTree Shading Parameters	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3211
-evaluation	function:build_nodetree	relation	relation:Object Geometry -> Node	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3138
-evaluation	function:build_nodetree	relation	relation:Object Transform -> Node	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3135
-evaluation	function:build_nodetree	relation	relation:Texture -> Node	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3125
-evaluation	function:build_nodetree	relation	relation:TimeSrc -> Node	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3108
-evaluation	function:build_nodetree	relation	relation:VFont -> Node	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3168
-evaluation	function:build_nodetree	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3089
-evaluation	function:build_object	relation	relation:Constraint -> Transform Eval	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:817
-evaluation	function:build_object	relation	relation:Eval	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:825
-evaluation	function:build_object	relation	relation:ObBase-> Constraint Stack	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:815
-evaluation	function:build_object	relation	relation:ObConstraints -> Done	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:816
-evaluation	function:build_object	relation	relation:ObLocal -> ObParent	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:771
-evaluation	function:build_object	relation	relation:Object Visibility	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:873
-evaluation	function:build_object	relation	relation:Synchronize to Original	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:863
-evaluation	function:build_object	relation	relation:Transform Init	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:759
-evaluation	function:build_object	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:774
-evaluation	function:build_object	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:778
-evaluation	function:build_object	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:818
-evaluation	function:build_object	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:820
-evaluation	function:build_object	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:826
-evaluation	function:build_object	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:828
-evaluation	function:build_object_data	relation	relation:Shapekeys	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1052
-evaluation	function:build_object_data	relation	relation:Text on Curve own Transform	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1022
-evaluation	function:build_object_data	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1023
-evaluation	function:build_object_data_camera	relation	relation:Camera -> Object	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1070
-evaluation	function:build_object_data_empty	relation	relation:Copy-on-Eval Relation	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2901
-evaluation	function:build_object_data_empty	relation	relation:Synchronize to Original	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2911
-evaluation	function:build_object_data_empty	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2903
-evaluation	function:build_object_data_geometry	relation	relation:Animation	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2696
-evaluation	function:build_object_data_geometry	relation	relation:Copy-on-Eval Relation	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2625
-evaluation	function:build_object_data_geometry	relation	relation:Data Selection -> Object Selection	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2711
-evaluation	function:build_object_data_geometry	relation	relation:Geometry Shading -> Object Shading	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2717
-evaluation	function:build_object_data_geometry	relation	relation:Legacy particle time	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2686
-evaluation	function:build_object_data_geometry	relation	relation:Metaball Motherball	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2671
-evaluation	function:build_object_data_geometry	relation	relation:Metaball Motherball	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2672
-evaluation	function:build_object_data_geometry	relation	relation:Metaball Motherball Transform -> Geometry	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2667
-evaluation	function:build_object_data_geometry	relation	relation:Object Geometry Base Data	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2619
-evaluation	function:build_object_data_geometry	relation	relation:Object Geometry UberEval	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2659
-evaluation	function:build_object_data_geometry	relation	relation:Synchronize to Original	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2705
-evaluation	function:build_object_data_geometry	relation	relation:Time Source	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2644
-evaluation	function:build_object_data_geometry	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2627
-evaluation	function:build_object_data_geometry	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2712
-evaluation	function:build_object_data_geometry_datablock	relation	relation:Active Spline Update	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2784
-evaluation	function:build_object_data_geometry_datablock	relation	relation:Armature Parent	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2824
-evaluation	function:build_object_data_geometry_datablock	relation	relation:Bone Parent	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2823
-evaluation	function:build_object_data_geometry_datablock	relation	relation:Curve Bevel Geometry	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2758
-evaluation	function:build_object_data_geometry_datablock	relation	relation:Curve Bevel Transform	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2760
-evaluation	function:build_object_data_geometry_datablock	relation	relation:Curve Taper	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2765
-evaluation	function:build_object_data_geometry_datablock	relation	relation:Curves Object Surface	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2840
-evaluation	function:build_object_data_geometry_datablock	relation	relation:Curves Object Surface	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2843
-evaluation	function:build_object_data_geometry_datablock	relation	relation:GP Frame Change	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2800
-evaluation	function:build_object_data_geometry_datablock	relation	relation:GPencil Parent Layer	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2828
-evaluation	function:build_object_data_geometry_datablock	relation	relation:Grease Pencil Frame Change	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2864
-evaluation	function:build_object_data_geometry_datablock	relation	relation:Grease Pencil Layer Armature Parent	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2878
-evaluation	function:build_object_data_geometry_datablock	relation	relation:Grease Pencil Layer Bone Parent	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2877
-evaluation	function:build_object_data_geometry_datablock	relation	relation:Grease Pencil Layer Object Parent	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2882
-evaluation	function:build_object_data_geometry_datablock	relation	relation:Material -> GP Data	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2809
-evaluation	function:build_object_data_geometry_datablock	relation	relation:ObData Geom Eval Done	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2741
-evaluation	function:build_object_data_geometry_datablock	relation	relation:ObData Geom Params	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2745
-evaluation	function:build_object_data_geometry_datablock	relation	relation:Text on Curve Geometry	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2770
-evaluation	function:build_object_data_geometry_datablock	relation	relation:Text on Curve Transform	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2772
-evaluation	function:build_object_data_geometry_datablock	relation	relation:Volume sequence time	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2854
-evaluation	function:build_object_data_light	relation	relation:Light -> Object	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1079
-evaluation	function:build_object_data_light	relation	relation:Light -> Object Shading	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1081
-evaluation	function:build_object_data_lightprobe	relation	relation:LightProbe -> Object Shading	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1092
-evaluation	function:build_object_data_lightprobe	relation	relation:LightProbe Update	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1090
-evaluation	function:build_object_data_speaker	relation	relation:Speaker Update	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1101
-evaluation	function:build_object_from_view_layer_base	relation	relation:View Layer flags to Object	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:900
-evaluation	function:build_object_instance_collection	relation	relation:Dupligroup	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1325
-evaluation	function:build_object_instance_collection	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1328
-evaluation	function:build_object_layer_component_relations	relation	relation:Base flags flush Entry	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:922
-evaluation	function:build_object_layer_component_relations	relation	relation:Base flags flush Exit	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:923
-evaluation	function:build_object_layer_component_relations	relation	relation:Object from Layer	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:917
-evaluation	function:build_object_layer_component_relations	relation	relation:Synchronize to Original	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:928
-evaluation	function:build_object_light_linking	relation	relation:Light Linking -> Shading Done	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1361
-evaluation	function:build_object_light_linking	relation	relation:Light Linking From Layer	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1360
-evaluation	function:build_object_modifiers	relation	relation:Modifier	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:961
-evaluation	function:build_object_modifiers	relation	relation:Time Source -> Modifier	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:975
-evaluation	function:build_object_modifiers	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:944
-evaluation	function:build_object_modifiers	relation	relation:modifier stack order	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:980
-evaluation	function:build_object_modifiers	relation	relation:modifier visibility -> geometry eval	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:949
-evaluation	function:build_object_parent	relation	relation:Armature Parent	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1157
-evaluation	function:build_object_parent	relation	relation:Bone Parent	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1156
-evaluation	function:build_object_parent	relation	relation:Curve Follow Parent	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1176
-evaluation	function:build_object_parent	relation	relation:Curve Follow TFM	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1178
-evaluation	function:build_object_parent	relation	relation:Curve Parent	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1183
-evaluation	function:build_object_parent	relation	relation:Lattice Deform Parent	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1167
-evaluation	function:build_object_parent	relation	relation:Lattice Deform Parent Geom	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1168
-evaluation	function:build_object_parent	relation	relation:Parent	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1189
-evaluation	function:build_object_parent	relation	relation:Parent	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1202
-evaluation	function:build_object_parent	relation	relation:Parent Armature Pose -> Geometry	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1121
-evaluation	function:build_object_parent	relation	relation:Parent Armature Transform	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1114
-evaluation	function:build_object_parent	relation	relation:Vertex Parent	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1134
-evaluation	function:build_object_parent	relation	relation:Vertex Parent TFM	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1146
-evaluation	function:build_object_parent	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1119
-evaluation	function:build_object_parent	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1123
-evaluation	function:build_object_parent	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1140
-evaluation	function:build_object_parent	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1207
-evaluation	function:build_object_pointcache	relation	relation:Point Cache -> Geometry	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1246
-evaluation	function:build_object_pointcache	relation	relation:Point Cache -> Rigid Body	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1256
-evaluation	function:build_object_pointcache	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1265
-evaluation	function:build_object_pointcache	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1283
-evaluation	function:build_object_pointcache	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1293
-evaluation	function:build_object_pointcache	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1301
-evaluation	function:build_object_shading	relation	relation:Shading -> Done	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1340
-evaluation	function:build_object_shading	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:1346
-evaluation	function:build_parameters	relation	relation:Entry -> Eval	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2250
-evaluation	function:build_parameters	relation	relation:Entry -> Exit	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2251
-evaluation	function:build_particle_settings	relation	relation:Particle Settings Animation	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2545
-evaluation	function:build_particle_settings	relation	relation:Particle Settings Reset	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2523
-evaluation	function:build_particle_settings	relation	relation:Particle Texture -> Particle Eval	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2535
-evaluation	function:build_particle_settings	relation	relation:Particle Texture Space	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2540
-evaluation	function:build_particle_settings	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2521
-evaluation	function:build_particle_settings	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2531
-evaluation	function:build_particle_system_visualization_object	relation	relation:Particle MBall Visualization	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2560
-evaluation	function:build_particle_system_visualization_object	relation	relation:Particle Object Visualization	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2557
-evaluation	function:build_particle_systems	relation	relation:Boid Rule	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2458
-evaluation	function:build_particle_systems	relation	relation:Init -> PSys	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2421
-evaluation	function:build_particle_systems	relation	relation:Keyed Target	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2474
-evaluation	function:build_particle_systems	relation	relation:PSys -> Done	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2422
-evaluation	function:build_particle_systems	relation	relation:PSys -> UberEval	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2426
-evaluation	function:build_particle_systems	relation	relation:Particle Eval	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2501
-evaluation	function:build_particle_systems	relation	relation:Particle Settings Change	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2420
-evaluation	function:build_particle_systems	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2405
-evaluation	function:build_rig	relation	relation:Bone Local - Bone Pose	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:390
-evaluation	function:build_rig	relation	relation:Cleanup dependency	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:461
-evaluation	function:build_rig	relation	relation:Constraints -> Ready	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:422
-evaluation	function:build_rig	relation	relation:Data dependency	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:306
-evaluation	function:build_rig	relation	relation:Done -> B-Bone Segments	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:438
-evaluation	function:build_rig	relation	relation:Done -> Cleanup	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:469
-evaluation	function:build_rig	relation	relation:Init -> Cleanup	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:308
-evaluation	function:build_rig	relation	relation:Local -> Constraints Stack	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:418
-evaluation	function:build_rig	relation	relation:Local Transform -> Pose Init	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:300
-evaluation	function:build_rig	relation	relation:Local Transforms	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:366
-evaluation	function:build_rig	relation	relation:Next Handle -> B-Bone Segments	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:456
-evaluation	function:build_rig	relation	relation:Parent Bone -> Child Bone	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:404
-evaluation	function:build_rig	relation	relation:Pose -> Constraints Stack	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:417
-evaluation	function:build_rig	relation	relation:Pose -> Ready	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:426
-evaluation	function:build_rig	relation	relation:Pose Init - Bone Local	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:383
-evaluation	function:build_rig	relation	relation:Pose Init -> Pose Init IK	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:301
-evaluation	function:build_rig	relation	relation:Pose Init IK -> Pose Cleanup	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:302
-evaluation	function:build_rig	relation	relation:PoseEval Result-Bone Link	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:466
-evaluation	function:build_rig	relation	relation:Prev Handle -> B-Bone Segments	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:452
-evaluation	function:build_rig	relation	relation:Ready -> Cleanup	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:471
-evaluation	function:build_rig	relation	relation:Ready -> Done	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:432
-evaluation	function:build_rig	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:310
-evaluation	function:build_rig	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:459
-evaluation	function:build_rigidbody	relation	relation:Force field Texture	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2323
-evaluation	function:build_rigidbody	relation	relation:RigidBody Field	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2312
-evaluation	function:build_rigidbody	relation	relation:RigidBody Field	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2317
-evaluation	function:build_rigidbody	relation	relation:Rigidbody Sim Eval -> RBO Sync	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2379
-evaluation	function:build_rigidbody	relation	relation:Rigidbody [Init -> SimStep]	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2303
-evaluation	function:build_rigidbody	relation	relation:TimeSrc -> Rigidbody Init	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2299
-evaluation	function:build_rigidbody	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2353
-evaluation	function:build_rigidbody	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2363
-evaluation	function:build_rigidbody	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2383
-evaluation	function:build_scene_audio	relation	relation:Animation -> Audio Volume	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3580
-evaluation	function:build_scene_audio	relation	relation:Audio Entry -> Volume	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3575
-evaluation	function:build_scene_audio	relation	relation:Audio Volume -> Sound	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3576
-evaluation	function:build_scene_compositor	relation	relation:NTree Output -> Compositor	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_scene.cc:83
-evaluation	function:build_scene_parameters	relation	relation:Parameters -> Scene Eval	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_scene.cc:64
-evaluation	function:build_scene_sequencer	relation	relation:Sequencer -> Audio	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3566
-evaluation	function:build_shapekeys	relation	relation:Key Block Properties	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2584
-evaluation	function:build_shapekeys	relation	relation:Key Block Properties	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2585
-evaluation	function:build_sound	relation	relation:Effect's Node Group	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3524
-evaluation	function:build_sound	relation	relation:Modifier's Node Group	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3540
-evaluation	function:build_sound	relation	relation:Parameters -> Audio	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3478
-evaluation	function:build_sound	relation	relation:Sound -> Sequencer	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3496
-evaluation	function:build_sound	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3509
-evaluation	function:build_sound	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3512
-evaluation	function:build_speaker	relation	relation:Sound -> Speaker	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3458
-evaluation	function:build_splineik_pose	relation	relation:Curve.Path -> Spline IK	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:230
-evaluation	function:build_splineik_pose	relation	relation:Curve.Transform -> Spline IK	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:232
-evaluation	function:build_splineik_pose	relation	relation:IK Solver -> Cleanup	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:224
-evaluation	function:build_splineik_pose	relation	relation:Init IK -> IK Solver	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:222
-evaluation	function:build_splineik_pose	relation	relation:PoseEval Result-Bone Link	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:258
-evaluation	function:build_splineik_pose	relation	relation:Spline IK Result	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:238
-evaluation	function:build_splineik_pose	relation	relation:Spline IK Solver Owner	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:226
-evaluation	function:build_splineik_pose	relation	relation:Spline IK Solver Result	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:253
-evaluation	function:build_splineik_pose	relation	relation:Spline IK Solver Update	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:250
-evaluation	function:build_splineik_pose	relation	relation:computed	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc:233
-evaluation	function:build_texture	relation	relation:Datablock Animation	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3301
-evaluation	function:build_texture	relation	relation:Datablock Image Animation	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3306
-evaluation	function:build_texture	relation	relation:Texture Image	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3295
-evaluation	function:build_texture	relation	relation:Texture's NTree	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:3285
-evaluation	function:build_view_layer	relation	relation:View Layer -> Scene Eval	blender/source/blender/depsgraph/intern/builder/deg_builder_relations_view_layer.cc:153
-evaluation	function:build_world	relation	relation:World's NTree	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2287
-evaluation	function:build_world	relation	relation:World's parameters	blender/source/blender/depsgraph/intern/builder/deg_builder_relations.cc:2280
+evaluation	evaluation:depsgraph	builds	function:build_action	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1857
+evaluation	evaluation:depsgraph	builds	function:build_animation_images	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1804
+evaluation	evaluation:depsgraph	builds	function:build_animdata	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1611
+evaluation	evaluation:depsgraph	builds	function:build_animdata_action_targets	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1710
+evaluation	evaluation:depsgraph	builds	function:build_animdata_curves	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1628
+evaluation	evaluation:depsgraph	builds	function:build_animdata_drivers	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1774
+evaluation	evaluation:depsgraph	builds	function:build_animdata_fcurve_target	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1673
+evaluation	evaluation:depsgraph	builds	function:build_animdata_force	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1839
+evaluation	evaluation:depsgraph	builds	function:build_animdata_nlastrip_targets	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1753
+evaluation	evaluation:depsgraph	builds	function:build_armature	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2914
+evaluation	evaluation:depsgraph	builds	function:build_armature_bone_collections	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2939
+evaluation	evaluation:depsgraph	builds	function:build_armature_bones	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2930
+evaluation	evaluation:depsgraph	builds	function:build_cachefile	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3323
+evaluation	evaluation:depsgraph	builds	function:build_camera	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2947
+evaluation	evaluation:depsgraph	builds	function:build_collection	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:641
+evaluation	evaluation:depsgraph	builds	function:build_constraints	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1423
+evaluation	evaluation:depsgraph	builds	function:build_copy_on_write_relations	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3609
+evaluation	evaluation:depsgraph	builds	function:build_copy_on_write_relations	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3652
+evaluation	evaluation:depsgraph	builds	function:build_dimensions	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2254
+evaluation	evaluation:depsgraph	builds	function:build_driver	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1877
+evaluation	evaluation:depsgraph	builds	function:build_driver_data	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1899
+evaluation	evaluation:depsgraph	builds	function:build_driver_id_property	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2199
+evaluation	evaluation:depsgraph	builds	function:build_driver_relations	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_drivers.cc:145
+evaluation	evaluation:depsgraph	builds	function:build_driver_relations	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_drivers.cc:152
+evaluation	evaluation:depsgraph	builds	function:build_driver_rna_path_variable	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2142
+evaluation	evaluation:depsgraph	builds	function:build_driver_scene_camera_variable	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2117
+evaluation	evaluation:depsgraph	builds	function:build_driver_variables	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2018
+evaluation	evaluation:depsgraph	builds	function:build_freestyle_lineset	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_view_layer.cc:80
+evaluation	evaluation:depsgraph	builds	function:build_freestyle_linestyle	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3397
+evaluation	evaluation:depsgraph	builds	function:build_generic_id	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:620
+evaluation	evaluation:depsgraph	builds	function:build_id	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:518
+evaluation	evaluation:depsgraph	builds	function:build_idproperties	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:634
+evaluation	evaluation:depsgraph	builds	function:build_ik_pose	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:49
+evaluation	evaluation:depsgraph	builds	function:build_image	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3310
+evaluation	evaluation:depsgraph	builds	function:build_inter_ik_chains	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:264
+evaluation	evaluation:depsgraph	builds	function:build_layer_collections	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_view_layer.cc:38
+evaluation	evaluation:depsgraph	builds	function:build_light	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2975
+evaluation	evaluation:depsgraph	builds	function:build_light_linking_collection	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1371
+evaluation	evaluation:depsgraph	builds	function:build_lightprobe	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3428
+evaluation	evaluation:depsgraph	builds	function:build_mask	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3356
+evaluation	evaluation:depsgraph	builds	function:build_material	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3219
+evaluation	evaluation:depsgraph	builds	function:build_materials	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3254
+evaluation	evaluation:depsgraph	builds	function:build_movieclip	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3413
+evaluation	evaluation:depsgraph	builds	function:build_nested_datablock	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3622
+evaluation	evaluation:depsgraph	builds	function:build_nested_nodetree	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3633
+evaluation	evaluation:depsgraph	builds	function:build_nested_shapekey	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3644
+evaluation	evaluation:depsgraph	builds	function:build_nodetree	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3068
+evaluation	evaluation:depsgraph	builds	function:build_nodetree_socket	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3004
+evaluation	evaluation:depsgraph	builds	function:build_object	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:737
+evaluation	evaluation:depsgraph	builds	function:build_object_data	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:988
+evaluation	evaluation:depsgraph	builds	function:build_object_data_camera	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1064
+evaluation	evaluation:depsgraph	builds	function:build_object_data_empty	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2894
+evaluation	evaluation:depsgraph	builds	function:build_object_data_geometry	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2609
+evaluation	evaluation:depsgraph	builds	function:build_object_data_geometry_datablock	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2720
+evaluation	evaluation:depsgraph	builds	function:build_object_data_light	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1073
+evaluation	evaluation:depsgraph	builds	function:build_object_data_lightprobe	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1084
+evaluation	evaluation:depsgraph	builds	function:build_object_data_speaker	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1095
+evaluation	evaluation:depsgraph	builds	function:build_object_from_view_layer_base	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:877
+evaluation	evaluation:depsgraph	builds	function:build_object_instance_collection	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1309
+evaluation	evaluation:depsgraph	builds	function:build_object_layer_component_relations	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:906
+evaluation	evaluation:depsgraph	builds	function:build_object_light_linking	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1352
+evaluation	evaluation:depsgraph	builds	function:build_object_modifiers	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:931
+evaluation	evaluation:depsgraph	builds	function:build_object_parent	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1104
+evaluation	evaluation:depsgraph	builds	function:build_object_pointcache	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1229
+evaluation	evaluation:depsgraph	builds	function:build_object_shading	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1335
+evaluation	evaluation:depsgraph	builds	function:build_parameters	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2245
+evaluation	evaluation:depsgraph	builds	function:build_particle_settings	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2504
+evaluation	evaluation:depsgraph	builds	function:build_particle_system_visualization_object	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2549
+evaluation	evaluation:depsgraph	builds	function:build_particle_systems	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2395
+evaluation	evaluation:depsgraph	builds	function:build_rig	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:289
+evaluation	evaluation:depsgraph	builds	function:build_rigidbody	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2292
+evaluation	evaluation:depsgraph	builds	function:build_scene_audio	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3570
+evaluation	evaluation:depsgraph	builds	function:build_scene_camera	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_scene.cc:38
+evaluation	evaluation:depsgraph	builds	function:build_scene_compositor	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_scene.cc:71
+evaluation	evaluation:depsgraph	builds	function:build_scene_parameters	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_scene.cc:50
+evaluation	evaluation:depsgraph	builds	function:build_scene_render	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_scene.cc:20
+evaluation	evaluation:depsgraph	builds	function:build_scene_sequencer	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3546
+evaluation	evaluation:depsgraph	builds	function:build_scene_speakers	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3584
+evaluation	evaluation:depsgraph	builds	function:build_shapekeys	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2565
+evaluation	evaluation:depsgraph	builds	function:build_sound	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3462
+evaluation	evaluation:depsgraph	builds	function:build_speaker	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3442
+evaluation	evaluation:depsgraph	builds	function:build_splineik_pose	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:209
+evaluation	evaluation:depsgraph	builds	function:build_texture	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3265
+evaluation	evaluation:depsgraph	builds	function:build_vfont	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3596
+evaluation	evaluation:depsgraph	builds	function:build_view_layer	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_view_layer.cc:90
+evaluation	evaluation:depsgraph	builds	function:build_view_layer_collections	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_view_layer.cc:71
+evaluation	evaluation:depsgraph	builds	function:build_world	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2263
+evaluation	function:build_action	relation	relation:TimeSrc -> Animation	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1873
+evaluation	function:build_animation_images	relation	relation:Material Update -> Image Animation	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1826
+evaluation	function:build_animation_images	relation	relation:NTree Output -> Image Animation	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1834
+evaluation	function:build_animation_images	relation	relation:TimeSrc -> Image Animation	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1820
+evaluation	function:build_animation_images	relation	relation:World Update -> Image Animation	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1830
+evaluation	function:build_animdata	relation	relation:Animation -> Parameters	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1623
+evaluation	function:build_animdata_curves	relation	relation:Action -> Animation	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1651
+evaluation	function:build_animdata_curves	relation	relation:Eval -> Exit	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1645
+evaluation	function:build_animdata_curves	relation	relation:Init -> Eval	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1644
+evaluation	function:build_animdata_drivers	relation	relation:AnimData Before Drivers	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1795
+evaluation	function:build_animdata_drivers	relation	relation:Un-share shared data before drivers	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1799
+evaluation	function:build_animdata_fcurve_target	relation	relation:Animation -> Prop	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1692
+evaluation	function:build_animdata_fcurve_target	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1703
+evaluation	function:build_animdata_force	relation	relation:Animation -> Rigid Body	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1854
+evaluation	function:build_animdata_nlastrip_targets	relation	relation:Action -> Animation	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1763
+evaluation	function:build_cachefile	relation	relation:Datablock Animation	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3339
+evaluation	function:build_cachefile	relation	relation:Drivers -> Cache Eval	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3344
+evaluation	function:build_cachefile	relation	relation:TimeSrc -> Cache File Eval	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3352
+evaluation	function:build_camera	relation	relation:Camera DOF	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2963
+evaluation	function:build_camera	relation	relation:Camera DOF subtarget	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2969
+evaluation	function:build_collection	relation	relation:Collection Geometry	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:716
+evaluation	function:build_collection	relation	relation:Collection Geometry	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:724
+evaluation	function:build_collection	relation	relation:Collection Geometry	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:733
+evaluation	function:build_constraints	relation	relation:TimeSrc -> Animation	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1478
+evaluation	function:build_constraints	relation	relation:TimeSrc -> Animation	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1484
+evaluation	function:build_constraints	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1464
+evaluation	function:build_constraints	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1465
+evaluation	function:build_constraints	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1473
+evaluation	function:build_constraints	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1488
+evaluation	function:build_constraints	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1503
+evaluation	function:build_constraints	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1505
+evaluation	function:build_constraints	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1522
+evaluation	function:build_constraints	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1531
+evaluation	function:build_constraints	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1532
+evaluation	function:build_constraints	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1533
+evaluation	function:build_constraints	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1540
+evaluation	function:build_constraints	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1545
+evaluation	function:build_constraints	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1552
+evaluation	function:build_constraints	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1557
+evaluation	function:build_constraints	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1562
+evaluation	function:build_constraints	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1578
+evaluation	function:build_constraints	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1583
+evaluation	function:build_constraints	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1590
+evaluation	function:build_constraints	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1603
+evaluation	function:build_copy_on_write_relations	relation	relation:Fluxgate capacitor hack	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3664
+evaluation	function:build_copy_on_write_relations	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3763
+evaluation	function:build_copy_on_write_relations	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3784
+evaluation	function:build_dimensions	relation	relation:Geometry -> Dimensions	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2259
+evaluation	function:build_dimensions	relation	relation:Transform -> Dimensions	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2260
+evaluation	function:build_driver	relation	relation:TimeSrc -> Driver	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1895
+evaluation	function:build_driver_data	relation	relation:Arm Bone -> Driver -> Bone	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1964
+evaluation	function:build_driver_data	relation	relation:Driven Property -> Properties	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2000
+evaluation	function:build_driver_data	relation	relation:Driver -> Driven Property	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1977
+evaluation	function:build_driver_data	relation	relation:Drivers -> NTree Geo Preprocess	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2013
+evaluation	function:build_driver_data	relation	relation:Drivers -> NTree Output	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2009
+evaluation	function:build_driver_data	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1969
+evaluation	function:build_driver_data	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1989
+evaluation	function:build_driver_id_property	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2232
+evaluation	function:build_driver_id_property	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2241
+evaluation	function:build_driver_rna_path_variable	relation	relation:RNA Target -> Driver	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2157
+evaluation	function:build_driver_rna_path_variable	relation	relation:Target ID -> Driver	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2194
+evaluation	function:build_driver_scene_camera_variable	relation	relation:TimeSrc -> Driver Camera Ref	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2138
+evaluation	function:build_driver_variables	relation	relation:Bone Target -> Driver	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2068
+evaluation	function:build_driver_variables	relation	relation:ID -> Driver	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2104
+evaluation	function:build_driver_variables	relation	relation:Target -> Driver	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2079
+evaluation	function:build_ik_pose	relation	relation:IK Chain Parent	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:179
+evaluation	function:build_ik_pose	relation	relation:IK Chain Result	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:182
+evaluation	function:build_ik_pose	relation	relation:IK Constraint -> Init IK Tree	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:78
+evaluation	function:build_ik_pose	relation	relation:IK Solver -> Cleanup	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:82
+evaluation	function:build_ik_pose	relation	relation:IK Solver Owner	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:168
+evaluation	function:build_ik_pose	relation	relation:IK Solver Result	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:187
+evaluation	function:build_ik_pose	relation	relation:Init IK -> IK Solver	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:80
+evaluation	function:build_ik_pose	relation	relation:PoseEval Result-Bone Link	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:202
+evaluation	function:build_ik_pose	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:106
+evaluation	function:build_ik_pose	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:113
+evaluation	function:build_ik_pose	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:114
+evaluation	function:build_ik_pose	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:128
+evaluation	function:build_ik_pose	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:131
+evaluation	function:build_ik_pose	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:141
+evaluation	function:build_ik_pose	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:148
+evaluation	function:build_ik_pose	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:149
+evaluation	function:build_ik_pose	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:93
+evaluation	function:build_ik_pose	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:96
+evaluation	function:build_inter_ik_chains	relation	relation:IK Chain Overlap	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:285
+evaluation	function:build_layer_collections	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_view_layer.cc:59
+evaluation	function:build_light	relation	relation:Light Shading Parameters	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2992
+evaluation	function:build_light	relation	relation:NTree->Light Parameters	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2999
+evaluation	function:build_light_linking_collection	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1400
+evaluation	function:build_light_linking_collection	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1404
+evaluation	function:build_light_linking_collection	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1409
+evaluation	function:build_light_linking_collection	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1418
+evaluation	function:build_mask	relation	relation:Mask Animation -> Mask Eval	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3376
+evaluation	function:build_mask	relation	relation:Movie Clip -> Mask Eval	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3390
+evaluation	function:build_mask	relation	relation:TimeSrc -> Mask Animation	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3373
+evaluation	function:build_material	relation	relation:Material -> Owner Shading	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3224
+evaluation	function:build_material	relation	relation:Material's NTree	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3249
+evaluation	function:build_material	relation	relation:Material's parameters	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3242
+evaluation	function:build_nested_datablock	relation	relation:Eval Order	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3630
+evaluation	function:build_nodetree	relation	relation:Clip -> Node	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3163
+evaluation	function:build_nodetree	relation	relation:Copy-on-Eval -> Preprocess	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3088
+evaluation	function:build_nodetree	relation	relation:Group Node	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3186
+evaluation	function:build_nodetree	relation	relation:Group Node Preprocess	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3191
+evaluation	function:build_nodetree	relation	relation:Image -> Node	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3130
+evaluation	function:build_nodetree	relation	relation:Mask -> Node	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3158
+evaluation	function:build_nodetree	relation	relation:Material -> Node	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3120
+evaluation	function:build_nodetree	relation	relation:NTree Animation -> Preprocess	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3213
+evaluation	function:build_nodetree	relation	relation:NTree Shading Parameters	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3211
+evaluation	function:build_nodetree	relation	relation:Object Geometry -> Node	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3138
+evaluation	function:build_nodetree	relation	relation:Object Transform -> Node	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3135
+evaluation	function:build_nodetree	relation	relation:Texture -> Node	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3125
+evaluation	function:build_nodetree	relation	relation:TimeSrc -> Node	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3108
+evaluation	function:build_nodetree	relation	relation:VFont -> Node	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3168
+evaluation	function:build_nodetree	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3089
+evaluation	function:build_object	relation	relation:Constraint -> Transform Eval	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:817
+evaluation	function:build_object	relation	relation:Eval	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:825
+evaluation	function:build_object	relation	relation:ObBase-> Constraint Stack	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:815
+evaluation	function:build_object	relation	relation:ObConstraints -> Done	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:816
+evaluation	function:build_object	relation	relation:ObLocal -> ObParent	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:771
+evaluation	function:build_object	relation	relation:Object Visibility	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:873
+evaluation	function:build_object	relation	relation:Synchronize to Original	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:863
+evaluation	function:build_object	relation	relation:Transform Init	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:759
+evaluation	function:build_object	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:774
+evaluation	function:build_object	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:778
+evaluation	function:build_object	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:818
+evaluation	function:build_object	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:820
+evaluation	function:build_object	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:826
+evaluation	function:build_object	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:828
+evaluation	function:build_object_data	relation	relation:Shapekeys	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1052
+evaluation	function:build_object_data	relation	relation:Text on Curve own Transform	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1022
+evaluation	function:build_object_data	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1023
+evaluation	function:build_object_data_camera	relation	relation:Camera -> Object	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1070
+evaluation	function:build_object_data_empty	relation	relation:Copy-on-Eval Relation	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2901
+evaluation	function:build_object_data_empty	relation	relation:Synchronize to Original	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2911
+evaluation	function:build_object_data_empty	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2903
+evaluation	function:build_object_data_geometry	relation	relation:Animation	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2696
+evaluation	function:build_object_data_geometry	relation	relation:Copy-on-Eval Relation	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2625
+evaluation	function:build_object_data_geometry	relation	relation:Data Selection -> Object Selection	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2711
+evaluation	function:build_object_data_geometry	relation	relation:Geometry Shading -> Object Shading	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2717
+evaluation	function:build_object_data_geometry	relation	relation:Legacy particle time	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2686
+evaluation	function:build_object_data_geometry	relation	relation:Metaball Motherball	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2671
+evaluation	function:build_object_data_geometry	relation	relation:Metaball Motherball	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2672
+evaluation	function:build_object_data_geometry	relation	relation:Metaball Motherball Transform -> Geometry	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2667
+evaluation	function:build_object_data_geometry	relation	relation:Object Geometry Base Data	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2619
+evaluation	function:build_object_data_geometry	relation	relation:Object Geometry UberEval	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2659
+evaluation	function:build_object_data_geometry	relation	relation:Synchronize to Original	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2705
+evaluation	function:build_object_data_geometry	relation	relation:Time Source	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2644
+evaluation	function:build_object_data_geometry	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2627
+evaluation	function:build_object_data_geometry	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2712
+evaluation	function:build_object_data_geometry_datablock	relation	relation:Active Spline Update	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2784
+evaluation	function:build_object_data_geometry_datablock	relation	relation:Armature Parent	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2824
+evaluation	function:build_object_data_geometry_datablock	relation	relation:Bone Parent	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2823
+evaluation	function:build_object_data_geometry_datablock	relation	relation:Curve Bevel Geometry	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2758
+evaluation	function:build_object_data_geometry_datablock	relation	relation:Curve Bevel Transform	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2760
+evaluation	function:build_object_data_geometry_datablock	relation	relation:Curve Taper	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2765
+evaluation	function:build_object_data_geometry_datablock	relation	relation:Curves Object Surface	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2840
+evaluation	function:build_object_data_geometry_datablock	relation	relation:Curves Object Surface	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2843
+evaluation	function:build_object_data_geometry_datablock	relation	relation:GP Frame Change	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2800
+evaluation	function:build_object_data_geometry_datablock	relation	relation:GPencil Parent Layer	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2828
+evaluation	function:build_object_data_geometry_datablock	relation	relation:Grease Pencil Frame Change	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2864
+evaluation	function:build_object_data_geometry_datablock	relation	relation:Grease Pencil Layer Armature Parent	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2878
+evaluation	function:build_object_data_geometry_datablock	relation	relation:Grease Pencil Layer Bone Parent	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2877
+evaluation	function:build_object_data_geometry_datablock	relation	relation:Grease Pencil Layer Object Parent	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2882
+evaluation	function:build_object_data_geometry_datablock	relation	relation:Material -> GP Data	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2809
+evaluation	function:build_object_data_geometry_datablock	relation	relation:ObData Geom Eval Done	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2741
+evaluation	function:build_object_data_geometry_datablock	relation	relation:ObData Geom Params	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2745
+evaluation	function:build_object_data_geometry_datablock	relation	relation:Text on Curve Geometry	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2770
+evaluation	function:build_object_data_geometry_datablock	relation	relation:Text on Curve Transform	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2772
+evaluation	function:build_object_data_geometry_datablock	relation	relation:Volume sequence time	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2854
+evaluation	function:build_object_data_light	relation	relation:Light -> Object	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1079
+evaluation	function:build_object_data_light	relation	relation:Light -> Object Shading	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1081
+evaluation	function:build_object_data_lightprobe	relation	relation:LightProbe -> Object Shading	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1092
+evaluation	function:build_object_data_lightprobe	relation	relation:LightProbe Update	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1090
+evaluation	function:build_object_data_speaker	relation	relation:Speaker Update	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1101
+evaluation	function:build_object_from_view_layer_base	relation	relation:View Layer flags to Object	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:900
+evaluation	function:build_object_instance_collection	relation	relation:Dupligroup	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1325
+evaluation	function:build_object_instance_collection	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1328
+evaluation	function:build_object_layer_component_relations	relation	relation:Base flags flush Entry	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:922
+evaluation	function:build_object_layer_component_relations	relation	relation:Base flags flush Exit	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:923
+evaluation	function:build_object_layer_component_relations	relation	relation:Object from Layer	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:917
+evaluation	function:build_object_layer_component_relations	relation	relation:Synchronize to Original	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:928
+evaluation	function:build_object_light_linking	relation	relation:Light Linking -> Shading Done	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1361
+evaluation	function:build_object_light_linking	relation	relation:Light Linking From Layer	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1360
+evaluation	function:build_object_modifiers	relation	relation:Modifier	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:961
+evaluation	function:build_object_modifiers	relation	relation:Time Source -> Modifier	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:975
+evaluation	function:build_object_modifiers	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:944
+evaluation	function:build_object_modifiers	relation	relation:modifier stack order	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:980
+evaluation	function:build_object_modifiers	relation	relation:modifier visibility -> geometry eval	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:949
+evaluation	function:build_object_parent	relation	relation:Armature Parent	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1157
+evaluation	function:build_object_parent	relation	relation:Bone Parent	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1156
+evaluation	function:build_object_parent	relation	relation:Curve Follow Parent	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1176
+evaluation	function:build_object_parent	relation	relation:Curve Follow TFM	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1178
+evaluation	function:build_object_parent	relation	relation:Curve Parent	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1183
+evaluation	function:build_object_parent	relation	relation:Lattice Deform Parent	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1167
+evaluation	function:build_object_parent	relation	relation:Lattice Deform Parent Geom	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1168
+evaluation	function:build_object_parent	relation	relation:Parent	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1189
+evaluation	function:build_object_parent	relation	relation:Parent	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1202
+evaluation	function:build_object_parent	relation	relation:Parent Armature Pose -> Geometry	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1121
+evaluation	function:build_object_parent	relation	relation:Parent Armature Transform	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1114
+evaluation	function:build_object_parent	relation	relation:Vertex Parent	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1134
+evaluation	function:build_object_parent	relation	relation:Vertex Parent TFM	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1146
+evaluation	function:build_object_parent	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1119
+evaluation	function:build_object_parent	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1123
+evaluation	function:build_object_parent	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1140
+evaluation	function:build_object_parent	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1207
+evaluation	function:build_object_pointcache	relation	relation:Point Cache -> Geometry	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1246
+evaluation	function:build_object_pointcache	relation	relation:Point Cache -> Rigid Body	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1256
+evaluation	function:build_object_pointcache	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1265
+evaluation	function:build_object_pointcache	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1283
+evaluation	function:build_object_pointcache	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1293
+evaluation	function:build_object_pointcache	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1301
+evaluation	function:build_object_shading	relation	relation:Shading -> Done	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1340
+evaluation	function:build_object_shading	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:1346
+evaluation	function:build_parameters	relation	relation:Entry -> Eval	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2250
+evaluation	function:build_parameters	relation	relation:Entry -> Exit	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2251
+evaluation	function:build_particle_settings	relation	relation:Particle Settings Animation	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2545
+evaluation	function:build_particle_settings	relation	relation:Particle Settings Reset	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2523
+evaluation	function:build_particle_settings	relation	relation:Particle Texture -> Particle Eval	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2535
+evaluation	function:build_particle_settings	relation	relation:Particle Texture Space	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2540
+evaluation	function:build_particle_settings	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2521
+evaluation	function:build_particle_settings	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2531
+evaluation	function:build_particle_system_visualization_object	relation	relation:Particle MBall Visualization	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2560
+evaluation	function:build_particle_system_visualization_object	relation	relation:Particle Object Visualization	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2557
+evaluation	function:build_particle_systems	relation	relation:Boid Rule	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2458
+evaluation	function:build_particle_systems	relation	relation:Init -> PSys	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2421
+evaluation	function:build_particle_systems	relation	relation:Keyed Target	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2474
+evaluation	function:build_particle_systems	relation	relation:PSys -> Done	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2422
+evaluation	function:build_particle_systems	relation	relation:PSys -> UberEval	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2426
+evaluation	function:build_particle_systems	relation	relation:Particle Eval	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2501
+evaluation	function:build_particle_systems	relation	relation:Particle Settings Change	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2420
+evaluation	function:build_particle_systems	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2405
+evaluation	function:build_rig	relation	relation:Bone Local - Bone Pose	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:390
+evaluation	function:build_rig	relation	relation:Cleanup dependency	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:461
+evaluation	function:build_rig	relation	relation:Constraints -> Ready	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:422
+evaluation	function:build_rig	relation	relation:Data dependency	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:306
+evaluation	function:build_rig	relation	relation:Done -> B-Bone Segments	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:438
+evaluation	function:build_rig	relation	relation:Done -> Cleanup	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:469
+evaluation	function:build_rig	relation	relation:Init -> Cleanup	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:308
+evaluation	function:build_rig	relation	relation:Local -> Constraints Stack	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:418
+evaluation	function:build_rig	relation	relation:Local Transform -> Pose Init	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:300
+evaluation	function:build_rig	relation	relation:Local Transforms	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:366
+evaluation	function:build_rig	relation	relation:Next Handle -> B-Bone Segments	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:456
+evaluation	function:build_rig	relation	relation:Parent Bone -> Child Bone	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:404
+evaluation	function:build_rig	relation	relation:Pose -> Constraints Stack	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:417
+evaluation	function:build_rig	relation	relation:Pose -> Ready	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:426
+evaluation	function:build_rig	relation	relation:Pose Init - Bone Local	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:383
+evaluation	function:build_rig	relation	relation:Pose Init -> Pose Init IK	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:301
+evaluation	function:build_rig	relation	relation:Pose Init IK -> Pose Cleanup	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:302
+evaluation	function:build_rig	relation	relation:PoseEval Result-Bone Link	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:466
+evaluation	function:build_rig	relation	relation:Prev Handle -> B-Bone Segments	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:452
+evaluation	function:build_rig	relation	relation:Ready -> Cleanup	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:471
+evaluation	function:build_rig	relation	relation:Ready -> Done	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:432
+evaluation	function:build_rig	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:310
+evaluation	function:build_rig	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:459
+evaluation	function:build_rigidbody	relation	relation:Force field Texture	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2323
+evaluation	function:build_rigidbody	relation	relation:RigidBody Field	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2312
+evaluation	function:build_rigidbody	relation	relation:RigidBody Field	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2317
+evaluation	function:build_rigidbody	relation	relation:Rigidbody Sim Eval -> RBO Sync	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2379
+evaluation	function:build_rigidbody	relation	relation:Rigidbody [Init -> SimStep]	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2303
+evaluation	function:build_rigidbody	relation	relation:TimeSrc -> Rigidbody Init	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2299
+evaluation	function:build_rigidbody	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2353
+evaluation	function:build_rigidbody	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2363
+evaluation	function:build_rigidbody	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2383
+evaluation	function:build_scene_audio	relation	relation:Animation -> Audio Volume	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3580
+evaluation	function:build_scene_audio	relation	relation:Audio Entry -> Volume	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3575
+evaluation	function:build_scene_audio	relation	relation:Audio Volume -> Sound	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3576
+evaluation	function:build_scene_compositor	relation	relation:NTree Output -> Compositor	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_scene.cc:83
+evaluation	function:build_scene_parameters	relation	relation:Parameters -> Scene Eval	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_scene.cc:64
+evaluation	function:build_scene_sequencer	relation	relation:Sequencer -> Audio	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3566
+evaluation	function:build_shapekeys	relation	relation:Key Block Properties	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2584
+evaluation	function:build_shapekeys	relation	relation:Key Block Properties	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2585
+evaluation	function:build_sound	relation	relation:Effect's Node Group	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3524
+evaluation	function:build_sound	relation	relation:Modifier's Node Group	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3540
+evaluation	function:build_sound	relation	relation:Parameters -> Audio	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3478
+evaluation	function:build_sound	relation	relation:Sound -> Sequencer	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3496
+evaluation	function:build_sound	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3509
+evaluation	function:build_sound	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3512
+evaluation	function:build_speaker	relation	relation:Sound -> Speaker	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3458
+evaluation	function:build_splineik_pose	relation	relation:Curve.Path -> Spline IK	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:230
+evaluation	function:build_splineik_pose	relation	relation:Curve.Transform -> Spline IK	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:232
+evaluation	function:build_splineik_pose	relation	relation:IK Solver -> Cleanup	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:224
+evaluation	function:build_splineik_pose	relation	relation:Init IK -> IK Solver	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:222
+evaluation	function:build_splineik_pose	relation	relation:PoseEval Result-Bone Link	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:258
+evaluation	function:build_splineik_pose	relation	relation:Spline IK Result	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:238
+evaluation	function:build_splineik_pose	relation	relation:Spline IK Solver Owner	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:226
+evaluation	function:build_splineik_pose	relation	relation:Spline IK Solver Result	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:253
+evaluation	function:build_splineik_pose	relation	relation:Spline IK Solver Update	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:250
+evaluation	function:build_splineik_pose	relation	relation:computed	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_rig.cc:233
+evaluation	function:build_texture	relation	relation:Datablock Animation	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3301
+evaluation	function:build_texture	relation	relation:Datablock Image Animation	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3306
+evaluation	function:build_texture	relation	relation:Texture Image	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3295
+evaluation	function:build_texture	relation	relation:Texture's NTree	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:3285
+evaluation	function:build_view_layer	relation	relation:View Layer -> Scene Eval	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations_view_layer.cc:153
+evaluation	function:build_world	relation	relation:World's NTree	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2287
+evaluation	function:build_world	relation	relation:World's parameters	melyth/source/melyth/depsgraph/intern/builder/deg_builder_relations.cc:2280

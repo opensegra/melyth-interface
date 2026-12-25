@@ -220,7 +220,7 @@ pub fn default_preferences_state() -> PreferencesState {
     );
     state.set_choices(
         themes_page::THEME_PRESET_PATH,
-        &[("BLENDER_DARK", "Blender Dark"), ("BLENDER_LIGHT", "Blender Light")],
+        &[("MELYTH_DARK", "Melyth Dark"), ("MELYTH_LIGHT", "Melyth Light")],
     );
     state.set_choices(themes_page::THEME_PATH, &[("DARK", "Dark"), ("LIGHT", "Light")]);
     state.set_choices(
@@ -309,7 +309,7 @@ pub fn default_preferences_state() -> PreferencesState {
     );
     state.set_choices(
         keymap_page::PRESET_PATH,
-        &[("Blender", "Blender"), ("Blender_27x", "Blender 2.7x"), ("Industry_Compatible", "Industry Compatible")],
+        &[("Blender", "Melyth"), ("Blender_27x", "Melyth 2.7x"), ("Industry_Compatible", "Industry Compatible")],
     );
     state.set_choices(addons_page::CATEGORY_FILTER_PATH, &[("All", "All")]);
     state.set_choices(

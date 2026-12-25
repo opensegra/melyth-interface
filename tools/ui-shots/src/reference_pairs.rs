@@ -19,19 +19,19 @@ const STATUS_BAR_SHARE_OF_HEADER: f32 = 0.85;
 const TIP_PADDING_HALVES: f32 = 2.0;
 const ONE_TIP_LINE: f32 = 1.0;
 
-const HEADER_HEIGHT_SOURCE: &str = "probe region.view3d.header.height, with blender/source/blender/makesdna/DNA_screen_types.h:601-602 (HEADERY = 20 + HEADER_PADDING_Y)";
-const WIDGET_UNIT_SOURCE: &str = "probe ui_scale, with blender/source/blender/windowmanager/intern/wm_window.cc:779 (U.widget_unit = round(18 * scale_factor) + 2 * pixelsize)";
-const POPOVER_WIDTH_SOURCE: &str = "probe panel ui_units_x and style.widget.points, with blender/source/blender/editors/interface/regions/interface_region_popover.cc:276-280 (ui_units_x * U.widget_unit * widget points / 11)";
-const DEFAULT_POPOVER_SOURCE: &str = "blender/source/blender/editors/interface/interface_intern.hh:79 (UI_POPOVER_WIDTH_UNITS = 10), the width the reference gives a popover whose panel declares none";
-const PANEL_TITLE_SOURCE: &str = "probe panel bl_label, the label the reference's panel draws as its first row";
-const PIVOT_SURFACE_SOURCE: &str = "blender/scripts/startup/bl_ui/space_view3d.py:733-734 (layout.prop(tool_settings, \"transform_pivot_point\", text=\"\", icon_only=True)), with probe panel.VIEW3D_PT_pivot_point.present = 0";
-const OBJECT_TYPE_SOURCE: &str = "probe property.object_type_viewport.count and property.object_type_selectable.count, the SpaceView3D properties the reference's panel draws one row each from (blender/scripts/startup/bl_ui/space_view3d.py:6570-6608)";
-const ORIENTATION_OPTIONS_SOURCE: &str = "probe enum.transform_orientation.count, the TransformOrientationSlot type enum the reference expands in the popover (blender/scripts/startup/bl_ui/space_view3d.py:7922-7925)";
+const HEADER_HEIGHT_SOURCE: &str = "probe region.view3d.header.height, with melyth/source/melyth/makesdna/DNA_screen_types.h:601-602 (HEADERY = 20 + HEADER_PADDING_Y)";
+const WIDGET_UNIT_SOURCE: &str = "probe ui_scale, with melyth/source/melyth/windowmanager/intern/wm_window.cc:779 (U.widget_unit = round(18 * scale_factor) + 2 * pixelsize)";
+const POPOVER_WIDTH_SOURCE: &str = "probe panel ui_units_x and style.widget.points, with melyth/source/melyth/editors/interface/regions/interface_region_popover.cc:276-280 (ui_units_x * U.widget_unit * widget points / 11)";
+const DEFAULT_POPOVER_SOURCE: &str = "melyth/source/melyth/editors/interface/interface_intern.hh:79 (UI_POPOVER_WIDTH_UNITS = 10), the width the reference gives a popover whose panel declares none";
+const PANEL_TITLE_SOURCE: &str = "probe panel mel_label, the label the reference's panel draws as its first row";
+const PIVOT_SURFACE_SOURCE: &str = "melyth/scripts/startup/mel_ui/space_view3d.py:733-734 (layout.prop(tool_settings, \"transform_pivot_point\", text=\"\", icon_only=True)), with probe panel.VIEW3D_PT_pivot_point.present = 0";
+const OBJECT_TYPE_SOURCE: &str = "probe property.object_type_viewport.count and property.object_type_selectable.count, the SpaceView3D properties the reference's panel draws one row each from (melyth/scripts/startup/mel_ui/space_view3d.py:6570-6608)";
+const ORIENTATION_OPTIONS_SOURCE: &str = "probe enum.transform_orientation.count, the TransformOrientationSlot type enum the reference expands in the popover (melyth/scripts/startup/mel_ui/space_view3d.py:7922-7925)";
 const PIVOT_OPTIONS_SOURCE: &str = "probe enum.transform_pivot_point.count, the ToolSettings transform_pivot_point enum the reference's header menu lists";
-const TIP_PADDING_SOURCE: &str = "blender/source/blender/editors/interface/regions/interface_region_tooltip.cc:92-93 (TIP_PADDING_X 1.95, TIP_PADDING_Y 1.28) applied as halves at :1652, recorded as tip_padding_x and tip_padding_y in packages/interface-theme/src/interface_scale.rs";
-const STATUS_BAR_SOURCE: &str = "blender/source/blender/editors/screen/screen_edit.cc:1291-1294 (the status bar is 0.85 of the header size), over probe region.view3d.header.height";
+const TIP_PADDING_SOURCE: &str = "melyth/source/melyth/editors/interface/regions/interface_region_tooltip.cc:92-93 (TIP_PADDING_X 1.95, TIP_PADDING_Y 1.28) applied as halves at :1652, recorded as tip_padding_x and tip_padding_y in packages/interface-theme/src/interface_scale.rs";
+const STATUS_BAR_SOURCE: &str = "melyth/source/melyth/editors/screen/screen_edit.cc:1291-1294 (the status bar is 0.85 of the header size), over probe region.view3d.header.height";
 
-const NO_SIDEBAR_IN_THE_REFERENCE: &str = "The reference has no workspace sidebar: its workspaces are tabs across the top bar (blender/scripts/startup/bl_ui/space_topbar.py). This surface is Melyth's own, so there is no reference picture and no reference number to compare, and this pair is not evidence of a match either way.";
+const NO_SIDEBAR_IN_THE_REFERENCE: &str = "The reference has no workspace sidebar: its workspaces are tabs across the top bar (melyth/scripts/startup/mel_ui/space_topbar.py). This surface is Melyth's own, so there is no reference picture and no reference number to compare, and this pair is not evidence of a match either way.";
 
 pub struct ReferenceSide {
     pub readings: Vec<Reading>,
