@@ -125,10 +125,10 @@ fn publish_facts(melyth: &mut MelythEngine, place: &OperatorPlace) {
         melyth.engine.publish_view(view_id, &facts);
     }
 
-    let node_tree =
-        melyth.screens.values().flat_map(|screen| screen.hosts.node_places.values()).find_map(|place| place.tree());
+    let mut node_places = melyth.screens.values().flat_map(|screen| screen.hosts.node_places.values());
+    let node_path = node_places.find(|place| place.tree().is_some()).map_or(&[][..], |place| place.path.as_slice());
 
-    melyth.engine.publish_node_tree(node_tree);
+    melyth.engine.publish_node_path(node_path);
 
     let browser = melyth.screens.values().flat_map(|screen| screen.hosts.asset_browsers.values()).next();
     let shown = browser.map(|browser| ShownAssetBrowser {
