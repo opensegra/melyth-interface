@@ -98,7 +98,7 @@ impl InterfaceSession {
         Ok(())
     }
 
-    fn repaint_every_window(&mut self) {
+    pub(super) fn repaint_every_window(&mut self) {
         let values = self.preferences_state.snapshot();
         let windows = self.child_windows.open.values_mut().map(|window| &mut window.entry);
 

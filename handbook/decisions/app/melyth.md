@@ -12912,3 +12912,18 @@ Remove: the reference draws it beside bundled ones too, where it cannot work. Sa
 read when the app starts, not by a session a test opens.
 
 **Proved by** the unit tests of `preset_lists.rs` and `preset_form.rs`: written, not yet run.
+
+## D-22442 · A secondary window takes the session's place while it responds, ticks or paints
+**Where:** apps/melyth/src/interface_session/window_focus.rs
+
+2026-12-25. Preferences, the file browser and every window opened from an editor passed events to their regions only. They opened no
+menu, dropdown, dialog or tooltip, ran no app operator and had no keymap. Each now has its own popups, dialogs, hosted popovers and
+pointer. While such a window responds, ticks or paints, its screen, icons and popups are swapped with the main window's, so the one
+path the main window uses serves it too. A second path for secondary windows was refused: it would have to repeat every operator.
+
+A gesture belongs to the window it began in, and events of other windows are ignored until it ends. Escape closes the render window
+only when no popup is open in it. Quitting chosen in a secondary window's prompt quits the app.
+
+A preference set is now applied wherever it is made, so the status bar's display choices and a dropdown in Preferences take effect.
+
+**Proved by** `a_menu_pressed_in_the_preferences_window_opens_there_and_not_over_the_main_window`: written, not yet run.

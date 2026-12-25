@@ -1,5 +1,5 @@
 use super::*;
-use melyth_interface_draw::draw_list::DrawItem;
+use crate::interface_session::window_focus::SessionWindow;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface::screen::interface_screen::InterfaceScreen;
 
@@ -51,6 +51,7 @@ impl InterfaceSession {
 
     pub fn close_panel(&mut self) {
         self.panel = None;
+        self.window_focus.forget(SessionWindow::Panel);
     }
 
     pub fn panel_resized(&mut self, width_points: f32, height_points: f32, pixels_per_point: f32) {
@@ -66,34 +67,10 @@ impl InterfaceSession {
     }
 
     pub fn panel_responds(&mut self, event: &RegionEvent) -> bool {
-        let Some(panel) = self.panel.as_mut() else { return false };
+        self.responded_in_window(SessionWindow::Panel, event);
+        self.panel_refreshed();
 
-        let outcome = routed_event(&mut self.melyth, panel, event);
-        let mut changed = false;
-
-        for entry in &outcome.preference_sets {
-            changed |= self.preferences_state.apply_set(entry);
-        }
-        for entry in &outcome.preference_sets {
-            if let Err(error) = self.chose_interface(entry) {
-                println!("the interface was not changed: {error}");
-            }
-        }
-
-        if changed {
-            let values = self.preferences_state.snapshot();
-
-            self.entry.hosts.preferences_values = Some(values.clone());
-
-            if let Some(panel) = self.panel.as_mut() {
-                panel.hosts.preferences_values = Some(values);
-                panel.screen.forget_painting();
-            }
-
-            self.panel_refreshed();
-        }
-
-        self.panel.as_ref().is_some_and(|open| open.screen.needs_paint())
+        self.panel_needs_paint()
     }
 
     pub fn panel_refreshed(&mut self) {
@@ -104,30 +81,14 @@ impl InterfaceSession {
 
     pub fn panel_needs_paint(&self) -> bool {
         self.panel.as_ref().is_some_and(|panel| panel.screen.needs_paint())
+            || self.window_focus.popups_need_paint(SessionWindow::Panel)
+    }
+
+    pub fn panel_shows_popups(&self) -> bool {
+        self.window_focus.shows_popups(SessionWindow::Panel)
     }
 
     pub fn panel_painted(&mut self) -> Result<bool, HostError> {
-        let Some(panel) = self.panel.as_mut() else { return Ok(false) };
-        if !panel.surface.paints_retained() {
-            return Err(HostError::NoPainter);
-        }
-
-        let paint = panel.screen.painted_groups(&mut self.atlas);
-        let mut wanted = BTreeSet::new();
-
-        for group in &paint.changed {
-            wanted.extend(group.items.iter().filter_map(|drawn| match drawn {
-                DrawItem::Icon(mark) => Some(mark.icon.clone()),
-                _ => None,
-            }));
-        }
-
-        supply_icons(&mut panel.surface, &mut self.panel_icons, wanted, self.pixels_per_point)?;
-
-        let presented = panel.surface.paint_retained(&paint, PANEL_BACKGROUND);
-
-        panel.screen.note_painted();
-
-        Ok(presented)
+        self.in_window(SessionWindow::Panel, |session| session.painted_over(PANEL_BACKGROUND)).unwrap_or(Ok(false))
     }
 }

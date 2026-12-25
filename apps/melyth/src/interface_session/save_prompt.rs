@@ -41,6 +41,10 @@ impl InterfaceSession {
         self.dialogs.save_prompt.quits
     }
 
+    pub(super) fn note_quitting(&mut self) {
+        self.dialogs.save_prompt.quits = true;
+    }
+
     pub fn asked_to_quit(&mut self) {
         if !self.asks_before_closing() || !self.opened_save_prompt(HeldStep::Quit) {
             self.dialogs.save_prompt.quits = true;
