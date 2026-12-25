@@ -2,6 +2,7 @@ use melyth_action_values::document::running_work_ids::JobKind;
 use melyth_action_values::grease_pencil::image::data::ImageType;
 use melyth_operators::jobs_core::jobs::JobStatus;
 use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_operators::session_preset_core::scene_rendering::rendered_size;
 use melyth_action_values::preference_values::interface_preferences::RenderDisplay;
@@ -23,7 +24,7 @@ impl RenderViewFacts {
         let image = project.images().iter().find(|image| image.image_type == ImageType::RenderResult)?;
 
         Some(Self {
-            display: RenderDisplay::chosen(&engine.view().animation_area.defaults),
+            display: RenderDisplay::chosen(&engine.animation_area().defaults),
             image: image.id.0,
             size_pixels: rendered_size(project.active_scene()?),
             rendering: engine

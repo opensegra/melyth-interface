@@ -1,25 +1,18 @@
 use crate::animation_editors::animation_editor_kind::AnimationEditorKind;
-use melyth_action_values::rigging::anim_data::AnimData;
-use melyth_action_values::rigging::anim_data::NlaStrip;
-use melyth_action_values::rigging::animated_owner::AnimatedOwner;
+use melyth_action_values::assets::library::data::block_key::DataBlockKind;
 use melyth_action_values::rigging::drivers::action::ActionId;
 use melyth_action_values::rigging::property_catalogue::property_definition;
-use melyth_action_values::animation_core_values::nla_operations::StripRef;
 use melyth_interface_draw::layout_tree::ChoiceOption;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::names::variant_names::named_variant;
 use melyth_foundation::names::variant_names::variant_name_or_empty;
-use melyth_operators::animate_animation_core::animation_channels::{channel_rows, listed_curve};
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
-use melyth_operators::session_interface_core::interface_engine_requests::{
-    InterfaceEngineReply, InterfaceEngineRequest, answer_interface_engine_request,
-};
 use melyth_action_values::animation_core_values::animation_channels::{AnimationChannelKind, ChannelFilter, ChannelRow, CurveRef};
 use melyth_action_values::rigging::animation_area::animation_editor::AnimationEditor;
 use melyth_action_values::rigging::animation_area::animation_view_toggles::AnimationViewToggle;
-use melyth_action_values::rigging::animation_area::marker_target::{ActivePartAnimation, MarkerTarget};
+use melyth_action_values::rigging::animation_area::marker_target::MarkerTarget;
 use melyth_screen_values::screen_layout::other_editor::OtherEditor;
 
 pub const RENAMED_CHOICES: [(&str, &str); 1] = [("CONT_ACCEL", "continuous_acceleration")];
@@ -61,7 +54,7 @@ pub fn channel_index_of(rows: &[ChannelRow], key: &str) -> Option<usize> {
 }
 
 pub fn channel_kind_of_key(engine: &EngineSnapshot, filter: &ChannelFilter, key: &str) -> Option<AnimationChannelKind> {
-    let rows = channel_rows(engine, filter);
+    let rows = engine.channel_rows(filter);
 
     channel_index_of(&rows, key).map(|row_index| rows[row_index].kind.clone())
 }
@@ -114,24 +107,9 @@ pub fn choices_of(owner: &str, identifier: &str) -> Vec<ChoiceOption> {
         .unwrap_or_default()
 }
 
-pub fn active_owner_animation(engine: &EngineSnapshot) -> Option<(AnimatedOwner, Option<AnimData>)> {
-    match answer_interface_engine_request(engine, InterfaceEngineRequest::EngineActiveOwnerAnimation).ok()? {
-        InterfaceEngineReply::EngineActiveOwnerAnimation(found) => found,
-        InterfaceEngineReply::EngineActiveStrip(_) => None,
-    }
-}
-
-pub fn active_strip(engine: &EngineSnapshot) -> Option<(StripRef, NlaStrip)> {
-    match answer_interface_engine_request(engine, InterfaceEngineRequest::EngineActiveStrip).ok()? {
-        InterfaceEngineReply::EngineActiveStrip(found) => found,
-        InterfaceEngineReply::EngineActiveOwnerAnimation(_) => None,
-    }
-}
-
 pub fn active_curve_reference(engine: &EngineSnapshot, rows: &[ChannelRow]) -> Option<CurveRef> {
     let curves: Vec<&CurveRef> = rows.iter().filter_map(|row| row.kind.curve()).collect();
-    let active =
-        curves.iter().find(|reference| listed_curve(engine.project(), reference).is_some_and(|found| found.active));
+    let active = curves.iter().find(|reference| engine.animated_curve(reference).is_some_and(|found| found.active));
     let selected =
         || rows.iter().find(|row| row.selected && row.kind.curve().is_some()).and_then(|row| row.kind.curve());
 
@@ -160,26 +138,10 @@ pub fn text_of(shown: &ShownValue) -> Option<&str> {
     }
 }
 
-pub fn active_part_animation(engine: &EngineSnapshot) -> Option<ActivePartAnimation> {
-    let project = engine.project();
-    let part = project.active_part()?;
-    let found = project.part(part)?;
-    let action_of = |owner| project.anim_data_of(owner).and_then(|animation| animation.action).map(|action| action.0);
-    let shape_keys_mesh =
-        found.mesh.filter(|mesh| project.mesh(*mesh).is_some_and(|shown_mesh| shown_mesh.shape_keys.is_some()));
-
-    Some(ActivePartAnimation {
-        part: part.0,
-        action: action_of(AnimatedOwner::Object(part)),
-        shape_keys_mesh: shape_keys_mesh.map(|mesh| mesh.0),
-        shape_keys_action: shape_keys_mesh.and_then(|mesh| action_of(AnimatedOwner::ShapeKeys(mesh))),
-    })
-}
-
 pub fn marker_target_of(engine: &EngineSnapshot, kind: AnimationEditorKind, area: &str) -> MarkerTarget {
-    let mode = engine.view().animation_area.filter(animation_editor_of(kind), area).mode;
-    let shows_pose_markers = engine.view().animation_area.is_on(AnimationViewToggle::ShowPoseMarkers, area);
-    let active = active_part_animation(engine);
+    let mode = engine.animation_area().filter(animation_editor_of(kind), area).mode;
+    let shows_pose_markers = engine.animation_area().is_on(AnimationViewToggle::ShowPoseMarkers, area);
+    let active = engine.active_part_animation();
 
     MarkerTarget::under_pointer(Some(mode), kind == AnimationEditorKind::DopeSheet, shows_pose_markers, active.as_ref())
 }
@@ -194,12 +156,11 @@ pub fn action_of_identifier(identifier: &str) -> Option<ActionId> {
 
 pub fn action_options(engine: &EngineSnapshot) -> Vec<ChoiceOption> {
     engine
-        .project()
-        .actions()
-        .iter()
+        .data_block_rows(DataBlockKind::Action)
+        .into_iter()
         .map(|action| ChoiceOption {
-            identifier: action_identifier(action.id),
-            label: action.name.clone(),
+            identifier: action_identifier(ActionId(action.id)),
+            label: action.name,
             icon: None,
             tooltip: None,
             arrives: None,

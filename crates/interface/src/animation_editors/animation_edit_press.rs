@@ -7,9 +7,6 @@ use crate::animation_editors::melyth_animation_editors_edits::{
 use crate::animation_editors::melyth_animation_editors_edits::{edited_curve, edited_modifiers};
 use crate::animation_editors::melyth_animation_editors_engine::action_of_identifier;
 use crate::animation_editors::melyth_animation_editors_engine::active_curve_reference;
-use crate::animation_editors::melyth_animation_editors_engine::active_owner_animation;
-use crate::animation_editors::melyth_animation_editors_engine::active_part_animation;
-use crate::animation_editors::melyth_animation_editors_engine::active_strip;
 use crate::animation_editors::melyth_animation_editors_engine::animation_editor_of;
 use crate::animation_editors::melyth_animation_editors_engine::flag_of;
 use crate::animation_editors::melyth_animation_editors_engine::named_of;
@@ -19,8 +16,7 @@ use crate::animation_editors::melyth_animation_editors_sidebar::action_range_of;
 use melyth_actions::press_plan::PressPlan;
 use melyth_actions::actions_animation::AnimationAction;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_operators::animate_animation_core::animation_channels::{channel_rows, listed_curve};
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_action_values::rigging::animation_area::marker_target::MarkerTarget;
 use melyth_action_values::animation_core_values::marker_operations::ActionOperation;
@@ -31,16 +27,16 @@ pub fn change_active_curve_plan(
     area: &str,
     edit: &AnimationCurveEdit<'_>,
 ) -> Option<PressPlan> {
-    let filter = engine.view().animation_area.filter(animation_editor_of(kind), area);
-    let rows = channel_rows(engine, &filter);
+    let filter = engine.animation_area().filter(animation_editor_of(kind), area);
+    let rows = engine.channel_rows(&filter);
     let reference = active_curve_reference(engine, &rows)?;
-    let edited = edited_curve(listed_curve(engine.project(), &reference)?, edit)?;
+    let edited = edited_curve(engine.animated_curve(&reference)?, edit)?;
 
     Some(PressPlan::of_action(AnimationAction::ReplaceCurve { curve: reference, with: Box::new(edited) }))
 }
 
 pub fn change_active_strip_plan(engine: &EngineSnapshot, edit: &StripEdit<'_>) -> Option<PressPlan> {
-    let (reference, strip) = active_strip(engine)?;
+    let (reference, strip) = engine.active_nla_strip()?;
     let mut edited = strip.clone();
 
     match edit {
@@ -75,7 +71,7 @@ pub fn change_action_range_plan(
     field: ActionRangeField,
     shown: &ShownValue,
 ) -> Option<PressPlan> {
-    let (_, animation) = active_owner_animation(engine)?;
+    let (_, animation) = engine.active_owner_animation()?;
     let action_id = animation?.action?;
     let range = action_range_of(engine, action_id)?;
 
@@ -98,22 +94,22 @@ pub fn assign_action_plan(
     shown: &ShownValue,
 ) -> Option<PressPlan> {
     let action = action_of_identifier(text_of(shown)?)?;
-    let mode = engine.view().animation_area.filter(animation_editor_of(kind), area).mode;
+    let mode = engine.animation_area().filter(animation_editor_of(kind), area).mode;
     let mode_owner = (kind == AnimationEditorKind::DopeSheet)
-        .then(|| MarkerTarget::action_owner(mode, active_part_animation(engine).as_ref()))
+        .then(|| MarkerTarget::action_owner(mode, engine.active_part_animation().as_ref()))
         .flatten()
         .map(|owner| owner.owner);
     let owner = match mode_owner {
         Some(owner) => owner,
-        None => active_owner_animation(engine)?.0,
+        None => engine.active_owner_animation()?.0,
     };
 
     Some(edit_action_plan(ActionOperation::Assign { owner, action: Some(action) }))
 }
 
 pub fn change_anim_data_plan(engine: &EngineSnapshot, field: AnimDataField, shown: &ShownValue) -> Option<PressPlan> {
-    let (owner, animation) = active_owner_animation(engine)?;
-    let animation = animation.unwrap_or_default();
+    let (owner, animation) = engine.active_owner_animation()?;
+    let animation = animation.cloned().unwrap_or_default();
     let (mut blend, mut extend, mut influence) = (animation.blend, animation.extend, animation.influence);
 
     match field {
@@ -126,9 +122,9 @@ pub fn change_anim_data_plan(engine: &EngineSnapshot, field: AnimDataField, show
 }
 
 pub fn rename_slot_plan(engine: &EngineSnapshot, shown: &ShownValue) -> Option<PressPlan> {
-    let (_, animation) = active_owner_animation(engine)?;
+    let (_, animation) = engine.active_owner_animation()?;
     let animation = animation?;
-    let action = engine.project().action(animation.action?)?;
+    let action = engine.action(animation.action?)?;
     let slot = animation
         .slot
         .and_then(|handle| action.slots.iter().find(|slot| slot.handle == handle))

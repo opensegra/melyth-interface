@@ -4,9 +4,8 @@ use melyth_actions::press_plan::PressPlan;
 use melyth_action_values::animation_core_values::nla_operations::{NlaOperation, StripRef};
 use melyth_actions::actions_animation::AnimationAction;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_operators::animate_animation_core::animation_channels::channel_rows;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_engine_session::animation_area_engine_requests::AnimationAreaEngineRequest;
 use melyth_action_values::animation_core_values::animation_channels::{AnimationChannelKind, ChannelFilter};
 use melyth_action_values::animation_core_values::channel_operations::{ChannelOperation, ChannelSettingChange, ModifierType};
@@ -50,11 +49,11 @@ fn drag_step_of(
     filter: ChannelFilter,
     target: DragTarget,
 ) -> EditorDragStep {
-    let keyframing = &engine.project().tool_settings().keyframing;
+    let keyframing = &engine.tool_settings().keyframing;
     let snaps = if kind == AnimationEditorKind::Drivers { keyframing.snap_driver_keys } else { keyframing.snap_keys };
-    let merge = engine.view().animation_area.is_on(AnimationViewToggle::AutoMergeKeys, area);
+    let merge = engine.animation_area().is_on(AnimationViewToggle::AutoMergeKeys, area);
     let syncs = kind == AnimationEditorKind::DopeSheet
-        && engine.view().animation_area.is_on(AnimationViewToggle::MarkerSync, area);
+        && engine.animation_area().is_on(AnimationViewToggle::MarkerSync, area);
 
     match target {
         DragTarget::Strips => EditorDragStep::StripMove { filter, snaps },
@@ -165,7 +164,7 @@ fn canvas_command_press(
             let curves = if column {
                 Vec::new()
             } else {
-                let rows = channel_rows(engine, &filter);
+                let rows = engine.channel_rows(&filter);
                 let Some(index) = channel_index_of(&rows, &channel) else {
                     return AnimationPress::Plan(PressPlan::default());
                 };
@@ -235,7 +234,7 @@ fn canvas_command_press(
             edit_nla_plan(&filter, NlaOperation::Box { strips, extend, deselect })
         }
         Command::StartDrag { target } => {
-            let is_live = engine.view().animation_area.is_on(AnimationViewToggle::RealtimeUpdate, area);
+            let is_live = engine.animation_area().is_on(AnimationViewToggle::RealtimeUpdate, area);
             let step = drag_step_of(engine, kind, area, filter, target);
 
             return AnimationPress::AreaRequest(AnimationAreaEngineRequest::EditorDragStart {
@@ -279,7 +278,7 @@ pub fn animation_command_press(
     area: &str,
     command: AnimationEditorCommand,
 ) -> AnimationPress {
-    let filter = engine.view().animation_area.filter(animation_editor_of(kind), area);
+    let filter = engine.animation_area().filter(animation_editor_of(kind), area);
 
     animation_command_press_in(engine, (kind, filter), area, command)
 }
@@ -309,7 +308,7 @@ pub fn add_modifier_plan(
         return None;
     }
 
-    let filter = engine.view().animation_area.filter(animation_editor_of(kind), area);
+    let filter = engine.animation_area().filter(animation_editor_of(kind), area);
     let modifier: ModifierType = named_of(modifier)?;
     let plan = match owner {
         ModifierOwner::Curve => {
@@ -330,7 +329,7 @@ pub fn field_path_plan(
 ) -> Option<PressPlan> {
     match field {
         FieldPath::ChannelName { channel } => {
-            let filter = engine.view().animation_area.filter(animation_editor_of(kind), area);
+            let filter = engine.animation_area().filter(animation_editor_of(kind), area);
             let channel = channel_kind_of_key(engine, &filter, channel)?;
             let operation = ChannelOperation::Rename { channel, name: text_of(shown)?.to_owned() };
 

@@ -37,6 +37,7 @@ use melyth_action_values::animation_core_values::animation_channels::AnimationCh
 use melyth_action_values::rigging::animation_area::animation_area_settings::AnimationAreaSettings;
 use melyth_action_values::rigging::animation_area::animation_editor::AnimationEditor;
 use melyth_engine_session::animation_area_engine_requests::{AnimationAreaEngineReply, AnimationAreaEngineRequest};
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 
 use melyth_action_values::rigging::animation_area::animation_area_settings::{cursor_value_key, shows_cursor_key};
 
@@ -46,7 +47,7 @@ pub fn apply_animation_editors_typed(
     area: &str,
     command: AnimationEditorCommand,
 ) -> AnimationEditorsOutcome {
-    let filter = melyth.engine.published_snapshot().view.animation_area.filter(animation_editor_of(kind), area);
+    let filter = melyth.engine.published_snapshot().animation_area().filter(animation_editor_of(kind), area);
 
     if let AnimationEditorCommand::FlipChannelSetting { channel, setting } = &command
         && *setting == ChannelToggle::Expand
@@ -86,7 +87,7 @@ fn perform_plan(melyth: &mut MelythEngine, plan: Option<PressPlan>) -> Option<bo
 
 fn flipped_summary_collapse(melyth: &mut MelythEngine, kind: AnimationEditorKind, area: &str) -> PreferenceDefaults {
     let editor = animation_editor_of(kind);
-    let mut settings = melyth.engine.published_snapshot().view.animation_area.settings(area, editor);
+    let mut settings = melyth.engine.published_snapshot().animation_area().settings(area, editor);
 
     settings.summary_collapsed = !settings.summary_collapsed;
 
@@ -115,7 +116,7 @@ fn change_area_setting(
     shown: &ShownValue,
 ) -> Option<PreferenceDefaults> {
     let editor = animation_editor_of(kind);
-    let mut settings = melyth.engine.published_snapshot().view.animation_area.settings(area, editor);
+    let mut settings = melyth.engine.published_snapshot().animation_area().settings(area, editor);
 
     match setting {
         AreaSetting::OnlySelected => settings.only_selected = flag_of(shown)?,

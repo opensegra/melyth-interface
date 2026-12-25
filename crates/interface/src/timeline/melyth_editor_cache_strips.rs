@@ -1,11 +1,9 @@
 use crate::app_windows::app_window_snapshot::AppWindowSnapshot;
-use melyth_action_values::document::part::id::PartId;
 use melyth_interface_draw::cache_strips::cache_strip::{CacheDisplaySettings, CacheStrip, CacheStripKind, CacheStripState};
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_foundation::sim_cache_core::cache_owner::CacheKind;
-use melyth_foundation::sim_cache_core::cache_status::{CacheSpanState, CacheStatusSpan};
-use melyth_operators::point_cache_application::{WORLD_PART, cache_status_spans};
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_foundation::sim_cache_core::cache_status::CacheSpanState;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_action_values::preference_values::timeline_settings;
 
@@ -54,23 +52,10 @@ fn strip_state_of(state: CacheSpanState) -> CacheStripState {
     }
 }
 
-fn span_is_of_active_part(span: &CacheStatusSpan, active: PartId, active_is_rigid_body: bool) -> bool {
-    if span.owner.kind == CacheKind::RigidBodyWorld {
-        return span.owner.part == WORLD_PART && active_is_rigid_body;
-    }
-
-    span.owner.part == active.0
-}
-
 pub fn active_object_cache_strips(engine: &EngineSnapshot) -> Vec<CacheStrip> {
-    let project = engine.project();
-    let Some(active) = project.active_part() else { return Vec::new() };
-
-    let active_is_rigid_body = project.part(active).is_some_and(|part| part.physics.rigid_body.is_some());
-
-    cache_status_spans(engine)
+    engine
+        .active_cache_spans()
         .into_iter()
-        .filter(|span| span_is_of_active_part(span, active, active_is_rigid_body))
         .filter_map(|span| {
             Some(CacheStrip {
                 kind: strip_kind_of(span.owner.kind)?,
@@ -86,7 +71,6 @@ pub fn active_object_cache_strips(engine: &EngineSnapshot) -> Vec<CacheStrip> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use melyth_foundation::sim_cache_core::cache_owner::CacheOwner;
 
     #[test]
     fn every_drawn_kind_stands_for_the_cache_menu_row_its_cache_names() {
@@ -95,19 +79,6 @@ mod tests {
 
             assert_eq!(drawn, kind.timeline_identifier(), "{kind:?}");
         }
-    }
-
-    #[test]
-    fn the_rigid_body_world_strip_waits_for_an_active_object_that_is_a_rigid_body() {
-        let world = CacheStatusSpan {
-            owner: CacheOwner { part: WORLD_PART, kind: CacheKind::RigidBodyWorld, slot: 0 },
-            frame_start: 1,
-            frame_end: 10,
-            state: CacheSpanState::Cached,
-        };
-
-        assert!(span_is_of_active_part(&world, PartId(7), true));
-        assert!(!span_is_of_active_part(&world, PartId(7), false));
     }
 
     #[test]

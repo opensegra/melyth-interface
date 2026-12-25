@@ -6,57 +6,27 @@ use crate::timeline::timeline_snapshot::{MarkedKey, TimelineSnapshot};
 use crate::tree::changed_fields::changes_stay_within;
 use melyth_action_values::data_keys::data_field::DataField;
 use melyth_action_values::data_keys::key_field::FieldKey;
-use melyth_action_values::document::part::id::PartId;
-use melyth_action_values::rigging::animated_owner::AnimatedOwner;
 use melyth_actions::data::DataAction;
 use melyth_action_values::animation_core_values::keying_targets::FrameJump;
 use melyth_actions::actions_animation::AnimationAction;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_actions::operator_ids::Action;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_action_values::preference_values::timeline_settings::SHOWS_MARKERS_KEY;
 
 pub fn shows_keys_from_selected_only(engine: &EngineSnapshot) -> bool {
-    let project = engine.project();
-
-    project.scenes().get(project.active_scene_index()).is_none_or(|scene| scene.timing.show_keys_from_selected_only)
-}
-
-pub fn timeline_owners(engine: &EngineSnapshot) -> Vec<AnimatedOwner> {
-    let project = engine.project();
-    let listed: Vec<PartId> = if shows_keys_from_selected_only(engine) {
-        project.selected_parts().clone()
-    } else {
-        project.parts().iter().map(|part| part.id).collect()
-    };
-    let mut owners: Vec<AnimatedOwner> = project
-        .scenes()
-        .get(project.active_scene_index())
-        .map(|scene| AnimatedOwner::Scene(scene.id))
-        .into_iter()
-        .collect();
-
-    for part in &listed {
-        for owner in [Some(AnimatedOwner::Object(*part)), project.data_owner_of(*part)].into_iter().flatten() {
-            if !owners.contains(&owner) {
-                owners.push(owner);
-            }
-        }
-    }
-
-    owners
+    engine.scene_timing().is_none_or(|timing| timing.show_keys_from_selected_only)
 }
 
 pub fn marked_keys_of(engine: &EngineSnapshot) -> Vec<MarkedKey> {
-    let project = engine.project();
     let mut marked: Vec<MarkedKey> = Vec::new();
 
-    for owner in timeline_owners(engine) {
-        let Some(animation) = project.anim_data_of(owner) else { continue };
+    for owner in engine.timeline_owners() {
+        let Some(animation) = engine.animation_data(owner) else { continue };
         let Some(slot) = animation
             .action
-            .and_then(|action| project.action(action))
+            .and_then(|action| engine.action(action))
             .zip(animation.slot)
             .and_then(|(action, handle)| action.slot(handle))
         else {
@@ -87,10 +57,9 @@ pub fn shows_markers_in(preferences: Option<&AppWindowSnapshot>) -> bool {
 }
 
 pub fn timeline_snapshot(engine: &EngineSnapshot, preferences: Option<&AppWindowSnapshot>) -> TimelineSnapshot {
-    let project = engine.project();
-    let Some(scene) = project.scenes().get(project.active_scene_index()) else { return TimelineSnapshot::default() };
+    let Some(timing) = engine.scene_timing() else { return TimelineSnapshot::default() };
 
-    let timing = &scene.timing;
+    let keyframing = &engine.tool_settings().keyframing;
     let (frame_start, frame_end) = if timing.use_preview_range {
         (timing.preview_start, timing.preview_end)
     } else {
@@ -103,9 +72,9 @@ pub fn timeline_snapshot(engine: &EngineSnapshot, preferences: Option<&AppWindow
         frame_start,
         frame_end,
         frames_per_second,
-        playing: engine.tools().playback_start.is_some(),
-        auto_keying: project.tool_settings().keyframing.auto_keying,
-        snap_playhead: project.tool_settings().keyframing.snap_playhead,
+        playing: engine.is_playing(),
+        auto_keying: keyframing.auto_keying,
+        snap_playhead: keyframing.snap_playhead,
         use_preview_range: timing.use_preview_range,
         shows_markers: shows_markers_in(preferences),
         shows_subframe: timing.show_subframe,
@@ -126,12 +95,11 @@ pub fn timeline_snapshot_patch(
         return None;
     }
 
-    let project = engine.project();
-    let scene = project.scenes().get(project.active_scene_index())?;
+    let timing = engine.scene_timing()?;
 
     Some(TimelineSnapshot {
-        current_frame: scene.timing.frame(),
-        playing: engine.tools().playback_start.is_some(),
+        current_frame: timing.frame(),
+        playing: engine.is_playing(),
         cache_strips: active_object_cache_strips(engine),
         ..previous.clone()
     })
@@ -151,7 +119,7 @@ pub fn frame_jump_of(operation: TimelineOperation) -> Option<FrameJump> {
 
 pub fn timeline_action_of(engine: &EngineSnapshot, operation: TimelineOperation) -> Option<Action> {
     if matches!(operation, TimelineOperation::ToggleAutoKeying | TimelineOperation::ToggleSnapPlayhead) {
-        let mut settings = engine.project().tool_settings().clone();
+        let mut settings = engine.tool_settings().clone();
         let keyframing = &mut settings.keyframing;
 
         if operation == TimelineOperation::ToggleAutoKeying {
