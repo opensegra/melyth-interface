@@ -91,7 +91,7 @@ impl InterfaceSession {
         Ok(())
     }
 
-    fn note_drawn_interface(&mut self) -> Result<(), HostError> {
+    pub(super) fn note_drawn_interface(&mut self) -> Result<(), HostError> {
         self.preferences_state.show_interface_choice(self.interface_style)?;
         self.repaint_every_window();
 
