@@ -32,8 +32,9 @@ use crate::image_editor::image_forms::{
 };
 use crate::image_editor::image_template_rows::image_template_rows;
 use crate::image_editor::sidebar_template_rows::{
-    SidebarFacts, active_tool_template_rows, coordinate_control, histogram_rows, mask_layer_list, render_slot_list,
-    sample_line_histogram_rows, tile_list, uv_coordinate_scale, uv_vertex_rows, vectorscope_rows, waveform_rows,
+    SidebarFacts, active_tool_template_rows, coordinate_control, histogram_rows, mask_layer_list, metadata_rows,
+    render_slot_list, sample_line_histogram_rows, tile_list, uv_coordinate_scale, uv_vertex_rows, vectorscope_rows,
+    waveform_rows,
 };
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -48,6 +49,7 @@ enum ImageSidebarPanel {
     ImageProperties,
     RenderSlots,
     UdimTiles,
+    Metadata,
     UvVertex,
     Display,
     UvCursor,
@@ -132,11 +134,12 @@ const TABLES: [(SidebarFamily, SidebarTab, &str); 8] = [
     (SidebarFamily::Uv, SidebarTab::Image, "sidebar.uv.image"),
     (SidebarFamily::Uv, SidebarTab::View, "sidebar.uv.view"),
 ];
-const PANEL_POLLS: [(&str, ImageSidebarPanel); 18] = [
+const PANEL_POLLS: [(&str, ImageSidebarPanel); 19] = [
     ("IMAGE_PT_active_tool", ImageSidebarPanel::ActiveTool),
     ("IMAGE_PT_image_properties", ImageSidebarPanel::ImageProperties),
     ("IMAGE_PT_render_slots", ImageSidebarPanel::RenderSlots),
     ("IMAGE_PT_udim_tiles", ImageSidebarPanel::UdimTiles),
+    ("IMAGE_PT_metadata", ImageSidebarPanel::Metadata),
     ("IMAGE_PT_uv", ImageSidebarPanel::UvVertex),
     ("IMAGE_PT_view_display", ImageSidebarPanel::Display),
     ("IMAGE_PT_uv_cursor", ImageSidebarPanel::UvCursor),
@@ -236,6 +239,12 @@ impl ResolvedRows {
         }
 
         drawn.rows
+    }
+}
+
+impl ImageSidebarPanel {
+    fn is_in_both_editors(self) -> bool {
+        matches!(self, ImageSidebarPanel::Metadata | ImageSidebarPanel::UvVertex)
     }
 }
 
@@ -498,6 +507,7 @@ fn template_rows(poll: ImageSidebarPanel, template: PanelTemplate, facts: &Sideb
     let rows = match (poll, template) {
         (ImageSidebarPanel::ActiveTool, PanelTemplate::Icon) => active_tool_template_rows(facts),
         (ImageSidebarPanel::ImageProperties, PanelTemplate::Image) => image_template_rows(facts.snapshot),
+        (ImageSidebarPanel::Metadata, PanelTemplate::Metadata) => return metadata_rows(facts),
         (ImageSidebarPanel::UvVertex, PanelTemplate::UvVertex) => uv_vertex_rows(facts),
         (ImageSidebarPanel::Histogram, PanelTemplate::Histogram) => histogram_rows(facts),
         (ImageSidebarPanel::SampleLine, PanelTemplate::Histogram) => sample_line_histogram_rows(facts),
@@ -684,7 +694,7 @@ impl ImageSidebarTables {
     fn is_shown(&self, panel: &TabledPanel, tab: SidebarTab, facts: &SidebarFacts<'_>) -> bool {
         let family = family_of(facts);
         let in_family = panel.family == family
-            || panel.poll == ImageSidebarPanel::UvVertex
+            || panel.poll.is_in_both_editors()
             || (panel.family == SidebarFamily::Image && !has_table(family, tab));
 
         panel.tab == tab && in_family
@@ -696,9 +706,12 @@ impl ImageSidebarTables {
         facts: &SidebarFacts<'_>,
         resolved: &mut ResolvedRows,
     ) -> Vec<PanelDefinition> {
-        self.panels
-            .iter()
-            .filter(|panel| self.is_shown(panel, tab, facts))
+        let mut shown: Vec<_> = self.panels.iter().filter(|panel| self.is_shown(panel, tab, facts)).collect();
+
+        shown.sort_by_key(|panel| panel.poll == ImageSidebarPanel::Metadata);
+
+        shown
+            .into_iter()
             .map(|panel| PanelDefinition {
                 header: resolved_rows(&panel.definition.header, panel, facts, resolved),
                 body: resolved_rows(&panel.definition.body, panel, facts, resolved),

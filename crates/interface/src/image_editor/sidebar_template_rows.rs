@@ -11,7 +11,9 @@ use crate::image_editor::generated_pictures::histogram_curves;
 use crate::image_editor::image_area_settings::ImageAreaSettings;
 use crate::image_editor::image_editor_controls::{ImageListKind, SLOT_RENAME, UV_VERTEX_X, UV_VERTEX_Y};
 use crate::image_editor::image_editor_snapshot::ImageEditorSnapshot;
-use crate::image_editor::image_forms::{ACTIVE_TOOL_FORM, DrawnRows, ImageForm, LIST_FORM, SCOPE_FORM, UV_VERTEX_FORM};
+use crate::image_editor::image_forms::{
+    ACTIVE_TOOL_FORM, DrawnRows, ImageForm, LIST_FORM, METADATA_FORM, SCOPE_FORM, UV_VERTEX_FORM,
+};
 use crate::image_editor::image_view_transform::UV_SPACE_PIXELS;
 use crate::image_editor::tool_column::active_tool_title;
 use crate::image_editor::tool_settings_layout::active_tool_rows;
@@ -27,6 +29,7 @@ const HAS_MEDIAN: &str = "form.has_median";
 const TOOL_TITLE: &str = "form.tool_title";
 const RENAME_PATH: &str = "form.rename_path";
 const LINES_LIST: &str = "lines";
+const FIELDS_LIST: &str = "fields";
 const RENAME_DETAIL: &str = "rename";
 const RENDERED_ICON: &str = "RENDER_RESULT";
 const SLOT_ICON: &str = "IMAGE";
@@ -174,6 +177,26 @@ pub fn mask_layer_list(facts: &SidebarFacts<'_>) -> DrawnRows {
         .collect();
 
     list_rows(ImageListKind::MaskLayers, lines)
+}
+
+pub fn metadata_rows(facts: &SidebarFacts<'_>) -> Option<DrawnRows> {
+    if !facts.snapshot.shows_render_result() {
+        return None;
+    }
+
+    let fields = facts.snapshot.render_slots.metadata.fields();
+    let entries = fields
+        .into_iter()
+        .map(|(name, text)| ListedEntry {
+            id: name.to_owned(),
+            label: name.to_owned(),
+            detail: text.to_owned(),
+            enabled: true,
+            picture: 0,
+        })
+        .collect();
+
+    Some(ImageForm::default().listed(FIELDS_LIST, entries).drawn(METADATA_FORM))
 }
 
 fn scope_rows(shape: ScopeShape) -> DrawnRows {

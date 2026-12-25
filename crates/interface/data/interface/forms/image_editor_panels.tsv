@@ -220,3 +220,8 @@ node	body	4		bound_operator	{id}	{label}	{text:{id}.icon}
 panel	image_editor.form.scope		headless
 node	body	0	form.no_image	dimmed	No image
 node	body	0	!form.no_image	scope	scope	{text:form.scope_height}
+panel	image_editor.form.metadata		headless
+node	body	0		each	fields
+node	body	1		row
+node	body	2		label	{label}
+node	body	2		label	{detail}

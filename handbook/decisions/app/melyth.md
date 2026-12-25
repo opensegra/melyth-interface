@@ -12773,3 +12773,22 @@ dependencies follow the data keys here.
 
 **Proved by** `a_driver_popover_edit_reaches_the_driver_in_one_undo_step` and the unit tests of the first three files: written, not
 yet run.
+
+## D-22434 · The Image, Clip and Sequencer sidebars have their Metadata panels
+**Where:** crates/interface/data/interface/panels/panels_sidebar.tsv, crates/interface/src/image_editor/sidebar_template_rows.rs, crates/interface/src/image_editor/sidebar_tables.rs, crates/interface/src/media_editors/melyth_media_editors_sidebar.rs
+
+2026-12-25. The three panels come from the panel table like every other one, with one `template.metadata` row. The Image and UV
+editors show the panel while an image is shown, closed at first. The Clip editor has it in the Footage tab. The Sequencer has a
+Metadata tab, last, while its preview shows the picture and not a scope.
+
+For the render result, the image panel lists each field as its name and its text. They are read from the text boxes of the
+metadata overlay, so the frame range, memory, host name and lens are missing and the order is the boxes' order. An image from a
+file, a clip and the sequencer's picture show one disabled row that names the engine issue, because the snapshot has no metadata
+for them. An empty panel would say that the file has none.
+
+The Metadata panel is the last one of its tab in both editors, as its order in the reference says. UV Vertex stays first in the UV
+editor.
+
+**Proved by** `the_metadata_panel_lists_the_render_results_fields_as_name_and_text`,
+`an_image_from_a_file_shows_one_row_that_waits_for_its_metadata` and `the_sequencer_metadata_tab_needs_the_preview_picture`:
+written, not yet run.
