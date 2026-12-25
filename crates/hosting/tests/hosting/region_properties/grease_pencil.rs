@@ -8,6 +8,7 @@ use melyth_application::engine_connection::connect_application_engine;
 use melyth_application::session_client_core::job_runner::start_or_apply_action;
 use melyth_document_tools::history::execute::Source;
 use melyth_hosting::interface_region_content::melyth_region_properties::melyth_region_content::properties_content_of;
+use melyth_hosting::interface_region_content::melyth_region_properties::refresh_properties_editor;
 use melyth_interface::panels::properties_content::PropertiesContent;
 use melyth_interface::region::properties_editor::PropertiesEditor;
 use melyth_interface::view_state::properties_subject::PropertiesSubject;
@@ -62,11 +63,7 @@ fn property_paths_of_tab(engine: &EngineSnapshot, tab: &str) -> Vec<String> {
     let mut editor = PropertiesEditor::new(360.0, 4000.0);
 
     editor.request_tab(tab);
-    melyth_hosting::interface_region_content::melyth_region_properties::refresh_properties_editor(
-        &mut editor,
-        engine,
-        &subject,
-    );
+    refresh_properties_editor(&mut editor, engine, &subject);
 
     let region = editor.active_panels_mut().unwrap_or_else(|| panic!("the tab has a region"));
 

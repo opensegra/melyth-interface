@@ -281,6 +281,42 @@ fn pressing_the_view_menu_opens_its_operations_and_a_choice_runs_one() -> TestOu
 }
 
 #[test]
+fn every_header_choice_runs_the_operation_it_carries_whatever_menu_names_it() -> TestOutcome {
+    let mut atlas = load_system_atlas()?;
+    let mut region = region_with(snapshot_in(ClipEditorView::DopeSheet), &mut atlas);
+    let views = header_choices(&mut region, &mut atlas, "media.header_choices.clip_view");
+    let sort_methods = header_choices(&mut region, &mut atlas, "media.header_choices.sort_method");
+
+    assert_eq!((views.len(), sort_methods.len()), (3, 6));
+
+    for choice in views.into_iter().chain(sort_methods) {
+        let reply = region.respond(&RegionEvent::MenuChosen {
+            control_id: "another.menu".to_owned(),
+            choice: MenuChoice::Region(choice.operation.clone()),
+        });
+
+        assert!(reply.redraw);
+        assert_eq!(reply.commands, vec![RegionCommand::RunOperator { operation: choice.operation }]);
+    }
+
+    Ok(())
+}
+
+#[test]
+fn a_plain_value_named_after_a_header_menu_runs_nothing() -> TestOutcome {
+    let mut atlas = load_system_atlas()?;
+    let mut region = region_with(snapshot_in(ClipEditorView::Clip), &mut atlas);
+    let reply = region.respond(&RegionEvent::MenuChosen {
+        control_id: "media.header_choices.clip_view".to_owned(),
+        choice: MenuChoice::Value("GRAPH".to_owned()),
+    });
+
+    assert!(reply.commands.is_empty(), "{:?}", reply.commands);
+
+    Ok(())
+}
+
+#[test]
 fn the_dope_sheet_header_offers_its_filters_its_sort_menu_and_the_invert_toggle() -> TestOutcome {
     let mut atlas = load_system_atlas()?;
     let mut region = region_with(snapshot_in(ClipEditorView::DopeSheet), &mut atlas);

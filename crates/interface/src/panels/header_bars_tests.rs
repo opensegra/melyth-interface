@@ -152,6 +152,23 @@ fn the_node_editor_header_bar_holds_its_recorded_menus_template_and_toggles_in_o
 }
 
 #[test]
+fn an_editor_s_menus_bar_is_found_in_its_own_space_only() {
+    for (space, menu) in [
+        ("clip_editor", "CLIP_MT_tracking_editor_menus"),
+        ("clip_editor", "CLIP_MT_masking_editor_menus"),
+        ("topbar", "TOPBAR_MT_editor_menus"),
+    ] {
+        let bar = header_menus_bar(space, menu).unwrap_or_else(|| panic!("no {menu} bar in {space}"));
+
+        assert_eq!((bar.id.as_str(), bar.tab.as_str()), (menu, header_bar_tab(space, MENUS_REGION).as_str()));
+        assert!(!bar.body.is_empty(), "{menu} has no rows");
+    }
+
+    assert!(header_menus_bar("topbar", "CLIP_MT_tracking_editor_menus").is_none());
+    assert!(header_menus_bar("clip_editor", "CLIP_HT_header").is_none());
+}
+
+#[test]
 fn a_separator_spacer_of_the_reference_loads_as_a_flexible_space() {
     let spacers = node_bar().body.iter().filter(|row| leaves(std::slice::from_ref(row)) == ["FlexibleSpace"]).count();
     let shown = resolved_node_bar(&shader_object_read(true), &HashMap::new());

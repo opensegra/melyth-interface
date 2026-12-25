@@ -11,7 +11,7 @@ use super::built_panel_tables;
 
 use super::built_tab_panels;
 
-use super::panel;
+use super::panel_of_tab;
 
 use super::panel_lines;
 
@@ -297,12 +297,36 @@ fn properties_editor_tabs_keep_the_swift_order() {
 
 #[test]
 fn panels_are_found_by_id() {
-    let context = panel("RENDER_PT_context");
-    let shadows = panel("RENDER_PT_eevee_sampling_shadows");
+    let context = panel_of_tab("render", "RENDER_PT_context");
+    let shadows = panel_of_tab("render", "RENDER_PT_eevee_sampling_shadows");
 
     assert!(context.is_some_and(|found| found.tab == "render" && found.hides_header && found.parent.is_none()));
     assert!(shadows.is_some_and(|found| found.closed_at_first && found.header.len() == 1));
     assert_eq!(shadows.and_then(|found| found.parent.as_deref()), Some("RENDER_PT_eevee_sampling"));
+}
+
+#[test]
+fn a_panel_id_drawn_in_two_tabs_is_found_in_the_tab_asked_for() {
+    for tab in ["tool.sculpt", "tool.weight_paint", "tool.sculpt"] {
+        let falloff = panel_of_tab(tab, "VIEW3D_PT_tools_brush_falloff");
+
+        assert_eq!(falloff.map(|found| found.tab.as_str()), Some(tab));
+    }
+
+    assert!(panel_of_tab("render", "VIEW3D_PT_tools_brush_falloff").is_none());
+    assert!(panel_of_tab("no_such_family", "RENDER_PT_context").is_none());
+}
+
+#[test]
+fn a_panel_id_repeated_in_one_tab_finds_its_first_panel() {
+    for (tab, id) in
+        [("header.shading", "VIEW3D_PT_shading_compositor"), ("data.curve", "DATA_PT_geometry_curve_bevel")]
+    {
+        let first = panels_of_tab(tab).iter().find(|listed| listed.id == id);
+        let found = panel_of_tab(tab, id);
+
+        assert!(found.zip(first).is_some_and(|(found, first)| std::ptr::eq(found, first)), "{tab} {id}");
+    }
 }
 
 #[test]
@@ -384,8 +408,8 @@ fn every_tab_loads_one_panel_per_panel_line_of_its_family() {
 
 #[test]
 fn item_conditions_load_as_shown_nodes() {
-    let output = panel("RENDER_PT_output");
-    let context = panel("RENDER_PT_context");
+    let output = panel_of_tab("output", "RENDER_PT_output");
+    let context = panel_of_tab("render", "RENDER_PT_context");
     let mut output_conditions = Vec::new();
     let mut context_conditions = Vec::new();
 

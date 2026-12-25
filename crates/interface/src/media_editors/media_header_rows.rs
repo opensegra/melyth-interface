@@ -7,9 +7,7 @@ use melyth_interface_draw::layout_tree::ChoiceOption;
 use melyth_interface_draw::point_rect::PointRect;
 
 use crate::hit_path::hit_list::{TextEditing, WidgetStates};
-use crate::hit_path::menu_choice::MenuChoice;
 use crate::hit_path::pressed_operation::{OperationChoice, PressedOperation};
-use crate::hit_path::region_event::RegionCommand;
 use crate::layout::header_strip::{HeaderStrip, arrives_tooltip};
 use crate::layout::kept_header::KeptHeader;
 use crate::operations::row_operation::PanelTemplate;
@@ -30,7 +28,7 @@ use crate::media_editors::media_painter::MediaPainter;
 use crate::media_editors::sequencer_preview_snapshot::SequencerViewShown;
 
 pub const CLIP_SPACE: &str = "clip_editor";
-pub const HEADER_CHOICES_PREFIX: &str = "media.header_choices.";
+const HEADER_CHOICES_PREFIX: &str = "media.header_choices.";
 
 const VIEW_TYPE_PATH: &str = "SpaceSequenceEditor.view_type";
 const SNAP_PATH: &str = "ToolSettings.use_snap_sequencer";
@@ -472,12 +470,6 @@ pub fn header_rows(snapshot: &MediaEditorSnapshot, shows_menus: bool) -> Vec<Pan
     };
 
     header_bar_rows(space, HEADER_REGION, &values)
-}
-
-pub fn header_choice_command(control_id: &str, choice: &MenuChoice) -> Option<RegionCommand> {
-    let MenuChoice::Region(operation) = choice else { return None };
-
-    control_id.starts_with(HEADER_CHOICES_PREFIX).then(|| RegionCommand::RunOperator { operation: operation.clone() })
 }
 
 pub fn lay_out_header(

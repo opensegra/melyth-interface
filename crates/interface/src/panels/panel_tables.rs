@@ -74,8 +74,24 @@ struct PanelTables {
     panels_by_tab: HashMap<String, Vec<PanelDefinition>>,
 }
 
-static LOADED_TAB_PANELS: OnceLock<Mutex<HashMap<String, &'static [PanelDefinition]>>> = OnceLock::new();
-static LOADED_PANELS_BY_ID: OnceLock<Mutex<HashMap<&'static str, &'static PanelDefinition>>> = OnceLock::new();
+struct LoadedTab {
+    panels: Vec<PanelDefinition>,
+    positions_by_id: HashMap<String, usize>,
+}
+
+impl LoadedTab {
+    fn of(panels: Vec<PanelDefinition>) -> LoadedTab {
+        let mut positions_by_id = HashMap::with_capacity(panels.len());
+
+        for (position, panel) in panels.iter().enumerate() {
+            positions_by_id.entry(panel.id.clone()).or_insert(position);
+        }
+
+        LoadedTab { panels, positions_by_id }
+    }
+}
+
+static LOADED_TABS: OnceLock<Mutex<HashMap<String, &'static LoadedTab>>> = OnceLock::new();
 
 pub fn prepare_panel_tables() {
     panel_family_sources();
@@ -148,39 +164,38 @@ pub fn is_workspace_panel(id: &str) -> bool {
     IDS.get_or_init(parse_workspace_panel_ids).contains(id)
 }
 
-pub fn panels_of_tab(tab: &str) -> &'static [PanelDefinition] {
+fn loaded_tab(tab: &str) -> Option<&'static LoadedTab> {
     let family = tab.split('.').next().unwrap_or(tab);
     if !panel_family_sources().contains_key(family) {
-        return &[];
+        return None;
     }
 
-    let mut loaded = LOADED_TAB_PANELS.get_or_init(Mutex::default).lock().unwrap_or_else(PoisonError::into_inner);
-    if let Some(panels) = loaded.get(tab) {
-        return panels;
+    let mut loaded = LOADED_TABS.get_or_init(Mutex::default).lock().unwrap_or_else(PoisonError::into_inner);
+    if let Some(kept) = loaded.get(tab).copied() {
+        return Some(kept);
     }
 
-    let panels: &'static [PanelDefinition] = Box::leak(built_tab_panels(tab).into_boxed_slice());
-    let mut by_id = LOADED_PANELS_BY_ID.get_or_init(Mutex::default).lock().unwrap_or_else(PoisonError::into_inner);
+    let built: &'static LoadedTab = Box::leak(Box::new(LoadedTab::of(built_tab_panels(tab))));
 
-    for panel in panels {
-        by_id.entry(panel.id.as_str()).or_insert(panel);
-    }
+    loaded.insert(tab.to_owned(), built);
 
-    loaded.insert(tab.to_owned(), panels);
+    Some(built)
+}
 
-    panels
+pub fn panels_of_tab(tab: &str) -> &'static [PanelDefinition] {
+    let Some(loaded) = loaded_tab(tab) else { return &[] };
+
+    &loaded.panels
+}
+
+pub fn panel_of_tab(tab: &str, id: &str) -> Option<&'static PanelDefinition> {
+    let loaded = loaded_tab(tab)?;
+
+    loaded.positions_by_id.get(id).and_then(|position| loaded.panels.get(*position))
 }
 
 pub fn tab_of_panel(id: &str) -> Option<&'static str> {
     panel_tabs_by_id().get(id).copied()
-}
-
-pub fn panel(id: &str) -> Option<&'static PanelDefinition> {
-    let tab = panel_tabs_by_id().get(id).copied()?;
-
-    panels_of_tab(tab);
-
-    LOADED_PANELS_BY_ID.get_or_init(Mutex::default).lock().unwrap_or_else(PoisonError::into_inner).get(id).copied()
 }
 
 fn built_tab_panels(tab: &str) -> Vec<PanelDefinition> {

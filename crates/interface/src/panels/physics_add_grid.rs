@@ -17,12 +17,18 @@ use crate::panels::template_texts::{TemplateText, template_pairs, template_text}
 const PHYSICS_ADD_BUTTONS_TABLE: &str = include_str!("../../data/interface/panels/physics_add_buttons.tsv");
 const SHOWN_TOGGLE: &str = "1";
 
+fn parse_world_add_operator() -> Option<OperatorId> {
+    OperatorId::from_idname(template_text(TemplateText::PhysicsWorldAddOperator))
+}
+
+static WORLD_ADD_OPERATOR: LazyLock<Option<OperatorId>> = LazyLock::new(parse_world_add_operator);
+
 pub fn rigid_body_world_button(content: &PropertiesContent) -> Option<Vec<PanelRow>> {
     if content.physics.iter().any(|card| card.kind == template_text(TemplateText::PhysicsWorldCard)) {
         return Some(Vec::new());
     }
 
-    let add = OperatorId::from_idname(template_text(TemplateText::PhysicsWorldAddOperator))?;
+    let add = (*WORLD_ADD_OPERATOR)?;
 
     Some(vec![operator_node(
         PressedOperation::of_operator(add),
@@ -32,6 +38,7 @@ pub fn rigid_body_world_button(content: &PropertiesContent) -> Option<Vec<PanelR
 }
 
 struct EnableButton {
+    kind: &'static str,
     label: &'static str,
     add_operator: (OperatorId, Option<ChoiceWord>),
     remove_operator: Option<OperatorId>,
@@ -41,11 +48,13 @@ struct EnableButton {
     shown_toggle: Option<(&'static str, &'static str)>,
 }
 
-fn enable_button_of(line: &'static str) -> Option<(&'static str, EnableButton)> {
+fn parse_enable_button(line: &'static str) -> Option<EnableButton> {
     let fields: Vec<&'static str> = line.split('\t').collect();
     let field = |index: usize| fields.get(index).copied().unwrap_or_default();
     let filled = |index: usize| Some(field(index)).filter(|text| !text.is_empty());
-    let button = EnableButton {
+
+    Some(EnableButton {
+        kind: field(0),
         label: field(1),
         add_operator: (OperatorId::from_idname(field(2))?, filled(3).and_then(ChoiceWord::parse_word)),
         remove_operator: filled(4).and_then(OperatorId::from_idname),
@@ -53,13 +62,12 @@ fn enable_button_of(line: &'static str) -> Option<(&'static str, EnableButton)> 
         shows_toggles: field(6) == SHOWN_TOGGLE,
         left_column: field(7) == template_text(TemplateText::PhysicsLeftColumn),
         shown_toggle: filled(8).zip(filled(9)),
-    };
-
-    Some((field(0), button))
+    })
 }
 
-static ENABLE_BUTTONS: LazyLock<HashMap<&'static str, EnableButton>> =
-    LazyLock::new(|| PHYSICS_ADD_BUTTONS_TABLE.lines().filter_map(enable_button_of).collect());
+static ENABLE_BUTTONS: LazyLock<HashMap<&'static str, EnableButton>> = LazyLock::new(|| {
+    PHYSICS_ADD_BUTTONS_TABLE.lines().filter_map(parse_enable_button).map(|button| (button.kind, button)).collect()
+});
 
 pub fn physics_add_grid(content: &PropertiesContent) -> Option<Vec<PanelRow>> {
     if content.physics_buttons.is_empty() {
@@ -233,6 +241,12 @@ mod tests {
 
         assert_eq!(identifiers(&absent), vec![OperatorId::OBJECT_FORCEFIELD_TOGGLE.idname().to_owned()]);
         assert_eq!(identifiers(&present), vec![OperatorId::OBJECT_FORCEFIELD_TOGGLE.idname().to_owned()]);
+    }
+
+    #[test]
+    fn every_line_of_the_buttons_table_names_an_operator() {
+        assert_eq!(ENABLE_BUTTONS.len(), PHYSICS_ADD_BUTTONS_TABLE.lines().count());
+        assert_eq!(*WORLD_ADD_OPERATOR, Some(OperatorId::RIGIDBODY_WORLD_ADD));
     }
 
     fn collect_operators(nodes: &[PanelRow], found: &mut Vec<String>) {

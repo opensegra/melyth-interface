@@ -14202,3 +14202,20 @@ definition: `operations`, `controls`, `looks` and `scopes`, read by `bound_opera
 `presented` and `scope`. `operator` keeps reading a text operation id, so a table names a typed command only
 through a key. `styled` draws an aligned or dimmed label and `bar` a header bar container, both generic.
 
+## D-22220 · The media region runs the operation a menu choice carries, never matching the menu's id
+
+**Where:** crates/interface/src/media_editors/media_editor_region.rs, crates/interface/src/media_editors/media_header_rows.rs
+
+2026-12-25 (opensegra/melyth#2760). The media region recognised a header choice by the text its menu id starts with,
+though `MenuChosen` already carries the chosen operation as `MenuChoice::Region` (D-12377). The region now runs that
+operation whichever of its menus it came from, as the sidebar does with its own. A plain value still goes to the
+sidebar, which owns the property menus. The menu's id only names the control on screen.
+
+## D-22221 · A panel is found by its tab and id in one index built when the tab loads
+
+**Where:** crates/interface/src/panels/panel_tables.rs, crates/interface/src/panels/header_bars.rs
+
+2026-12-25 (opensegra/melyth#2760). The reference draws one panel id in several tabs (the brush falloff panel is in
+four), so the map from an id alone kept whichever tab loaded first, and a header's menus bar was found by walking the
+tab's panels. Each loaded tab now holds its panels with their positions by id, read by `panel_of_tab`. An id repeated
+inside one tab finds the first panel, as the walk did. The map from an id alone is gone with its only reader.
