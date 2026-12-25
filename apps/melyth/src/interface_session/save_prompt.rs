@@ -32,7 +32,7 @@ fn replaces_the_project(operator: OperatorId) -> bool {
 
 impl InterfaceSession {
     pub fn asks_before_closing(&self) -> bool {
-        let asks = self.preferences_state.window.values.get(ASKS_TO_SAVE_PATH) != Some(&ShownValue::Flag(false));
+        let asks = self.shown_preference(ASKS_TO_SAVE_PATH) != ShownValue::Flag(false);
 
         asks && self.melyth.engine.history_facts().holds_unsaved_work
     }

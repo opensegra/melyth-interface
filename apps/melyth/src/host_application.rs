@@ -121,6 +121,7 @@ pub fn opened_window(seconds: Option<f64>) -> Result<(), HostError> {
         session.keep_recovery_files_in(&folder);
     }
 
+    session.load_saved_preferences();
     session.load_saved_presets();
 
     session.open_with_chosen_interface(&std::env::args().collect::<Vec<String>>())?;

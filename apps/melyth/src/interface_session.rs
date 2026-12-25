@@ -128,6 +128,7 @@ mod panels;
 mod pointer;
 mod pointer_popovers;
 mod popups;
+mod preferences_file;
 mod preset_popover;
 pub mod project_files;
 mod property_drivers;

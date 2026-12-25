@@ -2,6 +2,7 @@ use super::*;
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
+use crate::interface_session::preferences_file::SavedPreferences;
 use crate::user_state::user_state_path;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_hosting::ffi_screen::session_recovery::{
@@ -22,17 +23,22 @@ pub fn recovery_folder() -> Option<PathBuf> {
 pub(super) struct SessionRecovery {
     folder: Option<PathBuf>,
     written_at: Instant,
+    pub(super) preferences: SavedPreferences,
 }
 
 impl SessionRecovery {
     pub(super) fn off() -> Self {
-        Self { folder: None, written_at: Instant::now() }
+        Self { folder: None, written_at: Instant::now(), preferences: SavedPreferences::default() }
     }
 }
 
 impl InterfaceSession {
     pub fn keep_recovery_files_in(&mut self, folder: &Path) {
-        self.recovery = SessionRecovery { folder: Some(folder.to_owned()), written_at: Instant::now() };
+        self.recovery = SessionRecovery {
+            folder: Some(folder.to_owned()),
+            written_at: Instant::now(),
+            preferences: SavedPreferences::default(),
+        };
 
         if folder.is_dir() {
             pruned_recovery_files(&mut self.melyth, folder.to_owned());
@@ -64,7 +70,11 @@ impl InterfaceSession {
     }
 
     pub(super) fn startup_file(&self) -> Option<PathBuf> {
-        self.recovery.folder.as_ref()?.parent().map(|folder| folder.join(STARTUP_FILE))
+        self.beside_recovery_folder(STARTUP_FILE)
+    }
+
+    pub(super) fn beside_recovery_folder(&self, file: &str) -> Option<PathBuf> {
+        self.recovery.folder.as_ref()?.parent().map(|folder| folder.join(file))
     }
 
     pub(super) fn keeps_user_files(&self) -> bool {
@@ -72,15 +82,13 @@ impl InterfaceSession {
     }
 
     fn auto_save_interval(&self) -> Option<Duration> {
-        let values = &self.preferences_state.window.values;
-
-        if values.get(AUTO_SAVES_PATH) == Some(&ShownValue::Flag(false)) {
+        if self.shown_preference(AUTO_SAVES_PATH) == ShownValue::Flag(false) {
             return None;
         }
 
-        let minutes = match values.get(AUTO_SAVE_MINUTES_PATH) {
-            Some(ShownValue::Whole(minutes)) if *minutes >= 1 => *minutes as f64,
-            Some(ShownValue::Real(minutes)) if *minutes >= 1.0 => *minutes,
+        let minutes = match self.shown_preference(AUTO_SAVE_MINUTES_PATH) {
+            ShownValue::Whole(minutes) if minutes >= 1 => minutes as f64,
+            ShownValue::Real(minutes) if minutes >= 1.0 => minutes,
             _ => DEFAULT_AUTO_SAVE_MINUTES,
         };
 
@@ -110,6 +118,8 @@ impl InterfaceSession {
     }
 
     pub fn keep_session_on_quit(&mut self) -> bool {
+        self.saved_preferences_on_quit();
+
         let Some(folder) = self.recovery.folder.take() else { return false };
 
         kept_last_session(&mut self.melyth, &folder)

@@ -2,30 +2,31 @@ use std::collections::HashMap;
 use std::time::{Duration, Instant};
 
 use melyth_action_values::data_keys::key_field::FieldKey;
-use melyth_interface_draw::layout_tree::PropertyControl;
+use melyth_action_values::operator_connection::OperatorId;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_interface::fields::panel_field::PanelField;
 use melyth_interface::glyph_atlas::GlyphAtlas;
 use melyth_interface::glyph_atlas::interface_font::INTERFACE_FONT_BYTES;
-use melyth_interface::hit_path::pressed_operation::PressedOperation;
 use melyth_interface::hit_path::hit_list::{HitAction, HitTarget};
+use melyth_interface::hit_path::pressed_operation::PressedOperation;
 use melyth_interface::hit_path::region_event::{KeyModifiers, LogicalPointerButton, RegionCommand, RegionEvent};
 use melyth_interface::layout::region_frame::{PlacedRegion, RegionAlignment, RegionType};
 use melyth_interface::panels::panel_row::PanelRow;
 use melyth_interface::panels::recorded_tables::recorded_panels_of_tab;
-use melyth_interface::preferences_editor::preferences_header::{
-    AUTO_SAVE_PATH, SAVE_ARRIVES, preferences_header_rows,
-};
+use melyth_interface::preferences_editor::preferences_header::{AUTO_SAVE_PATH, preferences_header_rows};
 use melyth_interface::preferences_editor::preferences_section::{
     ACTIVE_SECTION_PATH, NAVIGATION_TAB, PreferencesSection,
 };
 use melyth_interface::preferences_editor::preferences_values::preferences_content;
 use melyth_interface::region::tab_layout::{panels_of_tab, property_paths_of};
-use melyth_interface::screen::preferences_area::PreferencesArea;
 use melyth_interface::screen::part_region_factory::region_frames_of;
-use melyth_interface::screen::region_frame_tables::{PREFERENCES_NARROW_NAVIGATION_POINTS, PREFERENCES_NAVIGATION_POINTS};
+use melyth_interface::screen::preferences_area::PreferencesArea;
+use melyth_interface::screen::region_frame_tables::{
+    PREFERENCES_NARROW_NAVIGATION_POINTS, PREFERENCES_NAVIGATION_POINTS,
+};
 use melyth_interface::screen::screen_area_tree::ScreenEditor;
+use melyth_interface_draw::layout_tree::PropertyControl;
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 const AREA_WIDTH_POINTS: f32 = 900.0;
 const AREA_HEIGHT_POINTS: f32 = 600.0;
@@ -291,22 +292,18 @@ fn tooltipped_operators(rows: &[PanelRow], tooltip: &str, found: &mut Vec<(Strin
 }
 
 #[test]
-fn save_preferences_without_auto_save_is_shown_disabled_with_the_issue_it_arrives_in() {
+fn save_preferences_without_auto_save_can_be_pressed() {
     let values = HashMap::from([(AUTO_SAVE_PATH.to_owned(), ShownValue::Flag(false))]);
     let mut found = Vec::new();
 
     tooltipped_operators(&preferences_header_rows(&values, true), "", &mut found);
 
     let expected = PanelRow::Operator {
-        operation: PressedOperation::Arriving { issue: SAVE_ARRIVES.to_owned(), label: "Save Preferences".to_owned() },
+        operation: PressedOperation::of_operator(OperatorId::WM_SAVE_USERPREF),
         label: "Save Preferences".to_owned(),
         icon: None,
-        enabled: false,
+        enabled: true,
     };
 
-    assert_eq!(SAVE_ARRIVES, "#2300");
-    assert!(
-        found.contains(&("Save Preferences arrives with #2300".to_owned(), expected)),
-        "the header holds a disabled Save Preferences naming #2300: {found:?}"
-    );
+    assert!(found.iter().any(|(_, row)| *row == expected), "the header holds Save Preferences: {found:?}");
 }
