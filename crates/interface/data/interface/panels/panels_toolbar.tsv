@@ -1,0 +1,166 @@
+panel	toolbar.clip.track	CLIP_PT_tools_clip	Clip		0	0	when SpaceClipEditor.clip && SpaceClipEditor.view == "CLIP" && SpaceClipEditor.mode != "MASK"	
+node	body	0			column	1
+node	body	1	when		operator	clip.set_scene_frames	Set Scene Frames		
+node	body	1			row	1
+node	body	2	when		operator	clip.prefetch	Prefetch		
+node	body	2	when		operator	clip.reload	Reload		
+panel	toolbar.clip.track	CLIP_PT_tools_marker	Marker		0	0	when SpaceClipEditor.clip && SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.view == "CLIP"	
+node	body	0			column	1
+node	body	1			row	1
+node	body	2	when		operator	clip.add_marker_at_click	Add		
+node	body	2	when		operator	clip.delete_track	Delete		
+node	body	1	when		operator	clip.detect_features	Detect Features		
+panel	toolbar.clip.track	CLIP_PT_tracking_settings	Tracking Settings		0	0	when SpaceClipEditor.clip && SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.view == "CLIP"	
+node	body	0			column	1
+node	body	1	when		property	property.default_pattern_size	MovieTrackingSettings.default_pattern_size	Pattern Size	number	0	#159
+node	body	1	when		property	property.default_search_size	MovieTrackingSettings.default_search_size	Search Size	number	0	#159
+node	body	1	when		separator
+node	body	1	when		property	property.default_motion_model	MovieTrackingSettings.default_motion_model	Motion Model	choice	Location	#159
+node	body	1	when		property	property.default_pattern_match	MovieTrackingSettings.default_pattern_match	Match	choice	Keyframe	#159
+node	body	1	when		property	property.use_default_brute	MovieTrackingSettings.use_default_brute	Prepass	toggle	0	#159
+node	body	1	when		property	property.use_default_normalization	MovieTrackingSettings.use_default_normalization	Normalize	toggle	0	#159
+node	body	0			column	0
+node	body	1			row	1
+node	body	2	when		property	property.use_default_red_channel	MovieTrackingSettings.use_default_red_channel	R	toggle	1	#159
+node	body	2	when		property	property.use_default_green_channel	MovieTrackingSettings.use_default_green_channel	G	toggle	1	#159
+node	body	2	when		property	property.use_default_blue_channel	MovieTrackingSettings.use_default_blue_channel	B	toggle	1	#159
+node	body	1	when		separator
+node	body	1	when		operator	clip.track_settings_as_default	Copy from Active Track		
+node	header	0	when		choices	Tracking Settings Presets	PRESET		preset.CLIP_PT_tracking_settings_presets.blurry_footage	Blurry Footage	preset.CLIP_PT_tracking_settings_presets.default	Default	preset.CLIP_PT_tracking_settings_presets.fast_motion	Fast Motion	preset.CLIP_PT_tracking_settings_presets.planar	Planar
+panel	toolbar.clip.track	CLIP_PT_tracking_settings_extras	Tracking Settings Extra	CLIP_PT_tracking_settings	1	0	when SpaceClipEditor.clip && SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.view == "CLIP"	
+node	body	0			column	0
+node	body	1	when		property	property.default_weight	MovieTrackingSettings.default_weight	Weight	number	0.000	#159
+node	body	0			column	1
+node	body	1	when		property	property.default_correlation_min	MovieTrackingSettings.default_correlation_min	Correlation	number	0.000	#159
+node	body	1	when		property	property.default_margin	MovieTrackingSettings.default_margin	Margin	number	0	#159
+node	body	1	when		property	property.use_default_mask	MovieTrackingSettings.use_default_mask	Use Mask	toggle	0	#159
+panel	toolbar.clip.track	CLIP_PT_tools_tracking	Track		1	0	when SpaceClipEditor.clip && SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.view == "CLIP"	
+node	body	0			row	1
+node	body	1	when		label	Track:
+node	body	1	when		operator	clip.track_markers.backwards		TRACKING_BACKWARDS_SINGLE	
+node	body	1	when		operator	clip.track_markers.backwards.sequence		TRACKING_BACKWARDS	
+node	body	1	when		operator	clip.track_markers.sequence		TRACKING_FORWARDS	
+node	body	1	when		operator	clip.track_markers		TRACKING_FORWARDS_SINGLE	
+node	body	0			column	1
+node	body	1			row	1
+node	body	2	when		scale	2
+node	body	3	when		label	Clear:
+node	body	2	when		scale	2
+node	body	3	when		operator	clip.clear_track_path.upto		TRACKING_CLEAR_BACKWARDS	
+node	body	2	when		scale	2
+node	body	3	when		operator	clip.clear_track_path		TRACKING_CLEAR_FORWARDS	
+node	body	0			column	0
+node	body	1			row	1
+node	body	2	when		scale	2
+node	body	3	when		label	Refine:
+node	body	2	when		scale	2
+node	body	3	when		operator	clip.refine_markers.backwards		TRACKING_REFINE_BACKWARDS	
+node	body	2	when		scale	2
+node	body	3	when		operator	clip.refine_markers		TRACKING_REFINE_FORWARDS	
+node	body	0			column	1
+node	body	1			row	1
+node	body	2	when		label	Merge:
+node	body	2			column	0
+node	body	3	when		operator	clip.join_tracks	Join Tracks		
+node	body	3	when		operator	clip.average_tracks	Average Tracks		
+panel	toolbar.clip.solve	CLIP_PT_tools_plane_tracking	Plane Track		1	0	when SpaceClipEditor.clip && SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.view == "CLIP"	
+node	body	0	when		operator	clip.create_plane_track	Create Plane Track		
+panel	toolbar.clip.solve	CLIP_PT_tools_solve	Solve		0	0	when SpaceClipEditor.clip && SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.view == "CLIP"	
+node	body	0			column	0
+node	body	1	when		property	property.use_tripod_solver	MovieTrackingSettings.use_tripod_solver	Tripod	toggle	0	#1211
+node	body	0			column	0
+node	body	1	when		active	!MovieTrackingSettings.use_tripod_solver
+node	body	2	when		property	property.use_keyframe_selection	MovieTrackingSettings.use_keyframe_selection	Keyframe	toggle	0	#159
+node	body	0			column	1
+node	body	1	when		active	!MovieTrackingSettings.use_tripod_solver && !MovieTrackingSettings.use_keyframe_selection
+node	body	2	when		property	property.keyframe_a	MovieTrackingObject.keyframe_a	Keyframe A	number	0	#159
+node	body	1	when		active	!MovieTrackingSettings.use_tripod_solver && !MovieTrackingSettings.use_keyframe_selection
+node	body	2	when		property	property.keyframe_b	MovieTrackingObject.keyframe_b	Keyframe B	number	0	#159
+node	body	0			column	1	Refine
+node	body	1	when		active	MovieTrackingObject.is_camera
+node	body	2	when		property	property.refine_intrinsics_focal_length	MovieTrackingSettings.refine_intrinsics_focal_length	Focal Length	toggle	0	#159
+node	body	1	when		active	MovieTrackingObject.is_camera
+node	body	2	when		property	property.refine_intrinsics_principal_point	MovieTrackingSettings.refine_intrinsics_principal_point	Optical Center	toggle	0	#159
+node	body	1	when		active	MovieTrackingObject.is_camera
+node	body	2	when		property	property.refine_intrinsics_radial_distortion	MovieTrackingSettings.refine_intrinsics_radial_distortion	Radial Distortion	toggle	0	#159
+node	body	1			row	0
+node	body	2	when		active	MovieTrackingCamera.distortion_model == "BROWN" || MovieTrackingCamera.distortion_model == "NUKE"
+node	body	3	when		active	MovieTrackingObject.is_camera
+node	body	4	when		property	property.refine_intrinsics_tangential_distortion	MovieTrackingSettings.refine_intrinsics_tangential_distortion	Tangential Distortion	toggle	0	#159
+node	body	0			column	1
+node	body	1	when		operator	clip.solve_camera	Solve Camera		
+panel	toolbar.clip.solve	CLIP_PT_tools_cleanup	Clean Up		1	0	when SpaceClipEditor.clip && SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.view == "CLIP"	
+node	body	0			column	0
+node	body	1	when		property	property.clean_frames	MovieTrackingSettings.clean_frames	Frames	number	0	#159
+node	body	1	when		property	property.clean_error	MovieTrackingSettings.clean_error	Error	number	0.000	#159
+node	body	1	when		property	property.clean_action	MovieTrackingSettings.clean_action	Type	choice	Select	#159
+node	body	1	when		separator
+node	body	1	when		operator	clip.clean_tracks	Clean Tracks		
+node	body	1	when		operator	clip.filter_tracks	Filter Tracks		
+panel	toolbar.clip.solve	CLIP_PT_tools_geometry	Geometry		1	0	when SpaceClipEditor.clip && SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.view == "CLIP"	
+node	body	0	when		operator	clip.bundles_to_mesh	3D Markers to Mesh		
+node	body	0	when		operator	clip.track_to_empty	Link Empty to Track		
+panel	toolbar.clip.solve	CLIP_PT_tools_orientation	Orientation		0	0	when SpaceClipEditor.clip && SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.view == "CLIP"	
+node	body	0			column	1
+node	body	1			row	1
+node	body	2	when		operator	clip.set_plane	Floor		
+node	body	2	when		operator	clip.set_plane.wall	Wall		
+node	body	1	when		operator	clip.set_origin	Set Origin		
+node	body	1			row	1
+node	body	2	when		operator	clip.set_axis	Set X Axis		
+node	body	2	when		operator	clip.set_axis.y	Set Y Axis		
+node	body	0	when		separator
+node	body	0			column	0
+node	body	1			row	1
+node	body	2	when		operator	clip.set_scale	Set Scale		
+node	body	2	when		operator	clip.apply_solution_scale	Apply Scale		
+node	body	1	when		property	property.distance	MovieTrackingSettings.distance	Distance	number	1.000	#159
+panel	toolbar.clip.solve	CLIP_PT_tools_object	Object		0	0	when SpaceClipEditor.clip && SpaceClipEditor.view == "CLIP" && SpaceClipEditor.mode == "TRACKING" && !MovieTrackingObject.is_camera	
+node	body	0			column	0
+node	body	1	when		property	property.scale	MovieTrackingObject.scale	Scale	number	1.000	#159
+node	body	1	when		separator
+node	body	1	when		operator	clip.set_solution_scale	Set Scale		
+node	body	1	when		property	property.object_distance	MovieTrackingSettings.object_distance	Distance	number	1.000	#159
+panel	toolbar.clip.solve	CLIP_PT_tools_scenesetup	Scene Setup		0	0	when SpaceClipEditor.clip && SpaceClipEditor.view == "CLIP" && SpaceClipEditor.mode != "MASK"	
+node	body	0	when		operator	clip.set_viewport_background	Set as Background		
+node	body	0	when		operator	clip.setup_tracking_scene	Setup Tracking Scene		
+panel	toolbar.clip.mask	CLIP_PT_tools_mask_transforms	Transforms		0	0	when SpaceClipEditor.mask && SpaceClipEditor.mode == "MASK"	
+node	body	0			column	1
+node	body	1	when		label	Transform:
+node	body	1	when		operator	transform.translate	Move		
+node	body	1	when		operator	transform.rotate	Rotate		
+node	body	1	when		operator	transform.resize	Scale		
+node	body	1	when		operator	transform.transform.mask_shrinkfatten	Scale Feather		#159
+panel	toolbar.clip.mask	CLIP_PT_tools_mask_tools	Mask Tools		0	0	when SpaceClipEditor.mask && SpaceClipEditor.mode == "MASK"	
+node	body	0			column	1
+node	body	1	when		label	Spline:
+node	body	1	when		operator	mask.delete	Delete		
+node	body	1	when		operator	mask.cyclic_toggle	Toggle Cyclic		
+node	body	1	when		operator	mask.switch_direction	Switch Direction		
+node	body	1	when		operator	mask.handle_type_set.vector	Set Handle Type		
+node	body	1	when		operator	mask.feather_weight_clear	Clear Feather Weight		
+node	body	0			column	1
+node	body	1	when		label	Parenting:
+node	body	1			row	1
+node	body	2	when		operator	mask.parent_set	Parent		
+node	body	2	when		operator	mask.parent_clear	Clear		
+node	body	0			column	1
+node	body	1	when		label	Animation:
+node	body	1			row	1
+node	body	2	when		operator	mask.shape_key_insert	Insert Key		
+node	body	2	when		operator	mask.shape_key_clear	Clear Key		
+node	body	1	when		operator	mask.shape_key_feather_reset	Reset Feather Animation		
+node	body	1	when		operator	mask.shape_key_rekey	Re-Key Shape Points		
+panel	toolbar.clip.annotation	CLIP_PT_tools_grease_pencil_draw	Annotation		0	0		
+node	body	0			column	1
+node	body	1	when		label	Draw:
+node	body	1			row	1
+node	body	2	when		operator	gpencil.annotate	Draw	GREASEPENCIL	
+node	body	2	when		operator	gpencil.annotate.eraser	Erase	FORCE_CURVE	
+node	body	1			row	1
+node	body	2	when		operator	gpencil.annotate.draw_straight	Line	LINE_DATA	
+node	body	2	when		operator	gpencil.annotate.draw_poly	Poly	MESH_DATA	
+node	body	1	when		separator
+node	body	1	when		label	Stroke Placement:
+node	body	1			row	1
+node	body	2	when		property	property.annotation_stroke_placement_view2d	ToolSettings.annotation_stroke_placement_view2d	Stroke Placement (2D View)	expanded	Image	

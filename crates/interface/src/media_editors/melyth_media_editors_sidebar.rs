@@ -1,7 +1,7 @@
 use crate::media_editors::media_editor_snapshot::{SequencerStrip, SidebarTab};
+use melyth_action_values::video_editing::clip_editor_kinds::{ClipEditorMode, ClipEditorViewType};
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
-use melyth_action_values::video_editing::clip_editor_kinds::{ClipEditorMode, ClipEditorViewType};
 
 const SEQUENCER_TOOL_TAB: (&str, &str) = ("Tool", "sidebar.sequencer.tool");
 const SEQUENCER_PROXY_TAB: (&str, &str) = ("Proxy", "sidebar.sequencer.proxy");
@@ -13,6 +13,11 @@ const CLIP_STABILIZATION_TAB: (&str, &str) = ("Stabilization", "sidebar.clip.sta
 const CLIP_VIEW_TAB: (&str, &str) = ("View", "sidebar.clip.view");
 const CLIP_FOOTAGE_TAB: (&str, &str) = ("Footage", "sidebar.clip.footage");
 const CLIP_MASK_TAB: (&str, &str) = ("Mask", "sidebar.clip.mask");
+
+const CLIP_TRACK_TOOLS_TAB: (&str, &str) = ("Track", "toolbar.clip.track");
+const CLIP_SOLVE_TOOLS_TAB: (&str, &str) = ("Solve", "toolbar.clip.solve");
+const CLIP_MASK_TOOLS_TAB: (&str, &str) = ("Mask", "toolbar.clip.mask");
+const CLIP_ANNOTATION_TOOLS_TAB: (&str, &str) = ("Annotation", "toolbar.clip.annotation");
 
 fn tabs_of(shown: &[((&str, &str), bool)]) -> Vec<SidebarTab> {
     shown
@@ -49,5 +54,23 @@ pub fn clip_sidebar_tabs(engine: &EngineSnapshot) -> Vec<SidebarTab> {
         (CLIP_STABILIZATION_TAB, shows_clip),
         (CLIP_VIEW_TAB, shows_clip),
         (CLIP_FOOTAGE_TAB, shows_the_clip_view),
+    ])
+}
+
+pub fn clip_toolbar_tabs(engine: &EngineSnapshot) -> Vec<SidebarTab> {
+    let editor = engine.clip_editor();
+
+    if editor.view_type != ClipEditorViewType::Clip {
+        return Vec::new();
+    }
+
+    let tracking = shows_the_editors_clip(engine) && editor.mode == ClipEditorMode::Tracking;
+    let masking = engine.edited_mask().is_some() && editor.mode == ClipEditorMode::Mask;
+
+    tabs_of(&[
+        (CLIP_TRACK_TOOLS_TAB, tracking),
+        (CLIP_SOLVE_TOOLS_TAB, tracking),
+        (CLIP_MASK_TOOLS_TAB, masking),
+        (CLIP_ANNOTATION_TOOLS_TAB, true),
     ])
 }

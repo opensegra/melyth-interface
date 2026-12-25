@@ -12691,3 +12691,15 @@ degree sign after it. Both sizes of an area light keep their own label, but the 
 and offers Relative Path. A library that another library brings in cannot be relocated; the reference opens nothing and reports an
 error, here its row is disabled. The reference can replace one library by several files; the engine takes one, so one file can
 be chosen. Relocate for a single linked data-block is not reached from any recorded menu and is not done.
+
+## D-22429 · The Clip editor has its toolbar, and the media editors show their side regions
+**Where:** crates/interface/data/interface/panels/panels_toolbar.tsv, crates/interface/src/media_editors/media_editor_region/side_panels.rs, crates/interface/src/media_editors/clip_tracking_reads.rs, crates/interface/src/screen/part_regions/media_part.rs
+
+2026-12-25. The toolbar of the Clip editor is a column of panels on the left, as wide as the sidebar, with the tabs Track, Solve,
+Mask and Annotation on its left edge. The tabs follow the editor's clip, mask and mode. The panels are a generated table of their
+own; its rows and columns come from the reference's draw code, and each button keeps the variant and the arrival of its recorded
+row. The tracking settings show the clip's own values. They cannot be edited yet, because the engine has no action that sets them.
+
+The Clip editor and the Sequencer never took over which regions their area shows, so their sidebar, toolbar and footer stayed
+hidden after they were switched on. They now follow the area like every other editor. In the Graph and Dope Sheet views the Clip
+editor has neither toolbar nor sidebar. The text of the tabs on the right now runs down, as in the reference; it ran up before.

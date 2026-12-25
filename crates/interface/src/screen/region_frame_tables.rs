@@ -1,11 +1,9 @@
 use crate::animation_editors::animation_editor_kind::AnimationEditorKind;
 use crate::layout::region_frame::{
-    HEADER_SIZE_POINTS, RegionAlignment, RegionFrame, RegionType, TOOLBAR_COLUMN_POINTS,
-    TOOLBAR_MARGIN_POINTS,
+    HEADER_SIZE_POINTS, RegionAlignment, RegionFrame, RegionType, TOOLBAR_COLUMN_POINTS, TOOLBAR_MARGIN_POINTS,
 };
 use crate::media_editors::media_editor_kind::MediaEditorKind;
 use crate::node_editor::node_editor_snapshot::NodeEditorKind;
-
 
 pub const SIDEBAR_SIZE_POINTS: i32 = 280;
 pub const NAVIGATION_BAR_POINTS: i32 = 29;
@@ -67,6 +65,10 @@ fn toolbar() -> RegionFrame {
     let column_points = (TOOLBAR_MARGIN_POINTS + TOOLBAR_COLUMN_POINTS) as i32;
 
     RegionFrame::new(RegionType::Tools, RegionAlignment::Left, column_points).snapping_to_toolbar_columns()
+}
+
+fn tool_panels() -> RegionFrame {
+    RegionFrame::new(RegionType::Tools, RegionAlignment::Left, SIDEBAR_SIZE_POINTS).with_tabs()
 }
 
 fn asset_shelf_pair(shown: bool) -> [RegionFrame; 2] {
@@ -202,7 +204,7 @@ pub(crate) fn media_frames(editor: MediaEditorKind) -> Vec<RegionFrame> {
         MediaEditorKind::Clip => vec![
             header(),
             channels(CHANNELS_POINTS).hidden_at_start(true),
-            toolbar().hidden_at_start(true),
+            tool_panels().hidden_at_start(true),
             sidebar().hidden_at_start(true),
             preview(RegionAlignment::None),
             window(),

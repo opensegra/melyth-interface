@@ -11,7 +11,7 @@ use crate::layout::region_view::RegionView;
 use crate::media_editors::media_editor_kind::MediaEditorKind;
 use crate::media_editors::media_editor_region::MediaEditorRegion;
 use crate::screen::area_family::AreaFamily;
-use crate::screen::part_region::{PartRegion, append_laid_out};
+use crate::screen::part_region::{PartRegion, append_laid_out, is_region_placed};
 use crate::screen::part_tree_view::PartTreeView;
 use crate::tree::placed_tree::PlacedTree;
 
@@ -103,5 +103,10 @@ impl PartRegion for MediaPartRegion {
             placed.iter().any(|shown| shown.region == RegionType::Footer && shown.alignment == RegionAlignment::Top);
 
         self.region.adopt_region_sides(HeaderSide::of_placed(placed) == HeaderSide::Bottom, footer_on_top);
+        self.region.adopt_side_regions(
+            is_region_placed(placed, RegionType::Tools),
+            is_region_placed(placed, RegionType::Ui),
+            is_region_placed(placed, RegionType::Footer),
+        );
     }
 }

@@ -41,6 +41,13 @@ fn moved_event(event: &RegionEvent, by: RegionPoint) -> RegionEvent {
     moved
 }
 
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum PanelSide {
+    #[default]
+    Sidebar,
+    Toolbar,
+}
+
 #[derive(Clone)]
 pub struct SidebarPanels {
     panels: InterfaceRegion,

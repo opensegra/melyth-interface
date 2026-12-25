@@ -50,6 +50,7 @@ fn clip_snapshot() -> MediaEditorSnapshot {
         editor_icon: "TRACKER".to_owned(),
         tools: vec![ToolButton { title: "Select".to_owned(), icon: "RESTRICT_SELECT_OFF".to_owned(), arrives: None }],
         sidebar_tabs: vec![SidebarTab { title: "Track".to_owned(), tab: "track".to_owned() }],
+        toolbar_tabs: vec![SidebarTab { title: "Track".to_owned(), tab: "toolbar.clip.track".to_owned() }],
         content: MediaContent::Clip { clip: Some(clip) },
         ..MediaEditorSnapshot::default()
     }
@@ -87,7 +88,7 @@ fn clip_editor_supplies_ordered_retained_sections_with_readers() -> Result<(), B
     let regions: Vec<_> = tree.drawn.iter().map(|section| section.region).collect();
 
     assert_eq!(canvas_node.kind, InterfaceNodeKind::ViewportLayer);
-    assert_eq!(regions, [RegionType::Window, RegionType::Ui, RegionType::Header]);
+    assert_eq!(regions, [RegionType::Window, RegionType::Tools, RegionType::Ui, RegionType::Header]);
 
     let mut retained_ids = Vec::new();
 

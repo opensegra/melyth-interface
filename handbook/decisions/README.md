@@ -1871,3 +1871,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22425 | View Animation plays the rendered frames in a window of the app, or in the player the preference names | [app/melyth.md](app/melyth.md) |
 | D-22427 | An "Adjust" row of the object menu drags one setting of every selected object | [app/melyth.md](app/melyth.md) |
 | D-22428 | Relocate asks for the library's new file in the file browser | [app/melyth.md](app/melyth.md) |
+| D-22429 | The Clip editor has its toolbar, and the media editors show their side regions | [app/melyth.md](app/melyth.md) |

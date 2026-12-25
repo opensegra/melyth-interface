@@ -1,16 +1,18 @@
-use melyth_application::engine_connection::connect_application_engine;
 use melyth_action_values::document::command::kinds::Command;
+use melyth_action_values::video_editing::clip_editor_kinds::{ClipEditorMode, ClipEditorViewType};
 use melyth_action_values::video_editing::tracking::movie_clip::MovieClip;
 use melyth_action_values::video_editing::tracking::movie_clip::MovieClipId;
 use melyth_action_values::video_editing::tracking::movie_clip::MovieClipsEdit;
 use melyth_action_values::video_editing::tracking::movie_clip::SceneActiveClipEdit;
+use melyth_application::engine_connection::connect_application_engine;
 use melyth_document_tools::history::execute::Source;
 use melyth_interface::media_editors::media_editor_snapshot::{SequencerStrip, ShownRegions, SidebarTab};
-use melyth_interface::media_editors::melyth_media_editors_sidebar::{clip_sidebar_tabs, sequencer_sidebar_tabs};
+use melyth_interface::media_editors::melyth_media_editors_sidebar::{
+    clip_sidebar_tabs, clip_toolbar_tabs, sequencer_sidebar_tabs,
+};
 use melyth_interface::media_editors::melyth_media_editors_snapshot::media_editor_snapshot;
 use melyth_operators::select_core::engine::engine_core::Engine;
 use melyth_screen_values::screen_layout::other_editor::OtherEditor;
-use melyth_action_values::video_editing::clip_editor_kinds::{ClipEditorMode, ClipEditorViewType};
 
 fn tab_titles(engine: &mut Engine, editor: OtherEditor) -> Vec<String> {
     media_editor_snapshot(&engine.published_snapshot(), editor, ShownRegions::default())
@@ -150,4 +152,38 @@ fn the_clip_sidebar_has_a_mask_tab_only_in_mask_mode() {
         !tab_titles(&mut engine, OtherEditor::Clip).contains(&"Mask".to_owned()),
         "the mask panels poll the Mask mode, so Tracking mode hides the tab"
     );
+}
+
+#[test]
+fn the_clip_toolbar_tabs_follow_the_mode_and_the_editors_own_clip() {
+    connect_application_engine().unwrap_or_else(|error| panic!("the contract matches the engine: {error}"));
+
+    let mut engine = Engine::new();
+
+    assert_eq!(
+        titles_of(clip_toolbar_tabs(&engine.published_snapshot())),
+        ["Annotation"],
+        "without a clip only the annotation panel, which has no poll, stands"
+    );
+
+    let clips = vec![MovieClip { id: MovieClipId(1), ..MovieClip::default() }];
+
+    engine
+        .execute(Command::SetMovieClips(MovieClipsEdit { clips }), Source::User, None)
+        .unwrap_or_else(|error| panic!("{error}"));
+    show_the_clip(&mut engine);
+
+    assert_eq!(titles_of(clip_toolbar_tabs(&engine.published_snapshot())), ["Track", "Solve", "Annotation"]);
+
+    engine.view.clip_editor.mode = ClipEditorMode::Mask;
+
+    assert_eq!(
+        titles_of(clip_toolbar_tabs(&engine.published_snapshot())),
+        ["Annotation"],
+        "MASK_PT_tools asks for a mask, and none is shown"
+    );
+
+    engine.view.clip_editor.view_type = ClipEditorViewType::Graph;
+
+    assert_eq!(titles_of(clip_toolbar_tabs(&engine.published_snapshot())), Vec::<String>::new());
 }

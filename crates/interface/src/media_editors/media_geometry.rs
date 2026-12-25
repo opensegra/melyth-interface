@@ -24,6 +24,8 @@ pub struct MediaGeometry {
     pub main: PointRect,
     pub preview: Option<PointRect>,
     pub toolbar: Option<PointRect>,
+    pub toolbar_tabs: Option<PointRect>,
+    pub toolbar_panels: Option<PointRect>,
     pub sidebar_panels: Option<PointRect>,
     pub tab_strip: Option<PointRect>,
     pub channel_column: PointRect,
@@ -73,6 +75,10 @@ impl MediaGeometry {
         let sidebar_width = if shows_sidebar { SIDEBAR_WIDTH_POINTS.min(0.5 * body.width) } else { 0.0 };
         let (main, sidebar) = split_off_left(body, (body.width - sidebar_width).max(0.0));
         let (sidebar_panels, tab_strip) = split_off_left(sidebar, (sidebar.width - TAB_STRIP_WIDTH_POINTS).max(0.0));
+        let shows_tool_panels = regions.toolbar && editor == MediaEditor::Clip;
+        let tool_panels_width = if shows_tool_panels { SIDEBAR_WIDTH_POINTS.min(0.5 * body.width) } else { 0.0 };
+        let (tool_region, main) = split_off_left(main, tool_panels_width);
+        let (toolbar_tabs, toolbar_panels) = split_off_left(tool_region, TAB_STRIP_WIDTH_POINTS);
         let shows_toolbar = regions.toolbar && editor == MediaEditor::Sequencer;
         let toolbar = shows_toolbar.then(|| split_off_left(main, TOOLBAR_WIDTH_POINTS).0);
         let shows_preview = editor == MediaEditor::Sequencer && sequencer_view.shows_preview();
@@ -101,6 +107,8 @@ impl MediaGeometry {
             main,
             preview: shows_preview.then_some(preview),
             toolbar,
+            toolbar_tabs: shows_tool_panels.then_some(toolbar_tabs),
+            toolbar_panels: shows_tool_panels.then_some(toolbar_panels),
             sidebar_panels: shows_sidebar.then_some(sidebar_panels),
             tab_strip: shows_sidebar.then_some(tab_strip),
             channel_column,

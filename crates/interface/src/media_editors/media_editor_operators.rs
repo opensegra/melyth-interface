@@ -6,6 +6,7 @@ use crate::media_editors::clip_header_operation::ClipHeaderOperation;
 pub const MENU_PREFIX: &str = "menu.";
 pub const STRIP_CONTROL_PREFIX: &str = "sequencer.strip.";
 pub const SIDEBAR_TAB_PREFIX: &str = "sidebar_tab.";
+pub const TOOLBAR_TAB_PREFIX: &str = "toolbar_tab.";
 
 pub const CLIP_GRAPH_KNOT_PREFIX: &str = "clip.graph_knot.";
 pub const CLIP_CHANNEL_PREFIX: &str = "clip.channel.";
