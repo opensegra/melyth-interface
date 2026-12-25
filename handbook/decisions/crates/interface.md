@@ -14219,3 +14219,14 @@ sidebar, which owns the property menus. The menu's id only names the control on 
 four), so the map from an id alone kept whichever tab loaded first, and a header's menus bar was found by walking the
 tab's panels. Each loaded tab now holds its panels with their positions by id, read by `panel_of_tab`. An id repeated
 inside one tab finds the first panel, as the walk did. The map from an id alone is gone with its only reader.
+
+## D-22222 · The media editor's poll values are made from plain facts, not from the engine snapshot
+
+**Where:** crates/interface/src/media_editors/melyth_media_editors_poll_reads.rs, crates/interface/src/media_editors/melyth_media_editors_snapshot.rs
+
+2026-12-25 (opensegra/melyth#2760). The poll values took the engine snapshot, which added an engine import to a new
+interface file. They now take `MediaPollFacts`, which holds only contract values, and the editor's snapshot file,
+which already reads the engine, fills it. The values can be tested without an engine.
+
+**Proved by** `a_sequencer_without_an_active_strip_shows_no_strip_type` and
+`a_clip_editor_shows_its_own_mode_and_no_sequencer_values`.

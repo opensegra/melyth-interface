@@ -19,7 +19,9 @@ use crate::part_hosts::part_host::{AreaCommandRun, AreaRefresh, OperatorPress, P
 use melyth_interface::layout::region_frame::RegionType;
 use melyth_interface::media_editors::melyth_media_editors_clip_content::clip_picture_pixels;
 use melyth_interface::media_editors::melyth_media_editors_preview_content::sequencer_preview_pixels;
-use melyth_interface::media_editors::melyth_media_editors_snapshot::{media_editor_snapshot, preview_region_shown};
+use melyth_interface::media_editors::melyth_media_editors_snapshot::{
+    media_editor_snapshot, media_poll_facts_of, preview_region_shown,
+};
 use melyth_interface::screen::melyth_screen_tree::other_editor_of_media;
 
 pub struct MediaPartHost;
@@ -64,7 +66,7 @@ impl PartHost for MediaPartHost {
                 .map(|path| (path.clone(), live_property_of(engine, path)))
                 .collect();
 
-            insert_media_poll_reads(&mut live, engine, editor);
+            insert_media_poll_reads(&mut live, &media_poll_facts_of(engine, editor));
             media.adopt_sidebar_values(revision, live);
         }));
 

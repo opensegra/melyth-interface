@@ -5,11 +5,14 @@ use crate::media_editors::media_editor_snapshot::{
 };
 use crate::media_editors::melyth_media_editors_clip_commands::clip_header_action;
 use crate::media_editors::melyth_media_editors_clip_content::{clip_canvas_of, shown_view};
+use crate::media_editors::melyth_media_editors_poll_reads::{ClipPollFacts, MediaPollFacts, SequencerPollFacts};
 use crate::media_editors::melyth_media_editors_preview_content::{preview_content_of, sequencer_view_shown};
 use crate::media_editors::melyth_media_editors_sequencer_content::{
     drawn_channels, drawn_strips, sequence_editor_of, strip_named_by_id,
 };
-use crate::media_editors::melyth_media_editors_sidebar::{clip_sidebar_tabs, sequencer_sidebar_tabs};
+use crate::media_editors::melyth_media_editors_sidebar::{
+    clip_sidebar_tabs, sequencer_sidebar_tabs, shows_the_editors_clip,
+};
 use melyth_action_values::animation_core_values::marker_operations::MarkerOperation;
 use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::sequencer::strip::view::CompositionGuides;
@@ -99,6 +102,33 @@ pub fn sidebar_tabs_of(engine: &EngineSnapshot, editor: OtherEditor, content: &M
         (OtherEditor::Sequencer, MediaContent::Sequencer { strips, .. }) => sequencer_sidebar_tabs(strips),
         (OtherEditor::Clip, _) => clip_sidebar_tabs(engine),
         _ => Vec::new(),
+    }
+}
+
+pub fn media_poll_facts_of(engine: &EngineSnapshot, editor: OtherEditor) -> MediaPollFacts {
+    match editor {
+        OtherEditor::Clip => {
+            let clip_editor = &engine.view().clip_editor;
+
+            MediaPollFacts::Clip(ClipPollFacts {
+                shows_a_clip: shows_the_editors_clip(engine),
+                view_type: clip_editor.view_type,
+                mode: clip_editor.mode,
+            })
+        }
+        _ => {
+            let shown = sequence_editor_of(engine);
+            let view = shown.map_or_else(Default::default, |shown| shown.view);
+            let active_strip = shown.and_then(|shown| shown.active_strip.and_then(|id| shown.strips.by_id(id)));
+
+            MediaPollFacts::Sequencer(SequencerPollFacts {
+                view_type: view.view_type,
+                display_mode: view.display_mode,
+                has_scene: engine.project().active_scene().is_some(),
+                has_sequence_editor: shown.is_some(),
+                active_strip: active_strip.map(|strip| strip.kind),
+            })
+        }
     }
 }
 

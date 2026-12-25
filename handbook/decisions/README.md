@@ -1934,3 +1934,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22211 | The engine refuses an interface generated from another contract, the other repository's half | [app/melyth.md](app/melyth.md) |
 | D-22220 | The media region runs the operation a menu choice carries, never matching the menu's id | [crates/interface.md](crates/interface.md) |
 | D-22221 | A panel is found by its tab and id in one index built when the tab loads | [crates/interface.md](crates/interface.md) |
+| D-22222 | The media editor's poll values are made from plain facts, not from the engine snapshot | [crates/interface.md](crates/interface.md) |
