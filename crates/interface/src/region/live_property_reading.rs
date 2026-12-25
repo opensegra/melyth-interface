@@ -3,13 +3,14 @@ use crate::panels::id_pointer_types::id_pointer_control;
 use crate::panels::property_definitions::display_unit_token;
 use crate::region::live_property::LiveProperty;
 use crate::region::settings_row_reading::settings_row_property;
+use crate::region::shape_key_rows::shape_key_row_property;
 use melyth_action_values::io::export::property::PropertyKind;
 use melyth_action_values::io::export::property::PropertyValue;
 use melyth_action_values::io::export::property::{PropertyError, PropertyPath};
-use melyth_interface_draw::layout_tree::{ChoiceOption, PropertyControl};
-use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_engine_session::property_reading::PropertyReading;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
+use melyth_foundation::interface_draw_list::shown_value::ShownValue;
+use melyth_interface_draw::layout_tree::{ChoiceOption, PropertyControl};
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 pub fn parse_engine_path(path: &str) -> Result<PropertyPath, PropertyError> {
@@ -42,7 +43,7 @@ fn cpu_device_arrival_of(engine: &EngineSnapshot, path: &str) -> Option<&'static
 pub fn live_property_of(engine: &EngineSnapshot, path: &str) -> LiveProperty {
     let skipped = cpu_device_arrival_of(engine, path);
 
-    if let Some(property) = settings_row_property(engine, path) {
+    if let Some(property) = settings_row_property(engine, path).or_else(|| shape_key_row_property(engine, path)) {
         return match skipped {
             Some(arrival) => LiveProperty { settable: false, arrives: Some(arrival.to_owned()), ..property },
             None => property,

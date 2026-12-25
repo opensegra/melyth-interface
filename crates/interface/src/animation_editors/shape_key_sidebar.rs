@@ -1,5 +1,4 @@
 use melyth_action_values::animation_core_values::animation_channels::AnimationEditorMode;
-use melyth_action_values::document::part::id::PartId;
 use melyth_action_values::io::import::shape_key_owner::ShapeKeyOwner;
 use melyth_action_values::rigging::mesh_marker_operations::{ShapeKeyOperation, ShapeKeySettings};
 use melyth_action_values::rigging::shape_keys::{ShapeKey, ShapeKeys};
@@ -14,6 +13,7 @@ use crate::animation_editors::animation_editor_paths::NO_VERTEX_GROUP;
 use crate::animation_editors::editor_property::ShapeKeyField;
 use crate::animation_editors::melyth_animation_editors_engine::{number_of, text_of};
 use crate::animation_editors::sidebar_facts::ShapeKeyFacts;
+use crate::region::shape_key_rows::{ShapeKeyEdit, changed_settings, vertex_group_names};
 
 fn option_of(identifier: String, label: &str) -> ChoiceOption {
     ChoiceOption { identifier, label: label.to_owned(), icon: None, tooltip: None, arrives: None }
@@ -21,10 +21,6 @@ fn option_of(identifier: String, label: &str) -> ChoiceOption {
 
 fn numbered_options<'names>(names: impl Iterator<Item = &'names String>) -> impl Iterator<Item = ChoiceOption> {
     names.enumerate().map(|(index, name)| option_of(index.to_string(), name))
-}
-
-fn vertex_group_names(engine: &EngineSnapshot, part: PartId) -> Vec<String> {
-    engine.part_lists(part).mesh_layers.map(|layers| layers.vertex_groups.names).unwrap_or_default()
 }
 
 pub fn shows_active_key(keys: &ShapeKeys) -> bool {
@@ -66,44 +62,24 @@ pub fn shape_key_facts_of(engine: &EngineSnapshot, mode: AnimationEditorMode) ->
     })
 }
 
-fn settings_of(key: &ShapeKey) -> ShapeKeySettings {
-    ShapeKeySettings {
-        name: key.name.clone(),
-        value: key.value,
-        slider_min: key.slider_min,
-        slider_max: key.slider_max,
-        relative_to: key.relative_to,
-        vertex_group: key.vertex_group.clone(),
-        muted: key.muted,
-        locked: key.locked,
-        position: key.position,
-        interpolation: key.interpolation,
-        blend: key.blend,
-    }
-}
-
 pub fn edited_shape_key(
     key: &ShapeKey,
     vertex_groups: &[String],
     field: ShapeKeyField,
     shown: &ShownValue,
 ) -> Option<ShapeKeySettings> {
-    let mut edited = settings_of(key);
+    let edit = match field {
+        ShapeKeyField::Strength => ShapeKeyEdit::Strength(number_of(shown)?),
+        ShapeKeyField::SliderMin => ShapeKeyEdit::SliderMin(number_of(shown)?),
+        ShapeKeyField::SliderMax => ShapeKeyEdit::SliderMax(number_of(shown)?),
+        ShapeKeyField::VertexGroup => ShapeKeyEdit::VertexGroup(match text_of(shown)? {
+            NO_VERTEX_GROUP => String::new(),
+            index => vertex_groups.get(index.parse::<usize>().ok()?)?.clone(),
+        }),
+        ShapeKeyField::RelativeTo => ShapeKeyEdit::RelativeTo(text_of(shown)?.parse().ok()?),
+    };
 
-    match field {
-        ShapeKeyField::Strength => edited.value = number_of(shown)?,
-        ShapeKeyField::SliderMin => edited.slider_min = number_of(shown)?.min(key.slider_max),
-        ShapeKeyField::SliderMax => edited.slider_max = number_of(shown)?.max(key.slider_min),
-        ShapeKeyField::VertexGroup => {
-            edited.vertex_group = match text_of(shown)? {
-                NO_VERTEX_GROUP => String::new(),
-                index => vertex_groups.get(index.parse::<usize>().ok()?)?.clone(),
-            }
-        }
-        ShapeKeyField::RelativeTo => edited.relative_to = text_of(shown)?.parse().ok()?,
-    }
-
-    Some(edited)
+    Some(changed_settings(key, edit))
 }
 
 pub fn change_shape_key_plan(engine: &EngineSnapshot, field: ShapeKeyField, shown: &ShownValue) -> Option<PressPlan> {

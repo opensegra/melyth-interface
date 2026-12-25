@@ -1,16 +1,14 @@
+use crate::panels::active_part_panel_context::{ActivePartPanelFacts, PanelObjectKind, ScenePanelFacts};
+use crate::panels::itasc_panel_state::ItascPanelState;
 use crate::panels::properties_content::{ListContent, PropertiesContent, StackEntry};
 use crate::region::melyth_region_previews::{PropertiesPreview, preview_picture_id};
+use crate::region::path_key_quoting::quoted;
 use melyth_action_values::assets::library::data::block_key::{DataBlockKey, DataBlockKind};
 use melyth_action_values::rigging::object::kind::{ObjectMode, ObjectType};
-use crate::region::path_key_quoting::quoted;
-use melyth_foundation::names::variant_names::variant_name;
-use crate::panels::active_part_panel_context::{
-    ActivePartPanelFacts, PanelObjectKind, ScenePanelFacts,
-};
-use crate::panels::itasc_panel_state::ItascPanelState;
 use melyth_engine_session::object_facts::{ArmatureFacts, ObjectFacts, StackRow};
 use melyth_engine_session::scene_facts::SceneFacts;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
+use melyth_foundation::names::variant_names::variant_name;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
 
@@ -185,11 +183,7 @@ fn stack_entries(rows: &[StackRow], stack_path: &str) -> Vec<StackEntry> {
         .collect()
 }
 
-pub fn add_part_content(
-    part: &ObjectFacts,
-    content: &mut PropertiesContent,
-    owner_roots: &mut Vec<(&str, String)>,
-) {
+pub fn add_part_content(part: &ObjectFacts, content: &mut PropertiesContent, owner_roots: &mut Vec<(&str, String)>) {
     let object = format!("objects[\"{}\"]", quoted(&part.name));
     let object_data = format!("{object}.data");
 
@@ -242,10 +236,6 @@ pub fn add_part_content(
 
         content.bare_paths.push(("object:name".to_owned(), format!("{root}.name")));
         owner_roots.push(("object:Collection", root));
-    }
-
-    if let Some(owner_name) = part.mesh_name.as_ref().filter(|_| part.has_shape_keys) {
-        owner_roots.push(("Key", format!("shape_keys[\"{}\"]", quoted(owner_name))));
     }
 
     content.modifiers = stack_entries(&part.modifiers, &format!("{object}.modifiers"));

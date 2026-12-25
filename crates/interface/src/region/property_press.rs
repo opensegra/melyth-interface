@@ -1,9 +1,9 @@
 use melyth_action_values::io::export::property::PropertyKind;
 use melyth_action_values::io::export::property::PropertyValue;
 use melyth_actions::data::DataAction;
-use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_actions::operator_ids::Action;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
+use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 use crate::region::live_property_reading::parse_engine_path;
@@ -12,6 +12,7 @@ use crate::region::melyth_region_node_modifier::node_modifier_property_request;
 use crate::region::melyth_region_node_view::node_view_request;
 use crate::region::melyth_region_widgets::parse_widget_property_request;
 use crate::region::settings_row_reading::settings_row_request;
+use crate::region::shape_key_rows::shape_key_row_request;
 
 pub fn property_action_of(
     engine: &EngineSnapshot,
@@ -24,6 +25,7 @@ pub fn property_action_of(
     }
 
     let mapped = settings_row_request(engine, path, shown)
+        .or_else(|| shape_key_row_request(engine, path, shown))
         .or_else(|| parse_widget_property_request(path, shown, gesture))
         .or_else(|| node_view_request(engine, engine.active_part(), path, shown, gesture))
         .or_else(|| data_block_browse_request(path, shown));

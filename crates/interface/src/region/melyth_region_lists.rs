@@ -7,8 +7,9 @@ use crate::panels::properties_content::{ListRowOperator, PropertiesContent};
 use crate::region::melyth_region_list_rows::ListRowRequest;
 use crate::region::melyth_region_physics_lists::physics_card_row_request;
 use melyth_action_values::document::part::id::PartId;
-use melyth_action_values::io::import::shape_key_owner::ShapeKeyOwner;
 use melyth_action_values::rigging::mesh_marker_operations::ShapeKeyOperation;
+use melyth_actions::actions_paint::paint_action::PaintAction;
+use melyth_actions::actions_physics::particle_action::ParticleAction;
 use melyth_actions::mesh::mesh_data_actions::mesh_data_action::MeshDataAction;
 use melyth_actions::object::object_data_actions::object_data_action::ObjectDataAction;
 use melyth_actions::operator_ids::Action;
@@ -17,8 +18,6 @@ use melyth_engine_session::physics_facts::PartPhysicsFacts;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
-use melyth_actions::actions_paint::paint_action::PaintAction;
-use melyth_actions::actions_physics::particle_action::ParticleAction;
 
 pub const VERTEX_GROUPS: &str = "vertex_groups";
 
@@ -85,7 +84,11 @@ pub fn engine_lists_of(
         ]);
     }
 
-    lists.extend(found.shape_keys.map(|rows| (SHAPE_KEYS.to_owned(), listed_rows(rows))));
+    lists.extend(engine.part_shape_keys(part_id).map(|(_, keys)| {
+        let names = keys.keys.iter().map(|key| key.name.clone()).collect();
+
+        (SHAPE_KEYS.to_owned(), listed(names, Some(keys.active)))
+    }));
     lists.extend(found.selection_sets.map(|rows| (SELECTION_SETS.to_owned(), listed_rows(rows))));
 
     lists
@@ -135,7 +138,7 @@ pub fn list_row_request(
             Action::MeshData(MeshDataAction::SetActiveAttribute { part: Some(part.0), name: name.to_owned() })
         }
         SHAPE_KEYS => Action::ObjectData(ObjectDataAction::EditShapeKeys {
-            owner: ShapeKeyOwner::Mesh(found.mesh?),
+            owner: engine.part_shape_keys(part)?.0,
             operation: ShapeKeyOperation::SetActive { index: row.index },
         }),
         TEXTURE_PAINT_SLOTS => Action::Paint(PaintAction::SetActivePaintSlot { index: row.index }),
