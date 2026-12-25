@@ -1,8 +1,10 @@
-use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_actions::render_viewport_tools::WalkMemory;
 use melyth_engine_session::engine_host::EngineHost;
+use melyth_engine_session::next_steps::SuggestedNextSteps;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_engine_session::view_scope::ViewScope;
 use melyth_interface::view_state::active_tool_state::ActiveToolState;
+use melyth_interface::view_state::file_format_settings::FileFormatSettings;
 use melyth_interface::view_state::file_select_operation::FileSelectRequest;
 use melyth_interface::view_state::popup_host_entry::PopupHostEntry;
 use melyth_interface::view_state::region_entry::RegionEntry;
@@ -10,9 +12,8 @@ use melyth_interface::view_state::screen_entry::ScreenEntry;
 use melyth_interface::view_state::shown_changes::ShownChanges;
 use melyth_interface::view_state::shown_changes::interface_change_key;
 use melyth_interface_orchestrator::ffi_view::view::view_core::View;
-use melyth_engine_session::next_steps::SuggestedNextSteps;
 use melyth_render::view_engine_session::ViewEngineSession;
-use std::collections::{BTreeMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 
 pub type HostedEngine = Box<dyn EngineHost<dyn ViewEngineSession>>;
 
@@ -32,6 +33,7 @@ pub struct MelythEngine {
     pub active_tool: ActiveToolState,
     pub next_steps: Option<(u64, SuggestedNextSteps)>,
     pub file_select_wanted: Option<FileSelectRequest>,
+    pub used_file_formats: HashMap<&'static str, FileFormatSettings>,
 }
 
 impl MelythEngine {
@@ -64,6 +66,7 @@ impl MelythEngine {
             next_popup: 0,
             active_tool: Default::default(),
             file_select_wanted: None,
+            used_file_formats: HashMap::new(),
         }
     }
 

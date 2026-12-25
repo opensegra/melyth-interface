@@ -8,8 +8,9 @@ use crate::data_browsers::file_browser_commands::{
 };
 use crate::data_browsers::file_browser_snapshot::{
     BrowserChoice, BrowserDisplayMode, BrowserEntry, BrowserKind, BrowserKindFilter, BrowserPlace, BrowserPlaceSection,
-    BrowserPrompt, BrowserSortColumn, FileBrowserSnapshot, OperatorFlagShown, OperatorPanelShown,
+    BrowserPrompt, BrowserSortColumn, FileBrowserSnapshot, FileFormatShown, OperatorFlagShown, OperatorPanelShown,
 };
+use crate::data_browsers::file_format_values::file_format_values;
 use crate::hit_path::region_event::RegionCommand;
 use melyth_action_values::interface_text::date_display::{CalendarMoment, formatted};
 use melyth_foundation::file_browser_view::file_bookmarks::FileBookmarks;
@@ -23,9 +24,9 @@ use melyth_foundation::file_browser_view::file_browser_settings::{
 use melyth_foundation::file_browser_view::file_name_number::incremented_file_name;
 use melyth_foundation::file_browser_view::file_selection::{FileBoxMode, FileSelectionAllAction, FileWalkDirection};
 use melyth_foundation::file_browser_view::library_browse_place::library_browse_place_of;
-use melyth_interface_draw::draw_list::PictureId;
 use melyth_foundation::file_system::file_operations::{FileOperationFailure, FileOperationOutcome, PathKind};
 use melyth_foundation::file_system::io_requests::{IoReply, IoRequest, answer_io_request};
+use melyth_interface_draw::draw_list::PictureId;
 
 use crate::data_browsers::library_browse_listing::{LibraryBrowseCategory, library_browse_entries};
 use melyth_foundation::names::variant_names::named_variant;
@@ -458,7 +459,12 @@ fn operator_panel_of(state: &FileBrowserViewState) -> Option<OperatorPanelShown>
         })
         .collect();
 
-    Some(OperatorPanelShown { title: operation.title(), flags })
+    let format = state
+        .format_settings
+        .as_ref()
+        .map(|settings| FileFormatShown { form_id: settings.form_id(), values: file_format_values(settings) });
+
+    Some(OperatorPanelShown { title: operation.title(), flags, format })
 }
 
 fn select_all(state: &mut FileBrowserViewState, all: BrowserSelectAll, count: usize) {
@@ -811,6 +817,16 @@ pub fn apply_file_browser_command(state: &mut FileBrowserViewState, command: &Re
             }
         }
         FileBrowserCommand::SetOperatorFlag { flag, shown } => state.select_properties.set_flag(flag, shown),
+        FileBrowserCommand::SetFormatSetting { field, shown } => {
+            if !state.set_format_setting(&field, &shown) {
+                return FileBrowserOutcome::Unchanged;
+            }
+        }
+        FileBrowserCommand::RestoreOperatorDefaults => {
+            if !state.restore_operator_defaults() {
+                return FileBrowserOutcome::Unchanged;
+            }
+        }
         FileBrowserCommand::SelectAll(all) => select_all(state, all, count),
         FileBrowserCommand::CleanupBookmarks => {
             state.bookmarks = FileBookmarks::cleanup(&state.bookmarks, |path| Path::new(path).is_dir());

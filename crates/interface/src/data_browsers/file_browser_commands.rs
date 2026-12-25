@@ -1,4 +1,5 @@
 use crate::data_browsers::file_browser_popover_kind::FileBrowserPopover;
+use crate::view_state::file_format_settings::{FORMAT_SETTING_PREFIX, format_setting_path};
 use crate::view_state::file_select_operation::FileSelectFlag;
 use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::operator_connection::choice::OperatorChoice;
@@ -70,6 +71,7 @@ const CLEANUP_BOOKMARKS: &str = OperatorId::FILE_BOOKMARK_CLEANUP.idname();
 const MOVE_BOOKMARK: &str = OperatorId::FILE_BOOKMARK_MOVE.idname();
 const RESET_RECENT: &str = OperatorId::FILE_RESET_RECENT.idname();
 const TOGGLE_HIDDEN_FILES: &str = OperatorId::FILE_HIDEDOT.idname();
+const RESTORE_OPERATOR_DEFAULTS: &str = OperatorId::WM_OPERATOR_DEFAULTS.idname();
 const INCREMENT_FILENAME: &str = OperatorId::FILE_FILENUM.idname();
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -230,6 +232,8 @@ pub enum FileBrowserCommand {
     ResetRecent,
     ToggleHiddenFiles,
     IncrementFilename(i64),
+    SetFormatSetting { field: String, shown: ShownValue },
+    RestoreOperatorDefaults,
 }
 
 pub fn go_to_operator_id(path: &str) -> String {
@@ -372,6 +376,10 @@ pub(crate) fn parse_operator(operator_id: &str) -> Option<FileBrowserCommand> {
 }
 
 pub(crate) fn parse_property(path: &str, shown: &ShownValue) -> Option<FileBrowserCommand> {
+    if let Some(field) = path.strip_prefix(FORMAT_SETTING_PREFIX) {
+        return Some(FileBrowserCommand::SetFormatSetting { field: field.to_owned(), shown: shown.clone() });
+    }
+
     match (path, shown) {
         (DIRECTORY_PATH, ShownValue::Text(text)) => Some(FileBrowserCommand::SetDirectory(text.clone())),
         (SEARCH_PATH, ShownValue::Text(text)) => Some(FileBrowserCommand::SetSearch(text.clone())),
@@ -441,6 +449,7 @@ impl FileBrowserCommand {
             OperatorId::FILE_DELETE => FileBrowserCommand::Delete,
             OperatorId::FILE_EXECUTE => FileBrowserCommand::ExecuteSelect,
             OperatorId::FILE_CANCEL => FileBrowserCommand::CancelSelect,
+            OperatorId::WM_OPERATOR_DEFAULTS => FileBrowserCommand::RestoreOperatorDefaults,
             _ => return None,
         };
 
@@ -499,6 +508,8 @@ impl FileBrowserCommand {
             }
             FileBrowserCommand::ResetRecent => RESET_RECENT.to_owned(),
             FileBrowserCommand::ToggleHiddenFiles => TOGGLE_HIDDEN_FILES.to_owned(),
+            FileBrowserCommand::SetFormatSetting { field, .. } => format_setting_path(field),
+            FileBrowserCommand::RestoreOperatorDefaults => RESTORE_OPERATOR_DEFAULTS.to_owned(),
             FileBrowserCommand::IncrementFilename(increment) => format!("{INCREMENT_FILENAME}.increment_{increment}"),
         }
     }

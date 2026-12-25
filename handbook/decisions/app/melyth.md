@@ -12962,3 +12962,23 @@ Install Application Template waits for templates in the engine. Four operators h
 app makes on this system, the settings folder has no version to copy from, and opening a path has no caller.
 
 **Proved by** the unit tests of `editor_switch.rs`, `system_report_words.rs` and `menu_hidden_operations.rs`: written, not yet run.
+
+## D-22445 · Import and export show their settings beside the files, and use them
+**Where:** crates/interface/src/view_state/file_format_settings.rs, crates/interface/src/data_browsers/file_format_form.rs, crates/interface/src/data_browsers/file_format_values.rs, crates/hosting/src/ffi_screen/file_select_actions.rs
+
+2026-12-25. The option forms of all formats existed as tables, but nothing opened them: the file browser said "Default settings" and every
+import and export used the defaults. The browser now shows the format's form in its operator panel, and the action carries what the form
+holds.
+
+The settings are the engine's own type for each format, kept in the browser's view state. A form row names a field of that type, so a
+change is one field write and no format has code of its own for its rows. The form is the same region a dialog uses, placed inside the
+browser: its controls carry the prefix `file_browser.format.`, so its menus and text fields cannot be mistaken for the browser's.
+
+Two axes along one line are moved apart, as the engine asks. Changing the glTF format renames the chosen file. The frame range comes
+from the scene each time the browser opens. The settings last used for a format return until the app quits. Restore Operator Defaults, in
+the panel's preset menu, sets everything back.
+
+Not here: saved presets (engine #3117), and choosing single actions in the glTF export, which its settings have no field for.
+
+**Proved by** the unit tests of the three interface files and `a_format_setting_changes_the_export_and_restore_defaults_brings_it_back`:
+written, not yet run.
