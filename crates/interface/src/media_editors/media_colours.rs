@@ -159,6 +159,12 @@ pub fn path_keyframe_after() -> Rgba {
 
     HELD.drawn()
 }
+pub const LENS_GRID: Rgba = rgba_of_hex(0xff00_00ff);
+pub const TRACK_CLOSE_TO_MARKER: Rgba = rgba_of_hex(0x00ff_00ff);
+pub const TRACK_AWAY_FROM_MARKER: Rgba = rgba_of_hex(0xff00_00ff);
+pub const STABLE_EDGE_LIGHT: Rgba = rgba_of_hex(0xffff_ffff);
+pub const STABLE_EDGE_DARK: Rgba = rgba_of_hex(0x0000_00ff);
+
 pub const CURSOR_INNER: Rgba = rgba_of_hex(0xff00_00ff);
 pub const CURSOR_OUTER: Rgba = rgba_of_hex(0xffff_ffff);
 

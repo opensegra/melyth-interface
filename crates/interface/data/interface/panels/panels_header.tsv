@@ -940,15 +940,15 @@ node	body	0			row	0
 node	body	1			column	0
 node	body	2			property	property.use_render_undistorted	MovieClipUser.use_render_undistorted	Render Undistorted	toggle	0	
 node	body	1			column	0
-node	body	2			property	property.show_stable	SpaceClipEditor.show_stable	Show Stable	toggle	0	#1211
-node	body	2			property	property.use_manual_calibration	SpaceClipEditor.use_manual_calibration	Calibration	toggle	0	#1211
+node	body	2			property	property.show_stable	SpaceClipEditor.show_stable	Show Stable	toggle	0	
+node	body	2			property	property.use_manual_calibration	SpaceClipEditor.use_manual_calibration	Calibration	toggle	0	
 node	body	0			separator
 node	body	0			property	property.display_aspect	MovieClip.display_aspect	Aspect Ratio	number	1.00|1.00	
 panel	header.clip.overlays	CLIP_PT_overlay	Overlays		0	0		
 node	body	0			label	Viewport Overlays
 panel	header.clip.overlays	CLIP_PT_overlay_guides	Guides	CLIP_PT_overlay	0	0		
 node	body	0			column	0
-node	body	1			property	property.show_grid	SpaceClipEditor.show_grid	Distortion Grid	toggle	0	#1211
+node	body	1			property	property.show_grid	SpaceClipEditor.show_grid	Distortion Grid	toggle	0	
 node	body	1			property	property.show_cursor	SpaceClipOverlay.show_cursor	Cursor	toggle	0	
 node	body	1			property	property.show_annotation	SpaceClipEditor.show_annotation	Annotations	toggle	0	
 panel	header.clip.overlays	CLIP_PT_overlay_mask	Mask Display	CLIP_PT_overlay	0	0	when SpaceClipEditor.mode == "MASK"	
@@ -972,7 +972,7 @@ node	body	4			property	property.path_length	SpaceClipEditor.path_length	Length	n
 node	body	1			column	0
 node	body	2			property	property.show_disabled	SpaceClipEditor.show_disabled	Show Disabled	toggle	1	
 node	body	2			property	property.show_names	SpaceClipEditor.show_names	Info	toggle	0	
-node	body	2			property	property.show_bundles	SpaceClipEditor.show_bundles	3D Markers	toggle	0	#1211
+node	body	2			property	property.show_bundles	SpaceClipEditor.show_bundles	3D Markers	toggle	0	
 node	body	2			property	property.show_tiny_markers	SpaceClipEditor.show_tiny_markers	Display Thin	toggle	0	
 panel	header.clip.gizmos	CLIP_PT_gizmo_display	Gizmos		0	0		
 node	body	0			column	0

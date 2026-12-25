@@ -1,3 +1,4 @@
+use melyth_engine_session::clip_lens_view::ClipLensView;
 use melyth_interface_draw::draw_list::PictureId;
 
 use crate::mask_overlay::mask_canvas_shown::MaskCanvasShown;
@@ -221,10 +222,19 @@ pub struct ClipCanvas {
     pub dopesheet: ClipDopesheetCanvas,
     pub graph_display: ClipGraphDisplayShown,
     pub solve_error_pixels: Option<f32>,
+    pub lens: ClipLensView,
 }
 
 impl ClipCanvas {
     pub fn has_pixels(&self) -> bool {
         self.picture.is_some() && self.width_pixels > 0 && self.height_pixels > 0
+    }
+
+    pub fn stable_position(&self, position: [f32; 2]) -> [f32; 2] {
+        self.lens.stable_frame.map_or(position, |stable| stable.placed(position))
+    }
+
+    pub fn stored_position(&self, shown: [f32; 2]) -> [f32; 2] {
+        self.lens.stable_frame.map_or(shown, |stable| stable.stored(shown))
     }
 }

@@ -9,6 +9,7 @@ use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use crate::media_editors::clip_canvas_snapshot::{
     ClipCanvas, ClipMarker, ClipPathPoint, ClipPlaneTrack, ClipTrack, plane_track_control, track_control,
 };
+use crate::media_editors::clip_lens_layout::{ClipPlace, paint_lens_grid, paint_reprojected_tracks, paint_stable_edge};
 use crate::media_editors::media_colours::{
     CURSOR_INNER, CURSOR_OUTER, active_marker, disabled_marker, idle_marker, lifted, locked_marker, marker_outline,
     path_after, path_before, path_keyframe_after, path_keyframe_before, selected_marker,
@@ -29,12 +30,8 @@ const MARKER_NAME_DROP_POINTS: f32 = 12.0;
 const CURSOR_ARM_POINTS: f32 = 13.0;
 const CURSOR_INNER_POINTS: f32 = 5.0;
 
-fn point_in(picture: PointRect, position: [f32; 2]) -> RegionPoint {
-    RegionPoint { x: picture.x + position[0] * picture.width, y: picture.max_y() - position[1] * picture.height }
-}
-
-fn marker_point(picture: PointRect, anchor: [f32; 2], corner: [f32; 2]) -> RegionPoint {
-    point_in(picture, [anchor[0] + corner[0], anchor[1] + corner[1]])
+fn marker_point(place: ClipPlace<'_>, anchor: [f32; 2], corner: [f32; 2]) -> RegionPoint {
+    place.point_in([anchor[0] + corner[0], anchor[1] + corner[1]])
 }
 
 fn track_colours(track: &ClipTrack) -> (Rgba, Rgba) {
@@ -104,7 +101,7 @@ fn push_quad_outline(painter: &mut MediaPainter<'_>, corners: [RegionPoint; 4], 
     }
 }
 
-fn paint_marker_position(painter: &mut MediaPainter<'_>, picture: PointRect, canvas: &ClipCanvas, track: &ClipTrack) {
+fn paint_marker_position(painter: &mut MediaPainter<'_>, place: ClipPlace<'_>, track: &ClipTrack) {
     let Some(marker) = &track.marker else { return };
     if marker.disabled {
         return;
@@ -113,11 +110,14 @@ fn paint_marker_position(painter: &mut MediaPainter<'_>, picture: PointRect, can
     let colour = marker_area_colour(track, marker, track.selected || track.active);
     let offset_from_anchor =
         [marker.offset_position[0] - marker.position[0], marker.offset_position[1] - marker.position[1]];
-    let drawn = point_in(picture, marker.offset_position);
+    let drawn = place.point_in(marker.offset_position);
 
     if inside_quad(offset_from_anchor, &marker.pattern_corners) {
-        let side =
-            if canvas.display.show_tiny_markers { TINY_POSITION_POINT_SIDE_POINTS } else { POSITION_POINT_SIDE_POINTS };
+        let side = if place.canvas.display.show_tiny_markers {
+            TINY_POSITION_POINT_SIDE_POINTS
+        } else {
+            POSITION_POINT_SIDE_POINTS
+        };
 
         push_point(painter, drawn, side, colour);
 
@@ -137,35 +137,35 @@ fn paint_marker_position(painter: &mut MediaPainter<'_>, picture: PointRect, can
         painter.push_line(from, to, PATH_LINE_WIDTH_POINTS, colour);
     }
 
-    painter.push_line(drawn, point_in(picture, marker.position), PATH_LINE_WIDTH_POINTS, colour);
+    painter.push_line(drawn, place.point_in(marker.position), PATH_LINE_WIDTH_POINTS, colour);
 }
 
-fn paint_marker_areas(painter: &mut MediaPainter<'_>, picture: PointRect, canvas: &ClipCanvas, track: &ClipTrack) {
+fn paint_marker_areas(painter: &mut MediaPainter<'_>, place: ClipPlace<'_>, track: &ClipTrack) {
     let Some(marker) = &track.marker else { return };
 
     let anchor = marker.position;
     let area_selected = track.selected || track.active;
 
-    if canvas.display.show_marker_pattern {
+    if place.canvas.display.show_marker_pattern {
         let corners = [
-            marker_point(picture, anchor, marker.pattern_corners[0]),
-            marker_point(picture, anchor, marker.pattern_corners[1]),
-            marker_point(picture, anchor, marker.pattern_corners[2]),
-            marker_point(picture, anchor, marker.pattern_corners[3]),
+            marker_point(place, anchor, marker.pattern_corners[0]),
+            marker_point(place, anchor, marker.pattern_corners[1]),
+            marker_point(place, anchor, marker.pattern_corners[2]),
+            marker_point(place, anchor, marker.pattern_corners[3]),
         ];
 
         push_quad_outline(painter, corners, PATH_LINE_WIDTH_POINTS, marker_area_colour(track, marker, area_selected));
     }
 
-    let shows_search = area_selected && (!marker.disabled || !canvas.display.show_marker_pattern);
+    let shows_search = area_selected && (!marker.disabled || !place.canvas.display.show_marker_pattern);
 
-    if canvas.display.show_marker_search && shows_search {
+    if place.canvas.display.show_marker_search && shows_search {
         let (lowest, highest) = (marker.search_min, marker.search_max);
         let corners = [
-            marker_point(picture, anchor, lowest),
-            marker_point(picture, anchor, [highest[0], lowest[1]]),
-            marker_point(picture, anchor, highest),
-            marker_point(picture, anchor, [lowest[0], highest[1]]),
+            marker_point(place, anchor, lowest),
+            marker_point(place, anchor, [highest[0], lowest[1]]),
+            marker_point(place, anchor, highest),
+            marker_point(place, anchor, [lowest[0], highest[1]]),
         ];
 
         push_quad_outline(painter, corners, PATH_LINE_WIDTH_POINTS, marker_area_colour(track, marker, area_selected));
@@ -174,12 +174,12 @@ fn paint_marker_areas(painter: &mut MediaPainter<'_>, picture: PointRect, canvas
 
 fn paint_path_segment(
     painter: &mut MediaPainter<'_>,
-    picture: PointRect,
+    place: ClipPlace<'_>,
     segment: &[ClipPathPoint],
     colours: (Rgba, Rgba),
 ) {
     let (line_colour, keyframe_colour) = colours;
-    let drawn: Vec<RegionPoint> = segment.iter().map(|point| point_in(picture, point.position)).collect();
+    let drawn: Vec<RegionPoint> = segment.iter().map(|point| place.point_in(point.position)).collect();
 
     for pair in drawn.windows(2) {
         painter.push_line(pair[0], pair[1], PATH_OUTLINE_WIDTH_POINTS, marker_outline());
@@ -189,24 +189,24 @@ fn paint_path_segment(
         painter.push_line(pair[0], pair[1], PATH_LINE_WIDTH_POINTS, line_colour);
     }
 
-    for (point, place) in segment.iter().zip(&drawn) {
-        push_point(painter, *place, PATH_POINT_SIDE_POINTS, line_colour);
+    for (point, drawn_at) in segment.iter().zip(&drawn) {
+        push_point(painter, *drawn_at, PATH_POINT_SIDE_POINTS, line_colour);
 
         if point.keyframed {
-            push_point(painter, *place, PATH_KEYFRAME_POINT_SIDE_POINTS, keyframe_colour);
+            push_point(painter, *drawn_at, PATH_KEYFRAME_POINT_SIDE_POINTS, keyframe_colour);
         }
     }
 }
 
-fn paint_track_path(painter: &mut MediaPainter<'_>, picture: PointRect, canvas: &ClipCanvas, track: &ClipTrack) {
-    if !canvas.display.show_track_path || track.path.len() < 2 {
+fn paint_track_path(painter: &mut MediaPainter<'_>, place: ClipPlace<'_>, track: &ClipTrack) {
+    if !place.canvas.display.show_track_path || track.path.len() < 2 {
         return;
     }
 
     let split = track.path_current_index.min(track.path.len() - 1);
 
-    paint_path_segment(painter, picture, &track.path[..=split], (path_before(), path_keyframe_before()));
-    paint_path_segment(painter, picture, &track.path[split..], (path_after(), path_keyframe_after()));
+    paint_path_segment(painter, place, &track.path[..=split], (path_before(), path_keyframe_before()));
+    paint_path_segment(painter, place, &track.path[split..], (path_after(), path_keyframe_after()));
 }
 
 fn push_name_target(
@@ -233,14 +233,14 @@ fn push_name_target(
 fn paint_plane_track(
     painter: &mut MediaPainter<'_>,
     canvas: PointRect,
-    picture: PointRect,
+    place: ClipPlace<'_>,
     plane_track: &ClipPlaneTrack,
 ) {
     let corners = [
-        point_in(picture, plane_track.corners[0]),
-        point_in(picture, plane_track.corners[1]),
-        point_in(picture, plane_track.corners[2]),
-        point_in(picture, plane_track.corners[3]),
+        place.point_in(plane_track.corners[0]),
+        place.point_in(plane_track.corners[1]),
+        place.point_in(plane_track.corners[2]),
+        place.point_in(plane_track.corners[3]),
     ];
     let colour = match (plane_track.active, plane_track.selected) {
         (true, _) => active_marker(),
@@ -260,10 +260,10 @@ fn paint_plane_track(
     push_name_target(painter, canvas, covered, plane_track_control(&plane_track.name), &plane_track.name);
 }
 
-fn paint_cursor(painter: &mut MediaPainter<'_>, picture: PointRect, canvas: &ClipCanvas) {
-    let Some(cursor) = canvas.cursor else { return };
+fn paint_cursor(painter: &mut MediaPainter<'_>, place: ClipPlace<'_>) {
+    let Some(cursor) = place.canvas.cursor else { return };
 
-    let centre = point_in(picture, cursor);
+    let centre = place.frame_point(cursor);
     let inner = [
         RegionPoint { x: centre.x - CURSOR_INNER_POINTS, y: centre.y },
         RegionPoint { x: centre.x, y: centre.y - CURSOR_INNER_POINTS },
@@ -282,13 +282,13 @@ fn paint_cursor(painter: &mut MediaPainter<'_>, picture: PointRect, canvas: &Cli
     }
 }
 
-fn paint_marker_name(painter: &mut MediaPainter<'_>, picture: PointRect, canvas: &ClipCanvas, track: &ClipTrack) {
+fn paint_marker_name(painter: &mut MediaPainter<'_>, place: ClipPlace<'_>, track: &ClipTrack) {
     let Some(marker) = &track.marker else { return };
-    if !canvas.display.show_names {
+    if !place.canvas.display.show_names {
         return;
     }
 
-    let anchor = point_in(picture, marker.offset_position);
+    let anchor = place.point_in(marker.offset_position);
     let colour = marker_area_colour(track, marker, track.selected || track.active);
 
     painter.push_text_at(
@@ -298,37 +298,43 @@ fn paint_marker_name(painter: &mut MediaPainter<'_>, picture: PointRect, canvas:
     );
 }
 
-fn paint_mask(painter: &mut MediaPainter<'_>, picture: PointRect, canvas: &ClipCanvas) {
+fn paint_mask(painter: &mut MediaPainter<'_>, place: ClipPlace<'_>) {
+    let ClipPlace { picture, canvas } = place;
+
     if !canvas.masking {
         return;
     }
 
     let scale = reference_scale_roots().ui_scale_factor;
-    let place = |position: [f32; 2]| mask_point_in(picture, position);
+    let mask_place = |position: [f32; 2]| place.stable_point(mask_point_in(picture, position));
     let overlay = mask_overlay_mark(&canvas.mask, picture);
 
-    for drawn in overlay.into_iter().chain(mask_spline_items(&canvas.mask, scale, &place)) {
+    for drawn in overlay.into_iter().chain(mask_spline_items(&canvas.mask, scale, &mask_place)) {
         painter.push_item(drawn);
     }
 }
 
 pub fn lay_out_clip_overlays(painter: &mut MediaPainter<'_>, area: PointRect, picture: PointRect, canvas: &ClipCanvas) {
+    let place = ClipPlace { picture, canvas };
+
+    paint_stable_edge(painter, place);
+
     for plane_track in &canvas.plane_tracks {
-        paint_plane_track(painter, area, picture, plane_track);
+        paint_plane_track(painter, area, place, plane_track);
     }
 
     for track in &canvas.tracks {
-        paint_track_path(painter, picture, canvas, track);
+        paint_track_path(painter, place, track);
     }
 
     for track in &canvas.tracks {
-        paint_marker_areas(painter, picture, canvas, track);
-        paint_marker_position(painter, picture, canvas, track);
-        paint_marker_name(painter, picture, canvas, track);
+        paint_marker_areas(painter, place, track);
+        paint_marker_position(painter, place, track);
+        paint_marker_name(painter, place, track);
 
         let Some(marker) = &track.marker else { continue };
 
-        let centre = point_in(picture, marker.offset_position);
+        let centre = place.point_in(marker.offset_position);
         let reach = POSITION_DASH_OUTER_POINTS;
         let side = 2.0 * reach;
 
@@ -337,6 +343,8 @@ pub fn lay_out_clip_overlays(painter: &mut MediaPainter<'_>, area: PointRect, pi
         push_name_target(painter, area, covered, track_control(&track.name), &track.name);
     }
 
-    paint_mask(painter, picture, canvas);
-    paint_cursor(painter, picture, canvas);
+    paint_reprojected_tracks(painter, place);
+    paint_lens_grid(painter, place);
+    paint_mask(painter, place);
+    paint_cursor(painter, place);
 }

@@ -37,10 +37,14 @@ pub enum MediaAreaFlag {
     StripSources,
     StripDurations,
     StripColourTags,
+    StablePicture,
+    LensCalibration,
+    DistortionGrid,
+    SolvedMarkers,
 }
 
 impl MediaAreaFlag {
-    pub const EVERY: [MediaAreaFlag; 19] = [
+    pub const EVERY: [MediaAreaFlag; 23] = [
         MediaAreaFlag::MarkerPattern,
         MediaAreaFlag::MarkerSearch,
         MediaAreaFlag::TrackPath,
@@ -60,6 +64,10 @@ impl MediaAreaFlag {
         MediaAreaFlag::StripSources,
         MediaAreaFlag::StripDurations,
         MediaAreaFlag::StripColourTags,
+        MediaAreaFlag::StablePicture,
+        MediaAreaFlag::LensCalibration,
+        MediaAreaFlag::DistortionGrid,
+        MediaAreaFlag::SolvedMarkers,
     ];
 
     pub const fn path(self) -> &'static str {
@@ -83,6 +91,10 @@ impl MediaAreaFlag {
             MediaAreaFlag::StripSources => "SequencerTimelineOverlay.show_strip_source",
             MediaAreaFlag::StripDurations => "SequencerTimelineOverlay.show_strip_duration",
             MediaAreaFlag::StripColourTags => "SequencerTimelineOverlay.show_strip_tag_color",
+            MediaAreaFlag::StablePicture => "SpaceClipEditor.show_stable",
+            MediaAreaFlag::LensCalibration => "SpaceClipEditor.use_manual_calibration",
+            MediaAreaFlag::DistortionGrid => "SpaceClipEditor.show_grid",
+            MediaAreaFlag::SolvedMarkers => "SpaceClipEditor.show_bundles",
         }
     }
 
@@ -94,6 +106,10 @@ impl MediaAreaFlag {
                 | MediaAreaFlag::TinyMarkers
                 | MediaAreaFlag::GrayscalePreview
                 | MediaAreaFlag::MutedFootage
+                | MediaAreaFlag::StablePicture
+                | MediaAreaFlag::LensCalibration
+                | MediaAreaFlag::DistortionGrid
+                | MediaAreaFlag::SolvedMarkers
         )
     }
 
