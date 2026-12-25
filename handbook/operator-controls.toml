@@ -1704,3 +1704,13 @@ drawn_by = "crates/interface/src/screen/interface_screen/area_tree_operations.rs
 operator = "uv.custom_region_set"
 control = "UV_CUSTOM_REGION_SET"
 drawn_by = "crates/interface/src/image_editor/armed_image_box.rs"
+
+[[control]]
+operator = "render.view_show"
+control = "RENDER_VIEW_SHOW"
+drawn_by = "apps/melyth/src/interface_session/render_view.rs"
+
+[[control]]
+operator = "render.view_cancel"
+control = "RENDER_VIEW_CANCEL"
+drawn_by = "apps/melyth/src/interface_session/render_view.rs"

@@ -8,6 +8,7 @@ pub const WINDOW_AREA_ID_STRIDE: i64 = 1_000_000;
 const TEMPORARY_WINDOW_WIDTH_POINTS: f32 = 800.0;
 const TEMPORARY_WINDOW_HEIGHT_POINTS: f32 = 600.0;
 const TEMPORARY_AREA_ID: i64 = 1;
+const RENDER_WINDOW_TITLE: &str = "Melyth Render";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum WindowRole {
@@ -22,6 +23,7 @@ pub struct WindowLayoutRequest {
     pub tree: ScreenAreaTree,
     pub frame: PointRect,
     pub title: Option<&'static str>,
+    pub render_image: Option<u64>,
 }
 
 impl WindowLayoutRequest {
@@ -39,6 +41,7 @@ impl WindowLayoutRequest {
             tree: only,
             frame: area_frame,
             title: None,
+            render_image: None,
         })
     }
 
@@ -64,6 +67,7 @@ impl WindowLayoutRequest {
             tree: ScreenAreaTree::Area { id: *area_id, editor: editor.clone() },
             frame,
             title: None,
+            render_image: None,
         })
     }
 
@@ -74,11 +78,27 @@ impl WindowLayoutRequest {
             tree: ScreenAreaTree::Area { id: TEMPORARY_AREA_ID, editor },
             frame: PointRect::new(0.0, 0.0, TEMPORARY_WINDOW_WIDTH_POINTS, TEMPORARY_WINDOW_HEIGHT_POINTS),
             title: Some(title),
+            render_image: None,
+        }
+    }
+
+    pub fn showing_render(workspace: &str, image: u64, [width_points, height_points]: [f32; 2]) -> Self {
+        Self {
+            frame: PointRect::new(0.0, 0.0, width_points, height_points),
+            render_image: Some(image),
+            ..Self::showing_editor(workspace, ScreenEditor::Image { uv: false }, RENDER_WINDOW_TITLE)
         }
     }
 
     pub fn copying_window(workspace: &str, tree: &ScreenAreaTree, window: PointRect) -> Self {
-        Self { role: WindowRole::Main, workspace: workspace.to_owned(), tree: tree.clone(), frame: window, title: None }
+        Self {
+            role: WindowRole::Main,
+            workspace: workspace.to_owned(),
+            tree: tree.clone(),
+            frame: window,
+            title: None,
+            render_image: None,
+        }
     }
 
     pub fn titled_editor(&self) -> Option<&ScreenEditor> {

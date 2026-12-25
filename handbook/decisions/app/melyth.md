@@ -12618,3 +12618,18 @@ takes the region it names, or the one under the pointer. Set User Region arms th
 
 The All row of the gizmo menu is still marked as arriving later in the engine's recorded table, so it stays disabled.
 A collapsed group stays listed in Local View even when none of its curves is shown.
+
+## D-22423 · A render opens its view where the preference says, and gives the place back
+**Where:** crates/interface/src/screen/interface_screen/render_view.rs, crates/interface/src/screen/render_view_facts.rs, apps/melyth/src/interface_session/render_view.rs, apps/melyth/src/interface_session/child_windows.rs
+
+2026-12-25. Rendering an image or the viewport showed nothing unless an Image Editor was already open. The interface now opens
+a view when either starts, where Preferences, Interface, Render In says: a window the size of the render, the area under the
+pointer maximized, an area, or nowhere. In an area it takes the one that already shows the render, then an Image Editor
+without an image, then the biggest area that is not an Image Editor.
+
+The screen keeps one record of the area it turned into a render view: its workspace, its editor before and whether it was
+maximized. View Render opens the view, or gives the area back when the render is shown and none is running. Escape over the
+render gives it back too. An area whose editor the person changed since is left alone. One render window is kept; a second
+render raises it, and Escape in it closes it. The render button of the status bar runs View Render.
+
+View Render pressed inside the render window does nothing yet, because child windows do not run the keymap.

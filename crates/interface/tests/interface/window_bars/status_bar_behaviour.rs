@@ -2,16 +2,15 @@ use melyth_interface::hit_path::menu_choice::MenuChoice;
 use std::time::{Duration, Instant};
 
 use melyth_action_values::document::running_work_ids::{JobId, JobKind};
-use melyth_interface_draw::draw_list::DrawItem;
+use melyth_action_values::operator_connection::OperatorId;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_interface::glyph_atlas::GlyphAtlas;
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
 use melyth_interface::hit_path::region_event::{KeyModifiers, LogicalPointerButton, RegionCommand, RegionEvent};
 use melyth_interface::layout::region_view::RegionView;
 use melyth_interface::window_bars::byte_unit_format::format_byte_unit;
 use melyth_interface::window_bars::running_jobs_template::{
-    CANCEL_TOOLTIP, SHOW_RENDER_ARRIVES, SHOW_RENDER_TITLE, STOPPING_TITLE, progress_tooltip, simple_timecode,
+    CANCEL_TOOLTIP, STOPPING_TITLE, progress_tooltip, simple_timecode,
 };
 use melyth_interface::window_bars::status_bar_display::StatusBarDisplay;
 use melyth_interface::window_bars::status_bar_layout::{BarGroupWidths, flexible_group_lefts};
@@ -25,6 +24,8 @@ use melyth_interface::window_bars::window_bar_icons::{
     RENDER_JOB_ICON, SHIFT_KEY_ICON, STATUS_BAR_ICONS, WARNING_ICON,
 };
 use melyth_interface::window_bars::window_bar_operators::STATUS_BAR_CONTEXT_MENU;
+use melyth_interface_draw::draw_list::DrawItem;
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 const SYSTEM_FONT_PATH: &str = "/System/Library/Fonts/SFNS.ttf";
 const BAR_VIEW: RegionView = RegionView { width_points: 1400.0, height_points: 22.0, scroll_y_points: 0.0 };
@@ -256,7 +257,7 @@ fn the_job_tooltip_gives_the_time_remaining_and_elapsed_as_simple_timecodes() {
 }
 
 #[test]
-fn a_render_job_shows_its_render_button_disabled_and_a_stopping_job_says_canceling() -> TestOutcome {
+fn a_render_job_opens_its_render_view_and_a_stopping_job_says_canceling() -> TestOutcome {
     let mut atlas = load_system_atlas()?;
     let render = RunningJob {
         id: 9,
@@ -273,12 +274,11 @@ fn a_render_job_shows_its_render_button_disabled_and_a_stopping_job_says_canceli
     let mut region = region_with(StatusBarSnapshot { job: Some(render), ..viewport_snapshot() }, &mut atlas);
 
     let (texts, icons) = drawn(&mut region, &mut atlas);
-    let arriving =
-        PressedOperation::Arriving { issue: SHOW_RENDER_ARRIVES.to_owned(), label: SHOW_RENDER_TITLE.to_owned() }
-            .control_id();
+    let shows_view = PressedOperation::of_operator(OperatorId::RENDER_VIEW_SHOW);
+    let control_id = shows_view.control_id();
     let laid = region.laid_out(&BAR_VIEW, &mut atlas);
-    let show_render = laid.hits.targets.iter().find(|target| target.control_id == arriving).ok_or("show render")?;
-    let shown_disabled = !show_render.enabled;
+    let show_render = laid.hits.targets.iter().find(|target| target.control_id == control_id).ok_or("show render")?;
+    let shown_enabled = show_render.enabled;
     let centre = RegionPoint {
         x: show_render.rect.x + 0.5 * show_render.rect.width,
         y: show_render.rect.y + 0.5 * show_render.rect.height,
@@ -293,11 +293,10 @@ fn a_render_job_shows_its_render_button_disabled_and_a_stopping_job_says_canceli
 
     assert!(icons.contains(&RENDER_JOB_ICON.to_owned()), "a render job leads with the scene icon");
     assert!(texts.contains(&"Render".to_owned()));
-    assert_eq!(SHOW_RENDER_ARRIVES, "#2759");
-    assert!(shown_disabled, "the show-render button is shown disabled until #2759");
+    assert!(shown_enabled, "the show-render button can be pressed");
     assert!(
-        !commands.iter().any(|command| matches!(command, RegionCommand::RunOperator { .. })),
-        "the disabled button presses nothing: {commands:?}"
+        commands.iter().any(|command| command.run_operation() == Some(&shows_view)),
+        "the button shows the render view: {commands:?}"
     );
     assert!(stopping_texts.contains(&STOPPING_TITLE.to_owned()));
     assert!(!stopping_texts.contains(&"Render".to_owned()), "a stopping job's title gives way to Canceling...");

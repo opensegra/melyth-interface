@@ -1866,3 +1866,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22420 | Frame Selected, the cursor snap, editor windows and workspace rows run in the interface | [app/melyth.md](app/melyth.md) |
 | D-22421 | Image and Node editor view operators run from every menu and search | [app/melyth.md](app/melyth.md) |
 | D-22422 | Graph Local View, the object gizmo choice, named region toggles and Set User Region run in the interface | [app/melyth.md](app/melyth.md) |
+| D-22423 | A render opens its view where the preference says, and gives the place back | [app/melyth.md](app/melyth.md) |

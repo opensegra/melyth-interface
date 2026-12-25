@@ -1,4 +1,5 @@
 use super::*;
+use crate::interface_session::render_view::shows_its_render;
 use melyth_actions::operator_names::help_links::{GUIDE, HOME, HelpPage, help_destination, property_guide_url};
 use melyth_hosting::ffi_screen::melyth_screen_app_operators::record_bug_draft;
 use melyth_hosting::ffi_screen::melyth_screen_app_operators::{app_operator_outcome, entered_workspace};
@@ -62,6 +63,7 @@ impl InterfaceSession {
             .or_else(|| self.ran_clip_view(operation))
             .or_else(|| self.ran_image_view(operation))
             .or_else(|| self.ran_node_view(operation))
+            .or_else(|| self.ran_render_view(operation))
     }
 
     fn ran_web_operator(&mut self, operation: &PressedOperation) -> Option<bool> {
@@ -141,6 +143,9 @@ impl InterfaceSession {
 
             if matches!(operation, PressedOperation::Workspace(_)) {
                 self.followed_entered_workspace();
+            }
+            if shows_its_render(operation) {
+                self.opened_render_view();
             }
 
             self.refreshed_areas();

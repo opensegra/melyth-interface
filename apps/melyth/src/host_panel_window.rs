@@ -1,7 +1,7 @@
-use melyth_interface_draw::point_rect::RegionPoint;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface::glyph_atlas::interface_font::INTERFACE_FONT_BYTES;
 use melyth_interface::render_interface_region::retained_window::{RegionAlpha, RetainedWindow};
+use melyth_interface_draw::point_rect::RegionPoint;
 use melyth_render::renderer_core_viewport_new::gpu::shared_context;
 use objc2::MainThreadMarker;
 use objc2_app_kit::NSEvent;
@@ -67,6 +67,10 @@ impl HostPanelWindow {
 
     pub fn closed_by_hand(&self) -> bool {
         self.window.closed_by_hand()
+    }
+
+    pub fn raised(&self) {
+        self.window.raised();
     }
 
     pub fn closed(&self) {

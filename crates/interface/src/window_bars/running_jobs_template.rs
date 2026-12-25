@@ -6,7 +6,6 @@ use crate::app_windows::app_window_snapshot::AppWindowSnapshot;
 use crate::app_windows::form_table::form_of_table;
 use crate::glyph_atlas::text_measure::TextMeasure;
 use crate::hit_path::pressed_operation::PressedOperation;
-use crate::layout::header_strip::arrives_tooltip;
 use crate::panels::panel_row::PanelRow;
 use crate::panels::row_look::RowLook;
 use crate::window_bars::status_bar_snapshot::RunningJob;
@@ -14,6 +13,7 @@ use crate::window_bars::window_bar_icons::{
     CANCEL_JOB_ICON, COMPOSITING_JOB_ICON, IMAGE_BAKE_JOB_ICON, PHYSICS_BAKE_JOB_ICON, RENDER_JOB_ICON,
 };
 use melyth_action_values::document::running_work_ids::{JobId, JobKind};
+use melyth_action_values::operator_connection::OperatorId;
 
 const WIDGET_UNIT_POINTS: f32 = 20.0;
 const TEXT_POINTS: f32 = 11.0;
@@ -27,7 +27,6 @@ const JOB_CELLS_FORM: &str = include_str!("../../data/interface/forms/running_jo
 
 pub const CANCEL_TOOLTIP: &str = "Stop this job";
 pub const SHOW_RENDER_TITLE: &str = "Show the render window";
-pub const SHOW_RENDER_ARRIVES: &str = "#2759";
 pub const STOPPING_TITLE: &str = "Canceling...";
 pub const UNKNOWN_REMAINING: &str = "Unknown";
 
@@ -98,16 +97,16 @@ fn job_values(job: &RunningJob, label_icon: Option<&str>) -> AppWindowSnapshot {
         .with_text("job.percent", &format!("{}%", (fraction * 100.0) as i64))
         .with_text("job.fraction", &fraction.to_string())
         .with_text("job.others", &others)
-        .with_text("job.show_render_tooltip", &arrives_tooltip(SHOW_RENDER_TITLE, SHOW_RENDER_ARRIVES))
+        .with_text("job.show_render_tooltip", SHOW_RENDER_TITLE)
         .with_value("job.stopping", ShownValue::Flag(job.stopping))
-        .with_value("job.show_render_performed", ShownValue::Flag(false))
+        .with_value("job.show_render_performed", ShownValue::Flag(true))
         .with_value(
             "job.shows_render_icon",
             ShownValue::Flag(job.shows_render_view && job_kind_icon(job.kind).is_some()),
         );
 
     shown.looks.insert("job.look".to_owned(), RowLook::PLAIN.flat());
-    shown.operations.insert("job.show_render".to_owned(), PressedOperation::Arriving { issue: SHOW_RENDER_ARRIVES.to_owned(), label: SHOW_RENDER_TITLE.to_owned() });
+    shown.operations.insert("job.show_render".to_owned(), PressedOperation::of_operator(OperatorId::RENDER_VIEW_SHOW));
     shown.operations.insert("job.cancel".to_owned(), PressedOperation::CancelJob { job: JobId(job.id) });
 
     shown
