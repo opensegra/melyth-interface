@@ -49,6 +49,10 @@ const OWNER_ROOTS: [(&str, &str); 12] = [
 ];
 const ACTIVE_NODE_READ: &str = "context.active_node";
 const SPACE_READ: &str = "context.space_data";
+const SPACE_TYPE_READ: &str = "Space.type";
+const NODE_SPACE: &str = "NODE_EDITOR";
+const ANNOTATION_OWNER_READ: &str = "context.annotation_data_owner";
+const ANNOTATION_READ: &str = "context.annotation_data";
 const TREE_TYPE_READ: &str = "SpaceNodeEditor.tree_type";
 const NODE_TREE_READ: &str = "SpaceNodeEditor.node_tree";
 const EDIT_TREE_READ: &str = "SpaceNodeEditor.edit_tree";
@@ -157,7 +161,7 @@ fn tab_key(tab: SidebarTab) -> &'static str {
     }
 }
 
-fn panel_reads(snapshot: &NodeEditorSnapshot) -> [(&'static str, ShownValue); 8] {
+fn panel_reads(snapshot: &NodeEditorSnapshot) -> [(&'static str, ShownValue); 11] {
     let active = snapshot.active_node();
     let texture_mapped = active.is_some_and(|node| TEXTURE_MAPPED_NODES.contains(&node.idname.as_str()));
 
@@ -170,6 +174,9 @@ fn panel_reads(snapshot: &NodeEditorSnapshot) -> [(&'static str, ShownValue); 8]
         (NODE_TREE_READ, ShownValue::Flag(snapshot.tree.is_some())),
         (EDIT_TREE_READ, ShownValue::Flag(snapshot.group.is_some())),
         (EMBEDDED_READ, ShownValue::Flag(false)),
+        (SPACE_TYPE_READ, ShownValue::Choice(NODE_SPACE.to_owned())),
+        (ANNOTATION_OWNER_READ, ShownValue::Flag(true)),
+        (ANNOTATION_READ, ShownValue::Flag(false)),
     ]
 }
 

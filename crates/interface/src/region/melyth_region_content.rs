@@ -13,6 +13,8 @@ use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
 
 pub const WORLD_FAMILY: &str = "world";
 
+const ARMATURE_EDIT_TOOL_TABLE: &str = "tool.armature_edit";
+
 pub const OBJECT_DATA_OWNERS: [&str; 20] = [
     "Mesh",
     "Camera",
@@ -107,6 +109,12 @@ pub fn grease_pencil_tool_table(engine: &dyn SnapshotReads) -> Option<&'static s
     let mode = engine.mode_facts().grease_pencil_mode?;
 
     ViewportMode::grease_pencil_tool_panels_key(mode.identifier())
+}
+
+pub fn armature_edit_tool_table(mode: ViewportMode, object: Option<&ObjectFacts>) -> Option<&'static str> {
+    let edits_an_armature = mode == ViewportMode::Edit && object.is_some_and(|found| found.armature.is_some());
+
+    edits_an_armature.then_some(ARMATURE_EDIT_TOOL_TABLE)
 }
 
 pub fn paint_settings_name(mode: ViewportMode) -> Option<&'static str> {

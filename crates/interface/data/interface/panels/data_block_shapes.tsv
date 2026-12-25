@@ -7,6 +7,7 @@ view_layer	RENDERLAYERS	View Layer	wired	0	wired	wired
 linestyle	LINE_DATA	Line Style	arriving	1	wired	arriving
 linestyle_texture	TEXTURE	Texture	arriving	1	wired	arriving
 annotation	OUTLINER_DATA_GREASEPENCIL	Annotation	arriving	0	wired	wired
+node_annotation	OUTLINER_DATA_GREASEPENCIL	Annotation	arriving	0	arriving	arriving
 texture	TEXTURE	Texture	arriving	1	arriving	arriving
 palette	COLOR	Palette	arriving	1	arriving	arriving
 paint_curve	CURVE_BEZCURVE	Paint Curve	arriving	1	arriving	arriving

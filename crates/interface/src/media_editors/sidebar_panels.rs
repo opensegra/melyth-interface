@@ -2,6 +2,7 @@ use std::collections::HashMap;
 
 use crate::hit_path::hit_list::HitTarget;
 use crate::hit_path::region_event::{RegionEvent, RegionReply};
+use crate::panels::properties_content::PropertiesContent;
 use crate::region::interface_region::InterfaceRegion;
 use crate::region::live_property::LiveProperty;
 use crate::tree::widget_reads::WidgetReads;
@@ -81,6 +82,10 @@ impl SidebarPanels {
 
         self.rect = rect;
         self.panels.resize(rect.width, rect.height);
+    }
+
+    pub fn adopt_content(&mut self, content: &PropertiesContent) -> bool {
+        self.panels.adopt_content(content)
     }
 
     pub fn property_paths(&self) -> &[String] {

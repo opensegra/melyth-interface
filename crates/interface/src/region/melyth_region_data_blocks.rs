@@ -15,7 +15,9 @@ use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface_draw::layout_tree::ChoiceOption;
 
-use crate::region::annotation_rows::{new_annotation_action, unlinked_annotation_action};
+use crate::region::annotation_rows::{
+    ANNOTATION_FAMILY, AnnotationSubject, new_annotation_action, unlinked_annotation_action,
+};
 use crate::region::path_key_quoting::quoted;
 
 const OBJECT_FAMILY: &str = "object";
@@ -23,7 +25,6 @@ const MATERIAL_FAMILY: &str = "material";
 const WORLD_FAMILY: &str = "world";
 const SCENE_FAMILY: &str = "scene";
 const VIEW_LAYER_FAMILY: &str = "view_layer";
-const ANNOTATION_FAMILY: &str = "annotation";
 const LINE_STYLE_FAMILY: &str = "linestyle";
 const LINE_STYLE_TEXTURE_FAMILY: &str = "linestyle_texture";
 
@@ -93,7 +94,7 @@ pub fn data_block_operator_request(operation: &PressedOperation) -> Option<Actio
             WORLD_FAMILY => Some(Action::MeshData(MeshDataAction::NewWorld)),
             SCENE_FAMILY => Some(Action::Data(DataAction::NewScene { kind: Default::default() })),
             VIEW_LAYER_FAMILY => Some(Action::Data(DataAction::AddViewLayer { kind: Default::default() })),
-            ANNOTATION_FAMILY => Some(new_annotation_action()),
+            ANNOTATION_FAMILY => Some(new_annotation_action(AnnotationSubject::Scene)),
             LINE_STYLE_FAMILY => Some(Action::Data(DataAction::NewFreestyleLineStyle)),
             LINE_STYLE_TEXTURE_FAMILY => Some(Action::Data(DataAction::NewLineStyleTexture)),
             _ => None,
@@ -105,7 +106,7 @@ pub fn data_block_operator_request(operation: &PressedOperation) -> Option<Actio
             Some(Action::ObjectData(ObjectDataAction::SetSlotMaterial { part: None, slot: None, material: None }))
         }
         WORLD_FAMILY => Some(Action::MeshData(MeshDataAction::SetSceneWorld { world: None })),
-        ANNOTATION_FAMILY => Some(unlinked_annotation_action()),
+        ANNOTATION_FAMILY => Some(unlinked_annotation_action(AnnotationSubject::Scene)),
         SCENE_FAMILY => Some(Action::Data(DataAction::DeleteScene { scene: None })),
         VIEW_LAYER_FAMILY => Some(Action::Data(DataAction::RemoveViewLayer { index: None })),
         _ => None,

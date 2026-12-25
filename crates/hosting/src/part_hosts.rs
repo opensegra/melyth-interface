@@ -1,4 +1,5 @@
 pub mod animation_host;
+pub mod annotation_presses;
 pub mod data_browser_hosts;
 pub mod image_host;
 pub mod media_host;

@@ -8,8 +8,8 @@ use melyth_interface::panels::properties_content::PropertiesContent;
 use melyth_interface::region::curves_brush_rows::curves_brush_owner_roots;
 use melyth_interface::region::melyth_region_content::{
     COLLECTION_FLAG_ROWS, HIDDEN_ROWS, PAINT_MODE_OWNERS, TEXTURE_OWNERS, WORLD_FAMILY, active_collection_name,
-    add_part_content, grease_pencil_tool_table, paint_settings_name, part_facts_of, roots, scene_facts_of,
-    viewport_mode_of,
+    add_part_content, armature_edit_tool_table, grease_pencil_tool_table, paint_settings_name, part_facts_of, roots,
+    scene_facts_of, viewport_mode_of,
 };
 use melyth_interface::region::melyth_region_data_blocks::add_data_block_choices;
 use melyth_interface::region::melyth_region_key_states::add_decorators;
@@ -33,13 +33,15 @@ pub fn properties_content_of(
     chosen_texture_user: Option<&str>,
 ) -> PropertiesContent {
     let mode = viewport_mode_of(engine);
-    let tool_table = grease_pencil_tool_table(engine).unwrap_or_else(|| mode.tool_panels_key());
+    let object = part.and_then(|id| engine.object_facts(id));
+    let tool_table = grease_pencil_tool_table(engine)
+        .or_else(|| armature_edit_tool_table(mode, object.as_ref()))
+        .unwrap_or_else(|| mode.tool_panels_key());
     let mut content = PropertiesContent {
         tables: vec![("tool".to_owned(), tool_table.to_owned())].into(),
         hidden_rows: HIDDEN_ROWS.iter().map(|row| (*row).to_owned()).collect(),
         ..PropertiesContent::default()
     };
-    let object = part.and_then(|id| engine.object_facts(id));
     let scene = engine.scene_facts();
     let physics = engine.physics_facts(part);
     let texture = add_texture_users(engine, mode, part, chosen_texture_user, &mut content);

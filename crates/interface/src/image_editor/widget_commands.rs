@@ -1,5 +1,6 @@
 use crate::hit_path::pressed_operation::PressedOperation;
 use crate::image_editor::image_field::ImageField;
+use crate::region::annotation_rows::is_annotation_row_path;
 use crate::viewport_chrome::chrome_command::ChromeCommand;
 use melyth_action_values::grease_pencil::tool::uv::UvSelectMode;
 use melyth_action_values::operator_connection::OperatorId;
@@ -845,7 +846,7 @@ fn translate_field(
 pub fn translate_widget_command(context: &mut WidgetCommandContext<'_>, command: RegionCommand) -> Vec<RegionCommand> {
     match command {
         RegionCommand::SetProperty { field: path, value: set_to, gesture }
-            if paint_row_of(context.snapshot, &path).is_some() =>
+            if paint_row_of(context.snapshot, &path).is_some() || is_annotation_row_path(path.path()) =>
         {
             vec![RegionCommand::SetProperty { field: path, value: set_to, gesture: widget_gesture(gesture) }]
         }

@@ -51,7 +51,7 @@ use melyth_interface::viewport_chrome::melyth_viewport_panels_glue::timing_rows_
 use melyth_interface::viewport_chrome::melyth_viewport_typed_commands::typed_chrome_action;
 
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
-use melyth_interface::region::annotation_rows::annotation_poll_reads;
+use melyth_interface::region::annotation_rows::{AnnotationSubject, annotation_poll_reads};
 use melyth_interface::region::melyth_region_data_blocks::data_block_operator_request;
 use melyth_interface_draw::point_rect::RegionPoint;
 
@@ -220,7 +220,7 @@ pub fn built_viewport_chrome(engine: &dyn SnapshotReads, read: &ChromeViewRead) 
     let render_engine = engine.scene_facts().map(|scene| scene.render_engine).unwrap_or_default();
     let mut poll_reads = viewport_poll_reads(&snapshot, render_engine);
 
-    poll_reads.extend(annotation_poll_reads(engine));
+    poll_reads.extend(annotation_poll_reads(engine, Some(AnnotationSubject::Scene)));
 
     snapshot.panels.values.extend(poll_reads.iter().map(|(path, shown)| ((*path).to_owned(), shown.clone())));
     insert_table_layouts(&mut snapshot.panels, engine, mode, active_tool, &poll_reads);

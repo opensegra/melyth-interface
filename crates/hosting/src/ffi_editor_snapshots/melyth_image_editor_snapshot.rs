@@ -19,15 +19,19 @@ use melyth_interface::image_editor::image_editor_snapshot::{
     ImageEditorSnapshot, ImageEntry, MaskShown, PaintHeaderRow, SnapshotRequest,
 };
 use melyth_interface::image_editor::melyth_image_editor_snapshot::{
-    COMPOSITING_WORKSPACE, RENDERING_WORKSPACE, TEXTURE_PAINT_TOOL_PANELS, active_paint_tool,
-    clones_from_image, image_details, image_views_shown, mask_shown, node_gizmo_of, paint_popovers,
-    render_slots_shown, sampled, scopes_of, shown_field_of, shown_line_histogram, shown_picture, uv_layout_request,
-    uv_meshes_of, uv_sculpt_shown, uv_tools_shown,
+    COMPOSITING_WORKSPACE, RENDERING_WORKSPACE, TEXTURE_PAINT_TOOL_PANELS, active_paint_tool, clones_from_image,
+    image_details, image_views_shown, mask_shown, node_gizmo_of, paint_popovers, render_slots_shown, sampled,
+    scopes_of, shown_field_of, shown_line_histogram, shown_picture, uv_layout_request, uv_meshes_of, uv_sculpt_shown,
+    uv_tools_shown,
 };
 use melyth_interface::image_editor::tool_panels::TOOL_PANELS_TAB;
+use melyth_interface::region::annotation_panel::annotation_panel_shown;
+use melyth_interface::region::annotation_rows::AnnotationSubject;
 use melyth_interface::region::live_property_reading::live_property_of;
-use melyth_interface::viewport_chrome::chrome_mode::ChromeMode;
 use melyth_interface::text_editors::info_log::{InfoLog, InfoReportKind};
+use melyth_interface::viewport_chrome::chrome_mode::ChromeMode;
+
+const IMAGE_SPACE: &str = "IMAGE_EDITOR";
 
 pub fn prepare_image_editor_reads(engine: &mut HostedEngine, request: &SnapshotRequest) {
     let in_edit_mode = !engine.published_snapshot().edited_parts().is_empty();
@@ -218,6 +222,7 @@ pub fn image_editor_snapshot(engine: &dyn SnapshotReads, area: &str, request: Sn
             .and_then(|points_per_pixel| node_gizmo_of(engine, points_per_pixel)),
         holds_other_areas_during_drag: !engine.updates_in_real_time(area),
         mask: if request.is_uv_editor { MaskShown::default() } else { mask_shown(engine) },
+        annotation: annotation_panel_shown(engine, request.shown_image.map(AnnotationSubject::Image), IMAGE_SPACE),
         answered: request,
     }
 }

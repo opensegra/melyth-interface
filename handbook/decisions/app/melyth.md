@@ -12864,3 +12864,19 @@ row are not there yet.
 
 **Proved by** `an_onion_skin_row_edits_the_active_layer_in_one_undo_step`,
 `a_press_on_a_listed_layer_makes_it_the_active_one` and the unit tests of the first file: written, not yet run.
+
+## D-22439 · One Annotations panel serves every editor that has notes, by the owner in its paths
+**Where:** crates/interface/src/region/annotation_rows.rs, crates/interface/src/region/annotation_panel.rs,
+crates/hosting/src/part_hosts/annotation_presses.rs
+
+2026-12-25. The Image, Clip and Sequencer sidebars show the viewport's Annotations rows. A row's path names its owner:
+`annotated.scene`, `annotated.image.<id>` or `annotated.clip.<id>`. So one reader, one writer and one set of operators serve all of
+them, and a press reaches the notes of the image or clip that the area shows. The Sequencer edits the scene's notes and has Onion Skin.
+The Node editor's panel is shown disabled, because no node tree can own notes in the engine yet (#3104). The Clip editor always edits
+the clip's notes, not a track's, for the same reason.
+
+The viewport's Tool tab has a table of its own for an armature in Edit Mode, with X-Axis Mirror. Before, it showed the mesh's tools.
+Front-Face Falloff is a panel under Falloff in vertex and weight paint, with its switch in the header, and no longer a sidebar panel.
+
+**Proved by** `a_row_path_names_its_owner_and_its_layer_setting`,
+`an_editor_without_an_image_or_a_clip_offers_no_annotation`: written, not yet run.

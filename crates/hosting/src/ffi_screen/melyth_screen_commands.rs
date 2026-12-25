@@ -1,6 +1,7 @@
 use crate::ffi_host::melyth_engine::MelythEngine;
 use crate::ffi_screen::brush_shelf_popover::applied_brush_shelf_pick;
 use crate::ffi_screen::melyth_screen_tool_keys::{key_the_tool_tooltip, shown_tool_record_mode};
+use crate::part_hosts::annotation_presses::applied_annotation_press;
 use crate::part_hosts::node_editor_host::drop_on_node_area;
 use crate::part_hosts::part_host::{AreaCommandRun, OperatorPress, PropertySet};
 use crate::part_hosts::part_host_factory::part_host_of;
@@ -315,6 +316,10 @@ fn route_operator(
     {
         run.outcome.engine_changed |= applied_brush_shelf_pick(run.melyth, run.hosts, pick);
 
+        return Vec::new();
+    }
+
+    if applied_annotation_press(area, run, operation) {
         return Vec::new();
     }
 

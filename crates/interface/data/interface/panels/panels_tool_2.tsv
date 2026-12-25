@@ -156,6 +156,10 @@ node	body	0	1fff800000000000000000038000380	146	property	property.falloff_shape	
 node	body	0	1fff800000000000000000078000780	147	operator	template.curve_mapping	Curve Mapping		
 node	body	0	1fff800000000000000000038000380		separator
 node	body	0	1fff800000000000000000038000380	148	property	property.falloff_shape	Brush.falloff_shape	Falloff Shape	choice	Sphere	
+panel	tool.weight_paint	VIEW3D_PT_tools_brush_falloff_frontface	Front-Face Falloff	VIEW3D_PT_tools_brush_falloff	1	0	1fff800000000000000000030000300	
+node	header	0			property	property.use_frontface_falloff	Brush.use_frontface_falloff	Use Front-Face Falloff	toggle	0	
+node	body	0	when		active	Brush.use_frontface_falloff
+node	body	1			property	property.falloff_angle	Brush.falloff_angle	Angle	number	0°	
 panel	tool.weight_paint	VIEW3D_PT_tools_brush_falloff_normal	Normal Falloff	VIEW3D_PT_tools_brush_falloff	1	0	1fff800000000000000000040000400	
 node	header	0			property	property.use_normal_falloff	ImagePaint.use_normal_falloff	Normal	toggle	1	
 panel	tool.weight_paint	VIEW3D_PT_tools_brush_display	Cursor	VIEW3D_PT_tools_brush_settings	1	0	1fff800000000000000000078000780	

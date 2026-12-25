@@ -214,7 +214,6 @@ pub const SAMPLE_LINE_LINE: &str = "image_editor.sample_histogram.show_line";
 pub const SCOPE_FULL_SAMPLE: &str = "image_editor.use_full_resolution";
 pub const SCOPE_ACCURACY: &str = "image_editor.accuracy";
 
-pub const ANNOTATION_ARRIVES: &str = "#158";
 pub const PAINT_POPOVER_PREFIX: &str = "menu.";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
