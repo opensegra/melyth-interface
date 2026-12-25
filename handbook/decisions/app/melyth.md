@@ -17204,3 +17204,13 @@ More row.
 
 The web rows named an operation that nothing performed outside the native menu bar. They now go through the same table as
 the menu bar. A row with no page of its own yet opens the guide when it explains something, and the home page otherwise.
+
+## D-22415 · Rows that set one value run as typed steps
+**Where:** crates/interface/src/screen/context_setters.rs, apps/melyth/src/interface_session/context_setters.rs
+
+2026-12-25. Zoom In and Zoom Out in the Text editor and the console, the sequencer and preview switch, the Clip editor's
+tracking and mask switch, the shading switches, the render slot numbers and Continue Offline each set one named value.
+Each recorded row now reads as one step of a closed list, and the step runs the action its button already runs.
+
+There is no general setter that takes a property path. A path can name anything in the file, and the engine already has
+typed property steps for the ones that belong to it. A setter row outside the list stays unrouted.

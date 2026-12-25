@@ -9,6 +9,7 @@ pub mod area_widget_graft;
 pub mod area_widget_parts;
 pub mod area_widget_tree;
 pub mod bound_presses;
+pub mod context_setters;
 pub mod corner_drag;
 pub mod docked_shelf;
 pub mod draw_list_translation;
