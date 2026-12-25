@@ -12,12 +12,12 @@ use melyth_action_values::rigging::object::kind::ObjectKind;
 use melyth_actions::node_operations::mesh_spreadsheet::MeshDomain;
 use melyth_foundation::names::variant_names::named_variant;
 use melyth_foundation::names::variant_names::variant_name_or_empty;
-use melyth_operators::jobs_core::mesh_spreadsheet::MeshSpreadsheet;
-use melyth_document_tools::model::other::Project;
+use melyth_action_values::geometry::mesh_spreadsheet::MeshSpreadsheet;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_engine_session::spreadsheet_fetch::SpreadsheetFetch;
-use melyth_screen_values::spreadsheet_cell_text::SpreadsheetCellTooltip;
-use melyth_screen_values::spreadsheet_columns::{ColumnValues, MixedCell, SpreadsheetColumn};
+use melyth_action_values::geometry::spreadsheet_cell_text::SpreadsheetCellTooltip;
+use melyth_action_values::geometry::spreadsheet_columns::{ColumnValues, MixedCell, SpreadsheetColumn};
 use melyth_screen_values::workspace::spreadsheet_column_layout::{
     SpreadsheetColumn as LayoutColumn, SpreadsheetColumnLayout, SpreadsheetColumnPlacement,
 };
@@ -340,9 +340,9 @@ fn loaded_rows(pages: &[SpreadsheetPage], placements: &[SpreadsheetColumnPlaceme
     loaded
 }
 
-pub fn shown_spreadsheet_part(project: &Project, settings: &SpreadsheetViewSettings) -> Option<u64> {
-    let active = project.selection().active;
-    let kept = settings.shown_part.filter(|part| project.part(PartId(*part)).is_some());
+pub fn shown_spreadsheet_part(engine: &EngineSnapshot, settings: &SpreadsheetViewSettings) -> Option<u64> {
+    let active = engine.active_part();
+    let kept = settings.shown_part.filter(|part| engine.object_row_facts(PartId(*part)).is_some());
 
     match settings.is_pinned {
         true => kept,
@@ -358,7 +358,7 @@ pub fn spreadsheet_snapshot(
     settings: &SpreadsheetViewSettings,
     wanted_rows: Range<usize>,
 ) -> SpreadsheetSnapshot {
-    let part = settings.shown_part.filter(|part| engine.project.part(PartId(*part)).is_some());
+    let part = settings.shown_part.filter(|part| engine.object_row_facts(PartId(*part)).is_some());
 
     let mut snapshot = SpreadsheetSnapshot {
         evaluation: settings.evaluation,
@@ -379,12 +379,11 @@ pub fn spreadsheet_snapshot(
     snapshot.reads = SPREADSHEET_READ_FIELDS.iter().map(|field| DataKey::of(part, *field)).collect();
     snapshot.selection_filter_available = selection_filter_available(engine, part);
     snapshot.object = engine
-        .project
-        .part(PartId(part))
-        .map(|found| SpreadsheetObject { name: found.name.clone(), icon: "OBJECT_DATA".to_owned() });
+        .object_facts(PartId(part))
+        .map(|found| SpreadsheetObject { name: found.name, icon: "OBJECT_DATA".to_owned() });
 
     let fetch = spreadsheet_fetch(part, settings, wanted_rows);
-    let Some(fetched) = engine.prepared_reads.spreadsheets.answer(&fetch) else { return snapshot };
+    let Some(fetched) = engine.spreadsheet(&fetch) else { return snapshot };
 
     let probe = page_of(&fetched.probe);
     let counted = fetched.counted.as_ref().map(page_of);
@@ -414,12 +413,13 @@ pub fn spreadsheet_snapshot(
 }
 
 pub fn selection_filter_available(engine: &EngineSnapshot, part: u64) -> bool {
-    let Some(found) = engine.project.part(PartId(part)) else {
+    let part = PartId(part);
+    let Some(found) = engine.object_facts(part) else {
         return false;
     };
 
-    let editing = engine.project.editing().contains(&found.id);
-    let sculpting_curves = engine.project.curves_sculpting().contains(&found.id);
+    let editing = engine.edited_parts().contains(&part);
+    let sculpting_curves = engine.curves_sculpted_parts().contains(&part);
 
     match found.kind {
         ObjectKind::Mesh | ObjectKind::PointCloud { .. } => editing,

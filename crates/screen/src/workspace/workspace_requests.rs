@@ -8,7 +8,7 @@ use melyth_action_values::screen_rect::{ScreenPoint, ScreenRect, ScreenSize};
 use melyth_screen_values::screen_layout::area_node::AreaNode;
 use melyth_screen_values::screen_layout::editor_kind::{EditorFamily, EditorKind, OutlinerDisplay, PropertiesTab};
 use melyth_screen_values::screen_layout::viewport_mode::{EditedData, ViewportMode};
-use melyth_screen_values::spreadsheet_columns::SpreadsheetColumn as MeshSpreadsheetColumn;
+use melyth_action_values::geometry::spreadsheet_columns::SpreadsheetColumn as MeshSpreadsheetColumn;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 

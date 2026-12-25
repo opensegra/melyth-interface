@@ -1,5 +1,5 @@
 use melyth_actions::node_operations::operations::SocketRef;
-use melyth_nodes::tree_core::node_drawing::NodeDrawingRow;
+use melyth_action_values::node_editor::node_drawing::NodeDrawingRow;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 

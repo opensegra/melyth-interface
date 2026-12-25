@@ -23,7 +23,6 @@ melyth-actions.workspace = true
 melyth-actions-core.workspace = true
 melyth-foundation.workspace = true
 melyth-io-core.workspace = true
-melyth-nodes.workspace = true
 glam.workspace = true
 schemars.workspace = true
 serde.workspace = true

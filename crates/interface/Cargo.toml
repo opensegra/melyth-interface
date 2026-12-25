@@ -34,12 +34,10 @@ melyth-document-tools.workspace = true
 melyth-nodes.workspace = true
 melyth-operators.workspace = true
 melyth-screen-values.workspace = true
-melyth-session.workspace = true
 melyth-interface-orchestrator.workspace = true
 melyth-io-formats.workspace = true
 melyth-grease-pencil.workspace = true
 melyth-engine-view.workspace = true
-melyth-assets.workspace = true
 glam.workspace = true
 roxmltree = { workspace = true, default-features = false, features = ["std"] }
 schemars.workspace = true
