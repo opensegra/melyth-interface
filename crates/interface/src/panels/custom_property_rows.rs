@@ -58,14 +58,14 @@ fn value_row(property: &CustomPropertyContent) -> PanelRow {
                 .collect(),
             aligned: true,
         },
-        CustomPropertyShape::LongArray => PanelRow::Operator {
+        CustomPropertyShape::EditedText => PanelRow::Operator {
             operation: PressedOperation::Operator {
                 operator: OperatorId::WM_PROPERTIES_EDIT_VALUE,
                 choice: choice_of_path(&property.path),
             },
             label: VALUE_EDIT_LABEL.to_owned(),
             icon: None,
-            enabled: false,
+            enabled: true,
         },
     }
 }

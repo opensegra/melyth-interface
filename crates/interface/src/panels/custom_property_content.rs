@@ -4,7 +4,7 @@ use melyth_interface_draw::layout_tree::PropertyControl;
 pub enum CustomPropertyShape {
     Single(PropertyControl),
     Flags(Vec<String>),
-    LongArray,
+    EditedText,
 }
 
 #[derive(Clone, Debug, PartialEq)]

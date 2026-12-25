@@ -61,7 +61,11 @@ fn animated_owner_of(owner: PropertyOwner) -> Option<AnimatedOwner> {
         | PropertyOwner::ViewLayer(_)
         | PropertyOwner::Bone { .. }
         | PropertyOwner::PoseBone { .. }
-        | PropertyOwner::BoneCollection { .. } => return None,
+        | PropertyOwner::BoneCollection { .. }
+        | PropertyOwner::Strip { .. }
+        | PropertyOwner::Node { .. }
+        | PropertyOwner::Action(_)
+        | PropertyOwner::Workspace(_) => return None,
     })
 }
 

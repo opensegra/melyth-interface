@@ -15,10 +15,14 @@ use melyth_action_values::document::scene_id::SceneId;
 use melyth_action_values::document::speaker_id::SpeakerId;
 use melyth_action_values::document::texture_id::TextureId;
 use melyth_action_values::document::volume_id::VolumeId;
+use melyth_action_values::document::workspace_id::WorkspaceId;
 use melyth_action_values::rigging::collection::CollectionId;
+use melyth_action_values::rigging::drivers::action::ActionId;
 use melyth_action_values::rigging::light::probe_id::LightProbeId;
+use melyth_action_values::rigging::node_tree::id::NodeTreeId;
 use melyth_action_values::rigging::object::kind::ObjectKind;
 use melyth_action_values::rigging::world_id::WorldId;
+use melyth_action_values::sequencer::strip::id::StripId;
 use melyth_action_values::simulation::physics::particle::ParticleSettingsId;
 use melyth_engine_session::object_facts::ObjectFacts;
 use melyth_engine_session::scene_facts::SceneFacts;
@@ -48,6 +52,10 @@ const VIEW_LAYER_WORD: &str = "view_layer";
 const BONE_WORD: &str = "bone";
 const POSE_BONE_WORD: &str = "pose_bone";
 const BONE_COLLECTION_WORD: &str = "bone_collection";
+const STRIP_WORD: &str = "strip";
+const NODE_WORD: &str = "node";
+const ACTION_WORD: &str = "action";
+const WORKSPACE_WORD: &str = "workspace";
 
 pub fn owner_text(owner: PropertyOwner) -> String {
     let (word, id) = match owner {
@@ -72,6 +80,10 @@ pub fn owner_text(owner: PropertyOwner) -> String {
         PropertyOwner::Speaker(id) => (SPEAKER_WORD, id.0),
         PropertyOwner::ParticleSettings(id) => (PARTICLE_SETTINGS_WORD, id.0),
         PropertyOwner::ViewLayer(index) => (VIEW_LAYER_WORD, index as u64),
+        PropertyOwner::Action(id) => (ACTION_WORD, id.0),
+        PropertyOwner::Workspace(id) => (WORKSPACE_WORD, id.0),
+        PropertyOwner::Strip { scene, strip } => return format!("{STRIP_WORD}.{}.{}", scene.0, strip.0),
+        PropertyOwner::Node { tree, node } => return format!("{NODE_WORD}.{}.{node}", tree.0),
         PropertyOwner::Bone { armature, bone } => return format!("{BONE_WORD}.{}.{bone}", armature.0),
         PropertyOwner::PoseBone { part, bone } => return format!("{POSE_BONE_WORD}.{}.{bone}", part.0),
         PropertyOwner::BoneCollection { armature, collection } => {
@@ -82,11 +94,15 @@ pub fn owner_text(owner: PropertyOwner) -> String {
     format!("{word}.{id}")
 }
 
-fn listed_owner(word: &str, id: u64, index: u32) -> Option<PropertyOwner> {
+fn listed_owner(word: &str, id: u64, index: &str) -> Option<PropertyOwner> {
     Some(match word {
-        BONE_WORD => PropertyOwner::Bone { armature: ArmatureId(id), bone: index },
-        POSE_BONE_WORD => PropertyOwner::PoseBone { part: PartId(id), bone: index },
-        BONE_COLLECTION_WORD => PropertyOwner::BoneCollection { armature: ArmatureId(id), collection: index },
+        BONE_WORD => PropertyOwner::Bone { armature: ArmatureId(id), bone: index.parse().ok()? },
+        POSE_BONE_WORD => PropertyOwner::PoseBone { part: PartId(id), bone: index.parse().ok()? },
+        BONE_COLLECTION_WORD => {
+            PropertyOwner::BoneCollection { armature: ArmatureId(id), collection: index.parse().ok()? }
+        }
+        STRIP_WORD => PropertyOwner::Strip { scene: SceneId(id), strip: StripId(index.parse().ok()?) },
+        NODE_WORD => PropertyOwner::Node { tree: NodeTreeId(id), node: index.parse().ok()? },
         _ => return None,
     })
 }
@@ -95,7 +111,7 @@ pub fn parse_owner(text: &str) -> Option<PropertyOwner> {
     let (word, rest) = text.split_once('.')?;
 
     if let Some((id, index)) = rest.split_once('.') {
-        return listed_owner(word, id.parse().ok()?, index.parse().ok()?);
+        return listed_owner(word, id.parse().ok()?, index);
     }
 
     let id: u64 = rest.parse().ok()?;
@@ -122,6 +138,8 @@ pub fn parse_owner(text: &str) -> Option<PropertyOwner> {
         SPEAKER_WORD => PropertyOwner::Speaker(SpeakerId(id)),
         PARTICLE_SETTINGS_WORD => PropertyOwner::ParticleSettings(ParticleSettingsId(id)),
         VIEW_LAYER_WORD => PropertyOwner::ViewLayer(usize::try_from(id).ok()?),
+        ACTION_WORD => PropertyOwner::Action(ActionId(id)),
+        WORKSPACE_WORD => PropertyOwner::Workspace(WorkspaceId(id)),
         _ => return None,
     })
 }
@@ -212,6 +230,10 @@ mod tests {
             PropertyOwner::Bone { armature: ArmatureId(2), bone: 7 },
             PropertyOwner::PoseBone { part: PartId(5), bone: 7 },
             PropertyOwner::BoneCollection { armature: ArmatureId(2), collection: 1 },
+            PropertyOwner::Strip { scene: SceneId(1), strip: StripId(6) },
+            PropertyOwner::Node { tree: NodeTreeId(3), node: 12 },
+            PropertyOwner::Action(ActionId(8)),
+            PropertyOwner::Workspace(WorkspaceId(77)),
         ];
 
         for owner in owners {
@@ -220,6 +242,6 @@ mod tests {
 
         assert_eq!(parse_owner("mesh"), None);
         assert_eq!(parse_owner("mesh.4.2"), None);
-        assert_eq!(parse_owner("workspace.1"), None);
+        assert_eq!(parse_owner("window.1"), None);
     }
 }

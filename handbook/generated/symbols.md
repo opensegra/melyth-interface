@@ -6386,6 +6386,7 @@ Melyth interface: 38 modules as one library
 | `CustomPropertyAnswer::of_control` | method | crates/interface/src/popup/custom_property_form.rs |
 | `CustomPropertyDraft` | struct | crates/interface/src/popup/custom_property_form.rs |
 | `CustomPropertyDraft::of` | method | crates/interface/src/popup/custom_property_form.rs |
+| `CustomPropertyDraft::of_value` | method | crates/interface/src/popup/custom_property_form.rs |
 | `CustomPropertyDraft::action` | method | crates/interface/src/popup/custom_property_form.rs |
 | `CustomPropertyDraft::form` | method | crates/interface/src/popup/custom_property_form.rs |
 | `CustomPropertyDraft::adopted` | method | crates/interface/src/popup/custom_property_form.rs |

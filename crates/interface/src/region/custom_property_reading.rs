@@ -140,7 +140,7 @@ fn control_of(engine: &dyn SnapshotReads, property: &CustomProperty) -> Property
         CustomValue::Float(_) => number_control(&settings, settings.precision),
         CustomValue::Int(_) => number_control(&settings, 0),
         CustomValue::Bool(_) | CustomValue::BoolArray(_) => PropertyControl::Toggle,
-        CustomValue::String(_) => PropertyControl::Text,
+        CustomValue::String(_) | CustomValue::Dictionary(_) | CustomValue::Dictionaries(_) => PropertyControl::Text,
         CustomValue::FloatArray(numbers) => array_control(&settings, numbers.len(), settings.precision),
         CustomValue::IntArray(numbers) => array_control(&settings, numbers.len(), 0),
         CustomValue::DataBlock(_) => data_block_control(engine, pointed_type_of(property)),
@@ -149,13 +149,14 @@ fn control_of(engine: &dyn SnapshotReads, property: &CustomProperty) -> Property
 
 fn shape_of(engine: &dyn SnapshotReads, owner: PropertyOwner, property: &CustomProperty) -> CustomPropertyShape {
     if property.value.array_length() >= LONGEST_SHOWN_ARRAY {
-        return CustomPropertyShape::LongArray;
+        return CustomPropertyShape::EditedText;
     }
 
     match &property.value {
         CustomValue::BoolArray(flags) => CustomPropertyShape::Flags(
             (0..flags.len()).map(|element| element_path(owner, element, &property.name)).collect(),
         ),
+        CustomValue::Dictionary(_) | CustomValue::Dictionaries(_) => CustomPropertyShape::EditedText,
         _ => CustomPropertyShape::Single(control_of(engine, property)),
     }
 }
@@ -199,6 +200,7 @@ fn shown_of(held: &CustomValue, element: Option<usize>) -> ShownValue {
             Some(flag) => ShownValue::Flag(*flag),
             None => ShownValue::Flags(flags.clone()),
         },
+        CustomValue::Dictionary(_) | CustomValue::Dictionaries(_) => ShownValue::Text(held.display_text()),
         CustomValue::DataBlock(reference) => {
             ShownValue::Choice(reference.map_or_else(|| NO_DATA_BLOCK.to_owned(), |found| found.id.to_string()))
         }
@@ -288,6 +290,7 @@ mod tests {
     use super::*;
     use crate::panels::custom_property_rows::choice_of_path;
     use melyth_action_values::document::mesh_id::MeshId;
+    use melyth_action_values::io::export::custom_property::CustomDictionary;
 
     const OWNER: PropertyOwner = PropertyOwner::Mesh(MeshId(4));
 
@@ -320,6 +323,14 @@ mod tests {
         );
         assert_eq!(edited_value(&flags, Some(2), &ShownValue::Flag(true)), None);
         assert_eq!(edited_value(&property_of(CustomValue::Bool(true)), None, &ShownValue::Real(1.0)), None);
+    }
+
+    #[test]
+    fn a_dictionary_is_shown_as_text_and_never_typed_over() {
+        let property = property_of(CustomValue::Dictionary(CustomDictionary { entries: Vec::new() }));
+
+        assert!(matches!(shown_of(&property.value, None), ShownValue::Text(_)));
+        assert_eq!(edited_value(&property, None, &ShownValue::Text("{}".to_owned())), None);
     }
 
     #[test]
