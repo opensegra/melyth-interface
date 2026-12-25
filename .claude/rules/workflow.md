@@ -6,7 +6,8 @@
 - Commits and PRs: no `Co-Authored-By`, no mention of AI or Claude. Stage by name or `git add -u`; never
   `git add -A`, never a bare `git stash`.
 - Push after every batch that checks clean. Never rebase a pushed branch; merge `origin/main` into it.
-- This repository has no push hook. Run clippy on the touched crates and the covering gates before every push.
+- `tools/githooks/pre-push` refuses a push whose touched crates fail clippy or that fails an architecture gate of the
+  engine beside this checkout. Switch it on once per clone: `git config core.hooksPath tools/githooks`.
 - The PR body has What, Why, Searched, Verified, Cost, Gate and `Changed crates:`. Verified states the exact
   pass and fail counts with the command that produced them.
 - PRs are squash-merged by the person. Never merge.

@@ -2,7 +2,7 @@
 
 ## D-5796 · The app bundle records which configuration built it, and the latency harness reads that rather than guessing
 
-**Where:** tools/interface-latency/melyth_interactions.py, site/src/content/performance.ts
+**Where:** tools/interface-latency/melyth_interactions.py
 
 #1911 asked the latency harness to record the configuration each figure was measured in, because
 `apps/macos/run.sh` defaults to `CONFIG=debug` while the site compares Melyth's figures against the
@@ -225,3 +225,12 @@ The verdict reads the median of its samples rather than the busiest one, and pri
 one-second spike cannot move the median of five run medians, so refusing a run for it threw away
 measurements that were sound. A machine whose usual sample is above `BUSY_PERCENT` still has its
 figures refused.
+
+## D-22239 · A push of the interface is checked by its own hook and the engine's gates
+
+**Where:** tools/githooks/pre-push, .claude/rules/workflow.md
+
+2026-12-25 (opensegra/melyth#2744). After the split nothing checked a push of this repository. The hook runs clippy on
+the crates the push touches, then the architecture gates. The gates are programs of the engine's repository, so the hook
+runs them from the checkout beside this one, or from `MELYTH_ENGINE_ROOT`, and points them at this checkout. It refuses
+the push when that checkout is missing, because a push nothing checked is what it exists to stop.

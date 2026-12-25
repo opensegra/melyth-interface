@@ -1,0 +1,1501 @@
+# Operators a Rust app window page or editor region performs under a name of Melyth's own: a control
+# id, an engine request a gesture sends, or a tool key.
+# `cargo xtask operator-controls` lists an operator only while the source named by `drawn_by` still
+# carries the control id, and the reference-parity numerator reads that listing beside the operator
+# registry and the drawn panel rows. A control that stops being drawn drops out of the listing and
+# the parity ratchet fails, which is the point: the row is a measurement, not a promise.
+
+[[control]]
+operator = "preferences.script_directory_remove"
+control = "file_paths.script_directory_remove."
+drawn_by = "crates/interface/src/app_windows/preferences_pages/file_paths_page.rs"
+
+[[control]]
+operator = "ed.lib_id_fake_user_toggle"
+control = "use_fake_user"
+drawn_by = "crates/interface/src/panels/data_block_template.rs"
+
+[[control]]
+operator = "ed.lib_id_unlink"
+control = "ChoiceWord::Unlink"
+drawn_by = "crates/interface/src/panels/data_block_template.rs"
+
+[[control]]
+operator = "ed.lib_id_override_editable_toggle"
+control = "ed.lib_id_override_editable_toggle"
+drawn_by = "crates/interface/src/outliner/outliner_operator.rs"
+
+[[control]]
+operator = "file.cancel"
+control = "file.cancel"
+drawn_by = "crates/interface/src/data_browsers/file_browser_commands.rs"
+
+[[control]]
+operator = "file.execute"
+control = "file.execute"
+drawn_by = "crates/interface/src/data_browsers/file_browser_commands.rs"
+
+[[control]]
+operator = "file.select"
+control = "file.select"
+drawn_by = "crates/interface/src/data_browsers/file_browser_commands.rs"
+
+[[control]]
+operator = "file.select_bookmark"
+control = "file.select_bookmark"
+drawn_by = "crates/interface/src/data_browsers/file_browser_commands.rs"
+
+[[control]]
+operator = "file.select_walk"
+control = "file.select_walk"
+drawn_by = "crates/interface/src/data_browsers/file_browser_commands.rs"
+
+[[control]]
+operator = "graph.ghost_curves_clear"
+control = "graph.ghost_curves_clear"
+drawn_by = "crates/interface/src/animation_editors/header_rows.rs"
+
+[[control]]
+operator = "graph.ghost_curves_create"
+control = "graph.ghost_curves_create"
+drawn_by = "crates/interface/src/animation_editors/header_rows.rs"
+
+[[control]]
+operator = "image.match_movie_length"
+control = "image.match_movie_length"
+drawn_by = "crates/interface/src/image_editor/image_editor_controls.rs"
+
+[[control]]
+operator = "node.add_reroute"
+control = "node.add_reroute"
+drawn_by = "crates/interface/src/operations/node_editor_operator.rs"
+
+[[control]]
+operator = "node.backimage_sample"
+control = "node.backimage_sample"
+drawn_by = "crates/interface/src/operations/node_editor_operator.rs"
+
+[[control]]
+operator = "node.duplicate_move_keep_inputs"
+control = "node.duplicate_move_keep_inputs"
+drawn_by = "crates/interface/src/node_editor/region_commands.rs"
+
+[[control]]
+operator = "node.group_separate"
+control = "node.group_separate"
+drawn_by = "crates/interface/src/operations/node_editor_operator.rs"
+
+[[control]]
+operator = "node.link"
+control = "node.link"
+drawn_by = "crates/interface/src/operations/node_editor_operator.rs"
+
+[[control]]
+operator = "node.parent_set"
+control = "node.parent_set"
+drawn_by = "crates/interface/src/operations/node_editor_operator.rs"
+
+[[control]]
+operator = "node.render_changed"
+control = "node.render_changed"
+drawn_by = "crates/interface/src/operations/node_editor_operator.rs"
+
+[[control]]
+operator = "node.resize"
+control = "node.resize"
+drawn_by = "crates/interface/src/operations/node_editor_operator.rs"
+
+[[control]]
+operator = "node.sockets_sync"
+control = "node.sockets_sync"
+drawn_by = "crates/interface/src/operations/node_editor_operator.rs"
+
+[[control]]
+operator = "node.toggle_viewer"
+control = "node.toggle_viewer"
+drawn_by = "crates/interface/src/operations/node_editor_operator.rs"
+
+[[control]]
+operator = "node.translate_attach"
+control = "node.translate_attach"
+drawn_by = "crates/interface/src/operations/node_editor_operator.rs"
+
+[[control]]
+operator = "outliner.item_drag_drop"
+control = "outliner.item_drag_drop"
+drawn_by = "crates/interface/src/outliner/outliner_operator.rs"
+
+[[control]]
+operator = "outliner.item_openclose"
+control = "outliner.item_openclose"
+drawn_by = "crates/interface/src/outliner/outliner_operator.rs"
+
+[[control]]
+operator = "outliner.item_rename"
+control = "outliner.item_rename"
+drawn_by = "crates/interface/src/outliner/outliner_operator.rs"
+
+[[control]]
+operator = "outliner.select_all"
+control = "outliner.select_all"
+drawn_by = "crates/interface/src/outliner/outliner_operator.rs"
+
+[[control]]
+operator = "outliner.select_walk"
+control = "outliner.select_walk."
+drawn_by = "crates/interface/src/outliner/outliner_entry_input.rs"
+
+[[control]]
+operator = "ui.eyedropper_colorramp"
+control = "ui.eyedropper_colorramp"
+drawn_by = "crates/screen/src/input/eyedropper_kind.rs"
+
+[[control]]
+operator = "uv.select_mode"
+control = "UvAction::SetSelectMode {"
+drawn_by = "crates/interface/src/image_editor/widget_commands.rs"
+
+[[control]]
+operator = "view3d.move"
+control = "view3d.move"
+drawn_by = "crates/interface/src/viewport_chrome/chrome_command.rs"
+
+[[control]]
+operator = "uv.select"
+control = "UvAction::Select {"
+drawn_by = "crates/interface/src/image_editor/canvas_gestures.rs"
+
+[[control]]
+operator = "uv.select_loop"
+control = "UvAction::SelectLoop {"
+drawn_by = "crates/interface/src/image_editor/canvas_gestures.rs"
+
+[[control]]
+operator = "uv.select_edge_ring"
+control = "UvAction::SelectEdgeRing {"
+drawn_by = "crates/interface/src/image_editor/canvas_gestures.rs"
+
+[[control]]
+operator = "uv.rip"
+control = "UvAction::Rip {"
+drawn_by = "crates/interface/src/image_editor/canvas_gestures.rs"
+
+[[control]]
+operator = "uv.select_linked_pick"
+control = "UvAction::SelectLinkedPick {"
+drawn_by = "crates/interface/src/image_editor/region_input.rs"
+
+[[control]]
+operator = "sculpt.uv_sculpt_grab"
+control = "uv_sculpt"
+drawn_by = "crates/interface/src/image_editor/canvas_gestures.rs"
+
+[[control]]
+operator = "sculpt.uv_sculpt_relax"
+control = "uv_sculpt"
+drawn_by = "crates/interface/src/image_editor/canvas_gestures.rs"
+
+[[control]]
+operator = "sculpt.uv_sculpt_pinch"
+control = "uv_sculpt"
+drawn_by = "crates/interface/src/image_editor/canvas_gestures.rs"
+
+[[control]]
+operator = "mesh.primitive_cube_add_gizmo"
+control = "ops.mesh.primitive_cube_add_gizmo"
+drawn_by = "crates/interface/src/viewport_chrome/blender_tool_tables.rs"
+
+[[control]]
+operator = "outliner.select_box"
+control = "outliner.select_box_"
+drawn_by = "crates/interface/src/outliner/outliner_operator.rs"
+
+[[control]]
+operator = "sequencer.text_cursor_set"
+control = "sequencer.text_cursor_set:"
+drawn_by = "crates/interface/src/media_editors/media_editor_operators.rs"
+
+[[control]]
+operator = "sequencer.view_ghost_border"
+control = "sequencer.view_ghost_border:"
+drawn_by = "crates/interface/src/media_editors/media_editor_operators.rs"
+
+[[control]]
+operator = "sequencer.view_zoom_ratio"
+control = "sequencer.view_zoom_ratio:"
+drawn_by = "crates/interface/src/media_editors/sequencer_preview_view.rs"
+
+[[control]]
+operator = "transform.seq_slide"
+control = "transform.seq_slide:"
+drawn_by = "crates/interface/src/media_editors/media_editor_operators.rs"
+
+[[control]]
+operator = "outliner.lib_operation"
+control = "outliner.lib_operation.delete"
+drawn_by = "crates/interface/src/outliner/outliner_menu_tables.rs"
+
+[[control]]
+operator = "outliner.liboverride_operation"
+control = "outliner.liboverride_operation.make.selected"
+drawn_by = "crates/interface/src/outliner/outliner_menu_tables.rs"
+
+[[control]]
+operator = "outliner.liboverride_troubleshoot_operation"
+control = "outliner.liboverride_troubleshoot_operation.resync"
+drawn_by = "crates/interface/src/outliner/outliner_menu_tables.rs"
+
+[[control]]
+operator = "object.collection_external_asset_drop"
+control = "object.collection_external_asset_drop"
+drawn_by = "crates/operators/src/session_asset_core/viewport_drop_answer.rs"
+
+[[control]]
+operator = "wm.context_toggle"
+control = "PropertyControl::Toggle"
+drawn_by = "crates/interface/src/interface_widgets/press_behaviour.rs"
+
+[[control]]
+operator = "wm.context_set_enum"
+control = "PropertyControl::Choice"
+drawn_by = "crates/interface/src/interface_widgets/press_behaviour.rs"
+
+[[control]]
+operator = "wm.context_menu_enum"
+control = "PressBehaviour::OpenMenu"
+drawn_by = "crates/interface/src/interface_widgets/press_behaviour.rs"
+
+[[control]]
+operator = "wm.context_set_value"
+control = "PropertyControl::Vector"
+drawn_by = "crates/interface/src/interface_widgets/press_behaviour.rs"
+
+[[control]]
+operator = "wm.context_set_id"
+control = "PropertyControl::IdPointer"
+drawn_by = "crates/interface/src/interface_widgets/press_behaviour.rs"
+
+[[control]]
+operator = "wm.context_set_int"
+control = "PropertyControl::Number"
+drawn_by = "crates/interface/src/interface_widgets/number_drag.rs"
+
+[[control]]
+operator = "wm.context_set_float"
+control = "PropertyControl::Slider"
+drawn_by = "crates/interface/src/interface_widgets/number_drag.rs"
+
+[[control]]
+operator = "outliner.start_filter"
+control = "OutlinerAreaRequest::FocusSearch"
+drawn_by = "crates/interface/src/outliner/outliner_region.rs"
+
+[[control]]
+operator = "outliner.clear_filter"
+control = "OutlinerAreaRequest::ClearSearch"
+drawn_by = "crates/interface/src/outliner/outliner_region.rs"
+
+[[control]]
+operator = "outliner.highlight_update"
+control = "hovered_row"
+drawn_by = "crates/interface/src/outliner/outliner_region.rs"
+
+[[control]]
+operator = "graph.view_all"
+control = "fn view_all"
+drawn_by = "crates/interface/src/animation_editors/animation_editors_region.rs"
+
+[[control]]
+operator = "nla.view_all"
+control = "fn view_all"
+drawn_by = "crates/interface/src/animation_editors/animation_editors_region.rs"
+
+[[control]]
+operator = "view2d.pan"
+control = "CanvasGesture::Panning"
+drawn_by = "crates/interface/src/node_editor/canvas_gesture.rs"
+
+[[control]]
+operator = "view2d.zoom"
+control = "CanvasGesture::Zooming"
+drawn_by = "crates/interface/src/node_editor/canvas_gesture.rs"
+
+[[control]]
+operator = "spreadsheet.fit_column"
+control = "fn fit_column"
+drawn_by = "crates/interface/src/data_browsers/spreadsheet_region.rs"
+
+[[control]]
+operator = "spreadsheet.resize_column"
+control = "ColumnGesture::Resize"
+drawn_by = "crates/interface/src/data_browsers/spreadsheet_region.rs"
+
+[[control]]
+operator = "spreadsheet.reorder_columns"
+control = "ColumnGesture::Move"
+drawn_by = "crates/interface/src/data_browsers/spreadsheet_region.rs"
+
+[[control]]
+operator = "ui.view_item_select"
+control = "properties_list."
+drawn_by = "crates/interface/src/panels/properties_content.rs"
+
+[[control]]
+operator = "wm.lasso_gesture"
+control = "CanvasGesture::Lasso"
+drawn_by = "crates/interface/src/image_editor/canvas_gestures.rs"
+
+[[control]]
+operator = "wm.circle_gesture"
+control = "CanvasGesture::Circle"
+drawn_by = "crates/interface/src/image_editor/canvas_gestures.rs"
+
+[[control]]
+operator = "wm.straightline_gesture"
+control = "CanvasGesture::SampleLine"
+drawn_by = "crates/interface/src/image_editor/canvas_gestures.rs"
+
+[[control]]
+operator = "outliner.scroll_page"
+control = "fn scroll_page"
+drawn_by = "crates/interface/src/outliner/outliner_region.rs"
+
+[[control]]
+operator = "view2d.scroll_up"
+control = "fn scroll_by"
+drawn_by = "crates/interface/src/outliner/outliner_region.rs"
+
+[[control]]
+operator = "view2d.scroll_down"
+control = "fn scroll_by"
+drawn_by = "crates/interface/src/outliner/outliner_region.rs"
+
+[[control]]
+operator = "view2d.scroll_left"
+control = "delta_x_points"
+drawn_by = "crates/interface/src/data_browsers/spreadsheet_region.rs"
+
+[[control]]
+operator = "view2d.scroll_right"
+control = "delta_x_points"
+drawn_by = "crates/interface/src/data_browsers/spreadsheet_region.rs"
+
+[[control]]
+operator = "file.start_filter"
+control = "file_browser.filter_search"
+drawn_by = "crates/interface/src/data_browsers/file_browser_commands.rs"
+
+[[control]]
+operator = "file.hidedot"
+control = "file_browser.show_hidden"
+drawn_by = "crates/interface/src/data_browsers/file_browser_commands.rs"
+
+[[control]]
+operator = "file.edit_directory_path"
+control = "file_browser.directory"
+drawn_by = "crates/interface/src/data_browsers/file_browser_commands.rs"
+
+[[control]]
+operator = "file.sort_column_ui_context"
+control = "file_browser.sort_method"
+drawn_by = "crates/interface/src/data_browsers/file_browser_commands.rs"
+
+[[control]]
+operator = "file.mouse_execute"
+control = "fn press_entries"
+drawn_by = "crates/interface/src/data_browsers/file_browser_region.rs"
+
+[[control]]
+operator = "spreadsheet.add_row_filter_rule"
+control = "spreadsheet.add_row_filter"
+drawn_by = "crates/interface/src/data_browsers/spreadsheet_commands.rs"
+
+[[control]]
+operator = "spreadsheet.remove_row_filter_rule"
+control = "spreadsheet.remove_row_filter"
+drawn_by = "crates/interface/src/data_browsers/spreadsheet_commands.rs"
+
+[[control]]
+operator = "buttons.start_filter"
+control = "buttons.start_filter"
+drawn_by = "crates/screen/src/editor_area_state/properties_search_operators.rs"
+
+[[control]]
+operator = "buttons.clear_filter"
+control = "buttons.clear_filter"
+drawn_by = "crates/screen/src/editor_area_state/properties_search_operators.rs"
+
+[[control]]
+operator = "ui.button_execute"
+control = "PressBehaviour::RunOnRelease"
+drawn_by = "crates/interface/src/interface_widgets/press_behaviour.rs"
+
+[[control]]
+operator = "ui.button_string_clear"
+control = "PressBehaviour::ClearOnRelease"
+drawn_by = "crates/interface/src/interface_widgets/press_behaviour.rs"
+
+[[control]]
+operator = "ui.copy_to_selected_button"
+control = "PropertyMenuChange::CopyToSelected"
+drawn_by = "crates/operators/src/properties_property_tools/property_context_menu.rs"
+
+[[control]]
+operator = "image.save_sequence"
+control = "image.save_sequence"
+drawn_by = "crates/interface/src/image_editor/image_menu_item.rs"
+
+[[control]]
+operator = "node.activate_viewer"
+control = "node.activate_viewer"
+drawn_by = "crates/interface/src/operations/node_editor_operator.rs"
+
+[[control]]
+operator = "node.add_group_input_node"
+control = "node.add_group_input_node"
+drawn_by = "crates/interface/src/operations/node_editor_operator.rs"
+
+[[control]]
+operator = "node.add_import_node"
+control = "node.add_import_node"
+drawn_by = "crates/interface/src/operations/node_editor_operator.rs"
+
+[[control]]
+operator = "node.attach"
+control = "node.attach"
+drawn_by = "crates/interface/src/operations/node_editor_operator.rs"
+
+[[control]]
+operator = "node.clear_viewer_border"
+control = "node.clear_viewer_border"
+drawn_by = "crates/interface/src/operations/node_editor_operator.rs"
+
+[[control]]
+operator = "node.cryptomatte_layer_add"
+control = "node.cryptomatte_layer_add"
+drawn_by = "crates/interface/src/operations/node_editor_operator.rs"
+
+[[control]]
+operator = "node.cryptomatte_layer_remove"
+control = "node.cryptomatte_layer_remove"
+drawn_by = "crates/interface/src/operations/node_editor_operator.rs"
+
+[[control]]
+operator = "node.deactivate_viewer"
+control = "node.deactivate_viewer"
+drawn_by = "crates/interface/src/operations/node_editor_operator.rs"
+
+[[control]]
+operator = "node.detach_translate_attach"
+control = "node.detach_translate_attach"
+drawn_by = "crates/interface/src/node_editor/region_commands.rs"
+
+[[control]]
+operator = "node.group_enter_exit"
+control = "node.group_enter_exit"
+drawn_by = "crates/interface/src/node_editor/region_commands.rs"
+
+[[control]]
+operator = "node.move_detach_links"
+control = "node.move_detach_links"
+drawn_by = "crates/interface/src/node_editor/region_commands.rs"
+
+[[control]]
+operator = "node.move_detach_links_release"
+control = "node.move_detach_links_release"
+drawn_by = "crates/interface/src/node_editor/region_commands.rs"
+
+[[control]]
+operator = "node.new_geometry_node_group_assign"
+control = "node.new_geometry_node_group_assign"
+drawn_by = "crates/interface/src/operations/node_editor_operator.rs"
+
+[[control]]
+operator = "node.new_geometry_node_group_tool"
+control = "node.new_geometry_node_group_tool"
+drawn_by = "crates/interface/src/operations/node_editor_operator.rs"
+
+[[control]]
+operator = "node.node_copy_color"
+control = "node.node_copy_color"
+drawn_by = "crates/interface/src/operations/node_editor_operator.rs"
+
+[[control]]
+operator = "node.nw_bg_reset"
+control = "node.nw_bg_reset"
+drawn_by = "crates/interface/data/interface/panels/panels_sidebar.tsv"
+
+[[control]]
+operator = "node.select_link_viewer"
+control = "node.select_link_viewer"
+drawn_by = "crates/interface/src/node_editor/region_commands.rs"
+
+[[control]]
+operator = "node.translate_attach_remove_on_cancel"
+control = "node.translate_attach_remove_on_cancel"
+drawn_by = "crates/interface/src/node_editor/region_commands.rs"
+
+[[control]]
+operator = "node.viewer_border"
+control = "node.viewer_border"
+drawn_by = "crates/interface/src/operations/node_editor_operator.rs"
+
+[[control]]
+operator = "node.viewer_shortcut_get"
+control = "node.viewer_shortcut_get"
+drawn_by = "crates/interface/src/operations/node_editor_operator.rs"
+
+[[control]]
+operator = "node.viewer_shortcut_set"
+control = "node.viewer_shortcut_set"
+drawn_by = "crates/interface/src/operations/node_editor_operator.rs"
+
+[[control]]
+operator = "curve.shade_smooth"
+control = "curve.shade_smooth"
+drawn_by = "crates/operators/src/viewport_operators/curve_operators.rs"
+
+[[control]]
+operator = "curve.shade_flat"
+control = "curve.shade_flat"
+drawn_by = "crates/operators/src/viewport_operators/curve_operators.rs"
+
+[[control]]
+operator = "object.shade_smooth_by_angle"
+control = "object.shade_smooth_by_angle"
+drawn_by = "crates/operators/src/viewport_operators/shading_operators.rs"
+
+[[control]]
+operator = "mesh.polybuild_transform_at_cursor_move"
+control = "poly_build_transform("
+drawn_by = "crates/operators/src/camera_tools/poly_build.rs"
+
+[[control]]
+operator = "mesh.polybuild_split_at_cursor_move"
+control = "(SPLIT_LABEL,"
+drawn_by = "crates/operators/src/camera_tools/poly_build.rs"
+
+[[control]]
+operator = "transform.select_orientation"
+control = "tool.transform_orientation"
+drawn_by = "crates/interface/src/viewport_chrome/popover_transform.rs"
+
+[[control]]
+operator = "nla.action_pushdown"
+control = "push_down"
+drawn_by = "crates/interface/src/animation_editors/animation_command.rs"
+
+[[control]]
+operator = "preferences.start_filter"
+control = "preferences.start_filter"
+drawn_by = "crates/interface/src/app_windows/preferences_region.rs"
+
+[[control]]
+operator = "preferences.clear_filter"
+control = "preferences.clear_filter"
+drawn_by = "crates/interface/src/app_windows/preferences_region.rs"
+
+[[control]]
+operator = "spreadsheet.toggle_pin"
+control = "spreadsheet.toggle_pin"
+drawn_by = "crates/interface/src/data_browsers/spreadsheet_commands.rs"
+
+[[control]]
+operator = "spreadsheet.change_spreadsheet_data_source"
+control = "spreadsheet.change_spreadsheet_data_source"
+drawn_by = "crates/interface/src/data_browsers/spreadsheet_commands.rs"
+
+[[control]]
+operator = "buttons.toggle_pin"
+control = "buttons.toggle_pin"
+drawn_by = "crates/interface/src/region/properties_context_row.rs"
+
+[[control]]
+operator = "object.geometry_nodes_move_to_nodes"
+control = "NODE_GROUP_MOVE_TO_NODES"
+drawn_by = "crates/interface/src/panels/node_modifier_panel.rs"
+
+[[control]]
+operator = "node.test_inlining_shader_nodes"
+control = "node.test_inlining_shader_nodes"
+drawn_by = "crates/interface/src/operations/node_editor_operator.rs"
+
+[[control]]
+operator = "object.drop_geometry_nodes"
+control = "object.drop_geometry_nodes"
+drawn_by = "crates/operators/src/session_asset_core/viewport_drop_answer.rs"
+
+[[control]]
+operator = "preferences.keyconfig_test"
+control = "preferences.keyconfig_test"
+drawn_by = "crates/interface/data/interface/forms/preferences_keymap.tsv"
+
+[[control]]
+operator = "ui.eyedropper_driver"
+control = "ui.eyedropper_driver"
+drawn_by = "crates/screen/src/input/eyedropper_kind.rs"
+
+[[control]]
+operator = "image.view_pan"
+control = "CanvasGesture::Pan"
+drawn_by = "crates/interface/src/image_editor/region_input.rs"
+
+[[control]]
+operator = "view3d.ndof_orbit"
+control = "view3d.ndof_orbit@ndof_motion.any.ctrl"
+drawn_by = "crates/actions/data/actions_kit/keymap/pointer_table.tsv"
+
+[[control]]
+operator = "view3d.ndof_orbit_zoom"
+control = "view3d.ndof_orbit_zoom@ndof_motion.any"
+drawn_by = "crates/actions/data/actions_kit/keymap/pointer_table.tsv"
+
+[[control]]
+operator = "view3d.ndof_pan"
+control = "view3d.ndof_pan@ndof_motion.any.shift"
+drawn_by = "crates/actions/data/actions_kit/keymap/pointer_table.tsv"
+
+[[control]]
+operator = "view3d.ndof_all"
+control = "view3d.ndof_all@ndof_motion.any.ctrl.shift"
+drawn_by = "crates/actions/data/actions_kit/keymap/pointer_table.tsv"
+
+[[control]]
+operator = "wm.call_menu"
+control = "wm.call_menu"
+drawn_by = "crates/actions/src/keymap/keymap_binding.rs"
+
+[[control]]
+operator = "wm.call_menu_pie"
+control = "wm.call_menu_pie"
+drawn_by = "crates/actions/src/keymap/keymap_binding.rs"
+
+[[control]]
+operator = "uv.shortest_path_pick"
+control = "UvAction::ShortestPathPick {"
+drawn_by = "crates/interface/src/image_editor/canvas_gestures.rs"
+
+[[control]]
+operator = "action.clickselect"
+control = "click_keys"
+drawn_by = "crates/interface/src/animation_editors/animation_command.rs"
+
+[[control]]
+operator = "graph.clickselect"
+control = "click_curve_point"
+drawn_by = "crates/interface/src/animation_editors/animation_command.rs"
+
+[[control]]
+operator = "nla.channels_click"
+control = "click_channel"
+drawn_by = "crates/interface/src/animation_editors/animation_command.rs"
+
+[[control]]
+operator = "image.view_ndof"
+control = "image.view_ndof@ndof_motion.any"
+drawn_by = "crates/actions/data/actions_kit/keymap/pointer_table.tsv"
+
+[[control]]
+operator = "graph.cursor_set"
+control = "set_cursor_at"
+drawn_by = "crates/interface/src/animation_editors/canvas_gestures.rs"
+
+[[control]]
+operator = "anim.channel_view_pick"
+control = "view_channel_at"
+drawn_by = "crates/interface/src/animation_editors/canvas_gestures.rs"
+
+[[control]]
+operator = "image.view_zoom"
+control = "DRAG_ZOOM_PER_POINT"
+drawn_by = "crates/interface/src/image_editor/region_input.rs"
+
+[[control]]
+operator = "uv.cursor_set"
+control = "UvEditorTool::Cursor"
+drawn_by = "crates/interface/src/image_editor/canvas_gestures.rs"
+
+[[control]]
+operator = "file.highlight"
+control = "HOVER_HIGHLIGHT"
+drawn_by = "crates/interface/src/data_browsers/file_browser_files_layout.rs"
+
+[[control]]
+operator = "graph.click_insert"
+control = "click_insert_at"
+drawn_by = "crates/interface/src/animation_editors/canvas_gestures.rs"
+
+[[control]]
+operator = "image.view_cursor_center"
+control = "image.view_cursor_center"
+drawn_by = "crates/interface/src/image_editor/image_menu_item.rs"
+
+[[control]]
+operator = "file.bookmark_delete"
+control = "file.bookmark_delete"
+drawn_by = "crates/interface/src/data_browsers/file_browser_commands.rs"
+
+[[control]]
+operator = "file.smoothscroll"
+control = "scroll_active_into_view"
+drawn_by = "crates/interface/src/data_browsers/file_browser_region.rs"
+
+[[control]]
+operator = "transform.from_gizmo"
+control = "began_from_gizmo"
+drawn_by = "crates/hosting/src/interface_orchestrator/modal_transform.rs"
+
+[[control]]
+operator = "buttons.context_menu"
+control = "field_menu_command"
+drawn_by = "crates/interface/src/region/properties_editor.rs"
+
+[[control]]
+operator = "screen.actionzone"
+control = "corner_pressed"
+drawn_by = "crates/interface/src/screen/interface_screen.rs"
+
+[[control]]
+operator = "screen.region_scale"
+control = "DockGesture::Resizing"
+drawn_by = "crates/interface/src/popup/asset_shelf_dock_region.rs"
+
+[[control]]
+operator = "screen.quadview_size"
+control = "ChromeDragKind::QuadCentre"
+drawn_by = "crates/interface/src/viewport_chrome/chrome_drag.rs"
+
+[[control]]
+operator = "info.select_pick"
+control = "info.pick"
+drawn_by = "crates/interface/src/text_editors/text_editors_operators.rs"
+
+[[control]]
+operator = "image.curves_point_set"
+control = "set_curves_point"
+drawn_by = "crates/interface/src/image_editor/region_input.rs"
+
+[[control]]
+operator = "nla.duplicate_move"
+control = "nla.duplicate_move"
+drawn_by = "crates/application/src/operators/animation_key_rows.rs"
+
+[[control]]
+operator = "nla.duplicate_linked_move"
+control = "nla.duplicate_linked_move"
+drawn_by = "crates/application/src/operators/animation_key_rows.rs"
+
+[[control]]
+operator = "nla.previewrange_set"
+control = "nla.previewrange_set"
+drawn_by = "crates/actions/src/keymap/pressed_binding.rs"
+
+[[control]]
+operator = "nla.view_frame"
+control = "view_current_frame"
+drawn_by = "crates/interface/src/animation_editors/canvas_gestures.rs"
+
+[[control]]
+operator = "nla.view_selected"
+control = "view_selected_strips"
+drawn_by = "crates/interface/src/animation_editors/canvas_gestures.rs"
+
+[[control]]
+operator = "paint.grab_clone"
+control = "GrabClone"
+drawn_by = "crates/interface/src/image_editor/canvas_gestures.rs"
+
+[[control]]
+operator = "view2d.zoom_border"
+control = "zoom_to_box"
+drawn_by = "crates/interface/src/animation_editors/canvas_gestures.rs"
+
+[[control]]
+operator = "anim.channels_select_filter"
+control = "channels_select_filter"
+drawn_by = "crates/interface/src/animation_editors/canvas_gestures.rs"
+
+[[control]]
+operator = "node.bake_node_item_add"
+control = "node.bake_node"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.bake_node_item_move"
+control = "node.bake_node"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.bake_node_item_remove"
+control = "node.bake_node"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.capture_attribute_item_add"
+control = "node.capture_attribute"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.capture_attribute_item_move"
+control = "node.capture_attribute"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.capture_attribute_item_remove"
+control = "node.capture_attribute"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.closure_input_item_add"
+control = "node.closure_input"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.closure_input_item_move"
+control = "node.closure_input"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.closure_input_item_remove"
+control = "node.closure_input"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.closure_output_item_add"
+control = "node.closure_output"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.closure_output_item_move"
+control = "node.closure_output"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.closure_output_item_remove"
+control = "node.closure_output"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.closure_to_list_item_add"
+control = "node.closure_to_list"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.closure_to_list_item_move"
+control = "node.closure_to_list"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.closure_to_list_item_remove"
+control = "node.closure_to_list"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.combine_bundle_item_add"
+control = "node.combine_bundle"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.combine_bundle_item_move"
+control = "node.combine_bundle"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.combine_bundle_item_remove"
+control = "node.combine_bundle"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.enum_definition_item_add"
+control = "node.enum_definition"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.enum_definition_item_move"
+control = "node.enum_definition"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.enum_definition_item_remove"
+control = "node.enum_definition"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.evaluate_closure_input_item_add"
+control = "node.evaluate_closure_input"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.evaluate_closure_input_item_move"
+control = "node.evaluate_closure_input"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.evaluate_closure_input_item_remove"
+control = "node.evaluate_closure_input"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.evaluate_closure_output_item_add"
+control = "node.evaluate_closure_output"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.evaluate_closure_output_item_move"
+control = "node.evaluate_closure_output"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.evaluate_closure_output_item_remove"
+control = "node.evaluate_closure_output"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.field_to_grid_item_add"
+control = "node.field_to_grid"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.field_to_grid_item_move"
+control = "node.field_to_grid"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.field_to_grid_item_remove"
+control = "node.field_to_grid"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.field_to_list_item_add"
+control = "node.field_to_list"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.field_to_list_item_move"
+control = "node.field_to_list"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.field_to_list_item_remove"
+control = "node.field_to_list"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.file_output_item_add"
+control = "node.file_output"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.file_output_item_move"
+control = "node.file_output"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.file_output_item_remove"
+control = "node.file_output"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.foreach_geometry_element_zone_generation_item_add"
+control = "node.foreach_geometry_element_zone_generation"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.foreach_geometry_element_zone_generation_item_move"
+control = "node.foreach_geometry_element_zone_generation"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.foreach_geometry_element_zone_generation_item_remove"
+control = "node.foreach_geometry_element_zone_generation"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.foreach_geometry_element_zone_input_item_add"
+control = "node.foreach_geometry_element_zone_input"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.foreach_geometry_element_zone_input_item_move"
+control = "node.foreach_geometry_element_zone_input"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.foreach_geometry_element_zone_input_item_remove"
+control = "node.foreach_geometry_element_zone_input"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.foreach_geometry_element_zone_main_item_add"
+control = "node.foreach_geometry_element_zone_main"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.foreach_geometry_element_zone_main_item_move"
+control = "node.foreach_geometry_element_zone_main"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.foreach_geometry_element_zone_main_item_remove"
+control = "node.foreach_geometry_element_zone_main"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.format_string_item_add"
+control = "node.format_string"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.format_string_item_move"
+control = "node.format_string"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.format_string_item_remove"
+control = "node.format_string"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.geometry_nodes_viewer_item_add"
+control = "node.geometry_nodes_viewer"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.geometry_nodes_viewer_item_move"
+control = "node.geometry_nodes_viewer"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.geometry_nodes_viewer_item_remove"
+control = "node.geometry_nodes_viewer"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.index_switch_item_add"
+control = "node.index_switch"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.index_switch_item_move"
+control = "node.index_switch"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.index_switch_item_remove"
+control = "node.index_switch"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.repeat_zone_item_add"
+control = "node.repeat_zone"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.repeat_zone_item_move"
+control = "node.repeat_zone"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.repeat_zone_item_remove"
+control = "node.repeat_zone"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.sample_attribute_items_item_add"
+control = "node.sample_attribute_items"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.sample_attribute_items_item_move"
+control = "node.sample_attribute_items"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.sample_attribute_items_item_remove"
+control = "node.sample_attribute_items"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.separate_bundle_item_add"
+control = "node.separate_bundle"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.separate_bundle_item_move"
+control = "node.separate_bundle"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.separate_bundle_item_remove"
+control = "node.separate_bundle"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.simulation_zone_item_add"
+control = "node.simulation_zone"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.simulation_zone_item_move"
+control = "node.simulation_zone"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "node.simulation_zone_item_remove"
+control = "node.simulation_zone"
+drawn_by = "crates/interface/src/node_editor/consolidated_item_operators.rs"
+
+[[control]]
+operator = "curve.duplicate"
+control = "curve.duplicate"
+drawn_by = "crates/operators/src/viewport_operators/curve_operators.rs"
+
+[[control]]
+operator = "curve.extrude"
+control = "curve.extrude"
+drawn_by = "crates/operators/src/viewport_operators/curve_operators.rs"
+
+[[control]]
+operator = "curve.smooth_weight"
+control = "curve.smooth_weight"
+drawn_by = "crates/operators/src/viewport_operators/curve_operators.rs"
+
+[[control]]
+operator = "curve.vertex_add"
+control = "curve.vertex_add"
+drawn_by = "crates/operators/src/viewport_operators/curve_operators.rs"
+
+[[control]]
+operator = "mesh.dissolve_mode"
+control = "mesh.dissolve_mode"
+drawn_by = "crates/operators/src/viewport_operators/mesh_edit_operators.rs"
+
+[[control]]
+operator = "mesh.duplicate"
+control = "mesh.duplicate"
+drawn_by = "crates/operators/src/viewport_operators/mesh_edit_operators.rs"
+
+[[control]]
+operator = "mesh.extrude_context"
+control = "mesh.extrude_context"
+drawn_by = "crates/operators/src/viewport_operators/mesh_edit_operators.rs"
+
+[[control]]
+operator = "mesh.extrude_context_move"
+control = "mesh.extrude_context_move"
+drawn_by = "crates/operators/src/viewport_operators/mesh_edit_operators.rs"
+
+[[control]]
+operator = "mesh.extrude_edges_indiv"
+control = "mesh.extrude_edges_indiv"
+drawn_by = "crates/operators/src/viewport_operators/mesh_edit_operators.rs"
+
+[[control]]
+operator = "mesh.extrude_faces_indiv"
+control = "mesh.extrude_faces_indiv"
+drawn_by = "crates/operators/src/viewport_operators/mesh_edit_operators.rs"
+
+[[control]]
+operator = "mesh.extrude_manifold"
+control = "mesh.extrude_manifold"
+drawn_by = "crates/operators/src/viewport_operators/mesh_edit_operators.rs"
+
+[[control]]
+operator = "mesh.extrude_region"
+control = "mesh.extrude_region"
+drawn_by = "crates/operators/src/viewport_operators/mesh_edit_operators.rs"
+
+[[control]]
+operator = "mesh.extrude_region_move"
+control = "mesh.extrude_region_move"
+drawn_by = "crates/operators/src/viewport_operators/mesh_edit_operators.rs"
+
+[[control]]
+operator = "mesh.extrude_region_shrink_fatten"
+control = "mesh.extrude_region_shrink_fatten"
+drawn_by = "crates/operators/src/viewport_operators/mesh_edit_operators.rs"
+
+[[control]]
+operator = "mesh.extrude_verts_indiv"
+control = "mesh.extrude_verts_indiv"
+drawn_by = "crates/operators/src/viewport_operators/mesh_edit_operators.rs"
+
+[[control]]
+operator = "node.add_group_asset"
+control = "node.add_group_asset"
+drawn_by = "crates/interface/src/operations/node_editor_operator.rs"
+
+[[control]]
+operator = "node.add_image"
+control = "node.add_image"
+drawn_by = "crates/interface/src/operations/node_editor_operator.rs"
+
+[[control]]
+operator = "object.quadriflow_remesh"
+control = "object.quadriflow_remesh"
+drawn_by = "crates/operators/src/viewport_operators/sculpt_operators.rs"
+
+[[control]]
+operator = "object.voxel_size_edit"
+control = "object.voxel_size_edit"
+drawn_by = "crates/operators/src/viewport_operators/sculpt_operators.rs"
+
+[[control]]
+operator = "paint.image_from_view"
+control = "paint.image_from_view"
+drawn_by = "crates/operators/src/viewport_operators/paint_operators.rs"
+
+[[control]]
+operator = "paintcurve.delete_point"
+control = "paintcurve.delete_point"
+drawn_by = "crates/operators/src/viewport_operators/paint_operators.rs"
+
+[[control]]
+operator = "paintcurve.new"
+control = "paintcurve.new"
+drawn_by = "crates/operators/src/viewport_operators/paint_operators.rs"
+
+[[control]]
+operator = "pose.paths_range_update"
+control = "pose.paths_range_update"
+drawn_by = "crates/operators/src/viewport_operators/pose_operators.rs"
+
+[[control]]
+operator = "pose.rotation_mode_set"
+control = "pose.rotation_mode_set"
+drawn_by = "crates/operators/src/viewport_operators/pose_operators.rs"
+
+[[control]]
+operator = "pose.select_linked_pick"
+control = "pose.select_linked_pick"
+drawn_by = "crates/operators/src/viewport_operators/pose_operators.rs"
+
+[[control]]
+operator = "pose.select_parent"
+control = "pose.select_parent"
+drawn_by = "crates/operators/src/viewport_operators/pose_operators.rs"
+
+[[control]]
+operator = "pose.selection_set_move"
+control = "pose.selection_set_move"
+drawn_by = "crates/operators/src/viewport_operators/pose_operators.rs"
+
+[[control]]
+operator = "sculpt.detail_flood_fill"
+control = "sculpt.detail_flood_fill"
+drawn_by = "crates/operators/src/viewport_operators/sculpt_operators.rs"
+
+[[control]]
+operator = "sculpt.dyntopo_detail_size_edit"
+control = "sculpt.dyntopo_detail_size_edit"
+drawn_by = "crates/operators/src/viewport_operators/sculpt_operators.rs"
+
+[[control]]
+operator = "sculpt_curves.min_distance_edit"
+control = "sculpt_curves.min_distance_edit"
+drawn_by = "crates/operators/src/viewport_operators/sculpt_operators.rs"
+
+[[control]]
+operator = "view3d.edit_mesh_extrude_individual_move"
+control = "view3d.edit_mesh_extrude_individual_move"
+drawn_by = "crates/operators/src/viewport_operators/mesh_edit_operators.rs"
+
+[[control]]
+operator = "view3d.object_mode_pie_or_toggle"
+control = "view3d.object_mode_pie_or_toggle"
+drawn_by = "crates/operators/src/viewport_operators/viewport_setting_operators.rs"
+
+[[control]]
+operator = "wm.toolbar_fallback_pie"
+control = "wm.toolbar_fallback_pie"
+drawn_by = "crates/operators/src/viewport_operators/fallback_tool_operators.rs"
+
+[[control]]
+operator = "workspace.add"
+control = "ADD_WORKSPACE_MENU"
+drawn_by = "crates/interface/src/window_bars/window_bar_operators.rs"
+
+[[control]]
+operator = "brush.asset_activate"
+control = "brush.asset_activate"
+drawn_by = "crates/operators/src/viewport_operators/sculpt_operators.rs"
+
+[[control]]
+operator = "brush.scale_size"
+control = "brush.scale_size"
+drawn_by = "crates/operators/src/viewport_operators/sculpt_operators.rs"
+
+[[control]]
+operator = "material.new"
+control = "material.new"
+drawn_by = "crates/operators/src/session_material_core/material_operators.rs"
+
+[[control]]
+operator = "object.shape_key_retime"
+control = "object.shape_key_retime"
+drawn_by = "crates/operators/src/session_element_core/shape_key_operators.rs"
+
+[[control]]
+operator = "object.add_modifier_menu"
+control = "object.add_modifier_menu"
+drawn_by = "crates/modifiers/src/project_modifier_settings/modifier_add_operators.rs"
+
+[[control]]
+operator = "object.modifier_add_node_group"
+control = "object.modifier_add_node_group"
+drawn_by = "crates/operators/src/session_asset_core/modifier_asset_entries.rs"
+
+[[control]]
+operator = "wm.call_asset_shelf_popover"
+control = "wm.call_asset_shelf_popover"
+drawn_by = "crates/interface/src/viewport_chrome/tool_settings_items.rs"
+
+[[control]]
+operator = "preferences.keyitem_add"
+control = "preferences.keyitem_add"
+drawn_by = "crates/interface/data/interface/forms/preferences_keymap.tsv"
+
+[[control]]
+operator = "paintcurve.select"
+control = "paintcurve.select"
+drawn_by = "crates/operators/src/viewport_operators/paint_operators.rs"
+
+[[control]]
+operator = "view3d.drop_world"
+control = "view3d.drop_world"
+drawn_by = "crates/operators/src/session_asset_core/viewport_asset_drop.rs"
+
+[[control]]
+operator = "object.add_named"
+control = "object.add_named"
+drawn_by = "crates/operators/src/session_asset_core/viewport_asset_drop.rs"
+
+[[control]]
+operator = "object.data_instance_add"
+control = "object.data_instance_add"
+drawn_by = "crates/operators/src/session_asset_core/viewport_asset_drop.rs"
+
+[[control]]
+operator = "object.drop_named_material"
+control = "object.drop_named_material"
+drawn_by = "crates/operators/src/session_asset_core/viewport_asset_drop.rs"
+
+[[control]]
+operator = "wm.radial_control"
+control = "wm.radial_control"
+drawn_by = "crates/operators/src/viewport_operators/sculpt_operators.rs"
+
+[[control]]
+operator = "preferences.studiolight_install"
+control = "preferences.studiolight_install."
+drawn_by = "crates/interface/src/app_windows/preferences_pages/lights_page.rs"
+
+[[control]]
+operator = "preferences.studiolight_uninstall"
+control = "preferences.studiolight_uninstall."
+drawn_by = "crates/interface/src/app_windows/preferences_pages/lights_page.rs"
+
+[[control]]
+operator = "preferences.studiolight_copy_settings"
+control = "preferences.studiolight_copy_settings."
+drawn_by = "crates/interface/src/app_windows/preferences_pages/lights_page.rs"
+
+[[control]]
+operator = "wm.call_panel"
+control = "wm.call_panel"
+drawn_by = "crates/actions/src/keymap/keymap_binding.rs"
+
+[[control]]
+operator = "image.sample"
+control = "sample_pixel = pixel_under"
+drawn_by = "crates/interface/src/image_editor/canvas_gestures.rs"
+
+[[control]]
+operator = "wm.interface_theme_preset_add"
+control = "wm.interface_theme_preset_add"
+drawn_by = "crates/interface/data/interface/forms/preferences_themes.tsv"
+
+[[control]]
+operator = "wm.interface_theme_preset_remove"
+control = "wm.interface_theme_preset_remove"
+drawn_by = "crates/interface/data/interface/forms/preferences_themes.tsv"
+
+[[control]]
+operator = "wm.interface_theme_preset_save"
+control = "wm.interface_theme_preset_save"
+drawn_by = "crates/interface/data/interface/forms/preferences_themes.tsv"
+
+[[control]]
+operator = "preferences.theme_install"
+control = "preferences.theme_install"
+drawn_by = "crates/interface/data/interface/forms/preferences_themes.tsv"
+
+[[control]]
+operator = "preferences.reset_default_theme"
+control = "preferences.reset_default_theme"
+drawn_by = "crates/interface/data/interface/forms/preferences_themes.tsv"
+
+[[control]]
+operator = "wm.keyconfig_preset_add"
+control = "wm.keyconfig_preset_add"
+drawn_by = "crates/interface/data/interface/forms/preferences_keymap.tsv"
+
+[[control]]
+operator = "wm.keyconfig_preset_remove"
+control = "wm.keyconfig_preset_remove"
+drawn_by = "crates/interface/data/interface/forms/preferences_keymap.tsv"
+
+[[control]]
+operator = "transform.seq_slide"
+control = "transform.seq_slide:"
+drawn_by = "crates/interface/src/media_editors/media_editor_operators.rs"
+
+[[control]]
+operator = "mesh.polybuild_split_at_cursor_move"
+control = "(SPLIT_LABEL,"
+drawn_by = "crates/operators/src/camera_tools/poly_build.rs"
+
+[[control]]
+operator = "mesh.polybuild_transform_at_cursor_move"
+control = "poly_build_transform("
+drawn_by = "crates/operators/src/camera_tools/poly_build.rs"
+
+[[control]]
+operator = "mesh.primitive_cube_add_gizmo"
+control = "ops.mesh.primitive_cube_add_gizmo"
+drawn_by = "crates/interface/src/viewport_chrome/blender_tool_tables.rs"
+
+[[control]]
+operator = "image.view_cursor_center"
+control = "image.view_cursor_center"
+drawn_by = "crates/interface/src/image_editor/image_menu_item.rs"
+
+[[control]]
+operator = "image.match_movie_length"
+control = "image.match_movie_length"
+drawn_by = "crates/interface/src/image_editor/image_editor_controls.rs"
+
+[[control]]
+operator = "view2d.smoothview"
+control = "ViewFlight"
+drawn_by = "crates/interface/src/animation_editors/animation_editors_region.rs"
+
+[[control]]
+operator = "view2d.reset"
+control = "fn reset_view"
+drawn_by = "crates/interface/src/animation_editors/animation_editors_region.rs"
+
+[[control]]
+operator = "view2d.ndof"
+control = "view2d.ndof@ndof_motion.any"
+drawn_by = "crates/actions/data/actions_kit/keymap/pointer_table.tsv"
+
+[[control]]
+operator = "view2d.edge_pan"
+control = "transform.translate.view2d_edge_pan"
+drawn_by = "crates/interface/src/node_editor/region_commands.rs"
+
+[[control]]
+operator = "view2d.scroller_activate"
+control = "fn takes_press"
+drawn_by = "crates/interface/src/text_editors/editor_scroll_bar.rs"

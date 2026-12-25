@@ -376,17 +376,17 @@
     },
     "apps/melyth/src/engine_start.rs": {
       "crate": "melyth-app",
-      "lines": 19,
+      "lines": 22,
       "symbols": [
         {
           "name": "started_melyth_engine",
           "kind": "fn",
-          "line": 8
+          "line": 9
         },
         {
           "name": "connected_melyth_engine",
           "kind": "fn",
-          "line": 15
+          "line": 17
         }
       ],
       "decisions": [
@@ -435,10 +435,7 @@
     "apps/melyth/src/host_app_replies.rs": {
       "crate": "melyth-app",
       "lines": 210,
-      "symbols": [],
-      "decisions": [
-        "D-12339"
-      ]
+      "symbols": []
     },
     "apps/melyth/src/host_app_requests.rs": {
       "crate": "melyth-app",
@@ -468,10 +465,6 @@
       "decisions": [
         "D-11439",
         "D-11444",
-        "D-11445",
-        "D-11446",
-        "D-11455",
-        "D-11462",
         "D-11464",
         "D-11491",
         "D-11492",
@@ -484,7 +477,6 @@
         "D-19100",
         "D-19101",
         "D-19102",
-        "D-19802",
         "D-20001"
       ]
     },
@@ -518,6 +510,7 @@
         "D-11442",
         "D-11443",
         "D-11564",
+        "D-11592",
         "D-11707",
         "D-11780",
         "D-12317"
@@ -696,6 +689,7 @@
         }
       ],
       "decisions": [
+        "D-11545",
         "D-11707"
       ]
     },
@@ -800,7 +794,6 @@
         }
       ],
       "decisions": [
-        "D-11462",
         "D-11490"
       ]
     },
@@ -825,8 +818,8 @@
         }
       ],
       "decisions": [
-        "D-11437",
-        "D-11499"
+        "D-11499",
+        "D-11545"
       ]
     },
     "apps/melyth/src/host_keys.rs": {
@@ -903,9 +896,6 @@
           "kind": "method",
           "line": 74
         }
-      ],
-      "decisions": [
-        "D-21707"
       ]
     },
     "apps/melyth/src/host_menu_sections.rs": {
@@ -1045,6 +1035,7 @@
         }
       ],
       "decisions": [
+        "D-11546",
         "D-20300"
       ]
     },
@@ -1072,9 +1063,6 @@
           "kind": "fn",
           "line": 84
         }
-      ],
-      "decisions": [
-        "D-12234"
       ]
     },
     "apps/melyth/src/host_region_events.rs": {
@@ -1177,7 +1165,6 @@
         "D-11447",
         "D-11460",
         "D-11463",
-        "D-11465",
         "D-11468",
         "D-11469",
         "D-11558",
@@ -1185,11 +1172,11 @@
         "D-11566",
         "D-11568",
         "D-11576",
+        "D-11592",
         "D-11599",
         "D-11707",
         "D-11780",
         "D-12307",
-        "D-12310",
         "D-12327",
         "D-12356",
         "D-12581",
@@ -1199,8 +1186,7 @@
         "D-19101",
         "D-19102",
         "D-20001",
-        "D-20751",
-        "D-21707"
+        "D-20751"
       ]
     },
     "apps/melyth/src/host_viewport.rs": {
@@ -1774,30 +1760,29 @@
         "D-11423",
         "D-11425",
         "D-11427",
-        "D-11431",
         "D-11434",
         "D-11435",
-        "D-11437",
         "D-11440",
         "D-11441",
         "D-11442",
-        "D-11446",
         "D-11448",
         "D-11452",
         "D-11453",
         "D-11454",
         "D-11459",
         "D-11461",
-        "D-11465",
         "D-11466",
+        "D-11546",
         "D-11554",
         "D-11564",
         "D-11565",
         "D-11566",
         "D-11567",
         "D-11568",
+        "D-11592",
         "D-11593",
         "D-11594",
+        "D-11595",
         "D-11597",
         "D-11598",
         "D-11599",
@@ -1805,22 +1790,18 @@
         "D-11725",
         "D-11727",
         "D-11792",
-        "D-11795",
         "D-11797",
         "D-11798",
         "D-11799",
         "D-11817",
         "D-12251",
         "D-12307",
-        "D-12310",
         "D-12317",
         "D-12327",
         "D-12581",
         "D-12605",
         "D-12701",
         "D-12704",
-        "D-12971",
-        "D-16200",
         "D-18700",
         "D-19103",
         "D-19300",
@@ -2062,9 +2043,7 @@
       "decisions": [
         "D-20300",
         "D-20305",
-        "D-20403",
-        "D-21009",
-        "D-21707"
+        "D-21009"
       ]
     },
     "apps/melyth/src/interface_session/painting.rs": {
@@ -2203,7 +2182,6 @@
         "D-19102",
         "D-20000",
         "D-20001",
-        "D-20002",
         "D-20300",
         "D-20306"
       ]
@@ -2311,7 +2289,6 @@
       "symbols": [],
       "decisions": [
         "D-11725",
-        "D-20403",
         "D-20653"
       ]
     },
@@ -2348,28 +2325,18 @@
       "decisions": [
         "D-11703",
         "D-11724",
-        "D-11795",
-        "D-11800",
-        "D-11806",
         "D-11814",
-        "D-11902",
         "D-15001",
         "D-18493",
         "D-18805",
         "D-19405",
-        "D-19801",
-        "D-19802",
-        "D-19804",
         "D-21606"
       ]
     },
     "apps/melyth/src/interface_session/twin_digest_replies.rs": {
       "crate": "melyth-app",
       "lines": 145,
-      "symbols": [],
-      "decisions": [
-        "D-12339"
-      ]
+      "symbols": []
     },
     "apps/melyth/src/interface_session/twin_regions.rs": {
       "crate": "melyth-app",
@@ -2390,7 +2357,6 @@
         }
       ],
       "decisions": [
-        "D-11911",
         "D-20750"
       ]
     },
@@ -2505,9 +2471,7 @@
         "D-12581",
         "D-19100",
         "D-19101",
-        "D-20000",
-        "D-21739",
-        "D-21741"
+        "D-20000"
       ]
     },
     "apps/melyth/src/layer_transaction.rs": {
@@ -2693,7 +2657,6 @@
       ],
       "decisions": [
         "D-11439",
-        "D-12232",
         "D-16820",
         "D-21000",
         "D-22187"
@@ -2717,10 +2680,7 @@
     "crates/control/src/lib.rs": {
       "crate": "melyth-control",
       "lines": 4,
-      "symbols": [],
-      "decisions": [
-        "D-12232"
-      ]
+      "symbols": []
     },
     "crates/control/src/window_facts_decoding.rs": {
       "crate": "melyth-control",
@@ -2736,10 +2696,7 @@
     "crates/hosting/src/ffi_editor_snapshots.rs": {
       "crate": "melyth-hosting",
       "lines": 16,
-      "symbols": [],
-      "decisions": [
-        "D-4864"
-      ]
+      "symbols": []
     },
     "crates/hosting/src/ffi_editor_snapshots/melyth_animation_editors_commands.rs": {
       "crate": "melyth-hosting",
@@ -2762,15 +2719,14 @@
         }
       ],
       "decisions": [
+        "D-11305",
         "D-12225",
-        "D-12235",
         "D-12316",
-        "D-1878",
-        "D-1884",
         "D-1892",
         "D-20400",
         "D-20600",
-        "D-20753"
+        "D-20753",
+        "D-5530"
       ],
       "pages": [
         "handbook/features/animation/dope-sheet-and-actions.md"
@@ -2844,7 +2800,9 @@
       "lines": 1,
       "symbols": [],
       "decisions": [
-        "D-4663"
+        "D-4663",
+        "D-5530",
+        "D-7782"
       ],
       "pages": [
         "handbook/features/animation/dope-sheet-and-actions.md"
@@ -2902,22 +2860,12 @@
       ],
       "decisions": [
         "D-12325",
-        "D-1528",
         "D-1630",
         "D-1788",
-        "D-1905",
         "D-2131",
-        "D-2359",
-        "D-2630",
-        "D-2904",
-        "D-301",
-        "D-304",
-        "D-307",
         "D-5086",
         "D-5092",
         "D-5180",
-        "D-598",
-        "D-791",
         "D-850"
       ],
       "pages": [
@@ -2960,25 +2908,17 @@
         }
       ],
       "decisions": [
-        "D-11267",
-        "D-11268",
         "D-11436",
         "D-12316",
         "D-12913",
-        "D-19506",
-        "D-21734",
         "D-3313",
-        "D-3337",
-        "D-3366",
-        "D-4004",
         "D-4840",
         "D-4842",
         "D-5053",
         "D-5054",
         "D-5086",
         "D-5188",
-        "D-5190",
-        "D-8999"
+        "D-5190"
       ],
       "pages": [
         "handbook/features/interface/image-editor.md",
@@ -3008,7 +2948,8 @@
       ],
       "decisions": [
         "D-5538",
-        "D-8030",
+        "D-6470",
+        "D-7004",
         "D-9000"
       ],
       "pages": [
@@ -3039,13 +2980,7 @@
         "D-10908",
         "D-10917",
         "D-10963",
-        "D-12223",
-        "D-2609",
-        "D-2699",
-        "D-2827",
-        "D-2920",
         "D-3609",
-        "D-3935",
         "D-5024",
         "D-8636"
       ],
@@ -3058,10 +2993,7 @@
     "crates/hosting/src/ffi_editor_snapshots/melyth_node_editor_values.rs": {
       "crate": "melyth-hosting",
       "lines": 1,
-      "symbols": [],
-      "decisions": [
-        "D-12223"
-      ]
+      "symbols": []
     },
     "crates/hosting/src/ffi_editor_snapshots/melyth_reference_editor_snapshot.rs": {
       "crate": "melyth-hosting",
@@ -3106,7 +3038,6 @@
         }
       ],
       "decisions": [
-        "D-12222",
         "D-5024",
         "D-88",
         "D-89",
@@ -3151,8 +3082,7 @@
         "D-12316",
         "D-12325",
         "D-200",
-        "D-345",
-        "D-7220",
+        "D-7043",
         "D-7222",
         "D-7870",
         "D-7871",
@@ -3264,10 +3194,7 @@
       ],
       "decisions": [
         "D-12251",
-        "D-12310",
-        "D-12342",
         "D-22198",
-        "D-4864",
         "D-5794"
       ]
     },
@@ -3362,10 +3289,7 @@
     "crates/hosting/src/ffi_outliner.rs": {
       "crate": "melyth-hosting",
       "lines": 1,
-      "symbols": [],
-      "decisions": [
-        "D-4864"
-      ]
+      "symbols": []
     },
     "crates/hosting/src/ffi_outliner/melyth_outliner_snapshot.rs": {
       "crate": "melyth-hosting",
@@ -3402,10 +3326,7 @@
         "D-1186",
         "D-1187",
         "D-1190",
-        "D-12222",
         "D-133",
-        "D-148",
-        "D-149",
         "D-154",
         "D-168",
         "D-196",
@@ -3416,9 +3337,6 @@
         "D-800",
         "D-838",
         "D-871",
-        "D-891",
-        "D-897",
-        "D-941",
         "D-950",
         "D-960",
         "D-966"
@@ -3449,17 +3367,10 @@
       "decisions": [
         "D-1030",
         "D-1188",
-        "D-147",
-        "D-1624",
         "D-22183",
-        "D-3160",
         "D-3885",
         "D-4315",
-        "D-640",
-        "D-660",
         "D-7047",
-        "D-897",
-        "D-941",
         "D-950",
         "D-960"
       ],
@@ -3492,9 +3403,7 @@
         }
       ],
       "decisions": [
-        "D-158",
         "D-168",
-        "D-171",
         "D-4315",
         "D-800",
         "D-960"
@@ -3515,7 +3424,6 @@
         "D-3885",
         "D-546",
         "D-578",
-        "D-640",
         "D-838",
         "D-871",
         "D-9121"
@@ -3556,21 +3464,13 @@
         }
       ],
       "decisions": [
-        "D-1177",
-        "D-1623",
         "D-168",
         "D-1715",
         "D-273",
-        "D-3730",
         "D-4315",
-        "D-660",
         "D-7048",
-        "D-7049",
         "D-756",
         "D-765",
-        "D-861",
-        "D-947",
-        "D-955",
         "D-960"
       ],
       "pages": [
@@ -3592,8 +3492,6 @@
         }
       ],
       "decisions": [
-        "D-1177",
-        "D-1623",
         "D-1715",
         "D-4315",
         "D-4840",
@@ -3648,7 +3546,8 @@
       "symbols": [],
       "decisions": [
         "D-273",
-        "D-3002"
+        "D-3002",
+        "D-6678"
       ],
       "pages": [
         "handbook/features/rigging/armature-edit-mode.md"
@@ -3678,7 +3577,6 @@
         "D-12321",
         "D-130",
         "D-133",
-        "D-149",
         "D-168",
         "D-185",
         "D-196",
@@ -3688,9 +3586,6 @@
         "D-7227",
         "D-790",
         "D-800",
-        "D-891",
-        "D-897",
-        "D-941",
         "D-950",
         "D-960"
       ],
@@ -3705,10 +3600,7 @@
     "crates/hosting/src/ffi_screen.rs": {
       "crate": "melyth-hosting",
       "lines": 16,
-      "symbols": [],
-      "decisions": [
-        "D-4864"
-      ]
+      "symbols": []
     },
     "crates/hosting/src/ffi_screen/brush_shelf_popover.rs": {
       "crate": "melyth-hosting",
@@ -3778,7 +3670,6 @@
         "D-12950",
         "D-12952",
         "D-15103",
-        "D-20452",
         "D-21717"
       ]
     },
@@ -3847,8 +3738,7 @@
         "D-12950",
         "D-20300",
         "D-20404",
-        "D-21009",
-        "D-21707"
+        "D-21009"
       ]
     },
     "crates/hosting/src/ffi_screen/melyth_screen_commands.rs": {
@@ -3893,12 +3783,17 @@
       ],
       "decisions": [
         "D-10908",
+        "D-11298",
         "D-11425",
         "D-11435",
         "D-11436",
         "D-11440",
         "D-11498",
+        "D-11543",
+        "D-11545",
+        "D-11547",
         "D-11554",
+        "D-11560",
         "D-11563",
         "D-11569",
         "D-11727",
@@ -3908,18 +3803,14 @@
         "D-12316",
         "D-12363",
         "D-12378",
-        "D-19802",
         "D-20754",
         "D-21904",
-        "D-4970",
         "D-4971",
-        "D-4985",
         "D-5051",
         "D-5058",
         "D-5125",
         "D-5133",
         "D-7050",
-        "D-7220",
         "D-8636"
       ],
       "pages": [
@@ -3970,8 +3861,7 @@
         "D-11799",
         "D-11803",
         "D-11813",
-        "D-19301",
-        "D-20654"
+        "D-19301"
       ]
     },
     "crates/hosting/src/ffi_screen/melyth_screen_operator.rs": {
@@ -4032,8 +3922,6 @@
         }
       ],
       "decisions": [
-        "D-3931",
-        "D-3933",
         "D-5018",
         "D-5161"
       ],
@@ -4146,8 +4034,8 @@
         "D-5134",
         "D-5170",
         "D-5791",
-        "D-7050",
-        "D-7220"
+        "D-6693",
+        "D-7050"
       ],
       "pages": [
         "handbook/features/viewport/viewport.md"
@@ -4175,6 +4063,7 @@
       ],
       "decisions": [
         "D-11545",
+        "D-11546",
         "D-11791",
         "D-11797",
         "D-11799",
@@ -4199,20 +4088,17 @@
       "lines": 1,
       "symbols": [],
       "decisions": [
+        "D-11547",
         "D-11561",
         "D-11562",
         "D-12220",
-        "D-4971",
-        "D-7224"
+        "D-4971"
       ]
     },
     "crates/hosting/src/ffi_viewport_chrome.rs": {
       "crate": "melyth-hosting",
       "lines": 8,
-      "symbols": [],
-      "decisions": [
-        "D-4864"
-      ]
+      "symbols": []
     },
     "crates/hosting/src/ffi_viewport_chrome/chrome_snapshot_inputs.rs": {
       "crate": "melyth-hosting",
@@ -4237,9 +4123,6 @@
           "kind": "fn",
           "line": 8
         }
-      ],
-      "decisions": [
-        "D-20155"
       ]
     },
     "crates/hosting/src/ffi_viewport_chrome/l16_cut_away.rs": {
@@ -4266,9 +4149,6 @@
           "kind": "fn",
           "line": 69
         }
-      ],
-      "decisions": [
-        "D-21766"
       ]
     },
     "crates/hosting/src/ffi_viewport_chrome/l16_form_commands.rs": {
@@ -4290,37 +4170,6 @@
           "kind": "fn",
           "line": 148
         }
-      ],
-      "decisions": [
-        "D-20452",
-        "D-20453",
-        "D-20456",
-        "D-20457",
-        "D-21351",
-        "D-21353",
-        "D-21703",
-        "D-21708",
-        "D-21716",
-        "D-21720",
-        "D-21721",
-        "D-21725",
-        "D-21727",
-        "D-21730",
-        "D-21731",
-        "D-21733",
-        "D-21742",
-        "D-21744",
-        "D-21753",
-        "D-21756",
-        "D-21758",
-        "D-21759",
-        "D-21760",
-        "D-21762",
-        "D-21764",
-        "D-21768",
-        "D-21769",
-        "D-21771",
-        "D-21778"
       ],
       "pages": [
         "handbook/features/interface/alignment-guides.md"
@@ -4355,9 +4204,6 @@
           "kind": "fn",
           "line": 121
         }
-      ],
-      "decisions": [
-        "D-21761"
       ]
     },
     "crates/hosting/src/ffi_viewport_chrome/l16_tool_commands.rs": {
@@ -4412,31 +4258,8 @@
       ],
       "decisions": [
         "D-17820",
-        "D-17821",
-        "D-17943",
-        "D-17944",
-        "D-18140",
         "D-18494",
-        "D-20050",
-        "D-20051",
-        "D-20155",
-        "D-21351",
-        "D-21702",
-        "D-21703",
-        "D-21717",
-        "D-21722",
-        "D-21739",
-        "D-21741",
-        "D-21756",
-        "D-21758",
-        "D-21759",
-        "D-21760",
-        "D-21761",
-        "D-21762",
-        "D-21768",
-        "D-21769",
-        "D-21774",
-        "D-21775"
+        "D-21717"
       ]
     },
     "crates/hosting/src/ffi_viewport_chrome/l16_version_changes.rs": {
@@ -4458,9 +4281,6 @@
           "kind": "fn",
           "line": 28
         }
-      ],
-      "decisions": [
-        "D-21762"
       ]
     },
     "crates/hosting/src/ffi_viewport_chrome/melyth_viewport_chrome_snapshot.rs": {
@@ -4520,27 +4340,19 @@
       ],
       "decisions": [
         "D-11456",
-        "D-12233",
         "D-12264",
+        "D-1233",
+        "D-1235",
         "D-12408",
-        "D-1472",
-        "D-1844",
         "D-1899",
         "D-193",
-        "D-20654",
-        "D-21706",
-        "D-21718",
         "D-223",
         "D-249",
-        "D-2958",
         "D-5026",
         "D-5057",
         "D-5122",
         "D-5206",
-        "D-5794",
-        "D-636",
-        "D-670",
-        "D-812"
+        "D-5794"
       ],
       "pages": [
         "handbook/features/animation/motion-paths.md",
@@ -4593,16 +4405,15 @@
       "decisions": [
         "D-1032",
         "D-1046",
+        "D-1233",
+        "D-1235",
         "D-1899",
         "D-193",
-        "D-20054",
-        "D-20455",
         "D-223",
         "D-249",
         "D-5032",
         "D-5095",
-        "D-680",
-        "D-755"
+        "D-680"
       ],
       "pages": [
         "handbook/features/interface/viewport-header-and-sidebar.md",
@@ -4636,37 +4447,13 @@
         }
       ],
       "decisions": [
-        "D-1017",
-        "D-1055",
         "D-1080",
         "D-1121",
         "D-11600",
-        "D-12233",
         "D-1249",
-        "D-1333",
-        "D-1347",
-        "D-1583",
-        "D-1600",
-        "D-1609",
-        "D-162",
-        "D-163",
         "D-1729",
-        "D-1810",
-        "D-1811",
-        "D-1840",
         "D-1852",
-        "D-1911",
-        "D-2042",
-        "D-2056",
-        "D-2270",
-        "D-2283",
-        "D-2394",
-        "D-271",
-        "D-2766",
-        "D-2792",
-        "D-2814",
         "D-3001",
-        "D-309",
         "D-830"
       ],
       "pages": [
@@ -4749,7 +4536,6 @@
       "decisions": [
         "D-11556",
         "D-12209",
-        "D-1337",
         "D-1529",
         "D-18461",
         "D-22127",
@@ -4794,7 +4580,6 @@
         }
       ],
       "decisions": [
-        "D-1017",
         "D-1051",
         "D-1077",
         "D-1110",
@@ -4803,14 +4588,13 @@
         "D-11556",
         "D-1171",
         "D-1188",
+        "D-1209",
+        "D-1238",
         "D-1258",
         "D-132",
-        "D-159",
-        "D-171",
         "D-173",
         "D-235",
         "D-249",
-        "D-2502",
         "D-2504",
         "D-5092",
         "D-606",
@@ -4862,9 +4646,6 @@
           "kind": "fn",
           "line": 21
         }
-      ],
-      "decisions": [
-        "D-12234"
       ]
     },
     "crates/hosting/src/ffi_viewport_chrome/melyth_viewport_chrome_snapshot/melyth_viewport_tool_header_glue.rs": {
@@ -4894,10 +4675,9 @@
       ],
       "decisions": [
         "D-1133",
+        "D-1223",
         "D-1260",
         "D-1562",
-        "D-1664",
-        "D-1722",
         "D-195",
         "D-214",
         "D-218",
@@ -4906,8 +4686,6 @@
         "D-5039",
         "D-5131",
         "D-5793",
-        "D-735",
-        "D-810",
         "D-811",
         "D-850"
       ],
@@ -4961,10 +4739,6 @@
           "kind": "const",
           "line": 11
         }
-      ],
-      "decisions": [
-        "D-19401",
-        "D-20504"
       ]
     },
     "crates/hosting/src/interface_orchestrator/mesh_tool_drags.rs": {
@@ -5132,8 +4906,7 @@
         }
       ],
       "decisions": [
-        "D-20653",
-        "D-20755"
+        "D-20653"
       ]
     },
     "crates/hosting/src/interface_orchestrator/pointer_picks/cursor_placement.rs": {
@@ -5158,7 +4931,6 @@
         }
       ],
       "decisions": [
-        "D-19402",
         "D-21014"
       ]
     },
@@ -5210,9 +4982,7 @@
       "decisions": [
         "D-11726",
         "D-19406",
-        "D-19407",
-        "D-20002",
-        "D-20204"
+        "D-19407"
       ]
     },
     "crates/hosting/src/interface_orchestrator/pointer_picks/region_select.rs": {
@@ -5251,9 +5021,6 @@
           "kind": "fn",
           "line": 8
         }
-      ],
-      "decisions": [
-        "D-19402"
       ]
     },
     "crates/hosting/src/interface_orchestrator/pointer_picks/sculpt_stroke.rs": {
@@ -5278,9 +5045,7 @@
       ],
       "decisions": [
         "D-20305",
-        "D-20401",
         "D-20402",
-        "D-20503",
         "D-20505"
       ]
     },
@@ -5492,10 +5257,7 @@
     "crates/hosting/src/interface_region_content.rs": {
       "crate": "melyth-hosting",
       "lines": 5,
-      "symbols": [],
-      "decisions": [
-        "D-4864"
-      ]
+      "symbols": []
     },
     "crates/hosting/src/interface_region_content/melyth_region_file_open.rs": {
       "crate": "melyth-hosting",
@@ -5566,11 +5328,10 @@
         "D-3382",
         "D-3386",
         "D-3388",
-        "D-4976",
-        "D-4981",
         "D-5092",
         "D-5163",
         "D-747",
+        "D-8995",
         "D-910",
         "D-922",
         "D-965"
@@ -5621,21 +5382,14 @@
         "D-1124",
         "D-1127",
         "D-1131",
-        "D-1174",
-        "D-1179",
+        "D-11575",
         "D-1181",
         "D-1182",
-        "D-1184",
-        "D-1185",
+        "D-1215",
         "D-135",
-        "D-147",
-        "D-149",
-        "D-153",
         "D-154",
-        "D-171",
         "D-172",
         "D-1863",
-        "D-2054",
         "D-210",
         "D-212",
         "D-2219",
@@ -5644,20 +5398,15 @@
         "D-235",
         "D-2475",
         "D-2548",
-        "D-3036",
         "D-3323",
         "D-3386",
-        "D-3771",
-        "D-3840",
         "D-3876",
         "D-3908",
-        "D-4200",
         "D-5079",
         "D-5131",
         "D-606",
         "D-696",
         "D-705",
-        "D-7203",
         "D-9071",
         "D-999"
       ],
@@ -5694,14 +5443,10 @@
         "D-1131",
         "D-11556",
         "D-1529",
-        "D-1905",
         "D-2474",
         "D-2475",
         "D-2548",
-        "D-4156",
-        "D-4200",
-        "D-7086",
-        "D-9077"
+        "D-4156"
       ],
       "pages": [
         "handbook/features/animation/shape-keys.md",
@@ -5717,8 +5462,7 @@
       "lines": 82,
       "symbols": [],
       "decisions": [
-        "D-11555",
-        "D-12235"
+        "D-11555"
       ]
     },
     "crates/hosting/src/interface_region_content/melyth_region_properties/melyth_region_physics_commands.rs": {
@@ -5746,6 +5490,7 @@
         }
       ],
       "decisions": [
+        "D-11298",
         "D-11555",
         "D-6519"
       ]
@@ -5795,7 +5540,7 @@
     },
     "crates/hosting/src/lib.rs": {
       "crate": "melyth-hosting",
-      "lines": 12,
+      "lines": 13,
       "symbols": []
     },
     "crates/hosting/src/operator_connector.rs": {
@@ -5918,7 +5663,6 @@
         }
       ],
       "decisions": [
-        "D-12402",
         "D-12408",
         "D-12952"
       ]
@@ -5934,25 +5678,23 @@
         }
       ],
       "decisions": [
-        "D-12402",
         "D-18040",
-        "D-20103",
-        "D-21734"
+        "D-20103"
       ]
     },
     "crates/hosting/src/part_hosts/media_host.rs": {
       "crate": "melyth-hosting",
-      "lines": 132,
+      "lines": 134,
       "symbols": [
         {
           "name": "MediaPartHost",
           "kind": "struct",
-          "line": 25
+          "line": 27
         },
         {
           "name": "applied_media_operator",
           "kind": "fn",
-          "line": 121
+          "line": 123
         }
       ],
       "decisions": [
@@ -5990,7 +5732,6 @@
         }
       ],
       "decisions": [
-        "D-12413",
         "D-18020"
       ]
     },
@@ -6123,7 +5864,6 @@
       ],
       "decisions": [
         "D-12364",
-        "D-12381",
         "D-12544",
         "D-21007"
       ]
@@ -6201,8 +5941,7 @@
       "decisions": [
         "D-12364",
         "D-12408",
-        "D-17820",
-        "D-20455"
+        "D-17820"
       ]
     },
     "crates/hosting/src/part_hosts/window_bar_hosts.rs": {
@@ -6238,6 +5977,17 @@
       "decisions": [
         "D-12364",
         "D-21005"
+      ]
+    },
+    "crates/hosting/src/pinned_contract.rs": {
+      "crate": "melyth-hosting",
+      "lines": 8,
+      "symbols": [
+        {
+          "name": "PINNED_SCHEMA_HASH",
+          "kind": "const",
+          "line": 3
+        }
       ]
     },
     "crates/interface-draw/src/area_drag.rs": {
@@ -6585,9 +6335,8 @@
         }
       ],
       "decisions": [
-        "D-11431",
+        "D-11378",
         "D-11708",
-        "D-11709",
         "D-5008",
         "D-5017",
         "D-5025"
@@ -6596,7 +6345,10 @@
     "crates/interface-draw/src/frame_ruler.rs": {
       "crate": "melyth-interface-draw",
       "lines": 3,
-      "symbols": []
+      "symbols": [],
+      "decisions": [
+        "D-6469"
+      ]
     },
     "crates/interface-draw/src/frame_ruler/frame_steps.rs": {
       "crate": "melyth-interface-draw",
@@ -6774,10 +6526,7 @@
     "crates/interface-draw/src/lib.rs": {
       "crate": "melyth-interface-draw",
       "lines": 8,
-      "symbols": [],
-      "decisions": [
-        "D-21913"
-      ]
+      "symbols": []
     },
     "crates/interface-draw/src/point_rect.rs": {
       "crate": "melyth-interface-draw",
@@ -6930,10 +6679,7 @@
     "crates/interface-orchestrator/src/ffi_view.rs": {
       "crate": "melyth-interface-orchestrator",
       "lines": 27,
-      "symbols": [],
-      "decisions": [
-        "D-4864"
-      ]
+      "symbols": []
     },
     "crates/interface-orchestrator/src/ffi_view/first_person.rs": {
       "crate": "melyth-interface-orchestrator",
@@ -7056,7 +6802,6 @@
         }
       ],
       "decisions": [
-        "D-12352",
         "D-22051"
       ]
     },
@@ -7212,8 +6957,8 @@
       ],
       "decisions": [
         "D-11814",
+        "D-1237",
         "D-19405",
-        "D-21723",
         "D-22049",
         "D-22079",
         "D-22100",
@@ -7254,18 +6999,17 @@
       "lines": 21,
       "symbols": [],
       "decisions": [
+        "D-1226",
+        "D-1227",
+        "D-1233",
+        "D-1235",
+        "D-1237",
         "D-1255",
         "D-1256",
         "D-1263",
         "D-1264",
-        "D-1328",
-        "D-1330",
-        "D-1333",
         "D-139",
-        "D-147",
-        "D-149",
         "D-154",
-        "D-1600",
         "D-1629",
         "D-218",
         "D-22000",
@@ -7345,27 +7089,13 @@
         "D-22083",
         "D-22085",
         "D-22086",
-        "D-2283",
-        "D-2698",
-        "D-2824",
         "D-2828",
-        "D-2958",
         "D-43",
         "D-44",
         "D-46",
         "D-605",
-        "D-636",
-        "D-670",
         "D-680",
-        "D-735",
-        "D-740",
-        "D-755",
-        "D-770",
-        "D-810",
-        "D-812",
-        "D-815",
-        "D-899",
-        "D-918"
+        "D-815"
       ],
       "pages": [
         "handbook/features/animation/motion-paths.md",
@@ -7477,6 +7207,9 @@
           "kind": "method",
           "line": 24
         }
+      ],
+      "decisions": [
+        "D-11379"
       ]
     },
     "crates/interface-orchestrator/src/ffi_view/view/chrome_preferences.rs": {
@@ -7515,9 +7248,6 @@
           "kind": "method",
           "line": 7
         }
-      ],
-      "decisions": [
-        "D-20002"
       ]
     },
     "crates/interface-orchestrator/src/ffi_view/view/new.rs": {
@@ -7631,6 +7361,8 @@
         }
       ],
       "decisions": [
+        "D-11306",
+        "D-11379",
         "D-11597",
         "D-20653",
         "D-20655",
@@ -7641,9 +7373,7 @@
         "D-22107",
         "D-22110",
         "D-22111",
-        "D-2958",
-        "D-3167",
-        "D-4051"
+        "D-5474"
       ],
       "pages": [
         "handbook/features/viewport/view-transform.md"
@@ -7957,7 +7687,6 @@
         }
       ],
       "decisions": [
-        "D-11465",
         "D-11467",
         "D-22088",
         "D-22096",
@@ -7968,256 +7697,247 @@
     },
     "crates/interface-orchestrator/src/ffi_view/view/switch_transform.rs": {
       "crate": "melyth-interface-orchestrator",
-      "lines": 386,
+      "lines": 363,
       "symbols": [
         {
           "name": "View::has_modal_transform",
           "kind": "method",
-          "line": 21
+          "line": 20
         },
         {
           "name": "View::has_modal_bevel",
           "kind": "method",
-          "line": 25
+          "line": 24
         },
         {
           "name": "View::has_modal_point_normals",
           "kind": "method",
-          "line": 29
+          "line": 28
         },
         {
           "name": "View::has_modal_knife",
           "kind": "method",
-          "line": 33
+          "line": 32
         },
         {
           "name": "View::has_modal_loop_cut",
           "kind": "method",
-          "line": 37
+          "line": 36
         },
         {
           "name": "View::has_modal_curve_draw",
           "kind": "method",
-          "line": 41
+          "line": 40
         },
         {
           "name": "View::has_modal_inset",
           "kind": "method",
-          "line": 45
+          "line": 44
         },
         {
           "name": "View::begin_inset",
           "kind": "method",
-          "line": 49
+          "line": 48
         },
         {
           "name": "View::hold_inset_keys",
           "kind": "method",
-          "line": 53
+          "line": 52
         },
         {
           "name": "View::has_modal_ruler",
           "kind": "method",
-          "line": 57
+          "line": 56
         },
         {
           "name": "View::transform_view_inputs",
           "kind": "method",
-          "line": 61
+          "line": 60
         },
         {
           "name": "View::begin_view_transform",
           "kind": "method",
-          "line": 73
+          "line": 72
         },
         {
           "name": "View::begin_transform_named",
           "kind": "method",
-          "line": 86
+          "line": 85
         },
         {
           "name": "View::begin_texture_space_transform_named",
           "kind": "method",
-          "line": 100
+          "line": 99
         },
         {
           "name": "View::switch_transform_named",
           "kind": "method",
-          "line": 114
+          "line": 113
         },
         {
           "name": "View::press_transform_numeric_key_named",
           "kind": "method",
-          "line": 122
+          "line": 121
         },
         {
           "name": "View::switch_transform",
           "kind": "method",
-          "line": 142
+          "line": 141
         },
         {
           "name": "View::begin_transform",
           "kind": "method",
-          "line": 148
-        },
-        {
-          "name": "View::begin_oriented_transform",
-          "kind": "method",
-          "line": 158
+          "line": 147
         },
         {
           "name": "View::begin_cursor_transform",
           "kind": "method",
-          "line": 170
+          "line": 157
         },
         {
           "name": "View::begin_duplicating",
           "kind": "method",
-          "line": 174
+          "line": 161
         },
         {
           "name": "View::begin_ripping",
           "kind": "method",
-          "line": 184
+          "line": 171
         },
         {
           "name": "View::begin_offset_edge_slide",
           "kind": "method",
-          "line": 194
+          "line": 181
         },
         {
           "name": "View::begin_loop_cut_slide",
           "kind": "method",
-          "line": 204
+          "line": 191
         },
         {
           "name": "View::begin_extruding",
           "kind": "method",
-          "line": 215
+          "line": 202
         },
         {
           "name": "View::begin_light_gizmo_drag",
           "kind": "method",
-          "line": 225
-        },
-        {
-          "name": "View::begin_image_empty_cage_drag",
-          "kind": "method",
-          "line": 235
+          "line": 212
         },
         {
           "name": "View::begin_camera_gizmo_drag",
           "kind": "method",
-          "line": 245
+          "line": 222
         },
         {
           "name": "View::change_transform",
           "kind": "method",
-          "line": 255
+          "line": 232
         },
         {
           "name": "View::toggle_transform_snap",
           "kind": "method",
-          "line": 261
+          "line": 238
         },
         {
           "name": "View::press_slide_key",
           "kind": "method",
-          "line": 265
+          "line": 242
         },
         {
           "name": "View::update_transform",
           "kind": "method",
-          "line": 269
+          "line": 246
         },
         {
           "name": "View::clear_transform_constraint",
           "kind": "method",
-          "line": 285
+          "line": 262
         },
         {
           "name": "View::constrain_transform",
           "kind": "method",
-          "line": 289
+          "line": 266
         },
         {
           "name": "View::type_into_transform",
           "kind": "method",
-          "line": 293
+          "line": 270
         },
         {
           "name": "View::press_transform_numeric_key",
           "kind": "method",
-          "line": 302
+          "line": 279
         },
         {
           "name": "View::set_transform_snap_base",
           "kind": "method",
-          "line": 306
+          "line": 283
         },
         {
           "name": "View::transform_picks_snap_base",
           "kind": "method",
-          "line": 310
+          "line": 287
         },
         {
           "name": "View::add_transform_snap_point",
           "kind": "method",
-          "line": 314
+          "line": 291
         },
         {
           "name": "View::remove_transform_snap_point",
           "kind": "method",
-          "line": 318
+          "line": 295
         },
         {
           "name": "View::resize_transform_proportional",
           "kind": "method",
-          "line": 322
+          "line": 299
         },
         {
           "name": "View::transform_proportional_circle",
           "kind": "method",
-          "line": 331
+          "line": 308
         },
         {
           "name": "View::transform_status",
           "kind": "method",
-          "line": 335
+          "line": 312
         },
         {
           "name": "View::transform_helpline",
           "kind": "method",
-          "line": 341
+          "line": 318
         },
         {
           "name": "View::transform_pointer_pixel",
           "kind": "method",
-          "line": 345
+          "line": 322
         },
         {
           "name": "View::transform_constraint_lines",
           "kind": "method",
-          "line": 349
+          "line": 326
         },
         {
           "name": "View::transform_modal_items",
           "kind": "method",
-          "line": 353
+          "line": 330
         },
         {
           "name": "View::end_transform",
           "kind": "method",
-          "line": 357
+          "line": 334
         },
         {
           "name": "View::place_cursor",
           "kind": "method",
-          "line": 367
+          "line": 344
         }
       ],
       "decisions": [
-        "D-22103"
+        "D-22103",
+        "D-5474"
       ]
     },
     "crates/interface-orchestrator/src/ffi_view/view/view_accumulation.rs": {
@@ -8322,7 +8042,6 @@
         }
       ],
       "decisions": [
-        "D-20403",
         "D-20505",
         "D-20653",
         "D-22139"
@@ -8470,7 +8189,6 @@
         }
       ],
       "decisions": [
-        "D-11465",
         "D-11490"
       ]
     },
@@ -8511,7 +8229,6 @@
         }
       ],
       "decisions": [
-        "D-1333",
         "D-22067"
       ],
       "pages": [
@@ -8571,8 +8288,7 @@
         }
       ],
       "decisions": [
-        "D-20653",
-        "D-20755"
+        "D-20653"
       ]
     },
     "crates/interface-orchestrator/src/ffi_view/view_cameras.rs": {
@@ -8627,9 +8343,7 @@
         }
       ],
       "decisions": [
-        "D-22084",
-        "D-2361",
-        "D-2363"
+        "D-22084"
       ],
       "pages": [
         "handbook/features/project/curve-edit-mode.md"
@@ -8761,7 +8475,6 @@
         }
       ],
       "decisions": [
-        "D-1330",
         "D-22068"
       ],
       "pages": [
@@ -8783,9 +8496,6 @@
           "kind": "method",
           "line": 16
         }
-      ],
-      "decisions": [
-        "D-19401"
       ]
     },
     "crates/interface-orchestrator/src/ffi_view/view_measurements.rs": {
@@ -8802,9 +8512,6 @@
           "kind": "method",
           "line": 21
         }
-      ],
-      "decisions": [
-        "D-1472"
       ],
       "pages": [
         "handbook/features/viewport/edit-mesh-overlays.md",
@@ -8892,9 +8599,6 @@
           "kind": "method",
           "line": 21
         }
-      ],
-      "decisions": [
-        "D-19402"
       ]
     },
     "crates/interface-orchestrator/src/ffi_view/view_poly_build.rs": {
@@ -8933,6 +8637,9 @@
           "kind": "method",
           "line": 42
         }
+      ],
+      "decisions": [
+        "D-1238"
       ]
     },
     "crates/interface-orchestrator/src/ffi_view/view_rulers.rs": {
@@ -8975,6 +8682,9 @@
           "line": 61
         }
       ],
+      "decisions": [
+        "D-1240"
+      ],
       "pages": [
         "handbook/features/viewport/measure-tool.md"
       ]
@@ -9000,7 +8710,6 @@
         }
       ],
       "decisions": [
-        "D-20403",
         "D-20505",
         "D-22087",
         "D-22105"
@@ -9032,7 +8741,7 @@
         }
       ],
       "decisions": [
-        "D-1688",
+        "D-11595",
         "D-22074",
         "D-22076",
         "D-22077",
@@ -9167,9 +8876,6 @@
           "kind": "method",
           "line": 134
         }
-      ],
-      "decisions": [
-        "D-12647"
       ]
     },
     "crates/interface/src/animation_editors.rs": {
@@ -9238,6 +8944,8 @@
         }
       ],
       "decisions": [
+        "D-11301",
+        "D-11308",
         "D-20201",
         "D-4667"
       ]
@@ -9312,14 +9020,11 @@
           "kind": "fn",
           "line": 128
         }
-      ],
-      "decisions": [
-        "D-21765"
       ]
     },
     "crates/interface/src/animation_editors/animation_editor_icons.rs": {
       "crate": "melyth-interface",
-      "lines": 46,
+      "lines": 44,
       "symbols": [
         {
           "name": "EXPANDED_ICON",
@@ -9502,24 +9207,15 @@
           "line": 36
         },
         {
-          "name": "COPY_ICON",
-          "kind": "const",
-          "line": 37
-        },
-        {
-          "name": "PASTE_ICON",
-          "kind": "const",
-          "line": 38
-        },
-        {
           "name": "pivot_icon_of",
           "kind": "fn",
-          "line": 40
+          "line": 38
         }
       ],
       "decisions": [
         "D-4660",
-        "D-4666"
+        "D-4666",
+        "D-6470"
       ]
     },
     "crates/interface/src/animation_editors/animation_editor_kind.rs": {
@@ -9982,6 +9678,7 @@
         }
       ],
       "decisions": [
+        "D-11308",
         "D-20600"
       ]
     },
@@ -10213,6 +9910,7 @@
       ],
       "decisions": [
         "D-1105",
+        "D-11348",
         "D-1138",
         "D-12371",
         "D-16300",
@@ -10220,7 +9918,8 @@
         "D-20600",
         "D-20750",
         "D-5086",
-        "D-5151"
+        "D-5151",
+        "D-6666"
       ],
       "pages": [
         "handbook/features/animation/dope-sheet-and-actions.md",
@@ -10311,7 +10010,8 @@
         }
       ],
       "decisions": [
-        "D-12371"
+        "D-12371",
+        "D-6666"
       ]
     },
     "crates/interface/src/animation_editors/animation_popover_kind.rs": {
@@ -10373,9 +10073,6 @@
           "kind": "method",
           "line": 119
         }
-      ],
-      "decisions": [
-        "D-12415"
       ]
     },
     "crates/interface/src/animation_editors/animation_reads.rs": {
@@ -10639,7 +10336,6 @@
         }
       ],
       "decisions": [
-        "D-12345",
         "D-20100"
       ],
       "pages": [
@@ -10795,7 +10491,9 @@
         "D-1138",
         "D-11781",
         "D-199",
-        "D-5086"
+        "D-5086",
+        "D-6469",
+        "D-7027"
       ],
       "pages": [
         "handbook/features/animation/timeline-and-playback.md",
@@ -10903,8 +10601,7 @@
         "D-11305",
         "D-11308",
         "D-1138",
-        "D-1878",
-        "D-1884",
+        "D-11548",
         "D-1892",
         "D-199",
         "D-20100",
@@ -10981,6 +10678,9 @@
           "kind": "method",
           "line": 144
         }
+      ],
+      "decisions": [
+        "D-6666"
       ]
     },
     "crates/interface/src/animation_editors/channel_list_layout.rs": {
@@ -11009,7 +10709,6 @@
         }
       ],
       "decisions": [
-        "D-1915",
         "D-4660",
         "D-4661",
         "D-4666",
@@ -11019,6 +10718,7 @@
         "D-5520",
         "D-5521",
         "D-5522",
+        "D-6666",
         "D-7020",
         "D-7021",
         "D-7023"
@@ -11051,6 +10751,7 @@
       ],
       "decisions": [
         "D-4668",
+        "D-6666",
         "D-7025"
       ],
       "pages": [
@@ -11715,6 +11416,7 @@
         }
       ],
       "decisions": [
+        "D-6472",
         "D-6666",
         "D-7022",
         "D-7024",
@@ -11858,7 +11560,6 @@
         }
       ],
       "decisions": [
-        "D-12345",
         "D-12373"
       ]
     },
@@ -11996,7 +11697,9 @@
         }
       ],
       "decisions": [
-        "D-12371"
+        "D-11548",
+        "D-12371",
+        "D-6470"
       ]
     },
     "crates/interface/src/animation_editors/key_slider_layout.rs": {
@@ -12008,9 +11711,6 @@
           "kind": "fn",
           "line": 19
         }
-      ],
-      "decisions": [
-        "D-1915"
       ],
       "pages": [
         "handbook/features/animation/dope-sheet-and-actions.md"
@@ -12488,7 +12188,7 @@
         }
       ],
       "decisions": [
-        "D-1915"
+        "D-6666"
       ],
       "pages": [
         "handbook/features/animation/nla.md"
@@ -12682,8 +12382,7 @@
       "decisions": [
         "D-12204",
         "D-20600",
-        "D-20750",
-        "D-21765"
+        "D-20750"
       ],
       "pages": [
         "handbook/features/animation/graph-editor.md",
@@ -12894,6 +12593,9 @@
           "kind": "method",
           "line": 40
         }
+      ],
+      "decisions": [
+        "D-11348"
       ]
     },
     "crates/interface/src/app_windows.rs": {
@@ -13376,7 +13078,7 @@
     },
     "crates/interface/src/app_windows/dialog_windows/check_views_window.rs": {
       "crate": "melyth-interface",
-      "lines": 59,
+      "lines": 54,
       "symbols": [
         {
           "name": "CHECK_VIEWS_WINDOW",
@@ -13389,74 +13091,47 @@
           "line": 6
         },
         {
-          "name": "LEGEND_LIST",
+          "name": "VIEWS_LIST",
           "kind": "const",
           "line": 7
         },
         {
-          "name": "VIEWS_LIST",
+          "name": "LINES_LIST_PREFIX",
           "kind": "const",
           "line": 8
         },
         {
-          "name": "LINES_LIST_PREFIX",
+          "name": "SCORE_PICTURE_PREFIX",
           "kind": "const",
           "line": 9
         },
         {
-          "name": "SCORE_TEXT_PREFIX",
+          "name": "PICTURE_WIDTH_PREFIX",
           "kind": "const",
           "line": 10
         },
         {
-          "name": "SCORE_PICTURE_PREFIX",
+          "name": "PICTURE_HEIGHT_PREFIX",
           "kind": "const",
           "line": 11
         },
         {
-          "name": "PICTURE_WIDTH_PREFIX",
+          "name": "RUNNING_PATH",
           "kind": "const",
           "line": 12
         },
         {
-          "name": "PICTURE_HEIGHT_PREFIX",
+          "name": "DONE_OPERATOR",
           "kind": "const",
           "line": 13
         },
         {
-          "name": "RUNNING_PATH",
-          "kind": "const",
-          "line": 14
-        },
-        {
-          "name": "PROGRESS_PATH",
-          "kind": "const",
-          "line": 15
-        },
-        {
-          "name": "CHECK_AGAIN_OPERATOR",
-          "kind": "const",
-          "line": 16
-        },
-        {
-          "name": "STOP_OPERATOR",
-          "kind": "const",
-          "line": 17
-        },
-        {
-          "name": "DONE_OPERATOR",
-          "kind": "const",
-          "line": 18
-        },
-        {
           "name": "check_views_layout",
           "kind": "fn",
-          "line": 40
+          "line": 35
         }
       ],
       "decisions": [
-        "D-119",
-        "D-1936",
         "D-240"
       ],
       "pages": [
@@ -13494,16 +13169,13 @@
           "line": 12
         }
       ],
-      "decisions": [
-        "D-1935"
-      ],
       "pages": [
         "handbook/features/endpoint/client-access.md"
       ]
     },
     "crates/interface/src/app_windows/dialog_windows/proposal_window.rs": {
       "crate": "melyth-interface",
-      "lines": 56,
+      "lines": 54,
       "symbols": [
         {
           "name": "PROPOSAL_WINDOW",
@@ -13511,54 +13183,44 @@
           "line": 7
         },
         {
-          "name": "TITLE_TEXT",
+          "name": "SUMMARY_TEXT",
           "kind": "const",
           "line": 8
         },
         {
-          "name": "SUMMARY_TEXT",
+          "name": "PARTS_LIST",
           "kind": "const",
           "line": 9
         },
         {
-          "name": "PARTS_LIST",
+          "name": "REASONS_LIST",
           "kind": "const",
           "line": 10
         },
         {
-          "name": "REASONS_LIST",
+          "name": "PART_PATH_PREFIX",
           "kind": "const",
           "line": 11
         },
         {
-          "name": "PART_PATH_PREFIX",
+          "name": "ROUGH_OUTLINE_SUFFIX",
           "kind": "const",
           "line": 12
         },
         {
-          "name": "ROUGH_OUTLINE_SUFFIX",
+          "name": "DISMISS_OPERATOR",
           "kind": "const",
           "line": 13
         },
         {
-          "name": "DISMISS_OPERATOR",
+          "name": "ADD_OPERATOR",
           "kind": "const",
           "line": 14
         },
         {
-          "name": "ADD_OPERATOR",
-          "kind": "const",
-          "line": 15
-        },
-        {
-          "name": "TITLE_PICTURE",
-          "kind": "const",
-          "line": 16
-        },
-        {
           "name": "proposal_layout",
           "kind": "fn",
-          "line": 33
+          "line": 31
         }
       ],
       "pages": [
@@ -13645,9 +13307,6 @@
           "line": 75
         }
       ],
-      "decisions": [
-        "D-4015"
-      ],
       "pages": [
         "handbook/features/sculpt/quadriflow-remesh.md"
       ]
@@ -13698,7 +13357,7 @@
     },
     "crates/interface/src/app_windows/dialog_windows/studio_light_windows.rs": {
       "crate": "melyth-interface",
-      "lines": 37,
+      "lines": 36,
       "symbols": [
         {
           "name": "STUDIO_LIGHT_BUTTON_WINDOW",
@@ -13726,19 +13385,14 @@
           "line": 9
         },
         {
-          "name": "CHOOSE_PREFIX",
-          "kind": "const",
-          "line": 10
-        },
-        {
           "name": "studio_light_button_layout",
           "kind": "fn",
-          "line": 23
+          "line": 22
         },
         {
           "name": "studio_light_chooser_layout",
           "kind": "fn",
-          "line": 35
+          "line": 34
         }
       ]
     },
@@ -13986,7 +13640,7 @@
     },
     "crates/interface/src/app_windows/form_region.rs": {
       "crate": "melyth-interface",
-      "lines": 479,
+      "lines": 478,
       "symbols": [
         {
           "name": "DIALOG_CONFIRM",
@@ -13999,99 +13653,94 @@
           "line": 44
         },
         {
-          "name": "DIALOG_ACTION_TEXT",
-          "kind": "const",
-          "line": 45
-        },
-        {
           "name": "FormRegion",
           "kind": "struct",
-          "line": 63
+          "line": 62
         },
         {
           "name": "FormRegion::new",
           "kind": "method",
-          "line": 84
+          "line": 83
         },
         {
           "name": "FormRegion::from_definition",
           "kind": "method",
-          "line": 88
+          "line": 87
         },
         {
           "name": "FormRegion::confirming",
           "kind": "method",
-          "line": 110
+          "line": 109
         },
         {
           "name": "FormRegion::snapshot",
           "kind": "method",
-          "line": 114
+          "line": 113
         },
         {
           "name": "FormRegion::adopt",
           "kind": "method",
-          "line": 118
+          "line": 117
         },
         {
           "name": "FormRegion::edit_named_field",
           "kind": "method",
-          "line": 140
+          "line": 139
         },
         {
           "name": "FormRegion::set_highlighted",
           "kind": "method",
-          "line": 148
+          "line": 147
         },
         {
           "name": "FormRegion::scroll_y_points",
           "kind": "method",
-          "line": 157
+          "line": 156
         },
         {
           "name": "FormRegion::laid_out",
           "kind": "method",
-          "line": 161
+          "line": 160
         },
         {
           "name": "FormRegion::targets",
           "kind": "method",
-          "line": 246
+          "line": 245
         },
         {
           "name": "FormRegion::content_height_points",
           "kind": "method",
-          "line": 250
+          "line": 249
         },
         {
           "name": "FormRegion::is_editing_text",
           "kind": "method",
-          "line": 254
+          "line": 253
         },
         {
           "name": "FormRegion::needs_paint",
           "kind": "method",
-          "line": 258
+          "line": 257
         },
         {
           "name": "FormRegion::note_painted",
           "kind": "method",
-          "line": 262
+          "line": 261
         },
         {
           "name": "FormRegion::hovered_tooltip",
           "kind": "method",
-          "line": 266
+          "line": 265
         },
         {
           "name": "FormRegion::respond",
           "kind": "method",
-          "line": 316
+          "line": 315
         },
         {
           "name": "FormRegion::forget_painting",
           "kind": "method",
-          "line": 471
+          "line": 470
         }
       ],
       "decisions": [
@@ -14358,10 +14007,6 @@
         }
       ],
       "decisions": [
-        "D-2158",
-        "D-2167",
-        "D-3966",
-        "D-4987",
         "D-6689"
       ],
       "pages": [
@@ -14403,14 +14048,6 @@
           "line": 44
         }
       ],
-      "decisions": [
-        "D-4092",
-        "D-4094",
-        "D-4105",
-        "D-4109",
-        "D-4115",
-        "D-4276"
-      ],
       "pages": [
         "handbook/features/shape/gltf-export.md"
       ]
@@ -14429,9 +14066,6 @@
           "kind": "fn",
           "line": 9
         }
-      ],
-      "decisions": [
-        "D-2035"
       ],
       "pages": [
         "handbook/features/project/mesh-import.md"
@@ -14503,8 +14137,7 @@
         }
       ],
       "decisions": [
-        "D-2020",
-        "D-2062"
+        "D-2020"
       ],
       "pages": [
         "handbook/features/project/stl-ply-export.md",
@@ -14530,11 +14163,6 @@
           "kind": "fn",
           "line": 17
         }
-      ],
-      "decisions": [
-        "D-2033",
-        "D-2034",
-        "D-3892"
       ],
       "pages": [
         "handbook/features/project/mesh-import.md"
@@ -14604,13 +14232,6 @@
           "kind": "fn",
           "line": 18
         }
-      ],
-      "decisions": [
-        "D-2406",
-        "D-2420",
-        "D-3911",
-        "D-3913",
-        "D-3944"
       ],
       "pages": [
         "handbook/features/project/usd.md"
@@ -14857,6 +14478,7 @@
         }
       ],
       "decisions": [
+        "D-10503",
         "D-10505",
         "D-7901",
         "D-7903",
@@ -15077,8 +14699,7 @@
       ],
       "decisions": [
         "D-5770",
-        "D-5771",
-        "D-5776"
+        "D-5771"
       ],
       "pages": [
         "handbook/features/interface/drivers-preferences.md"
@@ -15128,11 +14749,6 @@
           "kind": "fn",
           "line": 18
         }
-      ],
-      "decisions": [
-        "D-2823",
-        "D-2827",
-        "D-3936"
       ],
       "pages": [
         "handbook/features/interface/editing-preferences.md"
@@ -15221,9 +14837,7 @@
       ],
       "decisions": [
         "D-10657",
-        "D-1095",
         "D-3142",
-        "D-3616",
         "D-7902",
         "D-7907"
       ],
@@ -15292,12 +14906,9 @@
         }
       ],
       "decisions": [
-        "D-1064",
         "D-1110",
         "D-1155",
         "D-154",
-        "D-171",
-        "D-1935",
         "D-202"
       ],
       "pages": [
@@ -15954,8 +15565,7 @@
       ],
       "decisions": [
         "D-1015",
-        "D-10958",
-        "D-11293",
+        "D-11321",
         "D-1151",
         "D-1162",
         "D-181",
@@ -15964,7 +15574,6 @@
         "D-3231",
         "D-5124",
         "D-545",
-        "D-770",
         "D-888",
         "D-895"
       ],
@@ -16148,7 +15757,8 @@
       ],
       "decisions": [
         "D-10652",
-        "D-11332"
+        "D-11332",
+        "D-1219"
       ],
       "pages": [
         "handbook/features/viewport/viewport-shading.md"
@@ -16286,8 +15896,7 @@
         }
       ],
       "decisions": [
-        "D-1156",
-        "D-899"
+        "D-1156"
       ],
       "pages": [
         "handbook/features/interface/other-editors.md",
@@ -16523,7 +16132,6 @@
         }
       ],
       "decisions": [
-        "D-1095",
         "D-3142",
         "D-7906"
       ],
@@ -16602,11 +16210,8 @@
         }
       ],
       "decisions": [
-        "D-1054",
         "D-10655",
         "D-1080",
-        "D-2825",
-        "D-2830",
         "D-5690"
       ],
       "pages": [
@@ -16661,7 +16266,7 @@
       ],
       "decisions": [
         "D-10654",
-        "D-11293",
+        "D-11320",
         "D-1155",
         "D-137",
         "D-4766"
@@ -16765,16 +16370,13 @@
           "line": 25
         }
       ],
-      "decisions": [
-        "D-3954"
-      ],
       "pages": [
         "handbook/features/interface/viewport-preferences.md"
       ]
     },
     "crates/interface/src/app_windows/preferences_region.rs": {
       "crate": "melyth-interface",
-      "lines": 324,
+      "lines": 323,
       "symbols": [
         {
           "name": "SECTION_OPERATOR_PREFIX",
@@ -16782,94 +16384,89 @@
           "line": 21
         },
         {
-          "name": "SAVE_PREFERENCES_OPERATOR",
+          "name": "AUTO_SAVE_PATH",
           "kind": "const",
           "line": 22
         },
         {
-          "name": "AUTO_SAVE_PATH",
+          "name": "CHANGED_PATH",
           "kind": "const",
           "line": 23
         },
         {
-          "name": "CHANGED_PATH",
+          "name": "REQUESTED_SECTION_TEXT",
           "kind": "const",
           "line": 24
         },
         {
-          "name": "REQUESTED_SECTION_TEXT",
-          "kind": "const",
-          "line": 25
-        },
-        {
           "name": "PreferencesRegion",
           "kind": "struct",
-          "line": 62
+          "line": 61
         },
         {
           "name": "PreferencesRegion::new",
           "kind": "method",
-          "line": 72
+          "line": 71
         },
         {
           "name": "PreferencesRegion::section",
           "kind": "method",
-          "line": 87
+          "line": 86
         },
         {
           "name": "PreferencesRegion::show_section",
           "kind": "method",
-          "line": 91
+          "line": 90
         },
         {
           "name": "PreferencesRegion::adopt",
           "kind": "method",
-          "line": 108
+          "line": 107
         },
         {
           "name": "PreferencesRegion::laid_out",
           "kind": "method",
-          "line": 131
+          "line": 130
         },
         {
           "name": "PreferencesRegion::needs_paint",
           "kind": "method",
-          "line": 155
+          "line": 154
         },
         {
           "name": "PreferencesRegion::forget_painting",
           "kind": "method",
-          "line": 159
+          "line": 158
         },
         {
           "name": "PreferencesRegion::note_painted",
           "kind": "method",
-          "line": 165
+          "line": 164
         },
         {
           "name": "PreferencesRegion::is_editing_text",
           "kind": "method",
-          "line": 170
+          "line": 169
         },
         {
           "name": "PreferencesRegion::hovered_tooltip",
           "kind": "method",
-          "line": 174
+          "line": 173
         },
         {
           "name": "PreferencesRegion::respond",
           "kind": "method",
-          "line": 191
+          "line": 190
         },
         {
           "name": "PreferencesRegion::start_filter",
           "kind": "method",
-          "line": 260
+          "line": 259
         },
         {
           "name": "PreferencesRegion::clear_filter",
           "kind": "method",
-          "line": 264
+          "line": 263
         }
       ],
       "decisions": [
@@ -16879,8 +16476,7 @@
         "D-1630",
         "D-202",
         "D-4712",
-        "D-4789",
-        "D-899"
+        "D-4789"
       ],
       "pages": [
         "handbook/features/interface/editing-preferences.md",
@@ -16950,8 +16546,7 @@
         "D-4712",
         "D-5770",
         "D-7228",
-        "D-7900",
-        "D-899"
+        "D-7900"
       ],
       "pages": [
         "handbook/features/interface/drivers-preferences.md",
@@ -17042,6 +16637,7 @@
       ],
       "decisions": [
         "D-6305",
+        "D-6472",
         "D-6493"
       ]
     },
@@ -18063,7 +17659,6 @@
         }
       ],
       "decisions": [
-        "D-11266",
         "D-12369",
         "D-12954",
         "D-22157",
@@ -18451,13 +18046,13 @@
         }
       ],
       "decisions": [
-        "D-11266",
         "D-11557",
         "D-11583",
         "D-12371",
         "D-15103",
         "D-5149",
         "D-5502",
+        "D-6683",
         "D-8087"
       ],
       "pages": [
@@ -18513,9 +18108,6 @@
           "kind": "method",
           "line": 32
         }
-      ],
-      "decisions": [
-        "D-12415"
       ]
     },
     "crates/interface/src/data_browsers/file_browser_popovers.rs": {
@@ -18696,7 +18288,6 @@
         }
       ],
       "decisions": [
-        "D-11266",
         "D-1138",
         "D-11582",
         "D-1159",
@@ -19286,7 +18877,6 @@
       ],
       "decisions": [
         "D-1097",
-        "D-11266",
         "D-1138",
         "D-1162",
         "D-1165",
@@ -19301,8 +18891,7 @@
         "D-475",
         "D-5086",
         "D-5136",
-        "D-7225",
-        "D-857"
+        "D-7225"
       ],
       "pages": [
         "handbook/features/interface/drag-and-drop.md",
@@ -19561,9 +19150,7 @@
       ],
       "decisions": [
         "D-22151",
-        "D-307",
         "D-5506",
-        "D-598",
         "D-850"
       ],
       "pages": [
@@ -19759,6 +19346,7 @@
         }
       ],
       "decisions": [
+        "D-11548",
         "D-12371",
         "D-1714",
         "D-21641",
@@ -19878,18 +19466,10 @@
         "D-12322",
         "D-12325",
         "D-15101",
-        "D-1528",
         "D-1630",
-        "D-1905",
-        "D-2359",
-        "D-2630",
-        "D-2904",
-        "D-301",
-        "D-307",
         "D-5086",
         "D-5092",
-        "D-5177",
-        "D-598"
+        "D-5177"
       ],
       "pages": [
         "handbook/features/interface/other-editors.md",
@@ -19910,9 +19490,6 @@
           "kind": "method",
           "line": 6
         }
-      ],
-      "decisions": [
-        "D-12415"
       ]
     },
     "crates/interface/src/data_browsers/spreadsheet_snapshot.rs": {
@@ -20127,64 +19704,63 @@
         }
       ],
       "decisions": [
-        "D-12240",
         "D-12634",
         "D-12645"
       ]
     },
     "crates/interface/src/glyph_atlas.rs": {
       "crate": "melyth-interface",
-      "lines": 251,
+      "lines": 252,
       "symbols": [
         {
           "name": "GlyphAtlas",
           "kind": "struct",
-          "line": 36
+          "line": 37
         },
         {
           "name": "GlyphAtlas::text_measure",
           "kind": "method",
-          "line": 58
+          "line": 59
         },
         {
           "name": "GlyphAtlas::new",
           "kind": "method",
-          "line": 62
+          "line": 63
         },
         {
           "name": "GlyphAtlas::set_monospace_font",
           "kind": "method",
-          "line": 89
+          "line": 90
         },
         {
           "name": "GlyphAtlas::set_pixels_per_point",
           "kind": "method",
-          "line": 99
+          "line": 100
         },
         {
           "name": "GlyphAtlas::glyph_quads",
           "kind": "method",
-          "line": 111
+          "line": 112
         },
         {
           "name": "GlyphAtlas::glyph_quads_in",
           "kind": "method",
-          "line": 115
+          "line": 116
         },
         {
           "name": "GlyphAtlas::atlas_pixels",
           "kind": "method",
-          "line": 123
+          "line": 124
         },
         {
           "name": "GlyphAtlas::is_renderer_prepared",
           "kind": "method",
-          "line": 129
+          "line": 130
         },
         {
           "name": "GlyphAtlas::atlas_revision",
           "kind": "method",
-          "line": 133
+          "line": 134
         }
       ],
       "decisions": [
@@ -20298,57 +19874,58 @@
     },
     "crates/interface/src/glyph_atlas/face_font.rs": {
       "crate": "melyth-interface",
-      "lines": 208,
+      "lines": 212,
       "symbols": [
         {
           "name": "GlyphMetrics",
           "kind": "struct",
-          "line": 19
+          "line": 20
         },
         {
           "name": "GlyphBitmap",
           "kind": "struct",
-          "line": 40
+          "line": 41
         },
         {
           "name": "FaceFont",
           "kind": "struct",
-          "line": 48
+          "line": 49
         },
         {
           "name": "FaceFont::shared",
           "kind": "method",
-          "line": 104
+          "line": 105
         },
         {
           "name": "FaceFont::is_fixed_width",
           "kind": "method",
-          "line": 159
+          "line": 160
         },
         {
           "name": "FaceFont::glyph_index",
           "kind": "method",
-          "line": 163
+          "line": 164
         },
         {
           "name": "FaceFont::kerning_26_6",
           "kind": "method",
-          "line": 167
+          "line": 171
         },
         {
           "name": "FaceFont::glyph_metrics",
           "kind": "method",
-          "line": 184
+          "line": 188
         },
         {
           "name": "FaceFont::rasterised_glyph",
           "kind": "method",
-          "line": 191
+          "line": 195
         }
       ],
       "decisions": [
         "D-11752",
         "D-16020",
+        "D-22225",
         "D-5066"
       ]
     },
@@ -20467,6 +20044,14 @@
       "crate": "melyth-interface",
       "lines": 9,
       "symbols": []
+    },
+    "crates/interface/src/glyph_atlas/stand_in_glyph.rs": {
+      "crate": "melyth-interface",
+      "lines": 10,
+      "symbols": [],
+      "decisions": [
+        "D-22225"
+      ]
     },
     "crates/interface/src/glyph_atlas/text_measure.rs": {
       "crate": "melyth-interface",
@@ -23119,7 +22704,6 @@
       "decisions": [
         "D-11270",
         "D-11540",
-        "D-12269",
         "D-4866",
         "D-5138",
         "D-6621"
@@ -23173,9 +22757,6 @@
           "kind": "const",
           "line": 3
         }
-      ],
-      "decisions": [
-        "D-12415"
       ]
     },
     "crates/interface/src/hit_path/pressed_operation.rs": {
@@ -23256,7 +22837,6 @@
         "D-12369",
         "D-12371",
         "D-12372",
-        "D-12415",
         "D-12433",
         "D-20750",
         "D-21007",
@@ -23304,9 +22884,8 @@
         }
       ],
       "decisions": [
+        "D-11331",
         "D-11796",
-        "D-12269",
-        "D-12352",
         "D-12377",
         "D-20001",
         "D-5150",
@@ -23444,17 +23023,12 @@
       ],
       "decisions": [
         "D-11258",
-        "D-11267",
         "D-12911",
         "D-20202",
         "D-20301",
-        "D-21734",
-        "D-3124",
         "D-3330",
         "D-3364",
         "D-3365",
-        "D-3366",
-        "D-3836",
         "D-5086"
       ],
       "pages": [
@@ -23493,12 +23067,8 @@
         }
       ],
       "decisions": [
-        "D-3124",
-        "D-3327",
         "D-3330",
-        "D-3370",
         "D-3372",
-        "D-3813",
         "D-5054",
         "D-5182",
         "D-6662"
@@ -23553,7 +23123,6 @@
         }
       ],
       "decisions": [
-        "D-3813",
         "D-5060",
         "D-6663",
         "D-6664"
@@ -23571,6 +23140,9 @@
           "kind": "fn",
           "line": 18
         }
+      ],
+      "decisions": [
+        "D-6470"
       ]
     },
     "crates/interface/src/image_editor/engine_request.rs": {
@@ -23604,8 +23176,7 @@
         }
       ],
       "decisions": [
-        "D-12377",
-        "D-19506"
+        "D-12377"
       ]
     },
     "crates/interface/src/image_editor/generated_pictures.rs": {
@@ -23647,10 +23218,6 @@
           "kind": "fn",
           "line": 199
         }
-      ],
-      "decisions": [
-        "D-3125",
-        "D-3371"
       ],
       "pages": [
         "handbook/features/interface/image-editor.md",
@@ -23828,7 +23395,6 @@
         }
       ],
       "decisions": [
-        "D-12910",
         "D-5053"
       ]
     },
@@ -24858,9 +24424,7 @@
         }
       ],
       "decisions": [
-        "D-11266",
-        "D-3324",
-        "D-3822"
+        "D-3324"
       ]
     },
     "crates/interface/src/image_editor/image_editor_geometry.rs": {
@@ -24897,6 +24461,9 @@
           "kind": "method",
           "line": 19
         }
+      ],
+      "decisions": [
+        "D-6472"
       ]
     },
     "crates/interface/src/image_editor/image_editor_region.rs": {
@@ -25140,15 +24707,12 @@
         }
       ],
       "decisions": [
-        "D-12971",
         "D-16240",
         "D-18493",
         "D-18805",
-        "D-19801",
         "D-20103",
         "D-20202",
         "D-20800",
-        "D-3124",
         "D-3330",
         "D-5053",
         "D-5125",
@@ -25322,9 +24886,9 @@
         }
       ],
       "decisions": [
-        "D-12352",
         "D-5190",
-        "D-5541"
+        "D-5541",
+        "D-6663"
       ]
     },
     "crates/interface/src/image_editor/image_editor_snapshot.rs": {
@@ -25498,7 +25062,6 @@
         }
       ],
       "decisions": [
-        "D-11267",
         "D-5183",
         "D-5188",
         "D-5526"
@@ -25902,8 +25465,7 @@
       "lines": 15,
       "symbols": [],
       "decisions": [
-        "D-16240",
-        "D-16940"
+        "D-16240"
       ]
     },
     "crates/interface/src/image_editor/image_pictures.rs": {
@@ -25977,10 +25539,7 @@
       ],
       "decisions": [
         "D-20800",
-        "D-22164",
-        "D-3822",
-        "D-3849",
-        "D-8999"
+        "D-22164"
       ],
       "pages": [
         "handbook/features/interface/image-editor.md",
@@ -26001,9 +25560,6 @@
           "kind": "method",
           "line": 25
         }
-      ],
-      "decisions": [
-        "D-19506"
       ]
     },
     "crates/interface/src/image_editor/image_view_actions.rs": {
@@ -26045,9 +25601,6 @@
           "kind": "fn",
           "line": 127
         }
-      ],
-      "decisions": [
-        "D-11266"
       ]
     },
     "crates/interface/src/image_editor/image_view_transform.rs": {
@@ -26552,10 +26105,6 @@
       ],
       "decisions": [
         "D-12377",
-        "D-19502",
-        "D-3350",
-        "D-3352",
-        "D-3358",
         "D-5183",
         "D-5184",
         "D-5185",
@@ -26595,11 +26144,6 @@
           "line": 129
         }
       ],
-      "decisions": [
-        "D-3830",
-        "D-3834",
-        "D-3836"
-      ],
       "pages": [
         "handbook/features/render/compositor.md"
       ]
@@ -26618,9 +26162,6 @@
           "kind": "struct",
           "line": 12
         }
-      ],
-      "decisions": [
-        "D-12415"
       ]
     },
     "crates/interface/src/image_editor/paint_header_layout.rs": {
@@ -26769,8 +26310,6 @@
         }
       ],
       "decisions": [
-        "D-11266",
-        "D-11267",
         "D-20202",
         "D-20304",
         "D-3364",
@@ -26850,7 +26389,6 @@
         "D-20800",
         "D-22164",
         "D-22181",
-        "D-3125",
         "D-3324",
         "D-5527"
       ],
@@ -27013,13 +26551,13 @@
         "D-1119",
         "D-1151",
         "D-11901",
+        "D-1223",
         "D-12911",
         "D-1629",
         "D-1671",
         "D-1855",
         "D-207",
         "D-218",
-        "D-3366",
         "D-827",
         "D-926"
       ],
@@ -27130,7 +26668,6 @@
         "D-20202",
         "D-22164",
         "D-3365",
-        "D-3366",
         "D-5060",
         "D-5149",
         "D-5188"
@@ -27226,9 +26763,7 @@
       ],
       "decisions": [
         "D-12378",
-        "D-19801",
-        "D-21606",
-        "D-3366"
+        "D-21606"
       ]
     },
     "crates/interface/src/image_editor/uv_header_values.rs": {
@@ -27344,10 +26879,6 @@
         }
       ],
       "decisions": [
-        "D-3339",
-        "D-3351",
-        "D-3356",
-        "D-3366",
         "D-5086"
       ],
       "pages": [
@@ -27419,9 +26950,7 @@
         }
       ],
       "decisions": [
-        "D-19506",
-        "D-22163",
-        "D-8999"
+        "D-22163"
       ]
     },
     "crates/interface/src/image_editor_drawing.rs": {
@@ -27429,7 +26958,6 @@
       "lines": 6,
       "symbols": [],
       "decisions": [
-        "D-21602",
         "D-4870"
       ]
     },
@@ -27729,7 +27257,9 @@
       ],
       "decisions": [
         "D-4767",
-        "D-4870"
+        "D-4870",
+        "D-6662",
+        "D-6663"
       ]
     },
     "crates/interface/src/image_editor_drawing/image_editor_painter.rs": {
@@ -27884,7 +27414,10 @@
       ],
       "decisions": [
         "D-12373",
-        "D-4870"
+        "D-4870",
+        "D-6470",
+        "D-6663",
+        "D-6664"
       ]
     },
     "crates/interface/src/image_editor_drawing/image_editor_widgets.rs": {
@@ -27903,7 +27436,8 @@
         }
       ],
       "decisions": [
-        "D-4870"
+        "D-4870",
+        "D-6470"
       ]
     },
     "crates/interface/src/image_editor_drawing/widget_icons.rs": {
@@ -27932,7 +27466,8 @@
         }
       ],
       "decisions": [
-        "D-4870"
+        "D-4870",
+        "D-6470"
       ]
     },
     "crates/interface/src/interface_widgets.rs": {
@@ -27940,7 +27475,6 @@
       "lines": 13,
       "symbols": [],
       "decisions": [
-        "D-12269",
         "D-5008"
       ]
     },
@@ -28136,6 +27670,9 @@
           "kind": "fn",
           "line": 74
         }
+      ],
+      "decisions": [
+        "D-6640"
       ]
     },
     "crates/interface/src/interface_widgets/number_step_zones.rs": {
@@ -28167,6 +27704,9 @@
           "kind": "fn",
           "line": 32
         }
+      ],
+      "decisions": [
+        "D-6640"
       ]
     },
     "crates/interface/src/interface_widgets/pointer_thresholds.rs": {
@@ -28208,6 +27748,9 @@
           "kind": "method",
           "line": 32
         }
+      ],
+      "decisions": [
+        "D-6641"
       ]
     },
     "crates/interface/src/interface_widgets/press_behaviour.rs": {
@@ -28294,6 +27837,9 @@
           "kind": "fn",
           "line": 49
         }
+      ],
+      "decisions": [
+        "D-6641"
       ]
     },
     "crates/interface/src/interface_widgets/text_editing.rs": {
@@ -28344,7 +27890,8 @@
       "decisions": [
         "D-1860",
         "D-3385",
-        "D-606"
+        "D-606",
+        "D-6641"
       ]
     },
     "crates/interface/src/interface_widgets/text_undo_stack.rs": {
@@ -28376,6 +27923,9 @@
           "kind": "method",
           "line": 29
         }
+      ],
+      "decisions": [
+        "D-6641"
       ]
     },
     "crates/interface/src/interface_widgets/widget_behaviour.rs": {
@@ -28425,6 +27975,7 @@
         "D-5112",
         "D-5193",
         "D-606",
+        "D-6640",
         "D-6641"
       ]
     },
@@ -28450,6 +28001,7 @@
       "symbols": [],
       "decisions": [
         "D-5008",
+        "D-6470",
         "D-6488"
       ]
     },
@@ -28490,7 +28042,8 @@
       ],
       "decisions": [
         "D-187",
-        "D-3388"
+        "D-3388",
+        "D-6624"
       ]
     },
     "crates/interface/src/layout/bar_items.rs": {
@@ -28577,6 +28130,9 @@
           "kind": "fn",
           "line": 205
         }
+      ],
+      "decisions": [
+        "D-6623"
       ],
       "pages": [
         "handbook/features/interface/timeline-and-status-bar.md"
@@ -28812,7 +28368,9 @@
         "D-6061",
         "D-6062",
         "D-6471",
+        "D-6472",
         "D-6622",
+        "D-6623",
         "D-7252"
       ],
       "pages": [
@@ -28987,6 +28545,8 @@
       "decisions": [
         "D-11972",
         "D-11976",
+        "D-6623",
+        "D-6624",
         "D-7029",
         "D-7250"
       ]
@@ -29020,6 +28580,7 @@
         "D-12263",
         "D-5059",
         "D-5219",
+        "D-6626",
         "D-6627"
       ],
       "pages": [
@@ -29059,10 +28620,12 @@
       "decisions": [
         "D-187",
         "D-3388",
+        "D-6483",
         "D-6484",
         "D-6485",
         "D-6486",
-        "D-6487"
+        "D-6487",
+        "D-6603"
       ],
       "pages": [
         "handbook/features/interface/interface-parity-numbers.md"
@@ -29139,9 +28702,11 @@
         }
       ],
       "decisions": [
+        "D-11548",
         "D-12371",
         "D-5500",
-        "D-5921"
+        "D-5921",
+        "D-6472"
       ],
       "pages": [
         "handbook/features/animation/timeline-and-playback.md",
@@ -29160,7 +28725,9 @@
         }
       ],
       "decisions": [
-        "D-11784"
+        "D-11784",
+        "D-6625",
+        "D-6626"
       ]
     },
     "crates/interface/src/layout/laid_out_region.rs": {
@@ -29457,7 +29024,9 @@
         "D-22156",
         "D-22158",
         "D-5099",
-        "D-5108"
+        "D-5108",
+        "D-6624",
+        "D-6626"
       ]
     },
     "crates/interface/src/layout/node_size_estimate.rs": {
@@ -29529,7 +29098,8 @@
         "D-11786",
         "D-22158",
         "D-5160",
-        "D-5207"
+        "D-5207",
+        "D-6630"
       ]
     },
     "crates/interface/src/layout/panel_placement.rs": {
@@ -29578,8 +29148,8 @@
         "D-5150",
         "D-5151",
         "D-5162",
-        "D-646",
         "D-650",
+        "D-6625",
         "D-696",
         "D-846",
         "D-848",
@@ -29630,6 +29200,9 @@
           "kind": "fn",
           "line": 23
         }
+      ],
+      "decisions": [
+        "D-6628"
       ]
     },
     "crates/interface/src/layout/progress_row_painting.rs": {
@@ -29732,6 +29305,7 @@
         "D-1120",
         "D-11784",
         "D-1182",
+        "D-1231",
         "D-1629",
         "D-172",
         "D-184",
@@ -29748,7 +29322,9 @@
         "D-5205",
         "D-5207",
         "D-635",
+        "D-6624",
         "D-6626",
+        "D-6627",
         "D-6628",
         "D-6629",
         "D-6630",
@@ -30251,7 +29827,6 @@
         }
       ],
       "decisions": [
-        "D-2775",
         "D-5037"
       ],
       "pages": [
@@ -30407,6 +29982,8 @@
         "D-1119",
         "D-184",
         "D-6625",
+        "D-6627",
+        "D-6628",
         "D-7032"
       ]
     },
@@ -30438,7 +30015,10 @@
       "decisions": [
         "D-11559",
         "D-11708",
-        "D-6470"
+        "D-6470",
+        "D-6623",
+        "D-6628",
+        "D-6630"
       ]
     },
     "crates/interface/src/lib.rs": {
@@ -30474,6 +30054,9 @@
           "kind": "fn",
           "line": 69
         }
+      ],
+      "decisions": [
+        "D-8026"
       ]
     },
     "crates/interface/src/media_editors/clip_canvas_snapshot.rs": {
@@ -30697,7 +30280,6 @@
         }
       ],
       "decisions": [
-        "D-8400",
         "D-8405"
       ]
     },
@@ -30725,9 +30307,6 @@
           "kind": "fn",
           "line": 160
         }
-      ],
-      "decisions": [
-        "D-8400"
       ]
     },
     "crates/interface/src/media_editors/clip_header_operation.rs": {
@@ -30863,6 +30442,7 @@
         "D-11788",
         "D-169",
         "D-223",
+        "D-6470",
         "D-8994"
       ],
       "pages": [
@@ -31151,7 +30731,6 @@
         }
       ],
       "decisions": [
-        "D-11931",
         "D-4767",
         "D-8021"
       ]
@@ -31317,123 +30896,124 @@
       ],
       "decisions": [
         "D-15001",
+        "D-6470",
         "D-7006",
         "D-8023"
       ]
     },
     "crates/interface/src/media_editors/media_editor_region.rs": {
       "crate": "melyth-interface",
-      "lines": 1000,
+      "lines": 994,
       "symbols": [
         {
           "name": "MediaEditorRegion",
           "kind": "struct",
-          "line": 64
+          "line": 65
         },
         {
           "name": "MediaEditorRegion::body_trees",
           "kind": "method",
-          "line": 135
+          "line": 136
         },
         {
           "name": "MediaEditorRegion::header_trees",
           "kind": "method",
-          "line": 139
+          "line": 140
         },
         {
           "name": "MediaEditorRegion::new",
           "kind": "method",
-          "line": 143
+          "line": 144
         },
         {
           "name": "MediaEditorRegion::snapshot",
           "kind": "method",
-          "line": 168
+          "line": 169
         },
         {
           "name": "MediaEditorRegion::adopt",
           "kind": "method",
-          "line": 172
+          "line": 173
         },
         {
           "name": "MediaEditorRegion::view_range",
           "kind": "method",
-          "line": 204
+          "line": 205
         },
         {
           "name": "MediaEditorRegion::channel_scroll_points",
           "kind": "method",
-          "line": 208
+          "line": 209
         },
         {
           "name": "MediaEditorRegion::sidebar_tab",
           "kind": "method",
-          "line": 212
+          "line": 213
         },
         {
           "name": "MediaEditorRegion::clip_picture_rect",
           "kind": "method",
-          "line": 216
+          "line": 217
         },
         {
           "name": "MediaEditorRegion::sidebar_property_paths",
           "kind": "method",
-          "line": 226
+          "line": 227
         },
         {
           "name": "MediaEditorRegion::sidebar_needs_values",
           "kind": "method",
-          "line": 230
+          "line": 231
         },
         {
           "name": "MediaEditorRegion::adopt_sidebar_values",
           "kind": "method",
-          "line": 234
+          "line": 235
         },
         {
           "name": "MediaEditorRegion::needs_paint",
           "kind": "method",
-          "line": 238
+          "line": 239
         },
         {
           "name": "MediaEditorRegion::note_painted",
           "kind": "method",
-          "line": 242
+          "line": 243
         },
         {
           "name": "MediaEditorRegion::adopt_region_sides",
           "kind": "method",
-          "line": 246
+          "line": 247
         },
         {
           "name": "MediaEditorRegion::hide_header",
           "kind": "method",
-          "line": 258
+          "line": 259
         },
         {
           "name": "MediaEditorRegion::hovered_tooltip",
           "kind": "method",
-          "line": 263
+          "line": 264
         },
         {
           "name": "MediaEditorRegion::laid_out",
           "kind": "method",
-          "line": 289
+          "line": 290
         },
         {
           "name": "MediaEditorRegion::respond",
           "kind": "method",
-          "line": 427
+          "line": 428
         },
         {
           "name": "MediaEditorRegion::forget_painting",
           "kind": "method",
-          "line": 983
+          "line": 977
         },
         {
           "name": "MediaEditorRegion::set_shows_menus",
           "kind": "method",
-          "line": 987
+          "line": 981
         }
       ],
       "decisions": [
@@ -31443,6 +31023,7 @@
         "D-12372",
         "D-12934",
         "D-202",
+        "D-22220",
         "D-224",
         "D-5536"
       ],
@@ -31505,9 +31086,6 @@
           "kind": "method",
           "line": 116
         }
-      ],
-      "decisions": [
-        "D-9567"
       ]
     },
     "crates/interface/src/media_editors/media_editor_region/media_part_tree.rs": {
@@ -31623,7 +31201,8 @@
         "D-12934",
         "D-18480",
         "D-5505",
-        "D-5535"
+        "D-5535",
+        "D-6470"
       ]
     },
     "crates/interface/src/media_editors/media_geometry.rs": {
@@ -31702,7 +31281,8 @@
         }
       ],
       "decisions": [
-        "D-12934"
+        "D-12934",
+        "D-6472"
       ],
       "pages": [
         "handbook/features/production/video-sequencer.md"
@@ -31710,37 +31290,28 @@
     },
     "crates/interface/src/media_editors/media_header_rows.rs": {
       "crate": "melyth-interface",
-      "lines": 512,
+      "lines": 504,
       "symbols": [
         {
           "name": "CLIP_SPACE",
           "kind": "const",
-          "line": 32
-        },
-        {
-          "name": "HEADER_CHOICES_PREFIX",
-          "kind": "const",
-          "line": 33
+          "line": 30
         },
         {
           "name": "header_rows",
           "kind": "fn",
-          "line": 454
-        },
-        {
-          "name": "header_choice_command",
-          "kind": "fn",
-          "line": 477
+          "line": 452
         },
         {
           "name": "lay_out_header",
           "kind": "fn",
-          "line": 483
+          "line": 475
         }
       ],
       "decisions": [
         "D-12371",
         "D-22167",
+        "D-22220",
         "D-8404"
       ]
     },
@@ -31875,8 +31446,7 @@
         }
       ],
       "decisions": [
-        "D-12329",
-        "D-12345"
+        "D-12329"
       ]
     },
     "crates/interface/src/media_editors/media_reads.rs": {
@@ -31967,18 +31537,36 @@
     },
     "crates/interface/src/media_editors/melyth_media_editors_poll_reads.rs": {
       "crate": "melyth-interface",
-      "lines": 103,
+      "lines": 162,
       "symbols": [
+        {
+          "name": "MediaPollFacts",
+          "kind": "enum",
+          "line": 11
+        },
+        {
+          "name": "ClipPollFacts",
+          "kind": "struct",
+          "line": 17
+        },
+        {
+          "name": "SequencerPollFacts",
+          "kind": "struct",
+          "line": 24
+        },
         {
           "name": "media_poll_reads",
           "kind": "fn",
-          "line": 92
+          "line": 106
         },
         {
           "name": "insert_media_poll_reads",
           "kind": "fn",
-          "line": 99
+          "line": 113
         }
+      ],
+      "decisions": [
+        "D-22222"
       ]
     },
     "crates/interface/src/media_editors/melyth_media_editors_preview_content.rs": {
@@ -32010,9 +31598,6 @@
           "kind": "fn",
           "line": 255
         }
-      ],
-      "decisions": [
-        "D-8990"
       ],
       "pages": [
         "handbook/features/production/video-sequencer.md"
@@ -32069,6 +31654,7 @@
       ],
       "decisions": [
         "D-12903",
+        "D-7000",
         "D-7001",
         "D-7002",
         "D-7003",
@@ -32078,162 +31664,168 @@
     },
     "crates/interface/src/media_editors/melyth_media_editors_snapshot.rs": {
       "crate": "melyth-interface",
-      "lines": 555,
+      "lines": 585,
       "symbols": [
         {
           "name": "is_media_editor",
           "kind": "fn",
-          "line": 33
+          "line": 36
         },
         {
           "name": "editor_icon_of",
           "kind": "fn",
-          "line": 37
+          "line": 40
         },
         {
           "name": "tool_icon_of",
           "kind": "fn",
-          "line": 44
+          "line": 47
         },
         {
           "name": "preview_region_shown",
           "kind": "fn",
-          "line": 55
+          "line": 58
         },
         {
           "name": "header_shown_of",
           "kind": "fn",
-          "line": 64
+          "line": 67
         },
         {
           "name": "sequencer_view_type_of",
           "kind": "fn",
-          "line": 78
+          "line": 81
         },
         {
           "name": "tools_of",
           "kind": "fn",
-          "line": 82
+          "line": 85
         },
         {
           "name": "sidebar_tabs_of",
           "kind": "fn",
-          "line": 97
+          "line": 100
+        },
+        {
+          "name": "media_poll_facts_of",
+          "kind": "fn",
+          "line": 108
         },
         {
           "name": "frame_timing_of",
           "kind": "fn",
-          "line": 105
+          "line": 135
         },
         {
           "name": "playback_state_of",
           "kind": "fn",
-          "line": 126
+          "line": 156
         },
         {
           "name": "sequencer_content_of",
           "kind": "fn",
-          "line": 136
+          "line": 166
         },
         {
           "name": "clip_content_of",
           "kind": "fn",
-          "line": 173
+          "line": 203
         },
         {
           "name": "content_of",
           "kind": "fn",
-          "line": 179
+          "line": 209
         },
         {
           "name": "media_editor_snapshot",
           "kind": "fn",
-          "line": 186
+          "line": 216
         },
         {
           "name": "sequencer_action_of",
           "kind": "fn",
-          "line": 208
+          "line": 238
         },
         {
           "name": "VIEW_PROPERTIES",
           "kind": "const",
-          "line": 326
+          "line": 356
         },
         {
           "name": "PREVIEW_OVERLAY_PROPERTIES",
           "kind": "const",
-          "line": 328
+          "line": 358
         },
         {
           "name": "VIEW_GHOST_BORDER",
           "kind": "const",
-          "line": 330
+          "line": 360
         },
         {
           "name": "TEXT_CURSOR_SET",
           "kind": "const",
-          "line": 332
+          "line": 362
         },
         {
           "name": "RETIMING_KEY_SELECT",
           "kind": "const",
-          "line": 334
+          "line": 364
         },
         {
           "name": "RETIMING_KEY_MOVE",
           "kind": "const",
-          "line": 336
+          "line": 366
         },
         {
           "name": "named_value",
           "kind": "fn",
-          "line": 338
+          "line": 368
         },
         {
           "name": "flag_of",
           "kind": "fn",
-          "line": 345
+          "line": 375
         },
         {
           "name": "view_type_of",
           "kind": "fn",
-          "line": 353
+          "line": 383
         },
         {
           "name": "display_mode_of",
           "kind": "fn",
-          "line": 362
+          "line": 392
         },
         {
           "name": "proxy_render_size_of",
           "kind": "fn",
-          "line": 373
+          "line": 403
         },
         {
           "name": "view_settings_action",
           "kind": "fn",
-          "line": 385
+          "line": 415
         },
         {
           "name": "preview_overlay_action",
           "kind": "fn",
-          "line": 453
+          "line": 483
         },
         {
           "name": "numbers_after",
           "kind": "fn",
-          "line": 508
+          "line": 538
         },
         {
           "name": "parse_sequencer_preview_action",
           "kind": "fn",
-          "line": 514
+          "line": 544
         }
       ],
       "decisions": [
         "D-15001",
-        "D-17721"
+        "D-17721",
+        "D-22222"
       ]
     },
     "crates/interface/src/media_editors/sequencer_key_bindings.rs": {
@@ -32325,7 +31917,8 @@
         "D-202",
         "D-224",
         "D-5528",
-        "D-5537"
+        "D-5537",
+        "D-6469"
       ],
       "pages": [
         "handbook/features/interface/other-editors.md"
@@ -32818,14 +32411,11 @@
       ],
       "decisions": [
         "D-3609",
-        "D-3830",
-        "D-3834",
-        "D-3933",
-        "D-3936",
         "D-4627",
         "D-4628",
         "D-5040",
-        "D-5172"
+        "D-5172",
+        "D-6668"
       ],
       "pages": [
         "handbook/features/project/data-previews.md",
@@ -32954,13 +32544,7 @@
       ],
       "decisions": [
         "D-11323",
-        "D-2607",
         "D-2622",
-        "D-2691",
-        "D-2699",
-        "D-2775",
-        "D-2826",
-        "D-3935",
         "D-4871",
         "D-800"
       ],
@@ -32998,11 +32582,6 @@
           "kind": "fn",
           "line": 70
         }
-      ],
-      "decisions": [
-        "D-2691",
-        "D-2699",
-        "D-3935"
       ],
       "pages": [
         "handbook/features/interface/node-editor.md"
@@ -33082,7 +32661,8 @@
         "D-11309",
         "D-9151",
         "D-9152",
-        "D-9153"
+        "D-9153",
+        "D-9440"
       ]
     },
     "crates/interface/src/node_editor/group_snapshot.rs": {
@@ -33126,13 +32706,8 @@
         }
       ],
       "decisions": [
-        "D-2691",
         "D-2693",
-        "D-2699",
-        "D-2775",
-        "D-2925",
-        "D-3814",
-        "D-4280"
+        "D-2925"
       ],
       "pages": [
         "handbook/features/interface/node-editor.md",
@@ -33141,18 +32716,19 @@
     },
     "crates/interface/src/node_editor/header_rows.rs": {
       "crate": "melyth-interface",
-      "lines": 569,
+      "lines": 570,
       "symbols": [
         {
           "name": "lay_out_header",
           "kind": "fn",
-          "line": 521
+          "line": 522
         }
       ],
       "decisions": [
+        "D-11352",
         "D-15102",
         "D-16740",
-        "D-21971"
+        "D-6470"
       ]
     },
     "crates/interface/src/node_editor/link_curve.rs": {
@@ -33186,15 +32762,7 @@
         }
       ],
       "decisions": [
-        "D-2607",
-        "D-2618",
         "D-2622",
-        "D-2690",
-        "D-2691",
-        "D-2699",
-        "D-2776",
-        "D-2826",
-        "D-3935",
         "D-5175"
       ],
       "pages": [
@@ -33217,6 +32785,7 @@
         }
       ],
       "decisions": [
+        "D-11309",
         "D-9442",
         "D-9446"
       ]
@@ -33288,8 +32857,7 @@
         }
       ],
       "decisions": [
-        "D-10963",
-        "D-12223"
+        "D-10963"
       ]
     },
     "crates/interface/src/node_editor/melyth_node_editor_snapshot.rs": {
@@ -33355,10 +32923,7 @@
       "decisions": [
         "D-16740",
         "D-201",
-        "D-21010",
-        "D-3623",
-        "D-3933",
-        "D-3936"
+        "D-21010"
       ],
       "pages": [
         "handbook/features/production/texture-nodes.md",
@@ -33392,8 +32957,7 @@
       ],
       "decisions": [
         "D-10963",
-        "D-11585",
-        "D-12223"
+        "D-11585"
       ]
     },
     "crates/interface/src/node_editor/melyth_node_editor_values.rs": {
@@ -33573,9 +33137,7 @@
         }
       ],
       "decisions": [
-        "D-8633",
-        "D-8634",
-        "D-8637"
+        "D-8634"
       ],
       "pages": [
         "handbook/features/production/texture-nodes.md"
@@ -33592,7 +33154,6 @@
         }
       ],
       "decisions": [
-        "D-3935",
         "D-5523"
       ]
     },
@@ -33633,15 +33194,7 @@
       ],
       "decisions": [
         "D-201",
-        "D-2607",
-        "D-2618",
         "D-2622",
-        "D-2690",
-        "D-2691",
-        "D-2699",
-        "D-2776",
-        "D-2826",
-        "D-3935",
         "D-4621",
         "D-4622",
         "D-4627",
@@ -33649,7 +33202,9 @@
         "D-5172",
         "D-5173",
         "D-5174",
-        "D-5181"
+        "D-5181",
+        "D-6668",
+        "D-6669"
       ],
       "pages": [
         "handbook/features/interface/node-editor.md"
@@ -33902,9 +33457,7 @@
         }
       ],
       "decisions": [
-        "D-2691",
-        "D-2699",
-        "D-3935"
+        "D-6472"
       ],
       "pages": [
         "handbook/features/interface/node-editor.md"
@@ -33974,9 +33527,6 @@
           "kind": "fn",
           "line": 678
         }
-      ],
-      "decisions": [
-        "D-19501"
       ]
     },
     "crates/interface/src/node_editor/node_editor_region.rs": {
@@ -34232,14 +33782,7 @@
       "decisions": [
         "D-15102",
         "D-20700",
-        "D-2607",
         "D-2622",
-        "D-2691",
-        "D-2699",
-        "D-2775",
-        "D-2826",
-        "D-2827",
-        "D-3935",
         "D-5035",
         "D-5046",
         "D-5148",
@@ -34499,7 +34042,8 @@
         "D-4871",
         "D-5172",
         "D-6667",
-        "D-6668"
+        "D-6668",
+        "D-6669"
       ]
     },
     "crates/interface/src/node_editor/node_painter.rs": {
@@ -34603,15 +34147,7 @@
         }
       ],
       "decisions": [
-        "D-2607",
-        "D-2618",
-        "D-2622",
-        "D-2690",
-        "D-2691",
-        "D-2699",
-        "D-2776",
-        "D-2826",
-        "D-3935"
+        "D-2622"
       ],
       "pages": [
         "handbook/features/interface/node-editor.md"
@@ -34771,9 +34307,6 @@
         "D-22180",
         "D-2622",
         "D-2693",
-        "D-2698",
-        "D-2776",
-        "D-3121",
         "D-5040",
         "D-5172"
       ],
@@ -34979,17 +34512,9 @@
         }
       ],
       "decisions": [
-        "D-10582",
         "D-10905",
-        "D-10906",
-        "D-2609",
         "D-2614",
-        "D-2699",
-        "D-2920",
         "D-3609",
-        "D-3835",
-        "D-3935",
-        "D-4985",
         "D-5151"
       ],
       "pages": [
@@ -35039,16 +34564,8 @@
       ],
       "decisions": [
         "D-20200",
-        "D-2607",
         "D-2622",
-        "D-2691",
-        "D-2699",
-        "D-2775",
-        "D-2826",
         "D-3609",
-        "D-3830",
-        "D-3835",
-        "D-3935",
         "D-5148",
         "D-5151",
         "D-800"
@@ -35087,7 +34604,7 @@
     },
     "crates/interface/src/node_editor/sidebar_tables.rs": {
       "crate": "melyth-interface",
-      "lines": 659,
+      "lines": 656,
       "symbols": [
         {
           "name": "NODE_TAB",
@@ -35135,59 +34652,44 @@
           "line": 30
         },
         {
-          "name": "BACKDROP_PANEL",
+          "name": "QUALITY_PANEL",
           "kind": "const",
           "line": 31
         },
         {
-          "name": "ANNOTATION_PANEL",
+          "name": "GROUP_PANEL",
           "kind": "const",
           "line": 32
         },
         {
-          "name": "QUALITY_PANEL",
+          "name": "COMPOSITOR_DEVICE_PATH",
           "kind": "const",
           "line": 33
         },
         {
-          "name": "GROUP_PANEL",
+          "name": "COMPOSITOR_PRECISION_PATH",
           "kind": "const",
           "line": 34
         },
         {
-          "name": "GROUP_ANIMATION_PANEL",
-          "kind": "const",
-          "line": 35
-        },
-        {
-          "name": "COMPOSITOR_DEVICE_PATH",
-          "kind": "const",
-          "line": 36
-        },
-        {
-          "name": "COMPOSITOR_PRECISION_PATH",
-          "kind": "const",
-          "line": 37
-        },
-        {
           "name": "SidebarContent",
           "kind": "struct",
-          "line": 129
+          "line": 126
         },
         {
           "name": "panels_closed_at_first",
           "kind": "fn",
-          "line": 617
+          "line": 614
         },
         {
           "name": "tab_is_shown",
           "kind": "fn",
-          "line": 621
+          "line": 618
         },
         {
           "name": "sidebar_content",
           "kind": "fn",
-          "line": 629
+          "line": 626
         }
       ],
       "decisions": [
@@ -35226,17 +34728,12 @@
         }
       ],
       "decisions": [
+        "D-11309",
         "D-11901",
         "D-20700",
         "D-22180",
-        "D-2691",
         "D-2693",
-        "D-2699",
-        "D-2775",
         "D-2925",
-        "D-3623",
-        "D-3814",
-        "D-4280",
         "D-5525"
       ],
       "pages": [
@@ -35285,7 +34782,6 @@
         }
       ],
       "decisions": [
-        "D-12240",
         "D-12265"
       ]
     },
@@ -35433,14 +34929,8 @@
       ],
       "decisions": [
         "D-11264",
-        "D-12240",
-        "D-12352",
         "D-12369",
-        "D-2609",
-        "D-2699",
-        "D-2920",
-        "D-3609",
-        "D-3935"
+        "D-3609"
       ],
       "pages": [
         "handbook/features/interface/node-editor.md"
@@ -35597,9 +35087,6 @@
           "kind": "fn",
           "line": 47
         }
-      ],
-      "decisions": [
-        "D-12240"
       ]
     },
     "crates/interface/src/operations/row_operation.rs": {
@@ -35768,7 +35255,6 @@
         }
       ],
       "decisions": [
-        "D-12240",
         "D-12265",
         "D-12365",
         "D-12366",
@@ -35776,7 +35262,6 @@
         "D-12636",
         "D-17143",
         "D-20800",
-        "D-21648",
         "D-22124"
       ]
     },
@@ -35873,7 +35358,6 @@
         }
       ],
       "decisions": [
-        "D-14800",
         "D-17722",
         "D-17760",
         "D-18120"
@@ -36103,7 +35587,9 @@
         "D-1190",
         "D-4315",
         "D-4767",
-        "D-5110"
+        "D-5110",
+        "D-6675",
+        "D-6677"
       ],
       "pages": [
         "handbook/features/interface/outliner-filters.md",
@@ -36346,9 +35832,6 @@
           "line": 249
         }
       ],
-      "decisions": [
-        "D-12425"
-      ],
       "pages": [
         "handbook/features/production/overrides.md"
       ]
@@ -36420,7 +35903,6 @@
         "D-5133",
         "D-546",
         "D-578",
-        "D-640",
         "D-6698",
         "D-756",
         "D-838",
@@ -36774,6 +36256,7 @@
       "decisions": [
         "D-11782",
         "D-5133",
+        "D-6472",
         "D-6672",
         "D-6676",
         "D-9111"
@@ -36827,7 +36310,6 @@
         "D-546",
         "D-5503",
         "D-578",
-        "D-640",
         "D-6673",
         "D-6674",
         "D-838",
@@ -36897,7 +36379,6 @@
         "D-1159",
         "D-11782",
         "D-11790",
-        "D-1183",
         "D-1186",
         "D-1187",
         "D-1188",
@@ -36906,18 +36387,13 @@
         "D-12376",
         "D-130",
         "D-133",
-        "D-148",
-        "D-149",
         "D-154",
-        "D-158",
         "D-16340",
         "D-168",
-        "D-171",
         "D-185",
         "D-196",
         "D-20102",
         "D-22151",
-        "D-3160",
         "D-3885",
         "D-4315",
         "D-5110",
@@ -36927,18 +36403,13 @@
         "D-546",
         "D-578",
         "D-606",
-        "D-640",
-        "D-660",
         "D-6675",
         "D-6677",
         "D-790",
         "D-800",
         "D-838",
         "D-871",
-        "D-891",
-        "D-897",
         "D-9113",
-        "D-941",
         "D-950",
         "D-960",
         "D-966"
@@ -37094,9 +36565,6 @@
           "kind": "fn",
           "line": 345
         }
-      ],
-      "decisions": [
-        "D-18912"
       ]
     },
     "crates/interface/src/outliner/outliner_menu_tables.rs": {
@@ -37130,17 +36598,12 @@
         }
       ],
       "decisions": [
-        "D-1623",
         "D-168",
         "D-4315",
         "D-4840",
         "D-4843",
-        "D-660",
         "D-765",
-        "D-861",
         "D-9118",
-        "D-947",
-        "D-955",
         "D-960",
         "D-970"
       ],
@@ -37256,7 +36719,6 @@
         }
       ],
       "decisions": [
-        "D-12425",
         "D-12429"
       ]
     },
@@ -37376,13 +36838,8 @@
         }
       ],
       "decisions": [
-        "D-1623",
         "D-168",
         "D-4315",
-        "D-660",
-        "D-861",
-        "D-947",
-        "D-955",
         "D-960"
       ],
       "pages": [
@@ -37576,9 +37033,6 @@
           "kind": "fn",
           "line": 353
         }
-      ],
-      "decisions": [
-        "D-12425"
       ]
     },
     "crates/interface/src/outliner/outliner_own_selection.rs": {
@@ -37593,8 +37047,6 @@
       ],
       "decisions": [
         "D-11790",
-        "D-12413",
-        "D-19800",
         "D-7047"
       ]
     },
@@ -37735,7 +37187,8 @@
       ],
       "decisions": [
         "D-12321",
-        "D-12369"
+        "D-12369",
+        "D-6675"
       ]
     },
     "crates/interface/src/outliner/outliner_part_tree.rs": {
@@ -37743,8 +37196,7 @@
       "lines": 30,
       "symbols": [],
       "decisions": [
-        "D-16340",
-        "D-16940"
+        "D-16340"
       ]
     },
     "crates/interface/src/outliner/outliner_pick.rs": {
@@ -37808,30 +37260,22 @@
         "D-1122",
         "D-1165",
         "D-11782",
-        "D-1183",
         "D-1186",
         "D-1187",
         "D-1188",
         "D-130",
         "D-133",
-        "D-149",
-        "D-1624",
         "D-168",
         "D-185",
         "D-196",
         "D-20102",
-        "D-3160",
         "D-3885",
         "D-4315",
         "D-606",
-        "D-640",
-        "D-660",
+        "D-6698",
         "D-710",
         "D-790",
         "D-800",
-        "D-891",
-        "D-897",
-        "D-941",
         "D-950",
         "D-960"
       ],
@@ -37945,9 +37389,6 @@
           "kind": "fn",
           "line": 217
         }
-      ],
-      "decisions": [
-        "D-12425"
       ],
       "pages": [
         "handbook/features/production/overrides.md"
@@ -38234,8 +37675,6 @@
         "D-12321",
         "D-12371",
         "D-133",
-        "D-148",
-        "D-149",
         "D-154",
         "D-16340",
         "D-168",
@@ -38252,9 +37691,6 @@
         "D-800",
         "D-838",
         "D-871",
-        "D-891",
-        "D-897",
-        "D-941",
         "D-950",
         "D-960",
         "D-966"
@@ -38402,9 +37838,6 @@
           "kind": "fn",
           "line": 335
         }
-      ],
-      "decisions": [
-        "D-12425"
       ]
     },
     "crates/interface/src/outliner/outliner_row_value.rs": {
@@ -38742,9 +38175,6 @@
           "line": 66
         }
       ],
-      "decisions": [
-        "D-158"
-      ],
       "pages": [
         "handbook/features/project/orphan-data.md"
       ]
@@ -38795,7 +38225,6 @@
         }
       ],
       "decisions": [
-        "D-11933",
         "D-5151"
       ]
     },
@@ -38810,7 +38239,6 @@
         }
       ],
       "decisions": [
-        "D-11933",
         "D-5151"
       ]
     },
@@ -38832,7 +38260,7 @@
     },
     "crates/interface/src/panels/condition_clause.rs": {
       "crate": "melyth-interface",
-      "lines": 483,
+      "lines": 522,
       "symbols": [
         {
           "name": "Ordering",
@@ -38867,37 +38295,42 @@
         {
           "name": "Bound::total",
           "kind": "method",
-          "line": 102
+          "line": 117
         },
         {
           "name": "ClauseTest",
           "kind": "enum",
-          "line": 115
+          "line": 130
         },
         {
           "name": "ConditionClause",
           "kind": "struct",
-          "line": 129
+          "line": 144
+        },
+        {
+          "name": "ConditionClause::rooted",
+          "kind": "method",
+          "line": 102
         },
         {
           "name": "read_only_path",
           "kind": "fn",
-          "line": 185
+          "line": 224
         },
         {
           "name": "parsed_clause",
           "kind": "fn",
-          "line": 189
+          "line": 228
         },
         {
           "name": "is_clause_met",
           "kind": "fn",
-          "line": 270
+          "line": 309
         },
         {
           "name": "is_polled_clause_met",
           "kind": "fn",
-          "line": 316
+          "line": 355
         }
       ],
       "decisions": [
@@ -38909,7 +38342,7 @@
     },
     "crates/interface/src/panels/content_panels.rs": {
       "crate": "melyth-interface",
-      "lines": 644,
+      "lines": 737,
       "symbols": [
         {
           "name": "panels_with_content",
@@ -38919,7 +38352,7 @@
         {
           "name": "rooted_row_path",
           "kind": "fn",
-          "line": 95
+          "line": 99
         }
       ],
       "decisions": [
@@ -38931,30 +38364,23 @@
         "D-1124",
         "D-1127",
         "D-1131",
-        "D-1174",
-        "D-1179",
         "D-1181",
         "D-1182",
-        "D-1185",
+        "D-1215",
         "D-13307",
         "D-13312",
         "D-135",
-        "D-147",
-        "D-149",
         "D-1529",
-        "D-153",
         "D-154",
         "D-16000",
-        "D-171",
         "D-172",
         "D-1860",
         "D-1863",
-        "D-1905",
         "D-198",
-        "D-2054",
         "D-210",
         "D-212",
         "D-2219",
+        "D-22236",
         "D-2247",
         "D-2328",
         "D-235",
@@ -38963,7 +38389,6 @@
         "D-3324",
         "D-3385",
         "D-3386",
-        "D-3840",
         "D-3908",
         "D-4156",
         "D-4683",
@@ -38971,6 +38396,7 @@
         "D-5079",
         "D-5131",
         "D-606",
+        "D-6650",
         "D-696",
         "D-705",
         "D-7080",
@@ -39020,6 +38446,9 @@
           "kind": "fn",
           "line": 19
         }
+      ],
+      "decisions": [
+        "D-6148"
       ],
       "pages": [
         "handbook/features/render/path-tracer-cpu-device.md"
@@ -39126,13 +38555,12 @@
         }
       ],
       "decisions": [
-        "D-12209",
-        "D-21728"
+        "D-12209"
       ]
     },
     "crates/interface/src/panels/header_bars.rs": {
       "crate": "melyth-interface",
-      "lines": 583,
+      "lines": 578,
       "symbols": [
         {
           "name": "DRAWN_LABEL_KEY",
@@ -39210,88 +38638,77 @@
           "line": 263
         },
         {
-          "name": "EDITOR_TYPE_WIDTH_POINTS",
-          "kind": "const",
-          "line": 490
-        },
-        {
           "name": "operation_row",
           "kind": "fn",
-          "line": 492
+          "line": 491
         },
         {
           "name": "control_row",
           "kind": "fn",
-          "line": 496
+          "line": 495
         },
         {
           "name": "collapsed_menus_row",
           "kind": "fn",
-          "line": 500
+          "line": 499
         },
         {
           "name": "editor_type_row",
           "kind": "fn",
-          "line": 506
+          "line": 505
         },
         {
           "name": "menu_row",
           "kind": "fn",
-          "line": 513
+          "line": 512
         },
         {
           "name": "property_row",
           "kind": "fn",
-          "line": 517
+          "line": 516
         },
         {
           "name": "toggle_row",
           "kind": "fn",
-          "line": 527
+          "line": 526
         },
         {
           "name": "choice_menu_row",
           "kind": "fn",
-          "line": 531
+          "line": 530
         },
         {
           "name": "text_row",
           "kind": "fn",
-          "line": 535
+          "line": 534
         },
         {
           "name": "tooltip_row",
           "kind": "fn",
-          "line": 539
+          "line": 538
         },
         {
           "name": "presented_row",
           "kind": "fn",
-          "line": 543
-        },
-        {
-          "name": "gap_row",
-          "kind": "fn",
-          "line": 547
+          "line": 542
         },
         {
           "name": "aligned_row",
           "kind": "fn",
-          "line": 551
+          "line": 546
         },
         {
           "name": "enabled_row",
           "kind": "fn",
-          "line": 555
+          "line": 550
         }
       ],
       "decisions": [
-        "D-21648",
-        "D-21971",
         "D-22123",
         "D-22137",
         "D-22154",
-        "D-22163"
+        "D-22163",
+        "D-22221"
       ]
     },
     "crates/interface/src/panels/header_menu.rs": {
@@ -39653,10 +39070,6 @@
         }
       ],
       "decisions": [
-        "D-2067",
-        "D-2762",
-        "D-2775",
-        "D-4068",
         "D-5028"
       ],
       "pages": [
@@ -39782,7 +39195,6 @@
         }
       ],
       "decisions": [
-        "D-2775",
         "D-4683"
       ],
       "pages": [
@@ -39867,10 +39279,7 @@
         }
       ],
       "decisions": [
-        "D-2611",
-        "D-2618",
         "D-2693",
-        "D-2912",
         "D-5038"
       ],
       "pages": [
@@ -40038,7 +39447,6 @@
         }
       ],
       "decisions": [
-        "D-12239",
         "D-18491",
         "D-5008"
       ]
@@ -40115,8 +39523,6 @@
         }
       ],
       "decisions": [
-        "D-12239",
-        "D-12240",
         "D-12365",
         "D-12366",
         "D-12370",
@@ -40134,13 +39540,12 @@
         }
       ],
       "decisions": [
-        "D-10928",
-        "D-12239"
+        "D-10928"
       ]
     },
     "crates/interface/src/panels/panel_state_context.rs": {
       "crate": "melyth-interface",
-      "lines": 557,
+      "lines": 582,
       "symbols": [
         {
           "name": "ListedStates",
@@ -40150,12 +39555,12 @@
         {
           "name": "PreparedSubject",
           "kind": "struct",
-          "line": 113
+          "line": 131
         },
         {
           "name": "PreparedStateClause",
           "kind": "enum",
-          "line": 119
+          "line": 137
         },
         {
           "name": "PreparedStateClause::of",
@@ -40165,58 +39570,59 @@
         {
           "name": "PanelStateContext",
           "kind": "struct",
-          "line": 142
+          "line": 160
         },
         {
           "name": "state_name_of",
           "kind": "fn",
-          "line": 178
+          "line": 213
         },
         {
           "name": "PanelStateContext::of_recorded",
           "kind": "method",
-          "line": 309
+          "line": 344
         },
         {
           "name": "PanelStateContext::with_view_states",
           "kind": "method",
-          "line": 323
+          "line": 358
         },
         {
           "name": "PanelStateContext::with_subject",
           "kind": "method",
-          "line": 329
+          "line": 364
         },
         {
           "name": "PanelStateContext::with_developer_extras",
           "kind": "method",
-          "line": 335
+          "line": 370
         },
         {
           "name": "PanelStateContext::with_cycles_debug",
           "kind": "method",
-          "line": 341
+          "line": 376
         },
         {
           "name": "PanelStateContext::subject",
           "kind": "method",
-          "line": 347
+          "line": 382
         },
         {
           "name": "PanelStateContext::clause_holds",
           "kind": "method",
-          "line": 351
+          "line": 386
         },
         {
           "name": "PanelStateContext::prepared_clause_holds",
           "kind": "method",
-          "line": 355
+          "line": 390
         }
       ],
       "decisions": [
         "D-12207",
         "D-12208",
         "D-13309",
+        "D-22231",
         "D-6006",
         "D-747"
       ]
@@ -40237,52 +39643,52 @@
     },
     "crates/interface/src/panels/panel_tables.rs": {
       "crate": "melyth-interface",
-      "lines": 865,
+      "lines": 906,
       "symbols": [
         {
           "name": "prepare_panel_tables",
           "kind": "fn",
-          "line": 80
+          "line": 96
         },
         {
           "name": "panel_table_sources",
           "kind": "fn",
-          "line": 90
+          "line": 108
         },
         {
           "name": "is_workspace_panel",
           "kind": "fn",
-          "line": 145
+          "line": 163
         },
         {
           "name": "panels_of_tab",
           "kind": "fn",
-          "line": 151
+          "line": 187
+        },
+        {
+          "name": "panel_of_tab",
+          "kind": "fn",
+          "line": 193
         },
         {
           "name": "tab_of_panel",
           "kind": "fn",
-          "line": 174
-        },
-        {
-          "name": "panel",
-          "kind": "fn",
-          "line": 178
+          "line": 199
         },
         {
           "name": "panel_subject_condition",
           "kind": "fn",
-          "line": 371
+          "line": 403
         },
         {
           "name": "optional_text",
           "kind": "fn",
-          "line": 611
+          "line": 647
         },
         {
           "name": "unescaped_field",
           "kind": "fn",
-          "line": 842
+          "line": 883
         }
       ],
       "decisions": [
@@ -40300,8 +39706,8 @@
         "D-1193",
         "D-12207",
         "D-12209",
+        "D-1231",
         "D-12429",
-        "D-12631",
         "D-12635",
         "D-12636",
         "D-12932",
@@ -40319,26 +39725,23 @@
         "D-210",
         "D-212",
         "D-216",
-        "D-21646",
-        "D-21648",
-        "D-21971",
         "D-22156",
         "D-22163",
         "D-22181",
         "D-222",
+        "D-22221",
+        "D-22231",
         "D-234",
         "D-3323",
         "D-3387",
         "D-4683",
         "D-6041",
-        "D-646",
         "D-650",
         "D-6522",
         "D-696",
         "D-7080",
         "D-846",
-        "D-848",
-        "D-9801"
+        "D-848"
       ],
       "pages": [
         "handbook/features/interface/properties-panels.md",
@@ -40349,17 +39752,17 @@
     },
     "crates/interface/src/panels/physics_add_grid.rs": {
       "crate": "melyth-interface",
-      "lines": 249,
+      "lines": 263,
       "symbols": [
         {
           "name": "rigid_body_world_button",
           "kind": "fn",
-          "line": 20
+          "line": 26
         },
         {
           "name": "physics_add_grid",
           "kind": "fn",
-          "line": 64
+          "line": 72
         }
       ],
       "decisions": [
@@ -40625,7 +40028,7 @@
     },
     "crates/interface/src/panels/property_definitions.rs": {
       "crate": "melyth-interface",
-      "lines": 260,
+      "lines": 258,
       "symbols": [
         {
           "name": "PanelPropertyDefinition",
@@ -40640,23 +40043,21 @@
         {
           "name": "property_definition",
           "kind": "fn",
-          "line": 47
+          "line": 45
         },
         {
           "name": "definitions_of_owner",
           "kind": "fn",
-          "line": 55
+          "line": 53
         },
         {
           "name": "display_unit_token",
           "kind": "fn",
-          "line": 164
+          "line": 162
         }
       ],
       "decisions": [
-        "D-5164",
-        "D-5718",
-        "D-6506"
+        "D-5164"
       ]
     },
     "crates/interface/src/panels/recorded_tables.rs": {
@@ -40763,7 +40164,6 @@
       "decisions": [
         "D-17141",
         "D-3148",
-        "D-3732",
         "D-4077",
         "D-4078"
       ]
@@ -40953,7 +40353,7 @@
     },
     "crates/interface/src/panels/shown_condition.rs": {
       "crate": "melyth-interface",
-      "lines": 175,
+      "lines": 275,
       "symbols": [
         {
           "name": "Condition",
@@ -40971,40 +40371,51 @@
           "line": 54
         },
         {
-          "name": "Condition::source",
+          "name": "Condition::joined",
           "kind": "method",
           "line": 69
         },
         {
+          "name": "Condition::rooted",
+          "kind": "method",
+          "line": 88
+        },
+        {
+          "name": "Condition::source",
+          "kind": "method",
+          "line": 122
+        },
+        {
           "name": "Condition::read_paths",
           "kind": "method",
-          "line": 73
+          "line": 126
         },
         {
           "name": "Condition::is_met",
           "kind": "method",
-          "line": 77
+          "line": 130
         },
         {
           "name": "Condition::unsupplied_reads",
           "kind": "method",
-          "line": 86
+          "line": 139
         },
         {
           "name": "condition_paths",
           "kind": "fn",
-          "line": 91
+          "line": 144
         },
         {
           "name": "is_condition_met",
           "kind": "fn",
-          "line": 95
+          "line": 148
         }
       ],
       "decisions": [
-        "D-12239",
         "D-12641",
         "D-13309",
+        "D-22231",
+        "D-22236",
         "D-5487"
       ],
       "pages": [
@@ -41170,12 +40581,7 @@
         "D-135",
         "D-154",
         "D-16000",
-        "D-171",
         "D-172",
-        "D-2067",
-        "D-2099",
-        "D-2760",
-        "D-3036",
         "D-6522",
         "D-87",
         "D-890",
@@ -41311,11 +40717,8 @@
       ],
       "decisions": [
         "D-22127",
-        "D-2775",
         "D-3323",
         "D-3324",
-        "D-3931",
-        "D-3933",
         "D-6041"
       ],
       "pages": [
@@ -41340,7 +40743,8 @@
         }
       ],
       "decisions": [
-        "D-11787"
+        "D-11787",
+        "D-6650"
       ]
     },
     "crates/interface/src/popup.rs": {
@@ -41414,6 +40818,7 @@
         }
       ],
       "decisions": [
+        "D-11310",
         "D-5127",
         "D-833"
       ]
@@ -41601,7 +41006,8 @@
         }
       ],
       "decisions": [
-        "D-4876"
+        "D-4876",
+        "D-4984"
       ]
     },
     "crates/interface/src/popup/colour_picker_region.rs": {
@@ -42387,6 +41793,7 @@
         "D-6633",
         "D-6634",
         "D-6635",
+        "D-6636",
         "D-6637",
         "D-6638",
         "D-6699"
@@ -42454,7 +41861,8 @@
         "D-4876",
         "D-5199",
         "D-5210",
-        "D-5250"
+        "D-5250",
+        "D-6633"
       ]
     },
     "crates/interface/src/popup/menu_motion_towards.rs": {
@@ -42501,6 +41909,10 @@
           "kind": "method",
           "line": 53
         }
+      ],
+      "decisions": [
+        "D-6471",
+        "D-6638"
       ]
     },
     "crates/interface/src/popup/menu_row_places.rs": {
@@ -42607,6 +42019,9 @@
           "kind": "method",
           "line": 146
         }
+      ],
+      "decisions": [
+        "D-6633"
       ]
     },
     "crates/interface/src/popup/pie_menu_region.rs": {
@@ -43130,7 +42545,6 @@
         "D-11485",
         "D-11512",
         "D-11580",
-        "D-12435",
         "D-4847",
         "D-5078",
         "D-5113",
@@ -43397,7 +42811,8 @@
         "D-4847",
         "D-4966",
         "D-5157",
-        "D-5250"
+        "D-5250",
+        "D-6633"
       ]
     },
     "crates/interface/src/popup/popup_region.rs": {
@@ -43475,7 +42890,9 @@
         "D-4847",
         "D-5113",
         "D-5146",
-        "D-5204"
+        "D-5204",
+        "D-6601",
+        "D-6638"
       ],
       "pages": [
         "handbook/features/interface/tooltips.md"
@@ -43807,7 +43224,9 @@
         "D-5105",
         "D-5106",
         "D-5157",
-        "D-5204"
+        "D-5204",
+        "D-6633",
+        "D-6638"
       ],
       "pages": [
         "handbook/features/interface/tooltips.md"
@@ -44678,9 +44097,6 @@
           "kind": "method",
           "line": 30
         }
-      ],
-      "decisions": [
-        "D-14800"
       ]
     },
     "crates/interface/src/reference_editor/melyth_reference_editor_snapshot.rs": {
@@ -44752,9 +44168,6 @@
           "kind": "fn",
           "line": 265
         }
-      ],
-      "decisions": [
-        "D-21773"
       ]
     },
     "crates/interface/src/reference_editor/reference_area_request.rs": {
@@ -44807,11 +44220,7 @@
         }
       ],
       "decisions": [
-        "D-114",
         "D-126",
-        "D-142",
-        "D-143",
-        "D-144",
         "D-21781",
         "D-21782",
         "D-87",
@@ -44865,12 +44274,8 @@
         }
       ],
       "decisions": [
-        "D-114",
         "D-126",
         "D-134",
-        "D-142",
-        "D-143",
-        "D-144",
         "D-88",
         "D-89",
         "D-90",
@@ -45224,6 +44629,7 @@
         "D-138",
         "D-18120",
         "D-5133",
+        "D-6472",
         "D-671",
         "D-87"
       ],
@@ -45252,9 +44658,6 @@
           "kind": "method",
           "line": 13
         }
-      ],
-      "decisions": [
-        "D-12415"
       ]
     },
     "crates/interface/src/reference_editor/reference_header_rows.rs": {
@@ -45484,16 +44887,12 @@
       ],
       "decisions": [
         "D-1110",
-        "D-114",
         "D-12370",
         "D-126",
         "D-12645",
         "D-130",
         "D-133",
         "D-134",
-        "D-142",
-        "D-143",
-        "D-144",
         "D-18120",
         "D-87",
         "D-88",
@@ -45533,7 +44932,6 @@
       "decisions": [
         "D-12370",
         "D-12645",
-        "D-21773",
         "D-21781",
         "D-21782",
         "D-22167"
@@ -46108,7 +45506,6 @@
       ],
       "decisions": [
         "D-12433",
-        "D-16900",
         "D-20450",
         "D-6150"
       ],
@@ -46468,12 +45865,6 @@
           "line": 195
         }
       ],
-      "decisions": [
-        "D-2008",
-        "D-2762",
-        "D-2775",
-        "D-4068"
-      ],
       "pages": [
         "handbook/features/interface/viewport-preferences.md",
         "handbook/features/project/cache-files.md",
@@ -46504,10 +45895,7 @@
       ],
       "decisions": [
         "D-11555",
-        "D-2611",
-        "D-2618",
-        "D-2693",
-        "D-2912"
+        "D-2693"
       ],
       "pages": [
         "handbook/features/interface/node-editor.md"
@@ -46680,15 +46068,16 @@
     },
     "crates/interface/src/region/melyth_region_physics_content.rs": {
       "crate": "melyth-interface",
-      "lines": 217,
+      "lines": 228,
       "symbols": [
         {
           "name": "add_physics_content",
           "kind": "fn",
-          "line": 50
+          "line": 53
         }
       ],
       "decisions": [
+        "D-22236",
         "D-6512",
         "D-7083"
       ]
@@ -46778,10 +46167,6 @@
           "kind": "fn",
           "line": 52
         }
-      ],
-      "decisions": [
-        "D-3931",
-        "D-3933"
       ],
       "pages": [
         "handbook/features/project/data-previews.md",
@@ -46902,9 +46287,7 @@
         }
       ],
       "decisions": [
-        "D-11555",
-        "D-2008",
-        "D-2775"
+        "D-11555"
       ],
       "pages": [
         "handbook/features/interface/node-editor.md",
@@ -47049,9 +46432,6 @@
           "kind": "method",
           "line": 43
         }
-      ],
-      "decisions": [
-        "D-12381"
       ]
     },
     "crates/interface/src/region/path_key_quoting.rs": {
@@ -47287,6 +46667,7 @@
         "D-1105",
         "D-1126",
         "D-1127",
+        "D-11298",
         "D-1133",
         "D-1136",
         "D-11785",
@@ -47311,6 +46692,7 @@
         "D-5147",
         "D-5216",
         "D-5881",
+        "D-6649",
         "D-747",
         "D-910",
         "D-922",
@@ -47330,7 +46712,7 @@
     },
     "crates/interface/src/region/properties_header.rs": {
       "crate": "melyth-interface",
-      "lines": 243,
+      "lines": 253,
       "symbols": [
         {
           "name": "SEARCH_CONTROL_ID",
@@ -47924,9 +47306,9 @@
         }
       ],
       "decisions": [
+        "D-11298",
         "D-11436",
-        "D-21007",
-        "D-21707"
+        "D-21007"
       ]
     },
     "crates/interface/src/region/property_press.rs": {
@@ -47984,8 +47366,6 @@
       "decisions": [
         "D-11555",
         "D-1182",
-        "D-3730",
-        "D-3775",
         "D-5080"
       ],
       "pages": [
@@ -48056,7 +47436,6 @@
         "D-4870",
         "D-5080",
         "D-5100",
-        "D-646",
         "D-650",
         "D-6520",
         "D-696",
@@ -48235,7 +47614,6 @@
       ],
       "decisions": [
         "D-11708",
-        "D-3931",
         "D-5014",
         "D-5018",
         "D-5019",
@@ -48750,9 +48128,6 @@
           "kind": "fn",
           "line": 25
         }
-      ],
-      "decisions": [
-        "D-11713"
       ]
     },
     "crates/interface/src/render_interface_region/retained_window.rs": {
@@ -48866,7 +48241,6 @@
         }
       ],
       "decisions": [
-        "D-11713",
         "D-12313",
         "D-12580",
         "D-21905",
@@ -49003,6 +48377,7 @@
         }
       ],
       "decisions": [
+        "D-11378",
         "D-11563",
         "D-5048",
         "D-5216",
@@ -49149,7 +48524,7 @@
       "decisions": [
         "D-11457",
         "D-11706",
-        "D-11709",
+        "D-6472",
         "D-7030"
       ]
     },
@@ -49352,9 +48727,6 @@
           "kind": "fn",
           "line": 30
         }
-      ],
-      "decisions": [
-        "D-12380"
       ]
     },
     "crates/interface/src/screen/corner_drag.rs": {
@@ -49521,8 +48893,7 @@
         }
       ],
       "decisions": [
-        "D-12358",
-        "D-12910"
+        "D-12358"
       ]
     },
     "crates/interface/src/screen/eyedropper_input.rs": {
@@ -49775,12 +49146,14 @@
         }
       ],
       "decisions": [
+        "D-10107",
         "D-1015",
         "D-1109",
         "D-1132",
         "D-1133",
         "D-1134",
         "D-1135",
+        "D-11378",
         "D-1141",
         "D-11419",
         "D-11447",
@@ -49993,8 +49366,7 @@
         }
       ],
       "decisions": [
-        "D-21642",
-        "D-21650"
+        "D-21642"
       ]
     },
     "crates/interface/src/screen/interface_screen/screen_painting.rs": {
@@ -50047,6 +49419,7 @@
         "D-11492",
         "D-11493",
         "D-11494",
+        "D-11544",
         "D-11727",
         "D-12313",
         "D-12357",
@@ -50382,9 +49755,7 @@
         }
       ],
       "decisions": [
-        "D-12380",
-        "D-19301",
-        "D-20654"
+        "D-19301"
       ]
     },
     "crates/interface/src/screen/melyth_screen_menus.rs": {
@@ -50424,6 +49795,7 @@
       ],
       "decisions": [
         "D-11435",
+        "D-11560",
         "D-20753",
         "D-21005",
         "D-21641",
@@ -50660,10 +50032,6 @@
           "kind": "fn",
           "line": 83
         }
-      ],
-      "decisions": [
-        "D-12971",
-        "D-19801"
       ]
     },
     "crates/interface/src/screen/melyth_screen_tree.rs": {
@@ -50887,8 +50255,7 @@
       ],
       "decisions": [
         "D-12313",
-        "D-12357",
-        "D-12430"
+        "D-12357"
       ]
     },
     "crates/interface/src/screen/paint_tally.rs": {
@@ -50925,9 +50292,6 @@
           "kind": "method",
           "line": 41
         }
-      ],
-      "decisions": [
-        "D-11462"
       ]
     },
     "crates/interface/src/screen/part_region.rs": {
@@ -51256,8 +50620,6 @@
         "D-12358",
         "D-12360",
         "D-12404",
-        "D-12521",
-        "D-12522",
         "D-13301"
       ]
     },
@@ -51880,6 +51242,7 @@
         }
       ],
       "decisions": [
+        "D-11378",
         "D-11706",
         "D-11908",
         "D-12313",
@@ -52093,7 +51456,6 @@
         "D-192",
         "D-1931",
         "D-205",
-        "D-21650",
         "D-21903",
         "D-234",
         "D-790",
@@ -52425,6 +51787,7 @@
         }
       ],
       "decisions": [
+        "D-11378",
         "D-11905",
         "D-12313",
         "D-13305",
@@ -52723,8 +52086,7 @@
         }
       ],
       "decisions": [
-        "D-20751",
-        "D-21631"
+        "D-20751"
       ]
     },
     "crates/interface/src/screen/window_tree.rs": {
@@ -52807,7 +52169,10 @@
     "crates/interface/src/text_editors.rs": {
       "crate": "melyth-interface",
       "lines": 27,
-      "symbols": []
+      "symbols": [],
+      "decisions": [
+        "D-6687"
+      ]
     },
     "crates/interface/src/text_editors/char_advances.rs": {
       "crate": "melyth-interface",
@@ -52984,6 +52349,7 @@
         "D-12322",
         "D-5534",
         "D-6685",
+        "D-6687",
         "D-7221"
       ]
     },
@@ -53140,7 +52506,8 @@
       "decisions": [
         "D-12371",
         "D-22155",
-        "D-5148"
+        "D-5148",
+        "D-6472"
       ]
     },
     "crates/interface/src/text_editors/editor_painter.rs": {
@@ -53424,9 +52791,9 @@
         "D-1081",
         "D-12322",
         "D-200",
-        "D-345",
         "D-5529",
-        "D-6686"
+        "D-6686",
+        "D-6687"
       ],
       "pages": [
         "handbook/features/interface/other-editors.md",
@@ -53736,7 +53103,6 @@
         }
       ],
       "decisions": [
-        "D-12352",
         "D-7870",
         "D-7875"
       ]
@@ -54019,7 +53385,10 @@
         }
       ],
       "decisions": [
+        "D-11352",
         "D-12322",
+        "D-7043",
+        "D-7045",
         "D-7221",
         "D-7231",
         "D-7870",
@@ -54133,6 +53502,7 @@
       ],
       "decisions": [
         "D-12325",
+        "D-7043",
         "D-7221",
         "D-7876"
       ]
@@ -54417,6 +53787,7 @@
         }
       ],
       "decisions": [
+        "D-11310",
         "D-7231"
       ]
     },
@@ -54601,9 +53972,6 @@
           "kind": "method",
           "line": 9
         }
-      ],
-      "decisions": [
-        "D-12415"
       ]
     },
     "crates/interface/src/timeline.rs": {
@@ -54657,6 +54025,7 @@
       "decisions": [
         "D-11781",
         "D-11789",
+        "D-6469",
         "D-6680"
       ]
     },
@@ -55290,7 +54659,8 @@
         "D-11788",
         "D-12429",
         "D-20753",
-        "D-223"
+        "D-223",
+        "D-6470"
       ]
     },
     "crates/interface/src/timeline/timeline_painter.rs": {
@@ -55369,8 +54739,7 @@
       "lines": 30,
       "symbols": [],
       "decisions": [
-        "D-16320",
-        "D-16940"
+        "D-16320"
       ]
     },
     "crates/interface/src/timeline/timeline_reads.rs": {
@@ -55527,7 +54896,6 @@
         }
       ],
       "decisions": [
-        "D-12345",
         "D-20753",
         "D-5170",
         "D-5171"
@@ -55641,7 +55009,6 @@
         "D-11449",
         "D-11502",
         "D-1166",
-        "D-11709",
         "D-12375",
         "D-129",
         "D-1352",
@@ -55892,9 +55259,9 @@
       ],
       "decisions": [
         "D-11516",
-        "D-11709",
         "D-1627",
-        "D-3887"
+        "D-3887",
+        "D-6681"
       ]
     },
     "crates/interface/src/top_bar/top_bar_painter.rs": {
@@ -55983,7 +55350,6 @@
         }
       ],
       "decisions": [
-        "D-11709",
         "D-12329",
         "D-12375",
         "D-19207"
@@ -56085,12 +55451,12 @@
       ],
       "decisions": [
         "D-11537",
-        "D-11709",
         "D-12329",
         "D-16380",
         "D-21013",
         "D-21636",
-        "D-5016"
+        "D-5016",
+        "D-6681"
       ]
     },
     "crates/interface/src/top_bar/top_bar_shown_reads.rs": {
@@ -56349,7 +55715,6 @@
       ],
       "decisions": [
         "D-11962",
-        "D-12430",
         "D-12604",
         "D-21626"
       ]
@@ -56577,10 +55942,6 @@
           "kind": "const",
           "line": 81
         }
-      ],
-      "decisions": [
-        "D-12352",
-        "D-16940"
       ]
     },
     "crates/interface/src/tree/node_rect.rs": {
@@ -57036,8 +56397,7 @@
         }
       ],
       "decisions": [
-        "D-12204",
-        "D-12240"
+        "D-12204"
       ]
     },
     "crates/interface/src/tree/section_cuts.rs": {
@@ -57244,9 +56604,7 @@
         }
       ],
       "decisions": [
-        "D-11962",
-        "D-12381",
-        "D-12430"
+        "D-11962"
       ]
     },
     "crates/interface/src/tree/tree_layout.rs": {
@@ -57308,9 +56666,6 @@
           "kind": "struct",
           "line": 4
         }
-      ],
-      "decisions": [
-        "D-12415"
       ]
     },
     "crates/interface/src/view_state.rs": {
@@ -57370,9 +56725,6 @@
           "kind": "method",
           "line": 95
         }
-      ],
-      "decisions": [
-        "D-12233"
       ]
     },
     "crates/interface/src/view_state/asset_browser_view_state.rs": {
@@ -57646,8 +56998,7 @@
       ],
       "decisions": [
         "D-12950",
-        "D-12951",
-        "D-20452"
+        "D-12951"
       ]
     },
     "crates/interface/src/view_state/hosted_popover.rs": {
@@ -57685,9 +57036,6 @@
           "kind": "method",
           "line": 28
         }
-      ],
-      "decisions": [
-        "D-14801"
       ]
     },
     "crates/interface/src/view_state/l16_guided_workflow.rs": {
@@ -57721,7 +57069,6 @@
         }
       ],
       "decisions": [
-        "D-14805",
         "D-18120"
       ]
     },
@@ -57751,9 +57098,7 @@
         }
       ],
       "decisions": [
-        "D-17820",
-        "D-21703",
-        "D-21761"
+        "D-17820"
       ]
     },
     "crates/interface/src/view_state/melyth_file_select.rs": {
@@ -57802,8 +57147,7 @@
         }
       ],
       "decisions": [
-        "D-5136",
-        "D-8090"
+        "D-5136"
       ]
     },
     "crates/interface/src/view_state/melyth_screen_hosts.rs": {
@@ -57960,8 +57304,7 @@
         }
       ],
       "decisions": [
-        "D-11785",
-        "D-6688"
+        "D-11785"
       ]
     },
     "crates/interface/src/view_state/region_entry.rs": {
@@ -58156,9 +57499,6 @@
           "line": 19
         }
       ],
-      "decisions": [
-        "D-2008"
-      ],
       "pages": [
         "handbook/features/project/curve-objects.md"
       ]
@@ -58174,8 +57514,7 @@
         }
       ],
       "decisions": [
-        "D-131",
-        "D-2795"
+        "D-131"
       ]
     },
     "crates/interface/src/viewport_chrome/blender_tool_tables.rs": {
@@ -58747,10 +58086,6 @@
         "D-12378",
         "D-17820",
         "D-18494",
-        "D-20155",
-        "D-20654",
-        "D-21739",
-        "D-21761",
         "D-5095"
       ]
     },
@@ -58791,14 +58126,12 @@
       ],
       "decisions": [
         "D-1119",
+        "D-11310",
         "D-1167",
-        "D-1203",
         "D-131",
         "D-139",
         "D-1858",
         "D-194",
-        "D-20453",
-        "D-21761",
         "D-249",
         "D-5095"
       ],
@@ -58998,7 +58331,6 @@
         "D-5120",
         "D-5123",
         "D-5139",
-        "D-636",
         "D-680"
       ],
       "pages": [
@@ -59128,8 +58460,7 @@
       "decisions": [
         "D-15000",
         "D-17720",
-        "D-18461",
-        "D-20500"
+        "D-18461"
       ]
     },
     "crates/interface/src/viewport_chrome/chrome_panels.rs": {
@@ -59223,11 +58554,12 @@
         }
       ],
       "decisions": [
-        "D-1017",
         "D-1126",
         "D-1127",
         "D-1145",
         "D-1171",
+        "D-1209",
+        "D-1238",
         "D-1258",
         "D-132",
         "D-173",
@@ -59496,15 +58828,14 @@
         "D-1117",
         "D-1133",
         "D-11788",
+        "D-1219",
         "D-12368",
         "D-131",
         "D-136",
         "D-169",
         "D-173",
-        "D-1844",
         "D-186",
         "D-1900",
-        "D-1916",
         "D-199",
         "D-21627",
         "D-22122",
@@ -59512,18 +58843,9 @@
         "D-234",
         "D-2612",
         "D-2763",
-        "D-3167",
         "D-3369",
-        "D-3808",
-        "D-3836",
-        "D-3847",
         "D-3857",
         "D-3888",
-        "D-3935",
-        "D-3991",
-        "D-4004",
-        "D-4051",
-        "D-4162",
         "D-5029",
         "D-5052",
         "D-5055",
@@ -59538,6 +58860,8 @@
         "D-5504",
         "D-5880",
         "D-5922",
+        "D-6472",
+        "D-6643",
         "D-6679"
       ],
       "pages": [
@@ -59568,7 +58892,8 @@
       "decisions": [
         "D-12368",
         "D-22122",
-        "D-5052"
+        "D-5052",
+        "D-6643"
       ]
     },
     "crates/interface/src/viewport_chrome/header_table_layouts.rs": {
@@ -59609,16 +58934,13 @@
         "D-12368",
         "D-1255",
         "D-1262",
-        "D-1785",
-        "D-1787",
         "D-22122",
         "D-225",
-        "D-308",
         "D-5029",
         "D-5052",
+        "D-6643",
         "D-847",
-        "D-860",
-        "D-956"
+        "D-860"
       ],
       "pages": [
         "handbook/features/viewport/pivot-point.md",
@@ -59820,20 +59142,6 @@
         }
       ],
       "decisions": [
-        "D-20155",
-        "D-20452",
-        "D-21351",
-        "D-21353",
-        "D-21702",
-        "D-21706",
-        "D-21719",
-        "D-21724",
-        "D-21725",
-        "D-21754",
-        "D-21757",
-        "D-21764",
-        "D-21768",
-        "D-21769",
         "D-21777"
       ],
       "pages": [
@@ -59875,11 +59183,6 @@
           "line": 77
         }
       ],
-      "decisions": [
-        "D-18140",
-        "D-20050",
-        "D-20155"
-      ],
       "pages": [
         "handbook/features/animation/style-and-life-in-motion.md"
       ]
@@ -59908,9 +59211,6 @@
           "kind": "method",
           "line": 22
         }
-      ],
-      "decisions": [
-        "D-20155"
       ]
     },
     "crates/interface/src/viewport_chrome/l16_form_command.rs": {
@@ -60067,22 +59367,6 @@
           "kind": "method",
           "line": 286
         }
-      ],
-      "decisions": [
-        "D-20452",
-        "D-21351",
-        "D-21353",
-        "D-21721",
-        "D-21725",
-        "D-21733",
-        "D-21742",
-        "D-21754",
-        "D-21756",
-        "D-21758",
-        "D-21759",
-        "D-21764",
-        "D-21768",
-        "D-21769"
       ]
     },
     "crates/interface/src/viewport_chrome/l16_form_tooltips.rs": {
@@ -60108,9 +59392,6 @@
           "kind": "fn",
           "line": 60
         }
-      ],
-      "decisions": [
-        "D-21775"
       ]
     },
     "crates/interface/src/viewport_chrome/l16_mesh_strip_choices.rs": {
@@ -60127,9 +59408,6 @@
           "kind": "fn",
           "line": 40
         }
-      ],
-      "decisions": [
-        "D-21771"
       ]
     },
     "crates/interface/src/viewport_chrome/l16_motion_panel_layout.rs": {
@@ -60161,9 +59439,6 @@
           "kind": "fn",
           "line": 61
         }
-      ],
-      "decisions": [
-        "D-17942"
       ]
     },
     "crates/interface/src/viewport_chrome/l16_stroke_tool_layout.rs": {
@@ -60200,13 +59475,6 @@
           "kind": "fn",
           "line": 177
         }
-      ],
-      "decisions": [
-        "D-20453",
-        "D-20457",
-        "D-21742",
-        "D-21744",
-        "D-21761"
       ]
     },
     "crates/interface/src/viewport_chrome/l16_tool_layout.rs": {
@@ -60251,36 +59519,9 @@
       ],
       "decisions": [
         "D-17820",
-        "D-17943",
         "D-18494",
-        "D-20051",
-        "D-20054",
-        "D-21708",
-        "D-21709",
-        "D-21713",
-        "D-21716",
         "D-21717",
-        "D-21720",
-        "D-21721",
-        "D-21722",
-        "D-21723",
-        "D-21726",
-        "D-21727",
-        "D-21731",
-        "D-21733",
-        "D-21735",
-        "D-21739",
-        "D-21752",
-        "D-21753",
-        "D-21756",
-        "D-21758",
-        "D-21759",
-        "D-21760",
-        "D-21762",
-        "D-21766",
-        "D-21769",
-        "D-21774",
-        "D-21778"
+        "D-21735"
       ],
       "pages": [
         "handbook/features/interface/alignment-guides.md"
@@ -60295,15 +59536,6 @@
           "kind": "fn",
           "line": 29
         }
-      ],
-      "decisions": [
-        "D-14704",
-        "D-17944",
-        "D-21759",
-        "D-21760",
-        "D-21761",
-        "D-21762",
-        "D-21766"
       ]
     },
     "crates/interface/src/viewport_chrome/last_operation_fields.rs": {
@@ -60407,35 +59639,12 @@
         }
       ],
       "decisions": [
-        "D-1017",
-        "D-1055",
         "D-1080",
         "D-1121",
         "D-1249",
-        "D-1333",
-        "D-1347",
-        "D-1583",
-        "D-1600",
-        "D-1609",
-        "D-162",
-        "D-163",
         "D-1729",
-        "D-1810",
-        "D-1811",
-        "D-1840",
         "D-1852",
-        "D-1911",
-        "D-2042",
-        "D-2056",
-        "D-2270",
-        "D-2283",
-        "D-2394",
-        "D-271",
-        "D-2766",
-        "D-2814",
         "D-3001",
-        "D-309",
-        "D-4012",
         "D-5028",
         "D-830"
       ],
@@ -60598,34 +59807,11 @@
         }
       ],
       "decisions": [
-        "D-1017",
-        "D-1055",
         "D-1080",
         "D-1121",
         "D-1249",
-        "D-1333",
-        "D-1347",
-        "D-1583",
-        "D-1600",
-        "D-1609",
-        "D-162",
-        "D-163",
         "D-1729",
-        "D-1810",
-        "D-1811",
-        "D-1840",
-        "D-1911",
-        "D-2042",
-        "D-2056",
-        "D-2270",
-        "D-2283",
-        "D-2394",
-        "D-271",
-        "D-2766",
-        "D-2792",
-        "D-2814",
         "D-3001",
-        "D-309",
         "D-830"
       ],
       "pages": [
@@ -61750,6 +60936,9 @@
       ],
       "decisions": [
         "D-12207",
+        "D-1233",
+        "D-1234",
+        "D-1238",
         "D-1476",
         "D-721",
         "D-807",
@@ -61794,7 +60983,6 @@
       "decisions": [
         "D-1119",
         "D-1167",
-        "D-1203",
         "D-131",
         "D-139",
         "D-1858",
@@ -61954,11 +61142,8 @@
         }
       ],
       "decisions": [
+        "D-1219",
         "D-12208",
-        "D-3167",
-        "D-3808",
-        "D-4051",
-        "D-4162",
         "D-4764",
         "D-5160"
       ],
@@ -62034,15 +61219,11 @@
         "D-1255",
         "D-1257",
         "D-1262",
-        "D-1785",
-        "D-1787",
-        "D-308",
         "D-5213",
         "D-847",
         "D-850",
         "D-860",
-        "D-922",
-        "D-956"
+        "D-922"
       ],
       "pages": [
         "handbook/features/shape/proportional-editing.md",
@@ -62068,16 +61249,15 @@
         }
       ],
       "decisions": [
+        "D-1226",
+        "D-1227",
+        "D-1228",
         "D-1258",
         "D-1260",
         "D-1262",
         "D-1604",
-        "D-1722",
-        "D-1787",
-        "D-308",
-        "D-314",
         "D-5219",
-        "D-740",
+        "D-5474",
         "D-807",
         "D-847"
       ],
@@ -62328,7 +61508,7 @@
         }
       ],
       "decisions": [
-        "D-1337",
+        "D-10603",
         "D-1529",
         "D-210"
       ],
@@ -62394,23 +61574,20 @@
         }
       ],
       "decisions": [
-        "D-1017",
-        "D-1021",
         "D-1113",
-        "D-1114",
         "D-1120",
         "D-1126",
         "D-1127",
         "D-1171",
         "D-11901",
+        "D-1209",
         "D-12209",
         "D-12237",
-        "D-12239",
-        "D-12240",
         "D-1229",
+        "D-1231",
+        "D-1238",
         "D-1258",
         "D-132",
-        "D-1337",
         "D-173",
         "D-20701",
         "D-22127",
@@ -62508,7 +61685,7 @@
     },
     "crates/interface/src/viewport_chrome/sidebar_transform_panel.rs": {
       "crate": "melyth-interface",
-      "lines": 64,
+      "lines": 63,
       "symbols": [
         {
           "name": "TRANSFORM_PANEL_ID",
@@ -62526,29 +61703,24 @@
           "line": 9
         },
         {
-          "name": "FOUR_D_LOCK_LABEL",
+          "name": "ROTATION_MODES",
           "kind": "const",
           "line": 10
         },
         {
-          "name": "ROTATION_MODES",
-          "kind": "const",
-          "line": 11
-        },
-        {
           "name": "TRANSFORM_ELEMENT_FIELDS",
           "kind": "const",
-          "line": 21
+          "line": 20
         },
         {
           "name": "TRANSFORM_SINGLE_FIELDS",
           "kind": "const",
-          "line": 32
+          "line": 31
         },
         {
           "name": "object_transform_panel",
           "kind": "fn",
-          "line": 46
+          "line": 45
         }
       ]
     },
@@ -62679,13 +61851,9 @@
         "D-1171",
         "D-1188",
         "D-1229",
-        "D-159",
-        "D-171",
         "D-20701",
         "D-22126",
-        "D-2502",
         "D-2504",
-        "D-3845",
         "D-5092",
         "D-606",
         "D-850"
@@ -62884,6 +62052,7 @@
         "D-11535",
         "D-11901",
         "D-11913",
+        "D-1223",
         "D-1260",
         "D-132",
         "D-1629",
@@ -62957,7 +62126,9 @@
       ],
       "decisions": [
         "D-12368",
-        "D-22122"
+        "D-22122",
+        "D-6643",
+        "D-6644"
       ]
     },
     "crates/interface/src/viewport_chrome/tool_header_kinds.rs": {
@@ -63065,6 +62236,7 @@
       ],
       "decisions": [
         "D-1133",
+        "D-1223",
         "D-1229",
         "D-1260",
         "D-1263",
@@ -63074,18 +62246,12 @@
         "D-1562",
         "D-1629",
         "D-1653",
-        "D-1664",
         "D-1671",
-        "D-1722",
         "D-1857",
         "D-195",
         "D-214",
         "D-218",
         "D-220",
-        "D-2360",
-        "D-2380",
-        "D-735",
-        "D-810",
         "D-811",
         "D-847",
         "D-850"
@@ -63137,10 +62303,10 @@
       ],
       "decisions": [
         "D-1133",
+        "D-1223",
         "D-12368",
         "D-1260",
         "D-1562",
-        "D-1722",
         "D-195",
         "D-214",
         "D-218",
@@ -63150,8 +62316,6 @@
         "D-5029",
         "D-5057",
         "D-5123",
-        "D-636",
-        "D-735",
         "D-850"
       ],
       "pages": [
@@ -63299,9 +62463,7 @@
         "D-5031",
         "D-5032",
         "D-680",
-        "D-755",
-        "D-850",
-        "D-956"
+        "D-850"
       ],
       "pages": [
         "handbook/features/shape/move-rotate-scale.md",
@@ -63325,7 +62487,6 @@
         }
       ],
       "decisions": [
-        "D-1472",
         "D-5209"
       ],
       "pages": [
@@ -63365,7 +62526,8 @@
       "decisions": [
         "D-1119",
         "D-1167",
-        "D-1203",
+        "D-1233",
+        "D-1235",
         "D-131",
         "D-139",
         "D-1858",
@@ -63393,11 +62555,6 @@
           "kind": "fn",
           "line": 112
         }
-      ],
-      "decisions": [
-        "D-21706",
-        "D-670",
-        "D-812"
       ],
       "pages": [
         "handbook/features/animation/motion-paths.md",
@@ -63586,18 +62743,23 @@
         "D-1151",
         "D-1167",
         "D-1199",
+        "D-1207",
+        "D-1209",
+        "D-1224",
+        "D-1225",
         "D-12264",
+        "D-1232",
+        "D-1236",
         "D-12368",
+        "D-1237",
         "D-1253",
         "D-1255",
         "D-1257",
         "D-1258",
         "D-130",
-        "D-1328",
         "D-138",
         "D-139",
         "D-1476",
-        "D-148",
         "D-154",
         "D-1629",
         "D-165",
@@ -63605,7 +62767,6 @@
         "D-18702",
         "D-18911",
         "D-194",
-        "D-2040",
         "D-205",
         "D-21013",
         "D-214",
@@ -63618,7 +62779,6 @@
         "D-5120",
         "D-5123",
         "D-623",
-        "D-670",
         "D-671",
         "D-757",
         "D-790",
@@ -63629,7 +62789,6 @@
         "D-835",
         "D-840",
         "D-843",
-        "D-918",
         "D-926",
         "D-9701"
       ],
@@ -64018,8 +63177,9 @@
         }
       ],
       "decisions": [
-        "D-12435",
         "D-5027",
+        "D-6602",
+        "D-6619",
         "D-6642"
       ]
     },
@@ -64055,6 +63215,7 @@
       ],
       "decisions": [
         "D-5027",
+        "D-6619",
         "D-860",
         "D-922"
       ],
@@ -64223,9 +63384,6 @@
           "kind": "const",
           "line": 195
         }
-      ],
-      "decisions": [
-        "D-12415"
       ]
     },
     "crates/interface/src/viewport_chrome/viewport_reads.rs": {
@@ -64245,8 +63403,7 @@
       ],
       "decisions": [
         "D-17820",
-        "D-21626",
-        "D-21703"
+        "D-21626"
       ]
     },
     "crates/interface/src/viewport_chrome/viewport_setting_press.rs": {
@@ -64334,9 +63491,6 @@
           "kind": "method",
           "line": 40
         }
-      ],
-      "decisions": [
-        "D-12240"
       ]
     },
     "crates/interface/src/viewport_chrome/viewport_sidebar_snapshot.rs": {
@@ -64408,21 +63562,22 @@
     },
     "crates/interface/src/window_bars/bar_cells.rs": {
       "crate": "melyth-interface",
-      "lines": 128,
+      "lines": 171,
       "symbols": [
         {
           "name": "BarCell",
           "kind": "struct",
-          "line": 13
+          "line": 41
         },
         {
           "name": "bar_cell_layout",
           "kind": "fn",
-          "line": 38
+          "line": 66
         }
       ],
       "decisions": [
-        "D-22166"
+        "D-22166",
+        "D-22233"
       ]
     },
     "crates/interface/src/window_bars/bar_colours.rs": {
@@ -64564,7 +63719,8 @@
       "decisions": [
         "D-11776",
         "D-12329",
-        "D-19207"
+        "D-19207",
+        "D-6659"
       ]
     },
     "crates/interface/src/window_bars/bar_pointer.rs": {
@@ -64644,18 +63800,16 @@
         "D-1006",
         "D-1157",
         "D-1166",
+        "D-1222",
         "D-1256",
-        "D-1330",
         "D-136",
         "D-154",
         "D-169",
-        "D-1936",
-        "D-2064",
         "D-217",
         "D-223",
         "D-231",
+        "D-4984",
         "D-5043",
-        "D-7343",
         "D-811",
         "D-940"
       ],
@@ -64692,8 +63846,7 @@
       ],
       "decisions": [
         "D-19005",
-        "D-19105",
-        "D-20204"
+        "D-19105"
       ]
     },
     "crates/interface/src/window_bars/running_jobs_template.rs": {
@@ -64839,17 +63992,14 @@
         "D-1166",
         "D-11711",
         "D-11776",
+        "D-1222",
         "D-12433",
         "D-1256",
         "D-1266",
-        "D-1328",
-        "D-1330",
         "D-136",
         "D-154",
         "D-169",
         "D-19207",
-        "D-1936",
-        "D-2064",
         "D-21640",
         "D-217",
         "D-223",
@@ -64886,9 +64036,6 @@
           "kind": "fn",
           "line": 22
         }
-      ],
-      "decisions": [
-        "D-12415"
       ]
     },
     "crates/interface/src/window_bars/status_bar_part_tree.rs": {
@@ -64983,6 +64130,7 @@
       "decisions": [
         "D-12329",
         "D-16400",
+        "D-6660",
         "D-6901"
       ]
     },
@@ -65429,6 +64577,7 @@
       "decisions": [
         "D-11776",
         "D-5042",
+        "D-6472",
         "D-6661",
         "D-7340"
       ]
@@ -65554,16 +64703,14 @@
         }
       ],
       "decisions": [
+        "D-4984",
         "D-5042"
       ]
     },
     "crates/screen/src/editor_area_state.rs": {
       "crate": "melyth-screen",
       "lines": 17,
-      "symbols": [],
-      "decisions": [
-        "D-12227"
-      ]
+      "symbols": []
     },
     "crates/screen/src/editor_area_state/compositor_gizmo_placement.rs": {
       "crate": "melyth-screen",
@@ -65608,7 +64755,7 @@
     },
     "crates/screen/src/editor_area_state/editor_area_state_requests.rs": {
       "crate": "melyth-screen",
-      "lines": 344,
+      "lines": 338,
       "symbols": [
         {
           "name": "EditorAreaStateRequest",
@@ -65621,19 +64768,15 @@
           "line": 174
         },
         {
-          "name": "EditorAreaStateMirroredTypes",
-          "kind": "struct",
-          "line": 213
-        },
-        {
           "name": "answer_editor_area_state_request",
           "kind": "fn",
-          "line": 218
+          "line": 212
         }
       ],
       "decisions": [
         "D-5006",
-        "D-5544"
+        "D-5544",
+        "D-6657"
       ]
     },
     "crates/screen/src/editor_area_state/image_area_store.rs": {
@@ -65727,8 +64870,6 @@
         }
       ],
       "decisions": [
-        "D-12910",
-        "D-3124",
         "D-3369",
         "D-5092"
       ],
@@ -65930,8 +65071,6 @@
       ],
       "decisions": [
         "D-2612",
-        "D-2699",
-        "D-3836",
         "D-3857",
         "D-5006",
         "D-5092"
@@ -66277,9 +65416,6 @@
           "kind": "method",
           "line": 59
         }
-      ],
-      "decisions": [
-        "D-3356"
       ]
     },
     "crates/screen/src/editor_area_state/workspace_layout_edit_requests.rs": {
@@ -66301,6 +65437,9 @@
           "kind": "fn",
           "line": 286
         }
+      ],
+      "decisions": [
+        "D-6020"
       ]
     },
     "crates/screen/src/editor_area_state/workspace_layout_requests.rs": {
@@ -66337,15 +65476,16 @@
           "kind": "fn",
           "line": 225
         }
+      ],
+      "decisions": [
+        "D-6020",
+        "D-6396"
       ]
     },
     "crates/screen/src/input.rs": {
       "crate": "melyth-screen",
       "lines": 9,
-      "symbols": [],
-      "decisions": [
-        "D-12227"
-      ]
+      "symbols": []
     },
     "crates/screen/src/input/click_motion.rs": {
       "crate": "melyth-screen",
@@ -66385,8 +65525,7 @@
         "D-1122",
         "D-1123",
         "D-11311",
-        "D-11334",
-        "D-2773"
+        "D-11334"
       ]
     },
     "crates/screen/src/input/interaction_timings.rs": {
@@ -66442,7 +65581,7 @@
     },
     "crates/screen/src/input/interface_input_requests.rs": {
       "crate": "melyth-screen",
-      "lines": 226,
+      "lines": 217,
       "symbols": [
         {
           "name": "InterfaceInputRequest",
@@ -66465,14 +65604,9 @@
           "line": 126
         },
         {
-          "name": "InterfaceInputMirroredTypes",
-          "kind": "struct",
-          "line": 132
-        },
-        {
           "name": "answer_interface_input_request",
           "kind": "fn",
-          "line": 140
+          "line": 131
         }
       ],
       "decisions": [
@@ -66680,20 +65814,12 @@
           "kind": "fn",
           "line": 45
         }
-      ],
-      "decisions": [
-        "D-14703",
-        "D-14704",
-        "D-17741"
       ]
     },
     "crates/screen/src/lib.rs": {
       "crate": "melyth-screen",
       "lines": 6,
-      "symbols": [],
-      "decisions": [
-        "D-12227"
-      ]
+      "symbols": []
     },
     "crates/screen/src/pattern_editor_intents.rs": {
       "crate": "melyth-screen",
@@ -66744,18 +65870,12 @@
           "kind": "fn",
           "line": 137
         }
-      ],
-      "decisions": [
-        "D-20453"
       ]
     },
     "crates/screen/src/screen_layout.rs": {
       "crate": "melyth-screen",
       "lines": 8,
-      "symbols": [],
-      "decisions": [
-        "D-12227"
-      ]
+      "symbols": []
     },
     "crates/screen/src/screen_layout/active_item_rename.rs": {
       "crate": "melyth-screen",
@@ -66788,8 +65908,6 @@
         }
       ],
       "decisions": [
-        "D-1052",
-        "D-4981",
         "D-855"
       ],
       "pages": [
@@ -66827,7 +65945,8 @@
         }
       ],
       "decisions": [
-        "D-5153"
+        "D-5153",
+        "D-6654"
       ]
     },
     "crates/screen/src/screen_layout/area_splitting.rs": {
@@ -66935,7 +66054,7 @@
     },
     "crates/screen/src/screen_layout/screen_layout_editor_requests.rs": {
       "crate": "melyth-screen",
-      "lines": 855,
+      "lines": 844,
       "symbols": [
         {
           "name": "ScreenLayoutEditorRequest",
@@ -66973,14 +66092,9 @@
           "line": 466
         },
         {
-          "name": "ScreenLayoutEditorMirroredTypes",
-          "kind": "struct",
-          "line": 482
-        },
-        {
           "name": "answer_screen_layout_editor_request",
           "kind": "fn",
-          "line": 500
+          "line": 489
         }
       ],
       "decisions": [
@@ -66991,7 +66105,7 @@
     },
     "crates/screen/src/screen_layout/screen_layout_requests.rs": {
       "crate": "melyth-screen",
-      "lines": 763,
+      "lines": 745,
       "symbols": [
         {
           "name": "ScreenLayoutRequest",
@@ -67019,19 +66133,18 @@
           "line": 464
         },
         {
-          "name": "ScreenLayoutMirroredTypes",
-          "kind": "struct",
-          "line": 469
-        },
-        {
           "name": "answer_screen_layout_request",
           "kind": "fn",
-          "line": 486
+          "line": 468
         }
       ],
       "decisions": [
         "D-5006",
-        "D-5153"
+        "D-5153",
+        "D-6024",
+        "D-6025",
+        "D-6652",
+        "D-6654"
       ]
     },
     "crates/screen/src/workspace.rs": {
@@ -67045,14 +66158,13 @@
         "D-11457",
         "D-1170",
         "D-11706",
-        "D-12227",
         "D-129",
         "D-133",
         "D-134",
         "D-154",
-        "D-171",
         "D-192",
         "D-204",
+        "D-4984",
         "D-94",
         "D-97",
         "D-98"
@@ -67317,7 +66429,8 @@
         }
       ],
       "decisions": [
-        "D-1914"
+        "D-1914",
+        "D-7783"
       ],
       "pages": [
         "handbook/features/interface/timeline-and-status-bar.md"
@@ -67375,7 +66488,8 @@
         }
       ],
       "decisions": [
-        "D-4981"
+        "D-4984",
+        "D-8995"
       ],
       "pages": [
         "handbook/features/interface/properties-panels.md"
@@ -67729,7 +66843,7 @@
     },
     "crates/screen/src/workspace/workspace_requests.rs": {
       "crate": "melyth-screen",
-      "lines": 943,
+      "lines": 921,
       "symbols": [
         {
           "name": "WorkspaceRequest",
@@ -67782,19 +66896,12 @@
           "line": 555
         },
         {
-          "name": "WorkspaceMirroredTypes",
-          "kind": "struct",
-          "line": 564
-        },
-        {
           "name": "answer_workspace_request",
           "kind": "fn",
-          "line": 589
+          "line": 567
         }
       ],
       "decisions": [
-        "D-11933",
-        "D-12910",
         "D-5086",
         "D-5200"
       ]

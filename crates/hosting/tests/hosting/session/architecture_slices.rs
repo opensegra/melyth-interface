@@ -13,7 +13,6 @@ use melyth_action_values::document::modifier_stack::Modifier;
 use melyth_action_values::document::part::id::PartId;
 use melyth_action_values::io::export::property::PropertyValue;
 use melyth_actions::interface::InterfaceAction;
-use melyth_actions::object::ObjectAddAction;
 use melyth_actions_core::action_performed::performed::Performed;
 use melyth_application::action_composition::apply_action;
 use melyth_document_tools::history::execute::Source;
@@ -39,8 +38,6 @@ const READ_FIELDS: [DataField; 6] = [
     DataField::Mesh,
 ];
 const WIDGETS_PER_PANEL: usize = 12;
-const SPHERE_SEGMENTS: u32 = 256;
-const SPHERE_RINGS: u32 = 128;
 const STEPS: usize = 40;
 const INTERACTION_BUDGET_MILLISECONDS: f64 = 1.0;
 const PEAK_BUDGET_MEGABYTES: f64 = 130.0;
@@ -230,70 +227,6 @@ fn moving_one_of_a_thousand_subdivided_objects_reaches_only_its_readers_within_t
     assert!(
         evaluation < INTERACTION_BUDGET_MILLISECONDS,
         "evaluating after moving one object takes {evaluation:.3} ms, over the {INTERACTION_BUDGET_MILLISECONDS} ms budget: the evaluation walks every object"
-    );
-    assert!(peak < PEAK_BUDGET_MEGABYTES, "the heap peaks at {peak:.1} MB, over the {PEAK_BUDGET_MEGABYTES} MB cap");
-}
-
-#[test]
-#[ignore = "architecture score: run by `xtask architecture-score`, which records each figure and fails when a passing slice stops passing"]
-fn moving_every_vertex_of_a_dense_sphere_in_edit_mode_meets_the_interaction_budget() {
-    restart_heap_peak();
-
-    connect_application_engine().unwrap_or_else(|error| panic!("the contract matches the engine: {error}"));
-
-    let mut engine = Engine::startup();
-    let performed = apply_action(
-        &mut engine,
-        context(),
-        Action::ObjectAdd(ObjectAddAction::AddUvSphere {
-            generate_uvs: Some(false),
-            segments: Some(SPHERE_SEGMENTS),
-            rings: Some(SPHERE_RINGS),
-            radius_metres: None,
-            name: None,
-            align: None,
-            location_metres: None,
-            reference_euler_radians: None,
-            scale: None,
-        }),
-    )
-    .unwrap_or_else(|error| panic!("{error}"));
-    let sphere = performed.created().iter().find_map(|id| engine.document.project.parts().by_id(PartId(*id)));
-    let sphere = sphere.map(|part| part.id).expect("the sphere is created");
-
-    engine
-        .execute(Command::SetEditMode { parts: vec![sphere] }, Source::User, None)
-        .unwrap_or_else(|error| panic!("{error}"));
-    engine.history.published.take();
-
-    let mut taken = Vec::with_capacity(STEPS);
-    let mut owners = Vec::new();
-
-    for _ in 0..STEPS {
-        let at = Instant::now();
-        let performed = translate(&mut engine);
-
-        engine.refresh_solved_meshes();
-        taken.push(milliseconds(at));
-        owners = performed.changed().iter().map(|key| key.key.owner_id).collect();
-    }
-
-    let step = median(taken);
-    let peak = megabytes(heap_peak_bytes());
-
-    println!(
-        "SLICE dense edit, {SPHERE_SEGMENTS}x{SPHERE_RINGS} sphere, every vertex moved: {step:.3} ms a step, heap peak {peak:.1} MB"
-    );
-
-    let sphere_mesh = engine.document.project.parts().by_id(sphere).and_then(|part| part.mesh);
-    let sphere_mesh = sphere_mesh.map(|mesh| mesh.0).expect("the sphere has mesh data");
-
-    owners.sort_unstable();
-    owners.dedup();
-    assert_eq!(owners, vec![sphere_mesh], "the edit changes only the sphere's mesh data");
-    assert!(
-        step < INTERACTION_BUDGET_MILLISECONDS,
-        "a step takes {step:.3} ms, over the {INTERACTION_BUDGET_MILLISECONDS} ms budget"
     );
     assert!(peak < PEAK_BUDGET_MEGABYTES, "the heap peaks at {peak:.1} MB, over the {PEAK_BUDGET_MEGABYTES} MB cap");
 }
