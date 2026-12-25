@@ -3,7 +3,7 @@ use glam::Vec3;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_theme::space_colours::{SpaceKind, space_colours};
 use melyth_foundation::interface_theme::space_theme_colour::SpaceThemeColour;
-use melyth_imaging::color_models::{hsv_to_rgb, rgb_to_hsv};
+use melyth_foundation::color_models::{hsv_to_rgb, rgb_to_hsv};
 
 use crate::media_editors::media_editor_snapshot::{SequencerStrip, ShownStripKind, StripColourTag};
 
