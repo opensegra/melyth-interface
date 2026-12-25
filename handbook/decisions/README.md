@@ -11,14 +11,10 @@ constrain. The file may move as the code moves; the ID never changes.
 
 | ID | Title | File |
 | --- | --- | --- |
-| D-25 | Only the user's own account, holding the current token, can reach the endpoint | [crates/control.md](crates/control.md) |
-| D-26 | Connections are served on threads; the project stays with the owner | [crates/control.md](crates/control.md) |
-| D-27 | The endpoint speaks JSON-RPC 2.0, one message per line | [crates/control.md](crates/control.md) |
 | D-42 | run.sh forces the relink and ships the MCP adapter inside the app | [app/swift-host.md](app/swift-host.md) |
 | D-43 | The window surface is sRGB, FIFO, and keeps one frame in flight | [crates/interface-orchestrator.md](crates/interface-orchestrator.md) |
 | D-44 | The view syncs GPU resources by revision, and drops its images on a new epoch | [crates/interface-orchestrator.md](crates/interface-orchestrator.md) |
 | D-46 | Only `ffi` carries `unsafe`, and its safety contract lives in the handbook | [crates/interface-orchestrator.md](crates/interface-orchestrator.md) |
-| D-81 | The app mirrors the engine's JSON and owns none of the project | [app/melyth.md](app/melyth.md) |
 | D-82 | Engine runs on the main actor, and every change refreshes the whole state | [app/melyth.md](app/melyth.md) |
 | D-83 | A new epoch means a different project, and nothing built for the old one survives | [app/melyth.md](app/melyth.md) |
 | D-84 | Only the view the engine draws into may detach it | [app/melyth.md](app/melyth.md) |
@@ -36,12 +32,8 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-96 | The window behaves as a document window | [app/melyth.md](app/melyth.md) |
 | D-97 | Every stage is a selectable workspace, and one not built yet says so | [app/melyth.md](app/melyth.md) |
 | D-98 | Launch arguments set up demos and screenshots | [app/melyth.md](app/melyth.md) |
-| D-99 | The compass names directions as the reference views do (superseded by D-194) | [app/melyth.md](app/melyth.md) |
 | D-100 | The app icon is drawn by a script | [app/melyth.md](app/melyth.md) |
 | D-101 | The Swift package links the engine's static library of the same configuration | [app/melyth.md](app/melyth.md) |
-| D-102 | Three Swift targets, and only the engine client imports the C module | [app/melyth.md](app/melyth.md) |
-| D-103 | The client is checked by an executable, not by swift test | [app/melyth.md](app/melyth.md) |
-| D-104 | The comment gate reads C sources | [app/melyth.md](app/melyth.md) |
 | D-122 | The selection is resolved once, and the 3D view shows the same part the inspector edits | [app/melyth.md](app/melyth.md) |
 | D-126 | The joint checklist asks top to bottom, one view at a time, and flags heights 1% apart | [crates/interface.md](crates/interface.md) |
 | D-127 | The window is a tree of areas, and every editor is its own Swift target | [app/melyth.md](app/melyth.md) |
@@ -62,16 +54,12 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-156 | An area clips its editor, and the Properties tab column scrolls | [app/melyth.md](app/melyth.md) |
 | D-157 | Launch flags follow AppKit's pairing, and an open request that is not a file is ignored | [app/melyth.md](app/melyth.md) |
 | D-161 | Closing the window is quitting, and it asks before anything closes | [app/melyth.md](app/melyth.md) |
-| D-164 | Melyth's interface is built against a generated inventory of Melyth's | [app/melyth.md](app/melyth.md) |
 | D-165 | Editor menus are generated from Melyth's inventory and drawn by one view | [app/melyth.md](app/melyth.md) |
-| D-166 | The menu bar is Melyth's top bar, generated | [app/melyth.md](app/melyth.md) |
-| D-167 | Each editor's menus are configured and generated on their own | [app/melyth.md](app/melyth.md) |
 | D-168 | The Outliner's menus are Melyth's, and a row's menu acts on the selection, which right-click sets first | [app/melyth.md](app/melyth.md) |
 | D-169 | The Timeline and status bar are Melyth's, and the inventory reads helpers and templates | [app/melyth.md](app/melyth.md) |
 | D-172 | Properties panels are generated from Melyth's inventory, tab by tab | [app/melyth.md](app/melyth.md) |
 | D-173 | The 3D view's header and sidebar are laid out with generated panels | [app/melyth.md](app/melyth.md) |
 | D-174 | The other editor types are one `OtherEditor` enum with generated menus | [app/melyth.md](app/melyth.md) |
-| D-179 | The keymap is a generated text table, parsed once, and scoped by the editor under the pointer | [app/melyth.md](app/melyth.md) |
 | D-181 | A changed key is an override of a default binding, applied by rebuilding the tables | [app/melyth.md](app/melyth.md) |
 | D-182 | F3 searches menus by path, built from the generated menus when the search opens | [app/melyth.md](app/melyth.md) |
 | D-184 | Planned properties are drawn as their real control, disabled, with one issue badge | [app/melyth.md](app/melyth.md) |
@@ -103,7 +91,6 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-216 | Properties follows the workspace and the mode: its first tab, and a Tool tab per mode | [app/melyth.md](app/melyth.md) |
 | D-217 | The status bar shows memory, last frame and processor load by default | [app/melyth.md](app/melyth.md) |
 | D-218 | A left-drag runs the select tool; a region selects what shows inside it | [app/melyth.md](app/melyth.md) |
-| D-219 | Asset shelves list the reference's essentials, read from its asset files, with a symbol per entry | [app/melyth.md](app/melyth.md) |
 | D-220 | Each mode's tool settings are read from the reference's tool header code and live defaults | [app/melyth.md](app/melyth.md) |
 | D-222 | Editor sidebars: generated where the reference defines them in Python, hand-listed where it draws them in C | [app/melyth.md](app/melyth.md) |
 | D-223 | Footers, mode hints, statistics and the brush ring, read from the live reference | [app/melyth.md](app/melyth.md) |
@@ -115,7 +102,6 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-234 | Operators are built once into a table; header menus fill themselves when they open | [app/melyth.md](app/melyth.md) |
 | D-235 | Engine state is observed field by field; a move changes only the placements | [app/melyth.md](app/melyth.md) |
 | D-236 | The main window is not restorable, so the system takes no snapshot of it | [app/melyth.md](app/melyth.md) |
-| D-237 | The endpoint wakes its owner when there is work, and nothing runs while it is idle | [crates/control.md](crates/control.md) |
 | D-238 | The 3D view's display link pauses when no frame is pending | [app/melyth.md](app/melyth.md) |
 | D-239 | A split drag saves the layout once, when it ends | [app/melyth.md](app/melyth.md) |
 | D-240 | Check Views pictures are decoded once, when the report arrives | [app/melyth.md](app/melyth.md) |
@@ -124,31 +110,16 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-255 | The main menu bar's own menus fill when they open, inside SwiftUI's menus | [app/melyth.md](app/melyth.md) |
 | D-265 | Auto Save waits for a change: one timer, started only when the last copy is out of date | [app/melyth.md](app/melyth.md) |
 | D-273 | Collection colour tags use the reference's names and theme colours | [app/melyth.md](app/melyth.md) |
-| D-360 | A key and a menu item are one operator when they do the same thing; the key shown beside an item is the reference's | [app/melyth.md](app/melyth.md) |
-| D-385 | An item's arrival issue is the most specific prefix that names it | [app/melyth.md](app/melyth.md) |
-| D-461 | A key on an operator with choices opens them at the pointer | [app/melyth.md](app/melyth.md) |
-| D-462 | An expanded enum's menu entries take the arrival issue of their own variant | [app/melyth.md](app/melyth.md) |
 | D-471 | A press that moves less than the drag threshold is a click | [app/melyth.md](app/melyth.md) |
 | D-475 | An earlier version is a Melyth document of its own type, opened as it is | [app/melyth.md](app/melyth.md) |
-| D-476 | A keymap row is titled by the menu item that runs it, in Melyth's words | [app/melyth.md](app/melyth.md) |
-| D-480 | A key runs the operator that owns its row, and an enum key opens its choices | [app/melyth.md](app/melyth.md) |
-| D-520 | Delete asks first on X because X runs the operator that confirms; the menus never ask | [app/melyth.md](app/melyth.md) |
 | D-545 | A key bound to a menu opens that menu at the pointer, unless an operator or the menu bar holds the key | [app/melyth.md](app/melyth.md) |
 | D-546 | Outliner search is a view of the tree, kept per workspace, matched the reference's way | [app/melyth.md](app/melyth.md) |
 | D-562 | The status bar warns of the active object's negative or non-uniform scale, by the reference's rule | [app/melyth.md](app/melyth.md) |
-| D-576 | A Properties panel can arrive with another issue than its tab, by the longest class prefix | [app/melyth.md](app/melyth.md) |
 | D-578 | Outliner filters build each container's object tree in one pure function | [app/melyth.md](app/melyth.md) |
-| D-581 | A key change saved on a row the identity rule renamed moves to the row's new id, once | [app/melyth.md](app/melyth.md) |
 | D-595 | A double click in the 3D view is two clicks, as in the reference | [app/melyth.md](app/melyth.md) |
 | D-601 | While a text field is being edited, ⌘A, ⌘C, ⌘V and ⌘X belong to the text | [app/melyth.md](app/melyth.md) |
 | D-605 | During G, R and S the status bar lists the Transform Modal Map, polled and merged as the reference does | [app/melyth.md](app/melyth.md) |
 | D-606 | A text field commits once, on Return or when it loses focus, and Esc restores it | [app/melyth.md](app/melyth.md) |
-| D-610 | A pie is a generated menu opened by a `wm.call_menu_pie` row, laid out in the reference's slot order and driven from one event monitor | [app/melyth.md](app/melyth.md) |
-| D-611 | Maximize Area keeps the reference's ⌃Space and adds ⌃⌘M, a key a Mac delivers | [app/melyth.md](app/melyth.md) |
-| D-612 | A panel's engine list hides it only when its poll reads the engine | [app/melyth.md](app/melyth.md) |
-| D-615 | ⌃ switches snapping the moment it goes down or up, for G, R, S and gizmo drags alike | [app/melyth.md](app/melyth.md) |
-| D-620 | The keymap parse is checked for linear growth, not against a wall clock | [app/melyth.md](app/melyth.md) |
-| D-621 | The Add menu's mesh primitives are a typed choice list, like empties and lights | [app/melyth.md](app/melyth.md) |
 | D-623 | The interface's Edit Mode follows the engine, a workspace switch applies the workspace's mode, and Edit Mode uses the Mesh keymap | [app/melyth.md](app/melyth.md) |
 | D-635 | A number field edits at full precision and commits only what was typed | [app/melyth.md](app/melyth.md) |
 | D-645 | A menu at the pointer opens on the item last chosen from it, remembered by the menu's title for the session | [app/melyth.md](app/melyth.md) |
@@ -160,8 +131,6 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-700 | The app delegate owns the engine, so a quit at any moment asks about unsaved work and keeps the session | [app/melyth.md](app/melyth.md) |
 | D-705 | A colour row is one `ColourField`: the system colour panel, the property's colour space, one gesture per drag | [app/melyth.md](app/melyth.md) |
 | D-710 | Outliner drags carry a typed, document-bound payload, and text is never read as an id | [app/melyth.md](app/melyth.md) |
-| D-715 | The reference's interface is recorded by drawing it, over the states Melyth models | [app/melyth.md](app/melyth.md) |
-| D-716 | Panels come in the order the reference inserts them at registration | [app/melyth.md](app/melyth.md) |
 | D-721 | An overlay row the reference dims stays editable: dimmed is not disabled | [app/melyth.md](app/melyth.md) |
 | D-725 | ⇧Tab and ⇧C are 3D-view operators over what the header already does, and Frame All needs no reference image | [app/melyth.md](app/melyth.md) |
 | D-730 | Searches remember what was chosen, and list it first while the query is at most one letter | [app/melyth.md](app/melyth.md) |
@@ -169,17 +138,12 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-750 | A menu's letters are chosen in the reference's two passes and run through hidden key-equivalent items | [app/melyth.md](app/melyth.md) |
 | D-756 | The Outliner registers its own Delete, acting on the selection, so X and ⌦ work over it | [app/melyth.md](app/melyth.md) |
 | D-757 | Each area keeps its own regions, in one store saved with the layouts | [app/melyth.md](app/melyth.md) |
-| D-760 | A drag that sends several commands begins and ends a gesture, and the end can cancel it | [app/melyth.md](app/melyth.md) |
 | D-765 | Set Color Tag's operators take their ids from the generated menu, never compose them | [app/melyth.md](app/melyth.md) |
 | D-775 | Space in an open menu searches that menu and its submenus, and the status bar says so | [app/melyth.md](app/melyth.md) |
-| D-776 | A gizmo handle grabs on a drag, not a press: a click on it selects what's under it | [app/melyth.md](app/melyth.md) |
 | D-780 | One number field: its drag is Melyth's arithmetic in a pure value, its events a small AppKit view | [app/melyth.md](app/melyth.md) |
 | D-783 | Window ▸ Show Status Bar hides the bar in the shown workspace only, and the choice is saved with the layouts | [app/melyth.md](app/melyth.md) |
 | D-790 | A mouse or action-zone row is marked by the gesture that registers it, never by its operator id | [app/melyth.md](app/melyth.md) |
-| D-795 | A Properties panel's rows are the ones its draw recorded, each with the states it shows in | [app/melyth.md](app/melyth.md) |
 | D-800 | A right-click menu is the native pointer menu, opened by the innermost catcher under the pointer | [app/melyth.md](app/melyth.md) |
-| D-805 | Select Circle selects as it passes, as one undo step, and owns the wheel while it paints | [app/melyth.md](app/melyth.md) |
-| D-806 | Two mesh deviations are recorded together, and a context reads the exact recorded state | [app/melyth.md](app/melyth.md) |
 | D-807 | Each 3D view keeps its own overlays and type filter, saved per area | [app/melyth.md](app/melyth.md) |
 | D-811 | Drag in the transform tools' settings is one choice for all three, and a select tool keeps its own drag | [app/melyth.md](app/melyth.md) |
 | D-815 | Save Screenshot is AppKit's capture of Melyth's own interface, each 3D view's frame shown under its overlays, written as PNG by the engine | [app/melyth.md](app/melyth.md) |
@@ -192,7 +156,6 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-838 | An excluded collection lists its child collections and no objects; a collection with nothing listed has no arrow | [app/melyth.md](app/melyth.md) |
 | D-840 | B and C arm a one-shot box or a lasting circle on the view under the pointer, whatever the tool | [app/melyth.md](app/melyth.md) |
 | D-843 | Right-clicking a header opens the reference's Header menu, which repeats the area commands; a header can be hidden per area | [app/melyth.md](app/melyth.md) |
-| D-845 | ⌘-click selects by origin: the nearest origin within 100 pt, cycling past the active object | [app/melyth.md](app/melyth.md) |
 | D-846 | A panel's `draw_header` rows are its header; an empty text takes its heading or its label | [app/melyth.md](app/melyth.md) |
 | D-847 | The header's orientation is one button that opens its panel, and every orientation list is the engine's, in the reference's order | [app/melyth.md](app/melyth.md) |
 | D-848 | A preset menu or popover lists the presets its draw recorded, and `draw_header_preset` ends the header | [app/melyth.md](app/melyth.md) |
@@ -200,22 +163,16 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-855 | F2 opens the active item's name in a field at the pointer, on the one pointer panel confirmations use | [app/melyth.md](app/melyth.md) |
 | D-860 | A panel a key opens floats at the pointer, stays open across edits and drags by its top strip | [app/melyth.md](app/melyth.md) |
 | D-863 | Right-clicking an area edge opens Area Edge Options, and Esc or a right-click cancels an edge drag | [app/melyth.md](app/melyth.md) |
-| D-865 | ⌥-click opens the Select Menu: every object under the pointer, nearest first, from a CPU pick | [app/melyth.md](app/melyth.md) |
-| D-867 | ⌃-dragging an area's corner swaps it with the area it's released over, neighbour or not | [app/melyth.md](app/melyth.md) |
 | D-868 | A factor slider is a number field that spans its soft range and draws a fill | [app/melyth.md](app/melyth.md) |
 | D-870 | ⌘- or ⌃-right-drag lassos, adding, and ⇧ with either subtracts | [app/melyth.md](app/melyth.md) |
 | D-871 | The Outliner is one flat list of the open rows, and which rows are open is saved per workspace | [app/melyth.md](app/melyth.md) |
 | D-880 | A key press looks up the operators holding that key, from an index built with the table | [app/melyth.md](app/melyth.md) |
-| D-885 | A row is its property, and two titles merge only as arms of one `if` | [app/melyth.md](app/melyth.md) |
 | D-887 | A file drop is resolved from the area's scopes through the handler table, and confirmed in a menu at the pointer | [app/melyth.md](app/melyth.md) |
 | D-888 | A numpad row is the keypad character with the numpad modifier, and a keypad-only operator keeps its typable fallback | [app/melyth.md](app/melyth.md) |
 | D-890 | A `wm.call_menu` row is a submenu, and the menus Properties reaches come from the recording | [app/melyth.md](app/melyth.md) |
 | D-895 | Every pointer row is a generated table row, from the recorded keymap alone | [app/melyth.md](app/melyth.md) |
-| D-896 | A double-tapped key runs the reference's double-click row, and a third tap starts over | [app/melyth.md](app/melyth.md) |
-| D-898 | A recorded row keeps every fact that tells its event apart, and a pointer row's key holds them | [app/melyth.md](app/melyth.md) |
 | D-910 | Panel headers share one state per region: arrow on the left, ⌘-click collapses the others, a drag sets every header it crosses | [app/melyth.md](app/melyth.md) |
 | D-915 | Timing checks measure the thread's CPU time, the fastest of several runs | [app/swift-host.md](app/swift-host.md) |
-| D-916 | A pointer row says whether its operator is internal, and each keymap names its space and region | [app/melyth.md](app/melyth.md) |
 | D-920 | A over a panel, and Return over its header, open or close it before the keymap runs | [app/melyth.md](app/melyth.md) |
 | D-922 | A 3D view panel shows only in the modes the reference draws it, and the recording covers every mode Melyth has | [app/melyth.md](app/melyth.md) |
 | D-925 | A sidebar panel is pinned with ⇧-click and then drawn on every tab, in its usual order | [app/melyth.md](app/melyth.md) |
@@ -225,34 +182,18 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-960 | Every Outliner row renames in place, on a double-click on its name, from its menu or with F2 | [app/melyth.md](app/melyth.md) |
 | D-965 | Properties shows the tabs its context reaches, and keeps the user's chosen tab apart from the shown one | [app/melyth.md](app/melyth.md) |
 | D-966 | ⇧-click on an Outliner arrow opens or closes the whole branch, and the Scene Collection always stays open | [app/melyth.md](app/melyth.md) |
-| D-968 | A 3D view panel's rows come from the recording, apart from the brush panels | [app/melyth.md](app/melyth.md) |
-| D-969 | A 3D view menu's rows come from the recording, each shown only where the reference draws it | [app/melyth.md](app/melyth.md) |
 | D-970 | An Outliner menu shows only what the reference draws for its display mode | [app/melyth.md](app/melyth.md) |
 | D-975 | A menu bar item is greyed by its operator, because the bar enables its items itself | [app/melyth.md](app/melyth.md) |
-| D-992 | An editor's keymaps come from its space in the generated scope table, and its own keys beat the window's | [app/melyth.md](app/melyth.md) |
-| D-996 | A generated menu says whether it searches on a key press | [app/melyth.md](app/melyth.md) |
-| D-997 | A template the reference draws is a disabled row naming the issue that delivers it | [app/melyth.md](app/melyth.md) |
-| D-998 | An operator reads its description from a generated table of the operators the interface names | [app/melyth.md](app/melyth.md) |
 | D-999 | Melyth's own Properties controls replace only the rows they wire | [app/melyth.md](app/melyth.md) |
-| D-1000 | The gesture modal maps are recorded and generated, so a box, circle or lasso drag can read its keys | [app/melyth.md](app/melyth.md) |
-| D-1001 | An object Melyth adds takes its operator id from the generated Add menu, by title | [app/melyth.md](app/melyth.md) |
-| D-1002 | A catch-all arrival prefix that owns no generated row is removed, and the ratchet follows | [app/melyth.md](app/melyth.md) |
-| D-1003 | An enum the context narrows makes its class vary with the active object | [app/melyth.md](app/melyth.md) |
 | D-1004 | Menu search lists the rows the menus show for the active object | [app/melyth.md](app/melyth.md) |
-| D-1005 | The brand gate reads generated tables' shown columns and the reference's file names | [app/melyth.md](app/melyth.md) |
 | D-1006 | The status bar adds Memory and the reference's Verts, Faces and Tris; statistics stay on by default (D-217) | [app/melyth.md](app/melyth.md) |
-| D-1007 | A property row in another editor's menu names that editor's issue | [app/melyth.md](app/melyth.md) |
-| D-1008 | Window, file and preview operators name the issue that delivers them, not #116 | [app/melyth.md](app/melyth.md) |
 | D-1015 | Melyth's local event monitors stand aside while a modal panel or alert runs | [app/melyth.md](app/melyth.md) |
 | D-1016 | Preferences opens the Settings scene through SwiftUI's `openSettings` | [app/melyth.md](app/melyth.md) |
-| D-1019 | File ▸ Open Recent is a menu the reference builds in C, so the generator names it | [app/melyth.md](app/melyth.md) |
 | D-1020 | A view's resize re-reads the camera, cursor ring included, in the frame that redraws it | [app/melyth.md](app/melyth.md) |
 | D-1023 | Modifier changes reach a running transform from the registry's key monitor, not the 3D view's first-responder handler | [app/melyth.md](app/melyth.md) |
-| D-1024 | A generated choice shows its item's name, recorded by the inventory; the brand gate reads choice values | [app/melyth.md](app/melyth.md) |
 | D-1025 | Choosing a workspace hands keyboard focus back; the list never type-selects while you work elsewhere (superseded by D-1041) | [app/melyth.md](app/melyth.md) |
 | D-1026 | A mouse-down outside the editing text field ends its editing, from one app-wide monitor | [app/melyth.md](app/melyth.md) |
 | D-1028 | A pie opens on the pointer and shifts only by its own items' overflow past the window | [app/melyth.md](app/melyth.md) |
-| D-1029 | A keymap row whose menu label depends on a branch takes the operator's own name | [app/melyth.md](app/melyth.md) |
 | D-1030 | A row's help covers its name and icon, never the controls beside them | [app/melyth.md](app/melyth.md) |
 | D-1031 | An icon-only panel button is a fixed square, and an icon-only menu shows no indicator | [app/melyth.md](app/melyth.md) |
 | D-1032 | The transform's stop pointer is set by the view the pointer is over, on every cursor update | [app/melyth.md](app/melyth.md) |
@@ -268,16 +209,11 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-1051 | A panel body replacement keeps the generated panel's title and closed-at-first state | [app/melyth.md](app/melyth.md) |
 | D-1061 | An operator can run directly, without its dialog | [app/melyth.md](app/melyth.md) |
 | D-1062 | Info reports are selected in the app's log, not in the project | [app/melyth.md](app/melyth.md) |
-| D-1065 | A timed-out request says why | [crates/control.md](crates/control.md) |
-| D-1066 | Melyth ▸ System holds the reference's system tools | [app/melyth.md](app/melyth.md) |
-| D-1067 | Text is translated from one English catalogue, and other languages come only from Crowdin | [app/melyth.md](app/melyth.md) |
 | D-1068 | Reset to Default arrives with the property context menu | [app/melyth.md](app/melyth.md) |
 | D-1070 | A key nothing handles ends silently, in every window | [app/melyth.md](app/melyth.md) |
 | D-1071 | A check's windows stay off screen, and its retries never touch what it asserted | [app/melyth.md](app/melyth.md) |
 | D-1072 | A script's point is the screenshot's point | [app/melyth.md](app/melyth.md) |
 | D-1073 | The first click into a background window acts, and a script's click is the window's | [app/melyth.md](app/melyth.md) |
-| D-1074 | A unitless value shows its property's precision | [app/melyth.md](app/melyth.md) |
-| D-1075 | A screenshot can show the popover or panel over the window | [app/melyth.md](app/melyth.md) |
 | D-1076 | A scripted ⌘ key reaches Melyth's keymap before the menu bar | [app/melyth.md](app/melyth.md) |
 | D-1077 | Edit Property labels its fields and shows floats at precision 3 | [app/melyth.md](app/melyth.md) |
 | D-1079 | A script presses an AppKit button with performClick, and never waits on a control's tracking | [app/melyth.md](app/melyth.md) |
@@ -287,12 +223,10 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-1083 | A later script's keys reach the panel an earlier one opened | [app/melyth.md](app/melyth.md) |
 | D-1089 | A pending auto save keeps time in the background, and a failed one says so | [app/melyth.md](app/melyth.md) |
 | D-1090 | File ▸ Revert reopens the saved file after the reference's confirmation | [app/melyth.md](app/melyth.md) |
-| D-1096 | The startup file and templates are .melyth files in Application Support; preferences are a saved snapshot | [app/melyth.md](app/melyth.md) |
 | D-1097 | The File Browser is the reference's, its state per area in the window layout | [app/melyth.md](app/melyth.md) |
 | D-1101 | Save Screenshot (Editor) takes the inspector column's Outliner or Properties when the pointer is over it | [app/melyth.md](app/melyth.md) |
 | D-1102 | Melyth runs with malloc's large-block cache off | [app/swift-host.md](app/swift-host.md) |
 | D-1103 | A reference's thumbnail is drawn at its displayed size, and its image caches go with it | [app/melyth.md](app/melyth.md) |
-| D-1104 | Generated tables are read in place: the keymap shares its strings, descriptions and property definitions stay in the binary's text | [app/melyth.md](app/melyth.md) |
 | D-1105 | A control that arrives later is drawn, not an AppKit control kept disabled | [app/melyth.md](app/melyth.md) |
 | D-1109 | An area's window frame is kept per workspace and goes when the area does | [app/melyth.md](app/melyth.md) |
 | D-1110 | Every number in the interface is a NumberField, and the design gate refuses any other | [app/melyth.md](app/melyth.md) |
@@ -323,19 +257,15 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-1137 | The reference's workspaces are one editable list; + adds from the templates; operations are operators | [app/melyth.md](app/melyth.md) |
 | D-1138 | One app-level owner per region toggle, aimed at the area under the pointer | [app/melyth.md](app/melyth.md) |
 | D-1139 | Areas start as the reference's do, from a start table read from its factory startup | [app/melyth.md](app/melyth.md) |
-| D-1140 | A header toggle not built yet shows the reference's starting value | [app/melyth.md](app/melyth.md) |
 | D-1141 | A corner drag means what the pointer is over: split, join, dock or replace | [app/melyth.md](app/melyth.md) |
 | D-1142 | A workspace whose layout holds Properties has no inspector; saved built-ins take their layout from the current version | [app/melyth.md](app/melyth.md) |
 | D-1143 | The Image Editor has a tool-settings row in every mode, shown at first where the reference shows it | [app/melyth.md](app/melyth.md) |
 | D-1144 | A menu row follows its operator's title when the title follows state; Reset Layout lives in the workspace menu | [app/melyth.md](app/melyth.md) |
 | D-1145 | The 3D view's sidebar overlaps the view, as the reference's Region Overlap draws it | [app/melyth.md](app/melyth.md) |
 | D-1146 | ⇧F1–⇧F12 set the space under the pointer or cycle its sub-types | [app/melyth.md](app/melyth.md) |
-| D-1147 | More windows share the one project; operators act in the window in use | [app/melyth.md](app/melyth.md) |
 | D-1148 | A type-to-search menu gives its letters to the search | [app/melyth.md](app/melyth.md) |
 | D-1149 | Search… rows are one operator per menu | [app/melyth.md](app/melyth.md) |
-| D-1150 | The Toolbar popup keys tools as the reference generates them | [app/melyth.md](app/melyth.md) |
 | D-1151 | Tools are operators, and a shortcut can be added to one that has none | [app/melyth.md](app/melyth.md) |
-| D-1152 | Save System Info is an engine action, with the host lines from the app | [app/melyth.md](app/melyth.md) |
 | D-1153 | Interface preferences are user defaults read where they act, with the reference's defaults | [app/melyth.md](app/melyth.md) |
 | D-1154 | Input preferences start as the reference's, so ⌥-drag orbits only with Emulate 3 Button Mouse | [app/melyth.md](app/melyth.md) |
 | D-1155 | Each Preferences section is wired or names the layer that brings it; Themes is the macOS appearance | [app/melyth.md](app/melyth.md) |
@@ -344,17 +274,12 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-1158 | The status bar's banner reads the Info log; errors pop up at the pointer, not in an alert | [app/melyth.md](app/melyth.md) |
 | D-1159 | List editors take the View2D pan and scroll keys through one monitor | [app/melyth.md](app/melyth.md) |
 | D-1160 | Each editor's own keys run over it; ⌃Tab and Home are area operators | [app/melyth.md](app/melyth.md) |
-| D-1161 | The catch-all prefixes that named L02's tracker are gone; the ratchet drops to 34 | [app/melyth.md](app/melyth.md) |
 | D-1162 | Keymap presets and preferences are generated variants of the keymap | [app/melyth.md](app/melyth.md) |
-| D-1163 | Keys can wait for a click or a drag; ⌥ alone prompts for a tool | [app/melyth.md](app/melyth.md) |
-| D-1164 | Loop-built rows keep their properties, and the top bar comes from the recording | [app/melyth.md](app/melyth.md) |
 | D-1165 | A click count is read only from a press | [app/melyth.md](app/melyth.md) |
 | D-1166 | Readouts that change every second redraw only themselves | [app/melyth.md](app/melyth.md) |
 | D-1167 | Camera moves never reach SwiftUI: the 3D cursor and the axes ball draw in AppKit | [app/melyth.md](app/melyth.md) |
-| D-1169 | Redraw Timer submits without waiting, run_operator returns reports, and scripted input draws what a hidden window would | [app/melyth.md](app/melyth.md) |
 | D-1170 | Pin Scene is kept on the workspace record, and the unpinned scene on the window | [app/melyth.md](app/melyth.md) |
 | D-1171 | Collections in the 3D view's sidebar is native; Local Collections is a hidden set per area that the app keeps and sends | [app/melyth.md](app/melyth.md) |
-| D-1180 | Units are scene settings the engine checks; lengths and angles are shown and read in them by the client | [app/melyth.md](app/melyth.md) |
 | D-1181 | Properties shows no object when none is active | [app/melyth.md](app/melyth.md) |
 | D-1182 | A generated row can name its own issue, and a tab makes a generated row live through one environment hook | [app/melyth.md](app/melyth.md) |
 | D-1186 | The Outliner's drag and drop is a pointer drag inside the Outliner; the icon keeps the system drag for other editors | [app/melyth.md](app/melyth.md) |
@@ -395,40 +320,22 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-1236 | Statistics lists what the reference lists, with edges counted when a mesh is built | [app/melyth.md](app/melyth.md) |
 | D-1237 | Dolly View from the menu, View Lock Center, quad-view framing, and a view keeps its camera view | [app/melyth.md](app/melyth.md) |
 | D-1238 | Render Region, and the camera view's guides drawn as the reference draws them | [app/melyth.md](app/melyth.md) |
-| D-1239 | A camera's background images wait for image data-blocks (#142) | [app/melyth.md](app/melyth.md) |
 | D-1240 | The Measure tool: rulers kept on the scene, drawn from screen geometry the engine computes | [app/melyth.md](app/melyth.md) |
-| D-1241 | The View sidebar, the visibility popover and the overlays no longer wait on #119 | [app/melyth.md](app/melyth.md) |
 | D-1242 | ⌥ never grabs a gizmo handle, with or without Emulate 3 Button Mouse | [app/melyth.md](app/melyth.md) |
-| D-1243 | Overlay wires are pulled toward the eye by a share of their distance, as the reference's offset | [app/melyth.md](app/melyth.md) |
-| D-1244 | Edit Mode's own transforms wait for the editable mesh (#125), not L05 | [app/melyth.md](app/melyth.md) |
-| D-1245 | Rotation modes, locks and deltas sit beside the transform, which stays the evaluated rotation | [app/melyth.md](app/melyth.md) |
-| D-1246 | To Deltas, Visual Transform and Clear Origin follow the reference's own arithmetic, and Clear honours locks | [app/melyth.md](app/melyth.md) |
-| D-1247 | Apply and Set Origin run over the selection, and Apply bakes the deltas | [app/melyth.md](app/melyth.md) |
-| D-1248 | Mirror is a transform kind, and the menu's six rows are the same transform with an axis already picked | [app/melyth.md](app/melyth.md) |
 | D-1249 | Randomize Transform draws what the reference draws, and Align Objects keeps the reference's arithmetic | [app/melyth.md](app/melyth.md) |
 | D-1250 | A last operation decodes per action, and an operator that finishes without a change still opens its panel | [app/melyth.md](app/melyth.md) |
-| D-1251 | Look at Surface aims by the surface the pointer is over, from the start each frame | [app/melyth.md](app/melyth.md) |
-| D-1252 | To Sphere, Shear, Bend and Push/Pull are modal kinds whose motion is worked out per point | [app/melyth.md](app/melyth.md) |
 | D-1253 | An operator can name the editors it serves, and a menu row resolves only in those | [app/melyth.md](app/melyth.md) |
-| D-1254 | Typed values during a transform are the reference's numeric input: a value per component, a cursor, and expressions | [app/melyth.md](app/melyth.md) |
 | D-1255 | Every snap target and snapping option is the reference's, and the header shows the reference's icons | [app/melyth.md](app/melyth.md) |
 | D-1256 | B picks the snap base, A and ⌥A keep snap points, and a turn or scale snaps onto targets | [app/melyth.md](app/melyth.md) |
 | D-1257 | Connected Only measures geodesic distance across faces, and Projected from View flattens along the view | [app/melyth.md](app/melyth.md) |
 | D-1258 | The 3D cursor keeps a rotation mode the way an object does, and a turn set any other way keeps it | [app/melyth.md](app/melyth.md) |
-| D-1259 | Cursor to Grid and Selection to Grid take the view's grid step as an argument | [app/melyth.md](app/melyth.md) |
 | D-1260 | Affect Only Origins counter-transforms each moved mesh's data, once per mesh, and pins its pivot | [app/melyth.md](app/melyth.md) |
-| D-1261 | Gimbal is the active object's Euler axes, and an axis is mapped between frames by solving, not projecting | [app/melyth.md](app/melyth.md) |
 | D-1262 | Custom orientations live in the scene's tool settings, and the scene slot keeps an index beside a plain Custom | [app/melyth.md](app/melyth.md) |
 | D-1263 | The tools' orientation slots are the scene's, beside the scene's own | [app/melyth.md](app/melyth.md) |
 | D-1264 | The Transform tool is a tool gizmo of three modes, and Scale Cage drives the ordinary Scale about the opposite side | [app/melyth.md](app/melyth.md) |
 | D-1265 | The Cursor tool's Geometry and Transform are the reference's, and each tool says what its drag does | [app/melyth.md](app/melyth.md) |
 | D-1266 | Look at Surface lists the Transform Axis Target Modal Map's keys | [app/melyth.md](app/melyth.md) |
-| D-1267 | Holding ⌥ unclamps Bend, as the reference's alternate-transform flag does | [app/melyth.md](app/melyth.md) |
-| D-1268 | The floor's axes are the reference's smoothed lines, mixed premultiplied | [app/melyth.md](app/melyth.md) |
-| D-1269 | Passes are timed on the GPU, and the outline gathers its mask four texels at a time | [app/melyth.md](app/melyth.md) |
-| D-1270 | ⇧Tab during a transform switches Snap without an undo step | [app/melyth.md](app/melyth.md) |
 | D-1271 | Scripted middle-button events carry the middle button's number | [app/melyth.md](app/melyth.md) |
-| D-1272 | During a transform ⌥ only lets a scroll through | [app/melyth.md](app/melyth.md) |
 | D-1273 | A rebuilt scripted event is placed by solving the window's mapping | [app/melyth.md](app/melyth.md) |
 | D-1334 | A mode's keymap is matched before its view's own, as the reference adds the view's last | [app/melyth.md](app/melyth.md) |
 | D-1338 | A view key Melyth gives the Mac wins over the reference's ⌘ copy of a Ctrl row | [app/melyth.md](app/melyth.md) |
@@ -442,30 +349,24 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-1476 | Edit Mode's header has the Mesh Edit Mode popover, drawn from the generated panels | [app/melyth.md](app/melyth.md) |
 | D-1529 | Object Data's layer lists, specials and dialogs are registered for every window, not with a 3D view | [app/melyth.md](app/melyth.md) |
 | D-1560 | Edit Mode's tool column is the reference's, and each mode keeps its own active tool | [app/melyth.md](app/melyth.md) |
-| D-1561 | A mesh tool's press or drag runs what its keymap row names, and a drag nothing takes moves | [app/melyth.md](app/melyth.md) |
 | D-1562 | A tool's settings are its own and are kept per person, as the Cursor tool's are | [app/melyth.md](app/melyth.md) |
 | D-1566 | Smooth and Randomize drags are the reference's value interaction | [app/melyth.md](app/melyth.md) |
 | D-1567 | A Spin drag spins by nothing until the spin gizmos exist | [app/melyth.md](app/melyth.md) |
 | D-1604 | Ctrl+. toggles Affect Only Origins, and the Options popover heads its column Affect Only | [crates/interface.md](crates/interface.md) |
 | D-1621 | The number keys hide other collections by the reference's index, with and without Shift | [app/melyth.md](app/melyth.md) |
-| D-1622 | Outliner walk keys open, close and start from the clicked row as the reference's | [app/melyth.md](app/melyth.md) |
 | D-1625 | The File Browser's operators read the current listing, and rows are found by file | [app/melyth.md](app/melyth.md) |
 | D-1626 | Filter focuses the search field of the editor under the pointer | [app/melyth.md](app/melyth.md) |
 | D-1627 | Maximize Area hides the workspace list and the inspector | [app/melyth.md](app/melyth.md) |
-| D-1628 | Menus read Local View and Quad View, and the camera's type, as the reference's | [app/melyth.md](app/melyth.md) |
 | D-1629 | Vector fields stack, parented objects show Parent Inverse, and the cursor follows View Lock | [app/melyth.md](app/melyth.md) |
 | D-1630 | Save Preferences shows when Auto-Save is off, and the template-only row waits for templates | [app/melyth.md](app/melyth.md) |
 | D-1640 | A panel a script opens on screen sits one level below normal, behind every app | [app/melyth.md](app/melyth.md) |
 | D-1641 | A menu opens only while Melyth is active or a script holds it | [app/melyth.md](app/melyth.md) |
 | D-1642 | A background copy keeps its preferences in a domain of its own | [app/melyth.md](app/melyth.md) |
-| D-1643 | A key with several keymap rows runs the first row whose operator can run, and a menu-bar command answers its other rows | [app/melyth.md](app/melyth.md) |
 | D-1645 | Scripted input sends keypad keys, wheel notches and pinches | [app/melyth.md](app/melyth.md) |
 | D-1646 | A key or a header menu acts on the area under the pointer when it runs | [app/melyth.md](app/melyth.md) |
-| D-1647 | Developer Extras is a recorded state, read as its own axis | [app/melyth.md](app/melyth.md) |
 | D-1648 | A scripted click on a text view posts its release first | [app/melyth.md](app/melyth.md) |
 | D-1649 | Each run of the check binaries keeps its preferences apart | [app/melyth.md](app/melyth.md) |
 | D-1653 | Drag is the scene's, and every tool the reference gives a fallback has it | [app/melyth.md](app/melyth.md) |
-| D-1670 | An Edit Mode tool's click row runs on the release before a click selects | [app/melyth.md](app/melyth.md) |
 | D-1671 | The placement tools are a mode's active tool like the mesh tools, and drag from the press point | [app/melyth.md](app/melyth.md) |
 | D-1710 | A menu row greyed with no reason is listed, by a walk of the menus the window shows | [app/melyth.md](app/melyth.md) |
 | D-1711 | A submenu is drawn in its parent's context, and Toggle Quad View only under the 3D view | [app/melyth.md](app/melyth.md) |
@@ -473,16 +374,12 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-1713 | Look at Surface is available wherever there is a 3D view, as the reference's poll | [app/melyth.md](app/melyth.md) |
 | D-1714 | The Spreadsheet's data set list is its toolbar, and T toggles a channel region it does not have | [app/melyth.md](app/melyth.md) |
 | D-1715 | Collections answer ID Data ▸ Make Single User, which the reference lists in View Layer and Scenes only | [app/melyth.md](app/melyth.md) |
-| D-1716 | Clear Parent is registered with the window's commands, not by the 3D view | [app/melyth.md](app/melyth.md) |
 | D-1717 | Over the inspector's Outliner the Area rows are greyed with a reason | [app/melyth.md](app/melyth.md) |
-| D-1718 | A planned operator lends its row its arrival, and playback is the window's | [app/melyth.md](app/melyth.md) |
 | D-1729 | Corrective Flip Normals turns faces inside out only when it is off | [app/melyth.md](app/melyth.md) |
 | D-1755 | Set Attribute opens a popup that runs on the first change and adjusts the step after | [app/melyth.md](app/melyth.md) |
-| D-1784 | Measure in Edit Mode is Object Mode's tool, snapping onto every object including the one being edited | [app/melyth.md](app/melyth.md) |
 | D-1788 | The Spreadsheet's Selected Only is a per-request mask, never part of the kept table or its cached filter | [app/melyth.md](app/melyth.md) |
 | D-1852 | A redo panel shows a world vector in the reference's axes | [app/melyth.md](app/melyth.md) |
 | D-1855 | Tooltips appear after half a second, toolbar tools show their name first, and every tool has a description and shortcut | [app/melyth.md](app/melyth.md) |
-| D-1856 | About Melyth is Melyth's own window, and the build stamps the version, commit and date it shows | [app/melyth.md](app/melyth.md) |
 | D-1857 | A control arrives with an open issue, never a roadmap slice, and Edit Mode has the transform tools and gizmo | [app/melyth.md](app/melyth.md) |
 | D-1858 | Navigating asks for a frame, it never draws one from the event | [app/melyth.md](app/melyth.md) |
 | D-1860 | Every control in the window shows Melyth's own tooltip, and only menu items keep the system's | [app/melyth.md](app/melyth.md) |
@@ -492,32 +389,24 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-1864 | With Individual Origins and the Normal orientation, each island turns, scales and moves along its own axes | [app/melyth.md](app/melyth.md) |
 | D-1892 | Editors preview a drag by undoing and reapplying one grouped step | [app/melyth.md](app/melyth.md) |
 | D-1893 | Play In freezes an editor by laying a snapshot of it over itself | [app/melyth.md](app/melyth.md) |
-| D-1894 | An animation area's filters and header settings live in one per-area store | [app/melyth.md](app/melyth.md) |
 | D-1895 | Display preferences stay in the app; keying preferences go to the engine | [app/melyth.md](app/melyth.md) |
 | D-1896 | Timecodes use the reference's five styles and its brevity rule | [app/melyth.md](app/melyth.md) |
 | D-1897 | Ghost curves belong to the area and are not saved | [app/melyth.md](app/melyth.md) |
 | D-1898 | The Data API's keying set and driver operators wait for the Data API view | [app/melyth.md](app/melyth.md) |
 | D-1899 | Playback FPS is averaged over the reference's number of samples | [app/melyth.md](app/melyth.md) |
 | D-1900 | The animation editors draw their own headers | [app/melyth.md](app/melyth.md) |
-| D-1907 | Typing `#` in a number field drives it by the expression | [app/melyth.md](app/melyth.md) |
 | D-1912 | Redraw Timer's Animation Step and Animation Play | [app/melyth.md](app/melyth.md) |
 | D-1913 | An editor view's identity is its editor, so switching an area's editor rebuilds it | [app/melyth.md](app/melyth.md) |
 | D-1914 | A menu row finds the operator that serves its editor, even when another editor owns the id | [app/melyth.md](app/melyth.md) |
 | D-1917 | A field takes its key state's tint, and key states are cached per revision | [app/melyth.md](app/melyth.md) |
-| D-1921 | A background copy is launched hidden, puts its windows one level below normal, then shows them | [app/melyth.md](app/melyth.md) |
 | D-1931 | Every interactive control has a stable id: the scopes it sits in, then its own name | [app/melyth.md](app/melyth.md) |
-| D-1934 | The interface is read and driven by id, from Melyth's own controls, with no positions guessed | [app/melyth.md](app/melyth.md) |
 | D-2020 | The export panels are the reference's sidebars, and Forward and Up are kept apart by the engine | [app/melyth.md](app/melyth.md) |
 | D-2130 | Edit Mode's menus, keymap and tools follow the edited data type | [app/melyth.md](app/melyth.md) |
 | D-2131 | The spreadsheet has a Point Cloud domain and the statistics a Points row | [app/melyth.md](app/melyth.md) |
-| D-2218 | Editing a lattice shows the Lattice menus, keymap and tools | [app/melyth.md](app/melyth.md) |
 | D-2219 | Properties ▸ Data shows the Shape Keys panel for a lattice | [app/melyth.md](app/melyth.md) |
-| D-2246 | Convert ▸ Mesh makes one mesh object per family from its basis's surface | [app/melyth.md](app/melyth.md) |
 | D-2247 | Editing a metaball shows the Metaball menus, keymap, tools and the Active Element by type | [app/melyth.md](app/melyth.md) |
 | D-2327 | Editing a text shows the Text menus, the Font keymap and the Select Text tool, and typing goes to the text | [app/melyth.md](app/melyth.md) |
 | D-2328 | Melyth draws the Font and Text Boxes panels, one row per slot and per box | [app/melyth.md](app/melyth.md) |
-| D-2329 | The Outliner lists fonts under Fonts, a user per style slot | [app/melyth.md](app/melyth.md) |
-| D-2356 | Add ▸ Curve ▸ Empty Hair places the curves without the node-group modifiers | [app/melyth.md](app/melyth.md) |
 | D-2384 | Draw shows the legacy curve's settings only | [crates/interface.md](crates/interface.md) |
 | D-2415 | A generated Swift case that would start with a digit takes a leading underscore | [app/swift-host.md](app/swift-host.md) |
 | D-2474 | Solid shading's volume density waits for the raymarching renderer | [app/melyth.md](app/melyth.md) |
@@ -529,13 +418,9 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-2614 | A shortcut runs the copy of a shared operator whose editor is under the pointer | [crates/interface.md](crates/interface.md) |
 | D-2622 | An Object or Collection socket picks from a menu inside the node row control | [crates/interface.md](crates/interface.md) |
 | D-2693 | A node value shown outside the node carries its name beside it | [crates/interface.md](crates/interface.md) |
-| D-2694 | A number is written as the reference writes it: plain digits, a point, and inf at the float's limit | [app/melyth.md](app/melyth.md) |
 | D-2763 | Node editor headers branch per tree type, as the reference's header does | [app/melyth.md](app/melyth.md) |
-| D-2769 | A tool row counts as built only when its exact tool is registered | [app/melyth.md](app/melyth.md) |
 | D-2790 | A parameter typed as a plain TaggedOperation gets one of its variants as its example | [app/swift-host.md](app/swift-host.md) |
 | D-2800 | Scripted input closes a held menu as a person would, and never types into a field it could not reach | [app/melyth.md](app/melyth.md) |
-| D-2812 | A menu that inlines another menu's contents keeps the place it inlines them | [app/melyth.md](app/melyth.md) |
-| D-2813 | The Add Modifier menu lists the bundled modifier assets by catalog as the reference does | [app/melyth.md](app/melyth.md) |
 | D-2828 | A click within the Motion Threshold of the last one cycles through the objects under it | [crates/interface-orchestrator.md](crates/interface-orchestrator.md) |
 | D-2831 | MMB Action, Alt-MMB Drag Action and Activate Gizmo change the 3D view's own mouse handling | [app/melyth.md](app/melyth.md) |
 | D-2915 | A workspace window opens with no text field holding its keys | [app/melyth.md](app/melyth.md) |
@@ -544,13 +429,10 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-2995 | Every mode but Object Mode uses its own keymap in place of Object Mode's | [app/melyth.md](app/melyth.md) |
 | D-3001 | Mirror Editing is remembered on only for a mesh in Edit Mode | [app/melyth.md](app/melyth.md) |
 | D-3002 | The Outliner lists an armature's pose, bones and bone collections | [app/melyth.md](app/melyth.md) |
-| D-3041 | Brush and texture panels are recorded per subject, and each row carries the subjects it shows for | [app/melyth.md](app/melyth.md) |
 | D-3141 | Opening a file outside an editor uses only the object-drop handlers | [app/melyth.md](app/melyth.md) |
 | D-3142 | Saving the project saves or packs modified images by the reference's rules, decided in the engine | [app/melyth.md](app/melyth.md) |
 | D-3143 | The panel recording covers the scene's render states, and every render row names the issue that delivers it | [app/melyth.md](app/melyth.md) |
-| D-3147 | The scene's render states are a second axis of panel visibility, ANDed with the object's | [app/melyth.md](app/melyth.md) |
 | D-3148 | Movies are encoded by the app with Apple's media frameworks from frames the engine stages | [app/melyth.md](app/melyth.md) |
-| D-3162 | A panel's state mask holds 256 states, written as one hex literal on both sides | [app/melyth.md](app/melyth.md) |
 | D-3230 | A control is scrolled away when its centre is outside a clip view around it, measured in the window | [app/melyth.md](app/melyth.md) |
 | D-3231 | The keymap list starts with every keymap folded | [app/melyth.md](app/melyth.md) |
 | D-3232 | Setting a text field to a value deletes what it held before typing | [app/melyth.md](app/melyth.md) |
@@ -560,7 +442,6 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-3330 | Vertex group locks by bone selection, and the Weights menu's tool rows set the tool | [app/melyth.md](app/melyth.md) |
 | D-3364 | Relax and Pinch repeat at a fixed 60 steps a second while the brush is held | [crates/interface.md](crates/interface.md) |
 | D-3365 | UV brush size is in points | [crates/interface.md](crates/interface.md) |
-| D-3368 | The endpoint writes each reply in one call | [crates/control.md](crates/control.md) |
 | D-3369 | The Image and UV Editors' Overlays popover holds the reference's panels, kept per area | [crates/interface.md](crates/interface.md) |
 | D-3372 | UV layouts draw as a handful of batched paths | [crates/interface.md](crates/interface.md) |
 | D-3381 | A press in the viewport makes it first responder only when it is not already | [app/melyth.md](app/melyth.md) |
@@ -576,7 +457,6 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-3698 | The system encoder takes bit depth, HDR tags, speed, B-frames and autosplit from the scene | [app/melyth.md](app/melyth.md) |
 | D-3699 | Cycles rows bind by their generated definitions, preferring Cycles under the path tracer | [app/melyth.md](app/melyth.md) |
 | D-3716 | A dictionary entry too long for one file is split between its array's elements | [app/swift-host.md](app/swift-host.md) |
-| D-3801 | The panels are recorded with Melyth's render device, the GPU | [app/melyth.md](app/melyth.md) |
 | D-3857 | The Shader Editor's Line Style type edits the active line set's line style | [crates/screen.md](crates/screen.md) |
 | D-3876 | The Shadow Terminator rows are object settings read and set by path | [app/melyth.md](app/melyth.md) |
 | D-3877 | The Lens panel's panoramic rows are laid out by hand for the path tracer | [app/melyth.md](app/melyth.md) |
@@ -590,10 +470,7 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-4144 | A running render or bake keeps Melyth out of App Nap until it ends | [app/melyth.md](app/melyth.md) |
 | D-4156 | Dropped shape keys move as the reference's tree moves them, one key at a time | [app/melyth.md](app/melyth.md) |
 | D-4309 | Every long-lived engine cache reports what it holds and how often it's hit | [app/melyth.md](app/melyth.md) |
-| D-4311 | A sculpt session lives on the heap, so an Engine stays small on the stack | [app/melyth.md](app/melyth.md) |
 | D-4315 | The Outliner's decisions are made in Rust: an interface reads its rows and sends its gestures | [app/melyth.md](app/melyth.md) |
-| D-4334 | Cycles Debug is a recorded preference state, and the Debug panel's rows follow the system | [app/melyth.md](app/melyth.md) |
-| D-4339 | Bake from Multires is a recorded scene state for each bake type | [app/melyth.md](app/melyth.md) |
 | D-4510 | Every Grease Pencil modifier and effect settings type lives in grease-pencil-effects-core | [crates/interface.md](crates/interface.md) |
 | D-4579 | Headless "open, run, render" parses its steps in the app, and the loop belongs to the action registry | [app/swift-host.md](app/swift-host.md) |
 | D-4621 | A node's outline is recoloured, never ringed | [app/melyth.md](app/melyth.md) |
@@ -624,14 +501,11 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-4767 | Every editor's background, header and text come from the reference's theme | [app/melyth.md](app/melyth.md) |
 | D-4768 | A popup sits over the window the person is in, not the one that happens to be listed first | [app/melyth.md](app/melyth.md) |
 | D-4769 | A report fills the strip above the status bar instead of a fixed box over it | [app/melyth.md](app/melyth.md) |
-| D-4778 | A colour the theme names by string is resolved once per theme change, not once per row | [app/melyth.md](app/melyth.md) |
 | D-4779 | The control mirror is built when something looks at it, not on every draw | [app/melyth.md](app/melyth.md) |
 | D-4780 | A workspace keeps its viewports while the person is moving between workspaces | [app/melyth.md](app/melyth.md) |
 | D-4781 | An interaction's timings stay in the app until they are asked for | [app/melyth.md](app/melyth.md) |
 | D-4782 | Binding the view an area already has keeps the values it has read | [app/melyth.md](app/melyth.md) |
 | D-4783 | A tool's icon is checked against the reference pack, not against the system's symbols | [app/melyth.md](app/melyth.md) |
-| D-4784 | A step's Info-log line is worked out without sending the log across the boundary | [app/melyth.md](app/melyth.md) |
-| D-4785 | The reference's node assets are listed and encoded once | [app/melyth.md](app/melyth.md) |
 | D-4786 | The interface's latency is measured by a script in the repository | [app/melyth.md](app/melyth.md) |
 | D-4787 | A refresh whose project has not moved builds and encodes none of it | [app/melyth.md](app/melyth.md) |
 | D-4788 | A number field being dragged is lifted by a shadow behind it | [app/melyth.md](app/melyth.md) |
@@ -641,7 +515,6 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-4838 | A popup's corner radius comes from the theme, not from a constant beside each region | [app/melyth.md](app/melyth.md) |
 | D-4839 | A menu row is laid out by the reference's own shares of the row height | [app/melyth.md](app/melyth.md) |
 | D-4840 | A menu table carries the reference's icon id | [app/melyth.md](app/melyth.md) |
-| D-4841 | The icons still drawn from Apple's set are counted, and the count may only fall | [app/melyth.md](app/melyth.md) |
 | D-4842 | A menu row that opens a menu carries that menu's rows | [app/melyth.md](app/melyth.md) |
 | D-4843 | The Outliner opens its submenus instead of folding them into one list | [app/melyth.md](app/melyth.md) |
 | D-4847 | A drop-down squares the two corners against the button it opened from | [app/melyth.md](app/melyth.md) |
@@ -650,44 +523,21 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-4870 | The scene-wide properties tabs and the Image editor's drawing kit are crates of their own | [app/melyth.md](app/melyth.md) |
 | D-4871 | Shared concepts behind the interface crates' module cycles sit in lower modules | [app/melyth.md](app/melyth.md) |
 | D-4876 | A popup's spec sits in a module of its own, below the region that draws it | [app/melyth.md](app/melyth.md) |
-| D-4881 | The brand gate allows the .blend file format and still refuses the reference's name | [app/melyth.md](app/melyth.md) |
 | D-4900 | The overlay draws again when a bound 3D view's camera has moved | [app/melyth.md](app/melyth.md) |
 | D-4901 | A scripted input's reply counts the frames the 3D view and the overlay drew | [app/melyth.md](app/melyth.md) |
-| D-4940 | Grease Pencil is a data-block kind the library layer knows, so appending a Grease Pencil object brings its drawings | [app/melyth.md](app/melyth.md) |
-| D-4941 | Cloth's settings reach the scene field table through its pointers, recorded from the physics probe | [app/melyth.md](app/melyth.md) |
-| D-4942 | An override's property paths are checked against the data-block's schema, because its JSON leaves defaults out | [app/melyth.md](app/melyth.md) |
-| D-4943 | A hierarchy leaf is an override that uses no other override of its hierarchy, not one that none uses | [app/melyth.md](app/melyth.md) |
-| D-4944 | Appending from a .blend splits the path at the Melyth extension in the session, not in the library layer | [app/melyth.md](app/melyth.md) |
-| D-4945 | The packed-image fixture was re-recorded, because packing a clean generated image packs nothing | [app/melyth.md](app/melyth.md) |
-| D-4960 | The reference re-decoded the compression samples after the rename lengthened the generator string | [app/melyth.md](app/melyth.md) |
-| D-4961 | The gltfpack driver's absence is carried into the write as a typed step, not raised before it | [app/melyth.md](app/melyth.md) |
-| D-4962 | Setup Tracking Scene keeps the camera's lens when the clip never learned its focal length | [app/melyth.md](app/melyth.md) |
-| D-4963 | A modifier's and a brush's texture evaluates its own node tree, with no other texture in reach | [app/melyth.md](app/melyth.md) |
-| D-4964 | A texture or texture node group write is a geometry change, because modifiers read it | [app/melyth.md](app/melyth.md) |
 | D-4966 | A menu draws the reference's own art, never a system symbol | [app/melyth.md](app/melyth.md) |
 | D-4971 | The screen's reply stops carrying a region resize the engine has already applied | [crates/hosting.md](crates/hosting.md) |
 | D-4974 | A pie entry carries the reference's icon, and the checkbox is only for an entry without one | [crates/interface.md](crates/interface.md) |
-| D-4975 | A character the interface font cannot draw is replaced by the reference's own words | [crates/interface.md](crates/interface.md) |
 | D-4978 | A popup is drawn by the screen it was opened from, and has no window or surface of its own | [app/melyth.md](app/melyth.md) |
-| D-4982 | A screenshot says what each 3D view in it actually is | [crates/control.md](crates/control.md) |
 | D-4984 | One icon name, one table, one drawing path | [crates/interface.md](crates/interface.md) |
 | D-4988 | A published object type a mirrored type points at must be declared in Swift | [app/swift-host.md](app/swift-host.md) |
-| D-5000 | An operator's unavailable sentence lives in `melyth-names`, below every operator set | [app/melyth.md](app/melyth.md) |
-| D-5001 | A flattened enum is mirrored once, under its own Rust name | [app/melyth.md](app/melyth.md) |
-| D-5002 | A viewport operator's availability and state are read from the engine when they are asked | [app/melyth.md](app/melyth.md) |
-| D-5003 | A preset's values are typed in Rust as the preset file writes them | [app/melyth.md](app/melyth.md) |
-| D-5004 | A 3D view's shading, overlays and gizmos are the Rust types, mirrored, not Swift copies | [app/melyth.md](app/melyth.md) |
-| D-5005 | The engine snapshot decodes the generated Rust types, and a listing that flattens one holds it whole | [app/melyth.md](app/melyth.md) |
 | D-5006 | A pointer move sends only the node editor's pointer and focus, and an area's regions are read once per change | [app/melyth.md](app/melyth.md) |
-| D-5007 | A field skipped at a non-zero default keeps that default in its schema | [app/melyth.md](app/melyth.md) |
 | D-5008 | Interface regions are laid out, hit-tested and painted by Rust on the GPU | [app/melyth.md](app/melyth.md) |
 | D-5009 | Interface text is rasterised in Rust from the font the host hands over | [app/melyth.md](app/melyth.md) |
 | D-5010 | A region redraws only when the engine's interface revision or its own state moved | [app/melyth.md](app/melyth.md) |
 | D-5011 | The whole window is one Rust screen, and a workspace switch never reaches SwiftUI | [app/melyth.md](app/melyth.md) |
-| D-5012 | A viewport click projects each vertex once and keeps only the triangles under the click square | [app/melyth.md](app/melyth.md) |
 | D-5013 | Every window and every workspace shows the Rust screen; an unported editor is hosted inside its own area | [app/melyth.md](app/melyth.md) |
 | D-5014 | The host adds an icon to the atlas the first time a region draws it | [app/melyth.md](app/melyth.md) |
-| D-5015 | The viewport operator structure is remembered per engine state, and states are fetched per set | [app/melyth.md](app/melyth.md) |
 | D-5016 | Workspaces are switched from the top bar's tabs only; the sidebar is gone | [app/melyth.md](app/melyth.md) |
 | D-5017 | Region text turns clockwise about its baseline origin, in quarter turns | [app/melyth.md](app/melyth.md) |
 | D-5018 | Pictures with alpha are drawn over the reference's checkerboard | [app/melyth.md](app/melyth.md) |
@@ -717,12 +567,9 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-5042 | Workspaces are listed in a left Rust sidebar; the top bar has no workspace tabs | [app/melyth.md](app/melyth.md) |
 | D-5043 | The host sends the status bar's hints, warning and memory with the window facts | [app/melyth.md](app/melyth.md) |
 | D-5044 | Save Screenshot (Editor) reads the Rust screen's area frames | [app/melyth.md](app/melyth.md) |
-| D-5045 | Node panels come from the reference's node declarations and are opened per node | [app/melyth.md](app/melyth.md) |
 | D-5046 | A node tree shown for the first time keeps the editor's zoom | [app/melyth.md](app/melyth.md) |
-| D-5047 | Interface icons are the reference's icon files, rasterised in Rust at the reference's scale | [app/melyth.md](app/melyth.md) |
 | D-5048 | The docked asset shelf shows whole rows of tiles | [app/melyth.md](app/melyth.md) |
 | D-5049 | A region surface frees its offscreen frame once the window shows again | [app/melyth.md](app/melyth.md) |
-| D-5050 | The Shading workspace's 3D view starts showing the studio world and the reference spheres | [app/melyth.md](app/melyth.md) |
 | D-5051 | The compositor's docked node asset shelf adds a node group on a click | [app/melyth.md](app/melyth.md) |
 | D-5052 | The 3D view's header keeps its left side, spaces like the reference and scrolls when it overflows | [app/melyth.md](app/melyth.md) |
 | D-5053 | The Image Editor takes its workspace's defaults the first time it is shown | [app/melyth.md](app/melyth.md) |
@@ -737,31 +584,16 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-5062 | The main window opens over the whole usable desktop | [app/melyth.md](app/melyth.md) |
 | D-5063 | A 3D view appears only after the screen around it has drawn its first frame | [app/melyth.md](app/melyth.md) |
 | D-5064 | A workspace's 3D views give back their GPU memory when another workspace is shown | [app/melyth.md](app/melyth.md) |
-| D-5065 | The GPU device is created without wgpu's indirect-call validation | [app/melyth.md](app/melyth.md) |
 | D-5066 | Interface text reads glyphs lazily from one shared copy of the reference's Inter | [app/melyth.md](app/melyth.md) |
-| D-5067 | The action catalogue keeps the schema's definitions once and builds each action's schema on demand | [app/melyth.md](app/melyth.md) |
-| D-5068 | Renderers on one GPU device share the baked studio world and the BSDF tables, and free the world when no view shows it | [app/melyth.md](app/melyth.md) |
-| D-5069 | Depth buffers used only inside one pass are memoryless | [app/melyth.md](app/melyth.md) |
-| D-5070 | A moved view drops its film history and velocity targets once its interactive samples are drawn | [app/melyth.md](app/melyth.md) |
 | D-5071 | A 3D view draws a fresh frame whenever it is shown or uncovered | [app/melyth.md](app/melyth.md) |
-| D-5072 | Material Preview's pipelines and caches belong to the views that show it | [app/melyth.md](app/melyth.md) |
-| D-5073 | The passes of one material share one shader module | [app/melyth.md](app/melyth.md) |
-| D-5074 | A renderer nothing holds is released by the GPU buffer collection | [app/melyth.md](app/melyth.md) |
-| D-5075 | The decoded studio world map belongs to the views that show it | [app/melyth.md](app/melyth.md) |
 | D-5076 | A Rust-drawn window draws again as soon as it is uncovered, and an open popup keeps the pointer | [app/melyth.md](app/melyth.md) |
 | D-5077 | The statistics popup is a Rust form whose readings refresh in place, and memory regions are walked every fifth second | [app/melyth.md](app/melyth.md) |
 | D-5078 | Every menu inside Melyth's windows is a Rust menu list with submenus, and only the macOS menu bar stays native | [app/melyth.md](app/melyth.md) |
 | D-5079 | A properties row the engine cannot read is found by a sweep, and each empty field is fixed where its value lives | [app/melyth.md](app/melyth.md) |
 | D-5080 | A property Melyth reads but does not store shows the reference default, disabled with its arrival | [app/melyth.md](app/melyth.md) |
-| D-5081 | The startup cube's material holds the startup file's values, not a new material's | [app/melyth.md](app/melyth.md) |
-| D-5082 | The interface's logic is Rust, reached through typed interface requests, and pure ones need no engine | [app/melyth.md](app/melyth.md) |
 | D-5083 | Interface session state lives in the engine, and each gesture step is one engine call | [app/melyth.md](app/melyth.md) |
-| D-5084 | Interface titles and symbols are Rust, and the interface requests reach the part and curve-paint crates | [app/melyth.md](app/melyth.md) |
 | D-5085 | A mirrored field is optional only where Rust has `Option` | [app/melyth.md](app/melyth.md) |
 | D-5086 | Drawing reads positions in bulk: one interface request per draw, not per point | [app/melyth.md](app/melyth.md) |
-| D-5087 | The Swift `Action` mirror keeps Rust's groups | [app/melyth.md](app/melyth.md) |
-| D-5088 | A viewport operator's presentation is Rust data, and Swift only carries out its effect | [app/melyth.md](app/melyth.md) |
-| D-5089 | The design and brand gates skip the generated interface mirror | [app/melyth.md](app/melyth.md) |
 | D-5090 | The string catalogues collect interface text from Rust as well as Swift | [app/melyth.md](app/melyth.md) |
 | D-5091 | The keymap in effect is held in Rust, and every keymap lookup carries only its arguments | [app/melyth.md](app/melyth.md) |
 | D-5092 | An interface request carries only what it reads, and a list asks once | [app/melyth.md](app/melyth.md) |
@@ -827,7 +659,6 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-5152 | An injected drag reaches the region that took the press | [app/melyth.md](app/melyth.md) |
 | D-5153 | An area's rectangles cross the boundary as a list, not a map keyed by its id | [app/melyth.md](app/melyth.md) |
 | D-5154 | A timing guard measures its quickest run, not its median | [app/melyth.md](app/melyth.md) |
-| D-5155 | The command tools are looked up by the name their schema carries | [app/melyth.md](app/melyth.md) |
 | D-5156 | A press outside a popup closes it and goes no further, unless it opens another menu | [app/melyth.md](app/melyth.md) |
 | D-5157 | A popup's shadow falls off over the frame's shadow room | [app/melyth.md](app/melyth.md) |
 | D-5158 | A provider's change is noted at once and drained before the table is read | [app/melyth.md](app/melyth.md) |
@@ -837,7 +668,6 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-5162 | The panel grip is the reference's own grip icon, fading on a narrow header | [app/melyth.md](app/melyth.md) |
 | D-5163 | The Collection tab carries the reference's group icon | [app/melyth.md](app/melyth.md) |
 | D-5164 | A vector property carries its unit, so every element shows it | [app/melyth.md](app/melyth.md) |
-| D-5165 | A menu row carries the reference's icon id, not a system symbol | [app/melyth.md](app/melyth.md) |
 | D-5166 | A menu reserves its icon column whether or not a row has an icon | [app/melyth.md](app/melyth.md) |
 | D-5167 | An active object's name is coloured only while it is selected | [app/melyth.md](app/melyth.md) |
 | D-5168 | The active indicator is drawn behind any active row's type icon | [app/melyth.md](app/melyth.md) |
@@ -868,19 +698,14 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-5193 | Only a menu control's own popup is switched away on hover | [app/melyth.md](app/melyth.md) |
 | D-5194 | A menu list can be asked for taller rows, and the tool flyout asks for twice | [app/melyth.md](app/melyth.md) |
 | D-5195 | Two appearances: the reference's own, which is the default, and the one the machine runs | [app/melyth.md](app/melyth.md) |
-| D-5196 | Every tool draws the reference's own icon, and a test holds it there | [app/melyth.md](app/melyth.md) |
 | D-5197 | A popup is hosted over the window that opened it | [app/melyth.md](app/melyth.md) |
 | D-5198 | A dialog that asks the person to decide opens in the middle of its window | [app/melyth.md](app/melyth.md) |
 | D-5199 | A tool group's menu draws at the reference's doubled scale | [app/melyth.md](app/melyth.md) |
 | D-5200 | The Editor Type menu is one Rust list, in the reference's `ui_type` order, under its four headings | [app/melyth.md](app/melyth.md) |
-| D-5201 | An editor-type row shows the shortcut of its space's cycling operation | [app/melyth.md](app/melyth.md) |
-| D-5202 | An enum choice's icon is recorded, because nothing else in the reference gives a menu row an icon | [app/melyth.md](app/melyth.md) |
-| D-5203 | An enum row draws the icon the reference's enum item carries | [app/melyth.md](app/melyth.md) |
 | D-5204 | A studio-light preview opens a grid of spheres, eight to a row in sixty-point cells | [app/melyth.md](app/melyth.md) |
 | D-5205 | Every icon-view option carries its own preview, listed beside the options | [app/melyth.md](app/melyth.md) |
 | D-5206 | The studio-light previews a popover draws are uploaded where the popup is drawn | [app/melyth.md](app/melyth.md) |
 | D-5207 | An expanded choice can be laid out in columns | [app/melyth.md](app/melyth.md) |
-| D-5208 | A theme change repaints every screen, popup and window at once | [app/melyth.md](app/melyth.md) |
 | D-5209 | The 3D view's overlay text is outlined, not dropped, and takes the reference's own colour | [app/melyth.md](app/melyth.md) |
 | D-5210 | A menu row keeps the icon the region gave it | [app/melyth.md](app/melyth.md) |
 | D-5211 | The save-changes buttons are split as the reference splits them | [app/melyth.md](app/melyth.md) |
@@ -894,8 +719,6 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-5219 | An icon toggle resolves its icon from its flag instead of flipping the name again | [app/melyth.md](app/melyth.md) |
 | D-5250 | A one-of-many row is marked with a radio, a switch with a checkbox | [app/melyth.md](app/melyth.md) |
 | D-5251 | An area's own rows are answered by that area, not by the pointer | [app/melyth.md](app/melyth.md) |
-| D-5450 | Every capability built two ways declares its backends as data, in `melyth-control` | [crates/control.md](crates/control.md) |
-| D-5451 | The declared default is the one each capability actually uses, and the one exception names itself | [crates/control.md](crates/control.md) |
 | D-5470 | The image, animation and text headers name their controls, and one layout places them | [crates/interface.md](crates/interface.md) |
 | D-5471 | The header vocabulary carries faces, joined rows, segmented choices and the shown state | [crates/interface.md](crates/interface.md) |
 | D-5472 | The node editor's and the viewport's headers name their controls, and lose their painters | [crates/interface.md](crates/interface.md) |
@@ -909,9 +732,6 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-5487 | One condition evaluator, below the regions that read it, so a panel cannot show in one interface and not another | [crates/interface.md](crates/interface.md) |
 | D-5488 | A menu row's whole answer is one reply: its operation, title, category, whether it runs, why not, its confirmation and its arrival | [crates/interface.md](crates/interface.md) |
 | D-5489 | A menu row carries its marked state and its icon, so a checked or one-of-many row has an answer at all | [crates/interface.md](crates/interface.md) |
-| D-5490 | The mesh mark operators move into the viewport's own table, with every action wire taken from the registry rather than read off the shell | [crates/interface.md](crates/interface.md) |
-| D-5491 | A viewport entry says whether it is chosen as well as whether it is on, because the two are drawn differently | [crates/interface.md](crates/interface.md) |
-| D-5492 | The mark set reaches an interface through the mesh edit set, and a new unavailable reason waits for its first caller | [crates/interface.md](crates/interface.md) |
 | D-5500 | A header's item list and its measured widths are built once and kept between draws | [crates/interface.md](crates/interface.md) |
 | D-5501 | The Spreadsheet's header names its two toggles | [crates/interface.md](crates/interface.md) |
 | D-5502 | The File Browser's area header names its menus; its File Path row still places itself | [crates/interface.md](crates/interface.md) |
@@ -933,7 +753,6 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-5528 | A sequencer strip's label takes the reference's three colours, and the Auto Keying popover follows its toggle | [crates/interface.md](crates/interface.md) |
 | D-5529 | The Info editor's zebra stripes count from the newest report | [crates/interface.md](crates/interface.md) |
 | D-5530 | A collapsed channel hides its children from the list only, and the collapse is kept where the reference keeps it | [crates/interface.md](crates/interface.md) |
-| D-5531 | A channel toggle is unified across a channel's curves only for the settings its curves carry | [crates/interface.md](crates/interface.md) |
 | D-5532 | Word Wrap decides which rows the text editor has, and the row table is rebuilt only when one of its inputs changes | [crates/interface.md](crates/interface.md) |
 | D-5533 | Run Script and Syntax Highlight follow the text's own extension, and a shader text takes Update Shader | [crates/interface.md](crates/interface.md) |
 | D-5534 | The console's prompt is one more scrollback line, so it wraps and carries the caret by row | [crates/interface.md](crates/interface.md) |
@@ -941,16 +760,8 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-5536 | A strip drag runs a move only when some strip would move | [crates/interface.md](crates/interface.md) |
 | D-5537 | A strip's outline has four cases, and an idle strip takes the background shaded down | [crates/interface.md](crates/interface.md) |
 | D-5538 | The media editors' sidebar tabs are polled, not a fixed table | [crates/interface.md](crates/interface.md) |
-| D-5539 | The editor snapshots read the clip editor's own mode | [crates/interface.md](crates/interface.md) |
-| D-5540 | The status bar's warning sentence and its hint input text are decided in Rust | [app/melyth.md](app/melyth.md) |
 | D-5541 | The engine client keeps no second copy of the image editor's sampled-pixel readout | [app/melyth.md](app/melyth.md) |
-| D-5543 | The status bar's order of precedence is Rust's, and the shell fills only what won | [app/melyth.md](app/melyth.md) |
 | D-5544 | Maximizing and focusing an area is one state machine, in Rust | [app/melyth.md](app/melyth.md) |
-| D-5545 | The main menu bar's menus, rows, keys and sections are a Rust table | [app/melyth.md](app/melyth.md) |
-| D-5546 | Export Project offers the formats Rust lists and reads the chosen one from the path | [app/melyth.md](app/melyth.md) |
-| D-5547 | Which handler takes a dropped file, and the sentence refusing one, are decided in Rust | [app/melyth.md](app/melyth.md) |
-| D-5684 | One function decides whether a backend can run here and what the person is shown about it | [crates/control.md](crates/control.md) |
-| D-5685 | The listing names each capability's default, and only a caller that knows the person's choice reports it | [crates/control.md](crates/control.md) |
 | D-5690 | Settings ▸ System ▸ Media Backend offers both backends and marks the one that cannot run with its reason | [crates/interface.md](crates/interface.md) |
 | D-5719 | A ratchet counts the decisions the Swift shell makes, so "the shell only draws and wires" is checked | [app/swift-host.md](app/swift-host.md) |
 | D-5770 | Settings ▸ Drivers is one panel per driver, drawn from the driver report and answered by operator id | [crates/interface.md](crates/interface.md) |
@@ -965,8 +776,6 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-5881 | The Properties header is built once per shape, and its centring gap is measured only when that shape changes | [crates/interface.md](crates/interface.md) |
 | D-5882 | Every latency figure carries the build it was measured in, and the load is sampled around every run | [app/melyth.md](app/melyth.md) |
 | D-5900 | The window's column widths and limits are the engine's, and the shell sends only what the person moved | [app/melyth.md](app/melyth.md) |
-| D-5901 | A cache file's extensions are the import formats' own | [app/melyth.md](app/melyth.md) |
-| D-5902 | What the shell still decides is listed per target with the slice that moves it, beside the ratchet | [app/melyth.md](app/melyth.md) |
 | D-5920 | The one header layout gained a number field, so a frame or value field in any header is placed and painted by the shared strip | [crates/interface.md](crates/interface.md) |
 | D-5921 | A kept header is given a new number without building its items again | [crates/interface.md](crates/interface.md) |
 | D-5922 | The Timeline's trailing group is part of its one header strip, and its own button and field painters are gone | [crates/interface.md](crates/interface.md) |
@@ -978,60 +787,32 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-6006 | Developer extras and the Cycles debug states are decided in the session, beside every other state | [crates/interface.md](crates/interface.md) |
 | D-6007 | One hidden set per answer, and one request per draw rather than per panel | [crates/interface.md](crates/interface.md) |
 | D-6020 | The workspace layout store is a Rust model, and the host holds its bytes rather than its rules | [crates/interface.md](crates/interface.md) |
-| D-6021 | The three policies around a tree edit belong to the store, not to the caller that edits the tree | [crates/interface.md](crates/interface.md) |
 | D-6022 | The layout store names the keys it is saved under, and the host only moves the bytes | [crates/interface.md](crates/interface.md) |
 | D-6023 | The area-split and area-move gesture bindings live in the keymap table, though the reference hardcodes them in C | [crates/interface.md](crates/interface.md) |
 | D-6024 | One place clamps a divider fraction | [crates/interface.md](crates/interface.md) |
 | D-6025 | The per-draw region reads are answered by `AreaRegions`, the small value the host caches | [crates/interface.md](crates/interface.md) |
-| D-6040 | The + and − of a preset menu are two typed actions, and the presets a person saves are kept with their preferences | [app/melyth.md](app/melyth.md) |
 | D-6041 | The presets popover is the panel's own form, and the new preset's name is typed in it, not in one name shared by every panel | [app/melyth.md](app/melyth.md) |
-| D-6042 | − is drawn only beside a preset the person saved | [app/melyth.md](app/melyth.md) |
-| D-6043 | A preset's name is kept as the person typed it, and its key is the slug the recorded presets already use | [app/melyth.md](app/melyth.md) |
-| D-6044 | Saving a preset records the settings Melyth has, and refuses only when it can read none of them | [app/melyth.md](app/melyth.md) |
-| D-6045 | Saving or removing a preset is not an undo step | [app/melyth.md](app/melyth.md) |
 | D-6060 | The one header layout reads a text selection from the widget crate rather than keeping a second copy | [crates/interface.md](crates/interface.md) |
 | D-6061 | A colour swatch and a label are header items, not painting a header does by hand | [crates/interface.md](crates/interface.md) |
 | D-6062 | A header number says how it is filled, and the fill decides the arrows and the colours | [crates/interface.md](crates/interface.md) |
 | D-6063 | The 3D view's tool settings row is the one header layout, and it scrolls rather than stopping | [crates/interface.md](crates/interface.md) |
 | D-6064 | The viewport chrome crate splits into values, items and strip, and loses its second set of painters | [crates/interface.md](crates/interface.md) |
-| D-6100 | The autosave timer asks the engine how often to save, and nothing else decides it | [app/melyth.md](app/melyth.md) |
-| D-6101 | A tool gizmo payload carries only the keys that tool uses, and the engine fills the rest | [app/melyth.md](app/melyth.md) |
-| D-6102 | A number that only the host can know stays in the host, and the handbook says which ones they are | [app/melyth.md](app/melyth.md) |
 | D-6103 | The C boundary carries the name of a choice, never its number | [app/melyth.md](app/melyth.md) |
 | D-6104 | A member of the engine client with no caller anywhere is deleted, not kept for later | [app/melyth.md](app/melyth.md) |
-| D-6105 | The font extensions Melyth reads are named once, in a package the file browser and the importer both read | [app/melyth.md](app/melyth.md) |
-| D-6106 | An Edit Mode or placement tool's starting settings are the engine's, asked for once | [app/melyth.md](app/melyth.md) |
-| D-6107 | A sentence the engine client shows is composed in the session from a typed message | [app/melyth.md](app/melyth.md) |
-| D-6108 | A value the engine already fills is sent absent, not restated by the shell | [app/melyth.md](app/melyth.md) |
 | D-6148 | The features the CPU device skips are one list, read by the renderer and by the panels | [crates/interface.md](crates/interface.md) |
-| D-6149 | A row is matched to its feature by owner and name, never by name alone | [crates/interface.md](crates/interface.md) |
 | D-6150 | While the Device is CPU, a control for a feature the device skips is disabled and names #1793 | [crates/interface.md](crates/interface.md) |
 | D-6220 | An unbuilt control's tooltip is worded in one place, the 3D view's tool column included | [crates/interface.md](crates/interface.md) |
 | D-6221 | A tool group whose every variant is unbuilt draws one disabled button, not a flyout of unbuilt rows | [crates/interface.md](crates/interface.md) |
-| D-6300 | The app shell's operations are named by the engine, and `Operator(words:)` is the only way to name one | [app/melyth.md](app/melyth.md) |
 | D-6301 | The status bar's context menu is the Interface preferences page's own rows | [app/melyth.md](app/melyth.md) |
-| D-6302 | A preference's fallback is the engine's own default, read through the mirrored type | [app/melyth.md](app/melyth.md) |
-| D-6303 | Batch Rename's words and its target list are the engine's | [app/melyth.md](app/melyth.md) |
 | D-6305 | Every number and colour the shell draws with comes from the engine | [app/melyth.md](app/melyth.md) |
-| D-6306 | An operation built from a family of ids takes its words from the family | [app/melyth.md](app/melyth.md) |
-| D-6307 | The words the app says while it is driven come from the engine | [app/melyth.md](app/melyth.md) |
 | D-6308 | The Keymap preferences page's words and the Escape key code are the engine's | [app/melyth.md](app/melyth.md) |
-| D-6309 | The Check Views window's sentences, thresholds and colours are the engine's | [app/melyth.md](app/melyth.md) |
 | D-6310 | The system reports are composed in the engine | [app/melyth.md](app/melyth.md) |
-| D-6311 | The animation player's keys are the engine's keymap | [app/melyth.md](app/melyth.md) |
-| D-6312 | Bake Action's form is the engine's | [app/melyth.md](app/melyth.md) |
-| D-6313 | The Add menus' objects are named by the engine | [app/melyth.md](app/melyth.md) |
 | D-6314 | The Swift data-block template went with its last caller | [app/melyth.md](app/melyth.md) |
-| D-6315 | The interaction trace's sentences are the engine's | [app/melyth.md](app/melyth.md) |
 | D-6316 | The Interface page's choices and the drop and arrival sentences are the engine's | [app/melyth.md](app/melyth.md) |
 | D-6317 | The shell menus' words, their separators and the host report are the engine's | [app/melyth.md](app/melyth.md) |
-| D-6318 | The numbers and strings left in the interface kit are the host's own, and this entry names every family | [app/melyth.md](app/melyth.md) |
 | D-6396 | A window copy holds the area it was asked to duplicate, with the editor the request names | [crates/interface.md](crates/interface.md) |
 | D-6421 | The status bar's rows are named once, and both the preferences page and the toggles read them | [crates/interface.md](crates/interface.md) |
-| D-6465 | The Marker menu's rows reach the engine through one MarkerOperators registration | [app/melyth.md](app/melyth.md) |
-| D-6466 | Move Marker, Duplicate Marker and the Timeline's three View framing rows wait for #38 | [app/melyth.md](app/melyth.md) |
 | D-6467 | Duplicate Marker to Scene always lists the scenes as a submenu | [app/melyth.md](app/melyth.md) |
-| D-6468 | Jump to Marker is the nearest scene marker, and greys when there is none in that direction | [app/melyth.md](app/melyth.md) |
 | D-6469 | The playhead's measures are the reference's own, in one place every frame ruler reads | [crates/interface.md](crates/interface.md) |
 | D-6470 | A popover's chevron is the widget's triangle pair, never the panel disclosure icon | [crates/interface.md](crates/interface.md) |
 | D-6471 | A header separator is an item in the row, and a menu's stillness is a radius | [crates/interface.md](crates/interface.md) |
@@ -1063,7 +844,6 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-6522 | An operator id's own type lives in its own module, below the panels that build it | [crates/interface.md](crates/interface.md) |
 | D-6530 | The window's picture is composed from the engine's own captures, and `cacheDisplay` only adds the AppKit overlays on top | [app/melyth.md](app/melyth.md) |
 | D-6531 | A capture that drew nothing is a refusal that names the step, never a saved file | [app/melyth.md](app/melyth.md) |
-| D-6532 | The picture writer refuses a buffer too small for its size, and refuses a file it wrote with no bytes in it | [app/melyth.md](app/melyth.md) |
 | D-6533 | `save_screenshot` replies with the full path it wrote | [app/melyth.md](app/melyth.md) |
 | D-6543 | The Timeline draws its point-cache strips at the foot of the frame area, four points tall, stacked in the order the reference lists an object's caches | [crates/interface.md](crates/interface.md) |
 | D-6544 | A cache strip's colour is the reference's per-type colour mixed six tenths toward the frame area's background, with the state carried by the strip's two tones | [crates/interface.md](crates/interface.md) |
@@ -1076,9 +856,7 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-6601 | A popup is held the reference's ten points from the window, and only the top margin scales | [crates/interface.md](crates/interface.md) |
 | D-6602 | A popover is ten widget units wide, scaled by the text style's point size | [crates/interface.md](crates/interface.md) |
 | D-6603 | The measured factor table lives in the theme package, where the metrics and the popups both reach it | [crates/interface.md](crates/interface.md) |
-| D-6604 | The reference's default text point size is one value | [crates/interface.md](crates/interface.md) |
 | D-6605 | Hovering a control shows what it is, read from the guide, instead of a right-click Info link | [crates/interface.md](crates/interface.md) |
-| D-6606 | The overlay's padding and width are the reference's tooltip numbers, measured | [crates/interface.md](crates/interface.md) |
 | D-6607 | The first panel waits half a second, the next appears quickly | [crates/interface.md](crates/interface.md) |
 | D-6608 | The overlay is composed over the editor, never laid out inside it | [crates/interface.md](crates/interface.md) |
 | D-6609 | The guide's own text is generated into a table, read by one function | [crates/interface.md](crates/interface.md) |
@@ -1120,9 +898,7 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-6653 | One header height, the reference's 26 points, decides every area and region minimum | [crates/interface.md](crates/interface.md) |
 | D-6654 | The corner gesture acts on the press; Shift duplicates into a new window and Ctrl swaps | [crates/interface.md](crates/interface.md) |
 | D-6655 | Splitting and joining from the corner take the reference's per-axis limits | [crates/interface.md](crates/interface.md) |
-| D-6656 | Docking from the corner takes the reference's half-pull band, accelerator and thin and short rules | [crates/interface.md](crates/interface.md) |
 | D-6657 | Maximize and Focus Mode refuse what the reference refuses, and Focus Mode hides the global bars | [crates/interface.md](crates/interface.md) |
-| D-6658 | A click on a region's handle unhides the region instead of resizing it | [crates/interface.md](crates/interface.md) |
 | D-6659 | The status bar is the reference's global header: four points of padding, its gaps, its progress bar and its two flexible spacers | [crates/interface.md](crates/interface.md) |
 | D-6660 | The status bar's context menu lists the display toggles the bar can serve | [crates/interface.md](crates/interface.md) |
 | D-6661 | A workspace row is the reference's tab, and the active tool is kept per mode | [crates/interface.md](crates/interface.md) |
@@ -1182,7 +958,6 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-7028 | The active tool is kept per workspace, editor family and mode | [crates/interface.md](crates/interface.md) |
 | D-7029 | A header control carries its own horizontal scale, and the mirror axis toggles take the reference's 0.6 | [crates/interface.md](crates/interface.md) |
 | D-7030 | An area edge's grab reach is the edge's own width plus three points | [crates/interface.md](crates/interface.md) |
-| D-7031 | A corner drop picks its side by the target's own diagonals | [crates/interface.md](crates/interface.md) |
 | D-7032 | Hovering brightens the whole colour block before the selected state reads it | [crates/interface.md](crates/interface.md) |
 | D-7043 | The Text Editor's no-text menu set is owned by `OtherEditor` and carried to the region through the snapshot | [crates/interface.md](crates/interface.md) |
 | D-7044 | The engine-free `OtherEditor.menus` request answers with the no-text set | [crates/interface.md](crates/interface.md) |
@@ -1191,10 +966,8 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-7047 | With Sync Selection off, the Outliner's clicks, box, select-all and drop route to the Outliner-only actions | [crates/hosting.md](crates/hosting.md) |
 | D-7048 | `outliner_popup_content`'s menu shape still follows the clicked row, not the Outliner's own selection | [crates/hosting.md](crates/hosting.md) |
 | D-7050 | The per-area editor key is `editor_area_key`, because three editors now key state by it | [crates/hosting.md](crates/hosting.md) |
-| D-7060 | Which keymap variants a set of choices loads is decided once, in `melyth-keymap` | [crates/interface.md](crates/interface.md) |
 | D-7061 | A keymap preference's dependency decides both whether its row is drawn and whether its variant loads | [crates/interface.md](crates/interface.md) |
 | D-7062 | The three pointer-only keymap preferences wait for a pointer variant table, measured not assumed | [crates/interface.md](crates/interface.md) |
-| D-7063 | A uniform event remap is not how the reference switches select mouse | [crates/interface.md](crates/interface.md) |
 | D-7080 | A card's list carries its card in the list id, the way its cache buttons do | [crates/interface.md](crates/interface.md) |
 | D-7083 | A physics card's cache slot is the cache it draws, not the first of its kind | [crates/interface.md](crates/interface.md) |
 | D-7221 | A control whose driver is missing names the driver, never an arrival | [crates/interface.md](crates/interface.md) |
@@ -1233,10 +1006,6 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-7510 | `open -g -F -n` and not `-j`, because a hidden application has no backing store | [tools.md](tools.md) |
 | D-7511 | A piece the reference will not show stays numbers against numbers, and records exactly what was tried | [tools.md](tools.md) |
 | D-7512 | Two pictures are never compared pixel by pixel; the verdict stays with the numbers | [tools.md](tools.md) |
-| D-7550 | An editor's active keymaps are the reference's whole region handler stack, recorded as a table | [crates/interface.md](crates/interface.md) |
-| D-7551 | A binding's rank is its keymap's place in the handler stack, then its row in the recorded table | [crates/interface.md](crates/interface.md) |
-| D-7552 | Which shortcuts work is walked and written down, not pressed one at a time | [crates/interface.md](crates/interface.md) |
-| D-7553 | A region toggle acts on the area the key event is in, never on an engine's active viewport | [app/melyth.md](app/melyth.md) |
 | D-7726 | Each boid rule type is its own operator id, and the Texture Specials items are the slot clipboard's | [crates/hosting.md](crates/hosting.md) |
 | D-7751 | A physics operator reaches the app through one `PhysicsOperators` provider, registered per window | [app/swift-host.md](app/swift-host.md) |
 | D-7752 | Each physics menu choice carries its type in the operator id, and nothing else is suffixed | [app/swift-host.md](app/swift-host.md) |
@@ -1269,7 +1038,6 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-7934 | A refused headless argument ends the run with a non-zero exit code | [app/melyth.md](app/melyth.md) |
 | D-7935 | `-f` renders each frame by setting the frame range and puts the project's own range back | [app/melyth.md](app/melyth.md) |
 | D-7936 | `-a` means Render Animation only, because one argument never carries two meanings | [app/melyth.md](app/melyth.md) |
-| D-7937 | The headless step parser is in the app, so the deleted crate module stays deleted | [app/melyth.md](app/melyth.md) |
 | D-7938 | An unknown engine or format is refused with its choices, instead of a `help` pseudo-value | [app/melyth.md](app/melyth.md) |
 | D-7939 | A headless run turns the action endpoint on only while a script needs it | [app/melyth.md](app/melyth.md) |
 | D-8020 | The sequencer's snapshot reads `scene.sequence_editor`, and its three interactions run typed actions | [crates/interface.md](crates/interface.md) |
@@ -1279,7 +1047,6 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-8024 | The clip editor's drawing is a `ClipCanvas` snapshot in normalised frame coordinates | [crates/interface.md](crates/interface.md) |
 | D-8025 | The clip's markers, pattern, search box, paths, plane tracks and 2D cursor follow `clip_draw.cc` | [crates/interface.md](crates/interface.md) |
 | D-8026 | The stabilised clip view is not drawn, and nothing on screen offers it | [crates/interface.md](crates/interface.md) |
-| D-8027 | The clip editor's view type and marker display take the reference's `SpaceClip` defaults | [crates/interface.md](crates/interface.md) |
 | D-8028 | The clip sidebar's three tabs poll the CLIP view, as the reference's panels do | [crates/interface.md](crates/interface.md) |
 | D-8029 | The media editors' region tests share one helper module, so no test file passes 1,000 lines | [crates/interface.md](crates/interface.md) |
 | D-8031 | The clip's decoded frame reaches the screen as an uploaded picture keyed by clip and frame, not a new picture source | [crates/interface.md](crates/interface.md) |
@@ -1289,38 +1056,26 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-8081 | A library chooser row and a catalogue row are places, with a depth | [crates/interface.md](crates/interface.md) |
 | D-8082 | The reference's "Melyth IDs" filter row is named "Data-Blocks" | [crates/interface.md](crates/interface.md) |
 | D-8083 | An unreadable library file is a warning row above the tiles | [crates/interface.md](crates/interface.md) |
-| D-8084 | The Asset Browser opens with its Source List shown | [crates/interface.md](crates/interface.md) |
 | D-8085 | The Link and Append option panels are Rust layouts, and their defaults are the app's one copy | [crates/interface.md](crates/interface.md) |
-| D-8086 | The eleven Asset Browser menu rows still arrive with #156 | [crates/interface.md](crates/interface.md) |
 | D-8087 | The Asset Details button is drawn disabled with #156 | [crates/interface.md](crates/interface.md) |
 | D-8088 | The Asset Browser keeps its own per-area view state | [crates/interface.md](crates/interface.md) |
 | D-8089 | The data-block filters live on the view state, not on the mirrored settings | [crates/interface.md](crates/interface.md) |
 | D-8091 | Listing one group inside a library file bypasses the asset index | [crates/interface.md](crates/interface.md) |
-| D-8120 | The text and console menu rows go live by being offered in the operator registry, not by the engine growing a path | [app/melyth.md](app/melyth.md) |
 | D-8121 | Each row's availability is the reference operator's own poll, not a judgement about when it should be usable | [app/melyth.md](app/melyth.md) |
 | D-8122 | A text or console operator claims no keyboard shortcut, because the focused region already routes the key | [app/melyth.md](app/melyth.md) |
 | D-8123 | The shell reads the Text Editor's and the console's facts through their read-only describe actions | [app/melyth.md](app/melyth.md) |
 | D-8124 | text.open and text.save_as get their file dialogs from the shell, so both rows go live | [app/melyth.md](app/melyth.md) |
-| D-8125 | Three rows stay disabled with #157, because what they do is the host's, not the action's | [app/melyth.md](app/melyth.md) |
-| D-8126 | The catch-all text. and console. arrivals are gone, and the ratchet fell from six to four | [app/melyth.md](app/melyth.md) |
 | D-8127 | Copy, Cut and Copy as Script read the engine's reply for the clipboard, then take the step that changes the text | [app/melyth.md](app/melyth.md) |
 | D-8128 | A row performed from a menu applies its action directly, and the region keeps its own path | [app/melyth.md](app/melyth.md) |
 | D-8190 | The clip editor's toolbar, header popovers and Mask panels are declared once, in the panel inventory | [crates/interface.md](crates/interface.md) |
-| D-8191 | `show_stable` has its control in Clip Display, disabled with #1211 until the draw list can rotate a picture | [crates/interface.md](crates/interface.md) |
 | D-8192 | `CLIP_PT_2d_cursor`'s pivot-point poll is a property condition in `melyth-interface-panels` | [crates/interface.md](crates/interface.md) |
-| D-8193 | The mask operators are routed per operator, never by a `mask.` catch-all | [crates/interface.md](crates/interface.md) |
-| D-8194 | Six clip pie menus, not five | [crates/interface.md](crates/interface.md) |
 | D-8195 | The Mask panels arrive as titled, disabled panels, because the inventory does not read an inherited `draw` | [crates/interface.md](crates/interface.md) |
-| D-8231 | Melyth has one look on every system, and an interface is an installed extension over one painter | [app/melyth.md](app/melyth.md) |
 | D-8404 | The clip view picker and the display filters are grouped header toggles | [crates/interface.md](crates/interface.md) |
 | D-8405 | The Dope Sheet's channel geometry is the reference's, converted once into points | [crates/interface.md](crates/interface.md) |
 | D-8406 | The clip editor's new view state is carried on `ClipCanvas` | [crates/interface.md](crates/interface.md) |
-| D-8523 | The arrivals ledger drops the twenty-two rows that work and keeps the fifty-eight that do not | [app/melyth.md](app/melyth.md) |
 | D-8594 | A mode shows its own default tool, and a tool that has left the mode's list is replaced rather than left dead | [crates/interface.md](crates/interface.md) |
 | D-8595 | The reference's chevron-menu numbers are a gate step that names the control and the number | [crates/interface.md](crates/interface.md) |
 | D-8630 | The active pointer table follows the chosen keymap preferences, in one memoised slot | [crates/interface.md](crates/interface.md) |
-| D-8631 | The pointer rows of each keymap variant are generated beside the keyboard rows | [crates/interface.md](crates/interface.md) |
-| D-8632 | The variant recorder dropped optional modifiers, which hid 47 of Alt Tool Access's rows | [crates/interface.md](crates/interface.md) |
 | D-8634 | Texture Type ▸ World resolves no texture, so Melyth says so rather than drawing nothing | [crates/interface.md](crates/interface.md) |
 | D-8636 | The texture editor edits the tree its path names, and the active node is its selection | [crates/hosting.md](crates/hosting.md) |
 | D-8953 | Every Grease Pencil and mask property row is drawn disabled against its issue, because no property path serves one | [crates/interface.md](crates/interface.md) |
@@ -1352,27 +1107,16 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-9151 | The reference's 66 per-node item operators are one Melyth action, reached by alias | [crates/interface.md](crates/interface.md) |
 | D-9152 | An aliased item move names its direction in the id | [crates/interface.md](crates/interface.md) |
 | D-9153 | The eight data-block node adds are not aliased | [crates/interface.md](crates/interface.md) |
-| D-9300 | The Rust-drawn editors publish their operators through the same window provider the viewport uses, with the reference's own names derived in Rust | [app/melyth.md](app/melyth.md) |
-| D-9301 | An editor-region row is published only when its action runs with no argument the pointer has to supply | [app/melyth.md](app/melyth.md) |
 | D-9302 | The Sequencer, Clip and Mask rows let the engine report when there is nothing to act on, and only the Grease Pencil rows carry an availability gate | [app/melyth.md](app/melyth.md) |
 | D-9303 | A newly published editor-region row is reachable by id and in its menu, and takes no keyboard shortcut | [app/melyth.md](app/melyth.md) |
-| D-9304 | The node editors publish Read View Layers alone, because every other node operator needs a node or a socket the pointer picks | [app/melyth.md](app/melyth.md) |
 | D-9440 | The node editor's item, zone and interface operators are published, because they act on the active node and need no pointer pick | [crates/interface.md](crates/interface.md) |
-| D-9441 | A published node operator's words live in their own table, so the Clip and Mask table stays one owner's | [crates/interface.md](crates/interface.md) |
 | D-9442 | Removing, duplicating and toggling an interface item name the tree's active item, read where the edit is resolved | [crates/interface.md](crates/interface.md) |
-| D-9443 | A panel toggle is one typed operation each, not a sequence the boundary composes | [crates/interface.md](crates/interface.md) |
 | D-9444 | The node editor's published rows resolve their tree through the one route the app already uses | [crates/interface.md](crates/interface.md) |
-| D-9445 | The node editor's remaining operator-id gaps stay gaps, each for a reason already recorded | [crates/interface.md](crates/interface.md) |
 | D-9446 | Resolving a consolidated node operator id is its own module at the boundary | [crates/interface.md](crates/interface.md) |
-| D-9501 | Merge Edge carries the reference's `screen.edge_merge`, and the registry lists it disabled until the edge menu is drawn | [app/melyth.md](app/melyth.md) |
-| D-9502 | Changing the Properties editor's tab is one id per tab, named for the tab's own help text | [app/melyth.md](app/melyth.md) |
 | D-9503 | Save Autosave writes only when the project has unsaved changes | [app/melyth.md](app/melyth.md) |
 | D-9504 | The reference's drop operators and its history reload have no argument-free id in Melyth | [app/melyth.md](app/melyth.md) |
-| D-9506 | The view's picking queries are their own action group, so the interface enum stays under the file limit | [app/melyth.md](app/melyth.md) |
-| D-9560 | Setting an area's editor by id stays the menu's operation, because the reference has no plain space-type setter | [app/melyth.md](app/melyth.md) |
 | D-9563 | A new plain enum blocks the whole Swift action mirror, one type per rebuild | [app/swift-host.md](app/swift-host.md) |
 | D-9565 | `taggedOperation` lives with the types it decodes, so every target that reads a tagged operation can see it | [app/melyth.md](app/melyth.md) |
-| D-9568 | The operator recording opens every editor by its menu row, and an area that offers no row is not an area | [app/melyth.md](app/melyth.md) |
 | D-9700 | The playhead tip's row width is one division, so the lowest row is exactly half a point | [crates/interface.md](crates/interface.md) |
 | D-9701 | A strip's in-place number field does not claim a plain wheel, so the strip scrolls | [crates/interface.md](crates/interface.md) |
 | D-9702 | Two tests that move the one drawn shade hold it in turn | [crates/interface.md](crates/interface.md) |
@@ -1402,17 +1146,12 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-10508 | `extensions.package_uninstall_system` is registered and refuses, as the reference's own poll does | [app/swift-host.md](app/swift-host.md) |
 | D-10510 | The dropped extension URL is read from the pasteboard the host hands over | [app/swift-host.md](app/swift-host.md) |
 | D-10552 | The pointer leaving the window closes a shown tooltip over the reply the screen already answers with | [crates/interface.md](crates/interface.md) |
-| D-10554 | Object Mode leaves every other mode's keymap out, as every other mode already does | [crates/interface.md](crates/interface.md) |
 | D-10555 | A panel row with no recorded definition takes its label and default from the panel table, and its tooltip is not the reference's | [crates/interface.md](crates/interface.md) |
 | D-10557 | The outliner's two module cycles are broken by moving the shared names down, not by a re-export | [crates/interface.md](crates/interface.md) |
-| D-10576 | Melyth's help links are one table in the words crate | [app/melyth.md](app/melyth.md) |
 | D-10601 | The 3D viewport's twenty-one recordable gap panels arrive through the panel config, not a second mechanism | [crates/interface.md](crates/interface.md) |
-| D-10602 | A panel the recording never found shown is recorded as shown when never, not left out | [crates/interface.md](crates/interface.md) |
 | D-10603 | VIEW3D_PT_curves is a C panel the extraction cannot carry, and arrives with #154 | [crates/interface.md](crates/interface.md) |
-| D-10604 | VIEW3D_PT_gpencil_brush_presets is not recorded from an empty preset search path | [crates/interface.md](crates/interface.md) |
 | D-10605 | The topbar's four shadow symmetry panels are recorded, and their rows wait on the generator reading TOPBAR | [crates/interface.md](crates/interface.md) |
 | D-10650 | A Preferences panel carries the reference's class name, so the measured surface can see it | [crates/interface.md](crates/interface.md) |
-| D-10651 | `USERPREF_PT_experimental_virtual_reality` and `USERPREF_PT_experimental_tweaks` are text inside string blocks, not registered classes | [crates/interface.md](crates/interface.md) |
 | D-10652 | The studio-light editor becomes the sub-panel the reference nests it in | [crates/interface.md](crates/interface.md) |
 | D-10653 | A theme row the reference's grid tells apart by column takes the reference's own name for it | [crates/interface.md](crates/interface.md) |
 | D-10654 | The theme tree is drawn in full and waits on #1238; a per-index colour collection draws one row per member | [crates/interface.md](crates/interface.md) |
@@ -1438,7 +1177,6 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-10997 | Flying does not raise the vignette | [crates/interface.md](crates/interface.md) |
 | D-11253 | A property scale row carries the reference's keymap factor, not the property default | [crates/interface.md](crates/interface.md) |
 | D-11254 | A device-driven operator's control is its keymap row, not a menu entry | [crates/interface.md](crates/interface.md) |
-| D-11255 | The 2D view's space-mouse motion is one typed action over the view rectangle | [crates/interface.md](crates/interface.md) |
 | D-11256 | The project's linked libraries reach the interface as their own engine reading | [crates/interface.md](crates/interface.md) |
 | D-11257 | A menu caller's control is the keymap row that names the menu | [crates/interface.md](crates/interface.md) |
 | D-11258 | A control-click in the UV editor picks the shortest path, not a plain select | [crates/interface.md](crates/interface.md) |
@@ -1456,7 +1194,6 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-11304 | The graph editor's cursor and channel framing are gestures that write what already exists | [crates/interface.md](crates/interface.md) |
 | D-11305 | Click-insert is the insert-at-cursor operation, reached by the click that names the cursor | [crates/interface.md](crates/interface.md) |
 | D-11306 | Dragging a gizmo handle is the Transform tool's operator | [crates/interface.md](crates/interface.md) |
-| D-11307 | The edge-pan maths is a package, with the action as one caller | [crates/interface.md](crates/interface.md) |
 | D-11308 | The NLA editor's view, preview range and duplicate-move are keyboard gestures in the region | [crates/interface.md](crates/interface.md) |
 | D-11309 | A node's item list answers the reference's per-family item operators through one consolidated edit | [crates/interface.md](crates/interface.md) |
 | D-11310 | Region scaling, quad-view resizing and the Info editor's pick are gestures, not rows, and three screen operators stay unbuilt | [crates/interface.md](crates/interface.md) |
@@ -1465,7 +1202,6 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-11313 | The add-on owner ids the workspace operators switch do not exist | [crates/interface.md](crates/interface.md) |
 | D-11314 | The Outliner's relocate row reads the active object's linked header | [crates/interface.md](crates/interface.md) |
 | D-11315 | A job summary says whether it is a render, so the cancel can name it | [crates/interface.md](crates/interface.md) |
-| D-11316 | The translation tools work over two folders, not two checkouts | [crates/interface.md](crates/interface.md) |
 | D-11317 | The add-on translation invoke is the host's add-on chooser | [crates/interface.md](crates/interface.md) |
 | D-11318 | The hovered control's manual page is the manual's own search until Melyth has its own pages | [crates/interface.md](crates/interface.md) |
 | D-11319 | The field under the pointer offers its own eyedropper | [crates/interface.md](crates/interface.md) |
@@ -1473,7 +1209,6 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-11321 | Keymap configurations store override maps beside HeldKeymap and load through built_tables | [crates/interface.md](crates/interface.md) |
 | D-11322 | Tree and grid views share ItemView in interface-widgets with view and list filter actions | [crates/interface.md](crates/interface.md) |
 | D-11323 | Node Wrangler connect, mix and factor operators enter modal gestures in the node editor | [crates/interface.md](crates/interface.md) |
-| D-11330 | A viewport operator the Rust region publishes is recorded as a control, not restated as a Swift row | [crates/interface.md](crates/interface.md) |
 | D-11331 | The 2D view's five device and timer operators wait for a region event that carries time and a scroller | [crates/interface.md](crates/interface.md) |
 | D-11332 | The studio light rows carry the reference's own operator names | [crates/interface.md](crates/interface.md) |
 | D-11333 | A preset panel's add row is built from the preset table, so its reference id exists only at run time | [crates/interface.md](crates/interface.md) |
@@ -1483,17 +1218,12 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-11337 | Update Reports Display is the banner's own refresh, not the Info editor's list | [crates/interface.md](crates/interface.md) |
 | D-11347 | Edit Source opens the Rust line that draws the control, read from a generated table | [crates/interface.md](crates/interface.md) |
 | D-11348 | A two-dimensional view's change is flown, and the three view2d operators are counted where each is really reached | [crates/interface.md](crates/interface.md) |
-| D-11349 | Three of #1958's operators belong to the features their own rows already name | [crates/interface.md](crates/interface.md) |
 | D-11350 | A drawn control's id is its operator's id and the subject it names, and the registry resolves the longest it knows | [crates/interface.md](crates/interface.md) |
-| D-11351 | Replaying a report needs the operator the report does not keep | [crates/interface.md](crates/interface.md) |
 | D-11352 | An editor that draws its own header has no planned control list in screen-layout | [crates/interface.md](crates/interface.md) |
-| D-11353 | A row that only the Asset Browser leaves unbuilt names its issue by row, not by menu class | [crates/interface.md](crates/interface.md) |
 | D-11354 | Viewport Debug is drawn disabled because Melyth has no experimental viewport preference | [crates/interface.md](crates/interface.md) |
 | D-11355 | The shell-decisions baseline records the files no scoped run had ever read | [crates/interface.md](crates/interface.md) |
 | D-11357 | The app build uses every core, and says what the crates cost | [app/swift-host.md](app/swift-host.md) |
-| D-11372 | A point with no entry in a group that exists weighs nothing, and only a missing group names no weight | [crates/interface.md](crates/interface.md) |
 | D-11373 | The drawn picture is premultiplied, so reading a pixel straight divides by its alpha | [crates/interface.md](crates/interface.md) |
-| D-11374 | A scope point is scaled from the frame to the view once, not divided and then multiplied | [crates/interface.md](crates/interface.md) |
 | D-11376 | A pie of choices is read from the property reply the shell already asks for | [app/melyth.md](app/melyth.md) |
 | D-11377 | A drawn scroll bar scrolls its region, with the reference's content-over-track ratio | [crates/interface.md](crates/interface.md) |
 | D-11378 | An overlapping region fades with the reference's timer, stepped by screen.region_blend | [crates/interface.md](crates/interface.md) |
@@ -1505,7 +1235,6 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-11393 | Each configuration owns its bundle, and the watcher drives any of them | [app/swift-host.md](app/swift-host.md) |
 | D-11410 | A key press reads one small index per provider, never a rebuilt table | [app/melyth.md](app/melyth.md) |
 | D-11411 | The screen surface resizes only when its size changes | [app/melyth.md](app/melyth.md) |
-| D-11414 | The whole application is Rust, with no Swift, no C of ours and no connector | [app/melyth.md](app/melyth.md) |
 | D-11415 | Operator preparation happens off the event path | [app/melyth.md](app/melyth.md) |
 | D-11417 | The design control is written by the components themselves | [app/melyth.md](app/melyth.md) |
 | D-11418 | A component composes the reference's controls, it never repaints them | [app/melyth.md](app/melyth.md) |
@@ -1551,10 +1280,6 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-11467 | A view that cannot present does no work | [crates/interface-orchestrator.md](crates/interface-orchestrator.md) |
 | D-11468 | A command from the control socket tags the view it changed | [app/melyth.md](app/melyth.md) |
 | D-11469 | The interface wanting frames does not redraw the 3D view | [app/melyth.md](app/melyth.md) |
-| D-11470 | The state colours are the reference's wcol_state bytes, not a second palette | [crates/interface.md](crates/interface.md) |
-| D-11471 | The menu shadow is the reference's own width and strength | [crates/interface.md](crates/interface.md) |
-| D-11472 | The unreadable fallbacks are exact, not approximations of the reference | [crates/interface.md](crates/interface.md) |
-| D-11473 | The reference's bytes are pinned as a table, not sampled | [crates/interface.md](crates/interface.md) |
 | D-11480 | A popover hangs half a widget unit clear of its button, to leave room for its arrow | [crates/interface.md](crates/interface.md) |
 | D-11481 | The open direction is decided against the whole window, not the margin-inset area | [crates/interface.md](crates/interface.md) |
 | D-11482 | A submenu overlaps its row by a point and clears its top edge by one menu padding | [crates/interface.md](crates/interface.md) |
@@ -1628,19 +1353,13 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-11575 | The pose panel's iTASC state is read typed, and the request that carried it is gone | [crates/interface.md](crates/interface.md) |
 | D-11576 | An event that reached no viewport tags no viewport | [crates/interface.md](crates/interface.md) |
 | D-11577 | A panel window hides its area's editor-switcher header | [crates/interface.md](crates/interface.md) |
-| D-11578 | Only the scene camera fills its up triangle | [crates/interface.md](crates/interface.md) |
 | D-11579 | A quick tip keeps the tip; only the shortcut and the Python line are the detail | [crates/interface.md](crates/interface.md) |
 | D-11580 | A popup taller than the window is cut at the margins, not slid up | [crates/interface.md](crates/interface.md) |
 | D-11581 | A text-editing binding is not a key the Preview swallows | [crates/interface.md](crates/interface.md) |
 | D-11582 | The browser scrolls the active entry into view once it knows its own size | [crates/interface.md](crates/interface.md) |
 | D-11583 | An asset browser always has its filter bar, and the bar is disabled while the library is not there | [crates/interface.md](crates/interface.md) |
-| D-11584 | Inside a library file the data-block filter decides, not the file-kind filter | [crates/interface.md](crates/interface.md) |
 | D-11585 | A texture node's property and input actions are sent the value key they declare | [crates/interface.md](crates/interface.md) |
-| D-11586 | A remembered transform carries its typed action, so it can be adjusted | [crates/interface.md](crates/interface.md) |
 | D-11587 | A bound toggle flips its own setting, so the key does not have to know the value | [crates/interface.md](crates/interface.md) |
-| D-11588 | A serialised object's field order is not a claim a test may make | [crates/interface.md](crates/interface.md) |
-| D-11589 | An action's area is one of the names the registry lists, and the interface's name is ui | [crates/interface.md](crates/interface.md) |
-| D-11590 | A shell row that waits on another stage says so in the arrivals table | [crates/interface.md](crates/interface.md) |
 | D-11591 | The Keymap preferences no longer wait on a later stage, so the test that pinned the wait goes | [crates/interface.md](crates/interface.md) |
 | D-11592 | The active tool tells every view which gizmo to show, and the tool decides its own modes | [crates/interface.md](crates/interface.md) |
 | D-11593 | A view's own frame is the screenshot, not a second renderer built beside it | [crates/interface.md](crates/interface.md) |
@@ -1685,7 +1404,6 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-11780 | A window's title bar is the colour of the header it opens on | [crates/interface.md](crates/interface.md) |
 | D-11781 | A frame ruler's label gap is measured from three-decimal labels plus six pixels | [crates/interface.md](crates/interface.md) |
 | D-11782 | The outliner reserves its mode column whenever the filter shows it, two pixels below the header | [crates/interface.md](crates/interface.md) |
-| D-11783 | Every editor's pointer hints come from the keymaps its main region registers | [crates/interface.md](crates/interface.md) |
 | D-11784 | A label with no icon insets its text by one pixel, not the text padding | [crates/interface.md](crates/interface.md) |
 | D-11785 | The Properties context row is a header-less panel's row, with the pin at its right | [crates/interface.md](crates/interface.md) |
 | D-11786 | A row splits its first labelled property, as the property-split row hack does | [crates/interface.md](crates/interface.md) |
@@ -1696,40 +1414,25 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-11791 | A 3D view mode leaves out every keymap gated on another mode | [crates/interface.md](crates/interface.md) |
 | D-11792 | A key press passes over a binding whose operator does not poll | [crates/interface.md](crates/interface.md) |
 | D-11793 | A tool setting's context toggle key is one registered, undoable step | [crates/interface.md](crates/interface.md) |
-| D-11794 | Hide and the subdivision levels run from their keymap rows | [crates/interface.md](crates/interface.md) |
 | D-11796 | A numpad key keeps its numeric-pad identity from the window to the keymap | [crates/interface.md](crates/interface.md) |
 | D-11797 | The live mode keymaps follow the active object's type, Grease Pencil modes included | [crates/interface.md](crates/interface.md) |
 | D-11798 | Frames and User Interface are region keymaps, and User Interface answers only over a control | [crates/interface.md](crates/interface.md) |
 | D-11799 | The hovered animation editor brings its own keymaps, and View2D operators do not poll over a 3D view | [crates/interface.md](crates/interface.md) |
-| D-11801 | Select More and Select Less do not take their key when they would change nothing | [crates/interface.md](crates/interface.md) |
-| D-11802 | An operator is logged when it registers or pushes its own undo step, not a grouped one | [crates/interface.md](crates/interface.md) |
 | D-11803 | A cancelled run takes its key and runs nothing; only a failing poll passes the key on | [crates/interface.md](crates/interface.md) |
-| D-11804 | The window's delete is Backspace, forward_delete is Delete and enter is the keypad's Enter | [crates/interface.md](crates/interface.md) |
 | D-11805 | Numpad orbit and roll turn by the reference's 15-degree Rotation Angle | [crates/interface.md](crates/interface.md) |
-| D-11807 | Detail Flood Fill polls only with dynamic topology and a constant or manual detail | [crates/interface.md](crates/interface.md) |
-| D-11808 | A key row is cancelled when the reference's operator would find nothing to act on | [crates/interface.md](crates/interface.md) |
-| D-11809 | The animation editors' select, hide, NLA and bake keys build the reference's operators | [crates/interface.md](crates/interface.md) |
-| D-11810 | Grease Pencil Edit Mode keys build the reference's operators, and interpolation needs keys on both sides | [crates/interface.md](crates/interface.md) |
-| D-11811 | Outliner, 3D View and console keys that found no action are wired, and collection number keys cancel past the last collection | [crates/interface.md](crates/interface.md) |
 | D-11812 | Shift Z and Numpad 5 toggle the view's shading and projection, and Ctrl Alt B clears the view's own border | [crates/interface.md](crates/interface.md) |
 | D-11813 | The paint-mask toggles reach the active mesh, not the tool settings | [crates/interface.md](crates/interface.md) |
 | D-11814 | An orthographic view's region matrix is centred on its pivot, not on the eye | [crates/interface.md](crates/interface.md) |
-| D-11815 | Plain Outliner walks, Delete without confirmation and Delete All Frames have rows | [crates/interface.md](crates/interface.md) |
 | D-11816 | Local View and the view's Clear Render Region are typed actions the view table records | [crates/interface.md](crates/interface.md) |
 | D-11817 | The Properties tab the twin digest reports is the tab the editor shows | [crates/interface.md](crates/interface.md) |
-| D-11818 | Ctrl Shift T triangulates with fixed quads and clipped n-gons | [crates/interface.md](crates/interface.md) |
-| D-11819 | Text Delete is cancelled where the reference finds no character to delete | [crates/interface.md](crates/interface.md) |
 | D-11901 | One generic component per kind of region, used by every editor | [crates/interface.md](crates/interface.md) |
 | D-11905 | The region frame comes first, then the toolbar region, then the tabbed sidebar | [crates/interface.md](crates/interface.md) |
-| D-11906 | Icons are rasterised the way the reference rasterises them | [crates/interface.md](crates/interface.md) |
 | D-11908 | Every editor's regions are placed, resized and hidden by one region frame, ported from the reference's area code | [crates/interface.md](crates/interface.md) |
 | D-11909 | The region frame does not reuse screen-layout's region drag | [crates/interface.md](crates/interface.md) |
 | D-11910 | Each editor's regions are one table of frames, in the reference's order | [crates/interface.md](crates/interface.md) |
 | D-11913 | The toolbar's arrangement follows its width, and each workspace opens it at the reference's width | [crates/interface.md](crates/interface.md) |
 | D-11915 | Every editor lists the reference's regions from the start, hidden or shown as each workspace opens them | [crates/interface.md](crates/interface.md) |
 | D-11916 | A press the screen takes never also starts the viewport's tool | [crates/interface.md](crates/interface.md) |
-| D-11932 | The area header's height is screen geometry, not theme | [crates/interface.md](crates/interface.md) |
-| D-11935 | The theme parses its own XML; io only reads the file | [crates/interface.md](crates/interface.md) |
 | D-11936 | Interface state the session changes is applied at the seam, in interface-app-windows | [crates/interface.md](crates/interface.md) |
 | D-11962 | The interface is one retained tree per window, and a change redoes only its blast radius | [crates/interface.md](crates/interface.md) |
 | D-11963 | A component is the existing control painter, callable for one widget and held in the retained tree | [crates/interface.md](crates/interface.md) |
@@ -1740,7 +1443,6 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-11972 | Melyth owns the top bar and status bar areas: the reference stops drawing them and Melyth draws each in a Metal layer of its own over the window | [crates/interface.md](crates/interface.md) |
 | D-11973 | Events inside a Melyth area go to Melyth before the reference's area handlers, and a bar runs the reference's operators by name | [crates/interface.md](crates/interface.md) |
 | D-11974 | Undo stays the reference's history until Melyth owns object creation; Melyth follows every step | [crates/interface.md](crates/interface.md) |
-| D-11975 | The tooling stops reading Swift; what only the Swift host drew arrives with #2241 | [app/swift-host.md](app/swift-host.md) |
 | D-11976 | The bars' look rules are measured from the interface record and the reference's own pixels, never fitted to a test | [crates/interface.md](crates/interface.md) |
 | D-11977 | The connected app loads Melyth's engine as a dynamic library, so a change to Melyth relinks only the library | [crates/interface.md](crates/interface.md) |
 | D-11978 | Opening a .melyth opens the .blend saved beside it and loads Melyth's copy, and the layout check records the undo steps an interactive call would | [crates/interface.md](crates/interface.md) |
@@ -1820,14 +1522,12 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-12603 | Changed keys reach areas through the window tree's index; region reads through the area reader index | [crates/interface.md](crates/interface.md) |
 | D-12604 | A removed subtree frees children before parents, and region slots are reused | [crates/interface.md](crates/interface.md) |
 | D-12605 | An area keeps its last widgets while its part prepares | [crates/interface.md](crates/interface.md) |
-| D-12606 | Every reference Properties context is a typed tab | [crates/interface.md](crates/interface.md) |
 | D-12634 | A panel field's key is numbered past every data field | [crates/interface.md](crates/interface.md) |
 | D-12635 | A panel table row's shown column may be the draw condition it was traced with | [crates/interface.md](crates/interface.md) |
 | D-12636 | A template the interface draws no widget for yet is shown disabled with the part it arrives in | [crates/interface.md](crates/interface.md) |
 | D-12641 | A shown condition's clauses are typed tests | [crates/interface.md](crates/interface.md) |
 | D-12644 | A wildcard read of a data field reaches no local owner | [crates/interface.md](crates/interface.md) |
 | D-12645 | Reference sidebar and image editor field keys are numbered past every data field | [crates/interface.md](crates/interface.md) |
-| D-12646 | The Strip Modifiers tab is named `stripModifier`, as the record names it | [crates/interface.md](crates/interface.md) |
 | D-12701 | A popup closed without a choice tells the area that opened it, and a hovered neighbouring menu replaces the open one | [crates/interface.md](crates/interface.md) |
 | D-12704 | The host runs the colour and depth eyedroppers as modal sessions: a press starts, a release samples, Escape or the secondary button cancels | [crates/interface.md](crates/interface.md) |
 | D-12711 | The viewport and sequencer parts are grafted from section-cut part trees; each drawn run is a widget with its control's reads | [crates/interface.md](crates/interface.md) |
@@ -1847,7 +1547,6 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-12952 | Executing the browser runs the same typed action the operator runs, with the operator panel's flags | [crates/interface.md](crates/interface.md) |
 | D-12953 | TOOL_PROPS is the file browser's right-hand column in operator mode | [crates/interface.md](crates/interface.md) |
 | D-12954 | A file operator pressed from a menu or panel row is a typed browser command | [crates/interface.md](crates/interface.md) |
-| D-12955 | file.filenum renumbers the file name as the reference's sequence encoding does | [crates/interface.md](crates/interface.md) |
 | D-13301 | A part's preparation checks its cancel flag and gives the glyph metrics it measured back to the window | [crates/interface.md](crates/interface.md) |
 | D-13302 | A kept region compares its placement in place and copies only the values that changed | [crates/interface.md](crates/interface.md) |
 | D-13304 | The architecture graph program prints the time of each phase, operation and key | [crates/hosting.md](crates/hosting.md) |
@@ -1860,7 +1559,6 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-14806 | Adaptive UI, MeshFlow collapsible history, collaborator presence, 3DFlow away summary, and VoiceOver accessibility | [crates/interface.md](crates/interface.md) |
 | D-15000 | The viewport resolves a toolbar tool within the active mode | [crates/interface.md](crates/interface.md) |
 | D-15001 | Twin setup selects the sequencer view through its existing operation | [crates/interface.md](crates/interface.md) |
-| D-15002 | The sequencer exposes the registered color-tag menu | [crates/interface.md](crates/interface.md) |
 | D-15100 | Text, Console and Info graft their own retained region trees | [crates/interface.md](crates/interface.md) |
 | D-15101 | File Browser and Spreadsheet graft their prepared sections | [crates/interface.md](crates/interface.md) |
 | D-15102 | The Node Editor grafts its canvas, header and sidebar from its part | [crates/interface.md](crates/interface.md) |
@@ -1894,7 +1592,6 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-18020 | The timeline and the outliner patch the widgets that read a changed key | [crates/interface.md](crates/interface.md) |
 | D-18040 | The node editor, image and text hosts patch the pieces a changed key reaches | [crates/interface.md](crates/interface.md) |
 | D-18080 | A layout with changed keys pending lays out the rows' reads again instead of reusing the hit list | [crates/interface.md](crates/interface.md) |
-| D-18100 | A write's reply names the object it made as `id`, taken from the first created id | [crates/control.md](crates/control.md) |
 | D-18110 | A toolbar member is named by the mode it is shown in | [crates/interface.md](crates/interface.md) |
 | D-18120 | The parts list picks the next part for Auto Outline and sets the outline step | [crates/interface.md](crates/interface.md) |
 | D-18460 | A tab's panels load from a line index prepared once, and each distinct condition is parsed once | [crates/interface.md](crates/interface.md) |
@@ -1914,7 +1611,6 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-18903 | Undo History, Redo Last, the repeat operators and Report Replay belong to the history, not to an engine function | [app/melyth.md](app/melyth.md) |
 | D-18904 | Clipboard copies, menu dispatchers, text-edit starts, spreadsheet filters and workspaces are interface state | [app/melyth.md](app/melyth.md) |
 | D-18905 | The `wm.context_*` operators are property writes the interface turns into the typed property action | [app/melyth.md](app/melyth.md) |
-| D-18908 | Replay Recipe replies with its plan's answer, so a dry run says what it would change | [crates/control.md](crates/control.md) |
 | D-18911 | A width change keeps the viewport toolbar column's layout, which no width reads | [crates/interface.md](crates/interface.md) |
 | D-19005 | A running knife or loop cut shows its modal-map hints in the status bar | [app/melyth.md](app/melyth.md) |
 | D-19100 | A view pan steps the reference's 32 by 25 pixels, and a wheel notch pans the way the reference's wheel does | [app/melyth.md](app/melyth.md) |
@@ -1952,7 +1648,6 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-20451 | A recorded menu row carries its operator as a typed `OperatorId`, resolved when the table is read | [crates/interface.md](crates/interface.md) |
 | D-20505 | A press in a Grease Pencil paint mode captures the drag and strokes once at the release | [crates/interface-orchestrator.md](crates/interface-orchestrator.md) |
 | D-20600 | The Graph Editor's View panel and the Dope Sheet's Action tab are built from their generated tables | [crates/interface.md](crates/interface.md) |
-| D-20651 | Toggle Style without a text selection flips the next typed style and cancels; Console Execute finishes without an interpreter | [crates/interface.md](crates/interface.md) |
 | D-20653 | F and Shift F open a radial control on the active mode's brush size and strength in the 3D View | [crates/interface-orchestrator.md](crates/interface-orchestrator.md) |
 | D-20655 | The Pen and Gradient tools capture their drag, and a captured stroke draws as a preview while it is dragged | [crates/interface-orchestrator.md](crates/interface-orchestrator.md) |
 | D-20656 | An unmodified press in the Timeline's keys click-selects, and a drag from a key moves the keys | [crates/interface.md](crates/interface.md) |
@@ -1965,7 +1660,6 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-20754 | Shift Space and the header's brush selector open the brush asset shelf as a popover built from the docked shelf's panel data | [crates/interface.md](crates/interface.md) |
 | D-20800 | The image editor's sidebar is built from its generated tables | [crates/interface.md](crates/interface.md) |
 | D-21000 | The control socket and its token file live in io-core; engine-rpc only answers requests | [crates/control.md](crates/control.md) |
-| D-21001 | engine-rpc's tests do not link engine-library | [crates/control.md](crates/control.md) |
 | D-21005 | The workspace tab menu duplicates, deletes and reorders on the engine's shelf | [crates/interface.md](crates/interface.md) |
 | D-21007 | Copy Data Path and Copy Full Data Path run from a property field's menu and reach the system pasteboard | [crates/interface.md](crates/interface.md) |
 | D-21009 | After a workspace operation the window shows the workspace the engine entered, copying the source's screen for a duplicate | [crates/interface.md](crates/interface.md) |
@@ -1976,7 +1670,6 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-21619 | An image editor popover is sized by its own layout, never by a separate estimate | [crates/interface.md](crates/interface.md) |
 | D-21620 | A header colour swatch is a colour widget | [crates/interface.md](crates/interface.md) |
 | D-21621 | Each panel lays out with the property split its own draw code sets | [crates/interface.md](crates/interface.md) |
-| D-21622 | A panel drawn by a template keeps only its template row | [crates/interface.md](crates/interface.md) |
 | D-21623 | The L16 tool strip is kept until its buttons, status, origin or states change | [crates/interface.md](crates/interface.md) |
 | D-21625 | A section laid out the same again is not adopted again | [crates/interface.md](crates/interface.md) |
 | D-21626 | Section reads are borrowed and a changed run's marks are written once | [crates/interface.md](crates/interface.md) |
@@ -1996,7 +1689,6 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-21903 | Every area-kind question is answered by the kind or by its part | [crates/interface.md](crates/interface.md) |
 | D-21904 | A turn visits an area only when a key it reads moved or it asked | [crates/interface.md](crates/interface.md) |
 | D-21905 | A window paints only through its retained region | [crates/interface.md](crates/interface.md) |
-| D-21906 | Screen geometry lives in the contract crates, not the geometry kernel | [crates/interface.md](crates/interface.md) |
 | D-21907 | Data-path quoting is the interface's own | [crates/interface.md](crates/interface.md) |
 | D-22000 | The interface side of D-11: What the session owns, and what stays at the C boundary | [crates/interface-orchestrator.md](crates/interface-orchestrator.md) |
 | D-22001 | The interface side of D-109: Picking renders one pixel into an id buffer, and each mesh is its own instance | [crates/interface-orchestrator.md](crates/interface-orchestrator.md) |
@@ -2114,12 +1806,9 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22125 | Layout states apply whole, a loop over a literal tuple is unrolled, and recorded viewport rows carry their traced states | [crates/interface.md](crates/interface.md) |
 | D-22126 | Quad view and stereoscopy are the recorded panels bound to the view's settings | [crates/interface.md](crates/interface.md) |
 | D-22127 | The active tool's name is its recorded template, filled from content values | [crates/interface.md](crates/interface.md) |
-| D-22135 | The hand-built-rows gate reads patterns, loader calls and value-only templates exactly | [crates/interface.md](crates/interface.md) |
 | D-22136 | Fifteen panel files are generic templates of the reference's C templates and take values only | [crates/interface.md](crates/interface.md) |
 | D-22137 | Bar rows are built only by the header-bar builder, and a header's region-relative spacer is drawn from the record | [crates/interface.md](crates/interface.md) |
 | D-22139 | The interface side of D-12202: the 3D view holds its viewport behind a box | [crates/interface-orchestrator.md](crates/interface-orchestrator.md) |
-| D-22140 | The hand-built-rows gate fails when a row owner it lists has no source file | [crates/interface.md](crates/interface.md) |
-| D-22150 | An icon-only property records no label | [crates/interface.md](crates/interface.md) |
 | D-22151 | Cells the reference draws in C go through one generic cell component | [crates/interface.md](crates/interface.md) |
 | D-22152 | A text field's clear button is drawn inside the field | [crates/interface.md](crates/interface.md) |
 | D-22153 | A name-suffix test and a method read are recorded clauses | [crates/interface.md](crates/interface.md) |
@@ -2130,15 +1819,12 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22158 | A layout heading is drawn where the reference's item code puts it | [crates/interface.md](crates/interface.md) |
 | D-22159 | The asset browser's sidebar panels are traced whole and resolved from the sidebar table | [crates/interface.md](crates/interface.md) |
 | D-22160 | Readability of a property is a recorded clause | [crates/interface.md](crates/interface.md) |
-| D-22161 | Draw calls read constants through their bindings | [crates/interface.md](crates/interface.md) |
-| D-22162 | An ID-filter loop with a compound guard is unrolled over the listed struct | [crates/interface.md](crates/interface.md) |
 | D-22163 | The image editor's header popovers are traced whole and bound through the header bar resolver | [crates/interface.md](crates/interface.md) |
 | D-22164 | The image editor's C-drawn templates, dialogs and tool settings are rows of one form table | [crates/interface.md](crates/interface.md) |
 | D-22165 | Melyth's own window forms are rows of the form table | [crates/interface.md](crates/interface.md) |
 | D-22166 | Bars a painter places cell by cell read one cell table | [crates/interface.md](crates/interface.md) |
 | D-22167 | The reference editor header is a form table, and the media and top bar headers are recorded bars | [crates/interface.md](crates/interface.md) |
 | D-22168 | A helper's returned tuple binds each unpacked name in the traced draw code | [crates/interface.md](crates/interface.md) |
-| D-22169 | A call to a table loader is no hand-built row | [crates/interface.md](crates/interface.md) |
 | D-22180 | Editor sidebars, template rows and canvas controls are form tables the editor fills with values | [crates/interface.md](crates/interface.md) |
 | D-22181 | A sidebar panel's poll is read through its panel condition, never an editor enum | [crates/interface.md](crates/interface.md) |
 | D-22182 | A form snapshot carries one map each for commands, controls, looks and scopes | [crates/interface.md](crates/interface.md) |
@@ -2154,6 +1840,9 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22222 | The media editor's poll values are made from plain facts, not from the engine snapshot | [crates/interface.md](crates/interface.md) |
 | D-22225 | A character no drawn face has is drawn with a listed stand-in | [crates/interface.md](crates/interface.md) |
 | D-22231 | A tab's panels parse each recorded condition once | [crates/interface.md](crates/interface.md) |
+| D-22233 | A bar cell reads only its own lines of the cell table | [crates/interface.md](crates/interface.md) |
+| D-22236 | A condition reads the same object as the row under it | [crates/interface.md](crates/interface.md) |
+| D-22239 | A push of the interface is checked by its own hook and the engine's gates | [tools.md](tools.md) |
 | D-22400 | A trackpad twist turns the selection only while the trackpad moves objects | [crates/interface.md](crates/interface.md) |
 | D-22401 | A long menu shows the rows chosen most at once and fades the rest in | [crates/interface.md](crates/interface.md) |
 | D-22402 | A control with no words of its own says what its action is recorded as | [crates/interface.md](crates/interface.md) |

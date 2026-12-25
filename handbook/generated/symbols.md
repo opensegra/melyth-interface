@@ -695,6 +695,7 @@ Melyth hosting: the main-thread host that joins the interface's parts to the eng
 | `WorkspaceSidebarPartHost` | struct | crates/hosting/src/part_hosts/window_bar_hosts.rs |
 | `StatusBarPartHost` | struct | crates/hosting/src/part_hosts/window_bar_hosts.rs |
 | `NoticePartHost` | struct | crates/hosting/src/part_hosts/window_bar_hosts.rs |
+| `PINNED_SCHEMA_HASH` | const | crates/hosting/src/pinned_contract.rs |
 
 ## melyth-interface
 
@@ -762,8 +763,6 @@ Melyth interface: 38 modules as one library
 | `NUMBER_RIGHT_ARROW_ICON` | const | crates/interface/src/animation_editors/animation_editor_icons.rs |
 | `ADD_ICON` | const | crates/interface/src/animation_editors/animation_editor_icons.rs |
 | `REMOVE_ICON` | const | crates/interface/src/animation_editors/animation_editor_icons.rs |
-| `COPY_ICON` | const | crates/interface/src/animation_editors/animation_editor_icons.rs |
-| `PASTE_ICON` | const | crates/interface/src/animation_editors/animation_editor_icons.rs |
 | `pivot_icon_of` | fn | crates/interface/src/animation_editors/animation_editor_icons.rs |
 | `AnimationEditorKind` | enum | crates/interface/src/animation_editors/animation_editor_kind.rs |
 | `AnimationEditorKind::ALL` | const | crates/interface/src/animation_editors/animation_editor_kind.rs |
@@ -1434,17 +1433,12 @@ Melyth interface: 38 modules as one library
 | `about_layout` | fn | crates/interface/src/app_windows/dialog_windows/about_window.rs |
 | `CHECK_VIEWS_WINDOW` | const | crates/interface/src/app_windows/dialog_windows/check_views_window.rs |
 | `SUMMARY_TEXT` | const | crates/interface/src/app_windows/dialog_windows/check_views_window.rs |
-| `LEGEND_LIST` | const | crates/interface/src/app_windows/dialog_windows/check_views_window.rs |
 | `VIEWS_LIST` | const | crates/interface/src/app_windows/dialog_windows/check_views_window.rs |
 | `LINES_LIST_PREFIX` | const | crates/interface/src/app_windows/dialog_windows/check_views_window.rs |
-| `SCORE_TEXT_PREFIX` | const | crates/interface/src/app_windows/dialog_windows/check_views_window.rs |
 | `SCORE_PICTURE_PREFIX` | const | crates/interface/src/app_windows/dialog_windows/check_views_window.rs |
 | `PICTURE_WIDTH_PREFIX` | const | crates/interface/src/app_windows/dialog_windows/check_views_window.rs |
 | `PICTURE_HEIGHT_PREFIX` | const | crates/interface/src/app_windows/dialog_windows/check_views_window.rs |
 | `RUNNING_PATH` | const | crates/interface/src/app_windows/dialog_windows/check_views_window.rs |
-| `PROGRESS_PATH` | const | crates/interface/src/app_windows/dialog_windows/check_views_window.rs |
-| `CHECK_AGAIN_OPERATOR` | const | crates/interface/src/app_windows/dialog_windows/check_views_window.rs |
-| `STOP_OPERATOR` | const | crates/interface/src/app_windows/dialog_windows/check_views_window.rs |
 | `DONE_OPERATOR` | const | crates/interface/src/app_windows/dialog_windows/check_views_window.rs |
 | `check_views_layout` | fn | crates/interface/src/app_windows/dialog_windows/check_views_window.rs |
 | `PERSON_QUESTION_WINDOW` | const | crates/interface/src/app_windows/dialog_windows/person_question_window.rs |
@@ -1453,7 +1447,6 @@ Melyth interface: 38 modules as one library
 | `ALLOW_OPERATOR` | const | crates/interface/src/app_windows/dialog_windows/person_question_window.rs |
 | `person_question_layout` | fn | crates/interface/src/app_windows/dialog_windows/person_question_window.rs |
 | `PROPOSAL_WINDOW` | const | crates/interface/src/app_windows/dialog_windows/proposal_window.rs |
-| `TITLE_TEXT` | const | crates/interface/src/app_windows/dialog_windows/proposal_window.rs |
 | `SUMMARY_TEXT` | const | crates/interface/src/app_windows/dialog_windows/proposal_window.rs |
 | `PARTS_LIST` | const | crates/interface/src/app_windows/dialog_windows/proposal_window.rs |
 | `REASONS_LIST` | const | crates/interface/src/app_windows/dialog_windows/proposal_window.rs |
@@ -1461,7 +1454,6 @@ Melyth interface: 38 modules as one library
 | `ROUGH_OUTLINE_SUFFIX` | const | crates/interface/src/app_windows/dialog_windows/proposal_window.rs |
 | `DISMISS_OPERATOR` | const | crates/interface/src/app_windows/dialog_windows/proposal_window.rs |
 | `ADD_OPERATOR` | const | crates/interface/src/app_windows/dialog_windows/proposal_window.rs |
-| `TITLE_PICTURE` | const | crates/interface/src/app_windows/dialog_windows/proposal_window.rs |
 | `proposal_layout` | fn | crates/interface/src/app_windows/dialog_windows/proposal_window.rs |
 | `QUADRIFLOW_WINDOW` | const | crates/interface/src/app_windows/dialog_windows/quadriflow_window.rs |
 | `USE_MESH_SYMMETRY_PATH` | const | crates/interface/src/app_windows/dialog_windows/quadriflow_window.rs |
@@ -1490,7 +1482,6 @@ Melyth interface: 38 modules as one library
 | `LIGHTS_LIST` | const | crates/interface/src/app_windows/dialog_windows/studio_light_windows.rs |
 | `CHOSEN_PATH` | const | crates/interface/src/app_windows/dialog_windows/studio_light_windows.rs |
 | `OPEN_CHOOSER_OPERATOR` | const | crates/interface/src/app_windows/dialog_windows/studio_light_windows.rs |
-| `CHOOSE_PREFIX` | const | crates/interface/src/app_windows/dialog_windows/studio_light_windows.rs |
 | `studio_light_button_layout` | fn | crates/interface/src/app_windows/dialog_windows/studio_light_windows.rs |
 | `studio_light_chooser_layout` | fn | crates/interface/src/app_windows/dialog_windows/studio_light_windows.rs |
 | `WELCOME_WINDOW` | const | crates/interface/src/app_windows/dialog_windows/welcome_window.rs |
@@ -1536,7 +1527,6 @@ Melyth interface: 38 modules as one library
 | `shown_pictures` | fn | crates/interface/src/app_windows/form_pictures.rs |
 | `DIALOG_CONFIRM` | const | crates/interface/src/app_windows/form_region.rs |
 | `DIALOG_CANCEL` | const | crates/interface/src/app_windows/form_region.rs |
-| `DIALOG_ACTION_TEXT` | const | crates/interface/src/app_windows/form_region.rs |
 | `FormRegion` | struct | crates/interface/src/app_windows/form_region.rs |
 | `FormRegion::new` | method | crates/interface/src/app_windows/form_region.rs |
 | `FormRegion::from_definition` | method | crates/interface/src/app_windows/form_region.rs |
@@ -1994,7 +1984,6 @@ Melyth interface: 38 modules as one library
 | `ANISOTROPIC_FILTER_PATH` | const | crates/interface/src/app_windows/preferences_pages/viewport_page.rs |
 | `viewport_page_layout` | fn | crates/interface/src/app_windows/preferences_pages/viewport_page.rs |
 | `SECTION_OPERATOR_PREFIX` | const | crates/interface/src/app_windows/preferences_region.rs |
-| `SAVE_PREFERENCES_OPERATOR` | const | crates/interface/src/app_windows/preferences_region.rs |
 | `AUTO_SAVE_PATH` | const | crates/interface/src/app_windows/preferences_region.rs |
 | `CHANGED_PATH` | const | crates/interface/src/app_windows/preferences_region.rs |
 | `REQUESTED_SECTION_TEXT` | const | crates/interface/src/app_windows/preferences_region.rs |
@@ -4414,9 +4403,7 @@ Melyth interface: 38 modules as one library
 | `MediaGeometry::channel_at` | method | crates/interface/src/media_editors/media_geometry.rs |
 | `MediaGeometry::furthest_channel_scroll` | method | crates/interface/src/media_editors/media_geometry.rs |
 | `CLIP_SPACE` | const | crates/interface/src/media_editors/media_header_rows.rs |
-| `HEADER_CHOICES_PREFIX` | const | crates/interface/src/media_editors/media_header_rows.rs |
 | `header_rows` | fn | crates/interface/src/media_editors/media_header_rows.rs |
-| `header_choice_command` | fn | crates/interface/src/media_editors/media_header_rows.rs |
 | `lay_out_header` | fn | crates/interface/src/media_editors/media_header_rows.rs |
 | `MediaPainter` | struct | crates/interface/src/media_editors/media_painter.rs |
 | `MediaPainter::cut` | method | crates/interface/src/media_editors/media_painter.rs |
@@ -4462,6 +4449,9 @@ Melyth interface: 38 modules as one library
 | `drawn_strips` | fn | crates/interface/src/media_editors/melyth_media_editors_sequencer_content.rs |
 | `drawn_channels` | fn | crates/interface/src/media_editors/melyth_media_editors_sequencer_content.rs |
 | `strip_named_by_id` | fn | crates/interface/src/media_editors/melyth_media_editors_sequencer_content.rs |
+| `MediaPollFacts` | enum | crates/interface/src/media_editors/melyth_media_editors_poll_reads.rs |
+| `ClipPollFacts` | struct | crates/interface/src/media_editors/melyth_media_editors_poll_reads.rs |
+| `SequencerPollFacts` | struct | crates/interface/src/media_editors/melyth_media_editors_poll_reads.rs |
 | `media_poll_reads` | fn | crates/interface/src/media_editors/melyth_media_editors_poll_reads.rs |
 | `insert_media_poll_reads` | fn | crates/interface/src/media_editors/melyth_media_editors_poll_reads.rs |
 | `shows_the_editors_clip` | fn | crates/interface/src/media_editors/melyth_media_editors_sidebar.rs |
@@ -4475,6 +4465,7 @@ Melyth interface: 38 modules as one library
 | `sequencer_view_type_of` | fn | crates/interface/src/media_editors/melyth_media_editors_snapshot.rs |
 | `tools_of` | fn | crates/interface/src/media_editors/melyth_media_editors_snapshot.rs |
 | `sidebar_tabs_of` | fn | crates/interface/src/media_editors/melyth_media_editors_snapshot.rs |
+| `media_poll_facts_of` | fn | crates/interface/src/media_editors/melyth_media_editors_snapshot.rs |
 | `frame_timing_of` | fn | crates/interface/src/media_editors/melyth_media_editors_snapshot.rs |
 | `playback_state_of` | fn | crates/interface/src/media_editors/melyth_media_editors_snapshot.rs |
 | `sequencer_content_of` | fn | crates/interface/src/media_editors/melyth_media_editors_snapshot.rs |
@@ -4963,11 +4954,8 @@ Melyth interface: 38 modules as one library
 | `PROPERTIES_PANEL` | const | crates/interface/src/node_editor/sidebar_tables.rs |
 | `TEXTURE_MAPPING_PANEL` | const | crates/interface/src/node_editor/sidebar_tables.rs |
 | `CUSTOM_PROPERTIES_PANEL` | const | crates/interface/src/node_editor/sidebar_tables.rs |
-| `BACKDROP_PANEL` | const | crates/interface/src/node_editor/sidebar_tables.rs |
-| `ANNOTATION_PANEL` | const | crates/interface/src/node_editor/sidebar_tables.rs |
 | `QUALITY_PANEL` | const | crates/interface/src/node_editor/sidebar_tables.rs |
 | `GROUP_PANEL` | const | crates/interface/src/node_editor/sidebar_tables.rs |
-| `GROUP_ANIMATION_PANEL` | const | crates/interface/src/node_editor/sidebar_tables.rs |
 | `COMPOSITOR_DEVICE_PATH` | const | crates/interface/src/node_editor/sidebar_tables.rs |
 | `COMPOSITOR_PRECISION_PATH` | const | crates/interface/src/node_editor/sidebar_tables.rs |
 | `SidebarContent` | struct | crates/interface/src/node_editor/sidebar_tables.rs |
@@ -5554,6 +5542,7 @@ Melyth interface: 38 modules as one library
 | `Bound::total` | method | crates/interface/src/panels/condition_clause.rs |
 | `ClauseTest` | enum | crates/interface/src/panels/condition_clause.rs |
 | `ConditionClause` | struct | crates/interface/src/panels/condition_clause.rs |
+| `ConditionClause::rooted` | method | crates/interface/src/panels/condition_clause.rs |
 | `read_only_path` | fn | crates/interface/src/panels/condition_clause.rs |
 | `parsed_clause` | fn | crates/interface/src/panels/condition_clause.rs |
 | `is_clause_met` | fn | crates/interface/src/panels/condition_clause.rs |
@@ -5593,7 +5582,6 @@ Melyth interface: 38 modules as one library
 | `bound_panel_rows` | fn | crates/interface/src/panels/header_bars.rs |
 | `bound_popover_panels` | fn | crates/interface/src/panels/header_bars.rs |
 | `field_row` | fn | crates/interface/src/panels/header_bars.rs |
-| `EDITOR_TYPE_WIDTH_POINTS` | const | crates/interface/src/panels/header_bars.rs |
 | `operation_row` | fn | crates/interface/src/panels/header_bars.rs |
 | `control_row` | fn | crates/interface/src/panels/header_bars.rs |
 | `collapsed_menus_row` | fn | crates/interface/src/panels/header_bars.rs |
@@ -5605,7 +5593,6 @@ Melyth interface: 38 modules as one library
 | `text_row` | fn | crates/interface/src/panels/header_bars.rs |
 | `tooltip_row` | fn | crates/interface/src/panels/header_bars.rs |
 | `presented_row` | fn | crates/interface/src/panels/header_bars.rs |
-| `gap_row` | fn | crates/interface/src/panels/header_bars.rs |
 | `aligned_row` | fn | crates/interface/src/panels/header_bars.rs |
 | `enabled_row` | fn | crates/interface/src/panels/header_bars.rs |
 | `HeaderMenu` | struct | crates/interface/src/panels/header_menu.rs |
@@ -5748,8 +5735,8 @@ Melyth interface: 38 modules as one library
 | `panel_table_sources` | fn | crates/interface/src/panels/panel_tables.rs |
 | `is_workspace_panel` | fn | crates/interface/src/panels/panel_tables.rs |
 | `panels_of_tab` | fn | crates/interface/src/panels/panel_tables.rs |
+| `panel_of_tab` | fn | crates/interface/src/panels/panel_tables.rs |
 | `tab_of_panel` | fn | crates/interface/src/panels/panel_tables.rs |
-| `panel` | fn | crates/interface/src/panels/panel_tables.rs |
 | `panel_subject_condition` | fn | crates/interface/src/panels/panel_tables.rs |
 | `optional_text` | fn | crates/interface/src/panels/panel_tables.rs |
 | `unescaped_field` | fn | crates/interface/src/panels/panel_tables.rs |
@@ -5856,6 +5843,8 @@ Melyth interface: 38 modules as one library
 | `Condition` | struct | crates/interface/src/panels/shown_condition.rs |
 | `Condition::parsed` | method | crates/interface/src/panels/shown_condition.rs |
 | `Condition::polled` | method | crates/interface/src/panels/shown_condition.rs |
+| `Condition::joined` | method | crates/interface/src/panels/shown_condition.rs |
+| `Condition::rooted` | method | crates/interface/src/panels/shown_condition.rs |
 | `Condition::source` | method | crates/interface/src/panels/shown_condition.rs |
 | `Condition::read_paths` | method | crates/interface/src/panels/shown_condition.rs |
 | `Condition::is_met` | method | crates/interface/src/panels/shown_condition.rs |
@@ -9205,7 +9194,6 @@ Melyth interface: 38 modules as one library
 | `TRANSFORM_PANEL_ID` | const | crates/interface/src/viewport_chrome/sidebar_transform_panel.rs |
 | `ROTATION_MODE_FIELD` | const | crates/interface/src/viewport_chrome/sidebar_transform_panel.rs |
 | `LOCK_ICON` | const | crates/interface/src/viewport_chrome/sidebar_transform_panel.rs |
-| `FOUR_D_LOCK_LABEL` | const | crates/interface/src/viewport_chrome/sidebar_transform_panel.rs |
 | `ROTATION_MODES` | const | crates/interface/src/viewport_chrome/sidebar_transform_panel.rs |
 | `TRANSFORM_ELEMENT_FIELDS` | const | crates/interface/src/viewport_chrome/sidebar_transform_panel.rs |
 | `TRANSFORM_SINGLE_FIELDS` | const | crates/interface/src/viewport_chrome/sidebar_transform_panel.rs |
@@ -9937,7 +9925,6 @@ Melyth interface orchestrator: view state and open operations, calling the engin
 | `View::press_transform_numeric_key_named` | method | crates/interface-orchestrator/src/ffi_view/view/switch_transform.rs |
 | `View::switch_transform` | method | crates/interface-orchestrator/src/ffi_view/view/switch_transform.rs |
 | `View::begin_transform` | method | crates/interface-orchestrator/src/ffi_view/view/switch_transform.rs |
-| `View::begin_oriented_transform` | method | crates/interface-orchestrator/src/ffi_view/view/switch_transform.rs |
 | `View::begin_cursor_transform` | method | crates/interface-orchestrator/src/ffi_view/view/switch_transform.rs |
 | `View::begin_duplicating` | method | crates/interface-orchestrator/src/ffi_view/view/switch_transform.rs |
 | `View::begin_ripping` | method | crates/interface-orchestrator/src/ffi_view/view/switch_transform.rs |
@@ -9945,7 +9932,6 @@ Melyth interface orchestrator: view state and open operations, calling the engin
 | `View::begin_loop_cut_slide` | method | crates/interface-orchestrator/src/ffi_view/view/switch_transform.rs |
 | `View::begin_extruding` | method | crates/interface-orchestrator/src/ffi_view/view/switch_transform.rs |
 | `View::begin_light_gizmo_drag` | method | crates/interface-orchestrator/src/ffi_view/view/switch_transform.rs |
-| `View::begin_image_empty_cage_drag` | method | crates/interface-orchestrator/src/ffi_view/view/switch_transform.rs |
 | `View::begin_camera_gizmo_drag` | method | crates/interface-orchestrator/src/ffi_view/view/switch_transform.rs |
 | `View::change_transform` | method | crates/interface-orchestrator/src/ffi_view/view/switch_transform.rs |
 | `View::toggle_transform_snap` | method | crates/interface-orchestrator/src/ffi_view/view/switch_transform.rs |
@@ -10113,7 +10099,6 @@ The screen's workspaces, areas, editors and their state, keymaps and input, belo
 | `CompositorGizmoPlacement::backdrop` | method | crates/screen/src/editor_area_state/compositor_gizmo_placement.rs |
 | `EditorAreaStateRequest` | enum | crates/screen/src/editor_area_state/editor_area_state_requests.rs |
 | `EditorAreaStateReply` | enum | crates/screen/src/editor_area_state/editor_area_state_requests.rs |
-| `EditorAreaStateMirroredTypes` | struct | crates/screen/src/editor_area_state/editor_area_state_requests.rs |
 | `answer_editor_area_state_request` | fn | crates/screen/src/editor_area_state/editor_area_state_requests.rs |
 | `ScopeChannel` | enum | crates/screen/src/editor_area_state/image_area_store.rs |
 | `ScopeChannel::ALL` | const | crates/screen/src/editor_area_state/image_area_store.rs |
@@ -10248,7 +10233,6 @@ The screen's workspaces, areas, editors and their state, keymaps and input, belo
 | `InterfaceInputReply` | enum | crates/screen/src/input/interface_input_requests.rs |
 | `InteractionRingConstants` | struct | crates/screen/src/input/interface_input_requests.rs |
 | `SpaceMouseMotionConstants` | struct | crates/screen/src/input/interface_input_requests.rs |
-| `InterfaceInputMirroredTypes` | struct | crates/screen/src/input/interface_input_requests.rs |
 | `answer_interface_input_request` | fn | crates/screen/src/input/interface_input_requests.rs |
 | `ESCAPE_KEY_CODE` | const | crates/screen/src/input/keyboard_codes.rs |
 | `KeyboardCodes` | struct | crates/screen/src/input/keyboard_codes.rs |
@@ -10321,14 +10305,12 @@ The screen's workspaces, areas, editors and their state, keymaps and input, belo
 | `ViewportModeConstants` | struct | crates/screen/src/screen_layout/screen_layout_editor_requests.rs |
 | `EditedDataConstants` | struct | crates/screen/src/screen_layout/screen_layout_editor_requests.rs |
 | `EditMeshToolsConstants` | struct | crates/screen/src/screen_layout/screen_layout_editor_requests.rs |
-| `ScreenLayoutEditorMirroredTypes` | struct | crates/screen/src/screen_layout/screen_layout_editor_requests.rs |
 | `answer_screen_layout_editor_request` | fn | crates/screen/src/screen_layout/screen_layout_editor_requests.rs |
 | `ScreenLayoutRequest` | enum | crates/screen/src/screen_layout/screen_layout_requests.rs |
 | `ScreenLayoutReply` | enum | crates/screen/src/screen_layout/screen_layout_requests.rs |
 | `AreaRegionStoreConstants` | struct | crates/screen/src/screen_layout/screen_layout_requests.rs |
 | `CornerGestureConstants` | struct | crates/screen/src/screen_layout/screen_layout_requests.rs |
 | `RegionKindConstants` | struct | crates/screen/src/screen_layout/screen_layout_requests.rs |
-| `ScreenLayoutMirroredTypes` | struct | crates/screen/src/screen_layout/screen_layout_requests.rs |
 | `answer_screen_layout_request` | fn | crates/screen/src/screen_layout/screen_layout_requests.rs |
 | `HorizontalAxis` | enum | crates/screen/src/workspace/animation_canvas.rs |
 | `CanvasClick` | struct | crates/screen/src/workspace/animation_canvas.rs |
@@ -10438,5 +10420,4 @@ The screen's workspaces, areas, editors and their state, keymaps and input, belo
 | `ToolPressConstants` | struct | crates/screen/src/workspace/workspace_requests.rs |
 | `UnexplainedMenuRowsConstants` | struct | crates/screen/src/workspace/workspace_requests.rs |
 | `WorkspaceConstants` | struct | crates/screen/src/workspace/workspace_requests.rs |
-| `WorkspaceMirroredTypes` | struct | crates/screen/src/workspace/workspace_requests.rs |
 | `answer_workspace_request` | fn | crates/screen/src/workspace/workspace_requests.rs |

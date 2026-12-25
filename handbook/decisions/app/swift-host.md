@@ -17,32 +17,6 @@ The tooling that still reads `apps/macos` (the Swift mirror generators, the Swif
 input-source and pointer-row gates, `tools/bin/melyth`, `run.sh`) is removed or repointed in its own
 change; until then those gate steps fail by construction, not by a defect in the code they check.
 
-## D-11975 · The tooling stops reading Swift; what only the Swift host drew arrives with #2241
-**Where:** tools/xtask/src/gate_run/run_order.rs, tools/xtask/src/main.rs, tools/melyth-inventory/arrivals.toml, reference-parity-baseline.json, handbook/operator-controls.toml
-
-The gate steps that existed only for `apps/macos` are deleted with their commands: `swift format
-lint`, the Swift build, relink and client and workspace checks, `swift-actions`, `mirror-types`,
-`design`, `input`, `controls`, `shell-decisions`, the C-module import check, `app` and `release`, the
-Xcode string catalogue and its Crowdin file, and the Swift phases tool. The steps that checked Swift
-and Rust keep their Rust half: `brand`, `drawn-glyphs`, `punctuation`, `naming`, `sizes`, `phases`,
-`ffi-json-keys`, `arrivals` and `done`. The generators that wrote Swift beside a table keep the table:
-`melyth-menus` and `melyth-panels` write `crates/interface*`, and
-`operator-descriptions` becomes `tool-tables`, which writes the two `crates/operators` tables. The
-launchers (`tools/bin/melyth`, `melyth-agent`, `record-operators`) and the background copy build
-`apps/melyth`.
-
-Sixty rows of `handbook/operator-controls.toml` named Swift files as what drew their control; they are
-removed, and 22 reference operators and 12 menu properties that only those files reached are no longer
-drawn. They are not hidden: each names #2241 in `arrivals.toml`, so its row shows disabled, and
-`reference-parity-baseline.json` holds the 22 operators by area. They come back with the part that
-owns their editor (`apps/melyth/docs/TRANSITION.md`): Part 2, the 3D view's `view3d.cursor3d`,
-`interactive_add`, `rotate`, `ruler_add`, `select`, `smoothview`, `view_center_pick`,
-`gizmogroup.gizmo_tweak` and `object.geometry_node_tree_copy_assign`; Part 3, `mesh.polybuild_face_at_cursor`,
-`brush.stencil_control` and `paintcurve.cursor`; Part 4, `outliner.lib_relocate` and the twelve
-animation-editor and file-browser menu properties; Part 6, `screen.area_join`, `screen.edge_merge`,
-`file.filepath_drop`, `ui.drop_color`, `ui.drop_material`, `ui.drop_name`, `wm.drop_blend_file`,
-`wm.lib_reload` and `wm.lib_relocate`. Each part lowers the baseline as it delivers them.
-
 ## D-42 · run.sh forces the relink and ships the MCP adapter inside the app
 **Where:** handbook/decisions/app/swift-host.md
 
@@ -382,9 +356,7 @@ are derived, a new plain enum costs one rebuild to discover and one line to fix,
 costs the same in the other list.
 
 ## D-10250 · A Grease Pencil operator whose reference invoke reads the pointer is registered disabled with #158
-**Where:** handbook/decisions/app/swift-host.md
-apps/macos/Sources/MelythWorkspace/AnnotationOperators.swift,
-handbook/features/production/grease-pencil.md, handbook/features/production/annotations.md
+**Was in:** apps/macos/Sources/MelythWorkspace/AnnotationOperators.swift
 
 Eleven of this area's operators have no `exec` in the reference, only `invoke` and `modal`, and take
 their values from the pointer: `grease_pencil.brush_stroke`, `sculpt_paint`, `vertex_brush_stroke`
@@ -428,9 +400,7 @@ sequence must be named. The action itself is unchanged and opens a clip over the
 MCP tools, and the row becomes available with the file browser pass for the clip editor (#1211).
 
 ## D-10401 · An Asset Browser operator row resolves its subject from the read and refuses in the reference's words
-**Where:** handbook/decisions/app/swift-host.md
-apps/macos/Sources/MelythWorkspace/AssetBrowserOperators.swift,
-handbook/features/production/assets.md
+**Was in:** apps/macos/Sources/MelythWorkspace/AssetBrowserOperators.swift
 
 `AssetBrowserOperators` resolves the active library, asset and data-block once per listing through
 `Engine.activeAssetBrowser`, which reads D-10400's action with `replyData` rather than `apply`: a row
@@ -464,8 +434,7 @@ scrolls take their one-line default. None of them is a stand-in: the gesture pat
 the pointer.
 
 ## D-10451 · Inserting nothing changes nothing, which is what the reference's own exec does
-**Where:** handbook/decisions/app/swift-host.md
-apps/macos/Sources/MelythWorkspace/ConsoleOperators.swift
+**Was in:** apps/macos/Sources/MelythWorkspace/ConsoleOperators.swift
 
 `TEXT_OT_insert`'s `text` property has no default (`text_ops.cc:3744-3746`) and its `exec` returns
 `OPERATOR_CANCELLED` when nothing was passed (`text_ops.cc:3592-3595`); `CONSOLE_OT_insert` cancels
@@ -500,10 +469,7 @@ inside the editor (`text_ops.cc:4139-4146`). All three now carry words and are o
 the reference's own exec with the reference's own defaults.
 
 ## D-10500 · The extensions rows run over the actions the session already applies
-**Where:** handbook/decisions/app/swift-host.md
-apps/macos/Sources/MelythWorkspace/PoseLibraryOperators.swift,
-crates/actions/src/actions_script/extension_action.rs, crates/actions/src/actions_asset/pose_library_action.rs,
-handbook/features/production/extensions.md, handbook/features/production/pose-library.md
+**Was in:** apps/macos/Sources/MelythWorkspace/PoseLibraryOperators.swift
 
 The L15 gap lists name 31 `extensions.*` ids and 10 `poselib.*` ids as missing. Thirty of the
 extension ids and nine of the pose ids were already whole actions applied by the session
@@ -514,9 +480,7 @@ report. Melyth adds the rows rather than second copies of the operations, becaus
 already defined and a second definition beside the window would be the defect, not the fix.
 
 ## D-10503 · The Add-ons page reads the merged `addons` list, not `legacy_addons`
-**Where:** handbook/decisions/app/swift-host.md
-crates/interface/src/app_windows/preferences_pages/addons_page.rs,
-crates/operators/src/session_script_core/extension_application.rs
+**Where:** crates/interface/src/app_windows/preferences_pages/addons_page.rs
 
 `extensions_describe` answers with two add-on lists. `legacy_addons` is what was read off disk;
 `addons` is `listed_addons()`, the bundled catalogue and the on-disk set merged, sorted the way the

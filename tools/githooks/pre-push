@@ -1,0 +1,70 @@
+#!/bin/bash
+set -u
+
+checkout="$(git rev-parse --show-toplevel)" || exit 1
+cd "$checkout" || exit 1
+export PATH=/opt/homebrew/opt/rustup/bin:$PATH
+
+empty=0000000000000000000000000000000000000000
+changed=()
+
+while read -r _local_ref local_sha _remote_ref remote_sha; do
+  [ "$local_sha" = "$empty" ] && continue
+  if [ "$remote_sha" = "$empty" ]; then
+    base="$(git merge-base "$local_sha" origin/main)" || exit 1
+  else
+    base="$remote_sha"
+  fi
+  while IFS= read -r file; do changed+=("$file"); done < <(git diff --name-only "$base" "$local_sha")
+done
+
+[ ${#changed[@]} -eq 0 ] && exit 0
+
+if ! packages="$(cargo metadata --no-deps --format-version 1 --offline 2>/dev/null |
+  python3 -c '
+import json, os, sys
+root = os.getcwd() + "/"
+changed = open(sys.argv[1]).read().splitlines()
+named = set()
+for package in json.load(sys.stdin)["packages"]:
+    folder = os.path.dirname(package["manifest_path"]).removeprefix(root) + "/"
+    if any(path.startswith(folder) for path in changed):
+        named.add(package["name"])
+print(" ".join(sorted(named)))
+' <(printf '%s\n' "${changed[@]}"))"; then
+  echo "pre-push: refused, the crates this push changes cannot be listed" >&2
+  exit 1
+fi
+
+if [ -n "$packages" ]; then
+  arguments=()
+  for package in $packages; do arguments+=(-p "$package"); done
+
+  echo "pre-push: clippy on $packages" >&2
+  printed="$(cargo clippy -j 2 --all-targets --keep-going --message-format=short "${arguments[@]}" 2>&1)"
+  status=$?
+  errors="$(grep -c '^[^ ]*: error\|^error' <<<"$printed")"
+  warnings="$(grep -c '^[^ ]*: warning' <<<"$printed")"
+
+  if [ $status -ne 0 ] || [ "$errors" -ne 0 ] || [ "$warnings" -ne 0 ]; then
+    grep '^[^ ]*: \(error\|warning\)\|^error' <<<"$printed" | head -40 >&2
+    echo "pre-push: refused, $errors errors and $warnings warnings in the pushed crates" >&2
+    exit 1
+  fi
+
+  echo "pre-push: clippy clean on the pushed crates" >&2
+fi
+
+engine="${MELYTH_ENGINE_ROOT:-$(dirname "$checkout")/melyth-engine}"
+
+if [ ! -x "$engine/tools/bin/gate" ]; then
+  echo "pre-push: refused, no gates at $engine; set MELYTH_ENGINE_ROOT to the engine's checkout" >&2
+  exit 1
+fi
+
+if ! MELYTH_INTERFACE_ROOT="$checkout" "$engine/tools/bin/gate" --set architecture >&2; then
+  echo "pre-push: refused, an architecture gate failed; fix what it reports" >&2
+  exit 1
+fi
+
+echo "pre-push: architecture gates pass" >&2

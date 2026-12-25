@@ -16,8 +16,11 @@ use melyth_interface::screen::screen_area_tree::{ScreenAreaTree, ScreenEditor, S
 const WIDTH_POINTS: f32 = 1280.0;
 const HEIGHT_POINTS: f32 = 800.0;
 const PIXELS_PER_POINT: f32 = 2.0;
-const SOURCES: [&str; 3] =
-    ["handbook/generated/registered-operator-rows.txt", "handbook/generated/registered-operators.txt", CONTROLS];
+const SOURCES: [&str; 3] = [
+    "handbook/generated/registered-operator-rows.txt",
+    "../melyth-engine/handbook/generated/registered-operators.txt",
+    CONTROLS,
+];
 const CONTROLS: &str = "handbook/generated/operator-controls.txt";
 const LEDGER: &str = "handbook/notes/study/operator-reach.md";
 
