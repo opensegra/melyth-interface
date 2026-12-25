@@ -14,7 +14,7 @@ use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_operators::select_core::engine::sequencer_preview_publication::sequencer_render_resolution;
 use melyth_operators::session_sequencer_core::sequencer_rendering::sequencer_view_settings;
-use melyth_operators::transform_tools::camera_guides::{FrameShape, composition_segments, safe_area_boxes};
+use melyth_engine_session::camera_guides::{FrameShape, composition_segments, safe_area_boxes};
 use melyth_video_editing_core::sequencer_render_core::preview_scope_graticule::{GraticuleBlend, ScopeGraticule};
 use melyth_video_editing_core::sequencer_render_core::raster_frame::RasterFrame;
 
