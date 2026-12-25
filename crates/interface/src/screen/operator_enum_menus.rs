@@ -1,9 +1,8 @@
 use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::operator_connection::choice::{ChoicePart, OperatorChoice};
 use melyth_action_values::operator_connection::choice_words::ChoiceWord;
-use melyth_document_tools::model::other::Project;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_interface_draw::point_rect::PointRect;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 use crate::hit_path::menu_choice::ChoiceMenuOperation;
@@ -41,7 +40,11 @@ pub fn operator_enum_menu_of(operator: OperatorId) -> Option<&'static OperatorEn
     Some(&OPERATOR_ENUM_MENUS[index])
 }
 
-pub fn opens_enum_menu(operator: OperatorId, choice: &OperatorChoice, project: &Project) -> Option<OpenedEnumMenu> {
+pub fn opens_enum_menu(
+    operator: OperatorId,
+    choice: &OperatorChoice,
+    holding_collections: impl FnOnce() -> Vec<String>,
+) -> Option<OpenedEnumMenu> {
     let menu = operator_enum_menu_of(operator)?;
 
     if !choice.is_empty() {
@@ -49,7 +52,7 @@ pub fn opens_enum_menu(operator: OperatorId, choice: &OperatorChoice, project: &
     }
 
     let items = match menu.dynamic {
-        true => scene_enum_items(menu.operator, project)?,
+        true => scene_enum_items(menu.operator, holding_collections)?,
         false => fixed_enum_items(menu),
     };
 
@@ -61,7 +64,9 @@ pub fn opens_enum_menu_over(
     operator: OperatorId,
     choice: &OperatorChoice,
 ) -> Option<OpenedEnumMenu> {
-    opens_enum_menu(operator, choice, snapshot.project())
+    opens_enum_menu(operator, choice, || {
+        snapshot.active_part().map(|part| snapshot.collection_names_holding(part)).unwrap_or_default()
+    })
 }
 
 fn fixed_enum_items(menu: &OperatorEnumMenu) -> Vec<OperatorEnumItem> {
@@ -75,14 +80,15 @@ fn fixed_enum_items(menu: &OperatorEnumMenu) -> Vec<OperatorEnumItem> {
         .collect()
 }
 
-fn scene_enum_items(operator: OperatorId, project: &Project) -> Option<Vec<OperatorEnumItem>> {
+fn scene_enum_items(
+    operator: OperatorId,
+    holding_collections: impl FnOnce() -> Vec<String>,
+) -> Option<Vec<OperatorEnumItem>> {
     if !SCENE_COLLECTION_MENUS.contains(&operator) {
         return None;
     }
 
-    let Some(active) = project.selection().active else { return Some(Vec::new()) };
-
-    let holding = project.collections_holding_by_name(active);
+    let holding = holding_collections();
     let mut items = Vec::with_capacity(holding.len() + 1);
 
     if holding.len() >= 2 {
@@ -93,14 +99,16 @@ fn scene_enum_items(operator: OperatorId, project: &Project) -> Option<Vec<Opera
         });
     }
 
-    for (index, collection) in holding.iter().enumerate() {
+    let is_grouped = holding.len() >= 2;
+
+    for (index, name) in holding.into_iter().enumerate() {
         items.push(OperatorEnumItem {
             choice: OperatorChoice::of_parts(vec![ChoicePart::Number {
                 word: ChoiceWord::CollectionIndex,
                 number: index as f64,
             }]),
-            label: collection.name.clone(),
-            starts_group: index == 0 && holding.len() >= 2,
+            label: name,
+            starts_group: index == 0 && is_grouped,
         });
     }
 
@@ -145,11 +153,9 @@ fn spec_rect(rect: PointRect) -> SpecRect {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use melyth_action_values::rigging::collection::{Collection, CollectionId};
-    use melyth_document_tools::model::project_assembly::ProjectAssembly;
 
-    fn start_project() -> Project {
-        Project::default()
+    fn no_collections() -> Vec<String> {
+        Vec::new()
     }
 
     #[test]
@@ -159,7 +165,7 @@ mod tests {
 
     #[test]
     fn select_similar_in_armature_edit_mode_opens_the_reference_s_ten_types() {
-        let menu = opens_enum_menu(OperatorId::ARMATURE_SELECT_SIMILAR, &OperatorChoice::NONE, &start_project());
+        let menu = opens_enum_menu(OperatorId::ARMATURE_SELECT_SIMILAR, &OperatorChoice::NONE, no_collections);
 
         assert_eq!(menu.as_ref().map(|menu| menu.title), Some("Select Similar"));
         assert_eq!(menu.as_ref().map(|menu| menu.items.len()), Some(10));
@@ -170,12 +176,12 @@ mod tests {
     fn a_row_that_sets_the_value_runs_the_operator_without_a_menu() {
         let chosen = OperatorChoice::parse_choice("length");
 
-        assert_eq!(opens_enum_menu(OperatorId::ARMATURE_SELECT_SIMILAR, &chosen, &start_project()), None);
+        assert_eq!(opens_enum_menu(OperatorId::ARMATURE_SELECT_SIMILAR, &chosen, no_collections), None);
     }
 
     #[test]
     fn each_popup_row_runs_the_operator_with_its_value() {
-        let Some(menu) = opens_enum_menu(OperatorId::GREASE_PENCIL_DISSOLVE, &OperatorChoice::NONE, &start_project())
+        let Some(menu) = opens_enum_menu(OperatorId::GREASE_PENCIL_DISSOLVE, &OperatorChoice::NONE, no_collections)
         else {
             panic!("grease_pencil.dissolve opens a menu in the reference");
         };
@@ -195,21 +201,9 @@ mod tests {
     }
 
     #[test]
-    fn remove_from_collection_lists_the_active_object_s_collections_by_name() {
-        let startup = Project::startup();
-        let Some(cube) = startup.selection().active else { panic!("the start scene has an active cube") };
-
-        let mut assembly = ProjectAssembly::starting_from(startup);
-
-        assembly.collections_mut().push(Collection {
-            id: CollectionId(9001),
-            name: "apple".to_owned(),
-            objects: vec![cube],
-            ..Collection::default()
-        });
-
-        let project = assembly.finish();
-        let menu = opens_enum_menu(OperatorId::COLLECTION_OBJECTS_REMOVE, &OperatorChoice::NONE, &project);
+    fn remove_from_collection_lists_all_collections_first_then_each_that_holds_the_object() {
+        let holding = || vec!["apple".to_owned(), "Collection".to_owned()];
+        let menu = opens_enum_menu(OperatorId::COLLECTION_OBJECTS_REMOVE, &OperatorChoice::NONE, holding);
         let labels: Vec<String> =
             menu.iter().flat_map(|menu| menu.items.iter().map(|enum_item| enum_item.label.clone())).collect();
 
@@ -227,7 +221,8 @@ mod tests {
 
     #[test]
     fn the_start_scene_s_cube_is_removed_from_its_one_collection_through_a_menu() {
-        let menu = opens_enum_menu(OperatorId::COLLECTION_OBJECTS_REMOVE, &OperatorChoice::NONE, &Project::startup());
+        let holding = || vec!["Collection".to_owned()];
+        let menu = opens_enum_menu(OperatorId::COLLECTION_OBJECTS_REMOVE, &OperatorChoice::NONE, holding);
         let labels: Vec<String> =
             menu.iter().flat_map(|menu| menu.items.iter().map(|enum_item| enum_item.label.clone())).collect();
 
@@ -236,6 +231,8 @@ mod tests {
 
     #[test]
     fn a_scene_menu_with_no_active_object_opens_nothing() {
-        assert_eq!(opens_enum_menu(OperatorId::COLLECTION_OBJECTS_ADD_ACTIVE, &OperatorChoice::NONE, &start_project()), None);
+        let menu = opens_enum_menu(OperatorId::COLLECTION_OBJECTS_ADD_ACTIVE, &OperatorChoice::NONE, no_collections);
+
+        assert_eq!(menu, None);
     }
 }

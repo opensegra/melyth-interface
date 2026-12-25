@@ -1,4 +1,4 @@
-use melyth_operators::select_core::engine::engine_snapshot::SnapshotRevision;
+use melyth_engine_session::snapshot_revision::SnapshotRevision;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct ScreenViewInputs {

@@ -1,6 +1,6 @@
 use crate::popup::asset_shelf_spec::{AssetShelfSpec, ShelfEntry, ShelfLibrary};
 use crate::popup::shelf_view::ShelfView;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_screen_values::screen_layout::asset_shelf_content::AssetShelfContent;
 
@@ -19,9 +19,9 @@ pub fn shelf_libraries(engine: &EngineSnapshot) -> Vec<ShelfLibrary> {
         label: (*label).to_owned(),
         arrives: None,
     });
-    let listed = engine.services().asset_system.preferences.usable_libraries().map(|library| ShelfLibrary {
-        identifier: library.name.clone(),
-        label: library.name.clone(),
+    let listed = engine.usable_library_names().into_iter().map(|library| ShelfLibrary {
+        identifier: library.clone(),
+        label: library,
         arrives: Some(LISTED_LIBRARIES_ARRIVE.to_owned()),
     });
 

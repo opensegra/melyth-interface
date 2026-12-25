@@ -6,14 +6,10 @@ use crate::window_bars::window_bar_icons::{
 };
 use crate::window_bars::workspace_sidebar_snapshot::{SidebarWorkspace, WorkspaceSidebarSnapshot};
 use melyth_action_values::document::running_work_ids::JobKind;
-use melyth_document_tools::history::execute::Source;
 use melyth_engine_session::gesture_modal_maps::ModalMouseButton;
 use melyth_engine_session::modal_hints::{ModalHint, ModalInput};
 use melyth_foundation::heap_tally::heap_in_use_bytes;
-use melyth_operators::animate_animation_core::scene_clock::SceneTimeClock;
-use melyth_operators::jobs_core::jobs::{JobStatus, LedgerJobSummary};
-use melyth_engine_session::object_statistics::EditStatistics;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::running_work::RunningWork;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_action_values::preference_values::animation_display_preferences::timecode_style;
@@ -61,57 +57,48 @@ pub fn status_bar_snapshot(engine: &EngineSnapshot, hints: Vec<StatusHint>) -> S
 }
 
 fn extensions_updates_of(engine: &EngineSnapshot) -> Option<ExtensionsUpdates> {
-    let registry = &engine.services().extensions;
-    let blocked = registry.blocked_installed().len();
+    let blocked = engine.blocked_extension_count();
 
     if blocked > 0 {
         return Some(ExtensionsUpdates::Blocked { count: blocked as u32 });
     }
 
-    if !registry.preferences.allow_online {
+    if !engine.extensions_go_online() {
         return Some(ExtensionsUpdates::Offline);
     }
 
-    let upgrades = registry.upgrades(false).len();
+    let upgrades = engine.extension_upgrade_count();
 
     (upgrades > 0).then_some(ExtensionsUpdates::Available { count: upgrades as u32 })
 }
 
 fn scene_duration_of(engine: &EngineSnapshot) -> Option<String> {
-    let project = engine.project();
-    let timing = &project.scenes().get(project.active_scene_index())?.timing;
+    let timing = engine.scene_timing()?;
     let frames_per_second = f64::from(timing.frames_per_second());
     let frame_count = i64::from(timing.frame_end - timing.frame_start) + 1;
     let shown_frame = i64::from(timing.frame_current - timing.frame_start) + 1;
-    let timecode = SceneTimeClock::timecode_of_seconds(
+    let timecode = timecode_style(&engine.animation_area().defaults).text_of_seconds(
         frame_count as f64 / frames_per_second,
         frames_per_second,
         DURATION_BREVITY,
-        timecode_style(&engine.animation_area().defaults),
     );
 
     Some(format!("Duration: {timecode} (Frame {shown_frame}/{frame_count})"))
 }
 
-pub fn edit_statistics_of(engine: &EngineSnapshot) -> Option<EditStatistics> {
-    engine.statistics.edit
-}
-
 fn scene_statistics_of(engine: &EngineSnapshot) -> String {
-    let counts = engine.statistics.counts;
-    let editing = edit_statistics_of(engine);
-    let project = engine.project();
-    let active = project.active_part().and_then(|id| project.part(id));
-    let objects = format!("Objects:{}/{}", project.selected_parts().len(), project.parts().len());
+    let counts = engine.mesh_counts();
+    let active = engine.active_part().and_then(|part| engine.object_facts(part));
+    let objects = format!("Objects:{}/{}", engine.selected_parts().len(), engine.object_count());
     let mut fields: Vec<String> = Vec::new();
 
-    if let Some(editing) = editing {
-        fields.extend(active.map(|part| part.name.clone()));
-        fields.extend(editing.status_fields(active.map(|part| &part.kind), counts.triangles));
+    if let Some(editing) = engine.edit_statistics() {
+        fields.extend(active.as_ref().map(|part| part.name.clone()));
+        fields.extend(editing.status_fields(active.as_ref().map(|part| &part.kind), counts.triangles));
     } else {
-        let collection = project
-            .active_collection_id()
-            .and_then(|id| project.collections().by_id(id))
+        let collection = engine
+            .active_collection()
+            .and_then(|collection| engine.collection(collection))
             .map_or(SCENE_COLLECTION_TITLE, |collection| collection.name.as_str());
 
         fields.push(collection.to_owned());
@@ -124,26 +111,25 @@ fn scene_statistics_of(engine: &EngineSnapshot) -> String {
     fields.join(INFO_SEPARATOR)
 }
 
-fn job_title_of(job: &LedgerJobSummary) -> String {
-    match &job.source {
-        Source::User => job.label.clone(),
-        Source::Client(client) => format!("{} ({client})", job.label),
+fn job_title_of(work: &RunningWork) -> String {
+    match &work.client {
+        None => work.label.clone(),
+        Some(client) => format!("{} ({client})", work.label),
     }
 }
 
 pub fn running_job_of(engine: &EngineSnapshot) -> Option<RunningJob> {
-    let summaries = engine.job_summaries();
-    let mut running = summaries.iter().filter(|job| matches!(job.status, JobStatus::Running | JobStatus::Queued));
-    let newest = running.next()?;
+    let running = engine.running_work();
+    let newest = running.first()?;
 
     Some(RunningJob {
         id: newest.id.0,
         title: job_title_of(newest),
         done: newest.done,
         total: newest.total,
-        others_running: running.count(),
+        others_running: running.len() - 1,
         kind: newest.kind,
-        stopping: newest.cancel_requested,
+        stopping: newest.is_stopping,
         shows_render_view: newest.kind == JobKind::Render
             && RenderDisplay::chosen(&engine.animation_area().defaults) != RenderDisplay::None,
         started: newest.started,
