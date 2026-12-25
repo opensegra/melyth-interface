@@ -950,7 +950,7 @@ panel	header.clip.overlays	CLIP_PT_overlay_guides	Guides	CLIP_PT_overlay	0	0
 node	body	0			column	0
 node	body	1			property	property.show_grid	SpaceClipEditor.show_grid	Distortion Grid	toggle	0	#1211
 node	body	1			property	property.show_cursor	SpaceClipOverlay.show_cursor	Cursor	toggle	0	
-node	body	1			property	property.show_annotation	SpaceClipEditor.show_annotation	Annotations	toggle	0	#3104
+node	body	1			property	property.show_annotation	SpaceClipEditor.show_annotation	Annotations	toggle	0	#3176
 panel	header.clip.overlays	CLIP_PT_overlay_mask	Mask Display	CLIP_PT_overlay	0	0	when SpaceClipEditor.mode == "MASK"	
 node	body	0			property	property.show_mask_spline	SpaceClipEditor.show_mask_spline	Spline	toggle	1	
 node	body	0	when		active	SpaceClipEditor.show_mask_spline

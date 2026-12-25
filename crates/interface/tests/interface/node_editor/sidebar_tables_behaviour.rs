@@ -8,9 +8,9 @@ use melyth_interface::node_editor::node_editor_snapshot::{DrawnNode, NodeEditorK
 use melyth_interface::node_editor::node_sidebar_tab::SidebarTab;
 use melyth_interface::node_editor::node_value_path::NodeValuePath;
 use melyth_interface::node_editor::sidebar_tables::{
-    COMPOSITOR_DEVICE_PATH, COMPOSITOR_PRECISION_PATH, CUSTOM_PROPERTIES_PANEL, GENERIC_PANEL, GROUP_PANEL, NODE_TAB,
-    OPTIONS_TAB, PROPERTIES_PANEL, QUALITY_PANEL, SidebarContent, TEXTURE_MAPPING_PANEL, panels_closed_at_first,
-    sidebar_content,
+    ANNOTATION_PANEL, COMPOSITOR_DEVICE_PATH, COMPOSITOR_PRECISION_PATH, CUSTOM_PROPERTIES_PANEL, GENERIC_PANEL,
+    GROUP_PANEL, NODE_TAB, OPTIONS_TAB, PROPERTIES_PANEL, QUALITY_PANEL, SidebarContent, TEXTURE_MAPPING_PANEL,
+    panels_closed_at_first, sidebar_content,
 };
 use melyth_interface::node_editor::sidebar_template_rows::GROUP_SOCKETS_PANEL;
 use melyth_interface::panels::panel_row::{PanelLayout, PanelRow};
@@ -212,4 +212,13 @@ fn the_texture_mapping_panel_reads_the_active_node_and_the_render_engine_its_pol
     assert!(shows(&shading(RenderEngine::Workbench, texture.clone())), "COMPAT_ENGINES holds BLENDER_WORKBENCH");
     assert!(!shows(&shading(RenderEngine::RealTime, texture)), "BLENDER_EEVEE is not in COMPAT_ENGINES");
     assert!(!shows(&shading(RenderEngine::Workbench, active_node())), "a blur node has no texture_mapping");
+}
+
+#[test]
+fn the_annotation_panel_offers_a_new_annotation_until_the_tree_has_one() {
+    let snapshot = NodeEditorSnapshot { tree: Some(9), root_tree: Some(9), ..compositor_snapshot("GPU") };
+    let content = content_of(&snapshot, SidebarTab::View);
+
+    assert!(panel_ids(&content).contains(&ANNOTATION_PANEL.to_owned()));
+    assert!(!content.values.contains_key("annotated.node_tree.9.annotation.name"));
 }

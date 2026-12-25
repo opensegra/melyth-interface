@@ -15,6 +15,8 @@ use melyth_operators::select_core::engine::engine_core::Engine;
 use crate::traced_property_edits::{shown_value, startup_engine, user_context};
 
 const BEFORE_RANGE: &str = "annotated.scene.annotation.layer.annotation_onion_before_range";
+const NAME: &str = "annotated.scene.annotation.name";
+const LINK: &str = "annotated.scene.annotation.link";
 const CUSTOM_COLORS: &str = "annotated.scene.annotation.layer.annotation_onion_use_custom_color";
 
 fn perform(engine: &mut Engine, action: Action) {
@@ -47,9 +49,29 @@ fn an_onion_skin_row_edits_the_active_layer_in_one_undo_step() {
     perform(&mut engine, Action::Interface(InterfaceAction::Undo));
     assert_eq!(shown_value(&mut engine, BEFORE_RANGE), before);
 
-    let waiting = property_action_of(&*engine.published_snapshot(), CUSTOM_COLORS, &ShownValue::Flag(false), None);
+    let custom = property_action_of(&*engine.published_snapshot(), CUSTOM_COLORS, &ShownValue::Flag(true), None)
+        .unwrap_or_else(|| panic!("the custom colours row builds an action"));
 
-    assert!(waiting.is_none(), "the custom colours wait for the engine");
+    perform(&mut engine, custom);
+    assert_eq!(shown_value(&mut engine, CUSTOM_COLORS), ShownValue::Flag(true));
+}
+
+#[test]
+fn the_name_row_renames_the_annotation_and_the_list_shows_it() {
+    let mut engine = startup_engine();
+
+    perform(&mut engine, new_annotation_action(AnnotationSubject::Scene));
+
+    let rename = property_action_of(&*engine.published_snapshot(), NAME, &ShownValue::Text("Notes".to_owned()), None)
+        .unwrap_or_else(|| panic!("the name row builds an action"));
+
+    perform(&mut engine, rename);
+    assert_eq!(shown_value(&mut engine, NAME), ShownValue::Text("Notes".to_owned()));
+
+    let rows = engine.published_snapshot().annotation_rows();
+    let linked = rows.iter().find(|row| row.name == "Notes").map(|row| ShownValue::Choice(row.id.to_string()));
+
+    assert_eq!(Some(shown_value(&mut engine, LINK)), linked);
 }
 
 #[test]

@@ -1,29 +1,30 @@
 use melyth_action_values::grease_pencil::image::data::ImageId;
-use melyth_interface_draw::point_rect::RegionPoint;
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
 use melyth_interface::node_editor::node_editor_region::NodeEditorRegion;
 use melyth_interface::node_editor::node_editor_snapshot::NodeEditorKind;
 use melyth_interface::node_editor::node_reads::node_pieces_reached;
 use melyth_interface::operations::node_editor_operator::NodeEditorOperator;
+use melyth_interface::region::annotation_rows::is_annotation_row_path;
 use melyth_interface::screen::part_region::typed_part_mut;
 use melyth_interface::screen::part_regions::node_editor_part::AnimatedNodeEditor;
 use melyth_interface::screen::screen_area::ScreenArea;
 use melyth_interface::screen::screen_reply::AreaCommand;
 use melyth_interface::screen::snapshot_read::SnapshotRead;
+use melyth_interface_draw::point_rect::RegionPoint;
 
 use crate::ffi_editor_snapshots::melyth_node_editor_commands::{
     apply_node_editor_operation, apply_node_editor_operator, apply_node_editor_property,
 };
 use crate::ffi_host::melyth_engine::MelythEngine;
 use crate::part_hosts::part_host::{
-    AreaCommandRun, AreaRefresh, OperatorPress, PartHost, PictureRun, PropertySet, RefreshEnd,
+    AreaCommandRun, AreaRefresh, OperatorPress, PartHost, PictureRun, PropertySet, RefreshEnd, applied_property,
 };
+use melyth_engine_session::picture_source::PictureSource;
 use melyth_interface::node_editor::melyth_node_editor_outcome::NodeEditorAreaRequest;
 use melyth_interface::node_editor::melyth_node_editor_outcome::NodeEditorOutcome;
 use melyth_interface::node_editor::melyth_node_editor_snapshot::{
     NodePictureSource, followed_node_tree, node_editor_pictures, node_editor_snapshot, node_editor_snapshot_patch,
 };
-use melyth_engine_session::picture_source::PictureSource;
 use melyth_interface::screen::screen_command_outcome::CommandOutcome;
 use melyth_interface::view_state::melyth_screen_hosts::{AreaKey, ScreenHosts};
 use melyth_interface::view_state::screen_entry::ScreenEntry;
@@ -85,6 +86,10 @@ impl PartHost for NodeEditorPartHost {
         run: &mut AreaCommandRun<'_>,
         property: &PropertySet<'_>,
     ) -> Vec<AreaCommand> {
+        if is_annotation_row_path(property.path) {
+            return applied_property(run, property);
+        }
+
         let area_id = area.id;
         let Some(animated) = area.typed_region_mut::<AnimatedNodeEditor>() else { return Vec::new() };
 

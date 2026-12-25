@@ -13278,3 +13278,21 @@ size.
 **Proved by** the tests of `cursor_guide.rs`, `workspace_rows.rs` and `scene_list_rows.rs`,
 `the_scene_cursor_draws_a_dashed_ring_and_its_arms` (`viewport_guides_behaviour.rs`) and the control list in
 `image_editor_panels_behaviour.rs`: written, not yet run.
+
+## D-22462 · Curve Data edits the selected curves, and every annotation owner has its panel
+
+**Where:** `crates/interface/src/region/selected_curve_rows.rs`, `crates/interface/src/region/annotation_rows.rs`, `crates/interface/src/media_editors/media_area_settings.rs`, `crates/interface/src/node_editor/sidebar_tables.rs`, `crates/hosting/src/part_hosts/annotation_presses.rs`
+
+2026-12-25: The ten Curve Data rows read and set the settings of the selected curves or strokes. Without a selection the
+panel says so. Knot Mode and Order need NURBS curves only, Resolution needs a selection without poly curves, and the
+stroke rows need Grease Pencil. A setting that differs between the curves is greyed and shows the first one, as in the
+reference. The selection is read once for the whole panel.
+
+An annotation can be renamed and picked from the list of annotations, and its custom onion skin colours can be set. The
+list's path names the owner, so the same row works for a scene, an image, a clip, a track and a node tree. The Clip
+editor keeps its annotation source, clip or track, for each area. The Node editor shows the annotation of its outermost
+node tree. The Annotations switch of the Clip editor still waits for #3176: the engine publishes no strokes.
+
+**Proved by** the tests of `selected_curve_rows.rs`, `annotation_rows.rs` and `media_area_settings.rs`,
+`annotation_panel_rows.rs` and `the_annotation_panel_offers_a_new_annotation_until_the_tree_has_one`
+(`sidebar_tables_behaviour.rs`): written, not yet run.
