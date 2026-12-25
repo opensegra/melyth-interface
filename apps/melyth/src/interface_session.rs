@@ -66,6 +66,7 @@ use crate::host_shot_composite::{ViewportPixels, composed_shot};
 use crate::host_shown_area::ShownArea;
 use crate::interface_session::save_prompt::SavePrompt;
 use crate::interface_session::session_recovery::SessionRecovery;
+use crate::interface_session::window_commands::WindowCommands;
 use crate::splash_popup::{laid_out_splash, splash_popup_spec, splash_properties, splash_size_points};
 use melyth_actions::render_gpu_core::camera::orbit_camera_startup::{OrbitSettings, ZoomSettings};
 use melyth_foundation::interface_theme::text_caret::note_caret_phase;
@@ -137,6 +138,7 @@ mod twin_digest_replies;
 mod twin_regions;
 mod twin_steps;
 mod viewports;
+pub mod window_commands;
 
 use child_window_store::ChildWindows;
 use icon_supply::{SuppliedIcons, supply_icons};
@@ -169,6 +171,7 @@ pub struct InterfaceSession {
     waiting_region_operation: Option<PressedOperation>,
     splash_popup: Option<PopupId>,
     save_prompt: SavePrompt,
+    window_commands: WindowCommands,
     last_key_route: Option<key_route::KeyRoute>,
     gizmo_drag: Option<u32>,
     next_gizmo_gesture: u64,
@@ -238,6 +241,7 @@ impl InterfaceSession {
             waiting_region_operation: None,
             splash_popup: None,
             save_prompt: SavePrompt::default(),
+            window_commands: WindowCommands::default(),
             last_key_route: None,
             gizmo_drag: None,
             next_gizmo_gesture: 1,

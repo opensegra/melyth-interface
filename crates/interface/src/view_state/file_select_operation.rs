@@ -18,6 +18,9 @@ const GLTF_EXTENSIONS: &[&str] = &["glb", "gltf"];
 const MOTION_CAPTURE_EXTENSIONS: &[&str] = &["bvh"];
 const SVG_EXTENSIONS: &[&str] = &["svg"];
 const IMPORT_MOTION_CLIP_TITLE: &str = "Import Motion Clip";
+const SCREENSHOT_TITLE: &str = "Save Screenshot";
+const SCREENSHOT_NAME: &str = "screen";
+const SCREENSHOT_EXTENSIONS: &[&str] = &["png"];
 const SAVE_COPY_TITLE: &str = "Save Copy";
 const DANCE_MUSIC_TITLE: &str = "Sync Dance to Music";
 const PATTERN_SVG_TITLE: &str = "Export Pattern SVG";
@@ -116,6 +119,7 @@ pub enum FileSelectOperation {
     ImportReferences,
     DanceMusic,
     ExportPatternSvg,
+    SaveScreenshot,
 }
 
 impl FileSelectOperation {
@@ -156,7 +160,8 @@ impl FileSelectOperation {
             | FileSelectOperation::ImportMotionClip
             | FileSelectOperation::ImportReferences
             | FileSelectOperation::DanceMusic
-            | FileSelectOperation::ExportPatternSvg => None,
+            | FileSelectOperation::ExportPatternSvg
+            | FileSelectOperation::SaveScreenshot => None,
         }
     }
 
@@ -167,6 +172,7 @@ impl FileSelectOperation {
             FileSelectOperation::ImportReferences => return "Import References".to_owned(),
             FileSelectOperation::SaveProjectCopy => return SAVE_COPY_TITLE.to_owned(),
             FileSelectOperation::DanceMusic => return DANCE_MUSIC_TITLE.to_owned(),
+            FileSelectOperation::SaveScreenshot => return SCREENSHOT_TITLE.to_owned(),
             FileSelectOperation::ExportPatternSvg => return PATTERN_SVG_TITLE.to_owned(),
             _ => {}
         }
@@ -183,6 +189,7 @@ impl FileSelectOperation {
                 | FileSelectOperation::SaveProjectCopy
                 | FileSelectOperation::Export(_)
                 | FileSelectOperation::ExportPatternSvg
+                | FileSelectOperation::SaveScreenshot
         )
     }
 
@@ -220,6 +227,7 @@ impl FileSelectOperation {
             FileSelectOperation::ImportReferences => &["png", "jpg", "jpeg", "webp"],
             FileSelectOperation::DanceMusic => MUSIC_EXTENSIONS,
             FileSelectOperation::ExportPatternSvg => SVG_EXTENSIONS,
+            FileSelectOperation::SaveScreenshot => SCREENSHOT_EXTENSIONS,
             FileSelectOperation::Link | FileSelectOperation::Append | FileSelectOperation::OpenText => &[],
         };
 
@@ -247,6 +255,7 @@ impl FileSelectOperation {
         }
 
         match self.extensions().first() {
+            Some(extension) if *self == FileSelectOperation::SaveScreenshot => format!("{SCREENSHOT_NAME}.{extension}"),
             Some(extension) => format!("{UNTITLED_NAME}.{extension}"),
             None => UNTITLED_NAME.to_owned(),
         }

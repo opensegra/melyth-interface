@@ -388,6 +388,10 @@ impl HostTurn {
 
         self.shown_workspace_changed();
 
+        if self.session.took_full_screen_toggle() {
+            self.window.toggle_full_screen();
+        }
+
         if quit_was_asked() {
             self.session.asked_to_quit();
         }

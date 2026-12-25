@@ -48,6 +48,12 @@ impl InterfaceSession {
             self.noted_recent_file(path);
         }
 
+        if let FileSelectReply::Executed { operation: FileSelectOperation::SaveScreenshot, paths, .. } = &reply
+            && let Some(path) = paths.first()
+        {
+            self.wrote_waiting_shot(path);
+        }
+
         self.refreshed_areas();
 
         true
