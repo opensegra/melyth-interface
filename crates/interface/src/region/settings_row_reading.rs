@@ -225,7 +225,7 @@ fn collection_flag_command(flag: &str, id: CollectionId, set: bool) -> Command {
 pub fn settings_row_property(engine: &EngineSnapshot, path: &str) -> Option<LiveProperty> {
     match parse_settings_row(path)? {
         SettingsRow::CollectionFlag { collection, flag } => {
-            let found = engine.collection_flags(collection_named(engine, collection)?)?;
+            let found = engine.collection(collection_named(engine, collection)?)?;
             let shown = match flag {
                 "exclude" => found.excluded,
                 "holdout" => found.holdout,

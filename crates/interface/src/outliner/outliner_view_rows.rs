@@ -11,8 +11,7 @@ use melyth_action_values::document::part::id::PartId;
 use melyth_actions::outliner_view::OutlinerView;
 use melyth_actions::outliner_view::outliner_open_changes::{OutlinerOpenChange, OutlinerOpening as OpenedRows};
 use melyth_actions::outliner_view::outliner_settings::{OutlinerFilters, OutlinerViewRequest};
-use melyth_operators::editing_scene_core::outliner_view_facts::OutlinerViewFactsEngine;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_screen_values::screen_layout::editor_kind::OutlinerDisplay;
 use std::collections::BTreeSet;
@@ -45,7 +44,7 @@ pub fn open_changes_of(changes: &[OutlinerOpenChange]) -> Vec<OpenChange> {
 }
 
 pub fn is_mesh(engine: &EngineSnapshot, part: PartId) -> bool {
-    engine.project().part(part).is_some_and(|found| found.kind.is_mesh())
+    engine.object_row_facts(part).is_some_and(|row| row.is_mesh)
 }
 
 pub const OBJECT_ROW_FIELDS: [DataField; 8] = [
@@ -107,16 +106,13 @@ pub struct RowContext<'facts> {
 }
 
 pub fn mark_armature_row(engine: &EngineSnapshot, target: &RowTarget, row: &mut ShownOutlinerRow) {
-    let project = engine.project();
-
     match target {
         RowTarget::Bone { object, bone, posed } => {
-            let armature = project.armature_of(PartId(*object));
+            let armature = engine.armature_of(PartId(*object));
             let name = armature.and_then(|found| found.bones.get(*bone)).map(|found| found.name.clone());
             let selected = if *posed {
-                project
-                    .part(PartId(*object))
-                    .and_then(|part| part.pose.as_ref())
+                engine
+                    .pose_of(PartId(*object))
                     .and_then(|pose| pose.channels.iter().find(|channel| Some(&channel.name) == name.as_ref()))
                     .is_some_and(|channel| channel.select)
             } else {
@@ -135,7 +131,7 @@ pub fn mark_armature_row(engine: &EngineSnapshot, target: &RowTarget, row: &mut 
             );
         }
         RowTarget::BoneCollection { object, index } => {
-            let active = project
+            let active = engine
                 .armature_of(PartId(*object))
                 .and_then(|found| found.active_collection)
                 .is_some_and(|active| usize::try_from(active).ok() == Some(*index));

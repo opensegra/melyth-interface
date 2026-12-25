@@ -1146,6 +1146,7 @@ Melyth interface: 38 modules as one library
 | `LINEAR_INTERPOLATION` | const | crates/interface/src/animation_editors/editor_colours.rs |
 | `OTHER_INTERPOLATION` | const | crates/interface/src/animation_editors/editor_colours.rs |
 | `CURVE_DEFAULT` | const | crates/interface/src/animation_editors/editor_colours.rs |
+| `LOCAL_VIEW_TEXT` | const | crates/interface/src/animation_editors/editor_colours.rs |
 | `CURSOR_LINE` | const | crates/interface/src/animation_editors/editor_colours.rs |
 | `VERTEX` | const | crates/interface/src/animation_editors/editor_colours.rs |
 | `VERTEX_SELECTED` | const | crates/interface/src/animation_editors/editor_colours.rs |
@@ -1276,11 +1277,16 @@ Melyth interface: 38 modules as one library
 | `sample_frame` | fn | crates/interface/src/animation_editors/graph_canvas.rs |
 | `handles_shown` | fn | crates/interface/src/animation_editors/graph_canvas.rs |
 | `lay_out_graph` | fn | crates/interface/src/animation_editors/graph_canvas.rs |
+| `lay_out_local_view_name` | fn | crates/interface/src/animation_editors/graph_canvas.rs |
 | `value_step` | fn | crates/interface/src/animation_editors/grid_steps.rs |
 | `value_label` | fn | crates/interface/src/animation_editors/grid_steps.rs |
 | `header_rows` | fn | crates/interface/src/animation_editors/header_rows.rs |
 | `lay_out_header` | fn | crates/interface/src/animation_editors/header_rows.rs |
 | `lay_out_key_slider` | fn | crates/interface/src/animation_editors/key_slider_layout.rs |
+| `LocalCurves` | struct | crates/interface/src/animation_editors/local_curves.rs |
+| `LocalCurves::isolate` | method | crates/interface/src/animation_editors/local_curves.rs |
+| `AnimationEditorsRegion::shows_local_view` | method | crates/interface/src/animation_editors/local_curves.rs |
+| `AnimationEditorsRegion::toggle_local_view` | method | crates/interface/src/animation_editors/local_curves.rs |
 | `DRAG_AREA_SUFFIX` | const | crates/interface/src/animation_editors/melyth_animation_editors_commands.rs |
 | `CURVE_CLICK_THRESHOLD_FRAMES` | const | crates/interface/src/animation_editors/melyth_animation_editors_commands.rs |
 | `AnimationEditorsOutcome` | struct | crates/interface/src/animation_editors/melyth_animation_editors_commands.rs |
@@ -1435,6 +1441,7 @@ Melyth interface: 38 modules as one library
 | `ViewFraming::of_operator` | method | crates/interface/src/animation_editors/view_framing.rs |
 | `with_key_margin` | fn | crates/interface/src/animation_editors/view_framing.rs |
 | `AnimationEditorsRegion::frame_view` | method | crates/interface/src/animation_editors/view_framing.rs |
+| `AnimationEditorsRegion::frame_shown_keys` | method | crates/interface/src/animation_editors/view_framing.rs |
 | `AnimationEditorsRegion::view_all` | method | crates/interface/src/animation_editors/view_framing.rs |
 | `ANIMATION_PLAYER_WINDOW` | const | crates/interface/src/app_windows/animation_player_region.rs |
 | `PICTURE_PATH` | const | crates/interface/src/app_windows/animation_player_region.rs |
@@ -3134,6 +3141,9 @@ Melyth interface: 38 modules as one library
 | `ShortcutEdit::key_prompt_lines` | method | crates/interface/src/hit_path/shortcut_edit.rs |
 | `ShortcutEdit::applied_to` | method | crates/interface/src/hit_path/shortcut_edit.rs |
 | `ShortcutEdit::applied` | method | crates/interface/src/hit_path/shortcut_edit.rs |
+| `ArmedImageBox` | enum | crates/interface/src/image_editor/armed_image_box.rs |
+| `ArmedImageBox::of_operator` | method | crates/interface/src/image_editor/armed_image_box.rs |
+| `ImageEditorRegion::arm_box` | method | crates/interface/src/image_editor/armed_image_box.rs |
 | `ONE_SHOT_CIRCLE_RADIUS_POINTS` | const | crates/interface/src/image_editor/canvas_gestures.rs |
 | `BoxSelectKind` | enum | crates/interface/src/image_editor/canvas_gestures.rs |
 | `CanvasGesture` | enum | crates/interface/src/image_editor/canvas_gestures.rs |
@@ -3723,7 +3733,6 @@ Melyth interface: 38 modules as one library
 | `ImageEditorRegion::wants_frames` | method | crates/interface/src/image_editor/region_input.rs |
 | `ImageEditorRegion::advance_time` | method | crates/interface/src/image_editor/region_input.rs |
 | `ImageEditorRegion::navigate_view` | method | crates/interface/src/image_editor/region_input.rs |
-| `ImageEditorRegion::arm_zoom_box` | method | crates/interface/src/image_editor/region_input.rs |
 | `ImageEditorRegion::apply_menu_item` | method | crates/interface/src/image_editor/region_input.rs |
 | `ImageEditorRegion::respond_with_widgets` | method | crates/interface/src/image_editor/region_input.rs |
 | `SidebarInputs` | struct | crates/interface/src/image_editor/sidebar_layout.rs |
@@ -5382,7 +5391,6 @@ Melyth interface: 38 modules as one library
 | `pick_key` | fn | crates/interface/src/outliner/outliner_menus.rs |
 | `remap_target` | fn | crates/interface/src/outliner/outliner_menus.rs |
 | `MenuFacts` | struct | crates/interface/src/outliner/outliner_menus.rs |
-| `clicked_element` | fn | crates/interface/src/outliner/outliner_menus.rs |
 | `menu_targets` | fn | crates/interface/src/outliner/outliner_menus.rs |
 | `linked_block_of` | fn | crates/interface/src/outliner/outliner_menus.rs |
 | `remap_candidates` | fn | crates/interface/src/outliner/outliner_menus.rs |
@@ -5495,7 +5503,6 @@ Melyth interface: 38 modules as one library
 | `listed_property` | fn | crates/interface/src/outliner/outliner_project_libraries.rs |
 | `listed_libraries` | fn | crates/interface/src/outliner/outliner_project_libraries.rs |
 | `ListedLinkedBlock` | struct | crates/interface/src/outliner/outliner_project_libraries.rs |
-| `block_name` | fn | crates/interface/src/outliner/outliner_project_libraries.rs |
 | `listed_linked_blocks` | fn | crates/interface/src/outliner/outliner_project_libraries.rs |
 | `listed_overrides` | fn | crates/interface/src/outliner/outliner_project_libraries.rs |
 | `override_property_path` | fn | crates/interface/src/outliner/outliner_project_libraries.rs |
@@ -10280,6 +10287,7 @@ Melyth interface orchestrator: view state and open operations, calling the engin
 | `PAN_STEP_PIXELS` | const | crates/interface-orchestrator/src/ffi_view/view_operator_variants.rs |
 | `pan_delta_points_named` | fn | crates/interface-orchestrator/src/ffi_view/view_operator_variants.rs |
 | `shading_kind_named` | fn | crates/interface-orchestrator/src/ffi_view/view_operator_variants.rs |
+| `chosen_object_gizmos` | fn | crates/interface-orchestrator/src/ffi_view/view_operator_variants.rs |
 | `View::begin_point_normals` | method | crates/interface-orchestrator/src/ffi_view/view_point_normals.rs |
 | `View::change_face_set_visibility_at` | method | crates/interface-orchestrator/src/ffi_view/view_pointer_samples.rs |
 | `View::sample_color_at` | method | crates/interface-orchestrator/src/ffi_view/view_pointer_samples.rs |

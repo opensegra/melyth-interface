@@ -10,8 +10,8 @@ use melyth_action_values::rigging::collection::CollectionId;
 use melyth_action_values::rigging::part_selection::OutlinerRowElement;
 use melyth_actions::data::DataAction;
 use melyth_actions::press_plan::PressPlan;
-use melyth_document_tools::action_values_preferences_tools::restriction_columns::RestrictionColumnRules;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::object_row_facts::ObjectRowFacts;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 pub fn scene_of_path(path: &str) -> Option<SceneId> {
@@ -48,13 +48,23 @@ pub fn row_element(target: &RowTarget) -> Option<OutlinerRowElement> {
     }
 }
 
+fn restricts_object(column: RestrictionColumn, object: &ObjectRowFacts) -> bool {
+    match column {
+        RestrictionColumn::Exclude => false,
+        RestrictionColumn::Selectable => object.is_unselectable,
+        RestrictionColumn::Hide => object.is_hidden,
+        RestrictionColumn::DisableInViewports => object.is_disabled_in_viewports,
+        RestrictionColumn::DisableInRenders => object.is_disabled_in_renders,
+    }
+}
+
 pub fn restrict_object_plan(
     engine: &EngineSnapshot,
     part: u64,
     column: RestrictionColumn,
     spread: RestrictionSpread,
 ) -> PressPlan {
-    let restricted = !column.restricts_part(engine.project(), PartId(part));
+    let restricted = !engine.object_row_facts(PartId(part)).is_some_and(|object| restricts_object(column, &object));
 
     if spread == RestrictionSpread::Children {
         return PressPlan::of_action(DataAction::SetObjectRestrictionWithChildren { part, column, restricted });
@@ -72,7 +82,9 @@ pub fn restrict_collection_plan(
     column: RestrictionColumn,
     spread: RestrictionSpread,
 ) -> PressPlan {
-    let restricted = !column.restricts_collection(engine.project(), CollectionId(collection));
+    let id = CollectionId(collection);
+    let found = engine.collection(id);
+    let restricted = !found.is_some_and(|shown| column.restricts(shown));
 
     match spread {
         RestrictionSpread::Isolate => {
@@ -82,7 +94,8 @@ pub fn restrict_collection_plan(
             PressPlan::of_action(DataAction::SetCollectionRestrictionInside { collection, column, restricted })
         }
         RestrictionSpread::Row => {
-            let command = column.collection_command(engine.project(), CollectionId(collection), restricted);
+            let previously_excluded = found.is_some_and(|shown| shown.previously_excluded);
+            let command = column.restriction_command(id, restricted, previously_excluded);
 
             PressPlan::of_command(command, None)
         }
@@ -91,7 +104,7 @@ pub fn restrict_collection_plan(
 
 pub fn toggle_lock_plan(engine: &EngineSnapshot, row: &str) -> PressPlan {
     let RowTarget::Object(id) = parse_row_target(row) else { return PressPlan::default() };
-    let Some(locked) = engine.project().part(PartId(id)).map(|part| part.locked) else {
+    let Some(locked) = engine.object_row_facts(PartId(id)).map(|object| object.is_locked) else {
         return PressPlan::default();
     };
 

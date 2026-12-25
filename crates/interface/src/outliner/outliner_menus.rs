@@ -12,13 +12,11 @@ use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::operator_connection::choice_words::ChoiceWord;
 use melyth_action_values::rigging::collection::CollectionColorTag;
 use melyth_action_values::rigging::collection::CollectionId;
-use melyth_action_values::rigging::part_selection::OutlinerRowElement;
-use melyth_actions::data::data_actions::data_reads::OutlinerRead;
-use melyth_actions::outliner_view::outliner_menu::OutlinerMenuOffers;
+use melyth_actions::outliner_view::outliner_element::OutlinerSelectable;
+use melyth_actions::outliner_view::outliner_menu::{self, OutlinerMenuOffers};
 use melyth_foundation::names::variant_names::named_variant;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
-use melyth_operators::session_outliner_core::outliner_action_answers::{OutlinerAnswer, answer_outliner_read};
 
 pub const REMAP: &str = "outliner.id_operation.remap";
 
@@ -121,27 +119,20 @@ pub struct MenuFacts {
     pub has_active: bool,
 }
 
-pub fn clicked_element(target: &RowTarget) -> Option<OutlinerRowElement> {
+fn clicked_row(target: &RowTarget) -> Option<OutlinerSelectable> {
     match target {
-        RowTarget::Object(id) | RowTarget::StoredObject(id) => Some(OutlinerRowElement::Object(PartId(*id))),
-        RowTarget::Collection(id) | RowTarget::StoredCollection(id) => {
-            Some(OutlinerRowElement::Collection(CollectionId(*id)))
-        }
-        RowTarget::Block(block) if block.kind == DataBlockKind::Object => {
-            Some(OutlinerRowElement::Object(PartId(block.id)))
-        }
+        RowTarget::Object(id) | RowTarget::StoredObject(id) => Some(OutlinerSelectable::Object(*id)),
+        RowTarget::Collection(id) | RowTarget::StoredCollection(id) => Some(OutlinerSelectable::Collection(*id)),
+        RowTarget::Block(block) if block.kind == DataBlockKind::Object => Some(OutlinerSelectable::Object(block.id)),
         RowTarget::Block(block) if block.kind == DataBlockKind::Collection => {
-            Some(OutlinerRowElement::Collection(CollectionId(block.id)))
+            Some(OutlinerSelectable::Collection(block.id))
         }
         _ => None,
     }
 }
 
 pub fn menu_targets(engine: &EngineSnapshot, target: &RowTarget) -> MenuTargets {
-    let read = OutlinerRead::OutlinerMenuTargets { clicked: clicked_element(target) };
-    let OutlinerAnswer::MenuTargets(found) = answer_outliner_read(engine, read) else {
-        return MenuTargets { objects: Vec::new(), collections: Vec::new(), offers: OutlinerMenuOffers::default() };
-    };
+    let found = outliner_menu::menu_targets(clicked_row(target), &engine.outliner_facts());
 
     MenuTargets { objects: found.objects, collections: found.collections, offers: found.offers }
 }
@@ -186,17 +177,16 @@ pub fn menu_facts(engine: &EngineSnapshot, row: Option<&str>) -> MenuFacts {
     let target = row.map_or(RowTarget::Unknown, parse_row_target);
     let targets = menu_targets(engine, &target);
     let clicked_collection = match &target {
-        RowTarget::Collection(id) | RowTarget::StoredCollection(id) => engine.project().collection(CollectionId(*id)),
+        RowTarget::Collection(id) | RowTarget::StoredCollection(id) => engine.collection(CollectionId(*id)),
         RowTarget::Block(block) if block.kind == DataBlockKind::Collection => {
-            engine.project().collection(CollectionId(block.id))
+            engine.collection(CollectionId(block.id))
         }
         _ => None,
     };
     let collection_fake_user = clicked_collection.map(|collection| collection.fake_user);
     let collection_color_tag = clicked_collection.map(|collection| collection.color_tag);
-    let selection = engine.project().selection();
-    let has_selection = !selection.selected.is_empty() || !engine.project().selected_collection_ids().is_empty();
-    let has_active = selection.active.is_some() || engine.project().active_collection_id().is_some();
+    let has_selection = !engine.selected_parts().is_empty() || !engine.selected_collections().is_empty();
+    let has_active = engine.active_part().is_some() || engine.active_collection().is_some();
 
     MenuFacts {
         block_fake_user: block_fake_user(engine, &target),

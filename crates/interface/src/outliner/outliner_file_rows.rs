@@ -10,9 +10,7 @@ use melyth_actions::outliner_view::outliner_data_blocks::{
 use melyth_actions::outliner_view::outliner_settings::OutlinerSearch;
 use melyth_interface_draw::layout_tree::ChoiceOption;
 use melyth_foundation::names::variant_names::{named_variant, variant_name_or_empty};
-use melyth_operators::editing_scene_core::outliner_data_block_facts::outliner_data_block_fact;
-use melyth_operators::editing_scene_core::outliner_data_block_facts::outliner_data_block_facts;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use std::sync::OnceLock;
 
@@ -50,7 +48,7 @@ pub fn listed_block(block: &OutlinerListedDataBlock) -> ListedBlock {
 }
 
 pub fn listed_groups(
-    engine: &(impl EngineReads + ?Sized),
+    engine: &(impl SnapshotReads + ?Sized),
     search: OutlinerSearch,
     type_filter: Option<&str>,
     unused_only: bool,
@@ -64,13 +62,13 @@ pub fn listed_groups(
     }
 }
 
-pub fn listed_block_of(engine: &(impl EngineReads + ?Sized), kind: DataBlockKind, id: u64) -> Option<ListedBlock> {
+pub fn listed_block_of(engine: &(impl SnapshotReads + ?Sized), kind: DataBlockKind, id: u64) -> Option<ListedBlock> {
     let listed = OutlinerDataBlockKind::of_data_block_kind(kind)?;
 
-    outliner_data_block_fact(engine.project(), listed, id).map(|fact| listed_block(&fact.listed()))
+    engine.outliner_data_block(listed, id).map(|fact| listed_block(&fact.listed()))
 }
 
-pub fn blocks_of_kind(engine: &(impl EngineReads + ?Sized), kind: DataBlockKind) -> Vec<ListedBlock> {
+pub fn blocks_of_kind(engine: &(impl SnapshotReads + ?Sized), kind: DataBlockKind) -> Vec<ListedBlock> {
     let Some(listed) = OutlinerDataBlockKind::of_data_block_kind(kind) else { return Vec::new() };
 
     groups_listed(engine, OutlinerSearch::default(), Some(listed), false)
@@ -80,13 +78,13 @@ pub fn blocks_of_kind(engine: &(impl EngineReads + ?Sized), kind: DataBlockKind)
 }
 
 fn groups_listed(
-    engine: &(impl EngineReads + ?Sized),
+    engine: &(impl SnapshotReads + ?Sized),
     search: OutlinerSearch,
     type_filter: Option<OutlinerDataBlockKind>,
     unused_only: bool,
 ) -> Vec<ListedGroup> {
     let request = OutlinerDataBlockRequest { search, type_filter, unused_only };
-    let facts = outliner_data_block_facts(engine.project());
+    let facts = engine.outliner_data_blocks();
 
     listed_data_block_groups(&facts, &request)
         .iter()
@@ -109,10 +107,9 @@ pub fn kind_title(kind: &str) -> String {
 
 pub fn block_row(engine: &EngineSnapshot, block: &ListedBlock, parent: Option<&str>, depth: u32) -> ShownOutlinerRow {
     let key = format!("block.{}.{}", block.kind, block.id);
-    let project = engine.project();
     let selected = match block.kind.as_str() {
-        "objects" => project.selection().selected.contains(&PartId(block.id)),
-        "collections" => project.selected_collection_ids().contains(&CollectionId(block.id)),
+        "objects" => engine.selected_parts().contains(&PartId(block.id)),
+        "collections" => engine.selected_collections().contains(&CollectionId(block.id)),
         _ => false,
     };
     let icon = match block.kind.as_str() {

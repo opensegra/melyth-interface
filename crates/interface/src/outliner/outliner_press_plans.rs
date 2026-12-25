@@ -5,21 +5,18 @@ use melyth_action_values::document::part::id::PartId;
 use melyth_action_values::rigging::collection::CollectionId;
 use melyth_action_values::rigging::outliner_drops::DroppedRow;
 use melyth_action_values::rigging::part_selection::{OutlinerRowElement, RegionSelect};
-use melyth_actions::data::data_actions::data_reads::OutlinerRead;
 use melyth_actions::data::{CollectionAction, DataAction};
-use melyth_actions::outliner_view::OutlinerShownRow;
+use melyth_actions::outliner_view::{OutlinerShownRow, OutlinerView};
 use melyth_actions::outliner_view::outliner_data_blocks::OutlinerDataBlockKind;
-use melyth_actions::outliner_view::outliner_drop::OutlinerDropModifiers;
+use melyth_actions::outliner_view::outliner_drop::{OutlinerDragItem, OutlinerDropModifiers};
 use melyth_actions::outliner_view::outliner_element::OutlinerElement;
 use melyth_actions::outliner_view::outliner_settings::OutlinerViewRequest;
 use melyth_actions::production::production_action::{OutlinerSelectAllAction, ProductionAction};
 use melyth_actions::press_plan::PressPlan;
 use melyth_actions::actions_library::library_action::LibraryAction;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
-use melyth_operators::session_outliner_core::outliner_action_answers::{OutlinerAnswer, answer_outliner_read};
-use melyth_operators::session_production_core::outliner_selection_application::outliner_selected_ids;
 
 use crate::outliner::outliner_actions::object_data_block;
 use crate::outliner::outliner_commands::{
@@ -47,8 +44,8 @@ pub enum OutlinerPress {
     DropOwnSelection(OwnSelectionDrop),
 }
 
-pub fn outliner_own_selection(engine: &(impl EngineReads + ?Sized), area: &str) -> OutlinerOwnSelection {
-    let selected = outliner_selected_ids(engine, area);
+pub fn outliner_own_selection(engine: &(impl SnapshotReads + ?Sized), area: &str) -> OutlinerOwnSelection {
+    let selected = engine.outliner_selected_ids(area);
 
     OutlinerOwnSelection {
         uses_sync_select: selected.use_sync_select,
@@ -66,10 +63,7 @@ pub fn outliner_own_selection(engine: &(impl EngineReads + ?Sized), area: &str) 
 }
 
 fn shown_rows(engine: &EngineSnapshot, view: &OutlinerViewRequest) -> Vec<OutlinerShownRow> {
-    match answer_outliner_read(engine, OutlinerRead::OutlinerView { view: view.clone() }) {
-        OutlinerAnswer::View(shown) => shown.rows,
-        _ => Vec::new(),
-    }
+    OutlinerView::of(&engine.outliner_facts(), view).shown().rows
 }
 
 pub fn own_selection_drop_activation(
@@ -214,7 +208,7 @@ fn activate_row_plan(
             Err(_) => PressPlan::default(),
         },
         RowTarget::BoneCollection { object, index } => {
-            let Some(armature) = engine.project().armature_of(PartId(*object)) else { return PressPlan::default() };
+            let Some(armature) = engine.armature_of(PartId(*object)) else { return PressPlan::default() };
 
             let path = format!("armatures[\"{}\"].collections.active_index", armature.name);
 
@@ -254,7 +248,7 @@ fn restrict_collection_render_pass_plan(
     column: OutlinerColumn,
     spread: RestrictionSpread,
 ) -> PressPlan {
-    let Some(found) = engine.project().collection(CollectionId(collection)) else { return PressPlan::default() };
+    let Some(found) = engine.collection(CollectionId(collection)) else { return PressPlan::default() };
 
     let holdout = column == OutlinerColumn::Holdout;
     let wanted = !if holdout { found.holdout } else { found.indirect_only };
@@ -373,8 +367,9 @@ fn drop_rows_plan(
     fraction: f64,
     modifiers: OutlinerDropModifiers,
 ) -> PressPlan {
-    let read = OutlinerRead::OutlinerDragItems { view: view.clone(), path: dragged.to_owned() };
-    let OutlinerAnswer::DragItems { items } = answer_outliner_read(engine, read) else { return PressPlan::default() };
+    let facts = engine.outliner_facts();
+    let (_, dragged_items) = OutlinerView::of(&facts, view).drag_rows(dragged);
+    let items: Vec<DroppedRow> = dragged_items.iter().map(OutlinerDragItem::dropped_row).collect();
 
     if items.is_empty() {
         return PressPlan::default();

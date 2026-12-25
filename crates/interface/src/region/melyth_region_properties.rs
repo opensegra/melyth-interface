@@ -1,7 +1,6 @@
 use crate::region::properties_editor::PropertiesEditor;
 use crate::region::properties_navigation::{ContextCrumb, NavigationTab, PropertiesNavigation};
 use crate::view_state::properties_subject::PropertiesSubject;
-use melyth_action_values::assets::library::data::block_key::{DataBlockKey, DataBlockKind};
 use melyth_action_values::document::part::id::PartId;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
@@ -25,7 +24,7 @@ pub fn shown_part_of(
     editor: &mut PropertiesEditor,
     subject: &PropertiesSubject,
 ) -> Option<PartId> {
-    let holds = |id: u64| engine.data_block_name(DataBlockKey { kind: DataBlockKind::Object, id }).is_some();
+    let holds = |id: u64| engine.object_row_facts(PartId(id)).is_some();
 
     if let Some(pinned) = editor.pinned_part().filter(|pinned| !holds(*pinned)) {
         editor.forget_pin_of(pinned);

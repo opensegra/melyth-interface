@@ -28,27 +28,26 @@ use melyth_interface::outliner::outliner_view_rows::{
 use melyth_interface::outliner::outliner_view_rows::{RowContext, mark_armature_row};
 use melyth_interface::outliner::outliner_view_state::OutlinerViewState;
 use melyth_interface_draw::layout_tree::ChoiceOption;
-use melyth_operators::editing_scene_core::outliner_view_facts::OutlinerViewFactsEngine;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_screen_values::screen_layout::editor_kind::OutlinerDisplay;
 use std::collections::BTreeMap;
 
-fn object_restrictions(engine: &(impl EngineReads + ?Sized), id: u64) -> [Option<bool>; COLUMN_COUNT] {
+fn object_restrictions(engine: &(impl SnapshotReads + ?Sized), id: u64) -> [Option<bool>; COLUMN_COUNT] {
     let mut restrictions = [None; COLUMN_COUNT];
-    let Some(part) = engine.project().part(PartId(id)) else { return restrictions };
+    let Some(object) = engine.object_row_facts(PartId(id)) else { return restrictions };
 
-    restrictions[OutlinerColumn::Selectable.index()] = Some(part.unselectable);
-    restrictions[OutlinerColumn::Hide.index()] = Some(part.hidden);
-    restrictions[OutlinerColumn::DisableInViewports.index()] = Some(part.disabled_in_viewports);
-    restrictions[OutlinerColumn::DisableInRenders.index()] = Some(part.disabled_in_renders);
+    restrictions[OutlinerColumn::Selectable.index()] = Some(object.is_unselectable);
+    restrictions[OutlinerColumn::Hide.index()] = Some(object.is_hidden);
+    restrictions[OutlinerColumn::DisableInViewports.index()] = Some(object.is_disabled_in_viewports);
+    restrictions[OutlinerColumn::DisableInRenders.index()] = Some(object.is_disabled_in_renders);
 
     restrictions
 }
 
-fn collection_restrictions(engine: &(impl EngineReads + ?Sized), id: u64) -> [Option<bool>; COLUMN_COUNT] {
+fn collection_restrictions(engine: &(impl SnapshotReads + ?Sized), id: u64) -> [Option<bool>; COLUMN_COUNT] {
     let mut restrictions = [None; COLUMN_COUNT];
-    let Some(collection) = engine.project().collection(CollectionId(id)) else { return restrictions };
+    let Some(collection) = engine.collection(CollectionId(id)) else { return restrictions };
 
     for (column, restricted) in [
         (OutlinerColumn::Exclude, collection.excluded),
@@ -66,14 +65,13 @@ fn collection_restrictions(engine: &(impl EngineReads + ?Sized), id: u64) -> [Op
 }
 
 fn mark_object(engine: &EngineSnapshot, id: u64, context: &RowContext<'_>, row: &mut ShownOutlinerRow) {
-    let selection = engine.project().selection();
     let own = context.own_selection;
     let selected =
-        if own.uses_sync_select { selection.selected.contains(&PartId(id)) } else { own.objects.contains(&id) };
+        if own.uses_sync_select { engine.selected_parts().contains(&PartId(id)) } else { own.objects.contains(&id) };
 
     row.selected = selected;
     row.active = if own.uses_sync_select {
-        selected && selection.active == Some(PartId(id))
+        selected && engine.active_part() == Some(PartId(id))
     } else {
         own.active_object == Some(id)
     };
@@ -82,27 +80,26 @@ fn mark_object(engine: &EngineSnapshot, id: u64, context: &RowContext<'_>, row: 
     row.faded = context.not_shown.contains(&id);
     row.renamable = true;
     row.locked =
-        context.shows_melyth_tools.then(|| engine.project().part(PartId(id)).map(|part| part.locked)).flatten();
-    row.editing_mode = (context.shows_mode && !engine.project().editing().is_empty() && is_mesh(engine, PartId(id)))
-        .then(|| engine.project().editing().contains(&PartId(id)));
+        context.shows_melyth_tools.then(|| engine.object_row_facts(PartId(id)).map(|object| object.is_locked)).flatten();
+    row.editing_mode = (context.shows_mode && !engine.edited_parts().is_empty() && is_mesh(engine, PartId(id)))
+        .then(|| engine.edited_parts().contains(&PartId(id)));
 }
 
 fn mark_collection(engine: &EngineSnapshot, id: u64, context: &RowContext<'_>, row: &mut ShownOutlinerRow) {
     row.reads = COLLECTION_ROW_FIELDS.iter().map(|field| DataKey::of(id, *field)).collect();
 
-    let project = engine.project();
     let own = context.own_selection;
-    let collection = project.collection(CollectionId(id));
+    let collection = engine.collection(CollectionId(id));
     let excluded = collection.is_some_and(|found| found.excluded);
     let object_count = collection.map_or(0, |found| found.objects.len());
 
     row.selected = if own.uses_sync_select {
-        project.selected_collection_ids().contains(&CollectionId(id))
+        engine.selected_collections().contains(&CollectionId(id))
     } else {
         own.collections.contains(&id)
     };
     row.active = if own.uses_sync_select {
-        project.active_collection_id() == Some(CollectionId(id))
+        engine.active_collection() == Some(CollectionId(id))
     } else {
         own.active_collection == Some(id)
     };
@@ -123,7 +120,7 @@ pub fn view_layer_snapshot(engine: &EngineSnapshot, state: &OutlinerViewState, a
     let mut request = view_request_of(state);
     let filters = request.filters.clone();
     let own_selection = outliner_own_selection(engine, area);
-    let tree_selection_unsynced = own_selection.uses_sync_select && !engine.view.outliner_rows_flagged;
+    let tree_selection_unsynced = own_selection.uses_sync_select && !engine.outliner_rows_flagged();
     let entries = filter_entries(engine, state, &filters, &own_selection);
     let columns = columns_of(&filters);
     let mut snapshot = OutlinerSnapshot {
@@ -270,7 +267,7 @@ pub fn view_layer_selection_patch(
     let mut snapshot = previous.clone();
 
     snapshot.filter_entries = filter_entries(engine, state, &filters, &own_selection);
-    snapshot.tree_selection_unsynced = own_selection.uses_sync_select && !engine.view.outliner_rows_flagged;
+    snapshot.tree_selection_unsynced = own_selection.uses_sync_select && !engine.outliner_rows_flagged();
     snapshot.open_changes = Vec::new();
     snapshot.scroll_to = None;
 
@@ -289,26 +286,24 @@ pub fn view_layer_selection_patch(
 }
 
 fn mark_row(engine: &EngineSnapshot, target: &RowTarget, context: &RowContext<'_>, row: &mut ShownOutlinerRow) {
-    let project = engine.project();
-
     match target {
         RowTarget::Object(id) => mark_object(engine, *id, context, row),
         RowTarget::Collection(id) => mark_collection(engine, *id, context, row),
         RowTarget::SceneCollection => {
-            row.active = project.active_collection_id().is_none();
+            row.active = engine.active_collection().is_none();
             row.tooltip = Some(
                 "Click to make the Scene Collection active, or drop a part here to move it out of every collection"
                     .to_owned(),
             );
         }
         RowTarget::Scene(id) => {
-            row.active = project.active_scene().is_some_and(|scene| scene.id.0 == *id);
+            row.active = engine.scene_facts().is_some_and(|scene| scene.id == *id);
             row.renamable = true;
             row.tooltip =
                 Some(if row.active { "The scene shown in this window" } else { "Click to show this scene" }.to_owned());
         }
         RowTarget::ViewLayer(index) => {
-            row.active = project.active_scene().is_some_and(|scene| scene.active_view_layer == *index);
+            row.active = engine.scene_facts().is_some_and(|scene| scene.view_layers.active == Some(*index));
             row.renamable = true;
             row.tooltip = Some(
                 if row.active { "The active view layer" } else { "Click to make this the active view layer" }
