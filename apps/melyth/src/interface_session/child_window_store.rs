@@ -1,5 +1,6 @@
 use std::collections::BTreeMap;
 
+use melyth_interface::app_windows::rendered_playback::PlayerFootage;
 use melyth_interface::view_state::screen_entry::ScreenEntry;
 
 use super::icon_supply::SuppliedIcons;
@@ -14,6 +15,7 @@ pub struct ChildWindows {
     pub open: BTreeMap<i64, ChildWindow>,
     pub opened_count: i64,
     pub render_window: Option<i64>,
+    pub player_wanted: Option<PlayerFootage>,
     pub changes: Vec<ChildWindowChange>,
 }
 

@@ -7,6 +7,7 @@ use objc2_app_kit::NSEvent;
 
 use crate::host_error::HostError;
 use crate::host_panel_window::HostPanelWindow;
+use crate::host_player_window::HostPlayerWindow;
 use crate::host_region_events::region_events_at;
 use crate::interface_session::InterfaceSession;
 use crate::interface_session::child_window_store::ChildWindowChange;
@@ -16,6 +17,7 @@ const MAIN_WINDOW_TITLE: &str = "Melyth";
 #[derive(Default)]
 pub struct HostChildWindows {
     open: BTreeMap<i64, HostPanelWindow>,
+    player: Option<HostPlayerWindow>,
 }
 
 pub fn window_title_of(request: &WindowLayoutRequest) -> String {
@@ -27,6 +29,10 @@ pub fn window_title_of(request: &WindowLayoutRequest) -> String {
 
 impl HostChildWindows {
     pub fn took(&mut self, session: &mut InterfaceSession, event: &NSEvent, main: MainThreadMarker) -> bool {
+        if self.player.as_mut().is_some_and(|player| player.took(event, main)) {
+            return true;
+        }
+
         let Some((number, window)) = self.open.iter().find(|(_, window)| window.holds(event, main)) else {
             return false;
         };
@@ -37,6 +43,31 @@ impl HostChildWindows {
         }
 
         true
+    }
+
+    pub fn wants_frames(&self) -> bool {
+        self.player.as_ref().is_some_and(HostPlayerWindow::wants_frames)
+    }
+
+    fn played(&mut self, session: &mut InterfaceSession, pixels_per_point: f32) -> Result<bool, HostError> {
+        if let Some(footage) = session.take_player_request() {
+            let opened = HostPlayerWindow::opened(footage, pixels_per_point)?;
+
+            if let Some(previous) = self.player.replace(opened) {
+                previous.closed();
+            }
+        }
+
+        let Some(player) = self.player.as_mut() else { return Ok(false) };
+        if !player.is_finished() {
+            return player.ran();
+        }
+
+        if let Some(finished) = self.player.take() {
+            finished.closed();
+        }
+
+        Ok(true)
     }
 
     fn opened_asked(&mut self, session: &mut InterfaceSession, pixels_per_point: f32) -> Result<bool, HostError> {
@@ -62,6 +93,8 @@ impl HostChildWindows {
 
     pub fn ran(&mut self, session: &mut InterfaceSession, pixels_per_point: f32) -> Result<bool, HostError> {
         let mut acted = self.opened_asked(session, pixels_per_point)?;
+
+        acted |= self.played(session, pixels_per_point)?;
 
         for change in session.take_window_changes() {
             acted = true;

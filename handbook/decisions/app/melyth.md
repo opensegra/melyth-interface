@@ -12648,3 +12648,21 @@ dialog has no access token, because a form field cannot hide its text; the token
 Memory Statistics reports to the Info log instead of the console: heap in use and at its peak, the process footprint where it is
 measured, and the scene's vertices and triangles. Clean Up Space Data forgets the settings kept for areas that show another editor
 now, in every workspace and window. Areas behind a maximized one count as shown.
+
+## D-22425 · View Animation plays the rendered frames in a window of the app, or in the player the preference names
+**Where:** crates/interface/src/app_windows/rendered_playback.rs, crates/interface/src/app_windows/player_frame_reader.rs, crates/interface/src/app_windows/animation_player_window.rs, apps/melyth/src/host_player_window.rs, apps/melyth/src/interface_session/view_animation.rs
+
+2026-12-25. View Animation reads the paths the last render settings write to from the published snapshot. With the Internal player
+a window of the app plays them; any other choice in Preferences, File Paths starts that program with the reference's arguments.
+A missing file is reported to the Info log, and the app's own player then stays closed.
+
+The player is a window, not a second copy of the app. One is kept, and a second View Animation replaces it. A thread of its own
+finds the files, detects the video driver and decodes one frame at a time, so no wait reaches the main thread. Nothing is kept
+but the frame on screen, so a long shot costs no more memory than a short one. When decoding is slower than the frame rate the
+player skips frames; A turns skipping off and then every frame is shown.
+
+The reference starts from the scene's first frame even when a preview range is on, so it plays the wrong frames. The player here
+starts from the first frame of the range that is played. Like the reference it stops at the first file that is missing. A movie
+needs the video driver the preferences choose; without it the window says so.
+
+Not done: sound of a movie, zoom, and the file name and speed the reference writes over the picture.
