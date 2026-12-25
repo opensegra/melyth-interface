@@ -1,7 +1,9 @@
 use melyth_action_values::assets::library::data::block_key::DataBlockKind;
 use melyth_interface::outliner::outliner_context_menu::OutlinerPopup;
 use melyth_interface::outliner::outliner_menu_press::offers_library_pick;
-use melyth_interface::outliner::outliner_menu_tables::{MenuEntry, has_shared_tail, menu_table, shared_tail};
+use melyth_interface::outliner::outliner_menu_tables::{
+    MenuEntry, RELOCATE_LIBRARY, has_shared_tail, menu_table, shared_tail,
+};
 use melyth_interface::outliner::outliner_menus::{FlatEntry, MENU_WIDTH_POINTS, REMAP, pick_key};
 use melyth_interface::outliner::outliner_menus::{MenuFacts, is_object_row, menu_facts, menu_row, remap_row};
 use melyth_interface::outliner::outliner_pick::OutlinerPick;
@@ -10,6 +12,9 @@ use melyth_interface::popup::menu_list_spec::{MenuListSpec, MenuRow};
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 fn is_available(key: &str, facts: &MenuFacts) -> bool {
+    if key == RELOCATE_LIBRARY {
+        return facts.relocates_library;
+    }
     if let Some(offered) = OutlinerPick::parse_pick(key).and_then(|pick| offers_library_pick(&pick, &facts.target)) {
         return offered;
     }

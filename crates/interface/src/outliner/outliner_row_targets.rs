@@ -1,5 +1,5 @@
 use crate::outliner::outliner_data_block_kinds::words_of;
-use crate::outliner::outliner_project_libraries::ListedLibrary;
+use crate::outliner::outliner_project_libraries::{ListedLibrary, listed_libraries};
 use crate::outliner::outliner_snapshot::OutlinerRowKind;
 use melyth_action_values::assets::library::data::block_key::{DataBlockKey, DataBlockKind};
 use melyth_action_values::document::part::id::PartId;
@@ -7,8 +7,8 @@ use melyth_action_values::document::reference::ReferenceId;
 use melyth_action_values::rigging::collection::CollectionId;
 use melyth_action_values::rigging::light::data::LightType;
 use melyth_actions::outliner_view::outliner_data_blocks::OutlinerDataBlockKind;
-use melyth_foundation::names::variant_names::named_variant;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
+use melyth_foundation::names::variant_names::named_variant;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 #[derive(Clone, Debug, PartialEq)]
@@ -90,6 +90,12 @@ fn block_kind_named(word: &str) -> Option<DataBlockKind> {
     named_variant::<OutlinerDataBlockKind>(word)
         .map(OutlinerDataBlockKind::data_block_kind)
         .or_else(|| named_variant::<DataBlockKind>(word))
+}
+
+pub fn relocatable_library(engine: &(impl SnapshotReads + ?Sized), target: &RowTarget) -> Option<ListedLibrary> {
+    let RowTarget::Library(id) = target else { return None };
+
+    listed_libraries(engine).into_iter().find(|library| library.id == *id && library.parent.is_none())
 }
 
 pub fn parse_row_target(row_path: &str) -> RowTarget {
@@ -299,9 +305,7 @@ pub fn name_of(engine: &EngineSnapshot, target: &RowTarget, data_name: Option<&s
             .map(|found| found.name.clone()),
         RowTarget::Constraints { .. } => Some("Constraints".to_owned()),
         RowTarget::Constraint { object, bone, index } => constraint_name(engine, *object, *bone, *index),
-        RowTarget::Skeleton => {
-            engine.skeleton().map(|skeleton| format!("Skeleton  {} joints", skeleton.joints.len()))
-        }
+        RowTarget::Skeleton => engine.skeleton().map(|skeleton| format!("Skeleton  {} joints", skeleton.joints.len())),
         RowTarget::FileRoot => Some("Current File".to_owned()),
         RowTarget::Group(_) | RowTarget::Block(_) | RowTarget::Unknown => None,
         RowTarget::Library(id) => crate::outliner::outliner_project_libraries::listed_libraries(engine)

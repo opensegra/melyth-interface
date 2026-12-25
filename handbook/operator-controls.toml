@@ -1739,3 +1739,13 @@ drawn_by = "apps/melyth/src/interface_session/system_menu_runs.rs"
 operator = "render.play_rendered_anim"
 control = "RENDER_PLAY_RENDERED_ANIM"
 drawn_by = "apps/melyth/src/interface_session/view_animation.rs"
+
+[[control]]
+operator = "wm.context_modal_mouse"
+control = "WM_CONTEXT_MODAL_MOUSE"
+drawn_by = "apps/melyth/src/interface_session/value_drags.rs"
+
+[[control]]
+operator = "wm.lib_relocate"
+control = "WM_LIB_RELOCATE"
+drawn_by = "crates/interface/src/view_state/file_select_operation.rs"

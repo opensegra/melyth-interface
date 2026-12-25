@@ -3,7 +3,7 @@ use crate::outliner::outliner_file_rows::blocks_of_kind;
 use crate::outliner::outliner_operator::OutlinerOperator;
 use crate::outliner::outliner_pick::OutlinerPick;
 use crate::outliner::outliner_row_targets::RowTarget;
-use crate::outliner::outliner_row_targets::parse_row_target;
+use crate::outliner::outliner_row_targets::{parse_row_target, relocatable_library};
 use crate::popup::menu_list_spec::MenuRow;
 use melyth_action_values::assets::library::data::block_key::{DataBlockKey, DataBlockKind};
 use melyth_action_values::document::data_block_users::DataBlock;
@@ -14,8 +14,8 @@ use melyth_action_values::rigging::collection::CollectionColorTag;
 use melyth_action_values::rigging::collection::CollectionId;
 use melyth_actions::outliner_view::outliner_element::OutlinerSelectable;
 use melyth_actions::outliner_view::outliner_menu::{self, OutlinerMenuOffers};
-use melyth_foundation::names::variant_names::named_variant;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
+use melyth_foundation::names::variant_names::named_variant;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 pub const REMAP: &str = "outliner.id_operation.remap";
@@ -117,6 +117,7 @@ pub struct MenuFacts {
     pub remap_candidates: Vec<(u64, String)>,
     pub has_selection: bool,
     pub has_active: bool,
+    pub relocates_library: bool,
 }
 
 fn clicked_row(target: &RowTarget) -> Option<OutlinerSelectable> {
@@ -178,9 +179,7 @@ pub fn menu_facts(engine: &EngineSnapshot, row: Option<&str>) -> MenuFacts {
     let targets = menu_targets(engine, &target);
     let clicked_collection = match &target {
         RowTarget::Collection(id) | RowTarget::StoredCollection(id) => engine.collection(CollectionId(*id)),
-        RowTarget::Block(block) if block.kind == DataBlockKind::Collection => {
-            engine.collection(CollectionId(block.id))
-        }
+        RowTarget::Block(block) if block.kind == DataBlockKind::Collection => engine.collection(CollectionId(block.id)),
         _ => None,
     };
     let collection_fake_user = clicked_collection.map(|collection| collection.fake_user);
@@ -192,6 +191,7 @@ pub fn menu_facts(engine: &EngineSnapshot, row: Option<&str>) -> MenuFacts {
         block_fake_user: block_fake_user(engine, &target),
         linked_block: linked_block_of(engine, &target),
         remap_candidates: remap_candidates(engine, &target),
+        relocates_library: relocatable_library(engine, &target).is_some(),
         target,
         row: row.map(str::to_owned),
         targets,

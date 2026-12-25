@@ -1,12 +1,12 @@
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
-use melyth_actions::data::FileAction;
 use melyth_actions::actions_library::library_action::LibraryAction;
-use melyth_hosting::ffi_screen::file_select_actions::file_select_action;
+use melyth_actions::data::FileAction;
+use melyth_actions::operator_ids::Action;
+use melyth_hosting::ffi_screen::file_select_actions::{file_select_action, library_place};
 use melyth_interface::view_state::file_select_operation::{
     FileSelectFormat, FileSelectOperation, FileSelectProperties,
 };
-use melyth_actions::operator_ids::Action;
 
 fn paths(listed: &[&str]) -> Vec<String> {
     listed.iter().map(|path| (*path).to_owned()).collect()
@@ -92,4 +92,31 @@ fn an_empty_choice_or_an_open_runs_no_built_action() {
     assert_eq!(file_select_action(&FileSelectOperation::SaveProjectAs, &[], properties), None);
     assert_eq!(file_select_action(&FileSelectOperation::OpenProject, &paths(&["/work/a.blend"]), properties), None);
     assert_eq!(file_select_action(&FileSelectOperation::OpenText, &paths(&["/work/a.py"]), properties), None);
+}
+
+#[test]
+fn relocating_a_library_starts_in_its_folder_and_names_the_library() {
+    let project = Path::new("/work/shots/shot.melyth");
+    let relocating = FileSelectOperation::RelocateLibrary { library: "props.melyth".to_owned() };
+
+    assert_eq!(
+        library_place(Some(project), "//props.melyth"),
+        (Some("/work/shots".to_owned()), "props.melyth".to_owned())
+    );
+    assert_eq!(
+        library_place(Some(project), "/library/props.melyth"),
+        (Some("/library".to_owned()), "props.melyth".to_owned())
+    );
+    assert_eq!(library_place(None, "//props.melyth"), (None, "props.melyth".to_owned()));
+    assert_eq!(
+        file_select_action(&relocating, &paths(&["/library/new.melyth"]), FileSelectProperties::default()),
+        Some(Action::Library(LibraryAction::LibRelocate {
+            library: "props.melyth".to_owned(),
+            filepath: Some("/library/new.melyth".to_owned()),
+            directory: Some("/library/".to_owned()),
+            filename: Some("new.melyth".to_owned()),
+            files: Some(vec!["new.melyth".to_owned()]),
+            relative_path: Some(true),
+        }))
+    );
 }

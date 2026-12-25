@@ -1869,3 +1869,5 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22423 | A render opens its view where the preference says, and gives the place back | [app/melyth.md](app/melyth.md) |
 | D-22424 | Repositories are added and removed from the interface, and the System menu reports what the app measures | [app/melyth.md](app/melyth.md) |
 | D-22425 | View Animation plays the rendered frames in a window of the app, or in the player the preference names | [app/melyth.md](app/melyth.md) |
+| D-22427 | An "Adjust" row of the object menu drags one setting of every selected object | [app/melyth.md](app/melyth.md) |
+| D-22428 | Relocate asks for the library's new file in the file browser | [app/melyth.md](app/melyth.md) |

@@ -211,7 +211,7 @@ fn menu_labels(engine: &mut Engine, popup: &OutlinerPopup) -> Vec<String> {
 }
 
 #[test]
-fn a_library_root_offers_delete_and_reload_and_says_where_relocate_arrives() {
+fn a_library_root_offers_relocate_only_for_a_library_the_project_links_itself() {
     connect_application_engine().unwrap_or_else(|error| panic!("the contract matches the engine: {error}"));
 
     let mut engine = Engine::startup();
@@ -226,12 +226,8 @@ fn a_library_root_offers_delete_and_reload_and_says_where_relocate_arrives() {
         menu_labels(&mut engine, &OutlinerPopup::of_menu("OUTLINER_MT_lib", Some("library.1"))),
         vec!["Delete".to_owned(), "Relocate".to_owned(), "Reload".to_owned()]
     );
-    assert_eq!(
-        relocate.arrives.as_deref(),
-        Some("#1954"),
-        "picking a new path needs the file browser, so the row says so"
-    );
-    assert!(!relocate.enabled);
+    assert_eq!(relocate.arrives, None);
+    assert!(!relocate.enabled, "the project links no library 1");
 }
 
 #[test]

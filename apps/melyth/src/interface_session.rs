@@ -42,8 +42,7 @@ use melyth_interface::screen::recent_files_menu::list_recent_files;
 use melyth_interface::view_state::file_select_operation::FileSelectOperation;
 use melyth_interface_draw::draw_list::DrawList;
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
-use melyth_interface_orchestrator::ffi_view::view::orbit_pivot::OrbitPivot;
-use melyth_interface_orchestrator::ffi_view::view::view_core::View;
+use melyth_interface_orchestrator::ffi_view::view::{orbit_pivot::OrbitPivot, view_core::View};
 use melyth_interface_orchestrator::open_eyedropper::OpenEyedropper;
 
 use melyth_engine_session::tool_gizmo_values::EditToolGizmoKind;
@@ -144,6 +143,7 @@ pub mod twin_digest;
 mod twin_digest_replies;
 mod twin_regions;
 mod twin_steps;
+mod value_drags;
 mod view_animation;
 mod viewports;
 pub mod window_commands;
@@ -419,6 +419,7 @@ impl InterfaceSession {
         }
 
         if self.responded_eyedropper(event)
+            || self.responded_value_drag(event)
             || self.responded_first_person(event)
             || self.responded_modal_transform(event)
             || self.responded_tool_modal(event)

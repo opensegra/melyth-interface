@@ -12669,3 +12669,25 @@ Not done: sound of a movie, zoom, and the file name and speed the reference writ
 
 The frame reader and the player window are in `melyth-hosting`, because the interface crate does not reach the media engine; the
 interface crate keeps only the player's region, which draws a picture it is given.
+
+## D-22427 · An "Adjust" row of the object menu drags one setting of every selected object
+**Where:** crates/interface-orchestrator/src/value_drag.rs, apps/melyth/src/interface_session/value_drags.rs
+
+2026-12-25. Adjust Focal Length, Light Power, Extrusion and the other rows of the object menu follow the pointer from left to
+right; Shift moves finely. The row's setting and scale are read once, when it is pressed. Each movement is one edit of the leading
+object that the engine carries to the other selected, unlocked objects (D-22426), so the drag is one undo step and a right click
+or Escape restores every object. The leading object is the active one when it has the setting. When it reaches a limit of the
+setting the others stop with it.
+
+The reference writes over the area's header; here the status bar shows the text and the keys. With several objects the reference
+shows the pointer's movement in pixels and calls it the change; here it is the change of the setting. A focal length is
+always shown in millimetres, because the setting is in millimetres even when the camera shows an angle; the reference puts a
+degree sign after it. Both sizes of an area light keep their own label, but the first one is called Light Size for every shape.
+
+## D-22428 · Relocate asks for the library's new file in the file browser
+**Where:** crates/hosting/src/ffi_screen/file_select_actions.rs, crates/interface/src/outliner/outliner_menu_press.rs, crates/interface/src/view_state/file_select_operation.rs
+
+2026-12-25. Relocate in a library's menu in the Outliner opens the file browser in the library's folder with its name filled in,
+and offers Relative Path. A library that another library brings in cannot be relocated; the reference opens nothing and reports an
+error, here its row is disabled. The reference can replace one library by several files; the engine takes one, so one file can
+be chosen. Relocate for a single linked data-block is not reached from any recorded menu and is not done.

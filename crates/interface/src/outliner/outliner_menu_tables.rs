@@ -13,7 +13,7 @@ pub struct MenuTable {
 
 const ASSETS_ARRIVE: Option<&str> = Some("#156");
 const LIBRARIES_ARRIVE: Option<&str> = Some("#157");
-const RELOCATE_ARRIVES: Option<&str> = Some("#1954");
+pub const RELOCATE_LIBRARY: &str = "outliner.lib_operation.relocate";
 
 const fn operation(key: &'static str, title: &'static str) -> MenuEntry {
     MenuEntry::Operation { key, title, arrives: None, icon: None }
@@ -168,7 +168,7 @@ const RNA_PROPERTY: &[MenuEntry] = &[
 
 const LIBRARY: &[MenuEntry] = &[
     drawn("outliner.lib_operation.delete", "Delete", "X"),
-    arriving("outliner.lib_operation.relocate", "Relocate", RELOCATE_ARRIVES),
+    operation(RELOCATE_LIBRARY, "Relocate"),
     drawn("outliner.lib_operation.reload", "Reload", "FILE_REFRESH"),
 ];
 

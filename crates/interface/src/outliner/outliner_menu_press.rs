@@ -1,3 +1,4 @@
+use melyth_action_values::animation_core_values::keying_set_operations::KeyingSetOperation;
 use melyth_action_values::assets::library::data::block_key::{DataBlockKey, DataBlockKind};
 use melyth_action_values::document::command::kinds::Command;
 use melyth_action_values::document::data_block_users::SingleUserScope;
@@ -7,26 +8,28 @@ use melyth_action_values::io::export::property::PropertyPath;
 use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::operator_connection::choice_words::ChoiceWord;
 use melyth_action_values::rigging::collection::CollectionId;
+use melyth_actions::actions_animation::AnimationAction;
+use melyth_actions::actions_library::library_action::{
+    LibraryAction, LibraryOperationType, LibraryOverrideOperationType, LibraryOverrideTroubleshootType,
+    LibrarySelectionSet,
+};
 use melyth_actions::data::DataAction;
-use melyth_actions::outliner_view::OutlinerView;
 use melyth_actions::object::ObjectAction;
+use melyth_actions::operator_ids::Action;
+use melyth_actions::outliner_view::OutlinerView;
 use melyth_actions::outliner_view::outliner_settings::OutlinerViewRequest;
 use melyth_actions::press_plan::PressPlan;
-use melyth_actions::actions_library::library_action::{LibraryAction, LibraryOperationType, LibraryOverrideOperationType, LibraryOverrideTroubleshootType, LibrarySelectionSet};
-use melyth_action_values::animation_core_values::keying_set_operations::KeyingSetOperation;
-use melyth_actions::actions_animation::AnimationAction;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_foundation::names::variant_names::named_variant;
-use melyth_actions::operator_ids::Action;
-use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 use crate::outliner::outliner_area_request::OutlinerAreaRequest;
 use crate::outliner::outliner_file_rows::blocks_of_kind;
 use crate::outliner::outliner_library_commands::{override_targets, rna_path_of, selection_set_of};
 use crate::outliner::outliner_menu_commands::{
-    NO_COLOR_TAG, each_collection_action_plan, new_collection_plan, opening_of,
-    own_selection_targets, unlink_plan, visibility_of,
+    NO_COLOR_TAG, each_collection_action_plan, new_collection_plan, opening_of, own_selection_targets, unlink_plan,
+    visibility_of,
 };
 use crate::outliner::outliner_menus::{
     data_block_kind_of, linked_block_of, linked_data_block, menu_targets, remap_target,
@@ -35,7 +38,7 @@ use crate::outliner::outliner_outcome::OutlinerReplyOutcome;
 use crate::outliner::outliner_pick::OutlinerPick;
 use crate::outliner::outliner_press_plans::outliner_own_selection;
 use crate::outliner::outliner_project_libraries::{listed_libraries, listed_overrides};
-use crate::outliner::outliner_row_targets::{RowTarget, parse_row_target};
+use crate::outliner::outliner_row_targets::{RowTarget, parse_row_target, relocatable_library};
 use crate::outliner::outliner_view_rows::open_changes_of;
 use crate::region::property_press::property_action_of;
 
@@ -43,6 +46,7 @@ pub enum OutlinerMenuPress {
     Outcome(OutlinerReplyOutcome),
     Plan(PressPlan),
     Walk { plan: PressPlan, reveal: OutlinerAreaRequest },
+    RelocateLibrary { library: String, filepath: String },
 }
 
 fn library_names(engine: &EngineSnapshot, target: &RowTarget) -> Vec<String> {
@@ -354,6 +358,12 @@ pub fn outliner_menu_press(
 
     let target = row.map_or(RowTarget::Unknown, parse_row_target);
 
+    if pick.relocates_library() {
+        return match relocatable_library(engine, &target) {
+            Some(found) => OutlinerMenuPress::RelocateLibrary { library: found.name, filepath: found.filepath },
+            None => OutlinerMenuPress::Outcome(OutlinerReplyOutcome::Applied(false)),
+        };
+    }
     if let Some(plan) = library_pick_plan(engine, pick, &target) {
         return OutlinerMenuPress::Plan(plan);
     }

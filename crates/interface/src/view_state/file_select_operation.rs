@@ -111,6 +111,7 @@ pub enum FileSelectOperation {
     SaveProjectCopy,
     Link,
     Append,
+    RelocateLibrary { library: String },
     Import(FileSelectFormat),
     Export(FileSelectFormat),
     OpenText,
@@ -153,6 +154,7 @@ impl FileSelectOperation {
             FileSelectOperation::SaveProjectCopy => Some(OperatorId::WM_SAVE_AS_MAINFILE),
             FileSelectOperation::Link => Some(OperatorId::WM_LINK),
             FileSelectOperation::Append => Some(OperatorId::WM_APPEND),
+            FileSelectOperation::RelocateLibrary { .. } => Some(OperatorId::WM_LIB_RELOCATE),
             FileSelectOperation::Import(format) => Some(format.import_operator()),
             FileSelectOperation::Export(format) => format.export_operator(),
             FileSelectOperation::OpenText => Some(OperatorId::TEXT_OPEN),
@@ -210,6 +212,7 @@ impl FileSelectOperation {
             self,
             FileSelectOperation::Link
                 | FileSelectOperation::Append
+                | FileSelectOperation::RelocateLibrary { .. }
                 | FileSelectOperation::Import(_)
                 | FileSelectOperation::Export(_)
         )
@@ -217,7 +220,9 @@ impl FileSelectOperation {
 
     pub fn extensions(&self) -> Vec<String> {
         let listed: &[&str] = match self {
-            FileSelectOperation::OpenProject => &[PROJECT_EXTENSION, BLEND_EXTENSION],
+            FileSelectOperation::OpenProject | FileSelectOperation::RelocateLibrary { .. } => {
+                &[PROJECT_EXTENSION, BLEND_EXTENSION]
+            }
             FileSelectOperation::SaveProjectAs
             | FileSelectOperation::SaveProjectCopy
             | FileSelectOperation::RecoverAutoSave => &[PROJECT_EXTENSION],
@@ -245,6 +250,7 @@ impl FileSelectOperation {
         match self {
             FileSelectOperation::Link => &LINK_FLAGS,
             FileSelectOperation::Append => &APPEND_FLAGS,
+            FileSelectOperation::RelocateLibrary { .. } => &RELOCATE_FLAGS,
             _ => &[],
         }
     }
@@ -294,6 +300,8 @@ const LINK_FLAGS: [FileSelectFlag; 5] = [
     FileSelectFlag::InstanceCollections,
     FileSelectFlag::InstanceObjectData,
 ];
+
+const RELOCATE_FLAGS: [FileSelectFlag; 1] = [FileSelectFlag::RelativePath];
 
 const APPEND_FLAGS: [FileSelectFlag; 6] = [
     FileSelectFlag::Select,

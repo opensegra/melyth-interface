@@ -1,4 +1,5 @@
 use crate::ffi_host::melyth_engine::MelythEngine;
+use crate::ffi_screen::file_select_actions::asked_library_relocate;
 use melyth_actions::outliner_view::outliner_settings::OutlinerViewRequest;
 use melyth_interface::outliner::outliner_menu_commands::applied;
 use melyth_interface::outliner::outliner_menu_press::{OutlinerMenuPress, outliner_menu_press};
@@ -19,6 +20,11 @@ pub fn apply_menu_pick(
     match press {
         OutlinerMenuPress::Outcome(outcome) => outcome,
         OutlinerMenuPress::Plan(plan) => applied(melyth.engine.perform_press_plan(plan)),
+        OutlinerMenuPress::RelocateLibrary { library, filepath } => {
+            asked_library_relocate(melyth, library, &filepath);
+
+            applied(true)
+        }
         OutlinerMenuPress::Walk { plan, reveal } => {
             if !melyth.engine.perform_press_plan(plan) {
                 return applied(false);

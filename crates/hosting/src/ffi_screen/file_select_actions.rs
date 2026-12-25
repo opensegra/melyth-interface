@@ -1,12 +1,11 @@
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
-use crate::ffi_viewport_chrome::motion_clip_actions::motion_clip_import_action;
-use crate::ffi_viewport_chrome::tool_row_actions::pattern_svg_row_action;
 use crate::ffi_editor_snapshots::melyth_text_editors_snapshot::open_text_file;
 use crate::ffi_host::melyth_engine::MelythEngine;
 use crate::ffi_screen::session_recovery::recovered_project_file;
+use crate::ffi_viewport_chrome::motion_clip_actions::motion_clip_import_action;
+use crate::ffi_viewport_chrome::tool_row_actions::pattern_svg_row_action;
 use crate::part_hosts::part_host::AreaCommandRun;
-use melyth_engine_session::active_part_request::ActivePartRequest;
 use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::operator_connection::choice::OperatorChoice;
 use melyth_action_values::rigging::cache_file_users::CacheFileUser;
@@ -15,6 +14,7 @@ use melyth_actions::actions_library::library_action::LibraryAction;
 use melyth_actions::data::{DataAction, FileAction};
 use melyth_actions::operator_ids::Action;
 use melyth_actions::pipeline::PipelineAction;
+use melyth_engine_session::active_part_request::ActivePartRequest;
 use melyth_interface::data_browsers::file_browser_region::FileBrowserRegion;
 use melyth_interface::layout::region_frame::RegionType;
 use melyth_interface::region::melyth_region_file_open::FileOpenTarget;
@@ -24,6 +24,7 @@ use melyth_interface::view_state::file_select_operation::{
 use melyth_interface::view_state::screen_entry::ScreenEntry;
 
 const PATH_SEPARATOR: char = '/';
+const PROJECT_FOLDER_PREFIX: &str = "//";
 
 fn started_request(melyth: &MelythEngine, operation: FileSelectOperation) -> FileSelectRequest {
     let mut request = FileSelectRequest::of_operation(operation);
@@ -56,6 +57,29 @@ pub fn asked_file_select(melyth: &mut MelythEngine, operator: OperatorId, choice
 
 pub fn asked_file_select_of(melyth: &mut MelythEngine, operation: FileSelectOperation) {
     melyth.file_select_wanted = Some(started_request(melyth, operation));
+}
+
+pub fn library_place(document: Option<&Path>, filepath: &str) -> (Option<String>, String) {
+    let project_folder = document.and_then(Path::parent);
+    let located = match (filepath.strip_prefix(PROJECT_FOLDER_PREFIX), project_folder) {
+        (Some(inside), Some(folder)) => folder.join(inside),
+        (Some(inside), None) => PathBuf::from(inside),
+        (None, _) => PathBuf::from(filepath),
+    };
+
+    let folder = located.parent().filter(|folder| folder.is_absolute()).map(|folder| folder.display().to_string());
+    let name = located.file_name().map(|name| name.to_string_lossy().into_owned()).unwrap_or_default();
+
+    (folder, name)
+}
+
+pub fn asked_library_relocate(melyth: &mut MelythEngine, library: String, filepath: &str) {
+    let mut request = started_request(melyth, FileSelectOperation::RelocateLibrary { library });
+    let (folder, filename) = library_place(melyth.engine.document_path(), filepath);
+
+    request.directory = folder.or(request.directory);
+    request.filename = filename;
+    melyth.file_select_wanted = Some(request);
 }
 
 pub fn begun_file_select(entry: &mut ScreenEntry, request: FileSelectRequest) -> bool {
@@ -134,6 +158,14 @@ fn library_action(
             do_reuse_local_id: None,
             clear_asset_data: None,
         })),
+        FileSelectOperation::RelocateLibrary { library } => Some(Action::Library(LibraryAction::LibRelocate {
+            library: library.clone(),
+            filepath,
+            directory,
+            filename,
+            files: Some(files),
+            relative_path: Some(properties.relative_path),
+        })),
         _ => None,
     }
 }
@@ -188,7 +220,9 @@ pub fn file_select_action(
         }
         FileSelectOperation::Import(format) => import_action(*format, paths.iter().map(PathBuf::from).collect()),
         FileSelectOperation::Export(format) => export_action(*format, first),
-        FileSelectOperation::Link | FileSelectOperation::Append => library_action(operation, paths, properties),
+        FileSelectOperation::Link | FileSelectOperation::Append | FileSelectOperation::RelocateLibrary { .. } => {
+            library_action(operation, paths, properties)
+        }
         FileSelectOperation::OpenProject
         | FileSelectOperation::RecoverAutoSave
         | FileSelectOperation::OpenText
