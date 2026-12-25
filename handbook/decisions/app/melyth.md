@@ -16516,3 +16516,581 @@ the prepared properties of the region screen fall back to none. The comparison i
 connection, never during an interaction.
 
 The paired entry in the other repository is D-21935 (`maker`).
+
+## D-12256 · The tracer work has its own gate: a control is done only when every chain is proved by code that runs
+**Where:** apps/melyth/docs/TRACER.md
+
+The person (2026-12-15): when the tracer work starts it gets its own gate, and every chain is proved, not theoretical.
+A traced control has a gate entry and counts as done only when tests prove its presentation (row, condition, value),
+its interaction (event to typed operation), its engine chain (command, published keys, one undo step, save and load),
+its return to the interface (exactly the readers of its keys refresh) and its MCP and JSON-RPC path (the same action
+gives the same change). The tests come from the reference record. A tracer step in `xtask verify` fails when a control
+marked done lacks a passing proof for any chain, and a ratchet lets the count of proved controls only rise. Each proof
+meets 1 ms per interaction, 2 ms per window draw and a 130 MB heap peak (D-12250) and leaves the architecture rating no
+worse. A harness, hook or gate step a chain needs is built with the control. Nothing is reported working from reading
+code or from a screenshot alone. TRACER.md §9 holds the rule.
+
+## D-11417 · The design control is written by the components themselves
+
+**Where:** apps/melyth/src/interface_component.rs, apps/melyth/src/gallery.rs, apps/melyth/src/gallery.html
+
+A component declares its own states: `InterfaceComponent::states()` returns the frames and properties
+it is worth seeing in, beside the layout and paint it already defines. The catalogue is one line per
+component, and `cargo test -p melyth-app` repaints every state through the same `RegionSurface` painter
+the application uses and rewrites `target/melyth-gallery/index.html`, each shot embedded, the page
+reloading itself every two seconds.
+
+Nothing about the pane is built by hand and nothing is built twice: the states are the component's own
+sample properties, the pixels come from the one painter, and the page is generated. A component with no
+`states()` does not compile, so the pane can never fall behind the code.
+
+Until `apps/melyth` has its own window (S7 in handbook/rust-only-host.md), the pane is the page the
+tests write. The debug-mode control that opens it from inside the running application is part of that
+step, not before it.
+
+## D-11418 · A component composes the reference's controls, it never repaints them
+
+**Where:** apps/melyth/src/region_screen.rs, apps/melyth/src/interface_component.rs, crates/interface/src/layout/region_layout.rs
+
+Every control the reference has is already painted in Rust by `lay_out_region`, from a `RegionLayout`
+tree, with the reference's own theme and metrics. A component in `apps/melyth` therefore owns the
+composition — which controls exist, with what labels, in what order, from what properties — and paints
+by handing that tree to the painter that exists. It never draws a button, a slider or a field of its
+own.
+
+So `InterfaceComponent` carries a `PaintContext` with the theme and the glyph atlas, and no component
+holds a colour: the greys the splash screen started with are gone, and every component reads
+`theme.text`, `theme.region_background` and the widget colours the reference defines. A component with
+its own palette drifts from the reference the first time the theme changes.
+
+What is being moved out of Swift is this composition, not the drawing. Counting the drawing as work
+still to do would have built the interface twice.
+
+## D-11419 · The whole window composes in Rust, and its draw is held at 2 ms
+
+**Where:** apps/melyth/src/window_screen.rs, apps/melyth/tests/window_draw_budget.rs, crates/interface/src/screen/interface_screen.rs
+
+`InterfaceScreen` already composes a whole window in Rust: the area tree, every area's header, its
+regions, the window chrome and the gaps between areas. `WindowScreen` hands it a workspace and paints
+what it composes, so `apps/melyth` draws a four-area window — viewport, timeline, outliner, properties
+— with no Swift, no FFI and no engine.
+
+Measured on 2026-12-02, a 1440 by 900 point window composed from scratch, median of twenty-one rounds:
+**0.179 ms**. The budget is 2 ms and the test fails above it. The figure is composition and text
+measurement only: it excludes the GPU paint of the composed list and the viewport's own render, and
+the regions in it hold no engine content yet. Those are measured where they are built, not folded into
+this number.
+
+What this settles is which half of the interface is left to convert. The drawing and the composition
+are Rust and fast; what remains in Swift is the host — the window, the event loop and the routing —
+and the words, numbers and tables the shell-decisions gate counts.
+
+## D-11420 · A region is prepared once and held, never rebuilt to draw it
+
+**Where:** apps/melyth/src/engine_properties.rs, apps/melyth/tests/properties_tab_budget.rs, crates/interface/src/region/interface_region.rs
+
+`PropertiesPreparation` holds the editor, the values it read and the layout it produced. `refreshed`
+does nothing when the tab and the project revision are both unchanged, re-reads values only when the
+region asks for them, and lays out once. The component then paints what is held.
+
+Measured on 2026-12-02, a 300 by 900 point properties region on the startup scene, alternating the
+object and render tabs, median of twenty-one rounds:
+
+| Path | Median |
+| --- | --: |
+| rebuilding the editor, the values and the layout every switch | 2.755 ms |
+| holding the preparation, refreshing what changed | 0.553 ms |
+| the reference, same interaction, paired run of 2026-12-02 | 4.220 ms |
+
+The budget is 1 ms and the test fails above it. The first row is what the old path did on every
+interaction, and it was still faster than the reference; the second is what holding the prepared data
+is worth. Nothing in either row crosses a serialisation boundary: the engine is called directly, and
+`PropertiesSubject` is built as a value, never parsed from text.
+
+## D-11421 · The session holds the window, and the host only carries events to it
+
+**Where:** apps/melyth/src/interface_session.rs, apps/melyth/tests/interaction_budget.rs
+
+`InterfaceSession` holds the engine, the screen, the glyph atlas and the region preparations. It takes
+a `RegionEvent`, says whether a paint is needed, and hands back a composed draw list. Everything an
+interaction does happens inside it, with no window, no platform and no boundary, so every interaction
+is measured headlessly and the host that comes later cannot hide a cost inside itself.
+
+Measured on 2026-12-02, a 1440 by 900 point window, median of twenty-one rounds:
+
+| Interaction | Melyth today | The Swift application, paired run | The reference, paired run |
+| --- | --: | --: | --: |
+| workspace switch | 0.050 ms | 28.600 ms | 2.570 ms |
+| pointer move over a header | 0.006 ms | — | — |
+| properties tab switch | 0.553 ms | 8.700 ms | 4.220 ms |
+| whole window draw | 0.179 ms | — | 2.570 ms |
+
+The switch figure is a switch between two workspaces the session has already composed once, which is
+what the reference does and what the Swift path fails to do: it rebuilt the composition every time.
+The figures exclude the GPU paint of the composed list and the viewport's own render.
+
+## D-11423 · The window waits for an event and paints only what changed
+
+**Where:** apps/melyth/src/host_application.rs, apps/melyth/src/interface_session.rs
+
+The host's loop asks the session whether a paint is needed. When one is, it drains the event queue
+without waiting and paints; when none is, it blocks on the next event for up to fifty milliseconds and
+paints nothing. A loop that paints every turn of the run loop burns a frame of GPU work for a window
+nobody touched: the first version did, and drew 358 frames in six idle seconds. The same six seconds
+now draw one.
+
+The window opens under the Accessory activation policy and is ordered front without being made key, so
+it never takes the person's focus or keyboard.
+
+## D-11424 · The window is painted when it reaches the screen, and sized from the view it got
+
+**Where:** apps/melyth/src/host_window.rs, apps/melyth/src/host_application.rs
+
+Two defects made the first window open black, and both are root causes, not timing.
+
+The window was painted once, at startup, before it was on screen. That present went nowhere, and
+because the loop paints only what changed, nothing ever presented again. The loop now reads the
+window's occlusion state each turn and forgets the painting when the window becomes visible, so the
+first frame the person sees is painted after the window exists. It is a transition, not a retry: a
+window that is hidden and shown again repaints once more.
+
+The painter was also built at the size asked for, not the size granted. A content rectangle of 1280 by
+800 points came back as a view of 1280 by 772, because the screen is shorter, so the surface, its
+drawable and the screen's own idea of its bounds disagreed. The window now reads the view it was given
+and sizes the painter, the drawable and the session from that.
+
+## D-11425 · Both hosts run the same refresh and the same event path
+
+**Where:** apps/melyth/src/interface_session.rs, crates/hosting/src/ffi_screen/melyth_screen_refresh.rs, crates/hosting/src/ffi_screen/melyth_screen_commands.rs
+
+`InterfaceSession` holds a `MelythEngine` and a `ScreenEntry` and calls `refresh_shown_values` and
+`respond_to_event` — the functions the Swift host already calls. Neither holds `extern "C"` or a raw
+pointer; they are the application's own refresh and event routing, and writing a second copy of them
+for `apps/melyth` would have built the interface twice, which is what this lane exists to stop.
+
+The session therefore carries no logic of its own beyond holding the glyph atlas and saying whether a
+paint is needed. What differs between the two hosts is the window and the run loop, and nothing else.
+
+Measured on 2026-12-02 through this path, 1440 by 900 points, median of twenty-one rounds: a pointer
+move 0.014 ms, a workspace switch 0.226 ms, both inside the 1 ms budget. The GPU present is measured
+apart from them at 7.822 ms, and that figure is from a layer attached to no display, where presented
+drawables are not recycled by a screen; on the real window the loop runs at the display's rate.
+
+## D-11426 · A pointer event is converted by the view it lands in
+
+**Where:** apps/melyth/src/host_window.rs, apps/melyth/src/host_application.rs, apps/melyth/tests/outliner_click.rs
+
+`locationInWindow` is measured from the window's bottom-left, and a titled window is taller than its
+content view by the title bar: 804 points against 772 on the window this was found on. Flipping that
+point by the content height put every click 32 points — more than a row — from where it was aimed, so
+clicking the Light row cleared the selection instead.
+
+The host now asks the content view to convert the point and flips it inside the view's own bounds, so
+the arithmetic holds whatever chrome the window grows. A press is traced with `MELYTH_HOST_TRACE=1`,
+which prints the point and the control under it, and that is how the mapping is checked without a
+screenshot when the window cannot be captured.
+
+The engine path was never at fault: a headless test drives a press at a row's own rectangle and the
+clicked object becomes active.
+
+## D-11427 · The interface layer is see-through so the viewport beneath it shows
+
+**Where:** apps/melyth/src/host_window.rs, apps/melyth/src/host_application.rs, apps/melyth/src/interface_session.rs
+
+The window holds a root layer with the interface's metal layer on top and one viewport layer inserted
+below it for each viewport area, which is how the Swift host arranges them: the viewport view is added
+`positioned: .below` the interface surface, and the surface declares itself not opaque. The composed
+screen already leaves a viewport area's background unpainted and clears to a fully transparent colour,
+so the pixels over a viewport carry alpha zero.
+
+That is only half of it. `RegionSurface::new` configures an opaque swap chain; the see-through one is
+`RegionSurface::with_alpha` with `RegionAlpha::PostMultiplied`, which is what the screen boundary in
+`crates/ffi/src/melyth_screen.rs` has always passed. The host built its painter with `new`, so the
+interface presented an opaque surface and the 3D render beneath it was never composited through,
+although it was drawing correctly the whole time — hiding the interface layer showed the full scene.
+The host now passes the same alpha the Swift path does.
+
+## D-11428 · The host translates keys itself instead of implementing a text input client
+
+**Where:** apps/melyth/src/host_keys.rs, apps/melyth/src/host_application.rs
+
+The Swift surface is an `NSTextInputClient`: printable keys arrive through `insertText` as typed text
+and editing keys through `doCommand`, which a table of forty-four selectors turns into the region's
+key names. That table exists because AppKit will only name a key through a selector.
+
+The Rust host reads the key event directly, so it needs no such table and no view subclass. A virtual
+key code names the fifteen keys the regions ask for by name, and anything else is its unmodified
+character lowered, which is how a region spells a letter key. A key that is not named and carries
+neither command nor control also types its text, so one press can be both a key and typed text —
+which is what the regions expect, since a letter is a gesture key in a canvas and a character in a
+field. Five tests hold the mapping.
+
+A press reaches the regions whatever has focus, where the Swift surface first lets the menu bar take
+shortcuts. The Rust host has no menu bar yet, so there is nothing to defer to, and the guard arrives
+with it.
+
+## D-11430 · A pointer event says whether its point is in a window or on the screen
+
+**Where:** apps/melyth/src/host_window.rs, apps/melyth/src/host_application.rs, apps/melyth/tests/hover_point.rs
+
+`locationInWindow` is measured in the window only when the event carries one. An event whose
+`window` is nil carries screen coordinates instead, and mouse-moved events arrive that way while the
+application is not the key one — which is always, because this host never activates itself. The host
+read every point as a window point, so hovering was wrong by the window's own origin on screen: the
+distance macOS cascades a new window from the corner, which a person sees as the highlight sitting
+several centimetres from the pointer.
+
+Clicks were right the whole time, which is why this was not found with D-11426: a press targets the
+window, so its event carries one.
+
+The host now asks the event and converts from the screen first when there is no window, which is what
+`screenAreaPoint(ofScreenPoint:)` does on the Swift side. The window also accepts mouse-moved events,
+which it never asked for; without that, a key window delivers none at all.
+
+Two tests hold it: a screen point and its window point reach the same place, and reading a screen
+point as a window point is wrong by exactly the window's origin.
+
+## D-11432 · The application icon is committed artwork, not a program that draws it
+
+**Where:** apps/melyth/Icon/melyth-1024.png, apps/melyth/run.sh
+
+The icon was drawn at build time by 169 lines of CoreGraphics in
+`apps/macos/Icon/make-icon.swift`: two gradients, two blurred shadows, a dashed centre line, a
+smoothed bezier silhouette and stroked anchor rings. Keeping that as a build step means keeping
+Swift, and rewriting it in Rust means writing a rasteriser with gradients, blur, dashes and stroke
+outlining, which this repository does not have — its own rasteriser fills paths and knows nothing of
+any of those.
+
+Neither is worth it for a picture that changes a few times in a project's life. The drawing was run
+once and its 1024 by 1024 result is committed as the artwork. The build scales it with `sips` and
+packs it with `iconutil`, which are the same two steps the Swift build already used after its
+drawing; only the drawing is gone.
+
+Should the icon need changing, the artwork is replaced, which is what a person with a drawing program
+would do anyway. If it ever needs to be drawn by code again, that is a rasteriser worth building on
+its own, for the interface as well, and not a reason to keep a Swift file.
+
+## D-11433 · The application activates, owns the menu bar and re-lays out when its window changes size
+
+**Where:** apps/melyth/src/host_window.rs, apps/melyth/src/host_menu_bar.rs, apps/melyth/src/host_application.rs, apps/melyth/run.sh
+
+The host was written for a copy under test: it ordered its window to the back and never activated,
+because a copy being checked must not take the screen. A person opening the application got a window
+that was never the key one, so macOS gave the menu bar to whatever was active before it and sent it
+no key events at all. It looked like a program with a window rather than an application.
+
+Opening it now activates it and makes its window key, and `MELYTH_HOST_IN_BACKGROUND=1` keeps the old
+behaviour for a copy under test, which is what `BACKGROUND=1 run.sh` passes.
+
+The menu bar is built from `shown_main_menu_bar`, which is already Rust and already says what the
+application's menus are, their rows, keys and roles. Each row's command becomes the AppKit selector
+that performs it; the three that need the application's own answer — Settings, Services and the
+column toggles — are shown disabled rather than silently absent, so the menu reads as it will when
+they arrive.
+
+The window never re-laid out either. Its size was read once at startup, so maximising it stretched
+nothing: the areas, the inspector and the viewport stayed where they were laid out, and a workspace
+shown later used frames measured for the first window. Each turn of the loop now asks the view for
+its size, and on a change resizes the painter, tells the screen, places each viewport layer at its new
+frame and resizes its view.
+
+## D-11434 · The host drives view navigation and follows the shown workspace
+
+**Where:** apps/melyth/src/host_viewport.rs, apps/melyth/src/host_application.rs, apps/melyth/src/interface_session.rs
+
+Two things the Swift host did that the Rust one did not.
+
+A press the screen does not want passes through to the viewport under it, and the Swift host turns
+that into a navigation drag on the view. Nothing did that here, so the 3D view could not be orbited,
+panned or zoomed at all. `NavigationDrag::holding` already decides which of the four a press means
+from its modifiers, and `View` already has `begin_orbit`, `begin_pan`, `begin_zoom`, `begin_dolly`
+and their drag and end steps. The host now reads the press, asks `NavigationDrag` what it is, and
+drives the view, which is the same decision the Swift host makes with the same Rust answer.
+
+The chrome was also set once, for the workspace opened first. Every workspace has its own properties
+tab, its own mode and its own side columns, so switching to Sculpting kept Layout's tab and tools.
+The loop now notices when the shown workspace changes and asks the store for that workspace's chrome.
+
+## D-11438 · A viewport layer follows its area for as long as the area is shown
+
+**Where:** apps/melyth/src/host_viewport_layers.rs, apps/melyth/src/host_application.rs
+
+The viewport layers were created once, from the workspace opened first. Switching workspace left the
+new workspace's viewports unbound and the old one's layer still on screen, and dragging the line
+between two areas moved the interface while the layer stayed where it was, which read as a panel that
+could not be dragged.
+
+`ViewportLayers` now holds one layer per viewport area for the life of the window. Each turn it
+places the layers of the areas on screen, resizes their views, and hides the layers of areas that are
+not shown rather than dropping them, so switching back to a workspace neither rebuilds the surface nor
+leaks a view. A resize places them again in the same turn as the resize, not on the next one.
+
+## D-11441 · The icon atlas is packed from the popups' drawing as well as the screen's
+
+**Where:** apps/melyth/src/interface_session.rs
+
+Icons inside an open menu or popover drew as nothing. The atlas was packed from the icon names in the
+screen's composed draw list alone, so an icon that appears only in a popup was never packed, and the
+painter had no cell for it. The popups' composed list is now read for its icon names in the same pass,
+before the atlas is packed.
+
+## D-11443 · AppKit's own run loop drives the window's turns
+
+**Where:** apps/melyth/src/host_application.rs, apps/melyth/src/host_turn.rs
+
+The host pumped events itself with `nextEventMatchingMask` and ran a turn between them. While AppKit
+tracks a live window resize it runs a modal loop of its own inside `sendEvent`, so the host's pump
+never returned and no turn ran: dragging the window's edge left the layout as it was until the drag
+ended. A turn is now `HostTurn::ran`, held in an `Rc<RefCell<HostTurn>>`, and an `NSTimer` added to
+`NSRunLoopCommonModes` runs it in every mode, AppKit's tracking loops included. The host's own loop
+still runs a turn between events; the two never overlap because the timer takes the cell only when it
+is free.
+
+## D-11444 · A control's id carries the area it is drawn in
+
+**Where:** apps/melyth/src/host_control_ids.rs, apps/melyth/src/host_app_requests.rs
+
+Two editors of one family draw the same control ids, so `viewport.header.xray` named two controls in
+the Animation workspace and twenty-four ids were ambiguous there. The id a reply carries is now
+`<family>.<area>.<rest>`, as the `ui` contract has always described it (`viewport.1.header.xray`).
+`press`, `ui.set_value`, `ui.type_text` and `ui.scroll_control` take that id, or the bare one while it
+names exactly one control on screen; a bare id that names several is refused with the qualified ids to
+choose from. The duplicated ids across the eleven workspaces fell from twenty-seven to two, and both
+of those are two controls of one area, which is a layout fault of that area.
+
+## D-11447 · A scroll reaches the 3D view only when the area passes it through
+
+**Where:** apps/melyth/src/host_turn.rs, crates/interface/src/screen/interface_screen.rs
+
+The host decided a scroll by geometry: a point inside a viewport area's content moved the camera. A
+viewport area's content includes its header, its toolbar and its tool settings, so a scroll over any
+of them turned the view instead of scrolling that strip. The chrome region already answers this —
+`passes_through` is false while the point is on a band it owns — so the host now gives the interface
+the scroll first and moves the camera only where the area passes it through. Scrolling stays inside
+the strip, panel or menu it is over.
+
+## D-11448 · A window shot is the interface over the 3D views rendered off-screen
+
+**Where:** apps/melyth/src/interface_session.rs, apps/melyth/src/host_shot_composite.rs, apps/melyth/src/component_shot.rs
+
+Each 3D view draws into its own Metal layer under the interface's layer, so a shot of the interface
+alone shows a hole where the view is: the first shots of the window came back with a black viewport
+while the window itself showed the grid. `ui.save_screenshot` now paints the interface with alpha,
+renders each shown view off-screen with that view's own camera, scene options and shading, and
+composites the two, so the shot is what the person sees.
+
+## D-11452 · A key the focused area passes through runs the keymap
+
+**Where:** apps/melyth/src/interface_session.rs, crates/interface/src/screen/interface_screen.rs
+
+The host ran the keymap for a key press only when the screen did not need a repaint. A repaint is
+not a sign that anything took the key: any hover change set it, so nearly every key press was
+swallowed and no shortcut worked. A region already reports `passes_through` for a key it did not
+take, so the screen now answers `focus_passes_through` from the focused area, and the host runs the
+keymap when the key was passed through and no popup is open.
+
+## D-11453 · A viewport whose area was rebuilt binds again
+
+**Where:** apps/melyth/src/host_viewport_layers.rs, apps/melyth/src/interface_session.rs
+
+`ui.show_screen` lays a workspace out again from its own tree, which replaces the area objects, so
+the view bound to the old area is lost. The layers kept their entry for that area id and skipped it,
+because the entry's size had not changed, and the 3D view stayed blank until the workspace was
+switched away and back. The layers now ask the session whether the area still has a view bound, and
+bind a new surface on the layer they already own when it does not.
+
+## D-11459 · A workspace cycles in the order of its tab
+
+**Where:** apps/melyth/src/interface_session.rs
+
+`known_workspaces` is a map, so the first cycle through it ran in alphabetical order. The session now
+keeps the order the workspaces were adopted in, which is the order their tabs are drawn in, and
+`screen.workspace_cycle` steps along that.
+
+## D-11460 · A layer change is shown at once, never animated
+
+**Where:** apps/melyth/src/layer_transaction.rs, apps/melyth/src/host_viewport_layers.rs, apps/melyth/src/host_window.rs, apps/melyth/src/host_turn.rs
+
+Each 3D view draws into a `CAMetalLayer` of its own, placed under the interface layer. Setting such a
+layer's frame outside a transaction runs CoreAnimation's own implicit animation: for a quarter of a
+second the layer's old contents are stretched towards the new rect. That is what was seen as
+flickering — on a workspace switch and on a window resize, in every workspace, a second copy of the
+scene at the wrong size, sliding into place.
+
+Every layer change — the interface layer's frame and drawable size, a view layer's frame, its hidden
+flag — now runs inside a `CATransaction` with actions disabled, so it lands in one commit with no
+animation. A view whose area moved is also hidden while it moves and shown again at the end of the
+same turn, after the views have rendered and the interface has painted, so the first thing seen in the
+new rect is what belongs there rather than the old drawable snapped into it.
+
+## D-11461 · An empty popup stack counts as painted
+
+**Where:** apps/melyth/src/interface_session.rs, crates/interface/src/popup/popup_stack.rs
+
+`PopupStack::painted` starts false, and `note_painted` was only reached on the branch that draws a
+popup over the window. With no popup open that branch never ran, so `popups_need_paint` was true from
+launch and stayed true. The host's `needs_paint` is the screen's or the popup stack's, so the window
+was repainted in full on every turn for as long as the app was open: measured at 840 full-window
+paints in four idle seconds, with the composed draw list reused every time — 2,790 reuses, three
+composes. Two `CAMetalLayer`s presenting about two hundred times a second against a sixty-hertz
+display is what was left of the flickering after D-11460.
+
+The paint covers the popup layer whether or not a popup is in it, so `note_painted` is now called for
+both branches. Idle paints went from 840 in four seconds to none in twenty.
+
+## D-11463 · A viewport layer is never hidden while it moves
+
+**Where:** apps/melyth/src/host_viewport_layers.rs, apps/melyth/src/host_turn.rs
+
+D-11460 hid a 3D view's layer while its area moved and showed it again at the end of the same turn,
+so that the old drawable could not be seen stretched into the new rect. With the implicit animation
+already disabled by the same decision, the hiding bought nothing and cost a frame: the unhide landed
+in a `CATransaction` of its own, one commit after the paint, so every workspace switch showed the
+view black for a frame. That is the blinking of the cube and the grid.
+
+A layer that moves now only moves: its frame and drawable size change inside the disabled-actions
+transaction and the old drawable stays on screen for the few milliseconds until the view renders
+again. A layer is hidden only when its area stops being shown, and shown again only when it comes
+back.
+
+`ViewportLayers` counts what it did — layers moved, hidden, shown again and bound — and
+`system.interaction_timings` answers with those counts beside the paint tally, so the blinking is a
+number rather than something to watch for. Measured over the eleven workspace tabs, layers hidden on
+a switch went from one per switch to none except where the 3D view genuinely stops being shown, and
+the switch's latency p95 went from 109 ms to between 2 and 47 ms.
+
+## D-11464 · An injected wheel notch is the points AppKit delivers
+
+**Where:** apps/melyth/src/host_app_requests.rs
+
+`ui.inject_input`'s `wheel` step says it turns the wheel by whole notches, but the Rust host read its
+`dy` as points and passed it straight through, so a script asking for one notch scrolled the window
+by one point and nothing moved. A measurement taken that way read as "scrolling does nothing", which
+is not what the app does.
+
+A `wheel` step's `dy` and `dx` are now multiplied by the points AppKit delivers for one notch of a
+line-based wheel, which is what `scrollingDeltaY` carries on the real path in `host_application`. A
+`scroll` step is unchanged and stays in points, as its own description says.
+
+## D-11466 · Only the views on screen are drawn
+
+**Where:** apps/melyth/src/interface_session.rs
+
+`rendered_viewports` walked every `View` the engine held, and a workspace's views are kept when it is
+left. Measured by visiting the eleven workspaces in turn, the number of views synced and accumulated
+on every turn rose by one with each workspace visited — 418 per idle second after one workspace, 836
+after two, 4,180 after eleven — so ten hidden views were doing GPU work for every frame of the one
+being looked at.
+
+Only a view bound to an area the shown screen is drawing is rendered now. A view that is not on
+screen keeps its tag, so it draws once when its workspace comes back.
+
+## D-11468 · A command from the control socket tags the view it changed
+
+**Where:** apps/melyth/src/host_turn.rs
+
+The turn discarded what `poll_control` answered, so an operator arriving over the control socket —
+`view3d.view_axis.front` among them — changed the engine without anything telling the 3D view to draw
+again. While the view was tagged by the interface wanting frames, this went unseen; once that was
+removed, the view kept showing the frame it had drawn before the command, and switching workspace and
+back left the scene's objects off screen with the navigation gizmo still at the old angle, because the
+whole viewport image was the stale one.
+
+`poll_control` already answers whether it handled anything, so the turn now counts that as having
+acted, the same as an event or an app request.
+
+## D-11469 · The interface wanting frames does not redraw the 3D view
+
+**Where:** apps/melyth/src/host_turn.rs
+
+A blinking text cursor, a tooltip timing out and the info overlay settling all make the session want
+frames, and that was tagging every shown 3D view. Measured in the Scripting workspace, the view was
+asked to draw 8.6 times a second with nothing happening but the cursor blinking. None of it changes
+what the 3D view draws: the interface's own animation is answered by painting the interface, which
+`needs_paint` already decides on its own.
+
+## D-11707 · The AI client count, the memory figure and the statistics are hidden until the interface matches the reference
+
+**Where:** apps/melyth/src/host_facts.rs, apps/melyth/src/host_turn.rs, apps/melyth/src/host_application.rs, apps/melyth/src/interface_session.rs, crates/interface/src/app_windows/status_bar_toggles.rs
+
+The twin ledger fails the top bar and the status bar of every case on two Melyth items the reference
+does not draw: the top bar's "1 AI client" (lit in every recording, because the recorder is itself a
+control client), and the status bar's scene statistics and "Memory:" figure. A factory 5.2.2 shows
+only the version (`show_statusbar_stats` and `show_statusbar_memory` are false). The person decided on
+2026-12-07 to hide anything Melyth adds that the reference does not draw, so the window matches the
+reference, and to bring it back later. This replaces the defaults of D-217 and D-1006.
+
+The Rust host no longer passes the control server's client count into the window facts, so the top bar
+draws no client count; the count still reaches Preferences ▸ AI Clients. System Memory is off by
+and Scene Statistics are off by default in the status bar's toggles, and the person can still turn
+them on from the status bar's menu.
+
+## D-12417 · Surfaces and the background flag are made by the host, never by a test
+**Where:** apps/melyth/src/detached_layer.rs, apps/melyth/src/host_window.rs, apps/melyth/tests/viewport_navigates.rs, apps/melyth/tests/viewport_keymap_runs.rs, apps/melyth/tests/title_bar.rs
+
+Two app tests made a Metal surface from a detached layer with `unsafe`, and one set the background environment variable
+with `unsafe`. The detached layer now makes its own surface, and the host window keeps its windows behind when asked
+through `keep_windows_behind`, so `unsafe` stays in the host files (R-3). The environment variable still works for
+copies started from the shell.
+
+## D-18901 · The gap-list rows that only change a view's own state are the interface's, with no engine function
+
+**Where:** apps/melyth/docs/map/operation-gap-decisions.tsv
+
+`graph.ghost_curves_clear` and `graph.ghost_curves_create` write `SpaceGraph`'s runtime ghost curves, `graph.snap_cursor_value` only its cursor value (`sipo->cursorVal`, graph_edit.cc), `node.group_edit`, `node.group_enter_exit` and `node.tree_path_parent` only the node editor's tree path (`SpaceNode::treepath`, which group the editor shows), `view3d.transform_gizmo_set` only the view's gizmo toggles and the active tool, `graph.local_view`, `view3d.localview` and `view3d.localview_remove_from` the view's local-view bits, `uv.cursor_set`, `uv.snap_cursor` and `uv.custom_region_set` the image editor's own cursor and region (`SpaceImage`), and `image.sample` and `image.sample_line` only read pixels into a popup. None writes project data in the reference's exec, so in Melyth each is view state of the interface (TARGET-ARCHITECTURE, layer 7: view state is never a field of `Engine`) and the rows close by this decision, not by an engine function (part of #2265).
+
+**Proved by** `python3 tools/control-map/operation_gaps.py --check`; no build or test run in the session that wrote it.
+
+## D-18902 · Preferences, session files, screenshots and the file browser's own requests are the session's and the edge's, not engine operations
+
+**Where:** apps/melyth/docs/map/operation-gap-decisions.tsv
+
+The fifteen `preferences.*` rows write the user preferences and add-on state, `wm.read_*`, `wm.recover_*`, `wm.save_auto_save`, `wm.save_homefile`, `wm.save_userpref`, `wm.clear_recent_files`, `wm.operator_presets_cleanup` and `wm.url_open_preset` the session's files, `screen.screenshot` and `screen.screenshot_area` write a picture of the window, `render.play_rendered_anim` opens the rendered frames in a player, and `file.delete`, `file.directory_new`, `file.rename`, `file.execute`, `file.mouse_execute`, `image.file_browse` and `outliner.id_linked_relocate` act on the file browser or open it. None changes the open project through an operation: opening a file replaces the project through the session, and file bytes exist only at the edge (layer 9). The rows close by this decision (part of #2265).
+
+**Proved by** `python3 tools/control-map/operation_gaps.py --check`; no build or test run in the session that wrote it.
+
+## D-18903 · Undo History, Redo Last, the repeat operators and Report Replay belong to the history, not to an engine function
+
+**Where:** apps/melyth/docs/map/operation-gap-decisions.tsv
+
+`ed.undo_history` moves the history to a chosen step, `screen.redo_last` opens the last operator's redo panel, `screen.repeat_last` and `screen.repeat_history` run a remembered operation again, and `info.report_replay` runs the operators of selected reports again. Each runs operations that already have their own engine functions, through the history the engine keeps (D-18806); none is an operation on the project of its own. The rows close by this decision (part of #2265).
+
+**Proved by** `python3 tools/control-map/operation_gaps.py --check`; no build or test run in the session that wrote it.
+
+## D-18904 · Clipboard copies, menu dispatchers, text-edit starts, spreadsheet filters and workspaces are interface state
+
+**Where:** apps/melyth/docs/map/operation-gap-decisions.tsv
+
+`font.text_copy`, `outliner.id_copy`, `ui.copy_data_path_button` and `ui.copy_python_command_button` only write the clipboard; `ui.button_string_clear` clears the text being edited in a field; `outliner.operation`, `outliner.object_operation`, `outliner.orphans_manage`, `outliner.item_drag_drop` and `outliner.item_rename` open a menu, start a drag or start a text edit whose result is its own operation; `transform.from_gizmo` starts the transform its gizmo names; the two `spreadsheet.*_row_filter_rule` rows edit `SpaceSpreadsheet`'s filters; and the six `workspace.*` rows arrange the window's layout, which Melyth keeps as the interface's state, not as data-blocks of the project. None writes the project, so the rows close by this decision (part of #2265).
+
+**Proved by** `python3 tools/control-map/operation_gaps.py --check`; no build or test run in the session that wrote it.
+
+## D-18905 · The `wm.context_*` operators are property writes the interface turns into the typed property action
+
+**Where:** apps/melyth/docs/map/operation-gap-decisions.tsv
+
+The thirteen `wm.context_*` operators (set, toggle, cycle, scale and the modal mouse) take a Python data path as a string and write the property it names. A string path matched during an event is what invariant 3 and the typed-press rule forbid; in Melyth the interface's panel data names each property as a typed field, and the write is the typed property action of the field's owner, which has its own engine path. The rows close by this decision (part of #2265).
+
+**Proved by** `python3 tools/control-map/operation_gaps.py --check`; no build or test run in the session that wrote it.
+
+## D-19507 · Export Rigid Body World has no engine function: the reference never registers it
+
+**Where:** apps/melyth/docs/map/operation-gap-decisions.tsv
+
+`RIGIDBODY_OT_world_export` is defined in `rigidbody_world.cc`, but its `WM_operatortype_append` in `physics_ops.cc` is commented out, so the reference has no such operator to call (`crates/engine/reference-record/operators/unregistered.tsv`), and it would write the simulator's own Bullet file, which Melyth's rigid body solver does not have. No control reaches it; the row is closed by this decision.
+
+**Proved by** `python3 tools/control-map/operation_gaps.py --check`; no build or test run in the session that wrote it.
+
+## D-21606 · A recorded image-editor tool is decoded once where the twin's set-up is read, never by a text lookup in the interface
+
+**Where:** apps/melyth/src/interface_session/twin_digest.rs, crates/interface/src/image_editor/mask_editor_tools.rs, crates/interface/src/image_editor/uv_editor_tools.rs
+
+2026-12-21 (#2715). `MaskEditorTool::from_idname` and `UvEditorTool::from_idname` turned text into a tool from
+the interface crate, where any event code could call them (answer 8). Their only shipped caller was the twin
+harness, which reads a tool's idname from a recorded set-up. That text now becomes a typed `RecordedImageTool`
+in one parse where the set-up is read (`parse_recorded_image_tool`, which also checks the space and mode), and
+the interface keeps only the typed tools and their idnames.
+
+**Proved by:** `a_recorded_image_tool_is_read_only_in_its_own_mode` (apps/melyth/src/interface_session/twin_digest.rs)
+and `every_uv_tool_has_its_own_reference_tool_idname`
+(crates/interface/tests/interface/image_editor/image_editor_uv_tool_idnames.rs).
