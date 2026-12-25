@@ -124,6 +124,7 @@ mod painting;
 mod panels;
 mod pointer;
 mod popups;
+pub mod repeated_operations;
 mod screen_targets;
 pub mod session_recovery;
 mod shelf_popover;
@@ -476,7 +477,7 @@ impl InterfaceSession {
             return self.open_splash();
         }
 
-        if let Some(ran) = self.ran_recovery_operator(operation) {
+        if let Some(ran) = self.ran_recovery_operator(operation).or_else(|| self.ran_repeat_operator(operation)) {
             return ran;
         }
 

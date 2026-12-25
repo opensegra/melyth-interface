@@ -54,7 +54,7 @@ impl InterfaceSession {
             return OperatorEventOutcome::finished_when(self.open_splash());
         }
 
-        if let Some(ran) = self.ran_recovery_operator(operation) {
+        if let Some(ran) = self.ran_recovery_operator(operation).or_else(|| self.ran_repeat_operator(operation)) {
             return OperatorEventOutcome::finished_when(ran);
         }
 

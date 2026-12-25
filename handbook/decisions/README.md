@@ -1939,3 +1939,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22404 | The interface uses Melyth's names, and one table maps each reference name to it | [crates/interface.md](crates/interface.md) |
 | D-22405 | The interface and its icons are a choice, and Melyth's are the default | [crates/interface.md](crates/interface.md) |
 | D-22406 | The app keeps the session on quit, saves unsaved work on a timer, and opens both again | [app/melyth.md](app/melyth.md) |
+| D-22407 | Edit > Repeat Last, Repeat History and Adjust Last Operation run in the app | [app/melyth.md](app/melyth.md) |
