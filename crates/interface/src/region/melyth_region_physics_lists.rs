@@ -4,7 +4,7 @@ use crate::region::melyth_region_list_rows::ListRowRequest;
 use melyth_actions::operator_ids::Action;
 use crate::region::physics_card_kind::PhysicsCardKind;
 use melyth_engine_session::physics_facts::{PartPhysicsFacts, PhysicsListRows};
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_actions::actions_physics::dynamic_paint_action::DynamicPaintAction;
 use melyth_actions::actions_physics::point_cache_action::{PointCacheAction, PointCacheTarget};
@@ -85,7 +85,7 @@ pub fn physics_card_row_request(
     row: usize,
 ) -> Option<ListRowRequest> {
     let found = content.physics.get(card)?;
-    let part = engine.project().active_part()?;
+    let part = engine.active_part()?;
     let index = i64::try_from(row).ok()?;
 
     match list {

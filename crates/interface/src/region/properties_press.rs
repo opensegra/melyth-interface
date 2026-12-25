@@ -1,3 +1,4 @@
+use melyth_action_values::assets::library::data::block_key::DataBlockKind;
 use melyth_action_values::document::preferences::bone_placement::ListMoveDirection;
 use melyth_action_values::rigging::cache_file_users::CacheFileUser;
 use melyth_action_values::rigging::constraint_choices::ConstraintDirection;
@@ -10,6 +11,7 @@ use melyth_actions::actions_animation::AnimationAction;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_actions::operator_ids::Action;
 use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 use crate::hit_path::pressed_operation::PressedOperation;
@@ -105,8 +107,7 @@ fn modifier_command_request(
     command: &ModifierCommand,
 ) -> Option<Action> {
     let name = editor.content().modifiers.get(command.index)?.name.clone();
-    let project = engine.project();
-    let part = project.active_part()?;
+    let part = engine.active_part()?;
     if let Some(cache_command) = parse_cache_file_command(&command.action) {
         return cache_file_request(engine, editor, (command, cache_command), part.0, &name);
     }
@@ -114,7 +115,7 @@ fn modifier_command_request(
         return Some(action);
     }
 
-    let reshape_from = project.selection().selected.iter().find(|selected| **selected != part).map(|from| from.0);
+    let reshape_from = engine.selected_parts().into_iter().find(|selected| *selected != part).map(|from| from.0);
 
     modifier_panel_action(command, part.0, &name, reshape_from)
 }
@@ -128,12 +129,10 @@ fn cache_file_request(
 ) -> Option<Action> {
     let root = editor.content().panel_root_of(&modifier_widget_key(command.index, CACHE_FILE_KEY))?;
     let cache_file = engine
-        .project()
-        .cache_files()
-        .iter()
+        .data_block_rows(DataBlockKind::CacheFile)
+        .into_iter()
         .find(|found| format!("cache_files[\"{}\"]", quoted(&found.name)) == root)?
-        .id
-        .0;
+        .id;
     let field = |key: &str| command.fields.iter().find(|(found, _)| found == key).map(|(_, shown)| shown.clone());
 
     let built = match cache_command {

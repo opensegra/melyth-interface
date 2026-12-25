@@ -5,16 +5,17 @@ use crate::panels::node_modifier_keys::{
 };
 use crate::panels::node_modifier_panel::NodeModifierPath;
 use crate::panels::properties_content::{NodeInputContent, NodeModifierContent, NodeWarningContent, PropertiesContent};
+use melyth_action_values::assets::library::data::block_key::{DataBlockKey, DataBlockKind};
 use melyth_action_values::document::part::id::PartId;
 use melyth_action_values::rigging::collection::CollectionId;
 use melyth_action_values::rigging::driver::node_socket::SocketValue;
 use melyth_actions::object::modifier_actions::modifier_action::ModifierAction;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_interface_draw::layout_tree::{ChoiceOption, PropertyControl};
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_actions::operator_ids::Action;
 use melyth_nodes_core::node_editor_display::node_warnings::WarningKind;
 use melyth_operators::editing_mesh_core::mesh_attribute_edits::mesh_attribute_reads::MeshAttributeReads;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_operators::session_element_core::modifier_node_listing::{
     ModifierNodeListing, ModifierNodeRow, ModifierNodeRowKind, modifier_node_listing,
@@ -47,15 +48,8 @@ fn reals_of(channels: &[f32], length: usize) -> Vec<f64> {
     channels.iter().take(length).copied().map(f64::from).collect()
 }
 
-fn part_name(engine: &EngineSnapshot, part: Option<u64>) -> String {
-    part.and_then(|id| engine.project().parts().by_id(PartId(id))).map(|found| found.name.clone()).unwrap_or_default()
-}
-
-fn collection_name(engine: &EngineSnapshot, collection: Option<u64>) -> String {
-    collection
-        .and_then(|id| engine.project().collections().by_id(CollectionId(id)))
-        .map(|found| found.name.clone())
-        .unwrap_or_default()
+fn linked_name(engine: &EngineSnapshot, kind: DataBlockKind, linked: Option<u64>) -> String {
+    linked.and_then(|id| engine.data_block_name(DataBlockKey { kind, id })).unwrap_or_default()
 }
 
 fn input_control(engine: &EngineSnapshot, row: &ModifierNodeRow) -> (PropertyControl, ShownValue, bool) {
@@ -85,10 +79,14 @@ fn input_control(engine: &EngineSnapshot, row: &ModifierNodeRow) -> (PropertyCon
         }
         SocketValue::String(text) => (PropertyControl::Text, ShownValue::Text(text.clone()), true),
         SocketValue::Object(part) => {
-            (PropertyControl::Text, ShownValue::Text(part_name(engine, part.map(|found| found.0))), true)
+            let name = linked_name(engine, DataBlockKind::Object, part.map(|found| found.0));
+
+            (PropertyControl::Text, ShownValue::Text(name), true)
         }
         SocketValue::Collection(collection) => {
-            (PropertyControl::Text, ShownValue::Text(collection_name(engine, collection.map(|found| found.0))), true)
+            let name = linked_name(engine, DataBlockKind::Collection, collection.map(|found| found.0));
+
+            (PropertyControl::Text, ShownValue::Text(name), true)
         }
         SocketValue::Menu(chosen) => {
             let options = row
@@ -198,19 +196,13 @@ pub fn add_node_modifier_content(engine: &EngineSnapshot, part: Option<PartId>, 
     let Some(part) = part else { return };
 
     let indices: Vec<usize> = engine
-        .project()
-        .parts()
-        .by_id(part)
-        .map(|found| {
-            found
-                .modifiers
-                .iter()
-                .enumerate()
-                .filter(|(_, modifier)| modifier.settings.struct_name() == NODES_MODIFIER)
-                .map(|(index, _)| index)
-                .collect()
-        })
-        .unwrap_or_default();
+        .part_modifier_facts(part)
+        .modifiers
+        .iter()
+        .enumerate()
+        .filter(|(_, modifier)| modifier.struct_name == NODES_MODIFIER)
+        .map(|(index, _)| index)
+        .collect();
 
     if indices.is_empty() {
         return;
@@ -234,10 +226,10 @@ pub fn add_node_modifier_content(engine: &EngineSnapshot, part: Option<PartId>, 
 }
 
 fn modifier_name_of(engine: &EngineSnapshot, index: usize) -> Option<(u64, String)> {
-    let part = engine.project().active_part()?;
-    let found = engine.project().parts().by_id(part)?;
+    let part = engine.active_part()?;
+    let mut modifiers = engine.part_modifier_facts(part).modifiers;
 
-    Some((part.0, found.modifiers.get(index)?.name.clone()))
+    (index < modifiers.len()).then(|| (part.0, modifiers.swap_remove(index).name))
 }
 
 fn channel_of(channels: &[f64], place: usize, fill: f64) -> f32 {
@@ -280,17 +272,12 @@ fn setting_of(
         (SocketValue::Rgba(_), ShownValue::Reals(channels)) => SocketValue::Rgba(four_of(channels, 1.0)),
         (SocketValue::String(_), ShownValue::Text(text)) => SocketValue::String(text.clone()),
         (SocketValue::Menu(_), ShownValue::Choice(text) | ShownValue::Text(text)) => SocketValue::Menu(text.clone()),
-        (SocketValue::Object(_), ShownValue::Text(name)) => SocketValue::Object(
-            engine.project().parts().iter().find(|candidate| candidate.name == *name).map(|found| found.id),
-        ),
-        (SocketValue::Collection(_), ShownValue::Text(name)) => SocketValue::Collection(
-            engine
-                .project()
-                .collections()
-                .iter()
-                .find(|candidate| candidate.name == *name)
-                .map(|found| CollectionId(found.id.0)),
-        ),
+        (SocketValue::Object(_), ShownValue::Text(name)) => {
+            SocketValue::Object(engine.data_block_id(DataBlockKind::Object, name).map(PartId))
+        }
+        (SocketValue::Collection(_), ShownValue::Text(name)) => {
+            SocketValue::Collection(engine.data_block_id(DataBlockKind::Collection, name).map(CollectionId))
+        }
         _ => return None,
     };
 
@@ -308,7 +295,7 @@ pub fn node_modifier_property_request(engine: &EngineSnapshot, path: &str, shown
     match parsed.prefix {
         NODE_GROUP_PREFIX => {
             let name = text?;
-            let tree = engine.project().node_trees().iter().find(|tree| tree.name == name).map(|tree| tree.id.0);
+            let tree = engine.data_block_id(DataBlockKind::NodeTree, &name);
 
             Some(Action::Modifier(ModifierAction::SetModifierNodeGroup { part: Some(part), modifier, tree }))
         }

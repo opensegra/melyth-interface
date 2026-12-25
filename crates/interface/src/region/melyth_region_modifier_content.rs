@@ -5,17 +5,15 @@ use crate::panels::properties_content::{CurveContent, CurveWidgetOwner, ListCont
 use melyth_action_values::document::part::id::PartId;
 use melyth_action_values::document::preferences::mapping_edits::CurveMappingOwner;
 use melyth_action_values::document::preferences::profile_edits::ProfileOwner;
+use melyth_engine_session::part_modifier_facts::{ModifierFacts, PartModifierFacts};
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_interface_draw::layout_tree::CurvePoints;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_operators::editing_mesh_core::mesh_attribute_edits::mesh_attribute_reads::MeshAttributeReads;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
-use melyth_operators::session_element_core::widget_listings::curve_profile_listings;
 use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
 
 use crate::region::live_property_reading::live_property_of;
 use crate::region::path_key_quoting::quoted;
-use melyth_nodes::modifiers::gpu_subdivision::has_split_normals;
 
 pub const MODIFIER_CURVE_OWNER: &str = "modifier";
 pub const CURVE_MAPPING_PREFIX: &str = "curve_mapping.";
@@ -27,16 +25,14 @@ const HAIR_CURVES_FACT: &str = "properties_editor.object_is_hair_curves";
 const SKIN_DATA_FACT: &str = "properties_editor.object_has_skin_data";
 const RESHAPE_SOURCE_FACT: &str = "properties_editor.has_reshape_source";
 const PROJECTOR_CAMERA_FIELD: &str = "projector_has_camera";
-const CAMERA_DATA_TAB: &str = "data.camera";
 const GPU_SUBDIVISION_REFUSED_KEY: &str = "gpu_subdivision_refused";
 const GPU_SUBDIVISION_REFUSED_TEXT: &str = "Sharp edges or custom normals detected, disabling GPU subdivision";
 const FACE_COUNT_KEY: &str = "face_count";
 
-struct ShownModifier {
+struct ShownModifier<'facts> {
     index: usize,
-    struct_name: &'static str,
     path: String,
-    falloff: Option<CurveContent>,
+    facts: &'facts ModifierFacts,
 }
 
 pub fn modifier_control_id(prefix: &str, part: PartId, index: usize) -> String {
@@ -73,11 +69,10 @@ fn shown_whole(engine: &EngineSnapshot, path: &str) -> Option<i64> {
     }
 }
 
-fn profile_curve_of(engine: &EngineSnapshot, part: PartId, index: usize) -> Option<CurveContent> {
+fn profile_curve_of(part: PartId, shown: &ShownModifier<'_>) -> Option<CurveContent> {
+    let index = shown.index;
     let owner = ProfileOwner::Modifier { part: part.0, index: index as u32 };
-    let listings = curve_profile_listings(engine.project());
-    let listing = listings.iter().find(|listing| listing.owner == owner)?;
-    let profile = &listing.profile;
+    let profile = shown.facts.bevel_profile.as_ref()?;
     let [x_min, x_max, y_min, y_max] = profile.view;
 
     Some(CurveContent {
@@ -92,21 +87,32 @@ fn profile_curve_of(engine: &EngineSnapshot, part: PartId, index: usize) -> Opti
     })
 }
 
-fn gpu_subdivision_refused(engine: &EngineSnapshot, part: PartId) -> bool {
-    engine.solved_facts().draws_subdivision_on_gpu()
-        && engine.solved_facts().stack_source(part).is_some_and(|source| has_split_normals(&source))
+fn falloff_curve_of(part: PartId, shown: &ShownModifier<'_>) -> Option<CurveContent> {
+    let index = shown.index;
+    let mapping = shown.facts.falloff_curve.as_ref()?;
+
+    Some(CurveContent {
+        control_id: modifier_control_id(CURVE_MAPPING_PREFIX, part, index),
+        owner: CurveWidgetOwner::Mapping(CurveMappingOwner::Modifier { part: part.0, index: index as u32 }),
+        curves: mapping
+            .curves
+            .iter()
+            .map(|map| CurvePoints {
+                points: map.points.iter().map(|point| [point.x, point.y]).collect(),
+                selected: map.points.iter().map(|point| point.selected).collect(),
+            })
+            .collect(),
+        active_curve: mapping.active_curve,
+        view: [mapping.view.x_min, mapping.view.y_min, mapping.view.x_max, mapping.view.y_max],
+    })
 }
 
-fn add_projectors(engine: &EngineSnapshot, shown: &ShownModifier, content: &mut PropertiesContent) {
+fn add_projectors(engine: &EngineSnapshot, shown: &ShownModifier<'_>, content: &mut PropertiesContent) {
     let count = shown_whole(engine, &format!("{}.projector_count", shown.path)).unwrap_or_default().max(0);
     let names: Vec<String> = (0..count)
         .map(|place| shown_text(engine, &format!("{}.projectors[{place}].object", shown.path)).unwrap_or_default())
         .collect();
-    let has_camera = engine
-        .project()
-        .parts()
-        .iter()
-        .any(|candidate| names.contains(&candidate.name) && candidate.kind.data_tab() == CAMERA_DATA_TAB);
+    let has_camera = engine.names_a_camera(&names);
 
     content.local_values.push((format!("{}.{PROJECTOR_CAMERA_FIELD}", shown.path), ShownValue::Flag(has_camera)));
     content.add_list((
@@ -115,80 +121,47 @@ fn add_projectors(engine: &EngineSnapshot, shown: &ShownModifier, content: &mut 
     ));
 }
 
-fn add_cache_file(engine: &EngineSnapshot, shown: &ShownModifier, content: &mut PropertiesContent) {
+fn add_cache_file(engine: &EngineSnapshot, shown: &ShownModifier<'_>, content: &mut PropertiesContent) {
     let Some(name) = shown_text(engine, &format!("{}.{CACHE_FILE_KEY}", shown.path)) else { return };
-    let Some(cache_file) = engine.project().cache_files().iter().find(|found| found.name == name) else { return };
+    let Some(cache_file) = engine.cache_file_facts(&name) else { return };
 
     content.panel_roots.push((
         modifier_widget_key(shown.index, CACHE_FILE_KEY),
-        format!("cache_files[\"{}\"]", quoted(&cache_file.name)),
+        format!("cache_files[\"{}\"]", quoted(&name)),
     ));
     content.add_list((
         modifier_widget_key(shown.index, CACHE_LAYERS_KEY),
-        ListContent {
-            rows: cache_file.layers.iter().map(|layer| layer.filepath.clone()).collect(),
-            active: cache_file.active_layer.filter(|active| *active < cache_file.layers.len()),
-            arrival: None,
-        },
+        ListContent { rows: cache_file.layers.names, active: cache_file.layers.active, arrival: None },
     ));
 }
 
-fn shown_modifiers_of(engine: &EngineSnapshot, part: PartId) -> Vec<ShownModifier> {
-    let Some(found) = engine.project().parts().by_id(part) else {
-        return Vec::new();
-    };
+fn shown_modifiers_of(facts: &PartModifierFacts) -> Vec<ShownModifier<'_>> {
+    let object = format!("objects[\"{}\"]", quoted(&facts.object_name));
 
-    let object = format!("objects[\"{}\"]", quoted(&found.name));
-
-    found
+    facts
         .modifiers
         .iter()
         .enumerate()
         .map(|(index, modifier)| ShownModifier {
             index,
-            struct_name: modifier.settings.struct_name(),
             path: format!("{object}.modifiers[\"{}\"]", quoted(&modifier.name)),
-            falloff: modifier.falloff_curve.as_ref().map(|mapping| CurveContent {
-                control_id: modifier_control_id(CURVE_MAPPING_PREFIX, part, index),
-                owner: CurveWidgetOwner::Mapping(CurveMappingOwner::Modifier { part: part.0, index: index as u32 }),
-                curves: mapping
-                    .curves
-                    .iter()
-                    .map(|map| CurvePoints {
-                        points: map.points.iter().map(|point| [point.x, point.y]).collect(),
-                        selected: map.points.iter().map(|point| point.selected).collect(),
-                    })
-                    .collect(),
-                active_curve: mapping.active_curve,
-                view: [mapping.view.x_min, mapping.view.y_min, mapping.view.x_max, mapping.view.y_max],
-            }),
+            facts: modifier,
         })
         .collect()
 }
 
-fn add_object_facts(
-    engine: &EngineSnapshot,
-    part: PartId,
-    mode: ViewportMode,
-    has_skin: bool,
-    content: &mut PropertiesContent,
-) {
-    let project = engine.project();
-    let kind = project.parts().by_id(part).map(|found| &found.kind);
-    let has_reshape_source = project.selection().selected.iter().any(|selected| *selected != part);
-    let facts = [
+fn add_object_facts(facts: &PartModifierFacts, mode: ViewportMode, content: &mut PropertiesContent) {
+    let shown = [
         (EDIT_MODE_FACT, mode == ViewportMode::Edit),
-        (MESH_FACT, kind.is_some_and(|found| found.is_mesh())),
-        (HAIR_CURVES_FACT, kind.is_some_and(|found| found.is_hair_curves())),
-        (RESHAPE_SOURCE_FACT, has_reshape_source),
+        (MESH_FACT, facts.is_mesh),
+        (HAIR_CURVES_FACT, facts.is_hair_curves),
+        (RESHAPE_SOURCE_FACT, facts.has_reshape_source),
     ];
 
-    content.local_values.extend(facts.map(|(path, holds)| (path.to_owned(), ShownValue::Flag(holds))));
+    content.local_values.extend(shown.map(|(path, holds)| (path.to_owned(), ShownValue::Flag(holds))));
 
-    if has_skin {
-        let has_skin_data = engine.mesh_attribute_layers(Some(part.0)).is_some_and(|layers| layers.has_skin_data);
-
-        content.local_values.push((SKIN_DATA_FACT.to_owned(), ShownValue::Flag(has_skin_data)));
+    if facts.modifiers.iter().any(|modifier| modifier.struct_name == "SkinModifier") {
+        content.local_values.push((SKIN_DATA_FACT.to_owned(), ShownValue::Flag(facts.has_skin_data)));
     }
 }
 
@@ -200,19 +173,18 @@ pub fn add_modifier_content(
 ) {
     let Some(part) = part else { return };
 
-    let shown_modifiers = shown_modifiers_of(engine, part);
-    let has_skin = shown_modifiers.iter().any(|shown| shown.struct_name == "SkinModifier");
+    let facts = engine.part_modifier_facts(part);
 
-    add_object_facts(engine, part, mode, has_skin, content);
+    add_object_facts(&facts, mode, content);
 
-    for shown in shown_modifiers {
-        if let Some(falloff) = shown.falloff.clone() {
+    for shown in shown_modifiers_of(&facts) {
+        if let Some(falloff) = falloff_curve_of(part, &shown) {
             content.curves.push((modifier_widget_key(shown.index, FALLOFF_CURVE_KEY), falloff));
         }
 
-        match shown.struct_name {
+        match shown.facts.struct_name.as_str() {
             "BevelModifier" => {
-                if let Some(profile) = profile_curve_of(engine, part, shown.index) {
+                if let Some(profile) = profile_curve_of(part, &shown) {
                     content.curves.push((modifier_widget_key(shown.index, PROFILE_KEY), profile));
                 }
             }
@@ -224,13 +196,11 @@ pub fn add_modifier_content(
                     ));
                 }
             }
-            "SubsurfModifier" => {
-                if gpu_subdivision_refused(engine, part) {
-                    content.computed_texts.push((
-                        modifier_widget_key(shown.index, GPU_SUBDIVISION_REFUSED_KEY),
-                        GPU_SUBDIVISION_REFUSED_TEXT.to_owned(),
-                    ));
-                }
+            "SubsurfModifier" if facts.refuses_gpu_subdivision => {
+                content.computed_texts.push((
+                    modifier_widget_key(shown.index, GPU_SUBDIVISION_REFUSED_KEY),
+                    GPU_SUBDIVISION_REFUSED_TEXT.to_owned(),
+                ));
             }
             "UVProjectModifier" => add_projectors(engine, &shown, content),
             "MeshSequenceCacheModifier" => add_cache_file(engine, &shown, content),
