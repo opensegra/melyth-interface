@@ -63,6 +63,18 @@ pub struct ActionRangeFacts {
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]
+pub struct ShapeKeyFacts {
+    pub strength: f32,
+    pub slider_min: f32,
+    pub slider_max: f32,
+    pub vertex_group: String,
+    pub vertex_groups: Vec<ChoiceOption>,
+    pub relative_to: String,
+    pub keys: Vec<ChoiceOption>,
+    pub takes_values: bool,
+}
+
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct SidebarChoices {
     pub interpolation: Vec<ChoiceOption>,
     pub easing: Vec<ChoiceOption>,
@@ -89,6 +101,7 @@ pub struct SidebarFacts {
     pub driver: Option<DriverFacts>,
     pub anim_data: Option<AnimDataFacts>,
     pub slot: Option<SlotFacts>,
+    pub shape_key: Option<ShapeKeyFacts>,
     pub choices: SidebarChoices,
 }
 

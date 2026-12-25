@@ -4,13 +4,14 @@ use crate::animation_editors::melyth_animation_editors_engine::action_options;
 use crate::animation_editors::melyth_animation_editors_engine::active_curve_reference;
 use crate::animation_editors::melyth_animation_editors_engine::choices_of;
 use crate::animation_editors::melyth_animation_editors_engine::serde_name_of;
+use crate::animation_editors::shape_key_sidebar::shape_key_facts_of;
 use crate::animation_editors::sidebar_facts::{ActionRangeFacts, FieldRow, FieldShown, ModifierCard};
 use crate::animation_editors::sidebar_facts::{
     ActiveCurveFacts, ActiveKeyFacts, ActiveStripFacts, AnimDataFacts, DriverChoices, DriverFacts, DriverTargetFacts,
     DriverVariableFacts, SidebarChoices, SidebarFacts, SlotFacts,
 };
 use melyth_action_values::animation::fcurve_modifier_choices::ModifierEditing;
-use melyth_action_values::animation_core_values::animation_channels::ChannelRow;
+use melyth_action_values::animation_core_values::animation_channels::{AnimationEditorMode, ChannelRow};
 use melyth_action_values::document::id_type::IdType;
 use melyth_action_values::rigging::anim_data::AnimData;
 use melyth_action_values::rigging::anim_data::NlaStrip;
@@ -308,7 +309,12 @@ pub fn fill_curve_facts(
     }
 }
 
-pub fn sidebar_of(engine: &EngineSnapshot, kind: AnimationEditorKind, rows: &[ChannelRow]) -> SidebarFacts {
+pub fn sidebar_of(
+    engine: &EngineSnapshot,
+    kind: AnimationEditorKind,
+    mode: AnimationEditorMode,
+    rows: &[ChannelRow],
+) -> SidebarFacts {
     let mut facts = SidebarFacts { choices: sidebar_choices_of(engine), ..SidebarFacts::default() };
 
     match kind {
@@ -375,6 +381,7 @@ pub fn sidebar_of(engine: &EngineSnapshot, kind: AnimationEditorKind, rows: &[Ch
             facts.action_range =
                 animation.and_then(|animation| animation.action).and_then(|action| action_range_of(engine, action));
             facts.slot = animation.and_then(|animation| slot_facts_of(engine, animation));
+            facts.shape_key = shape_key_facts_of(engine, mode);
         }
     }
 

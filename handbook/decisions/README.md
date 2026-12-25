@@ -1873,3 +1873,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22428 | Relocate asks for the library's new file in the file browser | [app/melyth.md](app/melyth.md) |
 | D-22429 | The Clip editor has its toolbar, and the media editors show their side regions | [app/melyth.md](app/melyth.md) |
 | D-22430 | The NLA sidebar has the reference's strip panels, in tabs | [app/melyth.md](app/melyth.md) |
+| D-22431 | The Dope Sheet has the active shape key's settings in a tab | [app/melyth.md](app/melyth.md) |

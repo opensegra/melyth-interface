@@ -6,9 +6,10 @@ use melyth_interface::animation_editors::animation_edit_press::{
 
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface::animation_editors::animation_editor_kind::AnimationEditorKind;
-use melyth_interface::animation_editors::editor_property::{ActionRangeField, AnimDataField};
+use melyth_interface::animation_editors::editor_property::{ActionRangeField, AnimDataField, ShapeKeyField};
 
 use melyth_interface::animation_editors::melyth_animation_editors_edits::{AnimationCurveEdit, StripEdit};
+use melyth_interface::animation_editors::shape_key_sidebar::change_shape_key_plan;
 
 pub fn change_active_curve(
     melyth: &mut MelythEngine,
@@ -51,6 +52,12 @@ pub fn assign_action(
 
 pub fn change_anim_data(melyth: &mut MelythEngine, field: AnimDataField, shown: &ShownValue) -> Option<bool> {
     let plan = change_anim_data_plan(&melyth.engine.published_snapshot(), field, shown)?;
+
+    Some(melyth.engine.perform_press_plan(plan))
+}
+
+pub fn change_shape_key(melyth: &mut MelythEngine, field: ShapeKeyField, shown: &ShownValue) -> Option<bool> {
+    let plan = change_shape_key_plan(&melyth.engine.published_snapshot(), field, shown)?;
 
     Some(melyth.engine.perform_press_plan(plan))
 }

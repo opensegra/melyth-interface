@@ -1,10 +1,10 @@
 use crate::animation_editors::animation_editor_kind::AnimationEditorKind;
 use crate::animation_editors::animation_sidebar_tab::AnimationSidebarTab;
 use crate::animation_editors::sidebar_cards::{
-    ANIM_DATA_PANEL, CURVE_MODIFIERS_PANEL, DRIVEN_PROPERTY_PANEL, DRIVERS_PANEL, STRIP_MODIFIERS_PANEL,
-    STRIP_TAB_PANELS,
+    ANIM_DATA_PANEL, CURVE_MODIFIERS_PANEL, DRIVEN_PROPERTY_PANEL, DRIVERS_PANEL, SHAPE_KEY_PANEL,
+    STRIP_MODIFIERS_PANEL, STRIP_TAB_PANELS,
 };
-use crate::animation_editors::sidebar_tables::VIEW_PANEL;
+use crate::animation_editors::sidebar_tables::{ACTION_PANEL, ACTION_PROPERTIES_PANEL, SLOT_PANEL, VIEW_PANEL};
 use crate::panels::panel_row::PanelLayout;
 
 pub const CURVE_PANEL: &str = "GRAPH_PT_properties";
@@ -18,6 +18,8 @@ pub fn tab_of_panel(panel_id: &str) -> Option<AnimationSidebarTab> {
         DRIVEN_PROPERTY_PANEL | DRIVERS_PANEL => Some(AnimationSidebarTab::Drivers),
         ANIM_DATA_PANEL => Some(AnimationSidebarTab::EditedAction),
         CURVE_MODIFIERS_PANEL | STRIP_MODIFIERS_PANEL => Some(AnimationSidebarTab::Modifiers),
+        ACTION_PANEL | SLOT_PANEL | ACTION_PROPERTIES_PANEL => Some(AnimationSidebarTab::Action),
+        SHAPE_KEY_PANEL => Some(AnimationSidebarTab::ShapeKey),
         VIEW_PANEL => Some(AnimationSidebarTab::View),
         strip_panel if STRIP_TAB_PANELS.contains(&strip_panel) => Some(AnimationSidebarTab::Strip),
         _ => None,
@@ -41,10 +43,7 @@ pub fn shown_tabs_of(
     panels: &[PanelLayout],
     wanted: Option<AnimationSidebarTab>,
 ) -> ShownSidebarTabs {
-    let Some(opening) = AnimationSidebarTab::opening_tab_of(editor) else {
-        return ShownSidebarTabs::default();
-    };
-
+    let opening = AnimationSidebarTab::opening_tab_of(editor);
     let tabs: Vec<AnimationSidebarTab> = AnimationSidebarTab::ALL
         .into_iter()
         .filter(|tab| panels.iter().any(|panel| tab_of_panel(&panel.id) == Some(*tab)))
@@ -66,8 +65,8 @@ mod tests {
     use super::{CURVE_PANEL, KEY_PANEL, keeps_panel, shown_tabs_of};
     use crate::animation_editors::animation_editor_kind::AnimationEditorKind;
     use crate::animation_editors::animation_sidebar_tab::AnimationSidebarTab;
-    use crate::animation_editors::sidebar_cards::{CURVE_MODIFIERS_PANEL, DRIVERS_PANEL};
-    use crate::animation_editors::sidebar_tables::VIEW_PANEL;
+    use crate::animation_editors::sidebar_cards::{CURVE_MODIFIERS_PANEL, DRIVERS_PANEL, SHAPE_KEY_PANEL};
+    use crate::animation_editors::sidebar_tables::{ACTION_PANEL, SLOT_PANEL, VIEW_PANEL};
     use crate::panels::panel_row::PanelLayout;
 
     fn panel_of(id: &str) -> PanelLayout {
@@ -125,10 +124,21 @@ mod tests {
     }
 
     #[test]
-    fn the_dope_sheet_sidebar_has_no_tabs_and_keeps_every_panel() {
-        let shown = shown_tabs_of(AnimationEditorKind::DopeSheet, &graph_panels(), None);
+    fn the_dope_sheet_has_tabs_only_beside_a_shape_key() {
+        let mut panels: Vec<PanelLayout> = [ACTION_PANEL, SLOT_PANEL].into_iter().map(panel_of).collect();
+        let alone = shown_tabs_of(AnimationEditorKind::DopeSheet, &panels, None);
 
-        assert!(shown.tabs.is_empty() && !shown.draws_tab_strip());
-        assert!(keeps_panel(&shown, VIEW_PANEL));
+        assert!(!alone.draws_tab_strip() && keeps_panel(&alone, SLOT_PANEL));
+
+        panels.push(panel_of(SHAPE_KEY_PANEL));
+
+        let both = shown_tabs_of(AnimationEditorKind::DopeSheet, &panels, None);
+
+        assert_eq!(both.tabs, vec![AnimationSidebarTab::Action, AnimationSidebarTab::ShapeKey]);
+        assert!(keeps_panel(&both, ACTION_PANEL) && !keeps_panel(&both, SHAPE_KEY_PANEL));
+
+        let without_action = shown_tabs_of(AnimationEditorKind::DopeSheet, &panels[2..], None);
+
+        assert_eq!(without_action.active, Some(AnimationSidebarTab::ShapeKey));
     }
 }
