@@ -1,3 +1,32 @@
+DynamicPaintSurface.frame_end	End Frame	Simulation end frame	Int	NONE	NONE	0	1.0	1048574.0	1.0	9999.0	1.0	0	i:250
+DynamicPaintSurface.frame_substeps	Sub-Steps	Do extra frames between scene frames to ensure smooth motion	Int	NONE	NONE	0	0.0	20.0	0.0	10.0	1.0	0	i:0
+DynamicPaintSurface.use_antialiasing	Anti-Aliasing	Use 5× multisampling to smooth paint edges	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+DynamicPaintSurface.brush_influence_scale	Influence Scale	Adjust influence brush objects have on this surface	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	1.0	2	f:1.0
+DynamicPaintSurface.brush_radius_scale	Radius Scale	Adjust radius of proximity brushes or particles for this surface	Float	FACTOR	NONE	0	0.0	10.0	0.0	1.0	1.0	2	f:1.0
+DynamicPaintSurface.init_color_type	Initial Color		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NONE
+DynamicPaintSurface.init_color	Color	Initial color of the surface	Float	COLOR_GAMMA	NONE	4	0.0	3.402823466385289e38	0.0	1.0	10.0	3	fs:1.0,1.0,1.0,1.0
+DynamicPaintSurface.init_texture	Texture		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+DynamicPaintSurface.init_layername	Data Layer		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+DynamicPaintSurface.effect_ui	Effect Type		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:SPREAD
+DynamicPaintSurface.use_dry_log	Slow	Use logarithmic drying (makes high values to dry faster than low values)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+DynamicPaintSurface.use_dissolve_log	Slow	Use logarithmic dissolve (makes high values to fade faster than low values)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+DynamicPaintSurface.use_spread	Use Spread	Process spread effect (spread wet paint around surface)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+DynamicPaintSurface.spread_speed	Spread Speed	How fast spread effect moves on the canvas surface	Float	NONE	NONE	0	0.001	10.0	0.01	5.0	1.0	2	f:1.0
+DynamicPaintSurface.color_dry_threshold	Color Dry	The wetness level when colors start to shift to the background	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	1.0	2	f:1.0
+DynamicPaintSurface.color_spread_speed	Color Spread	How fast colors get mixed within wet paint	Float	NONE	NONE	0	0.0	2.0	0.0	2.0	1.0	2	f:1.0
+DynamicPaintSurface.use_drip	Use Drip	Process drip effect (drip wet paint to gravity direction)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+DynamicPaintSurface.use_shrink	Use Shrink	Process shrink effect (shrink paint areas)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+DynamicPaintSurface.shrink_speed	Shrink Speed	How fast shrink effect moves on the canvas surface	Float	NONE	NONE	0	0.001	10.0	0.01	5.0	1.0	2	f:1.0
+DynamicPaintSurface.effector_weights	Effector Weights		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+DynamicPaintSurface.drip_velocity	Velocity	How much surface velocity affects dripping	Float	NONE	NONE	0	-200.0	200.0	0.0	1.0	0.1	3	f:0.0
+DynamicPaintSurface.drip_acceleration	Acceleration	How much surface acceleration affects dripping	Float	NONE	NONE	0	-200.0	200.0	0.0	1.0	0.1	3	f:0.0
+DynamicPaintSurface.use_premultiply	Premultiply Alpha	Multiply color by alpha (recommended for Melyth input)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+DynamicPaintSurface.image_output_path	Output Path	Directory to save the textures	String	DIR_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:/var/folders/6n/tk_kfn_x3xb25l9cx2nb52q40000gn/T/melyth_qYME4k/cache_dynamicpaint
+DynamicPaintSurface.output_name_a	Output Name	Name used to save output from this surface	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:dp_paintmap
+DynamicPaintSurface.use_output_a	Use Output	Save this output layer	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+DynamicPaintSurface.output_name_b	Output Name	Name used to save output from this surface	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:dp_wetmap
+DynamicPaintSurface.use_output_b	Use Output	Save this output layer	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+DynamicPaintSurface.depth_clamp	Max Displace	Maximum level of depth intersection in object space (use 0.0 to disable)	Float	NONE	NONE	0	0.0	50.0	0.0	5.0	1.0	2	f:0.0
 DynamicPaintSurface.displace_factor	Displace Factor	Strength of displace when applied to the mesh	Float	NONE	NONE	0	-50.0	50.0	-5.0	5.0	1.0	2	f:1.0
 DynamicPaintSurface.image_fileformat	File Format		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:PNG
 DynamicPaintSurface.displace_type	Data Type		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:DISPLACE
@@ -72,6 +101,20 @@ EditBone.select	Select		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348
 EditBone.select_head	Head Select		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 EditBone.select_tail	Tail Select		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 EditBone.matrix	Edit Bone Matrix	Matrix combining location and rotation of the bone (head position, direction and roll), in armature space (does not include/support bone's length/size)	Float	MATRIX	NONE	16	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+EffectStrip.use_deinterlace	Deinterlace	Remove fields from video movies	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+EffectStrip.alpha_mode	Alpha Mode	Representation of alpha information in the RGBA pixels	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:STRAIGHT
+EffectStrip.use_flip_x	Flip X	Flip on the X axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+EffectStrip.use_flip_y	Flip Y	Flip on the Y axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+EffectStrip.use_float	Convert Float	Convert input to float data	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+EffectStrip.use_reverse_frames	Reverse Frames	Reverse frame order	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+EffectStrip.color_multiply	Multiply Colors		Float	UNSIGNED	NONE	0	0.0	20.0	0.0	20.0	10.0	3	f:1.0
+EffectStrip.multiply_alpha	Multiply Alpha	Multiply alpha along with color channels	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+EffectStrip.color_saturation	Saturation	Adjust the intensity of the input's color	Float	UNSIGNED	NONE	0	0.0	20.0	0.0	2.0	3.0	3	f:1.0
+EffectStrip.strobe	Strobe	Only display every nth frame	Float	NONE	NONE	0	1.0	30.0	1.0	30.0	10.0	3	f:0.0
+EffectStrip.transform	Transform		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+EffectStrip.crop	Crop		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+EffectStrip.use_proxy	Use Proxy	Use a preview proxy for this strip	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+EffectStrip.proxy	Proxy		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 EffectorWeights.apply_to_hair_growing	Use For Growing Hair	Use force fields when growing hair	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 EffectorWeights.collection	Effector Collection	Limit effectors to this collection	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 EffectorWeights.gravity	Gravity	Global gravity weight	Float	NONE	NONE	0	-200.0	200.0	0.0	1.0	0.1	3	f:1.0
@@ -790,6 +833,13 @@ GPencilSculptSettings.multiframe_falloff_curve	Curve	Custom curve to control fal
 GPencilSculptSettings.thickness_primitive_curve	Curve	Custom curve to control primitive thickness	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 GPencilSculptSettings.lock_axis	Lock Axis		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:VIEW
 GPencilSculptSettings.intersection_threshold	Threshold	Threshold for stroke intersections	Float	NONE	NONE	0	0.0	10.0	0.0	10.0	10.0	3	f:0.1
+GammaCrossStrip.input_count			Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+GammaCrossStrip.input_1	Input 1	First input for the effect strip	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GammaCrossStrip.input_2	Input 2	Second input for the effect strip	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GaussianBlurStrip.input_count			Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+GaussianBlurStrip.input_1	Input 1	First input for the effect strip	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GaussianBlurStrip.size_x	Size X	Size of the blur along X axis	Float	UNSIGNED	NONE	0	0.0	3.402823466385289e38	0.0	3.402823466385289e38	1.0	2	f:0.0
+GaussianBlurStrip.size_y	Size Y	Size of the blur along Y axis	Float	UNSIGNED	NONE	0	0.0	3.402823466385289e38	0.0	3.402823466385289e38	1.0	2	f:0.0
 GeometryAttributeConstraint.target	Target	Target geometry object	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 GeometryAttributeConstraint.attribute_name	Attribute Name	Name of the attribute to retrieve the transform from	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
 GeometryAttributeConstraint.domain	Domain Type	Attribute domain	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:POINT
@@ -828,53 +878,3 @@ GeometryNodeTree.is_type_grease_pencil	Grease Pencil	The node group is used for 
 GeometryNodeTree.show_modifier_manage_panel	Show Manage Panel	Turn on the option to display the manage panel when creating a modifier	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
 Gizmo.properties	Properties		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 Gizmo.mel_idname	mel_idname		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-Gizmo.group		Gizmo group this gizmo is a member of	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Gizmo.color	color		Float	COLOR_GAMMA	NONE	3	0.0	3.402823466385289e38	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-Gizmo.alpha	Alpha		Float	NONE	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
-Gizmo.color_highlight	color_highlight		Float	COLOR_GAMMA	NONE	3	0.0	3.402823466385289e38	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-Gizmo.alpha_highlight	Alpha		Float	NONE	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
-Gizmo.matrix_space	Space Matrix		Float	MATRIX	NONE	16	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-Gizmo.matrix_basis	Basis Matrix		Float	MATRIX	NONE	16	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-Gizmo.matrix_offset	Offset Matrix		Float	MATRIX	NONE	16	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-Gizmo.matrix_world	Final World Matrix		Float	MATRIX	NONE	16	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-Gizmo.scale_basis	Scale Basis		Float	NONE	NONE	0	0.0	3.402823466385289e38	0.0	3.402823466385289e38	10.0	3	f:0.0
-Gizmo.line_width	Line Width		Float	PIXEL	NONE	0	0.0	3.402823466385289e38	0.0	3.402823466385289e38	10.0	3	f:0.0
-Gizmo.select_bias	Select Bias	Depth bias used for selection	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-3.402823466385289e38	3.402823466385289e38	10.0	3	f:0.0
-Gizmo.hide	Hide		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Gizmo.hide_select	Hide Select		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Gizmo.hide_keymap	Hide Keymap	Ignore the key-map for this gizmo	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Gizmo.use_grab_cursor	Grab Cursor		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Gizmo.use_draw_hover	Show Hover		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Gizmo.use_draw_modal	Show Active	Show while dragging	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Gizmo.use_draw_value	Show Value	Show an indicator for the current value while dragging	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Gizmo.use_draw_offset_scale	Scale Offset	Scale the offset matrix (use to apply screen-space offset)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Gizmo.use_draw_scale	Scale	Use scale when calculating the matrix	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
-Gizmo.use_select_background	Select Background	Don't write into the depth buffer	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Gizmo.use_operator_tool_properties	Tool Property Init	Merge active tool properties on activation (does not overwrite existing)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Gizmo.use_event_handle_all	Handle All Events	When highlighted, do not pass events through to be handled by other keymaps	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Gizmo.use_tooltip	Use Tooltip	Use tooltips when hovering over this gizmo	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
-Gizmo.use_undo	Use Undo	Push an undo step after each use of the gizmo	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Gizmo.is_highlight	Highlight		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Gizmo.is_modal	Highlight		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Gizmo.select	Select		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-GizmoGroup.mel_idname	mel_idname		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-GizmoGroup.mel_label	mel_label		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-GizmoGroup.mel_space_type	Space Type	The space where the panel is going to be used in	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:EMPTY
-GizmoGroup.mel_region_type	Region Type	The region where the panel is going to be used in	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:WINDOW
-GizmoGroup.mel_owner_id	mel_owner_id		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-GizmoGroup.mel_options	Options	Options for this operator type	EnumFlags	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	flags:
-GizmoGroup.name	Name		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-GizmoGroup.gizmos	Gizmos	List of gizmos in the Gizmo Map	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-GpPaint.color_mode	Mode	Paint Mode	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:MATERIAL
-GreasePencil.attributes	Attributes	Geometry attributes	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-GreasePencil.color_attributes	Color Attributes	Geometry color attributes	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-GreasePencil.animation_data	Animation Data	Animation data for this data-block	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-GreasePencil.materials	Materials		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-GreasePencil.layers	Layers	Grease Pencil layers	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-GreasePencil.layer_groups	Layer Groups	Grease Pencil layer groups	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-GreasePencil.root_nodes	Root Nodes	The root nodes of the layer tree. Ordered by stack order, meaning the first node is the bottom most node in the layer tree.	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-GreasePencil.use_autolock_layers	Auto-Lock Layers	Automatically lock all layers except the active one to avoid accidental changes	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-GreasePencil.stroke_depth_order	Stroke Depth Order	Defines how the strokes are ordered in 3D space (for objects not displayed 'In Front')	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:2D
-GreasePencil.ghost_before_range	Frames Before	Maximum number of frames to show before current frame (0 = don't show any frames before current)	Int	NONE	NONE	0	0.0	120.0	0.0	120.0	1.0	0	i:1
-GreasePencil.ghost_after_range	Frames After	Maximum number of frames to show after current frame (0 = don't show any frames after current)	Int	NONE	NONE	0	0.0	120.0	0.0	120.0	1.0	0	i:1
-GreasePencil.use_ghost_custom_colors	Use Custom Ghost Colors	Use custom colors for ghost frames	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0

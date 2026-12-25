@@ -874,68 +874,75 @@ node	body	0			operator	template.metadata	Metadata
 panel	sidebar.sequencer.tool	SEQUENCER_PT_active_tool	Active Tool		0	0		
 node	body	0			operator	template.icon	Icon		
 panel	sidebar.sequencer.proxy	SEQUENCER_PT_proxy_settings	Proxy Settings		0	0	when SpaceSequenceEditor.view_type == "SEQUENCER" && context.sequencer_scene && Scene.sequence_editor || SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW" && context.sequencer_scene && Scene.sequence_editor	
-node	body	0			property	property.proxy_storage		Storage	choice	Per Strip	#159
-node	body	0			property	property.proxy_dir		Directory	text		#159
-node	body	0			operator	sequencer.enable_proxies	Set Selected Strip Proxies		#159
-node	body	0			operator	sequencer.rebuild_proxy	Rebuild Proxy		#159
+node	body	0			property	property.proxy_storage	SequenceEditor.proxy_storage	Storage	choice	Per Strip	
+node	body	0	when SequenceEditor.proxy_storage == "PROJECT"		property	property.proxy_dir	SequenceEditor.proxy_dir	Directory	text		
+node	body	0			operator	sequencer.enable_proxies	Set Selected Strip Proxies		
+node	body	0			operator	sequencer.rebuild_proxy	Rebuild Proxy		
 panel	sidebar.sequencer.proxy	SEQUENCER_PT_strip_proxy	Strip Proxy		0	0	when SpaceSequenceEditor.view_type == "SEQUENCER" && context.sequencer_scene && Scene.sequence_editor && context.active_strip && Strip.type == "MOVIE" || SpaceSequenceEditor.view_type == "SEQUENCER" && context.sequencer_scene && Scene.sequence_editor && context.active_strip && Strip.type == "IMAGE" || SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW" && context.sequencer_scene && Scene.sequence_editor && context.active_strip && Strip.type == "MOVIE" || SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW" && context.sequencer_scene && Scene.sequence_editor && context.active_strip && Strip.type == "IMAGE"	
-node	body	0			property	property.use_proxy		Use Proxy	toggle	0	#159
-node	body	0			property	property.use_proxy_custom_directory		Directory	toggle	0	#159
-node	body	0			property	property.directory		Directory	text		#159
-node	body	0			property	property.use_proxy_custom_file		File	toggle	0	#159
-node	body	0			property	property.filepath		Path	text	/tmp/	#159
-node	body	0			property	property.build_25		25%	toggle	1	#159
-node	body	0			property	property.build_50		50%	toggle	0	#159
-node	body	0			property	property.build_75		75%	toggle	0	#159
-node	body	0			property	property.build_100		100%	toggle	0	#159
-node	body	0			property	property.use_overwrite		Overwrite	toggle	1	#159
-node	body	0			property	property.quality		Quality	number	90%	#159
+node	header	0			property	property.use_proxy	MovieStrip.use_proxy		toggle	0	
+node	body	0	when MovieStrip.use_proxy && SequenceEditor.proxy_storage == "PER_STRIP"		column	0	Custom Proxy
+node	body	1			property	property.use_proxy_custom_directory	StripProxy.use_proxy_custom_directory	Directory	toggle	0	
+node	body	1	when StripProxy.use_proxy_custom_directory && !StripProxy.use_proxy_custom_file		property	property.directory	StripProxy.directory	Directory	text		
+node	body	1			property	property.use_proxy_custom_file	StripProxy.use_proxy_custom_file	File	toggle	0	
+node	body	1	when StripProxy.use_proxy_custom_file		property	property.filepath	StripProxy.filepath	Path	text		
+node	body	0	when MovieStrip.use_proxy		column	1	Resolutions
+node	body	1			row	1
+node	body	2			property	property.build_25	StripProxy.build_25	25%	toggle	0	
+node	body	2			property	property.build_50	StripProxy.build_50	50%	toggle	0	
+node	body	2			property	property.build_75	StripProxy.build_75	75%	toggle	0	
+node	body	2			property	property.build_100	StripProxy.build_100	100%	toggle	0	
+node	body	0	when MovieStrip.use_proxy		property	property.use_overwrite	StripProxy.use_overwrite	Overwrite	toggle	1	
+node	body	0	when MovieStrip.use_proxy		property	property.quality	StripProxy.quality	Quality	number	50%	
 panel	sidebar.sequencer.cache	SEQUENCER_PT_cache_settings	Cache Settings		0	0	when SpaceSequenceEditor.view_type == "SEQUENCER" && context.sequencer_scene && Scene.sequence_editor || SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW" && context.sequencer_scene && Scene.sequence_editor	
-node	body	0			property	property.use_prefetch		Prefetch Frames	toggle	0	#159
-node	body	0			property	property.use_cache_raw		Raw	toggle	0	#159
-node	body	0			property	property.use_cache_final		Final	toggle	0	#159
+node	body	0			property	property.use_prefetch	SequenceEditor.use_prefetch	Prefetch Frames	toggle	0	
+node	body	0			column	1	Cache
+node	body	1			property	property.use_cache_raw	SequenceEditor.use_cache_raw	Raw	toggle	0	
+node	body	1			property	property.use_cache_final	SequenceEditor.use_cache_final	Final	toggle	1	
 panel	sidebar.sequencer.cache	SEQUENCER_PT_cache_view_settings	Display	SEQUENCER_PT_cache_settings	0	0	when SpaceSequenceEditor.view_type == "SEQUENCER" && context.sequencer_scene && Scene.sequence_editor || SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW" && context.sequencer_scene && Scene.sequence_editor	
-node	body	0			property	property.show_cache		Show Cache	toggle	0	#159
-node	body	0			property	property.show_cache_raw		Raw	toggle	0	#159
-node	body	0			property	property.show_cache_final_out		Final	toggle	0	#159
-node	body	0			label	Current Cache Size
-node	body	0			label	Raw
-node	body	0			label	Final
+node	header	0			property	property.show_cache			toggle	0	#159
+node	body	0			column	1	Cache
+node	body	1			property	property.show_cache_raw		Raw	toggle	0	#159
+node	body	1			property	property.show_cache_final_out		Final	toggle	0	#159
 panel	sidebar.sequencer.view	SEQUENCER_PT_preview	Scene Strip Display		1	0	when SpaceSequenceEditor.view_type == "PREVIEW" && context.sequencer_scene || SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW" && context.sequencer_scene	
 node	body	0			property	property.sequencer_gl_preview		Shading	choice	Solid	#159
 node	body	0			property	property.use_sequencer_override_scene_strip		Override Render Settings	toggle	0	#159
 panel	sidebar.sequencer.view	SEQUENCER_PT_view	View Settings		0	0	when SpaceSequenceEditor.view_type == "PREVIEW" || SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW"	
-node	body	0			property	property.proxy_render_size	SpaceSequenceEditor.proxy_render_size	Proxy Render Size	choice	Scene size	#2300
-node	body	0			property	property.use_proxies	SpaceSequenceEditor.use_proxies	Use Proxies	toggle	0	#159
-node	body	0			property	property.display_channel	SpaceSequenceEditor.display_channel	Channel	number	0	#159
-node	body	0			property	property.show_overexposed	SpaceSequenceEditor.show_overexposed	Show Overexposed	number	0	#159
-node	body	0			property	property.show_missing_media		Show Missing Media	toggle	0	#159
+node	body	0			property	property.proxy_render_size	SpaceSequenceEditor.proxy_render_size	Proxy Render Size	choice	Scene size	
+node	body	0			enabled	SpaceSequenceEditor.proxy_render_size != "NONE" && SpaceSequenceEditor.proxy_render_size != "SCENE"
+node	body	1			property	property.use_proxies	SpaceSequenceEditor.use_proxies	Use Proxies	toggle	0	
+node	body	0			property	property.display_channel	SpaceSequenceEditor.display_channel	Channel	number	0	
+node	body	0	when SpaceSequenceEditor.display_mode == "IMAGE"		property	property.show_overexposed	SpaceSequenceEditor.show_overexposed	Show Overexposed	number	0	
+node	body	0	when Scene.sequence_editor		property	property.show_missing_media	SequenceEditor.show_missing_media	Show Missing Media	toggle	0	
 panel	sidebar.sequencer.view	SEQUENCER_PT_view_cursor	2D Cursor		0	0	when SpaceSequenceEditor.view_type == "PREVIEW" || SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW"	
-node	body	0			property	property.cursor_location	SpaceSequenceEditor.cursor_location	Location	number	0.000|0.000	#159
+node	body	0			property	property.cursor_location	SpaceSequenceEditor.cursor_location	Location	number	0.000|0.000	
 panel	sidebar.sequencer.view	SEQUENCER_PT_frame_overlay	Frame Overlay		1	0	when context.sequencer_scene && Scene.sequence_editor && SpaceSequenceEditor.view_type == "PREVIEW" || context.sequencer_scene && Scene.sequence_editor && SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW"	
-node	body	0			property	property.show_overlay_frame		Show Overlay	toggle	0	#159
-node	body	0			operator	sequencer.view_ghost_border	Set Overlay Region		#159
-node	body	0			property	property.overlay_frame		Frame Offset	number	0	#159
-node	body	0			property	property.overlay_frame_type	SpaceSequenceEditor.overlay_frame_type	Overlay Type	choice	Rectangle	#159
-node	body	0			property	property.use_overlay_frame_lock		Overlay Lock	toggle	0	#159
+node	header	0			property	property.show_overlay_frame	SequenceEditor.show_overlay_frame		toggle	0	
+node	body	0			active	SequenceEditor.show_overlay_frame
+node	body	1			operator	sequencer.view_ghost_border	Set Overlay Region		
+node	body	1			property	property.overlay_frame	SequenceEditor.overlay_frame	Frame Offset	number	0	
+node	body	1			property	property.overlay_frame_type	SpaceSequenceEditor.overlay_frame_type	Overlay Type	choice	Rectangle	
+node	body	1			property	property.use_overlay_frame_lock	SequenceEditor.use_overlay_frame_lock	Overlay Lock	toggle	0	
 panel	sidebar.sequencer.view	SEQUENCER_PT_view_safe_areas	Safe Areas		1	0	when SpaceSequenceEditor.view_type == "PREVIEW" && SpaceSequenceEditor.display_mode == "IMAGE" && context.sequencer_scene || SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW" && SpaceSequenceEditor.display_mode == "IMAGE" && context.sequencer_scene	
-node	body	0			property	property.show_safe_areas		Show Safe Areas	toggle	0	#159
-node	body	0			property	property.title		Title Safe Margins	number	0.100|0.050	#159
-node	body	0			property	property.action		Action	reference	None	#159
+node	header	0			property	property.show_safe_areas	SequencerPreviewOverlay.show_safe_areas		toggle	0	
+node	body	0			active	SequencerPreviewOverlay.show_safe_areas
+node	body	1			property	property.title	DisplaySafeAreas.title	Title Safe Margins	number	0.100|0.050	
+node	body	1			property	property.action	DisplaySafeAreas.action	Action Safe Margins	number	0.035|0.035	
 panel	sidebar.sequencer.view	SEQUENCER_PT_view_safe_areas_center_cut	Center-Cut Safe Areas	SEQUENCER_PT_view_safe_areas	1	0	when SpaceSequenceEditor.view_type == "PREVIEW" && context.sequencer_scene || SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW" && context.sequencer_scene	
-node	body	0			property	property.show_safe_center		Show Center-Cut Safe Areas	toggle	0	#159
-node	body	0			property	property.title_center		Center Title Safe Margins	number	0.175|0.050	#159
-node	body	0			property	property.action_center		Center Action Safe Margins	number	0.150|0.050	#159
+node	header	0			active	SequencerPreviewOverlay.show_safe_areas
+node	header	1			property	property.show_safe_center	SequencerPreviewOverlay.show_safe_center		toggle	0	
+node	body	0			active	SequencerPreviewOverlay.show_safe_areas && SequencerPreviewOverlay.show_safe_center
+node	body	1			property	property.title_center	DisplaySafeAreas.title_center	Center Title Safe Margins	number	0.175|0.050	
+node	body	1			property	property.action_center	DisplaySafeAreas.action_center	Center Action Safe Margins	number	0.150|0.050	
 panel	sidebar.sequencer.view	SEQUENCER_PT_view_composition_guides	Composition Guides		1	0	when SpaceSequenceEditor.view_type == "PREVIEW" && SpaceSequenceEditor.display_mode == "IMAGE" && context.sequencer_scene || SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW" && SpaceSequenceEditor.display_mode == "IMAGE" && context.sequencer_scene	
-node	body	0			property	property.show_composition_thirds		Thirds	toggle	0	#159
-node	body	0			property	property.show_composition_center		Center	toggle	0	#159
-node	body	0			property	property.show_composition_center_diagonal		Diagonal	toggle	0	#159
-node	body	0			property	property.show_composition_golden		Ratio	toggle	0	#159
-node	body	0			property	property.show_composition_golden_tria_a		Triangle A	toggle	0	#159
-node	body	0			property	property.show_composition_golden_tria_b		Triangle B	toggle	0	#159
-node	body	0			property	property.show_composition_harmony_tri_a		Triangle A	toggle	0	#159
-node	body	0			property	property.show_composition_harmony_tri_b		Triangle B	toggle	0	#159
-node	body	0			property	property.composition_guide_color		Color	number	0.500|0.500|0.500|1.000	#159
+node	body	0			property	property.show_composition_thirds	SequencerPreviewOverlay.show_composition_thirds	Thirds	toggle	0	
+node	body	0			property	property.show_composition_center	SequencerPreviewOverlay.show_composition_center	Center	toggle	0	
+node	body	0			property	property.show_composition_center_diagonal	SequencerPreviewOverlay.show_composition_center_diagonal	Diagonal	toggle	0	
+node	body	0			property	property.show_composition_golden	SequencerPreviewOverlay.show_composition_golden	Ratio	toggle	0	
+node	body	0			property	property.show_composition_golden_tria_a	SequencerPreviewOverlay.show_composition_golden_tria_a	Triangle A	toggle	0	
+node	body	0			property	property.show_composition_golden_tria_b	SequencerPreviewOverlay.show_composition_golden_tria_b	Triangle B	toggle	0	
+node	body	0			property	property.show_composition_harmony_tri_a	SequencerPreviewOverlay.show_composition_harmony_tri_a	Triangle A	toggle	0	
+node	body	0			property	property.show_composition_harmony_tri_b	SequencerPreviewOverlay.show_composition_harmony_tri_b	Triangle B	toggle	0	
+node	body	0			property	property.composition_guide_color	SequencerPreviewOverlay.composition_guide_color	Color	number	0.500|0.500|0.500|1.000	
 panel	sidebar.sequencer.view	SEQUENCER_PT_annotation	Annotations		1	0	when SpaceSequenceEditor.view_type == "PREVIEW" || SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW"	
 node	header	0	when Space.type != "VIEW_3D" && Space.type != "TOPBAR" && Space.type != "SEQUENCE_EDITOR" && Space.type != "IMAGE_EDITOR" && Space.type != "NODE_EDITOR" && Space.type != "PROPERTIES"		property	property.show_annotation	SpaceClipEditor.show_annotation		toggle	1	
 node	body	0	when Space.type == "CLIP_EDITOR"		property	property.annotation_source	SpaceClipEditor.annotation_source	Annotation Source	expanded	Clip	

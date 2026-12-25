@@ -1,5 +1,5 @@
 use crate::media_editors::media_editor_kind::MediaEditorKind;
-use crate::media_editors::media_editor_snapshot::{SequencerStrip, SidebarTab};
+use crate::media_editors::media_editor_snapshot::SidebarTab;
 use melyth_action_values::sequencer::strip::view::{PreviewDisplayMode, SequencerViewType};
 use melyth_action_values::video_editing::clip_editor_kinds::{ClipEditorMode, ClipEditorViewType};
 use melyth_engine_session::metadata_picture::MetadataPicture;
@@ -47,13 +47,11 @@ pub fn shows_the_sequencer_picture(view_type: SequencerViewType, display_mode: P
     view_type.shows_preview() && display_mode == PreviewDisplayMode::Image
 }
 
-pub fn sequencer_sidebar_tabs(strips: &[SequencerStrip], shows_picture: bool) -> Vec<SidebarTab> {
-    let has_active_strip = strips.iter().any(|strip| strip.active);
-
+pub fn sequencer_sidebar_tabs(edits_strips: bool, shows_picture: bool) -> Vec<SidebarTab> {
     tabs_of(&[
         (SEQUENCER_TOOL_TAB, true),
-        (SEQUENCER_PROXY_TAB, has_active_strip),
-        (SEQUENCER_CACHE_TAB, has_active_strip),
+        (SEQUENCER_PROXY_TAB, edits_strips),
+        (SEQUENCER_CACHE_TAB, edits_strips),
         (SEQUENCER_VIEW_TAB, true),
         (SEQUENCER_METADATA_TAB, shows_picture),
     ])

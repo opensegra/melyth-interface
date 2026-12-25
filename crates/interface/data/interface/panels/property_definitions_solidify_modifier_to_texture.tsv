@@ -1,3 +1,71 @@
+SolidifyModifier.use_thickness_angle_clamp	Angle Clamp	Clamp thickness based on angles	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SolidifyModifier.thickness_vertex_group	Vertex Group Factor	Thickness factor to use for zero vertex group influence	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	0.1	3	f:0.0
+SolidifyModifier.offset	Offset	Offset the thickness from the center	Float	FACTOR	NONE	0	-3.402823466385289e38	3.402823466385289e38	-1.0	1.0	0.1	4	f:-1.0
+SolidifyModifier.edge_crease_inner	Inner Crease	Assign a crease to inner edges	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	0.1	3	f:0.0
+SolidifyModifier.edge_crease_outer	Outer Crease	Assign a crease to outer edges	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	0.1	3	f:0.0
+SolidifyModifier.edge_crease_rim	Rim Crease	Assign a crease to the edges making up the rim	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	0.1	3	f:0.0
+SolidifyModifier.material_offset	Material Offset	Offset material index of generated faces	Int	NONE	NONE	0	-32768.0	32767.0	-32768.0	32767.0	1.0	0	i:0
+SolidifyModifier.material_offset_rim	Rim Material Offset	Offset material index of generated rim faces	Int	NONE	NONE	0	-32768.0	32767.0	-32768.0	32767.0	1.0	0	i:0
+SolidifyModifier.vertex_group	Vertex Group	Vertex group name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+SolidifyModifier.shell_vertex_group	Shell Vertex Group	Vertex group that the generated shell geometry will be weighted to	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+SolidifyModifier.rim_vertex_group	Rim Vertex Group	Vertex group that the generated rim geometry will be weighted to	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+SolidifyModifier.use_rim	Fill Rim	Create edge loops between the inner and outer surfaces on face edges (slow, disable when not needed)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+SolidifyModifier.use_even_offset	Even Thickness	Maintain thickness by adjusting for sharp corners (slow, disable when not needed)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SolidifyModifier.use_quality_normals	High Quality Normals	Calculate normals which result in more even thickness (slow, disable when not needed)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SolidifyModifier.invert_vertex_group	Vertex Group Invert	Invert the vertex group influence	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SolidifyModifier.use_flat_faces	Flat Faces	Make faces use the minimal vertex weight assigned to their vertices (ensures new faces remain parallel to their original ones, slow, disable when not needed)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SolidifyModifier.use_flip_normals	Flip Normals	Invert the face direction	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SolidifyModifier.use_rim_only	Only Rim	Only add the rim to the original data	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SolidifyModifier.nonmanifold_thickness_mode	Thickness Mode	Selects the used thickness algorithm	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:CONSTRAINTS
+SolidifyModifier.nonmanifold_boundary_mode	Boundary Shape	Selects the boundary adjustment algorithm	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NONE
+SolidifyModifier.nonmanifold_merge_threshold	Merge Threshold	Distance within which degenerated geometry is merged	Float	DISTANCE	LENGTH	0	0.0	1.0	0.0	1.0	0.01	4	f:0.0001
+SolidifyModifier.bevel_convex	Bevel Convex	Edge bevel weight to be added to outside edges	Float	NONE	NONE	0	-1.0	1.0	-1.0	1.0	0.1	3	f:0.0
+Sound.filepath	File Path	Sound sample file used by this Sound data-block	String	FILE_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Sound.packed_file	Packed File		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Sound.use_memory_cache	Caching	The sound file is decoded and loaded into RAM	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Sound.use_mono	Mono	If the file contains multiple audio channels they are rendered to a single one	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Sound.samplerate	Sample Rate	Sample rate of the audio in Hz	Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+Sound.channels	Audio channels	Definition of audio channels	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:INVALID
+SoundEqualizerModifier.graphics	Graphical definition equalization	Graphical definition equalization	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+SoundStrip.sound	Sound	Sound data-block used by this strip	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+SoundStrip.volume	Volume	Playback volume of the sound	Float	NONE	NONE	0	0.0	100.0	0.0	100.0	10.0	3	f:1.0
+SoundStrip.pan	Pan	Playback panning of the sound (only for Mono sources)	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-2.0	2.0	1.0	2	f:0.0
+SoundStrip.sound_offset	Sound Offset	Subframe offset of the sound source start expressed in seconds	Float	TIME_ABSOLUTE	TIME_ABSOLUTE	0	-3.402823466385289e38	3.402823466385289e38	-3.402823466385289e38	3.402823466385289e38	1.0	3	f:0.0
+SoundStrip.show_waveform	Display Waveform	Display the audio waveform inside the strip	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SoundStrip.pitch_correction	Preserve Pitch	Maintain the original pitch of the audio when changing playback speed	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SoundStrip.retiming_keys	Retiming Keys		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+SoundStrip.animation_offset_start	Animation Start Offset	Animation start offset (trim start)	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+SoundStrip.content_trim_start	Content Trim Start	Number of frames to ignore from the start of the underlying source. The source content is trimmed, and previous frames are turned into holds	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+SoundStrip.animation_offset_end	Animation End Offset	Animation end offset (trim end)	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+SoundStrip.content_trim_end	Content Trim End	Number of frames to ignore from the end of the underlying source. The source content is trimmed, and future frames are turned into holds	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+Space.type	Type	Space data type	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:EMPTY
+Space.show_locked_time	Sync Visible Range	Synchronize the visible timeline range with other time-based editors	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Space.show_region_header	Header		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceClipEditor.show_region_toolbar	Toolbar		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceClipEditor.show_region_channels	Channels		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceClipEditor.show_region_ui	Sidebar		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceClipEditor.show_region_hud	Adjust Last Operation		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceClipEditor.clip	Movie Clip	Movie clip displayed and edited in this space	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+SpaceClipEditor.clip_user	Movie Clip User	Parameters defining which frame of the movie clip is displayed	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+SpaceClipEditor.mask	Mask	Mask displayed and edited in this space	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+SpaceClipEditor.mask_display_type	Edge Display Type	Display type for mask splines	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:OUTLINE
+SpaceClipEditor.show_mask_spline	Show Mask Spline		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+SpaceClipEditor.show_mask_overlay	Show Mask Overlay		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceClipEditor.mask_overlay_mode	Overlay Mode	Overlay mode of rasterized mask	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ALPHACHANNEL
+SpaceClipEditor.blend_factor	Blending Factor	Overlay blending factor of rasterized mask	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	0.1	1	f:0.7
+SpaceClipEditor.mode	Mode	Editing context being displayed	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:TRACKING
+SpaceClipEditor.view	View	Type of the clip editor view	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:CLIP
+SpaceClipEditor.show_marker_pattern	Show Marker Pattern	Show pattern boundbox for markers	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+SpaceClipEditor.show_marker_search	Show Marker Search	Show search boundbox for markers	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceClipEditor.lock_selection	Lock to Selection	Lock viewport to selected markers during playback	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceClipEditor.lock_time_cursor	Lock to Time Cursor	Lock curves view to time cursor during playback and tracking	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceClipEditor.show_track_path	Show Track Path	Show path of how track moves	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+SpaceClipEditor.path_length	Path Length	Length of displaying path, in frames	Int	NONE	NONE	0	0.0	2147483647.0	0.0	2147483647.0	1.0	0	i:20
+SpaceClipEditor.show_tiny_markers	Show Tiny Markers	Show markers in a more compact manner	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceClipEditor.show_bundles	Show Bundles	Show projection of 3D markers into footage	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceClipEditor.use_mute_footage	Mute Footage	Mute footage and show black background instead	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceClipEditor.show_disabled	Show Disabled	Show disabled tracks from the footage	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+SpaceClipEditor.show_metadata	Show Metadata	Show metadata of clip	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 SpaceClipEditor.scopes	Scopes	Scopes to visualize movie clip statistics	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 SpaceClipEditor.show_names	Show Names	Show track names and status	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 SpaceClipEditor.show_grid	Show Grid	Show grid showing lens distortion	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
@@ -439,6 +507,13 @@ Speaker.cone_volume_outer	Outer Cone Volume	Volume outside the outer cone	Float	
 Speaker.volume	Volume	How loud the sound is	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:1.0
 Speaker.pitch	Pitch	Playback pitch of the sound	Float	NONE	NONE	0	0.1	10.0	0.1	10.0	10.0	3	f:1.0
 Speaker.animation_data	Animation Data	Animation data for this data-block	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+SpeedControlStrip.input_count			Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+SpeedControlStrip.input_1	Input 1	First input for the effect strip	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+SpeedControlStrip.speed_control	Speed Control	Speed control method	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:STRETCH
+SpeedControlStrip.speed_factor	Multiply Factor	Multiply the current speed of the strip with this number or remap current frame to this frame	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+SpeedControlStrip.speed_frame_number	Frame Number	Frame number of input strip	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	0.0	1048574.0	1.0	2	f:0.0
+SpeedControlStrip.speed_length	Length	Percentage of input strip length	Float	PERCENTAGE	NONE	0	-3.402823466385289e38	3.402823466385289e38	0.0	100.0	1.0	2	f:0.0
+SpeedControlStrip.use_frame_interpolate	Frame Interpolation	Do crossfade blending between current and next frame	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 Spline.points	Points	Collection of points that make up this poly or nurbs spline	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 Spline.bezier_points	Bézier Points	Collection of points for Bézier curves only	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 Spline.tilt_interpolation	Tilt Interpolation	The type of tilt interpolation for 3D, Bézier curves	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LINEAR
@@ -670,6 +745,9 @@ SubsurfModifier.adaptive_pixel_size	Pixel Size	Target polygon pixel size for ada
 SubsurfModifier.adaptive_object_edge_length	Edge Length	Target object space edge length for adaptive subdivision	Float	DISTANCE	LENGTH	0	0.0001	1000.0	0.001	1000.0	10.0	3	f:0.01
 SubsurfModifier.open_adaptive_subdivision_panel	open_adaptive_subdivision_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 SubsurfModifier.open_advanced_panel	open_advanced_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SubtractStrip.input_count			Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+SubtractStrip.input_1	Input 1	First input for the effect strip	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+SubtractStrip.input_2	Input 2	Second input for the effect strip	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 SunLight.angle	Angle	Angular diameter of the Sun as seen from the Earth	Float	ANGLE	ROTATION	0	0.0	3.141592653589793	0.0	3.141592653589793	10.0	3	f:0.009180432
 SunLight.energy	Strength	Sunlight strength in watts per meter squared (W/m²)	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	0.0	10.0	1.0	3	f:10.0
 SunLight.shadow_buffer_clip_start	Shadow Buffer Clip Start	Shadow map clip start, below which objects will not generate shadows	Float	DISTANCE	LENGTH	0	1e-6	3.402823466385289e38	0.001	3.402823466385289e38	10.0	3	f:0.05
@@ -759,6 +837,33 @@ TextCurve.is_select_underline	Selected Underline	Whether the selected text is un
 TextCurve.is_select_smallcaps	Selected Small Caps	Whether the selected text is small caps	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 TextCurve.has_selection	Text Selected	Whether there is any text selected	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 TextLine.body	Line	Text in the line	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+TextStrip.input_count			Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+TextStrip.font	Font	Font of the text. Falls back to the UI font by default.	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+TextStrip.font_size	Size	Size of the text	Float	UNSIGNED	NONE	0	0.0	2000.0	0.0	2000.0	10.0	1	f:0.0
+TextStrip.space_line	Line Spacing	Distance between lines of text in proportion to text size	Float	UNSIGNED	NONE	0	0.0	50.0	0.0	10.0	1.0	1	f:1.0
+TextStrip.abs_space_line	Absolute Line Spacing	Distance between lines of text in pixels	Float	PIXEL	NONE	0	0.0	5000.0	0.0	500.0	50.0	1	f:1.0
+TextStrip.use_absolute_line_spacing	Absolute Line Spacing	Define spacing using pixel values instead of relative scaling based on font size	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+TextStrip.color	Color	Text color	Float	COLOR_GAMMA	NONE	4	0.0	3.402823466385289e38	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
+TextStrip.shadow_color	Shadow Color		Float	COLOR_GAMMA	NONE	4	0.0	3.402823466385289e38	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
+TextStrip.shadow_angle	Shadow Angle		Float	ANGLE	ROTATION	0	0.0	6.283185307179586	0.0	6.283185307179586	10.0	3	f:1.134464
+TextStrip.shadow_offset	Shadow Offset		Float	UNSIGNED	NONE	0	0.0	1.0	0.0	1.0	1.0	2	f:0.04
+TextStrip.shadow_blur	Shadow Blur		Float	UNSIGNED	NONE	0	0.0	1.0	0.0	1.0	1.0	2	f:0.0
+TextStrip.outline_color	Outline Color		Float	COLOR_GAMMA	NONE	4	0.0	3.402823466385289e38	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
+TextStrip.outline_width	Outline Width		Float	UNSIGNED	NONE	0	0.0	1.0	0.0	1.0	1.0	2	f:0.05
+TextStrip.box_color	Box Color		Float	COLOR_GAMMA	NONE	4	0.0	3.402823466385289e38	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
+TextStrip.location	Location	Location of the text	Float	XYZ	NONE	2	-3.402823466385289e38	3.402823466385289e38	-10.0	10.0	1.0	2	fs:0.0,0.0
+TextStrip.wrap_width	Wrap Width	Word wrap width as factor, zero disables	Float	NONE	NONE	0	0.0	3.402823466385289e38	0.0	1.0	1.0	2	f:0.0
+TextStrip.box_margin	Box Margin	Box margin as factor of image width	Float	NONE	NONE	0	0.0	1.0	0.0	1.0	1.0	3	f:0.01
+TextStrip.box_roundness	Box Roundness	Box corner radius as a factor of box height	Float	NONE	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+TextStrip.alignment_x	Align X	Horizontal text alignment	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LEFT
+TextStrip.anchor_x	Anchor X	Horizontal position of the text box relative to Location	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LEFT
+TextStrip.anchor_y	Anchor Y	Vertical position of the text box relative to Location	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:TOP
+TextStrip.text	Text	Text that will be displayed	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+TextStrip.use_shadow	Shadow	Display shadow behind text	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+TextStrip.use_outline	Outline	Display outline around text	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+TextStrip.use_box	Box	Display colored box behind text	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+TextStrip.use_bold	Bold	Display text as bold	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+TextStrip.use_italic	Italic	Display text as italic	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 TextboxState.visible_lines	visible_lines		Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:3
 TextboxState.scroll	scroll		Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
 Texture.type	Type		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:IMAGE
@@ -773,108 +878,3 @@ Texture.factor_green	Factor Green		Float	NONE	NONE	0	0.0	2.0	0.0	2.0	1.0	3	f:1.0
 Texture.factor_blue	Factor Blue		Float	NONE	NONE	0	0.0	2.0	0.0	2.0	1.0	3	f:1.0
 Texture.use_preview_alpha	Show Alpha	Show Alpha in Preview Render	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 Texture.use_nodes	Use Nodes	Make this a node-based texture	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Texture.node_tree	Node Tree	Node tree for node-based textures	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Texture.animation_data	Animation Data	Animation data for this data-block	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-TextureSlot.texture	Texture	Texture data-block used by this texture slot	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-TextureSlot.name	Name	Texture slot name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-TextureSlot.offset	Offset	Fine tune of the texture mapping X, Y and Z locations	Float	TRANSLATION	LENGTH	3	-3.402823466385289e38	3.402823466385289e38	-10.0	10.0	10.0	5	fs:0.0,0.0,0.0
-TextureSlot.scale	Size	Set scaling for the texture's X, Y and Z sizes	Float	XYZ	NONE	3	-3.402823466385289e38	3.402823466385289e38	-100.0	100.0	10.0	2	fs:1.0,1.0,1.0
-TextureSlot.color	Color	Default color for textures that don't return RGB or when RGB to intensity is enabled	Float	COLOR	NONE	3	0.0	3.402823466385289e38	0.0	1.0	10.0	3	fs:1.0,1.0,1.0
-TextureSlot.blend_type	Blend Type	Mode used to apply the texture	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:MIX
-TextureSlot.default_value	Default Value	Value to use for Ref, Spec, Amb, Emit, Alpha, RayMir, TransLu and Hard	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	0.0	1.0	10.0	3	f:1.0
-TextureSlot.output_node	Output Node	Which output node to use, for node-based textures	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:DEFAULT
-Theme.name	Name	Name of the theme	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:Default
-Theme.filepath	File Path	The path to the preset loaded into this theme (if any)	String	FILE_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-Theme.theme_area	Active Theme Area		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:USER_INTERFACE
-Theme.user_interface	User Interface		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Theme.regions	Regions	Theme properties for common editor regions	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Theme.common	Common	Theme properties shared by different editors	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Theme.view_3d	3D Viewport		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Theme.graph_editor	Graph Editor		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Theme.file_browser	File Browser		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Theme.nla_editor	Nonlinear Animation		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Theme.dopesheet_editor	Dope Sheet		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Theme.image_editor	Image Editor		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Theme.sequence_editor	Sequence Editor		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Theme.properties	Properties		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Theme.text_editor	Text Editor		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Theme.node_editor	Node Editor		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Theme.outliner	Outliner		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Theme.info	Info		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Theme.preferences	Preferences		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Theme.console	Console		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Theme.clip_editor	Clip Editor		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Theme.topbar	Top Bar		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Theme.statusbar	Status Bar		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Theme.spreadsheet	Spreadsheet		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Theme.bone_color_sets	Bone Color Sets		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Theme.collection_color	Collection Color		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Theme.strip_color	Strip Color		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-ThemeBoneColorSet.normal	Regular	Color used for the surface of bones	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeBoneColorSet.select	Select	Color used for selected bones	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeBoneColorSet.active	Active	Color used for active bones	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeBoneColorSet.show_colored_constraints	Colored Constraints	Allow the use of colors indicating constraints/keyed status	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-ThemeClipEditor.space	Theme Space	Settings for space	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-ThemeClipEditor.grid	Grid		Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
-ThemeClipEditor.marker_outline	Marker Outline	Color of marker's outline	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeClipEditor.marker	Marker	Color of marker	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeClipEditor.active_marker	Active Marker	Color of active marker	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeClipEditor.selected_marker	Selected Marker	Color of selected marker	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeClipEditor.disabled_marker	Disabled Marker	Color of disabled marker	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeClipEditor.locked_marker	Locked Marker	Color of locked marker	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeClipEditor.path_before	Path Before	Color of path before current frame	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeClipEditor.path_after	Path After	Color of path after current frame	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeClipEditor.path_keyframe_before	Path Keyframe Before	Color of keyframes on a path before current frame	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeClipEditor.path_keyframe_after	Path Keyframe After	Color of keyframes on a path after current frame	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeClipEditor.metadatabg	Metadata Background		Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeClipEditor.metadatatext	Metadata Text		Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeCollectionColor.color	Color	Collection Color Tag	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeCommon.anim	Animation		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-ThemeCommon.curves	Curves		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-ThemeCommonAnim.playhead	Playhead		Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeCommonAnim.preview_range	Preview Range	Color of preview range overlay	Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
-ThemeCommonAnim.scene_strip_range	Scene Strip Range	Color of scene strip range overlay	Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
-ThemeCommonAnim.channels	Channels		Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
-ThemeCommonAnim.channels_sub	Sub-channels		Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
-ThemeCommonAnim.channel_group	Channel Group		Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
-ThemeCommonAnim.channel_group_active	Active Channel Group		Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
-ThemeCommonAnim.channel	Channel		Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
-ThemeCommonAnim.channel_selected	Selected Channel		Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
-ThemeCommonAnim.keyframe	Keyframe	Color of regular keyframe	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeCommonAnim.keyframe_selected	Keyframe Selected	Color of selected keyframe	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeCommonAnim.keyframe_extreme	Extreme Keyframe	Color of extreme keyframe	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeCommonAnim.keyframe_extreme_selected	Extreme Keyframe Selected	Color of selected extreme keyframe	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeCommonAnim.keyframe_breakdown	Breakdown Keyframe	Color of breakdown keyframe	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeCommonAnim.keyframe_breakdown_selected	Breakdown Keyframe Selected	Color of selected breakdown keyframe	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeCommonAnim.keyframe_jitter	Jitter Keyframe	Color of jitter keyframe	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeCommonAnim.keyframe_jitter_selected	Jitter Keyframe Selected	Color of selected jitter keyframe	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeCommonAnim.keyframe_moving_hold	Moving Hold Keyframe	Color of moving hold keyframe	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeCommonAnim.keyframe_moving_hold_selected	Moving Hold Keyframe Selected	Color of selected moving hold keyframe	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeCommonAnim.keyframe_generated	Generated Keyframe	Color of generated keyframe	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeCommonAnim.keyframe_generated_selected	Generated Keyframe Selected	Color of selected generated keyframe	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeCommonAnim.long_key	Long Key		Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
-ThemeCommonAnim.long_key_selected	Long Key Selected		Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
-ThemeCommonCurves.handle_free	Free Handle		Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeCommonCurves.handle_sel_free	Free Handle Selected		Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeCommonCurves.handle_auto	Auto Handle		Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeCommonCurves.handle_sel_auto	Auto Handle Selected		Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeCommonCurves.handle_vect	Vector Handle		Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeCommonCurves.handle_sel_vect	Vector Handle Selected		Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeCommonCurves.handle_align	Align Handle		Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeCommonCurves.handle_sel_align	Align Handle Selected		Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeCommonCurves.handle_auto_clamped	Auto-Clamped Handle		Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeCommonCurves.handle_sel_auto_clamped	Auto-Clamped Handle Selected		Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeCommonCurves.handle_vertex	Handle Vertex		Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeCommonCurves.handle_vertex_select	Handle Vertex Select		Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeCommonCurves.handle_vertex_size	Handle Vertex Size		Int	PIXEL	NONE	0	1.0	100.0	1.0	100.0	1.0	0	i:0
-ThemeConsole.space	Theme Space	Settings for space	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-ThemeConsole.line_output	Line Output		Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeConsole.line_input	Line Input		Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeConsole.line_info	Line Info		Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeConsole.line_error	Line Error		Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeConsole.cursor	Cursor		Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeConsole.select	Selection		Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
-ThemeDopeSheet.space	Theme Space	Settings for space	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-ThemeDopeSheet.grid	Grid		Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeDopeSheet.keyframe_border	Keyframe Border	Color of keyframe border	Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
-ThemeDopeSheet.keyframe_border_selected	Keyframe Border Selected	Color of selected keyframe border	Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0

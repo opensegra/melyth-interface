@@ -1,3 +1,61 @@
+ImageStrip.elements	Elements		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ImageStrip.retiming_keys	Retiming Keys		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ImageStrip.use_multiview	Use Multi-View	Use Multiple Views (when available)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImageStrip.views_format	Views Format	Mode to load image views	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:INDIVIDUAL
+ImageStrip.stereo_3d_format	Stereo 3D Format	Settings for stereo 3D	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ImageStrip.use_deinterlace	Deinterlace	Remove fields from video movies	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImageStrip.alpha_mode	Alpha Mode	Representation of alpha information in the RGBA pixels	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:STRAIGHT
+ImageStrip.use_flip_x	Flip X	Flip on the X axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImageStrip.use_flip_y	Flip Y	Flip on the Y axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImageStrip.use_float	Convert Float	Convert input to float data	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImageStrip.use_reverse_frames	Reverse Frames	Reverse frame order	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImageStrip.color_multiply	Multiply Colors		Float	UNSIGNED	NONE	0	0.0	20.0	0.0	20.0	10.0	3	f:1.0
+ImageStrip.multiply_alpha	Multiply Alpha	Multiply alpha along with color channels	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImageStrip.color_saturation	Saturation	Adjust the intensity of the input's color	Float	UNSIGNED	NONE	0	0.0	20.0	0.0	2.0	3.0	3	f:1.0
+ImageStrip.strobe	Strobe	Only display every nth frame	Float	NONE	NONE	0	1.0	30.0	1.0	30.0	10.0	3	f:0.0
+ImageStrip.transform	Transform		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ImageStrip.crop	Crop		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ImageStrip.use_proxy	Use Proxy	Use a preview proxy for this strip	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImageStrip.proxy	Proxy		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ImageStrip.animation_offset_start	Animation Start Offset	Animation start offset (trim start)	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+ImageStrip.content_trim_start	Content Trim Start	Number of frames to ignore from the start of the underlying source. The source content is trimmed, and previous frames are turned into holds	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+ImageStrip.animation_offset_end	Animation End Offset	Animation end offset (trim end)	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+ImageStrip.content_trim_end	Content Trim End	Number of frames to ignore from the end of the underlying source. The source content is trimmed, and future frames are turned into holds	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+ImageStrip.colorspace_settings	Color Space Settings	Input color space settings	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ImageTexture.use_interpolation	Interpolation	Interpolate pixels using selected filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+ImageTexture.use_flip_axis	Flip Axis	Flip the texture's X and Y axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImageTexture.use_alpha	Use Alpha	Use the alpha channel information in the image	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+ImageTexture.use_calculate_alpha	Calculate Alpha	Calculate an alpha channel based on RGB values in the image	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImageTexture.invert_alpha	Invert Alpha	Invert all the alpha values in the image	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImageTexture.filter_size	Filter Size	Multiply the filter size used by interpolation	Float	NONE	NONE	0	0.1	50.0	0.1	50.0	1.0	2	f:1.0
+ImageTexture.extension	Extension	How the image is extrapolated past its original bounds	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:REPEAT
+ImageTexture.repeat_x	Repeat X	Repetition multiplier in the X direction	Int	NONE	NONE	0	1.0	512.0	1.0	512.0	1.0	0	i:1
+ImageTexture.repeat_y	Repeat Y	Repetition multiplier in the Y direction	Int	NONE	NONE	0	1.0	512.0	1.0	512.0	1.0	0	i:1
+ImageTexture.use_mirror_x	Mirror X	Mirror the image repetition on the X direction	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImageTexture.use_mirror_y	Mirror Y	Mirror the image repetition on the Y direction	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImageTexture.use_checker_odd	Checker Odd	Odd checker tiles	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+ImageTexture.use_checker_even	Checker Even	Even checker tiles	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImageTexture.checker_distance	Checker Distance	Distance between checker tiles	Float	NONE	NONE	0	0.0	0.99	0.0	0.99	0.1	2	f:0.0
+ImageTexture.crop_min_x	Crop Minimum X	Minimum X value to crop the image	Float	NONE	NONE	0	-10.0	10.0	-10.0	10.0	1.0	2	f:0.0
+ImageTexture.crop_min_y	Crop Minimum Y	Minimum Y value to crop the image	Float	NONE	NONE	0	-10.0	10.0	-10.0	10.0	1.0	2	f:0.0
+ImageTexture.crop_max_x	Crop Maximum X	Maximum X value to crop the image	Float	NONE	NONE	0	-10.0	10.0	-10.0	10.0	1.0	2	f:1.0
+ImageTexture.crop_max_y	Crop Maximum Y	Maximum Y value to crop the image	Float	NONE	NONE	0	-10.0	10.0	-10.0	10.0	1.0	2	f:1.0
+ImageTexture.image	Image		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ImageTexture.image_user	Image User	Parameters defining which layer, pass and frame of the image is displayed	Pointer		NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ImageTexture.use_normal_map	Normal Map	Use image RGB values for normal mapping	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImageUser.use_auto_refresh	Auto Refresh	Always refresh image on frame changes	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImageUser.frame_current	Current Frame	Current frame number in image sequence or movie	Int	TIME	TIME	0	-1048574.0	1048574.0	-1048574.0	1048574.0	1.0	0	i:0
+ImageUser.use_cyclic	Cyclic	Cycle the images in the movie	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImageUser.frame_duration	Frames	Number of images of a movie to use	Int	NONE	NONE	0	0.0	1048574.0	0.0	1048574.0	1.0	0	i:0
+ImageUser.frame_offset	Offset	Offset the number of the frame to use in the animation	Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+ImageUser.frame_start	Start Frame	Global starting frame of the movie/sequence, assuming first picture has a #1	Int	TIME	TIME	0	-1048574.0	1048574.0	-1048574.0	1048574.0	1.0	0	i:0
+ImageUser.multilayer_layer	Layer	Layer in multilayer image	Int	UNSIGNED	NONE	0	0.0	32767.0	0.0	32767.0	1.0	0	i:0
+ImageUser.multilayer_pass	Pass	Pass in multilayer image	Int	UNSIGNED	NONE	0	0.0	32767.0	0.0	32767.0	1.0	0	i:0
+ImageUser.multilayer_view	View	View in multilayer image	Int	UNSIGNED	NONE	0	0.0	32767.0	0.0	32767.0	1.0	0	i:0
+ImageUser.tile	Tile	Tile in tiled image	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+IndexSwitchItem.identifier	Identifier	Consistent identifier used for the item	Int	NONE	NONE	0	-2147483648.0	2147483647.0	0.0	2147483647.0	1.0	0	i:0
+Int2Attribute.data	data		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Int2AttributeValue.value	Vector	2D vector	Int	NONE	NONE	2	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	is:0,0
 IntAttribute.data	data		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 IntAttributeValue.value	value		Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
 Itasc.precision	Precision	Precision of convergence in case of reiteration	Float	NONE	NONE	0	0.0	0.1	0.0	0.1	10.0	3	f:0.0
@@ -815,66 +873,8 @@ MaterialSlot.link	Link	Link material to object or the object's data	Enum	NONE	NO
 MaterialSlot.material	Material	Material data-block used by this material slot	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 MaterialSlot.slot_index	slot_index		Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
 MaterialSlot.name	Name	Material slot name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+MelythRNA.structs	Structs		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 Menu.layout	Layout	Defines the structure of the menu in the UI	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 Menu.mel_idname	ID Name	If this is set, the menu gets a custom ID, otherwise it takes the name of the class used to define the menu (for example, if the class name is "OBJECT_MT_hello", and mel_idname is not set by the script, then mel_idname = "OBJECT_MT_hello")	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
 Menu.mel_label	Label	The menu label	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
 Menu.mel_translation_context	mel_translation_context		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:*
-Menu.mel_description	mel_description		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-Menu.mel_owner_id	mel_owner_id		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-Menu.mel_options	Options	Options for this menu type	EnumFlags	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	flags:
-Mesh.vertices	Vertices	Vertices of the mesh	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Mesh.edges	Edges	Edges of the mesh	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Mesh.loops	Loops	Loops of the mesh (face corners)	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Mesh.polygons	Polygons	Polygons of the mesh	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Mesh.normals_domain	Normal Domain	The attribute domain that gives enough information to represent the mesh's normals	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:FACE
-Mesh.vertex_normals	Vertex Normals	The normal direction of each vertex, defined as the average of the surrounding face normals	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Mesh.polygon_normals	Polygon Normals	The normal direction of each face, defined by the winding order and position of its vertices	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Mesh.corner_normals	Corner Normals	The "slit" normal direction of each face corner, influenced by vertex normals, sharp faces, sharp edges, and custom normals. May be empty.	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Mesh.loop_triangles	Loop Triangles	Tessellation of mesh polygons into triangles	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Mesh.loop_triangle_polygons	Triangle Faces	The face index for each loop triangle	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Mesh.texture_mesh	Texture Mesh	Use another mesh for texture indices (vertex indices must be aligned)	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Mesh.uv_layers	UV Loop Layers	All UV loop layers	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Mesh.uv_layer_clone	Clone UV Loop Layer	UV loop layer to be used as cloning source	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Mesh.uv_layer_clone_index	Clone UV Loop Layer Index	Clone UV loop layer index	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
-Mesh.uv_layer_stencil	Mask UV Loop Layer	UV loop layer to mask the painted area	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Mesh.uv_layer_stencil_index	Mask UV Loop Layer Index	Mask UV loop layer index	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
-Mesh.vertex_colors	Vertex Colors	Legacy vertex color layers. Deprecated, use color attributes instead.	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Mesh.skin_vertices	Skin Vertices	All skin vertices	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Mesh.attributes	Attributes	Geometry attributes	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Mesh.color_attributes	Color Attributes	Geometry color attributes	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Mesh.remesh_voxel_size	Voxel Size	Size of the voxel in object space used for volume evaluation. Lower values preserve finer details.	Float	DISTANCE	LENGTH	0	0.0	3.402823466385289e38	0.0001	3.402823466385289e38	0.01	4	f:0.1
-Mesh.remesh_voxel_adaptivity	Adaptivity	Reduces the final face count by simplifying geometry where detail is not needed, generating triangles. A value greater than 0 disables Fix Poles.	Float	DISTANCE	LENGTH	0	0.0	1.0	0.0	1.0	0.01	4	f:0.0
-Mesh.use_remesh_fix_poles	Fix Poles	Produces fewer poles and a better topology flow	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Mesh.use_remesh_preserve_volume	Preserve Volume	Projects the mesh to preserve the volume and details of the original mesh	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Mesh.use_remesh_preserve_attributes	Preserve Attributes	Transfer all attributes to the new mesh	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Mesh.remesh_mode	Remesh Mode		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:VOXEL
-Mesh.use_mirror_x	X	Enable symmetry in the X axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Mesh.use_mirror_y	Y	Enable symmetry in the Y axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Mesh.use_mirror_z	Z	Enable symmetry in the Z axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Mesh.use_mirror_vertex_groups	Mirror Vertex Groups	Mirror the left/right vertex groups when painting. The symmetry axis is determined by the symmetry settings.	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
-Mesh.radial_symmetry	Radial Symmetry Count	Number of mirrored regions around a central axis	Int	XYZ	NONE	3	1.0	64.0	1.0	32.0	1.0	0	is:1,1,1
-Mesh.has_custom_normals	Has Custom Normals	True if there is custom normal data for this mesh	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Mesh.texco_mesh	Texture Space Mesh	Derive texture coordinates from another mesh	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Mesh.shape_keys	Shape Keys		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Mesh.use_auto_texspace	Auto Texture Space	Adjust active object's texture space automatically when transforming object	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
-Mesh.use_mirror_topology	Topology Mirror	Use topology based mirroring (for when both sides of mesh have matching, unique topology)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Mesh.use_paint_bone_selection	Bone Selection	Bone selection during painting	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
-Mesh.use_paint_mask	Paint Mask	Face selection masking for painting	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Mesh.use_paint_mask_vertex	Vertex Selection	Vertex selection masking for painting	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Mesh.total_vert_sel	Selected Vertex Total	Selected vertex count in editmode	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
-Mesh.total_edge_sel	Selected Edge Total	Selected edge count in editmode	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
-Mesh.total_face_sel	Selected Face Total	Selected face count in editmode	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
-Mesh.is_editmode	Is Editmode	True when used in editmode	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Mesh.animation_data	Animation Data	Animation data for this data-block	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Mesh.auto_texspace	Auto Texture Space	Adjust active object's texture space automatically when transforming object	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
-Mesh.texspace_location	Texture Space Location	Texture space location	Float	TRANSLATION	LENGTH	3	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0
-Mesh.texspace_size	Texture Space Size	Texture space size	Float	XYZ	NONE	3	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:1.0,1.0,1.0
-Mesh.materials	Materials		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-MeshAutomaskingSettings.use_automasking_topology	Topology	Affect only vertices connected to the active vertex under the brush	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-MeshAutomaskingSettings.use_automasking_face_sets	Face Sets	Affect only vertices that share face sets with the active vertex	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-MeshAutomaskingSettings.use_automasking_boundary_edges	Mesh Boundary Auto-Masking	Do not affect non manifold boundary edges	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-MeshAutomaskingSettings.use_automasking_boundary_face_sets	Face Sets Boundary Automasking	Do not affect vertices that belong to a face set boundary	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-MeshAutomaskingSettings.use_automasking_cavity	Cavity Mask	Do not affect vertices on peaks, based on the surface curvature	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-MeshAutomaskingSettings.use_automasking_cavity_inverted	Inverted Cavity Mask	Do not affect vertices within crevices, based on the surface curvature	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-MeshAutomaskingSettings.use_automasking_custom_cavity_curve	Custom Cavity Curve	Use custom curve	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-MeshAutomaskingSettings.use_automasking_start_normal	Area Normal	Affect only vertices with a similar normal to where the stroke starts	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0

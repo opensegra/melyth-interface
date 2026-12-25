@@ -1,3 +1,4 @@
+use crate::hit_path::pressed_operation::PressedOperation;
 use crate::hit_path::region_event::{LogicalPointerButton, RegionCommand, RegionReply};
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
@@ -108,7 +109,59 @@ impl MediaEditorRegion {
         let placed = self.preview_view_in(area);
         let centre = placed.centre();
 
-        self.gesture = Some(PointerGesture::PreviewBorder { start: centre, corner: centre });
+        self.gesture = Some(PointerGesture::PreviewBorder { start: None, corner: centre });
+        self.forget_layout();
+        reply.redraw = true;
+    }
+
+    pub fn start_preview_border(&mut self) -> bool {
+        let geometry = self.geometry();
+        let mut reply = RegionReply::default();
+
+        self.begin_preview_border(&geometry, &mut reply);
+
+        reply.redraw
+    }
+
+    pub fn pressed_preview_border(
+        &mut self,
+        point: RegionPoint,
+        button: LogicalPointerButton,
+        geometry: &MediaGeometry,
+        reply: &mut RegionReply,
+    ) -> bool {
+        let Some(PointerGesture::PreviewBorder { start: None, .. }) = self.gesture else { return false };
+
+        let pressed_area = geometry.preview.filter(|area| area.contains(point));
+
+        self.gesture = match (button, pressed_area) {
+            (LogicalPointerButton::Primary, Some(area)) => {
+                let pressed = self.preview_view_in(area).frame_point_at(area, point);
+
+                Some(PointerGesture::PreviewBorder { start: Some(pressed), corner: pressed })
+            }
+            _ => None,
+        };
+        self.forget_layout();
+        reply.redraw = true;
+
+        true
+    }
+
+    pub fn finish_preview_border(&mut self, start: [f32; 2], corner: [f32; 2], reply: &mut RegionReply) {
+        let region = [
+            start[0].min(corner[0]).clamp(0.0, 1.0),
+            start[1].min(corner[1]).clamp(0.0, 1.0),
+            start[0].max(corner[0]).clamp(0.0, 1.0),
+            start[1].max(corner[1]).clamp(0.0, 1.0),
+        ];
+
+        if region[0] < region[2] && region[1] < region[3] {
+            let operation = PressedOperation::MediaEditor(MediaEditorOperator::ViewGhostBorder { region });
+
+            reply.commands.push(RegionCommand::RunOperator { operation });
+        }
+
         self.forget_layout();
         reply.redraw = true;
     }

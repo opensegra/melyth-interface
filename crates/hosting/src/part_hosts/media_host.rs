@@ -4,6 +4,7 @@ use std::collections::HashMap;
 use melyth_interface::media_editors::clip_panel_content::{add_clip_panel_content, clip_list_action, clip_panel_reads};
 use melyth_interface::media_editors::media_editor_kind::MediaEditorKind;
 use melyth_interface::media_editors::melyth_media_editors_poll_reads::{insert_media_poll_reads, insert_shown_reads};
+use melyth_interface::media_editors::sequencer_panel_content::{active_strip_of, add_sequencer_panel_content};
 use melyth_interface::panels::properties_content::PropertiesContent;
 use melyth_interface::region::annotation_panel::side_panel_annotation_content;
 use melyth_interface::region::annotation_rows::annotation_poll_reads;
@@ -72,6 +73,9 @@ impl PartHost for MediaPartHost {
 
             if let Some(clip) = shown_clip {
                 add_clip_panel_content(clip, &mut content);
+            }
+            if part.kind == MediaEditorKind::Sequencer {
+                add_sequencer_panel_content(active_strip_of(engine).map(|strip| strip.kind), &mut content);
             }
 
             media.adopt_side_panel_content(&content);
