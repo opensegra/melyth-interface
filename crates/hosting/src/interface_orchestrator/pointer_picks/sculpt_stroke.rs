@@ -62,6 +62,7 @@ mod tests {
         assert!(!drives_paint_stroke(OperatorId::PAINT_SAMPLE_COLOR));
         assert!(drives_paint_stroke(OperatorId::GREASE_PENCIL_BRUSH_STROKE));
         assert!(drives_paint_stroke(OperatorId::GREASE_PENCIL_WEIGHT_BRUSH_STROKE));
+        assert!(drives_paint_stroke(OperatorId::SCULPT_CURVES_BRUSH_STROKE));
         assert!(!drives_paint_stroke(OperatorId::GREASE_PENCIL_FILL));
     }
 

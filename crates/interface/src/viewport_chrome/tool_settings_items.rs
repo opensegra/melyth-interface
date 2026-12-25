@@ -16,6 +16,7 @@ use crate::viewport_chrome::chrome_header_rows::{
     ChromeHeaderRows, ChromePress, PopoverPress, chrome_pressed, popover_pressed, recorded_popover_key,
 };
 use crate::viewport_chrome::chrome_mode::ChromeMode;
+use crate::viewport_chrome::curves_tool_header::curves_brush_popovers;
 use crate::viewport_chrome::header_layout::{VIEWPORT_SPACE, context_mode_of};
 use crate::viewport_chrome::header_transform_controls::flip_command;
 use crate::viewport_chrome::table_popup::TablePopup;
@@ -80,11 +81,21 @@ fn brush_selector(snapshot: &ViewportChromeSnapshot) -> Option<BarOperation> {
     }))
 }
 
-fn titled_popover(popup: TablePopup) -> BarOperation {
+fn labelled_popover(popup: TablePopup, label: &str) -> BarOperation {
     popover_pressed(
         ViewportPopup::Table(popup),
-        PopoverPress { label: Some(popup.title), icon: None, tooltip: popup.title, look: RowLook::PLAIN.flat() },
+        PopoverPress { label: Some(label), icon: None, tooltip: label, look: RowLook::PLAIN.flat() },
     )
+}
+
+fn titled_popover(popup: TablePopup) -> BarOperation {
+    labelled_popover(popup, popup.title)
+}
+
+fn curves_popovers(snapshot: &ViewportChromeSnapshot) -> Vec<BarOperation> {
+    let popovers = snapshot.panels.tool_header.curves_tool.map(curves_brush_popovers).unwrap_or_default();
+
+    popovers.into_iter().map(|(popup, label)| labelled_popover(popup, label)).collect()
 }
 
 fn dyntopo_checkbox(on: bool) -> BarOperation {
@@ -210,6 +221,7 @@ impl ViewportToolHeaderBar {
         let mut values = HashMap::new();
 
         mode_settings.extend(live.operations);
+        mode_settings.extend(curves_popovers(snapshot));
         values.extend(live.values);
         values.extend(active.values);
 

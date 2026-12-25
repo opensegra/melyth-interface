@@ -12797,3 +12797,26 @@ hosted by the viewport. The four grease pencil panels wait for the interface's g
 **Proved by** `a_right_click_in_object_mode_opens_the_object_context_menu`,
 `a_right_click_in_sculpt_mode_opens_the_brush_panel`, `every_paint_mode_has_its_recorded_context_panel` and
 `the_sculpt_context_panel_reads_the_same_owners_as_the_brush_settings`: written, not yet run.
+
+## D-22436 · Curves Sculpt mode has its brushes, their settings and strokes
+**Where:** crates/interface/src/region/curves_brush_rows.rs, crates/interface/src/viewport_chrome/curves_tool_header.rs, crates/interface-orchestrator/src/ffi_view/stroke_capture.rs, crates/interface/data/interface/panels/panels_context.tsv, crates/interface/data/interface/panels/panels_sidebar.tsv
+
+2026-12-25. The mode had a toolbar and nothing behind it. A tool in the toolbar now makes its brush active, the header shows that
+brush's settings, and a drag in the viewport strokes with it: Ctrl inverts, Shift smooths. The Brush tool keeps the last general
+brush, and becomes Comb when the last one belongs to another tool.
+
+The engine has one brush for each tool and no property path for it, so the rows read the brush from the snapshot and write it
+through the Curves Sculpt action. Labels, limits and units come from the recorded definitions. The header offers the settings each
+brush has in the reference, in its order, with the settings first and the popovers after them. The brush type is a choice where the
+reference has its brush asset picker, because the engine has no curves brush assets. Count Max is greyed out while the density
+mode is Remove.
+
+What the engine lacks waits for its issue #3092: the custom falloffs are listed and disabled, the Curve Falloff popover shows one
+disabled row, and Front Faces Only, pen pressure and the shared size and strength are absent. A slider drag records more than one
+undo step. The button that sets the minimum distance in the viewport is absent too; the number beside it sets the same value.
+
+The Symmetry panel is in the sidebar's Tool tab. The Particle Edit options no longer show there in the other modes.
+
+**Proved by** `a_curves_brush_row_edits_the_active_tools_brush_in_one_undo_step`,
+`the_toolbar_picks_the_brush_and_the_header_shows_its_settings`, `a_curves_stroke_smooths_with_shift_and_inverts_with_control` and
+the unit tests of the first two files: written, not yet run.

@@ -1,8 +1,6 @@
 use std::collections::HashSet;
 
-use melyth_interface_draw::layout_tree::PropertyControl;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_interface_draw::point_rect::RegionPoint;
 use melyth_interface::glyph_atlas::GlyphAtlas;
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
 use melyth_interface::hit_path::region_event::{KeyModifiers, LogicalPointerButton, RegionCommand, RegionEvent};
@@ -21,6 +19,8 @@ use melyth_interface::viewport_chrome::viewport_chrome_snapshot::ViewportChromeS
 use melyth_interface::viewport_chrome::viewport_popup_kind::ViewportPopup;
 use melyth_interface::viewport_chrome::viewport_popup_kind::{TOOL_HEADER_PANEL_ID, TOOL_HEADER_POPUP};
 use melyth_interface::viewport_chrome::viewport_tool_header_snapshot::LiveHeaderRow;
+use melyth_interface_draw::layout_tree::PropertyControl;
+use melyth_interface_draw::point_rect::RegionPoint;
 
 const SYSTEM_FONT_PATH: &str = "/System/Library/Fonts/SFNS.ttf";
 const VIEW: RegionView = RegionView { width_points: 1600.0, height_points: 800.0, scroll_y_points: 0.0 };
@@ -244,6 +244,7 @@ fn live_brush_rows_and_orientations_reach_the_popup() {
     let mut snapshot = header_snapshot(ChromeMode::Sculpt, &["sculpt.brush"]);
 
     snapshot.panels.tool_header.live_rows.push(LiveHeaderRow {
+        enabled: true,
         label: "Size".to_owned(),
         path: "scene.tool_settings.sculpt.unified_paint_settings.size".to_owned(),
         control: PropertyControl::Number {
@@ -267,10 +268,10 @@ fn live_brush_rows_and_orientations_reach_the_popup() {
 
 #[test]
 fn custom_bevel_profile_shows_the_curve_and_routes_its_drags() -> TestOutcome {
-    use melyth_interface_draw::area_drag::{AreaDrag, AreaDragStep};
     use melyth_interface::viewport_chrome::bevel_profile::{
         CUSTOM_PROFILE_TYPE, ProfileCurveFacts, TOOL_PROFILE_CONTROL_ID,
     };
+    use melyth_interface_draw::area_drag::{AreaDrag, AreaDragStep};
 
     let mut snapshot = header_snapshot(ChromeMode::Edit, &["edit_mesh.bevel"]);
 

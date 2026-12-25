@@ -1,3 +1,4 @@
+pub mod curves_brush_rows;
 pub mod draw_translation;
 pub mod interface_region;
 pub mod live_property;

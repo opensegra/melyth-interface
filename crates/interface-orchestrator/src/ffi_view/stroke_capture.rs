@@ -1,10 +1,11 @@
 use glam::Vec2;
 use melyth_action_values::rigging::object::kind::ObjectMode;
+use melyth_action_values::stroke_points::StrokePoint;
+use melyth_actions::actions_physics::curves_sculpt_action::{CurvesSculptAction, CurvesStrokeMode};
 use melyth_actions::grease_pencil_edit_action::GreasePencilEditAction;
+use melyth_actions::grease_pencil_paint_action::{BrushToggle, GreasePencilPaintAction, StrokeMode};
 use melyth_actions::node_operations::curve_tools::{CurvesPenEvent, CurvesPenOptions};
 use melyth_actions::operator_ids::Action;
-use melyth_action_values::stroke_points::StrokePoint;
-use melyth_actions::grease_pencil_paint_action::{BrushToggle, GreasePencilPaintAction, StrokeMode};
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum StrokeCaptureKind {
@@ -16,6 +17,7 @@ pub enum StrokeCaptureKind {
     Trim,
     Pen { options: CurvesPenOptions },
     Gradient,
+    CurvesSculpt,
 }
 
 impl StrokeCaptureKind {
@@ -28,6 +30,7 @@ impl StrokeCaptureKind {
             StrokeCaptureKind::Vertex => ObjectMode::VertexGreasePencil,
             StrokeCaptureKind::Weight => ObjectMode::WeightGreasePencil,
             StrokeCaptureKind::Pen { .. } | StrokeCaptureKind::Gradient => ObjectMode::Edit,
+            StrokeCaptureKind::CurvesSculpt => ObjectMode::SculptCurves,
         }
     }
 }
@@ -91,10 +94,21 @@ impl StrokeCapture {
             }
             StrokeCaptureKind::Pen { options } => return pen_action(options, &stroke),
             StrokeCaptureKind::Gradient => return gradient_action(&stroke),
+            StrokeCaptureKind::CurvesSculpt => return curves_action(stroke, mode, brush_toggle),
         };
 
         Action::GreasePencilPaint(paint)
     }
+}
+
+fn curves_action(stroke: Vec<StrokePoint>, mode: StrokeMode, brush_toggle: BrushToggle) -> Action {
+    let mode = match (brush_toggle, mode) {
+        (BrushToggle::Smooth, _) | (_, StrokeMode::Smooth) => CurvesStrokeMode::Smooth,
+        (_, StrokeMode::Invert) => CurvesStrokeMode::Invert,
+        (_, StrokeMode::Normal) => CurvesStrokeMode::Normal,
+    };
+
+    Action::CurvesSculpt(CurvesSculptAction::BrushStroke { stroke, mode: Some(mode), view: None })
 }
 
 fn pen_action(options: CurvesPenOptions, stroke: &[StrokePoint]) -> Action {
@@ -170,6 +184,26 @@ mod tests {
     }
 
     #[test]
+    fn a_curves_stroke_smooths_with_shift_and_inverts_with_control() {
+        for (mode, brush_toggle, expected) in [
+            (StrokeMode::Normal, BrushToggle::None, CurvesStrokeMode::Normal),
+            (StrokeMode::Invert, BrushToggle::None, CurvesStrokeMode::Invert),
+            (StrokeMode::Normal, BrushToggle::Smooth, CurvesStrokeMode::Smooth),
+        ] {
+            let points = vec![stroke_point(Vec2::ZERO), stroke_point(Vec2::ONE)];
+            let capture = StrokeCapture { kind: StrokeCaptureKind::CurvesSculpt, mode, brush_toggle, points };
+
+            assert!(matches!(
+                capture.finished_action(),
+                Action::CurvesSculpt(CurvesSculptAction::BrushStroke { stroke, mode: Some(found), view: None })
+                    if found == expected && stroke.len() == 2
+            ));
+        }
+
+        assert_eq!(StrokeCaptureKind::CurvesSculpt.mode(), ObjectMode::SculptCurves);
+    }
+
+    #[test]
     fn a_lasso_capture_finishes_as_its_path_in_draw_mode() {
         let lasso = StrokeCapture {
             kind: StrokeCaptureKind::EraseLasso,
@@ -187,7 +221,11 @@ mod tests {
 
     #[test]
     fn a_pen_drag_presses_moves_and_releases_where_the_pointer_went_and_a_gradient_spans_the_drag() {
-        let points = vec![stroke_point(Vec2::new(10.0, 20.0)), stroke_point(Vec2::new(14.0, 26.0)), stroke_point(Vec2::new(40.0, 60.0))];
+        let points = vec![
+            stroke_point(Vec2::new(10.0, 20.0)),
+            stroke_point(Vec2::new(14.0, 26.0)),
+            stroke_point(Vec2::new(40.0, 60.0)),
+        ];
         let options = CurvesPenOptions::on_press(Default::default(), 0.01);
         let pen = StrokeCapture {
             kind: StrokeCaptureKind::Pen { options },
@@ -195,7 +233,8 @@ mod tests {
             brush_toggle: BrushToggle::None,
             points: points.clone(),
         };
-        let Action::GreasePencilEdit(GreasePencilEditAction::Pen { events, options: carried, .. }) = pen.finished_action()
+        let Action::GreasePencilEdit(GreasePencilEditAction::Pen { events, options: carried, .. }) =
+            pen.finished_action()
         else {
             panic!("a pen capture finishes as grease_pencil.pen");
         };
@@ -211,12 +250,22 @@ mod tests {
             ]
         );
 
-        let gradient =
-            StrokeCapture { kind: StrokeCaptureKind::Gradient, mode: StrokeMode::Normal, brush_toggle: BrushToggle::None, points };
+        let gradient = StrokeCapture {
+            kind: StrokeCaptureKind::Gradient,
+            mode: StrokeMode::Normal,
+            brush_toggle: BrushToggle::None,
+            points,
+        };
 
         assert!(matches!(
             gradient.finished_action(),
-            Action::GreasePencilEdit(GreasePencilEditAction::TextureGradient { xstart: 10, ystart: 20, xend: 40, yend: 60, .. })
+            Action::GreasePencilEdit(GreasePencilEditAction::TextureGradient {
+                xstart: 10,
+                ystart: 20,
+                xend: 40,
+                yend: 60,
+                ..
+            })
         ));
         assert_eq!(StrokeCaptureKind::Gradient.mode(), ObjectMode::Edit);
     }

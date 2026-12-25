@@ -1,6 +1,7 @@
 use crate::panels::cpu_device_rows::{cpu_device_row_arrival, is_a_cpu_device_row, render_device_path};
 use crate::panels::id_pointer_types::id_pointer_control;
 use crate::panels::property_definitions::display_unit_token;
+use crate::region::curves_brush_rows::curves_brush_property;
 use crate::region::live_property::LiveProperty;
 use crate::region::settings_row_reading::settings_row_property;
 use crate::region::shape_key_rows::shape_key_row_property;
@@ -42,7 +43,11 @@ fn cpu_device_arrival_of(engine: &dyn SnapshotReads, path: &str) -> Option<&'sta
 pub fn live_property_of(engine: &dyn SnapshotReads, path: &str) -> LiveProperty {
     let skipped = cpu_device_arrival_of(engine, path);
 
-    if let Some(property) = settings_row_property(engine, path).or_else(|| shape_key_row_property(engine, path)) {
+    let mapped = settings_row_property(engine, path)
+        .or_else(|| shape_key_row_property(engine, path))
+        .or_else(|| curves_brush_property(engine, path));
+
+    if let Some(property) = mapped {
         return match skipped {
             Some(arrival) => LiveProperty { settable: false, arrives: Some(arrival.to_owned()), ..property },
             None => property,
