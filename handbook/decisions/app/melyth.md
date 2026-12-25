@@ -13407,3 +13407,15 @@ Without a pinned material the row shows the object's material and cannot be chan
 removed: it belongs to a shape being drawn, not to the brush.
 
 **Proved by** the tests of `stroke_brush_panel_rows.rs` and `viewport_poll_reads.rs`: written, not yet run.
+
+## D-22468 · The overlay popover shows solved tracks, the curves cage and material names
+
+**Where:** `crates/interface/data/interface/panels/panels_header.tsv`, `crates/interface/src/viewport_chrome/melyth_viewport_chrome_snapshot.rs`, `crates/interface-orchestrator/src/ffi_view/view/new.rs`
+
+2026-12-26: Motion Tracking, Camera Path, Marker Names, the track shape and size, Sculpt Curves Cage with its opacity,
+and Material Name are enabled. The five track settings belong to the view in the panel tables but are stored with the
+overlays, so the view sends them there. Names of tracks and materials are drawn like bone names.
+
+Freeze Culling stays disabled: its panel shows only with a debug experiment that Melyth does not have.
+
+**Proved by** `track_overlay_settings.rs`: written, not yet run.

@@ -282,15 +282,17 @@ impl View {
             .collect();
         let overlays = &self.scene_options.overlays;
         let bone_names = if overlays.shows(overlays.bones) { session.shown_bone_names() } else { Vec::new() };
-        let bones = bone_names
+        let overlay_names = session.shown_overlay_names(overlays, self.scene_options.transforming);
+        let named_in_scene = bone_names
             .into_iter()
+            .chain(overlay_names)
             .filter(|shown| self.local_view.as_ref().is_none_or(|local| local.shown().contains(&shown.part)))
             .filter_map(|shown| {
                 let pixel = project(&self.camera, aspect, (size.x, size.y), shown.world)?;
                 Some(named_label(shown.name, pixel, shown.color))
             });
 
-        names.into_iter().chain(bones).collect()
+        names.into_iter().chain(named_in_scene).collect()
     }
 
     pub fn motion_paths(&self, session: &dyn EngineSession) -> Vec<(ShownMotionPath, Vec<Option<[f32; 2]>>)> {

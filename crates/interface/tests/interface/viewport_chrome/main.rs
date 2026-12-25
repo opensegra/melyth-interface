@@ -7,6 +7,7 @@ mod sidebar_template_panels_behaviour;
 mod stroke_and_particle_toolbar;
 mod suggestion_strip_behaviour;
 mod tool_header_behaviour;
+mod track_overlay_settings;
 mod viewport_chrome_behaviour;
 mod viewport_chrome_harness;
 mod viewport_guides_behaviour;
