@@ -5,11 +5,12 @@ use crate::hit_path::region_event::{RegionEvent, RegionReply};
 use crate::layout::default_theme::default_theme;
 use crate::layout::laid_out_region::LaidOutRegion;
 use crate::layout::region_view::RegionView;
-use melyth_interface_draw::draw_list::{DrawItem, DrawList, RoundBox, RoundedCorners};
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
+use melyth_interface_draw::draw_list::{DrawItem, DrawList, RoundBox, RoundedCorners};
 use melyth_interface_draw::point_rect::PointRect;
 
 use crate::panels::panel_row::RegionLayout;
+use crate::viewport_chrome::last_operation_layout::last_operation_values;
 use crate::viewport_chrome::panel_surface::{PanelSurface, SurfacePlacement};
 use crate::viewport_chrome::popover_transform::expanded_transform_values;
 use crate::viewport_chrome::viewport_chrome_snapshot::ViewportChromeSnapshot;
@@ -23,6 +24,13 @@ const BLOCK_MARGIN_UNIT_FACTOR: f32 = 0.5;
 
 pub fn shown_values_of(snapshot: &ViewportChromeSnapshot) -> HashMap<String, ShownValue> {
     expanded_transform_values(&snapshot.panels.values)
+}
+
+fn values_of(popup: ViewportPopup, snapshot: &ViewportChromeSnapshot) -> HashMap<String, ShownValue> {
+    match popup {
+        ViewportPopup::LastOperation => last_operation_values(snapshot),
+        _ => shown_values_of(snapshot),
+    }
 }
 
 pub struct ViewportPopoverRegion {
@@ -44,7 +52,7 @@ impl ViewportPopoverRegion {
         Self {
             popup,
             layout: popup.layout_of(&snapshot),
-            values: shown_values_of(&snapshot),
+            values: values_of(popup, &snapshot),
             snapshot,
             surface: PanelSurface::new(),
             laid_out: None,
@@ -72,7 +80,7 @@ impl ViewportPopoverRegion {
         }
 
         self.layout = self.popup.layout_of(&snapshot);
-        self.values = shown_values_of(&snapshot);
+        self.values = values_of(self.popup, &snapshot);
         self.snapshot = snapshot;
         self.forget_layout();
     }

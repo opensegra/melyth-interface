@@ -16532,3 +16532,14 @@ folder. A recovered project opens as unsaved work, so saving it asks for a new p
 File > Open read every file as a `.blend`, which refused Melyth's own projects. A `.melyth` package is now opened as one.
 
 The auto save writes on the main thread, as Save does. Moving both to a job is not done here.
+
+## D-22407 · Edit > Repeat Last, Repeat History and Adjust Last Operation run in the app
+
+**Where:** crates/hosting/src/ffi_screen/repeated_operations.rs, crates/interface/src/screen/repeat_history_menu.rs, apps/melyth/src/interface_session/repeated_operations.rs
+
+2026-12-25. The engine could repeat an operation, and the three rows and their keys reached nothing. Repeat Last and a
+chosen row of Repeat History now run on the active object. The history menu lists the operations the engine registers,
+newest first, and each row carries the operation's place in the engine's list, so a hidden one never shifts the rest.
+
+Adjust Last Operation opens the fields the 3D view's own panel draws, in a popover at the pointer, so there is one
+description of an operation's fields. It opens nothing when the last step cannot be adjusted.
