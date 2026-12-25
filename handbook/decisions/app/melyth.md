@@ -12735,3 +12735,22 @@ vertex groups of meshes only; a lattice offers None.
 `the_dope_sheet_shape_key_value_row_reaches_the_active_key_in_one_undo_step`,
 `edit_mode_dims_the_values_unless_a_mesh_shows_its_mix` and `an_edit_changes_its_own_setting_and_keeps_the_others`: written, not
 yet run.
+
+## D-22432 · The Shape Keys panel shows the active key's settings for meshes, curves and lattices
+**Where:** crates/interface/src/region/shape_key_rows.rs, crates/interface/data/interface/panels/panels_data.tsv, crates/interface/src/region/melyth_region_lists.rs
+
+2026-12-25. Under the list the panel has the active key's Value, Range Min and Max, Vertex Group and Relative To while the keys are
+relative and the key is not the basis. With absolute keys it has Interpolation and Evaluation Time. Value, range and Evaluation Time
+are dimmed in Edit Mode, unless a mesh shows its mix there, and while the key is shown alone. Relative is disabled in Edit Mode.
+
+The list and its rows work for curves and lattices too; before, only a mesh's keys were listed. The rows under the list are there
+only when there is a key.
+
+The engine has no property paths for shape keys, so `shape_key_rows.rs` reads these rows from the snapshot and turns an edit into
+the engine's shape key action. The Dope Sheet's tab uses the same edit. opensegra/melyth#3074 asks the engine for the paths, for one
+undo step per drag, and for the vertex groups of lattices; until then each step of a drag is an undo step and a lattice's Vertex
+Group search is empty.
+
+**Proved by** `a_mesh_shape_key_row_shows_and_edits_the_active_key_in_one_undo_step`,
+`a_lattice_has_the_same_shape_key_rows_as_a_mesh`, `shape_key_settings_are_there_for_every_kind_that_has_shape_keys` and the unit
+tests of `shape_key_rows.rs`: written, not yet run.

@@ -1,7 +1,8 @@
 use crate::interface_region_content::melyth_region_properties::melyth_region_brush_subject::add_brush_card;
 use crate::interface_region_content::unified_paint_owner::unified_row_roots;
 use melyth_action_values::document::part::id::PartId;
-use melyth_interface::region::path_key_quoting::quoted;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
+use melyth_interface::panels::active_part_panel_context::{active_part_panel_states, scene_panel_states};
 use melyth_interface::panels::panel_state_context::PanelStateContext;
 use melyth_interface::panels::properties_content::PropertiesContent;
 use melyth_interface::region::melyth_region_content::{
@@ -21,8 +22,8 @@ use melyth_interface::region::melyth_region_previews::{PropertiesPreview, previe
 use melyth_interface::region::melyth_region_scene_tab_roots::scene_tab_owner_roots;
 use melyth_interface::region::melyth_region_texture_users::add_texture_users;
 use melyth_interface::region::melyth_region_widgets::add_widget_content;
-use melyth_interface::panels::active_part_panel_context::{active_part_panel_states, scene_panel_states};
-use melyth_engine_session::snapshot_reads::SnapshotReads;
+use melyth_interface::region::path_key_quoting::quoted;
+use melyth_interface::region::shape_key_rows::shape_key_owner_roots;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 pub fn properties_content_of(
@@ -114,6 +115,7 @@ pub fn properties_content_of(
 
         add_part_content(found, &mut content, &mut owner_roots);
         owner_roots.push(("CameraStereoData", format!("{object_data}.stereo")));
+        owner_roots.extend(part.map(|id| shape_key_owner_roots(engine, id)).unwrap_or_default());
     }
 
     content.owner_roots = roots(&owner_roots);

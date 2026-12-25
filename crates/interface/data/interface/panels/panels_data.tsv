@@ -419,15 +419,28 @@ node	body	0	3fffffc0000019f0000067c01ffffffff		operator	object.shape_key_add.no_
 node	body	0	3fffffc0000019f0000067c01ffffffff		operator	object.shape_key_remove	Remove Shape Key	REMOVE	
 node	body	0	3fffffc0000019f0000067c01ffffffff		separator
 node	body	0	3fffffc0000019f0000067c01ffffffff		submenu	MESH_MT_shape_key_context_menu	Shape Key Specials	DOWNARROW_HLT
-node	body	0	3e002		separator
-node	body	0	3e002		operator	object.shape_key_move.up	Move Shape Key	TRIA_UP	
-node	body	0	3e002		operator	object.shape_key_move.down	Move Shape Key	TRIA_DOWN	
+node	body	0	when Object.active_shape_key		separator
+node	body	0	when Object.active_shape_key		operator	object.shape_key_move.up	Move Shape Key	TRIA_UP	
+node	body	0	when Object.active_shape_key		operator	object.shape_key_move.down	Move Shape Key	TRIA_DOWN	
 node	body	0	3fffffc000000000000000001ffffffff		property	property.add_rest_position_attribute	Object.add_rest_position_attribute	Add Rest Position	toggle	0	
-node	body	0	3e002		property	property.use_relative	Key.use_relative	Relative	toggle	1	
-node	body	0	3e002		property	property.show_only_shape_key	Object.show_only_shape_key	Solo Active Shape Key	toggle	0	
-node	body	0	3e002		property	property.use_shape_key_edit_mode	Object.use_shape_key_edit_mode	Shape Key Edit Mode	toggle	0	
-node	body	0	3e002		operator	object.shape_key_clear	Clear Shape Keys	X	
+node	body	0	when Object.active_shape_key		enabled	Object.mode != "EDIT"
+node	body	1			property	property.use_relative	Key.use_relative	Relative	toggle	1	
+node	body	0	when Object.active_shape_key		active	Object.mode != "EDIT"
+node	body	1			property	property.show_only_shape_key	Object.show_only_shape_key	Solo Active Shape Key	toggle	0	
+node	body	0	when Object.active_shape_key		property	property.use_shape_key_edit_mode	Object.use_shape_key_edit_mode	Shape Key Edit Mode	toggle	0	
+node	body	0	when Object.active_shape_key && Key.use_relative		operator	object.shape_key_clear	Clear Shape Keys	X	
 node	body	0	when Object.active_shape_key && !Key.use_relative		operator	object.shape_key_retime		RECOVER_LAST	
+node	body	0	when Object.active_shape_key && Key.use_relative && Object.active_shape_key_index > 0		active	Object.mode != "EDIT" && !Object.show_only_shape_key
+node	body	1			property	property.value	ShapeKey.value	Value	number	0.000	
+node	body	0	when Object.active_shape_key && Key.use_relative && Object.active_shape_key_index > 0		active	Object.mode != "EDIT" && !Object.show_only_shape_key
+node	body	1			column	1
+node	body	2			property	property.slider_min	ShapeKey.slider_min	Range Min	number	0.000	
+node	body	2			property	property.slider_max	ShapeKey.slider_max	Max	number	1.000	
+node	body	0	when Object.active_shape_key && Key.use_relative && Object.active_shape_key_index > 0		property	property.vertex_group	ShapeKey.vertex_group	Vertex Group	search		
+node	body	0	when Object.active_shape_key && Key.use_relative && Object.active_shape_key_index > 0		property	property.relative_key	ShapeKey.relative_key	Relative To	search		
+node	body	0	when Object.active_shape_key && !Key.use_relative		property	property.interpolation	ShapeKey.interpolation	Interpolation	choice	Linear	
+node	body	0	when Object.active_shape_key && !Key.use_relative		active	Object.mode != "EDIT" && !Object.show_only_shape_key
+node	body	1			property	property.eval_time	Key.eval_time	Evaluation Time	number	0.000	
 panel	data.curve	DATA_PT_curve_animation	Animation		1	0	1fff80000181f0000607c0000000000	
 node	body	0	1fff80000000f0000003c0000000000		label	Curve
 node	body	0	1fff800000010000000400000000000		label	Surface Curve
@@ -508,15 +521,28 @@ node	body	0	3fffffc0000019f0000067c01ffffffff		operator	object.shape_key_add.no_
 node	body	0	3fffffc0000019f0000067c01ffffffff		operator	object.shape_key_remove	Remove Shape Key	REMOVE	
 node	body	0	3fffffc0000019f0000067c01ffffffff		separator
 node	body	0	3fffffc0000019f0000067c01ffffffff		submenu	MESH_MT_shape_key_context_menu	Shape Key Specials	DOWNARROW_HLT
-node	body	0	3e002		separator
-node	body	0	3e002		operator	object.shape_key_move.up	Move Shape Key	TRIA_UP	
-node	body	0	3e002		operator	object.shape_key_move.down	Move Shape Key	TRIA_DOWN	
+node	body	0	when Object.active_shape_key		separator
+node	body	0	when Object.active_shape_key		operator	object.shape_key_move.up	Move Shape Key	TRIA_UP	
+node	body	0	when Object.active_shape_key		operator	object.shape_key_move.down	Move Shape Key	TRIA_DOWN	
 node	body	0	3fffffc000000000000000001ffffffff		property	property.add_rest_position_attribute	Object.add_rest_position_attribute	Add Rest Position	toggle	0	
-node	body	0	3e002		property	property.use_relative	Key.use_relative	Relative	toggle	1	
-node	body	0	3e002		property	property.show_only_shape_key	Object.show_only_shape_key	Solo Active Shape Key	toggle	0	
-node	body	0	3e002		property	property.use_shape_key_edit_mode	Object.use_shape_key_edit_mode	Shape Key Edit Mode	toggle	0	
-node	body	0	3e002		operator	object.shape_key_clear	Clear Shape Keys	X	
+node	body	0	when Object.active_shape_key		enabled	Object.mode != "EDIT"
+node	body	1			property	property.use_relative	Key.use_relative	Relative	toggle	1	
+node	body	0	when Object.active_shape_key		active	Object.mode != "EDIT"
+node	body	1			property	property.show_only_shape_key	Object.show_only_shape_key	Solo Active Shape Key	toggle	0	
+node	body	0	when Object.active_shape_key		property	property.use_shape_key_edit_mode	Object.use_shape_key_edit_mode	Shape Key Edit Mode	toggle	0	
+node	body	0	when Object.active_shape_key && Key.use_relative		operator	object.shape_key_clear	Clear Shape Keys	X	
 node	body	0	when Object.active_shape_key && !Key.use_relative		operator	object.shape_key_retime		RECOVER_LAST	
+node	body	0	when Object.active_shape_key && Key.use_relative && Object.active_shape_key_index > 0		active	Object.mode != "EDIT" && !Object.show_only_shape_key
+node	body	1			property	property.value	ShapeKey.value	Value	number	0.000	
+node	body	0	when Object.active_shape_key && Key.use_relative && Object.active_shape_key_index > 0		active	Object.mode != "EDIT" && !Object.show_only_shape_key
+node	body	1			column	1
+node	body	2			property	property.slider_min	ShapeKey.slider_min	Range Min	number	0.000	
+node	body	2			property	property.slider_max	ShapeKey.slider_max	Max	number	1.000	
+node	body	0	when Object.active_shape_key && Key.use_relative && Object.active_shape_key_index > 0		property	property.vertex_group	ShapeKey.vertex_group	Vertex Group	search		
+node	body	0	when Object.active_shape_key && Key.use_relative && Object.active_shape_key_index > 0		property	property.relative_key	ShapeKey.relative_key	Relative To	search		
+node	body	0	when Object.active_shape_key && !Key.use_relative		property	property.interpolation	ShapeKey.interpolation	Interpolation	choice	Linear	
+node	body	0	when Object.active_shape_key && !Key.use_relative		active	Object.mode != "EDIT" && !Object.show_only_shape_key
+node	body	1			property	property.eval_time	Key.eval_time	Evaluation Time	number	0.000	
 panel	data.lattice	DATA_PT_lattice_animation	Animation		1	0	1fff800000180000006000000000000	
 node	body	0			label	Lattice
 node	body	0			operator	template.action	Action		#642
@@ -717,15 +743,28 @@ node	body	0	3fffffc0000019f0000067c01ffffffff		operator	object.shape_key_add.no_
 node	body	0	3fffffc0000019f0000067c01ffffffff		operator	object.shape_key_remove	Remove Shape Key	REMOVE	
 node	body	0	3fffffc0000019f0000067c01ffffffff		separator
 node	body	0	3fffffc0000019f0000067c01ffffffff		submenu	MESH_MT_shape_key_context_menu	Shape Key Specials	DOWNARROW_HLT
-node	body	0	3e002		separator
-node	body	0	3e002		operator	object.shape_key_move.up	Move Shape Key	TRIA_UP	
-node	body	0	3e002		operator	object.shape_key_move.down	Move Shape Key	TRIA_DOWN	
+node	body	0	when Object.active_shape_key		separator
+node	body	0	when Object.active_shape_key		operator	object.shape_key_move.up	Move Shape Key	TRIA_UP	
+node	body	0	when Object.active_shape_key		operator	object.shape_key_move.down	Move Shape Key	TRIA_DOWN	
 node	body	0	3fffffc000000000000000001ffffffff		property	property.add_rest_position_attribute	Object.add_rest_position_attribute	Add Rest Position	toggle	0	
-node	body	0	3e002		property	property.use_relative	Key.use_relative	Relative	toggle	1	
-node	body	0	3e002		property	property.show_only_shape_key	Object.show_only_shape_key	Solo Active Shape Key	toggle	0	
-node	body	0	3e002		property	property.use_shape_key_edit_mode	Object.use_shape_key_edit_mode	Shape Key Edit Mode	toggle	0	
-node	body	0	3e002		operator	object.shape_key_clear	Clear Shape Keys	X	
+node	body	0	when Object.active_shape_key		enabled	Object.mode != "EDIT"
+node	body	1			property	property.use_relative	Key.use_relative	Relative	toggle	1	
+node	body	0	when Object.active_shape_key		active	Object.mode != "EDIT" || Object.use_shape_key_edit_mode
+node	body	1			property	property.show_only_shape_key	Object.show_only_shape_key	Solo Active Shape Key	toggle	0	
+node	body	0	when Object.active_shape_key		property	property.use_shape_key_edit_mode	Object.use_shape_key_edit_mode	Shape Key Edit Mode	toggle	0	
+node	body	0	when Object.active_shape_key && Key.use_relative		operator	object.shape_key_clear	Clear Shape Keys	X	
 node	body	0	when Object.active_shape_key && !Key.use_relative		operator	object.shape_key_retime		RECOVER_LAST	
+node	body	0	when Object.active_shape_key && Key.use_relative && Object.active_shape_key_index > 0		active	Object.mode != "EDIT" && !Object.show_only_shape_key || Object.use_shape_key_edit_mode && !Object.show_only_shape_key
+node	body	1			property	property.value	ShapeKey.value	Value	number	0.000	
+node	body	0	when Object.active_shape_key && Key.use_relative && Object.active_shape_key_index > 0		active	Object.mode != "EDIT" && !Object.show_only_shape_key || Object.use_shape_key_edit_mode && !Object.show_only_shape_key
+node	body	1			column	1
+node	body	2			property	property.slider_min	ShapeKey.slider_min	Range Min	number	0.000	
+node	body	2			property	property.slider_max	ShapeKey.slider_max	Max	number	1.000	
+node	body	0	when Object.active_shape_key && Key.use_relative && Object.active_shape_key_index > 0		property	property.vertex_group	ShapeKey.vertex_group	Vertex Group	search		
+node	body	0	when Object.active_shape_key && Key.use_relative && Object.active_shape_key_index > 0		property	property.relative_key	ShapeKey.relative_key	Relative To	search		
+node	body	0	when Object.active_shape_key && !Key.use_relative		property	property.interpolation	ShapeKey.interpolation	Interpolation	choice	Linear	
+node	body	0	when Object.active_shape_key && !Key.use_relative		active	Object.mode != "EDIT" && !Object.show_only_shape_key || Object.use_shape_key_edit_mode && !Object.show_only_shape_key
+node	body	1			property	property.eval_time	Key.eval_time	Evaluation Time	number	0.000	
 panel	data.mesh	DATA_PT_uv_texture	UV Maps		1	0	3fffffc000000000000000001ffffffff	
 node	body	0			row	0
 node	body	1			boxed

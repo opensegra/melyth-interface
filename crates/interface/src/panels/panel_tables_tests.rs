@@ -487,3 +487,25 @@ fn the_frame_rate_preset_menu_is_one_menu_button_named_by_the_current_rate() {
     assert_eq!(body.matches("RENDER_MT_framerate_presets").count(), 1, "{body}");
     assert!(body.contains("Menu { menu: \"RENDER_MT_framerate_presets\" }, label: \"24 fps\""), "{body}");
 }
+
+#[test]
+fn shape_key_settings_are_there_for_every_kind_that_has_shape_keys() {
+    let settings = [
+        "ShapeKey.value",
+        "ShapeKey.slider_min",
+        "ShapeKey.slider_max",
+        "ShapeKey.vertex_group",
+        "ShapeKey.relative_key",
+        "ShapeKey.interpolation",
+        "Key.eval_time",
+    ];
+
+    for tab in ["data.mesh", "data.curve", "data.lattice"] {
+        let Some(panel) = panel_of_tab(tab, "DATA_PT_shape_keys") else { panic!("{tab} has the panel") };
+        let rows = format!("{:?}", panel.body);
+
+        for setting in settings {
+            assert!(rows.contains(setting), "{tab} shows {setting}");
+        }
+    }
+}

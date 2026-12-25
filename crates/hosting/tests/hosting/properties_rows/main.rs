@@ -1,4 +1,5 @@
 use melyth_engine_library as _;
 
 mod property_row_regressions;
+mod shape_key_panel_rows;
 mod traced_property_edits;
