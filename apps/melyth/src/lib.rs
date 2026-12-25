@@ -1,6 +1,3 @@
-#[cfg(test)]
-use melyth_engine_library as _;
-
 pub mod component_shot;
 pub mod detached_layer;
 pub mod engine_properties;
