@@ -1,12 +1,14 @@
 pub mod active_part_panel_context;
+pub mod collapsed_menus_icon;
 pub mod condition_clause;
 pub mod content_panels;
 pub mod cpu_device_rows;
+pub mod custom_property_content;
+pub mod custom_property_rows;
 pub mod data_block_template;
 pub mod decorator_columns;
 pub mod drawn_keys;
 pub mod enum_choices;
-pub mod collapsed_menus_icon;
 pub mod header_bars;
 pub mod header_menu;
 pub mod id_pointer_types;

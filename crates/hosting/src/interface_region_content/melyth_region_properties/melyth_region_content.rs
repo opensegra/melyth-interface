@@ -6,6 +6,8 @@ use melyth_interface::panels::active_part_panel_context::{active_part_panel_stat
 use melyth_interface::panels::panel_state_context::PanelStateContext;
 use melyth_interface::panels::properties_content::PropertiesContent;
 use melyth_interface::region::curves_brush_rows::curves_brush_owner_roots;
+use melyth_interface::region::custom_property_owners::shown_property_owners;
+use melyth_interface::region::custom_property_reading::custom_properties_content;
 use melyth_interface::region::melyth_region_content::{
     COLLECTION_FLAG_ROWS, HIDDEN_ROWS, PAINT_MODE_OWNERS, TEXTURE_OWNERS, WORLD_FAMILY, active_collection_name,
     add_part_content, armature_edit_tool_table, grease_pencil_tool_table, paint_settings_name, part_facts_of, roots,
@@ -127,6 +129,10 @@ pub fn properties_content_of(
     content.owner_roots = roots(&owner_roots);
     content.owner_roots.extend(scene_tab_owner_roots(content.data_block_name_of(WORLD_FAMILY)));
     content.add_lists(engine_lists);
+    content.custom_properties = custom_properties_content(
+        engine,
+        shown_property_owners(engine, (part, object.as_ref()), scene.as_ref(), texture.as_ref().map(|shown| shown.id)),
+    );
 
     content
 }

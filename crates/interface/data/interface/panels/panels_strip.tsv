@@ -329,3 +329,5 @@ node	body	3	when Strip.type != "SOUND" && render.use_multiview		operator	templat
 node	body	0	when Strip.type != "SOUND"		label	Resolution
 node	body	0	when Strip.type != "SOUND"		label	None
 node	body	0	when Strip.type == "IMAGE" || Strip.type != "SOUND" && Strip.type != "IMAGE"		label	FPS
+panel	strip	STRIP_PT_custom_props	Custom Properties		1	0		
+node	body	0			operator	wm.properties_add.active_strip	New	ADD	#3113

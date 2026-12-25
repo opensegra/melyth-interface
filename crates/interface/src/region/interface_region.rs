@@ -15,8 +15,8 @@ use crate::panel_column_drag::{PanelColumnDrag, PanelDragAnswer};
 use crate::panels::panel_definition::PanelDefinition;
 use crate::panels::properties_content::PropertiesContent;
 use crate::tree::kept_region::{ChangedValues, InputRevision, KeptRegion, RegionInputs};
-use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 
 use crate::panels::panel_row::RegionLayout;
 use crate::region::live_property::LiveProperty;
@@ -185,6 +185,7 @@ impl InterfaceRegion {
             || self.content.node_views != content.node_views
             || self.content.data_block_choices != content.data_block_choices
             || self.content.decorators != content.decorators
+            || self.content.custom_properties != content.custom_properties
             || self.content.physics != content.physics
             || self.content.physics_buttons != content.physics_buttons;
 

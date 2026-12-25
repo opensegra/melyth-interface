@@ -1,7 +1,8 @@
-use melyth_interface_draw::layout_tree::{ChoiceOption, CurvePoints, PropertyControl, RampStop};
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
+use melyth_interface_draw::layout_tree::{ChoiceOption, CurvePoints, PropertyControl, RampStop};
 use std::collections::BTreeMap;
 
+use crate::panels::custom_property_content::CustomPropertiesContent;
 use crate::panels::panel_state_context::PanelStateContext;
 use melyth_action_values::document::preferences::mapping_edits::{ColorRampOwner, CurveMappingOwner};
 use melyth_action_values::document::preferences::profile_edits::ProfileOwner;
@@ -176,6 +177,7 @@ pub struct PropertiesContent {
     pub node_views: Vec<NodeViewContent>,
     pub decorators: Vec<(String, KeyframeDecorator)>,
     pub data_block_choices: Vec<(String, Vec<ChoiceOption>)>,
+    pub custom_properties: Vec<CustomPropertiesContent>,
 }
 
 impl PropertiesContent {

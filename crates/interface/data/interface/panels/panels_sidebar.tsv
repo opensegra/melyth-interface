@@ -786,7 +786,7 @@ node	body	0			property	property.translation		Location	number	0 m|0 m|0 m
 node	body	0			property	property.rotation		Rotation	number	0°|0°|0°	
 node	body	0			property	property.scale		Scale	number	1.000|1.000|1.000	
 panel	sidebar.node.node	NODE_PT_active_node_custom_properties	Custom Properties		1	0	when context.active_node	
-node	body	0			operator	wm.properties_add	New	ADD	
+node	body	0			operator	wm.properties_add	New	ADD	#3113
 node	body	0			separator
 node	body	0			operator	wm.properties_edit_value	Edit Value		
 node	body	0			operator	template.ID	Data-Block		
@@ -854,7 +854,7 @@ panel	sidebar.dopesheet.action	DOPESHEET_PT_action_slot	Slot		0	0	when context.a
 node	body	0			property	property.name_display	ActionSlot.name_display	Name	text		
 node	body	0			label	Type
 panel	sidebar.dopesheet.action	DOPESHEET_PT_custom_props_action	Custom Properties		1	0	when context.active_action	
-node	body	0			operator	wm.properties_add	New	ADD	
+node	body	0			operator	wm.properties_add	New	ADD	#3113
 node	body	0			separator
 node	body	0			operator	wm.properties_edit_value	Edit Value		
 node	body	0			operator	template.ID	Data-Block		
