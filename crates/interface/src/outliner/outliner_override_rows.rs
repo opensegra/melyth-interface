@@ -20,7 +20,6 @@ use melyth_action_values::rigging::property_catalogue::property_definition;
 use melyth_actions::outliner_view::outliner_data_blocks::OutlinerDataBlockKind;
 use melyth_actions::outliner_view::outliner_settings::OutlinerSearch;
 use melyth_foundation::names::variant_names::named_variant;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_action_values::rigging::key_state::KeyState;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
@@ -233,14 +232,13 @@ pub fn natural_children(
         children.push(object_data);
     }
     if parent_key.kind == DataBlockKind::Collection
-        && let Some(found) = engine.project().collection(CollectionId(parent_key.id))
+        && let Some(found) = engine.collection(CollectionId(parent_key.id))
     {
         let objects = found.objects.iter().map(|part| DataBlockKey { kind: DataBlockKind::Object, id: part.0 });
         let nested: Vec<DataBlockKey> = engine
-            .project()
-            .every_collection()
-            .filter(|collection| collection.parent == Some(CollectionId(parent_key.id)))
-            .map(|collection| DataBlockKey { kind: DataBlockKind::Collection, id: collection.id.0 })
+            .child_collections(CollectionId(parent_key.id))
+            .into_iter()
+            .map(|collection| DataBlockKey { kind: DataBlockKind::Collection, id: collection.0 })
             .collect();
 
         children.extend(objects);

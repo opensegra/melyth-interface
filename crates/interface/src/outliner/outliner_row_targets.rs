@@ -4,13 +4,11 @@ use crate::outliner::outliner_snapshot::OutlinerRowKind;
 use melyth_action_values::assets::library::data::block_key::{DataBlockKey, DataBlockKind};
 use melyth_action_values::document::part::id::PartId;
 use melyth_action_values::document::reference::ReferenceId;
-use melyth_action_values::document::scene_id::SceneId;
 use melyth_action_values::rigging::collection::CollectionId;
 use melyth_action_values::rigging::light::data::LightType;
 use melyth_actions::outliner_view::outliner_data_blocks::OutlinerDataBlockKind;
 use melyth_foundation::names::variant_names::named_variant;
-use melyth_operators::editing_scene_core::outliner_data_block_facts::outliner_object_kind;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 #[derive(Clone, Debug, PartialEq)]
@@ -132,7 +130,7 @@ pub fn parse_row_target(row_path: &str) -> RowTarget {
 }
 
 pub fn object_icon_word(engine: &EngineSnapshot, object: u64) -> &'static str {
-    engine.project().part(PartId(object)).map_or("EMPTY", |part| outliner_object_kind(&part.kind).icon_word())
+    engine.object_row_facts(PartId(object)).map_or("EMPTY", |row| row.outliner_kind.icon_word())
 }
 
 pub fn object_icon(engine: &EngineSnapshot, object: u64) -> String {
@@ -140,7 +138,7 @@ pub fn object_icon(engine: &EngineSnapshot, object: u64) -> String {
 }
 
 pub fn object_data_icon(engine: &EngineSnapshot, object: u64) -> String {
-    let light_icon = match engine.project().light_of(PartId(object)).map(|light| light.light_type) {
+    let light_icon = match engine.object_row_facts(PartId(object)).and_then(|row| row.light_type) {
         Some(LightType::Point) => "LIGHT_POINT",
         Some(LightType::Sun) => "LIGHT_SUN",
         Some(LightType::Spot) => "LIGHT_SPOT",
@@ -175,7 +173,7 @@ pub fn data_block_icon(kind: &str) -> &'static str {
 }
 
 pub fn collection_icon(engine: &EngineSnapshot, id: CollectionId) -> String {
-    let tag = engine.project().collection(id).and_then(|collection| collection.color_tag.tag_number());
+    let tag = engine.collection(id).and_then(|collection| collection.color_tag.tag_number());
 
     match tag {
         Some(number) => format!("COLLECTION_COLOR_{number:02}"),
@@ -239,36 +237,23 @@ pub fn kind_of(target: &RowTarget) -> OutlinerRowKind {
 }
 
 pub fn collection_name(engine: &EngineSnapshot, id: CollectionId) -> Option<String> {
-    let project = engine.project();
-
-    project
-        .collections()
-        .iter()
-        .chain(project.pooled_collections())
-        .chain(project.linking_collections())
-        .find(|collection| collection.id == id)
-        .map(|collection| collection.name.clone())
+    engine.data_block_name(DataBlockKey { kind: DataBlockKind::Collection, id: id.0 })
 }
 
 pub fn object_name(engine: &EngineSnapshot, id: PartId) -> Option<String> {
-    let project = engine.project();
-
-    project.parts().iter().chain(project.pooled_parts()).find(|part| part.id == id).map(|part| part.name.clone())
+    engine.data_block_name(DataBlockKey { kind: DataBlockKind::Object, id: id.0 })
 }
 
 pub fn bone_name(engine: &EngineSnapshot, object: u64, bone: usize) -> Option<String> {
-    engine
-        .project()
-        .armature_of(PartId(object))
-        .and_then(|armature| armature.bones.get(bone))
-        .map(|found| found.name.clone())
+    engine.armature_of(PartId(object))?.bones.get(bone).map(|found| found.name.clone())
 }
 
 pub fn constraint_name(engine: &EngineSnapshot, object: u64, bone: usize, index: usize) -> Option<String> {
     let bone_name = bone_name(engine, object, bone)?;
-    let pose = engine.project().part(PartId(object))?.pose.as_ref()?;
 
-    pose.channels
+    engine
+        .pose_of(PartId(object))?
+        .channels
         .iter()
         .find(|channel| channel.name == bone_name)
         .and_then(|channel| channel.constraints.get(index))
@@ -290,18 +275,17 @@ pub fn block_icon(engine: &EngineSnapshot, block: DataBlockKey) -> String {
 }
 
 pub fn name_of(engine: &EngineSnapshot, target: &RowTarget, data_name: Option<&str>) -> Option<String> {
-    let project = engine.project();
-
     match target {
-        RowTarget::Scene(id) => project.scenes().by_id(SceneId(*id)).map(|scene| scene.name.clone()),
+        RowTarget::Scene(id) => engine.data_block_name(DataBlockKey { kind: DataBlockKind::Scene, id: *id }),
         RowTarget::ViewLayer(index) => {
-            project.active_scene().and_then(|scene| scene.view_layers.get(*index)).map(|layer| layer.name.clone())
+            engine.scene_facts().and_then(|scene| scene.view_layers.names.into_iter().nth(*index))
         }
         RowTarget::SceneCollection => Some("Scene Collection".to_owned()),
-        RowTarget::References => Some(format!("References  {}", project.references().len())),
-        RowTarget::Reference(id) => project
+        RowTarget::References => Some(format!("References  {}", engine.references().len())),
+        RowTarget::Reference(id) => engine
             .references()
-            .by_id(ReferenceId(*id))
+            .into_iter()
+            .find(|reference| reference.id == ReferenceId(*id))
             .map(|reference| format!("{} · {}", reference.name, reference.view.label())),
         RowTarget::Collection(id) | RowTarget::StoredCollection(id) => collection_name(engine, CollectionId(*id)),
         RowTarget::Object(id) | RowTarget::StoredObject(id) => object_name(engine, PartId(*id)),
@@ -309,14 +293,14 @@ pub fn name_of(engine: &EngineSnapshot, target: &RowTarget, data_name: Option<&s
         RowTarget::Pose(_) => Some("Pose".to_owned()),
         RowTarget::Bone { object, bone, .. } => bone_name(engine, *object, *bone),
         RowTarget::BoneCollections(_) => Some("Bone Collections".to_owned()),
-        RowTarget::BoneCollection { object, index } => project
+        RowTarget::BoneCollection { object, index } => engine
             .armature_of(PartId(*object))
             .and_then(|armature| armature.collections.get(*index))
             .map(|found| found.name.clone()),
         RowTarget::Constraints { .. } => Some("Constraints".to_owned()),
         RowTarget::Constraint { object, bone, index } => constraint_name(engine, *object, *bone, *index),
         RowTarget::Skeleton => {
-            project.skeleton().as_ref().map(|skeleton| format!("Skeleton  {} joints", skeleton.joints.len()))
+            engine.skeleton().map(|skeleton| format!("Skeleton  {} joints", skeleton.joints.len()))
         }
         RowTarget::FileRoot => Some("Current File".to_owned()),
         RowTarget::Group(_) | RowTarget::Block(_) | RowTarget::Unknown => None,

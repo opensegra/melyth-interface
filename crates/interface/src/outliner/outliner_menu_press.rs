@@ -8,7 +8,7 @@ use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::operator_connection::choice_words::ChoiceWord;
 use melyth_action_values::rigging::collection::CollectionId;
 use melyth_actions::data::DataAction;
-use melyth_actions::data::data_actions::data_reads::OutlinerRead;
+use melyth_actions::outliner_view::OutlinerView;
 use melyth_actions::object::ObjectAction;
 use melyth_actions::outliner_view::outliner_settings::OutlinerViewRequest;
 use melyth_actions::press_plan::PressPlan;
@@ -18,9 +18,8 @@ use melyth_actions::actions_animation::AnimationAction;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_foundation::names::variant_names::named_variant;
 use melyth_actions::operator_ids::Action;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
-use melyth_operators::session_outliner_core::outliner_action_answers::{OutlinerAnswer, answer_outliner_read};
 
 use crate::outliner::outliner_area_request::OutlinerAreaRequest;
 use crate::outliner::outliner_file_rows::blocks_of_kind;
@@ -194,7 +193,6 @@ fn fake_user_plan(engine: &EngineSnapshot, target: &RowTarget, fake_user: bool) 
 
     let path = if kind == DataBlockKind::Collection {
         engine
-            .project()
             .collection(CollectionId(id))
             .map(|collection| format!("collections[\"{}\"].use_fake_user", collection.name))
     } else {
@@ -328,10 +326,8 @@ fn walk_press(engine: &EngineSnapshot, pick: &OutlinerPick, view: &OutlinerViewR
         return Some(OutlinerMenuPress::Plan(PressPlan::default()));
     };
 
-    let read = OutlinerRead::OutlinerWalkTarget { view: view.clone(), direction, widens };
-    let OutlinerAnswer::WalkTarget(walked) = answer_outliner_read(engine, read) else {
-        return Some(OutlinerMenuPress::Plan(PressPlan::default()));
-    };
+    let facts = engine.outliner_facts();
+    let (_, walked) = OutlinerView::of(&facts, view).walk(direction, widens);
 
     Some(OutlinerMenuPress::Walk {
         plan: PressPlan::of_action(DataAction::OutlinerWalkSelect { view: view.clone(), direction, widens }),
