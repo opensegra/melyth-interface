@@ -67,6 +67,7 @@ pub enum PanelTemplate {
     LightLinkingCollection,
     Marker,
     Matrix,
+    Metadata,
     Modifiers,
     Movieclip,
     MovieclipInformation,
@@ -94,7 +95,7 @@ pub enum PanelTemplate {
     Waveform,
 }
 
-const TEMPLATES: [(PanelTemplate, &str); 64] = [
+const TEMPLATES: [(PanelTemplate, &str); 65] = [
     (PanelTemplate::Id, "ID"),
     (PanelTemplate::IdPreview, "ID_preview"),
     (PanelTemplate::AnyId, "any_ID"),
@@ -149,6 +150,7 @@ const TEMPLATES: [(PanelTemplate, &str); 64] = [
     (PanelTemplate::Track, "track"),
     (PanelTemplate::Transform, "transform"),
     (PanelTemplate::UvVertex, "uv_vertex"),
+    (PanelTemplate::Metadata, "metadata"),
     (PanelTemplate::Vectorscope, "vectorscope"),
     (PanelTemplate::VertexWeights, "vertex_weights"),
     (PanelTemplate::Waveform, "waveform"),

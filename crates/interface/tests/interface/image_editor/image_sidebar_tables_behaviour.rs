@@ -1,4 +1,4 @@
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use melyth_actions::mask::mask_action::{MaskAction, MaskPropertyOwner};
 use melyth_actions::operator_ids::Action;
@@ -14,7 +14,7 @@ use melyth_interface::image_editor::image_editor_controls::{
     UV_CURSOR_Y,
 };
 use melyth_interface::image_editor::image_editor_region::ImageEditorRegion;
-use melyth_interface::image_editor::image_editor_shown::ImageDetails;
+use melyth_interface::image_editor::image_editor_shown::{ImageDetails, MetadataShown};
 use melyth_interface::image_editor::image_editor_snapshot::{
     CORNER_VERTEX_SELECTED, ImageEditorSnapshot, ImageEntry, MaskLayerShown, MaskShown, ShownPicture, UvMeshShown,
 };
@@ -290,6 +290,72 @@ fn the_uv_vertex_panel_follows_its_c_poll_on_the_edited_mesh() {
         !shows_uv(&ImageEditorSnapshot { is_uv_editor: false, ..uv_snapshot() }),
         "the image editor is not in UV mode"
     );
+}
+
+fn shown_texts(rows: &[PanelRow], found: &mut Vec<String>) {
+    for row in rows {
+        match row {
+            PanelRow::Label { text, .. } => found.push(text.clone()),
+            other => shown_texts(other.child_rows(), found),
+        }
+    }
+}
+
+fn metadata_content(is_render_result: bool) -> SidebarContent {
+    let settings = ImageAreaSettings { image: Some(7), ..ImageAreaSettings::default() };
+    let entry = ImageEntry { id: 7, name: "Shot".to_owned(), is_render_result, ..ImageEntry::default() };
+    let mut snapshot =
+        ImageEditorSnapshot { images: vec![entry].into(), picture: Some(picture()), ..ImageEditorSnapshot::default() };
+
+    snapshot.render_slots.metadata = MetadataShown {
+        top_left: Some("File: shot: final.melyth".to_owned()),
+        bottom_row: vec!["Frame: 001".to_owned()],
+        ..MetadataShown::default()
+    };
+
+    let facts =
+        SidebarFacts { snapshot: &snapshot, settings: &settings, waveform: None, vectorscope: None, slot_rename: None };
+
+    sidebar_content(&facts, SidebarTab::Image, &BTreeSet::new())
+}
+
+fn metadata_body(content: &SidebarContent) -> Vec<PanelRow> {
+    content
+        .layout
+        .panels
+        .iter()
+        .find(|panel| panel.id == "IMAGE_PT_metadata")
+        .map(|panel| panel.body.clone())
+        .unwrap_or_default()
+}
+
+#[test]
+fn the_metadata_panel_lists_the_render_results_fields_as_name_and_text() {
+    let mut texts = Vec::new();
+
+    shown_texts(&metadata_body(&metadata_content(true)), &mut texts);
+
+    assert_eq!(texts, ["File", "shot: final.melyth", "Frame", "001"]);
+}
+
+#[test]
+fn the_metadata_panel_is_the_last_of_its_tab_in_both_editors() {
+    let settings = ImageAreaSettings { image: Some(7), ..ImageAreaSettings::default() };
+    let in_uv_editor = panel_ids(&content_of(&uv_snapshot(), &settings, SidebarTab::Image));
+    let in_image_editor = panel_ids(&metadata_content(false));
+
+    assert_eq!(in_uv_editor.first().map(String::as_str), Some("IMAGE_PT_uv"));
+    assert_eq!(in_uv_editor.last().map(String::as_str), Some("IMAGE_PT_metadata"));
+    assert_eq!(in_image_editor.last().map(String::as_str), Some("IMAGE_PT_metadata"));
+}
+
+#[test]
+fn an_image_from_a_file_shows_one_row_that_waits_for_its_metadata() {
+    let mut controls = Vec::new();
+
+    drawn_controls(&metadata_body(&metadata_content(false)), &mut controls);
+
+    assert_eq!(controls, [("template.metadata".to_owned(), false)]);
 }
 
 #[test]

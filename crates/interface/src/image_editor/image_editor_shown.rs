@@ -170,6 +170,8 @@ impl ImageDetails {
     }
 }
 
+const FIELD_SEPARATOR: &str = ": ";
+
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct MetadataShown {
     pub top_left: Option<String>,
@@ -188,6 +190,18 @@ impl MetadataShown {
             && self.note.is_none()
             && self.bottom_lines.is_empty()
             && self.bottom_row.is_empty()
+    }
+
+    pub fn fields(&self) -> Vec<(&str, &str)> {
+        self.top_left
+            .iter()
+            .chain(&self.note)
+            .chain(&self.top_lines)
+            .chain(&self.bottom_row)
+            .chain(&self.top_right)
+            .chain(&self.bottom_lines)
+            .filter_map(|line| line.split_once(FIELD_SEPARATOR))
+            .collect()
     }
 }
 

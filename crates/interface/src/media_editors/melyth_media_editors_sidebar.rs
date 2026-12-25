@@ -1,4 +1,5 @@
 use crate::media_editors::media_editor_snapshot::{SequencerStrip, SidebarTab};
+use melyth_action_values::sequencer::strip::view::{PreviewDisplayMode, SequencerViewType};
 use melyth_action_values::video_editing::clip_editor_kinds::{ClipEditorMode, ClipEditorViewType};
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
@@ -6,6 +7,7 @@ use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 const SEQUENCER_TOOL_TAB: (&str, &str) = ("Tool", "sidebar.sequencer.tool");
 const SEQUENCER_PROXY_TAB: (&str, &str) = ("Proxy", "sidebar.sequencer.proxy");
 const SEQUENCER_CACHE_TAB: (&str, &str) = ("Cache", "sidebar.sequencer.cache");
+const SEQUENCER_METADATA_TAB: (&str, &str) = ("Metadata", "sidebar.sequencer.metadata");
 const SEQUENCER_VIEW_TAB: (&str, &str) = ("View", "sidebar.sequencer.view");
 
 const CLIP_TRACK_TAB: (&str, &str) = ("Track", "sidebar.clip.track");
@@ -31,7 +33,11 @@ pub fn shows_the_editors_clip(engine: &EngineSnapshot) -> bool {
     engine.editors_movie_clip().is_some()
 }
 
-pub fn sequencer_sidebar_tabs(strips: &[SequencerStrip]) -> Vec<SidebarTab> {
+pub fn shows_the_sequencer_picture(view_type: SequencerViewType, display_mode: PreviewDisplayMode) -> bool {
+    view_type.shows_preview() && display_mode == PreviewDisplayMode::Image
+}
+
+pub fn sequencer_sidebar_tabs(strips: &[SequencerStrip], shows_picture: bool) -> Vec<SidebarTab> {
     let has_active_strip = strips.iter().any(|strip| strip.active);
 
     tabs_of(&[
@@ -39,6 +45,7 @@ pub fn sequencer_sidebar_tabs(strips: &[SequencerStrip]) -> Vec<SidebarTab> {
         (SEQUENCER_PROXY_TAB, has_active_strip),
         (SEQUENCER_CACHE_TAB, has_active_strip),
         (SEQUENCER_VIEW_TAB, true),
+        (SEQUENCER_METADATA_TAB, shows_picture),
     ])
 }
 
