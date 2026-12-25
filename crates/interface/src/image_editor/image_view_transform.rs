@@ -5,7 +5,7 @@ use crate::image_editor::image_area_settings::ImageCentre;
 use melyth_screen_values::image_view_geometry::image_view_fitting;
 
 pub const UV_SPACE_PIXELS: f64 = 256.0;
-pub const ZOOM_STEP: f64 = 1.25;
+pub const ZOOM_STEP: f64 = 1.259_921_049_894_873;
 pub const SMALLEST_ZOOM: f64 = 1.0 / 128.0;
 pub const LARGEST_ZOOM: f64 = 512.0;
 const FRAME_SELECTED_MARGIN: f64 = 1.4;

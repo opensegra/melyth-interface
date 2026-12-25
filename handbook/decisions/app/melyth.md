@@ -12590,3 +12590,16 @@ The tab menu now comes from its recorded rows; each row that names a workspace t
 
 The Drivers window does not open its Drivers tab or pick the curve of the hovered value yet. Revert to Saved Preferences does
 nothing yet, because no preferences file is written.
+
+## D-22421 · Image and Node editor view operators run from every menu and search
+**Where:** apps/melyth/src/interface_session/canvas_views.rs, crates/interface/src/image_editor/image_view_actions.rs, crates/interface/src/node_editor/node_view_navigation.rs
+
+2026-12-25. The keys and menus of these two editors already ran their view operators. Menu search and the recorded context
+menus did not, because they press a typed operator. Each editor now reads it into its closed list of view changes.
+
+The Image editor now follows the reference in three places. A zoom step is the cube root of two, so three steps double the
+picture. A zoom ratio keeps the centre of the view, cut to a whole pixel, and ignores the pointer. Scrolling moves the
+picture with the fingers. The Node editor centres a lone node at the zoom shown when the view is larger than the node;
+a lone frame node is still zoomed to fit.
+
+The zoom limits of the Image editor stay fixed at 1/128 and 512. The reference derives them from the picture and the area.

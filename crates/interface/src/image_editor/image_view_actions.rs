@@ -1,5 +1,8 @@
+use melyth_action_values::operator_connection::OperatorId;
+use melyth_action_values::operator_connection::choice_words::ChoiceWord;
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
+use crate::hit_path::pressed_operation::PressedOperation;
 use crate::image_editor::image_area_settings::{ImageAreaSettings, ImageCentre};
 use crate::image_editor::image_editor_snapshot::ImageEditorSnapshot;
 use crate::image_editor::image_view_transform::{ImageViewTransform, UV_SPACE_PIXELS, ZOOM_STEP, clamped_zoom};
@@ -16,6 +19,28 @@ pub enum ImageViewAction {
     ZoomIn,
     ZoomOut,
     ZoomRatio { numerator: f64, denominator: f64 },
+}
+
+impl ImageViewAction {
+    pub fn of_operation(operation: &PressedOperation) -> Option<Self> {
+        let PressedOperation::Operator { operator, choice } = operation else { return None };
+
+        match *operator {
+            OperatorId::IMAGE_VIEW_ALL if choice.names(ChoiceWord::FitView) => Some(Self::ZoomToFit),
+            OperatorId::IMAGE_VIEW_ALL => Some(Self::FrameAll),
+            OperatorId::IMAGE_VIEW_SELECTED => Some(Self::FrameSelected),
+            OperatorId::IMAGE_VIEW_CENTER_CURSOR => Some(Self::CentreCursor),
+            OperatorId::IMAGE_VIEW_CURSOR_CENTER => Some(Self::CursorCentre),
+            OperatorId::IMAGE_VIEW_ZOOM_IN => Some(Self::ZoomIn),
+            OperatorId::IMAGE_VIEW_ZOOM_OUT => Some(Self::ZoomOut),
+            OperatorId::IMAGE_VIEW_ZOOM_RATIO => {
+                let numerator = choice.number_of(ChoiceWord::Ratio).unwrap_or(1.0);
+
+                Some(Self::ZoomRatio { numerator, denominator: 1.0 })
+            }
+            _ => None,
+        }
+    }
 }
 
 pub fn view_transform_of(
@@ -117,7 +142,9 @@ pub fn apply_view_action(
             settings.centre = centre;
         }
         ImageViewAction::ZoomRatio { numerator, denominator } => {
-            zoom_view(settings, view, numerator / denominator, pointer);
+            zoom_view(settings, view, numerator / denominator, None);
+            settings.centre =
+                ImageCentre { x_pixels: settings.centre.x_pixels.trunc(), y_pixels: settings.centre.y_pixels.trunc() };
         }
     }
 

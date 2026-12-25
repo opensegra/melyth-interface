@@ -111,6 +111,7 @@ mod animation_framing;
 mod area_refresh;
 mod area_tree_runs;
 mod batch_rename;
+mod canvas_views;
 mod child_window_store;
 mod child_windows;
 mod clear_recent;

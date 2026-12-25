@@ -59,6 +59,8 @@ impl InterfaceSession {
             .or_else(|| self.ran_file_framing(operation))
             .or_else(|| self.ran_sequencer_view(operation))
             .or_else(|| self.ran_clip_view(operation))
+            .or_else(|| self.ran_image_view(operation))
+            .or_else(|| self.ran_node_view(operation))
     }
 
     fn ran_web_operator(&mut self, operation: &PressedOperation) -> Option<bool> {

@@ -4,6 +4,7 @@ mod node_editor_tools_behaviour;
 mod node_editor_without_tree;
 mod node_row_tables;
 mod node_sidebar_template_table;
+mod node_view_operators;
 mod published_operators;
 mod retained_parts;
 mod sidebar_tables_behaviour;
