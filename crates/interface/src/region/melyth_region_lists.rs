@@ -13,7 +13,7 @@ use melyth_actions::mesh::mesh_data_actions::mesh_data_action::MeshDataAction;
 use melyth_actions::object::object_data_actions::object_data_action::ObjectDataAction;
 use melyth_actions::operator_ids::Action;
 use melyth_operators::editing_mesh_core::mesh_attribute_edits::mesh_attribute_reads::MeshAttributeReads;
-use melyth_operators::physics_card_lists::particle_system_rows;
+use melyth_engine_session::physics_facts::PartPhysicsFacts;
 use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
@@ -55,15 +55,14 @@ pub fn engine_lists_of(
     engine: &EngineSnapshot,
     part: Option<PartId>,
     mode: ViewportMode,
+    physics: Option<&PartPhysicsFacts>,
 ) -> Vec<(String, ListContent)> {
     let mut lists =
         vec![(ADD_ONS.to_owned(), ListContent { arrival: Some(ADD_ONS_ARRIVAL.to_owned()), ..ListContent::default() })];
     let Some(part_id) = part else { return lists };
 
-    if let Some(systems) = particle_system_rows(engine, part_id) {
-        let active = Some(systems.active).filter(|index| *index < systems.rows.len());
-
-        lists.push((PARTICLE_SYSTEMS.to_owned(), ListContent { rows: systems.rows, active, arrival: None }));
+    if let Some(systems) = physics.map(|part| &part.particle_systems) {
+        lists.push((PARTICLE_SYSTEMS.to_owned(), listed(systems.rows.clone(), Some(systems.active))));
     }
 
     if mode == ViewportMode::TexturePaint {

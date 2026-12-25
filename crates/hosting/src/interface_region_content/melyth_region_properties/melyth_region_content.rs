@@ -21,6 +21,7 @@ use melyth_interface::region::melyth_region_scene_tab_roots::scene_tab_owner_roo
 use melyth_interface::region::melyth_region_texture_users::add_texture_users;
 use melyth_interface::region::melyth_region_widgets::add_widget_content;
 use melyth_interface::panels::active_part_panel_context::{active_part_panel_states, scene_panel_states};
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
@@ -36,8 +37,9 @@ pub fn properties_content_of(
         hidden_rows: HIDDEN_ROWS.iter().map(|row| (*row).to_owned()).collect(),
         ..PropertiesContent::default()
     };
+    let physics = engine.physics_facts(part);
     let texture = add_texture_users(engine, mode, part, chosen_texture_user, &mut content);
-    let engine_lists = engine_lists_of(engine, part, mode);
+    let engine_lists = engine_lists_of(engine, part, mode, physics.part.as_ref());
 
     add_modifier_content(engine, part, mode, &mut content);
     add_node_modifier_content(engine, part, &mut content);
@@ -50,8 +52,8 @@ pub fn properties_content_of(
 
     add_decorators(engine, part, &mut content);
 
-    add_physics_content(engine, part, &mut content);
-    add_physics_card_lists(engine, part, &mut content);
+    add_physics_content(&physics, &mut content);
+    add_physics_card_lists(physics.part.as_ref(), &mut content);
     add_node_views(engine, part, &mut content);
     add_data_block_choices(engine, part, &mut content);
 

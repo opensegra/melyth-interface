@@ -966,7 +966,6 @@ Melyth interface: 38 modules as one library
 | `AnimationEditorsRegion::set_shows_menus` | method | crates/interface/src/animation_editors/animation_editors_region.rs |
 | `AnimationEditorsRegion::forget_layout` | method | crates/interface/src/animation_editors/animation_editors_region.rs |
 | `AnimationEditorsRegion::clamp_channel_scroll` | method | crates/interface/src/animation_editors/animation_editors_region.rs |
-| `AnimationEditorsRegion::view_all` | method | crates/interface/src/animation_editors/animation_editors_region.rs |
 | `AnimationEditorsRegion::fly_view_to` | method | crates/interface/src/animation_editors/animation_editors_region.rs |
 | `AnimationEditorsRegion::advance_time` | method | crates/interface/src/animation_editors/animation_editors_region.rs |
 | `AnimationEditorsRegion::pointer_is_over_the_sidebar` | method | crates/interface/src/animation_editors/animation_editors_region.rs |
@@ -1073,6 +1072,13 @@ Melyth interface: 38 modules as one library
 | `lay_out_ruler` | fn | crates/interface/src/animation_editors/canvas_backdrop.rs |
 | `lay_out_markers` | fn | crates/interface/src/animation_editors/canvas_backdrop.rs |
 | `lay_out_playhead` | fn | crates/interface/src/animation_editors/canvas_backdrop.rs |
+| `ICON_ACTION` | const | crates/interface/src/animation_editors/canvas_controls.rs |
+| `TEXT_ACTION` | const | crates/interface/src/animation_editors/canvas_controls.rs |
+| `CHANNEL_SLIDER` | const | crates/interface/src/animation_editors/canvas_controls.rs |
+| `TEXT_FIELD` | const | crates/interface/src/animation_editors/canvas_controls.rs |
+| `KEY_SLIDER` | const | crates/interface/src/animation_editors/canvas_controls.rs |
+| `POPOVER_TOGGLE` | const | crates/interface/src/animation_editors/canvas_controls.rs |
+| `EditorPainter::place_table_control` | method | crates/interface/src/animation_editors/canvas_controls.rs |
 | `CIRCLE_RADIUS_POINTS` | const | crates/interface/src/animation_editors/canvas_gesture.rs |
 | `CanvasGesture` | enum | crates/interface/src/animation_editors/canvas_gesture.rs |
 | `CanvasGesture::scrubbed_frame` | method | crates/interface/src/animation_editors/canvas_gesture.rs |
@@ -1093,13 +1099,6 @@ Melyth interface: 38 modules as one library
 | `CanvasPicker::rows_between` | method | crates/interface/src/animation_editors/canvas_picking.rs |
 | `CanvasPicker::strips_in` | method | crates/interface/src/animation_editors/canvas_picking.rs |
 | `CanvasPicker::keys_where` | method | crates/interface/src/animation_editors/canvas_picking.rs |
-| `ICON_ACTION` | const | crates/interface/src/animation_editors/canvas_controls.rs |
-| `TEXT_ACTION` | const | crates/interface/src/animation_editors/canvas_controls.rs |
-| `CHANNEL_SLIDER` | const | crates/interface/src/animation_editors/canvas_controls.rs |
-| `TEXT_FIELD` | const | crates/interface/src/animation_editors/canvas_controls.rs |
-| `KEY_SLIDER` | const | crates/interface/src/animation_editors/canvas_controls.rs |
-| `POPOVER_TOGGLE` | const | crates/interface/src/animation_editors/canvas_controls.rs |
-| `EditorPainter::place_table_control` | method | crates/interface/src/animation_editors/canvas_controls.rs |
 | `row_rect` | fn | crates/interface/src/animation_editors/channel_list_layout.rs |
 | `rename_target_of` | fn | crates/interface/src/animation_editors/channel_list_layout.rs |
 | `ChannelListFrame` | struct | crates/interface/src/animation_editors/channel_list_layout.rs |
@@ -1432,6 +1431,10 @@ Melyth interface: 38 modules as one library
 | `FlownView` | struct | crates/interface/src/animation_editors/view_flight.rs |
 | `ViewFlight::toward` | method | crates/interface/src/animation_editors/view_flight.rs |
 | `ViewFlight::step` | method | crates/interface/src/animation_editors/view_flight.rs |
+| `ViewFraming` | enum | crates/interface/src/animation_editors/view_framing.rs |
+| `ViewFraming::of_operator` | method | crates/interface/src/animation_editors/view_framing.rs |
+| `AnimationEditorsRegion::frame_view` | method | crates/interface/src/animation_editors/view_framing.rs |
+| `AnimationEditorsRegion::view_all` | method | crates/interface/src/animation_editors/view_framing.rs |
 | `ANIMATION_PLAYER_WINDOW` | const | crates/interface/src/app_windows/animation_player_region.rs |
 | `PICTURE_PATH` | const | crates/interface/src/app_windows/animation_player_region.rs |
 | `PICTURE_WIDTH_PATH` | const | crates/interface/src/app_windows/animation_player_region.rs |
