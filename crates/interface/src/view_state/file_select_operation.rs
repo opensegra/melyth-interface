@@ -18,6 +18,7 @@ const GLTF_EXTENSIONS: &[&str] = &["glb", "gltf"];
 const MOTION_CAPTURE_EXTENSIONS: &[&str] = &["bvh"];
 const SVG_EXTENSIONS: &[&str] = &["svg"];
 const IMPORT_MOTION_CLIP_TITLE: &str = "Import Motion Clip";
+const SAVE_COPY_TITLE: &str = "Save Copy";
 const DANCE_MUSIC_TITLE: &str = "Sync Dance to Music";
 const PATTERN_SVG_TITLE: &str = "Export Pattern SVG";
 const MUSIC_EXTENSIONS: &[&str] = &["wav", "mp3", "ogg", "flac", "aiff"];
@@ -104,6 +105,7 @@ pub enum FileSelectOperation {
     OpenProject,
     RecoverAutoSave,
     SaveProjectAs,
+    SaveProjectCopy,
     Link,
     Append,
     Import(FileSelectFormat),
@@ -144,6 +146,7 @@ impl FileSelectOperation {
             FileSelectOperation::OpenProject => Some(OperatorId::WM_OPEN_MAINFILE),
             FileSelectOperation::RecoverAutoSave => Some(OperatorId::WM_RECOVER_AUTO_SAVE),
             FileSelectOperation::SaveProjectAs => Some(OperatorId::WM_SAVE_AS_MAINFILE),
+            FileSelectOperation::SaveProjectCopy => Some(OperatorId::WM_SAVE_AS_MAINFILE),
             FileSelectOperation::Link => Some(OperatorId::WM_LINK),
             FileSelectOperation::Append => Some(OperatorId::WM_APPEND),
             FileSelectOperation::Import(format) => Some(format.import_operator()),
@@ -162,6 +165,7 @@ impl FileSelectOperation {
             FileSelectOperation::OpenCacheFile(request) => return request.title.to_owned(),
             FileSelectOperation::ImportMotionClip => return IMPORT_MOTION_CLIP_TITLE.to_owned(),
             FileSelectOperation::ImportReferences => return "Import References".to_owned(),
+            FileSelectOperation::SaveProjectCopy => return SAVE_COPY_TITLE.to_owned(),
             FileSelectOperation::DanceMusic => return DANCE_MUSIC_TITLE.to_owned(),
             FileSelectOperation::ExportPatternSvg => return PATTERN_SVG_TITLE.to_owned(),
             _ => {}
@@ -175,7 +179,10 @@ impl FileSelectOperation {
     pub fn saves(&self) -> bool {
         matches!(
             self,
-            FileSelectOperation::SaveProjectAs | FileSelectOperation::Export(_) | FileSelectOperation::ExportPatternSvg
+            FileSelectOperation::SaveProjectAs
+                | FileSelectOperation::SaveProjectCopy
+                | FileSelectOperation::Export(_)
+                | FileSelectOperation::ExportPatternSvg
         )
     }
 
@@ -204,7 +211,9 @@ impl FileSelectOperation {
     pub fn extensions(&self) -> Vec<String> {
         let listed: &[&str] = match self {
             FileSelectOperation::OpenProject => &[PROJECT_EXTENSION, BLEND_EXTENSION],
-            FileSelectOperation::SaveProjectAs | FileSelectOperation::RecoverAutoSave => &[PROJECT_EXTENSION],
+            FileSelectOperation::SaveProjectAs
+            | FileSelectOperation::SaveProjectCopy
+            | FileSelectOperation::RecoverAutoSave => &[PROJECT_EXTENSION],
             FileSelectOperation::Import(format) | FileSelectOperation::Export(format) => format.extensions(),
             FileSelectOperation::OpenCacheFile(request) => request.extensions,
             FileSelectOperation::ImportMotionClip => MOTION_CAPTURE_EXTENSIONS,
