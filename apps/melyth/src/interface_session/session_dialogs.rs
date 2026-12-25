@@ -24,6 +24,7 @@ pub(super) struct SessionDialogs {
     pub(super) menu_search: MenuSearchDialog,
     pub(super) value_drag: Option<ValueDrag>,
     pub(super) image_open_area: Option<(String, i64)>,
+    pub(super) sound_open_strip: Option<String>,
 }
 
 impl InterfaceSession {

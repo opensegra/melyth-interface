@@ -1890,3 +1890,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22448 | The Clip editor's side panels edit the shown clip | [app/melyth.md](app/melyth.md) |
 | D-22449 | The Sequencer's side panels edit the scene's sequence | [app/melyth.md](app/melyth.md) |
 | D-22450 | Media files are chosen in the file selector | [app/melyth.md](app/melyth.md) |
+| D-22451 | The Strip tab edits the active strip | [app/melyth.md](app/melyth.md) |

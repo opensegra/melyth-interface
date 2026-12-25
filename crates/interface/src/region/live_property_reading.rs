@@ -5,6 +5,7 @@ use crate::region::annotation_rows::annotation_property;
 use crate::region::custom_property_reading::custom_property_reading;
 use crate::region::live_property::LiveProperty;
 use crate::region::settings_row_reading::settings_row_property;
+use crate::region::strip_tab_reading::{strip_element_path, strip_info_property};
 use melyth_action_values::io::export::property::PropertyKind;
 use melyth_action_values::io::export::property::PropertyValue;
 use melyth_action_values::io::export::property::{PropertyError, PropertyPath};
@@ -41,11 +42,14 @@ fn cpu_device_arrival_of(engine: &dyn SnapshotReads, path: &str) -> Option<&'sta
 }
 
 pub fn live_property_of(engine: &dyn SnapshotReads, path: &str) -> LiveProperty {
+    let element = strip_element_path(engine, path);
+    let path = element.as_deref().unwrap_or(path);
     let skipped = cpu_device_arrival_of(engine, path);
 
     let mapped = settings_row_property(engine, path)
         .or_else(|| annotation_property(engine, path))
-        .or_else(|| custom_property_reading(engine, path));
+        .or_else(|| custom_property_reading(engine, path))
+        .or_else(|| strip_info_property(engine, path));
 
     if let Some(property) = mapped {
         return match skipped {

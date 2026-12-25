@@ -26,6 +26,7 @@ use melyth_interface::region::melyth_region_texture_users::add_texture_users;
 use melyth_interface::region::melyth_region_widgets::add_widget_content;
 use melyth_interface::region::path_key_quoting::quoted;
 use melyth_interface::region::shape_key_rows::shape_key_owner_roots;
+use melyth_interface::region::strip_tab_content::add_strip_tab_content;
 use melyth_interface::region::unified_paint_owner::unified_row_roots;
 
 pub fn properties_content_of(
@@ -127,6 +128,7 @@ pub fn properties_content_of(
     content.owner_roots = roots(&owner_roots);
     content.owner_roots.extend(scene_tab_owner_roots(content.data_block_name_of(WORLD_FAMILY)));
     content.add_lists(engine_lists);
+    add_strip_tab_content(engine, &mut content);
     content.custom_properties = custom_properties_content(
         engine,
         shown_property_owners(engine, (part, object.as_ref()), scene.as_ref(), texture.as_ref().map(|shown| shown.id)),

@@ -13067,3 +13067,21 @@ Left out: the options that the reference shows beside the files, except Relative
 data-block; export of Grease Pencil to SVG and PDF, which needs the view.
 
 **Proved by** the unit tests of `media_file_operation.rs` and the tests in `file_select_actions.rs`: written, not yet run.
+
+## D-22451 · The Strip tab edits the active strip
+**Where:** crates/interface/data/interface/panels/panels_strip.tsv, crates/interface/src/region/strip_tab_content.rs, crates/interface/src/region/strip_tab_reading.rs, apps/melyth/src/interface_session/strip_operators.rs
+
+2026-12-25. The panels of the Strip tab showed every row for every strip, and no row had a path in the engine. Each panel now has the strip types it
+belongs to, and the rows are bound to the active strip, its transform, crop, color space and sound.
+
+Texts that are worked out, such as the playhead offset, the resolution and the original frame range, are read as `strip_info.*` paths. They follow
+the current frame because they are read again with every change, not kept with the panel content. The file name of an image strip works the same
+way and edits the file under the playhead.
+
+The color tag is a menu, because a popover does not open inside the Properties editor. Cut To is a list of the channels below a multicam strip.
+
+A sound opened from the Source panel is given to the strip it was opened for. The sound is found by its file, since the engine reports only its number.
+
+Still disabled: the size of a color strip, stereo views, opening a font for a text strip, and the settings of a scene that is not the active one (#3140).
+
+**Proved by** the unit tests of `strip_tab_content.rs`, `strip_tab_reading.rs` and `strip_operators.rs`: written, not yet run.

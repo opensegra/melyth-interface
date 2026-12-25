@@ -1,10 +1,8 @@
-use melyth_action_values::sequencer::strip::Strip;
 use melyth_action_values::sequencer::strip::kind::StripKind;
-use melyth_engine_session::snapshot_reads::SnapshotReads;
 
 use crate::panels::properties_content::PropertiesContent;
+use crate::region::strip_tab_reading::ACTIVE_STRIP;
 
-const ACTIVE_STRIP: &str = "scene.sequence_editor.active_strip";
 const ACTIVE_STRIP_PROXY: &str = "scene.sequence_editor.active_strip.proxy";
 const SEQUENCER_OWNER_ROOTS: [(&str, &str); 4] = [
     ("SequenceEditor", "scene.sequence_editor"),
@@ -13,12 +11,6 @@ const SEQUENCER_OWNER_ROOTS: [(&str, &str); 4] = [
     ("DisplaySafeAreas", "scene.safe_areas"),
 ];
 const PROXY_OWNER_ROOTS: [(&str, &str); 2] = [("MovieStrip", ACTIVE_STRIP), ("StripProxy", ACTIVE_STRIP_PROXY)];
-
-pub fn active_strip_of(engine: &dyn SnapshotReads) -> Option<&Strip> {
-    let editor = engine.sequence_editor()?;
-
-    editor.strip(editor.active_strip?)
-}
 
 pub fn add_sequencer_panel_content(active_strip: Option<StripKind>, content: &mut PropertiesContent) {
     let owned = |(owner, root): (&str, &str)| (owner.to_owned(), root.to_owned());

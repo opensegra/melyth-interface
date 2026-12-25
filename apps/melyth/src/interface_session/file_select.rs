@@ -67,6 +67,17 @@ impl InterfaceSession {
             self.showed_opened_image(*image);
         }
 
+        if let FileSelectReply::Executed {
+            operation: FileSelectOperation::Media(MediaFileOperation::OpenSound),
+            applied: true,
+            paths,
+            ..
+        } = &reply
+            && let Some(path) = paths.first()
+        {
+            self.gave_opened_sound_to_strip(path);
+        }
+
         self.refreshed_areas();
 
         true
