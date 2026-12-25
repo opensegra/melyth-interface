@@ -1,5 +1,5 @@
 use melyth_action_values::operator_connection::OperatorId;
-use melyth_action_values::sculpt_paint::physics_curves::CurvesSculptTool;
+use melyth_action_values::sculpt_paint::brush::common_choices::BrushCurvesSculptBrushType;
 use melyth_actions::actions_physics::curves_sculpt_action::CurvesSculptAction;
 use melyth_actions::actions_sculpt::sculpt_action::SculptAction;
 use melyth_actions::object::object_actions::object_action::ObjectAction;
@@ -9,7 +9,7 @@ use melyth_actions::render_gpu_core::OrbitCamera;
 use melyth_application::action_composition::apply_action;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_engine_session::view_projection::ViewProjection;
-use melyth_interface_orchestrator::size_edit::{SizeEditStart, SizeTarget, size_edit_polls, size_edit_start};
+use melyth_interface_orchestrator::size_edit::{SizeEditStart, size_edit_polls, size_edit_start};
 use melyth_operators::select_core::engine::engine_core::Engine;
 
 use crate::traced_property_edits::{startup_engine, user_context};
@@ -34,7 +34,7 @@ fn the_voxel_size_edit_starts_from_the_mesh_and_the_face_seen() {
 
     let start = started(&mut engine, OperatorId::OBJECT_VOXEL_SIZE_EDIT).unwrap_or_else(|| panic!("a voxel size edit"));
 
-    assert!(matches!(start.target, SizeTarget::Property(_)));
+    assert!(start.target.to_string().ends_with(".remesh_voxel_size"), "{}", start.target);
     assert!((start.range[1] - 1.0).abs() < NEAR, "{:?}", start.range);
     assert!((start.range[0] - 0.002).abs() < NEAR, "{:?}", start.range);
     assert!((start.initial - 0.1).abs() < NEAR, "{}", start.initial);
@@ -69,12 +69,18 @@ fn the_minimum_distance_edit_is_only_for_the_density_brush() {
 
     assert_eq!(started(&mut engine, OperatorId::SCULPT_CURVES_MIN_DISTANCE_EDIT), None);
 
-    perform(&mut engine, Action::CurvesSculpt(CurvesSculptAction::SetTool { tool: CurvesSculptTool::Density }));
+    perform(
+        &mut engine,
+        Action::CurvesSculpt(CurvesSculptAction::SetTool { tool: BrushCurvesSculptBrushType::Density }),
+    );
 
     let start = started(&mut engine, OperatorId::SCULPT_CURVES_MIN_DISTANCE_EDIT)
         .unwrap_or_else(|| panic!("a minimum distance edit"));
 
-    assert_eq!(start.target, SizeTarget::CurvesMinimumDistance);
+    assert_eq!(
+        start.target.to_string(),
+        "scene.tool_settings.curves_sculpt.brush.curves_sculpt_settings.minimum_distance"
+    );
     assert!((start.initial - 0.01).abs() < NEAR, "{}", start.initial);
     assert!(start.dotted_brush.is_some());
 }

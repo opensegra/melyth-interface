@@ -1,7 +1,6 @@
 pub mod annotation_panel;
 pub mod annotation_rows;
 pub mod collection_exporter_rows;
-pub mod curves_brush_rows;
 pub mod custom_property_owners;
 pub mod custom_property_reading;
 pub mod draw_translation;
@@ -55,3 +54,4 @@ pub mod scene_rigid_body_world;
 pub mod settings_row_reading;
 pub mod shape_key_rows;
 pub mod tab_layout;
+pub mod unified_paint_owner;

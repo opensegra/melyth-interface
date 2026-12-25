@@ -4,7 +4,7 @@ use std::sync::LazyLock;
 
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 
-use melyth_interface::region::live_property_reading::live_property_of;
+use crate::region::live_property_reading::live_property_of;
 
 const BRUSH_OWNER: &str = "Brush";
 const UNIFIED_FLAGS: [(&str, &str); 8] = [

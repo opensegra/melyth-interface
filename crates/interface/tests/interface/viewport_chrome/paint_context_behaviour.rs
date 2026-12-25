@@ -26,7 +26,11 @@ fn sculpt_brush(kind: BrushSculptBrushType) -> BrushCommonSettings {
 #[test]
 fn every_paint_mode_has_its_recorded_context_panel() {
     for mode in PaintMode::ALL {
-        let shown = paint_context_panel_of(mode);
+        let Some(shown) = paint_context_panel_of(mode) else {
+            assert_eq!(mode, PaintMode::SculptCurves, "every other mode has a context panel");
+
+            continue;
+        };
         let panels = panels_of_tab(shown.tab);
 
         assert_eq!(panels.len(), 1, "{mode:?} has one context panel");
@@ -64,7 +68,9 @@ fn every_capability_a_context_panel_reads_is_supplied() {
         brush_capability_reads(&BrushCommonSettings::default()).into_iter().map(|(read, _)| read).collect();
 
     for mode in PaintMode::ALL {
-        let paths = property_paths_of(panels_of_tab(paint_context_panel_of(mode).tab));
+        let Some(shown) = paint_context_panel_of(mode) else { continue };
+
+        let paths = property_paths_of(panels_of_tab(shown.tab));
 
         for read in paths.iter().filter(|path| path.starts_with(CAPABILITIES)) {
             assert!(supplied.contains(&read.as_str()), "{read} in {mode:?} has no value");

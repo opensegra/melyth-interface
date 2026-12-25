@@ -763,9 +763,6 @@ Melyth hosting: the main-thread host that joins the interface's parts to the eng
 | `apply_properties_command` | fn | crates/hosting/src/interface_region_content/properties_commands.rs |
 | `apply_property` | fn | crates/hosting/src/interface_region_content/property_apply.rs |
 | `applied_action` | fn | crates/hosting/src/interface_region_content/property_apply.rs |
-| `is_unified_owned` | fn | crates/hosting/src/interface_region_content/unified_paint_owner.rs |
-| `paint_owner_root_of` | fn | crates/hosting/src/interface_region_content/unified_paint_owner.rs |
-| `unified_row_roots` | fn | crates/hosting/src/interface_region_content/unified_paint_owner.rs |
 | `prepare_operators` | fn | crates/hosting/src/operator_connector.rs |
 | `perform` | fn | crates/hosting/src/operator_connector.rs |
 | `performed_by_melyth` | fn | crates/hosting/src/operator_connector.rs |
@@ -1757,7 +1754,6 @@ Melyth interface: 38 modules as one library
 | `alembic_import_layout` | fn | crates/interface/src/app_windows/options_windows/alembic_options.rs |
 | `alembic_export_panels` | fn | crates/interface/src/app_windows/options_windows/alembic_options.rs |
 | `alembic_export_layout` | fn | crates/interface/src/app_windows/options_windows/alembic_options.rs |
-| `EXPORTER_PREFIX` | const | crates/interface/src/app_windows/options_windows/collection_exporters_options.rs |
 | `EXPORTER_KIND_TEXT` | const | crates/interface/src/app_windows/options_windows/collection_exporters_options.rs |
 | `ACTIVE_EXPORTER_PANEL` | const | crates/interface/src/app_windows/options_windows/collection_exporters_options.rs |
 | `collection_exporters_layout` | fn | crates/interface/src/app_windows/options_windows/collection_exporters_options.rs |
@@ -2318,6 +2314,7 @@ Melyth interface: 38 modules as one library
 | `table_index_column_colour` | fn | crates/interface/src/data_browsers/browser_colours.rs |
 | `table_line_colour` | fn | crates/interface/src/data_browsers/browser_colours.rs |
 | `FileBrowserRegion::reads_of` | method | crates/interface/src/data_browsers/browser_reads.rs |
+| `add_collection_exporters` | fn | crates/interface/src/data_browsers/collection_exporter_content.rs |
 | `GO_BACK` | const | crates/interface/src/data_browsers/file_browser_commands.rs |
 | `GO_FORWARD` | const | crates/interface/src/data_browsers/file_browser_commands.rs |
 | `GO_UP` | const | crates/interface/src/data_browsers/file_browser_commands.rs |
@@ -5824,6 +5821,8 @@ Melyth interface: 38 modules as one library
 | `ShownEnumChoice::option` | method | crates/interface/src/panels/enum_choices.rs |
 | `enum_choices_of` | fn | crates/interface/src/panels/enum_choices.rs |
 | `enum_options_of` | fn | crates/interface/src/panels/enum_choices.rs |
+| `EXPORTERS_PANEL` | const | crates/interface/src/panels/exporter_panels.rs |
+| `exporter_panels` | fn | crates/interface/src/panels/exporter_panels.rs |
 | `DRAWN_LABEL_KEY` | const | crates/interface/src/panels/header_bars.rs |
 | `header_bar_tab` | fn | crates/interface/src/panels/header_bars.rs |
 | `header_bar` | fn | crates/interface/src/panels/header_bars.rs |
@@ -6967,12 +6966,10 @@ Melyth interface: 38 modules as one library
 | `annotation_press_action` | fn | crates/interface/src/region/annotation_rows.rs |
 | `add_annotation_content` | fn | crates/interface/src/region/annotation_rows.rs |
 | `annotation_poll_reads` | fn | crates/interface/src/region/annotation_rows.rs |
-| `BRUSH_TYPE` | const | crates/interface/src/region/curves_brush_rows.rs |
-| `DENSITY_MODE` | const | crates/interface/src/region/curves_brush_rows.rs |
-| `curves_brush_path` | fn | crates/interface/src/region/curves_brush_rows.rs |
-| `curves_brush_owner_roots` | fn | crates/interface/src/region/curves_brush_rows.rs |
-| `curves_brush_property` | fn | crates/interface/src/region/curves_brush_rows.rs |
-| `curves_brush_request` | fn | crates/interface/src/region/curves_brush_rows.rs |
+| `EXPORTERS` | const | crates/interface/src/region/collection_exporter_rows.rs |
+| `EXPORTER_FILE_PATH` | const | crates/interface/src/region/collection_exporter_rows.rs |
+| `exporter_row_action` | fn | crates/interface/src/region/collection_exporter_rows.rs |
+| `exporter_request` | fn | crates/interface/src/region/collection_exporter_rows.rs |
 | `owner_text` | fn | crates/interface/src/region/custom_property_owners.rs |
 | `parse_owner` | fn | crates/interface/src/region/custom_property_owners.rs |
 | `shown_property_owners` | fn | crates/interface/src/region/custom_property_owners.rs |
@@ -7309,6 +7306,9 @@ Melyth interface: 38 modules as one library
 | `property_paths_of` | fn | crates/interface/src/region/tab_layout.rs |
 | `region_layout_of` | fn | crates/interface/src/region/tab_layout.rs |
 | `visible_region_layout_of` | fn | crates/interface/src/region/tab_layout.rs |
+| `is_unified_owned` | fn | crates/interface/src/region/unified_paint_owner.rs |
+| `paint_owner_root_of` | fn | crates/interface/src/region/unified_paint_owner.rs |
+| `unified_row_roots` | fn | crates/interface/src/region/unified_paint_owner.rs |
 | `TargetColourSpace` | enum | crates/interface/src/render_interface_painter/colour_space.rs |
 | `TargetColourSpace::for_format` | method | crates/interface/src/render_interface_painter/colour_space.rs |
 | `TargetColourSpace::shader_colour` | method | crates/interface/src/render_interface_painter/colour_space.rs |
@@ -8874,11 +8874,14 @@ Melyth interface: 38 modules as one library
 | `FileBrowserViewState::set_format_setting` | method | crates/interface/src/view_state/file_browser_view_state.rs |
 | `FileBrowserViewState::begin_file_select` | method | crates/interface/src/view_state/file_browser_view_state.rs |
 | `FORMAT_SETTING_PREFIX` | const | crates/interface/src/view_state/file_format_settings.rs |
+| `EXPORTER_SETTING_PREFIX` | const | crates/interface/src/view_state/file_format_settings.rs |
 | `OBJECT_TYPE_PREFIX` | const | crates/interface/src/view_state/file_format_settings.rs |
 | `FileFormatSettings` | enum | crates/interface/src/view_state/file_format_settings.rs |
 | `format_setting_path` | fn | crates/interface/src/view_state/file_format_settings.rs |
 | `object_type_field` | fn | crates/interface/src/view_state/file_format_settings.rs |
 | `FileFormatSettings::of_operation` | method | crates/interface/src/view_state/file_format_settings.rs |
+| `FileFormatSettings::of_exporter` | method | crates/interface/src/view_state/file_format_settings.rs |
+| `FileFormatSettings::into_exporter` | method | crates/interface/src/view_state/file_format_settings.rs |
 | `FileFormatSettings::form_id` | method | crates/interface/src/view_state/file_format_settings.rs |
 | `FileFormatSettings::fields` | method | crates/interface/src/view_state/file_format_settings.rs |
 | `FileFormatSettings::file_extension` | method | crates/interface/src/view_state/file_format_settings.rs |
@@ -9175,6 +9178,7 @@ Melyth interface: 38 modules as one library
 | `CURVES_BRUSH_TAB` | const | crates/interface/src/viewport_chrome/curves_tool_header.rs |
 | `CURVES_BRUSH_POPUPS` | const | crates/interface/src/viewport_chrome/curves_tool_header.rs |
 | `curves_brush_popovers` | fn | crates/interface/src/viewport_chrome/curves_tool_header.rs |
+| `curves_brush_path` | fn | crates/interface/src/viewport_chrome/curves_tool_header.rs |
 | `curves_header_rows` | fn | crates/interface/src/viewport_chrome/curves_tool_header.rs |
 | `size_edit_button_after` | fn | crates/interface/src/viewport_chrome/curves_tool_header.rs |
 | `curves_toolbar_action` | fn | crates/interface/src/viewport_chrome/curves_tool_header.rs |
@@ -10565,7 +10569,6 @@ Melyth interface orchestrator: view state and open operations, calling the engin
 | `OpenEyedropper::finish` | method | crates/interface-orchestrator/src/open_eyedropper.rs |
 | `OpenEyedropper::cancel` | method | crates/interface-orchestrator/src/open_eyedropper.rs |
 | `SIZE_EDIT_OPERATORS` | const | crates/interface-orchestrator/src/size_edit.rs |
-| `SizeTarget` | enum | crates/interface-orchestrator/src/size_edit.rs |
 | `SizeMotion` | enum | crates/interface-orchestrator/src/size_edit.rs |
 | `SizeReadout` | enum | crates/interface-orchestrator/src/size_edit.rs |
 | `DottedBrush` | struct | crates/interface-orchestrator/src/size_edit.rs |

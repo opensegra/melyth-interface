@@ -1,5 +1,4 @@
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use crate::interface_region_content::unified_paint_owner::is_unified_owned;
 use melyth_interface::panels::panel_subject::PanelSubject;
 use melyth_interface::panels::properties_content::PropertiesContent;
 use melyth_interface::panels::subject_condition::subject_field_names;
@@ -8,6 +7,7 @@ use melyth_interface::region::melyth_region_brush_subject::{
     BrushSubjectSource, FIELD_IDENTIFIERS, read_word, source_of,
 };
 use melyth_interface::region::melyth_region_widgets::paint_mode_of;
+use melyth_interface::region::unified_paint_owner::is_unified_owned;
 use melyth_render_core::interface_icons::brush_previews::brush_preview_picture;
 use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
 

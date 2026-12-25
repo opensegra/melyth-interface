@@ -1,12 +1,10 @@
 use crate::interface_region_content::melyth_region_properties::melyth_region_brush_subject::add_brush_card;
-use crate::interface_region_content::unified_paint_owner::unified_row_roots;
 use melyth_action_values::document::part::id::PartId;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_interface::data_browsers::collection_exporter_content::add_collection_exporters;
 use melyth_interface::panels::active_part_panel_context::{active_part_panel_states, scene_panel_states};
 use melyth_interface::panels::panel_state_context::PanelStateContext;
 use melyth_interface::panels::properties_content::PropertiesContent;
-use melyth_interface::region::curves_brush_rows::curves_brush_owner_roots;
 use melyth_interface::region::custom_property_owners::shown_property_owners;
 use melyth_interface::region::custom_property_reading::custom_properties_content;
 use melyth_interface::region::melyth_region_content::{
@@ -28,7 +26,7 @@ use melyth_interface::region::melyth_region_texture_users::add_texture_users;
 use melyth_interface::region::melyth_region_widgets::add_widget_content;
 use melyth_interface::region::path_key_quoting::quoted;
 use melyth_interface::region::shape_key_rows::shape_key_owner_roots;
-use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
+use melyth_interface::region::unified_paint_owner::unified_row_roots;
 
 pub fn properties_content_of(
     engine: &dyn SnapshotReads,
@@ -96,13 +94,11 @@ pub fn properties_content_of(
         owner_roots.extend([
             ("texture:TextureSlot", format!("{paint}.brush.texture_slot")),
             ("Brush", format!("{paint}.brush")),
+            ("BrushCurvesSculptSettings", format!("{paint}.brush.curves_sculpt_settings")),
             ("BrushTextureSlot", format!("{paint}.brush.texture_slot")),
             ("UnifiedPaintSettings", format!("{paint}.unified_paint_settings")),
             ("MeshAutomaskingSettings", format!("{paint}.mesh_automasking_settings")),
         ]);
-    }
-    if mode == ViewportMode::SculptCurves {
-        owner_roots.extend(curves_brush_owner_roots());
     }
     if let Some(collection) = active_collection_name(engine) {
         let root = format!("collections[\"{}\"]", quoted(&collection));

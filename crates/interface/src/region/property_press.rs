@@ -7,7 +7,6 @@ use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 
 use crate::region::annotation_rows::annotation_request;
 use crate::region::collection_exporter_rows::exporter_request;
-use crate::region::curves_brush_rows::curves_brush_request;
 use crate::region::custom_property_reading::custom_property_request;
 use crate::region::live_property_reading::parse_engine_path;
 use crate::region::melyth_region_data_blocks::data_block_browse_request;
@@ -27,7 +26,6 @@ pub fn property_action_of(
     }
 
     let mapped = settings_row_request(engine, path, shown)
-        .or_else(|| curves_brush_request(engine, path, shown))
         .or_else(|| annotation_request(engine, path, shown))
         .or_else(|| exporter_request(engine, path, shown))
         .or_else(|| custom_property_request(engine, path, shown, gesture))
