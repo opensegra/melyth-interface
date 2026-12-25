@@ -6,6 +6,7 @@ use crate::ffi_editor_snapshots::melyth_text_editors_snapshot::open_text_file;
 use crate::ffi_host::melyth_engine::MelythEngine;
 use crate::ffi_screen::session_recovery::recovered_project_file;
 use crate::part_hosts::part_host::AreaCommandRun;
+use melyth_engine_session::active_part_request::ActivePartRequest;
 use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::operator_connection::choice::OperatorChoice;
 use melyth_action_values::rigging::cache_file_users::CacheFileUser;
@@ -21,7 +22,6 @@ use melyth_interface::view_state::file_select_operation::{
     FileSelectFormat, FileSelectOperation, FileSelectProperties, FileSelectReply, FileSelectRequest, PROJECT_EXTENSION,
 };
 use melyth_interface::view_state::screen_entry::ScreenEntry;
-use melyth_operators::l16_animation_row_values::dance_sync_row_action;
 
 const PATH_SEPARATOR: char = '/';
 
@@ -257,7 +257,9 @@ pub fn applied_file_select(
         FileSelectOperation::RecoverAutoSave => recovered_project_file(melyth, PathBuf::from(first)),
         FileSelectOperation::OpenText => applied_text_file_open(melyth, first.clone()),
         FileSelectOperation::ImportMotionClip => applied_action(melyth, motion_clip_import_action(first)),
-        FileSelectOperation::DanceMusic => dance_sync_row_action(&*melyth.engine.published_snapshot(), first.clone())
+        FileSelectOperation::DanceMusic => melyth
+            .engine
+            .action_on_active_part(ActivePartRequest::SyncDanceToMusic { music_path: first.clone() })
             .is_some_and(|action| applied_action(melyth, action)),
         FileSelectOperation::ExportPatternSvg => applied_action(melyth, pattern_svg_row_action(PathBuf::from(first))),
         FileSelectOperation::OpenCacheFile(request) => {

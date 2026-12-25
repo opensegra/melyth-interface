@@ -432,6 +432,45 @@
         "D-11417"
       ]
     },
+    "apps/melyth/src/host_accessibility.rs": {
+      "crate": "melyth-app",
+      "lines": 215,
+      "symbols": [
+        {
+          "name": "pressed_points",
+          "kind": "fn",
+          "line": 63
+        },
+        {
+          "name": "assistive_reader_runs",
+          "kind": "fn",
+          "line": 67
+        },
+        {
+          "name": "HostAccessibility",
+          "kind": "struct",
+          "line": 125
+        },
+        {
+          "name": "HostAccessibility::is_empty",
+          "kind": "method",
+          "line": 131
+        },
+        {
+          "name": "HostAccessibility::shows",
+          "kind": "method",
+          "line": 135
+        },
+        {
+          "name": "HostAccessibility::announces",
+          "kind": "method",
+          "line": 159
+        }
+      ],
+      "decisions": [
+        "D-22403"
+      ]
+    },
     "apps/melyth/src/host_app_replies.rs": {
       "crate": "melyth-app",
       "lines": 210,
@@ -482,17 +521,22 @@
     },
     "apps/melyth/src/host_application.rs": {
       "crate": "melyth-app",
-      "lines": 215,
+      "lines": 249,
       "symbols": [
         {
           "name": "shown_workspaces",
           "kind": "fn",
-          "line": 39
+          "line": 44
+        },
+        {
+          "name": "workspace_screens",
+          "kind": "fn",
+          "line": 48
         },
         {
           "name": "opened_window",
           "kind": "fn",
-          "line": 71
+          "line": 80
         }
       ],
       "decisions": [
@@ -513,7 +557,8 @@
         "D-11592",
         "D-11707",
         "D-11780",
-        "D-12317"
+        "D-12317",
+        "D-22406"
       ]
     },
     "apps/melyth/src/host_child_windows.rs": {
@@ -1041,28 +1086,57 @@
     },
     "apps/melyth/src/host_preferences.rs": {
       "crate": "melyth-app",
-      "lines": 339,
+      "lines": 358,
       "symbols": [
         {
           "name": "PreferencesState",
           "kind": "struct",
-          "line": 13
+          "line": 18
         },
         {
           "name": "PreferencesState::snapshot",
           "kind": "method",
-          "line": 18
+          "line": 23
         },
         {
           "name": "PreferencesState::apply_set",
           "kind": "method",
-          "line": 22
+          "line": 27
+        },
+        {
+          "name": "PreferencesState::show_interface_choice",
+          "kind": "method",
+          "line": 38
         },
         {
           "name": "default_preferences_state",
           "kind": "fn",
-          "line": 84
+          "line": 103
         }
+      ]
+    },
+    "apps/melyth/src/host_quit_requests.rs": {
+      "crate": "melyth-app",
+      "lines": 88,
+      "symbols": [
+        {
+          "name": "ask_before_quitting",
+          "kind": "fn",
+          "line": 13
+        },
+        {
+          "name": "quit_was_asked",
+          "kind": "fn",
+          "line": 17
+        },
+        {
+          "name": "HostQuitRequests::answering",
+          "kind": "method",
+          "line": 58
+        }
+      ],
+      "decisions": [
+        "D-22409"
       ]
     },
     "apps/melyth/src/host_region_events.rs": {
@@ -1112,52 +1186,57 @@
     },
     "apps/melyth/src/host_turn.rs": {
       "crate": "melyth-app",
-      "lines": 480,
+      "lines": 541,
       "symbols": [
         {
           "name": "HostTurn",
           "kind": "struct",
-          "line": 30
+          "line": 32
         },
         {
           "name": "HostTurn::started",
           "kind": "method",
-          "line": 53
+          "line": 57
         },
         {
           "name": "HostTurn::timings",
           "kind": "method",
-          "line": 90
+          "line": 96
         },
         {
           "name": "HostTurn::painted_frames",
           "kind": "method",
-          "line": 94
+          "line": 100
         },
         {
           "name": "HostTurn::waits_for_a_frame",
           "kind": "method",
-          "line": 98
+          "line": 104
         },
         {
           "name": "HostTurn::needs_paint",
           "kind": "method",
-          "line": 102
+          "line": 108
         },
         {
           "name": "HostTurn::closed_by_hand",
           "kind": "method",
-          "line": 106
+          "line": 112
         },
         {
           "name": "HostTurn::took",
           "kind": "method",
-          "line": 192
+          "line": 214
+        },
+        {
+          "name": "HostTurn::keep_session_on_quit",
+          "kind": "method",
+          "line": 381
         },
         {
           "name": "HostTurn::ran",
           "kind": "method",
-          "line": 356
+          "line": 385
         }
       ],
       "decisions": [
@@ -1186,7 +1265,9 @@
         "D-19101",
         "D-19102",
         "D-20001",
-        "D-20751"
+        "D-20751",
+        "D-22400",
+        "D-22403"
       ]
     },
     "apps/melyth/src/host_viewport.rs": {
@@ -1318,122 +1399,142 @@
     },
     "apps/melyth/src/host_window.rs": {
       "crate": "melyth-app",
-      "lines": 307,
+      "lines": 322,
       "symbols": [
         {
           "name": "ShownTitleBar",
           "kind": "struct",
-          "line": 21
+          "line": 20
+        },
+        {
+          "name": "system_reduces_motion",
+          "kind": "fn",
+          "line": 28
         },
         {
           "name": "write_pasteboard_text",
           "kind": "fn",
-          "line": 29
+          "line": 32
         },
         {
           "name": "HostWindow",
           "kind": "struct",
-          "line": 37
+          "line": 40
         },
         {
           "name": "HostWindow::shows_cursor",
           "kind": "method",
-          "line": 90
+          "line": 93
         },
         {
           "name": "HostWindow::opened_in_background",
           "kind": "method",
-          "line": 99
+          "line": 102
         },
         {
           "name": "HostWindow::shown_title_bar",
           "kind": "method",
-          "line": 172
+          "line": 175
         },
         {
           "name": "HostWindow::resized_to_its_view",
           "kind": "method",
-          "line": 189
+          "line": 192
         },
         {
           "name": "HostWindow::place_layer_under_interface",
           "kind": "method",
-          "line": 212
+          "line": 215
         },
         {
           "name": "HostWindow::set_presents_with_transaction",
           "kind": "method",
-          "line": 221
+          "line": 224
         },
         {
           "name": "HostWindow::hide_interface",
           "kind": "method",
-          "line": 225
+          "line": 228
         },
         {
           "name": "HostWindow::layer_under_interface",
           "kind": "method",
-          "line": 229
+          "line": 232
         },
         {
           "name": "HostWindow::point_in_view",
           "kind": "method",
-          "line": 242
+          "line": 245
         },
         {
           "name": "HostWindow::on_screen",
           "kind": "method",
-          "line": 251
+          "line": 254
         },
         {
           "name": "HostWindow::hosts_its_layer",
           "kind": "method",
-          "line": 255
+          "line": 258
         },
         {
           "name": "HostWindow::layer_pointer",
           "kind": "method",
-          "line": 266
+          "line": 269
+        },
+        {
+          "name": "HostWindow::view",
+          "kind": "method",
+          "line": 273
+        },
+        {
+          "name": "HostWindow::native_window",
+          "kind": "method",
+          "line": 277
         },
         {
           "name": "HostWindow::number",
           "kind": "method",
-          "line": 270
+          "line": 281
         },
         {
           "name": "HostWindow::screen_origin",
           "kind": "method",
-          "line": 274
+          "line": 285
         },
         {
           "name": "HostWindow::size_points",
           "kind": "method",
-          "line": 278
+          "line": 289
         },
         {
           "name": "HostWindow::pixels_per_point",
           "kind": "method",
-          "line": 282
+          "line": 293
         },
         {
           "name": "HostWindow::shown",
           "kind": "method",
-          "line": 286
+          "line": 297
+        },
+        {
+          "name": "HostWindow::toggle_full_screen",
+          "kind": "method",
+          "line": 301
         },
         {
           "name": "HostWindow::closed_by_hand",
           "kind": "method",
-          "line": 290
+          "line": 305
         },
         {
           "name": "HostWindow::closed",
           "kind": "method",
-          "line": 294
+          "line": 309
         },
         {
           "name": "keep_windows_behind",
           "kind": "fn",
-          "line": 301
+          "line": 316
         }
       ],
       "decisions": [
@@ -1447,7 +1548,9 @@
         "D-11780",
         "D-12417",
         "D-12582",
-        "D-21007"
+        "D-21007",
+        "D-22401",
+        "D-22411"
       ]
     },
     "apps/melyth/src/interface_component.rs": {
@@ -1492,267 +1595,267 @@
     },
     "apps/melyth/src/interface_session.rs": {
       "crate": "melyth-app",
-      "lines": 962,
+      "lines": 993,
       "symbols": [
         {
           "name": "InterfaceSession",
           "kind": "struct",
-          "line": 140
+          "line": 152
         },
         {
           "name": "InterfaceSession::started",
           "kind": "method",
-          "line": 182
+          "line": 197
         },
         {
           "name": "InterfaceSession::show_workspace",
           "kind": "method",
-          "line": 248
+          "line": 266
         },
         {
           "name": "InterfaceSession::adopt_workspace",
           "kind": "method",
-          "line": 260
+          "line": 278
         },
         {
           "name": "InterfaceSession::set_chrome",
           "kind": "method",
-          "line": 270
+          "line": 288
         },
         {
           "name": "InterfaceSession::set_facts",
           "kind": "method",
-          "line": 296
+          "line": 314
         },
         {
           "name": "InterfaceSession::melyth",
           "kind": "method",
-          "line": 305
+          "line": 323
         },
         {
           "name": "InterfaceSession::hides_cursor",
           "kind": "method",
-          "line": 309
+          "line": 327
         },
         {
           "name": "InterfaceSession::cursor",
           "kind": "method",
-          "line": 313
+          "line": 331
         },
         {
           "name": "InterfaceSession::refreshed_areas",
           "kind": "method",
-          "line": 317
+          "line": 335
         },
         {
           "name": "InterfaceSession::respond",
           "kind": "method",
-          "line": 321
+          "line": 339
         },
         {
           "name": "InterfaceSession::preferences_window_size_points",
           "kind": "method",
-          "line": 632
+          "line": 660
         },
         {
           "name": "InterfaceSession::note_preferences_window_size",
           "kind": "method",
-          "line": 636
+          "line": 664
         },
         {
           "name": "InterfaceSession::operator_reach",
           "kind": "method",
-          "line": 646
+          "line": 674
         },
         {
           "name": "InterfaceSession::shown_properties_tabs",
           "kind": "method",
-          "line": 650
+          "line": 678
         },
         {
           "name": "InterfaceSession::area_frames",
           "kind": "method",
-          "line": 659
+          "line": 687
         },
         {
           "name": "InterfaceSession::start_control",
           "kind": "method",
-          "line": 663
+          "line": 691
         },
         {
           "name": "InterfaceSession::poll_control",
           "kind": "method",
-          "line": 667
+          "line": 695
         },
         {
           "name": "InterfaceSession::hovered_family",
           "kind": "method",
-          "line": 676
+          "line": 704
         },
         {
           "name": "InterfaceSession::pointer_place",
           "kind": "method",
-          "line": 682
+          "line": 710
         },
         {
           "name": "InterfaceSession::hovered_area_id",
           "kind": "method",
-          "line": 686
+          "line": 714
         },
         {
           "name": "InterfaceSession::focus_passes_through",
           "kind": "method",
-          "line": 690
+          "line": 718
         },
         {
           "name": "InterfaceSession::keymap_mode",
           "kind": "method",
-          "line": 694
+          "line": 722
         },
         {
           "name": "InterfaceSession::live_keymaps",
           "kind": "method",
-          "line": 698
+          "line": 726
         },
         {
           "name": "InterfaceSession::active_tool",
           "kind": "method",
-          "line": 722
+          "line": 750
         },
         {
           "name": "InterfaceSession::viewport_tool_gizmo",
           "kind": "method",
-          "line": 726
+          "line": 754
         },
         {
           "name": "InterfaceSession::viewport_edit_tool_gizmo",
           "kind": "method",
-          "line": 734
+          "line": 762
         },
         {
           "name": "InterfaceSession::show_opening_mode",
           "kind": "method",
-          "line": 768
+          "line": 796
         },
         {
           "name": "InterfaceSession::passes_through_at",
           "kind": "method",
-          "line": 778
+          "line": 806
         },
         {
           "name": "InterfaceSession::shown_screen_again",
           "kind": "method",
-          "line": 782
+          "line": 810
         },
         {
           "name": "InterfaceSession::shown_viewport_mode",
           "kind": "method",
-          "line": 799
+          "line": 827
         },
         {
           "name": "InterfaceSession::advance",
           "kind": "method",
-          "line": 803
+          "line": 831
         },
         {
           "name": "InterfaceSession::wants_frames",
           "kind": "method",
-          "line": 824
+          "line": 855
         },
         {
           "name": "InterfaceSession::stepped_region_blends",
           "kind": "method",
-          "line": 834
+          "line": 865
         },
         {
           "name": "InterfaceSession::blinked_caret",
           "kind": "method",
-          "line": 848
+          "line": 879
         },
         {
           "name": "InterfaceSession::forget_painting",
           "kind": "method",
-          "line": 865
+          "line": 896
         },
         {
           "name": "InterfaceSession::needs_paint",
           "kind": "method",
-          "line": 869
+          "line": 900
         },
         {
           "name": "InterfaceSession::shown_workspace",
           "kind": "method",
-          "line": 873
+          "line": 904
         },
         {
           "name": "InterfaceSession::engine_revision",
           "kind": "method",
-          "line": 877
+          "line": 908
         },
         {
           "name": "InterfaceSession::evaluation_arrived",
           "kind": "method",
-          "line": 881
+          "line": 912
         },
         {
           "name": "InterfaceSession::viewports_reading_changes_since",
           "kind": "method",
-          "line": 885
+          "line": 916
         },
         {
           "name": "InterfaceSession::paint_tally",
           "kind": "method",
-          "line": 898
+          "line": 929
         },
         {
           "name": "InterfaceSession::forget_paint_tally",
           "kind": "method",
-          "line": 902
+          "line": 933
         },
         {
           "name": "InterfaceSession::next_app_request",
           "kind": "method",
-          "line": 906
+          "line": 937
         },
         {
           "name": "InterfaceSession::answer_app_request",
           "kind": "method",
-          "line": 910
+          "line": 941
         },
         {
           "name": "InterfaceSession::area_families",
           "kind": "method",
-          "line": 918
+          "line": 949
         },
         {
           "name": "InterfaceSession::shown_area_frames",
           "kind": "method",
-          "line": 922
+          "line": 953
         },
         {
           "name": "InterfaceSession::screen_bounds",
           "kind": "method",
-          "line": 936
+          "line": 967
         },
         {
           "name": "InterfaceSession::hovered_area",
           "kind": "method",
-          "line": 940
+          "line": 971
         },
         {
           "name": "InterfaceSession::active_part_name",
           "kind": "method",
-          "line": 944
+          "line": 975
         },
         {
           "name": "InterfaceSession::pixels_per_point",
           "kind": "method",
-          "line": 951
+          "line": 982
         },
         {
           "name": "parse_bound_operation",
           "kind": "fn",
-          "line": 960
+          "line": 991
         }
       ],
       "decisions": [
@@ -1853,19 +1956,27 @@
         "D-20754"
       ]
     },
+    "apps/melyth/src/interface_session/batch_rename.rs": {
+      "crate": "melyth-app",
+      "lines": 117,
+      "symbols": [],
+      "decisions": [
+        "D-22412"
+      ]
+    },
     "apps/melyth/src/interface_session/child_window_store.rs": {
       "crate": "melyth-app",
-      "lines": 14,
+      "lines": 16,
       "symbols": [
         {
           "name": "ChildWindow",
           "kind": "struct",
-          "line": 5
+          "line": 7
         },
         {
           "name": "ChildWindows",
           "kind": "struct",
-          "line": 11
+          "line": 13
         }
       ],
       "decisions": [
@@ -1916,6 +2027,14 @@
         "D-20751"
       ]
     },
+    "apps/melyth/src/interface_session/clear_recent.rs": {
+      "crate": "melyth-app",
+      "lines": 55,
+      "symbols": [],
+      "decisions": [
+        "D-22414"
+      ]
+    },
     "apps/melyth/src/interface_session/eyedropper.rs": {
       "crate": "melyth-app",
       "lines": 38,
@@ -1926,7 +2045,7 @@
     },
     "apps/melyth/src/interface_session/file_select.rs": {
       "crate": "melyth-app",
-      "lines": 53,
+      "lines": 61,
       "symbols": [
         {
           "name": "InterfaceSession::wanted_file_select_title",
@@ -1964,10 +2083,35 @@
     },
     "apps/melyth/src/interface_session/icon_supply.rs": {
       "crate": "melyth-app",
-      "lines": 26,
-      "symbols": [],
+      "lines": 35,
+      "symbols": [
+        {
+          "name": "SuppliedIcons",
+          "kind": "struct",
+          "line": 10
+        }
+      ],
       "decisions": [
         "D-20751"
+      ]
+    },
+    "apps/melyth/src/interface_session/interface_choice.rs": {
+      "crate": "melyth-app",
+      "lines": 115,
+      "symbols": [
+        {
+          "name": "InterfaceSession::interface_style",
+          "kind": "method",
+          "line": 14
+        },
+        {
+          "name": "InterfaceSession::open_with_chosen_interface",
+          "kind": "method",
+          "line": 18
+        }
+      ],
+      "decisions": [
+        "D-22405"
       ]
     },
     "apps/melyth/src/interface_session/key_route.rs": {
@@ -1996,6 +2140,14 @@
         }
       ]
     },
+    "apps/melyth/src/interface_session/menu_search.rs": {
+      "crate": "melyth-app",
+      "lines": 184,
+      "symbols": [],
+      "decisions": [
+        "D-22413"
+      ]
+    },
     "apps/melyth/src/interface_session/modal_status.rs": {
       "crate": "melyth-app",
       "lines": 30,
@@ -2022,28 +2174,29 @@
     },
     "apps/melyth/src/interface_session/operator_outcomes.rs": {
       "crate": "melyth-app",
-      "lines": 120,
+      "lines": 188,
       "symbols": [
         {
           "name": "InterfaceSession::run_operator",
           "kind": "method",
-          "line": 21
+          "line": 65
         },
         {
           "name": "InterfaceSession::run_operator_at",
           "kind": "method",
-          "line": 25
+          "line": 69
         },
         {
           "name": "InterfaceSession::operator_outcome_at",
           "kind": "method",
-          "line": 29
+          "line": 73
         }
       ],
       "decisions": [
         "D-20300",
         "D-20305",
-        "D-21009"
+        "D-21009",
+        "D-22414"
       ]
     },
     "apps/melyth/src/interface_session/painting.rs": {
@@ -2091,7 +2244,7 @@
     },
     "apps/melyth/src/interface_session/panels.rs": {
       "crate": "melyth-app",
-      "lines": 124,
+      "lines": 133,
       "symbols": [
         {
           "name": "InterfaceSession::ask_for_panel",
@@ -2131,17 +2284,17 @@
         {
           "name": "InterfaceSession::panel_refreshed",
           "kind": "method",
-          "line": 90
+          "line": 99
         },
         {
           "name": "InterfaceSession::panel_needs_paint",
           "kind": "method",
-          "line": 96
+          "line": 105
         },
         {
           "name": "InterfaceSession::panel_painted",
           "kind": "method",
-          "line": 100
+          "line": 109
         }
       ],
       "decisions": [
@@ -2188,37 +2341,37 @@
     },
     "apps/melyth/src/interface_session/popups.rs": {
       "crate": "melyth-app",
-      "lines": 219,
+      "lines": 210,
       "symbols": [
         {
           "name": "InterfaceSession::open_splash",
           "kind": "method",
-          "line": 105
+          "line": 96
         },
         {
           "name": "InterfaceSession::closed_popups",
           "kind": "method",
-          "line": 145
+          "line": 136
         },
         {
           "name": "InterfaceSession::popup_frame",
           "kind": "method",
-          "line": 156
+          "line": 147
         },
         {
           "name": "InterfaceSession::popups_open",
           "kind": "method",
-          "line": 170
+          "line": 161
         },
         {
           "name": "InterfaceSession::popup_kinds",
           "kind": "method",
-          "line": 174
+          "line": 165
         },
         {
           "name": "InterfaceSession::popups_need_paint",
           "kind": "method",
-          "line": 178
+          "line": 169
         }
       ],
       "decisions": [
@@ -2231,40 +2384,128 @@
         "D-21013"
       ]
     },
+    "apps/melyth/src/interface_session/project_files.rs": {
+      "crate": "melyth-app",
+      "lines": 104,
+      "symbols": [],
+      "decisions": [
+        "D-22408"
+      ]
+    },
+    "apps/melyth/src/interface_session/repeated_operations.rs": {
+      "crate": "melyth-app",
+      "lines": 65,
+      "symbols": [],
+      "decisions": [
+        "D-22407"
+      ]
+    },
+    "apps/melyth/src/interface_session/save_prompt.rs": {
+      "crate": "melyth-app",
+      "lines": 158,
+      "symbols": [
+        {
+          "name": "InterfaceSession::asks_before_closing",
+          "kind": "method",
+          "line": 34
+        },
+        {
+          "name": "InterfaceSession::quits",
+          "kind": "method",
+          "line": 40
+        },
+        {
+          "name": "InterfaceSession::asked_to_quit",
+          "kind": "method",
+          "line": 44
+        }
+      ],
+      "decisions": [
+        "D-22409",
+        "D-22410"
+      ]
+    },
     "apps/melyth/src/interface_session/screen_targets.rs": {
       "crate": "melyth-app",
-      "lines": 46,
+      "lines": 70,
       "symbols": [
         {
           "name": "InterfaceSession::control_places",
           "kind": "method",
-          "line": 6
+          "line": 10
         },
         {
           "name": "InterfaceSession::control_at_point",
           "kind": "method",
-          "line": 15
+          "line": 19
         },
         {
           "name": "InterfaceSession::control_at",
           "kind": "method",
-          "line": 22
+          "line": 26
         },
         {
           "name": "InterfaceSession::routed",
           "kind": "method",
-          "line": 31
+          "line": 35
         },
         {
           "name": "InterfaceSession::screen_targets",
           "kind": "method",
-          "line": 35
+          "line": 39
+        },
+        {
+          "name": "InterfaceSession::spoken_scene",
+          "kind": "method",
+          "line": 47
+        },
+        {
+          "name": "InterfaceSession::accessible_controls",
+          "kind": "method",
+          "line": 51
         },
         {
           "name": "InterfaceSession::popup_targets",
           "kind": "method",
-          "line": 43
+          "line": 67
         }
+      ]
+    },
+    "apps/melyth/src/interface_session/session_dialogs.rs": {
+      "crate": "melyth-app",
+      "lines": 25,
+      "symbols": [],
+      "decisions": [
+        "D-22412"
+      ]
+    },
+    "apps/melyth/src/interface_session/session_recovery.rs": {
+      "crate": "melyth-app",
+      "lines": 117,
+      "symbols": [
+        {
+          "name": "recovery_folder",
+          "kind": "fn",
+          "line": 18
+        },
+        {
+          "name": "InterfaceSession::keep_recovery_files_in",
+          "kind": "method",
+          "line": 34
+        },
+        {
+          "name": "InterfaceSession::auto_saved_when_due",
+          "kind": "method",
+          "line": 99
+        },
+        {
+          "name": "InterfaceSession::keep_session_on_quit",
+          "kind": "method",
+          "line": 112
+        }
+      ],
+      "decisions": [
+        "D-22406"
       ]
     },
     "apps/melyth/src/interface_session/shelf_popover.rs": {
@@ -2362,107 +2603,112 @@
     },
     "apps/melyth/src/interface_session/viewports.rs": {
       "crate": "melyth-app",
-      "lines": 515,
+      "lines": 533,
       "symbols": [
         {
           "name": "InterfaceSession::viewport_camera",
           "kind": "method",
-          "line": 43
+          "line": 44
         },
         {
           "name": "InterfaceSession::viewport_bound",
           "kind": "method",
-          "line": 51
+          "line": 52
         },
         {
           "name": "InterfaceSession::viewport_areas",
           "kind": "method",
-          "line": 55
+          "line": 56
         },
         {
           "name": "InterfaceSession::viewport_area_content",
           "kind": "method",
-          "line": 64
+          "line": 65
         },
         {
           "name": "InterfaceSession::bind_viewport",
           "kind": "method",
-          "line": 72
+          "line": 73
         },
         {
           "name": "InterfaceSession::resize_surface",
           "kind": "method",
-          "line": 102
+          "line": 103
         },
         {
           "name": "InterfaceSession::resize_viewport",
           "kind": "method",
-          "line": 114
+          "line": 115
         },
         {
           "name": "InterfaceSession::begin_navigation",
           "kind": "method",
-          "line": 127
+          "line": 128
         },
         {
           "name": "InterfaceSession::drag_navigation",
           "kind": "method",
-          "line": 152
+          "line": 153
         },
         {
           "name": "InterfaceSession::is_navigating",
           "kind": "method",
-          "line": 193
+          "line": 194
         },
         {
           "name": "InterfaceSession::navigated",
           "kind": "method",
-          "line": 197
+          "line": 198
         },
         {
           "name": "InterfaceSession::navigated_by_scroll",
           "kind": "method",
-          "line": 242
+          "line": 243
+        },
+        {
+          "name": "InterfaceSession::turned_objects_by_twist",
+          "kind": "method",
+          "line": 312
         },
         {
           "name": "InterfaceSession::scroll_viewport",
           "kind": "method",
-          "line": 311
+          "line": 329
         },
         {
           "name": "InterfaceSession::end_navigation",
           "kind": "method",
-          "line": 353
+          "line": 371
         },
         {
           "name": "InterfaceSession::tag_view_redraw",
           "kind": "method",
-          "line": 365
+          "line": 383
         },
         {
           "name": "InterfaceSession::tag_views_changed_by",
           "kind": "method",
-          "line": 377
+          "line": 395
         },
         {
           "name": "InterfaceSession::view_census",
           "kind": "method",
-          "line": 391
+          "line": 409
         },
         {
           "name": "InterfaceSession::viewport_redraw_tags",
           "kind": "method",
-          "line": 399
+          "line": 417
         },
         {
           "name": "InterfaceSession::rendered_viewports",
           "kind": "method",
-          "line": 403
+          "line": 421
         },
         {
           "name": "InterfaceSession::angle_picked",
           "kind": "method",
-          "line": 472
+          "line": 490
         }
       ],
       "decisions": [
@@ -2471,7 +2717,101 @@
         "D-12581",
         "D-19100",
         "D-19101",
-        "D-20000"
+        "D-20000",
+        "D-22400"
+      ]
+    },
+    "apps/melyth/src/interface_session/window_commands.rs": {
+      "crate": "melyth-app",
+      "lines": 122,
+      "symbols": [
+        {
+          "name": "WindowShot",
+          "kind": "struct",
+          "line": 7
+        },
+        {
+          "name": "WindowShot::cropped",
+          "kind": "method",
+          "line": 14
+        },
+        {
+          "name": "InterfaceSession::took_full_screen_toggle",
+          "kind": "method",
+          "line": 62
+        }
+      ],
+      "decisions": [
+        "D-22411"
+      ]
+    },
+    "apps/melyth/src/interface_style.rs": {
+      "crate": "melyth-app",
+      "lines": 96,
+      "symbols": [
+        {
+          "name": "INTERFACE_STYLE_ARGUMENT",
+          "kind": "const",
+          "line": 12
+        },
+        {
+          "name": "ICON_SET_ARGUMENT",
+          "kind": "const",
+          "line": 13
+        },
+        {
+          "name": "InterfaceStyle",
+          "kind": "enum",
+          "line": 19
+        },
+        {
+          "name": "InterfaceStyle::ALL",
+          "kind": "const",
+          "line": 26
+        },
+        {
+          "name": "InterfaceStyle::id",
+          "kind": "method",
+          "line": 28
+        },
+        {
+          "name": "InterfaceStyle::title",
+          "kind": "method",
+          "line": 35
+        },
+        {
+          "name": "InterfaceStyle::named",
+          "kind": "method",
+          "line": 42
+        },
+        {
+          "name": "InterfaceStyle::icon_set_id",
+          "kind": "method",
+          "line": 46
+        },
+        {
+          "name": "InterfaceStyle::workspaces",
+          "kind": "method",
+          "line": 56
+        },
+        {
+          "name": "argument_after",
+          "kind": "fn",
+          "line": 64
+        },
+        {
+          "name": "icon_sets_folder",
+          "kind": "fn",
+          "line": 70
+        },
+        {
+          "name": "install_icon_sets_in",
+          "kind": "fn",
+          "line": 74
+        }
+      ],
+      "decisions": [
+        "D-22405"
       ]
     },
     "apps/melyth/src/layer_transaction.rs": {
@@ -2501,7 +2841,7 @@
     },
     "apps/melyth/src/lib.rs": {
       "crate": "melyth-app",
-      "lines": 41,
+      "lines": 44,
       "symbols": []
     },
     "apps/melyth/src/region_properties.rs": {
@@ -2536,7 +2876,7 @@
     },
     "apps/melyth/src/splash_popup.rs": {
       "crate": "melyth-app",
-      "lines": 165,
+      "lines": 166,
       "symbols": [
         {
           "name": "splash_properties",
@@ -2546,17 +2886,17 @@
         {
           "name": "splash_size_points",
           "kind": "fn",
-          "line": 61
+          "line": 62
         },
         {
           "name": "splash_popup_spec",
           "kind": "fn",
-          "line": 69
+          "line": 70
         },
         {
           "name": "laid_out_splash",
           "kind": "fn",
-          "line": 83
+          "line": 84
         }
       ],
       "decisions": [
@@ -3138,7 +3478,7 @@
         "D-3887"
       ],
       "pages": [
-        "handbook/features/interface/melyth-workspaces.md",
+        "handbook/features/interface/blender-workspaces.md",
         "handbook/features/project/scenes.md"
       ]
     },
@@ -3599,7 +3939,7 @@
     },
     "crates/hosting/src/ffi_screen.rs": {
       "crate": "melyth-hosting",
-      "lines": 16,
+      "lines": 19,
       "symbols": []
     },
     "crates/hosting/src/ffi_screen/brush_shelf_popover.rs": {
@@ -3623,47 +3963,52 @@
     },
     "crates/hosting/src/ffi_screen/file_select_actions.rs": {
       "crate": "melyth-hosting",
-      "lines": 256,
+      "lines": 270,
       "symbols": [
         {
           "name": "asked_file_select",
           "kind": "fn",
-          "line": 42
+          "line": 45
         },
         {
           "name": "asked_file_select_of",
           "kind": "fn",
-          "line": 54
+          "line": 57
         },
         {
           "name": "begun_file_select",
           "kind": "fn",
-          "line": 58
+          "line": 61
         },
         {
           "name": "finished_file_select",
           "kind": "fn",
-          "line": 74
+          "line": 77
         },
         {
           "name": "cancelled_file_select",
           "kind": "fn",
-          "line": 85
+          "line": 88
         },
         {
           "name": "file_select_action",
           "kind": "fn",
-          "line": 173
+          "line": 176
+        },
+        {
+          "name": "applied_action",
+          "kind": "fn",
+          "line": 203
         },
         {
           "name": "opened_project_file",
           "kind": "fn",
-          "line": 222
+          "line": 228
         },
         {
           "name": "applied_file_select",
           "kind": "fn",
-          "line": 236
+          "line": 247
         }
       ],
       "decisions": [
@@ -4083,6 +4428,59 @@
         "D-5900"
       ]
     },
+    "crates/hosting/src/ffi_screen/project_files.rs": {
+      "crate": "melyth-hosting",
+      "lines": 61,
+      "symbols": [
+        {
+          "name": "ProjectSave",
+          "kind": "enum",
+          "line": 12
+        },
+        {
+          "name": "saved_project",
+          "kind": "fn",
+          "line": 32
+        },
+        {
+          "name": "saved_incremental",
+          "kind": "fn",
+          "line": 41
+        },
+        {
+          "name": "started_project_from",
+          "kind": "fn",
+          "line": 51
+        },
+        {
+          "name": "saved_startup_file",
+          "kind": "fn",
+          "line": 59
+        }
+      ],
+      "decisions": [
+        "D-22408"
+      ]
+    },
+    "crates/hosting/src/ffi_screen/repeated_operations.rs": {
+      "crate": "melyth-hosting",
+      "lines": 31,
+      "symbols": [
+        {
+          "name": "repeated_last_operation",
+          "kind": "fn",
+          "line": 21
+        },
+        {
+          "name": "repeated_recent_operation",
+          "kind": "fn",
+          "line": 27
+        }
+      ],
+      "decisions": [
+        "D-22407"
+      ]
+    },
     "crates/hosting/src/ffi_screen/screen_command_outcome.rs": {
       "crate": "melyth-hosting",
       "lines": 1,
@@ -4095,9 +4493,58 @@
         "D-4971"
       ]
     },
+    "crates/hosting/src/ffi_screen/session_recovery.rs": {
+      "crate": "melyth-hosting",
+      "lines": 71,
+      "symbols": [
+        {
+          "name": "last_session_path",
+          "kind": "fn",
+          "line": 14
+        },
+        {
+          "name": "auto_save_path",
+          "kind": "fn",
+          "line": 18
+        },
+        {
+          "name": "recovered_project_file",
+          "kind": "fn",
+          "line": 27
+        },
+        {
+          "name": "recovered_last_session",
+          "kind": "fn",
+          "line": 37
+        },
+        {
+          "name": "asked_auto_save_select",
+          "kind": "fn",
+          "line": 41
+        },
+        {
+          "name": "wrote_auto_save",
+          "kind": "fn",
+          "line": 49
+        },
+        {
+          "name": "kept_last_session",
+          "kind": "fn",
+          "line": 60
+        },
+        {
+          "name": "pruned_recovery_files",
+          "kind": "fn",
+          "line": 67
+        }
+      ],
+      "decisions": [
+        "D-22406"
+      ]
+    },
     "crates/hosting/src/ffi_viewport_chrome.rs": {
       "crate": "melyth-hosting",
-      "lines": 8,
+      "lines": 12,
       "symbols": []
     },
     "crates/hosting/src/ffi_viewport_chrome/chrome_snapshot_inputs.rs": {
@@ -4116,12 +4563,12 @@
     },
     "crates/hosting/src/ffi_viewport_chrome/l16_animation_row_values.rs": {
       "crate": "melyth-hosting",
-      "lines": 15,
+      "lines": 11,
       "symbols": [
         {
-          "name": "l16_animation_row_action",
+          "name": "l16_animation_row_request",
           "kind": "fn",
-          "line": 8
+          "line": 4
         }
       ]
     },
@@ -4153,22 +4600,22 @@
     },
     "crates/hosting/src/ffi_viewport_chrome/l16_form_commands.rs": {
       "crate": "melyth-hosting",
-      "lines": 676,
+      "lines": 697,
       "symbols": [
         {
           "name": "refresh_pattern_editor",
           "kind": "fn",
-          "line": 57
+          "line": 52
         },
         {
           "name": "draw_tool_stroke",
           "kind": "fn",
-          "line": 99
+          "line": 94
         },
         {
           "name": "applied_l16_form",
           "kind": "fn",
-          "line": 148
+          "line": 149
         }
       ],
       "pages": [
@@ -4208,58 +4655,64 @@
     },
     "crates/hosting/src/ffi_viewport_chrome/l16_tool_commands.rs": {
       "crate": "melyth-hosting",
-      "lines": 785,
+      "lines": 808,
       "symbols": [
         {
           "name": "is_l16_tool_command",
           "kind": "fn",
-          "line": 55
+          "line": 57
         },
         {
           "name": "refreshed_l16_view",
           "kind": "fn",
-          "line": 126
+          "line": 128
         },
         {
           "name": "adopt_l16_view",
           "kind": "fn",
-          "line": 355
+          "line": 357
         },
         {
           "name": "applied_l16_tool_command",
           "kind": "fn",
-          "line": 366
+          "line": 368
         },
         {
           "name": "trackpad_drives_of",
           "kind": "fn",
-          "line": 674
+          "line": 676
         },
         {
           "name": "glided_view_by_trackpad",
           "kind": "fn",
-          "line": 678
+          "line": 680
         },
         {
           "name": "angle_pick_started_by_trackpad",
           "kind": "fn",
-          "line": 705
+          "line": 707
         },
         {
           "name": "angle_picked_view",
           "kind": "fn",
-          "line": 725
+          "line": 727
         },
         {
           "name": "moved_objects_by_trackpad",
           "kind": "fn",
-          "line": 732
+          "line": 734
+        },
+        {
+          "name": "turned_objects_by_trackpad",
+          "kind": "fn",
+          "line": 759
         }
       ],
       "decisions": [
         "D-17820",
         "D-18494",
-        "D-21717"
+        "D-21717",
+        "D-22400"
       ]
     },
     "crates/hosting/src/ffi_viewport_chrome/l16_version_changes.rs": {
@@ -4699,6 +5152,120 @@
         "handbook/features/viewport/mirror-editing.md",
         "handbook/features/viewport/pivot-point.md",
         "handbook/features/viewport/select-in-viewport.md"
+      ]
+    },
+    "crates/hosting/src/ffi_viewport_chrome/motion_clip_actions.rs": {
+      "crate": "melyth-hosting",
+      "lines": 73,
+      "symbols": [
+        {
+          "name": "motion_clip_import_action",
+          "kind": "fn",
+          "line": 11
+        },
+        {
+          "name": "motion_clip_apply_action",
+          "kind": "fn",
+          "line": 28
+        },
+        {
+          "name": "motion_clip_remove_action",
+          "kind": "fn",
+          "line": 38
+        }
+      ]
+    },
+    "crates/hosting/src/ffi_viewport_chrome/stroke_actions.rs": {
+      "crate": "melyth-hosting",
+      "lines": 63,
+      "symbols": [
+        {
+          "name": "doodle_preview_row_action",
+          "kind": "fn",
+          "line": 4
+        },
+        {
+          "name": "doodle_apply_row_action",
+          "kind": "fn",
+          "line": 10
+        },
+        {
+          "name": "plush_row_action",
+          "kind": "fn",
+          "line": 16
+        },
+        {
+          "name": "line_of_action_row_action",
+          "kind": "fn",
+          "line": 20
+        },
+        {
+          "name": "puppet_spot_row_action",
+          "kind": "fn",
+          "line": 26
+        },
+        {
+          "name": "puppet_performance_row_action",
+          "kind": "fn",
+          "line": 30
+        }
+      ]
+    },
+    "crates/hosting/src/ffi_viewport_chrome/surface_navigation.rs": {
+      "crate": "melyth-hosting",
+      "lines": 126,
+      "symbols": [
+        {
+          "name": "glided_camera",
+          "kind": "fn",
+          "line": 5
+        },
+        {
+          "name": "angle_pick_started",
+          "kind": "fn",
+          "line": 36
+        },
+        {
+          "name": "angle_picked_camera",
+          "kind": "fn",
+          "line": 49
+        }
+      ]
+    },
+    "crates/hosting/src/ffi_viewport_chrome/tool_row_actions.rs": {
+      "crate": "melyth-hosting",
+      "lines": 87,
+      "symbols": [
+        {
+          "name": "SURFACE_THRESHOLD_STEP_MM",
+          "kind": "const",
+          "line": 11
+        },
+        {
+          "name": "SURFACE_THRESHOLD_LOWEST_MM",
+          "kind": "const",
+          "line": 12
+        },
+        {
+          "name": "SURFACE_THRESHOLD_HIGHEST_MM",
+          "kind": "const",
+          "line": 13
+        },
+        {
+          "name": "loft_step_action",
+          "kind": "fn",
+          "line": 25
+        },
+        {
+          "name": "animation_check_action",
+          "kind": "fn",
+          "line": 31
+        },
+        {
+          "name": "pattern_svg_row_action",
+          "kind": "fn",
+          "line": 35
+        }
       ]
     },
     "crates/hosting/src/interface_orchestrator.rs": {
@@ -14914,7 +15481,7 @@
       "pages": [
         "handbook/features/endpoint/client-access.md",
         "handbook/features/endpoint/control-endpoint.md",
-        "handbook/features/interface/melyth-workspaces.md"
+        "handbook/features/interface/blender-workspaces.md"
       ]
     },
     "crates/interface/src/app_windows/preferences_pages/get_extensions_page.rs": {
@@ -15258,167 +15825,177 @@
     },
     "crates/interface/src/app_windows/preferences_pages/interface_page.rs": {
       "crate": "melyth-interface",
-      "lines": 50,
+      "lines": 52,
       "symbols": [
         {
-          "name": "SPLASH_SCREEN_PATH",
+          "name": "INTERFACE_STYLE_PATH",
           "kind": "const",
           "line": 5
         },
         {
-          "name": "DEVELOPER_EXTRAS_PATH",
+          "name": "ICON_SET_PATH",
           "kind": "const",
           "line": 6
         },
         {
-          "name": "USER_TOOLTIPS_PATH",
+          "name": "SPLASH_SCREEN_PATH",
           "kind": "const",
           "line": 7
         },
         {
-          "name": "OPERATOR_TOOLTIPS_PATH",
+          "name": "DEVELOPER_EXTRAS_PATH",
           "kind": "const",
           "line": 8
         },
         {
-          "name": "CYCLES_DEBUG_PATH",
+          "name": "USER_TOOLTIPS_PATH",
           "kind": "const",
           "line": 9
         },
         {
-          "name": "SORT_BY_RECENT_PATH",
+          "name": "OPERATOR_TOOLTIPS_PATH",
           "kind": "const",
           "line": 10
         },
         {
-          "name": "SHOW_HIDDEN_PATH",
+          "name": "CYCLES_DEBUG_PATH",
           "kind": "const",
           "line": 11
         },
         {
-          "name": "REGION_OVERLAP_PATH",
+          "name": "SORT_BY_RECENT_PATH",
           "kind": "const",
           "line": 12
         },
         {
-          "name": "CORNER_HANDLES_PATH",
+          "name": "SHOW_HIDDEN_PATH",
           "kind": "const",
           "line": 13
         },
         {
-          "name": "NUMBER_ARROWS_PATH",
+          "name": "REGION_OVERLAP_PATH",
           "kind": "const",
           "line": 14
         },
         {
-          "name": "NAVIGATION_CONTROLS_PATH",
+          "name": "CORNER_HANDLES_PATH",
           "kind": "const",
           "line": 15
         },
         {
-          "name": "BORDER_WIDTH_PATH",
+          "name": "NUMBER_ARROWS_PATH",
           "kind": "const",
           "line": 16
         },
         {
-          "name": "COLOUR_PICKER_PATH",
+          "name": "NAVIGATION_CONTROLS_PATH",
           "kind": "const",
           "line": 17
         },
         {
-          "name": "HEADER_POSITION_PATH",
+          "name": "BORDER_WIDTH_PATH",
           "kind": "const",
           "line": 18
         },
         {
-          "name": "FACTOR_DISPLAY_PATH",
+          "name": "COLOUR_PICKER_PATH",
           "kind": "const",
           "line": 19
         },
         {
-          "name": "RENDER_IN_PATH",
+          "name": "HEADER_POSITION_PATH",
           "kind": "const",
           "line": 20
         },
         {
-          "name": "COLOUR_PICKERS",
+          "name": "FACTOR_DISPLAY_PATH",
+          "kind": "const",
+          "line": 21
+        },
+        {
+          "name": "RENDER_IN_PATH",
           "kind": "const",
           "line": 22
         },
         {
-          "name": "HEADER_POSITIONS",
+          "name": "COLOUR_PICKERS",
           "kind": "const",
-          "line": 30
+          "line": 24
         },
         {
-          "name": "FACTOR_DISPLAYS",
+          "name": "HEADER_POSITIONS",
           "kind": "const",
           "line": 32
         },
         {
-          "name": "OPEN_ON_HOVER_PATH",
-          "kind": "const",
-          "line": 33
-        },
-        {
-          "name": "CLOSE_ON_LEAVE_PATH",
+          "name": "FACTOR_DISPLAYS",
           "kind": "const",
           "line": 34
         },
         {
-          "name": "TOP_LEVEL_DELAY_PATH",
+          "name": "OPEN_ON_HOVER_PATH",
           "kind": "const",
           "line": 35
         },
         {
-          "name": "PIE_ANIMATION_PATH",
+          "name": "CLOSE_ON_LEAVE_PATH",
           "kind": "const",
           "line": 36
         },
         {
-          "name": "PIE_TAP_PATH",
+          "name": "TOP_LEVEL_DELAY_PATH",
           "kind": "const",
           "line": 37
         },
         {
-          "name": "PIE_RECENTRE_PATH",
+          "name": "PIE_ANIMATION_PATH",
           "kind": "const",
           "line": 38
         },
         {
-          "name": "PIE_RADIUS_PATH",
+          "name": "PIE_TAP_PATH",
           "kind": "const",
           "line": 39
         },
         {
-          "name": "PIE_THRESHOLD_PATH",
+          "name": "PIE_RECENTRE_PATH",
           "kind": "const",
           "line": 40
         },
         {
-          "name": "PIE_CONFIRM_PATH",
+          "name": "PIE_RADIUS_PATH",
           "kind": "const",
           "line": 41
         },
         {
-          "name": "LANGUAGE_PATH",
+          "name": "PIE_THRESHOLD_PATH",
           "kind": "const",
           "line": 42
         },
         {
-          "name": "DATE_FORMAT_PATH",
+          "name": "PIE_CONFIRM_PATH",
           "kind": "const",
           "line": 43
         },
         {
-          "name": "TIME_FORMAT_PATH",
+          "name": "LANGUAGE_PATH",
           "kind": "const",
           "line": 44
         },
         {
+          "name": "DATE_FORMAT_PATH",
+          "kind": "const",
+          "line": 45
+        },
+        {
+          "name": "TIME_FORMAT_PATH",
+          "kind": "const",
+          "line": 46
+        },
+        {
           "name": "interface_page_layout",
           "kind": "fn",
-          "line": 48
+          "line": 50
         }
       ],
       "decisions": [
@@ -29778,52 +30355,52 @@
     },
     "crates/interface/src/layout/template_widget_placement.rs": {
       "crate": "melyth-interface",
-      "lines": 307,
+      "lines": 309,
       "symbols": [
         {
           "name": "RAMP_HEIGHT_UNITS",
           "kind": "const",
-          "line": 27
+          "line": 29
         },
         {
           "name": "CURVE_HEIGHT_UNITS",
           "kind": "const",
-          "line": 28
+          "line": 30
         },
         {
           "name": "RampWidget",
           "kind": "struct",
-          "line": 30
+          "line": 32
         },
         {
           "name": "CurveWidget",
           "kind": "struct",
-          "line": 37
+          "line": 39
         },
         {
           "name": "ramp_colour_at",
           "kind": "fn",
-          "line": 56
+          "line": 58
         },
         {
           "name": "LayoutPass::paint_picture",
           "kind": "method",
-          "line": 88
+          "line": 90
         },
         {
           "name": "LayoutPass::paint_scope",
           "kind": "method",
-          "line": 96
+          "line": 98
         },
         {
           "name": "LayoutPass::paint_colour_ramp",
           "kind": "method",
-          "line": 164
+          "line": 166
         },
         {
           "name": "LayoutPass::paint_curve_mapping",
           "kind": "method",
-          "line": 203
+          "line": 205
         }
       ],
       "decisions": [
@@ -37409,6 +37986,11 @@
           "line": 30
         },
         {
+          "name": "titled_words",
+          "kind": "fn",
+          "line": 57
+        },
+        {
           "name": "path_segments",
           "kind": "fn",
           "line": 79
@@ -38779,7 +39361,7 @@
         "D-20451"
       ],
       "pages": [
-        "handbook/features/interface/melyth-menus.md",
+        "handbook/features/interface/blender-menus.md",
         "handbook/features/interface/properties-panels.md"
       ]
     },
@@ -39006,7 +39588,7 @@
         "D-6007"
       ],
       "pages": [
-        "handbook/features/interface/melyth-menus.md"
+        "handbook/features/interface/blender-menus.md"
       ]
     },
     "crates/interface/src/panels/modifier_command.rs": {
@@ -39418,7 +40000,7 @@
         "D-9037"
       ],
       "pages": [
-        "handbook/features/interface/melyth-menus.md"
+        "handbook/features/interface/blender-menus.md"
       ]
     },
     "crates/interface/src/panels/panel_definition.rs": {
@@ -40197,7 +40779,7 @@
         "D-5485"
       ],
       "pages": [
-        "handbook/features/interface/melyth-menus.md"
+        "handbook/features/interface/blender-menus.md"
       ]
     },
     "crates/interface/src/panels/row_look.rs": {
@@ -40480,7 +41062,7 @@
         "D-5484"
       ],
       "pages": [
-        "handbook/features/interface/melyth-menus.md",
+        "handbook/features/interface/blender-menus.md",
         "handbook/features/interface/properties-panels.md"
       ]
     },
@@ -40749,7 +41331,7 @@
     },
     "crates/interface/src/popup.rs": {
       "crate": "melyth-interface",
-      "lines": 50,
+      "lines": 58,
       "symbols": []
     },
     "crates/interface/src/popup/asset_shelf_dock_region.rs": {
@@ -41010,6 +41592,139 @@
         "D-4984"
       ]
     },
+    "crates/interface/src/popup/batch_rename_form.rs": {
+      "crate": "melyth-interface",
+      "lines": 495,
+      "symbols": [
+        {
+          "name": "BatchRenameAnswer",
+          "kind": "enum",
+          "line": 20
+        },
+        {
+          "name": "BatchRenameAnswer::control_id",
+          "kind": "method",
+          "line": 26
+        },
+        {
+          "name": "BatchRenameAnswer::of_control",
+          "kind": "method",
+          "line": 33
+        },
+        {
+          "name": "RenameField",
+          "kind": "enum",
+          "line": 39
+        },
+        {
+          "name": "RenameField::ALL",
+          "kind": "const",
+          "line": 56
+        },
+        {
+          "name": "RenameField::control_id",
+          "kind": "method",
+          "line": 26
+        },
+        {
+          "name": "RenameField::of_control",
+          "kind": "method",
+          "line": 33
+        },
+        {
+          "name": "BatchRenameDraft",
+          "kind": "struct",
+          "line": 132
+        },
+        {
+          "name": "BatchRenameDraft::of",
+          "kind": "method",
+          "line": 139
+        },
+        {
+          "name": "BatchRenameDraft::action",
+          "kind": "method",
+          "line": 143
+        },
+        {
+          "name": "BatchRenameDraft::refusal",
+          "kind": "method",
+          "line": 151
+        },
+        {
+          "name": "BatchRenameDraft::adopted",
+          "kind": "method",
+          "line": 155
+        },
+        {
+          "name": "BatchRenameDraft::form",
+          "kind": "method",
+          "line": 203
+        }
+      ],
+      "decisions": [
+        "D-22412"
+      ]
+    },
+    "crates/interface/src/popup/clear_recent_form.rs": {
+      "crate": "melyth-interface",
+      "lines": 145,
+      "symbols": [
+        {
+          "name": "RecentFilesRemoved",
+          "kind": "enum",
+          "line": 11
+        },
+        {
+          "name": "RecentFilesRemoved::ALL",
+          "kind": "const",
+          "line": 18
+        },
+        {
+          "name": "RecentFilesRemoved::identifier",
+          "kind": "method",
+          "line": 20
+        },
+        {
+          "name": "RecentFilesRemoved::of_pick",
+          "kind": "method",
+          "line": 34
+        },
+        {
+          "name": "RecentFilesRemoved::kept_files",
+          "kind": "method",
+          "line": 40
+        },
+        {
+          "name": "ClearRecentAnswer",
+          "kind": "enum",
+          "line": 49
+        },
+        {
+          "name": "ClearRecentAnswer::ALL",
+          "kind": "const",
+          "line": 18
+        },
+        {
+          "name": "ClearRecentAnswer::control_id",
+          "kind": "method",
+          "line": 57
+        },
+        {
+          "name": "ClearRecentAnswer::of_control",
+          "kind": "method",
+          "line": 71
+        },
+        {
+          "name": "clear_recent_form",
+          "kind": "fn",
+          "line": 76
+        }
+      ],
+      "decisions": [
+        "D-22414"
+      ]
+    },
     "crates/interface/src/popup/colour_picker_region.rs": {
       "crate": "melyth-interface",
       "lines": 498,
@@ -41157,6 +41872,40 @@
           "kind": "fn",
           "line": 51
         }
+      ]
+    },
+    "crates/interface/src/popup/confirm_prompt_form.rs": {
+      "crate": "melyth-interface",
+      "lines": 88,
+      "symbols": [
+        {
+          "name": "ConfirmAnswer",
+          "kind": "enum",
+          "line": 14
+        },
+        {
+          "name": "ConfirmAnswer::control_id",
+          "kind": "method",
+          "line": 20
+        },
+        {
+          "name": "ConfirmAnswer::of_control",
+          "kind": "method",
+          "line": 27
+        },
+        {
+          "name": "asked_confirmation",
+          "kind": "fn",
+          "line": 32
+        },
+        {
+          "name": "confirm_prompt_form",
+          "kind": "fn",
+          "line": 51
+        }
+      ],
+      "decisions": [
+        "D-22410"
       ]
     },
     "crates/interface/src/popup/form_readings.rs": {
@@ -41651,132 +42400,143 @@
     },
     "crates/interface/src/popup/menu_list_region.rs": {
       "crate": "melyth-interface",
-      "lines": 752,
+      "lines": 797,
       "symbols": [
         {
           "name": "LIST_PADDING_POINTS",
-          "kind": "const",
-          "line": 25
-        },
-        {
-          "name": "MENU_SEARCH_CONTROL",
           "kind": "const",
           "line": 26
         },
         {
           "name": "WHEEL_ROW_STEP_POINTS",
           "kind": "const",
-          "line": 27
+          "line": 28
         },
         {
           "name": "PULLDOWN_BOUNDS_POINTS",
           "kind": "const",
-          "line": 28
+          "line": 29
         },
         {
           "name": "POPUP_BOUNDS_POINTS",
           "kind": "const",
-          "line": 29
+          "line": 30
         },
         {
           "name": "KEYNAV_LOCK_POINTS",
           "kind": "const",
-          "line": 30
+          "line": 31
         },
         {
           "name": "SUBMENU_OPEN_SECONDS",
           "kind": "const",
-          "line": 31
+          "line": 32
         },
         {
           "name": "KEEP_OPEN_SECONDS",
           "kind": "const",
-          "line": 32
+          "line": 33
         },
         {
           "name": "CLIP_ARROW_FROM_TOP_POINTS",
           "kind": "const",
-          "line": 42
+          "line": 43
         },
         {
           "name": "CLIP_ARROW_FROM_BOTTOM_POINTS",
           "kind": "const",
-          "line": 43
+          "line": 44
+        },
+        {
+          "name": "searched_menu_control",
+          "kind": "fn",
+          "line": 47
+        },
+        {
+          "name": "searched_menu_of",
+          "kind": "fn",
+          "line": 51
         },
         {
           "name": "MenuListRegion",
           "kind": "struct",
-          "line": 46
+          "line": 55
         },
         {
           "name": "MenuListRegion::spec",
           "kind": "method",
-          "line": 75
+          "line": 85
         },
         {
           "name": "MenuListRegion::new",
           "kind": "method",
-          "line": 79
+          "line": 89
         },
         {
           "name": "MenuListRegion::round_panel_corners",
           "kind": "method",
-          "line": 122
+          "line": 134
         },
         {
           "name": "MenuListRegion::size_points",
           "kind": "method",
-          "line": 127
+          "line": 139
         },
         {
           "name": "MenuListRegion::anchor_row_centre",
           "kind": "method",
-          "line": 133
+          "line": 145
         },
         {
           "name": "MenuListRegion::row_rect",
           "kind": "method",
-          "line": 141
+          "line": 153
         },
         {
           "name": "MenuListRegion::highlighted_key",
           "kind": "method",
-          "line": 153
+          "line": 165
         },
         {
           "name": "MenuListRegion::is_timing",
           "kind": "method",
-          "line": 157
+          "line": 169
         },
         {
           "name": "MenuListRegion::keeps_open_at",
           "kind": "method",
-          "line": 167
+          "line": 180
         },
         {
           "name": "MenuListRegion::respond",
           "kind": "method",
-          "line": 251
+          "line": 267
+        },
+        {
+          "name": "MenuListRegion::row_share",
+          "kind": "method",
+          "line": 378
         },
         {
           "name": "MenuListRegion::laid_out",
           "kind": "method",
-          "line": 548
+          "line": 591
         },
         {
           "name": "drawn_row_text",
           "kind": "fn",
-          "line": 647
+          "line": 691
         },
         {
           "name": "row_text_width_points",
           "kind": "fn",
-          "line": 654
+          "line": 698
         }
       ],
       "decisions": [
         "D-11510",
         "D-11513",
+        "D-22401",
         "D-4838",
         "D-4839",
         "D-4847",
@@ -41801,7 +42561,7 @@
     },
     "crates/interface/src/popup/menu_list_spec.rs": {
       "crate": "melyth-interface",
-      "lines": 150,
+      "lines": 154,
       "symbols": [
         {
           "name": "ROW_HEIGHT_POINTS",
@@ -41851,7 +42611,7 @@
         {
           "name": "MenuListSpec::row_height_points",
           "kind": "method",
-          "line": 147
+          "line": 151
         }
       ],
       "decisions": [
@@ -41913,6 +42673,70 @@
       "decisions": [
         "D-6471",
         "D-6638"
+      ]
+    },
+    "crates/interface/src/popup/menu_onset.rs": {
+      "crate": "melyth-interface",
+      "lines": 82,
+      "symbols": [
+        {
+          "name": "ONSET_SECONDS",
+          "kind": "const",
+          "line": 5
+        },
+        {
+          "name": "LONG_MENU_ROWS",
+          "kind": "const",
+          "line": 6
+        },
+        {
+          "name": "MOST_EARLY_ROWS",
+          "kind": "const",
+          "line": 7
+        },
+        {
+          "name": "MenuChoiceMemory",
+          "kind": "struct",
+          "line": 16
+        },
+        {
+          "name": "MenuChoiceMemory::note_chosen",
+          "kind": "method",
+          "line": 22
+        },
+        {
+          "name": "MenuChoiceMemory::early_rows_of",
+          "kind": "method",
+          "line": 31
+        },
+        {
+          "name": "MenuOnset",
+          "kind": "enum",
+          "line": 49
+        },
+        {
+          "name": "MenuOnset::of_early_rows",
+          "kind": "method",
+          "line": 56
+        },
+        {
+          "name": "MenuOnset::share",
+          "kind": "method",
+          "line": 60
+        },
+        {
+          "name": "MenuOnset::is_fading",
+          "kind": "method",
+          "line": 68
+        },
+        {
+          "name": "MenuOnset::advanced_to",
+          "kind": "method",
+          "line": 72
+        }
+      ],
+      "decisions": [
+        "D-22401"
       ]
     },
     "crates/interface/src/popup/menu_row_places.rs": {
@@ -42022,6 +42846,66 @@
       ],
       "decisions": [
         "D-6633"
+      ]
+    },
+    "crates/interface/src/popup/menu_search_region.rs": {
+      "crate": "melyth-interface",
+      "lines": 349,
+      "symbols": [
+        {
+          "name": "MenuSearchRegion",
+          "kind": "struct",
+          "line": 26
+        },
+        {
+          "name": "MenuSearchRegion::new",
+          "kind": "method",
+          "line": 39
+        },
+        {
+          "name": "MenuSearchRegion::size_points",
+          "kind": "method",
+          "line": 62
+        },
+        {
+          "name": "MenuSearchRegion::field_centre",
+          "kind": "method",
+          "line": 68
+        },
+        {
+          "name": "MenuSearchRegion::found_rows",
+          "kind": "method",
+          "line": 72
+        },
+        {
+          "name": "MenuSearchRegion::lit_row",
+          "kind": "method",
+          "line": 76
+        },
+        {
+          "name": "MenuSearchRegion::respond",
+          "kind": "method",
+          "line": 180
+        },
+        {
+          "name": "MenuSearchRegion::laid_out",
+          "kind": "method",
+          "line": 216
+        }
+      ],
+      "decisions": [
+        "D-22413"
+      ]
+    },
+    "crates/interface/src/popup/menu_search_spec.rs": {
+      "crate": "melyth-interface",
+      "lines": 15,
+      "symbols": [
+        {
+          "name": "MenuSearchSpec",
+          "kind": "struct",
+          "line": 9
+        }
       ]
     },
     "crates/interface/src/popup/pie_menu_region.rs": {
@@ -42817,72 +43701,72 @@
     },
     "crates/interface/src/popup/popup_region.rs": {
       "crate": "melyth-interface",
-      "lines": 220,
+      "lines": 230,
       "symbols": [
         {
           "name": "REPORT_LEAVE_DISTANCE_POINTS",
           "kind": "const",
-          "line": 20
+          "line": 21
         },
         {
           "name": "DismissRules",
           "kind": "struct",
-          "line": 23
+          "line": 24
         },
         {
           "name": "PopupRegion",
           "kind": "enum",
-          "line": 56
+          "line": 57
         },
         {
           "name": "OpenedRegion",
           "kind": "struct",
-          "line": 68
+          "line": 70
         },
         {
           "name": "PopupPlace",
           "kind": "struct",
-          "line": 74
+          "line": 76
         },
         {
           "name": "PopupRegion::open",
           "kind": "method",
-          "line": 87
+          "line": 89
         },
         {
           "name": "PopupRegion::laid_out",
           "kind": "method",
-          "line": 161
+          "line": 169
         },
         {
           "name": "PopupRegion::respond",
           "kind": "method",
-          "line": 175
+          "line": 184
         },
         {
           "name": "PopupRegion::is_editing_text",
           "kind": "method",
-          "line": 189
+          "line": 199
         },
         {
           "name": "PopupRegion::take_pending_text",
           "kind": "method",
-          "line": 193
+          "line": 203
         },
         {
           "name": "PopupRegion::is_animating",
           "kind": "method",
-          "line": 200
+          "line": 210
         },
         {
           "name": "PopupRegion::keeps_open_at",
           "kind": "method",
-          "line": 208
+          "line": 218
         },
         {
           "name": "PopupRegion::adopt_pick",
           "kind": "method",
-          "line": 212
+          "line": 222
         }
       ],
       "decisions": [
@@ -43005,32 +43889,32 @@
     },
     "crates/interface/src/popup/popup_spec.rs": {
       "crate": "melyth-interface",
-      "lines": 96,
+      "lines": 100,
       "symbols": [
         {
           "name": "PopupContent",
           "kind": "enum",
-          "line": 19
+          "line": 20
         },
         {
           "name": "PopupContent::kind_name",
           "kind": "method",
-          "line": 32
+          "line": 34
         },
         {
           "name": "PopupSpec",
           "kind": "struct",
-          "line": 62
+          "line": 66
         },
         {
           "name": "PopupSpec::from_json",
           "kind": "method",
-          "line": 77
+          "line": 81
         },
         {
           "name": "PopupSpec::validated",
           "kind": "method",
-          "line": 83
+          "line": 87
         }
       ],
       "decisions": [
@@ -43046,178 +43930,184 @@
     },
     "crates/interface/src/popup/popup_stack.rs": {
       "crate": "melyth-interface",
-      "lines": 890,
+      "lines": 905,
       "symbols": [
         {
           "name": "OpenPopup",
           "kind": "struct",
-          "line": 26
+          "line": 27
         },
         {
           "name": "PopupStack",
           "kind": "struct",
-          "line": 42
+          "line": 43
         },
         {
           "name": "OpenPopup::anchor",
           "kind": "method",
-          "line": 51
+          "line": 54
         },
         {
           "name": "OpenPopup::opens_beside_its_anchor",
           "kind": "method",
-          "line": 55
+          "line": 58
         },
         {
           "name": "PopupStack::new",
           "kind": "method",
-          "line": 61
+          "line": 64
         },
         {
           "name": "PopupStack::is_empty",
           "kind": "method",
-          "line": 65
+          "line": 68
         },
         {
           "name": "PopupStack::popups",
           "kind": "method",
-          "line": 69
+          "line": 72
         },
         {
           "name": "PopupStack::popup",
           "kind": "method",
-          "line": 73
+          "line": 76
         },
         {
           "name": "PopupStack::needs_paint",
           "kind": "method",
-          "line": 77
+          "line": 80
         },
         {
           "name": "PopupStack::note_painted",
           "kind": "method",
-          "line": 81
+          "line": 84
         },
         {
           "name": "PopupStack::forget_painting",
           "kind": "method",
-          "line": 85
+          "line": 88
         },
         {
           "name": "PopupStack::root_menu",
           "kind": "method",
-          "line": 90
+          "line": 93
         },
         {
           "name": "PopupStack::frame",
           "kind": "method",
-          "line": 98
+          "line": 101
         },
         {
           "name": "PopupStack::open",
           "kind": "method",
-          "line": 105
+          "line": 108
         },
         {
           "name": "PopupStack::refresh_readings",
           "kind": "method",
-          "line": 194
+          "line": 199
         },
         {
           "name": "PopupStack::close",
           "kind": "method",
-          "line": 206
+          "line": 211
         },
         {
           "name": "PopupStack::close_all",
           "kind": "method",
-          "line": 218
+          "line": 223
         },
         {
           "name": "PopupStack::respond",
           "kind": "method",
-          "line": 264
+          "line": 269
         },
         {
           "name": "PopupStack::settled_tooltip_pass",
           "kind": "method",
-          "line": 476
+          "line": 481
         },
         {
           "name": "PopupStack::note_showing_tooltips",
           "kind": "method",
-          "line": 480
+          "line": 485
+        },
+        {
+          "name": "PopupStack::note_fading_menus",
+          "kind": "method",
+          "line": 489
         },
         {
           "name": "PopupStack::note_dragging",
           "kind": "method",
-          "line": 484
+          "line": 493
         },
         {
           "name": "PopupStack::hold_tooltips_until_movement",
           "kind": "method",
-          "line": 488
+          "line": 497
         },
         {
           "name": "PopupStack::shows_a_popup_over_the_screen",
           "kind": "method",
-          "line": 514
+          "line": 523
         },
         {
           "name": "PopupStack::hosted_popups",
           "kind": "method",
-          "line": 680
+          "line": 695
         },
         {
           "name": "PopupStack::take_hosted_events",
           "kind": "method",
-          "line": 690
+          "line": 705
         },
         {
           "name": "PopupStack::supply_hosted",
           "kind": "method",
-          "line": 704
+          "line": 719
         },
         {
           "name": "PopupStack::open_choice_menu",
           "kind": "method",
-          "line": 716
+          "line": 731
         },
         {
           "name": "PopupStack::open_icon_grid",
           "kind": "method",
-          "line": 747
+          "line": 762
         },
         {
           "name": "PopupStack::composed",
           "kind": "method",
-          "line": 780
+          "line": 795
         },
         {
           "name": "PopupStack::targets",
           "kind": "method",
-          "line": 801
+          "line": 816
         },
         {
           "name": "popover_arrow_of",
           "kind": "fn",
-          "line": 845
+          "line": 860
         },
         {
           "name": "LEAVE_SAFETY_POINTS",
           "kind": "const",
-          "line": 869
+          "line": 884
         },
         {
           "name": "LEAVE_SAFETY_TOWARDS_ANCHOR_POINTS",
           "kind": "const",
-          "line": 870
+          "line": 885
         }
       ],
       "decisions": [
         "D-10109",
         "D-11461",
         "D-12701",
+        "D-22401",
         "D-5020",
         "D-5077",
         "D-5078",
@@ -43230,6 +44120,40 @@
       ],
       "pages": [
         "handbook/features/interface/tooltips.md"
+      ]
+    },
+    "crates/interface/src/popup/save_prompt_form.rs": {
+      "crate": "melyth-interface",
+      "lines": 87,
+      "symbols": [
+        {
+          "name": "SavePromptAnswer",
+          "kind": "enum",
+          "line": 11
+        },
+        {
+          "name": "SavePromptAnswer::ALL",
+          "kind": "const",
+          "line": 18
+        },
+        {
+          "name": "SavePromptAnswer::control_id",
+          "kind": "method",
+          "line": 20
+        },
+        {
+          "name": "SavePromptAnswer::of_control",
+          "kind": "method",
+          "line": 36
+        },
+        {
+          "name": "save_prompt_form",
+          "kind": "fn",
+          "line": 41
+        }
+      ],
+      "decisions": [
+        "D-22409"
       ]
     },
     "crates/interface/src/popup/shelf_view.rs": {
@@ -43365,6 +44289,45 @@
           "kind": "method",
           "line": 83
         }
+      ]
+    },
+    "crates/interface/src/popup/text_search.rs": {
+      "crate": "melyth-interface",
+      "lines": 339,
+      "symbols": [
+        {
+          "name": "MENU_PATH_ARROW",
+          "kind": "const",
+          "line": 4
+        },
+        {
+          "name": "edit_distance",
+          "kind": "fn",
+          "line": 196
+        },
+        {
+          "name": "spelling_errors",
+          "kind": "fn",
+          "line": 222
+        },
+        {
+          "name": "TextSearch",
+          "kind": "struct",
+          "line": 261
+        },
+        {
+          "name": "TextSearch::of",
+          "kind": "method",
+          "line": 65
+        },
+        {
+          "name": "TextSearch::matches",
+          "kind": "method",
+          "line": 270
+        }
+      ],
+      "decisions": [
+        "D-22413"
       ]
     },
     "crates/interface/src/popup/tooltip_colours.rs": {
@@ -48132,112 +49095,112 @@
     },
     "crates/interface/src/render_interface_region/retained_window.rs": {
       "crate": "melyth-interface",
-      "lines": 463,
+      "lines": 477,
       "symbols": [
         {
           "name": "RegionAlpha",
           "kind": "enum",
-          "line": 26
+          "line": 27
         },
         {
           "name": "SeeThroughSurface",
           "kind": "struct",
-          "line": 32
+          "line": 33
         },
         {
           "name": "RegionTarget",
           "kind": "enum",
-          "line": 110
+          "line": 111
         },
         {
           "name": "RetainedWindow",
           "kind": "struct",
-          "line": 147
+          "line": 148
         },
         {
           "name": "RetainedWindow::new",
           "kind": "method",
-          "line": 38
+          "line": 39
         },
         {
           "name": "RetainedWindow::with_alpha",
           "kind": "method",
-          "line": 170
+          "line": 171
         },
         {
           "name": "RetainedWindow::atlas",
           "kind": "method",
-          "line": 202
+          "line": 203
         },
         {
           "name": "RetainedWindow::set_icon_atlas",
           "kind": "method",
-          "line": 206
+          "line": 207
         },
         {
           "name": "RetainedWindow::take_missing_icons",
           "kind": "method",
-          "line": 216
+          "line": 217
         },
         {
           "name": "RetainedWindow::set_monospace_font",
           "kind": "method",
-          "line": 220
+          "line": 221
         },
         {
           "name": "RetainedWindow::set_picture",
           "kind": "method",
-          "line": 224
+          "line": 225
         },
         {
           "name": "RetainedWindow::forget_picture",
           "kind": "method",
-          "line": 237
+          "line": 238
         },
         {
           "name": "RetainedWindow::picture_revision",
           "kind": "method",
-          "line": 241
+          "line": 242
         },
         {
           "name": "RetainedWindow::set_picture_revision",
           "kind": "method",
-          "line": 245
+          "line": 246
         },
         {
           "name": "RetainedWindow::take_missing_pictures",
           "kind": "method",
-          "line": 249
+          "line": 250
         },
         {
           "name": "RetainedWindow::resize",
           "kind": "method",
-          "line": 71
+          "line": 72
         },
         {
           "name": "RetainedWindow::show_again",
           "kind": "method",
-          "line": 274
+          "line": 275
         },
         {
           "name": "RetainedWindow::owes_presentation",
           "kind": "method",
-          "line": 278
+          "line": 279
         },
         {
           "name": "RetainedWindow::paints_retained",
           "kind": "method",
-          "line": 282
+          "line": 283
         },
         {
           "name": "RetainedWindow::paint_retained",
           "kind": "method",
-          "line": 286
+          "line": 287
         },
         {
           "name": "RetainedWindow::painted_rgba",
           "kind": "method",
-          "line": 351
+          "line": 352
         }
       ],
       "decisions": [
@@ -48253,8 +49216,37 @@
     },
     "crates/interface/src/screen.rs": {
       "crate": "melyth-interface",
-      "lines": 59,
+      "lines": 65,
       "symbols": []
+    },
+    "crates/interface/src/screen/accessible_controls.rs": {
+      "crate": "melyth-interface",
+      "lines": 160,
+      "symbols": [
+        {
+          "name": "AccessibleRole",
+          "kind": "enum",
+          "line": 12
+        },
+        {
+          "name": "AccessibleControl",
+          "kind": "struct",
+          "line": 18
+        },
+        {
+          "name": "AccessibleControl::of_viewport",
+          "kind": "method",
+          "line": 29
+        },
+        {
+          "name": "accessible_controls",
+          "kind": "fn",
+          "line": 74
+        }
+      ],
+      "decisions": [
+        "D-22403"
+      ]
     },
     "crates/interface/src/screen/area_dock.rs": {
       "crate": "melyth-interface",
@@ -49252,7 +50244,7 @@
     },
     "crates/interface/src/screen/interface_screen/area_readers.rs": {
       "crate": "melyth-interface",
-      "lines": 72,
+      "lines": 81,
       "symbols": [
         {
           "name": "InterfaceScreen::areas_reading",
@@ -49265,34 +50257,39 @@
           "line": 26
         },
         {
-          "name": "InterfaceScreen::ask_area",
+          "name": "InterfaceScreen::point_at_area",
           "kind": "method",
           "line": 30
         },
         {
+          "name": "InterfaceScreen::ask_area",
+          "kind": "method",
+          "line": 39
+        },
+        {
           "name": "InterfaceScreen::has_asked_areas",
           "kind": "method",
-          "line": 34
+          "line": 43
         },
         {
           "name": "InterfaceScreen::ask_window_areas",
           "kind": "method",
-          "line": 38
+          "line": 47
         },
         {
           "name": "InterfaceScreen::note_area_read",
           "kind": "method",
-          "line": 44
+          "line": 53
         },
         {
           "name": "InterfaceScreen::note_readers_changed",
           "kind": "method",
-          "line": 52
+          "line": 61
         },
         {
           "name": "InterfaceScreen::shown_area_mut",
           "kind": "method",
-          "line": 56
+          "line": 65
         }
       ],
       "decisions": [
@@ -49760,7 +50757,7 @@
     },
     "crates/interface/src/screen/melyth_screen_menus.rs": {
       "crate": "melyth-interface",
-      "lines": 383,
+      "lines": 394,
       "symbols": [
         {
           "name": "menu_popup_spec",
@@ -49773,24 +50770,29 @@
           "line": 46
         },
         {
+          "name": "rows_of_recorded_menu",
+          "kind": "fn",
+          "line": 130
+        },
+        {
           "name": "workspace_context_popup_spec",
           "kind": "fn",
-          "line": 152
+          "line": 158
         },
         {
           "name": "reference_menu_popup_spec",
           "kind": "fn",
-          "line": 168
+          "line": 174
         },
         {
           "name": "collapsed_menus_popup_spec",
           "kind": "fn",
-          "line": 196
+          "line": 207
         },
         {
           "name": "chosen_session_operation",
           "kind": "fn",
-          "line": 229
+          "line": 240
         }
       ],
       "decisions": [
@@ -50083,6 +51085,65 @@
       "decisions": [
         "D-5191",
         "D-5192"
+      ]
+    },
+    "crates/interface/src/screen/menu_search.rs": {
+      "crate": "melyth-interface",
+      "lines": 227,
+      "symbols": [
+        {
+          "name": "TOP_BAR_PREFIX",
+          "kind": "const",
+          "line": 20
+        },
+        {
+          "name": "SearchedEditor",
+          "kind": "struct",
+          "line": 29
+        },
+        {
+          "name": "FoundCommand",
+          "kind": "struct",
+          "line": 36
+        },
+        {
+          "name": "editor_menu_bar_of",
+          "kind": "fn",
+          "line": 41
+        },
+        {
+          "name": "editor_title_of",
+          "kind": "fn",
+          "line": 66
+        },
+        {
+          "name": "menus_of_bar",
+          "kind": "fn",
+          "line": 75
+        },
+        {
+          "name": "menu_id_of_word",
+          "kind": "fn",
+          "line": 83
+        },
+        {
+          "name": "commands_of_editors",
+          "kind": "fn",
+          "line": 146
+        },
+        {
+          "name": "commands_of_menu",
+          "kind": "fn",
+          "line": 162
+        },
+        {
+          "name": "commands_of_operators",
+          "kind": "fn",
+          "line": 172
+        }
+      ],
+      "decisions": [
+        "D-22413"
       ]
     },
     "crates/interface/src/screen/notice_region.rs": {
@@ -50740,6 +51801,21 @@
         "D-12933"
       ]
     },
+    "crates/interface/src/screen/recent_files_menu.rs": {
+      "crate": "melyth-interface",
+      "lines": 117,
+      "symbols": [
+        {
+          "name": "list_recent_files",
+          "kind": "fn",
+          "line": 64
+        }
+      ],
+      "decisions": [
+        "D-22408",
+        "D-22414"
+      ]
+    },
     "crates/interface/src/screen/region_context_menu.rs": {
       "crate": "melyth-interface",
       "lines": 320,
@@ -51024,6 +52100,25 @@
         "D-12953",
         "D-17142",
         "D-21636"
+      ]
+    },
+    "crates/interface/src/screen/repeat_history_menu.rs": {
+      "crate": "melyth-interface",
+      "lines": 58,
+      "symbols": [
+        {
+          "name": "repeat_history_menu",
+          "kind": "fn",
+          "line": 9
+        },
+        {
+          "name": "repeated_index",
+          "kind": "fn",
+          "line": 29
+        }
+      ],
+      "decisions": [
+        "D-22407"
       ]
     },
     "crates/interface/src/screen/screen_area.rs": {
@@ -51798,66 +52893,86 @@
     },
     "crates/interface/src/screen/screen_tooltips.rs": {
       "crate": "melyth-interface",
-      "lines": 147,
+      "lines": 149,
       "symbols": [
         {
           "name": "HoveredControl",
           "kind": "struct",
-          "line": 10
+          "line": 11
         },
         {
           "name": "hovered_control_of",
           "kind": "fn",
-          "line": 16
+          "line": 17
         },
         {
           "name": "ScreenTooltips",
           "kind": "struct",
-          "line": 52
+          "line": 54
         },
         {
           "name": "ScreenTooltips::note_showing_tooltips",
           "kind": "method",
-          "line": 59
+          "line": 61
         },
         {
           "name": "ScreenTooltips::note_pressed",
           "kind": "method",
-          "line": 63
+          "line": 65
         },
         {
           "name": "ScreenTooltips::note_released",
           "kind": "method",
-          "line": 71
+          "line": 73
         },
         {
           "name": "ScreenTooltips::note_hover",
           "kind": "method",
-          "line": 75
+          "line": 77
         },
         {
           "name": "ScreenTooltips::leave",
           "kind": "method",
-          "line": 109
+          "line": 111
         },
         {
           "name": "ScreenTooltips::is_timing",
           "kind": "method",
-          "line": 116
+          "line": 118
         },
         {
           "name": "ScreenTooltips::settled",
           "kind": "method",
-          "line": 120
+          "line": 122
         }
       ],
       "decisions": [
         "D-10105",
         "D-10106",
-        "D-10108"
+        "D-10108",
+        "D-22402"
       ],
       "pages": [
         "handbook/features/interface/tooltips.md"
+      ]
+    },
+    "crates/interface/src/screen/silent_control_words.rs": {
+      "crate": "melyth-interface",
+      "lines": 136,
+      "symbols": [
+        {
+          "name": "ControlWords",
+          "kind": "struct",
+          "line": 24
+        },
+        {
+          "name": "words_of_silent_control",
+          "kind": "fn",
+          "line": 63
+        }
+      ],
+      "decisions": [
+        "D-22402"
       ]
     },
     "crates/interface/src/screen/snapshot_read.rs": {
@@ -51917,6 +53032,40 @@
       ],
       "decisions": [
         "D-12404"
+      ]
+    },
+    "crates/interface/src/screen/spoken_scene.rs": {
+      "crate": "melyth-interface",
+      "lines": 157,
+      "symbols": [
+        {
+          "name": "SETTLE_SECONDS",
+          "kind": "const",
+          "line": 11
+        },
+        {
+          "name": "SpokenScene",
+          "kind": "struct",
+          "line": 14
+        },
+        {
+          "name": "spoken_scene_of",
+          "kind": "fn",
+          "line": 56
+        },
+        {
+          "name": "SceneSpeaker",
+          "kind": "struct",
+          "line": 67
+        },
+        {
+          "name": "SceneSpeaker::said",
+          "kind": "method",
+          "line": 73
+        }
+      ],
+      "decisions": [
+        "D-22403"
       ]
     },
     "crates/interface/src/screen/window_frames.rs": {
@@ -55027,7 +56176,7 @@
         "D-7344"
       ],
       "pages": [
-        "handbook/features/interface/melyth-workspaces.md",
+        "handbook/features/interface/blender-workspaces.md",
         "handbook/features/interface/my-workspaces.md",
         "handbook/features/interface/timeline-and-status-bar.md",
         "handbook/features/project/scenes.md"
@@ -56823,7 +57972,7 @@
     },
     "crates/interface/src/view_state/file_select_operation.rs": {
       "crate": "melyth-interface",
-      "lines": 426,
+      "lines": 447,
       "symbols": [
         {
           "name": "PROJECT_EXTENSION",
@@ -56833,167 +57982,167 @@
         {
           "name": "FileSelectFormat",
           "kind": "enum",
-          "line": 27
+          "line": 31
         },
         {
           "name": "FileSelectFormat::ALL",
           "kind": "const",
-          "line": 41
+          "line": 45
         },
         {
           "name": "FileSelectFormat::import_operator",
           "kind": "method",
-          "line": 54
+          "line": 58
         },
         {
           "name": "FileSelectFormat::export_operator",
           "kind": "method",
-          "line": 69
+          "line": 73
         },
         {
           "name": "FileSelectFormat::extensions",
           "kind": "method",
-          "line": 83
+          "line": 87
         },
         {
           "name": "FileSelectFormat::reads_many_files",
           "kind": "method",
-          "line": 97
+          "line": 101
         },
         {
           "name": "FileSelectOperation",
           "kind": "enum",
-          "line": 103
+          "line": 107
         },
         {
           "name": "FileSelectOperation::of_operator",
           "kind": "method",
-          "line": 119
+          "line": 126
         },
         {
           "name": "FileSelectOperation::operator",
           "kind": "method",
-          "line": 140
+          "line": 148
         },
         {
           "name": "FileSelectOperation::title",
           "kind": "method",
-          "line": 157
+          "line": 168
         },
         {
           "name": "FileSelectOperation::saves",
           "kind": "method",
-          "line": 172
+          "line": 185
         },
         {
           "name": "FileSelectOperation::allows_multiple",
           "kind": "method",
-          "line": 179
+          "line": 196
         },
         {
           "name": "FileSelectOperation::browses_library",
           "kind": "method",
-          "line": 187
+          "line": 204
         },
         {
           "name": "FileSelectOperation::shows_operator_properties",
           "kind": "method",
-          "line": 191
+          "line": 208
         },
         {
           "name": "FileSelectOperation::extensions",
           "kind": "method",
-          "line": 83
+          "line": 87
         },
         {
           "name": "FileSelectOperation::kinds",
           "kind": "method",
-          "line": 217
+          "line": 237
         },
         {
           "name": "FileSelectOperation::flags",
           "kind": "method",
-          "line": 224
+          "line": 244
         },
         {
           "name": "FileSelectOperation::starting_filename",
           "kind": "method",
-          "line": 232
+          "line": 252
         },
         {
           "name": "FileSelectOperation::select_state",
           "kind": "method",
-          "line": 243
+          "line": 264
         },
         {
           "name": "FileSelectFlag",
           "kind": "enum",
-          "line": 259
+          "line": 280
         },
         {
           "name": "FileSelectFlag::ALL",
           "kind": "const",
-          "line": 41
+          "line": 45
         },
         {
           "name": "FileSelectFlag::identifier",
           "kind": "method",
-          "line": 297
+          "line": 318
         },
         {
           "name": "FileSelectFlag::path",
           "kind": "method",
-          "line": 309
+          "line": 330
         },
         {
           "name": "FileSelectFlag::of_path",
           "kind": "method",
-          "line": 313
+          "line": 334
         },
         {
           "name": "FileSelectFlag::label",
           "kind": "method",
-          "line": 319
+          "line": 340
         },
         {
           "name": "FileSelectFlag::tooltip",
           "kind": "method",
-          "line": 331
+          "line": 352
         },
         {
           "name": "FileSelectProperties",
           "kind": "struct",
-          "line": 351
+          "line": 372
         },
         {
           "name": "FileSelectProperties::of_operation",
           "kind": "method",
-          "line": 376
+          "line": 397
         },
         {
           "name": "FileSelectProperties::flag",
           "kind": "method",
-          "line": 380
+          "line": 401
         },
         {
           "name": "FileSelectProperties::set_flag",
           "kind": "method",
-          "line": 392
+          "line": 413
         },
         {
           "name": "FileSelectRequest",
           "kind": "struct",
-          "line": 408
+          "line": 429
         },
         {
           "name": "FileSelectRequest::of_operation",
           "kind": "method",
-          "line": 376
+          "line": 397
         },
         {
           "name": "FileSelectReply",
           "kind": "enum",
-          "line": 423
+          "line": 444
         }
       ],
       "decisions": [
@@ -57501,61 +58650,6 @@
       ],
       "pages": [
         "handbook/features/project/curve-objects.md"
-      ]
-    },
-    "crates/interface/src/viewport_chrome/melyth_header_menus.rs": {
-      "crate": "melyth-interface",
-      "lines": 96,
-      "symbols": [
-        {
-          "name": "header_menus_of",
-          "kind": "fn",
-          "line": 6
-        }
-      ],
-      "decisions": [
-        "D-131"
-      ]
-    },
-    "crates/interface/src/viewport_chrome/melyth_tool_tables.rs": {
-      "crate": "melyth-interface",
-      "lines": 441,
-      "symbols": [
-        {
-          "name": "ToolModeFacts",
-          "kind": "struct",
-          "line": 156
-        },
-        {
-          "name": "tool_groups_of",
-          "kind": "fn",
-          "line": 369
-        }
-      ],
-      "decisions": [
-        "D-11722",
-        "D-1260",
-        "D-132",
-        "D-15000",
-        "D-17720",
-        "D-18809",
-        "D-195",
-        "D-206",
-        "D-207",
-        "D-210",
-        "D-218",
-        "D-5057",
-        "D-827",
-        "D-926"
-      ],
-      "pages": [
-        "handbook/features/interface/region-resizing.md",
-        "handbook/features/interface/viewport-header.md",
-        "handbook/features/shape/move-rotate-scale.md",
-        "handbook/features/viewport/3d-cursor.md",
-        "handbook/features/viewport/measure-tool.md",
-        "handbook/features/viewport/region-select-elements.md",
-        "handbook/features/viewport/select-in-viewport.md"
       ]
     },
     "crates/interface/src/viewport_chrome/chrome_canvas.rs": {
@@ -59443,7 +60537,7 @@
     },
     "crates/interface/src/viewport_chrome/l16_stroke_tool_layout.rs": {
       "crate": "melyth-interface",
-      "lines": 259,
+      "lines": 260,
       "symbols": [
         {
           "name": "STROKE_TOOLS",
@@ -59453,27 +60547,27 @@
         {
           "name": "is_stroke_tool",
           "kind": "fn",
-          "line": 38
+          "line": 39
         },
         {
           "name": "stroke_tool_select_buttons_of",
           "kind": "fn",
-          "line": 42
+          "line": 43
         },
         {
           "name": "stroke_tool_buttons_of",
           "kind": "fn",
-          "line": 57
+          "line": 58
         },
         {
           "name": "lay_out_stroke_tool_pad",
           "kind": "fn",
-          "line": 146
+          "line": 147
         },
         {
           "name": "lay_out_stroke_tool_buttons",
           "kind": "fn",
-          "line": 177
+          "line": 178
         }
       ]
     },
@@ -59859,6 +60953,52 @@
         "handbook/features/viewport/subdivide.md",
         "handbook/features/viewport/transform-orientations.md",
         "handbook/features/viewport/wireframe.md"
+      ]
+    },
+    "crates/interface/src/viewport_chrome/melyth_header_menus.rs": {
+      "crate": "melyth-interface",
+      "lines": 96,
+      "symbols": [
+        {
+          "name": "header_menus_of",
+          "kind": "fn",
+          "line": 6
+        }
+      ],
+      "decisions": [
+        "D-131"
+      ]
+    },
+    "crates/interface/src/viewport_chrome/melyth_tool_tables.rs": {
+      "crate": "melyth-interface",
+      "lines": 441,
+      "symbols": [
+        {
+          "name": "ToolModeFacts",
+          "kind": "struct",
+          "line": 156
+        },
+        {
+          "name": "tool_groups_of",
+          "kind": "fn",
+          "line": 369
+        }
+      ],
+      "decisions": [
+        "D-11722",
+        "D-1260",
+        "D-132",
+        "D-15000",
+        "D-17720",
+        "D-18809",
+        "D-195",
+        "D-206",
+        "D-207",
+        "D-210",
+        "D-218",
+        "D-5057",
+        "D-827",
+        "D-926"
       ]
     },
     "crates/interface/src/viewport_chrome/melyth_viewport_chrome_snapshot.rs": {
@@ -62794,7 +63934,7 @@
       ],
       "pages": [
         "handbook/features/interface/areas-and-editors.md",
-        "handbook/features/interface/melyth-menus.md",
+        "handbook/features/interface/blender-menus.md",
         "handbook/features/interface/next-step-suggestions.md",
         "handbook/features/interface/region-context-menu.md",
         "handbook/features/interface/region-resizing.md",
@@ -63098,82 +64238,82 @@
     },
     "crates/interface/src/viewport_chrome/viewport_popover_region.rs": {
       "crate": "melyth-interface",
-      "lines": 174,
+      "lines": 182,
       "symbols": [
         {
           "name": "POPOVER_MAXIMUM_HEIGHT_POINTS",
           "kind": "const",
-          "line": 20
+          "line": 21
         },
         {
           "name": "shown_values_of",
           "kind": "fn",
-          "line": 24
+          "line": 25
         },
         {
           "name": "ViewportPopoverRegion",
           "kind": "struct",
-          "line": 28
+          "line": 36
         },
         {
           "name": "ViewportPopoverRegion::new",
           "kind": "method",
-          "line": 41
+          "line": 49
         },
         {
           "name": "ViewportPopoverRegion::popup",
           "kind": "method",
-          "line": 57
+          "line": 65
         },
         {
           "name": "ViewportPopoverRegion::layout",
           "kind": "method",
-          "line": 61
+          "line": 69
         },
         {
           "name": "ViewportPopoverRegion::snapshot",
           "kind": "method",
-          "line": 65
+          "line": 73
         },
         {
           "name": "ViewportPopoverRegion::adopt",
           "kind": "method",
-          "line": 69
+          "line": 77
         },
         {
           "name": "ViewportPopoverRegion::width_points",
           "kind": "method",
-          "line": 80
+          "line": 88
         },
         {
           "name": "ViewportPopoverRegion::preferred_size",
           "kind": "method",
-          "line": 88
+          "line": 96
         },
         {
           "name": "ViewportPopoverRegion::laid_out",
           "kind": "method",
-          "line": 96
+          "line": 104
         },
         {
           "name": "ViewportPopoverRegion::respond",
           "kind": "method",
-          "line": 130
+          "line": 138
         },
         {
           "name": "ViewportPopoverRegion::needs_paint",
           "kind": "method",
-          "line": 146
+          "line": 154
         },
         {
           "name": "ViewportPopoverRegion::note_painted",
           "kind": "method",
-          "line": 150
+          "line": 158
         },
         {
           "name": "ViewportPopoverRegion::hovered_tooltip",
           "kind": "method",
-          "line": 154
+          "line": 162
         }
       ],
       "decisions": [
@@ -63185,32 +64325,32 @@
     },
     "crates/interface/src/viewport_chrome/viewport_popup.rs": {
       "crate": "melyth-interface",
-      "lines": 95,
+      "lines": 99,
       "symbols": [
         {
           "name": "brush_popups_of",
           "kind": "fn",
-          "line": 15
+          "line": 16
         },
         {
           "name": "mode_popups_of",
           "kind": "fn",
-          "line": 30
+          "line": 31
         },
         {
           "name": "symmetry_popup_of",
           "kind": "fn",
-          "line": 48
+          "line": 49
         },
         {
           "name": "table_popups_of",
           "kind": "fn",
-          "line": 66
+          "line": 67
         },
         {
           "name": "ViewportPopup::layout_of",
           "kind": "method",
-          "line": 75
+          "line": 76
         }
       ],
       "decisions": [
@@ -63227,162 +64367,162 @@
     },
     "crates/interface/src/viewport_chrome/viewport_popup_kind.rs": {
       "crate": "melyth-interface",
-      "lines": 195,
+      "lines": 205,
       "symbols": [
         {
           "name": "ViewportPopup",
           "kind": "enum",
-          "line": 8
+          "line": 9
         },
         {
           "name": "ViewportPopup::FIXED",
           "kind": "const",
-          "line": 25
+          "line": 27
         },
         {
           "name": "ViewportPopup::every",
           "kind": "method",
-          "line": 39
+          "line": 41
         },
         {
           "name": "ViewportPopup::popup_id",
           "kind": "method",
-          "line": 46
+          "line": 48
         },
         {
           "name": "ViewportPopup::width_units",
           "kind": "method",
-          "line": 64
+          "line": 67
         },
         {
           "name": "ViewportPopup::title",
           "kind": "method",
-          "line": 74
+          "line": 81
         },
         {
           "name": "DECLARED_WIDTH_UNITS",
           "kind": "const",
-          "line": 93
+          "line": 103
         },
         {
           "name": "TABLE_POPUPS",
           "kind": "const",
-          "line": 116
+          "line": 126
         },
         {
           "name": "TOOL_HEADER_PANEL_ID",
           "kind": "const",
-          "line": 140
+          "line": 150
         },
         {
           "name": "TOOL_HEADER_POPUP",
           "kind": "const",
-          "line": 142
+          "line": 152
         },
         {
           "name": "BRUSH_SETTINGS",
           "kind": "const",
-          "line": 144
+          "line": 154
         },
         {
           "name": "BRUSH_TEXTURE",
           "kind": "const",
-          "line": 147
+          "line": 157
         },
         {
           "name": "BRUSH_TEXTURE_MASK",
           "kind": "const",
-          "line": 149
+          "line": 159
         },
         {
           "name": "BRUSH_STROKE",
           "kind": "const",
-          "line": 152
+          "line": 162
         },
         {
           "name": "BRUSH_FALLOFF",
           "kind": "const",
-          "line": 154
+          "line": 164
         },
         {
           "name": "BRUSH_CURSOR",
           "kind": "const",
-          "line": 156
+          "line": 166
         },
         {
           "name": "SCULPT_SYMMETRY",
           "kind": "const",
-          "line": 158
+          "line": 168
         },
         {
           "name": "SCULPT_DYNTOPO",
           "kind": "const",
-          "line": 160
+          "line": 170
         },
         {
           "name": "SCULPT_REMESH",
           "kind": "const",
-          "line": 162
+          "line": 172
         },
         {
           "name": "SCULPT_OPTIONS",
           "kind": "const",
-          "line": 164
+          "line": 174
         },
         {
           "name": "VERTEX_PAINT_SYMMETRY",
           "kind": "const",
-          "line": 166
+          "line": 176
         },
         {
           "name": "VERTEX_PAINT_OPTIONS",
           "kind": "const",
-          "line": 169
+          "line": 179
         },
         {
           "name": "WEIGHT_PAINT_SYMMETRY",
           "kind": "const",
-          "line": 172
+          "line": 182
         },
         {
           "name": "WEIGHT_PAINT_OPTIONS",
           "kind": "const",
-          "line": 175
+          "line": 185
         },
         {
           "name": "IMAGE_PAINT_OPTIONS",
           "kind": "const",
-          "line": 178
+          "line": 188
         },
         {
           "name": "IMAGE_PAINT_TILING",
           "kind": "const",
-          "line": 181
+          "line": 191
         },
         {
           "name": "IMAGE_PAINT_TILING_TAB",
           "kind": "const",
-          "line": 184
+          "line": 194
         },
         {
           "name": "COLOR_ATTRIBUTE_SLOTS",
           "kind": "const",
-          "line": 186
+          "line": 196
         },
         {
           "name": "VERTEX_GROUP_SLOTS",
           "kind": "const",
-          "line": 189
+          "line": 199
         },
         {
           "name": "TEXTURE_PAINT_SLOTS",
           "kind": "const",
-          "line": 192
+          "line": 202
         },
         {
           "name": "TEXTURE_PAINT_MASKING",
           "kind": "const",
-          "line": 195
+          "line": 205
         }
       ]
     },
@@ -66171,7 +67311,7 @@
       ],
       "pages": [
         "handbook/features/interface/areas-and-editors.md",
-        "handbook/features/interface/melyth-workspaces.md",
+        "handbook/features/interface/blender-workspaces.md",
         "handbook/features/interface/my-workspaces.md",
         "handbook/features/interface/viewport-header-and-sidebar.md"
       ]
@@ -66400,7 +67540,7 @@
         "D-750"
       ],
       "pages": [
-        "handbook/features/interface/melyth-menus.md"
+        "handbook/features/interface/blender-menus.md"
       ]
     },
     "crates/screen/src/workspace/menu_editor.rs": {
@@ -66902,6 +68042,7 @@
         }
       ],
       "decisions": [
+        "D-22404",
         "D-5086",
         "D-5200"
       ]
