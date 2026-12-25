@@ -70,7 +70,7 @@ node	body	0			list	addons	Add-on	8
 node	body	0	when		operator	wm.owner_disable	Disable Add-on	CHECKBOX_HLT	
 panel	sidebar.tool	WORKSPACE_PT_custom_props	Custom Properties	WORKSPACE_PT_main	1	0	when context.workspace	
 node	body	0			row	0
-node	body	1			operator	wm.properties_add.workspace	New	ADD	#157
+node	body	1			operator	wm.properties_add.workspace	New	ADD	
 panel	sidebar.tool	VIEW3D_PT_curves_sculpt_symmetry	Symmetry		1	0	when context.mode == "SCULPT_CURVES" && context.object && Object.type == "CURVES"	
 node	body	0			column	0	Mirror
 node	body	1			row	1
@@ -648,13 +648,7 @@ node	body	0			property	property.translation		Location	number	0 m|0 m|0 m
 node	body	0			property	property.rotation		Rotation	number	0°|0°|0°	
 node	body	0			property	property.scale		Scale	number	1.000|1.000|1.000	
 panel	sidebar.node.node	NODE_PT_active_node_custom_properties	Custom Properties		1	0	when context.active_node	
-node	body	0			operator	wm.properties_add	New	ADD	#3113
-node	body	0			separator
-node	body	0			operator	wm.properties_edit_value	Edit Value		
-node	body	0			operator	template.ID	Data-Block		
-node	body	0			label	API Defined
-node	body	0			operator	wm.properties_edit	Edit Property	PREFERENCES	
-node	body	0			operator	wm.properties_remove	Remove Property	X	
+node	body	0			operator	wm.properties_add.active_node	New	ADD	
 panel	sidebar.node.tool	NODE_PT_active_tool	Active Tool		0	0		
 node	body	0			operator	template.icon	Icon		
 panel	sidebar.node.view	NODE_PT_backdrop	Backdrop		0	0	when SpaceNodeEditor.tree_type == "CompositorNodeTree"	
@@ -716,13 +710,7 @@ panel	sidebar.dopesheet.action	DOPESHEET_PT_action_slot	Slot		0	0	when context.a
 node	body	0			property	property.name_display	ActionSlot.name_display	Name	text		
 node	body	0			label	Type
 panel	sidebar.dopesheet.action	DOPESHEET_PT_custom_props_action	Custom Properties		1	0	when context.active_action	
-node	body	0			operator	wm.properties_add	New	ADD	#3113
-node	body	0			separator
-node	body	0			operator	wm.properties_edit_value	Edit Value		
-node	body	0			operator	template.ID	Data-Block		
-node	body	0			label	API Defined
-node	body	0			operator	wm.properties_edit	Edit Property	PREFERENCES	
-node	body	0			operator	wm.properties_remove	Remove Property	X	
+node	body	0			operator	wm.properties_add.active_action	New	ADD	
 panel	sidebar.nla.strip	NLA_PT_action	Action		1	0	when context.active_nla_strip && NlaStrip.type == "CLIP" && NlaStrip.action	
 node	body	0			property	property.use_frame_range		Manual Frame Range	toggle	0	
 node	body	0			property	property.frame_start		Start	number	1	

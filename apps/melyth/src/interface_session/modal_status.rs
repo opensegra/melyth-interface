@@ -12,6 +12,10 @@ impl InterfaceSession {
             return Some(hints);
         }
 
+        if let Some(hints) = self.stroke_eyedropper_hints().or_else(|| self.stroke_tool_hints()) {
+            return Some(hints);
+        }
+
         if let Some(hints) = self.size_edit_hints() {
             return Some(hints);
         }

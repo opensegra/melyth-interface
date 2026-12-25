@@ -145,6 +145,8 @@ mod shelf_popover;
 mod shortcut_capture;
 mod size_edits;
 mod strip_operators;
+mod stroke_eyedropper;
+mod stroke_tool_modals;
 mod tool_modals;
 mod tool_rows;
 pub mod twin_digest;
@@ -430,6 +432,7 @@ impl InterfaceSession {
         }
 
         if self.responded_eyedropper(event)
+            || self.responded_stroke_eyedropper(event)
             || self.responded_value_drag(event)
             || self.responded_first_person(event)
             || self.responded_modal_transform(event)

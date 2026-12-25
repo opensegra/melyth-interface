@@ -129,9 +129,7 @@ const EDIT_TEXT_GROUPS: &[&[ToolRow]] = &[&[SELECT_TEXT_TOOL, CURSOR_TOOL], &[AN
 const EDIT_ARMATURE_GROUPS: &[&[ToolRow]] = &[&[ROLL_TOOL, BONE_SIZE_TOOLS], &[BONE_EXTRUDE_TOOLS, SHEAR_TOOL]];
 
 const PAINT_MODE_ARRIVES: &str = "#141";
-
 const PARTICLE_EDIT_ARRIVES: &str = "#155";
-const GREASE_PENCIL_ARRIVES: &str = "#158";
 
 const fn arriving(title: &'static str, icon: &'static str) -> ToolDefinition {
     ToolDefinition { title, icon, arrives: Some(PAINT_MODE_ARRIVES), uses_brushes: false }
@@ -143,10 +141,6 @@ const fn particle_brush(title: &'static str, icon: &'static str) -> ToolDefiniti
 
 const fn particle_select(title: &'static str, icon: &'static str) -> ToolDefinition {
     ToolDefinition { title, icon, arrives: Some(PARTICLE_EDIT_ARRIVES), uses_brushes: false }
-}
-
-const fn stroke_tool(title: &'static str, icon: &'static str) -> ToolDefinition {
-    ToolDefinition { title, icon, arrives: Some(GREASE_PENCIL_ARRIVES), uses_brushes: false }
 }
 
 const SCULPT_BRUSH_TOOLS: &[ToolRow] = &[
@@ -244,12 +238,12 @@ const PARTICLE_BRUSH_TOOLS: &[ToolRow] = &[
 ];
 const PARTICLE_GROUPS: &[&[ToolRow]] = &[&[PARTICLE_SELECT_TOOLS, CURSOR_TOOL]];
 const STROKE_PRIMITIVE_TOOLS: ToolRow = &[
-    stroke_tool("Box", "ops.gpencil.primitive_box"),
-    stroke_tool("Circle", "ops.gpencil.primitive_circle"),
-    stroke_tool("Line", "ops.gpencil.primitive_line"),
-    stroke_tool("Polyline", "ops.gpencil.primitive_polyline"),
-    stroke_tool("Arc", "ops.gpencil.primitive_arc"),
-    stroke_tool("Curve", "ops.gpencil.primitive_curve"),
+    wired("Box", "ops.gpencil.primitive_box"),
+    wired("Circle", "ops.gpencil.primitive_circle"),
+    wired("Line", "ops.gpencil.primitive_line"),
+    wired("Polyline", "ops.gpencil.primitive_polyline"),
+    wired("Arc", "ops.gpencil.primitive_arc"),
+    wired("Curve", "ops.gpencil.primitive_curve"),
 ];
 const STROKE_PAINT_GROUPS: &[&[ToolRow]] = &[
     &[CURSOR_TOOL],
@@ -260,8 +254,8 @@ const STROKE_PAINT_GROUPS: &[&[ToolRow]] = &[
         STROKE_PRIMITIVE_TOOLS,
     ],
     &[&[wired("Trim", "ops.gpencil.stroke_trim")]],
-    &[&[stroke_tool("Eyedropper", "ops.paint.eyedropper_add")]],
-    &[&[stroke_tool("Interpolate", "ops.pose.breakdowner")]],
+    &[&[wired("Eyedropper", "ops.paint.eyedropper_add")]],
+    &[&[wired("Interpolate", "ops.pose.breakdowner")]],
 ];
 const STROKE_SCULPT_GROUPS: &[&[ToolRow]] =
     &[&[&[brush("Brush", "brush.sculpt")], &[brush("Clone", "ops.gpencil.sculpt_clone")]], &[ANNOTATE_TOOLS]];

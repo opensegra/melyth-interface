@@ -80,6 +80,7 @@ impl View {
             .or_else(|| self.brush_radial_overlay(session, &view))
             .or_else(|| self.captured_stroke_overlay(session, &view))
             .or_else(|| self.size_edit_overlay(&view))
+            .or_else(|| self.shape_edit_overlay(session, &view))
             .unwrap_or_default();
 
         self.viewport.set_tool_overlay(&self.gpu, &tool_overlay);
