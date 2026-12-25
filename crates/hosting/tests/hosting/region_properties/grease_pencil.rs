@@ -135,7 +135,7 @@ fn the_stroke_material_tabs_rows_resolve_to_the_grease_pencil_style_paths() {
     let mut engine = stroke_object();
     let paths = property_paths_of_tab(&*engine.published_snapshot(), "material");
 
-    for identifier in ["mode", "stroke_style", "color", "fill_color", "texture_angle", "pass_index"] {
+    for identifier in ["mode", "stroke_style", "color", "fill_color", "fill_style", "pass_index"] {
         let found = paths.iter().any(|path| path.ends_with(&format!(".grease_pencil.{identifier}")));
 
         assert!(found, "no .grease_pencil.{identifier} row among {paths:?}");

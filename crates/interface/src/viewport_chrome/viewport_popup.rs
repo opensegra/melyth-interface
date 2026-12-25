@@ -6,7 +6,8 @@ use crate::viewport_chrome::viewport_chrome_snapshot::ViewportChromeSnapshot;
 use crate::viewport_chrome::viewport_popup_kind::ViewportPopup;
 use crate::viewport_chrome::viewport_popup_kind::{
     BRUSH_CURSOR, BRUSH_FALLOFF, BRUSH_SETTINGS, BRUSH_STROKE, BRUSH_TEXTURE, BRUSH_TEXTURE_MASK, IMAGE_PAINT_OPTIONS,
-    SCULPT_DYNTOPO, SCULPT_OPTIONS, SCULPT_REMESH, SCULPT_SYMMETRY, VERTEX_PAINT_OPTIONS, VERTEX_PAINT_SYMMETRY,
+    SCULPT_DYNTOPO, SCULPT_OPTIONS, SCULPT_REMESH, SCULPT_SYMMETRY, STROKE_ADVANCED, STROKE_FILL_ADVANCED,
+    STROKE_SCULPT_BRUSH, STROKE_SETTINGS, STROKE_WEIGHT_OPTIONS, VERTEX_PAINT_OPTIONS, VERTEX_PAINT_SYMMETRY,
     WEIGHT_PAINT_OPTIONS, WEIGHT_PAINT_SYMMETRY,
 };
 
@@ -64,9 +65,27 @@ pub fn symmetry_popup_of(mode: ChromeMode) -> Option<TablePopup> {
     }
 }
 
+pub fn stroke_popups_of(mode: ChromeMode) -> Vec<TablePopup> {
+    match mode {
+        ChromeMode::PaintGreasePencil => vec![STROKE_ADVANCED, STROKE_FILL_ADVANCED, STROKE_SETTINGS],
+        ChromeMode::SculptGreasePencil => vec![STROKE_SCULPT_BRUSH],
+        ChromeMode::WeightGreasePencil => vec![STROKE_WEIGHT_OPTIONS],
+        ChromeMode::Object
+        | ChromeMode::Edit
+        | ChromeMode::Sculpt
+        | ChromeMode::VertexPaint
+        | ChromeMode::WeightPaint
+        | ChromeMode::TexturePaint
+        | ChromeMode::Pose
+        | ChromeMode::SculptCurves
+        | ChromeMode::ParticleEdit
+        | ChromeMode::VertexGreasePencil => Vec::new(),
+    }
+}
+
 pub fn table_popups_of(mode: ChromeMode) -> Vec<TablePopup> {
     if !mode.paints_mesh() {
-        return Vec::new();
+        return stroke_popups_of(mode);
     }
 
     brush_popups_of(mode).into_iter().chain(symmetry_popup_of(mode)).chain(mode_popups_of(mode)).collect()

@@ -41,6 +41,7 @@ use melyth_interface::screen::screen_reply::{AreaCommand, ScreenReply};
 use melyth_interface::view_state::screen_entry::ScreenEntry;
 use melyth_interface::viewport_chrome::chrome_command::{ChromeCommand, ChromeMenu, TOOL_PREFIX};
 use melyth_interface::viewport_chrome::curves_tool_header::curves_toolbar_action;
+use melyth_interface::viewport_chrome::stroke_tool_header::stroke_toolbar_action;
 use melyth_interface::window_bars::workspace_operation::WorkspaceOperation;
 use melyth_interface_draw::point_rect::RegionPoint;
 use melyth_screen_values::screen_layout::editor_tool::ToolMember;
@@ -179,7 +180,8 @@ fn route_command(
             }
         }
 
-        let brush = curves_toolbar_action(&*melyth.engine.published_snapshot(), &title);
+        let snapshot = melyth.engine.published_snapshot();
+        let brush = curves_toolbar_action(&*snapshot, &title).or_else(|| stroke_toolbar_action(&*snapshot, &title));
         let brush_chosen = brush.is_some_and(|action| melyth.engine.start_or_apply_action(action).is_ok());
         let changed = entry.screen.set_active_tool(Some(title)) || brush_chosen;
 

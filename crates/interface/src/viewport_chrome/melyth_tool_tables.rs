@@ -145,10 +145,6 @@ const fn particle_select(title: &'static str, icon: &'static str) -> ToolDefinit
     ToolDefinition { title, icon, arrives: Some(PARTICLE_EDIT_ARRIVES), uses_brushes: false }
 }
 
-const fn stroke_brush(title: &'static str, icon: &'static str) -> ToolDefinition {
-    ToolDefinition { title, icon, arrives: Some(GREASE_PENCIL_ARRIVES), uses_brushes: true }
-}
-
 const fn stroke_tool(title: &'static str, icon: &'static str) -> ToolDefinition {
     ToolDefinition { title, icon, arrives: Some(GREASE_PENCIL_ARRIVES), uses_brushes: false }
 }
@@ -258,35 +254,33 @@ const STROKE_PRIMITIVE_TOOLS: ToolRow = &[
 const STROKE_PAINT_GROUPS: &[&[ToolRow]] = &[
     &[CURSOR_TOOL],
     &[
-        &[stroke_brush("Brush", "brush.draw")],
-        &[stroke_brush("Erase", "brush.gpencil_draw.erase")],
-        &[stroke_brush("Fill", "brush.gpencil_draw.fill")],
+        &[brush("Brush", "brush.draw")],
+        &[brush("Erase", "brush.gpencil_draw.erase")],
+        &[brush("Fill", "brush.gpencil_draw.fill")],
         STROKE_PRIMITIVE_TOOLS,
     ],
-    &[&[stroke_tool("Trim", "ops.gpencil.stroke_trim")]],
+    &[&[wired("Trim", "ops.gpencil.stroke_trim")]],
     &[&[stroke_tool("Eyedropper", "ops.paint.eyedropper_add")]],
     &[&[stroke_tool("Interpolate", "ops.pose.breakdowner")]],
 ];
-const STROKE_SCULPT_GROUPS: &[&[ToolRow]] = &[
-    &[&[stroke_brush("Brush", "brush.sculpt")], &[stroke_brush("Clone", "ops.gpencil.sculpt_clone")]],
-    &[ANNOTATE_TOOLS],
-];
+const STROKE_SCULPT_GROUPS: &[&[ToolRow]] =
+    &[&[&[brush("Brush", "brush.sculpt")], &[brush("Clone", "ops.gpencil.sculpt_clone")]], &[ANNOTATE_TOOLS]];
 const STROKE_WEIGHT_GROUPS: &[&[ToolRow]] = &[
     &[
-        &[stroke_brush("Brush", "brush.generic")],
-        &[stroke_brush("Blur", "ops.gpencil.sculpt_blur")],
-        &[stroke_brush("Average", "ops.gpencil.sculpt_average")],
-        &[stroke_brush("Smear", "ops.gpencil.sculpt_smear")],
+        &[brush("Brush", "brush.generic")],
+        &[brush("Blur", "ops.gpencil.sculpt_blur")],
+        &[brush("Average", "ops.gpencil.sculpt_average")],
+        &[brush("Smear", "ops.gpencil.sculpt_smear")],
     ],
     &[ANNOTATE_TOOLS],
 ];
 const STROKE_VERTEX_GROUPS: &[&[ToolRow]] = &[
     &[
-        &[stroke_brush("Brush", "brush.generic")],
-        &[stroke_brush("Blur", "brush.paint_vertex.blur")],
-        &[stroke_brush("Average", "brush.paint_vertex.average")],
-        &[stroke_brush("Smear", "brush.paint_vertex.smear")],
-        &[stroke_brush("Replace", "brush.paint_vertex.replace")],
+        &[brush("Brush", "brush.generic")],
+        &[brush("Blur", "brush.paint_vertex.blur")],
+        &[brush("Average", "brush.paint_vertex.average")],
+        &[brush("Smear", "brush.paint_vertex.smear")],
+        &[brush("Replace", "brush.paint_vertex.replace")],
     ],
     &[ANNOTATE_TOOLS],
 ];

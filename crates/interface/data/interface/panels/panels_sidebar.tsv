@@ -1015,11 +1015,11 @@ node	body	1	when SpaceClipEditor.clip		property	property.name	MovieClip.name		te
 node	body	1	when SpaceClipEditor.clip		operator	clip.open		FILEBROWSER	
 node	body	0	when SpaceClipEditor.clip		label	File Path:
 node	body	0			row	1
-node	body	1	when SpaceClipEditor.clip		property	property.filepath	MovieClip.filepath		text		#3163
+node	body	1	when SpaceClipEditor.clip		property	property.filepath	MovieClip.filepath		text		
 node	body	1	when SpaceClipEditor.clip		operator	clip.reload		FILE_REFRESH	
 node	body	0	when SpaceClipEditor.clip		property	property.frame_start	MovieClip.frame_start	Start Frame	number	1	
 node	body	0	when SpaceClipEditor.clip		property	property.frame_offset	MovieClip.frame_offset	Frame Offset	number	0	
-node	body	0	when SpaceClipEditor.clip		property	property.name	ColorManagedInputColorspaceSettings.name	Color Space	choice	sRGB	#3163
+node	body	0	when SpaceClipEditor.clip		property	property.name	ColorManagedInputColorspaceSettings.name	Color Space	choice	sRGB	
 node	body	0	when SpaceClipEditor.clip		operator	template.movieclip_information	Movieclip Information		
 panel	sidebar.clip.footage	CLIP_PT_animation	Animation		0	0	when SpaceClipEditor.clip && SpaceClipEditor.view == "CLIP"	
 panel	sidebar.clip.footage	CLIP_PT_metadata	Metadata		1	0	when SpaceClipEditor.clip	

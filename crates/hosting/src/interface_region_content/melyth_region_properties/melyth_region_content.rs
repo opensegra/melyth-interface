@@ -1,5 +1,6 @@
 use crate::interface_region_content::melyth_region_properties::melyth_region_brush_subject::add_brush_card;
 use melyth_action_values::document::part::id::PartId;
+use melyth_action_values::rigging::object::kind::ObjectType;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_interface::data_browsers::collection_exporter_content::add_collection_exporters;
 use melyth_interface::panels::active_part_panel_context::{active_part_panel_states, scene_panel_states};
@@ -32,6 +33,7 @@ use melyth_interface::region::path_key_quoting::quoted;
 use melyth_interface::region::shape_key_rows::shape_key_owner_roots;
 use melyth_interface::region::strip_modifier_content::add_strip_modifier_content;
 use melyth_interface::region::strip_tab_content::add_strip_tab_content;
+use melyth_interface::region::stroke_brush_owner::stroke_owner_roots;
 use melyth_interface::region::unified_paint_owner::unified_row_roots;
 
 pub fn properties_content_of(
@@ -100,6 +102,9 @@ pub fn properties_content_of(
 
     if let Some(settings) = paint_settings_name(mode) {
         owner_roots.extend(paint_owner_roots(settings));
+    }
+    if engine.active_object_type() == Some(ObjectType::GreasePencil) {
+        owner_roots.extend(stroke_owner_roots(engine.mode_facts().grease_pencil_mode));
     }
     if let Some(collection) = active_collection_name(engine) {
         let root = format!("collections[\"{}\"]", quoted(&collection));

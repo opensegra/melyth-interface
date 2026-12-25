@@ -1,25 +1,25 @@
-use melyth_application::engine_connection::connect_application_engine;
 use melyth_action_values::document::command::kinds::Command;
 use melyth_action_values::document::part::id::PartId;
+use melyth_action_values::grease_pencil::grease_pencil_choices::GreasePencilTemplateKind;
 use melyth_action_values::grease_pencil::mode_parts::GreasePencilModeParts;
 use melyth_action_values::rigging::object::kind::ObjectMode;
-use melyth_application::action_composition::apply_action;
-use melyth_document_tools::history::execute::Source;
-use melyth_action_values::grease_pencil::grease_pencil_choices::GreasePencilTemplateKind;
+use melyth_actions::actions_physics::particle_edit_action::ParticleEditAction;
 use melyth_actions::grease_pencil_data_action::GreasePencilDataAction;
-use melyth_interface::viewport_chrome::melyth_header_menus::header_menus_of;
+use melyth_actions::operator_ids::Action;
+use melyth_application::action_composition::apply_action;
+use melyth_application::engine_connection::connect_application_engine;
+use melyth_document_tools::history::execute::Source;
 use melyth_engine_session::tool_mode_facts::ToolModeFacts;
-use melyth_interface::viewport_chrome::melyth_tool_tables::tool_groups_of;
 use melyth_interface::viewport_chrome::chrome_mode::ChromeMode;
 use melyth_interface::viewport_chrome::chrome_readings::chrome_mode_of;
 use melyth_interface::viewport_chrome::default_tool::default_tool_title;
+use melyth_interface::viewport_chrome::melyth_header_menus::header_menus_of;
+use melyth_interface::viewport_chrome::melyth_tool_tables::tool_groups_of;
 use melyth_interface::viewport_chrome::melyth_viewport_chrome_snapshot::mode_toggle_action;
 use melyth_interface::viewport_chrome::tool_slots::ToolEntry;
-use melyth_actions::operator_ids::Action;
 use melyth_operators::action_context::ActionContext;
 use melyth_operators::select_core::engine::engine_core::Engine;
 use melyth_operators::select_core::engine::engine_reads::EngineReads;
-use melyth_actions::actions_physics::particle_edit_action::ParticleEditAction;
 
 fn group_titles(mode: ChromeMode) -> Vec<Vec<String>> {
     tool_groups_of(mode, None, ToolModeFacts::default())
@@ -79,7 +79,7 @@ fn stroke_weight_and_vertex_modes_list_blur() {
 }
 
 #[test]
-fn particle_and_stroke_brushes_name_the_part_they_arrive_in() {
+fn particle_brushes_name_the_part_they_arrive_in_and_stroke_brushes_work() {
     let particle = entries_of(ChromeMode::ParticleEdit);
     let comb = particle.iter().find(|entry| entry.title == "Comb");
     let cursor = particle.iter().find(|entry| entry.title == "Cursor");
@@ -91,7 +91,7 @@ fn particle_and_stroke_brushes_name_the_part_they_arrive_in() {
     for mode in ChromeMode::GREASE_PENCIL_MODES {
         let brush = entries_of(mode).into_iter().find(|entry| entry.title == "Brush");
 
-        assert_eq!(brush.and_then(|entry| entry.arrives), Some("#158".to_owned()), "{mode:?}");
+        assert!(brush.is_some_and(|entry| entry.arrives.is_none() && entry.uses_brushes), "{mode:?}");
     }
 }
 

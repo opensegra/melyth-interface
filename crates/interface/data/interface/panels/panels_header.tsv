@@ -128,7 +128,7 @@ node	body	1			label	Empty
 node	body	1	when		active	SpaceView3D.show_gizmo
 node	body	2			property	property.show_gizmo_empty_image	SpaceView3D.show_gizmo_empty_image	Image	toggle	1	
 node	body	1	when		active	SpaceView3D.show_gizmo
-node	body	2			property	property.show_gizmo_empty_force_field	SpaceView3D.show_gizmo_empty_force_field	Force Field	toggle	1	#155
+node	body	2			property	property.show_gizmo_empty_force_field	SpaceView3D.show_gizmo_empty_force_field	Force Field	toggle	1	
 node	body	1			label	Light
 node	body	1	when		active	SpaceView3D.show_gizmo
 node	body	2			property	property.show_gizmo_light_size	SpaceView3D.show_gizmo_light_size	Size	toggle	1	
@@ -302,7 +302,7 @@ node	body	0	when PreferencesExperimental.use_paint_debug && PreferencesView.show
 panel	header.overlays	VIEW3D_PT_overlay_sculpt_curves	Sculpt		0	0	when context.mode == "SCULPT_CURVES"	
 node	body	0			label	Curve Sculpt Overlays
 node	body	0	when		active	View3DOverlay.show_overlays
-node	body	1			property	property.sculpt_mode_mask_opacity	View3DOverlay.sculpt_mode_mask_opacity	Selection Opacity	number	0.750	#154
+node	body	1			property	property.sculpt_mode_mask_opacity	View3DOverlay.sculpt_mode_mask_opacity	Selection Opacity	number	0.750	
 node	body	0	when		active	View3DOverlay.show_overlays
 node	body	1			property	property.show_sculpt_curves_cage	View3DOverlay.show_sculpt_curves_cage	Sculpt Curves Cage	toggle	1	#154
 node	body	0	when		active	View3DOverlay.show_sculpt_curves_cage
@@ -359,9 +359,9 @@ node	body	0	when		active	View3DOverlay.use_gpencil_fade_objects
 node	body	1			property	property.gpencil_fade_objects	View3DOverlay.gpencil_fade_objects	Fade Inactive Objects	number	0.500	#158
 node	body	0	when		active	View3DOverlay.use_gpencil_fade_objects
 node	body	1			property	property.use_gpencil_fade_gp_objects	View3DOverlay.use_gpencil_fade_gp_objects	Fade Grease Pencil Objects	toggle	0	#158
-node	body	0			property	property.use_gpencil_edit_lines	View3DOverlay.use_gpencil_edit_lines	Edit Lines	toggle	1	#158
-node	body	0			property	property.use_gpencil_multiedit_line_only	View3DOverlay.use_gpencil_multiedit_line_only	Only in Multiframe	toggle	0	#158
-node	body	0			property	property.display_handle	View3DOverlay.display_handle	Handles	choice	Selected	#158
+node	body	0			property	property.use_gpencil_edit_lines	View3DOverlay.use_gpencil_edit_lines	Edit Lines	toggle	1	
+node	body	0			property	property.use_gpencil_multiedit_line_only	View3DOverlay.use_gpencil_multiedit_line_only	Only in Multiframe	toggle	0	
+node	body	0			property	property.display_handle	View3DOverlay.display_handle	Handles	choice	Selected	
 node	body	0			property	property.use_gpencil_show_directions	View3DOverlay.use_gpencil_show_directions	Stroke Direction	toggle	0	#158
 node	body	0			property	property.use_gpencil_show_material_name	View3DOverlay.use_gpencil_show_material_name	Material Name	toggle	0	#158
 node	body	0			label	Vertex Paint
@@ -824,7 +824,7 @@ panel	header.grease_pencil.guide	VIEW3D_PT_grease_pencil_guide	Guides		0	0
 node	body	0			label	Guides
 node	body	0			column	0
 node	body	1	when		active	GPencilSculptGuide.use_guide
-node	body	2			property	property.type	GPencilSculptGuide.type	Type	expanded	Circular	
+node	body	2			property	property.type	GPencilSculptGuide.type	Type	expanded	Circular	#158
 node	body	1	when		active	GPencilSculptGuide.use_guide
 node	body	2	when GPencilSculptGuide.type == "ISO" || GPencilSculptGuide.type == "PARALLEL" || GPencilSculptGuide.type == "RADIAL"		property	property.angle	GPencilSculptGuide.angle	Angle	number	0.000	
 node	body	1	when		active	GPencilSculptGuide.use_guide
@@ -836,11 +836,11 @@ node	body	3	when GPencilSculptGuide.use_snapping && GPencilSculptGuide.type == "
 node	body	2	when		active	GPencilSculptGuide.use_guide
 node	body	3	when GPencilSculptGuide.use_snapping && GPencilSculptGuide.type != "RADIAL"		property	property.spacing	GPencilSculptGuide.spacing	Spacing	number	20.000	
 node	body	2	when		active	GPencilSculptGuide.use_guide
-node	body	3			property	property.reference_point	GPencilSculptGuide.reference_point	Type	expanded	Cursor	
+node	body	3			property	property.reference_point	GPencilSculptGuide.reference_point	Type	expanded	Cursor	#158
 node	body	0	when		active	GPencilSculptGuide.use_guide
-node	body	1	when GPencilSculptGuide.type == "CIRCULAR" && GPencilSculptGuide.reference_point == "CUSTOM" || GPencilSculptGuide.type == "RADIAL" && GPencilSculptGuide.reference_point == "CUSTOM" || GPencilSculptGuide.use_snapping && GPencilSculptGuide.reference_point == "CUSTOM"		property	property.location	GPencilSculptGuide.location	Custom Location	number	0.0,0.0,0.0	
+node	body	1	when GPencilSculptGuide.type == "CIRCULAR" && GPencilSculptGuide.reference_point == "CUSTOM" || GPencilSculptGuide.type == "RADIAL" && GPencilSculptGuide.reference_point == "CUSTOM" || GPencilSculptGuide.use_snapping && GPencilSculptGuide.reference_point == "CUSTOM"		property	property.location	GPencilSculptGuide.location	Custom Location	number	0.0,0.0,0.0	#158
 node	body	0	when		active	GPencilSculptGuide.use_guide
-node	body	1	when GPencilSculptGuide.type == "CIRCULAR" && GPencilSculptGuide.reference_point == "OBJECT" || GPencilSculptGuide.type == "RADIAL" && GPencilSculptGuide.reference_point == "OBJECT" || GPencilSculptGuide.use_snapping && GPencilSculptGuide.reference_point == "OBJECT"		property	property.reference_object	GPencilSculptGuide.reference_object	Object Location	reference		
+node	body	1	when GPencilSculptGuide.type == "CIRCULAR" && GPencilSculptGuide.reference_point == "OBJECT" || GPencilSculptGuide.type == "RADIAL" && GPencilSculptGuide.reference_point == "OBJECT" || GPencilSculptGuide.use_snapping && GPencilSculptGuide.reference_point == "OBJECT"		property	property.reference_object	GPencilSculptGuide.reference_object	Object Location	reference		#158
 panel	header.grease_pencil.lock	VIEW3D_PT_grease_pencil_lock	Drawing Plane		0	0		
 node	body	0			label	Drawing Plane
 node	body	0			row	0
@@ -861,12 +861,12 @@ node	body	0	when ToolSettings.gpencil_stroke_placement_view3d == "STROKE" || Too
 panel	header.grease_pencil.sculpt_automasking	VIEW3D_PT_grease_pencil_sculpt_automasking	Auto-Masking		0	0		
 node	body	0			label	Auto-Masking
 node	body	0			column	1
-node	body	1			property	property.use_automasking_stroke	GPencilSculptSettings.use_automasking_stroke	Stroke	toggle	0	#158
-node	body	1			property	property.use_automasking_layer_stroke	GPencilSculptSettings.use_automasking_layer_stroke	Layer	toggle	0	#158
-node	body	1			property	property.use_automasking_material_stroke	GPencilSculptSettings.use_automasking_material_stroke	Material	toggle	0	#158
+node	body	1			property	property.use_automasking_stroke	GPencilSculptSettings.use_automasking_stroke	Stroke	toggle	0	
+node	body	1			property	property.use_automasking_layer_stroke	GPencilSculptSettings.use_automasking_layer_stroke	Layer	toggle	0	
+node	body	1			property	property.use_automasking_material_stroke	GPencilSculptSettings.use_automasking_material_stroke	Material	toggle	0	
 node	body	1			separator
-node	body	1			property	property.use_automasking_layer_active	GPencilSculptSettings.use_automasking_layer_active	Active Layer	toggle	0	#158
-node	body	1			property	property.use_automasking_material_active	GPencilSculptSettings.use_automasking_material_active	Active Material	toggle	0	#158
+node	body	1			property	property.use_automasking_layer_active	GPencilSculptSettings.use_automasking_layer_active	Active Layer	toggle	0	
+node	body	1			property	property.use_automasking_material_active	GPencilSculptSettings.use_automasking_material_active	Active Material	toggle	0	
 panel	header.grease_pencil.primitive	TOPBAR_PT_gpencil_primitive	Primitives		0	0		
 node	body	0			operator	template.curve_mapping	Curve Mapping		
 panel	header.vr_visibility	VIEW3D_PT_vr_session_view_object_type_visibility	Selectability & Visibility		0	0		

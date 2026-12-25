@@ -13296,3 +13296,28 @@ node tree. The Annotations switch of the Clip editor still waits for #3176: the 
 **Proved by** the tests of `selected_curve_rows.rs`, `annotation_rows.rs` and `media_area_settings.rs`,
 `annotation_panel_rows.rs` and `the_annotation_panel_offers_a_new_annotation_until_the_tree_has_one`
 (`sidebar_tables_behaviour.rs`): written, not yet run.
+
+## D-22463 · Stroke brushes are chosen, read and edited in the four stroke modes
+
+**Where:** `crates/interface/src/region/stroke_brush_owner.rs`, `popup/stroke_brush_shelf.rs`,
+`viewport_chrome/stroke_tool_header.rs`, `viewport_chrome/stroke_header_controls.rs`,
+`data/interface/panels/panels_tool_2.tsv`, `data/interface/panels/panels_material.tsv`
+
+2026-12-25: Draw, Sculpt, Weight Paint and Vertex Paint of a Grease Pencil object each hold their own active brush, and
+brush names repeat between the modes. A row therefore names the brush through its mode's paint settings, never by
+name. The brush tools of the four toolbars work, choosing a brush of the tool's kind only when the active one is of
+another kind, so a chosen pencil stays when Brush is pressed again. The tool header, the sidebar's tool tab and the
+popovers show the rows of the brush's kind, by conditions in the tables.
+
+The header's placement, drawing plane, auto-masking, multi-frame, selection-mask, layer and material controls read and
+set the scene. A tool that has its own keymap in a stroke mode, such as Trim, uses it. A stroke material shows only the
+rows of its line type, stroke style and fill style, and its two images can be chosen.
+
+The brush files of the reference were not available, so the sculpt shelf groups its brushes by what they do instead of
+by the recorded catalogue. Rows the engine has no field for stay disabled and name #158. Choosing a Fill brush from the
+shelf while the Brush tool is active does not change the tool.
+
+**Proved by** the tests of `stroke_brush_owner.rs`, `stroke_brush_shelf.rs`, `stroke_tool_header.rs`,
+`stroke_header_controls.rs`, `melyth_screen_tool_keys.rs` and `stroke_brush_panel_rows.rs`, and
+`particle_brushes_name_the_part_they_arrive_in_and_stroke_brushes_work` (`stroke_and_particle_toolbar.rs`): written, not
+yet run.

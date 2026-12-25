@@ -35,7 +35,7 @@ pub struct SlotRow {
 pub fn slot_popup_of(mode: ChromeMode) -> Option<(TablePopup, &'static str)> {
     match mode {
         ChromeMode::Sculpt | ChromeMode::VertexPaint => Some((COLOR_ATTRIBUTE_SLOTS, "color_attributes")),
-        ChromeMode::WeightPaint => Some((VERTEX_GROUP_SLOTS, "vertex_groups")),
+        ChromeMode::WeightPaint | ChromeMode::WeightGreasePencil => Some((VERTEX_GROUP_SLOTS, "vertex_groups")),
         ChromeMode::TexturePaint => Some((TEXTURE_PAINT_SLOTS, "texture_paint_slots")),
         ChromeMode::Object
         | ChromeMode::Edit
@@ -44,7 +44,6 @@ pub fn slot_popup_of(mode: ChromeMode) -> Option<(TablePopup, &'static str)> {
         | ChromeMode::ParticleEdit
         | ChromeMode::SculptGreasePencil
         | ChromeMode::PaintGreasePencil
-        | ChromeMode::WeightGreasePencil
         | ChromeMode::VertexGreasePencil => None,
     }
 }
@@ -112,7 +111,10 @@ pub fn texture_masking_layout(panels: &ViewportPanelsSnapshot) -> RegionLayout {
         expanded: false,
     };
     let values = AppWindowSnapshot::default()
-        .with_value(&image_paint_path("use_stencil_layer"), ShownValue::Flag(panels.flag(&image_paint_path("use_stencil_layer"))))
+        .with_value(
+            &image_paint_path("use_stencil_layer"),
+            ShownValue::Flag(panels.flag(&image_paint_path("use_stencil_layer"))),
+        )
         .with_control("stencil_image", choices(STENCIL_IMAGE_PATH))
         .with_control("stencil_uv", choices(STENCIL_UV_PATH));
 
