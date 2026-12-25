@@ -6,6 +6,7 @@ pub mod detached_layer;
 pub mod engine_properties;
 pub mod engine_start;
 pub mod gallery;
+pub mod host_accessibility;
 mod host_app_replies;
 pub mod host_app_requests;
 pub mod host_application;

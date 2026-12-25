@@ -7,7 +7,8 @@ use melyth_screen_values::workspace::Workspace;
 use objc2::MainThreadMarker;
 use objc2_app_kit::{NSEvent, NSEventType};
 
-use crate::host_app_requests::answered_app_request;
+use crate::host_accessibility::{HostAccessibility, assistive_reader_runs, pressed_points};
+use crate::host_app_requests::{answered_app_request, pressed_at};
 use crate::host_child_windows::HostChildWindows;
 use crate::host_chrome::chrome_of;
 use crate::host_error::HostError;
@@ -24,6 +25,7 @@ use crate::interface_session::{InterfaceSession, parse_bound_operation};
 use crate::layer_transaction::HeldLayerTransaction;
 use melyth_actions::operator_names::help_links::help_destination;
 use melyth_interface::hit_path::region_event::CursorShape;
+use melyth_interface::screen::spoken_scene::SceneSpeaker;
 
 const PANEL_TITLE: &str = "Preferences";
 
@@ -47,6 +49,8 @@ pub struct HostTurn {
     turned_at: std::time::Instant,
     panel: Option<HostPanelWindow>,
     child_windows: HostChildWindows,
+    accessibility: HostAccessibility,
+    speaker: SceneSpeaker,
 }
 
 impl HostTurn {
@@ -84,6 +88,8 @@ impl HostTurn {
             turned_at: std::time::Instant::now(),
             panel: None,
             child_windows: HostChildWindows::default(),
+            accessibility: HostAccessibility::default(),
+            speaker: SceneSpeaker::default(),
         }
     }
 
@@ -370,6 +376,10 @@ impl HostTurn {
             }
         }
 
+        for point in pressed_points() {
+            pressed_at(&mut self.session, point);
+        }
+
         self.session.stepped_region_blends();
         self.session.blinked_caret(self.opened_at.elapsed().as_secs_f32());
         self.ran_the_panel()?;
@@ -463,8 +473,27 @@ impl HostTurn {
         }
 
         self.timings.noted_layers(self.layers.changes());
+        self.spoke(shown);
 
         Ok(())
+    }
+
+    fn spoke(&mut self, painted: bool) {
+        if !assistive_reader_runs() {
+            return;
+        }
+
+        let scene = self.session.spoken_scene();
+
+        if painted || self.accessibility.is_empty() {
+            let controls = self.session.accessible_controls(&scene.scene);
+
+            self.accessibility.shows(&self.window, controls);
+        }
+
+        if let Some(said) = self.speaker.said(scene, self.opened_at.elapsed().as_secs_f64()) {
+            self.accessibility.announces(&self.window, &said);
+        }
     }
 }
 

@@ -267,6 +267,14 @@ impl HostWindow {
         Retained::as_ptr(&self.layer).cast_mut().cast()
     }
 
+    pub fn view(&self) -> Option<Retained<NSView>> {
+        self.window.contentView()
+    }
+
+    pub fn native_window(&self) -> &NSWindow {
+        &self.window
+    }
+
     pub fn number(&self) -> isize {
         self.window.windowNumber()
     }
