@@ -4,4 +4,5 @@ mod curves_brush_panel_rows;
 mod property_driver_popover;
 mod property_row_regressions;
 mod shape_key_panel_rows;
+mod size_edit_starts;
 mod traced_property_edits;

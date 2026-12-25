@@ -128,6 +128,20 @@ impl InterfaceSession {
         ))
     }
 
+    pub(super) fn hovered_pointer_place(&self, hovered: Option<i64>, modifiers: KeyModifiers) -> Option<PointerPlace> {
+        let screen = &self.entry.screen;
+        let placed = |point| pointer_place_of(screen, point, self.pixels_per_point, false, modifiers);
+
+        self.last_pointer_point.and_then(placed).or_else(|| {
+            let area = screen.every_shown_area().find(|area| Some(area.id) == hovered)?;
+
+            placed(RegionPoint {
+                x: area.content.x + area.content.width * 0.5,
+                y: area.content.y + area.content.height * 0.5,
+            })
+        })
+    }
+
     pub(super) fn began_gizmo_drag(&mut self, point: RegionPoint, modifiers: KeyModifiers) -> bool {
         let Some(place) = pointer_place_of(&self.entry.screen, point, self.pixels_per_point, false, modifiers) else {
             return false;

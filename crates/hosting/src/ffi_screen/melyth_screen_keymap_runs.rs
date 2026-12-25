@@ -15,8 +15,15 @@ use melyth_interface::screen::melyth_screen_keymap_runs::{
 use melyth_interface::screen::melyth_screen_operator::operator_area_of_screen;
 use melyth_interface::view_state::screen_entry::ScreenEntry;
 use melyth_interface::viewport_chrome::chrome_command::ChromeCommand;
+use melyth_interface_orchestrator::size_edit::size_edit_polls;
 
 pub fn binding_polls(melyth: &mut MelythEngine, bound: &BoundOperation) -> bool {
+    if let BoundOperation::Operator { operator, .. } = bound
+        && !size_edit_polls(&*melyth.engine.published_snapshot(), *operator)
+    {
+        return false;
+    }
+
     let place = OperatorPlace::default();
     let found = match bound {
         BoundOperation::Operator { operator, choice } => {

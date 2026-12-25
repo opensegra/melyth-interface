@@ -10,6 +10,7 @@ use crate::panels::panel_row::PanelRow;
 use crate::panels::row_look::{BarWidth, RowLook};
 use crate::viewport_chrome::chrome_command::{ChromeCommand, ChromeMenu};
 use crate::viewport_chrome::chrome_header_rows::{ChromePress, chrome_pressed};
+use crate::viewport_chrome::curves_tool_header::size_edit_button_after;
 use crate::viewport_chrome::header_button_widths::{
     icon_toggle_width_points, number_text_pad_points, swatch_width_points,
 };
@@ -306,6 +307,7 @@ pub fn live_tool_settings(snapshot: &ViewportChromeSnapshot) -> HeaderSettings {
 
     for row in &snapshot.panels.tool_header.live_rows {
         live_setting(&mut settings, snapshot, row);
+        settings.operations.extend(size_edit_button_after(&row.path));
     }
 
     settings

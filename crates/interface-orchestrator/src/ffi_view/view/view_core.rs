@@ -1,7 +1,10 @@
 use crate::ffi_view::stroke_capture::StrokeCapture;
 use crate::ffi_view::view::capture_review::XrCaptureReview;
 use crate::ffi_view::view_gizmo_control::GizmoControl;
+use crate::ffi_view::view_size_edit::OpenSizeEdit;
 use glam::Vec2;
+use melyth_action_values::area_view_settings::LocalCameraSettings;
+use melyth_action_values::area_view_settings::QuadViewSettings;
 use melyth_action_values::document::part::id::PartId;
 use melyth_action_values::rigging::collection::CollectionId;
 use melyth_action_values::rigging::render_region::RenderRegion;
@@ -16,8 +19,6 @@ use melyth_engine_session::tool_gizmo_values::EditToolGizmos;
 use melyth_engine_session::view_gizmo_part::ViewGizmoPart;
 use melyth_engine_session::view_scene_options::SceneOptions;
 use melyth_engine_session::view_session_ids::ViewId;
-use melyth_action_values::area_view_settings::LocalCameraSettings;
-use melyth_action_values::area_view_settings::QuadViewSettings;
 use melyth_render::realtime_core::light_shadow_faces::LightShadowSource;
 use melyth_render::realtime_core::light_shadow_faces::ShadowPlan;
 use melyth_render::render::CameraFlight;
@@ -92,6 +93,7 @@ pub struct View {
     pub redraw_tags: u64,
     pub stereo_composer: Option<StereoComposer>,
     pub stroke_capture: Option<StrokeCapture>,
+    pub size_edit: Option<OpenSizeEdit>,
 }
 
 pub const GRID_UNIT_PIXELS: f32 = 6.0;

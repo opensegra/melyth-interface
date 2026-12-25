@@ -1,3 +1,4 @@
+use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::sculpt_paint::physics_curves::CurvesSculptTool;
 use melyth_actions::actions_physics::curves_sculpt_action::CurvesSculptAction;
 use melyth_actions::operator_ids::Action;
@@ -5,8 +6,11 @@ use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface_draw::layout_tree::PropertyControl;
 
+use crate::hit_path::pressed_operation::PressedOperation;
+use crate::panels::header_bars::BarOperation;
 use crate::region::curves_brush_rows::{BRUSH_TYPE, DENSITY_MODE, curves_brush_path};
 use crate::region::live_property_reading::live_property_of;
+use crate::viewport_chrome::chrome_header_rows::icon_toggle_pressed;
 use crate::viewport_chrome::chrome_mode::ChromeMode;
 use crate::viewport_chrome::chrome_readings::chrome_mode_of;
 use crate::viewport_chrome::table_popup::TablePopup;
@@ -21,6 +25,7 @@ pub const CURVES_BRUSH_POPUPS: [TablePopup; 4] =
     [BRUSH_FALLOFF, CURVES_ADD_SHAPE, CURVES_GROW_SHRINK_SCALING, CURVES_PARAMETER_FALLOFF];
 
 const DENSITY_ADD_ATTEMPTS: &str = "curves_sculpt_settings.density_add_attempts";
+const MINIMUM_DISTANCE: &str = "curves_sculpt_settings.minimum_distance";
 const REMOVE_MODE: &str = "REMOVE";
 const DIRECTION: HeaderSetting = HeaderSetting { identifier: "direction", label: "", expanded: true };
 const FALLOFF_SHAPE: HeaderSetting = HeaderSetting { identifier: "falloff_shape", label: "", expanded: true };
@@ -59,7 +64,7 @@ fn brush_settings_of(tool: CurvesSculptTool) -> Vec<HeaderSetting> {
         CurvesSculptTool::Density => settings.extend([
             FALLOFF_SHAPE,
             HeaderSetting { identifier: DENSITY_MODE, label: "", expanded: true },
-            number("curves_sculpt_settings.minimum_distance", "Distance Min"),
+            number(MINIMUM_DISTANCE, "Distance Min"),
             number(DENSITY_ADD_ATTEMPTS, "Count Max"),
         ]),
         CurvesSculptTool::Slide => {}
@@ -117,6 +122,17 @@ pub fn curves_header_rows(engine: &dyn SnapshotReads) -> Vec<(LiveHeaderRow, Sho
             Some((row, property.value))
         })
         .collect()
+}
+
+pub fn size_edit_button_after(path: &str) -> Option<BarOperation> {
+    (path == curves_brush_path(MINIMUM_DISTANCE)).then(|| {
+        icon_toggle_pressed(
+            PressedOperation::of_operator(OperatorId::SCULPT_CURVES_MIN_DISTANCE_EDIT),
+            "DRIVER_DISTANCE",
+            "Edit Minimum Distance",
+            false,
+        )
+    })
 }
 
 fn toolbar_tool_of(title: &str, current: CurvesSculptTool) -> Option<CurvesSculptTool> {
@@ -184,6 +200,18 @@ mod tests {
         for (popup, _) in CurvesSculptTool::ALL.into_iter().flat_map(curves_brush_popovers) {
             assert!(CURVES_BRUSH_POPUPS.contains(&popup), "{popup:?}");
         }
+    }
+
+    #[test]
+    fn only_the_minimum_distance_has_a_button_that_edits_it_in_the_viewport() {
+        let button = size_edit_button_after(&curves_brush_path(MINIMUM_DISTANCE));
+
+        assert!(matches!(
+            button,
+            Some(BarOperation::Pressed { operation, .. })
+                if operation.operator() == Some(OperatorId::SCULPT_CURVES_MIN_DISTANCE_EDIT)
+        ));
+        assert!(size_edit_button_after(&curves_brush_path("size")).is_none());
     }
 
     #[test]
