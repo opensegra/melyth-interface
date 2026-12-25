@@ -4,21 +4,21 @@ use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface_draw::draw_list::PictureId;
 use melyth_interface_draw::point_rect::PointRect;
 
-use crate::app_windows::animation_player_region::{
+use crate::animation_player::player_frame_reader::{
+    FrameAsk, PlayerFrameError, PlayerFrameReader, PlayerNews, PlayerPixels,
+};
+use crate::animation_player::rendered_playback::PlayerFootage;
+use melyth_interface::app_windows::animation_player_region::{
     AnimationPlayerRegion, CLOSE_WINDOW, FRACTION_PATH, KEY_PRESS, MISSING_TEXT, PICTURE_HEIGHT_PATH, PICTURE_PATH,
     PICTURE_WIDTH_PATH, SHIFTED_KEY_PRESS, SHOWS_INDICATOR_PATH,
 };
-use crate::app_windows::app_window_snapshot::AppWindowSnapshot;
-use crate::app_windows::player_frame_reader::{
-    FrameAsk, PlayerFrameError, PlayerFrameReader, PlayerNews, PlayerPixels,
-};
-use crate::app_windows::rendered_playback::PlayerFootage;
-use crate::glyph_atlas::text_measure::TextMeasure;
-use crate::hit_path::pressed_operation::PressedOperation;
-use crate::hit_path::region_event::{RegionCommand, RegionEvent};
-use crate::layout::region_view::RegionView;
-use crate::operations::row_operation::AppWindowOperation;
-use crate::screen::paint_group::{PaintGroup, PaintGroupId, ScreenPaint};
+use melyth_interface::app_windows::app_window_snapshot::AppWindowSnapshot;
+use melyth_interface::glyph_atlas::text_measure::TextMeasure;
+use melyth_interface::hit_path::pressed_operation::PressedOperation;
+use melyth_interface::hit_path::region_event::{RegionCommand, RegionEvent};
+use melyth_interface::layout::region_view::RegionView;
+use melyth_interface::operations::row_operation::AppWindowOperation;
+use melyth_interface::screen::paint_group::{PaintGroup, PaintGroupId, ScreenPaint};
 
 pub const PLAYER_PICTURE: PictureId = PictureId(1);
 const PLAYER_GROUP: PaintGroupId = PaintGroupId(1);

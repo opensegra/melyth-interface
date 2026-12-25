@@ -3,7 +3,7 @@ use std::path::Path;
 use std::process::Command;
 
 use melyth_engine::animation_player::animation_player_command::AnimationPlayerLaunch;
-use melyth_interface::app_windows::rendered_playback::{PlayerFootage, RenderedPlayback};
+use melyth_hosting::animation_player::rendered_playback::{PlayerFootage, RenderedPlayback};
 use melyth_interface::text_editors::info_log::InfoReportKind;
 use melyth_interface::view_state::melyth_screen_hosts::home_directory;
 

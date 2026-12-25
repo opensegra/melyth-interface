@@ -11,7 +11,7 @@ use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_operators::session_preset_core::rendered_animation::{RenderedAnimation, rendered_animation};
 use melyth_video_editing_core::media_core::driver_registry::MediaSetup;
 
-use crate::app_windows::player_frame_reader::FootageSource;
+use crate::animation_player::player_frame_reader::FootageSource;
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct PlayerFootage {
