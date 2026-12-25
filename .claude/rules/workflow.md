@@ -2,7 +2,7 @@
 
 ## Git and PRs
 
-- Remote `https://github.com/opensegra/melyth-interface.git`; the engine is `opensegra/melyth`, checked out at `../maker`. Branch from `origin/main` in a worktree.
+- Remote `https://github.com/opensegra/melyth-interface.git`; the engine is `opensegra/melyth`, checked out at `../melyth-engine`. Branch from `origin/main` in a worktree.
 - Commits and PRs: no `Co-Authored-By`, no mention of AI or Claude. Stage by name or `git add -u`; never
   `git add -A`, never a bare `git stash`.
 - Push after every batch that checks clean. Never rebase a pushed branch; merge `origin/main` into it.
@@ -16,9 +16,9 @@
 - A commit that finishes an issue says `Fixes #N`; a partial step says `Part of #N`.
 - GitHub closes issues only from the PR body. The body carries one `Closes #N` line per finished issue,
   built from `git log origin/main..HEAD | grep -o 'Fixes #[0-9]*'`.
-- An issue is done only when its `../maker/handbook/done-when/<N>.toml` bullets hold (`../maker/tools/bin/step done <N>`).
+- An issue is done only when its `../melyth-engine/handbook/done-when/<N>.toml` bullets hold (`../melyth-engine/tools/bin/step done <N>`).
 - After a merge, confirm each issue reads CLOSED. Close any that stay open by hand ("Fixed in #PR (sha)")
-  and set the issue's state in `../maker/tools/blender-inventory/arrivals.toml`.
+  and set the issue's state in `../melyth-engine/tools/blender-inventory/arrivals.toml`.
 - Read an issue's newest comment before working on it; it is the state. Record findings on the issue.
 - The moment an issue is done on the working branch (its test passes there), write it into the issue's
   description: a first line `**State:** done on <branch> (PR #N), <date>; test <name>`. Read that line
@@ -27,7 +27,7 @@
 ## Decisions
 
 - Every why is a decision entry (`.claude/rules/handbook.md`). Claim IDs from a block in
-  `../maker/handbook/decisions/id-blocks.toml`, and add the branch name to the block's `branches`.
+  `../melyth-engine/handbook/decisions/id-blocks.toml`, and add the branch name to the block's `branches`.
 
 ## Machine (8 GB Mac)
 
@@ -43,7 +43,7 @@
 
 - Every call re-reads the whole context. Send independent reads, searches and slices in one message or one
   shell command.
-- Find a file with `../maker/tools/bin/where <terms>` before any Grep or Read.
+- Find a file with `../melyth-engine/tools/bin/where <terms>` before any Grep or Read.
 - Keep tool output short: grep, tail and counts, never whole diffs or logs.
 - Scale a screenshot before reading it (`sips -Z 1400`).
 - Write a measurement down once (in the PR, the issue or `.handoff.md`) and read it back; never re-derive it.

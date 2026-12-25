@@ -6,7 +6,7 @@ paths:
 ---
 # Rust rules
 
-Full text of the rules indexed in `CLAUDE.md`. Gates are run with `../maker/tools/bin/gate <step>`.
+Full text of the rules indexed in `CLAUDE.md`. Gates are run with `../melyth-engine/tools/bin/gate <step>`.
 
 ## Architecture
 
@@ -54,7 +54,7 @@ Full text of the rules indexed in `CLAUDE.md`. Gates are run with `../maker/tool
 
 ## Root causes
 
-- **R-11 Search before adding:** `../maker/tools/bin/where`, then `../maker/handbook/features/`, then `rg` by names and
+- **R-11 Search before adding:** `../melyth-engine/tools/bin/where`, then `../melyth-engine/handbook/features/`, then `rg` by names and
   synonyms. Extend what exists, at its owner.
 - **R-12 Fix the root cause.** Write a test that reproduces the failure, then fix where every path passes.
   Refused: call-site special cases, clamps or defaults hiding bad values, retries or sleeps, a second place
@@ -69,7 +69,7 @@ Full text of the rules indexed in `CLAUDE.md`. Gates are run with `../maker/tool
 
 - **R-14 No prose comments** in source (`.rs .wgsl .sh`), including `///`, `//!`. Every why is a decision
   entry; the handbook names files, code never cites a decision. *Gate: `comments`.*
-- **R-20** Blank lines separate guard, work and result. Run `../maker/tools/bin/gate phases -- --fix <files>`.
+- **R-20** Blank lines separate guard, work and result. Run `../melyth-engine/tools/bin/gate phases -- --fix <files>`.
 - **R-21** At most 1,000 lines per source file in any language. Split by concept, never `part2`. Number
   tables are Rust `static` arrays, never data files parsed at run time (D-12238). *Gate: `sizes`.*
 

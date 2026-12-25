@@ -14,7 +14,7 @@ use melyth_interface::render_interface_painter::pixel_clip::PixelClip;
 const TARGET_WIDTH: u32 = 256;
 const TARGET_HEIGHT: u32 = 128;
 const TARGET_FORMAT: wgpu::TextureFormat = wgpu::TextureFormat::Rgba8UnormSrgb;
-const INTER_FONT: &[u8] = include_bytes!("../../../../../../maker/crates/io-formats/assets/fonts/Inter.ttf");
+const INTER_FONT: &[u8] = include_bytes!("../../../../../../melyth-engine/crates/io-formats/assets/fonts/Inter.ttf");
 const MONOSPACE_FONT_PATH: &str = "/System/Library/Fonts/SFNSMono.ttf";
 const BACKGROUND: [u8; 3] = [128, 128, 128];
 

@@ -9,7 +9,7 @@ use melyth_interface::render_interface_painter::interface_painter::{InterfacePai
 const TARGET_WIDTH: u32 = 256;
 const TARGET_HEIGHT: u32 = 128;
 const TARGET_FORMAT: wgpu::TextureFormat = wgpu::TextureFormat::Rgba8UnormSrgb;
-const INTER_FONT: &[u8] = include_bytes!("../../../../../../maker/crates/io-formats/assets/fonts/Inter.ttf");
+const INTER_FONT: &[u8] = include_bytes!("../../../../../../melyth-engine/crates/io-formats/assets/fonts/Inter.ttf");
 
 fn requested_gpu() -> Option<(wgpu::Device, wgpu::Queue)> {
     let instance = wgpu::Instance::new(wgpu::InstanceDescriptor {

@@ -50,7 +50,7 @@ pub struct ScenarioFolders {
 
 impl ScenarioFolders {
     pub fn of_this_checkout(outputs: PathBuf) -> Self {
-        let records = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../maker/crates/engine/reference-record/operators");
+        let records = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../melyth-engine/crates/engine/reference-record/operators");
         let inputs = records.join("start-files/inputs");
 
         Self { records, inputs, outputs }

@@ -9,7 +9,7 @@ use melyth_interface::render_interface_painter::colour_space::TargetColourSpace;
 use melyth_interface::render_interface_painter::paint_batch::{PaintBatch, PaintFrame, PaintSources};
 use melyth_interface::render_interface_painter::picture_textures::PictureTextures;
 
-const INTER_FONT: &[u8] = include_bytes!("../../../../../../maker/crates/io-formats/assets/fonts/Inter.ttf");
+const INTER_FONT: &[u8] = include_bytes!("../../../../../../melyth-engine/crates/io-formats/assets/fonts/Inter.ttf");
 
 fn requested_gpu() -> Option<(wgpu::Device, wgpu::Queue)> {
     let instance = wgpu::Instance::new(wgpu::InstanceDescriptor {
