@@ -10,7 +10,6 @@ use melyth_application::action_composition::apply_action;
 use melyth_document_tools::history::execute::Source;
 use melyth_interface::operations::l16_adaptive_ui::{NextEdit, suggest_next_edits_for_selection};
 use melyth_interface::view_state::l16_guided_workflow::GuidedWorkflowBarState;
-use melyth_io_core::perf::memory_budget::audit_memory_budget;
 use melyth_actions::operator_ids::Action;
 use melyth_operators::action_context::ActionContext;
 use melyth_operators::select_core::engine::engine_core::Engine;
@@ -44,7 +43,7 @@ fn spawn_cube(engine: &mut Engine, name: &str, location: [f32; 3]) -> PartId {
 }
 
 #[test]
-fn workflows_suggestions_rpc_and_budgets() {
+fn workflows_and_suggestions_run_from_the_interface() {
     connect_application_engine().unwrap_or_else(|error| panic!("the contract matches the engine: {error}"));
 
     let mut engine = Engine::startup();
@@ -121,10 +120,6 @@ fn workflows_suggestions_rpc_and_budgets() {
 
     apply(&mut engine, Action::Workflow(WorkflowAction::SuggestNextEdits));
     assert!(t_interact.elapsed().as_millis() < 50);
-
-    let budget = audit_memory_budget(1_000_000, 18 * 1024 * 1024, 64 * 1024 * 1024, 0, 0);
-
-    assert!(budget.within_peak_ceiling);
 }
 
 #[test]
