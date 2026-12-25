@@ -8881,8 +8881,7 @@ Melyth interface: 38 modules as one library
 | `ProfileCurveFacts` | struct | crates/interface/src/viewport_chrome/bevel_profile.rs |
 | `PROFILE_CURVE_KEY` | const | crates/interface/src/viewport_chrome/bevel_profile.rs |
 | `with_profile_curve` | fn | crates/interface/src/viewport_chrome/bevel_profile.rs |
-| `header_menus_of` | fn | crates/interface/src/viewport_chrome/melyth_header_menus.rs |
-| `tool_groups_of` | fn | crates/interface/src/viewport_chrome/melyth_tool_tables.rs |
+| `brush_capability_reads` | fn | crates/interface/src/viewport_chrome/brush_capability_reads.rs |
 | `ICON_POINTS` | const | crates/interface/src/viewport_chrome/chrome_canvas.rs |
 | `ButtonSpec` | struct | crates/interface/src/viewport_chrome/chrome_canvas.rs |
 | `ChromeCanvas` | struct | crates/interface/src/viewport_chrome/chrome_canvas.rs |
@@ -9174,6 +9173,9 @@ Melyth interface: 38 modules as one library
 | `L16FormCommand` | enum | crates/interface/src/viewport_chrome/l16_form_command.rs |
 | `L16FormCommand::identifier` | method | crates/interface/src/viewport_chrome/l16_form_command.rs |
 | `L16FormCommand::tooltip` | method | crates/interface/src/viewport_chrome/l16_form_tooltips.rs |
+| `lay_out_guide_strip` | fn | crates/interface/src/viewport_chrome/l16_guide_strip.rs |
+| `push_cut_away_choices` | fn | crates/interface/src/viewport_chrome/l16_mesh_strip_choices.rs |
+| `push_scatter_choices` | fn | crates/interface/src/viewport_chrome/l16_mesh_strip_choices.rs |
 | `motion_clip_label_of` | fn | crates/interface/src/viewport_chrome/l16_motion_panel_layout.rs |
 | `motion_panel_header_of` | fn | crates/interface/src/viewport_chrome/l16_motion_panel_layout.rs |
 | `motion_panel_clip_rows_of` | fn | crates/interface/src/viewport_chrome/l16_motion_panel_layout.rs |
@@ -9185,9 +9187,6 @@ Melyth interface: 38 modules as one library
 | `stroke_tool_buttons_of` | fn | crates/interface/src/viewport_chrome/l16_stroke_tool_layout.rs |
 | `lay_out_stroke_tool_pad` | fn | crates/interface/src/viewport_chrome/l16_stroke_tool_layout.rs |
 | `lay_out_stroke_tool_buttons` | fn | crates/interface/src/viewport_chrome/l16_stroke_tool_layout.rs |
-| `lay_out_guide_strip` | fn | crates/interface/src/viewport_chrome/l16_guide_strip.rs |
-| `push_cut_away_choices` | fn | crates/interface/src/viewport_chrome/l16_mesh_strip_choices.rs |
-| `push_scatter_choices` | fn | crates/interface/src/viewport_chrome/l16_mesh_strip_choices.rs |
 | `pose_frame_pad_of` | fn | crates/interface/src/viewport_chrome/l16_tool_layout.rs |
 | `l16_tool_buttons_of` | fn | crates/interface/src/viewport_chrome/l16_tool_layout.rs |
 | `l16_tool_status_of` | fn | crates/interface/src/viewport_chrome/l16_tool_layout.rs |
@@ -9236,6 +9235,8 @@ Melyth interface: 38 modules as one library
 | `last_operation_layout` | fn | crates/interface/src/viewport_chrome/last_operation_layout.rs |
 | `shown_for` | fn | crates/interface/src/viewport_chrome/last_operation_layout.rs |
 | `last_operation_values` | fn | crates/interface/src/viewport_chrome/last_operation_layout.rs |
+| `header_menus_of` | fn | crates/interface/src/viewport_chrome/melyth_header_menus.rs |
+| `tool_groups_of` | fn | crates/interface/src/viewport_chrome/melyth_tool_tables.rs |
 | `ACTION_FIELD` | const | crates/interface/src/viewport_chrome/melyth_viewport_chrome_snapshot.rs |
 | `LIST_TEXT_SEPARATOR` | const | crates/interface/src/viewport_chrome/melyth_viewport_chrome_snapshot.rs |
 | `SCENE_COLLECTION_NAME` | const | crates/interface/src/viewport_chrome/melyth_viewport_chrome_snapshot.rs |
@@ -9442,6 +9443,12 @@ Melyth interface: 38 modules as one library
 | `lay_out_axes_ball` | fn | crates/interface/src/viewport_chrome/navigation_axes_layout.rs |
 | `lay_out_simple_axes` | fn | crates/interface/src/viewport_chrome/navigation_axes_layout.rs |
 | `push_outlined_text` | fn | crates/interface/src/viewport_chrome/outlined_text.rs |
+| `SCULPT_CONTEXT` | const | crates/interface/src/viewport_chrome/paint_context_panels.rs |
+| `VERTEX_PAINT_CONTEXT` | const | crates/interface/src/viewport_chrome/paint_context_panels.rs |
+| `WEIGHT_PAINT_CONTEXT` | const | crates/interface/src/viewport_chrome/paint_context_panels.rs |
+| `TEXTURE_PAINT_CONTEXT` | const | crates/interface/src/viewport_chrome/paint_context_panels.rs |
+| `PaintContextPanel` | struct | crates/interface/src/viewport_chrome/paint_context_panels.rs |
+| `paint_context_panel_of` | fn | crates/interface/src/viewport_chrome/paint_context_panels.rs |
 | `LIST_EXCLUSIVE_CHOICE` | const | crates/interface/src/viewport_chrome/panel_surface.rs |
 | `PanelSurface` | struct | crates/interface/src/viewport_chrome/panel_surface.rs |
 | `PanelSurface::kept_region` | method | crates/interface/src/viewport_chrome/panel_surface.rs |
