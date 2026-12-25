@@ -14,8 +14,10 @@ use melyth_render::renderer_core_viewport_new::gpu::shared_context;
 use melyth_screen_values::editor_area_state::workspace_layout_store::WorkspaceLayoutStore;
 use melyth_screen_values::workspace::Workspace;
 use objc2::MainThreadMarker;
-use objc2_app_kit::{NSApplication, NSEvent, NSEventMask};
-use objc2_foundation::{NSDate, NSDefaultRunLoopMode, NSRunLoop, NSRunLoopCommonModes, NSTimer};
+use objc2_app_kit::{NSApplication, NSApplicationWillTerminateNotification, NSEvent, NSEventMask};
+use objc2_foundation::{
+    NSDate, NSDefaultRunLoopMode, NSNotification, NSNotificationCenter, NSRunLoop, NSRunLoopCommonModes, NSTimer,
+};
 
 use crate::host_chrome::chrome_of;
 use crate::host_error::HostError;
@@ -26,6 +28,7 @@ use crate::host_turn::HostTurn;
 use crate::host_viewport_layers::ViewportLayers;
 use crate::host_window::HostWindow;
 use crate::interface_session::InterfaceSession;
+use crate::interface_session::session_recovery::recovery_folder;
 use crate::interface_style::{icon_sets_folder, install_icon_sets_in};
 use melyth_actions::keymap::shortcut::ModifierFlags;
 use melyth_engine::part_workers::prepare_parts_off_thread;
@@ -112,6 +115,10 @@ pub fn opened_window(seconds: Option<f64>) -> Result<(), HostError> {
         }
     }
 
+    if let Some(folder) = recovery_folder() {
+        session.keep_recovery_files_in(&folder);
+    }
+
     session.open_with_chosen_interface(&std::env::args().collect::<Vec<String>>())?;
 
     let workspaces = workspace_screens(session.interface_style().workspaces());
@@ -180,6 +187,21 @@ pub fn opened_window(seconds: Option<f64>) -> Result<(), HostError> {
 
     unsafe { NSRunLoop::currentRunLoop().addTimer_forMode(&timer, NSRunLoopCommonModes) };
 
+    let quitting = Rc::clone(&turn);
+    let kept = RcBlock::new(move |_note: NonNull<NSNotification>| {
+        if let Ok(mut turn) = quitting.try_borrow_mut() {
+            turn.keep_session_on_quit();
+        }
+    });
+    let quit_observer = unsafe {
+        NSNotificationCenter::defaultCenter().addObserverForName_object_queue_usingBlock(
+            Some(NSApplicationWillTerminateNotification),
+            None,
+            None,
+            &kept,
+        )
+    };
+
     loop {
         let waiting = match (turn.borrow().needs_paint(), turn.borrow().waits_for_a_frame()) {
             (true, _) => NSDate::distantPast(),
@@ -217,6 +239,8 @@ pub fn opened_window(seconds: Option<f64>) -> Result<(), HostError> {
     }
 
     timer.invalidate();
+    unsafe { NSNotificationCenter::defaultCenter().removeObserver(quit_observer.as_ref()) };
+    turn.borrow_mut().keep_session_on_quit();
     println!("painted {} frames in {:.1} s", turn.borrow().painted_frames(), opened.elapsed().as_secs_f64());
 
     Ok(())

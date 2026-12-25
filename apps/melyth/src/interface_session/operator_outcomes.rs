@@ -54,6 +54,10 @@ impl InterfaceSession {
             return OperatorEventOutcome::finished_when(self.open_splash());
         }
 
+        if let Some(ran) = self.ran_recovery_operator(operation) {
+            return OperatorEventOutcome::finished_when(ran);
+        }
+
         if let Some(editor) = panel_operator_editor(operation) {
             self.ask_for_panel(editor);
 

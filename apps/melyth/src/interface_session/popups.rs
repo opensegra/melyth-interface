@@ -85,6 +85,11 @@ impl InterfaceSession {
 
                 return true;
             }
+            (OperatorId::WM_RECOVER_LAST_SESSION, _) => {
+                self.ran_recovery_operator(operation);
+
+                None
+            }
             (OperatorId::WM_OPEN_MAINFILE, Some(recent)) => Some(recent.to_owned()),
             (OperatorId::WM_OPEN_MAINFILE, None) => {
                 self.asked_file_select(FileSelectOperation::OpenProject);

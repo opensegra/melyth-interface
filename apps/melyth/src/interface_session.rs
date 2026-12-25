@@ -6,9 +6,9 @@ use std::time::Instant;
 
 use glam::Vec2;
 use melyth_actions::keymap_requests::keymap_spaces::KeymapSpaces;
+use melyth_application::engine_host::hosted_engine_of;
 use melyth_control::control_pump::{poll_control, start_control};
 use melyth_engine_rpc::control_edge::ControlEdge;
-use melyth_application::engine_host::hosted_engine_of;
 use melyth_hosting::ffi_host::melyth_engine::MelythEngine;
 use melyth_hosting::ffi_screen::file_select_actions::opened_project_file;
 use melyth_hosting::ffi_screen::melyth_popup_hosted::{adopt_hosted_events, hosted_popover_of};
@@ -65,6 +65,7 @@ use crate::component_shot::offscreen_surface_with_alpha;
 use crate::engine_start::started_melyth_engine;
 use crate::host_shot_composite::{ViewportPixels, composed_shot};
 use crate::host_shown_area::ShownArea;
+use crate::interface_session::session_recovery::SessionRecovery;
 use crate::splash_popup::{laid_out_splash, splash_popup_spec, splash_properties, splash_size_points};
 use melyth_actions::render_gpu_core::camera::orbit_camera_startup::{OrbitSettings, ZoomSettings};
 use melyth_foundation::interface_theme::text_caret::note_caret_phase;
@@ -88,9 +89,9 @@ use crate::host_error::HostError;
 use crate::host_keymap::pressed_operators;
 use crate::host_pointer_gesture::HostPointerGesture;
 use crate::host_preferences::{PreferencesState, default_preferences_state};
-use crate::interface_style::InterfaceStyle;
 use crate::host_viewport::{ViewportDrag, ViewportScroll, modifier_flags_of};
 use crate::host_window::write_pasteboard_text;
+use crate::interface_style::InterfaceStyle;
 use melyth_actions::keymap::bound_operation::BoundOperation;
 use melyth_actions::keymap::pressed_binding::opened_menu_of_pressed;
 use melyth_actions::operator_names::help_links::property_guide_url;
@@ -124,6 +125,7 @@ mod panels;
 mod pointer;
 mod popups;
 mod screen_targets;
+pub mod session_recovery;
 mod shelf_popover;
 mod shortcut_capture;
 mod tool_modals;
@@ -179,6 +181,7 @@ pub struct InterfaceSession {
     interface_style: InterfaceStyle,
     areas_asked: bool,
     areas_refreshed_through: u64,
+    recovery: SessionRecovery,
 }
 
 impl InterfaceSession {
@@ -246,6 +249,7 @@ impl InterfaceSession {
             interface_style: InterfaceStyle::default(),
             areas_asked: true,
             areas_refreshed_through: 0,
+            recovery: SessionRecovery::off(),
         })
     }
 
@@ -470,6 +474,10 @@ impl InterfaceSession {
 
         if operation.operator() == Some(OperatorId::WM_SPLASH) {
             return self.open_splash();
+        }
+
+        if let Some(ran) = self.ran_recovery_operator(operation) {
+            return ran;
         }
 
         if self.started_eyedropper(operation) {
@@ -807,6 +815,9 @@ impl InterfaceSession {
     pub fn advance(&mut self, elapsed_seconds: f32) -> bool {
         let views_moved = self.advanced_views();
         let jobs_advanced = self.melyth.engine.advance_jobs();
+
+        self.auto_saved_when_due(Instant::now());
+
         let published = self.melyth.delivered_published_keys();
 
         advanced_screen(&mut self.melyth, &mut self.entry, elapsed_seconds);

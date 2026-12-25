@@ -14,3 +14,4 @@ pub mod melyth_screen_refresh;
 pub mod melyth_screen_tool_keys;
 pub mod melyth_screen_tree;
 pub mod screen_command_outcome;
+pub mod session_recovery;
