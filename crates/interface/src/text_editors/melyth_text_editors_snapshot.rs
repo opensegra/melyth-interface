@@ -16,13 +16,10 @@ use melyth_actions::actions_text::text_action::TextAction;
 use melyth_actions::actions_text::text_editor_settings::TextEditorSettingsChange;
 use melyth_actions::operator_ids::Action;
 use melyth_actions::press_plan::PressPlan;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use crate::text_editors::info_log::{InfoLog, InfoReportKind, ReportRangeMode, ReportSelectAll};
-use melyth_scripting_core::script_runner_core_scripting_state::python_driver::PythonDriverStatus;
-use melyth_scripting_core::text_format_core_python_formatting::syntax_language::{
-    SyntaxLanguage, language_of_text_name,
-};
+use melyth_action_values::text_buffer::syntax_language::{SyntaxLanguage, language_of_text_name};
 use std::hash::{DefaultHasher, Hash, Hasher};
 
 pub const INFO_EMPTY_MESSAGE: &str = "Each operation you run, and each problem, is listed here.";
@@ -38,13 +35,6 @@ pub enum TextEditorsCommandOutcome {
 pub enum InfoCommandOutcome {
     Updated(InfoLog),
     Copied(String),
-}
-
-pub fn missing_python_reason(python: &PythonDriverStatus) -> Option<String> {
-    match python {
-        PythonDriverStatus::Missing { reason } => Some(reason.clone()),
-        PythonDriverStatus::Found { .. } | PythonDriverStatus::Unchecked => None,
-    }
 }
 
 pub fn body_revision_of(body: &str) -> u64 {
@@ -74,26 +64,22 @@ pub fn shown_text_of(text: &TextBlock) -> ShownText {
 }
 
 pub fn shown_text_of_editor(engine: &EngineSnapshot) -> Option<ShownText> {
-    let id = engine.services().text_editor.text?;
-
-    engine.project().texts().by_id(id).map(shown_text_of)
+    engine.text(engine.shown_text()?).map(shown_text_of)
 }
 
 pub fn shown_text_reads_of(engine: &EngineSnapshot) -> Vec<DataKey> {
     engine
-        .services()
-        .text_editor
-        .text
+        .shown_text()
         .map(|id| vec![DataKey::of(id.0, DataField::Contents), DataKey::of(id.0, DataField::Name)])
         .unwrap_or_default()
 }
 
 pub fn text_editor_snapshot(engine: &EngineSnapshot, shows_footer: bool, shows_sidebar: bool) -> TextEditorSnapshot {
-    let needs_python = missing_python_reason(&engine.services().scripting.python);
+    let needs_python = engine.missing_python_reason().map(str::to_owned);
 
     TextEditorSnapshot {
         text: shown_text_of_editor(engine),
-        texts: engine.project().texts().iter().map(|text| text.name.clone()).collect(),
+        texts: engine.text_names(),
         runs_scripts: needs_python.is_none(),
         needs_python,
         shows_footer,

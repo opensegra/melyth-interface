@@ -2,7 +2,8 @@ use melyth_action_values::rigging::preferences::batch_rename::{
     CaseMethod, RenameDataType, RenameSource, SetMethod, StripCharacters, StripPart,
 };
 use melyth_actions::interface::InterfaceAction;
-use melyth_operators::select_core::batch_rename::compiled_step;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
+use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_action_values::preference_values::batch_rename::{RenameOperation, RenameStepDraft};
 use melyth_action_values::preference_values::batch_rename_form::BatchRenameFormWords;
 
@@ -148,8 +149,8 @@ impl BatchRenameDraft {
         }
     }
 
-    pub fn refusal(&self) -> Option<String> {
-        self.steps.iter().find_map(step_refusal)
+    pub fn refusals(&self, engine: &EngineSnapshot) -> Vec<Option<String>> {
+        self.steps.iter().map(|step| engine.rename_step_refusal(&step.rename_step())).collect()
     }
 
     pub fn adopted(&mut self, control_id: &str, picked: &PickedValue) -> bool {
@@ -200,13 +201,13 @@ impl BatchRenameDraft {
         true
     }
 
-    pub fn form(&self, target_count: usize) -> FormSpec {
+    pub fn form(&self, target_count: usize, refusals: &[Option<String>]) -> FormSpec {
         let words = BatchRenameFormWords::shown();
         let mut rows = self.target_rows(&words);
 
         for (index, step) in self.steps.iter().enumerate() {
             rows.push(FormRow::Separator);
-            rows.extend(step_rows(index, step, &words));
+            rows.extend(step_rows(index, step, refusals.get(index).cloned().flatten(), &words));
         }
 
         let count = u32::try_from(target_count).unwrap_or(u32::MAX);
@@ -254,10 +255,6 @@ impl BatchRenameDraft {
             },
         ]
     }
-}
-
-fn step_refusal(step: &RenameStepDraft) -> Option<String> {
-    compiled_step(&step.rename_step()).err().map(|refusal| refusal.to_string())
 }
 
 fn adopted_step_field(step: &mut RenameStepDraft, field: RenameField, picked: &PickedValue) -> bool {
@@ -358,7 +355,12 @@ fn toggle(index: usize, field: RenameField, label: &str, on: bool, enabled: bool
     FormRow::Toggle { key: field.control_id(index), label: label.to_owned(), on, enabled, arrives: None }
 }
 
-fn step_rows(index: usize, step: &RenameStepDraft, words: &BatchRenameFormWords) -> Vec<FormRow> {
+fn step_rows(
+    index: usize,
+    step: &RenameStepDraft,
+    refusal: Option<String>,
+    words: &BatchRenameFormWords,
+) -> Vec<FormRow> {
     let mut rows = vec![FormRow::Choice {
         key: RenameField::Operation.control_id(index),
         label: Some(words.step_type.clone()),
@@ -399,6 +401,7 @@ fn step_rows(index: usize, step: &RenameStepDraft, words: &BatchRenameFormWords)
         )),
     }
 
+    rows.extend(refusal.map(|text| FormRow::Text { text, secondary: false }));
     rows.push(FormRow::Buttons {
         buttons: vec![
             step_button(index, RenameField::Remove, &words.remove),
@@ -410,7 +413,7 @@ fn step_rows(index: usize, step: &RenameStepDraft, words: &BatchRenameFormWords)
 }
 
 fn replace_rows(index: usize, step: &RenameStepDraft, words: &BatchRenameFormWords) -> Vec<FormRow> {
-    let mut rows = vec![
+    vec![
         text_field(index, RenameField::Find, &words.find, &step.find),
         toggle(index, RenameField::FindsByExpression, &words.regular_expression_find, step.regex_find, true),
         text_field(index, RenameField::Replace, &words.replace, &step.replace),
@@ -422,13 +425,7 @@ fn replace_rows(index: usize, step: &RenameStepDraft, words: &BatchRenameFormWor
             step.regex_find,
         ),
         toggle(index, RenameField::MatchCase, &words.case_sensitive, step.match_case, true),
-    ];
-
-    if let Some(text) = step_refusal(step) {
-        rows.push(FormRow::Text { text, secondary: false });
-    }
-
-    rows
+    ]
 }
 
 #[cfg(test)]
@@ -436,7 +433,7 @@ mod tests {
     use super::*;
 
     fn keys(draft: &BatchRenameDraft) -> Vec<String> {
-        draft.form(0).rows.iter().filter_map(|row| row.key().map(str::to_owned)).collect()
+        draft.form(0, &[]).rows.iter().filter_map(|row| row.key().map(str::to_owned)).collect()
     }
 
     #[test]
@@ -484,12 +481,16 @@ mod tests {
     #[test]
     fn an_expression_that_cannot_be_read_says_so_under_its_step() {
         let mut draft = BatchRenameDraft::of(RenameDataType::Object);
-        let rows_before = draft.form(1).rows.len();
 
-        draft.adopted(&RenameField::Find.control_id(0), &PickedValue::Text("(".to_owned()));
-        draft.adopted(&RenameField::FindsByExpression.control_id(0), &PickedValue::Flag(true));
+        draft.adopted(&RenameField::Add.control_id(0), &PickedValue::Pressed);
 
-        assert_eq!(draft.form(1).rows.len(), rows_before + 1);
-        assert!(draft.refusal().is_some());
+        let accepted = draft.form(1, &[None, None]).rows;
+        let refused = draft.form(1, &[Some("missing )".to_owned()), None]).rows;
+        let said = refused.iter().position(|row| matches!(row, FormRow::Text { text, .. } if text == "missing )"));
+        let second_step = RenameField::Operation.control_id(1);
+        let second_step = refused.iter().position(|row| row.key() == Some(second_step.as_str()));
+
+        assert_eq!(refused.len(), accepted.len() + 1);
+        assert!(said.is_some() && said < second_step, "the reason stands before the next step");
     }
 }

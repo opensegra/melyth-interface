@@ -1,4 +1,4 @@
-use melyth_operators::session_preset_core::l16_compare_board::{
+use melyth_action_values::document::compare_board::{
     CompareBoardCell, CompareBoardExport, build_four_view_compare_board,
 };
 use serde::{Deserialize, Serialize};

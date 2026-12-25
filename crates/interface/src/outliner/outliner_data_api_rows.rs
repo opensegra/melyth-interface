@@ -14,7 +14,7 @@ use melyth_action_values::rigging::property_catalogue::property_definition;
 use melyth_action_values::rigging::property_catalogue::struct_definition;
 use melyth_actions::outliner_view::outliner_settings::OutlinerSearch;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
-use melyth_rigging_core::project_values::property_catalogue::property_identifiers;
+use melyth_action_values::rigging::property_catalogue::property_identifiers;
 use std::collections::BTreeSet;
 
 pub const ELEMENT_LETTERS: [&str; 4] = ["X", "Y", "Z", "W"];

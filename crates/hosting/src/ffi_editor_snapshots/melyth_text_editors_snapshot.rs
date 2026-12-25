@@ -6,22 +6,20 @@ use melyth_interface::text_editors::text_press::{
 use melyth_interface::text_editors::console_snapshot::{ConsoleLine, ConsoleLineKind, ConsoleSnapshot};
 use melyth_interface::text_editors::melyth_text_editors_snapshot::open_text_file_plan;
 use melyth_interface::text_editors::melyth_text_editors_snapshot::{
-    TextEditorsCommandOutcome, console_line_kind_of, missing_python_reason,
+    TextEditorsCommandOutcome, console_line_kind_of,
 };
 use melyth_interface::text_editors::text_editors_operators::ConsoleOperator;
 use melyth_interface::text_editors::text_operator_ids::TextOperator;
 
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_screen_values::screen_layout::other_editor::OtherEditor;
 
 pub fn console_snapshot(engine: &EngineSnapshot) -> ConsoleSnapshot {
     let editor = OtherEditor::Console;
-    let needs_python = missing_python_reason(&engine.services().scripting.python);
+    let needs_python = engine.missing_python_reason().map(str::to_owned);
     let mut scrollback: Vec<ConsoleLine> = engine
-        .services()
-        .console
-        .scrollback
+        .console_lines()
         .iter()
         .map(|row| ConsoleLine { kind: console_line_kind_of(row.kind), text: row.text.clone() })
         .collect();
@@ -47,7 +45,7 @@ pub fn console_snapshot(engine: &EngineSnapshot) -> ConsoleSnapshot {
 
     ConsoleSnapshot {
         scrollback,
-        prompt: engine.services().console.prompt.clone(),
+        prompt: engine.console_prompt().to_owned(),
         executes: needs_python.is_none(),
         arrives: editor.arrives().to_owned(),
         needs_python,
@@ -68,7 +66,7 @@ pub fn apply_text_operator(melyth: &mut MelythEngine, operator: TextOperator) ->
                 return Some(TextEditorsCommandOutcome::Applied(false));
             }
 
-            let clipboard = melyth.engine.published_snapshot().services().text_editor.clipboard.clone();
+            let clipboard = melyth.engine.published_snapshot().text_clipboard().to_owned();
 
             Some(TextEditorsCommandOutcome::Copied(clipboard))
         }
