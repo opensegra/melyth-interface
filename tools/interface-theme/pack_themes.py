@@ -117,9 +117,9 @@ SPACES = (
 SPACE_FIELDS = ("back", "title", "text", "text_hi", "header", "header_text", "header_text_hi")
 
 
-RNA_RELATIVE = os.path.join("source", "blender", "makesrna", "intern", "rna_userdef.cc")
+RNA_RELATIVE = os.path.join("source", "melyth", "makesrna", "intern", "rna_userdef.cc")
 REFERENCE_VARIABLE = "MELYTH_REFERENCE_CHECKOUT"
-DEFAULT_REFERENCE_CHECKOUT = os.path.join("..", "blender")
+DEFAULT_REFERENCE_CHECKOUT = os.path.join("..", "melyth")
 RNA_FUNCTIONS = {
     "view3d": "space_view3d",
     "graph": "space_graph",
@@ -331,7 +331,7 @@ def main(package):
         raise SystemExit(f"themes: {rna_source} is missing; set {REFERENCE_VARIABLE} to the reference checkout")
 
     rna_names = rna_to_dna_names(open(rna_source).read())
-    light = light_values(open(os.path.join(reference, "Blender_Light.xml")).read(), rna_names)
+    light = light_values(open(os.path.join(reference, "Melyth_Light.xml")).read(), rna_names)
     lines = ["# Written by tools/interface-theme/pack_themes.py from the files in reference/. Do not edit.", ""]
     lines += theme_rows(dark, light, "dark") + [""] + theme_rows(dark, light, "light") + [""]
     path = os.path.join(package, "data", "reference_themes.toml")

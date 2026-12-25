@@ -7,6 +7,7 @@ use melyth_foundation::interface_draw_list::rgba::Rgba;
 
 use crate::popup::menu_accelerator_keys::assigned_accelerators;
 use crate::popup::menu_list_spec::{MenuListSpec, MenuRow, MenuSearchStart, ROW_HEIGHT_POINTS};
+use crate::popup::menu_onset::MenuOnset;
 use crate::popup::menu_row_places::{MenuRowPlaces, SCROLL_INTERVAL_SECONDS, SEPARATOR_HEIGHT_POINTS, ScrollEdge};
 use crate::popup::popup_colours::{
     DISABLED_ALPHA, PREVIEW_TINT, SUBMENU_ARROW_ALPHA, menu_back_inner, menu_back_outline, menu_back_radius,
@@ -62,6 +63,7 @@ pub struct MenuListRegion {
     scrolled_seconds: f64,
     panning_from_y: Option<f32>,
     keeps_open_until_seconds: Option<f64>,
+    onset: MenuOnset,
 }
 
 fn shown_label(row: &MenuRow) -> String {
@@ -92,6 +94,7 @@ impl MenuListRegion {
         });
         let column_width_points = (width_points - 2.0 * LIST_PADDING_POINTS) / columns as f32;
         let accelerators = assigned_accelerators(&spec.rows);
+        let onset = MenuOnset::of_early_rows(&spec.early_rows);
         let highlighted = spec
             .highlighted
             .as_ref()
@@ -116,6 +119,7 @@ impl MenuListRegion {
             scrolled_seconds: 0.0,
             panning_from_y: None,
             keeps_open_until_seconds: None,
+            onset,
         }
     }
 
@@ -155,7 +159,8 @@ impl MenuListRegion {
     }
 
     pub fn is_timing(&self) -> bool {
-        self.submenu_due_seconds.is_some()
+        self.onset.is_fading()
+            || self.submenu_due_seconds.is_some()
             || self.panning_from_y.is_some()
             || self.keeps_open_until_seconds.is_some()
             || self
@@ -287,7 +292,14 @@ impl MenuListRegion {
 
                 RegionPopupReply::default()
             }
-            PopupEvent::FrameTick => self.advance_timers(now_seconds),
+            PopupEvent::FrameTick => {
+                let faded = self.advance_onset(now_seconds);
+                let mut reply = self.advance_timers(now_seconds);
+
+                reply.redraw |= faded;
+
+                reply
+            }
             _ => RegionPopupReply::default(),
         }
     }
@@ -337,6 +349,26 @@ impl MenuListRegion {
         }
 
         RegionPopupReply::default()
+    }
+
+    fn advance_onset(&mut self, now_seconds: f64) -> bool {
+        let advanced = self.onset.advanced_to(now_seconds);
+        let repaints = advanced.share() != self.onset.share();
+
+        self.onset = advanced;
+
+        if repaints {
+            self.laid_out = None;
+        }
+
+        repaints
+    }
+
+    pub fn row_share(&self, index: usize) -> f32 {
+        let is_early = self.highlighted == Some(index)
+            || self.spec.rows.get(index).is_some_and(|row| self.spec.early_rows.contains(&row.key));
+
+        if is_early { 1.0 } else { self.onset.share() }
     }
 
     fn advance_timers(&mut self, now_seconds: f64) -> RegionPopupReply {
@@ -612,6 +644,7 @@ impl MenuListRegion {
                         has_submenu_padding: self.has_submenu_rows,
                         accelerator_offset: self.accelerator_offset(index),
                         icon_scale: self.spec.rows_scale_y.unwrap_or(1.0),
+                        shown_share: self.row_share(index),
                     },
                 );
             }
@@ -661,11 +694,12 @@ struct RowLook {
     has_submenu_padding: bool,
     accelerator_offset: Option<usize>,
     icon_scale: f32,
+    shown_share: f32,
 }
 
 fn paint_row(painter: &mut PopupPainter, row: &MenuRow, rect: PointRect, look: RowLook) {
     let lit = look.highlighted && row.enabled;
-    let alpha = if row.enabled { 1.0 } else { DISABLED_ALPHA };
+    let alpha = look.shown_share * if row.enabled { 1.0 } else { DISABLED_ALPHA };
     let text = with_alpha(if lit { menu_text_selected() } else { menu_text() }, alpha);
     let padding = ROW_PADDING_SHARE * rect.height;
 

@@ -1,6 +1,6 @@
 {
- "blender": "5.2.2 LTS",
- "keyconfig": "Blender",
+ "melyth": "5.2.2 LTS",
+ "keyconfig": "Melyth",
  "keymaps": [
   {
    "items": [
@@ -83,7 +83,7 @@
     {
      "active": true,
      "id": "wm.save_mainfile",
-     "label": "Save Blender File",
+     "label": "Save Melyth File",
      "modifiers": [
       "oskey"
      ],
@@ -96,7 +96,7 @@
     {
      "active": true,
      "id": "wm.save_mainfile",
-     "label": "Save Blender File",
+     "label": "Save Melyth File",
      "modifiers": [
       "ctrl"
      ],
@@ -137,7 +137,7 @@
     {
      "active": true,
      "id": "wm.save_mainfile",
-     "label": "Save Blender File",
+     "label": "Save Melyth File",
      "modifiers": [
       "alt",
       "oskey"
@@ -152,7 +152,7 @@
     {
      "active": true,
      "id": "wm.save_mainfile",
-     "label": "Save Blender File",
+     "label": "Save Melyth File",
      "modifiers": [
       "ctrl",
       "alt"
@@ -167,7 +167,7 @@
     {
      "active": true,
      "id": "wm.quit_blender",
-     "label": "Quit Blender",
+     "label": "Quit Melyth",
      "modifiers": [
       "oskey"
      ],
@@ -178,7 +178,7 @@
     {
      "active": true,
      "id": "wm.quit_blender",
-     "label": "Quit Blender",
+     "label": "Quit Melyth",
      "modifiers": [
       "ctrl"
      ],

@@ -72,7 +72,7 @@ node	body	3			property	property.show_statusbar_scene_duration	PreferencesView.sh
 node	body	3			property	property.show_statusbar_memory	PreferencesView.show_statusbar_memory	System Memory	toggle	0	
 node	body	3			property	property.show_statusbar_vram	PreferencesView.show_statusbar_vram	Video Memory	toggle	0	
 node	body	3			property	property.show_extensions_updates	PreferencesView.show_extensions_updates	Extensions Updates	toggle	1	
-node	body	3			property	property.show_statusbar_version	PreferencesView.show_statusbar_version	Blender Version	toggle	1	
+node	body	3			property	property.show_statusbar_version	PreferencesView.show_statusbar_version	Melyth Version	toggle	1	
 panel	preferences.interface	USERPREF_PT_interface_menus	Menus		1	0		
 node	body	0			row	0
 node	body	1			column	0
@@ -399,8 +399,8 @@ node	body	0			column	0
 node	body	1			boxed
 node	body	2			column	0
 node	body	3			row	1
-node	body	4			operator	preferences.addon_expand.blender_mcp		RIGHTARROW	
-node	body	4			operator	preferences.addon_enable.blender_mcp	Enable Add-on	CHECKBOX_DEHLT	
+node	body	4			operator	preferences.addon_expand.melyth_mcp		RIGHTARROW	
+node	body	4			operator	preferences.addon_enable.melyth_mcp	Enable Add-on	CHECKBOX_DEHLT	
 node	body	4			row	0
 node	body	5			label	 MCP for Melyth
 node	body	0			column	0

@@ -6,16 +6,14 @@ use std::time::Instant;
 
 use glam::Vec2;
 use melyth_actions::keymap_requests::keymap_spaces::KeymapSpaces;
+use melyth_application::engine_host::hosted_engine_of;
 use melyth_control::control_pump::{poll_control, start_control};
 use melyth_engine_rpc::control_edge::ControlEdge;
-use melyth_application::engine_host::hosted_engine_of;
 use melyth_hosting::ffi_host::melyth_engine::MelythEngine;
 use melyth_hosting::ffi_screen::file_select_actions::opened_project_file;
 use melyth_hosting::ffi_screen::melyth_popup_hosted::{adopt_hosted_events, hosted_popover_of};
 use melyth_hosting::ffi_screen::melyth_screen_app_operators::{PointerPlace, pointer_place_of, ran_app_operator};
-use melyth_hosting::ffi_screen::melyth_screen_commands::{
-    advanced_screen, drop_node_asset, routed_event, started_new_project,
-};
+use melyth_hosting::ffi_screen::melyth_screen_commands::{advanced_screen, drop_node_asset, routed_event};
 use melyth_hosting::ffi_screen::melyth_screen_drop::dropped_on_property;
 use melyth_hosting::ffi_screen::melyth_screen_keymap_runs::{binding_polls, ran_pressed_binding};
 use melyth_hosting::ffi_screen::melyth_screen_operator::{
@@ -44,6 +42,7 @@ use melyth_interface::screen::melyth_screen_operator_reach::OperatorReach;
 use melyth_interface::screen::melyth_screen_tool_keys::active_object_data;
 use melyth_interface::screen::melyth_screen_tool_keys::engine_mode_identifier;
 use melyth_interface::screen::melyth_screen_tool_keys::live_keymaps;
+use melyth_interface::screen::recent_files_menu::list_recent_files;
 use melyth_interface::view_state::file_select_operation::FileSelectOperation;
 use melyth_interface_draw::draw_list::DrawList;
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
@@ -65,6 +64,8 @@ use crate::component_shot::offscreen_surface_with_alpha;
 use crate::engine_start::started_melyth_engine;
 use crate::host_shot_composite::{ViewportPixels, composed_shot};
 use crate::host_shown_area::ShownArea;
+use crate::interface_session::session_dialogs::SessionDialogs;
+use crate::interface_session::session_recovery::SessionRecovery;
 use crate::splash_popup::{laid_out_splash, splash_popup_spec, splash_properties, splash_size_points};
 use melyth_actions::render_gpu_core::camera::orbit_camera_startup::{OrbitSettings, ZoomSettings};
 use melyth_foundation::interface_theme::text_caret::note_caret_phase;
@@ -90,6 +91,7 @@ use crate::host_pointer_gesture::HostPointerGesture;
 use crate::host_preferences::{PreferencesState, default_preferences_state};
 use crate::host_viewport::{ViewportDrag, ViewportScroll, modifier_flags_of};
 use crate::host_window::write_pasteboard_text;
+use crate::interface_style::InterfaceStyle;
 use melyth_actions::keymap::bound_operation::BoundOperation;
 use melyth_actions::keymap::pressed_binding::opened_menu_of_pressed;
 use melyth_actions::operator_names::help_links::property_guide_url;
@@ -107,12 +109,14 @@ use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
 
 mod area_refresh;
 mod area_tree_runs;
+mod batch_rename;
 mod child_window_store;
 mod child_windows;
 mod eyedropper;
 mod file_select;
 mod first_person;
 mod icon_supply;
+mod interface_choice;
 pub mod key_route;
 mod modal_status;
 mod modal_transform;
@@ -121,7 +125,12 @@ mod painting;
 mod panels;
 mod pointer;
 mod popups;
+pub mod project_files;
+pub mod repeated_operations;
+pub mod save_prompt;
 mod screen_targets;
+mod session_dialogs;
+pub mod session_recovery;
 mod shelf_popover;
 mod shortcut_capture;
 mod tool_modals;
@@ -130,9 +139,10 @@ mod twin_digest_replies;
 mod twin_regions;
 mod twin_steps;
 mod viewports;
+pub mod window_commands;
 
 use child_window_store::ChildWindows;
-use icon_supply::supply_icons;
+use icon_supply::{SuppliedIcons, supply_icons};
 
 const GIZMO_REACH_POINTS: f32 = 10.0;
 const ESCAPE_KEY: &str = "escape";
@@ -148,7 +158,7 @@ pub struct InterfaceSession {
     popups_drawn_over: bool,
     opened_at: Instant,
     pixels_per_point: f32,
-    supplied_icons: BTreeSet<String>,
+    supplied_icons: SuppliedIcons,
     atlas: GlyphAtlas,
     cursor: CursorShape,
     hides_cursor: bool,
@@ -161,11 +171,12 @@ pub struct InterfaceSession {
     region_gesture: Option<RegionGesture>,
     waiting_region_operation: Option<PressedOperation>,
     splash_popup: Option<PopupId>,
+    dialogs: SessionDialogs,
     last_key_route: Option<key_route::KeyRoute>,
     gizmo_drag: Option<u32>,
     next_gizmo_gesture: u64,
     panel: Option<ScreenEntry>,
-    panel_icons: BTreeSet<String>,
+    panel_icons: SuppliedIcons,
     panel_wanted: Option<ScreenEditor>,
     child_windows: ChildWindows,
     views_animating: bool,
@@ -174,8 +185,10 @@ pub struct InterfaceSession {
     sculpt_stroke: Option<u32>,
     user_state: UserState,
     preferences_state: PreferencesState,
+    interface_style: InterfaceStyle,
     areas_asked: bool,
     areas_refreshed_through: u64,
+    recovery: SessionRecovery,
 }
 
 impl InterfaceSession {
@@ -211,7 +224,7 @@ impl InterfaceSession {
             cursor: CursorShape::Arrow,
             hides_cursor: false,
             pixels_per_point,
-            supplied_icons: BTreeSet::new(),
+            supplied_icons: SuppliedIcons::default(),
             popups: PopupStack::new(),
             popup_openers: PopupOpeners::default(),
             eyedropper: None,
@@ -227,11 +240,12 @@ impl InterfaceSession {
             region_gesture: None,
             waiting_region_operation: None,
             splash_popup: None,
+            dialogs: SessionDialogs::default(),
             last_key_route: None,
             gizmo_drag: None,
             next_gizmo_gesture: 1,
             panel: None,
-            panel_icons: BTreeSet::new(),
+            panel_icons: SuppliedIcons::default(),
             panel_wanted: None,
             child_windows: ChildWindows::default(),
             views_animating: false,
@@ -240,8 +254,10 @@ impl InterfaceSession {
             sculpt_stroke: None,
             user_state: read_default_user_state(),
             preferences_state,
+            interface_style: InterfaceStyle::default(),
             areas_asked: true,
             areas_refreshed_through: 0,
+            recovery: SessionRecovery::off(),
         })
     }
 
@@ -347,6 +363,10 @@ impl InterfaceSession {
             let reply = self.popups.respond(&PopupEvent::Region(event.clone()), self.seconds(), &mut self.atlas);
 
             self.dismissed_popup_openers(&reply);
+
+            if self.answered_dialog(&reply) {
+                return true;
+            }
 
             let splash_picks: Vec<PressedOperation> = reply
                 .choices
@@ -466,6 +486,10 @@ impl InterfaceSession {
 
         if operation.operator() == Some(OperatorId::WM_SPLASH) {
             return self.open_splash();
+        }
+
+        if let Some(ran) = self.ran_session_operator(operation) {
+            return ran;
         }
 
         if self.started_eyedropper(operation) {
@@ -618,9 +642,11 @@ impl InterfaceSession {
             .map(|shown| shown.content)
             .unwrap_or(bounds);
         let _control_id = PressedOperation::Menu { menu: menu.to_owned() }.control_id();
-        let Some(spec) = reference_menu_popup_spec(menu, anchor, bounds, false) else {
+        let Some(mut spec) = reference_menu_popup_spec(menu, anchor, bounds, false) else {
             return false;
         };
+
+        list_recent_files(&mut spec, &self.user_state.recent_files);
 
         self.popups.open(spec, &mut self.atlas).is_ok()
     }
@@ -803,6 +829,9 @@ impl InterfaceSession {
     pub fn advance(&mut self, elapsed_seconds: f32) -> bool {
         let views_moved = self.advanced_views();
         let jobs_advanced = self.melyth.engine.advance_jobs();
+
+        self.auto_saved_when_due(Instant::now());
+
         let published = self.melyth.delivered_published_keys();
 
         advanced_screen(&mut self.melyth, &mut self.entry, elapsed_seconds);

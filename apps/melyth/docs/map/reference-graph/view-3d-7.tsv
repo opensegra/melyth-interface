@@ -1,468 +1,468 @@
 layer	from	edge	to	where
-widget	property:ob.data.use_mirror_topology	resolves-to	property:Mesh.use_mirror_topology	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1466
-widget	property:ob.data.use_mirror_x	resolves-to	property:Armature.use_mirror_x	blender/scripts/startup/bl_ui/space_view3d.py:169
-widget	property:ob.data.use_mirror_x	resolves-to	property:Armature.use_mirror_x	blender/scripts/startup/bl_ui/space_view3d.py:192
-widget	property:ob.data.use_mirror_x	resolves-to	property:Armature.use_mirror_x	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1464
-widget	property:ob.data.use_mirror_x	resolves-to	property:Curves.use_mirror_x	blender/scripts/startup/bl_ui/space_view3d.py:169
-widget	property:ob.data.use_mirror_x	resolves-to	property:Curves.use_mirror_x	blender/scripts/startup/bl_ui/space_view3d.py:192
-widget	property:ob.data.use_mirror_x	resolves-to	property:Curves.use_mirror_x	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1464
-widget	property:ob.data.use_mirror_x	resolves-to	property:ImageTexture.use_mirror_x	blender/scripts/startup/bl_ui/space_view3d.py:169
-widget	property:ob.data.use_mirror_x	resolves-to	property:ImageTexture.use_mirror_x	blender/scripts/startup/bl_ui/space_view3d.py:192
-widget	property:ob.data.use_mirror_x	resolves-to	property:ImageTexture.use_mirror_x	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1464
-widget	property:ob.data.use_mirror_x	resolves-to	property:Mesh.use_mirror_x	blender/scripts/startup/bl_ui/space_view3d.py:169
-widget	property:ob.data.use_mirror_x	resolves-to	property:Mesh.use_mirror_x	blender/scripts/startup/bl_ui/space_view3d.py:192
-widget	property:ob.data.use_mirror_x	resolves-to	property:Mesh.use_mirror_x	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1464
-widget	property:ob.data.use_mirror_y	resolves-to	property:Curves.use_mirror_y	blender/scripts/startup/bl_ui/space_view3d.py:193
-widget	property:ob.data.use_mirror_y	resolves-to	property:ImageTexture.use_mirror_y	blender/scripts/startup/bl_ui/space_view3d.py:193
-widget	property:ob.data.use_mirror_y	resolves-to	property:Mesh.use_mirror_y	blender/scripts/startup/bl_ui/space_view3d.py:193
-widget	property:ob.data.use_mirror_z	resolves-to	property:Curves.use_mirror_z	blender/scripts/startup/bl_ui/space_view3d.py:194
-widget	property:ob.data.use_mirror_z	resolves-to	property:Mesh.use_mirror_z	blender/scripts/startup/bl_ui/space_view3d.py:194
-widget	property:ob.data.use_sculpt_collision	resolves-to	property:Curves.use_sculpt_collision	blender/scripts/startup/bl_ui/space_view3d.py:197
-widget	property:ob.pose.use_mirror_x	resolves-to	property:Pose.use_mirror_x	blender/scripts/startup/bl_ui/space_view3d.py:173
-widget	property:ob.use_mesh_mirror_x	resolves-to	property:Object.use_mesh_mirror_x	blender/scripts/startup/bl_ui/space_view3d.py:178
-widget	property:ob.use_mesh_mirror_y	resolves-to	property:Object.use_mesh_mirror_y	blender/scripts/startup/bl_ui/space_view3d.py:179
-widget	property:ob.use_mesh_mirror_z	resolves-to	property:Object.use_mesh_mirror_z	blender/scripts/startup/bl_ui/space_view3d.py:180
-widget	property:orient_slot.type	resolves-to	property:TransformOrientationSlot.type	blender/scripts/startup/bl_ui/space_view3d.py:725
-widget	property:orient_slot.type	resolves-to	property:TransformOrientationSlot.type	blender/scripts/startup/bl_ui/space_view3d.py:7924
-widget	property:orientation.name	resolves-to	property:TransformOrientation.name	blender/scripts/startup/bl_ui/space_view3d.py:7929
-widget	property:overlay.bone_wire_alpha	resolves-to	property:View3DOverlay.bone_wire_alpha	blender/scripts/startup/bl_ui/space_view3d.py:7685
-widget	property:overlay.display_handle	resolves-to	property:View3DOverlay.display_handle	blender/scripts/startup/bl_ui/space_view3d.py:7532
-widget	property:overlay.display_handle	resolves-to	property:View3DOverlay.display_handle	blender/scripts/startup/bl_ui/space_view3d.py:7562
-widget	property:overlay.display_handle	resolves-to	property:View3DOverlay.display_handle	blender/scripts/startup/bl_ui/space_view3d.py:8076
-widget	property:overlay.fade_inactive_alpha	resolves-to	property:View3DOverlay.fade_inactive_alpha	blender/scripts/startup/bl_ui/space_view3d.py:7219
-widget	property:overlay.gpencil_fade_layer	resolves-to	property:View3DOverlay.gpencil_fade_layer	blender/scripts/startup/bl_ui/space_view3d.py:8060
-widget	property:overlay.gpencil_fade_objects	resolves-to	property:View3DOverlay.gpencil_fade_objects	blender/scripts/startup/bl_ui/space_view3d.py:8066
-widget	property:overlay.gpencil_grid_color	resolves-to	property:View3DOverlay.gpencil_grid_color	blender/scripts/startup/bl_ui/space_view3d.py:8122
-widget	property:overlay.gpencil_grid_offset	resolves-to	property:View3DOverlay.gpencil_grid_offset	blender/scripts/startup/bl_ui/space_view3d.py:8128
-widget	property:overlay.gpencil_grid_opacity	resolves-to	property:View3DOverlay.gpencil_grid_opacity	blender/scripts/startup/bl_ui/space_view3d.py:8115
-widget	property:overlay.gpencil_grid_scale	resolves-to	property:View3DOverlay.gpencil_grid_scale	blender/scripts/startup/bl_ui/space_view3d.py:8126
-widget	property:overlay.gpencil_grid_subdivisions	resolves-to	property:View3DOverlay.gpencil_grid_subdivisions	blender/scripts/startup/bl_ui/space_view3d.py:8120
-widget	property:overlay.gpencil_vertex_paint_opacity	resolves-to	property:View3DOverlay.gpencil_vertex_paint_opacity	blender/scripts/startup/bl_ui/space_view3d.py:8090
-widget	property:overlay.grid_scale	resolves-to	property:View3DOverlay.grid_scale	blender/scripts/startup/bl_ui/space_view3d.py:7084
-widget	property:overlay.grid_subdivisions	resolves-to	property:View3DOverlay.grid_subdivisions	blender/scripts/startup/bl_ui/space_view3d.py:7087
-widget	property:overlay.normals_constant_screen_size	resolves-to	property:View3DOverlay.normals_constant_screen_size	blender/scripts/startup/bl_ui/space_view3d.py:7479
-widget	property:overlay.normals_length	resolves-to	property:View3DOverlay.normals_length	blender/scripts/startup/bl_ui/space_view3d.py:7481
-widget	property:overlay.normals_length	resolves-to	property:View3DOverlay.normals_length	blender/scripts/startup/bl_ui/space_view3d.py:7538
-widget	property:overlay.retopology_offset	resolves-to	property:View3DOverlay.retopology_offset	blender/scripts/startup/bl_ui/space_view3d.py:7370
-widget	property:overlay.sculpt_curves_cage_opacity	resolves-to	property:View3DOverlay.sculpt_curves_cage_opacity	blender/scripts/startup/bl_ui/space_view3d.py:7630
-widget	property:overlay.sculpt_mode_face_sets_opacity	resolves-to	property:View3DOverlay.sculpt_mode_face_sets_opacity	blender/scripts/startup/bl_ui/space_view3d.py:7595
-widget	property:overlay.sculpt_mode_mask_opacity	resolves-to	property:View3DOverlay.sculpt_mode_mask_opacity	blender/scripts/startup/bl_ui/space_view3d.py:7589
-widget	property:overlay.sculpt_mode_mask_opacity	resolves-to	property:View3DOverlay.sculpt_mode_mask_opacity	blender/scripts/startup/bl_ui/space_view3d.py:7623
-widget	property:overlay.show_annotation	resolves-to	property:View3DOverlay.show_annotation	blender/scripts/startup/bl_ui/space_view3d.py:7102
-widget	property:overlay.show_axis_x	resolves-to	property:View3DOverlay.show_axis_x	blender/scripts/startup/bl_ui/space_view3d.py:7094
-widget	property:overlay.show_axis_y	resolves-to	property:View3DOverlay.show_axis_y	blender/scripts/startup/bl_ui/space_view3d.py:7095
-widget	property:overlay.show_axis_z	resolves-to	property:View3DOverlay.show_axis_z	blender/scripts/startup/bl_ui/space_view3d.py:7096
-widget	property:overlay.show_bones	resolves-to	property:View3DOverlay.show_bones	blender/scripts/startup/bl_ui/space_view3d.py:7161
-widget	property:overlay.show_camera_guides	resolves-to	property:View3DOverlay.show_camera_guides	blender/scripts/startup/bl_ui/space_view3d.py:7105
-widget	property:overlay.show_cursor	resolves-to	property:View3DOverlay.show_cursor	blender/scripts/startup/bl_ui/space_view3d.py:7101
-widget	property:overlay.show_curve_normals	resolves-to	property:View3DOverlay.show_curve_normals	blender/scripts/startup/bl_ui/space_view3d.py:7535
-widget	property:overlay.show_edge_bevel_weight	resolves-to	property:View3DOverlay.show_edge_bevel_weight	blender/scripts/startup/bl_ui/space_view3d.py:7319
-widget	property:overlay.show_edge_crease	resolves-to	property:View3DOverlay.show_edge_crease	blender/scripts/startup/bl_ui/space_view3d.py:7320
-widget	property:overlay.show_edge_seams	resolves-to	property:View3DOverlay.show_edge_seams	blender/scripts/startup/bl_ui/space_view3d.py:7321
-widget	property:overlay.show_edge_sharp	resolves-to	property:View3DOverlay.show_edge_sharp	blender/scripts/startup/bl_ui/space_view3d.py:7322
-widget	property:overlay.show_extra_edge_angle	resolves-to	property:View3DOverlay.show_extra_edge_angle	blender/scripts/startup/bl_ui/space_view3d.py:7444
-widget	property:overlay.show_extra_edge_length	resolves-to	property:View3DOverlay.show_extra_edge_length	blender/scripts/startup/bl_ui/space_view3d.py:7443
-widget	property:overlay.show_extra_face_angle	resolves-to	property:View3DOverlay.show_extra_face_angle	blender/scripts/startup/bl_ui/space_view3d.py:7448
-widget	property:overlay.show_extra_face_area	resolves-to	property:View3DOverlay.show_extra_face_area	blender/scripts/startup/bl_ui/space_view3d.py:7447
-widget	property:overlay.show_extra_indices	resolves-to	property:View3DOverlay.show_extra_indices	blender/scripts/startup/bl_ui/space_view3d.py:7340
-widget	property:overlay.show_extras	resolves-to	property:View3DOverlay.show_extras	blender/scripts/startup/bl_ui/space_view3d.py:7153
-widget	property:overlay.show_face_center	resolves-to	property:View3DOverlay.show_face_center	blender/scripts/startup/bl_ui/space_view3d.py:7338
-widget	property:overlay.show_face_normals	resolves-to	property:View3DOverlay.show_face_normals	blender/scripts/startup/bl_ui/space_view3d.py:7474
-widget	property:overlay.show_face_orientation	resolves-to	property:View3DOverlay.show_face_orientation	blender/scripts/startup/bl_ui/space_view3d.py:7224
-widget	property:overlay.show_faces	resolves-to	property:View3DOverlay.show_faces	blender/scripts/startup/bl_ui/space_view3d.py:7335
-widget	property:overlay.show_fade_inactive	resolves-to	property:View3DOverlay.show_fade_inactive	blender/scripts/startup/bl_ui/space_view3d.py:7216
-widget	property:overlay.show_floor	resolves-to	property:View3DOverlay.show_floor	blender/scripts/startup/bl_ui/space_view3d.py:7076
-widget	property:overlay.show_freestyle_edge_marks	resolves-to	property:View3DOverlay.show_freestyle_edge_marks	blender/scripts/startup/bl_ui/space_view3d.py:7507
-widget	property:overlay.show_freestyle_face_marks	resolves-to	property:View3DOverlay.show_freestyle_face_marks	blender/scripts/startup/bl_ui/space_view3d.py:7508
-widget	property:overlay.show_light_colors	resolves-to	property:View3DOverlay.show_light_colors	blender/scripts/startup/bl_ui/space_view3d.py:7156
-widget	property:overlay.show_look_dev	resolves-to	property:View3DOverlay.show_look_dev	blender/scripts/startup/bl_ui/space_view3d.py:7110
-widget	property:overlay.show_motion_paths	resolves-to	property:View3DOverlay.show_motion_paths	blender/scripts/startup/bl_ui/space_view3d.py:7162
-widget	property:overlay.show_object_origins	resolves-to	property:View3DOverlay.show_object_origins	blender/scripts/startup/bl_ui/space_view3d.py:7178
-widget	property:overlay.show_object_origins_all	resolves-to	property:View3DOverlay.show_object_origins_all	blender/scripts/startup/bl_ui/space_view3d.py:7181
-widget	property:overlay.show_ortho_grid	resolves-to	property:View3DOverlay.show_ortho_grid	blender/scripts/startup/bl_ui/space_view3d.py:7070
-widget	property:overlay.show_outline_selected	resolves-to	property:View3DOverlay.show_outline_selected	blender/scripts/startup/bl_ui/space_view3d.py:7158
-widget	property:overlay.show_overlays	resolves-to	property:View3DOverlay.show_overlays	blender/scripts/startup/bl_ui/space_view3d.py:1065
-widget	property:overlay.show_paint_wire	resolves-to	property:View3DOverlay.show_paint_wire	blender/scripts/startup/bl_ui/space_view3d.py:7731
-widget	property:overlay.show_paint_wire	resolves-to	property:View3DOverlay.show_paint_wire	blender/scripts/startup/bl_ui/space_view3d.py:7763
-widget	property:overlay.show_performance	resolves-to	property:View3DOverlay.show_performance	blender/scripts/startup/bl_ui/space_view3d.py:7131
-widget	property:overlay.show_relationship_lines	resolves-to	property:View3DOverlay.show_relationship_lines	blender/scripts/startup/bl_ui/space_view3d.py:7157
-widget	property:overlay.show_retopology	resolves-to	property:View3DOverlay.show_retopology	blender/scripts/startup/bl_ui/space_view3d.py:7367
-widget	property:overlay.show_sculpt_curves_cage	resolves-to	property:View3DOverlay.show_sculpt_curves_cage	blender/scripts/startup/bl_ui/space_view3d.py:7627
-widget	property:overlay.show_sculpt_face_sets	resolves-to	property:View3DOverlay.show_sculpt_face_sets	blender/scripts/startup/bl_ui/space_view3d.py:7592
-widget	property:overlay.show_sculpt_mask	resolves-to	property:View3DOverlay.show_sculpt_mask	blender/scripts/startup/bl_ui/space_view3d.py:7586
-widget	property:overlay.show_split_normals	resolves-to	property:View3DOverlay.show_split_normals	blender/scripts/startup/bl_ui/space_view3d.py:7473
-widget	property:overlay.show_stats	resolves-to	property:View3DOverlay.show_stats	blender/scripts/startup/bl_ui/space_view3d.py:7128
-widget	property:overlay.show_statvis	resolves-to	property:View3DOverlay.show_statvis	blender/scripts/startup/bl_ui/space_view3d.py:7388
-widget	property:overlay.show_text	resolves-to	property:View3DOverlay.show_text	blender/scripts/startup/bl_ui/space_view3d.py:7127
-widget	property:overlay.show_vertex_normals	resolves-to	property:View3DOverlay.show_vertex_normals	blender/scripts/startup/bl_ui/space_view3d.py:7472
-widget	property:overlay.show_viewer_attribute	resolves-to	property:View3DOverlay.show_viewer_attribute	blender/scripts/startup/bl_ui/space_view3d.py:7246
-widget	property:overlay.show_viewer_text	resolves-to	property:View3DOverlay.show_viewer_text	blender/scripts/startup/bl_ui/space_view3d.py:7253
-widget	property:overlay.show_weight	resolves-to	property:View3DOverlay.show_weight	blender/scripts/startup/bl_ui/space_view3d.py:7372
-widget	property:overlay.show_wireframes	resolves-to	property:View3DOverlay.show_wireframes	blender/scripts/startup/bl_ui/space_view3d.py:7202
-widget	property:overlay.show_wpaint_contours	resolves-to	property:View3DOverlay.show_wpaint_contours	blender/scripts/startup/bl_ui/space_view3d.py:7762
-widget	property:overlay.show_xray_bone	resolves-to	property:View3DOverlay.show_xray_bone	blender/scripts/startup/bl_ui/space_view3d.py:7676
-widget	property:overlay.show_xray_bone	resolves-to	property:View3DOverlay.show_xray_bone	blender/scripts/startup/bl_ui/space_view3d.py:7682
-widget	property:overlay.texture_paint_mode_opacity	resolves-to	property:View3DOverlay.texture_paint_mode_opacity	blender/scripts/startup/bl_ui/space_view3d.py:7707
-widget	property:overlay.use_debug_freeze_view_culling	resolves-to	property:View3DOverlay.use_debug_freeze_view_culling	blender/scripts/startup/bl_ui/space_view3d.py:9196
-widget	property:overlay.use_gpencil_canvas_xray	resolves-to	property:View3DOverlay.use_gpencil_canvas_xray	blender/scripts/startup/bl_ui/space_view3d.py:8116
-widget	property:overlay.use_gpencil_edit_lines	resolves-to	property:View3DOverlay.use_gpencil_edit_lines	blender/scripts/startup/bl_ui/space_view3d.py:8072
-widget	property:overlay.use_gpencil_fade_gp_objects	resolves-to	property:View3DOverlay.use_gpencil_fade_gp_objects	blender/scripts/startup/bl_ui/space_view3d.py:8067
-widget	property:overlay.use_gpencil_fade_layers	resolves-to	property:View3DOverlay.use_gpencil_fade_layers	blender/scripts/startup/bl_ui/space_view3d.py:8057
-widget	property:overlay.use_gpencil_fade_objects	resolves-to	property:View3DOverlay.use_gpencil_fade_objects	blender/scripts/startup/bl_ui/space_view3d.py:8063
-widget	property:overlay.use_gpencil_grid	resolves-to	property:View3DOverlay.use_gpencil_grid	blender/scripts/startup/bl_ui/space_view3d.py:8113
-widget	property:overlay.use_gpencil_multiedit_line_only	resolves-to	property:View3DOverlay.use_gpencil_multiedit_line_only	blender/scripts/startup/bl_ui/space_view3d.py:8074
-widget	property:overlay.use_gpencil_onion_skin	resolves-to	property:View3DOverlay.use_gpencil_onion_skin	blender/scripts/startup/bl_ui/space_view3d.py:8050
-widget	property:overlay.use_gpencil_onion_skin_active_object	resolves-to	property:View3DOverlay.use_gpencil_onion_skin_active_object	blender/scripts/startup/bl_ui/space_view3d.py:8053
-widget	property:overlay.use_gpencil_show_directions	resolves-to	property:View3DOverlay.use_gpencil_show_directions	blender/scripts/startup/bl_ui/space_view3d.py:8081
-widget	property:overlay.use_gpencil_show_material_name	resolves-to	property:View3DOverlay.use_gpencil_show_material_name	blender/scripts/startup/bl_ui/space_view3d.py:8083
-widget	property:overlay.use_normals_constant_screen_size	resolves-to	property:View3DOverlay.use_normals_constant_screen_size	blender/scripts/startup/bl_ui/space_view3d.py:7483
-widget	property:overlay.vertex_paint_mode_opacity	resolves-to	property:View3DOverlay.vertex_paint_mode_opacity	blender/scripts/startup/bl_ui/space_view3d.py:7730
-widget	property:overlay.viewer_attribute_opacity	resolves-to	property:View3DOverlay.viewer_attribute_opacity	blender/scripts/startup/bl_ui/space_view3d.py:7249
-widget	property:overlay.weight_paint_mode_opacity	resolves-to	property:View3DOverlay.weight_paint_mode_opacity	blender/scripts/startup/bl_ui/space_view3d.py:7756
-widget	property:overlay.wireframe_opacity	resolves-to	property:View3DOverlay.wireframe_opacity	blender/scripts/startup/bl_ui/space_view3d.py:7206
-widget	property:overlay.wireframe_threshold	resolves-to	property:View3DOverlay.wireframe_threshold	blender/scripts/startup/bl_ui/space_view3d.py:7205
-widget	property:overlay.xray_alpha_bone	resolves-to	property:View3DOverlay.xray_alpha_bone	blender/scripts/startup/bl_ui/space_view3d.py:7679
-widget	property:paint.show_jitter_curve	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_view3d_toolbar.py:2146 paint.show_jitter_curve	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:2146
-widget	property:pe.display_step	resolves-to	property:ParticleEdit.display_step	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1509
-widget	property:pe.fade_frames	resolves-to	property:ParticleEdit.fade_frames	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1521
-widget	property:pe.shape_object	resolves-to	property:ParticleEdit.shape_object	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1489
-widget	property:pe.show_particles	resolves-to	property:ParticleEdit.show_particles	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1511
-widget	property:pe.show_particles	resolves-to	property:ParticleEdit.show_particles	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1514
-widget	property:pe.type	resolves-to	property:ParticleEdit.type	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1428
-widget	property:pe.use_auto_velocity	resolves-to	property:ParticleEdit.use_auto_velocity	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1460
-widget	property:pe.use_fade_time	resolves-to	property:ParticleEdit.use_fade_time	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1518
-widget	property:pe.use_preserve_length	resolves-to	property:ParticleEdit.use_preserve_length	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1470
-widget	property:pe.use_preserve_root	resolves-to	property:ParticleEdit.use_preserve_root	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1471
-widget	property:pose.use_auto_ik	resolves-to	property:Pose.use_auto_ik	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:226
-widget	property:pose.use_mirror_relative	resolves-to	property:Pose.use_mirror_relative	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:230
-widget	property:pose.use_mirror_x	resolves-to	property:Pose.use_mirror_x	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:227
-widget	property:prefs.view.asset_access	resolves-to	property:PreferencesView.asset_access	blender/scripts/startup/bl_ui/asset_shelf.py:49
-widget	property:prop_owner.color	resolves-to	property:Brush.color	blender/scripts/startup/bl_ui/space_view3d.py:8685
-widget	property:prop_owner.color	resolves-to	property:UnifiedPaintSettings.color	blender/scripts/startup/bl_ui/space_view3d.py:8685
-widget	property:region.lock_rotation	resolves-to	property:RegionView3D.lock_rotation	blender/scripts/startup/bl_ui/space_view3d.py:8150
-widget	property:region.show_sync_view	resolves-to	property:RegionView3D.show_sync_view	blender/scripts/startup/bl_ui/space_view3d.py:8153
-widget	property:region.use_box_clip	resolves-to	property:RegionView3D.use_box_clip	blender/scripts/startup/bl_ui/space_view3d.py:8156
-widget	property:scene.display.light_direction	resolves-to	property:SceneDisplay.light_direction	blender/scripts/startup/bl_ui/space_view3d.py:6875
-widget	property:scene.display.matcap_ssao_attenuation	resolves-to	property:SceneDisplay.matcap_ssao_attenuation	blender/scripts/startup/bl_ui/space_view3d.py:6893
-widget	property:scene.display.matcap_ssao_distance	resolves-to	property:SceneDisplay.matcap_ssao_distance	blender/scripts/startup/bl_ui/space_view3d.py:6892
-widget	property:scene.display.matcap_ssao_samples	resolves-to	property:SceneDisplay.matcap_ssao_samples	blender/scripts/startup/bl_ui/space_view3d.py:6891
-widget	property:scene.display.shadow_focus	resolves-to	property:SceneDisplay.shadow_focus	blender/scripts/startup/bl_ui/space_view3d.py:6877
-widget	property:scene.display.shadow_shift	resolves-to	property:SceneDisplay.shadow_shift	blender/scripts/startup/bl_ui/space_view3d.py:6876
-widget	property:scene.tool_settings.anim_fix_to_cam_use_loc	resolves-to	property:ToolSettings.anim_fix_to_cam_use_loc	blender/scripts/startup/bl_ui/space_view3d_sidebar.py:69
-widget	property:scene.tool_settings.anim_fix_to_cam_use_rot	resolves-to	property:ToolSettings.anim_fix_to_cam_use_rot	blender/scripts/startup/bl_ui/space_view3d_sidebar.py:70
-widget	property:scene.tool_settings.anim_fix_to_cam_use_scale	resolves-to	property:ToolSettings.anim_fix_to_cam_use_scale	blender/scripts/startup/bl_ui/space_view3d_sidebar.py:71
-widget	property:scene.tool_settings.anim_mirror_object	resolves-to	property:ToolSettings.anim_mirror_object	blender/scripts/startup/bl_ui/space_view3d_sidebar.py:104
-widget	property:scene.tool_settings.anim_relative_object	resolves-to	property:ToolSettings.anim_relative_object	blender/scripts/startup/bl_ui/space_view3d_sidebar.py:150
-widget	property:scene.transform_orientation_slots[1].type	resolves-to	property:TransformOrientationSlot.type	blender/scripts/startup/bl_ui/space_view3d.py:7014
-widget	property:sculpt.constant_detail_resolution	resolves-to	property:Sculpt.constant_detail_resolution	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:984
-widget	property:sculpt.detail_percent	resolves-to	property:Sculpt.detail_percent	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:988
-widget	property:sculpt.detail_refine_method	resolves-to	property:Sculpt.detail_refine_method	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:991
-widget	property:sculpt.detail_size	resolves-to	property:Sculpt.detail_size	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:990
-widget	property:sculpt.detail_type_method	resolves-to	property:Sculpt.detail_type_method	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:992
-widget	property:sculpt.gravity	resolves-to	property:Sculpt.gravity	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1073
-widget	property:sculpt.gravity_object	resolves-to	property:Sculpt.gravity_object	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1074
-widget	property:sculpt.lock_x	resolves-to	property:Sculpt.lock_x	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1106
-widget	property:sculpt.lock_y	resolves-to	property:Sculpt.lock_y	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1107
-widget	property:sculpt.lock_z	resolves-to	property:Sculpt.lock_z	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1108
-widget	property:sculpt.show_bvh_nodes	resolves-to	property:Paint.show_bvh_nodes	blender/scripts/startup/bl_ui/space_view3d.py:7600
-widget	property:sculpt.show_low_resolution	resolves-to	property:Paint.show_low_resolution	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1048
-widget	property:sculpt.symmetrize_direction	resolves-to	property:Sculpt.symmetrize_direction	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1122
-widget	property:sculpt.tile_offset	resolves-to	property:Paint.tile_offset	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1117
-widget	property:sculpt.tile_x	resolves-to	property:Paint.tile_x	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1111
-widget	property:sculpt.tile_y	resolves-to	property:Paint.tile_y	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1112
-widget	property:sculpt.tile_z	resolves-to	property:Paint.tile_z	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1113
-widget	property:sculpt.use_deform_only	resolves-to	property:Sculpt.use_deform_only	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1050
-widget	property:sculpt.use_sculpt_delay_updates	resolves-to	property:Paint.use_sculpt_delay_updates	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1049
-widget	property:sculpt.use_symmetry_feather	resolves-to	property:Paint.use_symmetry_feather	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1115
-widget	property:settings.angle	resolves-to	property:GPencilSculptGuide.angle	blender/scripts/startup/bl_ui/space_view3d.py:7995
-widget	property:settings.angle_snap	resolves-to	property:GPencilSculptGuide.angle_snap	blender/scripts/startup/bl_ui/space_view3d.py:8002
-widget	property:settings.boundary_edges_propagation_steps	resolves-to	property:MeshAutomaskingSettings.boundary_edges_propagation_steps	blender/scripts/startup/bl_ui/space_view3d.py:8922
-widget	property:settings.cavity_blur_steps	resolves-to	property:MeshAutomaskingSettings.cavity_blur_steps	blender/scripts/startup/bl_ui/space_view3d.py:8941
-widget	property:settings.cavity_factor	resolves-to	property:MeshAutomaskingSettings.cavity_factor	blender/scripts/startup/bl_ui/space_view3d.py:8940
-widget	property:settings.color_mode	resolves-to	property:GpPaint.color_mode	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:2234
-widget	property:settings.default_key_count	resolves-to	property:ParticleEdit.default_key_count	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:299
-widget	property:settings.emitter_distance	resolves-to	property:ParticleEdit.emitter_distance	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:315
-widget	property:settings.location	resolves-to	property:GPencilSculptGuide.location	blender/scripts/startup/bl_ui/space_view3d.py:8011
-widget	property:settings.reference_object	resolves-to	property:GPencilSculptGuide.reference_object	blender/scripts/startup/bl_ui/space_view3d.py:8013
-widget	property:settings.reference_point	resolves-to	property:GPencilSculptGuide.reference_point	blender/scripts/startup/bl_ui/space_view3d.py:8009
-widget	property:settings.spacing	resolves-to	property:GPencilSculptGuide.spacing	blender/scripts/startup/bl_ui/space_view3d.py:8004
-widget	property:settings.start_normal_falloff	resolves-to	property:MeshAutomaskingSettings.start_normal_falloff	blender/scripts/startup/bl_ui/space_view3d.py:8967
-widget	property:settings.start_normal_limit	resolves-to	property:MeshAutomaskingSettings.start_normal_limit	blender/scripts/startup/bl_ui/space_view3d.py:8966
-widget	property:settings.type	resolves-to	property:GPencilSculptGuide.type	blender/scripts/startup/bl_ui/space_view3d.py:7992
-widget	property:settings.unified_paint_settings.size	resolves-to	property:UnifiedPaintSettings.size	blender/scripts/startup/bl_ui/space_view3d.py:8694
-widget	property:settings.use_automasking_boundary_edges	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:8906 settings.use_automasking_boundary_edges	blender/scripts/startup/bl_ui/space_view3d.py:8906
-widget	property:settings.use_automasking_boundary_face_sets	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:8914 settings.use_automasking_boundary_face_sets	blender/scripts/startup/bl_ui/space_view3d.py:8914
-widget	property:settings.use_automasking_cavity	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:8928 settings.use_automasking_cavity	blender/scripts/startup/bl_ui/space_view3d.py:8928
-widget	property:settings.use_automasking_cavity_inverted	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:8936 settings.use_automasking_cavity_inverted	blender/scripts/startup/bl_ui/space_view3d.py:8936
-widget	property:settings.use_automasking_custom_cavity_curve	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:8944 settings.use_automasking_custom_cavity_curve	blender/scripts/startup/bl_ui/space_view3d.py:8944
-widget	property:settings.use_automasking_face_sets	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:8900 settings.use_automasking_face_sets	blender/scripts/startup/bl_ui/space_view3d.py:8900
-widget	property:settings.use_automasking_start_normal	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:8962 settings.use_automasking_start_normal	blender/scripts/startup/bl_ui/space_view3d.py:8962
-widget	property:settings.use_automasking_topology	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:8899 settings.use_automasking_topology	blender/scripts/startup/bl_ui/space_view3d.py:8899
-widget	property:settings.use_automasking_view_normal	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:8952 settings.use_automasking_view_normal	blender/scripts/startup/bl_ui/space_view3d.py:8952
-widget	property:settings.use_automasking_view_occlusion	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:8955 settings.use_automasking_view_occlusion	blender/scripts/startup/bl_ui/space_view3d.py:8955
-widget	property:settings.use_default_interpolate	resolves-to	property:ParticleEdit.use_default_interpolate	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:297
-widget	property:settings.use_emitter_deflect	resolves-to	property:ParticleEdit.use_emitter_deflect	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:312
-widget	property:settings.use_guide	resolves-to	property:GPencilSculptGuide.use_guide	blender/scripts/startup/bl_ui/space_view3d.py:951
-widget	property:settings.use_multiframe_falloff	resolves-to	property:GPencilSculptSettings.use_multiframe_falloff	blender/scripts/startup/bl_ui/space_view3d.py:8368
-widget	property:settings.use_snapping	resolves-to	property:GPencilSculptGuide.use_snapping	blender/scripts/startup/bl_ui/space_view3d.py:7998
-widget	property:settings.view_normal_falloff	resolves-to	property:MeshAutomaskingSettings.view_normal_falloff	blender/scripts/startup/bl_ui/space_view3d.py:8959
-widget	property:settings.view_normal_limit	resolves-to	property:MeshAutomaskingSettings.view_normal_limit	blender/scripts/startup/bl_ui/space_view3d.py:8958
-widget	property:shading.cavity_ridge_factor	resolves-to	property:View3DShading.cavity_ridge_factor	blender/scripts/startup/bl_ui/space_view3d.py:6938
-widget	property:shading.cavity_type	resolves-to	property:View3DShading.cavity_type	blender/scripts/startup/bl_ui/space_view3d.py:6918
-widget	property:shading.cavity_valley_factor	resolves-to	property:View3DShading.cavity_valley_factor	blender/scripts/startup/bl_ui/space_view3d.py:6939
-widget	property:shading.curvature_ridge_factor	resolves-to	property:View3DShading.curvature_ridge_factor	blender/scripts/startup/bl_ui/space_view3d.py:6944
-widget	property:shading.curvature_valley_factor	resolves-to	property:View3DShading.curvature_valley_factor	blender/scripts/startup/bl_ui/space_view3d.py:6945
-widget	property:shading.light	resolves-to	property:View3DShading.light	blender/scripts/startup/bl_ui/space_view3d.py:6660
-widget	property:shading.object_outline_color	resolves-to	property:View3DShading.object_outline_color	blender/scripts/startup/bl_ui/space_view3d.py:6823
-widget	property:shading.render_pass	resolves-to	property:View3DShading.render_pass	blender/scripts/startup/bl_ui/space_view3d.py:6966
-widget	property:shading.shadow_intensity	resolves-to	property:View3DShading.shadow_intensity	blender/scripts/startup/bl_ui/space_view3d.py:6851
-widget	property:shading.show_backface_culling	resolves-to	property:View3DShading.show_backface_culling	blender/scripts/startup/bl_ui/space_view3d.py:6816
-widget	property:shading.show_cavity	resolves-to	property:View3DShading.show_cavity	blender/scripts/startup/bl_ui/space_view3d.py:6915
-widget	property:shading.show_object_outline	resolves-to	property:View3DShading.show_object_outline	blender/scripts/startup/bl_ui/space_view3d.py:6820
-widget	property:shading.show_shadows	resolves-to	property:View3DShading.show_shadows	blender/scripts/startup/bl_ui/space_view3d.py:6847
-widget	property:shading.show_specular_highlight	resolves-to	property:View3DShading.show_specular_highlight	blender/scripts/startup/bl_ui/space_view3d.py:6829
-widget	property:shading.show_xray	resolves-to	property:View3DShading.show_xray	blender/scripts/startup/bl_ui/space_view3d.py:6839
-widget	property:shading.show_xray_wireframe	resolves-to	property:View3DShading.show_xray_wireframe	blender/scripts/startup/bl_ui/space_view3d.py:6834
-widget	property:shading.studiolight_background_alpha	resolves-to	property:View3DShading.studiolight_background_alpha	blender/scripts/startup/bl_ui/space_view3d.py:6728
-widget	property:shading.studiolight_background_alpha	resolves-to	property:View3DShading.studiolight_background_alpha	blender/scripts/startup/bl_ui/space_view3d.py:6752
-widget	property:shading.studiolight_background_blur	resolves-to	property:View3DShading.studiolight_background_blur	blender/scripts/startup/bl_ui/space_view3d.py:6729
-widget	property:shading.studiolight_background_blur	resolves-to	property:View3DShading.studiolight_background_blur	blender/scripts/startup/bl_ui/space_view3d.py:6753
-widget	property:shading.studiolight_intensity	resolves-to	property:View3DShading.studiolight_intensity	blender/scripts/startup/bl_ui/space_view3d.py:6727
-widget	property:shading.studiolight_intensity	resolves-to	property:View3DShading.studiolight_intensity	blender/scripts/startup/bl_ui/space_view3d.py:6751
-widget	property:shading.studiolight_rotate_z	resolves-to	property:View3DShading.studiolight_rotate_z	blender/scripts/startup/bl_ui/space_view3d.py:6693
-widget	property:shading.studiolight_rotate_z	resolves-to	property:View3DShading.studiolight_rotate_z	blender/scripts/startup/bl_ui/space_view3d.py:6725
-widget	property:shading.studiolight_rotate_z	resolves-to	property:View3DShading.studiolight_rotate_z	blender/scripts/startup/bl_ui/space_view3d.py:6750
-widget	property:shading.type	resolves-to	property:View3DShading.type	blender/scripts/startup/bl_ui/space_view3d.py:1102
-widget	property:shading.use_compositor	resolves-to	property:View3DShading.use_compositor	blender/scripts/startup/bl_ui/space_view3d.py:6983
-widget	property:shading.use_dof	resolves-to	property:View3DShading.use_dof	blender/scripts/startup/bl_ui/space_view3d.py:6860
-widget	property:shading.use_scene_lights	resolves-to	property:View3DShading.use_scene_lights	blender/scripts/startup/bl_ui/space_view3d.py:6705
-widget	property:shading.use_scene_lights_render	resolves-to	property:View3DShading.use_scene_lights_render	blender/scripts/startup/bl_ui/space_view3d.py:6733
-widget	property:shading.use_scene_world	resolves-to	property:View3DShading.use_scene_world	blender/scripts/startup/bl_ui/space_view3d.py:6706
-widget	property:shading.use_scene_world_render	resolves-to	property:View3DShading.use_scene_world_render	blender/scripts/startup/bl_ui/space_view3d.py:6734
-widget	property:shading.use_studiolight_view_rotation	resolves-to	property:View3DShading.use_studiolight_view_rotation	blender/scripts/startup/bl_ui/space_view3d.py:6723
-widget	property:shading.use_world_space_lighting	resolves-to	property:View3DShading.use_world_space_lighting	blender/scripts/startup/bl_ui/space_view3d.py:6690
-widget	property:shading.wireframe_color_type	resolves-to	property:View3DShading.wireframe_color_type	blender/scripts/startup/bl_ui/space_view3d.py:6785
-widget	property:shading.xray_alpha	resolves-to	property:View3DShading.xray_alpha	blender/scripts/startup/bl_ui/space_view3d.py:6842
-widget	property:shading.xray_alpha_wireframe	resolves-to	property:View3DShading.xray_alpha_wireframe	blender/scripts/startup/bl_ui/space_view3d.py:6837
-widget	property:shelf.preview_size	resolves-to	unresolved:blender/scripts/startup/bl_ui/asset_shelf.py:24 shelf.preview_size	blender/scripts/startup/bl_ui/asset_shelf.py:24
-widget	property:shelf.show_names	resolves-to	unresolved:blender/scripts/startup/bl_ui/asset_shelf.py:25 shelf.show_names	blender/scripts/startup/bl_ui/asset_shelf.py:25
-widget	property:size_owner.size	resolves-to	property:Brush.size	blender/scripts/startup/bl_ui/space_view3d.py:8647
-widget	property:size_owner.size	resolves-to	property:UnifiedPaintSettings.size	blender/scripts/startup/bl_ui/space_view3d.py:8647
-widget	property:statvis.distort_max	resolves-to	property:MeshStatVis.distort_max	blender/scripts/startup/bl_ui/space_view3d.py:7413
-widget	property:statvis.distort_min	resolves-to	property:MeshStatVis.distort_min	blender/scripts/startup/bl_ui/space_view3d.py:7412
-widget	property:statvis.overhang_axis	resolves-to	property:MeshStatVis.overhang_axis	blender/scripts/startup/bl_ui/space_view3d.py:7402
-widget	property:statvis.overhang_max	resolves-to	property:MeshStatVis.overhang_max	blender/scripts/startup/bl_ui/space_view3d.py:7401
-widget	property:statvis.overhang_min	resolves-to	property:MeshStatVis.overhang_min	blender/scripts/startup/bl_ui/space_view3d.py:7400
-widget	property:statvis.sharp_max	resolves-to	property:MeshStatVis.sharp_max	blender/scripts/startup/bl_ui/space_view3d.py:7417
-widget	property:statvis.sharp_min	resolves-to	property:MeshStatVis.sharp_min	blender/scripts/startup/bl_ui/space_view3d.py:7416
-widget	property:statvis.thickness_max	resolves-to	property:MeshStatVis.thickness_max	blender/scripts/startup/bl_ui/space_view3d.py:7406
-widget	property:statvis.thickness_min	resolves-to	property:MeshStatVis.thickness_min	blender/scripts/startup/bl_ui/space_view3d.py:7405
-widget	property:statvis.thickness_samples	resolves-to	property:MeshStatVis.thickness_samples	blender/scripts/startup/bl_ui/space_view3d.py:7407
-widget	property:statvis.type	resolves-to	property:MeshStatVis.type	blender/scripts/startup/bl_ui/space_view3d.py:7395
-widget	property:strength_owner.strength	resolves-to	property:Brush.strength	blender/scripts/startup/bl_ui/space_view3d.py:8651
-widget	property:strength_owner.strength	resolves-to	property:Brush.strength	blender/scripts/startup/bl_ui/space_view3d.py:8701
-widget	property:strength_owner.strength	resolves-to	property:UnifiedPaintSettings.strength	blender/scripts/startup/bl_ui/space_view3d.py:8651
-widget	property:strength_owner.strength	resolves-to	property:UnifiedPaintSettings.strength	blender/scripts/startup/bl_ui/space_view3d.py:8701
-widget	property:system.use_studio_light_edit	resolves-to	property:PreferencesSystem.use_studio_light_edit	blender/scripts/startup/bl_ui/space_view3d.py:6675
-widget	property:tool_settings.attr	resolves-to	property:ToolSettings.use_proportional_edit	blender/scripts/startup/bl_ui/space_view3d.py:805
-widget	property:tool_settings.double_threshold	resolves-to	property:ToolSettings.double_threshold	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:179
-widget	property:tool_settings.gpencil_sculpt.lock_axis	resolves-to	property:GPencilSculptSettings.lock_axis	blender/scripts/startup/bl_ui/space_view3d.py:7976
-widget	property:tool_settings.gpencil_sculpt.lock_axis	resolves-to	property:GPencilSculptSettings.lock_axis	blender/scripts/startup/bl_ui/space_view3d.py:935
-widget	property:tool_settings.gpencil_sculpt.use_automasking_layer_active	resolves-to	property:GPencilSculptSettings.use_automasking_layer_active	blender/scripts/startup/bl_ui/space_view3d.py:8749
-widget	property:tool_settings.gpencil_sculpt.use_automasking_layer_stroke	resolves-to	property:GPencilSculptSettings.use_automasking_layer_stroke	blender/scripts/startup/bl_ui/space_view3d.py:8746
-widget	property:tool_settings.gpencil_sculpt.use_automasking_material_active	resolves-to	property:GPencilSculptSettings.use_automasking_material_active	blender/scripts/startup/bl_ui/space_view3d.py:8750
-widget	property:tool_settings.gpencil_sculpt.use_automasking_material_stroke	resolves-to	property:GPencilSculptSettings.use_automasking_material_stroke	blender/scripts/startup/bl_ui/space_view3d.py:8747
-widget	property:tool_settings.gpencil_sculpt.use_automasking_stroke	resolves-to	property:GPencilSculptSettings.use_automasking_stroke	blender/scripts/startup/bl_ui/space_view3d.py:8745
-widget	property:tool_settings.gpencil_stroke_placement_view3d	resolves-to	property:ToolSettings.gpencil_stroke_placement_view3d	blender/scripts/startup/bl_ui/space_view3d.py:7946
-widget	property:tool_settings.gpencil_stroke_placement_view3d	resolves-to	property:ToolSettings.gpencil_stroke_placement_view3d	blender/scripts/startup/bl_ui/space_view3d.py:926
-widget	property:tool_settings.gpencil_stroke_snap_mode	resolves-to	property:ToolSettings.gpencil_stroke_snap_mode	blender/scripts/startup/bl_ui/space_view3d.py:7960
-widget	property:tool_settings.gpencil_surface_offset	resolves-to	property:ToolSettings.gpencil_surface_offset	blender/scripts/startup/bl_ui/space_view3d.py:7952
-widget	property:tool_settings.particle_edit.select_mode	resolves-to	property:ParticleEdit.select_mode	blender/scripts/startup/bl_ui/space_view3d.py:861
-widget	property:tool_settings.proportional_distance	resolves-to	property:ToolSettings.proportional_distance	blender/scripts/startup/bl_ui/space_view3d.py:7905
-widget	property:tool_settings.proportional_edit_falloff	resolves-to	property:ToolSettings.proportional_edit_falloff	blender/scripts/startup/bl_ui/space_view3d.py:7904
-widget	property:tool_settings.proportional_edit_falloff	resolves-to	property:ToolSettings.proportional_edit_falloff	blender/scripts/startup/bl_ui/space_view3d.py:808
-widget	property:tool_settings.snap_angle_increment_3d	resolves-to	property:ToolSettings.snap_angle_increment_3d	blender/scripts/startup/bl_ui/space_view3d.py:7863
-widget	property:tool_settings.snap_angle_increment_3d	resolves-to	property:ToolSettings.snap_angle_increment_3d	blender/scripts/startup/bl_ui/space_view3d.py:7879
-widget	property:tool_settings.snap_angle_increment_3d_precision	resolves-to	property:ToolSettings.snap_angle_increment_3d_precision	blender/scripts/startup/bl_ui/space_view3d.py:7864
-widget	property:tool_settings.snap_elements_base	resolves-to	property:ToolSettings.snap_elements_base	blender/scripts/startup/bl_ui/space_view3d.py:7784
-widget	property:tool_settings.snap_elements_individual	resolves-to	property:ToolSettings.snap_elements_individual	blender/scripts/startup/bl_ui/space_view3d.py:7787
-widget	property:tool_settings.snap_face_nearest_steps	resolves-to	property:ToolSettings.snap_face_nearest_steps	blender/scripts/startup/bl_ui/space_view3d.py:7800
-widget	property:tool_settings.snap_target	resolves-to	property:ToolSettings.snap_target	blender/scripts/startup/bl_ui/space_view3d.py:7781
-widget	property:tool_settings.transform_pivot_point	resolves-to	property:ToolSettings.transform_pivot_point	blender/scripts/startup/bl_ui/space_view3d.py:734
-widget	property:tool_settings.use_auto_normalize	resolves-to	property:ToolSettings.use_auto_normalize	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1222
-widget	property:tool_settings.use_auto_normalize	resolves-to	property:ToolSettings.use_auto_normalize	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1612
-widget	property:tool_settings.use_edge_path_live_unwrap	resolves-to	property:ToolSettings.use_edge_path_live_unwrap	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:196
-widget	property:tool_settings.use_gpencil_automerge_strokes	resolves-to	property:ToolSettings.use_gpencil_automerge_strokes	blender/scripts/startup/bl_ui/space_view3d.py:257
-widget	property:tool_settings.use_gpencil_draw_additive	resolves-to	property:ToolSettings.use_gpencil_draw_additive	blender/scripts/startup/bl_ui/space_view3d.py:256
-widget	property:tool_settings.use_gpencil_draw_onback	resolves-to	property:ToolSettings.use_gpencil_draw_onback	blender/scripts/startup/bl_ui/space_view3d.py:259
-widget	property:tool_settings.use_gpencil_project_only_selected	resolves-to	property:ToolSettings.use_gpencil_project_only_selected	blender/scripts/startup/bl_ui/space_view3d.py:7954
-widget	property:tool_settings.use_gpencil_select_mask_point	resolves-to	property:ToolSettings.use_gpencil_select_mask_point	blender/scripts/startup/bl_ui/space_view3d.py:906
-widget	property:tool_settings.use_gpencil_select_mask_segment	resolves-to	property:ToolSettings.use_gpencil_select_mask_segment	blender/scripts/startup/bl_ui/space_view3d.py:908
-widget	property:tool_settings.use_gpencil_select_mask_stroke	resolves-to	property:ToolSettings.use_gpencil_select_mask_stroke	blender/scripts/startup/bl_ui/space_view3d.py:907
-widget	property:tool_settings.use_gpencil_vertex_select_mask_point	resolves-to	property:ToolSettings.use_gpencil_vertex_select_mask_point	blender/scripts/startup/bl_ui/space_view3d.py:912
-widget	property:tool_settings.use_gpencil_vertex_select_mask_segment	resolves-to	property:ToolSettings.use_gpencil_vertex_select_mask_segment	blender/scripts/startup/bl_ui/space_view3d.py:914
-widget	property:tool_settings.use_gpencil_vertex_select_mask_stroke	resolves-to	property:ToolSettings.use_gpencil_vertex_select_mask_stroke	blender/scripts/startup/bl_ui/space_view3d.py:913
-widget	property:tool_settings.use_gpencil_weight_data_add	resolves-to	property:ToolSettings.use_gpencil_weight_data_add	blender/scripts/startup/bl_ui/space_view3d.py:258
-widget	property:tool_settings.use_grease_pencil_multi_frame_editing	resolves-to	property:ToolSettings.use_grease_pencil_multi_frame_editing	blender/scripts/startup/bl_ui/space_view3d.py:240
-widget	property:tool_settings.use_lock_relative	resolves-to	property:ToolSettings.use_lock_relative	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1223
-widget	property:tool_settings.use_mesh_automerge	resolves-to	property:ToolSettings.use_mesh_automerge	blender/scripts/startup/bl_ui/space_view3d.py:182
-widget	property:tool_settings.use_mesh_automerge	resolves-to	property:ToolSettings.use_mesh_automerge	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:175
-widget	property:tool_settings.use_mesh_automerge_and_split	resolves-to	property:ToolSettings.use_mesh_automerge_and_split	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:178
-widget	property:tool_settings.use_multipaint	resolves-to	property:ToolSettings.use_multipaint	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1224
-widget	property:tool_settings.use_proportional_connected	resolves-to	property:ToolSettings.use_proportional_connected	blender/scripts/startup/bl_ui/space_view3d.py:7898
-widget	property:tool_settings.use_proportional_projected	resolves-to	property:ToolSettings.use_proportional_projected	blender/scripts/startup/bl_ui/space_view3d.py:7901
-widget	property:tool_settings.use_snap	resolves-to	property:ToolSettings.use_snap	blender/scripts/startup/bl_ui/space_view3d.py:770
-widget	property:tool_settings.use_snap_align_rotation	resolves-to	property:ToolSettings.use_snap_align_rotation	blender/scripts/startup/bl_ui/space_view3d.py:7804
-widget	property:tool_settings.use_snap_backface_culling	resolves-to	property:ToolSettings.use_snap_backface_culling	blender/scripts/startup/bl_ui/space_view3d.py:7805
-widget	property:tool_settings.use_snap_edit	resolves-to	property:ToolSettings.use_snap_edit	blender/scripts/startup/bl_ui/space_view3d.py:7819
-widget	property:tool_settings.use_snap_grid_absolute	resolves-to	property:ToolSettings.use_snap_grid_absolute	blender/scripts/startup/bl_ui/space_view3d.py:7792
-widget	property:tool_settings.use_snap_nonedit	resolves-to	property:ToolSettings.use_snap_nonedit	blender/scripts/startup/bl_ui/space_view3d.py:7825
-widget	property:tool_settings.use_snap_peel_object	resolves-to	property:ToolSettings.use_snap_peel_object	blender/scripts/startup/bl_ui/space_view3d.py:7795
-widget	property:tool_settings.use_snap_rotate	resolves-to	property:ToolSettings.use_snap_rotate	blender/scripts/startup/bl_ui/space_view3d.py:7847
-widget	property:tool_settings.use_snap_scale	resolves-to	property:ToolSettings.use_snap_scale	blender/scripts/startup/bl_ui/space_view3d.py:7854
-widget	property:tool_settings.use_snap_selectable	resolves-to	property:ToolSettings.use_snap_selectable	blender/scripts/startup/bl_ui/space_view3d.py:7831
-widget	property:tool_settings.use_snap_self	resolves-to	property:ToolSettings.use_snap_self	blender/scripts/startup/bl_ui/space_view3d.py:7813
-widget	property:tool_settings.use_snap_to_same_target	resolves-to	property:ToolSettings.use_snap_to_same_target	blender/scripts/startup/bl_ui/space_view3d.py:7798
-widget	property:tool_settings.use_snap_translate	resolves-to	property:ToolSettings.use_snap_translate	blender/scripts/startup/bl_ui/space_view3d.py:7840
-widget	property:tool_settings.use_transform_correct_face_attributes	resolves-to	property:ToolSettings.use_transform_correct_face_attributes	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:157
-widget	property:tool_settings.use_transform_correct_keep_connected	resolves-to	property:ToolSettings.use_transform_correct_keep_connected	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:160
-widget	property:tool_settings.use_transform_data_origin	resolves-to	property:ToolSettings.use_transform_data_origin	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:116
-widget	property:tool_settings.use_transform_pivot_point_align	resolves-to	property:ToolSettings.use_transform_pivot_point_align	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:117
-widget	property:tool_settings.use_transform_pivot_point_align	resolves-to	property:ToolSettings.use_transform_pivot_point_align	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:233
-widget	property:tool_settings.use_transform_skip_children	resolves-to	property:ToolSettings.use_transform_skip_children	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:118
-widget	property:tool_settings.vertex_group_user	resolves-to	property:ToolSettings.vertex_group_user	blender/scripts/startup/bl_ui/space_view3d.py:7377
-widget	property:tool_settings.vertex_group_user	resolves-to	property:ToolSettings.vertex_group_user	blender/scripts/startup/bl_ui/space_view3d.py:7760
-widget	property:ups.use_unified_color	resolves-to	property:UnifiedPaintSettings.use_unified_color	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1689
-widget	property:ups.use_unified_size	resolves-to	property:UnifiedPaintSettings.use_unified_size	blender/scripts/startup/bl_ui/space_view3d.py:8649
-widget	property:ups.use_unified_strength	resolves-to	property:UnifiedPaintSettings.use_unified_strength	blender/scripts/startup/bl_ui/space_view3d.py:8653
-widget	property:ups.use_unified_strength	resolves-to	property:UnifiedPaintSettings.use_unified_strength	blender/scripts/startup/bl_ui/space_view3d.py:8703
-widget	property:view.attr_s	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:6606 view.attr_s	blender/scripts/startup/bl_ui/space_view3d.py:6606
-widget	property:view.attr_v	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:6608 view.attr_v	blender/scripts/startup/bl_ui/space_view3d.py:6608
-widget	property:view.camera	resolves-to	property:SpaceView3D.camera	blender/scripts/startup/bl_ui/space_view3d.py:6404
-widget	property:view.clip_end	resolves-to	property:SpaceView3D.clip_end	blender/scripts/startup/bl_ui/space_view3d.py:6393
-widget	property:view.clip_start	resolves-to	property:SpaceView3D.clip_start	blender/scripts/startup/bl_ui/space_view3d.py:6392
-widget	property:view.lens	resolves-to	property:SpaceView3D.lens	blender/scripts/startup/bl_ui/space_view3d.py:6389
-widget	property:view.lock_bone	resolves-to	property:SpaceView3D.lock_bone	blender/scripts/startup/bl_ui/space_view3d.py:6440
-widget	property:view.lock_camera	resolves-to	property:SpaceView3D.lock_camera	blender/scripts/startup/bl_ui/space_view3d.py:6450
-widget	property:view.lock_cursor	resolves-to	property:SpaceView3D.lock_cursor	blender/scripts/startup/bl_ui/space_view3d.py:6449
-widget	property:view.lock_object	resolves-to	property:SpaceView3D.lock_object	blender/scripts/startup/bl_ui/space_view3d.py:6436
-widget	property:view.overlay.show_camera_passepartout	resolves-to	property:View3DOverlay.show_camera_passepartout	blender/scripts/startup/bl_ui/space_view3d.py:6408
-widget	property:view.region_3d.lock_rotation	resolves-to	property:RegionView3D.lock_rotation	blender/scripts/startup/bl_ui/space_view3d.py:6451
-widget	property:view.show_bundle_names	resolves-to	property:SpaceView3D.show_bundle_names	blender/scripts/startup/bl_ui/space_view3d.py:7285
-widget	property:view.show_camera_path	resolves-to	property:SpaceView3D.show_camera_path	blender/scripts/startup/bl_ui/space_view3d.py:7282
-widget	property:view.show_gizmo	resolves-to	property:SpaceView3D.show_gizmo	blender/scripts/startup/bl_ui/space_view3d.py:1055
-widget	property:view.show_gizmo_camera_dof_distance	resolves-to	property:SpaceView3D.show_gizmo_camera_dof_distance	blender/scripts/startup/bl_ui/space_view3d.py:7032
-widget	property:view.show_gizmo_camera_lens	resolves-to	property:SpaceView3D.show_gizmo_camera_lens	blender/scripts/startup/bl_ui/space_view3d.py:7031
-widget	property:view.show_gizmo_context	resolves-to	property:SpaceView3D.show_gizmo_context	blender/scripts/startup/bl_ui/space_view3d.py:7007
-widget	property:view.show_gizmo_empty_force_field	resolves-to	property:SpaceView3D.show_gizmo_empty_force_field	blender/scripts/startup/bl_ui/space_view3d.py:7026
-widget	property:view.show_gizmo_empty_image	resolves-to	property:SpaceView3D.show_gizmo_empty_image	blender/scripts/startup/bl_ui/space_view3d.py:7025
-widget	property:view.show_gizmo_light_look_at	resolves-to	property:SpaceView3D.show_gizmo_light_look_at	blender/scripts/startup/bl_ui/space_view3d.py:7029
-widget	property:view.show_gizmo_light_size	resolves-to	property:SpaceView3D.show_gizmo_light_size	blender/scripts/startup/bl_ui/space_view3d.py:7028
-widget	property:view.show_gizmo_modifier	resolves-to	property:SpaceView3D.show_gizmo_modifier	blender/scripts/startup/bl_ui/space_view3d.py:7006
-widget	property:view.show_gizmo_navigate	resolves-to	property:SpaceView3D.show_gizmo_navigate	blender/scripts/startup/bl_ui/space_view3d.py:7004
-widget	property:view.show_gizmo_object_rotate	resolves-to	property:SpaceView3D.show_gizmo_object_rotate	blender/scripts/startup/bl_ui/space_view3d.py:7016
-widget	property:view.show_gizmo_object_scale	resolves-to	property:SpaceView3D.show_gizmo_object_scale	blender/scripts/startup/bl_ui/space_view3d.py:7017
-widget	property:view.show_gizmo_object_translate	resolves-to	property:SpaceView3D.show_gizmo_object_translate	blender/scripts/startup/bl_ui/space_view3d.py:7015
-widget	property:view.show_gizmo_tool	resolves-to	property:SpaceView3D.show_gizmo_tool	blender/scripts/startup/bl_ui/space_view3d.py:7005
-widget	property:view.show_reconstruction	resolves-to	property:SpaceView3D.show_reconstruction	blender/scripts/startup/bl_ui/space_view3d.py:7269
-widget	property:view.show_stereo_3d_cameras	resolves-to	property:SpaceView3D.show_stereo_3d_cameras	blender/scripts/startup/bl_ui/space_view3d.py:8210
-widget	property:view.show_stereo_3d_convergence_plane	resolves-to	property:SpaceView3D.show_stereo_3d_convergence_plane	blender/scripts/startup/bl_ui/space_view3d.py:8214
-widget	property:view.show_stereo_3d_volume	resolves-to	property:SpaceView3D.show_stereo_3d_volume	blender/scripts/startup/bl_ui/space_view3d.py:8220
-widget	property:view.stereo_3d_camera	resolves-to	property:SpaceView3D.stereo_3d_camera	blender/scripts/startup/bl_ui/space_view3d.py:8205
-widget	property:view.stereo_3d_convergence_plane_alpha	resolves-to	property:SpaceView3D.stereo_3d_convergence_plane_alpha	blender/scripts/startup/bl_ui/space_view3d.py:8216
-widget	property:view.stereo_3d_volume_alpha	resolves-to	property:SpaceView3D.stereo_3d_volume_alpha	blender/scripts/startup/bl_ui/space_view3d.py:8223
-widget	property:view.tracks_display_size	resolves-to	property:SpaceView3D.tracks_display_size	blender/scripts/startup/bl_ui/space_view3d.py:7291
-widget	property:view.tracks_display_type	resolves-to	property:SpaceView3D.tracks_display_type	blender/scripts/startup/bl_ui/space_view3d.py:7290
-widget	property:view.use_local_camera	resolves-to	property:SpaceView3D.use_local_camera	blender/scripts/startup/bl_ui/space_view3d.py:6401
-widget	property:view.use_local_collections	resolves-to	property:SpaceView3D.use_local_collections	blender/scripts/startup/bl_ui/space_view3d.py:6543
-widget	property:view.use_render_border	resolves-to	property:SpaceView3D.use_render_border	blender/scripts/startup/bl_ui/space_view3d.py:6413
-widget	property:workspace.object_mode	resolves-to	property:WorkSpace.object_mode	blender/scripts/startup/bl_ui/properties_workspace.py:38
-widget	property:workspace.sequencer_scene	resolves-to	property:WorkSpace.sequencer_scene	blender/scripts/startup/bl_ui/properties_workspace.py:39
-widget	property:workspace.use_filter_by_owner	resolves-to	property:WorkSpace.use_filter_by_owner	blender/scripts/startup/bl_ui/properties_workspace.py:51
-widget	property:workspace.use_pin_scene	resolves-to	property:WorkSpace.use_pin_scene	blender/scripts/startup/bl_ui/properties_workspace.py:37
-widget	property:workspace.use_scene_time_sync	resolves-to	property:WorkSpace.use_scene_time_sync	blender/scripts/startup/bl_ui/properties_workspace.py:40
-widget	property:wpaint.use_group_restrict	resolves-to	property:VertexPaint.use_group_restrict	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1226
-widget	template:template_ID	resolves-to	property:BrushGpencilSettings.material	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1825
-widget	template:template_ID	resolves-to	property:ImagePaint.stencil_image	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:741
-widget	template:template_ID	resolves-to	property:Object.active_material	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1827
-widget	template:template_ID	resolves-to	property:Paint.palette	blender/scripts/startup/bl_ui/space_view3d.py:9093
-widget	template:template_ID	resolves-to	property:Paint.palette	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1735
-widget	template:template_ID	resolves-to	property:Paint.palette	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:2298
-widget	template:template_ID	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_view3d_toolbar.py:486 mode_settings.self.canvas_image_attr_name	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:486
-widget	template:template_ID_preview	resolves-to	property:TextureSlot.texture	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:821
-widget	template:template_ID_preview	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_view3d_toolbar.py:795 tex_slot.texture	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:795
-widget	template:template_color_picker	resolves-to	property:Brush.color	blender/scripts/startup/bl_ui/space_view3d.py:8593
-widget	template:template_color_picker	resolves-to	property:Brush.color	blender/scripts/startup/bl_ui/space_view3d.py:8686
-widget	template:template_color_picker	resolves-to	property:Brush.color	blender/scripts/startup/bl_ui/space_view3d.py:9080
-widget	template:template_color_picker	resolves-to	property:Brush.color	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1677
-widget	template:template_color_picker	resolves-to	property:Brush.color	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:2242
-widget	template:template_color_picker	resolves-to	property:UnifiedPaintSettings.color	blender/scripts/startup/bl_ui/space_view3d.py:8686
-widget	template:template_color_picker	resolves-to	property:UnifiedPaintSettings.color	blender/scripts/startup/bl_ui/space_view3d.py:9080
-widget	template:template_color_picker	resolves-to	property:UnifiedPaintSettings.color	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1677
-widget	template:template_color_picker	resolves-to	property:UnifiedPaintSettings.color	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:2242
-widget	template:template_curve_mapping	resolves-to	property:Brush.curve_random_hue	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:2124
-widget	template:template_curve_mapping	resolves-to	property:Brush.curve_random_saturation	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:2131
-widget	template:template_curve_mapping	resolves-to	property:Brush.curve_random_value	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:2138
-widget	template:template_curve_mapping	resolves-to	property:BrushGpencilSettings.curve_jitter	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:2155
-widget	template:template_curve_mapping	resolves-to	property:BrushGpencilSettings.curve_random_pressure	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:2099
-widget	template:template_curve_mapping	resolves-to	property:BrushGpencilSettings.curve_random_strength	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:2106
-widget	template:template_curve_mapping	resolves-to	property:BrushGpencilSettings.curve_random_uv	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:2113
-widget	template:template_curve_mapping	resolves-to	property:GPencilSculptSettings.multiframe_falloff_curve	blender/scripts/startup/bl_ui/space_view3d.py:8372
-widget	template:template_curve_mapping	resolves-to	property:GPencilSculptSettings.thickness_primitive_curve	blender/scripts/startup/bl_ui/space_topbar.py:699
-widget	template:template_curve_mapping	resolves-to	property:MeshAutomaskingSettings.cavity_curve	blender/scripts/startup/bl_ui/space_view3d.py:8947
-widget	template:template_curve_mapping	resolves-to	property:Paint.cavity_curve	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1383
-widget	template:template_curve_mapping	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:9152 brush.curves_sculpt_settings.curve_parameter_falloff	blender/scripts/startup/bl_ui/space_view3d.py:9152
-widget	template:template_icon_view	resolves-to	property:View3DShading.studio_light	blender/scripts/startup/bl_ui/space_view3d.py:6673
-widget	template:template_icon_view	resolves-to	property:View3DShading.studio_light	blender/scripts/startup/bl_ui/space_view3d.py:6698
-widget	template:template_icon_view	resolves-to	property:View3DShading.studio_light	blender/scripts/startup/bl_ui/space_view3d.py:6714
-widget	template:template_icon_view	resolves-to	property:View3DShading.studio_light	blender/scripts/startup/bl_ui/space_view3d.py:6743
-widget	template:template_list	resolves-to	property:Curves.color_attributes	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:500
-widget	template:template_list	resolves-to	property:Curves.color_attributes	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:635
-widget	template:template_list	resolves-to	property:GreasePencil.color_attributes	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:500
-widget	template:template_list	resolves-to	property:GreasePencil.color_attributes	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:635
-widget	template:template_list	resolves-to	property:Material.texture_paint_slots	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:462
-widget	template:template_list	resolves-to	property:Mesh.color_attributes	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:500
-widget	template:template_list	resolves-to	property:Mesh.color_attributes	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:635
-widget	template:template_list	resolves-to	property:Object.material_slots	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:454
-widget	template:template_list	resolves-to	property:Object.particle_systems	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1435
-widget	template:template_list	resolves-to	property:Object.vertex_groups	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:681
-widget	template:template_list	resolves-to	property:PointCache.point_caches	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1447
-widget	template:template_list	resolves-to	property:PointCloud.color_attributes	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:500
-widget	template:template_list	resolves-to	property:PointCloud.color_attributes	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:635
-widget	template:template_list	resolves-to	property:Preferences.addons	blender/scripts/startup/bl_ui/properties_workspace.py:71
-widget	template:template_palette	resolves-to	property:Paint.palette	blender/scripts/startup/bl_ui/space_view3d.py:9095
-widget	template:template_palette	resolves-to	property:Paint.palette	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1737
-widget	template:template_palette	resolves-to	property:Paint.palette	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:2300
-widget	unresolved:blender/scripts/startup/bl_ui/asset_shelf.py:24 shelf.preview_size	because	reason:Context and its subtypes define no RNA property asset_shelf in the C sources	blender/scripts/startup/bl_ui/asset_shelf.py:24
-widget	unresolved:blender/scripts/startup/bl_ui/asset_shelf.py:25 shelf.show_names	because	reason:Context and its subtypes define no RNA property asset_shelf in the C sources	blender/scripts/startup/bl_ui/asset_shelf.py:25
-widget	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:6606 view.attr_s	because	reason:the property name is computed at run time	blender/scripts/startup/bl_ui/space_view3d.py:6606
-widget	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:6608 view.attr_v	because	reason:the property name is computed at run time	blender/scripts/startup/bl_ui/space_view3d.py:6608
-widget	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:8620 layer.name	because	reason:the branches give different kinds of value	blender/scripts/startup/bl_ui/space_view3d.py:8620
-widget	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:8662 layer.name	because	reason:the branches give different kinds of value	blender/scripts/startup/bl_ui/space_view3d.py:8662
-widget	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:8712 layer.name	because	reason:the branches give different kinds of value	blender/scripts/startup/bl_ui/space_view3d.py:8712
-widget	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:8899 settings.use_automasking_topology	because	reason:MeshAutomaskingSettings and its subtypes define no RNA property use_automasking_topology in the C sources	blender/scripts/startup/bl_ui/space_view3d.py:8899
-widget	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:8900 settings.use_automasking_face_sets	because	reason:MeshAutomaskingSettings and its subtypes define no RNA property use_automasking_face_sets in the C sources	blender/scripts/startup/bl_ui/space_view3d.py:8900
-widget	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:8906 settings.use_automasking_boundary_edges	because	reason:MeshAutomaskingSettings and its subtypes define no RNA property use_automasking_boundary_edges in the C sources	blender/scripts/startup/bl_ui/space_view3d.py:8906
-widget	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:8914 settings.use_automasking_boundary_face_sets	because	reason:MeshAutomaskingSettings and its subtypes define no RNA property use_automasking_boundary_face_sets in the C sources	blender/scripts/startup/bl_ui/space_view3d.py:8914
-widget	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:8928 settings.use_automasking_cavity	because	reason:MeshAutomaskingSettings and its subtypes define no RNA property use_automasking_cavity in the C sources	blender/scripts/startup/bl_ui/space_view3d.py:8928
-widget	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:8936 settings.use_automasking_cavity_inverted	because	reason:MeshAutomaskingSettings and its subtypes define no RNA property use_automasking_cavity_inverted in the C sources	blender/scripts/startup/bl_ui/space_view3d.py:8936
-widget	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:8944 settings.use_automasking_custom_cavity_curve	because	reason:MeshAutomaskingSettings and its subtypes define no RNA property use_automasking_custom_cavity_curve in the C sources	blender/scripts/startup/bl_ui/space_view3d.py:8944
-widget	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:8952 settings.use_automasking_view_normal	because	reason:MeshAutomaskingSettings and its subtypes define no RNA property use_automasking_view_normal in the C sources	blender/scripts/startup/bl_ui/space_view3d.py:8952
-widget	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:8955 settings.use_automasking_view_occlusion	because	reason:MeshAutomaskingSettings and its subtypes define no RNA property use_automasking_view_occlusion in the C sources	blender/scripts/startup/bl_ui/space_view3d.py:8955
-widget	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:8962 settings.use_automasking_start_normal	because	reason:MeshAutomaskingSettings and its subtypes define no RNA property use_automasking_start_normal in the C sources	blender/scripts/startup/bl_ui/space_view3d.py:8962
-widget	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:9122 brush.curves_sculpt_settings.use_length_interpolate	because	reason:ParticleBrush and its subtypes define no RNA property curves_sculpt_settings in the C sources	blender/scripts/startup/bl_ui/space_view3d.py:9122
-widget	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:9123 brush.curves_sculpt_settings.use_radius_interpolate	because	reason:ParticleBrush and its subtypes define no RNA property curves_sculpt_settings in the C sources	blender/scripts/startup/bl_ui/space_view3d.py:9123
-widget	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:9124 brush.curves_sculpt_settings.use_shape_interpolate	because	reason:ParticleBrush and its subtypes define no RNA property curves_sculpt_settings in the C sources	blender/scripts/startup/bl_ui/space_view3d.py:9124
-widget	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:9125 brush.curves_sculpt_settings.use_point_count_interpolate	because	reason:ParticleBrush and its subtypes define no RNA property curves_sculpt_settings in the C sources	blender/scripts/startup/bl_ui/space_view3d.py:9125
-widget	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:9129 brush.curves_sculpt_settings.curve_length	because	reason:ParticleBrush and its subtypes define no RNA property curves_sculpt_settings in the C sources	blender/scripts/startup/bl_ui/space_view3d.py:9129
-widget	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:9133 brush.curves_sculpt_settings.curve_radius	because	reason:ParticleBrush and its subtypes define no RNA property curves_sculpt_settings in the C sources	blender/scripts/startup/bl_ui/space_view3d.py:9133
-widget	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:9137 brush.curves_sculpt_settings.points_per_curve	because	reason:ParticleBrush and its subtypes define no RNA property curves_sculpt_settings in the C sources	blender/scripts/startup/bl_ui/space_view3d.py:9137
-widget	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:9152 brush.curves_sculpt_settings.curve_parameter_falloff	because	reason:ParticleBrush and its subtypes define no RNA property curves_sculpt_settings in the C sources	blender/scripts/startup/bl_ui/space_view3d.py:9152
-widget	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:9176 brush.curves_sculpt_settings.use_uniform_scale	because	reason:ParticleBrush and its subtypes define no RNA property curves_sculpt_settings in the C sources	blender/scripts/startup/bl_ui/space_view3d.py:9176
-widget	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:9177 brush.curves_sculpt_settings.minimum_length	because	reason:ParticleBrush and its subtypes define no RNA property curves_sculpt_settings in the C sources	blender/scripts/startup/bl_ui/space_view3d.py:9177
-widget	unresolved:blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1123 WindowManager.operator_properties_last('sculpt.symmetrize').merge_tolerance	because	reason:the RNA function operator_properties_last is not typed by the index	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:1123
-widget	unresolved:blender/scripts/startup/bl_ui/space_view3d_toolbar.py:2146 paint.show_jitter_curve	because	reason:GpPaint and its subtypes define no RNA property show_jitter_curve in the C sources	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:2146
-widget	unresolved:blender/scripts/startup/bl_ui/space_view3d_toolbar.py:446 mode_settings.self.canvas_source_attr_name	because	reason:the property name is computed at run time	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:446
-widget	unresolved:blender/scripts/startup/bl_ui/space_view3d_toolbar.py:486 mode_settings.self.canvas_image_attr_name	because	reason:the property name is computed at run time	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:486
-widget	unresolved:blender/scripts/startup/bl_ui/space_view3d_toolbar.py:539 mode_settings.interpolation	because	reason:the parameter mode_settings of draw_image_interpolation takes its type from callers that give none	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:539
-widget	unresolved:blender/scripts/startup/bl_ui/space_view3d_toolbar.py:795 tex_slot.texture	because	reason:ParticleBrush and its subtypes define no RNA property texture_slot in the C sources	blender/scripts/startup/bl_ui/space_view3d_toolbar.py:795
+widget	property:ob.data.use_mirror_topology	resolves-to	property:Mesh.use_mirror_topology	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1466
+widget	property:ob.data.use_mirror_x	resolves-to	property:Armature.use_mirror_x	melyth/scripts/startup/mel_ui/space_view3d.py:169
+widget	property:ob.data.use_mirror_x	resolves-to	property:Armature.use_mirror_x	melyth/scripts/startup/mel_ui/space_view3d.py:192
+widget	property:ob.data.use_mirror_x	resolves-to	property:Armature.use_mirror_x	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1464
+widget	property:ob.data.use_mirror_x	resolves-to	property:Curves.use_mirror_x	melyth/scripts/startup/mel_ui/space_view3d.py:169
+widget	property:ob.data.use_mirror_x	resolves-to	property:Curves.use_mirror_x	melyth/scripts/startup/mel_ui/space_view3d.py:192
+widget	property:ob.data.use_mirror_x	resolves-to	property:Curves.use_mirror_x	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1464
+widget	property:ob.data.use_mirror_x	resolves-to	property:ImageTexture.use_mirror_x	melyth/scripts/startup/mel_ui/space_view3d.py:169
+widget	property:ob.data.use_mirror_x	resolves-to	property:ImageTexture.use_mirror_x	melyth/scripts/startup/mel_ui/space_view3d.py:192
+widget	property:ob.data.use_mirror_x	resolves-to	property:ImageTexture.use_mirror_x	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1464
+widget	property:ob.data.use_mirror_x	resolves-to	property:Mesh.use_mirror_x	melyth/scripts/startup/mel_ui/space_view3d.py:169
+widget	property:ob.data.use_mirror_x	resolves-to	property:Mesh.use_mirror_x	melyth/scripts/startup/mel_ui/space_view3d.py:192
+widget	property:ob.data.use_mirror_x	resolves-to	property:Mesh.use_mirror_x	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1464
+widget	property:ob.data.use_mirror_y	resolves-to	property:Curves.use_mirror_y	melyth/scripts/startup/mel_ui/space_view3d.py:193
+widget	property:ob.data.use_mirror_y	resolves-to	property:ImageTexture.use_mirror_y	melyth/scripts/startup/mel_ui/space_view3d.py:193
+widget	property:ob.data.use_mirror_y	resolves-to	property:Mesh.use_mirror_y	melyth/scripts/startup/mel_ui/space_view3d.py:193
+widget	property:ob.data.use_mirror_z	resolves-to	property:Curves.use_mirror_z	melyth/scripts/startup/mel_ui/space_view3d.py:194
+widget	property:ob.data.use_mirror_z	resolves-to	property:Mesh.use_mirror_z	melyth/scripts/startup/mel_ui/space_view3d.py:194
+widget	property:ob.data.use_sculpt_collision	resolves-to	property:Curves.use_sculpt_collision	melyth/scripts/startup/mel_ui/space_view3d.py:197
+widget	property:ob.pose.use_mirror_x	resolves-to	property:Pose.use_mirror_x	melyth/scripts/startup/mel_ui/space_view3d.py:173
+widget	property:ob.use_mesh_mirror_x	resolves-to	property:Object.use_mesh_mirror_x	melyth/scripts/startup/mel_ui/space_view3d.py:178
+widget	property:ob.use_mesh_mirror_y	resolves-to	property:Object.use_mesh_mirror_y	melyth/scripts/startup/mel_ui/space_view3d.py:179
+widget	property:ob.use_mesh_mirror_z	resolves-to	property:Object.use_mesh_mirror_z	melyth/scripts/startup/mel_ui/space_view3d.py:180
+widget	property:orient_slot.type	resolves-to	property:TransformOrientationSlot.type	melyth/scripts/startup/mel_ui/space_view3d.py:725
+widget	property:orient_slot.type	resolves-to	property:TransformOrientationSlot.type	melyth/scripts/startup/mel_ui/space_view3d.py:7924
+widget	property:orientation.name	resolves-to	property:TransformOrientation.name	melyth/scripts/startup/mel_ui/space_view3d.py:7929
+widget	property:overlay.bone_wire_alpha	resolves-to	property:View3DOverlay.bone_wire_alpha	melyth/scripts/startup/mel_ui/space_view3d.py:7685
+widget	property:overlay.display_handle	resolves-to	property:View3DOverlay.display_handle	melyth/scripts/startup/mel_ui/space_view3d.py:7532
+widget	property:overlay.display_handle	resolves-to	property:View3DOverlay.display_handle	melyth/scripts/startup/mel_ui/space_view3d.py:7562
+widget	property:overlay.display_handle	resolves-to	property:View3DOverlay.display_handle	melyth/scripts/startup/mel_ui/space_view3d.py:8076
+widget	property:overlay.fade_inactive_alpha	resolves-to	property:View3DOverlay.fade_inactive_alpha	melyth/scripts/startup/mel_ui/space_view3d.py:7219
+widget	property:overlay.gpencil_fade_layer	resolves-to	property:View3DOverlay.gpencil_fade_layer	melyth/scripts/startup/mel_ui/space_view3d.py:8060
+widget	property:overlay.gpencil_fade_objects	resolves-to	property:View3DOverlay.gpencil_fade_objects	melyth/scripts/startup/mel_ui/space_view3d.py:8066
+widget	property:overlay.gpencil_grid_color	resolves-to	property:View3DOverlay.gpencil_grid_color	melyth/scripts/startup/mel_ui/space_view3d.py:8122
+widget	property:overlay.gpencil_grid_offset	resolves-to	property:View3DOverlay.gpencil_grid_offset	melyth/scripts/startup/mel_ui/space_view3d.py:8128
+widget	property:overlay.gpencil_grid_opacity	resolves-to	property:View3DOverlay.gpencil_grid_opacity	melyth/scripts/startup/mel_ui/space_view3d.py:8115
+widget	property:overlay.gpencil_grid_scale	resolves-to	property:View3DOverlay.gpencil_grid_scale	melyth/scripts/startup/mel_ui/space_view3d.py:8126
+widget	property:overlay.gpencil_grid_subdivisions	resolves-to	property:View3DOverlay.gpencil_grid_subdivisions	melyth/scripts/startup/mel_ui/space_view3d.py:8120
+widget	property:overlay.gpencil_vertex_paint_opacity	resolves-to	property:View3DOverlay.gpencil_vertex_paint_opacity	melyth/scripts/startup/mel_ui/space_view3d.py:8090
+widget	property:overlay.grid_scale	resolves-to	property:View3DOverlay.grid_scale	melyth/scripts/startup/mel_ui/space_view3d.py:7084
+widget	property:overlay.grid_subdivisions	resolves-to	property:View3DOverlay.grid_subdivisions	melyth/scripts/startup/mel_ui/space_view3d.py:7087
+widget	property:overlay.normals_constant_screen_size	resolves-to	property:View3DOverlay.normals_constant_screen_size	melyth/scripts/startup/mel_ui/space_view3d.py:7479
+widget	property:overlay.normals_length	resolves-to	property:View3DOverlay.normals_length	melyth/scripts/startup/mel_ui/space_view3d.py:7481
+widget	property:overlay.normals_length	resolves-to	property:View3DOverlay.normals_length	melyth/scripts/startup/mel_ui/space_view3d.py:7538
+widget	property:overlay.retopology_offset	resolves-to	property:View3DOverlay.retopology_offset	melyth/scripts/startup/mel_ui/space_view3d.py:7370
+widget	property:overlay.sculpt_curves_cage_opacity	resolves-to	property:View3DOverlay.sculpt_curves_cage_opacity	melyth/scripts/startup/mel_ui/space_view3d.py:7630
+widget	property:overlay.sculpt_mode_face_sets_opacity	resolves-to	property:View3DOverlay.sculpt_mode_face_sets_opacity	melyth/scripts/startup/mel_ui/space_view3d.py:7595
+widget	property:overlay.sculpt_mode_mask_opacity	resolves-to	property:View3DOverlay.sculpt_mode_mask_opacity	melyth/scripts/startup/mel_ui/space_view3d.py:7589
+widget	property:overlay.sculpt_mode_mask_opacity	resolves-to	property:View3DOverlay.sculpt_mode_mask_opacity	melyth/scripts/startup/mel_ui/space_view3d.py:7623
+widget	property:overlay.show_annotation	resolves-to	property:View3DOverlay.show_annotation	melyth/scripts/startup/mel_ui/space_view3d.py:7102
+widget	property:overlay.show_axis_x	resolves-to	property:View3DOverlay.show_axis_x	melyth/scripts/startup/mel_ui/space_view3d.py:7094
+widget	property:overlay.show_axis_y	resolves-to	property:View3DOverlay.show_axis_y	melyth/scripts/startup/mel_ui/space_view3d.py:7095
+widget	property:overlay.show_axis_z	resolves-to	property:View3DOverlay.show_axis_z	melyth/scripts/startup/mel_ui/space_view3d.py:7096
+widget	property:overlay.show_bones	resolves-to	property:View3DOverlay.show_bones	melyth/scripts/startup/mel_ui/space_view3d.py:7161
+widget	property:overlay.show_camera_guides	resolves-to	property:View3DOverlay.show_camera_guides	melyth/scripts/startup/mel_ui/space_view3d.py:7105
+widget	property:overlay.show_cursor	resolves-to	property:View3DOverlay.show_cursor	melyth/scripts/startup/mel_ui/space_view3d.py:7101
+widget	property:overlay.show_curve_normals	resolves-to	property:View3DOverlay.show_curve_normals	melyth/scripts/startup/mel_ui/space_view3d.py:7535
+widget	property:overlay.show_edge_bevel_weight	resolves-to	property:View3DOverlay.show_edge_bevel_weight	melyth/scripts/startup/mel_ui/space_view3d.py:7319
+widget	property:overlay.show_edge_crease	resolves-to	property:View3DOverlay.show_edge_crease	melyth/scripts/startup/mel_ui/space_view3d.py:7320
+widget	property:overlay.show_edge_seams	resolves-to	property:View3DOverlay.show_edge_seams	melyth/scripts/startup/mel_ui/space_view3d.py:7321
+widget	property:overlay.show_edge_sharp	resolves-to	property:View3DOverlay.show_edge_sharp	melyth/scripts/startup/mel_ui/space_view3d.py:7322
+widget	property:overlay.show_extra_edge_angle	resolves-to	property:View3DOverlay.show_extra_edge_angle	melyth/scripts/startup/mel_ui/space_view3d.py:7444
+widget	property:overlay.show_extra_edge_length	resolves-to	property:View3DOverlay.show_extra_edge_length	melyth/scripts/startup/mel_ui/space_view3d.py:7443
+widget	property:overlay.show_extra_face_angle	resolves-to	property:View3DOverlay.show_extra_face_angle	melyth/scripts/startup/mel_ui/space_view3d.py:7448
+widget	property:overlay.show_extra_face_area	resolves-to	property:View3DOverlay.show_extra_face_area	melyth/scripts/startup/mel_ui/space_view3d.py:7447
+widget	property:overlay.show_extra_indices	resolves-to	property:View3DOverlay.show_extra_indices	melyth/scripts/startup/mel_ui/space_view3d.py:7340
+widget	property:overlay.show_extras	resolves-to	property:View3DOverlay.show_extras	melyth/scripts/startup/mel_ui/space_view3d.py:7153
+widget	property:overlay.show_face_center	resolves-to	property:View3DOverlay.show_face_center	melyth/scripts/startup/mel_ui/space_view3d.py:7338
+widget	property:overlay.show_face_normals	resolves-to	property:View3DOverlay.show_face_normals	melyth/scripts/startup/mel_ui/space_view3d.py:7474
+widget	property:overlay.show_face_orientation	resolves-to	property:View3DOverlay.show_face_orientation	melyth/scripts/startup/mel_ui/space_view3d.py:7224
+widget	property:overlay.show_faces	resolves-to	property:View3DOverlay.show_faces	melyth/scripts/startup/mel_ui/space_view3d.py:7335
+widget	property:overlay.show_fade_inactive	resolves-to	property:View3DOverlay.show_fade_inactive	melyth/scripts/startup/mel_ui/space_view3d.py:7216
+widget	property:overlay.show_floor	resolves-to	property:View3DOverlay.show_floor	melyth/scripts/startup/mel_ui/space_view3d.py:7076
+widget	property:overlay.show_freestyle_edge_marks	resolves-to	property:View3DOverlay.show_freestyle_edge_marks	melyth/scripts/startup/mel_ui/space_view3d.py:7507
+widget	property:overlay.show_freestyle_face_marks	resolves-to	property:View3DOverlay.show_freestyle_face_marks	melyth/scripts/startup/mel_ui/space_view3d.py:7508
+widget	property:overlay.show_light_colors	resolves-to	property:View3DOverlay.show_light_colors	melyth/scripts/startup/mel_ui/space_view3d.py:7156
+widget	property:overlay.show_look_dev	resolves-to	property:View3DOverlay.show_look_dev	melyth/scripts/startup/mel_ui/space_view3d.py:7110
+widget	property:overlay.show_motion_paths	resolves-to	property:View3DOverlay.show_motion_paths	melyth/scripts/startup/mel_ui/space_view3d.py:7162
+widget	property:overlay.show_object_origins	resolves-to	property:View3DOverlay.show_object_origins	melyth/scripts/startup/mel_ui/space_view3d.py:7178
+widget	property:overlay.show_object_origins_all	resolves-to	property:View3DOverlay.show_object_origins_all	melyth/scripts/startup/mel_ui/space_view3d.py:7181
+widget	property:overlay.show_ortho_grid	resolves-to	property:View3DOverlay.show_ortho_grid	melyth/scripts/startup/mel_ui/space_view3d.py:7070
+widget	property:overlay.show_outline_selected	resolves-to	property:View3DOverlay.show_outline_selected	melyth/scripts/startup/mel_ui/space_view3d.py:7158
+widget	property:overlay.show_overlays	resolves-to	property:View3DOverlay.show_overlays	melyth/scripts/startup/mel_ui/space_view3d.py:1065
+widget	property:overlay.show_paint_wire	resolves-to	property:View3DOverlay.show_paint_wire	melyth/scripts/startup/mel_ui/space_view3d.py:7731
+widget	property:overlay.show_paint_wire	resolves-to	property:View3DOverlay.show_paint_wire	melyth/scripts/startup/mel_ui/space_view3d.py:7763
+widget	property:overlay.show_performance	resolves-to	property:View3DOverlay.show_performance	melyth/scripts/startup/mel_ui/space_view3d.py:7131
+widget	property:overlay.show_relationship_lines	resolves-to	property:View3DOverlay.show_relationship_lines	melyth/scripts/startup/mel_ui/space_view3d.py:7157
+widget	property:overlay.show_retopology	resolves-to	property:View3DOverlay.show_retopology	melyth/scripts/startup/mel_ui/space_view3d.py:7367
+widget	property:overlay.show_sculpt_curves_cage	resolves-to	property:View3DOverlay.show_sculpt_curves_cage	melyth/scripts/startup/mel_ui/space_view3d.py:7627
+widget	property:overlay.show_sculpt_face_sets	resolves-to	property:View3DOverlay.show_sculpt_face_sets	melyth/scripts/startup/mel_ui/space_view3d.py:7592
+widget	property:overlay.show_sculpt_mask	resolves-to	property:View3DOverlay.show_sculpt_mask	melyth/scripts/startup/mel_ui/space_view3d.py:7586
+widget	property:overlay.show_split_normals	resolves-to	property:View3DOverlay.show_split_normals	melyth/scripts/startup/mel_ui/space_view3d.py:7473
+widget	property:overlay.show_stats	resolves-to	property:View3DOverlay.show_stats	melyth/scripts/startup/mel_ui/space_view3d.py:7128
+widget	property:overlay.show_statvis	resolves-to	property:View3DOverlay.show_statvis	melyth/scripts/startup/mel_ui/space_view3d.py:7388
+widget	property:overlay.show_text	resolves-to	property:View3DOverlay.show_text	melyth/scripts/startup/mel_ui/space_view3d.py:7127
+widget	property:overlay.show_vertex_normals	resolves-to	property:View3DOverlay.show_vertex_normals	melyth/scripts/startup/mel_ui/space_view3d.py:7472
+widget	property:overlay.show_viewer_attribute	resolves-to	property:View3DOverlay.show_viewer_attribute	melyth/scripts/startup/mel_ui/space_view3d.py:7246
+widget	property:overlay.show_viewer_text	resolves-to	property:View3DOverlay.show_viewer_text	melyth/scripts/startup/mel_ui/space_view3d.py:7253
+widget	property:overlay.show_weight	resolves-to	property:View3DOverlay.show_weight	melyth/scripts/startup/mel_ui/space_view3d.py:7372
+widget	property:overlay.show_wireframes	resolves-to	property:View3DOverlay.show_wireframes	melyth/scripts/startup/mel_ui/space_view3d.py:7202
+widget	property:overlay.show_wpaint_contours	resolves-to	property:View3DOverlay.show_wpaint_contours	melyth/scripts/startup/mel_ui/space_view3d.py:7762
+widget	property:overlay.show_xray_bone	resolves-to	property:View3DOverlay.show_xray_bone	melyth/scripts/startup/mel_ui/space_view3d.py:7676
+widget	property:overlay.show_xray_bone	resolves-to	property:View3DOverlay.show_xray_bone	melyth/scripts/startup/mel_ui/space_view3d.py:7682
+widget	property:overlay.texture_paint_mode_opacity	resolves-to	property:View3DOverlay.texture_paint_mode_opacity	melyth/scripts/startup/mel_ui/space_view3d.py:7707
+widget	property:overlay.use_debug_freeze_view_culling	resolves-to	property:View3DOverlay.use_debug_freeze_view_culling	melyth/scripts/startup/mel_ui/space_view3d.py:9196
+widget	property:overlay.use_gpencil_canvas_xray	resolves-to	property:View3DOverlay.use_gpencil_canvas_xray	melyth/scripts/startup/mel_ui/space_view3d.py:8116
+widget	property:overlay.use_gpencil_edit_lines	resolves-to	property:View3DOverlay.use_gpencil_edit_lines	melyth/scripts/startup/mel_ui/space_view3d.py:8072
+widget	property:overlay.use_gpencil_fade_gp_objects	resolves-to	property:View3DOverlay.use_gpencil_fade_gp_objects	melyth/scripts/startup/mel_ui/space_view3d.py:8067
+widget	property:overlay.use_gpencil_fade_layers	resolves-to	property:View3DOverlay.use_gpencil_fade_layers	melyth/scripts/startup/mel_ui/space_view3d.py:8057
+widget	property:overlay.use_gpencil_fade_objects	resolves-to	property:View3DOverlay.use_gpencil_fade_objects	melyth/scripts/startup/mel_ui/space_view3d.py:8063
+widget	property:overlay.use_gpencil_grid	resolves-to	property:View3DOverlay.use_gpencil_grid	melyth/scripts/startup/mel_ui/space_view3d.py:8113
+widget	property:overlay.use_gpencil_multiedit_line_only	resolves-to	property:View3DOverlay.use_gpencil_multiedit_line_only	melyth/scripts/startup/mel_ui/space_view3d.py:8074
+widget	property:overlay.use_gpencil_onion_skin	resolves-to	property:View3DOverlay.use_gpencil_onion_skin	melyth/scripts/startup/mel_ui/space_view3d.py:8050
+widget	property:overlay.use_gpencil_onion_skin_active_object	resolves-to	property:View3DOverlay.use_gpencil_onion_skin_active_object	melyth/scripts/startup/mel_ui/space_view3d.py:8053
+widget	property:overlay.use_gpencil_show_directions	resolves-to	property:View3DOverlay.use_gpencil_show_directions	melyth/scripts/startup/mel_ui/space_view3d.py:8081
+widget	property:overlay.use_gpencil_show_material_name	resolves-to	property:View3DOverlay.use_gpencil_show_material_name	melyth/scripts/startup/mel_ui/space_view3d.py:8083
+widget	property:overlay.use_normals_constant_screen_size	resolves-to	property:View3DOverlay.use_normals_constant_screen_size	melyth/scripts/startup/mel_ui/space_view3d.py:7483
+widget	property:overlay.vertex_paint_mode_opacity	resolves-to	property:View3DOverlay.vertex_paint_mode_opacity	melyth/scripts/startup/mel_ui/space_view3d.py:7730
+widget	property:overlay.viewer_attribute_opacity	resolves-to	property:View3DOverlay.viewer_attribute_opacity	melyth/scripts/startup/mel_ui/space_view3d.py:7249
+widget	property:overlay.weight_paint_mode_opacity	resolves-to	property:View3DOverlay.weight_paint_mode_opacity	melyth/scripts/startup/mel_ui/space_view3d.py:7756
+widget	property:overlay.wireframe_opacity	resolves-to	property:View3DOverlay.wireframe_opacity	melyth/scripts/startup/mel_ui/space_view3d.py:7206
+widget	property:overlay.wireframe_threshold	resolves-to	property:View3DOverlay.wireframe_threshold	melyth/scripts/startup/mel_ui/space_view3d.py:7205
+widget	property:overlay.xray_alpha_bone	resolves-to	property:View3DOverlay.xray_alpha_bone	melyth/scripts/startup/mel_ui/space_view3d.py:7679
+widget	property:paint.show_jitter_curve	resolves-to	unresolved:melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:2146 paint.show_jitter_curve	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:2146
+widget	property:pe.display_step	resolves-to	property:ParticleEdit.display_step	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1509
+widget	property:pe.fade_frames	resolves-to	property:ParticleEdit.fade_frames	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1521
+widget	property:pe.shape_object	resolves-to	property:ParticleEdit.shape_object	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1489
+widget	property:pe.show_particles	resolves-to	property:ParticleEdit.show_particles	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1511
+widget	property:pe.show_particles	resolves-to	property:ParticleEdit.show_particles	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1514
+widget	property:pe.type	resolves-to	property:ParticleEdit.type	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1428
+widget	property:pe.use_auto_velocity	resolves-to	property:ParticleEdit.use_auto_velocity	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1460
+widget	property:pe.use_fade_time	resolves-to	property:ParticleEdit.use_fade_time	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1518
+widget	property:pe.use_preserve_length	resolves-to	property:ParticleEdit.use_preserve_length	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1470
+widget	property:pe.use_preserve_root	resolves-to	property:ParticleEdit.use_preserve_root	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1471
+widget	property:pose.use_auto_ik	resolves-to	property:Pose.use_auto_ik	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:226
+widget	property:pose.use_mirror_relative	resolves-to	property:Pose.use_mirror_relative	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:230
+widget	property:pose.use_mirror_x	resolves-to	property:Pose.use_mirror_x	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:227
+widget	property:prefs.view.asset_access	resolves-to	property:PreferencesView.asset_access	melyth/scripts/startup/mel_ui/asset_shelf.py:49
+widget	property:prop_owner.color	resolves-to	property:Brush.color	melyth/scripts/startup/mel_ui/space_view3d.py:8685
+widget	property:prop_owner.color	resolves-to	property:UnifiedPaintSettings.color	melyth/scripts/startup/mel_ui/space_view3d.py:8685
+widget	property:region.lock_rotation	resolves-to	property:RegionView3D.lock_rotation	melyth/scripts/startup/mel_ui/space_view3d.py:8150
+widget	property:region.show_sync_view	resolves-to	property:RegionView3D.show_sync_view	melyth/scripts/startup/mel_ui/space_view3d.py:8153
+widget	property:region.use_box_clip	resolves-to	property:RegionView3D.use_box_clip	melyth/scripts/startup/mel_ui/space_view3d.py:8156
+widget	property:scene.display.light_direction	resolves-to	property:SceneDisplay.light_direction	melyth/scripts/startup/mel_ui/space_view3d.py:6875
+widget	property:scene.display.matcap_ssao_attenuation	resolves-to	property:SceneDisplay.matcap_ssao_attenuation	melyth/scripts/startup/mel_ui/space_view3d.py:6893
+widget	property:scene.display.matcap_ssao_distance	resolves-to	property:SceneDisplay.matcap_ssao_distance	melyth/scripts/startup/mel_ui/space_view3d.py:6892
+widget	property:scene.display.matcap_ssao_samples	resolves-to	property:SceneDisplay.matcap_ssao_samples	melyth/scripts/startup/mel_ui/space_view3d.py:6891
+widget	property:scene.display.shadow_focus	resolves-to	property:SceneDisplay.shadow_focus	melyth/scripts/startup/mel_ui/space_view3d.py:6877
+widget	property:scene.display.shadow_shift	resolves-to	property:SceneDisplay.shadow_shift	melyth/scripts/startup/mel_ui/space_view3d.py:6876
+widget	property:scene.tool_settings.anim_fix_to_cam_use_loc	resolves-to	property:ToolSettings.anim_fix_to_cam_use_loc	melyth/scripts/startup/mel_ui/space_view3d_sidebar.py:69
+widget	property:scene.tool_settings.anim_fix_to_cam_use_rot	resolves-to	property:ToolSettings.anim_fix_to_cam_use_rot	melyth/scripts/startup/mel_ui/space_view3d_sidebar.py:70
+widget	property:scene.tool_settings.anim_fix_to_cam_use_scale	resolves-to	property:ToolSettings.anim_fix_to_cam_use_scale	melyth/scripts/startup/mel_ui/space_view3d_sidebar.py:71
+widget	property:scene.tool_settings.anim_mirror_object	resolves-to	property:ToolSettings.anim_mirror_object	melyth/scripts/startup/mel_ui/space_view3d_sidebar.py:104
+widget	property:scene.tool_settings.anim_relative_object	resolves-to	property:ToolSettings.anim_relative_object	melyth/scripts/startup/mel_ui/space_view3d_sidebar.py:150
+widget	property:scene.transform_orientation_slots[1].type	resolves-to	property:TransformOrientationSlot.type	melyth/scripts/startup/mel_ui/space_view3d.py:7014
+widget	property:sculpt.constant_detail_resolution	resolves-to	property:Sculpt.constant_detail_resolution	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:984
+widget	property:sculpt.detail_percent	resolves-to	property:Sculpt.detail_percent	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:988
+widget	property:sculpt.detail_refine_method	resolves-to	property:Sculpt.detail_refine_method	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:991
+widget	property:sculpt.detail_size	resolves-to	property:Sculpt.detail_size	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:990
+widget	property:sculpt.detail_type_method	resolves-to	property:Sculpt.detail_type_method	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:992
+widget	property:sculpt.gravity	resolves-to	property:Sculpt.gravity	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1073
+widget	property:sculpt.gravity_object	resolves-to	property:Sculpt.gravity_object	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1074
+widget	property:sculpt.lock_x	resolves-to	property:Sculpt.lock_x	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1106
+widget	property:sculpt.lock_y	resolves-to	property:Sculpt.lock_y	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1107
+widget	property:sculpt.lock_z	resolves-to	property:Sculpt.lock_z	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1108
+widget	property:sculpt.show_bvh_nodes	resolves-to	property:Paint.show_bvh_nodes	melyth/scripts/startup/mel_ui/space_view3d.py:7600
+widget	property:sculpt.show_low_resolution	resolves-to	property:Paint.show_low_resolution	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1048
+widget	property:sculpt.symmetrize_direction	resolves-to	property:Sculpt.symmetrize_direction	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1122
+widget	property:sculpt.tile_offset	resolves-to	property:Paint.tile_offset	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1117
+widget	property:sculpt.tile_x	resolves-to	property:Paint.tile_x	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1111
+widget	property:sculpt.tile_y	resolves-to	property:Paint.tile_y	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1112
+widget	property:sculpt.tile_z	resolves-to	property:Paint.tile_z	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1113
+widget	property:sculpt.use_deform_only	resolves-to	property:Sculpt.use_deform_only	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1050
+widget	property:sculpt.use_sculpt_delay_updates	resolves-to	property:Paint.use_sculpt_delay_updates	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1049
+widget	property:sculpt.use_symmetry_feather	resolves-to	property:Paint.use_symmetry_feather	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1115
+widget	property:settings.angle	resolves-to	property:GPencilSculptGuide.angle	melyth/scripts/startup/mel_ui/space_view3d.py:7995
+widget	property:settings.angle_snap	resolves-to	property:GPencilSculptGuide.angle_snap	melyth/scripts/startup/mel_ui/space_view3d.py:8002
+widget	property:settings.boundary_edges_propagation_steps	resolves-to	property:MeshAutomaskingSettings.boundary_edges_propagation_steps	melyth/scripts/startup/mel_ui/space_view3d.py:8922
+widget	property:settings.cavity_blur_steps	resolves-to	property:MeshAutomaskingSettings.cavity_blur_steps	melyth/scripts/startup/mel_ui/space_view3d.py:8941
+widget	property:settings.cavity_factor	resolves-to	property:MeshAutomaskingSettings.cavity_factor	melyth/scripts/startup/mel_ui/space_view3d.py:8940
+widget	property:settings.color_mode	resolves-to	property:GpPaint.color_mode	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:2234
+widget	property:settings.default_key_count	resolves-to	property:ParticleEdit.default_key_count	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:299
+widget	property:settings.emitter_distance	resolves-to	property:ParticleEdit.emitter_distance	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:315
+widget	property:settings.location	resolves-to	property:GPencilSculptGuide.location	melyth/scripts/startup/mel_ui/space_view3d.py:8011
+widget	property:settings.reference_object	resolves-to	property:GPencilSculptGuide.reference_object	melyth/scripts/startup/mel_ui/space_view3d.py:8013
+widget	property:settings.reference_point	resolves-to	property:GPencilSculptGuide.reference_point	melyth/scripts/startup/mel_ui/space_view3d.py:8009
+widget	property:settings.spacing	resolves-to	property:GPencilSculptGuide.spacing	melyth/scripts/startup/mel_ui/space_view3d.py:8004
+widget	property:settings.start_normal_falloff	resolves-to	property:MeshAutomaskingSettings.start_normal_falloff	melyth/scripts/startup/mel_ui/space_view3d.py:8967
+widget	property:settings.start_normal_limit	resolves-to	property:MeshAutomaskingSettings.start_normal_limit	melyth/scripts/startup/mel_ui/space_view3d.py:8966
+widget	property:settings.type	resolves-to	property:GPencilSculptGuide.type	melyth/scripts/startup/mel_ui/space_view3d.py:7992
+widget	property:settings.unified_paint_settings.size	resolves-to	property:UnifiedPaintSettings.size	melyth/scripts/startup/mel_ui/space_view3d.py:8694
+widget	property:settings.use_automasking_boundary_edges	resolves-to	unresolved:melyth/scripts/startup/mel_ui/space_view3d.py:8906 settings.use_automasking_boundary_edges	melyth/scripts/startup/mel_ui/space_view3d.py:8906
+widget	property:settings.use_automasking_boundary_face_sets	resolves-to	unresolved:melyth/scripts/startup/mel_ui/space_view3d.py:8914 settings.use_automasking_boundary_face_sets	melyth/scripts/startup/mel_ui/space_view3d.py:8914
+widget	property:settings.use_automasking_cavity	resolves-to	unresolved:melyth/scripts/startup/mel_ui/space_view3d.py:8928 settings.use_automasking_cavity	melyth/scripts/startup/mel_ui/space_view3d.py:8928
+widget	property:settings.use_automasking_cavity_inverted	resolves-to	unresolved:melyth/scripts/startup/mel_ui/space_view3d.py:8936 settings.use_automasking_cavity_inverted	melyth/scripts/startup/mel_ui/space_view3d.py:8936
+widget	property:settings.use_automasking_custom_cavity_curve	resolves-to	unresolved:melyth/scripts/startup/mel_ui/space_view3d.py:8944 settings.use_automasking_custom_cavity_curve	melyth/scripts/startup/mel_ui/space_view3d.py:8944
+widget	property:settings.use_automasking_face_sets	resolves-to	unresolved:melyth/scripts/startup/mel_ui/space_view3d.py:8900 settings.use_automasking_face_sets	melyth/scripts/startup/mel_ui/space_view3d.py:8900
+widget	property:settings.use_automasking_start_normal	resolves-to	unresolved:melyth/scripts/startup/mel_ui/space_view3d.py:8962 settings.use_automasking_start_normal	melyth/scripts/startup/mel_ui/space_view3d.py:8962
+widget	property:settings.use_automasking_topology	resolves-to	unresolved:melyth/scripts/startup/mel_ui/space_view3d.py:8899 settings.use_automasking_topology	melyth/scripts/startup/mel_ui/space_view3d.py:8899
+widget	property:settings.use_automasking_view_normal	resolves-to	unresolved:melyth/scripts/startup/mel_ui/space_view3d.py:8952 settings.use_automasking_view_normal	melyth/scripts/startup/mel_ui/space_view3d.py:8952
+widget	property:settings.use_automasking_view_occlusion	resolves-to	unresolved:melyth/scripts/startup/mel_ui/space_view3d.py:8955 settings.use_automasking_view_occlusion	melyth/scripts/startup/mel_ui/space_view3d.py:8955
+widget	property:settings.use_default_interpolate	resolves-to	property:ParticleEdit.use_default_interpolate	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:297
+widget	property:settings.use_emitter_deflect	resolves-to	property:ParticleEdit.use_emitter_deflect	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:312
+widget	property:settings.use_guide	resolves-to	property:GPencilSculptGuide.use_guide	melyth/scripts/startup/mel_ui/space_view3d.py:951
+widget	property:settings.use_multiframe_falloff	resolves-to	property:GPencilSculptSettings.use_multiframe_falloff	melyth/scripts/startup/mel_ui/space_view3d.py:8368
+widget	property:settings.use_snapping	resolves-to	property:GPencilSculptGuide.use_snapping	melyth/scripts/startup/mel_ui/space_view3d.py:7998
+widget	property:settings.view_normal_falloff	resolves-to	property:MeshAutomaskingSettings.view_normal_falloff	melyth/scripts/startup/mel_ui/space_view3d.py:8959
+widget	property:settings.view_normal_limit	resolves-to	property:MeshAutomaskingSettings.view_normal_limit	melyth/scripts/startup/mel_ui/space_view3d.py:8958
+widget	property:shading.cavity_ridge_factor	resolves-to	property:View3DShading.cavity_ridge_factor	melyth/scripts/startup/mel_ui/space_view3d.py:6938
+widget	property:shading.cavity_type	resolves-to	property:View3DShading.cavity_type	melyth/scripts/startup/mel_ui/space_view3d.py:6918
+widget	property:shading.cavity_valley_factor	resolves-to	property:View3DShading.cavity_valley_factor	melyth/scripts/startup/mel_ui/space_view3d.py:6939
+widget	property:shading.curvature_ridge_factor	resolves-to	property:View3DShading.curvature_ridge_factor	melyth/scripts/startup/mel_ui/space_view3d.py:6944
+widget	property:shading.curvature_valley_factor	resolves-to	property:View3DShading.curvature_valley_factor	melyth/scripts/startup/mel_ui/space_view3d.py:6945
+widget	property:shading.light	resolves-to	property:View3DShading.light	melyth/scripts/startup/mel_ui/space_view3d.py:6660
+widget	property:shading.object_outline_color	resolves-to	property:View3DShading.object_outline_color	melyth/scripts/startup/mel_ui/space_view3d.py:6823
+widget	property:shading.render_pass	resolves-to	property:View3DShading.render_pass	melyth/scripts/startup/mel_ui/space_view3d.py:6966
+widget	property:shading.shadow_intensity	resolves-to	property:View3DShading.shadow_intensity	melyth/scripts/startup/mel_ui/space_view3d.py:6851
+widget	property:shading.show_backface_culling	resolves-to	property:View3DShading.show_backface_culling	melyth/scripts/startup/mel_ui/space_view3d.py:6816
+widget	property:shading.show_cavity	resolves-to	property:View3DShading.show_cavity	melyth/scripts/startup/mel_ui/space_view3d.py:6915
+widget	property:shading.show_object_outline	resolves-to	property:View3DShading.show_object_outline	melyth/scripts/startup/mel_ui/space_view3d.py:6820
+widget	property:shading.show_shadows	resolves-to	property:View3DShading.show_shadows	melyth/scripts/startup/mel_ui/space_view3d.py:6847
+widget	property:shading.show_specular_highlight	resolves-to	property:View3DShading.show_specular_highlight	melyth/scripts/startup/mel_ui/space_view3d.py:6829
+widget	property:shading.show_xray	resolves-to	property:View3DShading.show_xray	melyth/scripts/startup/mel_ui/space_view3d.py:6839
+widget	property:shading.show_xray_wireframe	resolves-to	property:View3DShading.show_xray_wireframe	melyth/scripts/startup/mel_ui/space_view3d.py:6834
+widget	property:shading.studiolight_background_alpha	resolves-to	property:View3DShading.studiolight_background_alpha	melyth/scripts/startup/mel_ui/space_view3d.py:6728
+widget	property:shading.studiolight_background_alpha	resolves-to	property:View3DShading.studiolight_background_alpha	melyth/scripts/startup/mel_ui/space_view3d.py:6752
+widget	property:shading.studiolight_background_blur	resolves-to	property:View3DShading.studiolight_background_blur	melyth/scripts/startup/mel_ui/space_view3d.py:6729
+widget	property:shading.studiolight_background_blur	resolves-to	property:View3DShading.studiolight_background_blur	melyth/scripts/startup/mel_ui/space_view3d.py:6753
+widget	property:shading.studiolight_intensity	resolves-to	property:View3DShading.studiolight_intensity	melyth/scripts/startup/mel_ui/space_view3d.py:6727
+widget	property:shading.studiolight_intensity	resolves-to	property:View3DShading.studiolight_intensity	melyth/scripts/startup/mel_ui/space_view3d.py:6751
+widget	property:shading.studiolight_rotate_z	resolves-to	property:View3DShading.studiolight_rotate_z	melyth/scripts/startup/mel_ui/space_view3d.py:6693
+widget	property:shading.studiolight_rotate_z	resolves-to	property:View3DShading.studiolight_rotate_z	melyth/scripts/startup/mel_ui/space_view3d.py:6725
+widget	property:shading.studiolight_rotate_z	resolves-to	property:View3DShading.studiolight_rotate_z	melyth/scripts/startup/mel_ui/space_view3d.py:6750
+widget	property:shading.type	resolves-to	property:View3DShading.type	melyth/scripts/startup/mel_ui/space_view3d.py:1102
+widget	property:shading.use_compositor	resolves-to	property:View3DShading.use_compositor	melyth/scripts/startup/mel_ui/space_view3d.py:6983
+widget	property:shading.use_dof	resolves-to	property:View3DShading.use_dof	melyth/scripts/startup/mel_ui/space_view3d.py:6860
+widget	property:shading.use_scene_lights	resolves-to	property:View3DShading.use_scene_lights	melyth/scripts/startup/mel_ui/space_view3d.py:6705
+widget	property:shading.use_scene_lights_render	resolves-to	property:View3DShading.use_scene_lights_render	melyth/scripts/startup/mel_ui/space_view3d.py:6733
+widget	property:shading.use_scene_world	resolves-to	property:View3DShading.use_scene_world	melyth/scripts/startup/mel_ui/space_view3d.py:6706
+widget	property:shading.use_scene_world_render	resolves-to	property:View3DShading.use_scene_world_render	melyth/scripts/startup/mel_ui/space_view3d.py:6734
+widget	property:shading.use_studiolight_view_rotation	resolves-to	property:View3DShading.use_studiolight_view_rotation	melyth/scripts/startup/mel_ui/space_view3d.py:6723
+widget	property:shading.use_world_space_lighting	resolves-to	property:View3DShading.use_world_space_lighting	melyth/scripts/startup/mel_ui/space_view3d.py:6690
+widget	property:shading.wireframe_color_type	resolves-to	property:View3DShading.wireframe_color_type	melyth/scripts/startup/mel_ui/space_view3d.py:6785
+widget	property:shading.xray_alpha	resolves-to	property:View3DShading.xray_alpha	melyth/scripts/startup/mel_ui/space_view3d.py:6842
+widget	property:shading.xray_alpha_wireframe	resolves-to	property:View3DShading.xray_alpha_wireframe	melyth/scripts/startup/mel_ui/space_view3d.py:6837
+widget	property:shelf.preview_size	resolves-to	unresolved:melyth/scripts/startup/mel_ui/asset_shelf.py:24 shelf.preview_size	melyth/scripts/startup/mel_ui/asset_shelf.py:24
+widget	property:shelf.show_names	resolves-to	unresolved:melyth/scripts/startup/mel_ui/asset_shelf.py:25 shelf.show_names	melyth/scripts/startup/mel_ui/asset_shelf.py:25
+widget	property:size_owner.size	resolves-to	property:Brush.size	melyth/scripts/startup/mel_ui/space_view3d.py:8647
+widget	property:size_owner.size	resolves-to	property:UnifiedPaintSettings.size	melyth/scripts/startup/mel_ui/space_view3d.py:8647
+widget	property:statvis.distort_max	resolves-to	property:MeshStatVis.distort_max	melyth/scripts/startup/mel_ui/space_view3d.py:7413
+widget	property:statvis.distort_min	resolves-to	property:MeshStatVis.distort_min	melyth/scripts/startup/mel_ui/space_view3d.py:7412
+widget	property:statvis.overhang_axis	resolves-to	property:MeshStatVis.overhang_axis	melyth/scripts/startup/mel_ui/space_view3d.py:7402
+widget	property:statvis.overhang_max	resolves-to	property:MeshStatVis.overhang_max	melyth/scripts/startup/mel_ui/space_view3d.py:7401
+widget	property:statvis.overhang_min	resolves-to	property:MeshStatVis.overhang_min	melyth/scripts/startup/mel_ui/space_view3d.py:7400
+widget	property:statvis.sharp_max	resolves-to	property:MeshStatVis.sharp_max	melyth/scripts/startup/mel_ui/space_view3d.py:7417
+widget	property:statvis.sharp_min	resolves-to	property:MeshStatVis.sharp_min	melyth/scripts/startup/mel_ui/space_view3d.py:7416
+widget	property:statvis.thickness_max	resolves-to	property:MeshStatVis.thickness_max	melyth/scripts/startup/mel_ui/space_view3d.py:7406
+widget	property:statvis.thickness_min	resolves-to	property:MeshStatVis.thickness_min	melyth/scripts/startup/mel_ui/space_view3d.py:7405
+widget	property:statvis.thickness_samples	resolves-to	property:MeshStatVis.thickness_samples	melyth/scripts/startup/mel_ui/space_view3d.py:7407
+widget	property:statvis.type	resolves-to	property:MeshStatVis.type	melyth/scripts/startup/mel_ui/space_view3d.py:7395
+widget	property:strength_owner.strength	resolves-to	property:Brush.strength	melyth/scripts/startup/mel_ui/space_view3d.py:8651
+widget	property:strength_owner.strength	resolves-to	property:Brush.strength	melyth/scripts/startup/mel_ui/space_view3d.py:8701
+widget	property:strength_owner.strength	resolves-to	property:UnifiedPaintSettings.strength	melyth/scripts/startup/mel_ui/space_view3d.py:8651
+widget	property:strength_owner.strength	resolves-to	property:UnifiedPaintSettings.strength	melyth/scripts/startup/mel_ui/space_view3d.py:8701
+widget	property:system.use_studio_light_edit	resolves-to	property:PreferencesSystem.use_studio_light_edit	melyth/scripts/startup/mel_ui/space_view3d.py:6675
+widget	property:tool_settings.attr	resolves-to	property:ToolSettings.use_proportional_edit	melyth/scripts/startup/mel_ui/space_view3d.py:805
+widget	property:tool_settings.double_threshold	resolves-to	property:ToolSettings.double_threshold	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:179
+widget	property:tool_settings.gpencil_sculpt.lock_axis	resolves-to	property:GPencilSculptSettings.lock_axis	melyth/scripts/startup/mel_ui/space_view3d.py:7976
+widget	property:tool_settings.gpencil_sculpt.lock_axis	resolves-to	property:GPencilSculptSettings.lock_axis	melyth/scripts/startup/mel_ui/space_view3d.py:935
+widget	property:tool_settings.gpencil_sculpt.use_automasking_layer_active	resolves-to	property:GPencilSculptSettings.use_automasking_layer_active	melyth/scripts/startup/mel_ui/space_view3d.py:8749
+widget	property:tool_settings.gpencil_sculpt.use_automasking_layer_stroke	resolves-to	property:GPencilSculptSettings.use_automasking_layer_stroke	melyth/scripts/startup/mel_ui/space_view3d.py:8746
+widget	property:tool_settings.gpencil_sculpt.use_automasking_material_active	resolves-to	property:GPencilSculptSettings.use_automasking_material_active	melyth/scripts/startup/mel_ui/space_view3d.py:8750
+widget	property:tool_settings.gpencil_sculpt.use_automasking_material_stroke	resolves-to	property:GPencilSculptSettings.use_automasking_material_stroke	melyth/scripts/startup/mel_ui/space_view3d.py:8747
+widget	property:tool_settings.gpencil_sculpt.use_automasking_stroke	resolves-to	property:GPencilSculptSettings.use_automasking_stroke	melyth/scripts/startup/mel_ui/space_view3d.py:8745
+widget	property:tool_settings.gpencil_stroke_placement_view3d	resolves-to	property:ToolSettings.gpencil_stroke_placement_view3d	melyth/scripts/startup/mel_ui/space_view3d.py:7946
+widget	property:tool_settings.gpencil_stroke_placement_view3d	resolves-to	property:ToolSettings.gpencil_stroke_placement_view3d	melyth/scripts/startup/mel_ui/space_view3d.py:926
+widget	property:tool_settings.gpencil_stroke_snap_mode	resolves-to	property:ToolSettings.gpencil_stroke_snap_mode	melyth/scripts/startup/mel_ui/space_view3d.py:7960
+widget	property:tool_settings.gpencil_surface_offset	resolves-to	property:ToolSettings.gpencil_surface_offset	melyth/scripts/startup/mel_ui/space_view3d.py:7952
+widget	property:tool_settings.particle_edit.select_mode	resolves-to	property:ParticleEdit.select_mode	melyth/scripts/startup/mel_ui/space_view3d.py:861
+widget	property:tool_settings.proportional_distance	resolves-to	property:ToolSettings.proportional_distance	melyth/scripts/startup/mel_ui/space_view3d.py:7905
+widget	property:tool_settings.proportional_edit_falloff	resolves-to	property:ToolSettings.proportional_edit_falloff	melyth/scripts/startup/mel_ui/space_view3d.py:7904
+widget	property:tool_settings.proportional_edit_falloff	resolves-to	property:ToolSettings.proportional_edit_falloff	melyth/scripts/startup/mel_ui/space_view3d.py:808
+widget	property:tool_settings.snap_angle_increment_3d	resolves-to	property:ToolSettings.snap_angle_increment_3d	melyth/scripts/startup/mel_ui/space_view3d.py:7863
+widget	property:tool_settings.snap_angle_increment_3d	resolves-to	property:ToolSettings.snap_angle_increment_3d	melyth/scripts/startup/mel_ui/space_view3d.py:7879
+widget	property:tool_settings.snap_angle_increment_3d_precision	resolves-to	property:ToolSettings.snap_angle_increment_3d_precision	melyth/scripts/startup/mel_ui/space_view3d.py:7864
+widget	property:tool_settings.snap_elements_base	resolves-to	property:ToolSettings.snap_elements_base	melyth/scripts/startup/mel_ui/space_view3d.py:7784
+widget	property:tool_settings.snap_elements_individual	resolves-to	property:ToolSettings.snap_elements_individual	melyth/scripts/startup/mel_ui/space_view3d.py:7787
+widget	property:tool_settings.snap_face_nearest_steps	resolves-to	property:ToolSettings.snap_face_nearest_steps	melyth/scripts/startup/mel_ui/space_view3d.py:7800
+widget	property:tool_settings.snap_target	resolves-to	property:ToolSettings.snap_target	melyth/scripts/startup/mel_ui/space_view3d.py:7781
+widget	property:tool_settings.transform_pivot_point	resolves-to	property:ToolSettings.transform_pivot_point	melyth/scripts/startup/mel_ui/space_view3d.py:734
+widget	property:tool_settings.use_auto_normalize	resolves-to	property:ToolSettings.use_auto_normalize	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1222
+widget	property:tool_settings.use_auto_normalize	resolves-to	property:ToolSettings.use_auto_normalize	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1612
+widget	property:tool_settings.use_edge_path_live_unwrap	resolves-to	property:ToolSettings.use_edge_path_live_unwrap	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:196
+widget	property:tool_settings.use_gpencil_automerge_strokes	resolves-to	property:ToolSettings.use_gpencil_automerge_strokes	melyth/scripts/startup/mel_ui/space_view3d.py:257
+widget	property:tool_settings.use_gpencil_draw_additive	resolves-to	property:ToolSettings.use_gpencil_draw_additive	melyth/scripts/startup/mel_ui/space_view3d.py:256
+widget	property:tool_settings.use_gpencil_draw_onback	resolves-to	property:ToolSettings.use_gpencil_draw_onback	melyth/scripts/startup/mel_ui/space_view3d.py:259
+widget	property:tool_settings.use_gpencil_project_only_selected	resolves-to	property:ToolSettings.use_gpencil_project_only_selected	melyth/scripts/startup/mel_ui/space_view3d.py:7954
+widget	property:tool_settings.use_gpencil_select_mask_point	resolves-to	property:ToolSettings.use_gpencil_select_mask_point	melyth/scripts/startup/mel_ui/space_view3d.py:906
+widget	property:tool_settings.use_gpencil_select_mask_segment	resolves-to	property:ToolSettings.use_gpencil_select_mask_segment	melyth/scripts/startup/mel_ui/space_view3d.py:908
+widget	property:tool_settings.use_gpencil_select_mask_stroke	resolves-to	property:ToolSettings.use_gpencil_select_mask_stroke	melyth/scripts/startup/mel_ui/space_view3d.py:907
+widget	property:tool_settings.use_gpencil_vertex_select_mask_point	resolves-to	property:ToolSettings.use_gpencil_vertex_select_mask_point	melyth/scripts/startup/mel_ui/space_view3d.py:912
+widget	property:tool_settings.use_gpencil_vertex_select_mask_segment	resolves-to	property:ToolSettings.use_gpencil_vertex_select_mask_segment	melyth/scripts/startup/mel_ui/space_view3d.py:914
+widget	property:tool_settings.use_gpencil_vertex_select_mask_stroke	resolves-to	property:ToolSettings.use_gpencil_vertex_select_mask_stroke	melyth/scripts/startup/mel_ui/space_view3d.py:913
+widget	property:tool_settings.use_gpencil_weight_data_add	resolves-to	property:ToolSettings.use_gpencil_weight_data_add	melyth/scripts/startup/mel_ui/space_view3d.py:258
+widget	property:tool_settings.use_grease_pencil_multi_frame_editing	resolves-to	property:ToolSettings.use_grease_pencil_multi_frame_editing	melyth/scripts/startup/mel_ui/space_view3d.py:240
+widget	property:tool_settings.use_lock_relative	resolves-to	property:ToolSettings.use_lock_relative	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1223
+widget	property:tool_settings.use_mesh_automerge	resolves-to	property:ToolSettings.use_mesh_automerge	melyth/scripts/startup/mel_ui/space_view3d.py:182
+widget	property:tool_settings.use_mesh_automerge	resolves-to	property:ToolSettings.use_mesh_automerge	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:175
+widget	property:tool_settings.use_mesh_automerge_and_split	resolves-to	property:ToolSettings.use_mesh_automerge_and_split	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:178
+widget	property:tool_settings.use_multipaint	resolves-to	property:ToolSettings.use_multipaint	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1224
+widget	property:tool_settings.use_proportional_connected	resolves-to	property:ToolSettings.use_proportional_connected	melyth/scripts/startup/mel_ui/space_view3d.py:7898
+widget	property:tool_settings.use_proportional_projected	resolves-to	property:ToolSettings.use_proportional_projected	melyth/scripts/startup/mel_ui/space_view3d.py:7901
+widget	property:tool_settings.use_snap	resolves-to	property:ToolSettings.use_snap	melyth/scripts/startup/mel_ui/space_view3d.py:770
+widget	property:tool_settings.use_snap_align_rotation	resolves-to	property:ToolSettings.use_snap_align_rotation	melyth/scripts/startup/mel_ui/space_view3d.py:7804
+widget	property:tool_settings.use_snap_backface_culling	resolves-to	property:ToolSettings.use_snap_backface_culling	melyth/scripts/startup/mel_ui/space_view3d.py:7805
+widget	property:tool_settings.use_snap_edit	resolves-to	property:ToolSettings.use_snap_edit	melyth/scripts/startup/mel_ui/space_view3d.py:7819
+widget	property:tool_settings.use_snap_grid_absolute	resolves-to	property:ToolSettings.use_snap_grid_absolute	melyth/scripts/startup/mel_ui/space_view3d.py:7792
+widget	property:tool_settings.use_snap_nonedit	resolves-to	property:ToolSettings.use_snap_nonedit	melyth/scripts/startup/mel_ui/space_view3d.py:7825
+widget	property:tool_settings.use_snap_peel_object	resolves-to	property:ToolSettings.use_snap_peel_object	melyth/scripts/startup/mel_ui/space_view3d.py:7795
+widget	property:tool_settings.use_snap_rotate	resolves-to	property:ToolSettings.use_snap_rotate	melyth/scripts/startup/mel_ui/space_view3d.py:7847
+widget	property:tool_settings.use_snap_scale	resolves-to	property:ToolSettings.use_snap_scale	melyth/scripts/startup/mel_ui/space_view3d.py:7854
+widget	property:tool_settings.use_snap_selectable	resolves-to	property:ToolSettings.use_snap_selectable	melyth/scripts/startup/mel_ui/space_view3d.py:7831
+widget	property:tool_settings.use_snap_self	resolves-to	property:ToolSettings.use_snap_self	melyth/scripts/startup/mel_ui/space_view3d.py:7813
+widget	property:tool_settings.use_snap_to_same_target	resolves-to	property:ToolSettings.use_snap_to_same_target	melyth/scripts/startup/mel_ui/space_view3d.py:7798
+widget	property:tool_settings.use_snap_translate	resolves-to	property:ToolSettings.use_snap_translate	melyth/scripts/startup/mel_ui/space_view3d.py:7840
+widget	property:tool_settings.use_transform_correct_face_attributes	resolves-to	property:ToolSettings.use_transform_correct_face_attributes	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:157
+widget	property:tool_settings.use_transform_correct_keep_connected	resolves-to	property:ToolSettings.use_transform_correct_keep_connected	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:160
+widget	property:tool_settings.use_transform_data_origin	resolves-to	property:ToolSettings.use_transform_data_origin	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:116
+widget	property:tool_settings.use_transform_pivot_point_align	resolves-to	property:ToolSettings.use_transform_pivot_point_align	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:117
+widget	property:tool_settings.use_transform_pivot_point_align	resolves-to	property:ToolSettings.use_transform_pivot_point_align	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:233
+widget	property:tool_settings.use_transform_skip_children	resolves-to	property:ToolSettings.use_transform_skip_children	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:118
+widget	property:tool_settings.vertex_group_user	resolves-to	property:ToolSettings.vertex_group_user	melyth/scripts/startup/mel_ui/space_view3d.py:7377
+widget	property:tool_settings.vertex_group_user	resolves-to	property:ToolSettings.vertex_group_user	melyth/scripts/startup/mel_ui/space_view3d.py:7760
+widget	property:ups.use_unified_color	resolves-to	property:UnifiedPaintSettings.use_unified_color	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1689
+widget	property:ups.use_unified_size	resolves-to	property:UnifiedPaintSettings.use_unified_size	melyth/scripts/startup/mel_ui/space_view3d.py:8649
+widget	property:ups.use_unified_strength	resolves-to	property:UnifiedPaintSettings.use_unified_strength	melyth/scripts/startup/mel_ui/space_view3d.py:8653
+widget	property:ups.use_unified_strength	resolves-to	property:UnifiedPaintSettings.use_unified_strength	melyth/scripts/startup/mel_ui/space_view3d.py:8703
+widget	property:view.attr_s	resolves-to	unresolved:melyth/scripts/startup/mel_ui/space_view3d.py:6606 view.attr_s	melyth/scripts/startup/mel_ui/space_view3d.py:6606
+widget	property:view.attr_v	resolves-to	unresolved:melyth/scripts/startup/mel_ui/space_view3d.py:6608 view.attr_v	melyth/scripts/startup/mel_ui/space_view3d.py:6608
+widget	property:view.camera	resolves-to	property:SpaceView3D.camera	melyth/scripts/startup/mel_ui/space_view3d.py:6404
+widget	property:view.clip_end	resolves-to	property:SpaceView3D.clip_end	melyth/scripts/startup/mel_ui/space_view3d.py:6393
+widget	property:view.clip_start	resolves-to	property:SpaceView3D.clip_start	melyth/scripts/startup/mel_ui/space_view3d.py:6392
+widget	property:view.lens	resolves-to	property:SpaceView3D.lens	melyth/scripts/startup/mel_ui/space_view3d.py:6389
+widget	property:view.lock_bone	resolves-to	property:SpaceView3D.lock_bone	melyth/scripts/startup/mel_ui/space_view3d.py:6440
+widget	property:view.lock_camera	resolves-to	property:SpaceView3D.lock_camera	melyth/scripts/startup/mel_ui/space_view3d.py:6450
+widget	property:view.lock_cursor	resolves-to	property:SpaceView3D.lock_cursor	melyth/scripts/startup/mel_ui/space_view3d.py:6449
+widget	property:view.lock_object	resolves-to	property:SpaceView3D.lock_object	melyth/scripts/startup/mel_ui/space_view3d.py:6436
+widget	property:view.overlay.show_camera_passepartout	resolves-to	property:View3DOverlay.show_camera_passepartout	melyth/scripts/startup/mel_ui/space_view3d.py:6408
+widget	property:view.region_3d.lock_rotation	resolves-to	property:RegionView3D.lock_rotation	melyth/scripts/startup/mel_ui/space_view3d.py:6451
+widget	property:view.show_bundle_names	resolves-to	property:SpaceView3D.show_bundle_names	melyth/scripts/startup/mel_ui/space_view3d.py:7285
+widget	property:view.show_camera_path	resolves-to	property:SpaceView3D.show_camera_path	melyth/scripts/startup/mel_ui/space_view3d.py:7282
+widget	property:view.show_gizmo	resolves-to	property:SpaceView3D.show_gizmo	melyth/scripts/startup/mel_ui/space_view3d.py:1055
+widget	property:view.show_gizmo_camera_dof_distance	resolves-to	property:SpaceView3D.show_gizmo_camera_dof_distance	melyth/scripts/startup/mel_ui/space_view3d.py:7032
+widget	property:view.show_gizmo_camera_lens	resolves-to	property:SpaceView3D.show_gizmo_camera_lens	melyth/scripts/startup/mel_ui/space_view3d.py:7031
+widget	property:view.show_gizmo_context	resolves-to	property:SpaceView3D.show_gizmo_context	melyth/scripts/startup/mel_ui/space_view3d.py:7007
+widget	property:view.show_gizmo_empty_force_field	resolves-to	property:SpaceView3D.show_gizmo_empty_force_field	melyth/scripts/startup/mel_ui/space_view3d.py:7026
+widget	property:view.show_gizmo_empty_image	resolves-to	property:SpaceView3D.show_gizmo_empty_image	melyth/scripts/startup/mel_ui/space_view3d.py:7025
+widget	property:view.show_gizmo_light_look_at	resolves-to	property:SpaceView3D.show_gizmo_light_look_at	melyth/scripts/startup/mel_ui/space_view3d.py:7029
+widget	property:view.show_gizmo_light_size	resolves-to	property:SpaceView3D.show_gizmo_light_size	melyth/scripts/startup/mel_ui/space_view3d.py:7028
+widget	property:view.show_gizmo_modifier	resolves-to	property:SpaceView3D.show_gizmo_modifier	melyth/scripts/startup/mel_ui/space_view3d.py:7006
+widget	property:view.show_gizmo_navigate	resolves-to	property:SpaceView3D.show_gizmo_navigate	melyth/scripts/startup/mel_ui/space_view3d.py:7004
+widget	property:view.show_gizmo_object_rotate	resolves-to	property:SpaceView3D.show_gizmo_object_rotate	melyth/scripts/startup/mel_ui/space_view3d.py:7016
+widget	property:view.show_gizmo_object_scale	resolves-to	property:SpaceView3D.show_gizmo_object_scale	melyth/scripts/startup/mel_ui/space_view3d.py:7017
+widget	property:view.show_gizmo_object_translate	resolves-to	property:SpaceView3D.show_gizmo_object_translate	melyth/scripts/startup/mel_ui/space_view3d.py:7015
+widget	property:view.show_gizmo_tool	resolves-to	property:SpaceView3D.show_gizmo_tool	melyth/scripts/startup/mel_ui/space_view3d.py:7005
+widget	property:view.show_reconstruction	resolves-to	property:SpaceView3D.show_reconstruction	melyth/scripts/startup/mel_ui/space_view3d.py:7269
+widget	property:view.show_stereo_3d_cameras	resolves-to	property:SpaceView3D.show_stereo_3d_cameras	melyth/scripts/startup/mel_ui/space_view3d.py:8210
+widget	property:view.show_stereo_3d_convergence_plane	resolves-to	property:SpaceView3D.show_stereo_3d_convergence_plane	melyth/scripts/startup/mel_ui/space_view3d.py:8214
+widget	property:view.show_stereo_3d_volume	resolves-to	property:SpaceView3D.show_stereo_3d_volume	melyth/scripts/startup/mel_ui/space_view3d.py:8220
+widget	property:view.stereo_3d_camera	resolves-to	property:SpaceView3D.stereo_3d_camera	melyth/scripts/startup/mel_ui/space_view3d.py:8205
+widget	property:view.stereo_3d_convergence_plane_alpha	resolves-to	property:SpaceView3D.stereo_3d_convergence_plane_alpha	melyth/scripts/startup/mel_ui/space_view3d.py:8216
+widget	property:view.stereo_3d_volume_alpha	resolves-to	property:SpaceView3D.stereo_3d_volume_alpha	melyth/scripts/startup/mel_ui/space_view3d.py:8223
+widget	property:view.tracks_display_size	resolves-to	property:SpaceView3D.tracks_display_size	melyth/scripts/startup/mel_ui/space_view3d.py:7291
+widget	property:view.tracks_display_type	resolves-to	property:SpaceView3D.tracks_display_type	melyth/scripts/startup/mel_ui/space_view3d.py:7290
+widget	property:view.use_local_camera	resolves-to	property:SpaceView3D.use_local_camera	melyth/scripts/startup/mel_ui/space_view3d.py:6401
+widget	property:view.use_local_collections	resolves-to	property:SpaceView3D.use_local_collections	melyth/scripts/startup/mel_ui/space_view3d.py:6543
+widget	property:view.use_render_border	resolves-to	property:SpaceView3D.use_render_border	melyth/scripts/startup/mel_ui/space_view3d.py:6413
+widget	property:workspace.object_mode	resolves-to	property:WorkSpace.object_mode	melyth/scripts/startup/mel_ui/properties_workspace.py:38
+widget	property:workspace.sequencer_scene	resolves-to	property:WorkSpace.sequencer_scene	melyth/scripts/startup/mel_ui/properties_workspace.py:39
+widget	property:workspace.use_filter_by_owner	resolves-to	property:WorkSpace.use_filter_by_owner	melyth/scripts/startup/mel_ui/properties_workspace.py:51
+widget	property:workspace.use_pin_scene	resolves-to	property:WorkSpace.use_pin_scene	melyth/scripts/startup/mel_ui/properties_workspace.py:37
+widget	property:workspace.use_scene_time_sync	resolves-to	property:WorkSpace.use_scene_time_sync	melyth/scripts/startup/mel_ui/properties_workspace.py:40
+widget	property:wpaint.use_group_restrict	resolves-to	property:VertexPaint.use_group_restrict	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1226
+widget	template:template_ID	resolves-to	property:BrushGpencilSettings.material	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1825
+widget	template:template_ID	resolves-to	property:ImagePaint.stencil_image	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:741
+widget	template:template_ID	resolves-to	property:Object.active_material	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1827
+widget	template:template_ID	resolves-to	property:Paint.palette	melyth/scripts/startup/mel_ui/space_view3d.py:9093
+widget	template:template_ID	resolves-to	property:Paint.palette	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1735
+widget	template:template_ID	resolves-to	property:Paint.palette	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:2298
+widget	template:template_ID	resolves-to	unresolved:melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:486 mode_settings.self.canvas_image_attr_name	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:486
+widget	template:template_ID_preview	resolves-to	property:TextureSlot.texture	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:821
+widget	template:template_ID_preview	resolves-to	unresolved:melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:795 tex_slot.texture	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:795
+widget	template:template_color_picker	resolves-to	property:Brush.color	melyth/scripts/startup/mel_ui/space_view3d.py:8593
+widget	template:template_color_picker	resolves-to	property:Brush.color	melyth/scripts/startup/mel_ui/space_view3d.py:8686
+widget	template:template_color_picker	resolves-to	property:Brush.color	melyth/scripts/startup/mel_ui/space_view3d.py:9080
+widget	template:template_color_picker	resolves-to	property:Brush.color	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1677
+widget	template:template_color_picker	resolves-to	property:Brush.color	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:2242
+widget	template:template_color_picker	resolves-to	property:UnifiedPaintSettings.color	melyth/scripts/startup/mel_ui/space_view3d.py:8686
+widget	template:template_color_picker	resolves-to	property:UnifiedPaintSettings.color	melyth/scripts/startup/mel_ui/space_view3d.py:9080
+widget	template:template_color_picker	resolves-to	property:UnifiedPaintSettings.color	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1677
+widget	template:template_color_picker	resolves-to	property:UnifiedPaintSettings.color	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:2242
+widget	template:template_curve_mapping	resolves-to	property:Brush.curve_random_hue	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:2124
+widget	template:template_curve_mapping	resolves-to	property:Brush.curve_random_saturation	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:2131
+widget	template:template_curve_mapping	resolves-to	property:Brush.curve_random_value	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:2138
+widget	template:template_curve_mapping	resolves-to	property:BrushGpencilSettings.curve_jitter	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:2155
+widget	template:template_curve_mapping	resolves-to	property:BrushGpencilSettings.curve_random_pressure	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:2099
+widget	template:template_curve_mapping	resolves-to	property:BrushGpencilSettings.curve_random_strength	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:2106
+widget	template:template_curve_mapping	resolves-to	property:BrushGpencilSettings.curve_random_uv	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:2113
+widget	template:template_curve_mapping	resolves-to	property:GPencilSculptSettings.multiframe_falloff_curve	melyth/scripts/startup/mel_ui/space_view3d.py:8372
+widget	template:template_curve_mapping	resolves-to	property:GPencilSculptSettings.thickness_primitive_curve	melyth/scripts/startup/mel_ui/space_topbar.py:699
+widget	template:template_curve_mapping	resolves-to	property:MeshAutomaskingSettings.cavity_curve	melyth/scripts/startup/mel_ui/space_view3d.py:8947
+widget	template:template_curve_mapping	resolves-to	property:Paint.cavity_curve	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1383
+widget	template:template_curve_mapping	resolves-to	unresolved:melyth/scripts/startup/mel_ui/space_view3d.py:9152 brush.curves_sculpt_settings.curve_parameter_falloff	melyth/scripts/startup/mel_ui/space_view3d.py:9152
+widget	template:template_icon_view	resolves-to	property:View3DShading.studio_light	melyth/scripts/startup/mel_ui/space_view3d.py:6673
+widget	template:template_icon_view	resolves-to	property:View3DShading.studio_light	melyth/scripts/startup/mel_ui/space_view3d.py:6698
+widget	template:template_icon_view	resolves-to	property:View3DShading.studio_light	melyth/scripts/startup/mel_ui/space_view3d.py:6714
+widget	template:template_icon_view	resolves-to	property:View3DShading.studio_light	melyth/scripts/startup/mel_ui/space_view3d.py:6743
+widget	template:template_list	resolves-to	property:Curves.color_attributes	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:500
+widget	template:template_list	resolves-to	property:Curves.color_attributes	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:635
+widget	template:template_list	resolves-to	property:GreasePencil.color_attributes	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:500
+widget	template:template_list	resolves-to	property:GreasePencil.color_attributes	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:635
+widget	template:template_list	resolves-to	property:Material.texture_paint_slots	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:462
+widget	template:template_list	resolves-to	property:Mesh.color_attributes	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:500
+widget	template:template_list	resolves-to	property:Mesh.color_attributes	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:635
+widget	template:template_list	resolves-to	property:Object.material_slots	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:454
+widget	template:template_list	resolves-to	property:Object.particle_systems	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1435
+widget	template:template_list	resolves-to	property:Object.vertex_groups	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:681
+widget	template:template_list	resolves-to	property:PointCache.point_caches	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1447
+widget	template:template_list	resolves-to	property:PointCloud.color_attributes	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:500
+widget	template:template_list	resolves-to	property:PointCloud.color_attributes	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:635
+widget	template:template_list	resolves-to	property:Preferences.addons	melyth/scripts/startup/mel_ui/properties_workspace.py:71
+widget	template:template_palette	resolves-to	property:Paint.palette	melyth/scripts/startup/mel_ui/space_view3d.py:9095
+widget	template:template_palette	resolves-to	property:Paint.palette	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1737
+widget	template:template_palette	resolves-to	property:Paint.palette	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:2300
+widget	unresolved:melyth/scripts/startup/mel_ui/asset_shelf.py:24 shelf.preview_size	because	reason:Context and its subtypes define no RNA property asset_shelf in the C sources	melyth/scripts/startup/mel_ui/asset_shelf.py:24
+widget	unresolved:melyth/scripts/startup/mel_ui/asset_shelf.py:25 shelf.show_names	because	reason:Context and its subtypes define no RNA property asset_shelf in the C sources	melyth/scripts/startup/mel_ui/asset_shelf.py:25
+widget	unresolved:melyth/scripts/startup/mel_ui/space_view3d.py:6606 view.attr_s	because	reason:the property name is computed at run time	melyth/scripts/startup/mel_ui/space_view3d.py:6606
+widget	unresolved:melyth/scripts/startup/mel_ui/space_view3d.py:6608 view.attr_v	because	reason:the property name is computed at run time	melyth/scripts/startup/mel_ui/space_view3d.py:6608
+widget	unresolved:melyth/scripts/startup/mel_ui/space_view3d.py:8620 layer.name	because	reason:the branches give different kinds of value	melyth/scripts/startup/mel_ui/space_view3d.py:8620
+widget	unresolved:melyth/scripts/startup/mel_ui/space_view3d.py:8662 layer.name	because	reason:the branches give different kinds of value	melyth/scripts/startup/mel_ui/space_view3d.py:8662
+widget	unresolved:melyth/scripts/startup/mel_ui/space_view3d.py:8712 layer.name	because	reason:the branches give different kinds of value	melyth/scripts/startup/mel_ui/space_view3d.py:8712
+widget	unresolved:melyth/scripts/startup/mel_ui/space_view3d.py:8899 settings.use_automasking_topology	because	reason:MeshAutomaskingSettings and its subtypes define no RNA property use_automasking_topology in the C sources	melyth/scripts/startup/mel_ui/space_view3d.py:8899
+widget	unresolved:melyth/scripts/startup/mel_ui/space_view3d.py:8900 settings.use_automasking_face_sets	because	reason:MeshAutomaskingSettings and its subtypes define no RNA property use_automasking_face_sets in the C sources	melyth/scripts/startup/mel_ui/space_view3d.py:8900
+widget	unresolved:melyth/scripts/startup/mel_ui/space_view3d.py:8906 settings.use_automasking_boundary_edges	because	reason:MeshAutomaskingSettings and its subtypes define no RNA property use_automasking_boundary_edges in the C sources	melyth/scripts/startup/mel_ui/space_view3d.py:8906
+widget	unresolved:melyth/scripts/startup/mel_ui/space_view3d.py:8914 settings.use_automasking_boundary_face_sets	because	reason:MeshAutomaskingSettings and its subtypes define no RNA property use_automasking_boundary_face_sets in the C sources	melyth/scripts/startup/mel_ui/space_view3d.py:8914
+widget	unresolved:melyth/scripts/startup/mel_ui/space_view3d.py:8928 settings.use_automasking_cavity	because	reason:MeshAutomaskingSettings and its subtypes define no RNA property use_automasking_cavity in the C sources	melyth/scripts/startup/mel_ui/space_view3d.py:8928
+widget	unresolved:melyth/scripts/startup/mel_ui/space_view3d.py:8936 settings.use_automasking_cavity_inverted	because	reason:MeshAutomaskingSettings and its subtypes define no RNA property use_automasking_cavity_inverted in the C sources	melyth/scripts/startup/mel_ui/space_view3d.py:8936
+widget	unresolved:melyth/scripts/startup/mel_ui/space_view3d.py:8944 settings.use_automasking_custom_cavity_curve	because	reason:MeshAutomaskingSettings and its subtypes define no RNA property use_automasking_custom_cavity_curve in the C sources	melyth/scripts/startup/mel_ui/space_view3d.py:8944
+widget	unresolved:melyth/scripts/startup/mel_ui/space_view3d.py:8952 settings.use_automasking_view_normal	because	reason:MeshAutomaskingSettings and its subtypes define no RNA property use_automasking_view_normal in the C sources	melyth/scripts/startup/mel_ui/space_view3d.py:8952
+widget	unresolved:melyth/scripts/startup/mel_ui/space_view3d.py:8955 settings.use_automasking_view_occlusion	because	reason:MeshAutomaskingSettings and its subtypes define no RNA property use_automasking_view_occlusion in the C sources	melyth/scripts/startup/mel_ui/space_view3d.py:8955
+widget	unresolved:melyth/scripts/startup/mel_ui/space_view3d.py:8962 settings.use_automasking_start_normal	because	reason:MeshAutomaskingSettings and its subtypes define no RNA property use_automasking_start_normal in the C sources	melyth/scripts/startup/mel_ui/space_view3d.py:8962
+widget	unresolved:melyth/scripts/startup/mel_ui/space_view3d.py:9122 brush.curves_sculpt_settings.use_length_interpolate	because	reason:ParticleBrush and its subtypes define no RNA property curves_sculpt_settings in the C sources	melyth/scripts/startup/mel_ui/space_view3d.py:9122
+widget	unresolved:melyth/scripts/startup/mel_ui/space_view3d.py:9123 brush.curves_sculpt_settings.use_radius_interpolate	because	reason:ParticleBrush and its subtypes define no RNA property curves_sculpt_settings in the C sources	melyth/scripts/startup/mel_ui/space_view3d.py:9123
+widget	unresolved:melyth/scripts/startup/mel_ui/space_view3d.py:9124 brush.curves_sculpt_settings.use_shape_interpolate	because	reason:ParticleBrush and its subtypes define no RNA property curves_sculpt_settings in the C sources	melyth/scripts/startup/mel_ui/space_view3d.py:9124
+widget	unresolved:melyth/scripts/startup/mel_ui/space_view3d.py:9125 brush.curves_sculpt_settings.use_point_count_interpolate	because	reason:ParticleBrush and its subtypes define no RNA property curves_sculpt_settings in the C sources	melyth/scripts/startup/mel_ui/space_view3d.py:9125
+widget	unresolved:melyth/scripts/startup/mel_ui/space_view3d.py:9129 brush.curves_sculpt_settings.curve_length	because	reason:ParticleBrush and its subtypes define no RNA property curves_sculpt_settings in the C sources	melyth/scripts/startup/mel_ui/space_view3d.py:9129
+widget	unresolved:melyth/scripts/startup/mel_ui/space_view3d.py:9133 brush.curves_sculpt_settings.curve_radius	because	reason:ParticleBrush and its subtypes define no RNA property curves_sculpt_settings in the C sources	melyth/scripts/startup/mel_ui/space_view3d.py:9133
+widget	unresolved:melyth/scripts/startup/mel_ui/space_view3d.py:9137 brush.curves_sculpt_settings.points_per_curve	because	reason:ParticleBrush and its subtypes define no RNA property curves_sculpt_settings in the C sources	melyth/scripts/startup/mel_ui/space_view3d.py:9137
+widget	unresolved:melyth/scripts/startup/mel_ui/space_view3d.py:9152 brush.curves_sculpt_settings.curve_parameter_falloff	because	reason:ParticleBrush and its subtypes define no RNA property curves_sculpt_settings in the C sources	melyth/scripts/startup/mel_ui/space_view3d.py:9152
+widget	unresolved:melyth/scripts/startup/mel_ui/space_view3d.py:9176 brush.curves_sculpt_settings.use_uniform_scale	because	reason:ParticleBrush and its subtypes define no RNA property curves_sculpt_settings in the C sources	melyth/scripts/startup/mel_ui/space_view3d.py:9176
+widget	unresolved:melyth/scripts/startup/mel_ui/space_view3d.py:9177 brush.curves_sculpt_settings.minimum_length	because	reason:ParticleBrush and its subtypes define no RNA property curves_sculpt_settings in the C sources	melyth/scripts/startup/mel_ui/space_view3d.py:9177
+widget	unresolved:melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1123 WindowManager.operator_properties_last('sculpt.symmetrize').merge_tolerance	because	reason:the RNA function operator_properties_last is not typed by the index	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:1123
+widget	unresolved:melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:2146 paint.show_jitter_curve	because	reason:GpPaint and its subtypes define no RNA property show_jitter_curve in the C sources	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:2146
+widget	unresolved:melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:446 mode_settings.self.canvas_source_attr_name	because	reason:the property name is computed at run time	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:446
+widget	unresolved:melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:486 mode_settings.self.canvas_image_attr_name	because	reason:the property name is computed at run time	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:486
+widget	unresolved:melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:539 mode_settings.interpolation	because	reason:the parameter mode_settings of draw_image_interpolation takes its type from callers that give none	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:539
+widget	unresolved:melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:795 tex_slot.texture	because	reason:ParticleBrush and its subtypes define no RNA property texture_slot in the C sources	melyth/scripts/startup/mel_ui/space_view3d_toolbar.py:795

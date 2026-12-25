@@ -1,4 +1,7 @@
 form	split
+panel	interface.appearance	Appearance
+node	body	0		listed	interface.style	Interface
+node	body	0		listed	interface.icon_set	Icons
 panel	interface.display	Display
 node	body	0		toggle	interface.splash_screen	Splash Screen
 node	body	0		toggle	interface.developer_extras	Developer Extras

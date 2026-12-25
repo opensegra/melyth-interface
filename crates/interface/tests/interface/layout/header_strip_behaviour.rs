@@ -377,7 +377,7 @@ fn a_header_pulldown_pads_by_three_quarters_of_a_unit_and_a_chevroned_popover_by
         laid.targets[0].rect.width, popover,
         "item_menu() leaves text_pad_compact in place for a header popover with no icon, so its width is the text \
          plus ceil(1.25 * UI_UNIT_X), while only a chevron-less pulldown drops to 0.75 \
-         (blender/source/blender/editors/interface/interface_layout.cc:415, :2965-2976)"
+         (melyth/source/melyth/editors/interface/interface_layout.cc:415, :2965-2976)"
     );
     assert_eq!(laid.targets[1].rect.width, pulldown);
     assert!(popover > pulldown, "the popover pad is the wider of the two");
@@ -404,7 +404,7 @@ fn a_chevroned_label_is_clipped_to_its_button_and_fits_inside_the_compact_pad() 
         clip.max_x(),
         button.max_x() - chevron_room,
         "widget_menubut() takes (6 * height) / 10 off xmax before the text is drawn, so the label is clipped to \
-         what is left of the button (blender/source/blender/editors/interface/interface_widgets.cc:4185-4186)"
+         what is left of the button (melyth/source/melyth/editors/interface/interface_widgets.cc:4185-4186)"
     );
     assert!(clip.x >= button.x, "and the label is clipped to its own button, not to the whole bar");
     assert!(
@@ -446,8 +446,8 @@ fn a_chevroned_popover_always_paints_the_menu_box_while_a_pulldown_paints_none_u
         popover_box.outline, theme.menu.outline,
         "a header popover is a Menu button drawn by widget_menubut(), whose widget_init() leaves draw_inner and \
          draw_outline on, so it always shows wcol_menu.outline 0x3d3d3dff \
-         (blender/source/blender/editors/interface/interface_widgets.cc:597-611, :4159-4187, :5311-5315; \
-         blender/release/datafiles/userdef/userdef_default_theme.c:132-141)"
+         (melyth/source/melyth/editors/interface/interface_widgets.cc:597-611, :4159-4187, :5311-5315; \
+         melyth/release/datafiles/userdef/userdef_default_theme.c:132-141)"
     );
     assert_eq!(popover_box.fill_top, theme.menu.inner, "and wcol_menu.inner 0x282828ff behind it");
     assert!(popover_box.emboss.is_some(), "and the emboss line, since the outline is not transparent");
@@ -682,8 +682,8 @@ fn a_horizontally_scaled_toggle_is_measured_at_the_scaled_unit_and_then_scaled_a
     assert!(
         (scaled.targets[0].rect.width - wanted).abs() < 0.01,
         "row_for_mirror sets sub.scale_x = 0.6, so text_icon_width_ex measures at UI_UNIT_X * scale_x and \
-         ui_item_scale then multiplies the width by the same 0.6 (scripts/startup/bl_ui/space_view3d.py:159-182, \
-         source/blender/editors/interface/interface_layout.cc:430, :413, :5480-5502, :5520); the strip laid out \
+         ui_item_scale then multiplies the width by the same 0.6 (scripts/startup/mel_ui/space_view3d.py:159-182, \
+         source/melyth/editors/interface/interface_layout.cc:430, :413, :5480-5502, :5520); the strip laid out \
          {} against {wanted}",
         scaled.targets[0].rect.width
     );

@@ -10,6 +10,11 @@ use melyth_interface::app_windows::preferences_pages::{
     navigation_page, ndof_page, save_and_load_page, system_page, themes_page, viewport_page,
 };
 
+use melyth_render_core::interface_icons::icon_set::{drawn_icon_set, icon_sets};
+use melyth_render_core::interface_icons::interface_icons_error::InterfaceIconsError;
+
+use crate::interface_style::InterfaceStyle;
+
 pub struct PreferencesState {
     pub window: AppWindowSnapshot,
 }
@@ -28,6 +33,20 @@ impl PreferencesState {
         self.window.values.insert(entry.path.clone(), stored);
 
         true
+    }
+
+    pub fn show_interface_choice(&mut self, style: InterfaceStyle) -> Result<(), InterfaceIconsError> {
+        let styles = InterfaceStyle::ALL.map(|listed| (listed.id(), listed.title()));
+        let icon_sets = icon_sets()?;
+        let listed: Vec<(&str, &str)> =
+            icon_sets.iter().map(|icons| (icons.id.as_str(), icons.title.as_str())).collect();
+
+        self.set_choices(interface_page::INTERFACE_STYLE_PATH, &styles);
+        self.set_choices(interface_page::ICON_SET_PATH, &listed);
+        self.set_text_value(interface_page::INTERFACE_STYLE_PATH, style.id());
+        self.set_text_value(interface_page::ICON_SET_PATH, &drawn_icon_set()?.id);
+
+        Ok(())
     }
 
     fn set_flag(&mut self, path: &str, flag: bool) {
@@ -220,7 +239,7 @@ pub fn default_preferences_state() -> PreferencesState {
     );
     state.set_choices(
         themes_page::THEME_PRESET_PATH,
-        &[("BLENDER_DARK", "Blender Dark"), ("BLENDER_LIGHT", "Blender Light")],
+        &[("MELYTH_DARK", "Melyth Dark"), ("MELYTH_LIGHT", "Melyth Light")],
     );
     state.set_choices(themes_page::THEME_PATH, &[("DARK", "Dark"), ("LIGHT", "Light")]);
     state.set_choices(
@@ -309,7 +328,7 @@ pub fn default_preferences_state() -> PreferencesState {
     );
     state.set_choices(
         keymap_page::PRESET_PATH,
-        &[("Blender", "Blender"), ("Blender_27x", "Blender 2.7x"), ("Industry_Compatible", "Industry Compatible")],
+        &[("Blender", "Melyth"), ("Blender_27x", "Melyth 2.7x"), ("Industry_Compatible", "Industry Compatible")],
     );
     state.set_choices(addons_page::CATEGORY_FILTER_PATH, &[("All", "All")]);
     state.set_choices(

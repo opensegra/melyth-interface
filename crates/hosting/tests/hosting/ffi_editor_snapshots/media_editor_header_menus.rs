@@ -52,7 +52,7 @@ fn the_sequencers_add_menu_waits_for_a_sequencer_scene() {
         menu_titles(&mut engine, OtherEditor::Sequencer),
         ["View", "Select", "Strip", "Image"],
         "SEQUENCER_MT_editor_menus draws Marker and Add only inside `if has_sequencer and \
-         context.sequencer_scene` (scripts/startup/bl_ui/space_sequencer.py:150-171), and a scene with no \
+         context.sequencer_scene` (scripts/startup/mel_ui/space_sequencer.py:150-171), and a scene with no \
          sequence editor is no sequencer scene"
     );
 
@@ -78,7 +78,7 @@ fn the_clip_editors_menus_follow_its_clip_and_its_mode() {
         menu_titles(&mut engine, OtherEditor::Clip),
         ["View", "Clip"],
         "with no clip CLIP_MT_tracking_editor_menus draws View and Clip only \
-         (scripts/startup/bl_ui/space_clip.py:273-284)"
+         (scripts/startup/mel_ui/space_clip.py:273-284)"
     );
 
     load_a_clip(&mut engine);
