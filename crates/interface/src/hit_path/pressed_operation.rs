@@ -17,6 +17,7 @@ use crate::media_editors::sequencer_preview_view::SequencerViewNavigation;
 use crate::operations::cache_operator_site::CacheOperatorSite;
 use crate::operations::node_editor_operator::{NodeEditorOperator, NodeEditorViewOperation};
 use crate::operations::properties_tab_id::tab_control_id;
+use crate::operations::property_animation::PropertyAnimation;
 use crate::operations::property_button_ids::{file_open_id, keyframe_decorator_id, unkey_decorator_id};
 use crate::operations::row_operation::{
     ARRIVING_PREFIX, AppWindowOperation, CONTENTS_PREFIX, KeyframeEdit, MENU_PREFIX, POPOVER_PREFIX, PanelTemplate,
@@ -107,6 +108,7 @@ pub enum PressedOperation {
     RampStop { ramp: String, edit: RampEdit },
     FileOpen { kind: String, index: usize },
     Keyframe { path: String, edit: KeyframeEdit },
+    PropertyAnimation { path: String, edit: PropertyAnimation },
     AssetShelf(ShelfPick),
     StatusBarDisplay(StatusBarDisplay),
     PropertyManual { path: String },
@@ -216,6 +218,7 @@ impl PressedOperation {
             PressedOperation::FileOpen { kind, index } => file_open_id(kind, *index),
             PressedOperation::Keyframe { path, edit: KeyframeEdit::Insert } => keyframe_decorator_id(path),
             PressedOperation::Keyframe { path, edit: KeyframeEdit::Delete } => unkey_decorator_id(path),
+            PressedOperation::PropertyAnimation { path, edit } => edit.control_id(path),
             PressedOperation::PropertyManual { path } => {
                 format!("{}|{path}", OperatorId::WM_DOC_VIEW_MANUAL_UI_CONTEXT.idname())
             }

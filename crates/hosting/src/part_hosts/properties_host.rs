@@ -1,6 +1,6 @@
-use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_action_values::operator_connection::OperatorId;
 use melyth_actions::data::data_actions::data_reads::DataRead;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
 use melyth_interface::popup::popup_identity::PopupIdentity;
 use melyth_interface::popup::popup_spec::PopupSpec;
@@ -12,6 +12,7 @@ use melyth_interface::screen::screen_area::ScreenArea;
 use melyth_interface::screen::screen_reply::AreaCommand;
 use melyth_interface::screen::snapshot_read::SnapshotRead;
 use melyth_interface_draw::point_rect::PointRect;
+use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 use crate::ffi_host::melyth_engine::MelythEngine;
 use crate::ffi_screen::melyth_screen_pictures::upload_properties_previews;
@@ -21,6 +22,7 @@ use crate::interface_region_content::melyth_region_properties::{
 };
 use crate::interface_region_content::properties_commands::apply_properties_command;
 use crate::part_hosts::part_host::{AreaCommandRun, AreaRefresh, OperatorPress, PartHost, PictureRun, RefreshEnd};
+use melyth_interface::region::property_animation_rows::property_animation_facts;
 use melyth_interface::region::property_field_menu_spec::property_field_menu_spec;
 
 pub struct PropertiesPartHost;
@@ -89,6 +91,7 @@ impl PartHost for PropertiesPartHost {
 
     fn popup_spec(
         &self,
+        engine: &EngineSnapshot,
         _area: &ScreenArea,
         popup: &PopupIdentity,
         anchor: PointRect,
@@ -96,7 +99,7 @@ impl PartHost for PropertiesPartHost {
     ) -> Option<PopupSpec> {
         let PopupIdentity::PropertyField { path } = popup else { return None };
 
-        Some(property_field_menu_spec(path, anchor, bounds))
+        Some(property_field_menu_spec(path, property_animation_facts(engine, path), anchor, bounds))
     }
 
     fn run_operator(

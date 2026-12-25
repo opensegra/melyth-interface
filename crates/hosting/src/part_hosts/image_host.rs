@@ -1,7 +1,5 @@
 use melyth_action_values::grease_pencil::image::data::ImageId;
 use melyth_action_values::operator_connection::OperatorId;
-use melyth_interface_draw::draw_list::PictureId;
-use melyth_interface_draw::point_rect::PointRect;
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
 use melyth_interface::image_editor::image_editor_region::ImageEditorRegion;
 use melyth_interface::image_editor::image_reads::changes_patch_tool_pieces_only;
@@ -11,16 +9,19 @@ use melyth_interface::screen::part_region::typed_part_mut;
 use melyth_interface::screen::screen_area::ScreenArea;
 use melyth_interface::screen::screen_reply::AreaCommand;
 use melyth_interface::screen::snapshot_read::SnapshotRead;
+use melyth_interface_draw::draw_list::PictureId;
+use melyth_interface_draw::point_rect::PointRect;
+use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 use crate::ffi_editor_snapshots::melyth_image_editor_snapshot::{
-    apply_image_editor_typed, ensure_workspace_image, image_editor_snapshot, image_editor_tool_patch, prepare_image_editor_reads,
-    refresh_image_editor_tool_panels,
+    apply_image_editor_typed, ensure_workspace_image, image_editor_snapshot, image_editor_tool_patch,
+    prepare_image_editor_reads, refresh_image_editor_tool_panels,
 };
 use crate::part_hosts::part_host::{AreaCommandRun, AreaRefresh, OperatorPress, PartHost, PictureRun, RefreshEnd};
+use melyth_engine_session::picture_source::PictureSource;
 use melyth_interface::image_editor::melyth_image_editor_snapshot::image_editor_pictures;
 use melyth_interface::image_editor::melyth_image_editor_snapshot::image_editor_popup_spec;
 use melyth_interface::image_editor::melyth_image_editor_snapshot::start_image_editor_in_workspace;
-use melyth_engine_session::picture_source::PictureSource;
 use melyth_interface::screen::melyth_screen_refresh::editor_area_key;
 
 pub struct ImagePartHost;
@@ -71,9 +72,8 @@ impl PartHost for ImagePartHost {
                 let Some(region) = typed_part_mut::<ImageEditorRegion>(region) else { return };
 
                 let request = region.snapshot_request();
-                let patched = patches_tool_pieces
-                    .then(|| image_editor_tool_patch(engine, region.snapshot(), request))
-                    .flatten();
+                let patched =
+                    patches_tool_pieces.then(|| image_editor_tool_patch(engine, region.snapshot(), request)).flatten();
 
                 region.adopt(patched.unwrap_or_else(|| image_editor_snapshot(engine, &area_key, request)));
                 region.note_values_read_through(revision);
@@ -91,6 +91,7 @@ impl PartHost for ImagePartHost {
 
     fn popup_spec(
         &self,
+        _engine: &EngineSnapshot,
         area: &ScreenArea,
         popup: &PopupIdentity,
         anchor: PointRect,

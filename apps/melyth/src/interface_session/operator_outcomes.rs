@@ -67,6 +67,7 @@ impl InterfaceSession {
             .or_else(|| self.ran_render_view(operation))
             .or_else(|| self.ran_view_animation(operation))
             .or_else(|| self.ran_extension_repository(operation))
+            .or_else(|| self.ran_property_animation(operation))
             .or_else(|| self.ran_system_menu(operation))
     }
 

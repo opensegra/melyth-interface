@@ -1,19 +1,20 @@
+use crate::region::path_key_quoting::quoted;
+use melyth_action_values::animation_core_values::keying_targets::KeyTarget;
 use melyth_action_values::assets::library::data::block_key::DataBlockKind;
 use melyth_action_values::document::preferences::bone_placement::ListMoveDirection;
 use melyth_action_values::rigging::cache_file_users::CacheFileUser;
 use melyth_action_values::rigging::constraint_choices::ConstraintDirection;
+use melyth_actions::actions_animation::AnimationAction;
 use melyth_actions::data::DataAction;
 use melyth_actions::object::modifier_actions::modifier_action::ModifierAction;
-use crate::region::path_key_quoting::quoted;
-use melyth_actions::press_plan::PressPlan;
-use melyth_action_values::animation_core_values::keying_targets::KeyTarget;
-use melyth_actions::actions_animation::AnimationAction;
-use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_actions::operator_ids::Action;
+use melyth_actions::press_plan::PressPlan;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
+use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 use crate::hit_path::pressed_operation::PressedOperation;
+use crate::operations::property_animation::PropertyAnimation;
 use crate::operations::row_operation::KeyframeEdit;
 use crate::panels::modifier_command::ModifierCommand;
 use crate::panels::modifier_widget_keys::{
@@ -32,6 +33,7 @@ use crate::region::melyth_region_physics_commands::{
 use crate::region::melyth_region_widgets::{area_drag_request, ramp_stop_request};
 use crate::region::modifier_panel_commands::modifier_panel_action;
 use crate::region::properties_editor::PropertiesEditor;
+use crate::region::property_curves::property_animation_action;
 use crate::region::property_press::property_action_of;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -50,6 +52,13 @@ fn parse_cache_file_command(action: &str) -> Option<CacheFileCommand> {
         CACHE_LAYER_MOVE => Some(CacheFileCommand::LayerMove),
         _ => None,
     }
+}
+
+fn needs_the_app(edit: PropertyAnimation) -> bool {
+    matches!(
+        edit,
+        PropertyAnimation::AddDriver | PropertyAnimation::EditDriver | PropertyAnimation::ViewInGraphEditor { .. }
+    )
 }
 
 fn press_action_of(engine: &EngineSnapshot, editor: &PropertiesEditor, operation: &PressedOperation) -> Option<Action> {
@@ -71,6 +80,9 @@ fn press_action_of(engine: &EngineSnapshot, editor: &PropertiesEditor, operation
                 KeyframeEdit::Insert => AnimationAction::InsertKeyframes { target },
                 KeyframeEdit::Delete => AnimationAction::DeleteKeyframes { target },
             }))
+        }
+        PressedOperation::PropertyAnimation { path, edit } if !needs_the_app(*edit) => {
+            property_animation_action(path, *edit).map(Action::Animation)
         }
         PressedOperation::Cache(site) => physics_cache_request(editor.content(), site),
         PressedOperation::Operator { operator, choice } => physics_tab_operator_request(*operator, choice)

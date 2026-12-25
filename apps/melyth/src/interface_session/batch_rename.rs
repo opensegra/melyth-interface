@@ -14,7 +14,7 @@ pub(super) struct BatchRenameDialog {
     shown: FormSpec,
 }
 
-fn shows_the_same_rows(shown: &FormSpec, fresh: &FormSpec) -> bool {
+pub(super) fn shows_the_same_rows(shown: &FormSpec, fresh: &FormSpec) -> bool {
     shown.rows.len() == fresh.rows.len()
         && shown.rows.iter().zip(&fresh.rows).all(|(before, after)| match (before, after) {
             (FormRow::Text { text: before, .. }, FormRow::Text { text: after, .. }) => before == after,
