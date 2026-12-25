@@ -1,3 +1,61 @@
+Gizmo.group		Gizmo group this gizmo is a member of	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Gizmo.color	color		Float	COLOR_GAMMA	NONE	3	0.0	3.402823466385289e38	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
+Gizmo.alpha	Alpha		Float	NONE	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+Gizmo.color_highlight	color_highlight		Float	COLOR_GAMMA	NONE	3	0.0	3.402823466385289e38	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
+Gizmo.alpha_highlight	Alpha		Float	NONE	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+Gizmo.matrix_space	Space Matrix		Float	MATRIX	NONE	16	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Gizmo.matrix_basis	Basis Matrix		Float	MATRIX	NONE	16	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Gizmo.matrix_offset	Offset Matrix		Float	MATRIX	NONE	16	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Gizmo.matrix_world	Final World Matrix		Float	MATRIX	NONE	16	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Gizmo.scale_basis	Scale Basis		Float	NONE	NONE	0	0.0	3.402823466385289e38	0.0	3.402823466385289e38	10.0	3	f:0.0
+Gizmo.line_width	Line Width		Float	PIXEL	NONE	0	0.0	3.402823466385289e38	0.0	3.402823466385289e38	10.0	3	f:0.0
+Gizmo.select_bias	Select Bias	Depth bias used for selection	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-3.402823466385289e38	3.402823466385289e38	10.0	3	f:0.0
+Gizmo.hide	Hide		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Gizmo.hide_select	Hide Select		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Gizmo.hide_keymap	Hide Keymap	Ignore the key-map for this gizmo	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Gizmo.use_grab_cursor	Grab Cursor		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Gizmo.use_draw_hover	Show Hover		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Gizmo.use_draw_modal	Show Active	Show while dragging	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Gizmo.use_draw_value	Show Value	Show an indicator for the current value while dragging	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Gizmo.use_draw_offset_scale	Scale Offset	Scale the offset matrix (use to apply screen-space offset)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Gizmo.use_draw_scale	Scale	Use scale when calculating the matrix	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+Gizmo.use_select_background	Select Background	Don't write into the depth buffer	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Gizmo.use_operator_tool_properties	Tool Property Init	Merge active tool properties on activation (does not overwrite existing)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Gizmo.use_event_handle_all	Handle All Events	When highlighted, do not pass events through to be handled by other keymaps	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Gizmo.use_tooltip	Use Tooltip	Use tooltips when hovering over this gizmo	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+Gizmo.use_undo	Use Undo	Push an undo step after each use of the gizmo	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Gizmo.is_highlight	Highlight		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Gizmo.is_modal	Highlight		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Gizmo.select	Select		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GizmoGroup.mel_idname	mel_idname		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GizmoGroup.mel_label	mel_label		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GizmoGroup.mel_space_type	Space Type	The space where the panel is going to be used in	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:EMPTY
+GizmoGroup.mel_region_type	Region Type	The region where the panel is going to be used in	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:WINDOW
+GizmoGroup.mel_owner_id	mel_owner_id		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GizmoGroup.mel_options	Options	Options for this operator type	EnumFlags	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	flags:
+GizmoGroup.name	Name		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GizmoGroup.gizmos	Gizmos	List of gizmos in the Gizmo Map	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GlowStrip.input_count			Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+GlowStrip.input_1	Input 1	First input for the effect strip	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GlowStrip.threshold	Threshold	Minimum intensity to trigger a glow	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+GlowStrip.clamp	Clamp	Brightness limit of intensity	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+GlowStrip.boost_factor	Boost Factor	Brightness multiplier	Float	NONE	NONE	0	0.0	10.0	0.0	10.0	10.0	3	f:0.0
+GlowStrip.blur_radius	Blur Distance	Radius of glow effect	Float	NONE	NONE	0	0.5	20.0	0.5	20.0	10.0	3	f:0.0
+GlowStrip.quality	Quality	Accuracy of the blur effect	Int	NONE	NONE	0	1.0	5.0	1.0	5.0	1.0	0	i:0
+GlowStrip.use_only_boost	Only Boost	Show the glow buffer only	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GpPaint.color_mode	Mode	Paint Mode	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:MATERIAL
+GreasePencil.attributes	Attributes	Geometry attributes	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencil.color_attributes	Color Attributes	Geometry color attributes	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencil.animation_data	Animation Data	Animation data for this data-block	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencil.materials	Materials		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencil.layers	Layers	Grease Pencil layers	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencil.layer_groups	Layer Groups	Grease Pencil layer groups	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencil.root_nodes	Root Nodes	The root nodes of the layer tree. Ordered by stack order, meaning the first node is the bottom most node in the layer tree.	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencil.use_autolock_layers	Auto-Lock Layers	Automatically lock all layers except the active one to avoid accidental changes	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencil.stroke_depth_order	Stroke Depth Order	Defines how the strokes are ordered in 3D space (for objects not displayed 'In Front')	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:2D
+GreasePencil.ghost_before_range	Frames Before	Maximum number of frames to show before current frame (0 = don't show any frames before current)	Int	NONE	NONE	0	0.0	120.0	0.0	120.0	1.0	0	i:1
+GreasePencil.ghost_after_range	Frames After	Maximum number of frames to show after current frame (0 = don't show any frames after current)	Int	NONE	NONE	0	0.0	120.0	0.0	120.0	1.0	0	i:1
+GreasePencil.use_ghost_custom_colors	Use Custom Ghost Colors	Use custom colors for ghost frames	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 GreasePencil.before_color	Before Color	Base color for ghosts before the active frame	Float	COLOR	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.145098,0.419608,0.137255
 GreasePencil.after_color	After Color	Base color for ghosts after the active frame	Float	COLOR	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.12549,0.082353,0.529412
 GreasePencil.onion_mode	Mode	Mode to display frames	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ABSOLUTE
@@ -820,61 +878,3 @@ ImagePreview.icon_pixels	Icon Pixels	Icon pixels, as bytes (always 32-bit RGBA)	
 ImagePreview.icon_pixels_float	Float Icon Pixels	Icon pixels components, as floats (RGBA concatenated values)	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
 ImagePreview.icon_id	Icon ID	Unique integer identifying this preview as an icon (zero means invalid)	Int	NONE	NONE	0	-2147483648.0	2147483647.0	-2147483648.0	2147483647.0	1.0	0	i:0
 ImageStrip.directory	Directory		String	DIR_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-ImageStrip.elements	Elements		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-ImageStrip.retiming_keys	Retiming Keys		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-ImageStrip.use_multiview	Use Multi-View	Use Multiple Views (when available)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-ImageStrip.views_format	Views Format	Mode to load image views	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:INDIVIDUAL
-ImageStrip.stereo_3d_format	Stereo 3D Format	Settings for stereo 3D	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-ImageStrip.use_deinterlace	Deinterlace	Remove fields from video movies	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-ImageStrip.alpha_mode	Alpha Mode	Representation of alpha information in the RGBA pixels	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:STRAIGHT
-ImageStrip.use_flip_x	Flip X	Flip on the X axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-ImageStrip.use_flip_y	Flip Y	Flip on the Y axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-ImageStrip.use_float	Convert Float	Convert input to float data	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-ImageStrip.use_reverse_frames	Reverse Frames	Reverse frame order	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-ImageStrip.color_multiply	Multiply Colors		Float	UNSIGNED	NONE	0	0.0	20.0	0.0	20.0	10.0	3	f:1.0
-ImageStrip.multiply_alpha	Multiply Alpha	Multiply alpha along with color channels	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-ImageStrip.color_saturation	Saturation	Adjust the intensity of the input's color	Float	UNSIGNED	NONE	0	0.0	20.0	0.0	2.0	3.0	3	f:1.0
-ImageStrip.strobe	Strobe	Only display every nth frame	Float	NONE	NONE	0	1.0	30.0	1.0	30.0	10.0	3	f:0.0
-ImageStrip.transform	Transform		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-ImageStrip.crop	Crop		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-ImageStrip.use_proxy	Use Proxy	Use a preview proxy for this strip	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-ImageStrip.proxy	Proxy		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-ImageStrip.animation_offset_start	Animation Start Offset	Animation start offset (trim start)	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
-ImageStrip.content_trim_start	Content Trim Start	Number of frames to ignore from the start of the underlying source. The source content is trimmed, and previous frames are turned into holds	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
-ImageStrip.animation_offset_end	Animation End Offset	Animation end offset (trim end)	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
-ImageStrip.content_trim_end	Content Trim End	Number of frames to ignore from the end of the underlying source. The source content is trimmed, and future frames are turned into holds	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
-ImageStrip.colorspace_settings	Color Space Settings	Input color space settings	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-ImageTexture.use_interpolation	Interpolation	Interpolate pixels using selected filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
-ImageTexture.use_flip_axis	Flip Axis	Flip the texture's X and Y axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-ImageTexture.use_alpha	Use Alpha	Use the alpha channel information in the image	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
-ImageTexture.use_calculate_alpha	Calculate Alpha	Calculate an alpha channel based on RGB values in the image	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-ImageTexture.invert_alpha	Invert Alpha	Invert all the alpha values in the image	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-ImageTexture.filter_size	Filter Size	Multiply the filter size used by interpolation	Float	NONE	NONE	0	0.1	50.0	0.1	50.0	1.0	2	f:1.0
-ImageTexture.extension	Extension	How the image is extrapolated past its original bounds	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:REPEAT
-ImageTexture.repeat_x	Repeat X	Repetition multiplier in the X direction	Int	NONE	NONE	0	1.0	512.0	1.0	512.0	1.0	0	i:1
-ImageTexture.repeat_y	Repeat Y	Repetition multiplier in the Y direction	Int	NONE	NONE	0	1.0	512.0	1.0	512.0	1.0	0	i:1
-ImageTexture.use_mirror_x	Mirror X	Mirror the image repetition on the X direction	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-ImageTexture.use_mirror_y	Mirror Y	Mirror the image repetition on the Y direction	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-ImageTexture.use_checker_odd	Checker Odd	Odd checker tiles	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
-ImageTexture.use_checker_even	Checker Even	Even checker tiles	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-ImageTexture.checker_distance	Checker Distance	Distance between checker tiles	Float	NONE	NONE	0	0.0	0.99	0.0	0.99	0.1	2	f:0.0
-ImageTexture.crop_min_x	Crop Minimum X	Minimum X value to crop the image	Float	NONE	NONE	0	-10.0	10.0	-10.0	10.0	1.0	2	f:0.0
-ImageTexture.crop_min_y	Crop Minimum Y	Minimum Y value to crop the image	Float	NONE	NONE	0	-10.0	10.0	-10.0	10.0	1.0	2	f:0.0
-ImageTexture.crop_max_x	Crop Maximum X	Maximum X value to crop the image	Float	NONE	NONE	0	-10.0	10.0	-10.0	10.0	1.0	2	f:1.0
-ImageTexture.crop_max_y	Crop Maximum Y	Maximum Y value to crop the image	Float	NONE	NONE	0	-10.0	10.0	-10.0	10.0	1.0	2	f:1.0
-ImageTexture.image	Image		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-ImageTexture.image_user	Image User	Parameters defining which layer, pass and frame of the image is displayed	Pointer		NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-ImageTexture.use_normal_map	Normal Map	Use image RGB values for normal mapping	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-ImageUser.use_auto_refresh	Auto Refresh	Always refresh image on frame changes	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-ImageUser.frame_current	Current Frame	Current frame number in image sequence or movie	Int	TIME	TIME	0	-1048574.0	1048574.0	-1048574.0	1048574.0	1.0	0	i:0
-ImageUser.use_cyclic	Cyclic	Cycle the images in the movie	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-ImageUser.frame_duration	Frames	Number of images of a movie to use	Int	NONE	NONE	0	0.0	1048574.0	0.0	1048574.0	1.0	0	i:0
-ImageUser.frame_offset	Offset	Offset the number of the frame to use in the animation	Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
-ImageUser.frame_start	Start Frame	Global starting frame of the movie/sequence, assuming first picture has a #1	Int	TIME	TIME	0	-1048574.0	1048574.0	-1048574.0	1048574.0	1.0	0	i:0
-ImageUser.multilayer_layer	Layer	Layer in multilayer image	Int	UNSIGNED	NONE	0	0.0	32767.0	0.0	32767.0	1.0	0	i:0
-ImageUser.multilayer_pass	Pass	Pass in multilayer image	Int	UNSIGNED	NONE	0	0.0	32767.0	0.0	32767.0	1.0	0	i:0
-ImageUser.multilayer_view	View	View in multilayer image	Int	UNSIGNED	NONE	0	0.0	32767.0	0.0	32767.0	1.0	0	i:0
-ImageUser.tile	Tile	Tile in tiled image	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
-IndexSwitchItem.identifier	Identifier	Consistent identifier used for the item	Int	NONE	NONE	0	-2147483648.0	2147483647.0	0.0	2147483647.0	1.0	0	i:0
-Int2Attribute.data	data		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Int2AttributeValue.value	Vector	2D vector	Int	NONE	NONE	2	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	is:0,0

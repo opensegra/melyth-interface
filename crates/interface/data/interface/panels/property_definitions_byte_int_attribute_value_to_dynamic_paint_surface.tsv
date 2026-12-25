@@ -1,3 +1,16 @@
+ByteIntAttributeValue.value	value		Int	NONE	NONE	0	-128.0	127.0	-128.0	127.0	1.0	0	i:0
+CacheFile.filepath	File Path	Path to external displacements file	String	FILE_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+CacheFile.is_sequence	Sequence	Whether the cache is separated in a series of files	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+CacheFile.override_frame	Override Frame	Whether to use a custom frame for looking up data in the cache file, instead of using the current scene frame	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+CacheFile.frame	Frame	The time to use for looking up the data in the cache file, or to determine which file to use in a file sequence	Float	NONE	NONE	0	-1048574.0	1048574.0	-1048574.0	1048574.0	10.0	3	f:0.0
+CacheFile.frame_offset	Frame Offset	Subtracted from the current frame to use for looking up the data in the cache file, or to determine which file to use in a file sequence	Float	NONE	NONE	0	-1048574.0	1048574.0	-1048574.0	1048574.0	10.0	3	f:0.0
+CacheFile.forward_axis	Forward		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:POS_X
+CacheFile.up_axis	Up		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:POS_X
+CacheFile.scale	Scale	Value by which to enlarge or shrink the object with respect to the world's origin (only applicable through a Transform Cache constraint)	Float	NONE	NONE	0	0.0001	1000.0	0.0001	1000.0	10.0	3	f:1.0
+CacheFile.object_paths	Object Paths	Paths of the objects inside the Alembic archive	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+CacheFile.velocity_name	Velocity Attribute	Name of the Alembic attribute used for generating motion blur data	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+CacheFile.velocity_unit	Velocity Unit	Define how the velocity vectors are interpreted with regard to time, 'frame' means the delta time is 1 frame, 'second' means the delta time is 1 / FPS	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:FRAME
+CacheFile.layers	Cache Layers	Layers of the cache	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 CacheFile.active_index	active_index		Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
 CacheFile.animation_data	Animation Data	Animation data for this data-block	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 CacheFileLayer.filepath	File Path	Path to the archive	String	FILE_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
@@ -287,6 +300,11 @@ ColorMapping.saturation	Saturation	Adjust the saturation of colors in the textur
 ColorMapping.blend_type	Blend Type	Mode used to mix with texture output color	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:MIX
 ColorMapping.blend_color	Color	Blend color to mix with texture output color	Float	COLOR	NONE	3	0.0	3.402823466385289e38	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
 ColorMapping.blend_factor	Blend Factor		Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+ColorMixStrip.input_count			Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+ColorMixStrip.input_1	Input 1	First input for the effect strip	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ColorMixStrip.input_2	Input 2	Second input for the effect strip	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ColorMixStrip.blend_effect	Blending Mode	Method for controlling how the strip combines with other strips	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:DARKEN
+ColorMixStrip.factor	Blend Factor	Percentage of how much the strip's colors affect other strips	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
 ColorRamp.elements	Elements		Collection	COLOR	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 ColorRamp.interpolation	Interpolation	Set interpolation between color stops	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LINEAR
 ColorRamp.hue_interpolation	Color Interpolation	Set color interpolation	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NEAR
@@ -294,8 +312,16 @@ ColorRamp.color_mode	Color Mode	Set color mode to use for interpolation	Enum	NON
 ColorRampElement.color	Color	Set color of selected color stop	Float	COLOR	NONE	4	0.0	3.402823466385289e38	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
 ColorRampElement.alpha	Alpha	Set alpha of selected color stop	Float	COLOR	NONE	0	0.0	3.402823466385289e38	0.0	1.0	10.0	3	f:0.0
 ColorRampElement.position	Position	Set position of selected color stop	Float	NONE	NONE	0	0.0	1.0	0.0	1.0	1.0	3	f:0.0
+ColorStrip.input_count			Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+ColorStrip.color	Color	Effect Strip color	Float	COLOR_GAMMA	NONE	3	0.0	3.402823466385289e38	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
+ColorStrip.width	Width	Width of the color strip in pixels	Int	PIXEL	NONE	0	1.0	2147483647.0	1.0	2147483647.0	1.0	0	i:0
+ColorStrip.height	Height	Height of the color strip in pixels	Int	PIXEL	NONE	0	1.0	2147483647.0	1.0	2147483647.0	1.0	0	i:0
 CompositorNodeTree.use_viewer_border	Viewer Region	Unused but kept for compatibility reasons. Use boundaries for viewer nodes and composite backdrop	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 CompositorNodeTree.is_strip_modifier	Strip Modifier	The node group is used as a sequencer strip modifier	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+CompositorStrip.input_count			Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+CompositorStrip.input_1	Input 1	First input for the effect strip	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+CompositorStrip.input_2	Input 2	Second input for the effect strip	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+CompositorStrip.node_group	Node Group	Node group that controls what this effect does	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 ConsoleLine.body	Line	Text in the line	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
 ConsoleLine.current_character	current_character		Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
 ConsoleLine.type	Type	Console line type when used in scrollback	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:OUTPUT
@@ -386,6 +412,9 @@ CorrectiveSmoothModifier.vertex_group	Vertex Group	Name of Vertex Group which de
 CorrectiveSmoothModifier.is_bind	Bind current shape		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 CorrectiveSmoothModifier.use_only_smooth	Only Smooth	Apply smoothing without reconstructing the surface	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 CorrectiveSmoothModifier.use_pin_boundary	Pin Boundaries	Excludes boundary vertices from being smoothed	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+CrossStrip.input_count			Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+CrossStrip.input_1	Input 1	First input for the effect strip	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+CrossStrip.input_2	Input 2	Second input for the effect strip	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 CryptomatteEntry.encoded_hash	encoded_hash		Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
 CryptomatteEntry.name	Name		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
 Curve.shape_keys	Shape Keys		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
@@ -849,32 +878,3 @@ DynamicPaintSurface.dry_speed	Dry Time	Approximately in how many frames should d
 DynamicPaintSurface.image_resolution	Resolution	Output image resolution	Int	NONE	NONE	0	16.0	4096.0	16.0	4096.0	1.0	0	i:256
 DynamicPaintSurface.uv_layer	UV Map	UV map name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
 DynamicPaintSurface.frame_start	Start Frame	Simulation start frame	Int	NONE	NONE	0	1.0	1048574.0	1.0	9999.0	1.0	0	i:1
-DynamicPaintSurface.frame_end	End Frame	Simulation end frame	Int	NONE	NONE	0	1.0	1048574.0	1.0	9999.0	1.0	0	i:250
-DynamicPaintSurface.frame_substeps	Sub-Steps	Do extra frames between scene frames to ensure smooth motion	Int	NONE	NONE	0	0.0	20.0	0.0	10.0	1.0	0	i:0
-DynamicPaintSurface.use_antialiasing	Anti-Aliasing	Use 5× multisampling to smooth paint edges	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-DynamicPaintSurface.brush_influence_scale	Influence Scale	Adjust influence brush objects have on this surface	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	1.0	2	f:1.0
-DynamicPaintSurface.brush_radius_scale	Radius Scale	Adjust radius of proximity brushes or particles for this surface	Float	FACTOR	NONE	0	0.0	10.0	0.0	1.0	1.0	2	f:1.0
-DynamicPaintSurface.init_color_type	Initial Color		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NONE
-DynamicPaintSurface.init_color	Color	Initial color of the surface	Float	COLOR_GAMMA	NONE	4	0.0	3.402823466385289e38	0.0	1.0	10.0	3	fs:1.0,1.0,1.0,1.0
-DynamicPaintSurface.init_texture	Texture		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-DynamicPaintSurface.init_layername	Data Layer		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-DynamicPaintSurface.effect_ui	Effect Type		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:SPREAD
-DynamicPaintSurface.use_dry_log	Slow	Use logarithmic drying (makes high values to dry faster than low values)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
-DynamicPaintSurface.use_dissolve_log	Slow	Use logarithmic dissolve (makes high values to fade faster than low values)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
-DynamicPaintSurface.use_spread	Use Spread	Process spread effect (spread wet paint around surface)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-DynamicPaintSurface.spread_speed	Spread Speed	How fast spread effect moves on the canvas surface	Float	NONE	NONE	0	0.001	10.0	0.01	5.0	1.0	2	f:1.0
-DynamicPaintSurface.color_dry_threshold	Color Dry	The wetness level when colors start to shift to the background	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	1.0	2	f:1.0
-DynamicPaintSurface.color_spread_speed	Color Spread	How fast colors get mixed within wet paint	Float	NONE	NONE	0	0.0	2.0	0.0	2.0	1.0	2	f:1.0
-DynamicPaintSurface.use_drip	Use Drip	Process drip effect (drip wet paint to gravity direction)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-DynamicPaintSurface.use_shrink	Use Shrink	Process shrink effect (shrink paint areas)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-DynamicPaintSurface.shrink_speed	Shrink Speed	How fast shrink effect moves on the canvas surface	Float	NONE	NONE	0	0.001	10.0	0.01	5.0	1.0	2	f:1.0
-DynamicPaintSurface.effector_weights	Effector Weights		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-DynamicPaintSurface.drip_velocity	Velocity	How much surface velocity affects dripping	Float	NONE	NONE	0	-200.0	200.0	0.0	1.0	0.1	3	f:0.0
-DynamicPaintSurface.drip_acceleration	Acceleration	How much surface acceleration affects dripping	Float	NONE	NONE	0	-200.0	200.0	0.0	1.0	0.1	3	f:0.0
-DynamicPaintSurface.use_premultiply	Premultiply Alpha	Multiply color by alpha (recommended for Melyth input)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
-DynamicPaintSurface.image_output_path	Output Path	Directory to save the textures	String	DIR_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:/var/folders/6n/tk_kfn_x3xb25l9cx2nb52q40000gn/T/melyth_qYME4k/cache_dynamicpaint
-DynamicPaintSurface.output_name_a	Output Name	Name used to save output from this surface	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:dp_paintmap
-DynamicPaintSurface.use_output_a	Use Output	Save this output layer	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
-DynamicPaintSurface.output_name_b	Output Name	Name used to save output from this surface	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:dp_wetmap
-DynamicPaintSurface.use_output_b	Use Output	Save this output layer	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-DynamicPaintSurface.depth_clamp	Max Displace	Maximum level of depth intersection in object space (use 0.0 to disable)	Float	NONE	NONE	0	0.0	50.0	0.0	5.0	1.0	2	f:0.0

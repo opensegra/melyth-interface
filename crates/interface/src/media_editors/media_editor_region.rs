@@ -57,7 +57,7 @@ enum PointerGesture {
     Widget { widget: WidgetId, press: MediaWidgetPress },
     Panels(PanelSide),
     PreviewPan { last: RegionPoint },
-    PreviewBorder { start: [f32; 2], corner: [f32; 2] },
+    PreviewBorder { start: Option<[f32; 2]>, corner: [f32; 2] },
     ClipPan { last: RegionPoint },
     ClipZoom { start: RegionPoint, view: ImageViewTransform },
 }
@@ -333,7 +333,7 @@ impl MediaEditorRegion {
                 if let (Some(area), Some(shown)) = (geometry.preview, preview.as_ref()) {
                     let placed = self.preview_view.unwrap_or_else(|| PreviewView::fitted_to(area, shown));
                     let drawn_border = match &self.gesture {
-                        Some(PointerGesture::PreviewBorder { start, corner }) => Some((*start, *corner)),
+                        Some(PointerGesture::PreviewBorder { start: Some(start), corner }) => Some((*start, *corner)),
                         _ => None,
                     };
 
@@ -538,6 +538,9 @@ impl MediaEditorRegion {
         geometry: &MediaGeometry,
         reply: &mut RegionReply,
     ) {
+        if self.pressed_preview_border(point, button, geometry, reply) {
+            return;
+        }
         if let Some(side) = self.panels_at(point) {
             let pressed = RegionEvent::PointerPressed { point, button, modifiers, clicks: 1 };
 
@@ -826,24 +829,9 @@ impl MediaEditorRegion {
             | PointerGesture::PreviewPan { .. }
             | PointerGesture::ClipPan { .. }
             | PointerGesture::ClipZoom { .. } => {}
-            PointerGesture::PreviewBorder { start, corner } => {
-                let region = [
-                    start[0].min(corner[0]).clamp(0.0, 1.0),
-                    start[1].min(corner[1]).clamp(0.0, 1.0),
-                    start[0].max(corner[0]).clamp(0.0, 1.0),
-                    start[1].max(corner[1]).clamp(0.0, 1.0),
-                ];
-
-                if region[0] < region[2] && region[1] < region[3] {
-                    reply.commands.push(RegionCommand::RunOperator {
-                        operation: crate::hit_path::pressed_operation::PressedOperation::MediaEditor(
-                            MediaEditorOperator::ViewGhostBorder { region },
-                        ),
-                    });
-                }
-
-                self.forget_layout();
-                reply.redraw = true;
+            PointerGesture::PreviewBorder { start: None, .. } => self.gesture = Some(gesture),
+            PointerGesture::PreviewBorder { start: Some(start), corner } => {
+                self.finish_preview_border(start, corner, reply);
             }
             PointerGesture::StripPress { offset, was_selected, extend, dragging, .. } => {
                 if dragging && (offset.frames != 0 || offset.channels != 0) && self.moves_a_strip(&offset) {

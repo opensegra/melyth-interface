@@ -59,9 +59,23 @@ ActionSlot.select	Select	Selection state of the slot	Boolean	NONE	NONE	0	-1.7976
 ActionSlot.show_expanded	Show Expanded	Expanded state of the slot	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 ActionSlots.active	Active Slot	Active slot for this action	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 ActionStrip.type	type		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:KEYFRAME
+AddStrip.input_count			Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+AddStrip.input_1	Input 1	First input for the effect strip	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+AddStrip.input_2	Input 2	Second input for the effect strip	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 Addon.module	Module	Module name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
 Addon.preferences	preferences		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 AddonPreferences.mel_idname	mel_idname		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+AdjustmentStrip.input_count			Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+AdjustmentStrip.animation_offset_start	Animation Start Offset	Animation start offset (trim start)	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+AdjustmentStrip.content_trim_start	Content Trim Start	Number of frames to ignore from the start of the underlying source. The source content is trimmed, and previous frames are turned into holds	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+AdjustmentStrip.animation_offset_end	Animation End Offset	Animation end offset (trim end)	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+AdjustmentStrip.content_trim_end	Content Trim End	Number of frames to ignore from the end of the underlying source. The source content is trimmed, and future frames are turned into holds	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+AlphaOverStrip.input_count			Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+AlphaOverStrip.input_1	Input 1	First input for the effect strip	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+AlphaOverStrip.input_2	Input 2	Second input for the effect strip	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+AlphaUnderStrip.input_count			Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+AlphaUnderStrip.input_1	Input 1	First input for the effect strip	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+AlphaUnderStrip.input_2	Input 2	Second input for the effect strip	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 AnimData.nla_tracks	NLA Tracks	NLA Tracks (i.e. Animation Layers)	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 AnimData.action	Action	Active Action for this data-block	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 AnimData.action_extrapolation	Action Extrapolation	Action to take for gaps past the Active Action's range (when evaluating with NLA)	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:HOLD
@@ -405,7 +419,6 @@ BlendImportContextItem.reusable_local_id	Reusable Local ID	The already existing 
 BlendImportContextLibrary.filepath	filepath		String	FILE_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
 BlendTexture.progression	Progression	Style of the color blending	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LINEAR
 BlendTexture.use_flip_axis	Flip Axis	Flip the texture's X and Y axis	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:HORIZONTAL
-MelythRNA.structs	Structs		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 BoidRule.name	Name	Boid rule name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
 BoidRule.type	Type		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:GOAL
 BoidRule.use_in_air	In Air	Use rule when boid is flying	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
@@ -865,16 +878,3 @@ ByteColorAttribute.data	data		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7
 ByteColorAttributeValue.color	Color	RGBA color in scene linear color space	Float	COLOR	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
 ByteColorAttributeValue.color_srgb	Color	RGBA color in sRGB color space	Float	COLOR	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
 ByteIntAttribute.data	data		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-ByteIntAttributeValue.value	value		Int	NONE	NONE	0	-128.0	127.0	-128.0	127.0	1.0	0	i:0
-CacheFile.filepath	File Path	Path to external displacements file	String	FILE_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-CacheFile.is_sequence	Sequence	Whether the cache is separated in a series of files	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-CacheFile.override_frame	Override Frame	Whether to use a custom frame for looking up data in the cache file, instead of using the current scene frame	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-CacheFile.frame	Frame	The time to use for looking up the data in the cache file, or to determine which file to use in a file sequence	Float	NONE	NONE	0	-1048574.0	1048574.0	-1048574.0	1048574.0	10.0	3	f:0.0
-CacheFile.frame_offset	Frame Offset	Subtracted from the current frame to use for looking up the data in the cache file, or to determine which file to use in a file sequence	Float	NONE	NONE	0	-1048574.0	1048574.0	-1048574.0	1048574.0	10.0	3	f:0.0
-CacheFile.forward_axis	Forward		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:POS_X
-CacheFile.up_axis	Up		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:POS_X
-CacheFile.scale	Scale	Value by which to enlarge or shrink the object with respect to the world's origin (only applicable through a Transform Cache constraint)	Float	NONE	NONE	0	0.0001	1000.0	0.0001	1000.0	10.0	3	f:1.0
-CacheFile.object_paths	Object Paths	Paths of the objects inside the Alembic archive	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-CacheFile.velocity_name	Velocity Attribute	Name of the Alembic attribute used for generating motion blur data	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-CacheFile.velocity_unit	Velocity Unit	Define how the velocity vectors are interpreted with regard to time, 'frame' means the delta time is 1 frame, 'second' means the delta time is 1 / FPS	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:FRAME
-CacheFile.layers	Cache Layers	Layers of the cache	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none

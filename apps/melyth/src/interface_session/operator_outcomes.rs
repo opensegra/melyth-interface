@@ -63,6 +63,7 @@ impl InterfaceSession {
             .or_else(|| self.ran_graph_local_view(operation))
             .or_else(|| self.ran_file_framing(operation))
             .or_else(|| self.ran_sequencer_view(operation))
+            .or_else(|| self.ran_preview_border(operation))
             .or_else(|| self.ran_clip_view(operation))
             .or_else(|| self.ran_image_view(operation))
             .or_else(|| self.ran_image_host_operator(operation))

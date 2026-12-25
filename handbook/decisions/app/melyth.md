@@ -13028,3 +13028,24 @@ objects and the two stabilization track lists are lists of the clip, and a press
 Not here: the marker, track preview and plane track image templates (#159).
 
 **Proved by** the unit tests of `clip_panel_content.rs`: written, not yet run.
+
+## D-22449 · The Sequencer's side panels edit the scene's sequence
+**Where:** crates/interface/src/media_editors/sequencer_panel_content.rs, crates/hosting/src/part_hosts/media_host.rs, crates/interface/data/interface/panels/panels_sidebar.tsv
+
+2026-12-25. The Proxy, Cache and View tabs had rows without a property path. They now name the sequence editor, its view, the preview overlay,
+the scene's safe areas and the active strip's proxy, and are read and written like any other property. Switches that the reference draws in a
+panel's header are in the header, and the rows below follow them.
+
+The Proxy and Cache tabs need the timeline and a sequence, not an active strip: their panels replace the shared poll with their own.
+
+Set Overlay Region waits for a press in the preview, then draws the region from there, for the button and for its key. The key had started
+the region in the middle of the preview.
+
+A composition guide was set through an action that replaces all guides, so setting one cleared the others. The rows write one property each,
+and that way of setting a guide is gone.
+
+The tables of property definitions were generated again and have new file names. They now hold the strip, strip modifier and sequencer types.
+
+Still disabled: the cache overlay and Scene Strip Display, which the engine does not hold (#159).
+
+**Proved by** the unit test of `sequencer_panel_content.rs` and the tests of the sidebar tabs: written, not yet run.

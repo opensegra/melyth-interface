@@ -1888,3 +1888,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22446 | The Exporters panel edits the exporters of a collection and of the Scene Collection | [app/melyth.md](app/melyth.md) |
 | D-22447 | Rows marked as waiting are enabled once the engine reads and writes them | [app/melyth.md](app/melyth.md) |
 | D-22448 | The Clip editor's side panels edit the shown clip | [app/melyth.md](app/melyth.md) |
+| D-22449 | The Sequencer's side panels edit the scene's sequence | [app/melyth.md](app/melyth.md) |

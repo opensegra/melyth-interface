@@ -1,3 +1,62 @@
+Menu.mel_description	mel_description		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Menu.mel_owner_id	mel_owner_id		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Menu.mel_options	Options	Options for this menu type	EnumFlags	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	flags:
+Mesh.vertices	Vertices	Vertices of the mesh	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Mesh.edges	Edges	Edges of the mesh	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Mesh.loops	Loops	Loops of the mesh (face corners)	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Mesh.polygons	Polygons	Polygons of the mesh	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Mesh.normals_domain	Normal Domain	The attribute domain that gives enough information to represent the mesh's normals	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:FACE
+Mesh.vertex_normals	Vertex Normals	The normal direction of each vertex, defined as the average of the surrounding face normals	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Mesh.polygon_normals	Polygon Normals	The normal direction of each face, defined by the winding order and position of its vertices	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Mesh.corner_normals	Corner Normals	The "slit" normal direction of each face corner, influenced by vertex normals, sharp faces, sharp edges, and custom normals. May be empty.	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Mesh.loop_triangles	Loop Triangles	Tessellation of mesh polygons into triangles	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Mesh.loop_triangle_polygons	Triangle Faces	The face index for each loop triangle	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Mesh.texture_mesh	Texture Mesh	Use another mesh for texture indices (vertex indices must be aligned)	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Mesh.uv_layers	UV Loop Layers	All UV loop layers	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Mesh.uv_layer_clone	Clone UV Loop Layer	UV loop layer to be used as cloning source	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Mesh.uv_layer_clone_index	Clone UV Loop Layer Index	Clone UV loop layer index	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+Mesh.uv_layer_stencil	Mask UV Loop Layer	UV loop layer to mask the painted area	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Mesh.uv_layer_stencil_index	Mask UV Loop Layer Index	Mask UV loop layer index	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+Mesh.vertex_colors	Vertex Colors	Legacy vertex color layers. Deprecated, use color attributes instead.	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Mesh.skin_vertices	Skin Vertices	All skin vertices	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Mesh.attributes	Attributes	Geometry attributes	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Mesh.color_attributes	Color Attributes	Geometry color attributes	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Mesh.remesh_voxel_size	Voxel Size	Size of the voxel in object space used for volume evaluation. Lower values preserve finer details.	Float	DISTANCE	LENGTH	0	0.0	3.402823466385289e38	0.0001	3.402823466385289e38	0.01	4	f:0.1
+Mesh.remesh_voxel_adaptivity	Adaptivity	Reduces the final face count by simplifying geometry where detail is not needed, generating triangles. A value greater than 0 disables Fix Poles.	Float	DISTANCE	LENGTH	0	0.0	1.0	0.0	1.0	0.01	4	f:0.0
+Mesh.use_remesh_fix_poles	Fix Poles	Produces fewer poles and a better topology flow	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Mesh.use_remesh_preserve_volume	Preserve Volume	Projects the mesh to preserve the volume and details of the original mesh	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Mesh.use_remesh_preserve_attributes	Preserve Attributes	Transfer all attributes to the new mesh	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Mesh.remesh_mode	Remesh Mode		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:VOXEL
+Mesh.use_mirror_x	X	Enable symmetry in the X axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Mesh.use_mirror_y	Y	Enable symmetry in the Y axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Mesh.use_mirror_z	Z	Enable symmetry in the Z axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Mesh.use_mirror_vertex_groups	Mirror Vertex Groups	Mirror the left/right vertex groups when painting. The symmetry axis is determined by the symmetry settings.	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+Mesh.radial_symmetry	Radial Symmetry Count	Number of mirrored regions around a central axis	Int	XYZ	NONE	3	1.0	64.0	1.0	32.0	1.0	0	is:1,1,1
+Mesh.has_custom_normals	Has Custom Normals	True if there is custom normal data for this mesh	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Mesh.texco_mesh	Texture Space Mesh	Derive texture coordinates from another mesh	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Mesh.shape_keys	Shape Keys		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Mesh.use_auto_texspace	Auto Texture Space	Adjust active object's texture space automatically when transforming object	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+Mesh.use_mirror_topology	Topology Mirror	Use topology based mirroring (for when both sides of mesh have matching, unique topology)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Mesh.use_paint_bone_selection	Bone Selection	Bone selection during painting	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+Mesh.use_paint_mask	Paint Mask	Face selection masking for painting	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Mesh.use_paint_mask_vertex	Vertex Selection	Vertex selection masking for painting	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Mesh.total_vert_sel	Selected Vertex Total	Selected vertex count in editmode	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+Mesh.total_edge_sel	Selected Edge Total	Selected edge count in editmode	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+Mesh.total_face_sel	Selected Face Total	Selected face count in editmode	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+Mesh.is_editmode	Is Editmode	True when used in editmode	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Mesh.animation_data	Animation Data	Animation data for this data-block	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Mesh.auto_texspace	Auto Texture Space	Adjust active object's texture space automatically when transforming object	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+Mesh.texspace_location	Texture Space Location	Texture space location	Float	TRANSLATION	LENGTH	3	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0
+Mesh.texspace_size	Texture Space Size	Texture space size	Float	XYZ	NONE	3	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:1.0,1.0,1.0
+Mesh.materials	Materials		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+MeshAutomaskingSettings.use_automasking_topology	Topology	Affect only vertices connected to the active vertex under the brush	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MeshAutomaskingSettings.use_automasking_face_sets	Face Sets	Affect only vertices that share face sets with the active vertex	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MeshAutomaskingSettings.use_automasking_boundary_edges	Mesh Boundary Auto-Masking	Do not affect non manifold boundary edges	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MeshAutomaskingSettings.use_automasking_boundary_face_sets	Face Sets Boundary Automasking	Do not affect vertices that belong to a face set boundary	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MeshAutomaskingSettings.use_automasking_cavity	Cavity Mask	Do not affect vertices on peaks, based on the surface curvature	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MeshAutomaskingSettings.use_automasking_cavity_inverted	Inverted Cavity Mask	Do not affect vertices within crevices, based on the surface curvature	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MeshAutomaskingSettings.use_automasking_custom_cavity_curve	Custom Cavity Curve	Use custom curve	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MeshAutomaskingSettings.use_automasking_start_normal	Area Normal	Affect only vertices with a similar normal to where the stroke starts	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 MeshAutomaskingSettings.use_automasking_view_normal	View Normal	Affect only vertices with a normal that faces the viewer	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 MeshAutomaskingSettings.use_automasking_view_occlusion	Occlusion	Only affect vertices that are not occluded by other faces (slower performance)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 MeshAutomaskingSettings.boundary_edges_propagation_steps	Propagation Steps	Distance where boundary edge automasking is going to protect vertices from the fully masked edge	Int	UNSIGNED	NONE	0	1.0	20.0	1.0	20.0	1.0	0	i:1
@@ -426,6 +485,15 @@ MovieTrackingTrack.weight	Weight	Influence of this track on a final solution	Flo
 MovieTrackingTrack.weight_stab	Stab Weight	Influence of this track on 2D stabilization	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
 MovieTrackingTrack.offset	Offset	Offset of track from the parenting point	Float	TRANSLATION	LENGTH	2	-3.402823466385289e38	3.402823466385289e38	-3.402823466385289e38	3.402823466385289e38	1.0	5	fs:0.0,0.0
 MovieTrackingTracks.active	Active Track	Active track in this tracking data object. Deprecated, use objects[name].tracks.active	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+MulticamStrip.input_count			Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+MulticamStrip.multicam_source	Multicam Source Channel		Int	UNSIGNED	NONE	0	0.0	127.0	0.0	127.0	1.0	0	i:0
+MulticamStrip.animation_offset_start	Animation Start Offset	Animation start offset (trim start)	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+MulticamStrip.content_trim_start	Content Trim Start	Number of frames to ignore from the start of the underlying source. The source content is trimmed, and previous frames are turned into holds	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+MulticamStrip.animation_offset_end	Animation End Offset	Animation end offset (trim end)	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+MulticamStrip.content_trim_end	Content Trim End	Number of frames to ignore from the end of the underlying source. The source content is trimmed, and future frames are turned into holds	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+MultiplyStrip.input_count			Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+MultiplyStrip.input_1	Input 1	First input for the effect strip	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+MultiplyStrip.input_2	Input 2	Second input for the effect strip	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 MultiresModifier.uv_smooth	UV Smooth	Controls how smoothing is applied to UVs	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:PRESERVE_BOUNDARIES
 MultiresModifier.quality	Quality	Accuracy of vertex positions, lower value is faster but less precise	Int	UNSIGNED	NONE	0	1.0	10.0	1.0	6.0	1.0	0	i:4
 MultiresModifier.boundary_smooth	Boundary Smooth	Controls how open boundaries are smoothed	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ALL
@@ -810,71 +878,3 @@ Object.use_shape_key_edit_mode	Shape Key Edit Mode	Display shape keys in edit mo
 Object.active_shape_key	Active Shape Key	Current shape key	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 Object.active_shape_key_index	Active Shape Key Index	Current shape key index	Int	NONE	NONE	0	-32768.0	32767.0	-32768.0	32767.0	1.0	0	i:0
 Object.use_dynamic_topology_sculpting	Dynamic Topology Sculpting		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Object.is_from_instancer	Base from Instancer	Object comes from a instancer	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Object.is_from_set	Base from Set	Object comes from a background set	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Object.display	Object Display	Object display settings for 3D viewport	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Object.lineart	Line Art	Line Art settings for the object	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Object.use_mesh_mirror_x	X	Enable mesh symmetry in the X axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Object.use_mesh_mirror_y	Y	Enable mesh symmetry in the Y axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Object.use_mesh_mirror_z	Z	Enable mesh symmetry in the Z axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Object.lightgroup	Lightgroup	Lightgroup that the object belongs to	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-Object.light_linking	Light Linking	Light linking settings	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Object.shadow_terminator_normal_offset	Shadow Terminator Normal Offset	Offset rays from the surface to reduce shadow terminator artifact on low poly geometry. Only affect triangles that are affected by the geometry offset	Float	DISTANCE	LENGTH	0	0.0	3.402823466385289e38	0.0	10.0	0.01	4	f:0.0
-Object.shadow_terminator_geometry_offset	Shadow Terminator Geometry Offset	Offset rays from the surface to reduce shadow terminator artifact on low poly geometry. Only affects triangles at grazing angles to light	Float	FACTOR	NONE	0	0.0	3.402823466385289e38	0.0	1.0	1.0	2	f:0.1
-Object.shadow_terminator_shading_offset	Shadow Terminator Shading Offset	Push the shadow terminator towards the light to hide artifacts on low poly geometry	Float	FACTOR	NONE	0	0.0	3.402823466385289e38	0.0	1.0	1.0	2	f:0.0
-Object.animation_data	Animation Data	Animation data for this data-block	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Object.animation_visualization	Animation Visualization	Animation data for this data-block	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Object.motion_path	Motion Path	Motion Path for this element	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Object.selection_sets	Selection Sets	List of groups of bones for easy selection	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Object.active_selection_set	Active Selection Set	Index of the currently active selection set	Int	NONE	NONE	0	-2147483648.0	2147483647.0	-2147483648.0	2147483647.0	1.0	0	i:0
-ObjectBase.object	Object	Object this base links to	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-ObjectBase.select	Select	Object base selection state	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-ObjectBase.hide_viewport	Hide in Viewport	Temporarily hide in viewport	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-ObjectConstraints.active	Active Constraint	Active Object constraint	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-ObjectDisplay.show_shadows	Shadow	Object cast shadows in the 3D viewport	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
-ObjectLightLinking.receiver_collection	Receiver Collection	Collection which defines light linking relation of this emitter	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-ObjectLightLinking.blocker_collection	Blocker Collection	Collection which defines objects which block light from this emitter	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-ObjectLineArt.usage	Usage	How to use this object in Line Art calculation	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:INHERIT
-ObjectLineArt.use_crease_override	Use Crease	Use this object's crease setting to overwrite scene global	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-ObjectLineArt.crease_threshold	Crease	Angles smaller than this will be treated as creases	Float	ANGLE	ROTATION	0	0.0	3.141592653589793	0.0	3.141592653589793	0.01	1	f:2.443461
-ObjectLineArt.use_intersection_priority_override	Use Intersection Priority	Use this object's intersection priority to override collection setting	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-ObjectLineArt.intersection_priority	Intersection Priority	The intersection line will be included into the object with the higher intersection priority value	Int	NONE	NONE	0	0.0	255.0	0.0	255.0	1.0	0	i:0
-ObjectModifiers.active	Active Modifier	The active modifier in the list	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-ObjectSolverConstraint.clip	Movie Clip	Movie Clip to get tracking data from	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-ObjectSolverConstraint.use_active_clip	Active Clip	Use active clip defined in scene	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-ObjectSolverConstraint.set_inverse_pending	Set Inverse Pending	Set to true to request recalculation of the inverse matrix	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-ObjectSolverConstraint.object	Object	Movie tracking object to follow	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-ObjectSolverConstraint.camera	Camera	Camera to which motion is parented (if empty active scene camera is used)	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-OceanModifier.geometry_mode	Geometry	Method of modifying geometry	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:GENERATE
-OceanModifier.size	Size	Surface scale factor (does not affect the height of the waves)	Float	UNSIGNED	NONE	0	0.0	3.402823466385289e38	-3.402823466385289e38	3.402823466385289e38	1.0	2	f:1.0
-OceanModifier.repeat_x	Repeat X	Repetitions of the generated surface in X	Int	UNSIGNED	NONE	0	1.0	1024.0	1.0	100.0	1.0	0	i:1
-OceanModifier.repeat_y	Repeat Y	Repetitions of the generated surface in Y	Int	UNSIGNED	NONE	0	1.0	1024.0	1.0	100.0	1.0	0	i:1
-OceanModifier.use_normals	Generate Normals	Output normals for bump mapping - disabling can speed up performance if it's not needed	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-OceanModifier.use_foam	Generate Foam	Generate foam mask as a vertex color channel	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-OceanModifier.use_spray	Generate Spray Map	Generate map of spray direction as a vertex color channel	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-OceanModifier.invert_spray	Invert Spray	Invert the spray direction map	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-OceanModifier.spray_layer_name	Spray Map	Name of the vertex color layer used for the spray direction map	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-OceanModifier.resolution	Render Resolution	Resolution of the generated surface for rendering and baking	Int	UNSIGNED	NONE	0	1.0	1024.0	1.0	32.0	1.0	0	i:7
-OceanModifier.viewport_resolution	Viewport Resolution	Viewport resolution of the generated surface	Int	UNSIGNED	NONE	0	1.0	1024.0	1.0	32.0	1.0	0	i:7
-OceanModifier.spatial_size	Spatial Size	Size of the simulation domain (in meters), and of the generated geometry (in BU)	Int	NONE	NONE	0	-2147483648.0	2147483647.0	1.0	512.0	2.0	0	i:50
-OceanModifier.wind_velocity	Wind Velocity	Wind speed	Float	VELOCITY	VELOCITY	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:30.0
-OceanModifier.damping	Damping	Damp reflected waves going in opposite direction to the wind	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.5
-OceanModifier.wave_scale_min	Smallest Wave	Shortest allowed wavelength	Float	DISTANCE	LENGTH	0	0.0	3.402823466385289e38	0.0	3.402823466385289e38	10.0	3	f:0.01
-OceanModifier.wave_alignment	Wave Alignment	How much the waves are aligned to each other	Float	UNSIGNED	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
-OceanModifier.wave_direction	Wave Direction	Main direction of the waves when they are (partially) aligned	Float	ANGLE	ROTATION	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
-OceanModifier.wave_scale	Wave Scale	Scale of the displacement effect	Float	UNSIGNED	NONE	0	0.0	3.402823466385289e38	0.0	10000.0	10.0	3	f:1.0
-OceanModifier.depth	Depth	Depth of the solid ground below the water surface	Float	DISTANCE	LENGTH	0	-3.402823466385289e38	3.402823466385289e38	0.0	250.0	1.0	2	f:200.0
-OceanModifier.foam_coverage	Foam Coverage	Amount of generated foam	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
-OceanModifier.bake_foam_fade	Foam Fade	How much foam accumulates over time (baked ocean only)	Float	UNSIGNED	NONE	0	0.0	3.402823466385289e38	0.0	10.0	1.0	2	f:0.98
-OceanModifier.foam_layer_name	Foam Layer Name	Name of the vertex color layer used for foam	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-OceanModifier.choppiness	Choppiness	Choppiness of the wave's crest (adds some horizontal component to the displacement)	Float	UNSIGNED	NONE	0	0.0	3.402823466385289e38	0.0	4.0	3.0	2	f:1.0
-OceanModifier.time	Time	Current time of the simulation	Float	UNSIGNED	NONE	0	0.0	3.402823466385289e38	-3.402823466385289e38	3.402823466385289e38	1.0	2	f:1.0
-OceanModifier.spectrum	Spectrum	Spectrum to use	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:PHILLIPS
-OceanModifier.fetch_jonswap	Fetch	This is the distance from a lee shore, called the fetch, or the distance over which the wind blows with constant velocity. Used by 'JONSWAP' and 'TMA' models.	Float	UNSIGNED	NONE	0	0.0	3.402823466385289e38	0.0	3.402823466385289e38	10.0	3	f:120.0
-OceanModifier.sharpen_peak_jonswap	Sharpen Peak	Peak sharpening for 'JONSWAP' and 'TMA' models	Float	UNSIGNED	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
-OceanModifier.random_seed	Random Seed	Seed of the random generator	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
-OceanModifier.frame_start	Bake Start	Start frame of the ocean baking	Int	TIME	TIME	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:1
-OceanModifier.frame_end	Bake End	End frame of the ocean baking	Int	TIME	TIME	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:250
-OceanModifier.is_cached	Ocean is Cached	Whether the ocean is using cached data or simulating	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-OceanModifier.filepath	Cache Path	Path to a folder to store external baked images	String	DIR_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:/var/folders/6n/tk_kfn_x3xb25l9cx2nb52q40000gn/T/melyth_qYME4k/cache_ocean
-Operator.name	Name		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:

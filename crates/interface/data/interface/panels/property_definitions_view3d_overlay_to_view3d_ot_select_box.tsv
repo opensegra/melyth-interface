@@ -1,3 +1,108 @@
+View3DOverlay.show_motion_paths	Motion Paths	Show the Motion Paths Overlay	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+View3DOverlay.show_onion_skins	Onion Skins	Show the Onion Skinning Overlay	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DOverlay.show_look_dev	Reference Spheres	Show reference spheres with neutral shading that react to lighting to assist in look development	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DOverlay.show_wireframes	Wireframe	Show face edges wires	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DOverlay.wireframe_threshold	Wireframe Threshold	Adjust the angle threshold for displaying edges (1.0 for all)	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:1.0
+View3DOverlay.wireframe_opacity	Wireframe Opacity	Opacity of the displayed edges (1.0 for opaque)	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:1.0
+View3DOverlay.show_viewer_attribute	Viewer Node	Show attribute overlay for active viewer node	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+View3DOverlay.viewer_attribute_opacity	Viewer Attribute Opacity	Opacity of the attribute that is currently visualized	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:1.0
+View3DOverlay.show_viewer_text	View Attribute Text	Show attribute values as text in viewport	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DOverlay.show_paint_wire	Show Wire	Use wireframe display in painting modes	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DOverlay.show_wpaint_contours	Show Weight Contours	Show contour lines formed by points with the same interpolated weight	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DOverlay.show_weight	Show Weights	Display weights in editmode	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DOverlay.show_retopology	Retopology	Hide the solid mesh and offset the overlay towards the view. Selection is occluded by inactive geometry, unless X-Ray is enabled	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DOverlay.retopology_offset	Retopology Offset	Offset used to draw edit mesh in front of other geometry	Float	DISTANCE	LENGTH	0	0.0	3.402823466385289e38	0.0	10.0	0.1	3	f:0.01
+View3DOverlay.show_face_normals	Display Normals	Display face normals as lines	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DOverlay.show_vertex_normals	Display Vertex Normals	Display vertex normals as lines	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DOverlay.show_split_normals	Display Custom Normals	Display vertex-per-face normals as lines	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DOverlay.show_faces	Display Faces	Display a face selection overlay	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+View3DOverlay.show_face_center	Display Face Center	Display face center when face selection is enabled in solid shading modes	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DOverlay.show_edge_crease	Display Creases	Display creases created for Subdivision Surface modifier	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+View3DOverlay.show_edge_bevel_weight	Display Bevel Weights	Display weights created for the Bevel modifier	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+View3DOverlay.show_edge_seams	Display Seams	Display UV unwrapping seams	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+View3DOverlay.show_edge_sharp	Display Sharp	Display sharp edges, used with the Edge Split modifier	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+View3DOverlay.show_freestyle_edge_marks	Display Freestyle Edge Marks	Display Freestyle edge marks, used with the Freestyle renderer	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+View3DOverlay.show_freestyle_face_marks	Display Freestyle Face Marks	Display Freestyle face marks, used with the Freestyle renderer	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+View3DOverlay.show_statvis	Mesh Analysis	Display statistical information about the mesh	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DOverlay.show_extra_edge_length	Edge Length	Display selected edge lengths, using global values when set in the transform panel	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DOverlay.show_extra_edge_angle	Edge Angle	Display selected edge angle, using global values when set in the transform panel	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DOverlay.show_extra_face_angle	Face Angles	Display the angles in the selected edges, using global values when set in the transform panel	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DOverlay.show_extra_face_area	Face Area	Display the area of selected faces, using global values when set in the transform panel	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DOverlay.show_extra_indices	Indices	Display the index numbers of selected vertices, edges, and faces	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DOverlay.display_handle	Display Handles	Limit the display of curve handles in Edit Mode	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:SELECTED
+View3DOverlay.show_curve_normals	Draw Normals	Display 3D curve normals in Edit Mode	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DOverlay.normals_length	Normal Size	Display size for normals in the 3D view	Float	FACTOR	NONE	0	1e-5	100000.0	0.01	2.0	1.0	2	f:0.1
+View3DOverlay.normals_constant_screen_size	Normal Screen Size	Screen size for normals in the 3D view	Float	PIXEL	NONE	0	0.0	100000.0	1.0	100.0	50.0	0	f:7.0
+View3DOverlay.use_normals_constant_screen_size	Constant Screen Size Normals	Keep size of normals constant in relation to 3D view	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DOverlay.texture_paint_mode_opacity	Stencil Mask Opacity	Opacity of the texture paint mode stencil mask overlay	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:1.0
+View3DOverlay.vertex_paint_mode_opacity	Stencil Mask Opacity	Opacity of the texture paint mode stencil mask overlay	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:1.0
+View3DOverlay.weight_paint_mode_opacity	Weight Paint Opacity	Opacity of the weight paint mode overlay	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:1.0
+View3DOverlay.sculpt_mode_mask_opacity	Sculpt Mask Opacity		Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.75
+View3DOverlay.show_sculpt_curves_cage	Sculpt Curves Cage	Show original curves that are currently being edited	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DOverlay.sculpt_curves_cage_opacity	Curves Sculpt Cage Opacity	Opacity of the cage overlay in curves sculpt mode	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+View3DOverlay.sculpt_mode_face_sets_opacity	Sculpt Face Sets Opacity		Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:1.0
+View3DOverlay.show_sculpt_mask	Sculpt Show Mask		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+View3DOverlay.show_sculpt_face_sets	Sculpt Show Face Sets		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+View3DOverlay.show_annotation	Show Annotation	Show annotations for this view	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+View3DOverlay.use_gpencil_fade_objects	Fade Objects	Fade all viewport objects with a full color layer to improve visibility	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DOverlay.use_gpencil_grid	Use Grid	Display a grid over Grease Pencil paper	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DOverlay.use_gpencil_fade_layers	Fade Layers	Toggle fading of Grease Pencil layers except the active one	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DOverlay.use_gpencil_fade_gp_objects	Fade Grease Pencil Objects	Fade Grease Pencil Objects, except the active one	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DOverlay.use_gpencil_canvas_xray	Canvas X-Ray	Show Canvas grid in front	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DOverlay.use_gpencil_show_directions	Stroke Direction	Show stroke drawing direction with a bigger green dot (start) and smaller red dot (end) points	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DOverlay.use_gpencil_show_material_name	Stroke Material Name	Show material name assigned to each stroke	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DOverlay.gpencil_grid_opacity	Opacity	Canvas grid opacity	Float	NONE	NONE	0	0.1	1.0	0.1	1.0	10.0	3	f:0.9
+View3DOverlay.gpencil_grid_color	Grid Color	Canvas grid color	Float	COLOR	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.5,0.5,0.5
+View3DOverlay.gpencil_grid_scale	Scale	Canvas grid scale	Float	XYZ	NONE	2	0.0	3.402823466385289e38	0.0	3.402823466385289e38	10.0	3	fs:1.0,1.0
+View3DOverlay.gpencil_grid_offset	Offset	Canvas grid offset	Float	DISTANCE	LENGTH	2	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0
+View3DOverlay.gpencil_grid_subdivisions	Subdivisions	Canvas grid subdivisions	Int	NONE	NONE	0	1.0	100.0	1.0	100.0	1.0	0	i:4
+View3DOverlay.gpencil_fade_objects	Opacity	Fade factor	Float	NONE	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.5
+View3DOverlay.gpencil_fade_layer	Opacity	Fade layer opacity for Grease Pencil layers except the active one	Float	NONE	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.5
+View3DOverlay.use_gpencil_edit_lines	Show Edit Lines	Show Edit Lines when editing strokes	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+View3DOverlay.use_gpencil_multiedit_line_only	Lines Only	Show Edit Lines only in multiframe	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DOverlay.use_gpencil_onion_skin	Onion Skins	Show ghosts of the keyframes before and after the current frame	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DOverlay.use_gpencil_onion_skin_active_object	Active Object Only	Show only the onion skins of the active object	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DOverlay.vertex_opacity	Vertex Opacity	Opacity for edit vertices	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:1.0
+View3DOverlay.gpencil_vertex_paint_opacity	Opacity	Vertex Paint mix factor	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:1.0
+View3DOverlay.use_debug_freeze_view_culling	Freeze Culling	Freeze view culling bounds	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DShading.type	Viewport Shading	Method to display/shade objects in the 3D View	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:SOLID
+View3DShading.light	Lighting	Lighting Method for Solid/Texture Viewport Shading	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:STUDIO
+View3DShading.show_object_outline	Outline	Show Object Outline	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DShading.studio_light	Studiolight	Studio lighting setup	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:DEFAULT
+View3DShading.use_world_space_lighting	World Space Lighting	Make the lighting fixed and not follow the camera	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DShading.show_backface_culling	Backface Culling	Use back face culling to hide the back side of faces	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DShading.show_cavity	Cavity	Show Cavity	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DShading.cavity_type	Cavity Type	Way to display the cavity shading	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:SCREEN
+View3DShading.curvature_ridge_factor	Curvature Ridge	Factor for the curvature ridges	Float	FACTOR	NONE	0	0.0	2.0	0.0	2.0	10.0	3	f:1.0
+View3DShading.curvature_valley_factor	Curvature Valley	Factor for the curvature valleys	Float	FACTOR	NONE	0	0.0	2.0	0.0	2.0	10.0	3	f:1.0
+View3DShading.cavity_ridge_factor	Cavity Ridge	Factor for the cavity ridges	Float	FACTOR	NONE	0	0.0	250.0	0.0	2.5	1.0	3	f:1.0
+View3DShading.cavity_valley_factor	Cavity Valley	Factor for the cavity valleys	Float	FACTOR	NONE	0	0.0	250.0	0.0	2.5	1.0	3	f:1.0
+View3DShading.selected_studio_light	Studio Light	Selected StudioLight	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+View3DShading.studiolight_rotate_z	Studiolight Rotation	Rotation of the studiolight around the Z-Axis	Float	ANGLE	ROTATION	0	-3.141592653589793	3.141592653589793	-3.141592653589793	3.141592653589793	10.0	3	f:0.0
+View3DShading.studiolight_intensity	Strength	Strength of the studiolight	Float	FACTOR	NONE	0	0.0	3.402823466385289e38	0.0	2.0	1.0	3	f:1.0
+View3DShading.studiolight_background_alpha	World Opacity	Show the studiolight in the background	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	1.0	3	f:0.0
+View3DShading.studiolight_background_blur	Blur	Blur the studiolight in the background	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	1.0	2	f:0.5
+View3DShading.use_studiolight_view_rotation	World Space Lighting	Make the HDR rotation fixed and not follow the camera	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+View3DShading.color_type	Color	Color Type	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:MATERIAL
+View3DShading.wireframe_color_type	Wire Color	Wire Color Type	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:THEME
+View3DShading.single_color	Color	Color for single color mode	Float	COLOR	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.8,0.8,0.8
+View3DShading.background_type	Background	Way to display the background	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:THEME
+View3DShading.background_color	Background Color	Color for custom background color	Float	COLOR	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.05,0.05,0.05
+View3DShading.show_shadows	Shadow	Show Shadow	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DShading.show_xray	Show X-Ray	Show whole scene transparent	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DShading.show_xray_wireframe	Show X-Ray	Show whole scene transparent	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+View3DShading.xray_alpha	X-Ray Opacity	Amount of opacity to use	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.5
+View3DShading.xray_alpha_wireframe	X-Ray Opacity	Amount of opacity to use	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.5
+View3DShading.use_dof	Depth Of Field	Use depth of field on viewport using the values from the active camera	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DShading.use_scene_lights	Scene Lights	Render lights and light probes of the scene	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DShading.use_scene_world	Scene World	Use scene world for lighting	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DShading.use_scene_lights_render	Scene Lights	Render lights and light probes of the scene	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+View3DShading.use_scene_world_render	Scene World	Use scene world for lighting	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+View3DShading.show_specular_highlight	Specular Highlights	Render specular highlights	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+View3DShading.object_outline_color	Outline Color	Color for object outline	Float	COLOR	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
+View3DShading.shadow_intensity	Shadow Intensity	Darkness of shadows	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	1.0	3	f:0.5
+View3DShading.render_pass	Render Pass	Render Pass to show in the viewport	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:COMBINED
+View3DShading.aov_name	Shader AOV Name	Name of the active Shader AOV	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
 View3DShading.use_compositor	Compositor	When to preview the compositor output inside the viewport	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:DISABLED
 ViewLayer.name	Name	View layer name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
 ViewLayer.material_override	Material Override	Material to override all other materials in this view layer	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
@@ -227,6 +332,13 @@ WindowManager.extension_show_panel_installed	Show Installed Extensions	Show the 
 WindowManager.extension_show_panel_available	Show Available Extensions	Show the available extensions panel	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
 WindowManager.extension_repo_filter	Filter by Repository	Filter extensions by repository	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:
 WindowManager.poselib_previous_action	poselib_previous_action		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+WipeStrip.input_count			Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+WipeStrip.input_1	Input 1	First input for the effect strip	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+WipeStrip.input_2	Input 2	Second input for the effect strip	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+WipeStrip.blur_width	Blur Width	Width of the blur for the transition, in percentage relative to the image size	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+WipeStrip.angle	Angle	Angle of the transition	Float	ANGLE	ROTATION	0	-1.5707963267948966	1.5707963267948966	-1.5707963267948966	1.5707963267948966	10.0	3	f:0.0
+WipeStrip.direction	Direction	Whether to fade in or out	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:OUT
+WipeStrip.transition_type	Transition Type		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:SINGLE
 WireframeModifier.thickness	Thickness	Thickness factor	Float	DISTANCE	LENGTH	0	-3.402823466385289e38	3.402823466385289e38	0.0	1.0	0.01	4	f:0.02
 WireframeModifier.thickness_vertex_group	Vertex Group Factor	Thickness factor to use for zero vertex group influence	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	0.1	3	f:0.0
 WireframeModifier.offset	Offset	Offset the thickness from the center	Float	FACTOR	NONE	0	-3.402823466385289e38	3.402823466385289e38	-1.0	1.0	0.1	4	f:0.0

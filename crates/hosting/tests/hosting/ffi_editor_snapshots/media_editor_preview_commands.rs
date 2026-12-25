@@ -142,7 +142,6 @@ fn the_view_settings_rows_each_write_through_their_action() {
         ("sequencer.view_properties:overlay_frame_type=CURRENT", "frame overlay type"),
         ("sequencer.view_properties:shows_markers=false", "show markers"),
         ("sequencer.preview_overlay_properties:shows_safe_margins=true", "safe areas"),
-        ("sequencer.preview_overlay_properties:shows_thirds=true", "composition guides"),
         ("sequencer.view_ghost_border:0.1:0.2:0.8:0.9", "set overlay region"),
     ] {
         assert!(applied_preview_id(&mut melyth, command), "{check} runs its action, from {command}");
@@ -159,7 +158,6 @@ fn the_view_settings_rows_each_write_through_their_action() {
     assert_eq!(view.overlay_frame_type, OverlayFrameType::Current);
     assert!(!view.shows_markers);
     assert!(view.preview_overlay.shows_safe_margins);
-    assert!(view.preview_overlay.composition_guides.shows_thirds);
 
     let rect = match hosted_project_of(melyth.engine.as_ref())
         .expect("the host holds an engine")

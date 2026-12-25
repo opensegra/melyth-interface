@@ -13,7 +13,6 @@ use crate::media_editors::melyth_media_editors_sidebar::{
 };
 use melyth_action_values::animation_core_values::marker_operations::MarkerOperation;
 use melyth_action_values::operator_connection::OperatorId;
-use melyth_action_values::sequencer::strip::view::CompositionGuides;
 use melyth_action_values::sequencer::strip::view::OverlayFrameType;
 use melyth_action_values::sequencer::strip::view::PreviewChannels;
 use melyth_action_values::sequencer::strip::view::PreviewDisplayMode;
@@ -96,10 +95,12 @@ pub fn tools_of(engine: &dyn SnapshotReads, editor: OtherEditor) -> Vec<ToolButt
 
 pub fn sidebar_tabs_of(engine: &dyn SnapshotReads, editor: OtherEditor, content: &MediaContent) -> Vec<SidebarTab> {
     match (editor, content) {
-        (OtherEditor::Sequencer, MediaContent::Sequencer { strips, .. }) => {
-            let view = engine.sequence_editor().map_or_else(Default::default, |shown| shown.view);
+        (OtherEditor::Sequencer, MediaContent::Sequencer { .. }) => {
+            let shown = engine.sequence_editor();
+            let view = shown.map_or_else(Default::default, |shown| shown.view);
+            let edits_strips = shown.is_some() && view.view_type.shows_timeline();
 
-            sequencer_sidebar_tabs(strips, shows_the_sequencer_picture(view.view_type, view.display_mode))
+            sequencer_sidebar_tabs(edits_strips, shows_the_sequencer_picture(view.view_type, view.display_mode))
         }
         (OtherEditor::Clip, _) => clip_sidebar_tabs(engine),
         _ => Vec::new(),
@@ -489,17 +490,6 @@ pub fn view_settings_action(name: &str, chosen: &str) -> Option<SequencerAction>
 }
 
 pub fn preview_overlay_action(name: &str, chosen: &str) -> Option<SequencerAction> {
-    let guides = |guides: CompositionGuides| SequencerAction::SetPreviewOverlaySettings {
-        shows_2d_cursor: None,
-        shows_selected_outline: None,
-        shows_safe_margins: None,
-        shows_safe_center: None,
-        shows_metadata: None,
-        shows_annotations: None,
-        shows_composition_guides: None,
-        composition_guides: Some(guides),
-        composition_guide_color: None,
-    };
     let overlay = |setting: &str, on: bool| SequencerAction::SetPreviewOverlaySettings {
         shows_2d_cursor: (setting == "shows_2d_cursor").then_some(on),
         shows_selected_outline: (setting == "shows_selected_outline").then_some(on),
@@ -521,24 +511,6 @@ pub fn preview_overlay_action(name: &str, chosen: &str) -> Option<SequencerActio
         | "shows_metadata"
         | "shows_annotations"
         | "shows_composition_guides" => Some(overlay(name, on)),
-        "shows_thirds" => Some(guides(CompositionGuides { shows_thirds: on, ..CompositionGuides::default() })),
-        "shows_center" => Some(guides(CompositionGuides { shows_center: on, ..CompositionGuides::default() })),
-        "shows_center_diagonal" => {
-            Some(guides(CompositionGuides { shows_center_diagonal: on, ..CompositionGuides::default() }))
-        }
-        "shows_golden" => Some(guides(CompositionGuides { shows_golden: on, ..CompositionGuides::default() })),
-        "shows_golden_triangle_a" => {
-            Some(guides(CompositionGuides { shows_golden_triangle_a: on, ..CompositionGuides::default() }))
-        }
-        "shows_golden_triangle_b" => {
-            Some(guides(CompositionGuides { shows_golden_triangle_b: on, ..CompositionGuides::default() }))
-        }
-        "shows_harmony_triangle_a" => {
-            Some(guides(CompositionGuides { shows_harmony_triangle_a: on, ..CompositionGuides::default() }))
-        }
-        "shows_harmony_triangle_b" => {
-            Some(guides(CompositionGuides { shows_harmony_triangle_b: on, ..CompositionGuides::default() }))
-        }
         _ => None,
     }
 }
