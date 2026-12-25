@@ -18,6 +18,7 @@ use melyth_interface::window_bars::workspace_sidebar_snapshot::SidebarWorkspace;
 use melyth_screen_values::workspace::workspace_shelf::WorkspaceShelf;
 
 use crate::ffi_editor_snapshots::melyth_top_bar_snapshot::apply_top_bar_operation;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use crate::ffi_host::melyth_engine::MelythEngine;
 use crate::part_hosts::part_host::{
     AreaCommandRun, OperatorPress, PartHost, PropertySet, WindowBarRefresh, applied_property,
@@ -67,7 +68,7 @@ impl PartHost for TopBarPartHost {
                 facts.workspaces.iter().map(|workspace| (workspace.id.as_str(), workspace)).collect();
             let ids = facts.workspaces.iter().map(|workspace| workspace.id.clone());
 
-            snapshot.workspaces = WorkspaceShelf::arranged_ids(&engine.view.workspace_pins, ids)
+            snapshot.workspaces = WorkspaceShelf::arranged_ids(engine.workspace_pins(), ids)
                 .into_iter()
                 .filter_map(|id| shelved_tab(&listed, id))
                 .collect();

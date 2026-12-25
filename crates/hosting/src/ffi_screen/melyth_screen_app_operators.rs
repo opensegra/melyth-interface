@@ -1,3 +1,4 @@
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use crate::ffi_host::melyth_engine::MelythEngine;
 use crate::ffi_screen::file_select_actions::asked_file_select;
 use crate::interface_orchestrator::operator_calls::perform;
@@ -24,7 +25,6 @@ use melyth_interface::viewport_chrome::chrome_mode::ChromeMode;
 use melyth_interface::viewport_chrome::chrome_readings::chrome_mode_of;
 use melyth_interface::window_bars::workspace_operation::WorkspaceOperation;
 use melyth_interface_draw::point_rect::RegionPoint;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_screen_values::workspace::workspace_shelf::WorkspaceShelf;
 
 pub fn record_bug_draft(melyth: &MelythEngine, entry: &mut ScreenEntry) {
@@ -44,7 +44,7 @@ pub fn entered_workspace(melyth: &MelythEngine) -> Option<String> {
 }
 
 fn deleted_other_workspaces(melyth: &mut MelythEngine, kept: &str) -> bool {
-    let shelved = WorkspaceShelf::shelved_ids(&melyth.engine.published_snapshot().view().workspace_pins);
+    let shelved = WorkspaceShelf::shelved_ids(melyth.engine.published_snapshot().workspace_pins());
 
     if !shelved.iter().any(|id| id == kept) {
         return false;

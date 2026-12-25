@@ -91,7 +91,9 @@ use melyth_actions::keymap::bound_operation::BoundOperation;
 use melyth_actions::keymap::pressed_binding::opened_menu_of_pressed;
 use melyth_actions::operator_names::help_links::property_guide_url;
 use melyth_control::control_pump;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::part_workers::any_part_preparing;
+use melyth_interface::region::melyth_region_content::viewport_mode_of;
 use melyth_interface::screen::interface_screen::InterfaceScreen;
 use melyth_interface::screen::operator_enum_menus::opens_enum_menu_over;
 use melyth_interface::screen::paint_tally::PaintTally;
@@ -778,26 +780,8 @@ impl InterfaceSession {
         }
     }
 
-    fn engine_mode(&self) -> ViewportMode {
-        let project = self.melyth.engine.project();
-
-        if !project.editing().is_empty() {
-            ViewportMode::Edit
-        } else if !project.weight_painting().is_empty() {
-            ViewportMode::WeightPaint
-        } else if !project.sculpting().is_empty() {
-            ViewportMode::Sculpt
-        } else if !project.vertex_painting().is_empty() {
-            ViewportMode::VertexPaint
-        } else if !project.texture_painting().is_empty() {
-            ViewportMode::TexturePaint
-        } else if !project.posing().is_empty() {
-            ViewportMode::Pose
-        } else if !project.curves_sculpting().is_empty() {
-            ViewportMode::SculptCurves
-        } else {
-            ViewportMode::Object
-        }
+    fn engine_mode(&mut self) -> ViewportMode {
+        viewport_mode_of(&self.melyth.engine.published_snapshot())
     }
 
     pub fn show_opening_mode(&mut self, workspace: &str) -> bool {
@@ -979,11 +963,10 @@ impl InterfaceSession {
         self.entry.screen.hovered_area()
     }
 
-    pub fn active_part_name(&self) -> Option<String> {
-        let project = self.melyth.engine.project();
-        let active = project.active_part()?;
+    pub fn active_part_name(&mut self) -> Option<String> {
+        let snapshot = self.melyth.engine.published_snapshot();
 
-        project.parts().by_id(active).map(|part| part.name.to_string())
+        snapshot.active_part().and_then(|part| snapshot.object_facts(part)).map(|facts| facts.name)
     }
 
     pub fn pixels_per_point(&self) -> f32 {

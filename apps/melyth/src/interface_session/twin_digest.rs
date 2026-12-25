@@ -1,5 +1,6 @@
 use glam::{Mat4, Vec4};
 use melyth_action_values::sequencer::strip::view::SequencerViewType;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_foundation::interface_theme::text_caret::caret_is_shown;
 use melyth_hosting::ffi_editor_snapshots::melyth_media_editors_snapshot::apply_media_editor_operator;
@@ -13,13 +14,13 @@ use melyth_interface::image_editor::uv_editor_tools::UvEditorTool;
 use melyth_interface::media_editors::media_editor_operators::MediaEditorOperator;
 use melyth_interface::popup::popup_region::PopupRegion;
 use melyth_interface::region::live_property_reading::live_property_of;
+use melyth_interface::region::melyth_region_content::viewport_mode_of;
 use melyth_interface::screen::area_family::AreaFamily;
 use melyth_interface::screen::melyth_screen_tool_keys::active_object_data;
 use melyth_interface::screen::melyth_screen_tool_keys::engine_mode_identifier;
 use melyth_interface::screen::melyth_screen_tree::screen_editor_of_kind;
 use melyth_interface::screen::part_region::typed_part_mut;
 use melyth_interface::screen::screen_area_tree::ScreenEditor;
-use melyth_interface::window_bars::melyth_window_bars_snapshot::edit_statistics_of;
 use melyth_interface_draw::draw_list::{DrawItem, TextFace, TextRun};
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_screen_values::screen_layout::area_node::AreaNode;
@@ -207,19 +208,16 @@ impl InterfaceSession {
             .map(|id| Workspace::blender_named(&id).map(|known| known.title.clone()).unwrap_or(id));
         let areas = self.reference_areas(window_height, pixels_per_point);
         let window_types: Vec<Value> = areas.iter().map(|area| area[0].clone()).collect();
-        let project = self.melyth.engine.project();
-        let selection = project.selection();
-        let name_of = |part| project.part(part).map(|found| found.name.clone());
-        let active = selection.active.and_then(name_of);
-        let mut selected: Vec<String> = selection.selected.iter().filter_map(|part| name_of(*part)).collect();
-        let mut objects: Vec<String> = project.every_part().map(|part| part.name.clone()).collect();
-        let mode = self.engine_mode();
+        let snapshot = self.melyth.engine.published_snapshot();
+        let name_of = |part| snapshot.object_facts(part).map(|found| found.name);
+        let active = snapshot.active_part().and_then(name_of);
+        let mut selected: Vec<String> = snapshot.selected_parts().into_iter().filter_map(name_of).collect();
+        let mut objects: Vec<String> = snapshot.every_object_row().into_iter().map(|row| row.name).collect();
+        let mode = viewport_mode_of(&snapshot);
 
         selected.sort();
         objects.sort();
 
-        let engine = &mut self.melyth.engine;
-        let snapshot = engine.published_snapshot();
         let transform = active.as_ref().map(|name| {
             let read = |property: &str| {
                 reals_of(live_property_of(&snapshot, &format!("objects[\"{name}\"].{property}")).value)
@@ -227,21 +225,21 @@ impl InterfaceSession {
 
             ObjectTransform { location: read("location"), rotation: read("rotation_euler"), scale: read("scale") }
         });
-        let mode_identifier = engine_mode_identifier(&engine.published_snapshot(), mode);
+        let mode_identifier = engine_mode_identifier(&snapshot, mode);
         let edits_mesh = active.is_some()
             && mode_identifier == "EDIT"
-            && active_object_data(&engine.published_snapshot()) == ActiveObjectData::Edited(EditedData::Mesh);
-        let edit_mesh = edit_statistics_of(&engine.published_snapshot()).filter(|_| edits_mesh).map(|counted| {
+            && active_object_data(&snapshot) == ActiveObjectData::Edited(EditedData::Mesh);
+        let edit_mesh = snapshot.edit_statistics().filter(|_| edits_mesh).map(|counted| {
             reading_value(&EditMeshCounts { verts: counted.vertices, edges: counted.edges, faces: counted.faces })
         });
-        let history = engine.history_facts();
+        let history = self.melyth.engine.history_facts();
         let last_operator = history.last_operator.as_deref().and_then(|id| {
             let (family, name) = id.split_once('.')?;
 
             Some(format!("{}_OT_{name}", family.to_uppercase()))
         });
         let operators_run = history.operators_run;
-        let frame = engine.project().active_scene().map(|scene| scene.timing.frame_current);
+        let frame = snapshot.scene_timing().map(|timing| timing.frame_current);
         let dirty = history.holds_unsaved_work;
         let undo_name = history.next_undo_name;
         let tool = self.workspace_viewport_tool(mode_identifier);

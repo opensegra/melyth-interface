@@ -7,14 +7,12 @@ use melyth_interface::text_editors::info_log::InfoReportKind;
 use melyth_interface::viewport_chrome::viewport_panels_snapshot::object_path;
 use melyth_interface::window_bars::status_bar_snapshot::StatusHint;
 use melyth_interface_orchestrator::value_drag::{DragRequest, ValueDrag};
-use melyth_operators::properties_property_tools::property_access::engine::PropertyReads;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 const CANCEL_KEY: &str = "escape";
 
 fn number_at(snapshot: &EngineSnapshot, path: &PropertyPath) -> Option<f64> {
-    snapshot.property(path).ok()?.value?.as_float()
+    snapshot.property_reading(path)?.value?.as_float()
 }
 
 fn dragged_objects(snapshot: &EngineSnapshot, attribute: &str) -> Vec<(PropertyPath, f64)> {
@@ -25,10 +23,10 @@ fn dragged_objects(snapshot: &EngineSnapshot, attribute: &str) -> Vec<(PropertyP
 
     selected
         .into_iter()
-        .filter_map(|part| snapshot.project().part(part))
-        .filter(|part| !part.locked)
+        .filter(|part| snapshot.object_row_facts(*part).is_some_and(|row| !row.is_locked))
         .filter_map(|part| {
-            let path = PropertyPath::parse(&object_path(&part.name, attribute)).ok()?;
+            let name = snapshot.object_facts(part)?.name;
+            let path = PropertyPath::parse(&object_path(&name, attribute)).ok()?;
             let start = number_at(snapshot, &path)?;
 
             Some((path, start))

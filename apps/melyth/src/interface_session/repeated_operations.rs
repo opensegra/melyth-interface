@@ -1,10 +1,10 @@
 use super::*;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_hosting::ffi_screen::repeated_operations::{repeated_last_operation, repeated_recent_operation};
 use melyth_interface::popup::hosted_key::HostedKey;
 use melyth_interface::screen::melyth_popup_hosted::hosted_popover_spec;
 use melyth_interface::screen::repeat_history_menu::{repeat_history_menu, repeated_index};
 use melyth_interface::viewport_chrome::viewport_popup_kind::ViewportPopup;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
 
 impl InterfaceSession {
     pub(super) fn ran_repeat_operator(&mut self, operation: &PressedOperation) -> Option<bool> {
@@ -37,8 +37,7 @@ impl InterfaceSession {
 
     fn open_last_operation(&mut self) -> bool {
         let snapshot = self.melyth.engine.published_snapshot();
-        let marker = snapshot.undo_marker();
-        let adjusts = snapshot.last_operation().is_some_and(|last| last.adjustable && last.marker == marker);
+        let adjusts = snapshot.shown_operation().is_some_and(|last| last.adjustable && last.is_current);
 
         if !adjusts {
             return false;

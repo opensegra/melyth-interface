@@ -2,6 +2,7 @@ use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::operator_connection::operator_call::OperatorCall;
 use melyth_application::engine_connection::connect_application_engine;
 use melyth_application::engine_host::started_engine_host;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_hosting::ffi_host::melyth_engine::MelythEngine;
 use melyth_hosting::ffi_screen::melyth_screen_app_operators::{
     app_operator_outcome, entered_workspace, ran_app_operator,
@@ -10,7 +11,6 @@ use melyth_hosting::interface_orchestrator::operator_calls::knows;
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
 use melyth_interface::screen::melyth_screen_operator::OperatorEventOutcome;
 use melyth_interface::window_bars::workspace_operation::WorkspaceOperation;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_screen_values::workspace::workspace_shelf::WorkspaceShelf;
 
 #[test]
@@ -70,8 +70,8 @@ fn deleting_the_other_workspaces_keeps_and_enters_the_one_whose_tab_was_opened()
 
     let mut melyth = MelythEngine::started(started_engine_host(0));
     let shelved =
-        |melyth: &MelythEngine| WorkspaceShelf::shelved_ids(&melyth.engine.published_snapshot().view().workspace_pins);
-    let kept = shelved(&melyth).last().cloned().unwrap_or_else(|| panic!("a new project shelves workspaces"));
+        |melyth: &mut MelythEngine| WorkspaceShelf::shelved_ids(melyth.engine.published_snapshot().workspace_pins());
+    let kept = shelved(&mut melyth).last().cloned().unwrap_or_else(|| panic!("a new project shelves workspaces"));
     let delete = |workspace: &str| {
         PressedOperation::Workspace(WorkspaceOperation::DeleteOthers { workspace: workspace.to_owned() })
     };

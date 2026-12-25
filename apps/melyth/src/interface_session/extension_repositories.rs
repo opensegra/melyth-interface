@@ -6,11 +6,11 @@ use melyth_action_values::operator_connection::choice_words::ChoiceWord;
 use melyth_actions::actions_script::extension_action::ExtensionAction;
 use melyth_actions::operator_ids::Action;
 use melyth_actions::operator_names::shell_operator_confirmations::ShellOperatorConfirmation;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_interface::popup::popup_reply::StackReply;
 use melyth_interface::popup::repository_add_form::{RepositoryAddAnswer, RepositoryDraft};
 use melyth_interface::popup::repository_removal::RepositoryRemoval;
 use melyth_interface::popup::text_bubble_region::TextBubbleSpec;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
 
 const REMOVES_FILES: &str = "remove_files";
 
@@ -58,8 +58,9 @@ impl InterfaceSession {
 
     fn repository_removal(&mut self, choice: &OperatorChoice) -> Option<RepositoryRemoval> {
         let snapshot = self.melyth.engine.published_snapshot();
+        let active = snapshot.active_extension_repository()?;
 
-        RepositoryRemoval::of_active(snapshot.services().extensions, removes_files(choice))
+        Some(RepositoryRemoval::of_active(active, removes_files(choice)))
     }
 
     fn opened_repository_dialog(&mut self, draft: RepositoryDraft) -> bool {

@@ -1,4 +1,5 @@
 use super::*;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::heap_tally::{heap_in_use_bytes, heap_peak_bytes};
 use melyth_interface::app_windows::system_report_words::{
     HeapReportParts, heap_statistics_report, unused_editor_settings_report,
@@ -22,7 +23,7 @@ impl InterfaceSession {
     }
 
     fn memory_report(&mut self) -> String {
-        let counts = self.melyth.engine.published_snapshot().statistics.counts;
+        let counts = self.melyth.engine.published_snapshot().mesh_counts();
 
         heap_statistics_report(HeapReportParts {
             footprint_megabytes: self.entry.facts.process_footprint_megabytes,

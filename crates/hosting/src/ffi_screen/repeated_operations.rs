@@ -1,11 +1,11 @@
 use melyth_actions::interface::InterfaceAction;
 use melyth_actions::operator_ids::Action;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 
 use crate::ffi_host::melyth_engine::MelythEngine;
 
-fn active_part(melyth: &MelythEngine) -> Option<u64> {
-    melyth.engine.published_snapshot().project().selection().active.map(|part| part.0)
+fn active_part(melyth: &mut MelythEngine) -> Option<u64> {
+    melyth.engine.published_snapshot().active_part().map(|part| part.0)
 }
 
 fn ran_again(melyth: &mut MelythEngine, repeat: InterfaceAction) -> bool {

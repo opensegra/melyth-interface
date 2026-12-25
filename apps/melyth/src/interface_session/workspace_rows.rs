@@ -1,7 +1,7 @@
 use super::*;
 use melyth_action_values::operator_connection::choice_words::ChoiceWord;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_interface::window_bars::workspace_operation::WorkspaceOperation;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_screen_values::workspace::workspace_shelf::WorkspaceShelf;
 
 impl InterfaceSession {
@@ -19,9 +19,9 @@ impl InterfaceSession {
         }
     }
 
-    pub(super) fn shelved_workspaces(&self) -> Vec<String> {
+    pub(super) fn shelved_workspaces(&mut self) -> Vec<String> {
         let published = self.melyth.engine.published_snapshot();
 
-        WorkspaceShelf::arranged_ids(&published.view().workspace_pins, self.workspace_order.iter().cloned())
+        WorkspaceShelf::arranged_ids(published.workspace_pins(), self.workspace_order.iter().cloned())
     }
 }
