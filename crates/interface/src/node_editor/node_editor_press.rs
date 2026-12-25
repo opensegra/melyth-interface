@@ -23,10 +23,8 @@ use melyth_foundation::names::variant_names::named_variant;
 use melyth_action_values::node_editor::compositor_gizmo_drag::CompositorBackdropView;
 use melyth_actions::actions_nodes::NodeAction;
 use melyth_actions::actions_nodes::nodes_actions::NodeRead;
-use melyth_nodes::link_insertion::{ViewBounds, insert_target};
-use melyth_nodes::node_tools_tree_drawing::tree_drawing::node_header_color;
 use melyth_actions::operator_ids::Action;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_action_values::rigging::node_tree_data::ShaderOwner;
 use melyth_actions::actions_sculpt::SculptAction;
@@ -40,7 +38,9 @@ use crate::node_editor::melyth_node_editor_commands::{LINE_STYLE_USE_NODES, ONE_
 use crate::node_editor::melyth_node_editor_outcome::{
     NodeEditorAreaRequest, NodeEditorOutcome, applied_outcome, reference_id,
 };
-use crate::node_editor::melyth_node_editor_snapshot::{edits_materials, edits_world, tree_type_of};
+use crate::node_editor::melyth_node_editor_snapshot::{
+    active_material_of, edits_materials, edits_world, tree_type_of,
+};
 use crate::node_editor::melyth_node_editor_texture_values::{
     texture_input_value, texture_node_number, texture_property_value, texture_socket_index,
 };
@@ -166,7 +166,7 @@ fn active_interface_operator(
     place: &NodeEditorPlace,
     operator: OperatorId,
 ) -> Option<NodeEditorOperator> {
-    let tree = engine.project().node_tree(NodeTreeId(place.tree()?))?;
+    let tree = engine.node_tree(NodeTreeId(place.tree()?))?;
     let active = tree.active_interface_item.clone()?;
     let edit = active_interface_edit_of(operator, &active)?;
 
@@ -178,7 +178,7 @@ fn aliased_item_operator(
     place: &NodeEditorPlace,
     aliased: &AliasedItemEdit,
 ) -> Option<NodeEditorOperator> {
-    let tree = engine.project().node_tree(NodeTreeId(place.tree()?))?;
+    let tree = engine.node_tree(NodeTreeId(place.tree()?))?;
     let active = tree.active_node?;
     let node = tree.node(active)?;
 
@@ -190,9 +190,7 @@ fn aliased_item_operator(
 }
 
 pub fn created_tree_outcome(engine: &EngineSnapshot, created: &[u64]) -> NodeEditorOutcome {
-    let project = engine.project();
-
-    match created.iter().copied().find(|id| project.node_tree(NodeTreeId(*id)).is_some()) {
+    match created.iter().copied().find(|id| engine.node_tree(NodeTreeId(*id)).is_some()) {
         Some(tree) => NodeEditorOutcome::Area(NodeEditorAreaRequest::ShowTree(Some(tree))),
         None => applied_outcome(false),
     }
@@ -353,12 +351,9 @@ pub fn insert_on_link_plan(
 ) -> (PressPlan, Option<InsertedOnLink>) {
     let operation = NodeOperation::InsertOnHighlightedLink { view: request.view, attaches: request.attaches };
     let plan = edit_nodes_plan(tree, operation);
-    let Some(found) = engine.project().node_tree(NodeTreeId(tree)) else { return (plan, None) };
+    let Some(found) = engine.node_tree(NodeTreeId(tree)) else { return (plan, None) };
 
-    let bounds = ViewBounds { min: [request.view[0], request.view[1]], max: [request.view[2], request.view[3]] };
-    let joined = insert_target(found, bounds, request.attaches)
-        .filter(|target| target.is_valid)
-        .and_then(|target| found.links.get(target.link));
+    let joined = engine.link_to_insert_on(NodeTreeId(tree), request.view, request.attaches);
     let mut selected = found.nodes.iter().filter(|node| node.selected);
     let node = selected.next().filter(|_| selected.next().is_none()).map(|node| node.identifier);
     let inserted = node.zip(joined).map(|(node, joined)| InsertedOnLink {
@@ -384,7 +379,6 @@ pub fn insert_offset_plan(tree: u64, inserted: &InsertedOnLink, rightwards: bool
 
 pub fn node_locations_x(engine: &EngineSnapshot, tree: u64) -> BTreeMap<i32, f32> {
     engine
-        .project()
         .node_tree(NodeTreeId(tree))
         .map(|found| found.nodes.iter().map(|node| (node.identifier, node.location[0])).collect())
         .unwrap_or_default()
@@ -417,9 +411,8 @@ fn drag_gizmo_press(place: &NodeEditorPlace, drag: &GizmoDrag) -> NodeEditorPres
 
 fn sample_backdrop_press(engine: &EngineSnapshot, pixel: [i64; 2]) -> NodeEditorPress {
     let image = engine
-        .project()
         .images()
-        .iter()
+        .into_iter()
         .find(|image| image.image_type == ImageType::Compositing)
         .map(|image| image.id.0);
     let (Some(image), Ok(x), Ok(y)) = (image, u32::try_from(pixel[0]), u32::try_from(pixel[1])) else {
@@ -431,7 +424,6 @@ fn sample_backdrop_press(engine: &EngineSnapshot, pixel: [i64; 2]) -> NodeEditor
 
 fn default_group_width_plan(engine: &EngineSnapshot, tree: u64) -> PressPlan {
     let width = engine
-        .project()
         .node_tree(NodeTreeId(tree))
         .and_then(|found| found.active_node.and_then(|active| found.node(active)))
         .filter(|node| node.group == Some(NodeTreeId(tree)))
@@ -573,18 +565,13 @@ pub fn node_editor_operator_press(
 }
 
 fn header_owner_path(engine: &EngineSnapshot, place: &NodeEditorPlace) -> Option<String> {
-    let project = engine.project();
     if edits_materials(place) {
-        let material = project
-            .selection()
-            .active
-            .and_then(|part| project.part(part))
-            .and_then(|part| project.active_material(part))
-            .and_then(|material| project.material(material))?;
+        let material = active_material_of(engine)?;
+
         return Some(format!("materials[\"{}\"]", quoted_name(&material.name)));
     }
     if edits_world(place) {
-        return project.scene_world().map(|world| format!("worlds[\"{}\"]", quoted_name(&world.name)));
+        return engine.scene_world().map(|world| format!("worlds[\"{}\"]", quoted_name(&world.name)));
     }
 
     None
@@ -669,10 +656,7 @@ fn header_field_press(
 }
 
 fn header_colour_of(engine: &EngineSnapshot, tree: u64, node: i32) -> Option<[f32; 3]> {
-    let trees = engine.project().node_trees();
-    let found = trees.by_id(NodeTreeId(tree))?;
-
-    Some(node_header_color(found, trees, found.node(node)?))
+    engine.node_header_color(NodeTreeId(tree), node)
 }
 
 pub fn node_editor_property_press(

@@ -1,7 +1,7 @@
 use melyth_interface_draw::point_rect::RegionPoint;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_action_values::screen_rect::ScreenPoint;
-use melyth_nodes_core::node_editor_display::node_link_curve::NodeLinkCurve;
+use melyth_action_values::node_editor::node_link_curve::NodeLinkCurve;
 
 use crate::node_editor::node_editor_colours::{
     WIRE_INVALID, WIRE_MUTED, WIRE_PLAIN, WIRE_SELECTED, WIRE_SHADOW, edge_select, faded, mixed, socket_colour,
