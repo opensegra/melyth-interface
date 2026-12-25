@@ -73,7 +73,11 @@ impl InterfaceSession {
 
     fn asked_to_confirm(&mut self, operation: &PressedOperation) -> bool {
         let PressedOperation::Operator { operator, choice } = operation else { return false };
-        let Some(asked) = asked_confirmation(*operator, choice) else { return false };
+        let Some(asked) =
+            asked_confirmation(*operator, choice).or_else(|| self.repository_confirmation(*operator, choice))
+        else {
+            return false;
+        };
 
         self.opened_prompt(confirm_prompt_form(&asked), HeldStep::Confirm(operation.clone()))
     }

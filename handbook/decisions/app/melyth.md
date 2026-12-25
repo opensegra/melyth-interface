@@ -12633,3 +12633,18 @@ render gives it back too. An area whose editor the person changed since is left 
 render raises it, and Escape in it closes it. The render button of the status bar runs View Render.
 
 View Render pressed inside the render window does nothing yet, because child windows do not run the keymap.
+
+## D-22424 · Repositories are added and removed from the interface, and the System menu reports what the app measures
+**Where:** crates/interface/src/popup/repository_removal.rs, crates/interface/src/popup/repository_add_form.rs, crates/interface/src/view_state/melyth_screen_hosts.rs, apps/melyth/src/interface_session/system_menu_runs.rs
+
+2026-12-25. Removing an extension repository asks first and names the folder it deletes. The interface asks the engine to delete
+files only in the repository's own folder below the extensions folder. A custom folder may hold the person's own files, so it is
+kept and the prompt says so; a system repository's files and a module name that is not one plain folder name are kept too. The
+engine's action itself still deletes a custom folder when a client asks for it.
+
+Adding a repository opens a dialog. A remote one is refused without a URL, where the reference creates one that cannot work. The
+dialog has no access token, because a form field cannot hide its text; the token is set in the repository's own rows.
+
+Memory Statistics reports to the Info log instead of the console: heap in use and at its peak, the process footprint where it is
+measured, and the scene's vertices and triangles. Clean Up Space Data forgets the settings kept for areas that show another editor
+now, in every workspace and window. Areas behind a maximized one count as shown.

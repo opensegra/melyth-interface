@@ -48,7 +48,27 @@ pub enum ScreenEditor {
     Reference { mode: String },
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum KeptSettings {
+    Viewport,
+    Nodes,
+    Files,
+    Assets,
+    Spreadsheet,
+}
+
 impl ScreenEditor {
+    pub fn kept_settings(&self) -> Option<KeptSettings> {
+        match self {
+            ScreenEditor::Viewport => Some(KeptSettings::Viewport),
+            ScreenEditor::Nodes { .. } => Some(KeptSettings::Nodes),
+            ScreenEditor::FileBrowser { assets: false } => Some(KeptSettings::Files),
+            ScreenEditor::FileBrowser { assets: true } => Some(KeptSettings::Assets),
+            ScreenEditor::Spreadsheet => Some(KeptSettings::Spreadsheet),
+            _ => None,
+        }
+    }
+
     pub fn is_top_bar(&self) -> bool {
         matches!(self, ScreenEditor::TopBar)
     }
@@ -109,8 +129,10 @@ impl ScreenEditor {
     }
 
     pub fn is_same_choice_as(&self, other: &ScreenEditor) -> bool {
-        let state_is_the_area_s =
-            matches!(self, ScreenEditor::Properties { .. } | ScreenEditor::Outliner { .. } | ScreenEditor::Reference { .. });
+        let state_is_the_area_s = matches!(
+            self,
+            ScreenEditor::Properties { .. } | ScreenEditor::Outliner { .. } | ScreenEditor::Reference { .. }
+        );
 
         std::mem::discriminant(self) == std::mem::discriminant(other) && (state_is_the_area_s || self == other)
     }
@@ -252,13 +274,7 @@ impl ScreenAreaTree {
         }
     }
 
-    fn collect_split_lines(
-        &self,
-        rect: PointRect,
-        window_top: f32,
-        pixels_per_point: f32,
-        lines: &mut Vec<SplitLine>,
-    ) {
+    fn collect_split_lines(&self, rect: PointRect, window_top: f32, pixels_per_point: f32, lines: &mut Vec<SplitLine>) {
         let ScreenAreaTree::Split { id, direction, fraction, first, second } = self else {
             return;
         };
