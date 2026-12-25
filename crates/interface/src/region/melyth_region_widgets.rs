@@ -13,11 +13,11 @@ use melyth_action_values::document::preferences::profile_edits::ProfileOwner;
 use melyth_action_values::sculpt_paint::brush::BrushCurve;
 use melyth_action_values::sculpt_paint::modes::PaintMode;
 use melyth_actions::data::DataAction;
+use melyth_actions::operator_ids::Action;
+use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface_draw::area_drag::{AreaDrag, AreaDragStep};
 use melyth_interface_draw::layout_tree::{CurvePoints, RampStop};
-use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_foundation::interface_draw_list::rgba::Rgba;
-use melyth_actions::operator_ids::Action;
 use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
 
 const RAMP_PREFIX: &str = "colour_ramp.";
@@ -80,6 +80,7 @@ fn ramp_locals(ramp: &RampContent, content: &mut PropertiesContent) {
 pub fn add_widget_content(
     engine: &dyn SnapshotReads,
     mode: ViewportMode,
+    paint_mode: Option<PaintMode>,
     texture: Option<u64>,
     content: &mut PropertiesContent,
 ) {
@@ -87,7 +88,7 @@ pub fn add_widget_content(
         let stops: Vec<(f32, [f32; 4])> = brush.gradient.stops.iter().map(|stop| (stop.position, stop.color)).collect();
         let ramp = ramp_content_of(
             format!("{RAMP_PREFIX}{PAINT_BRUSH_OWNER}"),
-            ColorRampOwner::PaintBrush { paint_mode: None },
+            ColorRampOwner::PaintBrush { paint_mode },
             &stops,
             brush.gradient.active,
         );
@@ -111,7 +112,7 @@ pub fn add_widget_content(
                 name.to_owned(),
                 CurveContent {
                     control_id: format!("{CURVE_MAPPING_PREFIX}{PAINT_BRUSH_OWNER}.{name}"),
-                    owner: CurveWidgetOwner::Mapping(CurveMappingOwner::PaintBrush { curve, paint_mode: None }),
+                    owner: CurveWidgetOwner::Mapping(CurveMappingOwner::PaintBrush { curve, paint_mode }),
                     curves,
                     active_curve: mapping.active_curve,
                     view,
@@ -232,10 +233,10 @@ pub fn area_drag_request(content: &PropertiesContent, drag: &AreaDrag) -> Option
     Some(Action::Data(DataAction::EditCurveMapping { owner, edit, gesture: Some(drag.gesture) }))
 }
 
-fn parse_ramp_owner(control_id: &str) -> Option<ColorRampOwner> {
+fn parse_ramp_owner(paint_mode: Option<PaintMode>, control_id: &str) -> Option<ColorRampOwner> {
     let owner = control_id.strip_prefix(RAMP_PREFIX)?;
     if owner == PAINT_BRUSH_OWNER {
-        return Some(ColorRampOwner::PaintBrush { paint_mode: None });
+        return Some(ColorRampOwner::PaintBrush { paint_mode });
     }
 
     let texture: u64 = owner.strip_prefix(TEXTURE_OWNER)?.strip_prefix('.')?.parse().ok()?;
@@ -243,12 +244,17 @@ fn parse_ramp_owner(control_id: &str) -> Option<ColorRampOwner> {
     Some(ColorRampOwner::Texture { texture })
 }
 
-pub fn parse_widget_property_request(path: &str, shown: &ShownValue, gesture: Option<u64>) -> Option<Action> {
+pub fn parse_widget_property_request(
+    paint_mode: Option<PaintMode>,
+    path: &str,
+    shown: &ShownValue,
+    gesture: Option<u64>,
+) -> Option<Action> {
     if let Some(control_id) = path.strip_suffix(ramp_position_suffix()) {
         let ShownValue::Real(position) = shown else { return None };
 
         return Some(ramp_request(
-            parse_ramp_owner(control_id)?,
+            parse_ramp_owner(paint_mode, control_id)?,
             ColorRampEdit::SetActivePosition { position: *position as f32 },
             gesture,
         ));
@@ -260,5 +266,9 @@ pub fn parse_widget_property_request(path: &str, shown: &ShownValue, gesture: Op
     let channel = |index: usize, fallback: f32| channels.get(index).copied().unwrap_or(fallback as f64) as f32;
     let colour = [channel(0, 0.0), channel(1, 0.0), channel(2, 0.0), channel(3, 1.0)];
 
-    Some(ramp_request(parse_ramp_owner(control_id)?, ColorRampEdit::SetActiveColor { color: colour }, gesture))
+    Some(ramp_request(
+        parse_ramp_owner(paint_mode, control_id)?,
+        ColorRampEdit::SetActiveColor { color: colour },
+        gesture,
+    ))
 }

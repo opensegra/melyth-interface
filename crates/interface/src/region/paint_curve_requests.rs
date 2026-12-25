@@ -40,16 +40,21 @@ pub fn add_paint_curves(engine: &dyn SnapshotReads, mode: PaintMode, content: &m
     }
 }
 
-pub fn paint_curve_request(engine: &dyn SnapshotReads, path: &str, shown: &ShownValue) -> Option<Action> {
+pub fn paint_curve_request(
+    engine: &dyn SnapshotReads,
+    paint_mode: Option<PaintMode>,
+    path: &str,
+    shown: &ShownValue,
+) -> Option<Action> {
     let edit = match shown {
         ShownValue::Choice(identifier) if browsed_family_of(path) == Some(PAINT_CURVE_FAMILY) => {
             let curves = &engine.paint_modes().paint_curves;
             let chosen = curves.iter().find(|curve| curve.id.0.to_string() == *identifier)?;
 
-            PaintAction::ChoosePaintCurve { name: Some(chosen.name.clone()), paint_mode: None }
+            PaintAction::ChoosePaintCurve { name: Some(chosen.name.clone()), paint_mode }
         }
         ShownValue::Text(name) if path == PAINT_CURVE_NAME_PATH => {
-            let mode = engine.active_paint_mode().unwrap_or(PaintMode::TexturePaint);
+            let mode = paint_mode.or(engine.active_paint_mode()).unwrap_or(PaintMode::TexturePaint);
 
             PaintAction::RenamePaintCurve {
                 paint_curve: curve_of_brush(engine, mode)?.name.clone(),

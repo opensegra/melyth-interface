@@ -69,8 +69,8 @@ pub fn properties_content_of(
     add_physics_card_lists(physics.part.as_ref(), &mut content);
     add_node_views(engine, part, &mut content);
     add_data_block_choices(engine, (part, object.as_ref()), scene.as_ref(), &mut content);
-    add_palette(engine, &mut content);
-    add_brush_textures(engine, &mut content);
+    add_palette(engine, None, &mut content);
+    add_brush_textures(engine, None, &mut content);
     if let Some(paint_mode) = paint_mode_of(mode) {
         add_paint_curves(engine, paint_mode, &mut content);
     }
@@ -90,7 +90,7 @@ pub fn properties_content_of(
     }
 
     add_collection_exporters(engine, &mut content);
-    add_widget_content(engine, mode, texture.as_ref().map(|shown| shown.id), &mut content);
+    add_widget_content(engine, mode, None, texture.as_ref().map(|shown| shown.id), &mut content);
 
     let mut owner_roots: Vec<(&str, String)> = vec![
         ("ToolSettings", "scene.tool_settings".to_owned()),

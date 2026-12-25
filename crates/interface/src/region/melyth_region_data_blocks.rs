@@ -5,6 +5,7 @@ use crate::panels::properties_content::PropertiesContent;
 use melyth_action_values::assets::library::data::block_key::DataBlockKind;
 use melyth_action_values::document::part::id::PartId;
 use melyth_action_values::rigging::part_selection::ClickSelect;
+use melyth_action_values::sculpt_paint::modes::PaintMode;
 use melyth_actions::actions_paint::paint_action::PaintAction;
 use melyth_actions::data::DataAction;
 use melyth_actions::mesh::mesh_data_actions::mesh_data_action::MeshDataAction;
@@ -89,7 +90,7 @@ pub fn data_block_browse_request(path: &str, shown: &ShownValue) -> Option<Actio
     }
 }
 
-pub fn data_block_operator_request(operation: &PressedOperation) -> Option<Action> {
+pub fn data_block_operator_request(paint_mode: Option<PaintMode>, operation: &PressedOperation) -> Option<Action> {
     if let Some(family) = new_family_of(operation) {
         return match family {
             MATERIAL_FAMILY => Some(Action::ObjectData(ObjectDataAction::NewMaterial { part: None })),
@@ -97,8 +98,8 @@ pub fn data_block_operator_request(operation: &PressedOperation) -> Option<Actio
             SCENE_FAMILY => Some(Action::Data(DataAction::NewScene { kind: Default::default() })),
             VIEW_LAYER_FAMILY => Some(Action::Data(DataAction::AddViewLayer { kind: Default::default() })),
             ANNOTATION_FAMILY => Some(new_annotation_action(AnnotationSubject::Scene)),
-            PALETTE_FAMILY => Some(Action::Paint(PaintAction::NewPalette { paint_mode: None })),
-            PAINT_CURVE_FAMILY => Some(Action::Paint(PaintAction::NewPaintCurve { paint_mode: None })),
+            PALETTE_FAMILY => Some(Action::Paint(PaintAction::NewPalette { paint_mode })),
+            PAINT_CURVE_FAMILY => Some(Action::Paint(PaintAction::NewPaintCurve { paint_mode })),
             LINE_STYLE_FAMILY => Some(Action::Data(DataAction::NewFreestyleLineStyle)),
             LINE_STYLE_TEXTURE_FAMILY => Some(Action::Data(DataAction::NewLineStyleTexture)),
             _ => None,
@@ -110,8 +111,8 @@ pub fn data_block_operator_request(operation: &PressedOperation) -> Option<Actio
             Some(Action::ObjectData(ObjectDataAction::SetSlotMaterial { part: None, slot: None, material: None }))
         }
         WORLD_FAMILY => Some(Action::MeshData(MeshDataAction::SetSceneWorld { world: None })),
-        PALETTE_FAMILY => Some(Action::Paint(PaintAction::ChoosePalette { name: None, paint_mode: None })),
-        PAINT_CURVE_FAMILY => Some(Action::Paint(PaintAction::ChoosePaintCurve { name: None, paint_mode: None })),
+        PALETTE_FAMILY => Some(Action::Paint(PaintAction::ChoosePalette { name: None, paint_mode })),
+        PAINT_CURVE_FAMILY => Some(Action::Paint(PaintAction::ChoosePaintCurve { name: None, paint_mode })),
         ANNOTATION_FAMILY => Some(unlinked_annotation_action(AnnotationSubject::Scene)),
         SCENE_FAMILY => Some(Action::Data(DataAction::DeleteScene { scene: None })),
         VIEW_LAYER_FAMILY => Some(Action::Data(DataAction::RemoveViewLayer { index: None })),
@@ -160,9 +161,9 @@ mod tests {
             "new.palette",
             "unlink.palette",
         ] {
-            assert!(built(data_block_operator_request(&template(qualifier))), "{qualifier}");
+            assert!(built(data_block_operator_request(None, &template(qualifier))), "{qualifier}");
         }
 
-        assert!(data_block_operator_request(&template("new.texture")).is_none());
+        assert!(data_block_operator_request(None, &template("new.texture")).is_none());
     }
 }

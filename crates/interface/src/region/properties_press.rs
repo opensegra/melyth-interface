@@ -64,8 +64,8 @@ fn needs_the_app(edit: PropertyAnimation) -> bool {
 
 pub fn template_operator_request(engine: &dyn SnapshotReads, operation: &PressedOperation) -> Option<Action> {
     action_row_operator_request(operation)
-        .or_else(|| data_block_operator_request(operation))
-        .or_else(|| brush_texture_operator_request(engine, operation))
+        .or_else(|| data_block_operator_request(None, operation))
+        .or_else(|| brush_texture_operator_request(engine, None, operation))
 }
 
 pub fn panel_press_request(

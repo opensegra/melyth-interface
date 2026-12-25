@@ -13205,10 +13205,11 @@ data-block templates, ramps and curves in the Properties editor and here.
 The brush's paint curve can now be chosen, added, renamed and unlinked under Stroke, in the 3D Viewport too. The curve
 picker has no fake user button, because a paint curve has no fake user flag in the engine.
 
-While an object is in another paint mode, a press on the palette, texture, ramp or curves here still edits the brush of that mode:
-the engine's actions do not name a paint mode.
+The palette, texture, ramp and curves shown here are always those of texture paint, also while an object is in another
+paint mode: `image_paint_requests.rs` names that mode in every action of this tab.
 
-**Proved by** `the_image_editor_paint_panels_edit_the_image_brush_in_object_mode` (`image_paint_panels.rs`): written, not yet run.
+**Proved by** `the_image_editor_paint_panels_edit_the_image_brush_in_object_mode` (`image_paint_panels.rs`) and
+`the_palette_buttons_edit_the_palette_of_texture_paint` (`image_paint_requests.rs`): written, not yet run.
 
 ## D-22459 · The Clip editor's marker, track and footage panels are table rows over the active marker
 

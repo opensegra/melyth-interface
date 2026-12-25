@@ -1,6 +1,7 @@
 use melyth_action_values::assets::library::data::block_key::DataBlockKind;
 use melyth_action_values::io::export::property::{PropertyPath, PropertyValue};
 use melyth_action_values::operator_connection::choice_words::ChoiceWord;
+use melyth_action_values::sculpt_paint::modes::PaintMode;
 use melyth_actions::actions_sculpt::sculpt_action::SculptAction;
 use melyth_actions::data::DataAction;
 use melyth_actions::operator_ids::Action;
@@ -20,27 +21,30 @@ use crate::region::path_key_quoting::quoted;
 const TEXTURE_SLOTS: [(&str, &str); 2] =
     [(BRUSH_TEXTURE_FAMILY, "texture_slot"), (BRUSH_MASK_TEXTURE_FAMILY, "mask_texture_slot")];
 
-fn slot_path_of(engine: &dyn SnapshotReads, family: &str) -> Option<PropertyPath> {
-    let settings = paint_settings_name(viewport_mode_of(engine)).unwrap_or(IMAGE_PAINT_SETTINGS);
+fn slot_path_of(engine: &dyn SnapshotReads, paint_mode: Option<PaintMode>, family: &str) -> Option<PropertyPath> {
+    let settings = match paint_mode {
+        Some(mode) => mode.settings_name(),
+        None => paint_settings_name(viewport_mode_of(engine)).unwrap_or(IMAGE_PAINT_SETTINGS),
+    };
     let (_, slot) = TEXTURE_SLOTS.iter().find(|(listed, _)| *listed == family)?;
 
     PropertyPath::parse(&format!("scene.tool_settings.{settings}.brush.{slot}.texture")).ok()
 }
 
-fn texture_in_slot(engine: &dyn SnapshotReads, family: &str) -> Option<String> {
-    match engine.property_value(&slot_path_of(engine, family)?)? {
+fn texture_in_slot(engine: &dyn SnapshotReads, paint_mode: Option<PaintMode>, family: &str) -> Option<String> {
+    match engine.property_value(&slot_path_of(engine, paint_mode, family)?)? {
         PropertyValue::Text(name) => Some(name).filter(|name| !name.is_empty()),
         _ => None,
     }
 }
 
-pub fn add_brush_textures(engine: &dyn SnapshotReads, content: &mut PropertiesContent) {
+pub fn add_brush_textures(engine: &dyn SnapshotReads, paint_mode: Option<PaintMode>, content: &mut PropertiesContent) {
     for (family, _) in TEXTURE_SLOTS {
-        if slot_path_of(engine, family).is_none() {
+        if slot_path_of(engine, paint_mode, family).is_none() {
             continue;
         }
 
-        let chosen = texture_in_slot(engine, family)
+        let chosen = texture_in_slot(engine, paint_mode, family)
             .and_then(|name| Some((engine.data_block_id(DataBlockKind::Texture, &name)?, name)));
         let shown = chosen.as_ref().map_or(ShownValue::Missing, |(id, _)| ShownValue::Choice(id.to_string()));
 
@@ -54,25 +58,39 @@ pub fn add_brush_textures(engine: &dyn SnapshotReads, content: &mut PropertiesCo
     }
 }
 
-fn assigned_texture(engine: &dyn SnapshotReads, family: &str, name: String) -> Option<Action> {
+fn assigned_texture(
+    engine: &dyn SnapshotReads,
+    paint_mode: Option<PaintMode>,
+    family: &str,
+    name: String,
+) -> Option<Action> {
     Some(Action::Data(DataAction::SetProperty {
-        path: slot_path_of(engine, family)?,
+        path: slot_path_of(engine, paint_mode, family)?,
         value: PropertyValue::Text(name),
         scope: Default::default(),
         gesture: None,
     }))
 }
 
-pub fn brush_texture_request(engine: &dyn SnapshotReads, path: &str, shown: &ShownValue) -> Option<Action> {
+pub fn brush_texture_request(
+    engine: &dyn SnapshotReads,
+    paint_mode: Option<PaintMode>,
+    path: &str,
+    shown: &ShownValue,
+) -> Option<Action> {
     let family = browsed_family_of(path)?;
     if !TEXTURE_SLOTS.iter().any(|(listed, _)| *listed == family) {
         return None;
     }
 
-    assigned_texture(engine, family, named_data_block(engine, DataBlockKind::Texture, shown)?)
+    assigned_texture(engine, paint_mode, family, named_data_block(engine, DataBlockKind::Texture, shown)?)
 }
 
-pub fn brush_texture_operator_request(engine: &dyn SnapshotReads, operation: &PressedOperation) -> Option<Action> {
+pub fn brush_texture_operator_request(
+    engine: &dyn SnapshotReads,
+    paint_mode: Option<PaintMode>,
+    operation: &PressedOperation,
+) -> Option<Action> {
     if let Some(family) = template_key_of(operation, ChoiceWord::New) {
         let mask = match family.as_str() {
             BRUSH_TEXTURE_FAMILY => false,
@@ -80,8 +98,8 @@ pub fn brush_texture_operator_request(engine: &dyn SnapshotReads, operation: &Pr
             _ => return None,
         };
 
-        return Some(Action::Sculpt(SculptAction::NewBrushTexture { mask: Some(mask), paint_mode: None }));
+        return Some(Action::Sculpt(SculptAction::NewBrushTexture { mask: Some(mask), paint_mode }));
     }
 
-    assigned_texture(engine, &template_key_of(operation, ChoiceWord::Unlink)?, String::new())
+    assigned_texture(engine, paint_mode, &template_key_of(operation, ChoiceWord::Unlink)?, String::new())
 }
