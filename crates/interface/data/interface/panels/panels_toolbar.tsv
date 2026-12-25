@@ -12,28 +12,28 @@ node	body	2	when		operator	clip.delete_track	Delete
 node	body	1	when		operator	clip.detect_features	Detect Features		
 panel	toolbar.clip.track	CLIP_PT_tracking_settings	Tracking Settings		0	0	when SpaceClipEditor.clip && SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.view == "CLIP"	
 node	body	0			column	1
-node	body	1	when		property	property.default_pattern_size	MovieTrackingSettings.default_pattern_size	Pattern Size	number	0	#159
-node	body	1	when		property	property.default_search_size	MovieTrackingSettings.default_search_size	Search Size	number	0	#159
+node	body	1	when		property	property.default_pattern_size	MovieTrackingSettings.default_pattern_size	Pattern Size	number	0	
+node	body	1	when		property	property.default_search_size	MovieTrackingSettings.default_search_size	Search Size	number	0	
 node	body	1	when		separator
-node	body	1	when		property	property.default_motion_model	MovieTrackingSettings.default_motion_model	Motion Model	choice	Location	#159
-node	body	1	when		property	property.default_pattern_match	MovieTrackingSettings.default_pattern_match	Match	choice	Keyframe	#159
-node	body	1	when		property	property.use_default_brute	MovieTrackingSettings.use_default_brute	Prepass	toggle	0	#159
-node	body	1	when		property	property.use_default_normalization	MovieTrackingSettings.use_default_normalization	Normalize	toggle	0	#159
+node	body	1	when		property	property.default_motion_model	MovieTrackingSettings.default_motion_model	Motion Model	choice	Location	
+node	body	1	when		property	property.default_pattern_match	MovieTrackingSettings.default_pattern_match	Match	choice	Keyframe	
+node	body	1	when		property	property.use_default_brute	MovieTrackingSettings.use_default_brute	Prepass	toggle	0	
+node	body	1	when		property	property.use_default_normalization	MovieTrackingSettings.use_default_normalization	Normalize	toggle	0	
 node	body	0			column	0
 node	body	1			row	1
-node	body	2	when		property	property.use_default_red_channel	MovieTrackingSettings.use_default_red_channel	R	toggle	1	#159
-node	body	2	when		property	property.use_default_green_channel	MovieTrackingSettings.use_default_green_channel	G	toggle	1	#159
-node	body	2	when		property	property.use_default_blue_channel	MovieTrackingSettings.use_default_blue_channel	B	toggle	1	#159
+node	body	2	when		property	property.use_default_red_channel	MovieTrackingSettings.use_default_red_channel	R	toggle	1	
+node	body	2	when		property	property.use_default_green_channel	MovieTrackingSettings.use_default_green_channel	G	toggle	1	
+node	body	2	when		property	property.use_default_blue_channel	MovieTrackingSettings.use_default_blue_channel	B	toggle	1	
 node	body	1	when		separator
 node	body	1	when		operator	clip.track_settings_as_default	Copy from Active Track		
 node	header	0	when		choices	Tracking Settings Presets	PRESET		preset.CLIP_PT_tracking_settings_presets.blurry_footage	Blurry Footage	preset.CLIP_PT_tracking_settings_presets.default	Default	preset.CLIP_PT_tracking_settings_presets.fast_motion	Fast Motion	preset.CLIP_PT_tracking_settings_presets.planar	Planar
 panel	toolbar.clip.track	CLIP_PT_tracking_settings_extras	Tracking Settings Extra	CLIP_PT_tracking_settings	1	0	when SpaceClipEditor.clip && SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.view == "CLIP"	
 node	body	0			column	0
-node	body	1	when		property	property.default_weight	MovieTrackingSettings.default_weight	Weight	number	0.000	#159
+node	body	1	when		property	property.default_weight	MovieTrackingSettings.default_weight	Weight	number	0.000	
 node	body	0			column	1
-node	body	1	when		property	property.default_correlation_min	MovieTrackingSettings.default_correlation_min	Correlation	number	0.000	#159
-node	body	1	when		property	property.default_margin	MovieTrackingSettings.default_margin	Margin	number	0	#159
-node	body	1	when		property	property.use_default_mask	MovieTrackingSettings.use_default_mask	Use Mask	toggle	0	#159
+node	body	1	when		property	property.default_correlation_min	MovieTrackingSettings.default_correlation_min	Correlation	number	0.000	
+node	body	1	when		property	property.default_margin	MovieTrackingSettings.default_margin	Margin	number	0	
+node	body	1	when		property	property.use_default_mask	MovieTrackingSettings.use_default_mask	Use Mask	toggle	0	
 panel	toolbar.clip.track	CLIP_PT_tools_tracking	Track		1	0	when SpaceClipEditor.clip && SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.view == "CLIP"	
 node	body	0			row	1
 node	body	1	when		label	Track:
@@ -67,33 +67,33 @@ panel	toolbar.clip.solve	CLIP_PT_tools_plane_tracking	Plane Track		1	0	when Spac
 node	body	0	when		operator	clip.create_plane_track	Create Plane Track		
 panel	toolbar.clip.solve	CLIP_PT_tools_solve	Solve		0	0	when SpaceClipEditor.clip && SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.view == "CLIP"	
 node	body	0			column	0
-node	body	1	when		property	property.use_tripod_solver	MovieTrackingSettings.use_tripod_solver	Tripod	toggle	0	#1211
+node	body	1	when		property	property.use_tripod_solver	MovieTrackingSettings.use_tripod_solver	Tripod	toggle	0	
 node	body	0			column	0
 node	body	1	when		active	!MovieTrackingSettings.use_tripod_solver
-node	body	2	when		property	property.use_keyframe_selection	MovieTrackingSettings.use_keyframe_selection	Keyframe	toggle	0	#159
+node	body	2	when		property	property.use_keyframe_selection	MovieTrackingSettings.use_keyframe_selection	Keyframe	toggle	0	
 node	body	0			column	1
 node	body	1	when		active	!MovieTrackingSettings.use_tripod_solver && !MovieTrackingSettings.use_keyframe_selection
-node	body	2	when		property	property.keyframe_a	MovieTrackingObject.keyframe_a	Keyframe A	number	0	#159
+node	body	2	when		property	property.keyframe_a	MovieTrackingObject.keyframe_a	Keyframe A	number	0	
 node	body	1	when		active	!MovieTrackingSettings.use_tripod_solver && !MovieTrackingSettings.use_keyframe_selection
-node	body	2	when		property	property.keyframe_b	MovieTrackingObject.keyframe_b	Keyframe B	number	0	#159
+node	body	2	when		property	property.keyframe_b	MovieTrackingObject.keyframe_b	Keyframe B	number	0	
 node	body	0			column	1	Refine
 node	body	1	when		active	MovieTrackingObject.is_camera
-node	body	2	when		property	property.refine_intrinsics_focal_length	MovieTrackingSettings.refine_intrinsics_focal_length	Focal Length	toggle	0	#159
+node	body	2	when		property	property.refine_intrinsics_focal_length	MovieTrackingSettings.refine_intrinsics_focal_length	Focal Length	toggle	0	
 node	body	1	when		active	MovieTrackingObject.is_camera
-node	body	2	when		property	property.refine_intrinsics_principal_point	MovieTrackingSettings.refine_intrinsics_principal_point	Optical Center	toggle	0	#159
+node	body	2	when		property	property.refine_intrinsics_principal_point	MovieTrackingSettings.refine_intrinsics_principal_point	Optical Center	toggle	0	
 node	body	1	when		active	MovieTrackingObject.is_camera
-node	body	2	when		property	property.refine_intrinsics_radial_distortion	MovieTrackingSettings.refine_intrinsics_radial_distortion	Radial Distortion	toggle	0	#159
+node	body	2	when		property	property.refine_intrinsics_radial_distortion	MovieTrackingSettings.refine_intrinsics_radial_distortion	Radial Distortion	toggle	0	
 node	body	1			row	0
 node	body	2	when		active	MovieTrackingCamera.distortion_model == "BROWN" || MovieTrackingCamera.distortion_model == "NUKE"
 node	body	3	when		active	MovieTrackingObject.is_camera
-node	body	4	when		property	property.refine_intrinsics_tangential_distortion	MovieTrackingSettings.refine_intrinsics_tangential_distortion	Tangential Distortion	toggle	0	#159
+node	body	4	when		property	property.refine_intrinsics_tangential_distortion	MovieTrackingSettings.refine_intrinsics_tangential_distortion	Tangential Distortion	toggle	0	
 node	body	0			column	1
 node	body	1	when		operator	clip.solve_camera	Solve Camera		
 panel	toolbar.clip.solve	CLIP_PT_tools_cleanup	Clean Up		1	0	when SpaceClipEditor.clip && SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.view == "CLIP"	
 node	body	0			column	0
-node	body	1	when		property	property.clean_frames	MovieTrackingSettings.clean_frames	Frames	number	0	#159
-node	body	1	when		property	property.clean_error	MovieTrackingSettings.clean_error	Error	number	0.000	#159
-node	body	1	when		property	property.clean_action	MovieTrackingSettings.clean_action	Type	choice	Select	#159
+node	body	1	when		property	property.clean_frames	MovieTrackingSettings.clean_frames	Frames	number	0	
+node	body	1	when		property	property.clean_error	MovieTrackingSettings.clean_error	Error	number	0.000	
+node	body	1	when		property	property.clean_action	MovieTrackingSettings.clean_action	Type	choice	Select	
 node	body	1	when		separator
 node	body	1	when		operator	clip.clean_tracks	Clean Tracks		
 node	body	1	when		operator	clip.filter_tracks	Filter Tracks		
@@ -114,13 +114,13 @@ node	body	0			column	0
 node	body	1			row	1
 node	body	2	when		operator	clip.set_scale	Set Scale		
 node	body	2	when		operator	clip.apply_solution_scale	Apply Scale		
-node	body	1	when		property	property.distance	MovieTrackingSettings.distance	Distance	number	1.000	#159
+node	body	1	when		property	property.distance	MovieTrackingSettings.distance	Distance	number	1.000	
 panel	toolbar.clip.solve	CLIP_PT_tools_object	Object		0	0	when SpaceClipEditor.clip && SpaceClipEditor.view == "CLIP" && SpaceClipEditor.mode == "TRACKING" && !MovieTrackingObject.is_camera	
 node	body	0			column	0
-node	body	1	when		property	property.scale	MovieTrackingObject.scale	Scale	number	1.000	#159
+node	body	1	when		property	property.scale	MovieTrackingObject.scale	Scale	number	1.000	
 node	body	1	when		separator
 node	body	1	when		operator	clip.set_solution_scale	Set Scale		
-node	body	1	when		property	property.object_distance	MovieTrackingSettings.object_distance	Distance	number	1.000	#159
+node	body	1	when		property	property.object_distance	MovieTrackingSettings.object_distance	Distance	number	1.000	
 panel	toolbar.clip.solve	CLIP_PT_tools_scenesetup	Scene Setup		0	0	when SpaceClipEditor.clip && SpaceClipEditor.view == "CLIP" && SpaceClipEditor.mode != "MASK"	
 node	body	0	when		operator	clip.set_viewport_background	Set as Background		
 node	body	0	when		operator	clip.setup_tracking_scene	Setup Tracking Scene		

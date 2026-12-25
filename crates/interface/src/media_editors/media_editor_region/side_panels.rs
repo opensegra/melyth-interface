@@ -61,8 +61,11 @@ impl MediaEditorRegion {
         keep_or_open_first(&mut self.tool_panels, toolbar_tabs);
     }
 
-    pub fn adopt_sidebar_content(&mut self, content: &PropertiesContent) {
-        if self.sidebar.adopt_content(content) {
+    pub fn adopt_side_panel_content(&mut self, content: &PropertiesContent) {
+        let sidebar_changes = self.sidebar.adopt_content(content);
+        let toolbar_changes = self.tool_panels.adopt_content(content);
+
+        if sidebar_changes || toolbar_changes {
             self.forget_layout();
         }
     }

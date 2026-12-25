@@ -964,131 +964,125 @@ node	body	1			property	property.annotation_onion_after_color	AnnotationLayer.ann
 node	body	0	when		active	AnnotationLayer.use_annotation_onion_skinning
 node	body	1			property	property.annotation_onion_after_range	AnnotationLayer.annotation_onion_after_range	After	number	0	
 panel	sidebar.clip.track	CLIP_PT_objects	Objects		1	0	when SpaceClipEditor.clip && SpaceClipEditor.view == "CLIP"	
-node	body	0	when		list	objects		1
-node	body	0			list		List	5
-node	body	0			operator	clip.tracking_object_new	Add Tracking Object	ADD	#159
-node	body	0			operator	clip.tracking_object_remove	Remove Tracking Object	REMOVE	#159
+node	body	0			row	0
+node	body	1			list	objects		1
+node	body	1			column	1
+node	body	2			operator	clip.tracking_object_new		ADD	
+node	body	2			operator	clip.tracking_object_remove		REMOVE	
 panel	sidebar.clip.track	CLIP_PT_track	Track		0	0	when SpaceClipEditor.clip && SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.view == "CLIP"	
-node	body	0			label	No active track
-node	body	0			property	property.name	MovieTrackingTrack.name	Name	text	Scene	#159
-node	body	0			operator	template.marker	Marker		#159
-node	body	0			property	property.lock	MovieTrackingTrack.lock	Lock	toggle	0	#159
-node	body	0			operator	template.track	Track		#159
-node	body	0			property	property.use_red_channel	MovieTrackingTrack.use_red_channel	R	toggle	1	#159
-node	body	0			property	property.use_green_channel	MovieTrackingTrack.use_green_channel	G	toggle	1	#159
-node	body	0			property	property.use_blue_channel	MovieTrackingTrack.use_blue_channel	B	toggle	1	#159
-node	body	0			separator
-node	body	0			property	property.use_grayscale_preview	MovieTrackingTrack.use_grayscale_preview	B/W	toggle	0	#159
-node	body	0			separator
-node	body	0			property	property.use_alpha_preview	MovieTrackingTrack.use_alpha_preview	Alpha	toggle	0	#159
-node	body	0			property	property.weight	MovieTrackingTrack.weight	Weight	number	1.000	#159
-node	body	0			property	property.weight_stab	MovieTrackingTrack.weight_stab	Stab Weight	number	0.000	#159
-node	body	0			property	property.use_custom_color	MovieTrackingTrack.use_custom_color	Custom Color	toggle	0	#159
-node	body	0			choices	Custom Color Presets	PRESET		preset.CLIP_PT_track_color_presets.default	Default	preset.CLIP_PT_track_color_presets.far_plane	Far Plane	preset.CLIP_PT_track_color_presets.near_plane	Near Plane	preset.CLIP_PT_track_color_presets.object	Object
-node	body	0			operator	clip.track_copy_color	Copy Color	COPY_ID	#159
-node	body	0			property	property.color	MovieTrackingTrack.color	Color	number	0.051|0.051|0.051	#159
+node	body	0	when !MovieTrackingTracks.active		label	No active track
+node	body	0			row	0
+node	body	1	when MovieTrackingTracks.active		property	property.name	MovieTrackingTrack.name		text		
+node	body	1	when MovieTrackingTracks.active		operator	template.marker	Marker		#159
+node	body	1	when MovieTrackingTracks.active		property	property.lock	MovieTrackingTrack.lock		toggle	0	
+node	body	0	when MovieTrackingTracks.active		operator	template.track	Track		#159
+node	body	0			row	1
+node	body	1	when MovieTrackingTracks.active		property	property.use_red_channel	MovieTrackingTrack.use_red_channel	R	toggle	1	
+node	body	1	when MovieTrackingTracks.active		property	property.use_green_channel	MovieTrackingTrack.use_green_channel	G	toggle	1	
+node	body	1	when MovieTrackingTracks.active		property	property.use_blue_channel	MovieTrackingTrack.use_blue_channel	B	toggle	1	
+node	body	1	when MovieTrackingTracks.active		separator
+node	body	1	when MovieTrackingTracks.active		property	property.use_grayscale_preview	MovieTrackingTrack.use_grayscale_preview	B/W	toggle	0	
+node	body	1	when MovieTrackingTracks.active		separator
+node	body	1	when MovieTrackingTracks.active		property	property.use_alpha_preview	MovieTrackingTrack.use_alpha_preview	Alpha	toggle	0	
+node	body	0	when MovieTrackingTracks.active		property	property.weight	MovieTrackingTrack.weight	Weight	number	1.000	
+node	body	0	when MovieTrackingTracks.active		property	property.weight_stab	MovieTrackingTrack.weight_stab	Stab Weight	number	0.000	
+node	body	0			row	1
+node	body	1	when MovieTrackingTracks.active		property	property.use_custom_color	MovieTrackingTrack.use_custom_color	Custom Color	toggle	0	
+node	body	1	when MovieTrackingTracks.active		choices	Custom Color Presets	PRESET		preset.CLIP_PT_track_color_presets.default	Default	preset.CLIP_PT_track_color_presets.far_plane	Far Plane	preset.CLIP_PT_track_color_presets.near_plane	Near Plane	preset.CLIP_PT_track_color_presets.object	Object
+node	body	1	when MovieTrackingTracks.active		operator	clip.track_copy_color		COPY_ID	
+node	body	0	when MovieTrackingTracks.active && MovieTrackingTrack.use_custom_color		property	property.color	MovieTrackingTrack.color		number	0.051|0.051|0.051	
 panel	sidebar.clip.track	CLIP_PT_plane_track	Plane Track		1	0	when SpaceClipEditor.clip && SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.view == "CLIP"	
-node	body	0			label	No active plane track
-node	body	0			property	property.name	MovieTrackingPlaneTrack.name	Name	text	Scene	#159
-node	body	0			property	property.use_auto_keying	MovieTrackingPlaneTrack.use_auto_keying	Auto Keyframe	toggle	0	#159
-node	body	0			operator	template.ID	Data-Block		#159
-node	body	0			submenu	CLIP_MT_plane_track_image_context_menu	Plane Track Image Specials	DOWNARROW_HLT	
+node	body	0	when !MovieTrackingPlaneTracks.active		label	No active plane track
+node	body	0	when MovieTrackingPlaneTracks.active		property	property.name	MovieTrackingPlaneTrack.name	Name	text		
+node	body	0	when MovieTrackingPlaneTracks.active		property	property.use_auto_keying	MovieTrackingPlaneTrack.use_auto_keying	Auto Keyframe	toggle	0	
+node	body	0			row	0
+node	body	1	when MovieTrackingPlaneTracks.active		operator	template.ID	Data-Block		#159
+node	body	1	when MovieTrackingPlaneTracks.active		submenu	CLIP_MT_plane_track_image_context_menu		DOWNARROW_HLT	
 node	body	0	when		active	MovieTrackingPlaneTrack.image
-node	body	1			property	property.image_opacity	MovieTrackingPlaneTrack.image_opacity	Opacity	number	0.000	#159
+node	body	1	when MovieTrackingPlaneTracks.active		property	property.image_opacity	MovieTrackingPlaneTrack.image_opacity	Opacity	number	0.000	
 panel	sidebar.clip.track	CLIP_PT_track_settings	Tracking Settings		1	0	when SpaceClipEditor.clip && SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.view == "CLIP"	
-node	body	0			label	No active track
-node	body	0			property	property.motion_model	MovieTrackingTrack.motion_model	Motion Model	choice	Location	#159
-node	body	0			property	property.pattern_match	MovieTrackingTrack.pattern_match	Match	choice	Keyframe	#159
-node	body	0			property	property.use_brute	MovieTrackingTrack.use_brute	Prepass	toggle	0	#1211
-node	body	0			property	property.use_normalization	MovieTrackingTrack.use_normalization	Normalize	toggle	0	#1211
+node	body	0	when !MovieTrackingTracks.active		label	No active track
+node	body	0	when MovieTrackingTracks.active		property	property.motion_model	MovieTrackingTrack.motion_model	Motion Model	choice	Location	
+node	body	0	when MovieTrackingTracks.active		property	property.pattern_match	MovieTrackingTrack.pattern_match	Match	choice	Keyframe	
+node	body	0	when MovieTrackingTracks.active		property	property.use_brute	MovieTrackingTrack.use_brute	Prepass	toggle	0	
+node	body	0	when MovieTrackingTracks.active		property	property.use_normalization	MovieTrackingTrack.use_normalization	Normalize	toggle	0	
 panel	sidebar.clip.track	CLIP_PT_track_settings_extras	Tracking Settings Extras	CLIP_PT_track_settings	1	0	when MovieTrackingTracks.active	
-node	body	0			property	property.correlation_min	MovieTrackingTrack.correlation_min	Correlation	number	0.000	#159
-node	body	0			property	property.margin	MovieTrackingTrack.margin	Margin	number	16 px	#159
-node	body	0			property	property.use_mask	MovieTrackingTrack.use_mask	Use Mask	toggle	0	#159
-node	body	0			property	property.frames_limit	MovieTrackingTrack.frames_limit	Frames Limit	number	0	#159
-node	body	0			property	property.speed	MovieTrackingSettings.speed	Speed	choice	Fastest	#159
+node	body	0			property	property.correlation_min	MovieTrackingTrack.correlation_min	Correlation	number	0.000	
+node	body	0			property	property.margin	MovieTrackingTrack.margin	Margin	number	16 px	
+node	body	0			property	property.use_mask	MovieTrackingTrack.use_mask	Use Mask	toggle	0	
+node	body	0			property	property.frames_limit	MovieTrackingTrack.frames_limit	Frames Limit	number	0	
+node	body	0			property	property.speed	MovieTrackingSettings.speed	Speed	choice	Fastest	
 panel	sidebar.clip.track	CLIP_PT_tracking_camera	Camera		1	0	when SpaceClipEditor.clip && SpaceClipEditor.view == "CLIP" && SpaceClipEditor.mode == "TRACKING"	
 node	header	0			choices	Camera Presets	PRESET		preset.CLIP_PT_camera_presets.1_inch	1 inch	preset.CLIP_PT_camera_presets.1_slash_1.8_inch	1/1.8 inch	preset.CLIP_PT_camera_presets.1_slash_2.3_inch	1/2.3 inch	preset.CLIP_PT_camera_presets.1_slash_2.5_inch	1/2.5 inch	preset.CLIP_PT_camera_presets.1_slash_2.7_inch	1/2.7 inch	preset.CLIP_PT_camera_presets.1_slash_3.2_inch	1/3.2 inch	preset.CLIP_PT_camera_presets.2_slash_3_inch	2/3 inch	preset.CLIP_PT_camera_presets.analog_16mm	Analog 16mm	preset.CLIP_PT_camera_presets.analog_35mm	Analog 35mm	preset.CLIP_PT_camera_presets.analog_65mm	Analog 65mm	preset.CLIP_PT_camera_presets.analog_imax	Analog IMAX	preset.CLIP_PT_camera_presets.analog_super_16	Analog Super 16	preset.CLIP_PT_camera_presets.analog_super_35	Analog Super 35	preset.CLIP_PT_camera_presets.aps-c	APS-C	preset.CLIP_PT_camera_presets.aps-c_(canon)	APS-C (Canon)	preset.CLIP_PT_camera_presets.aps-h_(canon)	APS-H (Canon)	preset.CLIP_PT_camera_presets.arri_alexa_65	Arri Alexa 65	preset.CLIP_PT_camera_presets.arri_alexa_lf	Arri Alexa LF	preset.CLIP_PT_camera_presets.arri_alexa_mini_&_sxt	Arri Alexa Mini & SXT	preset.CLIP_PT_camera_presets.blackmagic_pocket_4k	Blackmagic Pocket 4K	preset.CLIP_PT_camera_presets.blackmagic_pocket_6k	Blackmagic Pocket 6k	preset.CLIP_PT_camera_presets.blackmagic_pocket_&_studio	Blackmagic Pocket & Studio	preset.CLIP_PT_camera_presets.blackmagic_ursa_4.6k	Blackmagic URSA 4.6K	preset.CLIP_PT_camera_presets.foveon_(sigma)	Foveon (Sigma)	preset.CLIP_PT_camera_presets.fullframe	Fullframe	preset.CLIP_PT_camera_presets.medium-format_(hasselblad)	Medium-format (Hasselblad)	preset.CLIP_PT_camera_presets.mft	MFT	preset.CLIP_PT_camera_presets.red_dragon_5k	RED Dragon 5K	preset.CLIP_PT_camera_presets.red_dragon_6k	RED Dragon 6K	preset.CLIP_PT_camera_presets.red_helium_8k	RED Helium 8K	preset.CLIP_PT_camera_presets.red_monstro_8k	RED Monstro 8K
-node	body	0			property	property.sensor_width	MovieTrackingCamera.sensor_width	Sensor Width	number	36 mm	#159
-node	body	0			property	property.pixel_aspect	MovieTrackingCamera.pixel_aspect	Pixel Aspect	number	1.00	#159
+node	body	0			property	property.sensor_width	MovieTrackingCamera.sensor_width	Sensor Width	number	36 mm	
+node	body	0			property	property.pixel_aspect	MovieTrackingCamera.pixel_aspect	Pixel Aspect	number	1.00	
 panel	sidebar.clip.track	CLIP_PT_tracking_lens	Lens	CLIP_PT_tracking_camera	1	0	when SpaceClipEditor.clip && SpaceClipEditor.view == "CLIP" && SpaceClipEditor.mode == "TRACKING"	
-node	body	0			property	property.focal_length	MovieTrackingCamera.focal_length	Focal Length	number	0.00	#159
-node	body	0	when MovieTrackingCamera.units != "MILLIMETERS"		property	property.focal_length_pixels	MovieTrackingCamera.focal_length_pixels	Focal Length	number	0.000	
-node	body	0			property	property.units	MovieTrackingCamera.units	Units	choice	px	#159
-node	body	0			property	property.principal_point	MovieTrackingCamera.principal_point	Optical Center	number	0.000|0.000	#159
-node	body	0			property	property.distortion_model	MovieTrackingCamera.distortion_model	Lens Distortion	choice	Polynomial	#159
-node	body	0			property	property.k1	MovieTrackingCamera.k1	K1	number	0.000	#159
-node	body	0			property	property.k2	MovieTrackingCamera.k2	K2	number	0.000	#159
-node	body	0			property	property.k3	MovieTrackingCamera.k3	K3	number	0.000	#159
-node	body	0			separator
-node	body	0	when MovieTrackingCamera.distortion_model == "DIVISION"		property	property.division_k1	MovieTrackingCamera.division_k1	K1	number	0.000	
-node	body	0	when MovieTrackingCamera.distortion_model == "DIVISION"		property	property.division_k2	MovieTrackingCamera.division_k2	K2	number	0.000	
-node	body	0	when MovieTrackingCamera.distortion_model == "NUKE"		property	property.nuke_k1	MovieTrackingCamera.nuke_k1	K1	number	0.000	
-node	body	0	when MovieTrackingCamera.distortion_model == "NUKE"		property	property.nuke_k2	MovieTrackingCamera.nuke_k2	K2	number	0.000	
-node	body	0			property	property.nuke_p1	MovieTrackingCamera.nuke_p1	P1	number	0.000	#159
-node	body	0			property	property.nuke_p2	MovieTrackingCamera.nuke_p2	P2	number	0.000	#159
-node	body	0	when MovieTrackingCamera.distortion_model == "BROWN"		property	property.brown_k1	MovieTrackingCamera.brown_k1	K1	number	0.000	
-node	body	0	when MovieTrackingCamera.distortion_model == "BROWN"		property	property.brown_k2	MovieTrackingCamera.brown_k2	K2	number	0.000	
-node	body	0	when MovieTrackingCamera.distortion_model == "BROWN"		property	property.brown_k3	MovieTrackingCamera.brown_k3	K3	number	0.000	
-node	body	0			property	property.brown_k4	MovieTrackingCamera.brown_k4	K4	number	0.000	#159
-node	body	0	when MovieTrackingCamera.distortion_model == "BROWN"		property	property.brown_p1	MovieTrackingCamera.brown_p1	P1	number	0.000	
-node	body	0	when MovieTrackingCamera.distortion_model == "BROWN"		property	property.brown_p2	MovieTrackingCamera.brown_p2	P2	number	0.000	
+node	body	0	when MovieTrackingCamera.units == "MILLIMETERS"		property	property.focal_length	MovieTrackingCamera.focal_length	Focal Length	number	24.00	
+node	body	0	when MovieTrackingCamera.units != "MILLIMETERS"		property	property.focal_length_pixels	MovieTrackingCamera.focal_length_pixels	Focal Length	number	0.00	
+node	body	0			property	property.units	MovieTrackingCamera.units	Units	choice	px	
+node	body	0			property	property.principal_point	MovieTrackingCamera.principal_point	Optical Center	number	0.000|0.000	
+node	body	0			property	property.distortion_model	MovieTrackingCamera.distortion_model	Lens Distortion	choice	Polynomial	
+node	body	0			column	1
+node	body	1	when MovieTrackingCamera.distortion_model == "POLYNOMIAL"		property	property.k1	MovieTrackingCamera.k1	K1	number	0.000	
+node	body	1	when MovieTrackingCamera.distortion_model == "POLYNOMIAL"		property	property.k2	MovieTrackingCamera.k2	K2	number	0.000	
+node	body	1	when MovieTrackingCamera.distortion_model == "POLYNOMIAL"		property	property.k3	MovieTrackingCamera.k3	K3	number	0.000	
+node	body	1	when MovieTrackingCamera.distortion_model == "DIVISION"		property	property.division_k1	MovieTrackingCamera.division_k1	K1	number	0.000	
+node	body	1	when MovieTrackingCamera.distortion_model == "DIVISION"		property	property.division_k2	MovieTrackingCamera.division_k2	K2	number	0.000	
+node	body	1	when MovieTrackingCamera.distortion_model == "NUKE"		property	property.nuke_k1	MovieTrackingCamera.nuke_k1	K1	number	0.000	
+node	body	1	when MovieTrackingCamera.distortion_model == "NUKE"		property	property.nuke_k2	MovieTrackingCamera.nuke_k2	K2	number	0.000	
+node	body	1	when MovieTrackingCamera.distortion_model == "NUKE"		separator
+node	body	1	when MovieTrackingCamera.distortion_model == "NUKE"		property	property.nuke_p1	MovieTrackingCamera.nuke_p1	P1	number	0.000	
+node	body	1	when MovieTrackingCamera.distortion_model == "NUKE"		property	property.nuke_p2	MovieTrackingCamera.nuke_p2	P2	number	0.000	
+node	body	1	when MovieTrackingCamera.distortion_model == "BROWN"		property	property.brown_k1	MovieTrackingCamera.brown_k1	K1	number	0.000	
+node	body	1	when MovieTrackingCamera.distortion_model == "BROWN"		property	property.brown_k2	MovieTrackingCamera.brown_k2	K2	number	0.000	
+node	body	1	when MovieTrackingCamera.distortion_model == "BROWN"		property	property.brown_k3	MovieTrackingCamera.brown_k3	K3	number	0.000	
+node	body	1	when MovieTrackingCamera.distortion_model == "BROWN"		property	property.brown_k4	MovieTrackingCamera.brown_k4	K4	number	0.000	
+node	body	1	when MovieTrackingCamera.distortion_model == "BROWN"		separator
+node	body	1	when MovieTrackingCamera.distortion_model == "BROWN"		property	property.brown_p1	MovieTrackingCamera.brown_p1	P1	number	0.000	
+node	body	1	when MovieTrackingCamera.distortion_model == "BROWN"		property	property.brown_p2	MovieTrackingCamera.brown_p2	P2	number	0.000	
 panel	sidebar.clip.track	CLIP_PT_marker	Marker		1	0	when SpaceClipEditor.clip && SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.view == "CLIP"	
-node	body	0			operator	template.marker	Marker		#159
-node	body	0			label	No active track
+node	body	0	when MovieTrackingTracks.active		operator	template.marker	Marker		#159
+node	body	0	when !MovieTrackingTracks.active		label	No active track
 panel	sidebar.clip.stabilization	CLIP_PT_stabilization	2D Stabilization		0	0	when SpaceClipEditor.clip && SpaceClipEditor.view == "CLIP" && SpaceClipEditor.mode == "TRACKING"	
-node	body	0			property	property.use_2d_stabilization		Use 2D Stabilization	toggle	0	#159
+node	header	0			property	property.use_2d_stabilization	MovieTrackingStabilization.use_2d_stabilization		toggle	0	
 node	body	0	when		active	MovieTrackingStabilization.use_2d_stabilization
-node	body	1			property	property.anchor_frame	MovieTrackingStabilization.anchor_frame	Anchor Frame	number	0	#159
-node	body	0	when		active	MovieTrackingStabilization.use_2d_stabilization
-node	body	1			property	property.use_stabilize_rotation	MovieTrackingStabilization.use_stabilize_rotation	Rotation	toggle	0	#159
-node	body	0	when		active	MovieTrackingStabilization.use_stabilize_rotation
-node	body	1	when		active	MovieTrackingStabilization.use_2d_stabilization
-node	body	2			property	property.use_stabilize_scale	MovieTrackingStabilization.use_stabilize_scale	Scale	toggle	0	#159
-node	body	0	when		active	MovieTrackingStabilization.use_2d_stabilization
-node	body	1			property	property.show_tracks_expanded	MovieTrackingStabilization.show_tracks_expanded	Show Tracks	toggle	0	#159
-node	body	0			label	Tracks for Stabilization
-node	body	0			label	Tracks for Location
-node	body	0			list		List	5
-node	body	0	when		active	MovieTrackingStabilization.use_2d_stabilization
-node	body	1	when MovieTrackingStabilization.show_tracks_expanded		list	tracks		2
-node	body	0	when		active	MovieTrackingStabilization.use_2d_stabilization
-node	body	1			operator	clip.stabilize_2d_add	Add Stabilization Tracks	ADD	#159
-node	body	0	when		active	MovieTrackingStabilization.use_2d_stabilization
-node	body	1			operator	clip.stabilize_2d_remove	Remove Stabilization Track	REMOVE	#159
-node	body	0	when		active	MovieTrackingStabilization.use_2d_stabilization
-node	body	1			submenu	CLIP_MT_stabilize_2d_context_menu	Translation Track Specials	DOWNARROW_HLT	
-node	body	0			label	Tracks for Rotation/Scale
-node	body	0	when		active	MovieTrackingStabilization.use_2d_stabilization
-node	body	1	when MovieTrackingStabilization.show_tracks_expanded && MovieTrackingStabilization.use_stabilize_rotation		list	rotation_tracks		2
-node	body	0	when		active	MovieTrackingStabilization.use_2d_stabilization
-node	body	1			operator	clip.stabilize_2d_rotation_add	Add Stabilization Rotation Tracks	ADD	#159
-node	body	0	when		active	MovieTrackingStabilization.use_2d_stabilization
-node	body	1			operator	clip.stabilize_2d_rotation_remove	Remove Stabilization Rotation Track	REMOVE	#159
-node	body	0	when		active	MovieTrackingStabilization.use_2d_stabilization
-node	body	1			submenu	CLIP_MT_stabilize_2d_rotation_context_menu	Rotation Track Specials	DOWNARROW_HLT	
-node	body	0	when		active	MovieTrackingStabilization.use_2d_stabilization
-node	body	1			property	property.use_autoscale	MovieTrackingStabilization.use_autoscale	Autoscale	toggle	0	#159
-node	body	0	when		active	MovieTrackingStabilization.use_autoscale
-node	body	1	when		active	MovieTrackingStabilization.use_2d_stabilization
-node	body	2			property	property.scale_max	MovieTrackingStabilization.scale_max	Max	number	0.000	#159
-node	body	0	when		active	MovieTrackingStabilization.use_2d_stabilization
-node	body	1			property	property.target_position	MovieTrackingStabilization.target_position	Target	number	0 m|0 m	#159
-node	body	0	when		active	MovieTrackingStabilization.use_2d_stabilization
-node	body	1			property	property.target_rotation	MovieTrackingStabilization.target_rotation	Expected Rotation	number	0°	#159
-node	body	0	when		active	!MovieTrackingStabilization.use_autoscale
-node	body	1	when		active	MovieTrackingStabilization.use_2d_stabilization
-node	body	2			property	property.target_scale	MovieTrackingStabilization.target_scale	Expected Scale	number	0.000	#159
-node	body	0	when		active	MovieTrackingStabilization.use_2d_stabilization
-node	body	1			property	property.influence_location	MovieTrackingStabilization.influence_location	Location Influence	number	0.000	#159
-node	body	0	when		active	MovieTrackingStabilization.use_stabilize_rotation
-node	body	1	when		active	MovieTrackingStabilization.use_2d_stabilization
-node	body	2			property	property.influence_rotation	MovieTrackingStabilization.influence_rotation	Rotation Influence	number	0.000	#159
-node	body	0	when		active	MovieTrackingStabilization.use_stabilize_rotation
-node	body	1	when		active	MovieTrackingStabilization.use_2d_stabilization
-node	body	2			property	property.influence_scale	MovieTrackingStabilization.influence_scale	Scale Influence	number	0.000	#159
-node	body	0	when		active	MovieTrackingStabilization.use_2d_stabilization
-node	body	1			property	property.filter_type	MovieTrackingStabilization.filter_type	Interpolate	choice	Nearest	#159
+node	body	1			property	property.anchor_frame	MovieTrackingStabilization.anchor_frame	Anchor Frame	number	0	
+node	body	1			row	1
+node	body	2			property	property.use_stabilize_rotation	MovieTrackingStabilization.use_stabilize_rotation	Rotation	toggle	0	
+node	body	2	when		active	MovieTrackingStabilization.use_stabilize_rotation
+node	body	3			property	property.use_stabilize_scale	MovieTrackingStabilization.use_stabilize_scale	Scale	toggle	0	
+node	body	1			boxed
+node	body	2			row	1
+node	body	3			property	property.show_tracks_expanded	MovieTrackingStabilization.show_tracks_expanded	Show Tracks	toggle	0	
+node	body	3	when !MovieTrackingStabilization.show_tracks_expanded		label	Tracks for Stabilization
+node	body	3	when MovieTrackingStabilization.show_tracks_expanded		label	Tracks for Location
+node	body	2			row	0
+node	body	3	when MovieTrackingStabilization.show_tracks_expanded		list	tracks		2
+node	body	3			column	1
+node	body	4	when MovieTrackingStabilization.show_tracks_expanded		operator	clip.stabilize_2d_add		ADD	
+node	body	4	when MovieTrackingStabilization.show_tracks_expanded		operator	clip.stabilize_2d_remove		REMOVE	
+node	body	4	when MovieTrackingStabilization.show_tracks_expanded		submenu	CLIP_MT_stabilize_2d_context_menu		DOWNARROW_HLT	
+node	body	2	when MovieTrackingStabilization.show_tracks_expanded && MovieTrackingStabilization.use_stabilize_rotation		label	Tracks for Rotation/Scale
+node	body	2			row	0
+node	body	3	when MovieTrackingStabilization.show_tracks_expanded && MovieTrackingStabilization.use_stabilize_rotation		list	rotation_tracks		2
+node	body	3			column	1
+node	body	4	when MovieTrackingStabilization.show_tracks_expanded && MovieTrackingStabilization.use_stabilize_rotation		operator	clip.stabilize_2d_rotation_add		ADD	
+node	body	4	when MovieTrackingStabilization.show_tracks_expanded && MovieTrackingStabilization.use_stabilize_rotation		operator	clip.stabilize_2d_rotation_remove		REMOVE	
+node	body	4	when MovieTrackingStabilization.show_tracks_expanded && MovieTrackingStabilization.use_stabilize_rotation		submenu	CLIP_MT_stabilize_2d_rotation_context_menu		DOWNARROW_HLT	
+node	body	1			property	property.use_autoscale	MovieTrackingStabilization.use_autoscale	Autoscale	toggle	0	
+node	body	1	when		active	MovieTrackingStabilization.use_autoscale
+node	body	2			property	property.scale_max	MovieTrackingStabilization.scale_max	Max	number	0.000	
+node	body	1			column	1
+node	body	2			property	property.target_position	MovieTrackingStabilization.target_position	Target	number	0 m|0 m	
+node	body	2			property	property.target_rotation	MovieTrackingStabilization.target_rotation	Expected Rotation	number	0°	
+node	body	2	when		active	!MovieTrackingStabilization.use_autoscale
+node	body	3			property	property.target_scale	MovieTrackingStabilization.target_scale	Expected Scale	number	0.000	
+node	body	1			column	1
+node	body	2			property	property.influence_location	MovieTrackingStabilization.influence_location	Location Influence	number	0.000	
+node	body	2	when		active	MovieTrackingStabilization.use_stabilize_rotation
+node	body	3			property	property.influence_rotation	MovieTrackingStabilization.influence_rotation	Rotation Influence	number	0.000	
+node	body	3			property	property.influence_scale	MovieTrackingStabilization.influence_scale	Scale Influence	number	0.000	
+node	body	1			property	property.filter_type	MovieTrackingStabilization.filter_type	Interpolate	choice	Nearest	
 panel	sidebar.clip.view	CLIP_PT_2d_cursor	2D Cursor		0	0	when SpaceClipEditor.clip && SpaceClipEditor.view == "CLIP" && SpaceClipEditor.pivot_point == "CURSOR" || SpaceClipEditor.clip && SpaceClipEditor.view == "CLIP" && SpaceClipEditor.mode == "MASK"	
 node	body	0			property	property.cursor_location	SpaceClipEditor.cursor_location	Location	number	0.000|0.000	#159
 panel	sidebar.clip.view	CLIP_PT_annotation	Annotations		0	0	when SpaceClipEditor.clip && SpaceClipEditor.view == "CLIP"	
@@ -1108,31 +1102,26 @@ node	body	1	when context.annotation_data_owner && context.annotation_data && Ann
 node	body	0	when		active	!AnnotationLayer.lock
 node	body	1	when context.annotation_data_owner && context.annotation_data && Annotation.layers && context.active_annotation_layer		operator	gpencil.annotation_active_frame_delete		X	
 panel	sidebar.clip.footage	CLIP_PT_proxy	Proxy		1	0	when SpaceClipEditor.clip && SpaceClipEditor.view == "CLIP"	
-node	body	0			property	property.use_proxy		Use Proxy	toggle	0	#159
-node	body	0			label	Build Original:
+node	header	0			property	property.use_proxy	MovieClip.use_proxy		toggle	0	
 node	body	0	when		active	MovieClip.use_proxy
-node	body	1			property	property.build_25	MovieClipProxy.build_25	25%	toggle	1	#159
-node	body	0	when		active	MovieClip.use_proxy
-node	body	1			property	property.build_50	MovieClipProxy.build_50	50%	toggle	0	#159
-node	body	0	when		active	MovieClip.use_proxy
-node	body	1			property	property.build_75	MovieClipProxy.build_75	75%	toggle	0	#159
-node	body	0	when		active	MovieClip.use_proxy
-node	body	1			property	property.build_100	MovieClipProxy.build_100	100%	toggle	0	#159
-node	body	0			label	Build Undistorted:
-node	body	0	when		active	MovieClip.use_proxy
-node	body	1			property	property.build_undistorted_25	MovieClipProxy.build_undistorted_25	25%	toggle	0	#159
-node	body	0	when		active	MovieClip.use_proxy
-node	body	1			property	property.build_undistorted_50	MovieClipProxy.build_undistorted_50	50%	toggle	0	#159
-node	body	0	when		active	MovieClip.use_proxy
-node	body	1			property	property.build_undistorted_75	MovieClipProxy.build_undistorted_75	75%	toggle	0	#159
-node	body	0	when		active	MovieClip.use_proxy
-node	body	1			property	property.build_undistorted_100	MovieClipProxy.build_undistorted_100	100%	toggle	0	#159
-node	body	0			property	property.quality	MovieClipProxy.quality	Quality	number	90%	#159
-node	body	0			property	property.use_proxy_custom_directory	MovieClip.use_proxy_custom_directory	Proxy Custom Directory	toggle	0	#159
-node	body	0			property	property.directory	MovieClipProxy.directory	Directory	text		#159
-node	body	0			operator	clip.rebuild_proxy	Build Proxy		#159
+node	body	1			label	Build Original:
+node	body	1			row	1
+node	body	2			property	property.build_25	MovieClipProxy.build_25	25%	toggle	0	
+node	body	2			property	property.build_50	MovieClipProxy.build_50	50%	toggle	0	
+node	body	2			property	property.build_75	MovieClipProxy.build_75	75%	toggle	0	
+node	body	2			property	property.build_100	MovieClipProxy.build_100	100%	toggle	0	
+node	body	1			label	Build Undistorted:
+node	body	1			row	1
+node	body	2			property	property.build_undistorted_25	MovieClipProxy.build_undistorted_25	25%	toggle	0	
+node	body	2			property	property.build_undistorted_50	MovieClipProxy.build_undistorted_50	50%	toggle	0	
+node	body	2			property	property.build_undistorted_75	MovieClipProxy.build_undistorted_75	75%	toggle	0	
+node	body	2			property	property.build_undistorted_100	MovieClipProxy.build_undistorted_100	100%	toggle	0	
+node	body	0			property	property.quality	MovieClipProxy.quality	Quality	number	90%	
+node	body	0			property	property.use_proxy_custom_directory	MovieClip.use_proxy_custom_directory	Proxy Custom Directory	toggle	0	
+node	body	0	when MovieClip.use_proxy_custom_directory		property	property.directory	MovieClipProxy.directory	Directory	text		
+node	body	0			operator	clip.rebuild_proxy	Build Proxy		
 node	body	0			separator
-node	body	0			property	property.proxy_render_size	MovieClipUser.proxy_render_size	Proxy Size	choice	None, full render	#2300
+node	body	0			property	property.proxy_render_size	MovieClipUser.proxy_render_size	Proxy Size	choice	None, full render	
 panel	sidebar.clip.footage	CLIP_PT_footage	Footage Settings		0	0	when SpaceClipEditor.view == "CLIP"	
 node	body	0			label	No active movie clip	INFO
 node	body	0			operator	template.movieclip	Movieclip		#159

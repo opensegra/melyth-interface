@@ -4,7 +4,7 @@ mod clip_dopesheet_layout;
 pub mod clip_graph_layout;
 pub mod clip_header_operation;
 mod clip_overlay_layout;
-pub mod clip_tracking_reads;
+pub mod clip_panel_content;
 pub mod clip_view_navigation;
 mod footer_controls;
 pub mod footer_layout;
