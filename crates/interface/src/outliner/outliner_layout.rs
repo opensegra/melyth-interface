@@ -467,7 +467,7 @@ impl RowPass<'_, '_> {
             PointRect::new(0.0, top, self.tree_right.max(0.0), ROW_HEIGHT_POINTS),
             activate,
             WidgetKind::Button,
-            row.tooltip.clone(),
+            row.tooltip.clone().or_else(|| Some(row.name.clone())),
         );
 
         if shows_disclosure(row) {

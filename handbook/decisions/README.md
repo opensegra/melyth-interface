@@ -1934,3 +1934,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22211 | The engine refuses an interface generated from another contract, the other repository's half | [app/melyth.md](app/melyth.md) |
 | D-22400 | A trackpad twist turns the selection only while the trackpad moves objects | [crates/interface.md](crates/interface.md) |
 | D-22401 | A long menu shows the rows chosen most at once and fades the rest in | [crates/interface.md](crates/interface.md) |
+| D-22402 | A control with no words of its own says what its action is recorded as | [crates/interface.md](crates/interface.md) |

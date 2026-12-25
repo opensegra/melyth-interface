@@ -53,6 +53,7 @@ pub mod screen_part_reads;
 pub mod screen_reply;
 pub mod screen_state;
 pub mod screen_tooltips;
+pub mod silent_control_words;
 pub mod snapshot_read;
 pub mod window_frames;
 pub mod window_requests;

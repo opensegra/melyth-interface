@@ -14226,3 +14226,14 @@ alpha changes: rows keep their places and take a press, a hover or a key from th
 pointer is drawn whole. Headings, separators and the title never fade. The counts are view state: they are not saved
 and not sent. The app turns the fade off while macOS asks for reduced motion. A saved preference needs a field in the
 engine's preferences and is not there yet.
+## D-22402 · A control with no words of its own says what its action is recorded as
+
+**Where:** crates/interface/src/screen/silent_control_words.rs, crates/interface/src/screen/screen_tooltips.rs
+
+2026-12-25. An icon-only control with neither a tooltip nor a label was dropped before the tooltip was built, so the
+operator names the host adds later never reached it (#3). The words are now found at that one point instead of at each
+place a control is drawn, so a new icon-only control cannot be silent by oversight. An operator says its recorded name
+and description, looked up by the operator and not by the id with its choice. A modifier or cache button says a
+listed sentence, and a property says the last name in its path. Words a control already carries always win. A list
+that scrolls and a mark that is only looked at stay silent. The colour ramp, the curve, the stroke pad and the
+outliner row carry their own words where they are drawn: the row says its full name, which the column can cut short.
