@@ -7,20 +7,22 @@ use crate::viewport_chrome::last_operation_layout::{
 };
 use crate::viewport_chrome::setting_path::{ReflectedField, parse_reflected_field};
 use crate::viewport_chrome::viewport_panels_snapshot::ViewportPanelsSnapshot;
+use melyth_action_values::assets::library::data::block_key::DataBlockKind;
 use melyth_action_values::document::modifier_stack::ModifierNodeInput;
 use melyth_action_values::document::part::id::PartId;
 use melyth_action_values::document::part::transform::PartTransform;
 use melyth_action_values::rigging::collection::CollectionId;
 use melyth_action_values::rigging::driver::node_socket::SocketValue;
+use melyth_action_values::rigging::node_tree::id::NodeTreeId;
+use melyth_action_values::rigging::object::kind::ObjectType;
+use melyth_engine_session::data_block_rows::DataBlockRow;
 use melyth_foundation::interface_draw_list::field_reflect::FieldReflect;
 use melyth_interface_draw::layout_tree::ChoiceOption;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_foundation::names::variant_names::variant_name_or_empty;
 use melyth_actions::actions_nodes::NodeAction;
 use melyth_actions::operator_ids::Action;
-use melyth_operators::editing_mesh_core::mesh_attribute_edits::engine::AttributeLayers;
-use melyth_operators::editing_mesh_core::mesh_attribute_edits::mesh_attribute_reads::MeshAttributeReads;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use std::sync::atomic::{AtomicBool, Ordering};
 
@@ -147,7 +149,7 @@ pub fn insert_value(panels: &mut ViewportPanelsSnapshot, key: &str, shown: Shown
 }
 
 pub fn select_mode_name(engine: &EngineSnapshot) -> &'static str {
-    let mode = &engine.project().mesh_select_mode();
+    let mode = engine.mode_facts().mesh_select_mode;
 
     if mode.vertex {
         "vertex"
@@ -159,11 +161,7 @@ pub fn select_mode_name(engine: &EngineSnapshot) -> &'static str {
 }
 
 pub fn edits_a_mesh(engine: &EngineSnapshot) -> bool {
-    let project = engine.project();
-    let is_mesh =
-        project.active_part().and_then(|id| project.parts().by_id(id)).is_some_and(|part| part.kind.is_mesh());
-
-    is_mesh && !project.editing().is_empty()
+    engine.active_object_type() == Some(ObjectType::Mesh) && !engine.edited_parts().is_empty()
 }
 
 pub fn similar_choices(engine: &EngineSnapshot) -> Vec<ChoiceOption> {
@@ -258,32 +256,17 @@ pub fn mix_mode_choices(action: &Action) -> Vec<ChoiceOption> {
     choice_options(&listed)
 }
 
-pub fn colour_layer_names(layers: &AttributeLayers, domain: &str) -> Vec<String> {
-    let named = |data_type: &str| {
-        layers
-            .color_attributes
-            .iter()
-            .filter(|row| {
-                variant_name_or_empty(&row.domain) == domain && variant_name_or_empty(&row.data_type) == data_type
-            })
-            .map(|row| row.name.clone())
-            .collect::<Vec<String>>()
-    };
-
-    [named("color"), named("byte_color")].concat()
-}
-
 pub fn transfer_layer_names(engine: &EngineSnapshot, action: &Action) -> Vec<String> {
     let data_type = transfer_type(action);
-    let Some(layers) = engine.mesh_attribute_layers(None) else {
+    let Some(layers) = engine.attribute_layers() else {
         return Vec::new();
     };
 
     match data_type.as_str() {
         "VGROUP_WEIGHTS" => layers.vertex_groups.iter().map(|group| group.name.clone()).collect(),
         "UV" => layers.uv_maps.clone(),
-        "COLOR_VERTEX" => colour_layer_names(&layers, "point"),
-        "COLOR_CORNER" => colour_layer_names(&layers, "corner"),
+        "COLOR_VERTEX" => layers.colour_layer_names(false),
+        "COLOR_CORNER" => layers.colour_layer_names(true),
         _ => Vec::new(),
     }
 }
@@ -343,11 +326,11 @@ pub fn insert_layer_choices(panels: &mut ViewportPanelsSnapshot, engine: &Engine
 
 pub fn insert_collection_choices(panels: &mut ViewportPanelsSnapshot, engine: &EngineSnapshot, action: &Action) {
     let options: Vec<ChoiceOption> = engine
-        .project()
-        .every_collection()
+        .every_collection_row()
+        .into_iter()
         .map(|collection| ChoiceOption {
-            identifier: collection.id.0.to_string(),
-            label: collection.name.clone(),
+            identifier: collection.id.to_string(),
+            label: collection.name,
             icon: None,
             tooltip: None,
             arrives: None,
@@ -459,7 +442,7 @@ pub fn insert_synthetic_values(
     action: &Action,
 ) {
     insert_value(panels, SELECT_MODE_KEY, ShownValue::Choice(select_mode_name(engine).to_owned()));
-    insert_value(panels, SELECT_EDGE_KEY, ShownValue::Flag(engine.project().mesh_select_mode().edge));
+    insert_value(panels, SELECT_EDGE_KEY, ShownValue::Flag(engine.mode_facts().mesh_select_mode.edge));
 
     let deselects = flag_at(action, "deselect").unwrap_or(false);
 
@@ -487,7 +470,7 @@ pub fn insert_synthetic_values(
     insert_value(panels, INTERIOR_RADIUS_KEY, ShownValue::Real(major - minor));
 
     if kind == DISSOLVE_SELECTION_KIND && action.field(USE_VERTS_KEY).is_none() {
-        insert_value(panels, USE_VERTS_KEY, ShownValue::Flag(!engine.project().mesh_select_mode().face));
+        insert_value(panels, USE_VERTS_KEY, ShownValue::Flag(!engine.mode_facts().mesh_select_mode.face));
     }
 }
 
@@ -495,13 +478,13 @@ pub fn numeric_range(minimum: Option<f32>, maximum: Option<f32>) -> (f64, f64) {
     (minimum.map_or(-1.0e9, f64::from), maximum.map_or(1.0e9, f64::from))
 }
 
-pub fn listed_ids<'a>(named: impl Iterator<Item = (u64, &'a str)>) -> NodeToolControl {
+pub fn listed_ids(rows: Vec<DataBlockRow>) -> NodeToolControl {
     let none =
         ChoiceOption { identifier: String::new(), label: String::new(), icon: None, tooltip: None, arrives: None };
     let options = std::iter::once(none)
-        .chain(named.map(|(id, name)| ChoiceOption {
-            identifier: id.to_string(),
-            label: name.to_owned(),
+        .chain(rows.into_iter().map(|row| ChoiceOption {
+            identifier: row.id.to_string(),
+            label: row.name,
             icon: None,
             tooltip: None,
             arrives: None,
@@ -517,7 +500,6 @@ pub fn node_tool_control(
     minimum: Option<f32>,
     maximum: Option<f32>,
 ) -> Option<NodeToolControl> {
-    let project = engine.project();
     let (low, high) = numeric_range(minimum, maximum);
 
     match socket_type {
@@ -527,14 +509,10 @@ pub fn node_tool_control(
         "VECTOR" | "INT_VECTOR" | "ROTATION" => Some(NodeToolControl::Vector { length: 3 }),
         "RGBA" => Some(NodeToolControl::Colour),
         "STRING" => Some(NodeToolControl::Text),
-        "OBJECT" => Some(listed_ids(project.parts().iter().map(|part| (part.id.0, part.name.as_str())))),
-        "COLLECTION" => {
-            Some(listed_ids(project.every_collection().map(|collection| (collection.id.0, collection.name.as_str()))))
-        }
-        "MATERIAL" => {
-            Some(listed_ids(project.materials().iter().map(|material| (material.id.0, material.name.as_str()))))
-        }
-        "IMAGE" => Some(listed_ids(project.images().iter().map(|image| (image.id.0, image.name.as_str())))),
+        "OBJECT" => Some(listed_ids(engine.data_block_rows(DataBlockKind::Object))),
+        "COLLECTION" => Some(listed_ids(engine.every_collection_row())),
+        "MATERIAL" => Some(listed_ids(engine.data_block_rows(DataBlockKind::Material))),
+        "IMAGE" => Some(listed_ids(engine.data_block_rows(DataBlockKind::Image))),
         _ => None,
     }
 }
@@ -577,7 +555,7 @@ pub fn stored_setting<'a>(inputs: &'a [ModifierNodeInput], identifier: &str) -> 
 
 pub fn insert_node_tool(panels: &mut ViewportPanelsSnapshot, engine: &EngineSnapshot, action: &Action) {
     let Some((tree_id, stored)) = node_tool_inputs(action) else { return };
-    let Some(tree) = engine.project().node_trees().iter().find(|tree| tree.id.0 == tree_id) else { return };
+    let Some(tree) = engine.node_tree(NodeTreeId(tree_id)) else { return };
 
     let mut inputs = Vec::new();
 
@@ -598,7 +576,7 @@ pub fn insert_node_tool(panels: &mut ViewportPanelsSnapshot, engine: &EngineSnap
 }
 
 pub fn insert_operation_specials(panels: &mut ViewportPanelsSnapshot, engine: &EngineSnapshot) {
-    let Some(action) = engine.last_operation().filter(|last| last.adjustable).map(|last| last.action.clone()) else {
+    let Some(action) = engine.shown_operation().filter(|last| last.adjustable).map(|last| last.action.clone()) else {
         return;
     };
     let Some(kind) = text_at(&action, ACTION_FIELD) else { return };
@@ -665,7 +643,7 @@ pub fn changed_node_input(
     shown: &ShownValue,
 ) -> bool {
     let Action::Node(NodeAction::ExecuteNodeGroup { tree: tree_id, inputs, .. }) = operation else { return false };
-    let Some(tree) = engine.project().node_trees().iter().find(|tree| tree.id.0 == *tree_id) else { return false };
+    let Some(tree) = engine.node_tree(NodeTreeId(*tree_id)) else { return false };
     let Some(socket) = tree.interface.inputs().into_iter().find(|socket| socket.identifier == identifier) else {
         return false;
     };

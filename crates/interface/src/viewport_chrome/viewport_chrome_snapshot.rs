@@ -13,7 +13,7 @@ impl ViewportChromeSnapshot {
         self.tool_groups.iter().flat_map(|group| group.slots.iter()).find_map(|slot| slot.member_titled(title))
     }
 
-    pub fn adopt_tool_facts(&mut self, facts: crate::viewport_chrome::melyth_tool_tables::ToolModeFacts) {
+    pub fn adopt_tool_facts(&mut self, facts: melyth_engine_session::tool_mode_facts::ToolModeFacts) {
         self.tool_groups =
             crate::viewport_chrome::melyth_tool_tables::tool_groups_of(self.mode, self.object_kind, facts);
     }
@@ -77,7 +77,7 @@ impl ViewportChromeSnapshot {
             tool_groups: crate::viewport_chrome::melyth_tool_tables::tool_groups_of(
                 mode,
                 object_kind,
-                crate::viewport_chrome::melyth_tool_tables::ToolModeFacts::default(),
+                melyth_engine_session::tool_mode_facts::ToolModeFacts::default(),
             ),
             shading: ViewportShading::Solid,
             overlays_shown: true,

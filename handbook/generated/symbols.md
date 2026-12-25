@@ -8846,7 +8846,6 @@ Melyth interface: 38 modules as one library
 | `PROFILE_CURVE_KEY` | const | crates/interface/src/viewport_chrome/bevel_profile.rs |
 | `with_profile_curve` | fn | crates/interface/src/viewport_chrome/bevel_profile.rs |
 | `header_menus_of` | fn | crates/interface/src/viewport_chrome/melyth_header_menus.rs |
-| `ToolModeFacts` | struct | crates/interface/src/viewport_chrome/melyth_tool_tables.rs |
 | `tool_groups_of` | fn | crates/interface/src/viewport_chrome/melyth_tool_tables.rs |
 | `ICON_POINTS` | const | crates/interface/src/viewport_chrome/chrome_canvas.rs |
 | `ButtonSpec` | struct | crates/interface/src/viewport_chrome/chrome_canvas.rs |
@@ -9204,6 +9203,7 @@ Melyth interface: 38 modules as one library
 | `ACTION_FIELD` | const | crates/interface/src/viewport_chrome/melyth_viewport_chrome_snapshot.rs |
 | `LIST_TEXT_SEPARATOR` | const | crates/interface/src/viewport_chrome/melyth_viewport_chrome_snapshot.rs |
 | `SCENE_COLLECTION_NAME` | const | crates/interface/src/viewport_chrome/melyth_viewport_chrome_snapshot.rs |
+| `object_key` | fn | crates/interface/src/viewport_chrome/melyth_viewport_chrome_snapshot.rs |
 | `object_line_of` | fn | crates/interface/src/viewport_chrome/melyth_viewport_chrome_snapshot.rs |
 | `view_title_of` | fn | crates/interface/src/viewport_chrome/melyth_viewport_chrome_snapshot.rs |
 | `chrome_shading_of` | fn | crates/interface/src/viewport_chrome/melyth_viewport_chrome_snapshot.rs |
@@ -9284,7 +9284,6 @@ Melyth interface: 38 modules as one library
 | `curve_edit_choices` | fn | crates/interface/src/viewport_chrome/melyth_viewport_operation_glue.rs |
 | `transfer_type` | fn | crates/interface/src/viewport_chrome/melyth_viewport_operation_glue.rs |
 | `mix_mode_choices` | fn | crates/interface/src/viewport_chrome/melyth_viewport_operation_glue.rs |
-| `colour_layer_names` | fn | crates/interface/src/viewport_chrome/melyth_viewport_operation_glue.rs |
 | `transfer_layer_names` | fn | crates/interface/src/viewport_chrome/melyth_viewport_operation_glue.rs |
 | `layer_shown` | fn | crates/interface/src/viewport_chrome/melyth_viewport_operation_glue.rs |
 | `is_single_layer` | fn | crates/interface/src/viewport_chrome/melyth_viewport_operation_glue.rs |
@@ -9377,7 +9376,6 @@ Melyth interface: 38 modules as one library
 | `SCULPT_BRUSH_KIND` | const | crates/interface/src/viewport_chrome/melyth_viewport_tool_header_glue.rs |
 | `WEIGHT_VALUE_KIND` | const | crates/interface/src/viewport_chrome/melyth_viewport_tool_header_glue.rs |
 | `DIRECTION_IDENTIFIER` | const | crates/interface/src/viewport_chrome/melyth_viewport_tool_header_glue.rs |
-| `MULTIRES_TYPE` | const | crates/interface/src/viewport_chrome/melyth_viewport_tool_header_glue.rs |
 | `DIRECTION_ICONS` | const | crates/interface/src/viewport_chrome/melyth_viewport_tool_header_glue.rs |
 | `is_header_shown` | fn | crates/interface/src/viewport_chrome/melyth_viewport_tool_header_glue.rs |
 | `listed_choices` | fn | crates/interface/src/viewport_chrome/melyth_viewport_tool_header_glue.rs |
@@ -9386,7 +9384,6 @@ Melyth interface: 38 modules as one library
 | `live_identifiers` | fn | crates/interface/src/viewport_chrome/melyth_viewport_tool_header_glue.rs |
 | `expanded_direction` | fn | crates/interface/src/viewport_chrome/melyth_viewport_tool_header_glue.rs |
 | `brush_paint_mode` | fn | crates/interface/src/viewport_chrome/melyth_viewport_tool_header_glue.rs |
-| `tool_mode_facts_of` | fn | crates/interface/src/viewport_chrome/melyth_viewport_tool_header_glue.rs |
 | `orientation_slot_of` | fn | crates/interface/src/viewport_chrome/melyth_viewport_tool_header_glue.rs |
 | `chosen_sculpt_tool_of` | fn | crates/interface/src/viewport_chrome/melyth_viewport_tool_header_glue.rs |
 | `named_text` | fn | crates/interface/src/viewport_chrome/melyth_viewport_tool_header_glue.rs |

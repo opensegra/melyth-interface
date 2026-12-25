@@ -19,6 +19,8 @@ use crate::viewport_chrome::viewport_panels_snapshot::{
 };
 use crate::viewport_chrome::viewport_poll_reads::PAINT_MASK_VERTEX_FIELD;
 use crate::viewport_chrome::viewport_shading::ViewportShading;
+use melyth_action_values::assets::library::data::block_key::{DataBlockKey, DataBlockKind};
+use melyth_action_values::document::part::id::PartId;
 use melyth_action_values::grease_pencil::tool::OrientationSlot;
 use melyth_action_values::grease_pencil::tool::ToolSettings;
 use melyth_action_values::grease_pencil::tool::TransformOrientation;
@@ -36,7 +38,7 @@ use melyth_foundation::interface_draw_list::field_reflect::FieldReflect;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface_orchestrator::ffi_view::view::view_core::View;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use std::collections::HashMap;
 
@@ -46,16 +48,19 @@ pub const LIST_TEXT_SEPARATOR: &str = ",";
 
 pub const SCENE_COLLECTION_NAME: &str = "Scene Collection";
 
+pub fn object_key(part: PartId) -> DataBlockKey {
+    DataBlockKey { kind: DataBlockKind::Object, id: part.0 }
+}
+
 pub fn object_line_of(engine: &EngineSnapshot) -> String {
-    let project = engine.project();
-    let frame = project.active_scene().map_or(1, |scene| scene.timing.frame_current);
-    let active = project.active_part().and_then(|id| project.parts().by_id(id));
+    let frame = engine.scene_timing().map_or(1, |timing| timing.frame_current);
+    let active = engine.active_part();
     let place = active
-        .and_then(|part| project.collections().iter().find(|collection| collection.objects.contains(&part.id)))
+        .and_then(|part| engine.collections().into_iter().find(|collection| collection.objects.contains(&part)))
         .map_or(SCENE_COLLECTION_NAME, |collection| collection.name.as_str());
 
-    match active {
-        Some(part) => format!("({frame}) {place} | {}", part.name),
+    match active.and_then(|part| engine.data_block_name(object_key(part))) {
+        Some(name) => format!("({frame}) {place} | {name}"),
         None => format!("({frame}) {place}"),
     }
 }
@@ -215,13 +220,12 @@ pub fn last_operation_facts(
     engine: &EngineSnapshot,
     values: &mut HashMap<String, ShownValue>,
 ) -> Option<LastOperationFacts> {
-    let current = engine.undo_marker();
-    let last = engine.last_operation().filter(|last| last.adjustable && last.marker == current)?;
+    let last = engine.shown_operation().filter(|last| last.adjustable && last.is_current)?;
     let ShownValue::Choice(kind) = last.action.field(ACTION_FIELD)? else { return None };
 
-    insert_struct_values(values, OPERATION_SETTING_PREFIX, &last.action);
+    insert_struct_values(values, OPERATION_SETTING_PREFIX, last.action);
 
-    Some(LastOperationFacts { label: last.label.to_string(), kind, open: true })
+    Some(LastOperationFacts { label: last.label.to_owned(), kind, open: true })
 }
 
 pub fn labels_of(
@@ -273,12 +277,11 @@ pub fn motion_paths_of(
 }
 
 pub fn insert_active_object(panels: &mut ViewportPanelsSnapshot, engine: &EngineSnapshot) {
-    let project = engine.project();
-    let Some(active) = project.active_part().and_then(|id| project.parts().by_id(id)) else {
-        return;
-    };
+    let Some(active) = engine.active_part() else { return };
+    let Some(name) = engine.data_block_name(object_key(active)) else { return };
 
-    let facts = ViewportActiveObject { name: active.name.clone(), locked: active.locked };
+    let locked = engine.object_row_facts(active).is_some_and(|row| row.is_locked);
+    let facts = ViewportActiveObject { name, locked };
 
     for attribute in [
         "data.use_mirror_x",

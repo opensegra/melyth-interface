@@ -12,11 +12,10 @@ use crate::viewport_chrome::viewport_sidebar_snapshot::{
 };
 use melyth_action_values::io::export::custom_property::CustomValue;
 use melyth_interface_orchestrator::ffi_view::view::view_core::View;
-use melyth_document_tools::action_values_requests::point_median::PointMedianField;
+use melyth_action_values::document::point_median::PointMedianField;
 use melyth_foundation::interface_draw_list::field_reflect::FieldReflect;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_operators::editing_pose_tools::point_median::PointMedianReads;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_action_values::rigging::view_collections::ViewCollectionMark;
 
@@ -46,10 +45,9 @@ pub fn custom_kind_of(custom_value: &CustomValue) -> (CustomPropertyKind, ShownV
 }
 
 pub fn insert_custom_properties(panels: &mut ViewportPanelsSnapshot, engine: &EngineSnapshot) {
-    let project = engine.project();
-    let Some(part) = project.active_part().and_then(|id| project.parts().by_id(id)) else { return };
+    let Some(part) = engine.active_part() else { return };
 
-    for property in &part.custom_properties {
+    for property in engine.custom_properties(part) {
         let (kind, shown) = custom_kind_of(&property.value);
 
         panels.values.insert(custom_property_path(&property.name), shown);
@@ -158,8 +156,7 @@ pub fn point_median_field(named: &str, real: Option<f32>, reals: Option<&Vec<f64
 }
 
 pub fn insert_meta_element(panels: &mut ViewportPanelsSnapshot, engine: &EngineSnapshot) {
-    let project = engine.project();
-    let Some(metaball) = project.active_part().and_then(|part| project.metaball_of(part)) else { return };
+    let Some(metaball) = engine.active_part().and_then(|part| engine.metaball_of(part)) else { return };
 
     let quoted = metaball.name.replace('\\', "\\\\").replace('"', "\\\"");
     let root = format!("metaballs[\"{quoted}\"].elements.active");
