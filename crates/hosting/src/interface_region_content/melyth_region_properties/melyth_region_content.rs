@@ -20,7 +20,7 @@ use melyth_interface::region::melyth_region_previews::{PropertiesPreview, previe
 use melyth_interface::region::melyth_region_scene_tab_roots::scene_tab_owner_roots;
 use melyth_interface::region::melyth_region_texture_users::add_texture_users;
 use melyth_interface::region::melyth_region_widgets::add_widget_content;
-use melyth_operators::properties_data_core::active_part_panel_context::{active_part_panel_states, scene_panel_states};
+use melyth_interface::panels::active_part_panel_context::{active_part_panel_states, scene_panel_states};
 use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
