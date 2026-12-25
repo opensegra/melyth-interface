@@ -33,7 +33,7 @@ impl InterfaceSession {
                 self.opened_driver_popover(path, self.popover_anchor())
             }
             PropertyAnimation::ViewInGraphEditor { .. } => {
-                let answer = applied.and_then(|performed| performed.answer());
+                let answer = applied.as_ref().and_then(Performed::answer);
 
                 answer.is_some_and(|range| self.framed_graph_editors(range))
             }
@@ -51,8 +51,9 @@ impl InterfaceSession {
         performed
     }
 
-    fn framed_graph_editors(&mut self, answer: CallerAnswer) -> bool {
-        let CallerAnswer::CurveRange { frames, values } = answer;
+    fn framed_graph_editors(&mut self, answer: &CallerAnswer) -> bool {
+        let CallerAnswer::CurveRange { frames, values } = *answer else { return false };
+
         let span = CurveSpan { frames, values };
         let areas: Vec<i64> = self.entry.screen.every_shown_area().map(|area| area.id).collect();
         let mut framed = false;
