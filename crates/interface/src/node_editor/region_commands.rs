@@ -47,6 +47,7 @@ impl NodeEditorRegion {
     pub fn view_flag(&self, option: ViewOption) -> bool {
         match option {
             ViewOption::Snap => self.options.snaps,
+            ViewOption::Annotations => self.options.shows_annotations,
             ViewOption::Overlays => self.options.shows_overlays,
             ViewOption::WireColours => self.options.shows_wire_colours,
             ViewOption::ContextPath => self.options.shows_context_path,
@@ -70,6 +71,7 @@ impl NodeEditorRegion {
         match (option, shown) {
             (ViewOption::Snap, ShownValue::Flag(flag)) => options.snaps = *flag,
             (ViewOption::Overlays, ShownValue::Flag(flag)) => options.shows_overlays = *flag,
+            (ViewOption::Annotations, ShownValue::Flag(flag)) => options.shows_annotations = *flag,
             (ViewOption::WireColours, ShownValue::Flag(flag)) => options.shows_wire_colours = *flag,
             (ViewOption::ContextPath, ShownValue::Flag(flag)) => options.shows_context_path = *flag,
             (ViewOption::RerouteLabels, ShownValue::Flag(flag)) => options.shows_reroute_labels = *flag,
@@ -555,6 +557,9 @@ impl NodeEditorRegion {
         if key == "t" && matches!(gesture, CanvasGesture::Moving { .. }) {
             self.options.insert_offset_rightwards = !self.options.insert_offset_rightwards;
             return Some(RegionReply::default());
+        }
+        if let CanvasGesture::Annotating(_) = gesture {
+            return Some(self.pressed_annotation_key(key, modifiers));
         }
         if key == "escape" {
             return Some(self.cancel_gesture());

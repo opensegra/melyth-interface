@@ -7,6 +7,7 @@ pub struct ChosenToolNames {
     pub placement_primitive: Option<String>,
     pub cursor_chosen: bool,
     pub measure_chosen: bool,
+    pub annotate_tool_title: Option<String>,
     pub sculpt_tool: Option<String>,
     pub sculpt_gesture_target: String,
     pub sculpt_gesture_line: bool,

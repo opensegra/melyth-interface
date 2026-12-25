@@ -1,3 +1,4 @@
+pub mod annotation_tool_header;
 pub mod automasking_settings;
 pub mod bevel_profile;
 pub mod brush_capability_reads;

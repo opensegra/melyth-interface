@@ -1,3 +1,4 @@
+mod node_annotation;
 mod node_editor_drawing_behaviour;
 mod node_editor_region_behaviour;
 mod node_editor_tools_behaviour;

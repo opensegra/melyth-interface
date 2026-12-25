@@ -1,15 +1,19 @@
+use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
 use std::collections::HashMap;
 
 use melyth_interface::media_editors::clip_panel_content::{add_clip_panel_content, clip_list_action, clip_panel_reads};
 use melyth_interface::media_editors::clip_track_preview::{add_clip_frame_content, track_preview_pixels};
-use melyth_interface::media_editors::media_area_settings::{MediaAreaSettings, changed_area_flag, changed_area_row};
+use melyth_interface::media_editors::media_area_settings::{
+    MediaAreaFlag, MediaAreaSettings, changed_area_flag, changed_area_row,
+};
 use melyth_interface::media_editors::media_editor_kind::MediaEditorKind;
 use melyth_interface::media_editors::media_editor_operators::MediaEditorOperator;
 use melyth_interface::media_editors::media_editor_snapshot::MediaContent;
 use melyth_interface::media_editors::melyth_media_editors_poll_reads::{insert_media_poll_reads, insert_shown_reads};
 use melyth_interface::media_editors::sequencer_panel_content::add_sequencer_panel_content;
 use melyth_interface::panels::properties_content::PropertiesContent;
+use melyth_interface::region::annotation_canvas::AnnotationCanvasShown;
 use melyth_interface::region::annotation_panel::side_panel_annotation_content;
 use melyth_interface::region::annotation_rows::annotation_poll_reads;
 use melyth_interface::region::live_property::LiveProperty;
@@ -41,6 +45,8 @@ use melyth_interface::media_editors::melyth_media_editors_snapshot::{
 };
 use melyth_interface::screen::melyth_screen_tree::other_editor_of_media;
 use melyth_interface_draw::draw_list::PictureId;
+
+const PREVIEW_ANNOTATIONS_PATH: &str = "scene.sequence_editor.view.preview_overlay.show_annotation";
 
 pub struct MediaPartHost;
 
@@ -93,6 +99,14 @@ impl PartHost for MediaPartHost {
                 add_sequencer_panel_content(active_strip_of(engine).map(|strip| strip.kind), &mut content);
             }
 
+            let shows_annotations = match part.kind {
+                MediaEditorKind::Clip => MediaAreaSettings::of(engine, &area_key).shows(MediaAreaFlag::ClipAnnotations),
+                MediaEditorKind::Sequencer => {
+                    live_property_of(engine, PREVIEW_ANNOTATIONS_PATH).value != ShownValue::Flag(false)
+                }
+            };
+
+            media.adopt_annotation(AnnotationCanvasShown::of(engine, subject).shown_if(shows_annotations));
             media.adopt_side_panel_content(&content);
 
             if !media.side_panels_need_values(revision) {

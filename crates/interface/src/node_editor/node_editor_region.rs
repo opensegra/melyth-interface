@@ -11,8 +11,8 @@ use crate::layout::laid_out_region::LaidOutRegion;
 use crate::layout::region_frame::RegionType;
 use crate::layout::region_view::RegionView;
 use crate::tree::kept_region::KeptRegion;
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_foundation::interface_draw_list::widget_colours::InterfaceTheme;
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::layout::header_strip::HeaderStrip;
 use crate::layout::kept_header::KeptHeader;
@@ -571,6 +571,7 @@ impl NodeEditorRegion {
                 _ => None,
             },
             readout: self.backdrop_readout.clone(),
+            annotations: self.annotation_lines(view),
         }
     }
 

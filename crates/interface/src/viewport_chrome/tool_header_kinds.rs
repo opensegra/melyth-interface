@@ -29,6 +29,7 @@ pub struct ChosenTools<'tools> {
     pub placement_primitive: Option<&'tools str>,
     pub cursor_chosen: bool,
     pub measure_chosen: bool,
+    pub annotate_tool_title: Option<&'tools str>,
     pub sculpt_tool: Option<ChosenSculptTool<'tools>>,
     pub paint_tool_title: Option<&'tools str>,
     pub shown_edit_curve_tool_title: Option<&'tools str>,
@@ -91,6 +92,9 @@ pub fn tool_header_kinds_of(mode: ChromeMode, tools: &ChosenTools<'_>) -> Vec<St
     }
     if tools.cursor_chosen {
         return vec![CURSOR_KIND.to_owned()];
+    }
+    if let Some(title) = tools.annotate_tool_title {
+        return vec![tool_header_key(title)];
     }
     if tools.measure_chosen || mode == ChromeMode::Pose {
         return Vec::new();
@@ -178,6 +182,15 @@ mod tests {
 
         assert!(tool_header_kinds_of(ChromeMode::Object, &measuring).is_empty());
         assert!(tool_header_kinds_of(ChromeMode::Pose, &posing).is_empty());
+    }
+
+    #[test]
+    fn an_annotate_tool_shows_its_own_rows_in_every_mode() {
+        let tools = ChosenTools { annotate_tool_title: Some("Annotate Line"), ..selecting("Select Box") };
+
+        for mode in [ChromeMode::Object, ChromeMode::Pose, ChromeMode::Sculpt, ChromeMode::PaintGreasePencil] {
+            assert_eq!(tool_header_kinds_of(mode, &tools), ["annotate_line"]);
+        }
     }
 
     #[test]

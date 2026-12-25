@@ -1,4 +1,5 @@
 mod laid_out_media_region;
+mod media_annotation;
 mod media_editor_clip_canvas;
 mod media_editor_clip_navigation;
 mod media_editor_clip_views;

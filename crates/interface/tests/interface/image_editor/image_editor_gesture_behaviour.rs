@@ -1,16 +1,17 @@
+use melyth_action_values::grease_pencil::annotation::{AnnotationOwnerKind, AnnotationSpace};
+use melyth_actions::annotation_action::{AnnotateMode, AnnotationAction};
+use melyth_actions::operator_ids::Action;
 use melyth_actions::workflow::WorkflowAction;
 use melyth_actions_core::uv::uv_action::{UvAction, UvSculptTool, UvSelectOperation};
-use melyth_interface_draw::point_rect::RegionPoint;
-use melyth_action_values::grease_pencil::annotation::AnnotationSpace;
-use melyth_actions::annotation_action::{AnnotateMode, AnnotationAction};
 use melyth_interface::glyph_atlas::GlyphAtlas;
 use melyth_interface::hit_path::region_event::{KeyModifiers, LogicalPointerButton, RegionEvent};
 use melyth_interface::image_editor::canvas_gestures::CanvasGesture;
 use melyth_interface::image_editor::image_editor_controls::TOOL_GROUP_PREFIX;
 use melyth_interface::image_editor::image_editor_region::ImageEditorRegion;
-use melyth_interface::image_editor::image_editor_snapshot::ImageEntry;
+use melyth_interface::image_editor::image_editor_snapshot::{ImageEditorSnapshot, ImageEntry};
 use melyth_interface::image_editor::uv_editor_tools::UvEditorTool;
-use melyth_actions::operator_ids::Action;
+use melyth_interface::region::annotation_rows::AnnotationSubject;
+use melyth_interface_draw::point_rect::RegionPoint;
 
 use super::image_editor_tools_behaviour::{
     REGION_VIEW, TestOutcome, action_names, chosen, click, drag, drag_with, load_system_atlas, moved, moved_with,
@@ -68,6 +69,12 @@ fn releasing_the_sample_over_the_render_result_inspects_that_camera_pixel_and_a_
     assert!(requests(&plain_region.respond(&release(point)).commands).is_empty());
 
     Ok(())
+}
+
+fn annotated(mut snapshot: ImageEditorSnapshot) -> ImageEditorSnapshot {
+    snapshot.annotation.canvas.subject = Some(AnnotationSubject::Image(7));
+
+    snapshot
 }
 
 fn pick_annotate_tool(region: &mut ImageEditorRegion, atlas: &mut GlyphAtlas, title: &str) -> TestOutcome {
@@ -166,7 +173,7 @@ fn uv_sculpt_tools_match_plain_ctrl_oskey_and_shift_bindings() -> TestOutcome {
 #[test]
 fn annotate_line_and_eraser_dispatch_annotate_actions_and_modifier_erases() -> TestOutcome {
     let mut atlas = load_system_atlas()?;
-    let mut region = region_with(true, uv_snapshot(), &mut atlas);
+    let mut region = region_with(true, annotated(uv_snapshot()), &mut atlas);
     let view = region.view_transform();
     let start = view.point_of_uv([0.2, 0.3]);
     let end = view.point_of_uv([0.7, 0.6]);
@@ -179,6 +186,8 @@ fn annotate_line_and_eraser_dispatch_annotate_actions_and_modifier_erases() -> T
         line_actions.as_slice(),
         [Action::Annotation(AnnotationAction::Annotate {
             mode: Some(AnnotateMode::DrawStraight),
+            owner: Some(AnnotationOwnerKind::Image),
+            owner_id: Some(7),
             space: Some(AnnotationSpace::Image),
             points: Some(points),
             ..
@@ -244,7 +253,7 @@ fn uv_rip_region_tool_drags_to_rip_and_move_and_clicks_to_select() -> TestOutcom
 #[test]
 fn annotate_polygon_waits_for_confirmation_while_modifier_erases() -> TestOutcome {
     let mut atlas = load_system_atlas()?;
-    let mut region = region_with(false, picture_snapshot(), &mut atlas);
+    let mut region = region_with(false, annotated(picture_snapshot()), &mut atlas);
     let view = region.view_transform();
     let p0 = view.point_of_uv([0.2, 0.2]);
     let p1 = view.point_of_uv([0.6, 0.2]);
@@ -271,7 +280,7 @@ fn annotate_polygon_waits_for_confirmation_while_modifier_erases() -> TestOutcom
     let first_drag = requests(&drag(&mut region, &mut atlas, &[p0, p1]));
 
     assert!(first_drag.is_empty(), "a single press-release starts the polygon without committing");
-    assert!(matches!(region.gesture(), Some(CanvasGesture::AnnotatePoly { .. })));
+    assert!(matches!(region.gesture(), Some(CanvasGesture::Annotate(_))));
 
     click(&mut region, &mut atlas, p2);
 

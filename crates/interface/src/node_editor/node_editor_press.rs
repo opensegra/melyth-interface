@@ -8,25 +8,25 @@ use std::sync::LazyLock;
 use melyth_action_values::document::property_scope::PropertyScope;
 use melyth_action_values::grease_pencil::image::data::ImageType;
 use melyth_action_values::io::export::property::{PropertyPath, PropertyValue};
+use melyth_action_values::node_editor::compositor_gizmo_drag::CompositorBackdropView;
 use melyth_action_values::rigging::node_tree::id::NodeTreeId;
+use melyth_action_values::rigging::node_tree_data::ShaderOwner;
 use melyth_action_values::rigging::part_selection::SelectAllAction;
+use melyth_actions::actions_nodes::NodeAction;
+use melyth_actions::actions_nodes::nodes_actions::NodeRead;
+use melyth_actions::actions_sculpt::SculptAction;
 use melyth_actions::data::DataAction;
 use melyth_actions::data::file_actions::file_action::FileRead;
 use melyth_actions::interface::InterfaceAction;
 use melyth_actions::mesh::MeshDataAction;
 use melyth_actions::node_operations::{NodeOperation, NodeSelection};
 use melyth_actions::object::{ModifierAction, ObjectDataAction};
-use melyth_actions::production::production_action::ProductionAction;
+use melyth_actions::operator_ids::Action;
 use melyth_actions::press_plan::PressPlan;
+use melyth_actions::production::production_action::ProductionAction;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_foundation::names::variant_names::named_variant;
-use melyth_action_values::node_editor::compositor_gizmo_drag::CompositorBackdropView;
-use melyth_actions::actions_nodes::NodeAction;
-use melyth_actions::actions_nodes::nodes_actions::NodeRead;
-use melyth_actions::operator_ids::Action;
-use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_action_values::rigging::node_tree_data::ShaderOwner;
-use melyth_actions::actions_sculpt::SculptAction;
 
 use crate::node_editor::consolidated_item_operators::{
     ACTIVE_INTERFACE_OPERATOR_IDS, AliasedItemEdit, active_interface_edit_of, parse_aliased_interface_edit,
@@ -37,9 +37,7 @@ use crate::node_editor::melyth_node_editor_commands::{LINE_STYLE_USE_NODES, ONE_
 use crate::node_editor::melyth_node_editor_outcome::{
     NodeEditorAreaRequest, NodeEditorOutcome, applied_outcome, reference_id,
 };
-use crate::node_editor::melyth_node_editor_snapshot::{
-    active_material_of, edits_materials, edits_world, tree_type_of,
-};
+use crate::node_editor::melyth_node_editor_snapshot::{active_material_of, edits_materials, edits_world, tree_type_of};
 use crate::node_editor::melyth_node_editor_texture_values::{
     texture_input_value, texture_node_number, texture_property_value, texture_socket_index,
 };
@@ -409,11 +407,8 @@ fn drag_gizmo_press(place: &NodeEditorPlace, drag: &GizmoDrag) -> NodeEditorPres
 }
 
 fn sample_backdrop_press(engine: &dyn SnapshotReads, pixel: [i64; 2]) -> NodeEditorPress {
-    let image = engine
-        .images()
-        .into_iter()
-        .find(|image| image.image_type == ImageType::Compositing)
-        .map(|image| image.id.0);
+    let image =
+        engine.images().into_iter().find(|image| image.image_type == ImageType::Compositing).map(|image| image.id.0);
     let (Some(image), Ok(x), Ok(y)) = (image, u32::try_from(pixel[0]), u32::try_from(pixel[1])) else {
         return failed();
     };
@@ -551,6 +546,7 @@ pub fn node_editor_operator_press(
         NodeEditorOperator::ReadViewLayers => {
             NodeEditorPress::Plan(PressPlan::of_action(InterfaceAction::ReadViewLayers))
         }
+        NodeEditorOperator::Annotate { action } => NodeEditorPress::Plan(PressPlan::of_action(action.as_ref().clone())),
         NodeEditorOperator::SampleBackdrop { pixel } => sample_backdrop_press(engine, *pixel),
         NodeEditorOperator::NewDataBlock | NodeEditorOperator::CopyDataBlock | NodeEditorOperator::UnlinkDataBlock => {
             data_block_press(place, operator)

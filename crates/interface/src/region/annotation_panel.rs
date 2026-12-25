@@ -4,6 +4,7 @@ use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 
 use crate::panels::properties_content::PropertiesContent;
+use crate::region::annotation_canvas::AnnotationCanvasShown;
 use crate::region::annotation_rows::{AnnotationSubject, add_annotation_content, annotation_poll_reads};
 use crate::region::live_property::LiveProperty;
 use crate::region::live_property_reading::live_property_of;
@@ -16,6 +17,7 @@ const SPACE_TYPE_READ: &str = "Space.type";
 pub struct AnnotationPanelShown {
     pub content: PropertiesContent,
     pub live: HashMap<String, LiveProperty>,
+    pub canvas: AnnotationCanvasShown,
 }
 
 pub fn side_panel_annotation_content(
@@ -46,5 +48,9 @@ pub fn annotation_panel_shown(
     live.extend(annotation_poll_reads(engine, subject).map(|(path, shown)| (path.to_owned(), unsettable(shown))));
     live.insert(SPACE_TYPE_READ.to_owned(), unsettable(ShownValue::Choice(space_type.to_owned())));
 
-    AnnotationPanelShown { content: side_panel_annotation_content(engine, subject), live }
+    AnnotationPanelShown {
+        content: side_panel_annotation_content(engine, subject),
+        live,
+        canvas: AnnotationCanvasShown::of(engine, subject),
+    }
 }

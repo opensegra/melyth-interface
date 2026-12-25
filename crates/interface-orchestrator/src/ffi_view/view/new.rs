@@ -56,6 +56,7 @@ impl View {
             stroke_capture: None,
             size_edit: None,
             shape_edit: None,
+            annotation: None,
             interpolation_drag: None,
             first_person: None,
             ndof_centre: None,

@@ -1,3 +1,4 @@
+mod annotation;
 mod brush_radial;
 mod cursor_placement;
 mod face_set_visibility;
@@ -17,6 +18,7 @@ pub use region_gesture::{RegionGesture, applied_region_gesture};
 pub use sculpt_stroke::drives_paint_stroke;
 
 pub const ROWS: &[ViewOperator] = &[
+    ViewOperator { id: OperatorId::GPENCIL_ANNOTATE, choice: "", run: annotation::began_annotation },
     ViewOperator { id: OperatorId::VIEW3D_CURSOR3D, choice: "", run: cursor_placement::placed_cursor },
     ViewOperator { id: OperatorId::VIEW3D_RULER_ADD, choice: "", run: ruler::added_ruler },
     ViewOperator { id: OperatorId::VIEW3D_RULER_REMOVE, choice: "", run: ruler::removed_ruler },

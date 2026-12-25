@@ -33,6 +33,9 @@ pub fn active_tools_of(title: &str) -> ChosenToolNames {
     match title {
         "Cursor" => ChosenToolNames { cursor_chosen: true, ..ChosenToolNames::default() },
         "Measure" => ChosenToolNames { measure_chosen: true, ..ChosenToolNames::default() },
+        "Annotate" | "Annotate Line" | "Annotate Polygon" | "Annotate Eraser" => {
+            ChosenToolNames { annotate_tool_title: named(title), ..ChosenToolNames::default() }
+        }
         "Move" => ChosenToolNames { gizmo_identifier: named("move"), ..ChosenToolNames::default() },
         "Rotate" => ChosenToolNames { gizmo_identifier: named("rotate"), ..ChosenToolNames::default() },
         "Scale" => ChosenToolNames { gizmo_identifier: named("scale"), ..ChosenToolNames::default() },

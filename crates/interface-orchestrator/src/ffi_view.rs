@@ -5,6 +5,7 @@ pub mod stroke_capture;
 pub mod through_camera;
 pub mod through_camera_state;
 pub mod view;
+pub mod view_annotation;
 pub mod view_bevel;
 pub mod view_bisect;
 pub mod view_brush_radial;

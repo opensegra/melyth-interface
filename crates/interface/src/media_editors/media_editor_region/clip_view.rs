@@ -10,7 +10,7 @@ use super::{MediaEditorRegion, PointerGesture};
 const ZOOM_PER_SCROLL_POINT: f64 = 0.01;
 
 impl MediaEditorRegion {
-    fn shown_clip(&self) -> Option<&ClipCanvas> {
+    pub(super) fn shown_clip(&self) -> Option<&ClipCanvas> {
         match &self.snapshot.content {
             MediaContent::Clip { clip } => clip.as_ref(),
             MediaContent::Sequencer { .. } => None,

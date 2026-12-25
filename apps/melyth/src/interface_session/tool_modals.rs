@@ -37,6 +37,9 @@ impl InterfaceSession {
             if view.shape_edit.is_some() {
                 return Some((id, "shape_edit"));
             }
+            if view.annotation.is_some() {
+                return Some((id, "annotation"));
+            }
             if view.interpolation_drag.is_some() {
                 return Some((id, "interpolation"));
             }
@@ -325,6 +328,8 @@ impl InterfaceSession {
             "size_edit" => {}
             "shape_edit" if !self.responded_shape_edit(view_id, event, pixel) => return false,
             "shape_edit" => {}
+            "annotation" if !self.responded_annotation(view_id, event) => return false,
+            "annotation" => {}
             "interpolation" if !self.responded_interpolation(view_id, event) => return false,
             "interpolation" => {}
             "brush_radial" => match event {
