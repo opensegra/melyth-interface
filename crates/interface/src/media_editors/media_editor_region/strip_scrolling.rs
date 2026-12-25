@@ -27,6 +27,11 @@ impl MediaEditorRegion {
 
             return;
         }
+        if self.clip_view_at(point).is_some() {
+            self.pan_clip_by(RegionPoint { x: delta_x, y: delta_y }, reply);
+
+            return;
+        }
         if !self.shows_strips_at(point, geometry) || (delta_x == 0.0 && delta_y == 0.0) {
             return;
         }
@@ -56,7 +61,15 @@ impl MediaEditorRegion {
 
             return;
         }
-        if !self.shows_strips_at(point, geometry) || zoom_points == 0.0 || !zoom_points.is_finite() {
+        if zoom_points == 0.0 || !zoom_points.is_finite() {
+            return;
+        }
+        if let Some(view) = self.clip_view_at(point) {
+            self.zoom_clip_by_scroll(&view, point, zoom_points, reply);
+
+            return;
+        }
+        if !self.shows_strips_at(point, geometry) {
             return;
         }
 

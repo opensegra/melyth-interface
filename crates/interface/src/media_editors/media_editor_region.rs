@@ -7,6 +7,7 @@ use crate::hit_path::hit_list::{HitAction, HitTarget, WidgetId};
 use crate::hit_path::menu_choice::MenuChoice;
 use crate::hit_path::pressed_operation::PressedOperation;
 use crate::hit_path::region_event::{KeyModifiers, LogicalPointerButton, RegionCommand, RegionEvent, RegionReply};
+use crate::image_editor::image_view_transform::ImageViewTransform;
 use crate::layout::default_theme::default_theme;
 use crate::layout::header_strip::HeaderStrip;
 use crate::layout::kept_header::KeptHeader;
@@ -21,8 +22,8 @@ use crate::tree::sectioned_part_tree::SectionedPartTree;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
-use crate::media_editors::canvas_layout::{clip_picture_rect, lay_out_clip_canvas, lay_out_notice};
-use crate::media_editors::clip_canvas_snapshot::ClipEditorView;
+use crate::media_editors::canvas_layout::{lay_out_clip_canvas, lay_out_notice};
+use crate::media_editors::clip_view_navigation::ClipViewPlace;
 use crate::media_editors::footer_controls::FooterControls;
 use crate::media_editors::footer_layout::{FooterInputs, lay_out_footer};
 use crate::media_editors::media_editor_operators::MediaEditorOperator;
@@ -60,6 +61,8 @@ enum PointerGesture {
     Sidebar,
     PreviewPan { last: RegionPoint },
     PreviewBorder { start: [f32; 2], corner: [f32; 2] },
+    ClipPan { last: RegionPoint },
+    ClipZoom { start: RegionPoint, view: ImageViewTransform },
 }
 
 #[derive(Clone)]
@@ -82,6 +85,8 @@ pub struct MediaEditorRegion {
     gesture: Option<PointerGesture>,
     scrub_count: u64,
     preview_view: Option<PreviewView>,
+    clip_view: ClipViewPlace,
+    pixels_per_point: f64,
     last_pointer: Option<RegionPoint>,
     part_tree: SectionedPartTree,
 }
@@ -130,6 +135,7 @@ fn timing_of(snapshot: &MediaEditorSnapshot) -> Option<&FrameTiming> {
     }
 }
 
+mod clip_view;
 mod media_editor_preview;
 mod media_part_tree;
 mod strip_scrolling;
@@ -163,6 +169,8 @@ impl MediaEditorRegion {
             gesture: None,
             scrub_count: 0,
             preview_view: None,
+            clip_view: ClipViewPlace::default(),
+            pixels_per_point: 1.0,
             last_pointer: None,
             part_tree: SectionedPartTree::new(TreePartId::MEDIA),
         }
@@ -189,6 +197,7 @@ impl MediaEditorRegion {
             self.channel_scroll_points = 0.0;
             self.gesture = None;
             self.preview_view = None;
+            self.clip_view = ClipViewPlace::default();
         }
         if snapshot.sequencer_preview().is_some_and(|preview| preview.zooms_to_fit) {
             self.preview_view = None;
@@ -214,16 +223,6 @@ impl MediaEditorRegion {
 
     pub fn sidebar_tab(&self) -> &str {
         self.sidebar.tab()
-    }
-
-    pub fn clip_picture_rect(&self) -> Option<PointRect> {
-        let MediaContent::Clip { clip: Some(clip) } = &self.snapshot.content else { return None };
-
-        if clip.view != ClipEditorView::Clip {
-            return None;
-        }
-
-        clip_picture_rect(self.geometry().main, clip)
     }
 
     pub fn sidebar_property_paths(&self) -> &[String] {
@@ -310,6 +309,7 @@ impl MediaEditorRegion {
 
     fn rebuild_layout(&mut self, atlas: &mut TextMeasure) {
         let geometry = self.geometry();
+        let clip_picture = self.clip_picture_rect();
         let frame_view = self.frame_view(&geometry);
         let mut draw = std::mem::take(&mut self.laid_out.draw);
         let mut hits = std::mem::take(&mut self.laid_out.hits);
@@ -368,7 +368,7 @@ impl MediaEditorRegion {
                 }
             }
             MediaContent::Clip { clip } => {
-                lay_out_clip_canvas(&mut painter, geometry.main, clip.as_ref());
+                lay_out_clip_canvas(&mut painter, geometry.main, clip.as_ref(), clip_picture);
                 if let Some(notice) = &self.snapshot.notice {
                     lay_out_notice(&mut painter, geometry.main, notice);
                 }
@@ -432,7 +432,8 @@ impl MediaEditorRegion {
         let mut reply = RegionReply::default();
 
         match event {
-            RegionEvent::Resized { width_points, height_points, .. } => {
+            RegionEvent::Resized { width_points, height_points, pixels_per_point } => {
+                self.pixels_per_point = f64::from(*pixels_per_point);
                 self.view.width_points = *width_points;
                 self.view.height_points = *height_points;
                 self.forget_layout();
@@ -557,6 +558,13 @@ impl MediaEditorRegion {
         let in_preview = geometry.preview.is_some_and(|area| area.contains(point));
         if in_preview {
             self.press_in_preview(point, button, geometry, reply);
+            return;
+        }
+
+        if button == LogicalPointerButton::Middle
+            && let Some(view) = self.clip_view_at(point)
+        {
+            self.begin_clip_drag(point, modifiers, view);
             return;
         }
 
@@ -780,6 +788,17 @@ impl MediaEditorRegion {
                 *last = point;
                 self.pan_preview_by(delta, geometry, reply);
             }
+            Some(PointerGesture::ClipPan { last }) => {
+                let delta = RegionPoint { x: point.x - last.x, y: point.y - last.y };
+
+                *last = point;
+                self.pan_clip_by(delta, reply);
+            }
+            Some(PointerGesture::ClipZoom { start, view }) => {
+                let (start, view) = (*start, *view);
+
+                self.zoom_clip_by_drag(&view, start, point, reply);
+            }
             Some(PointerGesture::PreviewBorder { corner, .. }) => {
                 let Some(moved) = preview_corner else { return };
 
@@ -807,7 +826,11 @@ impl MediaEditorRegion {
 
         match gesture {
             PointerGesture::Sidebar => merge_reply(reply, self.sidebar.respond(event)),
-            PointerGesture::Scrub { .. } | PointerGesture::Pan { .. } | PointerGesture::PreviewPan { .. } => {}
+            PointerGesture::Scrub { .. }
+            | PointerGesture::Pan { .. }
+            | PointerGesture::PreviewPan { .. }
+            | PointerGesture::ClipPan { .. }
+            | PointerGesture::ClipZoom { .. } => {}
             PointerGesture::PreviewBorder { start, corner } => {
                 let region = [
                     start[0].min(corner[0]).clamp(0.0, 1.0),

@@ -7,6 +7,7 @@ use crate::media_editors::media_editor_snapshot::ContentNotice;
 use melyth_action_values::tracking::tracker::DopesheetSort;
 use melyth_action_values::tracking::tracker::marker::TrackingMarker;
 use melyth_action_values::tracking::tracker::track::TrackingTrack;
+use melyth_action_values::video_editing::clip_editor_kinds::{ClipEditorMode, ClipEditorViewType};
 use melyth_action_values::video_editing::tracking::movie_clip::MovieClip;
 use melyth_action_values::video_editing::tracking::movie_clip::MovieClipId;
 use melyth_action_values::video_editing::tracking_tracker_movie_clip_object::TrackingObject;
@@ -14,7 +15,6 @@ use melyth_interface_draw::draw_list::PictureId;
 use melyth_operators::clip_graph_evaluation::{clip_dopesheet_layout, clip_graph_content, clip_solve_error_pixels};
 use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_operators::select_core::engine::engine_snapshot::{EngineSnapshot, ShownClipFrame};
-use melyth_action_values::video_editing::clip_editor_kinds::{ClipEditorMode, ClipEditorViewType};
 use melyth_video_editing_core::tracking_tracker_core::clip_editor_state::ClipMarkerDisplay;
 use melyth_video_editing_core::tracking_tracker_core::clip_graph_display::{ClipGraphDisplay, ClipGraphValueSource};
 use melyth_video_editing_core::tracking_tracker_core::dopesheet_channels::Coverage;
@@ -349,6 +349,17 @@ fn drawn_dopesheet(engine: &EngineSnapshot, clip: &MovieClip) -> ClipDopesheetCa
     ClipDopesheetCanvas { channels, coverage_bands, frame_range: [frames.0, frames.1], display }
 }
 
+fn shown_aspect(clip: &MovieClip) -> Option<[f32; 2]> {
+    let [across, up] = clip.display_aspect;
+    let height = up / across / clip.tracking.camera.pixel_aspect;
+
+    if !height.is_finite() || height <= 0.0 {
+        return None;
+    }
+
+    Some(if height > 1.0 { [1.0, height] } else { [1.0 / height, 1.0] })
+}
+
 pub fn clip_canvas_of(engine: &EngineSnapshot) -> (Option<ClipCanvas>, Option<ContentNotice>) {
     let Some(clip) = editors_clip(engine).cloned() else {
         return (None, Some(ContentNotice { title: None, body: "No movie clip is open.".to_owned() }));
@@ -379,6 +390,7 @@ pub fn clip_canvas_of(engine: &EngineSnapshot) -> (Option<ClipCanvas>, Option<Co
         picture,
         width_pixels,
         height_pixels,
+        display_aspect: shown_aspect(&clip),
         tracks,
         plane_tracks,
         cursor,
