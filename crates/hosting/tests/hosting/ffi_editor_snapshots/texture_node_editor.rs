@@ -47,7 +47,10 @@ fn brush_texture_with_nodes() -> (MelythEngine, NodeEditorPlace) {
     let mut melyth = MelythEngine::started(started_engine_host(0));
 
     assert!(
-        applied(&mut melyth, Action::Sculpt(SculptAction::NewBrushTexture { mask: Default::default() })),
+        applied(
+            &mut melyth,
+            Action::Sculpt(SculptAction::NewBrushTexture { mask: Default::default(), paint_mode: None })
+        ),
         "the New button adds a brush texture"
     );
 
@@ -104,7 +107,10 @@ fn each_texture_type_the_reference_resolves_nothing_for_says_so() {
         node_editor_snapshot(&*bare.engine.published_snapshot(), &brush).notice.as_deref(),
         Some(BRUSH_HAS_NO_TEXTURE)
     );
-    assert!(applied(&mut bare, Action::Sculpt(SculptAction::NewBrushTexture { mask: Default::default() })));
+    assert!(applied(
+        &mut bare,
+        Action::Sculpt(SculptAction::NewBrushTexture { mask: Default::default(), paint_mode: None })
+    ));
     assert_eq!(
         node_editor_snapshot(&*bare.engine.published_snapshot(), &brush).notice.as_deref(),
         Some(USE_NODES_IS_OFF)

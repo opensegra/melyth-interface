@@ -220,7 +220,7 @@ fn data_block_press(place: &NodeEditorPlace, operator: &NodeEditorOperator) -> N
             MeshDataAction::SetSceneWorld { world: None }.into()
         }
         NodeEditorOperator::NewDataBlock if place.kind == NodeEditorKind::TextureNodes => match place.texture_kind {
-            TextureTreeKind::Brush => SculptAction::NewBrushTexture { mask: None }.into(),
+            TextureTreeKind::Brush => SculptAction::NewBrushTexture { mask: None, paint_mode: None }.into(),
             TextureTreeKind::LineStyle => DataAction::NewLineStyleTexture.into(),
             TextureTreeKind::World => return failed(),
         },

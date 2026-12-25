@@ -33,7 +33,7 @@ fn the_image_editor_paint_panels_edit_the_image_brush_in_object_mode() {
     let mut engine = Engine::startup();
     let context = ActionContext { window: None, source: Source::User };
 
-    start_or_apply_action(&mut engine, context, Action::Paint(PaintAction::NewPalette))
+    start_or_apply_action(&mut engine, context, Action::Paint(PaintAction::NewPalette { paint_mode: None }))
         .unwrap_or_else(|error| panic!("the image brush takes a palette: {error}"));
 
     let content = image_paint_content_of(&*engine.published_snapshot());

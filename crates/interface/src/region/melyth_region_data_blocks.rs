@@ -97,8 +97,8 @@ pub fn data_block_operator_request(operation: &PressedOperation) -> Option<Actio
             SCENE_FAMILY => Some(Action::Data(DataAction::NewScene { kind: Default::default() })),
             VIEW_LAYER_FAMILY => Some(Action::Data(DataAction::AddViewLayer { kind: Default::default() })),
             ANNOTATION_FAMILY => Some(new_annotation_action(AnnotationSubject::Scene)),
-            PALETTE_FAMILY => Some(Action::Paint(PaintAction::NewPalette)),
-            PAINT_CURVE_FAMILY => Some(Action::Paint(PaintAction::NewPaintCurve)),
+            PALETTE_FAMILY => Some(Action::Paint(PaintAction::NewPalette { paint_mode: None })),
+            PAINT_CURVE_FAMILY => Some(Action::Paint(PaintAction::NewPaintCurve { paint_mode: None })),
             LINE_STYLE_FAMILY => Some(Action::Data(DataAction::NewFreestyleLineStyle)),
             LINE_STYLE_TEXTURE_FAMILY => Some(Action::Data(DataAction::NewLineStyleTexture)),
             _ => None,
@@ -110,8 +110,8 @@ pub fn data_block_operator_request(operation: &PressedOperation) -> Option<Actio
             Some(Action::ObjectData(ObjectDataAction::SetSlotMaterial { part: None, slot: None, material: None }))
         }
         WORLD_FAMILY => Some(Action::MeshData(MeshDataAction::SetSceneWorld { world: None })),
-        PALETTE_FAMILY => Some(Action::Paint(PaintAction::ChoosePalette { name: None })),
-        PAINT_CURVE_FAMILY => Some(Action::Paint(PaintAction::ChoosePaintCurve { name: None })),
+        PALETTE_FAMILY => Some(Action::Paint(PaintAction::ChoosePalette { name: None, paint_mode: None })),
+        PAINT_CURVE_FAMILY => Some(Action::Paint(PaintAction::ChoosePaintCurve { name: None, paint_mode: None })),
         ANNOTATION_FAMILY => Some(unlinked_annotation_action(AnnotationSubject::Scene)),
         SCENE_FAMILY => Some(Action::Data(DataAction::DeleteScene { scene: None })),
         VIEW_LAYER_FAMILY => Some(Action::Data(DataAction::RemoveViewLayer { index: None })),

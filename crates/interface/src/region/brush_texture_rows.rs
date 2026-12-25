@@ -80,7 +80,7 @@ pub fn brush_texture_operator_request(engine: &dyn SnapshotReads, operation: &Pr
             _ => return None,
         };
 
-        return Some(Action::Sculpt(SculptAction::NewBrushTexture { mask: Some(mask) }));
+        return Some(Action::Sculpt(SculptAction::NewBrushTexture { mask: Some(mask), paint_mode: None }));
     }
 
     assigned_texture(engine, &template_key_of(operation, ChoiceWord::Unlink)?, String::new())
