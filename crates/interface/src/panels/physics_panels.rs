@@ -1,3 +1,4 @@
+use crate::panels::action_template::with_action_rows;
 use crate::panels::panel_definition::PanelDefinition;
 use crate::panels::physics_layouts::physics_layout;
 use crate::panels::properties_content::{PhysicsCard, PropertiesContent};
@@ -47,7 +48,7 @@ fn card_panels(card: &PhysicsCard, index: usize, tab: &str, content: &Properties
             hides_header: false,
             shown_when: subpanel.condition.map(Condition::from),
             header: subpanel.header,
-            body: subpanel.body,
+            body: with_action_rows(subpanel.body, tab, content),
         });
     }
 

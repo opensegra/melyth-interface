@@ -8,7 +8,7 @@ linestyle	LINE_DATA	Line Style	arriving	1	wired	arriving
 linestyle_texture	TEXTURE	Texture	arriving	1	wired	arriving
 annotation	OUTLINER_DATA_GREASEPENCIL	Annotation	wired	0	wired	wired
 action	ACTION	Action	wired	1	wired	wired
-action_slot	ACTION_SLOT	Slot	arriving	0	wired	wired
+action_slot	ACTION_SLOT	Slot	wired	0	wired	wired
 texture	TEXTURE	Texture	arriving	1	arriving	arriving
 palette	COLOR	Palette	wired	0	wired	wired
 brush_texture	TEXTURE	Texture	wired	0	wired	wired

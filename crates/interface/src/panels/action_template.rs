@@ -1,5 +1,7 @@
 use melyth_action_values::operator_connection::choice::OperatorChoice;
 
+use crate::hit_path::pressed_operation::PressedOperation;
+use crate::operations::row_operation::PanelTemplate;
 use crate::panels::data_block_template::data_block_template;
 use crate::panels::panel_row::PanelRow;
 use crate::panels::properties_content::PropertiesContent;
@@ -11,9 +13,36 @@ pub fn action_row_key(family: &str, owner: &str) -> String {
     format!("{family}.{owner}")
 }
 
+pub fn tab_subject(tab_family: &str, subject: &str) -> String {
+    format!("{tab_family}.{subject}")
+}
+
+pub fn with_action_rows(rows: Vec<PanelRow>, tab_family: &str, content: &PropertiesContent) -> Vec<PanelRow> {
+    rows.into_iter()
+        .flat_map(|row| match row {
+            PanelRow::Operator {
+                operation: PressedOperation::Template { template: PanelTemplate::Action, choice },
+                enabled: true,
+                ..
+            } => action_template_rows(tab_family, &choice, content),
+            PanelRow::Row { children, aligned } => {
+                vec![PanelRow::Row { children: with_action_rows(children, tab_family, content), aligned }]
+            }
+            PanelRow::Column { children, aligned, heading } => {
+                vec![PanelRow::Column { children: with_action_rows(children, tab_family, content), aligned, heading }]
+            }
+            PanelRow::Shown { condition, children } => {
+                vec![PanelRow::Shown { condition, children: with_action_rows(children, tab_family, content) }]
+            }
+            other => vec![other],
+        })
+        .collect()
+}
+
 pub fn action_template_rows(tab_family: &str, choice: &OperatorChoice, content: &PropertiesContent) -> Vec<PanelRow> {
     let subject = choice.first_name().unwrap_or(tab_family);
-    let Some(owner) = content.animated_owner_of(subject) else { return Vec::new() };
+    let of_tab = content.animated_owner_of(&tab_subject(tab_family, subject));
+    let Some(owner) = of_tab.or_else(|| content.animated_owner_of(subject)) else { return Vec::new() };
 
     let action_key = action_row_key(ACTION_FAMILY, owner);
     let slot_key = action_row_key(ACTION_SLOT_FAMILY, owner);
@@ -74,6 +103,37 @@ mod tests {
         assert!(text.contains("action_block.7.use_fake_user"));
         assert!(text.contains("action_slot_block.7.1.name"));
         assert!(!text.contains("action_slot_block.7.1.use_fake_user"));
+    }
+
+    #[test]
+    fn a_node_tree_row_shows_the_tree_of_its_own_tab() {
+        let mut content = content_with(&[]);
+
+        content.animated_owners = vec![
+            ("world.node_tree".to_owned(), "node_tree.3".to_owned()),
+            ("material.node_tree".to_owned(), "node_tree.4".to_owned()),
+        ];
+
+        assert!(rows_text("world", "node_tree", &content).contains("template_id.action.node_tree.3"));
+        assert!(rows_text("material", "node_tree", &content).contains("template_id.action.node_tree.4"));
+        assert!(action_template_rows("data", &OperatorChoice::parse_choice("node_tree"), &content).is_empty());
+    }
+
+    #[test]
+    fn a_card_expands_the_action_row_inside_its_column() {
+        let row = PanelRow::Operator {
+            operation: PressedOperation::Template {
+                template: PanelTemplate::Action,
+                choice: OperatorChoice::parse_choice("shape_keys"),
+            },
+            label: String::new(),
+            icon: None,
+            enabled: true,
+        };
+        let column = PanelRow::Column { children: vec![row], aligned: true, heading: None };
+        let expanded = with_action_rows(vec![column], "particles", &content_with(&[]));
+
+        assert!(format!("{expanded:?}").contains("template_id.action.shape_keys.2"));
     }
 
     #[test]

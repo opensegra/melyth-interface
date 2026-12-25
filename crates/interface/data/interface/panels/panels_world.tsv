@@ -59,6 +59,6 @@ panel	world	WORLD_PT_animation	Animation		1	0
 node	body	0			label	World
 node	body	0			operator	template.action	Action		
 node	body	0			label	Shader Node Tree
-node	body	0			operator	template.action.node_tree	Action		#3151
+node	body	0			operator	template.action.node_tree	Action		
 panel	world	WORLD_PT_custom_props	Custom Properties		1	0		
 node	body	0			operator	wm.properties_add.world	New		
