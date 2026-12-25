@@ -2,9 +2,10 @@ use crate::media_editors::clip_header_operation::{
     ClipDopesheetDisplayChange, ClipGraphDisplayFlag, ClipHeaderOperation,
 };
 use crate::media_editors::media_widget_press::MediaWidgetPress;
-use melyth_foundation::names::variant_names::named_variant;
-use melyth_actions::operator_ids::Action;
+use melyth_action_values::video_editing::clip_editor_kinds::ClipEditorMode;
 use melyth_actions::actions_clip::clip_action::ClipAction;
+use melyth_actions::operator_ids::Action;
+use melyth_foundation::names::variant_names::named_variant;
 
 fn graph_display_action(flag: ClipGraphDisplayFlag, shown: bool) -> ClipAction {
     let wanted = |listed: ClipGraphDisplayFlag| (listed == flag).then_some(shown);
@@ -33,6 +34,11 @@ fn dopesheet_display_action(change: ClipDopesheetDisplayChange) -> ClipAction {
 
 pub fn clip_header_action(operation: ClipHeaderOperation) -> Action {
     let action = match operation {
+        ClipHeaderOperation::SetMode { masks } => {
+            let mode = if masks { ClipEditorMode::Mask } else { ClipEditorMode::Tracking };
+
+            ClipAction::ModeSet { mode: Some(mode) }
+        }
         ClipHeaderOperation::SetView(view) => ClipAction::ViewSet { view: named_variant(view.identifier()) },
         ClipHeaderOperation::SetGraphDisplay { flag, shown } => graph_display_action(flag, shown),
         ClipHeaderOperation::SetDopesheetDisplay(change) => dopesheet_display_action(change),

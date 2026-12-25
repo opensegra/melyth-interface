@@ -5,6 +5,7 @@ use melyth_interface::animation_editors::animation_editors_region::AnimationEdit
 use melyth_interface::animation_editors::animation_popover_kind::AnimationPopover;
 use melyth_interface::animation_editors::animation_sidebar_tab::AnimationSidebarTab;
 use melyth_interface::layout::region_frame::RegionType;
+use melyth_interface::media_editors::media_popover_kind::MediaPopover;
 use melyth_interface::node_editor::node_sidebar_tab::SidebarTab;
 use melyth_interface::popup::hosted_key::HostedKey;
 use melyth_interface::popup::popup_identity::PopupIdentity;
@@ -57,6 +58,18 @@ impl InterfaceSession {
         if let Some(popup) = ViewportPopup::every().find(|popup| popup.popup_id() == panel) {
             let view = shown_area.and_then(|shown| shown.bound_view);
             let spec = hosted_popover_spec(HostedKey::Viewport { view, popup }, anchor, bounds);
+
+            if self.popups.open(spec, &mut self.atlas).is_ok() {
+                self.pumped_hosted_popups();
+
+                return true;
+            }
+        }
+
+        if let Some(popover) = MediaPopover::of_panel(panel) {
+            let workspace = self.shown_workspace().unwrap_or_else(|| DEFAULT_WORKSPACE.to_owned());
+            let area_key = editor_area_key(&workspace, area.unwrap_or_default());
+            let spec = hosted_popover_spec(HostedKey::Media { popover, area_key }, anchor, bounds);
 
             if self.popups.open(spec, &mut self.atlas).is_ok() {
                 self.pumped_hosted_popups();

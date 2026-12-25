@@ -1,5 +1,6 @@
 use crate::media_editors::clip_canvas_snapshot::ClipEditorView;
 
+pub const CLIP_MODE_PREFIX: &str = "clip.mode_set:";
 pub const CLIP_VIEW_PREFIX: &str = "clip.view_set:";
 pub const CLIP_GRAPH_DISPLAY_PREFIX: &str = "clip.graph_display_set:";
 pub const CLIP_DOPESHEET_DISPLAY_PREFIX: &str = "clip.dopesheet_display_set:";
@@ -46,14 +47,20 @@ impl ClipDopesheetDisplayChange {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum ClipHeaderOperation {
+    SetMode { masks: bool },
     SetView(ClipEditorView),
     SetGraphDisplay { flag: ClipGraphDisplayFlag, shown: bool },
     SetDopesheetDisplay(ClipDopesheetDisplayChange),
 }
 
+pub const fn clip_mode_identifier(masks: bool) -> &'static str {
+    if masks { "MASK" } else { "TRACKING" }
+}
+
 impl ClipHeaderOperation {
     pub fn operator_id(self) -> String {
         match self {
+            ClipHeaderOperation::SetMode { masks } => format!("{CLIP_MODE_PREFIX}{}", clip_mode_identifier(masks)),
             ClipHeaderOperation::SetView(view) => format!("{CLIP_VIEW_PREFIX}{}", view.identifier()),
             ClipHeaderOperation::SetGraphDisplay { flag, shown } => {
                 format!("{CLIP_GRAPH_DISPLAY_PREFIX}{}:{shown}", flag.field())

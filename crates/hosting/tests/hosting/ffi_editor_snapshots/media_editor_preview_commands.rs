@@ -75,9 +75,12 @@ fn view_of(melyth: &MelythEngine) -> SequencerViewSettings {
 }
 
 fn header_menus(melyth: &mut MelythEngine) -> Vec<String> {
-    let Some(snapshot) =
-        media_editor_snapshot(&*melyth.engine.published_snapshot(), OtherEditor::Sequencer, ShownRegions::default())
-    else {
+    let Some(snapshot) = media_editor_snapshot(
+        &*melyth.engine.published_snapshot(),
+        OtherEditor::Sequencer,
+        ShownRegions::default(),
+        "Layout#1",
+    ) else {
         panic!("the sequencer has a snapshot")
     };
 

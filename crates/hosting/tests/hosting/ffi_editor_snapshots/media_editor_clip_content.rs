@@ -78,9 +78,12 @@ fn with_a_tracked_clip() -> MelythEngine {
 }
 
 fn shown_canvas(melyth: &mut MelythEngine) -> Option<ClipCanvas> {
-    let Some(snapshot) =
-        media_editor_snapshot(&*melyth.engine.published_snapshot(), OtherEditor::Clip, ShownRegions::default())
-    else {
+    let Some(snapshot) = media_editor_snapshot(
+        &*melyth.engine.published_snapshot(),
+        OtherEditor::Clip,
+        ShownRegions::default(),
+        "Layout#1",
+    ) else {
         panic!("the clip editor has a snapshot")
     };
 
@@ -174,9 +177,13 @@ fn the_graph_and_dope_sheet_views_draw_their_own_curves_and_no_clip_picture() {
 #[test]
 fn a_clip_whose_footage_will_not_decode_says_so_and_still_draws_its_tracks() {
     let mut melyth = with_a_tracked_clip();
-    let snapshot =
-        media_editor_snapshot(&*melyth.engine.published_snapshot(), OtherEditor::Clip, ShownRegions::default())
-            .expect("the clip editor has a snapshot");
+    let snapshot = media_editor_snapshot(
+        &*melyth.engine.published_snapshot(),
+        OtherEditor::Clip,
+        ShownRegions::default(),
+        "Layout#1",
+    )
+    .expect("the clip editor has a snapshot");
     let notice = snapshot.notice.clone().expect("a clip with no readable file says why");
 
     assert_eq!(notice.title.as_deref(), Some("Clip"));

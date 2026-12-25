@@ -1,5 +1,6 @@
 use std::collections::HashMap;
 
+use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::sequencer::strip::view::SequencerViewType;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_foundation::interface_theme::space_colours::SpaceKind;
@@ -20,11 +21,13 @@ use crate::viewport_chrome::chrome_command::ChromeMenu;
 
 use crate::media_editors::clip_canvas_snapshot::{ClipCanvas, ClipEditorView, DOPESHEET_SORT_METHODS};
 use crate::media_editors::clip_header_operation::{
-    ClipDopesheetDisplayChange, ClipGraphDisplayFlag, ClipHeaderOperation,
+    ClipDopesheetDisplayChange, ClipGraphDisplayFlag, ClipHeaderOperation, clip_mode_identifier,
 };
+use crate::media_editors::media_area_settings::MediaAreaFlag;
 use crate::media_editors::media_editor_operators::MediaEditorOperator;
-use crate::media_editors::media_editor_snapshot::{MediaContent, MediaEditor, MediaEditorSnapshot};
+use crate::media_editors::media_editor_snapshot::{MediaContent, MediaEditor, MediaEditorSnapshot, MediaHeaderShown};
 use crate::media_editors::media_painter::MediaPainter;
+use crate::media_editors::media_popover_kind::MediaPopover;
 use crate::media_editors::sequencer_preview_snapshot::SequencerViewShown;
 
 pub const CLIP_SPACE: &str = "clip_editor";
@@ -34,6 +37,15 @@ const VIEW_TYPE_PATH: &str = "SpaceSequenceEditor.view_type";
 const SNAP_PATH: &str = "ToolSettings.use_snap_sequencer";
 const CLIP_MODE_PATH: &str = "SpaceClipEditor.mode";
 const CLIP_VIEW_PATH: &str = "SpaceClipEditor.view";
+const CLIP_OVERLAYS_PATH: &str = "SpaceClipOverlay.show_overlays";
+const CLIP_TEMPLATE: &str = "template.ID.clip";
+const MASK_TEMPLATE: &str = "template.ID.mask";
+const SEQUENCER_OVERLAYS_PATH: &str = "SpaceSequenceEditor.show_overlays";
+const DISPLAY_MODE_PATH: &str = "SpaceSequenceEditor.display_mode";
+const PREVIEW_CHANNELS_PATH: &str = "SpaceSequenceEditor.preview_channels";
+const OVERLAY_ICON: &str = "OVERLAY";
+const OVERLAYS_TOOLTIP: &str = "Show Overlays: display overlays";
+const MASK_ICON: &str = "MOD_MASK";
 const SORT_METHOD_PATH: &str = "MovieTrackingDopesheet.sort_method";
 const POPOVER_PART: &str = "_PT_";
 const SNAP_ON_ICON: &str = "SNAP_ON";
@@ -58,11 +70,7 @@ static VIEW_TYPES: [ViewTypeEntry; 3] = [
     ),
 ];
 
-const ARRIVING_TEMPLATES: [(&str, &str, &str); 3] = [
-    ("template.ID.sequencer_scene", "New", "ADD"),
-    ("template.ID.clip", "Open", "FILE_FOLDER"),
-    ("template.ID.mask", "New", "ADD"),
-];
+const ARRIVING_TEMPLATES: [(&str, &str, &str); 1] = [("template.ID.sequencer_scene", "New", "ADD")];
 
 const GRAPH_DISPLAY_TOGGLES: [(ClipGraphDisplayFlag, &str, &str, &str); 5] = [
     (
@@ -92,6 +100,21 @@ const GRAPH_DISPLAY_TOGGLES: [(ClipGraphDisplayFlag, &str, &str, &str); 5] = [
     ),
 ];
 
+type ShownChoice = (&'static str, &'static str, &'static str);
+
+const DISPLAY_MODES: [ShownChoice; 5] = [
+    ("IMAGE", "Image Preview", "SEQ_PREVIEW"),
+    ("WAVEFORM", "Luma Waveform", "SEQ_LUMA_WAVEFORM"),
+    ("RGB_PARADE", "RGB Parade", "RENDERLAYERS"),
+    ("VECTOR_SCOPE", "Chroma Vectorscope", "SEQ_CHROMA_SCOPE"),
+    ("HISTOGRAM", "Histogram", "SEQ_HISTOGRAM"),
+];
+
+const PREVIEW_CHANNEL_CHOICES: [ShownChoice; 2] =
+    [("COLOR_ALPHA", "Color & Alpha", "IMAGE_RGB_ALPHA"), ("COLOR", "Color", "IMAGE_RGB")];
+
+const CLIP_MODES: [(bool, &str, &str); 2] = [(false, "Tracking", "ANIM_DATA"), (true, "Mask", "MOD_MASK")];
+
 type ShownValues = HashMap<String, ShownValue>;
 type BarOperations = HashMap<String, BarOperation>;
 
@@ -101,6 +124,7 @@ struct RecordedControl {
     icon: Option<String>,
     labelled: bool,
     popover: bool,
+    opens: Option<MediaPopover>,
 }
 
 fn flag(path: &str, on: bool) -> (String, ShownValue) {
@@ -137,6 +161,7 @@ fn template_control(control_id: &str) -> Option<RecordedControl> {
         icon: Some((*icon).to_owned()),
         labelled: true,
         popover: false,
+        opens: None,
     })
 }
 
@@ -154,6 +179,10 @@ fn operator_control(operation: &PressedOperation, label: &str, icon: Option<&str
             icon: icon.map(str::to_owned),
             labelled: false,
             popover: matches!(operation, PressedOperation::Popover { .. }),
+            opens: match operation {
+                PressedOperation::Popover { panel } => MediaPopover::of_panel(panel),
+                _ => None,
+            },
         }),
     }
 }
@@ -167,6 +196,7 @@ fn recorded_controls(rows: &[PanelRow]) -> Vec<RecordedControl> {
                 icon: icon.clone(),
                 labelled: label.is_empty() && icon.is_none(),
                 popover: false,
+                opens: None,
             }],
             PanelRow::Operator { operation, label, icon, .. } => {
                 operator_control(operation, label, icon.as_deref()).into_iter().collect()
@@ -174,6 +204,17 @@ fn recorded_controls(rows: &[PanelRow]) -> Vec<RecordedControl> {
             other => recorded_controls(other.child_rows()),
         })
         .collect()
+}
+
+fn popover_opener(control: &RecordedControl, popover: MediaPopover) -> BarOperation {
+    BarOperation::Pressed {
+        operation: PressedOperation::Popover { panel: popover.panel_id().to_owned() },
+        icon: control.icon.clone(),
+        tooltip: control.title.clone(),
+        look: Some(RowLook::PLAIN.menu()),
+        label: None,
+        enabled: true,
+    }
 }
 
 fn arriving(control: &RecordedControl, arrives: &str) -> BarOperation {
@@ -196,7 +237,10 @@ fn with_arrivals(space: &str, mut operations: BarOperations, arrives: &str) -> B
     let recorded = header_bar(space, HEADER_REGION).map(|bar| recorded_controls(&bar.body)).unwrap_or_default();
 
     for control in &recorded {
-        operations.entry(control.key.clone()).or_insert_with(|| arriving(control, arrives));
+        operations.entry(control.key.clone()).or_insert_with(|| match control.opens {
+            Some(popover) => popover_opener(control, popover),
+            None => arriving(control, arrives),
+        });
     }
 
     operations
@@ -273,8 +317,23 @@ fn sequencer_read(snapshot: &MediaEditorSnapshot, shows_menus: bool) -> ShownVal
         flag("Scene.tool_settings", true),
         flag("ToolSettings.sequencer_tool_settings", true),
         flag("SpaceSequenceEditor.show_gizmo", true),
-        flag("SpaceSequenceEditor.show_overlays", true),
+        flag("SpaceSequenceEditor.show_overlays", header.shows_overlays),
     ])
+}
+
+fn named_choices(
+    menu: &str,
+    (choices, shown): (&[ShownChoice], &str),
+    tooltip: &str,
+    press: impl Fn(&'static str) -> MediaEditorOperator,
+) -> BarOperation {
+    let current = choices.iter().find(|(identifier, ..)| *identifier == shown);
+    let offered = choices
+        .iter()
+        .map(|(identifier, label, icon)| choice_of(identifier, label, Some(icon), media_press(press(*identifier))))
+        .collect();
+
+    choices_opener(menu, ("", current.map(|(_, _, icon)| *icon)), tooltip, offered)
 }
 
 fn sequencer_operations(snapshot: &MediaEditorSnapshot) -> BarOperations {
@@ -297,6 +356,33 @@ fn sequencer_operations(snapshot: &MediaEditorSnapshot) -> BarOperations {
             SNAP_PATH.to_owned(),
             toggle(media_press(MediaEditorOperator::ToggleSnapSequencer), snap_icon, "Use Snapping", snaps),
         ),
+        (
+            DISPLAY_MODE_PATH.to_owned(),
+            named_choices(
+                "display_mode",
+                (&DISPLAY_MODES, snapshot.header.display_mode),
+                "Display Mode: view mode to use for displaying sequencer output",
+                |mode| MediaEditorOperator::SetDisplayMode { mode },
+            ),
+        ),
+        (
+            PREVIEW_CHANNELS_PATH.to_owned(),
+            named_choices(
+                "preview_channels",
+                (&PREVIEW_CHANNEL_CHOICES, snapshot.header.preview_channels),
+                "Display Channels: channels of the preview to display",
+                |channels| MediaEditorOperator::SetPreviewChannels { channels },
+            ),
+        ),
+        (
+            SEQUENCER_OVERLAYS_PATH.to_owned(),
+            toggle(
+                media_press(MediaEditorOperator::ShowSequencerOverlays { shown: !snapshot.header.shows_overlays }),
+                OVERLAY_ICON,
+                OVERLAYS_TOOLTIP,
+                snapshot.header.shows_overlays,
+            ),
+        ),
     ])
 }
 
@@ -314,7 +400,7 @@ fn solve_error_of(snapshot: &MediaEditorSnapshot) -> Option<f32> {
 fn clip_read(snapshot: &MediaEditorSnapshot, shows_menus: bool) -> ShownValues {
     let header = &snapshot.header;
     let view = header.clip_view.identifier();
-    let mode = if header.masks_the_clip { "MASK" } else { "TRACKING" };
+    let mode = clip_mode_identifier(header.masks_the_clip);
     let solve_error = solve_error_of(snapshot);
     let shows_a_clip = clip_canvas_of(&snapshot.content).is_some();
     let mut read = HashMap::from([
@@ -327,6 +413,7 @@ fn clip_read(snapshot: &MediaEditorSnapshot, shows_menus: bool) -> ShownValues {
         flag("MovieTrackingReconstruction.is_valid", solve_error.is_some()),
         flag("ToolSettings.use_proportional_edit_mask", false),
         flag("SpaceClipEditor.show_gizmo", true),
+        flag(CLIP_OVERLAYS_PATH, header.shows_overlays),
     ]);
 
     if let Some(error_pixels) = solve_error {
@@ -411,10 +498,55 @@ fn dopesheet_controls(canvas: &ClipCanvas) -> BarOperations {
     ])
 }
 
+fn clip_mode_opener(masks_the_clip: bool) -> BarOperation {
+    let (_, title, icon) = CLIP_MODES[usize::from(masks_the_clip)];
+    let modes = CLIP_MODES
+        .iter()
+        .map(|(masks, label, icon)| {
+            let operation = clip_press(ClipHeaderOperation::SetMode { masks: *masks });
+
+            choice_of(clip_mode_identifier(*masks), label, Some(icon), operation)
+        })
+        .collect();
+
+    choices_opener("clip_mode", (title, Some(icon)), "Mode: editing context being displayed", modes)
+}
+
+fn labelled_button(operation: PressedOperation, icon: &str, (label, tooltip): (&str, &str)) -> BarOperation {
+    BarOperation::Pressed {
+        operation,
+        icon: Some(icon.to_owned()),
+        tooltip: tooltip.to_owned(),
+        look: None,
+        label: Some(label.to_owned()),
+        enabled: true,
+    }
+}
+
+fn mask_controls(header: &MediaHeaderShown) -> BarOperation {
+    let new = labelled_button(media_press(MediaEditorOperator::NewMask), "ADD", ("New", "New Mask: create a new mask"));
+    if header.masks.is_empty() {
+        return new;
+    }
+
+    let edited = header.masks.iter().find(|(id, _)| Some(*id) == header.active_mask);
+    let offered = header
+        .masks
+        .iter()
+        .map(|(id, name)| {
+            let operation = media_press(MediaEditorOperator::EditMask { mask: *id });
+
+            choice_of(&id.to_string(), name, Some(MASK_ICON), operation)
+        })
+        .collect();
+    let shown = (edited.map_or("", |(_, name)| name.as_str()), Some(MASK_ICON));
+
+    BarOperation::Each { operations: vec![choices_opener("mask", shown, "Mask displayed and edited", offered), new] }
+}
+
 fn clip_operations(snapshot: &MediaEditorSnapshot) -> BarOperations {
     let header = &snapshot.header;
     let view = header.clip_view;
-    let mode = if header.masks_the_clip { "Mask" } else { "Tracking" };
     let views = ClipEditorView::EVERY
         .iter()
         .map(|shown| {
@@ -426,15 +558,25 @@ fn clip_operations(snapshot: &MediaEditorSnapshot) -> BarOperations {
             )
         })
         .collect();
-    let mode_control = RecordedControl {
-        key: CLIP_MODE_PATH.to_owned(),
-        title: mode.to_owned(),
-        icon: None,
-        labelled: true,
-        popover: false,
-    };
+    let open_clip = labelled_button(
+        PressedOperation::of_operator(OperatorId::CLIP_OPEN),
+        "FILE_FOLDER",
+        ("Open", "Open Clip: load a sequence of frames or a movie file"),
+    );
+    let overlays = toggle(
+        media_press(MediaEditorOperator::SetAreaFlag {
+            flag: MediaAreaFlag::ClipOverlays,
+            shown: !header.shows_overlays,
+        }),
+        OVERLAY_ICON,
+        OVERLAYS_TOOLTIP,
+        header.shows_overlays,
+    );
     let mut operations = HashMap::from([
-        (CLIP_MODE_PATH.to_owned(), arriving(&mode_control, &header.arrives)),
+        (CLIP_MODE_PATH.to_owned(), clip_mode_opener(header.masks_the_clip)),
+        (CLIP_TEMPLATE.to_owned(), open_clip),
+        (MASK_TEMPLATE.to_owned(), mask_controls(header)),
+        (CLIP_OVERLAYS_PATH.to_owned(), overlays),
         (
             CLIP_VIEW_PATH.to_owned(),
             choices_opener("clip_view", (view.title(), Some(view.icon())), "View: type of the clip editor view", views),

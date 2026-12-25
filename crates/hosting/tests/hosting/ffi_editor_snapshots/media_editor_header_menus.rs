@@ -1,4 +1,3 @@
-use melyth_application::engine_connection::connect_application_engine;
 use melyth_action_values::document::command::kinds::Command;
 use melyth_action_values::sequencer::strip::sequence_editor::SequenceEditor;
 use melyth_action_values::video_editing::clip_editor_kinds::ClipEditorMode;
@@ -6,6 +5,7 @@ use melyth_action_values::video_editing::tracking::movie_clip::MovieClip;
 use melyth_action_values::video_editing::tracking::movie_clip::MovieClipId;
 use melyth_action_values::video_editing::tracking::movie_clip::MovieClipsEdit;
 use melyth_action_values::video_editing::tracking::movie_clip::SceneActiveClipEdit;
+use melyth_application::engine_connection::connect_application_engine;
 use melyth_document_tools::history::execute::Source;
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
 use melyth_interface::media_editors::media_editor_snapshot::ShownRegions;
@@ -16,7 +16,7 @@ use melyth_operators::select_core::engine::engine_core::Engine;
 use melyth_screen_values::screen_layout::other_editor::OtherEditor;
 
 fn menu_titles(engine: &mut Engine, editor: OtherEditor) -> Vec<String> {
-    media_editor_snapshot(&*engine.published_snapshot(), editor, ShownRegions::default())
+    media_editor_snapshot(&*engine.published_snapshot(), editor, ShownRegions::default(), "Layout#1")
         .map(|snapshot| menu_titles_of(&header_rows(&snapshot, true)))
         .unwrap_or_default()
 }

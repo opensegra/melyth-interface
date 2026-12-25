@@ -1,14 +1,18 @@
 use crate::ffi_editor_snapshots::melyth_animation_editors_commands::apply_animation_editors_property;
+use crate::ffi_editor_snapshots::melyth_media_editors_snapshot::store_media_area_settings;
 use crate::ffi_host::melyth_engine::MelythEngine;
 use crate::ffi_viewport_chrome::melyth_viewport_chrome_snapshot::{
     applied_pressed_in_chrome, viewport_chrome_snapshot, viewport_chrome_snapshot_in_view,
 };
 use crate::interface_region_content::property_apply::apply_property;
+use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface::animation_editors::animation_popover::AnimationPopoverRegion;
 use melyth_interface::animation_editors::animation_snapshot::{FrameRange, SnapshotRequest};
 use melyth_interface::animation_editors::melyth_animation_editors_snapshot::animation_editors_snapshot;
 use melyth_interface::glyph_atlas::GlyphAtlas;
 use melyth_interface::hit_path::region_event::{RegionCommand, RegionEvent};
+use melyth_interface::media_editors::media_area_settings::changed_area_row;
+use melyth_interface::media_editors::media_popover_region::{MediaPopoverRegion, media_popover_shown};
 use melyth_interface::popup::hosted_key::HostedKey;
 use melyth_interface::popup::hosted_region::{choice_menu_of, operation_menu_of};
 use melyth_interface::popup::popup_reply::{PopupId, StackReply};
@@ -16,7 +20,7 @@ use melyth_interface::popup::popup_stack::PopupStack;
 use melyth_interface::screen::melyth_popup_hosted::{
     POPOVER_SAMPLE_COUNT, PickerRequest, icon_grid_cells, supply_hosted,
 };
-use melyth_interface::view_state::hosted_popover::{AnimationHost, HostedPopover, ViewportHost};
+use melyth_interface::view_state::hosted_popover::{AnimationHost, HostedPopover, MediaHost, ViewportHost};
 use melyth_interface::viewport_chrome::viewport_chrome_snapshot::ViewportChromeSnapshot;
 use melyth_interface::viewport_chrome::viewport_popover_region::ViewportPopoverRegion;
 use std::collections::BTreeMap;
@@ -37,6 +41,10 @@ fn adopt_animation_snapshot(melyth: &mut MelythEngine, host: &mut AnimationHost)
     );
 
     host.region.adopt(snapshot);
+}
+
+fn adopt_media_values(melyth: &mut MelythEngine, host: &mut MediaHost) {
+    host.region.adopt(media_popover_shown(&*melyth.engine.published_snapshot(), host.popover, &host.area_key));
 }
 
 pub fn hosted_popover_of(melyth: &mut MelythEngine, key: &HostedKey) -> Option<HostedPopover> {
@@ -60,6 +68,14 @@ pub fn hosted_popover_of(melyth: &mut MelythEngine, key: &HostedKey) -> Option<H
             }
 
             Some(HostedPopover::Animation(Box::new(host)))
+        }
+        HostedKey::Media { popover, area_key } => {
+            let popover = *popover;
+            let mut host = MediaHost { region: MediaPopoverRegion::new(popover), popover, area_key: area_key.clone() };
+
+            adopt_media_values(melyth, &mut host);
+
+            Some(HostedPopover::Media(Box::new(host)))
         }
         HostedKey::Splash => None,
     }
@@ -124,6 +140,7 @@ fn deliver_events(
     match popover {
         HostedPopover::Viewport(host) => deliver_viewport_events(melyth, host.as_mut(), id, events, requests),
         HostedPopover::Animation(host) => deliver_animation_events(melyth, host.as_mut(), id, events, requests),
+        HostedPopover::Media(host) => deliver_media_events(melyth, host.as_mut(), id, events, requests),
     }
 }
 
@@ -210,6 +227,49 @@ fn deliver_animation_events(
     if changed {
         melyth.note_unpublished_change();
         adopt_animation_snapshot(melyth, host);
+    }
+
+    changed
+}
+
+fn applied_media_setting(
+    melyth: &mut MelythEngine,
+    host: &MediaHost,
+    path: &str,
+    (shown, gesture): (&ShownValue, Option<u64>),
+) -> bool {
+    match changed_area_row(&host.area_key, path, shown) {
+        Some(changed) => store_media_area_settings(melyth, changed),
+        None => apply_property(melyth, path, shown, gesture),
+    }
+}
+
+fn deliver_media_events(
+    melyth: &mut MelythEngine,
+    host: &mut MediaHost,
+    id: PopupId,
+    events: Vec<RegionEvent>,
+    requests: &mut Vec<PickerRequest>,
+) -> bool {
+    let mut changed = false;
+
+    for event in events {
+        for command in host.region.respond(&event).commands {
+            match command {
+                RegionCommand::SetProperty { field: path, value: shown, gesture } => {
+                    changed |= applied_media_setting(melyth, host, &path, (&shown, gesture));
+                }
+                RegionCommand::OpenMenu { control_id, options, below } => {
+                    requests.push(PickerRequest::Choices { owner: id, control_id, options, below });
+                }
+                _ => {}
+            }
+        }
+    }
+
+    if changed {
+        melyth.note_unpublished_change();
+        adopt_media_values(melyth, host);
     }
 
     changed
