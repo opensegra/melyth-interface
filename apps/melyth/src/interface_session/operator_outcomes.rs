@@ -28,6 +28,7 @@ impl InterfaceSession {
             .or_else(|| self.ran_repeat_operator(operation))
             .or_else(|| self.ran_window_operator(operation))
             .or_else(|| self.ran_batch_rename(operation))
+            .or_else(|| self.ran_menu_search(operation))
     }
 
     pub fn run_operator(&mut self, operation: &PressedOperation) -> bool {

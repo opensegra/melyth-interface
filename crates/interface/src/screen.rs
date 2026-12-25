@@ -30,6 +30,7 @@ pub mod melyth_screen_refresh;
 pub mod melyth_screen_tool_keys;
 pub mod melyth_screen_tree;
 pub mod menu_hover_switch;
+pub mod menu_search;
 pub mod notice_region;
 pub mod operator_enum_menu;
 pub mod operator_enum_menu_rows;
