@@ -5,7 +5,7 @@ use std::time::Instant;
 
 use melyth_screen_values::l16_ui_tools::L16ViewportToolsViewState;
 
-use melyth_engine_session::l16_tool_reads::{SimilarMatchMarker, SurfaceFindingMarker};
+use melyth_engine_session::l16_tool_reads::{CutAwaySource, SimilarMatchMarker, SurfaceFindingMarker};
 use melyth_screen_values::pattern_editor_view::PatternPointGrab;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -32,13 +32,6 @@ pub struct L16ToolsHostState {
     pub version_change_regions: Vec<([f32; 3], [f32; 3])>,
     pub cut_away_segments: Vec<[[f32; 3]; 2]>,
     pub cut_away_source: Option<CutAwaySource>,
-}
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct CutAwaySource {
-    pub part: PartId,
-    pub surface_key: u64,
-    pub tetrahedra: usize,
 }
 
 #[derive(Clone, Debug, PartialEq)]

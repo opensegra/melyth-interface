@@ -10,8 +10,6 @@ use melyth_interface::view_state::melyth_screen_hosts::{AreaKey, ScreenHosts};
 use melyth_interface::viewport_chrome::chrome_command::{ChromeCommand, GesturePhase};
 use melyth_interface::viewport_chrome::viewport_chrome_region::ViewportChromeRegion;
 use melyth_actions::operator_ids::Action;
-use melyth_operators::animation_panel_host::animation_panel_rows;
-use melyth_operators::effort_dial_steps::effort_step_action;
 use melyth_screen::l16_ui_tools_intents::{
     drawn_pose_frame_points, place_pose_frame_joint, pose_frame_joint_under, select_l16_viewport_tool,
     show_solved_pose_frame, show_two_suns_warning,
@@ -23,7 +21,9 @@ use crate::ffi_host::melyth_engine::MelythEngine;
 use crate::ffi_screen::file_select_actions::asked_file_select_of;
 use crate::ffi_viewport_chrome::l16_animation_row_values::l16_animation_row_request;
 use crate::ffi_viewport_chrome::l16_cut_away::{cut_away_is_stale, hidden_cut_away, projected_cut_away_lines};
-use crate::ffi_viewport_chrome::l16_form_commands::{applied_l16_form, draw_tool_stroke, refresh_pattern_editor};
+use crate::ffi_viewport_chrome::l16_form_commands::{
+    applied_l16_form, draw_tool_stroke, read_doodle_motions, refresh_pattern_editor,
+};
 use crate::ffi_viewport_chrome::l16_prop_drag::{PropDragGesture, drag_prop};
 use crate::ffi_viewport_chrome::l16_version_changes::projected_version_change_boxes;
 use crate::ffi_viewport_chrome::melyth_viewport_chrome_snapshot::melyth_viewport_guides_glue::started_readable_view_turn;
@@ -32,7 +32,7 @@ use crate::ffi_viewport_chrome::motion_clip_actions::{motion_clip_apply_action, 
 use crate::ffi_viewport_chrome::surface_navigation::{angle_pick_started, angle_picked_camera, glided_camera};
 use crate::ffi_viewport_chrome::tool_row_actions::{
     SURFACE_THRESHOLD_HIGHEST_MM, SURFACE_THRESHOLD_LOWEST_MM, SURFACE_THRESHOLD_STEP_MM, animation_check_action,
-    loft_step_action,
+    effort_step_action, loft_step_action,
 };
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
@@ -134,7 +134,7 @@ pub fn refreshed_l16_view(
 
         show_two_suns_warning(&mut state.view, warning);
         state.view.motion_clips = melyth.engine.motion_clip_rows();
-        state.view.animation_rows = animation_panel_rows(snapshot.as_ref());
+        state.view.animation_rows = melyth.engine.animation_panel_rows();
         state.view.effort_action_name = melyth.engine.active_action_name();
         state.view.form_action_names = facts.action_names;
         state.view.recorded_motion_names = facts.recorded_motion_names;
@@ -523,9 +523,7 @@ pub fn applied_l16_tool_command(
             state.view.animation_panel_open = !state.view.animation_panel_open;
 
             if state.view.animation_panel_open {
-                let snapshot = melyth.engine.published_snapshot();
-
-                state.view.animation_rows = animation_panel_rows(snapshot.as_ref());
+                state.view.animation_rows = melyth.engine.animation_panel_rows();
                 state.view.effort_action_name = melyth.engine.active_action_name();
             }
 
@@ -547,6 +545,10 @@ pub fn applied_l16_tool_command(
             }
 
             draw_tool_stroke(state, *phase, [*x_points, *y_points]);
+
+            if *phase == GesturePhase::End {
+                read_doodle_motions(melyth, state);
+            }
 
             false
         }

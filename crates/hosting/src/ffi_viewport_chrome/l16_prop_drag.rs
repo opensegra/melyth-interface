@@ -6,7 +6,6 @@ use melyth_interface::view_state::l16_tools_host_state::{L16ToolsHostState, Prop
 use melyth_interface::viewport_chrome::chrome_command::GesturePhase;
 use melyth_actions::operator_ids::Action;
 use melyth_engine_session::view_projection::ViewProjection;
-use melyth_operators::prop_support_drag::ground_point_under;
 
 use crate::ffi_host::melyth_engine::MelythEngine;
 use crate::ffi_viewport_chrome::melyth_viewport_chrome_snapshot::melyth_viewport_panels_glue::apply_chrome_action;
@@ -24,8 +23,13 @@ pub struct PropDragGesture {
     pub held_shift: bool,
 }
 
-fn ground_point_at(view: &PropDragView, point: [f32; 2], height_metres: f32) -> Option<Vec3> {
-    ground_point_under(&view.projection, Vec2::from(point) * view.pixels_per_point, height_metres)
+fn ground_point_at(
+    melyth: &MelythEngine,
+    view: &PropDragView,
+    point: [f32; 2],
+    height_metres: f32,
+) -> Option<Vec3> {
+    melyth.engine.ground_point_under(&view.projection, Vec2::from(point) * view.pixels_per_point, height_metres)
 }
 
 fn shown_drag_markers(melyth: &mut MelythEngine, state: &mut L16ToolsHostState, view: &PropDragView) {
@@ -54,7 +58,7 @@ fn began_prop_drag(melyth: &mut MelythEngine, view: &PropDragView, point: [f32; 
     let subject = melyth.engine.project().selection().active?;
     let carried = melyth.engine.carried_parts(subject);
     let height_metres = melyth.engine.published_snapshot().evaluated_outputs.solved_facts.world_matrix(subject)?.w_axis.y;
-    let start = ground_point_at(view, point, height_metres)?;
+    let start = ground_point_at(melyth, view, point, height_metres)?;
 
     Some(PropDragGrab {
         subject,
@@ -87,7 +91,7 @@ pub fn dragged_prop(
 
     let Some(mut grab) = state.prop_drag.take() else { return false };
 
-    if let Some(now) = ground_point_at(view, gesture.point, grab.height_metres) {
+    if let Some(now) = ground_point_at(melyth, view, gesture.point, grab.height_metres) {
         grab.now_world = now.to_array();
     }
 
