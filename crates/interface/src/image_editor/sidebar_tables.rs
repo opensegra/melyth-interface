@@ -506,7 +506,7 @@ fn template_rows(poll: ImageSidebarPanel, template: PanelTemplate, facts: &Sideb
     let rows = match (poll, template) {
         (ImageSidebarPanel::ActiveTool, PanelTemplate::Icon) => active_tool_template_rows(facts),
         (ImageSidebarPanel::ImageProperties, PanelTemplate::Image) => image_template_rows(facts.snapshot),
-        (ImageSidebarPanel::Metadata, PanelTemplate::Metadata) => return metadata_rows(facts),
+        (ImageSidebarPanel::Metadata, PanelTemplate::Metadata) => metadata_rows(facts),
         (ImageSidebarPanel::UvVertex, PanelTemplate::UvVertex) => uv_vertex_rows(facts),
         (ImageSidebarPanel::Histogram, PanelTemplate::Histogram) => histogram_rows(facts),
         (ImageSidebarPanel::SampleLine, PanelTemplate::Histogram) => sample_line_histogram_rows(facts),

@@ -85,6 +85,7 @@ pub fn template_widget_nodes(site: &TemplateSite<'_>, content: &PropertiesConten
                 enabled: true,
             }])
         }
+        PanelTemplate::Metadata => Some(metadata_nodes(&content.picture_metadata)),
         PanelTemplate::TextureUser => Some(texture_user_nodes(content)),
         PanelTemplate::PhysicsButtons => physics_add_grid(content),
         PanelTemplate::RigidBodyWorld => rigid_body_world_button(content),
@@ -97,6 +98,15 @@ pub fn template_widget_nodes(site: &TemplateSite<'_>, content: &PropertiesConten
         }
         _ => None,
     }
+}
+
+fn metadata_nodes(fields: &[(String, String)]) -> Vec<PanelRow> {
+    let labelled = |text: &String| PanelRow::Label { text: text.clone(), icon: None };
+
+    fields
+        .iter()
+        .map(|(name, text)| PanelRow::Row { children: vec![labelled(name), labelled(text)], aligned: false })
+        .collect()
 }
 
 fn computed_label_of(
@@ -222,6 +232,23 @@ mod tests {
             Some("size")
         );
         assert_eq!(curve_key_of(&site(PanelTemplate::CurveMapping, "VIEW3D_PT_tools_brush_settings", None)), None);
+    }
+
+    #[test]
+    fn the_metadata_template_lists_one_row_per_field_with_its_name_and_text() {
+        let content = PropertiesContent {
+            picture_metadata: vec![
+                ("Frame".to_owned(), "001".to_owned()),
+                ("Hostname".to_owned(), "studio".to_owned()),
+            ],
+            ..PropertiesContent::default()
+        };
+        let label = |text: &str| PanelRow::Label { text: text.to_owned(), icon: None };
+        let row = |name: &str, text: &str| PanelRow::Row { children: vec![label(name), label(text)], aligned: false };
+        let site = site(PanelTemplate::Metadata, "CLIP_PT_metadata", None);
+
+        assert_eq!(template_widget_nodes(&site, &content), Some(vec![row("Frame", "001"), row("Hostname", "studio")]));
+        assert_eq!(template_widget_nodes(&site, &PropertiesContent::default()), Some(Vec::new()));
     }
 
     #[test]
