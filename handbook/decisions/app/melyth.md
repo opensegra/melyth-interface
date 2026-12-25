@@ -12537,3 +12537,11 @@ Each recorded row now reads as one step of a closed list, and the step runs the 
 
 There is no general setter that takes a property path. A path can name anything in the file, and the engine already has
 typed property steps for the ones that belong to it. A setter row outside the list stays unrouted.
+
+## D-22416 · A tool row or key switches to the tool it names
+**Where:** crates/interface/src/screen/tool_rows.rs, apps/melyth/src/interface_session/tool_rows.rs
+
+2026-12-25. Rows such as Add > Cube's interactive tools, and every tool key, name a tool by its recorded identity. The
+identity is looked up among the tools the pointer's editor shows now, so a key for a tool the mode does not have does
+nothing. A cycling key picks its own tool first, and moves to the next tool of that group only when one of the group is
+already active. Rows that set the fallback tool stay unrouted: the interface keeps no fallback tool yet.
