@@ -28,18 +28,18 @@ melyth-engine-view.workspace = true
 melyth-foundation.workspace = true
 melyth-interface-draw.workspace = true
 melyth-interface.workspace = true
-melyth-io-formats.workspace = true
 melyth-operators.workspace = true
 melyth-render.workspace = true
 melyth-render-core.workspace = true
 melyth-screen.workspace = true
 melyth-screen-values.workspace = true
-melyth-video-editing-core.workspace = true
 glam.workspace = true
 serde.workspace = true
 thiserror.workspace = true
 
 [dev-dependencies]
+melyth-video-editing-core.workspace = true
+melyth-io-formats.workspace = true
 melyth-json-edge.workspace = true
 melyth-scripting-core.workspace = true
 melyth-actions-core.workspace = true

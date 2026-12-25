@@ -29,7 +29,6 @@ melyth-grease-pencil-core.workspace = true
 melyth-imaging.workspace = true
 melyth-render.workspace = true
 melyth-render-core.workspace = true
-melyth-document-tools.workspace = true
 melyth-nodes.workspace = true
 melyth-operators.workspace = true
 melyth-screen-values.workspace = true
@@ -46,6 +45,7 @@ ttf-parser.workspace = true
 wgpu.workspace = true
 
 [dev-dependencies]
+melyth-document-tools.workspace = true
 melyth-io-formats.workspace = true
 melyth-io-core.workspace = true
 melyth-json-edge.workspace = true

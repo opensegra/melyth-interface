@@ -1101,7 +1101,6 @@ dependencies = [
  "melyth-actions",
  "melyth-application",
  "melyth-control",
- "melyth-engine",
  "melyth-engine-library",
  "melyth-engine-rpc",
  "melyth-engine-session",

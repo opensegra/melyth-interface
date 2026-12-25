@@ -1,6 +1,6 @@
 use std::collections::BTreeMap;
 
-use melyth_hosting::animation_player::rendered_playback::PlayerFootage;
+use melyth_engine_session::animation_playback::PlayerFootage;
 use melyth_interface::view_state::screen_entry::ScreenEntry;
 
 use super::icon_supply::SuppliedIcons;
