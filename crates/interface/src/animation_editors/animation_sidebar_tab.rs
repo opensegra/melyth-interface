@@ -9,12 +9,22 @@ pub enum AnimationSidebarTab {
     EditedAction,
     Strip,
     Modifiers,
+    Action,
+    ShapeKey,
     View,
 }
 
 impl AnimationSidebarTab {
-    pub const ALL: [AnimationSidebarTab; 6] =
-        [Self::FCurve, Self::Drivers, Self::EditedAction, Self::Strip, Self::Modifiers, Self::View];
+    pub const ALL: [AnimationSidebarTab; 8] = [
+        Self::FCurve,
+        Self::Drivers,
+        Self::EditedAction,
+        Self::Strip,
+        Self::Modifiers,
+        Self::Action,
+        Self::ShapeKey,
+        Self::View,
+    ];
 
     pub fn title(self) -> &'static str {
         match self {
@@ -23,6 +33,8 @@ impl AnimationSidebarTab {
             Self::EditedAction => "Edited Action",
             Self::Strip => "Strip",
             Self::Modifiers => "Modifiers",
+            Self::Action => "Action",
+            Self::ShapeKey => "Shape Key",
             Self::View => "View",
         }
     }
@@ -39,12 +51,12 @@ impl AnimationSidebarTab {
         control_id.strip_prefix(TAB_CONTROL_PREFIX).and_then(Self::of_title)
     }
 
-    pub fn opening_tab_of(editor: AnimationEditorKind) -> Option<Self> {
+    pub fn opening_tab_of(editor: AnimationEditorKind) -> Self {
         match editor {
-            AnimationEditorKind::Graph => Some(Self::FCurve),
-            AnimationEditorKind::Drivers => Some(Self::Drivers),
-            AnimationEditorKind::NonlinearAnimation => Some(Self::Strip),
-            AnimationEditorKind::DopeSheet => None,
+            AnimationEditorKind::Graph => Self::FCurve,
+            AnimationEditorKind::Drivers => Self::Drivers,
+            AnimationEditorKind::NonlinearAnimation => Self::Strip,
+            AnimationEditorKind::DopeSheet => Self::Action,
         }
     }
 }
@@ -63,16 +75,14 @@ mod tests {
     }
 
     #[test]
-    fn every_editor_but_the_dope_sheet_opens_on_a_tab() {
-        assert_eq!(AnimationSidebarTab::opening_tab_of(AnimationEditorKind::Graph), Some(AnimationSidebarTab::FCurve));
-        assert_eq!(
-            AnimationSidebarTab::opening_tab_of(AnimationEditorKind::Drivers),
-            Some(AnimationSidebarTab::Drivers)
-        );
-        assert_eq!(
-            AnimationSidebarTab::opening_tab_of(AnimationEditorKind::NonlinearAnimation),
-            Some(AnimationSidebarTab::Strip)
-        );
-        assert_eq!(AnimationSidebarTab::opening_tab_of(AnimationEditorKind::DopeSheet), None);
+    fn every_editor_opens_on_its_own_tab() {
+        for (editor, tab) in [
+            (AnimationEditorKind::Graph, AnimationSidebarTab::FCurve),
+            (AnimationEditorKind::Drivers, AnimationSidebarTab::Drivers),
+            (AnimationEditorKind::NonlinearAnimation, AnimationSidebarTab::Strip),
+            (AnimationEditorKind::DopeSheet, AnimationSidebarTab::Action),
+        ] {
+            assert_eq!(AnimationSidebarTab::opening_tab_of(editor), tab);
+        }
     }
 }

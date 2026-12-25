@@ -11,13 +11,16 @@ use crate::animation_editors::animation_editor_paths::{
     ANIM_DATA_BLEND, ANIM_DATA_EXTEND, ANIM_DATA_INFLUENCE, ASSIGNED_ACTION, CURVE_COLOUR_MODE, CURVE_INDEX,
     CURVE_PATH, CURVE_SMOOTHING, DRIVER_EXPRESSION, DRIVER_KIND, DRIVER_USE_SELF, KEY_EASING, KEY_FRAME,
     KEY_INTERPOLATION, KEY_LEFT_FRAME, KEY_LEFT_HANDLE, KEY_LEFT_VALUE, KEY_RIGHT_FRAME, KEY_RIGHT_HANDLE,
-    KEY_RIGHT_VALUE, KEY_VALUE, NO_ACTION, STRIP_ACTION, STRIP_ACTION_END, STRIP_ACTION_START,
+    KEY_RIGHT_VALUE, KEY_VALUE, NO_ACTION, SHAPE_KEY_RELATIVE_TO, SHAPE_KEY_SLIDER_MAX, SHAPE_KEY_SLIDER_MIN,
+    SHAPE_KEY_VALUE, SHAPE_KEY_VERTEX_GROUP, STRIP_ACTION, STRIP_ACTION_END, STRIP_ACTION_START,
     STRIP_ANIMATED_INFLUENCE, STRIP_ANIMATED_TIME, STRIP_AUTO_BLEND, STRIP_BLEND, STRIP_BLEND_IN, STRIP_BLEND_OUT,
     STRIP_CYCLIC_TIME, STRIP_END, STRIP_EXTEND, STRIP_INERTIAL, STRIP_INFLUENCE, STRIP_MUTED, STRIP_NAME, STRIP_REPEAT,
     STRIP_REVERSED, STRIP_SCALE, STRIP_SLOT, STRIP_START, STRIP_SYNC_LENGTH, STRIP_TIME,
 };
 use crate::animation_editors::editor_field_path::{DriverTargetSetting, FieldPath, ModifierOwner, ModifierSetting};
-use crate::animation_editors::sidebar_facts::{ActiveStripFacts, FieldRow, FieldShown, ModifierCard, SidebarFacts};
+use crate::animation_editors::sidebar_facts::{
+    ActiveStripFacts, FieldRow, FieldShown, ModifierCard, ShapeKeyFacts, SidebarFacts,
+};
 use crate::app_windows::app_window_snapshot::{AppWindowSnapshot, ListedEntry};
 use crate::app_windows::form_table::form_of_table;
 use crate::hit_path::pressed_operation::PressedOperation;
@@ -32,6 +35,7 @@ pub const STRIP_PANEL: &str = "NLA_PT_properties";
 pub const ACTION_CLIP_PANEL: &str = "NLA_PT_actionclip";
 pub const STRIP_ACTION_PANEL: &str = "NLA_PT_action";
 pub const STRIP_MODIFIERS_PANEL: &str = "NLA_PT_modifiers";
+pub const SHAPE_KEY_PANEL: &str = "DOPESHEET_PT_ShapeKey";
 pub const STRIP_TAB_PANELS: [&str; 4] = [STRIP_NAME_PANEL, STRIP_PANEL, ACTION_CLIP_PANEL, STRIP_ACTION_PANEL];
 
 const SIDEBAR_FORM: &str = include_str!("../../data/interface/forms/editor_animation_sidebar.tsv");
@@ -62,6 +66,10 @@ const STRIP_ACTION_NAME: &str = "strip.action_name";
 const STRIP_ACTION_LOCKED: &str = "strip.action_locked";
 const STRIP_UNASSIGN_SLOT: &str = "strip.unassign_slot";
 const STRIP_HAS_INERTIAL: &str = "strip.inertial";
+const SHAPE_KEY_SHOWN: &str = "shape_key.shown";
+const SHAPE_KEY_LOWEST: &str = "shape_key.lowest";
+const SHAPE_KEY_HIGHEST: &str = "shape_key.highest";
+const SHAPE_KEY_REFUSES_VALUES: &str = "shape_key.refuses_values";
 
 #[derive(Default)]
 struct SidebarForm {
@@ -355,6 +363,28 @@ fn supply_nla(form: &mut SidebarForm, sidebar: &SidebarFacts) {
     }
 }
 
+fn supply_shape_key(form: &mut SidebarForm, key: &ShapeKeyFacts) {
+    form.text(SHAPE_KEY_SHOWN, SHOWN);
+    form.text(SHAPE_KEY_LOWEST, &key.slider_min.to_string());
+    form.text(SHAPE_KEY_HIGHEST, &key.slider_max.to_string());
+    form.options("shape_key_vertex_groups", &key.vertex_groups);
+    form.options("shape_keys", &key.keys);
+
+    if !key.takes_values {
+        form.text(SHAPE_KEY_REFUSES_VALUES, SHOWN);
+    }
+
+    for (path, shown) in [
+        (SHAPE_KEY_VALUE, ShownValue::Real(f64::from(key.strength))),
+        (SHAPE_KEY_SLIDER_MIN, ShownValue::Real(f64::from(key.slider_min))),
+        (SHAPE_KEY_SLIDER_MAX, ShownValue::Real(f64::from(key.slider_max))),
+        (SHAPE_KEY_VERTEX_GROUP, ShownValue::Choice(key.vertex_group.clone())),
+        (SHAPE_KEY_RELATIVE_TO, ShownValue::Choice(key.relative_to.clone())),
+    ] {
+        form.value(path, shown);
+    }
+}
+
 fn supply_choices(form: &mut SidebarForm, sidebar: &SidebarFacts) {
     let choices = &sidebar.choices;
 
@@ -411,7 +441,11 @@ pub fn card_panels(
             supply_nla(&mut form, sidebar);
             supply_modifiers(&mut form, sidebar, ModifierOwner::Strip);
         }
-        AnimationEditorKind::DopeSheet => return Vec::new(),
+        AnimationEditorKind::DopeSheet => {
+            let Some(key) = &sidebar.shape_key else { return Vec::new() };
+
+            supply_shape_key(&mut form, key);
+        }
     }
 
     supply_choices(&mut form, sidebar);

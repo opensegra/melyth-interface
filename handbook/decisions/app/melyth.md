@@ -12718,3 +12718,20 @@ engine: a new scale or repeat moves the end, a new end changes the action's last
 the active strip only, whatever else is selected. The action cannot be changed while a strip is being tweaked.
 
 Influence and Strip Time show the stored setting, not the one their curve gives at the current frame.
+
+## D-22431 · The Dope Sheet has the active shape key's settings in a tab
+**Where:** crates/interface/src/animation_editors/shape_key_sidebar.rs, crates/interface/data/interface/forms/editor_animation_sidebar.tsv, crates/interface/src/animation_editors/sidebar_tab_choice.rs
+
+2026-12-25. In Shape Key mode the Dope Sheet's sidebar has the tabs Action and Shape Key. The Shape Key tab shows the active key's
+value between its own limits, the two limits, the vertex group and the key it is relative to. It is there only for relative keys
+and never for the basis. The value and its limits are dimmed in Edit Mode, unless a mesh shows its mix there, and while the key is
+shown alone. A dimmed setting can still be edited, as in the reference. With no shape key the sidebar has one tab, so no tab strip
+is drawn.
+
+Vertex groups are chosen by their place in the list, so a group named "none" is not taken for no group. The snapshot lists the
+vertex groups of meshes only; a lattice offers None.
+
+**Proved by** `the_dope_sheet_shape_key_tab_holds_the_active_keys_settings`,
+`the_dope_sheet_shape_key_value_row_reaches_the_active_key_in_one_undo_step`,
+`edit_mode_dims_the_values_unless_a_mesh_shows_its_mix` and `an_edit_changes_its_own_setting_and_keeps_the_others`: written, not
+yet run.

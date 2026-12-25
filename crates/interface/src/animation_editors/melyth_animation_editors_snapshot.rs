@@ -20,9 +20,13 @@ use crate::app_windows::app_window_snapshot::AppWindowSnapshot;
 use crate::panels::header_menu::HeaderMenu;
 use crate::timeline::melyth_editor_cache_strips::{active_object_cache_strips, cache_display_in};
 use melyth_action_values::animation_core_values::animation_channels::AnimationChannelKind;
+use melyth_action_values::animation_core_values::animation_channels::shown_rows_of;
 use melyth_action_values::animation_core_values::animation_channels::{AnimationEditorMode, ChannelFilter, ChannelRow};
 use melyth_action_values::document::keyframe::Interpolation;
 use melyth_action_values::document::keyframe::Keyframe;
+use melyth_action_values::preference_values::animation_display_preferences::{
+    only_selected_curve_keyframes, unselected_opacity,
+};
 use melyth_action_values::rigging::animated_owner::AnimatedOwner;
 use melyth_action_values::rigging::animation_area::animation_area_settings::cursor_value_key;
 use melyth_action_values::rigging::animation_area::animation_area_settings::{AnimationAreaSettings, GraphPivot};
@@ -30,14 +34,10 @@ use melyth_action_values::rigging::animation_area::animation_area_settings::{Gho
 use melyth_action_values::rigging::animation_area::animation_view_toggles::AnimationViewToggle;
 use melyth_action_values::rigging::animation_area::marker_target::MarkerTarget;
 use melyth_action_values::rigging::drivers::action::ActionId;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface_draw::layout_tree::ChoiceOption;
-use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_action_values::animation_core_values::animation_channels::shown_rows_of;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
-use melyth_action_values::preference_values::animation_display_preferences::{
-    only_selected_curve_keyframes, unselected_opacity,
-};
 use std::collections::BTreeMap;
 
 pub fn holds_to(key: &Keyframe, next: &Keyframe) -> bool {
@@ -312,8 +312,7 @@ pub fn curve_lines_of(
 pub fn action_choice_of(engine: &EngineSnapshot, mode: AnimationEditorMode) -> Option<ActionChoice> {
     let owner = MarkerTarget::action_owner(mode, engine.active_part_animation().as_ref())?;
     let current = owner.current.map(ActionId);
-    let current_name =
-        current.and_then(|id| engine.action(id)).map_or_else(String::new, |action| action.name.clone());
+    let current_name = current.and_then(|id| engine.action(id)).map_or_else(String::new, |action| action.name.clone());
 
     Some(ActionChoice { current: current.map(action_identifier), current_name, options: action_options(engine) })
 }
@@ -389,7 +388,7 @@ pub fn animation_editors_snapshot(
     let rows = engine.channel_rows(&filter);
     let marker_target = marker_target_of(engine, kind, area);
     let header = header_of(engine, kind, area, &settings);
-    let sidebar = sidebar_of(engine, kind, &rows);
+    let sidebar = sidebar_of(engine, kind, settings.mode, &rows);
     let display = display_of(engine, area);
     let shown = shown_rows_of(&rows);
     let channels = channel_lines_of(engine, &rows, &shown, kind);

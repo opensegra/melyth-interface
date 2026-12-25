@@ -65,6 +65,13 @@ pub const STRIP_ACTION_END: &str = "animation_editor.strip.action_end";
 pub const STRIP_SYNC_LENGTH: &str = "animation_editor.strip.sync_length";
 
 pub const NO_ACTION: &str = "none";
+pub const NO_VERTEX_GROUP: &str = "none";
+
+pub const SHAPE_KEY_VALUE: &str = "animation_editor.shape_key.value";
+pub const SHAPE_KEY_SLIDER_MIN: &str = "animation_editor.shape_key.slider_min";
+pub const SHAPE_KEY_SLIDER_MAX: &str = "animation_editor.shape_key.slider_max";
+pub const SHAPE_KEY_VERTEX_GROUP: &str = "animation_editor.shape_key.vertex_group";
+pub const SHAPE_KEY_RELATIVE_TO: &str = "animation_editor.shape_key.relative_key";
 
 pub const ACTION_RANGE_ROOT: &str = "animation_editor.action_range";
 pub const ACTION_MANUAL_RANGE: &str = "animation_editor.action_range.use_frame_range";

@@ -14,6 +14,7 @@ use crate::animation_editors::animation_editor_paths::{
     CURVE_INDEX, CURVE_PATH, CURVE_SMOOTHING, DRIVER_EXPRESSION, DRIVER_KIND, DRIVER_USE_SELF, EDITOR_PATH_WORD,
     KEY_EASING, KEY_FRAME, KEY_INTERPOLATION, KEY_LEFT_FRAME, KEY_LEFT_HANDLE, KEY_LEFT_VALUE, KEY_RIGHT_FRAME,
     KEY_RIGHT_HANDLE, KEY_RIGHT_VALUE, KEY_SLIDER_FACTOR, KEY_VALUE, PROPORTIONAL_ACTION, PROPORTIONAL_CURVES,
+    SHAPE_KEY_RELATIVE_TO, SHAPE_KEY_SLIDER_MAX, SHAPE_KEY_SLIDER_MIN, SHAPE_KEY_VALUE, SHAPE_KEY_VERTEX_GROUP,
     SHOW_CURSOR, SLOT_NAME, SNAP_DRIVER_KEYS, SNAP_KEYS, STRIP_ACTION, STRIP_ACTION_END, STRIP_ACTION_START,
     STRIP_ANIMATED_INFLUENCE, STRIP_ANIMATED_TIME, STRIP_AUTO_BLEND, STRIP_BLEND, STRIP_BLEND_IN, STRIP_BLEND_OUT,
     STRIP_CYCLIC_TIME, STRIP_END, STRIP_EXTEND, STRIP_INERTIAL, STRIP_INFLUENCE, STRIP_MUTED, STRIP_NAME, STRIP_REPEAT,
@@ -138,6 +139,15 @@ pub enum AnimDataField {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ShapeKeyField {
+    Strength,
+    SliderMin,
+    SliderMax,
+    VertexGroup,
+    RelativeTo,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum EditorProperty {
     Area(AreaSetting),
     Tool(ToolFlag),
@@ -154,9 +164,10 @@ pub enum EditorProperty {
     Driver(DriverField),
     AnimData(AnimDataField),
     SlotName,
+    ShapeKey(ShapeKeyField),
 }
 
-const PROPERTIES: [(&str, EditorProperty); 70] = [
+const PROPERTIES: [(&str, EditorProperty); 75] = [
     (AREA_ONLY_SELECTED, EditorProperty::Area(AreaSetting::OnlySelected)),
     (AREA_SEARCH, EditorProperty::Area(AreaSetting::Search)),
     (AREA_SHOW_HIDDEN, EditorProperty::Area(AreaSetting::ShowHidden)),
@@ -227,6 +238,11 @@ const PROPERTIES: [(&str, EditorProperty); 70] = [
     (ANIM_DATA_BLEND, EditorProperty::AnimData(AnimDataField::Blend)),
     (ANIM_DATA_INFLUENCE, EditorProperty::AnimData(AnimDataField::Influence)),
     (SLOT_NAME, EditorProperty::SlotName),
+    (SHAPE_KEY_VALUE, EditorProperty::ShapeKey(ShapeKeyField::Strength)),
+    (SHAPE_KEY_SLIDER_MIN, EditorProperty::ShapeKey(ShapeKeyField::SliderMin)),
+    (SHAPE_KEY_SLIDER_MAX, EditorProperty::ShapeKey(ShapeKeyField::SliderMax)),
+    (SHAPE_KEY_VERTEX_GROUP, EditorProperty::ShapeKey(ShapeKeyField::VertexGroup)),
+    (SHAPE_KEY_RELATIVE_TO, EditorProperty::ShapeKey(ShapeKeyField::RelativeTo)),
 ];
 
 static PROPERTIES_BY_PATH: LazyLock<HashMap<&'static str, EditorProperty>> =

@@ -1,5 +1,6 @@
 use crate::ffi_editor_snapshots::melyth_animation_editors_edits::{
-    assign_action, change_action_range, change_active_curve, change_active_strip, change_anim_data, rename_slot,
+    assign_action, change_action_range, change_active_curve, change_active_strip, change_anim_data, change_shape_key,
+    rename_slot,
 };
 use crate::ffi_editor_snapshots::melyth_animation_editors_engine::answer_area_request;
 use crate::ffi_host::melyth_engine::MelythEngine;
@@ -197,6 +198,7 @@ pub fn apply_animation_editors_property(
         EditorProperty::AssignedAction => assign_action(melyth, kind, area, shown),
         EditorProperty::AnimData(field) => change_anim_data(melyth, field, shown),
         EditorProperty::SlotName => rename_slot(melyth, shown),
+        EditorProperty::ShapeKey(field) => change_shape_key(melyth, field, shown),
         EditorProperty::AddModifier(owner) => {
             let plan = add_modifier_plan(&melyth.engine.published_snapshot(), kind, area, owner, shown);
 

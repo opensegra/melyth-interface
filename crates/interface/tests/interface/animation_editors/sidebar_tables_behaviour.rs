@@ -4,7 +4,8 @@ use melyth_action_values::rigging::anim_data::NlaStripKind;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface::animation_editors::animation_editor_kind::AnimationEditorKind;
 use melyth_interface::animation_editors::animation_editor_paths::{
-    ACTION_CYCLIC, ACTION_END, ACTION_MANUAL_RANGE, ACTION_START, CURSOR_FRAME, CURSOR_VALUE, SHOW_CURSOR, SLOT_NAME,
+    ACTION_CYCLIC, ACTION_END, ACTION_MANUAL_RANGE, ACTION_START, CURSOR_FRAME, CURSOR_VALUE, SHAPE_KEY_RELATIVE_TO,
+    SHAPE_KEY_SLIDER_MAX, SHAPE_KEY_SLIDER_MIN, SHAPE_KEY_VALUE, SHAPE_KEY_VERTEX_GROUP, SHOW_CURSOR, SLOT_NAME,
     STRIP_ACTION, STRIP_INERTIAL, STRIP_INFLUENCE, STRIP_SLOT, STRIP_TIME,
 };
 use melyth_interface::animation_editors::animation_editors_region::AnimationEditorsRegion;
@@ -12,10 +13,11 @@ use melyth_interface::animation_editors::animation_sidebar_tab::AnimationSidebar
 use melyth_interface::animation_editors::animation_snapshot::{AnimationEditorsSnapshot, FrameRange};
 use melyth_interface::animation_editors::editor_property::{ActionRangeField, EditorProperty, StripField};
 use melyth_interface::animation_editors::sidebar_cards::{
-    ACTION_CLIP_PANEL, ANIM_DATA_PANEL, STRIP_ACTION_PANEL, STRIP_MODIFIERS_PANEL, STRIP_NAME_PANEL, STRIP_PANEL,
+    ACTION_CLIP_PANEL, ANIM_DATA_PANEL, SHAPE_KEY_PANEL, STRIP_ACTION_PANEL, STRIP_MODIFIERS_PANEL, STRIP_NAME_PANEL,
+    STRIP_PANEL,
 };
 use melyth_interface::animation_editors::sidebar_facts::{
-    ActionRangeFacts, ActiveStripFacts, AnimDataFacts, SlotFacts,
+    ActionRangeFacts, ActiveStripFacts, AnimDataFacts, ShapeKeyFacts, SlotFacts,
 };
 use melyth_interface::animation_editors::sidebar_layout::sidebar_content_of;
 use melyth_interface::animation_editors::sidebar_tables::{
@@ -26,6 +28,7 @@ use melyth_interface::hit_path::region_event::{KeyModifiers, LogicalPointerButto
 use melyth_interface::layout::region_view::RegionView;
 use melyth_interface::panels::panel_row::{PanelLayout, PanelRow};
 use melyth_interface::panels::recorded_tables::{RecordedRowKind, recorded_panels_of_tab};
+use melyth_interface_draw::layout_tree::PropertyControl;
 use melyth_interface_draw::point_rect::RegionPoint;
 
 const SYSTEM_FONT_PATH: &str = "/System/Library/Fonts/SFNS.ttf";
@@ -392,4 +395,40 @@ fn the_action_clip_panel_offers_a_slot_only_with_an_action_and_locks_while_tweak
         &action_rows(&locked).body[0],
         PanelRow::Property { field, enabled: false, .. } if field.path() == STRIP_ACTION
     ));
+}
+
+#[test]
+fn the_dope_sheet_shape_key_tab_holds_the_active_keys_settings() {
+    let mut snapshot = dope_sheet_with_action();
+
+    snapshot.sidebar.shape_key =
+        Some(ShapeKeyFacts { slider_min: -0.5, slider_max: 2.0, takes_values: true, ..ShapeKeyFacts::default() });
+
+    let tables = SidebarTables::of_editor(AnimationEditorKind::DopeSheet);
+    let content = sidebar_content_of(
+        AnimationEditorKind::DopeSheet,
+        &snapshot,
+        &BTreeSet::new(),
+        &tables,
+        Some(AnimationSidebarTab::ShapeKey),
+    );
+    let panels = content.layout.panels.into_vec();
+    let rows = panel_properties(&panels[0]);
+    let paths: Vec<&str> = rows.iter().map(|(path, _)| path.as_str()).collect();
+
+    assert_eq!(ids_of(&panels), [SHAPE_KEY_PANEL]);
+    assert_eq!(content.tabs.tabs, [AnimationSidebarTab::Action, AnimationSidebarTab::ShapeKey]);
+    assert_eq!(
+        paths,
+        [SHAPE_KEY_VALUE, SHAPE_KEY_SLIDER_MIN, SHAPE_KEY_SLIDER_MAX, SHAPE_KEY_VERTEX_GROUP, SHAPE_KEY_RELATIVE_TO]
+    );
+    assert!(paths.iter().all(|path| EditorProperty::of_path(path).is_some()));
+    assert!(
+        matches!(
+            &panels[0].body[0],
+            PanelRow::Property { control: PropertyControl::Slider { minimum, maximum, .. }, .. }
+                if (*minimum, *maximum) == (-0.5, 2.0)
+        ),
+        "the value slides between the key's own limits"
+    );
 }
