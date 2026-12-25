@@ -17,13 +17,13 @@ pub fn change_active_curve(
     area: &str,
     edit: &AnimationCurveEdit<'_>,
 ) -> Option<bool> {
-    let plan = change_active_curve_plan(&melyth.engine.published_snapshot(), kind, area, edit)?;
+    let plan = change_active_curve_plan(&*melyth.engine.published_snapshot(), kind, area, edit)?;
 
     Some(melyth.engine.perform_press_plan(plan))
 }
 
 pub fn change_active_strip(melyth: &mut MelythEngine, edit: &StripEdit<'_>) -> Option<bool> {
-    let plan = change_active_strip_plan(&melyth.engine.published_snapshot(), edit)?;
+    let plan = change_active_strip_plan(&*melyth.engine.published_snapshot(), edit)?;
 
     Some(melyth.engine.perform_press_plan(plan))
 }
@@ -34,7 +34,7 @@ pub fn change_action_range(
     field: ActionRangeField,
     shown: &ShownValue,
 ) -> Option<bool> {
-    let plan = change_action_range_plan(&melyth.engine.published_snapshot(), kind, field, shown)?;
+    let plan = change_action_range_plan(&*melyth.engine.published_snapshot(), kind, field, shown)?;
 
     Some(melyth.engine.perform_press_plan(plan))
 }
@@ -45,25 +45,25 @@ pub fn assign_action(
     area: &str,
     shown: &ShownValue,
 ) -> Option<bool> {
-    let plan = assign_action_plan(&melyth.engine.published_snapshot(), kind, area, shown)?;
+    let plan = assign_action_plan(&*melyth.engine.published_snapshot(), kind, area, shown)?;
 
     Some(melyth.engine.perform_press_plan(plan))
 }
 
 pub fn change_anim_data(melyth: &mut MelythEngine, field: AnimDataField, shown: &ShownValue) -> Option<bool> {
-    let plan = change_anim_data_plan(&melyth.engine.published_snapshot(), field, shown)?;
+    let plan = change_anim_data_plan(&*melyth.engine.published_snapshot(), field, shown)?;
 
     Some(melyth.engine.perform_press_plan(plan))
 }
 
 pub fn change_shape_key(melyth: &mut MelythEngine, field: ShapeKeyField, shown: &ShownValue) -> Option<bool> {
-    let plan = change_shape_key_plan(&melyth.engine.published_snapshot(), field, shown)?;
+    let plan = change_shape_key_plan(&*melyth.engine.published_snapshot(), field, shown)?;
 
     Some(melyth.engine.perform_press_plan(plan))
 }
 
 pub fn rename_slot(melyth: &mut MelythEngine, shown: &ShownValue) -> Option<bool> {
-    let plan = rename_slot_plan(&melyth.engine.published_snapshot(), shown)?;
+    let plan = rename_slot_plan(&*melyth.engine.published_snapshot(), shown)?;
 
     Some(melyth.engine.perform_press_plan(plan))
 }

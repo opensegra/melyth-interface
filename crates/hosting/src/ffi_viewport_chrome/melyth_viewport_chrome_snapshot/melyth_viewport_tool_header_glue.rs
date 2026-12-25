@@ -35,11 +35,10 @@ use melyth_interface::viewport_chrome::viewport_popup_kind::TOOL_HEADER_PANEL_ID
 use melyth_interface::viewport_chrome::viewport_tool_header_snapshot::LiveHeaderRow;
 
 use melyth_interface::view_state::active_tool_state::ActiveToolState;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 pub fn insert_tool_header(
     snapshot: &mut ViewportChromeSnapshot,
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     active_tool: &ActiveToolState,
 ) {
     let shown_values = shown_tool_values(active_tool);
@@ -117,7 +116,7 @@ fn changed_orientation(melyth: &mut MelythEngine, shown: &ShownValue) -> bool {
     let ShownValue::Choice(choice) = shown else { return false };
 
     let chosen = melyth.active_tool.chosen.clone();
-    let mode = chrome_mode_of(&melyth.engine.published_snapshot());
+    let mode = chrome_mode_of(&*melyth.engine.published_snapshot());
     let Some(slot) = orientation_slot_of(mode, &chosen_tools_of(&chosen)) else { return false };
 
     let mut settings = melyth.engine.published_snapshot().tool_settings().clone();
@@ -168,17 +167,17 @@ pub fn apply_tool_header_setting(melyth: &mut MelythEngine, key: &str, shown: &S
 }
 
 pub fn apply_profile_edit(melyth: &mut MelythEngine, drag: &AreaDrag, adjusts_last_operation: bool) -> bool {
-    let plan = profile_edit_plan(&melyth.engine.published_snapshot(), drag, adjusts_last_operation);
+    let plan = profile_edit_plan(&*melyth.engine.published_snapshot(), drag, adjusts_last_operation);
 
     melyth.engine.perform_press_plan(plan)
 }
 
-fn live_path_of(engine: &EngineSnapshot, settings: &str, identifier: &str) -> String {
+fn live_path_of(engine: &dyn SnapshotReads, settings: &str, identifier: &str) -> String {
     format!("{}.{identifier}", paint_owner_root_of(engine, settings, identifier))
 }
 
 pub fn live_header_rows(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     mode: ChromeMode,
     kinds: &[String],
 ) -> Vec<(LiveHeaderRow, ShownValue)> {
@@ -211,7 +210,7 @@ pub fn live_header_rows(
     rows
 }
 
-fn insert_live_rows(panels: &mut ViewportPanelsSnapshot, engine: &EngineSnapshot, mode: ChromeMode) {
+fn insert_live_rows(panels: &mut ViewportPanelsSnapshot, engine: &dyn SnapshotReads, mode: ChromeMode) {
     for (row, shown) in live_header_rows(engine, mode, &panels.tool_header.kinds) {
         panels.values.insert(row.path.clone(), shown);
         panels.tool_header.live_rows.push(row);

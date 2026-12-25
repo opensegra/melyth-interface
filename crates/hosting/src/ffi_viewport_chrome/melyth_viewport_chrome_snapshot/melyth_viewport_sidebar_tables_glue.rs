@@ -5,11 +5,10 @@ use melyth_interface::viewport_chrome::melyth_viewport_sidebar_tables_glue::OBJE
 use melyth_interface::viewport_chrome::sidebar_table_layouts::insert_sidebar_table_layouts;
 use melyth_interface::viewport_chrome::viewport_panels_snapshot::ViewportPanelsSnapshot;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 pub fn insert_sidebar_layouts(
     panels: &mut ViewportPanelsSnapshot,
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     poll_reads: &[(&'static str, ShownValue)],
 ) {
     let part = engine.active_part();

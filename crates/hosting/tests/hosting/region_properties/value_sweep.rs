@@ -299,7 +299,7 @@ fn every_properties_tab_of_the_startup_scene_shows_a_value_in_every_value_widget
 
     activate_part_named(&mut engine, "Cube");
     for tab in SCENE_TABS {
-        found.extend(empty_widgets_of_tab(&engine.published_snapshot(), &mut atlas, "scene", tab));
+        found.extend(empty_widgets_of_tab(&*engine.published_snapshot(), &mut atlas, "scene", tab));
     }
 
     for (kind, name) in &cases {
@@ -310,7 +310,7 @@ fn every_properties_tab_of_the_startup_scene_shows_a_value_in_every_value_widget
         for tab in tabs {
             let subject_tab_shown = !(*tab == "data" && kind == "empty");
             if subject_tab_shown {
-                found.extend(empty_widgets_of_tab(&engine.published_snapshot(), &mut atlas, kind, tab));
+                found.extend(empty_widgets_of_tab(&*engine.published_snapshot(), &mut atlas, kind, tab));
             }
         }
     }
@@ -354,11 +354,11 @@ fn the_startup_scene_shows_the_reference_values_that_were_missing() {
     connect_application_engine().unwrap_or_else(|error| panic!("the contract matches the engine: {error}"));
 
     let mut engine = Engine::startup();
-    let render = shown_values_of_tab(&engine.published_snapshot(), "render");
-    let output = shown_values_of_tab(&engine.published_snapshot(), "output");
-    let scene = shown_values_of_tab(&engine.published_snapshot(), "scene");
-    let material = shown_values_of_tab(&engine.published_snapshot(), "material");
-    let object_data = shown_values_of_tab(&engine.published_snapshot(), "data");
+    let render = shown_values_of_tab(&*engine.published_snapshot(), "render");
+    let output = shown_values_of_tab(&*engine.published_snapshot(), "output");
+    let scene = shown_values_of_tab(&*engine.published_snapshot(), "scene");
+    let material = shown_values_of_tab(&*engine.published_snapshot(), "material");
+    let object_data = shown_values_of_tab(&*engine.published_snapshot(), "data");
     let choice = |name: &str| ShownValue::Choice(name.to_owned());
 
     assert_eq!(render.get("scene.view_settings.view_transform"), Some(&choice("AgX")));
@@ -385,7 +385,7 @@ fn affect_only_options_read_and_write_the_tool_settings() {
     let mut engine = Engine::startup();
     let path = "scene.tool_settings.use_transform_data_origin";
 
-    assert_eq!(live_property_of(&engine.published_snapshot(), path).value, ShownValue::Flag(false));
+    assert_eq!(live_property_of(&*engine.published_snapshot(), path).value, ShownValue::Flag(false));
 
     let parsed = PropertyPath::parse(path).expect("the path parses");
     let set = engine.set_property(&parsed, PropertyValue::Boolean(true), Default::default(), Source::User, None);
@@ -421,7 +421,7 @@ fn the_physics_tab_draws_a_card_for_every_physics_the_object_has() {
         "the constraint is added"
     );
 
-    let titles = panel_titles_of_tab(&engine.published_snapshot(), &mut atlas, "physics", &[]);
+    let titles = panel_titles_of_tab(&*engine.published_snapshot(), &mut atlas, "physics", &[]);
 
     for wanted in ["Force Fields", "Rigid Body", "Rigid Body Constraint"] {
         assert!(titles.iter().any(|title| title == wanted), "{wanted} is missing from {titles:?}");
@@ -437,7 +437,8 @@ fn the_scene_tab_draws_the_rigid_body_world_it_has() {
 
     assert!(apply_request(&mut engine, &Action::RigidBody(RigidBodyAction::WorldAdd)), "the world is added");
 
-    let titles = panel_titles_of_tab(&engine.published_snapshot(), &mut atlas, "scene", &["SCENE_PT_rigid_body_world"]);
+    let titles =
+        panel_titles_of_tab(&*engine.published_snapshot(), &mut atlas, "scene", &["SCENE_PT_rigid_body_world"]);
 
     for wanted in ["Rigid Body World", "Settings", "Cache", "Field Weights"] {
         assert!(titles.iter().any(|title| title == wanted), "{wanted} is missing from {titles:?}");

@@ -15,7 +15,6 @@ use melyth_interface_draw::layout_tree::{ChoiceOption, PropertyControl};
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_actions::operator_ids::Action;
 use melyth_action_values::node_editor::node_warnings::WarningKind;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_engine_session::modifier_node_listing::{ModifierNodeListing, ModifierNodeRow, ModifierNodeRowKind};
 
 const NODES_MODIFIER: &str = "NodesModifier";
@@ -45,11 +44,11 @@ fn reals_of(channels: &[f32], length: usize) -> Vec<f64> {
     channels.iter().take(length).copied().map(f64::from).collect()
 }
 
-fn linked_name(engine: &EngineSnapshot, kind: DataBlockKind, linked: Option<u64>) -> String {
+fn linked_name(engine: &dyn SnapshotReads, kind: DataBlockKind, linked: Option<u64>) -> String {
     linked.and_then(|id| engine.data_block_name(DataBlockKey { kind, id })).unwrap_or_default()
 }
 
-fn input_control(engine: &EngineSnapshot, row: &ModifierNodeRow) -> (PropertyControl, ShownValue, bool) {
+fn input_control(engine: &dyn SnapshotReads, row: &ModifierNodeRow) -> (PropertyControl, ShownValue, bool) {
     let minimum = row.min_value.map_or(-UNBOUNDED, f64::from);
     let maximum = row.max_value.map_or(UNBOUNDED, f64::from);
     let number = |step: f64, precision: u8| PropertyControl::Number {
@@ -109,7 +108,7 @@ fn input_control(engine: &EngineSnapshot, row: &ModifierNodeRow) -> (PropertyCon
 }
 
 fn node_content_of(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     index: usize,
     listing: &ModifierNodeListing,
 ) -> (NodeModifierContent, Vec<(String, ShownValue)>) {
@@ -189,7 +188,7 @@ fn node_content_of(
     (content, locals)
 }
 
-pub fn add_node_modifier_content(engine: &EngineSnapshot, part: Option<PartId>, content: &mut PropertiesContent) {
+pub fn add_node_modifier_content(engine: &dyn SnapshotReads, part: Option<PartId>, content: &mut PropertiesContent) {
     let Some(part) = part else { return };
 
     let indices: Vec<usize> = engine
@@ -219,7 +218,7 @@ pub fn add_node_modifier_content(engine: &EngineSnapshot, part: Option<PartId>, 
     }
 }
 
-fn modifier_name_of(engine: &EngineSnapshot, index: usize) -> Option<(u64, String)> {
+fn modifier_name_of(engine: &dyn SnapshotReads, index: usize) -> Option<(u64, String)> {
     let part = engine.active_part()?;
     let mut modifiers = engine.part_modifier_facts(part).modifiers;
 
@@ -244,7 +243,7 @@ fn three_of(channels: &[f64], fill: f64) -> [f32; 3] {
 }
 
 fn setting_of(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     part: u64,
     index: usize,
     identifier: &str,
@@ -278,7 +277,7 @@ fn setting_of(
     Some(setting)
 }
 
-pub fn node_modifier_property_request(engine: &EngineSnapshot, path: &str, shown: &ShownValue) -> Option<Action> {
+pub fn node_modifier_property_request(engine: &dyn SnapshotReads, path: &str, shown: &ShownValue) -> Option<Action> {
     let parsed = NodeModifierPath::parse(path)?;
     let (part, modifier) = modifier_name_of(engine, parsed.index)?;
     let text = match shown {

@@ -24,15 +24,10 @@ melyth-actions.workspace = true
 melyth-actions-core.workspace = true
 melyth-foundation.workspace = true
 melyth-interface-draw.workspace = true
-melyth-geometry.workspace = true
-melyth-grease-pencil-core.workspace = true
 melyth-render.workspace = true
 melyth-render-core.workspace = true
-melyth-nodes.workspace = true
-melyth-operators.workspace = true
 melyth-screen-values.workspace = true
 melyth-interface-orchestrator.workspace = true
-melyth-grease-pencil.workspace = true
 melyth-engine-view.workspace = true
 glam.workspace = true
 roxmltree = { workspace = true, default-features = false, features = ["std"] }
@@ -44,6 +39,10 @@ ttf-parser.workspace = true
 wgpu.workspace = true
 
 [dev-dependencies]
+melyth-operators.workspace = true
+melyth-nodes.workspace = true
+melyth-grease-pencil-core.workspace = true
+melyth-geometry.workspace = true
 melyth-document-tools.workspace = true
 melyth-io-formats.workspace = true
 melyth-io-core.workspace = true

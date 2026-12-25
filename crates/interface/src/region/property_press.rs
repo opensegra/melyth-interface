@@ -4,7 +4,6 @@ use melyth_actions::data::DataAction;
 use melyth_actions::operator_ids::Action;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 use crate::region::live_property_reading::parse_engine_path;
 use crate::region::melyth_region_data_blocks::data_block_browse_request;
@@ -15,7 +14,7 @@ use crate::region::settings_row_reading::settings_row_request;
 use crate::region::shape_key_rows::shape_key_row_request;
 
 pub fn property_action_of(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     path: &str,
     shown: &ShownValue,
     gesture: Option<u64>,

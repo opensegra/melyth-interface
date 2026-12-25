@@ -22,7 +22,6 @@ use melyth_actions::press_plan::PressPlan;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_foundation::names::variant_names::named_variant;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 use crate::outliner::outliner_area_request::OutlinerAreaRequest;
 use crate::outliner::outliner_file_rows::blocks_of_kind;
@@ -49,13 +48,13 @@ pub enum OutlinerMenuPress {
     RelocateLibrary { library: String, filepath: String },
 }
 
-fn library_names(engine: &EngineSnapshot, target: &RowTarget) -> Vec<String> {
+fn library_names(engine: &dyn SnapshotReads, target: &RowTarget) -> Vec<String> {
     let RowTarget::Library(id) = target else { return Vec::new() };
 
     listed_libraries(engine).into_iter().filter(|library| library.id == *id).map(|library| library.name).collect()
 }
 
-fn lib_operation_plan(engine: &EngineSnapshot, word: Option<ChoiceWord>, target: &RowTarget) -> PressPlan {
+fn lib_operation_plan(engine: &dyn SnapshotReads, word: Option<ChoiceWord>, target: &RowTarget) -> PressPlan {
     let libraries = library_names(engine, target);
     let operation = match word {
         Some(ChoiceWord::Delete) => LibraryOperationType::Delete,
@@ -113,7 +112,7 @@ fn troubleshoot_operation_plan(word: Option<ChoiceWord>, target: &RowTarget) -> 
     })
 }
 
-fn property_remove_plan(engine: &EngineSnapshot, target: &RowTarget) -> PressPlan {
+fn property_remove_plan(engine: &dyn SnapshotReads, target: &RowTarget) -> PressPlan {
     let RowTarget::OverrideProperty { block: target, index } = target else { return PressPlan::default() };
 
     let rna_path = listed_overrides(engine)
@@ -154,7 +153,7 @@ fn keying_or_driver_plan(operator: OperatorId, target: &RowTarget) -> Option<Pre
     Some(PressPlan::of_action(action))
 }
 
-fn library_pick_plan(engine: &EngineSnapshot, pick: &OutlinerPick, target: &RowTarget) -> Option<PressPlan> {
+fn library_pick_plan(engine: &dyn SnapshotReads, pick: &OutlinerPick, target: &RowTarget) -> Option<PressPlan> {
     let words = pick.words();
     let plan = match pick.operator {
         OperatorId::OUTLINER_LIB_OPERATION => lib_operation_plan(engine, words.first().copied(), target),
@@ -184,7 +183,7 @@ pub fn offers_library_pick(pick: &OutlinerPick, target: &RowTarget) -> Option<bo
     }
 }
 
-fn fake_user_plan(engine: &EngineSnapshot, target: &RowTarget, fake_user: bool) -> PressPlan {
+fn fake_user_plan(engine: &dyn SnapshotReads, target: &RowTarget, fake_user: bool) -> PressPlan {
     let (kind, id) = match target {
         RowTarget::Collection(id) | RowTarget::StoredCollection(id) => (DataBlockKind::Collection, *id),
         RowTarget::Block(block) => (block.kind, block.id),
@@ -209,7 +208,7 @@ fn fake_user_plan(engine: &EngineSnapshot, target: &RowTarget, fake_user: bool) 
     action.map_or_else(PressPlan::default, PressPlan::of_action)
 }
 
-fn remap_plan(engine: &EngineSnapshot, target: &RowTarget, to: u64) -> PressPlan {
+fn remap_plan(engine: &dyn SnapshotReads, target: &RowTarget, to: u64) -> PressPlan {
     let Some(from) = linked_block_of(engine, target) else { return PressPlan::default() };
 
     let Some(to) = linked_data_block(DataBlockKey { kind: data_block_kind_of(from), id: to }) else {
@@ -320,7 +319,11 @@ fn object_operation_plan(pick: &OutlinerPick, objects: &[u64]) -> Option<PressPl
     Some(PressPlan::of_action(DataAction::OutlinerObjectOperation { operation, objects: objects.to_vec() }))
 }
 
-fn walk_press(engine: &EngineSnapshot, pick: &OutlinerPick, view: &OutlinerViewRequest) -> Option<OutlinerMenuPress> {
+fn walk_press(
+    engine: &dyn SnapshotReads,
+    pick: &OutlinerPick,
+    view: &OutlinerViewRequest,
+) -> Option<OutlinerMenuPress> {
     if pick.operator != OperatorId::OUTLINER_SELECT_WALK {
         return None;
     }
@@ -343,7 +346,7 @@ fn walk_press(engine: &EngineSnapshot, pick: &OutlinerPick, view: &OutlinerViewR
 }
 
 pub fn outliner_menu_press(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     pick: &OutlinerPick,
     row: Option<&str>,
     view: &OutlinerViewRequest,

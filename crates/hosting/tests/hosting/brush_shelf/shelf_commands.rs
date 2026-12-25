@@ -31,7 +31,7 @@ fn no_paint_mode_docks_no_brush_shelf() {
 
     let mut engine = Engine::startup();
 
-    assert!(brush_shelf_content(&engine.published_snapshot()).is_none());
+    assert!(brush_shelf_content(&*engine.published_snapshot()).is_none());
 }
 
 fn sculpting_engine() -> Engine {
@@ -61,7 +61,7 @@ fn entering_sculpt_mode_docks_the_sculpt_shelf() {
     let mut engine = sculpting_engine();
 
     assert_eq!(
-        brush_shelf_content(&engine.published_snapshot()).map(|content| content.id),
+        brush_shelf_content(&*engine.published_snapshot()).map(|content| content.id),
         Some("brush_sculpt".to_owned()),
         "the sculpt shelf is docked only while a mesh is being sculpted"
     );
@@ -70,7 +70,7 @@ fn entering_sculpt_mode_docks_the_sculpt_shelf() {
 #[test]
 fn the_sculpt_shelf_lists_the_reference_catalogs_and_marks_the_active_brush() {
     let content = AssetShelfContent::sculpt();
-    let spec = shelf_spec_of(&Engine::startup().published_snapshot(), &content, None, &starting(&content));
+    let spec = shelf_spec_of(&*Engine::startup().published_snapshot(), &content, None, &starting(&content));
 
     assert_eq!(spec.catalogs, vec!["General", "Paint", "Simulation"]);
     assert_eq!(spec.shelf.as_deref(), Some("brush_sculpt"));

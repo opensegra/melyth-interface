@@ -1,3 +1,4 @@
+use melyth_application::engine_host::hosted_project_of;
 use melyth_application::engine_connection::connect_application_engine;
 use melyth_application::engine_host::{hosted_engine_of, started_engine_host};
 use melyth_operators::select_core::engine::engine_core::Engine;
@@ -53,7 +54,7 @@ fn a_constraint_choice_shows_for_two_selected_and_adds_a_lasting_pair_driven_by_
     )
     .unwrap_or_else(|error| panic!("{error}"));
 
-    let project = melyth.engine.project();
+    let project = hosted_project_of(melyth.engine.as_ref()).expect("the host holds an engine");
     let named = |name: &str| project.parts().iter().find(|part| part.name == name).map(|part| part.id);
     let (Some(cube), Some(crate_part)) = (named("Cube"), named("Crate")) else { panic!("the cube and the crate exist") };
 
@@ -64,14 +65,17 @@ fn a_constraint_choice_shows_for_two_selected_and_adds_a_lasting_pair_driven_by_
     )
     .unwrap_or_else(|error| panic!("{error}"));
 
-    let Some(active) = melyth.engine.project().selection().active else { panic!("a part is active") };
+    let Some(active) = hosted_project_of(melyth.engine.as_ref()).expect("the host holds an engine").selection().active
+    else {
+        panic!("a part is active")
+    };
 
     let other = if active == cube { crate_part } else { cube };
     let form = L16FormCommand::LastingConstraint { kind: GeometricConstraintKind::FixedDimension };
 
     assert!(applied_l16_form(&mut melyth, &mut L16ToolsHostState::default(), &form));
 
-    let pairs = lasting_constraint_pairs(melyth.engine.project());
+    let pairs = lasting_constraint_pairs(hosted_project_of(melyth.engine.as_ref()).expect("the host holds an engine"));
 
     assert_eq!(pairs, vec![(GeometricConstraintKind::FixedDimension, active, other)]);
 }

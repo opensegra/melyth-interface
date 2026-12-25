@@ -16,7 +16,7 @@ pub fn brush_shelf_popover_spec(
     confine: PointRect,
 ) -> Option<PopupSpec> {
     let snapshot = melyth.engine.published_snapshot();
-    let content = brush_shelf_content(&snapshot)?;
+    let content = brush_shelf_content(&*snapshot)?;
     let view = hosts.shelf_view(&content.id, content.default_preview_size as f32).clone();
 
     Some(PopupSpec {
@@ -26,12 +26,12 @@ pub fn brush_shelf_popover_spec(
         opened_seconds: 0.0,
         closes_on_leave: false,
         anchor_shows_text: false,
-        content: PopupContent::AssetShelf(brush_shelf_spec(&snapshot, &content, &view)),
+        content: PopupContent::AssetShelf(brush_shelf_spec(&*snapshot, &content, &view)),
     })
 }
 
 pub fn applied_brush_shelf_pick(melyth: &mut MelythEngine, hosts: &mut ScreenHosts, pick: &ShelfPick) -> bool {
-    let Some(content) = brush_shelf_content(&melyth.engine.published_snapshot()) else { return false };
+    let Some(content) = brush_shelf_content(&*melyth.engine.published_snapshot()) else { return false };
 
     let preview_points = content.default_preview_size as f32;
     let mut moved = hosts.shelf_view(&content.id, preview_points).clone();

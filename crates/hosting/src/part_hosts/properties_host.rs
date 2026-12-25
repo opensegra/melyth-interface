@@ -118,7 +118,7 @@ impl PartHost for PropertiesPartHost {
             editor.toggle_pin(shown);
         } else if let Some(applied) = apply_properties_command(melyth, editor, press.operation) {
             run.outcome.engine_changed |= applied;
-        } else if let Some(request) = file_open_request(&melyth.engine.published_snapshot(), editor, press.operation) {
+        } else if let Some(request) = file_open_request(&*melyth.engine.published_snapshot(), editor, press.operation) {
             run.outcome.cache_file_open = Some((area_id, request));
         } else {
             run.outcome.operator = Some((press.operation.clone(), area_id));

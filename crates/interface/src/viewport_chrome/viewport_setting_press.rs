@@ -37,11 +37,10 @@ use melyth_actions::operator_ids::Action;
 use melyth_actions::operator_ids::ComposedAction;
 
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 use melyth_actions::press_plan::PressPlan;
 
-pub fn operation_setting_plan(engine: &EngineSnapshot, key: &str, shown: &ShownValue) -> PressPlan {
+pub fn operation_setting_plan(engine: &dyn SnapshotReads, key: &str, shown: &ShownValue) -> PressPlan {
     let Some(operation) = engine.shown_operation().map(|last| last.action) else {
         return PressPlan::default();
     };
@@ -50,7 +49,7 @@ pub fn operation_setting_plan(engine: &EngineSnapshot, key: &str, shown: &ShownV
     PressPlan::of_action(Action::Composed(ComposedAction::AdjustLastOperation { operation: Box::new(operation) }))
 }
 
-pub fn tool_setting_plan(engine: &EngineSnapshot, field: &str, shown: &ShownValue) -> PressPlan {
+pub fn tool_setting_plan(engine: &dyn SnapshotReads, field: &str, shown: &ShownValue) -> PressPlan {
     let mut settings = engine.tool_settings().clone();
     let extra = changed_tool_extra(&mut settings, field, shown);
     let changed = match (field, shown) {
@@ -97,7 +96,7 @@ pub fn tool_setting_plan(engine: &EngineSnapshot, field: &str, shown: &ShownValu
     PressPlan::of_action(Action::Data(DataAction::SetToolSettings { settings: Box::new(validated) }))
 }
 
-pub fn profile_edit_plan(engine: &EngineSnapshot, drag: &AreaDrag, adjusts_last_operation: bool) -> PressPlan {
+pub fn profile_edit_plan(engine: &dyn SnapshotReads, drag: &AreaDrag, adjusts_last_operation: bool) -> PressPlan {
     let [x_min, x_max, y_min, y_max] = engine.tool_settings().custom_bevel_profile.view;
 
     let (width_units, height_units) = (x_max - x_min, y_max - y_min);
@@ -161,7 +160,7 @@ pub fn point_median_setting_plan(
 }
 
 pub fn custom_setting_plan(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     name: &str,
     shown_value: &ShownValue,
     gesture: Option<u64>,
@@ -212,7 +211,7 @@ pub fn median_setting_plan(field: &str, shown: &ShownValue, gesture: Option<u64>
     PressPlan::of_action(Action::Mesh(MeshAction::SetElementMedian { global, change, gesture }))
 }
 
-pub fn mode_switch_plan(engine: &EngineSnapshot, target: ChromeMode) -> PressPlan {
+pub fn mode_switch_plan(engine: &dyn SnapshotReads, target: ChromeMode) -> PressPlan {
     let current = chrome_mode_of(engine);
     let mut plan = PressPlan::default();
 

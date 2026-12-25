@@ -36,7 +36,6 @@ use crate::ffi_viewport_chrome::tool_row_actions::{
     SURFACE_THRESHOLD_HIGHEST_MM, SURFACE_THRESHOLD_LOWEST_MM, SURFACE_THRESHOLD_STEP_MM, animation_check_action,
     effort_step_action, loft_step_action,
 };
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 const JOINT_GRAB_RADIUS_POINTS: f32 = 10.0;
 
@@ -179,7 +178,7 @@ pub fn refreshed_l16_view(
     }
 
     state.view.constraint_glyphs =
-        projected_constraint_glyphs(melyth, &snapshot, bound_view, &state.lasting_constraint_pairs);
+        projected_constraint_glyphs(melyth, &*snapshot, bound_view, &state.lasting_constraint_pairs);
     state.view.version_change_boxes = projected_version_change_boxes(melyth, bound_view, &state.version_change_regions);
 
     if state.cut_away_source.is_some_and(|source| cut_away_is_stale(melyth, source)) {
@@ -232,7 +231,7 @@ fn projected_sculpt_suggestions(
 
 fn projected_constraint_glyphs(
     melyth: &MelythEngine,
-    snapshot: &EngineSnapshot,
+    snapshot: &dyn SnapshotReads,
     bound_view: Option<u32>,
     pairs: &[(GeometricConstraintKind, PartId, PartId)],
 ) -> Vec<ConstraintGlyphView> {

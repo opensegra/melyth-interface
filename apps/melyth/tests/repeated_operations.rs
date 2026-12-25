@@ -1,8 +1,8 @@
 use melyth_action_values::operator_connection::OperatorId;
 use melyth_app::component_shot::offscreen_surface;
 use melyth_app::interface_session::InterfaceSession;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
 
 const WIDTH_POINTS: f32 = 1280.0;
 const HEIGHT_POINTS: f32 = 772.0;
@@ -28,7 +28,7 @@ fn ran(session: &mut InterfaceSession, operator: OperatorId) -> bool {
 }
 
 fn object_count(session: &InterfaceSession) -> usize {
-    session.melyth().engine.published_snapshot().project().parts().len()
+    session.melyth().engine.published_snapshot().object_count()
 }
 
 #[test]

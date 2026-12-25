@@ -15,7 +15,6 @@ use melyth_action_values::asset_catalog::list_filter::{AssetListFilter, CatalogC
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::file_browser_view::file_selection::{FileBoxMode, FileWalkDirection};
 use melyth_interface_draw::draw_list::PictureId;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_action_values::document::preview_subject::PreviewSubject;
 
 pub const UNASSIGNED_CATALOGUE: &str = "UNASSIGNED";
@@ -109,7 +108,7 @@ pub fn asset_key(entry: &AssetListEntry) -> String {
     entry.weak_reference.relative_asset_identifier.clone()
 }
 
-pub fn listed_libraries(engine: &EngineSnapshot) -> Vec<BrowserChoice> {
+pub fn listed_libraries(engine: &dyn SnapshotReads) -> Vec<BrowserChoice> {
     engine
         .asset_libraries()
         .libraries
@@ -133,7 +132,7 @@ pub fn listing_request(state: &AssetBrowserViewState) -> (AssetLibraryReference,
     (parse_library_identifier(&state.library), filter)
 }
 
-pub fn listed_assets(engine: &EngineSnapshot, state: &AssetBrowserViewState) -> ListedAssets {
+pub fn listed_assets(engine: &dyn SnapshotReads, state: &AssetBrowserViewState) -> ListedAssets {
     let Some(listing) = engine.asset_listing(&listing_request(state)) else {
         return ListedAssets::default();
     };
@@ -195,7 +194,7 @@ pub fn catalogue_places(tree: &CatalogTree, chosen: &str) -> Vec<BrowserPlaceSec
     vec![BrowserPlaceSection { title: String::new(), places: rows, adds_bookmark: false }]
 }
 
-pub fn material_preview_subject(engine: &EngineSnapshot, entry: &AssetListEntry) -> Option<PreviewSubject> {
+pub fn material_preview_subject(engine: &dyn SnapshotReads, entry: &AssetListEntry) -> Option<PreviewSubject> {
     let block = entry.local_data_block.as_ref()?;
 
     if block.id_type != AssetIdType::Material {
@@ -208,7 +207,7 @@ pub fn material_preview_subject(engine: &EngineSnapshot, entry: &AssetListEntry)
 }
 
 pub fn browser_entry(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     entry: &AssetListEntry,
     index: usize,
     state: &mut AssetBrowserViewState,
@@ -259,7 +258,7 @@ pub struct SnapshotAssetBrowserFacts {
 }
 
 pub fn built_asset_browser(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     state: &AssetBrowserViewState,
 ) -> (FileBrowserSnapshot, SnapshotAssetBrowserFacts) {
     let mut shown = state.clone();

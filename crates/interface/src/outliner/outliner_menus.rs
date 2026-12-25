@@ -16,7 +16,6 @@ use melyth_actions::outliner_view::outliner_element::OutlinerSelectable;
 use melyth_actions::outliner_view::outliner_menu::{self, OutlinerMenuOffers};
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::names::variant_names::named_variant;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 pub const REMAP: &str = "outliner.id_operation.remap";
 
@@ -132,13 +131,13 @@ fn clicked_row(target: &RowTarget) -> Option<OutlinerSelectable> {
     }
 }
 
-pub fn menu_targets(engine: &EngineSnapshot, target: &RowTarget) -> MenuTargets {
+pub fn menu_targets(engine: &dyn SnapshotReads, target: &RowTarget) -> MenuTargets {
     let found = outliner_menu::menu_targets(clicked_row(target), &engine.outliner_facts());
 
     MenuTargets { objects: found.objects, collections: found.collections, offers: found.offers }
 }
 
-pub fn linked_block_of(engine: &EngineSnapshot, target: &RowTarget) -> Option<DataBlock> {
+pub fn linked_block_of(engine: &dyn SnapshotReads, target: &RowTarget) -> Option<DataBlock> {
     match target {
         RowTarget::Object(object) | RowTarget::StoredObject(object) => {
             object_data_block(engine, PartId(*object)).and_then(linked_data_block)
@@ -149,7 +148,7 @@ pub fn linked_block_of(engine: &EngineSnapshot, target: &RowTarget) -> Option<Da
     }
 }
 
-pub fn remap_candidates(engine: &EngineSnapshot, target: &RowTarget) -> Vec<(u64, String)> {
+pub fn remap_candidates(engine: &dyn SnapshotReads, target: &RowTarget) -> Vec<(u64, String)> {
     let clicked = match target {
         RowTarget::Collection(id) | RowTarget::StoredCollection(id) => {
             DataBlockKey { kind: DataBlockKind::Collection, id: *id }
@@ -165,7 +164,7 @@ pub fn remap_candidates(engine: &EngineSnapshot, target: &RowTarget) -> Vec<(u64
         .collect()
 }
 
-pub fn block_fake_user(engine: &EngineSnapshot, target: &RowTarget) -> Option<bool> {
+pub fn block_fake_user(engine: &dyn SnapshotReads, target: &RowTarget) -> Option<bool> {
     let RowTarget::Block(clicked) = target else { return None };
 
     blocks_of_kind(engine, clicked.kind)
@@ -174,7 +173,7 @@ pub fn block_fake_user(engine: &EngineSnapshot, target: &RowTarget) -> Option<bo
         .and_then(|block| block.fake_user)
 }
 
-pub fn menu_facts(engine: &EngineSnapshot, row: Option<&str>) -> MenuFacts {
+pub fn menu_facts(engine: &dyn SnapshotReads, row: Option<&str>) -> MenuFacts {
     let target = row.map_or(RowTarget::Unknown, parse_row_target);
     let targets = menu_targets(engine, &target);
     let clicked_collection = match &target {

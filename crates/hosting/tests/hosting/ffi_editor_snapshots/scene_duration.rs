@@ -10,7 +10,7 @@ fn the_status_bar_reads_the_scene_s_duration_and_the_frame_it_sits_on() {
     connect_application_engine().unwrap_or_else(|error| panic!("the contract matches the engine: {error}"));
 
     let mut engine = Engine::new();
-    let snapshot = status_bar_snapshot(&engine.published_snapshot(), Vec::new());
+    let snapshot = status_bar_snapshot(&*engine.published_snapshot(), Vec::new());
 
     assert_eq!(
         snapshot.scene_duration.as_deref(),
@@ -34,7 +34,7 @@ fn the_duration_counts_the_frame_from_the_scene_s_start() {
         .execute(Command::SetSceneTiming { timing: Box::new(timing) }, Source::User, None)
         .expect("the timing is set");
 
-    let snapshot = status_bar_snapshot(&engine.published_snapshot(), Vec::new());
+    let snapshot = status_bar_snapshot(&*engine.published_snapshot(), Vec::new());
 
     assert_eq!(snapshot.scene_duration.as_deref(), Some("Duration: 00:00+10 (Frame 5/10)"));
 }
@@ -44,7 +44,7 @@ fn the_duration_sits_between_the_statistics_and_the_memory() {
     connect_application_engine().unwrap_or_else(|error| panic!("the contract matches the engine: {error}"));
 
     let mut engine = Engine::new();
-    let mut snapshot = status_bar_snapshot(&engine.published_snapshot(), Vec::new());
+    let mut snapshot = status_bar_snapshot(&*engine.published_snapshot(), Vec::new());
 
     snapshot.statistics = Some("Objects:0/3".to_owned());
     snapshot.allocator_in_use_bytes = Some(104_857_600);
@@ -60,7 +60,7 @@ const TALLIED_BLOCK_BYTES: u64 = 64 * 1_048_576;
 const CONCURRENT_TEST_NOISE_BYTES: u64 = 16 * 1_048_576;
 
 fn shown_memory_bytes(engine: &mut Engine) -> u64 {
-    match status_bar_snapshot(&engine.published_snapshot(), Vec::new()).allocator_in_use_bytes {
+    match status_bar_snapshot(&*engine.published_snapshot(), Vec::new()).allocator_in_use_bytes {
         Some(bytes) => bytes,
         None => panic!("the status bar shows a memory figure"),
     }

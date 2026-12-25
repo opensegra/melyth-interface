@@ -9,7 +9,6 @@ use melyth_interface::region::properties_editor::PropertiesEditor;
 use melyth_interface::render_interface_region::retained_window::RetainedWindow;
 use melyth_interface::screen::melyth_screen_pictures::{transparent_texels, upload_preview};
 use melyth_interface_draw::draw_list::PictureId;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 pub fn upload_engine_pictures(
     melyth: &mut MelythEngine,
@@ -43,13 +42,13 @@ pub fn upload_properties_previews(melyth: &mut MelythEngine, surface: &mut Retai
     let snapshot = melyth.engine.published_snapshot();
     let wanted: Vec<(PictureId, PictureSource)> = wanted_previews(editor.content())
         .into_iter()
-        .filter_map(|(picture, subject)| Some((picture, preview_source_of(&snapshot, subject)?)))
+        .filter_map(|(picture, subject)| Some((picture, preview_source_of(&*snapshot, subject)?)))
         .collect();
 
     upload_engine_pictures(melyth, surface, &wanted);
 }
 
-fn preview_source_of(engine: &EngineSnapshot, subject: PropertiesPreview) -> Option<PictureSource> {
+fn preview_source_of(engine: &dyn SnapshotReads, subject: PropertiesPreview) -> Option<PictureSource> {
     let subject = match subject {
         PropertiesPreview::Texture(texture) => return Some(PictureSource::TexturePreview(texture)),
         PropertiesPreview::Light(light) => PreviewSubject::Light { light: LightId(light) },

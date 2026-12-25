@@ -1,7 +1,6 @@
 use melyth_action_values::document::running_work_ids::JobKind;
 use melyth_action_values::grease_pencil::image::data::ImageType;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_action_values::preference_values::interface_preferences::RenderDisplay;
 
 const WINDOW_MARGIN_POINTS: [f32; 2] = [30.0, 60.0];
@@ -16,7 +15,7 @@ pub struct RenderViewFacts {
 }
 
 impl RenderViewFacts {
-    pub fn of_engine(engine: &EngineSnapshot) -> Option<Self> {
+    pub fn of_engine(engine: &dyn SnapshotReads) -> Option<Self> {
         let image = engine.images().into_iter().find(|image| image.image_type == ImageType::RenderResult)?;
 
         Some(Self {

@@ -25,7 +25,6 @@ use melyth_actions::actions_nodes::NodeAction;
 use melyth_actions::actions_nodes::nodes_actions::NodeRead;
 use melyth_actions::operator_ids::Action;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_action_values::rigging::node_tree_data::ShaderOwner;
 use melyth_actions::actions_sculpt::SculptAction;
 
@@ -147,7 +146,7 @@ fn prepared_node_aliases() -> HashMap<NodeAliasKey, PreparedNodeAlias> {
 }
 
 pub fn resolve_node_editor_operation(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     place: &NodeEditorPlace,
     operator: OperatorId,
     choice: &OperatorChoice,
@@ -162,7 +161,7 @@ pub fn resolve_node_editor_operation(
 }
 
 fn active_interface_operator(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     place: &NodeEditorPlace,
     operator: OperatorId,
 ) -> Option<NodeEditorOperator> {
@@ -174,7 +173,7 @@ fn active_interface_operator(
 }
 
 fn aliased_item_operator(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     place: &NodeEditorPlace,
     aliased: &AliasedItemEdit,
 ) -> Option<NodeEditorOperator> {
@@ -189,7 +188,7 @@ fn aliased_item_operator(
     Some(NodeEditorOperator::EditItems { node: active, list: aliased.list.to_owned(), edit: aliased.edit.clone() })
 }
 
-pub fn created_tree_outcome(engine: &EngineSnapshot, created: &[u64]) -> NodeEditorOutcome {
+pub fn created_tree_outcome(engine: &dyn SnapshotReads, created: &[u64]) -> NodeEditorOutcome {
     match created.iter().copied().find(|id| engine.node_tree(NodeTreeId(*id)).is_some()) {
         Some(tree) => NodeEditorOutcome::Area(NodeEditorAreaRequest::ShowTree(Some(tree))),
         None => applied_outcome(false),
@@ -259,7 +258,7 @@ fn data_block_press(place: &NodeEditorPlace, operator: &NodeEditorOperator) -> N
 }
 
 fn texture_tree_operator_press(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     place: &NodeEditorPlace,
     operator: &NodeEditorOperator,
 ) -> NodeEditorPress {
@@ -307,7 +306,7 @@ fn texture_tree_operator_press(
 }
 
 fn texture_tree_property_press(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     place: &NodeEditorPlace,
     parsed: &NodeValuePath,
     shown: &ShownValue,
@@ -345,7 +344,7 @@ fn texture_tree_property_press(
 }
 
 pub fn insert_on_link_plan(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     tree: u64,
     request: &InsertRequest,
 ) -> (PressPlan, Option<InsertedOnLink>) {
@@ -377,7 +376,7 @@ pub fn insert_offset_plan(tree: u64, inserted: &InsertedOnLink, rightwards: bool
     )
 }
 
-pub fn node_locations_x(engine: &EngineSnapshot, tree: u64) -> BTreeMap<i32, f32> {
+pub fn node_locations_x(engine: &dyn SnapshotReads, tree: u64) -> BTreeMap<i32, f32> {
     engine
         .node_tree(NodeTreeId(tree))
         .map(|found| found.nodes.iter().map(|node| (node.identifier, node.location[0])).collect())
@@ -409,7 +408,7 @@ fn drag_gizmo_press(place: &NodeEditorPlace, drag: &GizmoDrag) -> NodeEditorPres
     })
 }
 
-fn sample_backdrop_press(engine: &EngineSnapshot, pixel: [i64; 2]) -> NodeEditorPress {
+fn sample_backdrop_press(engine: &dyn SnapshotReads, pixel: [i64; 2]) -> NodeEditorPress {
     let image = engine
         .images()
         .into_iter()
@@ -422,7 +421,7 @@ fn sample_backdrop_press(engine: &EngineSnapshot, pixel: [i64; 2]) -> NodeEditor
     NodeEditorPress::SampleBackdrop(FileRead::SampleImage { image, x, y, size: ONE_PIXEL })
 }
 
-fn default_group_width_plan(engine: &EngineSnapshot, tree: u64) -> PressPlan {
+fn default_group_width_plan(engine: &dyn SnapshotReads, tree: u64) -> PressPlan {
     let width = engine
         .node_tree(NodeTreeId(tree))
         .and_then(|found| found.active_node.and_then(|active| found.node(active)))
@@ -434,7 +433,7 @@ fn default_group_width_plan(engine: &EngineSnapshot, tree: u64) -> PressPlan {
 }
 
 fn tree_operator_press(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     place: &NodeEditorPlace,
     tree: u64,
     operator: &NodeEditorOperator,
@@ -535,7 +534,7 @@ fn select_then_edit_plan(tree: u64, node: i32, operation: NodeOperation) -> Pres
 }
 
 pub fn node_editor_operator_press(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     place: &NodeEditorPlace,
     operator: &NodeEditorOperator,
 ) -> NodeEditorPress {
@@ -564,7 +563,7 @@ pub fn node_editor_operator_press(
     }
 }
 
-fn header_owner_path(engine: &EngineSnapshot, place: &NodeEditorPlace) -> Option<String> {
+fn header_owner_path(engine: &dyn SnapshotReads, place: &NodeEditorPlace) -> Option<String> {
     if edits_materials(place) {
         let material = active_material_of(engine)?;
 
@@ -578,7 +577,7 @@ fn header_owner_path(engine: &EngineSnapshot, place: &NodeEditorPlace) -> Option
 }
 
 fn owned_setting_plan(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     place: &NodeEditorPlace,
     (owner_property, tree_property): (&str, &str),
     written: PropertyValue,
@@ -591,7 +590,7 @@ fn owned_setting_plan(
 }
 
 fn header_field_press(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     place: &NodeEditorPlace,
     field: HeaderField,
     shown: &ShownValue,
@@ -655,12 +654,12 @@ fn header_field_press(
     NodeEditorPress::Plan(plan)
 }
 
-fn header_colour_of(engine: &EngineSnapshot, tree: u64, node: i32) -> Option<[f32; 3]> {
+fn header_colour_of(engine: &dyn SnapshotReads, tree: u64, node: i32) -> Option<[f32; 3]> {
     engine.node_header_color(NodeTreeId(tree), node)
 }
 
 pub fn node_editor_property_press(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     place: &NodeEditorPlace,
     path: &str,
     shown: &ShownValue,

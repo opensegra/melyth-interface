@@ -239,7 +239,7 @@ pub(crate) fn user_context() -> ActionContext<'static> {
 }
 
 pub(crate) fn shown_value(engine: &mut Engine, path: &str) -> ShownValue {
-    live_property_of(&engine.published_snapshot(), path).value
+    live_property_of(&*engine.published_snapshot(), path).value
 }
 
 fn history_failure(engine: &mut Engine, path: &str, before: &ShownValue, after: &ShownValue) -> Option<String> {
@@ -318,20 +318,20 @@ fn a_traced_property_row_sets_its_value_in_one_undo_step_kept_by_save_and_load_a
     let mut failures = Vec::new();
     let mut edited_paths = Vec::new();
     let startup = engine.published_snapshot();
-    let content = properties_content_of(&startup, startup.project().active_part(), None);
+    let content = properties_content_of(&*startup, startup.project().active_part(), None);
 
     for row in mapped_property_rows() {
         let path = drawn_path(&content, &row);
         let control = row.control;
         let snapshot = engine.published_snapshot();
-        let live = live_property_of(&snapshot, &path);
+        let live = live_property_of(&*snapshot, &path);
         if !live.settable {
             continue;
         }
 
         let reading = parse_engine_path(&path).ok().and_then(|parsed| snapshot.property(&parsed).ok());
         let Some(edited) = changed_value(&live.value, live.control.as_ref(), reading.as_ref()) else { continue };
-        let Some(action) = property_action_of(&snapshot, &path, &edited, None) else {
+        let Some(action) = property_action_of(&*snapshot, &path, &edited, None) else {
             failures.push(format!("{control}: `{path}` is settable and builds no action"));
             continue;
         };

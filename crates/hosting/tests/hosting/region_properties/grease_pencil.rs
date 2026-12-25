@@ -73,7 +73,7 @@ fn property_paths_of_tab(engine: &EngineSnapshot, tab: &str) -> Vec<String> {
 #[test]
 fn a_stroke_object_names_the_grease_pencil_data_and_material_tables() {
     let mut engine = stroke_object();
-    let content = content_of_active(&engine.published_snapshot());
+    let content = content_of_active(&*engine.published_snapshot());
 
     assert_eq!(content.table_of("data"), "data.grease_pencil");
     assert_eq!(content.table_of("material"), "material.grease_pencil");
@@ -84,7 +84,7 @@ fn a_mesh_keeps_the_material_table_it_had() {
     connect_application_engine().unwrap_or_else(|error| panic!("the contract matches the engine: {error}"));
 
     let mut engine = Engine::startup();
-    let content = content_of_active(&engine.published_snapshot());
+    let content = content_of_active(&*engine.published_snapshot());
 
     assert_eq!(content.table_of("data"), "data.mesh");
     assert_eq!(content.table_of("material"), "material");
@@ -93,8 +93,8 @@ fn a_mesh_keeps_the_material_table_it_had() {
 #[test]
 fn a_stroke_objects_owner_roots_reach_its_data_layer_group_and_material_style() {
     let mut engine = stroke_object();
-    let name = stroke_name(&engine.published_snapshot());
-    let content = content_of_active(&engine.published_snapshot());
+    let name = stroke_name(&*engine.published_snapshot());
+    let content = content_of_active(&*engine.published_snapshot());
     let object_data = format!("objects[\"{name}\"].data");
     let active_layer = format!("{object_data}.layers.active");
     let active_group = format!("{object_data}.layer_groups.active");
@@ -113,8 +113,8 @@ fn a_stroke_objects_owner_roots_reach_its_data_layer_group_and_material_style() 
 #[test]
 fn the_stroke_data_tabs_rows_resolve_to_the_layer_and_data_paths_the_interface_writes() {
     let mut engine = stroke_object();
-    let name = stroke_name(&engine.published_snapshot());
-    let paths = property_paths_of_tab(&engine.published_snapshot(), "data");
+    let name = stroke_name(&*engine.published_snapshot());
+    let paths = property_paths_of_tab(&*engine.published_snapshot(), "data");
     let object_data = format!("objects[\"{name}\"].data");
 
     for identifier in ["blend_mode", "opacity", "use_lights"] {
@@ -133,7 +133,7 @@ fn the_stroke_data_tabs_rows_resolve_to_the_layer_and_data_paths_the_interface_w
 #[test]
 fn the_stroke_material_tabs_rows_resolve_to_the_grease_pencil_style_paths() {
     let mut engine = stroke_object();
-    let paths = property_paths_of_tab(&engine.published_snapshot(), "material");
+    let paths = property_paths_of_tab(&*engine.published_snapshot(), "material");
 
     for identifier in ["mode", "stroke_style", "color", "fill_color", "texture_angle", "pass_index"] {
         let found = paths.iter().any(|path| path.ends_with(&format!(".grease_pencil.{identifier}")));
@@ -154,14 +154,14 @@ fn each_stroke_mode_asks_for_its_own_tool_tab() {
             .execute(Command::SetGreasePencilMode { mode: Some(parts) }, Source::User, None)
             .expect("the mode is set");
 
-        let content = content_of_active(&engine.published_snapshot());
+        let content = content_of_active(&*engine.published_snapshot());
 
         assert_eq!(content.table_of("tool"), tab, "{mode:?}");
     }
 
     engine.execute(Command::SetGreasePencilMode { mode: None }, Source::User, None).expect("the mode is left");
 
-    assert_eq!(content_of_active(&engine.published_snapshot()).table_of("tool"), "tool.object");
+    assert_eq!(content_of_active(&*engine.published_snapshot()).table_of("tool"), "tool.object");
 }
 
 fn content_of_active(engine: &EngineSnapshot) -> PropertiesContent {

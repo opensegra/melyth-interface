@@ -12,7 +12,6 @@ use melyth_actions::data::DataAction;
 use melyth_actions::press_plan::PressPlan;
 use melyth_engine_session::object_row_facts::ObjectRowFacts;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 pub fn scene_of_path(path: &str) -> Option<SceneId> {
     path.split('/').find_map(|key| match parse_row_target(key) {
@@ -59,7 +58,7 @@ fn restricts_object(column: RestrictionColumn, object: &ObjectRowFacts) -> bool 
 }
 
 pub fn restrict_object_plan(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     part: u64,
     column: RestrictionColumn,
     spread: RestrictionSpread,
@@ -77,7 +76,7 @@ pub fn restrict_object_plan(
 }
 
 pub fn restrict_collection_plan(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     collection: u64,
     column: RestrictionColumn,
     spread: RestrictionSpread,
@@ -102,7 +101,7 @@ pub fn restrict_collection_plan(
     }
 }
 
-pub fn toggle_lock_plan(engine: &EngineSnapshot, row: &str) -> PressPlan {
+pub fn toggle_lock_plan(engine: &dyn SnapshotReads, row: &str) -> PressPlan {
     let RowTarget::Object(id) = parse_row_target(row) else { return PressPlan::default() };
     let Some(locked) = engine.object_row_facts(PartId(id)).map(|object| object.is_locked) else {
         return PressPlan::default();

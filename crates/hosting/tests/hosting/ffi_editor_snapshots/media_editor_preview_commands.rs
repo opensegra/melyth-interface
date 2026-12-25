@@ -13,6 +13,7 @@ use melyth_action_values::sequencer::strip::view::ProxyRenderSize;
 use melyth_action_values::sequencer::strip::view::SequencerViewSettings;
 use melyth_action_values::sequencer::strip::view::SequencerViewType;
 use melyth_application::engine_connection::connect_application_engine;
+use melyth_application::engine_host::hosted_project_of;
 use melyth_application::engine_host::started_engine_host;
 use melyth_document_tools::history::execute::Source;
 use melyth_hosting::ffi_editor_snapshots::melyth_media_editors_snapshot::apply_media_editor_action;
@@ -46,7 +47,10 @@ fn with_a_text_strip() -> MelythEngine {
     strip.content_length = 25;
     strip.effect = EffectSettings::Text(Box::new(text));
 
-    let edited = melyth.engine.project().active_scene().and_then(|scene| scene.sequence_editor.clone());
+    let edited = hosted_project_of(melyth.engine.as_ref())
+        .expect("the host holds an engine")
+        .active_scene()
+        .and_then(|scene| scene.sequence_editor.clone());
 
     if let Some(mut editor) = edited {
         editor.strips = vec![strip].into();
@@ -60,7 +64,11 @@ fn with_a_text_strip() -> MelythEngine {
 }
 
 fn view_of(melyth: &MelythEngine) -> SequencerViewSettings {
-    match melyth.engine.project().active_scene().and_then(|scene| scene.sequence_editor.as_ref()) {
+    match hosted_project_of(melyth.engine.as_ref())
+        .expect("the host holds an engine")
+        .active_scene()
+        .and_then(|scene| scene.sequence_editor.as_ref())
+    {
         Some(editor) => editor.view,
         None => panic!("the scene keeps its sequence editor"),
     }
@@ -68,7 +76,7 @@ fn view_of(melyth: &MelythEngine) -> SequencerViewSettings {
 
 fn header_menus(melyth: &mut MelythEngine) -> Vec<String> {
     let Some(snapshot) =
-        media_editor_snapshot(&melyth.engine.published_snapshot(), OtherEditor::Sequencer, ShownRegions::default())
+        media_editor_snapshot(&*melyth.engine.published_snapshot(), OtherEditor::Sequencer, ShownRegions::default())
     else {
         panic!("the sequencer has a snapshot")
     };
@@ -153,7 +161,11 @@ fn the_view_settings_rows_each_write_through_their_action() {
     assert!(view.preview_overlay.shows_safe_margins);
     assert!(view.preview_overlay.composition_guides.shows_thirds);
 
-    let rect = match melyth.engine.project().active_scene().and_then(|scene| scene.sequence_editor.as_ref()) {
+    let rect = match hosted_project_of(melyth.engine.as_ref())
+        .expect("the host holds an engine")
+        .active_scene()
+        .and_then(|scene| scene.sequence_editor.as_ref())
+    {
         Some(editor) => editor.overlay_frame_rect,
         None => panic!("the scene keeps its sequence editor"),
     };
@@ -213,7 +225,11 @@ fn clicking_in_the_preview_puts_the_text_cursor_at_the_nearest_character() {
 }
 
 fn text_cursor_of(melyth: &MelythEngine) -> usize {
-    let editor = match melyth.engine.project().active_scene().and_then(|scene| scene.sequence_editor.as_ref()) {
+    let editor = match hosted_project_of(melyth.engine.as_ref())
+        .expect("the host holds an engine")
+        .active_scene()
+        .and_then(|scene| scene.sequence_editor.as_ref())
+    {
         Some(editor) => editor,
         None => panic!("the scene keeps its sequence editor"),
     };

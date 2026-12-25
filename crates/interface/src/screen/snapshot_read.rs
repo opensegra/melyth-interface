@@ -1,29 +1,29 @@
 use std::sync::Arc;
 
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 
 use crate::screen::part_region::PartRegion;
 
-pub type ReadOfSnapshot = Arc<dyn Fn(&EngineSnapshot, &mut dyn PartRegion) + Send + Sync>;
+pub type ReadOfSnapshot = Arc<dyn Fn(&dyn SnapshotReads, &mut dyn PartRegion) + Send + Sync>;
 
 #[derive(Clone)]
 pub struct SnapshotRead {
     kind: &'static str,
-    engine: Arc<EngineSnapshot>,
+    engine: Arc<dyn SnapshotReads>,
     read: ReadOfSnapshot,
 }
 
 impl SnapshotRead {
     pub fn new(
         kind: &'static str,
-        engine: Arc<EngineSnapshot>,
-        read: impl Fn(&EngineSnapshot, &mut dyn PartRegion) + Send + Sync + 'static,
+        engine: Arc<dyn SnapshotReads>,
+        read: impl Fn(&dyn SnapshotReads, &mut dyn PartRegion) + Send + Sync + 'static,
     ) -> SnapshotRead {
         SnapshotRead { kind, engine, read: Arc::new(read) }
     }
 
     pub fn apply_to(&self, region: &mut dyn PartRegion) {
-        (self.read)(&self.engine, region);
+        (self.read)(&*self.engine, region);
     }
 }
 

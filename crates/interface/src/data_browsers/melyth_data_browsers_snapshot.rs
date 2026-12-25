@@ -13,7 +13,6 @@ use melyth_actions::node_operations::mesh_spreadsheet::MeshDomain;
 use melyth_foundation::names::variant_names::named_variant;
 use melyth_foundation::names::variant_names::variant_name_or_empty;
 use melyth_action_values::geometry::mesh_spreadsheet::MeshSpreadsheet;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_engine_session::spreadsheet_fetch::SpreadsheetFetch;
 use melyth_action_values::geometry::spreadsheet_cell_text::SpreadsheetCellTooltip;
@@ -340,7 +339,7 @@ fn loaded_rows(pages: &[SpreadsheetPage], placements: &[SpreadsheetColumnPlaceme
     loaded
 }
 
-pub fn shown_spreadsheet_part(engine: &EngineSnapshot, settings: &SpreadsheetViewSettings) -> Option<u64> {
+pub fn shown_spreadsheet_part(engine: &dyn SnapshotReads, settings: &SpreadsheetViewSettings) -> Option<u64> {
     let active = engine.active_part();
     let kept = settings.shown_part.filter(|part| engine.object_row_facts(PartId(*part)).is_some());
 
@@ -354,7 +353,7 @@ pub const SPREADSHEET_READ_FIELDS: [DataField; 5] =
     [DataField::Name, DataField::Mesh, DataField::ObjectData, DataField::Modifiers, DataField::Selection];
 
 pub fn spreadsheet_snapshot(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     settings: &SpreadsheetViewSettings,
     wanted_rows: Range<usize>,
 ) -> SpreadsheetSnapshot {
@@ -412,7 +411,7 @@ pub fn spreadsheet_snapshot(
     snapshot
 }
 
-pub fn selection_filter_available(engine: &EngineSnapshot, part: u64) -> bool {
+pub fn selection_filter_available(engine: &dyn SnapshotReads, part: u64) -> bool {
     let part = PartId(part);
     let Some(found) = engine.object_facts(part) else {
         return false;

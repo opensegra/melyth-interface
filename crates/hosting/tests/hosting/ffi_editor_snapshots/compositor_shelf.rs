@@ -5,7 +5,7 @@ use melyth_operators::select_core::engine::engine_core::Engine;
 #[test]
 fn the_compositor_shelf_lists_the_reference_catalogs() {
     let mut engine = Engine::startup();
-    let spec = compositor_shelf_spec(&engine.published_snapshot());
+    let spec = compositor_shelf_spec(&*engine.published_snapshot());
 
     assert_eq!(spec.catalogs, vec!["Camera & Lens Effects", "Creative", "Utilities"]);
     assert!(spec.entries.iter().any(|entry| entry.name == "Vignette" && entry.enabled));
@@ -29,7 +29,7 @@ fn a_preferences_library_is_a_row_of_its_own_rather_than_one_row_called_custom()
 
     engine.services.asset_system.preferences.libraries.push(skins_folder);
 
-    let spec = compositor_shelf_spec(&engine.published_snapshot());
+    let spec = compositor_shelf_spec(&*engine.published_snapshot());
     let skins = spec.libraries.iter().find(|library| library.label == "Skins");
 
     assert!(spec.libraries.iter().all(|library| library.label != "Custom"));
@@ -42,7 +42,7 @@ fn a_preferences_library_is_a_row_of_its_own_rather_than_one_row_called_custom()
 
 #[test]
 fn tiles_drag_their_bundled_node_group() {
-    let spec = compositor_shelf_spec(&Engine::startup().published_snapshot());
+    let spec = compositor_shelf_spec(&*Engine::startup().published_snapshot());
     let vignette = spec.entries.iter().find(|entry| entry.name == "Vignette");
 
     assert_eq!(
@@ -53,7 +53,7 @@ fn tiles_drag_their_bundled_node_group() {
 
 #[test]
 fn tiles_without_a_preview_show_the_node_group_icon_not_a_loading_spinner() {
-    let spec = compositor_shelf_spec(&Engine::startup().published_snapshot());
+    let spec = compositor_shelf_spec(&*Engine::startup().published_snapshot());
 
     assert!(spec.entries.iter().all(|entry| entry.picture.is_none() && entry.icon == "NODETREE"));
 }

@@ -45,7 +45,7 @@ fn changed_operation(
         return Some(changed_axis(operation, base, axis, shown));
     }
     if let Some(identifier) = key.strip_prefix(NODE_TOOL_INPUT_PREFIX) {
-        return Some(changed_node_input(&melyth.engine.published_snapshot(), operation, identifier, shown));
+        return Some(changed_node_input(&*melyth.engine.published_snapshot(), operation, identifier, shown));
     }
     if let Some(base) = key.strip_suffix(DEGREES_SUFFIX) {
         let ShownValue::Real(degrees) = shown else { return Some(false) };

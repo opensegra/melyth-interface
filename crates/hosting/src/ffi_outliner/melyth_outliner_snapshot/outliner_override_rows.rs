@@ -1,4 +1,5 @@
 use melyth_action_values::assets::library::data::block_key::DataBlockKey;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_interface::outliner::outliner_data_block_kinds::kind_word;
 use melyth_interface::outliner::outliner_filter_entries::displays_shown;
 use melyth_interface::outliner::outliner_override_rows::hierarchies_rows;
@@ -19,11 +20,10 @@ use melyth_interface::outliner::outliner_snapshot::{
     OutlinerHeaderShown, OutlinerMessage, OutlinerSnapshot, RestrictionColumns, ShownOutlinerRow,
 };
 use melyth_interface::outliner::outliner_view_state::OutlinerViewState;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use std::collections::BTreeSet;
 
 fn shown_property(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     block: &ListedOverrideBlock,
     index: usize,
     shows_system: bool,
@@ -72,7 +72,7 @@ fn shown_property(
     Some(ShownProperty { index, labels, value: row_value, warning: None })
 }
 
-pub fn override_snapshot(engine: &EngineSnapshot, state: &OutlinerViewState) -> OutlinerSnapshot {
+pub fn override_snapshot(engine: &dyn SnapshotReads, state: &OutlinerViewState) -> OutlinerSnapshot {
     let (display, displays) = displays_shown(state);
     let blocks = listed_overrides(engine);
     let libraries = listed_libraries(engine);
@@ -106,7 +106,7 @@ pub fn override_snapshot(engine: &EngineSnapshot, state: &OutlinerViewState) -> 
 }
 
 fn properties_rows(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     state: &OutlinerViewState,
     blocks: &[ListedOverrideBlock],
     unused: &BTreeSet<DataBlockKey>,

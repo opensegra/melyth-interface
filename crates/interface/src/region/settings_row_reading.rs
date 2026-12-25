@@ -16,7 +16,6 @@ use melyth_interface_draw::layout_tree::{ChoiceOption, PropertyControl};
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_actions::operator_ids::Action;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 pub const MOTION_PATH_SETTINGS: &str = "motion_path_settings";
 const POSE_MOTION_PATH_SETTINGS: &str = "pose.motion_path_settings";
@@ -67,7 +66,7 @@ fn choices_of(identifier: &str) -> Option<&'static [(&'static str, &'static str)
     }
 }
 
-fn motion_settings_of(engine: &EngineSnapshot, object: &str, posed: bool) -> Option<MotionPathSettings> {
+fn motion_settings_of(engine: &dyn SnapshotReads, object: &str, posed: bool) -> Option<MotionPathSettings> {
     let part = PartId(engine.data_block_id(DataBlockKind::Object, &unquoted(object))?);
 
     match posed {
@@ -76,7 +75,7 @@ fn motion_settings_of(engine: &EngineSnapshot, object: &str, posed: bool) -> Opt
     }
 }
 
-fn collection_named(engine: &EngineSnapshot, collection: &str) -> Option<CollectionId> {
+fn collection_named(engine: &dyn SnapshotReads, collection: &str) -> Option<CollectionId> {
     engine.data_block_id(DataBlockKind::Collection, &unquoted(collection)).map(CollectionId)
 }
 
@@ -222,7 +221,7 @@ fn collection_flag_command(flag: &str, id: CollectionId, set: bool) -> Command {
     }
 }
 
-pub fn settings_row_property(engine: &EngineSnapshot, path: &str) -> Option<LiveProperty> {
+pub fn settings_row_property(engine: &dyn SnapshotReads, path: &str) -> Option<LiveProperty> {
     match parse_settings_row(path)? {
         SettingsRow::CollectionFlag { collection, flag } => {
             let found = engine.collection(collection_named(engine, collection)?)?;
@@ -261,7 +260,7 @@ pub fn settings_row_property(engine: &EngineSnapshot, path: &str) -> Option<Live
     }
 }
 
-pub fn settings_row_request(engine: &EngineSnapshot, path: &str, shown: &ShownValue) -> Option<Action> {
+pub fn settings_row_request(engine: &dyn SnapshotReads, path: &str, shown: &ShownValue) -> Option<Action> {
     match parse_settings_row(path)? {
         SettingsRow::CollectionFlag { collection, flag } => {
             let id = collection_named(engine, collection)?;

@@ -36,7 +36,7 @@ impl PartHost for ImagePartHost {
         if region.wants_workspace_start() {
             let _ = ensure_workspace_image(engine, &key.0);
 
-            start_image_editor_in_workspace(&engine.published_snapshot(), region, &key.0);
+            start_image_editor_in_workspace(&*engine.published_snapshot(), region, &key.0);
         }
 
         let area_key = editor_area_key(&key.0, key.1);
@@ -138,7 +138,7 @@ impl PartHost for ImagePartHost {
         let surface = &mut *pictures.surface;
         let shows_render_result = region.snapshot().shows_render_result();
 
-        pictures.wanted.extend(image_editor_pictures(&snapshot, region.snapshot()).into_iter().map(
+        pictures.wanted.extend(image_editor_pictures(&*snapshot, region.snapshot()).into_iter().map(
             |(picture, image, channels): (PictureId, ImageId, &str)| match shows_render_result {
                 true => (picture, PictureSource::RenderResult),
                 false => (picture, PictureSource::Image(image, channels.to_owned())),

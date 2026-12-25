@@ -14,7 +14,7 @@ fn a_selection_change_patches_the_rows_to_what_a_full_rebuild_shows() {
 
     let mut engine = Engine::startup();
     let state = OutlinerViewState::default();
-    let before = outliner_snapshot_in_view(&engine.published_snapshot(), &state, "outliner");
+    let before = outliner_snapshot_in_view(&*engine.published_snapshot(), &state, "outliner");
     let camera = engine
         .document
         .project
@@ -33,15 +33,15 @@ fn a_selection_change_patches_the_rows_to_what_a_full_rebuild_shows() {
         FieldKey::whole(DataKey::of(camera.0, DataField::Selection)),
         FieldKey::whole(DataKey::of(camera.0, DataField::Active)),
     ];
-    let patched = outliner_snapshot_patch(&published, &state, "outliner", &before, &changed)
+    let patched = outliner_snapshot_patch(&*published, &state, "outliner", &before, &changed)
         .unwrap_or_else(|| panic!("a selection change is patched"));
-    let rebuilt = outliner_snapshot_in_view(&published, &state, "outliner");
+    let rebuilt = outliner_snapshot_in_view(&*published, &state, "outliner");
 
     assert_ne!(before.rows, rebuilt.rows, "the selection moved to the camera");
     assert_eq!(patched, rebuilt, "the patch shows what a full rebuild shows");
 
     let renamed = [FieldKey::whole(DataKey::of(camera.0, DataField::Name))];
 
-    assert!(outliner_snapshot_patch(&published, &state, "outliner", &before, &renamed).is_none());
-    assert!(outliner_snapshot_patch(&published, &state, "outliner", &before, &[]).is_none());
+    assert!(outliner_snapshot_patch(&*published, &state, "outliner", &before, &renamed).is_none());
+    assert!(outliner_snapshot_patch(&*published, &state, "outliner", &before, &[]).is_none());
 }

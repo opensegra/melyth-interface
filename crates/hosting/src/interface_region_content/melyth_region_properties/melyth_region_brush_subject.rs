@@ -8,11 +8,10 @@ use melyth_interface::region::melyth_region_brush_subject::{
     BrushSubjectSource, FIELD_IDENTIFIERS, read_word, source_of,
 };
 use melyth_interface::region::melyth_region_widgets::paint_mode_of;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_render_core::interface_icons::brush_previews::brush_preview_picture;
 use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
 
-fn subject_of(engine: &EngineSnapshot, source: &BrushSubjectSource) -> Option<PanelSubject> {
+fn subject_of(engine: &dyn SnapshotReads, source: &BrushSubjectSource) -> Option<PanelSubject> {
     let paint = format!("scene.tool_settings.{}", source.paint_settings);
     let unified = format!("{paint}.unified_paint_settings");
     let owners = [format!("{paint}.brush"), paint.clone(), unified.clone()];
@@ -37,7 +36,7 @@ fn subject_of(engine: &EngineSnapshot, source: &BrushSubjectSource) -> Option<Pa
 }
 
 pub fn add_brush_card(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     mode: ViewportMode,
     content: &mut PropertiesContent,
 ) -> Option<PanelSubject> {

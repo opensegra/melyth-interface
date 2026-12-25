@@ -17,7 +17,7 @@ pub fn apply_media_widget_press(melyth: &mut MelythEngine, press: &MediaWidgetPr
 }
 
 pub fn apply_media_editor_operator(melyth: &mut MelythEngine, operator: MediaEditorOperator) -> bool {
-    let Some(action) = sequencer_action_of(&melyth.engine.published_snapshot(), operator) else { return false };
+    let Some(action) = sequencer_action_of(&*melyth.engine.published_snapshot(), operator) else { return false };
 
     melyth.engine.start_or_apply_action(action).is_ok()
 }

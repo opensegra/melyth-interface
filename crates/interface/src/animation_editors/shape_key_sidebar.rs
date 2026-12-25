@@ -7,7 +7,6 @@ use melyth_actions::press_plan::PressPlan;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface_draw::layout_tree::ChoiceOption;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 use crate::animation_editors::animation_editor_paths::NO_VERTEX_GROUP;
 use crate::animation_editors::editor_property::ShapeKeyField;
@@ -33,7 +32,7 @@ pub fn takes_shape_values(owner: ShapeKeyOwner, keys: &ShapeKeys, editing: bool)
     !keys.pinned && (!editing || mixes_while_editing)
 }
 
-pub fn shape_key_facts_of(engine: &EngineSnapshot, mode: AnimationEditorMode) -> Option<ShapeKeyFacts> {
+pub fn shape_key_facts_of(engine: &dyn SnapshotReads, mode: AnimationEditorMode) -> Option<ShapeKeyFacts> {
     if mode != AnimationEditorMode::ShapeKey {
         return None;
     }
@@ -82,7 +81,11 @@ pub fn edited_shape_key(
     Some(changed_settings(key, edit))
 }
 
-pub fn change_shape_key_plan(engine: &EngineSnapshot, field: ShapeKeyField, shown: &ShownValue) -> Option<PressPlan> {
+pub fn change_shape_key_plan(
+    engine: &dyn SnapshotReads,
+    field: ShapeKeyField,
+    shown: &ShownValue,
+) -> Option<PressPlan> {
     let part = engine.active_part()?;
     let (owner, keys) = engine.part_shape_keys(part)?;
     let index = keys.edited_key()?;

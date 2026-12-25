@@ -14,7 +14,6 @@ use melyth_interface_draw::layout_tree::{ChoiceOption, PropertyControl};
 use melyth_actions::actions_nodes::NodeAction;
 use melyth_action_values::node_editor::node_link_menu::LinkMenu;
 use melyth_actions::operator_ids::Action;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use std::collections::HashMap;
 use std::sync::LazyLock;
@@ -193,7 +192,7 @@ pub fn socket_edit_request(
 }
 
 pub fn tree_of<'engine>(
-    engine: &'engine EngineSnapshot,
+    engine: &'engine dyn SnapshotReads,
     owner: &str,
     part: Option<PartId>,
 ) -> Option<&'engine NodeTreeData> {
@@ -206,7 +205,7 @@ pub fn tree_of<'engine>(
     engine.node_tree(tree)
 }
 
-pub fn add_node_views(engine: &EngineSnapshot, part: Option<PartId>, content: &mut PropertiesContent) {
+pub fn add_node_views(engine: &dyn SnapshotReads, part: Option<PartId>, content: &mut PropertiesContent) {
     for view_owner in &NODE_VIEW_OWNERS {
         let Some(tree) = tree_of(engine, view_owner.owner, part) else { continue };
         let Some(output) = output_node_of(tree, view_owner.output) else { continue };
@@ -244,7 +243,7 @@ pub fn add_node_views(engine: &EngineSnapshot, part: Option<PartId>, content: &m
 }
 
 pub fn node_view_request(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     part: Option<PartId>,
     path: &str,
     shown: &ShownValue,

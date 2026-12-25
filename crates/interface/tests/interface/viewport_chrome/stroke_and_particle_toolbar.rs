@@ -136,7 +136,7 @@ fn the_engine_reports_particle_edit_and_stroke_paint_modes_to_the_toolbar() {
         .execute(&mut engine.document.project, Command::SetParticleEditing { parts: vec![active] }, Source::User)
         .unwrap_or_else(|error| panic!("{error}"));
 
-    assert_eq!(chrome_mode_of(&engine.published_snapshot()), ChromeMode::ParticleEdit);
+    assert_eq!(chrome_mode_of(&*engine.published_snapshot()), ChromeMode::ParticleEdit);
 
     engine
         .history
@@ -177,7 +177,7 @@ fn the_engine_reports_particle_edit_and_stroke_paint_modes_to_the_toolbar() {
 
     let snapshot = engine.published_snapshot();
 
-    assert_eq!(chrome_mode_of(&snapshot), ChromeMode::PaintGreasePencil);
+    assert_eq!(chrome_mode_of(&*snapshot), ChromeMode::PaintGreasePencil);
     assert!(snapshot.project().active_grease_pencil_mode().is_some());
 }
 

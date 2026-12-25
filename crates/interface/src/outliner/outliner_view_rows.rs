@@ -12,12 +12,11 @@ use melyth_actions::outliner_view::OutlinerView;
 use melyth_actions::outliner_view::outliner_open_changes::{OutlinerOpenChange, OutlinerOpening as OpenedRows};
 use melyth_actions::outliner_view::outliner_settings::{OutlinerFilters, OutlinerViewRequest};
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_screen_values::screen_layout::editor_kind::OutlinerDisplay;
 use std::collections::BTreeSet;
 
 pub fn opened_changes(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     state: &OutlinerViewState,
     view: &OutlinerViewRequest,
 ) -> (Vec<OpenChange>, Option<String>) {
@@ -43,7 +42,7 @@ pub fn open_changes_of(changes: &[OutlinerOpenChange]) -> Vec<OpenChange> {
     changes.iter().map(|change| OpenChange { path: change.path.clone(), open: change.stored }).collect()
 }
 
-pub fn is_mesh(engine: &EngineSnapshot, part: PartId) -> bool {
+pub fn is_mesh(engine: &dyn SnapshotReads, part: PartId) -> bool {
     engine.object_row_facts(part).is_some_and(|row| row.is_mesh)
 }
 
@@ -105,7 +104,7 @@ pub struct RowContext<'facts> {
     pub own_selection: &'facts OutlinerOwnSelection,
 }
 
-pub fn mark_armature_row(engine: &EngineSnapshot, target: &RowTarget, row: &mut ShownOutlinerRow) {
+pub fn mark_armature_row(engine: &dyn SnapshotReads, target: &RowTarget, row: &mut ShownOutlinerRow) {
     match target {
         RowTarget::Bone { object, bone, posed } => {
             let armature = engine.armature_of(PartId(*object));

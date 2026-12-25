@@ -213,22 +213,22 @@ impl InterfaceSession {
         let active = snapshot.active_part().and_then(name_of);
         let mut selected: Vec<String> = snapshot.selected_parts().into_iter().filter_map(name_of).collect();
         let mut objects: Vec<String> = snapshot.every_object_row().into_iter().map(|row| row.name).collect();
-        let mode = viewport_mode_of(&snapshot);
+        let mode = viewport_mode_of(&*snapshot);
 
         selected.sort();
         objects.sort();
 
         let transform = active.as_ref().map(|name| {
             let read = |property: &str| {
-                reals_of(live_property_of(&snapshot, &format!("objects[\"{name}\"].{property}")).value)
+                reals_of(live_property_of(&*snapshot, &format!("objects[\"{name}\"].{property}")).value)
             };
 
             ObjectTransform { location: read("location"), rotation: read("rotation_euler"), scale: read("scale") }
         });
-        let mode_identifier = engine_mode_identifier(&snapshot, mode);
+        let mode_identifier = engine_mode_identifier(&*snapshot, mode);
         let edits_mesh = active.is_some()
             && mode_identifier == "EDIT"
-            && active_object_data(&snapshot) == ActiveObjectData::Edited(EditedData::Mesh);
+            && active_object_data(&*snapshot) == ActiveObjectData::Edited(EditedData::Mesh);
         let edit_mesh = snapshot.edit_statistics().filter(|_| edits_mesh).map(|counted| {
             reading_value(&EditMeshCounts { verts: counted.vertices, edges: counted.edges, faces: counted.faces })
         });

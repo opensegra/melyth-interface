@@ -88,7 +88,7 @@ fn operator_ids(nodes: &[PanelRow], ids: &mut Vec<String>) {
 fn each_particle_cards_cache_list_holds_only_its_own_caches() {
     let (mut engine, cube) = cube_with_two_particle_systems();
     let snapshot = engine.published_snapshot();
-    let content = properties_content_of(&snapshot, Some(cube), None);
+    let content = properties_content_of(&*snapshot, Some(cube), None);
 
     assert_eq!(content.physics.len(), 2, "one card per particle system");
     assert_eq!(content.physics[0].cache_slot, 0);
@@ -105,7 +105,7 @@ fn each_particle_cards_cache_list_holds_only_its_own_caches() {
 #[test]
 fn a_drawn_cache_row_carries_the_card_it_was_drawn_in() {
     let (mut engine, cube) = cube_with_two_particle_systems();
-    let content = properties_content_of(&engine.published_snapshot(), Some(cube), None);
+    let content = properties_content_of(&*engine.published_snapshot(), Some(cube), None);
     let mut ids = Vec::new();
 
     for panel in panels_with_content(PARTICLES_TAB, &content) {
@@ -122,7 +122,7 @@ fn a_drawn_cache_row_carries_the_card_it_was_drawn_in() {
 fn picking_a_cache_row_asks_for_that_cards_cache_slot() {
     let (mut engine, cube) = cube_with_two_particle_systems();
     let snapshot = engine.published_snapshot();
-    let content = properties_content_of(&snapshot, Some(cube), None);
+    let content = properties_content_of(&*snapshot, Some(cube), None);
     let row = ListRowOperator { list: card_list_key(Some(1), POINT_CACHES), index: 1 };
     let held = &*snapshot;
 
@@ -143,7 +143,7 @@ fn picking_a_cache_row_asks_for_that_cards_cache_slot() {
 fn picking_a_target_row_writes_that_cards_own_active_index() {
     let (mut engine, cube) = cube_with_two_particle_systems();
     let snapshot = engine.published_snapshot();
-    let content = properties_content_of(&snapshot, Some(cube), None);
+    let content = properties_content_of(&*snapshot, Some(cube), None);
     let held = &*snapshot;
     let request = physics_card_row_request(&content, held, (1, TARGETS), 0);
 
@@ -156,7 +156,7 @@ fn picking_a_target_row_writes_that_cards_own_active_index() {
 
 fn pick_row(engine: &mut Engine, content: &PropertiesContent, row: &ListRowOperator) {
     let snapshot = engine.published_snapshot();
-    let Some(request) = list_row_request(content, &snapshot, row) else { panic!("{}: no request", row.id()) };
+    let Some(request) = list_row_request(content, &*snapshot, row) else { panic!("{}: no request", row.id()) };
 
     match request {
         ListRowRequest::Action(action) => apply(engine, *action),
@@ -219,7 +219,7 @@ fn picking_a_boid_rule_row_moves_the_active_states_own_rule_index() {
 
     apply(&mut engine, Action::Boid(BoidAction::RuleAdd { rule_type: None, part: Some(cube) }));
 
-    let content = properties_content_of(&engine.published_snapshot(), Some(cube), None);
+    let content = properties_content_of(&*engine.published_snapshot(), Some(cube), None);
     let card = card_of_kind(&content, PARTICLES_CARD);
 
     assert_eq!(content.list(&card_list_key(Some(card), BOID_RULES)).map(|list| list.rows.len()), Some(3));
@@ -241,7 +241,7 @@ fn picking_an_instance_weight_row_moves_that_cards_own_active_weight() {
         .execute(Command::SetParticleSettings { particle_settings: all }, Source::User, None)
         .expect("the weights are set");
 
-    let content = properties_content_of(&engine.published_snapshot(), Some(cube), None);
+    let content = properties_content_of(&*engine.published_snapshot(), Some(cube), None);
     let card = card_of_kind(&content, PARTICLES_CARD);
 
     assert_eq!(content.list(&card_list_key(Some(card), INSTANCE_WEIGHTS)).map(|list| list.rows.len()), Some(2));
@@ -276,7 +276,7 @@ fn picking_a_canvas_surface_row_moves_the_canvass_active_surface() {
     apply(&mut engine, Action::DynamicPaint(DynamicPaintAction::TypeToggle { paint_type: None }));
     apply(&mut engine, Action::DynamicPaint(DynamicPaintAction::SurfaceSlotAdd));
 
-    let content = properties_content_of(&engine.published_snapshot(), Some(cube), None);
+    let content = properties_content_of(&*engine.published_snapshot(), Some(cube), None);
     let card = card_of_kind(&content, DYNAMIC_PAINT_CARD);
 
     assert_eq!(content.list(&card_list_key(Some(card), CANVAS_SURFACES)).map(|list| list.rows.len()), Some(2));

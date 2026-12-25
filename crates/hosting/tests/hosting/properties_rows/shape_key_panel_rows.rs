@@ -47,7 +47,7 @@ fn root_of(engine: &mut Engine, owner: &str) -> String {
     let snapshot = engine.published_snapshot();
     let part = snapshot.active_part().unwrap_or_else(|| panic!("an active object"));
 
-    shape_key_owner_roots(&snapshot, part)
+    shape_key_owner_roots(&*snapshot, part)
         .into_iter()
         .find(|(name, _)| *name == owner)
         .map(|(_, root)| root)
@@ -55,7 +55,7 @@ fn root_of(engine: &mut Engine, owner: &str) -> String {
 }
 
 fn edit_row(engine: &mut Engine, path: &str, edited: ShownValue) {
-    let action = property_action_of(&engine.published_snapshot(), path, &edited, None)
+    let action = property_action_of(&*engine.published_snapshot(), path, &edited, None)
         .unwrap_or_else(|| panic!("`{path}` builds no action from {edited:?}"));
 
     perform(engine, action);

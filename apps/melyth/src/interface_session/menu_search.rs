@@ -88,7 +88,7 @@ impl InterfaceSession {
             let Some(bar) = editor_menu_bar_of(&area.editor) else { continue };
             let menus = match area.editor {
                 ScreenEditor::Viewport => {
-                    viewport_chrome_snapshot(&self.melyth.engine.published_snapshot()).header_menus
+                    viewport_chrome_snapshot(&*self.melyth.engine.published_snapshot()).header_menus
                 }
                 _ => menus_of_bar(bar),
             };

@@ -28,7 +28,6 @@ use melyth_actions::data::DataAction;
 use melyth_actions::operator_ids::Action;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::data_block_store::Store;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_screen_values::screen_layout::other_editor::OtherEditor;
 
 pub fn is_media_editor(editor: OtherEditor) -> bool {
@@ -53,7 +52,7 @@ pub fn tool_icon_of(title: &str) -> &'static str {
     }
 }
 
-pub fn preview_region_shown(engine: &EngineSnapshot, editor: OtherEditor) -> bool {
+pub fn preview_region_shown(engine: &dyn SnapshotReads, editor: OtherEditor) -> bool {
     match editor {
         OtherEditor::Clip => {
             matches!(engine.clip_editor().view_type, ClipEditorViewType::Graph | ClipEditorViewType::DopeSheet)
@@ -62,7 +61,7 @@ pub fn preview_region_shown(engine: &EngineSnapshot, editor: OtherEditor) -> boo
     }
 }
 
-pub fn header_shown_of(engine: &EngineSnapshot, editor: OtherEditor) -> MediaHeaderShown {
+pub fn header_shown_of(engine: &dyn SnapshotReads, editor: OtherEditor) -> MediaHeaderShown {
     let view = engine.sequence_editor().map_or_else(Default::default, |editor| editor.view);
     let clip_editor = engine.clip_editor();
 
@@ -76,11 +75,11 @@ pub fn header_shown_of(engine: &EngineSnapshot, editor: OtherEditor) -> MediaHea
     }
 }
 
-pub fn sequencer_view_type_of(engine: &EngineSnapshot) -> SequencerViewType {
+pub fn sequencer_view_type_of(engine: &dyn SnapshotReads) -> SequencerViewType {
     engine.sequence_editor().map_or_else(Default::default, |editor| editor.view.view_type)
 }
 
-pub fn tools_of(engine: &EngineSnapshot, editor: OtherEditor) -> Vec<ToolButton> {
+pub fn tools_of(engine: &dyn SnapshotReads, editor: OtherEditor) -> Vec<ToolButton> {
     let view_type = sequencer_view_type_of(engine);
 
     editor
@@ -95,7 +94,7 @@ pub fn tools_of(engine: &EngineSnapshot, editor: OtherEditor) -> Vec<ToolButton>
         .collect()
 }
 
-pub fn sidebar_tabs_of(engine: &EngineSnapshot, editor: OtherEditor, content: &MediaContent) -> Vec<SidebarTab> {
+pub fn sidebar_tabs_of(engine: &dyn SnapshotReads, editor: OtherEditor, content: &MediaContent) -> Vec<SidebarTab> {
     match (editor, content) {
         (OtherEditor::Sequencer, MediaContent::Sequencer { strips, .. }) => sequencer_sidebar_tabs(strips),
         (OtherEditor::Clip, _) => clip_sidebar_tabs(engine),
@@ -103,14 +102,14 @@ pub fn sidebar_tabs_of(engine: &EngineSnapshot, editor: OtherEditor, content: &M
     }
 }
 
-pub fn toolbar_tabs_of(engine: &EngineSnapshot, editor: OtherEditor) -> Vec<SidebarTab> {
+pub fn toolbar_tabs_of(engine: &dyn SnapshotReads, editor: OtherEditor) -> Vec<SidebarTab> {
     match editor {
         OtherEditor::Clip => clip_toolbar_tabs(engine),
         _ => Vec::new(),
     }
 }
 
-pub fn media_poll_facts_of(engine: &EngineSnapshot, editor: OtherEditor) -> MediaPollFacts {
+pub fn media_poll_facts_of(engine: &dyn SnapshotReads, editor: OtherEditor) -> MediaPollFacts {
     match editor {
         OtherEditor::Clip => {
             let clip_editor = engine.clip_editor();
@@ -138,7 +137,7 @@ pub fn media_poll_facts_of(engine: &EngineSnapshot, editor: OtherEditor) -> Medi
     }
 }
 
-pub fn frame_timing_of(engine: &EngineSnapshot) -> FrameTiming {
+pub fn frame_timing_of(engine: &dyn SnapshotReads) -> FrameTiming {
     let Some(timing) = engine.scene_timing() else { return FrameTiming::default() };
 
     let (frame_start, frame_end) = if timing.use_preview_range {
@@ -157,7 +156,7 @@ pub fn frame_timing_of(engine: &EngineSnapshot) -> FrameTiming {
     }
 }
 
-pub fn playback_state_of(engine: &EngineSnapshot) -> PlaybackState {
+pub fn playback_state_of(engine: &dyn SnapshotReads) -> PlaybackState {
     let keyframing = &engine.tool_settings().keyframing;
 
     PlaybackState {
@@ -167,7 +166,7 @@ pub fn playback_state_of(engine: &EngineSnapshot) -> PlaybackState {
     }
 }
 
-pub fn sequencer_content_of(engine: &EngineSnapshot) -> (MediaContent, Option<ContentNotice>) {
+pub fn sequencer_content_of(engine: &dyn SnapshotReads) -> (MediaContent, Option<ContentNotice>) {
     let view = sequencer_view_shown(sequencer_view_type_of(engine));
     let preview = preview_content_of(engine).map(|content| content.shown);
     let timing = frame_timing_of(engine);
@@ -204,13 +203,13 @@ pub fn sequencer_content_of(engine: &EngineSnapshot) -> (MediaContent, Option<Co
     )
 }
 
-pub fn clip_content_of(engine: &EngineSnapshot) -> (MediaContent, Option<ContentNotice>) {
+pub fn clip_content_of(engine: &dyn SnapshotReads) -> (MediaContent, Option<ContentNotice>) {
     let (clip, notice) = clip_canvas_of(engine);
 
     (MediaContent::Clip { clip }, notice)
 }
 
-pub fn content_of(engine: &EngineSnapshot, editor: OtherEditor) -> (MediaContent, Option<ContentNotice>) {
+pub fn content_of(engine: &dyn SnapshotReads, editor: OtherEditor) -> (MediaContent, Option<ContentNotice>) {
     match editor {
         OtherEditor::Clip => clip_content_of(engine),
         _ => sequencer_content_of(engine),
@@ -218,7 +217,7 @@ pub fn content_of(engine: &EngineSnapshot, editor: OtherEditor) -> (MediaContent
 }
 
 pub fn media_editor_snapshot(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     editor: OtherEditor,
     regions: ShownRegions,
 ) -> Option<MediaEditorSnapshot> {
@@ -240,7 +239,7 @@ pub fn media_editor_snapshot(
     })
 }
 
-pub fn sequencer_action_of(engine: &EngineSnapshot, operator: MediaEditorOperator) -> Option<Action> {
+pub fn sequencer_action_of(engine: &dyn SnapshotReads, operator: MediaEditorOperator) -> Option<Action> {
     let select = |action: SequencerSelectAction| Some(Action::SequencerSelect(action));
     let edit = |action: SequencerAction| Some(Action::Sequencer(action));
 

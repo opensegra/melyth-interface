@@ -23,7 +23,7 @@ const MESH_TEXTURE_SPACE_SIZE: &str = "meshes[\"Cube\"].texspace_size";
 
 fn row_edit_keys(engine: &mut Engine, path: &str, edited: ShownValue) -> usize {
     let snapshot = engine.published_snapshot();
-    let action = property_action_of(&snapshot, path, &edited, None)
+    let action = property_action_of(&*snapshot, path, &edited, None)
         .unwrap_or_else(|| panic!("`{path}` builds no action from {edited:?}"));
 
     apply_action(engine, user_context(), action)
@@ -66,13 +66,13 @@ fn texture_space_rows_are_disabled_while_auto_texture_space_is_on_and_set_once_i
     let mut engine = startup_engine();
 
     for path in [MESH_TEXTURE_SPACE_LOCATION, MESH_TEXTURE_SPACE_SIZE] {
-        assert!(!live_property_of(&engine.published_snapshot(), path).settable, "`{path}` is disabled while auto");
+        assert!(!live_property_of(&*engine.published_snapshot(), path).settable, "`{path}` is disabled while auto");
     }
 
     assert!(row_edit_keys(&mut engine, MESH_AUTO_TEXTURE_SPACE, ShownValue::Flag(false)) > 0);
 
     for path in [MESH_TEXTURE_SPACE_LOCATION, MESH_TEXTURE_SPACE_SIZE] {
-        assert!(live_property_of(&engine.published_snapshot(), path).settable, "`{path}` is enabled once not auto");
+        assert!(live_property_of(&*engine.published_snapshot(), path).settable, "`{path}` is enabled once not auto");
     }
 
     let location = ShownValue::Reals(vec![0.5, 0.0, 0.25]);
@@ -132,7 +132,7 @@ const SCRIPT_ARRIVAL: &str = "#157";
 #[test]
 fn a_choice_the_setter_refuses_is_offered_as_arriving() {
     let mut engine = startup_engine();
-    let live = live_property_of(&engine.published_snapshot(), FREESTYLE_CONTROL_MODE);
+    let live = live_property_of(&*engine.published_snapshot(), FREESTYLE_CONTROL_MODE);
     let Some(PropertyControl::Choice { options, .. }) = live.control else {
         panic!("the control mode row is not a choice row");
     };

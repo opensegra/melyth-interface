@@ -9,7 +9,6 @@ use melyth_engine_session::part_modifier_facts::{ModifierFacts, PartModifierFact
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_interface_draw::layout_tree::CurvePoints;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
 
 use crate::region::live_property_reading::live_property_of;
@@ -54,14 +53,14 @@ fn grouped_thousands(count: i64) -> String {
     if count < 0 { format!("-{grouped}") } else { grouped }
 }
 
-fn shown_text(engine: &EngineSnapshot, path: &str) -> Option<String> {
+fn shown_text(engine: &dyn SnapshotReads, path: &str) -> Option<String> {
     match live_property_of(engine, path).value {
         ShownValue::Text(text) | ShownValue::Choice(text) => Some(text),
         _ => None,
     }
 }
 
-fn shown_whole(engine: &EngineSnapshot, path: &str) -> Option<i64> {
+fn shown_whole(engine: &dyn SnapshotReads, path: &str) -> Option<i64> {
     match live_property_of(engine, path).value {
         ShownValue::Whole(whole) => Some(whole),
         ShownValue::Real(real) => Some(real as i64),
@@ -107,7 +106,7 @@ fn falloff_curve_of(part: PartId, shown: &ShownModifier<'_>) -> Option<CurveCont
     })
 }
 
-fn add_projectors(engine: &EngineSnapshot, shown: &ShownModifier<'_>, content: &mut PropertiesContent) {
+fn add_projectors(engine: &dyn SnapshotReads, shown: &ShownModifier<'_>, content: &mut PropertiesContent) {
     let count = shown_whole(engine, &format!("{}.projector_count", shown.path)).unwrap_or_default().max(0);
     let names: Vec<String> = (0..count)
         .map(|place| shown_text(engine, &format!("{}.projectors[{place}].object", shown.path)).unwrap_or_default())
@@ -121,7 +120,7 @@ fn add_projectors(engine: &EngineSnapshot, shown: &ShownModifier<'_>, content: &
     ));
 }
 
-fn add_cache_file(engine: &EngineSnapshot, shown: &ShownModifier<'_>, content: &mut PropertiesContent) {
+fn add_cache_file(engine: &dyn SnapshotReads, shown: &ShownModifier<'_>, content: &mut PropertiesContent) {
     let Some(name) = shown_text(engine, &format!("{}.{CACHE_FILE_KEY}", shown.path)) else { return };
     let Some(cache_file) = engine.cache_file_facts(&name) else { return };
 
@@ -166,7 +165,7 @@ fn add_object_facts(facts: &PartModifierFacts, mode: ViewportMode, content: &mut
 }
 
 pub fn add_modifier_content(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     part: Option<PartId>,
     mode: ViewportMode,
     content: &mut PropertiesContent,

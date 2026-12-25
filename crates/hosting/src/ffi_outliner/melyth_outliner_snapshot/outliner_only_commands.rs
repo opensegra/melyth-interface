@@ -10,7 +10,7 @@ pub fn drop_outliner_selection(
     view: &OutlinerViewRequest,
     drop: OwnSelectionDrop,
 ) -> bool {
-    let activation = own_selection_drop_activation(&melyth.engine.published_snapshot(), area, view, &drop);
+    let activation = own_selection_drop_activation(&*melyth.engine.published_snapshot(), area, view, &drop);
 
     if let Some(activation) = activation
         && !melyth.engine.perform_press_plan(activation)
@@ -18,7 +18,7 @@ pub fn drop_outliner_selection(
         return false;
     }
 
-    let plan = own_selection_drop_plan(&melyth.engine.published_snapshot(), area, view, drop);
+    let plan = own_selection_drop_plan(&*melyth.engine.published_snapshot(), area, view, drop);
 
     melyth.engine.perform_press_plan(plan)
 }

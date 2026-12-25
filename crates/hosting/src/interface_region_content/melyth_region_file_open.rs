@@ -1,6 +1,5 @@
 use melyth_action_values::assets::library::data::block_key::DataBlockKind;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_interface::region::path_key_quoting::quoted;
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
 use melyth_interface::panels::modifier_widget_keys::{
@@ -10,7 +9,7 @@ use melyth_interface::region::melyth_region_file_open::{CACHE_FILE_EXTENSIONS, F
 use melyth_interface::region::properties_editor::PropertiesEditor;
 
 pub fn file_open_request(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     editor: &PropertiesEditor,
     operation: &PressedOperation,
 ) -> Option<FileOpenRequest> {

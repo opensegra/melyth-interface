@@ -23,7 +23,7 @@ fn the_performance_device_row_reaches_the_scene_in_one_undo_step_and_reads_back(
     let mut melyth = MelythEngine::started(started_engine_host(0));
     let place = compositor_place();
     let undo_steps = engine_of(&mut melyth).history.undo_history.pushed;
-    let shown = node_editor_snapshot(&melyth.engine.published_snapshot(), &place);
+    let shown = node_editor_snapshot(&*melyth.engine.published_snapshot(), &place);
     let content = sidebar_content(&shown, SidebarTab::Options, &NodeAreaOptions::default(), &panels_closed_at_first());
 
     assert!(content.values.contains_key(COMPOSITOR_DEVICE_PATH), "the Performance panel shows its Device row");
@@ -39,7 +39,7 @@ fn the_performance_device_row_reaches_the_scene_in_one_undo_step_and_reads_back(
     assert_eq!(edited, NodeEditorOutcome::Applied(true), "the Device row writes the scene's compositor device");
     assert_eq!(engine_of(&mut melyth).history.undo_history.pushed, undo_steps + 1, "one edit is one undo step");
 
-    let read_back = node_editor_snapshot(&melyth.engine.published_snapshot(), &place);
+    let read_back = node_editor_snapshot(&*melyth.engine.published_snapshot(), &place);
     let device = read_back.compositor_settings.as_ref().map(|settings| settings.device.as_str());
 
     assert_eq!(device, Some("CPU"), "the sidebar reads the written device back");

@@ -34,7 +34,7 @@ impl PartHost for MediaPartHost {
 
         if refresh.stale {
             if let Some(media) = area.typed_region::<MediaPartRegion>() {
-                let shown = preview_region_shown(&published, other_editor_of_media(media.kind));
+                let shown = preview_region_shown(&*published, other_editor_of_media(media.kind));
 
                 area.show_region(RegionType::Preview, shown);
             }
@@ -92,7 +92,7 @@ impl PartHost for MediaPartHost {
 
         match media.kind {
             MediaEditorKind::Clip => {
-                let Some(shown) = clip_picture_pixels(&engine.published_snapshot()) else { return };
+                let Some(shown) = clip_picture_pixels(&*engine.published_snapshot()) else { return };
                 if surface.picture_revision(shown.picture) == Some(shown.revision) {
                     return;
                 }
@@ -105,7 +105,7 @@ impl PartHost for MediaPartHost {
                 }
             }
             MediaEditorKind::Sequencer => {
-                for shown in sequencer_preview_pixels(&engine.published_snapshot()) {
+                for shown in sequencer_preview_pixels(&*engine.published_snapshot()) {
                     if surface.picture_revision(shown.picture) == Some(shown.revision) {
                         continue;
                     }

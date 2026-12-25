@@ -1,3 +1,4 @@
+use melyth_application::engine_host::hosted_project_of;
 use melyth_application::engine_connection::connect_application_engine;
 use melyth_application::engine_host::{hosted_engine_of, started_engine_host};
 use melyth_operators::select_core::engine::engine_core::Engine;
@@ -176,7 +177,11 @@ fn the_creature_row_plays_the_picked_motion_on_the_active_armature() {
     let armature = performed.created().first().copied().unwrap_or_default();
 
     let part = PartId(armature);
-    let mut rig = melyth.engine.project().armature_of(part).cloned().expect("armature");
+    let mut rig = hosted_project_of(melyth.engine.as_ref())
+        .expect("the host holds an engine")
+        .armature_of(part)
+        .cloned()
+        .expect("armature");
     let mut bones = vec![Bone::new("spine", [0.0, -0.3, 0.6], [0.0, 0.3, 0.6])];
 
     for (side, x) in [("L", 0.1), ("R", -0.1)] {
@@ -240,7 +245,11 @@ fn a_line_of_action_drawn_up_and_to_the_right_leans_the_spine_and_keeps_it_strai
     )
     .unwrap_or_else(|error| panic!("{error}"));
     let part = PartId(performed.created().first().copied().unwrap_or_default());
-    let mut rig = melyth.engine.project().armature_of(part).cloned().unwrap_or_else(|| panic!("armature"));
+    let mut rig = hosted_project_of(melyth.engine.as_ref())
+        .expect("the host holds an engine")
+        .armature_of(part)
+        .cloned()
+        .unwrap_or_else(|| panic!("armature"));
 
     rig.bones = vec![
         Bone::new("spine", [0.0, 0.0, 0.0], [0.0, 0.0, 0.3]),
@@ -260,7 +269,11 @@ fn a_line_of_action_drawn_up_and_to_the_right_leans_the_spine_and_keeps_it_strai
     assert_eq!(engine_of(&mut melyth).history.undo_history.position(), steps + 1);
     assert_eq!(engine_of(&mut melyth).history.undo_history.next_undo().map(|(label, _)| label), Some("Pose By Line Of Action"));
 
-    let pose = melyth.engine.project().part(part).and_then(|found| found.pose.as_deref().cloned()).unwrap_or_else(|| panic!("a pose"));
+    let pose = hosted_project_of(melyth.engine.as_ref())
+        .expect("the host holds an engine")
+        .part(part)
+        .and_then(|found| found.pose.as_deref().cloned())
+        .unwrap_or_else(|| panic!("a pose"));
     let turn_of = |name: &str| {
         let channel = pose.channel(name).unwrap_or_else(|| panic!("{name}"));
         let [scalar, x, y, z] = channel.rotation_quaternion;
@@ -286,7 +299,11 @@ fn single_spine_armature(melyth: &mut MelythEngine) -> PartId {
     )
     .unwrap_or_else(|error| panic!("{error}"));
     let part = PartId(performed.created().first().copied().unwrap_or_default());
-    let mut rig = melyth.engine.project().armature_of(part).cloned().unwrap_or_else(|| panic!("armature"));
+    let mut rig = hosted_project_of(melyth.engine.as_ref())
+        .expect("the host holds an engine")
+        .armature_of(part)
+        .cloned()
+        .unwrap_or_else(|| panic!("armature"));
 
     rig.bones = vec![Bone::new("spine", [0.0, 0.0, 0.0], [0.0, 0.0, 0.3])];
     engine_of(melyth).execute(Command::SetArmature { armature: Box::new(rig) }, Source::User, None).unwrap_or_else(|error| panic!("{error}"));
@@ -295,7 +312,11 @@ fn single_spine_armature(melyth: &mut MelythEngine) -> PartId {
 }
 
 fn spine_turn(melyth: &MelythEngine, part: PartId) -> Quat {
-    let pose = melyth.engine.project().part(part).and_then(|found| found.pose.as_deref().cloned()).unwrap_or_else(|| panic!("a pose"));
+    let pose = hosted_project_of(melyth.engine.as_ref())
+        .expect("the host holds an engine")
+        .part(part)
+        .and_then(|found| found.pose.as_deref().cloned())
+        .unwrap_or_else(|| panic!("a pose"));
     let [scalar, x, y, z] = pose.channel("spine").unwrap_or_else(|| panic!("spine")).rotation_quaternion;
 
     Quat::from_xyzw(x, y, z, scalar)
@@ -313,7 +334,11 @@ fn two_kept_poses_and_a_stroke_between_them_record_a_performance_as_keys_in_one_
 
     assert!(applied_l16_form(&mut melyth, &mut state, &L16FormCommand::PlacePuppetSpot));
 
-    let mut pose = melyth.engine.project().part(part).and_then(|found| found.pose.as_deref().cloned()).unwrap_or_default();
+    let mut pose = hosted_project_of(melyth.engine.as_ref())
+        .expect("the host holds an engine")
+        .part(part)
+        .and_then(|found| found.pose.as_deref().cloned())
+        .unwrap_or_default();
 
     pose.channels.retain(|channel| channel.name != "spine");
     pose.channels.push(PoseChannel { rotation_quaternion: [bent.w, bent.x, bent.y, bent.z], ..PoseChannel::new("spine") });
@@ -333,8 +358,14 @@ fn two_kept_poses_and_a_stroke_between_them_record_a_performance_as_keys_in_one_
     assert_eq!(engine_of(&mut melyth).history.undo_history.next_undo().map(|(label, _)| label), Some("Record Puppet Performance"));
     assert!(angle_between_rotations(spine_turn(&melyth, part), bent) < 1e-3, "the stroke ends on the bent spot");
 
-    let animation = melyth.engine.project().anim_data_of(AnimatedOwner::Object(part)).unwrap_or_else(|| panic!("keys were made"));
-    let action = animation.action.and_then(|id| melyth.engine.project().action(id)).unwrap_or_else(|| panic!("an action"));
+    let animation = hosted_project_of(melyth.engine.as_ref())
+        .expect("the host holds an engine")
+        .anim_data_of(AnimatedOwner::Object(part))
+        .unwrap_or_else(|| panic!("keys were made"));
+    let action = animation
+        .action
+        .and_then(|id| hosted_project_of(melyth.engine.as_ref()).expect("the host holds an engine").action(id))
+        .unwrap_or_else(|| panic!("an action"));
     let slot = animation.slot.and_then(|handle| action.slot(handle)).unwrap_or_else(|| panic!("a slot"));
     let keyed = slot.curves.iter().find(|curve| curve.addresses(r#"pose.bones["spine"].rotation_quaternion"#, 0)).unwrap_or_else(|| panic!("the spine is keyed"));
 
@@ -345,16 +376,19 @@ fn two_kept_poses_and_a_stroke_between_them_record_a_performance_as_keys_in_one_
 fn a_plush_outline_sketched_with_the_plush_tool_builds_the_stuffed_toy_at_real_size() {
     let mut melyth = connected_melyth();
     let mut state = L16ToolsHostState::default();
-    let parts_before = melyth.engine.project().parts().len();
+    let parts_before = hosted_project_of(melyth.engine.as_ref()).expect("the host holds an engine").parts().len();
 
     state.view.active_tool = L16ViewportTool::PlushSketch;
     drawn_stroke(&mut state, &[[0.0, 0.0], [80.0, -40.0], [160.0, 0.0], [160.0, 120.0], [80.0, 160.0], [0.0, 120.0], [0.0, 0.0]]);
 
     assert!(applied_l16_form(&mut melyth, &mut state, &L16FormCommand::BuildPlush));
-    assert_eq!(melyth.engine.project().parts().len(), parts_before + 1);
+    assert_eq!(
+        hosted_project_of(melyth.engine.as_ref()).expect("the host holds an engine").parts().len(),
+        parts_before + 1
+    );
     assert!(state.view.tool_stroke_px.is_empty());
 
-    let project = melyth.engine.project();
+    let project = hosted_project_of(melyth.engine.as_ref()).expect("the host holds an engine");
     let toy = project.selection().active.unwrap_or_else(|| panic!("the toy is active"));
     let pattern = project.mesh_of(toy).and_then(|mesh| mesh.garment_pattern.as_deref()).unwrap_or_else(|| panic!("no pattern on the toy"));
 
@@ -483,7 +517,7 @@ fn confirming_the_svg_browser_writes_the_draped_pattern() {
 
 fn stepping_cube() -> MelythEngine {
     let mut melyth = keyed_cube();
-    let mut action = melyth.engine.project().actions()[0].clone();
+    let mut action = hosted_project_of(melyth.engine.as_ref()).expect("the host holds an engine").actions()[0].clone();
 
     action.slots[0].curves[0].keys = keys_of([0.0, 1.0, 1.0, 2.0, 2.0, 3.0, 3.0]
         .into_iter().enumerate().map(|(step, offset)| (1.0 + step as f32 * 5.0, offset)));
@@ -499,7 +533,7 @@ fn picking_a_capture_bakes_the_active_action_and_leaves_the_capture_alone() {
     use melyth_action_values::rigging::drivers::action::ActionId;
 
     let mut melyth = stepping_cube();
-    let mut capture = melyth.engine.project().actions()[0].clone();
+    let mut capture = hosted_project_of(melyth.engine.as_ref()).expect("the host holds an engine").actions()[0].clone();
 
     let engine = engine_of(&mut melyth);
 
@@ -512,7 +546,7 @@ fn picking_a_capture_bakes_the_active_action_and_leaves_the_capture_alone() {
 
     assert!(applied_l16_form(&mut melyth, &mut L16ToolsHostState::default(), &form));
 
-    let project = melyth.engine.project();
+    let project = hosted_project_of(melyth.engine.as_ref()).expect("the host holds an engine");
     let baked = &project.actions()[0].slots[0].curves[0].keys;
 
     assert_eq!(baked.len(), 31);
@@ -564,7 +598,8 @@ fn confirming_the_dance_browser_places_beats_on_the_timeline() {
     assert!(applied_file_select(&mut melyth, &request.operation, &[music.display().to_string()], FileSelectProperties::default()));
     std::fs::remove_file(music).expect("remove track");
 
-    let scene = melyth.engine.project().active_scene().expect("scene");
+    let scene =
+        hosted_project_of(melyth.engine.as_ref()).expect("the host holds an engine").active_scene().expect("scene");
 
     assert!(scene.timing.markers.iter().filter(|marker| marker.name.starts_with("Beat ")).count() >= 4);
     assert_eq!(engine_of(&mut melyth).history.undo_history.position(), steps + 1);
@@ -584,7 +619,12 @@ fn finish_jobs(melyth: &mut MelythEngine) {
 fn ghost_choices_publish_the_neighbouring_poses_without_moving_the_timeline() {
     let mut melyth = stepping_cube();
     let mut state = L16ToolsHostState::default();
-    let frame = melyth.engine.project().active_scene().expect("scene").timing.frame_current;
+    let frame = hosted_project_of(melyth.engine.as_ref())
+        .expect("the host holds an engine")
+        .active_scene()
+        .expect("scene")
+        .timing
+        .frame_current;
     let steps = engine_of(&mut melyth).history.undo_history.position();
 
     assert!(applied_l16_form(&mut melyth, &mut state, &L16FormCommand::OnionSkins { neighbours: 1, frame_step: 1 }));
@@ -594,7 +634,15 @@ fn ghost_choices_publish_the_neighbouring_poses_without_moving_the_timeline() {
 
     assert!(overlay.strokes.iter().any(|stroke| stroke.earlier));
     assert!(overlay.strokes.iter().any(|stroke| !stroke.earlier));
-    assert_eq!(melyth.engine.project().active_scene().expect("scene").timing.frame_current, frame);
+    assert_eq!(
+        hosted_project_of(melyth.engine.as_ref())
+            .expect("the host holds an engine")
+            .active_scene()
+            .expect("scene")
+            .timing
+            .frame_current,
+        frame
+    );
     assert_eq!(engine_of(&mut melyth).history.undo_history.position(), steps);
 
     assert!(applied_l16_form(&mut melyth, &mut state, &L16FormCommand::OnionSkins { neighbours: 0, frame_step: 1 }));
@@ -619,14 +667,19 @@ fn the_every_fifth_frame_choice_publishes_later_ghosts() {
 fn the_summary_choice_adds_one_image_of_the_motion_in_one_undo_step() {
     let mut melyth = stepping_cube();
     let mut state = L16ToolsHostState::default();
-    let frame = melyth.engine.project().active_scene().expect("scene").timing.frame_current;
+    let frame = hosted_project_of(melyth.engine.as_ref())
+        .expect("the host holds an engine")
+        .active_scene()
+        .expect("scene")
+        .timing
+        .frame_current;
     let steps = engine_of(&mut melyth).history.undo_history.position();
-    let images = melyth.engine.project().images().len();
+    let images = hosted_project_of(melyth.engine.as_ref()).expect("the host holds an engine").images().len();
 
     assert!(applied_l16_form(&mut melyth, &mut state, &L16FormCommand::MotionSummaryImage { pose_count: 3, view: ViewKind::Left }));
     finish_jobs(&mut melyth);
 
-    let project = melyth.engine.project();
+    let project = hosted_project_of(melyth.engine.as_ref()).expect("the host holds an engine");
     let summary = project.images().iter().find(|image| image.name.starts_with("Motion Summary")).expect("a summary image");
 
     assert_eq!(project.images().len(), images + 1);
@@ -640,12 +693,12 @@ fn the_summary_choice_adds_one_image_of_the_motion_in_one_undo_step() {
 fn the_slotted_cube_choice_adds_a_cube_with_top_bottom_and_side_slots_in_one_undo_step() {
     let mut melyth = connected_melyth();
     let mut state = L16ToolsHostState::default();
-    let parts = melyth.engine.project().parts().len();
+    let parts = hosted_project_of(melyth.engine.as_ref()).expect("the host holds an engine").parts().len();
     let steps = engine_of(&mut melyth).history.undo_history.position();
 
     assert!(applied_l16_form(&mut melyth, &mut state, &L16FormCommand::AddWithSideSlots { primitive: SlottedPrimitive::Cube }));
 
-    let project = melyth.engine.project();
+    let project = hosted_project_of(melyth.engine.as_ref()).expect("the host holds an engine");
     let cube = project.selection().active.expect("the new cube is active");
     let geometry = project.mesh_of(cube).expect("a mesh").imported.as_ref().expect("faces written").geometry();
     let Some(AttributeValues::Int(indices)) = geometry.attributes.get(MATERIAL_INDEX).map(|attribute| &attribute.values) else {
@@ -671,19 +724,30 @@ fn the_slotted_cube_choice_adds_a_cube_with_top_bottom_and_side_slots_in_one_und
 
     engine.history.undo_history.undo(&mut engine.document.project).expect("undo");
 
-    assert_eq!(melyth.engine.project().parts().len(), parts);
-    assert!(!melyth.engine.project().materials().iter().any(|material| material.name == "Sides"));
+    assert_eq!(hosted_project_of(melyth.engine.as_ref()).expect("the host holds an engine").parts().len(), parts);
+    assert!(
+        !hosted_project_of(melyth.engine.as_ref())
+            .expect("the host holds an engine")
+            .materials()
+            .iter()
+            .any(|material| material.name == "Sides")
+    );
 }
 
 #[test]
 fn the_tight_tcb_choice_reshapes_the_active_actions_keys_in_one_undo_step() {
     let mut melyth = stepping_cube();
-    let before = melyth.engine.project().actions()[0].slots[0].curves[0].keys.clone();
+    let before = hosted_project_of(melyth.engine.as_ref()).expect("the host holds an engine").actions()[0].slots[0]
+        .curves[0]
+        .keys
+        .clone();
     let steps = engine_of(&mut melyth).history.undo_history.position();
 
     assert!(applied_l16_form(&mut melyth, &mut L16ToolsHostState::default(), &L16FormCommand::TcbKeys { preset: TcbPreset::Tight }));
 
-    let after = &melyth.engine.project().actions()[0].slots[0].curves[0].keys;
+    let after = &hosted_project_of(melyth.engine.as_ref()).expect("the host holds an engine").actions()[0].slots[0]
+        .curves[0]
+        .keys;
 
     assert_eq!(after.len(), before.len());
     assert_ne!(after, &before);
@@ -704,13 +768,21 @@ fn the_key_interpolation_choices_apply_nothing_without_an_active_action() {
 #[test]
 fn the_rounded_stylise_choice_reshapes_the_active_cube_in_one_undo_step() {
     let mut melyth = connected_melyth();
-    let cube = melyth.engine.project().selection().active.expect("the start-up cube is active");
-    let before = format!("{:?}", melyth.engine.project().mesh_of(cube));
+    let cube = hosted_project_of(melyth.engine.as_ref())
+        .expect("the host holds an engine")
+        .selection()
+        .active
+        .expect("the start-up cube is active");
+    let before =
+        format!("{:?}", hosted_project_of(melyth.engine.as_ref()).expect("the host holds an engine").mesh_of(cube));
     let steps = engine_of(&mut melyth).history.undo_history.position();
 
     assert!(applied_l16_form(&mut melyth, &mut L16ToolsHostState::default(), &L16FormCommand::Stylise { style: MeshStyle::Rounded }));
 
-    assert_ne!(format!("{:?}", melyth.engine.project().mesh_of(cube)), before);
+    assert_ne!(
+        format!("{:?}", hosted_project_of(melyth.engine.as_ref()).expect("the host holds an engine").mesh_of(cube)),
+        before
+    );
     assert_eq!(engine_of(&mut melyth).history.undo_history.next_undo().map(|(label, _)| label), Some("Stylise"));
     assert_eq!(engine_of(&mut melyth).history.undo_history.position(), steps + 1);
 }
@@ -718,9 +790,23 @@ fn the_rounded_stylise_choice_reshapes_the_active_cube_in_one_undo_step() {
 #[test]
 fn the_face_cursor_choice_turns_the_active_cube_toward_the_cursor_in_one_undo_step() {
     let mut melyth = connected_melyth();
-    let cube = melyth.engine.project().selection().active.expect("the start-up cube is active");
-    let at = Vec3::from(melyth.engine.project().part(cube).expect("the cube is in the project").transform.translation_metres);
-    let place = Action::Interface(InterfaceAction::SetCursor { location_metres: (at + Vec3::new(5.0, 0.0, 0.0)).to_array(), reference_euler_radians: None });
+    let cube = hosted_project_of(melyth.engine.as_ref())
+        .expect("the host holds an engine")
+        .selection()
+        .active
+        .expect("the start-up cube is active");
+    let at = Vec3::from(
+        hosted_project_of(melyth.engine.as_ref())
+            .expect("the host holds an engine")
+            .part(cube)
+            .expect("the cube is in the project")
+            .transform
+            .translation_metres,
+    );
+    let place = Action::Interface(InterfaceAction::SetCursor {
+        location_metres: (at + Vec3::new(5.0, 0.0, 0.0)).to_array(),
+        reference_euler_radians: None,
+    });
 
     apply_action(engine_of(&mut melyth), ActionContext { window: None, source: Source::User }, place).unwrap_or_else(|error| panic!("{error}"));
 
@@ -728,7 +814,12 @@ fn the_face_cursor_choice_turns_the_active_cube_toward_the_cursor_in_one_undo_st
 
     assert!(applied_l16_form(&mut melyth, &mut L16ToolsHostState::default(), &L16FormCommand::FaceCursor));
 
-    let turn = melyth.engine.project().part(cube).expect("the cube is in the project").transform.rotation();
+    let turn = hosted_project_of(melyth.engine.as_ref())
+        .expect("the host holds an engine")
+        .part(cube)
+        .expect("the cube is in the project")
+        .transform
+        .rotation();
 
     assert!((turn * Vec3::Z - Vec3::X).length() < 1e-4, "the default front faces the cursor: {:?}", turn * Vec3::Z);
     assert_eq!(engine_of(&mut melyth).history.undo_history.next_undo().map(|(label, _)| label), Some("Snap Asset Front/Up"));
@@ -739,9 +830,17 @@ fn the_face_cursor_choice_turns_the_active_cube_toward_the_cursor_in_one_undo_st
 fn the_heavier_and_duller_dials_adjust_the_rubber_cube_from_its_own_rigid_body_one_undo_step_each() {
     let mut melyth = connected_melyth();
     let mut state = L16ToolsHostState::default();
-    let cube = melyth.engine.project().selection().active.unwrap_or_else(|| panic!("the start-up cube is active"));
+    let cube = hosted_project_of(melyth.engine.as_ref())
+        .expect("the host holds an engine")
+        .selection()
+        .active
+        .unwrap_or_else(|| panic!("the start-up cube is active"));
     let body_of = |melyth: &MelythEngine| {
-        melyth.engine.project().part(cube).and_then(|part| part.physics.rigid_body.clone()).unwrap_or_else(|| panic!("the cube has a rigid body"))
+        hosted_project_of(melyth.engine.as_ref())
+            .expect("the host holds an engine")
+            .part(cube)
+            .and_then(|part| part.physics.rigid_body.clone())
+            .unwrap_or_else(|| panic!("the cube has a rigid body"))
     };
 
     assert!(applied_l16_form(&mut melyth, &mut state, &L16FormCommand::PhysicsMaterial { material: "Rubber".to_owned() }));
@@ -770,11 +869,24 @@ fn the_heavier_and_duller_dials_adjust_the_rubber_cube_from_its_own_rigid_body_o
 #[test]
 fn a_dial_on_a_cube_without_a_rigid_body_is_refused_and_changes_nothing() {
     let mut melyth = connected_melyth();
-    let cube = melyth.engine.project().selection().active.unwrap_or_else(|| panic!("the start-up cube is active"));
+    let cube = hosted_project_of(melyth.engine.as_ref())
+        .expect("the host holds an engine")
+        .selection()
+        .active
+        .unwrap_or_else(|| panic!("the start-up cube is active"));
     let steps = engine_of(&mut melyth).history.undo_history.position();
 
-    assert!(!applied_l16_form(&mut melyth, &mut L16ToolsHostState::default(), &L16FormCommand::PhysicsDial { step: PhysicsDialStep::Wetter }));
-    assert!(melyth.engine.project().part(cube).is_some_and(|part| part.physics.rigid_body.is_none()));
+    assert!(!applied_l16_form(
+        &mut melyth,
+        &mut L16ToolsHostState::default(),
+        &L16FormCommand::PhysicsDial { step: PhysicsDialStep::Wetter }
+    ));
+    assert!(
+        hosted_project_of(melyth.engine.as_ref())
+            .expect("the host holds an engine")
+            .part(cube)
+            .is_some_and(|part| part.physics.rigid_body.is_none())
+    );
     assert_eq!(engine_of(&mut melyth).history.undo_history.position(), steps);
 }
 
@@ -782,7 +894,10 @@ fn a_dial_on_a_cube_without_a_rigid_body_is_refused_and_changes_nothing() {
 fn an_inspected_render_pixel_reports_the_cube_and_each_lamp_in_the_status_banner_without_an_undo_step() {
     let mut melyth = connected_melyth();
     let mut info_log = InfoLog::default();
-    let scene = melyth.engine.project().active_scene().unwrap_or_else(|| panic!("the start-up scene"));
+    let scene = hosted_project_of(melyth.engine.as_ref())
+        .expect("the host holds an engine")
+        .active_scene()
+        .unwrap_or_else(|| panic!("the start-up scene"));
     let [width, height] = rendered_size(scene);
     let steps = engine_of(&mut melyth).history.undo_history.position();
     let inspect = Action::Workflow(WorkflowAction::InspectDarkPixel { pixel_xy: [width / 2, height / 2], part: None });
@@ -802,8 +917,16 @@ fn a_two_finger_scroll_moves_the_selected_cube_over_the_ground_only_while_the_tr
     let mut melyth = connected_melyth();
     let mut hosts = ScreenHosts::default();
     let key = ("Layout".to_owned(), 1);
-    let cube = melyth.engine.project().selection().active.unwrap_or_else(|| panic!("the start-up cube is active"));
-    let start = melyth.engine.project().part(cube).map(|part| part.transform.translation_metres).unwrap_or_else(|| panic!("the cube"));
+    let cube = hosted_project_of(melyth.engine.as_ref())
+        .expect("the host holds an engine")
+        .selection()
+        .active
+        .unwrap_or_else(|| panic!("the start-up cube is active"));
+    let start = hosted_project_of(melyth.engine.as_ref())
+        .expect("the host holds an engine")
+        .part(cube)
+        .map(|part| part.transform.translation_metres)
+        .unwrap_or_else(|| panic!("the cube"));
     let steps = engine_of(&mut melyth).history.undo_history.position();
 
     assert!(!moved_objects_by_trackpad(&mut melyth, &hosts, &key, false, [10.0, 5.0]));
@@ -814,7 +937,11 @@ fn a_two_finger_scroll_moves_the_selected_cube_over_the_ground_only_while_the_tr
     assert_eq!(state.view.trackpad_drives, TrackpadDrives::Objects);
     assert!(moved_objects_by_trackpad(&mut melyth, &hosts, &key, false, [10.0, 5.0]));
 
-    let moved = melyth.engine.project().part(cube).map(|part| part.transform.translation_metres).unwrap_or_else(|| panic!("the cube"));
+    let moved = hosted_project_of(melyth.engine.as_ref())
+        .expect("the host holds an engine")
+        .part(cube)
+        .map(|part| part.transform.translation_metres)
+        .unwrap_or_else(|| panic!("the cube"));
 
     assert!((moved[0] - start[0] - 0.2).abs() < 1e-4, "ten points right is 0.2 m along X: {moved:?}");
     assert!((moved[1] - start[1]).abs() < 1e-4, "the cube stays on the ground (Y up here): {moved:?}");
@@ -828,9 +955,17 @@ fn a_twist_turns_the_selected_cube_about_up_in_one_undo_step_only_while_the_trac
     let mut melyth = connected_melyth();
     let mut hosts = ScreenHosts::default();
     let key = ("Layout".to_owned(), 1);
-    let cube = melyth.engine.project().selection().active.unwrap_or_else(|| panic!("the start-up cube is active"));
+    let cube = hosted_project_of(melyth.engine.as_ref())
+        .expect("the host holds an engine")
+        .selection()
+        .active
+        .unwrap_or_else(|| panic!("the start-up cube is active"));
     let placed = |melyth: &MelythEngine| {
-        melyth.engine.project().part(cube).map(|part| part.transform).unwrap_or_else(|| panic!("the cube"))
+        hosted_project_of(melyth.engine.as_ref())
+            .expect("the host holds an engine")
+            .part(cube)
+            .map(|part| part.transform)
+            .unwrap_or_else(|| panic!("the cube"))
     };
     let start = placed(&melyth);
     let steps = engine_of(&mut melyth).history.undo_history.position();
@@ -858,12 +993,20 @@ fn a_twist_turns_the_selected_cube_about_up_in_one_undo_step_only_while_the_trac
 #[test]
 fn the_rubber_physics_choice_gives_the_active_cube_a_bouncy_rigid_body_in_one_undo_step() {
     let mut melyth = connected_melyth();
-    let cube = melyth.engine.project().selection().active.expect("the start-up cube is active");
+    let cube = hosted_project_of(melyth.engine.as_ref())
+        .expect("the host holds an engine")
+        .selection()
+        .active
+        .expect("the start-up cube is active");
     let steps = engine_of(&mut melyth).history.undo_history.position();
 
     assert!(applied_l16_form(&mut melyth, &mut L16ToolsHostState::default(), &L16FormCommand::PhysicsMaterial { material: "Rubber".to_owned() }));
 
-    let body = melyth.engine.project().part(cube).and_then(|part| part.physics.rigid_body.clone()).expect("the cube has a rigid body");
+    let body = hosted_project_of(melyth.engine.as_ref())
+        .expect("the host holds an engine")
+        .part(cube)
+        .and_then(|part| part.physics.rigid_body.clone())
+        .expect("the cube has a rigid body");
 
     assert_eq!(body.restitution, 0.82);
     assert!((body.mass - 8.0 * 1150.0).abs() < 1.0, "a 2 m rubber cube weighs {} kg", body.mass);
@@ -877,32 +1020,58 @@ fn the_guide_choices_turn_alignment_guides_on_and_set_their_steps_each_in_one_un
     let mut state = L16ToolsHostState::default();
     let steps = engine_of(&mut melyth).history.undo_history.position();
 
-    assert!(applied_l16_form(&mut melyth, &mut state, &L16FormCommand::AlignmentGuides { choice: GuideChoice::Toggle }));
-    assert!(melyth.engine.project().tool_settings().snap_alignment_guides);
+    assert!(applied_l16_form(
+        &mut melyth,
+        &mut state,
+        &L16FormCommand::AlignmentGuides { choice: GuideChoice::Toggle }
+    ));
+    assert!(
+        hosted_project_of(melyth.engine.as_ref())
+            .expect("the host holds an engine")
+            .tool_settings()
+            .snap_alignment_guides
+    );
     assert_eq!(engine_of(&mut melyth).history.undo_history.position(), steps + 1);
 
     assert!(applied_l16_form(&mut melyth, &mut state, &L16FormCommand::AlignmentGuides { choice: GuideChoice::AngleStep { degrees: 30 } }));
     assert!(applied_l16_form(&mut melyth, &mut state, &L16FormCommand::AlignmentGuides { choice: GuideChoice::RingStep { centimetres: 25 } }));
 
-    let settings = melyth.engine.project().tool_settings();
+    let settings = hosted_project_of(melyth.engine.as_ref()).expect("the host holds an engine").tool_settings();
 
     assert_eq!((settings.snap_guide_angle_degrees, settings.snap_guide_distance_metres), (30.0, 0.25));
     assert_eq!(engine_of(&mut melyth).history.undo_history.position(), steps + 3);
 
-    assert!(applied_l16_form(&mut melyth, &mut state, &L16FormCommand::AlignmentGuides { choice: GuideChoice::Toggle }));
-    assert!(!melyth.engine.project().tool_settings().snap_alignment_guides);
+    assert!(applied_l16_form(
+        &mut melyth,
+        &mut state,
+        &L16FormCommand::AlignmentGuides { choice: GuideChoice::Toggle }
+    ));
+    assert!(
+        !hosted_project_of(melyth.engine.as_ref())
+            .expect("the host holds an engine")
+            .tool_settings()
+            .snap_alignment_guides
+    );
 }
 
 #[test]
 fn the_tetrahedra_choices_fill_the_start_up_cube_and_clear_it_each_in_one_undo_step() {
     let mut melyth = connected_melyth();
-    let cube = melyth.engine.project().selection().active.expect("the start-up cube is active");
+    let cube = hosted_project_of(melyth.engine.as_ref())
+        .expect("the host holds an engine")
+        .selection()
+        .active
+        .expect("the start-up cube is active");
     let mut state = L16ToolsHostState::default();
 
     assert!(applied_l16_form(&mut melyth, &mut state, &L16FormCommand::FillWithTetrahedra));
 
     let filled_of = |melyth: &MelythEngine| {
-        melyth.engine.project().mesh_of(cube).and_then(|mesh| mesh.volume_mesh.as_ref()).map(|volume| volume.tetrahedron_count())
+        hosted_project_of(melyth.engine.as_ref())
+            .expect("the host holds an engine")
+            .mesh_of(cube)
+            .and_then(|mesh| mesh.volume_mesh.as_ref())
+            .map(|volume| volume.tetrahedron_count())
     };
     let waited = Instant::now();
 
@@ -918,7 +1087,12 @@ fn the_tetrahedra_choices_fill_the_start_up_cube_and_clear_it_each_in_one_undo_s
     let steps = engine_of(&mut melyth).history.undo_history.position();
 
     assert!(applied_l16_form(&mut melyth, &mut state, &L16FormCommand::ClearVolumeMesh));
-    assert!(melyth.engine.project().mesh_of(cube).is_some_and(|mesh| mesh.volume_mesh.is_none()));
+    assert!(
+        hosted_project_of(melyth.engine.as_ref())
+            .expect("the host holds an engine")
+            .mesh_of(cube)
+            .is_some_and(|mesh| mesh.volume_mesh.is_none())
+    );
     assert_eq!(engine_of(&mut melyth).history.undo_history.position(), steps + 1);
 }
 
@@ -979,7 +1153,7 @@ fn a_build_step_choice_selects_the_parts_that_step_made() {
     )
     .unwrap_or_else(|error| panic!("{error}"));
 
-    let project = melyth.engine.project();
+    let project = hosted_project_of(melyth.engine.as_ref()).expect("the host holds an engine");
     let Some(crate_part) = project.parts().iter().find(|part| part.name == "Crate").map(|part| part.id) else {
         panic!("the crate is added")
     };
@@ -999,7 +1173,7 @@ fn a_build_step_choice_selects_the_parts_that_step_made() {
 
     assert!(applied_l16_form(&mut melyth, &mut L16ToolsHostState::default(), &form));
 
-    let selected = melyth.engine.project().selection().selected;
+    let selected = hosted_project_of(melyth.engine.as_ref()).expect("the host holds an engine").selection().selected;
 
     assert!(selected.len() == 1 && selected.contains(&crate_part), "{selected:?}");
 }
@@ -1008,9 +1182,17 @@ fn a_build_step_choice_selects_the_parts_that_step_made() {
 fn the_interference_choice_turns_the_active_mesh_s_interference_on_and_off_one_step_each() {
     let mut melyth = connected_melyth();
     let mut state = L16ToolsHostState::default();
-    let cube = melyth.engine.project().selection().active.unwrap_or_else(|| panic!("the start-up cube"));
+    let cube = hosted_project_of(melyth.engine.as_ref())
+        .expect("the host holds an engine")
+        .selection()
+        .active
+        .unwrap_or_else(|| panic!("the start-up cube"));
     let interference = |melyth: &MelythEngine| {
-        melyth.engine.project().part(cube).and_then(|part| part.physics.interference).map(|held| held.enabled)
+        hosted_project_of(melyth.engine.as_ref())
+            .expect("the host holds an engine")
+            .part(cube)
+            .and_then(|part| part.physics.interference)
+            .map(|held| held.enabled)
     };
     let steps = engine_of(&mut melyth).history.undo_history.position();
 

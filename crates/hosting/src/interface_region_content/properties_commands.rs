@@ -8,7 +8,7 @@ pub fn apply_properties_command(
     editor: &PropertiesEditor,
     operation: &PressedOperation,
 ) -> Option<bool> {
-    let plan = properties_command_plan(&melyth.engine.published_snapshot(), editor, operation)?;
+    let plan = properties_command_plan(&*melyth.engine.published_snapshot(), editor, operation)?;
 
     Some(melyth.engine.perform_press_plan(plan))
 }

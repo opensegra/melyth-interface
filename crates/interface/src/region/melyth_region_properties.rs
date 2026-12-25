@@ -3,7 +3,6 @@ use crate::region::properties_navigation::{ContextCrumb, NavigationTab, Properti
 use crate::view_state::properties_subject::PropertiesSubject;
 use melyth_action_values::document::part::id::PartId;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_screen_values::screen_layout::editor_kind::PropertiesTab;
 use melyth_screen_values::screen_layout::properties_context_path::{PropertiesContext, PropertiesCrumb};
 
@@ -13,14 +12,14 @@ pub const OBJECT_STRUCT_ICON: &str = "OBJECT_DATA";
 
 pub const STRIP_ICON: &str = "SEQ_SEQUENCER";
 
-pub fn active_strip_crumb(engine: &EngineSnapshot) -> Option<PropertiesCrumb> {
+pub fn active_strip_crumb(engine: &dyn SnapshotReads) -> Option<PropertiesCrumb> {
     let title = engine.scene_facts()?.active_strip?;
 
     Some(PropertiesCrumb { icon: STRIP_ICON.to_owned(), title })
 }
 
 pub fn shown_part_of(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     editor: &mut PropertiesEditor,
     subject: &PropertiesSubject,
 ) -> Option<PartId> {

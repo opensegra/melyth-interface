@@ -34,7 +34,7 @@ impl InterfaceSession {
             }
             ContextSetter::ToggleSequencerView => {
                 let view_type =
-                    toggled_sequencer_view(sequencer_view_type_of(&self.melyth.engine.published_snapshot()));
+                    toggled_sequencer_view(sequencer_view_type_of(&*self.melyth.engine.published_snapshot()));
 
                 self.applied_sequencer_view(MediaEditorOperator::SetViewType { view_type })
             }

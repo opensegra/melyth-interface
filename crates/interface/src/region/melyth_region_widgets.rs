@@ -1,6 +1,5 @@
 use melyth_action_values::document::texture_id::TextureId;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 use crate::operations::row_operation::RampEdit;
 use crate::panels::properties_content::{CurveContent, CurveWidgetOwner, PropertiesContent, RampContent};
@@ -77,7 +76,7 @@ fn ramp_locals(ramp: &RampContent, content: &mut PropertiesContent) {
 }
 
 pub fn add_widget_content(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     mode: ViewportMode,
     texture: Option<u64>,
     content: &mut PropertiesContent,

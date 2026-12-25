@@ -1,4 +1,4 @@
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use std::collections::HashMap;
 use std::sync::LazyLock;
 
@@ -25,17 +25,17 @@ fn unified_root_of(paint: &str) -> String {
     format!("{paint}.unified_paint_settings")
 }
 
-pub fn is_unified_owned(engine: &EngineSnapshot, paint: &str, identifier: &str) -> bool {
+pub fn is_unified_owned(engine: &dyn SnapshotReads, paint: &str, identifier: &str) -> bool {
     let Some(flag) = UNIFIED_FLAGS_MAP.get(identifier).copied() else { return false };
 
     matches!(live_property_of(engine, &format!("{}.{flag}", unified_root_of(paint))).value, ShownValue::Flag(true))
 }
 
-pub fn paint_owner_root_of(engine: &EngineSnapshot, paint: &str, identifier: &str) -> String {
+pub fn paint_owner_root_of(engine: &dyn SnapshotReads, paint: &str, identifier: &str) -> String {
     if is_unified_owned(engine, paint, identifier) { unified_root_of(paint) } else { format!("{paint}.brush") }
 }
 
-pub fn unified_row_roots(engine: &EngineSnapshot, paint: &str) -> Vec<(String, String)> {
+pub fn unified_row_roots(engine: &dyn SnapshotReads, paint: &str) -> Vec<(String, String)> {
     UNIFIED_FLAGS
         .iter()
         .filter(|(identifier, _)| is_unified_owned(engine, paint, identifier))

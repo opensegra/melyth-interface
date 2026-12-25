@@ -11,7 +11,6 @@ use melyth_actions::outliner_view::outliner_settings::OutlinerSearch;
 use melyth_interface_draw::layout_tree::ChoiceOption;
 use melyth_foundation::names::variant_names::{named_variant, variant_name_or_empty};
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use std::sync::OnceLock;
 
 pub const FILE_ROOT: &str = "file";
@@ -105,7 +104,12 @@ pub fn kind_title(kind: &str) -> String {
     named_variant::<OutlinerDataBlockKind>(kind).map_or_else(|| kind.to_owned(), |found| found.title().to_owned())
 }
 
-pub fn block_row(engine: &EngineSnapshot, block: &ListedBlock, parent: Option<&str>, depth: u32) -> ShownOutlinerRow {
+pub fn block_row(
+    engine: &dyn SnapshotReads,
+    block: &ListedBlock,
+    parent: Option<&str>,
+    depth: u32,
+) -> ShownOutlinerRow {
     let key = format!("block.{}.{}", block.kind, block.id);
     let selected = match block.kind.as_str() {
         "objects" => engine.selected_parts().contains(&PartId(block.id)),
@@ -132,7 +136,11 @@ pub fn block_row(engine: &EngineSnapshot, block: &ListedBlock, parent: Option<&s
     }
 }
 
-pub fn file_rows(engine: &EngineSnapshot, state: &OutlinerViewState, groups: &[ListedGroup]) -> Vec<ShownOutlinerRow> {
+pub fn file_rows(
+    engine: &dyn SnapshotReads,
+    state: &OutlinerViewState,
+    groups: &[ListedGroup],
+) -> Vec<ShownOutlinerRow> {
     if groups.is_empty() {
         return Vec::new();
     }
@@ -167,7 +175,7 @@ pub fn file_rows(engine: &EngineSnapshot, state: &OutlinerViewState, groups: &[L
     rows
 }
 
-pub fn unused_rows(engine: &EngineSnapshot, groups: &[ListedGroup]) -> Vec<ShownOutlinerRow> {
+pub fn unused_rows(engine: &dyn SnapshotReads, groups: &[ListedGroup]) -> Vec<ShownOutlinerRow> {
     let mut rows = Vec::new();
 
     for group in groups {

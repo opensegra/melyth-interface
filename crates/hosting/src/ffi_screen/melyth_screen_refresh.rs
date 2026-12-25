@@ -52,7 +52,7 @@ pub fn refresh_reached_areas(melyth: &mut MelythEngine, entry: &mut ScreenEntry)
     if view_stale {
         let snapshot = melyth.engine.published_snapshot();
         let context =
-            DefaultToolContext { mode: chrome_mode_of(&snapshot), object_kind: chrome_object_kind_of(&snapshot) };
+            DefaultToolContext { mode: chrome_mode_of(&*snapshot), object_kind: chrome_object_kind_of(&*snapshot) };
 
         entry.screen.set_tool_context(context);
     }
@@ -101,10 +101,10 @@ pub fn refresh_reached_areas(melyth: &mut MelythEngine, entry: &mut ScreenEntry)
 
 fn docked_brush_shelf(melyth: &mut MelythEngine, hosts: &mut ScreenHosts) -> Option<AssetShelfSpec> {
     let snapshot = melyth.engine.published_snapshot();
-    let content = brush_shelf_content(&snapshot)?;
+    let content = brush_shelf_content(&*snapshot)?;
     let view = hosts.shelf_view(&content.id, content.default_preview_size as f32).clone();
 
-    Some(brush_shelf_spec(&snapshot, &content, &view))
+    Some(brush_shelf_spec(&*snapshot, &content, &view))
 }
 
 fn refresh_window_bar_values(

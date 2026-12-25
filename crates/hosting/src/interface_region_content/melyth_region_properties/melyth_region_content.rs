@@ -24,10 +24,9 @@ use melyth_interface::region::melyth_region_texture_users::add_texture_users;
 use melyth_interface::region::melyth_region_widgets::add_widget_content;
 use melyth_interface::region::path_key_quoting::quoted;
 use melyth_interface::region::shape_key_rows::shape_key_owner_roots;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 pub fn properties_content_of(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     part: Option<PartId>,
     chosen_texture_user: Option<&str>,
 ) -> PropertiesContent {

@@ -2,7 +2,6 @@ use melyth_action_values::io::export::property::PropertyPath;
 use melyth_action_values::io::export::property::PropertyValue;
 use melyth_action_values::sculpt_paint::modes::PaintMode;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 pub const FIELD_IDENTIFIERS: [(&str, &str); 1] = [("size_unit", "use_locked_size")];
 
@@ -50,7 +49,7 @@ pub fn word_of(property_value: PropertyValue) -> Option<String> {
     }
 }
 
-pub fn read_word(engine: &EngineSnapshot, path: &str) -> Option<String> {
+pub fn read_word(engine: &dyn SnapshotReads, path: &str) -> Option<String> {
     let parsed = PropertyPath::parse(path).ok()?;
 
     engine.property_value(&parsed).and_then(word_of)

@@ -8,7 +8,6 @@ use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::names::variant_names::named_variant;
 use melyth_foundation::names::variant_names::variant_name_or_empty;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_action_values::animation_core_values::animation_channels::{AnimationChannelKind, ChannelFilter, ChannelRow, CurveRef};
 use melyth_action_values::rigging::animation_area::animation_editor::AnimationEditor;
 use melyth_action_values::rigging::animation_area::animation_view_toggles::AnimationViewToggle;
@@ -53,7 +52,11 @@ pub fn channel_index_of(rows: &[ChannelRow], key: &str) -> Option<usize> {
     key.parse::<usize>().ok().filter(|row_index| *row_index < rows.len())
 }
 
-pub fn channel_kind_of_key(engine: &EngineSnapshot, filter: &ChannelFilter, key: &str) -> Option<AnimationChannelKind> {
+pub fn channel_kind_of_key(
+    engine: &dyn SnapshotReads,
+    filter: &ChannelFilter,
+    key: &str,
+) -> Option<AnimationChannelKind> {
     let rows = engine.channel_rows(filter);
 
     channel_index_of(&rows, key).map(|row_index| rows[row_index].kind.clone())
@@ -107,7 +110,7 @@ pub fn choices_of(owner: &str, identifier: &str) -> Vec<ChoiceOption> {
         .unwrap_or_default()
 }
 
-pub fn active_curve_reference(engine: &EngineSnapshot, rows: &[ChannelRow]) -> Option<CurveRef> {
+pub fn active_curve_reference(engine: &dyn SnapshotReads, rows: &[ChannelRow]) -> Option<CurveRef> {
     let curves: Vec<&CurveRef> = rows.iter().filter_map(|row| row.kind.curve()).collect();
     let active = curves.iter().find(|reference| engine.animated_curve(reference).is_some_and(|found| found.active));
     let selected =
@@ -138,7 +141,7 @@ pub fn text_of(shown: &ShownValue) -> Option<&str> {
     }
 }
 
-pub fn marker_target_of(engine: &EngineSnapshot, kind: AnimationEditorKind, area: &str) -> MarkerTarget {
+pub fn marker_target_of(engine: &dyn SnapshotReads, kind: AnimationEditorKind, area: &str) -> MarkerTarget {
     let mode = engine.animation_area().filter(animation_editor_of(kind), area).mode;
     let shows_pose_markers = engine.animation_area().is_on(AnimationViewToggle::ShowPoseMarkers, area);
     let active = engine.active_part_animation();
@@ -154,7 +157,7 @@ pub fn action_of_identifier(identifier: &str) -> Option<ActionId> {
     identifier.parse().ok().map(ActionId)
 }
 
-pub fn action_options(engine: &EngineSnapshot) -> Vec<ChoiceOption> {
+pub fn action_options(engine: &dyn SnapshotReads) -> Vec<ChoiceOption> {
     engine
         .data_block_rows(DataBlockKind::Action)
         .into_iter()

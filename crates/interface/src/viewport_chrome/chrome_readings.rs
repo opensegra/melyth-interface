@@ -1,9 +1,8 @@
 use crate::viewport_chrome::chrome_mode::{ChromeMode, ChromeObjectKind};
 use melyth_action_values::rigging::object::kind::{ObjectMode, ObjectType};
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
-pub fn chrome_mode_of(engine: &EngineSnapshot) -> ChromeMode {
+pub fn chrome_mode_of(engine: &dyn SnapshotReads) -> ChromeMode {
     let facts = engine.mode_facts();
 
     match facts.mode {
@@ -28,7 +27,7 @@ pub fn chrome_mode_of(engine: &EngineSnapshot) -> ChromeMode {
     }
 }
 
-pub fn chrome_object_kind_of(engine: &EngineSnapshot) -> Option<ChromeObjectKind> {
+pub fn chrome_object_kind_of(engine: &dyn SnapshotReads) -> Option<ChromeObjectKind> {
     let chrome_kind = match engine.active_object_type()? {
         ObjectType::Mesh => ChromeObjectKind::Mesh,
         ObjectType::Text => ChromeObjectKind::Text,

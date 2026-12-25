@@ -1,3 +1,4 @@
+use melyth_application::engine_host::hosted_project_of;
 use melyth_application::engine_connection::connect_application_engine;
 use melyth_application::engine_host::{hosted_engine_of, started_engine_host};
 use melyth_operators::select_core::engine::engine_core::Engine;
@@ -27,13 +28,25 @@ fn saved_then_edited() -> MelythEngine {
     let package = folder.join("Away.melyth");
 
     std::fs::create_dir_all(&folder).unwrap_or_else(|error| panic!("{error}"));
-    write_project_package(&package, melyth.engine.project(), &[], 0).unwrap_or_else(|error| panic!("{error}"));
+    write_project_package(
+        &package,
+        hosted_project_of(melyth.engine.as_ref()).expect("the host holds an engine"),
+        &[],
+        0,
+    )
+    .unwrap_or_else(|error| panic!("{error}"));
     engine_of(&mut melyth).document.path = Some(package);
 
-    let cube =
-        melyth.engine.project().selection().active.unwrap_or_else(|| panic!("the start-up cube is active"));
-    let mut transform =
-        melyth.engine.project().part(cube).map(|part| part.transform).unwrap_or_else(|| panic!("the cube"));
+    let cube = hosted_project_of(melyth.engine.as_ref())
+        .expect("the host holds an engine")
+        .selection()
+        .active
+        .unwrap_or_else(|| panic!("the start-up cube is active"));
+    let mut transform = hosted_project_of(melyth.engine.as_ref())
+        .expect("the host holds an engine")
+        .part(cube)
+        .map(|part| part.transform)
+        .unwrap_or_else(|| panic!("the cube"));
 
     transform.translation_metres[0] += 1.5;
     engine_of(&mut melyth)

@@ -14,7 +14,6 @@ use melyth_actions::operator_ids::Action;
 use melyth_engine_session::object_facts::ObjectFacts;
 use melyth_engine_session::scene_facts::SceneFacts;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 use crate::region::path_key_quoting::quoted;
 
@@ -37,12 +36,12 @@ fn push_family(content: &mut PropertiesContent, family: &str, options: Vec<Choic
     content.data_block_choices.push((family.to_owned(), options));
 }
 
-fn choices_of(engine: &EngineSnapshot, kind: DataBlockKind) -> Vec<ChoiceOption> {
+fn choices_of(engine: &dyn SnapshotReads, kind: DataBlockKind) -> Vec<ChoiceOption> {
     engine.data_block_rows(kind).iter().map(|row| choice(row.id, &row.name)).collect()
 }
 
 pub fn add_data_block_choices(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     (part, object): (Option<PartId>, Option<&ObjectFacts>),
     scene: Option<&SceneFacts>,
     content: &mut PropertiesContent,

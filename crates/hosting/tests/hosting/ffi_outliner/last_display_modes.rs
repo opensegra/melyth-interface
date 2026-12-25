@@ -24,7 +24,7 @@ use melyth_operators::select_core::engine::engine_core::Engine;
 const OUTLINER_AREA: &str = "outliner";
 
 fn shown(engine: &mut Engine, state: &OutlinerViewState) -> OutlinerSnapshot {
-    outliner_snapshot_in_view(&engine.published_snapshot(), state, OUTLINER_AREA)
+    outliner_snapshot_in_view(&*engine.published_snapshot(), state, OUTLINER_AREA)
 }
 
 fn opened(display: &str, open: &[&str]) -> OutlinerViewState {
@@ -205,7 +205,7 @@ fn the_data_api_rows_add_and_remove_a_driver_as_the_menu_does() {
 }
 
 fn menu_labels(engine: &mut Engine, popup: &OutlinerPopup) -> Vec<String> {
-    let menu = outliner_popup_content(&engine.published_snapshot(), popup).unwrap_or_else(|| panic!("{popup:?}"));
+    let menu = outliner_popup_content(&*engine.published_snapshot(), popup).unwrap_or_else(|| panic!("{popup:?}"));
 
     menu.rows.iter().map(|row| row.label.clone()).collect()
 }
@@ -216,7 +216,7 @@ fn a_library_root_offers_relocate_only_for_a_library_the_project_links_itself() 
 
     let mut engine = Engine::startup();
     let menu = outliner_popup_content(
-        &engine.published_snapshot(),
+        &*engine.published_snapshot(),
         &OutlinerPopup::of_menu("OUTLINER_MT_lib", Some("library.1")),
     )
     .unwrap_or_else(|| panic!("the library menu"));
@@ -236,7 +236,7 @@ fn an_override_row_offers_make_reset_clear_and_troubleshoot_as_the_reference_doe
 
     let mut engine = Engine::startup();
     let menu = outliner_popup_content(
-        &engine.published_snapshot(),
+        &*engine.published_snapshot(),
         &OutlinerPopup::of_menu("OUTLINER_MT_liboverride", Some("override.object.1")),
     )
     .unwrap_or_else(|| panic!("the library override menu"));

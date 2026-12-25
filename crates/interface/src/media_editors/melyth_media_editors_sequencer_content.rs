@@ -6,9 +6,8 @@ use melyth_action_values::sequencer::strip::sequence_editor::SequenceEditor;
 use melyth_action_values::sequencer::strip::timeline_channel::MAX_CHANNELS;
 use melyth_action_values::sequencer::strip::timeline_channel::clamp_channel;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
-fn scene_frames_per_second(engine: &EngineSnapshot) -> f32 {
+fn scene_frames_per_second(engine: &dyn SnapshotReads) -> f32 {
     let Some(timing) = engine.scene_timing() else { return 1.0 };
 
     if timing.fps_base > 0.0 { timing.fps as f32 / timing.fps_base } else { timing.fps as f32 }
@@ -60,7 +59,7 @@ fn drawn_colour_tag(tag: StripColorTag) -> StripColourTag {
 }
 
 fn drawn_strip(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     editor: &SequenceEditor,
     strip: &Strip,
     frames_per_second: f32,
@@ -87,7 +86,7 @@ fn drawn_strip(
     }
 }
 
-pub fn drawn_strips(engine: &EngineSnapshot, editor: &SequenceEditor) -> Vec<SequencerStrip> {
+pub fn drawn_strips(engine: &dyn SnapshotReads, editor: &SequenceEditor) -> Vec<SequencerStrip> {
     let frames_per_second = scene_frames_per_second(engine);
 
     editor.current_strips().iter().map(|strip| drawn_strip(engine, editor, strip, frames_per_second)).collect()

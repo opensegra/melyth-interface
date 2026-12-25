@@ -12,14 +12,13 @@ use melyth_actions::actions_animation::AnimationAction;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_actions::operator_ids::Action;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_action_values::preference_values::timeline_settings::SHOWS_MARKERS_KEY;
 
-pub fn shows_keys_from_selected_only(engine: &EngineSnapshot) -> bool {
+pub fn shows_keys_from_selected_only(engine: &dyn SnapshotReads) -> bool {
     engine.scene_timing().is_none_or(|timing| timing.show_keys_from_selected_only)
 }
 
-pub fn marked_keys_of(engine: &EngineSnapshot) -> Vec<MarkedKey> {
+pub fn marked_keys_of(engine: &dyn SnapshotReads) -> Vec<MarkedKey> {
     let mut marked: Vec<MarkedKey> = Vec::new();
 
     for owner in engine.timeline_owners() {
@@ -56,7 +55,7 @@ pub fn shows_markers_in(preferences: Option<&AppWindowSnapshot>) -> bool {
     crate::timeline::melyth_editor_cache_strips::stored_flag(preferences, SHOWS_MARKERS_KEY, true)
 }
 
-pub fn timeline_snapshot(engine: &EngineSnapshot, preferences: Option<&AppWindowSnapshot>) -> TimelineSnapshot {
+pub fn timeline_snapshot(engine: &dyn SnapshotReads, preferences: Option<&AppWindowSnapshot>) -> TimelineSnapshot {
     let Some(timing) = engine.scene_timing() else { return TimelineSnapshot::default() };
 
     let keyframing = &engine.tool_settings().keyframing;
@@ -87,7 +86,7 @@ pub fn timeline_snapshot(engine: &EngineSnapshot, preferences: Option<&AppWindow
 }
 
 pub fn timeline_snapshot_patch(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     previous: &TimelineSnapshot,
     changed: &[FieldKey],
 ) -> Option<TimelineSnapshot> {
@@ -117,7 +116,7 @@ pub fn frame_jump_of(operation: TimelineOperation) -> Option<FrameJump> {
     }
 }
 
-pub fn timeline_action_of(engine: &EngineSnapshot, operation: TimelineOperation) -> Option<Action> {
+pub fn timeline_action_of(engine: &dyn SnapshotReads, operation: TimelineOperation) -> Option<Action> {
     if matches!(operation, TimelineOperation::ToggleAutoKeying | TimelineOperation::ToggleSnapPlayhead) {
         let mut settings = engine.tool_settings().clone();
         let keyframing = &mut settings.keyframing;

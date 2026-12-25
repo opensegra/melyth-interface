@@ -11,7 +11,7 @@ fn context_menu() -> MenuListSpec {
 
     let mut engine = Engine::new();
 
-    outliner_popup_content(&engine.published_snapshot(), &OutlinerPopup::of_menu("OUTLINER_MT_context_menu", None))
+    outliner_popup_content(&*engine.published_snapshot(), &OutlinerPopup::of_menu("OUTLINER_MT_context_menu", None))
         .unwrap_or_else(|| panic!("the Outliner's context menu"))
 }
 

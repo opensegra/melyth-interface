@@ -2,7 +2,6 @@ use crate::panels::properties_content::{KeyframeDecorator, PropertiesContent};
 use melyth_action_values::io::export::property::PropertyPath;
 use melyth_engine_session::object_facts::ObjectFacts;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_action_values::rigging::key_state::KeyState;
 
 use crate::region::path_key_quoting::quoted;
@@ -19,13 +18,13 @@ fn decorator_of(state: KeyState) -> KeyframeDecorator {
     }
 }
 
-fn read_key_states(engine: &EngineSnapshot, path: &str) -> Option<Vec<KeyState>> {
+fn read_key_states(engine: &dyn SnapshotReads, path: &str) -> Option<Vec<KeyState>> {
     let path = PropertyPath::parse(path).ok()?;
 
     engine.property_key_states(&path)
 }
 
-pub fn add_decorators(engine: &EngineSnapshot, object: Option<&ObjectFacts>, content: &mut PropertiesContent) {
+pub fn add_decorators(engine: &dyn SnapshotReads, object: Option<&ObjectFacts>, content: &mut PropertiesContent) {
     let Some(object) = object.filter(|found| found.is_animated) else { return };
 
     for identifier in DECORATED_TRANSFORMS {

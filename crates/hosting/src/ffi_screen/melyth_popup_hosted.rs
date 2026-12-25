@@ -23,13 +23,13 @@ use std::collections::BTreeMap;
 
 fn chrome_snapshot_of(melyth: &mut MelythEngine, view: Option<u32>) -> ViewportChromeSnapshot {
     view.and_then(|view| viewport_chrome_snapshot_in_view(melyth, view))
-        .unwrap_or_else(|| viewport_chrome_snapshot(&melyth.engine.published_snapshot()))
+        .unwrap_or_else(|| viewport_chrome_snapshot(&*melyth.engine.published_snapshot()))
 }
 
 fn adopt_animation_snapshot(melyth: &mut MelythEngine, host: &mut AnimationHost) {
     let request = SnapshotRequest { frames: FrameRange { first: 0.0, last: 0.0 }, samples: POPOVER_SAMPLE_COUNT };
     let snapshot = animation_editors_snapshot(
-        &melyth.engine.published_snapshot(),
+        &*melyth.engine.published_snapshot(),
         host.popover.editor(),
         &host.area_key,
         request,

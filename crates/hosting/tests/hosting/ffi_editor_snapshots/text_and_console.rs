@@ -5,6 +5,7 @@ use melyth_actions::actions_text::console_action::ConsoleAction;
 use melyth_actions::operator_ids::Action;
 use melyth_application::action_composition::apply_action;
 use melyth_application::engine_connection::connect_application_engine;
+use melyth_application::engine_host::hosted_project_of;
 use melyth_application::engine_host::started_engine_host;
 use melyth_document_tools::history::execute::Source;
 use melyth_hosting::ffi_editor_snapshots::melyth_text_editors_snapshot::{
@@ -47,7 +48,7 @@ fn applied(melyth: &mut MelythEngine, operator: &TextOperator) -> Option<TextEdi
 }
 
 fn shown_body(melyth: &mut MelythEngine) -> String {
-    text_editor_snapshot(&melyth.engine.published_snapshot(), true, false)
+    text_editor_snapshot(&*melyth.engine.published_snapshot(), true, false)
         .text
         .map(|text| text.body)
         .unwrap_or_default()
@@ -86,13 +87,13 @@ fn region_showing(melyth: &mut MelythEngine) -> TextEditorRegion {
     let mut region = TextEditorRegion::new();
 
     region.respond(&RegionEvent::Resized { width_points: 640.0, height_points: 420.0, pixels_per_point: 2.0 });
-    region.adopt(text_editor_snapshot(&melyth.engine.published_snapshot(), true, false));
+    region.adopt(text_editor_snapshot(&*melyth.engine.published_snapshot(), true, false));
 
     for id in ran_in(&mut region, &body_press()) {
         applied_text_id(melyth, &id);
     }
 
-    region.adopt(text_editor_snapshot(&melyth.engine.published_snapshot(), true, false));
+    region.adopt(text_editor_snapshot(&*melyth.engine.published_snapshot(), true, false));
 
     region
 }
@@ -104,7 +105,7 @@ fn performed(melyth: &mut MelythEngine, region: &mut TextEditorRegion, event: &R
         applied_text_id(melyth, id);
     }
 
-    region.adopt(text_editor_snapshot(&melyth.engine.published_snapshot(), true, false));
+    region.adopt(text_editor_snapshot(&*melyth.engine.published_snapshot(), true, false));
 
     ids
 }
@@ -121,16 +122,16 @@ fn the_text_editors_new_button_adds_a_text_and_the_snapshot_shows_it() {
 
     let mut melyth = MelythEngine::started(started_engine_host(0));
 
-    assert_eq!(text_editor_snapshot(&melyth.engine.published_snapshot(), true, false).text, None);
+    assert_eq!(text_editor_snapshot(&*melyth.engine.published_snapshot(), true, false).text, None);
     assert_eq!(applied(&mut melyth, &TextOperator::New), Some(TextEditorsCommandOutcome::Applied(true)));
 
-    let shown = text_editor_snapshot(&melyth.engine.published_snapshot(), true, false);
+    let shown = text_editor_snapshot(&*melyth.engine.published_snapshot(), true, false);
     let text = shown.text.expect("New shows the text it added");
 
     assert_eq!(text.name, "Text");
     assert!(text.is_python, "an unnamed text takes Python highlighting, as language_of_text_name defaults to Python");
     assert_eq!(text.caret, TextSpot::default(), "a new text's curl/curc start at the top (text.cc BKE_text_add)");
-    assert_eq!(melyth.engine.project().texts().len(), 1);
+    assert_eq!(hosted_project_of(melyth.engine.as_ref()).expect("the host holds an engine").texts().len(), 1);
 }
 
 #[test]
@@ -151,7 +152,7 @@ fn run_script_is_offered_with_python_and_disabled_with_the_drivers_reason_withou
 
     applied(&mut melyth, &TextOperator::New);
 
-    let offered = text_editor_snapshot(&melyth.engine.published_snapshot(), true, false);
+    let offered = text_editor_snapshot(&*melyth.engine.published_snapshot(), true, false);
 
     assert!(offered.runs_scripts);
     assert_eq!(offered.needs_python, None);
@@ -160,7 +161,7 @@ fn run_script_is_offered_with_python_and_disabled_with_the_drivers_reason_withou
 
     applied(&mut without, &TextOperator::New);
 
-    let shown = text_editor_snapshot(&without.engine.published_snapshot(), true, false);
+    let shown = text_editor_snapshot(&*without.engine.published_snapshot(), true, false);
 
     assert!(!shown.runs_scripts, "a built feature whose driver is missing is disabled with the driver's reason");
     assert_eq!(shown.needs_python.as_deref(), Some("Python 3.13 was not found."));
@@ -190,7 +191,7 @@ fn the_consoles_return_key_echoes_the_typed_line_through_the_engine() {
         Some(TextEditorsCommandOutcome::Applied(_))
     ));
 
-    let shown = console_snapshot(&melyth.engine.published_snapshot());
+    let shown = console_snapshot(&*melyth.engine.published_snapshot());
 
     assert_eq!(shown.scrollback.first().map(|row| row.text.clone()), Some(">>> 1 + 1".to_owned()));
     assert_eq!(shown.scrollback.first().map(|row| row.kind), Some(ConsoleLineKind::Input));
@@ -206,9 +207,9 @@ fn the_console_snapshot_follows_the_engines_prompt_and_scrollback() {
 
     let mut melyth = MelythEngine::started(started_engine_host(0));
 
-    assert_eq!(console_snapshot(&melyth.engine.published_snapshot()).prompt, DEFAULT_CONSOLE_PROMPT);
+    assert_eq!(console_snapshot(&*melyth.engine.published_snapshot()).prompt, DEFAULT_CONSOLE_PROMPT);
     assert!(
-        console_snapshot(&melyth.engine.published_snapshot()).executes,
+        console_snapshot(&*melyth.engine.published_snapshot()).executes,
         "the console executes once Python has been looked for"
     );
 
@@ -218,7 +219,7 @@ fn the_console_snapshot_follows_the_engines_prompt_and_scrollback() {
     );
     console(&mut melyth, ConsoleAction::SetPrompt { prompt: "... ".to_owned() });
 
-    let shown = console_snapshot(&melyth.engine.published_snapshot());
+    let shown = console_snapshot(&*melyth.engine.published_snapshot());
 
     assert_eq!(shown.prompt, "... ", "_console_python.py:134-136 switches to PROMPT_MULTI for a continued line");
     assert_eq!(shown.scrollback.first().map(|row| row.kind), Some(ConsoleLineKind::Output));
@@ -250,7 +251,7 @@ fn typing_in_the_body_edits_the_engines_text_and_each_insert_is_one_undo_step() 
     );
 
     engine_of(&mut melyth).undo().unwrap_or_else(|error| panic!("{error}"));
-    region.adopt(text_editor_snapshot(&melyth.engine.published_snapshot(), true, false));
+    region.adopt(text_editor_snapshot(&*melyth.engine.published_snapshot(), true, false));
 
     assert_eq!(
         region.edited_text().as_deref(),
@@ -259,7 +260,7 @@ fn typing_in_the_body_edits_the_engines_text_and_each_insert_is_one_undo_step() 
     );
 
     engine_of(&mut melyth).undo().unwrap_or_else(|error| panic!("{error}"));
-    region.adopt(text_editor_snapshot(&melyth.engine.published_snapshot(), true, false));
+    region.adopt(text_editor_snapshot(&*melyth.engine.published_snapshot(), true, false));
     assert_eq!(region.edited_text().as_deref(), Some("def main():"), "the line break is its own undo step");
 }
 
@@ -275,7 +276,7 @@ fn the_drawn_caret_and_selection_are_the_engines_and_a_cut_reaches_the_clipboard
 
     performed(&mut melyth, &mut region, &RegionEvent::TextTyped { text: "alpha beta".to_owned() });
 
-    let caret = text_editor_snapshot(&melyth.engine.published_snapshot(), true, false).text.map(|text| text.caret);
+    let caret = text_editor_snapshot(&*melyth.engine.published_snapshot(), true, false).text.map(|text| text.caret);
 
     assert_eq!(caret, Some(TextSpot::new(0, 10)), "text.cc holds curc in bytes, and the snapshot carries it");
 
@@ -291,7 +292,7 @@ fn the_drawn_caret_and_selection_are_the_engines_and_a_cut_reaches_the_clipboard
         Some(TextEditorsCommandOutcome::Applied(true))
     );
 
-    region.adopt(text_editor_snapshot(&melyth.engine.published_snapshot(), true, false));
+    region.adopt(text_editor_snapshot(&*melyth.engine.published_snapshot(), true, false));
 
     assert_eq!(shown_body(&mut melyth), "");
     assert_eq!(region.edited_text().as_deref(), Some(""));
@@ -314,7 +315,7 @@ fn a_page_move_carries_the_drawn_line_count_the_reference_reads_from_its_draw() 
     let to_top = TextOperator::Move { step: TextMoveStep::FileTop, extends_selection: false };
 
     applied_text_id(&mut melyth, &to_top.operator_id());
-    region.adopt(text_editor_snapshot(&melyth.engine.published_snapshot(), true, false));
+    region.adopt(text_editor_snapshot(&*melyth.engine.published_snapshot(), true, false));
 
     let paged = performed(&mut melyth, &mut region, &pressed_key("page_down", KeyModifiers::default()));
     let drawn_lines = engine_of(&mut melyth).services.text_editor.page_lines;
@@ -322,7 +323,8 @@ fn a_page_move_carries_the_drawn_line_count_the_reference_reads_from_its_draw() 
     assert_eq!(paged, vec![format!("text.move.next_page:{drawn_lines}")]);
     assert!(drawn_lines > 1, "text_draw.cc:1561 sets viewlines from the drawn region, so the region must say it");
 
-    let caret = text_editor_snapshot(&melyth.engine.published_snapshot(), true, false).text.map(|text| text.caret.line);
+    let caret =
+        text_editor_snapshot(&*melyth.engine.published_snapshot(), true, false).text.map(|text| text.caret.line);
 
     assert_eq!(caret, Some(drawn_lines), "text_ops.cc moves NEXT_PAGE by viewlines lines");
 }

@@ -43,7 +43,7 @@ impl InterfaceSession {
         let snapshot = self.melyth.engine.published_snapshot();
         let target_count = snapshot.rename_target_count(draft.data_type, draft.source);
 
-        draft.form(target_count, &draft.refusals(&snapshot))
+        draft.form(target_count, &draft.refusals(&*snapshot))
     }
 
     fn opened_batch_rename(&mut self, draft: BatchRenameDraft) -> bool {
@@ -98,7 +98,7 @@ impl InterfaceSession {
     }
 
     fn renamed_in_batch(&mut self, draft: &BatchRenameDraft) {
-        let refusals = draft.refusals(&self.melyth.engine.published_snapshot());
+        let refusals = draft.refusals(&*self.melyth.engine.published_snapshot());
 
         if let Some(refusal) = refusals.into_iter().flatten().next() {
             self.opened_centred_report(TextBubbleSpec {

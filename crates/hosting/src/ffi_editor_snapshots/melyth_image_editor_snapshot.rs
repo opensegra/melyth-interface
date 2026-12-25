@@ -27,7 +27,6 @@ use melyth_interface::image_editor::melyth_image_editor_snapshot::{
 use melyth_interface::image_editor::tool_panels::TOOL_PANELS_TAB;
 use melyth_interface::region::live_property_reading::live_property_of;
 use melyth_interface::viewport_chrome::chrome_mode::ChromeMode;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_interface::text_editors::info_log::{InfoLog, InfoReportKind};
 
 pub fn prepare_image_editor_reads(engine: &mut HostedEngine, request: &SnapshotRequest) {
@@ -101,7 +100,7 @@ pub fn apply_image_editor_typed(
     }
 }
 
-pub fn refresh_image_editor_tool_panels(engine: &EngineSnapshot, region: &mut ImageEditorRegion, revision: u64) {
+pub fn refresh_image_editor_tool_panels(engine: &dyn SnapshotReads, region: &mut ImageEditorRegion, revision: u64) {
     let Some(panels) = region.tool_panels_mut() else { return };
 
     let part = engine.active_part();
@@ -120,7 +119,7 @@ pub fn refresh_image_editor_tool_panels(engine: &EngineSnapshot, region: &mut Im
     }
 }
 
-fn paint_header_of(engine: &EngineSnapshot) -> Vec<PaintHeaderRow> {
+fn paint_header_of(engine: &dyn SnapshotReads) -> Vec<PaintHeaderRow> {
     live_header_rows(engine, ChromeMode::TexturePaint, &[])
         .into_iter()
         .map(|(row, shown)| PaintHeaderRow {
@@ -134,7 +133,7 @@ fn paint_header_of(engine: &EngineSnapshot) -> Vec<PaintHeaderRow> {
 }
 
 pub fn image_editor_tool_patch(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     previous: &ImageEditorSnapshot,
     request: SnapshotRequest,
 ) -> Option<ImageEditorSnapshot> {
@@ -157,7 +156,7 @@ pub fn image_editor_tool_patch(
     Some(next)
 }
 
-pub fn image_editor_snapshot(engine: &EngineSnapshot, area: &str, request: SnapshotRequest) -> ImageEditorSnapshot {
+pub fn image_editor_snapshot(engine: &dyn SnapshotReads, area: &str, request: SnapshotRequest) -> ImageEditorSnapshot {
     let in_edit_mode = !engine.edited_parts().is_empty();
     let in_texture_paint = engine.mode_facts().mode == ObjectMode::TexturePaint;
     let images = engine

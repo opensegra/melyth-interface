@@ -3,7 +3,6 @@ use melyth_action_values::operator_connection::choice::{ChoicePart, OperatorChoi
 use melyth_action_values::operator_connection::choice_words::ChoiceWord;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_interface_draw::point_rect::PointRect;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 use crate::hit_path::menu_choice::ChoiceMenuOperation;
 use crate::hit_path::pressed_operation::PressedOperation;
@@ -60,7 +59,7 @@ pub fn opens_enum_menu(
 }
 
 pub fn opens_enum_menu_over(
-    snapshot: &EngineSnapshot,
+    snapshot: &dyn SnapshotReads,
     operator: OperatorId,
     choice: &OperatorChoice,
 ) -> Option<OpenedEnumMenu> {

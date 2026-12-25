@@ -11,7 +11,6 @@ use melyth_engine_session::property_reading::PropertyReading;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface_draw::layout_tree::{ChoiceOption, PropertyControl};
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 pub fn parse_engine_path(path: &str) -> Result<PropertyPath, PropertyError> {
     match path.strip_prefix("render.") {
@@ -20,7 +19,7 @@ pub fn parse_engine_path(path: &str) -> Result<PropertyPath, PropertyError> {
     }
 }
 
-fn chosen_render_device(engine: &EngineSnapshot) -> Option<String> {
+fn chosen_render_device(engine: &dyn SnapshotReads) -> Option<String> {
     let parsed = PropertyPath::parse(render_device_path()).ok()?;
     let reading = engine.property_reading(&parsed)?;
 
@@ -30,7 +29,7 @@ fn chosen_render_device(engine: &EngineSnapshot) -> Option<String> {
     }
 }
 
-fn cpu_device_arrival_of(engine: &EngineSnapshot, path: &str) -> Option<&'static str> {
+fn cpu_device_arrival_of(engine: &dyn SnapshotReads, path: &str) -> Option<&'static str> {
     if !is_a_cpu_device_row(path) {
         return None;
     }
@@ -40,7 +39,7 @@ fn cpu_device_arrival_of(engine: &EngineSnapshot, path: &str) -> Option<&'static
     cpu_device_row_arrival(path, &device)
 }
 
-pub fn live_property_of(engine: &EngineSnapshot, path: &str) -> LiveProperty {
+pub fn live_property_of(engine: &dyn SnapshotReads, path: &str) -> LiveProperty {
     let skipped = cpu_device_arrival_of(engine, path);
 
     if let Some(property) = settings_row_property(engine, path).or_else(|| shape_key_row_property(engine, path)) {

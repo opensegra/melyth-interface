@@ -15,7 +15,7 @@ use melyth_operators::select_core::engine::engine_core::Engine;
 use melyth_screen_values::screen_layout::other_editor::OtherEditor;
 
 fn tab_titles(engine: &mut Engine, editor: OtherEditor) -> Vec<String> {
-    media_editor_snapshot(&engine.published_snapshot(), editor, ShownRegions::default())
+    media_editor_snapshot(&*engine.published_snapshot(), editor, ShownRegions::default())
         .map(|snapshot| snapshot.sidebar_tabs.into_iter().map(|tab| tab.title).collect())
         .unwrap_or_default()
 }
@@ -77,7 +77,7 @@ fn the_clip_sidebar_tabs_follow_the_editors_own_clip() {
     let mut engine = Engine::new();
 
     assert_eq!(
-        titles_of(clip_sidebar_tabs(&engine.published_snapshot())),
+        titles_of(clip_sidebar_tabs(&*engine.published_snapshot())),
         ["Footage"],
         "every clip poll reads sc.clip (scripts/startup/mel_ui/space_clip.py:308-336), so with no clip \
          assigned to the editor only Footage stands"
@@ -91,7 +91,7 @@ fn the_clip_sidebar_tabs_follow_the_editors_own_clip() {
         .unwrap_or_else(|error| panic!("{error}"));
 
     assert_eq!(
-        titles_of(clip_sidebar_tabs(&engine.published_snapshot())),
+        titles_of(clip_sidebar_tabs(&*engine.published_snapshot())),
         ["Footage"],
         "a clip in the project that the editor does not show is not sc.clip, so the tabs stay hidden"
     );
@@ -99,7 +99,7 @@ fn the_clip_sidebar_tabs_follow_the_editors_own_clip() {
     show_the_clip(&mut engine);
 
     assert_eq!(
-        titles_of(clip_sidebar_tabs(&engine.published_snapshot())),
+        titles_of(clip_sidebar_tabs(&*engine.published_snapshot())),
         ["Track", "Stabilization", "View", "Footage"],
         "the editor's own clip brings the tracking tabs with it"
     );
@@ -107,7 +107,7 @@ fn the_clip_sidebar_tabs_follow_the_editors_own_clip() {
     engine.view.clip_editor.mode = ClipEditorMode::Mask;
 
     assert_eq!(
-        titles_of(clip_sidebar_tabs(&engine.published_snapshot())),
+        titles_of(clip_sidebar_tabs(&*engine.published_snapshot())),
         ["Mask", "Stabilization", "View", "Footage"],
         "CLIP_PT_stabilization derives from CLIP_PT_reconstruction_panel, whose poll is clip and view == CLIP \
          (space_clip.py:328-336) and tests no mode, so Mask mode keeps Stabilization while \
@@ -119,7 +119,7 @@ fn the_clip_sidebar_tabs_follow_the_editors_own_clip() {
     engine.view.clip_editor.view_type = ClipEditorViewType::Graph;
 
     assert_eq!(
-        titles_of(clip_sidebar_tabs(&engine.published_snapshot())),
+        titles_of(clip_sidebar_tabs(&*engine.published_snapshot())),
         Vec::<String>::new(),
         "every one of the four polls reads sc.view, three for CLIP and CLIP_PT_footage through \
          CLIP_PT_clip_view_panel (space_clip.py:308-336), so the Graph view lists no clip tab"
@@ -161,7 +161,7 @@ fn the_clip_toolbar_tabs_follow_the_mode_and_the_editors_own_clip() {
     let mut engine = Engine::new();
 
     assert_eq!(
-        titles_of(clip_toolbar_tabs(&engine.published_snapshot())),
+        titles_of(clip_toolbar_tabs(&*engine.published_snapshot())),
         ["Annotation"],
         "without a clip only the annotation panel, which has no poll, stands"
     );
@@ -173,17 +173,17 @@ fn the_clip_toolbar_tabs_follow_the_mode_and_the_editors_own_clip() {
         .unwrap_or_else(|error| panic!("{error}"));
     show_the_clip(&mut engine);
 
-    assert_eq!(titles_of(clip_toolbar_tabs(&engine.published_snapshot())), ["Track", "Solve", "Annotation"]);
+    assert_eq!(titles_of(clip_toolbar_tabs(&*engine.published_snapshot())), ["Track", "Solve", "Annotation"]);
 
     engine.view.clip_editor.mode = ClipEditorMode::Mask;
 
     assert_eq!(
-        titles_of(clip_toolbar_tabs(&engine.published_snapshot())),
+        titles_of(clip_toolbar_tabs(&*engine.published_snapshot())),
         ["Annotation"],
         "MASK_PT_tools asks for a mask, and none is shown"
     );
 
     engine.view.clip_editor.view_type = ClipEditorViewType::Graph;
 
-    assert_eq!(titles_of(clip_toolbar_tabs(&engine.published_snapshot())), Vec::<String>::new());
+    assert_eq!(titles_of(clip_toolbar_tabs(&*engine.published_snapshot())), Vec::<String>::new());
 }

@@ -39,7 +39,6 @@ use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface_orchestrator::ffi_view::view::view_core::View;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use std::collections::HashMap;
 
 pub const ACTION_FIELD: &str = "action";
@@ -52,7 +51,7 @@ pub fn object_key(part: PartId) -> DataBlockKey {
     DataBlockKey { kind: DataBlockKind::Object, id: part.0 }
 }
 
-pub fn object_line_of(engine: &EngineSnapshot) -> String {
+pub fn object_line_of(engine: &dyn SnapshotReads) -> String {
     let frame = engine.scene_timing().map_or(1, |timing| timing.frame_current);
     let active = engine.active_part();
     let place = active
@@ -188,7 +187,7 @@ pub fn radians_of(shown: &ShownValue) -> ShownValue {
     }
 }
 
-pub fn insert_engine_value(values: &mut HashMap<String, ShownValue>, engine: &EngineSnapshot, path: String) {
+pub fn insert_engine_value(values: &mut HashMap<String, ShownValue>, engine: &dyn SnapshotReads, path: String) {
     let ReflectedField { name: engine_path, in_degrees } = parse_reflected_field(&path);
     let shown = live_property_of(engine, engine_path).value;
 
@@ -217,7 +216,7 @@ pub fn insert_view_values(values: &mut HashMap<String, ShownValue>, shown: &View
 }
 
 pub fn last_operation_facts(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     values: &mut HashMap<String, ShownValue>,
 ) -> Option<LastOperationFacts> {
     let last = engine.shown_operation().filter(|last| last.adjustable && last.is_current)?;
@@ -276,7 +275,7 @@ pub fn motion_paths_of(
         .collect()
 }
 
-pub fn insert_active_object(panels: &mut ViewportPanelsSnapshot, engine: &EngineSnapshot) {
+pub fn insert_active_object(panels: &mut ViewportPanelsSnapshot, engine: &dyn SnapshotReads) {
     let Some(active) = engine.active_part() else { return };
     let Some(name) = engine.data_block_name(object_key(active)) else { return };
 

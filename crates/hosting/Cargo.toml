@@ -19,16 +19,12 @@ workspace = true
 melyth-engine-session.workspace = true
 melyth-action-values.workspace = true
 melyth-actions.workspace = true
-melyth-application.workspace = true
 melyth-interface-orchestrator.workspace = true
-melyth-assets.workspace = true
-melyth-document-tools.workspace = true
 melyth-engine.workspace = true
 melyth-engine-view.workspace = true
 melyth-foundation.workspace = true
 melyth-interface-draw.workspace = true
 melyth-interface.workspace = true
-melyth-operators.workspace = true
 melyth-render.workspace = true
 melyth-render-core.workspace = true
 melyth-screen.workspace = true
@@ -38,6 +34,10 @@ serde.workspace = true
 thiserror.workspace = true
 
 [dev-dependencies]
+melyth-operators.workspace = true
+melyth-document-tools.workspace = true
+melyth-assets.workspace = true
+melyth-application.workspace = true
 melyth-video-editing-core.workspace = true
 melyth-io-formats.workspace = true
 melyth-json-edge.workspace = true

@@ -13,7 +13,7 @@ use melyth_action_values::io::export::property::PropertyKind;
 use melyth_action_values::rigging::property_catalogue::property_definition;
 use melyth_action_values::rigging::property_catalogue::struct_definition;
 use melyth_actions::outliner_view::outliner_settings::OutlinerSearch;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_action_values::rigging::property_catalogue::property_identifiers;
 use std::collections::BTreeSet;
 
@@ -59,7 +59,7 @@ pub fn matches_search(pass: &RnaPass, name: &str) -> bool {
 }
 
 pub fn appended_element_rows(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     rows: &mut Vec<ShownOutlinerRow>,
     definition: &PropertyDefinition,
     path: &str,
@@ -82,7 +82,7 @@ pub fn appended_element_rows(
 }
 
 pub fn appended_property_rows(
-    engine: &EngineSnapshot,
+    engine: &dyn SnapshotReads,
     rows: &mut Vec<ShownOutlinerRow>,
     pass: &RnaPass,
     place: &RnaPlace,
@@ -136,7 +136,7 @@ pub fn appended_property_rows(
     }
 }
 
-pub fn data_block_names(engine: &EngineSnapshot, collection: &str) -> Vec<String> {
+pub fn data_block_names(engine: &dyn SnapshotReads, collection: &str) -> Vec<String> {
     listed_groups(engine, OutlinerSearch::default(), Some(collection), false)
         .iter()
         .flat_map(|group| group.blocks.iter())
@@ -144,7 +144,7 @@ pub fn data_block_names(engine: &EngineSnapshot, collection: &str) -> Vec<String
         .collect()
 }
 
-pub fn data_api_snapshot(engine: &EngineSnapshot, state: &OutlinerViewState) -> OutlinerSnapshot {
+pub fn data_api_snapshot(engine: &dyn SnapshotReads, state: &OutlinerViewState) -> OutlinerSnapshot {
     let (display, displays) = displays_shown(state);
     let searched = state.search_text.clone();
     let pass = RnaPass { state, matches: (!searched.is_empty()).then_some(searched.as_str()) };
@@ -167,7 +167,7 @@ pub fn data_api_snapshot(engine: &EngineSnapshot, state: &OutlinerViewState) -> 
     }
 }
 
-pub fn appended_collection_rows(engine: &EngineSnapshot, rows: &mut Vec<ShownOutlinerRow>, pass: &RnaPass) {
+pub fn appended_collection_rows(engine: &dyn SnapshotReads, rows: &mut Vec<ShownOutlinerRow>, pass: &RnaPass) {
     for words in every_kind_words() {
         let id = row_id_of(words.collection);
         let open = pass.state.open_state.get(&id).copied().unwrap_or(false);
