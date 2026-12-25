@@ -18,6 +18,7 @@ workspace = true
 [dependencies]
 melyth-engine-session.workspace = true
 melyth-action-values.workspace = true
+melyth-actions-core.workspace = true
 melyth-actions.workspace = true
 melyth-interface-orchestrator.workspace = true
 melyth-foundation.workspace = true
@@ -40,7 +41,6 @@ melyth-video-editing-core.workspace = true
 melyth-io-formats.workspace = true
 melyth-json-edge.workspace = true
 melyth-scripting-core.workspace = true
-melyth-actions-core.workspace = true
 melyth-action-wire.workspace = true
 melyth-document.workspace = true
 melyth-engine-library.workspace = true

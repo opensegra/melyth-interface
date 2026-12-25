@@ -23,6 +23,7 @@ pub(super) struct SessionDialogs {
     pub(super) preset_popover: Option<PresetPopover>,
     pub(super) menu_search: MenuSearchDialog,
     pub(super) value_drag: Option<ValueDrag>,
+    pub(super) image_open_area: Option<(String, i64)>,
 }
 
 impl InterfaceSession {

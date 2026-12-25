@@ -7,7 +7,7 @@ use melyth_action_values::sequencer::strip::timeline_channel::MAX_CHANNELS;
 use melyth_action_values::sequencer::strip::timeline_channel::clamp_channel;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 
-fn scene_frames_per_second(engine: &dyn SnapshotReads) -> f32 {
+pub fn scene_frames_per_second(engine: &dyn SnapshotReads) -> f32 {
     let Some(timing) = engine.scene_timing() else { return 1.0 };
 
     if timing.fps_base > 0.0 { timing.fps as f32 / timing.fps_base } else { timing.fps as f32 }

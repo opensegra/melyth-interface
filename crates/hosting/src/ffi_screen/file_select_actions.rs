@@ -3,6 +3,7 @@ use std::path::{Path, PathBuf};
 
 use crate::ffi_editor_snapshots::melyth_text_editors_snapshot::open_text_file;
 use crate::ffi_host::melyth_engine::MelythEngine;
+use crate::ffi_screen::media_file_actions::applied_media_files;
 use crate::ffi_screen::session_recovery::recovered_project_file;
 use crate::ffi_viewport_chrome::motion_clip_actions::motion_clip_import_action;
 use crate::ffi_viewport_chrome::tool_row_actions::pattern_svg_row_action;
@@ -21,10 +22,12 @@ use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_interface::data_browsers::file_browser_region::FileBrowserRegion;
 use melyth_interface::layout::region_frame::RegionType;
 use melyth_interface::region::melyth_region_file_open::FileOpenTarget;
+use melyth_interface::text_editors::info_log::InfoReportKind;
 use melyth_interface::view_state::file_format_settings::FileFormatSettings;
 use melyth_interface::view_state::file_select_operation::{
     FileSelectFormat, FileSelectOperation, FileSelectProperties, FileSelectReply, FileSelectRequest, PROJECT_EXTENSION,
 };
+use melyth_interface::view_state::media_file_operation::MediaFileOperation;
 use melyth_interface::view_state::screen_entry::ScreenEntry;
 
 const PATH_SEPARATOR: char = '/';
@@ -52,6 +55,11 @@ fn started_request(melyth: &mut MelythEngine, operation: FileSelectOperation) ->
 }
 
 pub fn asked_file_select(melyth: &mut MelythEngine, operator: OperatorId, choice: &OperatorChoice) -> bool {
+    if let Some(media) = MediaFileOperation::of_operator(operator, choice) {
+        asked_file_select_of(melyth, FileSelectOperation::Media(media));
+
+        return true;
+    }
     if choice.free_text().is_some() {
         return false;
     }
@@ -65,6 +73,19 @@ pub fn asked_file_select(melyth: &mut MelythEngine, operator: OperatorId, choice
 
 pub fn asked_file_select_of(melyth: &mut MelythEngine, operation: FileSelectOperation) {
     melyth.file_select_wanted = Some(started_request(melyth, operation));
+}
+
+pub fn asked_file_select_near(melyth: &mut MelythEngine, operation: FileSelectOperation, filepath: &str) {
+    let mut request = started_request(melyth, operation);
+    let (folder, filename) = library_place(melyth.engine.document_path(), filepath);
+
+    request.directory = folder.or(request.directory);
+
+    if request.operation.saves() && !filename.is_empty() {
+        request.filename = filename;
+    }
+
+    melyth.file_select_wanted = Some(request);
 }
 
 pub fn located_path(document: Option<&Path>, filepath: &str) -> PathBuf {
@@ -139,6 +160,21 @@ pub fn finished_file_select(run: &mut AreaCommandRun<'_>, paths: Vec<String>) {
     let Some(operation) = state.select_operation.clone() else { return };
 
     let properties = state.select_properties;
+
+    if let FileSelectOperation::Media(media) = &operation {
+        let performed = applied_media_files(run.melyth, media, &paths, properties.relative_path);
+        let applied = performed.is_ok();
+        let created = performed.unwrap_or_else(|error| {
+            run.hosts.info_log.record(InfoReportKind::Error, &error.to_string());
+
+            Vec::new()
+        });
+
+        run.hosts.file_select_reply = Some(FileSelectReply::Executed { operation, paths, applied, created });
+
+        return;
+    }
+
     let applied = match state.format_settings.clone() {
         Some(settings) => {
             run.melyth.used_file_formats.insert(settings.form_id(), settings.clone());
@@ -148,7 +184,7 @@ pub fn finished_file_select(run: &mut AreaCommandRun<'_>, paths: Vec<String>) {
         None => applied_file_select(run.melyth, &operation, &paths, properties),
     };
 
-    run.hosts.file_select_reply = Some(FileSelectReply::Executed { operation, paths, applied });
+    run.hosts.file_select_reply = Some(FileSelectReply::Executed { operation, paths, applied, created: Vec::new() });
 }
 
 pub fn cancelled_file_select(run: &mut AreaCommandRun<'_>) {
@@ -157,7 +193,7 @@ pub fn cancelled_file_select(run: &mut AreaCommandRun<'_>) {
     }
 }
 
-fn library_parts(paths: &[String]) -> (Option<String>, Option<String>, Vec<String>) {
+pub fn library_parts(paths: &[String]) -> (Option<String>, Option<String>, Vec<String>) {
     let split: Vec<(&str, &str)> = paths.iter().filter_map(|path| path.rsplit_once(PATH_SEPARATOR)).collect();
     let directory = split.first().map(|(directory, _)| format!("{directory}{PATH_SEPARATOR}"));
     let names: Vec<String> = split.iter().map(|(_, name)| (*name).to_owned()).collect();
@@ -276,7 +312,8 @@ pub fn file_select_action(
         | FileSelectOperation::ImportMotionClip
         | FileSelectOperation::DanceMusic
         | FileSelectOperation::ExportPatternSvg
-        | FileSelectOperation::SaveScreenshot => None,
+        | FileSelectOperation::SaveScreenshot
+        | FileSelectOperation::Media(_) => None,
     }
 }
 
