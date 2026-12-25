@@ -11,6 +11,7 @@ use crate::window_bars::bar_cells::BarCell;
 
 use crate::media_editors::media_editor_snapshot::{SidebarTab, ToolButton};
 use crate::media_editors::media_painter::MediaPainter;
+use crate::media_editors::sidebar_panels::PanelSide;
 
 const TOOL_BUTTON_POINTS: f32 = 32.0;
 const COLUMN_PADDING_POINTS: f32 = 4.0;
@@ -52,20 +53,39 @@ pub fn lay_out_tool_column(painter: &mut MediaPainter<'_>, column: PointRect, to
     }
 }
 
-pub fn lay_out_tab_strip(painter: &mut MediaPainter<'_>, strip: PointRect, tabs: &[SidebarTab], shown_tab: &str) {
+fn press_on_tab(side: PanelSide, tab: &str) -> MediaWidgetPress {
+    let tab = tab.to_owned();
+
+    match side {
+        PanelSide::Sidebar => MediaWidgetPress::SidebarTab { tab },
+        PanelSide::Toolbar => MediaWidgetPress::ToolbarTab { tab },
+    }
+}
+
+pub fn lay_out_tab_strip(
+    painter: &mut MediaPainter<'_>,
+    strip: PointRect,
+    (side, tabs): (PanelSide, &[SidebarTab]),
+    shown_tab: &str,
+) {
     if strip.width <= 0.0 || strip.height <= 0.0 {
         return;
     }
 
+    let (edge_x, text_side) = match side {
+        PanelSide::Sidebar => (strip.x + 0.5, TabSide::RightOfRegion),
+        PanelSide::Toolbar => (strip.max_x() - 0.5, TabSide::LeftOfRegion),
+    };
+
     painter.push_flat_box(strip, tab_strip_back());
-    painter.push_vertical_line(strip.x + 0.5, strip.y, strip.max_y(), 1.0, region_edge());
+    painter.push_vertical_line(edge_x, strip.y, strip.max_y(), 1.0, region_edge());
     painter.push_clip(strip);
 
     let category_tabs: Vec<CategoryTab> = tabs
         .iter()
         .map(|tab| CategoryTab {
             title: tab.title.clone(),
-            operation: PressedOperation::MediaWidget(MediaWidgetPress::SidebarTab { tab: tab.tab.clone() }),
+            operation: PressedOperation::MediaWidget(press_on_tab(side, &tab.tab)),
             active: tab.tab == shown_tab,
             enabled: true,
         })
@@ -73,7 +93,7 @@ pub fn lay_out_tab_strip(painter: &mut MediaPainter<'_>, strip: PointRect, tabs:
     let states = painter.widget_states();
     let rail = CategoryRail {
         column: PointRect::new(strip.x + 2.0, strip.y, strip.width - 4.0, strip.height),
-        side: TabSide::LeftOfRegion,
+        side: text_side,
         states: &states,
         theme: painter.theme,
     };

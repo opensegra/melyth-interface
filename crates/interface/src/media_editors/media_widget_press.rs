@@ -1,11 +1,12 @@
 use crate::media_editors::media_editor_operators::{
-    CLIP_CHANNEL_PREFIX, CLIP_GRAPH_KNOT_PREFIX, SIDEBAR_TAB_PREFIX, STRIP_CONTROL_PREFIX, channel_lock_control,
-    channel_mute_control,
+    CLIP_CHANNEL_PREFIX, CLIP_GRAPH_KNOT_PREFIX, SIDEBAR_TAB_PREFIX, STRIP_CONTROL_PREFIX, TOOLBAR_TAB_PREFIX,
+    channel_lock_control, channel_mute_control,
 };
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum MediaWidgetPress {
     SidebarTab { tab: String },
+    ToolbarTab { tab: String },
     ChannelMute { channel: u32 },
     ChannelLock { channel: u32 },
     Strip { strip: String },
@@ -18,6 +19,7 @@ impl MediaWidgetPress {
     pub fn control_id(&self) -> String {
         match self {
             MediaWidgetPress::SidebarTab { tab } => format!("{SIDEBAR_TAB_PREFIX}{tab}"),
+            MediaWidgetPress::ToolbarTab { tab } => format!("{TOOLBAR_TAB_PREFIX}{tab}"),
             MediaWidgetPress::ChannelMute { channel } => channel_mute_control(*channel),
             MediaWidgetPress::ChannelLock { channel } => channel_lock_control(*channel),
             MediaWidgetPress::Strip { strip } => format!("{STRIP_CONTROL_PREFIX}{strip}"),

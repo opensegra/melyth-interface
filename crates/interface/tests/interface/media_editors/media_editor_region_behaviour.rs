@@ -50,6 +50,7 @@ fn sequencer_header() -> MediaEditorSnapshot {
             SidebarTab { title: "Tool".to_owned(), tab: "sidebar.sequencer.tool".to_owned() },
             SidebarTab { title: "View".to_owned(), tab: "sidebar.sequencer.view".to_owned() },
         ],
+        toolbar_tabs: Vec::new(),
         notice: None,
         content: MediaContent::default(),
     }
@@ -613,7 +614,7 @@ fn hovering_a_footer_control_shows_its_tooltip() -> TestOutcome {
 }
 
 #[test]
-fn sidebar_tabs_are_drawn_as_upward_text() -> TestOutcome {
+fn sidebar_tabs_are_drawn_as_downward_text() -> TestOutcome {
     let mut atlas = load_system_atlas()?;
     let mut snapshot = sequencer_with(Vec::new());
 
@@ -632,7 +633,7 @@ fn sidebar_tabs_are_drawn_as_upward_text() -> TestOutcome {
         })
         .ok_or("no sideways View label")?;
 
-    assert_eq!(label.quarter_turns, 3);
+    assert_eq!(label.quarter_turns, 1, "a region on the right turns its tab text down (interface_panel.cc:1608)");
     assert_eq!(label.face, TextFace::Interface);
     assert!(tab.rect.contains(label.run.baseline_origin) || label.run.baseline_origin.y <= tab.rect.max_y());
     assert!(label.run.baseline_origin.x > tab.rect.x && label.run.baseline_origin.x < tab.rect.max_x());

@@ -1,6 +1,7 @@
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
 use std::collections::HashMap;
 
+use melyth_interface::media_editors::clip_tracking_reads::insert_clip_tracking_reads;
 use melyth_interface::media_editors::media_editor_kind::MediaEditorKind;
 use melyth_interface::media_editors::melyth_media_editors_poll_reads::insert_media_poll_reads;
 use melyth_interface::region::live_property::LiveProperty;
@@ -56,18 +57,19 @@ impl PartHost for MediaPartHost {
             let editor = other_editor_of_media(part.kind);
             let media = &mut part.region;
 
-            if !media.sidebar_needs_values(revision) {
+            if !media.side_panels_need_values(revision) {
                 return;
             }
 
-            let mut live: HashMap<String, LiveProperty> = media
-                .sidebar_property_paths()
-                .iter()
-                .map(|path| (path.clone(), live_property_of(engine, path)))
-                .collect();
+            let mut live: HashMap<String, LiveProperty> =
+                media.side_panel_property_paths().map(|path| (path.clone(), live_property_of(engine, path))).collect();
 
             insert_media_poll_reads(&mut live, &media_poll_facts_of(engine, editor));
-            media.adopt_sidebar_values(revision, live);
+            if part.kind == MediaEditorKind::Clip {
+                insert_clip_tracking_reads(&mut live, engine);
+            }
+
+            media.adopt_side_panel_values(revision, live);
         }));
 
         RefreshEnd::ReadRevision

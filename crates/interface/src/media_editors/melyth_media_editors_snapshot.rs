@@ -9,7 +9,7 @@ use crate::media_editors::melyth_media_editors_poll_reads::{ClipPollFacts, Media
 use crate::media_editors::melyth_media_editors_preview_content::{preview_content_of, sequencer_view_shown};
 use crate::media_editors::melyth_media_editors_sequencer_content::{drawn_channels, drawn_strips, strip_named_by_id};
 use crate::media_editors::melyth_media_editors_sidebar::{
-    clip_sidebar_tabs, sequencer_sidebar_tabs, shows_the_editors_clip,
+    clip_sidebar_tabs, clip_toolbar_tabs, sequencer_sidebar_tabs, shows_the_editors_clip,
 };
 use melyth_action_values::animation_core_values::marker_operations::MarkerOperation;
 use melyth_action_values::operator_connection::OperatorId;
@@ -26,8 +26,8 @@ use melyth_actions::actions_sequencer::sequencer_select_action::SequencerSelectA
 use melyth_actions::actions_sequencer::sequencer_text_action::SequencerTextAction;
 use melyth_actions::data::DataAction;
 use melyth_actions::operator_ids::Action;
-use melyth_foundation::data_block_store::Store;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
+use melyth_foundation::data_block_store::Store;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_screen_values::screen_layout::other_editor::OtherEditor;
 
@@ -103,6 +103,13 @@ pub fn sidebar_tabs_of(engine: &EngineSnapshot, editor: OtherEditor, content: &M
     }
 }
 
+pub fn toolbar_tabs_of(engine: &EngineSnapshot, editor: OtherEditor) -> Vec<SidebarTab> {
+    match editor {
+        OtherEditor::Clip => clip_toolbar_tabs(engine),
+        _ => Vec::new(),
+    }
+}
+
 pub fn media_poll_facts_of(engine: &EngineSnapshot, editor: OtherEditor) -> MediaPollFacts {
     match editor {
         OtherEditor::Clip => {
@@ -110,6 +117,7 @@ pub fn media_poll_facts_of(engine: &EngineSnapshot, editor: OtherEditor) -> Medi
 
             MediaPollFacts::Clip(ClipPollFacts {
                 shows_a_clip: shows_the_editors_clip(engine),
+                shows_a_mask: engine.edited_mask().is_some(),
                 view_type: clip_editor.view_type,
                 mode: clip_editor.mode,
             })
@@ -226,6 +234,7 @@ pub fn media_editor_snapshot(
         header: header_shown_of(engine, editor),
         tools: tools_of(engine, editor),
         sidebar_tabs: sidebar_tabs_of(engine, editor, &content),
+        toolbar_tabs: toolbar_tabs_of(engine, editor),
         notice,
         content,
     })

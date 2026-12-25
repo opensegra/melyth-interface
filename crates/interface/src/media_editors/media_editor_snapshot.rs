@@ -194,6 +194,7 @@ pub struct MediaEditorSnapshot {
     pub header: MediaHeaderShown,
     pub tools: Vec<ToolButton>,
     pub sidebar_tabs: Vec<SidebarTab>,
+    pub toolbar_tabs: Vec<SidebarTab>,
     pub notice: Option<ContentNotice>,
     pub content: MediaContent,
 }

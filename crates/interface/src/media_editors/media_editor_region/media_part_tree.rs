@@ -15,6 +15,7 @@ impl MediaEditorRegion {
             .chain(self.body_trees())
             .flat_map(|tree| tree.widget_reads())
             .chain(self.sidebar.widget_reads())
+            .chain(self.tool_panels.widget_reads())
             .chain(self.footer.strip.tree().widget_reads());
         let reads = SectionReads::of(placed, &|region| self.reads_of(region));
         let laid = SectionsLaidOut { draws: &self.laid_out.draw.items, targets: &self.laid_out.hits.targets, sections };

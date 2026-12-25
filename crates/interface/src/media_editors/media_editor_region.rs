@@ -1,5 +1,3 @@
-use std::collections::HashMap;
-
 use crate::animation_editors::animation_snapshot::FrameRange;
 use crate::animation_editors::view_framing::with_key_margin;
 use crate::glyph_atlas::text_measure::TextMeasure;
@@ -14,7 +12,6 @@ use crate::layout::kept_header::KeptHeader;
 use crate::layout::laid_out_region::LaidOutRegion;
 use crate::layout::region_frame::RegionType;
 use crate::layout::region_view::RegionView;
-use crate::region::live_property::LiveProperty;
 use crate::timeline::frame_view::FrameView;
 use crate::timeline::timeline_operators::FRAME_CURRENT_PATH;
 use crate::tree::section_cuts::SectionCuts;
@@ -41,7 +38,7 @@ use crate::media_editors::sequencer_layout::{SequencerView, StripOffset, lay_out
 use crate::media_editors::sequencer_preview_layout::{lay_out_preview_border, lay_out_sequencer_preview};
 use crate::media_editors::sequencer_preview_view::{PreviewView, SequencerViewNavigation};
 use crate::media_editors::side_columns_layout::{lay_out_tab_strip, lay_out_tool_column};
-use crate::media_editors::sidebar_panels::SidebarPanels;
+use crate::media_editors::sidebar_panels::{PanelSide, SidebarPanels};
 use crate::tree::node_id::TreePartId;
 use melyth_foundation::interface_theme::drawn_theme::DrawnTheme;
 
@@ -58,7 +55,7 @@ enum PointerGesture {
     StripPress { start: RegionPoint, offset: StripOffset, was_selected: bool, extend: bool, dragging: bool },
     BackgroundPress,
     Widget { widget: WidgetId, press: MediaWidgetPress },
-    Sidebar,
+    Panels(PanelSide),
     PreviewPan { last: RegionPoint },
     PreviewBorder { start: [f32; 2], corner: [f32; 2] },
     ClipPan { last: RegionPoint },
@@ -78,6 +75,8 @@ pub struct MediaEditorRegion {
     frame_range: Option<FrameRange>,
     channel_scroll_points: f32,
     sidebar: SidebarPanels,
+    tool_panels: SidebarPanels,
+    pressed_panels: PanelSide,
     footer: FooterControls,
     hovered: Option<WidgetId>,
     kept_header: KeptHeader,
@@ -112,6 +111,7 @@ fn is_chosen_in_region(press: &MediaWidgetPress) -> bool {
     matches!(
         press,
         MediaWidgetPress::SidebarTab { .. }
+            | MediaWidgetPress::ToolbarTab { .. }
             | MediaWidgetPress::ChannelMute { .. }
             | MediaWidgetPress::ChannelLock { .. }
     )
@@ -138,6 +138,7 @@ fn timing_of(snapshot: &MediaEditorSnapshot) -> Option<&FrameTiming> {
 mod clip_view;
 mod media_editor_preview;
 mod media_part_tree;
+mod side_panels;
 mod strip_scrolling;
 
 impl MediaEditorRegion {
@@ -162,6 +163,8 @@ impl MediaEditorRegion {
             frame_range: None,
             channel_scroll_points: 0.0,
             sidebar: SidebarPanels::new(),
+            tool_panels: SidebarPanels::new(),
+            pressed_panels: PanelSide::default(),
             footer: FooterControls::new(),
             hovered: None,
             kept_header: KeptHeader::default(),
@@ -203,12 +206,7 @@ impl MediaEditorRegion {
             self.preview_view = None;
         }
 
-        let keeps_tab = snapshot.sidebar_tabs.iter().any(|tab| tab.tab == self.sidebar.tab());
-
-        if !keeps_tab && let Some(first) = snapshot.sidebar_tabs.first() {
-            self.sidebar.show_tab(&first.tab);
-        }
-
+        self.keep_shown_tabs(&snapshot.sidebar_tabs, &snapshot.toolbar_tabs);
         self.snapshot = snapshot;
         self.forget_layout();
     }
@@ -221,24 +219,8 @@ impl MediaEditorRegion {
         self.channel_scroll_points
     }
 
-    pub fn sidebar_tab(&self) -> &str {
-        self.sidebar.tab()
-    }
-
-    pub fn sidebar_property_paths(&self) -> &[String] {
-        self.sidebar.property_paths()
-    }
-
-    pub fn sidebar_needs_values(&self, revision: u64) -> bool {
-        self.snapshot.regions.sidebar && self.sidebar.needs_values(revision)
-    }
-
-    pub fn adopt_sidebar_values(&mut self, revision: u64, live: HashMap<String, LiveProperty>) {
-        self.sidebar.adopt_values(revision, live);
-    }
-
     pub fn needs_paint(&self) -> bool {
-        !self.fresh || !self.painted || (self.snapshot.regions.sidebar && self.sidebar.needs_paint())
+        !self.fresh || !self.painted || self.side_panels_need_paint()
     }
 
     pub fn note_painted(&mut self) {
@@ -271,7 +253,7 @@ impl MediaEditorRegion {
     fn geometry(&self) -> MediaGeometry {
         MediaGeometry::of_region(
             self.snapshot.editor(),
-            self.snapshot.regions,
+            self.regions_in_view(),
             self.snapshot.sequencer_view(),
             self.view.width_points,
             self.view.height_points,
@@ -294,7 +276,7 @@ impl MediaEditorRegion {
             self.view.height_points = view.height_points;
             self.forget_layout();
         }
-        if self.snapshot.regions.sidebar && self.sidebar.needs_paint() {
+        if self.side_panels_need_paint() {
             self.forget_layout();
         }
         if self.fresh {
@@ -318,6 +300,7 @@ impl MediaEditorRegion {
         draw.background = None;
         hits.targets.clear();
         self.sidebar.place(geometry.sidebar_panels.unwrap_or_default());
+        self.tool_panels.place(geometry.toolbar_panels.unwrap_or_default());
 
         let pressed = match &self.gesture {
             Some(PointerGesture::Widget { widget, .. }) => Some(*widget),
@@ -379,13 +362,23 @@ impl MediaEditorRegion {
         if let Some(toolbar) = geometry.toolbar {
             lay_out_tool_column(&mut painter, toolbar, &self.snapshot.tools);
         }
+        if geometry.toolbar_panels.is_some() {
+            self.tool_panels.append_into(&mut painter);
+        }
+        if let Some(strip) = geometry.toolbar_tabs {
+            let tabs = (PanelSide::Toolbar, self.snapshot.toolbar_tabs.as_slice());
+
+            lay_out_tab_strip(&mut painter, strip, tabs, self.tool_panels.tab());
+        }
 
         painter.cut(&mut cuts, RegionType::Tools);
         if geometry.sidebar_panels.is_some() {
             self.sidebar.append_into(&mut painter);
         }
         if let Some(strip) = geometry.tab_strip {
-            lay_out_tab_strip(&mut painter, strip, &self.snapshot.sidebar_tabs, self.sidebar.tab());
+            let tabs = (PanelSide::Sidebar, self.snapshot.sidebar_tabs.as_slice());
+
+            lay_out_tab_strip(&mut painter, strip, tabs, self.sidebar.tab());
         }
 
         painter.cut(&mut cuts, RegionType::Ui);
@@ -466,7 +459,7 @@ impl MediaEditorRegion {
             RegionEvent::PointerLeft => {
                 self.set_hovered(None, &mut reply);
                 self.respond_in_footer(event, &mut reply);
-                merge_reply(&mut reply, self.sidebar.respond(event));
+                self.leave_panels(event, &mut reply);
             }
             RegionEvent::KeyPressed { .. } | RegionEvent::TextTyped { .. } if self.footer.is_editing() => {
                 self.respond_in_footer(event, &mut reply)
@@ -477,9 +470,9 @@ impl MediaEditorRegion {
             RegionEvent::Scrolled { point, .. }
             | RegionEvent::ModifiedScroll { point, .. }
             | RegionEvent::Magnified { point, .. }
-                if self.sidebar.contains(*point) =>
+                if self.panels_at(*point).is_some() =>
             {
-                merge_reply(&mut reply, self.sidebar.respond(event))
+                self.respond_in_panels_at(*point, event, &mut reply)
             }
             RegionEvent::Scrolled { point, delta_x_points, delta_y_points } => {
                 self.scroll(*point, *delta_x_points, *delta_y_points, &geometry, &mut reply)
@@ -504,10 +497,10 @@ impl MediaEditorRegion {
             | RegionEvent::KeyPressed { .. }
             | RegionEvent::TextTyped { .. }
             | RegionEvent::MenuChosen { .. }
-            | RegionEvent::MenuDismissed { .. } => merge_reply(&mut reply, self.sidebar.respond(event)),
+            | RegionEvent::MenuDismissed { .. } => self.respond_in_panels(self.pressed_panels, event, &mut reply),
         }
 
-        if self.snapshot.regions.sidebar && self.sidebar.needs_paint() {
+        if self.side_panels_need_paint() {
             self.forget_layout();
             reply.redraw = true;
         }
@@ -545,12 +538,12 @@ impl MediaEditorRegion {
         geometry: &MediaGeometry,
         reply: &mut RegionReply,
     ) {
-        if self.sidebar.contains(point) && geometry.sidebar_panels.is_some() {
-            self.gesture = Some(PointerGesture::Sidebar);
-            merge_reply(
-                reply,
-                self.sidebar.respond(&RegionEvent::PointerPressed { point, button, modifiers, clicks: 1 }),
-            );
+        if let Some(side) = self.panels_at(point) {
+            let pressed = RegionEvent::PointerPressed { point, button, modifiers, clicks: 1 };
+
+            self.gesture = Some(PointerGesture::Panels(side));
+            self.pressed_panels = side;
+            self.respond_in_panels(side, &pressed, reply);
 
             return;
         }
@@ -747,7 +740,11 @@ impl MediaEditorRegion {
         let preview_corner = geometry.preview.map(|area| self.preview_view_in(area).frame_point_at(area, point));
 
         match self.gesture.as_mut() {
-            Some(PointerGesture::Sidebar) => merge_reply(reply, self.sidebar.respond(event)),
+            Some(PointerGesture::Panels(side)) => {
+                let side = *side;
+
+                self.respond_in_panels(side, event, reply);
+            }
             Some(PointerGesture::Scrub { gesture, frame }) => {
                 let (gesture, frame) = (*gesture, *frame);
                 let under = self.frame_under(point, geometry);
@@ -814,9 +811,7 @@ impl MediaEditorRegion {
 
                 self.set_hovered(hovered, reply);
 
-                if self.sidebar.contains(point) {
-                    merge_reply(reply, self.sidebar.respond(event));
-                }
+                self.respond_in_panels_at(point, event, reply);
             }
         }
     }
@@ -825,7 +820,7 @@ impl MediaEditorRegion {
         let Some(gesture) = self.gesture.take() else { return };
 
         match gesture {
-            PointerGesture::Sidebar => merge_reply(reply, self.sidebar.respond(event)),
+            PointerGesture::Panels(side) => self.respond_in_panels(side, event, reply),
             PointerGesture::Scrub { .. }
             | PointerGesture::Pan { .. }
             | PointerGesture::PreviewPan { .. }
@@ -903,9 +898,11 @@ impl MediaEditorRegion {
     }
 
     fn choose_local(&mut self, press: &MediaWidgetPress) {
-        if let MediaWidgetPress::SidebarTab { tab } = press {
-            self.sidebar.show_tab(tab);
-        }
+        match press {
+            MediaWidgetPress::SidebarTab { tab } => self.sidebar.show_tab(tab),
+            MediaWidgetPress::ToolbarTab { tab } => self.tool_panels.show_tab(tab),
+            _ => false,
+        };
     }
 
     fn begin_scrub(&mut self, point: RegionPoint, geometry: &MediaGeometry, reply: &mut RegionReply) {

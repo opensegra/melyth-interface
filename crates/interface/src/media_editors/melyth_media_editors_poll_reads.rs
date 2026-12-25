@@ -16,6 +16,7 @@ pub enum MediaPollFacts {
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct ClipPollFacts {
     pub shows_a_clip: bool,
+    pub shows_a_mask: bool,
     pub view_type: ClipEditorViewType,
     pub mode: ClipEditorMode,
 }
@@ -29,9 +30,8 @@ pub struct SequencerPollFacts {
     pub active_strip: Option<StripKind>,
 }
 
-const UNSHOWN_CLIP_READS: [&str; 6] = [
+const UNSHOWN_CLIP_READS: [&str; 5] = [
     "SpaceClipEditor.pivot_point",
-    "SpaceClipEditor.mask",
     "MovieTrackingTracks.active",
     "MaskLayers.active",
     "MaskSplines.active",
@@ -79,6 +79,7 @@ fn display_mode_identifier(display_mode: PreviewDisplayMode) -> &'static str {
 fn clip_poll_reads(facts: &ClipPollFacts) -> Vec<(&'static str, ShownValue)> {
     let mut reads = vec![
         ("SpaceClipEditor.clip", ShownValue::Flag(facts.shows_a_clip)),
+        ("SpaceClipEditor.mask", ShownValue::Flag(facts.shows_a_mask)),
         ("SpaceClipEditor.view", choice(clip_view_identifier(facts.view_type))),
         ("SpaceClipEditor.mode", choice(clip_mode_identifier(facts.mode))),
     ];
@@ -151,12 +152,14 @@ mod tests {
     fn a_clip_editor_shows_its_own_mode_and_no_sequencer_values() {
         let facts = MediaPollFacts::Clip(ClipPollFacts {
             shows_a_clip: true,
+            shows_a_mask: true,
             view_type: ClipEditorViewType::Graph,
             mode: ClipEditorMode::Mask,
         });
 
         assert_eq!(shown_at(&facts, "SpaceClipEditor.mode"), Some(ShownValue::Choice("MASK".to_owned())));
         assert_eq!(shown_at(&facts, "SpaceClipEditor.clip"), Some(ShownValue::Flag(true)));
+        assert_eq!(shown_at(&facts, "SpaceClipEditor.mask"), Some(ShownValue::Flag(true)));
         assert_eq!(shown_at(&facts, "context.sequencer_scene"), None);
     }
 }
