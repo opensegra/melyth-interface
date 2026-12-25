@@ -44,7 +44,7 @@ impl InterfaceSession {
     pub(super) fn ran_window_operator(&mut self, operation: &PressedOperation) -> Option<bool> {
         match operation.operator()? {
             OperatorId::WM_WINDOW_FULLSCREEN_TOGGLE => {
-                self.window_commands.toggles_full_screen = true;
+                self.dialogs.window_commands.toggles_full_screen = true;
 
                 Some(true)
             }
@@ -60,7 +60,7 @@ impl InterfaceSession {
     }
 
     pub fn took_full_screen_toggle(&mut self) -> bool {
-        std::mem::take(&mut self.window_commands.toggles_full_screen)
+        std::mem::take(&mut self.dialogs.window_commands.toggles_full_screen)
     }
 
     fn asked_to_save_shot(&mut self, crop: Option<PointRect>) -> bool {
@@ -77,14 +77,14 @@ impl InterfaceSession {
             return false;
         }
 
-        self.window_commands.waiting_shot = shot;
+        self.dialogs.window_commands.waiting_shot = shot;
         self.asked_file_select(FileSelectOperation::SaveScreenshot);
 
         true
     }
 
     pub(super) fn wrote_waiting_shot(&mut self, path: &str) -> bool {
-        let Some(shot) = self.window_commands.waiting_shot.take() else { return false };
+        let Some(shot) = self.dialogs.window_commands.waiting_shot.take() else { return false };
 
         match written_shot(&shot.rgba, shot.width_pixels, shot.height_pixels, std::path::Path::new(path)) {
             Ok(()) => true,

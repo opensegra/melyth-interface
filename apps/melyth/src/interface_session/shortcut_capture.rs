@@ -80,7 +80,7 @@ impl InterfaceSession {
         self.opened_centred_report(refusal);
     }
 
-    fn opened_centred_report(&mut self, report: TextBubbleSpec) -> Option<PopupId> {
+    pub(super) fn opened_centred_report(&mut self, report: TextBubbleSpec) -> Option<PopupId> {
         let bounds = self.entry.screen.bounds();
         let spec = centred_popup_spec(bounds.width, bounds.height, PopupContent::Report(report));
         let (id, reply) = self.popups.open(spec, &mut self.atlas).ok()?;

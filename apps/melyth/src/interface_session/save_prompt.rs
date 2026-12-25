@@ -38,12 +38,12 @@ impl InterfaceSession {
     }
 
     pub fn quits(&self) -> bool {
-        self.save_prompt.quits
+        self.dialogs.save_prompt.quits
     }
 
     pub fn asked_to_quit(&mut self) {
         if !self.asks_before_closing() || !self.opened_save_prompt(HeldStep::Quit) {
-            self.save_prompt.quits = true;
+            self.dialogs.save_prompt.quits = true;
         }
     }
 
@@ -56,7 +56,7 @@ impl InterfaceSession {
             return true;
         }
 
-        if self.save_prompt.answered {
+        if self.dialogs.save_prompt.answered {
             return false;
         }
 
@@ -90,7 +90,7 @@ impl InterfaceSession {
     }
 
     fn opened_prompt(&mut self, form: FormSpec, step: HeldStep) -> bool {
-        if self.save_prompt.shown.is_some() {
+        if self.dialogs.save_prompt.shown.is_some() {
             return true;
         }
 
@@ -105,13 +105,13 @@ impl InterfaceSession {
             return false;
         };
 
-        self.save_prompt.shown = Some((popup, step));
+        self.dialogs.save_prompt.shown = Some((popup, step));
 
         true
     }
 
     pub(super) fn answered_save_prompt(&mut self, reply: &StackReply) -> bool {
-        let Some((popup, step)) = self.save_prompt.shown.clone() else { return false };
+        let Some((popup, step)) = self.dialogs.save_prompt.shown.clone() else { return false };
         let pressed: Vec<&str> = reply
             .choices
             .iter()
@@ -128,7 +128,7 @@ impl InterfaceSession {
             return false;
         }
 
-        self.save_prompt.shown = None;
+        self.dialogs.save_prompt.shown = None;
         self.repaint_every_region();
 
         match answer {
@@ -147,11 +147,11 @@ impl InterfaceSession {
 
     fn took_held_step(&mut self, step: HeldStep) {
         match step {
-            HeldStep::Quit => self.save_prompt.quits = true,
+            HeldStep::Quit => self.dialogs.save_prompt.quits = true,
             HeldStep::Confirm(operation) | HeldStep::Run(operation) => {
-                self.save_prompt.answered = true;
+                self.dialogs.save_prompt.answered = true;
                 self.run_operator(&operation);
-                self.save_prompt.answered = false;
+                self.dialogs.save_prompt.answered = false;
             }
         }
     }
