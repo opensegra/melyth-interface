@@ -1621,6 +1621,7 @@ dependencies = [
  "melyth-foundation",
  "melyth-geometry",
  "melyth-grease-pencil-core",
+ "melyth-grease-pencil-data",
  "melyth-imaging",
  "melyth-io-core",
  "melyth-sculpt-paint",
@@ -1646,6 +1647,22 @@ dependencies = [
  "schemars",
  "serde",
  "thiserror",
+]
+
+[[package]]
+name = "melyth-grease-pencil-data"
+version = "0.0.1"
+dependencies = [
+ "glam 0.33.12",
+ "melyth-action-values",
+ "melyth-curves-core",
+ "melyth-field-reflect-derive",
+ "melyth-foundation",
+ "melyth-geometry",
+ "melyth-grease-pencil-core",
+ "melyth-io-core",
+ "schemars",
+ "serde",
 ]
 
 [[package]]
@@ -1993,6 +2010,7 @@ dependencies = [
  "melyth-geometry",
  "melyth-grease-pencil",
  "melyth-grease-pencil-core",
+ "melyth-grease-pencil-data",
  "melyth-imaging",
  "melyth-io-core",
  "melyth-message-digest",
@@ -2134,6 +2152,7 @@ dependencies = [
  "melyth-geometry",
  "melyth-grease-pencil",
  "melyth-grease-pencil-core",
+ "melyth-grease-pencil-data",
  "melyth-imaging",
  "melyth-io-core",
  "melyth-io-formats",
