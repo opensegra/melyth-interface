@@ -377,6 +377,10 @@ impl HostTurn {
         answered
     }
 
+    pub fn keep_session_on_quit(&mut self) -> bool {
+        self.session.keep_session_on_quit()
+    }
+
     pub fn ran(&mut self) -> Result<(), HostError> {
         let _held = HeldLayerTransaction::begun();
         let resized = self.resized();

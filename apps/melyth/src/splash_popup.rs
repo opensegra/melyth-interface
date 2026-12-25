@@ -1,8 +1,6 @@
 use std::path::Path;
 
 use melyth_action_values::operator_connection::choice::{ChoicePart, OperatorChoice};
-use melyth_interface_draw::draw_list::{DrawItem, DrawList, RoundBox, RoundedCorners};
-use melyth_interface_draw::point_rect::PointRect;
 use melyth_foundation::interface_theme::drawn_theme::drawn_theme;
 use melyth_interface::glyph_atlas::GlyphAtlas;
 use melyth_interface::hit_path::hit_list::{HitAction, HitList, HitTarget, WidgetId, WidgetKind};
@@ -11,13 +9,15 @@ use melyth_interface::popup::hosted_region_spec::HostedRegionSpec;
 use melyth_interface::popup::popup_geometry::{PopupPlacement, SpecRect};
 use melyth_interface::popup::popup_painter::LaidOutPopup;
 use melyth_interface::popup::popup_spec::{PopupContent, PopupSpec};
+use melyth_interface_draw::draw_list::{DrawItem, DrawList, RoundBox, RoundedCorners};
+use melyth_interface_draw::point_rect::PointRect;
 
 use crate::interface_component::{InterfaceComponent, PaintContext};
 use crate::splash_screen::{LINE_CONTROL, SplashProperties, SplashScreen};
 use melyth_action_values::operator_connection::OperatorId;
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
 
-const SPLASH_RECENT_START_INDEX: usize = 2;
+const SPLASH_RECENT_START_INDEX: usize = 3;
 
 const WIDGET_POINTS: f32 = 11.0;
 const WIDTH_IN_WIDGETS: f32 = 45.0;
@@ -32,7 +32,7 @@ fn recent_label(path: &str) -> String {
 }
 
 pub fn splash_properties(recent_files: &[String]) -> SplashProperties {
-    let mut lines = vec!["New File".to_owned(), "Open...".to_owned()];
+    let mut lines = vec!["New File".to_owned(), "Open...".to_owned(), "Recover Last Session".to_owned()];
 
     for path in recent_files.iter().take(MAX_RECENT_ROWS) {
         lines.push(recent_label(path));
@@ -49,7 +49,8 @@ pub fn splash_properties(recent_files: &[String]) -> SplashProperties {
 fn splash_line_operation(at: usize, recent_files: &[String]) -> PressedOperation {
     match at.checked_sub(SPLASH_RECENT_START_INDEX) {
         None if at == 0 => PressedOperation::of_operator(OperatorId::WM_READ_HOMEFILE),
-        None => PressedOperation::of_operator(OperatorId::WM_OPEN_MAINFILE),
+        None if at == 1 => PressedOperation::of_operator(OperatorId::WM_OPEN_MAINFILE),
+        None => PressedOperation::of_operator(OperatorId::WM_RECOVER_LAST_SESSION),
         Some(recent) => {
             let path = recent_files.get(recent).map(|path| vec![ChoicePart::Text(path.clone())]).unwrap_or_default();
 
@@ -157,9 +158,9 @@ mod tests {
         let (width, height) = splash_size_points(1280.0, properties.lines.len());
         let laid = laid_out_splash(&mut atlas, 2.0, width, height, &recent);
 
-        assert_eq!(properties.lines, vec!["New File", "Open...", "demo.melyth"]);
-        assert_eq!(laid.draw.items.len(), 6);
-        assert_eq!(laid.hits.targets.len(), 3);
+        assert_eq!(properties.lines, vec!["New File", "Open...", "Recover Last Session", "demo.melyth"]);
+        assert_eq!(laid.draw.items.len(), 7);
+        assert_eq!(laid.hits.targets.len(), 4);
         assert!(laid.draw.background.is_some());
     }
 }

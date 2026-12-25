@@ -2,10 +2,12 @@ use std::path::PathBuf;
 
 use crate::ffi_editor_snapshots::melyth_text_editors_snapshot::open_text_file;
 use crate::ffi_host::melyth_engine::MelythEngine;
+use crate::ffi_screen::session_recovery::recovered_project_file;
 use crate::part_hosts::part_host::AreaCommandRun;
 use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::operator_connection::choice::OperatorChoice;
 use melyth_action_values::rigging::cache_file_users::CacheFileUser;
+use melyth_action_values::rigging::preferences::defaults::load_ui_by_default;
 use melyth_actions::actions_library::library_action::LibraryAction;
 use melyth_actions::data::{DataAction, FileAction};
 use melyth_actions::operator_ids::Action;
@@ -14,7 +16,7 @@ use melyth_interface::data_browsers::file_browser_region::FileBrowserRegion;
 use melyth_interface::layout::region_frame::RegionType;
 use melyth_interface::region::melyth_region_file_open::FileOpenTarget;
 use melyth_interface::view_state::file_select_operation::{
-    FileSelectFormat, FileSelectOperation, FileSelectProperties, FileSelectReply, FileSelectRequest,
+    FileSelectFormat, FileSelectOperation, FileSelectProperties, FileSelectReply, FileSelectRequest, PROJECT_EXTENSION,
 };
 use melyth_interface::view_state::screen_entry::ScreenEntry;
 use melyth_operators::l16_animation_row_values::{dance_sync_row_action, pattern_svg_row_action};
@@ -186,6 +188,7 @@ pub fn file_select_action(
         FileSelectOperation::Export(format) => export_action(*format, first),
         FileSelectOperation::Link | FileSelectOperation::Append => library_action(operation, paths, properties),
         FileSelectOperation::OpenProject
+        | FileSelectOperation::RecoverAutoSave
         | FileSelectOperation::OpenText
         | FileSelectOperation::OpenCacheFile(_)
         | FileSelectOperation::ImportMotionClip
@@ -220,7 +223,12 @@ fn applied_cache_file_open(melyth: &mut MelythEngine, target: FileOpenTarget, pa
 }
 
 pub fn opened_project_file(melyth: &mut MelythEngine, path: PathBuf) -> bool {
-    applied_action(melyth, Action::File(FileAction::OpenBlendAsProject { path }))
+    let action = match path.extension().is_some_and(|extension| extension == PROJECT_EXTENSION) {
+        true => FileAction::Open { path, load_ui: load_ui_by_default() },
+        false => FileAction::OpenBlendAsProject { path },
+    };
+
+    applied_action(melyth, Action::File(action))
 }
 
 fn applied_text_file_open(melyth: &mut MelythEngine, filepath: String) -> bool {
@@ -243,6 +251,7 @@ pub fn applied_file_select(
 
     match operation {
         FileSelectOperation::OpenProject => opened_project_file(melyth, PathBuf::from(first)),
+        FileSelectOperation::RecoverAutoSave => recovered_project_file(melyth, PathBuf::from(first)),
         FileSelectOperation::OpenText => applied_text_file_open(melyth, first.clone()),
         FileSelectOperation::ImportMotionClip => applied_action(melyth, motion_clip_import_action(first)),
         FileSelectOperation::DanceMusic => dance_sync_row_action(&*melyth.engine.published_snapshot(), first.clone())

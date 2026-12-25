@@ -75,7 +75,7 @@ serde_json = { workspace = true }
 block2 = "0.6"
 objc2 = "0.6"
 objc2-app-kit = { version = "0.3", features = ["NSAppearance", "NSApplication", "NSWindow", "NSView", "NSResponder", "NSEvent", "NSScreen", "NSGraphics", "NSRunningApplication", "NSTrackingArea", "NSColor", "NSColorSpace", "NSOpenPanel", "NSSavePanel", "NSPanel", "NSPasteboard", "NSWorkspace", "NSAccessibility", "NSAccessibilityConstants", "NSAccessibilityElement", "NSAccessibilityProtocols"] }
-objc2-foundation = { version = "0.3", features = ["NSGeometry", "NSProcessInfo", "NSString", "NSURL", "NSTimer", "NSRunLoop", "NSArray", "NSDictionary", "block2"] }
+objc2-foundation = { version = "0.3", features = ["NSGeometry", "NSProcessInfo", "NSString", "NSURL", "NSTimer", "NSRunLoop", "NSArray", "NSDictionary", "NSNotification", "NSOperation", "block2"] }
 objc2-quartz-core = { version = "0.3", features = ["CALayer", "CAMetalLayer", "objc2-core-foundation"] }
 png = { workspace = true }
 thiserror = { workspace = true }

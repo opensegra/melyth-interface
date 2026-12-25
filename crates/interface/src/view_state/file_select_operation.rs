@@ -102,6 +102,7 @@ impl FileSelectFormat {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum FileSelectOperation {
     OpenProject,
+    RecoverAutoSave,
     SaveProjectAs,
     Link,
     Append,
@@ -119,6 +120,7 @@ impl FileSelectOperation {
     pub fn of_operator(operator: OperatorId) -> Option<FileSelectOperation> {
         let fixed = match operator {
             OperatorId::WM_OPEN_MAINFILE => Some(FileSelectOperation::OpenProject),
+            OperatorId::WM_RECOVER_AUTO_SAVE => Some(FileSelectOperation::RecoverAutoSave),
             OperatorId::WM_SAVE_AS_MAINFILE => Some(FileSelectOperation::SaveProjectAs),
             OperatorId::WM_LINK => Some(FileSelectOperation::Link),
             OperatorId::WM_APPEND => Some(FileSelectOperation::Append),
@@ -140,6 +142,7 @@ impl FileSelectOperation {
     pub fn operator(&self) -> Option<OperatorId> {
         match self {
             FileSelectOperation::OpenProject => Some(OperatorId::WM_OPEN_MAINFILE),
+            FileSelectOperation::RecoverAutoSave => Some(OperatorId::WM_RECOVER_AUTO_SAVE),
             FileSelectOperation::SaveProjectAs => Some(OperatorId::WM_SAVE_AS_MAINFILE),
             FileSelectOperation::Link => Some(OperatorId::WM_LINK),
             FileSelectOperation::Append => Some(OperatorId::WM_APPEND),
@@ -201,7 +204,7 @@ impl FileSelectOperation {
     pub fn extensions(&self) -> Vec<String> {
         let listed: &[&str] = match self {
             FileSelectOperation::OpenProject => &[PROJECT_EXTENSION, BLEND_EXTENSION],
-            FileSelectOperation::SaveProjectAs => &[PROJECT_EXTENSION],
+            FileSelectOperation::SaveProjectAs | FileSelectOperation::RecoverAutoSave => &[PROJECT_EXTENSION],
             FileSelectOperation::Import(format) | FileSelectOperation::Export(format) => format.extensions(),
             FileSelectOperation::OpenCacheFile(request) => request.extensions,
             FileSelectOperation::ImportMotionClip => MOTION_CAPTURE_EXTENSIONS,

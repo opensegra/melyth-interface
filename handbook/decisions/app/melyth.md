@@ -16516,3 +16516,19 @@ the prepared properties of the region screen fall back to none. The comparison i
 connection, never during an interaction.
 
 The paired entry in the other repository is D-21935 (`maker`).
+
+## D-22406 · The app keeps the session on quit, saves unsaved work on a timer, and opens both again
+
+**Where:** crates/hosting/src/ffi_screen/session_recovery.rs, apps/melyth/src/interface_session/session_recovery.rs, apps/melyth/src/host_application.rs
+
+2026-12-25. The engine could write and open recovery packages, and nothing in the app asked it to, so File > Recover and
+the splash's Recover Last Session did nothing. Quitting, by the menu, the Dock or the window, now writes
+`Recovery/quit.melyth` in Melyth's support folder. Unsaved work is written there every two minutes, or as Preferences >
+Save & Load says, and never during a drag or a modal operation. Packages older than a week are removed at launch.
+
+A session has no recovery folder until the app gives it one, so a test or a gallery run writes nothing to the person's
+folder. A recovered project opens as unsaved work, so saving it asks for a new place.
+
+File > Open read every file as a `.blend`, which refused Melyth's own projects. A `.melyth` package is now opened as one.
+
+The auto save writes on the main thread, as Save does. Moving both to a job is not done here.
