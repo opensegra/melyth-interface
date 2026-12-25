@@ -14,7 +14,7 @@ use melyth_interface::image_editor::image_editor_controls::{
     UV_CURSOR_Y,
 };
 use melyth_interface::image_editor::image_editor_region::ImageEditorRegion;
-use melyth_interface::image_editor::image_editor_shown::{ImageDetails, MetadataShown};
+use melyth_interface::image_editor::image_editor_shown::ImageDetails;
 use melyth_interface::image_editor::image_editor_snapshot::{
     CORNER_VERTEX_SELECTED, ImageEditorSnapshot, ImageEntry, MaskLayerShown, MaskShown, ShownPicture, UvMeshShown,
 };
@@ -301,16 +301,14 @@ fn shown_texts(rows: &[PanelRow], found: &mut Vec<String>) {
     }
 }
 
-fn metadata_content(is_render_result: bool) -> SidebarContent {
+fn metadata_content(is_render_result: bool, fields: &[(&str, &str)]) -> SidebarContent {
     let settings = ImageAreaSettings { image: Some(7), ..ImageAreaSettings::default() };
     let entry = ImageEntry { id: 7, name: "Shot".to_owned(), is_render_result, ..ImageEntry::default() };
-    let mut snapshot =
-        ImageEditorSnapshot { images: vec![entry].into(), picture: Some(picture()), ..ImageEditorSnapshot::default() };
-
-    snapshot.render_slots.metadata = MetadataShown {
-        top_left: Some("File: shot: final.melyth".to_owned()),
-        bottom_row: vec!["Frame: 001".to_owned()],
-        ..MetadataShown::default()
+    let snapshot = ImageEditorSnapshot {
+        images: vec![entry].into(),
+        picture: Some(picture()),
+        picture_metadata: fields.iter().map(|(name, text)| ((*name).to_owned(), (*text).to_owned())).collect(),
+        ..ImageEditorSnapshot::default()
     };
 
     let facts =
@@ -330,19 +328,23 @@ fn metadata_body(content: &SidebarContent) -> Vec<PanelRow> {
 }
 
 #[test]
-fn the_metadata_panel_lists_the_render_results_fields_as_name_and_text() {
-    let mut texts = Vec::new();
+fn the_metadata_panel_lists_every_field_of_the_shown_picture_as_name_and_text() {
+    let fields = [("File", "shot: final.melyth"), ("FrameRange", "1:250"), ("Hostname", "studio")];
 
-    shown_texts(&metadata_body(&metadata_content(true)), &mut texts);
+    for is_render_result in [true, false] {
+        let mut texts = Vec::new();
 
-    assert_eq!(texts, ["File", "shot: final.melyth", "Frame", "001"]);
+        shown_texts(&metadata_body(&metadata_content(is_render_result, &fields)), &mut texts);
+
+        assert_eq!(texts, ["File", "shot: final.melyth", "FrameRange", "1:250", "Hostname", "studio"]);
+    }
 }
 
 #[test]
 fn the_metadata_panel_is_the_last_of_its_tab_in_both_editors() {
     let settings = ImageAreaSettings { image: Some(7), ..ImageAreaSettings::default() };
     let in_uv_editor = panel_ids(&content_of(&uv_snapshot(), &settings, SidebarTab::Image));
-    let in_image_editor = panel_ids(&metadata_content(false));
+    let in_image_editor = panel_ids(&metadata_content(false, &[]));
 
     assert_eq!(in_uv_editor.first().map(String::as_str), Some("IMAGE_PT_uv"));
     assert_eq!(in_uv_editor.last().map(String::as_str), Some("IMAGE_PT_metadata"));
@@ -350,12 +352,8 @@ fn the_metadata_panel_is_the_last_of_its_tab_in_both_editors() {
 }
 
 #[test]
-fn an_image_from_a_file_shows_one_row_that_waits_for_its_metadata() {
-    let mut controls = Vec::new();
-
-    drawn_controls(&metadata_body(&metadata_content(false)), &mut controls);
-
-    assert_eq!(controls, [("template.metadata".to_owned(), false)]);
+fn a_picture_without_metadata_shows_an_empty_panel() {
+    assert!(metadata_body(&metadata_content(false, &[])).is_empty());
 }
 
 #[test]

@@ -1,6 +1,8 @@
+use crate::media_editors::media_editor_kind::MediaEditorKind;
 use crate::media_editors::media_editor_snapshot::{SequencerStrip, SidebarTab};
 use melyth_action_values::sequencer::strip::view::{PreviewDisplayMode, SequencerViewType};
 use melyth_action_values::video_editing::clip_editor_kinds::{ClipEditorMode, ClipEditorViewType};
+use melyth_engine_session::metadata_picture::MetadataPicture;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 
 const SEQUENCER_TOOL_TAB: (&str, &str) = ("Tool", "sidebar.sequencer.tool");
@@ -30,6 +32,15 @@ fn tabs_of(shown: &[((&str, &str), bool)]) -> Vec<SidebarTab> {
 
 pub fn shows_the_editors_clip(engine: &dyn SnapshotReads) -> bool {
     engine.editors_movie_clip().is_some()
+}
+
+pub fn media_picture_metadata(engine: &dyn SnapshotReads, kind: MediaEditorKind) -> Vec<(String, String)> {
+    let picture = match kind {
+        MediaEditorKind::Sequencer => MetadataPicture::SequencerPreview,
+        MediaEditorKind::Clip => MetadataPicture::ClipFrame,
+    };
+
+    engine.picture_metadata(picture).to_vec()
 }
 
 pub fn shows_the_sequencer_picture(view_type: SequencerViewType, display_mode: PreviewDisplayMode) -> bool {

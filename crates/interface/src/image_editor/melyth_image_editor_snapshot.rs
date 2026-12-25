@@ -50,6 +50,7 @@ use melyth_foundation::raster::Histogram;
 use melyth_action_values::node_editor::compositor_gizmo_drag::CompositorGizmoSurface;
 use melyth_engine_session::compositor_gizmo_shown::CompositorGizmoView;
 use melyth_engine_session::part_lists::NamedRows;
+use melyth_engine_session::metadata_picture::MetadataPicture;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_engine_session::uv_layout_request::LayoutRequest;
 use melyth_engine_session::uv_layout::UvLayoutMesh;
@@ -354,6 +355,13 @@ pub fn render_slots_shown(engine: &dyn SnapshotReads) -> RenderSlotsShown {
             bottom_row: metadata.bottom_row,
         },
     }
+}
+
+pub fn image_metadata_shown(engine: &dyn SnapshotReads, image: ImageId) -> Vec<(String, String)> {
+    let shows_render = engine.image(image).is_some_and(|found| found.image_type == ImageType::RenderResult);
+    let picture = if shows_render { MetadataPicture::RenderResult } else { MetadataPicture::Image(image) };
+
+    engine.picture_metadata(picture).to_vec()
 }
 
 pub fn image_views_shown(engine: &dyn SnapshotReads, image: u64) -> ImageViewsShown {

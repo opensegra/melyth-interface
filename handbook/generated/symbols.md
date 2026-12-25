@@ -19,6 +19,7 @@ The pure-Rust host: the window, its events and the run loop that drives the inte
 | `offscreen_surface` | fn | apps/melyth/src/component_shot.rs |
 | `painted_component` | fn | apps/melyth/src/component_shot.rs |
 | `written_shot` | fn | apps/melyth/src/component_shot.rs |
+| `encoded_png` | fn | apps/melyth/src/component_shot.rs |
 | `DetachedLayer` | struct | apps/melyth/src/detached_layer.rs |
 | `DetachedLayer::sized` | method | apps/melyth/src/detached_layer.rs |
 | `DetachedLayer::layer` | method | apps/melyth/src/detached_layer.rs |
@@ -192,6 +193,7 @@ The pure-Rust host: the window, its events and the run loop that drives the inte
 | `ShownTitleBar` | struct | apps/melyth/src/host_window.rs |
 | `system_reduces_motion` | fn | apps/melyth/src/host_window.rs |
 | `write_pasteboard_text` | fn | apps/melyth/src/host_window.rs |
+| `write_pasteboard_png` | fn | apps/melyth/src/host_window.rs |
 | `HostWindow` | struct | apps/melyth/src/host_window.rs |
 | `HostWindow::shows_cursor` | method | apps/melyth/src/host_window.rs |
 | `HostWindow::opened_in_background` | method | apps/melyth/src/host_window.rs |
@@ -257,7 +259,6 @@ The pure-Rust host: the window, its events and the run loop that drives the inte
 | `InterfaceSession::advance` | method | apps/melyth/src/interface_session.rs |
 | `InterfaceSession::wants_frames` | method | apps/melyth/src/interface_session.rs |
 | `InterfaceSession::stepped_region_blends` | method | apps/melyth/src/interface_session.rs |
-| `InterfaceSession::blinked_caret` | method | apps/melyth/src/interface_session.rs |
 | `InterfaceSession::forget_painting` | method | apps/melyth/src/interface_session.rs |
 | `InterfaceSession::needs_paint` | method | apps/melyth/src/interface_session.rs |
 | `InterfaceSession::shown_workspace` | method | apps/melyth/src/interface_session.rs |
@@ -297,6 +298,7 @@ The pure-Rust host: the window, its events and the run loop that drives the inte
 | `InterfaceSession::began_wanted_file_select` | method | apps/melyth/src/interface_session/file_select.rs |
 | `InterfaceSession::finished_file_select` | method | apps/melyth/src/interface_session/file_select.rs |
 | `SuppliedIcons` | struct | apps/melyth/src/interface_session/icon_supply.rs |
+| `image_file_named` | fn | apps/melyth/src/interface_session/image_host_operators.rs |
 | `InterfaceSession::interface_style` | method | apps/melyth/src/interface_session/interface_choice.rs |
 | `InterfaceSession::open_with_chosen_interface` | method | apps/melyth/src/interface_session/interface_choice.rs |
 | `KeyRoute` | struct | apps/melyth/src/interface_session/key_route.rs |
@@ -322,6 +324,7 @@ The pure-Rust host: the window, its events and the run loop that drives the inte
 | `InterfaceSession::panel_responds` | method | apps/melyth/src/interface_session/panels.rs |
 | `InterfaceSession::panel_refreshed` | method | apps/melyth/src/interface_session/panels.rs |
 | `InterfaceSession::panel_needs_paint` | method | apps/melyth/src/interface_session/panels.rs |
+| `InterfaceSession::panel_shows_popups` | method | apps/melyth/src/interface_session/panels.rs |
 | `InterfaceSession::panel_painted` | method | apps/melyth/src/interface_session/panels.rs |
 | `InterfaceSession::carry_drag` | method | apps/melyth/src/interface_session/pointer.rs |
 | `InterfaceSession::carried_drag_over` | method | apps/melyth/src/interface_session/pointer.rs |
@@ -333,6 +336,8 @@ The pure-Rust host: the window, its events and the run loop that drives the inte
 | `InterfaceSession::popups_open` | method | apps/melyth/src/interface_session/popups.rs |
 | `InterfaceSession::popup_kinds` | method | apps/melyth/src/interface_session/popups.rs |
 | `InterfaceSession::popups_need_paint` | method | apps/melyth/src/interface_session/popups.rs |
+| `SavedPreferences` | struct | apps/melyth/src/interface_session/preferences_file.rs |
+| `InterfaceSession::load_saved_preferences` | method | apps/melyth/src/interface_session/preferences_file.rs |
 | `InterfaceSession::load_saved_presets` | method | apps/melyth/src/interface_session/preset_popover.rs |
 | `InterfaceSession::asks_before_closing` | method | apps/melyth/src/interface_session/save_prompt.rs |
 | `InterfaceSession::quits` | method | apps/melyth/src/interface_session/save_prompt.rs |
@@ -380,6 +385,8 @@ The pure-Rust host: the window, its events and the run loop that drives the inte
 | `WindowShot` | struct | apps/melyth/src/interface_session/window_commands.rs |
 | `WindowShot::cropped` | method | apps/melyth/src/interface_session/window_commands.rs |
 | `InterfaceSession::took_full_screen_toggle` | method | apps/melyth/src/interface_session/window_commands.rs |
+| `SessionWindow` | enum | apps/melyth/src/interface_session/window_focus.rs |
+| `InterfaceSession::blinked_caret` | method | apps/melyth/src/interface_session/window_focus.rs |
 | `INTERFACE_STYLE_ARGUMENT` | const | apps/melyth/src/interface_style.rs |
 | `ICON_SET_ARGUMENT` | const | apps/melyth/src/interface_style.rs |
 | `InterfaceStyle` | enum | apps/melyth/src/interface_style.rs |
@@ -527,8 +534,10 @@ Melyth hosting: the main-thread host that joins the interface's parts to the eng
 | `applied_brush_shelf_pick` | fn | crates/hosting/src/ffi_screen/brush_shelf_popover.rs |
 | `asked_file_select` | fn | crates/hosting/src/ffi_screen/file_select_actions.rs |
 | `asked_file_select_of` | fn | crates/hosting/src/ffi_screen/file_select_actions.rs |
+| `located_path` | fn | crates/hosting/src/ffi_screen/file_select_actions.rs |
 | `library_place` | fn | crates/hosting/src/ffi_screen/file_select_actions.rs |
 | `asked_library_relocate` | fn | crates/hosting/src/ffi_screen/file_select_actions.rs |
+| `asked_linked_block_relocate` | fn | crates/hosting/src/ffi_screen/file_select_actions.rs |
 | `begun_file_select` | fn | crates/hosting/src/ffi_screen/file_select_actions.rs |
 | `finished_file_select` | fn | crates/hosting/src/ffi_screen/file_select_actions.rs |
 | `cancelled_file_select` | fn | crates/hosting/src/ffi_screen/file_select_actions.rs |
@@ -2499,6 +2508,7 @@ Melyth interface: 38 modules as one library
 | `BrowserPrompt` | enum | crates/interface/src/data_browsers/file_browser_snapshot.rs |
 | `FileSelectBar` | struct | crates/interface/src/data_browsers/file_browser_snapshot.rs |
 | `OperatorFlagShown` | struct | crates/interface/src/data_browsers/file_browser_snapshot.rs |
+| `FileFormatShown` | struct | crates/interface/src/data_browsers/file_browser_snapshot.rs |
 | `OperatorPanelShown` | struct | crates/interface/src/data_browsers/file_browser_snapshot.rs |
 | `AssetMetadataField` | struct | crates/interface/src/data_browsers/file_browser_snapshot.rs |
 | `AssetImportShown` | struct | crates/interface/src/data_browsers/file_browser_snapshot.rs |
@@ -2506,6 +2516,15 @@ Melyth interface: 38 modules as one library
 | `AssetDetails` | struct | crates/interface/src/data_browsers/file_browser_snapshot.rs |
 | `FileBrowserSnapshot` | struct | crates/interface/src/data_browsers/file_browser_snapshot.rs |
 | `FileBrowserSnapshot::shows_bar_row` | method | crates/interface/src/data_browsers/file_browser_snapshot.rs |
+| `FileFormatForm` | struct | crates/interface/src/data_browsers/file_format_form.rs |
+| `FileFormatForm::adopted` | method | crates/interface/src/data_browsers/file_format_form.rs |
+| `FileFormatForm::tooltip` | method | crates/interface/src/data_browsers/file_format_form.rs |
+| `FileFormatForm::is_editing_text` | method | crates/interface/src/data_browsers/file_format_form.rs |
+| `FileFormatForm::forget_painting` | method | crates/interface/src/data_browsers/file_format_form.rs |
+| `FileFormatForm::append_into` | method | crates/interface/src/data_browsers/file_format_form.rs |
+| `FileFormatForm::respond` | method | crates/interface/src/data_browsers/file_format_form.rs |
+| `FileFormatForm::respond_outside` | method | crates/interface/src/data_browsers/file_format_form.rs |
+| `file_format_values` | fn | crates/interface/src/data_browsers/file_format_values.rs |
 | `LibraryBrowseCategory` | enum | crates/interface/src/data_browsers/library_browse_listing.rs |
 | `LibraryBrowseCategory::ALL` | const | crates/interface/src/data_browsers/library_browse_listing.rs |
 | `LibraryBrowseCategory::identifier` | method | crates/interface/src/data_browsers/library_browse_listing.rs |
@@ -3566,7 +3585,6 @@ Melyth interface: 38 modules as one library
 | `ImageDetails::described_pixels` | method | crates/interface/src/image_editor/image_editor_shown.rs |
 | `MetadataShown` | struct | crates/interface/src/image_editor/image_editor_shown.rs |
 | `MetadataShown::is_empty` | method | crates/interface/src/image_editor/image_editor_shown.rs |
-| `MetadataShown::fields` | method | crates/interface/src/image_editor/image_editor_shown.rs |
 | `RenderSlotShown` | struct | crates/interface/src/image_editor/image_editor_shown.rs |
 | `RenderSlotsShown` | struct | crates/interface/src/image_editor/image_editor_shown.rs |
 | `ImageViewsShown` | struct | crates/interface/src/image_editor/image_editor_shown.rs |
@@ -3765,6 +3783,7 @@ Melyth interface: 38 modules as one library
 | `animated_shown` | fn | crates/interface/src/image_editor/melyth_image_editor_snapshot.rs |
 | `image_details` | fn | crates/interface/src/image_editor/melyth_image_editor_snapshot.rs |
 | `render_slots_shown` | fn | crates/interface/src/image_editor/melyth_image_editor_snapshot.rs |
+| `image_metadata_shown` | fn | crates/interface/src/image_editor/melyth_image_editor_snapshot.rs |
 | `image_views_shown` | fn | crates/interface/src/image_editor/melyth_image_editor_snapshot.rs |
 | `uv_sculpt_shown` | fn | crates/interface/src/image_editor/melyth_image_editor_snapshot.rs |
 | `active_paint_tool` | fn | crates/interface/src/image_editor/melyth_image_editor_snapshot.rs |
@@ -4650,6 +4669,7 @@ Melyth interface: 38 modules as one library
 | `drawn_channels` | fn | crates/interface/src/media_editors/melyth_media_editors_sequencer_content.rs |
 | `strip_named_by_id` | fn | crates/interface/src/media_editors/melyth_media_editors_sequencer_content.rs |
 | `shows_the_editors_clip` | fn | crates/interface/src/media_editors/melyth_media_editors_sidebar.rs |
+| `media_picture_metadata` | fn | crates/interface/src/media_editors/melyth_media_editors_sidebar.rs |
 | `shows_the_sequencer_picture` | fn | crates/interface/src/media_editors/melyth_media_editors_sidebar.rs |
 | `sequencer_sidebar_tabs` | fn | crates/interface/src/media_editors/melyth_media_editors_sidebar.rs |
 | `clip_sidebar_tabs` | fn | crates/interface/src/media_editors/melyth_media_editors_sidebar.rs |
@@ -5182,6 +5202,11 @@ Melyth interface: 38 modules as one library
 | `CacheOperatorSite::id` | method | crates/interface/src/operations/cache_operator_site.rs |
 | `CacheOperatorSite::parse` | method | crates/interface/src/operations/cache_operator_site.rs |
 | `CacheOperatorSite::of_rest` | method | crates/interface/src/operations/cache_operator_site.rs |
+| `EditorSwitch` | enum | crates/interface/src/operations/editor_switch.rs |
+| `EditorSwitch::ALL` | const | crates/interface/src/operations/editor_switch.rs |
+| `EditorSwitch::control_id` | method | crates/interface/src/operations/editor_switch.rs |
+| `EditorSwitch::parse` | method | crates/interface/src/operations/editor_switch.rs |
+| `EditorSwitch::editor` | method | crates/interface/src/operations/editor_switch.rs |
 | `InterfaceOperator` | struct | crates/interface/src/operations/interface_operators.rs |
 | `ROWS` | const | crates/interface/src/operations/interface_operators.rs |
 | `interface_operator_of` | fn | crates/interface/src/operations/interface_operators.rs |
@@ -5474,6 +5499,7 @@ Melyth interface: 38 modules as one library
 | `MenuEntry` | enum | crates/interface/src/outliner/outliner_menu_tables.rs |
 | `MenuTable` | struct | crates/interface/src/outliner/outliner_menu_tables.rs |
 | `RELOCATE_LIBRARY` | const | crates/interface/src/outliner/outliner_menu_tables.rs |
+| `RELOCATE_LINKED_BLOCK` | const | crates/interface/src/outliner/outliner_menu_tables.rs |
 | `menu_table` | fn | crates/interface/src/outliner/outliner_menu_tables.rs |
 | `has_shared_tail` | fn | crates/interface/src/outliner/outliner_menu_tables.rs |
 | `shared_tail` | fn | crates/interface/src/outliner/outliner_menu_tables.rs |
@@ -5581,6 +5607,7 @@ Melyth interface: 38 modules as one library
 | `OutlinerPick::parse_pick` | method | crates/interface/src/outliner/outliner_pick.rs |
 | `OutlinerPick::is` | method | crates/interface/src/outliner/outliner_pick.rs |
 | `OutlinerPick::relocates_library` | method | crates/interface/src/outliner/outliner_pick.rs |
+| `OutlinerPick::relocates_linked_block` | method | crates/interface/src/outliner/outliner_pick.rs |
 | `OutlinerPick::words` | method | crates/interface/src/outliner/outliner_pick.rs |
 | `OutlinerRegion::move_pointer` | method | crates/interface/src/outliner/outliner_pointer.rs |
 | `OutlinerRegion::press_at` | method | crates/interface/src/outliner/outliner_pointer.rs |
@@ -5663,6 +5690,7 @@ Melyth interface: 38 modules as one library
 | `armature_target` | fn | crates/interface/src/outliner/outliner_row_targets.rs |
 | `override_target` | fn | crates/interface/src/outliner/outliner_row_targets.rs |
 | `relocatable_library` | fn | crates/interface/src/outliner/outliner_row_targets.rs |
+| `clicked_linked_block` | fn | crates/interface/src/outliner/outliner_row_targets.rs |
 | `parse_row_target` | fn | crates/interface/src/outliner/outliner_row_targets.rs |
 | `object_icon_word` | fn | crates/interface/src/outliner/outliner_row_targets.rs |
 | `object_icon` | fn | crates/interface/src/outliner/outliner_row_targets.rs |
@@ -6715,9 +6743,14 @@ Melyth interface: 38 modules as one library
 | `TooltipWrapMode` | enum | crates/interface/src/popup/tooltip_wrapping.rs |
 | `is_a_breaking_space` | fn | crates/interface/src/popup/tooltip_wrapping.rs |
 | `wrapped_tooltip_lines` | fn | crates/interface/src/popup/tooltip_wrapping.rs |
+| `PreferenceGroup` | enum | crates/interface/src/preferences_editor/engine_preferences.rs |
+| `PreferenceGroup::ALL` | const | crates/interface/src/preferences_editor/engine_preferences.rs |
+| `PreferenceGroup::changed_by` | method | crates/interface/src/preferences_editor/engine_preferences.rs |
+| `PreferenceGroup::action` | method | crates/interface/src/preferences_editor/engine_preferences.rs |
+| `engine_standard_preferences` | fn | crates/interface/src/preferences_editor/engine_preferences.rs |
 | `AUTO_SAVE_PATH` | const | crates/interface/src/preferences_editor/preferences_header.rs |
 | `DIRTY_PATH` | const | crates/interface/src/preferences_editor/preferences_header.rs |
-| `SAVE_ARRIVES` | const | crates/interface/src/preferences_editor/preferences_header.rs |
+| `SKIP_SAVE_ON_EXIT_PATH` | const | crates/interface/src/preferences_editor/preferences_header.rs |
 | `save_operation` | fn | crates/interface/src/preferences_editor/preferences_header.rs |
 | `preferences_header_rows` | fn | crates/interface/src/preferences_editor/preferences_header.rs |
 | `ACTIVE_SECTION_PATH` | const | crates/interface/src/preferences_editor/preferences_section.rs |
@@ -8836,7 +8869,22 @@ Melyth interface: 38 modules as one library
 | `FileBrowserViewState::browses_library` | method | crates/interface/src/view_state/file_browser_view_state.rs |
 | `FileBrowserViewState::shown_entries` | method | crates/interface/src/view_state/file_browser_view_state.rs |
 | `FileBrowserViewState::begin_select` | method | crates/interface/src/view_state/file_browser_view_state.rs |
+| `FileBrowserViewState::restore_operator_defaults` | method | crates/interface/src/view_state/file_browser_view_state.rs |
+| `FileBrowserViewState::show_format_settings` | method | crates/interface/src/view_state/file_browser_view_state.rs |
+| `FileBrowserViewState::set_format_setting` | method | crates/interface/src/view_state/file_browser_view_state.rs |
 | `FileBrowserViewState::begin_file_select` | method | crates/interface/src/view_state/file_browser_view_state.rs |
+| `FORMAT_SETTING_PREFIX` | const | crates/interface/src/view_state/file_format_settings.rs |
+| `OBJECT_TYPE_PREFIX` | const | crates/interface/src/view_state/file_format_settings.rs |
+| `FileFormatSettings` | enum | crates/interface/src/view_state/file_format_settings.rs |
+| `format_setting_path` | fn | crates/interface/src/view_state/file_format_settings.rs |
+| `object_type_field` | fn | crates/interface/src/view_state/file_format_settings.rs |
+| `FileFormatSettings::of_operation` | method | crates/interface/src/view_state/file_format_settings.rs |
+| `FileFormatSettings::form_id` | method | crates/interface/src/view_state/file_format_settings.rs |
+| `FileFormatSettings::fields` | method | crates/interface/src/view_state/file_format_settings.rs |
+| `FileFormatSettings::file_extension` | method | crates/interface/src/view_state/file_format_settings.rs |
+| `FileFormatSettings::writes_object_type` | method | crates/interface/src/view_state/file_format_settings.rs |
+| `FileFormatSettings::set_setting` | method | crates/interface/src/view_state/file_format_settings.rs |
+| `FileFormatSettings::set_frame_range` | method | crates/interface/src/view_state/file_format_settings.rs |
 | `PROJECT_EXTENSION` | const | crates/interface/src/view_state/file_select_operation.rs |
 | `FileSelectFormat` | enum | crates/interface/src/view_state/file_select_operation.rs |
 | `FileSelectFormat::ALL` | const | crates/interface/src/view_state/file_select_operation.rs |
@@ -10762,6 +10810,9 @@ The screen's workspaces, areas, editors and their state, keymaps and input, belo
 | `AssetShelfRows::drag` | method | crates/screen/src/screen_layout/asset_shelf_rows.rs |
 | `play_in_editor` | fn | crates/screen/src/screen_layout/editor_playback.rs |
 | `RedrawTimerKind` | enum | crates/screen/src/screen_layout/redraw_timer_kind.rs |
+| `RedrawTimerKind::ALL` | const | crates/screen/src/screen_layout/redraw_timer_kind.rs |
+| `RedrawTimerKind::word` | method | crates/screen/src/screen_layout/redraw_timer_kind.rs |
+| `RedrawTimerKind::of_word` | method | crates/screen/src/screen_layout/redraw_timer_kind.rs |
 | `RedrawTimerKind::title` | method | crates/screen/src/screen_layout/redraw_timer_kind.rs |
 | `ScreenLayoutEditorRequest` | enum | crates/screen/src/screen_layout/screen_layout_editor_requests.rs |
 | `ScreenLayoutEditorReply` | enum | crates/screen/src/screen_layout/screen_layout_editor_requests.rs |

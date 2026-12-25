@@ -4,6 +4,7 @@ use std::collections::HashMap;
 use melyth_interface::media_editors::clip_tracking_reads::insert_clip_tracking_reads;
 use melyth_interface::media_editors::media_editor_kind::MediaEditorKind;
 use melyth_interface::media_editors::melyth_media_editors_poll_reads::{insert_media_poll_reads, insert_shown_reads};
+use melyth_interface::panels::properties_content::PropertiesContent;
 use melyth_interface::region::annotation_panel::side_panel_annotation_content;
 use melyth_interface::region::annotation_rows::annotation_poll_reads;
 use melyth_interface::region::live_property::LiveProperty;
@@ -22,6 +23,7 @@ use crate::part_hosts::annotation_presses::media_annotation_subject;
 use crate::part_hosts::part_host::{AreaCommandRun, AreaRefresh, OperatorPress, PartHost, PictureRun, RefreshEnd};
 use melyth_interface::layout::region_frame::RegionType;
 use melyth_interface::media_editors::melyth_media_editors_clip_content::clip_picture_pixels;
+use melyth_interface::media_editors::melyth_media_editors_sidebar::media_picture_metadata;
 use melyth_interface::media_editors::melyth_media_editors_preview_content::sequencer_preview_pixels;
 use melyth_interface::media_editors::melyth_media_editors_snapshot::{
     media_editor_snapshot, media_poll_facts_of, preview_region_shown,
@@ -61,7 +63,12 @@ impl PartHost for MediaPartHost {
             let subject = media_annotation_subject(engine, part.kind);
             let media = &mut part.region;
 
-            media.adopt_sidebar_content(&side_panel_annotation_content(engine, subject));
+            let content = PropertiesContent {
+                picture_metadata: media_picture_metadata(engine, part.kind),
+                ..side_panel_annotation_content(engine, subject)
+            };
+
+            media.adopt_sidebar_content(&content);
 
             if !media.side_panels_need_values(revision) {
                 return;

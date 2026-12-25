@@ -179,6 +179,7 @@ pub struct PropertiesContent {
     pub decorators: Vec<(String, KeyframeDecorator)>,
     pub data_block_choices: Vec<(String, Vec<ChoiceOption>)>,
     pub custom_properties: Vec<CustomPropertiesContent>,
+    pub picture_metadata: Vec<(String, String)>,
     pub exporter_panels: Vec<PanelLayout>,
 }
 

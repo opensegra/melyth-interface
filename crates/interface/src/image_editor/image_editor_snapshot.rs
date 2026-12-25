@@ -194,6 +194,7 @@ pub struct ImageEditorSnapshot {
     pub details: Option<ImageDetails>,
     pub views: ImageViewsShown,
     pub render_slots: RenderSlotsShown,
+    pub picture_metadata: Vec<(String, String)>,
     pub colour_spaces: Vec<String>,
     pub uv_sculpt: UvSculptShown,
     pub active_paint_tool: Option<String>,

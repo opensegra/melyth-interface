@@ -179,24 +179,21 @@ pub fn mask_layer_list(facts: &SidebarFacts<'_>) -> DrawnRows {
     list_rows(ImageListKind::MaskLayers, lines)
 }
 
-pub fn metadata_rows(facts: &SidebarFacts<'_>) -> Option<DrawnRows> {
-    if !facts.snapshot.shows_render_result() {
-        return None;
-    }
-
-    let fields = facts.snapshot.render_slots.metadata.fields();
-    let entries = fields
-        .into_iter()
+pub fn metadata_rows(facts: &SidebarFacts<'_>) -> DrawnRows {
+    let entries = facts
+        .snapshot
+        .picture_metadata
+        .iter()
         .map(|(name, text)| ListedEntry {
-            id: name.to_owned(),
-            label: name.to_owned(),
-            detail: text.to_owned(),
+            id: name.clone(),
+            label: name.clone(),
+            detail: text.clone(),
             enabled: true,
             picture: 0,
         })
         .collect();
 
-    Some(ImageForm::default().listed(FIELDS_LIST, entries).drawn(METADATA_FORM))
+    ImageForm::default().listed(FIELDS_LIST, entries).drawn(METADATA_FORM)
 }
 
 fn scope_rows(shape: ScopeShape) -> DrawnRows {

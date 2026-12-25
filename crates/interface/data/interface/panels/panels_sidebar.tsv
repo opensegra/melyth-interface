@@ -653,7 +653,7 @@ node	body	0			operator	image.tile_add	Add Tile	ADD
 node	body	0			operator	image.tile_remove	Remove Tile	REMOVE	
 node	body	0			operator	image.tile_fill	Fill Tile		
 panel	sidebar.image.image	IMAGE_PT_metadata	Metadata		1	0	when SpaceImageEditor.image	
-node	body	0			operator	template.metadata	Metadata		#3084
+node	body	0			operator	template.metadata	Metadata		
 panel	sidebar.image.image	IMAGE_PT_uv	UV Vertex		0	0	when SpaceImageEditor.mode == "UV" && context.edit_object && Object.type == "MESH" && #Mesh.polygons > 0 && #Mesh.uv_layers > 0	
 node	body	0			operator	template.uv_vertex	UV Vertex		
 panel	sidebar.image.view	IMAGE_PT_view_display	Display		0	0	when SpaceImageEditor.image || SpaceImageEditor.show_uvedit	
@@ -870,7 +870,7 @@ node	body	0			property	property.frame_start		Start	number	1
 node	body	0			property	property.frame_end		End	number	250	
 node	body	0			property	property.use_cyclic		Cyclic Animation	toggle	0	
 panel	sidebar.sequencer.metadata	SEQUENCER_PT_metadata	Metadata		0	0	when SpaceSequenceEditor.display_mode == "IMAGE" && SpaceSequenceEditor.view_type == "PREVIEW" || SpaceSequenceEditor.display_mode == "IMAGE" && SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW"	
-node	body	0			operator	template.metadata	Metadata		#3084
+node	body	0			operator	template.metadata	Metadata		
 panel	sidebar.sequencer.tool	SEQUENCER_PT_active_tool	Active Tool		0	0		
 node	body	0			operator	template.icon	Icon		
 panel	sidebar.sequencer.proxy	SEQUENCER_PT_proxy_settings	Proxy Settings		0	0	when SpaceSequenceEditor.view_type == "SEQUENCER" && context.sequencer_scene && Scene.sequence_editor || SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW" && context.sequencer_scene && Scene.sequence_editor	
@@ -1139,7 +1139,7 @@ node	body	0			operator	template.movieclip	Movieclip		#159
 node	body	0			operator	template.movieclip_information	Movieclip Information		#159
 panel	sidebar.clip.footage	CLIP_PT_animation	Animation		0	0	when SpaceClipEditor.clip && SpaceClipEditor.view == "CLIP"	
 panel	sidebar.clip.footage	CLIP_PT_metadata	Metadata		1	0	when SpaceClipEditor.clip	
-node	body	0			operator	template.metadata	Metadata		#3084
+node	body	0			operator	template.metadata	Metadata		
 panel	sidebar.clip.mask	CLIP_PT_mask	Mask Settings		1	0	when SpaceClipEditor.mask && SpaceClipEditor.mode == "MASK"	
 node	body	0			property	property.frame_start	Mask.frame_start	Start Frame	number	1	
 node	body	0			property	property.frame_end	Mask.frame_end	End Frame	number	250	

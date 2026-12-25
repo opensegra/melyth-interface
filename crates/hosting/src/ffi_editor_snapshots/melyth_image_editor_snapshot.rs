@@ -20,9 +20,9 @@ use melyth_interface::image_editor::image_editor_snapshot::{
 };
 use melyth_interface::image_editor::melyth_image_editor_snapshot::{
     COMPOSITING_WORKSPACE, RENDERING_WORKSPACE, TEXTURE_PAINT_TOOL_PANELS, active_paint_tool, clones_from_image,
-    image_details, image_views_shown, mask_shown, node_gizmo_of, paint_popovers, render_slots_shown, sampled,
-    scopes_of, shown_field_of, shown_line_histogram, shown_picture, uv_layout_request, uv_meshes_of, uv_sculpt_shown,
-    uv_tools_shown,
+    image_details, image_metadata_shown, image_views_shown, mask_shown, node_gizmo_of, paint_popovers,
+    render_slots_shown, sampled, scopes_of, shown_field_of, shown_line_histogram, shown_picture, uv_layout_request,
+    uv_meshes_of, uv_sculpt_shown, uv_tools_shown,
 };
 use melyth_interface::image_editor::tool_panels::TOOL_PANELS_TAB;
 use melyth_interface::region::annotation_panel::annotation_panel_shown;
@@ -208,6 +208,10 @@ pub fn image_editor_snapshot(engine: &dyn SnapshotReads, area: &str, request: Sn
         details,
         views,
         render_slots: render_slots_shown(engine),
+        picture_metadata: request
+            .shown_image
+            .map(|image| image_metadata_shown(engine, ImageId(image)))
+            .unwrap_or_default(),
         colour_spaces: engine.image_colour_spaces(),
         uv_sculpt: if in_edit_mode { uv_sculpt_shown(engine) } else { UvSculptShown::default() },
         active_paint_tool: paints.then(|| active_paint_tool(engine)).flatten(),
