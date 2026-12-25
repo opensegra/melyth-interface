@@ -5,17 +5,11 @@ use melyth_action_values::sequencer::strip::kind::StripKind as EngineStripKind;
 use melyth_action_values::sequencer::strip::sequence_editor::SequenceEditor;
 use melyth_action_values::sequencer::strip::timeline_channel::MAX_CHANNELS;
 use melyth_action_values::sequencer::strip::timeline_channel::clamp_channel;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
-use melyth_video_editing_core::sequencer_strip_core::sequence_editor::SequenceEditorRules;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
+use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
-pub fn sequence_editor_of(engine: &(impl EngineReads + ?Sized)) -> Option<&SequenceEditor> {
-    engine.project().active_scene()?.sequence_editor.as_ref()
-}
-
-fn scene_frames_per_second(engine: &(impl EngineReads + ?Sized)) -> f32 {
-    let Some(scene) = engine.project().scenes().get(engine.project().active_scene_index()) else { return 1.0 };
-
-    let timing = &scene.timing;
+fn scene_frames_per_second(engine: &EngineSnapshot) -> f32 {
+    let Some(timing) = engine.scene_timing() else { return 1.0 };
 
     if timing.fps_base > 0.0 { timing.fps as f32 / timing.fps_base } else { timing.fps as f32 }
 }
@@ -66,13 +60,13 @@ fn drawn_colour_tag(tag: StripColorTag) -> StripColourTag {
 }
 
 fn drawn_strip(
-    engine: &(impl EngineReads + ?Sized),
+    engine: &EngineSnapshot,
     editor: &SequenceEditor,
     strip: &Strip,
     frames_per_second: f32,
 ) -> SequencerStrip {
     let (kind, hue_offset_turns) = drawn_kind_and_hue_offset(strip.kind);
-    let active_scene = engine.project().scenes().get(engine.project().active_scene_index()).map(|scene| scene.id);
+    let active_scene = engine.active_scene_id();
     let shows_the_current_scene =
         strip.kind == EngineStripKind::Scene && strip.scene.is_some() && strip.scene == active_scene;
 
@@ -93,7 +87,7 @@ fn drawn_strip(
     }
 }
 
-pub fn drawn_strips(engine: &(impl EngineReads + ?Sized), editor: &SequenceEditor) -> Vec<SequencerStrip> {
+pub fn drawn_strips(engine: &EngineSnapshot, editor: &SequenceEditor) -> Vec<SequencerStrip> {
     let frames_per_second = scene_frames_per_second(engine);
 
     editor.current_strips().iter().map(|strip| drawn_strip(engine, editor, strip, frames_per_second)).collect()

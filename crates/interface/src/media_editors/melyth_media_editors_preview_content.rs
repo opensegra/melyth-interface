@@ -8,17 +8,14 @@ use melyth_action_values::composition::guides_safe_area_flags::SafeAreaFlags;
 use melyth_action_values::sequencer::strip::view::CompositionGuides;
 use melyth_action_values::sequencer::strip::view::OverlayFrameType;
 use melyth_action_values::sequencer::strip::view::PreviewDisplayMode;
+use melyth_action_values::sequencer::strip::view::SequencerViewSettings;
 use melyth_action_values::sequencer::strip::view::SequencerViewType;
 use melyth_interface_draw::draw_list::PictureId;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
-use melyth_operators::select_core::engine::sequencer_preview_publication::sequencer_render_resolution;
-use melyth_operators::session_sequencer_core::sequencer_rendering::sequencer_view_settings;
 use melyth_engine_session::camera_guides::{FrameShape, composition_segments, safe_area_boxes};
-use melyth_video_editing_core::sequencer_render_core::preview_scope_graticule::{GraticuleBlend, ScopeGraticule};
-use melyth_video_editing_core::sequencer_render_core::raster_frame::RasterFrame;
-
-use crate::media_editors::melyth_media_editors_sequencer_content::sequence_editor_of;
+use melyth_action_values::sequencer::scope_graticule::{GraticuleBlend, ScopeGraticule};
+use melyth_engine_session::preview_pictures::PreviewPicture;
 
 const PICTURE_SEED: u64 = 0x9e37_79b9_7f4a_7c15;
 const PICTURE_PRIME: u64 = 0x100_0000_01b3;
@@ -112,6 +109,10 @@ fn guide_flags_of(guides: CompositionGuides) -> CompositionGuideFlags {
     }
 }
 
+fn sequencer_view_settings(engine: &EngineSnapshot) -> SequencerViewSettings {
+    engine.sequence_editor().map_or_else(SequencerViewSettings::default, |editor| editor.view)
+}
+
 fn preview_guides_of(engine: &EngineSnapshot, resolution: [u32; 2]) -> PreviewGuides {
     let view = sequencer_view_settings(engine);
     let overlay = view.preview_overlay;
@@ -120,7 +121,7 @@ fn preview_guides_of(engine: &EngineSnapshot, resolution: [u32; 2]) -> PreviewGu
         true => composition_segments(&guide_flags_of(overlay.composition_guides), shape),
         false => Vec::new(),
     };
-    let margins = engine.project().safe_areas();
+    let margins = engine.safe_areas();
     let safe = SafeAreaFlags { show_safe_areas: view.shows_safe_areas(), show_safe_center: overlay.shows_safe_center };
 
     PreviewGuides {
@@ -134,7 +135,7 @@ fn preview_guides_of(engine: &EngineSnapshot, resolution: [u32; 2]) -> PreviewGu
 }
 
 fn frame_overlay_of(engine: &EngineSnapshot) -> Option<PreviewFrameOverlay> {
-    let editor = sequence_editor_of(engine)?;
+    let editor = engine.sequence_editor()?;
     let view = editor.view;
 
     if !view.shows_overlay || !editor.show_overlay_frame {
@@ -149,7 +150,7 @@ fn frame_overlay_of(engine: &EngineSnapshot) -> Option<PreviewFrameOverlay> {
 }
 
 fn edits_text(engine: &EngineSnapshot) -> bool {
-    let Some(editor) = sequence_editor_of(engine) else { return false };
+    let Some(editor) = engine.sequence_editor() else { return false };
     let Some(active) = editor.active_strip else { return false };
 
     editor.strips.by_id(active).is_some_and(|strip| strip.flags.text_editing_active)
@@ -159,7 +160,7 @@ fn display_byte(channel: f32) -> u8 {
     (channel.clamp(0.0, 1.0) * 255.0).round() as u8
 }
 
-fn straight_bytes(frame: &RasterFrame) -> Vec<u8> {
+fn straight_bytes(frame: PreviewPicture<'_>) -> Vec<u8> {
     let row_values = frame.width.max(1);
 
     frame
@@ -193,13 +194,13 @@ pub fn preview_content_of(engine: &EngineSnapshot) -> Option<PreviewContent> {
         return None;
     }
 
-    let resolution = sequencer_render_resolution(engine);
+    let resolution = engine.render_resolution();
     let guides = preview_guides_of(engine, resolution);
     let frame_overlay = frame_overlay_of(engine);
     let cursor = view
         .preview_overlay
         .shows_2d_cursor
-        .then(|| sequence_editor_of(engine).map_or([0.0, 0.0], |editor| editor.cursor_location));
+        .then(|| engine.sequence_editor().map_or([0.0, 0.0], |editor| editor.cursor_location));
     let edits = edits_text(engine);
     let mut pictures = Vec::new();
     let mut shown = SequencerPreview {
@@ -215,13 +216,11 @@ pub fn preview_content_of(engine: &EngineSnapshot) -> Option<PreviewContent> {
         zooms_to_fit: view.zooms_to_fit,
         edits_text: edits,
     };
-    let Some(published) = engine.sequencer_preview.as_deref() else { return Some(PreviewContent { shown, pictures }) };
+    let Some(published) = engine.sequencer_preview() else { return Some(PreviewContent { shown, pictures }) };
 
-    let display = &published.display;
+    shown.graticule = graticule_shown(published.graticule);
 
-    shown.graticule = graticule_shown(&display.graticule);
-
-    if display.frame.width > 0 && display.frame.height > 0 {
+    if published.frame.width > 0 && published.frame.height > 0 {
         let revision = published.generation;
         let picture = picture_id_of(PREVIEW_FRAME_PICTURE, revision);
 
@@ -229,13 +228,13 @@ pub fn preview_content_of(engine: &EngineSnapshot) -> Option<PreviewContent> {
         pictures.push(PreviewPicturePixels {
             picture,
             revision,
-            rgba: straight_bytes(&display.frame),
-            width_pixels: display.frame.width as u32,
-            height_pixels: display.frame.height as u32,
+            rgba: straight_bytes(published.frame),
+            width_pixels: published.frame.width as u32,
+            height_pixels: published.frame.height as u32,
         });
     }
 
-    if let Some(overexposed) = &display.overexposed {
+    if let Some(overexposed) = published.overexposed {
         let revision = published.generation;
         let picture = picture_id_of(PREVIEW_OVEREXPOSED_PICTURE, revision);
 
