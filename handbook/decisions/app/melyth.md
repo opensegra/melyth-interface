@@ -12754,3 +12754,41 @@ Group search is empty.
 **Proved by** `a_mesh_shape_key_row_shows_and_edits_the_active_key_in_one_undo_step`,
 `a_lattice_has_the_same_shape_key_rows_as_a_mesh`, `shape_key_settings_are_there_for_every_kind_that_has_shape_keys` and the unit
 tests of `shape_key_rows.rs`: written, not yet run.
+
+## D-22433 · A property's menu keys it, drives it and adds it to the keying set
+**Where:** crates/interface/src/region/property_animation_rows.rs, crates/interface/src/region/property_curves.rs, crates/interface/src/animation_editors/driver_popover_form.rs, apps/melyth/src/interface_session/property_drivers.rs
+
+2026-12-25. A right click on a property in the Properties editor starts with the reference's animation rows: insert, replace, delete
+and clear keyframes, view in the Graph Editor, the driver rows and the keying set rows. One element of an array has a row for the
+whole array and one for itself. The rows follow the property's key state in the snapshot, so a keyed property offers no driver and a
+driven one no key. A property that cannot be animated has none of them.
+
+Add Driver and Edit Driver open the Add/Edit Driver popover at the pointer. It shows the driven property and edits its driver with
+the same edits as the Drivers editor's sidebar, one undo step each. The popover finds the driver by the property's path on every
+edit, so it never edits another one. View in Graph Editor frames the property's curves in every open Graph Editor.
+
+Paste Driver is always offered and does nothing without a copied driver, because the snapshot does not say whether there is one. The
+popover does not show the driver's value or the reference's Update Dependencies button: the snapshot has no such value, and
+dependencies follow the data keys here.
+
+**Proved by** `a_driver_popover_edit_reaches_the_driver_in_one_undo_step` and the unit tests of the first three files: written, not
+yet run.
+
+## D-22434 · The Image, Clip and Sequencer sidebars have their Metadata panels
+**Where:** crates/interface/data/interface/panels/panels_sidebar.tsv, crates/interface/src/image_editor/sidebar_template_rows.rs, crates/interface/src/image_editor/sidebar_tables.rs, crates/interface/src/media_editors/melyth_media_editors_sidebar.rs
+
+2026-12-25. The three panels come from the panel table like every other one, with one `template.metadata` row. The Image and UV
+editors show the panel while an image is shown, closed at first. The Clip editor has it in the Footage tab. The Sequencer has a
+Metadata tab, last, while its preview shows the picture and not a scope.
+
+For the render result, the image panel lists each field as its name and its text. They are read from the text boxes of the
+metadata overlay, so the frame range, memory, host name and lens are missing and the order is the boxes' order. An image from a
+file, a clip and the sequencer's picture show one disabled row that names the engine issue, because the snapshot has no metadata
+for them. An empty panel would say that the file has none.
+
+The Metadata panel is the last one of its tab in both editors, as its order in the reference says. UV Vertex stays first in the UV
+editor.
+
+**Proved by** `the_metadata_panel_lists_the_render_results_fields_as_name_and_text`,
+`an_image_from_a_file_shows_one_row_that_waits_for_its_metadata` and `the_sequencer_metadata_tab_needs_the_preview_picture`:
+written, not yet run.

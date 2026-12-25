@@ -40,6 +40,8 @@ pub mod properties_reads;
 pub mod properties_search;
 pub mod properties_search_editing;
 pub mod properties_window_drawing;
+pub mod property_animation_rows;
+pub mod property_curves;
 pub mod property_field_menu;
 pub mod property_field_menu_spec;
 pub mod property_press;

@@ -1754,3 +1754,63 @@ drawn_by = "apps/melyth/src/interface_session/value_drags.rs"
 operator = "wm.lib_relocate"
 control = "WM_LIB_RELOCATE"
 drawn_by = "crates/interface/src/view_state/file_select_operation.rs"
+
+[[control]]
+operator = "anim.keyframe_insert_button"
+control = "ANIM_KEYFRAME_INSERT_BUTTON"
+drawn_by = "crates/interface/src/operations/property_animation.rs"
+
+[[control]]
+operator = "anim.keyframe_delete_button"
+control = "ANIM_KEYFRAME_DELETE_BUTTON"
+drawn_by = "crates/interface/src/operations/property_animation.rs"
+
+[[control]]
+operator = "anim.keyframe_clear_button"
+control = "ANIM_KEYFRAME_CLEAR_BUTTON"
+drawn_by = "crates/interface/src/operations/property_animation.rs"
+
+[[control]]
+operator = "anim.view_curve_in_graph_editor"
+control = "ANIM_VIEW_CURVE_IN_GRAPH_EDITOR"
+drawn_by = "crates/interface/src/operations/property_animation.rs"
+
+[[control]]
+operator = "anim.driver_button_add"
+control = "ANIM_DRIVER_BUTTON_ADD"
+drawn_by = "crates/interface/src/operations/property_animation.rs"
+
+[[control]]
+operator = "anim.driver_button_edit"
+control = "ANIM_DRIVER_BUTTON_EDIT"
+drawn_by = "crates/interface/src/operations/property_animation.rs"
+
+[[control]]
+operator = "anim.driver_button_remove"
+control = "ANIM_DRIVER_BUTTON_REMOVE"
+drawn_by = "crates/interface/src/operations/property_animation.rs"
+
+[[control]]
+operator = "anim.copy_driver_button"
+control = "ANIM_COPY_DRIVER_BUTTON"
+drawn_by = "crates/interface/src/operations/property_animation.rs"
+
+[[control]]
+operator = "anim.paste_driver_button"
+control = "ANIM_PASTE_DRIVER_BUTTON"
+drawn_by = "crates/interface/src/operations/property_animation.rs"
+
+[[control]]
+operator = "ui.copy_driver_to_selected_button"
+control = "UI_COPY_DRIVER_TO_SELECTED_BUTTON"
+drawn_by = "crates/interface/src/operations/property_animation.rs"
+
+[[control]]
+operator = "anim.keyingset_button_add"
+control = "ANIM_KEYINGSET_BUTTON_ADD"
+drawn_by = "crates/interface/src/operations/property_animation.rs"
+
+[[control]]
+operator = "anim.keyingset_button_remove"
+control = "ANIM_KEYINGSET_BUTTON_REMOVE"
+drawn_by = "crates/interface/src/operations/property_animation.rs"

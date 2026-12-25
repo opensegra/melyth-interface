@@ -1,4 +1,5 @@
 use crate::hit_path::menu_choice::MenuChoice;
+use melyth_action_values::operator_connection::OperatorId;
 use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 
@@ -10,8 +11,8 @@ use crate::layout::header_side::HeaderSide;
 use crate::panels::properties_content::PropertiesContent;
 use crate::panels::template_widgets::texture_user_path;
 use melyth_action_values::data_keys::key_field::FieldKey;
-use melyth_interface_draw::draw_list::DrawList;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
+use melyth_interface_draw::draw_list::DrawList;
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_screen_values::screen_layout::editor_kind::PropertiesTab;
 
@@ -375,6 +376,11 @@ impl PropertiesEditor {
                     MenuChoice::Region(
                         operation @ (PressedOperation::UnsetProperty { .. }
                         | PressedOperation::CopyDataPath { .. }
+                        | PressedOperation::PropertyAnimation { .. }
+                        | PressedOperation::Operator {
+                            operator: OperatorId::SCREEN_DRIVERS_EDITOR_SHOW,
+                            ..
+                        }
                         | PressedOperation::PropertyManual { .. }),
                     ),
                 ..

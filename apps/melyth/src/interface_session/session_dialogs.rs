@@ -3,6 +3,7 @@ use crate::interface_session::batch_rename::BatchRenameDialog;
 use crate::interface_session::clear_recent::ClearRecentDialog;
 use crate::interface_session::extension_repositories::RepositoryDialog;
 use crate::interface_session::menu_search::MenuSearchDialog;
+use crate::interface_session::property_drivers::DriverPopover;
 use crate::interface_session::save_prompt::SavePrompt;
 use crate::interface_session::window_commands::WindowCommands;
 use melyth_interface::popup::popup_reply::StackReply;
@@ -15,6 +16,7 @@ pub(super) struct SessionDialogs {
     pub(super) batch_rename: Option<BatchRenameDialog>,
     pub(super) clear_recent: Option<ClearRecentDialog>,
     pub(super) repository_add: Option<RepositoryDialog>,
+    pub(super) driver_popover: Option<DriverPopover>,
     pub(super) menu_search: MenuSearchDialog,
     pub(super) value_drag: Option<ValueDrag>,
 }
@@ -25,6 +27,7 @@ impl InterfaceSession {
             || self.answered_batch_rename(reply)
             || self.answered_clear_recent(reply)
             || self.answered_repository_add(reply)
+            || self.answered_driver_popover(reply)
             || self.answered_menu_search(reply)
     }
 }

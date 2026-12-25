@@ -1,4 +1,5 @@
 use melyth_action_values::document::command::kinds::Command;
+use melyth_action_values::sequencer::strip::view::{PreviewDisplayMode, SequencerViewType};
 use melyth_action_values::video_editing::clip_editor_kinds::{ClipEditorMode, ClipEditorViewType};
 use melyth_action_values::video_editing::tracking::movie_clip::MovieClip;
 use melyth_action_values::video_editing::tracking::movie_clip::MovieClipId;
@@ -8,7 +9,7 @@ use melyth_application::engine_connection::connect_application_engine;
 use melyth_document_tools::history::execute::Source;
 use melyth_interface::media_editors::media_editor_snapshot::{SequencerStrip, ShownRegions, SidebarTab};
 use melyth_interface::media_editors::melyth_media_editors_sidebar::{
-    clip_sidebar_tabs, clip_toolbar_tabs, sequencer_sidebar_tabs,
+    clip_sidebar_tabs, clip_toolbar_tabs, sequencer_sidebar_tabs, shows_the_sequencer_picture,
 };
 use melyth_interface::media_editors::melyth_media_editors_snapshot::media_editor_snapshot;
 use melyth_operators::select_core::engine::engine_core::Engine;
@@ -46,9 +47,9 @@ fn load_a_clip(engine: &mut Engine) {
 
 #[test]
 fn the_sequencer_sidebar_lists_proxy_and_cache_only_with_an_active_strip() {
-    let none = titles_of(sequencer_sidebar_tabs(&[]));
-    let without_active = titles_of(sequencer_sidebar_tabs(&[strip("a", false), strip("b", false)]));
-    let with_active = titles_of(sequencer_sidebar_tabs(&[strip("a", false), strip("b", true)]));
+    let none = titles_of(sequencer_sidebar_tabs(&[], false));
+    let without_active = titles_of(sequencer_sidebar_tabs(&[strip("a", false), strip("b", false)], false));
+    let with_active = titles_of(sequencer_sidebar_tabs(&[strip("a", false), strip("b", true)], false));
 
     assert_eq!(none, ["Tool", "View"], "with no strips only Tool and View stand on their own");
     assert_eq!(
@@ -68,6 +69,17 @@ fn the_sequencer_sidebar_lists_proxy_and_cache_only_with_an_active_strip() {
         "SEQUENCER_PT_custom_props is defined at space_sequencer.py:1999 but is not in that module's classes \
          tuple, so the reference never registers it and there is no Strip tab (#1126)"
     );
+}
+
+#[test]
+fn the_sequencer_metadata_tab_needs_the_preview_picture() {
+    let image = PreviewDisplayMode::Image;
+
+    assert!(shows_the_sequencer_picture(SequencerViewType::Preview, image));
+    assert!(shows_the_sequencer_picture(SequencerViewType::SequencerPreview, image));
+    assert!(!shows_the_sequencer_picture(SequencerViewType::Sequencer, image));
+    assert!(!shows_the_sequencer_picture(SequencerViewType::Preview, PreviewDisplayMode::Histogram));
+    assert_eq!(titles_of(sequencer_sidebar_tabs(&[], true)), ["Tool", "View", "Metadata"]);
 }
 
 #[test]

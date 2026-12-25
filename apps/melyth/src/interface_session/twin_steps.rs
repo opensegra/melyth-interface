@@ -80,6 +80,7 @@ impl InterfaceSession {
 
         if let Some(screen_area) = shown_area
             && let Some(spec) = part_host_of(screen_area.part()).popup_spec(
+                &*self.melyth.engine.published_snapshot(),
                 screen_area,
                 &PopupIdentity::Recorded { id: panel.to_owned() },
                 anchor,
@@ -185,9 +186,9 @@ impl InterfaceSession {
 
 #[cfg(test)]
 mod tests {
-    use melyth_interface_draw::point_rect::PointRect;
     use melyth_interface::node_editor::node_editor_snapshot::NodeEditorKind;
     use melyth_interface::screen::screen_area_tree::{ScreenAreaFrame, ScreenEditor};
+    use melyth_interface_draw::point_rect::PointRect;
 
     use super::*;
 

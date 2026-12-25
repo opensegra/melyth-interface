@@ -2,6 +2,7 @@ use crate::animation_editors::animation_editor_kind::AnimationEditorKind;
 use crate::animation_editors::animation_editors_region::AnimationEditorsRegion;
 use crate::animation_editors::animation_snapshot::{AnimationEditorsSnapshot, ChannelLine, FrameRange};
 use crate::animation_editors::canvas_axes::ValueRange;
+use crate::region::property_curves::CurveSpan;
 use melyth_action_values::operator_connection::OperatorId;
 
 const KEY_MARGIN_POINTS: f32 = 40.0;
@@ -153,6 +154,20 @@ impl AnimationEditorsRegion {
             ViewFraming::SceneRange => self.view_scene_range(),
             ViewFraming::SelectedChannels => self.view_selected_channels(),
         }
+    }
+
+    pub fn frame_curve_span(&mut self, span: CurveSpan) -> bool {
+        if self.editor != AnimationEditorKind::Graph {
+            return false;
+        }
+
+        self.fly_to_bounds(Some(KeyBounds {
+            frames: FrameRange { first: span.frames[0], last: span.frames[1] },
+            values: ValueRange { bottom: span.values[0], top: span.values[1] },
+        }));
+        self.forget_layout();
+
+        true
     }
 
     pub fn frame_shown_keys(&mut self) {

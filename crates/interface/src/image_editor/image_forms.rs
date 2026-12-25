@@ -32,6 +32,7 @@ pub const TOOL_SETTINGS_FORM: &str = "image_editor.form.tool_settings";
 pub const PAINT_HEADER_FORM: &str = "image_editor.form.paint_header";
 pub const LIST_FORM: &str = "image_editor.form.list";
 pub const SCOPE_FORM: &str = "image_editor.form.scope";
+pub const METADATA_FORM: &str = "image_editor.form.metadata";
 
 pub const LABEL_TEXT: &str = "form.label";
 pub const TOOLTIP_TEXT: &str = "form.tooltip";

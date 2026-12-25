@@ -9,7 +9,7 @@ use crate::media_editors::melyth_media_editors_poll_reads::{ClipPollFacts, Media
 use crate::media_editors::melyth_media_editors_preview_content::{preview_content_of, sequencer_view_shown};
 use crate::media_editors::melyth_media_editors_sequencer_content::{drawn_channels, drawn_strips, strip_named_by_id};
 use crate::media_editors::melyth_media_editors_sidebar::{
-    clip_sidebar_tabs, clip_toolbar_tabs, sequencer_sidebar_tabs, shows_the_editors_clip,
+    clip_sidebar_tabs, clip_toolbar_tabs, sequencer_sidebar_tabs, shows_the_editors_clip, shows_the_sequencer_picture,
 };
 use melyth_action_values::animation_core_values::marker_operations::MarkerOperation;
 use melyth_action_values::operator_connection::OperatorId;
@@ -96,7 +96,11 @@ pub fn tools_of(engine: &dyn SnapshotReads, editor: OtherEditor) -> Vec<ToolButt
 
 pub fn sidebar_tabs_of(engine: &dyn SnapshotReads, editor: OtherEditor, content: &MediaContent) -> Vec<SidebarTab> {
     match (editor, content) {
-        (OtherEditor::Sequencer, MediaContent::Sequencer { strips, .. }) => sequencer_sidebar_tabs(strips),
+        (OtherEditor::Sequencer, MediaContent::Sequencer { strips, .. }) => {
+            let view = engine.sequence_editor().map_or_else(Default::default, |shown| shown.view);
+
+            sequencer_sidebar_tabs(strips, shows_the_sequencer_picture(view.view_type, view.display_mode))
+        }
         (OtherEditor::Clip, _) => clip_sidebar_tabs(engine),
         _ => Vec::new(),
     }
