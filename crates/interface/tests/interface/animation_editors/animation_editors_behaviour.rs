@@ -1,9 +1,7 @@
 use melyth_action_values::operator_connection::OperatorId;
 use std::time::{Duration, Instant};
 
-use melyth_interface_draw::draw_list::DrawItem;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_interface_draw::point_rect::RegionPoint;
 use melyth_interface::animation_editors::animation_command::{
     AnimationEditorCommand, ChannelToggle, DragTarget, StripPick,
 };
@@ -26,6 +24,8 @@ use melyth_interface::hit_path::region_event::{KeyModifiers, LogicalPointerButto
 use melyth_interface::layout::region_view::RegionView;
 use melyth_interface::panels::header_menu::HeaderMenu;
 use melyth_interface::panels::recorded_tables::recorded_panels_of_tab;
+use melyth_interface_draw::draw_list::DrawItem;
+use melyth_interface_draw::point_rect::RegionPoint;
 
 const SYSTEM_FONT_PATH: &str = "/System/Library/Fonts/SFNS.ttf";
 const REGION_VIEW: RegionView = RegionView { width_points: 1200.0, height_points: 400.0, scroll_y_points: 0.0 };
@@ -102,6 +102,7 @@ fn graph_snapshot() -> AnimationEditorsSnapshot {
         curves: vec![CurveLine {
             key: "curve.x".to_owned(),
             name: "X Location".to_owned(),
+            reference: None,
             colour: None,
             selected: true,
             locked: false,

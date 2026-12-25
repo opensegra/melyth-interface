@@ -4,6 +4,7 @@ use melyth_action_values::operator_connection::choice_words::ChoiceWord;
 use melyth_interface::glyph_atlas::GlyphAtlas;
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
 use melyth_interface::hit_path::region_event::RegionEvent;
+use melyth_interface::image_editor::armed_image_box::ArmedImageBox;
 use melyth_interface::image_editor::image_editor_region::ImageEditorRegion;
 use melyth_interface::image_editor::image_editor_snapshot::{ImageEditorSnapshot, ImageEntry, ShownPicture};
 use melyth_interface::image_editor::image_view_actions::ImageViewAction;
@@ -119,10 +120,11 @@ fn zoom_region_waits_for_a_box_only_over_a_picture() -> TestOutcome {
     let mut empty = region_showing(None)?;
     let mut region = region_showing(checker())?;
 
-    assert!(!empty.arm_zoom_box());
+    assert!(!empty.arm_box(ArmedImageBox::Zoom));
 
-    assert!(region.arm_zoom_box());
+    assert!(region.arm_box(ArmedImageBox::Zoom));
     assert_eq!(region.settings().boxing, Some(BoxPurpose::Zoom));
+    assert!(!region.arm_box(ArmedImageBox::CustomRegion), "the user region is set in Edit Mode");
 
     Ok(())
 }

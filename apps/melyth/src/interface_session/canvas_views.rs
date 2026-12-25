@@ -1,4 +1,5 @@
 use super::*;
+use melyth_interface::image_editor::armed_image_box::ArmedImageBox;
 use melyth_interface::image_editor::image_editor_region::ImageEditorRegion;
 use melyth_interface::image_editor::image_view_actions::ImageViewAction;
 use melyth_interface::node_editor::node_editor_region::NodeEditorRegion;
@@ -8,9 +9,9 @@ use melyth_interface::screen::melyth_screen_operator::operator_area_of_screen;
 impl InterfaceSession {
     pub(super) fn ran_image_view(&mut self, operation: &PressedOperation) -> Option<bool> {
         let action = ImageViewAction::of_operation(operation);
-        let boxes = operation.operator() == Some(OperatorId::IMAGE_VIEW_ZOOM_BORDER);
+        let armed = operation.operator().and_then(ArmedImageBox::of_operator);
 
-        if action.is_none() && !boxes {
+        if action.is_none() && armed.is_none() {
             return None;
         }
 
@@ -18,7 +19,7 @@ impl InterfaceSession {
         let region = area.typed_region_mut::<ImageEditorRegion>()?;
         let navigated = match action {
             Some(action) => region.navigate_view(action),
-            None => region.arm_zoom_box(),
+            None => armed.is_some_and(|armed| region.arm_box(armed)),
         };
 
         if navigated {

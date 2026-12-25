@@ -30,6 +30,7 @@ mod graph_canvas;
 pub mod grid_steps;
 mod header_rows;
 mod key_slider_layout;
+pub mod local_curves;
 pub mod melyth_animation_editors_commands;
 pub mod melyth_animation_editors_edits;
 pub mod melyth_animation_editors_engine;

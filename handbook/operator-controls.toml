@@ -1653,7 +1653,7 @@ drawn_by = "crates/interface/src/image_editor/image_view_actions.rs"
 [[control]]
 operator = "image.view_zoom_border"
 control = "IMAGE_VIEW_ZOOM_BORDER"
-drawn_by = "apps/melyth/src/interface_session/canvas_views.rs"
+drawn_by = "crates/interface/src/image_editor/armed_image_box.rs"
 
 [[control]]
 operator = "node.view_all"
@@ -1684,3 +1684,23 @@ drawn_by = "crates/interface/src/node_editor/node_view_navigation.rs"
 operator = "node.group_edit"
 control = "NODE_GROUP_EDIT"
 drawn_by = "crates/interface/src/node_editor/node_view_navigation.rs"
+
+[[control]]
+operator = "graph.local_view"
+control = "GRAPH_LOCAL_VIEW"
+drawn_by = "apps/melyth/src/interface_session/animation_framing.rs"
+
+[[control]]
+operator = "view3d.transform_gizmo_set"
+control = "VIEW3D_TRANSFORM_GIZMO_SET"
+drawn_by = "crates/hosting/src/interface_orchestrator/view_navigation.rs"
+
+[[control]]
+operator = "screen.region_toggle"
+control = "SCREEN_REGION_TOGGLE"
+drawn_by = "crates/interface/src/screen/interface_screen/area_tree_operations.rs"
+
+[[control]]
+operator = "uv.custom_region_set"
+control = "UV_CUSTOM_REGION_SET"
+drawn_by = "crates/interface/src/image_editor/armed_image_box.rs"

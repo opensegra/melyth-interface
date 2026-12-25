@@ -20,28 +20,28 @@ use crate::animation_editors::melyth_animation_editors_sidebar::sidebar_of;
 use crate::app_windows::app_window_snapshot::AppWindowSnapshot;
 use crate::panels::header_menu::HeaderMenu;
 use crate::timeline::melyth_editor_cache_strips::{active_object_cache_strips, cache_display_in};
+use melyth_action_values::animation_core_values::animation_channels::AnimationChannelKind;
+use melyth_action_values::animation_core_values::animation_channels::{AnimationEditorMode, ChannelFilter, ChannelRow};
 use melyth_action_values::document::keyframe::Interpolation;
 use melyth_action_values::document::keyframe::Keyframe;
 use melyth_action_values::rigging::animated_owner::AnimatedOwner;
+use melyth_action_values::rigging::animation_area::animation_area_settings::cursor_value_key;
+use melyth_action_values::rigging::animation_area::animation_area_settings::{AnimationAreaSettings, GraphPivot};
+use melyth_action_values::rigging::animation_area::animation_area_settings::{GhostCurve, shows_cursor_key};
+use melyth_action_values::rigging::animation_area::animation_view_toggles::AnimationViewToggle;
+use melyth_action_values::rigging::animation_area::marker_target::MarkerTarget;
 use melyth_action_values::rigging::drivers::action::ActionId;
-use melyth_interface_draw::layout_tree::ChoiceOption;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_interface_draw::layout_tree::ChoiceOption;
 use melyth_operators::animate_animation_core::animated_properties::owner_root;
 use melyth_operators::animate_animation_core::animation_channels::listed_curve;
 use melyth_operators::animate_animation_core::animation_channels::{channel_rows, shown_rows_of};
 use melyth_operators::animate_key_core::key_editing::normalization_of;
 use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
-use melyth_action_values::animation_core_values::animation_channels::AnimationChannelKind;
-use melyth_action_values::animation_core_values::animation_channels::{AnimationEditorMode, ChannelFilter, ChannelRow};
 use melyth_rigging_core::action_values_preferences_tools_requests::animation_display_preferences::{
     only_selected_curve_keyframes, unselected_opacity,
 };
-use melyth_action_values::rigging::animation_area::animation_area_settings::cursor_value_key;
-use melyth_action_values::rigging::animation_area::animation_area_settings::{AnimationAreaSettings, GraphPivot};
-use melyth_action_values::rigging::animation_area::animation_area_settings::{GhostCurve, shows_cursor_key};
-use melyth_action_values::rigging::animation_area::animation_view_toggles::AnimationViewToggle;
-use melyth_action_values::rigging::animation_area::marker_target::MarkerTarget;
 use melyth_rigging_core::fcurve_core::fcurve_evaluation::curve_value;
 use std::collections::BTreeMap;
 
@@ -302,6 +302,7 @@ pub fn curve_lines_of(
             Some(CurveLine {
                 key: channel_key_at(index),
                 name: row.name.clone(),
+                reference: Some(reference.clone()),
                 colour: row.colour.map(rgba_of),
                 selected: row.selected,
                 locked: row.locked,

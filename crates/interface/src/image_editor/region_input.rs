@@ -559,17 +559,6 @@ impl ImageEditorRegion {
         navigated
     }
 
-    pub fn arm_zoom_box(&mut self) -> bool {
-        if !navigates(&self.snapshot) {
-            return false;
-        }
-
-        self.settings.boxing = Some(BoxPurpose::Zoom);
-        self.forget_layout();
-
-        true
-    }
-
     pub fn apply_menu_item(&mut self, menu_item: ImageMenuItem) -> Vec<RegionCommand> {
         let effect = menu_effect(menu_item, &self.menu_context());
 

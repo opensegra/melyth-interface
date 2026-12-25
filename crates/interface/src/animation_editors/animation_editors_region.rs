@@ -34,9 +34,10 @@ use crate::animation_editors::dope_sheet_canvas::lay_out_dope_sheet;
 use crate::animation_editors::editor_colours::{BOX_SELECT_EDGE, BOX_SELECT_FILL, TRANSPARENT, canvas_back};
 use crate::animation_editors::editor_geometry::EditorGeometry;
 use crate::animation_editors::editor_painter::EditorPainter;
-use crate::animation_editors::graph_canvas::lay_out_graph;
+use crate::animation_editors::graph_canvas::{lay_out_graph, lay_out_local_view_name};
 use crate::animation_editors::header_rows::lay_out_header;
 use crate::animation_editors::key_slider_layout::lay_out_key_slider;
+use crate::animation_editors::local_curves::LocalCurves;
 use crate::animation_editors::nla_canvas::lay_out_nla;
 use crate::animation_editors::sidebar_layout::{SidebarFrame, lay_out_sidebar, sidebar_content_of};
 use crate::animation_editors::sidebar_tables::SidebarTables;
@@ -76,6 +77,7 @@ pub struct AnimationEditorsRegion {
     pub pointer: Option<RegionPoint>,
     pub view_flight: Option<crate::animation_editors::view_flight::ViewFlight>,
     pub zoom_border_armed: bool,
+    pub local_curves: Option<LocalCurves>,
     pub theme: DrawnTheme,
     pub view: RegionView,
     part_tree: SectionedPartTree,
@@ -127,6 +129,7 @@ impl AnimationEditorsRegion {
             pointer: None,
             view_flight: None,
             zoom_border_armed: false,
+            local_curves: None,
             theme: default_theme(),
             view: RegionView::default(),
             part_tree: {
@@ -231,6 +234,10 @@ impl AnimationEditorsRegion {
         }
         if self.values.is_none() && self.editor.uses_values() && !snapshot.curves.is_empty() {
             self.values = Some(fitted_values_of(&snapshot, self.frames));
+        }
+        if self.local_curves.as_ref().is_some_and(|local| !local.isolate(&mut snapshot)) {
+            self.local_curves = None;
+            self.forget_layout();
         }
         if snapshot == self.snapshot {
             return;
@@ -427,7 +434,11 @@ impl AnimationEditorsRegion {
                         lay_out_dope_sheet(&mut painter, &geometry, &self.snapshot, &axes, self.channel_scroll_points)
                     }
                     AnimationEditorKind::Graph | AnimationEditorKind::Drivers => {
-                        lay_out_graph(&mut painter, &geometry, self.editor, &self.snapshot, &axes)
+                        lay_out_graph(&mut painter, &geometry, self.editor, &self.snapshot, &axes);
+
+                        if self.local_curves.is_some() {
+                            lay_out_local_view_name(&mut painter, &geometry);
+                        }
                     }
                     AnimationEditorKind::NonlinearAnimation => {
                         lay_out_nla(&mut painter, &geometry, &self.snapshot, &axes, self.channel_scroll_points)

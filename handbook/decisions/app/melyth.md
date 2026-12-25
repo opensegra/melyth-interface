@@ -12603,3 +12603,18 @@ picture with the fingers. The Node editor centres a lone node at the zoom shown 
 a lone frame node is still zoomed to fit.
 
 The zoom limits of the Image editor stay fixed at 1/128 and 512. The reference derives them from the picture and the area.
+
+## D-22422 · Graph Local View, the object gizmo choice, named region toggles and Set User Region run in the interface
+**Where:** crates/interface/src/animation_editors/local_curves.rs, crates/interface-orchestrator/src/ffi_view/view_operator_variants.rs, crates/interface/src/screen/interface_screen/area_tree_operations.rs, crates/interface/src/image_editor/armed_image_box.rs
+
+2026-12-25. These rows had no owner. Local View is view state of one Graph Editor: it keeps the set of curves it isolates and
+filters each snapshot it adopts. The reference marks the curves themselves with a bit per editor and so allows sixteen local
+views; ours has no such limit and writes nothing to the project. A curve is known by what it animates, not by its row, because
+rows move when the selection changes. Leaving flies back to the view shown before. Local View ends by itself when none of its
+curves is left, and the Drivers editor refuses it.
+
+The gizmo choice shows the gizmos it names and hides the others; Shift or Extend keeps those already shown. A region toggle
+takes the region it names, or the one under the pointer. Set User Region arms the box that its menu row already armed.
+
+The All row of the gizmo menu is still marked as arriving later in the engine's recorded table, so it stays disabled.
+A collapsed group stays listed in Local View even when none of its curves is shown.

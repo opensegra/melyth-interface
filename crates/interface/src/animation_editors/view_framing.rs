@@ -155,10 +155,14 @@ impl AnimationEditorsRegion {
         }
     }
 
-    pub fn view_all(&mut self) {
+    pub fn frame_shown_keys(&mut self) {
         let bounds = self.key_bounds(false);
 
         self.fly_to_bounds(bounds);
+    }
+
+    pub fn view_all(&mut self) {
+        self.frame_shown_keys();
         self.channel_scroll_points = 0.0;
         self.forget_layout();
     }

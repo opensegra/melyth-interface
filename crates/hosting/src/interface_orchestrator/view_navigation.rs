@@ -5,7 +5,7 @@ use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::operator_connection::choice::OperatorChoice;
 use melyth_action_values::operator_connection::choice_words::ChoiceWord;
 use melyth_interface_orchestrator::ffi_view::view_operator_variants::{
-    axis_named, orbit_turn_named, pan_delta_points_named, screen_turn_named, shading_kind_named,
+    axis_named, chosen_object_gizmos, orbit_turn_named, pan_delta_points_named, screen_turn_named, shading_kind_named,
 };
 
 use crate::interface_orchestrator::view_operators::{ViewOperator, ViewOperatorPlace};
@@ -39,6 +39,7 @@ pub const ROWS: &[ViewOperator] = &[
     ViewOperator { id: OperatorId::VIEW3D_RENDER_BORDER, choice: "", run: bordered_render },
     ViewOperator { id: OperatorId::VIEW3D_CLEAR_RENDER_BORDER, choice: "", run: cleared_render_border },
     ViewOperator { id: OperatorId::VIEW3D_TOGGLE_SHADING, choice: "", run: toggled_shading },
+    ViewOperator { id: OperatorId::VIEW3D_TRANSFORM_GIZMO_SET, choice: "", run: set_object_gizmos },
     ViewOperator { id: OperatorId::VIEW3D_VIEW_PERSPORTHO, choice: "", run: toggled_projection },
 ];
 
@@ -253,6 +254,14 @@ fn cleared_render_border(melyth: &mut MelythEngine, place: ViewOperatorPlace, _v
     }
 
     !clears_scene_region
+}
+
+fn set_object_gizmos(melyth: &mut MelythEngine, place: ViewOperatorPlace, variant: &OperatorChoice) -> bool {
+    melyth.with_session(place.view, |view, _| {
+        view.set_gizmos(chosen_object_gizmos(variant, view.gizmo_settings(), place.modifiers.shift));
+    });
+
+    true
 }
 
 fn toggled_shading(melyth: &mut MelythEngine, place: ViewOperatorPlace, variant: &OperatorChoice) -> bool {

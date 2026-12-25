@@ -1,5 +1,5 @@
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::animation_editors::animation_editor_kind::AnimationEditorKind;
 use crate::animation_editors::animation_snapshot::{
@@ -7,8 +7,8 @@ use crate::animation_editors::animation_snapshot::{
 };
 use crate::animation_editors::canvas_axes::CanvasAxes;
 use crate::animation_editors::editor_colours::{
-    CURSOR_LINE, CURVE_DEFAULT, HANDLE_VERTEX, HANDLE_VERTEX_SELECTED, TRANSPARENT, VERTEX, VERTEX_SELECTED,
-    key_handle_colour_of, with_alpha,
+    CURSOR_LINE, CURVE_DEFAULT, HANDLE_VERTEX, HANDLE_VERTEX_SELECTED, LOCAL_VIEW_TEXT, TRANSPARENT, VERTEX,
+    VERTEX_SELECTED, key_handle_colour_of, with_alpha,
 };
 use crate::animation_editors::editor_geometry::EditorGeometry;
 use crate::animation_editors::editor_painter::EditorPainter;
@@ -28,6 +28,9 @@ pub fn sample_frame(sampled: FrameRange, count: usize, sample: usize) -> f32 {
 
     sampled.first + sampled.span() * sample as f32 / (count - 1) as f32
 }
+
+const LOCAL_VIEW_NAME: &str = "Local View";
+const LOCAL_VIEW_MARGIN_POINTS: f32 = 25.0;
 
 pub fn handles_shown(curve: &CurveLine, point: &CurveKeyPoint, display: &DisplayFacts) -> bool {
     display.show_handles
@@ -68,6 +71,13 @@ pub fn lay_out_graph(
     }
 
     painter.pop_clip();
+}
+
+pub fn lay_out_local_view_name(painter: &mut EditorPainter<'_>, geometry: &EditorGeometry) {
+    let baseline_origin =
+        RegionPoint { x: geometry.plot.x + LOCAL_VIEW_MARGIN_POINTS, y: geometry.plot.y + LOCAL_VIEW_MARGIN_POINTS };
+
+    painter.push_text_at(LOCAL_VIEW_NAME.to_owned(), baseline_origin, LOCAL_VIEW_TEXT);
 }
 
 #[derive(Clone, Copy)]
