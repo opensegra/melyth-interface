@@ -9,12 +9,15 @@ use melyth_hosting::ffi_viewport_chrome::l16_tool_commands::{
     turned_objects_by_trackpad,
 };
 use melyth_hosting::operator_connector::forget_closed_views;
-use melyth_interface::app_windows::preferences_pages::input_page;
 use melyth_interface::hit_path::region_event::{KeyModifiers, LogicalPointerButton};
 use melyth_interface::screen::editor_part::EditorPart;
 use melyth_interface_draw::point_rect;
 use melyth_screen_values::workspace::Workspace;
 use std::num::NonZeroU32;
+
+const EMULATES_THREE_BUTTONS_PATH: &str = "PreferencesInput.use_mouse_emulate_3_button";
+const EMULATION_MODIFIER_PATH: &str = "PreferencesInput.mouse_emulate_3_button_modifier";
+const OPTION_MODIFIER: &str = "ALT";
 
 impl InterfaceSession {
     pub(super) fn advanced_views(&mut self) -> bool {
@@ -179,14 +182,12 @@ impl InterfaceSession {
     }
 
     fn middle_emulation(&self) -> MiddleEmulation {
-        let window = &self.preferences_state.window;
-
-        if !window.flag(input_page::EMULATES_THREE_BUTTONS_PATH) {
+        if self.shown_preference(EMULATES_THREE_BUTTONS_PATH) != ShownValue::Flag(true) {
             return MiddleEmulation::Off;
         }
 
-        match window.values.get(input_page::EMULATION_MODIFIER_PATH) {
-            Some(ShownValue::Text(named)) if named != input_page::OPTION_MODIFIER => MiddleEmulation::Command,
+        match self.shown_preference(EMULATION_MODIFIER_PATH) {
+            ShownValue::Choice(named) | ShownValue::Text(named) if named != OPTION_MODIFIER => MiddleEmulation::Command,
             _ => MiddleEmulation::Option,
         }
     }

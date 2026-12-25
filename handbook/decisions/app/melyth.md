@@ -12927,3 +12927,17 @@ only when no popup is open in it. Quitting chosen in a secondary window's prompt
 A preference set is now applied wherever it is made, so the status bar's display choices and a dropdown in Preferences take effect.
 
 **Proved by** `a_menu_pressed_in_the_preferences_window_opens_there_and_not_over_the_main_window`: written, not yet run.
+
+## D-22443 · Preferences reach the engine and are kept in one file
+**Where:** crates/interface/src/preferences_editor/engine_preferences.rs, apps/melyth/src/interface_session/preferences_file.rs
+
+2026-12-25. Preferences changed a map in the window and nothing else. Sixty-one settings now have a row that names the engine field behind
+them, in seven groups. A change sends the whole group, built from the engine's own defaults and the settings held. The window shows
+those same defaults, so what it shows is what the engine uses. Auto-save, the save prompt and Emulate 3 Button Mouse read the setting
+by the path the window writes; before, they read other names and never saw a change.
+
+Save Preferences, Revert to Saved Preferences and Load Factory Preferences work, and Auto-Save Preferences saves on quit when something
+changed. The file `preferences.json` lies beside the user state and holds only what differs from the defaults, the changed shortcuts
+and the theme. After Load Factory Preferences, or when the file cannot be read, quitting does not write over it.
+
+**Proved by** the unit tests of both files and `save_preferences_without_auto_save_can_be_pressed`: written, not yet run.

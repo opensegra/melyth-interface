@@ -46,6 +46,7 @@ impl InterfaceSession {
 
         self.ran_recovery_operator(operation)
             .or_else(|| self.ran_project_operator(operation))
+            .or_else(|| self.ran_preferences_operator(operation))
             .or_else(|| self.ran_repeat_operator(operation))
             .or_else(|| self.ran_window_operator(operation))
             .or_else(|| self.ran_batch_rename(operation))

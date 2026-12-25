@@ -10,6 +10,7 @@ use melyth_interface::app_windows::preferences_pages::{
     navigation_page, ndof_page, save_and_load_page, system_page, themes_page, viewport_page,
 };
 
+use melyth_interface::preferences_editor::engine_preferences::engine_standard_preferences;
 use melyth_render_core::interface_icons::icon_set::{drawn_icon_set, icon_sets};
 use melyth_render_core::interface_icons::interface_icons_error::InterfaceIconsError;
 
@@ -335,6 +336,7 @@ pub fn default_preferences_state() -> PreferencesState {
         get_extensions_page::TYPE_FILTER_PATH,
         &[("ALL", "All"), ("ADDON", "Add-ons"), ("THEME", "Themes")],
     );
+    state.window.values.extend(engine_standard_preferences());
     state.set_choices(get_extensions_page::SOURCE_PATH, &[("DEFAULT", "extensions.blender.org")]);
 
     state.set_range(viewport_page::PLAYBACK_FPS_SAMPLES_PATH, 1.0, 50.0, 10.0);

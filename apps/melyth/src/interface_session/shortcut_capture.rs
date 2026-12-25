@@ -7,6 +7,8 @@ use melyth_interface::popup::text_bubble_region::TextBubbleSpec;
 
 use crate::host_keymap::bound_key_of;
 
+const SHORTCUTS_PATH: &str = "Preferences.keymap";
+
 pub(super) fn centred_popup_spec(width_points: f32, height_points: f32, content: PopupContent) -> PopupSpec {
     PopupSpec {
         anchor: SpecRect { x: 0.5 * width_points, y: 0.5 * height_points, width: 0.0, height: 0.0 },
@@ -68,7 +70,12 @@ impl InterfaceSession {
     }
 
     fn applied_shortcut_edit(&mut self, edit: &ShortcutEdit, pressed: Shortcut) {
-        let Err(clash) = edit.applied(pressed) else { return };
+        let Err(clash) = edit.applied(pressed) else {
+            self.note_changed_preferences(std::iter::once(SHORTCUTS_PATH));
+            self.repaint_every_window();
+
+            return;
+        };
 
         let refusal = TextBubbleSpec {
             lines: vec![clash.message()],

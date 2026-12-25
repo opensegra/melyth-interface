@@ -2,6 +2,7 @@ use std::collections::BTreeMap;
 use std::mem::swap;
 
 use super::*;
+use melyth_interface::preferences_editor::engine_preferences::PreferenceGroup;
 use melyth_interface::screen::screen_command_outcome::PreferenceSet;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord)]
@@ -211,6 +212,10 @@ impl InterfaceSession {
             }
         }
 
+        let groups = PreferenceGroup::changed_by(sets.iter().map(|entry| entry.path.as_str()));
+
+        self.sent_preferences(&groups);
+        self.note_changed_preferences(sets.iter().map(|entry| entry.path.as_str()));
         self.repaint_every_window();
         self.refreshed_areas();
     }
