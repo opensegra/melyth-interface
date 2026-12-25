@@ -4,8 +4,9 @@ Part of Melyth is open source, and part is not.
 
 | Part | Terms |
 | --- | --- |
-| The interface, in this repository | Open source under the GNU General Public License, version 3 or later |
-| The Melyth engine | Private, with its own terms |
+| The interface, in this repository | Open source under the [MIT licence](LICENSE) |
+| The website | Its own repository and terms |
+| The Melyth engine, and any Melyth server | Private |
 | The Melyth name and logo | Reserved. See [TRADEMARK.md](TRADEMARK.md) |
 
 ## What it costs

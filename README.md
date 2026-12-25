@@ -40,7 +40,7 @@ cargo test -j 2 -p <crate> --test <program> <filter>
 
 ## Business model
 
-Part of Melyth is open source: this interface. The engine is private. Melyth is free to use today, and later versions, official builds or services may cost money. See [BUSINESS-MODEL.md](BUSINESS-MODEL.md).
+Part of Melyth is open source: this interface. The engine, and any server that comes later, are private. Melyth is free to use today, and later versions, official builds or services may cost money. See [BUSINESS-MODEL.md](BUSINESS-MODEL.md).
 
 ## Take part
 
@@ -51,4 +51,7 @@ Part of Melyth is open source: this interface. The engine is private. Melyth is 
 
 ## Licence
 
-The code is under the [GNU General Public License, version 3 or later](LICENSE), with one extra permission in [LICENSE-EXCEPTION.md](LICENSE-EXCEPTION.md) for the Melyth engine. The name and logo are covered by [TRADEMARK.md](TRADEMARK.md).
+The code is under the [MIT licence](LICENSE). That licence does not cover:
+
+- the Melyth name and logo, which [TRADEMARK.md](TRADEMARK.md) covers
+- the recorded measurements in `apps/melyth/reference` and `apps/melyth/docs/map`, which are kept for testing
