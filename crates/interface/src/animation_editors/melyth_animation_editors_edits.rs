@@ -1,3 +1,4 @@
+use crate::animation_editors::driver_facts::{BONE_PREFIX, NO_OBJECT};
 use crate::animation_editors::editor_field_path::{DriverTargetSetting, FieldPath, ModifierOwner, ModifierSetting};
 use crate::animation_editors::editor_property::StripField;
 use crate::animation_editors::editor_property::{CurveField, DriverField, EditorProperty, KeyField};
@@ -5,14 +6,14 @@ use crate::animation_editors::melyth_animation_editors_engine::flag_of;
 use crate::animation_editors::melyth_animation_editors_engine::named_of;
 use crate::animation_editors::melyth_animation_editors_engine::number_of;
 use crate::animation_editors::melyth_animation_editors_engine::text_of;
-use crate::animation_editors::melyth_animation_editors_sidebar::NO_OBJECT;
+use melyth_action_values::assets::library::data::block_key::{DataBlockKey, DataBlockKind};
 use melyth_action_values::document::keyframe::Easing;
 use melyth_action_values::document::keyframe::Keyframe;
-use melyth_action_values::document::part::id::PartId;
-use melyth_action_values::rigging::animated_owner::AnimatedOwner;
 use melyth_action_values::rigging::driver::drivers_fcurve::FCurve;
 use melyth_action_values::rigging::drivers::driver::DriverTarget;
 use melyth_action_values::rigging::drivers::driver::DriverVariable;
+use melyth_action_values::rigging::drivers::driver::DriverVariableKind;
+use melyth_action_values::rigging::drivers::driver_source::DriverSource;
 use melyth_actions::actions_animation::AnimationAction;
 use melyth_actions::press_plan::PressPlan;
 use melyth_foundation::interface_draw_list::field_reflect::FieldReflect;
@@ -134,17 +135,72 @@ where
 
 pub fn edited_target(target: &DriverTarget, setting: DriverTargetSetting, shown: &ShownValue) -> Option<DriverTarget> {
     let mut edited = target.clone();
-    let text = text_of(shown)?;
+    let shown_kind = target.shown_block_kind();
 
     match setting {
-        DriverTargetSetting::Owner if text == NO_OBJECT => edited.owner = None,
-        DriverTargetSetting::Owner => edited.owner = Some(AnimatedOwner::Object(PartId(text.parse().ok()?))),
-        DriverTargetSetting::Path => edited.path = text.to_owned(),
-        DriverTargetSetting::Channel => edited.channel = named_of(text)?,
-        DriverTargetSetting::Space => edited.space = named_of(text)?,
+        DriverTargetSetting::BlockKind => {
+            let kind: DataBlockKind = named_of(text_of(shown)?)?;
+
+            if shown_kind != Some(kind) {
+                edited.owner = None;
+                edited.block_kind = stored_block_kind(kind);
+            }
+        }
+        DriverTargetSetting::Owner => match text_of(shown)? {
+            NO_OBJECT => {
+                edited.owner = None;
+                edited.block_kind = shown_kind.and_then(stored_block_kind);
+            }
+            chosen => {
+                let key = DataBlockKey { kind: shown_kind?, id: chosen.parse().ok()? };
+
+                edited.owner = Some(DriverSource::of_key(key));
+                edited.block_kind = None;
+            }
+        },
+        DriverTargetSetting::Bone => {
+            edited.bone_target = match text_of(shown)? {
+                NO_OBJECT => String::new(),
+                chosen => chosen.strip_prefix(BONE_PREFIX)?.to_owned(),
+            }
+        }
+        DriverTargetSetting::Path => edited.path = text_of(shown)?.to_owned(),
+        DriverTargetSetting::Channel => edited.channel = named_of(text_of(shown)?)?,
+        DriverTargetSetting::RotationMode => edited.rotation_mode = named_of(text_of(shown)?)?,
+        DriverTargetSetting::Space => edited.space = named_of(text_of(shown)?)?,
+        DriverTargetSetting::Context => edited.context = named_of(text_of(shown)?)?,
+        DriverTargetSetting::UseFallback => {
+            edited.fallback = flag_of(shown)?.then(|| target.fallback.unwrap_or_default());
+        }
+        DriverTargetSetting::Fallback => edited.fallback = Some(number_of(shown)?),
     }
 
     Some(edited)
+}
+
+fn stored_block_kind(kind: DataBlockKind) -> Option<DataBlockKind> {
+    (kind != DataBlockKind::Object).then_some(kind)
+}
+
+fn reads_objects(kind: DriverVariableKind) -> bool {
+    matches!(
+        kind,
+        DriverVariableKind::TransformChannel | DriverVariableKind::RotationDifference | DriverVariableKind::Distance
+    )
+}
+
+fn change_variable_kind(variable: &mut DriverVariable, kind: DriverVariableKind) {
+    variable.kind = kind;
+    variable.targets.resize(kind.target_count(), DriverTarget::default());
+
+    if !reads_objects(kind) {
+        return;
+    }
+
+    for target in &mut variable.targets {
+        target.block_kind = None;
+        target.owner = target.owner.filter(|source| source.object().is_some());
+    }
 }
 
 pub fn edited_curve(curve: &FCurve, edit: &AnimationCurveEdit<'_>) -> Option<FCurve> {
@@ -184,8 +240,7 @@ pub fn edited_curve(curve: &FCurve, edit: &AnimationCurveEdit<'_>) -> Option<FCu
         AnimationCurveEdit::Field(FieldPath::VariableKind { index }, shown) => {
             let variable = edited.driver.as_mut()?.variables.get_mut(*index)?;
 
-            variable.kind = named_of(text_of(shown)?)?;
-            variable.targets.resize(variable.kind.target_count(), DriverTarget::default());
+            change_variable_kind(variable, named_of(text_of(shown)?)?);
         }
         AnimationCurveEdit::Field(FieldPath::Target { variable, target, setting }, shown) => {
             let found = edited.driver.as_mut()?.variables.get_mut(*variable)?.targets.get_mut(*target)?;
@@ -210,4 +265,56 @@ pub fn edited_curve(curve: &FCurve, edit: &AnimationCurveEdit<'_>) -> Option<FCu
 
 pub fn edit_action_plan(operation: ActionOperation) -> PressPlan {
     PressPlan::of_action(AnimationAction::EditAction { operation })
+}
+
+#[cfg(test)]
+mod driver_target_tests {
+    use super::*;
+    use melyth_action_values::document::part::id::PartId;
+    use melyth_action_values::rigging::animated_owner::AnimatedOwner;
+
+    fn chosen(text: &str) -> ShownValue {
+        ShownValue::Choice(text.to_owned())
+    }
+
+    fn edited(target: &DriverTarget, setting: DriverTargetSetting, shown: &ShownValue) -> DriverTarget {
+        edited_target(target, setting, shown).unwrap_or_else(|| panic!("{setting:?} takes {shown:?}"))
+    }
+
+    #[test]
+    fn a_new_kind_drops_the_data_block_and_the_next_choice_is_of_that_kind() {
+        let cube = AnimatedOwner::Object(PartId(3));
+        let target = DriverTarget { owner: Some(cube.into()), ..DriverTarget::default() };
+        let kinded = edited(&target, DriverTargetSetting::BlockKind, &chosen("collection"));
+
+        assert_eq!((kinded.owner, kinded.shown_block_kind()), (None, Some(DataBlockKind::Collection)));
+
+        let picked = edited(&kinded, DriverTargetSetting::Owner, &chosen("8"));
+        let key = DataBlockKey { kind: DataBlockKind::Collection, id: 8 };
+
+        assert_eq!((picked.owner, picked.block_kind), (Some(DriverSource::Block(key)), None));
+
+        let cleared = edited(&picked, DriverTargetSetting::Owner, &chosen(NO_OBJECT));
+
+        assert_eq!((cleared.owner, cleared.shown_block_kind()), (None, Some(DataBlockKind::Collection)));
+    }
+
+    #[test]
+    fn a_bone_named_none_is_not_the_empty_choice() {
+        let named = edited(&DriverTarget::default(), DriverTargetSetting::Bone, &chosen("bone:none"));
+
+        assert_eq!(named.bone_target, "none");
+        assert_eq!(edited(&named, DriverTargetSetting::Bone, &chosen(NO_OBJECT)).bone_target, "");
+    }
+
+    #[test]
+    fn a_transform_variable_keeps_only_objects() {
+        let mut variable = DriverVariable::single_property("var");
+        let key = DataBlockKey { kind: DataBlockKind::Material, id: 5 };
+
+        variable.targets[0].owner = Some(DriverSource::of_key(key));
+        change_variable_kind(&mut variable, DriverVariableKind::Distance);
+
+        assert_eq!(variable.targets, [DriverTarget::default(), DriverTarget::default()]);
+    }
 }

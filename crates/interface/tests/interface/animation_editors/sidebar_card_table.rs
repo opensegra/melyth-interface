@@ -55,9 +55,11 @@ fn drivers_snapshot() -> AnimationEditorsSnapshot {
     snapshot.sidebar.driver = Some(DriverFacts {
         kind: "scripted".to_owned(),
         expression: "var".to_owned(),
+        shown_number: Some("2.000".to_owned()),
         variables: vec![DriverVariableFacts {
             name: "var".to_owned(),
             kind: "single_property".to_owned(),
+            shown_number: Some("1.000".to_owned()),
             targets: vec![target],
         }],
         ..Default::default()
@@ -102,7 +104,21 @@ fn the_drivers_sidebar_panels_come_from_the_card_table_in_its_order() {
     assert_eq!(labels_of(&drivers[0]), ["Driven Property: Location"]);
     assert_eq!(
         labels_of(&drivers[1]),
-        ["Type", "Expression", "Use Self", "Add Input Variable", "Name", "Type", "", "Object", "Path"]
+        [
+            "Type",
+            "Driver Value: 2.000",
+            "Expression",
+            "Use Self",
+            "Add Input Variable",
+            "Name",
+            "Type",
+            "",
+            "ID Type",
+            "Data-Block",
+            "Path",
+            "Use Fallback",
+            "Value: 1.000",
+        ]
     );
     assert_eq!(labels_of(&modifiers[0]), ["Add Modifier", "", "", "Noise", "Mute", "", "Scale"]);
     assert_eq!(values.get("animation_editor.curve_modifier.0.muted"), Some(&ShownValue::Flag(true)));

@@ -1,4 +1,5 @@
 use crate::animation_editors::animation_editor_kind::AnimationEditorKind;
+use crate::animation_editors::driver_facts::driver_facts_of;
 use crate::animation_editors::melyth_animation_editors_engine::action_identifier;
 use crate::animation_editors::melyth_animation_editors_engine::action_options;
 use crate::animation_editors::melyth_animation_editors_engine::active_curve_reference;
@@ -7,8 +8,8 @@ use crate::animation_editors::melyth_animation_editors_engine::serde_name_of;
 use crate::animation_editors::shape_key_sidebar::shape_key_facts_of;
 use crate::animation_editors::sidebar_facts::{ActionRangeFacts, FieldRow, FieldShown, ModifierCard};
 use crate::animation_editors::sidebar_facts::{
-    ActiveCurveFacts, ActiveKeyFacts, ActiveStripFacts, AnimDataFacts, DriverChoices, DriverFacts, DriverTargetFacts,
-    DriverVariableFacts, SidebarChoices, SidebarFacts, SlotFacts,
+    ActiveCurveFacts, ActiveKeyFacts, ActiveStripFacts, AnimDataFacts, DriverChoices, SidebarChoices, SidebarFacts,
+    SlotFacts,
 };
 use melyth_action_values::animation::fcurve_modifier_choices::ModifierEditing;
 use melyth_action_values::animation_core_values::animation_channels::{AnimationEditorMode, ChannelRow};
@@ -18,14 +19,10 @@ use melyth_action_values::rigging::anim_data::NlaStrip;
 use melyth_action_values::rigging::anim_data::NlaStripKind;
 use melyth_action_values::rigging::animated_owner::AnimatedOwner;
 use melyth_action_values::rigging::drivers::action::ActionId;
-use melyth_action_values::rigging::drivers::driver::Driver;
-use melyth_action_values::rigging::drivers::driver::DriverTarget;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::field_reflect::FieldReflect;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface_draw::layout_tree::ChoiceOption;
-
-pub const NO_OBJECT: &str = "none";
 
 pub const KIND_TYPE_FIELD: &str = "type";
 
@@ -47,6 +44,22 @@ pub const TRANSFORM_CHANNELS: [&str; 11] = [
 ];
 
 pub const TRANSFORM_SPACES: [&str; 3] = ["world_space", "transform_space", "local_space"];
+
+pub const ROTATION_MODES: [(&str, &str); 11] = [
+    ("auto", "Auto Euler"),
+    ("xyz", "XYZ Euler"),
+    ("xzy", "XZY Euler"),
+    ("yxz", "YXZ Euler"),
+    ("yzx", "YZX Euler"),
+    ("zxy", "ZXY Euler"),
+    ("zyx", "ZYX Euler"),
+    ("quaternion", "Quaternion"),
+    ("swing_twist_x", "Swing and X Twist"),
+    ("swing_twist_y", "Swing and Y Twist"),
+    ("swing_twist_z", "Swing and Z Twist"),
+];
+
+pub const CONTEXTS: [&str; 2] = ["active_scene", "active_view_layer"];
 
 pub const ROTATION_DIFFERENCE_TITLE: (&str, &str) = ("rotation_difference", "Rotational Difference");
 
@@ -139,13 +152,6 @@ pub fn modifier_cards_of<Modifier: FieldReflect, Kind: FieldReflect>(
         .collect()
 }
 
-pub fn object_identifier_of(target: &DriverTarget) -> String {
-    match target.owner {
-        Some(AnimatedOwner::Object(part)) => part.0.to_string(),
-        _ => NO_OBJECT.to_owned(),
-    }
-}
-
 pub fn action_range_of(engine: &dyn SnapshotReads, action_id: ActionId) -> Option<ActionRangeFacts> {
     let action = engine.action(action_id)?;
     let keyed = action.slots.iter().flat_map(|slot| slot.curves.iter()).flat_map(|curve| curve.keys.iter());
@@ -160,33 +166,6 @@ pub fn action_range_of(engine: &dyn SnapshotReads, action_id: ActionId) -> Optio
         end,
         cyclic: action.cyclic,
     })
-}
-
-pub fn driver_facts_of(driver: &Driver) -> DriverFacts {
-    DriverFacts {
-        kind: serde_name_of(&driver.kind),
-        expression: driver.expression.clone(),
-        use_self: driver.use_self,
-        issue: driver.issue.map(|issue| issue.message().to_owned()),
-        variables: driver
-            .variables
-            .iter()
-            .map(|variable| DriverVariableFacts {
-                name: variable.name.clone(),
-                kind: serde_name_of(&variable.kind),
-                targets: variable
-                    .targets
-                    .iter()
-                    .map(|target| DriverTargetFacts {
-                        owner: object_identifier_of(target),
-                        path: target.path.clone(),
-                        channel: serde_name_of(&target.channel),
-                        space: serde_name_of(&target.space),
-                    })
-                    .collect(),
-            })
-            .collect(),
-    }
 }
 
 pub fn anim_data_facts_of(animation: Option<&AnimData>) -> AnimDataFacts {
@@ -234,22 +213,6 @@ fn suitable_slots_of(engine: &dyn SnapshotReads, owner: AnimatedOwner, strip: &N
 }
 
 pub fn sidebar_choices_of(engine: &dyn SnapshotReads) -> SidebarChoices {
-    let mut objects = vec![ChoiceOption {
-        identifier: NO_OBJECT.to_owned(),
-        label: "None".to_owned(),
-        icon: None,
-        tooltip: None,
-        arrives: None,
-    }];
-
-    objects.extend(engine.every_object_row().into_iter().map(|object| ChoiceOption {
-        identifier: object.id.to_string(),
-        label: object.name,
-        icon: None,
-        tooltip: None,
-        arrives: None,
-    }));
-
     SidebarChoices {
         interpolation: choices_of("Keyframe", "interpolation"),
         easing: choices_of("Keyframe", "easing"),
@@ -265,7 +228,8 @@ pub fn sidebar_choices_of(engine: &dyn SnapshotReads) -> SidebarChoices {
             variable_kinds: options_of(&VARIABLE_KINDS),
             transform_channels: options_of(&TRANSFORM_CHANNELS),
             transform_spaces: options_of(&TRANSFORM_SPACES),
-            objects,
+            rotation_modes: pairs_of(&ROTATION_MODES),
+            contexts: options_of(&CONTEXTS),
         },
     }
 }
@@ -304,7 +268,8 @@ pub fn fill_curve_facts(
 
     if kind == AnimationEditorKind::Drivers {
         facts.driven_property = Some(name);
-        facts.driver = found.driver.as_ref().map(driver_facts_of);
+        facts.driver =
+            found.driver.as_ref().map(|driver| driver_facts_of(engine, driver, engine.driver_reading(&reference)));
     }
 }
 

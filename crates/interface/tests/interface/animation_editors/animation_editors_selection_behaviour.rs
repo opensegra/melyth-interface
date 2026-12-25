@@ -363,9 +363,11 @@ fn graph_sidebar_shows_modifier_cards_and_the_driver_panel() -> TestOutcome {
         expression: "var * 2".to_owned(),
         use_self: false,
         issue: None,
+        shown_number: None,
         variables: vec![DriverVariableFacts {
             name: "var".to_owned(),
             kind: "single_property".to_owned(),
+            shown_number: None,
             targets: vec![DriverTargetFacts::default()],
         }],
     });
