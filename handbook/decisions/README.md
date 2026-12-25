@@ -1942,3 +1942,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22407 | Edit > Repeat Last, Repeat History and Adjust Last Operation run in the app | [app/melyth.md](app/melyth.md) |
 | D-22408 | The File menu saves, starts and reopens projects | [app/melyth.md](app/melyth.md) |
 | D-22409 | New, Open, Recover and Quit ask before they drop unsaved work | [app/melyth.md](app/melyth.md) |
+| D-22410 | Commands that cannot be taken back ask first, in the words the engine records | [app/melyth.md](app/melyth.md) |

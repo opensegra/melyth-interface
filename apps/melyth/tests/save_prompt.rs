@@ -8,6 +8,7 @@ use melyth_app::component_shot::offscreen_surface;
 use melyth_app::interface_session::InterfaceSession;
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
 use melyth_interface::hit_path::region_event::{KeyModifiers, LogicalPointerButton, RegionEvent};
+use melyth_interface::popup::confirm_prompt_form::ConfirmAnswer;
 use melyth_interface::popup::save_prompt_form::SavePromptAnswer;
 use melyth_operators::select_core::engine::engine_reads::EngineReads;
 
@@ -63,7 +64,11 @@ fn holds_unsaved_work(session: &mut InterfaceSession) -> bool {
 }
 
 fn pressed(session: &mut InterfaceSession, answer: SavePromptAnswer) -> bool {
-    let place = session.popup_targets().into_iter().find(|target| target.control_id == answer.control_id());
+    pressed_control(session, answer.control_id())
+}
+
+fn pressed_control(session: &mut InterfaceSession, control_id: &str) -> bool {
+    let place = session.popup_targets().into_iter().find(|target| target.control_id == control_id);
     let Some(point) = place.map(|target| target.rect.centre()) else { return false };
     let (button, modifiers) = (LogicalPointerButton::Primary, KeyModifiers::default());
 
@@ -129,6 +134,29 @@ fn a_project_with_no_file_asks_where_instead_of_quitting() -> TestOutcome {
     assert!(pressed(&mut session, SavePromptAnswer::Save));
     assert!(!session.quits());
     assert_eq!(session.wanted_file_select_title().as_deref(), Some("Save As"));
+
+    Ok(())
+}
+
+#[test]
+fn revert_reads_the_file_again_only_once_it_is_confirmed() -> TestOutcome {
+    let folder = WorkFolder::named("revert")?;
+    let Some(mut session) = opened_session(&folder)? else { return Ok(()) };
+    let path = folder.0.join("scene.melyth");
+
+    session.melyth().engine.apply_action(Action::File(FileAction::Save { path }))?;
+
+    let saved = object_count(&mut session);
+
+    assert!(ran(&mut session, OperatorId::MESH_PRIMITIVE_CUBE_ADD, ""));
+    assert!(ran(&mut session, OperatorId::WM_REVERT_MAINFILE, ""));
+    assert_eq!(object_count(&mut session), saved + 1);
+    assert!(pressed_control(&mut session, ConfirmAnswer::Cancel.control_id()));
+    assert_eq!(object_count(&mut session), saved + 1);
+
+    assert!(ran(&mut session, OperatorId::WM_REVERT_MAINFILE, ""));
+    assert!(pressed_control(&mut session, ConfirmAnswer::Run.control_id()));
+    assert_eq!(object_count(&mut session), saved);
 
     Ok(())
 }

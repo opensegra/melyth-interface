@@ -35,6 +35,7 @@ impl InterfaceSession {
                 self.startup_file().is_some_and(|path| saved_startup_file(&mut self.melyth, path))
             }
             OperatorId::WM_READ_HOMEFILE => self.started_project(choice),
+            OperatorId::WM_READ_FACTORY_SETTINGS => self.loaded_factory_settings(),
             OperatorId::WM_OPEN_MAINFILE => self.opened_recent_project(choice.free_text()?),
             _ => return None,
         };
@@ -56,6 +57,16 @@ impl InterfaceSession {
             SCULPTING_TEMPLATE => started_project_from(&mut self.melyth, None, Some(BundledStartupTemplate::Sculpting)),
             _ => false,
         }
+    }
+
+    fn loaded_factory_settings(&mut self) -> bool {
+        self.preferences_state = default_preferences_state();
+
+        if let Err(error) = self.note_drawn_interface() {
+            println!("the default preferences were not drawn: {error}");
+        }
+
+        started_project_from(&mut self.melyth, None, None)
     }
 
     fn opened_recent_project(&mut self, path: &str) -> bool {

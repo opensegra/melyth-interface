@@ -16568,3 +16568,13 @@ file browser can be cancelled.
 
 Quit reaches the session through the application's and the window's delegate, so the menu, the Dock and the close button
 ask the same way. With nothing to lose the delegate lets the app close at once, so logging out is not stopped.
+
+## D-22410 · Commands that cannot be taken back ask first, in the words the engine records
+
+**Where:** crates/interface/src/popup/confirm_prompt_form.rs, apps/melyth/src/interface_session/save_prompt.rs
+
+2026-12-25. The engine names a question for Revert, Load Factory Settings, Delete Markers, Delete Keyframes and a few
+more, and nothing showed it, so each ran at once. The session now holds the command until the question is answered. It
+uses the same waiting step as the save prompt. A key bound with `no_confirm` still runs at once.
+
+Load Factory Settings runs for the first time: it starts the factory project and puts the default preferences back.
