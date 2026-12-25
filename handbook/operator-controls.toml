@@ -1734,3 +1734,8 @@ drawn_by = "apps/melyth/src/interface_session/system_menu_runs.rs"
 operator = "screen.spacedata_cleanup"
 control = "SCREEN_SPACEDATA_CLEANUP"
 drawn_by = "apps/melyth/src/interface_session/system_menu_runs.rs"
+
+[[control]]
+operator = "render.play_rendered_anim"
+control = "RENDER_PLAY_RENDERED_ANIM"
+drawn_by = "apps/melyth/src/interface_session/view_animation.rs"

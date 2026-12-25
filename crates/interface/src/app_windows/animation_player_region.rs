@@ -3,10 +3,10 @@ use crate::hit_path::hit_list::HitList;
 use crate::hit_path::region_event::{KeyModifiers, LogicalPointerButton, RegionCommand, RegionEvent, RegionReply};
 use crate::layout::laid_out_region::LaidOutRegion;
 use crate::layout::region_view::RegionView;
-use melyth_interface_draw::draw_list::{DrawItem, DrawList, PictureId, PictureMark, RoundBox, RoundedCorners, TextRun};
-use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_foundation::interface_draw_list::shown_value::ShownValue;
+use melyth_interface_draw::draw_list::{DrawItem, DrawList, PictureId, PictureMark, RoundBox, RoundedCorners, TextRun};
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::app_windows::app_window_reply::CLOSE_WINDOW_OPERATOR;
 use crate::app_windows::app_window_snapshot::AppWindowSnapshot;
@@ -23,7 +23,7 @@ pub const MISSING_TEXT: &str = "player.missing";
 pub const SCRUB_PATH: &str = "player.scrub";
 pub const KEY_OPERATION: &str = "player.key";
 pub const SHIFTED_KEY_OPERATION: &str = "player.key.shift";
-const BACKGROUND: Rgba = Rgba::new(0.0, 0.0, 0.0, 1.0);
+pub const BACKGROUND: Rgba = Rgba::new(0.0, 0.0, 0.0, 1.0);
 const UNTINTED: Rgba = Rgba::new(1.0, 1.0, 1.0, 1.0);
 const MISSING_COLOUR: Rgba = Rgba::new(0.6, 0.6, 0.6, 1.0);
 const INDICATOR_COLOUR: Rgba = Rgba::new(0.28, 0.45, 0.85, 1.0);
@@ -57,9 +57,9 @@ fn fitted_rect(view: &RegionView, width_pixels: f64, height_pixels: f64) -> Poin
     PointRect::new((view.width_points - width) * 0.5, (view.height_points - height) * 0.5, width, height)
 }
 
-const KEY_PRESS: AppWindowOperationName = AppWindowOperationName::of(KEY_OPERATION);
-const SHIFTED_KEY_PRESS: AppWindowOperationName = AppWindowOperationName::of(SHIFTED_KEY_OPERATION);
-const CLOSE_WINDOW: AppWindowOperationName = AppWindowOperationName::of(CLOSE_WINDOW_OPERATOR);
+pub const KEY_PRESS: AppWindowOperationName = AppWindowOperationName::of(KEY_OPERATION);
+pub const SHIFTED_KEY_PRESS: AppWindowOperationName = AppWindowOperationName::of(SHIFTED_KEY_OPERATION);
+pub const CLOSE_WINDOW: AppWindowOperationName = AppWindowOperationName::of(CLOSE_WINDOW_OPERATOR);
 
 fn key_operation(key: &str, modifiers: KeyModifiers) -> PressedOperation {
     let name = if modifiers.shift { SHIFTED_KEY_PRESS } else { KEY_PRESS };

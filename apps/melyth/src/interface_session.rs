@@ -144,6 +144,7 @@ pub mod twin_digest;
 mod twin_digest_replies;
 mod twin_regions;
 mod twin_steps;
+mod view_animation;
 mod viewports;
 pub mod window_commands;
 mod workspace_rows;

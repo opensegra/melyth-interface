@@ -1,4 +1,5 @@
 use melyth_engine_session::engine_session_error::EngineSessionError;
+use melyth_interface::app_windows::player_frame_reader::PlayerFrameError;
 use melyth_interface::glyph_atlas::glyph_atlas_error::GlyphAtlasError;
 use melyth_interface::render_interface_painter::interface_painter_error::InterfacePainterError;
 use melyth_render_core::interface_icons::interface_icons_error::InterfaceIconsError;
@@ -24,4 +25,6 @@ pub enum HostError {
     EngineRefused(#[from] EngineSessionError),
     #[error("the painter refused the icon atlas: {0}")]
     NoIconAtlas(#[from] InterfacePainterError),
+    #[error("the animation player could not open: {0}")]
+    NoPlayer(#[from] PlayerFrameError),
 }

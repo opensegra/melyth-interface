@@ -102,7 +102,7 @@ impl HostTurn {
     }
 
     pub fn waits_for_a_frame(&self) -> bool {
-        self.session.wants_frames()
+        self.session.wants_frames() || self.child_windows.wants_frames()
     }
 
     pub fn needs_paint(&self) -> bool {

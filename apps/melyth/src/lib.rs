@@ -23,6 +23,7 @@ pub mod host_menu_bar;
 pub mod host_menu_choices;
 pub mod host_menu_sections;
 pub mod host_panel_window;
+pub mod host_player_window;
 pub mod host_pointer_gesture;
 pub mod host_preferences;
 pub mod host_quit_requests;
