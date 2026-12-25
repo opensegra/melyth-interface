@@ -7,6 +7,7 @@ use crate::popup::form_rows::FormSpec;
 use crate::popup::hosted_region_spec::HostedRegionSpec;
 use crate::popup::icon_grid_spec::IconGridSpec;
 use crate::popup::menu_list_spec::MenuListSpec;
+use crate::popup::menu_search_spec::MenuSearchSpec;
 use crate::popup::pie_menu_spec::PieMenuSpec;
 use crate::popup::popup_error::PopupError;
 use crate::popup::popup_geometry::{PopupPlacement, SpecRect};
@@ -19,6 +20,7 @@ use melyth_io_core::embedded_data::decoded_document;
 pub enum PopupContent {
     PieMenu(PieMenuSpec),
     MenuList(MenuListSpec),
+    MenuSearch(MenuSearchSpec),
     IconGrid(IconGridSpec),
     Form(FormSpec),
     Report(TextBubbleSpec),
@@ -33,6 +35,7 @@ impl PopupContent {
         match self {
             Self::PieMenu(_) => "pie_menu",
             Self::MenuList(_) => "menu_list",
+            Self::MenuSearch(_) => "menu_search",
             Self::IconGrid(_) => "icon_grid",
             Self::Form(_) => "form",
             Self::Report(_) => "report",
@@ -47,6 +50,7 @@ impl PopupContent {
         match self {
             Self::PieMenu(spec) => !spec.items.is_empty(),
             Self::MenuList(spec) => !spec.rows.is_empty(),
+            Self::MenuSearch(spec) => !spec.rows.is_empty(),
             Self::IconGrid(spec) => !spec.cells.is_empty() && spec.icon_scale > 0.0,
             Self::Form(spec) => !spec.rows.is_empty(),
             Self::Report(spec) => spec.lines.iter().any(|line| !line.trim().is_empty()),

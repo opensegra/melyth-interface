@@ -5,7 +5,7 @@ use std::collections::HashMap;
 
 use crate::panels::header_menu::HeaderMenu;
 use crate::panels::recorded_tables::{RecordedRowKind, RecordedRowRule, recorded_menu};
-use crate::popup::menu_list_spec::{MenuListSpec, MenuRow};
+use crate::popup::menu_list_spec::{MenuListSpec, MenuRow, MenuSearchStart};
 use crate::popup::popup_geometry::{PopupPlacement, SpecRect};
 use crate::popup::popup_spec::{PopupContent, PopupSpec};
 use crate::viewport_chrome::chrome_press::menu_rows_scale_y;
@@ -127,6 +127,12 @@ fn parse_recorded_menu_rows(rows: &[RecordedRowRule], titles: &HashMap<String, S
     built
 }
 
+pub fn rows_of_recorded_menu(menu: &str) -> Vec<MenuRow> {
+    let rows = recorded_menu(menu).map(|recorded| recorded.rows.as_slice()).unwrap_or_default();
+
+    parse_recorded_menu_rows(rows, &operator_titles(), 0)
+}
+
 fn workspace_context_rows(workspace_id: &str) -> Vec<MenuRow> {
     let workspace = || workspace_id.to_owned();
     let rows = [
@@ -188,6 +194,11 @@ pub fn reference_menu_popup_spec(
         content: PopupContent::MenuList(MenuListSpec {
             title: Some(menu.title.clone()),
             rows,
+            search_start: Some(match menu.searches_on_key_press {
+                true => MenuSearchStart::Letters,
+                false => MenuSearchStart::Space,
+            }),
+            searched_menu: Some(menu.id.clone()),
             ..MenuListSpec::default()
         }),
     })
