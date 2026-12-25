@@ -450,13 +450,14 @@ pub struct FileSelectRequest {
     pub operation: FileSelectOperation,
     pub directory: Option<String>,
     pub filename: String,
+    pub frame_range: Option<(i32, i32)>,
 }
 
 impl FileSelectRequest {
     pub fn of_operation(operation: FileSelectOperation) -> Self {
         let filename = operation.starting_filename();
 
-        Self { operation, directory: None, filename }
+        Self { operation, directory: None, filename, frame_range: None }
     }
 }
 

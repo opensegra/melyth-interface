@@ -13,6 +13,7 @@ use crate::layout::region_frame::{PlacedRegion, RegionType};
 use crate::layout::region_view::RegionView;
 use crate::layout::widget_identity::widget_id_of;
 use crate::popup::popup_identity::PopupIdentity;
+use crate::screen::draw_list_translation::pointer_point_of;
 use crate::tree::node_id::TreePartId;
 use crate::tree::section_cuts::SectionCuts;
 use crate::tree::sectioned_part_tree::{SectionReads, SectionedPartTree, SectionsLaidOut};
@@ -30,6 +31,7 @@ use crate::data_browsers::file_browser_geometry::{
     BrowserRegionsShown, EntryGrid, FileBrowserGeometry, TileMetrics, box_between,
 };
 use crate::data_browsers::file_browser_operator_layout::lay_out_operator_panel;
+use crate::data_browsers::file_format_form::FileFormatForm;
 use crate::layout::header_strip::HeaderStrip;
 
 use crate::data_browsers::file_browser_commands::FileBrowserCommand;
@@ -77,6 +79,7 @@ pub struct FileBrowserRegion {
     asset_details_height_points: f32,
     pointer: Option<EntryPointer>,
     kept_area_header: KeptHeader,
+    format_form: Option<FileFormatForm>,
     focuses_rename: bool,
     fresh: bool,
     shows_menus: bool,
@@ -157,6 +160,7 @@ impl FileBrowserRegion {
             asset_details_height_points: 0.0,
             pointer: None,
             kept_area_header: KeptHeader::default(),
+            format_form: None,
             focuses_rename: false,
             fresh: false,
             shows_menus: true,
@@ -208,6 +212,10 @@ impl FileBrowserRegion {
         let was_active = self.snapshot.active;
 
         self.snapshot = snapshot;
+        self.format_form = FileFormatForm::adopted(
+            self.format_form.take(),
+            self.snapshot.operator_panel.as_ref().and_then(|panel| panel.format.as_ref()),
+        );
         self.clamp_scrolls();
 
         if self.snapshot.active != was_active {
@@ -226,6 +234,10 @@ impl FileBrowserRegion {
     }
 
     pub fn hovered_tooltip(&self) -> Option<&str> {
+        if let Some(tooltip) = self.format_form.as_ref().and_then(FileFormatForm::tooltip) {
+            return Some(tooltip);
+        }
+
         let hovered = self.behaviour.states().hovered?;
 
         find_target_with_widget(&self.laid_out.hits, hovered)?.tooltip.as_deref()
@@ -352,7 +364,7 @@ impl FileBrowserRegion {
             painter.cut_section(&mut cuts, RegionType::ToolProps);
         }
         if let (Some(area), Some(panel)) = (geometry.tool_props, &self.snapshot.operator_panel) {
-            lay_out_operator_panel(&mut painter, area, panel);
+            lay_out_operator_panel(&mut painter, area, panel, self.format_form.as_mut());
             painter.cut_section(&mut cuts, RegionType::ToolProps);
         }
         if let Some(bar) = geometry.path_bar {
@@ -401,12 +413,51 @@ impl FileBrowserRegion {
 
     pub fn respond(&mut self, event: &RegionEvent) -> RegionReply {
         let focused = self.focus_rename_field();
-        let mut reply = self.respond_to_event(event);
+        let mut reply = self.respond_with_format_form(event);
 
         if !focused.commands.is_empty() {
             reply.redraw = true;
             reply.commands.splice(0..0, focused.commands);
         }
+
+        reply
+    }
+
+    fn respond_with_format_form(&mut self, event: &RegionEvent) -> RegionReply {
+        let states = self.behaviour.states();
+        let browser_holds_pointer = self.pointer.is_some() || states.pressed.is_some() || states.dragging.is_some();
+        let Some(form) = self.format_form.as_mut() else { return self.respond_to_event(event) };
+
+        let holds_event = browser_holds_pointer && pointer_point_of(event).is_some();
+        let answered = if holds_event { None } else { form.respond(event) };
+
+        if let Some(mut reply) = answered {
+            if self.behaviour.states().hovered.is_some() || self.behaviour.states().editing.widget.is_some() {
+                let left = match event {
+                    RegionEvent::PointerPressed { .. } => event,
+                    _ => &RegionEvent::PointerLeft,
+                };
+                let browser = self.respond_with_widgets(left);
+
+                reply.redraw |= browser.redraw;
+                reply.commands.splice(0..0, browser.commands);
+            }
+            if reply.redraw {
+                self.forget_layout();
+            }
+
+            return reply;
+        }
+
+        let left = form.respond_outside(event);
+        let mut reply = self.respond_to_event(event);
+
+        if left.redraw {
+            self.forget_layout();
+            reply.redraw = true;
+        }
+
+        reply.commands.splice(0..0, left.commands);
 
         reply
     }
@@ -791,6 +842,10 @@ impl FileBrowserRegion {
     }
 
     pub fn forget_painting(&mut self) {
+        if let Some(form) = self.format_form.as_mut() {
+            form.forget_painting();
+        }
+
         self.forget_layout();
     }
 

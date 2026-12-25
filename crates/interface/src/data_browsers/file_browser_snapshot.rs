@@ -1,3 +1,4 @@
+use crate::app_windows::app_window_snapshot::AppWindowSnapshot;
 use melyth_interface_draw::draw_list::PictureId;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
@@ -161,10 +162,17 @@ pub struct OperatorFlagShown {
     pub shown: bool,
 }
 
+#[derive(Clone, Debug, PartialEq)]
+pub struct FileFormatShown {
+    pub form_id: &'static str,
+    pub values: AppWindowSnapshot,
+}
+
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct OperatorPanelShown {
     pub title: String,
     pub flags: Vec<OperatorFlagShown>,
+    pub format: Option<FileFormatShown>,
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]
