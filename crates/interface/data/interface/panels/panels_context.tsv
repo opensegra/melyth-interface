@@ -58,3 +58,25 @@ node	body	0			row	1
 node	body	1	when BrushCapabilitiesImagePaint.has_radius		property	property.strength	Brush.strength	Strength	number	1.000		NONE
 node	body	1	when BrushCapabilitiesImagePaint.has_radius		property	property.use_unified_strength	UnifiedPaintSettings.use_unified_strength		toggle	0		BRUSHES_ALL
 node	body	1	when BrushCapabilitiesImagePaint.has_radius		property	property.use_pressure_strength	Brush.use_pressure_strength		toggle	1		STYLUS_PRESSURE
+panel	context.curves_sculpt	VIEW3D_PT_tools_brush_falloff	Falloff		0	0	when Brush.curves_sculpt_brush_type != "ADD" && Brush.curves_sculpt_brush_type != "DELETE"	
+node	body	0			property	property.curve_distance_falloff_preset	Brush.curve_distance_falloff_preset	Falloff Curve Preset	expanded	Smooth	
+panel	context.curves_sculpt	VIEW3D_PT_curves_sculpt_add_shape	Curves Sculpt Add Curve Options		0	0		
+node	body	0			column	1	Interpolate
+node	body	1	when		property	property.use_length_interpolate	BrushCurvesSculptSettings.use_length_interpolate	Length	toggle	0	
+node	body	1	when		property	property.use_radius_interpolate	BrushCurvesSculptSettings.use_radius_interpolate	Radius	toggle	1	
+node	body	1	when		property	property.use_shape_interpolate	BrushCurvesSculptSettings.use_shape_interpolate	Shape	toggle	0	
+node	body	1	when		property	property.use_point_count_interpolate	BrushCurvesSculptSettings.use_point_count_interpolate	Point Count	toggle	0	
+node	body	0			column	0
+node	body	1	when		active	!BrushCurvesSculptSettings.use_length_interpolate
+node	body	2	when		property	property.curve_length	BrushCurvesSculptSettings.curve_length	Length	number	0.000	
+node	body	0			column	0
+node	body	1	when		active	!BrushCurvesSculptSettings.use_radius_interpolate
+node	body	2	when		property	property.curve_radius	BrushCurvesSculptSettings.curve_radius	Radius	number	0.010	
+node	body	0			column	0
+node	body	1	when		active	!BrushCurvesSculptSettings.use_point_count_interpolate
+node	body	2	when		property	property.points_per_curve	BrushCurvesSculptSettings.points_per_curve	Points	number	0	
+panel	context.curves_sculpt	VIEW3D_PT_curves_sculpt_grow_shrink_scaling	Curves Grow/Shrink Scaling		0	0		
+node	body	0	when		property	property.use_uniform_scale	BrushCurvesSculptSettings.use_uniform_scale	Scale Uniform	toggle	0	
+node	body	0	when		property	property.minimum_length	BrushCurvesSculptSettings.minimum_length	Minimum Length	number	0.000	
+panel	context.curves_sculpt	VIEW3D_PT_curves_sculpt_parameter_falloff	Curves Sculpt Parameter Falloff		0	0		
+node	body	0	when		operator	template.curve_mapping	Curve Mapping		#3092

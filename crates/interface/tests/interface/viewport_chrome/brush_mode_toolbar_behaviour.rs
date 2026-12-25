@@ -1,25 +1,25 @@
 use melyth_action_values::operator_connection::OperatorId;
-use melyth_interface_draw::draw_list::DrawItem;
-use melyth_interface_draw::layout_tree::SoftRange;
-use melyth_interface_draw::layout_tree::{ChoiceOption, PropertyControl};
+use melyth_engine_session::tool_mode_facts::ToolModeFacts;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_interface::glyph_atlas::GlyphAtlas;
 use melyth_interface::hit_path::hit_list::WidgetKind;
 use melyth_interface::hit_path::menu_choice::MenuChoice;
 use melyth_interface::hit_path::region_event::{KeyModifiers, LogicalPointerButton, RegionCommand, RegionEvent};
 use melyth_interface::layout::region_view::RegionView;
-use melyth_engine_session::tool_mode_facts::ToolModeFacts;
-use melyth_interface::viewport_chrome::melyth_tool_tables::tool_groups_of;
 use melyth_interface::viewport_chrome::chrome_command::ChromeCommand;
 use melyth_interface::viewport_chrome::chrome_mode::{ChromeMode, ChromeObjectKind};
 use melyth_interface::viewport_chrome::chrome_panels::ChromeRegionsShown;
+use melyth_interface::viewport_chrome::melyth_tool_tables::tool_groups_of;
 use melyth_interface::viewport_chrome::setting_path::SettingChange;
 use melyth_interface::viewport_chrome::tool_slots::ToolEntry;
 use melyth_interface::viewport_chrome::viewport_chrome_region::ViewportChromeRegion;
 use melyth_interface::viewport_chrome::viewport_chrome_snapshot::ViewportChromeSnapshot;
 use melyth_interface::viewport_chrome::viewport_panels_snapshot::ViewportActiveObject;
 use melyth_interface::viewport_chrome::viewport_tool_header_snapshot::LiveHeaderRow;
+use melyth_interface_draw::draw_list::DrawItem;
+use melyth_interface_draw::layout_tree::SoftRange;
+use melyth_interface_draw::layout_tree::{ChoiceOption, PropertyControl};
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 const SYSTEM_FONT_PATH: &str = "/System/Library/Fonts/SFNS.ttf";
 const VIEW: RegionView = RegionView { width_points: 1800.0, height_points: 900.0, scroll_y_points: 0.0 };
@@ -52,6 +52,7 @@ fn titles_of(mode: ChromeMode) -> Vec<String> {
 
 fn number_row(label: &str, path: String, unit: Option<&str>) -> LiveHeaderRow {
     LiveHeaderRow {
+        enabled: true,
         label: label.to_owned(),
         path,
         control: PropertyControl::Number {
@@ -68,6 +69,7 @@ fn number_row(label: &str, path: String, unit: Option<&str>) -> LiveHeaderRow {
 
 fn pressure_row(path: String) -> LiveHeaderRow {
     LiveHeaderRow {
+        enabled: true,
         label: String::new(),
         path,
         control: PropertyControl::Toggle,
@@ -98,6 +100,7 @@ fn brush_snapshot(mode: ChromeMode, settings: &str, active_tool: &str) -> Viewpo
         number_row("Size", size_path.clone(), Some("px")),
         pressure_row(format!("{settings}.brush.use_pressure_size")),
         LiveHeaderRow {
+            enabled: true,
             label: "Strength".to_owned(),
             path: strength_path.clone(),
             control: PropertyControl::Slider { minimum: 0.0, maximum: 1.0, precision: 3, unit: None },
@@ -117,6 +120,7 @@ fn sculpt_snapshot(active_tool: &str) -> ViewportChromeSnapshot {
     snapshot.panels.tool_header.kinds = vec!["sculpt.brush".to_owned()];
     snapshot.panels.tool_header.dynamic_topology = Some(false);
     snapshot.panels.tool_header.live_rows.push(LiveHeaderRow {
+        enabled: true,
         label: String::new(),
         path: direction_path.clone(),
         control: PropertyControl::Choice {
@@ -388,12 +392,14 @@ fn texture_paint_row_shows_colours_blend_and_its_shelf() -> TestOutcome {
         0..0,
         [
             LiveHeaderRow {
+                enabled: true,
                 label: String::new(),
                 path: colour_path.clone(),
                 control: PropertyControl::Colour { has_alpha: false },
                 icon: None,
             },
             LiveHeaderRow {
+                enabled: true,
                 label: String::new(),
                 path: blend_path.clone(),
                 control: PropertyControl::Choice {

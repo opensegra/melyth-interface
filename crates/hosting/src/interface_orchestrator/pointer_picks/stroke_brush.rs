@@ -2,14 +2,14 @@ use glam::Vec2;
 use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::operator_connection::choice::OperatorChoice;
 use melyth_action_values::operator_connection::choice_words::ChoiceWord;
+use melyth_actions::grease_pencil_paint_action::{BrushToggle, StrokeMode};
 use melyth_actions::node_operations::curve_tools::{CurvesPenOptions, PenExtrudeHandle};
 use melyth_interface_orchestrator::ffi_view::stroke_capture::StrokeCaptureKind;
-use melyth_actions::grease_pencil_paint_action::{BrushToggle, StrokeMode};
 
 use crate::ffi_host::melyth_engine::MelythEngine;
 use crate::interface_orchestrator::view_operators::ViewOperatorPlace;
 
-pub const STROKE_BRUSH_OPERATORS: [OperatorId; 8] = [
+pub const STROKE_BRUSH_OPERATORS: [OperatorId; 9] = [
     OperatorId::GREASE_PENCIL_BRUSH_STROKE,
     OperatorId::GREASE_PENCIL_SCULPT_PAINT,
     OperatorId::GREASE_PENCIL_VERTEX_BRUSH_STROKE,
@@ -18,6 +18,7 @@ pub const STROKE_BRUSH_OPERATORS: [OperatorId; 8] = [
     OperatorId::GREASE_PENCIL_STROKE_TRIM,
     OperatorId::GREASE_PENCIL_PEN,
     OperatorId::GREASE_PENCIL_TEXTURE_GRADIENT,
+    OperatorId::SCULPT_CURVES_BRUSH_STROKE,
 ];
 
 pub fn stroke_switches_of(variant: &OperatorChoice) -> (StrokeMode, BrushToggle) {
@@ -82,7 +83,8 @@ pub fn pen_options_of(variant: &OperatorChoice) -> CurvesPenOptions {
         return CurvesPenOptions::on_control_press(size);
     }
 
-    let extrude_handle = if variant.names(ChoiceWord::Auto) { PenExtrudeHandle::Auto } else { PenExtrudeHandle::Vector };
+    let extrude_handle =
+        if variant.names(ChoiceWord::Auto) { PenExtrudeHandle::Auto } else { PenExtrudeHandle::Vector };
 
     CurvesPenOptions::on_press(extrude_handle, size)
 }
@@ -93,6 +95,10 @@ pub fn began_pen(melyth: &mut MelythEngine, place: ViewOperatorPlace, variant: &
 
 pub fn began_gradient(melyth: &mut MelythEngine, place: ViewOperatorPlace, variant: &OperatorChoice) -> bool {
     began_stroke(melyth, place, variant, StrokeCaptureKind::Gradient)
+}
+
+pub fn began_curves_stroke(melyth: &mut MelythEngine, place: ViewOperatorPlace, variant: &OperatorChoice) -> bool {
+    began_stroke(melyth, place, variant, StrokeCaptureKind::CurvesSculpt)
 }
 
 pub fn filled_at(melyth: &mut MelythEngine, place: ViewOperatorPlace, variant: &OperatorChoice) -> bool {

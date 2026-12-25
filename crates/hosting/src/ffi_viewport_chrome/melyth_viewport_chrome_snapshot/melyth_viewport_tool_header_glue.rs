@@ -1,7 +1,7 @@
-use melyth_engine_session::snapshot_reads::SnapshotReads;
 use crate::ffi_host::melyth_engine::MelythEngine;
 use crate::interface_region_content::unified_paint_owner::paint_owner_root_of;
 use melyth_action_values::document::workspace_tool_type::WorkspaceToolType;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_interface::viewport_chrome::viewport_setting_press::{profile_edit_plan, tool_settings_plan};
 
 use melyth_action_values::grease_pencil::tool::ToolSettings;
@@ -14,9 +14,9 @@ use melyth_foundation::names::variant_names::variant_name;
 use melyth_interface_draw::area_drag::AreaDrag;
 use melyth_interface_draw::layout_tree::PropertyControl;
 
-
 use melyth_interface::viewport_chrome::chrome_mode::ChromeMode;
 use melyth_interface::viewport_chrome::chrome_readings::chrome_mode_of;
+use melyth_interface::viewport_chrome::curves_tool_header::curves_header_rows;
 use melyth_interface::viewport_chrome::melyth_viewport_panels_glue::parse_orientation_slot;
 use melyth_interface::viewport_chrome::melyth_viewport_panels_glue::slot_choice;
 use melyth_interface::viewport_chrome::melyth_viewport_tool_header_glue::{
@@ -78,6 +78,7 @@ pub fn insert_tool_header(
         ShownValue::Choice(if uses_active { ACTIVE_DRAG.to_owned() } else { drag_tool }),
     );
     insert_live_rows(panels, engine, mode);
+    panels.tool_header.curves_tool = (mode == ChromeMode::SculptCurves).then(|| engine.curves_sculpt_settings().tool);
     panels.tool_header.brush_name =
         brush_paint_mode(mode).and_then(|paint| engine.active_brush(paint)).map(|brush| brush.name);
     panels.tool_header.dynamic_topology =
@@ -181,6 +182,10 @@ pub fn live_header_rows(
     mode: ChromeMode,
     kinds: &[String],
 ) -> Vec<(LiveHeaderRow, ShownValue)> {
+    if mode == ChromeMode::SculptCurves {
+        return curves_header_rows(engine);
+    }
+
     let Some(settings) = paint_settings_path(mode) else { return Vec::new() };
 
     let mut rows = Vec::new();
@@ -202,6 +207,7 @@ pub fn live_header_rows(
             path,
             control,
             icon: is_pressure.then(|| PRESSURE_ICON.to_owned()),
+            enabled: true,
         };
 
         rows.push((row, property.value));

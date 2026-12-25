@@ -18,6 +18,7 @@ use melyth_interface::region::melyth_region_lists::list_row_request;
 use melyth_interface::region::tab_layout::{panels_of_tab, panels_of_tabs};
 use melyth_interface::viewport_chrome::brush_capability_reads::brush_capability_reads;
 use melyth_interface::viewport_chrome::chrome_mode::ChromeMode;
+use melyth_interface::viewport_chrome::curves_tool_header::{CURVES_BRUSH_POPUPS, CURVES_BRUSH_TAB};
 use melyth_interface::viewport_chrome::melyth_viewport_panels_glue::slot_rows_of;
 use melyth_interface::viewport_chrome::melyth_viewport_panels_glue::{insert_texture_masking, table_layout_of};
 use melyth_interface::viewport_chrome::melyth_viewport_tool_header_glue::brush_paint_mode;
@@ -94,6 +95,28 @@ fn insert_paint_context_panel(
     panels.table_layouts.insert(shown.popup.panel_id.to_owned(), layout);
 }
 
+fn insert_curves_brush_popovers(
+    panels: &mut ViewportPanelsSnapshot,
+    engine: &dyn SnapshotReads,
+    content: &PropertiesContent,
+    poll_reads: &[(&'static str, ShownValue)],
+) {
+    let brush_panels = panels_of_tab(CURVES_BRUSH_TAB, content);
+
+    for popup in CURVES_BRUSH_POPUPS {
+        let layout = table_layout_of(
+            &brush_panels,
+            Some(&[popup.panel_id]),
+            engine,
+            &mut panels.values,
+            &content.states,
+            poll_reads,
+        );
+
+        panels.table_layouts.insert(popup.panel_id.to_owned(), layout);
+    }
+}
+
 pub fn insert_table_layouts(
     panels: &mut ViewportPanelsSnapshot,
     engine: &dyn SnapshotReads,
@@ -136,6 +159,9 @@ pub fn insert_table_layouts(
     }
     if let Some(paint_mode) = brush_paint_mode(mode) {
         insert_paint_context_panel(panels, engine, &content, paint_mode, poll_reads);
+    }
+    if mode == ChromeMode::SculptCurves {
+        insert_curves_brush_popovers(panels, engine, &content, poll_reads);
     }
     if mode == ChromeMode::TexturePaint {
         let paint_mode = live_property_of(engine, IMAGE_PAINT_MODE_PATH).value;

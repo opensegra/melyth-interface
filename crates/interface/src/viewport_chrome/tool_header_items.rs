@@ -184,7 +184,15 @@ fn expanded_choice(path: &str, options: &[ChoiceOption], current: &str) -> BarOp
         .map(|option| {
             let change = SettingChange::new(path, ShownValue::Choice(option.identifier.clone()));
 
-            icon_flag(&option.label, option.icon.as_deref(), option.identifier == current, change.into())
+            flag_pressed(HeaderFlag {
+                label: &option.label,
+                tooltip: &option.label,
+                icon: option.icon.as_deref(),
+                on: option.identifier == current,
+                operation: change.into(),
+                width_points: option.icon.as_ref().map(|_| icon_toggle_width_points()),
+                scale_x: None,
+            })
         })
         .collect();
 
@@ -235,7 +243,9 @@ fn live_setting(settings: &mut HeaderSettings, snapshot: &ViewportChromeSnapshot
             settings.press(summary_pressed(&row.path, &text));
         }
         (control, ShownValue::Real(_) | ShownValue::Whole(_)) if is_number_control(control) => {
-            settings.field(bound_field(&row.path, &row.label, control, number_look()), shown.clone());
+            let bound = bound_field(&row.path, &row.label, control, number_look());
+
+            settings.field(BarField { enabled: row.enabled, ..bound }, shown.clone());
         }
         _ => {
             let value_text = match &shown {

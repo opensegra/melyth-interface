@@ -5,6 +5,7 @@ use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_interface::panels::active_part_panel_context::{active_part_panel_states, scene_panel_states};
 use melyth_interface::panels::panel_state_context::PanelStateContext;
 use melyth_interface::panels::properties_content::PropertiesContent;
+use melyth_interface::region::curves_brush_rows::curves_brush_owner_roots;
 use melyth_interface::region::melyth_region_content::{
     COLLECTION_FLAG_ROWS, HIDDEN_ROWS, PAINT_MODE_OWNERS, TEXTURE_OWNERS, WORLD_FAMILY, active_collection_name,
     add_part_content, grease_pencil_tool_table, paint_settings_name, part_facts_of, roots, scene_facts_of,
@@ -24,6 +25,7 @@ use melyth_interface::region::melyth_region_texture_users::add_texture_users;
 use melyth_interface::region::melyth_region_widgets::add_widget_content;
 use melyth_interface::region::path_key_quoting::quoted;
 use melyth_interface::region::shape_key_rows::shape_key_owner_roots;
+use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
 
 pub fn properties_content_of(
     engine: &dyn SnapshotReads,
@@ -92,6 +94,9 @@ pub fn properties_content_of(
             ("UnifiedPaintSettings", format!("{paint}.unified_paint_settings")),
             ("MeshAutomaskingSettings", format!("{paint}.mesh_automasking_settings")),
         ]);
+    }
+    if mode == ViewportMode::SculptCurves {
+        owner_roots.extend(curves_brush_owner_roots());
     }
     if let Some(collection) = active_collection_name(engine) {
         let root = format!("collections[\"{}\"]", quoted(&collection));

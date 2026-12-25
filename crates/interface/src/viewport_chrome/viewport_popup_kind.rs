@@ -103,7 +103,8 @@ impl ViewportPopup {
 
 const LAST_OPERATION_WIDTH_UNITS: f32 = 15.0;
 
-pub const DECLARED_WIDTH_UNITS: [(&str, f32); 20] = [
+pub const DECLARED_WIDTH_UNITS: [(&str, f32); 21] = [
+    ("VIEW3D_PT_curves_sculpt_grow_shrink_scaling", 12.0),
     ("VIEW3D_PT_gizmo_display", 8.0),
     ("VIEW3D_PT_object_type_visibility", 8.0),
     ("VIEW3D_PT_overlay", 14.0),
@@ -126,7 +127,7 @@ pub const DECLARED_WIDTH_UNITS: [(&str, f32); 20] = [
     ("VIEW3D_PT_transform_orientations", 8.0),
 ];
 
-pub const TABLE_POPUPS: [TablePopup; 25] = [
+pub const TABLE_POPUPS: [TablePopup; 28] = [
     TEXTURE_PAINT_MASKING,
     COLOR_ATTRIBUTE_SLOTS,
     VERTEX_GROUP_SLOTS,
@@ -138,6 +139,9 @@ pub const TABLE_POPUPS: [TablePopup; 25] = [
     BRUSH_STROKE,
     BRUSH_FALLOFF,
     BRUSH_CURSOR,
+    CURVES_ADD_SHAPE,
+    CURVES_GROW_SHRINK_SCALING,
+    CURVES_PARAMETER_FALLOFF,
     SCULPT_SYMMETRY,
     SCULPT_DYNTOPO,
     SCULPT_REMESH,
@@ -171,6 +175,15 @@ pub const BRUSH_STROKE: TablePopup = TablePopup { panel_id: "VIEW3D_PT_tools_bru
 pub const BRUSH_FALLOFF: TablePopup = TablePopup { panel_id: "VIEW3D_PT_tools_brush_falloff", title: "Falloff" };
 
 pub const BRUSH_CURSOR: TablePopup = TablePopup { panel_id: "VIEW3D_PT_tools_brush_display", title: "Cursor" };
+
+pub const CURVES_ADD_SHAPE: TablePopup =
+    TablePopup { panel_id: "VIEW3D_PT_curves_sculpt_add_shape", title: "Curve Shape" };
+
+pub const CURVES_GROW_SHRINK_SCALING: TablePopup =
+    TablePopup { panel_id: "VIEW3D_PT_curves_sculpt_grow_shrink_scaling", title: "Scaling" };
+
+pub const CURVES_PARAMETER_FALLOFF: TablePopup =
+    TablePopup { panel_id: "VIEW3D_PT_curves_sculpt_parameter_falloff", title: "Curve Falloff" };
 
 pub const SCULPT_SYMMETRY: TablePopup = TablePopup { panel_id: "VIEW3D_PT_sculpt_symmetry", title: "Symmetry" };
 

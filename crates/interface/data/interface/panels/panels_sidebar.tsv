@@ -49,6 +49,12 @@ node	body	0	when		operator	wm.owner_disable	Disable Add-on	CHECKBOX_HLT
 panel	sidebar.tool	WORKSPACE_PT_custom_props	Custom Properties	WORKSPACE_PT_main	1	0	when context.workspace	
 node	body	0			row	0
 node	body	1			operator	wm.properties_add.workspace	New	ADD	#157
+panel	sidebar.tool	VIEW3D_PT_curves_sculpt_symmetry	Symmetry		1	0	when context.mode == "SCULPT_CURVES" && context.object && Object.type == "CURVES"	
+node	body	0			column	0	Mirror
+node	body	1			row	1
+node	body	2	when		property	property.use_mirror_x	Curves.use_mirror_x	X	toggle	0	
+node	body	2	when		property	property.use_mirror_y	Curves.use_mirror_y	Y	toggle	0	
+node	body	2	when		property	property.use_mirror_z	Curves.use_mirror_z	Z	toggle	0	
 panel	sidebar.tool	VIEW3D_PT_tools_brush_falloff_frontface	Front-Face Falloff		1	0	when context.weight_paint_object || context.vertex_paint_object	
 node	body	0			property	property.use_frontface_falloff		Use Front-Face Falloff	toggle	0	
 node	body	0	when		active	Brush.use_frontface_falloff
@@ -66,7 +72,7 @@ node	body	0			property	property.use_puff_volume	ParticleBrush.use_puff_volume	Pu
 node	body	0			property	property.use_emitter_deflect	ParticleEdit.use_emitter_deflect	Deflect Emitter	toggle	1	
 node	body	0	when		active	ParticleEdit.use_emitter_deflect
 node	body	1			property	property.emitter_distance	ParticleEdit.emitter_distance	Emitter Distance	number	0.25 m	
-panel	sidebar.tool	VIEW3D_PT_tools_particlemode_options	Options		1	0		
+panel	sidebar.tool	VIEW3D_PT_tools_particlemode_options	Options		1	0	when context.mode == "PARTICLE"	
 node	body	0			property	property.type	ParticleEdit.type	Editing Type	choice	3D Viewport	
 node	body	0			list		List	5
 node	body	0			label	Point cache must be baked
@@ -85,10 +91,10 @@ node	body	0	when		active	ParticleEdit.is_editable
 node	body	1			property	property.use_preserve_length	ParticleEdit.use_preserve_length	Strand Lengths	toggle	1	
 node	body	0	when		active	ParticleEdit.is_editable
 node	body	1			property	property.use_preserve_root	ParticleEdit.use_preserve_root	Root Positions	toggle	1	
-panel	sidebar.tool	VIEW3D_PT_tools_particlemode_options_shapecut	Cut Particles to Shape	VIEW3D_PT_tools_particlemode_options	1	0		
+panel	sidebar.tool	VIEW3D_PT_tools_particlemode_options_shapecut	Cut Particles to Shape	VIEW3D_PT_tools_particlemode_options	1	0	when context.mode == "PARTICLE"	
 node	body	0			property	property.shape_object	ParticleEdit.shape_object	Shape Object	reference	None	
 node	body	0			operator	particle.shape_cut	Cut		
-panel	sidebar.tool	VIEW3D_PT_tools_particlemode_options_display	Viewport Display	VIEW3D_PT_tools_particlemode_options	0	0		
+panel	sidebar.tool	VIEW3D_PT_tools_particlemode_options_display	Viewport Display	VIEW3D_PT_tools_particlemode_options	0	0	when context.mode == "PARTICLE"	
 node	body	0			column	0
 node	body	1	when		active	ParticleEdit.is_editable
 node	body	2			property	property.display_step	ParticleEdit.display_step	Path Steps	number	2	
@@ -101,10 +107,10 @@ node	body	3			property	property.use_fade_time	ParticleEdit.use_fade_time		toggle
 node	body	3			row	1
 node	body	4	when		active	ParticleEdit.use_fade_time
 node	body	5			property	property.fade_frames	ParticleEdit.fade_frames		number	2	
-panel	sidebar.tool	VIEW3D_PT_tools_particlemode_options_shapecut	Cut Particles to Shape		1	0		
+panel	sidebar.tool	VIEW3D_PT_tools_particlemode_options_shapecut	Cut Particles to Shape		1	0	when context.mode == "PARTICLE"	
 node	body	0			property	property.shape_object	ParticleEdit.shape_object	Shape Object	reference	None	
 node	body	0			operator	particle.shape_cut	Cut		
-panel	sidebar.tool	VIEW3D_PT_tools_particlemode_options_display	Viewport Display		0	0		
+panel	sidebar.tool	VIEW3D_PT_tools_particlemode_options_display	Viewport Display		0	0	when context.mode == "PARTICLE"	
 node	body	0			column	0
 node	body	1	when		active	ParticleEdit.is_editable
 node	body	2			property	property.display_step	ParticleEdit.display_step	Path Steps	number	2	

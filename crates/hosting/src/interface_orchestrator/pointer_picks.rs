@@ -46,6 +46,7 @@ pub const ROWS: &[ViewOperator] = &[
     ViewOperator { id: OperatorId::GREASE_PENCIL_STROKE_TRIM, choice: "", run: stroke_brush::began_trim },
     ViewOperator { id: OperatorId::GREASE_PENCIL_PEN, choice: "", run: stroke_brush::began_pen },
     ViewOperator { id: OperatorId::GREASE_PENCIL_TEXTURE_GRADIENT, choice: "", run: stroke_brush::began_gradient },
+    ViewOperator { id: OperatorId::SCULPT_CURVES_BRUSH_STROKE, choice: "", run: stroke_brush::began_curves_stroke },
     ViewOperator { id: OperatorId::WM_RADIAL_CONTROL, choice: "", run: brush_radial::began_brush_radial },
 ];
 
