@@ -8,7 +8,7 @@ use super::InterfaceSession;
 use crate::host_application::workspace_screens;
 use crate::host_error::HostError;
 use crate::interface_style::{ICON_SET_ARGUMENT, INTERFACE_STYLE_ARGUMENT, InterfaceStyle, argument_after};
-use melyth_session::user_state::write_default_user_state;
+use crate::user_state::write_default_user_state;
 
 impl InterfaceSession {
     pub fn interface_style(&self) -> InterfaceStyle {

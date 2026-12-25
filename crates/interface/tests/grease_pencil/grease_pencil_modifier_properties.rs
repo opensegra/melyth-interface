@@ -1,7 +1,7 @@
 use melyth_action_values::grease_pencil::modifier::GreasePencilModifierSettings;
 use melyth_action_values::grease_pencil::modifier::MODIFIER_TYPES;
 use melyth_action_values::io::export::property::PropertyValue;
-use melyth_io_core::embedded_data::{decoded_document, encoded_document_line};
+use melyth_json_edge::embedded_data::{decoded_document, encoded_document_line};
 
 mod grease_pencil_modifier_surfaces;
 

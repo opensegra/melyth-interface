@@ -6,7 +6,7 @@ use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_hosting::ffi_screen::session_recovery::{
     asked_auto_save_select, kept_last_session, pruned_recovery_files, recovered_last_session, wrote_auto_save,
 };
-use melyth_session::user_state::user_state_path;
+use crate::user_state::user_state_path;
 
 const STARTUP_FILE: &str = "startup.melyth";
 const RECOVERY_FOLDER: &str = "Recovery";

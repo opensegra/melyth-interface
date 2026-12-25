@@ -13,7 +13,6 @@ use crate::popup::popup_error::PopupError;
 use crate::popup::popup_geometry::{PopupPlacement, SpecRect};
 use crate::popup::text_bubble_region::TextBubbleSpec;
 use crate::popup::tooltip_spec::TooltipSpec;
-use melyth_io_core::embedded_data::decoded_document;
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema, melyth_field_reflect_derive::FieldReflect)]
 #[serde(tag = "kind", rename_all = "snake_case")]
@@ -78,12 +77,6 @@ pub struct PopupSpec {
 }
 
 impl PopupSpec {
-    pub fn from_json(text: &str) -> Result<Self, PopupError> {
-        let spec: Self = decoded_document(text)?;
-
-        spec.validated()
-    }
-
     pub fn validated(self) -> Result<Self, PopupError> {
         let anchor_finite = [self.anchor.x, self.anchor.y, self.anchor.width, self.anchor.height]
             .iter()

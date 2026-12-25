@@ -16,13 +16,13 @@ doctest = false
 workspace = true
 
 [dependencies]
+melyth-json-edge.workspace = true
 melyth-screen-values.workspace = true
 melyth-action-values.workspace = true
 melyth-field-reflect-derive.workspace = true
 melyth-actions.workspace = true
 melyth-actions-core.workspace = true
 melyth-foundation.workspace = true
-melyth-io-core.workspace = true
 glam.workspace = true
 schemars.workspace = true
 serde.workspace = true

@@ -1110,13 +1110,12 @@ dependencies = [
  "melyth-interface",
  "melyth-interface-draw",
  "melyth-interface-orchestrator",
- "melyth-io-core",
+ "melyth-json-edge",
  "melyth-operators",
  "melyth-render",
  "melyth-render-core",
  "melyth-screen",
  "melyth-screen-values",
- "melyth-session",
  "objc2",
  "objc2-app-kit",
  "objc2-foundation",
@@ -1301,7 +1300,7 @@ dependencies = [
  "melyth-engine-session",
  "melyth-interface",
  "melyth-interface-orchestrator",
- "melyth-io-core",
+ "melyth-json-edge",
  "melyth-operators",
  "melyth-render",
  "melyth-screen",
@@ -1691,6 +1690,7 @@ dependencies = [
  "melyth-interface-draw",
  "melyth-interface-orchestrator",
  "melyth-io-formats",
+ "melyth-json-edge",
  "melyth-operators",
  "melyth-render",
  "melyth-render-core",
@@ -1747,12 +1747,12 @@ dependencies = [
  "melyth-interface-orchestrator",
  "melyth-io-core",
  "melyth-io-formats",
+ "melyth-json-edge",
  "melyth-nodes",
  "melyth-operators",
  "melyth-render",
  "melyth-render-core",
  "melyth-screen-values",
- "png",
  "pollster",
  "roxmltree",
  "schemars",
@@ -1874,6 +1874,17 @@ dependencies = [
  "melyth-actions",
  "melyth-actions-core",
  "melyth-operators",
+]
+
+[[package]]
+name = "melyth-json-edge"
+version = "0.0.1"
+dependencies = [
+ "melyth-action-values",
+ "melyth-foundation",
+ "serde",
+ "serde_json",
+ "thiserror",
 ]
 
 [[package]]
@@ -2289,7 +2300,7 @@ dependencies = [
  "melyth-actions-core",
  "melyth-field-reflect-derive",
  "melyth-foundation",
- "melyth-io-core",
+ "melyth-json-edge",
  "melyth-screen-values",
  "schemars",
  "serde",

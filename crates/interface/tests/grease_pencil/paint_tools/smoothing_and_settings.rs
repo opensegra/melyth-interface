@@ -8,7 +8,7 @@ use melyth_grease_pencil::painting::stroke_smoothing::BlurShape;
 use melyth_grease_pencil::painting::stroke_smoothing::gaussian_blur_1d;
 use melyth_grease_pencil::painting::stroke_smoothing::simplified_points;
 use melyth_grease_pencil_core::grease_pencil_brush_settings::GreasePencilBrushSettingsRules;
-use melyth_io_core::embedded_data::{decoded_document, encoded_document_line};
+use melyth_json_edge::embedded_data::{decoded_document, encoded_document_line};
 
 const TOLERANCE: f32 = 1e-5;
 
