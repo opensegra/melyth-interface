@@ -15,7 +15,6 @@ use melyth_actions::operator_ids::Action;
 use melyth_engine_session::part_lists::NamedRows;
 use melyth_engine_session::physics_facts::PartPhysicsFacts;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
 use melyth_actions::actions_paint::paint_action::PaintAction;
@@ -104,9 +103,8 @@ pub fn list_row_request(
         return physics_card_row_request(content, engine, (card, list), row.index);
     }
 
-    let project = engine.project();
-    let part = project.active_part()?;
-    let found = project.parts().by_id(part)?;
+    let part = engine.active_part()?;
+    let found = engine.object_facts(part)?;
     let object = format!("objects[\"{}\"]", found.name.replace('\\', "\\\\").replace('"', "\\\""));
 
     if let Some(modifier) = modifier_index_of_key(&row.list, CACHE_LAYERS_KEY) {

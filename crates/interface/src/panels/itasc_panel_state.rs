@@ -1,7 +1,6 @@
-use melyth_action_values::rigging::data_blocks::armature_pose::IkSolver;
 use melyth_action_values::rigging::data_blocks::armature_pose::ItascMode;
 use melyth_action_values::rigging::data_blocks::armature_pose::ItascSolver;
-use melyth_action_values::rigging::data_blocks::armature_pose::Pose;
+use melyth_action_values::rigging::data_blocks::armature_pose::ItascSettings;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
@@ -16,16 +15,12 @@ pub struct ItascPanelState {
 }
 
 impl ItascPanelState {
-    pub fn of(pose: &Pose) -> Option<ItascPanelState> {
-        if pose.ik_solver != IkSolver::Itasc {
-            return None;
+    pub fn of(itasc: &ItascSettings) -> ItascPanelState {
+        ItascPanelState {
+            simulates: itasc.mode == ItascMode::Simulation,
+            fixed_steps: !itasc.use_auto_step,
+            damped: itasc.solver == ItascSolver::Dls,
         }
-
-        Some(ItascPanelState {
-            simulates: pose.itasc.mode == ItascMode::Simulation,
-            fixed_steps: !pose.itasc.use_auto_step,
-            damped: pose.itasc.solver == ItascSolver::Dls,
-        })
     }
 
     pub fn state(self, posing: bool) -> &'static str {

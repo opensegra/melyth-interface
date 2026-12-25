@@ -8,7 +8,7 @@ use melyth_action_values::sculpt_paint::physics_dynamic::DynamicPaintType;
 use melyth_actions::data::DataAction;
 use melyth_actions::operator_ids::Action;
 use crate::region::physics_card_kind::PhysicsCardKind;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_actions::actions_physics::boid_action::{BoidAction, BoidRuleType};
 use melyth_actions::actions_physics::dynamic_paint_action::{DynamicPaintAction, DynamicPaintOutput};
 use melyth_actions::actions_physics::force_field_action::ForceFieldAction;
@@ -176,7 +176,7 @@ pub fn physics_tab_operator_request(operator: OperatorId, choice: &OperatorChoic
 }
 
 pub fn particle_settings_property_request(
-    engine: &(impl EngineReads + ?Sized),
+    engine: &(impl SnapshotReads + ?Sized),
     operator: OperatorId,
     choice: &OperatorChoice,
 ) -> Option<Action> {
@@ -184,11 +184,7 @@ pub fn particle_settings_property_request(
         return None;
     }
 
-    let project = engine.project();
-    let part = project.part(project.active_part()?)?;
-    let index = part.physics.active_particle_system.unwrap_or(0);
-    let system = part.physics.particle_systems.get(index)?;
-    let settings = project.particle_settings().by_id(system.settings)?;
+    let settings = engine.active_particle_settings(engine.active_part()?)?;
 
-    Some(Action::Data(DataAction::AddCustomProperty { owner: PropertyOwner::ParticleSettings(settings.id) }))
+    Some(Action::Data(DataAction::AddCustomProperty { owner: PropertyOwner::ParticleSettings(settings) }))
 }

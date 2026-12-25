@@ -1,6 +1,7 @@
 use crate::hit_path::pressed_operation::PressedOperation;
 use crate::panels::data_block_template::{browse_path, browsed_family_of, new_family_of, unlinked_family_of};
 use crate::panels::properties_content::PropertiesContent;
+use melyth_action_values::assets::library::data::block_key::DataBlockKind;
 use melyth_action_values::document::part::id::PartId;
 use melyth_action_values::rigging::part_selection::ClickSelect;
 use melyth_actions::data::DataAction;
@@ -10,7 +11,9 @@ use melyth_actions::object::object_data_actions::object_data_action::ObjectDataA
 use melyth_interface_draw::layout_tree::ChoiceOption;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_actions::operator_ids::Action;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::object_facts::ObjectFacts;
+use melyth_engine_session::scene_facts::SceneFacts;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 use crate::region::path_key_quoting::quoted;
@@ -34,31 +37,30 @@ fn push_family(content: &mut PropertiesContent, family: &str, options: Vec<Choic
     content.data_block_choices.push((family.to_owned(), options));
 }
 
-pub fn add_data_block_choices(engine: &EngineSnapshot, part: Option<PartId>, content: &mut PropertiesContent) {
-    let project = engine.project();
-    let objects = project.parts().iter().map(|found| choice(found.id.0, &found.name)).collect();
-    let materials = project.materials().iter().map(|found| choice(found.id.0, &found.name)).collect();
-    let worlds = project.worlds().iter().map(|found| choice(found.id.0, &found.name)).collect();
-    let slot_material = part
-        .and_then(|id| project.parts().by_id(id))
-        .and_then(|found| project.active_material(found))
-        .map(|material| material.0);
-    let world = project.scene_world();
+fn choices_of(engine: &EngineSnapshot, kind: DataBlockKind) -> Vec<ChoiceOption> {
+    engine.data_block_rows(kind).iter().map(|row| choice(row.id, &row.name)).collect()
+}
 
-    push_family(content, OBJECT_FAMILY, objects, part.map(|id| id.0));
-    push_family(content, MATERIAL_FAMILY, materials, slot_material);
-    push_family(content, WORLD_FAMILY, worlds, world.map(|found| found.id.0));
-
-    let scenes = project.scenes().iter().map(|found| choice(found.id.0, &found.name)).collect();
-    let active_scene = project.scenes().get(project.active_scene_index());
-    let layers = active_scene
-        .map(|scene| {
-            scene.view_layers.iter().enumerate().map(|(index, layer)| choice(index as u64, &layer.name)).collect()
+pub fn add_data_block_choices(
+    engine: &EngineSnapshot,
+    (part, object): (Option<PartId>, Option<&ObjectFacts>),
+    scene: Option<&SceneFacts>,
+    content: &mut PropertiesContent,
+) {
+    let slot_material = object.and_then(|found| found.active_material.as_ref()).map(|material| material.id);
+    let world = scene.and_then(|found| found.world.as_ref());
+    let layers = scene
+        .map(|found| {
+            found.view_layers.names.iter().enumerate().map(|(index, name)| choice(index as u64, name)).collect()
         })
         .unwrap_or_default();
+    let active_layer = scene.and_then(|found| found.view_layers.active).map(|index| index as u64);
 
-    push_family(content, SCENE_FAMILY, scenes, active_scene.map(|scene| scene.id.0));
-    push_family(content, VIEW_LAYER_FAMILY, layers, active_scene.map(|scene| scene.active_view_layer as u64));
+    push_family(content, OBJECT_FAMILY, choices_of(engine, DataBlockKind::Object), part.map(|id| id.0));
+    push_family(content, MATERIAL_FAMILY, choices_of(engine, DataBlockKind::Material), slot_material);
+    push_family(content, WORLD_FAMILY, choices_of(engine, DataBlockKind::World), world.map(|found| found.id));
+    push_family(content, SCENE_FAMILY, choices_of(engine, DataBlockKind::Scene), scene.map(|found| found.id));
+    push_family(content, VIEW_LAYER_FAMILY, layers, active_layer);
 
     if let Some(found) = world {
         content.data_block_names.push((WORLD_FAMILY.to_owned(), format!("worlds[\"{}\"].name", quoted(&found.name))));

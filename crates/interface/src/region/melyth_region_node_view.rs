@@ -14,7 +14,6 @@ use melyth_interface_draw::layout_tree::{ChoiceOption, PropertyControl};
 use melyth_actions::actions_nodes::NodeAction;
 use melyth_action_values::node_editor::node_link_menu::LinkMenu;
 use melyth_actions::operator_ids::Action;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use std::collections::HashMap;
@@ -198,19 +197,13 @@ pub fn tree_of<'engine>(
     owner: &str,
     part: Option<PartId>,
 ) -> Option<&'engine NodeTreeData> {
-    let project = engine.project();
     let tree = match owner {
-        WORLD_OWNER => project.scene_world()?.node_tree,
-        MATERIAL_OWNER => {
-            let found = project.parts().iter().find(|candidate| Some(candidate.id) == part)?;
-            let material = found.material_slots.get(found.active_material_index)?.material?;
-
-            project.materials().by_id(material)?.node_tree
-        }
+        WORLD_OWNER => engine.scene_facts()?.world_tree?,
+        MATERIAL_OWNER => engine.object_facts(part?)?.material_tree?,
         _ => return None,
     };
 
-    project.node_tree(tree)
+    engine.node_tree(tree)
 }
 
 pub fn add_node_views(engine: &EngineSnapshot, part: Option<PartId>, content: &mut PropertiesContent) {

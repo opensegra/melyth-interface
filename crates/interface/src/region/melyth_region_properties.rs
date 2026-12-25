@@ -1,8 +1,9 @@
 use crate::region::properties_editor::PropertiesEditor;
 use crate::region::properties_navigation::{ContextCrumb, NavigationTab, PropertiesNavigation};
 use crate::view_state::properties_subject::PropertiesSubject;
+use melyth_action_values::assets::library::data::block_key::{DataBlockKey, DataBlockKind};
 use melyth_action_values::document::part::id::PartId;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_screen_values::screen_layout::editor_kind::PropertiesTab;
 use melyth_screen_values::screen_layout::properties_context_path::{PropertiesContext, PropertiesCrumb};
@@ -14,11 +15,9 @@ pub const OBJECT_STRUCT_ICON: &str = "OBJECT_DATA";
 pub const STRIP_ICON: &str = "SEQ_SEQUENCER";
 
 pub fn active_strip_crumb(engine: &EngineSnapshot) -> Option<PropertiesCrumb> {
-    let editor = engine.project().active_scene()?.sequence_editor.as_ref()?;
-    let active = editor.active_strip?;
-    let strip = editor.strips.by_id(active)?;
+    let title = engine.scene_facts()?.active_strip?;
 
-    Some(PropertiesCrumb { icon: STRIP_ICON.to_owned(), title: strip.name.clone() })
+    Some(PropertiesCrumb { icon: STRIP_ICON.to_owned(), title })
 }
 
 pub fn shown_part_of(
@@ -26,8 +25,7 @@ pub fn shown_part_of(
     editor: &mut PropertiesEditor,
     subject: &PropertiesSubject,
 ) -> Option<PartId> {
-    let project = engine.project();
-    let holds = |id: u64| project.parts().contains_id(PartId(id));
+    let holds = |id: u64| engine.data_block_name(DataBlockKey { kind: DataBlockKind::Object, id }).is_some();
 
     if let Some(pinned) = editor.pinned_part().filter(|pinned| !holds(*pinned)) {
         editor.forget_pin_of(pinned);
@@ -36,9 +34,9 @@ pub fn shown_part_of(
     let shown_id = editor
         .pinned_part()
         .or_else(|| subject.pinned.filter(|pinned| holds(*pinned)))
-        .or(project.active_part().map(|active| active.0));
+        .or(engine.active_part().map(|active| active.0));
 
-    shown_id.and_then(|id| project.parts().by_id(PartId(id))).map(|part| part.id)
+    shown_id.filter(|shown| holds(*shown)).map(PartId)
 }
 
 pub fn navigation_of(context: &PropertiesContext, subject: &PropertiesSubject) -> PropertiesNavigation {

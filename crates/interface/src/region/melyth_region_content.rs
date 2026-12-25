@@ -1,14 +1,16 @@
 use crate::panels::properties_content::{ListContent, PropertiesContent, StackEntry};
 use crate::region::melyth_region_previews::{PropertiesPreview, preview_picture_id};
-use melyth_action_values::document::part::id::PartId;
-use melyth_action_values::io::export::property::PropertyValue;
+use melyth_action_values::assets::library::data::block_key::{DataBlockKey, DataBlockKind};
+use melyth_action_values::rigging::object::kind::{ObjectMode, ObjectType};
 use crate::region::path_key_quoting::quoted;
 use melyth_foundation::names::variant_names::variant_name;
 use crate::panels::active_part_panel_context::{
     ActivePartPanelFacts, PanelObjectKind, ScenePanelFacts,
 };
 use crate::panels::itasc_panel_state::ItascPanelState;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::object_facts::{ArmatureFacts, ObjectFacts, StackRow};
+use melyth_engine_session::scene_facts::SceneFacts;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
 
@@ -82,32 +84,32 @@ pub const GREASE_PENCIL_STYLE_PANELS: [&str; 4] = [
 ];
 
 pub fn viewport_mode_of(engine: &EngineSnapshot) -> ViewportMode {
-    let project = engine.project();
-
-    if !project.editing().is_empty() {
-        ViewportMode::Edit
-    } else if !project.weight_painting().is_empty() {
-        ViewportMode::WeightPaint
-    } else if !project.sculpting().is_empty() {
-        ViewportMode::Sculpt
-    } else if !project.vertex_painting().is_empty() {
-        ViewportMode::VertexPaint
-    } else if !project.texture_painting().is_empty() {
-        ViewportMode::TexturePaint
-    } else if !project.posing().is_empty() {
-        ViewportMode::Pose
-    } else if !project.curves_sculpting().is_empty() {
-        ViewportMode::SculptCurves
-    } else {
-        ViewportMode::Object
+    match engine.mode_facts().mode {
+        ObjectMode::Edit => ViewportMode::Edit,
+        ObjectMode::WeightPaint => ViewportMode::WeightPaint,
+        ObjectMode::Sculpt => ViewportMode::Sculpt,
+        ObjectMode::VertexPaint => ViewportMode::VertexPaint,
+        ObjectMode::TexturePaint => ViewportMode::TexturePaint,
+        ObjectMode::Pose => ViewportMode::Pose,
+        ObjectMode::SculptCurves => ViewportMode::SculptCurves,
+        ObjectMode::Object
+        | ObjectMode::SculptGreasePencil
+        | ObjectMode::PaintGreasePencil
+        | ObjectMode::WeightGreasePencil
+        | ObjectMode::VertexGreasePencil => ViewportMode::Object,
     }
 }
 
-pub fn grease_pencil_tool_table(engine: &EngineSnapshot) -> Option<&'static str> {
-    let moded = engine.project().grease_pencil_mode().as_ref()?;
-    let named = variant_name(&moded.mode)?;
+pub fn active_collection_name(engine: &EngineSnapshot) -> Option<String> {
+    let collection = engine.active_collection()?;
 
-    ViewportMode::grease_pencil_tool_panels_key(&named)
+    engine.data_block_name(DataBlockKey { kind: DataBlockKind::Collection, id: collection.0 })
+}
+
+pub fn grease_pencil_tool_table(engine: &EngineSnapshot) -> Option<&'static str> {
+    let mode = engine.mode_facts().grease_pencil_mode?;
+
+    ViewportMode::grease_pencil_tool_panels_key(mode.identifier())
 }
 
 pub fn paint_settings_name(mode: ViewportMode) -> Option<&'static str> {
@@ -120,110 +122,74 @@ pub fn paint_settings_name(mode: ViewportMode) -> Option<&'static str> {
     }
 }
 
-pub fn panel_kind_of(engine: &EngineSnapshot, part_id: PartId) -> Option<PanelObjectKind> {
-    let found = engine.project().parts().by_id(part_id)?;
-    let kind = &found.kind;
-
-    let panel_kind = if kind.is_mesh() {
-        PanelObjectKind::Mesh
-    } else if kind.is_empty() {
-        PanelObjectKind::Empty { displays_image: found.is_image_empty() }
-    } else if kind.camera().is_some() {
-        PanelObjectKind::Camera
-    } else if kind.light().is_some() {
-        PanelObjectKind::Light
-    } else if kind.is_curve() {
-        PanelObjectKind::Curve
-    } else if kind.is_text() {
-        PanelObjectKind::Text
-    } else if kind.curve().is_some() {
-        PanelObjectKind::Surface
-    } else if kind.is_point_cloud() {
-        PanelObjectKind::PointCloud
-    } else if kind.is_lattice() {
-        PanelObjectKind::Lattice
-    } else if kind.is_metaball() {
-        PanelObjectKind::Metaball
-    } else if kind.is_hair_curves() {
-        PanelObjectKind::HairCurves
-    } else if kind.is_volume() {
-        PanelObjectKind::Volume
-    } else if kind.is_armature() {
-        PanelObjectKind::Armature
-    } else {
-        PanelObjectKind::LightProbe
-    };
-
-    Some(panel_kind)
+fn panel_kind_of(object: &ObjectFacts) -> PanelObjectKind {
+    match object.kind.object_type() {
+        ObjectType::Mesh => PanelObjectKind::Mesh,
+        ObjectType::Empty => PanelObjectKind::Empty { displays_image: object.displays_image },
+        ObjectType::Camera => PanelObjectKind::Camera,
+        ObjectType::Light => PanelObjectKind::Light,
+        ObjectType::Curve => PanelObjectKind::Curve,
+        ObjectType::Text => PanelObjectKind::Text,
+        ObjectType::Surface => PanelObjectKind::Surface,
+        ObjectType::PointCloud => PanelObjectKind::PointCloud,
+        ObjectType::Lattice => PanelObjectKind::Lattice,
+        ObjectType::Metaball => PanelObjectKind::Metaball,
+        ObjectType::HairCurves => PanelObjectKind::HairCurves,
+        ObjectType::Volume => PanelObjectKind::Volume,
+        ObjectType::Armature => PanelObjectKind::Armature,
+        ObjectType::LightProbe | ObjectType::GreasePencil | ObjectType::Speaker => PanelObjectKind::LightProbe,
+    }
 }
 
-pub fn part_facts_of(engine: &EngineSnapshot, part_id: PartId) -> Option<ActivePartPanelFacts> {
-    let project = engine.project();
-    let part = project.parts().by_id(part_id)?;
-    let kind = &part.kind;
-    let curve = kind.curve().and_then(|id| project.curve(id));
-
-    Some(ActivePartPanelFacts {
-        kind: panel_kind_of(engine, part_id)?,
-        has_parent: part.parent.is_some(),
-        rotation_mode: variant_name(&part.rotation.mode).unwrap_or_default(),
-        light_type: kind.light().and_then(|id| project.light(id)).and_then(|light| variant_name(&light.light_type)),
-        camera_type: kind
-            .camera()
-            .and_then(|id| project.camera(id))
-            .and_then(|camera| variant_name(&camera.camera_type)),
-        curve_bevel_mode: curve
-            .and_then(|found| variant_name(&found.settings.bevel_mode))
+pub fn part_facts_of(object: &ObjectFacts) -> ActivePartPanelFacts {
+    ActivePartPanelFacts {
+        kind: panel_kind_of(object),
+        has_parent: object.has_parent,
+        rotation_mode: variant_name(&object.rotation_mode).unwrap_or_default(),
+        light_type: object.light_type.and_then(|light_type| variant_name(&light_type)),
+        camera_type: object.camera_type.and_then(|camera_type| variant_name(&camera_type)),
+        curve_bevel_mode: object
+            .curve
+            .and_then(|curve| variant_name(&curve.bevel_mode))
             .map(|mode| mode.to_uppercase()),
-        curve_dimensions: curve.map(|found| if found.settings.is_3d { "3D" } else { "2D" }.to_owned()),
-        probe_type: kind
-            .light_probe()
-            .and_then(|id| project.light_probe(id))
-            .and_then(|probe| variant_name(&probe.probe_type))
+        curve_dimensions: object.curve.map(|curve| if curve.is_3d { "3D" } else { "2D" }.to_owned()),
+        probe_type: object
+            .probe_type
+            .and_then(|probe_type| variant_name(&probe_type))
             .map(|probe_type| probe_type.to_uppercase()),
-        itasc: part.pose.as_deref().and_then(ItascPanelState::of),
-    })
+        itasc: object.itasc.as_ref().map(ItascPanelState::of),
+    }
 }
 
-pub fn scene_facts_of(engine: &EngineSnapshot) -> Option<ScenePanelFacts> {
-    let scene = engine.project().active_scene()?;
-    let is_on = |owner: &str, identifier: &str| {
-        matches!(scene.render.value(owner, identifier), Some(PropertyValue::Boolean(true)))
-    };
-
-    Some(ScenePanelFacts {
+pub fn scene_facts_of(scene: &SceneFacts) -> ScenePanelFacts {
+    ScenePanelFacts {
         render_engine: variant_name(&scene.render_engine).unwrap_or_default(),
-        writes_movie: matches!(
-            scene.render.value("ImageFormatSettings", "media_type"),
-            Some(PropertyValue::Choice(media)) if media == "VIDEO"
-        ),
-        uses_freestyle: is_on("RenderSettings", "use_freestyle"),
-        uses_multiview: is_on("RenderSettings", "use_multiview"),
-    })
+        writes_movie: scene.writes_movie,
+        uses_freestyle: scene.uses_freestyle,
+        uses_multiview: scene.uses_multiview,
+    }
 }
 
 pub fn roots(entries: &[(&str, String)]) -> Vec<(String, String)> {
     entries.iter().map(|(key, root)| ((*key).to_owned(), root.clone())).collect()
 }
 
-pub fn stack_entry(name: &str, type_identifier: &str, struct_name: &str, stack_path: String) -> StackEntry {
-    StackEntry {
-        name: name.to_owned(),
-        type_identifier: type_identifier.to_owned(),
-        struct_name: struct_name.to_owned(),
-        path: format!("{stack_path}[\"{}\"]", quoted(name)),
-    }
+fn stack_entries(rows: &[StackRow], stack_path: &str) -> Vec<StackEntry> {
+    rows.iter()
+        .map(|row| StackEntry {
+            name: row.name.clone(),
+            type_identifier: row.type_identifier.clone(),
+            struct_name: row.struct_name.clone(),
+            path: format!("{stack_path}[\"{}\"]", quoted(&row.name)),
+        })
+        .collect()
 }
 
 pub fn add_part_content(
-    engine: &EngineSnapshot,
-    part_id: PartId,
+    part: &ObjectFacts,
     content: &mut PropertiesContent,
     owner_roots: &mut Vec<(&str, String)>,
 ) {
-    let project = engine.project();
-    let Some(part) = project.parts().by_id(part_id) else { return };
-
     let object = format!("objects[\"{}\"]", quoted(&part.name));
     let object_data = format!("{object}.data");
 
@@ -261,74 +227,35 @@ pub fn add_part_content(
     }
 
     for (pointer, linked) in [
-        ("light_linking.receiver_collection", part.light_linking.receivers),
-        ("light_linking.blocker_collection", part.light_linking.blockers),
+        ("light_linking.receiver_collection", &part.receiver_collection),
+        ("light_linking.blocker_collection", &part.blocker_collection),
     ] {
-        if let Some(collection) = linked.and_then(|id| project.collections().by_id(id)) {
+        if let Some(collection) = linked {
             content
                 .data_block_names
-                .push((pointer.to_owned(), format!("collections[\"{}\"].name", quoted(&collection.name))));
+                .push((pointer.to_owned(), format!("collections[\"{}\"].name", quoted(collection))));
         }
     }
 
-    if let Some(collection) = project.collections().iter().find(|collection| collection.objects.contains(&part_id)) {
-        let root = format!("collections[\"{}\"]", quoted(&collection.name));
+    if let Some(collection) = &part.collection {
+        let root = format!("collections[\"{}\"]", quoted(collection));
 
         content.bare_paths.push(("object:name".to_owned(), format!("{root}.name")));
         owner_roots.push(("object:Collection", root));
     }
 
-    let key_owner = part
-        .mesh
-        .and_then(|mesh| project.mesh(mesh))
-        .filter(|mesh| mesh.shape_keys.is_some())
-        .map(|mesh| mesh.name.clone());
-
-    if let Some(owner_name) = key_owner {
-        owner_roots.push(("Key", format!("shape_keys[\"{}\"]", quoted(&owner_name))));
+    if let Some(owner_name) = part.mesh_name.as_ref().filter(|_| part.has_shape_keys) {
+        owner_roots.push(("Key", format!("shape_keys[\"{}\"]", quoted(owner_name))));
     }
 
-    content.modifiers = part
-        .modifiers
-        .iter()
-        .map(|modifier| {
-            stack_entry(
-                &modifier.name,
-                modifier.settings.type_identifier(),
-                modifier.settings.struct_name(),
-                format!("{object}.modifiers"),
-            )
-        })
-        .collect();
-    content.object_constraints = part
-        .constraints
-        .iter()
-        .map(|constraint| {
-            stack_entry(
-                &constraint.name,
-                constraint.settings.type_identifier(),
-                constraint.settings.struct_name(),
-                format!("{object}.constraints"),
-            )
-        })
-        .collect();
+    content.modifiers = stack_entries(&part.modifiers, &format!("{object}.modifiers"));
+    content.object_constraints = stack_entries(&part.constraints, &format!("{object}.constraints"));
 
-    let slots: Vec<String> = (0..part.material_slots.len())
-        .map(|slot| {
-            project
-                .slot_material(part, slot)
-                .and_then(|id| project.material(id))
-                .map(|material| material.name.clone())
-                .unwrap_or_default()
-        })
-        .collect();
-    let active_material = project.active_material(part);
-
-    if let Some(material) = active_material.and_then(|id| project.materials().by_id(id)) {
+    if let Some(material) = &part.active_material {
         let root = format!("materials[\"{}\"]", quoted(&material.name));
 
         content.data_block_names.push(("material".to_owned(), format!("{root}.name")));
-        content.pictures.push(("material".to_owned(), preview_picture_id(PropertiesPreview::Material(material.id.0))));
+        content.pictures.push(("material".to_owned(), preview_picture_id(PropertiesPreview::Material(material.id))));
         owner_roots.extend([
             ("Material", root.clone()),
             ("CyclesMaterialSettings", format!("{root}.cycles")),
@@ -345,10 +272,12 @@ pub fn add_part_content(
 
     content.add_list((
         "material_slots".to_owned(),
-        ListContent { active: (!slots.is_empty()).then_some(part.active_material_index), rows: slots, arrival: None },
+        ListContent { active: part.material_slots.active, rows: part.material_slots.names.clone(), arrival: None },
     ));
 
-    add_bone_content(engine, part_id, &object, content, owner_roots);
+    if let Some(armature) = &part.armature {
+        add_bone_content(armature, &object, content, owner_roots);
+    }
 }
 
 pub fn add_grease_pencil_content(
@@ -375,27 +304,22 @@ pub fn add_grease_pencil_content(
     );
 }
 
-pub fn add_bone_content(
-    engine: &EngineSnapshot,
-    part_id: PartId,
+fn add_bone_content(
+    armature: &ArmatureFacts,
     object: &str,
     content: &mut PropertiesContent,
     owner_roots: &mut Vec<(&str, String)>,
 ) {
-    let project = engine.project();
-    let Some(part) = project.parts().by_id(part_id) else { return };
-    let Some(armature) = project.armature_of(part.id) else { return };
-
     let armature_root = format!("armatures[\"{}\"]", quoted(&armature.name));
 
-    if let Some(collection) = armature.active_collection.and_then(|index| armature.collections.get(index as usize)) {
-        let collection_root = format!("{armature_root}.collections_all[\"{}\"]", quoted(&collection.name));
+    if let Some(collection) = &armature.active_collection {
+        let collection_root = format!("{armature_root}.collections_all[\"{}\"]", quoted(collection));
 
         content.bare_paths.push(("bone:is_solo".to_owned(), format!("{collection_root}.is_solo")));
         owner_roots.push(("BoneCollection", collection_root));
     }
 
-    let Some(bone) = armature.active_bone.and_then(|index| armature.bones.get(index as usize)) else { return };
+    let Some(bone) = &armature.active_bone else { return };
 
     let bone_root = format!("{armature_root}.bones[\"{}\"]", quoted(&bone.name));
     let pose_bone_root = format!("{object}.pose.bones[\"{}\"]", quoted(&bone.name));
@@ -406,21 +330,5 @@ pub fn add_bone_content(
         ("EditBone", format!("{armature_root}.edit_bones[\"{}\"]", quoted(&bone.name))),
         ("PoseBone", pose_bone_root.clone()),
     ]);
-
-    let channel = part.pose.as_deref().and_then(|pose| pose.channels.iter().find(|channel| channel.name == bone.name));
-
-    if let Some(channel) = channel {
-        content.bone_constraints = channel
-            .constraints
-            .iter()
-            .map(|constraint| {
-                stack_entry(
-                    &constraint.name,
-                    constraint.settings.type_identifier(),
-                    constraint.settings.struct_name(),
-                    format!("{pose_bone_root}.constraints"),
-                )
-            })
-            .collect();
-    }
+    content.bone_constraints = stack_entries(&bone.constraints, &format!("{pose_bone_root}.constraints"));
 }

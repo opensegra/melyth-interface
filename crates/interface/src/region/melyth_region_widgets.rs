@@ -1,18 +1,16 @@
 use melyth_action_values::document::texture_id::TextureId;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 use crate::operations::row_operation::RampEdit;
 use crate::panels::properties_content::{CurveContent, CurveWidgetOwner, PropertiesContent, RampContent};
 use crate::panels::template_widgets::{ramp_colour_suffix, ramp_position_suffix};
-use melyth_action_values::document::brush_id::BrushId;
 use melyth_action_values::document::preferences::mapping_edits::ColorRampEdit;
 use melyth_action_values::document::preferences::mapping_edits::ColorRampOwner;
 use melyth_action_values::document::preferences::mapping_edits::CurveMappingEdit;
 use melyth_action_values::document::preferences::mapping_edits::CurveMappingOwner;
 use melyth_action_values::document::preferences::profile_edits::ProfileEdit;
 use melyth_action_values::document::preferences::profile_edits::ProfileOwner;
-use melyth_action_values::sculpt_paint::brush::Brush;
 use melyth_action_values::sculpt_paint::brush::BrushCurve;
 use melyth_action_values::sculpt_paint::modes::PaintMode;
 use melyth_actions::data::DataAction;
@@ -22,7 +20,6 @@ use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_actions::operator_ids::Action;
 use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
-use melyth_sculpt_paint::project_paint_settings::bundled_brushes::{bundled_brush, factory_brush_name};
 
 const RAMP_PREFIX: &str = "colour_ramp.";
 use crate::region::melyth_region_modifier_content::CURVE_MAPPING_PREFIX;
@@ -47,16 +44,6 @@ pub fn paint_mode_of(mode: ViewportMode) -> Option<PaintMode> {
         ViewportMode::TexturePaint => Some(PaintMode::TexturePaint),
         ViewportMode::Object | ViewportMode::Edit | ViewportMode::Pose | ViewportMode::SculptCurves => None,
     }
-}
-
-pub fn active_brush_of(engine: &EngineSnapshot, mode: PaintMode) -> Option<Brush> {
-    let project = engine.project();
-    let chosen = project.paint_modes().mode(mode).brush;
-    let next_id = BrushId(project.brushes().iter().map(|brush| brush.id.0 + 1).max().unwrap_or(1));
-
-    chosen
-        .and_then(|id| project.brushes().by_id(id).cloned())
-        .or_else(|| bundled_brush(mode, factory_brush_name(mode)?, next_id))
 }
 
 fn rgba_of(colour: [f32; 4]) -> Rgba {
@@ -95,7 +82,7 @@ pub fn add_widget_content(
     texture: Option<u64>,
     content: &mut PropertiesContent,
 ) {
-    if let Some(brush) = paint_mode_of(mode).and_then(|paint| active_brush_of(engine, paint)) {
+    if let Some(brush) = paint_mode_of(mode).and_then(|paint| engine.active_brush(paint)) {
         let stops: Vec<(f32, [f32; 4])> = brush.gradient.stops.iter().map(|stop| (stop.position, stop.color)).collect();
         let ramp = ramp_content_of(
             format!("{RAMP_PREFIX}{PAINT_BRUSH_OWNER}"),
@@ -132,14 +119,13 @@ pub fn add_widget_content(
         }
     }
 
-    let Some(found) = texture.and_then(|id| engine.project().textures().by_id(TextureId(id))) else {
-        return;
-    };
+    let Some(texture) = texture else { return };
+    let Some(found) = engine.texture_facts(TextureId(texture)) else { return };
 
     let stops: Vec<(f32, [f32; 4])> = found.color_ramp.stops.iter().map(|stop| (stop.position, stop.color)).collect();
     let ramp = ramp_content_of(
-        format!("{RAMP_PREFIX}{TEXTURE_OWNER}.{}", found.id.0),
-        ColorRampOwner::Texture { texture: found.id.0 },
+        format!("{RAMP_PREFIX}{TEXTURE_OWNER}.{texture}"),
+        ColorRampOwner::Texture { texture },
         &stops,
         found.color_ramp.active,
     );

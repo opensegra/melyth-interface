@@ -707,7 +707,6 @@ Melyth hosting: the main-thread host that joins the interface's parts to the eng
 | `forget_unrouted_operators` | fn | crates/hosting/src/interface_orchestrator/view_operators.rs |
 | `ROWS` | const | crates/hosting/src/interface_orchestrator/view_settings.rs |
 | `file_open_request` | fn | crates/hosting/src/interface_region_content/melyth_region_file_open.rs |
-| `properties_revision` | fn | crates/hosting/src/interface_region_content/melyth_region_properties.rs |
 | `refresh_properties_values` | fn | crates/hosting/src/interface_region_content/melyth_region_properties.rs |
 | `read_every_shown_value` | fn | crates/hosting/src/interface_region_content/melyth_region_properties.rs |
 | `read_changed_values` | fn | crates/hosting/src/interface_region_content/melyth_region_properties.rs |
@@ -3602,6 +3601,7 @@ Melyth interface: 38 modules as one library
 | `ImageToolField` | enum | crates/interface/src/image_editor/image_tool_field.rs |
 | `ImageToolField::reflect_path` | method | crates/interface/src/image_editor/image_tool_field.rs |
 | `ImageViewAction` | enum | crates/interface/src/image_editor/image_view_actions.rs |
+| `ImageViewAction::of_operation` | method | crates/interface/src/image_editor/image_view_actions.rs |
 | `view_transform_of` | fn | crates/interface/src/image_editor/image_view_actions.rs |
 | `navigates` | fn | crates/interface/src/image_editor/image_view_actions.rs |
 | `zoom_view` | fn | crates/interface/src/image_editor/image_view_actions.rs |
@@ -3722,6 +3722,8 @@ Melyth interface: 38 modules as one library
 | `ImageEditorRegion::respond_to_event` | method | crates/interface/src/image_editor/region_input.rs |
 | `ImageEditorRegion::wants_frames` | method | crates/interface/src/image_editor/region_input.rs |
 | `ImageEditorRegion::advance_time` | method | crates/interface/src/image_editor/region_input.rs |
+| `ImageEditorRegion::navigate_view` | method | crates/interface/src/image_editor/region_input.rs |
+| `ImageEditorRegion::arm_zoom_box` | method | crates/interface/src/image_editor/region_input.rs |
 | `ImageEditorRegion::apply_menu_item` | method | crates/interface/src/image_editor/region_input.rs |
 | `ImageEditorRegion::respond_with_widgets` | method | crates/interface/src/image_editor/region_input.rs |
 | `SidebarInputs` | struct | crates/interface/src/image_editor/sidebar_layout.rs |
@@ -4938,6 +4940,7 @@ Melyth interface: 38 modules as one library
 | `NodeEditorSnapshot` | struct | crates/interface/src/node_editor/node_editor_snapshot.rs |
 | `NodeEditorSnapshot::node` | method | crates/interface/src/node_editor/node_editor_snapshot.rs |
 | `NodeEditorSnapshot::active_node` | method | crates/interface/src/node_editor/node_editor_snapshot.rs |
+| `NodeEditorSnapshot::lone_node` | method | crates/interface/src/node_editor/node_editor_snapshot.rs |
 | `NodeEditorSnapshot::bounds` | method | crates/interface/src/node_editor/node_editor_snapshot.rs |
 | `FILL_PADDING_VIEW_UNITS` | const | crates/interface/src/node_editor/node_metrics.rs |
 | `PREVIEW_OUTLINE_VIEW_UNITS` | const | crates/interface/src/node_editor/node_metrics.rs |
@@ -5021,6 +5024,8 @@ Melyth interface: 38 modules as one library
 | `NodeView` | struct | crates/interface/src/node_editor/node_view.rs |
 | `NodeView::centred` | method | crates/interface/src/node_editor/node_view.rs |
 | `NodeView::framing` | method | crates/interface/src/node_editor/node_view.rs |
+| `NodeView::centred_on` | method | crates/interface/src/node_editor/node_view.rs |
+| `NodeView::shows_more_than` | method | crates/interface/src/node_editor/node_view.rs |
 | `NodeView::region_point` | method | crates/interface/src/node_editor/node_view.rs |
 | `NodeView::tree_point` | method | crates/interface/src/node_editor/node_view.rs |
 | `NodeView::region_rect` | method | crates/interface/src/node_editor/node_view.rs |
@@ -5028,11 +5033,15 @@ Melyth interface: 38 modules as one library
 | `NodeView::pan_by` | method | crates/interface/src/node_editor/node_view.rs |
 | `NodeView::zoom_by` | method | crates/interface/src/node_editor/node_view.rs |
 | `NodeView::moved_to` | method | crates/interface/src/node_editor/node_view.rs |
+| `BACKDROP_ZOOM_STEP` | const | crates/interface/src/node_editor/node_view_navigation.rs |
+| `NodeViewNavigation` | enum | crates/interface/src/node_editor/node_view_navigation.rs |
+| `NodeViewNavigation::of_operation` | method | crates/interface/src/node_editor/node_view_navigation.rs |
 | `NodeEditorRegion::view_flag` | method | crates/interface/src/node_editor/region_commands.rs |
 | `NodeEditorRegion::set_view_value` | method | crates/interface/src/node_editor/region_commands.rs |
 | `NodeEditorRegion::respond_with_widgets` | method | crates/interface/src/node_editor/region_commands.rs |
 | `NodeEditorRegion::start_modal_move` | method | crates/interface/src/node_editor/region_commands.rs |
 | `NodeEditorRegion::drop_group_asset` | method | crates/interface/src/node_editor/region_commands.rs |
+| `NodeEditorRegion::navigate_node_view` | method | crates/interface/src/node_editor/region_commands.rs |
 | `NodeEditorRegion::perform_operator` | method | crates/interface/src/node_editor/region_commands.rs |
 | `NodeEditorRegion::press_key` | method | crates/interface/src/node_editor/region_commands.rs |
 | `CONTEXT_MENU` | const | crates/interface/src/node_editor/region_pointer.rs |
@@ -6849,16 +6858,14 @@ Melyth interface: 38 modules as one library
 | `GREASE_PENCIL_LAYER_GROUP_PANELS` | const | crates/interface/src/region/melyth_region_content.rs |
 | `GREASE_PENCIL_STYLE_PANELS` | const | crates/interface/src/region/melyth_region_content.rs |
 | `viewport_mode_of` | fn | crates/interface/src/region/melyth_region_content.rs |
+| `active_collection_name` | fn | crates/interface/src/region/melyth_region_content.rs |
 | `grease_pencil_tool_table` | fn | crates/interface/src/region/melyth_region_content.rs |
 | `paint_settings_name` | fn | crates/interface/src/region/melyth_region_content.rs |
-| `panel_kind_of` | fn | crates/interface/src/region/melyth_region_content.rs |
 | `part_facts_of` | fn | crates/interface/src/region/melyth_region_content.rs |
 | `scene_facts_of` | fn | crates/interface/src/region/melyth_region_content.rs |
 | `roots` | fn | crates/interface/src/region/melyth_region_content.rs |
-| `stack_entry` | fn | crates/interface/src/region/melyth_region_content.rs |
 | `add_part_content` | fn | crates/interface/src/region/melyth_region_content.rs |
 | `add_grease_pencil_content` | fn | crates/interface/src/region/melyth_region_content.rs |
-| `add_bone_content` | fn | crates/interface/src/region/melyth_region_content.rs |
 | `add_data_block_choices` | fn | crates/interface/src/region/melyth_region_data_blocks.rs |
 | `data_block_browse_request` | fn | crates/interface/src/region/melyth_region_data_blocks.rs |
 | `data_block_operator_request` | fn | crates/interface/src/region/melyth_region_data_blocks.rs |
@@ -6947,7 +6954,6 @@ Melyth interface: 38 modules as one library
 | `ShownTexture` | struct | crates/interface/src/region/melyth_region_texture_users.rs |
 | `add_texture_users` | fn | crates/interface/src/region/melyth_region_texture_users.rs |
 | `paint_mode_of` | fn | crates/interface/src/region/melyth_region_widgets.rs |
-| `active_brush_of` | fn | crates/interface/src/region/melyth_region_widgets.rs |
 | `add_widget_content` | fn | crates/interface/src/region/melyth_region_widgets.rs |
 | `ramp_stop_request` | fn | crates/interface/src/region/melyth_region_widgets.rs |
 | `area_drag_request` | fn | crates/interface/src/region/melyth_region_widgets.rs |

@@ -1,9 +1,7 @@
 use crate::panels::properties_content::{KeyframeDecorator, PropertiesContent};
-use melyth_action_values::document::part::id::PartId;
 use melyth_action_values::io::export::property::PropertyPath;
-use melyth_action_values::rigging::animated_owner::AnimatedOwner;
+use melyth_engine_session::object_facts::ObjectFacts;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_action_values::rigging::key_state::KeyState;
 
@@ -27,17 +25,11 @@ fn read_key_states(engine: &EngineSnapshot, path: &str) -> Option<Vec<KeyState>>
     engine.property_key_states(&path)
 }
 
-pub fn add_decorators(engine: &EngineSnapshot, part: Option<PartId>, content: &mut PropertiesContent) {
-    let Some(part) = part else { return };
-    if engine.project().anim_data_of(AnimatedOwner::Object(part)).is_none() {
-        return;
-    }
-    let Some(name) = engine.project().parts().by_id(part).map(|found| found.name.clone()) else {
-        return;
-    };
+pub fn add_decorators(engine: &EngineSnapshot, object: Option<&ObjectFacts>, content: &mut PropertiesContent) {
+    let Some(object) = object.filter(|found| found.is_animated) else { return };
 
     for identifier in DECORATED_TRANSFORMS {
-        let path = format!("objects[\"{}\"].{identifier}", quoted(&name));
+        let path = format!("objects[\"{}\"].{identifier}", quoted(&object.name));
         let Some(states) = read_key_states(engine, &path) else { continue };
 
         for (element, state) in states.into_iter().enumerate() {
