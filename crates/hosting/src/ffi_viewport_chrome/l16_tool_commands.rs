@@ -11,22 +11,7 @@ use melyth_interface::viewport_chrome::chrome_command::{ChromeCommand, GesturePh
 use melyth_interface::viewport_chrome::viewport_chrome_region::ViewportChromeRegion;
 use melyth_actions::operator_ids::Action;
 use melyth_operators::animation_panel_host::animation_panel_rows;
-use melyth_operators::effort_dial_steps::{effort_action_name_of_active, effort_step_action};
-use melyth_operators::l16_animation_row_values::{
-    active_is_armature, gait_path_name_of, has_ghost_subject, project_action_names, recorded_motion_names,
-};
-use melyth_operators::l16_physics_row_values::{active_interference_of, spring_chain_weight_of};
-use melyth_operators::lasting_part_constraints::lasting_constraint_pairs;
-use melyth_operators::loft_exponent_steps::loft_of_active_part;
-use melyth_operators::pose_from_frame_application::pose_frame_depths_and_flips;
-use melyth_operators::rule_based_scatter::scatter_object_count_of;
-use melyth_operators::select_core::l16_ui_tools::outline_match_brush::can_match_to_outlines;
-use melyth_operators::session_preset_core::build_from_photos::traceable_part_of;
-use melyth_operators::session_preset_core::frame_pins::{can_pin_another, frame_pins_of};
-use melyth_operators::session_preset_core::l16_reference_parts::parts_list_preset_of;
-use melyth_operators::session_preset_core::l16_workflows::recipe_of_object;
-use melyth_operators::sun_rig_application::scene_two_suns_warning;
-use melyth_operators::surface_check_markers::surface_settings_of_active_part;
+use melyth_operators::effort_dial_steps::effort_step_action;
 use melyth_screen::l16_ui_tools_intents::{
     drawn_pose_frame_points, place_pose_frame_joint, pose_frame_joint_under, select_l16_viewport_tool,
     show_solved_pose_frame, show_two_suns_warning,
@@ -49,7 +34,6 @@ use crate::ffi_viewport_chrome::tool_row_actions::{
     SURFACE_THRESHOLD_HIGHEST_MM, SURFACE_THRESHOLD_LOWEST_MM, SURFACE_THRESHOLD_STEP_MM, animation_check_action,
     loft_step_action,
 };
-use melyth_operators::view_tools::backdrop::is_backdrop;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 
 const JOINT_GRAB_RADIUS_POINTS: f32 = 10.0;
@@ -91,7 +75,7 @@ pub fn is_l16_tool_command(command: &ChromeCommand) -> bool {
     )
 }
 
-fn reference_guide(melyth: &MelythEngine) -> melyth_screen_values::l16_ui_tools::ReferenceGuide {
+fn reference_guide(melyth: &MelythEngine, part: Option<PartId>) -> melyth_screen_values::l16_ui_tools::ReferenceGuide {
     use melyth_action_values::document::reference::ViewKind;
     use melyth_action_values::io::export::custom_property::CustomValue;
     use melyth_screen_values::l16_ui_tools::ReferenceGuide;
@@ -102,7 +86,6 @@ fn reference_guide(melyth: &MelythEngine) -> melyth_screen_values::l16_ui_tools:
     let front = references.iter().find(|reference| reference.view == ViewKind::Front);
     let side = references.iter().find(|reference| reference.view.is_side());
     let pair = [front, side];
-    let part = traceable_part_of(project);
     let missing = pair.into_iter().flatten().find(|reference| {
         part.and_then(|id| project.outline_of(id, reference.id))
             .is_none_or(|outline| !outline.closed || outline.points.len() < 3)
@@ -146,19 +129,17 @@ pub fn refreshed_l16_view(
     state.view.client_changes_review = melyth.engine.client_changes_review();
 
     if readers_changed {
-        let warning = scene_two_suns_warning(snapshot.as_ref());
+        let facts = melyth.engine.tool_strip_facts();
+        let warning = facts.two_suns.map(|found| (found.first, found.second, found.angle_radians));
 
-        show_two_suns_warning(&mut state.view, warning.map(|found| (found.first, found.second, found.angle_radians)));
-    }
-
-    if readers_changed {
+        show_two_suns_warning(&mut state.view, warning);
         state.view.motion_clips = melyth.engine.motion_clip_rows();
         state.view.animation_rows = animation_panel_rows(snapshot.as_ref());
-        state.view.effort_action_name = effort_action_name_of_active(snapshot.as_ref());
-        state.view.form_action_names = project_action_names(snapshot.as_ref());
-        state.view.recorded_motion_names = recorded_motion_names(snapshot.as_ref());
+        state.view.effort_action_name = melyth.engine.active_action_name();
+        state.view.form_action_names = facts.action_names;
+        state.view.recorded_motion_names = facts.recorded_motion_names;
         state.view.build_history = melyth.engine.latest_build_history_rows();
-        state.lasting_constraint_pairs = lasting_constraint_pairs(&snapshot.project);
+        state.lasting_constraint_pairs = facts.lasting_constraint_pairs;
         refresh_pattern_editor(melyth, state);
 
         let project = &snapshot.project;
@@ -173,7 +154,7 @@ pub fn refreshed_l16_view(
                 .active_scene()
                 .and_then(|scene| scene.camera)
                 .is_some_and(|camera| !selection.selected.contains(&camera));
-        state.view.active_backdrop = active.and_then(|id| project.part(id)).map(is_backdrop);
+        state.view.active_backdrop = facts.active_is_backdrop;
         state.view.active_mesh_in_object_mode =
             active.is_some_and(|id| project.mesh_of(id).is_some() && !project.editing_parts().contains(&id));
         state.view.active_has_rigid_body = state.view.active_mesh_in_object_mode
@@ -189,29 +170,25 @@ pub fn refreshed_l16_view(
             .and_then(|keys| keys.keys.get(keys.active))
             .map(|key| key.blend == ShapeKeyBlend::Rigid);
 
-        state.view.active_has_recipe = active.is_some_and(|id| recipe_of_object(project, id).is_some());
+        state.view.active_has_recipe = facts.active_has_recipe;
         state.view.constraint_pair_ready = state.view.in_object_mode
             && selection.selected.len() == 2
             && active.is_some_and(|id| selection.selected.contains(&id));
 
-        let scene_camera = project.active_scene().and_then(|scene| scene.camera);
-
-        state.view.frame_pin_count = scene_camera.map_or(0, |camera| frame_pins_of(project, camera).len());
-        state.view.can_pin_active_in_frame = scene_camera
-            .is_some_and(|camera| active.is_some_and(|id| id != camera) && can_pin_another(project, camera));
+        state.view.frame_pin_count = facts.frame_pin_count;
+        state.view.can_pin_active_in_frame = facts.can_pin_active_in_frame;
         state.view.active_bone_name = active
             .and_then(|id| project.armature_of(id))
             .and_then(|armature| armature.active_bone.and_then(|index| armature.bones.get(index as usize)))
             .map(|bone| bone.name.clone());
-        state.view.active_parts_list_preset =
-            active.and_then(|id| parts_list_preset_of(project, id)).map(str::to_owned);
-        state.view.has_ghost_subject = has_ghost_subject(snapshot.as_ref());
+        state.view.active_parts_list_preset = facts.active_parts_list_preset;
+        state.view.has_ghost_subject = facts.has_ghost_subject;
 
         let preferences = snapshot.preferences.suggestion_preferences;
 
         state.view.suggestion_limit =
             if preferences.suggest_next_steps { preferences.most_offered as usize } else { 0 };
-        state.view.guide = Some(reference_guide(melyth));
+        state.view.guide = Some(reference_guide(melyth, facts.traceable_part));
         state.view.selected_mesh_names = if state.view.active_mesh_in_object_mode
             && selection.selected.iter().all(|&part| project.mesh_of(part).is_some())
         {
@@ -219,15 +196,18 @@ pub fn refreshed_l16_view(
         } else {
             Vec::new()
         };
-        state.view.active_is_armature = active_is_armature(snapshot.as_ref());
-        state.view.gait_path_name = gait_path_name_of(snapshot.as_ref());
-        state.view.active_interference = active_interference_of(snapshot.as_ref());
-        state.view.spring_chain_weight = spring_chain_weight_of(snapshot.as_ref());
-        state.view.scatter_object_count = scatter_object_count_of(snapshot.as_ref());
-        state.view.can_match_to_outlines = active.is_some_and(|part| can_match_to_outlines(snapshot.as_ref(), part));
-        (state.view.surface_threshold_mm, state.view.surface_check_asymmetry) =
-            surface_settings_of_active_part(snapshot.as_ref());
-        state.view.loft_exponent = loft_of_active_part(snapshot.as_ref()).map(|(_, loft)| loft.exponent);
+        state.view.active_is_armature = facts.active_is_armature;
+        state.view.gait_path_name = facts.gait_path_name;
+        state.view.active_interference = facts.active_interference;
+        state.view.spring_chain_weight = facts.spring_chain_weight;
+        state.view.scatter_object_count = facts.scatter_object_count;
+        state.view.can_match_to_outlines = facts.can_match_to_outlines;
+
+        let surface_check = melyth.engine.surface_check_choice();
+
+        state.view.surface_threshold_mm = surface_check.threshold_millimetres;
+        state.view.surface_check_asymmetry = surface_check.checks_asymmetry;
+        state.view.loft_exponent = melyth.engine.active_loft().map(|(_, loft)| loft.exponent);
 
         let selected_is_gone = state
             .view
@@ -476,7 +456,7 @@ pub fn applied_l16_tool_command(
             applied
         }
         ChromeCommand::StepSurfaceThreshold { up } => {
-            let (current, _) = surface_settings_of_active_part(melyth.engine.published_snapshot().as_ref());
+            let current = melyth.engine.surface_check_choice().threshold_millimetres;
             let step = if *up { SURFACE_THRESHOLD_STEP_MM } else { -SURFACE_THRESHOLD_STEP_MM };
             let wanted = (current + step).clamp(SURFACE_THRESHOLD_LOWEST_MM, SURFACE_THRESHOLD_HIGHEST_MM);
             let applied = apply_chrome_action(melyth, surface_check_action(Some(wanted), None));
@@ -486,7 +466,7 @@ pub fn applied_l16_tool_command(
             applied
         }
         ChromeCommand::ToggleSurfaceAsymmetry => {
-            let (_, checked) = surface_settings_of_active_part(melyth.engine.published_snapshot().as_ref());
+            let checked = melyth.engine.surface_check_choice().checks_asymmetry;
             let applied = apply_chrome_action(melyth, surface_check_action(None, Some(!checked)));
 
             refresh_surface_markers(melyth, state);
@@ -499,14 +479,11 @@ pub fn applied_l16_tool_command(
             false
         }
         ChromeCommand::StepLoftExponent { up } => {
-            let Some((part, loft)) = loft_of_active_part(melyth.engine.published_snapshot().as_ref()) else {
-                return false;
-            };
+            let Some((part, loft)) = melyth.engine.active_loft() else { return false };
 
             let applied = apply_chrome_action(melyth, loft_step_action(part, loft, *up));
 
-            state.view.loft_exponent =
-                loft_of_active_part(melyth.engine.published_snapshot().as_ref()).map(|(_, loft)| loft.exponent);
+            state.view.loft_exponent = melyth.engine.active_loft().map(|(_, loft)| loft.exponent);
 
             applied
         }
@@ -549,7 +526,7 @@ pub fn applied_l16_tool_command(
                 let snapshot = melyth.engine.published_snapshot();
 
                 state.view.animation_rows = animation_panel_rows(snapshot.as_ref());
-                state.view.effort_action_name = effort_action_name_of_active(snapshot.as_ref());
+                state.view.effort_action_name = melyth.engine.active_action_name();
             }
 
             false
@@ -604,9 +581,7 @@ pub fn applied_l16_tool_command(
             applied
         }
         ChromeCommand::StepEffortDial { dial, up } => {
-            let Some(action_name) = effort_action_name_of_active(melyth.engine.published_snapshot().as_ref()) else {
-                return false;
-            };
+            let Some(action_name) = melyth.engine.active_action_name() else { return false };
 
             apply_chrome_action(melyth, effort_step_action(&action_name, *dial, *up))
         }
@@ -666,8 +641,8 @@ fn solved_drawn_pose(melyth: &mut MelythEngine, state: &mut L16ToolsHostState, f
         }),
     );
 
-    if applied && let Some((depth_signs, flipped_joints)) = pose_frame_depths_and_flips(melyth.engine.published_snapshot().as_ref()) {
-        show_solved_pose_frame(&mut state.view, &depth_signs, &flipped_joints);
+    if applied && let Some(solved) = melyth.engine.solved_pose_frame() {
+        show_solved_pose_frame(&mut state.view, &solved.depth_signs, &solved.flipped_joints);
     }
 
     applied
