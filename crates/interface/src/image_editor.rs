@@ -1,5 +1,6 @@
 #[macro_use]
 mod shown_choice;
+pub mod armed_image_box;
 pub mod canvas_gestures;
 mod canvas_layout;
 mod canvas_overlays;

@@ -1,4 +1,5 @@
 use crate::panels::header_menu::HeaderMenu;
+use melyth_action_values::animation_core_values::animation_channels::CurveRef;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface_draw::cache_strips::cache_strip::{CacheDisplaySettings, CacheStrip};
 use melyth_interface_draw::layout_tree::ChoiceOption;
@@ -272,6 +273,7 @@ impl CurveKeyPoint {
 pub struct CurveLine {
     pub key: String,
     pub name: String,
+    pub reference: Option<CurveRef>,
     pub colour: Option<Rgba>,
     pub selected: bool,
     pub locked: bool,
@@ -491,6 +493,7 @@ mod tests {
         CurveLine {
             key: String::new(),
             name: String::new(),
+            reference: None,
             colour: None,
             selected: false,
             locked: false,

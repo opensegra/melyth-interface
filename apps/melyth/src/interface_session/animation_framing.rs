@@ -1,4 +1,5 @@
 use super::*;
+use melyth_action_values::operator_connection::choice_words::ChoiceWord;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_hosting::ffi_editor_snapshots::melyth_animation_editors_commands::apply_animation_editors_property;
 use melyth_interface::animation_editors::animation_editor_paths::CURSOR_VALUE;
@@ -19,6 +20,27 @@ impl InterfaceSession {
         }
 
         Some(framed)
+    }
+
+    pub(super) fn ran_graph_local_view(&mut self, operation: &PressedOperation) -> Option<bool> {
+        let PressedOperation::Operator { operator: OperatorId::GRAPH_LOCAL_VIEW, choice } = operation else {
+            return None;
+        };
+
+        let area_id = operator_area_of_screen(&self.entry.screen)?;
+        let area = self.entry.screen.area_mut(area_id)?;
+        let region = area.typed_region_mut::<AnimationEditorsRegion>()?;
+
+        if !region.toggle_local_view(!choice.names(ChoiceWord::NoFrameSelected)) {
+            return Some(false);
+        }
+
+        area.region_mut().forget_painting();
+        self.entry.screen.forget_area_values(area_id);
+        self.entry.screen.ask_area(area_id);
+        self.refreshed_areas();
+
+        Some(true)
     }
 
     pub(super) fn ran_file_framing(&mut self, operation: &PressedOperation) -> Option<bool> {

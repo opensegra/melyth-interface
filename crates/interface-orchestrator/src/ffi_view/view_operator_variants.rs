@@ -4,6 +4,11 @@ use melyth_action_values::operator_connection::choice_words::ChoiceWord;
 use melyth_actions::render_gpu_core::axis_view::AxisView;
 use melyth_actions::render_gpu_core::camera::orbit_camera_startup::{OrbitTurn, ScreenTurn};
 use melyth_actions::render_gpu_core_shading_pipelines::ShadingKind;
+use melyth_engine_session::view_gizmo_settings::ViewGizmos;
+
+const TRANSLATE_GIZMO: &str = "translate";
+const ROTATE_GIZMO: &str = "rotate";
+const SCALE_GIZMO: &str = "scale";
 
 pub fn axis_named(choice: &OperatorChoice) -> Option<AxisView> {
     if choice.is_empty() {
@@ -66,9 +71,38 @@ pub fn shading_kind_named(choice: &OperatorChoice) -> Option<ShadingKind> {
     }
 }
 
+pub fn chosen_object_gizmos(choice: &OperatorChoice, shown: ViewGizmos, extends: bool) -> ViewGizmos {
+    let chosen = choice.text();
+    let names = |wanted: &str| chosen.split(['.', '_']).any(|word| word == wanted);
+    let keeps = extends || choice.names(ChoiceWord::Extend);
+
+    ViewGizmos {
+        shown: true,
+        object_translate: names(TRANSLATE_GIZMO) || (keeps && shown.object_translate),
+        object_rotate: names(ROTATE_GIZMO) || (keeps && shown.object_rotate),
+        object_scale: names(SCALE_GIZMO) || (keeps && shown.object_scale),
+        ..shown
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_gizmo_choice_shows_only_the_named_gizmos_unless_it_extends() {
+        let shown = ViewGizmos { shown: false, object_rotate: true, ..ViewGizmos::default() };
+        let modes = |choice: &str, extends| {
+            let chosen = chosen_object_gizmos(&OperatorChoice::parse_choice(choice), shown, extends);
+
+            (chosen.shown, chosen.object_translate, chosen.object_rotate, chosen.object_scale)
+        };
+
+        assert_eq!(modes("translate", false), (true, true, false, false));
+        assert_eq!(modes("scale", true), (true, false, true, true));
+        assert_eq!(modes("extend.translate", false), (true, true, true, false));
+        assert_eq!(modes("scale_translate_rotate", false), (true, true, true, true));
+    }
 
     #[test]
     fn a_shading_toggle_variant_names_the_reference_draw_type() {

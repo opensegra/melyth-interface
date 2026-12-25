@@ -1,11 +1,14 @@
 use melyth_action_values::operator_connection::OperatorId;
+use melyth_action_values::operator_connection::choice::OperatorChoice;
 use melyth_action_values::operator_connection::choice_words::ChoiceWord;
 
 use super::InterfaceScreen;
 use crate::hit_path::pressed_operation::PressedOperation;
+use crate::layout::region_frame::RegionType;
 use crate::screen::area_tree_edits::HALF_SPLIT_FRACTION;
 use crate::screen::screen_area::ScreenArea;
 use crate::screen::screen_area_tree::SplitDirection;
+use crate::screen::screen_place::ScreenPlace;
 
 impl InterfaceScreen {
     pub fn ran_area_tree_operation(&mut self, area_id: i64, operation: &PressedOperation) -> Option<bool> {
@@ -27,6 +30,10 @@ impl InterfaceScreen {
 
         if *operator == OperatorId::SCREEN_HEADER_TOGGLE_MENUS {
             return Some(self.area_mut(area_id).is_some_and(ScreenArea::toggle_header_menus));
+        }
+
+        if *operator == OperatorId::SCREEN_REGION_TOGGLE {
+            return Some(self.toggle_named_region(area_id, choice));
         }
 
         let focus_mode_on = self.is_focus_mode();
@@ -60,6 +67,19 @@ impl InterfaceScreen {
 
         Some(changed)
     }
+
+    fn toggle_named_region(&mut self, area_id: i64, choice: &OperatorChoice) -> bool {
+        if !choice.is_empty() {
+            let named = RegionType::of_reference_name(&choice.text().to_uppercase());
+
+            return named.is_some_and(|region| self.toggle_area_region(area_id, region));
+        }
+
+        match self.pointer_place() {
+            ScreenPlace::Region { area, region } => self.toggle_area_region(area, region),
+            _ => false,
+        }
+    }
 }
 
 #[cfg(test)]
@@ -69,6 +89,7 @@ mod tests {
     use melyth_action_values::operator_connection::choice_words::ChoiceWord;
 
     use crate::hit_path::pressed_operation::PressedOperation;
+    use crate::layout::region_frame::RegionType;
     use crate::screen::interface_screen::InterfaceScreen;
     use crate::screen::screen_area_tree::{ScreenAreaTree, ScreenEditor, SplitDirection};
 
@@ -103,6 +124,23 @@ mod tests {
         assert_eq!(screen.ran_area_tree_operation(1, &split), Some(true));
         assert_eq!(area_count(&screen), 3);
         assert_eq!(screen.shown_screen().map(|state| state.areas().len()), Some(3));
+    }
+
+    #[test]
+    fn a_region_toggle_hides_and_shows_the_region_it_names() {
+        let mut screen = shown_screen();
+        let toggle = |region: &str| {
+            PressedOperation::of_choice(OperatorId::SCREEN_REGION_TOGGLE, OperatorChoice::parse_choice(region))
+        };
+        let tools_shown =
+            |screen: &InterfaceScreen| screen.shown_area(1).map(|area| area.is_region_shown(RegionType::Tools));
+        let before = tools_shown(&screen);
+
+        assert_eq!(screen.ran_area_tree_operation(1, &toggle("tools")), Some(true));
+        assert_ne!(tools_shown(&screen), before);
+        assert_eq!(screen.ran_area_tree_operation(1, &toggle("tools")), Some(true));
+        assert_eq!(tools_shown(&screen), before);
+        assert_eq!(screen.ran_area_tree_operation(1, &toggle("sideways")), Some(false));
     }
 
     #[test]

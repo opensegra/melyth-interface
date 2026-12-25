@@ -86,6 +86,7 @@ pub const LINEAR_INTERPOLATION: Rgba = rgba_of_hex(0x94e5_75cc);
 pub const OTHER_INTERPOLATION: Rgba = rgba_of_hex(0x5dba_beb3);
 
 pub const CURVE_DEFAULT: Rgba = rgba_of_hex(0xb3b3_b3ff);
+pub const LOCAL_VIEW_TEXT: Rgba = rgba_of_hex(0xffff_ffff);
 pub const CURSOR_LINE: Rgba = rgba_of_hex(0x4772_b3ff);
 pub const VERTEX: Rgba = rgba_of_hex(0x0000_00ff);
 pub const VERTEX_SELECTED: Rgba = rgba_of_hex(0xff85_00ff);
