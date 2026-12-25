@@ -7,7 +7,7 @@ use melyth_foundation::names::variant_names::variant_name;
 use crate::panels::active_part_panel_context::{
     ActivePartPanelFacts, PanelObjectKind, ScenePanelFacts,
 };
-use melyth_operators::properties_data_core::itasc_panel_state::ItascPanelState;
+use crate::panels::itasc_panel_state::ItascPanelState;
 use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;

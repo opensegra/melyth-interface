@@ -3,7 +3,7 @@ use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
-use melyth_operators::properties_data_core::itasc_panel_state::ItascPanelState;
+use crate::panels::itasc_panel_state::ItascPanelState;
 
 #[derive(
     Clone,
