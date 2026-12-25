@@ -161,6 +161,7 @@ pub struct PropertiesContent {
     pub row_roots: Vec<(String, String)>,
     pub bare_paths: Vec<(String, String)>,
     pub data_block_names: Vec<(String, String)>,
+    pub animated_owners: Vec<(String, String)>,
     pub modifiers: Vec<StackEntry>,
     pub physics: Vec<PhysicsCard>,
     pub physics_buttons: Vec<PhysicsEnableButton>,
@@ -213,6 +214,10 @@ impl PropertiesContent {
 
     pub fn data_block_name_of(&self, family: &str) -> Option<&str> {
         self.data_block_names.iter().find(|(key, _)| key == family).map(|(_, path)| path.as_str())
+    }
+
+    pub fn animated_owner_of(&self, subject: &str) -> Option<&str> {
+        self.animated_owners.iter().find(|(key, _)| key == subject).map(|(_, owner)| owner.as_str())
     }
 
     pub fn panel_root_of(&self, panel_id: &str) -> Option<&str> {

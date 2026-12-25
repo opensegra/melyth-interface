@@ -13153,3 +13153,22 @@ Set Active Clip also changes the render size, which choosing a shown clip must n
 retiming, thumbnails and waveforms, and the gizmo rows wait for the engine (#3149).
 
 **Proved by** the unit tests of `media_area_settings.rs`, `media_popover_region.rs`, `melyth_media_editors_clip_content.rs`, `sequencer_layout.rs` and `media_header_rows_tests.rs`: written, not yet run.
+
+## D-22456 · An Animation panel picks, names and unlinks the action of its data-block
+
+**Where:** `crates/interface/src/panels/action_template.rs`, `crates/interface/src/region/animated_action_rows.rs`, `crates/interface/data/interface/panels/data_block_shapes.tsv`
+
+2026-12-25. The Animation panels of seventeen Properties tabs showed a disabled Action row. The row is now the data-block template: browse,
+name, fake user, New (a copy when an action is assigned) and unlink. Under an assigned action a second row holds its slot.
+
+One tab can show several actions: a mesh and its shape keys, or a texture and the object that uses it. Each row therefore carries its owner
+in its path and in its button, `action.object.5`, and a press needs nothing else to know what it edits. The name and the fake user belong to
+the action, not to the owner, so their paths name the action.
+
+The record keeps one row for a template that a panel draws twice. The missing second rows, Shape Keys and Texture, were added from the
+reference's source. Shader node trees, particle settings and Grease Pencil data are not animated owners in the engine yet, and a slot cannot be
+chosen from the list; those rows stay disabled (#3151).
+
+The Scene tab's audio settings, active clip and Update Animation Cache, and the Node editor's Save Viewer Image and Reset Backdrop, work too.
+
+**Proved by** the unit tests of `action_template.rs` and `animated_action_rows.rs`: written, not yet run.

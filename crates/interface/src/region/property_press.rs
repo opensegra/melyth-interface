@@ -5,6 +5,7 @@ use melyth_actions::operator_ids::Action;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 
+use crate::region::animated_action_rows::action_row_request;
 use crate::region::annotation_rows::annotation_request;
 use crate::region::clip_editor_rows::clip_editor_request;
 use crate::region::collection_exporter_rows::exporter_request;
@@ -37,6 +38,7 @@ pub fn property_action_of(
         .or_else(|| custom_property_request(engine, path, shown, gesture))
         .or_else(|| parse_widget_property_request(path, shown, gesture))
         .or_else(|| node_view_request(engine, engine.active_part(), path, shown, gesture))
+        .or_else(|| action_row_request(path, shown))
         .or_else(|| data_block_browse_request(path, shown))
         .or_else(|| text_editor_request(path, shown))
         .or_else(|| clip_editor_request(path, shown));

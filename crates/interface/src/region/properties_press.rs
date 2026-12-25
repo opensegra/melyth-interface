@@ -21,6 +21,7 @@ use crate::panels::modifier_widget_keys::{
 };
 use crate::panels::properties_content::StackKind;
 use crate::panels::stack_operator::{StackOperator, StackVerb};
+use crate::region::animated_action_rows::action_row_operator_request;
 use crate::region::custom_property_reading::custom_property_operator_request;
 use crate::region::live_property_reading::parse_engine_path;
 use crate::region::melyth_region_data_blocks::data_block_operator_request;
@@ -70,7 +71,9 @@ fn press_action_of(
         PressedOperation::Modifier(command) => modifier_command_request(engine, editor, command),
         PressedOperation::RampStop { ramp, edit } => ramp_stop_request(editor.content(), ramp, *edit),
         PressedOperation::AreaDrag(drag) => area_drag_request(editor.content(), drag),
-        PressedOperation::Template { .. } => data_block_operator_request(operation),
+        PressedOperation::Template { .. } => {
+            action_row_operator_request(operation).or_else(|| data_block_operator_request(operation))
+        }
         PressedOperation::UnsetProperty { path } => {
             let path = parse_engine_path(path).ok()?;
 

@@ -57,7 +57,8 @@ panel	world	WORLD_PT_viewport_display	Viewport Display		1	0
 node	body	0			property	property.color	World.color	Color	number	0.051|0.051|0.051	
 panel	world	WORLD_PT_animation	Animation		1	0		
 node	body	0			label	World
-node	body	0			operator	template.action	Action		#642
+node	body	0			operator	template.action	Action		
 node	body	0			label	Shader Node Tree
+node	body	0			operator	template.action.node_tree	Action		#3151
 panel	world	WORLD_PT_custom_props	Custom Properties		1	0		
 node	body	0			operator	wm.properties_add.world	New		

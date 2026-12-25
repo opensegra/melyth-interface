@@ -5,6 +5,7 @@ use melyth_interface::data_browsers::collection_exporter_content::add_collection
 use melyth_interface::panels::active_part_panel_context::{active_part_panel_states, scene_panel_states};
 use melyth_interface::panels::panel_state_context::PanelStateContext;
 use melyth_interface::panels::properties_content::PropertiesContent;
+use melyth_interface::region::animated_action_rows::add_action_rows;
 use melyth_interface::region::custom_property_owners::shown_property_owners;
 use melyth_interface::region::custom_property_reading::custom_properties_content;
 use melyth_interface::region::melyth_region_content::{
@@ -131,10 +132,12 @@ pub fn properties_content_of(
     content.add_lists(engine_lists);
     add_strip_tab_content(engine, &mut content);
     add_strip_modifier_content(engine, &mut content);
-    content.custom_properties = custom_properties_content(
-        engine,
-        shown_property_owners(engine, (part, object.as_ref()), scene.as_ref(), texture.as_ref().map(|shown| shown.id)),
-    );
+
+    let owners =
+        shown_property_owners(engine, (part, object.as_ref()), scene.as_ref(), texture.as_ref().map(|shown| shown.id));
+
+    add_action_rows(engine, &owners, &mut content);
+    content.custom_properties = custom_properties_content(engine, owners);
 
     content
 }

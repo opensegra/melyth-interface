@@ -103,8 +103,9 @@ node	body	0			property	property.metallic	Material.metallic	Metallic	number	0.000
 node	body	0			property	property.roughness	Material.roughness	Roughness	number	0.500	
 panel	material	MATERIAL_PT_animation	Animation		1	0	3fffffc000000000000000001ffffffff	
 node	body	0			label	Material
-node	body	0			operator	template.action	Action		#642
+node	body	0			operator	template.action	Action		
 node	body	0			label	Shader Node Tree
+node	body	0			operator	template.action.node_tree	Action		#3151
 panel	material	MATERIAL_PT_custom_props	Custom Properties		1	0	3fffffc000000000000000001ffffffff	
 node	body	0			operator	wm.properties_add.material	New		
 panel	material	MESH_PT_gltf2_mesh_variants	glTF Material Variants		0	0	when context.object && Object.type == "MESH" && AddonPreferences.KHR_materials_variants_ui && #Object.material_slots > 0	
@@ -180,4 +181,5 @@ node	body	0			property	property.texture_clamp	MaterialGPencilStyle.texture_clamp
 panel	material.grease_pencil	MATERIAL_PT_gpencil_settings	Settings		1	0		
 node	body	0			property	property.pass_index	MaterialGPencilStyle.pass_index	Pass Index	number	0	
 panel	material.grease_pencil	MATERIAL_PT_gpencil_animation	Animation		1	0		
+node	body	0			operator	template.action	Action		
 panel	material.grease_pencil	MATERIAL_PT_gpencil_custom_props	Custom Properties		1	0		
