@@ -1,6 +1,6 @@
 # Melyth interface
 
-The app and interface of Melyth, a 3D application for macOS written in Rust. This repository holds the windows, editors, panels, menus and tools you see and use. Melyth is in active development, and there is no download yet.
+Melyth is a 3D suite for macOS, written in Rust on its own architecture. This repository holds its app and interface: the windows, editors, panels, menus and tools you see and use. Melyth is in active development, and there is no download yet.
 
 Website: [melyth.opensegra.com](https://melyth.opensegra.com)
 
@@ -27,13 +27,16 @@ cargo test -j 2 -p <crate> --test <program> <filter>
 | `crates/hosting` | Connects the interface to the engine |
 | `crates/control` | Control from outside the app |
 | `tools` | Measuring and picture tools |
-| `handbook` | The decisions behind the code, and the map of names |
+| `handbook` | The decisions behind the code |
 
-The interface never changes a project itself. It sends typed actions to the engine and reads snapshots back.
+## Architecture
 
-## Names
-
-`handbook/names/name-map.tsv` maps the names used in other 3D software to Melyth's names.
+- **The engine is the server.** The interface never changes a project itself. It sends typed actions to the engine and reads snapshots back.
+- **One tree per window.** Every window, area, panel and control is a node that stays in place between frames. When something changes, only the nodes that read it are updated.
+- **Panels are tables.** Panels and menus are loaded from tables and drawn by a small set of shared components.
+- **Only what changed is redrawn.** Each window keeps its drawing on the graphics card and repaints the damaged part.
+- **Editors are separate parts.** Each editor prepares its picture on its own worker and can restart alone.
+- **Speed is tested.** The limits are 1 ms for an interaction, 2 ms to draw a window and 130 MB of memory at the peak.
 
 ## Business model
 
