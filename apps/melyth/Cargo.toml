@@ -68,6 +68,7 @@ melyth-interface-draw.workspace = true
 melyth-interface.workspace = true
 melyth-render.workspace = true
 melyth-render-core.workspace = true
+melyth-operators.workspace = true
 melyth-session.workspace = true
 base64 = { workspace = true }
 serde = { workspace = true }

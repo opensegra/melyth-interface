@@ -1111,6 +1111,7 @@ dependencies = [
  "melyth-interface-draw",
  "melyth-interface-orchestrator",
  "melyth-io-core",
+ "melyth-operators",
  "melyth-render",
  "melyth-render-core",
  "melyth-screen",

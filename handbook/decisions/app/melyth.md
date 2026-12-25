@@ -12575,3 +12575,17 @@ places it, and takes the clip's display aspect.
 A zoom outside 0.1 to 4 is refused when it would hide the picture or show less than one pixel. Frame Selected bounds the
 selected tracks' markers. In mask mode it does nothing yet, because the canvas holds no mask points. Lock to Selection does
 not move the view yet. A mouse wheel pans as it does in the Image editor, since the event does not say which device sent it.
+
+## D-22420 · Frame Selected, the cursor snap, editor windows and workspace rows run in the interface
+**Where:** apps/melyth/src/interface_session/animation_framing.rs, apps/melyth/src/interface_session/workspace_rows.rs, crates/interface/src/screen/interface_screen/window_opening.rs, crates/hosting/src/ffi_screen/melyth_screen_app_operators.rs
+
+2026-12-25. These rows had no owner. The cursor snap sets the area's own cursor value to the average of the selected keys of
+shown curves, and leaves the frame alone. Frame Selected in the File and Asset Browsers scrolls to the last and then the first
+selected entry, the active one included. Manage Unused Data and Show Drivers Editor ask for a window of 800 by 600 points with
+a title of its own. Load Factory Preferences resets the preferences and keeps the project.
+
+Delete Other Workspaces is one engine delete per workspace. The entered workspace goes last, so the engine enters the kept one
+once and never steps through the others. Previous and Next Workspace skip deleted workspaces.
+
+The Drivers window does not open its Drivers tab or pick the curve of the hovered value yet. Revert to Saved Preferences does
+nothing yet, because no preferences file is written.

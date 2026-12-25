@@ -10,6 +10,9 @@ use crate::popup::popup_geometry::{PopupPlacement, SpecRect};
 use crate::popup::popup_spec::{PopupContent, PopupSpec};
 use crate::viewport_chrome::chrome_press::menu_rows_scale_y;
 use crate::window_bars::workspace_operation::WorkspaceOperation;
+use melyth_action_values::operator_connection::OperatorId;
+use melyth_action_values::operator_connection::choice::{ChoicePart, OperatorChoice};
+use melyth_action_values::operator_connection::choice_words::ChoiceWord;
 use melyth_actions::operator_names::app_shell_operators::{app_shell_operator_words, arrival_of};
 use melyth_interface_draw::layout_tree::ChoiceOption;
 use melyth_interface_draw::point_rect::PointRect;
@@ -135,19 +138,36 @@ pub fn rows_of_recorded_menu(menu: &str) -> Vec<MenuRow> {
 
 fn workspace_context_rows(workspace_id: &str) -> Vec<MenuRow> {
     let workspace = || workspace_id.to_owned();
+    let on_tab = PressedOperation::Workspace;
+    let backwards = OperatorChoice::of_parts(vec![ChoicePart::Word(ChoiceWord::Prev)]);
+    let previous = PressedOperation::of_choice(OperatorId::SCREEN_WORKSPACE_CYCLE, backwards);
+    let next = PressedOperation::of_operator(OperatorId::SCREEN_WORKSPACE_CYCLE);
     let rows = [
-        (WorkspaceOperation::Duplicate { workspace: workspace() }, "Duplicate", "DUPLICATE", false),
-        (WorkspaceOperation::Delete { workspace: workspace() }, "Delete", "REMOVE", false),
-        (WorkspaceOperation::ReorderToFront { workspace: workspace() }, "Reorder to Front", "TRIA_LEFT_BAR", true),
-        (WorkspaceOperation::ReorderToBack { workspace: workspace() }, "Reorder to Back", "TRIA_RIGHT_BAR", false),
+        (on_tab(WorkspaceOperation::Duplicate { workspace: workspace() }), "Duplicate", Some("DUPLICATE"), false),
+        (on_tab(WorkspaceOperation::Delete { workspace: workspace() }), "Delete", Some("REMOVE"), false),
+        (
+            on_tab(WorkspaceOperation::ReorderToFront { workspace: workspace() }),
+            "Reorder to Front",
+            Some("TRIA_LEFT_BAR"),
+            true,
+        ),
+        (
+            on_tab(WorkspaceOperation::ReorderToBack { workspace: workspace() }),
+            "Reorder to Back",
+            Some("TRIA_RIGHT_BAR"),
+            false,
+        ),
+        (previous, "Previous Workspace", None, true),
+        (next, "Next Workspace", None, false),
+        (on_tab(WorkspaceOperation::DeleteOthers { workspace: workspace() }), "Delete Other Workspaces", None, true),
     ];
 
     rows.into_iter()
         .map(|(operation, label, icon, starts_group)| MenuRow {
-            key: operation.operator_id(),
-            operation: Some(ChoiceMenuOperation::Session(PressedOperation::Workspace(operation))),
+            key: operation.control_id(),
+            operation: Some(ChoiceMenuOperation::Session(operation)),
             label: label.to_owned(),
-            icon: Some(icon.to_owned()),
+            icon: icon.map(str::to_owned),
             enabled: true,
             starts_group,
             ..MenuRow::default()
@@ -380,9 +400,21 @@ mod tests {
         let rows = workspace_context_rows("Shading");
         let labels: Vec<&str> = rows.iter().map(|row| row.label.as_str()).collect();
 
-        assert_eq!(labels, ["Duplicate", "Delete", "Reorder to Front", "Reorder to Back"]);
+        assert_eq!(
+            labels,
+            [
+                "Duplicate",
+                "Delete",
+                "Reorder to Front",
+                "Reorder to Back",
+                "Previous Workspace",
+                "Next Workspace",
+                "Delete Other Workspaces"
+            ]
+        );
         assert!(rows.iter().all(|row| row.enabled && row.arrives.is_none()));
-        assert!(rows[2].starts_group);
+        assert!(rows[2].starts_group && rows[4].starts_group && rows[6].starts_group);
+        assert_eq!(rows[6].key, "workspace.delete_all_others:Shading");
         assert_eq!(
             rows[1].operation,
             Some(ChoiceMenuOperation::Session(PressedOperation::Workspace(WorkspaceOperation::Delete {

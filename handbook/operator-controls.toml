@@ -1584,3 +1584,38 @@ drawn_by = "crates/interface/src/media_editors/clip_view_navigation.rs"
 operator = "clip.view_zoom_ratio"
 control = "CLIP_VIEW_ZOOM_RATIO"
 drawn_by = "crates/interface/src/media_editors/clip_view_navigation.rs"
+
+[[control]]
+operator = "graph.snap_cursor_value"
+control = "GRAPH_SNAP_CURSOR_VALUE"
+drawn_by = "apps/melyth/src/interface_session/animation_framing.rs"
+
+[[control]]
+operator = "file.view_selected"
+control = "FILE_VIEW_SELECTED"
+drawn_by = "apps/melyth/src/interface_session/animation_framing.rs"
+
+[[control]]
+operator = "outliner.orphans_manage"
+control = "OUTLINER_ORPHANS_MANAGE"
+drawn_by = "crates/interface/src/screen/interface_screen/window_opening.rs"
+
+[[control]]
+operator = "screen.drivers_editor_show"
+control = "SCREEN_DRIVERS_EDITOR_SHOW"
+drawn_by = "crates/interface/src/screen/interface_screen/window_opening.rs"
+
+[[control]]
+operator = "wm.read_factory_userpref"
+control = "WM_READ_FACTORY_USERPREF"
+drawn_by = "apps/melyth/src/interface_session/project_files.rs"
+
+[[control]]
+operator = "workspace.delete_all_others"
+control = "WORKSPACE_DELETE_ALL_OTHERS"
+drawn_by = "crates/interface/src/window_bars/workspace_operation.rs"
+
+[[control]]
+operator = "screen.workspace_cycle"
+control = "SCREEN_WORKSPACE_CYCLE"
+drawn_by = "crates/interface/src/screen/melyth_screen_menus.rs"

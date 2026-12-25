@@ -131,3 +131,19 @@ fn new_starts_from_the_saved_startup_file() -> TestOutcome {
 
     Ok(())
 }
+
+#[test]
+fn factory_preferences_keep_the_open_project() -> TestOutcome {
+    let folder = WorkFolder::named("factory-preferences")?;
+    let Some(mut session) = opened_session(&folder)? else { return Ok(()) };
+
+    assert!(ran(&mut session, OperatorId::MESH_PRIMITIVE_CUBE_ADD, ""));
+
+    let objects = object_count(&mut session);
+
+    assert!(ran(&mut session, OperatorId::WM_READ_FACTORY_USERPREF, ""));
+    assert_eq!(object_count(&mut session), objects);
+    assert!(holds_unsaved_work(&mut session));
+
+    Ok(())
+}

@@ -9,6 +9,7 @@ use melyth_action_values::operator_connection::choice::OperatorChoice;
 use melyth_action_values::operator_connection::operator_call::{OperatorCall, OperatorOutcome};
 use melyth_action_values::operator_connection::operator_place::OperatorPlace;
 use melyth_action_values::rigging::part_selection::ClickSelect;
+use melyth_actions::interface::workspace_actions::WorkspaceAction;
 use melyth_actions::mesh::mesh_select_actions::mesh_select_action::MeshSelectAction;
 use melyth_actions::object::object_actions::object_action::ObjectAction;
 use melyth_actions::operator_ids::Action;
@@ -21,7 +22,10 @@ use melyth_interface::screen::melyth_screen_operator::OperatorEventOutcome;
 use melyth_interface::view_state::screen_entry::ScreenEntry;
 use melyth_interface::viewport_chrome::chrome_mode::ChromeMode;
 use melyth_interface::viewport_chrome::chrome_readings::chrome_mode_of;
+use melyth_interface::window_bars::workspace_operation::WorkspaceOperation;
 use melyth_interface_draw::point_rect::RegionPoint;
+use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_screen_values::workspace::workspace_shelf::WorkspaceShelf;
 
 pub fn record_bug_draft(melyth: &MelythEngine, entry: &mut ScreenEntry) {
     use melyth_interface::text_editors::info_log::InfoReportKind;
@@ -39,11 +43,37 @@ pub fn entered_workspace(melyth: &MelythEngine) -> Option<String> {
     melyth.engine.entered_workspace()
 }
 
+fn deleted_other_workspaces(melyth: &mut MelythEngine, kept: &str) -> bool {
+    let shelved = WorkspaceShelf::shelved_ids(&melyth.engine.published_snapshot().view().workspace_pins);
+
+    if !shelved.iter().any(|id| id == kept) {
+        return false;
+    }
+
+    let entered = entered_workspace(melyth);
+    let (entered_others, others): (Vec<String>, Vec<String>) =
+        shelved.into_iter().filter(|id| id != kept).partition(|id| entered.as_ref() == Some(id));
+    let mut deleted = true;
+
+    for other in others.into_iter().chain(entered_others) {
+        let action = WorkspaceAction::DeleteWorkspace { workspace: Some(other) };
+
+        deleted &= melyth.engine.start_or_apply_action(Action::Workspace(action)).is_ok();
+    }
+
+    melyth.note_unpublished_change();
+
+    deleted
+}
+
 pub fn app_operator_outcome(
     melyth: &mut MelythEngine,
     operation: &PressedOperation,
     place: Option<PointerPlace>,
 ) -> OperatorEventOutcome {
+    if let PressedOperation::Workspace(WorkspaceOperation::DeleteOthers { workspace }) = operation {
+        return OperatorEventOutcome::finished_when(deleted_other_workspaces(melyth, workspace));
+    }
     if let PressedOperation::Workspace(workspace) = operation
         && let Some(action) = workspace.engine_action()
     {

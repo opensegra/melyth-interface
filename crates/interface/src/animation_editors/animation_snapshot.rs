@@ -1,7 +1,7 @@
 use crate::panels::header_menu::HeaderMenu;
+use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface_draw::cache_strips::cache_strip::{CacheDisplaySettings, CacheStrip};
 use melyth_interface_draw::layout_tree::ChoiceOption;
-use melyth_foundation::interface_draw_list::rgba::Rgba;
 
 use crate::animation_editors::sidebar_facts::SidebarFacts;
 
@@ -454,6 +454,14 @@ impl AnimationEditorsSnapshot {
         self.curves.iter().any(|curve| !curve.hidden && !curve.points.is_empty())
     }
 
+    pub fn average_selected_key_value(&self) -> Option<f32> {
+        let shown = self.curves.iter().filter(|curve| !curve.hidden);
+        let selected = shown.flat_map(|curve| &curve.points).filter(|key| key.selected);
+        let (sum, count) = selected.fold((0.0, 0_usize), |(sum, count), key| (sum + key.key_value, count + 1));
+
+        (count > 0).then(|| sum / count as f32)
+    }
+
     pub fn has_active_curve(&self) -> bool {
         self.curves.iter().any(|curve| curve.active)
     }
@@ -463,4 +471,56 @@ impl AnimationEditorsSnapshot {
 pub struct SnapshotRequest {
     pub frames: FrameRange,
     pub samples: u32,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn curve(hidden: bool, keys: &[(f32, bool)]) -> CurveLine {
+        let points = keys
+            .iter()
+            .map(|(key_value, selected)| CurveKeyPoint {
+                key_value: *key_value,
+                selected: *selected,
+                left_selected: true,
+                ..CurveKeyPoint::default()
+            })
+            .collect();
+
+        CurveLine {
+            key: String::new(),
+            name: String::new(),
+            colour: None,
+            selected: false,
+            locked: false,
+            muted: false,
+            hidden,
+            active: false,
+            points,
+            samples: Vec::new(),
+            sampled: FrameRange { first: 0.0, last: 1.0 },
+        }
+    }
+
+    #[test]
+    fn the_cursor_snaps_to_the_average_of_the_selected_keys_of_shown_curves() {
+        let shown = curve(false, &[(1.0, true), (100.0, false)]);
+        let other = curve(false, &[(4.0, true), (7.0, true)]);
+        let hidden = curve(true, &[(900.0, true)]);
+        let snapshot =
+            AnimationEditorsSnapshot { curves: vec![shown, other, hidden], ..AnimationEditorsSnapshot::default() };
+
+        assert_eq!(snapshot.average_selected_key_value(), Some(4.0));
+    }
+
+    #[test]
+    fn a_selected_handle_alone_gives_no_average() {
+        let snapshot = AnimationEditorsSnapshot {
+            curves: vec![curve(false, &[(1.0, false)])],
+            ..AnimationEditorsSnapshot::default()
+        };
+
+        assert_eq!(snapshot.average_selected_key_value(), None);
+    }
 }

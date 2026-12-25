@@ -147,6 +147,7 @@ mod twin_regions;
 mod twin_steps;
 mod viewports;
 pub mod window_commands;
+mod workspace_rows;
 
 use child_window_store::ChildWindows;
 use icon_supply::{SuppliedIcons, supply_icons};
@@ -622,7 +623,7 @@ impl InterfaceSession {
     }
 
     fn shown_next_workspace(&mut self, backwards: bool) -> bool {
-        let known = self.workspace_order.clone();
+        let known = self.shelved_workspaces();
         let Some(shown) = self.entry.screen.shown_workspace().map(str::to_owned) else {
             return false;
         };

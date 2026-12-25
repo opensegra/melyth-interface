@@ -18,9 +18,10 @@ pub struct HostChildWindows {
 }
 
 pub fn window_title_of(request: &WindowLayoutRequest) -> String {
-    let editor_title = request.titled_editor().and_then(|editor| editor.family().editor_family()).map(|family| family.title());
+    let editor_title =
+        request.titled_editor().and_then(|editor| editor.family().editor_family()).map(|family| family.title());
 
-    editor_title.unwrap_or(MAIN_WINDOW_TITLE).to_owned()
+    request.title.or(editor_title).unwrap_or(MAIN_WINDOW_TITLE).to_owned()
 }
 
 impl HostChildWindows {

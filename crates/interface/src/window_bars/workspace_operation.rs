@@ -12,6 +12,7 @@ pub enum WorkspaceOperation {
     AddMenu,
     Duplicate { workspace: String },
     Delete { workspace: String },
+    DeleteOthers { workspace: String },
     ReorderToFront { workspace: String },
     ReorderToBack { workspace: String },
 }
@@ -25,6 +26,9 @@ impl WorkspaceOperation {
             WorkspaceOperation::AddMenu => ADD_WORKSPACE_MENU.to_owned(),
             WorkspaceOperation::Duplicate { workspace } => on_workspace(OperatorId::WORKSPACE_DUPLICATE, workspace),
             WorkspaceOperation::Delete { workspace } => on_workspace(OperatorId::WORKSPACE_DELETE, workspace),
+            WorkspaceOperation::DeleteOthers { workspace } => {
+                on_workspace(OperatorId::WORKSPACE_DELETE_ALL_OTHERS, workspace)
+            }
             WorkspaceOperation::ReorderToFront { workspace } => {
                 on_workspace(OperatorId::WORKSPACE_REORDER_TO_FRONT, workspace)
             }
@@ -51,7 +55,8 @@ impl WorkspaceOperation {
             WorkspaceOperation::Activate { .. }
             | WorkspaceOperation::Rename { .. }
             | WorkspaceOperation::ContextMenu { .. }
-            | WorkspaceOperation::AddMenu => None,
+            | WorkspaceOperation::AddMenu
+            | WorkspaceOperation::DeleteOthers { .. } => None,
         }
     }
 }
@@ -69,7 +74,10 @@ mod tests {
         let delete = WorkspaceOperation::Delete { workspace: "Shading".to_owned() };
         let front = WorkspaceOperation::ReorderToFront { workspace: "Shading".to_owned() };
 
-        assert_eq!(delete.engine_action(), Some(WorkspaceAction::DeleteWorkspace { workspace: Some("Shading".to_owned()) }));
+        assert_eq!(
+            delete.engine_action(),
+            Some(WorkspaceAction::DeleteWorkspace { workspace: Some("Shading".to_owned()) })
+        );
         assert_eq!(
             front.engine_action(),
             Some(WorkspaceAction::ReorderWorkspaceToFront { workspace: Some("Shading".to_owned()) })
