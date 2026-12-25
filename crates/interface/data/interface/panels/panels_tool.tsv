@@ -19,8 +19,8 @@ node	body	0			property	property.double_threshold	ToolSettings.double_threshold	T
 panel	tool.edit	VIEW3D_PT_tools_meshedit_options_uvs	UVs	VIEW3D_PT_tools_meshedit_options	0	0	1fff800000000000000000186a20040	
 node	body	0			property	property.use_edge_path_live_unwrap	ToolSettings.use_edge_path_live_unwrap	Live Unwrap	toggle	0	
 panel	tool.edit	WORKSPACE_PT_main	Workspace		1	0		
-node	body	0			property	property.use_pin_scene		Pin Scene	toggle	0	#1972
-node	body	0			property	property.object_mode		Mode	choice	Object Mode	#1972
+node	body	0			property	property.use_pin_scene	workspace.use_pin_scene	Pin Scene	toggle	0	
+node	body	0			property	property.object_mode	workspace.object_mode	Mode	choice	Object Mode	
 node	body	0			property	property.sequencer_scene		Sequencer Scene	reference	None	#159
 node	body	0			property	property.use_scene_time_sync		Sync Scene Time	toggle	0	#159
 panel	tool.edit	WORKSPACE_PT_addons	Filter Add-ons	WORKSPACE_PT_main	0	0		
@@ -38,8 +38,8 @@ node	body	0	3fffffc0fcfaabfff3eaafffe015df83f		property	property.mode	ImagePaint
 panel	tool.armature_edit	VIEW3D_PT_tools_armatureedit_options	Options		0	0		
 node	body	0			property	property.use_mirror_x	Armature.use_mirror_x	X-Axis Mirror	toggle	0	
 panel	tool.armature_edit	WORKSPACE_PT_main	Workspace		1	0		
-node	body	0			property	property.use_pin_scene		Pin Scene	toggle	0	#1972
-node	body	0			property	property.object_mode		Mode	choice	Object Mode	#1972
+node	body	0			property	property.use_pin_scene	workspace.use_pin_scene	Pin Scene	toggle	0	
+node	body	0			property	property.object_mode	workspace.object_mode	Mode	choice	Object Mode	
 node	body	0			property	property.sequencer_scene		Sequencer Scene	reference	None	#159
 node	body	0			property	property.use_scene_time_sync		Sync Scene Time	toggle	0	#159
 panel	tool.armature_edit	WORKSPACE_PT_addons	Filter Add-ons	WORKSPACE_PT_main	0	0		
@@ -60,8 +60,8 @@ node	body	0			property	property.use_transform_data_origin	ToolSettings.use_trans
 node	body	0			property	property.use_transform_pivot_point_align	ToolSettings.use_transform_pivot_point_align	Locations	toggle	0	
 node	body	0			property	property.use_transform_skip_children	ToolSettings.use_transform_skip_children	Parents	toggle	0	
 panel	tool.object	WORKSPACE_PT_main	Workspace		1	0		
-node	body	0			property	property.use_pin_scene		Pin Scene	toggle	0	#1972
-node	body	0			property	property.object_mode		Mode	choice	Object Mode	#1972
+node	body	0			property	property.use_pin_scene	workspace.use_pin_scene	Pin Scene	toggle	0	
+node	body	0			property	property.object_mode	workspace.object_mode	Mode	choice	Object Mode	
 node	body	0			property	property.sequencer_scene		Sequencer Scene	reference	None	#159
 node	body	0			property	property.use_scene_time_sync		Sync Scene Time	toggle	0	#159
 panel	tool.object	WORKSPACE_PT_addons	Filter Add-ons	WORKSPACE_PT_main	0	0		
@@ -83,8 +83,8 @@ node	body	0			property	property.use_mirror_relative	Pose.use_mirror_relative	Rel
 node	body	0			label	Affect Only
 node	body	0			property	property.use_transform_pivot_point_align	ToolSettings.use_transform_pivot_point_align	Locations	toggle	0	
 panel	tool.pose	WORKSPACE_PT_main	Workspace		1	0		
-node	body	0			property	property.use_pin_scene		Pin Scene	toggle	0	#1972
-node	body	0			property	property.object_mode		Mode	choice	Object Mode	#1972
+node	body	0			property	property.use_pin_scene	workspace.use_pin_scene	Pin Scene	toggle	0	
+node	body	0			property	property.object_mode	workspace.object_mode	Mode	choice	Object Mode	
 node	body	0			property	property.sequencer_scene		Sequencer Scene	reference	None	#159
 node	body	0			property	property.use_scene_time_sync		Sync Scene Time	toggle	0	#159
 panel	tool.pose	WORKSPACE_PT_addons	Filter Add-ons	WORKSPACE_PT_main	0	0		
@@ -593,8 +593,8 @@ panel	tool.sculpt	VIEW3D_PT_sculpt_options_gravity	Gravity	VIEW3D_PT_sculpt_opti
 node	body	0			property	property.gravity	Sculpt.gravity	Factor	number	0.000	
 node	body	0			property	property.gravity_object	Sculpt.gravity_object	Orientation	reference	None	
 panel	tool.sculpt	WORKSPACE_PT_main	Workspace		1	0		
-node	body	0			property	property.use_pin_scene		Pin Scene	toggle	0	#1972
-node	body	0			property	property.object_mode		Mode	choice	Object Mode	#1972
+node	body	0			property	property.use_pin_scene	workspace.use_pin_scene	Pin Scene	toggle	0	
+node	body	0			property	property.object_mode	workspace.object_mode	Mode	choice	Object Mode	
 node	body	0			property	property.sequencer_scene		Sequencer Scene	reference	None	#159
 node	body	0			property	property.use_scene_time_sync		Sync Scene Time	toggle	0	#159
 panel	tool.sculpt	WORKSPACE_PT_addons	Filter Add-ons	WORKSPACE_PT_main	0	0		
@@ -834,8 +834,8 @@ node	body	0			operator	image.project_edit	Quick Edit
 node	body	0			operator	image.project_apply	Apply		
 node	body	0			operator	paint.project_image	Apply Camera Image		
 panel	tool.texture_paint	WORKSPACE_PT_main	Workspace		1	0		
-node	body	0			property	property.use_pin_scene		Pin Scene	toggle	0	#1972
-node	body	0			property	property.object_mode		Mode	choice	Object Mode	#1972
+node	body	0			property	property.use_pin_scene	workspace.use_pin_scene	Pin Scene	toggle	0	
+node	body	0			property	property.object_mode	workspace.object_mode	Mode	choice	Object Mode	
 node	body	0			property	property.sequencer_scene		Sequencer Scene	reference	None	#159
 node	body	0			property	property.use_scene_time_sync		Sync Scene Time	toggle	0	#159
 panel	tool.texture_paint	WORKSPACE_PT_addons	Filter Add-ons	WORKSPACE_PT_main	0	0		

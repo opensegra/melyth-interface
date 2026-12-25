@@ -22,7 +22,7 @@ node	header	0			property	property.use_multiview	RenderSettings.use_multiview	Mul
 node	body	0			property	property.views_format	RenderSettings.views_format	Setup Stereo Mode	choice	Stereo 3D	
 node	body	0			row	0
 node	body	1			boxed
-node	body	2			list	stereo_views	Render Views	2	#2300
+node	body	2			list	stereo_views	Render Views	2
 node	body	0			property	property.file_suffix	SceneRenderView.file_suffix	File Suffix	text	_L	
 node	body	0	when		active	render.use_multiview
 node	body	1	when render.views_format != "STEREO_3D"		list	views		2

@@ -120,6 +120,7 @@ pub struct UvToolsShown {
     pub snap_rotation_increment_degrees: f32,
     pub snap_rotation_precision_degrees: f32,
     pub proportional_connected: bool,
+    pub proportional_size: f32,
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]

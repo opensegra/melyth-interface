@@ -1,21 +1,23 @@
-use melyth_engine_session::snapshot_reads::SnapshotReads;
 use crate::ffi_host::melyth_engine::MelythEngine;
 use glam::Vec2;
 use melyth_action_values::document::running_work_ids::JobId;
 use melyth_actions::render_gpu_core::{AxisView, OrbitMethod, OrbitSettings, ZoomSettings};
 use melyth_actions::render_viewport_tools::zoom_method_choice::ZoomMethodChoice;
+use melyth_engine_session::l16_tool_reads::ViewTurnProgress;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_interface::viewport_chrome::chrome_command::{GesturePhase, NavigationCommand};
+use melyth_interface::viewport_chrome::chrome_readings::chrome_mode_of;
+use melyth_interface::viewport_chrome::cursor_guide::{cursor_facts, hides_cursor};
 use melyth_interface::viewport_chrome::melyth_viewport_guides_glue::{
     BEHIND_MARGIN_FPS, FRACTION_STEPS, axes_of, first_person_of, helpline_of, ndof_of,
 };
 use melyth_interface::viewport_chrome::viewport_guides_snapshot::{
-    AxesStyle, PlaybackRateFacts, QuadFacts, ViewGuidesFacts,
+    AxesStyle, CursorFacts, PlaybackRateFacts, QuadFacts, ViewGuidesFacts,
 };
 use melyth_interface_draw::point_rect::RegionPoint;
 use melyth_interface_orchestrator::ffi_view::view::chrome_preferences::MiniAxesKind;
 use melyth_interface_orchestrator::ffi_view::view::orbit_pivot::OrbitPivot;
 use melyth_interface_orchestrator::ffi_view::view::view_core::View;
-use melyth_engine_session::l16_tool_reads::ViewTurnProgress;
 
 fn playback_rate_of(snapshot: &dyn SnapshotReads, shown: &View) -> Option<PlaybackRateFacts> {
     let preferences = shown.chrome_preferences;
@@ -32,6 +34,16 @@ fn playback_rate_of(snapshot: &dyn SnapshotReads, shown: &View) -> Option<Playba
     };
 
     Some(PlaybackRateFacts { text, falls_behind })
+}
+
+fn cursor_of(snapshot: &dyn SnapshotReads, shown: &View, pixels_per_point: f32) -> Option<CursorFacts> {
+    let overlays = &shown.scene_options.overlays;
+
+    if !overlays.shown || !overlays.cursor || hides_cursor(chrome_mode_of(snapshot)) {
+        return None;
+    }
+
+    cursor_facts(&snapshot.cursor(), &shown.view_projection(), pixels_per_point)
 }
 
 pub fn guides_of(melyth: &mut MelythEngine, view: u32) -> ViewGuidesFacts {
@@ -58,7 +70,10 @@ pub fn guides_of(melyth: &mut MelythEngine, view: u32) -> ViewGuidesFacts {
             height_share_from_bottom: quad.height_share_from_bottom as f32,
         });
 
+    let snapshot = melyth.engine.published_snapshot();
+
     ViewGuidesFacts {
+        cursor: cursor_of(&*snapshot, shown, pixels_per_point),
         helpline: helpline_of(helpline, pointer_pixel, pixels_per_point),
         first_person: shown
             .first_person_status(&melyth.walk_memory)
@@ -68,7 +83,7 @@ pub fn guides_of(melyth: &mut MelythEngine, view: u32) -> ViewGuidesFacts {
         axes_style,
         axes_size_points: Some(preferences.gizmo_points),
         quad,
-        playback_rate: playback_rate_of(&*melyth.engine.published_snapshot(), shown),
+        playback_rate: playback_rate_of(&*snapshot, shown),
         proportional_circle: proportional_circle.map(|(centre, radius)| {
             (RegionPoint { x: centre.x / pixels_per_point, y: centre.y / pixels_per_point }, radius / pixels_per_point)
         }),

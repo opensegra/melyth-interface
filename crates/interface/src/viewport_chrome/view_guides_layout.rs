@@ -1,10 +1,10 @@
+use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface_draw::draw_list::{DrawItem, LineSegment, RoundedCorners};
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
-use melyth_foundation::interface_draw_list::rgba::Rgba;
 
 use crate::viewport_chrome::chrome_canvas::ChromeCanvas;
 use crate::viewport_chrome::viewport_guides_snapshot::{
-    FirstPersonFacts, HelplineFacts, HelplineShape, NdofGuideFacts, QuadFacts,
+    CursorFacts, FirstPersonFacts, HelplineFacts, HelplineShape, NdofGuideFacts, QuadFacts,
 };
 use melyth_actions::render_viewport_tools::first_person_navigation::FirstPersonMode;
 
@@ -216,6 +216,29 @@ pub fn lay_out_ndof_guide(canvas: &mut ChromeCanvas<'_>, guide: &NdofGuideFacts,
     }
     if let Some(centre) = guide.centre {
         push_dot(canvas, centre, dot, NDOF_BLUE);
+    }
+}
+
+const CURSOR_SEGMENTS: usize = 12;
+const CURSOR_RADIUS_POINTS: f32 = 10.0;
+const CURSOR_LINE_POINTS: f32 = 1.0;
+const CURSOR_RED: Rgba = Rgba::new(1.0, 0.0, 0.0, 1.0);
+
+pub fn lay_out_cursor(canvas: &mut ChromeCanvas<'_>, cursor: &CursorFacts) {
+    let point_at = |step: usize| {
+        let angle = step as f32 * std::f32::consts::TAU / CURSOR_SEGMENTS as f32;
+
+        along(cursor.centre, (angle.cos(), -angle.sin()), CURSOR_RADIUS_POINTS)
+    };
+
+    for step in 0..CURSOR_SEGMENTS {
+        let colour = if step % 2 == 0 { GUIDE_WHITE } else { CURSOR_RED };
+
+        push_line(canvas, point_at(step), point_at(step + 1), CURSOR_LINE_POINTS, colour);
+    }
+
+    for stroke in &cursor.strokes {
+        push_line(canvas, stroke.from, stroke.to, CURSOR_LINE_POINTS, stroke.colour);
     }
 }
 

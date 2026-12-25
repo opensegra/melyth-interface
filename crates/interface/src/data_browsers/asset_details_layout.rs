@@ -60,6 +60,7 @@ fn details_content(details: Option<&AssetDetails>) -> PropertiesContent {
                 rows: details.tags.iter().map(|tag| tag.name.clone()).collect(),
                 active: details.tags.iter().position(|tag| tag.active),
                 arrival: None,
+                checks: Vec::new(),
             },
         ));
     }

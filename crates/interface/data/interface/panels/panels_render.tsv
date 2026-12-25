@@ -383,7 +383,7 @@ panel	render	CYCLES_RENDER_PT_bake	Bake		1	0	381000000000000000000000000000
 node	body	0	when render.bake.use_multires		operator	object.bake_image	Bake	RENDER_STILL	
 node	body	0	when render.bake.use_multires		property	property.type	BakeSettings.type	Bake Type	choice	Normals	
 node	body	0			operator	object.bake	Bake		
-node	body	0			property	property.use_multires	BakeSettings.use_multires	Bake from Multires	toggle	0	#1786
+node	body	0			property	property.use_multires	BakeSettings.use_multires	Bake from Multires	toggle	0	
 node	body	0			property	property.bake_type	CyclesRenderSettings.bake_type	Bake Type	choice	Combined	
 node	body	0			property	property.view_from	BakeSettings.view_from	View From	choice	Above Surface	
 panel	render	CYCLES_RENDER_PT_bake_influence	Influence	CYCLES_RENDER_PT_bake	0	0	1fff800000000000000000000000000	
