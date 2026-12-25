@@ -20,6 +20,7 @@ use crate::region::melyth_region_widgets::parse_widget_property_request;
 use crate::region::paint_curve_requests::paint_curve_request;
 use crate::region::palette_requests::palette_request;
 use crate::region::scene_list_rows::scene_list_check_request;
+use crate::region::selected_curve_rows::selected_curve_request;
 use crate::region::settings_row_reading::settings_row_request;
 use crate::region::strip_tab_reading::strip_element_path;
 use crate::region::text_editor_rows::text_editor_request;
@@ -39,7 +40,7 @@ pub fn property_action_of(
     }
 
     let mapped = settings_row_request(engine, path, shown)
-        .or_else(|| annotation_request(engine, path, shown))
+        .or_else(|| annotation_request(engine, path, shown, gesture))
         .or_else(|| exporter_request(engine, path, shown))
         .or_else(|| custom_property_request(engine, path, shown, gesture))
         .or_else(|| parse_widget_property_request(None, path, shown, gesture))
@@ -53,7 +54,8 @@ pub fn property_action_of(
         .or_else(|| clip_editor_request(path, shown))
         .or_else(|| clip_marker_request(engine, path, shown))
         .or_else(|| workspace_request(engine, path, shown))
-        .or_else(|| scene_list_check_request(path, shown));
+        .or_else(|| scene_list_check_request(path, shown))
+        .or_else(|| selected_curve_request(path, shown, gesture));
     if mapped.is_some() {
         return mapped;
     }

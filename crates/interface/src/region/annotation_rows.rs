@@ -8,13 +8,14 @@ use melyth_actions::operator_ids::Action;
 use melyth_engine_session::annotation_facts::{AnnotationFacts, AnnotationLayerFacts};
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_interface_draw::layout_tree::PropertyControl;
+use melyth_interface_draw::layout_tree::{ChoiceOption, PropertyControl};
 
 use crate::hit_path::pressed_operation::PressedOperation;
 use crate::panels::data_block_template::{new_family_of, unlinked_family_of};
 use crate::panels::properties_content::{ListContent, PropertiesContent};
 use crate::panels::property_definitions::property_definition;
 use crate::region::live_property::LiveProperty;
+use crate::region::text_editor_rows::settable_row;
 
 pub const ANNOTATION_LAYERS: &str = "layers";
 pub const ANNOTATION_FAMILY: &str = "annotation";
@@ -24,14 +25,16 @@ const LAYER_OWNER: &str = "AnnotationLayer";
 pub const TOOL_THICKNESS_PATH: &str = "scene.tool_settings.annotation_thickness";
 const OWNER_PREFIX: &str = "annotated.";
 const NAME_SUFFIX: &str = "annotation.name";
+const LINK_SUFFIX: &str = "annotation.link";
+const BROWSE_KEY: &str = "template_id:annotation";
 const LAYER_SUFFIX: &str = "annotation.layer";
 const SCENE_WORD: &str = "scene";
 const IMAGE_WORD: &str = "image";
 const CLIP_WORD: &str = "clip";
+const TRACK_WORD: &str = "track";
+const NODE_TREE_WORD: &str = "node_tree";
 const ACTIVE: &str = "active";
 const OPACITY: &str = "annotation_opacity";
-const CUSTOM_COLORS: &str = "annotation_onion_use_custom_color";
-const ENGINE_ARRIVES: &str = "#3104";
 const OPACITY_PRECISION: u8 = 3;
 const LAYER_SETTINGS: [&str; 10] = [
     "lock",
@@ -39,7 +42,7 @@ const LAYER_SETTINGS: [&str; 10] = [
     OPACITY,
     "thickness",
     "use_annotation_onion_skinning",
-    CUSTOM_COLORS,
+    "annotation_onion_use_custom_color",
     "annotation_onion_before_range",
     "annotation_onion_after_range",
     "annotation_onion_before_color",
@@ -51,6 +54,8 @@ pub enum AnnotationSubject {
     Scene,
     Image(u64),
     Clip(u64),
+    Track(u64),
+    NodeTree(u64),
 }
 
 impl AnnotationSubject {
@@ -59,13 +64,15 @@ impl AnnotationSubject {
             Self::Scene => AnnotationOwnerKind::Scene,
             Self::Image(_) => AnnotationOwnerKind::Image,
             Self::Clip(_) => AnnotationOwnerKind::Clip,
+            Self::Track(_) => AnnotationOwnerKind::Track,
+            Self::NodeTree(_) => AnnotationOwnerKind::NodeTree,
         })
     }
 
     fn owner_id(self) -> Option<u64> {
         match self {
             Self::Scene => None,
-            Self::Image(id) | Self::Clip(id) => Some(id),
+            Self::Image(id) | Self::Clip(id) | Self::Track(id) | Self::NodeTree(id) => Some(id),
         }
     }
 
@@ -74,6 +81,8 @@ impl AnnotationSubject {
             Self::Scene => "Scene",
             Self::Image(_) => "Image",
             Self::Clip(_) => "MovieClip",
+            Self::Track(_) => "MovieTrackingTrack",
+            Self::NodeTree(_) => "NodeTree",
         }
     }
 
@@ -82,6 +91,8 @@ impl AnnotationSubject {
             Self::Scene => format!("{OWNER_PREFIX}{SCENE_WORD}"),
             Self::Image(id) => format!("{OWNER_PREFIX}{IMAGE_WORD}.{id}"),
             Self::Clip(id) => format!("{OWNER_PREFIX}{CLIP_WORD}.{id}"),
+            Self::Track(id) => format!("{OWNER_PREFIX}{TRACK_WORD}.{id}"),
+            Self::NodeTree(id) => format!("{OWNER_PREFIX}{NODE_TREE_WORD}.{id}"),
         }
     }
 
@@ -95,7 +106,11 @@ impl AnnotationSubject {
         LAYER_SETTINGS
             .iter()
             .map(|identifier| format!("{layer_root}.{identifier}"))
-            .chain([format!("{}.{NAME_SUFFIX}", self.root()), TOOL_THICKNESS_PATH.to_owned()])
+            .chain([
+                format!("{}.{NAME_SUFFIX}", self.root()),
+                format!("{}.{LINK_SUFFIX}", self.root()),
+                TOOL_THICKNESS_PATH.to_owned(),
+            ])
             .collect()
     }
 
@@ -112,6 +127,8 @@ impl AnnotationSubject {
         match word {
             IMAGE_WORD => Some((Self::Image(id), rest)),
             CLIP_WORD => Some((Self::Clip(id), rest)),
+            TRACK_WORD => Some((Self::Track(id), rest)),
+            NODE_TREE_WORD => Some((Self::NodeTree(id), rest)),
             _ => None,
         }
     }
@@ -136,7 +153,7 @@ fn layer_setting(layer: &AnnotationLayerFacts, identifier: &str) -> Option<Shown
         OPACITY => ShownValue::Real(f64::from(layer.opacity)),
         "thickness" => ShownValue::Whole(i64::from(layer.thickness_pixels)),
         "use_annotation_onion_skinning" => ShownValue::Flag(layer.use_onion_skinning),
-        CUSTOM_COLORS => ShownValue::Flag(layer.use_custom_onion_colors),
+        "annotation_onion_use_custom_color" => ShownValue::Flag(layer.use_custom_onion_colors),
         "annotation_onion_before_range" => ShownValue::Whole(i64::from(layer.onion_before_range)),
         "annotation_onion_after_range" => ShownValue::Whole(i64::from(layer.onion_after_range)),
         "annotation_onion_before_color" => shown_colour(layer.onion_before_color),
@@ -158,26 +175,41 @@ fn control_of(identifier: &str) -> Option<PropertyControl> {
 }
 
 fn layer_property(layer: &AnnotationLayerFacts, identifier: &str) -> Option<LiveProperty> {
-    let waits = identifier == CUSTOM_COLORS;
-
     Some(LiveProperty {
         value: layer_setting(layer, identifier)?,
         control: control_of(identifier),
-        settable: !waits,
-        arrives: waits.then(|| ENGINE_ARRIVES.to_owned()),
+        settable: true,
+        arrives: None,
     })
+}
+
+fn annotation_choices(engine: &dyn SnapshotReads) -> Vec<ChoiceOption> {
+    engine
+        .annotation_rows()
+        .into_iter()
+        .map(|row| ChoiceOption {
+            identifier: row.id.to_string(),
+            label: row.name,
+            icon: None,
+            tooltip: None,
+            arrives: None,
+        })
+        .collect()
 }
 
 pub fn annotation_property(engine: &dyn SnapshotReads, path: &str) -> Option<LiveProperty> {
     let (subject, rest) = AnnotationSubject::of_path(path)?;
 
     if rest == NAME_SUFFIX {
-        return Some(LiveProperty {
-            value: ShownValue::Text(subject.annotation(engine)?.name),
-            control: Some(PropertyControl::Text),
-            settable: false,
-            arrives: Some(ENGINE_ARRIVES.to_owned()),
-        });
+        return Some(settable_row(ShownValue::Text(subject.annotation(engine)?.name), PropertyControl::Text));
+    }
+
+    if rest == LINK_SUFFIX {
+        let linked = subject.annotation(engine);
+        let shown = linked.map_or(ShownValue::Missing, |facts| ShownValue::Choice(facts.id.to_string()));
+        let control = PropertyControl::Choice { options: annotation_choices(engine), expanded: false };
+
+        return Some(settable_row(shown, control));
     }
 
     let identifier = layer_identifier_of(rest)?;
@@ -185,26 +217,54 @@ pub fn annotation_property(engine: &dyn SnapshotReads, path: &str) -> Option<Liv
     layer_property(subject.annotation(engine)?.active()?, identifier)
 }
 
-fn layer_setting_action(subject: AnnotationSubject, layer: &str, identifier: &str, shown: ShownValue) -> Action {
+fn layer_setting_action(
+    subject: AnnotationSubject,
+    layer: &str,
+    (identifier, shown): (&str, ShownValue),
+    gesture: Option<u64>,
+) -> Action {
     Action::Annotation(AnnotationAction::AnnotationPropertySet {
         owner: subject.owner(),
         owner_id: subject.owner_id(),
         layer: Some(layer.to_owned()),
         property: Some(identifier.to_owned()),
         value: Some(shown),
-        gesture: None,
+        gesture,
     })
 }
 
-pub fn annotation_request(engine: &dyn SnapshotReads, path: &str, shown: &ShownValue) -> Option<Action> {
+fn data_block_change(subject: AnnotationSubject, rest: &str, shown: &ShownValue) -> Option<AnnotationAction> {
+    let (owner, owner_id) = (subject.owner(), subject.owner_id());
+
+    match (rest, shown) {
+        (NAME_SUFFIX, ShownValue::Text(name)) => {
+            Some(AnnotationAction::RenameAnnotation { owner, owner_id, name: name.clone() })
+        }
+        (LINK_SUFFIX, ShownValue::Choice(identifier)) => {
+            Some(AnnotationAction::LinkAnnotation { owner, owner_id, annotation: identifier.parse().ok()? })
+        }
+        _ => None,
+    }
+}
+
+pub fn annotation_request(
+    engine: &dyn SnapshotReads,
+    path: &str,
+    shown: &ShownValue,
+    gesture: Option<u64>,
+) -> Option<Action> {
     let (subject, rest) = AnnotationSubject::of_path(path)?;
+
+    if let Some(change) = data_block_change(subject, rest, shown) {
+        return Some(Action::Annotation(change));
+    }
+
     let identifier = layer_identifier_of(rest)?;
     let facts = subject.annotation(engine)?;
     let layer = facts.active()?;
 
-    layer_property(layer, identifier)
-        .filter(|property| property.settable)
-        .map(|_| layer_setting_action(subject, &layer.name, identifier, shown.clone()))
+    layer_setting(layer, identifier)
+        .map(|_| layer_setting_action(subject, &layer.name, (identifier, shown.clone()), gesture))
 }
 
 fn listed_index(layer_count: usize, index: usize) -> Option<usize> {
@@ -224,7 +284,7 @@ pub fn annotation_layer_request(engine: &dyn SnapshotReads, subject: AnnotationS
     let facts = subject.annotation(engine)?;
     let layer = facts.layers.get(listed_index(facts.layers.len(), row)?)?;
 
-    Some(layer_setting_action(subject, &layer.name, ACTIVE, ShownValue::Flag(true)))
+    Some(layer_setting_action(subject, &layer.name, (ACTIVE, ShownValue::Flag(true)), None))
 }
 
 pub fn new_annotation_action(subject: AnnotationSubject) -> Action {
@@ -284,6 +344,8 @@ pub fn annotation_press_action(
 
 pub fn add_annotation_content(engine: &dyn SnapshotReads, subject: AnnotationSubject, content: &mut PropertiesContent) {
     content.owner_roots.push((LAYER_OWNER.to_owned(), subject.layer_root()));
+    content.bare_paths.push((BROWSE_KEY.to_owned(), format!("{}.{LINK_SUFFIX}", subject.root())));
+    content.data_block_choices.push((ANNOTATION_FAMILY.to_owned(), annotation_choices(engine)));
 
     let Some(facts) = subject.annotation(engine) else { return };
 
@@ -352,20 +414,39 @@ mod tests {
     }
 
     #[test]
-    fn a_layer_row_shows_its_setting_and_only_custom_colours_wait() {
+    fn every_layer_row_shows_its_setting_and_can_be_set() {
         let layer = layer_named("Note");
         let before = layer_property(&layer, "annotation_onion_before_range");
-        let custom = layer_property(&layer, CUSTOM_COLORS);
+        let custom = layer_property(&layer, "annotation_onion_use_custom_color");
 
         assert_eq!(before.as_ref().map(|property| property.value.clone()), Some(ShownValue::Whole(4)));
         assert!(before.is_some_and(|property| property.settable && property.arrives.is_none()));
-        assert!(custom.is_some_and(|property| !property.settable && property.arrives.is_some()));
+        assert!(custom.is_some_and(|property| property.settable && property.arrives.is_none()));
         assert!(layer_property(&layer, "pass_index").is_none());
     }
 
     #[test]
+    fn the_name_and_the_list_change_the_owner_s_annotation() {
+        let subject = AnnotationSubject::NodeTree(9);
+        let renamed = data_block_change(subject, NAME_SUFFIX, &ShownValue::Text("Notes".to_owned()));
+        let linked = data_block_change(subject, LINK_SUFFIX, &ShownValue::Choice("12".to_owned()));
+
+        assert!(matches!(renamed, Some(AnnotationAction::RenameAnnotation { owner_id: Some(9), .. })));
+        assert!(matches!(linked, Some(AnnotationAction::LinkAnnotation { annotation: 12, .. })));
+        assert!(data_block_change(subject, LINK_SUFFIX, &ShownValue::Text("12".to_owned())).is_none());
+    }
+
+    #[test]
     fn a_row_path_names_its_owner_and_its_layer_setting() {
-        for subject in [AnnotationSubject::Scene, AnnotationSubject::Image(4), AnnotationSubject::Clip(7)] {
+        let subjects = [
+            AnnotationSubject::Scene,
+            AnnotationSubject::Image(4),
+            AnnotationSubject::Clip(7),
+            AnnotationSubject::Track(7),
+            AnnotationSubject::NodeTree(9),
+        ];
+
+        for subject in subjects {
             let path = format!("{}.lock", subject.layer_root());
             let (found, rest) = AnnotationSubject::of_path(&path).unwrap_or_else(|| panic!("{path} names an owner"));
 

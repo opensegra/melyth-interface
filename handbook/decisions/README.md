@@ -1901,3 +1901,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22459 | The Clip editor's marker, track and footage panels are table rows over the active marker | [app/melyth.md](app/melyth.md) |
 | D-22460 | The Keymap page lists the keymap in use, one line per key | [app/melyth.md](app/melyth.md) |
 | D-22461 | The 3D cursor is drawn, and a workspace has its own scene pin and mode | [app/melyth.md](app/melyth.md) |
+| D-22462 | Curve Data edits the selected curves, and every annotation owner has its panel | [app/melyth.md](app/melyth.md) |

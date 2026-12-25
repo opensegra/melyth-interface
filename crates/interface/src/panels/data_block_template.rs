@@ -188,12 +188,15 @@ fn browse_node(family: &str, shape: &TemplateShape, content: &PropertiesContent)
     let tooltip = template_text(TemplateText::DataBlockBrowseTooltip).replace("{title}", shape.type_title);
     let options =
         content.data_block_choices_of(family).or_else(|| content.data_block_choices_of(family_word_of(family)));
+    let browsed_path = content
+        .bare_path_of(template_text(TemplateText::BrowsePrefix), family)
+        .map_or_else(|| browse_path(family), str::to_owned);
     let wired = shape.browse == TemplateAction::Wired && options.is_some();
 
     PanelRow::Tooltip {
         text: if wired { tooltip } else { arriving(&tooltip) },
         children: vec![PanelRow::Property {
-            field: PanelField::of(browse_path(family)),
+            field: PanelField::of(browsed_path),
             label: String::new(),
             control: PropertyControl::Choice { options: options.unwrap_or_default().to_vec(), expanded: false },
             icon: Some(shape.type_icon.clone()),

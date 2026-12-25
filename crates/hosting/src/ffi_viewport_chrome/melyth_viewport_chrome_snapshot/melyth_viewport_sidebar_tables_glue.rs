@@ -3,6 +3,7 @@ use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface::region::annotation_rows::{AnnotationSubject, add_annotation_content};
 use melyth_interface::region::live_property_reading::live_property_of;
+use melyth_interface::region::selected_curve_rows::{selected_curve_poll_reads, selected_curve_row};
 use melyth_interface::viewport_chrome::melyth_viewport_sidebar_tables_glue::OBJECT_POINTERS;
 use melyth_interface::viewport_chrome::sidebar_table_layouts::insert_sidebar_table_layouts;
 use melyth_interface::viewport_chrome::viewport_panels_snapshot::ViewportPanelsSnapshot;
@@ -15,9 +16,15 @@ pub fn insert_sidebar_layouts(
     let part = engine.active_part();
     let mut content = properties_content_of(engine, part, None);
 
-    add_annotation_content(engine, AnnotationSubject::Scene, &mut content);
+    let curves = engine.selected_curve_status();
+    let mut reads = poll_reads.to_vec();
 
-    insert_sidebar_table_layouts(panels, content, &OBJECT_POINTERS, poll_reads, &mut |path| {
-        live_property_of(engine, path)
+    add_annotation_content(engine, AnnotationSubject::Scene, &mut content);
+    reads.extend(selected_curve_poll_reads(curves.as_ref()));
+
+    insert_sidebar_table_layouts(panels, content, &OBJECT_POINTERS, &reads, &mut |path| {
+        let curve_row = curves.as_ref().and_then(|status| selected_curve_row(status, path));
+
+        curve_row.unwrap_or_else(|| live_property_of(engine, path))
     });
 }

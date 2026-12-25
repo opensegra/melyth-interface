@@ -32,7 +32,7 @@ const STRIP_MODIFIERS_TAB: &str = "stripModifier";
 const PANEL_TEMPLATES: [(&str, &str, &str, &str); 5] = [
     ("CLIP_PT_annotation", "annotation", "AnnotationOwner", "annotation"),
     ("IMAGE_PT_annotation", "annotation", "AnnotationOwner", "annotation"),
-    ("NODE_PT_annotation", "node_annotation", "AnnotationOwner", "annotation"),
+    ("NODE_PT_annotation", "annotation", "AnnotationOwner", "annotation"),
     ("SEQUENCER_PT_annotation", "annotation", "AnnotationOwner", "annotation"),
     ("VIEW3D_PT_grease_pencil", "annotation", "AnnotationOwner", "annotation"),
 ];

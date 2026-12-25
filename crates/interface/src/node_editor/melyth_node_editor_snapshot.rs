@@ -12,11 +12,19 @@ use crate::node_editor::node_editor_snapshot::{
 use crate::node_editor::node_row_snapshot::{
     DrawnRow, GizmoMark, ReferenceKind, RowChoice, RowSetting, ShownNodeRowKind, VectorKind,
 };
+use crate::node_editor::sidebar_tables::NODE_SPACE;
+use crate::region::annotation_panel::{AnnotationPanelShown, annotation_panel_shown};
+use crate::region::annotation_rows::AnnotationSubject;
 use crate::view_state::node_editor_place::NodeEditorPlace;
 use melyth_action_values::assets::library::data::block_key::DataBlockKind;
+use melyth_action_values::document::preview_subject::PreviewSubject;
 use melyth_action_values::engine::render_engine::RenderEngine;
 use melyth_action_values::grease_pencil::image::data::ImageType;
 use melyth_action_values::io::export::property::PropertyValue;
+use melyth_action_values::node_editor::drawn_tree::{
+    DrawnGizmoMark, DrawnItemList, DrawnTreeLink, DrawnTreeNode, DrawnTreeRow, DrawnTreeSocket, DrawnZone, TreeDrawing,
+};
+use melyth_action_values::node_editor::node_warnings::{NodeWarning, WarningKind};
 use melyth_action_values::rigging::driver::node_socket::SocketShape as DrawnSocketShape;
 use melyth_action_values::rigging::driver::node_socket::SocketShape;
 use melyth_action_values::rigging::driver::node_socket::SocketValue;
@@ -24,16 +32,11 @@ use melyth_action_values::rigging::material_data::MaterialData;
 use melyth_action_values::rigging::node_tree::data::NodeTreeType;
 use melyth_action_values::rigging::node_tree::id::NodeTreeId;
 use melyth_action_values::rigging::object::kind::ObjectKind;
-use melyth_foundation::interface_draw_list::rgba::Rgba;
-use melyth_interface_draw::draw_list::PictureId;
-use melyth_action_values::node_editor::drawn_tree::{
-    DrawnGizmoMark, DrawnItemList, DrawnTreeLink, DrawnTreeNode, DrawnTreeRow, DrawnTreeSocket, DrawnZone, TreeDrawing,
-};
-use melyth_action_values::node_editor::node_warnings::{NodeWarning, WarningKind};
 use melyth_engine_session::compositor_gizmo_shown::CompositorGizmoView;
 use melyth_engine_session::node_editor_object::NodeEditorObjectFacts;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_action_values::document::preview_subject::PreviewSubject;
+use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_interface_draw::draw_list::PictureId;
 use melyth_screen_values::node_editor_tools::ShaderTreeKind;
 
 use crate::node_editor::melyth_texture_node_editor::{
@@ -42,11 +45,11 @@ use crate::node_editor::melyth_texture_node_editor::{
 use melyth_action_values::document::material_id::MaterialId;
 use melyth_action_values::io::export::property::PropertyPath;
 use melyth_action_values::node_editor::compositor_gizmo_drag::CompositorGizmoSurface;
+use melyth_engine_session::file_output_settings::FormatRow;
 use melyth_foundation::data_block_store::Store;
 use melyth_foundation::names::variant_names::named_variant;
 use melyth_foundation::names::variant_names::variant_name;
 use melyth_foundation::names::variant_names::variant_name_or_empty;
-use melyth_engine_session::file_output_settings::FormatRow;
 
 const VECTOR_SHOWN_COMPONENTS: usize = 3;
 const FIRST_UDIM_TILE: i32 = 1001;
@@ -393,8 +396,8 @@ fn data_block_of(
 ) -> Option<DataBlockTemplate> {
     if edits_materials(place) {
         let holds_materials = engine.node_editor_object().is_some_and(|active| active.holds_materials);
-        let current = active_material_of(engine)
-            .map(|material| block(material.id.0, &material.name, material.fake_user));
+        let current =
+            active_material_of(engine).map(|material| block(material.id.0, &material.name, material.fake_user));
 
         return holds_materials.then(|| DataBlockTemplate {
             kind: ReferenceKind::Material,
@@ -769,6 +772,8 @@ pub fn node_editor_snapshot_patch(
     next.gizmo = drawing.gizmo;
     next.has_viewer_image = drawing.has_viewer_image;
     next.render_engine = render_engine_of(engine);
+    next.root_tree = place.path.first().copied();
+    next.annotation = annotation_of(engine, next.root_tree);
 
     if pieces.context {
         next.references = reference_choices(engine);
@@ -790,6 +795,8 @@ pub fn node_editor_snapshot(engine: &dyn SnapshotReads, place: &NodeEditorPlace)
     NodeEditorSnapshot {
         kind: place.kind,
         tree: place.tree(),
+        root_tree: place.path.first().copied(),
+        annotation: annotation_of(engine, place.path.first().copied()),
         header: header_of(engine, place, &references),
         nodes: drawing.nodes,
         links: drawing.links,
@@ -804,6 +811,10 @@ pub fn node_editor_snapshot(engine: &dyn SnapshotReads, place: &NodeEditorPlace)
         render_engine: render_engine_of(engine),
         references,
     }
+}
+
+fn annotation_of(engine: &dyn SnapshotReads, root_tree: Option<u64>) -> AnnotationPanelShown {
+    annotation_panel_shown(engine, root_tree.map(AnnotationSubject::NodeTree), NODE_SPACE)
 }
 
 fn render_engine_of(engine: &dyn SnapshotReads) -> RenderEngine {

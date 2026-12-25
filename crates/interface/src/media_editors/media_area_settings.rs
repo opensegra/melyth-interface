@@ -4,10 +4,15 @@ use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_foundation::preference_defaults::PreferenceDefaults;
 use melyth_interface_draw::layout_tree::PropertyControl;
 
+use crate::region::clip_editor_rows::choice_row;
 use crate::region::live_property::LiveProperty;
 use crate::region::text_editor_rows::{settable_row, whole_number_of};
 
 const PATH_LENGTH_PATH: &str = "SpaceClipEditor.path_length";
+pub const ANNOTATION_SOURCE_PATH: &str = "SpaceClipEditor.annotation_source";
+const CLIP_SOURCE: &str = "CLIP";
+const TRACK_SOURCE: &str = "TRACK";
+const ANNOTATION_SOURCES: [(&str, &str, bool); 2] = [(CLIP_SOURCE, "Clip", false), (TRACK_SOURCE, "Track", true)];
 const STANDARD_PATH_LENGTH: i64 = 20;
 const LONGEST_PATH: i64 = 50;
 
@@ -145,6 +150,10 @@ impl<'read> MediaAreaSettings<'read> {
         self.defaults.whole_number(&stored_key(self.area, PATH_LENGTH_PATH), STANDARD_PATH_LENGTH)
     }
 
+    pub fn annotates_track(&self) -> bool {
+        self.defaults.flag(&stored_key(self.area, ANNOTATION_SOURCE_PATH), false)
+    }
+
     pub fn marker_display(&self) -> ClipMarkerDisplay {
         ClipMarkerDisplay {
             show_marker_pattern: self.shows(MediaAreaFlag::MarkerPattern),
@@ -190,6 +199,10 @@ impl<'read> MediaAreaSettings<'read> {
             return Some(settable_row(ShownValue::Whole(self.path_length()), control));
         }
 
+        if path == ANNOTATION_SOURCE_PATH {
+            return Some(choice_row(&ANNOTATION_SOURCES, self.annotates_track()));
+        }
+
         let flag = MediaAreaFlag::of_path(path)?;
 
         Some(settable_row(ShownValue::Flag(self.shows(flag)), PropertyControl::Toggle))
@@ -209,6 +222,15 @@ pub fn changed_area_row(area: &str, path: &str, shown: &ShownValue) -> Option<Pr
         let mut changed = PreferenceDefaults::default();
 
         changed.set(&stored_key(area, path), whole_number_of(shown)?.clamp(0, LONGEST_PATH));
+
+        return Some(changed);
+    }
+
+    if path == ANNOTATION_SOURCE_PATH {
+        let ShownValue::Choice(source) = shown else { return None };
+        let mut changed = PreferenceDefaults::default();
+
+        changed.set(&stored_key(area, path), source == TRACK_SOURCE);
 
         return Some(changed);
     }
@@ -262,6 +284,15 @@ mod tests {
             .unwrap_or_else(|| panic!("the row is a setting of the area"));
 
         assert_eq!(MediaAreaSettings { defaults: &changed, area: AREA }.path_length(), LONGEST_PATH);
+    }
+
+    #[test]
+    fn the_annotation_source_is_kept_for_each_area() {
+        let changed = changed_area_row(AREA, ANNOTATION_SOURCE_PATH, &ShownValue::Choice(TRACK_SOURCE.to_owned()))
+            .unwrap_or_else(|| panic!("the row is a setting of the area"));
+
+        assert!(MediaAreaSettings { defaults: &changed, area: AREA }.annotates_track());
+        assert!(!MediaAreaSettings { defaults: &changed, area: "Editing#5" }.annotates_track());
     }
 
     #[test]

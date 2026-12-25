@@ -3,7 +3,7 @@ use std::collections::HashMap;
 
 use melyth_interface::media_editors::clip_panel_content::{add_clip_panel_content, clip_list_action, clip_panel_reads};
 use melyth_interface::media_editors::clip_track_preview::{add_clip_frame_content, track_preview_pixels};
-use melyth_interface::media_editors::media_area_settings::{MediaAreaSettings, changed_area_flag};
+use melyth_interface::media_editors::media_area_settings::{MediaAreaSettings, changed_area_flag, changed_area_row};
 use melyth_interface::media_editors::media_editor_kind::MediaEditorKind;
 use melyth_interface::media_editors::media_editor_operators::MediaEditorOperator;
 use melyth_interface::media_editors::media_editor_snapshot::MediaContent;
@@ -29,7 +29,9 @@ use crate::ffi_editor_snapshots::melyth_media_editors_snapshot::{
 use crate::ffi_editor_snapshots::melyth_timeline_snapshot::apply_timeline_operation;
 use crate::part_hosts::annotation_presses::media_annotation_subject;
 use crate::part_hosts::mask_overlay_upload::upload_mask_overlay;
-use crate::part_hosts::part_host::{AreaCommandRun, AreaRefresh, OperatorPress, PartHost, PictureRun, RefreshEnd};
+use crate::part_hosts::part_host::{
+    AreaCommandRun, AreaRefresh, OperatorPress, PartHost, PictureRun, PropertySet, RefreshEnd, applied_property,
+};
 use melyth_interface::layout::region_frame::RegionType;
 use melyth_interface::media_editors::melyth_media_editors_clip_content::{ClipPicturePixels, clip_picture_pixels};
 use melyth_interface::media_editors::melyth_media_editors_preview_content::sequencer_preview_pixels;
@@ -55,6 +57,8 @@ impl PartHost for MediaPartHost {
                 area.show_region(RegionType::Preview, shown);
             }
 
+            let area_key = area_key.clone();
+
             area.read_snapshot_on_part(SnapshotRead::new("media_editor", published.clone(), move |engine, region| {
                 let Some(media) = typed_part_mut::<MediaPartRegion>(region) else { return };
 
@@ -71,7 +75,7 @@ impl PartHost for MediaPartHost {
             let Some(part) = typed_part_mut::<MediaPartRegion>(region) else { return };
 
             let editor = other_editor_of_media(part.kind);
-            let subject = media_annotation_subject(engine, part.kind);
+            let subject = media_annotation_subject(engine, part.kind, &area_key);
             let media = &mut part.region;
 
             let mut content = PropertiesContent {
@@ -95,8 +99,15 @@ impl PartHost for MediaPartHost {
                 return;
             }
 
-            let mut live: HashMap<String, LiveProperty> =
-                media.side_panel_property_paths().map(|path| (path.clone(), live_property_of(engine, path))).collect();
+            let settings = MediaAreaSettings::of(engine, &area_key);
+            let mut live: HashMap<String, LiveProperty> = media
+                .side_panel_property_paths()
+                .map(|path| {
+                    let shown = settings.row_at(path).unwrap_or_else(|| live_property_of(engine, path));
+
+                    (path.clone(), shown)
+                })
+                .collect();
 
             insert_media_poll_reads(&mut live, &media_poll_facts_of(engine, editor));
             insert_shown_reads(&mut live, annotation_poll_reads(engine, subject));
@@ -110,6 +121,23 @@ impl PartHost for MediaPartHost {
         }));
 
         RefreshEnd::ReadRevision
+    }
+
+    fn set_property(
+        &self,
+        _area: &mut ScreenArea,
+        run: &mut AreaCommandRun<'_>,
+        property: &PropertySet<'_>,
+    ) -> Vec<AreaCommand> {
+        let area_key = editor_area_key(&run.key.0, run.key.1);
+        let Some(changed) = changed_area_row(&area_key, property.path, property.value) else {
+            return applied_property(run, property);
+        };
+
+        run.outcome.engine_changed |= store_media_area_settings(run.melyth, changed);
+        run.melyth.note_unpublished_change();
+
+        Vec::new()
     }
 
     fn run_operator(

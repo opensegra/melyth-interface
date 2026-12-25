@@ -30,15 +30,15 @@ pub const TEXTURE_MAPPING_PANEL: &str = "NODE_PT_texture_mapping";
 pub const CUSTOM_PROPERTIES_PANEL: &str = "NODE_PT_active_node_custom_properties";
 pub const QUALITY_PANEL: &str = "NODE_PT_quality";
 pub const GROUP_PANEL: &str = "NODE_PT_node_tree_properties";
+pub const ANNOTATION_PANEL: &str = "NODE_PT_annotation";
 pub const COMPOSITOR_DEVICE_PATH: &str = "scene.render.compositor_device";
 pub const COMPOSITOR_PRECISION_PATH: &str = "scene.render.compositor_precision";
 
-const OWNER_ROOTS: [(&str, &str); 12] = [
+const OWNER_ROOTS: [(&str, &str); 11] = [
     ("SpaceNodeEditor", "view"),
     ("SpaceClipEditor", "view"),
     ("Node", "node"),
     ("TexMapping", "node.texture_mapping"),
-    ("AnnotationLayer", "annotation_layer"),
     ("RenderSettings", "scene.render"),
     ("ToolSettings", "scene.tool_settings"),
     ("ID", "group"),
@@ -50,9 +50,7 @@ const OWNER_ROOTS: [(&str, &str); 12] = [
 const ACTIVE_NODE_READ: &str = "context.active_node";
 const SPACE_READ: &str = "context.space_data";
 const SPACE_TYPE_READ: &str = "Space.type";
-const NODE_SPACE: &str = "NODE_EDITOR";
-const ANNOTATION_OWNER_READ: &str = "context.annotation_data_owner";
-const ANNOTATION_READ: &str = "context.annotation_data";
+pub const NODE_SPACE: &str = "NODE_EDITOR";
 const TREE_TYPE_READ: &str = "SpaceNodeEditor.tree_type";
 const NODE_TREE_READ: &str = "SpaceNodeEditor.node_tree";
 const EDIT_TREE_READ: &str = "SpaceNodeEditor.edit_tree";
@@ -161,7 +159,7 @@ fn tab_key(tab: SidebarTab) -> &'static str {
     }
 }
 
-fn panel_reads(snapshot: &NodeEditorSnapshot) -> [(&'static str, ShownValue); 11] {
+fn panel_reads(snapshot: &NodeEditorSnapshot) -> [(&'static str, ShownValue); 9] {
     let active = snapshot.active_node();
     let texture_mapped = active.is_some_and(|node| TEXTURE_MAPPED_NODES.contains(&node.idname.as_str()));
 
@@ -175,8 +173,6 @@ fn panel_reads(snapshot: &NodeEditorSnapshot) -> [(&'static str, ShownValue); 11
         (EDIT_TREE_READ, ShownValue::Flag(snapshot.group.is_some())),
         (EMBEDDED_READ, ShownValue::Flag(false)),
         (SPACE_TYPE_READ, ShownValue::Choice(NODE_SPACE.to_owned())),
-        (ANNOTATION_OWNER_READ, ShownValue::Flag(true)),
-        (ANNOTATION_READ, ShownValue::Flag(false)),
     ]
 }
 
@@ -480,6 +476,21 @@ fn template_of(rows: &[PanelRow]) -> Option<PanelTemplate> {
     }
 }
 
+fn annotation_definition(
+    panel: &TabledPanel,
+    facts: &SidebarFacts,
+    live: &mut HashMap<String, LiveProperty>,
+) -> PanelDefinition {
+    let annotation = &facts.snapshot.annotation;
+
+    live.extend(annotation.live.iter().map(|(path, property)| (path.clone(), property.clone())));
+
+    panels_of_tabs(&[panel.definition.tab.as_str()], &annotation.content)
+        .into_iter()
+        .find(|found| found.id == panel.definition.id)
+        .unwrap_or_else(|| panel.definition.clone())
+}
+
 impl NodeSidebarTables {
     fn read() -> Self {
         let content = PropertiesContent {
@@ -520,10 +531,16 @@ impl NodeSidebarTables {
         self.panels
             .iter()
             .filter(|panel| panel.definition.tab == key)
-            .map(|panel| PanelDefinition {
-                header: resolved_rows(&panel.definition.header, panel, facts, live),
-                body: resolved_rows(&panel.definition.body, panel, facts, live),
-                ..panel.definition.clone()
+            .map(|panel| {
+                if panel.definition.id == ANNOTATION_PANEL {
+                    return annotation_definition(panel, facts, live);
+                }
+
+                PanelDefinition {
+                    header: resolved_rows(&panel.definition.header, panel, facts, live),
+                    body: resolved_rows(&panel.definition.body, panel, facts, live),
+                    ..panel.definition.clone()
+                }
             })
             .collect()
     }

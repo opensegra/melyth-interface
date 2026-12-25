@@ -59,6 +59,7 @@ pub mod property_field_menu_spec;
 pub mod property_press;
 pub mod scene_list_rows;
 pub mod scene_rigid_body_world;
+pub mod selected_curve_rows;
 pub mod settings_row_reading;
 pub mod shape_key_rows;
 pub mod strip_modifier_content;
