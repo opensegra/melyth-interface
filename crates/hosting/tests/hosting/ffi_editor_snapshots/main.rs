@@ -18,4 +18,3 @@ mod scene_duration;
 mod text_and_console;
 mod texture_node_editor;
 mod timeline_keys_from_selected_only;
-mod viewport_drop;

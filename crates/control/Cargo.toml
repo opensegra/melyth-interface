@@ -20,14 +20,3 @@ melyth-interface.workspace = true
 melyth-engine-session.workspace = true
 serde = { workspace = true }
 serde_json = { workspace = true }
-
-[dev-dependencies]
-melyth-operators.workspace = true
-melyth-engine-rpc.workspace = true
-base64.workspace = true
-image.workspace = true
-melyth-action-values.workspace = true
-melyth-actions.workspace = true
-melyth-document-tools.workspace = true
-melyth-engine-library.workspace = true
-melyth-render.workspace = true

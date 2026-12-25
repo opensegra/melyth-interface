@@ -278,7 +278,6 @@ An entry has one home. When it also covers files of this repository, they are li
 | D-7081 | the engine's handbook | `crates/hosting/tests/hosting/region_properties/physics_lists.rs` |
 | D-7086 | the engine's handbook | `crates/hosting/src/interface_region_content/melyth_region_properties/melyth_region_lists.rs` |
 | D-7203 | the engine's handbook | `crates/hosting/src/interface_region_content/melyth_region_properties/melyth_region_content.rs` |
-| D-7206 | the engine's handbook | `crates/interface/tests/grease_pencil/shader_effects.rs` |
 | D-7220 | the engine's handbook | `crates/hosting/src/ffi_editor_snapshots/melyth_text_editors_snapshot.rs`, `crates/hosting/src/ffi_screen/melyth_screen_refresh.rs`, `crates/hosting/src/ffi_screen/melyth_screen_commands.rs` |
 | D-7224 | the engine's handbook | `crates/hosting/src/ffi_screen/screen_command_outcome.rs` |
 | D-7343 | the engine's handbook | `crates/interface/src/window_bars/melyth_window_bars_snapshot.rs` |
@@ -352,7 +351,7 @@ An entry has one home. When it also covers files of this repository, they are li
 | D-11931 | the engine's handbook | `crates/interface/src/media_editors/media_colours.rs` |
 | D-11933 | the engine's handbook | `crates/interface/src/panel_column_drag.rs`, `crates/interface/src/panel_column_drag/sorted_panels.rs`, `crates/screen/src/workspace/workspace_requests.rs` |
 | D-12150 | the engine's handbook | `crates/hosting/tests/hosting/session/architecture_slices.rs` |
-| D-12152 | the engine's handbook | `crates/hosting/tests/hosting/session/architecture_slices.rs`, `crates/control/tests/state_timing_probe.rs`, `crates/hosting/tests/hosting/operator_connector/perform.rs`, `crates/hosting/tests/hosting/operator_connector/operator_counts.rs` |
+| D-12152 | the engine's handbook | `crates/hosting/tests/hosting/session/architecture_slices.rs`, `crates/hosting/tests/hosting/operator_connector/perform.rs`, `crates/hosting/tests/hosting/operator_connector/operator_counts.rs` |
 | D-12205 | the engine's handbook | `crates/hosting/tests/hosting/operator_connector/operator_scenarios/main.rs`, `crates/hosting/tests/hosting/operator_connector/operator_scenarios/python_text.rs`, `crates/hosting/tests/hosting/operator_connector/operator_scenarios/scenario_record.rs` |
 | D-12222 | the engine's handbook | `crates/hosting/src/ffi_outliner/melyth_outliner_snapshot.rs`, `crates/hosting/src/ffi_editor_snapshots/melyth_reference_editor_snapshot/reference_editor_commands.rs` |
 | D-12223 | the engine's handbook | `crates/hosting/src/ffi_editor_snapshots/melyth_node_editor_commands.rs`, `crates/hosting/src/ffi_editor_snapshots/melyth_node_editor_values.rs`, `crates/interface/src/node_editor/melyth_node_editor_outcome.rs`, `crates/interface/src/node_editor/melyth_node_editor_texture_values.rs` |
@@ -378,7 +377,7 @@ An entry has one home. When it also covers files of this repository, they are li
 | D-12342 | the engine's handbook | `crates/hosting/src/ffi_host/melyth_engine.rs` |
 | D-12345 | the engine's handbook | `crates/interface/src/animation_editors/animation_snapshot.rs`, `crates/interface/src/timeline/timeline_snapshot.rs`, `crates/interface/src/animation_editors/editor_painter.rs`, `crates/interface/src/media_editors/media_painter.rs` |
 | D-12347 | the engine's handbook | `apps/melyth/docs/map/melyth-graph-known.tsv` |
-| D-12351 | the engine's handbook | `crates/interface/tests/grease_pencil/grease_pencil_modifier_surfaces.rs`, `crates/hosting/tests/hosting/operator_connector/operator_scenarios/recorded_scenarios.rs` |
+| D-12351 | the engine's handbook | `crates/hosting/tests/hosting/operator_connector/operator_scenarios/recorded_scenarios.rs` |
 | D-12352 | the engine's handbook | `crates/interface/src/tree/node_id.rs`, `crates/interface/src/hit_path/region_event.rs`, `crates/interface/src/text_editors/text_buffer.rs`, `crates/interface-orchestrator/src/ffi_view/ndof_view.rs`, `crates/interface/src/operations/node_editor_operator.rs`, `crates/interface/src/image_editor/image_editor_shown.rs` |
 | D-12353 | the engine's handbook | `apps/melyth/docs/map/melyth-graph-known.tsv` |
 | D-12354 | the engine's handbook | `apps/melyth/docs/map/melyth-graph-known.tsv` |
@@ -412,7 +411,6 @@ An entry has one home. When it also covers files of this repository, they are li
 | D-12910 | the engine's handbook | `crates/interface/src/image_editor/image_area_settings.rs`, `crates/interface/src/screen/editor_part.rs`, `crates/screen/src/editor_area_state/image_area_store.rs`, `crates/screen/src/workspace/workspace_requests.rs` |
 | D-12971 | the engine's handbook | `crates/interface/src/screen/melyth_screen_tool_keys.rs`, `crates/interface/src/image_editor/image_editor_region.rs`, `apps/melyth/src/interface_session.rs` |
 | D-12995 | the engine's handbook | `crates/interface/data/interface/panels` |
-| D-13303 | the engine's handbook | `crates/hosting/tests/hosting/session/computed_jobs.rs` |
 | D-13306 | the engine's handbook | `crates/interface/tests/interface/properties_rows/traced_row_presentation.rs`, `apps/melyth/docs/map/mapping/mapping-properties-controls-1.tsv` |
 | D-13311 | the engine's handbook | `crates/interface/tests/interface/properties_rows/traced_row_presentation.rs`, `crates/interface/tests/interface/properties_rows/mapped_controls.rs`, `apps/melyth/docs/map/mapping/mapping-properties-controls-1.tsv` |
 | D-14703 | the engine's handbook | `crates/screen/src/l16_ui_tools_intents.rs` |
@@ -479,7 +477,6 @@ An entry has one home. When it also covers files of this repository, they are li
 | D-21631 | the engine's handbook | `crates/interface/src/screen/window_requests.rs` |
 | D-21632 | the engine's handbook | `crates/interface/data/interface/panels/panels_data.tsv` |
 | D-21637 | the engine's handbook | `crates/interface/tests/interface/screen/part_regions_table.rs` |
-| D-21644 | the engine's handbook | `crates/interface/tests/grease_pencil/stroke_algorithms.rs` |
 | D-21646 | the engine's handbook | `crates/interface/src/panels/panel_tables.rs`, `crates/interface/src/panels/panel_tables_tests.rs` |
 | D-21648 | the engine's handbook | `crates/interface/src/operations/row_operation.rs`, `crates/interface/src/panels/header_bars.rs`, `crates/interface/src/panels/panel_tables.rs` |
 | D-21650 | the engine's handbook | `crates/interface/src/screen/screen_area_tree.rs`, `crates/interface/src/screen/interface_screen/region_context.rs` |
