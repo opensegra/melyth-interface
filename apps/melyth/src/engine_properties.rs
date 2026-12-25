@@ -1,7 +1,6 @@
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_hosting::ffi_host::melyth_engine::MelythEngine;
-use melyth_hosting::interface_region_content::melyth_region_properties::{
-    properties_revision, refresh_properties_values,
-};
+use melyth_hosting::interface_region_content::melyth_region_properties::refresh_properties_values;
 use melyth_interface::glyph_atlas::GlyphAtlas;
 use melyth_interface::hit_path::hit_list::WidgetStates;
 use melyth_interface::region::properties_editor::PropertiesEditor;
@@ -35,7 +34,7 @@ impl PropertiesPreparation {
     }
 
     pub fn refreshed(&mut self, melyth: &mut MelythEngine, tab: &str, atlas: &mut GlyphAtlas) -> bool {
-        let revision = properties_revision(melyth);
+        let revision = melyth.engine.published_snapshot().project_revision();
         let same_tab = self.shown_tab == tab;
 
         if same_tab && self.read_revision == Some(revision) {

@@ -15,7 +15,7 @@ use melyth_interface::text_editors::text_editor_region::TextEditorRegion;
 use melyth_interface::viewport_chrome::chrome_command::ChromeCommand;
 use melyth_interface::viewport_chrome::melyth_viewport_chrome_snapshot::chrome_shading_of;
 use melyth_interface::viewport_chrome::viewport_shading::ViewportShading;
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 
 const TEXT_SIZE_STEP_POINTS: f32 = 1.0;
 
@@ -39,7 +39,7 @@ impl InterfaceSession {
                 self.applied_sequencer_view(MediaEditorOperator::SetViewType { view_type })
             }
             ContextSetter::ToggleClipMode => {
-                let mode = toggled_clip_mode(self.melyth.engine.published_snapshot().view().clip_editor.mode);
+                let mode = toggled_clip_mode(self.melyth.engine.published_snapshot().clip_editor().mode);
 
                 self.applied_setter_action(Action::Clip(ClipAction::ModeSet { mode: Some(mode) }))
             }
