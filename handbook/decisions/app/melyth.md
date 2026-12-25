@@ -12880,3 +12880,22 @@ Front-Face Falloff is a panel under Falloff in vertex and weight paint, with its
 
 **Proved by** `a_row_path_names_its_owner_and_its_layer_setting`,
 `an_editor_without_an_image_or_a_clip_offers_no_annotation`: written, not yet run.
+
+## D-22440 · Custom Properties show in every tab, by the owner in their paths
+**Where:** crates/interface/src/region/custom_property_reading.rs, crates/interface/src/region/custom_property_owners.rs,
+crates/interface/src/panels/custom_property_rows.rs, crates/interface/src/popup/custom_property_form.rs,
+apps/melyth/src/interface_session/custom_property_edit.rs
+
+2026-12-25. Every Custom Properties panel had only New, and it worked for particle settings alone. The tab's content now lists each owner
+the tab can show, with its properties sorted by name. A row's path is `custom_property.<owner>:<name>`, so reading, editing, removing and
+the dialog need no context, and a pinned editor edits what it shows. The name stands last because it can hold any character.
+
+New, the gear and the X carry that path as their choice. The gear opens Edit Property, a dialog that holds a draft and applies it as one
+undo step on OK. A new type carries the default over. A property's type is kept when its value is edited.
+
+An array of eight or more shows a disabled Edit Value, because the engine has no text form of a value. Library Overridable is left out.
+Strips, workspaces, nodes and actions own no custom properties in the engine, so their New is disabled (#3113). The Material tab's
+Settings panel under Viewport Display is not drawn: it belongs to an engine choice Melyth does not have.
+
+**Proved by** `new_edit_and_remove_reach_the_owner_the_tab_shows`, `a_row_path_finds_the_property_it_names` and the unit tests of the
+first four files: written, not yet run.

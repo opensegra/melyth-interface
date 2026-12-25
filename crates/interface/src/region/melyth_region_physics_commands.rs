@@ -1,14 +1,10 @@
 use crate::operations::cache_operator_site::CacheOperatorSite;
 use crate::panels::properties_content::PropertiesContent;
-use melyth_action_values::document::property_owner_part_record::PropertyOwner;
+use crate::region::physics_card_kind::PhysicsCardKind;
 use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::operator_connection::choice::{ChoicePart, OperatorChoice};
 use melyth_action_values::operator_connection::choice_words::ChoiceWord;
 use melyth_action_values::sculpt_paint::physics_dynamic::DynamicPaintType;
-use melyth_actions::data::DataAction;
-use melyth_actions::operator_ids::Action;
-use crate::region::physics_card_kind::PhysicsCardKind;
-use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_actions::actions_physics::boid_action::{BoidAction, BoidRuleType};
 use melyth_actions::actions_physics::dynamic_paint_action::{DynamicPaintAction, DynamicPaintOutput};
 use melyth_actions::actions_physics::force_field_action::ForceFieldAction;
@@ -16,6 +12,7 @@ use melyth_actions::actions_physics::particle_action::ParticleAction;
 use melyth_actions::actions_physics::point_cache_action::{PointCacheAction, PointCacheTarget};
 use melyth_actions::actions_physics::rigid_body_action::RigidBodyAction;
 use melyth_actions::actions_physics::simulation_node_action::SimulationNodeAction;
+use melyth_actions::operator_ids::Action;
 
 pub fn physics_cache_request(content: &PropertiesContent, site: &CacheOperatorSite) -> Option<Action> {
     let whole_scene = match site.operator.as_str() {
@@ -173,18 +170,4 @@ pub fn physics_tab_operator_request(operator: OperatorId, choice: &OperatorChoic
     }
 
     simulation_tab_action(operator).filter(|_| choice.is_empty()).map(Action::SimulationNode)
-}
-
-pub fn particle_settings_property_request(
-    engine: &(impl SnapshotReads + ?Sized),
-    operator: OperatorId,
-    choice: &OperatorChoice,
-) -> Option<Action> {
-    if operator != OperatorId::WM_PROPERTIES_ADD || choice.parts() != [ChoicePart::Word(ChoiceWord::ParticleSettings)] {
-        return None;
-    }
-
-    let settings = engine.active_particle_settings(engine.active_part()?)?;
-
-    Some(Action::Data(DataAction::AddCustomProperty { owner: PropertyOwner::ParticleSettings(settings) }))
 }

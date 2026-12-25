@@ -6,7 +6,7 @@ use crate::layout::region_frame::RegionType;
 use crate::region::properties_editor::PropertiesEditor;
 use crate::tree::read_keys::*;
 
-pub const PROPERTIES_STRUCTURE_FIELDS: [DataField; 40] = [
+pub const PROPERTIES_STRUCTURE_FIELDS: [DataField; 41] = [
     DataField::Exists,
     DataField::Name,
     DataField::Contents,
@@ -47,6 +47,7 @@ pub const PROPERTIES_STRUCTURE_FIELDS: [DataField; 40] = [
     DataField::Preview,
     DataField::Libraries,
     DataField::Asset,
+    DataField::CustomProperties,
 ];
 
 pub fn properties_structure_reads() -> Vec<DataKey> {

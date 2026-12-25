@@ -21,14 +21,13 @@ use crate::panels::modifier_widget_keys::{
 };
 use crate::panels::properties_content::StackKind;
 use crate::panels::stack_operator::{StackOperator, StackVerb};
+use crate::region::custom_property_reading::custom_property_operator_request;
 use crate::region::live_property_reading::parse_engine_path;
 use crate::region::melyth_region_data_blocks::data_block_operator_request;
 use crate::region::melyth_region_list_rows::ListRowRequest;
 use crate::region::melyth_region_lists::list_row_request;
 use crate::region::melyth_region_node_modifier::node_modifier_command_request;
-use crate::region::melyth_region_physics_commands::{
-    particle_settings_property_request, physics_cache_request, physics_tab_operator_request,
-};
+use crate::region::melyth_region_physics_commands::{physics_cache_request, physics_tab_operator_request};
 use crate::region::melyth_region_widgets::{area_drag_request, ramp_stop_request};
 use crate::region::modifier_panel_commands::modifier_panel_action;
 use crate::region::properties_editor::PropertiesEditor;
@@ -89,7 +88,7 @@ fn press_action_of(
         }
         PressedOperation::Cache(site) => physics_cache_request(editor.content(), site),
         PressedOperation::Operator { operator, choice } => physics_tab_operator_request(*operator, choice)
-            .or_else(|| particle_settings_property_request(engine, *operator, choice)),
+            .or_else(|| custom_property_operator_request(*operator, choice)),
         _ => None,
     }
 }
