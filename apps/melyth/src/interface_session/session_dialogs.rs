@@ -8,6 +8,7 @@ use crate::interface_session::menu_search::MenuSearchDialog;
 use crate::interface_session::preset_popover::PresetPopover;
 use crate::interface_session::property_drivers::DriverPopover;
 use crate::interface_session::save_prompt::SavePrompt;
+use crate::interface_session::stroke_eyedropper::OpenStrokeEyedropper;
 use crate::interface_session::window_commands::WindowCommands;
 use melyth_interface::popup::popup_reply::StackReply;
 use melyth_interface_orchestrator::value_drag::ValueDrag;
@@ -25,6 +26,7 @@ pub(super) struct SessionDialogs {
     pub(super) keymap_preset: Option<KeymapPresetDialog>,
     pub(super) menu_search: MenuSearchDialog,
     pub(super) value_drag: Option<ValueDrag>,
+    pub(super) stroke_eyedropper: Option<OpenStrokeEyedropper>,
     pub(super) image_open_area: Option<(String, i64)>,
     pub(super) sound_open_strip: Option<String>,
 }

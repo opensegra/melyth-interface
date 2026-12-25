@@ -41,7 +41,7 @@ fn owner_of(engine: &mut Engine, member: &str) -> CustomPropertiesContent {
 fn new_edit_and_remove_reach_the_owner_the_tab_shows() {
     let mut engine = startup_engine();
 
-    for member in ["object", "object.data", "material", "scene", "world", "view_layer"] {
+    for member in ["object", "object.data", "material", "scene", "world", "view_layer", "workspace"] {
         let owner = owner_of(&mut engine, member);
         let add = custom_property_operator_request(OperatorId::WM_PROPERTIES_ADD, &choice_of_path(&owner.owner))
             .unwrap_or_else(|| panic!("New works for {member}"));

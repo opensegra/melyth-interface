@@ -29,7 +29,7 @@ node	body	0			row	0
 node	body	1			boxed
 node	body	2			list	addons	Add-on	8
 panel	tool.edit	WORKSPACE_PT_custom_props	Custom Properties	WORKSPACE_PT_main	1	0		
-node	body	0			operator	wm.properties_add.workspace	New		#157
+node	body	0			operator	wm.properties_add.workspace	New		
 panel	tool.armature_edit	VIEW3D_PT_active_tool	Active Tool		0	0		
 node	body	0	3fffffc0fcfaabfff3eaafffe015df83f		label	    Select Box
 node	body	0	1fff800000000000000000078000780		label	    Brush
@@ -48,7 +48,7 @@ node	body	0			row	0
 node	body	1			boxed
 node	body	2			list	addons	Add-on	8
 panel	tool.armature_edit	WORKSPACE_PT_custom_props	Custom Properties	WORKSPACE_PT_main	1	0		
-node	body	0			operator	wm.properties_add.workspace	New		#157
+node	body	0			operator	wm.properties_add.workspace	New		
 panel	tool.object	VIEW3D_PT_active_tool	Active Tool		0	0		
 node	body	0	3fffffc0fcfaabfff3eaafffe015df83f		label	    Select Box
 node	body	0	1fff800000000000000000078000780		label	    Brush
@@ -70,7 +70,7 @@ node	body	0			row	0
 node	body	1			boxed
 node	body	2			list	addons	Add-on	8
 panel	tool.object	WORKSPACE_PT_custom_props	Custom Properties	WORKSPACE_PT_main	1	0		
-node	body	0			operator	wm.properties_add.workspace	New		#157
+node	body	0			operator	wm.properties_add.workspace	New		
 panel	tool.pose	VIEW3D_PT_active_tool	Active Tool		0	0		
 node	body	0	3fffffc0fcfaabfff3eaafffe015df83f		label	    Select Box
 node	body	0	1fff800000000000000000078000780		label	    Brush
@@ -93,7 +93,7 @@ node	body	0			row	0
 node	body	1			boxed
 node	body	2			list	addons	Add-on	8
 panel	tool.pose	WORKSPACE_PT_custom_props	Custom Properties	WORKSPACE_PT_main	1	0		
-node	body	0			operator	wm.properties_add.workspace	New		#157
+node	body	0			operator	wm.properties_add.workspace	New		
 panel	tool.sculpt	VIEW3D_PT_tools_brush_select	Brush Asset		0	0	1fff800000000000000000078000780	
 node	body	0	1fff800000000000000000078000780		operator	template.asset_shelf_popover	Asset Shelf Popover		
 node	body	0	1fff800000000000000000078000780		submenu	VIEW3D_MT_brush_context_menu	Brush Specials	DOWNARROW_HLT
@@ -603,7 +603,7 @@ node	body	0			row	0
 node	body	1			boxed
 node	body	2			list	addons	Add-on	8
 panel	tool.sculpt	WORKSPACE_PT_custom_props	Custom Properties	WORKSPACE_PT_main	1	0		
-node	body	0			operator	wm.properties_add.workspace	New		#157
+node	body	0			operator	wm.properties_add.workspace	New		
 panel	tool.texture_paint	VIEW3D_PT_tools_brush_select	Brush Asset		0	0	1fff800000000000000000078000780	
 node	body	0	1fff800000000000000000078000780		operator	template.asset_shelf_popover	Asset Shelf Popover		
 node	body	0	1fff800000000000000000050000500		property	property.name		Name	text	Paint Hard	
@@ -844,7 +844,7 @@ node	body	0			row	0
 node	body	1			boxed
 node	body	2			list	addons	Add-on	8
 panel	tool.texture_paint	WORKSPACE_PT_custom_props	Custom Properties	WORKSPACE_PT_main	1	0		
-node	body	0			operator	wm.properties_add.workspace	New		#157
+node	body	0			operator	wm.properties_add.workspace	New		
 panel	tool.vertex_paint	VIEW3D_PT_tools_brush_select	Brush Asset		0	0	1fff800000000000000000078000780	
 node	body	0	1fff800000000000000000078000780		operator	template.asset_shelf_popover	Asset Shelf Popover		
 node	body	0	1fff800000000000000000050000500		property	property.name		Name	text	Paint Hard	

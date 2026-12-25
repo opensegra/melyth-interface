@@ -7,6 +7,7 @@ use crate::node_editor::backdrop_snapshot::{BackdropSnapshot, CompositorGizmoSha
 use crate::node_editor::group_snapshot::{CompositorSettings, FileOutputSnapshot, GroupSnapshot, ItemList};
 use crate::node_editor::node_row_snapshot::{DrawnRow, ReferenceKind};
 use crate::region::annotation_panel::AnnotationPanelShown;
+use crate::region::custom_property_panel::CustomPropertyPanelShown;
 use melyth_action_values::rigging::driver::node_socket::SocketShape;
 use melyth_foundation::data_block_store::Store;
 use melyth_foundation::data_block_store::StoredBlock;
@@ -295,6 +296,7 @@ pub struct NodeEditorSnapshot {
     pub tree: Option<u64>,
     pub root_tree: Option<u64>,
     pub annotation: AnnotationPanelShown,
+    pub active_node_properties: CustomPropertyPanelShown,
     pub header: NodeHeaderSnapshot,
     pub nodes: Vec<DrawnNode>,
     pub links: Vec<DrawnLink>,

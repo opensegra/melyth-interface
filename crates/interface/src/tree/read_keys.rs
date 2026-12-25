@@ -153,7 +153,8 @@ pub const OUTLINER_FIELDS: [DataField; 40] = [
     DataField::Physics,
 ];
 
-pub const ANIMATION_FIELDS: [DataField; 8] = [
+pub const ANIMATION_FIELDS: [DataField; 9] = [
+    DataField::CustomProperties,
     DataField::Pose,
     DataField::Transform,
     DataField::Rotation,
@@ -164,7 +165,8 @@ pub const ANIMATION_FIELDS: [DataField; 8] = [
     DataField::MotionPathSettings,
 ];
 
-pub const NODE_FIELDS: [DataField; 8] = [
+pub const NODE_FIELDS: [DataField; 9] = [
+    DataField::CustomProperties,
     DataField::Contents,
     DataField::Materials,
     DataField::MaterialSlots,

@@ -11,9 +11,11 @@ use crate::animation_editors::sidebar_facts::{
     ActiveCurveFacts, ActiveKeyFacts, ActiveStripFacts, AnimDataFacts, DriverChoices, SidebarChoices, SidebarFacts,
     SlotFacts,
 };
+use crate::region::custom_property_panel::{ACTIVE_ACTION_MEMBER, CustomPropertyPanelShown};
 use melyth_action_values::animation::fcurve_modifier_choices::ModifierEditing;
 use melyth_action_values::animation_core_values::animation_channels::{AnimationEditorMode, ChannelRow};
 use melyth_action_values::document::id_type::IdType;
+use melyth_action_values::document::property_owner_part_record::PropertyOwner;
 use melyth_action_values::rigging::anim_data::AnimData;
 use melyth_action_values::rigging::anim_data::NlaStrip;
 use melyth_action_values::rigging::anim_data::NlaStripKind;
@@ -342,8 +344,12 @@ pub fn sidebar_of(
             let animation = owner_animation.and_then(|(_, animation)| animation);
 
             facts.anim_data = facts.has_active_object.then(|| anim_data_facts_of(animation));
-            facts.action_range =
-                animation.and_then(|animation| animation.action).and_then(|action| action_range_of(engine, action));
+
+            let action = animation.and_then(|animation| animation.action);
+
+            facts.action_range = action.and_then(|id| action_range_of(engine, id));
+            facts.action_properties =
+                CustomPropertyPanelShown::of_owner(engine, ACTIVE_ACTION_MEMBER, action.map(PropertyOwner::Action));
             facts.slot = animation.and_then(|animation| slot_facts_of(engine, animation));
             facts.shape_key = shape_key_facts_of(engine, mode);
         }

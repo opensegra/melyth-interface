@@ -195,3 +195,10 @@ fn sculpt_curves_lists_the_references_brush_selection_density_add_and_delete() {
     assert_eq!(icons[3], ("Add".to_owned(), "ops.curves.sculpt_add".to_owned()), "_defs_curves_sculpt.add");
     assert_eq!(icons[2], ("Density".to_owned(), "ops.curves.sculpt_density".to_owned()), "_defs_curves_sculpt.density");
 }
+
+#[test]
+fn every_draw_mode_tool_works() {
+    for entry in entries_of(ChromeMode::PaintGreasePencil) {
+        assert_eq!(entry.arrives, None, "{}", entry.title);
+    }
+}

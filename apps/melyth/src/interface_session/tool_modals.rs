@@ -34,6 +34,12 @@ impl InterfaceSession {
             if view.size_edit.is_some() {
                 return Some((id, "size_edit"));
             }
+            if view.shape_edit.is_some() {
+                return Some((id, "shape_edit"));
+            }
+            if view.interpolation_drag.is_some() {
+                return Some((id, "interpolation"));
+            }
 
             None
         })
@@ -317,6 +323,10 @@ impl InterfaceSession {
             },
             "size_edit" if !self.responded_size_edit(view_id, event) => return false,
             "size_edit" => {}
+            "shape_edit" if !self.responded_shape_edit(view_id, event, pixel) => return false,
+            "shape_edit" => {}
+            "interpolation" if !self.responded_interpolation(view_id, event) => return false,
+            "interpolation" => {}
             "brush_radial" => match event {
                 RegionEvent::PointerMoved { point, modifiers } => {
                     let moved = self.gizmo_pixel_of(view_id, *point).unwrap_or(pixel);

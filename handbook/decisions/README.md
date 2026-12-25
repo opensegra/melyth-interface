@@ -1903,3 +1903,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22461 | The 3D cursor is drawn, and a workspace has its own scene pin and mode | [app/melyth.md](app/melyth.md) |
 | D-22462 | Curve Data edits the selected curves, and every annotation owner has its panel | [app/melyth.md](app/melyth.md) |
 | D-22463 | Stroke brushes are chosen, read and edited in the four stroke modes | [app/melyth.md](app/melyth.md) |
+| D-22464 | Every Draw mode tool works, and strips, nodes, actions and workspaces list their own properties | [app/melyth.md](app/melyth.md) |

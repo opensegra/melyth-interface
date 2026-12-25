@@ -80,7 +80,8 @@ impl SidebarTables {
     }
 
     pub fn tabled_panels(&self, snapshot: &AnimationEditorsSnapshot, toggled: &BTreeSet<String>) -> TabledPanels {
-        let live: HashMap<String, LiveProperty> = self
+        let owned = &snapshot.sidebar.action_properties;
+        let mut live: HashMap<String, LiveProperty> = self
             .properties
             .iter()
             .filter_map(|(path, property)| {
@@ -89,6 +90,9 @@ impl SidebarTables {
                 Some((path.clone(), LiveProperty { value: shown, control: None, settable: true, arrives: None }))
             })
             .collect();
+
+        live.extend(owned.live.iter().map(|(path, property)| (path.clone(), property.clone())));
+
         let mut values: HashMap<String, ShownValue> =
             live.iter().map(|(path, property)| (path.clone(), property.value.clone())).collect();
 
@@ -100,7 +104,12 @@ impl SidebarTables {
             .iter()
             .map(|definition| (definition.id.clone(), definition.closed_at_first == toggled.contains(&definition.id)))
             .collect();
-        let layout = region_layout_of(&self.definitions, &opened, &live, &values, &PanelStateContext::default());
+        let definitions: Vec<PanelDefinition> = self
+            .definitions
+            .iter()
+            .map(|panel| if panel.id == ACTION_PROPERTIES_PANEL { owned.filled_panel(panel) } else { panel.clone() })
+            .collect();
+        let layout = region_layout_of(&definitions, &opened, &live, &values, &PanelStateContext::default());
 
         TabledPanels { panels: layout.panels.into_vec(), values }
     }
