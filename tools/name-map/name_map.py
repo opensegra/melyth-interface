@@ -6,67 +6,16 @@ import sys
 
 TABLE = pathlib.Path("handbook/names/name-map.tsv")
 SKIPPED = ("handbook/names/", "tools/name-map/")
-HEADER = "reference name\tMelyth name\tkind\tuses\tfiles\ttreatment\n"
-
+HEADER = "reference name\tMelyth name\tuses\tfiles\n"
 NAMED = re.compile(r"[A-Za-z0-9_]*blender[A-Za-z0-9_]*", re.IGNORECASE)
-CLASS = re.compile(r"\b[A-Z][A-Z0-9]*_(?:PT|MT|HT|OT|UL|FH|AST|GT|GGT)_\w+")
-INTERNAL = re.compile(
-    r"\b(?:bpy(?:_\w+)?|bmesh|bl_\w+|BKE_\w+|DNA_\w+|RNA_\w+|ED_\w+|makesrna|makesdna|rna_\w+|mathutils|Cycles|EEVEE|Eevee)\b"
-)
-FILE_ENDING = re.compile(r"\.blend1?\b")
-
-CLASS_WORDS = {
-    "PT": "Panel", "MT": "Menu", "HT": "Header", "OT": "Operator", "UL": "List",
-    "FH": "FileHandler", "AST": "Shelf", "GT": "Gizmo", "GGT": "GizmoGroup",
-}
-PREFIXES = (
-    ("bpy_", "melyth_script_"), ("bl_", "melyth_"), ("BKE_", "melyth_core_"), ("DNA_", "melyth_data_"),
-    ("RNA_", "melyth_property_call_"), ("rna_", "melyth_property_"), ("ED_", "melyth_editor_"),
-)
-WHOLE = {
-    "bpy": "melyth_script", "bmesh": "melyth_mesh", "makesrna": "melyth_properties", "makesdna": "melyth_data",
-    "mathutils": "melyth_math", "Cycles": "Path Tracer", "EEVEE": "REALTIME", "Eevee": "Realtime",
-}
-SAVED = {
-    "BLENDER_EEVEE": "MELYTH_REALTIME", "BLENDER_WORKBENCH": "MELYTH_WORKBENCH", "BLENDER_RENDER": "MELYTH_RENDER",
-    "BLENDER_ORIGINAL": "MELYTH_ORIGINAL",
-}
+CASES = (("BLENDER", "MELYTH"), ("Blender", "Melyth"), ("blender", "melyth"))
 
 
-def melyth_class(name):
-    space, kind, rest = re.match(r"([A-Z0-9]+)_(PT|MT|HT|OT|UL|FH|AST|GT|GGT)_(\w+)", name).groups()
+def melyth_name(name):
+    for old, new in CASES:
+        name = name.replace(old, new)
 
-    return f"Melyth{CLASS_WORDS[kind]}_{space}_{without_blender(rest)}"
-
-
-def without_blender(name):
-    return name.replace("BLENDER", "MELYTH").replace("Blender", "Melyth").replace("blender", "melyth")
-
-
-def melyth_internal(name):
-    if name in WHOLE:
-        return WHOLE[name]
-
-    for old, new in PREFIXES:
-        if name.startswith(old):
-            return new + without_blender(name[len(old):])
-
-    return without_blender(name)
-
-
-def entry_of(name):
-    if name.startswith(".blend"):
-        return name, "file format", "keep: the real name of a file people open"
-    if CLASS.fullmatch(name):
-        return melyth_class(name), "interface class", "rename with the engine"
-    if name.upper().startswith("BLENDERMCP") or name == "blender_mcp":
-        return name, "third-party product", "keep: another project's name"
-    if name in SAVED:
-        return SAVED[name], "saved value", "show the new name, still read the old one"
-    if NAMED.fullmatch(name):
-        return without_blender(name), "product name", "rename"
-
-    return melyth_internal(name), "internal name", "rename"
+    return name
 
 
 def counted_names():
@@ -81,13 +30,7 @@ def counted_names():
         except (UnicodeDecodeError, FileNotFoundError, IsADirectoryError):
             continue
 
-        spans = {}
-
-        for pattern in (CLASS, INTERNAL, FILE_ENDING, NAMED):
-            for match in pattern.finditer(text):
-                spans.setdefault(match.start(), match.group())
-
-        found = collections.Counter(spans.values())
+        found = collections.Counter(NAMED.findall(f"{path}\n{text}"))
         uses.update(found)
         files.update(found.keys())
 
@@ -96,19 +39,9 @@ def counted_names():
 
 def written_table():
     uses, files = counted_names()
-    rows, owners = [], {}
+    ordered = sorted(uses, key=lambda name: (-uses[name], name))
 
-    for name in uses:
-        chosen, kind, treatment = entry_of(name)
-
-        if chosen in owners:
-            chosen = f"{chosen}_{len(rows)}" if kind == "file format" else f"{chosen}_from_{kind.split()[0]}_{name.lower()}"
-        owners[chosen] = name
-        rows.append((kind, -uses[name], name, chosen, files[name], treatment))
-
-    lines = [f"{name}\t{chosen}\t{kind}\t{-use}\t{held}\t{how}\n" for kind, use, name, chosen, held, how in sorted(rows)]
-
-    return HEADER + "".join(lines)
+    return HEADER + "".join(f"{name}\t{melyth_name(name)}\t{uses[name]}\t{files[name]}\n" for name in ordered)
 
 
 def main():
