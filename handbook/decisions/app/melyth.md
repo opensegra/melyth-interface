@@ -16586,3 +16586,17 @@ Load Factory Settings runs for the first time: it starts the factory project and
 2026-12-25. Toggle Window Fullscreen, Save Screenshot and Save Screenshot (Editor) reached nothing. The picture is taken
 when the command runs, with menus closed, and waits in the session while the file browser asks where it goes, so the
 browser itself is never in it. An editor's picture is the window's picture cut to that editor. Pictures are PNG only.
+
+## D-22412 · Edit > Batch Rename opens its dialog
+
+**Where:** crates/interface/src/popup/batch_rename_form.rs, apps/melyth/src/interface_session/batch_rename.rs, apps/melyth/src/interface_session/session_dialogs.rs
+
+2026-12-25. The engine could rename many things at once, and the row and its key reached nothing. The dialog edits a
+draft the session keeps: what is renamed, from the selection or all of it, and an ordered list of steps. It is built
+again from the draft when an answer changes which rows it shows, and its words, kinds and steps are the engine's.
+
+The last line counts what would be renamed with the same rule the engine renames by. A regular expression that cannot be
+read says why under its step, and OK then renames nothing and shows the reason. Kinds the engine cannot rename yet are
+listed and cannot be chosen.
+
+The session's own dialogs share one field, `dialogs`, so each new one adds nothing to the session itself.

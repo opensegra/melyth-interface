@@ -64,9 +64,8 @@ use crate::component_shot::offscreen_surface_with_alpha;
 use crate::engine_start::started_melyth_engine;
 use crate::host_shot_composite::{ViewportPixels, composed_shot};
 use crate::host_shown_area::ShownArea;
-use crate::interface_session::save_prompt::SavePrompt;
+use crate::interface_session::session_dialogs::SessionDialogs;
 use crate::interface_session::session_recovery::SessionRecovery;
-use crate::interface_session::window_commands::WindowCommands;
 use crate::splash_popup::{laid_out_splash, splash_popup_spec, splash_properties, splash_size_points};
 use melyth_actions::render_gpu_core::camera::orbit_camera_startup::{OrbitSettings, ZoomSettings};
 use melyth_foundation::interface_theme::text_caret::note_caret_phase;
@@ -110,6 +109,7 @@ use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
 
 mod area_refresh;
 mod area_tree_runs;
+mod batch_rename;
 mod child_window_store;
 mod child_windows;
 mod eyedropper;
@@ -129,6 +129,7 @@ pub mod project_files;
 pub mod repeated_operations;
 pub mod save_prompt;
 mod screen_targets;
+mod session_dialogs;
 pub mod session_recovery;
 mod shelf_popover;
 mod shortcut_capture;
@@ -170,8 +171,7 @@ pub struct InterfaceSession {
     region_gesture: Option<RegionGesture>,
     waiting_region_operation: Option<PressedOperation>,
     splash_popup: Option<PopupId>,
-    save_prompt: SavePrompt,
-    window_commands: WindowCommands,
+    dialogs: SessionDialogs,
     last_key_route: Option<key_route::KeyRoute>,
     gizmo_drag: Option<u32>,
     next_gizmo_gesture: u64,
@@ -240,8 +240,7 @@ impl InterfaceSession {
             region_gesture: None,
             waiting_region_operation: None,
             splash_popup: None,
-            save_prompt: SavePrompt::default(),
-            window_commands: WindowCommands::default(),
+            dialogs: SessionDialogs::default(),
             last_key_route: None,
             gizmo_drag: None,
             next_gizmo_gesture: 1,
@@ -365,7 +364,7 @@ impl InterfaceSession {
 
             self.dismissed_popup_openers(&reply);
 
-            if self.answered_save_prompt(&reply) {
+            if self.answered_dialog(&reply) {
                 return true;
             }
 
