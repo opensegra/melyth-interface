@@ -12,13 +12,13 @@ use melyth_action_values::rigging::mesh_marker_operations::ShapeKeyOperation;
 use melyth_actions::mesh::mesh_data_actions::mesh_data_action::MeshDataAction;
 use melyth_actions::object::object_data_actions::object_data_action::ObjectDataAction;
 use melyth_actions::operator_ids::Action;
-use melyth_operators::editing_mesh_core::mesh_attribute_edits::mesh_attribute_reads::MeshAttributeReads;
+use melyth_engine_session::part_lists::NamedRows;
 use melyth_engine_session::physics_facts::PartPhysicsFacts;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
 use melyth_actions::actions_paint::paint_action::PaintAction;
-use melyth_sculpt_paint_core::texture_paint_core_projection::paint_slots::paint_slots;
 use melyth_actions::actions_physics::particle_action::ParticleAction;
 
 pub const VERTEX_GROUPS: &str = "vertex_groups";
@@ -51,6 +51,10 @@ pub fn listed(rows: Vec<String>, active: Option<usize>) -> ListContent {
     ListContent { rows, active, arrival: None }
 }
 
+fn listed_rows(rows: NamedRows) -> ListContent {
+    listed(rows.names, rows.active)
+}
+
 pub fn engine_lists_of(
     engine: &EngineSnapshot,
     part: Option<PartId>,
@@ -66,80 +70,26 @@ pub fn engine_lists_of(
     }
 
     if mode == ViewportMode::TexturePaint {
-        lists.push((TEXTURE_PAINT_SLOTS.to_owned(), paint_slots_of(engine, part_id)));
-    }
-    if let Some(grids) = volume_grids_of(engine, part_id) {
-        lists.push((GRIDS.to_owned(), grids));
+        lists.push((TEXTURE_PAINT_SLOTS.to_owned(), listed_rows(engine.paint_slot_rows(part_id))));
     }
 
-    if let Some(layers) = engine.mesh_attribute_layers(Some(part_id.0)) {
-        let active_by_name = |names: &[String], active: Option<&String>| {
-            active.and_then(|wanted| names.iter().position(|name| name == wanted))
-        };
-        let groups: Vec<String> = layers.vertex_groups.iter().map(|group| group.name.clone()).collect();
-        let attributes: Vec<String> = layers.attributes.iter().map(|attribute| attribute.name.clone()).collect();
-        let colours: Vec<String> = layers.color_attributes.iter().map(|attribute| attribute.name.clone()).collect();
-        let active_attribute = active_by_name(&attributes, Some(&layers.active_attribute));
-        let active_colour = active_by_name(&colours, layers.active_color.as_ref());
-        let active_uv = active_by_name(&layers.uv_maps, layers.active_uv_map.as_ref());
+    let found = engine.part_lists(part_id);
 
+    lists.extend(found.volume_grids.map(|rows| (GRIDS.to_owned(), listed_rows(rows))));
+
+    if let Some(layers) = found.mesh_layers {
         lists.extend([
-            (VERTEX_GROUPS.to_owned(), listed(groups, layers.active_vertex_group)),
-            (ATTRIBUTES.to_owned(), listed(attributes, active_attribute)),
-            (COLOR_ATTRIBUTES.to_owned(), listed(colours, active_colour)),
-            (UV_LAYERS.to_owned(), listed(layers.uv_maps.clone(), active_uv)),
+            (VERTEX_GROUPS.to_owned(), listed_rows(layers.vertex_groups)),
+            (ATTRIBUTES.to_owned(), listed_rows(layers.attributes)),
+            (COLOR_ATTRIBUTES.to_owned(), listed_rows(layers.color_attributes)),
+            (UV_LAYERS.to_owned(), listed_rows(layers.uv_maps)),
         ]);
     }
 
-    let project = engine.project();
-    let Some(part) = project.parts().by_id(part_id) else { return lists };
-
-    if let Some(keys) = part.mesh.and_then(|mesh| project.mesh(mesh)).and_then(|mesh| mesh.shape_keys.as_ref()) {
-        let names = keys.keys.iter().map(|key| key.name.clone()).collect();
-
-        lists.push((SHAPE_KEYS.to_owned(), listed(names, Some(keys.active))));
-    }
-    if let Some(pose) = part.pose.as_deref() {
-        let names = pose.selection_sets.iter().map(|set| set.name.clone()).collect();
-
-        lists.push((SELECTION_SETS.to_owned(), listed(names, usize::try_from(pose.active_selection_set).ok())));
-    }
+    lists.extend(found.shape_keys.map(|rows| (SHAPE_KEYS.to_owned(), listed_rows(rows))));
+    lists.extend(found.selection_sets.map(|rows| (SELECTION_SETS.to_owned(), listed_rows(rows))));
 
     lists
-}
-
-pub fn paint_slots_of(engine: &EngineSnapshot, part_id: PartId) -> ListContent {
-    let project = engine.project();
-    let Some(part) = project.parts().by_id(part_id) else { return ListContent::default() };
-    let Some(root) = project.active_material(part).and_then(|id| project.material(id)).map(|found| found.node_tree)
-    else {
-        return ListContent::default();
-    };
-
-    let slots = paint_slots(&|id| project.node_tree(id), root);
-    let names = slots
-        .iter()
-        .map(|slot| {
-            project
-                .images()
-                .iter()
-                .find(|image| image.id.0 == slot.image)
-                .map(|image| image.name.clone())
-                .unwrap_or_default()
-        })
-        .collect();
-    let active =
-        slots.iter().position(|slot| project.node_tree(slot.tree).and_then(|tree| tree.active_node) == Some(slot.node));
-
-    listed(names, active)
-}
-
-pub fn volume_grids_of(engine: &EngineSnapshot, part_id: PartId) -> Option<ListContent> {
-    let volume_id = engine.project().parts().by_id(part_id)?.kind.volume()?;
-    let active = engine.project().volume(volume_id).map(|volume| volume.active_grid as usize);
-    let names = engine.evaluated_outputs().volume_listing(volume_id).grids.into_iter().map(|grid| grid.name).collect();
-
-    Some(listed(names, active))
 }
 
 pub fn list_row_request(

@@ -1433,6 +1433,7 @@ Melyth interface: 38 modules as one library
 | `ViewFlight::step` | method | crates/interface/src/animation_editors/view_flight.rs |
 | `ViewFraming` | enum | crates/interface/src/animation_editors/view_framing.rs |
 | `ViewFraming::of_operator` | method | crates/interface/src/animation_editors/view_framing.rs |
+| `with_key_margin` | fn | crates/interface/src/animation_editors/view_framing.rs |
 | `AnimationEditorsRegion::frame_view` | method | crates/interface/src/animation_editors/view_framing.rs |
 | `AnimationEditorsRegion::view_all` | method | crates/interface/src/animation_editors/view_framing.rs |
 | `ANIMATION_PLAYER_WINDOW` | const | crates/interface/src/app_windows/animation_player_region.rs |
@@ -4442,6 +4443,7 @@ Melyth interface: 38 modules as one library
 | `MediaEditorRegion::hovered_tooltip` | method | crates/interface/src/media_editors/media_editor_region.rs |
 | `MediaEditorRegion::laid_out` | method | crates/interface/src/media_editors/media_editor_region.rs |
 | `MediaEditorRegion::respond` | method | crates/interface/src/media_editors/media_editor_region.rs |
+| `MediaEditorRegion::navigate_view` | method | crates/interface/src/media_editors/media_editor_region.rs |
 | `MediaEditorRegion::forget_painting` | method | crates/interface/src/media_editors/media_editor_region.rs |
 | `MediaEditorRegion::set_shows_menus` | method | crates/interface/src/media_editors/media_editor_region.rs |
 | `MediaEditorRegion::preview_rect` | method | crates/interface/src/media_editors/media_editor_region/media_editor_preview.rs |
@@ -4624,9 +4626,11 @@ Melyth interface: 38 modules as one library
 | `VIEW_ALL_PREVIEW` | const | crates/interface/src/media_editors/sequencer_preview_view.rs |
 | `VIEW_FRAME` | const | crates/interface/src/media_editors/sequencer_preview_view.rs |
 | `VIEW_SELECTED` | const | crates/interface/src/media_editors/sequencer_preview_view.rs |
+| `SCENE_RANGE` | const | crates/interface/src/media_editors/sequencer_preview_view.rs |
 | `VIEW_ZOOM_RATIO_PREFIX` | const | crates/interface/src/media_editors/sequencer_preview_view.rs |
 | `SequencerViewNavigation` | enum | crates/interface/src/media_editors/sequencer_preview_view.rs |
 | `SequencerViewNavigation::operator_id` | method | crates/interface/src/media_editors/sequencer_preview_view.rs |
+| `SequencerViewNavigation::of_operation` | method | crates/interface/src/media_editors/sequencer_preview_view.rs |
 | `SequencerViewNavigation::parse` | method | crates/interface/src/media_editors/sequencer_preview_view.rs |
 | `SequencerViewNavigation::is_a_view_navigation` | method | crates/interface/src/media_editors/sequencer_preview_view.rs |
 | `lay_out_tool_column` | fn | crates/interface/src/media_editors/side_columns_layout.rs |
@@ -7094,6 +7098,10 @@ Melyth interface: 38 modules as one library
 | `property_paths_of` | fn | crates/interface/src/region/tab_layout.rs |
 | `region_layout_of` | fn | crates/interface/src/region/tab_layout.rs |
 | `visible_region_layout_of` | fn | crates/interface/src/region/tab_layout.rs |
+| `PhysicsCardKind` | enum | crates/interface/src/region/physics_card_kind.rs |
+| `PhysicsCardKind::of_card` | method | crates/interface/src/region/physics_card_kind.rs |
+| `PhysicsCardKind::point_cache_kind` | method | crates/interface/src/region/physics_card_kind.rs |
+| `PhysicsCardKind::draws_a_cache_list` | method | crates/interface/src/region/physics_card_kind.rs |
 | `TargetColourSpace` | enum | crates/interface/src/render_interface_painter/colour_space.rs |
 | `TargetColourSpace::for_format` | method | crates/interface/src/render_interface_painter/colour_space.rs |
 | `TargetColourSpace::shader_colour` | method | crates/interface/src/render_interface_painter/colour_space.rs |
