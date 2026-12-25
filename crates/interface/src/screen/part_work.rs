@@ -1,7 +1,7 @@
 use std::time::{Duration, Instant};
 
-use melyth_engine::isolated_work::work_event::WorkOwner;
-use melyth_engine::part_workers::PartWorkers;
+use melyth_foundation::isolated_work::work_event::WorkOwner;
+use melyth_foundation::part_workers::PartWorkers;
 use melyth_interface_draw::draw_list::DrawItem;
 use melyth_interface_draw::point_rect::PointRect;
 

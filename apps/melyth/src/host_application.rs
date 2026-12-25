@@ -32,7 +32,7 @@ use crate::interface_session::InterfaceSession;
 use crate::interface_session::session_recovery::recovery_folder;
 use crate::interface_style::{icon_sets_folder, install_icon_sets_in};
 use melyth_actions::keymap::shortcut::ModifierFlags;
-use melyth_engine::part_workers::prepare_parts_off_thread;
+use melyth_foundation::part_workers::prepare_parts_off_thread;
 
 const WIDTH_POINTS: f32 = 1280.0;
 const HEIGHT_POINTS: f32 = 800.0;

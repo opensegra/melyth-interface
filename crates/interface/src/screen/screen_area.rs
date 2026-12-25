@@ -16,7 +16,7 @@ use crate::screen::snapshot_read::{PendingReads, SnapshotRead};
 use crate::screen::window_tree::WindowTree;
 use crate::view_state::shown_changes::ShownChanges;
 use melyth_action_values::data_keys::DataKey;
-use melyth_engine::part_workers::parts_prepare_off_thread;
+use melyth_foundation::part_workers::parts_prepare_off_thread;
 use melyth_interface_draw::draw_list::DrawItem;
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use std::collections::BTreeSet;

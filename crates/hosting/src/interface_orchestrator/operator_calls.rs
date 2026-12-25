@@ -2,7 +2,6 @@ use crate::ffi_host::melyth_engine::MelythEngine;
 use melyth_action_values::operator_connection::OperatorId;
 use melyth_actions::keymap::pressed_binding::prepare_pressed_bindings;
 use melyth_action_values::operator_connection::operator_call::{OperatorCall, OperatorOutcome};
-use melyth_engine::operator_connection::OperatorIdRules;
 use melyth_action_values::operator_connection::operator_place::OperatorPlace;
 use melyth_interface::operations::interface_operators::ROWS;
 use melyth_interface::operations::operator_routes::OperatorHost;

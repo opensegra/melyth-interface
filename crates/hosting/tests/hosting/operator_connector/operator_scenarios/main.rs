@@ -1,7 +1,6 @@
 use melyth_action_values::operator_connection::choice::OperatorChoice;
 use melyth_application::engine_connection::connect_application_engine;
 use melyth_application::engine_host::{hosted_engine_of, started_engine_host};
-use melyth_engine::operator_connection::OperatorIdRules;
 use melyth_interface::operations::operator_routes::OperatorHost;
 mod python_text;
 mod recorded_scenarios;

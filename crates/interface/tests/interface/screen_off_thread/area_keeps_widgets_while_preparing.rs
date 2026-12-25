@@ -1,6 +1,6 @@
 use std::time::{Duration, Instant};
 
-use melyth_engine::part_workers::prepare_parts_off_thread;
+use melyth_foundation::part_workers::prepare_parts_off_thread;
 use melyth_interface::components::widget_mark::WidgetMark;
 use melyth_interface::glyph_atlas::GlyphAtlas;
 use melyth_interface::glyph_atlas::interface_font::INTERFACE_FONT_BYTES;

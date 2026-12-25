@@ -9,7 +9,6 @@ use melyth_action_values::operator_connection::operator_place::{OperatorPlace, S
 use melyth_action_values::operator_connection::operator_readiness::Readiness;
 use melyth_action_values::operator_connection::operator_region::{PlaceRegion, ViewSelectCall};
 use melyth_action_values::operator_connection::sculpt_region_gesture::SculptRegionGesture;
-use melyth_engine::operator_connection::OperatorIdRules;
 use melyth_engine_session::operator_knowledge::installed_operator_knowledge;
 
 use melyth_interface::operations::operator_routes::{self, OperatorHost, Performer, performer_of};
