@@ -6,10 +6,10 @@ use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::rigging::animated_owner::AnimatedOwner;
 use melyth_action_values::rigging::object::kind::ObjectMode;
 use melyth_action_values::rigging::unit_settings::UnitSettings;
+use melyth_action_values::sculpt_paint::brush::common_choices::BrushCurvesSculptBrushType;
 use melyth_action_values::sculpt_paint::choices::SculptDetailTypeMethod;
-use melyth_action_values::sculpt_paint::physics_curves::CurvesSculptTool;
+use melyth_action_values::sculpt_paint::modes::PaintMode;
 use melyth_action_values::unit_text::length_text;
-use melyth_actions::actions_physics::curves_sculpt_action::CurvesSculptAction;
 use melyth_actions::data::DataAction;
 use melyth_actions::operator_ids::Action;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
@@ -23,19 +23,14 @@ const SLOW_SHARE: f64 = 0.05;
 const POINTS_PER_DOUBLING: f64 = 200.0;
 const FIRST_MINIMUM_DISTANCE_METRES: f64 = 0.01;
 const LENGTH_DIGITS: i32 = 3;
-const MINIMUM_DISTANCE: &str = "curves_sculpt_settings.minimum_distance";
+const MINIMUM_DISTANCE: &str = "scene.tool_settings.curves_sculpt.brush.curves_sculpt_settings.minimum_distance";
+const UNIFIED_CURVES_BRUSH: &str = "scene.tool_settings.curves_sculpt.unified_paint_settings";
 
 pub const SIZE_EDIT_OPERATORS: [OperatorId; 3] = [
     OperatorId::OBJECT_VOXEL_SIZE_EDIT,
     OperatorId::SCULPT_DYNTOPO_DETAIL_SIZE_EDIT,
     OperatorId::SCULPT_CURVES_MIN_DISTANCE_EDIT,
 ];
-
-#[derive(Clone, Debug, PartialEq)]
-pub enum SizeTarget {
-    Property(PropertyPath),
-    CurvesMinimumDistance,
-}
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum SizeMotion {
@@ -59,7 +54,7 @@ pub struct DottedBrush {
 #[derive(Clone, Debug, PartialEq)]
 pub struct SizeEditStart {
     pub operator: OperatorId,
-    pub target: SizeTarget,
+    pub target: PropertyPath,
     pub motion: SizeMotion,
     pub range: [f64; 2],
     pub initial: f64,
@@ -139,20 +134,12 @@ impl SizeEdit {
     }
 
     pub fn committed_action(self) -> Action {
-        let chosen = PropertyValue::Float(self.current);
-
-        match self.start.target {
-            SizeTarget::Property(path) => Action::Data(DataAction::SetProperty {
-                path,
-                value: chosen,
-                scope: PropertyScope::default(),
-                gesture: None,
-            }),
-            SizeTarget::CurvesMinimumDistance => Action::CurvesSculpt(CurvesSculptAction::SetSetting {
-                identifier: MINIMUM_DISTANCE.to_owned(),
-                setting: chosen,
-            }),
-        }
+        Action::Data(DataAction::SetProperty {
+            path: self.start.target,
+            value: PropertyValue::Float(self.current),
+            scope: PropertyScope::default(),
+            gesture: None,
+        })
     }
 }
 
@@ -200,7 +187,7 @@ fn voxel_size_start(snapshot: &dyn SnapshotReads, view: &ViewProjection) -> Opti
 
     (largest > 0.0).then(|| SizeEditStart {
         operator: OperatorId::OBJECT_VOXEL_SIZE_EDIT,
-        target: SizeTarget::Property(path),
+        target: path,
         motion: SizeMotion::Linear { change_per_pixel: -finest * VOXEL_SHARE_PER_PIXEL },
         range,
         initial: stored.max(range[0]).min(range[1]),
@@ -237,7 +224,7 @@ fn detail_size_start(snapshot: &dyn SnapshotReads) -> Option<SizeEditStart> {
 
     Some(SizeEditStart {
         operator: OperatorId::SCULPT_DYNTOPO_DETAIL_SIZE_EDIT,
-        target: SizeTarget::Property(PropertyPath::parse(&format!("scene.tool_settings.sculpt.{field}")).ok()?),
+        target: PropertyPath::parse(&format!("scene.tool_settings.sculpt.{field}")).ok()?,
         motion: SizeMotion::Linear { change_per_pixel },
         range,
         initial: f64::from(stored),
@@ -246,20 +233,34 @@ fn detail_size_start(snapshot: &dyn SnapshotReads) -> Option<SizeEditStart> {
     })
 }
 
+fn unified_curves_diameter(snapshot: &dyn SnapshotReads) -> Option<i64> {
+    let read = |identifier: &str| {
+        snapshot.property_value(&PropertyPath::parse(&format!("{UNIFIED_CURVES_BRUSH}.{identifier}")).ok()?)
+    };
+    if read("use_unified_size")? != PropertyValue::Boolean(true) {
+        return None;
+    }
+
+    match read("size")? {
+        PropertyValue::Int(diameter) => Some(diameter),
+        _ => None,
+    }
+}
+
 fn minimum_distance_start(snapshot: &dyn SnapshotReads, pixels_per_point: f32) -> Option<SizeEditStart> {
-    let settings = snapshot.curves_sculpt_settings();
-    let brush = settings.brush_of(settings.tool);
+    let brush = snapshot.active_brush(PaintMode::SculptCurves)?;
+    let diameter_pixels = unified_curves_diameter(snapshot).unwrap_or(i64::from(brush.common.size));
     let curves_to_world = snapshot.world_matrix(snapshot.active_part()?)?;
-    let stored = f64::from(brush.minimum_distance);
+    let stored = f64::from(brush.curves_sculpt.minimum_distance);
 
     Some(SizeEditStart {
         operator: OperatorId::SCULPT_CURVES_MIN_DISTANCE_EDIT,
-        target: SizeTarget::CurvesMinimumDistance,
+        target: PropertyPath::parse(MINIMUM_DISTANCE).ok()?,
         motion: SizeMotion::Doubling { pixels: POINTS_PER_DOUBLING * f64::from(pixels_per_point) },
         range: [0.0, f64::from(f32::MAX)],
         initial: if stored > 0.0 { stored } else { FIRST_MINIMUM_DISTANCE_METRES },
         readout: SizeReadout::Length { label: "Minimum Distance", units: snapshot.unit_settings().clone() },
-        dotted_brush: Some(DottedBrush { radius_pixels: brush.radius_pixels, curves_to_world }),
+        dotted_brush: Some(DottedBrush { radius_pixels: diameter_pixels as f32 * 0.5, curves_to_world }),
     })
 }
 
@@ -271,7 +272,10 @@ pub fn size_edit_polls(snapshot: &dyn SnapshotReads, operator: OperatorId) -> bo
             mode == ObjectMode::Sculpt && snapshot.tool_mode_facts().dynamic_topology
         }
         OperatorId::SCULPT_CURVES_MIN_DISTANCE_EDIT => {
-            mode == ObjectMode::SculptCurves && snapshot.curves_sculpt_settings().tool == CurvesSculptTool::Density
+            mode == ObjectMode::SculptCurves
+                && snapshot
+                    .active_brush(PaintMode::SculptCurves)
+                    .is_some_and(|brush| brush.common.curves_sculpt_brush_type == BrushCurvesSculptBrushType::Density)
         }
         _ => true,
     }
@@ -301,10 +305,14 @@ mod tests {
 
     const EXACT: f64 = 1e-9;
 
+    fn minimum_distance_path() -> PropertyPath {
+        PropertyPath::parse(MINIMUM_DISTANCE).unwrap_or_else(|error| panic!("{MINIMUM_DISTANCE}: {error}"))
+    }
+
     fn start(motion: SizeMotion, initial: f64, range: [f64; 2]) -> SizeEditStart {
         SizeEditStart {
             operator: OperatorId::SCULPT_DYNTOPO_DETAIL_SIZE_EDIT,
-            target: SizeTarget::CurvesMinimumDistance,
+            target: minimum_distance_path(),
             motion,
             range,
             initial,
@@ -375,8 +383,8 @@ mod tests {
 
         assert!(matches!(
             edit.committed_action(),
-            Action::CurvesSculpt(CurvesSculptAction::SetSetting { identifier, setting: PropertyValue::Float(chosen) })
-                if identifier == MINIMUM_DISTANCE && chosen == 0.25
+            Action::Data(DataAction::SetProperty { path, value: PropertyValue::Float(chosen), gesture: None, .. })
+                if path == minimum_distance_path() && chosen == 0.25
         ));
     }
 }

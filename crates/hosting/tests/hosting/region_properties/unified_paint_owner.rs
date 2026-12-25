@@ -13,8 +13,8 @@ use melyth_actions::object::object_actions::object_action::ObjectAction;
 use melyth_actions::operator_ids::Action;
 use melyth_hosting::ffi_viewport_chrome::melyth_viewport_chrome_snapshot::melyth_viewport_tool_header_glue::live_header_rows;
 use melyth_hosting::interface_region_content::melyth_region_properties::melyth_region_content::properties_content_of;
-use melyth_hosting::interface_region_content::unified_paint_owner::paint_owner_root_of;
 use melyth_interface::panels::panel_row::PanelRow;
+use melyth_interface::region::unified_paint_owner::paint_owner_root_of;
 use melyth_interface::viewport_chrome::chrome_mode::ChromeMode;
 use melyth_interface::viewport_chrome::melyth_viewport_tool_header_glue::DIRECTION_IDENTIFIER;
 use melyth_interface::viewport_chrome::paint_context_panels::paint_context_panel_of;
@@ -140,7 +140,7 @@ fn the_sculpt_brush_header_reads_size_strength_their_pressure_and_the_direction_
 #[test]
 fn the_sculpt_context_panel_reads_the_same_owners_as_the_brush_settings() {
     let mut engine = sculpting_cube();
-    let shown = paint_context_panel_of(PaintMode::Sculpt);
+    let shown = paint_context_panel_of(PaintMode::Sculpt).unwrap_or_else(|| panic!("sculpting has a context panel"));
     let paths = paths_of_panel(&engine.published_snapshot(), shown.tab, shown.popup.panel_id);
 
     assert_owned_by(&paths, "size", UNIFIED, BRUSH);

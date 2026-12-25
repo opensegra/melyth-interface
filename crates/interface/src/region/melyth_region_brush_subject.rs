@@ -38,6 +38,12 @@ pub fn source_of(mode: PaintMode) -> BrushSubjectSource {
             brush_type: "weight_brush_type",
             shelf: "brush_weight_paint",
         },
+        PaintMode::SculptCurves => BrushSubjectSource {
+            subject_mode: "sculpt_curves",
+            paint_settings: "curves_sculpt",
+            brush_type: "curves_sculpt_brush_type",
+            shelf: "brush_sculpt_curves",
+        },
     }
 }
 

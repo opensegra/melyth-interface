@@ -50,10 +50,10 @@ fn brush_shelf_of(mode: ChromeMode) -> Option<&'static str> {
         ChromeMode::TexturePaint => Some("view3d_ast_brush_texture_paint"),
         ChromeMode::VertexPaint => Some("view3d_ast_brush_vertex_paint"),
         ChromeMode::WeightPaint => Some("view3d_ast_brush_weight_paint"),
+        ChromeMode::SculptCurves => Some("view3d_ast_brush_sculpt_curves"),
         ChromeMode::Object
         | ChromeMode::Edit
         | ChromeMode::Pose
-        | ChromeMode::SculptCurves
         | ChromeMode::ParticleEdit
         | ChromeMode::SculptGreasePencil
         | ChromeMode::PaintGreasePencil
@@ -93,7 +93,7 @@ fn titled_popover(popup: TablePopup) -> BarOperation {
 }
 
 fn curves_popovers(snapshot: &ViewportChromeSnapshot) -> Vec<BarOperation> {
-    let popovers = snapshot.panels.tool_header.curves_tool.map(curves_brush_popovers).unwrap_or_default();
+    let popovers = snapshot.panels.tool_header.curves_brush_type.map(curves_brush_popovers).unwrap_or_default();
 
     popovers.into_iter().map(|(popup, label)| labelled_popover(popup, label)).collect()
 }

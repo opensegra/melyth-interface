@@ -28,11 +28,12 @@ const TEXTURE_OWNER: &str = "texture";
 const TOOL_FAMILY: &str = "tool";
 const TEXTURE_FAMILY: &str = "texture";
 const INTERFACE_SCALE: f32 = 1.0;
-const SHOWN_BRUSH_CURVES: [(BrushCurve, &str); 4] = [
+const SHOWN_BRUSH_CURVES: [(BrushCurve, &str); 5] = [
     (BrushCurve::DistanceFalloff, "distance_falloff"),
     (BrushCurve::Jitter, "jitter"),
     (BrushCurve::Size, "size"),
     (BrushCurve::Strength, "strength"),
+    (BrushCurve::CurveParameterFalloff, "curve_parameter_falloff"),
 ];
 
 pub fn paint_mode_of(mode: ViewportMode) -> Option<PaintMode> {
@@ -41,7 +42,8 @@ pub fn paint_mode_of(mode: ViewportMode) -> Option<PaintMode> {
         ViewportMode::VertexPaint => Some(PaintMode::VertexPaint),
         ViewportMode::WeightPaint => Some(PaintMode::WeightPaint),
         ViewportMode::TexturePaint => Some(PaintMode::TexturePaint),
-        ViewportMode::Object | ViewportMode::Edit | ViewportMode::Pose | ViewportMode::SculptCurves => None,
+        ViewportMode::SculptCurves => Some(PaintMode::SculptCurves),
+        ViewportMode::Object | ViewportMode::Edit | ViewportMode::Pose => None,
     }
 }
 

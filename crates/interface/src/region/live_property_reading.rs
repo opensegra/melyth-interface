@@ -2,7 +2,6 @@ use crate::panels::cpu_device_rows::{cpu_device_row_arrival, is_a_cpu_device_row
 use crate::panels::id_pointer_types::id_pointer_control;
 use crate::panels::property_definitions::display_unit_token;
 use crate::region::annotation_rows::annotation_property;
-use crate::region::curves_brush_rows::curves_brush_property;
 use crate::region::custom_property_reading::custom_property_reading;
 use crate::region::live_property::LiveProperty;
 use crate::region::settings_row_reading::settings_row_property;
@@ -45,7 +44,6 @@ pub fn live_property_of(engine: &dyn SnapshotReads, path: &str) -> LiveProperty 
     let skipped = cpu_device_arrival_of(engine, path);
 
     let mapped = settings_row_property(engine, path)
-        .or_else(|| curves_brush_property(engine, path))
         .or_else(|| annotation_property(engine, path))
         .or_else(|| custom_property_reading(engine, path));
 

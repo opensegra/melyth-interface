@@ -11,6 +11,7 @@ pub fn brush_shelf_content(engine: &dyn SnapshotReads) -> Option<AssetShelfConte
         PaintMode::TexturePaint => Some(AssetShelfContent::texture_paint()),
         PaintMode::VertexPaint => Some(AssetShelfContent::vertex_paint()),
         PaintMode::WeightPaint => Some(AssetShelfContent::weight_paint()),
+        PaintMode::SculptCurves => Some(AssetShelfContent::sculpt_curves()),
     }
 }
 

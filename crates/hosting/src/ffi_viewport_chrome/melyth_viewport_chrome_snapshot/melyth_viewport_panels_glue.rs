@@ -82,9 +82,9 @@ fn insert_paint_context_panel(
     mode: PaintMode,
     poll_reads: &[(&'static str, ShownValue)],
 ) {
+    let Some(shown) = paint_context_panel_of(mode) else { return };
     let Some(brush) = engine.active_brush(mode) else { return };
 
-    let shown = paint_context_panel_of(mode);
     let mut reads = poll_reads.to_vec();
 
     reads.extend(brush_capability_reads(&brush.common));

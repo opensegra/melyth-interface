@@ -60,6 +60,7 @@ node	body	1	when BrushCapabilitiesImagePaint.has_radius		property	property.use_u
 node	body	1	when BrushCapabilitiesImagePaint.has_radius		property	property.use_pressure_strength	Brush.use_pressure_strength		toggle	1		STYLUS_PRESSURE
 panel	context.curves_sculpt	VIEW3D_PT_tools_brush_falloff	Falloff		0	0	when Brush.curves_sculpt_brush_type != "ADD" && Brush.curves_sculpt_brush_type != "DELETE"	
 node	body	0			property	property.curve_distance_falloff_preset	Brush.curve_distance_falloff_preset	Falloff Curve Preset	expanded	Smooth	
+node	body	0	when Brush.curve_distance_falloff_preset == "CUSTOM"		operator	template.curve_mapping	Curve Mapping		
 panel	context.curves_sculpt	VIEW3D_PT_curves_sculpt_add_shape	Curves Sculpt Add Curve Options		0	0		
 node	body	0			column	1	Interpolate
 node	body	1	when		property	property.use_length_interpolate	BrushCurvesSculptSettings.use_length_interpolate	Length	toggle	0	
@@ -79,4 +80,4 @@ panel	context.curves_sculpt	VIEW3D_PT_curves_sculpt_grow_shrink_scaling	Curves G
 node	body	0	when		property	property.use_uniform_scale	BrushCurvesSculptSettings.use_uniform_scale	Scale Uniform	toggle	0	
 node	body	0	when		property	property.minimum_length	BrushCurvesSculptSettings.minimum_length	Minimum Length	number	0.000	
 panel	context.curves_sculpt	VIEW3D_PT_curves_sculpt_parameter_falloff	Curves Sculpt Parameter Falloff		0	0		
-node	body	0	when		operator	template.curve_mapping	Curve Mapping		#3092
+node	body	0	when		operator	template.curve_mapping	Curve Mapping		

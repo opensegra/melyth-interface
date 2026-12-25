@@ -18,11 +18,14 @@ pub struct PaintContextPanel {
     pub tab: &'static str,
 }
 
-pub fn paint_context_panel_of(mode: PaintMode) -> PaintContextPanel {
-    match mode {
-        PaintMode::Sculpt => PaintContextPanel { popup: SCULPT_CONTEXT, tab: "context.sculpt" },
-        PaintMode::VertexPaint => PaintContextPanel { popup: VERTEX_PAINT_CONTEXT, tab: "context.vertex_paint" },
-        PaintMode::WeightPaint => PaintContextPanel { popup: WEIGHT_PAINT_CONTEXT, tab: "context.weight_paint" },
-        PaintMode::TexturePaint => PaintContextPanel { popup: TEXTURE_PAINT_CONTEXT, tab: "context.texture_paint" },
-    }
+pub fn paint_context_panel_of(mode: PaintMode) -> Option<PaintContextPanel> {
+    let (popup, tab) = match mode {
+        PaintMode::Sculpt => (SCULPT_CONTEXT, "context.sculpt"),
+        PaintMode::VertexPaint => (VERTEX_PAINT_CONTEXT, "context.vertex_paint"),
+        PaintMode::WeightPaint => (WEIGHT_PAINT_CONTEXT, "context.weight_paint"),
+        PaintMode::TexturePaint => (TEXTURE_PAINT_CONTEXT, "context.texture_paint"),
+        PaintMode::SculptCurves => return None,
+    };
+
+    Some(PaintContextPanel { popup, tab })
 }

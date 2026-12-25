@@ -123,7 +123,8 @@ pub fn paint_settings_name(mode: ViewportMode) -> Option<&'static str> {
         ViewportMode::VertexPaint => Some("vertex_paint"),
         ViewportMode::WeightPaint => Some("weight_paint"),
         ViewportMode::TexturePaint => Some("image_paint"),
-        ViewportMode::Object | ViewportMode::Edit | ViewportMode::Pose | ViewportMode::SculptCurves => None,
+        ViewportMode::SculptCurves => Some("curves_sculpt"),
+        ViewportMode::Object | ViewportMode::Edit | ViewportMode::Pose => None,
     }
 }
 

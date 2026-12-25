@@ -90,10 +90,10 @@ pub fn paint_settings_path(mode: ChromeMode) -> Option<&'static str> {
         ChromeMode::VertexPaint => Some("scene.tool_settings.vertex_paint"),
         ChromeMode::WeightPaint => Some("scene.tool_settings.weight_paint"),
         ChromeMode::TexturePaint => Some("scene.tool_settings.image_paint"),
+        ChromeMode::SculptCurves => Some("scene.tool_settings.curves_sculpt"),
         ChromeMode::Object
         | ChromeMode::Edit
         | ChromeMode::Pose
-        | ChromeMode::SculptCurves
         | ChromeMode::ParticleEdit
         | ChromeMode::SculptGreasePencil
         | ChromeMode::PaintGreasePencil
@@ -152,10 +152,10 @@ pub fn brush_paint_mode(mode: ChromeMode) -> Option<PaintMode> {
         ChromeMode::VertexPaint => Some(PaintMode::VertexPaint),
         ChromeMode::WeightPaint => Some(PaintMode::WeightPaint),
         ChromeMode::TexturePaint => Some(PaintMode::TexturePaint),
+        ChromeMode::SculptCurves => Some(PaintMode::SculptCurves),
         ChromeMode::Object
         | ChromeMode::Edit
         | ChromeMode::Pose
-        | ChromeMode::SculptCurves
         | ChromeMode::ParticleEdit
         | ChromeMode::SculptGreasePencil
         | ChromeMode::PaintGreasePencil
