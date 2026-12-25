@@ -1,12 +1,32 @@
 use super::*;
-use melyth_actions::operator_names::help_links::HelpPage;
-use melyth_actions::operator_names::help_links::property_guide_url;
+use melyth_actions::operator_names::help_links::{GUIDE, HOME, HelpPage, help_destination, property_guide_url};
 use melyth_hosting::ffi_screen::melyth_screen_app_operators::record_bug_draft;
 use melyth_hosting::ffi_screen::melyth_screen_app_operators::{app_operator_outcome, entered_workspace};
 use melyth_hosting::interface_orchestrator::pointer_picks::drives_paint_stroke;
 use melyth_interface::screen::melyth_screen_commands::show_workspace_from_bar;
 use melyth_interface::screen::melyth_screen_operator::OperatorEventOutcome;
 use melyth_screen_values::workspace::workspace_shelf::WorkspaceShelf;
+
+const API_PRESET: &str = "wm.url_open_preset.api";
+const DOCUMENTATION_LINK: &str = "wm.url_open.https://docs.";
+
+fn web_destination(operation: &PressedOperation) -> Option<(Option<HelpPage>, &'static str)> {
+    match operation.operator()? {
+        OperatorId::WM_DOC_VIEW | OperatorId::WM_DOC_VIEW_MANUAL => Some((None, GUIDE)),
+        OperatorId::WM_URL_OPEN | OperatorId::WM_URL_OPEN_PRESET => {
+            let named = operation.control_id();
+
+            if let Some((page, url)) = help_destination(&named) {
+                return Some((Some(page), url));
+            }
+
+            let explains = named == API_PRESET || named.starts_with(DOCUMENTATION_LINK);
+
+            Some((None, if explains { GUIDE } else { HOME }))
+        }
+        _ => None,
+    }
+}
 
 impl InterfaceSession {
     pub(crate) fn open_help_page(&mut self, page: HelpPage, url: &str) -> bool {
@@ -28,7 +48,18 @@ impl InterfaceSession {
             .or_else(|| self.ran_repeat_operator(operation))
             .or_else(|| self.ran_window_operator(operation))
             .or_else(|| self.ran_batch_rename(operation))
+            .or_else(|| self.ran_clear_recent(operation))
             .or_else(|| self.ran_menu_search(operation))
+            .or_else(|| self.ran_web_operator(operation))
+    }
+
+    fn ran_web_operator(&mut self, operation: &PressedOperation) -> Option<bool> {
+        let (page, url) = web_destination(operation)?;
+
+        Some(match page {
+            Some(page) => self.open_help_page(page, url),
+            None => crate::host_menu_choices::open_help_url(url),
+        })
     }
 
     pub fn run_operator(&mut self, operation: &PressedOperation) -> bool {
@@ -133,5 +164,25 @@ impl InterfaceSession {
         self.show_opening_mode(&shown);
 
         true
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use melyth_action_values::operator_connection::choice::{ChoicePart, OperatorChoice};
+
+    fn web_row(operator: OperatorId, named: &str) -> PressedOperation {
+        PressedOperation::of_choice(operator, OperatorChoice::of_parts(vec![ChoicePart::Text(named.to_owned())]))
+    }
+
+    #[test]
+    fn web_rows_open_melyth_s_own_pages() {
+        let page_of = |operator, named| web_destination(&web_row(operator, named));
+
+        assert_eq!(page_of(OperatorId::WM_URL_OPEN_PRESET, "manual"), Some((Some(HelpPage::Manual), GUIDE)));
+        assert_eq!(page_of(OperatorId::WM_URL_OPEN_PRESET, "api"), Some((None, GUIDE)));
+        assert_eq!(page_of(OperatorId::WM_URL_OPEN_PRESET, "credits"), Some((None, HOME)));
+        assert_eq!(page_of(OperatorId::OBJECT_DELETE, "manual"), None);
     }
 }

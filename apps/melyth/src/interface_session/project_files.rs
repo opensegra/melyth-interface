@@ -93,7 +93,10 @@ impl InterfaceSession {
 
     pub(super) fn noted_recent_file(&mut self, path: &str) {
         self.user_state.record_recent_file(path);
+        self.wrote_user_state();
+    }
 
+    pub(super) fn wrote_user_state(&self) {
         if self.keeps_user_files() {
             let _ = write_default_user_state(&self.user_state);
         }
