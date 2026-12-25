@@ -15,6 +15,7 @@ use melyth_render::renderer_core_viewport_new::window_surface::WindowSurface;
 use melyth_render_core::gpu_core::display_space::DisplaySpace;
 use melyth_render_core::gpu_core::mapped_buffer_read::read_mapped_buffer;
 use melyth_render_core::interface_icons::brush_previews::{BRUSH_PREVIEW_PICTURE_BASE, brush_preview_pixels};
+use melyth_render_core::interface_icons::icon_set::drawn_icon_revision;
 
 use crate::render_interface_region::half_float_pixels::byte_from_half;
 use melyth_render::renderer_core_viewport_new::window_surface::SurfaceFrame;
@@ -150,7 +151,7 @@ pub struct RetainedWindow {
     painter: InterfacePainter,
     atlas: GlyphAtlas,
     pixels_per_point: f32,
-    packed_pictures: BTreeSet<PictureId>,
+    packed_pictures: PackedPictures,
     retained: Option<RetainedRegion>,
     retained_groups: BTreeSet<PaintGroupId>,
     owes_presentation: bool,
@@ -192,7 +193,7 @@ impl RetainedWindow {
             painter,
             atlas,
             pixels_per_point,
-            packed_pictures: BTreeSet::new(),
+            packed_pictures: PackedPictures::default(),
             retained: None,
             retained_groups: BTreeSet::new(),
             owes_presentation: false,
@@ -432,25 +433,38 @@ impl RetainedWindow {
     }
 }
 
+#[derive(Default)]
+struct PackedPictures {
+    uploaded: BTreeSet<PictureId>,
+    drawn_revision: u64,
+}
+
 fn upload_packed_pictures(
     painter: &mut InterfacePainter,
     gpu: &Gpu,
-    packed_pictures: &mut BTreeSet<PictureId>,
+    packed_pictures: &mut PackedPictures,
     items: &[DrawItem],
 ) {
+    let drawn_revision = drawn_icon_revision();
+
+    if packed_pictures.drawn_revision != drawn_revision {
+        packed_pictures.uploaded.clear();
+        packed_pictures.drawn_revision = drawn_revision;
+    }
+
     for draw_item in items {
         let DrawItem::Picture(mark) = draw_item else { continue };
-        if mark.picture.0 < BRUSH_PREVIEW_PICTURE_BASE || packed_pictures.contains(&mark.picture) {
+        if mark.picture.0 < BRUSH_PREVIEW_PICTURE_BASE || packed_pictures.uploaded.contains(&mark.picture) {
             continue;
         }
 
-        packed_pictures.insert(mark.picture);
+        packed_pictures.uploaded.insert(mark.picture);
         let Ok(Some(preview)) = brush_preview_pixels(mark.picture.0) else { continue };
 
         let pixels = PicturePixels { rgba: &preview.rgba, width: preview.width, height: preview.height, shows_transparency: false };
 
         if painter.set_picture(&gpu.device, &gpu.queue, mark.picture, pixels).is_err() {
-            packed_pictures.remove(&mark.picture);
+            packed_pictures.uploaded.remove(&mark.picture);
         }
     }
 }

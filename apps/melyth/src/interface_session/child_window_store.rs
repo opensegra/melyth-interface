@@ -1,10 +1,12 @@
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeMap;
 
 use melyth_interface::view_state::screen_entry::ScreenEntry;
 
+use super::icon_supply::SuppliedIcons;
+
 pub struct ChildWindow {
     pub entry: ScreenEntry,
-    pub icons: BTreeSet<String>,
+    pub icons: SuppliedIcons,
 }
 
 #[derive(Default)]

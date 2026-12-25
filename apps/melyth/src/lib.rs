@@ -34,6 +34,7 @@ pub mod host_viewport_layers;
 pub mod host_window;
 pub mod interface_component;
 pub mod interface_session;
+pub mod interface_style;
 pub mod layer_transaction;
 pub mod region_properties;
 pub mod region_screen;

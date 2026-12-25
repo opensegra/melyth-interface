@@ -829,7 +829,7 @@ fn a_twist_turns_the_selected_cube_about_up_in_one_undo_step_only_while_the_trac
     let key = ("Layout".to_owned(), 1);
     let cube = melyth.engine.project().selection().active.unwrap_or_else(|| panic!("the start-up cube is active"));
     let placed = |melyth: &MelythEngine| {
-        melyth.engine.project().part(cube).map(|part| part.transform.clone()).unwrap_or_else(|| panic!("the cube"))
+        melyth.engine.project().part(cube).map(|part| part.transform).unwrap_or_else(|| panic!("the cube"))
     };
     let start = placed(&melyth);
     let steps = engine_of(&mut melyth).history.undo_history.position();

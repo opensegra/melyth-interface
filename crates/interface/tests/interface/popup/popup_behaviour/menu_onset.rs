@@ -89,7 +89,7 @@ fn a_chosen_row_shows_at_once_and_the_rest_fade_in_without_moving() -> TestOutco
     assert!(settled.redraw && !settled.animating);
     assert!(shares(&stack, LONG_MENU_ROWS)?.iter().all(|share| *share == 1.0));
     assert_eq!(places(&stack, LONG_MENU_ROWS)?, before);
-    assert!(ONSET_SECONDS < 0.25);
+    const { assert!(ONSET_SECONDS < 0.25) };
 
     Ok(())
 }

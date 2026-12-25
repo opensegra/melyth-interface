@@ -14261,3 +14261,20 @@ contact are not covered yet.
 `WorkspaceReference` and `SOURCE_TO_MELYTH_AXES`. Names the engine owns stay until opensegra/melyth#2789 changes them.
 Web addresses, installed paths and names from outside file formats stay, because they must match something outside.
 `name_map.py --check` refuses a reference name the table does not list as kept.
+
+## D-22405 · The interface and its icons are a choice, and Melyth's are the default
+
+**Where:** apps/melyth/src/interface_style.rs, apps/melyth/src/interface_session/interface_choice.rs, crates/interface/src/render_interface_painter/interface_painter.wgsl
+
+2026-12-25. Preferences > Interface > Appearance has two lists. Interface chooses Melyth or Classic: its workspaces and
+its matching icons. Icons chooses the icons alone. Both change the open windows at once and are kept in
+`user-state.json`. `-interfaceStyle CLASSIC` and `-iconSet CLASSIC` choose for one launch and are not kept, so a tracer
+run does not change what the person sees next time.
+
+The Classic icons are compiled into debug builds only. A release build has Melyth's icons, and Classic there shows
+Melyth's icons. Any other set is a `.pack` file in `~/Library/Application Support/Melyth/Icon Sets`, built with the
+engine's `tools/interface-icons/pack_icons.py --set <folder> <file>` and read when the application starts. An icon the
+set does not hold is drawn from Melyth's, and a set with an unreadable icon is refused with the reason.
+
+An icon's white and grey parts take the text colour, and its coloured parts keep their own hue, darkened under dark
+text. Before, both were multiplied by the text colour, which turned green and red nearly black on a light theme.

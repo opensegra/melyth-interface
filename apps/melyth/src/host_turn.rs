@@ -3,7 +3,6 @@ use melyth_foundation::interface_theme::space_colours::{SpaceKind, space_colours
 use melyth_interface::hit_path::region_event::RegionEvent;
 use melyth_render::renderer_core_viewport_new::gpu::GpuContext;
 use melyth_screen_values::editor_area_state::workspace_layout_store::WorkspaceLayoutStore;
-use melyth_screen_values::workspace::Workspace;
 use objc2::MainThreadMarker;
 use objc2_app_kit::{NSEvent, NSEventType};
 
@@ -407,7 +406,7 @@ impl HostTurn {
         self.drained_app_requests();
 
         let mut facts = facts_of(
-            Workspace::blender(),
+            self.session.interface_style().workspaces(),
             (self.session.hovered_family(), self.session.pointer_place()),
             self.session.shown_viewport_mode(),
             self.session.active_tool().as_deref(),
@@ -424,7 +423,7 @@ impl HostTurn {
 
         if self.shown_workspace_changed() {
             let mut updated_facts = facts_of(
-                Workspace::blender(),
+                self.session.interface_style().workspaces(),
                 (self.session.hovered_family(), self.session.pointer_place()),
                 self.session.shown_viewport_mode(),
                 self.session.active_tool().as_deref(),
