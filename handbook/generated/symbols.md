@@ -6123,7 +6123,7 @@ Melyth interface: 38 modules as one library
 | `BatchRenameDraft` | struct | crates/interface/src/popup/batch_rename_form.rs |
 | `BatchRenameDraft::of` | method | crates/interface/src/popup/batch_rename_form.rs |
 | `BatchRenameDraft::action` | method | crates/interface/src/popup/batch_rename_form.rs |
-| `BatchRenameDraft::refusal` | method | crates/interface/src/popup/batch_rename_form.rs |
+| `BatchRenameDraft::refusals` | method | crates/interface/src/popup/batch_rename_form.rs |
 | `BatchRenameDraft::adopted` | method | crates/interface/src/popup/batch_rename_form.rs |
 | `BatchRenameDraft::form` | method | crates/interface/src/popup/batch_rename_form.rs |
 | `RecentFilesRemoved` | enum | crates/interface/src/popup/clear_recent_form.rs |
@@ -8090,7 +8090,6 @@ Melyth interface: 38 modules as one library
 | `INFO_EMPTY_MESSAGE` | const | crates/interface/src/text_editors/melyth_text_editors_snapshot.rs |
 | `TextEditorsCommandOutcome` | enum | crates/interface/src/text_editors/melyth_text_editors_snapshot.rs |
 | `InfoCommandOutcome` | enum | crates/interface/src/text_editors/melyth_text_editors_snapshot.rs |
-| `missing_python_reason` | fn | crates/interface/src/text_editors/melyth_text_editors_snapshot.rs |
 | `body_revision_of` | fn | crates/interface/src/text_editors/melyth_text_editors_snapshot.rs |
 | `spot_of` | fn | crates/interface/src/text_editors/melyth_text_editors_snapshot.rs |
 | `shown_text_of` | fn | crates/interface/src/text_editors/melyth_text_editors_snapshot.rs |

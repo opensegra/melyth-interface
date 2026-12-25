@@ -1,7 +1,7 @@
 use melyth_action_values::extensions::repository::{ExtensionRepository, RepositorySource};
 use melyth_actions::actions_script::extension_action::ExtensionAction;
 use melyth_actions::operator_names::shell_operator_confirmations::ShellOperatorConfirmation;
-use melyth_engine::extension_core::extension_registry::ExtensionRegistry;
+use melyth_engine_session::active_extension_repository::ActiveExtensionRepository;
 
 const REMOVE_LABEL: &str = "Remove Repository";
 const REMOVE_WITH_FILES_LABEL: &str = "Remove Repository & Files";
@@ -39,13 +39,12 @@ fn files_of(repository: &ExtensionRepository, extensions_root: &str) -> Reposito
 }
 
 impl RepositoryRemoval {
-    pub fn of_active(registry: &ExtensionRegistry, wants_files_removed: bool) -> Option<Self> {
-        let index = registry.preferences.active_repository;
-        let repository = registry.preferences.repositories.get(index)?;
+    pub fn of_active(active: ActiveExtensionRepository<'_>, wants_files_removed: bool) -> Self {
+        let ActiveExtensionRepository { index, repository, extensions_root } = active;
         let files =
-            if wants_files_removed { files_of(repository, &registry.extensions_root) } else { RepositoryFiles::Kept };
+            if wants_files_removed { files_of(repository, extensions_root) } else { RepositoryFiles::Kept };
 
-        Some(Self { index, name: repository.name.clone(), files })
+        Self { index, name: repository.name.clone(), files }
     }
 
     pub fn confirmation(&self) -> ShellOperatorConfirmation {
