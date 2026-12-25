@@ -770,6 +770,8 @@ Melyth hosting: the main-thread host that joins the interface's parts to the eng
 | `forget_closed_views` | fn | crates/hosting/src/operator_connector.rs |
 | `view_facts_of` | fn | crates/hosting/src/operator_connector/view_facts.rs |
 | `AnimationPartHost` | struct | crates/hosting/src/part_hosts/animation_host.rs |
+| `media_annotation_subject` | fn | crates/hosting/src/part_hosts/annotation_presses.rs |
+| `applied_annotation_press` | fn | crates/hosting/src/part_hosts/annotation_presses.rs |
 | `SpreadsheetPartHost` | struct | crates/hosting/src/part_hosts/data_browser_hosts.rs |
 | `FileBrowserPartHost` | struct | crates/hosting/src/part_hosts/data_browser_hosts.rs |
 | `AssetBrowserPartHost` | struct | crates/hosting/src/part_hosts/data_browser_hosts.rs |
@@ -3481,7 +3483,6 @@ Melyth interface: 38 modules as one library
 | `SAMPLE_LINE_LINE` | const | crates/interface/src/image_editor/image_editor_controls.rs |
 | `SCOPE_FULL_SAMPLE` | const | crates/interface/src/image_editor/image_editor_controls.rs |
 | `SCOPE_ACCURACY` | const | crates/interface/src/image_editor/image_editor_controls.rs |
-| `ANNOTATION_ARRIVES` | const | crates/interface/src/image_editor/image_editor_controls.rs |
 | `PAINT_POPOVER_PREFIX` | const | crates/interface/src/image_editor/image_editor_controls.rs |
 | `ImageListKind` | enum | crates/interface/src/image_editor/image_editor_controls.rs |
 | `ImageListKind::press_of` | method | crates/interface/src/image_editor/image_editor_controls.rs |
@@ -4556,6 +4557,7 @@ Melyth interface: 38 modules as one library
 | `MediaEditorRegion::sidebar_tab` | method | crates/interface/src/media_editors/media_editor_region/side_panels.rs |
 | `MediaEditorRegion::toolbar_tab` | method | crates/interface/src/media_editors/media_editor_region/side_panels.rs |
 | `MediaEditorRegion::adopt_side_regions` | method | crates/interface/src/media_editors/media_editor_region/side_panels.rs |
+| `MediaEditorRegion::adopt_sidebar_content` | method | crates/interface/src/media_editors/media_editor_region/side_panels.rs |
 | `MediaEditorRegion::side_panel_property_paths` | method | crates/interface/src/media_editors/media_editor_region/side_panels.rs |
 | `MediaEditorRegion::side_panels_need_values` | method | crates/interface/src/media_editors/media_editor_region/side_panels.rs |
 | `MediaEditorRegion::adopt_side_panel_values` | method | crates/interface/src/media_editors/media_editor_region/side_panels.rs |
@@ -4632,6 +4634,7 @@ Melyth interface: 38 modules as one library
 | `ClipPollFacts` | struct | crates/interface/src/media_editors/melyth_media_editors_poll_reads.rs |
 | `SequencerPollFacts` | struct | crates/interface/src/media_editors/melyth_media_editors_poll_reads.rs |
 | `media_poll_reads` | fn | crates/interface/src/media_editors/melyth_media_editors_poll_reads.rs |
+| `insert_shown_reads` | fn | crates/interface/src/media_editors/melyth_media_editors_poll_reads.rs |
 | `insert_media_poll_reads` | fn | crates/interface/src/media_editors/melyth_media_editors_poll_reads.rs |
 | `PreviewPicturePixels` | struct | crates/interface/src/media_editors/melyth_media_editors_preview_content.rs |
 | `sequencer_view_shown` | fn | crates/interface/src/media_editors/melyth_media_editors_preview_content.rs |
@@ -4744,6 +4747,7 @@ Melyth interface: 38 modules as one library
 | `SidebarPanels::tab` | method | crates/interface/src/media_editors/sidebar_panels.rs |
 | `SidebarPanels::show_tab` | method | crates/interface/src/media_editors/sidebar_panels.rs |
 | `SidebarPanels::place` | method | crates/interface/src/media_editors/sidebar_panels.rs |
+| `SidebarPanels::adopt_content` | method | crates/interface/src/media_editors/sidebar_panels.rs |
 | `SidebarPanels::property_paths` | method | crates/interface/src/media_editors/sidebar_panels.rs |
 | `SidebarPanels::needs_values` | method | crates/interface/src/media_editors/sidebar_panels.rs |
 | `SidebarPanels::adopt_values` | method | crates/interface/src/media_editors/sidebar_panels.rs |
@@ -6887,6 +6891,23 @@ Melyth interface: 38 modules as one library
 | `distance_points` | fn | crates/interface/src/reference_editor/reference_view_transform.rs |
 | `segment_point` | fn | crates/interface/src/reference_editor/reference_view_transform.rs |
 | `snapped_to_grid` | fn | crates/interface/src/reference_editor/reference_view_transform.rs |
+| `AnnotationPanelShown` | struct | crates/interface/src/region/annotation_panel.rs |
+| `side_panel_annotation_content` | fn | crates/interface/src/region/annotation_panel.rs |
+| `annotation_panel_shown` | fn | crates/interface/src/region/annotation_panel.rs |
+| `ANNOTATION_LAYERS` | const | crates/interface/src/region/annotation_rows.rs |
+| `ANNOTATION_FAMILY` | const | crates/interface/src/region/annotation_rows.rs |
+| `TOOL_THICKNESS_PATH` | const | crates/interface/src/region/annotation_rows.rs |
+| `AnnotationSubject` | enum | crates/interface/src/region/annotation_rows.rs |
+| `AnnotationSubject::setting_paths` | method | crates/interface/src/region/annotation_rows.rs |
+| `is_annotation_row_path` | fn | crates/interface/src/region/annotation_rows.rs |
+| `annotation_property` | fn | crates/interface/src/region/annotation_rows.rs |
+| `annotation_request` | fn | crates/interface/src/region/annotation_rows.rs |
+| `annotation_layer_request` | fn | crates/interface/src/region/annotation_rows.rs |
+| `new_annotation_action` | fn | crates/interface/src/region/annotation_rows.rs |
+| `unlinked_annotation_action` | fn | crates/interface/src/region/annotation_rows.rs |
+| `annotation_press_action` | fn | crates/interface/src/region/annotation_rows.rs |
+| `add_annotation_content` | fn | crates/interface/src/region/annotation_rows.rs |
+| `annotation_poll_reads` | fn | crates/interface/src/region/annotation_rows.rs |
 | `BRUSH_TYPE` | const | crates/interface/src/region/curves_brush_rows.rs |
 | `DENSITY_MODE` | const | crates/interface/src/region/curves_brush_rows.rs |
 | `curves_brush_path` | fn | crates/interface/src/region/curves_brush_rows.rs |
@@ -6954,6 +6975,7 @@ Melyth interface: 38 modules as one library
 | `viewport_mode_of` | fn | crates/interface/src/region/melyth_region_content.rs |
 | `active_collection_name` | fn | crates/interface/src/region/melyth_region_content.rs |
 | `grease_pencil_tool_table` | fn | crates/interface/src/region/melyth_region_content.rs |
+| `armature_edit_tool_table` | fn | crates/interface/src/region/melyth_region_content.rs |
 | `paint_settings_name` | fn | crates/interface/src/region/melyth_region_content.rs |
 | `part_facts_of` | fn | crates/interface/src/region/melyth_region_content.rs |
 | `scene_facts_of` | fn | crates/interface/src/region/melyth_region_content.rs |
@@ -7212,12 +7234,8 @@ Melyth interface: 38 modules as one library
 | `MOTION_PATH_SETTINGS` | const | crates/interface/src/region/settings_row_reading.rs |
 | `settings_row_property` | fn | crates/interface/src/region/settings_row_reading.rs |
 | `settings_row_request` | fn | crates/interface/src/region/settings_row_reading.rs |
-| `ShapeKeyEdit` | enum | crates/interface/src/region/shape_key_rows.rs |
 | `vertex_group_names` | fn | crates/interface/src/region/shape_key_rows.rs |
 | `shape_key_owner_roots` | fn | crates/interface/src/region/shape_key_rows.rs |
-| `shape_key_row_property` | fn | crates/interface/src/region/shape_key_rows.rs |
-| `changed_settings` | fn | crates/interface/src/region/shape_key_rows.rs |
-| `shape_key_row_request` | fn | crates/interface/src/region/shape_key_rows.rs |
 | `panels_of_tab` | fn | crates/interface/src/region/tab_layout.rs |
 | `panels_of_tabs` | fn | crates/interface/src/region/tab_layout.rs |
 | `property_paths_of` | fn | crates/interface/src/region/tab_layout.rs |

@@ -12,7 +12,7 @@ use crate::animation_editors::animation_editor_paths::NO_VERTEX_GROUP;
 use crate::animation_editors::editor_property::ShapeKeyField;
 use crate::animation_editors::melyth_animation_editors_engine::{number_of, text_of};
 use crate::animation_editors::sidebar_facts::ShapeKeyFacts;
-use crate::region::shape_key_rows::{ShapeKeyEdit, changed_settings, vertex_group_names};
+use crate::region::shape_key_rows::vertex_group_names;
 
 fn option_of(identifier: String, label: &str) -> ChoiceOption {
     ChoiceOption { identifier, label: label.to_owned(), icon: None, tooltip: None, arrives: None }
@@ -67,18 +67,22 @@ pub fn edited_shape_key(
     field: ShapeKeyField,
     shown: &ShownValue,
 ) -> Option<ShapeKeySettings> {
-    let edit = match field {
-        ShapeKeyField::Strength => ShapeKeyEdit::Strength(number_of(shown)?),
-        ShapeKeyField::SliderMin => ShapeKeyEdit::SliderMin(number_of(shown)?),
-        ShapeKeyField::SliderMax => ShapeKeyEdit::SliderMax(number_of(shown)?),
-        ShapeKeyField::VertexGroup => ShapeKeyEdit::VertexGroup(match text_of(shown)? {
-            NO_VERTEX_GROUP => String::new(),
-            index => vertex_groups.get(index.parse::<usize>().ok()?)?.clone(),
-        }),
-        ShapeKeyField::RelativeTo => ShapeKeyEdit::RelativeTo(text_of(shown)?.parse().ok()?),
-    };
+    let mut settings = ShapeKeySettings::of(key);
 
-    Some(changed_settings(key, edit))
+    match field {
+        ShapeKeyField::Strength => settings.value = number_of(shown)?,
+        ShapeKeyField::SliderMin => settings.slider_min = number_of(shown)?.min(key.slider_max),
+        ShapeKeyField::SliderMax => settings.slider_max = number_of(shown)?.max(key.slider_min),
+        ShapeKeyField::VertexGroup => {
+            settings.vertex_group = match text_of(shown)? {
+                NO_VERTEX_GROUP => String::new(),
+                index => vertex_groups.get(index.parse::<usize>().ok()?)?.clone(),
+            }
+        }
+        ShapeKeyField::RelativeTo => settings.relative_to = text_of(shown)?.parse().ok()?,
+    }
+
+    Some(settings)
 }
 
 pub fn change_shape_key_plan(
@@ -93,7 +97,7 @@ pub fn change_shape_key_plan(
 
     Some(PressPlan::of_action(ObjectDataAction::EditShapeKeys {
         owner,
-        operation: ShapeKeyOperation::SetKey { index, settings },
+        operation: ShapeKeyOperation::SetKey { index, settings, gesture: None },
     }))
 }
 

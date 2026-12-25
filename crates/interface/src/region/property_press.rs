@@ -13,7 +13,6 @@ use crate::region::melyth_region_node_modifier::node_modifier_property_request;
 use crate::region::melyth_region_node_view::node_view_request;
 use crate::region::melyth_region_widgets::parse_widget_property_request;
 use crate::region::settings_row_reading::settings_row_request;
-use crate::region::shape_key_rows::shape_key_row_request;
 
 pub fn property_action_of(
     engine: &dyn SnapshotReads,
@@ -26,7 +25,6 @@ pub fn property_action_of(
     }
 
     let mapped = settings_row_request(engine, path, shown)
-        .or_else(|| shape_key_row_request(engine, path, shown))
         .or_else(|| curves_brush_request(engine, path, shown))
         .or_else(|| annotation_request(engine, path, shown))
         .or_else(|| parse_widget_property_request(path, shown, gesture))

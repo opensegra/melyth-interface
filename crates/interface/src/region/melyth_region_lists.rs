@@ -75,9 +75,10 @@ pub fn engine_lists_of(
 
     lists.extend(found.volume_grids.map(|rows| (GRIDS.to_owned(), listed_rows(rows))));
 
+    lists.extend(found.vertex_groups.map(|rows| (VERTEX_GROUPS.to_owned(), listed_rows(rows))));
+
     if let Some(layers) = found.mesh_layers {
         lists.extend([
-            (VERTEX_GROUPS.to_owned(), listed_rows(layers.vertex_groups)),
             (ATTRIBUTES.to_owned(), listed_rows(layers.attributes)),
             (COLOR_ATTRIBUTES.to_owned(), listed_rows(layers.color_attributes)),
             (UV_LAYERS.to_owned(), listed_rows(layers.uv_maps)),
