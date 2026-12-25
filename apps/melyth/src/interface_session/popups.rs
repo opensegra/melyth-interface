@@ -1,4 +1,5 @@
 use super::*;
+use crate::host_window::system_reduces_motion;
 use melyth_interface::hit_path::region_event::LogicalPointerButton;
 use melyth_interface::popup::popup_openers::PopupOpener;
 use melyth_interface::popup::popup_reply::StackReply;
@@ -8,6 +9,10 @@ use melyth_interface::screen::operator_enum_menus::{OpenedEnumMenu, operator_enu
 impl InterfaceSession {
     pub(super) fn open_requested_popups(&mut self) {
         let area = self.entry.screen.keyed_area();
+
+        if !self.entry.opened_popups.is_empty() {
+            self.popups.note_fading_menus(!system_reduces_motion());
+        }
 
         for (control_id, spec) in std::mem::take(&mut self.entry.opened_popups) {
             let is_tooltip = matches!(spec.content, PopupContent::Tooltip(_));

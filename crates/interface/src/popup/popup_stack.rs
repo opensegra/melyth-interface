@@ -9,6 +9,7 @@ use crate::popup::form_rows::FormRow;
 use crate::popup::icon_grid_spec::{IconGridCell, IconGridSpec, PREVIEW_ICON_SCALE};
 use crate::popup::menu_list_spec::{MINIMUM_WIDTH_POINTS, MenuListSpec};
 use crate::popup::menu_motion_towards::MotionTowards;
+use crate::popup::menu_onset::MenuChoiceMemory;
 use crate::popup::popover_arrow::popover_arrow_polygons;
 use crate::popup::popup_colours::{menu_back_inner, menu_back_outline};
 use crate::popup::popup_error::PopupError;
@@ -45,6 +46,8 @@ pub struct PopupStack {
     composed: Option<DrawList>,
     painted: bool,
     tooltip_timing: TooltipTiming,
+    fades_menus: bool,
+    menu_choices: MenuChoiceMemory,
 }
 
 impl OpenPopup {
@@ -163,6 +166,8 @@ impl PopupStack {
             } else {
                 MINIMUM_WIDTH_POINTS
             };
+            menu.early_rows =
+                if self.fades_menus { self.menu_choices.early_rows_of(&menu.rows) } else { Vec::new() };
             menu.opened_as_pulldown = place.placement.adjoins_its_anchor() && !menu.opened_as_submenu;
         }
 
@@ -481,6 +486,10 @@ impl PopupStack {
         self.tooltip_timing.note_showing_tooltips(shows_tooltips);
     }
 
+    pub fn note_fading_menus(&mut self, fades_menus: bool) {
+        self.fades_menus = fades_menus;
+    }
+
     pub fn note_dragging(&mut self, a_drag_is_running: bool) {
         self.tooltip_timing.note_dragging(a_drag_is_running);
     }
@@ -613,6 +622,12 @@ impl PopupStack {
         reply.redraw |= answered.redraw;
         if answered.tooltip.is_some() {
             reply.tooltip = answered.tooltip.clone();
+        }
+
+        if self.popup(id).is_some_and(|popup| matches!(popup.region, PopupRegion::MenuList(_))) {
+            for pick in &answered.picks {
+                self.menu_choices.note_chosen(&pick.control_id);
+            }
         }
 
         let menu_root = self.menu_chain_root(id);
