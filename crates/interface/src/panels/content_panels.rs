@@ -24,7 +24,11 @@ use crate::panels::transform_lock_rows::with_lock_columns;
 const SHAPE_KEY_LIST: &str = "shape_keys";
 const SHAPE_KEY_TITLE: &str = "Shape Keys";
 const BONE_CONSTRAINTS_TAB: &str = "bone_constraints";
-const PANEL_TEMPLATES: [(&str, &str, &str, &str); 3] = [
+const PANEL_TEMPLATES: [(&str, &str, &str, &str); 7] = [
+    ("CLIP_PT_annotation", "annotation", "AnnotationOwner", "annotation"),
+    ("IMAGE_PT_annotation", "annotation", "AnnotationOwner", "annotation"),
+    ("NODE_PT_annotation", "node_annotation", "AnnotationOwner", "annotation"),
+    ("SEQUENCER_PT_annotation", "annotation", "AnnotationOwner", "annotation"),
     ("VIEW3D_PT_grease_pencil", "annotation", "AnnotationOwner", "annotation"),
     ("VIEW3D_PT_tools_brush_swatches", "palette", "Paint", "palette"),
     ("VIEW3D_PT_tools_brush_stroke", "paint_curve", "Brush", "paint_curve"),

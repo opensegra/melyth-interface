@@ -12,7 +12,7 @@ use crate::panels::panel_state_context::PanelStateContext;
 use crate::panels::panel_tables::panels_of_tab;
 use crate::panels::row_look::RowLook;
 use crate::region::live_property::LiveProperty;
-use crate::region::tab_layout::region_layout_of;
+use crate::region::tab_layout::{panels_of_tabs, region_layout_of};
 use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::operator_connection::choice::OperatorChoice;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
@@ -21,10 +21,10 @@ use melyth_screen_values::workspace::image_editor_mode::ImageEditorMode;
 
 use crate::image_editor::image_area_settings::{ScopeChannel, SidebarTab};
 use crate::image_editor::image_editor_controls::{
-    ANNOTATION_ARRIVES, DISPLAY_ASPECT_X, DISPLAY_ASPECT_Y, HISTOGRAM_LINE, HISTOGRAM_MODE, ImageEditorPress,
-    MASK_FRAME_END, MASK_FRAME_START, MASK_LAYER_ALPHA, MASK_LAYER_INVERT, MASK_MENUS_ARRIVE, MaskPress,
-    SAMPLE_LINE_LINE, SAMPLE_LINE_MODE, SCOPE_ACCURACY, SCOPE_FULL_SAMPLE, SHOW_PIXEL_COORDINATES, SHOW_REPEAT,
-    UV_CURSOR_X, UV_CURSOR_Y, VECTORSCOPE_ALPHA, WAVEFORM_ALPHA, WAVEFORM_MODE,
+    DISPLAY_ASPECT_X, DISPLAY_ASPECT_Y, HISTOGRAM_LINE, HISTOGRAM_MODE, ImageEditorPress, MASK_FRAME_END,
+    MASK_FRAME_START, MASK_LAYER_ALPHA, MASK_LAYER_INVERT, MASK_MENUS_ARRIVE, MaskPress, SAMPLE_LINE_LINE,
+    SAMPLE_LINE_MODE, SCOPE_ACCURACY, SCOPE_FULL_SAMPLE, SHOW_PIXEL_COORDINATES, SHOW_REPEAT, UV_CURSOR_X, UV_CURSOR_Y,
+    VECTORSCOPE_ALPHA, WAVEFORM_ALPHA, WAVEFORM_MODE,
 };
 use crate::image_editor::image_editor_shown::{ImageSourceShown, WaveformModeShown};
 use crate::image_editor::image_forms::{
@@ -295,7 +295,6 @@ fn panel_reads(facts: &SidebarFacts<'_>) -> [(&'static str, ShownValue); 17] {
 
 fn arrival_of(poll: ImageSidebarPanel) -> Option<String> {
     match poll {
-        ImageSidebarPanel::Annotation => Some(ANNOTATION_ARRIVES.to_owned()),
         ImageSidebarPanel::MaskLayers
         | ImageSidebarPanel::MaskSpline
         | ImageSidebarPanel::MaskPoint
@@ -662,6 +661,21 @@ fn resolved_rows(
     rows.iter().flat_map(|row| resolve_row(row, panel, facts, resolved)).collect()
 }
 
+fn annotation_definition(
+    panel: &TabledPanel,
+    facts: &SidebarFacts<'_>,
+    resolved: &mut ResolvedRows,
+) -> PanelDefinition {
+    let annotation = &facts.snapshot.annotation;
+
+    resolved.live.extend(annotation.live.iter().map(|(path, property)| (path.clone(), property.clone())));
+
+    panels_of_tabs(&[panel.definition.tab.as_str()], &annotation.content)
+        .into_iter()
+        .find(|found| found.id == panel.definition.id)
+        .unwrap_or_else(|| panel.definition.clone())
+}
+
 impl ImageSidebarTables {
     fn read() -> Self {
         let mut panels = Vec::new();
@@ -712,10 +726,13 @@ impl ImageSidebarTables {
 
         shown
             .into_iter()
-            .map(|panel| PanelDefinition {
-                header: resolved_rows(&panel.definition.header, panel, facts, resolved),
-                body: resolved_rows(&panel.definition.body, panel, facts, resolved),
-                ..panel.definition.clone()
+            .map(|panel| match panel.poll {
+                ImageSidebarPanel::Annotation => annotation_definition(panel, facts, resolved),
+                _ => PanelDefinition {
+                    header: resolved_rows(&panel.definition.header, panel, facts, resolved),
+                    body: resolved_rows(&panel.definition.body, panel, facts, resolved),
+                    ..panel.definition.clone()
+                },
             })
             .collect()
     }

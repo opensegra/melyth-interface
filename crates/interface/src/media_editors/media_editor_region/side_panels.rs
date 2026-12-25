@@ -4,6 +4,7 @@ use crate::hit_path::region_event::{RegionEvent, RegionReply};
 use crate::media_editors::clip_canvas_snapshot::ClipEditorView;
 use crate::media_editors::media_editor_snapshot::{MediaEditor, ShownRegions, SidebarTab};
 use crate::media_editors::sidebar_panels::{PanelSide, SidebarPanels};
+use crate::panels::properties_content::PropertiesContent;
 use crate::region::live_property::LiveProperty;
 use melyth_interface_draw::point_rect::RegionPoint;
 
@@ -58,6 +59,12 @@ impl MediaEditorRegion {
     pub(super) fn keep_shown_tabs(&mut self, sidebar_tabs: &[SidebarTab], toolbar_tabs: &[SidebarTab]) {
         keep_or_open_first(&mut self.sidebar, sidebar_tabs);
         keep_or_open_first(&mut self.tool_panels, toolbar_tabs);
+    }
+
+    pub fn adopt_sidebar_content(&mut self, content: &PropertiesContent) {
+        if self.sidebar.adopt_content(content) {
+            self.forget_layout();
+        }
     }
 
     pub fn side_panel_property_paths(&self) -> impl Iterator<Item = &String> {

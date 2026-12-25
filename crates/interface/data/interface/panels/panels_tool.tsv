@@ -30,6 +30,25 @@ node	body	1			boxed
 node	body	2			list	addons	Add-on	8
 panel	tool.edit	WORKSPACE_PT_custom_props	Custom Properties	WORKSPACE_PT_main	1	0		
 node	body	0			operator	wm.properties_add.workspace	New		#157
+panel	tool.armature_edit	VIEW3D_PT_active_tool	Active Tool		0	0		
+node	body	0	3fffffc0fcfaabfff3eaafffe015df83f		label	    Select Box
+node	body	0	1fff800000000000000000078000780		label	    Brush
+node	body	0	3fffffc0fcfaabfff3eaafffe795dffbf		separator
+node	body	0	3fffffc0fcfaabfff3eaafffe015df83f		property	property.mode	ImagePaint.mode	Mode	choice	Set	
+panel	tool.armature_edit	VIEW3D_PT_tools_armatureedit_options	Options		0	0		
+node	body	0			property	property.use_mirror_x	Armature.use_mirror_x	X-Axis Mirror	toggle	0	
+panel	tool.armature_edit	WORKSPACE_PT_main	Workspace		1	0		
+node	body	0			property	property.use_pin_scene		Pin Scene	toggle	0	#1972
+node	body	0			property	property.object_mode		Mode	choice	Object Mode	#1972
+node	body	0			property	property.sequencer_scene		Sequencer Scene	reference	None	#159
+node	body	0			property	property.use_scene_time_sync		Sync Scene Time	toggle	0	#159
+panel	tool.armature_edit	WORKSPACE_PT_addons	Filter Add-ons	WORKSPACE_PT_main	0	0		
+node	header	0			property	property.use_filter_by_owner		Use UI Tags	toggle	0	#157
+node	body	0			row	0
+node	body	1			boxed
+node	body	2			list	addons	Add-on	8
+panel	tool.armature_edit	WORKSPACE_PT_custom_props	Custom Properties	WORKSPACE_PT_main	1	0		
+node	body	0			operator	wm.properties_add.workspace	New		#157
 panel	tool.object	VIEW3D_PT_active_tool	Active Tool		0	0		
 node	body	0	3fffffc0fcfaabfff3eaafffe015df83f		label	    Select Box
 node	body	0	1fff800000000000000000078000780		label	    Brush
@@ -982,6 +1001,10 @@ node	body	0	1fff800000000000000000038000380	146	property	property.falloff_shape	
 node	body	0	1fff800000000000000000078000780	147	operator	template.curve_mapping	Curve Mapping		
 node	body	0	1fff800000000000000000038000380		separator
 node	body	0	1fff800000000000000000038000380	148	property	property.falloff_shape	Brush.falloff_shape	Falloff Shape	choice	Sphere	
+panel	tool.vertex_paint	VIEW3D_PT_tools_brush_falloff_frontface	Front-Face Falloff	VIEW3D_PT_tools_brush_falloff	1	0	1fff800000000000000000030000300	
+node	header	0			property	property.use_frontface_falloff	Brush.use_frontface_falloff	Use Front-Face Falloff	toggle	0	
+node	body	0	when		active	Brush.use_frontface_falloff
+node	body	1			property	property.falloff_angle	Brush.falloff_angle	Angle	number	0°	
 panel	tool.vertex_paint	VIEW3D_PT_tools_brush_falloff_normal	Normal Falloff	VIEW3D_PT_tools_brush_falloff	1	0	1fff800000000000000000040000400	
 node	header	0			property	property.use_normal_falloff	ImagePaint.use_normal_falloff	Normal	toggle	1	
 panel	tool.vertex_paint	VIEW3D_PT_tools_brush_display	Cursor	VIEW3D_PT_tools_brush_settings	1	0	1fff800000000000000000078000780	

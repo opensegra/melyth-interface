@@ -12,7 +12,7 @@ use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface::panels::panel_definition::PanelDefinition;
 use melyth_interface::panels::properties_content::{ListRowOperator, PropertiesContent};
 use melyth_interface::panels::template_widgets::with_active_tool_texts;
-use melyth_interface::region::annotation_rows::add_annotation_content;
+use melyth_interface::region::annotation_rows::{AnnotationSubject, add_annotation_content};
 use melyth_interface::region::live_property_reading::live_property_of;
 use melyth_interface::region::melyth_region_list_rows::ListRowRequest;
 use melyth_interface::region::melyth_region_lists::list_row_request;
@@ -31,6 +31,8 @@ use melyth_interface::viewport_chrome::slot_lists::{
 use melyth_interface::viewport_chrome::viewport_panels_snapshot::ViewportPanelsSnapshot;
 use melyth_interface::viewport_chrome::viewport_popup::table_popups_of;
 use melyth_interface::viewport_chrome::viewport_popup_kind::{IMAGE_PAINT_TILING, IMAGE_PAINT_TILING_TAB};
+
+const TOOL_TAB: &str = "tool";
 
 pub fn apply_median_setting(
     melyth: &mut MelythEngine,
@@ -58,7 +60,7 @@ pub fn applied_list_row(melyth: &mut MelythEngine, row: &ListRowOperator) -> boo
     let snapshot = melyth.engine.published_snapshot();
     let mut content = properties_content_of(&*snapshot, snapshot.active_part(), None);
 
-    add_annotation_content(&*snapshot, &mut content);
+    add_annotation_content(&*snapshot, AnnotationSubject::Scene, &mut content);
 
     let Some(ListRowRequest::Action(action)) = list_row_request(&content, &*snapshot, row) else {
         return false;
@@ -135,7 +137,11 @@ pub fn insert_table_layouts(
         with_active_tool_texts(&mut content, &name, &icon);
     }
 
-    let tool_tabs: Vec<&str> = once(SIDEBAR_TOOL_TABLE).chain(mode.tool_panels_tab()).collect();
+    let mode_tab = match mode {
+        ChromeMode::Edit => Some(content.table_of(TOOL_TAB)),
+        _ => mode.tool_panels_tab(),
+    };
+    let tool_tabs: Vec<&str> = once(SIDEBAR_TOOL_TABLE).chain(mode_tab).collect();
     let tool_panels = panels_once_each(panels_of_tabs(&tool_tabs, &content));
     let sidebar = table_layout_of(&tool_panels, None, engine, &mut panels.values, &content.states, poll_reads);
 

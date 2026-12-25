@@ -4,7 +4,7 @@ use crate::panels::modifier_widget_keys::{
 };
 use crate::panels::properties_content::ListContent;
 use crate::panels::properties_content::{ListRowOperator, PropertiesContent};
-use crate::region::annotation_rows::{ANNOTATION_LAYERS, annotation_layer_request};
+use crate::region::annotation_rows::{ANNOTATION_LAYERS, AnnotationSubject, annotation_layer_request};
 use crate::region::melyth_region_list_rows::ListRowRequest;
 use crate::region::melyth_region_physics_lists::physics_card_row_request;
 use melyth_action_values::document::part::id::PartId;
@@ -107,7 +107,8 @@ pub fn list_row_request(
     }
 
     if list == ANNOTATION_LAYERS {
-        return annotation_layer_request(engine, row.index).map(|built| ListRowRequest::Action(Box::new(built)));
+        return annotation_layer_request(engine, AnnotationSubject::Scene, row.index)
+            .map(|built| ListRowRequest::Action(Box::new(built)));
     }
 
     let part = engine.active_part()?;

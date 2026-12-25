@@ -37,7 +37,9 @@ const UNSHOWN_CLIP_READS: [&str; 5] = [
     "MaskSplines.active",
     "MaskSplines.active_point",
 ];
-const UNSHOWN_SEQUENCER_READS: [&str; 2] = ["context.annotation_data_owner", "context.active_annotation_layer"];
+const SPACE_TYPE_READ: &str = "Space.type";
+const CLIP_SPACE: &str = "CLIP_EDITOR";
+const SEQUENCER_SPACE: &str = "SEQUENCE_EDITOR";
 
 fn choice(text: &str) -> ShownValue {
     ShownValue::Choice(text.to_owned())
@@ -78,6 +80,7 @@ fn display_mode_identifier(display_mode: PreviewDisplayMode) -> &'static str {
 
 fn clip_poll_reads(facts: &ClipPollFacts) -> Vec<(&'static str, ShownValue)> {
     let mut reads = vec![
+        (SPACE_TYPE_READ, choice(CLIP_SPACE)),
         ("SpaceClipEditor.clip", ShownValue::Flag(facts.shows_a_clip)),
         ("SpaceClipEditor.mask", ShownValue::Flag(facts.shows_a_mask)),
         ("SpaceClipEditor.view", choice(clip_view_identifier(facts.view_type))),
@@ -90,18 +93,15 @@ fn clip_poll_reads(facts: &ClipPollFacts) -> Vec<(&'static str, ShownValue)> {
 }
 
 fn sequencer_poll_reads(facts: &SequencerPollFacts) -> Vec<(&'static str, ShownValue)> {
-    let mut reads = vec![
+    vec![
+        (SPACE_TYPE_READ, choice(SEQUENCER_SPACE)),
         ("SpaceSequenceEditor.view_type", choice(sequencer_view_identifier(facts.view_type))),
         ("SpaceSequenceEditor.display_mode", choice(display_mode_identifier(facts.display_mode))),
         ("context.sequencer_scene", ShownValue::Flag(facts.has_scene)),
         ("Scene.sequence_editor", ShownValue::Flag(facts.has_sequence_editor)),
         ("context.active_strip", ShownValue::Flag(facts.active_strip.is_some())),
         ("Strip.type", facts.active_strip.map_or(ShownValue::Missing, |kind| choice(kind.identifier()))),
-    ];
-
-    reads.extend(UNSHOWN_SEQUENCER_READS.map(|read| (read, ShownValue::Missing)));
-
-    reads
+    ]
 }
 
 pub fn media_poll_reads(facts: &MediaPollFacts) -> Vec<(&'static str, ShownValue)> {
@@ -111,10 +111,17 @@ pub fn media_poll_reads(facts: &MediaPollFacts) -> Vec<(&'static str, ShownValue
     }
 }
 
-pub fn insert_media_poll_reads(live: &mut HashMap<String, LiveProperty>, facts: &MediaPollFacts) {
+pub fn insert_shown_reads(
+    live: &mut HashMap<String, LiveProperty>,
+    reads: impl IntoIterator<Item = (&'static str, ShownValue)>,
+) {
     let unsettable = |shown: ShownValue| LiveProperty { value: shown, control: None, settable: false, arrives: None };
 
-    live.extend(media_poll_reads(facts).into_iter().map(|(path, shown)| (path.to_owned(), unsettable(shown))));
+    live.extend(reads.into_iter().map(|(path, shown)| (path.to_owned(), unsettable(shown))));
+}
+
+pub fn insert_media_poll_reads(live: &mut HashMap<String, LiveProperty>, facts: &MediaPollFacts) {
+    insert_shown_reads(live, media_poll_reads(facts));
 }
 
 #[cfg(test)]

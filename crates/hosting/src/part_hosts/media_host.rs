@@ -3,7 +3,9 @@ use std::collections::HashMap;
 
 use melyth_interface::media_editors::clip_tracking_reads::insert_clip_tracking_reads;
 use melyth_interface::media_editors::media_editor_kind::MediaEditorKind;
-use melyth_interface::media_editors::melyth_media_editors_poll_reads::insert_media_poll_reads;
+use melyth_interface::media_editors::melyth_media_editors_poll_reads::{insert_media_poll_reads, insert_shown_reads};
+use melyth_interface::region::annotation_panel::side_panel_annotation_content;
+use melyth_interface::region::annotation_rows::annotation_poll_reads;
 use melyth_interface::region::live_property::LiveProperty;
 use melyth_interface::region::live_property_reading::live_property_of;
 use melyth_interface::screen::part_region::typed_part_mut;
@@ -16,6 +18,7 @@ use crate::ffi_editor_snapshots::melyth_media_editors_snapshot::{
     apply_media_editor_operator, apply_media_widget_press,
 };
 use crate::ffi_editor_snapshots::melyth_timeline_snapshot::apply_timeline_operation;
+use crate::part_hosts::annotation_presses::media_annotation_subject;
 use crate::part_hosts::part_host::{AreaCommandRun, AreaRefresh, OperatorPress, PartHost, PictureRun, RefreshEnd};
 use melyth_interface::layout::region_frame::RegionType;
 use melyth_interface::media_editors::melyth_media_editors_clip_content::clip_picture_pixels;
@@ -55,7 +58,10 @@ impl PartHost for MediaPartHost {
             let Some(part) = typed_part_mut::<MediaPartRegion>(region) else { return };
 
             let editor = other_editor_of_media(part.kind);
+            let subject = media_annotation_subject(engine, part.kind);
             let media = &mut part.region;
+
+            media.adopt_sidebar_content(&side_panel_annotation_content(engine, subject));
 
             if !media.side_panels_need_values(revision) {
                 return;
@@ -65,6 +71,7 @@ impl PartHost for MediaPartHost {
                 media.side_panel_property_paths().map(|path| (path.clone(), live_property_of(engine, path))).collect();
 
             insert_media_poll_reads(&mut live, &media_poll_facts_of(engine, editor));
+            insert_shown_reads(&mut live, annotation_poll_reads(engine, subject));
             if part.kind == MediaEditorKind::Clip {
                 insert_clip_tracking_reads(&mut live, engine);
             }

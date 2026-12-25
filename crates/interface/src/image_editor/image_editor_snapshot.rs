@@ -6,10 +6,11 @@ use crate::image_editor::image_editor_shown::{
     StretchRequest, UvSculptShown,
 };
 use crate::image_editor::node_gizmo_shown::NodeGizmoShown;
+use crate::region::annotation_panel::AnnotationPanelShown;
 use melyth_foundation::data_block_store::Store;
 use melyth_foundation::data_block_store::StoredBlock;
-use melyth_interface_draw::layout_tree::{ChoiceOption, PropertyControl};
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
+use melyth_interface_draw::layout_tree::{ChoiceOption, PropertyControl};
 
 pub const CORNER_VERTEX_SELECTED: u8 = 1;
 pub const CORNER_EDGE_SELECTED: u8 = 2;
@@ -205,6 +206,7 @@ pub struct ImageEditorSnapshot {
     pub node_gizmo: Option<NodeGizmoShown>,
     pub holds_other_areas_during_drag: bool,
     pub mask: MaskShown,
+    pub annotation: AnnotationPanelShown,
     pub answered: SnapshotRequest,
 }
 
