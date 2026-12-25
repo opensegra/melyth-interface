@@ -8,6 +8,7 @@ pub mod collection_exporter_rows;
 pub mod custom_property_owners;
 pub mod custom_property_reading;
 pub mod draw_translation;
+pub mod image_paint_requests;
 pub mod interface_region;
 pub mod live_property;
 pub mod live_property_reading;

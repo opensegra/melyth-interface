@@ -1,4 +1,3 @@
-use melyth_action_values::sculpt_paint::modes::PaintMode;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_interface::image_editor::melyth_image_editor_snapshot::active_paint_tool;
 use melyth_interface::image_editor::tool_column::paint_tool_icon;
@@ -8,6 +7,7 @@ use melyth_interface::panels::panel_state_context::PanelStateContext;
 use melyth_interface::panels::properties_content::PropertiesContent;
 use melyth_interface::panels::template_widgets::with_active_tool_texts;
 use melyth_interface::region::brush_texture_rows::add_brush_textures;
+use melyth_interface::region::image_paint_requests::IMAGE_PAINT_MODE;
 use melyth_interface::region::melyth_region_content::{IMAGE_PAINT_SETTINGS, paint_owner_roots, roots, scene_facts_of};
 use melyth_interface::region::melyth_region_widgets::add_widget_content;
 use melyth_interface::region::paint_curve_requests::add_paint_curves;
@@ -36,10 +36,10 @@ pub fn image_paint_content_of(engine: &dyn SnapshotReads) -> PropertiesContent {
         with_active_tool_texts(&mut content, &title, paint_tool_icon(&title).unwrap_or_default());
     }
 
-    add_palette(engine, &mut content);
-    add_brush_textures(engine, &mut content);
-    add_paint_curves(engine, PaintMode::TexturePaint, &mut content);
-    add_widget_content(engine, ViewportMode::TexturePaint, None, &mut content);
+    add_palette(engine, Some(IMAGE_PAINT_MODE), &mut content);
+    add_brush_textures(engine, Some(IMAGE_PAINT_MODE), &mut content);
+    add_paint_curves(engine, IMAGE_PAINT_MODE, &mut content);
+    add_widget_content(engine, ViewportMode::TexturePaint, Some(IMAGE_PAINT_MODE), None, &mut content);
 
     let family = IMAGE_PAINT_PANELS_TAB.split('.').next().unwrap_or(IMAGE_PAINT_PANELS_TAB);
 

@@ -6,7 +6,7 @@ use melyth_interface::image_editor::image_editor_region::ImageEditorRegion;
 use melyth_interface::image_editor::image_reads::changes_patch_tool_pieces_only;
 use melyth_interface::popup::popup_identity::PopupIdentity;
 use melyth_interface::popup::popup_spec::PopupSpec;
-use melyth_interface::region::properties_press::panel_press_request;
+use melyth_interface::region::image_paint_requests::{image_paint_press_request, image_paint_property_request};
 use melyth_interface::screen::part_region::typed_part_mut;
 use melyth_interface::screen::screen_area::ScreenArea;
 use melyth_interface::screen::screen_reply::AreaCommand;
@@ -18,8 +18,11 @@ use crate::ffi_editor_snapshots::melyth_image_editor_snapshot::{
     apply_image_editor_typed, ensure_workspace_image, image_editor_snapshot, image_editor_tool_patch,
     prepare_image_editor_reads, refresh_image_editor_tool_panels,
 };
+use crate::interface_region_content::property_apply::applied_action;
 use crate::part_hosts::mask_overlay_upload::upload_mask_overlay;
-use crate::part_hosts::part_host::{AreaCommandRun, AreaRefresh, OperatorPress, PartHost, PictureRun, RefreshEnd};
+use crate::part_hosts::part_host::{
+    AreaCommandRun, AreaRefresh, OperatorPress, PartHost, PictureRun, PropertySet, RefreshEnd, applied_property,
+};
 use melyth_engine_session::picture_source::PictureSource;
 use melyth_interface::image_editor::melyth_image_editor_snapshot::image_editor_pictures;
 use melyth_interface::image_editor::melyth_image_editor_snapshot::image_editor_popup_spec;
@@ -37,7 +40,7 @@ fn applied_paint_panel_press(
     }
 
     let published = run.melyth.engine.published_snapshot();
-    let asked = panel_press_request(&*published, region.tool_panels.content(), operation);
+    let asked = image_paint_press_request(&*published, region.tool_panels.content(), operation);
 
     asked.is_some_and(|action| run.melyth.engine.start_or_apply_action(action).is_ok())
 }
@@ -120,6 +123,27 @@ impl PartHost for ImagePartHost {
         let region = area.typed_region::<ImageEditorRegion>()?;
 
         image_editor_popup_spec(region, *menu, anchor, bounds)
+    }
+
+    fn set_property(
+        &self,
+        area: &mut ScreenArea,
+        run: &mut AreaCommandRun<'_>,
+        property: &PropertySet<'_>,
+    ) -> Vec<AreaCommand> {
+        let paints = area.typed_region::<ImageEditorRegion>().is_some_and(ImageEditorRegion::shows_tool_panels);
+        let asked = paints
+            .then(|| {
+                let published = run.melyth.engine.published_snapshot();
+
+                image_paint_property_request(&*published, property.path, property.value, property.gesture)
+            })
+            .flatten();
+        let Some(action) = asked else { return applied_property(run, property) };
+
+        run.outcome.engine_changed |= applied_action(run.melyth, action);
+
+        Vec::new()
     }
 
     fn run_operator(
