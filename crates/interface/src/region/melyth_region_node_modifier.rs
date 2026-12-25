@@ -14,12 +14,10 @@ use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_interface_draw::layout_tree::{ChoiceOption, PropertyControl};
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_actions::operator_ids::Action;
-use melyth_nodes_core::node_editor_display::node_warnings::WarningKind;
+use melyth_action_values::node_editor::node_warnings::WarningKind;
 use melyth_operators::editing_mesh_core::mesh_attribute_edits::mesh_attribute_reads::MeshAttributeReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
-use melyth_operators::session_element_core::modifier_node_listing::{
-    ModifierNodeListing, ModifierNodeRow, ModifierNodeRowKind, modifier_node_listing,
-};
+use melyth_engine_session::modifier_node_listing::{ModifierNodeListing, ModifierNodeRow, ModifierNodeRowKind};
 
 const NODES_MODIFIER: &str = "NodesModifier";
 const UNBOUNDED: f64 = 1.0e9;
@@ -214,7 +212,7 @@ pub fn add_node_modifier_content(engine: &EngineSnapshot, part: Option<PartId>, 
         .unwrap_or_default();
 
     for index in indices {
-        let Some(listing) = modifier_node_listing(engine, part, index) else { continue };
+        let Some(listing) = engine.modifier_node_listing(part, index) else { continue };
 
         let (mut listed, locals) = node_content_of(engine, index, &listing);
 
@@ -256,7 +254,7 @@ fn setting_of(
     identifier: &str,
     shown: &ShownValue,
 ) -> Option<SocketValue> {
-    let listing = modifier_node_listing(engine, PartId(part), index)?;
+    let listing = engine.modifier_node_listing(PartId(part), index)?;
     let row = listing.rows.iter().find(|row| row.identifier == identifier)?;
     let held = row.value.clone();
 

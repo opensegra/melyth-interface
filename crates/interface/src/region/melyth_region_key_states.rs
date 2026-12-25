@@ -2,10 +2,10 @@ use crate::panels::properties_content::{KeyframeDecorator, PropertiesContent};
 use melyth_action_values::document::part::id::PartId;
 use melyth_action_values::io::export::property::PropertyPath;
 use melyth_action_values::rigging::animated_owner::AnimatedOwner;
-use melyth_operators::animate_channel_tools::property_key_states::property_key_states;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
-use melyth_rigging_core::action_values::key_state::KeyState;
+use melyth_action_values::rigging::key_state::KeyState;
 
 use crate::region::path_key_quoting::quoted;
 
@@ -24,7 +24,7 @@ fn decorator_of(state: KeyState) -> KeyframeDecorator {
 fn read_key_states(engine: &EngineSnapshot, path: &str) -> Option<Vec<KeyState>> {
     let path = PropertyPath::parse(path).ok()?;
 
-    property_key_states(engine, &path).ok()
+    engine.property_key_states(&path)
 }
 
 pub fn add_decorators(engine: &EngineSnapshot, part: Option<PartId>, content: &mut PropertiesContent) {

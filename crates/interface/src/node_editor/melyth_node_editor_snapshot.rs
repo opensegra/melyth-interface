@@ -30,7 +30,7 @@ use melyth_interface_draw::draw_list::PictureId;
 use melyth_nodes_core::node_editor_display::drawn_tree::{
     DrawnGizmoMark, DrawnItemList, DrawnTreeLink, DrawnTreeNode, DrawnTreeRow, DrawnTreeSocket, DrawnZone, TreeDrawing,
 };
-use melyth_nodes_core::node_editor_display::node_warnings::{NodeWarning, WarningKind};
+use melyth_action_values::node_editor::node_warnings::{NodeWarning, WarningKind};
 use melyth_operators::compositor_gizmo_engine::{CompositorGizmoReads, CompositorGizmoView};
 use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;

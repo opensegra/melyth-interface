@@ -20,10 +20,10 @@ use melyth_action_values::rigging::property_catalogue::property_definition;
 use melyth_actions::outliner_view::outliner_data_blocks::OutlinerDataBlockKind;
 use melyth_actions::outliner_view::outliner_settings::OutlinerSearch;
 use melyth_foundation::names::variant_names::named_variant;
-use melyth_operators::animate_channel_tools::property_key_states::property_key_states;
 use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
-use melyth_rigging_core::action_values::key_state::KeyState;
+use melyth_action_values::rigging::key_state::KeyState;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use std::collections::BTreeSet;
 
 pub const SHOWS_SYSTEM_OVERRIDES: &str = "showsSystemOverrides";
@@ -54,7 +54,7 @@ pub const SYSTEM_OVERRIDES_TOOLTIP: &str =
 
 pub fn is_animated(engine: &EngineSnapshot, path: &str) -> bool {
     let Ok(path) = PropertyPath::try_from(path.to_owned()) else { return false };
-    let Ok(states) = property_key_states(engine, &path) else { return false };
+    let Some(states) = engine.property_key_states(&path) else { return false };
 
     states.iter().any(|state| *state != KeyState::None)
 }

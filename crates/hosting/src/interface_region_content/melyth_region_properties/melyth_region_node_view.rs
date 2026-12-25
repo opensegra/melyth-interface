@@ -10,11 +10,11 @@ mod tests {
     use melyth_interface::region::melyth_region_node_view::link_options_of;
     use melyth_interface::region::melyth_region_node_view::socket_edit_request;
     use melyth_actions::actions_nodes::NodeAction;
-    use melyth_nodes::node_tools_groups::input_node_links::LinkMenu;
+    use melyth_action_values::node_editor::node_link_menu::LinkMenu;
     use melyth_actions::operator_ids::Action;
 
-    use melyth_nodes::node_tools_groups::input_node_links::LinkMenuColumn;
-    use melyth_nodes::node_tools_groups::input_node_links::LinkMenuItem;
+    use melyth_action_values::node_editor::node_link_menu::LinkMenuColumn;
+    use melyth_action_values::node_editor::node_link_menu::LinkMenuItem;
 
     #[test]
     fn a_strength_edit_sets_the_background_socket() {

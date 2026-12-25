@@ -12,11 +12,11 @@ use melyth_actions::node_operations::operations::{NodeOperation, SocketRef, Sock
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface_draw::layout_tree::{ChoiceOption, PropertyControl};
 use melyth_actions::actions_nodes::NodeAction;
-use melyth_nodes::node_tools_groups::input_node_links::LinkMenu;
+use melyth_action_values::node_editor::node_link_menu::LinkMenu;
 use melyth_actions::operator_ids::Action;
 use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
-use melyth_operators::session_element_core::node_editing::engine_new_node_tree::NodeLinkMenuReads;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use std::collections::HashMap;
 use std::sync::LazyLock;
 
@@ -219,7 +219,7 @@ pub fn add_node_views(engine: &EngineSnapshot, part: Option<PartId>, content: &m
         let Some(output) = output_node_of(tree, view_owner.output) else { continue };
 
         for input in view_owner.inputs {
-            let Ok(menu) = engine.node_input_link_menu(tree.id.0, output.identifier, input) else { continue };
+            let Some(menu) = engine.node_input_link_menu(tree.id.0, output.identifier, input) else { continue };
 
             let linked = linked_node_of(tree, output, input);
             let options = link_options_of(&menu, linked.is_some());

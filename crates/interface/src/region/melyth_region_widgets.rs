@@ -1,7 +1,6 @@
 use melyth_action_values::document::texture_id::TextureId;
 use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
-use melyth_sculpt_paint::project_paint_settings::brush::BrushCurvesRules;
 
 use crate::operations::row_operation::RampEdit;
 use crate::panels::properties_content::{CurveContent, CurveWidgetOwner, PropertiesContent, RampContent};
