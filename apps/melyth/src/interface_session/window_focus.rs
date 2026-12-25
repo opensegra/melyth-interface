@@ -205,6 +205,10 @@ impl InterfaceSession {
         }
 
         for entry in sets {
+            if self.changed_keymap_setting(entry) {
+                continue;
+            }
+
             self.preferences_state.apply_set(entry);
 
             if let Err(error) = self.chose_interface(entry) {

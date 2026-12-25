@@ -4,6 +4,7 @@ use melyth_action_values::data_keys::DataKey;
 
 use super::InterfaceScreen;
 use crate::screen::area_reader_index::AreaReaders;
+use crate::screen::part_region::PartRegion;
 use crate::screen::screen_area::ScreenArea;
 
 impl InterfaceScreen {
@@ -38,6 +39,16 @@ impl InterfaceScreen {
 
     pub fn ask_area(&mut self, area_id: i64) {
         self.asked_areas.insert(area_id);
+    }
+
+    pub fn ask_areas_holding<Region: PartRegion>(&mut self) {
+        let holding: Vec<i64> = self
+            .every_shown_area()
+            .filter(|area| area.typed_region::<Region>().is_some())
+            .map(|area| area.id)
+            .collect();
+
+        self.asked_areas.extend(holding);
     }
 
     pub fn has_asked_areas(&self) -> bool {

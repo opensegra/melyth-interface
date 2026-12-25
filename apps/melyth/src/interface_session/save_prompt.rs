@@ -1,4 +1,5 @@
 use super::*;
+use crate::interface_session::keymap_page::keymap_preset_confirmation;
 use crate::interface_session::shortcut_capture::centred_popup_spec;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_hosting::ffi_screen::project_files::{ProjectSave, saved_project};
@@ -77,8 +78,9 @@ impl InterfaceSession {
 
     fn asked_to_confirm(&mut self, operation: &PressedOperation) -> bool {
         let PressedOperation::Operator { operator, choice } = operation else { return false };
-        let Some(asked) =
-            asked_confirmation(*operator, choice).or_else(|| self.repository_confirmation(*operator, choice))
+        let Some(asked) = asked_confirmation(*operator, choice)
+            .or_else(|| self.repository_confirmation(*operator, choice))
+            .or_else(|| keymap_preset_confirmation(*operator))
         else {
             return false;
         };

@@ -3,9 +3,9 @@ use std::collections::HashMap;
 
 use melyth_action_values::data_keys::key_field::FieldKey;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_foundation::interface_theme::drawn_theme::DrawnTheme;
 use melyth_foundation::interface_theme::space_colours::SpaceKind;
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::glyph_atlas::text_measure::TextMeasure;
 use crate::hit_path::hit_list::{HitAction, HitList, HitTarget};
@@ -17,6 +17,7 @@ use crate::layout::header_strip::{HeaderStrip, apply_widget_states};
 use crate::layout::laid_out_region::LaidOutRegion;
 use crate::layout::region_frame::{PlacedRegion, RegionFrames, RegionType};
 use crate::panels::properties_content::PropertiesContent;
+use crate::preferences_editor::keymap_listing::KeymapListing;
 use crate::preferences_editor::preferences_header::preferences_header_rows;
 use crate::preferences_editor::preferences_section::{
     ACTIVE_SECTION_PATH, EXECUTE_TAB, NAVIGATION_TAB, PreferencesSection,
@@ -72,6 +73,7 @@ pub struct PreferencesArea {
     shows_menus: bool,
     values: HashMap<String, ShownValue>,
     values_revision: u64,
+    keymap: KeymapListing,
     placed: Vec<PlacedRegion>,
     rects: PreferencesRegionRects,
     pointer_region: Option<RegionType>,
@@ -144,6 +146,7 @@ impl PreferencesArea {
             shows_menus: true,
             values: HashMap::new(),
             values_revision: 0,
+            keymap: KeymapListing::default(),
             placed: Vec::new(),
             rects: PreferencesRegionRects::default(),
             pointer_region: None,
@@ -185,6 +188,32 @@ impl PreferencesArea {
 
     pub fn holds_preference_values(&self, values: &HashMap<String, ShownValue>) -> bool {
         self.values == *values
+    }
+
+    pub fn holds_current_keymap(&self) -> bool {
+        self.section != PreferencesSection::Keymap || self.keymap.is_current()
+    }
+
+    pub fn adopt_current_keymap(&mut self) {
+        if !self.holds_current_keymap() {
+            self.refresh_values();
+        }
+    }
+
+    fn shown_page_content(&mut self) -> PropertiesContent {
+        let mut content = preferences_content();
+
+        if self.section == PreferencesSection::Keymap {
+            if !self.keymap.is_current() {
+                self.keymap = KeymapListing::read();
+            }
+
+            self.keymap.add_to(&self.values, &mut content);
+        } else {
+            self.keymap = KeymapListing::default();
+        }
+
+        content
     }
 
     pub fn adopt_preference_values(&mut self, values: &HashMap<String, ShownValue>) -> bool {
@@ -342,6 +371,9 @@ impl PreferencesArea {
             self.page.show_tab(section.tab());
         }
 
+        let content = self.shown_page_content();
+
+        self.page.adopt_content(&content);
         self.values_revision += 1;
         for region in [&mut self.navigation, &mut self.page, &mut self.execute] {
             let live = live_preferences_of(region.property_paths(), &self.values);

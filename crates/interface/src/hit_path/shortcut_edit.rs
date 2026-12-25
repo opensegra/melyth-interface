@@ -59,6 +59,9 @@ impl ShortcutEdit {
 
                 keymap.add(idname, title, keymap_name, pressed)
             }
+            ShortcutEdit::Change { binding } if keymap.is_added(binding) => {
+                keymap.add(&binding.operation, &binding.title, &binding.keymap, pressed)
+            }
             ShortcutEdit::Change { binding } => keymap.rebind(binding, pressed),
             ShortcutEdit::Remove { binding } => {
                 keymap.remove(binding);
@@ -129,5 +132,23 @@ mod tests {
         assert_eq!(change.key_prompt_lines(), [CHANGE_SHORTCUT_LABEL, PRESS_A_KEY_LABEL]);
         assert_eq!(change.applied_to(&mut keymap, unusual_shortcut()), Ok(()));
         assert!(keymap.bindings_for(operator.idname()).iter().any(|binding| binding.shortcut == unusual_shortcut()));
+    }
+
+    #[test]
+    fn changing_an_added_key_keeps_it_an_added_key() {
+        let mut keymap = fresh_keymap();
+        let idname = OperatorId::VIEW3D_TOGGLE_XRAY.idname();
+        let other = Shortcut::pressed("k", unusual_shortcut().modifiers);
+
+        assert_eq!(keymap.add(idname, "Toggle X-Ray", "Window", unusual_shortcut()), Ok(()));
+
+        let added = keymap.added_bindings().into_iter().next().unwrap_or_else(|| panic!("the key was added"));
+        let change = ShortcutEdit::Change { binding: added };
+
+        assert_eq!(change.applied_to(&mut keymap, other.clone()), Ok(()));
+
+        let kept: Vec<Shortcut> = keymap.added_bindings().into_iter().map(|binding| binding.shortcut).collect();
+
+        assert_eq!(kept, [other]);
     }
 }

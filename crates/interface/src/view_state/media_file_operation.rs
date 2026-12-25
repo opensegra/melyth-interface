@@ -7,6 +7,7 @@ const PICTURE_EXTENSIONS: &[&str] = &["png", "jpg", "jpeg", "exr", "hdr", "tif",
 const MIXDOWN_EXTENSIONS: &[&str] = &["flac", "wav", "mp3", "ogg", "aac", "ac3", "mp2", "mka"];
 const LAYOUT_EXTENSIONS: &[&str] = &["png", "svg", "eps"];
 const SYSTEM_REPORT_NAME: &str = "system-info.txt";
+const KEYMAP_FILE_NAME: &str = "keymap.json";
 const BACKGROUND_CHOICE: &str = "background";
 const MATCAP_CHOICE: &str = "matcap";
 const WORLD_CHOICE: &str = "world";
@@ -48,6 +49,8 @@ pub enum MediaFileOperation {
     ImportGreasePencilSvg,
     ExportRigidBodyWorld,
     SaveSystemReport,
+    ImportKeymap,
+    ExportKeymap,
 }
 
 fn studio_light_kind(choice: &OperatorChoice) -> StudioLightKind {
@@ -108,6 +111,8 @@ impl MediaFileOperation {
             OperatorId::WM_GREASE_PENCIL_IMPORT_SVG => Some(MediaFileOperation::ImportGreasePencilSvg),
             OperatorId::RIGIDBODY_WORLD_EXPORT => Some(MediaFileOperation::ExportRigidBodyWorld),
             OperatorId::WM_SYSINFO => Some(MediaFileOperation::SaveSystemReport),
+            OperatorId::PREFERENCES_KEYCONFIG_IMPORT => Some(MediaFileOperation::ImportKeymap),
+            OperatorId::PREFERENCES_KEYCONFIG_EXPORT => Some(MediaFileOperation::ExportKeymap),
             _ => None,
         }
     }
@@ -149,6 +154,8 @@ impl MediaFileOperation {
             MediaFileOperation::ImportGreasePencilSvg => OperatorId::WM_GREASE_PENCIL_IMPORT_SVG,
             MediaFileOperation::ExportRigidBodyWorld => OperatorId::RIGIDBODY_WORLD_EXPORT,
             MediaFileOperation::SaveSystemReport => OperatorId::WM_SYSINFO,
+            MediaFileOperation::ImportKeymap => OperatorId::PREFERENCES_KEYCONFIG_IMPORT,
+            MediaFileOperation::ExportKeymap => OperatorId::PREFERENCES_KEYCONFIG_EXPORT,
         }
     }
 
@@ -164,6 +171,7 @@ impl MediaFileOperation {
                 | MediaFileOperation::ExportKeyingSet
                 | MediaFileOperation::ExportRigidBodyWorld
                 | MediaFileOperation::SaveSystemReport
+                | MediaFileOperation::ExportKeymap
         )
     }
 
@@ -206,6 +214,7 @@ impl MediaFileOperation {
             MediaFileOperation::ExportKeyingSet => &["py"],
             MediaFileOperation::ImportGreasePencilSvg => &["svg"],
             MediaFileOperation::ExportRigidBodyWorld => &["bullet"],
+            MediaFileOperation::ImportKeymap | MediaFileOperation::ExportKeymap => &["json"],
             _ => &[],
         }
     }
@@ -241,7 +250,11 @@ impl MediaFileOperation {
     }
 
     pub fn starting_filename(&self) -> Option<&'static str> {
-        (*self == MediaFileOperation::SaveSystemReport).then_some(SYSTEM_REPORT_NAME)
+        match self {
+            MediaFileOperation::SaveSystemReport => Some(SYSTEM_REPORT_NAME),
+            MediaFileOperation::ExportKeymap => Some(KEYMAP_FILE_NAME),
+            _ => None,
+        }
     }
 }
 

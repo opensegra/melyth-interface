@@ -14,6 +14,7 @@ use melyth_interface::preferences_editor::preferences_values::preference_value;
 use melyth_json_edge::json_files::{read_json_file, write_json_file};
 use serde::{Deserialize, Serialize};
 
+pub(super) const SHORTCUTS_PATH: &str = "Preferences.keymap";
 const PREFERENCES_FILE: &str = "preferences.json";
 const UNSAVED_ROOTS: [&str; 3] = ["SpacePreferences.", "WindowManager.", "KeyMap."];
 const UNSAVED_PATHS: [&str; 4] = [DIRTY_PATH, SKIP_SAVE_ON_EXIT_PATH, INTERFACE_STYLE_PATH, ICON_SET_PATH];
@@ -24,6 +25,7 @@ pub struct SavedPreferences {
     settings: BTreeMap<String, ShownValue>,
     shortcuts: BTreeMap<String, String>,
     keymap: KeymapChoices,
+    active_keymap_preset: Option<String>,
     theme: Option<ThemePresetStore>,
 }
 
@@ -61,6 +63,7 @@ impl SavedPreferences {
             settings: changed_settings(values),
             shortcuts: overrides.decoded(BlenderKeymap::OVERRIDES_KEY).unwrap_or_default(),
             keymap: HeldKeymap::read(|keymap| keymap.choices().clone()),
+            active_keymap_preset: HeldKeymap::preset_store().active,
             theme: changed_theme(),
         }
     }
@@ -105,6 +108,7 @@ impl InterfaceSession {
         self.preferences_state.window.values.extend(saved.settings);
 
         HeldKeymap::load(&saved.shortcuts, saved.keymap);
+        HeldKeymap::mark_active_preset(saved.active_keymap_preset.as_deref());
         adopted_theme(saved.theme);
         self.sent_preferences(&PreferenceGroup::ALL);
     }

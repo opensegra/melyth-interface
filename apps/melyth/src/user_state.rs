@@ -1,5 +1,6 @@
 use std::path::{Path, PathBuf};
 
+use melyth_actions::keymap_requests::keyconfig_presets::KeyconfigPresetStore;
 use melyth_json_edge::json_files::JsonFileError;
 use melyth_json_edge::json_files::read_json_file;
 use melyth_json_edge::json_files::write_json_file;
@@ -28,6 +29,7 @@ pub struct UserState {
     pub interface_style: Option<String>,
     pub icon_set: Option<String>,
     pub saved_presets: Option<String>,
+    pub keymap_presets: KeyconfigPresetStore,
 }
 
 impl UserState {

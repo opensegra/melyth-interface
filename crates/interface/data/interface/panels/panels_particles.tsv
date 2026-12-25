@@ -6,7 +6,7 @@ node	body	1			column	1
 node	body	2			operator	object.particle_system_add	Add Particle System Slot	ADD	
 node	body	2			operator	object.particle_system_remove	Remove Particle System Slot	REMOVE	
 node	body	2			separator
-node	body	2			submenu	PARTICLE_MT_context_menu	Particle Specials	DOWNARROW_HLT	#2300
+node	body	2			submenu	PARTICLE_MT_context_menu	Particle Specials	DOWNARROW_HLT	
 node	body	0			operator	template.physics	Particle Cards		
 node	body	0	when !context.particle_system && SpaceProperties.pin_id is "ParticleSettings" && SpaceProperties.pin_id		operator	template.ID	Id		
 node	body	0	when !context.particle_system && SpaceProperties.pin_id is "ParticleSettings" && SpaceProperties.pin_id && !ParticleSettings.is_fluid		property	property.type	ParticleSettings.type	Type	choice	Emitter	

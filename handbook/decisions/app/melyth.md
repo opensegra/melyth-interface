@@ -13229,3 +13229,28 @@ does not name the picture's channels. The background clip of a camera waits for 
 **Proved by** `the_marker_rows_show_pixels`, `a_typed_number_becomes_the_movement_from_the_shown_one`
 (`clip_marker_rows.rs`), `the_preview_samples_the_pattern_and_marks_its_anchor`, `the_information_names_the_size_the_frame_and_the_file`
 (`clip_track_preview.rs`) and `the_clip_templates_show_the_preview_and_one_label_per_line` (`template_widgets.rs`): written, not yet run.
+
+## D-22460 · The Keymap page lists the keymap in use, one line per key
+
+**Where:** crates/interface/src/preferences_editor/{keymap_listing,keymap_search,keymap_hierarchy}.rs,
+crates/interface/src/panels/keymap_rows.rs, crates/interface/src/popup/keymap_preset_form.rs,
+crates/interface/src/screen/preferences_area.rs, crates/hosting/src/part_hosts/preferences_host.rs,
+apps/melyth/src/interface_session/keymap_page.rs, apps/melyth/src/user_state.rs
+
+2026-12-25. The recorded table held the headings of one moment. The page now reads the held keymap: preset menu,
+preferences of the preset, then the keymaps as a tree with their keys. A search by name or by key lists only the
+matches. Each keymap is listed once, a tool's keymap under its mode.
+
+The cross of a standard key switches it off and Restore brings it back; the cross of an added key takes it away. A key is
+changed by pressing the new one. Pointer bindings are shown and cannot be edited. The preferences box belongs to the
+standard preset, as only that one has choices.
+
+A new preset is named in a dialog, a built-in one cannot be removed, and an imported file that carries a built-in name
+gets " (User)". Files are JSON in Melyth's own form. Presets are written to the user state at once, so factory settings
+keep them; which preset is active is saved with the preferences.
+
+A changed key publishes no data key, so the session asks the Preferences areas of every window to read again.
+
+**Proved by** the tests of `keymap_hierarchy.rs`, `keymap_search.rs`, `keymap_listing.rs`, `keymap_rows.rs`,
+`keymap_preset_form.rs`, `keymap_page.rs` and `changing_an_added_key_keeps_it_an_added_key` (`shortcut_edit.rs`):
+written, not yet run.

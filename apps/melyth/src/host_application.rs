@@ -121,6 +121,7 @@ pub fn opened_window(seconds: Option<f64>) -> Result<(), HostError> {
         session.keep_recovery_files_in(&folder);
     }
 
+    session.load_saved_keymap_presets();
     session.load_saved_preferences();
     session.load_saved_presets();
 

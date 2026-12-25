@@ -17,6 +17,7 @@ pub mod header_menu;
 pub mod id_pointer_types;
 pub mod interface_panels_requests;
 pub mod itasc_panel_state;
+pub mod keymap_rows;
 pub mod layout_leaves;
 pub mod layout_table;
 mod list_box_node;

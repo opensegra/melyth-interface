@@ -6,8 +6,7 @@ use melyth_interface::popup::popup_spec::PopupSpec;
 use melyth_interface::popup::text_bubble_region::TextBubbleSpec;
 
 use crate::host_keymap::bound_key_of;
-
-const SHORTCUTS_PATH: &str = "Preferences.keymap";
+use crate::interface_session::preferences_file::SHORTCUTS_PATH;
 
 pub(super) fn centred_popup_spec(width_points: f32, height_points: f32, content: PopupContent) -> PopupSpec {
     PopupSpec {
@@ -73,6 +72,7 @@ impl InterfaceSession {
         let Err(clash) = edit.applied(pressed) else {
             self.note_changed_preferences(std::iter::once(SHORTCUTS_PATH));
             self.repaint_every_window();
+            self.refreshed_areas();
 
             return;
         };

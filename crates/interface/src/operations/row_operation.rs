@@ -64,6 +64,9 @@ pub enum PanelTemplate {
     ImageStereo3d,
     ImageViews,
     InputStatus,
+    KeymapLines,
+    KeymapPresets,
+    KeymapSettings,
     LightLinkingCollection,
     Marker,
     Matrix,
@@ -95,7 +98,7 @@ pub enum PanelTemplate {
     Waveform,
 }
 
-const TEMPLATES: [(PanelTemplate, &str); 65] = [
+const TEMPLATES: [(PanelTemplate, &str); 68] = [
     (PanelTemplate::Id, "ID"),
     (PanelTemplate::IdPreview, "ID_preview"),
     (PanelTemplate::AnyId, "any_ID"),
@@ -128,6 +131,9 @@ const TEMPLATES: [(PanelTemplate, &str); 65] = [
     (PanelTemplate::ImageSettings, "image_settings"),
     (PanelTemplate::ImageStereo3d, "image_stereo_3d"),
     (PanelTemplate::ImageViews, "image_views"),
+    (PanelTemplate::KeymapLines, "keymap_lines"),
+    (PanelTemplate::KeymapPresets, "keymap_presets"),
+    (PanelTemplate::KeymapSettings, "keymap_settings"),
     (PanelTemplate::LightLinkingCollection, "light_linking_collection"),
     (PanelTemplate::Marker, "marker"),
     (PanelTemplate::Matrix, "matrix"),
