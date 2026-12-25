@@ -1,0 +1,143 @@
+form	stacked
+panel	extensions.header		headless
+node	body	0		split	0.5
+node	body	1		icon_text	extensions.search	VIEWZOOM
+node	body	1		row
+node	body	2		listed	extensions.type	
+node	body	2	extensions.use_filter	icon_toggle	extensions.use_filter	FILTER_FILLED
+node	body	2	!extensions.use_filter	icon_toggle	extensions.use_filter	FILTER
+panel	extensions.online	Online Extensions		!extensions.allow_online && !extensions.online_access_handled
+node	body	0		boxed
+node	body	1		column
+node	body	2		label	Internet access is required to install and update online extensions. You can adjust this later from System preferences.
+node	body	2		label	While offline, use Install from Disk instead.
+node	body	2		row
+node	body	3		operator	extensions.continue_offline	Continue Offline	X
+node	body	3		operator	extensions.userpref_allow_online	Allow Online Access	CHECKMARK
+panel	USERPREF_PT_extensions_filter	Extensions Tags & Repository Filter Settings	closed
+node	body	0		inactive_when	!extensions.use_filter
+node	body	1		column
+node	body	2		label	Show Tags
+node	body	2		arriving	Select All Tags	L10 (#157)
+node	body	2		arriving	Select No Tags	L10 (#157)
+node	body	2		arriving	Repository Filter	L10 (#157)
+panel	extensions.settings	Extension Settings	closed
+node	body	0		column
+node	body	1		operator	extensions.visit_platform	Visit Extensions Platform	URL
+node	body	1		separator
+node	body	1		operator	extensions.repo_sync_all	Refresh Remote	FILE_REFRESH
+node	body	1		operator	extensions.repo_refresh_all	Refresh Local
+node	body	1		separator
+node	body	1		operator	extensions.package_upgrade_all	Install Available Updates	IMPORT
+node	body	1		operator	extensions.package_install_files	Install from Disk…
+node	body	1	extensions.show_developer	group
+node	body	2		separator
+node	body	2		operator	extensions.package_mark_set_all	Mark All
+node	body	2		operator	extensions.package_mark_clear_all	Unmark All
+node	body	2		separator
+node	body	2		operator	extensions.package_install_marked	Install Marked	IMPORT
+node	body	2		operator	extensions.package_uninstall_marked	Uninstall Marked	X
+node	body	2		operator	extensions.package_obsolete_marked	Obsolete Marked
+node	body	2		separator
+node	body	2		operator	extensions.repo_lock_all	Lock All Repositories
+node	body	2		operator	extensions.repo_unlock_all	Unlock All Repositories
+panel	extensions.repositories	Repositories
+node	body	0		row
+node	body	1		boxed
+node	body	2		column
+node	body	3		each	extensions.repositories
+node	body	4		inactive_when	!extensions.repository_active.{id}
+node	body	5		row
+node	body	6	extensions.repository_remote.{id}	operator	extensions.repository_activate.{id}	{label}	INTERNET
+node	body	6	!extensions.repository_remote.{id}	operator	extensions.repository_activate.{id}	{label}	DISK_DRIVE
+node	body	6	extensions.repository_unusable.{id}	label_icon		ERROR
+node	body	6	entry.enabled	icon_toggle	extensions.repository_enabled.{id}	CHECKBOX_HLT
+node	body	6	!entry.enabled	icon_toggle	extensions.repository_enabled.{id}	CHECKBOX_DEHLT
+node	body	1		column
+node	body	2		operator	extensions.repository_add_remote	Add Remote Repository	ADD
+node	body	2		operator	extensions.repository_add_local	Add Local Repository	ADD
+node	body	2		column
+node	body	3		operator	extensions.repository_remove	Remove Repository	REMOVE
+node	body	3	!extensions.active_repository_is_system	operator	extensions.repository_remove_with_files	Remove Repository & Files
+node	body	0	extensions.active_repository_is_remote	group
+node	body	1		split	0.936
+node	body	2		icon_text	extensions.remote_url	INTERNET
+node	body	1	extensions.use_access_token	split	0.936
+node	body	2	!extensions.access_token	icon_text	extensions.access_token	UNLOCKED
+node	body	2	extensions.access_token	icon_text	extensions.access_token	LOCKED
+node	body	1		toggle	extensions.use_sync_on_startup	Check for Updates on Startup
+panel	extensions.repository_advanced	Advanced	closed	extensions.has_active_repository	extensions.repositories
+node	body	0		label	Custom Directory
+node	body	0		row
+node	body	1		toggle	extensions.use_custom_directory	
+node	body	1	extensions.use_custom_directory	text	extensions.custom_directory	
+node	body	1	!extensions.use_custom_directory	text	extensions.directory	
+node	body	0	extensions.active_repository_is_remote	row
+node	body	1		label	Authentication
+node	body	1		toggle	extensions.use_access_token	Access Token
+node	body	0	extensions.active_repository_is_remote	toggle	extensions.cleans_files_after_install	Clean Files After Install
+node	body	0	!extensions.active_repository_is_remote	listed	extensions.source	Source
+node	body	0		separator
+node	body	0		text	extensions.module	Module
+panel	extensions.packages		headless
+node	body	0		each	extensions.packages
+node	body	1		column
+node	body	2		row
+node	body	3	extensions.package_shown.{id}	operator	extensions.package_hide.{id}		DOWNARROW_HLT
+node	body	3	!extensions.package_shown.{id}	operator	extensions.package_show.{id}		RIGHTARROW
+node	body	3	extensions.show_developer && extensions.package_marked.{id}	operator	extensions.package_unmark.{id}		RADIOBUT_ON
+node	body	3	extensions.show_developer && !extensions.package_marked.{id}	operator	extensions.package_mark.{id}		RADIOBUT_OFF
+node	body	3		inactive_when	!entry.enabled
+node	body	4	text:extensions.package_blocked.{id} || text:extensions.package_warning.{id}	label_icon	{label}	ERROR
+node	body	4	!text:extensions.package_blocked.{id} && !text:extensions.package_warning.{id}	label	{label}
+node	body	3	text:extensions.package_blocked.{id}	label	Blocked   
+node	body	3	!text:extensions.package_blocked.{id} && extensions.package_orphan.{id}	label	Orphan   
+node	body	3	!text:extensions.package_blocked.{id} && !extensions.package_orphan.{id} && !extensions.package_installed.{id}	operator	extensions.package_install.{id}	Install
+node	body	3	!text:extensions.package_blocked.{id} && !extensions.package_orphan.{id} && extensions.package_installed.{id} && extensions.package_outdated.{id}	label	{detail}
+node	body	3	!text:extensions.package_blocked.{id} && !extensions.package_orphan.{id} && extensions.package_installed.{id} && extensions.package_outdated.{id}	operator	extensions.package_install.{id}	Update
+node	body	2	extensions.package_shown.{id}	group
+node	body	3		label	 {text:extensions.package_tagline.{id}}.
+node	body	3		separator
+node	body	3	text:extensions.package_blocked.{id}	split	0.15
+node	body	4		label	Blocked
+node	body	4		label	{text:extensions.package_blocked.{id}}
+node	body	3	text:extensions.package_warning.{id}	split	0.15
+node	body	4		label	Warning
+node	body	4		label	{text:extensions.package_warning.{id}}
+node	body	3	extensions.package_has_website.{id}	split	0.15
+node	body	4		label	Website
+node	body	4		operator	extensions.package_website.{id}	{text:extensions.package_website_host.{id}}	URL
+node	body	3	!extensions.package_is_theme.{id}	split	0.15
+node	body	4		label	Permissions
+node	body	4	text:extensions.package_permissions.{id}	label	{text:extensions.package_permissions.{id}}
+node	body	4	!text:extensions.package_permissions.{id}	label	No permissions specified
+node	body	3	text:extensions.package_maintainer.{id}	split	0.15
+node	body	4		label	Maintainer
+node	body	4		label	{text:extensions.package_maintainer.{id}}
+node	body	3	text:extensions.package_version.{id}	split	0.15
+node	body	4		label	Version
+node	body	4		label	{text:extensions.package_version.{id}}
+node	body	3	text:extensions.package_size.{id}	split	0.15
+node	body	4		label	Size
+node	body	4		label	{text:extensions.package_size.{id}}
+node	body	3	text:extensions.package_licence.{id}	split	0.15
+node	body	4		label	License
+node	body	4		label	{text:extensions.package_licence.{id}}
+node	body	3	text:extensions.package_repository.{id}	split	0.15
+node	body	4		label	Repository
+node	body	4		label	{text:extensions.package_repository.{id}}
+node	body	3	text:extensions.package_folder.{id}	split	0.15
+node	body	4		label	Path
+node	body	4		label	{text:extensions.package_folder.{id}}
+node	body	3	extensions.package_installed.{id}	row
+node	body	4	extensions.package_is_theme.{id} && extensions.package_theme_active.{id}	operator	extensions.package_theme_clear.{id}	Clear Theme
+node	body	4	extensions.package_is_theme.{id} && !extensions.package_theme_active.{id}	operator	extensions.package_theme_set.{id}	Set Theme
+node	body	4	!extensions.package_is_theme.{id}	operator	extensions.package_details.{id}	View Details
+node	body	4		operator	extensions.package_uninstall.{id}	Uninstall
+panel	extensions.status	Status		list:extensions.status
+node	body	0		each	extensions.status
+node	body	1	entry.detail==info	label	{label}
+node	body	1	!entry.detail==info	label_icon	{label}	ERROR
+node	body	0		row
+node	body	1		operator	extensions.status_clear	Clear Status
+node	body	1		operator	extensions.status_clear_errors	Clear Errors

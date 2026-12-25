@@ -1,0 +1,223 @@
+panel	texture	TEXTURE_PT_context			0	1	3fffffffffffffffffffffffdffffffff	
+node	body	0	3fffffffffffffffffffffffdffffffff		operator	template.texture_user	Texture User		
+node	body	0	3fffffc00000000000000000008000085		separator
+node	body	0	3fffffc00000000000000000008000085		operator	template.ID	Data-Block		
+node	body	0	3fffffc00000000000000000008000085		separator
+node	body	0	3fffffc00000000000000000008000085		label	Type
+node	body	0	3fffffc00000000000000000008000085		property	property.type	Texture.type	Type	choice	Blend	
+panel	texture	TEXTURE_PT_preview	Preview		0	0	1fff800000000000000000008000085	
+node	body	0			operator	template.preview	Preview		
+node	body	0	when context.brush		property	property.use_preview_alpha	Texture.use_preview_alpha	Show Alpha	toggle	0	
+panel	texture	TEXTURE_PT_node	Node		0	0		
+node	body	0	when		operator	template.node_view	Node View		
+panel	texture	TEXTURE_PT_clouds	Clouds		0	0	8000085	230
+node	body	0		230	property	property.noise_basis	CloudsTexture.noise_basis	Noise Basis	choice	Melyth Original	
+node	body	0			separator
+node	body	0		230	property	property.noise_type	CloudsTexture.noise_type	Type	choice	Soft	
+node	body	0			separator
+node	body	0		230	property	property.cloud_type	CloudsTexture.cloud_type	Color	choice	Grayscale	
+node	body	0			separator
+node	body	0		230	property	property.noise_scale	CloudsTexture.noise_scale	Size	number	0.25	
+node	body	0		230	property	property.noise_depth	CloudsTexture.noise_depth	Depth	number	2	
+node	body	0		230	property	property.nabla	CloudsTexture.nabla	Nabla	number	0.03	
+panel	texture	TEXTURE_PT_wood	Wood		0	0	8000085	231
+node	body	0		231	property	property.noise_basis	CloudsTexture.noise_basis	Noise Basis	choice	Melyth Original	
+node	body	0			separator
+node	body	0		231	property	property.wood_type	WoodTexture.wood_type	Pattern	choice	Bands	
+node	body	0			separator
+node	body	0		231	property	property.noise_basis_2	WoodTexture.noise_basis_2	Second Basis	choice	Sine	
+node	body	0		231	property	property.noise_type	CloudsTexture.noise_type	Type	choice	Soft	
+node	body	0			separator
+node	body	0		231	property	property.noise_scale	CloudsTexture.noise_scale	Size	number	0.25	
+node	body	0		231	property	property.turbulence	WoodTexture.turbulence	Turbulence	number	5.00	
+node	body	0		231	property	property.nabla	CloudsTexture.nabla	Nabla	number	0.03	
+panel	texture	TEXTURE_PT_marble	Marble		0	0	8000085	232
+node	body	0		232	property	property.noise_basis	CloudsTexture.noise_basis	Noise Basis	choice	Melyth Original	
+node	body	0			separator
+node	body	0		232	property	property.marble_type	MarbleTexture.marble_type	Pattern	choice	Soft	
+node	body	0			separator
+node	body	0		232	property	property.noise_basis_2	WoodTexture.noise_basis_2	Second Basis	choice	Sin	
+node	body	0		232	property	property.noise_type	CloudsTexture.noise_type	Type	choice	Soft	
+node	body	0			separator
+node	body	0		232	property	property.noise_scale	CloudsTexture.noise_scale	Size	number	0.25	
+node	body	0		232	property	property.noise_depth	CloudsTexture.noise_depth	Depth	number	2	
+node	body	0		232	property	property.turbulence	WoodTexture.turbulence	Turbulence	number	5.00	
+node	body	0		232	property	property.nabla	CloudsTexture.nabla	Nabla	number	0.03	
+panel	texture	TEXTURE_PT_magic	Magic		0	0	8000085	233
+node	body	0		233	property	property.noise_depth	CloudsTexture.noise_depth	Depth	number	2	
+node	body	0		233	property	property.turbulence	WoodTexture.turbulence	Turbulence	number	5.00	
+panel	texture	TEXTURE_PT_blend	Blend		0	0	8000085	234
+node	body	0		234	property	property.progression	BlendTexture.progression	Progression	choice	Linear	
+node	body	0			separator
+node	body	0		234	property	property.use_flip_axis	ImageTexture.use_flip_axis	Orientation	choice	Horizontal	
+panel	texture	TEXTURE_PT_stucci	Stucci		0	0	8000085	235
+node	body	0		235	property	property.noise_basis	CloudsTexture.noise_basis	Noise Basis	choice	Melyth Original	
+node	body	0			separator
+node	body	0		235	property	property.stucci_type	StucciTexture.stucci_type	Pattern	choice	Plastic	
+node	body	0			separator
+node	body	0		235	property	property.noise_type	CloudsTexture.noise_type	Type	choice	Soft	
+node	body	0			separator
+node	body	0		235	property	property.noise_scale	CloudsTexture.noise_scale	Size	number	0.25	
+node	body	0		235	property	property.turbulence	WoodTexture.turbulence	Turbulence	number	5.00	
+panel	texture	TEXTURE_PT_image	Image		0	0	8000085	236
+panel	texture	TEXTURE_PT_image_settings	Settings	TEXTURE_PT_image	0	0	1fff800000000000000000008000085	236
+node	body	0		236	operator	template.image	Image		
+panel	texture	TEXTURE_PT_image_alpha	Alpha	TEXTURE_PT_image	1	0	1fff800000000000000000008000085	236
+node	header	0			property	property.use_alpha	ImageTexture.use_alpha	Use Alpha	toggle	1	
+node	body	0		236	property	property.use_calculate_alpha	ImageTexture.use_calculate_alpha	Calculate	toggle	0	
+node	body	0		236	property	property.invert_alpha	ImageTexture.invert_alpha	Invert	toggle	0	
+panel	texture	TEXTURE_PT_image_mapping	Mapping	TEXTURE_PT_image	1	0	1fff800000000000000000008000085	236
+node	body	0		236	property	property.use_flip_axis	ImageTexture.use_flip_axis	Flip Axes	toggle	0	
+node	body	0			separator
+node	body	0		236	property	property.extension	ImageTexture.extension	Extension	choice	Repeat	
+node	body	0			separator
+node	body	0		237	property	property.checker_distance	ImageTexture.checker_distance	Distance	number	0.00	
+node	body	0		237	property	property.use_checker_even	ImageTexture.use_checker_even	Even	toggle	0	
+node	body	0		237	property	property.use_checker_odd	ImageTexture.use_checker_odd	Odd	toggle	1	
+node	body	0		238	property	property.repeat_x	ImageTexture.repeat_x	Repeat X	number	1	
+node	body	0		238	property	property.repeat_y	ImageTexture.repeat_y	Y	number	1	
+node	body	0		238	property	property.use_mirror_x	ImageTexture.use_mirror_x	X	toggle	0	
+node	body	0		238	property	property.use_mirror_y	ImageTexture.use_mirror_y	Y	toggle	0	
+panel	texture	TEXTURE_PT_image_mapping_crop	Crop	TEXTURE_PT_image_mapping	1	0	1fff800000000000000000008000085	236
+node	body	0		236	property	property.crop_min_x	ImageTexture.crop_min_x	Minimum X	number	0.00	
+node	body	0		236	property	property.crop_min_y	ImageTexture.crop_min_y	Y	number	0.00	
+node	body	0		236	property	property.crop_max_x	ImageTexture.crop_max_x	Maximum X	number	1.00	
+node	body	0		236	property	property.crop_max_y	ImageTexture.crop_max_y	Y	number	1.00	
+panel	texture	TEXTURE_PT_image_sampling	Sampling	TEXTURE_PT_image	1	0	1fff800000000000000000008000085	236
+node	body	0		236	property	property.use_interpolation	ImageTexture.use_interpolation	Interpolation	toggle	1	
+node	body	0		236	property	property.filter_size	ImageTexture.filter_size	Size	number	1.00	
+panel	texture	TEXTURE_PT_musgrave	Musgrave		0	0	8000085	239
+node	body	0		239	property	property.noise_basis	CloudsTexture.noise_basis	Noise Basis	choice	Melyth Original	
+node	body	0			separator
+node	body	0		239	property	property.musgrave_type	MusgraveTexture.musgrave_type	Type	choice	Multifractal	
+node	body	0			separator
+node	body	0		239	property	property.noise_scale	CloudsTexture.noise_scale	Size	number	0.25	
+node	body	0		239	property	property.nabla	CloudsTexture.nabla	Nabla	number	0.03	
+node	body	0			separator
+node	body	0		239	property	property.dimension_max	MusgraveTexture.dimension_max	Dimension	number	1.00	
+node	body	0		239	property	property.lacunarity	MusgraveTexture.lacunarity	Lacunarity	number	2.00	
+node	body	0		239	property	property.octaves	MusgraveTexture.octaves	Octaves	number	2.00	
+node	body	0			separator
+node	body	0		240	property	property.offset	MusgraveTexture.offset	Offset	number	1.00	
+node	body	0		240	property	property.noise_intensity	MusgraveTexture.noise_intensity	Intensity	number	1.00	
+node	body	0		241	property	property.gain	MusgraveTexture.gain	Gain	number	1.00	
+node	body	0		242	property	property.noise_intensity	MusgraveTexture.noise_intensity	Intensity	number	1.00	
+panel	texture	TEXTURE_PT_voronoi	Voronoi		0	0	8000085	243
+node	body	0		243	property	property.distance_metric	VoronoiTexture.distance_metric	Distance Metric	choice	Actual Distance	
+node	body	0		243	property	property.minkovsky_exponent	VoronoiTexture.minkovsky_exponent	Exponent	number	2.500	
+node	body	0			separator
+node	body	0		243	property	property.color_mode	VoronoiTexture.color_mode	Coloring	choice	Intensity	
+node	body	0		243	property	property.noise_intensity	MusgraveTexture.noise_intensity	Intensity	number	1.000	
+node	body	0			separator
+node	body	0		243	property	property.noise_scale	CloudsTexture.noise_scale	Size	number	0.25	
+node	body	0		243	property	property.nabla	CloudsTexture.nabla	Nabla	number	0.03	
+panel	texture	TEXTURE_PT_voronoi_feature_weights	Feature Weights	TEXTURE_PT_voronoi	0	0	1fff800000000000000000008000085	243
+node	body	0		243	property	property.weight_1	VoronoiTexture.weight_1	First	number	1.000	
+node	body	0		243	property	property.weight_2	VoronoiTexture.weight_2	Second	number	0.000	
+node	body	0		243	property	property.weight_3	VoronoiTexture.weight_3	Third	number	0.000	
+node	body	0		243	property	property.weight_4	VoronoiTexture.weight_4	Fourth	number	0.000	
+panel	texture	TEXTURE_PT_distortednoise	Distorted Noise		0	0	8000085	244
+node	body	0		244	property	property.noise_basis	CloudsTexture.noise_basis	Noise Basis	choice	Melyth Original	
+node	body	0			separator
+node	body	0		244	property	property.noise_distortion	DistortedNoiseTexture.noise_distortion	Distortion	choice	Melyth Original	
+node	body	0			separator
+node	body	0		244	property	property.distortion	DistortedNoiseTexture.distortion	Amount	number	1.000	
+node	body	0		244	property	property.noise_scale	CloudsTexture.noise_scale	Size	number	0.25	
+node	body	0		244	property	property.nabla	CloudsTexture.nabla	Nabla	number	0.03	
+panel	texture	TEXTURE_PT_influence	Influence		1	0	1fff800000000000000000008000080	
+node	body	0	when		active	LineStyleTextureSlot.use_map_time
+node	body	1	when !context.brush && !context.line_style && context.particle_system		property	property.time_factor	ParticleSettingsTextureSlot.time_factor	General Time	number	1.000	
+node	body	0	when		active	LineStyleTextureSlot.use_map_time
+node	body	1	when !context.brush && !context.line_style && context.particle_system		property	property.use_map_time	ParticleSettingsTextureSlot.use_map_time		toggle	1	
+node	body	0	when		active	LineStyleTextureSlot.use_map_life
+node	body	1	when !context.brush && !context.line_style && context.particle_system		property	property.life_factor	ParticleSettingsTextureSlot.life_factor	Lifetime	number	1.000	
+node	body	0	when		active	LineStyleTextureSlot.use_map_life
+node	body	1	when !context.brush && !context.line_style && context.particle_system		property	property.use_map_life	ParticleSettingsTextureSlot.use_map_life		toggle	0	
+node	body	0	when		active	LineStyleTextureSlot.use_map_density
+node	body	1	when !context.brush && !context.line_style && context.particle_system		property	property.density_factor	ParticleSettingsTextureSlot.density_factor	Density	number	1.000	
+node	body	0	when		active	LineStyleTextureSlot.use_map_density
+node	body	1	when !context.brush && !context.line_style && context.particle_system		property	property.use_map_density	ParticleSettingsTextureSlot.use_map_density		toggle	0	
+node	body	0	when		active	LineStyleTextureSlot.use_map_size
+node	body	1	when !context.brush && !context.line_style && context.particle_system		property	property.size_factor	ParticleSettingsTextureSlot.size_factor	Size	number	1.000	
+node	body	0	when		active	LineStyleTextureSlot.use_map_size
+node	body	1	when !context.brush && !context.line_style && context.particle_system		property	property.use_map_size	ParticleSettingsTextureSlot.use_map_size		toggle	0	
+node	body	0	when		active	LineStyleTextureSlot.use_map_velocity
+node	body	1	when !context.brush && !context.line_style && context.particle_system		property	property.velocity_factor	ParticleSettingsTextureSlot.velocity_factor	Physics Velocity	number	1.000	
+node	body	0	when		active	LineStyleTextureSlot.use_map_velocity
+node	body	1	when !context.brush && !context.line_style && context.particle_system		property	property.use_map_velocity	ParticleSettingsTextureSlot.use_map_velocity		toggle	0	
+node	body	0	when		active	LineStyleTextureSlot.use_map_damp
+node	body	1	when !context.brush && !context.line_style && context.particle_system		property	property.damp_factor	ParticleSettingsTextureSlot.damp_factor	Damp	number	1.000	
+node	body	0	when		active	LineStyleTextureSlot.use_map_damp
+node	body	1	when !context.brush && !context.line_style && context.particle_system		property	property.use_map_damp	ParticleSettingsTextureSlot.use_map_damp		toggle	0	
+node	body	0	when		active	LineStyleTextureSlot.use_map_gravity
+node	body	1	when !context.brush && !context.line_style && context.particle_system		property	property.gravity_factor	ParticleSettingsTextureSlot.gravity_factor	Gravity	number	1.000	
+node	body	0	when		active	LineStyleTextureSlot.use_map_gravity
+node	body	1	when !context.brush && !context.line_style && context.particle_system		property	property.use_map_gravity	ParticleSettingsTextureSlot.use_map_gravity		toggle	0	
+node	body	0	when		active	LineStyleTextureSlot.use_map_field
+node	body	1	when !context.brush && !context.line_style && context.particle_system		property	property.field_factor	ParticleSettingsTextureSlot.field_factor	Force Fields	number	1.000	
+node	body	0	when		active	LineStyleTextureSlot.use_map_field
+node	body	1	when !context.brush && !context.line_style && context.particle_system		property	property.use_map_field	ParticleSettingsTextureSlot.use_map_field		toggle	0	
+node	body	0	when		active	LineStyleTextureSlot.use_map_length
+node	body	1	when !context.brush && !context.line_style && context.particle_system		property	property.length_factor	ParticleSettingsTextureSlot.length_factor	Hair Length	number	1.000	
+node	body	0	when		active	LineStyleTextureSlot.use_map_length
+node	body	1	when !context.brush && !context.line_style && context.particle_system		property	property.use_map_length	ParticleSettingsTextureSlot.use_map_length		toggle	0	
+node	body	0	when		active	LineStyleTextureSlot.use_map_clump
+node	body	1	when !context.brush && !context.line_style && context.particle_system		property	property.clump_factor	ParticleSettingsTextureSlot.clump_factor	Clump	number	1.000	
+node	body	0	when		active	LineStyleTextureSlot.use_map_clump
+node	body	1	when !context.brush && !context.line_style && context.particle_system		property	property.use_map_clump	ParticleSettingsTextureSlot.use_map_clump		toggle	0	
+node	body	0	when		active	LineStyleTextureSlot.use_map_twist
+node	body	1	when !context.brush && !context.line_style && context.particle_system		property	property.twist_factor	ParticleSettingsTextureSlot.twist_factor	Twist	number	1.000	
+node	body	0	when		active	LineStyleTextureSlot.use_map_twist
+node	body	1	when !context.brush && !context.line_style && context.particle_system		property	property.use_map_twist	ParticleSettingsTextureSlot.use_map_twist		toggle	0	
+node	body	0	when		active	LineStyleTextureSlot.use_map_kink_amp
+node	body	1	when !context.brush && !context.line_style && context.particle_system		property	property.kink_amp_factor	ParticleSettingsTextureSlot.kink_amp_factor	Kink Amplitude	number	1.000	
+node	body	0	when		active	LineStyleTextureSlot.use_map_kink_amp
+node	body	1	when !context.brush && !context.line_style && context.particle_system		property	property.use_map_kink_amp	ParticleSettingsTextureSlot.use_map_kink_amp		toggle	0	
+node	body	0	when		active	LineStyleTextureSlot.use_map_kink_freq
+node	body	1	when !context.brush && !context.line_style && context.particle_system		property	property.kink_freq_factor	ParticleSettingsTextureSlot.kink_freq_factor	Kink Frequency	number	1.000	
+node	body	0	when		active	LineStyleTextureSlot.use_map_kink_freq
+node	body	1	when !context.brush && !context.line_style && context.particle_system		property	property.use_map_kink_freq	ParticleSettingsTextureSlot.use_map_kink_freq		toggle	0	
+node	body	0	when		active	LineStyleTextureSlot.use_map_rough
+node	body	1	when !context.brush && !context.line_style && context.particle_system		property	property.rough_factor	ParticleSettingsTextureSlot.rough_factor	Rough	number	1.000	
+node	body	0	when		active	LineStyleTextureSlot.use_map_rough
+node	body	1	when !context.brush && !context.line_style && context.particle_system		property	property.use_map_rough	ParticleSettingsTextureSlot.use_map_rough		toggle	0	
+node	body	0	when		active	LineStyleTextureSlot.use_map_color_diffuse
+node	body	1	when !context.brush && context.line_style || !context.brush && !context.line_style && !context.particle_system		property	property.diffuse_color_factor	LineStyleTextureSlot.diffuse_color_factor	Color	number	1.000	
+node	body	0	when		active	LineStyleTextureSlot.use_map_color_diffuse
+node	body	1	when !context.brush && context.line_style || !context.brush && !context.line_style && !context.particle_system		property	property.use_map_color_diffuse	LineStyleTextureSlot.use_map_color_diffuse		toggle	1	
+node	body	0	when		active	LineStyleTextureSlot.use_map_alpha
+node	body	1	when !context.brush && context.line_style || !context.brush && !context.line_style && !context.particle_system		property	property.alpha_factor	LineStyleTextureSlot.alpha_factor	Alpha	number	1.000	
+node	body	0	when		active	LineStyleTextureSlot.use_map_alpha
+node	body	1	when !context.brush && context.line_style || !context.brush && !context.line_style && !context.particle_system		property	property.use_map_alpha	LineStyleTextureSlot.use_map_alpha		toggle	0	
+node	body	0			property	property.blend_type	TextureSlot.blend_type	Blend	choice	Mix	#155
+node	body	0			property	property.color	TextureSlot.color	Color	number	1.000|0.000|1.000	#155
+panel	texture	TEXTURE_PT_mapping	Mapping		0	0	1fff800000000000000000008000080	
+node	body	0			property	property.texture_coords	LineStyleTextureSlot.texture_coords	Coordinates	text		#155
+node	body	0	when !context.brush && context.line_style && LineStyleTextureSlot.texture_coords == "UV" && context.object && Object.type == "MESH" || !context.brush && !context.line_style && context.particle_system && LineStyleTextureSlot.texture_coords == "UV" && context.object && Object.type == "MESH" || !context.brush && !context.line_style && !context.particle_system && LineStyleTextureSlot.texture_coords == "UV" && context.object && Object.type == "MESH"		property	property.uv_layer	ParticleSettingsTextureSlot.uv_layer	Map	search		
+node	body	0	when !context.brush && context.line_style && LineStyleTextureSlot.texture_coords == "UV" && !context.object || !context.brush && context.line_style && LineStyleTextureSlot.texture_coords == "UV" && Object.type != "MESH" || !context.brush && !context.line_style && context.particle_system && LineStyleTextureSlot.texture_coords == "UV" && !context.object || !context.brush && !context.line_style && context.particle_system && LineStyleTextureSlot.texture_coords == "UV" && Object.type != "MESH" || !context.brush && !context.line_style && !context.particle_system && LineStyleTextureSlot.texture_coords == "UV" && !context.object || !context.brush && !context.line_style && !context.particle_system && LineStyleTextureSlot.texture_coords == "UV" && Object.type != "MESH"		property	property.uv_layer	ParticleSettingsTextureSlot.uv_layer	Map	text		
+node	body	0	when !context.brush && context.line_style && LineStyleTextureSlot.texture_coords == "OBJECT" || !context.brush && !context.line_style && context.particle_system && LineStyleTextureSlot.texture_coords == "OBJECT" || !context.brush && !context.line_style && !context.particle_system && LineStyleTextureSlot.texture_coords == "OBJECT"		property	property.object	ParticleSettingsTextureSlot.object	Object	reference		
+node	body	0	when !context.brush && context.line_style || !context.brush && !context.line_style && !context.particle_system		property	property.mapping	LineStyleTextureSlot.mapping	Projection	choice	Flat	
+node	body	0	when !context.brush && context.line_style || !context.brush && !context.line_style && !context.particle_system		property	property.mapping_x	LineStyleTextureSlot.mapping_x	Mapping X	choice	X	
+node	body	0	when !context.brush && context.line_style || !context.brush && !context.line_style && !context.particle_system		property	property.mapping_y	LineStyleTextureSlot.mapping_y	Y	choice	Y	
+node	body	0	when !context.brush && context.line_style || !context.brush && !context.line_style && !context.particle_system		property	property.mapping_z	LineStyleTextureSlot.mapping_z	Z	choice	Z	
+node	body	0	when !context.brush && context.line_style || !context.brush && !context.line_style && context.particle_system || !context.brush && !context.line_style && !context.particle_system		property	property.offset	TextureSlot.offset	Offset	number	0.0,0.0,0.0	
+node	body	0	when !context.brush && context.line_style || !context.brush && !context.line_style && context.particle_system || !context.brush && !context.line_style && !context.particle_system		property	property.scale	TextureSlot.scale	Size	number	1.0,1.0,1.0	
+panel	texture	TEXTURE_PT_colors	Colors		1	0	1fff800000000000000000008000085	
+node	body	0			property	property.use_clamp	Texture.use_clamp	Clamp	toggle	0	
+node	body	0			property	property.factor_red	Texture.factor_red	Multiply R	number	1.000	
+node	body	0			property	property.factor_green	Texture.factor_green	G	number	1.000	
+node	body	0			property	property.factor_blue	Texture.factor_blue	B	number	1.000	
+node	body	0			separator
+node	body	0			property	property.intensity	Texture.intensity	Brightness	number	1.000	
+node	body	0			property	property.contrast	Texture.contrast	Contrast	number	1.000	
+node	body	0			property	property.saturation	Texture.saturation	Saturation	number	1.000	
+panel	texture	TEXTURE_PT_colors_ramp	Color Ramp	TEXTURE_PT_colors	1	0	1fff800000000000000000008000085	
+node	header	0			property	property.use_color_ramp	Texture.use_color_ramp	Use Color Ramp	toggle	0	
+node	body	0		245	operator	template.color_ramp	Color Ramp		
+node	body	0		246	label	Enable the Color Ramp first
+panel	texture	TEXTURE_PT_animation	Animation		1	0	1fff800000000000000000008000085	
+node	body	0	1fff800000000000000000000000005		label	Object
+node	body	0	1fff800000000000000000008000085		operator	template.action	Action		#642
+node	body	0	1fff800000000000000000008000085		label	Texture
+panel	texture	TEXTURE_PT_custom_props	Custom Properties		1	0	1fff800000000000000000008000085	
+node	body	0			operator	wm.properties_add.texture	New		

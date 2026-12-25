@@ -1,0 +1,198 @@
+use melyth_action_values::document::preferences::bone_placement::ListMoveDirection;
+use melyth_action_values::rigging::cache_file_users::CacheFileUser;
+use melyth_action_values::rigging::constraint_choices::ConstraintDirection;
+use melyth_actions::data::DataAction;
+use melyth_actions::object::modifier_actions::modifier_action::ModifierAction;
+use crate::region::path_key_quoting::quoted;
+use melyth_actions::press_plan::PressPlan;
+use melyth_action_values::animation_core_values::keying_targets::KeyTarget;
+use melyth_actions::actions_animation::AnimationAction;
+use melyth_foundation::interface_draw_list::shown_value::ShownValue;
+use melyth_actions::operator_ids::Action;
+use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
+
+use crate::hit_path::pressed_operation::PressedOperation;
+use crate::operations::row_operation::KeyframeEdit;
+use crate::panels::modifier_command::ModifierCommand;
+use crate::panels::modifier_widget_keys::{
+    CACHE_FILE_KEY, CACHE_FILE_RELOAD, CACHE_FILE_UNLINK, CACHE_LAYER_MOVE, CACHE_LAYER_REMOVE, modifier_widget_key,
+};
+use crate::panels::properties_content::StackKind;
+use crate::panels::stack_operator::{StackOperator, StackVerb};
+use crate::region::live_property_reading::parse_engine_path;
+use crate::region::melyth_region_data_blocks::data_block_operator_request;
+use crate::region::melyth_region_list_rows::ListRowRequest;
+use crate::region::melyth_region_lists::list_row_request;
+use crate::region::melyth_region_node_modifier::node_modifier_command_request;
+use crate::region::melyth_region_physics_commands::{
+    particle_settings_property_request, physics_cache_request, physics_tab_operator_request,
+};
+use crate::region::melyth_region_widgets::{area_drag_request, ramp_stop_request};
+use crate::region::modifier_panel_commands::modifier_panel_action;
+use crate::region::properties_editor::PropertiesEditor;
+use crate::region::property_press::property_action_of;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum CacheFileCommand {
+    Reload,
+    Unlink,
+    LayerRemove,
+    LayerMove,
+}
+
+fn parse_cache_file_command(action: &str) -> Option<CacheFileCommand> {
+    match action {
+        CACHE_FILE_RELOAD => Some(CacheFileCommand::Reload),
+        CACHE_FILE_UNLINK => Some(CacheFileCommand::Unlink),
+        CACHE_LAYER_REMOVE => Some(CacheFileCommand::LayerRemove),
+        CACHE_LAYER_MOVE => Some(CacheFileCommand::LayerMove),
+        _ => None,
+    }
+}
+
+fn press_action_of(engine: &EngineSnapshot, editor: &PropertiesEditor, operation: &PressedOperation) -> Option<Action> {
+    match operation {
+        PressedOperation::Stack(operator) => stack_request_of(engine, editor, *operator),
+        PressedOperation::Modifier(command) => modifier_command_request(engine, editor, command),
+        PressedOperation::RampStop { ramp, edit } => ramp_stop_request(editor.content(), ramp, *edit),
+        PressedOperation::AreaDrag(drag) => area_drag_request(editor.content(), drag),
+        PressedOperation::Template { .. } => data_block_operator_request(operation),
+        PressedOperation::UnsetProperty { path } => {
+            let path = parse_engine_path(path).ok()?;
+
+            Some(Action::Data(DataAction::UnsetProperty { path }))
+        }
+        PressedOperation::Keyframe { path, edit } => {
+            let target = KeyTarget::Property { path: parse_engine_path(path).ok()?.to_string(), all: false };
+
+            Some(Action::Animation(match edit {
+                KeyframeEdit::Insert => AnimationAction::InsertKeyframes { target },
+                KeyframeEdit::Delete => AnimationAction::DeleteKeyframes { target },
+            }))
+        }
+        PressedOperation::Cache(site) => physics_cache_request(editor.content(), site),
+        PressedOperation::Operator { operator, choice } => physics_tab_operator_request(*operator, choice)
+            .or_else(|| particle_settings_property_request(engine, *operator, choice)),
+        _ => None,
+    }
+}
+
+pub fn properties_command_plan(
+    engine: &EngineSnapshot,
+    editor: &PropertiesEditor,
+    operation: &PressedOperation,
+) -> Option<PressPlan> {
+    if let Some(action) = press_action_of(engine, editor, operation) {
+        return Some(PressPlan::of_action(action));
+    }
+
+    let PressedOperation::ListRow(row) = operation else { return None };
+
+    match list_row_request(editor.content(), engine, row)? {
+        ListRowRequest::Action(action) => Some(PressPlan::of_action(*action)),
+        ListRowRequest::Property { path, index } => {
+            let action = property_action_of(engine, &path, &ShownValue::Whole(index), None);
+
+            Some(action.map_or_else(PressPlan::default, PressPlan::of_action))
+        }
+    }
+}
+
+fn modifier_command_request(
+    engine: &EngineSnapshot,
+    editor: &PropertiesEditor,
+    command: &ModifierCommand,
+) -> Option<Action> {
+    let name = editor.content().modifiers.get(command.index)?.name.clone();
+    let project = engine.project();
+    let part = project.active_part()?;
+    if let Some(cache_command) = parse_cache_file_command(&command.action) {
+        return cache_file_request(engine, editor, (command, cache_command), part.0, &name);
+    }
+    if let Some(action) = node_modifier_command_request(command, part.0, &name) {
+        return Some(action);
+    }
+
+    let reshape_from = project.selection().selected.iter().find(|selected| **selected != part).map(|from| from.0);
+
+    modifier_panel_action(command, part.0, &name, reshape_from)
+}
+
+fn cache_file_request(
+    engine: &EngineSnapshot,
+    editor: &PropertiesEditor,
+    (command, cache_command): (&ModifierCommand, CacheFileCommand),
+    part: u64,
+    name: &str,
+) -> Option<Action> {
+    let root = editor.content().panel_root_of(&modifier_widget_key(command.index, CACHE_FILE_KEY))?;
+    let cache_file = engine
+        .project()
+        .cache_files()
+        .iter()
+        .find(|found| format!("cache_files[\"{}\"]", quoted(&found.name)) == root)?
+        .id
+        .0;
+    let field = |key: &str| command.fields.iter().find(|(found, _)| found == key).map(|(_, shown)| shown.clone());
+
+    let built = match cache_command {
+        CacheFileCommand::Reload => DataAction::ReloadCacheFile { cache_file },
+        CacheFileCommand::Unlink => DataAction::SetCacheFileUser {
+            user: CacheFileUser::Modifier { part, modifier: name.to_owned() },
+            cache_file: None,
+        },
+        CacheFileCommand::LayerRemove => DataAction::RemoveCacheFileLayer { cache_file },
+        CacheFileCommand::LayerMove => DataAction::MoveCacheFileLayer {
+            cache_file,
+            direction: match field("direction")?.as_str() {
+                "up" => ListMoveDirection::Up,
+                "down" => ListMoveDirection::Down,
+                _ => return None,
+            },
+        },
+    };
+
+    Some(Action::Data(built))
+}
+
+fn stack_request_of(engine: &EngineSnapshot, editor: &PropertiesEditor, operator: StackOperator) -> Option<Action> {
+    let name = editor.content().stack(operator.kind).get(operator.index)?.name.clone();
+    let project = engine.project();
+    let part = project.active_part()?;
+    let bone = project
+        .armature_of(part)
+        .and_then(|armature| armature.active_bone.and_then(|index| armature.bones.get(index as usize)))
+        .map(|bone| bone.name.clone());
+
+    Some(stack_action_request(operator, part.0, &name, bone.as_deref()))
+}
+
+fn stack_action_request(operator: StackOperator, part: u64, name: &str, bone: Option<&str>) -> Action {
+    let (part, modifier) = (Some(part), name.to_owned());
+
+    if operator.kind == StackKind::Modifier {
+        return Action::Modifier(match operator.verb {
+            StackVerb::Apply => ModifierAction::ApplyModifier { part, modifier },
+            StackVerb::MoveUp => ModifierAction::MoveModifierUp { part, modifier },
+            StackVerb::MoveDown => ModifierAction::MoveModifierDown { part, modifier },
+            StackVerb::Duplicate => ModifierAction::DuplicateModifier { part, modifier },
+            StackVerb::Remove => ModifierAction::RemoveModifier { part, modifier },
+        });
+    }
+
+    let bone = (operator.kind == StackKind::BoneConstraint).then_some(bone).flatten().map(str::to_owned);
+    let constraint = modifier;
+
+    Action::Modifier(match operator.verb {
+        StackVerb::Apply => ModifierAction::ApplyConstraint { part, bone, constraint },
+        StackVerb::MoveUp => {
+            ModifierAction::MoveConstraint { part, bone, constraint, direction: ConstraintDirection::Up, index: 0 }
+        }
+        StackVerb::MoveDown => {
+            ModifierAction::MoveConstraint { part, bone, constraint, direction: ConstraintDirection::Down, index: 0 }
+        }
+        StackVerb::Duplicate => ModifierAction::DuplicateConstraint { part, bone, constraint },
+        StackVerb::Remove => ModifierAction::RemoveConstraint { part, bone, constraint },
+    })
+}

@@ -1,0 +1,11 @@
+panel	buttons		headless
+node	body	0		each	buttons
+node	body	1		enabled	!button.disabled:{id}
+node	body	2	text:button.tip:{id} && button.presented:{id}	tooltip	{text:button.tip:{id}}
+node	body	3		presented	button.look:{id}
+node	body	4		bound_operator	button.press:{id}	{label}	{detail}
+node	body	2	text:button.tip:{id} && !button.presented:{id}	tooltip	{text:button.tip:{id}}
+node	body	3		bound_operator	button.press:{id}	{label}	{detail}
+node	body	2	!text:button.tip:{id} && button.presented:{id}	presented	button.look:{id}
+node	body	3		bound_operator	button.press:{id}	{label}	{detail}
+node	body	2	!text:button.tip:{id} && !button.presented:{id}	bound_operator	button.press:{id}	{label}	{detail}

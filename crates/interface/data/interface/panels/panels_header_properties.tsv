@@ -1,0 +1,8 @@
+panel	header.properties.stripColorTag	STRIP_PT_color_tag_picker	Color Tag		0	1		
+node	body	0	when		operator	sequencer.strip_color_tag_set	Set Color Tag	X	
+node	body	0	when		operator	sequencer.strip_color_tag_set	Set Color Tag		
+panel	header.properties.options	PROPERTIES_PT_options	Options		0	0		
+node	body	0	when		label	Sync with Outliner
+node	body	0	when		property	property.outliner_sync	SpaceProperties.outliner_sync	Outliner Sync	expanded	Auto	
+panel	header.properties.visibility	PROPERTIES_PT_visibility	Visibility		0	0		
+node	body	0	when		label	Visible Tabs

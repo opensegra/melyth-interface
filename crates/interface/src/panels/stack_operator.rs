@@ -1,0 +1,93 @@
+use crate::panels::properties_content::StackKind;
+use melyth_foundation::names::name_words::words_after;
+
+pub const STACK_FAMILY: &str = "properties_stack";
+
+pub const STACK_OPERATOR_PREFIX: &str = "properties_stack.";
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum StackVerb {
+    Apply,
+    MoveUp,
+    MoveDown,
+    Duplicate,
+    Remove,
+}
+
+impl StackVerb {
+    pub const ALL: [StackVerb; 5] =
+        [StackVerb::Apply, StackVerb::MoveUp, StackVerb::MoveDown, StackVerb::Duplicate, StackVerb::Remove];
+
+    pub fn id(self) -> &'static str {
+        match self {
+            StackVerb::Apply => "apply",
+            StackVerb::MoveUp => "move_up",
+            StackVerb::MoveDown => "move_down",
+            StackVerb::Duplicate => "duplicate",
+            StackVerb::Remove => "remove",
+        }
+    }
+
+    pub fn label(self) -> &'static str {
+        match self {
+            StackVerb::Apply => "Apply",
+            StackVerb::MoveUp => "Move Up",
+            StackVerb::MoveDown => "Move Down",
+            StackVerb::Duplicate => "Duplicate",
+            StackVerb::Remove => "Delete",
+        }
+    }
+
+    pub fn icon(self) -> &'static str {
+        match self {
+            StackVerb::Apply => "CHECKMARK",
+            StackVerb::MoveUp => "TRIA_UP",
+            StackVerb::MoveDown => "TRIA_DOWN",
+            StackVerb::Duplicate => "DUPLICATE",
+            StackVerb::Remove => "X",
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct StackOperator {
+    pub kind: StackKind,
+    pub verb: StackVerb,
+    pub index: usize,
+}
+
+impl StackOperator {
+    pub fn id(self) -> String {
+        format!("{STACK_OPERATOR_PREFIX}{}.{}.{}", self.kind.id(), self.verb.id(), self.index)
+    }
+
+    pub fn parse(id: &str) -> Option<Self> {
+        Self::of_rest(words_after(id, &[STACK_FAMILY], '.')?)
+    }
+
+    pub fn of_rest(rest: &str) -> Option<Self> {
+        let mut parts = rest.split('.');
+        let kind = StackKind::of_id(parts.next()?)?;
+        let verb_id = parts.next()?;
+        let verb = *STACK_VERBS_BY_ID.get(verb_id)?;
+        let index = parts.next()?.parse().ok()?;
+
+        parts.next().is_none().then_some(Self { kind, verb, index })
+    }
+}
+
+static STACK_VERBS_BY_ID: std::sync::LazyLock<std::collections::HashMap<&'static str, StackVerb>> =
+    std::sync::LazyLock::new(|| StackVerb::ALL.into_iter().map(|entry| (entry.id(), entry)).collect());
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_stack_operator_round_trips_through_its_id() {
+        let operator = StackOperator { kind: StackKind::BoneConstraint, verb: StackVerb::MoveDown, index: 3 };
+
+        assert_eq!(StackOperator::parse(&operator.id()), Some(operator));
+        assert_eq!(StackOperator::parse("properties_stack.modifier.explode.0"), None);
+    }
+}

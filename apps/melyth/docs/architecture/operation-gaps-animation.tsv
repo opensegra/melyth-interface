@@ -1,0 +1,147 @@
+operation	gap	detail
+action.bake_keys	no Melyth action	
+action.clean	no Melyth action	threshold,channels
+action.clickselect	default not converted	channel: melyth_actions::mask::mask_dope_sheet_action::MaskChannelRef <- channel
+action.clickselect	property not taken	mouse_x
+action.clickselect	property not taken	mouse_y
+action.copy	no Melyth action	
+action.easing_type	no Melyth action	type
+action.extrapolation_type	no Melyth action	type
+action.frame_jump	no Melyth action	
+action.handle_type	no Melyth action	type
+action.interpolation_type	no Melyth action	type
+action.keyframe_insert	no Melyth action	type
+action.keyframe_type	no Melyth action	type
+action.paste	no Melyth action	offset,merge,flipped
+action.previewrange_set	no Melyth action	
+action.select_box	property not taken	axis_range
+action.select_by_type	no Melyth action	extend,type
+action.select_circle	property not taken	radius
+action.select_lasso	property not taken	use_smooth_stroke
+action.select_lasso	property not taken	smooth_stroke_factor
+action.select_lasso	property not taken	smooth_stroke_radius
+action.select_less	no Melyth action	
+action.select_linked	no Melyth action	
+action.select_more	no Melyth action	
+action.view_all	no Melyth action	
+action.view_frame	no Melyth action	
+action.view_selected	no Melyth action	
+anim.change_frame	property not taken	seq_solo_preview
+anim.change_frame	property not taken	pass_through_on_strip_handles
+anim.channel_view_pick	no Melyth action	include_handles,use_preview_range
+anim.channels_bake	property not taken	use_scene_range
+anim.channels_bake	property not taken	remove_outside_range
+anim.channels_bake	property not taken	bake_modifiers
+anim.channels_editable_toggle	default not converted	mode: melyth_rigging_core::action_values_animation_core::animation_channels::AnimationEditorMode <- mode
+anim.channels_editable_toggle	property not taken	mode
+anim.channels_expand	property not taken	all
+anim.channels_select_filter	no Melyth action	
+anim.channels_setting_disable	no Melyth action	mode,type
+anim.channels_setting_enable	no Melyth action	mode,type
+anim.channels_setting_toggle	property not taken	type
+anim.channels_view_selected	no Melyth action	include_handles,use_preview_range
+anim.clear_useless_actions	property not taken	only_unused
+anim.end_frame_set	no Melyth action	
+anim.keyframe_clear_button	no Melyth action	all
+anim.keyframe_clear_v3d	no Melyth action	confirm
+anim.keyframe_delete	no Melyth action	type
+anim.keyframe_delete_button	no Melyth action	all
+anim.keyframe_delete_by_name	no Melyth action	type
+anim.keyframe_delete_v3d	no Melyth action	confirm
+anim.keyframe_insert	no Melyth action	type
+anim.keyframe_insert_button	no Melyth action	all
+anim.keyframe_insert_by_name	no Melyth action	type
+anim.keyframe_insert_menu	no Melyth action	type,always_prompt
+anim.keying_set_active_set	property not taken	type
+anim.previewrange_clear	no Melyth action	
+anim.previewrange_set	no Melyth action	xmin,xmax,ymin,ymax,wait_for_input
+anim.replace_action	property not taken	new_session_uid
+anim.scene_range_frame	no Melyth action	
+anim.start_frame_set	no Melyth action	
+graph.bake_keys	no Melyth action	
+graph.blend_offset	no Melyth action	factor
+graph.blend_to_default	no Melyth action	factor
+graph.blend_to_ease	no Melyth action	factor
+graph.blend_to_neighbor	no Melyth action	factor
+graph.breakdown	no Melyth action	factor
+graph.butterworth_smooth	no Melyth action	cutoff_frequency,filter_order,samples_per_frame,blend,blend_in_out
+graph.clean	no Melyth action	threshold,channels
+graph.click_insert	no Melyth action	frame,value,extend
+graph.clickselect	no Melyth action	wait_to_deselect_others,use_select_on_click,mouse_x,mouse_y,extend,deselect_all,column,curves
+graph.copy	no Melyth action	
+graph.cursor_set	no Melyth action	frame,value
+graph.decimate	no Melyth action	mode,factor,remove_error_margin
+graph.delete	no Melyth action	confirm
+graph.duplicate	no Melyth action	mode
+graph.duplicate_move	no Melyth action	
+graph.ease	no Melyth action	factor,sharpness
+graph.easing_type	no Melyth action	type
+graph.equalize_handles	no Melyth action	side,handle_length,flatten
+graph.euler_filter	no Melyth action	
+graph.extrapolation_type	no Melyth action	type
+graph.fmodifier_add	property not taken	type
+graph.fmodifier_delete	default not converted	mode: melyth_rigging_core::action_values_animation_core::animation_channels::AnimationEditorMode <- mode
+graph.fmodifier_delete	property not taken	mode
+graph.fmodifier_delete	property not taken	type
+graph.frame_jump	no Melyth action	
+graph.gaussian_smooth	no Melyth action	factor,sigma,filter_width
+graph.ghost_curves_clear	no Melyth action	
+graph.ghost_curves_create	no Melyth action	
+graph.handle_type	no Melyth action	type
+graph.interpolation_type	no Melyth action	type
+graph.keyframe_insert	no Melyth action	type
+graph.keyframe_jump	property not taken	next
+graph.keys_to_samples	no Melyth action	
+graph.local_view	no Melyth action	frame_selected
+graph.match_slope	no Melyth action	factor
+graph.mirror	no Melyth action	type
+graph.paste	no Melyth action	offset,value_offset,merge,flipped
+graph.previewrange_set	no Melyth action	
+graph.push_pull	no Melyth action	factor
+graph.samples_to_keys	no Melyth action	
+graph.scale_average	no Melyth action	factor
+graph.scale_from_neighbor	no Melyth action	factor,anchor
+graph.select_all	no Melyth action	action
+graph.select_box	no Melyth action	axis_range,include_handles,tweak,use_curve_selection,xmin,xmax,ymin,ymax,wait_for_input,mode
+graph.select_circle	no Melyth action	x,y,radius,wait_for_input,mode,include_handles,use_curve_selection
+graph.select_column	no Melyth action	mode
+graph.select_key_handles	no Melyth action	left_handle_action,right_handle_action,key_action
+graph.select_lasso	no Melyth action	use_smooth_stroke,smooth_stroke_factor,smooth_stroke_radius,mode,include_handles,use_curve_selection
+graph.select_leftright	no Melyth action	mode,extend
+graph.select_less	no Melyth action	
+graph.select_linked	no Melyth action	
+graph.select_more	no Melyth action	
+graph.shear	no Melyth action	factor,direction
+graph.smooth	no Melyth action	
+graph.snap	no Melyth action	type
+graph.snap_cursor_value	no Melyth action	
+graph.time_offset	no Melyth action	frame_offset
+graph.view_all	no Melyth action	include_handles
+graph.view_frame	no Melyth action	
+graph.view_selected	no Melyth action	include_handles
+marker.make_links_scene	default not converted	scene: melyth_document::project_values_settings_core::SceneId <- scene
+marker.make_links_scene	property not taken	scene
+marker.select	property not taken	mouse_x
+marker.select	property not taken	mouse_y
+marker.select_leftright	property not taken	mode
+nla.action_pushdown	no Melyth action	track_index
+nla.action_sync_length	property not taken	active
+nla.actionclip_add	default not converted	action: melyth_rigging_core::project_settings_driver_core_drivers::ActionId <- action
+nla.actionclip_add	property not taken	action
+nla.bake	property not taken	use_current_action
+nla.bake	property not taken	bake_types
+nla.bake	property not taken	channel_types
+nla.channels_click	no Melyth action	extend
+nla.click_select	property not taken	mouse_x
+nla.click_select	property not taken	mouse_y
+nla.fmodifier_add	property not taken	type
+nla.fmodifier_add	property not taken	only_active
+nla.fmodifier_paste	property not taken	only_active
+nla.previewrange_set	no Melyth action	
+nla.select_box	default not converted	mode: melyth_rigging_core::action_values_animation_core::animation_channels::AnimationEditorMode <- mode
+nla.select_box	property not taken	axis_range
+nla.select_leftright	default not converted	mode: melyth_rigging_core::action_values_animation_core::animation_channels::AnimationEditorMode <- mode
+nla.snap	property not taken	type
+nla.view_all	no Melyth action	
+nla.view_frame	no Melyth action	
+nla.view_selected	no Melyth action	

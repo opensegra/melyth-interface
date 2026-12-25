@@ -1,0 +1,152 @@
+operation	gap	detail
+camera.preset_add	no Melyth action	name,remove_name,remove_active,use_focal_length
+camera.safe_areas_preset_add	no Melyth action	name,remove_name,remove_active
+collection.exporter_add	property not taken	name
+collection.importer_add	property not taken	name
+collection.objects_add_active	default not converted	collection: Option<u64> <- collection
+collection.objects_add_active	property not taken	collection
+collection.objects_remove	default not converted	collection: u64 <- collection
+collection.objects_remove	property not taken	collection
+collection.objects_remove_active	default not converted	collection: Option<u64> <- collection
+collection.objects_remove_active	property not taken	collection
+object.add	property not taken	type
+object.add_modifier_menu	no Melyth action	
+object.add_named	property not taken	linked
+object.align	default not converted	align_mode: melyth_rigging_core::action_values::align_objects::AlignMode <- align_mode
+object.align	default not converted	relative_to: melyth_rigging_core::action_values::align_objects::AlignRelativeTo <- relative_to
+object.align	default not converted	align_axis: [bool; 3] <- align_axis
+object.align	property not taken	align_mode
+object.align	property not taken	relative_to
+object.align	property not taken	align_axis
+object.camera_custom_update	no Melyth action	
+object.collection_instance_add	default not converted	collection: u64 <- collection
+object.collection_instance_add	property not taken	name
+object.collection_instance_add	property not taken	collection
+object.collection_link	default not converted	collection: u64 <- collection
+object.collection_link	property not taken	collection
+object.constraint_add	property not taken	type
+object.constraint_add_with_targets	property not taken	type
+object.convert	property not taken	merge_customdata
+object.convert	property not taken	thickness
+object.convert	property not taken	faces
+object.convert	property not taken	offset
+object.copy_global_transform	no Melyth action	
+object.copy_relative_transform	no Melyth action	
+object.curves_empty_hair_add	property not taken	align
+object.data_instance_add	property not taken	type
+object.data_instance_add	property not taken	align
+object.datalayout_transfer	default not converted	data_type: Option<melyth_document_tools::transfer_data_type::TransferDataType> <- data_type
+object.datalayout_transfer	property not taken	data_type
+object.drop_geometry_nodes	property not taken	show_datablock_in_modifier
+object.duplicate	no Melyth action	linked,mode
+object.fix_to_camera	property not taken	use_location
+object.fix_to_camera	property not taken	use_rotation
+object.fix_to_camera	property not taken	use_scale
+object.geometry_node_tree_copy_assign	no Melyth action	
+object.geometry_nodes_input_attribute_toggle	property not taken	input_name
+object.geometry_nodes_input_attribute_toggle	property not taken	modifier_name
+object.geometry_nodes_move_to_nodes	no Melyth action	use_selected_objects
+object.grease_pencil_add	default not converted	stroke_depth_order: Option<melyth_grease_pencil_core::grease_pencil_choices::StrokeDepthOrder> <- stroke_depth_order
+object.grease_pencil_add	property not taken	stroke_depth_order
+object.grease_pencil_add	property not taken	align
+object.join_shapes	no Melyth action	use_mirror
+object.lattice_add_to_selected	property not taken	resolution_w
+object.make_links_data	property not taken	type
+object.make_links_scene	default not converted	scene: u64 <- scene
+object.make_links_scene	property not taken	scene
+object.modifier_add	property not taken	type
+object.modifier_add_node_group	no Melyth action	asset_library_type,asset_library_identifier,relative_asset_identifier,session_uid,use_selected_objects
+object.modifier_apply	property not taken	merge_customdata
+object.multires_external_save	property not taken	filepath
+object.origin_set	property not taken	type
+object.parent_set	property not taken	type
+object.parent_set	property not taken	xmirror
+object.paste_transform	no Melyth action	method,bake_step,use_mirror,mirror_axis_loc,mirror_axis_rot,use_relative
+object.paths_calculate	no Melyth action	display_type,range
+object.paths_clear	no Melyth action	only_selected
+object.paths_update	no Melyth action	
+object.paths_update_visible	no Melyth action	
+object.select_by_type	property not taken	type
+object.select_grouped	property not taken	type
+object.select_linked	property not taken	type
+object.select_random	property not taken	action
+object.shape_key_add	no Melyth action	from_mix
+object.shape_key_apply_to_basis	no Melyth action	
+object.shape_key_clear	no Melyth action	
+object.shape_key_copy	no Melyth action	
+object.shape_key_lock	no Melyth action	action
+object.shape_key_make_basis	no Melyth action	
+object.shape_key_mirror	no Melyth action	use_topology
+object.shape_key_move	no Melyth action	type
+object.shape_key_remove	no Melyth action	all,apply_mix
+object.shape_key_retime	no Melyth action	
+object.shape_key_transfer	no Melyth action	mode,use_clamp
+object.track_clear	property not taken	type
+object.track_set	property not taken	type
+object.transfer_mode	property not taken	use_flash_on_transfer
+object.transform_axis_target	no Melyth action	
+object.update_shapes	no Melyth action	use_mirror
+object.vertex_group_clean	default not converted	group_select_mode: melyth_rigging_core::action_values::WeightGroupSubset <- group_select_mode
+object.vertex_group_clean	property not taken	group_select_mode
+object.vertex_group_invert	default not converted	group_select_mode: melyth_rigging_core::action_values::WeightGroupSubset <- group_select_mode
+object.vertex_group_invert	property not taken	group_select_mode
+object.vertex_group_levels	default not converted	group_select_mode: melyth_rigging_core::action_values::WeightGroupSubset <- group_select_mode
+object.vertex_group_levels	property not taken	group_select_mode
+object.vertex_group_limit_total	default not converted	group_select_mode: melyth_rigging_core::action_values::WeightGroupSubset <- group_select_mode
+object.vertex_group_limit_total	property not taken	group_select_mode
+object.vertex_group_normalize_all	default not converted	group_select_mode: melyth_rigging_core::action_values::WeightGroupSubset <- group_select_mode
+object.vertex_group_normalize_all	property not taken	group_select_mode
+object.vertex_group_quantize	default not converted	group_select_mode: melyth_rigging_core::action_values::WeightGroupSubset <- group_select_mode
+object.vertex_group_quantize	property not taken	group_select_mode
+object.vertex_group_set_active	default not converted	group: usize <- group
+object.vertex_group_set_active	property not taken	group
+object.vertex_group_smooth	default not converted	group_select_mode: melyth_rigging_core::action_values::WeightGroupSubset <- group_select_mode
+object.vertex_group_smooth	property not taken	group_select_mode
+object.vertex_group_sort	property not taken	sort_type
+object.vertex_weight_delete	default not converted	weight_group: usize <- weight_group
+object.vertex_weight_paste	default not converted	weight_group: usize <- weight_group
+object.vertex_weight_set_active	default not converted	weight_group: usize <- weight_group
+object.volume_import	property not taken	filepath
+object.volume_import	property not taken	directory
+object.voxel_size_edit	no Melyth action	
+scene.freestyle_alpha_modifier_add	property not taken	type
+scene.freestyle_color_modifier_add	property not taken	type
+scene.freestyle_geometry_modifier_add	property not taken	type
+scene.freestyle_lineset_move	property not taken	direction
+scene.freestyle_modifier_move	property not taken	direction
+scene.freestyle_module_move	property not taken	direction
+scene.freestyle_module_open	property not taken	make_internal
+scene.freestyle_thickness_modifier_add	property not taken	type
+scene.gpencil_brush_preset_add	no Melyth action	name,remove_name,remove_active
+scene.gpencil_material_preset_add	no Melyth action	name,remove_name,remove_active
+transform.bend	no Melyth action	value,mirror,use_proportional_edit,proportional_edit_falloff,proportional_size,use_proportional_connected,use_proportional_projected,snap,gpencil_strokes,center_override,release_confirm,use_accurate
+transform.create_orientation	property not taken	use_view
+transform.create_orientation	property not taken	use
+transform.edge_bevelweight	no Melyth action	value,snap,release_confirm,use_accurate
+transform.edge_crease	no Melyth action	value,snap,release_confirm,use_accurate
+transform.edge_slide	property not taken	value
+transform.edge_slide	property not taken	use_snap_project
+transform.from_gizmo	no Melyth action	
+transform.mirror	property not taken	orient_type
+transform.mirror	property not taken	constraint_axis
+transform.resize	property not taken	use_snap_project
+transform.rotate	property not taken	value
+transform.rotate	property not taken	use_snap_project
+transform.rotate_normal	property not taken	value
+transform.rotate_normal	property not taken	orient_type
+transform.rotate_normal	property not taken	constraint_axis
+transform.rotate_normal	property not taken	mirror
+transform.select_orientation	no Melyth action	orientation
+transform.seq_slide	property not taken	value
+transform.skin_resize	property not taken	use_snap_project
+transform.tilt	property not taken	value
+transform.trackball	property not taken	value
+transform.transform	default not converted	value: f32 <- value
+transform.transform	property not taken	value
+transform.transform	property not taken	orient_type
+transform.transform	property not taken	constraint_axis
+transform.transform	property not taken	use_snap_project
+transform.translate	property not taken	use_snap_project
+transform.vert_crease	no Melyth action	value,snap,release_confirm,use_accurate
+transform.vert_slide	property not taken	value
+transform.vert_slide	property not taken	use_snap_project

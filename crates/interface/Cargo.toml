@@ -1,0 +1,260 @@
+[package]
+name = "melyth-interface"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+autotests = false
+autoexamples = false
+autobenches = false
+description = "Melyth interface: 38 modules as one library"
+
+[lib]
+doctest = false
+
+[lints]
+workspace = true
+
+[dependencies]
+melyth-engine-session.workspace = true
+melyth-connection-values.workspace = true
+melyth-action-values.workspace = true
+melyth-field-reflect-derive.workspace = true
+melyth-actions.workspace = true
+melyth-actions-core.workspace = true
+melyth-document.workspace = true
+melyth-engine.workspace = true
+melyth-foundation.workspace = true
+melyth-interface-draw.workspace = true
+melyth-geometry.workspace = true
+melyth-grease-pencil-core.workspace = true
+melyth-imaging.workspace = true
+melyth-io-core.workspace = true
+melyth-nodes-core.workspace = true
+melyth-render.workspace = true
+melyth-render-core.workspace = true
+melyth-sculpt-paint-core.workspace = true
+melyth-sculpt-paint.workspace = true
+melyth-document-tools.workspace = true
+melyth-nodes.workspace = true
+melyth-operators.workspace = true
+melyth-scripting-core.workspace = true
+melyth-modeling-core.workspace = true
+melyth-screen-values.workspace = true
+melyth-video-editing-core.workspace = true
+melyth-video-editing.workspace = true
+melyth-session.workspace = true
+melyth-modeling.workspace = true
+melyth-interface-orchestrator.workspace = true
+melyth-simulation.workspace = true
+melyth-rigging-core.workspace = true
+melyth-io-formats.workspace = true
+melyth-grease-pencil.workspace = true
+melyth-engine-view.workspace = true
+melyth-assets.workspace = true
+glam.workspace = true
+roxmltree = { workspace = true, default-features = false, features = ["std"] }
+schemars.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+bytemuck.workspace = true
+png.workspace = true
+ttf-parser.workspace = true
+wgpu.workspace = true
+
+[dev-dependencies]
+melyth-application.workspace = true
+melyth-engine-library.workspace = true
+pollster.workspace = true
+
+[[test]]
+name = "grease_pencil_annotation_drawing"
+path = "tests/grease_pencil/annotation_drawing.rs"
+
+[[test]]
+name = "grease_pencil_data_blocks"
+path = "tests/grease_pencil/data_blocks/main.rs"
+
+[[test]]
+name = "grease_pencil_grease_pencil_files"
+path = "tests/grease_pencil/grease_pencil_files.rs"
+
+[[test]]
+name = "grease_pencil_grease_pencil_modifier_properties"
+path = "tests/grease_pencil/grease_pencil_modifier_properties.rs"
+
+[[test]]
+name = "grease_pencil_grease_pencil_pictures"
+path = "tests/grease_pencil/grease_pencil_pictures.rs"
+
+[[test]]
+name = "grease_pencil_modifiers"
+path = "tests/grease_pencil/modifiers/main.rs"
+
+[[test]]
+name = "grease_pencil_paint_tools"
+path = "tests/grease_pencil/paint_tools/main.rs"
+
+[[test]]
+name = "grease_pencil_shader_effects"
+path = "tests/grease_pencil/shader_effects.rs"
+
+[[test]]
+name = "grease_pencil_stroke_algorithms"
+path = "tests/grease_pencil/stroke_algorithms.rs"
+
+[[test]]
+name = "interface_animation_editors_main"
+path = "tests/interface/animation_editors/main.rs"
+
+[[test]]
+name = "interface_app_windows_main"
+path = "tests/interface/app_windows/main.rs"
+
+[[test]]
+name = "interface_components_component_repaint"
+path = "tests/interface/components/component_repaint.rs"
+
+[[test]]
+name = "interface_data_browsers_main"
+path = "tests/interface/data_browsers/main.rs"
+
+[[test]]
+name = "interface_glyph_atlas_main"
+path = "tests/interface/glyph_atlas/main.rs"
+
+[[test]]
+name = "interface_glyph_raster_main"
+path = "tests/interface/glyph_raster/main.rs"
+
+[[test]]
+name = "interface_image_editor_main"
+path = "tests/interface/image_editor/main.rs"
+
+[[test]]
+name = "interface_l16_ui_panels_main"
+path = "tests/interface/l16_ui_panels/main.rs"
+
+[[test]]
+name = "interface_l16_ui_tools_main"
+path = "tests/interface/l16_ui_tools/main.rs"
+
+[[test]]
+name = "interface_layout_main"
+path = "tests/interface/layout/main.rs"
+
+[[test]]
+name = "interface_media_editors_main"
+path = "tests/interface/media_editors/main.rs"
+
+[[test]]
+name = "interface_node_editor_main"
+path = "tests/interface/node_editor/main.rs"
+
+[[test]]
+name = "interface_outliner_main"
+path = "tests/interface/outliner/main.rs"
+
+[[test]]
+name = "interface_panel_column_drag_panel_column_drag_behaviour"
+path = "tests/interface/panel_column_drag/panel_column_drag_behaviour.rs"
+
+[[test]]
+name = "interface_popup_popup_behaviour"
+path = "tests/interface/popup/popup_behaviour/main.rs"
+
+[[test]]
+name = "interface_properties_rows_main"
+path = "tests/interface/properties_rows/main.rs"
+
+[[test]]
+name = "interface_reference_editor_reference_editor_behaviour"
+path = "tests/interface/reference_editor/reference_editor_behaviour.rs"
+
+[[test]]
+name = "interface_region_main"
+path = "tests/interface/region/main.rs"
+
+[[test]]
+name = "interface_render_interface_painter_gpu_main"
+path = "tests/interface/render_interface_painter/gpu_main.rs"
+
+[[test]]
+name = "interface_render_interface_painter_main"
+path = "tests/interface/render_interface_painter/main.rs"
+
+[[test]]
+name = "interface_screen_main"
+path = "tests/interface/screen/main.rs"
+
+[[test]]
+name = "interface_screen_off_thread_main"
+path = "tests/interface/screen_off_thread/main.rs"
+
+[[test]]
+name = "interface_text_editors_main"
+path = "tests/interface/text_editors/main.rs"
+
+[[test]]
+name = "interface_timeline_retained_parts"
+path = "tests/interface/timeline/retained_parts.rs"
+
+[[test]]
+name = "interface_timeline_timeline_region_behaviour"
+path = "tests/interface/timeline/timeline_region_behaviour.rs"
+
+[[test]]
+name = "interface_timeline_timeline_pointer_rows"
+path = "tests/interface/timeline/timeline_pointer_rows.rs"
+
+[[test]]
+name = "interface_top_bar_retained_parts"
+path = "tests/interface/top_bar/retained_parts.rs"
+
+[[test]]
+name = "interface_top_bar_top_bar_reference_layout"
+path = "tests/interface/top_bar/top_bar_reference_layout.rs"
+
+[[test]]
+name = "interface_top_bar_top_bar_region_behaviour"
+path = "tests/interface/top_bar/top_bar_region_behaviour.rs"
+
+[[test]]
+name = "interface_tree_blast_radius"
+path = "tests/interface/tree/blast_radius.rs"
+
+[[test]]
+name = "interface_tree_region_tree_repaint"
+path = "tests/interface/tree/region_tree_repaint.rs"
+
+[[test]]
+name = "interface_tree_sectioned_part_tree"
+path = "tests/interface/tree/sectioned_part_tree.rs"
+
+[[test]]
+name = "interface_tree_transform_readers"
+path = "tests/interface/tree/transform_readers.rs"
+
+[[test]]
+name = "interface_viewport_chrome_main"
+path = "tests/interface/viewport_chrome/main.rs"
+
+[[test]]
+name = "interface_window_bars_main"
+path = "tests/interface/window_bars/main.rs"
+
+[[test]]
+name = "interface_interface_widgets_main"
+path = "tests/interface/interface_widgets/main.rs"
+
+[[test]]
+name = "interface_part_rows_presentation"
+path = "tests/interface/part_rows/presentation.rs"
+
+[[test]]
+name = "interface_part_rows_interaction"
+path = "tests/interface/part_rows/interaction.rs"
+
+[[test]]
+name = "interface_part_rows_readers"
+path = "tests/interface/part_rows/readers.rs"

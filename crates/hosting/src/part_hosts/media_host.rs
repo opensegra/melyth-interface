@@ -1,0 +1,132 @@
+use melyth_interface::hit_path::pressed_operation::PressedOperation;
+use std::collections::HashMap;
+
+use melyth_interface::media_editors::media_editor_kind::MediaEditorKind;
+use melyth_interface::media_editors::melyth_media_editors_poll_reads::insert_media_poll_reads;
+use melyth_interface::region::live_property::LiveProperty;
+use melyth_interface::region::live_property_reading::live_property_of;
+use melyth_interface::screen::part_region::typed_part_mut;
+use melyth_interface::screen::part_regions::media_part::MediaPartRegion;
+use melyth_interface::screen::screen_area::ScreenArea;
+use melyth_interface::screen::screen_reply::AreaCommand;
+use melyth_interface::screen::snapshot_read::SnapshotRead;
+
+use crate::ffi_editor_snapshots::melyth_media_editors_snapshot::{
+    apply_media_editor_operator, apply_media_widget_press,
+};
+use crate::ffi_editor_snapshots::melyth_timeline_snapshot::apply_timeline_operation;
+use crate::part_hosts::part_host::{AreaCommandRun, AreaRefresh, OperatorPress, PartHost, PictureRun, RefreshEnd};
+use melyth_interface::layout::region_frame::RegionType;
+use melyth_interface::media_editors::melyth_media_editors_clip_content::clip_picture_pixels;
+use melyth_interface::media_editors::melyth_media_editors_preview_content::sequencer_preview_pixels;
+use melyth_interface::media_editors::melyth_media_editors_snapshot::{media_editor_snapshot, preview_region_shown};
+use melyth_interface::screen::melyth_screen_tree::other_editor_of_media;
+
+pub struct MediaPartHost;
+
+impl PartHost for MediaPartHost {
+    fn refresh_values(&self, area: &mut ScreenArea, refresh: &mut AreaRefresh<'_>) -> RefreshEnd {
+        let published = refresh.melyth.engine.published_snapshot();
+        let revision = refresh.revision;
+
+        if refresh.stale {
+            if let Some(media) = area.typed_region::<MediaPartRegion>() {
+                let shown = preview_region_shown(&published, other_editor_of_media(media.kind));
+
+                area.show_region(RegionType::Preview, shown);
+            }
+
+            area.read_snapshot_on_part(SnapshotRead::new("media_editor", published.clone(), |engine, region| {
+                let Some(media) = typed_part_mut::<MediaPartRegion>(region) else { return };
+
+                let regions = media.region.snapshot().regions;
+                let editor = other_editor_of_media(media.kind);
+
+                if let Some(snapshot) = media_editor_snapshot(engine, editor, regions) {
+                    media.region.adopt(snapshot);
+                }
+            }));
+        }
+
+        area.read_snapshot_on_part(SnapshotRead::new("media_editor_sidebar", published, move |engine, region| {
+            let Some(part) = typed_part_mut::<MediaPartRegion>(region) else { return };
+
+            let editor = other_editor_of_media(part.kind);
+            let media = &mut part.region;
+
+            if !media.sidebar_needs_values(revision) {
+                return;
+            }
+
+            let mut live: HashMap<String, LiveProperty> = media
+                .sidebar_property_paths()
+                .iter()
+                .map(|path| (path.clone(), live_property_of(engine, path)))
+                .collect();
+
+            insert_media_poll_reads(&mut live, engine, editor);
+            media.adopt_sidebar_values(revision, live);
+        }));
+
+        RefreshEnd::ReadRevision
+    }
+
+    fn run_operator(
+        &self,
+        _area: &mut ScreenArea,
+        run: &mut AreaCommandRun<'_>,
+        press: &OperatorPress<'_>,
+    ) -> Vec<AreaCommand> {
+        applied_media_operator(run, press)
+    }
+
+    fn want_pictures(&self, area: &ScreenArea, pictures: &mut PictureRun<'_>) {
+        let Some(media) = area.typed_region::<MediaPartRegion>() else { return };
+
+        let engine = &mut pictures.melyth.engine;
+        let surface = &mut *pictures.surface;
+
+        match media.kind {
+            MediaEditorKind::Clip => {
+                let Some(shown) = clip_picture_pixels(&engine.published_snapshot()) else { return };
+                if surface.picture_revision(shown.picture) == Some(shown.revision) {
+                    return;
+                }
+
+                let uploaded =
+                    surface.set_picture(shown.picture, &shown.rgba, shown.width_pixels, shown.height_pixels, false);
+
+                if uploaded.is_ok() {
+                    surface.set_picture_revision(shown.picture, shown.revision);
+                }
+            }
+            MediaEditorKind::Sequencer => {
+                for shown in sequencer_preview_pixels(&engine.published_snapshot()) {
+                    if surface.picture_revision(shown.picture) == Some(shown.revision) {
+                        continue;
+                    }
+
+                    let uploaded =
+                        surface.set_picture(shown.picture, &shown.rgba, shown.width_pixels, shown.height_pixels, true);
+
+                    if uploaded.is_ok() {
+                        surface.set_picture_revision(shown.picture, shown.revision);
+                    }
+                }
+            }
+        }
+    }
+}
+
+pub fn applied_media_operator(run: &mut AreaCommandRun<'_>, press: &OperatorPress<'_>) -> Vec<AreaCommand> {
+    let applied = match press.operation {
+        PressedOperation::MediaEditor(operator) => apply_media_editor_operator(run.melyth, operator.clone()),
+        PressedOperation::MediaWidget(widget) => apply_media_widget_press(run.melyth, widget),
+        PressedOperation::Timeline(operation) => apply_timeline_operation(run.melyth, *operation),
+        _ => false,
+    };
+
+    run.outcome.adopt_applied(applied, press.operation, press.area_id);
+
+    Vec::new()
+}

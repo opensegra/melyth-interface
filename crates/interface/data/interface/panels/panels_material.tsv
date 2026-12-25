@@ -1,0 +1,171 @@
+panel	material	EEVEE_MATERIAL_PT_context_material			0	1	3ffc7effffffffffffffffffdffffffff	
+node	body	0			row	0
+node	body	1			boxed
+node	body	2			list	material_slots	Material Slots	3
+node	body	1			column	1
+node	body	2	3ffc7effffffffffffffffffdffffffff		operator	object.material_slot_add	Add Material Slot	ADD	
+node	body	2	3ffc7effffffffffffffffffdffffffff		operator	object.material_slot_remove	Remove Material Slot	REMOVE	
+node	body	2	3ffc7effffffffffffffffffdffffffff		separator
+node	body	2	3ffc7effffffffffffffffffdffffffff		submenu	MATERIAL_MT_context_menu	Material Specials	DOWNARROW_HLT	#2300
+node	body	2	3e002		separator
+node	body	2	3e002		operator	object.material_slot_move	Move Material	TRIA_UP	
+node	body	2	3e002		operator	object.material_slot_move.down	Move Material	TRIA_DOWN	
+node	body	0	3ffc7effffffffffffffffffdffffffff		operator	template.ID	Data-Block		
+node	body	0	3ffc7ec000000000000000001ffffffff		property	property.link	MaterialSlot.link	Link	choice	Data	
+node	body	0	105540004155000186a20040		operator	object.material_slot_assign	Assign		
+node	body	0	104540004115000186a20040		operator	object.material_slot_select	Select		
+node	body	0	104540004115000186a20040		operator	object.material_slot_deselect	Deselect		
+panel	material	CYCLES_PT_context_material			0	1	381000000000000000000000000000	
+node	body	0			row	0
+node	body	1			boxed
+node	body	2			list	material_slots	Material Slots	3
+node	body	1			column	1
+node	body	2			operator	object.material_slot_add	Add Material Slot	ADD	
+node	body	2			operator	object.material_slot_remove	Remove Material Slot	REMOVE	
+node	body	2			separator
+node	body	2			submenu	MATERIAL_MT_context_menu	Material Specials	DOWNARROW_HLT	#2300
+node	body	0	when context.object && #Object.material_slots > 1		operator	object.material_slot_move		TRIA_UP	
+node	body	0	when context.object && #Object.material_slots > 1		operator	object.material_slot_move		TRIA_DOWN	
+node	body	0	when context.object && Object.mode == "EDIT"		operator	object.material_slot_assign	Assign		
+node	body	0	when context.object && Object.mode == "EDIT"		operator	object.material_slot_select	Select		
+node	body	0	when context.object && Object.mode == "EDIT"		operator	object.material_slot_deselect	Deselect		
+node	body	0			operator	template.ID	Data-Block		
+node	body	0			property	property.link	MaterialSlot.link	Link	choice	Data	
+panel	material	MATERIAL_PT_preview	Preview		1	0	3ffc0e4000000000000000001ffffffff	
+node	body	0			operator	template.preview	Preview		
+panel	material	EEVEE_MATERIAL_PT_surface	Surface		0	0	3ffc0e4000000000000000001ffffffff	
+node	body	0			operator	template.node_view	Node View		
+panel	material	EEVEE_MATERIAL_PT_volume	Volume		1	0	3ffc0e4000000000000000001ffffffff	
+node	body	0			operator	template.node_view	Node View		
+panel	material	EEVEE_MATERIAL_PT_displacement	Displacement		1	0	3ffc0e4000000000000000001ffffffff	
+node	body	0			operator	template.node_view	Node View		
+panel	material	EEVEE_MATERIAL_PT_thickness	Thickness		1	0	3ffc0e4000000000000000001ffffffff	
+node	body	0			operator	template.node_view	Node View		
+panel	material	EEVEE_MATERIAL_PT_settings	Settings		0	0	3ffc0e4000000000000000001ffffffff	
+node	body	0			property	property.pass_index	Material.pass_index	Pass Index	number	0	
+panel	material	EEVEE_MATERIAL_PT_settings_surface	Surface	EEVEE_MATERIAL_PT_settings	0	0		
+node	body	0			property	property.use_backface_culling	Material.use_backface_culling	Camera	toggle	0	
+node	body	0			property	property.use_backface_culling_shadow	Material.use_backface_culling_shadow	Shadow	toggle	0	
+node	body	0			property	property.use_backface_culling_lightprobe_volume	Material.use_backface_culling_lightprobe_volume	Light Probe Volume	toggle	0	
+node	body	0			property	property.displacement_method	Material.displacement_method	Displacement	choice	Bump Only	
+node	body	0			property	property.max_vertex_displacement	Material.max_vertex_displacement	Max Distance	number	0 m	
+node	body	0			property	property.use_transparent_shadow	Material.use_transparent_shadow	Transparent Shadows	toggle	1	
+node	body	0			property	property.surface_render_method	Material.surface_render_method	Render Method	choice	Dithered	
+node	body	0			property	property.use_raytrace_refraction	Material.use_raytrace_refraction	Raytraced Transmission	toggle	0	
+node	body	0			property	property.thickness_mode	Material.thickness_mode	Thickness	choice	Sphere	
+node	body	0			property	property.use_thickness_from_shadow	Material.use_thickness_from_shadow	From Shadow	toggle	0	
+panel	material	EEVEE_MATERIAL_PT_settings_volume	Volume	EEVEE_MATERIAL_PT_settings	0	0		
+node	body	0			property	property.volume_intersection_method	Material.volume_intersection_method	Intersection	choice	Fast	
+panel	material	MATERIAL_PT_freestyle_line	Freestyle Line		1	0	1524000000000000000000000000000	
+node	body	0			property	property.line_color	Material.line_color	Line Color	number	0.000|0.000|0.000|1.000	
+node	body	0			property	property.line_priority	Material.line_priority	Priority	number	0	
+panel	material	CYCLES_MATERIAL_PT_preview	Preview		1	0	381000000000000000000000000000	
+node	body	0			operator	template.preview	Preview		
+panel	material	CYCLES_MATERIAL_PT_surface	Surface		0	0	381000000000000000000000000000	
+node	body	0	when		property	property.diffuse_color	Material.diffuse_color	Diffuse Color	number	0.8,0.8,0.8,1.0	
+node	body	0			operator	template.node_view	Node View		
+panel	material	CYCLES_MATERIAL_PT_volume	Volume		1	0	381000000000000000000000000000	
+node	body	0			operator	template.node_view	Node View		
+panel	material	CYCLES_MATERIAL_PT_displacement	Displacement		0	0	381000000000000000000000000000	
+node	body	0			operator	template.node_view	Node View		
+panel	material	CYCLES_MATERIAL_PT_settings	Settings		1	0	381000000000000000000000000000	
+node	body	0			property	property.pass_index	Material.pass_index	Pass Index	number	0	
+panel	material	CYCLES_MATERIAL_PT_settings_surface	Surface	CYCLES_MATERIAL_PT_settings	0	0	1fff800000000000000000000000000	
+node	body	0			property	property.displacement_method	Material.displacement_method	Displacement	choice	Bump Only	
+node	body	0			property	property.emission_sampling	CyclesMaterialSettings.emission_sampling	Emission Sampling	choice	Auto	
+node	body	0			property	property.use_transparent_shadow	Material.use_transparent_shadow	Transparent Shadows	toggle	1	
+node	body	0			property	property.use_bump_map_correction	CyclesMaterialSettings.use_bump_map_correction	Bump Map Correction	toggle	1	
+panel	material	CYCLES_MATERIAL_PT_settings_volume	Volume	CYCLES_MATERIAL_PT_settings	0	0	1fff800000000000000000000000000	
+node	body	0			property	property.volume_sampling	CyclesMaterialSettings.volume_sampling	Sampling	choice	Multiple Importance	
+node	body	0			property	property.volume_interpolation	CyclesMaterialSettings.volume_interpolation	Interpolation	choice	Linear	
+node	body	0	when CyclesRenderSettings.volume_biased		property	property.volume_step_rate		Step Rate	text		
+panel	material	MATERIAL_PT_lineart	Line Art		1	0	3fffffc000000000000000001ffffffff	
+node	body	0			property	property.use_material_mask	MaterialLineArt.use_material_mask	Material Mask	toggle	0	#158
+node	body	0			property	property.use_material_mask_bits	MaterialLineArt.use_material_mask_bits	 	toggle	0	#158
+node	body	0			property	property.mat_occlusion	MaterialLineArt.mat_occlusion	Levels	number	1	#158
+node	body	0			property	property.use_intersection_priority_override	MaterialLineArt.use_intersection_priority_override	Intersection Priority	toggle	0	#158
+node	body	0			property	property.intersection_priority	MaterialLineArt.intersection_priority	Intersection Priority	number	0	#158
+panel	material	MATERIAL_PT_viewport	Viewport Display		1	0	3fffffc000000000000000001ffffffff	
+node	body	0			property	property.diffuse_color	Material.diffuse_color	Color	number	0.800|0.800|0.800|1.000	
+node	body	0			property	property.metallic	Material.metallic	Metallic	number	0.000	
+node	body	0			property	property.roughness	Material.roughness	Roughness	number	0.500	
+panel	material	MATERIAL_PT_animation	Animation		1	0	3fffffc000000000000000001ffffffff	
+node	body	0			label	Material
+node	body	0			operator	template.action	Action		#642
+node	body	0			label	Shader Node Tree
+panel	material	MATERIAL_PT_custom_props	Custom Properties		1	0	3fffffc000000000000000001ffffffff	
+node	body	0			operator	wm.properties_add.material	New		
+panel	material	MESH_PT_gltf2_mesh_variants	glTF Material Variants		0	0		
+node	body	0	when		list	variants		3
+node	body	0	when		operator	scene.gltf2_variants_slot_add		ADD	
+node	body	0	when		operator	scene.gltf2_remove_material_variant		REMOVE	
+node	body	0	when		property	property.gltf2_variant_pointer		Variant	search		
+node	body	0	when		operator	scene.gltf2_material_to_variant	Assign To Variant		
+node	body	0	when		label	Please Create a Variant First
+node	body	0	when		operator	scene.gltf2_variants_slot_add	Add a new Variant Slot		
+node	body	0	when		label	Please Create a Variant First
+panel	material.grease_pencil	MATERIAL_PT_gpencil_slots	Grease Pencil Material Slots		0	1		
+node	body	0	when context.object		list	material_slots		7
+node	body	0	when context.object		operator	object.material_slot_add		ADD	
+node	body	0	when context.object		operator	object.material_slot_remove		REMOVE	
+node	body	0	when context.object		submenu	GREASE_PENCIL_MT_material_context_menu		DOWNARROW_HLT	
+node	body	0	when context.object && #Object.material_slots > 1		operator	object.material_slot_move		TRIA_UP	
+node	body	0	when context.object && #Object.material_slots > 1		operator	object.material_slot_move		TRIA_DOWN	
+node	body	0	when context.object && #Object.material_slots > 1		operator	grease_pencil.material_isolate		RESTRICT_VIEW_ON	
+node	body	0	when context.object && #Object.material_slots > 1		operator	grease_pencil.material_isolate		LOCKED	
+node	body	0	when context.object		operator	template.ID	Id		
+node	body	0	when context.object && context.material_slot		property	property.link	MaterialSlot.link		choice	Data	
+node	body	0	when context.object && Object.mode == "EDIT"		operator	grease_pencil.stroke_material_set	Assign		
+node	body	0	when context.object && Object.mode == "EDIT"		operator	grease_pencil.material_select	Select		
+node	body	0	when context.object && Object.mode == "EDIT"		operator	grease_pencil.material_select	Deselect		
+node	body	0	when !context.object		operator	template.ID	Id		
+panel	material.grease_pencil	MATERIAL_PT_gpencil_preview	Preview		1	0		
+node	body	0			operator	template.preview	Preview		#158
+panel	material.grease_pencil	MATERIAL_PT_gpencil_surface	Surface		0	0		
+node	header	0			choices	Material Presets	PRESET		preset.MATERIAL_PT_gpencil_material_presets.fill_only	Fill Only	preset.MATERIAL_PT_gpencil_material_presets.stroke_and_fill	Stroke and Fill	preset.MATERIAL_PT_gpencil_material_presets.stroke_only	Stroke Only
+panel	material.grease_pencil	MATERIAL_PT_gpencil_strokecolor	Stroke	MATERIAL_PT_gpencil_surface	0	0		
+node	body	0			property	property.mode	MaterialGPencilStyle.mode	Line Type	choice	RGB	
+node	body	0			property	property.stroke_style	MaterialGPencilStyle.stroke_style	Style	choice	SOLID	
+node	body	0			property	property.placement_mode	MaterialGPencilStyle.placement_mode	Placement	choice	RADIUS	#158
+node	body	0			property	property.placement_count	MaterialGPencilStyle.placement_count	Count	number	0	#158
+node	body	0			separator
+node	body	0			property	property.placement_density	MaterialGPencilStyle.placement_density	Density	number	10.000	#158
+node	body	0			separator
+node	body	0			property	property.placement_radius_spacing	MaterialGPencilStyle.placement_radius_spacing	Spacing	number	100.000	#158
+node	body	0			separator
+node	body	0			property	property.color	MaterialGPencilStyle.color	Base Color	number	0.000|0.000|0.000	
+node	body	0			property	property.use_stroke_holdout	MaterialGPencilStyle.use_stroke_holdout	Holdout	toggle	0	
+node	body	0			operator	template.ID	Data-Block		#158
+node	body	0			property	property.mix_stroke_factor	MaterialGPencilStyle.mix_stroke_factor	Blend	number	0.000	
+node	body	0			property	property.pixel_size	MaterialGPencilStyle.pixel_size	UV Factor	number	0.000	
+node	body	0			property	property.alignment_mode	MaterialGPencilStyle.alignment_mode	Alignment	choice	PATH	
+node	body	0			property	property.alignment_rotation	MaterialGPencilStyle.alignment_rotation	Rotation	number	0.000	
+node	body	0			property	property.use_overlap_strokes	MaterialGPencilStyle.use_overlap_strokes	Self Overlap	toggle	0	
+panel	material.grease_pencil	MATERIAL_PT_gpencil_random	Randomize	MATERIAL_PT_gpencil_strokecolor	1	0		
+node	body	0			property	property.use_randomization		Randomization	toggle	0	#158
+node	body	0			property	property.random_size_factor	MaterialGPencilStyle.random_size_factor	Size	number	0.000	#158
+node	body	0			property	property.random_strength_factor	MaterialGPencilStyle.random_strength_factor	Strength	number	0.000	#158
+node	body	0			property	property.random_rotation_factor	MaterialGPencilStyle.random_rotation_factor	Rotation	number	0.000	#158
+node	body	0			separator
+node	body	0			property	property.random_hue_factor	MaterialGPencilStyle.random_hue_factor	Hue	number	0.000	#158
+node	body	0			property	property.random_saturation_factor	MaterialGPencilStyle.random_saturation_factor	Saturation	number	0.000	#158
+node	body	0			property	property.random_value_factor	MaterialGPencilStyle.random_value_factor	Value	number	0.000	#158
+node	body	0			separator
+node	body	0			property	property.random_noise_scale	MaterialGPencilStyle.random_noise_scale	Noise Scale	number	1.000	#158
+panel	material.grease_pencil	MATERIAL_PT_gpencil_fillcolor	Fill	MATERIAL_PT_gpencil_surface	0	0		
+node	body	0			property	property.fill_style	MaterialGPencilStyle.fill_style	Style	choice	SOLID	
+node	body	0			property	property.fill_color	MaterialGPencilStyle.fill_color	Base Color	number	0.000|0.000|0.000|0.000	
+node	body	0			property	property.use_fill_holdout	MaterialGPencilStyle.use_fill_holdout	Holdout	toggle	0	
+node	body	0			property	property.gradient_type	MaterialGPencilStyle.gradient_type	Gradient Type	choice	LINEAR	
+node	body	0			property	property.mix_color	MaterialGPencilStyle.mix_color	Secondary Color	number	0.000|0.000|0.000|0.000	
+node	body	0			property	property.mix_factor	MaterialGPencilStyle.mix_factor	Blend	number	0.000	
+node	body	0			property	property.flip	MaterialGPencilStyle.flip	Flip Colors	toggle	0	
+node	body	0			property	property.texture_offset	MaterialGPencilStyle.texture_offset	Location	number	0.000	
+node	body	0			property	property.texture_angle	MaterialGPencilStyle.texture_angle	Rotation	number	0.000	
+node	body	0			property	property.texture_scale	MaterialGPencilStyle.texture_scale	Scale	number	0.000|0.000	
+node	body	0			operator	template.ID	Data-Block		#158
+node	body	0			property	property.texture_clamp	MaterialGPencilStyle.texture_clamp	Clip Image	toggle	0	#158
+panel	material.grease_pencil	MATERIAL_PT_gpencil_settings	Settings		1	0		
+node	body	0			property	property.pass_index	MaterialGPencilStyle.pass_index	Pass Index	number	0	
+panel	material.grease_pencil	MATERIAL_PT_gpencil_animation	Animation		1	0		
+panel	material.grease_pencil	MATERIAL_PT_gpencil_custom_props	Custom Properties		1	0		

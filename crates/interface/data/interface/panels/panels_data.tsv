@@ -1,0 +1,938 @@
+panel	data.armature	DATA_PT_context_arm			0	1	1fffbfff8000000e000000000000000	
+node	body	0			operator	template.ID	Data-Block		
+panel	data.armature	DATA_PT_pose	Pose		0	0	1fffbfff8000000e000000000000000	
+node	body	0			property	property.pose_position	Armature.pose_position	Pose Position	choice	Pose Position	
+panel	data.armature	DATA_PT_bone_collections	Bone Collections		0	0	1fffbfff8000000e000000000000000	
+node	body	0	1fffbfff8000000e000000000000000		operator	template.bone_collection_tree	Bone Collection Tree		
+node	body	0	1fffbfff8000000e000000000000000		operator	armature.collection_add	Add Bone Collection	ADD	
+node	body	0	1fffbfff8000000e000000000000000		operator	armature.collection_remove	Remove Bone Collection	REMOVE	
+node	body	0	1fffbfff8000000e000000000000000		separator
+node	body	0	1fffbfff8000000e000000000000000		submenu	ARMATURE_MT_collection_context_menu	Bone Collection Specials	DOWNARROW_HLT
+node	body	0	1fffbfff8000000e000000000000000		separator
+node	body	0	1fffbfff8000000e000000000000000		operator	armature.collection_move	Move Bone Collection	TRIA_UP	
+node	body	0	1fffbfff8000000e000000000000000		operator	armature.collection_move.down	Move Bone Collection	TRIA_DOWN	
+node	body	0	1fffbf030000000c000000000000000		operator	armature.collection_assign	Assign		
+node	body	0	1fffbf030000000c000000000000000		operator	armature.collection_unassign	Remove		
+node	body	0	1fffbf030000000c000000000000000		operator	armature.collection_select	Select		
+node	body	0	1fffbf030000000c000000000000000		operator	armature.collection_deselect	Deselect		
+panel	data.armature	DATA_PT_custom_props_bcoll	Custom Properties	DATA_PT_bone_collections	1	0	1fffbfff8000000e000000000000000	
+node	body	0			operator	wm.properties_add.armature.collections.active	New		
+panel	data.armature	DATA_PT_motion_paths	Motion Paths		1	0	1fffbfff8000000e000000000000000	
+node	body	0			property	property.type	AnimVizMotionPaths.type	Paths Type	choice	In Range	
+node	body	0			property	property.range	AnimVizMotionPaths.range	Calculation Range	choice	Scene Frame Range	
+node	body	0	when AnimVizMotionPaths.type == "CURRENT_FRAME"		property	property.frame_before	AnimVizMotionPaths.frame_before	Frame Range Before	number	0	
+node	body	0	when AnimVizMotionPaths.type == "CURRENT_FRAME"		property	property.frame_after	AnimVizMotionPaths.frame_after	After	number	0	
+node	body	0			property	property.frame_start	AnimVizMotionPaths.frame_start	Frame Range Start	number	1	
+node	body	0			property	property.frame_end	AnimVizMotionPaths.frame_end	End	number	250	
+node	body	0			property	property.frame_step	AnimVizMotionPaths.frame_step	Step	number	1	
+node	body	0			property	property.use_camera_space_bake	AnimVizMotionPaths.use_camera_space_bake	Bake to Active Camera	toggle	0	
+node	body	0			label	Nothing to show yet...
+node	body	0			operator	pose.paths_calculate	Calculate...		
+node	body	0			operator	object.paths_update_visible	Update All Paths		
+node	body	0			operator	pose.paths_clear	Clear Bone Paths	X	
+panel	data.armature	DATA_PT_motion_paths_display	Display	DATA_PT_motion_paths	1	0	1fffbfff8000000e000000000000000	
+node	body	0			property	property.show_frame_numbers	AnimVizMotionPaths.show_frame_numbers	Frame Numbers	toggle	0	
+node	body	0			property	property.show_keyframe_highlight	AnimVizMotionPaths.show_keyframe_highlight	Keyframes	toggle	1	
+node	body	0			property	property.show_keyframe_action_all	AnimVizMotionPaths.show_keyframe_action_all	+ Non-Grouped Keyframes	toggle	0	
+node	body	0			property	property.show_keyframe_numbers	AnimVizMotionPaths.show_keyframe_numbers	Keyframe Numbers	toggle	1	
+node	body	0	when context.active_pose_bone && PoseBone.motion_path		property	property.lines	MotionPath.lines	Lines	toggle	0	
+node	body	0	when context.active_pose_bone && PoseBone.motion_path		property	property.line_thickness	MotionPath.line_thickness	Thickness	number	0	
+node	body	0	when context.active_pose_bone && PoseBone.motion_path		property	property.use_custom_color	MotionPath.use_custom_color	Custom Color	toggle	0	
+node	body	0	when		enabled	MotionPath.use_custom_color
+node	body	1	when context.active_pose_bone && PoseBone.motion_path		property	property.color	MotionPath.color	Before	number	0.0,0.0,0.0	
+node	body	0	when		enabled	MotionPath.use_custom_color
+node	body	1	when context.active_pose_bone && PoseBone.motion_path		property	property.color_post	MotionPath.color_post	After	number	0.0,0.0,0.0	
+panel	data.armature	DATA_PT_display	Viewport Display		1	0	1fffbfff8000000e000000000000000	
+node	body	0			property	property.display_type	Armature.display_type	Display As	choice	Octahedral	
+node	body	0			property	property.show_names	Armature.show_names	Names	toggle	0	
+node	body	0			property	property.show_bone_custom_shapes	Armature.show_bone_custom_shapes	Shapes	toggle	1	
+node	body	0			property	property.show_bone_colors	Armature.show_bone_colors	Bone Colors	toggle	1	
+node	body	0			property	property.show_in_front	Object.show_in_front	In Front	toggle	0	
+node	body	0			property	property.show_axes	Armature.show_axes	Axes	toggle	0	
+node	body	0			property	property.axes_position	Armature.axes_position	Position	number	0.0	
+node	body	0			property	property.relation_line_position	Armature.relation_line_position	Relations	choice	Tail	
+panel	data.armature	DATA_PT_iksolver_itasc	Inverse Kinematics		1	0	1fffbfff8000000e000000000000000	
+node	body	0	1fffbfff8000000e000000000000000		property	property.ik_solver	Pose.ik_solver	IK Solver	choice	Standard	
+node	body	0	1fffbffc00000000000000000000000		property	property.mode	Itasc.mode	Mode	choice	Animation	
+node	body	0	1fffbffc00000000000000000000000		property	property.translate_root_bones	Itasc.translate_root_bones	Translate Roots	toggle	0	
+node	body	0	1fffb6d800000000000000000000000		property	property.reiteration_method	Itasc.reiteration_method	Reiteration	choice	Initial	
+node	body	0	1fffbffc00000000000000000000000		property	property.precision	Itasc.precision	Precision	number	0.005	
+node	body	0	1fffbffc00000000000000000000000		property	property.iterations	Itasc.iterations	Iterations	number	100	
+node	body	0	1fffb6d800000000000000000000000		property	property.use_auto_step	Itasc.use_auto_step	Auto Step	toggle	1	
+node	body	0	1fffbffc00000000000000000000000		property	property.solver	Itasc.solver	Solver	choice	SDLS	
+node	body	0	1fffb6d800000000000000000000000		property	property.feedback	Itasc.feedback	Feedback	number	20.000	
+node	body	0	1fffb6d800000000000000000000000		property	property.velocity_max	Itasc.velocity_max	Max Velocity	number	50.000	
+node	body	0	1fffb8e000000000000000000000000		separator
+node	body	0	1fffb8e000000000000000000000000		property	property.damping_max	Itasc.damping_max	Damping Max	number	0.500	
+node	body	0	1fffb8e000000000000000000000000		property	property.damping_epsilon	Itasc.damping_epsilon	Damping Epsilon	number	0.150	
+node	body	0	1fff924800000000000000000000000		property	property.step_min	Itasc.step_min	Steps Min	number	0.010	
+node	body	0	1fff924800000000000000000000000		property	property.step_max	Itasc.step_max	Max	number	0.060	
+node	body	0	1fffa49000000000000000000000000		property	property.step_count	Itasc.step_count	Steps	number	4	
+panel	data.armature	POSE_PT_selection_sets	Selection Sets		1	0	1fffbfff8000000e000000000000000	
+node	body	0			row	0
+node	body	1			boxed
+node	body	2			list	selection_sets	Selection Sets	1
+node	body	1			column	1
+node	body	2			operator	pose.selection_set_add	Create Selection Set	ADD	
+node	body	2			operator	pose.selection_set_remove	Delete Selection Set	REMOVE	
+node	body	2			submenu	POSE_MT_selection_sets_context_menu	Selection Sets Specials	DOWNARROW_HLT
+node	body	0	when		enabled	context.mode == "POSE"
+node	body	1	when #Object.selection_sets > 0		operator	pose.selection_set_move		TRIA_UP	
+node	body	0	when		enabled	context.mode == "POSE"
+node	body	1	when #Object.selection_sets > 0		operator	pose.selection_set_move		TRIA_DOWN	
+node	body	0			operator	pose.selection_set_assign	Assign		
+node	body	0			operator	pose.selection_set_unassign	Remove		
+node	body	0			operator	pose.selection_set_select	Select		
+node	body	0			operator	pose.selection_set_deselect	Deselect		
+panel	data.armature	DATA_PT_armature_animation	Animation		1	0	1fffbfff8000000e000000000000000	
+node	body	0			operator	template.action	Action		#642
+panel	data.armature	DATA_PT_custom_props_arm	Custom Properties		1	0	1fffbfff8000000e000000000000000	
+node	body	0			operator	wm.properties_add.object.data	New		
+panel	data.speaker	DATA_PT_context_speaker			0	1	state in objectSpeaker|objectSpeakerParent	
+node	body	0	when context.object		operator	template.ID	Id		
+node	body	0	when !context.object && context.speaker		operator	template.ID	Id		
+panel	data.speaker	DATA_PT_speaker	Sound		0	0	state in objectSpeaker|objectSpeakerParent	
+node	body	0	when		operator	template.ID	Id		
+node	body	0	when		property	property.muted	Speaker.muted	Mute	toggle	0	
+node	body	0	when		active	!Speaker.muted
+node	body	1	when		property	property.volume	Speaker.volume	Volume	number	1.000	
+node	body	0	when		active	!Speaker.muted
+node	body	1	when		property	property.pitch	Speaker.pitch	Pitch	number	1.000	
+panel	data.speaker	DATA_PT_distance	Distance		1	0	state in objectSpeaker|objectSpeakerParent	
+node	body	0	when		active	!Speaker.muted
+node	body	1	when		property	property.volume_min	Speaker.volume_min	Volume Min	number	0.000	
+node	body	0	when		active	!Speaker.muted
+node	body	1	when		property	property.volume_max	Speaker.volume_max	Max	number	1.000	
+node	body	0	when		active	!Speaker.muted
+node	body	1	when		property	property.attenuation	Speaker.attenuation	Attenuation	number	1.000	
+node	body	0	when		active	!Speaker.muted
+node	body	1	when		separator
+node	body	0	when		active	!Speaker.muted
+node	body	1	when		property	property.distance_max	Speaker.distance_max	Max Distance	number	340282346638528897590636046441678635008.000	
+node	body	0	when		active	!Speaker.muted
+node	body	1	when		property	property.distance_reference	Speaker.distance_reference	Distance Reference	number	1.000	
+panel	data.speaker	DATA_PT_cone	Cone		1	0	state in objectSpeaker|objectSpeakerParent	
+node	body	0	when		active	!Speaker.muted
+node	body	1	when		property	property.cone_angle_outer	Speaker.cone_angle_outer	Angle Outer	number	360.000	
+node	body	0	when		active	!Speaker.muted
+node	body	1	when		property	property.cone_angle_inner	Speaker.cone_angle_inner	Inner	number	360.000	
+node	body	0	when		active	!Speaker.muted
+node	body	1	when		separator
+node	body	0	when		active	!Speaker.muted
+node	body	1	when		property	property.cone_volume_outer	Speaker.cone_volume_outer	Outer Cone Volume	number	1.000	
+panel	data.speaker	DATA_PT_speaker_animation	Animation		1	0	state in objectSpeaker|objectSpeakerParent	
+node	body	0	when !context.speaker		label	No animatable data-block, please report as bug	ERROR
+panel	data.camera	DATA_PT_context_camera			0	1	30000000c00000000	
+node	body	0			operator	template.ID	Data-Block		
+panel	data.camera	DATA_PT_lens	Lens		0	0	30000000c00000000	
+node	body	0	30000000c00000000		property	property.type	Camera.type	Type	choice	Perspective	
+node	body	0	30000000c00000000		separator
+node	body	0	10000000400000000		property	property.lens	Camera.lens	Focal Length	number	50 mm	
+node	body	0	when Camera.type == "PERSP" && Camera.lens_unit == "FOV"		property	property.angle	Camera.angle	Field of View	number	0.691	
+node	body	0	10000000400000000		property	property.lens_unit	Camera.lens_unit	Lens Unit	choice	Millimeters	
+node	body	0	20000000800000000		property	property.ortho_scale	Camera.ortho_scale	Orthographic Scale	number	7.314	
+node	body	0	30000000c00000000		separator
+node	body	0	when Camera.type == "PANO" && render.engine == "CYCLES"		property	property.panorama_type	Camera.panorama_type	Panorama Type	choice	Fisheye Equisolid	
+node	body	0	when Camera.type == "PANO" && render.engine == "CYCLES" && Camera.panorama_type == "FISHEYE_EQUIDISTANT"		property	property.fisheye_fov	Camera.fisheye_fov	Field of View	number	3.142	
+node	body	0	when Camera.type == "PANO" && render.engine == "CYCLES" && Camera.panorama_type == "FISHEYE_EQUISOLID"		property	property.fisheye_lens	Camera.fisheye_lens	Lens	number	10.500	
+node	body	0	when Camera.type == "PANO" && render.engine == "CYCLES" && Camera.panorama_type == "FISHEYE_EQUISOLID"		property	property.fisheye_fov	Camera.fisheye_fov	Field of View	number	3.142	
+node	body	0	when Camera.type == "PANO" && render.engine == "CYCLES" && Camera.panorama_type == "EQUIRECTANGULAR"		property	property.latitude_min	Camera.latitude_min	Latitude Min	number	-1.571	
+node	body	0	when Camera.type == "PANO" && render.engine == "CYCLES" && Camera.panorama_type == "EQUIRECTANGULAR"		property	property.latitude_max	Camera.latitude_max	Max	number	1.571	
+node	body	0	when Camera.type == "PANO" && render.engine == "CYCLES" && Camera.panorama_type == "EQUIRECTANGULAR"		property	property.longitude_min	Camera.longitude_min	Longitude Min	number	-3.142	
+node	body	0	when Camera.type == "PANO" && render.engine == "CYCLES" && Camera.panorama_type == "EQUIRECTANGULAR"		property	property.longitude_max	Camera.longitude_max	Max	number	3.142	
+node	body	0	when Camera.type == "PANO" && render.engine == "CYCLES" && Camera.panorama_type == "FISHEYE_LENS_POLYNOMIAL"		property	property.fisheye_fov	Camera.fisheye_fov	Field of View	number	3.142	
+node	body	0	when Camera.type == "PANO" && render.engine == "CYCLES" && Camera.panorama_type == "FISHEYE_LENS_POLYNOMIAL"		property	property.fisheye_polynomial_k0	Camera.fisheye_polynomial_k0	K0	number	-0.000	
+node	body	0	when Camera.type == "PANO" && render.engine == "CYCLES" && Camera.panorama_type == "FISHEYE_LENS_POLYNOMIAL"		property	property.fisheye_polynomial_k1	Camera.fisheye_polynomial_k1	K1	number	-0.020	
+node	body	0	when Camera.type == "PANO" && render.engine == "CYCLES" && Camera.panorama_type == "FISHEYE_LENS_POLYNOMIAL"		property	property.fisheye_polynomial_k2	Camera.fisheye_polynomial_k2	K2	number	-0.000	
+node	body	0	when Camera.type == "PANO" && render.engine == "CYCLES" && Camera.panorama_type == "FISHEYE_LENS_POLYNOMIAL"		property	property.fisheye_polynomial_k3	Camera.fisheye_polynomial_k3	K3	number	0.000	
+node	body	0	when Camera.type == "PANO" && render.engine == "CYCLES" && Camera.panorama_type == "FISHEYE_LENS_POLYNOMIAL"		property	property.fisheye_polynomial_k4	Camera.fisheye_polynomial_k4	K4	number	-0.000	
+node	body	0	when Camera.type == "PANO" && render.engine == "CYCLES" && Camera.panorama_type == "CENTRAL_CYLINDRICAL"		property	property.central_cylindrical_range_v_min	Camera.central_cylindrical_range_v_min	Height Min	number	-1.000	
+node	body	0	when Camera.type == "PANO" && render.engine == "CYCLES" && Camera.panorama_type == "CENTRAL_CYLINDRICAL"		property	property.central_cylindrical_range_v_max	Camera.central_cylindrical_range_v_max	Max	number	1.000	
+node	body	0	when Camera.type == "PANO" && render.engine == "CYCLES" && Camera.panorama_type == "CENTRAL_CYLINDRICAL"		property	property.central_cylindrical_range_u_min	Camera.central_cylindrical_range_u_min	Longitude Min	number	-3.142	
+node	body	0	when Camera.type == "PANO" && render.engine == "CYCLES" && Camera.panorama_type == "CENTRAL_CYLINDRICAL"		property	property.central_cylindrical_range_u_max	Camera.central_cylindrical_range_u_max	Max	number	3.142	
+node	body	0	when Camera.type == "PANO" && render.engine == "CYCLES" && Camera.panorama_type == "CENTRAL_CYLINDRICAL"		property	property.central_cylindrical_radius	Camera.central_cylindrical_radius	Cylinder Radius	number	1.000	
+node	body	0	when Camera.type == "PANO" && render.engine == "BLENDER_RENDER" && Camera.lens_unit == "FOV" || Camera.type == "PANO" && render.engine == "BLENDER_EEVEE" && Camera.lens_unit == "FOV" || Camera.type == "PANO" && render.engine == "BLENDER_WORKBENCH" && Camera.lens_unit == "FOV"		property	property.angle	Camera.angle	Field of View	number	0.691	
+node	body	0	when Camera.type == "CUSTOM" && render.engine == "CYCLES"		property	property.custom_mode	Camera.custom_mode		expanded	Internal	
+node	body	0	when Camera.type == "CUSTOM" && render.engine == "CYCLES" && Camera.custom_mode == "EXTERNAL"		property	property.custom_filepath	Camera.custom_filepath		text		
+node	body	0	when Camera.type == "CUSTOM" && render.engine == "CYCLES" && Camera.custom_mode != "EXTERNAL"		property	property.custom_shader	Camera.custom_shader		reference		
+node	body	0	when Camera.type == "CUSTOM" && render.engine == "CYCLES"		operator	object.camera_custom_update		FILE_REFRESH	
+node	body	0	30000000c00000000		property	property.shift_x	Camera.shift_x	Shift X	number	0.000	
+node	body	0	30000000c00000000		property	property.shift_y	Camera.shift_y	Y	number	0.000	
+node	body	0	30000000c00000000		separator
+node	body	0	30000000c00000000		property	property.clip_start	Camera.clip_start	Clip Start	number	0.1 m	
+node	body	0	30000000c00000000		property	property.clip_end	Camera.clip_end	End	number	100 m	
+panel	data.camera	DATA_PT_camera_dof	Depth of Field		1	0	30000000c00000000	
+node	header	0			property	property.use_dof	CameraDOFSettings.use_dof	Depth of Field	toggle	0	
+node	body	0			property	property.focus_object	CameraDOFSettings.focus_object	Focus on Object	reference	None	
+node	body	0	when		active	CameraDOFSettings.use_dof
+node	body	1	when CameraDOFSettings.focus_object && Object.type == "ARMATURE"		property	property.focus_subtarget	CameraDOFSettings.focus_subtarget	Focus on Bone	search		
+node	body	0			property	property.focus_distance	CameraDOFSettings.focus_distance	Focus Distance	number	10 m	
+node	body	0			operator	ui.eyedropper_depth.scene.camera.data.dof.focus_distance	Eyedropper Depth	EYEDROPPER	
+panel	data.camera	DATA_PT_camera_dof_aperture	Aperture	DATA_PT_camera_dof	0	0	1fff800000000030000000c00000000	
+node	body	0			property	property.aperture_fstop	CameraDOFSettings.aperture_fstop	F-Stop	number	2.8	
+node	body	0			property	property.aperture_blades	CameraDOFSettings.aperture_blades	Blades	number	0	
+node	body	0			property	property.aperture_rotation	CameraDOFSettings.aperture_rotation	Rotation	number	0°	
+node	body	0			property	property.aperture_ratio	CameraDOFSettings.aperture_ratio	Ratio	number	1.000	
+panel	data.camera	DATA_PT_camera	Camera		1	0	30000000c00000000	
+node	header	0			choices	Camera Presets	PRESET		preset.CAMERA_PT_presets.1_inch	1 inch	preset.CAMERA_PT_presets.1_slash_1.8_inch	1/1.8 inch	preset.CAMERA_PT_presets.1_slash_2.3_inch	1/2.3 inch	preset.CAMERA_PT_presets.1_slash_2.5_inch	1/2.5 inch	preset.CAMERA_PT_presets.1_slash_2.7_inch	1/2.7 inch	preset.CAMERA_PT_presets.1_slash_3.2_inch	1/3.2 inch	preset.CAMERA_PT_presets.2_slash_3_inch	2/3 inch	preset.CAMERA_PT_presets.analog_16mm	Analog 16mm	preset.CAMERA_PT_presets.analog_35mm	Analog 35mm	preset.CAMERA_PT_presets.analog_65mm	Analog 65mm	preset.CAMERA_PT_presets.analog_imax	Analog IMAX	preset.CAMERA_PT_presets.analog_super_16	Analog Super 16	preset.CAMERA_PT_presets.analog_super_35	Analog Super 35	preset.CAMERA_PT_presets.aps-c	APS-C	preset.CAMERA_PT_presets.aps-c_(canon)	APS-C (Canon)	preset.CAMERA_PT_presets.aps-h_(canon)	APS-H (Canon)	preset.CAMERA_PT_presets.arri_alexa_65	Arri Alexa 65	preset.CAMERA_PT_presets.arri_alexa_lf	Arri Alexa LF	preset.CAMERA_PT_presets.arri_alexa_mini_&_sxt	Arri Alexa Mini & SXT	preset.CAMERA_PT_presets.blackmagic_pocket_4k	Blackmagic Pocket 4K	preset.CAMERA_PT_presets.blackmagic_pocket_6k	Blackmagic Pocket 6k	preset.CAMERA_PT_presets.blackmagic_pocket_&_studio	Blackmagic Pocket & Studio	preset.CAMERA_PT_presets.blackmagic_ursa_4.6k	Blackmagic URSA 4.6K	preset.CAMERA_PT_presets.foveon_(sigma)	Foveon (Sigma)	preset.CAMERA_PT_presets.fullframe	Fullframe	preset.CAMERA_PT_presets.medium-format_(hasselblad)	Medium-format (Hasselblad)	preset.CAMERA_PT_presets.mft	MFT	preset.CAMERA_PT_presets.red_dragon_5k	RED Dragon 5K	preset.CAMERA_PT_presets.red_dragon_6k	RED Dragon 6K	preset.CAMERA_PT_presets.red_helium_8k	RED Helium 8K	preset.CAMERA_PT_presets.red_monstro_8k	RED Monstro 8K
+node	body	0			property	property.sensor_fit	Camera.sensor_fit	Sensor Fit	choice	Auto	
+node	body	0			property	property.sensor_width	Camera.sensor_width	Size	number	36 mm	
+node	body	0	when		active	Camera.sensor_fit == "VERTICAL"
+node	body	1	when Camera.sensor_fit != "AUTO"		property	property.sensor_height	Camera.sensor_height	Height	number	24.000	
+panel	data.camera	DATA_PT_camera_stereoscopy	Stereoscopy		0	0		
+node	body	0	when		property	property.convergence_mode	CameraStereoData.convergence_mode	Mode	choice	Off-Axis	
+node	body	0	when		active	CameraStereoData.convergence_mode != "PARALLEL"
+node	body	1	when		property	property.convergence_distance	CameraStereoData.convergence_distance	Convergence Plane Distance	number	1.950	
+node	body	0	when		property	property.interocular_distance	CameraStereoData.interocular_distance	Interocular Distance	number	0.065	
+node	body	0	when Camera.type != "ORTHO" && render.use_spherical_stereo		separator
+node	body	0	when Camera.type != "ORTHO" && render.use_spherical_stereo		property	property.use_spherical_stereo	CameraStereoData.use_spherical_stereo	Spherical Stereo	toggle	0	
+node	body	0	when		active	CameraStereoData.use_spherical_stereo
+node	body	1	when Camera.type != "ORTHO" && render.use_spherical_stereo		property	property.use_pole_merge	CameraStereoData.use_pole_merge	Use Pole Merge	toggle	0	
+node	body	0	when		active	CameraStereoData.use_pole_merge
+node	body	1	when Camera.type != "ORTHO" && render.use_spherical_stereo		property	property.pole_merge_angle_from	CameraStereoData.pole_merge_angle_from	Pole Merge Angle Start	number	1.047	
+node	body	0	when		active	CameraStereoData.use_pole_merge
+node	body	1	when Camera.type != "ORTHO" && render.use_spherical_stereo		property	property.pole_merge_angle_to	CameraStereoData.pole_merge_angle_to	End	number	1.309	
+node	body	0	when		active	Camera.type == "ORTHO" || !render.use_spherical_stereo || !CameraStereoData.use_spherical_stereo
+node	body	1	when		separator
+node	body	0	when		active	Camera.type == "ORTHO" || !render.use_spherical_stereo || !CameraStereoData.use_spherical_stereo
+node	body	1	when		property	property.pivot	CameraStereoData.pivot	Pivot	choice	Left	
+panel	data.camera	DATA_PT_camera_safe_areas	Safe Areas		1	0	30000000c00000000	
+node	header	0			property	property.show_safe_areas	Camera.show_safe_areas	Show Safe Areas	toggle	0	
+node	header	0			choices	Camera Presets	PRESET		preset.CAMERA_PT_safe_areas_presets.4_colon_3_in_16_colon_9	4:3 in 16:9	preset.CAMERA_PT_safe_areas_presets.14_colon_9_in_16_colon_9	14:9 in 16:9	preset.CAMERA_PT_safe_areas_presets.16_colon_9	16:9
+node	body	0			property	property.title	DisplaySafeAreas.title	Title Safe Margins	number	0.100|0.050	
+node	body	0			property	property.action	DisplaySafeAreas.action	Action Safe Margins	number	0.035|0.035	
+panel	data.camera	DATA_PT_camera_safe_areas_center_cut	Center-Cut Safe Areas	DATA_PT_camera_safe_areas	1	0	1fff800000000030000000c00000000	
+node	header	0			property	property.show_safe_center	Camera.show_safe_center	Show Center-Cut Safe Areas	toggle	0	
+node	body	0			property	property.title_center	DisplaySafeAreas.title_center	Center Title Safe Margins	number	0.175|0.050	
+node	body	0			property	property.action_center	DisplaySafeAreas.action_center	Center Action Safe Margins	number	0.150|0.050	
+panel	data.camera	DATA_PT_camera_background_image	Background Images		1	0	30000000c00000000	
+node	header	0			property	property.show_background_images	Camera.show_background_images	Display Background Images	toggle	0	
+node	body	0			operator	view3d.camera_background_image_add	Add Image		
+node	body	0	when		active	Camera.show_background_images
+node	body	1	when		property	property.show_expanded	CameraBackgroundImage.show_expanded		toggle	0	
+node	body	0	when		active	Camera.show_background_images
+node	body	1	when CameraBackgroundImage.source == "IMAGE" && CameraBackgroundImage.image		property	property.name	ID.name		text		
+node	body	0	when		active	Camera.show_background_images
+node	body	1	when CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.clip || !CameraBackgroundImage.image && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.clip		property	property.name	ID.name		text		
+node	body	0	when		active	Camera.show_background_images
+node	body	1	when		property	property.show_background_image	CameraBackgroundImage.show_background_image		toggle	1	
+node	body	0	when		active	Camera.show_background_images
+node	body	1	when		operator	view3d.camera_background_image_remove		X	
+node	body	0	when		active	Camera.show_background_images
+node	body	1	when CameraBackgroundImage.show_expanded		property	property.source	CameraBackgroundImage.source	Background Source	expanded	Image	
+node	body	0	when		active	Camera.show_background_images
+node	body	1	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "IMAGE"		operator	template.ID	Id		
+node	body	0	when		active	Camera.show_background_images
+node	body	1	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "IMAGE" && CameraBackgroundImage.image		operator	template.image	Image		
+node	body	0	when		active	Camera.show_background_images
+node	body	1	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "IMAGE" && CameraBackgroundImage.image && render.use_multiview		property	property.use_multiview	Image.use_multiview	Use Multi-View	toggle	0	
+node	body	0	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "IMAGE" && CameraBackgroundImage.image && render.use_multiview		property	property.views_format	Image.views_format	Views Format	expanded	Individual	
+node	body	0	when		active	Image.views_format == "STEREO_3D"
+node	body	1	when		active	Image.use_multiview
+node	body	2	when		active	Camera.show_background_images
+node	body	3	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "IMAGE" && CameraBackgroundImage.image && render.use_multiview		operator	template.image_stereo_3d	Image Stereo 3D		
+node	body	0	when		active	Camera.show_background_images
+node	body	1	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP"		property	property.use_camera_clip	CameraBackgroundImage.use_camera_clip	Active Clip	toggle	0	
+node	body	0	when		active	!CameraBackgroundImage.use_camera_clip
+node	body	1	when		active	Camera.show_background_images
+node	body	2	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP"		operator	template.ID	Id		
+node	body	0	when		active	!CameraBackgroundImage.use_camera_clip
+node	body	1	when		active	Camera.show_background_images
+node	body	2	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.clip		operator	template.movieclip	Movieclip		
+node	body	0	when		active	CameraBackgroundImage.use_camera_clip || CameraBackgroundImage.clip
+node	body	1	when		active	Camera.show_background_images
+node	body	2	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP"		property	property.use_render_undistorted	MovieClipUser.use_render_undistorted	Render Undistorted	toggle	0	
+node	body	0	when		active	CameraBackgroundImage.use_camera_clip || CameraBackgroundImage.clip
+node	body	1	when		active	Camera.show_background_images
+node	body	2	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP"		property	property.proxy_render_size	MovieClipUser.proxy_render_size	Proxy Render Size	choice	None, full render	
+node	body	0	when		active	Camera.show_background_images
+node	body	1	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "IMAGE" && CameraBackgroundImage.image || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.use_camera_clip && CameraBackgroundImage.image || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.clip && CameraBackgroundImage.image		property	property.use_view_as_render	Image.use_view_as_render	View as Render	toggle	0	
+node	body	0	when		active	Camera.show_background_images
+node	body	1	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "IMAGE" && CameraBackgroundImage.image || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.use_camera_clip || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.clip		property	property.alpha	CameraBackgroundImage.alpha	Opacity	number	0.000	
+node	body	0	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "IMAGE" && CameraBackgroundImage.image || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.use_camera_clip || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.clip		property	property.display_depth	CameraBackgroundImage.display_depth	Depth	expanded	Back	
+node	body	0	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "IMAGE" && CameraBackgroundImage.image || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.use_camera_clip || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.clip		property	property.frame_method	CameraBackgroundImage.frame_method	Frame Method	expanded	Fit	
+node	body	0	when		active	Camera.show_background_images
+node	body	1	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "IMAGE" && CameraBackgroundImage.image || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.use_camera_clip || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.clip		property	property.offset	CameraBackgroundImage.offset	Offset	number	0.0,0.0	
+node	body	0	when		active	Camera.show_background_images
+node	body	1	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "IMAGE" && CameraBackgroundImage.image || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.use_camera_clip || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.clip		property	property.rotation	CameraBackgroundImage.rotation	Rotation	number	0.000	
+node	body	0	when		active	Camera.show_background_images
+node	body	1	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "IMAGE" && CameraBackgroundImage.image || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.use_camera_clip || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.clip		property	property.scale	CameraBackgroundImage.scale	Scale	number	0.000	
+node	body	0	when		active	Camera.show_background_images
+node	body	1	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "IMAGE" && CameraBackgroundImage.image || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.use_camera_clip || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.clip		property	property.use_flip_x	CameraBackgroundImage.use_flip_x	X	toggle	0	
+node	body	0	when		active	Camera.show_background_images
+node	body	1	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "IMAGE" && CameraBackgroundImage.image || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.use_camera_clip || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.clip		property	property.use_flip_y	CameraBackgroundImage.use_flip_y	Y	toggle	0	
+panel	data.camera	DATA_PT_camera_display	Viewport Display		1	0	30000000c00000000	
+node	body	0			property	property.display_size	Camera.display_size	Size	number	1 m	
+node	body	0			property	property.show_limits	Camera.show_limits	Limits	toggle	0	
+node	body	0			property	property.show_mist	Camera.show_mist	Mist	toggle	0	
+node	body	0			property	property.show_sensor	Camera.show_sensor	Sensor	toggle	0	
+node	body	0			property	property.show_name	Camera.show_name	Name	toggle	0	
+node	body	0			property	property.show_passepartout	Camera.show_passepartout	Passepartout	toggle	1	
+node	body	0			property	property.passepartout_alpha	Camera.passepartout_alpha	Passepartout Alpha	number	0.500	
+panel	data.camera	DATA_PT_camera_display_composition_guides	Composition Guides	DATA_PT_camera_display	1	0	1fff800000000030000000c00000000	
+node	body	0			property	property.show_composition_thirds	Camera.show_composition_thirds	Thirds	toggle	0	
+node	body	0			property	property.show_composition_center	Camera.show_composition_center	Center	toggle	0	
+node	body	0			property	property.show_composition_center_diagonal	Camera.show_composition_center_diagonal	Diagonal	toggle	0	
+node	body	0			property	property.show_composition_golden	Camera.show_composition_golden	Ratio	toggle	0	
+node	body	0			property	property.show_composition_golden_tria_a	Camera.show_composition_golden_tria_a	Triangle A	toggle	0	
+node	body	0			property	property.show_composition_golden_tria_b	Camera.show_composition_golden_tria_b	Triangle B	toggle	0	
+node	body	0			property	property.show_composition_harmony_tri_a	Camera.show_composition_harmony_tri_a	Triangle A	toggle	0	
+node	body	0			property	property.show_composition_harmony_tri_b	Camera.show_composition_harmony_tri_b	Triangle B	toggle	0	
+node	body	0			property	property.composition_guide_color	Camera.composition_guide_color	Color	number	0.500|0.500|0.500|1.000	
+panel	data.camera	CYCLES_CAMERA_PT_dof	Depth of Field		0	0		
+node	header	0	when		property	property.use_dof	CameraDOFSettings.use_dof		toggle	0	
+node	body	0	when		active	CameraDOFSettings.use_dof
+node	body	1	when		property	property.focus_object	CameraDOFSettings.focus_object	Focus on Object	reference		
+node	body	0	when		active	CameraDOFSettings.use_dof
+node	body	1	when CameraDOFSettings.focus_object && Object.type == "ARMATURE"		property	property.focus_subtarget	CameraDOFSettings.focus_subtarget	Focus Bone	search		
+node	body	0	when		active	!CameraDOFSettings.focus_object
+node	body	1	when		active	CameraDOFSettings.use_dof
+node	body	2	when		property	property.focus_distance	CameraDOFSettings.focus_distance	Focus Distance	number	10.000	
+node	body	0	when		active	!CameraDOFSettings.focus_object
+node	body	1	when		active	CameraDOFSettings.use_dof
+node	body	2	when		operator	ui.eyedropper_depth		EYEDROPPER	
+panel	data.camera	CYCLES_CAMERA_PT_dof_aperture	Aperture	CYCLES_CAMERA_PT_dof	0	0		
+node	body	0	when		active	CameraDOFSettings.use_dof
+node	body	1	when		property	property.aperture_fstop	CameraDOFSettings.aperture_fstop	F-Stop	number	2.800	
+node	body	0	when		active	CameraDOFSettings.use_dof
+node	body	1	when		property	property.aperture_blades	CameraDOFSettings.aperture_blades	Blades	number	0	
+node	body	0	when		active	CameraDOFSettings.use_dof
+node	body	1	when		property	property.aperture_rotation	CameraDOFSettings.aperture_rotation	Rotation	number	0.000	
+node	body	0	when		active	CameraDOFSettings.use_dof
+node	body	1	when		property	property.aperture_ratio	CameraDOFSettings.aperture_ratio	Ratio	number	1.000	
+panel	data.camera	DATA_PT_camera_animation	Animation		1	0	30000000c00000000	
+node	body	0			operator	template.action	Action		#642
+panel	data.camera	DATA_PT_custom_props_camera	Custom Properties		1	0	30000000c00000000	
+node	body	0			operator	wm.properties_add.object.data	New		
+panel	data.curve	DATA_PT_context_curve			0	1	1fff80000181f0000607c0000000000	
+node	body	0			operator	template.ID	Data-Block		
+panel	data.curve	DATA_PT_shape_curve	Shape		0	0	1fff80000181f0000607c0000000000	
+node	body	0	1fff80000000f0000003c0000000000		property	property.dimensions	Curve.dimensions	Dimensions	choice	3D	
+node	body	0	1fff80000181f0000607c0000000000		property	property.resolution_u	Curve.resolution_u	Resolution Preview U	number	12	
+node	body	0	1fff800000010000000400000000000		property	property.resolution_v	Curve.resolution_v	V	number	4	
+node	body	0	1fff80000181f0000607c0000000000		property	property.render_resolution_u	Curve.render_resolution_u	Render U	number	0	
+node	body	0	1fff800000010000000400000000000		property	property.render_resolution_v	Curve.render_resolution_v	V	number	0	
+node	body	0	1fff80000181f0000607c0000000000		separator
+node	body	0	1fff80000000f0000003c0000000000		property	property.twist_mode	Curve.twist_mode	Twist Method	choice	Minimum	
+node	body	0	1fff80000000f0000003c0000000000		property	property.twist_smooth	Curve.twist_smooth	Smooth	number	0.00	
+node	body	0	1fff800001800000060000000000000		property	property.use_fast_edit	TextCurve.use_fast_edit	Fast Editing	toggle	0	
+node	body	0	1fff80000180f0000603c0000000000		separator
+node	body	0	1fff80000180f0000603c0000000000		property	property.fill_mode	Curve.fill_mode	Fill Mode	choice	Full	
+node	body	0	1fff80000180f0000603c0000000000		property	property.fill_solver	Curve.fill_solver	Fill Solver	choice	Sweep Line	
+node	body	0	1fff80000180f0000603c0000000000		property	property.fill_rule	Curve.fill_rule	Fill Rule	choice	Even-Odd	
+node	body	0	1fff80000000f0000003c0000000000		separator
+node	body	0	1fff80000000f0000003c0000000000		property	property.use_radius	Curve.use_radius	Radius	toggle	1	
+node	body	0	1fff80000000f0000003c0000000000		property	property.use_stretch	Curve.use_stretch	Stretch	toggle	0	
+node	body	0	1fff80000000f0000003c0000000000		property	property.use_deform_bounds	Curve.use_deform_bounds	Bounds Clamp	toggle	0	
+panel	data.curve	DATA_PT_curve_texture_space	Texture Space		1	0	1fff80000181f0000607c0000000000	
+node	body	0			property	property.use_auto_texspace	Curve.use_auto_texspace	Auto Texture Space	toggle	1	
+node	body	0			property	property.texspace_location	Curve.texspace_location	Texture Space Location	number	0 m|0 m|0 m	
+node	body	0			property	property.texspace_size	Curve.texspace_size	Texture Space Size	number	2.000|1.000|1.000	
+node	body	0			operator	curve.match_texture_space	Match Texture Space		
+panel	data.curve	DATA_PT_geometry_curve	Geometry		1	0	1fff80000180f0000603c0000000000	
+node	body	0	1fff80000180f0000603c0000000000		property	property.offset	Curve.offset	Offset	number	0 m	
+node	body	0	1fff80000180f0000603c0000000000		property	property.extrude	Curve.extrude	Extrude	number	0 m	
+node	body	0	1fff80000180f0000603c0000000000		property	property.taper_object	Curve.taper_object	Taper Object	reference	None	
+node	body	0	1fff80000180f0000603c0000000000		property	property.taper_radius_mode	Curve.taper_radius_mode	Taper Radius	choice	Override	
+node	body	0	1fff80000000f0000003c0000000000		property	property.use_map_taper	Curve.use_map_taper	Map Taper	toggle	0	
+panel	data.curve	DATA_PT_geometry_curve_bevel	Bevel	DATA_PT_geometry_curve	0	0	1fff80000180f0000603c0000000000	
+node	body	0	1fff80000180f0000603c0000000000		property	property.bevel_mode	Curve.bevel_mode	Bevel Mode	choice	Round	
+node	body	0	1fff80000180b0000602c0000000000		property	property.bevel_depth	Curve.bevel_depth	Depth	number	0 m	
+node	body	0	1fff80000180b0000602c0000000000		property	property.bevel_resolution	Curve.bevel_resolution	Resolution	number	4	
+node	body	0	1fff800000004000000100000000000		property	property.bevel_object	Curve.bevel_object	Object	reference	None	
+node	body	0	1fff80000180f0000603c0000000000		property	property.use_fill_caps	Curve.use_fill_caps	Fill Caps	toggle	0	
+node	body	0	1fff800000008000000200000000000		operator	template.curveprofile	Curveprofile		
+panel	data.curve	DATA_PT_geometry_curve_start_end	Start & End Mapping	DATA_PT_geometry_curve	1	0	1fff80000000f0000003c0000000000	
+node	body	0			property	property.bevel_factor_start	Curve.bevel_factor_start	Factor Start	number	0.000	
+node	body	0			property	property.bevel_factor_end	Curve.bevel_factor_end	End	number	1.000	
+node	body	0			property	property.bevel_factor_mapping_start	Curve.bevel_factor_mapping_start	Mapping Start	choice	Resolution	
+node	body	0			property	property.bevel_factor_mapping_end	Curve.bevel_factor_mapping_end	End	choice	Resolution	
+panel	data.curve	DATA_PT_geometry_curve_bevel	Bevel		0	0	1fff80000180f0000603c0000000000	
+node	body	0	1fff80000180f0000603c0000000000		property	property.bevel_mode	Curve.bevel_mode	Bevel Mode	choice	Round	
+node	body	0	1fff80000180b0000602c0000000000		property	property.bevel_depth	Curve.bevel_depth	Depth	number	0 m	
+node	body	0	1fff80000180b0000602c0000000000		property	property.bevel_resolution	Curve.bevel_resolution	Resolution	number	4	
+node	body	0	1fff800000004000000100000000000		property	property.bevel_object	Curve.bevel_object	Object	reference	None	
+node	body	0	1fff80000180f0000603c0000000000		property	property.use_fill_caps	Curve.use_fill_caps	Fill Caps	toggle	0	
+node	body	0	1fff800000008000000200000000000		operator	template.curveprofile	Curveprofile		
+panel	data.curve	DATA_PT_geometry_curve_start_end	Start & End Mapping		1	0	1fff80000000f0000003c0000000000	
+node	body	0			property	property.bevel_factor_start	Curve.bevel_factor_start	Factor Start	number	0.000	
+node	body	0			property	property.bevel_factor_end	Curve.bevel_factor_end	End	number	1.000	
+node	body	0			property	property.bevel_factor_mapping_start	Curve.bevel_factor_mapping_start	Mapping Start	choice	Resolution	
+node	body	0			property	property.bevel_factor_mapping_end	Curve.bevel_factor_mapping_end	End	choice	Resolution	
+panel	data.curve	DATA_PT_pathanim	Path Animation		1	0	1fff80000000f0000003c0000000000	
+node	header	0			property	property.use_path	Curve.use_path	Path	toggle	1	
+node	body	0			property	property.path_duration	Curve.path_duration	Frames	number	100	
+node	body	0			property	property.eval_time	Curve.eval_time	Evaluation Time	number	0.000	
+node	body	0			separator
+node	body	0			property	property.use_path_clamp	Curve.use_path_clamp	Clamp	toggle	0	
+node	body	0			property	property.use_path_follow	Curve.use_path_follow	Follow	toggle	0	
+panel	data.curve	DATA_PT_font	Font		1	0	state in objectFont|objectFontModeEdit|objectFontParent|objectFontModeEditParent|engineWorkbench|engineCycles|outputMovie|freestyleOn|viewsStereo|bakeMultiresNormals|bakeMultiresDisplacement|bakeMultiresVector|engineWorkbenchOutputMovie|engineWorkbenchFreestyleOn|engineWorkbenchViewsStereo|engineWorkbenchBakeMultiresNormals|engineWorkbenchBakeMultiresDisplacement|engineWorkbenchBakeMultiresVector|engineCyclesOutputMovie|engineCyclesFreestyleOn|engineCyclesViewsStereo|engineCyclesBakeMultiresNormals|engineCyclesBakeMultiresDisplacement|engineCyclesBakeMultiresVector|outputMovieFreestyleOn|outputMovieViewsStereo|outputMovieBakeMultiresNormals|outputMovieBakeMultiresDisplacement|outputMovieBakeMultiresVector|freestyleOnViewsStereo|freestyleOnBakeMultiresNormals|freestyleOnBakeMultiresDisplacement|freestyleOnBakeMultiresVector|viewsStereoBakeMultiresNormals|viewsStereoBakeMultiresDisplacement|viewsStereoBakeMultiresVector	
+node	body	0	when		label	Regular
+node	body	0	when		operator	template.ID	Id		
+node	body	0	when		label	Bold
+node	body	0	when		operator	template.ID	Id		
+node	body	0	when		label	Italic
+node	body	0	when		operator	template.ID	Id		
+node	body	0	when		label	Bold & Italic
+node	body	0	when		operator	template.ID	Id		
+node	body	0	when context.mode == "EDIT_TEXT"		separator
+node	body	0	when context.mode == "EDIT_TEXT" && !Curve.has_selection		property	property.use_bold	TextCharacterFormat.use_bold	Bold	toggle	0	
+node	body	0	when context.mode == "EDIT_TEXT" && !Curve.has_selection		property	property.use_italic	TextCharacterFormat.use_italic	Italic	toggle	0	
+node	body	0	when context.mode == "EDIT_TEXT" && !Curve.has_selection		property	property.use_underline	TextCharacterFormat.use_underline	Underline	toggle	0	
+node	body	0	when context.mode == "EDIT_TEXT" && !Curve.has_selection		property	property.use_small_caps	TextCharacterFormat.use_small_caps	Small Caps	toggle	0	
+node	body	0	when context.mode == "EDIT_TEXT" && Curve.has_selection		operator	font.style_toggle	Bold	BOLD	
+node	body	0	when context.mode == "EDIT_TEXT" && Curve.has_selection		operator	font.style_toggle	Italic	ITALIC	
+node	body	0	when context.mode == "EDIT_TEXT" && Curve.has_selection		operator	font.style_toggle	Underline	UNDERLINE	
+node	body	0	when context.mode == "EDIT_TEXT" && Curve.has_selection		operator	font.style_toggle	Small Caps	SMALL_CAPS	
+panel	data.curve	DATA_PT_font_transform	Transform	DATA_PT_font	0	0	state in objectFont|objectFontModeEdit|objectFontParent|objectFontModeEditParent|engineWorkbench|engineCycles|outputMovie|freestyleOn|viewsStereo|bakeMultiresNormals|bakeMultiresDisplacement|bakeMultiresVector|engineWorkbenchOutputMovie|engineWorkbenchFreestyleOn|engineWorkbenchViewsStereo|engineWorkbenchBakeMultiresNormals|engineWorkbenchBakeMultiresDisplacement|engineWorkbenchBakeMultiresVector|engineCyclesOutputMovie|engineCyclesFreestyleOn|engineCyclesViewsStereo|engineCyclesBakeMultiresNormals|engineCyclesBakeMultiresDisplacement|engineCyclesBakeMultiresVector|outputMovieFreestyleOn|outputMovieViewsStereo|outputMovieBakeMultiresNormals|outputMovieBakeMultiresDisplacement|outputMovieBakeMultiresVector|freestyleOnViewsStereo|freestyleOnBakeMultiresNormals|freestyleOnBakeMultiresDisplacement|freestyleOnBakeMultiresVector|viewsStereoBakeMultiresNormals|viewsStereoBakeMultiresDisplacement|viewsStereoBakeMultiresVector	
+node	body	0	when		separator
+node	body	0	when		property	property.size	TextCurve.size	Size	number	1.000	
+node	body	0	when		property	property.shear	TextCurve.shear	Shear	number	0.000	
+node	body	0	when		separator
+node	body	0	when		property	property.family	TextCurve.family	Object Font	text		
+node	body	0	when		property	property.follow_curve	TextCurve.follow_curve	Text on Curve	reference		
+node	body	0	when		separator
+node	body	0	when		property	property.underline_position	TextCurve.underline_position	Underline Position	number	0.000	
+node	body	0	when		property	property.underline_height	TextCurve.underline_height	Underline Thickness	number	0.050	
+node	body	0	when		property	property.small_caps_scale	TextCurve.small_caps_scale	Small Caps Scale	number	0.750	
+panel	data.curve	DATA_PT_paragraph_alignment	Alignment	DATA_PT_paragraph	0	0	state in objectFont|objectFontModeEdit|objectFontParent|objectFontModeEditParent|engineWorkbench|engineCycles|outputMovie|freestyleOn|viewsStereo|bakeMultiresNormals|bakeMultiresDisplacement|bakeMultiresVector|engineWorkbenchOutputMovie|engineWorkbenchFreestyleOn|engineWorkbenchViewsStereo|engineWorkbenchBakeMultiresNormals|engineWorkbenchBakeMultiresDisplacement|engineWorkbenchBakeMultiresVector|engineCyclesOutputMovie|engineCyclesFreestyleOn|engineCyclesViewsStereo|engineCyclesBakeMultiresNormals|engineCyclesBakeMultiresDisplacement|engineCyclesBakeMultiresVector|outputMovieFreestyleOn|outputMovieViewsStereo|outputMovieBakeMultiresNormals|outputMovieBakeMultiresDisplacement|outputMovieBakeMultiresVector|freestyleOnViewsStereo|freestyleOnBakeMultiresNormals|freestyleOnBakeMultiresDisplacement|freestyleOnBakeMultiresVector|viewsStereoBakeMultiresNormals|viewsStereoBakeMultiresDisplacement|viewsStereoBakeMultiresVector	
+node	body	0	when		property	property.align_x	TextCurve.align_x	Horizontal	choice	Left	
+node	body	0	when		property	property.align_y	TextCurve.align_y	Vertical	choice	Top Baseline	
+panel	data.curve	DATA_PT_paragraph_spacing	Spacing	DATA_PT_paragraph	0	0	state in objectFont|objectFontModeEdit|objectFontParent|objectFontModeEditParent|engineWorkbench|engineCycles|outputMovie|freestyleOn|viewsStereo|bakeMultiresNormals|bakeMultiresDisplacement|bakeMultiresVector|engineWorkbenchOutputMovie|engineWorkbenchFreestyleOn|engineWorkbenchViewsStereo|engineWorkbenchBakeMultiresNormals|engineWorkbenchBakeMultiresDisplacement|engineWorkbenchBakeMultiresVector|engineCyclesOutputMovie|engineCyclesFreestyleOn|engineCyclesViewsStereo|engineCyclesBakeMultiresNormals|engineCyclesBakeMultiresDisplacement|engineCyclesBakeMultiresVector|outputMovieFreestyleOn|outputMovieViewsStereo|outputMovieBakeMultiresNormals|outputMovieBakeMultiresDisplacement|outputMovieBakeMultiresVector|freestyleOnViewsStereo|freestyleOnBakeMultiresNormals|freestyleOnBakeMultiresDisplacement|freestyleOnBakeMultiresVector|viewsStereoBakeMultiresNormals|viewsStereoBakeMultiresDisplacement|viewsStereoBakeMultiresVector	
+node	body	0	when		property	property.space_character	TextCurve.space_character	Character Spacing	number	1.000	
+node	body	0	when		property	property.space_word	TextCurve.space_word	Word Spacing	number	1.000	
+node	body	0	when		property	property.space_line	TextCurve.space_line	Line Spacing	number	1.000	
+node	body	0	when		separator
+node	body	0	when		property	property.offset_x	TextCurve.offset_x	Offset X	number	0.000	
+node	body	0	when		property	property.offset_y	TextCurve.offset_y	Y	number	0.000	
+panel	data.curve	DATA_PT_text_boxes	Text Boxes		1	0	state in objectFont|objectFontModeEdit|objectFontParent|objectFontModeEditParent|engineWorkbench|engineCycles|outputMovie|freestyleOn|viewsStereo|bakeMultiresNormals|bakeMultiresDisplacement|bakeMultiresVector|engineWorkbenchOutputMovie|engineWorkbenchFreestyleOn|engineWorkbenchViewsStereo|engineWorkbenchBakeMultiresNormals|engineWorkbenchBakeMultiresDisplacement|engineWorkbenchBakeMultiresVector|engineCyclesOutputMovie|engineCyclesFreestyleOn|engineCyclesViewsStereo|engineCyclesBakeMultiresNormals|engineCyclesBakeMultiresDisplacement|engineCyclesBakeMultiresVector|outputMovieFreestyleOn|outputMovieViewsStereo|outputMovieBakeMultiresNormals|outputMovieBakeMultiresDisplacement|outputMovieBakeMultiresVector|freestyleOnViewsStereo|freestyleOnBakeMultiresNormals|freestyleOnBakeMultiresDisplacement|freestyleOnBakeMultiresVector|viewsStereoBakeMultiresNormals|viewsStereoBakeMultiresDisplacement|viewsStereoBakeMultiresVector	
+node	body	0	when		operator	font.textbox_add	Add Text Box	ADD	
+node	body	0	when		property	property.overflow	TextCurve.overflow	Overflow	choice	Overflow	
+node	body	0	when		property	property.width	TextBox.width	Size X	number	0.000	
+node	body	0	when		property	property.height	TextBox.height	Y	number	0.000	
+node	body	0	when		property	property.x	TextBox.x	Offset X	number	0.000	
+node	body	0	when		property	property.y	TextBox.y	Y	number	0.000	
+node	body	0	when		operator	font.textbox_remove		X	
+panel	data.curve	DATA_PT_shape_keys	Shape Keys		0	0	3fffffc0000019f0000067c01ffffffff	
+node	body	0	3fffffc0000019f0000067c01ffffffff		operator	template.shape_key_tree	Shape Key Tree		
+node	body	0	3fffffc0000019f0000067c01ffffffff		operator	object.shape_key_add.no_from_mix	Add Shape Key	ADD	
+node	body	0	3fffffc0000019f0000067c01ffffffff		operator	object.shape_key_remove	Remove Shape Key	REMOVE	
+node	body	0	3fffffc0000019f0000067c01ffffffff		separator
+node	body	0	3fffffc0000019f0000067c01ffffffff		submenu	MESH_MT_shape_key_context_menu	Shape Key Specials	DOWNARROW_HLT
+node	body	0	3e002		separator
+node	body	0	3e002		operator	object.shape_key_move.up	Move Shape Key	TRIA_UP	
+node	body	0	3e002		operator	object.shape_key_move.down	Move Shape Key	TRIA_DOWN	
+node	body	0	3fffffc000000000000000001ffffffff		property	property.add_rest_position_attribute	Object.add_rest_position_attribute	Add Rest Position	toggle	0	
+node	body	0	3e002		property	property.use_relative	Key.use_relative	Relative	toggle	1	
+node	body	0	3e002		property	property.show_only_shape_key	Object.show_only_shape_key	Solo Active Shape Key	toggle	0	
+node	body	0	3e002		property	property.use_shape_key_edit_mode	Object.use_shape_key_edit_mode	Shape Key Edit Mode	toggle	0	
+node	body	0	3e002		operator	object.shape_key_clear	Clear Shape Keys	X	
+node	body	0	when Object.active_shape_key && !Key.use_relative		operator	object.shape_key_retime		RECOVER_LAST	
+panel	data.curve	DATA_PT_curve_animation	Animation		1	0	1fff80000181f0000607c0000000000	
+node	body	0	1fff80000000f0000003c0000000000		label	Curve
+node	body	0	1fff800000010000000400000000000		label	Surface Curve
+node	body	0	1fff800001800000060000000000000		label	Text Curve
+node	body	0	1fff80000181f0000607c0000000000		operator	template.action	Action		#642
+panel	data.curve	DATA_PT_custom_props_curve	Custom Properties		1	0	1fff80000181f0000607c0000000000	
+node	body	0			operator	wm.properties_add.object.data	New		
+panel	data.curves	DATA_PT_context_curves			0	1	6000000180000000000000	
+node	body	0			operator	template.ID	Data-Block		
+panel	data.curves	DATA_PT_CURVES_attributes	Attributes		0	0	6000000180000000000000	
+node	body	0			row	0
+node	body	1			boxed
+node	body	2			list	attributes	Attributes	3
+node	body	1			column	1
+node	body	2			submenu	CURVES_MT_add_attribute	Add Attribute	ADD
+node	body	2			operator	geometry.attribute_remove	Remove Attribute	REMOVE	
+node	body	2			separator
+node	body	2			submenu	CURVES_MT_attribute_context_menu	Attribute Specials	DOWNARROW_HLT
+panel	data.curves	DATA_PT_curves_surface	Surface		0	0	6000000180000000000000	
+node	body	0			property	property.surface	Curves.surface	Surface	reference	None	
+node	body	0	when ID.surface		property	property.surface_uv_map	Curves.surface_uv_map	UV Map	search			GROUP_UVS
+node	body	0	when !ID.surface		property	property.surface_uv_map	Curves.surface_uv_map	UV Map	text		
+panel	data.curves	DATA_PT_curves_animation	Animation		1	0	6000000180000000000000	
+node	body	0			operator	template.action	Action		#642
+panel	data.curves	DATA_PT_custom_props_curves	Custom Properties		1	0	6000000180000000000000	
+node	body	0			operator	wm.properties_add.object.data	New		
+panel	data.empty	DATA_PT_empty	Empty		0	0	1fff800000000c00000030000000000	
+node	body	0	1fff800000000c00000030000000000		property	property.empty_display_type	Object.empty_display_type	Display As	choice	Plain Axes	
+node	body	0	1fff800000000c00000030000000000		property	property.empty_display_size	Object.empty_display_size	Size	number	1 m	
+node	body	0	1fff800000000800000020000000000		property	property.empty_image_offset	Object.empty_image_offset	Offset X	number	-0.50|-0.50	
+node	body	0	1fff800000000800000020000000000		property	property.empty_image_offset	Object.empty_image_offset	Y	number	-0.50|-0.50	
+node	body	0	1fff800000000800000020000000000		property	property.empty_image_depth	Object.empty_image_depth	Depth	choice	Default	
+node	body	0	1fff800000000800000020000000000		property	property.empty_image_side	Object.empty_image_side	Side	choice	Both	
+node	body	0	1fff800000000800000020000000000		property	property.show_empty_image_orthographic	Object.show_empty_image_orthographic	Orthographic	toggle	1	
+node	body	0	1fff800000000800000020000000000		property	property.show_empty_image_perspective	Object.show_empty_image_perspective	Perspective	toggle	1	
+node	body	0	1fff800000000800000020000000000		property	property.show_empty_image_only_axis_aligned	Object.show_empty_image_only_axis_aligned	Only Axis Aligned	toggle	0	
+node	body	0	1fff800000000800000020000000000		property	property.use_empty_image_alpha	Object.use_empty_image_alpha	Opacity	toggle	0	
+node	body	0	1fff800000000800000020000000000		property	property.color	Object.color	Color	number	1.000|1.000|1.000|1.000	
+panel	data.empty	DATA_PT_empty_image	Image		0	0	1fff800000000800000020000000000	
+node	body	0			operator	template.ID	Data-Block		
+node	body	0			separator
+node	body	0			operator	template.image	Image		
+panel	data.lattice	DATA_PT_context_lattice			0	1	1fff800000180000006000000000000	
+node	body	0			operator	template.ID	Data-Block		
+panel	data.lattice	DATA_PT_lattice	Lattice		0	0	1fff800000180000006000000000000	
+node	body	0			property	property.points_u	Lattice.points_u	Resolution U	number	2	
+node	body	0			property	property.points_v	Lattice.points_v	V	number	2	
+node	body	0			property	property.points_w	Lattice.points_w	W	number	2	
+node	body	0			separator
+node	body	0			property	property.interpolation_type_u	Lattice.interpolation_type_u	Interpolation U	choice	BSpline	
+node	body	0			property	property.interpolation_type_v	Lattice.interpolation_type_v	V	choice	BSpline	
+node	body	0			property	property.interpolation_type_w	Lattice.interpolation_type_w	W	choice	BSpline	
+node	body	0			separator
+node	body	0			property	property.use_outside	Lattice.use_outside	Outside	toggle	0	
+node	body	0	when		property	property.vertex_group	Lattice.vertex_group	Vertex Group	search		
+panel	data.lattice	DATA_PT_vertex_groups	Vertex Groups		0	0	3fffffc000001800000060001ffffffff	
+node	body	0			row	0
+node	body	1			boxed
+node	body	2			list	vertex_groups	Vertex Groups	3
+node	body	1			column	1
+node	body	2	3fffffc000001800000060001ffffffff		operator	object.vertex_group_add	Add Vertex Group	ADD	
+node	body	2	3fffffc000001800000060001ffffffff		operator	object.vertex_group_remove	Remove Vertex Group	REMOVE	
+node	body	2	3fffffc000001800000060001ffffffff		separator
+node	body	2	3fffffc000001800000060001ffffffff		submenu	MESH_MT_vertex_group_context_menu	Vertex Group Specials	DOWNARROW_HLT
+node	body	2	3e002		separator
+node	body	2	3e002		operator	object.vertex_group_move	Move Vertex Group	TRIA_UP	
+node	body	2	3e002		operator	object.vertex_group_move.down	Move Vertex Group	TRIA_DOWN	
+node	body	0	20000		operator	object.vertex_group_assign	Assign		
+node	body	0	20000		operator	object.vertex_group_remove_from	Remove		
+node	body	0	20000		operator	object.vertex_group_select	Select		
+node	body	0	20000		operator	object.vertex_group_deselect	Deselect		
+node	body	0	20000		separator
+node	body	0	20000		property	property.vertex_group_weight	ToolSettings.vertex_group_weight	Weight	number	1.000	
+node	body	0	20000		property	property.use_auto_normalize	ToolSettings.use_auto_normalize	Auto Normalize	toggle	0	
+panel	data.lattice	DATA_PT_shape_keys	Shape Keys		0	0	3fffffc0000019f0000067c01ffffffff	
+node	body	0	3fffffc0000019f0000067c01ffffffff		operator	template.shape_key_tree	Shape Key Tree		
+node	body	0	3fffffc0000019f0000067c01ffffffff		operator	object.shape_key_add.no_from_mix	Add Shape Key	ADD	
+node	body	0	3fffffc0000019f0000067c01ffffffff		operator	object.shape_key_remove	Remove Shape Key	REMOVE	
+node	body	0	3fffffc0000019f0000067c01ffffffff		separator
+node	body	0	3fffffc0000019f0000067c01ffffffff		submenu	MESH_MT_shape_key_context_menu	Shape Key Specials	DOWNARROW_HLT
+node	body	0	3e002		separator
+node	body	0	3e002		operator	object.shape_key_move.up	Move Shape Key	TRIA_UP	
+node	body	0	3e002		operator	object.shape_key_move.down	Move Shape Key	TRIA_DOWN	
+node	body	0	3fffffc000000000000000001ffffffff		property	property.add_rest_position_attribute	Object.add_rest_position_attribute	Add Rest Position	toggle	0	
+node	body	0	3e002		property	property.use_relative	Key.use_relative	Relative	toggle	1	
+node	body	0	3e002		property	property.show_only_shape_key	Object.show_only_shape_key	Solo Active Shape Key	toggle	0	
+node	body	0	3e002		property	property.use_shape_key_edit_mode	Object.use_shape_key_edit_mode	Shape Key Edit Mode	toggle	0	
+node	body	0	3e002		operator	object.shape_key_clear	Clear Shape Keys	X	
+node	body	0	when Object.active_shape_key && !Key.use_relative		operator	object.shape_key_retime		RECOVER_LAST	
+panel	data.lattice	DATA_PT_lattice_animation	Animation		1	0	1fff800000180000006000000000000	
+node	body	0			label	Lattice
+node	body	0			operator	template.action	Action		#642
+panel	data.lattice	DATA_PT_custom_props_lattice	Custom Properties		1	0	1fff800000180000006000000000000	
+node	body	0			operator	wm.properties_add.object.data	New		
+panel	data.light	DATA_PT_context_light			0	1	3c000000f000000000	
+node	body	0			operator	template.ID	Data-Block		
+panel	data.light	DATA_PT_preview	Preview		1	0	3c000000f000000000	
+node	body	0			operator	template.preview	Preview		
+panel	data.light	DATA_PT_light	Light		0	0		
+node	body	0	when		property	property.type	Light.type	Type	expanded	Point	
+panel	data.light	DATA_PT_EEVEE_light	Light		0	0	3c000000f000000000	
+node	body	0	3c000000f000000000		property	property.type	Light.type	Type	choice	Point	
+node	body	0	3c000000f000000000		property	property.use_temperature	Light.use_temperature	Temperature	toggle	0	
+node	body	0	3c000000f000000000		property	property.temperature	Light.temperature	Temperature	number	6500.0	
+node	body	0	3c000000f000000000		property	property.color	Light.color	Color	number	1.000|1.000|1.000	
+node	body	0	3c000000f000000000		separator
+node	body	0	3c000000f000000000		property	property.energy	PointLight.energy	Power	number	1000.000	
+node	body	0	3c000000f000000000		property	property.exposure	Light.exposure	Exposure	number	0.000	
+node	body	0	3c000000f000000000		property	property.normalize	Light.normalize	Normalize	toggle	1	
+node	body	0	3c000000f000000000		separator
+node	body	0	140000005000000000		property	property.shadow_soft_size	PointLight.shadow_soft_size	Radius	number	0.1 m	
+node	body	0	140000005000000000		property	property.use_soft_falloff	PointLight.use_soft_falloff	Soft Falloff	toggle	1	
+node	body	0	80000002000000000		property	property.angle	SunLight.angle	Angle	number	11.421°	
+node	body	0	200000008000000000		property	property.shape	AreaLight.shape	Shape	choice	Rectangle	
+node	body	0	200000008000000000		property	property.size	AreaLight.size	Size X	number	0.1 m	
+node	body	0	200000008000000000		property	property.size_y	AreaLight.size_y	Y	number	0.1 m	
+panel	data.light	DATA_PT_spot	Beam Shape	DATA_PT_EEVEE_light	0	0	1fff800000000100000004000000000	
+node	body	0			property	property.spot_size	SpotLight.spot_size	Angle	number	75°	
+node	body	0			property	property.spot_blend	SpotLight.spot_blend	Blend	number	0.150	
+node	body	0			property	property.show_cone	SpotLight.show_cone	Show Cone	toggle	0	
+panel	data.light	DATA_PT_EEVEE_light_shadow	Shadow	DATA_PT_EEVEE_light	1	0	1fff8000000003c000000f000000000	
+node	header	0			property	property.use_shadow	Light.use_shadow	use_shadow	toggle	1	
+node	body	0	1fff8000000003c000000f000000000		property	property.use_shadow_jitter	PointLight.use_shadow_jitter	Jitter	toggle	0	
+node	body	0	1fff8000000003c000000f000000000		property	property.shadow_jitter_overblur	PointLight.shadow_jitter_overblur	Overblur	number	10%	
+node	body	0	1fff8000000003c000000f000000000		property	property.shadow_filter_radius	PointLight.shadow_filter_radius	Filter	number	1.00	
+node	body	0	1fff8000000003c000000f000000000		property	property.shadow_maximum_resolution	PointLight.shadow_maximum_resolution	Resolution Limit	number	0.001 m	
+node	body	0	1fff80000000034000000d000000000		property	property.use_absolute_resolution	PointLight.use_absolute_resolution	Absolute Resolution Limit	toggle	0	
+panel	data.light	DATA_PT_EEVEE_light_influence	Influence	DATA_PT_EEVEE_light	1	0	1fff8000000003c000000f000000000	
+node	body	0			property	property.diffuse_factor	Light.diffuse_factor	Diffuse	number	1.00	
+node	body	0			property	property.specular_factor	Light.specular_factor	Glossy	number	1.00	
+node	body	0			property	property.transmission_factor	Light.transmission_factor	Transmission	number	1.00	
+node	body	0			property	property.volume_factor	Light.volume_factor	Volume Scatter	number	1.00	
+panel	data.light	DATA_PT_EEVEE_light_distance	Custom Distance	DATA_PT_EEVEE_light	1	0	1fff80000000034000000d000000000	
+node	header	0			property	property.use_custom_distance	Light.use_custom_distance	Custom Attenuation	toggle	0	
+node	body	0			property	property.cutoff_distance	Light.cutoff_distance	Distance	number	40 m	
+panel	data.light	CYCLES_LIGHT_PT_preview	Preview		1	0		
+node	body	0	when		operator	template.preview	Preview		
+panel	data.light	CYCLES_LIGHT_PT_light	Light		0	0		
+node	body	0	when		property	property.type	Light.type	Type	expanded	Point	
+node	body	0	when		property	property.use_temperature	Light.use_temperature		toggle	0	
+node	body	0	when		active	Light.use_temperature
+node	body	1	when		property	property.temperature	Light.temperature		number	6500.000	
+node	body	0	when Light.use_temperature		property	property.color	Light.color	Tint	number	1.0,1.0,1.0	
+node	body	0	when !Light.use_temperature		property	property.color	Light.color	Color	number	1.0,1.0,1.0	
+node	body	0	when		separator
+node	body	0	when		property	property.energy	AreaLight.energy	Power	number	10.000	
+node	body	0	when		property	property.exposure	Light.exposure	Exposure	number	0.000	
+node	body	0	when		property	property.normalize	Light.normalize	Normalize	toggle	1	
+node	body	0	when		separator
+node	body	0	when Light.type == "POINT" || Light.type == "SPOT"		property	property.shadow_soft_size	AreaLight.shadow_soft_size	Radius	number	0.000	
+node	body	0	when Light.type == "POINT" || Light.type == "SPOT"		property	property.use_soft_falloff	PointLight.use_soft_falloff	Soft Falloff	toggle	1	
+node	body	0	when Light.type == "SUN"		property	property.angle	SunLight.angle	Angle	number	0.009	
+node	body	0	when Light.type == "AREA"		property	property.shape	AreaLight.shape	Shape	choice	Square	
+node	body	0	when Light.type == "AREA" && Light.shape == "SQUARE" || Light.type == "AREA" && Light.shape == "DISK"		property	property.size	AreaLight.size	Size	number	0.250	
+node	body	0	when Light.type == "AREA" && Light.shape == "RECTANGLE" || Light.type == "AREA" && Light.shape == "ELLIPSE"		property	property.size	AreaLight.size	Size X	number	0.250	
+node	body	0	when Light.type == "AREA" && Light.shape == "RECTANGLE" || Light.type == "AREA" && Light.shape == "ELLIPSE"		property	property.size_y	AreaLight.size_y	Y	number	0.250	
+panel	data.light	CYCLES_LIGHT_PT_beam_shape	Beam Shape	CYCLES_LIGHT_PT_light	0	0		
+node	body	0	when Light.type == "SPOT"		property	property.spot_size	SpotLight.spot_size	Angle	number	0.785	
+node	body	0	when Light.type == "SPOT"		property	property.spot_blend	SpotLight.spot_blend	Blend	number	0.150	
+node	body	0	when Light.type == "SPOT"		property	property.show_cone	SpotLight.show_cone	Show Cone	toggle	0	
+node	body	0	when Light.type == "AREA"		property	property.spread	AreaLight.spread	Spread	number	3.142	
+panel	data.light	CYCLES_LIGHT_PT_settings	Settings		1	0		
+node	body	0	when Light.type != "AREA" || !CyclesLightSettings.is_portal		separator
+node	body	0	when Light.type != "AREA" || !CyclesLightSettings.is_portal		property	property.max_bounces	CyclesLightSettings.max_bounces	Max Bounces	number	1024	
+node	body	0	when		active	Light.type != "AREA" || !CyclesLightSettings.is_portal
+node	body	1	when		property	property.use_shadow	Light.use_shadow	Cast Shadow	toggle	1	
+node	body	0	when		active	Light.type != "AREA" || !CyclesLightSettings.is_portal
+node	body	1	when		property	property.use_multiple_importance_sampling	CyclesLightSettings.use_multiple_importance_sampling	Multiple Importance	toggle	1	
+node	body	0	when		active	Light.type != "AREA" || !CyclesLightSettings.is_portal
+node	body	1	when		property	property.is_caustics_light	CyclesLightSettings.is_caustics_light	Shadow Caustics	toggle	0	
+node	body	0	when Light.type == "AREA"		property	property.is_portal	CyclesLightSettings.is_portal	Portal	toggle	0	
+panel	data.light	DATA_PT_light_animation	Animation		1	0	3c000000f000000000	
+node	body	0			label	Light
+node	body	0			operator	template.action	Action		#642
+node	body	0			label	Shader Node Tree
+panel	data.light	DATA_PT_custom_props_light	Custom Properties		1	0	3c000000f000000000	
+node	body	0			operator	wm.properties_add.object.data	New		
+panel	data.lightprobe	DATA_PT_context_lightprobe			0	1	70000001c00000000000000	
+node	body	0			operator	template.ID	Data-Block		
+panel	data.lightprobe	DATA_PT_lightprobe	Probe		0	0		
+node	body	0	when LightProbe.type == "VOLUME"		property	property.influence_distance	LightProbe.influence_distance	Distance	number	2.500	
+node	body	0	when LightProbe.type == "VOLUME"		property	property.falloff	LightProbeSphere.falloff	Falloff	number	0.200	
+node	body	0	when LightProbe.type == "VOLUME"		property	property.intensity	LightProbeVolume.intensity	Intensity	number	1.000	
+node	body	0	when LightProbe.type == "VOLUME"		property	property.resolution_x	LightProbeVolume.resolution_x	Resolution X	number	4	
+node	body	0	when LightProbe.type == "VOLUME"		property	property.resolution_y	LightProbeVolume.resolution_y	Y	number	4	
+node	body	0	when LightProbe.type == "VOLUME"		property	property.resolution_z	LightProbeVolume.resolution_z	Z	number	4	
+node	body	0	when LightProbe.type == "PLANE"		property	property.influence_distance	LightProbe.influence_distance	Distance	number	2.500	
+node	body	0	when LightProbe.type == "PLANE"		property	property.falloff	LightProbeSphere.falloff	Falloff	number	0.200	
+node	body	0	when LightProbe.type != "VOLUME" && LightProbe.type != "PLANE"		property	property.influence_type	LightProbeSphere.influence_type	Type	choice	Sphere	
+node	body	0	when LightProbe.type != "VOLUME" && LightProbe.type != "PLANE" && LightProbe.influence_type == "ELIPSOID"		property	property.influence_distance	LightProbe.influence_distance	Radius	number	2.500	
+node	body	0	when LightProbe.type != "VOLUME" && LightProbe.type != "PLANE" && LightProbe.influence_type != "ELIPSOID"		property	property.influence_distance	LightProbe.influence_distance	Size	number	2.500	
+node	body	0	when LightProbe.type != "VOLUME" && LightProbe.type != "PLANE"		property	property.falloff	LightProbeSphere.falloff	Falloff	number	0.200	
+node	body	0	when LightProbe.type != "VOLUME" && LightProbe.type != "PLANE"		property	property.intensity	LightProbeVolume.intensity	Intensity	number	1.000	
+node	body	0	when LightProbe.type == "PLANE"		property	property.clip_start	LightProbe.clip_start	Clipping Offset	number	0.800	
+node	body	0	when LightProbe.type != "PLANE"		property	property.clip_start	LightProbe.clip_start	Clipping Start	number	0.800	
+node	body	0	when LightProbe.type != "PLANE"		property	property.clip_end	LightProbeSphere.clip_end	End	number	20.000	
+panel	data.lightprobe	DATA_PT_lightprobe_visibility	Visibility	DATA_PT_lightprobe	0	0		
+node	body	0	when LightProbe.type == "VOLUME"		property	property.visibility_buffer_bias	LightProbe.visibility_buffer_bias	Bias	number	1.000	
+node	body	0	when LightProbe.type == "VOLUME"		property	property.visibility_bleed_bias	LightProbe.visibility_bleed_bias	Bleed Bias	number	0.000	
+node	body	0	when LightProbe.type == "VOLUME"		property	property.visibility_blur	LightProbe.visibility_blur	Blur	number	0.200	
+node	body	0	when		property	property.visibility_collection	LightProbe.visibility_collection	Visibility Collection	reference		
+node	body	0	when		property	property.invert_visibility_collection	LightProbe.invert_visibility_collection		toggle	0		ARROW_LEFTRIGHT
+panel	data.lightprobe	DATA_PT_lightprobe_eevee	Probe		0	0	70000001c00000000000000	
+node	body	0	10000000400000000000000		property	property.influence_type	LightProbeSphere.influence_type	Type	choice	Sphere	
+node	body	0	10000000400000000000000		property	property.influence_distance	LightProbe.influence_distance	Radius	number	2.5 m	
+node	body	0	10000000400000000000000		property	property.falloff	LightProbeSphere.falloff	Falloff	number	0.200	
+node	body	0	20000000800000000000000		property	property.influence_distance	LightProbe.influence_distance	Distance	number	0.1 m	
+node	body	0	20000000800000000000000		property	property.parallax_distance	LightProbeSphere.parallax_distance	Parallax	number	2.5 m	
+node	body	0	40000001000000000000000		property	property.intensity	LightProbeVolume.intensity	Intensity	number	1.000	
+node	body	0	40000001000000000000000		separator
+node	body	0	40000001000000000000000		property	property.normal_bias	LightProbeVolume.normal_bias	Normal Bias	number	0.30	
+node	body	0	40000001000000000000000		property	property.view_bias	LightProbeVolume.view_bias	View Bias	number	0.00	
+node	body	0	40000001000000000000000		property	property.facing_bias	LightProbeVolume.facing_bias	Facing Bias	number	0.50	
+node	body	0	40000001000000000000000		separator
+node	body	0	40000001000000000000000		property	property.validity_threshold	LightProbeVolume.validity_threshold	Validity Threshold	number	0.40	
+node	body	0	40000001000000000000000		property	property.dilation_threshold	LightProbeVolume.dilation_threshold	Dilation Threshold	number	0.50	
+node	body	0	40000001000000000000000		property	property.dilation_radius	LightProbeVolume.dilation_radius	Radius	number	1.00	
+panel	data.lightprobe	DATA_PT_lightprobe_capture	Capture		0	0	30000000c00000000000000	
+node	body	0	10000000400000000000000		property	property.clip_start	LightProbe.clip_start	Clipping Start	number	0.8 m	
+node	body	0	10000000400000000000000		property	property.clip_end	LightProbeSphere.clip_end	End	number	20 m	
+node	body	0	20000000800000000000000		property	property.clip_start	LightProbe.clip_start	Clipping Offset	number	0.001 m	
+panel	data.lightprobe	DATA_PT_lightprobe_bake	Bake		0	0	40000001000000000000000	
+node	body	0			operator	object.lightprobe_cache_bake.active	Bake Light Cache		
+node	body	0			operator	object.lightprobe_cache_free.active	Delete Light Cache	TRASH	
+panel	data.lightprobe	DATA_PT_lightprobe_bake_resolution	Resolution	DATA_PT_lightprobe_bake	0	0	1fff800040000001000000000000000	
+node	body	0			property	property.resolution_x	LightProbeVolume.resolution_x	Resolution X	number	4	
+node	body	0			property	property.resolution_y	LightProbeVolume.resolution_y	Y	number	4	
+node	body	0			property	property.resolution_z	LightProbeVolume.resolution_z	Z	number	4	
+node	body	0			property	property.bake_samples	LightProbeVolume.bake_samples	Bake Samples	number	2048	
+node	body	0			property	property.surfel_density	LightProbeVolume.surfel_density	Surfel Resolution	number	20	
+panel	data.lightprobe	DATA_PT_lightprobe_bake_capture	Capture	DATA_PT_lightprobe_bake	0	0	1fff800040000001000000000000000	
+node	body	0			property	property.capture_distance	LightProbeVolume.capture_distance	Distance	number	20 m	
+node	body	0			property	property.capture_world	LightProbeVolume.capture_world	World	toggle	0	
+node	body	0			property	property.capture_indirect	LightProbeVolume.capture_indirect	Indirect Light	toggle	1	
+node	body	0			property	property.capture_emission	LightProbeVolume.capture_emission	Emission	toggle	1	
+panel	data.lightprobe	DATA_PT_lightprobe_bake_clamping	Clamping	DATA_PT_lightprobe_bake_capture	1	0	1fff800040000001000000000000000	
+node	body	0			property	property.clamp_direct	LightProbeVolume.clamp_direct	Direct Light	number	0.00	
+node	body	0			property	property.clamp_indirect	LightProbeVolume.clamp_indirect	Indirect Light	number	10.00	
+panel	data.lightprobe	DATA_PT_lightprobe_bake_offset	Offset	DATA_PT_lightprobe_bake_capture	1	0	1fff800040000001000000000000000	
+node	body	0			property	property.surface_bias	LightProbeVolume.surface_bias	Surface Offset	number	0.050	
+node	body	0			property	property.escape_bias	LightProbeVolume.escape_bias	Search Distance	number	0.100	
+panel	data.lightprobe	DATA_PT_lightprobe_parallax	Custom Parallax		1	0	10000000400000000000000	
+node	header	0			property	property.use_custom_parallax	LightProbeSphere.use_custom_parallax	Use Custom Parallax	toggle	0	
+node	body	0			property	property.parallax_type	LightProbeSphere.parallax_type	Type	choice	Sphere	
+node	body	0			property	property.parallax_distance	LightProbeSphere.parallax_distance	Radius	number	2.5 m	
+panel	data.lightprobe	DATA_PT_lightprobe_display	Viewport Display		1	0		
+node	body	0	when LightProbe.type == "PLANE"		property	property.empty_display_size	Object.empty_display_size	Arrow Size	number	1.000	
+node	body	0	when LightProbe.type == "PLANE"		property	property.show_influence	LightProbe.show_influence	Influence	toggle	1	
+node	body	0	when LightProbe.type == "VOLUME" || LightProbe.type == "SPHERE"		property	property.show_influence	LightProbe.show_influence	Influence	toggle	1	
+node	body	0	when LightProbe.type == "VOLUME" || LightProbe.type == "SPHERE"		property	property.show_clip	LightProbe.show_clip	Clipping	toggle	0	
+node	body	0	when		active	LightProbe.use_custom_parallax
+node	body	1	when LightProbe.type == "SPHERE"		property	property.show_parallax	LightProbeSphere.show_parallax	Parallax	toggle	0	
+panel	data.lightprobe	DATA_PT_lightprobe_display_eevee	Viewport Display		1	0	70000001c00000000000000	
+node	body	0	50000001400000000000000		property	property.use_data_display	LightProbe.use_data_display	Data	toggle	0	
+node	body	0	50000001400000000000000		property	property.data_display_size	LightProbe.data_display_size	Size	number	0.100	
+node	body	0	50000001400000000000000		property	property.show_clip	LightProbe.show_clip	Clipping	toggle	0	
+node	body	0	20000000800000000000000		property	property.empty_display_size	Object.empty_display_size	Arrow Size	number	1 m	
+node	body	0	20000000800000000000000		property	property.use_data_display	LightProbe.use_data_display	Capture	toggle	0	
+node	body	0	70000001c00000000000000		property	property.show_influence	LightProbe.show_influence	Influence	toggle	1	
+node	body	0	10000000400000000000000		property	property.show_parallax	LightProbeSphere.show_parallax	Parallax	toggle	0	
+panel	data.lightprobe	DATA_PT_lightprobe_animation	Animation		1	0	70000001c00000000000000	
+node	body	0			operator	template.action	Action		#642
+panel	data.mesh	DATA_PT_context_mesh			0	1	3fffffc000000000000000001ffffffff	
+node	body	0			operator	template.ID	Data-Block		
+panel	data.mesh	DATA_PT_vertex_groups	Vertex Groups		0	0	3fffffc000001800000060001ffffffff	
+node	body	0			row	0
+node	body	1			boxed
+node	body	2			list	vertex_groups	Vertex Groups	3
+node	body	1			column	1
+node	body	2	3fffffc000001800000060001ffffffff		operator	object.vertex_group_add	Add Vertex Group	ADD	
+node	body	2	3fffffc000001800000060001ffffffff		operator	object.vertex_group_remove	Remove Vertex Group	REMOVE	
+node	body	2	3fffffc000001800000060001ffffffff		separator
+node	body	2	3fffffc000001800000060001ffffffff		submenu	MESH_MT_vertex_group_context_menu	Vertex Group Specials	DOWNARROW_HLT
+node	body	2	3e002		separator
+node	body	2	3e002		operator	object.vertex_group_move	Move Vertex Group	TRIA_UP	
+node	body	2	3e002		operator	object.vertex_group_move.down	Move Vertex Group	TRIA_DOWN	
+node	body	0	20000		operator	object.vertex_group_assign	Assign		
+node	body	0	20000		operator	object.vertex_group_remove_from	Remove		
+node	body	0	20000		operator	object.vertex_group_select	Select		
+node	body	0	20000		operator	object.vertex_group_deselect	Deselect		
+node	body	0	20000		separator
+node	body	0	20000		property	property.vertex_group_weight	ToolSettings.vertex_group_weight	Weight	number	1.000	
+node	body	0	20000		property	property.use_auto_normalize	ToolSettings.use_auto_normalize	Auto Normalize	toggle	0	
+panel	data.mesh	DATA_PT_shape_keys	Shape Keys		0	0	3fffffc0000019f0000067c01ffffffff	
+node	body	0	3fffffc0000019f0000067c01ffffffff		operator	template.shape_key_tree	Shape Key Tree		
+node	body	0	3fffffc0000019f0000067c01ffffffff		operator	object.shape_key_add.no_from_mix	Add Shape Key	ADD	
+node	body	0	3fffffc0000019f0000067c01ffffffff		operator	object.shape_key_remove	Remove Shape Key	REMOVE	
+node	body	0	3fffffc0000019f0000067c01ffffffff		separator
+node	body	0	3fffffc0000019f0000067c01ffffffff		submenu	MESH_MT_shape_key_context_menu	Shape Key Specials	DOWNARROW_HLT
+node	body	0	3e002		separator
+node	body	0	3e002		operator	object.shape_key_move.up	Move Shape Key	TRIA_UP	
+node	body	0	3e002		operator	object.shape_key_move.down	Move Shape Key	TRIA_DOWN	
+node	body	0	3fffffc000000000000000001ffffffff		property	property.add_rest_position_attribute	Object.add_rest_position_attribute	Add Rest Position	toggle	0	
+node	body	0	3e002		property	property.use_relative	Key.use_relative	Relative	toggle	1	
+node	body	0	3e002		property	property.show_only_shape_key	Object.show_only_shape_key	Solo Active Shape Key	toggle	0	
+node	body	0	3e002		property	property.use_shape_key_edit_mode	Object.use_shape_key_edit_mode	Shape Key Edit Mode	toggle	0	
+node	body	0	3e002		operator	object.shape_key_clear	Clear Shape Keys	X	
+node	body	0	when Object.active_shape_key && !Key.use_relative		operator	object.shape_key_retime		RECOVER_LAST	
+panel	data.mesh	DATA_PT_uv_texture	UV Maps		1	0	3fffffc000000000000000001ffffffff	
+node	body	0			row	0
+node	body	1			boxed
+node	body	2			list	uv_layers	UV Loop Layers	2
+node	body	1			column	1
+node	body	2			operator	mesh.uv_texture_add	Add UV Map	ADD	
+node	body	2			operator	mesh.uv_texture_remove	Remove UV Map	REMOVE	
+panel	data.mesh	DATA_PT_vertex_colors	Color Attributes		1	0	3fffffc000000000000000001ffffffff	
+node	body	0			row	0
+node	body	1			boxed
+node	body	2			list	color_attributes	Color Attributes	3
+node	body	1			column	1
+node	body	2			operator	geometry.color_attribute_add	Add Color Attribute	ADD	
+node	body	2			operator	geometry.color_attribute_remove	Remove Color Attribute	REMOVE	
+node	body	2			separator
+node	body	2			submenu	MESH_MT_color_attribute_context_menu	Color Attribute Specials	DOWNARROW_HLT
+panel	data.mesh	DATA_PT_mesh_attributes	Attributes		1	0	3fffffc000000000000000001ffffffff	
+node	body	0			row	0
+node	body	1			boxed
+node	body	2			list	attributes	Attributes	3
+node	body	1			column	1
+node	body	2			operator	geometry.attribute_add	Add Attribute	ADD	
+node	body	2			operator	geometry.attribute_remove	Remove Attribute	REMOVE	
+node	body	2			separator
+node	body	2			submenu	MESH_MT_attribute_context_menu	Attribute Specials	DOWNARROW_HLT
+panel	data.mesh	DATA_PT_texture_space	Texture Space		1	0	3fffffc000000000000000001ffffffff	
+node	body	0			property	property.texture_mesh	Mesh.texture_mesh	Texture Mesh	reference	None	
+node	body	0			separator
+node	body	0			property	property.use_auto_texspace	Mesh.use_auto_texspace	Auto Texture Space	toggle	1	
+node	body	0			property	property.texspace_location	Mesh.texspace_location	Location	number	0 m|0 m|0 m	
+node	body	0			property	property.texspace_size	Mesh.texspace_size	Size	number	1.000|1.000|1.000	
+panel	data.mesh	DATA_PT_remesh	Remesh		1	0	3fffffc000000000000000001ffffffff	
+node	body	0			property	property.remesh_mode	Mesh.remesh_mode	Mode	choice	Voxel	
+node	body	0			property	property.remesh_voxel_size	Mesh.remesh_voxel_size	Voxel Size	number	0.1 m	
+node	body	0			property	property.remesh_voxel_adaptivity	Mesh.remesh_voxel_adaptivity	Adaptivity	number	0 m	
+node	body	0			property	property.use_remesh_fix_poles	Mesh.use_remesh_fix_poles	Fix Poles	toggle	0	
+node	body	0			property	property.use_remesh_preserve_volume	Mesh.use_remesh_preserve_volume	Volume	toggle	1	
+node	body	0			property	property.use_remesh_preserve_attributes	Mesh.use_remesh_preserve_attributes	Attributes	toggle	1	
+node	body	0			operator	object.voxel_remesh	Voxel Remesh		
+node	body	0	when Mesh.remesh_mode != "VOXEL"		operator	object.quadriflow_remesh	QuadriFlow Remesh		
+panel	data.mesh	DATA_PT_customdata	Geometry Data		1	0	3fffffc000000000000000001ffffffff	
+node	body	0			operator	mesh.customdata_mask_clear	Clear Sculpt Mask Data		
+node	body	0			operator	mesh.customdata_face_sets_clear	Clear Sculpt Face Sets		
+node	body	0			operator	mesh.customdata_skin_clear	Clear Skin Data		
+node	body	0			operator	mesh.reorder_vertices_spatial	Reorder Mesh Spatially		
+node	body	0	when Mesh.has_custom_normals		operator	mesh.customdata_custom_splitnormals_clear	Clear Custom Normals Data	X	
+node	body	0			operator	mesh.customdata_custom_splitnormals_add	Add Custom Normals Data		
+panel	data.mesh	DATA_PT_mesh_animation	Animation		1	0	3fffffc000000000000000001ffffffff	
+node	body	0	3fffffc000000000000000001ffffffff		label	Mesh
+node	body	0	3fffffc000000000000000001ffffffff		operator	template.action	Action		#642
+node	body	0	3e002		label	Shape Keys
+panel	data.mesh	DATA_PT_custom_props_mesh	Custom Properties		1	0	3fffffc000000000000000001ffffffff	
+node	body	0			operator	wm.properties_add.object.data	New		
+panel	data.metaball	DATA_PT_context_metaball			0	1	1fff800000600000018000000000000	
+node	body	0			operator	template.ID	Data-Block		
+panel	data.metaball	DATA_PT_metaball	Metaball		0	0	1fff800000600000018000000000000	
+node	body	0			property	property.resolution	MetaBall.resolution	Resolution Viewport	number	0.4 m	
+node	body	0			property	property.render_resolution	MetaBall.render_resolution	Render	number	0.2 m	
+node	body	0			separator
+node	body	0			property	property.threshold	MetaBall.threshold	Influence Threshold	number	0.600	
+node	body	0			separator
+node	body	0			property	property.update_method	MetaBall.update_method	Update on Edit	choice	Always	
+panel	data.metaball	DATA_PT_mball_texture_space	Texture Space		1	0	1fff800000600000018000000000000	
+node	body	0			property	property.use_auto_texspace	MetaBall.use_auto_texspace	Auto Texture Space	toggle	1	
+node	body	0			property	property.texspace_location	MetaBall.texspace_location	Texture Space Location	number	0 m|0 m|0 m	
+node	body	0			property	property.texspace_size	MetaBall.texspace_size	Texture Space Size	number	1.000|1.000|1.000	
+panel	data.metaball	DATA_PT_metaball_element	Active Element		0	0	1fff800000400000010000000000000	
+node	body	0			property	property.type	MetaElement.type	Type	choice	Ball	
+node	body	0			separator
+node	body	0			property	property.stiffness	MetaElement.stiffness	Stiffness	number	2.000	
+node	body	0			property	property.radius	MetaElement.radius	Radius	number	2 m	
+node	body	0			property	property.use_negative	MetaElement.use_negative	Negative	toggle	0	
+node	body	0			property	property.hide	MetaElement.hide	Hide	toggle	0	
+node	body	0	when MetaElement.type == "CUBE" || MetaElement.type == "ELLIPSOID"		property	property.size_x	MetaElement.size_x	Size X	number	0.000	
+node	body	0	when MetaElement.type == "CUBE" || MetaElement.type == "ELLIPSOID"		property	property.size_y	MetaElement.size_y	Y	number	0.000	
+node	body	0	when MetaElement.type == "CUBE" || MetaElement.type == "ELLIPSOID"		property	property.size_z	MetaElement.size_z	Z	number	0.000	
+node	body	0	when MetaElement.type == "CAPSULE"		property	property.size_x	MetaElement.size_x	Size X	number	0.000	
+node	body	0	when MetaElement.type == "PLANE"		property	property.size_x	MetaElement.size_x	Size X	number	0.000	
+node	body	0	when MetaElement.type == "PLANE"		property	property.size_y	MetaElement.size_y	Y	number	0.000	
+panel	data.metaball	DATA_PT_metaball_animation	Animation		1	0	1fff800000600000018000000000000	
+node	body	0			operator	template.action	Action		#642
+panel	data.metaball	DATA_PT_custom_props_metaball	Custom Properties		1	0	1fff800000600000018000000000000	
+node	body	0			operator	wm.properties_add.object.data	New		
+panel	data.pointcloud	DATA_PT_context_pointcloud			0	1	60000001800000000000	
+node	body	0			operator	template.ID	Data-Block		
+panel	data.pointcloud	DATA_PT_pointcloud_attributes	Attributes		0	0	60000001800000000000	
+node	body	0			row	0
+node	body	1			boxed
+node	body	2			list	attributes	Attributes	3
+node	body	1			column	1
+node	body	2			submenu	POINTCLOUD_MT_add_attribute	Add Attribute	ADD
+node	body	2			operator	geometry.attribute_remove	Remove Attribute	REMOVE	
+node	body	2			separator
+node	body	2			submenu	POINTCLOUD_MT_attribute_context_menu	Attribute Specials	DOWNARROW_HLT
+panel	data.pointcloud	DATA_PT_custom_props_pointcloud	Custom Properties		1	0	60000001800000000000	
+node	body	0			operator	wm.properties_add.object.data	New		
+panel	data.volume	DATA_PT_context_volume			0	1	8000000200000000000000	
+node	body	0			operator	template.ID	Data-Block		
+panel	data.volume	DATA_PT_volume_grids	Grids		0	0	8000000200000000000000	
+node	body	0			row	0
+node	body	1			boxed
+node	body	2			list	grids	Grids	3
+panel	data.volume	DATA_PT_volume_file	OpenVDB File		0	0	8000000200000000000000	
+node	body	0			property	property.filepath	Volume.filepath	File Path	text		
+node	body	0	when Volume.filepath		property	property.is_sequence	Volume.is_sequence	Sequence	toggle	0	
+node	body	0	when Volume.filepath && Volume.is_sequence		property	property.frame_duration	Volume.frame_duration	Frames	number	0	
+node	body	0	when Volume.filepath && Volume.is_sequence		property	property.frame_start	Volume.frame_start	Start	number	1	
+node	body	0	when Volume.filepath && Volume.is_sequence		property	property.frame_offset	Volume.frame_offset	Offset	number	0	
+node	body	0	when Volume.filepath && Volume.is_sequence		property	property.sequence_mode	Volume.sequence_mode	Mode	choice	Clip	
+panel	data.volume	DATA_PT_volume_viewport_display	Viewport Display		0	0	8000000200000000000000	
+node	body	0			property	property.wireframe_type	VolumeDisplay.wireframe_type	Wireframe	choice	Boxes	
+node	body	0			property	property.wireframe_detail	VolumeDisplay.wireframe_detail	Detail	choice	Coarse	
+node	body	0			property	property.density	VolumeDisplay.density	Density	number	1.000	#1787
+node	body	0			property	property.interpolation_method	VolumeDisplay.interpolation_method	Interpolation	choice	Linear	#1787
+panel	data.volume	DATA_PT_volume_viewport_display_slicing		DATA_PT_volume_viewport_display	0	0	1fff800008000000200000000000000	
+node	header	0			property	property.use_slice	VolumeDisplay.use_slice	Slice	toggle	0	#1787
+node	body	0			property	property.slice_axis	VolumeDisplay.slice_axis	Axis	choice	Auto	#1787
+node	body	0			property	property.slice_depth	VolumeDisplay.slice_depth	Position	number	0.500	#1787
+panel	data.volume	DATA_PT_volume_render	Render		0	0	8000000200000000000000	
+node	body	0			property	property.space	VolumeRender.space	Space	choice	Object	
+node	body	0	when render.engine == "CYCLES"		property	property.step_size	VolumeRender.step_size	Step Size	number	0.000	
+node	body	0	when render.engine == "CYCLES"		property	property.clipping	VolumeRender.clipping	Clipping	number	0.001	
+node	body	0	when render.engine == "CYCLES"		property	property.precision	VolumeRender.precision	Precision	choice	Half	
+node	body	0	when render.engine == "CYCLES"		property	property.velocity_grid	Volume.velocity_grid	Velocity Grid	text		
+node	body	0	when render.engine == "CYCLES"		property	property.velocity_unit	Volume.velocity_unit	Velocity Unit	choice	Frame	
+node	body	0	when render.engine == "CYCLES"		property	property.velocity_scale	Volume.velocity_scale	Velocity Scale	number	1.000	
+panel	data.volume	DATA_PT_volume_animation	Animation		1	0	8000000200000000000000	
+node	body	0			operator	template.action	Action		#642
+panel	data.volume	DATA_PT_custom_props_volume	Custom Properties		1	0	8000000200000000000000	
+node	body	0			operator	wm.properties_add.object.data	New		
+panel	data.grease_pencil	DATA_PT_context_grease_pencil			0	1		
+node	body	0			operator	template.ID	Data-Block		
+panel	data.grease_pencil	DATA_PT_grease_pencil_layers	Layers		0	0		
+node	body	0			operator	template.grease_pencil_layer_tree	Grease Pencil Layer Tree		#158
+node	body	0			operator	grease_pencil.layer_add	Add New Layer	ADD	
+node	body	0			operator	grease_pencil.layer_group_add	Add New Layer Group	NEWFOLDER	
+node	body	0			separator
+node	body	0			operator	grease_pencil.layer_remove	Remove Layer	REMOVE	
+node	body	0			operator	grease_pencil.layer_group_remove	Remove Layer Group	REMOVE	
+node	body	0			separator
+node	body	0			submenu	GREASE_PENCIL_MT_grease_pencil_add_layer_extra	Add Extra	DOWNARROW_HLT	#158
+node	body	0			separator
+node	body	0			operator	grease_pencil.layer_move	Reorder Layer	TRIA_UP	
+node	body	0			operator	grease_pencil.layer_move.down	Reorder Layer	TRIA_DOWN	
+node	body	0			property	property.blend_mode	GreasePencilLayer.blend_mode	Blend Mode	choice	REGULAR	
+node	body	0			property	property.opacity	GreasePencilLayer.opacity	Opacity	number	0.000	
+node	body	0			property	property.use_lights	GreasePencilLayer.use_lights	Lights	toggle	0	
+panel	data.grease_pencil	DATA_PT_grease_pencil_layer_masks	Masks	DATA_PT_grease_pencil_layers	1	0		
+node	header	0	when		property	property.use_masks	GreasePencilTreeNode.use_masks		toggle	1	
+node	body	0	when		enabled	GreasePencilTreeNode.use_masks
+node	body	1	when GreasePencilv3Layers.active		list	mask_layers		4
+node	body	0	when		enabled	GreasePencilTreeNode.use_masks
+node	body	1	when GreasePencilv3Layers.active		submenu	GREASE_PENCIL_MT_layer_mask_add		ADD	
+node	body	0	when		enabled	GreasePencilTreeNode.use_masks
+node	body	1	when GreasePencilv3Layers.active		operator	grease_pencil.layer_mask_remove		REMOVE	
+node	body	0	when		enabled	GreasePencilTreeNode.use_masks
+node	body	1	when GreasePencilv3Layers.active		operator	grease_pencil.layer_mask_reorder		TRIA_UP	
+node	body	0	when		enabled	GreasePencilTreeNode.use_masks
+node	body	1	when GreasePencilv3Layers.active		operator	grease_pencil.layer_mask_reorder		TRIA_DOWN	
+panel	data.grease_pencil	DATA_PT_grease_pencil_layer_transform	Transform	DATA_PT_grease_pencil_layers	1	0		
+node	body	0	when		active	!GreasePencilTreeNode.lock
+node	body	1	when		property	property.translation	GreasePencilLayer.translation	Translation	number	0.0,0.0,0.0	
+node	body	0	when		active	!GreasePencilTreeNode.lock
+node	body	1	when		property	property.rotation	GreasePencilLayer.rotation	Rotation	number	0.0,0.0,0.0	
+node	body	0	when		active	!GreasePencilTreeNode.lock
+node	body	1	when		property	property.scale	GreasePencilLayer.scale	Scale	number	1.0,1.0,1.0	
+panel	data.grease_pencil	DATA_PT_grease_pencil_layer_adjustments	Adjustments	DATA_PT_grease_pencil_layers	1	0		
+node	body	0	when		active	!GreasePencilTreeNode.lock
+node	body	1	when		property	property.tint_color	GreasePencilLayer.tint_color	Tint Color	number	0.0,0.0,0.0	
+node	body	0	when		active	!GreasePencilTreeNode.lock
+node	body	1	when		property	property.tint_factor	GreasePencilLayer.tint_factor	Factor	number	0.000	
+node	body	0	when		active	!GreasePencilTreeNode.lock
+node	body	1	when		property	property.radius_offset	GreasePencilLayer.radius_offset	Stroke Thickness	number	0.000	
+panel	data.grease_pencil	DATA_PT_grease_pencil_layer_relations	Relations	DATA_PT_grease_pencil_layers	1	0		
+node	body	0	when		active	!GreasePencilTreeNode.lock
+node	body	1	when		property	property.parent	GreasePencilLayer.parent	Parent	reference		
+node	body	0	when		active	!GreasePencilTreeNode.lock
+node	body	1	when GreasePencilLayer.parent && Object.type == "ARMATURE"		property	property.parent_bone	GreasePencilLayer.parent_bone	Bone	search		
+node	body	0	when		active	!GreasePencilTreeNode.lock
+node	body	1	when		property	property.pass_index	GreasePencilLayer.pass_index	Pass Index	number	0	
+node	body	0	when		active	!GreasePencilTreeNode.lock
+node	body	1	when		property	property.viewlayer_render	GreasePencilLayer.viewlayer_render	View Layer	search		
+node	body	0	when		enabled	GreasePencilLayer.viewlayer_render
+node	body	1	when		active	!GreasePencilTreeNode.lock
+node	body	2	when		property	property.use_viewlayer_masks	GreasePencilLayer.use_viewlayer_masks	Use Masks in Render	toggle	1	
+panel	data.grease_pencil	DATA_PT_grease_pencil_layer_display	Display	DATA_PT_grease_pencil_layers	1	0		
+node	body	0	when		property	property.channel_color	GreasePencilTreeNode.channel_color	Channel Color	number	0.0,0.0,0.0	
+panel	data.grease_pencil	DATA_PT_grease_pencil_layer_group_display	Display		1	0		
+node	body	0			property	property.channel_color	GreasePencilTreeNode.channel_color	Channel Color	number	0.000|0.000|0.000	
+panel	data.grease_pencil	DATA_PT_grease_pencil_onion_skinning	Onion Skinning		0	0		
+node	body	0			property	property.onion_mode	GreasePencil.onion_mode	Mode	choice	ABSOLUTE	
+node	body	0			property	property.onion_factor	GreasePencil.onion_factor	Opacity	number	0.500	
+node	body	0			property	property.onion_keyframe_type	GreasePencil.onion_keyframe_type	Filter by Type	choice	ALL	#158
+node	body	0			property	property.ghost_before_range	GreasePencil.ghost_before_range	Frames Before	number	1	
+node	body	0			property	property.ghost_after_range	GreasePencil.ghost_after_range	Frames After	number	1	
+panel	data.grease_pencil	DATA_PT_grease_pencil_onion_skinning_custom_colors	Custom Colors	DATA_PT_grease_pencil_onion_skinning	1	0		
+node	body	0			property	property.use_ghost_custom_colors		Use Custom Ghost Colors	toggle	0	
+node	body	0			property	property.before_color	GreasePencil.before_color	Before	number	0.145|0.420|0.137	
+node	body	0			property	property.after_color	GreasePencil.after_color	After	number	0.125|0.082|0.529	
+panel	data.grease_pencil	DATA_PT_grease_pencil_onion_skinning_display	Display	DATA_PT_grease_pencil_onion_skinning	1	0		
+node	body	0			property	property.use_onion_fade	GreasePencil.use_onion_fade	Fade	toggle	0	
+node	body	0			property	property.use_onion_loop	GreasePencil.use_onion_loop	Show Start Frame	toggle	0	
+panel	data.grease_pencil	DATA_PT_grease_pencil_settings	Settings		0	0		
+node	body	0			property	property.stroke_depth_order	GreasePencil.stroke_depth_order	Stroke Depth Order	choice	2D	
+panel	data.grease_pencil	DATA_PT_grease_pencil_attributes	Attributes		1	0		
+node	body	0			list	attributes	Attributes	3	#158
+node	body	0			operator	geometry.attribute_add	Add Attribute	ADD	
+node	body	0			operator	geometry.attribute_remove	Remove Attribute	REMOVE	
+panel	data.grease_pencil	DATA_PT_grease_pencil_animation	Animation		1	0		
+panel	data.grease_pencil	DATA_PT_grease_pencil_custom_props	Custom Properties		1	0		

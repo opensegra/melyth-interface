@@ -1,0 +1,20 @@
+form	stacked
+panel	job.show_render		headless	job.shows_render_icon
+node	body	0		tooltip	{text:job.show_render_tooltip}
+node	body	1		presented	job.look
+node	body	2		enabled	job.show_render_performed
+node	body	3		bound_operator	job.show_render		{text:job.kind_icon}
+panel	job.title		headless	
+node	body	0	text:job.label_icon	label_icon	{text:job.title}	{text:job.label_icon}
+node	body	0	!text:job.label_icon	label	{text:job.title}
+panel	job.progress		headless	
+node	body	0		inactive_when	job.stopping
+node	body	1		tooltip	{text:job.progress_tooltip}
+node	body	2		progress	{text:job.percent}	{text:job.fraction}
+panel	job.others		headless	text:job.others
+node	body	0		label	{text:job.others}
+panel	job.cancel		headless	
+node	body	0		inactive_when	job.stopping
+node	body	1		tooltip	Stop this job
+node	body	2		presented	job.look
+node	body	3		bound_operator	job.cancel		{text:job.cancel_icon}

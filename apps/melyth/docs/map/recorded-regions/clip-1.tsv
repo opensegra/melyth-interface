@@ -1,0 +1,45 @@
+editor	region	panel	label	state	path
+clip	sidebar.clip.track	CLIP_PT_objects	Objects	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+clip	sidebar.clip.track	CLIP_PT_track	Track	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+clip	sidebar.clip.track	CLIP_PT_plane_track	Plane Track	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+clip	sidebar.clip.track	CLIP_PT_track_settings	Tracking Settings	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+clip	sidebar.clip.track	CLIP_PT_track_settings_extras	Tracking Settings Extras	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+clip	sidebar.clip.track	CLIP_PT_tracking_camera	Camera	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+clip	sidebar.clip.track	CLIP_PT_tracking_lens	Lens	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+clip	sidebar.clip.track	CLIP_PT_marker	Marker	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+clip	sidebar.clip.stabilization	CLIP_PT_stabilization	2D Stabilization	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+clip	sidebar.clip.view	CLIP_PT_2d_cursor	2D Cursor	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+clip	sidebar.clip.view	CLIP_PT_annotation	Annotations	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+clip	sidebar.clip.footage	CLIP_PT_proxy	Proxy	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+clip	sidebar.clip.footage	CLIP_PT_footage	Footage Settings	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+clip	sidebar.clip.footage	CLIP_PT_animation	Animation	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+clip	sidebar.clip.footage	CLIP_PT_metadata	Metadata	unbuilt	
+clip	sidebar.clip.mask	CLIP_PT_mask	Mask Settings	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+clip	sidebar.clip.mask	CLIP_PT_mask_layers	Mask Layers	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+clip	sidebar.clip.mask	CLIP_PT_active_mask_spline	Active Spline	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+clip	sidebar.clip.mask	CLIP_PT_active_mask_point	Active Point	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+clip	sidebar.clip.mask	CLIP_PT_mask_animation	Animation	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+clip	toolbar.clip.track	CLIP_PT_tools_clip	Clip	unbuilt	
+clip	toolbar.clip.track	CLIP_PT_tools_marker	Marker	named	crates/interface/src/panels/clip_editor_panel_polls.rs
+clip	toolbar.clip.track	CLIP_PT_tracking_settings	Tracking Settings	named	crates/interface/src/panels/clip_editor_panel_polls.rs
+clip	toolbar.clip.track	CLIP_PT_tracking_settings_extras	Tracking Settings Extra	named	crates/interface/src/panels/clip_editor_panel_polls.rs
+clip	toolbar.clip.track	CLIP_PT_tools_tracking	Track	named	crates/interface/src/panels/clip_editor_panel_polls.rs
+clip	toolbar.clip.solve	CLIP_PT_tools_plane_tracking	Plane Track	named	crates/interface/src/panels/clip_editor_panel_polls.rs
+clip	toolbar.clip.solve	CLIP_PT_tools_solve	Solve	named	crates/interface/src/panels/clip_editor_panel_polls.rs
+clip	toolbar.clip.solve	CLIP_PT_tools_cleanup	Clean Up	named	crates/interface/src/panels/clip_editor_panel_polls.rs
+clip	toolbar.clip.solve	CLIP_PT_tools_geometry	Geometry	named	crates/interface/src/panels/clip_editor_panel_polls.rs
+clip	toolbar.clip.solve	CLIP_PT_tools_orientation	Orientation	named	crates/interface/src/panels/clip_editor_panel_polls.rs
+clip	toolbar.clip.solve	CLIP_PT_tools_object	Object	named	crates/interface/src/panels/clip_editor_panel_polls.rs
+clip	toolbar.clip.solve	CLIP_PT_tools_scenesetup	Scene Setup	unbuilt	
+clip	toolbar.clip.mask	CLIP_PT_tools_mask_transforms	Transforms	named	crates/interface/src/panels/clip_editor_panel_polls.rs
+clip	toolbar.clip.mask	CLIP_PT_tools_mask_tools	Mask Tools	named	crates/interface/src/panels/clip_editor_panel_polls.rs
+clip	toolbar.clip.annotation	CLIP_PT_tools_grease_pencil_draw	Annotation	unbuilt	
+clip	header.clip.display	CLIP_PT_display	Clip Display	table	crates/interface/data/interface/panels/panels_header.tsv
+clip	header.clip.display	CLIP_PT_clip_display	Clip Display	table	crates/interface/data/interface/panels/panels_header.tsv
+clip	header.clip.overlays	CLIP_PT_overlay	Overlays	data	crates/interface/data/interface/panels/panels_header.tsv
+clip	header.clip.overlays	CLIP_PT_overlay_guides	Guides	data	crates/interface/data/interface/panels/panels_header.tsv
+clip	header.clip.overlays	CLIP_PT_overlay_mask	Mask Display	data	crates/interface/data/interface/panels/panels_header.tsv
+clip	header.clip.overlays	CLIP_PT_overlay_display	Marker Display	data	crates/interface/data/interface/panels/panels_header.tsv
+clip	header.clip.gizmos	CLIP_PT_gizmo_display	Gizmos	table	crates/interface/data/interface/panels/panels_header.tsv
+clip	header.clip.proportional	CLIP_PT_proportional_edit	Proportional Editing	table	crates/interface/data/interface/panels/panels_header.tsv
+clip	header.clip.tracking_settings_presets	CLIP_PT_tracking_settings_presets	Tracking Presets	table	crates/interface/data/interface/panels/panels_header.tsv

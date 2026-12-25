@@ -1,0 +1,14 @@
+form	split
+panel	{prefix}stl_export.general	General	
+node	body	0		headed	Format
+node	body	1		toggle	{prefix}ascii_format	ASCII
+node	body	1		toggle	{prefix}use_batch	Batch
+node	body	0		headed	Include
+node	body	1		toggle	{prefix}export_selected_objects	Selection Only
+node	body	0		real	{prefix}global_scale	Scale	1e-06	1000000	0.1	3
+node	body	0		toggle	{prefix}use_scene_unit	Scene Unit
+node	body	0		options_segmented	{prefix}forward_axis	Forward	forward_axis
+node	body	0		options_segmented	{prefix}up_axis	Up	up_axis
+panel	{prefix}stl_export.geometry	Geometry	
+node	body	0		toggle	{prefix}apply_modifiers	Apply Modifiers
+node	body	0		options_choice	{prefix}evaluation_mode	Properties	evaluation_mode

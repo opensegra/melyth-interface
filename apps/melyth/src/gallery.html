@@ -1,0 +1,38 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melyth design control</title>
+<style>
+  :root {{ color-scheme: dark; --bg: #0b0b0b; --panel: #151515; --line: #262626; --fg: #ededed; --dim: #8a8a8a; }}
+  * {{ box-sizing: border-box; }}
+  body {{ margin: 0; background: var(--bg); color: var(--fg);
+         font: 13px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; }}
+  header {{ position: sticky; top: 0; z-index: 2; display: flex; align-items: baseline; gap: 16px;
+            padding: 14px 24px; background: rgba(11,11,11,.92); border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(8px); }}
+  h1 {{ margin: 0; font-size: 14px; font-weight: 600; letter-spacing: .02em; }}
+  header span {{ color: var(--dim); }}
+  label {{ margin-left: auto; color: var(--dim); display: flex; align-items: center; gap: 6px; }}
+  main {{ display: flex; flex-wrap: wrap; gap: 20px; padding: 24px; align-items: flex-start; }}
+  .card {{ margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+           padding: 12px; }}
+  .shot {{ border-radius: 6px; overflow: hidden; }}
+  .shot img {{ display: block; width: 100%; height: 100%; }}
+  figcaption {{ display: flex; align-items: baseline; gap: 10px; padding-top: 10px; }}
+  figcaption span {{ color: var(--dim); }}
+  figcaption code {{ margin-left: auto; color: var(--dim); font-size: 11px; }}
+</style>
+<header>
+  <h1>Melyth design control</h1>
+  <span>{count} states painted by the Rust painter</span>
+  <label><input id="live" type="checkbox" checked> reload every 2s</label>
+</header>
+<main>{cards}</main>
+<script>
+  const live = document.getElementById("live");
+  try {{ live.checked = localStorage.getItem("live") !== "off"; }} catch (error) {{}}
+  live.addEventListener("change", () => {{
+    try {{ localStorage.setItem("live", live.checked ? "on" : "off"); }} catch (error) {{}}
+  }});
+  setInterval(() => {{ if (live.checked) location.reload(); }}, 2000);
+</script>

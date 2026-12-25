@@ -1,0 +1,64 @@
+editor	region	panel	label	state	path
+preferences	header.preferences.addons_filter	USERPREF_PT_addons_filter	Add-ons Filter	data	crates/interface/data/interface/panels/panels_header.tsv
+preferences	header.preferences.extensions_repos	USERPREF_PT_extensions_repos	Repositories	data	crates/interface/data/interface/panels/panels_header.tsv
+preferences	header.preferences.ndof	USERPREF_PT_ndof_settings	3D Mouse Settings	data	crates/interface/data/interface/panels/panels_header.tsv
+preferences	preferences.interface	USERPREF_PT_interface_display	Display	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.interface	USERPREF_PT_interface_text	Text Rendering	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.interface	USERPREF_PT_interface_accessibility	Accessibility	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.interface	USERPREF_PT_interface_translation	Language	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.interface	USERPREF_PT_interface_editors	Editors	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.interface	USERPREF_PT_interface_temporary_windows	Temporary Editors	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.interface	USERPREF_PT_interface_statusbar	Status Bar	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.interface	USERPREF_PT_interface_menus	Menus	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.interface	USERPREF_PT_interface_menus_mouse_over	Open on Mouse Over	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.interface	USERPREF_PT_interface_menus_pie	Pie Menus	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.viewport	USERPREF_PT_viewport_display	Display	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.viewport	USERPREF_PT_viewport_quality	Quality	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.viewport	USERPREF_PT_viewport_textures	Textures	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.viewport	USERPREF_PT_viewport_subdivision	Subdivision	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.editing	USERPREF_PT_edit_objects	Objects	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.editing	USERPREF_PT_edit_objects_new	New Objects	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.editing	USERPREF_PT_edit_objects_duplicate_data	Copy on Duplicate	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.editing	USERPREF_PT_edit_weight_paint	Weight Paint	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.editing	USERPREF_PT_edit_gpencil	Grease Pencil	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.editing	USERPREF_PT_edit_annotations	Annotations	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.editing	USERPREF_PT_edit_text_editor	Text Editor	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.editing	USERPREF_PT_edit_node_editor	Node Editor	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.editing	USERPREF_PT_edit_sequence_editor	Video Sequencer	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.editing	USERPREF_PT_edit_cursor	3D Cursor	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.editing	USERPREF_PT_edit_misc	Miscellaneous	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.animation	USERPREF_PT_animation_timeline	Timeline	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.animation	USERPREF_PT_animation_timeline_advanced	Advanced	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.animation	USERPREF_PT_animation_keyframes	Keyframes	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.animation	USERPREF_PT_animation_fcurves	F-Curves	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.extensions	USERPREF_PT_extensions	Extensions	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.addons	USERPREF_PT_addons	Add-ons	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.input	USERPREF_PT_input_keyboard	Keyboard	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.input	USERPREF_PT_input_mouse	Mouse	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.input	USERPREF_PT_input_touchpad	Touchpad	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.input	USERPREF_PT_input_tablet	Tablet	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.input	USERPREF_PT_input_ndof	NDOF	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.navigation	USERPREF_PT_navigation_orbit	Orbit & Pan	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.navigation	USERPREF_PT_navigation_zoom	Zoom	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.navigation	USERPREF_PT_navigation_fly_walk	Fly & Walk	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.navigation	USERPREF_PT_navigation_fly_walk_navigation	Walk	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.navigation	USERPREF_PT_navigation_fly_walk_gravity	Gravity	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.keymap	USERPREF_PT_keymap	Keymap	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.system	USERPREF_PT_system_cycles_devices	Cycles Render Devices	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.system	USERPREF_PT_system_memory	Memory & Limits	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.system	USERPREF_PT_system_sound	Sound	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.system	USERPREF_PT_system_video_sequencer	Video Sequencer	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.system	USERPREF_PT_system_network	Network	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.save_and_load	USERPREF_PT_saveload_blend	Blend Files	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.save_and_load	USERPREF_PT_saveload_autorun	Auto Run Python Scripts	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.save_and_load	USERPREF_PT_saveload_file_browser	File Browser	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.file_paths	USERPREF_PT_file_paths_data	Data	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.file_paths	USERPREF_PT_file_paths_render	Render	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.file_paths	USERPREF_PT_file_paths_applications	Applications	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.file_paths	USERPREF_PT_text_editor	Text Editor	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.file_paths	USERPREF_PT_file_paths_development	Development	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.file_paths	USERPREF_PT_file_paths_script_directories	Script Directories	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.assets	USERPREF_PT_assets	Assets	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.developer_tools	USERPREF_PT_developer_tools	Debug	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.navigation_bar	USERPREF_PT_navigation_bar	Preferences Navigation	data	crates/interface/data/interface/panels/panels_preferences.tsv
+preferences	preferences.save	USERPREF_PT_save_preferences	Save Preferences	data	crates/interface/data/interface/panels/panels_preferences.tsv

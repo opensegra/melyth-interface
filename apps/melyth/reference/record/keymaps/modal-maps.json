@@ -1,0 +1,389 @@
+{
+ "blender": "5.2.2 LTS",
+ "maps": {
+  "Transform Modal Map": [
+   {
+    "item": "CONFIRM",
+    "name": "Confirm",
+    "key": {
+     "type": "LEFTMOUSE",
+     "value": "PRESS",
+     "modifiers": [],
+     "any": true
+    }
+   },
+   {
+    "item": "CANCEL",
+    "name": "Cancel",
+    "key": {
+     "type": "RIGHTMOUSE",
+     "value": "PRESS",
+     "modifiers": [],
+     "any": true
+    }
+   },
+   {
+    "item": "AXIS_X",
+    "name": "X Axis",
+    "key": {
+     "type": "X",
+     "value": "PRESS",
+     "modifiers": [],
+     "any": false
+    }
+   },
+   {
+    "item": "AXIS_Y",
+    "name": "Y Axis",
+    "key": {
+     "type": "Y",
+     "value": "PRESS",
+     "modifiers": [],
+     "any": false
+    }
+   },
+   {
+    "item": "AXIS_Z",
+    "name": "Z Axis",
+    "key": {
+     "type": "Z",
+     "value": "PRESS",
+     "modifiers": [],
+     "any": false
+    }
+   },
+   {
+    "item": "PLANE_X",
+    "name": "X Plane",
+    "key": {
+     "type": "X",
+     "value": "PRESS",
+     "modifiers": [
+      "shift"
+     ],
+     "any": false
+    }
+   },
+   {
+    "item": "PLANE_Y",
+    "name": "Y Plane",
+    "key": {
+     "type": "Y",
+     "value": "PRESS",
+     "modifiers": [
+      "shift"
+     ],
+     "any": false
+    }
+   },
+   {
+    "item": "PLANE_Z",
+    "name": "Z Plane",
+    "key": {
+     "type": "Z",
+     "value": "PRESS",
+     "modifiers": [
+      "shift"
+     ],
+     "any": false
+    }
+   },
+   {
+    "item": "CONS_OFF",
+    "name": "Clear Constraints",
+    "key": {
+     "type": "C",
+     "value": "PRESS",
+     "modifiers": [],
+     "any": false
+    }
+   },
+   {
+    "item": "EDIT_SNAP_SOURCE_ON",
+    "name": "Set Snap Base",
+    "key": {
+     "type": "B",
+     "value": "PRESS",
+     "modifiers": [],
+     "any": false
+    }
+   },
+   {
+    "item": "EDIT_SNAP_SOURCE_OFF",
+    "name": "Set Snap Base (Off)",
+    "key": {
+     "type": "B",
+     "value": "PRESS",
+     "modifiers": [],
+     "any": false
+    }
+   },
+   {
+    "item": "SNAP_INV_ON",
+    "name": "Snap Invert",
+    "key": {
+     "type": "LEFT_CTRL",
+     "value": "PRESS",
+     "modifiers": [],
+     "any": true
+    }
+   },
+   {
+    "item": "SNAP_INV_OFF",
+    "name": "Snap Invert (Off)",
+    "key": {
+     "type": "LEFT_CTRL",
+     "value": "RELEASE",
+     "modifiers": [],
+     "any": true
+    }
+   },
+   {
+    "item": "SNAP_TOGGLE",
+    "name": "Snap Toggle",
+    "key": {
+     "type": "TAB",
+     "value": "PRESS",
+     "modifiers": [
+      "shift"
+     ],
+     "any": false
+    }
+   },
+   {
+    "item": "ADD_SNAP",
+    "name": "Add Snap Point",
+    "key": {
+     "type": "A",
+     "value": "PRESS",
+     "modifiers": [],
+     "any": false
+    }
+   },
+   {
+    "item": "REMOVE_SNAP",
+    "name": "Remove Last Snap Point",
+    "key": {
+     "type": "A",
+     "value": "PRESS",
+     "modifiers": [
+      "alt"
+     ],
+     "any": false
+    }
+   },
+   {
+    "item": "INCREMENT_UP",
+    "name": "Numinput Increment Up",
+    "key": null
+   },
+   {
+    "item": "INCREMENT_DOWN",
+    "name": "Numinput Increment Down",
+    "key": null
+   },
+   {
+    "item": "PROPORTIONAL_SIZE_UP",
+    "name": "Increase Proportional Influence",
+    "key": {
+     "type": "PAGE_UP",
+     "value": "PRESS",
+     "modifiers": [],
+     "any": false
+    }
+   },
+   {
+    "item": "PROPORTIONAL_SIZE_DOWN",
+    "name": "Decrease Proportional Influence",
+    "key": {
+     "type": "PAGE_DOWN",
+     "value": "PRESS",
+     "modifiers": [],
+     "any": false
+    }
+   },
+   {
+    "item": "PROPORTIONAL_SIZE",
+    "name": "Adjust Proportional Influence",
+    "key": {
+     "type": "TRACKPADPAN",
+     "value": "ANY",
+     "modifiers": [],
+     "any": false
+    }
+   },
+   {
+    "item": "AUTOIK_CHAIN_LEN_UP",
+    "name": "Increase Max AutoIK Chain Length",
+    "key": {
+     "type": "PAGE_UP",
+     "value": "PRESS",
+     "modifiers": [],
+     "any": false
+    }
+   },
+   {
+    "item": "AUTOIK_CHAIN_LEN_DOWN",
+    "name": "Decrease Max AutoIK Chain Length",
+    "key": {
+     "type": "PAGE_DOWN",
+     "value": "PRESS",
+     "modifiers": [],
+     "any": false
+    }
+   },
+   {
+    "item": "INSERTOFS_TOGGLE_DIR",
+    "name": "Toggle Direction for Node Auto-Offset",
+    "key": {
+     "type": "T",
+     "value": "PRESS",
+     "modifiers": [],
+     "any": false
+    }
+   },
+   {
+    "item": "NODE_ATTACH_ON",
+    "name": "Node Attachment",
+    "key": {
+     "type": "LEFT_ALT",
+     "value": "RELEASE",
+     "modifiers": [],
+     "any": true
+    }
+   },
+   {
+    "item": "NODE_ATTACH_OFF",
+    "name": "Node Attachment (Off)",
+    "key": {
+     "type": "LEFT_ALT",
+     "value": "PRESS",
+     "modifiers": [],
+     "any": true
+    }
+   },
+   {
+    "item": "TRANSLATE",
+    "name": "Move",
+    "key": {
+     "type": "G",
+     "value": "PRESS",
+     "modifiers": [],
+     "any": false
+    }
+   },
+   {
+    "item": "VERT_EDGE_SLIDE",
+    "name": "Vert/Edge Slide",
+    "key": {
+     "type": "G",
+     "value": "PRESS",
+     "modifiers": [],
+     "any": false
+    }
+   },
+   {
+    "item": "ROTATE",
+    "name": "Rotate",
+    "key": {
+     "type": "R",
+     "value": "PRESS",
+     "modifiers": [],
+     "any": false
+    }
+   },
+   {
+    "item": "TRACKBALL",
+    "name": "Trackball",
+    "key": {
+     "type": "R",
+     "value": "PRESS",
+     "modifiers": [],
+     "any": false
+    }
+   },
+   {
+    "item": "RESIZE",
+    "name": "Resize",
+    "key": {
+     "type": "S",
+     "value": "PRESS",
+     "modifiers": [],
+     "any": false
+    }
+   },
+   {
+    "item": "ROTATE_NORMALS",
+    "name": "Rotate Normals",
+    "key": {
+     "type": "N",
+     "value": "PRESS",
+     "modifiers": [],
+     "any": false
+    }
+   },
+   {
+    "item": "AUTOCONSTRAIN",
+    "name": "Automatic Constraint",
+    "key": {
+     "type": "MIDDLEMOUSE",
+     "value": "ANY",
+     "modifiers": [],
+     "any": false
+    }
+   },
+   {
+    "item": "AUTOCONSTRAINPLANE",
+    "name": "Automatic Constraint Plane",
+    "key": {
+     "type": "MIDDLEMOUSE",
+     "value": "ANY",
+     "modifiers": [
+      "shift"
+     ],
+     "any": false
+    }
+   },
+   {
+    "item": "PRECISION",
+    "name": "Precision Mode",
+    "key": {
+     "type": "LEFT_SHIFT",
+     "value": "ANY",
+     "modifiers": [],
+     "any": true
+    }
+   },
+   {
+    "item": "PASSTHROUGH_NAVIGATE",
+    "name": "Navigate",
+    "key": {
+     "type": "LEFT_ALT",
+     "value": "ANY",
+     "modifiers": [],
+     "any": true
+    }
+   },
+   {
+    "item": "NODE_FRAME",
+    "name": "Attach/Detach Frame",
+    "key": {
+     "type": "F",
+     "value": "PRESS",
+     "modifiers": [],
+     "any": false
+    }
+   },
+   {
+    "item": "STRIP_CLAMP_TOGGLE",
+    "name": "Clamp Strips",
+    "key": {
+     "type": "C",
+     "value": "PRESS",
+     "modifiers": [],
+     "any": true
+    }
+   }
+  ]
+ }
+}

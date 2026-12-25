@@ -1,0 +1,54 @@
+operation	gap	detail
+clip.dopesheet_select_channel	property not taken	location
+clip.select_lasso	property not taken	use_smooth_stroke
+clip.select_lasso	property not taken	smooth_stroke_factor
+clip.select_lasso	property not taken	smooth_stroke_radius
+mask.select_lasso	property not taken	use_smooth_stroke
+mask.select_lasso	property not taken	smooth_stroke_factor
+mask.select_lasso	property not taken	smooth_stroke_radius
+sequencer.change_effect_type	property not taken	type
+sequencer.change_path	property not taken	relative_path
+sequencer.change_path	property not taken	use_sequence_detection
+sequencer.effect_strip_add	property not taken	type
+sequencer.effect_strip_add	property not taken	width
+sequencer.effect_strip_add	property not taken	height
+sequencer.image_strip_add	property not taken	relative_path
+sequencer.image_strip_add	property not taken	set_view_transform
+sequencer.image_strip_add	property not taken	image_import_type
+sequencer.image_strip_add	property not taken	use_sequence_detection
+sequencer.mask_strip_add	default not converted	mask: u64 <- mask
+sequencer.mask_strip_add	property not taken	mask
+sequencer.movie_strip_add	property not taken	directory
+sequencer.movie_strip_add	property not taken	relative_path
+sequencer.movie_strip_add	property not taken	set_view_transform
+sequencer.movieclip_strip_add	default not converted	clip: u64 <- clip
+sequencer.movieclip_strip_add	property not taken	clip
+sequencer.sample	no Melyth action	size
+sequencer.select	property not taken	mouse_x
+sequencer.select	property not taken	mouse_y
+sequencer.select_circle	default not converted	radius: Option<[f32; 2]> <- radius
+sequencer.select_circle	property not taken	radius
+sequencer.select_handle	property not taken	mouse_x
+sequencer.select_handle	property not taken	mouse_y
+sequencer.select_lasso	property not taken	use_smooth_stroke
+sequencer.select_lasso	property not taken	smooth_stroke_factor
+sequencer.select_lasso	property not taken	smooth_stroke_radius
+sequencer.slip	property not taken	use_cursor_position
+sequencer.sound_strip_add	property not taken	directory
+sequencer.sound_strip_add	property not taken	relative_path
+sequencer.split	property not taken	use_cursor_position
+sequencer.strip_modifier_add	property not taken	type
+sequencer.view_all	no Melyth action	
+sequencer.view_all_preview	no Melyth action	
+sequencer.view_frame	no Melyth action	
+sequencer.view_selected	no Melyth action	
+sequencer.view_zoom_ratio	no Melyth action	ratio
+sound.mixdown	default not converted	container: Option<melyth_video_editing_core::media_core::mixdown_settings::MixdownContainer> <- container
+sound.mixdown	default not converted	codec: Option<melyth_video_editing_core::media_core::mixdown_settings::MixdownCodec> <- codec
+sound.mixdown	default not converted	format: Option<melyth_video_editing_core::media_core::mixdown_settings::SampleFormat> <- format
+sound.mixdown	property not taken	relative_path
+sound.mixdown	property not taken	container
+sound.mixdown	property not taken	codec
+sound.mixdown	property not taken	format
+sound.open	property not taken	relative_path
+sound.open_mono	property not taken	relative_path

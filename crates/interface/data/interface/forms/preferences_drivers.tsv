@@ -1,0 +1,40 @@
+form	split
+panel	drivers.found	Drivers
+node	body	0		column
+node	body	1		dimmed	Melyth runs an installed driver as a separate program and links none of it.
+node	body	1		operator	drivers.refresh	Refresh
+panel_each	drivers.list	drivers.{id}	{label}
+node	body	0		row
+node	body	1		label	Status
+node	body	1		dimmed_or	{text:drivers.state.{id}}	—
+node	body	0		row
+node	body	1		label	Reason
+node	body	1		dimmed_or	{detail}	—
+node	body	0		row
+node	body	1		label	Version
+node	body	1		dimmed_or	{text:drivers.version.{id}}	—
+node	body	0		row
+node	body	1		label	Location
+node	body	1		dimmed_or	{text:drivers.location.{id}}	—
+node	body	0		row
+node	body	1		label	Licence
+node	body	1		dimmed_or	{text:drivers.licence.{id}}	—
+node	body	0		row
+node	body	1		operator	drivers.locate.{id}	Locate…
+node	body	1		enabled	drivers.located.{id}
+node	body	2		operator	drivers.remove.{id}	Remove
+node	body	1		enabled	drivers.melyth_copy.{id}
+node	body	2		operator	drivers.uninstall.{id}	Uninstall
+panel_each	drivers.list	drivers.source.{id}	Install Source	closed_when:entry.enabled && !drivers.confirming.{id}		drivers.{id}
+node	body	0		text	drivers.source_url.{id}	Download
+node	body	0		text	drivers.source_sha256.{id}	SHA-256
+node	body	0		row
+node	body	1		enabled	drivers.pinned.{id} && !drivers.confirming.{id}
+node	body	2		operator	drivers.install.{id}	Install…
+node	body	1		operator	drivers.instructions.{id}	Instructions…
+node	body	0	drivers.confirming.{id}	boxed
+node	body	1	!drivers.source_url.{id}	label	Download the pinned build and install it in Melyth's own folder?
+node	body	1	drivers.source_url.{id}	label	Download {value:drivers.source_url.{id}} and install it in Melyth's own folder?
+node	body	1		row
+node	body	2		operator	drivers.install_confirmed.{id}	Download and Install
+node	body	2		operator	drivers.install_cancelled.{id}	Cancel

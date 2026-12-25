@@ -1,0 +1,6 @@
+form	stacked
+panel	banner		headless	text:banner.text
+node	body	0		tooltip	Open the Info log (⌘-click copies the report)
+node	body	1		spaced_row
+node	body	2	text:banner.picture_id	picture	{text:banner.picture_id}	14	14
+node	body	2		toned	{text:banner.text}	{text:banner.kind}

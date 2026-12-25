@@ -1,0 +1,27 @@
+editor	region	panel	label	state	path
+sequencer	toolbar.sequencer	SEQUENCER_PT_tools_active	Tools	unbuilt	
+sequencer	sidebar.sequencer.metadata	SEQUENCER_PT_metadata	Metadata	unbuilt	
+sequencer	sidebar.sequencer.tool	SEQUENCER_PT_active_tool	Active Tool	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+sequencer	sidebar.sequencer.proxy	SEQUENCER_PT_proxy_settings	Proxy Settings	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+sequencer	sidebar.sequencer.proxy	SEQUENCER_PT_strip_proxy	Strip Proxy	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+sequencer	sidebar.sequencer.cache	SEQUENCER_PT_cache_settings	Cache Settings	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+sequencer	sidebar.sequencer.cache	SEQUENCER_PT_cache_view_settings	Display	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+sequencer	sidebar.sequencer.view	SEQUENCER_PT_preview	Scene Strip Display	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+sequencer	sidebar.sequencer.view	SEQUENCER_PT_view	View Settings	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+sequencer	sidebar.sequencer.view	SEQUENCER_PT_view_cursor	2D Cursor	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+sequencer	sidebar.sequencer.view	SEQUENCER_PT_frame_overlay	Frame Overlay	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+sequencer	sidebar.sequencer.view	SEQUENCER_PT_view_safe_areas	Safe Areas	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+sequencer	sidebar.sequencer.view	SEQUENCER_PT_view_safe_areas_center_cut	Center-Cut Safe Areas	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+sequencer	sidebar.sequencer.view	SEQUENCER_PT_view_composition_guides	Composition Guides	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+sequencer	sidebar.sequencer.view	SEQUENCER_PT_annotation	Annotations	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+sequencer	sidebar.sequencer.view	SEQUENCER_PT_annotation_onion	Onion Skin	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+sequencer	header.sequencer.overlays	SEQUENCER_PT_overlay	Overlays	table	crates/interface/data/interface/panels/panels_header.tsv
+sequencer	header.sequencer.overlays	SEQUENCER_PT_preview_overlay	Preview Overlays	table	crates/interface/data/interface/panels/panels_header.tsv
+sequencer	header.sequencer.overlays	SEQUENCER_PT_sequencer_overlay	Sequencer Overlays	table	crates/interface/data/interface/panels/panels_header.tsv
+sequencer	header.sequencer.overlays	SEQUENCER_PT_sequencer_overlay_strips	Strips	table	crates/interface/data/interface/panels/panels_header.tsv
+sequencer	header.sequencer.overlays	SEQUENCER_PT_sequencer_overlay_thumbnails	Thumbnails	table	crates/interface/data/interface/panels/panels_header.tsv
+sequencer	header.sequencer.overlays	SEQUENCER_PT_sequencer_overlay_waveforms	Waveforms	table	crates/interface/data/interface/panels/panels_header.tsv
+sequencer	header.sequencer.snapping	SEQUENCER_PT_snapping		table	crates/interface/data/interface/panels/panels_header.tsv
+sequencer	header.sequencer.snapping	SEQUENCER_PT_preview_snapping	Preview Snapping	table	crates/interface/data/interface/panels/panels_header.tsv
+sequencer	header.sequencer.snapping	SEQUENCER_PT_sequencer_snapping	Sequencer Snapping	table	crates/interface/data/interface/panels/panels_header.tsv
+sequencer	header.sequencer.gizmos	SEQUENCER_PT_gizmo_display	Gizmos	table	crates/interface/data/interface/panels/panels_header.tsv

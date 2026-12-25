@@ -1,0 +1,6 @@
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+disallowed-methods = [
+    { path = "glam::Vec3::angle_between", reason = "glam approximates acos and loses up to 0.035 degrees near 0 and 180; use melyth_mesh::angle_between_vectors" },
+    { path = "glam::Quat::angle_between", reason = "glam approximates acos and loses up to 0.056 degrees near no turn; use melyth_mesh::angle_between_rotations" },
+]

@@ -1,0 +1,9 @@
+pub const NODE_INPUT_PREFIX: &str = "properties_node_input.";
+pub const NODE_ATTRIBUTE_PREFIX: &str = "properties_node_attribute.";
+pub const NODE_OUTPUT_PREFIX: &str = "properties_node_output.";
+pub const NODE_GROUP_PREFIX: &str = "properties_node_group.";
+pub const NODE_GROUP_NEW: &str = "node_group_new";
+pub const NODE_GROUP_COPY: &str = "node_group_copy";
+pub const NODE_GROUP_UNLINK: &str = "node_group_unlink";
+pub const NODE_GROUP_MOVE_TO_NODES: &str = "node_group_move_to_nodes";
+pub const NODE_INPUT_USE_ATTRIBUTE: &str = "node_input_use_attribute";

@@ -1,0 +1,8 @@
+form	stacked
+panel	studio_light.chooser		headless
+node	body	0		grid	4
+node	body	1		each	studio_light.lights
+node	body	2		column
+node	body	3	entry.picture	picture	{picture}	72	72	studio_light.choose.{id}
+node	body	3		operator	studio_light.choose.{id}	{label}
+node	body	0	!list:studio_light.lights	label	No lights are installed.

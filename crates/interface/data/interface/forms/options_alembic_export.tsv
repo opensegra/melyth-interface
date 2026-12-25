@@ -1,0 +1,33 @@
+form	split
+panel	{prefix}alembic_export.general	General	
+node	body	0		real	{prefix}global_scale	Scale	0.0001	1000	0.1	3
+node	body	0		headed	Include
+node	body	1		toggle	{prefix}selected	Selection Only
+panel	{prefix}alembic_export.scene	Scene	
+node	body	0		whole	{prefix}start	Frame Start	-1048574	1048574
+node	body	0		whole	{prefix}end	End	-1048574	1048574
+node	body	0		whole	{prefix}xsamples	Samples Transform	1	128
+node	body	0		whole	{prefix}gsamples	Geometry	1	128
+node	body	0		real	{prefix}sh_open	Shutter Open	-1	1	0.1	3
+node	body	0		real	{prefix}sh_close	Close	-1	1	0.1	3
+node	body	0		toggle	{prefix}use_instancing	Use Instancing
+node	body	0		toggle	{prefix}export_custom_properties	Custom Properties
+node	body	0		toggle	{prefix}flatten	Flatten Hierarchy
+node	body	0		options_choice	{prefix}evaluation_mode	Settings	evaluation_mode
+panel	{prefix}alembic_export.geometry	Geometry	
+node	body	0		toggle	{prefix}uvs	UV Coordinates
+node	body	0		enabled	{prefix}uvs
+node	body	1		toggle	{prefix}packuv	Merge UVs
+node	body	0		toggle	{prefix}normals	Normals
+node	body	0		toggle	{prefix}vcolors	Color Attributes
+node	body	0		toggle	{prefix}orcos	Generated Coordinates
+node	body	0		toggle	{prefix}face_sets	Face Sets
+node	body	0		toggle	{prefix}curves_as_mesh	Curves as Mesh
+node	body	0		toggle	{prefix}apply_subdiv	Apply Subdivision
+node	body	0		toggle	{prefix}subdiv_schema	Use Subdivision Schema
+node	body	0		toggle	{prefix}triangulate	Triangulate
+node	body	0	{prefix}triangulate	options_choice	{prefix}quad_method	Method Quads	quad_method
+node	body	0	{prefix}triangulate	options_choice	{prefix}ngon_method	Polygons	ngon_method
+panel	{prefix}alembic_export.particles	Particle Systems	closed
+node	body	0		arriving_toggle	{prefix}export_hair	Export Hair	#154
+node	body	0		arriving_toggle	{prefix}export_particles	Export Particles	#155

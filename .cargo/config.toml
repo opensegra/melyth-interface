@@ -1,0 +1,8 @@
+[env]
+MACOSX_DEPLOYMENT_TARGET = "26.0"
+
+[build]
+target-dir = "../maker/target"
+incremental = false
+rustc-wrapper = "../maker/tools/build-slot.sh"
+rustc-workspace-wrapper = "clippy-driver"

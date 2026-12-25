@@ -1,0 +1,9 @@
+crates/interface/src/animation_editors/sidebar_cards.rs	5
+crates/interface/src/animation_editors/sidebar_layout.rs	1
+crates/interface/src/animation_editors/sidebar_tab_choice.rs	2
+crates/interface/src/image_editor_drawing/embedded_layout.rs	1
+crates/interface/src/node_editor/sidebar_template_rows.rs	1
+crates/interface/src/reference_editor/reference_sidebar_panels.rs	1
+crates/interface/src/viewport_chrome/sidebar_edit_panels.rs	2
+crates/interface/src/viewport_chrome/sidebar_panels.rs	1
+crates/interface/src/viewport_chrome/sidebar_transform_panel.rs	1

@@ -1,0 +1,2 @@
+panel	stripModifier	STRIP_PT_modifiers	Modifiers		0	1		
+node	body	0	when		submenu	SEQUENCER_MT_modifier_add	Add Modifier	ADD	

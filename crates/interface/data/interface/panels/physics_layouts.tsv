@@ -1,0 +1,612 @@
+physics	FORCE_FIELD
+subpanel	Force Fields	-1		0	PHYSICS_PT_field
+node	body	0		prop	type	FieldSettings.type	-	
+subpanel	Settings	0		0	PHYSICS_PT_field_settings
+node	body	0	$type == "BOID" || $type == "CHARGE" || $type == "DRAG" || $type == "FLUID_FLOW" || $type == "FORCE" || $type == "HARMONIC" || $type == "LENNARDJ" || $type == "MAGNET" || $type == "TURBULENCE" || $type == "VORTEX" || $type == "WIND"	prop	shape	FieldSettings.shape	Shape	
+node	body	0		column	1
+node	body	1	$type == "GUIDE" || $type == "FLUID_FLOW" || $type == "TEXTURE"	column	0
+node	body	2	$type == "GUIDE"	prop	guide_free	FieldSettings.guide_free	-	
+node	body	2	$type == "GUIDE"	prop	falloff_power	FieldSettings.falloff_power	-	
+node	body	2	$type == "GUIDE"	prop	use_guide_path_add	FieldSettings.use_guide_path_add	-	
+node	body	2	$type == "GUIDE"	prop	use_guide_path_weight	FieldSettings.use_guide_path_weight	-	
+node	body	2	$type == "TEXTURE"	prop	texture_mode	FieldSettings.texture_mode	-	
+node	body	2	$type == "GUIDE" || $type == "TEXTURE"	separator
+node	body	2	$type == "FLUID_FLOW" || $type == "TEXTURE"	prop	strength	FieldSettings.strength	-	
+node	body	2	$type == "FLUID_FLOW"	prop	flow	FieldSettings.flow	-	
+node	body	2	$type == "FLUID_FLOW" || $type == "TEXTURE"	column	0
+node	body	3	$type == "FLUID_FLOW" || $type == "TEXTURE"	prop	apply_to_location	FieldSettings.apply_to_location	Location	
+node	body	3	$type == "FLUID_FLOW"	prop	apply_to_rotation	FieldSettings.apply_to_rotation	Rotation	
+node	body	1	$type == "GUIDE" || $type == "FLUID_FLOW" || $type == "TEXTURE"	column	0
+node	body	2	$type == "GUIDE"	prop	guide_clump_amount	FieldSettings.guide_clump_amount	Clumping Amount	
+node	body	2	$type == "GUIDE"	prop	guide_clump_shape	FieldSettings.guide_clump_shape	-	
+node	body	2	$type == "GUIDE"	separator
+node	body	2	$type == "GUIDE"	prop	guide_minimum	FieldSettings.guide_minimum	Min Distance	
+node	body	2	$type == "FLUID_FLOW"	prop	source_object	FieldSettings.source_object	-	
+node	body	2	$type == "FLUID_FLOW"	prop	use_smoke_density	FieldSettings.use_smoke_density	-	
+node	body	2	$type == "TEXTURE"	prop	texture_nabla	FieldSettings.texture_nabla	-	
+node	body	2	$type == "TEXTURE"	prop	use_object_coords	FieldSettings.use_object_coords	-	
+node	body	2	$type == "TEXTURE"	prop	use_2d_force	FieldSettings.use_2d_force	-	
+node	body	0	$type == "BOID" || $type == "CHARGE" || $type == "DRAG" || $type == "FORCE" || $type == "HARMONIC" || $type == "LENNARDJ" || $type == "MAGNET" || $type == "TURBULENCE" || $type == "VORTEX" || $type == "WIND"	column	1
+node	body	1	$type == "BOID" || $type == "CHARGE" || $type == "DRAG" || $type == "FORCE" || $type == "HARMONIC" || $type == "LENNARDJ" || $type == "MAGNET" || $type == "TURBULENCE" || $type == "VORTEX" || $type == "WIND"	column	0
+node	body	2	$type == "BOID" || $type == "CHARGE" || $type == "FORCE" || $type == "HARMONIC" || $type == "LENNARDJ" || $type == "MAGNET" || $type == "TURBULENCE" || $type == "VORTEX" || $type == "WIND"	prop	strength	FieldSettings.strength	-	
+node	body	2	$type == "TURBULENCE"	prop	size	FieldSettings.size	-	
+node	body	2	$type == "BOID" || $type == "CHARGE" || $type == "FORCE" || $type == "LENNARDJ" || $type == "MAGNET" || $type == "TURBULENCE" || $type == "VORTEX" || $type == "WIND"	prop	flow	FieldSettings.flow	-	
+node	body	2	$type == "DRAG"	prop	linear_drag	FieldSettings.linear_drag	Linear	
+node	body	2	$type == "DRAG"	prop	quadratic_drag	FieldSettings.quadratic_drag	Quadratic	
+node	body	2	$type == "HARMONIC"	prop	harmonic_damping	FieldSettings.harmonic_damping	Damping	
+node	body	2	$type == "HARMONIC"	prop	rest_length	FieldSettings.rest_length	-	
+node	body	2	$type == "BOID" || $type == "CHARGE" || $type == "DRAG" || $type == "FORCE" || $type == "HARMONIC" || $type == "LENNARDJ" || $type == "MAGNET" || $type == "TURBULENCE" || $type == "VORTEX" || $type == "WIND"	column	0
+node	body	3	$type == "BOID" || $type == "CHARGE" || $type == "DRAG" || $type == "FORCE" || $type == "HARMONIC" || $type == "LENNARDJ" || $type == "MAGNET" || $type == "TURBULENCE" || $type == "VORTEX" || $type == "WIND"	prop	apply_to_location	FieldSettings.apply_to_location	Location	
+node	body	3	$type == "BOID" || $type == "CHARGE" || $type == "DRAG" || $type == "FORCE" || $type == "HARMONIC" || $type == "LENNARDJ" || $type == "MAGNET" || $type == "TURBULENCE" || $type == "VORTEX" || $type == "WIND"	prop	apply_to_rotation	FieldSettings.apply_to_rotation	Rotation	
+node	body	1	$type == "BOID" || $type == "CHARGE" || $type == "DRAG" || $type == "FORCE" || $type == "HARMONIC" || $type == "LENNARDJ" || $type == "MAGNET" || $type == "TURBULENCE" || $type == "VORTEX" || $type == "WIND"	column	0
+node	body	2	$type == "BOID" || $type == "CHARGE" || $type == "DRAG" || $type == "FORCE" || $type == "HARMONIC" || $type == "LENNARDJ" || $type == "MAGNET" || $type == "TURBULENCE" || $type == "VORTEX" || $type == "WIND"	column	1
+node	body	3	$type == "BOID" || $type == "CHARGE" || $type == "DRAG" || $type == "FORCE" || $type == "HARMONIC" || $type == "LENNARDJ" || $type == "MAGNET" || $type == "TURBULENCE" || $type == "VORTEX" || $type == "WIND"	prop	noise	FieldSettings.noise	Noise Amount	
+node	body	3	$type == "BOID" || $type == "CHARGE" || $type == "DRAG" || $type == "FORCE" || $type == "HARMONIC" || $type == "LENNARDJ" || $type == "MAGNET" || $type == "TURBULENCE" || $type == "VORTEX" || $type == "WIND"	prop	seed	FieldSettings.seed	Seed	
+node	body	2	$type == "FORCE"	prop	use_gravity_falloff	FieldSettings.use_gravity_falloff	Gravitation	
+node	body	2	$type == "HARMONIC"	prop	use_multiple_springs	FieldSettings.use_multiple_springs	-	
+node	body	2	$type == "TURBULENCE"	prop	use_global_coords	FieldSettings.use_global_coords	Global	
+node	body	2	$type == "BOID" || $type == "CHARGE" || $type == "DRAG" || $type == "FORCE" || $type == "HARMONIC" || $type == "LENNARDJ" || $type == "MAGNET" || $type == "TURBULENCE" || $type == "VORTEX" || $type == "WIND"	prop	use_absorption	FieldSettings.use_absorption	-	
+node	body	2	$type == "BOID" || $type == "CHARGE" || $type == "DRAG" || $type == "FORCE" || $type == "HARMONIC" || $type == "LENNARDJ" || $type == "MAGNET" || $type == "TURBULENCE" || $type == "VORTEX" || $type == "WIND"	prop	wind_factor	FieldSettings.wind_factor	-	
+node	body	0	$type == "GUIDE"	column	0
+node	body	1	$type == "GUIDE"	row	1
+node	body	2	$type == "GUIDE"	row	1
+node	body	3	$type == "GUIDE"	prop	use_max_distance	FieldSettings.use_max_distance		
+node	body	3	$type == "GUIDE"	row	1
+node	body	4	$type == "GUIDE"	prop	distance_max	FieldSettings.distance_max		
+subpanel	Kink	1	$type == "GUIDE"	0	PHYSICS_PT_field_settings_kink
+node	body	0		prop	guide_kink_type	FieldSettings.guide_kink_type	Type	
+node	body	0	$guide_kink_type != "NONE"	prop	guide_kink_axis	FieldSettings.guide_kink_axis	Axis	
+node	body	0	$guide_kink_type != "NONE"	prop	guide_kink_frequency	FieldSettings.guide_kink_frequency	Frequency	
+node	body	0	$guide_kink_type != "NONE"	prop	guide_kink_shape	FieldSettings.guide_kink_shape	Shape	
+node	body	0	$guide_kink_type != "NONE"	prop	guide_kink_amplitude	FieldSettings.guide_kink_amplitude	Amplitude	
+subpanel	Texture	1	$type == "TEXTURE"	0	PHYSICS_PT_field_settings_texture_select
+node	body	0		row	0
+node	body	1		operator	template.ID	Data-Block		#748
+subpanel	Falloff	0	$type == "BOID" || $type == "CHARGE" || $type == "DRAG" || $type == "FLUID_FLOW" || $type == "FORCE" || $type == "HARMONIC" || $type == "LENNARDJ" || $type == "MAGNET" || $type == "TEXTURE" || $type == "TURBULENCE" || $type == "VORTEX" || $type == "WIND"	0	PHYSICS_PT_field_falloff
+node	body	0		prop	falloff_type	FieldSettings.falloff_type	Shape	
+node	body	0		column	0
+node	body	1		prop	z_direction	FieldSettings.z_direction	-	
+node	body	1		prop	falloff_power	FieldSettings.falloff_power	Power	
+node	body	0		column	0
+node	body	1		row	1
+node	body	2		row	1
+node	body	3		prop	use_min_distance	FieldSettings.use_min_distance		
+node	body	3		row	1
+node	body	4		prop	distance_min	FieldSettings.distance_min		
+node	body	0		column	0
+node	body	1		row	1
+node	body	2		row	1
+node	body	3		prop	use_max_distance	FieldSettings.use_max_distance		
+node	body	3		row	1
+node	body	4		prop	distance_max	FieldSettings.distance_max		
+subpanel	Angular	4	$falloff_type == "CONE"	0	PHYSICS_PT_field_falloff_angular
+node	body	0		column	1
+node	body	1		column	0
+node	body	2		prop	radial_falloff	FieldSettings.radial_falloff	Power	
+node	body	1		column	0
+node	body	2		prop	use_radial_min	FieldSettings.use_radial_min	Use Min Angle	
+node	body	2		column	0
+node	body	3		prop	radial_min	FieldSettings.radial_min	Min Angle	
+node	body	1		column	0
+node	body	2		prop	use_radial_max	FieldSettings.use_radial_max	Use Max Angle	
+node	body	2		column	0
+node	body	3		prop	radial_max	FieldSettings.radial_max	Max Angle	
+subpanel	Radial	4	$falloff_type == "TUBE"	0	PHYSICS_PT_field_falloff_radial
+node	body	0		column	1
+node	body	1		column	0
+node	body	2		prop	radial_falloff	FieldSettings.radial_falloff	Power	
+node	body	1		column	0
+node	body	2		prop	use_radial_min	FieldSettings.use_radial_min	Use Minimum	
+node	body	2		column	0
+node	body	3		prop	radial_min	FieldSettings.radial_min	Min Distance	
+node	body	1		column	0
+node	body	2		prop	use_radial_max	FieldSettings.use_radial_max	Use Maximum	
+node	body	2		column	0
+node	body	3		prop	radial_max	FieldSettings.radial_max	Max Distance	
+physics	COLLISION
+subpanel	Collision	-1		0	PHYSICS_PT_collision
+node	body	0		column	0
+node	body	1		prop	absorption	CollisionSettings.absorption	Field Absorption	
+subpanel	Particle	0		0	PHYSICS_PT_collision_particle
+node	body	0		column	0
+node	body	1		column	0
+node	body	2		prop	permeability	CollisionSettings.permeability	-	slider
+node	body	2		prop	stickiness	CollisionSettings.stickiness	-	
+node	body	2		prop	use_particle_kill	CollisionSettings.use_particle_kill	-	
+node	body	1		column	0
+node	body	2		column	1
+node	body	3		prop	damping_factor	CollisionSettings.damping_factor	Damping	slider
+node	body	3		prop	damping_random	CollisionSettings.damping_random	Randomize	slider
+node	body	1		column	0
+node	body	2		column	1
+node	body	3		prop	friction_factor	CollisionSettings.friction_factor	Friction	slider
+node	body	3		prop	friction_random	CollisionSettings.friction_random	Randomize	slider
+subpanel	Softbody & Cloth	0		0	PHYSICS_PT_collision_softbody
+node	body	0		column	0
+node	body	1		column	0
+node	body	2		prop	damping	CollisionSettings.damping	Damping	slider
+node	body	1		column	0
+node	body	2		prop	thickness_outer	CollisionSettings.thickness_outer	Thickness Outer	slider
+node	body	1		column	0
+node	body	2		prop	thickness_inner	CollisionSettings.thickness_inner	Inner	slider
+node	body	1		column	0
+node	body	2		prop	cloth_friction	CollisionSettings.cloth_friction	-	
+node	body	1		column	0
+node	body	2		prop	use_culling	CollisionSettings.use_culling	-	
+node	body	1		column	0
+node	body	2		prop	use_normal	CollisionSettings.use_normal	-	
+physics	CLOTH
+subpanel	Cloth	-1		0	PHYSICS_PT_cloth
+node	header	0		operator	popover.CLOTH_PT_presets	Presets	PRESET	#748
+node	body	0		column	1
+node	body	1		column	0
+node	body	2		prop	settings.quality	ClothSettings.quality	Quality Steps	
+node	body	1		column	0
+node	body	2		prop	settings.time_scale	ClothSettings.time_scale	Speed Multiplier	
+subpanel	Physical Properties	0		0	PHYSICS_PT_cloth_physical_properties
+node	body	0		column	1
+node	body	1		column	0
+node	body	2		prop	settings.mass	ClothSettings.mass	Vertex Mass	
+node	body	1		column	0
+node	body	2		prop	settings.air_damping	ClothSettings.air_damping	Air Viscosity	
+node	body	1		column	0
+node	body	2		prop	settings.bending_model	ClothSettings.bending_model	-	
+subpanel	Stiffness	1		0	PHYSICS_PT_cloth_stiffness
+node	body	0		column	1
+node	body	1		column	0
+node	body	2		prop	settings.tension_stiffness	ClothSettings.tension_stiffness	Tension	
+node	body	1		column	0
+node	body	2		prop	settings.compression_stiffness	ClothSettings.compression_stiffness	Compression	
+node	body	1		column	0
+node	body	2		prop	settings.shear_stiffness	ClothSettings.shear_stiffness	Shear	
+node	body	1		column	0
+node	body	2		prop	settings.bending_stiffness	ClothSettings.bending_stiffness	Bending	
+subpanel	Damping	1		0	PHYSICS_PT_cloth_damping
+node	body	0		column	1
+node	body	1		column	0
+node	body	2		prop	settings.tension_damping	ClothSettings.tension_damping	Tension	
+node	body	1		column	0
+node	body	2		prop	settings.compression_damping	ClothSettings.compression_damping	Compression	
+node	body	1		column	0
+node	body	2		prop	settings.shear_damping	ClothSettings.shear_damping	Shear	
+node	body	1		column	0
+node	body	2		prop	settings.bending_damping	ClothSettings.bending_damping	Bending	
+subpanel	Internal Springs	1		0	PHYSICS_PT_cloth_internal_springs
+node	header	0		prop	settings.use_internal_springs	ClothSettings.use_internal_springs		
+node	body	0		column	1
+node	body	1		column	0
+node	body	2		prop	settings.internal_spring_max_length	ClothSettings.internal_spring_max_length	Max Spring Creation Length	
+node	body	1		column	0
+node	body	2		prop	settings.internal_spring_max_diversion	ClothSettings.internal_spring_max_diversion	Max Creation Diversion	
+node	body	1		column	0
+node	body	2		prop	settings.internal_spring_normal_check	ClothSettings.internal_spring_normal_check	Check Surface Normals	
+node	body	1		column	0
+node	body	2		prop	settings.internal_tension_stiffness	ClothSettings.internal_tension_stiffness	Tension	
+node	body	1		column	0
+node	body	2		prop	settings.internal_compression_stiffness	ClothSettings.internal_compression_stiffness	Compression	
+node	body	1		column	0
+node	body	2		prop	settings.vertex_group_intern	ClothSettings.vertex_group_intern	Vertex Group	
+node	body	1		column	0
+node	body	2		prop	settings.internal_tension_stiffness_max	ClothSettings.internal_tension_stiffness_max	Max Tension	
+node	body	1		column	0
+node	body	2		prop	settings.internal_compression_stiffness_max	ClothSettings.internal_compression_stiffness_max	Max Compression	
+subpanel	Pressure	1		0	PHYSICS_PT_cloth_pressure
+node	header	0		prop	settings.use_pressure	ClothSettings.use_pressure		
+node	body	0		column	1
+node	body	1		column	0
+node	body	2		prop	settings.uniform_pressure_force	ClothSettings.uniform_pressure_force	-	
+node	body	1		column	0
+node	body	2		prop	settings.use_pressure_volume	ClothSettings.use_pressure_volume	Custom Volume	
+node	body	1		column	0
+node	body	2		prop	settings.target_volume	ClothSettings.target_volume	-	
+node	body	1		column	0
+node	body	2		prop	settings.pressure_factor	ClothSettings.pressure_factor	-	
+node	body	1		column	0
+node	body	2		prop	settings.fluid_density	ClothSettings.fluid_density	-	
+node	body	1		column	0
+node	body	2		prop	settings.vertex_group_pressure	ClothSettings.vertex_group_pressure	Vertex Group	
+subpanel	Cache	0		1	PHYSICS_PT_cloth_cache
+node	body	0		row	0
+node	body	1		list	point_caches		1	
+node	body	1		column	1
+node	body	2		operator	ptcache.add		ADD	
+node	body	2		operator	ptcache.remove		REMOVE	
+node	body	0		column	1
+node	body	1		prop	point_cache.frame_start	PointCache.frame_start	Simulation Start	
+node	body	1		prop	point_cache.frame_end	PointCache.frame_end	-	
+node	body	0		column	1
+node	body	1		label	Options are disabled until the file is saved
+node	body	0		column	1
+node	body	1		column	1
+node	body	2		prop	point_cache.use_disk_cache	PointCache.use_disk_cache	-	
+node	body	2		column	0
+node	body	3		prop	point_cache.use_library_path	PointCache.use_library_path	Use Library Path	
+node	body	0		column	0
+node	body	1		column	0
+node	body	2		operator	ptcache.bake	Bake		
+node	body	2		row	0
+node	body	3		operator	ptcache.bake_to_frame	Calculate to Frame		
+node	body	2		column	0
+node	body	3		operator	ptcache.bake_from_cache	Current Cache to Bake		
+node	body	1		column	0
+node	body	2		operator	ptcache.bake_all	Bake All Physics		
+node	body	2		operator	ptcache.free_bake_all	Delete All Bakes		
+node	body	2		operator	ptcache.bake_all_to_frame	Update All to Frame		
+subpanel	Shape	0		1	PHYSICS_PT_cloth_shape
+node	body	0		column	1
+node	body	1		column	1
+node	body	2		prop	settings.vertex_group_mass	ClothSettings.vertex_group_mass	Pin Group	
+node	body	2		column	1
+node	body	3		prop	settings.pin_stiffness	ClothSettings.pin_stiffness	Stiffness	
+node	body	2		separator
+node	body	1		column	1
+node	body	2		prop	settings.use_sewing_springs	ClothSettings.use_sewing_springs	Sewing	
+node	body	2		column	1
+node	body	3		prop	settings.sewing_force_max	ClothSettings.sewing_force_max	Max Sewing Force	
+node	body	2		separator
+node	body	1		column	0
+node	body	2		prop	settings.shrink_min	ClothSettings.shrink_min	Shrinking Factor	
+node	body	1		column	0
+node	body	2		prop	settings.use_dynamic_mesh	ClothSettings.use_dynamic_mesh	Dynamic Mesh	
+node	body	0		active	!$settings.use_dynamic_mesh
+node	body	1		active	!PointCache.is_baked
+node	body	2	ID.shape_keys	prop	settings.rest_shape_key	ClothSettings.rest_shape_key	Rest Shape Key	
+subpanel	Collisions	0		1	PHYSICS_PT_cloth_collision
+node	body	0		column	1
+node	body	1		column	0
+node	body	2		prop	collision_settings.collision_quality	ClothCollisionSettings.collision_quality	Quality	
+subpanel	Object Collisions	8		0	PHYSICS_PT_cloth_object_collision
+node	header	0		prop	collision_settings.use_collision	ClothCollisionSettings.use_collision		
+node	body	0		column	1
+node	body	1		column	0
+node	body	2		prop	collision_settings.distance_min	ClothCollisionSettings.distance_min	Distance	slider
+node	body	1		column	0
+node	body	2		prop	collision_settings.impulse_clamp	ClothCollisionSettings.impulse_clamp	-	
+node	body	1		column	0
+node	body	2		prop	collision_settings.vertex_group_object_collisions	ClothCollisionSettings.vertex_group_object_collisions	Vertex Group	
+node	body	1		column	0
+node	body	2		prop	collision_settings.collection	ClothCollisionSettings.collection	-	
+subpanel	Self Collisions	8		0	PHYSICS_PT_cloth_self_collision
+node	header	0		prop	collision_settings.use_self_collision	ClothCollisionSettings.use_self_collision		
+node	body	0		column	1
+node	body	1		column	0
+node	body	2		prop	collision_settings.self_friction	ClothCollisionSettings.self_friction	Friction	
+node	body	1		column	0
+node	body	2		prop	collision_settings.self_distance_min	ClothCollisionSettings.self_distance_min	Distance	slider
+node	body	1		column	0
+node	body	2		prop	collision_settings.self_impulse_clamp	ClothCollisionSettings.self_impulse_clamp	-	
+node	body	1		column	0
+node	body	2		prop	collision_settings.vertex_group_self_collisions	ClothCollisionSettings.vertex_group_self_collisions	Vertex Group	
+subpanel	Property Weights	0		1	PHYSICS_PT_cloth_property_weights
+node	body	0		column	1
+node	body	1		column	0
+node	body	2		prop	settings.vertex_group_structural_stiffness	ClothSettings.vertex_group_structural_stiffness	Structural Group	
+node	body	2		prop	settings.tension_stiffness_max	ClothSettings.tension_stiffness_max	Max Tension	
+node	body	2		prop	settings.compression_stiffness_max	ClothSettings.compression_stiffness_max	Max Compression	
+node	body	2		separator
+node	body	1		column	0
+node	body	2		prop	settings.vertex_group_shear_stiffness	ClothSettings.vertex_group_shear_stiffness	Shear Group	
+node	body	2		prop	settings.shear_stiffness_max	ClothSettings.shear_stiffness_max	Max Shearing	
+node	body	2		separator
+node	body	1		column	0
+node	body	2		prop	settings.vertex_group_bending	ClothSettings.vertex_group_bending	Bending Group	
+node	body	2		prop	settings.bending_stiffness_max	ClothSettings.bending_stiffness_max	Max Bending	
+node	body	2		separator
+node	body	1		column	0
+node	body	2		prop	settings.vertex_group_shrink	ClothSettings.vertex_group_shrink	Shrinking Group	
+node	body	2		prop	settings.shrink_max	ClothSettings.shrink_max	Max Shrinking	
+subpanel	Field Weights	0		1	PHYSICS_PT_cloth_field_weights
+node	body	0		prop	settings.effector_weights.collection	EffectorWeights.collection	-	
+node	body	0		column	1
+node	body	1		column	0
+node	body	2		prop	settings.effector_weights.gravity	EffectorWeights.gravity	-	slider
+node	body	2		prop	settings.effector_weights.all	EffectorWeights.all	-	slider
+node	body	2		prop	settings.effector_weights.force	EffectorWeights.force	-	slider
+node	body	2		prop	settings.effector_weights.vortex	EffectorWeights.vortex	-	slider
+node	body	1		column	0
+node	body	2		prop	settings.effector_weights.magnetic	EffectorWeights.magnetic	-	slider
+node	body	2		prop	settings.effector_weights.harmonic	EffectorWeights.harmonic	-	slider
+node	body	2		prop	settings.effector_weights.charge	EffectorWeights.charge	-	slider
+node	body	2		prop	settings.effector_weights.lennardjones	EffectorWeights.lennardjones	-	slider
+node	body	1		column	0
+node	body	2		prop	settings.effector_weights.wind	EffectorWeights.wind	-	slider
+node	body	2		prop	settings.effector_weights.curve_guide	EffectorWeights.curve_guide	-	slider
+node	body	2		prop	settings.effector_weights.texture	EffectorWeights.texture	-	slider
+node	body	2		prop	settings.effector_weights.smokeflow	EffectorWeights.smokeflow	-	slider
+node	body	1		column	0
+node	body	2		prop	settings.effector_weights.turbulence	EffectorWeights.turbulence	-	slider
+node	body	2		prop	settings.effector_weights.drag	EffectorWeights.drag	-	slider
+node	body	2		prop	settings.effector_weights.boid	EffectorWeights.boid	-	slider
+physics	SOFT_BODY
+subpanel	Soft Body	-1		0	PHYSICS_PT_softbody
+node	body	0		prop	settings.collision_collection	SoftBodySettings.collision_collection	-	
+subpanel	Object	0		1	PHYSICS_PT_softbody_object
+node	body	0		column	1
+node	body	1		column	0
+node	body	2		prop	settings.friction	SoftBodySettings.friction	-	
+node	body	2		separator
+node	body	1		column	0
+node	body	2		prop	settings.mass	SoftBodySettings.mass	-	
+node	body	2		prop	settings.vertex_group_mass	SoftBodySettings.vertex_group_mass	Control Point	
+subpanel	Simulation	0		1	PHYSICS_PT_softbody_simulation
+node	body	0		prop	settings.speed	SoftBodySettings.speed	-	
+subpanel	Cache	0		1	PHYSICS_PT_softbody_cache
+node	body	0		row	0
+node	body	1		list	point_caches		1	
+node	body	1		column	1
+node	body	2		operator	ptcache.add		ADD	
+node	body	2		operator	ptcache.remove		REMOVE	
+node	body	0		column	1
+node	body	1		prop	point_cache.frame_start	PointCache.frame_start	Simulation Start	
+node	body	1		prop	point_cache.frame_end	PointCache.frame_end	-	
+node	body	1		prop	point_cache.frame_step	PointCache.frame_step	-	
+node	body	0		column	1
+node	body	1		label	Options are disabled until the file is saved
+node	body	0		column	1
+node	body	1		column	1
+node	body	2		prop	point_cache.use_disk_cache	PointCache.use_disk_cache	-	
+node	body	2		column	0
+node	body	3		prop	point_cache.use_library_path	PointCache.use_library_path	Use Library Path	
+node	body	0		column	0
+node	body	1		column	0
+node	body	2		operator	ptcache.bake	Bake		
+node	body	2		row	0
+node	body	3		operator	ptcache.bake_to_frame	Calculate to Frame		
+node	body	2		column	0
+node	body	3		operator	ptcache.bake_from_cache	Current Cache to Bake		
+node	body	1		column	0
+node	body	2		operator	ptcache.bake_all	Bake All Physics		
+node	body	2		operator	ptcache.free_bake_all	Delete All Bakes		
+node	body	2		operator	ptcache.bake_all_to_frame	Update All to Frame		
+subpanel	Goal	0		1	PHYSICS_PT_softbody_goal
+node	header	0		prop	settings.use_goal	SoftBodySettings.use_goal		
+node	body	0		prop	settings.vertex_group_goal	SoftBodySettings.vertex_group_goal	Vertex Group	
+subpanel	Settings	4		1	PHYSICS_PT_softbody_goal_settings
+node	body	0		column	1
+node	body	1		column	0
+node	body	2		prop	settings.goal_spring	SoftBodySettings.goal_spring	Stiffness	
+node	body	1		column	0
+node	body	2		prop	settings.goal_friction	SoftBodySettings.goal_friction	Damping	
+subpanel	Strengths	4		1	PHYSICS_PT_softbody_goal_strengths
+node	body	0		column	1
+node	body	1		column	0
+node	body	2		prop	settings.goal_default	SoftBodySettings.goal_default	Default	
+node	body	2		separator
+node	body	1		column	1
+node	body	2		prop	settings.goal_min	SoftBodySettings.goal_min	Min	
+node	body	2		prop	settings.goal_max	SoftBodySettings.goal_max	Max	
+subpanel	Edges	0		1	PHYSICS_PT_softbody_edge
+node	header	0		prop	settings.use_edges	SoftBodySettings.use_edges		
+node	body	0		column	1
+node	body	1		column	0
+node	body	2		prop	settings.vertex_group_spring	SoftBodySettings.vertex_group_spring	Springs	
+node	body	2		separator
+node	body	2		prop	settings.pull	SoftBodySettings.pull	-	
+node	body	2		prop	settings.push	SoftBodySettings.push	-	
+node	body	2		separator
+node	body	1		column	0
+node	body	2		prop	settings.damping	SoftBodySettings.damping	-	
+node	body	2		prop	settings.plastic	SoftBodySettings.plastic	-	
+node	body	2		prop	settings.bend	SoftBodySettings.bend	-	
+node	body	2		separator
+node	body	1		column	0
+node	body	2		prop	settings.spring_length	SoftBodySettings.spring_length	Length	
+node	body	2		separator
+node	body	1		column	1
+node	body	2		prop	settings.use_edge_collision	SoftBodySettings.use_edge_collision	Edge	
+node	body	2		prop	settings.use_face_collision	SoftBodySettings.use_face_collision	Face	
+subpanel	Aerodynamics	7		1	PHYSICS_PT_softbody_edge_aerodynamics
+node	body	0		column	1
+node	body	1		column	0
+node	body	2		prop	settings.aerodynamics_type	SoftBodySettings.aerodynamics_type	Type	
+node	body	1		column	0
+node	body	2		prop	settings.aero	SoftBodySettings.aero	Factor	
+subpanel	Stiffness	7		1	PHYSICS_PT_softbody_edge_stiffness
+node	header	0		prop	settings.use_stiff_quads	SoftBodySettings.use_stiff_quads		
+node	body	0		prop	settings.shear	SoftBodySettings.shear	-	
+subpanel	Self Collision	0		1	PHYSICS_PT_softbody_collision
+node	header	0		prop	settings.use_self_collision	SoftBodySettings.use_self_collision		
+node	body	0		prop	settings.collision_type	SoftBodySettings.collision_type	Calculation Type	
+node	body	0		separator
+node	body	0		column	1
+node	body	1		column	0
+node	body	2		prop	settings.ball_size	SoftBodySettings.ball_size	Ball Size	
+node	body	1		column	0
+node	body	2		prop	settings.ball_stiff	SoftBodySettings.ball_stiff	Stiffness	
+node	body	2		prop	settings.ball_damp	SoftBodySettings.ball_damp	Dampening	
+subpanel	Solver	0		1	PHYSICS_PT_softbody_solver
+node	body	0		column	1
+node	body	1		column	1
+node	body	2		prop	settings.step_min	SoftBodySettings.step_min	Step Size Min	
+node	body	2		prop	settings.step_max	SoftBodySettings.step_max	Max	
+node	body	1		column	0
+node	body	2		prop	settings.use_auto_step	SoftBodySettings.use_auto_step	Auto-Step	
+node	body	2		prop	settings.error_threshold	SoftBodySettings.error_threshold	-	
+subpanel	Diagnostics	11		1	PHYSICS_PT_softbody_solver_diagnostics
+node	body	0		prop	settings.use_diagnose	SoftBodySettings.use_diagnose	-	
+node	body	0		prop	settings.use_estimate_matrix	SoftBodySettings.use_estimate_matrix	-	
+subpanel	Helpers	11		1	PHYSICS_PT_softbody_solver_helpers
+node	body	0		column	1
+node	body	1		column	0
+node	body	2		prop	settings.choke	SoftBodySettings.choke	-	
+node	body	1		column	0
+node	body	2		prop	settings.fuzzy	SoftBodySettings.fuzzy	-	
+subpanel	Field Weights	0		1	PHYSICS_PT_softbody_field_weights
+node	body	0		prop	settings.effector_weights.collection	EffectorWeights.collection	-	
+node	body	0		column	1
+node	body	1		column	0
+node	body	2		prop	settings.effector_weights.gravity	EffectorWeights.gravity	-	slider
+node	body	2		prop	settings.effector_weights.all	EffectorWeights.all	-	slider
+node	body	2		prop	settings.effector_weights.force	EffectorWeights.force	-	slider
+node	body	2		prop	settings.effector_weights.vortex	EffectorWeights.vortex	-	slider
+node	body	1		column	0
+node	body	2		prop	settings.effector_weights.magnetic	EffectorWeights.magnetic	-	slider
+node	body	2		prop	settings.effector_weights.harmonic	EffectorWeights.harmonic	-	slider
+node	body	2		prop	settings.effector_weights.charge	EffectorWeights.charge	-	slider
+node	body	2		prop	settings.effector_weights.lennardjones	EffectorWeights.lennardjones	-	slider
+node	body	1		column	0
+node	body	2		prop	settings.effector_weights.wind	EffectorWeights.wind	-	slider
+node	body	2		prop	settings.effector_weights.curve_guide	EffectorWeights.curve_guide	-	slider
+node	body	2		prop	settings.effector_weights.texture	EffectorWeights.texture	-	slider
+node	body	2		prop	settings.effector_weights.smokeflow	EffectorWeights.smokeflow	-	slider
+node	body	1		column	0
+node	body	2		prop	settings.effector_weights.turbulence	EffectorWeights.turbulence	-	slider
+node	body	2		prop	settings.effector_weights.drag	EffectorWeights.drag	-	slider
+node	body	2		prop	settings.effector_weights.boid	EffectorWeights.boid	-	slider
+physics	RIGID_BODY
+subpanel	Rigid Body	-1		0	PHYSICS_PT_rigid_body
+node	body	0		prop	type	RigidBodyObject.type	Type	
+subpanel	Settings	0		0	PHYSICS_PT_rigid_body_settings
+node	body	0		column	0
+node	body	1	$type == "ACTIVE"	prop	mass	RigidBodyObject.mass	-	
+node	body	1	$type == "ACTIVE"	prop	enabled	RigidBodyObject.enabled	Dynamic	
+node	body	1		prop	kinematic	RigidBodyObject.kinematic	Animated	
+subpanel	Collisions	0		0	PHYSICS_PT_rigid_body_collisions
+node	body	0		prop	collision_shape	RigidBodyObject.collision_shape	Shape	
+node	body	0		prop	mesh_source	RigidBodyObject.mesh_source	Source	
+node	body	0	$collision_shape == "MESH" && $mesh_source == "DEFORM"	prop	use_deform	RigidBodyObject.use_deform	Deforming	
+subpanel	Surface Response	2		1	PHYSICS_PT_rigid_body_collisions_surface
+node	body	0		column	1
+node	body	1		column	0
+node	body	2		prop	friction	RigidBodyObject.friction	-	
+node	body	1		column	0
+node	body	2		prop	restitution	RigidBodyObject.restitution	Bounciness	
+subpanel	Sensitivity	2		1	PHYSICS_PT_rigid_body_collisions_sensitivity
+node	body	0		column	1
+node	body	1		column	0
+node	body	2		prop	use_margin	RigidBodyObject.use_margin	-	
+node	body	1		column	0
+node	body	2		prop	collision_margin	RigidBodyObject.collision_margin	Margin	
+subpanel	Collections	2		1	PHYSICS_PT_rigid_body_collisions_collections
+node	body	0		prop	collision_collections	RigidBodyObject.collision_collections		
+subpanel	Dynamics	0	$type == "ACTIVE"	1	PHYSICS_PT_rigid_body_dynamics
+node	body	0		column	1
+node	body	1		column	0
+node	body	2		prop	linear_damping	RigidBodyObject.linear_damping	Damping Translation	
+node	body	1		column	0
+node	body	2		prop	angular_damping	RigidBodyObject.angular_damping	Rotation	
+subpanel	Deactivation	6	$type == "ACTIVE"	1	PHYSICS_PT_rigid_body_dynamics_deactivation
+node	header	0		prop	use_deactivation	RigidBodyObject.use_deactivation		
+node	body	0		column	1
+node	body	1		column	0
+node	body	2		prop	use_start_deactivated	RigidBodyObject.use_start_deactivated	-	
+node	body	1		column	0
+node	body	2		prop	deactivate_linear_velocity	RigidBodyObject.deactivate_linear_velocity	Velocity Linear	
+node	body	2		prop	deactivate_angular_velocity	RigidBodyObject.deactivate_angular_velocity	Angular	
+physics	RIGID_BODY_CONSTRAINT
+subpanel	Rigid Body Constraint	-1		0	PHYSICS_PT_rigid_body_constraint
+node	body	0		prop	type	RigidBodyConstraint.type	-	
+subpanel	Settings	0		0	PHYSICS_PT_rigid_body_constraint_settings
+node	body	0		column	1
+node	body	1		column	0
+node	body	2		prop	enabled	RigidBodyConstraint.enabled	-	
+node	body	2		prop	disable_collisions	RigidBodyConstraint.disable_collisions	-	
+node	body	1	$type == "FIXED" || $type == "POINT" || $type == "HINGE" || $type == "SLIDER" || $type == "PISTON" || $type == "GENERIC" || $type == "GENERIC_SPRING"	column	0
+node	body	2	$type == "FIXED" || $type == "POINT" || $type == "HINGE" || $type == "SLIDER" || $type == "PISTON" || $type == "GENERIC" || $type == "GENERIC_SPRING"	prop	use_breaking	RigidBodyConstraint.use_breaking	-	
+node	body	2	$type == "FIXED" || $type == "POINT" || $type == "HINGE" || $type == "SLIDER" || $type == "PISTON" || $type == "GENERIC" || $type == "GENERIC_SPRING"	column	0
+node	body	3	$type == "FIXED" || $type == "POINT" || $type == "HINGE" || $type == "SLIDER" || $type == "PISTON" || $type == "GENERIC" || $type == "GENERIC_SPRING"	prop	breaking_threshold	RigidBodyConstraint.breaking_threshold	Threshold	
+subpanel	Limits	0	$type == "HINGE" || $type == "SLIDER" || $type == "PISTON" || $type == "GENERIC" || $type == "GENERIC_SPRING"	0	PHYSICS_PT_rigid_body_constraint_limits
+subpanel	Angular	2	$type == "HINGE" || $type == "PISTON" || $type == "GENERIC" || $type == "GENERIC_SPRING"	0	PHYSICS_PT_rigid_body_constraint_limits_angular
+node	body	0		column	1
+node	body	1		column	0
+node	body	2	$type == "HINGE"	prop	use_limit_ang_z	RigidBodyConstraint.use_limit_ang_z	-	
+node	body	2	$type == "PISTON" || $type == "GENERIC" || $type == "GENERIC_SPRING"	prop	use_limit_ang_x	RigidBodyConstraint.use_limit_ang_x	-	
+node	body	2		column	1
+node	body	3	$type == "HINGE"	prop	limit_ang_z_lower	RigidBodyConstraint.limit_ang_z_lower	Z Lower	
+node	body	3	$type == "HINGE"	prop	limit_ang_z_upper	RigidBodyConstraint.limit_ang_z_upper	Upper	
+node	body	3	$type == "PISTON" || $type == "GENERIC" || $type == "GENERIC_SPRING"	prop	limit_ang_x_lower	RigidBodyConstraint.limit_ang_x_lower	X Lower	
+node	body	3	$type == "PISTON" || $type == "GENERIC" || $type == "GENERIC_SPRING"	prop	limit_ang_x_upper	RigidBodyConstraint.limit_ang_x_upper	Upper	
+node	body	1	$type == "GENERIC" || $type == "GENERIC_SPRING"	column	0
+node	body	2	$type == "GENERIC" || $type == "GENERIC_SPRING"	prop	use_limit_ang_y	RigidBodyConstraint.use_limit_ang_y	-	
+node	body	2	$type == "GENERIC" || $type == "GENERIC_SPRING"	column	1
+node	body	3	$type == "GENERIC" || $type == "GENERIC_SPRING"	prop	limit_ang_y_lower	RigidBodyConstraint.limit_ang_y_lower	Y Lower	
+node	body	3	$type == "GENERIC" || $type == "GENERIC_SPRING"	prop	limit_ang_y_upper	RigidBodyConstraint.limit_ang_y_upper	Upper	
+node	body	1	$type == "GENERIC" || $type == "GENERIC_SPRING"	column	0
+node	body	2	$type == "GENERIC" || $type == "GENERIC_SPRING"	prop	use_limit_ang_z	RigidBodyConstraint.use_limit_ang_z	-	
+node	body	2	$type == "GENERIC" || $type == "GENERIC_SPRING"	column	1
+node	body	3	$type == "GENERIC" || $type == "GENERIC_SPRING"	prop	limit_ang_z_lower	RigidBodyConstraint.limit_ang_z_lower	Z Lower	
+node	body	3	$type == "GENERIC" || $type == "GENERIC_SPRING"	prop	limit_ang_z_upper	RigidBodyConstraint.limit_ang_z_upper	Upper	
+subpanel	Linear	2	$type == "SLIDER" || $type == "PISTON" || $type == "GENERIC" || $type == "GENERIC_SPRING"	0	PHYSICS_PT_rigid_body_constraint_limits_linear
+node	body	0		column	1
+node	body	1		column	0
+node	body	2		prop	use_limit_lin_x	RigidBodyConstraint.use_limit_lin_x	-	
+node	body	2		column	1
+node	body	3		prop	limit_lin_x_lower	RigidBodyConstraint.limit_lin_x_lower	X Lower	
+node	body	3		prop	limit_lin_x_upper	RigidBodyConstraint.limit_lin_x_upper	Upper	
+node	body	1	$type == "GENERIC" || $type == "GENERIC_SPRING"	column	0
+node	body	2	$type == "GENERIC" || $type == "GENERIC_SPRING"	prop	use_limit_lin_y	RigidBodyConstraint.use_limit_lin_y	-	
+node	body	2	$type == "GENERIC" || $type == "GENERIC_SPRING"	column	1
+node	body	3	$type == "GENERIC" || $type == "GENERIC_SPRING"	prop	limit_lin_y_lower	RigidBodyConstraint.limit_lin_y_lower	Y Lower	
+node	body	3	$type == "GENERIC" || $type == "GENERIC_SPRING"	prop	limit_lin_y_upper	RigidBodyConstraint.limit_lin_y_upper	Upper	
+node	body	1	$type == "GENERIC" || $type == "GENERIC_SPRING"	column	0
+node	body	2	$type == "GENERIC" || $type == "GENERIC_SPRING"	prop	use_limit_lin_z	RigidBodyConstraint.use_limit_lin_z	-	
+node	body	2	$type == "GENERIC" || $type == "GENERIC_SPRING"	column	1
+node	body	3	$type == "GENERIC" || $type == "GENERIC_SPRING"	prop	limit_lin_z_lower	RigidBodyConstraint.limit_lin_z_lower	Z Lower	
+node	body	3	$type == "GENERIC" || $type == "GENERIC_SPRING"	prop	limit_lin_z_upper	RigidBodyConstraint.limit_lin_z_upper	Upper	
+subpanel	Motor	0	$type == "MOTOR"	0	PHYSICS_PT_rigid_body_constraint_motor
+subpanel	Angular	5	$type == "MOTOR"	0	PHYSICS_PT_rigid_body_constraint_motor_angular
+node	header	0		row	0
+node	header	1		prop	use_motor_ang	RigidBodyConstraint.use_motor_ang		
+node	body	0		column	1
+node	body	1		column	1
+node	body	2		prop	motor_ang_target_velocity	RigidBodyConstraint.motor_ang_target_velocity	Target Velocity	
+node	body	1		column	1
+node	body	2		prop	motor_ang_max_impulse	RigidBodyConstraint.motor_ang_max_impulse	Max Impulse	
+subpanel	Linear	5	$type == "MOTOR"	0	PHYSICS_PT_rigid_body_constraint_motor_linear
+node	header	0		row	0
+node	header	1		prop	use_motor_lin	RigidBodyConstraint.use_motor_lin		
+node	body	0		column	1
+node	body	1		column	1
+node	body	2		prop	motor_lin_target_velocity	RigidBodyConstraint.motor_lin_target_velocity	Target Velocity	
+node	body	1		column	1
+node	body	2		prop	motor_lin_max_impulse	RigidBodyConstraint.motor_lin_max_impulse	Max Impulse	
+subpanel	Objects	0		0	PHYSICS_PT_rigid_body_constraint_objects
+node	body	0		prop	object1	RigidBodyConstraint.object1	First	
+node	body	0		prop	object2	RigidBodyConstraint.object2	Second	
+subpanel	Override Iterations	0		0	PHYSICS_PT_rigid_body_constraint_override_iterations
+node	header	0		row	0
+node	header	1		prop	use_override_solver_iterations	RigidBodyConstraint.use_override_solver_iterations		
+node	body	0		prop	solver_iterations	RigidBodyConstraint.solver_iterations	Iterations	
+subpanel	Springs	0	$type == "GENERIC_SPRING"	0	PHYSICS_PT_rigid_body_constraint_springs
+node	body	0		prop	spring_type	RigidBodyConstraint.spring_type	Type	
+subpanel	Angular	10	$type == "GENERIC_SPRING"	0	PHYSICS_PT_rigid_body_constraint_springs_angular
+node	body	0		column	1
+node	body	1		column	0
+node	body	2		prop	use_spring_ang_x	RigidBodyConstraint.use_spring_ang_x	X Angle	
+node	body	2		column	1
+node	body	3		prop	spring_stiffness_ang_x	RigidBodyConstraint.spring_stiffness_ang_x	X Stiffness	
+node	body	3		prop	spring_damping_ang_x	RigidBodyConstraint.spring_damping_ang_x	Damping	
+node	body	1		column	0
+node	body	2		prop	use_spring_ang_y	RigidBodyConstraint.use_spring_ang_y	Y Angle	
+node	body	2		column	1
+node	body	3		prop	spring_stiffness_ang_y	RigidBodyConstraint.spring_stiffness_ang_y	Y Stiffness	
+node	body	3		prop	spring_damping_ang_y	RigidBodyConstraint.spring_damping_ang_y	Damping	
+node	body	1		column	0
+node	body	2		prop	use_spring_ang_z	RigidBodyConstraint.use_spring_ang_z	Z Angle	
+node	body	2		column	1
+node	body	3		prop	spring_stiffness_ang_z	RigidBodyConstraint.spring_stiffness_ang_z	Z Stiffness	
+node	body	3		prop	spring_damping_ang_z	RigidBodyConstraint.spring_damping_ang_z	Damping	
+subpanel	Linear	10	$type == "GENERIC_SPRING"	0	PHYSICS_PT_rigid_body_constraint_springs_linear
+node	body	0		column	1
+node	body	1		column	0
+node	body	2		prop	use_spring_x	RigidBodyConstraint.use_spring_x	X Axis	
+node	body	2		column	1
+node	body	3		prop	spring_stiffness_x	RigidBodyConstraint.spring_stiffness_x	X Stiffness	
+node	body	3		prop	spring_damping_x	RigidBodyConstraint.spring_damping_x	Damping	
+node	body	1		column	0
+node	body	2		prop	use_spring_y	RigidBodyConstraint.use_spring_y	Y Axis	
+node	body	2		column	1
+node	body	3		prop	spring_stiffness_y	RigidBodyConstraint.spring_stiffness_y	Stiffness	
+node	body	3		prop	spring_damping_y	RigidBodyConstraint.spring_damping_y	Damping	
+node	body	1		column	0
+node	body	2		prop	use_spring_z	RigidBodyConstraint.use_spring_z	Z Axis	
+node	body	2		column	1
+node	body	3		prop	spring_stiffness_z	RigidBodyConstraint.spring_stiffness_z	Stiffness	
+node	body	3		prop	spring_damping_z	RigidBodyConstraint.spring_damping_z	Damping	
+physics	GEOMETRY_NODES
+subpanel	Simulation Nodes	-1		1	PHYSICS_PT_geometry_nodes
+node	body	0		operator	object.simulation_nodes_cache_calculate_to_frame	Calculate to Frame		
+node	body	0		row	1
+node	body	1		operator	object.simulation_nodes_cache_bake	Bake		
+node	body	1		operator	object.simulation_nodes_cache_delete		TRASH	
+node	body	0		objprop	use_simulation_cache	Object.use_simulation_cache	Cache	

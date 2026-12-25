@@ -1,0 +1,150 @@
+operation	gap	detail
+geometry.color_attribute_add	default not converted	data_type: melyth_foundation::mesh::AttributeType <- data_type
+geometry.color_attribute_add	property not taken	data_type
+geometry.color_attribute_convert	default not converted	data_type: melyth_foundation::mesh::AttributeType <- data_type
+node.add_closure_zone	no Melyth action	use_transform,offset
+node.add_collection	no Melyth action	name,session_uid
+node.add_color	no Melyth action	color,gamma,has_alpha
+node.add_empty_group	property not taken	use_transform
+node.add_foreach_geometry_element_zone	no Melyth action	use_transform,offset
+node.add_image	property not taken	filepath
+node.add_image	property not taken	directory
+node.add_image	property not taken	relative_path
+node.add_mask	no Melyth action	name,session_uid
+node.add_material	no Melyth action	name,session_uid
+node.add_node	property not taken	use_transform
+node.add_node	property not taken	type
+node.add_object	no Melyth action	name,session_uid
+node.add_repeat_zone	no Melyth action	use_transform,offset
+node.add_reroute	no Melyth action	cursor
+node.add_simulation_zone	no Melyth action	use_transform,offset
+node.add_typed_bundle	property not taken	use_transform
+node.add_zone	property not taken	use_transform
+node.add_zone	property not taken	offset
+node.add_zone	property not taken	input_node_type
+node.add_zone	property not taken	output_node_type
+node.backimage_fit	no Melyth action	
+node.backimage_move	no Melyth action	
+node.backimage_sample	no Melyth action	
+node.backimage_zoom	no Melyth action	factor,use_mouse_pos
+node.bake_node_item_add	no Melyth action	node_identifier,show_dialog,init_from_active,socket_type,item_name
+node.bake_node_item_move	no Melyth action	direction,node_identifier
+node.bake_node_item_remove	no Melyth action	node_identifier
+node.capture_attribute_item_add	no Melyth action	node_identifier,show_dialog,init_from_active,socket_type,item_name
+node.capture_attribute_item_move	no Melyth action	direction,node_identifier
+node.capture_attribute_item_remove	no Melyth action	node_identifier
+node.closure_input_item_add	no Melyth action	node_identifier,show_dialog,init_from_active,socket_type,item_name
+node.closure_input_item_move	no Melyth action	direction,node_identifier
+node.closure_input_item_remove	no Melyth action	node_identifier
+node.closure_output_item_add	no Melyth action	node_identifier,show_dialog,init_from_active,socket_type,item_name
+node.closure_output_item_move	no Melyth action	direction,node_identifier
+node.closure_output_item_remove	no Melyth action	node_identifier
+node.closure_to_list_item_add	no Melyth action	node_identifier,show_dialog,init_from_active,socket_type,item_name
+node.closure_to_list_item_move	no Melyth action	direction,node_identifier
+node.closure_to_list_item_remove	no Melyth action	node_identifier
+node.collapse_hide_unused_toggle	no Melyth action	
+node.combine_bundle_item_add	no Melyth action	node_identifier,show_dialog,init_from_active,socket_type,item_name
+node.combine_bundle_item_move	no Melyth action	direction,node_identifier
+node.combine_bundle_item_remove	no Melyth action	node_identifier
+node.default_group_width_set	no Melyth action	
+node.delete_copy_reconnect	no Melyth action	
+node.detach_translate_attach	no Melyth action	
+node.duplicate_move	no Melyth action	
+node.duplicate_move_keep_inputs	no Melyth action	
+node.duplicate_move_linked	no Melyth action	
+node.enum_definition_item_add	no Melyth action	node_identifier,show_dialog,init_from_active,item_name
+node.enum_definition_item_move	no Melyth action	direction,node_identifier
+node.enum_definition_item_remove	no Melyth action	node_identifier
+node.evaluate_closure_input_item_add	no Melyth action	node_identifier,show_dialog,init_from_active,socket_type,item_name
+node.evaluate_closure_input_item_move	no Melyth action	direction,node_identifier
+node.evaluate_closure_input_item_remove	no Melyth action	node_identifier
+node.evaluate_closure_output_item_add	no Melyth action	node_identifier,show_dialog,init_from_active,socket_type,item_name
+node.evaluate_closure_output_item_move	no Melyth action	direction,node_identifier
+node.evaluate_closure_output_item_remove	no Melyth action	node_identifier
+node.field_to_grid_item_add	no Melyth action	node_identifier,show_dialog,init_from_active,socket_type,item_name
+node.field_to_grid_item_move	no Melyth action	direction,node_identifier
+node.field_to_grid_item_remove	no Melyth action	node_identifier
+node.field_to_list_item_add	no Melyth action	node_identifier,show_dialog,init_from_active,socket_type,item_name
+node.field_to_list_item_move	no Melyth action	direction,node_identifier
+node.field_to_list_item_remove	no Melyth action	node_identifier
+node.file_output_item_add	no Melyth action	node_identifier,show_dialog,init_from_active,socket_type,item_name
+node.file_output_item_move	no Melyth action	direction,node_identifier
+node.file_output_item_remove	no Melyth action	node_identifier
+node.foreach_geometry_element_zone_generation_item_add	no Melyth action	node_identifier,show_dialog,init_from_active,socket_type,item_name
+node.foreach_geometry_element_zone_generation_item_move	no Melyth action	direction,node_identifier
+node.foreach_geometry_element_zone_generation_item_remove	no Melyth action	node_identifier
+node.foreach_geometry_element_zone_input_item_add	no Melyth action	node_identifier,show_dialog,init_from_active,socket_type,item_name
+node.foreach_geometry_element_zone_input_item_move	no Melyth action	direction,node_identifier
+node.foreach_geometry_element_zone_input_item_remove	no Melyth action	node_identifier
+node.foreach_geometry_element_zone_main_item_add	no Melyth action	node_identifier,show_dialog,init_from_active,socket_type,item_name
+node.foreach_geometry_element_zone_main_item_move	no Melyth action	direction,node_identifier
+node.foreach_geometry_element_zone_main_item_remove	no Melyth action	node_identifier
+node.format_string_item_add	no Melyth action	node_identifier,show_dialog,init_from_active,socket_type,item_name
+node.format_string_item_move	no Melyth action	direction,node_identifier
+node.format_string_item_remove	no Melyth action	node_identifier
+node.geometry_nodes_viewer_item_add	no Melyth action	node_identifier,show_dialog,init_from_active,socket_type,item_name
+node.geometry_nodes_viewer_item_move	no Melyth action	direction,node_identifier
+node.geometry_nodes_viewer_item_remove	no Melyth action	node_identifier
+node.group_edit	no Melyth action	exit
+node.group_enter_exit	no Melyth action	
+node.group_separate	property not taken	type
+node.index_switch_item_add	no Melyth action	node_identifier,show_dialog,init_from_active
+node.index_switch_item_move	no Melyth action	direction,node_identifier
+node.index_switch_item_remove	no Melyth action	index
+node.interface_item_new	property not taken	item_type
+node.join_named	no Melyth action	
+node.join_nodes	no Melyth action	
+node.link	property not taken	detach
+node.link	property not taken	drag_start
+node.link	property not taken	inside_padding
+node.link	property not taken	outside_padding
+node.link	property not taken	speed_ramp
+node.link	property not taken	max_speed
+node.link	property not taken	delay
+node.link	property not taken	zoom_influence
+node.link_drag_operation_test	default not converted	link_operation_index: u32 <- link_operation_index
+node.link_drag_operation_test	property not taken	link_operation_index
+node.links_cut	property not taken	cursor
+node.links_mute	no Melyth action	cursor
+node.move_detach_links	no Melyth action	
+node.move_detach_links_release	no Melyth action	
+node.new_compositing_node_group	no Melyth action	name
+node.new_geometry_node_group_assign	no Melyth action	
+node.new_geometry_node_group_tool	no Melyth action	
+node.new_geometry_nodes_modifier	no Melyth action	
+node.new_node_tree	property not taken	type
+node.node_color_preset_add	no Melyth action	name,remove_name,remove_active
+node.render_changed	no Melyth action	
+node.repeat_zone_item_add	no Melyth action	node_identifier,show_dialog,init_from_active,socket_type,item_name
+node.repeat_zone_item_move	no Melyth action	direction,node_identifier
+node.repeat_zone_item_remove	no Melyth action	node_identifier
+node.sample_attribute_items_item_add	no Melyth action	node_identifier,show_dialog,init_from_active,socket_type,item_name
+node.sample_attribute_items_item_move	no Melyth action	direction,node_identifier
+node.sample_attribute_items_item_remove	no Melyth action	node_identifier
+node.select	property not taken	socket_select
+node.select	property not taken	clear_viewer
+node.select_all	no Melyth action	action
+node.select_box	property not taken	tweak
+node.select_grouped	property not taken	type
+node.select_lasso	property not taken	tweak
+node.select_lasso	property not taken	use_smooth_stroke
+node.select_lasso	property not taken	smooth_stroke_factor
+node.select_lasso	property not taken	smooth_stroke_radius
+node.select_link_viewer	no Melyth action	
+node.select_same_type_step	property not taken	prev
+node.separate_bundle_item_add	no Melyth action	node_identifier,show_dialog,init_from_active,socket_type,item_name
+node.separate_bundle_item_move	no Melyth action	direction,node_identifier
+node.separate_bundle_item_remove	no Melyth action	node_identifier
+node.simulation_zone_item_add	no Melyth action	node_identifier,show_dialog,init_from_active,socket_type,item_name
+node.simulation_zone_item_move	no Melyth action	direction,node_identifier
+node.simulation_zone_item_remove	no Melyth action	node_identifier
+node.swap_node	property not taken	type
+node.swap_zone	property not taken	offset
+node.swap_zone	property not taken	input_node_type
+node.swap_zone	property not taken	output_node_type
+node.translate_attach_remove_on_cancel	no Melyth action	
+node.tree_path_parent	no Melyth action	parent_tree_index
+node.view_all	no Melyth action	
+node.view_selected	no Melyth action	
+node.viewer_shortcut_get	property not taken	viewer_index
+node.viewer_shortcut_set	property not taken	viewer_index

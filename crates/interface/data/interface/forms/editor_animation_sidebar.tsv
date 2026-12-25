@@ -1,0 +1,103 @@
+form	split
+panel	GRAPH_PT_driven_property	Driven Property		text:editor.drivers
+node	body	0	text:driven.shown	label	Driven Property: {text:driven.name}
+node	body	0	!text:driven.shown	label	No active driver. Click a driver channel to make it active.
+panel	GRAPH_PT_drivers	Driver		text:editor.drivers
+node	body	0	!text:driver.shown	label	No active driver. Click a driver channel to make it active.
+node	body	0	text:driver.shown	group
+node	body	1		options_choice	animation_editor.driver.kind	Type	driver_kinds
+node	body	1	animation_editor.driver.kind==scripted	text	animation_editor.driver.expression	Expression
+node	body	1	animation_editor.driver.kind==scripted	toggle	animation_editor.driver.use_self	Use Self
+node	body	1	text:driver.issue	label_icon	{text:driver.issue}	ERROR
+node	body	1		bound_operator	driver.add_variable	Add Input Variable	ADD
+node	body	1		each	driver.variables
+node	body	2		boxed
+node	body	3		row
+node	body	4		text	{text:{id}.name}	Name
+node	body	4		options_choice	{text:{id}.kind}	Type	driver_variable_kinds
+node	body	4		bound_operator	{id}.remove		X
+node	body	3		each	{id}.targets
+node	body	4		options_choice	{text:{id}.owner}	Object	driver_objects
+node	body	4	entry.detail==single_property||entry.detail==context_property	text	{text:{id}.path}	Path
+node	body	4	entry.detail==transform_channel	options_choice	{text:{id}.channel}	Type	driver_transform_channels
+node	body	4	entry.detail==transform_channel||entry.detail==distance	options_choice	{text:{id}.space}	Space	driver_transform_spaces
+panel	GRAPH_PT_properties	F-Curve		text:editor.curves
+node	body	0	!text:curve.shown	label	No active F-Curve. Click a channel to make it active.
+node	body	0	text:curve.shown	group
+node	body	1		label	{text:curve.name}
+node	body	1		text	animation_editor.curve.path	Data Path
+node	body	1		real	animation_editor.curve.index	RNA Array Index	0	1000000	1	0
+node	body	1		options_choice	animation_editor.curve.colour_mode	Display Color	curve_colour_modes
+node	body	1		options_choice	animation_editor.curve.smoothing	Handle Smoothing	curve_smoothing
+panel	GRAPH_PT_key_properties	Active Keyframe		text:editor.curves
+node	body	0	!text:key.shown	label	No active keyframe. Select a key on the active F-Curve.
+node	body	0	text:key.shown	group
+node	body	1		options_choice	animation_editor.key.interpolation	Interpolation	key_interpolation
+node	body	1	text:key.easing	options_choice	animation_editor.key.easing	Easing	key_easing
+node	body	1		real	animation_editor.key.frame	Key Frame	-1048574	1048574	1	3
+node	body	1		real	animation_editor.key.value	Value	-1048574	1048574	0.1	3
+node	body	1		options_choice	animation_editor.key.left_handle	Left Handle Type	key_handles
+node	body	1		real	animation_editor.key.left_frame	Frame	-1048574	1048574	1	3
+node	body	1		real	animation_editor.key.left_value	Value	-1048574	1048574	0.1	3
+node	body	1		options_choice	animation_editor.key.right_handle	Right Handle Type	key_handles
+node	body	1		real	animation_editor.key.right_frame	Frame	-1048574	1048574	1	3
+node	body	1		real	animation_editor.key.right_value	Value	-1048574	1048574	0.1	3
+panel	GRAPH_PT_modifiers	Modifiers		text:editor.curves
+node	body	0		row
+node	body	1		options_choice	animation_editor.add_curve_modifier	Add Modifier	modifier_types
+node	body	1		bound_operator	curve_modifiers.copy		COPYDOWN
+node	body	1		bound_operator	curve_modifiers.paste		PASTEDOWN
+node	body	0		each	curve_modifiers
+node	body	1		boxed
+node	body	2		row
+node	body	3		label	{label}
+node	body	3		toggle	{detail}	Mute
+node	body	3		bound_operator	{id}.remove		X
+node	body	2		each	{id}.fields
+node	body	3	entry.detail==flag	toggle	{id}	{label}
+node	body	3	entry.detail==number	real	{id}	{label}	-1048574	1048574	0.1	3
+node	body	3	entry.detail==choice	options_choice	{id}	{label}	{id}
+node	body	3	entry.detail==text	text	{id}	{label}
+node	body	3	entry.detail==unset	toggle	{id}	Use {label}
+panel	NLA_PT_animdata	Animation Data		text:editor.nla
+node	body	0	!text:anim_data.shown	label	No active object. Click an object to make it active.
+node	body	0	text:anim_data.shown	group
+node	body	1		options_choice	animation_editor.action	Action	actions
+node	body	1		options_choice	animation_editor.anim_data.extend	Extrapolation	strip_extend
+node	body	1		options_choice	animation_editor.anim_data.blend	Blending	strip_blend
+node	body	1		real	animation_editor.anim_data.influence	Influence	-1048574	1048574	0.01	3
+panel	NLA_PT_stripname	Strip		text:editor.nla
+node	body	0	!text:strip.shown	label	No active strip. Click a strip to make it active.
+node	body	0	text:strip.shown	group
+node	body	1		text	animation_editor.strip.name	Name
+node	body	1		real	animation_editor.strip.start	Strip Extents	-1048574	1048574	1	3
+node	body	1		real	animation_editor.strip.end	End	-1048574	1048574	1	3
+node	body	1		options_choice	animation_editor.strip.extend	Extrapolation	strip_extend
+node	body	1		options_choice	animation_editor.strip.blend	Blending	strip_blend
+node	body	1		real	animation_editor.strip.blend_in	Blend In	-1048574	1048574	0.1	3
+node	body	1		real	animation_editor.strip.blend_out	Out	-1048574	1048574	0.1	3
+node	body	1		toggle	animation_editor.strip.auto_blend	Auto Blend In/Out
+node	body	1		toggle	animation_editor.strip.reversed	Reversed
+node	body	1		toggle	animation_editor.strip.cyclic_time	Cyclic Strip Time
+node	body	1		real	animation_editor.strip.influence	Influence	-1048574	1048574	0.01	3
+node	body	1		toggle	animation_editor.strip.animated_influence	Animated Influence
+node	body	1		real	animation_editor.strip.repeat	Repeat	-1048574	1048574	0.1	3
+node	body	1		real	animation_editor.strip.scale	Playback Scale	-1048574	1048574	0.1	3
+node	body	1	text:strip.inertial	toggle	animation_editor.strip.inertial	Inertial Transition
+panel	NLA_PT_modifiers	Modifiers		text:editor.nla
+node	body	0		row
+node	body	1		options_choice	animation_editor.add_strip_modifier	Add Modifier	modifier_types
+node	body	1		bound_operator	strip_modifiers.copy		COPYDOWN
+node	body	1		bound_operator	strip_modifiers.paste		PASTEDOWN
+node	body	0		each	strip_modifiers
+node	body	1		boxed
+node	body	2		row
+node	body	3		label	{label}
+node	body	3		toggle	{detail}	Mute
+node	body	3		bound_operator	{id}.remove		X
+node	body	2		each	{id}.fields
+node	body	3	entry.detail==flag	toggle	{id}	{label}
+node	body	3	entry.detail==number	real	{id}	{label}	-1048574	1048574	0.1	3
+node	body	3	entry.detail==choice	options_choice	{id}	{label}	{id}
+node	body	3	entry.detail==text	text	{id}	{label}
+node	body	3	entry.detail==unset	toggle	{id}	Use {label}

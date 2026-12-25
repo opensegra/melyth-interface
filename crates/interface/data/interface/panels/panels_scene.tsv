@@ -1,0 +1,91 @@
+panel	scene	SCENE_PT_context_scene			0	1		
+node	body	0			operator	template.ID	Data-Block		
+panel	scene	SCENE_PT_scene	Scene		0	0		
+node	body	0			property	property.camera	Scene.camera	Camera	reference	Camera	
+node	body	0			property	property.background_set	Scene.background_set	Background Scene	reference	None	
+node	body	0			property	property.active_clip	Scene.active_clip	Active Clip	reference	None	#157
+panel	scene	SCENE_PT_unit	Units		1	0		
+node	body	0			property	property.system	UnitSettings.system	Unit System	choice	Metric	
+node	body	0			property	property.scale_length	UnitSettings.scale_length	Unit Scale	number	1.00000	
+node	body	0			property	property.use_separate	UnitSettings.use_separate	Separate Units	toggle	0	
+node	body	0			property	property.system_rotation	UnitSettings.system_rotation	Rotation	choice	Degrees	
+node	body	0			property	property.length_unit	UnitSettings.length_unit	Length	choice	Meters	
+node	body	0			property	property.mass_unit	UnitSettings.mass_unit	Mass	choice	Kilograms	
+node	body	0			property	property.time_unit	UnitSettings.time_unit	Time	choice	Seconds	
+node	body	0			property	property.temperature_unit	UnitSettings.temperature_unit	Temperature	choice	Kelvin	
+panel	scene	SCENE_PT_physics	Gravity		1	0		
+node	header	0			property	property.use_gravity	Scene.use_gravity	Global Gravity	toggle	1	
+node	body	0			property	property.gravity	Scene.gravity	Gravity	number	0.00|0.00|-9.81	
+panel	scene	SCENE_PT_simulation	Simulation		1	0		
+node	body	0			property	property.use_custom_simulation_range	Scene.use_custom_simulation_range	Simulation Range	toggle	0	
+node	body	0			property	property.simulation_frame_start	Scene.simulation_frame_start	Start	number	1	
+node	body	0			property	property.simulation_frame_end	Scene.simulation_frame_end	End	number	250	
+panel	scene	SCENE_PT_keying_sets	Keying Sets		1	0		
+node	body	0			row	0
+node	body	1			boxed
+node	body	2			list	keying_sets	Absolute Keying Sets	1
+node	body	1			column	1
+node	body	2			operator	anim.keying_set_add	Add Empty Keying Set	ADD	
+node	body	2			operator	anim.keying_set_remove	Remove Active Keying Set	REMOVE	
+node	body	0	when KeyingSets.active && KeyingSet.is_path_absolute		property	property.bl_description	KeyingSet.bl_description	Description	text		
+node	body	0	when KeyingSets.active && KeyingSet.is_path_absolute		operator	anim.keying_set_export	Export to File		
+panel	scene	SCENE_PT_keying_set_paths	Active Keying Set	SCENE_PT_keying_sets	0	0		
+node	body	0	when		label	Paths:
+node	body	0	when		list	paths		1
+node	body	0	when		operator	anim.keying_set_path_add		ADD	
+node	body	0	when		operator	anim.keying_set_path_remove		REMOVE	
+node	body	0	when KeyingSetPaths.active		operator	template.any_ID	Target ID-Block		
+node	body	0	when KeyingSetPaths.active		separator
+node	body	0	when KeyingSetPaths.active		operator	template.path_builder	Data Path		
+node	body	0	when KeyingSetPaths.active		property	property.use_entire_array	KeyingSetPath.use_entire_array	Array All Items	toggle	0	
+node	body	0	when KeyingSetPaths.active && !KeyingSetPath.use_entire_array		property	property.array_index	KeyingSetPath.array_index	Index	number	0	
+node	body	0	when KeyingSetPaths.active		separator
+node	body	0	when KeyingSetPaths.active		property	property.group_method	KeyingSetPath.group_method	F-Curve Grouping	choice	Named Group	
+node	body	0	when KeyingSetPaths.active && KeyingSetPath.group_method == "NAMED"		property	property.group	KeyingSetPath.group	Group Name	text		
+panel	scene	SCENE_PT_keyframing_settings	Keyframing Settings	SCENE_PT_keying_sets	0	0		
+node	body	0	when		label	General Override
+node	body	0	when		active	KeyingSet.use_insertkey_override_needed
+node	body	1	when		property	property.use_insertkey_needed	KeyingSet.use_insertkey_needed	Needed	toggle	0	
+node	body	0	when		property	property.use_insertkey_override_needed	KeyingSet.use_insertkey_override_needed		toggle	0		STYLUS_PRESSURE
+node	body	0	when		active	KeyingSet.use_insertkey_override_visual
+node	body	1	when		property	property.use_insertkey_visual	KeyingSet.use_insertkey_visual	Visual	toggle	0	
+node	body	0	when		property	property.use_insertkey_override_visual	KeyingSet.use_insertkey_override_visual		toggle	0		STYLUS_PRESSURE
+node	body	0	when KeyingSetPaths.active		separator
+node	body	0	when KeyingSetPaths.active		label	Active Set Override
+node	body	0	when		active	KeyingSetPaths.active && KeyingSetPath.use_insertkey_override_needed || !KeyingSetPaths.active && KeyingSet.use_insertkey_override_needed
+node	body	1	when KeyingSetPaths.active		property	property.use_insertkey_needed		Needed	text		
+node	body	0	when KeyingSetPaths.active		property	property.use_insertkey_override_needed			text			STYLUS_PRESSURE
+node	body	0	when		active	KeyingSetPaths.active && KeyingSetPath.use_insertkey_override_visual || !KeyingSetPaths.active && KeyingSet.use_insertkey_override_visual
+node	body	1	when KeyingSetPaths.active		property	property.use_insertkey_visual		Visual	text		
+node	body	0	when KeyingSetPaths.active		property	property.use_insertkey_override_visual			text			STYLUS_PRESSURE
+panel	scene	SCENE_PT_audio	Audio		1	0		
+node	body	0			property	property.audio_volume	Scene.audio_volume	Volume	number	1.000	#157
+node	body	0			separator
+node	body	0			property	property.audio_distance_model	Scene.audio_distance_model	Distance Model	choice	Inverse Clamped	#157
+node	body	0			property	property.audio_doppler_speed	Scene.audio_doppler_speed	Doppler Speed	number	343.300	#157
+node	body	0			property	property.audio_doppler_factor	Scene.audio_doppler_factor	Doppler Factor	number	1.000	#157
+node	body	0			separator
+node	body	0			operator	sound.bake_animation	Update Animation Cache		#159
+panel	scene	SCENE_PT_rigid_body_world	Rigid Body World		1	0		
+node	header	0	when Scene.rigidbody_world		property	property.enabled	RigidBodyWorld.enabled		toggle	1	
+node	body	0	when !Scene.rigidbody_world		operator	rigidbody.world_add	Add Rigid Body World		
+node	body	0	when Scene.rigidbody_world		operator	rigidbody.world_remove	Remove Rigid Body World		
+node	body	0			operator	template.rigid_body_world	Rigid Body World		
+node	body	0			operator	template.physics	Rigid Body World Settings		
+panel	scene	SCENE_PT_rigid_body_world_settings	Settings	SCENE_PT_rigid_body_world	0	0		
+node	body	0	when Scene.rigidbody_world		property	property.collection	RigidBodyWorld.collection	Collection	reference		
+node	body	0	when Scene.rigidbody_world		property	property.constraints	RigidBodyWorld.constraints	Constraints	reference		
+node	body	0	when Scene.rigidbody_world		property	property.time_scale	RigidBodyWorld.time_scale	Speed	number	1.000	
+node	body	0	when		active	RigidBodyWorld.enabled
+node	body	1	when Scene.rigidbody_world		property	property.use_split_impulse	RigidBodyWorld.use_split_impulse	Split Impulse	toggle	0	
+node	body	0	when Scene.rigidbody_world		property	property.substeps_per_frame	RigidBodyWorld.substeps_per_frame	Substeps Per Frame	number	10	
+node	body	0	when Scene.rigidbody_world		property	property.solver_iterations	RigidBodyWorld.solver_iterations	Solver Iterations	number	10	
+panel	scene	SCENE_PT_eevee_light_probes	Light Probes		1	0	3ffc0e7ffffffffffffffffffffffffff	
+node	body	0			property	property.gi_cubemap_resolution	SceneEEVEE.gi_cubemap_resolution	Spheres Resolution	choice	512 px	
+node	body	0			operator	object.lightprobe_cache_bake	Bake All Light Probe Volumes		
+node	body	0			operator	object.lightprobe_cache_free.all	Delete Light Cache	TRASH	
+panel	scene	SCENE_PT_animation	Animation		1	0		
+node	body	0			label	Scene
+node	body	0			operator	template.action	Action		#642
+panel	scene	SCENE_PT_custom_props	Custom Properties		1	0		
+node	body	0			operator	wm.properties_add.scene	New		

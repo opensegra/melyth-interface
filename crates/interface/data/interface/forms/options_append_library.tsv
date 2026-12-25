@@ -1,0 +1,8 @@
+form	split
+panel	append_library.options		headless
+node	body	0		toggle	autoselect	Select
+node	body	0		toggle	active_collection	Active Collection
+node	body	0		toggle	instance_collections	Instance Collections
+node	body	0		toggle	instance_object_data	Instance Object Data
+node	body	0		toggle	set_fake	Fake User
+node	body	0		toggle	use_recursive	Localize All

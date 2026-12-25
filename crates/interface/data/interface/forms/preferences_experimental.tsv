@@ -1,0 +1,8 @@
+form	split
+panel	USERPREF_PT_experimental_new_features	New Features
+node	body	0		arriving	Extended Asset Browser	L10 (#156)
+node	body	0		arriving	Shader Node Previews	L11 (#1807)
+node	body	0		arriving	Collection Import	#157
+panel	USERPREF_PT_experimental_prototypes	Prototypes
+node	body	0		arriving	New Curves Tools	L9 (#154)
+node	body	0		arriving	Sculpt Texture Paint	L4 (#135)

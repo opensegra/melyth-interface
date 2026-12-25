@@ -1,0 +1,7 @@
+{
+  "crates/interface/src/animation_editors/header_rows.rs": 1,
+  "crates/interface/src/data_browsers/file_browser_header_layout.rs": 39,
+  "crates/interface/src/image_editor/header_rows.rs": 1,
+  "crates/interface/src/node_editor/header_rows.rs": 1,
+  "crates/interface/src/timeline/header_rows.rs": 1
+}

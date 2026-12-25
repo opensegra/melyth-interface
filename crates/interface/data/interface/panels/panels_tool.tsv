@@ -1,0 +1,997 @@
+panel	tool.edit	VIEW3D_PT_active_tool	Active Tool		0	0		
+node	body	0	3fffffc0fcfaabfff3eaafffe015df83f		label	    Select Box
+node	body	0	1fff800000000000000000078000780		label	    Brush
+node	body	0	3fffffc0fcfaabfff3eaafffe795dffbf		separator
+node	body	0	3fffffc0fcfaabfff3eaafffe015df83f		property	property.mode	ImagePaint.mode	Mode	choice	Set	
+panel	tool.edit	VIEW3D_PT_tools_meshedit_options	Options		1	0	1fff800000000000000000186a20040	
+panel	tool.edit	VIEW3D_PT_tools_meshedit_options_transform	Transform	VIEW3D_PT_tools_meshedit_options	0	0	1fff800000000000000000186a20040	
+node	body	0			property	property.use_transform_correct_face_attributes	ToolSettings.use_transform_correct_face_attributes	Correct Face Attributes	toggle	0	
+node	body	0			property	property.use_transform_correct_keep_connected	ToolSettings.use_transform_correct_keep_connected	Keep Connected	toggle	0	
+node	body	0			separator
+node	body	0			property	property.use_mirror_x	Mesh.use_mirror_x	X	toggle	0	
+node	body	0			property	property.use_mirror_y	Mesh.use_mirror_y	Y	toggle	0	
+node	body	0			property	property.use_mirror_z	Mesh.use_mirror_z	Z	toggle	0	
+node	body	0			property	property.use_mirror_topology	Mesh.use_mirror_topology	Topology Mirror	toggle	0	
+node	body	0			separator
+node	body	0			property	property.use_mesh_automerge	ToolSettings.use_mesh_automerge	Auto Merge	toggle	0	
+node	body	0			property	property.use_mesh_automerge_and_split	ToolSettings.use_mesh_automerge_and_split	Split Edges & Faces	toggle	0	
+node	body	0			property	property.double_threshold	ToolSettings.double_threshold	Threshold	number	0.001 m	
+panel	tool.edit	VIEW3D_PT_tools_meshedit_options_uvs	UVs	VIEW3D_PT_tools_meshedit_options	0	0	1fff800000000000000000186a20040	
+node	body	0			property	property.use_edge_path_live_unwrap	ToolSettings.use_edge_path_live_unwrap	Live Unwrap	toggle	0	
+panel	tool.edit	WORKSPACE_PT_main	Workspace		1	0		
+node	body	0			property	property.use_pin_scene		Pin Scene	toggle	0	#1972
+node	body	0			property	property.object_mode		Mode	choice	Object Mode	#1972
+node	body	0			property	property.sequencer_scene		Sequencer Scene	reference	None	#159
+node	body	0			property	property.use_scene_time_sync		Sync Scene Time	toggle	0	#159
+panel	tool.edit	WORKSPACE_PT_addons	Filter Add-ons	WORKSPACE_PT_main	0	0		
+node	header	0			property	property.use_filter_by_owner		Use UI Tags	toggle	0	#157
+node	body	0			row	0
+node	body	1			boxed
+node	body	2			list	addons	Add-on	8
+panel	tool.edit	WORKSPACE_PT_custom_props	Custom Properties	WORKSPACE_PT_main	1	0		
+node	body	0			operator	wm.properties_add.workspace	New		#157
+panel	tool.object	VIEW3D_PT_active_tool	Active Tool		0	0		
+node	body	0	3fffffc0fcfaabfff3eaafffe015df83f		label	    Select Box
+node	body	0	1fff800000000000000000078000780		label	    Brush
+node	body	0	3fffffc0fcfaabfff3eaafffe795dffbf		separator
+node	body	0	3fffffc0fcfaabfff3eaafffe015df83f		property	property.mode	ImagePaint.mode	Mode	choice	Set	
+panel	tool.object	VIEW3D_PT_tools_object_options	Options		0	0	3fffffc0fcfaabfff3eaafffe015df83f	
+panel	tool.object	VIEW3D_PT_tools_object_options_transform	Transform	VIEW3D_PT_tools_object_options	0	1		
+node	body	0			property	property.use_transform_data_origin	ToolSettings.use_transform_data_origin	Origins	toggle	0	
+node	body	0			property	property.use_transform_pivot_point_align	ToolSettings.use_transform_pivot_point_align	Locations	toggle	0	
+node	body	0			property	property.use_transform_skip_children	ToolSettings.use_transform_skip_children	Parents	toggle	0	
+panel	tool.object	WORKSPACE_PT_main	Workspace		1	0		
+node	body	0			property	property.use_pin_scene		Pin Scene	toggle	0	#1972
+node	body	0			property	property.object_mode		Mode	choice	Object Mode	#1972
+node	body	0			property	property.sequencer_scene		Sequencer Scene	reference	None	#159
+node	body	0			property	property.use_scene_time_sync		Sync Scene Time	toggle	0	#159
+panel	tool.object	WORKSPACE_PT_addons	Filter Add-ons	WORKSPACE_PT_main	0	0		
+node	header	0			property	property.use_filter_by_owner		Use UI Tags	toggle	0	#157
+node	body	0			row	0
+node	body	1			boxed
+node	body	2			list	addons	Add-on	8
+panel	tool.object	WORKSPACE_PT_custom_props	Custom Properties	WORKSPACE_PT_main	1	0		
+node	body	0			operator	wm.properties_add.workspace	New		#157
+panel	tool.pose	VIEW3D_PT_active_tool	Active Tool		0	0		
+node	body	0	3fffffc0fcfaabfff3eaafffe015df83f		label	    Select Box
+node	body	0	1fff800000000000000000078000780		label	    Brush
+node	body	0	3fffffc0fcfaabfff3eaafffe795dffbf		separator
+node	body	0	3fffffc0fcfaabfff3eaafffe015df83f		property	property.mode	ImagePaint.mode	Mode	choice	Set	
+panel	tool.pose	VIEW3D_PT_tools_posemode_options	Pose Options		0	0	1fffbf0200000008000000000000000	
+node	body	0			property	property.use_auto_ik	Pose.use_auto_ik	Auto IK	toggle	0	
+node	body	0			property	property.use_mirror_x	Mesh.use_mirror_x	X-Axis Mirror	toggle	0	
+node	body	0			property	property.use_mirror_relative	Pose.use_mirror_relative	Relative Mirror	toggle	0	
+node	body	0			label	Affect Only
+node	body	0			property	property.use_transform_pivot_point_align	ToolSettings.use_transform_pivot_point_align	Locations	toggle	0	
+panel	tool.pose	WORKSPACE_PT_main	Workspace		1	0		
+node	body	0			property	property.use_pin_scene		Pin Scene	toggle	0	#1972
+node	body	0			property	property.object_mode		Mode	choice	Object Mode	#1972
+node	body	0			property	property.sequencer_scene		Sequencer Scene	reference	None	#159
+node	body	0			property	property.use_scene_time_sync		Sync Scene Time	toggle	0	#159
+panel	tool.pose	WORKSPACE_PT_addons	Filter Add-ons	WORKSPACE_PT_main	0	0		
+node	header	0			property	property.use_filter_by_owner		Use UI Tags	toggle	0	#157
+node	body	0			row	0
+node	body	1			boxed
+node	body	2			list	addons	Add-on	8
+panel	tool.pose	WORKSPACE_PT_custom_props	Custom Properties	WORKSPACE_PT_main	1	0		
+node	body	0			operator	wm.properties_add.workspace	New		#157
+panel	tool.sculpt	VIEW3D_PT_tools_brush_select	Brush Asset		0	0	1fff800000000000000000078000780	
+node	body	0	1fff800000000000000000078000780		operator	template.asset_shelf_popover	Asset Shelf Popover		
+node	body	0	1fff800000000000000000078000780		submenu	VIEW3D_MT_brush_context_menu	Brush Specials	DOWNARROW_HLT
+node	body	0	1fff800000000000000000008000080		property	property.name		Name	text	Draw	
+panel	tool.sculpt	VIEW3D_PT_tools_brush_settings	Brush Settings		0	0	1fff800000000000000000078000780	
+node	body	0	1fff800000000000000000040000400		separator
+node	body	0	1fff800000000000000000020000200		separator
+node	body	0	1fff800000000000000000008000080	1	property	property.unprojected_size	Brush.unprojected_size	Size	number	1 m	
+node	body	0	1fff800000000000000000008000080	1	property	property.use_unified_size	UnifiedPaintSettings.use_unified_size	Use Unified Size	toggle	1	
+node	body	0	1fff800000000000000000008000080	2	property	property.use_pressure_size	Brush.use_pressure_size	Size Pressure	toggle	0	
+node	body	0	1fff800000000000000000008000080	3	property	property.show_size_curve	Paint.show_size_curve	Show Size Curve	toggle	1	
+node	body	0	1fff800000000000000000008000080	4	property	property.show_size_curve	Paint.show_size_curve	Show Size Curve	toggle	0	
+node	body	0	1fff800000000000000000008000080	3	operator	template.curve_mapping	Curve Mapping		
+node	body	0	1fff800000000000000000008000080	1	property	property.use_locked_size	Brush.use_locked_size	Size Unit	choice	Scene	
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080	5	property	property.strength	Brush.strength	Strength	number	0.500	
+node	body	0	1fff800000000000000000008000080	5	property	property.use_unified_strength	UnifiedPaintSettings.use_unified_strength	Use Unified Strength	toggle	1	
+node	body	0	1fff800000000000000000008000080	6	property	property.use_pressure_strength	Brush.use_pressure_strength	Strength Pressure	toggle	1	
+node	body	0	1fff800000000000000000008000080	6	property	property.show_strength_curve	Paint.show_strength_curve	Show Strength Curve	toggle	0	
+node	body	0	1fff800000000000000000008000080	7	property	property.strength	Brush.strength	Strength	number	0.500	
+node	body	0	1fff800000000000000000008000080	7	property	property.use_unified_strength	UnifiedPaintSettings.use_unified_strength	Use Unified Strength	toggle	0	
+node	body	0	1fff800000000000000000008000080	8	property	property.use_pressure_strength	Brush.use_pressure_strength	Strength Pressure	toggle	1	
+node	body	0	1fff800000000000000000008000080	9	property	property.show_strength_curve	Paint.show_strength_curve	Show Strength Curve	toggle	1	
+node	body	0	1fff800000000000000000008000080	10	property	property.show_strength_curve	Paint.show_strength_curve	Show Strength Curve	toggle	0	
+node	body	0	1fff800000000000000000008000080	9	operator	template.curve_mapping	Curve Mapping		
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080	11	property	property.direction	Brush.direction	Direction	choice	Add	
+node	body	0	1fff800000000000000000008000080	12	property	property.normal_radius_factor	Brush.normal_radius_factor	Normal Radius	number	0.500	
+node	body	0	1fff800000000000000000008000080	13	property	property.tilt_strength_factor	Brush.tilt_strength_factor	Tilt Strength	number	0.000	
+node	body	0	1fff800000000000000000008000080	12	property	property.hardness	Brush.hardness	Hardness	number	0.000	
+node	body	0	1fff800000000000000000008000080	2	property	property.invert_hardness_pressure	Brush.invert_hardness_pressure	Invert Pressure for Hardness	toggle	0	
+node	body	0	1fff800000000000000000008000080	2	property	property.use_hardness_pressure	Brush.use_hardness_pressure	Use Pressure for Hardness	toggle	0	
+node	body	0	1fff800000000000000000008000080	14	property	property.smooth_deform_type	Brush.smooth_deform_type	Deformation	choice	Laplacian	
+node	body	0	1fff800000000000000000008000080	15	property	property.surface_smooth_shape_preservation	Brush.surface_smooth_shape_preservation	Shape Preservation	number	0.500	
+node	body	0	1fff800000000000000000008000080	15	property	property.surface_smooth_current_vertex	Brush.surface_smooth_current_vertex	Per Vertex Displacement	number	0.500	
+node	body	0	1fff800000000000000000008000080	15	property	property.surface_smooth_iterations	Brush.surface_smooth_iterations	Iterations	number	4	
+node	body	0	1fff800000000000000000008000080	16	property	property.smear_deform_type	Brush.smear_deform_type	Deformation	choice	Pinch	
+node	body	0	1fff800000000000000000008000080	17	property	property.mask_tool	Brush.mask_tool	Mask Tool	choice	Draw	
+node	body	0	1fff800000000000000000008000080	18	property	property.color	Brush.color	Color	number	0.000|0.000|0.000	
+node	body	0	1fff800000000000000000008000080	18	property	property.secondary_color	Brush.secondary_color	Secondary Color	number	1.000|1.000|1.000	
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080	18	operator	paint.brush_colors_flip	Swap Colors	FILE_REFRESH	
+node	body	0	1fff800000000000000000008000080	18	property	property.use_unified_color	UnifiedPaintSettings.use_unified_color	Use Unified Color	toggle	0	
+node	body	0	1fff800000000000000000008000080	19	property	property.color	Brush.color	Color	number	0.000|0.000|0.000	
+node	body	0	1fff800000000000000000008000080	19	property	property.secondary_color	Brush.secondary_color	Secondary Color	number	1.000|1.000|1.000	
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080	19	operator	paint.brush_colors_flip	Swap Colors	FILE_REFRESH	
+node	body	0	1fff800000000000000000008000080	19	property	property.use_unified_color	UnifiedPaintSettings.use_unified_color	Use Unified Color	toggle	1	
+node	body	0	1fff800000000000000000008000080	20	property	property.blend	Brush.blend	Blend Mode	choice	Mix	
+node	body	0	1fff800000000000000000008000080	20	property	property.flow	Brush.flow	Flow	number	1.000	
+node	body	0	1fff800000000000000000008000080	20	property	property.invert_flow_pressure	Brush.invert_flow_pressure	Invert Pressure for Flow	toggle	0	
+node	body	0	1fff800000000000000000008000080	20	property	property.use_flow_pressure	Brush.use_flow_pressure	Use Pressure for Flow	toggle	1	
+node	body	0	1fff800000000000000000008000080	20	property	property.wet_mix	Brush.wet_mix	Wet Mix	number	0.000	
+node	body	0	1fff800000000000000000008000080	20	property	property.invert_wet_mix_pressure	Brush.invert_wet_mix_pressure	Invert Pressure for Wet Mix	toggle	0	
+node	body	0	1fff800000000000000000008000080	20	property	property.use_wet_mix_pressure	Brush.use_wet_mix_pressure	Use Pressure for Wet Mix	toggle	0	
+node	body	0	1fff800000000000000000008000080	20	property	property.wet_persistence	Brush.wet_persistence	Wet Persistence	number	0.000	
+node	body	0	1fff800000000000000000008000080	20	property	property.invert_wet_persistence_pressure	Brush.invert_wet_persistence_pressure	Invert Pressure for Wet Persistence	toggle	0	
+node	body	0	1fff800000000000000000008000080	20	property	property.use_wet_persistence_pressure	Brush.use_wet_persistence_pressure	Use Pressure for Wet Persistence	toggle	0	
+node	body	0	1fff800000000000000000008000080	20	property	property.wet_paint_radius_factor	Brush.wet_paint_radius_factor	Wet Paint Radius	number	0.500	
+node	body	0	1fff800000000000000000008000080	20	property	property.density	Brush.density	Density	number	1.000	
+node	body	0	1fff800000000000000000008000080	20	property	property.invert_density_pressure	Brush.invert_density_pressure	Invert Pressure for Density	toggle	0	
+node	body	0	1fff800000000000000000008000080	20	property	property.use_density_pressure	Brush.use_density_pressure	Use Pressure for Density	toggle	0	
+node	body	0	1fff800000000000000000008000080	21	property	property.tip_roundness	Brush.tip_roundness	Tip Roundness	number	1.000	
+node	body	0	1fff800000000000000000008000080	21	property	property.tip_scale_x	Brush.tip_scale_x	Tip Scale X	number	1.000	
+node	body	0	1fff800000000000000000008000080	22	property	property.auto_smooth_factor	Brush.auto_smooth_factor	Auto-Smooth	number	0.000	
+node	body	0	1fff800000000000000000008000080	23	property	property.use_inverse_smooth_pressure	Brush.use_inverse_smooth_pressure	Inverse Smooth Pressure	toggle	0	
+node	body	0	1fff800000000000000000008000080	24	property	property.multiplane_scrape_angle	Brush.multiplane_scrape_angle	Plane Angle	number	0.000	
+node	body	0	1fff800000000000000000008000080	24	property	property.use_multiplane_scrape_dynamic	Brush.use_multiplane_scrape_dynamic	Dynamic Mode	toggle	1	
+node	body	0	1fff800000000000000000008000080	24	property	property.show_multiplane_scrape_planes_preview	Brush.show_multiplane_scrape_planes_preview	Show Cursor Preview	toggle	1	
+node	body	0	1fff800000000000000000008000080	25	property	property.slide_deform_type	Brush.slide_deform_type	Deformation	choice	Pinch	
+node	body	0	1fff800000000000000000008000080	26	property	property.height	Brush.height	Height	number	0.05 m	
+node	body	0	1fff800000000000000000008000080	27	property	property.normal_weight	Brush.normal_weight	Normal Weight	number	0.000	
+node	body	0	1fff800000000000000000008000080	28	property	property.use_grab_active_vertex	Brush.use_grab_active_vertex	Grab Active Vertex	toggle	0	
+node	body	0	1fff800000000000000000008000080	28	property	property.use_grab_silhouette	Brush.use_grab_silhouette	Grab Silhouette	toggle	0	
+node	body	0	1fff800000000000000000008000080	29	property	property.crease_pinch_factor	Brush.crease_pinch_factor	Pinch	number	0.500	
+node	body	0	1fff800000000000000000008000080	30	property	property.crease_pinch_factor	Brush.crease_pinch_factor	Magnify	number	0.500	
+node	body	0	1fff800000000000000000008000080	31	property	property.rake_factor	Brush.rake_factor	Rake	number	1.000	
+node	body	0	1fff800000000000000000008000080	32	property	property.deform_target	Brush.deform_target	Deformation Target	choice	Cloth Simulation	
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080	33	property	property.plane_height	Brush.plane_height	Height	number	0.000	
+node	body	0	1fff800000000000000000008000080	33	property	property.plane_depth	ToolSettings.plane_depth	Depth	number	1.000	
+node	body	0	1fff800000000000000000008000080	33	property	property.area_radius_factor	Brush.area_radius_factor	Area Radius	number	1.000	
+node	body	0	1fff800000000000000000008000080	33	property	property.use_pressure_area_radius	Brush.use_pressure_area_radius	Area Radius Pressure	toggle	0	
+node	body	0	1fff800000000000000000008000080	34	property	property.pose_deform_type	Brush.pose_deform_type	Deformation	choice	Rotate/Twist	
+node	body	0	1fff800000000000000000008000080	34	property	property.pose_origin_type	Brush.pose_origin_type	Rotation Origins	choice	Topology	
+node	body	0	1fff800000000000000000008000080	34	property	property.pose_offset	Brush.pose_offset	Pose Origin Offset	number	0.000	
+node	body	0	1fff800000000000000000008000080	34	property	property.pose_smooth_iterations	Brush.pose_smooth_iterations	Smooth Iterations	number	4	
+node	body	0	1fff800000000000000000008000080	35	property	property.use_pose_lock_rotation	Brush.use_pose_lock_rotation	Lock Rotation When Scaling	toggle	0	
+node	body	0	1fff800000000000000000008000080	36	property	property.pose_ik_segments	Brush.pose_ik_segments	Pose IK Segments	number	1	
+node	body	0	1fff800000000000000000008000080	34	property	property.use_pose_ik_anchored	Brush.use_pose_ik_anchored	Keep Anchor Point	toggle	0	
+node	body	0	1fff800000000000000000008000080	34	property	property.use_connected_only	Brush.use_connected_only	Connected Only	toggle	1	
+node	body	0	1fff800000000000000000008000080	34	property	property.disconnected_distance_max	Brush.disconnected_distance_max	Max Element Distance	number	0.1 m	
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080	33	property	property.plane_inversion_mode	Brush.plane_inversion_mode	Inversion Mode	choice	Swap Height and Depth	
+node	body	0	1fff800000000000000000008000080	37	property	property.cloth_simulation_area_type	Brush.cloth_simulation_area_type	Simulation Area	choice	Dynamic	
+node	body	0	1fff800000000000000000008000080	38	property	property.cloth_sim_limit	Brush.cloth_sim_limit	Simulation Limit	number	2.500	
+node	body	0	1fff800000000000000000008000080	38	property	property.cloth_sim_falloff	Brush.cloth_sim_falloff	Simulation Falloff	number	0.750	
+node	body	0	1fff800000000000000000008000080	39	property	property.use_cloth_pin_simulation_boundary	Brush.use_cloth_pin_simulation_boundary	Pin Simulation Boundary	toggle	0	
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080	33	property	property.stabilize_normal	Brush.stabilize_normal	Stabilize Normal	number	0.000	
+node	body	0	1fff800000000000000000008000080	33	property	property.stabilize_plane	Brush.stabilize_plane	Stabilize Center	number	0.000	
+node	body	0	1fff800000000000000000008000080	37	property	property.cloth_deform_type	Brush.cloth_deform_type	Deformation	choice	Drag	
+node	body	0	1fff800000000000000000008000080	37	property	property.cloth_force_falloff_type	Brush.cloth_force_falloff_type	Force Falloff	choice	Radial	
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080	37	property	property.cloth_mass	Brush.cloth_mass	Cloth Mass	number	1.000	
+node	body	0	1fff800000000000000000008000080	37	property	property.cloth_damping	Brush.cloth_damping	Cloth Damping	number	0.010	
+node	body	0	1fff800000000000000000008000080	37	property	property.cloth_constraint_softbody_strength	Brush.cloth_constraint_softbody_strength	Soft Body Plasticity	number	0.500	
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080	37	property	property.use_cloth_collision	Brush.use_cloth_collision	Enable Collision	toggle	1	
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080	40	property	property.project_ray_direction_type	Brush.project_ray_direction_type	Ray Direction	choice	View Normal	
+node	body	0	1fff800000000000000000008000080	40	property	property.minimum_distance	Brush.minimum_distance	Minimum Distance	number	0.01 m	
+node	body	0	1fff800000000000000000008000080	40	property	property.use_bidirectional	Brush.use_bidirectional	Bidirectional	toggle	1	
+node	body	0	1fff800000000000000000008000080	31	property	property.snake_hook_deform_type	Brush.snake_hook_deform_type	Deformation	choice	Elastic	
+node	body	0	1fff800000000000000000008000080	41	property	property.elastic_deform_type	Brush.elastic_deform_type	Deformation	choice	Tri-Scale Grab	
+node	body	0	1fff800000000000000000008000080	41	property	property.elastic_deform_volume_preservation	Brush.elastic_deform_volume_preservation	Volume Preservation	number	0.400	
+node	body	0	1fff800000000000000000008000080	42	property	property.use_persistent	Brush.use_persistent	Persistent	toggle	0	
+node	body	0	1fff800000000000000000008000080	42	operator	sculpt.set_persistent_base	Set Persistent Base		
+node	body	0	1fff800000000000000000008000080	43	property	property.plane_offset	Brush.plane_offset	Plane Offset	number	0.4 m	
+node	body	0	1fff800000000000000000008000080	43	property	property.use_offset_pressure	Brush.use_offset_pressure	Plane Offset Pressure	toggle	0	
+node	body	0	1fff800000000000000000008000080	44	property	property.use_plane_trim	Brush.use_plane_trim	Plane Trim	toggle	0	
+node	body	0	1fff800000000000000000008000080	44	property	property.plane_trim	Brush.plane_trim	Plane Trim	number	0.5 m	
+node	body	0	1fff800000000000000000008000080	45	property	property.boundary_deform_type	Brush.boundary_deform_type	Deformation	choice	Bend	
+node	body	0	1fff800000000000000000008000080	45	property	property.boundary_falloff_type	Brush.boundary_falloff_type	Boundary Falloff	choice	Constant	
+node	body	0	1fff800000000000000000008000080	45	property	property.boundary_offset	Brush.boundary_offset	Boundary Origin Offset	number	0.000	
+node	body	0	1fff800000000000000000068000680	46	property	property.size	Brush.size	Size	number	70	
+node	body	0	1fff800000000000000000008000080	47	property	property.use_unified_size	UnifiedPaintSettings.use_unified_size	Use Unified Size	toggle	0	
+node	body	0	1fff800000000000000000068000680	48	property	property.use_pressure_size	Brush.use_pressure_size	Size Pressure	toggle	0	
+node	body	0	1fff800000000000000000008000080	49	property	property.show_size_curve	Paint.show_size_curve	Show Size Curve	toggle	0	
+node	body	0	1fff800000000000000000008000080	47	property	property.use_locked_size	Brush.use_locked_size	Size Unit	choice	View	
+node	body	0	1fff800000000000000000068000680		separator
+node	body	0	1fff800000000000000000068000680	46	property	property.strength	Brush.strength	Strength	number	0.500	
+node	body	0	1fff800000000000000000008000080	47	property	property.use_unified_strength	UnifiedPaintSettings.use_unified_strength	Use Unified Strength	toggle	0	
+node	body	0	1fff800000000000000000068000680	48	property	property.use_pressure_strength	Brush.use_pressure_strength	Strength Pressure	toggle	1	
+node	body	0	1fff800000000000000000008000080	49	property	property.show_strength_curve	Paint.show_strength_curve	Show Strength Curve	toggle	0	
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080	50	property	property.direction	Brush.direction	Direction	choice	Add	
+node	body	0	1fff800000000000000000008000080	51	property	property.normal_radius_factor	Brush.normal_radius_factor	Normal Radius	number	0.500	
+node	body	0	1fff800000000000000000008000080	52	property	property.tilt_strength_factor	Brush.tilt_strength_factor	Tilt Strength	number	0.000	
+node	body	0	1fff800000000000000000008000080	51	property	property.hardness	Brush.hardness	Hardness	number	0.000	
+node	body	0	1fff800000000000000000008000080	49	property	property.invert_hardness_pressure	Brush.invert_hardness_pressure	Invert Pressure for Hardness	toggle	0	
+node	body	0	1fff800000000000000000008000080	49	property	property.use_hardness_pressure	Brush.use_hardness_pressure	Use Pressure for Hardness	toggle	0	
+node	body	0	1fff800000000000000000008000080	53	property	property.smooth_deform_type	Brush.smooth_deform_type	Deformation	choice	Laplacian	
+node	body	0	1fff800000000000000000008000080	54	property	property.smear_deform_type	Brush.smear_deform_type	Deformation	choice	Pinch	
+node	body	0	1fff800000000000000000008000080	55	property	property.mask_tool	Brush.mask_tool	Mask Tool	choice	Draw	
+node	body	0	1fff800000000000000000008000080	56	property	property.color	Brush.color	Color	number	0.000|0.000|0.000	
+node	body	0	1fff800000000000000000008000080	56	property	property.secondary_color	Brush.secondary_color	Secondary Color	number	1.000|1.000|1.000	
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080	56	operator	paint.brush_colors_flip	Swap Colors	FILE_REFRESH	
+node	body	0	1fff800000000000000000008000080	56	property	property.use_unified_color	UnifiedPaintSettings.use_unified_color	Use Unified Color	toggle	1	
+node	body	0	1fff800000000000000000008000080	56	property	property.blend	Brush.blend	Blend Mode	choice	Mix	
+node	body	0	1fff800000000000000000008000080	56	property	property.flow	Brush.flow	Flow	number	1.000	
+node	body	0	1fff800000000000000000008000080	56	property	property.invert_flow_pressure	Brush.invert_flow_pressure	Invert Pressure for Flow	toggle	0	
+node	body	0	1fff800000000000000000008000080	56	property	property.use_flow_pressure	Brush.use_flow_pressure	Use Pressure for Flow	toggle	1	
+node	body	0	1fff800000000000000000008000080	56	property	property.wet_mix	Brush.wet_mix	Wet Mix	number	0.000	
+node	body	0	1fff800000000000000000008000080	56	property	property.invert_wet_mix_pressure	Brush.invert_wet_mix_pressure	Invert Pressure for Wet Mix	toggle	0	
+node	body	0	1fff800000000000000000008000080	56	property	property.use_wet_mix_pressure	Brush.use_wet_mix_pressure	Use Pressure for Wet Mix	toggle	0	
+node	body	0	1fff800000000000000000008000080	56	property	property.wet_persistence	Brush.wet_persistence	Wet Persistence	number	0.000	
+node	body	0	1fff800000000000000000008000080	56	property	property.invert_wet_persistence_pressure	Brush.invert_wet_persistence_pressure	Invert Pressure for Wet Persistence	toggle	0	
+node	body	0	1fff800000000000000000008000080	56	property	property.use_wet_persistence_pressure	Brush.use_wet_persistence_pressure	Use Pressure for Wet Persistence	toggle	0	
+node	body	0	1fff800000000000000000008000080	56	property	property.wet_paint_radius_factor	Brush.wet_paint_radius_factor	Wet Paint Radius	number	0.500	
+node	body	0	1fff800000000000000000008000080	56	property	property.density	Brush.density	Density	number	1.000	
+node	body	0	1fff800000000000000000008000080	56	property	property.invert_density_pressure	Brush.invert_density_pressure	Invert Pressure for Density	toggle	0	
+node	body	0	1fff800000000000000000008000080	56	property	property.use_density_pressure	Brush.use_density_pressure	Use Pressure for Density	toggle	0	
+node	body	0	1fff800000000000000000008000080	57	property	property.tip_roundness	Brush.tip_roundness	Tip Roundness	number	1.000	
+node	body	0	1fff800000000000000000008000080	57	property	property.tip_scale_x	Brush.tip_scale_x	Tip Scale X	number	1.000	
+node	body	0	1fff800000000000000000008000080	58	property	property.auto_smooth_factor	Brush.auto_smooth_factor	Auto-Smooth	number	0.000	
+node	body	0	1fff800000000000000000008000080	59	property	property.use_inverse_smooth_pressure	Brush.use_inverse_smooth_pressure	Inverse Smooth Pressure	toggle	0	
+node	body	0	1fff800000000000000000008000080	60	property	property.multiplane_scrape_angle	Brush.multiplane_scrape_angle	Plane Angle	number	0.000	
+node	body	0	1fff800000000000000000008000080	60	property	property.use_multiplane_scrape_dynamic	Brush.use_multiplane_scrape_dynamic	Dynamic Mode	toggle	1	
+node	body	0	1fff800000000000000000008000080	60	property	property.show_multiplane_scrape_planes_preview	Brush.show_multiplane_scrape_planes_preview	Show Cursor Preview	toggle	1	
+node	body	0	1fff800000000000000000008000080	61	property	property.slide_deform_type	Brush.slide_deform_type	Deformation	choice	Pinch	
+node	body	0	1fff800000000000000000008000080	62	property	property.height	Brush.height	Height	number	0.05 m	
+node	body	0	1fff800000000000000000008000080	63	property	property.normal_weight	Brush.normal_weight	Normal Weight	number	0.000	
+node	body	0	1fff800000000000000000008000080	64	property	property.use_grab_active_vertex	Brush.use_grab_active_vertex	Grab Active Vertex	toggle	0	
+node	body	0	1fff800000000000000000008000080	64	property	property.use_grab_silhouette	Brush.use_grab_silhouette	Grab Silhouette	toggle	0	
+node	body	0	1fff800000000000000000008000080	65	property	property.crease_pinch_factor	Brush.crease_pinch_factor	Pinch	number	0.500	
+node	body	0	1fff800000000000000000008000080	66	property	property.crease_pinch_factor	Brush.crease_pinch_factor	Magnify	number	0.500	
+node	body	0	1fff800000000000000000008000080	67	property	property.rake_factor	Brush.rake_factor	Rake	number	1.000	
+node	body	0	1fff800000000000000000008000080	68	property	property.deform_target	Brush.deform_target	Deformation Target	choice	Cloth Simulation	
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080	69	property	property.plane_height	Brush.plane_height	Height	number	0.000	
+node	body	0	1fff800000000000000000008000080	69	property	property.plane_depth	ToolSettings.plane_depth	Depth	number	1.000	
+node	body	0	1fff800000000000000000008000080	69	property	property.area_radius_factor	Brush.area_radius_factor	Area Radius	number	1.000	
+node	body	0	1fff800000000000000000008000080	69	property	property.use_pressure_area_radius	Brush.use_pressure_area_radius	Area Radius Pressure	toggle	0	
+node	body	0	1fff800000000000000000008000080	70	property	property.pose_deform_type	Brush.pose_deform_type	Deformation	choice	Rotate/Twist	
+node	body	0	1fff800000000000000000008000080	70	property	property.pose_origin_type	Brush.pose_origin_type	Rotation Origins	choice	Topology	
+node	body	0	1fff800000000000000000008000080	70	property	property.pose_offset	Brush.pose_offset	Pose Origin Offset	number	0.000	
+node	body	0	1fff800000000000000000008000080	70	property	property.pose_smooth_iterations	Brush.pose_smooth_iterations	Smooth Iterations	number	4	
+node	body	0	1fff800000000000000000008000080	70	property	property.pose_ik_segments	Brush.pose_ik_segments	Pose IK Segments	number	1	
+node	body	0	1fff800000000000000000008000080	70	property	property.use_pose_ik_anchored	Brush.use_pose_ik_anchored	Keep Anchor Point	toggle	0	
+node	body	0	1fff800000000000000000008000080	70	property	property.use_connected_only	Brush.use_connected_only	Connected Only	toggle	1	
+node	body	0	1fff800000000000000000008000080	70	property	property.disconnected_distance_max	Brush.disconnected_distance_max	Max Element Distance	number	0.1 m	
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080	69	property	property.plane_inversion_mode	Brush.plane_inversion_mode	Inversion Mode	choice	Swap Height and Depth	
+node	body	0	1fff800000000000000000008000080	71	property	property.cloth_simulation_area_type	Brush.cloth_simulation_area_type	Simulation Area	choice	Dynamic	
+node	body	0	1fff800000000000000000008000080	71	property	property.cloth_sim_limit	Brush.cloth_sim_limit	Simulation Limit	number	2.500	
+node	body	0	1fff800000000000000000008000080	71	property	property.cloth_sim_falloff	Brush.cloth_sim_falloff	Simulation Falloff	number	0.750	
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080	69	property	property.stabilize_normal	Brush.stabilize_normal	Stabilize Normal	number	0.000	
+node	body	0	1fff800000000000000000008000080	69	property	property.stabilize_plane	Brush.stabilize_plane	Stabilize Center	number	0.000	
+node	body	0	1fff800000000000000000008000080	71	property	property.cloth_deform_type	Brush.cloth_deform_type	Deformation	choice	Drag	
+node	body	0	1fff800000000000000000008000080	71	property	property.cloth_force_falloff_type	Brush.cloth_force_falloff_type	Force Falloff	choice	Radial	
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080	71	property	property.cloth_mass	Brush.cloth_mass	Cloth Mass	number	1.000	
+node	body	0	1fff800000000000000000008000080	71	property	property.cloth_damping	Brush.cloth_damping	Cloth Damping	number	0.010	
+node	body	0	1fff800000000000000000008000080	71	property	property.cloth_constraint_softbody_strength	Brush.cloth_constraint_softbody_strength	Soft Body Plasticity	number	0.500	
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080	71	property	property.use_cloth_collision	Brush.use_cloth_collision	Enable Collision	toggle	1	
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080	72	property	property.project_ray_direction_type	Brush.project_ray_direction_type	Ray Direction	choice	View Normal	
+node	body	0	1fff800000000000000000008000080	72	property	property.minimum_distance	Brush.minimum_distance	Minimum Distance	number	0.01 m	
+node	body	0	1fff800000000000000000008000080	72	property	property.use_bidirectional	Brush.use_bidirectional	Bidirectional	toggle	1	
+node	body	0	1fff800000000000000000008000080	67	property	property.snake_hook_deform_type	Brush.snake_hook_deform_type	Deformation	choice	Elastic	
+node	body	0	1fff800000000000000000008000080	73	property	property.elastic_deform_type	Brush.elastic_deform_type	Deformation	choice	Tri-Scale Grab	
+node	body	0	1fff800000000000000000008000080	73	property	property.elastic_deform_volume_preservation	Brush.elastic_deform_volume_preservation	Volume Preservation	number	0.400	
+node	body	0	1fff800000000000000000008000080	74	property	property.use_persistent	Brush.use_persistent	Persistent	toggle	0	
+node	body	0	1fff800000000000000000008000080	74	operator	sculpt.set_persistent_base	Set Persistent Base		
+node	body	0	1fff800000000000000000008000080	75	property	property.plane_offset	Brush.plane_offset	Plane Offset	number	0.4 m	
+node	body	0	1fff800000000000000000008000080	75	property	property.use_offset_pressure	Brush.use_offset_pressure	Plane Offset Pressure	toggle	0	
+node	body	0	1fff800000000000000000008000080	76	property	property.use_plane_trim	Brush.use_plane_trim	Plane Trim	toggle	0	
+node	body	0	1fff800000000000000000008000080	76	property	property.plane_trim	Brush.plane_trim	Plane Trim	number	0.5 m	
+node	body	0	1fff800000000000000000008000080	77	property	property.boundary_deform_type	Brush.boundary_deform_type	Deformation	choice	Bend	
+node	body	0	1fff800000000000000000008000080	77	property	property.boundary_falloff_type	Brush.boundary_falloff_type	Boundary Falloff	choice	Constant	
+node	body	0	1fff800000000000000000008000080	77	property	property.boundary_offset	Brush.boundary_offset	Boundary Origin Offset	number	0.000	
+node	body	0	1fff800000000000000000070000700		separator
+node	body	0	1fff800000000000000000070000700		separator
+node	body	0	1fff800000000000000000008000080	78	property	property.size	Brush.size	Size	number	100	
+node	body	0	1fff800000000000000000008000080	78	property	property.use_unified_size	UnifiedPaintSettings.use_unified_size	Use Unified Size	toggle	1	
+node	body	0	1fff800000000000000000008000080	79	property	property.use_pressure_size	Brush.use_pressure_size	Size Pressure	toggle	0	
+node	body	0	1fff800000000000000000008000080	80	property	property.show_size_curve	Paint.show_size_curve	Show Size Curve	toggle	1	
+node	body	0	1fff800000000000000000008000080	81	property	property.show_size_curve	Paint.show_size_curve	Show Size Curve	toggle	0	
+node	body	0	1fff800000000000000000008000080	80	operator	template.curve_mapping	Curve Mapping		
+node	body	0	1fff800000000000000000008000080	78	property	property.use_locked_size	Brush.use_locked_size	Size Unit	choice	View	
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080	82	property	property.strength	Brush.strength	Strength	number	0.500	
+node	body	0	1fff800000000000000000008000080	82	property	property.use_unified_strength	UnifiedPaintSettings.use_unified_strength	Use Unified Strength	toggle	1	
+node	body	0	1fff800000000000000000008000080	82	property	property.use_pressure_strength	Brush.use_pressure_strength	Strength Pressure	toggle	1	
+node	body	0	1fff800000000000000000008000080	82	property	property.show_strength_curve	Paint.show_strength_curve	Show Strength Curve	toggle	0	
+node	body	0	1fff800000000000000000008000080	83	property	property.strength	Brush.strength	Strength	number	0.500	
+node	body	0	1fff800000000000000000008000080	83	property	property.use_unified_strength	UnifiedPaintSettings.use_unified_strength	Use Unified Strength	toggle	0	
+node	body	0	1fff800000000000000000008000080	84	property	property.use_pressure_strength	Brush.use_pressure_strength	Strength Pressure	toggle	1	
+node	body	0	1fff800000000000000000008000080	85	property	property.show_strength_curve	Paint.show_strength_curve	Show Strength Curve	toggle	1	
+node	body	0	1fff800000000000000000008000080	86	property	property.show_strength_curve	Paint.show_strength_curve	Show Strength Curve	toggle	0	
+node	body	0	1fff800000000000000000008000080	85	operator	template.curve_mapping	Curve Mapping		
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080	87	property	property.direction	Brush.direction	Direction	choice	Add	
+node	body	0	1fff800000000000000000008000080	88	property	property.normal_radius_factor	Brush.normal_radius_factor	Normal Radius	number	0.500	
+node	body	0	1fff800000000000000000008000080	89	property	property.tilt_strength_factor	Brush.tilt_strength_factor	Tilt Strength	number	0.000	
+node	body	0	1fff800000000000000000008000080	88	property	property.hardness	Brush.hardness	Hardness	number	0.000	
+node	body	0	1fff800000000000000000008000080	79	property	property.invert_hardness_pressure	Brush.invert_hardness_pressure	Invert Pressure for Hardness	toggle	0	
+node	body	0	1fff800000000000000000008000080	79	property	property.use_hardness_pressure	Brush.use_hardness_pressure	Use Pressure for Hardness	toggle	0	
+node	body	0	1fff800000000000000000008000080	90	property	property.smooth_deform_type	Brush.smooth_deform_type	Deformation	choice	Laplacian	
+node	body	0	1fff800000000000000000008000080	91	property	property.smear_deform_type	Brush.smear_deform_type	Deformation	choice	Pinch	
+node	body	0	1fff800000000000000000008000080	92	property	property.mask_tool	Brush.mask_tool	Mask Tool	choice	Draw	
+node	body	0	1fff800000000000000000008000080	93	property	property.color	Brush.color	Color	number	0.000|0.000|0.000	
+node	body	0	1fff800000000000000000008000080	93	property	property.secondary_color	Brush.secondary_color	Secondary Color	number	1.000|1.000|1.000	
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080	93	operator	paint.brush_colors_flip	Swap Colors	FILE_REFRESH	
+node	body	0	1fff800000000000000000008000080	93	property	property.use_unified_color	UnifiedPaintSettings.use_unified_color	Use Unified Color	toggle	1	
+node	body	0	1fff800000000000000000008000080	93	property	property.blend	Brush.blend	Blend Mode	choice	Mix	
+node	body	0	1fff800000000000000000008000080	93	property	property.flow	Brush.flow	Flow	number	1.000	
+node	body	0	1fff800000000000000000008000080	93	property	property.invert_flow_pressure	Brush.invert_flow_pressure	Invert Pressure for Flow	toggle	0	
+node	body	0	1fff800000000000000000008000080	93	property	property.use_flow_pressure	Brush.use_flow_pressure	Use Pressure for Flow	toggle	1	
+node	body	0	1fff800000000000000000008000080	93	property	property.wet_mix	Brush.wet_mix	Wet Mix	number	0.000	
+node	body	0	1fff800000000000000000008000080	93	property	property.invert_wet_mix_pressure	Brush.invert_wet_mix_pressure	Invert Pressure for Wet Mix	toggle	0	
+node	body	0	1fff800000000000000000008000080	93	property	property.use_wet_mix_pressure	Brush.use_wet_mix_pressure	Use Pressure for Wet Mix	toggle	0	
+node	body	0	1fff800000000000000000008000080	93	property	property.wet_persistence	Brush.wet_persistence	Wet Persistence	number	0.000	
+node	body	0	1fff800000000000000000008000080	93	property	property.invert_wet_persistence_pressure	Brush.invert_wet_persistence_pressure	Invert Pressure for Wet Persistence	toggle	0	
+node	body	0	1fff800000000000000000008000080	93	property	property.use_wet_persistence_pressure	Brush.use_wet_persistence_pressure	Use Pressure for Wet Persistence	toggle	0	
+node	body	0	1fff800000000000000000008000080	93	property	property.wet_paint_radius_factor	Brush.wet_paint_radius_factor	Wet Paint Radius	number	0.500	
+node	body	0	1fff800000000000000000008000080	93	property	property.density	Brush.density	Density	number	1.000	
+node	body	0	1fff800000000000000000008000080	93	property	property.invert_density_pressure	Brush.invert_density_pressure	Invert Pressure for Density	toggle	0	
+node	body	0	1fff800000000000000000008000080	93	property	property.use_density_pressure	Brush.use_density_pressure	Use Pressure for Density	toggle	0	
+node	body	0	1fff800000000000000000008000080	94	property	property.tip_roundness	Brush.tip_roundness	Tip Roundness	number	1.000	
+node	body	0	1fff800000000000000000008000080	94	property	property.tip_scale_x	Brush.tip_scale_x	Tip Scale X	number	1.000	
+node	body	0	1fff800000000000000000008000080	95	property	property.auto_smooth_factor	Brush.auto_smooth_factor	Auto-Smooth	number	0.000	
+node	body	0	1fff800000000000000000008000080	96	property	property.use_inverse_smooth_pressure	Brush.use_inverse_smooth_pressure	Inverse Smooth Pressure	toggle	0	
+node	body	0	1fff800000000000000000008000080	97	property	property.multiplane_scrape_angle	Brush.multiplane_scrape_angle	Plane Angle	number	0.000	
+node	body	0	1fff800000000000000000008000080	97	property	property.use_multiplane_scrape_dynamic	Brush.use_multiplane_scrape_dynamic	Dynamic Mode	toggle	1	
+node	body	0	1fff800000000000000000008000080	97	property	property.show_multiplane_scrape_planes_preview	Brush.show_multiplane_scrape_planes_preview	Show Cursor Preview	toggle	1	
+node	body	0	1fff800000000000000000008000080	98	property	property.slide_deform_type	Brush.slide_deform_type	Deformation	choice	Pinch	
+node	body	0	1fff800000000000000000008000080	99	property	property.height	Brush.height	Height	number	0.05 m	
+node	body	0	1fff800000000000000000008000080	100	property	property.normal_weight	Brush.normal_weight	Normal Weight	number	0.000	
+node	body	0	1fff800000000000000000008000080	101	property	property.use_grab_active_vertex	Brush.use_grab_active_vertex	Grab Active Vertex	toggle	0	
+node	body	0	1fff800000000000000000008000080	101	property	property.use_grab_silhouette	Brush.use_grab_silhouette	Grab Silhouette	toggle	0	
+node	body	0	1fff800000000000000000008000080	102	property	property.crease_pinch_factor	Brush.crease_pinch_factor	Pinch	number	0.500	
+node	body	0	1fff800000000000000000008000080	103	property	property.crease_pinch_factor	Brush.crease_pinch_factor	Magnify	number	0.500	
+node	body	0	1fff800000000000000000008000080	104	property	property.rake_factor	Brush.rake_factor	Rake	number	1.000	
+node	body	0	1fff800000000000000000008000080	105	property	property.deform_target	Brush.deform_target	Deformation Target	choice	Cloth Simulation	
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080	106	property	property.plane_height	Brush.plane_height	Height	number	0.000	
+node	body	0	1fff800000000000000000008000080	106	property	property.plane_depth	ToolSettings.plane_depth	Depth	number	1.000	
+node	body	0	1fff800000000000000000008000080	106	property	property.area_radius_factor	Brush.area_radius_factor	Area Radius	number	1.000	
+node	body	0	1fff800000000000000000008000080	106	property	property.use_pressure_area_radius	Brush.use_pressure_area_radius	Area Radius Pressure	toggle	0	
+node	body	0	1fff800000000000000000008000080	107	property	property.pose_deform_type	Brush.pose_deform_type	Deformation	choice	Rotate/Twist	
+node	body	0	1fff800000000000000000008000080	107	property	property.pose_origin_type	Brush.pose_origin_type	Rotation Origins	choice	Topology	
+node	body	0	1fff800000000000000000008000080	107	property	property.pose_offset	Brush.pose_offset	Pose Origin Offset	number	0.000	
+node	body	0	1fff800000000000000000008000080	107	property	property.pose_smooth_iterations	Brush.pose_smooth_iterations	Smooth Iterations	number	4	
+node	body	0	1fff800000000000000000008000080	107	property	property.pose_ik_segments	Brush.pose_ik_segments	Pose IK Segments	number	1	
+node	body	0	1fff800000000000000000008000080	107	property	property.use_pose_ik_anchored	Brush.use_pose_ik_anchored	Keep Anchor Point	toggle	0	
+node	body	0	1fff800000000000000000008000080	107	property	property.use_connected_only	Brush.use_connected_only	Connected Only	toggle	1	
+node	body	0	1fff800000000000000000008000080	107	property	property.disconnected_distance_max	Brush.disconnected_distance_max	Max Element Distance	number	0.1 m	
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080	106	property	property.plane_inversion_mode	Brush.plane_inversion_mode	Inversion Mode	choice	Swap Height and Depth	
+node	body	0	1fff800000000000000000008000080	108	property	property.cloth_simulation_area_type	Brush.cloth_simulation_area_type	Simulation Area	choice	Dynamic	
+node	body	0	1fff800000000000000000008000080	108	property	property.cloth_sim_limit	Brush.cloth_sim_limit	Simulation Limit	number	2.500	
+node	body	0	1fff800000000000000000008000080	108	property	property.cloth_sim_falloff	Brush.cloth_sim_falloff	Simulation Falloff	number	0.750	
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080	106	property	property.stabilize_normal	Brush.stabilize_normal	Stabilize Normal	number	0.000	
+node	body	0	1fff800000000000000000008000080	106	property	property.stabilize_plane	Brush.stabilize_plane	Stabilize Center	number	0.000	
+node	body	0	1fff800000000000000000008000080	108	property	property.cloth_deform_type	Brush.cloth_deform_type	Deformation	choice	Drag	
+node	body	0	1fff800000000000000000008000080	108	property	property.cloth_force_falloff_type	Brush.cloth_force_falloff_type	Force Falloff	choice	Radial	
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080	108	property	property.cloth_mass	Brush.cloth_mass	Cloth Mass	number	1.000	
+node	body	0	1fff800000000000000000008000080	108	property	property.cloth_damping	Brush.cloth_damping	Cloth Damping	number	0.010	
+node	body	0	1fff800000000000000000008000080	108	property	property.cloth_constraint_softbody_strength	Brush.cloth_constraint_softbody_strength	Soft Body Plasticity	number	0.500	
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080	108	property	property.use_cloth_collision	Brush.use_cloth_collision	Enable Collision	toggle	1	
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080	109	property	property.project_ray_direction_type	Brush.project_ray_direction_type	Ray Direction	choice	View Normal	
+node	body	0	1fff800000000000000000008000080	109	property	property.minimum_distance	Brush.minimum_distance	Minimum Distance	number	0.01 m	
+node	body	0	1fff800000000000000000008000080	109	property	property.use_bidirectional	Brush.use_bidirectional	Bidirectional	toggle	1	
+node	body	0	1fff800000000000000000008000080	104	property	property.snake_hook_deform_type	Brush.snake_hook_deform_type	Deformation	choice	Elastic	
+node	body	0	1fff800000000000000000008000080	110	property	property.elastic_deform_type	Brush.elastic_deform_type	Deformation	choice	Tri-Scale Grab	
+node	body	0	1fff800000000000000000008000080	110	property	property.elastic_deform_volume_preservation	Brush.elastic_deform_volume_preservation	Volume Preservation	number	0.400	
+node	body	0	1fff800000000000000000008000080	111	property	property.use_persistent	Brush.use_persistent	Persistent	toggle	0	
+node	body	0	1fff800000000000000000008000080	111	operator	sculpt.set_persistent_base	Set Persistent Base		
+node	body	0	1fff800000000000000000008000080	112	property	property.plane_offset	Brush.plane_offset	Plane Offset	number	0.4 m	
+node	body	0	1fff800000000000000000008000080	112	property	property.use_offset_pressure	Brush.use_offset_pressure	Plane Offset Pressure	toggle	0	
+node	body	0	1fff800000000000000000008000080	113	property	property.use_plane_trim	Brush.use_plane_trim	Plane Trim	toggle	0	
+node	body	0	1fff800000000000000000008000080	113	property	property.plane_trim	Brush.plane_trim	Plane Trim	number	0.5 m	
+node	body	0	1fff800000000000000000008000080	114	property	property.boundary_deform_type	Brush.boundary_deform_type	Deformation	choice	Bend	
+node	body	0	1fff800000000000000000008000080	114	property	property.boundary_falloff_type	Brush.boundary_falloff_type	Boundary Falloff	choice	Constant	
+node	body	0	1fff800000000000000000008000080	114	property	property.boundary_offset	Brush.boundary_offset	Boundary Origin Offset	number	0.000	
+panel	tool.sculpt	VIEW3D_PT_tools_brush_color	Color Picker	VIEW3D_PT_tools_brush_settings	0	0	1fff800000000000000000058000580	118
+node	body	0	1fff800000000000000000048000480	115	property	property.color_type	Brush.color_type	Color Type	choice	Color	
+node	body	0	1fff800000000000000000058000580	116	operator	template.color_picker	Color Picker		
+node	body	0	1fff800000000000000000058000580	116	property	property.color	Brush.color	Color	number	0.000|0.000|0.000	
+node	body	0	1fff800000000000000000058000580	116	property	property.secondary_color	Brush.secondary_color	Secondary Color	number	1.000|1.000|1.000	
+node	body	0	1fff800000000000000000058000580		separator
+node	body	0	1fff800000000000000000058000580	116	operator	paint.brush_colors_flip	Swap Colors	FILE_REFRESH	
+node	body	0	1fff800000000000000000008000080	18	property	property.use_unified_color	UnifiedPaintSettings.use_unified_color	Use Unified Color	toggle	0	
+node	body	0	1fff800000000000000000058000580	116	property	property.use_color_jitter	Brush.use_color_jitter	Randomize Color	toggle	0	
+node	body	0	1fff800000000000000000058000580	116	property	property.hue_jitter	Brush.hue_jitter	Hue	number	0.00	
+node	body	0	1fff800000000000000000058000580	116	property	property.use_stroke_random_hue	Brush.use_stroke_random_hue	Stroke Random	toggle	0	
+node	body	0	1fff800000000000000000058000580	116	property	property.use_random_press_hue	Brush.use_random_press_hue	Use Pressure	toggle	0	
+node	body	0	1fff800000000000000000058000580	116	property	property.saturation_jitter	Brush.saturation_jitter	Saturation	number	0.00	
+node	body	0	1fff800000000000000000058000580	116	property	property.use_stroke_random_sat	Brush.use_stroke_random_sat	Stroke Random	toggle	0	
+node	body	0	1fff800000000000000000058000580	116	property	property.use_random_press_sat	Brush.use_random_press_sat	Use Pressure	toggle	0	
+node	body	0	1fff800000000000000000058000580	116	property	property.value_jitter	Brush.value_jitter	Value	number	0.00	
+node	body	0	1fff800000000000000000058000580	116	property	property.use_stroke_random_val	Brush.use_stroke_random_val	Stroke Random	toggle	0	
+node	body	0	1fff800000000000000000058000580	116	property	property.use_random_press_val	Brush.use_random_press_val	Use Pressure	toggle	0	
+node	body	0	1fff800000000000000000008000080	117	operator	template.color_picker	Color Picker		
+node	body	0	1fff800000000000000000008000080	117	property	property.color	Brush.color	Color	number	0.000|0.000|0.000	
+node	body	0	1fff800000000000000000008000080	117	property	property.secondary_color	Brush.secondary_color	Secondary Color	number	1.000|1.000|1.000	
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080	117	operator	paint.brush_colors_flip	Swap Colors	FILE_REFRESH	
+node	body	0	1fff800000000000000000008000080	117	property	property.use_unified_color	UnifiedPaintSettings.use_unified_color	Use Unified Color	toggle	1	
+node	body	0	1fff800000000000000000008000080	117	property	property.use_color_jitter	Brush.use_color_jitter	Randomize Color	toggle	0	
+node	body	0	1fff800000000000000000008000080	117	property	property.hue_jitter	Brush.hue_jitter	Hue	number	0.00	
+node	body	0	1fff800000000000000000008000080	117	property	property.use_stroke_random_hue	Brush.use_stroke_random_hue	Stroke Random	toggle	0	
+node	body	0	1fff800000000000000000008000080	117	property	property.use_random_press_hue	Brush.use_random_press_hue	Use Pressure	toggle	0	
+node	body	0	1fff800000000000000000008000080	117	property	property.saturation_jitter	Brush.saturation_jitter	Saturation	number	0.00	
+node	body	0	1fff800000000000000000008000080	117	property	property.use_stroke_random_sat	Brush.use_stroke_random_sat	Stroke Random	toggle	0	
+node	body	0	1fff800000000000000000008000080	117	property	property.use_random_press_sat	Brush.use_random_press_sat	Use Pressure	toggle	0	
+node	body	0	1fff800000000000000000008000080	117	property	property.value_jitter	Brush.value_jitter	Value	number	0.00	
+node	body	0	1fff800000000000000000008000080	117	property	property.use_stroke_random_val	Brush.use_stroke_random_val	Stroke Random	toggle	0	
+node	body	0	1fff800000000000000000008000080	117	property	property.use_random_press_val	Brush.use_random_press_val	Use Pressure	toggle	0	
+node	body	0	1fff800000000000000000040000400		separator
+node	body	0	1fff800000000000000000010000100		separator
+panel	tool.sculpt	VIEW3D_PT_tools_brush_swatches	Color Palette	VIEW3D_PT_tools_brush_settings	1	0	1fff800000000000000000058000580	118
+node	body	0	1fff800000000000000000008000080	119	operator	template.ID	Data-Block		
+node	body	0	1fff800000000000000000008000080	120	operator	template.palette	Palette		
+panel	tool.sculpt	VIEW3D_PT_tools_brush_settings_advanced	Advanced	VIEW3D_PT_tools_brush_settings	1	0	1fff800000000000000000078000780	
+node	body	0	1fff800000000000000000008000080		property	property.sculpt_brush_type	Brush.sculpt_brush_type	Brush Type	choice	Draw	
+node	body	0	1fff800000000000000000008000080	121	property	property.use_accumulate	Brush.use_accumulate	Accumulate	toggle	0	
+node	body	0	1fff800000000000000000038000380		property	property.use_frontface	Brush.use_frontface	Front Faces Only	toggle	0	
+node	body	0	1fff800000000000000000008000080	122	property	property.sculpt_plane	Brush.sculpt_plane	Sculpt Plane	choice	Area Plane	
+node	body	0	1fff800000000000000000008000080	123	property	property.use_original_normal	Brush.use_original_normal	Normal	toggle	0	
+node	body	0	1fff800000000000000000008000080	123	property	property.use_original_plane	Brush.use_original_plane	Plane	toggle	0	
+node	body	0	1fff800000000000000000008000080		label	Auto-Masking
+node	body	0	1fff800000000000000000008000080		property	property.use_automasking_topology	MeshAutomaskingSettings.use_automasking_topology	Topology	toggle	0	
+node	body	0	1fff800000000000000000008000080		property	property.use_automasking_face_sets	MeshAutomaskingSettings.use_automasking_face_sets	Face Sets	toggle	0	
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		property	property.use_automasking_boundary_edges	MeshAutomaskingSettings.use_automasking_boundary_edges	Mesh Boundary	toggle	0	
+node	body	0	1fff800000000000000000008000080		property	property.use_automasking_boundary_face_sets	MeshAutomaskingSettings.use_automasking_boundary_face_sets	Face Sets Boundary	toggle	0	
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		property	property.use_automasking_cavity	MeshAutomaskingSettings.use_automasking_cavity	Cavity	toggle	0	
+node	body	0	1fff800000000000000000008000080		property	property.use_automasking_cavity_inverted	MeshAutomaskingSettings.use_automasking_cavity_inverted	Cavity (inverted)	toggle	0	
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		property	property.use_automasking_view_normal	MeshAutomaskingSettings.use_automasking_view_normal	View Normal	toggle	0	
+node	body	0	1fff800000000000000000008000080		property	property.use_automasking_start_normal	MeshAutomaskingSettings.use_automasking_start_normal	Area Normal	toggle	0	
+panel	tool.sculpt	VIEW3D_PT_tools_brush_clone	Clone from Paint Slot	VIEW3D_PT_tools_brush_settings	1	0	1fff800000000000000000040000400	124
+node	header	0			property	property.use_clone_layer	ImagePaint.use_clone_layer	Clone Map	toggle	0	
+panel	tool.sculpt	VIEW3D_PT_tools_brush_texture	Texture	VIEW3D_PT_tools_brush_settings	1	0	1fff800000000000000000058000580	125
+node	body	0	1fff800000000000000000058000580	125	operator	template.ID_preview	ID Preview		
+node	body	0	1fff800000000000000000058000580	125	property	property.map_mode	BrushTextureSlot.map_mode	Mapping	choice	Area Plane	
+node	body	0	1fff800000000000000000058000580		separator
+node	body	0	1fff800000000000000000058000580	125	property	property.angle		Angle	number	0°	
+node	body	0	1fff800000000000000000058000580	126	property	property.use_rake	BrushTextureSlot.use_rake	Rake	toggle	0	
+node	body	0	1fff800000000000000000058000580	127	property	property.use_random	BrushTextureSlot.use_random	Random	toggle	0	
+node	body	0	1fff800000000000000000058000580	125	property	property.offset		Offset	number	0 m|0 m|0 m	
+node	body	0	1fff800000000000000000058000580	125	property	property.scale		Size	number	1.00|1.00|1.00	
+node	body	0	1fff800000000000000000008000080		property	property.texture_sample_bias	Brush.texture_sample_bias	Sample Bias	number	0.000	
+node	body	0	1fff800000000000000000008000080	128	property	property.use_color_as_displacement	Brush.use_color_as_displacement	Vector Displacement	toggle	0	
+panel	tool.sculpt	VIEW3D_PT_tools_mask_texture	Texture Mask	VIEW3D_PT_tools_brush_settings	1	0	1fff800000000000000000040000400	
+panel	tool.sculpt	VIEW3D_PT_tools_brush_stroke	Stroke	VIEW3D_PT_tools_brush_settings	1	0	1fff800000000000000000078000780	
+node	body	0	1fff800000000000000000078000780		property	property.stroke_method	Brush.stroke_method	Stroke Method	choice	Space	
+node	body	0	1fff800000000000000000078000780		separator
+node	body	0	1fff800000000000000000048000480	129	property	property.use_edge_to_edge	Brush.use_edge_to_edge	Edge to Edge	toggle	0	
+node	body	0	1fff800000000000000000078000780	130	property	property.rate	Brush.rate	Rate	number	0.100	
+node	body	0	1fff800000000000000000078000780	131	property	property.spacing	Brush.spacing	Spacing	number	10%	
+node	body	0	1fff800000000000000000078000780	132	property	property.use_pressure_spacing	Brush.use_pressure_spacing	Spacing Pressure	toggle	0	
+node	body	0	1fff800000000000000000008000080		property	property.use_scene_spacing	Brush.use_scene_spacing	Spacing Distance	choice	View	
+node	body	0	1fff800000000000000000048000480	133	property	property.use_space_attenuation	Brush.use_space_attenuation	Adjust Strength for Spacing	toggle	1	
+node	body	0	1fff800000000000000000078000780		separator
+node	body	0	1fff800000000000000000078000780	134	operator	template.ID	Data-Block		
+node	body	0	1fff800000000000000000078000780	134	operator	paintcurve.draw	Draw Curve		
+node	body	0	1fff800000000000000000078000780	131	property	property.dash_ratio	Brush.dash_ratio	Dash Ratio	number	1.000	
+node	body	0	1fff800000000000000000078000780	131	property	property.dash_samples	Brush.dash_samples	Dash Length	number	20	
+node	body	0	1fff800000000000000000078000780		separator
+node	body	0	1fff800000000000000000078000780	135	property	property.jitter_absolute	Brush.jitter_absolute	Jitter	number	0 px	
+node	body	0	1fff800000000000000000078000780	135	property	property.use_pressure_jitter	Brush.use_pressure_jitter	Jitter Pressure	toggle	0	
+node	body	0	1fff800000000000000000008000080	136	property	property.show_jitter_curve	Paint.show_jitter_curve	Show Jitter Curve	toggle	0	
+node	body	0	1fff800000000000000000078000780	137	property	property.jitter	Brush.jitter	Jitter	number	0.0000	
+node	body	0	1fff800000000000000000078000780	137	property	property.use_pressure_jitter	Brush.use_pressure_jitter	Jitter Pressure	toggle	0	
+node	body	0	1fff800000000000000000008000080	138	property	property.show_jitter_curve	Paint.show_jitter_curve	Show Jitter Curve	toggle	1	
+node	body	0	1fff800000000000000000008000080	139	property	property.show_jitter_curve	Paint.show_jitter_curve	Show Jitter Curve	toggle	0	
+node	body	0	1fff800000000000000000078000780	140	operator	template.curve_mapping	Curve Mapping		
+node	body	0	1fff800000000000000000078000780	141	property	property.jitter_unit	Brush.jitter_unit	Jitter Unit	choice	Brush	
+node	body	0	1fff800000000000000000078000780		separator
+node	body	0	1fff800000000000000000008000080	142	property	property.input_samples	Brush.input_samples	Input Samples	number	1	
+node	body	0	1fff800000000000000000008000080	142	property	property.use_unified_input_samples	UnifiedPaintSettings.use_unified_input_samples	Use Unified Input Samples	toggle	1	
+node	body	0	1fff800000000000000000078000780	143	property	property.input_samples	Brush.input_samples	Input Samples	number	1	
+node	body	0	1fff800000000000000000008000080	144	property	property.use_unified_input_samples	UnifiedPaintSettings.use_unified_input_samples	Use Unified Input Samples	toggle	0	
+panel	tool.sculpt	VIEW3D_PT_tools_brush_stroke_smooth_stroke	Stabilize Stroke	VIEW3D_PT_tools_brush_stroke	1	0	1fff800000000000000000078000780	145
+node	header	0			property	property.use_smooth_stroke	Brush.use_smooth_stroke	Smooth Stroke	toggle	0	
+node	body	0		145	property	property.smooth_stroke_radius	Brush.smooth_stroke_radius	Radius	number	75 px	
+node	body	0		145	property	property.smooth_stroke_factor	Brush.smooth_stroke_factor	Factor	number	0.900	
+panel	tool.sculpt	VIEW3D_PT_tools_brush_falloff	Falloff	VIEW3D_PT_tools_brush_settings	1	0	1fff800000000000000000078000780	
+node	body	0	1fff800000000000000000078000780		property	property.curve_distance_falloff_preset	Brush.curve_distance_falloff_preset	Falloff Curve Preset	choice	Smooth	
+node	body	0	1fff800000000000000000038000380		separator
+node	body	0	1fff800000000000000000038000380	146	property	property.falloff_shape	Brush.falloff_shape	Falloff Shape	choice	Sphere	
+node	body	0	1fff800000000000000000078000780	147	operator	template.curve_mapping	Curve Mapping		
+node	body	0	1fff800000000000000000038000380		separator
+node	body	0	1fff800000000000000000038000380	148	property	property.falloff_shape	Brush.falloff_shape	Falloff Shape	choice	Sphere	
+panel	tool.sculpt	VIEW3D_PT_tools_brush_falloff_normal	Normal Falloff	VIEW3D_PT_tools_brush_falloff	1	0	1fff800000000000000000040000400	
+node	header	0			property	property.use_normal_falloff	ImagePaint.use_normal_falloff	Normal	toggle	1	
+panel	tool.sculpt	VIEW3D_PT_tools_brush_display	Cursor	VIEW3D_PT_tools_brush_settings	1	0	1fff800000000000000000078000780	
+node	header	0			property	property.show_brush	Paint.show_brush	Show Brush	toggle	1	
+node	body	0	1fff800000000000000000078000780		property	property.cursor_color_add	Brush.cursor_color_add	Cursor Color	number	0.000|0.500|1.000|0.900	
+node	body	0	1fff800000000000000000008000080	149	property	property.cursor_color_subtract	Brush.cursor_color_subtract	Inverse Color	number	0.000|0.500|1.000|0.900	
+node	body	0	1fff800000000000000000078000780		separator
+node	body	0	1fff800000000000000000078000780		property	property.cursor_overlay_alpha	Brush.cursor_overlay_alpha	Falloff Opacity	number	33%	
+node	body	0	1fff800000000000000000078000780		property	property.use_cursor_overlay_override	Brush.use_cursor_overlay_override	Override Overlay	toggle	0	
+node	body	0	1fff800000000000000000078000780		property	property.use_cursor_overlay	Brush.use_cursor_overlay	Use Cursor Overlay	toggle	0	
+node	body	0	1fff800000000000000000058000580		property	property.texture_overlay_alpha	Brush.texture_overlay_alpha	Texture Opacity	number	33%	
+node	body	0	1fff800000000000000000058000580		property	property.use_primary_overlay_override	Brush.use_primary_overlay_override	Override Overlay	toggle	0	
+node	body	0	1fff800000000000000000058000580		property	property.use_primary_overlay	Brush.use_primary_overlay	Use Texture Overlay	toggle	0	
+panel	tool.sculpt	VIEW3D_PT_sculpt_dyntopo	Dyntopo		1	0	1fff800000000000000000008000080	
+node	header	0			operator	sculpt.dynamic_topology_toggle	Dynamic Topology Toggle		
+node	body	0			property	property.detail_size	Sculpt.detail_size	Detail Size	number	12.00	
+node	body	0			property	property.detail_refine_method	Sculpt.detail_refine_method	Refine Method	choice	Subdivide Collapse	
+node	body	0			property	property.detail_type_method	Sculpt.detail_type_method	Detailing	choice	Relative Detail	
+panel	tool.sculpt	VIEW3D_PT_sculpt_voxel_remesh	Remesh		1	0	1fff800000000000000000008000080	
+node	body	0			property	property.remesh_voxel_size	Mesh.remesh_voxel_size	Voxel Size	number	0.1 m	
+node	body	0			operator	sculpt.sample_detail_size.voxel	Sample Detail Size	EYEDROPPER	
+node	body	0			property	property.remesh_voxel_adaptivity	Mesh.remesh_voxel_adaptivity	Adaptivity	number	0 m	
+node	body	0			property	property.use_remesh_fix_poles	Mesh.use_remesh_fix_poles	Fix Poles	toggle	0	
+node	body	0			property	property.use_remesh_preserve_volume	Mesh.use_remesh_preserve_volume	Volume	toggle	1	
+node	body	0			property	property.use_remesh_preserve_attributes	Mesh.use_remesh_preserve_attributes	Attributes	toggle	1	
+node	body	0			operator	object.voxel_remesh	Remesh		
+panel	tool.sculpt	VIEW3D_PT_sculpt_symmetry	Symmetry		1	0	1fff800000000000000000008000080	
+node	body	0			property	property.use_mirror_x	Mesh.use_mirror_x	X	toggle	0	
+node	body	0			property	property.use_mirror_y	Mesh.use_mirror_y	Y	toggle	0	
+node	body	0			property	property.use_mirror_z	Mesh.use_mirror_z	Z	toggle	0	
+node	body	0			property	property.lock_x	Sculpt.lock_x	X	toggle	0	
+node	body	0			property	property.lock_y	Sculpt.lock_y	Y	toggle	0	
+node	body	0			property	property.lock_z	Sculpt.lock_z	Z	toggle	0	
+node	body	0			property	property.tile_x	Paint.tile_x	X	toggle	0	
+node	body	0			property	property.tile_y	Paint.tile_y	Y	toggle	0	
+node	body	0			property	property.tile_z	Paint.tile_z	Z	toggle	0	
+node	body	0			property	property.use_symmetry_feather	Paint.use_symmetry_feather	Feather	toggle	1	
+node	body	0			property	property.radial_symmetry	Mesh.radial_symmetry	Radial	number	1|1|1	
+node	body	0			property	property.tile_offset	Paint.tile_offset	Tile Offset	number	1 m|1 m|1 m	
+node	body	0			separator
+node	body	0			label	Symmetrize
+node	body	0			property	property.symmetrize_direction	Sculpt.symmetrize_direction	Direction	choice	-X to +X	
+node	body	0			property	property.merge_tolerance		Merge Distance	number	0.00050	
+node	body	0			operator	sculpt.symmetrize	Symmetrize		
+panel	tool.sculpt	VIEW3D_PT_sculpt_options	Options		1	0	1fff800000000000000000008000080	
+node	body	0			property	property.show_low_resolution	Paint.show_low_resolution	Fast Navigate	toggle	1	
+node	body	0			property	property.use_sculpt_delay_updates	Paint.use_sculpt_delay_updates	Delay Viewport Updates	toggle	1	
+node	body	0			property	property.use_deform_only	Sculpt.use_deform_only	Use Deform Only	toggle	0	
+panel	tool.sculpt	VIEW3D_PT_sculpt_options_gravity	Gravity	VIEW3D_PT_sculpt_options	0	0	1fff800000000000000000008000080	
+node	body	0			property	property.gravity	Sculpt.gravity	Factor	number	0.000	
+node	body	0			property	property.gravity_object	Sculpt.gravity_object	Orientation	reference	None	
+panel	tool.sculpt	WORKSPACE_PT_main	Workspace		1	0		
+node	body	0			property	property.use_pin_scene		Pin Scene	toggle	0	#1972
+node	body	0			property	property.object_mode		Mode	choice	Object Mode	#1972
+node	body	0			property	property.sequencer_scene		Sequencer Scene	reference	None	#159
+node	body	0			property	property.use_scene_time_sync		Sync Scene Time	toggle	0	#159
+panel	tool.sculpt	WORKSPACE_PT_addons	Filter Add-ons	WORKSPACE_PT_main	0	0		
+node	header	0			property	property.use_filter_by_owner		Use UI Tags	toggle	0	#157
+node	body	0			row	0
+node	body	1			boxed
+node	body	2			list	addons	Add-on	8
+panel	tool.sculpt	WORKSPACE_PT_custom_props	Custom Properties	WORKSPACE_PT_main	1	0		
+node	body	0			operator	wm.properties_add.workspace	New		#157
+panel	tool.texture_paint	VIEW3D_PT_tools_brush_select	Brush Asset		0	0	1fff800000000000000000078000780	
+node	body	0	1fff800000000000000000078000780		operator	template.asset_shelf_popover	Asset Shelf Popover		
+node	body	0	1fff800000000000000000050000500		property	property.name		Name	text	Paint Hard	
+node	body	0	1fff800000000000000000078000780		submenu	VIEW3D_MT_brush_context_menu	Brush Specials	DOWNARROW_HLT
+panel	tool.texture_paint	VIEW3D_PT_tools_brush_settings	Brush Settings		0	0	1fff800000000000000000078000780	
+node	body	0	1fff800000000000000000040000400	150	property	property.size	Brush.size	Size	number	100	
+node	body	0	1fff800000000000000000040000400	150	property	property.use_unified_size	UnifiedPaintSettings.use_unified_size	Use Unified Size	toggle	1	
+node	body	0	1fff800000000000000000040000400	150	property	property.use_pressure_size	Brush.use_pressure_size	Size Pressure	toggle	0	
+node	body	0	1fff800000000000000000040000400	151	property	property.show_size_curve	Paint.show_size_curve	Show Size Curve	toggle	1	
+node	body	0	1fff800000000000000000040000400	152	property	property.show_size_curve	Paint.show_size_curve	Show Size Curve	toggle	0	
+node	body	0	1fff800000000000000000040000400	151	operator	template.curve_mapping	Curve Mapping		
+node	body	0	1fff800000000000000000040000400	153	property	property.strength	Brush.strength	Strength	number	0.500	
+node	body	0	1fff800000000000000000040000400	153	property	property.use_unified_strength	UnifiedPaintSettings.use_unified_strength	Use Unified Strength	toggle	1	
+node	body	0	1fff800000000000000000040000400	153	property	property.use_pressure_strength	Brush.use_pressure_strength	Strength Pressure	toggle	1	
+node	body	0	1fff800000000000000000040000400	153	property	property.show_strength_curve	Paint.show_strength_curve	Show Strength Curve	toggle	0	
+node	body	0	1fff800000000000000000040000400	154	property	property.strength	Brush.strength	Strength	number	1.000	
+node	body	0	1fff800000000000000000040000400	154	property	property.use_unified_strength	UnifiedPaintSettings.use_unified_strength	Use Unified Strength	toggle	0	
+node	body	0	1fff800000000000000000040000400	154	property	property.use_pressure_strength	Brush.use_pressure_strength	Strength Pressure	toggle	1	
+node	body	0	1fff800000000000000000040000400	155	property	property.show_strength_curve	Paint.show_strength_curve	Show Strength Curve	toggle	1	
+node	body	0	1fff800000000000000000040000400	156	property	property.show_strength_curve	Paint.show_strength_curve	Show Strength Curve	toggle	0	
+node	body	0	1fff800000000000000000040000400	155	operator	template.curve_mapping	Curve Mapping		
+node	body	0	1fff800000000000000000040000400		separator
+node	body	0	1fff800000000000000000020000200		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000068000680	46	property	property.size	Brush.size	Size	number	70	
+node	body	0	1fff800000000000000000040000400	157	property	property.use_unified_size	UnifiedPaintSettings.use_unified_size	Use Unified Size	toggle	0	
+node	body	0	1fff800000000000000000068000680	48	property	property.use_pressure_size	Brush.use_pressure_size	Size Pressure	toggle	0	
+node	body	0	1fff800000000000000000040000400	157	property	property.show_size_curve	Paint.show_size_curve	Show Size Curve	toggle	0	
+node	body	0	1fff800000000000000000068000680		separator
+node	body	0	1fff800000000000000000068000680	46	property	property.strength	Brush.strength	Strength	number	0.500	
+node	body	0	1fff800000000000000000040000400	157	property	property.use_unified_strength	UnifiedPaintSettings.use_unified_strength	Use Unified Strength	toggle	0	
+node	body	0	1fff800000000000000000068000680	48	property	property.use_pressure_strength	Brush.use_pressure_strength	Strength Pressure	toggle	1	
+node	body	0	1fff800000000000000000040000400	157	property	property.show_strength_curve	Paint.show_strength_curve	Show Strength Curve	toggle	0	
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000070000700	158	property	property.blend	Brush.blend	Blend	choice	Mix	
+node	body	0	1fff800000000000000000070000700		separator
+node	body	0	1fff800000000000000000070000700	159	property	property.size	Brush.size	Size	number	70	
+node	body	0	1fff800000000000000000040000400	160	property	property.use_unified_size	UnifiedPaintSettings.use_unified_size	Use Unified Size	toggle	0	
+node	body	0	1fff800000000000000000070000700	159	property	property.use_pressure_size	Brush.use_pressure_size	Size Pressure	toggle	0	
+node	body	0	1fff800000000000000000040000400	160	property	property.show_size_curve	Paint.show_size_curve	Show Size Curve	toggle	0	
+node	body	0	1fff800000000000000000040000400	161	property	property.size	Brush.size	Size	number	100	
+node	body	0	1fff800000000000000000040000400	161	property	property.use_unified_size	UnifiedPaintSettings.use_unified_size	Use Unified Size	toggle	1	
+node	body	0	1fff800000000000000000040000400	161	property	property.use_pressure_size	Brush.use_pressure_size	Size Pressure	toggle	0	
+node	body	0	1fff800000000000000000040000400	162	property	property.show_size_curve	Paint.show_size_curve	Show Size Curve	toggle	1	
+node	body	0	1fff800000000000000000040000400	163	property	property.show_size_curve	Paint.show_size_curve	Show Size Curve	toggle	0	
+node	body	0	1fff800000000000000000040000400	164	property	property.strength	Brush.strength	Strength	number	0.500	
+node	body	0	1fff800000000000000000040000400	164	property	property.use_unified_strength	UnifiedPaintSettings.use_unified_strength	Use Unified Strength	toggle	1	
+node	body	0	1fff800000000000000000040000400	164	property	property.use_pressure_strength	Brush.use_pressure_strength	Strength Pressure	toggle	0	
+node	body	0	1fff800000000000000000040000400	164	property	property.show_strength_curve	Paint.show_strength_curve	Show Strength Curve	toggle	0	
+node	body	0	1fff800000000000000000070000700	165	operator	template.curve_mapping	Curve Mapping		
+node	body	0	1fff800000000000000000070000700	166	property	property.strength	Brush.strength	Strength	number	1.000	
+node	body	0	1fff800000000000000000040000400	167	property	property.use_unified_strength	UnifiedPaintSettings.use_unified_strength	Use Unified Strength	toggle	0	
+node	body	0	1fff800000000000000000070000700	166	property	property.use_pressure_strength	Brush.use_pressure_strength	Strength Pressure	toggle	0	
+node	body	0	1fff800000000000000000040000400	168	property	property.show_strength_curve	Paint.show_strength_curve	Show Strength Curve	toggle	1	
+node	body	0	1fff800000000000000000040000400	169	property	property.show_strength_curve	Paint.show_strength_curve	Show Strength Curve	toggle	0	
+node	body	0	1fff800000000000000000070000700	170	operator	template.curve_mapping	Curve Mapping		
+node	body	0	1fff800000000000000000070000700		separator
+node	body	0	1fff800000000000000000040000400	171	property	property.gradient_fill_mode	Brush.gradient_fill_mode	Gradient Fill Mode	choice	Linear	
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+panel	tool.texture_paint	VIEW3D_PT_tools_brush_color	Color Picker	VIEW3D_PT_tools_brush_settings	0	0	1fff800000000000000000058000580	118
+node	body	0	1fff800000000000000000050000500	172	operator	template.color_ramp	Color Ramp		
+node	body	0	1fff800000000000000000040000400	173	property	property.secondary_color	Brush.secondary_color	Background Color	number	1.000|1.000|1.000	
+node	body	0	1fff800000000000000000040000400	173	property	property.gradient_stroke_mode	Brush.gradient_stroke_mode	Gradient Mapping	choice	Pressure	
+node	body	0	1fff800000000000000000048000480	115	property	property.color_type	Brush.color_type	Color Type	choice	Color	
+node	body	0	1fff800000000000000000058000580	116	operator	template.color_picker	Color Picker		
+node	body	0	1fff800000000000000000058000580	116	property	property.color	Brush.color	Color	number	0.000|0.000|0.000	
+node	body	0	1fff800000000000000000058000580	116	property	property.secondary_color	Brush.secondary_color	Secondary Color	number	1.000|1.000|1.000	
+node	body	0	1fff800000000000000000058000580		separator
+node	body	0	1fff800000000000000000058000580	116	operator	paint.brush_colors_flip	Swap Colors	FILE_REFRESH	
+node	body	0	1fff800000000000000000040000400	174	property	property.use_unified_color	UnifiedPaintSettings.use_unified_color	Use Unified Color	toggle	0	
+node	body	0	1fff800000000000000000058000580	116	property	property.use_color_jitter	Brush.use_color_jitter	Randomize Color	toggle	0	
+node	body	0	1fff800000000000000000058000580	116	property	property.hue_jitter	Brush.hue_jitter	Hue	number	0.00	
+node	body	0	1fff800000000000000000058000580	116	property	property.use_stroke_random_hue	Brush.use_stroke_random_hue	Stroke Random	toggle	0	
+node	body	0	1fff800000000000000000058000580	116	property	property.use_random_press_hue	Brush.use_random_press_hue	Use Pressure	toggle	0	
+node	body	0	1fff800000000000000000058000580	116	property	property.saturation_jitter	Brush.saturation_jitter	Saturation	number	0.00	
+node	body	0	1fff800000000000000000058000580	116	property	property.use_stroke_random_sat	Brush.use_stroke_random_sat	Stroke Random	toggle	0	
+node	body	0	1fff800000000000000000058000580	116	property	property.use_random_press_sat	Brush.use_random_press_sat	Use Pressure	toggle	0	
+node	body	0	1fff800000000000000000058000580	116	property	property.value_jitter	Brush.value_jitter	Value	number	0.00	
+node	body	0	1fff800000000000000000058000580	116	property	property.use_stroke_random_val	Brush.use_stroke_random_val	Stroke Random	toggle	0	
+node	body	0	1fff800000000000000000058000580	116	property	property.use_random_press_val	Brush.use_random_press_val	Use Pressure	toggle	0	
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000040000400	175	operator	template.color_picker	Color Picker		
+node	body	0	1fff800000000000000000040000400	175	property	property.color	Brush.color	Color	number	0.000|0.000|0.000	
+node	body	0	1fff800000000000000000040000400	175	property	property.secondary_color	Brush.secondary_color	Secondary Color	number	1.000|1.000|1.000	
+node	body	0	1fff800000000000000000040000400		separator
+node	body	0	1fff800000000000000000040000400	175	operator	paint.brush_colors_flip	Swap Colors	FILE_REFRESH	
+node	body	0	1fff800000000000000000040000400	175	property	property.use_unified_color	UnifiedPaintSettings.use_unified_color	Use Unified Color	toggle	1	
+node	body	0	1fff800000000000000000040000400	175	property	property.use_color_jitter	Brush.use_color_jitter	Randomize Color	toggle	0	
+node	body	0	1fff800000000000000000040000400	175	property	property.hue_jitter	Brush.hue_jitter	Hue	number	0.00	
+node	body	0	1fff800000000000000000040000400	175	property	property.use_stroke_random_hue	Brush.use_stroke_random_hue	Stroke Random	toggle	0	
+node	body	0	1fff800000000000000000040000400	175	property	property.use_random_press_hue	Brush.use_random_press_hue	Use Pressure	toggle	0	
+node	body	0	1fff800000000000000000040000400	175	property	property.saturation_jitter	Brush.saturation_jitter	Saturation	number	0.00	
+node	body	0	1fff800000000000000000040000400	175	property	property.use_stroke_random_sat	Brush.use_stroke_random_sat	Stroke Random	toggle	0	
+node	body	0	1fff800000000000000000040000400	175	property	property.use_random_press_sat	Brush.use_random_press_sat	Use Pressure	toggle	0	
+node	body	0	1fff800000000000000000040000400	175	property	property.value_jitter	Brush.value_jitter	Value	number	0.00	
+node	body	0	1fff800000000000000000040000400	175	property	property.use_stroke_random_val	Brush.use_stroke_random_val	Stroke Random	toggle	0	
+node	body	0	1fff800000000000000000040000400	175	property	property.use_random_press_val	Brush.use_random_press_val	Use Pressure	toggle	0	
+node	body	0	1fff800000000000000000010000100		separator
+panel	tool.texture_paint	VIEW3D_PT_tools_brush_swatches	Color Palette	VIEW3D_PT_tools_brush_settings	1	0	1fff800000000000000000058000580	118
+node	body	0	1fff800000000000000000040000400	176	operator	template.ID	Data-Block		
+node	body	0	1fff800000000000000000040000400	177	operator	template.palette	Palette		
+panel	tool.texture_paint	VIEW3D_PT_tools_brush_settings_advanced	Advanced	VIEW3D_PT_tools_brush_settings	1	0	1fff800000000000000000078000780	
+node	body	0	1fff800000000000000000040000400		property	property.image_brush_type	Brush.image_brush_type	Brush Type	choice	Draw	
+node	body	0	1fff800000000000000000050000500		property	property.use_alpha	Brush.use_alpha	Affect Alpha	toggle	1	
+node	body	0	1fff800000000000000000040000400	178	property	property.direction	Brush.direction	Direction	choice	Soften	
+node	body	0	1fff800000000000000000040000400	178	property	property.sharp_threshold	Brush.sharp_threshold	Sharp Threshold	number	0.000	
+node	body	0	1fff800000000000000000040000400	178	property	property.blur_mode	Brush.blur_mode	Blur Mode	choice	Gaussian	
+node	body	0	1fff800000000000000000040000400	179	property	property.use_accumulate	Brush.use_accumulate	Accumulate	toggle	0	
+node	body	0	1fff800000000000000000040000400	180	property	property.weight	Brush.weight	Mask Value	number	1.000	
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+panel	tool.texture_paint	VIEW3D_PT_tools_brush_clone	Clone from Paint Slot	VIEW3D_PT_tools_brush_settings	1	0	1fff800000000000000000040000400	124
+node	header	0			property	property.use_clone_layer	ImagePaint.use_clone_layer	Clone Map	toggle	0	
+node	body	0		124	label	Source Clone Slot
+node	body	0			row	0
+node	body	1			boxed
+node	body	2			list	texture_paint_slots	Texture Slots	2
+panel	tool.texture_paint	VIEW3D_PT_tools_brush_texture	Texture	VIEW3D_PT_tools_brush_settings	1	0	1fff800000000000000000058000580	125
+node	body	0		125	operator	template.ID_preview	ID Preview		
+node	body	0		125	property	property.map_mode	BrushTextureSlot.map_mode	Mapping	choice	Area Plane	
+node	body	0			separator
+node	body	0		125	property	property.angle		Angle	number	0°	
+node	body	0		126	property	property.use_rake	BrushTextureSlot.use_rake	Rake	toggle	0	
+node	body	0		127	property	property.use_random	BrushTextureSlot.use_random	Random	toggle	0	
+node	body	0		125	property	property.offset		Offset	number	0 m|0 m|0 m	
+node	body	0		125	property	property.scale		Size	number	1.00|1.00|1.00	
+panel	tool.texture_paint	VIEW3D_PT_tools_mask_texture	Texture Mask	VIEW3D_PT_tools_brush_settings	1	0	1fff800000000000000000040000400	
+node	body	0			operator	template.ID_preview	ID Preview		
+node	body	0			property	property.mask_map_mode	BrushTextureSlot.mask_map_mode	Mask Mapping	choice	View Plane	
+node	body	0			property	property.use_pressure_masking	Brush.use_pressure_masking	Pressure Masking	choice	Off	
+node	body	0			property	property.angle		Angle	number	0°	
+node	body	0			property	property.use_rake	BrushTextureSlot.use_rake	Rake	toggle	0	
+node	body	0		181	property	property.use_random	BrushTextureSlot.use_random	Random	toggle	0	
+node	body	0			property	property.offset		Offset	number	0 m|0 m|0 m	
+node	body	0			property	property.scale		Size	number	1.00|1.00|1.00	
+panel	tool.texture_paint	VIEW3D_PT_tools_brush_stroke	Stroke	VIEW3D_PT_tools_brush_settings	1	0	1fff800000000000000000078000780	
+node	body	0	1fff800000000000000000078000780		property	property.stroke_method	Brush.stroke_method	Stroke Method	choice	Space	
+node	body	0	1fff800000000000000000078000780		separator
+node	body	0	1fff800000000000000000048000480	129	property	property.use_edge_to_edge	Brush.use_edge_to_edge	Edge to Edge	toggle	0	
+node	body	0	1fff800000000000000000078000780	130	property	property.rate	Brush.rate	Rate	number	0.100	
+node	body	0	1fff800000000000000000078000780	131	property	property.spacing	Brush.spacing	Spacing	number	10%	
+node	body	0	1fff800000000000000000078000780	132	property	property.use_pressure_spacing	Brush.use_pressure_spacing	Spacing Pressure	toggle	0	
+node	body	0	1fff800000000000000000048000480	133	property	property.use_space_attenuation	Brush.use_space_attenuation	Adjust Strength for Spacing	toggle	1	
+node	body	0	1fff800000000000000000078000780		separator
+node	body	0	1fff800000000000000000078000780	134	operator	template.ID	Data-Block		
+node	body	0	1fff800000000000000000078000780	134	operator	paintcurve.draw	Draw Curve		
+node	body	0	1fff800000000000000000078000780	131	property	property.dash_ratio	Brush.dash_ratio	Dash Ratio	number	1.000	
+node	body	0	1fff800000000000000000078000780	131	property	property.dash_samples	Brush.dash_samples	Dash Length	number	20	
+node	body	0	1fff800000000000000000078000780		separator
+node	body	0	1fff800000000000000000078000780	135	property	property.jitter_absolute	Brush.jitter_absolute	Jitter	number	0 px	
+node	body	0	1fff800000000000000000078000780	135	property	property.use_pressure_jitter	Brush.use_pressure_jitter	Jitter Pressure	toggle	0	
+node	body	0	1fff800000000000000000040000400	182	property	property.show_jitter_curve	Paint.show_jitter_curve	Show Jitter Curve	toggle	0	
+node	body	0	1fff800000000000000000078000780	137	property	property.jitter	Brush.jitter	Jitter	number	0.0000	
+node	body	0	1fff800000000000000000078000780	137	property	property.use_pressure_jitter	Brush.use_pressure_jitter	Jitter Pressure	toggle	0	
+node	body	0	1fff800000000000000000040000400	183	property	property.show_jitter_curve	Paint.show_jitter_curve	Show Jitter Curve	toggle	1	
+node	body	0	1fff800000000000000000040000400	184	property	property.show_jitter_curve	Paint.show_jitter_curve	Show Jitter Curve	toggle	0	
+node	body	0	1fff800000000000000000078000780	140	operator	template.curve_mapping	Curve Mapping		
+node	body	0	1fff800000000000000000078000780	141	property	property.jitter_unit	Brush.jitter_unit	Jitter Unit	choice	Brush	
+node	body	0	1fff800000000000000000078000780		separator
+node	body	0	1fff800000000000000000040000400	185	property	property.input_samples	Brush.input_samples	Input Samples	number	1	
+node	body	0	1fff800000000000000000040000400	185	property	property.use_unified_input_samples	UnifiedPaintSettings.use_unified_input_samples	Use Unified Input Samples	toggle	1	
+node	body	0	1fff800000000000000000078000780	143	property	property.input_samples	Brush.input_samples	Input Samples	number	1	
+node	body	0	1fff800000000000000000040000400	186	property	property.use_unified_input_samples	UnifiedPaintSettings.use_unified_input_samples	Use Unified Input Samples	toggle	0	
+panel	tool.texture_paint	VIEW3D_PT_tools_brush_stroke_smooth_stroke	Stabilize Stroke	VIEW3D_PT_tools_brush_stroke	1	0	1fff800000000000000000078000780	145
+node	header	0			property	property.use_smooth_stroke	Brush.use_smooth_stroke	Smooth Stroke	toggle	0	
+node	body	0		145	property	property.smooth_stroke_radius	Brush.smooth_stroke_radius	Radius	number	75 px	
+node	body	0		145	property	property.smooth_stroke_factor	Brush.smooth_stroke_factor	Factor	number	0.900	
+panel	tool.texture_paint	VIEW3D_PT_tools_brush_falloff	Falloff	VIEW3D_PT_tools_brush_settings	1	0	1fff800000000000000000078000780	
+node	body	0	1fff800000000000000000078000780		property	property.curve_distance_falloff_preset	Brush.curve_distance_falloff_preset	Falloff Curve Preset	choice	Smooth	
+node	body	0	1fff800000000000000000038000380		separator
+node	body	0	1fff800000000000000000078000780	147	operator	template.curve_mapping	Curve Mapping		
+node	body	0	1fff800000000000000000038000380		separator
+panel	tool.texture_paint	VIEW3D_PT_tools_brush_falloff_normal	Normal Falloff	VIEW3D_PT_tools_brush_falloff	1	0	1fff800000000000000000040000400	
+node	header	0			property	property.use_normal_falloff	ImagePaint.use_normal_falloff	Normal	toggle	1	
+node	body	0			property	property.normal_angle	ImagePaint.normal_angle	Angle	number	80	
+panel	tool.texture_paint	VIEW3D_PT_tools_brush_display	Cursor	VIEW3D_PT_tools_brush_settings	1	0	1fff800000000000000000078000780	
+node	header	0			property	property.show_brush	Paint.show_brush	Show Brush	toggle	1	
+node	body	0	1fff800000000000000000078000780		property	property.cursor_color_add	Brush.cursor_color_add	Cursor Color	number	0.000|0.500|1.000|0.900	
+node	body	0	1fff800000000000000000078000780		separator
+node	body	0	1fff800000000000000000078000780		property	property.cursor_overlay_alpha	Brush.cursor_overlay_alpha	Falloff Opacity	number	33%	
+node	body	0	1fff800000000000000000078000780		property	property.use_cursor_overlay_override	Brush.use_cursor_overlay_override	Override Overlay	toggle	0	
+node	body	0	1fff800000000000000000078000780		property	property.use_cursor_overlay	Brush.use_cursor_overlay	Use Cursor Overlay	toggle	0	
+node	body	0	1fff800000000000000000058000580		property	property.texture_overlay_alpha	Brush.texture_overlay_alpha	Texture Opacity	number	33%	
+node	body	0	1fff800000000000000000058000580		property	property.use_primary_overlay_override	Brush.use_primary_overlay_override	Override Overlay	toggle	0	
+node	body	0	1fff800000000000000000058000580		property	property.use_primary_overlay	Brush.use_primary_overlay	Use Texture Overlay	toggle	0	
+node	body	0	1fff800000000000000000040000400		property	property.mask_overlay_alpha	Brush.mask_overlay_alpha	Mask Texture Opacity	number	33%	
+node	body	0	1fff800000000000000000040000400		property	property.use_secondary_overlay_override	Brush.use_secondary_overlay_override	Override Overlay	toggle	0	
+node	body	0	1fff800000000000000000040000400		property	property.use_secondary_overlay	Brush.use_secondary_overlay	Use Texture Overlay	toggle	0	
+panel	tool.texture_paint	VIEW3D_PT_tools_imagepaint_symmetry	Symmetry		1	0	1fff800000000000000000040000400	
+node	body	0			label	Mirror
+node	body	0			property	property.use_mirror_x	Mesh.use_mirror_x	X	toggle	0	
+node	body	0			property	property.use_mirror_y	Mesh.use_mirror_y	Y	toggle	0	
+node	body	0			property	property.use_mirror_z	Mesh.use_mirror_z	Z	toggle	0	
+panel	tool.texture_paint	VIEW3D_PT_tools_imagepaint_options	Options		1	0	1fff800000000000000000040000400	
+node	body	0			property	property.seam_bleed	ImagePaint.seam_bleed	Bleed	number	2 px	
+node	body	0			property	property.dither	ImagePaint.dither	Dither	number	0.000	
+node	body	0			property	property.use_occlude	ImagePaint.use_occlude	Occlude	toggle	1	
+node	body	0			property	property.use_backface_culling	ImagePaint.use_backface_culling	Backface Culling	toggle	1	
+panel	tool.texture_paint	VIEW3D_PT_tools_imagepaint_options_external	External	VIEW3D_PT_tools_imagepaint_options	1	0	1fff800000000000000000040000400	
+node	body	0			property	property.screen_grab_size	ImagePaint.screen_grab_size	Screen Grab Size	number	512 px|512 px	
+node	body	0			separator
+node	body	0			operator	image.project_edit	Quick Edit		
+node	body	0			operator	image.project_apply	Apply		
+node	body	0			operator	paint.project_image	Apply Camera Image		
+panel	tool.texture_paint	WORKSPACE_PT_main	Workspace		1	0		
+node	body	0			property	property.use_pin_scene		Pin Scene	toggle	0	#1972
+node	body	0			property	property.object_mode		Mode	choice	Object Mode	#1972
+node	body	0			property	property.sequencer_scene		Sequencer Scene	reference	None	#159
+node	body	0			property	property.use_scene_time_sync		Sync Scene Time	toggle	0	#159
+panel	tool.texture_paint	WORKSPACE_PT_addons	Filter Add-ons	WORKSPACE_PT_main	0	0		
+node	header	0			property	property.use_filter_by_owner		Use UI Tags	toggle	0	
+node	body	0			row	0
+node	body	1			boxed
+node	body	2			list	addons	Add-on	8
+panel	tool.texture_paint	WORKSPACE_PT_custom_props	Custom Properties	WORKSPACE_PT_main	1	0		
+node	body	0			operator	wm.properties_add.workspace	New		#157
+panel	tool.vertex_paint	VIEW3D_PT_tools_brush_select	Brush Asset		0	0	1fff800000000000000000078000780	
+node	body	0	1fff800000000000000000078000780		operator	template.asset_shelf_popover	Asset Shelf Popover		
+node	body	0	1fff800000000000000000050000500		property	property.name		Name	text	Paint Hard	
+node	body	0	1fff800000000000000000078000780		submenu	VIEW3D_MT_brush_context_menu	Brush Specials	DOWNARROW_HLT
+panel	tool.vertex_paint	VIEW3D_PT_tools_brush_settings	Brush Settings		0	0	1fff800000000000000000078000780	
+node	body	0	1fff800000000000000000040000400		separator
+node	body	0	1fff800000000000000000020000200		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000068000680		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000070000700	158	property	property.blend	Brush.blend	Blend	choice	Mix	
+node	body	0	1fff800000000000000000070000700		separator
+node	body	0	1fff800000000000000000070000700	159	property	property.size	Brush.size	Size	number	70	
+node	body	0	1fff800000000000000000010000100	187	property	property.use_unified_size	UnifiedPaintSettings.use_unified_size	Use Unified Size	toggle	0	
+node	body	0	1fff800000000000000000070000700	159	property	property.use_pressure_size	Brush.use_pressure_size	Size Pressure	toggle	0	
+node	body	0	1fff800000000000000000010000100	187	property	property.show_size_curve	Paint.show_size_curve	Show Size Curve	toggle	0	
+node	body	0	1fff800000000000000000010000100	188	property	property.size	Brush.size	Size	number	100	
+node	body	0	1fff800000000000000000010000100	188	property	property.use_unified_size	UnifiedPaintSettings.use_unified_size	Use Unified Size	toggle	1	
+node	body	0	1fff800000000000000000010000100	188	property	property.use_pressure_size	Brush.use_pressure_size	Size Pressure	toggle	0	
+node	body	0	1fff800000000000000000010000100	189	property	property.show_size_curve	Paint.show_size_curve	Show Size Curve	toggle	1	
+node	body	0	1fff800000000000000000010000100	190	property	property.show_size_curve	Paint.show_size_curve	Show Size Curve	toggle	0	
+node	body	0	1fff800000000000000000070000700	165	operator	template.curve_mapping	Curve Mapping		
+node	body	0	1fff800000000000000000010000100	191	property	property.strength	Brush.strength	Strength	number	0.500	
+node	body	0	1fff800000000000000000010000100	191	property	property.use_unified_strength	UnifiedPaintSettings.use_unified_strength	Use Unified Strength	toggle	1	
+node	body	0	1fff800000000000000000010000100	191	property	property.use_pressure_strength	Brush.use_pressure_strength	Strength Pressure	toggle	0	
+node	body	0	1fff800000000000000000010000100	191	property	property.show_strength_curve	Paint.show_strength_curve	Show Strength Curve	toggle	0	
+node	body	0	1fff800000000000000000070000700	166	property	property.strength	Brush.strength	Strength	number	1.000	
+node	body	0	1fff800000000000000000010000100	192	property	property.use_unified_strength	UnifiedPaintSettings.use_unified_strength	Use Unified Strength	toggle	0	
+node	body	0	1fff800000000000000000070000700	166	property	property.use_pressure_strength	Brush.use_pressure_strength	Strength Pressure	toggle	0	
+node	body	0	1fff800000000000000000010000100	193	property	property.show_strength_curve	Paint.show_strength_curve	Show Strength Curve	toggle	1	
+node	body	0	1fff800000000000000000010000100	194	property	property.show_strength_curve	Paint.show_strength_curve	Show Strength Curve	toggle	0	
+node	body	0	1fff800000000000000000070000700	170	operator	template.curve_mapping	Curve Mapping		
+node	body	0	1fff800000000000000000070000700		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+panel	tool.vertex_paint	VIEW3D_PT_tools_brush_color	Color Picker	VIEW3D_PT_tools_brush_settings	0	0	1fff800000000000000000058000580	118
+node	body	0	1fff800000000000000000050000500	172	operator	template.color_ramp	Color Ramp		
+node	body	0	1fff800000000000000000010000100	195	property	property.secondary_color	Brush.secondary_color	Background Color	number	1.000|1.000|1.000	
+node	body	0	1fff800000000000000000010000100	195	property	property.gradient_stroke_mode	Brush.gradient_stroke_mode	Gradient Mapping	choice	Pressure	
+node	body	0	1fff800000000000000000058000580	116	operator	template.color_picker	Color Picker		
+node	body	0	1fff800000000000000000058000580	116	property	property.color	Brush.color	Color	number	0.000|0.000|0.000	
+node	body	0	1fff800000000000000000058000580	116	property	property.secondary_color	Brush.secondary_color	Secondary Color	number	1.000|1.000|1.000	
+node	body	0	1fff800000000000000000058000580		separator
+node	body	0	1fff800000000000000000058000580	116	operator	paint.brush_colors_flip	Swap Colors	FILE_REFRESH	
+node	body	0	1fff800000000000000000010000100	196	property	property.use_unified_color	UnifiedPaintSettings.use_unified_color	Use Unified Color	toggle	0	
+node	body	0	1fff800000000000000000058000580	116	property	property.use_color_jitter	Brush.use_color_jitter	Randomize Color	toggle	0	
+node	body	0	1fff800000000000000000058000580	116	property	property.hue_jitter	Brush.hue_jitter	Hue	number	0.00	
+node	body	0	1fff800000000000000000058000580	116	property	property.use_stroke_random_hue	Brush.use_stroke_random_hue	Stroke Random	toggle	0	
+node	body	0	1fff800000000000000000058000580	116	property	property.use_random_press_hue	Brush.use_random_press_hue	Use Pressure	toggle	0	
+node	body	0	1fff800000000000000000058000580	116	property	property.saturation_jitter	Brush.saturation_jitter	Saturation	number	0.00	
+node	body	0	1fff800000000000000000058000580	116	property	property.use_stroke_random_sat	Brush.use_stroke_random_sat	Stroke Random	toggle	0	
+node	body	0	1fff800000000000000000058000580	116	property	property.use_random_press_sat	Brush.use_random_press_sat	Use Pressure	toggle	0	
+node	body	0	1fff800000000000000000058000580	116	property	property.value_jitter	Brush.value_jitter	Value	number	0.00	
+node	body	0	1fff800000000000000000058000580	116	property	property.use_stroke_random_val	Brush.use_stroke_random_val	Stroke Random	toggle	0	
+node	body	0	1fff800000000000000000058000580	116	property	property.use_random_press_val	Brush.use_random_press_val	Use Pressure	toggle	0	
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000040000400		separator
+node	body	0	1fff800000000000000000010000100	197	operator	template.color_picker	Color Picker		
+node	body	0	1fff800000000000000000010000100	197	property	property.color	Brush.color	Color	number	0.000|0.000|0.000	
+node	body	0	1fff800000000000000000010000100	197	property	property.secondary_color	Brush.secondary_color	Secondary Color	number	1.000|1.000|1.000	
+node	body	0	1fff800000000000000000010000100		separator
+node	body	0	1fff800000000000000000010000100	197	operator	paint.brush_colors_flip	Swap Colors	FILE_REFRESH	
+node	body	0	1fff800000000000000000010000100	197	property	property.use_unified_color	UnifiedPaintSettings.use_unified_color	Use Unified Color	toggle	1	
+node	body	0	1fff800000000000000000010000100	197	property	property.use_color_jitter	Brush.use_color_jitter	Randomize Color	toggle	0	
+node	body	0	1fff800000000000000000010000100	197	property	property.hue_jitter	Brush.hue_jitter	Hue	number	0.00	
+node	body	0	1fff800000000000000000010000100	197	property	property.use_stroke_random_hue	Brush.use_stroke_random_hue	Stroke Random	toggle	0	
+node	body	0	1fff800000000000000000010000100	197	property	property.use_random_press_hue	Brush.use_random_press_hue	Use Pressure	toggle	0	
+node	body	0	1fff800000000000000000010000100	197	property	property.saturation_jitter	Brush.saturation_jitter	Saturation	number	0.00	
+node	body	0	1fff800000000000000000010000100	197	property	property.use_stroke_random_sat	Brush.use_stroke_random_sat	Stroke Random	toggle	0	
+node	body	0	1fff800000000000000000010000100	197	property	property.use_random_press_sat	Brush.use_random_press_sat	Use Pressure	toggle	0	
+node	body	0	1fff800000000000000000010000100	197	property	property.value_jitter	Brush.value_jitter	Value	number	0.00	
+node	body	0	1fff800000000000000000010000100	197	property	property.use_stroke_random_val	Brush.use_stroke_random_val	Stroke Random	toggle	0	
+node	body	0	1fff800000000000000000010000100	197	property	property.use_random_press_val	Brush.use_random_press_val	Use Pressure	toggle	0	
+panel	tool.vertex_paint	VIEW3D_PT_tools_brush_swatches	Color Palette	VIEW3D_PT_tools_brush_settings	1	0	1fff800000000000000000058000580	118
+node	body	0	1fff800000000000000000010000100	198	operator	template.ID	Data-Block		
+node	body	0	1fff800000000000000000010000100	199	operator	template.palette	Palette		
+panel	tool.vertex_paint	VIEW3D_PT_tools_brush_settings_advanced	Advanced	VIEW3D_PT_tools_brush_settings	1	0	1fff800000000000000000078000780	
+node	body	0	1fff800000000000000000010000100		property	property.vertex_brush_type	Brush.vertex_brush_type	Brush Type	choice	Draw	
+node	body	0	1fff800000000000000000050000500		property	property.use_alpha	Brush.use_alpha	Affect Alpha	toggle	1	
+node	body	0	1fff800000000000000000010000100	200	property	property.use_accumulate	Brush.use_accumulate	Accumulate	toggle	0	
+node	body	0	1fff800000000000000000038000380		property	property.use_frontface	Brush.use_frontface	Front Faces Only	toggle	0	
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+node	body	0	1fff800000000000000000008000080		separator
+panel	tool.vertex_paint	VIEW3D_PT_tools_brush_clone	Clone from Paint Slot	VIEW3D_PT_tools_brush_settings	1	0	1fff800000000000000000040000400	124
+node	header	0			property	property.use_clone_layer	ImagePaint.use_clone_layer	Clone Map	toggle	0	
+panel	tool.vertex_paint	VIEW3D_PT_tools_brush_texture	Texture	VIEW3D_PT_tools_brush_settings	1	0	1fff800000000000000000058000580	125
+node	body	0		125	operator	template.ID_preview	ID Preview		
+node	body	0		125	property	property.map_mode	BrushTextureSlot.map_mode	Mapping	choice	Area Plane	
+node	body	0			separator
+node	body	0		125	property	property.angle		Angle	number	0°	
+node	body	0		126	property	property.use_rake	BrushTextureSlot.use_rake	Rake	toggle	0	
+node	body	0		127	property	property.use_random	BrushTextureSlot.use_random	Random	toggle	0	
+node	body	0		125	property	property.offset		Offset	number	0 m|0 m|0 m	
+node	body	0		125	property	property.scale		Size	number	1.00|1.00|1.00	
+panel	tool.vertex_paint	VIEW3D_PT_tools_mask_texture	Texture Mask	VIEW3D_PT_tools_brush_settings	1	0	1fff800000000000000000040000400	
+panel	tool.vertex_paint	VIEW3D_PT_tools_brush_stroke	Stroke	VIEW3D_PT_tools_brush_settings	1	0	1fff800000000000000000078000780	
+node	body	0	1fff800000000000000000078000780		property	property.stroke_method	Brush.stroke_method	Stroke Method	choice	Space	
+node	body	0	1fff800000000000000000078000780		separator
+node	body	0	1fff800000000000000000078000780	130	property	property.rate	Brush.rate	Rate	number	0.100	
+node	body	0	1fff800000000000000000078000780	131	property	property.spacing	Brush.spacing	Spacing	number	10%	
+node	body	0	1fff800000000000000000078000780	132	property	property.use_pressure_spacing	Brush.use_pressure_spacing	Spacing Pressure	toggle	0	
+node	body	0	1fff800000000000000000078000780		separator
+node	body	0	1fff800000000000000000078000780	134	operator	template.ID	Data-Block		
+node	body	0	1fff800000000000000000078000780	134	operator	paintcurve.draw	Draw Curve		
+node	body	0	1fff800000000000000000078000780	131	property	property.dash_ratio	Brush.dash_ratio	Dash Ratio	number	1.000	
+node	body	0	1fff800000000000000000078000780	131	property	property.dash_samples	Brush.dash_samples	Dash Length	number	20	
+node	body	0	1fff800000000000000000078000780		separator
+node	body	0	1fff800000000000000000078000780	135	property	property.jitter_absolute	Brush.jitter_absolute	Jitter	number	0 px	
+node	body	0	1fff800000000000000000078000780	135	property	property.use_pressure_jitter	Brush.use_pressure_jitter	Jitter Pressure	toggle	0	
+node	body	0	1fff800000000000000000010000100	201	property	property.show_jitter_curve	Paint.show_jitter_curve	Show Jitter Curve	toggle	0	
+node	body	0	1fff800000000000000000078000780	137	property	property.jitter	Brush.jitter	Jitter	number	0.0000	
+node	body	0	1fff800000000000000000078000780	137	property	property.use_pressure_jitter	Brush.use_pressure_jitter	Jitter Pressure	toggle	0	
+node	body	0	1fff800000000000000000010000100	202	property	property.show_jitter_curve	Paint.show_jitter_curve	Show Jitter Curve	toggle	1	
+node	body	0	1fff800000000000000000010000100	203	property	property.show_jitter_curve	Paint.show_jitter_curve	Show Jitter Curve	toggle	0	
+node	body	0	1fff800000000000000000078000780	140	operator	template.curve_mapping	Curve Mapping		
+node	body	0	1fff800000000000000000078000780	141	property	property.jitter_unit	Brush.jitter_unit	Jitter Unit	choice	Brush	
+node	body	0	1fff800000000000000000078000780		separator
+node	body	0	1fff800000000000000000010000100	204	property	property.input_samples	Brush.input_samples	Input Samples	number	1	
+node	body	0	1fff800000000000000000010000100	204	property	property.use_unified_input_samples	UnifiedPaintSettings.use_unified_input_samples	Use Unified Input Samples	toggle	1	
+node	body	0	1fff800000000000000000078000780	143	property	property.input_samples	Brush.input_samples	Input Samples	number	1	
+node	body	0	1fff800000000000000000010000100	205	property	property.use_unified_input_samples	UnifiedPaintSettings.use_unified_input_samples	Use Unified Input Samples	toggle	0	
+panel	tool.vertex_paint	VIEW3D_PT_tools_brush_stroke_smooth_stroke	Stabilize Stroke	VIEW3D_PT_tools_brush_stroke	1	0	1fff800000000000000000078000780	145
+node	header	0			property	property.use_smooth_stroke	Brush.use_smooth_stroke	Smooth Stroke	toggle	0	
+node	body	0		145	property	property.smooth_stroke_radius	Brush.smooth_stroke_radius	Radius	number	75 px	
+node	body	0		145	property	property.smooth_stroke_factor	Brush.smooth_stroke_factor	Factor	number	0.900	
+panel	tool.vertex_paint	VIEW3D_PT_tools_brush_falloff	Falloff	VIEW3D_PT_tools_brush_settings	1	0	1fff800000000000000000078000780	
+node	body	0	1fff800000000000000000078000780		property	property.curve_distance_falloff_preset	Brush.curve_distance_falloff_preset	Falloff Curve Preset	choice	Smooth	
+node	body	0	1fff800000000000000000038000380		separator
+node	body	0	1fff800000000000000000038000380	146	property	property.falloff_shape	Brush.falloff_shape	Falloff Shape	choice	Sphere	
+node	body	0	1fff800000000000000000078000780	147	operator	template.curve_mapping	Curve Mapping		
+node	body	0	1fff800000000000000000038000380		separator
+node	body	0	1fff800000000000000000038000380	148	property	property.falloff_shape	Brush.falloff_shape	Falloff Shape	choice	Sphere	
+panel	tool.vertex_paint	VIEW3D_PT_tools_brush_falloff_normal	Normal Falloff	VIEW3D_PT_tools_brush_falloff	1	0	1fff800000000000000000040000400	
+node	header	0			property	property.use_normal_falloff	ImagePaint.use_normal_falloff	Normal	toggle	1	
+panel	tool.vertex_paint	VIEW3D_PT_tools_brush_display	Cursor	VIEW3D_PT_tools_brush_settings	1	0	1fff800000000000000000078000780	
+node	header	0			property	property.show_brush	Paint.show_brush	Show Brush	toggle	1	
+node	body	0	1fff800000000000000000078000780		property	property.cursor_color_add	Brush.cursor_color_add	Cursor Color	number	0.000|0.500|1.000|0.900	
+node	body	0	1fff800000000000000000078000780		separator
+node	body	0	1fff800000000000000000078000780		property	property.cursor_overlay_alpha	Brush.cursor_overlay_alpha	Falloff Opacity	number	33%	
+node	body	0	1fff800000000000000000078000780		property	property.use_cursor_overlay_override	Brush.use_cursor_overlay_override	Override Overlay	toggle	0	
+node	body	0	1fff800000000000000000078000780		property	property.use_cursor_overlay	Brush.use_cursor_overlay	Use Cursor Overlay	toggle	0	
+node	body	0	1fff800000000000000000058000580		property	property.texture_overlay_alpha	Brush.texture_overlay_alpha	Texture Opacity	number	33%	
+node	body	0	1fff800000000000000000058000580		property	property.use_primary_overlay_override	Brush.use_primary_overlay_override	Override Overlay	toggle	0	
+node	body	0	1fff800000000000000000058000580		property	property.use_primary_overlay	Brush.use_primary_overlay	Use Texture Overlay	toggle	0	
+panel	tool.vertex_paint	VIEW3D_PT_tools_vertexpaint_options	Options		1	0	0	

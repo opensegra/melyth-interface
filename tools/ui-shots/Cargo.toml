@@ -1,0 +1,25 @@
+[package]
+name = "ui-shots"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+description = "Paints named pieces of the real interface headlessly to PNG files, with no window, no app and no engine session"
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "ui-shots"
+path = "src/main.rs"
+test = false
+
+[dependencies]
+melyth-foundation.workspace = true
+melyth-interface-draw.workspace = true
+melyth-interface.workspace = true
+melyth-render-core.workspace = true
+png.workspace = true
+pollster.workspace = true
+thiserror.workspace = true
+wgpu.workspace = true

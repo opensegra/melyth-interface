@@ -1,0 +1,8 @@
+FORCE_FIELD	Force Field	object.forcefield_toggle		object.forcefield_toggle	FORCE_FORCE	0	left		
+COLLISION	Collision	object.modifier_add	collision		MOD_PHYSICS	0	left	use	HIDE_OFF
+CLOTH	Cloth	object.modifier_add	cloth		MOD_CLOTH	1	left		
+DYNAMIC_PAINT	Dynamic Paint	object.modifier_add	dynamic_paint		MOD_DYNAMICPAINT	1	left		
+SOFT_BODY	Soft Body	object.modifier_add	soft_body		MOD_SOFT	1	right		
+FLUID	Fluid	object.modifier_add	fluid		MOD_FLUIDSIM	1	right		
+RIGID_BODY	Rigid Body	rigidbody.object_add		rigidbody.object_remove	RIGID_BODY	0	right		
+RIGID_BODY_CONSTRAINT	Rigid Body Constraint	rigidbody.constraint_add		rigidbody.constraint_remove	RIGID_BODY_CONSTRAINT	0	right		

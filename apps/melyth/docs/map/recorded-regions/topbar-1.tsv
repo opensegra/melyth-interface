@@ -1,0 +1,5 @@
+editor	region	panel	label	state	path
+topbar	header.topbar.name	TOPBAR_PT_name	Rename Active Item	data	crates/interface/data/interface/panels/panels_header.tsv
+topbar	header.topbar.name_marker	TOPBAR_PT_name_marker	Rename Marker	table	crates/interface/data/interface/panels/panels_header.tsv
+topbar	header.topbar.tool_settings_extra	TOPBAR_PT_tool_settings_extra	Extra Options	table	crates/interface/data/interface/panels/panels_header.tsv
+topbar	header.topbar.tool_fallback	TOPBAR_PT_tool_fallback	Layers	table	crates/interface/data/interface/panels/panels_header.tsv

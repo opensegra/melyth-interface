@@ -1,0 +1,244 @@
+use crate::layout::default_theme::default_theme;
+use glam::Vec3;
+use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_foundation::interface_theme::space_colours::{SpaceKind, space_colours};
+use melyth_foundation::interface_theme::space_theme_colour::SpaceThemeColour;
+use melyth_imaging::color_models::{hsv_to_rgb, rgb_to_hsv};
+
+use crate::media_editors::media_editor_snapshot::{SequencerStrip, ShownStripKind, StripColourTag};
+
+pub const fn rgba_of_hex(packed: u32) -> Rgba {
+    Rgba::new(
+        ((packed >> 24) & 0xff) as f32 / 255.0,
+        ((packed >> 16) & 0xff) as f32 / 255.0,
+        ((packed >> 8) & 0xff) as f32 / 255.0,
+        (packed & 0xff) as f32 / 255.0,
+    )
+}
+
+pub const TRANSPARENT: Rgba = rgba_of_hex(0x0000_0000);
+pub fn header_back() -> Rgba {
+    space_colours(SpaceKind::Sequencer).header
+}
+pub fn header_edge() -> Rgba {
+    default_theme().regular.outline
+}
+pub fn region_edge() -> Rgba {
+    default_theme().regular.outline
+}
+pub const PICTURE_TINT: Rgba = rgba_of_hex(0xffff_ffff);
+pub const DISABLED_ALPHA: f32 = 0.5;
+
+pub fn sequencer_back() -> Rgba {
+    space_colours(SpaceKind::Sequencer).back
+}
+pub fn channel_back() -> Rgba {
+    default_theme().panel_header
+}
+pub fn channel_text() -> Rgba {
+    space_colours(SpaceKind::Sequencer).text
+}
+pub fn row_alternate() -> Rgba {
+    static HELD: SpaceThemeColour =
+        SpaceThemeColour::new(SpaceKind::Sequencer, "row_alternate", rgba_of_hex(0xffff_ff05));
+
+    HELD.drawn()
+}
+pub fn scrub_back() -> Rgba {
+    default_theme().scrub_back
+}
+pub fn scrub_text() -> Rgba {
+    default_theme().scrub_text
+}
+pub fn major_grid() -> Rgba {
+    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Sequencer, "grid", rgba_of_hex(0x3030_30ff));
+
+    HELD.drawn()
+}
+pub const MINOR_GRID: Rgba = rgba_of_hex(0x2424_24ff);
+pub const OUTSIDE_RANGE: Rgba = rgba_of_hex(0x0000_0040);
+pub const OUTSIDE_PREVIEW: Rgba = rgba_of_hex(0x8834_0048);
+pub const PLAYHEAD: Rgba = rgba_of_hex(0x4772_b3ff);
+pub const PLAYHEAD_SHADOW: Rgba = rgba_of_hex(0x1c1c_1cff);
+pub const PLAYHEAD_TEXT: Rgba = rgba_of_hex(0xffff_ffff);
+pub fn active_strip() -> Rgba {
+    static HELD: SpaceThemeColour =
+        SpaceThemeColour::new(SpaceKind::Sequencer, "active_strip", rgba_of_hex(0xffff_ffff));
+
+    HELD.drawn()
+}
+pub fn selected_strip() -> Rgba {
+    static HELD: SpaceThemeColour =
+        SpaceThemeColour::new(SpaceKind::Sequencer, "selected_strip", rgba_of_hex(0xff8f_0dff));
+
+    HELD.drawn()
+}
+pub const STRIP_TEXT: Rgba = rgba_of_hex(0xffff_ffff);
+pub const STRIP_TEXT_IDLE: Rgba = rgba_of_hex(0x0000_00ff);
+pub const STRIP_TEXT_MUTED: Rgba = rgba_of_hex(0xc0c0_c0ff);
+pub const MUTED_TEXT_ALPHA: f32 = 0.66;
+pub fn notice_text() -> Rgba {
+    default_theme().text_dimmed
+}
+pub fn notice_title() -> Rgba {
+    default_theme().text
+}
+
+pub fn preview_back() -> Rgba {
+    static HELD: SpaceThemeColour =
+        SpaceThemeColour::new(SpaceKind::Sequencer, "preview_back", rgba_of_hex(0x0000_00ff));
+
+    HELD.drawn()
+}
+pub fn preview_border() -> Rgba {
+    space_colours(SpaceKind::Sequencer).back
+}
+pub fn preview_safe_area() -> Rgba {
+    static HELD: SpaceThemeColour =
+        SpaceThemeColour::new(SpaceKind::Sequencer, "preview_safe_area", rgba_of_hex(0x0606_06ff));
+
+    HELD.drawn()
+}
+pub const PREVIEW_CURSOR_WHITE: Rgba = rgba_of_hex(0xffff_ffff);
+pub const PREVIEW_CURSOR_RED: Rgba = rgba_of_hex(0xff00_00ff);
+
+pub fn clip_back() -> Rgba {
+    default_theme().panel_back
+}
+pub const CLIP_FRAME_EDGE: Rgba = rgba_of_hex(0x0000_00ff);
+
+pub fn marker_outline() -> Rgba {
+    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Clip, "marker_outline", rgba_of_hex(0x0000_00ff));
+
+    HELD.drawn()
+}
+pub fn idle_marker() -> Rgba {
+    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Clip, "marker", rgba_of_hex(0x8080_00ff));
+
+    HELD.drawn()
+}
+pub fn active_marker() -> Rgba {
+    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Clip, "act_marker", rgba_of_hex(0xffff_ffff));
+
+    HELD.drawn()
+}
+pub fn selected_marker() -> Rgba {
+    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Clip, "sel_marker", rgba_of_hex(0xffff_00ff));
+
+    HELD.drawn()
+}
+pub fn disabled_marker() -> Rgba {
+    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Clip, "dis_marker", rgba_of_hex(0x7f00_00ff));
+
+    HELD.drawn()
+}
+pub fn locked_marker() -> Rgba {
+    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Clip, "lock_marker", rgba_of_hex(0x7f7f_7fff));
+
+    HELD.drawn()
+}
+pub fn path_before() -> Rgba {
+    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Clip, "path_before", rgba_of_hex(0xff00_00ff));
+
+    HELD.drawn()
+}
+pub fn path_after() -> Rgba {
+    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Clip, "path_after", rgba_of_hex(0x0000_ffff));
+
+    HELD.drawn()
+}
+pub fn path_keyframe_before() -> Rgba {
+    static HELD: SpaceThemeColour =
+        SpaceThemeColour::new(SpaceKind::Clip, "path_keyframe_before", rgba_of_hex(0xffc4_c4ff));
+
+    HELD.drawn()
+}
+pub fn path_keyframe_after() -> Rgba {
+    static HELD: SpaceThemeColour =
+        SpaceThemeColour::new(SpaceKind::Clip, "path_keyframe_after", rgba_of_hex(0xc4c4_ffff));
+
+    HELD.drawn()
+}
+pub const CURSOR_INNER: Rgba = rgba_of_hex(0xff00_00ff);
+pub const CURSOR_OUTER: Rgba = rgba_of_hex(0xffff_ffff);
+
+pub const TOOLBAR_BACK: Rgba = rgba_of_hex(0x2828_28e6);
+pub fn tab_strip_back() -> Rgba {
+    default_theme().sidebar_tab_back
+}
+
+pub fn strip_fill_of(kind: ShownStripKind) -> Rgba {
+    match kind {
+        ShownStripKind::Movie => rgba_of_hex(0x6282_a3ff),
+        ShownStripKind::MovieClip => rgba_of_hex(0x8f6e_56ff),
+        ShownStripKind::Mask => rgba_of_hex(0x8f56_56ff),
+        ShownStripKind::Image => rgba_of_hex(0x8c54_8cff),
+        ShownStripKind::Scene => rgba_of_hex(0x9999_99ff),
+        ShownStripKind::Sound => rgba_of_hex(0x568f_6dff),
+        ShownStripKind::Effect => rgba_of_hex(0x7b5f_80ff),
+        ShownStripKind::Transition => rgba_of_hex(0x867a_ccff),
+        ShownStripKind::Meta => rgba_of_hex(0x7b99_5cff),
+        ShownStripKind::Text => rgba_of_hex(0x9f92_6fff),
+        ShownStripKind::Colour => rgba_of_hex(0x9999_5cff),
+    }
+}
+
+const CURRENT_SCENE_SHADE: f32 = 20.0 / 255.0;
+
+pub fn colour_tag_fill(tag: StripColourTag) -> Option<Rgba> {
+    match tag {
+        StripColourTag::None => None,
+        StripColourTag::Colour01 => Some(rgba_of_hex(0xcc5a_52ff)),
+        StripColourTag::Colour02 => Some(rgba_of_hex(0xcc8a_48ff)),
+        StripColourTag::Colour03 => Some(rgba_of_hex(0xb3a3_3fff)),
+        StripColourTag::Colour04 => Some(rgba_of_hex(0x5c99_5cff)),
+        StripColourTag::Colour05 => Some(rgba_of_hex(0x519f_ccff)),
+        StripColourTag::Colour06 => Some(rgba_of_hex(0x8d59_daff)),
+        StripColourTag::Colour07 => Some(rgba_of_hex(0xc673_b8ff)),
+        StripColourTag::Colour08 => Some(rgba_of_hex(0x9969_52ff)),
+        StripColourTag::Colour09 => Some(rgba_of_hex(0x8080_80ff)),
+    }
+}
+
+pub fn hue_offset_applied(colour: Rgba, hue_offset_turns: f32) -> Rgba {
+    if hue_offset_turns == 0.0 {
+        return colour;
+    }
+
+    let mut hsv = rgb_to_hsv(Vec3::new(colour.red, colour.green, colour.blue));
+
+    hsv.x += hue_offset_turns;
+    if hsv.x > 1.0 {
+        hsv.x -= 1.0;
+    } else if hsv.x < 0.0 {
+        hsv.x += 1.0;
+    }
+
+    let shifted = hsv_to_rgb(hsv);
+
+    Rgba::new(shifted.x, shifted.y, shifted.z, colour.alpha)
+}
+
+pub fn strip_colour_of(strip: &SequencerStrip) -> Rgba {
+    if let Some(tagged) = colour_tag_fill(strip.colour_tag) {
+        return tagged;
+    }
+
+    let kind_colour = strip_fill_of(strip.kind);
+    let shaded = if strip.shows_the_current_scene { lifted(kind_colour, CURRENT_SCENE_SHADE) } else { kind_colour };
+
+    hue_offset_applied(shaded, strip.hue_offset_turns)
+}
+
+pub fn lifted(colour: Rgba, by: f32) -> Rgba {
+    Rgba::new(
+        (colour.red + by).clamp(0.0, 1.0),
+        (colour.green + by).clamp(0.0, 1.0),
+        (colour.blue + by).clamp(0.0, 1.0),
+        colour.alpha,
+    )
+}
+
+pub fn faded(colour: Rgba, alpha_factor: f32) -> Rgba {
+    Rgba::new(colour.red, colour.green, colour.blue, colour.alpha * alpha_factor)
+}

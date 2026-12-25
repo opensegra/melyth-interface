@@ -1,0 +1,219 @@
+use super::*;
+use melyth_interface::hit_path::region_event::LogicalPointerButton;
+use melyth_interface::popup::popup_openers::PopupOpener;
+use melyth_interface::popup::popup_reply::StackReply;
+use melyth_interface::screen::menu_hover_switch::{MenuOpening, OpenMenu};
+use melyth_interface::screen::operator_enum_menus::{OpenedEnumMenu, operator_enum_popup_spec};
+
+impl InterfaceSession {
+    pub(super) fn open_requested_popups(&mut self) {
+        let area = self.entry.screen.keyed_area();
+
+        for (control_id, spec) in std::mem::take(&mut self.entry.opened_popups) {
+            let is_tooltip = matches!(spec.content, PopupContent::Tooltip(_));
+
+            if is_tooltip && self.popups.shows_a_popup_over_the_screen() {
+                continue;
+            }
+
+            let Ok((_, reply)) = self.popups.open(spec, &mut self.atlas) else { continue };
+
+            self.dismissed_popup_openers(&reply);
+
+            if !is_tooltip {
+                self.popup_openers.note_opened(&reply, &PopupOpener { area, control_id });
+            }
+        }
+
+        self.pumped_hosted_popups();
+    }
+
+    pub(super) fn dismissed_popup_openers(&mut self, reply: &StackReply) {
+        for opener in self.popup_openers.take_dismissed(reply) {
+            if let Some(area) = opener.area {
+                self.entry.screen.dismiss_menu_of(area, &opener.control_id);
+            }
+        }
+    }
+
+    pub(super) fn switched_menu(&mut self, event: &RegionEvent) -> bool {
+        let RegionEvent::PointerMoved { point, modifiers } = event else { return false };
+        let Some(root) = self.popups.root_menu() else { return false };
+        if root.rect.contains(*point) {
+            return false;
+        }
+
+        let opening = match root.opens_beside_its_anchor() {
+            true => MenuOpening::Sideways,
+            false => MenuOpening::Downwards,
+        };
+        let open = OpenMenu { anchor: root.anchor(), width_points: root.rect.width, opening };
+        if self.entry.screen.menu_to_switch_to(&open, *point).is_none() {
+            return false;
+        }
+
+        let closed = self.popups.close_all();
+
+        self.dismissed_popup_openers(&closed);
+        self.hosted.clear();
+
+        let pressed = RegionEvent::PointerPressed {
+            point: *point,
+            button: LogicalPointerButton::Primary,
+            modifiers: *modifiers,
+            clicks: 1,
+        };
+
+        routed_event(&mut self.melyth, &mut self.entry, &pressed);
+        self.open_requested_popups();
+
+        true
+    }
+
+    pub(super) fn responded_splash_choice(&mut self, operation: &PressedOperation) -> bool {
+        let PressedOperation::Operator { operator, choice } = operation else { return false };
+
+        let path = match (*operator, choice.free_text()) {
+            (OperatorId::WM_READ_HOMEFILE, _) => {
+                started_new_project(&mut self.melyth);
+                self.closed_popups();
+
+                return true;
+            }
+            (OperatorId::WM_OPEN_MAINFILE, Some(recent)) => Some(recent.to_owned()),
+            (OperatorId::WM_OPEN_MAINFILE, None) => {
+                self.asked_file_select(FileSelectOperation::OpenProject);
+
+                None
+            }
+            _ => return false,
+        };
+
+        if let Some(path) = path
+            && opened_project_file(&mut self.melyth, std::path::PathBuf::from(&path))
+        {
+            self.user_state.record_recent_file(&path);
+
+            let _ = write_default_user_state(&self.user_state);
+        }
+
+        self.closed_popups();
+
+        true
+    }
+
+    pub fn open_splash(&mut self) -> bool {
+        let bounds = self.entry.screen.bounds();
+        let line_count = splash_properties(&self.user_state.recent_files).lines.len();
+        let (width_points, height_points) = splash_size_points(bounds.width, line_count);
+        let spec = splash_popup_spec(bounds.width, bounds.height, line_count);
+        let Ok((id, _)) = self.popups.open(spec, &mut self.atlas) else {
+            return false;
+        };
+
+        self.splash_popup = Some(id);
+
+        let laid = laid_out_splash(
+            &mut self.atlas,
+            self.pixels_per_point,
+            width_points,
+            height_points,
+            &self.user_state.recent_files,
+        );
+
+        self.popups.supply_hosted(id, laid, (width_points, height_points))
+    }
+
+    pub(super) fn pumped_hosted_popups(&mut self) {
+        for (id, host_key) in self.popups.hosted_popups() {
+            if self.hosted.contains_key(&id.0) {
+                continue;
+            }
+            let Some(mut popover) = hosted_popover_of(&mut self.melyth, &host_key) else {
+                continue;
+            };
+
+            supply_hosted(&mut self.popups, id, &mut popover, &mut self.atlas);
+            self.hosted.insert(id.0, popover);
+        }
+
+        let mut answered = StackReply::default();
+
+        adopt_hosted_events(&mut self.melyth, &mut self.popups, &mut self.hosted, &mut self.atlas, &mut answered);
+    }
+
+    pub fn closed_popups(&mut self) -> usize {
+        let open = self.popups.popups().len();
+        let closed = self.popups.close_all();
+
+        self.dismissed_popup_openers(&closed);
+        self.hosted.clear();
+        self.repaint_every_region();
+
+        open
+    }
+
+    pub fn popup_frame(&self) -> Option<PointRect> {
+        self.popups.frame()
+    }
+
+    pub(super) fn open_operator_enum_menu(&mut self, menu: &OpenedEnumMenu, area: Option<i64>) -> bool {
+        let bounds = self.entry.screen.bounds();
+        let anchor = area
+            .and_then(|area_id| self.entry.screen.every_shown_area().find(|shown| shown.id == area_id))
+            .map_or(bounds, |shown| shown.content);
+        let spec = operator_enum_popup_spec(menu, anchor, bounds);
+
+        self.popups.open(spec, &mut self.atlas).is_ok()
+    }
+
+    pub fn popups_open(&self) -> bool {
+        !self.popups.is_empty()
+    }
+
+    pub fn popup_kinds(&self) -> Vec<&'static str> {
+        self.popups.popups().iter().map(|popup| popup.kind).collect()
+    }
+
+    pub fn popups_need_paint(&self) -> bool {
+        self.popups.needs_paint()
+    }
+
+    pub(super) fn ran_chosen_menu_rows(&mut self, chosen: Vec<RegionEvent>) {
+        for closed in chosen {
+            if self.took_shelf_popover_pick(&closed) {
+                continue;
+            }
+
+            if let RegionEvent::MenuChosen { choice, .. } = &closed
+                && shown_editor_chosen(&mut self.entry, choice)
+            {
+                self.refreshed_areas();
+
+                continue;
+            }
+
+            if let RegionEvent::MenuChosen { choice, .. } = &closed
+                && self.began_shortcut_edit(choice)
+            {
+                continue;
+            }
+
+            if let RegionEvent::MenuChosen { choice, .. } = &closed
+                && let Some(operation) = chosen_session_operation(choice)
+            {
+                self.run_operator(&operation);
+
+                continue;
+            }
+
+            let outcome = routed_event(&mut self.melyth, &mut self.entry, &closed);
+
+            if let Some((operation, area)) = outcome.operator {
+                self.ran_left_over_operator(&operation, area, &closed);
+            }
+
+            self.open_requested_popups();
+        }
+    }
+}

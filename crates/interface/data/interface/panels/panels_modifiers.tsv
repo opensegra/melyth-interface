@@ -1,0 +1,3 @@
+panel	modifiers	DATA_PT_modifiers	Modifiers		0	1	3fffffffffffffffffffffffdffffffff	
+node	body	0			submenu	OBJECT_MT_modifier_add	Add Modifier	
+node	body	0			operator	template.modifiers	Modifiers		

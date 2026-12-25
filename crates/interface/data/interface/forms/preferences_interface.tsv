@@ -1,0 +1,52 @@
+form	split
+panel	interface.display	Display
+node	body	0		toggle	interface.splash_screen	Splash Screen
+node	body	0		toggle	interface.developer_extras	Developer Extras
+node	body	0		toggle	interface.user_tooltips	User Tooltips
+node	body	0		enabled	interface.developer_extras
+node	body	1		toggle	interface.operator_tooltips	Operator Tooltips
+node	body	1		toggle	interface.cycles_debug	Cycles Debug
+node	body	0		toggle	interface.sort_by_most_recent	Sort by Most Recent
+node	body	0		enabled	!interface.recent_searches_empty
+node	body	1		operator	interface.clear_recent_searches	Clear Recent Searches
+node	body	0		toggle	interface.show_hidden	Show Hidden
+panel	interface.editors	Editors
+node	body	0		toggle	interface.region_overlap	Region Overlap
+node	body	0		toggle	interface.corner_handles	Corner Handles
+node	body	0		toggle	interface.numeric_input_arrows	Numeric Input Arrows
+node	body	0		toggle	interface.navigation_controls	Navigation Controls
+node	body	0		whole	interface.border_width	Border Width	1	10
+node	body	0		listed	interface.color_picker_type	Color Picker Type
+node	body	0		listed	interface.header_position	Header Position
+node	body	0		listed	interface.factor_display_type	Factor Display Type
+panel	interface.status_bar	Status Bar
+node	body	0		toggle	interface.scene_statistics	Scene Statistics
+node	body	0		toggle	interface.scene_duration	Scene Duration
+node	body	0		toggle	interface.system_memory	System Memory
+node	body	0		disabled
+node	body	1		toggle	interface.video_memory	Video Memory
+node	body	0		toggle	interface.extensions_updates	Extensions Updates
+node	body	0		toggle	interface.melyth_version	Melyth Version
+panel	interface.temporary_editors	Temporary Editors
+node	body	0		listed	interface.render_in	Render In
+panel	interface.menus	Menus
+node	body	0		toggle	interface.menu_close_leave	Close Menu on Leave
+node	body	0		toggle	interface.open_on_mouse_over	Open on Mouse Over
+node	body	0		enabled	interface.open_on_mouse_over
+node	body	1		whole	interface.top_level	Top Level	1	40
+node	body	0		whole	interface.animation_timeout	Animation Timeout	0	1000
+node	body	0		whole	interface.tap_key_timeout	Tap Key Timeout	0	1000
+node	body	0		whole	interface.recenter_timeout	Recenter Timeout	0	1000
+node	body	0		whole	interface.radius	Radius	0	1000
+node	body	0		whole	interface.threshold	Threshold	0	1000
+node	body	0		whole	interface.confirm_threshold	Confirm Threshold	0	1000
+panel	interface.accessibility	Accessibility
+node	body	0		toggle	interface.reduce_motion	Reduce Motion
+panel	interface.language	Language
+node	body	0		listed	interface.language	Language
+node	body	0		toggle	interface.translate_tooltips	Tooltips
+node	body	0		toggle	interface.translate_interface	Interface
+node	body	0		toggle	interface.translate_reports	Reports
+node	body	0		toggle	interface.translate_new_data	New Data
+node	body	0		listed	interface.date_format	Date Format
+node	body	0		listed	interface.time_format	Time

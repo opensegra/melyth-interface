@@ -1,0 +1,11 @@
+form	stacked
+panel	about		headless
+node	body	0		picture	1	128	128
+node	body	0		label	Melyth
+node	body	0	text:about.version_line	label	{text:about.version_line}
+node	body	0		separator
+node	body	0		label	Turn reference drawings and photos into exact, rigged, animated 3D characters.
+node	body	0	about.copied	operator	about.copy_version	Copied	CHECKMARK
+node	body	0	!about.copied	operator	about.copy_version	Copy Version Info	COPYDOWN
+node	body	0		separator
+node	body	0		label	© 2026 Cloudgrids. All rights reserved.

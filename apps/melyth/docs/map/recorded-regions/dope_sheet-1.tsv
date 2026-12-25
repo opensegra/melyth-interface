@@ -1,0 +1,18 @@
+editor	region	panel	label	state	path
+dope_sheet	sidebar.dopesheet.action	DOPESHEET_PT_action	Action	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+dope_sheet	sidebar.dopesheet.action	DOPESHEET_PT_action_slot	Slot	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+dope_sheet	sidebar.dopesheet.action	DOPESHEET_PT_custom_props_action	Custom Properties	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+dope_sheet	sidebar.dopesheet.action	DOPESHEET_PT_asset_panel	Create Pose Asset	unbuilt	
+dope_sheet	header.dopesheet.filters	DOPESHEET_PT_filters	Filters	table	crates/interface/data/interface/panels/panels_header.tsv
+dope_sheet	header.dopesheet.overlays	DOPESHEET_PT_overlay	Overlays	data	crates/interface/data/interface/panels/panels_header.tsv
+dope_sheet	header.dopesheet.overlays	DOPESHEET_PT_dopesheet_overlay	Dope Sheet Overlays	data	crates/interface/data/interface/panels/panels_header.tsv
+dope_sheet	header.dopesheet.snapping	DOPESHEET_PT_snapping	Snapping	table	crates/interface/data/interface/panels/panels_header.tsv
+dope_sheet	header.dopesheet.proportional	DOPESHEET_PT_proportional_edit	Proportional Editing	data	crates/interface/data/interface/panels/panels_header.tsv
+dope_sheet	sidebar.dopesheet.grease_pencil	DOPESHEET_PT_grease_pencil_mode	Layer	unbuilt	
+dope_sheet	sidebar.dopesheet.grease_pencil	DOPESHEET_PT_grease_pencil_layer_masks	Masks	unbuilt	
+dope_sheet	sidebar.dopesheet.grease_pencil	DOPESHEET_PT_grease_pencil_layer_transform	Transform	unbuilt	
+dope_sheet	sidebar.dopesheet.grease_pencil	DOPESHEET_PT_grease_pencil_layer_adjustments	Adjustments	unbuilt	
+dope_sheet	sidebar.dopesheet.grease_pencil	DOPESHEET_PT_grease_pencil_layer_relations	Relations	unbuilt	
+dope_sheet	sidebar.dopesheet.grease_pencil	DOPESHEET_PT_grease_pencil_layer_display	Display	unbuilt	
+dope_sheet	sidebar.dopesheet.shapekey	DOPESHEET_PT_ShapeKey	Shape Key	unbuilt	
+dope_sheet	sidebar.dopesheet.gltf	SCENE_PT_gltf2_animation	glTF Animations	unbuilt	

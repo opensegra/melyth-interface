@@ -1,0 +1,6 @@
+slice:architecture_slices::moving_every_vertex_of_a_dense_sphere_in_edit_mode_meets_the_interaction_budget	fails	dense edit, 256x128 sphere, every vertex moved: 28.326 ms a step, heap peak 2.2 MB
+slice:architecture_slices::moving_one_of_a_thousand_subdivided_objects_reaches_only_its_readers_within_the_interaction_budget	fails	coordination, 1000 objects at subdivision 3, 6000 widgets: action 0.893 ms, tree 0.004 ms, evaluation after it 41.287 ms, 1 widgets refreshed, heap held 42.2 MB, heap peak 44.5 MB
+slice:blast_radius::every_change_redoes_only_its_blast_radius_within_budget	passes	
+slice:incremental_evaluation::after_one_change_only_the_changed_object_is_evaluated_again_and_nothing_changed_costs_nothing	passes	evaluation, 64 cubes at subdivision 5: first 2135.0 ms, nothing changed 0.003 ms, one moved and one re-subdivided 11.64 ms, re-evaluated [PartId(30)] (moved PartId(46), re-subdivided PartId(30))
+slice:session_tests::published_keys::every_action_that_changes_the_project_publishes_exactly_the_keys_it_wrote	fails	published keys, every catalogued action in 9 starting states: 381 changed the project, 0 mismatched, 5 silent
+slice:stack_isolation::each_object_stack_is_a_job_and_a_panic_or_a_hang_fails_only_its_object	passes	

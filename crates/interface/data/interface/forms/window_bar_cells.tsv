@@ -1,0 +1,48 @@
+form	stacked
+panel	status.extensions		headless	
+node	body	0		tooltip	{text:cell.tooltip}
+node	body	1		presented	cell.look
+node	body	2		bound_operator	cell.press		{text:cell.icon}
+panel	workspace.add		headless	
+node	body	0		tooltip	Add Workspace
+node	body	1		presented	cell.look
+node	body	2		bound_operator	cell.press		{text:cell.icon}
+panel	workspace.compact		headless	
+node	body	0		tooltip	{text:cell.tooltip}
+node	body	1		presented	cell.look
+node	body	2		bound_operator	cell.press		{text:cell.icon}
+panel	workspace.row		headless	
+node	body	0		tooltip	{text:cell.tooltip}
+node	body	1		presented	cell.look
+node	body	2		bound_operator	cell.press	
+panel	workspace.badge		headless	
+node	body	0		styled	{text:cell.text}	right	dimmed
+panel	top.tab		headless	
+node	body	0		tooltip	{text:cell.tooltip}
+node	body	1		presented	cell.look
+node	body	2		bound_operator	cell.press	{text:cell.text}	{text:cell.icon}
+panel	top.label_button		headless	
+node	body	0		tooltip	{text:cell.tooltip}
+node	body	1		presented	cell.look
+node	body	2		bound_operator	cell.press	{text:cell.text}	{text:cell.icon}
+panel	top.banner		headless	
+node	body	0		label_icon	{text:cell.text}	{text:cell.icon}
+panel	top.icon_button		headless	
+node	body	0		enabled	!cell.disabled
+node	body	1		tooltip	{text:cell.tooltip}
+node	body	2		bound_operator	cell.press		{text:cell.icon}
+panel	top.flat_icon_button		headless	
+node	body	0		tooltip	{text:cell.tooltip}
+node	body	1		presented	cell.look
+node	body	2		bound_operator	cell.press		{text:cell.icon}
+panel	top.choice		headless	
+node	body	0		tooltip	{text:cell.tooltip}
+node	body	1		options_choice	{text:cell.path}		cell.options
+panel	top.name		headless	
+node	body	0		tooltip	{text:cell.tooltip}
+node	body	1		text	{text:cell.path}	
+panel	media.toggle		headless	
+node	body	0		enabled	!cell.disabled
+node	body	1		tooltip	{text:cell.tooltip}
+node	body	2		presented	cell.look
+node	body	3		bound_operator	cell.press		{text:cell.icon}

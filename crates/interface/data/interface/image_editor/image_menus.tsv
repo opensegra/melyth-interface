@@ -1,0 +1,229 @@
+menu	IMAGE_MT_view	View
+toggle	property.show_region_toolbar	Toolbar
+toggle	property.show_region_ui	Sidebar
+toggle	property.show_region_tool_header	Tool Settings
+toggle	property.show_region_asset_shelf	Asset Shelf
+toggle	property.show_region_hud	Adjust Last Operation
+separator
+toggle	property.use_realtime_update	Realtime Updates
+toggle	property.show_metadata	Show Metadata
+separator
+op	image.view_selected	Frame Selected
+op	image.view_all	Frame All
+op	image.view_center_cursor	Center View to Cursor
+sub	IMAGE_MT_view_zoom	Zoom
+separator
+op	image.render_border	Render Region
+op	image.clear_render_border	Clear Render Region
+separator
+op	image.cycle_render_slot	Render Slot Cycle Next
+op	image.cycle_render_slot.reverse	Render Slot Cycle Previous
+separator
+toggle	property.show_uv_local_view	Show Same Material
+sub	INFO_MT_area	Area
+menu	IMAGE_MT_view_zoom	Zoom
+op	image.view_zoom_ratio.1_8	Zoom 1:8
+op	image.view_zoom_ratio.1_4	Zoom 1:4
+op	image.view_zoom_ratio.1_2	Zoom 1:2
+op	image.view_zoom_ratio.1_1	Zoom 1:1
+op	image.view_zoom_ratio.2_1	Zoom 2:1
+op	image.view_zoom_ratio.4_1	Zoom 4:1
+op	image.view_zoom_ratio.8_1	Zoom 8:1
+separator
+op	image.view_zoom_in	Zoom In
+op	image.view_zoom_out	Zoom Out
+op	image.view_all.fit_view	Zoom to Fit
+op	image.view_zoom_border	Zoom Region...
+menu	INFO_MT_area	Area
+op	screen.region_quadview	Toggle Quad View	#2300
+separator
+op	screen.area_split	Horizontal Split
+op	screen.area_split.vertical	Vertical Split
+separator
+op	screen.screen_full_area	Maximize Area
+op	screen.screen_full_area.use_hide_panels	Focus Mode
+op	screen.area_dupli	Duplicate Area into New Window
+separator
+op	screen.area_close	Close Area
+menu	IMAGE_MT_image	Image
+op	image.new	New...		FILE_NEW
+op	image.open	Open...		FILE_FOLDER
+op	image.read_viewlayers	Open Cached Render
+separator
+op	image.replace	Replace...
+op	image.reload	Reload
+op	image.external_edit	Edit Externally	#2757
+separator
+op	image.clipboard_copy	Copy	#2757
+op	image.clipboard_paste	Paste
+separator
+op	image.save	Save		FILE_TICK
+op	image.save_as	Save As...
+op	image.save_as.copy	Save a Copy...
+op	image.save_sequence	Save Sequence
+op	image.save_all_modified	Save All Images
+separator
+sub	IMAGE_MT_image_invert	Invert
+op	image.resize	Resize
+sub	IMAGE_MT_image_transform	Transform
+separator
+op	image.unpack	Unpack
+op	image.pack	Pack
+separator
+op	palette.extract_from_image	Extract Palette
+menu	IMAGE_MT_image_invert	Invert
+op	image.invert.invert_b.invert_g.invert_r	Invert Image Colors		IMAGE_RGB
+separator
+op	image.invert.invert_r	Invert Red Channel		RGB_RED
+op	image.invert.invert_g	Invert Green Channel		RGB_GREEN
+op	image.invert.invert_b	Invert Blue Channel		RGB_BLUE
+op	image.invert.invert_a	Invert Alpha Channel		IMAGE_ALPHA
+menu	IMAGE_MT_image_transform	Transform
+op	image.flip.use_flip_x	Flip Horizontally
+op	image.flip.use_flip_y	Flip Vertically
+separator
+op	image.rotate_orthogonal	Rotate 90° Clockwise
+op	image.rotate_orthogonal.270	Rotate 90° Counter-Clockwise
+op	image.rotate_orthogonal.180	Rotate 180°
+menu	IMAGE_MT_select	Select
+op	uv.select_all.select	All
+op	uv.select_all.deselect	None
+op	uv.select_all.invert	Invert
+separator
+op	uv.select_box	Box Select
+op	uv.select_box.pinned	Box Select Pinned
+op	uv.select_circle	Circle Select
+sub	uv.select_lasso	Lasso Select
+separator
+op	uv.select_more	More
+op	uv.select_less	Less
+separator
+sub	uv.select_similar	Select Similar
+sub	IMAGE_MT_select_linked	Select Linked
+separator
+op	uv.select_split	Select Split
+sub	IMAGE_MT_select_all_by_trait	Select All by Trait
+menu	uv.select_lasso	Lasso Select
+op	uv.select_lasso	Set
+op	uv.select_lasso.add	Extend
+op	uv.select_lasso.sub	Subtract
+menu	uv.select_similar	Select Similar
+op	uv.select_similar.pin	Pinned
+op	uv.select_similar.length	Length
+op	uv.select_similar.length_3d	Length 3D
+op	uv.select_similar.area	Area
+op	uv.select_similar.area_3d	Area 3D
+op	uv.select_similar.material	Material
+op	uv.select_similar.object	Object
+op	uv.select_similar.sides	Polygon Sides
+op	uv.select_similar.winding	Winding
+op	uv.select_similar.face	Amount of Faces in Island
+menu	IMAGE_MT_select_all_by_trait	Select All by Trait
+op	uv.select_tile	Tile
+op	uv.select_pinned	Pinned
+op	uv.select_overlap	Overlap
+op	uv.select_by_winding	Winding
+menu	IMAGE_MT_select_linked	Select Linked
+op	uv.select_linked	Linked
+op	uv.shortest_path_select	Shortest Path
+menu	IMAGE_MT_uvs	UV
+sub	IMAGE_MT_uvs_transform	Transform
+sub	IMAGE_MT_uvs_mirror	Mirror
+sub	IMAGE_MT_uvs_snap	Snap
+toggle	property.lock_bounds	Constrain to Image Bounds
+separator
+sub	IMAGE_MT_uvs_merge	Merge
+sub	IMAGE_MT_uvs_split	Split
+separator
+op	uv.rip_move	Rip Move UVs
+separator
+toggle	property.use_live_unwrap	Live Unwrap
+sub	IMAGE_MT_uvs_unwrap	Unwrap
+separator
+op	uv.pin	Pin
+op	uv.pin.clear	Unpin
+op	uv.pin.invert	Invert Pins
+separator
+op	uv.mark_seam	Mark Seam		EDGE_SEAM
+op	uv.mark_seam.clear	Clear Seam
+op	uv.seams_from_islands	Seams from Islands
+separator
+op	uv.pack_islands	Pack Islands
+op	uv.average_islands_scale	Average Islands Scale
+op	uv.arrange_islands	Arrange/Align Islands
+op	uv.custom_region_set	Set User Region
+toggle	property.use_uv_custom_region	Custom Region
+separator
+op	uv.minimize_stretch	Minimize Stretch
+op	uv.stitch	Stitch
+sub	IMAGE_MT_uvs_align	Align
+op	uv.align_rotation	Align Rotation
+sub	uv.move_on_axis	Move on Axis
+separator
+op	uv.copy	Copy UVs
+op	uv.paste	Paste UVs
+separator
+sub	IMAGE_MT_uvs_showhide	Show/Hide Faces
+separator
+op	uv.reset	Reset
+separator
+op	uv.export_layout	Export UV Layout
+menu	uv.move_on_axis	Move on Axis
+op	uv.move_on_axis.dynamic	Dynamic
+op	uv.move_on_axis.pixel	Pixel
+op	uv.move_on_axis	UDIM
+menu	IMAGE_MT_uvs_transform	Transform
+op	transform.translate	Move
+op	transform.rotate	Rotate
+op	transform.resize	Resize
+separator
+op	transform.shear	Shear
+separator
+op	transform.vert_slide	Vertex Slide
+op	transform.edge_slide	Edge Slide
+separator
+op	uv.randomize_uv_transform	Randomize
+menu	IMAGE_MT_uvs_mirror	Mirror
+op	uv.copy_mirrored_faces	Copy Mirrored UV Coords
+separator
+op	transform.mirror.constraint_axis_0	X Axis
+op	transform.mirror.constraint_axis_1	Y Axis
+menu	IMAGE_MT_uvs_snap	Snap
+op	uv.snap_selected	Selected to Pixels
+op	uv.snap_selected.cursor	Selected to Cursor
+op	uv.snap_selected.cursor_offset	Selected to Cursor (Offset)
+op	uv.snap_selected.adjacent_unselected	Selected to Adjacent Unselected
+separator
+op	uv.snap_cursor	Cursor to Pixels
+op	uv.snap_cursor.selected	Cursor to Selected
+op	uv.snap_cursor.origin	Cursor to Origin
+menu	IMAGE_MT_uvs_merge	Merge
+op	uv.weld	At Center
+op	uv.snap_selected.cursor	At Cursor
+separator
+op	uv.remove_doubles	By Distance
+menu	IMAGE_MT_uvs_split	Split
+op	uv.select_split	Selection
+menu	IMAGE_MT_uvs_unwrap	Unwrap
+op	uv.unwrap.angle_based	Unwrap Angle Based
+op	uv.unwrap	Unwrap Conformal
+op	uv.unwrap.minimum_stretch	Unwrap Minimum Stretch
+separator
+op	uv.smart_project	Smart UV Project...
+op	uv.lightmap_pack	Lightmap Pack...
+op	uv.follow_active_quads	Follow Active Quads...
+separator
+op	uv.cube_project	Cube Projection
+op	uv.cylinder_project	Cylinder Projection
+op	uv.sphere_project	Sphere Projection
+menu	IMAGE_MT_uvs_align	Align
+op	uv.align.align_s	Straighten
+op	uv.align.align_t	Straighten X
+op	uv.align.align_u	Straighten Y
+op	uv.align	Align Auto
+op	uv.align.align_x	Align Vertically
+op	uv.align.align_y	Align Horizontally
+menu	IMAGE_MT_uvs_showhide	Show/Hide Faces
+op	uv.reveal	Reveal Hidden
+op	uv.hide	Hide Selected
+op	uv.hide.unselected	Hide Unselected

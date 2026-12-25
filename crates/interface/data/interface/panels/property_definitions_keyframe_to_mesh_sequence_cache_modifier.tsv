@@ -1,0 +1,880 @@
+Keyframe.handle_left	Left Handle	Coordinates of the left handle (before the control point)	Float	COORDINATES	NONE	2	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0
+Keyframe.co	Control Point	Coordinates of the control point	Float	COORDINATES	NONE	2	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0
+Keyframe.co_ui	Control Point	Coordinates of the control point. Note: Changing this value also updates the handles similar to using the graph editor transform operator	Float	COORDINATES	NONE	2	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0
+Keyframe.handle_right	Right Handle	Coordinates of the right handle (after the control point)	Float	COORDINATES	NONE	2	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0
+KeyingSet.bl_idname	ID Name	If this is set, the Keying Set gets a custom ID, otherwise it takes the name of the class used to define the Keying Set (for example, if the class name is "BUILTIN_KSI_location", and bl_idname is not set by the script, then bl_idname = "BUILTIN_KSI_location")	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+KeyingSet.bl_label	UI Name		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+KeyingSet.bl_description	Description	A short description of the keying set	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+KeyingSet.type_info	Type Info	Callback function defines for built-in Keying Sets	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+KeyingSet.paths	Paths	Keying Set Paths to define settings that get keyframed together	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+KeyingSet.is_path_absolute	Absolute	Keying Set defines specific paths/settings to be keyframed (i.e. is not reliant on context info)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KeyingSet.use_insertkey_override_needed	Override Insert Keyframes Default- Only Needed	Override default setting to only insert keyframes where they're needed in the relevant F-Curves	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KeyingSet.use_insertkey_override_visual	Override Insert Keyframes Default - Visual	Override default setting to insert keyframes based on 'visual transforms'	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KeyingSet.use_insertkey_needed	Insert Keyframes - Only Needed	Only insert keyframes where they're needed in the relevant F-Curves	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KeyingSet.use_insertkey_visual	Insert Keyframes - Visual	Insert keyframes based on 'visual transforms'	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KeyingSetInfo.bl_idname	ID Name	If this is set, the Keying Set gets a custom ID, otherwise it takes the name of the class used to define the Keying Set (for example, if the class name is "BUILTIN_KSI_location", and bl_idname is not set by the script, then bl_idname = "BUILTIN_KSI_location")	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+KeyingSetInfo.bl_label	UI Name		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+KeyingSetInfo.bl_description	Description	A short description of the keying set	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+KeyingSetInfo.bl_options	Options	Keying Set options to use when inserting keyframes	EnumFlags	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	flags:
+KeyingSetPath.id	ID-Block	ID-Block that keyframes for Keying Set should be added to (for Absolute Keying Sets only)	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+KeyingSetPath.id_type	ID Type	Type of ID-block that can be used	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:OBJECT
+KeyingSetPath.group	Group Name	Name of Action Group to assign setting(s) for this path to	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+KeyingSetPath.group_method	Grouping Method	Method used to define which Group-name to use	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NAMED
+KeyingSetPath.data_path	Data Path	Path to property setting	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+KeyingSetPath.array_index	RNA Array Index	Index to the specific setting if applicable	Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+KeyingSetPath.use_entire_array	Entire Array	When an 'array/vector' type is chosen (Location, Rotation, Color, etc.), entire array is to be used	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KeyingSetPath.use_insertkey_override_needed	Override Insert Keyframes Default- Only Needed	Override default setting to only insert keyframes where they're needed in the relevant F-Curves	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KeyingSetPath.use_insertkey_override_visual	Override Insert Keyframes Default - Visual	Override default setting to insert keyframes based on 'visual transforms'	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KeyingSetPath.use_insertkey_needed	Insert Keyframes - Only Needed	Only insert keyframes where they're needed in the relevant F-Curves	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KeyingSetPath.use_insertkey_visual	Insert Keyframes - Visual	Insert keyframes based on 'visual transforms'	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KeyingSetPaths.active	Active Keying Set	Active Keying Set used to insert/delete keyframes	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+KeyingSetPaths.active_index	Active Path Index	Current Keying Set index	Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+KeyingSets.active	Active Keying Set	Active Keying Set used to insert/delete keyframes	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+KeyingSets.active_index	Active Keying Set Index	Current Keying Set index (negative for 'builtin' and positive for 'absolute')	Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+KeyingSetsAll.active	Active Keying Set	Active Keying Set used to insert/delete keyframes	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+KeyingSetsAll.active_index	Active Keying Set Index	Current Keying Set index (negative for 'builtin' and positive for 'absolute')	Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+KinematicConstraint.target	Target	Target object	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+KinematicConstraint.subtarget	Sub-Target	Armature bone, mesh or lattice vertex group, ...	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+KinematicConstraint.iterations	Iterations	Maximum number of solving iterations	Int	NONE	NONE	0	0.0	10000.0	0.0	10000.0	1.0	0	i:0
+KinematicConstraint.pole_target	Pole Target	Object for pole rotation	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+KinematicConstraint.pole_subtarget	Pole Sub-Target		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+KinematicConstraint.pole_angle	Pole Angle	Pole rotation offset	Float	ANGLE	ROTATION	0	-3.141592653589793	3.141592653589793	-3.141592653589793	3.141592653589793	10.0	4	f:0.0
+KinematicConstraint.weight	Weight	For Tree-IK: Weight of position control for this target	Float	NONE	NONE	0	0.01	1.0	0.01	1.0	10.0	3	f:0.0
+KinematicConstraint.orient_weight	Orientation Weight	For Tree-IK: Weight of orientation control for this target	Float	NONE	NONE	0	0.01	1.0	0.01	1.0	10.0	3	f:0.0
+KinematicConstraint.chain_count	Chain Length	How many bones are included in the IK effect - 0 uses all bones	Int	NONE	NONE	0	0.0	255.0	0.0	255.0	1.0	0	i:0
+KinematicConstraint.use_tail	Use Tail	Include bone's tail as last element in chain	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KinematicConstraint.reference_axis	Axis Reference	Constraint axis Lock options relative to Bone or Target reference	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:BONE
+KinematicConstraint.use_location	Position	Chain follows position of target	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KinematicConstraint.lock_location_x	Lock X Pos	Constraint position along X axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+KinematicConstraint.lock_location_y	Lock Y Pos	Constraint position along Y axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+KinematicConstraint.lock_location_z	Lock Z Pos	Constraint position along Z axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+KinematicConstraint.use_rotation	Rotation	Chain follows rotation of target	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KinematicConstraint.lock_rotation_x	Lock X Rotation	Constraint rotation along X axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+KinematicConstraint.lock_rotation_y	Lock Y Rotation	Constraint rotation along Y axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+KinematicConstraint.lock_rotation_z	Lock Z Rotation	Constraint rotation along Z axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+KinematicConstraint.use_stretch	Stretch	Enable IK Stretching	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KinematicConstraint.ik_type	IK Type		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:COPY_POSE
+KinematicConstraint.limit_mode	Limit Mode	Distances in relation to sphere of influence to allow	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LIMITDIST_INSIDE
+KinematicConstraint.distance	Distance	Radius of limiting sphere	Float	NONE	NONE	0	0.0	100.0	0.0	100.0	10.0	3	f:0.0
+LaplacianDeformModifier.vertex_group	Anchor Weights	Name of Vertex Group which determines Anchors	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+LaplacianDeformModifier.iterations	Repeat		Int	UNSIGNED	NONE	0	0.0	2147483647.0	1.0	50.0	1.0	0	i:1
+LaplacianDeformModifier.is_bind	Bound	Whether geometry has been bound to anchors	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LaplacianDeformModifier.invert_vertex_group	Invert	Invert vertex group influence	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LaplacianDeformModifier.laplacian	Laplacian	How the surface Laplacian is weighted	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:intrinsic
+LaplacianSmoothModifier.use_x	X	Smooth object along X axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+LaplacianSmoothModifier.use_y	Y	Smooth object along Y axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+LaplacianSmoothModifier.use_z	Z	Smooth object along Z axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+LaplacianSmoothModifier.use_volume_preserve	Preserve Volume	Apply volume preservation after smooth	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+LaplacianSmoothModifier.use_normalized	Normalized	Improve and stabilize the enhanced shape	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+LaplacianSmoothModifier.lambda_factor	Lambda Factor	Smooth effect factor	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-1000.0	1000.0	5.0	3	f:0.01
+LaplacianSmoothModifier.lambda_border	Lambda Border	Lambda factor in border	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-1000.0	1000.0	5.0	3	f:0.01
+LaplacianSmoothModifier.iterations	Repeat		Int	UNSIGNED	NONE	0	0.0	32767.0	0.0	200.0	1.0	0	i:1
+LaplacianSmoothModifier.vertex_group	Vertex Group	Name of Vertex Group which determines influence of modifier per point	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+LaplacianSmoothModifier.invert_vertex_group	Invert	Invert vertex group influence	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LaplacianSmoothModifier.laplacian	Laplacian	How the surface Laplacian is weighted	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:intrinsic
+Lattice.points_u	U	Points in U direction (cannot be changed when there are shape keys)	Int	NONE	NONE	0	1.0	64.0	1.0	64.0	1.0	0	i:0
+Lattice.points_v	V	Points in V direction (cannot be changed when there are shape keys)	Int	NONE	NONE	0	1.0	64.0	1.0	64.0	1.0	0	i:0
+Lattice.points_w	W	Points in W direction (cannot be changed when there are shape keys)	Int	NONE	NONE	0	1.0	64.0	1.0	64.0	1.0	0	i:0
+Lattice.interpolation_type_u	Interpolation Type U		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:KEY_BSPLINE
+Lattice.interpolation_type_v	Interpolation Type V		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:KEY_BSPLINE
+Lattice.interpolation_type_w	Interpolation Type W		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:KEY_BSPLINE
+Lattice.use_outside	Outside	Only display and take into account the outer vertices	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Lattice.vertex_group	Vertex Group	Vertex group to apply the influence of the lattice	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Lattice.shape_keys	Shape Keys		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Lattice.points	Points	Points of the lattice	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Lattice.is_editmode	Is Editmode	True when used in editmode	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Lattice.animation_data	Animation Data	Animation data for this data-block	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+LatticeModifier.object	Object	Lattice object to deform with	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+LatticeModifier.vertex_group	Vertex Group	Name of Vertex Group which determines influence of modifier per point	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+LatticeModifier.invert_vertex_group	Invert	Invert vertex group influence	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LatticeModifier.strength	Strength	Strength of modifier effect	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	0.0	1.0	10.0	2	f:1.0
+LatticePoint.select	Point selected	Selection status	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LatticePoint.co	Location	Original undeformed location used to calculate the strength of the deform effect (edit/animate the Deformed Location instead)	Float	TRANSLATION	LENGTH	3	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0
+LatticePoint.co_deform	Deformed Location		Float	TRANSLATION	LENGTH	3	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0
+LatticePoint.weight_softbody	Weight	Softbody goal weight	Float	NONE	NONE	0	0.01	100.0	0.01	100.0	10.0	3	f:0.0
+LatticePoint.groups	Groups	Weights for the vertex groups this point is member of	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+LayerCollection.collection	Collection	Collection this layer collection is wrapping	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+LayerCollection.name	Name	Name of this layer collection (same as its collection one)	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+LayerCollection.children	Children	Layer collection children	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+LayerCollection.exclude	Exclude from View Layer	Exclude from view layer	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LayerCollection.holdout	Holdout	Mask out objects in collection from view layer	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LayerCollection.indirect_only	Indirect Only	Objects in collection only contribute indirectly (through shadows and reflections) in the view layer	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LayerCollection.hide_viewport	Hide in Viewport	Temporarily hide in viewport	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LayerCollection.is_visible	Visible	Whether this collection is visible for the view layer, take into account the collection parent	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LayerObjects.active	Active Object	Active object for this layer	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+LayerObjects.selected	Selected Objects	All the selected objects of this layer	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+LayoutPanelState.is_open	Is Open		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Library.filepath	File Path	Path to the library .melyth file	String	FILE_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Library.parent	Parent		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Library.packed_file	Packed File		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Library.version	Version	Version of Melyth the library .blend was saved with	Int	XYZ	NONE	3	0.0	2147483647.0	0.0	2147483647.0	1.0	0	is:0,0,0
+Library.needs_liboverride_resync	Library Overrides Need resync	True if this library contains library overrides that are linked in current blendfile, and that had to be recursively resynced on load (it is recommended to open and re-save that library blendfile then)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Library.is_editable	Editable	Data-blocks in this library are editable despite being linked. Used by brush assets and their dependencies.	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Library.is_archive	Is Archive	This library is an 'archive' storage for packed linked IDs originally linked from its 'archive parent' library.	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Library.archive_parent_library	Parent Archive Library	Source library from which this archive of packed IDs was generated	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Library.archive_libraries	Archive Libraries	Archive libraries of packed IDs, generated (and owned) by this source library	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+LibraryWeakReference.filepath	File Path	Path to the library .melyth file	String	FILE_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+LibraryWeakReference.id_name	ID name	Full ID name in the library .melyth file (including the two leading 'id type' chars)	String	FILE_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Light.type	Type	Type of light	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:POINT
+Light.use_temperature	Use Temperature	Use blackbody temperature to define a natural light color	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Light.color	Color	Light color	Float	COLOR	NONE	3	0.0	3.402823466385289e38	0.0	1.0	10.0	3	fs:1.0,1.0,1.0
+Light.temperature	Temperature	Light color temperature in Kelvin	Float	COLOR_TEMPERATURE	COLOR_TEMPERATURE	0	800.0	20000.0	800.0	20000.0	400.0	1	f:6500.0
+Light.temperature_color	Temperature Color	Color from Temperature	Float	COLOR	NONE	3	0.0	3.402823466385289e38	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
+Light.specular_factor	Specular Factor	Specular reflection multiplier	Float	FACTOR	NONE	0	0.0	3.402823466385289e38	0.0	1.0	0.01	2	f:1.0
+Light.diffuse_factor	Diffuse Factor	Diffuse reflection multiplier	Float	FACTOR	NONE	0	0.0	3.402823466385289e38	0.0	1.0	0.01	2	f:1.0
+Light.transmission_factor	Transmission Factor	Transmission light multiplier	Float	FACTOR	NONE	0	0.0	3.402823466385289e38	0.0	1.0	0.01	2	f:1.0
+Light.volume_factor	Volume Factor	Volume light multiplier	Float	FACTOR	NONE	0	0.0	3.402823466385289e38	0.0	1.0	0.01	2	f:1.0
+Light.use_custom_distance	Custom Attenuation	Use custom attenuation distance instead of global light threshold	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Light.cutoff_distance	Cutoff Distance	Distance at which the light influence will be set to 0	Float	DISTANCE	LENGTH	0	0.0	3.402823466385289e38	0.01	100.0	1.0	2	f:40.0
+Light.use_shadow	use_shadow		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+Light.exposure	Exposure	Scales the power of the light exponentially, multiplying the intensity by 2^exposure	Float	FACTOR	NONE	0	-32.0	32.0	-10.0	10.0	1.0	3	f:0.0
+Light.normalize	Normalize	Normalize intensity by light area, for consistent total light output regardless of size and shape	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+Light.node_tree	Node Tree	Node tree for node based lights	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Light.use_nodes	Use Nodes	Use shader nodes to render the light	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Light.animation_data	Animation Data	Animation data for this data-block	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+LightProbe.type	Type	Type of light probe	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:SPHERE
+LightProbe.clip_start	Clip Start	Probe clip start, below which objects will not appear in reflections	Float	DISTANCE	LENGTH	0	1e-6	3.402823466385289e38	0.001	3.402823466385289e38	10.0	3	f:0.8
+LightProbe.show_clip	Clipping	Show the clipping distances in the 3D view	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LightProbe.show_influence	Influence	Show the influence volume in the 3D view	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+LightProbe.influence_distance	Influence Distance	Influence distance of the probe	Float	DISTANCE	LENGTH	0	0.0	3.402823466385289e38	0.0	3.402823466385289e38	10.0	3	f:2.5
+LightProbe.visibility_buffer_bias	Visibility Bias	Bias for reducing self shadowing (Deprecated)	Float	NONE	NONE	0	0.001	9999.0	0.001	5.0	1.0	3	f:1.0
+LightProbe.visibility_bleed_bias	Visibility Bleed Bias	Bias for reducing light-bleed on variance shadow maps (Deprecated)	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+LightProbe.visibility_blur	Visibility Blur	Filter size of the visibility blur (Deprecated)	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.2
+LightProbe.visibility_collection	Visibility Collection	Restrict objects visible for this probe (Deprecated)	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+LightProbe.invert_visibility_collection	Invert Collection	Invert visibility collection (Deprecated)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LightProbe.show_data	Display Data (Deprecated)	Deprecated, use use_data_display instead	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LightProbe.use_data_display	Display Data	Display sampled data in the viewport to debug captured light	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LightProbe.data_display_size	Display Data Size	Viewport display size of the sampled data	Float	FACTOR	NONE	0	0.0	3.402823466385289e38	0.01	1.0	1.0	3	f:0.1
+LightProbe.animation_data	Animation Data	Animation data for this data-block	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+LightProbePlane.parallax_distance	Parallax Radius	Amount of parallax to use for reflections on Blended materials or Shader To RGB evaluation	Float	DISTANCE	LENGTH	0	0.0	3.402823466385289e38	0.0	3.402823466385289e38	10.0	3	f:2.5
+LightProbeSphere.influence_type	Type	Type of influence volume	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ELIPSOID
+LightProbeSphere.falloff	Falloff	Control how fast the probe influence decreases	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.2
+LightProbeSphere.clip_end	Clip End	Probe clip end, beyond which objects will not appear in reflections	Float	DISTANCE	LENGTH	0	1e-6	3.402823466385289e38	0.001	3.402823466385289e38	10.0	3	f:20.0
+LightProbeSphere.use_custom_parallax	Use Custom Parallax	Enable custom settings for the parallax correction volume	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LightProbeSphere.show_parallax	Parallax	Show the parallax correction volume in the 3D view	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LightProbeSphere.parallax_type	Type	Type of parallax volume	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ELIPSOID
+LightProbeSphere.parallax_distance	Parallax Radius	Lowest corner of the parallax bounding box	Float	DISTANCE	LENGTH	0	0.0	3.402823466385289e38	0.0	3.402823466385289e38	10.0	3	f:2.5
+LightProbeVolume.intensity	Intensity	Modify the intensity of the lighting captured by this probe	Float	NONE	NONE	0	0.0	3.402823466385289e38	0.0	3.0	1.0	3	f:1.0
+LightProbeVolume.resolution_x	Resolution X	Number of samples along the x axis of the volume	Int	NONE	NONE	0	1.0	256.0	1.0	256.0	1.0	0	i:4
+LightProbeVolume.resolution_y	Resolution Y	Number of samples along the y axis of the volume	Int	NONE	NONE	0	1.0	256.0	1.0	256.0	1.0	0	i:4
+LightProbeVolume.resolution_z	Resolution Z	Number of samples along the z axis of the volume	Int	NONE	NONE	0	1.0	256.0	1.0	256.0	1.0	0	i:4
+LightProbeVolume.capture_distance	Capture Distance	Distance around the probe volume that will be considered during the bake	Float	DISTANCE	LENGTH	0	1e-6	3.402823466385289e38	0.001	3.402823466385289e38	10.0	1	f:20.0
+LightProbeVolume.normal_bias	Normal Bias	Offset sampling of the irradiance grid in the surface normal direction to reduce light bleeding	Float	FACTOR	NONE	0	0.0	3.402823466385289e38	0.0	1.0	1.0	2	f:0.3
+LightProbeVolume.view_bias	View Bias	Offset sampling of the irradiance grid in the viewing direction to reduce light bleeding	Float	FACTOR	NONE	0	0.0	3.402823466385289e38	0.0	1.0	1.0	2	f:0.0
+LightProbeVolume.facing_bias	Facing Bias	Smoother irradiance interpolation but introduce light bleeding	Float	FACTOR	NONE	0	0.0	3.402823466385289e38	0.0	1.0	1.0	2	f:0.5
+LightProbeVolume.bake_samples	Bake Samples	Number of ray directions to evaluate when baking	Int	NONE	NONE	0	1.0	2147483647.0	1.0	2147483647.0	1.0	0	i:2048
+LightProbeVolume.surface_bias	Surface Offset	Moves capture points away from surfaces to prevent artifacts	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.05
+LightProbeVolume.escape_bias	Search Distance	Distance to search for valid capture positions to prevent lighting artifacts	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.1
+LightProbeVolume.surfel_density	Surfel Resolution	Number of surfels to spawn in one local unit distance (higher values improve quality)	Int	NONE	NONE	0	1.0	2147483647.0	1.0	2147483647.0	1.0	0	i:20
+LightProbeVolume.validity_threshold	Validity Threshold	Ratio of front-facing surface hits under which a grid sample will not be considered for lighting	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	1.0	2	f:0.4
+LightProbeVolume.dilation_threshold	Dilation Threshold	Ratio of front-facing surface hits under which a grid sample will reuse neighbors grid sample lighting	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	1.0	2	f:0.5
+LightProbeVolume.dilation_radius	Dilation Radius	Radius in grid sample to search valid grid samples to copy into invalid grid samples	Float	FACTOR	NONE	0	1.0	5.0	1.0	5.0	1.0	2	f:1.0
+LightProbeVolume.capture_world	Capture World	Bake incoming light from the world instead of just the visibility for more accurate lighting, but lose correct blending to surrounding irradiance volumes	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LightProbeVolume.capture_indirect	Capture Indirect	Bake light bounces from light sources for more accurate lighting	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+LightProbeVolume.capture_emission	Capture Emission	Bake emissive surfaces for more accurate lighting	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+LightProbeVolume.clamp_direct	Clamp Direct	Clamp the direct lighting intensity to reduce noise (0 to disable)	Float	NONE	NONE	0	0.0	3.402823466385289e38	0.0	3.402823466385289e38	1.0	2	f:0.0
+LightProbeVolume.clamp_indirect	Clamp Indirect	Clamp the indirect lighting intensity to reduce noise (0 to disable)	Float	NONE	NONE	0	0.0	3.402823466385289e38	0.0	3.402823466385289e38	1.0	2	f:10.0
+Lightgroup.name	Name	Name of the Lightgroup	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+LimitDistanceConstraint.head_tail	Head/Tail	Target along length of bone: Head is 0, Tail is 1	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+LimitDistanceConstraint.use_bbone_shape	Follow B-Bone	Follow shape of B-Bone segments when calculating Head/Tail position	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LimitDistanceConstraint.target	Target	Target object	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+LimitDistanceConstraint.subtarget	Sub-Target	Armature bone, mesh or lattice vertex group, ...	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+LimitDistanceConstraint.distance	Distance	Radius of limiting sphere	Float	DISTANCE	LENGTH	0	-3.402823466385289e38	3.402823466385289e38	0.0	100.0	10.0	5	f:0.0
+LimitDistanceConstraint.limit_mode	Limit Mode	Distances in relation to sphere of influence to allow	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LIMITDIST_INSIDE
+LimitDistanceConstraint.use_transform_limit	Affect Transform	Transforms are affected by this constraint as well	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LimitLocationConstraint.use_min_x	Minimum X	Use the minimum X value	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LimitLocationConstraint.use_min_y	Minimum Y	Use the minimum Y value	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LimitLocationConstraint.use_min_z	Minimum Z	Use the minimum Z value	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LimitLocationConstraint.use_max_x	Maximum X	Use the maximum X value	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LimitLocationConstraint.use_max_y	Maximum Y	Use the maximum Y value	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LimitLocationConstraint.use_max_z	Maximum Z	Use the maximum Z value	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LimitLocationConstraint.min_x	Minimum X	Lowest X value to allow	Float	DISTANCE	LENGTH	0	-3.402823466385289e38	3.402823466385289e38	-1000.0	1000.0	10.0	5	f:0.0
+LimitLocationConstraint.min_y	Minimum Y	Lowest Y value to allow	Float	DISTANCE	LENGTH	0	-3.402823466385289e38	3.402823466385289e38	-1000.0	1000.0	10.0	5	f:0.0
+LimitLocationConstraint.min_z	Minimum Z	Lowest Z value to allow	Float	DISTANCE	LENGTH	0	-3.402823466385289e38	3.402823466385289e38	-1000.0	1000.0	10.0	5	f:0.0
+LimitLocationConstraint.max_x	Maximum X	Highest X value to allow	Float	DISTANCE	LENGTH	0	-3.402823466385289e38	3.402823466385289e38	-1000.0	1000.0	10.0	5	f:0.0
+LimitLocationConstraint.max_y	Maximum Y	Highest Y value to allow	Float	DISTANCE	LENGTH	0	-3.402823466385289e38	3.402823466385289e38	-1000.0	1000.0	10.0	5	f:0.0
+LimitLocationConstraint.max_z	Maximum Z	Highest Z value to allow	Float	DISTANCE	LENGTH	0	-3.402823466385289e38	3.402823466385289e38	-1000.0	1000.0	10.0	5	f:0.0
+LimitLocationConstraint.use_transform_limit	Affect Transform	Transform tools are affected by this constraint as well	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LimitRotationConstraint.use_limit_x	Limit X	Use the minimum X value	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LimitRotationConstraint.use_limit_y	Limit Y	Use the minimum Y value	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LimitRotationConstraint.use_limit_z	Limit Z	Use the minimum Z value	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LimitRotationConstraint.min_x	Minimum X	Lower X angle bound	Float	ANGLE	ROTATION	0	-1000.0	1000.0	-6.283185307179586	6.283185307179586	10.0	1	f:0.0
+LimitRotationConstraint.min_y	Minimum Y	Lower Y angle bound	Float	ANGLE	ROTATION	0	-1000.0	1000.0	-6.283185307179586	6.283185307179586	10.0	1	f:0.0
+LimitRotationConstraint.min_z	Minimum Z	Lower Z angle bound	Float	ANGLE	ROTATION	0	-1000.0	1000.0	-6.283185307179586	6.283185307179586	10.0	1	f:0.0
+LimitRotationConstraint.max_x	Maximum X	Upper X angle bound	Float	ANGLE	ROTATION	0	-1000.0	1000.0	-6.283185307179586	6.283185307179586	10.0	1	f:0.0
+LimitRotationConstraint.max_y	Maximum Y	Upper Y angle bound	Float	ANGLE	ROTATION	0	-1000.0	1000.0	-6.283185307179586	6.283185307179586	10.0	1	f:0.0
+LimitRotationConstraint.max_z	Maximum Z	Upper Z angle bound	Float	ANGLE	ROTATION	0	-1000.0	1000.0	-6.283185307179586	6.283185307179586	10.0	1	f:0.0
+LimitRotationConstraint.euler_order	Euler Order	Explicitly specify the euler rotation order	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:AUTO
+LimitRotationConstraint.use_transform_limit	Affect Transform	Transform tools are affected by this constraint as well	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LimitRotationConstraint.use_legacy_behavior	Legacy Behavior	Use the old semi-broken behavior that does not understand that rotations loop around	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LimitScaleConstraint.use_min_x	Minimum X	Use the minimum X value	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LimitScaleConstraint.use_min_y	Minimum Y	Use the minimum Y value	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LimitScaleConstraint.use_min_z	Minimum Z	Use the minimum Z value	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LimitScaleConstraint.use_max_x	Maximum X	Use the maximum X value	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LimitScaleConstraint.use_max_y	Maximum Y	Use the maximum Y value	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LimitScaleConstraint.use_max_z	Maximum Z	Use the maximum Z value	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LimitScaleConstraint.min_x	Minimum X	Lowest X value to allow	Float	NONE	NONE	0	-1000.0	1000.0	-1000.0	1000.0	10.0	3	f:0.0
+LimitScaleConstraint.min_y	Minimum Y	Lowest Y value to allow	Float	NONE	NONE	0	-1000.0	1000.0	-1000.0	1000.0	10.0	3	f:0.0
+LimitScaleConstraint.min_z	Minimum Z	Lowest Z value to allow	Float	NONE	NONE	0	-1000.0	1000.0	-1000.0	1000.0	10.0	3	f:0.0
+LimitScaleConstraint.max_x	Maximum X	Highest X value to allow	Float	NONE	NONE	0	-1000.0	1000.0	-1000.0	1000.0	10.0	3	f:0.0
+LimitScaleConstraint.max_y	Maximum Y	Highest Y value to allow	Float	NONE	NONE	0	-1000.0	1000.0	-1000.0	1000.0	10.0	3	f:0.0
+LimitScaleConstraint.max_z	Maximum Z	Highest Z value to allow	Float	NONE	NONE	0	-1000.0	1000.0	-1000.0	1000.0	10.0	3	f:0.0
+LimitScaleConstraint.use_transform_limit	Affect Transform	Transform tools are affected by this constraint as well	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleAlphaModifier.name	Modifier Name	Name of the modifier	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+LineStyleAlphaModifier_AlongStroke.type	Modifier Type	Type of the modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ALONG_STROKE
+LineStyleAlphaModifier_AlongStroke.blend	Blend	Specify how the modifier value is blended into the base value	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:MIX
+LineStyleAlphaModifier_AlongStroke.influence	Influence	Influence factor by which the modifier changes the property	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+LineStyleAlphaModifier_AlongStroke.use	Use	Enable or disable this modifier during stroke rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleAlphaModifier_AlongStroke.expanded	Expanded	True if the modifier tab is expanded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleAlphaModifier_AlongStroke.mapping	Mapping	Select the mapping type	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LINEAR
+LineStyleAlphaModifier_AlongStroke.invert	Invert	Invert the fade-out direction of the linear mapping	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleAlphaModifier_AlongStroke.curve	Curve	Curve used for the curve mapping	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+LineStyleAlphaModifier_CreaseAngle.type	Modifier Type	Type of the modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ALONG_STROKE
+LineStyleAlphaModifier_CreaseAngle.blend	Blend	Specify how the modifier value is blended into the base value	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:MIX
+LineStyleAlphaModifier_CreaseAngle.influence	Influence	Influence factor by which the modifier changes the property	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+LineStyleAlphaModifier_CreaseAngle.use	Use	Enable or disable this modifier during stroke rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleAlphaModifier_CreaseAngle.expanded	Expanded	True if the modifier tab is expanded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleAlphaModifier_CreaseAngle.mapping	Mapping	Select the mapping type	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LINEAR
+LineStyleAlphaModifier_CreaseAngle.invert	Invert	Invert the fade-out direction of the linear mapping	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleAlphaModifier_CreaseAngle.curve	Curve	Curve used for the curve mapping	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+LineStyleAlphaModifier_CreaseAngle.angle_min	Min Angle	Minimum angle to modify thickness	Float	ANGLE	ROTATION	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleAlphaModifier_CreaseAngle.angle_max	Max Angle	Maximum angle to modify thickness	Float	ANGLE	ROTATION	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleAlphaModifier_Curvature_3D.type	Modifier Type	Type of the modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ALONG_STROKE
+LineStyleAlphaModifier_Curvature_3D.blend	Blend	Specify how the modifier value is blended into the base value	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:MIX
+LineStyleAlphaModifier_Curvature_3D.influence	Influence	Influence factor by which the modifier changes the property	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+LineStyleAlphaModifier_Curvature_3D.use	Use	Enable or disable this modifier during stroke rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleAlphaModifier_Curvature_3D.expanded	Expanded	True if the modifier tab is expanded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleAlphaModifier_Curvature_3D.mapping	Mapping	Select the mapping type	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LINEAR
+LineStyleAlphaModifier_Curvature_3D.invert	Invert	Invert the fade-out direction of the linear mapping	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleAlphaModifier_Curvature_3D.curve	Curve	Curve used for the curve mapping	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+LineStyleAlphaModifier_Curvature_3D.curvature_min	Min Curvature	Minimum Curvature	Float	NONE	NONE	0	0.0	10000.0	0.0	10000.0	10.0	3	f:0.0
+LineStyleAlphaModifier_Curvature_3D.curvature_max	Max Curvature	Maximum Curvature	Float	NONE	NONE	0	0.0	10000.0	0.0	10000.0	10.0	3	f:0.0
+LineStyleAlphaModifier_DistanceFromCamera.type	Modifier Type	Type of the modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ALONG_STROKE
+LineStyleAlphaModifier_DistanceFromCamera.blend	Blend	Specify how the modifier value is blended into the base value	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:MIX
+LineStyleAlphaModifier_DistanceFromCamera.influence	Influence	Influence factor by which the modifier changes the property	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+LineStyleAlphaModifier_DistanceFromCamera.use	Use	Enable or disable this modifier during stroke rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleAlphaModifier_DistanceFromCamera.expanded	Expanded	True if the modifier tab is expanded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleAlphaModifier_DistanceFromCamera.mapping	Mapping	Select the mapping type	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LINEAR
+LineStyleAlphaModifier_DistanceFromCamera.invert	Invert	Invert the fade-out direction of the linear mapping	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleAlphaModifier_DistanceFromCamera.curve	Curve	Curve used for the curve mapping	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+LineStyleAlphaModifier_DistanceFromCamera.range_min	Range Min	Lower bound of the input range the mapping is applied	Float	DISTANCE	LENGTH	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleAlphaModifier_DistanceFromCamera.range_max	Range Max	Upper bound of the input range the mapping is applied	Float	DISTANCE	LENGTH	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleAlphaModifier_DistanceFromObject.type	Modifier Type	Type of the modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ALONG_STROKE
+LineStyleAlphaModifier_DistanceFromObject.blend	Blend	Specify how the modifier value is blended into the base value	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:MIX
+LineStyleAlphaModifier_DistanceFromObject.influence	Influence	Influence factor by which the modifier changes the property	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+LineStyleAlphaModifier_DistanceFromObject.use	Use	Enable or disable this modifier during stroke rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleAlphaModifier_DistanceFromObject.expanded	Expanded	True if the modifier tab is expanded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleAlphaModifier_DistanceFromObject.mapping	Mapping	Select the mapping type	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LINEAR
+LineStyleAlphaModifier_DistanceFromObject.invert	Invert	Invert the fade-out direction of the linear mapping	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleAlphaModifier_DistanceFromObject.curve	Curve	Curve used for the curve mapping	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+LineStyleAlphaModifier_DistanceFromObject.range_min	Range Min	Lower bound of the input range the mapping is applied	Float	DISTANCE	LENGTH	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleAlphaModifier_DistanceFromObject.range_max	Range Max	Upper bound of the input range the mapping is applied	Float	DISTANCE	LENGTH	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleAlphaModifier_DistanceFromObject.target	Target	Target object from which the distance is measured	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+LineStyleAlphaModifier_Material.type	Modifier Type	Type of the modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ALONG_STROKE
+LineStyleAlphaModifier_Material.blend	Blend	Specify how the modifier value is blended into the base value	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:MIX
+LineStyleAlphaModifier_Material.influence	Influence	Influence factor by which the modifier changes the property	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+LineStyleAlphaModifier_Material.use	Use	Enable or disable this modifier during stroke rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleAlphaModifier_Material.expanded	Expanded	True if the modifier tab is expanded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleAlphaModifier_Material.material_attribute	Material Attribute	Specify which material attribute is used	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LINE
+LineStyleAlphaModifier_Material.mapping	Mapping	Select the mapping type	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LINEAR
+LineStyleAlphaModifier_Material.invert	Invert	Invert the fade-out direction of the linear mapping	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleAlphaModifier_Material.curve	Curve	Curve used for the curve mapping	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+LineStyleAlphaModifier_Noise.type	Modifier Type	Type of the modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ALONG_STROKE
+LineStyleAlphaModifier_Noise.blend	Blend	Specify how the modifier value is blended into the base value	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:MIX
+LineStyleAlphaModifier_Noise.influence	Influence	Influence factor by which the modifier changes the property	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+LineStyleAlphaModifier_Noise.use	Use	Enable or disable this modifier during stroke rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleAlphaModifier_Noise.expanded	Expanded	True if the modifier tab is expanded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleAlphaModifier_Noise.mapping	Mapping	Select the mapping type	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LINEAR
+LineStyleAlphaModifier_Noise.invert	Invert	Invert the fade-out direction of the linear mapping	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleAlphaModifier_Noise.curve	Curve	Curve used for the curve mapping	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+LineStyleAlphaModifier_Noise.amplitude	Amplitude	Amplitude of the noise	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleAlphaModifier_Noise.period	Period	Period of the noise	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleAlphaModifier_Noise.seed	Seed	Seed for the noise generation	Int	UNSIGNED	NONE	0	1.0	32767.0	1.0	32767.0	1.0	0	i:0
+LineStyleAlphaModifier_Tangent.type	Modifier Type	Type of the modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ALONG_STROKE
+LineStyleAlphaModifier_Tangent.blend	Blend	Specify how the modifier value is blended into the base value	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:MIX
+LineStyleAlphaModifier_Tangent.influence	Influence	Influence factor by which the modifier changes the property	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+LineStyleAlphaModifier_Tangent.use	Use	Enable or disable this modifier during stroke rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleAlphaModifier_Tangent.expanded	Expanded	True if the modifier tab is expanded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleAlphaModifier_Tangent.mapping	Mapping	Select the mapping type	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LINEAR
+LineStyleAlphaModifier_Tangent.invert	Invert	Invert the fade-out direction of the linear mapping	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleAlphaModifier_Tangent.curve	Curve	Curve used for the curve mapping	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+LineStyleColorModifier.name	Modifier Name	Name of the modifier	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+LineStyleColorModifier_AlongStroke.type	Modifier Type	Type of the modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ALONG_STROKE
+LineStyleColorModifier_AlongStroke.blend	Blend	Specify how the modifier value is blended into the base value	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:MIX
+LineStyleColorModifier_AlongStroke.influence	Influence	Influence factor by which the modifier changes the property	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+LineStyleColorModifier_AlongStroke.use	Use	Enable or disable this modifier during stroke rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleColorModifier_AlongStroke.expanded	Expanded	True if the modifier tab is expanded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleColorModifier_AlongStroke.color_ramp	Color Ramp	Color ramp used to change line color	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+LineStyleColorModifier_CreaseAngle.type	Modifier Type	Type of the modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ALONG_STROKE
+LineStyleColorModifier_CreaseAngle.blend	Blend	Specify how the modifier value is blended into the base value	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:MIX
+LineStyleColorModifier_CreaseAngle.influence	Influence	Influence factor by which the modifier changes the property	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+LineStyleColorModifier_CreaseAngle.use	Use	Enable or disable this modifier during stroke rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleColorModifier_CreaseAngle.expanded	Expanded	True if the modifier tab is expanded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleColorModifier_CreaseAngle.color_ramp	Color Ramp	Color ramp used to change line color	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+LineStyleColorModifier_CreaseAngle.angle_min	Min Angle	Minimum angle to modify thickness	Float	ANGLE	ROTATION	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleColorModifier_CreaseAngle.angle_max	Max Angle	Maximum angle to modify thickness	Float	ANGLE	ROTATION	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleColorModifier_Curvature_3D.type	Modifier Type	Type of the modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ALONG_STROKE
+LineStyleColorModifier_Curvature_3D.blend	Blend	Specify how the modifier value is blended into the base value	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:MIX
+LineStyleColorModifier_Curvature_3D.influence	Influence	Influence factor by which the modifier changes the property	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+LineStyleColorModifier_Curvature_3D.use	Use	Enable or disable this modifier during stroke rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleColorModifier_Curvature_3D.expanded	Expanded	True if the modifier tab is expanded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleColorModifier_Curvature_3D.color_ramp	Color Ramp	Color ramp used to change line color	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+LineStyleColorModifier_Curvature_3D.curvature_min	Min Curvature	Minimum Curvature	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleColorModifier_Curvature_3D.curvature_max	Max Curvature	Maximum Curvature	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleColorModifier_DistanceFromCamera.type	Modifier Type	Type of the modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ALONG_STROKE
+LineStyleColorModifier_DistanceFromCamera.blend	Blend	Specify how the modifier value is blended into the base value	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:MIX
+LineStyleColorModifier_DistanceFromCamera.influence	Influence	Influence factor by which the modifier changes the property	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+LineStyleColorModifier_DistanceFromCamera.use	Use	Enable or disable this modifier during stroke rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleColorModifier_DistanceFromCamera.expanded	Expanded	True if the modifier tab is expanded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleColorModifier_DistanceFromCamera.color_ramp	Color Ramp	Color ramp used to change line color	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+LineStyleColorModifier_DistanceFromCamera.range_min	Range Min	Lower bound of the input range the mapping is applied	Float	DISTANCE	LENGTH	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleColorModifier_DistanceFromCamera.range_max	Range Max	Upper bound of the input range the mapping is applied	Float	DISTANCE	LENGTH	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleColorModifier_DistanceFromObject.type	Modifier Type	Type of the modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ALONG_STROKE
+LineStyleColorModifier_DistanceFromObject.blend	Blend	Specify how the modifier value is blended into the base value	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:MIX
+LineStyleColorModifier_DistanceFromObject.influence	Influence	Influence factor by which the modifier changes the property	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+LineStyleColorModifier_DistanceFromObject.use	Use	Enable or disable this modifier during stroke rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleColorModifier_DistanceFromObject.expanded	Expanded	True if the modifier tab is expanded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleColorModifier_DistanceFromObject.color_ramp	Color Ramp	Color ramp used to change line color	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+LineStyleColorModifier_DistanceFromObject.range_min	Range Min	Lower bound of the input range the mapping is applied	Float	DISTANCE	LENGTH	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleColorModifier_DistanceFromObject.range_max	Range Max	Upper bound of the input range the mapping is applied	Float	DISTANCE	LENGTH	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleColorModifier_DistanceFromObject.target	Target	Target object from which the distance is measured	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+LineStyleColorModifier_Material.type	Modifier Type	Type of the modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ALONG_STROKE
+LineStyleColorModifier_Material.blend	Blend	Specify how the modifier value is blended into the base value	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:MIX
+LineStyleColorModifier_Material.influence	Influence	Influence factor by which the modifier changes the property	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+LineStyleColorModifier_Material.use	Use	Enable or disable this modifier during stroke rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleColorModifier_Material.expanded	Expanded	True if the modifier tab is expanded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleColorModifier_Material.material_attribute	Material Attribute	Specify which material attribute is used	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LINE
+LineStyleColorModifier_Material.color_ramp	Color Ramp	Color ramp used to change line color	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+LineStyleColorModifier_Material.use_ramp	Ramp	Use color ramp to map the BW average into an RGB color	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleColorModifier_Noise.type	Modifier Type	Type of the modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ALONG_STROKE
+LineStyleColorModifier_Noise.blend	Blend	Specify how the modifier value is blended into the base value	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:MIX
+LineStyleColorModifier_Noise.influence	Influence	Influence factor by which the modifier changes the property	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+LineStyleColorModifier_Noise.use	Use	Enable or disable this modifier during stroke rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleColorModifier_Noise.expanded	Expanded	True if the modifier tab is expanded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleColorModifier_Noise.color_ramp	Color Ramp	Color ramp used to change line color	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+LineStyleColorModifier_Noise.amplitude	Amplitude	Amplitude of the noise	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleColorModifier_Noise.period	Period	Period of the noise	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleColorModifier_Noise.seed	Seed	Seed for the noise generation	Int	UNSIGNED	NONE	0	1.0	32767.0	1.0	32767.0	1.0	0	i:0
+LineStyleColorModifier_Tangent.type	Modifier Type	Type of the modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ALONG_STROKE
+LineStyleColorModifier_Tangent.blend	Blend	Specify how the modifier value is blended into the base value	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:MIX
+LineStyleColorModifier_Tangent.influence	Influence	Influence factor by which the modifier changes the property	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+LineStyleColorModifier_Tangent.use	Use	Enable or disable this modifier during stroke rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleColorModifier_Tangent.expanded	Expanded	True if the modifier tab is expanded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleColorModifier_Tangent.color_ramp	Color Ramp	Color ramp used to change line color	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+LineStyleGeometryModifier.name	Modifier Name	Name of the modifier	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+LineStyleGeometryModifier_2DOffset.type	Modifier Type	Type of the modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:2D_OFFSET
+LineStyleGeometryModifier_2DOffset.use	Use	Enable or disable this modifier during stroke rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleGeometryModifier_2DOffset.expanded	Expanded	True if the modifier tab is expanded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleGeometryModifier_2DOffset.start	Start	Displacement that is applied from the beginning of the stroke	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleGeometryModifier_2DOffset.end	End	Displacement that is applied from the end of the stroke	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleGeometryModifier_2DOffset.x	X	Displacement that is applied to the X coordinates of stroke vertices	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleGeometryModifier_2DOffset.y	Y	Displacement that is applied to the Y coordinates of stroke vertices	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleGeometryModifier_2DTransform.type	Modifier Type	Type of the modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:2D_OFFSET
+LineStyleGeometryModifier_2DTransform.use	Use	Enable or disable this modifier during stroke rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleGeometryModifier_2DTransform.expanded	Expanded	True if the modifier tab is expanded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleGeometryModifier_2DTransform.pivot	Pivot	Pivot of scaling and rotation operations	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:CENTER
+LineStyleGeometryModifier_2DTransform.scale_x	Scale X	Scaling factor that is applied along the X axis	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleGeometryModifier_2DTransform.scale_y	Scale Y	Scaling factor that is applied along the Y axis	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleGeometryModifier_2DTransform.angle	Rotation Angle	Rotation angle	Float	ANGLE	ROTATION	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleGeometryModifier_2DTransform.pivot_u	Stroke Point Parameter	Pivot in terms of the stroke point parameter u (0 <= u <= 1)	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+LineStyleGeometryModifier_2DTransform.pivot_x	Pivot X	2D X coordinate of the absolute pivot	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleGeometryModifier_2DTransform.pivot_y	Pivot Y	2D Y coordinate of the absolute pivot	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleGeometryModifier_BackboneStretcher.type	Modifier Type	Type of the modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:2D_OFFSET
+LineStyleGeometryModifier_BackboneStretcher.use	Use	Enable or disable this modifier during stroke rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleGeometryModifier_BackboneStretcher.expanded	Expanded	True if the modifier tab is expanded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleGeometryModifier_BackboneStretcher.backbone_length	Backbone Length	Amount of backbone stretching	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleGeometryModifier_BezierCurve.type	Modifier Type	Type of the modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:2D_OFFSET
+LineStyleGeometryModifier_BezierCurve.use	Use	Enable or disable this modifier during stroke rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleGeometryModifier_BezierCurve.expanded	Expanded	True if the modifier tab is expanded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleGeometryModifier_BezierCurve.error	Error	Maximum distance allowed between the new Bézier curve and the original backbone geometry	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleGeometryModifier_Blueprint.type	Modifier Type	Type of the modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:2D_OFFSET
+LineStyleGeometryModifier_Blueprint.use	Use	Enable or disable this modifier during stroke rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleGeometryModifier_Blueprint.expanded	Expanded	True if the modifier tab is expanded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleGeometryModifier_Blueprint.shape	Shape	Select the shape of blueprint contour strokes	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:CIRCLES
+LineStyleGeometryModifier_Blueprint.rounds	Rounds	Number of rounds in contour strokes	Int	UNSIGNED	NONE	0	1.0	1000.0	1.0	1000.0	1.0	0	i:0
+LineStyleGeometryModifier_Blueprint.backbone_length	Backbone Length	Amount of backbone stretching	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleGeometryModifier_Blueprint.random_radius	Random Radius	Randomness of the radius	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+LineStyleGeometryModifier_Blueprint.random_center	Random Center	Randomness of the center	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+LineStyleGeometryModifier_Blueprint.random_backbone	Random Backbone	Randomness of the backbone stretching	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+LineStyleGeometryModifier_GuidingLines.type	Modifier Type	Type of the modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:2D_OFFSET
+LineStyleGeometryModifier_GuidingLines.use	Use	Enable or disable this modifier during stroke rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleGeometryModifier_GuidingLines.expanded	Expanded	True if the modifier tab is expanded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleGeometryModifier_GuidingLines.offset	Offset	Displacement that is applied to the main direction line along its normal	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleGeometryModifier_PerlinNoise1D.type	Modifier Type	Type of the modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:2D_OFFSET
+LineStyleGeometryModifier_PerlinNoise1D.use	Use	Enable or disable this modifier during stroke rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleGeometryModifier_PerlinNoise1D.expanded	Expanded	True if the modifier tab is expanded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleGeometryModifier_PerlinNoise1D.frequency	Frequency	Frequency of the Perlin noise	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleGeometryModifier_PerlinNoise1D.amplitude	Amplitude	Amplitude of the Perlin noise	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleGeometryModifier_PerlinNoise1D.octaves	Octaves	Number of octaves (i.e., the amount of detail of the Perlin noise)	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+LineStyleGeometryModifier_PerlinNoise1D.angle	Angle	Displacement direction	Float	ANGLE	ROTATION	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleGeometryModifier_PerlinNoise1D.seed	Seed	Seed for random number generation (if negative, time is used as a seed instead)	Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+LineStyleGeometryModifier_PerlinNoise2D.type	Modifier Type	Type of the modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:2D_OFFSET
+LineStyleGeometryModifier_PerlinNoise2D.use	Use	Enable or disable this modifier during stroke rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleGeometryModifier_PerlinNoise2D.expanded	Expanded	True if the modifier tab is expanded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleGeometryModifier_PerlinNoise2D.frequency	Frequency	Frequency of the Perlin noise	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleGeometryModifier_PerlinNoise2D.amplitude	Amplitude	Amplitude of the Perlin noise	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleGeometryModifier_PerlinNoise2D.octaves	Octaves	Number of octaves (i.e., the amount of detail of the Perlin noise)	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+LineStyleGeometryModifier_PerlinNoise2D.angle	Angle	Displacement direction	Float	ANGLE	ROTATION	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleGeometryModifier_PerlinNoise2D.seed	Seed	Seed for random number generation (if negative, time is used as a seed instead)	Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+LineStyleGeometryModifier_Polygonalization.type	Modifier Type	Type of the modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:2D_OFFSET
+LineStyleGeometryModifier_Polygonalization.use	Use	Enable or disable this modifier during stroke rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleGeometryModifier_Polygonalization.expanded	Expanded	True if the modifier tab is expanded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleGeometryModifier_Polygonalization.error	Error	Maximum distance between the original stroke and its polygonal approximation	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleGeometryModifier_Sampling.type	Modifier Type	Type of the modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:2D_OFFSET
+LineStyleGeometryModifier_Sampling.use	Use	Enable or disable this modifier during stroke rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleGeometryModifier_Sampling.expanded	Expanded	True if the modifier tab is expanded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleGeometryModifier_Sampling.sampling	Sampling	New sampling value to be used for subsequent modifiers	Float	NONE	NONE	0	0.0	10000.0	0.0	10000.0	10.0	3	f:0.0
+LineStyleGeometryModifier_Simplification.type	Modifier Type	Type of the modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:2D_OFFSET
+LineStyleGeometryModifier_Simplification.use	Use	Enable or disable this modifier during stroke rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleGeometryModifier_Simplification.expanded	Expanded	True if the modifier tab is expanded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleGeometryModifier_Simplification.tolerance	Tolerance	Distance below which segments will be merged	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleGeometryModifier_SinusDisplacement.type	Modifier Type	Type of the modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:2D_OFFSET
+LineStyleGeometryModifier_SinusDisplacement.use	Use	Enable or disable this modifier during stroke rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleGeometryModifier_SinusDisplacement.expanded	Expanded	True if the modifier tab is expanded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleGeometryModifier_SinusDisplacement.wavelength	Wavelength	Wavelength of the sinus displacement	Float	UNSIGNED	NONE	0	0.0001	3.402823466385289e38	0.0001	3.402823466385289e38	10.0	3	f:0.0
+LineStyleGeometryModifier_SinusDisplacement.amplitude	Amplitude	Amplitude of the sinus displacement	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleGeometryModifier_SinusDisplacement.phase	Phase	Phase of the sinus displacement	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleGeometryModifier_SpatialNoise.type	Modifier Type	Type of the modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:2D_OFFSET
+LineStyleGeometryModifier_SpatialNoise.use	Use	Enable or disable this modifier during stroke rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleGeometryModifier_SpatialNoise.expanded	Expanded	True if the modifier tab is expanded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleGeometryModifier_SpatialNoise.amplitude	Amplitude	Amplitude of the spatial noise	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleGeometryModifier_SpatialNoise.scale	Scale	Scale of the spatial noise	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleGeometryModifier_SpatialNoise.octaves	Octaves	Number of octaves (i.e., the amount of detail of the spatial noise)	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+LineStyleGeometryModifier_SpatialNoise.smooth	Smooth	If true, the spatial noise is smooth	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleGeometryModifier_SpatialNoise.use_pure_random	Pure Random	If true, the spatial noise does not show any coherence	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleGeometryModifier_TipRemover.type	Modifier Type	Type of the modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:2D_OFFSET
+LineStyleGeometryModifier_TipRemover.use	Use	Enable or disable this modifier during stroke rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleGeometryModifier_TipRemover.expanded	Expanded	True if the modifier tab is expanded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleGeometryModifier_TipRemover.tip_length	Tip Length	Length of tips to be removed	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleTextureSlot.mapping_x	X Mapping		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:X
+LineStyleTextureSlot.mapping_y	Y Mapping		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:Y
+LineStyleTextureSlot.mapping_z	Z Mapping		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:Z
+LineStyleTextureSlot.mapping	Mapping		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:FLAT
+LineStyleTextureSlot.use_map_color_diffuse	Diffuse Color	The texture affects basic color of the stroke	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+LineStyleTextureSlot.use_map_alpha	Alpha	The texture affects the alpha value	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleTextureSlot.texture_coords	Texture Coordinates	Texture coordinates used to map the texture onto the background	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ALONG_STROKE
+LineStyleTextureSlot.alpha_factor	Alpha Factor	Amount texture affects alpha	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-1.0	1.0	10.0	3	f:1.0
+LineStyleTextureSlot.diffuse_color_factor	Diffuse Color Factor	Amount texture affects diffuse color	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	0.0	1.0	10.0	3	f:1.0
+LineStyleThicknessModifier.name	Modifier Name	Name of the modifier	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+LineStyleThicknessModifier_AlongStroke.type	Modifier Type	Type of the modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ALONG_STROKE
+LineStyleThicknessModifier_AlongStroke.blend	Blend	Specify how the modifier value is blended into the base value	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:MIX
+LineStyleThicknessModifier_AlongStroke.influence	Influence	Influence factor by which the modifier changes the property	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+LineStyleThicknessModifier_AlongStroke.use	Use	Enable or disable this modifier during stroke rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleThicknessModifier_AlongStroke.expanded	Expanded	True if the modifier tab is expanded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleThicknessModifier_AlongStroke.mapping	Mapping	Select the mapping type	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LINEAR
+LineStyleThicknessModifier_AlongStroke.invert	Invert	Invert the fade-out direction of the linear mapping	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleThicknessModifier_AlongStroke.curve	Curve	Curve used for the curve mapping	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+LineStyleThicknessModifier_AlongStroke.value_min	Value Min	Minimum output value of the mapping	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleThicknessModifier_AlongStroke.value_max	Value Max	Maximum output value of the mapping	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleThicknessModifier_Calligraphy.type	Modifier Type	Type of the modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ALONG_STROKE
+LineStyleThicknessModifier_Calligraphy.blend	Blend	Specify how the modifier value is blended into the base value	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:MIX
+LineStyleThicknessModifier_Calligraphy.influence	Influence	Influence factor by which the modifier changes the property	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+LineStyleThicknessModifier_Calligraphy.use	Use	Enable or disable this modifier during stroke rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleThicknessModifier_Calligraphy.expanded	Expanded	True if the modifier tab is expanded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleThicknessModifier_Calligraphy.orientation	Orientation	Angle of the main direction	Float	ANGLE	ROTATION	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleThicknessModifier_Calligraphy.thickness_min	Min Thickness	Minimum thickness in the direction perpendicular to the main direction	Float	NONE	NONE	0	0.0	10000.0	0.0	10000.0	10.0	3	f:0.0
+LineStyleThicknessModifier_Calligraphy.thickness_max	Max Thickness	Maximum thickness in the main direction	Float	NONE	NONE	0	0.0	10000.0	0.0	10000.0	10.0	3	f:0.0
+LineStyleThicknessModifier_CreaseAngle.type	Modifier Type	Type of the modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ALONG_STROKE
+LineStyleThicknessModifier_CreaseAngle.blend	Blend	Specify how the modifier value is blended into the base value	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:MIX
+LineStyleThicknessModifier_CreaseAngle.influence	Influence	Influence factor by which the modifier changes the property	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+LineStyleThicknessModifier_CreaseAngle.use	Use	Enable or disable this modifier during stroke rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleThicknessModifier_CreaseAngle.expanded	Expanded	True if the modifier tab is expanded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleThicknessModifier_CreaseAngle.mapping	Mapping	Select the mapping type	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LINEAR
+LineStyleThicknessModifier_CreaseAngle.invert	Invert	Invert the fade-out direction of the linear mapping	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleThicknessModifier_CreaseAngle.curve	Curve	Curve used for the curve mapping	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+LineStyleThicknessModifier_CreaseAngle.angle_min	Min Angle	Minimum angle to modify thickness	Float	ANGLE	ROTATION	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleThicknessModifier_CreaseAngle.angle_max	Max Angle	Maximum angle to modify thickness	Float	ANGLE	ROTATION	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleThicknessModifier_CreaseAngle.thickness_min	Min Thickness	Minimum thickness	Float	NONE	NONE	0	0.0	10000.0	0.0	10000.0	10.0	3	f:0.0
+LineStyleThicknessModifier_CreaseAngle.thickness_max	Max Thickness	Maximum thickness	Float	NONE	NONE	0	0.0	10000.0	0.0	10000.0	10.0	3	f:0.0
+LineStyleThicknessModifier_Curvature_3D.type	Modifier Type	Type of the modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ALONG_STROKE
+LineStyleThicknessModifier_Curvature_3D.blend	Blend	Specify how the modifier value is blended into the base value	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:MIX
+LineStyleThicknessModifier_Curvature_3D.influence	Influence	Influence factor by which the modifier changes the property	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+LineStyleThicknessModifier_Curvature_3D.use	Use	Enable or disable this modifier during stroke rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleThicknessModifier_Curvature_3D.expanded	Expanded	True if the modifier tab is expanded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleThicknessModifier_Curvature_3D.mapping	Mapping	Select the mapping type	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LINEAR
+LineStyleThicknessModifier_Curvature_3D.invert	Invert	Invert the fade-out direction of the linear mapping	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleThicknessModifier_Curvature_3D.curve	Curve	Curve used for the curve mapping	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+LineStyleThicknessModifier_Curvature_3D.thickness_min	Min Thickness	Minimum thickness	Float	NONE	NONE	0	0.0	10000.0	0.0	10000.0	10.0	3	f:0.0
+LineStyleThicknessModifier_Curvature_3D.thickness_max	Max Thickness	Maximum thickness	Float	NONE	NONE	0	0.0	10000.0	0.0	10000.0	10.0	3	f:0.0
+LineStyleThicknessModifier_Curvature_3D.curvature_min	Min Curvature	Minimum Curvature	Float	NONE	NONE	0	0.0	10000.0	0.0	10000.0	10.0	3	f:0.0
+LineStyleThicknessModifier_Curvature_3D.curvature_max	Max Curvature	Maximum Curvature	Float	NONE	NONE	0	0.0	10000.0	0.0	10000.0	10.0	3	f:0.0
+LineStyleThicknessModifier_DistanceFromCamera.type	Modifier Type	Type of the modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ALONG_STROKE
+LineStyleThicknessModifier_DistanceFromCamera.blend	Blend	Specify how the modifier value is blended into the base value	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:MIX
+LineStyleThicknessModifier_DistanceFromCamera.influence	Influence	Influence factor by which the modifier changes the property	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+LineStyleThicknessModifier_DistanceFromCamera.use	Use	Enable or disable this modifier during stroke rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleThicknessModifier_DistanceFromCamera.expanded	Expanded	True if the modifier tab is expanded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleThicknessModifier_DistanceFromCamera.mapping	Mapping	Select the mapping type	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LINEAR
+LineStyleThicknessModifier_DistanceFromCamera.invert	Invert	Invert the fade-out direction of the linear mapping	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleThicknessModifier_DistanceFromCamera.curve	Curve	Curve used for the curve mapping	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+LineStyleThicknessModifier_DistanceFromCamera.range_min	Range Min	Lower bound of the input range the mapping is applied	Float	DISTANCE	LENGTH	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleThicknessModifier_DistanceFromCamera.range_max	Range Max	Upper bound of the input range the mapping is applied	Float	DISTANCE	LENGTH	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleThicknessModifier_DistanceFromCamera.value_min	Value Min	Minimum output value of the mapping	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleThicknessModifier_DistanceFromCamera.value_max	Value Max	Maximum output value of the mapping	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleThicknessModifier_DistanceFromObject.type	Modifier Type	Type of the modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ALONG_STROKE
+LineStyleThicknessModifier_DistanceFromObject.blend	Blend	Specify how the modifier value is blended into the base value	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:MIX
+LineStyleThicknessModifier_DistanceFromObject.influence	Influence	Influence factor by which the modifier changes the property	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+LineStyleThicknessModifier_DistanceFromObject.use	Use	Enable or disable this modifier during stroke rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleThicknessModifier_DistanceFromObject.expanded	Expanded	True if the modifier tab is expanded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleThicknessModifier_DistanceFromObject.mapping	Mapping	Select the mapping type	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LINEAR
+LineStyleThicknessModifier_DistanceFromObject.invert	Invert	Invert the fade-out direction of the linear mapping	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleThicknessModifier_DistanceFromObject.curve	Curve	Curve used for the curve mapping	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+LineStyleThicknessModifier_DistanceFromObject.range_min	Range Min	Lower bound of the input range the mapping is applied	Float	DISTANCE	LENGTH	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleThicknessModifier_DistanceFromObject.range_max	Range Max	Upper bound of the input range the mapping is applied	Float	DISTANCE	LENGTH	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleThicknessModifier_DistanceFromObject.value_min	Value Min	Minimum output value of the mapping	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleThicknessModifier_DistanceFromObject.value_max	Value Max	Maximum output value of the mapping	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleThicknessModifier_DistanceFromObject.target	Target	Target object from which the distance is measured	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+LineStyleThicknessModifier_Material.type	Modifier Type	Type of the modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ALONG_STROKE
+LineStyleThicknessModifier_Material.blend	Blend	Specify how the modifier value is blended into the base value	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:MIX
+LineStyleThicknessModifier_Material.influence	Influence	Influence factor by which the modifier changes the property	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+LineStyleThicknessModifier_Material.use	Use	Enable or disable this modifier during stroke rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleThicknessModifier_Material.expanded	Expanded	True if the modifier tab is expanded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleThicknessModifier_Material.material_attribute	Material Attribute	Specify which material attribute is used	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LINE
+LineStyleThicknessModifier_Material.mapping	Mapping	Select the mapping type	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LINEAR
+LineStyleThicknessModifier_Material.invert	Invert	Invert the fade-out direction of the linear mapping	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleThicknessModifier_Material.curve	Curve	Curve used for the curve mapping	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+LineStyleThicknessModifier_Material.value_min	Value Min	Minimum output value of the mapping	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleThicknessModifier_Material.value_max	Value Max	Maximum output value of the mapping	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleThicknessModifier_Noise.type	Modifier Type	Type of the modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ALONG_STROKE
+LineStyleThicknessModifier_Noise.blend	Blend	Specify how the modifier value is blended into the base value	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:MIX
+LineStyleThicknessModifier_Noise.influence	Influence	Influence factor by which the modifier changes the property	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+LineStyleThicknessModifier_Noise.use	Use	Enable or disable this modifier during stroke rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleThicknessModifier_Noise.expanded	Expanded	True if the modifier tab is expanded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleThicknessModifier_Noise.amplitude	Amplitude	Amplitude of the noise	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleThicknessModifier_Noise.period	Period	Period of the noise	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+LineStyleThicknessModifier_Noise.seed	Seed	Seed for the noise generation	Int	UNSIGNED	NONE	0	1.0	32767.0	1.0	32767.0	1.0	0	i:0
+LineStyleThicknessModifier_Noise.use_asymmetric	Asymmetric	Allow thickness to be assigned asymmetrically	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleThicknessModifier_Tangent.type	Modifier Type	Type of the modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ALONG_STROKE
+LineStyleThicknessModifier_Tangent.blend	Blend	Specify how the modifier value is blended into the base value	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:MIX
+LineStyleThicknessModifier_Tangent.influence	Influence	Influence factor by which the modifier changes the property	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+LineStyleThicknessModifier_Tangent.use	Use	Enable or disable this modifier during stroke rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleThicknessModifier_Tangent.expanded	Expanded	True if the modifier tab is expanded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleThicknessModifier_Tangent.mapping	Mapping	Select the mapping type	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LINEAR
+LineStyleThicknessModifier_Tangent.invert	Invert	Invert the fade-out direction of the linear mapping	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LineStyleThicknessModifier_Tangent.curve	Curve	Curve used for the curve mapping	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+LineStyleThicknessModifier_Tangent.thickness_min	Min Thickness	Minimum thickness	Float	NONE	NONE	0	0.0	10000.0	0.0	10000.0	10.0	3	f:0.0
+LineStyleThicknessModifier_Tangent.thickness_max	Max Thickness	Maximum thickness	Float	NONE	NONE	0	0.0	10000.0	0.0	10000.0	10.0	3	f:0.0
+Linesets.active	Active Line Set	Active line set being displayed	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Linesets.active_index	Active Line Set Index	Index of active line set slot	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+LockedTrackConstraint.head_tail	Head/Tail	Target along length of bone: Head is 0, Tail is 1	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+LockedTrackConstraint.use_bbone_shape	Follow B-Bone	Follow shape of B-Bone segments when calculating Head/Tail position	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+LockedTrackConstraint.target	Target	Target object	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+LockedTrackConstraint.subtarget	Sub-Target	Armature bone, mesh or lattice vertex group, ...	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+LockedTrackConstraint.track_axis	Track Axis	Axis that points to the target object	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:TRACK_X
+LockedTrackConstraint.lock_axis	Locked Axis	Axis that points upward	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LOCK_X
+LoopColors.active	Active Vertex Color Layer	Active vertex color layer	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+LoopColors.active_index	Active Vertex Color Index	Active vertex color index	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+MagicTexture.turbulence	Turbulence	Turbulence of the noise	Float	NONE	NONE	0	0.0001	3.402823466385289e38	0.0001	200.0	10.0	2	f:5.0
+MagicTexture.noise_depth	Noise Depth	Depth of the noise	Int	NONE	NONE	0	0.0	30.0	0.0	24.0	1.0	0	i:2
+MaintainVolumeConstraint.free_axis	Free Axis	The free scaling axis of the object	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:SAMEVOL_X
+MaintainVolumeConstraint.mode	Mode	The way the constraint treats original non-free axis scaling	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:STRICT
+MaintainVolumeConstraint.volume	Volume	Volume of the bone at rest	Float	NONE	NONE	0	0.0	3.402823466385289e38	0.001	100.0	1.0	3	f:0.0
+MarbleTexture.noise_scale	Noise Size	Scaling for noise input	Float	NONE	NONE	0	0.0001	3.402823466385289e38	0.0001	2.0	1.0	2	f:0.25
+MarbleTexture.turbulence	Turbulence	Turbulence of the bandnoise and ringnoise types	Float	NONE	NONE	0	0.0001	3.402823466385289e38	0.0001	200.0	10.0	2	f:5.0
+MarbleTexture.noise_depth	Noise Depth	Depth of the cloud calculation	Int	NONE	NONE	0	0.0	30.0	0.0	24.0	1.0	0	i:2
+MarbleTexture.noise_type	Noise Type		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:SOFT_NOISE
+MarbleTexture.marble_type	Pattern		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:SOFT
+MarbleTexture.noise_basis	Noise Basis	Noise basis used for turbulence	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:BLENDER_ORIGINAL
+MarbleTexture.noise_basis_2	Noise Basis 2		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:SIN
+MarbleTexture.nabla	Nabla	Size of derivative offset used for calculating normal	Float	NONE	NONE	0	0.001	0.1	0.001	0.1	1.0	2	f:0.025
+Mask.layers	Layers	Collection of layers which defines this mask	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Mask.active_layer_index	Active Shape Index	Index of active layer in list of all mask's layers	Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+Mask.frame_start	Start Frame	First frame of the mask (used for sequencer)	Int	TIME	TIME	0	0.0	1048574.0	0.0	1048574.0	1.0	0	i:0
+Mask.frame_end	End Frame	Final frame of the mask (used for sequencer)	Int	TIME	TIME	0	0.0	1048574.0	0.0	1048574.0	1.0	0	i:0
+Mask.animation_data	Animation Data	Animation data for this data-block	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+MaskLayer.name	Name	Unique name of layer	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+MaskLayer.splines	Splines	Collection of splines which defines this layer	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+MaskLayer.hide	Restrict View	Restrict visibility in the viewport	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MaskLayer.hide_select	Restrict Select	Restrict selection in the viewport	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MaskLayer.hide_render	Restrict Render	Restrict renderability	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MaskLayer.select	Select	Layer is selected for editing in the Dope Sheet	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MaskLayer.alpha	Opacity	Render Opacity	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	0.0	1.0	0.1	3	f:0.0
+MaskLayer.blend	Blend	Method of blending mask layers	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ADD
+MaskLayer.invert	Invert	Invert the mask black/white	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MaskLayer.falloff	Falloff	Falloff type of the feather	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:SMOOTH
+MaskLayer.fill_solver	Fill Solver	Triangulation solver for filling 2D curves	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:CDT
+MaskLayer.use_fill_holes	Calculate Holes	Calculate holes when filling overlapping curves	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+MaskLayer.use_fill_overlap	Calculate Overlap	Calculate self intersections and overlap before filling (only for the sweep-line solver)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MaskLayers.active	Active Shape	Active layer in this mask	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+MaskModifier.mode	Mode		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:VERTEX_GROUP
+MaskModifier.armature	Armature	Armature to use as source of bones to mask	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+MaskModifier.vertex_group	Vertex Group	Vertex group name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+MaskModifier.invert_vertex_group	Invert	Use vertices that are not part of region defined	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MaskModifier.use_smooth	Smooth	Use vertex group weights to cut faces at the weight contour	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MaskModifier.threshold	Threshold	Weights over this threshold remain	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	0.1	3	f:0.0
+MaskParent.id	ID	ID-block to which masking element would be parented to or to its property	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+MaskParent.id_type	ID Type	Type of ID-block that can be used	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:MOVIECLIP
+MaskParent.type	Parent Type	Parent Type	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:POINT_TRACK
+MaskParent.parent	Parent	Name of parent object in specified data-block to which parenting happens	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+MaskParent.sub_parent	Sub Parent	Name of parent sub-object in specified data-block to which parenting happens	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+MaskSpline.offset_mode	Feather Offset	The method used for calculating the feather offset	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:EVEN
+MaskSpline.weight_interpolation	Weight Interpolation	The type of weight interpolation for spline	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LINEAR
+MaskSpline.use_cyclic	Cyclic	Make this spline a closed loop	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MaskSpline.use_fill	Fill	Make this spline filled	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+MaskSpline.use_self_intersection_check	Self Intersection Check	Prevent feather from self-intersections	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MaskSpline.points	Points	Collection of points	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+MaskSplinePoint.handle_left	Handle 1	Coordinates of the first handle	Float	TRANSLATION	LENGTH	2	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0
+MaskSplinePoint.co	Control Point	Coordinates of the control point	Float	TRANSLATION	LENGTH	2	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0
+MaskSplinePoint.handle_right	Handle 2	Coordinates of the second handle	Float	TRANSLATION	LENGTH	2	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0
+MaskSplinePoint.handle_type	Handle Type	Handle type	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:FREE
+MaskSplinePoint.handle_left_type	Handle 1 Type	Handle type	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:FREE
+MaskSplinePoint.handle_right_type	Handle 2 Type	Handle type	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:FREE
+MaskSplinePoint.weight	Weight	Weight of the point	Float	NONE	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+MaskSplinePoint.select	Select	Selection status of the control point. (Deprecated: use Select Control Point instead)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MaskSplinePoint.select_left_handle	Select Left Handle	Selection status of the left handle	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MaskSplinePoint.select_control_point	Select Control Point	Selection status of the control point	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MaskSplinePoint.select_right_handle	Select Right Handle	Selection status of the right handle	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MaskSplinePoint.select_single_handle	Select Aligned Single Handle	Selection status of the Aligned Single handle	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MaskSplinePoint.parent	parent		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+MaskSplinePoint.feather_points	Feather Points	Points defining feather	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+MaskSplinePointUW.u	U	U coordinate of point along spline segment	Float	NONE	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+MaskSplinePointUW.weight	Weight	Weight of feather point	Float	NONE	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+MaskSplinePointUW.select	Select	Selection status	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MaskSplines.active	Active Spline	Active spline of masking layer	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+MaskSplines.active_point	Active Point	Active point of masking layer	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+MaskStrip.mask	Mask	Mask that this strip uses	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+MaskStrip.use_deinterlace	Deinterlace	Remove fields from video movies	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MaskStrip.alpha_mode	Alpha Mode	Representation of alpha information in the RGBA pixels	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:STRAIGHT
+MaskStrip.use_flip_x	Flip X	Flip on the X axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MaskStrip.use_flip_y	Flip Y	Flip on the Y axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MaskStrip.use_float	Convert Float	Convert input to float data	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MaskStrip.use_reverse_frames	Reverse Frames	Reverse frame order	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MaskStrip.color_multiply	Multiply Colors		Float	UNSIGNED	NONE	0	0.0	20.0	0.0	20.0	10.0	3	f:1.0
+MaskStrip.multiply_alpha	Multiply Alpha	Multiply alpha along with color channels	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MaskStrip.color_saturation	Saturation	Adjust the intensity of the input's color	Float	UNSIGNED	NONE	0	0.0	20.0	0.0	2.0	3.0	3	f:1.0
+MaskStrip.strobe	Strobe	Only display every nth frame	Float	NONE	NONE	0	1.0	30.0	1.0	30.0	10.0	3	f:0.0
+MaskStrip.transform	Transform		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+MaskStrip.crop	Crop		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+MaskStrip.animation_offset_start	Animation Start Offset	Animation start offset (trim start)	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+MaskStrip.content_trim_start	Content Trim Start	Number of frames to ignore from the start of the underlying source. The source content is trimmed, and previous frames are turned into holds	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+MaskStrip.animation_offset_end	Animation End Offset	Animation end offset (trim end)	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+MaskStrip.content_trim_end	Content Trim End	Number of frames to ignore from the end of the underlying source. The source content is trimmed, and future frames are turned into holds	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+Material.surface_render_method	Surface Render Method	Controls the blending and the compatibility with certain features	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:DITHERED
+Material.displacement_method	Displacement Method	Method to use for the displacement	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:BUMP
+Material.blend_method	Blend Mode	Blend Mode for Transparent Faces (Deprecated: use 'surface_render_method')	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:OPAQUE
+Material.alpha_threshold	Clip Threshold	A pixel is rendered only if its alpha value is above this threshold	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.5
+Material.use_transparency_overlap	Use Transparency Overlap	Render multiple transparent layers (may introduce transparency sorting problems)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+Material.show_transparent_back	Show Backface	Render multiple transparent layers (may introduce transparency sorting problems) (Deprecated: use 'use_tranparency_overlap')	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+Material.use_backface_culling	Backface Culling	Use back face culling to hide the back side of faces	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Material.use_backface_culling_shadow	Shadow Backface Culling	Use back face culling when casting shadows	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Material.use_backface_culling_lightprobe_volume	Light Probe Volume Backface Culling	Consider material single sided for light probe volume capture. Additionally helps rejecting probes inside the object to avoid light leaks.	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+Material.use_transparent_shadow	Transparent Shadows	Use transparent shadows for this material if it contains a Transparent BSDF, disabling will render faster but not give accurate shadows	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+Material.use_raytrace_refraction	Raytrace Transmission	Use raytracing to determine transmitted color instead of using only light probes. This prevents the surface from contributing to the lighting of surfaces not using this setting.	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Material.use_screen_refraction	Raytrace Transmission	Use raytracing to determine transmitted color instead of using only light probes. This prevents the surface from contributing to the lighting of surfaces not using this setting. Deprecated: use 'use_raytrace_refraction'.	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Material.use_sss_translucency	Subsurface Translucency	Add translucency effect to subsurface (Deprecated)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Material.refraction_depth	Refraction Depth	Approximate the thickness of the object to compute two refraction events (0 is disabled) (Deprecated)	Float	DISTANCE	LENGTH	0	0.0	3.402823466385289e38	0.0	3.402823466385289e38	10.0	3	f:0.0
+Material.thickness_mode	Thickness Mode	Approximation used to model the light interactions inside the object	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:SPHERE
+Material.use_thickness_from_shadow	Thickness From Shadow	Use the shadow maps from shadow casting lights to refine the thickness defined by the material node tree	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Material.volume_intersection_method	Volume Intersection Method	Determines which inner part of the mesh will produce volumetric effect	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:FAST
+Material.max_vertex_displacement	Max Vertex Displacement	The max distance a vertex can be displaced. Displacements over this threshold may cause visibility issues.	Float	DISTANCE	LENGTH	0	0.0	3.402823466385289e38	0.0	3.402823466385289e38	10.0	3	f:0.0
+Material.preview_render_type	Preview Render Type	Type of preview render	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:SPHERE
+Material.use_preview_world	Preview World	Use the current world background to light the preview render	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Material.pass_index	Pass Index	Index number for the "Material Index" render pass	Int	UNSIGNED	NONE	0	0.0	32767.0	0.0	32767.0	1.0	0	i:0
+Material.node_tree	Node Tree	Node tree for node based materials	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Material.use_nodes	Use Nodes	Use shader nodes to render the material	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Material.animation_data	Animation Data	Animation data for this data-block	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Material.texture_paint_images	Texture Slot Images	Texture images used for texture painting	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Material.texture_paint_slots	Texture Slots	Texture slots defining the mapping and influence of textures	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Material.paint_active_slot	Active Paint Texture Index	Index of active texture paint slot	Int	UNSIGNED	NONE	0	0.0	32767.0	0.0	32767.0	1.0	0	i:0
+Material.paint_clone_slot	Clone Paint Texture Index	Index of clone texture paint slot	Int	UNSIGNED	NONE	0	0.0	32767.0	0.0	32767.0	1.0	0	i:0
+Material.diffuse_color	Diffuse Color	Diffuse color of the material	Float	COLOR	NONE	4	0.0	3.402823466385289e38	0.0	1.0	10.0	3	fs:0.8,0.8,0.8,1.0
+Material.specular_color	Specular Color	Specular color of the material	Float	COLOR	NONE	3	0.0	3.402823466385289e38	0.0	1.0	10.0	3	fs:1.0,1.0,1.0
+Material.roughness	Roughness	Roughness of the material	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.4
+Material.specular_intensity	Specular	How intense (bright) the specular reflection is	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.5
+Material.metallic	Metallic	Amount of mirror reflection for raytrace	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+Material.line_color	Line Color	Line color used for Freestyle line rendering	Float	COLOR	NONE	4	0.0	3.402823466385289e38	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
+Material.line_priority	Line Priority	The line color of a higher priority is used at material boundaries	Int	NONE	NONE	0	0.0	32767.0	0.0	32767.0	1.0	0	i:0
+Material.grease_pencil	Grease Pencil Settings	Grease Pencil color settings for material	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Material.is_grease_pencil	Is Grease Pencil	True if this material has Grease Pencil data	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Material.lineart	Line Art Settings	Line Art settings for material	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+MaterialGPencilStyle.color	Color		Float	COLOR	NONE	4	0.0	3.402823466385289e38	0.0	1.0	0.1	3	fs:0.0,0.0,0.0,0.0
+MaterialGPencilStyle.fill_color	Fill Color	Color for filling region bounded by each stroke	Float	COLOR	NONE	4	0.0	3.402823466385289e38	0.0	1.0	0.1	3	fs:0.0,0.0,0.0,0.0
+MaterialGPencilStyle.mix_color	Mix Color	Color for mixing with primary filling color	Float	COLOR	NONE	4	0.0	3.402823466385289e38	0.0	1.0	0.1	3	fs:0.0,0.0,0.0,0.0
+MaterialGPencilStyle.mix_factor	Mix	Mix Factor	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+MaterialGPencilStyle.mix_stroke_factor	Mix	Mix Stroke Factor	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+MaterialGPencilStyle.texture_angle	Angle	Texture Orientation Angle	Float	ANGLE	ROTATION	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+MaterialGPencilStyle.texture_scale	Scale	Scale Factor for Texture	Float	COORDINATES	NONE	2	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0
+MaterialGPencilStyle.texture_offset	Offset	Shift Texture in 2d Space	Float	COORDINATES	NONE	2	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0
+MaterialGPencilStyle.pixel_size	UV Factor	Texture Pixel Size factor along the stroke	Float	NONE	NONE	0	1.0	5000.0	1.0	5000.0	10.0	3	f:0.0
+MaterialGPencilStyle.hide	Hide	Set color Visibility	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MaterialGPencilStyle.lock	Locked	Protect color from further editing and/or frame changes	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MaterialGPencilStyle.ghost	Show in Ghosts	Display strokes using this color when showing onion skins	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MaterialGPencilStyle.texture_clamp	Clamp	Do not repeat texture and clamp to one instance only	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MaterialGPencilStyle.flip	Flip	Flip filling colors	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MaterialGPencilStyle.use_overlap_strokes	Self Overlap	Disable stencil and overlap self intersections with alpha materials	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MaterialGPencilStyle.use_stroke_holdout	Holdout	Remove the color from underneath this stroke by using it as a mask	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MaterialGPencilStyle.use_fill_holdout	Holdout	Remove the color from underneath this stroke by using it as a mask	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MaterialGPencilStyle.show_stroke	Show Stroke	Show stroke lines of this material	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MaterialGPencilStyle.show_fill	Show Fill	Show stroke fills of this material	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MaterialGPencilStyle.alignment_mode	Alignment	Defines how align Dots and Boxes with drawing path and object rotation	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:PATH
+MaterialGPencilStyle.alignment_rotation	Rotation	Additional rotation applied to dots and square texture of strokes	Float	ANGLE	ROTATION	0	-1.5707963267948966	1.5707963267948966	-1.5707963267948966	1.5707963267948966	10.0	3	f:0.0
+MaterialGPencilStyle.placement_mode	Placement	Defines how Dots or Squares are placed along strokes	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:RADIUS
+MaterialGPencilStyle.placement_count	Count	Number of dots placed per segment	Int	NONE	NONE	0	1.0	2147483647.0	1.0	2147483647.0	1.0	0	i:0
+MaterialGPencilStyle.placement_radius_spacing	Spacing	Spacing between dots as a percentage of the diameter	Float	PERCENTAGE	NONE	0	0.0	3.402823466385289e38	1.0	200.0	10.0	0	f:100.0
+MaterialGPencilStyle.placement_density	Density	Density of dots along the stroke	Float	NONE	NONE	0	0.0	3.402823466385289e38	0.0	3.402823466385289e38	10.0	3	f:10.0
+MaterialGPencilStyle.use_randomization	Randomization	Use material randomization	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MaterialGPencilStyle.random_size_factor	Size	Randomize the size	Float	NONE	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+MaterialGPencilStyle.random_strength_factor	Strength	Randomize strength	Float	NONE	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+MaterialGPencilStyle.random_rotation_factor	Rotation	Randomize texture rotation	Float	NONE	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+MaterialGPencilStyle.random_hue_factor	Hue	Randomize color hue	Float	NONE	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+MaterialGPencilStyle.random_saturation_factor	Saturation	Randomize color saturation	Float	NONE	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+MaterialGPencilStyle.random_value_factor	Value	Randomize color value	Float	NONE	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+MaterialGPencilStyle.random_noise_scale	Noise Scale	Scale the noise frequency	Float	NONE	NONE	0	0.0	3.402823466385289e38	0.0	2.0	0.1	3	f:1.0
+MaterialGPencilStyle.pass_index	Pass Index	Index number for the "Color Index" pass	Int	UNSIGNED	NONE	0	0.0	32767.0	0.0	32767.0	1.0	0	i:0
+MaterialGPencilStyle.mode	Line Type	Select line type for strokes	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LINE
+MaterialGPencilStyle.stroke_style	Stroke Style	Select style used to draw strokes	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:SOLID
+MaterialGPencilStyle.stroke_image	Image		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+MaterialGPencilStyle.fill_style	Fill Style	Select style used to fill strokes	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:SOLID
+MaterialGPencilStyle.gradient_type	Gradient Type	Select type of gradient used to fill strokes	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LINEAR
+MaterialGPencilStyle.fill_image	Image		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+MaterialGPencilStyle.is_stroke_visible	Is Stroke Visible	True when opacity of stroke is set high enough to be visible	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MaterialGPencilStyle.is_fill_visible	Is Fill Visible	True when opacity of fill is set high enough to be visible	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MaterialLineArt.use_material_mask	Use Material Mask	Use material masks to filter out occluded strokes	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MaterialLineArt.use_material_mask_bits	Mask		Boolean	NONE	NONE	8	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	bs:0,0,0,0,0,0,0,0
+MaterialLineArt.mat_occlusion	Effectiveness	Faces with this material will behave as if it has set number of layers in occlusion	Int	NONE	NONE	0	0.0	255.0	0.0	5.0	1.0	0	i:1
+MaterialLineArt.intersection_priority	Intersection Priority	The intersection line will be included into the object with the higher intersection priority value	Int	NONE	NONE	0	0.0	255.0	0.0	255.0	1.0	0	i:0
+MaterialLineArt.use_intersection_priority_override	Use Intersection Priority	Override object and collection intersection priority value	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MaterialSlot.link	Link	Link material to object or the object's data	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:DATA
+MaterialSlot.material	Material	Material data-block used by this material slot	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+MaterialSlot.slot_index	slot_index		Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+MaterialSlot.name	Name	Material slot name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Menu.layout	Layout	Defines the structure of the menu in the UI	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Menu.bl_idname	ID Name	If this is set, the menu gets a custom ID, otherwise it takes the name of the class used to define the menu (for example, if the class name is "OBJECT_MT_hello", and bl_idname is not set by the script, then bl_idname = "OBJECT_MT_hello")	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Menu.bl_label	Label	The menu label	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Menu.bl_translation_context	bl_translation_context		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:*
+Menu.bl_description	bl_description		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Menu.bl_owner_id	bl_owner_id		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Menu.bl_options	Options	Options for this menu type	EnumFlags	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	flags:
+Mesh.vertices	Vertices	Vertices of the mesh	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Mesh.edges	Edges	Edges of the mesh	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Mesh.loops	Loops	Loops of the mesh (face corners)	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Mesh.polygons	Polygons	Polygons of the mesh	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Mesh.normals_domain	Normal Domain	The attribute domain that gives enough information to represent the mesh's normals	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:FACE
+Mesh.vertex_normals	Vertex Normals	The normal direction of each vertex, defined as the average of the surrounding face normals	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Mesh.polygon_normals	Polygon Normals	The normal direction of each face, defined by the winding order and position of its vertices	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Mesh.corner_normals	Corner Normals	The "slit" normal direction of each face corner, influenced by vertex normals, sharp faces, sharp edges, and custom normals. May be empty.	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Mesh.loop_triangles	Loop Triangles	Tessellation of mesh polygons into triangles	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Mesh.loop_triangle_polygons	Triangle Faces	The face index for each loop triangle	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Mesh.texture_mesh	Texture Mesh	Use another mesh for texture indices (vertex indices must be aligned)	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Mesh.uv_layers	UV Loop Layers	All UV loop layers	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Mesh.uv_layer_clone	Clone UV Loop Layer	UV loop layer to be used as cloning source	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Mesh.uv_layer_clone_index	Clone UV Loop Layer Index	Clone UV loop layer index	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+Mesh.uv_layer_stencil	Mask UV Loop Layer	UV loop layer to mask the painted area	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Mesh.uv_layer_stencil_index	Mask UV Loop Layer Index	Mask UV loop layer index	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+Mesh.vertex_colors	Vertex Colors	Legacy vertex color layers. Deprecated, use color attributes instead.	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Mesh.skin_vertices	Skin Vertices	All skin vertices	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Mesh.attributes	Attributes	Geometry attributes	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Mesh.color_attributes	Color Attributes	Geometry color attributes	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Mesh.remesh_voxel_size	Voxel Size	Size of the voxel in object space used for volume evaluation. Lower values preserve finer details.	Float	DISTANCE	LENGTH	0	0.0	3.402823466385289e38	0.0001	3.402823466385289e38	0.01	4	f:0.1
+Mesh.remesh_voxel_adaptivity	Adaptivity	Reduces the final face count by simplifying geometry where detail is not needed, generating triangles. A value greater than 0 disables Fix Poles.	Float	DISTANCE	LENGTH	0	0.0	1.0	0.0	1.0	0.01	4	f:0.0
+Mesh.use_remesh_fix_poles	Fix Poles	Produces fewer poles and a better topology flow	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Mesh.use_remesh_preserve_volume	Preserve Volume	Projects the mesh to preserve the volume and details of the original mesh	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Mesh.use_remesh_preserve_attributes	Preserve Attributes	Transfer all attributes to the new mesh	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Mesh.remesh_mode	Remesh Mode		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:VOXEL
+Mesh.use_mirror_x	X	Enable symmetry in the X axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Mesh.use_mirror_y	Y	Enable symmetry in the Y axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Mesh.use_mirror_z	Z	Enable symmetry in the Z axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Mesh.use_mirror_vertex_groups	Mirror Vertex Groups	Mirror the left/right vertex groups when painting. The symmetry axis is determined by the symmetry settings.	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+Mesh.radial_symmetry	Radial Symmetry Count	Number of mirrored regions around a central axis	Int	XYZ	NONE	3	1.0	64.0	1.0	32.0	1.0	0	is:1,1,1
+Mesh.has_custom_normals	Has Custom Normals	True if there is custom normal data for this mesh	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Mesh.texco_mesh	Texture Space Mesh	Derive texture coordinates from another mesh	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Mesh.shape_keys	Shape Keys		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Mesh.use_auto_texspace	Auto Texture Space	Adjust active object's texture space automatically when transforming object	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+Mesh.use_mirror_topology	Topology Mirror	Use topology based mirroring (for when both sides of mesh have matching, unique topology)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Mesh.use_paint_bone_selection	Bone Selection	Bone selection during painting	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+Mesh.use_paint_mask	Paint Mask	Face selection masking for painting	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Mesh.use_paint_mask_vertex	Vertex Selection	Vertex selection masking for painting	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Mesh.total_vert_sel	Selected Vertex Total	Selected vertex count in editmode	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+Mesh.total_edge_sel	Selected Edge Total	Selected edge count in editmode	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+Mesh.total_face_sel	Selected Face Total	Selected face count in editmode	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+Mesh.is_editmode	Is Editmode	True when used in editmode	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Mesh.animation_data	Animation Data	Animation data for this data-block	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Mesh.auto_texspace	Auto Texture Space	Adjust active object's texture space automatically when transforming object	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+Mesh.texspace_location	Texture Space Location	Texture space location	Float	TRANSLATION	LENGTH	3	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0
+Mesh.texspace_size	Texture Space Size	Texture space size	Float	XYZ	NONE	3	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:1.0,1.0,1.0
+Mesh.materials	Materials		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+MeshAutomaskingSettings.use_automasking_topology	Topology	Affect only vertices connected to the active vertex under the brush	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MeshAutomaskingSettings.use_automasking_face_sets	Face Sets	Affect only vertices that share face sets with the active vertex	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MeshAutomaskingSettings.use_automasking_boundary_edges	Mesh Boundary Auto-Masking	Do not affect non manifold boundary edges	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MeshAutomaskingSettings.use_automasking_boundary_face_sets	Face Sets Boundary Automasking	Do not affect vertices that belong to a face set boundary	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MeshAutomaskingSettings.use_automasking_cavity	Cavity Mask	Do not affect vertices on peaks, based on the surface curvature	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MeshAutomaskingSettings.use_automasking_cavity_inverted	Inverted Cavity Mask	Do not affect vertices within crevices, based on the surface curvature	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MeshAutomaskingSettings.use_automasking_custom_cavity_curve	Custom Cavity Curve	Use custom curve	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MeshAutomaskingSettings.use_automasking_start_normal	Area Normal	Affect only vertices with a similar normal to where the stroke starts	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MeshAutomaskingSettings.use_automasking_view_normal	View Normal	Affect only vertices with a normal that faces the viewer	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MeshAutomaskingSettings.use_automasking_view_occlusion	Occlusion	Only affect vertices that are not occluded by other faces (slower performance)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MeshAutomaskingSettings.boundary_edges_propagation_steps	Propagation Steps	Distance where boundary edge automasking is going to protect vertices from the fully masked edge	Int	UNSIGNED	NONE	0	1.0	20.0	1.0	20.0	1.0	0	i:1
+MeshAutomaskingSettings.cavity_factor	Cavity Factor	The contrast of the cavity mask	Float	FACTOR	NONE	0	0.0	5.0	0.0	1.0	0.1	3	f:1.0
+MeshAutomaskingSettings.cavity_blur_steps	Blur Steps	The number of times the cavity mask is blurred	Int	NONE	NONE	0	0.0	25.0	0.0	10.0	1.0	0	i:0
+MeshAutomaskingSettings.cavity_curve	Cavity Curve	Curve used for the sensitivity	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+MeshAutomaskingSettings.cavity_curve_op	Cavity Curve	Curve used for the sensitivity	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+MeshAutomaskingSettings.start_normal_limit	Area Normal Limit	The range of angles that will be affected	Float	ANGLE	ROTATION	0	0.0001	3.141592653589793	0.0001	3.141592653589793	10.0	3	f:0.34906584
+MeshAutomaskingSettings.start_normal_falloff	Area Normal Falloff	Extend the angular range with a falloff gradient	Float	FACTOR	NONE	0	0.0001	1.0	0.0001	1.0	10.0	3	f:0.25
+MeshAutomaskingSettings.view_normal_limit	View Normal Limit	The range of angles that will be affected	Float	ANGLE	ROTATION	0	0.0001	3.141592653589793	0.0001	3.141592653589793	10.0	3	f:1.570796
+MeshAutomaskingSettings.view_normal_falloff	View Normal Falloff	Extend the angular range with a falloff gradient	Float	FACTOR	NONE	0	0.0001	1.0	0.0001	1.0	10.0	3	f:0.25
+MeshCacheModifier.cache_format	Format		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:MDD
+MeshCacheModifier.interpolation	Interpolation		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LINEAR
+MeshCacheModifier.time_mode	Time Mode	Method to control playback time	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:FRAME
+MeshCacheModifier.play_mode	Play Mode		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:SCENE
+MeshCacheModifier.deform_mode	Deform Mode		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:OVERWRITE
+MeshCacheModifier.filepath	File Path	Path to external displacements file	String	FILE_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+MeshCacheModifier.factor	Influence	Influence of the deformation	Float	NONE	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:1.0
+MeshCacheModifier.vertex_group	Vertex Group	Name of the Vertex Group which determines the influence of the modifier per point	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+MeshCacheModifier.invert_vertex_group	Invert	Invert vertex group influence	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MeshCacheModifier.forward_axis	Forward		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:POS_Y
+MeshCacheModifier.up_axis	Up		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:POS_Z
+MeshCacheModifier.flip_axis	Flip Axis		Boolean	NONE	NONE	3	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	bs:0,0,0
+MeshCacheModifier.frame_start	Frame Start	Add this to the start frame	Float	TIME	TIME	0	-1048574.0	1048574.0	-1048574.0	1048574.0	10.0	3	f:0.0
+MeshCacheModifier.frame_scale	Frame Scale	Evaluation time in seconds	Float	NONE	NONE	0	0.0	100.0	0.0	100.0	10.0	3	f:1.0
+MeshCacheModifier.eval_frame	Evaluation Frame	The frame to evaluate (starting at 0)	Float	NONE	NONE	0	0.0	1048574.0	0.0	1048574.0	10.0	3	f:0.0
+MeshCacheModifier.eval_time	Evaluation Time	Evaluation time in seconds	Float	NONE	NONE	0	0.0	3.402823466385289e38	0.0	3.402823466385289e38	10.0	3	f:0.0
+MeshCacheModifier.eval_factor	Evaluation Factor	Evaluation time in seconds	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+MeshDeformModifier.object	Object	Mesh object to deform with	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+MeshDeformModifier.is_bound	Bound	Whether geometry has been bound to control cage	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MeshDeformModifier.invert_vertex_group	Invert	Invert vertex group influence	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MeshDeformModifier.vertex_group	Vertex Group	Vertex group name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+MeshDeformModifier.precision	Precision	The grid size for binding	Int	NONE	NONE	0	2.0	10.0	2.0	10.0	1.0	0	i:5
+MeshDeformModifier.use_dynamic_bind	Dynamic	Recompute binding dynamically on top of other deformers (slower and more memory consuming)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MeshDeformModifier.method	Method	How the cage's weights are found	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:harmonic
+MeshEdge.vertices	Vertices	Vertex indices	Int	UNSIGNED	NONE	2	0.0	2147483647.0	0.0	10000.0	1.0	0	is:0,0
+MeshEdge.select	Select		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MeshEdge.hide	Hide		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MeshEdge.use_seam	Seam	Seam edge for UV unwrapping	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MeshEdge.use_edge_sharp	Sharp	Sharp edge for shading	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MeshEdge.is_loose	Loose	Edge is not connected to any faces	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MeshEdge.index	Index	Index of this edge	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+MeshLoop.vertex_index	Vertex	Vertex index	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+MeshLoop.edge_index	Edge	Edge index	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+MeshLoop.index	Index	Index of this loop	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+MeshLoop.normal	Normal	The normal direction of the face corner, taking into account sharp faces, sharp edges, and custom normal data	Float	DIRECTION	NONE	3	-1.0	1.0	-1.0	1.0	10.0	3	fs:0.0,0.0,0.0
+MeshLoop.tangent	Tangent	Local space unit length tangent vector of this vertex for this face (must be computed beforehand using calc_tangents)	Float	DIRECTION	NONE	3	-1.0	1.0	-1.0	1.0	10.0	3	fs:0.0,0.0,0.0
+MeshLoop.bitangent_sign	Bitangent Sign	Sign of the bitangent vector of this vertex for this face (must be computed beforehand using calc_tangents, bitangent = bitangent_sign * cross(normal, tangent))	Float	NONE	NONE	0	-1.0	1.0	-1.0	1.0	10.0	3	f:0.0
+MeshLoop.bitangent	Bitangent	Bitangent vector of this vertex for this face (must be computed beforehand using calc_tangents, use it only if really needed, slower access than bitangent_sign)	Float	DIRECTION	NONE	3	-1.0	1.0	-1.0	1.0	10.0	3	fs:0.0,0.0,0.0
+MeshLoopColor.color	Color	Color in sRGB color space	Float	COLOR	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
+MeshLoopColorLayer.name	Name	Name of Vertex color layer	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+MeshLoopColorLayer.active	Active	Sets the layer as active for display and editing	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MeshLoopColorLayer.active_render	Active Render	Sets the layer as active for rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MeshLoopColorLayer.data	Data		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+MeshLoopTriangle.vertices	Vertices	Indices of triangle vertices	Int	UNSIGNED	NONE	3	0.0	2147483647.0	0.0	10000.0	1.0	0	is:0,0,0
+MeshLoopTriangle.loops	Loops	Indices of mesh loops that make up the triangle	Int	UNSIGNED	NONE	3	0.0	2147483647.0	0.0	10000.0	1.0	0	is:0,0,0
+MeshLoopTriangle.polygon_index	Polygon	Index of mesh face that the triangle is a part of	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+MeshLoopTriangle.normal	Triangle Normal	Local space unit length normal vector for this triangle	Float	DIRECTION	NONE	3	-1.0	1.0	-1.0	1.0	10.0	3	fs:0.0,0.0,0.0
+MeshLoopTriangle.split_normals	Custom Normals	Local space unit length custom normal vectors of the face corners of this triangle	Float	DIRECTION	NONE	9	-1.0	1.0	-1.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+MeshLoopTriangle.area	Triangle Area	Area of this triangle	Float	UNSIGNED	NONE	0	0.0	3.402823466385289e38	0.0	10000.0	10.0	3	f:0.0
+MeshLoopTriangle.index	Index	Index of this loop triangle	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+MeshLoopTriangle.material_index	Material Index	Material slot index of this triangle	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+MeshLoopTriangle.use_smooth	Smooth		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MeshNormalValue.vector	Vector	3D vector	Float	DIRECTION	NONE	3	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0
+MeshPolygon.vertices	Vertices	Vertex indices	Int	UNSIGNED	NONE	3	0.0	2147483647.0	0.0	10000.0	1.0	0	is:0,0,0
+MeshPolygon.loop_start	Loop Start	Index of the first loop of this face	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+MeshPolygon.loop_total	Loop Total	Number of loops used by this face	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+MeshPolygon.material_index	Material Index	Material slot index of this face	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+MeshPolygon.select	Select		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MeshPolygon.hide	Hide		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MeshPolygon.use_smooth	Smooth		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+MeshPolygon.normal	Polygon Normal	Local space unit length normal vector for this face	Float	DIRECTION	NONE	3	-1.0	1.0	-1.0	1.0	10.0	3	fs:0.0,0.0,0.0
+MeshPolygon.center	Polygon Center	Center of this face	Float	XYZ	NONE	3	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0
+MeshPolygon.area	Polygon Area	Read only area of this face	Float	UNSIGNED	NONE	0	0.0	3.402823466385289e38	0.0	10000.0	10.0	3	f:0.0
+MeshPolygon.index	Index	Index of this face	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+MeshPolygons.active	Active Polygon	The active face for this mesh	Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+MeshSequenceCacheModifier.cache_file	Cache File		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+MeshSequenceCacheModifier.object_path	Object Path	Path to the object in the Alembic archive used to lookup geometric data	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:

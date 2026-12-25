@@ -1,0 +1,2 @@
+panel	canvas.text_action
+node	body	0		bound_operator	operation	{text:label}

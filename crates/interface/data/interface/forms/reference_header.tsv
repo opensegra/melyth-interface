@@ -1,0 +1,14 @@
+form	stacked
+panel	reference.header		headless
+node	body	0		bar
+node	body	1		tooltip	Editor Type: current editor type for this area
+node	body	2		bound_operator	menu.editor_type		{text:editor_icon}
+node	body	1		presented	mode.look
+node	body	2		tooltip	What to do on the picture: cut it out, align it, or place joints
+node	body	3		bound_operator	header.mode	{text:mode.title}	{text:mode.icon}
+node	body	1		separator
+node	body	1		row
+node	body	2		each	references
+node	body	3		presented	look.{id}
+node	body	4		tooltip	The reference this area shows
+node	body	5		bound_operator	header.reference.{id}	{label}

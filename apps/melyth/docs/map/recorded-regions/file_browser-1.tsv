@@ -1,0 +1,24 @@
+editor	region	panel	label	state	path
+file_browser	header.filebrowser.display	FILEBROWSER_PT_display	Display Settings	table	crates/interface/data/interface/panels/panels_header.tsv
+file_browser	header.filebrowser.filter	FILEBROWSER_PT_filter	Filter Settings	table	crates/interface/data/interface/panels/panels_header.tsv
+file_browser	toolbar.filebrowser.bookmarks	FILEBROWSER_PT_bookmarks_favorites	Bookmarks	unbuilt	
+file_browser	toolbar.filebrowser.bookmarks	FILEBROWSER_PT_bookmarks_volumes	Volumes	unbuilt	
+file_browser	toolbar.filebrowser.bookmarks	FILEBROWSER_PT_bookmarks_system	System	unbuilt	
+file_browser	toolbar.filebrowser.bookmarks	FILEBROWSER_PT_bookmarks_recents	Recent	unbuilt	
+file_browser	toolbar.filebrowser.bookmarks	FILEBROWSER_PT_advanced_filter	Advanced Filter	unbuilt	
+file_browser	sidebar.filebrowser.attributes	FILEBROWSER_PT_directory_path	Directory Path	unbuilt	
+file_browser	header.assetbrowser.display	ASSETBROWSER_PT_display	Display Settings	table	crates/interface/data/interface/panels/panels_header.tsv
+file_browser	header.assetbrowser.filter	ASSETBROWSER_PT_filter	Filter	table	crates/interface/data/interface/panels/panels_header.tsv
+file_browser	header.assetbrowser.import_settings	ASSETBROWSER_PT_import_settings	Import Settings	table	crates/interface/data/interface/panels/panels_header.tsv
+file_browser	sidebar.assetbrowser.metadata	ASSETBROWSER_PT_metadata	Asset Metadata	table	crates/interface/data/interface/panels/panels_sidebar.tsv
+file_browser	sidebar.assetbrowser.metadata	ASSETBROWSER_PT_metadata_preview	Preview	table	crates/interface/data/interface/panels/panels_sidebar.tsv
+file_browser	sidebar.assetbrowser.metadata	ASSETBROWSER_PT_metadata_tags	Tags	table	crates/interface/data/interface/panels/panels_sidebar.tsv
+file_browser	sidebar.assetbrowser.import	ASSETBROWSER_PT_import	Import	table	crates/interface/data/interface/panels/panels_sidebar.tsv
+file_browser	sidebar.filebrowser.operator	FILE_PT_operator	Operator	unbuilt	
+file_browser	sidebar.filebrowser.operator	BVH_PT_import_main		unbuilt	
+file_browser	sidebar.filebrowser.operator	BVH_PT_import_transform	Transform	unbuilt	
+file_browser	sidebar.filebrowser.operator	BVH_PT_import_animation	Animation	unbuilt	
+file_browser	sidebar.filebrowser.operator	BVH_PT_export_transform	Transform	unbuilt	
+file_browser	sidebar.filebrowser.operator	BVH_PT_export_animation	Animation	unbuilt	
+file_browser	toolbar.filebrowser.asset_catalogs	FILE_PT_asset_catalog_buttons	Asset Catalogs	unbuilt	
+file_browser	execute.filebrowser	FILE_PT_execution_buttons	Execute Buttons	unbuilt	

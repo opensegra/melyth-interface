@@ -1,0 +1,70 @@
+panel	object_transform		headless
+node	body	0	!transform.active	label	Select an object to see its transform.
+node	body	0	transform.active	enabled	!transform.locked
+node	body	1		split	0.8
+node	body	2		column
+node	body	3		label	Location:
+node	body	3		real	{text:transform.root}.location[0]	X	-inf	inf	0.1	4	LENGTH
+node	body	3		real	{text:transform.root}.location[1]	Y	-inf	inf	0.1	4	LENGTH
+node	body	3		real	{text:transform.root}.location[2]	Z	-inf	inf	0.1	4	LENGTH
+node	body	2		column
+node	body	3		label	
+node	body	3		icon_toggle	{text:transform.root}.lock_location[0]	DECORATE_UNLOCKED
+node	body	3		icon_toggle	{text:transform.root}.lock_location[1]	DECORATE_UNLOCKED
+node	body	3		icon_toggle	{text:transform.root}.lock_location[2]	DECORATE_UNLOCKED
+node	body	1	text:transform.rotation==euler	split	0.8
+node	body	2		column
+node	body	3		label	Rotation:
+node	body	3		real	{text:transform.root}.rotation_euler[0]	X	-inf	inf	1	1	ROTATION
+node	body	3		real	{text:transform.root}.rotation_euler[1]	Y	-inf	inf	1	1	ROTATION
+node	body	3		real	{text:transform.root}.rotation_euler[2]	Z	-inf	inf	1	1	ROTATION
+node	body	2		column
+node	body	3		label	
+node	body	3		icon_toggle	{text:transform.root}.lock_rotation[0]	DECORATE_UNLOCKED
+node	body	3		icon_toggle	{text:transform.root}.lock_rotation[1]	DECORATE_UNLOCKED
+node	body	3		icon_toggle	{text:transform.root}.lock_rotation[2]	DECORATE_UNLOCKED
+node	body	1	text:transform.rotation==quaternion	split	0.8
+node	body	2		column
+node	body	3		label	Rotation:
+node	body	3		real	{text:transform.root}.rotation_quaternion[0]	W	-inf	inf	0.1	4
+node	body	3		real	{text:transform.root}.rotation_quaternion[1]	X	-inf	inf	0.1	4
+node	body	3		real	{text:transform.root}.rotation_quaternion[2]	Y	-inf	inf	0.1	4
+node	body	3		real	{text:transform.root}.rotation_quaternion[3]	Z	-inf	inf	0.1	4
+node	body	2		column
+node	body	3		toggle	{text:transform.root}.lock_rotations_4d	4L
+node	body	3	transform.four_d	icon_toggle	{text:transform.root}.lock_rotation_w	DECORATE_UNLOCKED
+node	body	3	!transform.four_d	label	
+node	body	3		icon_toggle	{text:transform.root}.lock_rotation[0]	DECORATE_UNLOCKED
+node	body	3		icon_toggle	{text:transform.root}.lock_rotation[1]	DECORATE_UNLOCKED
+node	body	3		icon_toggle	{text:transform.root}.lock_rotation[2]	DECORATE_UNLOCKED
+node	body	1	text:transform.rotation==axis_angle	split	0.8
+node	body	2		column
+node	body	3		label	Rotation:
+node	body	3		real	{text:transform.root}.rotation_axis_angle[0]	W	-inf	inf	1	1	ROTATION
+node	body	3		real	{text:transform.root}.rotation_axis_angle[1]	X	-inf	inf	0.1	4
+node	body	3		real	{text:transform.root}.rotation_axis_angle[2]	Y	-inf	inf	0.1	4
+node	body	3		real	{text:transform.root}.rotation_axis_angle[3]	Z	-inf	inf	0.1	4
+node	body	2		column
+node	body	3		toggle	{text:transform.root}.lock_rotations_4d	4L
+node	body	3	transform.four_d	icon_toggle	{text:transform.root}.lock_rotation_w	DECORATE_UNLOCKED
+node	body	3	!transform.four_d	label	
+node	body	3		icon_toggle	{text:transform.root}.lock_rotation[0]	DECORATE_UNLOCKED
+node	body	3		icon_toggle	{text:transform.root}.lock_rotation[1]	DECORATE_UNLOCKED
+node	body	3		icon_toggle	{text:transform.root}.lock_rotation[2]	DECORATE_UNLOCKED
+node	body	1		choice	{text:transform.root}.rotation_mode		QUATERNION=Quaternion (WXYZ)|XYZ=XYZ Euler|XZY=XZY Euler|YXZ=YXZ Euler|YZX=YZX Euler|ZXY=ZXY Euler|ZYX=ZYX Euler|AXIS_ANGLE=Axis Angle
+node	body	1		split	0.8
+node	body	2		column
+node	body	3		label	Scale:
+node	body	3		real	{text:transform.root}.scale[0]	X	-inf	inf	0.1	3
+node	body	3		real	{text:transform.root}.scale[1]	Y	-inf	inf	0.1	3
+node	body	3		real	{text:transform.root}.scale[2]	Z	-inf	inf	0.1	3
+node	body	2		column
+node	body	3		label	
+node	body	3		icon_toggle	{text:transform.root}.lock_scale[0]	DECORATE_UNLOCKED
+node	body	3		icon_toggle	{text:transform.root}.lock_scale[1]	DECORATE_UNLOCKED
+node	body	3		icon_toggle	{text:transform.root}.lock_scale[2]	DECORATE_UNLOCKED
+node	body	1		column
+node	body	2		label	Dimensions:
+node	body	2		real	{text:transform.root}.dimensions[0]	X	0	inf	0.1	3	LENGTH
+node	body	2		real	{text:transform.root}.dimensions[1]	Y	0	inf	0.1	3	LENGTH
+node	body	2		real	{text:transform.root}.dimensions[2]	Z	0	inf	0.1	3	LENGTH

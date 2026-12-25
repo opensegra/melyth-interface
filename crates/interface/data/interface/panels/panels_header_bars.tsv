@@ -1,0 +1,1124 @@
+panel	bar.properties.header	PROPERTIES_HT_header	PROPERTIES_HT_header		0	0		
+node	body	0	when		operator	template.header	Header		
+node	body	0	when		spacer
+node	body	0			row	0
+node	body	1	when		scale	region	8
+node	body	2	when		label		BLANK1
+node	body	0	when		property	property.search_filter	SpaceProperties.search_filter		text			VIEWZOOM
+node	body	0	when		spacer
+node	body	0	when		operator	popover.PROPERTIES_PT_options			
+panel	bar.view_3d.tool_header	VIEW3D_HT_tool_header	VIEW3D_HT_tool_header		0	0		
+node	body	0	when never		label	
+node	body	0	when never		separator
+node	body	0	when !SpaceView3D.show_region_toolbar		operator	template.icon	Icon		
+node	body	0	when !SpaceView3D.show_region_toolbar		separator
+node	body	0	when draw_settings		operator	template.active_tool_settings	Active Tool Settings		
+node	body	0			column	0	Drag
+node	body	1			row	0
+node	body	2	when idname_fallback && idname_fallback != idname		operator	popover.TOPBAR_PT_tool_fallback			
+node	body	0	when		operator	template.tool_mode_settings	Tool Mode Settings		
+node	body	0	when context.mode == "SCULPT" && context.tool_mode_settings		operator	popover.VIEW3D_PT_tools_brush_settings_advanced	Brush		
+node	body	0	when context.mode == "SCULPT" && context.tool_mode_settings		operator	popover.VIEW3D_PT_tools_brush_texture			
+node	body	0	when never		operator	popover.VIEW3D_PT_tools_mask_texture			
+node	body	0	when context.mode == "SCULPT" && context.tool_mode_settings		operator	popover.VIEW3D_PT_tools_brush_stroke			
+node	body	0	when context.mode == "SCULPT" && context.tool_mode_settings		operator	popover.VIEW3D_PT_tools_brush_falloff			
+node	body	0	when context.mode == "SCULPT" && context.tool_mode_settings		operator	popover.VIEW3D_PT_tools_brush_display			
+node	body	0	when context.mode == "PAINT_VERTEX" && context.tool_mode_settings		operator	popover.VIEW3D_PT_tools_brush_settings_advanced	Brush		
+node	body	0	when context.mode == "PAINT_VERTEX" && context.tool_mode_settings		operator	popover.VIEW3D_PT_tools_brush_texture			
+node	body	0	when never		operator	popover.VIEW3D_PT_tools_mask_texture			
+node	body	0	when context.mode == "PAINT_VERTEX" && context.tool_mode_settings		operator	popover.VIEW3D_PT_tools_brush_stroke			
+node	body	0	when context.mode == "PAINT_VERTEX" && context.tool_mode_settings		operator	popover.VIEW3D_PT_tools_brush_falloff			
+node	body	0	when context.mode == "PAINT_VERTEX" && context.tool_mode_settings		operator	popover.VIEW3D_PT_tools_brush_display			
+node	body	0	when context.mode == "PAINT_WEIGHT" && context.tool_mode_settings		operator	popover.VIEW3D_PT_tools_brush_settings_advanced	Brush		
+node	body	0	when never		operator	popover.VIEW3D_PT_tools_brush_texture			
+node	body	0	when never		operator	popover.VIEW3D_PT_tools_mask_texture			
+node	body	0	when context.mode == "PAINT_WEIGHT" && context.tool_mode_settings		operator	popover.VIEW3D_PT_tools_brush_stroke			
+node	body	0	when context.mode == "PAINT_WEIGHT" && context.tool_mode_settings		operator	popover.VIEW3D_PT_tools_brush_falloff			
+node	body	0	when context.mode == "PAINT_WEIGHT" && context.tool_mode_settings		operator	popover.VIEW3D_PT_tools_brush_display			
+node	body	0	when context.mode == "PAINT_TEXTURE" && context.tool_mode_settings		operator	popover.VIEW3D_PT_tools_brush_settings_advanced	Brush		
+node	body	0	when context.mode == "PAINT_TEXTURE" && context.tool_mode_settings		operator	popover.VIEW3D_PT_tools_brush_texture			
+node	body	0	when context.mode == "PAINT_TEXTURE" && context.tool_mode_settings		operator	popover.VIEW3D_PT_tools_mask_texture			
+node	body	0	when context.mode == "PAINT_TEXTURE" && context.tool_mode_settings		operator	popover.VIEW3D_PT_tools_brush_stroke			
+node	body	0	when context.mode == "PAINT_TEXTURE" && context.tool_mode_settings		operator	popover.VIEW3D_PT_tools_brush_falloff			
+node	body	0	when context.mode == "PAINT_TEXTURE" && context.tool_mode_settings		operator	popover.VIEW3D_PT_tools_brush_display			
+node	body	0	when context.mode == "PAINT_GREASE_PENCIL" && context.tool_mode_settings && Paint.brush && Brush.gpencil_brush_type != "FILL" && Brush.gpencil_brush_type != "TINT" && Brush.gpencil_brush_type != "ERASE"		operator	popover.VIEW3D_PT_tools_grease_pencil_v3_brush_advanced			
+node	body	0	when context.mode == "PAINT_GREASE_PENCIL" && context.tool_mode_settings && Paint.brush && Brush.gpencil_brush_type != "FILL" && Brush.gpencil_brush_type != "TINT" && Brush.gpencil_brush_type != "ERASE"		operator	popover.VIEW3D_PT_tools_grease_pencil_v3_brush_stroke			
+node	body	0	when context.mode == "PAINT_GREASE_PENCIL" && context.tool_mode_settings && Paint.brush && Brush.gpencil_brush_type == "FILL"		operator	popover.VIEW3D_PT_tools_grease_pencil_v3_brush_fill_advanced			
+node	body	0	when context.mode == "PAINT_GREASE_PENCIL" && context.tool_mode_settings && Paint.brush		operator	popover.VIEW3D_PT_tools_grease_pencil_paint_appearance			
+node	body	0	when context.mode == "SCULPT_GREASE_PENCIL" && context.tool_mode_settings && GpSculptPaint.brush && gpencil_sculpt_paint.brush.gpencil_sculpt_brush_type == "SMOOTH" || context.mode == "SCULPT_GREASE_PENCIL" && context.tool_mode_settings && GpSculptPaint.brush && gpencil_sculpt_paint.brush.gpencil_sculpt_brush_type == "RANDOMIZE"		operator	popover.VIEW3D_PT_tools_grease_pencil_sculpt_brush_popover			
+node	body	0	when context.mode == "SCULPT_GREASE_PENCIL" && context.tool_mode_settings && GpSculptPaint.brush		operator	popover.VIEW3D_PT_tools_grease_pencil_sculpt_appearance			
+node	body	0	when context.mode == "WEIGHT_GPENCIL" && context.tool_mode_settings || context.mode == "WEIGHT_GREASE_PENCIL" && context.tool_mode_settings		operator	popover.VIEW3D_PT_tools_grease_pencil_weight_appearance			
+node	body	0	when context.mode == "VERTEX_GPENCIL" && context.tool_mode_settings || context.mode == "VERTEX_GREASE_PENCIL" && context.tool_mode_settings		operator	popover.VIEW3D_PT_tools_grease_pencil_vertex_appearance			
+node	body	0	when		spacer
+node	body	0			row	1
+node	body	1	when context.mode == "EDIT_ARMATURE"		label		MOD_MIRROR
+node	body	1			row	1
+node	body	2	when		scale	0.6
+node	body	3	when context.mode == "EDIT_ARMATURE"		property	property.use_mirror_x	Object.data.use_mirror_x	X	toggle	0	
+node	body	1	when context.mode == "POSE"		label		MOD_MIRROR
+node	body	1			row	1
+node	body	2	when		scale	0.6
+node	body	3	when context.mode == "POSE"		property	property.use_mirror_x	Pose.use_mirror_x	X	toggle	0	
+node	body	1	when context.mode == "EDIT_MESH" || context.mode == "PAINT_WEIGHT" || context.mode == "SCULPT" || context.mode == "PAINT_VERTEX" || context.mode == "PAINT_TEXTURE"		label		MOD_MIRROR
+node	body	1			row	1
+node	body	2	when		scale	0.6
+node	body	3	when context.mode == "EDIT_MESH" || context.mode == "PAINT_WEIGHT" || context.mode == "SCULPT" || context.mode == "PAINT_VERTEX" || context.mode == "PAINT_TEXTURE"		property	property.use_mesh_mirror_x	Object.use_mesh_mirror_x	X	toggle	0	
+node	body	2	when		scale	0.6
+node	body	3	when context.mode == "EDIT_MESH" || context.mode == "PAINT_WEIGHT" || context.mode == "SCULPT" || context.mode == "PAINT_VERTEX" || context.mode == "PAINT_TEXTURE"		property	property.use_mesh_mirror_y	Object.use_mesh_mirror_y	Y	toggle	0	
+node	body	2	when		scale	0.6
+node	body	3	when context.mode == "EDIT_MESH" || context.mode == "PAINT_WEIGHT" || context.mode == "SCULPT" || context.mode == "PAINT_VERTEX" || context.mode == "PAINT_TEXTURE"		property	property.use_mesh_mirror_z	Object.use_mesh_mirror_z	Z	toggle	0	
+node	body	0	when context.mode == "EDIT_MESH"		property	property.use_mesh_automerge	ToolSettings.use_mesh_automerge		toggle	0	
+node	body	0			row	1
+node	body	1	when context.mode == "PAINT_WEIGHT"		operator	popover.VIEW3D_PT_tools_weightpaint_symmetry_for_topbar			
+node	body	1	when context.mode == "SCULPT"		operator	popover.VIEW3D_PT_sculpt_symmetry_for_topbar			
+node	body	1	when context.mode == "PAINT_VERTEX"		operator	popover.VIEW3D_PT_tools_vertexpaint_symmetry_for_topbar			
+node	body	1	when context.mode == "SCULPT_CURVES"		label		MOD_MIRROR
+node	body	1			row	1
+node	body	2	when		scale	0.6
+node	body	3	when context.mode == "SCULPT_CURVES"		property	property.use_mirror_x	Object.data.use_mirror_x	X	toggle	0	
+node	body	2	when		scale	0.6
+node	body	3	when context.mode == "SCULPT_CURVES"		property	property.use_mirror_y	Object.data.use_mirror_y	Y	toggle	0	
+node	body	2	when		scale	0.6
+node	body	3	when context.mode == "SCULPT_CURVES"		property	property.use_mirror_z	Object.data.use_mirror_z	Z	toggle	0	
+node	body	0			row	1
+node	body	1	when context.mode == "SCULPT_CURVES"		property	property.use_sculpt_collision	Curves.use_sculpt_collision		toggle	0		MOD_PHYSICS
+node	body	1			row	1
+node	body	2	when		active	ID.use_sculpt_collision
+node	body	3	when context.mode == "SCULPT_CURVES"		property	property.surface_collision_distance	Curves.surface_collision_distance	Collision distance	number	0.005	
+node	body	0	when context.mode == "SCULPT"		operator	template.popover_group	Popover Group		
+node	body	0	when context.mode == "PAINT_VERTEX"		operator	template.popover_group	Popover Group		
+node	body	0	when context.mode == "PAINT_WEIGHT"		operator	template.popover_group	Popover Group		
+node	body	0	when context.mode == "PAINT_TEXTURE"		operator	template.popover_group	Popover Group		
+node	body	0	when context.mode == "EDIT_TEXT"		operator	template.popover_group	Popover Group		
+node	body	0	when context.mode == "EDIT_ARMATURE"		operator	template.popover_group	Popover Group		
+node	body	0	when context.mode == "EDIT_METABALL"		operator	template.popover_group	Popover Group		
+node	body	0	when context.mode == "EDIT_LATTICE"		operator	template.popover_group	Popover Group		
+node	body	0	when context.mode == "EDIT_CURVE"		operator	template.popover_group	Popover Group		
+node	body	0	when context.mode == "EDIT_MESH"		operator	template.popover_group	Popover Group		
+node	body	0	when context.mode == "POSE"		operator	template.popover_group	Popover Group		
+node	body	0	when context.mode == "PARTICLE"		operator	template.popover_group	Popover Group		
+node	body	0	when context.mode == "OBJECT"		operator	template.popover_group	Popover Group		
+node	body	0			row	1
+node	body	1	when context.mode == "EDIT_GREASE_PENCIL" || context.mode == "PAINT_GREASE_PENCIL" || context.mode == "SCULPT_GREASE_PENCIL" || context.mode == "WEIGHT_GREASE_PENCIL" || context.mode == "VERTEX_GREASE_PENCIL"		property	property.use_grease_pencil_multi_frame_editing	ToolSettings.use_grease_pencil_multi_frame_editing		toggle	0	
+node	body	1			row	1
+node	body	2	when		active	ToolSettings.use_grease_pencil_multi_frame_editing
+node	body	3	when context.mode == "EDIT_GREASE_PENCIL" || context.mode == "SCULPT_GREASE_PENCIL" || context.mode == "WEIGHT_GREASE_PENCIL" || context.mode == "VERTEX_GREASE_PENCIL"		operator	popover.VIEW3D_PT_grease_pencil_multi_frame	Multiframe		
+node	body	0	when context.mode == "PAINT_GREASE_PENCIL"		property	property.use_gpencil_draw_additive	ToolSettings.use_gpencil_draw_additive		toggle	0		FREEZE
+node	body	0	when context.mode == "PAINT_GREASE_PENCIL"		property	property.use_gpencil_automerge_strokes	ToolSettings.use_gpencil_automerge_strokes		toggle	0	
+node	body	0	when context.mode == "PAINT_GREASE_PENCIL"		property	property.use_gpencil_weight_data_add	ToolSettings.use_gpencil_weight_data_add		toggle	0		WPAINT_HLT
+node	body	0	when context.mode == "PAINT_GREASE_PENCIL"		property	property.use_gpencil_draw_onback	ToolSettings.use_gpencil_draw_onback		toggle	0		MOD_OPACITY
+panel	bar.view_3d.header	VIEW3D_HT_header	VIEW3D_HT_header		0	0		
+node	body	0			row	1
+node	body	1	when		operator	template.header	Header		
+node	body	0			row	1
+node	body	1			row	1
+node	body	2	when		operator	object.mode_set	Set Object Mode		
+node	body	0	when		operator	template.header_3D_mode	Header 3D Mode		
+node	body	0			row	0
+node	body	1	when context.active_object && Object.mode == "PARTICLE_EDIT"		property	property.select_mode	ParticleEdit.select_mode		expanded	Path	
+node	body	0			row	1
+node	body	1	when context.active_object && Object.mode == "EDIT" && Object.type == "CURVES" || context.active_object && Object.mode == "SCULPT_CURVES" && Object.type == "CURVES"		operator	curves.set_selection_domain		CURVE_BEZCIRCLE	
+node	body	1	when context.active_object && Object.mode == "EDIT" && Object.type == "CURVES" || context.active_object && Object.mode == "SCULPT_CURVES" && Object.type == "CURVES"		operator	curves.set_selection_domain		CURVE_PATH	
+node	body	0			row	1
+node	body	1	when context.active_object && Object.type == "GREASEPENCIL" && Object.mode == "EDIT"		operator	grease_pencil.set_selection_mode		GP_SELECT_POINTS	
+node	body	1	when context.active_object && Object.type == "GREASEPENCIL" && Object.mode == "EDIT"		operator	grease_pencil.set_selection_mode		GP_SELECT_STROKES	
+node	body	1	when context.active_object && Object.type == "GREASEPENCIL" && Object.mode == "EDIT"		operator	grease_pencil.set_selection_mode		GP_SELECT_BETWEEN_STROKES	
+node	body	0			row	1
+node	body	1	when context.active_object && Object.type == "GREASEPENCIL" && Object.mode == "SCULPT_GREASE_PENCIL"		property	property.use_gpencil_select_mask_point	ToolSettings.use_gpencil_select_mask_point		toggle	0	
+node	body	1	when context.active_object && Object.type == "GREASEPENCIL" && Object.mode == "SCULPT_GREASE_PENCIL"		property	property.use_gpencil_select_mask_stroke	ToolSettings.use_gpencil_select_mask_stroke		toggle	0	
+node	body	1	when context.active_object && Object.type == "GREASEPENCIL" && Object.mode == "SCULPT_GREASE_PENCIL"		property	property.use_gpencil_select_mask_segment	ToolSettings.use_gpencil_select_mask_segment		toggle	0	
+node	body	0			row	1
+node	body	1	when context.active_object && Object.type == "GREASEPENCIL" && Object.mode == "VERTEX_GREASE_PENCIL"		property	property.use_gpencil_vertex_select_mask_point	ToolSettings.use_gpencil_vertex_select_mask_point		toggle	0	
+node	body	1	when context.active_object && Object.type == "GREASEPENCIL" && Object.mode == "VERTEX_GREASE_PENCIL"		property	property.use_gpencil_vertex_select_mask_stroke	ToolSettings.use_gpencil_vertex_select_mask_stroke		toggle	0	
+node	body	1	when context.active_object && Object.type == "GREASEPENCIL" && Object.mode == "VERTEX_GREASE_PENCIL"		property	property.use_gpencil_vertex_select_mask_segment	ToolSettings.use_gpencil_vertex_select_mask_segment		toggle	0	
+node	body	0			row	1
+node	body	1	when Area.show_menus		contents	VIEW3D_MT_editor_menus
+node	body	0	when !Area.show_menus		submenu	VIEW3D_MT_editor_menus		COLLAPSEMENU	
+node	body	0	when		spacer
+node	body	0			row	1
+node	body	1	when context.active_object && Object.mode == "PAINT_GREASE_PENCIL"		property	property.gpencil_stroke_placement_view3d	ToolSettings.gpencil_stroke_placement_view3d		choice	Origin	
+node	body	0			row	1
+node	body	1	when		active	ToolSettings.gpencil_stroke_placement_view3d != "SURFACE"
+node	body	2	when context.active_object && Object.mode == "PAINT_GREASE_PENCIL" || context.active_object && Object.mode == "SCULPT_GREASE_PENCIL"		property	property.lock_axis	GPencilSculptSettings.lock_axis		choice	View	
+node	body	0			row	0
+node	body	1	when context.active_object && Object.mode == "PAINT_GREASE_PENCIL" || context.active_object && Object.mode == "SCULPT_GREASE_PENCIL"		operator	popover.TOPBAR_PT_grease_pencil_layers			
+node	body	0			row	1
+node	body	1	when context.active_object && Object.mode == "PAINT_GREASE_PENCIL" && wmTools.from_space_view3d_mode && WorkSpaceTool.idname == "builtin_brush.Draw"		property	property.use_guide	GPencilSculptGuide.use_guide		toggle	0		GRID
+node	body	1			row	1
+node	body	2	when		active	GPencilSculptGuide.use_guide
+node	body	3	when context.active_object && Object.mode == "PAINT_GREASE_PENCIL" && wmTools.from_space_view3d_mode && WorkSpaceTool.idname == "builtin_brush.Draw"		operator	popover.VIEW3D_PT_grease_pencil_guide	Guides		
+node	body	0	when context.active_object && Object.mode == "SCULPT_GREASE_PENCIL"		operator	popover.VIEW3D_PT_grease_pencil_sculpt_automasking			
+node	body	0			row	0
+node	body	1	when		active	WorkSpaceTool.use_brushes && Paint.brush && Brush.sculpt_brush_type == "PAINT" && View3DShading.color_type == "VERTEX" || WorkSpaceTool.use_brushes && Paint.brush && Brush.sculpt_brush_type == "SMEAR" && View3DShading.color_type == "VERTEX" || !WorkSpaceTool.use_brushes && Space.type == "VIEW_3D" && wmTools.from_space_view3d_mode && WorkSpaceTool.use_paint_canvas && View3DShading.color_type == "VERTEX" || !WorkSpaceTool.use_brushes && Space.type == "PROPERTIES" && wmTools.from_space_view3d_mode && WorkSpaceTool.use_paint_canvas && View3DShading.color_type == "VERTEX" || !WorkSpaceTool.use_brushes && Space.type == "IMAGE_EDITOR" && !context.space_data && wmTools.from_space_image_mode && WorkSpaceTool.use_paint_canvas && View3DShading.color_type == "VERTEX" || !WorkSpaceTool.use_brushes && Space.type == "IMAGE_EDITOR" && context.space_data && wmTools.from_space_image_mode && WorkSpaceTool.use_paint_canvas && View3DShading.color_type == "VERTEX" || !WorkSpaceTool.use_brushes && Space.type == "NODE_EDITOR" && wmTools.from_space_node && WorkSpaceTool.use_paint_canvas && View3DShading.color_type == "VERTEX" || !WorkSpaceTool.use_brushes && Space.type == "SEQUENCE_EDITOR" && wmTools.from_space_sequencer && WorkSpaceTool.use_paint_canvas && View3DShading.color_type == "VERTEX"
+node	body	2	when		active	WorkSpaceTool.use_brushes && Paint.brush && Brush.sculpt_brush_type == "PAINT" || WorkSpaceTool.use_brushes && Paint.brush && Brush.sculpt_brush_type == "SMEAR" || !WorkSpaceTool.use_brushes && Space.type == "VIEW_3D" && wmTools.from_space_view3d_mode && WorkSpaceTool.use_paint_canvas || !WorkSpaceTool.use_brushes && Space.type == "PROPERTIES" && wmTools.from_space_view3d_mode && WorkSpaceTool.use_paint_canvas || !WorkSpaceTool.use_brushes && Space.type == "IMAGE_EDITOR" && !context.space_data && wmTools.from_space_image_mode && WorkSpaceTool.use_paint_canvas || !WorkSpaceTool.use_brushes && Space.type == "IMAGE_EDITOR" && context.space_data && wmTools.from_space_image_mode && WorkSpaceTool.use_paint_canvas || !WorkSpaceTool.use_brushes && Space.type == "NODE_EDITOR" && wmTools.from_space_node && WorkSpaceTool.use_paint_canvas || !WorkSpaceTool.use_brushes && Space.type == "SEQUENCE_EDITOR" && wmTools.from_space_sequencer && WorkSpaceTool.use_paint_canvas
+node	body	3	when context.active_object && Object.mode == "SCULPT" && PreferencesExperimental.use_sculpt_texture_paint		operator	popover.VIEW3D_PT_slots_paint_canvas			
+node	body	1	when		active	WorkSpaceTool.use_brushes && Paint.brush && Brush.sculpt_brush_type == "PAINT" && View3DShading.color_type == "VERTEX" || WorkSpaceTool.use_brushes && Paint.brush && Brush.sculpt_brush_type == "SMEAR" && View3DShading.color_type == "VERTEX" || !WorkSpaceTool.use_brushes && Space.type == "VIEW_3D" && wmTools.from_space_view3d_mode && WorkSpaceTool.use_paint_canvas && View3DShading.color_type == "VERTEX" || !WorkSpaceTool.use_brushes && Space.type == "PROPERTIES" && wmTools.from_space_view3d_mode && WorkSpaceTool.use_paint_canvas && View3DShading.color_type == "VERTEX" || !WorkSpaceTool.use_brushes && Space.type == "IMAGE_EDITOR" && !context.space_data && wmTools.from_space_image_mode && WorkSpaceTool.use_paint_canvas && View3DShading.color_type == "VERTEX" || !WorkSpaceTool.use_brushes && Space.type == "IMAGE_EDITOR" && context.space_data && wmTools.from_space_image_mode && WorkSpaceTool.use_paint_canvas && View3DShading.color_type == "VERTEX" || !WorkSpaceTool.use_brushes && Space.type == "NODE_EDITOR" && wmTools.from_space_node && WorkSpaceTool.use_paint_canvas && View3DShading.color_type == "VERTEX" || !WorkSpaceTool.use_brushes && Space.type == "SEQUENCE_EDITOR" && wmTools.from_space_sequencer && WorkSpaceTool.use_paint_canvas && View3DShading.color_type == "VERTEX"
+node	body	2	when context.active_object && Object.mode == "SCULPT" && !PreferencesExperimental.use_sculpt_texture_paint		operator	popover.VIEW3D_PT_slots_color_attributes		GROUP_VCOL	
+node	body	0	when context.active_object && Object.mode == "SCULPT"		operator	popover.VIEW3D_PT_sculpt_snapping		SNAP_INCREMENT	
+node	body	0	when context.active_object && Object.mode == "SCULPT"		operator	popover.VIEW3D_PT_sculpt_automasking			
+node	body	0			row	0
+node	body	1	when context.active_object && Object.mode == "VERTEX_PAINT"		operator	popover.VIEW3D_PT_slots_color_attributes		GROUP_VCOL	
+node	body	0			row	0
+node	body	1	when context.active_object && Object.mode == "VERTEX_GREASE_PENCIL"		operator	popover.TOPBAR_PT_grease_pencil_layers			
+node	body	0			row	0
+node	body	1	when context.active_object && Object.mode == "WEIGHT_PAINT"		operator	popover.VIEW3D_PT_slots_vertex_groups		GROUP_VERTEX	
+node	body	0	when context.active_object && Object.mode == "WEIGHT_PAINT"		operator	popover.VIEW3D_PT_sculpt_snapping		SNAP_INCREMENT	
+node	body	0			row	0
+node	body	1	when context.active_object && Object.mode == "WEIGHT_GREASE_PENCIL"		operator	popover.VIEW3D_PT_slots_vertex_groups		GROUP_VERTEX	
+node	body	1			row	0
+node	body	2	when context.active_object && Object.mode == "WEIGHT_GREASE_PENCIL"		operator	popover.TOPBAR_PT_grease_pencil_layers			
+node	body	0			row	0
+node	body	1	when context.active_object && Object.mode == "TEXTURE_PAINT"		operator	popover.VIEW3D_PT_slots_projectpaint			
+node	body	1	when context.active_object && Object.mode == "TEXTURE_PAINT"		operator	popover.VIEW3D_PT_mask			
+node	body	0			row	1
+node	body	1			row	0
+node	body	2	when !context.active_object || context.active_object && Object.mode == "POSE" || context.active_object && Object.mode == "OBJECT" || context.active_object && Object.mode == "EDIT" || context.active_object && Object.mode == "EDIT_GPENCIL"		property	property.type	TransformOrientationSlot.type		choice	Global	
+node	body	0	when !context.active_object || context.active_object && Object.mode == "POSE" || context.active_object && Object.mode == "OBJECT" || context.active_object && Object.mode == "EDIT" || context.active_object && Object.mode == "EDIT_GPENCIL"		property	property.transform_pivot_point	ToolSettings.transform_pivot_point		choice	Median Point	
+node	body	0			row	1
+node	body	1	when !context.active_object || context.active_object && Object.mode == "POSE" || context.active_object && Object.mode != "PAINT_GREASE_PENCIL" && Object.mode != "SCULPT_GREASE_PENCIL" && Object.mode != "SCULPT" && Object.mode != "VERTEX_PAINT" && Object.mode != "VERTEX_GREASE_PENCIL" && Object.mode != "WEIGHT_PAINT" && Object.mode != "WEIGHT_GREASE_PENCIL" && Object.mode != "TEXTURE_PAINT" && Object.mode != "SCULPT_CURVES" || context.active_object && Object.mode == "SCULPT_CURVES" || context.active_object && !context.pose_object && Object.mode == "SCULPT_CURVES"		property	property.use_snap	ToolSettings.use_snap		toggle	0	
+node	body	1			row	1
+node	body	2	when !context.active_object || context.active_object && Object.mode == "POSE" || context.active_object && Object.mode != "PAINT_GREASE_PENCIL" && Object.mode != "SCULPT_GREASE_PENCIL" && Object.mode != "SCULPT" && Object.mode != "VERTEX_PAINT" && Object.mode != "VERTEX_GREASE_PENCIL" && Object.mode != "WEIGHT_PAINT" && Object.mode != "WEIGHT_GREASE_PENCIL" && Object.mode != "TEXTURE_PAINT" && Object.mode != "SCULPT_CURVES" || context.active_object && Object.mode == "SCULPT_CURVES" || context.active_object && !context.pose_object && Object.mode == "SCULPT_CURVES"		operator	popover.VIEW3D_PT_snapping			
+node	body	0			row	1
+node	body	1	when !context.active_object && context.mode != "EDIT_ARMATURE" || context.active_object && Object.mode == "OBJECT" && context.mode != "EDIT_ARMATURE"		property	property.use_proportional_edit_objects	ToolSettings.use_proportional_edit_objects		toggle	0	
+node	body	1	when context.active_object && Object.mode == "EDIT" && context.mode != "EDIT_ARMATURE" || context.active_object && Object.mode == "PARTICLE_EDIT" && context.mode != "EDIT_ARMATURE" || context.active_object && Object.mode == "EDIT_GPENCIL" && context.mode != "EDIT_ARMATURE"		property	property.use_proportional_edit	ToolSettings.use_proportional_edit		toggle	0	
+node	body	1			row	1
+node	body	2	when		active	!context.active_object && ToolSettings.use_proportional_edit_objects || context.active_object && Object.mode == "OBJECT" && ToolSettings.use_proportional_edit_objects || context.active_object && Object.mode != "OBJECT" && ToolSettings.use_proportional_edit
+node	body	3	when !context.active_object && context.mode != "EDIT_ARMATURE" || context.active_object && Object.mode == "EDIT" && context.mode != "EDIT_ARMATURE" || context.active_object && Object.mode == "PARTICLE_EDIT" && context.mode != "EDIT_ARMATURE" || context.active_object && Object.mode == "EDIT_GPENCIL" && context.mode != "EDIT_ARMATURE" || context.active_object && Object.mode == "OBJECT" && context.mode != "EDIT_ARMATURE"		property	property.proportional_edit_falloff	ToolSettings.proportional_edit_falloff		choice	Smooth	
+node	body	0			row	0
+node	body	1	when context.active_object && Object.mode == "EDIT" && Object.type == "GREASEPENCIL"		operator	popover.TOPBAR_PT_grease_pencil_layers			
+node	body	0	when		spacer
+node	body	0	when		operator	popover.VIEW3D_PT_object_type_visibility			
+node	body	0			row	1
+node	body	1	when		property	property.show_gizmo	SpaceView3D.show_gizmo		toggle	1		GIZMO
+node	body	1			row	1
+node	body	2	when		active	SpaceView3D.show_gizmo
+node	body	3	when		operator	popover.VIEW3D_PT_gizmo_display			
+node	body	0			row	1
+node	body	1	when		property	property.show_overlays	View3DOverlay.show_overlays		toggle	1		OVERLAY
+node	body	1			row	1
+node	body	2	when		active	View3DOverlay.show_overlays
+node	body	3	when		operator	popover.VIEW3D_PT_overlay			
+node	body	2	when		active	View3DOverlay.show_overlays
+node	body	3	when context.mode == "EDIT_MESH"		operator	popover.VIEW3D_PT_overlay_edit_mesh		EDITMODE_HLT	
+node	body	2	when		active	View3DOverlay.show_overlays
+node	body	3	when context.mode == "EDIT_CURVE"		operator	popover.VIEW3D_PT_overlay_edit_curve		EDITMODE_HLT	
+node	body	2	when		active	View3DOverlay.show_overlays
+node	body	3	when context.mode == "EDIT_CURVES"		operator	popover.VIEW3D_PT_overlay_edit_curves		EDITMODE_HLT	
+node	body	2	when		active	View3DOverlay.show_overlays
+node	body	3	when context.mode == "SCULPT"		operator	popover.VIEW3D_PT_overlay_sculpt		SCULPTMODE_HLT	
+node	body	2	when		active	View3DOverlay.show_overlays
+node	body	3	when context.mode == "SCULPT_CURVES"		operator	popover.VIEW3D_PT_overlay_sculpt_curves		SCULPTMODE_HLT	
+node	body	2	when		active	View3DOverlay.show_overlays
+node	body	3	when context.mode == "PAINT_WEIGHT"		operator	popover.VIEW3D_PT_overlay_weight_paint		WPAINT_HLT	
+node	body	2	when		active	View3DOverlay.show_overlays
+node	body	3	when context.mode == "PAINT_TEXTURE"		operator	popover.VIEW3D_PT_overlay_texture_paint		TPAINT_HLT	
+node	body	2	when		active	View3DOverlay.show_overlays
+node	body	3	when context.mode == "PAINT_VERTEX"		operator	popover.VIEW3D_PT_overlay_vertex_paint		VPAINT_HLT	
+node	body	2	when		active	View3DOverlay.show_overlays
+node	body	3	when context.mode != "EDIT_CURVE" && context.mode != "EDIT_CURVES" && context.mode != "SCULPT" && context.mode != "SCULPT_CURVES" && context.mode != "PAINT_WEIGHT" && context.mode != "PAINT_TEXTURE" && context.mode != "PAINT_VERTEX" && context.active_object && Object.type == "GREASEPENCIL"		operator	popover.VIEW3D_PT_overlay_grease_pencil_options		OUTLINER_DATA_GREASEPENCIL	
+node	body	2	when		active	View3DOverlay.show_overlays
+node	body	3	when context.active_object && Object.mode == "POSE" || context.active_object && Object.mode == "WEIGHT_PAINT" && context.pose_object || !context.active_object && context.mode == "POSE" && context.pose_object && Object.display_type == "WIRE" || !context.active_object && context.mode == "PAINT_WEIGHT" && context.pose_object && Object.display_type == "WIRE" || !context.active_object && context.mode == "EDIT_ARMATURE" && context.edit_object && Object.display_type == "WIRE" || context.active_object && Object.mode == "EDIT_ARMATURE" && context.mode == "POSE" && context.pose_object && Object.display_type == "WIRE" || context.active_object && Object.mode == "EDIT_ARMATURE" && context.mode == "PAINT_WEIGHT" && context.pose_object && Object.display_type == "WIRE" || context.active_object && Object.mode == "EDIT_ARMATURE" && context.mode == "EDIT_ARMATURE" && context.edit_object && Object.display_type == "WIRE" || context.active_object && Object.mode == "OBJECT" && context.mode == "POSE" && context.pose_object && Object.display_type == "WIRE" || context.active_object && Object.mode == "OBJECT" && context.mode == "PAINT_WEIGHT" && context.pose_object && Object.display_type == "WIRE" || context.active_object && Object.mode == "OBJECT" && context.mode == "EDIT_ARMATURE" && context.edit_object && Object.display_type == "WIRE"		operator	popover.VIEW3D_PT_overlay_bones		POSE_HLT	
+node	body	0			row	0
+node	body	1	when		active	context.active_object && Object.mode == "EDIT" || View3DShading.type == "WIREFRAME" || View3DShading.type == "SOLID"
+node	body	2	when		operator	view3d.toggle_xray		XRAY	
+node	body	0			row	1
+node	body	1	when		property	property.type	View3DShading.type		expanded	Solid	
+node	body	1			row	1
+node	body	2	when		operator	popover.VIEW3D_PT_shading			
+panel	bar.clip_editor.header	CLIP_HT_header	CLIP_HT_header		0	0		
+node	body	0	when		operator	template.header	Header		
+node	body	0	when		property	property.mode	SpaceClipEditor.mode		choice	Tracking	
+node	body	0	when SpaceClipEditor.mode == "TRACKING"		property	property.view	SpaceClipEditor.view		choice	Clip	
+node	body	0			row	1
+node	body	1	when SpaceClipEditor.mode == "TRACKING" && Area.show_menus		contents	CLIP_MT_tracking_editor_menus
+node	body	0	when SpaceClipEditor.mode == "TRACKING" && !Area.show_menus		submenu	CLIP_MT_tracking_editor_menus		COLLAPSEMENU	
+node	body	0	when SpaceClipEditor.mode == "TRACKING"		spacer
+node	body	0			row	0
+node	body	1	when SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.view == "CLIP"		operator	template.ID.clip	Id		
+node	body	0			row	0
+node	body	1	when SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.view == "CLIP"		property	property.pivot_point	SpaceClipEditor.pivot_point		choice	Median Point	
+node	body	0			row	1
+node	body	1	when SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.view != "CLIP"		operator	clip.refine_markers		TRACKING_REFINE_BACKWARDS	
+node	body	1	when SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.view != "CLIP"		separator
+node	body	1	when SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.view != "CLIP"		operator	clip.clear_track_path		TRACKING_CLEAR_BACKWARDS	
+node	body	1	when SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.view != "CLIP"		separator
+node	body	1	when SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.view != "CLIP"		operator	clip.track_markers		TRACKING_BACKWARDS_SINGLE	
+node	body	1	when SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.view != "CLIP"		operator	clip.track_markers		TRACKING_BACKWARDS	
+node	body	1	when SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.view != "CLIP"		operator	clip.track_markers		TRACKING_FORWARDS	
+node	body	1	when SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.view != "CLIP"		operator	clip.track_markers		TRACKING_FORWARDS_SINGLE	
+node	body	1	when SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.view != "CLIP"		separator
+node	body	1	when SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.view != "CLIP"		operator	clip.clear_track_path		TRACKING_CLEAR_FORWARDS	
+node	body	1	when SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.view != "CLIP"		separator
+node	body	1	when SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.view != "CLIP"		operator	clip.refine_markers		TRACKING_REFINE_FORWARDS	
+node	body	0	when SpaceClipEditor.mode == "TRACKING"		spacer
+node	body	0	when SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.clip && SpaceClipEditor.view == "CLIP" && MovieTrackingReconstruction.is_valid		label	
+node	body	0			row	1
+node	body	1	when SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.clip && SpaceClipEditor.view == "CLIP"		operator	clip.lock_selection_toggle			
+node	body	1	when SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.clip && SpaceClipEditor.view == "CLIP"		operator	popover.CLIP_PT_display			
+node	body	0			row	1
+node	body	1	when SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.clip && SpaceClipEditor.view == "GRAPH"		property	property.show_graph_only_selected	SpaceClipEditor.show_graph_only_selected		toggle	0	
+node	body	1	when SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.clip && SpaceClipEditor.view == "GRAPH"		property	property.show_graph_hidden	SpaceClipEditor.show_graph_hidden		toggle	0	
+node	body	0			row	1
+node	body	1			row	1
+node	body	2	when		active	MovieTrackingReconstruction.is_valid
+node	body	3	when SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.clip && SpaceClipEditor.view == "GRAPH"		property	property.show_graph_frames	SpaceClipEditor.show_graph_frames		toggle	1		SEQUENCE
+node	body	1	when SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.clip && SpaceClipEditor.view == "GRAPH"		property	property.show_graph_tracks_motion	SpaceClipEditor.show_graph_tracks_motion		toggle	1		GRAPH
+node	body	1	when SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.clip && SpaceClipEditor.view == "GRAPH"		property	property.show_graph_tracks_error	SpaceClipEditor.show_graph_tracks_error		toggle	0		ANIM
+node	body	0			row	1
+node	body	1	when SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.clip && SpaceClipEditor.view == "DOPESHEET"		property	property.show_only_selected	MovieTrackingDopesheet.show_only_selected		toggle	0	
+node	body	1	when SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.clip && SpaceClipEditor.view == "DOPESHEET"		property	property.show_hidden	MovieTrackingDopesheet.show_hidden		toggle	0	
+node	body	0			row	1
+node	body	1	when SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.clip && SpaceClipEditor.view == "DOPESHEET"		property	property.sort_method	MovieTrackingDopesheet.sort_method		choice	Name	
+node	body	1	when SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.clip && SpaceClipEditor.view == "DOPESHEET"		property	property.use_invert_sort	MovieTrackingDopesheet.use_invert_sort		toggle	0	
+node	body	0			row	1
+node	body	1	when SpaceClipEditor.mode != "TRACKING" && Area.show_menus		contents	CLIP_MT_masking_editor_menus
+node	body	0	when SpaceClipEditor.mode != "TRACKING" && !Area.show_menus		submenu	CLIP_MT_masking_editor_menus		COLLAPSEMENU	
+node	body	0	when SpaceClipEditor.mode != "TRACKING"		spacer
+node	body	0			row	0
+node	body	1	when SpaceClipEditor.mode != "TRACKING"		operator	template.ID.clip	Id		
+node	body	0			row	0
+node	body	1	when SpaceClipEditor.mode != "TRACKING" && SpaceClipEditor.clip		operator	template.ID.mask	Id		
+node	body	0	when SpaceClipEditor.mode != "TRACKING" && SpaceClipEditor.clip		property	property.pivot_point	SpaceClipEditor.pivot_point		choice	Median Point	
+node	body	0			row	1
+node	body	1	when SpaceClipEditor.mode != "TRACKING" && SpaceClipEditor.clip		property	property.use_proportional_edit_mask	ToolSettings.use_proportional_edit_mask		toggle	0	
+node	body	1			row	1
+node	body	2	when		active	ToolSettings.use_proportional_edit_mask
+node	body	3	when SpaceClipEditor.mode != "TRACKING" && SpaceClipEditor.clip		property	property.proportional_edit_falloff	ToolSettings.proportional_edit_falloff		choice	Smooth	
+node	body	0	when SpaceClipEditor.mode != "TRACKING" && SpaceClipEditor.clip		spacer
+node	body	0			row	1
+node	body	1	when SpaceClipEditor.mode != "TRACKING" && SpaceClipEditor.clip		operator	clip.lock_selection_toggle			
+node	body	1	when SpaceClipEditor.mode != "TRACKING" && SpaceClipEditor.clip		operator	popover.CLIP_PT_display			
+node	body	0	when SpaceClipEditor.mode != "TRACKING" && !SpaceClipEditor.clip		spacer
+node	body	0			row	1
+node	body	1	when		property	property.show_gizmo	SpaceClipEditor.show_gizmo		toggle	1		GIZMO
+node	body	1			row	1
+node	body	2	when		active	SpaceClipEditor.show_gizmo
+node	body	3	when		operator	popover.CLIP_PT_gizmo_display			
+node	body	0			row	1
+node	body	1	when SpaceClipEditor.view == "CLIP"		property	property.show_overlays	SpaceClipOverlay.show_overlays		toggle	1		OVERLAY
+node	body	1			row	1
+node	body	2	when		active	SpaceClipOverlay.show_overlays
+node	body	3	when SpaceClipEditor.view == "CLIP"		operator	popover.CLIP_PT_overlay			
+panel	bar.console.header	CONSOLE_HT_header	CONSOLE_HT_header		0	0		
+node	body	0	when		operator	template.header	Header		
+node	body	0			row	1
+node	body	1	when Area.show_menus		contents	CONSOLE_MT_editor_menus
+node	body	0	when !Area.show_menus		submenu	CONSOLE_MT_editor_menus		COLLAPSEMENU	
+panel	bar.dopesheet_editor.header	DOPESHEET_HT_header	DOPESHEET_HT_header		0	0		
+node	body	0	when		operator	template.header	Header		
+node	body	0	when SpaceDopeSheetEditor.mode != "TIMELINE"		property	property.ui_mode	SpaceDopeSheetEditor.ui_mode		choice	Action Editor	
+node	body	0			row	1
+node	body	1	when Area.show_menus		contents	DOPESHEET_MT_editor_menus
+node	body	0	when !Area.show_menus		submenu	DOPESHEET_MT_editor_menus		COLLAPSEMENU	
+node	body	0	when SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type != "SEQUENCE_EDITOR" && context.scene || SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		operator	popover.TIME_PT_playback	Playback		
+node	body	0	when SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.tool_settings && Space.type != "DOPESHEET_EDITOR" || SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.tool_settings		operator	popover.TIME_PT_keyframing_settings			
+node	body	0	when SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		property	property.use_scene_time_sync	WorkSpace.use_scene_time_sync	Sync Scene Time	toggle	0	
+node	body	0	when SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type != "SEQUENCE_EDITOR" && context.scene || SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		spacer
+node	body	0			row	1
+node	body	1	when SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.tool_settings || SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.tool_settings		property	property.use_keyframe_insert_auto	ToolSettings.use_keyframe_insert_auto		toggle	1	
+node	body	1			row	1
+node	body	2	when		active	ToolSettings.use_keyframe_insert_auto
+node	body	3	when SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.tool_settings || SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.tool_settings		operator	popover.TIME_PT_auto_keyframing			
+node	body	0			row	1
+node	body	1	when SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type != "SEQUENCE_EDITOR" && context.scene || SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		operator	screen.frame_jump		REW	
+node	body	1	when SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type != "SEQUENCE_EDITOR" && context.scene || SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		operator	screen.keyframe_jump		PREV_KEYFRAME	
+node	body	1	when		scale	2
+node	body	2	when SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type != "SEQUENCE_EDITOR" && context.scene && !Screen.is_animation_playing && Scene.sync_mode == "AUDIO_SYNC" && PreferencesSystem.audio_device == "JACK" || SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && !Screen.is_animation_playing && Scene.sync_mode == "AUDIO_SYNC" && PreferencesSystem.audio_device == "JACK"		operator	screen.animation_play		PLAY	
+node	body	1	when SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type != "SEQUENCE_EDITOR" && context.scene && !Screen.is_animation_playing && Scene.sync_mode != "AUDIO_SYNC" || SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type != "SEQUENCE_EDITOR" && context.scene && !Screen.is_animation_playing && PreferencesSystem.audio_device != "JACK" || SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && !Screen.is_animation_playing && Scene.sync_mode != "AUDIO_SYNC" || SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && !Screen.is_animation_playing && PreferencesSystem.audio_device != "JACK"		operator	screen.animation_play		PLAY_REVERSE	
+node	body	1	when SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type != "SEQUENCE_EDITOR" && context.scene && !Screen.is_animation_playing && Scene.sync_mode != "AUDIO_SYNC" || SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type != "SEQUENCE_EDITOR" && context.scene && !Screen.is_animation_playing && PreferencesSystem.audio_device != "JACK" || SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && !Screen.is_animation_playing && Scene.sync_mode != "AUDIO_SYNC" || SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && !Screen.is_animation_playing && PreferencesSystem.audio_device != "JACK"		operator	screen.animation_play		PLAY	
+node	body	1	when		scale	2
+node	body	2	when SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type != "SEQUENCE_EDITOR" && context.scene && Screen.is_animation_playing || SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Screen.is_animation_playing		operator	screen.animation_pause		PAUSE	
+node	body	1	when SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type != "SEQUENCE_EDITOR" && context.scene || SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		operator	screen.keyframe_jump		NEXT_KEYFRAME	
+node	body	1	when SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type != "SEQUENCE_EDITOR" && context.scene || SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		operator	screen.frame_jump		FF	
+node	body	0			row	1
+node	body	1	when SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type != "SEQUENCE_EDITOR" && context.scene || SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		operator	screen.time_jump		FRAME_PREV	
+node	body	1	when SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type != "SEQUENCE_EDITOR" && context.scene || SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		operator	screen.time_jump		FRAME_NEXT	
+node	body	1	when SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type != "SEQUENCE_EDITOR" && context.scene || SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		operator	popover.TIME_PT_jump			
+node	body	0			row	1
+node	body	1	when SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.tool_settings || SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.tool_settings		property	property.use_snap_playhead	ToolSettings.use_snap_playhead		toggle	0	
+node	body	1			row	1
+node	body	2	when SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.tool_settings || SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.tool_settings		operator	popover.TIME_PT_playhead_snapping			
+node	body	0	when SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type != "SEQUENCE_EDITOR" && context.scene || SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		spacer
+node	body	0			row	0
+node	body	1	when		scale	1.15
+node	body	2	when SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.show_subframe || SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.show_subframe		property	property.frame_float	Scene.frame_float		number	0.000	
+node	body	1	when		scale	0.95
+node	body	2	when SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type != "SEQUENCE_EDITOR" && context.scene && !Scene.show_subframe || SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && !Scene.show_subframe		property	property.frame_current	Scene.frame_current		number	1	
+node	body	0			row	1
+node	body	1	when SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type != "SEQUENCE_EDITOR" && context.scene || SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		property	property.use_preview_range	Scene.use_preview_range		toggle	0	
+node	body	1			row	1
+node	body	2	when		scale	0.8
+node	body	3	when SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type != "SEQUENCE_EDITOR" && context.scene && !Scene.use_preview_range || SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && !Scene.use_preview_range		property	property.frame_start	Scene.frame_start	Start	number	1	
+node	body	2	when		scale	0.8
+node	body	3	when SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type != "SEQUENCE_EDITOR" && context.scene && !Scene.use_preview_range || SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && !Scene.use_preview_range		property	property.frame_end	Scene.frame_end	End	number	250	
+node	body	2	when		scale	0.8
+node	body	3	when SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.use_preview_range || SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.use_preview_range		property	property.frame_preview_start	Scene.frame_preview_start	Start	number	0	
+node	body	2	when		scale	0.8
+node	body	3	when SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.use_preview_range || SpaceDopeSheetEditor.mode == "TIMELINE" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.use_preview_range		property	property.frame_preview_end	Scene.frame_preview_end	End	number	0	
+node	body	0	when SpaceDopeSheetEditor.mode == "TIMELINE"		separator
+node	body	0			row	1
+node	body	1	when SpaceDopeSheetEditor.mode == "TIMELINE"		property	property.show_overlays	SpaceDopeSheetOverlay.show_overlays		toggle	1		OVERLAY
+node	body	1			row	1
+node	body	2	when		active	SpaceDopeSheetOverlay.show_overlays
+node	body	3	when SpaceDopeSheetEditor.mode == "TIMELINE"		operator	popover.DOPESHEET_PT_overlay			
+node	body	0	when SpaceDopeSheetEditor.mode == "ACTION" && context.object || SpaceDopeSheetEditor.mode == "SHAPEKEY" && context.object		spacer
+node	body	0			row	0
+node	body	1	when SpaceDopeSheetEditor.mode == "ACTION" && context.object || SpaceDopeSheetEditor.mode == "SHAPEKEY" && context.object		operator	template.action	Action		
+node	body	1	when SpaceDopeSheetEditor.mode == "ACTION" && context.object || SpaceDopeSheetEditor.mode == "SHAPEKEY" && context.object		operator	template.search	Search		
+node	body	0			row	1
+node	body	1	when		enabled	context.active_object && Object.type == "GREASEPENCIL"
+node	body	2	when SpaceDopeSheetEditor.mode == "GPENCIL"		operator	grease_pencil.layer_add		ADD	
+node	body	1	when		enabled	context.active_object && Object.type == "GREASEPENCIL"
+node	body	2	when SpaceDopeSheetEditor.mode == "GPENCIL"		operator	grease_pencil.layer_remove		REMOVE	
+node	body	1	when		enabled	context.active_object && Object.type == "GREASEPENCIL"
+node	body	2	when SpaceDopeSheetEditor.mode == "GPENCIL"		submenu	GREASE_PENCIL_MT_grease_pencil_add_layer_extra		DOWNARROW_HLT	
+node	body	0			row	1
+node	body	1	when		enabled	context.active_object && Object.type == "GREASEPENCIL"
+node	body	2	when SpaceDopeSheetEditor.mode == "GPENCIL"		operator	anim.channels_move		TRIA_UP	
+node	body	1	when		enabled	context.active_object && Object.type == "GREASEPENCIL"
+node	body	2	when SpaceDopeSheetEditor.mode == "GPENCIL"		operator	anim.channels_move		TRIA_DOWN	
+node	body	0			row	1
+node	body	1	when		enabled	context.active_object && Object.type == "GREASEPENCIL"
+node	body	2	when SpaceDopeSheetEditor.mode == "GPENCIL"		operator	grease_pencil.layer_isolate		RESTRICT_VIEW_ON	
+node	body	1	when		enabled	context.active_object && Object.type == "GREASEPENCIL"
+node	body	2	when SpaceDopeSheetEditor.mode == "GPENCIL"		operator	grease_pencil.layer_isolate		LOCKED	
+node	body	0	when SpaceDopeSheetEditor.mode != "TIMELINE"		spacer
+node	body	0			row	1
+node	body	1	when never		property	property.show_only_slot_of_active_object	DopeSheet.show_only_slot_of_active_object		toggle	0	
+node	body	1	when SpaceDopeSheetEditor.mode == "DOPESHEET"		property	property.show_only_selected	DopeSheet.show_only_selected		toggle	0	
+node	body	1	when SpaceDopeSheetEditor.mode == "DOPESHEET"		property	property.show_hidden	DopeSheet.show_hidden		toggle	0	
+node	body	1	when SpaceDopeSheetEditor.mode == "DOPESHEET" && Area.type == "NLA_EDITOR"		property	property.show_missing_nla	DopeSheet.show_missing_nla		toggle	1	
+node	body	1	when SpaceDopeSheetEditor.mode == "DOPESHEET" && Area.type != "NLA_EDITOR"		property	property.show_only_errors	DopeSheet.show_only_errors		toggle	0	
+node	body	1	when SpaceDopeSheetEditor.mode == "ACTION" && Area.type != "NLA_EDITOR"		property	property.show_only_slot_of_active_object	DopeSheet.show_only_slot_of_active_object		toggle	0	
+node	body	1	when SpaceDopeSheetEditor.mode == "ACTION"		property	property.show_only_selected	DopeSheet.show_only_selected		toggle	0	
+node	body	1	when SpaceDopeSheetEditor.mode == "ACTION"		property	property.show_hidden	DopeSheet.show_hidden		toggle	0	
+node	body	1	when SpaceDopeSheetEditor.mode == "ACTION" && Area.type == "NLA_EDITOR"		property	property.show_missing_nla	DopeSheet.show_missing_nla		toggle	1	
+node	body	1	when SpaceDopeSheetEditor.mode == "ACTION" && Area.type != "NLA_EDITOR"		property	property.show_only_errors	DopeSheet.show_only_errors		toggle	0	
+node	body	0			row	1
+node	body	1	when SpaceDopeSheetEditor.mode == "GPENCIL"		property	property.show_only_selected	DopeSheet.show_only_selected		toggle	0	
+node	body	1	when SpaceDopeSheetEditor.mode == "GPENCIL"		property	property.show_hidden	DopeSheet.show_hidden		toggle	0	
+node	body	0	when SpaceDopeSheetEditor.mode != "TIMELINE"		operator	popover.DOPESHEET_PT_filters		FILTER	
+node	body	0			row	1
+node	body	1	when SpaceDopeSheetEditor.mode != "TIMELINE" && SpaceDopeSheetEditor.mode != "GPENCIL"		property	property.use_snap_anim	ToolSettings.use_snap_anim		toggle	1	
+node	body	1			row	1
+node	body	2	when SpaceDopeSheetEditor.mode != "TIMELINE" && SpaceDopeSheetEditor.mode != "GPENCIL"		operator	popover.DOPESHEET_PT_snapping			
+node	body	0			row	1
+node	body	1	when SpaceDopeSheetEditor.mode != "TIMELINE"		property	property.use_proportional_action	ToolSettings.use_proportional_action		toggle	0	
+node	body	1			row	1
+node	body	2	when		active	ToolSettings.use_proportional_action
+node	body	3	when SpaceDopeSheetEditor.mode != "TIMELINE"		property	property.proportional_edit_falloff	ToolSettings.proportional_edit_falloff		choice	Smooth	
+node	body	0			row	1
+node	body	1	when SpaceDopeSheetEditor.mode != "TIMELINE"		property	property.show_overlays	SpaceDopeSheetOverlay.show_overlays		toggle	1		OVERLAY
+node	body	1			row	1
+node	body	2	when		active	SpaceDopeSheetOverlay.show_overlays
+node	body	3	when SpaceDopeSheetEditor.mode != "TIMELINE"		operator	popover.DOPESHEET_PT_overlay			
+panel	bar.dopesheet_editor.footer	DOPESHEET_HT_playback_controls	DOPESHEET_HT_playback_controls		0	0		
+node	body	0	when Space.type != "SEQUENCE_EDITOR" && context.scene || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		operator	popover.TIME_PT_playback	Playback		
+node	body	0	when Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.tool_settings && Space.type != "DOPESHEET_EDITOR" || Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.tool_settings && SpaceDopeSheetEditor.mode != "TIMELINE" || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.tool_settings || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.tool_settings && SpaceDopeSheetEditor.mode != "TIMELINE"		operator	popover.TIME_PT_keyframing_settings			
+node	body	0	when Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		property	property.use_scene_time_sync	WorkSpace.use_scene_time_sync	Sync Scene Time	toggle	0	
+node	body	0	when Space.type != "SEQUENCE_EDITOR" && context.scene || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		spacer
+node	body	0			row	1
+node	body	1	when Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.tool_settings || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.tool_settings		property	property.use_keyframe_insert_auto	ToolSettings.use_keyframe_insert_auto		toggle	1	
+node	body	1			row	1
+node	body	2	when		active	ToolSettings.use_keyframe_insert_auto
+node	body	3	when Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.tool_settings || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.tool_settings		operator	popover.TIME_PT_auto_keyframing			
+node	body	0			row	1
+node	body	1	when Space.type != "SEQUENCE_EDITOR" && context.scene || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		operator	screen.frame_jump		REW	
+node	body	1	when Space.type != "SEQUENCE_EDITOR" && context.scene || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		operator	screen.keyframe_jump		PREV_KEYFRAME	
+node	body	1	when		scale	2
+node	body	2	when Space.type != "SEQUENCE_EDITOR" && context.scene && !Screen.is_animation_playing && Scene.sync_mode == "AUDIO_SYNC" && PreferencesSystem.audio_device == "JACK" || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && !Screen.is_animation_playing && Scene.sync_mode == "AUDIO_SYNC" && PreferencesSystem.audio_device == "JACK"		operator	screen.animation_play		PLAY	
+node	body	1	when Space.type != "SEQUENCE_EDITOR" && context.scene && !Screen.is_animation_playing && Scene.sync_mode != "AUDIO_SYNC" || Space.type != "SEQUENCE_EDITOR" && context.scene && !Screen.is_animation_playing && PreferencesSystem.audio_device != "JACK" || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && !Screen.is_animation_playing && Scene.sync_mode != "AUDIO_SYNC" || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && !Screen.is_animation_playing && PreferencesSystem.audio_device != "JACK"		operator	screen.animation_play		PLAY_REVERSE	
+node	body	1	when Space.type != "SEQUENCE_EDITOR" && context.scene && !Screen.is_animation_playing && Scene.sync_mode != "AUDIO_SYNC" || Space.type != "SEQUENCE_EDITOR" && context.scene && !Screen.is_animation_playing && PreferencesSystem.audio_device != "JACK" || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && !Screen.is_animation_playing && Scene.sync_mode != "AUDIO_SYNC" || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && !Screen.is_animation_playing && PreferencesSystem.audio_device != "JACK"		operator	screen.animation_play		PLAY	
+node	body	1	when		scale	2
+node	body	2	when Space.type != "SEQUENCE_EDITOR" && context.scene && Screen.is_animation_playing || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Screen.is_animation_playing		operator	screen.animation_pause		PAUSE	
+node	body	1	when Space.type != "SEQUENCE_EDITOR" && context.scene || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		operator	screen.keyframe_jump		NEXT_KEYFRAME	
+node	body	1	when Space.type != "SEQUENCE_EDITOR" && context.scene || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		operator	screen.frame_jump		FF	
+node	body	0			row	1
+node	body	1	when Space.type != "SEQUENCE_EDITOR" && context.scene || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		operator	screen.time_jump		FRAME_PREV	
+node	body	1	when Space.type != "SEQUENCE_EDITOR" && context.scene || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		operator	screen.time_jump		FRAME_NEXT	
+node	body	1	when Space.type != "SEQUENCE_EDITOR" && context.scene || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		operator	popover.TIME_PT_jump			
+node	body	0			row	1
+node	body	1	when Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.tool_settings || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.tool_settings		property	property.use_snap_playhead	ToolSettings.use_snap_playhead		toggle	0	
+node	body	1			row	1
+node	body	2	when Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.tool_settings || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.tool_settings		operator	popover.TIME_PT_playhead_snapping			
+node	body	0	when Space.type != "SEQUENCE_EDITOR" && context.scene || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		spacer
+node	body	0			row	0
+node	body	1	when		scale	1.15
+node	body	2	when Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.show_subframe || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.show_subframe		property	property.frame_float	Scene.frame_float		number	0.000	
+node	body	1	when		scale	0.95
+node	body	2	when Space.type != "SEQUENCE_EDITOR" && context.scene && !Scene.show_subframe || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && !Scene.show_subframe		property	property.frame_current	Scene.frame_current		number	1	
+node	body	0			row	1
+node	body	1	when Space.type != "SEQUENCE_EDITOR" && context.scene || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		property	property.use_preview_range	Scene.use_preview_range		toggle	0	
+node	body	1			row	1
+node	body	2	when		scale	0.8
+node	body	3	when Space.type != "SEQUENCE_EDITOR" && context.scene && !Scene.use_preview_range || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && !Scene.use_preview_range		property	property.frame_start	Scene.frame_start	Start	number	1	
+node	body	2	when		scale	0.8
+node	body	3	when Space.type != "SEQUENCE_EDITOR" && context.scene && !Scene.use_preview_range || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && !Scene.use_preview_range		property	property.frame_end	Scene.frame_end	End	number	250	
+node	body	2	when		scale	0.8
+node	body	3	when Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.use_preview_range || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.use_preview_range		property	property.frame_preview_start	Scene.frame_preview_start	Start	number	0	
+node	body	2	when		scale	0.8
+node	body	3	when Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.use_preview_range || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.use_preview_range		property	property.frame_preview_end	Scene.frame_preview_end	End	number	0	
+panel	bar.file_browser.header	FILEBROWSER_HT_header	FILEBROWSER_HT_header		0	0		
+node	body	0	when !SpaceFileBrowser.active_operator		operator	template.header	Header		
+node	body	0			row	1
+node	body	1	when context.space_data && Space.type == "FILE_BROWSER" && SpaceFileBrowser.browse_mode == "ASSETS" && Area.show_menus		contents	ASSETBROWSER_MT_editor_menus
+node	body	0	when context.space_data && Space.type == "FILE_BROWSER" && SpaceFileBrowser.browse_mode == "ASSETS" && !Area.show_menus		submenu	ASSETBROWSER_MT_editor_menus		COLLAPSEMENU	
+node	body	0	when context.space_data && Space.type == "FILE_BROWSER" && SpaceFileBrowser.browse_mode == "ASSETS"		separator
+node	body	0	when context.space_data && Space.type == "FILE_BROWSER" && SpaceFileBrowser.browse_mode == "ASSETS"		spacer
+node	body	0	when context.space_data && Space.type == "FILE_BROWSER" && SpaceFileBrowser.browse_mode == "ASSETS" && FileSelectParams.asset_library_reference != "LOCAL" && FileSelectParams.asset_library_reference != "ESSENTIALS"		operator	popover.ASSETBROWSER_PT_import_settings	Import Settings		
+node	body	0	when context.space_data && Space.type == "FILE_BROWSER" && SpaceFileBrowser.browse_mode == "ASSETS"		spacer
+node	body	0	when context.space_data && Space.type == "FILE_BROWSER" && SpaceFileBrowser.browse_mode == "ASSETS"		property	property.display_type	FileSelectParams.display_type		choice	Vertical List	
+node	body	0			row	0
+node	body	1	when		width	8
+node	body	2	when context.space_data && Space.type == "FILE_BROWSER" && SpaceFileBrowser.browse_mode == "ASSETS"		property	property.filter_search	FileSelectParams.filter_search		text			VIEWZOOM
+node	body	0	when context.space_data && Space.type == "FILE_BROWSER" && SpaceFileBrowser.browse_mode == "ASSETS"		operator	popover.ASSETBROWSER_PT_filter		FILTER	
+node	body	0	when context.space_data && Space.type == "FILE_BROWSER" && SpaceFileBrowser.browse_mode == "ASSETS"		operator	screen.region_toggle		PREFERENCES	
+node	body	0			row	1
+node	body	1	when !context.space_data && Area.show_menus || Space.type != "FILE_BROWSER" && Area.show_menus || SpaceFileBrowser.browse_mode != "ASSETS" && Area.show_menus		contents	FILEBROWSER_MT_editor_menus
+node	body	0	when !context.space_data && !Area.show_menus || Space.type != "FILE_BROWSER" && !Area.show_menus || SpaceFileBrowser.browse_mode != "ASSETS" && !Area.show_menus		submenu	FILEBROWSER_MT_editor_menus		COLLAPSEMENU	
+node	body	0	when !context.space_data || Space.type != "FILE_BROWSER" || SpaceFileBrowser.browse_mode != "ASSETS"		spacer
+node	body	0	when !Screen.show_statusbar		operator	template.running_jobs	Running Jobs		
+panel	bar.graph_editor.header	GRAPH_HT_header	GRAPH_HT_header		0	0		
+node	body	0	when		operator	template.header	Header		
+node	body	0			row	1
+node	body	1	when Area.show_menus		contents	GRAPH_MT_editor_menus
+node	body	0	when !Area.show_menus		submenu	GRAPH_MT_editor_menus		COLLAPSEMENU	
+node	body	0			row	1
+node	body	1	when		property	property.use_normalization	SpaceGraphEditor.use_normalization	Normalize	toggle	0		NORMALIZE_FCURVES
+node	body	1			row	1
+node	body	2	when		active	SpaceGraphEditor.use_normalization
+node	body	3	when		property	property.use_auto_normalization	SpaceGraphEditor.use_auto_normalization		toggle	1		FILE_REFRESH
+node	body	0	when		spacer
+node	body	0			row	1
+node	body	1	when Area.type != "NLA_EDITOR" && SpaceGraphEditor.mode == "ACTION"		property	property.show_only_slot_of_active_object	DopeSheet.show_only_slot_of_active_object		toggle	0	
+node	body	1	when		property	property.show_only_selected	DopeSheet.show_only_selected		toggle	0	
+node	body	1	when		property	property.show_hidden	DopeSheet.show_hidden		toggle	0	
+node	body	1	when Area.type == "NLA_EDITOR"		property	property.show_missing_nla	DopeSheet.show_missing_nla		toggle	1	
+node	body	1	when Area.type != "NLA_EDITOR"		property	property.show_only_errors	DopeSheet.show_only_errors		toggle	0	
+node	body	0			row	1
+node	body	1	when SpaceGraphEditor.has_ghost_curves		operator	graph.ghost_curves_clear		X	
+node	body	1	when !SpaceGraphEditor.has_ghost_curves		operator	graph.ghost_curves_create		FCURVE_SNAPSHOT	
+node	body	0	when		operator	popover.GRAPH_PT_filters		FILTER	
+node	body	0	when		property	property.pivot_point	SpaceGraphEditor.pivot_point		choice	Bounding Box Center	
+node	body	0			row	1
+node	body	1	when SpaceGraphEditor.mode == "DRIVERS"		property	property.use_snap_driver	ToolSettings.use_snap_driver		toggle	0	
+node	body	1			row	1
+node	body	2	when SpaceGraphEditor.mode == "DRIVERS"		operator	popover.GRAPH_PT_driver_snapping			
+node	body	1	when SpaceGraphEditor.mode != "DRIVERS"		property	property.use_snap_anim	ToolSettings.use_snap_anim		toggle	1	
+node	body	1			row	1
+node	body	2	when SpaceGraphEditor.mode != "DRIVERS"		operator	popover.GRAPH_PT_snapping			
+node	body	0			row	1
+node	body	1	when		property	property.use_proportional_fcurve	ToolSettings.use_proportional_fcurve		toggle	0	
+node	body	1			row	1
+node	body	2	when		active	ToolSettings.use_proportional_fcurve
+node	body	3	when		property	property.proportional_edit_falloff	ToolSettings.proportional_edit_falloff		choice	Smooth	
+panel	bar.graph_editor.footer	GRAPH_HT_playback_controls	GRAPH_HT_playback_controls		0	0		
+node	body	0	when SpaceGraphEditor.mode == "DRIVERS" && context.active_editable_fcurve && FCurve.driver		spacer
+node	body	0	when SpaceGraphEditor.mode == "DRIVERS" && context.active_editable_fcurve && FCurve.driver		label	
+node	body	0	when SpaceGraphEditor.mode == "DRIVERS" && context.active_editable_fcurve && FCurve.driver && Driver.variables		separator
+node	body	0	when SpaceGraphEditor.mode == "DRIVERS" && context.active_editable_fcurve && FCurve.driver && Driver.variables		label	
+node	body	0	when SpaceGraphEditor.mode == "DRIVERS" && context.active_editable_fcurve && FCurve.driver && Driver.type == "SCRIPTED" && Driver.expression		separator
+node	body	0	when SpaceGraphEditor.mode == "DRIVERS" && context.active_editable_fcurve && FCurve.driver && Driver.type == "SCRIPTED" && Driver.expression		label	
+node	body	0	when SpaceGraphEditor.mode != "DRIVERS" && Space.type != "SEQUENCE_EDITOR" && context.scene || SpaceGraphEditor.mode != "DRIVERS" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		operator	popover.TIME_PT_playback	Playback		
+node	body	0	when SpaceGraphEditor.mode != "DRIVERS" && Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.tool_settings && Space.type != "DOPESHEET_EDITOR" || SpaceGraphEditor.mode != "DRIVERS" && Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.tool_settings && SpaceGraphEditor.mode != "TIMELINE" || SpaceGraphEditor.mode != "DRIVERS" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.tool_settings || SpaceGraphEditor.mode != "DRIVERS" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.tool_settings && SpaceGraphEditor.mode != "TIMELINE"		operator	popover.TIME_PT_keyframing_settings			
+node	body	0	when SpaceGraphEditor.mode != "DRIVERS" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		property	property.use_scene_time_sync	WorkSpace.use_scene_time_sync	Sync Scene Time	toggle	0	
+node	body	0	when SpaceGraphEditor.mode != "DRIVERS" && Space.type != "SEQUENCE_EDITOR" && context.scene || SpaceGraphEditor.mode != "DRIVERS" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		spacer
+node	body	0			row	1
+node	body	1	when SpaceGraphEditor.mode != "DRIVERS" && Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.tool_settings || SpaceGraphEditor.mode != "DRIVERS" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.tool_settings		property	property.use_keyframe_insert_auto	ToolSettings.use_keyframe_insert_auto		toggle	1	
+node	body	1			row	1
+node	body	2	when		active	ToolSettings.use_keyframe_insert_auto
+node	body	3	when SpaceGraphEditor.mode != "DRIVERS" && Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.tool_settings || SpaceGraphEditor.mode != "DRIVERS" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.tool_settings		operator	popover.TIME_PT_auto_keyframing			
+node	body	0			row	1
+node	body	1	when SpaceGraphEditor.mode != "DRIVERS" && Space.type != "SEQUENCE_EDITOR" && context.scene || SpaceGraphEditor.mode != "DRIVERS" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		operator	screen.frame_jump		REW	
+node	body	1	when SpaceGraphEditor.mode != "DRIVERS" && Space.type != "SEQUENCE_EDITOR" && context.scene || SpaceGraphEditor.mode != "DRIVERS" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		operator	screen.keyframe_jump		PREV_KEYFRAME	
+node	body	1	when		scale	2
+node	body	2	when SpaceGraphEditor.mode != "DRIVERS" && Space.type != "SEQUENCE_EDITOR" && context.scene && !Screen.is_animation_playing && Scene.sync_mode == "AUDIO_SYNC" && PreferencesSystem.audio_device == "JACK" || SpaceGraphEditor.mode != "DRIVERS" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && !Screen.is_animation_playing && Scene.sync_mode == "AUDIO_SYNC" && PreferencesSystem.audio_device == "JACK"		operator	screen.animation_play		PLAY	
+node	body	1	when SpaceGraphEditor.mode != "DRIVERS" && Space.type != "SEQUENCE_EDITOR" && context.scene && !Screen.is_animation_playing && Scene.sync_mode != "AUDIO_SYNC" || SpaceGraphEditor.mode != "DRIVERS" && Space.type != "SEQUENCE_EDITOR" && context.scene && !Screen.is_animation_playing && PreferencesSystem.audio_device != "JACK" || SpaceGraphEditor.mode != "DRIVERS" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && !Screen.is_animation_playing && Scene.sync_mode != "AUDIO_SYNC" || SpaceGraphEditor.mode != "DRIVERS" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && !Screen.is_animation_playing && PreferencesSystem.audio_device != "JACK"		operator	screen.animation_play		PLAY_REVERSE	
+node	body	1	when SpaceGraphEditor.mode != "DRIVERS" && Space.type != "SEQUENCE_EDITOR" && context.scene && !Screen.is_animation_playing && Scene.sync_mode != "AUDIO_SYNC" || SpaceGraphEditor.mode != "DRIVERS" && Space.type != "SEQUENCE_EDITOR" && context.scene && !Screen.is_animation_playing && PreferencesSystem.audio_device != "JACK" || SpaceGraphEditor.mode != "DRIVERS" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && !Screen.is_animation_playing && Scene.sync_mode != "AUDIO_SYNC" || SpaceGraphEditor.mode != "DRIVERS" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && !Screen.is_animation_playing && PreferencesSystem.audio_device != "JACK"		operator	screen.animation_play		PLAY	
+node	body	1	when		scale	2
+node	body	2	when SpaceGraphEditor.mode != "DRIVERS" && Space.type != "SEQUENCE_EDITOR" && context.scene && Screen.is_animation_playing || SpaceGraphEditor.mode != "DRIVERS" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Screen.is_animation_playing		operator	screen.animation_pause		PAUSE	
+node	body	1	when SpaceGraphEditor.mode != "DRIVERS" && Space.type != "SEQUENCE_EDITOR" && context.scene || SpaceGraphEditor.mode != "DRIVERS" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		operator	screen.keyframe_jump		NEXT_KEYFRAME	
+node	body	1	when SpaceGraphEditor.mode != "DRIVERS" && Space.type != "SEQUENCE_EDITOR" && context.scene || SpaceGraphEditor.mode != "DRIVERS" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		operator	screen.frame_jump		FF	
+node	body	0			row	1
+node	body	1	when SpaceGraphEditor.mode != "DRIVERS" && Space.type != "SEQUENCE_EDITOR" && context.scene || SpaceGraphEditor.mode != "DRIVERS" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		operator	screen.time_jump		FRAME_PREV	
+node	body	1	when SpaceGraphEditor.mode != "DRIVERS" && Space.type != "SEQUENCE_EDITOR" && context.scene || SpaceGraphEditor.mode != "DRIVERS" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		operator	screen.time_jump		FRAME_NEXT	
+node	body	1	when SpaceGraphEditor.mode != "DRIVERS" && Space.type != "SEQUENCE_EDITOR" && context.scene || SpaceGraphEditor.mode != "DRIVERS" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		operator	popover.TIME_PT_jump			
+node	body	0			row	1
+node	body	1	when SpaceGraphEditor.mode != "DRIVERS" && Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.tool_settings || SpaceGraphEditor.mode != "DRIVERS" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.tool_settings		property	property.use_snap_playhead	ToolSettings.use_snap_playhead		toggle	0	
+node	body	1			row	1
+node	body	2	when SpaceGraphEditor.mode != "DRIVERS" && Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.tool_settings || SpaceGraphEditor.mode != "DRIVERS" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.tool_settings		operator	popover.TIME_PT_playhead_snapping			
+node	body	0	when SpaceGraphEditor.mode != "DRIVERS" && Space.type != "SEQUENCE_EDITOR" && context.scene || SpaceGraphEditor.mode != "DRIVERS" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		spacer
+node	body	0			row	0
+node	body	1	when		scale	1.15
+node	body	2	when SpaceGraphEditor.mode != "DRIVERS" && Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.show_subframe || SpaceGraphEditor.mode != "DRIVERS" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.show_subframe		property	property.frame_float	Scene.frame_float		number	0.000	
+node	body	1	when		scale	0.95
+node	body	2	when SpaceGraphEditor.mode != "DRIVERS" && Space.type != "SEQUENCE_EDITOR" && context.scene && !Scene.show_subframe || SpaceGraphEditor.mode != "DRIVERS" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && !Scene.show_subframe		property	property.frame_current	Scene.frame_current		number	1	
+node	body	0			row	1
+node	body	1	when SpaceGraphEditor.mode != "DRIVERS" && Space.type != "SEQUENCE_EDITOR" && context.scene || SpaceGraphEditor.mode != "DRIVERS" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		property	property.use_preview_range	Scene.use_preview_range		toggle	0	
+node	body	1			row	1
+node	body	2	when		scale	0.8
+node	body	3	when SpaceGraphEditor.mode != "DRIVERS" && Space.type != "SEQUENCE_EDITOR" && context.scene && !Scene.use_preview_range || SpaceGraphEditor.mode != "DRIVERS" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && !Scene.use_preview_range		property	property.frame_start	Scene.frame_start	Start	number	1	
+node	body	2	when		scale	0.8
+node	body	3	when SpaceGraphEditor.mode != "DRIVERS" && Space.type != "SEQUENCE_EDITOR" && context.scene && !Scene.use_preview_range || SpaceGraphEditor.mode != "DRIVERS" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && !Scene.use_preview_range		property	property.frame_end	Scene.frame_end	End	number	250	
+node	body	2	when		scale	0.8
+node	body	3	when SpaceGraphEditor.mode != "DRIVERS" && Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.use_preview_range || SpaceGraphEditor.mode != "DRIVERS" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.use_preview_range		property	property.frame_preview_start	Scene.frame_preview_start	Start	number	0	
+node	body	2	when		scale	0.8
+node	body	3	when SpaceGraphEditor.mode != "DRIVERS" && Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.use_preview_range || SpaceGraphEditor.mode != "DRIVERS" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.use_preview_range		property	property.frame_preview_end	Scene.frame_preview_end	End	number	0	
+panel	bar.image_editor.tool_header	IMAGE_HT_tool_header	IMAGE_HT_tool_header		0	0		
+node	body	0	when never		label	
+node	body	0	when never		separator
+node	body	0	when !SpaceImageEditor.show_region_toolbar		operator	template.icon	Icon		
+node	body	0	when !SpaceImageEditor.show_region_toolbar		separator
+node	body	0	when draw_settings		operator	template.active_tool_settings	Active Tool Settings		
+node	body	0			column	0	Drag
+node	body	1			row	0
+node	body	2	when idname_fallback && idname_fallback != idname		operator	popover.TOPBAR_PT_tool_fallback			
+node	body	0	when		operator	template.tool_mode_settings	Tool Mode Settings		
+node	body	0	when		operator	popover.IMAGE_PT_paint_settings_advanced			
+node	body	0	when		operator	popover.IMAGE_PT_tools_brush_texture			
+node	body	0	when		operator	popover.IMAGE_PT_tools_mask_texture			
+node	body	0	when		operator	popover.IMAGE_PT_paint_stroke			
+node	body	0	when		operator	popover.IMAGE_PT_paint_curve			
+node	body	0	when		operator	popover.IMAGE_PT_tools_brush_display			
+node	body	0	when		spacer
+node	body	0	when Space.type == "VIEW_3D" && !wmTools.from_space_view3d_mode && context.mode == "PAINT" || Space.type == "PROPERTIES" && !wmTools.from_space_view3d_mode && context.mode == "PAINT" || Space.type == "IMAGE_EDITOR" && !context.space_data && !wmTools.from_space_image_mode && context.mode == "PAINT" || Space.type == "IMAGE_EDITOR" && context.space_data && !wmTools.from_space_image_mode && context.mode == "PAINT" || Space.type == "NODE_EDITOR" && !wmTools.from_space_node && context.mode == "PAINT" || Space.type == "SEQUENCE_EDITOR" && !wmTools.from_space_sequencer && context.mode == "PAINT" || Space.type != "VIEW_3D" && Space.type != "PROPERTIES" && Space.type != "IMAGE_EDITOR" && Space.type != "NODE_EDITOR" && Space.type != "SEQUENCE_EDITOR" && context.mode == "PAINT" || Space.type == "VIEW_3D" && wmTools.from_space_view3d_mode && WorkSpaceTool.mode == "PAINT" || Space.type == "PROPERTIES" && wmTools.from_space_view3d_mode && WorkSpaceTool.mode == "PAINT" || Space.type == "IMAGE_EDITOR" && !context.space_data && wmTools.from_space_image_mode && WorkSpaceTool.mode == "PAINT" || Space.type == "IMAGE_EDITOR" && context.space_data && wmTools.from_space_image_mode && WorkSpaceTool.mode == "PAINT" || Space.type == "NODE_EDITOR" && wmTools.from_space_node && WorkSpaceTool.mode == "PAINT" || Space.type == "SEQUENCE_EDITOR" && wmTools.from_space_sequencer && WorkSpaceTool.mode == "PAINT"		operator	template.popover_group	Popover Group		
+panel	bar.image_editor.header	IMAGE_HT_header	IMAGE_HT_header		0	0		
+node	body	0	when		operator	template.header	Header		
+node	body	0	when SpaceImageEditor.mode != "UV"		property	property.ui_mode	SpaceImageEditor.ui_mode		choice	View	
+node	body	0	when SpaceImageEditor.show_uvedit		property	property.use_uv_select_sync	ToolSettings.use_uv_select_sync		toggle	1	
+node	body	0	when SpaceImageEditor.show_uvedit && ToolSettings.use_uv_select_sync		operator	template.edit_mode_selection	Edit Mode Selection		
+node	body	0			row	1
+node	body	1	when SpaceImageEditor.show_uvedit && !ToolSettings.use_uv_select_sync		operator	uv.select_mode		UV_VERTEXSEL	
+node	body	1	when SpaceImageEditor.show_uvedit && !ToolSettings.use_uv_select_sync		operator	uv.select_mode		UV_EDGESEL	
+node	body	1	when SpaceImageEditor.show_uvedit && !ToolSettings.use_uv_select_sync		operator	uv.select_mode		UV_FACESEL	
+node	body	0	when SpaceImageEditor.show_uvedit		property	property.use_uv_select_island	ToolSettings.use_uv_select_island		toggle	0	
+node	body	0	when SpaceImageEditor.show_uvedit		property	property.uv_sticky_select_mode	ToolSettings.uv_sticky_select_mode		choice	Shared Location	
+node	body	0			row	1
+node	body	1	when Area.show_menus		contents	IMAGE_MT_editor_menus
+node	body	0	when !Area.show_menus		submenu	IMAGE_MT_editor_menus		COLLAPSEMENU	
+node	body	0	when		spacer
+node	body	0	when SpaceImageEditor.show_uvedit		property	property.pivot_point	SpaceImageEditor.pivot_point		choice	Bounding Box Center	
+node	body	0			row	1
+node	body	1	when SpaceImageEditor.show_uvedit		property	property.use_snap_uv	ToolSettings.use_snap_uv		toggle	0	
+node	body	1			row	1
+node	body	2	when SpaceImageEditor.show_uvedit		operator	popover.IMAGE_PT_snapping			
+node	body	0			row	1
+node	body	1	when SpaceImageEditor.show_uvedit		property	property.use_proportional_edit	ToolSettings.use_proportional_edit		toggle	0	
+node	body	1			row	1
+node	body	2	when		active	ToolSettings.use_proportional_edit
+node	body	3	when SpaceImageEditor.show_uvedit		property	property.proportional_edit_falloff	ToolSettings.proportional_edit_falloff		choice	Smooth	
+node	body	0	when		operator	template.ID.image	Id		
+node	body	0	when SpaceImageEditor.show_maskedit		operator	template.ID.mask	Id		
+node	body	0	when SpaceImageEditor.show_maskedit		property	property.pivot_point	SpaceImageEditor.pivot_point		choice	Bounding Box Center	
+node	body	0			row	1
+node	body	1	when SpaceImageEditor.show_maskedit		property	property.use_proportional_edit_mask	ToolSettings.use_proportional_edit_mask		toggle	0	
+node	body	1			row	1
+node	body	2	when		active	ToolSettings.use_proportional_edit_mask
+node	body	3	when SpaceImageEditor.show_maskedit		property	property.proportional_edit_falloff	ToolSettings.proportional_edit_falloff		choice	Smooth	
+node	body	0	when !SpaceImageEditor.show_render		property	property.use_image_pin	SpaceImageEditor.use_image_pin		toggle	0	
+node	body	0	when		spacer
+node	body	0			row	1
+node	body	1	when		property	property.show_gizmo	SpaceImageEditor.show_gizmo		toggle	1		GIZMO
+node	body	1			row	1
+node	body	2	when		active	SpaceImageEditor.show_gizmo
+node	body	3	when		operator	popover.IMAGE_PT_gizmo_display			
+node	body	0			row	1
+node	body	1	when		property	property.show_overlays	SpaceImageOverlay.show_overlays		toggle	0		OVERLAY
+node	body	1			row	1
+node	body	2	when		active	SpaceImageOverlay.show_overlays
+node	body	3	when		operator	popover.IMAGE_PT_overlay			
+node	body	0	when SpaceImageEditor.show_uvedit		property	property.active	UVLoopLayers.active		search			GROUP_UVS
+node	body	0			row	0
+node	body	1	when SpaceImageEditor.image && SpaceImageEditor.show_render && context.sequencer_scene && context.sequencer_scene != context.scene		property	property.show_sequencer_scene	SpaceImageEditor.show_sequencer_scene		toggle	0	
+node	body	0			row	0
+node	body	1	when SpaceImageEditor.image && Image.is_stereo_3d		property	property.show_stereo_3d	SpaceImageEditor.show_stereo_3d		toggle	0	
+node	body	0	when SpaceImageEditor.image		operator	template.image_layers	Image Layers		
+node	body	0			row	0
+node	body	1	when SpaceImageEditor.image		property	property.display_channels	SpaceImageEditor.display_channels		choice	Color	
+panel	bar.info.header	INFO_HT_header	INFO_HT_header		0	0		
+node	body	0	when		operator	template.header	Header		
+node	body	0			row	1
+node	body	1	when Area.show_menus		contents	INFO_MT_editor_menus
+node	body	0	when !Area.show_menus		submenu	INFO_MT_editor_menus		COLLAPSEMENU	
+panel	bar.nla_editor.header	NLA_HT_header	NLA_HT_header		0	0		
+node	body	0	when		operator	template.header	Header		
+node	body	0			row	1
+node	body	1	when Area.show_menus		contents	NLA_MT_editor_menus
+node	body	0	when !Area.show_menus		submenu	NLA_MT_editor_menus		COLLAPSEMENU	
+node	body	0	when		spacer
+node	body	0			row	1
+node	body	1	when Area.type != "NLA_EDITOR" && SpaceNLA.mode == "ACTION"		property	property.show_only_slot_of_active_object	DopeSheet.show_only_slot_of_active_object		toggle	0	
+node	body	1	when		property	property.show_only_selected	DopeSheet.show_only_selected		toggle	0	
+node	body	1	when		property	property.show_hidden	DopeSheet.show_hidden		toggle	0	
+node	body	1	when Area.type == "NLA_EDITOR"		property	property.show_missing_nla	DopeSheet.show_missing_nla		toggle	1	
+node	body	1	when Area.type != "NLA_EDITOR"		property	property.show_only_errors	DopeSheet.show_only_errors		toggle	0	
+node	body	0	when		operator	popover.NLA_PT_filters		FILTER	
+node	body	0			row	1
+node	body	1	when		property	property.use_snap_anim	ToolSettings.use_snap_anim		toggle	1	
+node	body	1			row	1
+node	body	2	when		operator	popover.NLA_PT_snapping			
+panel	bar.nla_editor.footer	NLA_HT_playback_controls	NLA_HT_playback_controls		0	0		
+node	body	0	when Space.type != "SEQUENCE_EDITOR" && context.scene || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		operator	popover.TIME_PT_playback	Playback		
+node	body	0	when Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.tool_settings && Space.type != "DOPESHEET_EDITOR" || Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.tool_settings && SpaceNLA.mode != "TIMELINE" || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.tool_settings || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.tool_settings && SpaceNLA.mode != "TIMELINE"		operator	popover.TIME_PT_keyframing_settings			
+node	body	0	when Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		property	property.use_scene_time_sync	WorkSpace.use_scene_time_sync	Sync Scene Time	toggle	0	
+node	body	0	when Space.type != "SEQUENCE_EDITOR" && context.scene || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		spacer
+node	body	0			row	1
+node	body	1	when Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.tool_settings || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.tool_settings		property	property.use_keyframe_insert_auto	ToolSettings.use_keyframe_insert_auto		toggle	1	
+node	body	1			row	1
+node	body	2	when		active	ToolSettings.use_keyframe_insert_auto
+node	body	3	when Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.tool_settings || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.tool_settings		operator	popover.TIME_PT_auto_keyframing			
+node	body	0			row	1
+node	body	1	when Space.type != "SEQUENCE_EDITOR" && context.scene || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		operator	screen.frame_jump		REW	
+node	body	1	when Space.type != "SEQUENCE_EDITOR" && context.scene || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		operator	screen.keyframe_jump		PREV_KEYFRAME	
+node	body	1	when		scale	2
+node	body	2	when Space.type != "SEQUENCE_EDITOR" && context.scene && !Screen.is_animation_playing && Scene.sync_mode == "AUDIO_SYNC" && PreferencesSystem.audio_device == "JACK" || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && !Screen.is_animation_playing && Scene.sync_mode == "AUDIO_SYNC" && PreferencesSystem.audio_device == "JACK"		operator	screen.animation_play		PLAY	
+node	body	1	when Space.type != "SEQUENCE_EDITOR" && context.scene && !Screen.is_animation_playing && Scene.sync_mode != "AUDIO_SYNC" || Space.type != "SEQUENCE_EDITOR" && context.scene && !Screen.is_animation_playing && PreferencesSystem.audio_device != "JACK" || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && !Screen.is_animation_playing && Scene.sync_mode != "AUDIO_SYNC" || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && !Screen.is_animation_playing && PreferencesSystem.audio_device != "JACK"		operator	screen.animation_play		PLAY_REVERSE	
+node	body	1	when Space.type != "SEQUENCE_EDITOR" && context.scene && !Screen.is_animation_playing && Scene.sync_mode != "AUDIO_SYNC" || Space.type != "SEQUENCE_EDITOR" && context.scene && !Screen.is_animation_playing && PreferencesSystem.audio_device != "JACK" || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && !Screen.is_animation_playing && Scene.sync_mode != "AUDIO_SYNC" || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && !Screen.is_animation_playing && PreferencesSystem.audio_device != "JACK"		operator	screen.animation_play		PLAY	
+node	body	1	when		scale	2
+node	body	2	when Space.type != "SEQUENCE_EDITOR" && context.scene && Screen.is_animation_playing || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Screen.is_animation_playing		operator	screen.animation_pause		PAUSE	
+node	body	1	when Space.type != "SEQUENCE_EDITOR" && context.scene || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		operator	screen.keyframe_jump		NEXT_KEYFRAME	
+node	body	1	when Space.type != "SEQUENCE_EDITOR" && context.scene || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		operator	screen.frame_jump		FF	
+node	body	0			row	1
+node	body	1	when Space.type != "SEQUENCE_EDITOR" && context.scene || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		operator	screen.time_jump		FRAME_PREV	
+node	body	1	when Space.type != "SEQUENCE_EDITOR" && context.scene || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		operator	screen.time_jump		FRAME_NEXT	
+node	body	1	when Space.type != "SEQUENCE_EDITOR" && context.scene || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		operator	popover.TIME_PT_jump			
+node	body	0			row	1
+node	body	1	when Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.tool_settings || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.tool_settings		property	property.use_snap_playhead	ToolSettings.use_snap_playhead		toggle	0	
+node	body	1			row	1
+node	body	2	when Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.tool_settings || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.tool_settings		operator	popover.TIME_PT_playhead_snapping			
+node	body	0	when Space.type != "SEQUENCE_EDITOR" && context.scene || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		spacer
+node	body	0			row	0
+node	body	1	when		scale	1.15
+node	body	2	when Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.show_subframe || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.show_subframe		property	property.frame_float	Scene.frame_float		number	0.000	
+node	body	1	when		scale	0.95
+node	body	2	when Space.type != "SEQUENCE_EDITOR" && context.scene && !Scene.show_subframe || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && !Scene.show_subframe		property	property.frame_current	Scene.frame_current		number	1	
+node	body	0			row	1
+node	body	1	when Space.type != "SEQUENCE_EDITOR" && context.scene || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		property	property.use_preview_range	Scene.use_preview_range		toggle	0	
+node	body	1			row	1
+node	body	2	when		scale	0.8
+node	body	3	when Space.type != "SEQUENCE_EDITOR" && context.scene && !Scene.use_preview_range || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && !Scene.use_preview_range		property	property.frame_start	Scene.frame_start	Start	number	1	
+node	body	2	when		scale	0.8
+node	body	3	when Space.type != "SEQUENCE_EDITOR" && context.scene && !Scene.use_preview_range || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && !Scene.use_preview_range		property	property.frame_end	Scene.frame_end	End	number	250	
+node	body	2	when		scale	0.8
+node	body	3	when Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.use_preview_range || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.use_preview_range		property	property.frame_preview_start	Scene.frame_preview_start	Start	number	0	
+node	body	2	when		scale	0.8
+node	body	3	when Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.use_preview_range || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.use_preview_range		property	property.frame_preview_end	Scene.frame_preview_end	End	number	0	
+panel	bar.node_editor.header	NODE_HT_header	NODE_HT_header		0	0		
+node	body	0	when		operator	template.header	Header		
+node	body	0	when SpaceNodeEditor.tree_type == "ShaderNodeTree"		property	property.shader_type	SpaceNodeEditor.shader_type		choice	Object	
+node	body	0			row	1
+node	body	1	when SpaceNodeEditor.tree_type == "ShaderNodeTree" && SpaceNodeEditor.shader_type == "OBJECT" && context.object && Area.show_menus		contents	NODE_MT_editor_menus
+node	body	0	when SpaceNodeEditor.tree_type == "ShaderNodeTree" && SpaceNodeEditor.shader_type == "OBJECT" && context.object && !Area.show_menus		submenu	NODE_MT_editor_menus		COLLAPSEMENU	
+node	body	0	when SpaceNodeEditor.tree_type == "ShaderNodeTree" && SpaceNodeEditor.shader_type == "OBJECT" && context.object		spacer
+node	body	0			row	0
+node	body	1	when		width	4
+node	body	2	when		enabled	!SpaceNodeEditor.pin
+node	body	3	when SpaceNodeEditor.tree_type == "ShaderNodeTree" && SpaceNodeEditor.shader_type == "OBJECT" && context.object && Object.type != "LIGHT"		operator	popover.NODE_PT_material_slots			
+node	body	0			row	0
+node	body	1	when		enabled	!SpaceNodeEditor.pin
+node	body	2	when SpaceNodeEditor.tree_type == "ShaderNodeTree" && SpaceNodeEditor.shader_type == "OBJECT" && context.object && !SpaceNodeEditor.id_from		operator	template.ID.active_material	Id		
+node	body	1	when		enabled	!SpaceNodeEditor.pin
+node	body	2	when SpaceNodeEditor.tree_type == "ShaderNodeTree" && SpaceNodeEditor.shader_type == "OBJECT" && context.object && SpaceNodeEditor.id_from && Object.type != "LIGHT"		operator	template.ID.active_material	Id		
+node	body	0			row	1
+node	body	1	when SpaceNodeEditor.tree_type == "ShaderNodeTree" && SpaceNodeEditor.shader_type == "WORLD" && Area.show_menus		contents	NODE_MT_editor_menus
+node	body	0	when SpaceNodeEditor.tree_type == "ShaderNodeTree" && SpaceNodeEditor.shader_type == "WORLD" && !Area.show_menus		submenu	NODE_MT_editor_menus		COLLAPSEMENU	
+node	body	0			row	0
+node	body	1	when SpaceNodeEditor.tree_type == "ShaderNodeTree" && SpaceNodeEditor.shader_type == "WORLD" && SpaceNodeEditor.id && Scene.world && World.use_eevee_finite_volume		operator	world.convert_volume_to_mesh	Convert Volume	WORLD	
+node	body	0	when SpaceNodeEditor.tree_type == "ShaderNodeTree" && SpaceNodeEditor.shader_type == "WORLD"		spacer
+node	body	0			row	0
+node	body	1	when		enabled	!SpaceNodeEditor.pin
+node	body	2	when SpaceNodeEditor.tree_type == "ShaderNodeTree" && SpaceNodeEditor.shader_type == "WORLD"		operator	template.ID.world	Id		
+node	body	0			row	1
+node	body	1	when SpaceNodeEditor.tree_type == "ShaderNodeTree" && SpaceNodeEditor.shader_type == "LINESTYLE" && Linesets.active && Area.show_menus		contents	NODE_MT_editor_menus
+node	body	0	when SpaceNodeEditor.tree_type == "ShaderNodeTree" && SpaceNodeEditor.shader_type == "LINESTYLE" && Linesets.active && !Area.show_menus		submenu	NODE_MT_editor_menus		COLLAPSEMENU	
+node	body	0			row	0
+node	body	1	when SpaceNodeEditor.tree_type == "ShaderNodeTree" && SpaceNodeEditor.shader_type == "LINESTYLE" && Linesets.active && SpaceNodeEditor.id		property	property.use_nodes	SpaceNodeEditor.id.use_nodes	Use Nodes	toggle	0	
+node	body	0	when SpaceNodeEditor.tree_type == "ShaderNodeTree" && SpaceNodeEditor.shader_type == "LINESTYLE" && Linesets.active		spacer
+node	body	0			row	0
+node	body	1	when		enabled	!SpaceNodeEditor.pin
+node	body	2	when SpaceNodeEditor.tree_type == "ShaderNodeTree" && SpaceNodeEditor.shader_type == "LINESTYLE" && Linesets.active		operator	template.ID.linestyle	Id		
+node	body	0	when SpaceNodeEditor.tree_type == "TextureNodeTree"		property	property.texture_type	SpaceNodeEditor.texture_type		choice	World	
+node	body	0			row	1
+node	body	1	when SpaceNodeEditor.tree_type == "TextureNodeTree" && Area.show_menus		contents	NODE_MT_editor_menus
+node	body	0	when SpaceNodeEditor.tree_type == "TextureNodeTree" && !Area.show_menus		submenu	NODE_MT_editor_menus		COLLAPSEMENU	
+node	body	0	when SpaceNodeEditor.tree_type == "TextureNodeTree" && SpaceNodeEditor.id		property	property.use_nodes	SpaceNodeEditor.id.use_nodes	Use Nodes	toggle	0	
+node	body	0	when SpaceNodeEditor.tree_type == "TextureNodeTree"		spacer
+node	body	0	when SpaceNodeEditor.tree_type == "TextureNodeTree" && SpaceNodeEditor.id_from && SpaceNodeEditor.texture_type == "BRUSH"		operator	template.ID.texture	Id		
+node	body	0	when SpaceNodeEditor.tree_type == "TextureNodeTree" && SpaceNodeEditor.id_from && SpaceNodeEditor.texture_type != "BRUSH"		operator	template.ID.active_texture	Id		
+node	body	0	when SpaceNodeEditor.tree_type == "CompositorNodeTree"		property	property.node_tree_sub_type	SpaceNodeEditor.node_tree_sub_type		choice		
+node	body	0			row	1
+node	body	1	when SpaceNodeEditor.tree_type == "CompositorNodeTree" && Area.show_menus		contents	NODE_MT_editor_menus
+node	body	0	when SpaceNodeEditor.tree_type == "CompositorNodeTree" && !Area.show_menus		submenu	NODE_MT_editor_menus		COLLAPSEMENU	
+node	body	0	when SpaceNodeEditor.tree_type == "CompositorNodeTree"		spacer
+node	body	0			row	0
+node	body	1	when		enabled	never
+node	body	2	when SpaceNodeEditor.tree_type == "CompositorNodeTree" && SpaceNodeEditor.node_tree_sub_type == "SCENE" && SpaceNodeEditor.pin		operator	template.ID.node_tree	Id		
+node	body	1	when SpaceNodeEditor.tree_type == "CompositorNodeTree" && SpaceNodeEditor.node_tree_sub_type == "SCENE" && !SpaceNodeEditor.pin && Scene.compositing_node_group		operator	template.ID.compositing_node_group	Id		
+node	body	1	when SpaceNodeEditor.tree_type == "CompositorNodeTree" && SpaceNodeEditor.node_tree_sub_type == "SCENE" && !SpaceNodeEditor.pin && !Scene.compositing_node_group		operator	template.ID.compositing_node_group	Id		
+node	body	0			row	0
+node	body	1	when SpaceNodeEditor.tree_type == "CompositorNodeTree" && SpaceNodeEditor.node_tree_sub_type == "SEQUENCER" && WorkSpace.sequencer_scene && Scene.sequence_editor && SequenceEditor.active_strip && Strip.type == "COMPOSITOR" && !SpaceNodeEditor.pin		operator	template.ID.node_group	Id		
+node	body	1	when SpaceNodeEditor.tree_type == "CompositorNodeTree" && SpaceNodeEditor.node_tree_sub_type == "SEQUENCER" && WorkSpace.sequencer_scene && Scene.sequence_editor && SequenceEditor.active_strip && Strip.type != "COMPOSITOR" && StripModifiers.active && StripModifier.type == "COMPOSITOR" && !SpaceNodeEditor.pin && StripModifier.node_group		operator	template.ID.node_group	Id		
+node	body	1	when SpaceNodeEditor.tree_type == "CompositorNodeTree" && SpaceNodeEditor.node_tree_sub_type == "SEQUENCER" && WorkSpace.sequencer_scene && Scene.sequence_editor && SequenceEditor.active_strip && Strip.type != "COMPOSITOR" && StripModifiers.active && StripModifier.type == "COMPOSITOR" && !SpaceNodeEditor.pin && !StripModifier.node_group		operator	template.ID.node_group	Id		
+node	body	1	when SpaceNodeEditor.tree_type == "CompositorNodeTree" && SpaceNodeEditor.node_tree_sub_type == "SEQUENCER" && WorkSpace.sequencer_scene && Scene.sequence_editor && SequenceEditor.active_strip && Strip.type != "COMPOSITOR" && !StripModifiers.active && Strip.type != "SOUND" || SpaceNodeEditor.tree_type == "CompositorNodeTree" && SpaceNodeEditor.node_tree_sub_type == "SEQUENCER" && WorkSpace.sequencer_scene && Scene.sequence_editor && SequenceEditor.active_strip && Strip.type != "COMPOSITOR" && StripModifier.type != "COMPOSITOR" && Strip.type != "SOUND" || SpaceNodeEditor.tree_type == "CompositorNodeTree" && SpaceNodeEditor.node_tree_sub_type == "SEQUENCER" && WorkSpace.sequencer_scene && Scene.sequence_editor && SequenceEditor.active_strip && Strip.type != "COMPOSITOR" && SpaceNodeEditor.pin && Strip.type != "SOUND" || SpaceNodeEditor.tree_type == "CompositorNodeTree" && SpaceNodeEditor.node_tree_sub_type == "SEQUENCER" && WorkSpace.sequencer_scene && Scene.sequence_editor && SequenceEditor.active_strip && SpaceNodeEditor.pin && !StripModifiers.active && Strip.type != "SOUND" || SpaceNodeEditor.tree_type == "CompositorNodeTree" && SpaceNodeEditor.node_tree_sub_type == "SEQUENCER" && WorkSpace.sequencer_scene && Scene.sequence_editor && SequenceEditor.active_strip && SpaceNodeEditor.pin && StripModifier.type != "COMPOSITOR" && Strip.type != "SOUND" || SpaceNodeEditor.tree_type == "CompositorNodeTree" && SpaceNodeEditor.node_tree_sub_type == "SEQUENCER" && WorkSpace.sequencer_scene && Scene.sequence_editor && SequenceEditor.active_strip && SpaceNodeEditor.pin && Strip.type != "SOUND"		operator	template.ID.node_tree	Id		
+node	body	0	when SpaceNodeEditor.tree_type == "GeometryNodeTree"		property	property.node_tree_sub_type	SpaceNodeEditor.node_tree_sub_type		choice		
+node	body	0			row	1
+node	body	1	when SpaceNodeEditor.tree_type == "GeometryNodeTree" && Area.show_menus		contents	NODE_MT_editor_menus
+node	body	0	when SpaceNodeEditor.tree_type == "GeometryNodeTree" && !Area.show_menus		submenu	NODE_MT_editor_menus		COLLAPSEMENU	
+node	body	0	when SpaceNodeEditor.tree_type == "GeometryNodeTree"		spacer
+node	body	0			row	0
+node	body	1	when		enabled	never
+node	body	2	when SpaceNodeEditor.tree_type == "GeometryNodeTree" && SpaceNodeEditor.node_tree_sub_type == "MODIFIER" && SpaceNodeEditor.pin		operator	template.ID.node_tree	Id		
+node	body	1	when		enabled	context.object && Object.type == "MESH" || context.object && Object.type == "POINTCLOUD" || context.object && Object.type == "VOLUME" || context.object && Object.type == "CURVE" || context.object && Object.type == "FONT" || context.object && Object.type == "CURVES" || context.object && Object.type == "GREASEPENCIL" || context.object && Object.type == "EMPTY"
+node	body	2	when SpaceNodeEditor.tree_type == "GeometryNodeTree" && SpaceNodeEditor.node_tree_sub_type == "MODIFIER" && !SpaceNodeEditor.pin && context.object && ObjectModifiers.active && Modifier.type == "NODES" && Modifier.node_group		operator	template.ID.node_group	Id		
+node	body	1	when		enabled	context.object && Object.type == "MESH" || context.object && Object.type == "POINTCLOUD" || context.object && Object.type == "VOLUME" || context.object && Object.type == "CURVE" || context.object && Object.type == "FONT" || context.object && Object.type == "CURVES" || context.object && Object.type == "GREASEPENCIL" || context.object && Object.type == "EMPTY"
+node	body	2	when SpaceNodeEditor.tree_type == "GeometryNodeTree" && SpaceNodeEditor.node_tree_sub_type == "MODIFIER" && !SpaceNodeEditor.pin && context.object && ObjectModifiers.active && Modifier.type == "NODES" && !Modifier.node_group		operator	template.ID.node_group	Id		
+node	body	1	when		enabled	context.object && Object.type == "MESH" || context.object && Object.type == "POINTCLOUD" || context.object && Object.type == "VOLUME" || context.object && Object.type == "CURVE" || context.object && Object.type == "FONT" || context.object && Object.type == "CURVES" || context.object && Object.type == "GREASEPENCIL" || context.object && Object.type == "EMPTY"
+node	body	2	when SpaceNodeEditor.tree_type == "GeometryNodeTree" && SpaceNodeEditor.node_tree_sub_type == "MODIFIER" && !SpaceNodeEditor.pin && context.object && !ObjectModifiers.active || SpaceNodeEditor.tree_type == "GeometryNodeTree" && SpaceNodeEditor.node_tree_sub_type == "MODIFIER" && !SpaceNodeEditor.pin && context.object && Modifier.type != "NODES"		operator	template.ID.node_tree	Id		
+node	body	0	when SpaceNodeEditor.tree_type == "GeometryNodeTree" && SpaceNodeEditor.node_tree_sub_type != "MODIFIER"		operator	template.ID.selected_node_group	Id		
+node	body	0	when SpaceNodeEditor.tree_type == "GeometryNodeTree" && SpaceNodeEditor.node_tree_sub_type != "MODIFIER" && SpaceNodeEditor.node_tree		operator	popover.NODE_PT_geometry_node_tool_object_types	Types		
+node	body	0	when SpaceNodeEditor.tree_type == "GeometryNodeTree" && SpaceNodeEditor.node_tree_sub_type != "MODIFIER" && SpaceNodeEditor.node_tree		operator	popover.NODE_PT_geometry_node_tool_mode	Modes		
+node	body	0	when SpaceNodeEditor.tree_type == "GeometryNodeTree" && SpaceNodeEditor.node_tree_sub_type != "MODIFIER" && SpaceNodeEditor.node_tree		operator	popover.NODE_PT_geometry_node_tool_options	Options		
+node	body	0			row	1
+node	body	1	when SpaceNodeEditor.tree_type != "ShaderNodeTree" && SpaceNodeEditor.tree_type != "TextureNodeTree" && SpaceNodeEditor.tree_type != "CompositorNodeTree" && SpaceNodeEditor.tree_type != "GeometryNodeTree" && Area.show_menus		contents	NODE_MT_editor_menus
+node	body	0	when SpaceNodeEditor.tree_type != "ShaderNodeTree" && SpaceNodeEditor.tree_type != "TextureNodeTree" && SpaceNodeEditor.tree_type != "CompositorNodeTree" && SpaceNodeEditor.tree_type != "GeometryNodeTree" && !Area.show_menus		submenu	NODE_MT_editor_menus		COLLAPSEMENU	
+node	body	0	when SpaceNodeEditor.tree_type != "ShaderNodeTree" && SpaceNodeEditor.tree_type != "TextureNodeTree" && SpaceNodeEditor.tree_type != "CompositorNodeTree" && SpaceNodeEditor.tree_type != "GeometryNodeTree"		spacer
+node	body	0	when SpaceNodeEditor.tree_type != "ShaderNodeTree" && SpaceNodeEditor.tree_type != "TextureNodeTree" && SpaceNodeEditor.tree_type != "CompositorNodeTree" && SpaceNodeEditor.tree_type != "GeometryNodeTree"		operator	template.ID.node_tree	Id		
+node	body	0	when SpaceNodeEditor.tree_type == "ShaderNodeTree" || SpaceNodeEditor.tree_type == "TextureNodeTree" || SpaceNodeEditor.tree_type == "CompositorNodeTree" || SpaceNodeEditor.tree_type == "GeometryNodeTree" && SpaceNodeEditor.node_tree_sub_type == "MODIFIER" || SpaceNodeEditor.tree_type != "ShaderNodeTree" && SpaceNodeEditor.tree_type != "TextureNodeTree" && SpaceNodeEditor.tree_type != "CompositorNodeTree" && SpaceNodeEditor.tree_type != "GeometryNodeTree"		property	property.pin	SpaceNodeEditor.pin		toggle	0	
+node	body	0	when		spacer
+node	body	0	when #SpaceNodeEditor.path > 1		operator	node.tree_path_parent		FILE_PARENT	
+node	body	0			row	1
+node	body	1	when		active	SpaceNodeEditor.node_tree
+node	body	2	when SpaceNodeEditor.tree_type == "CompositorNodeTree" && SpaceNodeEditor.node_tree_sub_type == "SCENE"		property	property.show_backdrop	SpaceNodeEditor.show_backdrop	Backdrop	toggle	0	
+node	body	1			row	1
+node	body	2	when		active	SpaceNodeEditor.show_backdrop
+node	body	3	when		active	SpaceNodeEditor.node_tree
+node	body	4	when SpaceNodeEditor.tree_type == "CompositorNodeTree" && SpaceNodeEditor.node_tree_sub_type == "SCENE"		property	property.backdrop_channels	SpaceNodeEditor.backdrop_channels		choice	Color	
+node	body	0			row	1
+node	body	1	when		active	SpaceNodeEditor.node_tree
+node	body	2	when SpaceNodeEditor.tree_type == "CompositorNodeTree" && SpaceNodeEditor.node_tree_sub_type == "SCENE"		property	property.show_gizmo	SpaceNodeEditor.show_gizmo		toggle	1		GIZMO
+node	body	1			row	1
+node	body	2	when		active	SpaceNodeEditor.show_gizmo && UILayout.active
+node	body	3	when		active	SpaceNodeEditor.node_tree
+node	body	4	when SpaceNodeEditor.tree_type == "CompositorNodeTree" && SpaceNodeEditor.node_tree_sub_type == "SCENE"		operator	popover.NODE_PT_gizmo_display			
+node	body	0			row	1
+node	body	1	when		active	SpaceNodeEditor.node_tree
+node	body	2	when		property	property.use_snap_node	ToolSettings.use_snap_node		toggle	0	
+node	body	0			row	1
+node	body	1	when		active	SpaceNodeEditor.node_tree
+node	body	2	when		property	property.show_overlays	SpaceNodeOverlay.show_overlays		toggle	1		OVERLAY
+node	body	1			row	1
+node	body	2	when		active	SpaceNodeOverlay.show_overlays && UILayout.active
+node	body	3	when		active	SpaceNodeEditor.node_tree
+node	body	4	when		operator	popover.NODE_PT_overlay			
+panel	bar.outliner.header	OUTLINER_HT_header	OUTLINER_HT_header		0	0		
+node	body	0	when		operator	template.header	Header		
+node	body	0	when		property	property.display_mode	SpaceOutliner.display_mode		choice	Scenes	
+node	body	0			row	1
+node	body	1	when SpaceOutliner.display_mode == "DATA_API" && Area.show_menus		contents	OUTLINER_MT_editor_menus
+node	body	0	when SpaceOutliner.display_mode == "DATA_API" && !Area.show_menus		submenu	OUTLINER_MT_editor_menus		COLLAPSEMENU	
+node	body	0	when SpaceOutliner.display_mode == "LIBRARY_OVERRIDES"		property	property.lib_override_view_mode	SpaceOutliner.lib_override_view_mode		choice	Properties	
+node	body	0	when		spacer
+node	body	0			row	1
+node	body	1	when SpaceOutliner.display_mode != "LIBRARY_OVERRIDES" || SpaceOutliner.lib_override_view_mode != "HIERARCHIES"		property	property.filter_text	SpaceOutliner.filter_text		text			VIEWZOOM
+node	body	0	when		spacer
+node	body	0			row	1
+node	body	1	when SpaceOutliner.display_mode == "SEQUENCE"		property	property.use_sync_select	SpaceOutliner.use_sync_select		toggle	0		UV_SYNC_SELECT
+node	body	0			row	1
+node	body	1	when SpaceOutliner.display_mode == "SCENES" || SpaceOutliner.display_mode == "VIEW_LAYER" || SpaceOutliner.display_mode == "LIBRARY_OVERRIDES"		operator	popover.OUTLINER_PT_filter			
+node	body	1	when SpaceOutliner.display_mode == "LIBRARIES" || SpaceOutliner.display_mode == "ORPHAN_DATA"		property	property.use_filter_id_type	SpaceOutliner.use_filter_id_type		toggle	0	
+node	body	1			row	1
+node	body	2	when		active	SpaceOutliner.use_filter_id_type
+node	body	3	when SpaceOutliner.display_mode == "LIBRARIES" || SpaceOutliner.display_mode == "ORPHAN_DATA"		property	property.filter_id_type	SpaceOutliner.filter_id_type		choice	Action	
+node	body	0	when SpaceOutliner.display_mode == "VIEW_LAYER"		operator	outliner.collection_new		COLLECTION_NEW	
+node	body	0	when SpaceOutliner.display_mode == "ORPHAN_DATA"		operator	outliner.orphans_purge	Purge		
+node	body	0	when SpaceOutliner.display_mode == "DATA_API"		separator
+node	body	0			row	1
+node	body	1	when SpaceOutliner.display_mode == "DATA_API"		operator	outliner.keyingset_add_selected		ADD	
+node	body	1	when SpaceOutliner.display_mode == "DATA_API"		operator	outliner.keyingset_remove_selected		REMOVE	
+node	body	0			row	0
+node	body	1	when SpaceOutliner.display_mode == "DATA_API" && KeyingSets.active		property	property.active	KeyingSets.active		search		
+node	body	0			row	1
+node	body	1	when SpaceOutliner.display_mode == "DATA_API" && KeyingSets.active		operator	anim.keyframe_insert		KEY_HLT	
+node	body	1	when SpaceOutliner.display_mode == "DATA_API" && KeyingSets.active		operator	anim.keyframe_delete		KEY_DEHLT	
+node	body	0			row	0
+node	body	1	when SpaceOutliner.display_mode == "DATA_API" && !KeyingSets.active		label	No Keying Set Active
+panel	bar.sequence_editor.tool_header	SEQUENCER_HT_tool_header	SEQUENCER_HT_tool_header		0	0		
+node	body	0	when never		label	
+node	body	0	when never		separator
+node	body	0	when !SpaceSequenceEditor.show_region_toolbar		operator	template.icon	Icon		
+node	body	0	when !SpaceSequenceEditor.show_region_toolbar		separator
+node	body	0	when draw_settings		operator	template.active_tool_settings	Active Tool Settings		
+node	body	0			column	0	Drag
+node	body	1			row	0
+node	body	2	when idname_fallback && idname_fallback != idname		operator	popover.TOPBAR_PT_tool_fallback			
+panel	bar.sequence_editor.header	SEQUENCER_HT_header	SEQUENCER_HT_header		0	0		
+node	body	0	when		operator	template.header	Header		
+node	body	0	when		property	property.view_type	SpaceSequenceEditor.view_type		choice	Sequencer	
+node	body	0			row	1
+node	body	1	when Area.show_menus		contents	SEQUENCER_MT_editor_menus
+node	body	0	when !Area.show_menus		submenu	SEQUENCER_MT_editor_menus		COLLAPSEMENU	
+node	body	0	when		spacer
+node	body	0			row	1
+node	body	1	when SpaceSequenceEditor.view_type == "SEQUENCER" || SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW"		operator	template.ID.sequencer_scene	Id		
+node	body	0	when context.sequencer_scene && Scene.tool_settings && ToolSettings.sequencer_tool_settings && SpaceSequenceEditor.view_type == "PREVIEW"		property	property.pivot_point	SequencerToolSettings.pivot_point		choice	Bounding Box Center	
+node	body	0			row	1
+node	body	1	when context.sequencer_scene && Scene.tool_settings && ToolSettings.sequencer_tool_settings && SpaceSequenceEditor.view_type == "SEQUENCER" || context.sequencer_scene && Scene.tool_settings && ToolSettings.sequencer_tool_settings && SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW"		property	property.overlap_mode	SequencerToolSettings.overlap_mode		choice	Expand	
+node	body	0			row	1
+node	body	1	when context.sequencer_scene && Scene.tool_settings		property	property.use_snap_sequencer	ToolSettings.use_snap_sequencer		toggle	1	
+node	body	1			row	1
+node	body	2	when context.sequencer_scene && Scene.tool_settings		operator	popover.SEQUENCER_PT_snapping			
+node	body	0	when		spacer
+node	body	0	when SpaceSequenceEditor.view_type == "PREVIEW" || SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW"		property	property.display_mode	SpaceSequenceEditor.display_mode		choice	Image Preview	
+node	body	0	when SpaceSequenceEditor.view_type == "PREVIEW" || SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW"		property	property.preview_channels	SpaceSequenceEditor.preview_channels		choice	Color	
+node	body	0			row	1
+node	body	1	when SpaceSequenceEditor.view_type == "PREVIEW" || SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW"		property	property.show_gizmo	SpaceSequenceEditor.show_gizmo		toggle	1		GIZMO
+node	body	1			row	1
+node	body	2	when		active	SpaceSequenceEditor.show_gizmo
+node	body	3	when SpaceSequenceEditor.view_type == "PREVIEW" || SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW"		operator	popover.SEQUENCER_PT_gizmo_display			
+node	body	0			row	1
+node	body	1	when		property	property.show_overlays	SpaceSequenceEditor.show_overlays		toggle	0		OVERLAY
+node	body	1			row	1
+node	body	2	when		active	SpaceSequenceEditor.show_overlays
+node	body	3	when		operator	popover.SEQUENCER_PT_overlay			
+panel	bar.sequence_editor.footer	SEQUENCER_HT_playback_controls	SEQUENCER_HT_playback_controls		0	0		
+node	body	0	when Space.type != "SEQUENCE_EDITOR" && context.scene || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		operator	popover.TIME_PT_playback	Playback		
+node	body	0	when Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.tool_settings && Space.type != "DOPESHEET_EDITOR" || Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.tool_settings && SpaceSequenceEditor.mode != "TIMELINE" || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.tool_settings || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.tool_settings && SpaceSequenceEditor.mode != "TIMELINE"		operator	popover.TIME_PT_keyframing_settings			
+node	body	0	when Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		property	property.use_scene_time_sync	WorkSpace.use_scene_time_sync	Sync Scene Time	toggle	0	
+node	body	0	when Space.type != "SEQUENCE_EDITOR" && context.scene || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		spacer
+node	body	0			row	1
+node	body	1	when Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.tool_settings || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.tool_settings		property	property.use_keyframe_insert_auto	ToolSettings.use_keyframe_insert_auto		toggle	1	
+node	body	1			row	1
+node	body	2	when		active	ToolSettings.use_keyframe_insert_auto
+node	body	3	when Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.tool_settings || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.tool_settings		operator	popover.TIME_PT_auto_keyframing			
+node	body	0			row	1
+node	body	1	when Space.type != "SEQUENCE_EDITOR" && context.scene || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		operator	screen.frame_jump		REW	
+node	body	1	when Space.type != "SEQUENCE_EDITOR" && context.scene || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		operator	screen.keyframe_jump		PREV_KEYFRAME	
+node	body	1	when		scale	2
+node	body	2	when Space.type != "SEQUENCE_EDITOR" && context.scene && !Screen.is_animation_playing && Scene.sync_mode == "AUDIO_SYNC" && PreferencesSystem.audio_device == "JACK" || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && !Screen.is_animation_playing && Scene.sync_mode == "AUDIO_SYNC" && PreferencesSystem.audio_device == "JACK"		operator	screen.animation_play		PLAY	
+node	body	1	when Space.type != "SEQUENCE_EDITOR" && context.scene && !Screen.is_animation_playing && Scene.sync_mode != "AUDIO_SYNC" || Space.type != "SEQUENCE_EDITOR" && context.scene && !Screen.is_animation_playing && PreferencesSystem.audio_device != "JACK" || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && !Screen.is_animation_playing && Scene.sync_mode != "AUDIO_SYNC" || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && !Screen.is_animation_playing && PreferencesSystem.audio_device != "JACK"		operator	screen.animation_play		PLAY_REVERSE	
+node	body	1	when Space.type != "SEQUENCE_EDITOR" && context.scene && !Screen.is_animation_playing && Scene.sync_mode != "AUDIO_SYNC" || Space.type != "SEQUENCE_EDITOR" && context.scene && !Screen.is_animation_playing && PreferencesSystem.audio_device != "JACK" || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && !Screen.is_animation_playing && Scene.sync_mode != "AUDIO_SYNC" || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && !Screen.is_animation_playing && PreferencesSystem.audio_device != "JACK"		operator	screen.animation_play		PLAY	
+node	body	1	when		scale	2
+node	body	2	when Space.type != "SEQUENCE_EDITOR" && context.scene && Screen.is_animation_playing || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Screen.is_animation_playing		operator	screen.animation_pause		PAUSE	
+node	body	1	when Space.type != "SEQUENCE_EDITOR" && context.scene || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		operator	screen.keyframe_jump		NEXT_KEYFRAME	
+node	body	1	when Space.type != "SEQUENCE_EDITOR" && context.scene || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		operator	screen.frame_jump		FF	
+node	body	0			row	1
+node	body	1	when Space.type != "SEQUENCE_EDITOR" && context.scene || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		operator	screen.time_jump		FRAME_PREV	
+node	body	1	when Space.type != "SEQUENCE_EDITOR" && context.scene || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		operator	screen.time_jump		FRAME_NEXT	
+node	body	1	when Space.type != "SEQUENCE_EDITOR" && context.scene || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		operator	popover.TIME_PT_jump			
+node	body	0			row	1
+node	body	1	when Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.tool_settings || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.tool_settings		property	property.use_snap_playhead	ToolSettings.use_snap_playhead		toggle	0	
+node	body	1			row	1
+node	body	2	when Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.tool_settings || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.tool_settings		operator	popover.TIME_PT_playhead_snapping			
+node	body	0	when Space.type != "SEQUENCE_EDITOR" && context.scene || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		spacer
+node	body	0			row	0
+node	body	1	when		scale	1.15
+node	body	2	when Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.show_subframe || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.show_subframe		property	property.frame_float	Scene.frame_float		number	0.000	
+node	body	1	when		scale	0.95
+node	body	2	when Space.type != "SEQUENCE_EDITOR" && context.scene && !Scene.show_subframe || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && !Scene.show_subframe		property	property.frame_current	Scene.frame_current		number	1	
+node	body	0			row	1
+node	body	1	when Space.type != "SEQUENCE_EDITOR" && context.scene || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		property	property.use_preview_range	Scene.use_preview_range		toggle	0	
+node	body	1			row	1
+node	body	2	when		scale	0.8
+node	body	3	when Space.type != "SEQUENCE_EDITOR" && context.scene && !Scene.use_preview_range || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && !Scene.use_preview_range		property	property.frame_start	Scene.frame_start	Start	number	1	
+node	body	2	when		scale	0.8
+node	body	3	when Space.type != "SEQUENCE_EDITOR" && context.scene && !Scene.use_preview_range || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && !Scene.use_preview_range		property	property.frame_end	Scene.frame_end	End	number	250	
+node	body	2	when		scale	0.8
+node	body	3	when Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.use_preview_range || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.use_preview_range		property	property.frame_preview_start	Scene.frame_preview_start	Start	number	0	
+node	body	2	when		scale	0.8
+node	body	3	when Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.use_preview_range || Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.use_preview_range		property	property.frame_preview_end	Scene.frame_preview_end	End	number	0	
+panel	bar.spreadsheet.header	SPREADSHEET_HT_header	SPREADSHEET_HT_header		0	0		
+node	body	0	when		operator	template.header	Header		
+node	body	0			row	1
+node	body	1	when Area.show_menus		contents	SPREADSHEET_MT_editor_menus
+node	body	0	when !Area.show_menus		submenu	SPREADSHEET_MT_editor_menus		COLLAPSEMENU	
+node	body	0	when		spacer
+node	body	0			row	1
+node	body	1			row	1
+node	body	2	when		property	property.show_only_selected	SpaceSpreadsheet.show_only_selected		toggle	0	
+node	body	1	when		property	property.use_filter	SpaceSpreadsheet.use_filter		toggle	0	
+panel	bar.statusbar.header	STATUSBAR_HT_header	STATUSBAR_HT_header		0	0		
+node	body	0	when		operator	template.input_status	Input Status		
+node	body	0	when		spacer
+node	body	0	when		operator	template.reports_banner	Reports Banner		
+node	body	0	when		operator	template.running_jobs	Running Jobs		
+node	body	0	when		spacer
+node	body	0	when		operator	template.status_info	Status Info		
+panel	bar.text_editor.header	TEXT_HT_header	TEXT_HT_header		0	0		
+node	body	0	when		operator	template.header	Header		
+node	body	0			row	1
+node	body	1	when Area.show_menus		contents	TEXT_MT_editor_menus
+node	body	0	when !Area.show_menus		submenu	TEXT_MT_editor_menus		COLLAPSEMENU	
+node	body	0	when		spacer
+node	body	0			row	1
+node	body	1	when SpaceTextEditor.text && Text.is_modified		operator	text.resolve_conflict		QUESTION	
+node	body	0			row	1
+node	body	1	when		operator	template.ID.text	Id		
+node	body	1	when SpaceTextEditor.text && ID.name ends ".osl" ".oso"		operator	text.update_shader		FILE_REFRESH	
+node	body	0			row	0
+node	body	1	when		active	SpaceTextEditor.is_syntax_highlight_supported
+node	body	2	when SpaceTextEditor.text && ID.name ends not ".osl" ".oso"		operator	text.run_script		PLAY	
+node	body	0	when		spacer
+node	body	0			row	1
+node	body	1	when		property	property.show_line_numbers	SpaceTextEditor.show_line_numbers		toggle	0	
+node	body	1	when		property	property.show_word_wrap	SpaceTextEditor.show_word_wrap		toggle	0	
+node	body	1			row	1
+node	body	2	when		active	SpaceTextEditor.is_syntax_highlight_supported
+node	body	3	when		property	property.show_syntax_highlight	SpaceTextEditor.show_syntax_highlight		toggle	0	
+panel	bar.text_editor.footer	TEXT_HT_footer	TEXT_HT_footer		0	0		
+node	body	0			row	0
+node	body	1	when SpaceTextEditor.text && Text.filepath && Text.is_dirty		label	
+node	body	1	when SpaceTextEditor.text && Text.filepath && !Text.is_dirty		label	
+node	body	1	when SpaceTextEditor.text && !Text.filepath		label	
+panel	bar.topbar.header	TOPBAR_HT_upper_bar	TOPBAR_HT_upper_bar		0	0		
+node	body	0	when Region.alignment == "RIGHT" && !Screen.show_statusbar		operator	template.reports_banner	Reports Banner		
+node	body	0	when Region.alignment == "RIGHT" && !Screen.show_statusbar		operator	template.running_jobs	Running Jobs		
+node	body	0	when Region.alignment == "RIGHT"		operator	template.ID.scene	Id		
+node	body	0			row	1
+node	body	1	when Region.alignment == "RIGHT"		operator	template.search	Search		
+node	body	0			row	1
+node	body	1	when Region.alignment != "RIGHT" && Area.show_menus		contents	TOPBAR_MT_editor_menus
+node	body	0	when Region.alignment != "RIGHT" && !Area.show_menus		submenu	TOPBAR_MT_editor_menus		COLLAPSEMENU	
+node	body	0	when Region.alignment != "RIGHT"		separator
+node	body	0	when Region.alignment != "RIGHT" && !Screen.show_fullscreen		operator	template.ID_tabs	Id Tabs		
+node	body	0	when Region.alignment != "RIGHT" && Screen.show_fullscreen		operator	screen.back_to_previous	Back to Previous	SCREEN_BACK	
+panel	bar.preferences.header	USERPREF_HT_header	USERPREF_HT_header		0	0		
+node	body	0	when		operator	template.header	Header		
+node	body	0			row	1
+node	body	1	when Area.show_menus		contents	USERPREF_MT_editor_menus
+node	body	0	when !Area.show_menus		submenu	USERPREF_MT_editor_menus		COLLAPSEMENU	
+node	body	0	when		spacer
+node	body	0	when !Preferences.use_preferences_save || app.use_userpref_skip_save_on_exit		operator	wm.save_userpref	Save Preferences		
+panel	bar.view_3d.menus	VIEW3D_MT_editor_menus	VIEW3D_MT_editor_menus		0	0		
+node	body	0	when		submenu	VIEW3D_MT_view	View		
+node	body	0	when context.mode == "PAINT_WEIGHT" && ID.use_paint_mask || context.mode == "PAINT_VERTEX" && ID.use_paint_mask || context.mode == "PAINT_TEXTURE" && ID.use_paint_mask		submenu	VIEW3D_MT_select_paint_mask	Select		
+node	body	0	when context.mode == "PAINT_WEIGHT" && !ID.use_paint_mask && ID.use_paint_mask_vertex || context.mode == "PAINT_VERTEX" && !ID.use_paint_mask && ID.use_paint_mask_vertex		submenu	VIEW3D_MT_select_paint_mask_vertex	Select		
+node	body	0	when context.mode == "OBJECT"		submenu	VIEW3D_MT_add	Add		
+node	body	0	when context.mode == "EDIT_MESH"		submenu	VIEW3D_MT_mesh_add	Add		
+node	body	0	when context.mode == "EDIT_CURVE"		submenu	VIEW3D_MT_curve_add	Add		
+node	body	0	when context.mode == "EDIT_CURVES"		submenu	VIEW3D_MT_edit_curves_add	Add		
+node	body	0	when context.mode == "EDIT_SURFACE"		submenu	VIEW3D_MT_surface_add	Add		
+node	body	0	when context.mode == "EDIT_METABALL"		submenu	VIEW3D_MT_metaball_add	Add		
+node	body	0	when context.mode == "EDIT_ARMATURE"		submenu	TOPBAR_MT_edit_armature_add	Add		
+node	body	0	when context.edit_object && context.mode == "EDIT_MESH"		submenu	VIEW3D_MT_edit_mesh_vertices	Vertex		
+node	body	0	when context.edit_object && context.mode == "EDIT_MESH"		submenu	VIEW3D_MT_edit_mesh_edges	Edge		
+node	body	0	when context.edit_object && context.mode == "EDIT_MESH"		submenu	VIEW3D_MT_edit_mesh_faces	Face		
+node	body	0	when context.edit_object && context.mode == "EDIT_MESH"		submenu	VIEW3D_MT_uv_map	UV		
+node	body	0	when context.edit_object && context.mode == "EDIT_MESH"		operator	template.node_operator_asset_root_items	Node Operator Asset Root Items		
+node	body	0	when context.edit_object && context.mode == "EDIT_CURVE" || context.edit_object && context.mode == "EDIT_SURFACE"		submenu	VIEW3D_MT_edit_curve_ctrlpoints	Control Points		
+node	body	0	when context.edit_object && context.mode == "EDIT_CURVE" || context.edit_object && context.mode == "EDIT_SURFACE"		submenu	VIEW3D_MT_edit_curve_segments	Segments		
+node	body	0	when context.edit_object && context.mode == "EDIT_POINTCLOUD"		operator	template.node_operator_asset_root_items	Node Operator Asset Root Items		
+node	body	0	when context.edit_object && context.mode == "EDIT_CURVES"		submenu	VIEW3D_MT_edit_curves_control_points	Control Points		
+node	body	0	when context.edit_object && context.mode == "EDIT_CURVES"		submenu	VIEW3D_MT_edit_curves_segments	Segments		
+node	body	0	when context.edit_object && context.mode == "EDIT_CURVES"		operator	template.node_operator_asset_root_items	Node Operator Asset Root Items		
+node	body	0	when context.edit_object && context.mode == "EDIT_GREASE_PENCIL"		submenu	VIEW3D_MT_edit_greasepencil_point	Point		
+node	body	0	when context.edit_object && context.mode == "EDIT_GREASE_PENCIL"		submenu	VIEW3D_MT_edit_greasepencil_stroke	Stroke		
+node	body	0	when context.edit_object && context.mode == "EDIT_GREASE_PENCIL"		operator	template.node_operator_asset_root_items	Node Operator Asset Root Items		
+node	body	0	when !context.edit_object && context.active_object && context.mode == "SCULPT"		submenu	VIEW3D_MT_mask	Mask		
+node	body	0	when !context.edit_object && context.active_object && context.mode == "SCULPT"		submenu	VIEW3D_MT_face_sets	Face Sets		
+node	body	0	when !context.edit_object && context.active_object && context.mode == "SCULPT"		operator	template.node_operator_asset_root_items	Node Operator Asset Root Items		
+node	body	0	when !context.edit_object && context.active_object && context.mode == "SCULPT_CURVES"		submenu	VIEW3D_MT_select_sculpt_curves	Select		
+node	body	0	when !context.edit_object && context.active_object && context.mode == "SCULPT_CURVES"		submenu	VIEW3D_MT_sculpt_curves	Curves		
+node	body	0	when !context.edit_object && context.active_object && context.mode == "SCULPT_CURVES"		operator	template.node_operator_asset_root_items	Node Operator Asset Root Items		
+node	body	0	when !context.edit_object && context.active_object && context.mode == "VERTEX_GREASE_PENCIL"		submenu	VIEW3D_MT_select_edit_grease_pencil	Select		
+node	body	0	when !context.edit_object && context.active_object && context.mode == "VERTEX_GREASE_PENCIL"		submenu	VIEW3D_MT_paint_vertex_grease_pencil	Paint		
+node	body	0	when !context.edit_object && context.active_object && context.mode == "VERTEX_GREASE_PENCIL"		operator	template.node_operator_asset_root_items	Node Operator Asset Root Items		
+node	body	0	when !context.edit_object && context.active_object && context.mode == "SCULPT_GREASE_PENCIL" && ToolSettings.use_gpencil_select_mask_point || !context.edit_object && context.active_object && context.mode == "SCULPT_GREASE_PENCIL" && ToolSettings.use_gpencil_select_mask_stroke || !context.edit_object && context.active_object && context.mode == "SCULPT_GREASE_PENCIL" && ToolSettings.use_gpencil_select_mask_segment		submenu	VIEW3D_MT_select_edit_grease_pencil	Select		
+node	body	0	when !context.edit_object && context.active_object && context.mode == "SCULPT_GREASE_PENCIL"		operator	template.node_operator_asset_root_items	Node Operator Asset Root Items		
+node	body	0	when !context.edit_object && context.active_object && context.mode != "SCULPT" && context.mode != "SCULPT_CURVES" && context.mode != "VERTEX_GREASE_PENCIL" && context.mode != "SCULPT_GREASE_PENCIL"		operator	template.node_operator_asset_root_items	Node Operator Asset Root Items		
+node	body	0	when !context.edit_object && !context.active_object		submenu	VIEW3D_MT_object	Object		
+node	body	0	when !context.edit_object && !context.active_object		operator	template.node_operator_asset_root_items	Node Operator Asset Root Items		
+panel	bar.clip_editor.menus	CLIP_MT_tracking_editor_menus	CLIP_MT_tracking_editor_menus		0	0		
+node	body	0	when		submenu	CLIP_MT_view	View		
+node	body	0	when Space.view == "CLIP" && Space.clip		submenu	CLIP_MT_select	Select		
+node	body	0	when Space.view == "CLIP" && Space.clip		submenu	CLIP_MT_clip	Clip		
+node	body	0	when Space.view == "CLIP" && Space.clip		submenu	CLIP_MT_track	Track		
+node	body	0	when Space.view == "CLIP" && Space.clip		submenu	CLIP_MT_reconstruction	Reconstruction		
+node	body	0	when Space.view == "CLIP" && !Space.clip		submenu	CLIP_MT_clip	Clip		
+node	body	0	when Space.view == "GRAPH"		submenu	CLIP_MT_select_graph	Select		
+panel	bar.clip_editor.menus	CLIP_MT_masking_editor_menus	CLIP_MT_masking_editor_menus		0	0		
+node	body	0	when		submenu	CLIP_MT_view	View		
+node	body	0	when Space.clip		submenu	MASK_MT_select	Select		
+node	body	0	when Space.clip		submenu	CLIP_MT_clip	Clip		
+node	body	0	when Space.clip		submenu	MASK_MT_add	Add		
+node	body	0	when Space.clip		submenu	MASK_MT_mask	Mask		
+node	body	0	when !Space.clip		submenu	CLIP_MT_clip	Clip		
+panel	bar.console.menus	CONSOLE_MT_editor_menus	CONSOLE_MT_editor_menus		0	0		
+node	body	0	when		submenu	CONSOLE_MT_view	View		
+node	body	0	when		submenu	CONSOLE_MT_console	Console		
+panel	bar.dopesheet_editor.menus	DOPESHEET_MT_editor_menus	DOPESHEET_MT_editor_menus		0	0		
+node	body	0	when Space.mode == "TIMELINE"		submenu	TIME_MT_view	View		
+node	body	0	when Space.mode == "TIMELINE" && Space.show_markers		submenu	DOPESHEET_MT_marker	Marker		
+node	body	0	when Space.mode != "TIMELINE"		submenu	DOPESHEET_MT_view	View		
+node	body	0	when Space.mode != "TIMELINE"		submenu	DOPESHEET_MT_select	Select		
+node	body	0	when Space.mode != "TIMELINE" && Space.show_markers		submenu	DOPESHEET_MT_marker	Marker		
+node	body	0	when Space.mode == "DOPESHEET" || Space.mode == "ACTION" && context.active_action		submenu	DOPESHEET_MT_channel	Channel		
+node	body	0	when Space.mode == "GPENCIL" || !context.active_action && Space.mode == "GPENCIL"		submenu	DOPESHEET_MT_gpencil_channel	Channel		
+node	body	0	when Space.mode != "TIMELINE"		submenu	DOPESHEET_MT_key	Key		
+node	body	0	when Space.mode == "ACTION" && context.active_action || Space.mode == "SHAPEKEY" && context.active_action		submenu	DOPESHEET_MT_action	Action		
+panel	bar.file_browser.menus	ASSETBROWSER_MT_editor_menus	ASSETBROWSER_MT_editor_menus		0	0		
+node	body	0	when		submenu	ASSETBROWSER_MT_view	View		
+node	body	0	when		submenu	ASSETBROWSER_MT_select	Select		
+node	body	0	when		submenu	ASSETBROWSER_MT_library	Library		
+node	body	0	when		submenu	ASSETBROWSER_MT_catalog	Catalog		
+panel	bar.file_browser.menus	FILEBROWSER_MT_editor_menus	FILEBROWSER_MT_editor_menus		0	0		
+node	body	0	when		submenu	FILEBROWSER_MT_view	View		
+node	body	0	when		submenu	FILEBROWSER_MT_select	Select		
+panel	bar.graph_editor.menus	GRAPH_MT_editor_menus	GRAPH_MT_editor_menus		0	0		
+node	body	0	when		submenu	GRAPH_MT_view	View		
+node	body	0	when		submenu	GRAPH_MT_select	Select		
+node	body	0	when Space.mode != "DRIVERS" && Space.show_markers		submenu	GRAPH_MT_marker	Marker		
+node	body	0	when		submenu	GRAPH_MT_channel	Channel		
+node	body	0	when		submenu	GRAPH_MT_key	Key		
+panel	bar.image_editor.menus	IMAGE_MT_editor_menus	IMAGE_MT_editor_menus		0	0		
+node	body	0	when		submenu	IMAGE_MT_view	View		
+node	body	0	when Space.show_uvedit		submenu	IMAGE_MT_select	Select		
+node	body	0	when Space.show_maskedit		submenu	MASK_MT_select	Select		
+node	body	0	when Space.image && image.is_dirty		submenu	IMAGE_MT_image	* Image		
+node	body	0	when !Space.image || !image.is_dirty		submenu	IMAGE_MT_image	Image		
+node	body	0	when Space.show_uvedit		submenu	IMAGE_MT_uvs	UV		
+node	body	0	when Space.show_maskedit		submenu	MASK_MT_add	Add		
+node	body	0	when Space.show_maskedit		submenu	MASK_MT_mask	Mask		
+panel	bar.info.menus	INFO_MT_editor_menus	INFO_MT_editor_menus		0	0		
+node	body	0	when		submenu	INFO_MT_view	View		
+node	body	0	when		submenu	INFO_MT_info	Info		
+panel	bar.nla_editor.menus	NLA_MT_editor_menus	NLA_MT_editor_menus		0	0		
+node	body	0	when		submenu	NLA_MT_view	View		
+node	body	0	when		submenu	NLA_MT_select	Select		
+node	body	0	when Space.show_markers		submenu	NLA_MT_marker	Marker		
+node	body	0	when		submenu	NLA_MT_add	Add		
+node	body	0	when		submenu	NLA_MT_tracks	Track		
+node	body	0	when		submenu	NLA_MT_strips	Strip		
+panel	bar.node_editor.menus	NODE_MT_editor_menus	NODE_MT_editor_menus		0	0		
+node	body	0	when		submenu	NODE_MT_view	View		
+node	body	0	when		submenu	NODE_MT_select	Select		
+node	body	0	when		submenu	NODE_MT_add	Add		
+node	body	0	when		submenu	NODE_MT_node	Node		
+panel	bar.outliner.menus	OUTLINER_MT_editor_menus	OUTLINER_MT_editor_menus		0	0		
+node	body	0	when Space.display_mode == "DATA_API"		submenu	OUTLINER_MT_edit_datablocks	Edit		
+panel	bar.sequence_editor.menus	SEQUENCER_MT_editor_menus	SEQUENCER_MT_editor_menus		0	0		
+node	body	0	when		submenu	SEQUENCER_MT_view	View		
+node	body	0	when		submenu	SEQUENCER_MT_select	Select		
+node	body	0	when Space.view_type == "SEQUENCER" && context.sequencer_scene && Space.show_markers || Space.view_type == "SEQUENCER_PREVIEW" && context.sequencer_scene && Space.show_markers		submenu	SEQUENCER_MT_marker	Marker		
+node	body	0	when Space.view_type == "SEQUENCER" && context.sequencer_scene || Space.view_type == "SEQUENCER_PREVIEW" && context.sequencer_scene		submenu	SEQUENCER_MT_add	Add		
+node	body	0	when		submenu	SEQUENCER_MT_strip	Strip		
+node	body	0	when Space.view_type == "SEQUENCER" || Space.view_type == "PREVIEW"		submenu	SEQUENCER_MT_image	Image		
+panel	bar.spreadsheet.menus	SPREADSHEET_MT_editor_menus	SPREADSHEET_MT_editor_menus		0	0		
+node	body	0	when		submenu	SPREADSHEET_MT_view	View		
+panel	bar.text_editor.menus	TEXT_MT_editor_menus	TEXT_MT_editor_menus		0	0		
+node	body	0	when		submenu	TEXT_MT_view	View		
+node	body	0	when		submenu	TEXT_MT_text	Text		
+node	body	0	when Space.text		submenu	TEXT_MT_edit	Edit		
+node	body	0	when Space.text		submenu	TEXT_MT_select	Select		
+node	body	0	when Space.text		submenu	TEXT_MT_format	Format		
+node	body	0	when		submenu	TEXT_MT_templates	Templates		
+panel	bar.topbar.menus	TOPBAR_MT_editor_menus	TOPBAR_MT_editor_menus		0	0		
+node	body	0	when Area.show_menus		submenu	TOPBAR_MT_blender		BLENDER	
+node	body	0	when !Area.show_menus		submenu	TOPBAR_MT_blender	Blender		
+node	body	0	when		submenu	TOPBAR_MT_file	File		
+node	body	0	when		submenu	TOPBAR_MT_edit	Edit		
+node	body	0	when		submenu	TOPBAR_MT_render	Render		
+node	body	0	when		submenu	TOPBAR_MT_window	Window		
+node	body	0	when		submenu	TOPBAR_MT_help	Help		
+panel	bar.preferences.menus	USERPREF_MT_editor_menus	USERPREF_MT_editor_menus		0	0		
+node	body	0	when		submenu	USERPREF_MT_view	View		
+node	body	0	when		submenu	USERPREF_MT_save_load	Preferences		

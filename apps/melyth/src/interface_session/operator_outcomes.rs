@@ -1,0 +1,120 @@
+use super::*;
+use melyth_actions::operator_names::help_links::HelpPage;
+use melyth_actions::operator_names::help_links::property_guide_url;
+use melyth_hosting::ffi_screen::melyth_screen_app_operators::record_bug_draft;
+use melyth_hosting::ffi_screen::melyth_screen_app_operators::{app_operator_outcome, entered_workspace};
+use melyth_hosting::interface_orchestrator::pointer_picks::drives_paint_stroke;
+use melyth_interface::screen::melyth_screen_commands::show_workspace_from_bar;
+use melyth_interface::screen::melyth_screen_operator::OperatorEventOutcome;
+use melyth_screen_values::workspace::workspace_shelf::WorkspaceShelf;
+
+impl InterfaceSession {
+    pub(crate) fn open_help_page(&mut self, page: HelpPage, url: &str) -> bool {
+        if page == HelpPage::ReportBug {
+            record_bug_draft(&self.melyth, &mut self.entry);
+            self.areas_asked = true;
+        }
+
+        crate::host_menu_choices::open_help_url(url)
+    }
+
+    pub fn run_operator(&mut self, operation: &PressedOperation) -> bool {
+        self.run_operator_at(operation, None)
+    }
+
+    pub fn run_operator_at(&mut self, operation: &PressedOperation, place: Option<PointerPlace>) -> bool {
+        self.operator_outcome_at(operation, place).taken()
+    }
+
+    pub fn operator_outcome_at(
+        &mut self,
+        operation: &PressedOperation,
+        place: Option<PointerPlace>,
+    ) -> OperatorEventOutcome {
+        self.areas_asked = true;
+
+        if RegionGesture::names_region_operation(operation) {
+            self.waiting_region_operation = Some(operation.clone());
+
+            return OperatorEventOutcome::Finished;
+        }
+
+        if let Some(changed) = self.ran_screen_operation(operation, self.entry.screen.hovered_area()) {
+            return OperatorEventOutcome::finished_when(changed);
+        }
+
+        if let PressedOperation::PropertyManual { path } = operation {
+            let url = property_guide_url(path);
+            let opened = crate::host_menu_choices::open_help_url(&url);
+
+            return OperatorEventOutcome::finished_when(opened);
+        }
+
+        if operation.operator() == Some(OperatorId::WM_SPLASH) {
+            return OperatorEventOutcome::finished_when(self.open_splash());
+        }
+
+        if let Some(editor) = panel_operator_editor(operation) {
+            self.ask_for_panel(editor);
+
+            return OperatorEventOutcome::Finished;
+        }
+
+        let Some(run) = ran_operator_in_screen(&mut self.melyth, &mut self.entry, operation) else {
+            return OperatorEventOutcome::Unrouted;
+        };
+
+        self.open_requested_popups();
+
+        if !run.left_to_app {
+            return OperatorEventOutcome::Finished;
+        }
+
+        let outcome = app_operator_outcome(&mut self.melyth, operation, place);
+
+        if outcome.ran() {
+            self.entry.hosts.record_operator(&operation.control_id());
+            if operation.operator().is_some_and(drives_paint_stroke)
+                && let Some(place) = place
+            {
+                self.sculpt_stroke = Some(place.view);
+            }
+
+            if matches!(operation, PressedOperation::Workspace(_)) {
+                self.followed_entered_workspace();
+            }
+
+            self.refreshed_areas();
+        }
+
+        outcome
+    }
+
+    fn followed_entered_workspace(&mut self) -> bool {
+        let Some(entered) = entered_workspace(&self.melyth) else { return false };
+
+        if self.entry.screen.shown_workspace() == Some(entered.as_str()) {
+            return false;
+        }
+
+        if !self.entry.screen.knows_workspace(&entered) {
+            let Some(source) = WorkspaceShelf::copied_from(&entered) else { return false };
+
+            let shown_tree = self
+                .entry
+                .screen
+                .shown_screen()
+                .filter(|_| self.entry.screen.shown_workspace() == Some(source))
+                .map(|screen| screen.tree().clone());
+            let Some((known_tree, uses_inspector)) = self.known_workspaces.get(source).cloned() else { return false };
+
+            self.adopt_workspace(&entered, shown_tree.unwrap_or(known_tree), uses_inspector);
+        }
+
+        let Some(shown) = show_workspace_from_bar(&mut self.entry, &entered) else { return false };
+
+        self.show_opening_mode(&shown);
+
+        true
+    }
+}

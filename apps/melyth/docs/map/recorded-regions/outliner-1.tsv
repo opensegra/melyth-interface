@@ -1,0 +1,4 @@
+editor	region	panel	label	state	path
+outliner	header.outliner.filter	OUTLINER_PT_filter	Options	table	crates/interface/data/interface/panels/panels_header.tsv
+outliner	header.outliner.filter	OUTLINER_PT_options_search	Search	table	crates/interface/data/interface/panels/panels_header.tsv
+outliner	header.outliner.filter	OUTLINER_PT_options_filter	Filter	table	crates/interface/data/interface/panels/panels_header.tsv

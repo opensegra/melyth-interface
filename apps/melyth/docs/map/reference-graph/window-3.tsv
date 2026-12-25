@@ -1,0 +1,991 @@
+layer	from	edge	to	where
+widget	menu:MASK_MT_mask	places-operator	operator:mask.delete	blender/scripts/startup/bl_ui/properties_mask_common.py:372
+widget	menu:MASK_MT_mask	places-operator	operator:mask.feather_weight_clear	blender/scripts/startup/bl_ui/properties_mask_common.py:351
+widget	menu:MASK_MT_mask	places-operator	operator:mask.handle_type_set	blender/scripts/startup/bl_ui/properties_mask_common.py:355
+widget	menu:MASK_MT_mask	places-operator	operator:mask.normals_make_consistent	blender/scripts/startup/bl_ui/properties_mask_common.py:356
+widget	menu:MASK_MT_mask	places-operator	operator:mask.parent_clear	blender/scripts/startup/bl_ui/properties_mask_common.py:364
+widget	menu:MASK_MT_mask	places-operator	operator:mask.parent_set	blender/scripts/startup/bl_ui/properties_mask_common.py:365
+widget	menu:MASK_MT_mask	places-operator	operator:mask.paste_splines	blender/scripts/startup/bl_ui/properties_mask_common.py:361
+widget	menu:MASK_MT_mask	places-operator	operator:mask.switch_direction	blender/scripts/startup/bl_ui/properties_mask_common.py:357
+widget	menu:MASK_MT_move_to_layer	places-operator	operator:mask.move_to_layer	blender/scripts/startup/bl_ui/properties_mask_common.py:396
+widget	menu:MASK_MT_move_to_layer	places-operator	operator:mask.move_to_layer	blender/scripts/startup/bl_ui/properties_mask_common.py:405
+widget	menu:MASK_MT_select	places-operator	operator:mask.select_all	blender/scripts/startup/bl_ui/properties_mask_common.py:456
+widget	menu:MASK_MT_select	places-operator	operator:mask.select_all	blender/scripts/startup/bl_ui/properties_mask_common.py:457
+widget	menu:MASK_MT_select	places-operator	operator:mask.select_all	blender/scripts/startup/bl_ui/properties_mask_common.py:458
+widget	menu:MASK_MT_select	places-operator	operator:mask.select_box	blender/scripts/startup/bl_ui/properties_mask_common.py:462
+widget	menu:MASK_MT_select	places-operator	operator:mask.select_circle	blender/scripts/startup/bl_ui/properties_mask_common.py:463
+widget	menu:MASK_MT_select	places-operator	operator:mask.select_lasso	blender/scripts/startup/bl_ui/properties_mask_common.py:464
+widget	menu:MASK_MT_select	places-operator	operator:mask.select_less	blender/scripts/startup/bl_ui/properties_mask_common.py:469
+widget	menu:MASK_MT_select	places-operator	operator:mask.select_linked	blender/scripts/startup/bl_ui/properties_mask_common.py:473
+widget	menu:MASK_MT_select	places-operator	operator:mask.select_more	blender/scripts/startup/bl_ui/properties_mask_common.py:468
+widget	menu:MASK_MT_transform	places-operator	operator:transform.push_pull	blender/scripts/startup/bl_ui/properties_mask_common.py:432
+widget	menu:MASK_MT_transform	places-operator	operator:transform.resize	blender/scripts/startup/bl_ui/properties_mask_common.py:427
+widget	menu:MASK_MT_transform	places-operator	operator:transform.rotate	blender/scripts/startup/bl_ui/properties_mask_common.py:426
+widget	menu:MASK_MT_transform	places-operator	operator:transform.shear	blender/scripts/startup/bl_ui/properties_mask_common.py:431
+widget	menu:MASK_MT_transform	places-operator	operator:transform.tosphere	blender/scripts/startup/bl_ui/properties_mask_common.py:430
+widget	menu:MASK_MT_transform	places-operator	operator:transform.transform	blender/scripts/startup/bl_ui/properties_mask_common.py:435
+widget	menu:MASK_MT_transform	places-operator	operator:transform.translate	blender/scripts/startup/bl_ui/properties_mask_common.py:425
+widget	menu:MASK_MT_visibility	places-operator	operator:mask.hide_view_clear	blender/scripts/startup/bl_ui/properties_mask_common.py:414
+widget	menu:MASK_MT_visibility	places-operator	operator:mask.hide_view_set	blender/scripts/startup/bl_ui/properties_mask_common.py:415
+widget	menu:MASK_MT_visibility	places-operator	operator:mask.hide_view_set	blender/scripts/startup/bl_ui/properties_mask_common.py:416
+widget	menu:MESH_MT_attribute_context_menu	places-operator	operator:geometry.attribute_convert	blender/scripts/startup/bl_ui/properties_data_mesh.py:120
+widget	menu:MESH_MT_color_attribute_context_menu	places-operator	operator:geometry.color_attribute_convert	blender/scripts/startup/bl_ui/properties_data_mesh.py:111
+widget	menu:MESH_MT_color_attribute_context_menu	places-operator	operator:geometry.color_attribute_duplicate	blender/scripts/startup/bl_ui/properties_data_mesh.py:107
+widget	menu:MESH_MT_shape_key_context_menu	places-operator	operator:object.join_shapes	blender/scripts/startup/bl_ui/properties_data_mesh.py:66
+widget	menu:MESH_MT_shape_key_context_menu	places-operator	operator:object.join_shapes	blender/scripts/startup/bl_ui/properties_data_mesh.py:67
+widget	menu:MESH_MT_shape_key_context_menu	places-operator	operator:object.shape_key_add	blender/scripts/startup/bl_ui/properties_data_mesh.py:62
+widget	menu:MESH_MT_shape_key_context_menu	places-operator	operator:object.shape_key_apply_to_basis	blender/scripts/startup/bl_ui/properties_data_mesh.py:78
+widget	menu:MESH_MT_shape_key_context_menu	places-operator	operator:object.shape_key_copy	blender/scripts/startup/bl_ui/properties_data_mesh.py:63
+widget	menu:MESH_MT_shape_key_context_menu	places-operator	operator:object.shape_key_lock	blender/scripts/startup/bl_ui/properties_data_mesh.py:74
+widget	menu:MESH_MT_shape_key_context_menu	places-operator	operator:object.shape_key_lock	blender/scripts/startup/bl_ui/properties_data_mesh.py:75
+widget	menu:MESH_MT_shape_key_context_menu	places-operator	operator:object.shape_key_make_basis	blender/scripts/startup/bl_ui/properties_data_mesh.py:77
+widget	menu:MESH_MT_shape_key_context_menu	places-operator	operator:object.shape_key_mirror	blender/scripts/startup/bl_ui/properties_data_mesh.py:71
+widget	menu:MESH_MT_shape_key_context_menu	places-operator	operator:object.shape_key_mirror	blender/scripts/startup/bl_ui/properties_data_mesh.py:72
+widget	menu:MESH_MT_shape_key_context_menu	places-operator	operator:object.shape_key_remove	blender/scripts/startup/bl_ui/properties_data_mesh.py:80
+widget	menu:MESH_MT_shape_key_context_menu	places-operator	operator:object.shape_key_remove	blender/scripts/startup/bl_ui/properties_data_mesh.py:83
+widget	menu:MESH_MT_shape_key_context_menu	places-operator	operator:object.shape_key_transfer	blender/scripts/startup/bl_ui/properties_data_mesh.py:64
+widget	menu:MESH_MT_shape_key_context_menu	places-operator	operator:object.update_shapes	blender/scripts/startup/bl_ui/properties_data_mesh.py:68
+widget	menu:MESH_MT_shape_key_context_menu	places-operator	operator:object.update_shapes	blender/scripts/startup/bl_ui/properties_data_mesh.py:69
+widget	menu:MESH_MT_shape_key_tree_context_menu	places-operator	operator:object.shape_key_apply_to_basis	blender/scripts/startup/bl_ui/properties_data_mesh.py:94
+widget	menu:MESH_MT_shape_key_tree_context_menu	places-operator	operator:object.shape_key_copy	blender/scripts/startup/bl_ui/properties_data_mesh.py:95
+widget	menu:MESH_MT_shape_key_tree_context_menu	places-operator	operator:object.shape_key_make_basis	blender/scripts/startup/bl_ui/properties_data_mesh.py:93
+widget	menu:MESH_MT_shape_key_tree_context_menu	places-operator	operator:object.shape_key_move	blender/scripts/startup/bl_ui/properties_data_mesh.py:97
+widget	menu:MESH_MT_shape_key_tree_context_menu	places-operator	operator:object.shape_key_move	blender/scripts/startup/bl_ui/properties_data_mesh.py:98
+widget	menu:MESH_MT_vertex_group_context_menu	places-operator	operator:object.vertex_group_copy	blender/scripts/startup/bl_ui/properties_data_mesh.py:33
+widget	menu:MESH_MT_vertex_group_context_menu	places-operator	operator:object.vertex_group_copy_to_selected	blender/scripts/startup/bl_ui/properties_data_mesh.py:34
+widget	menu:MESH_MT_vertex_group_context_menu	places-operator	operator:object.vertex_group_lock	blender/scripts/startup/bl_ui/properties_data_mesh.py:48
+widget	menu:MESH_MT_vertex_group_context_menu	places-operator	operator:object.vertex_group_lock	blender/scripts/startup/bl_ui/properties_data_mesh.py:50
+widget	menu:MESH_MT_vertex_group_context_menu	places-operator	operator:object.vertex_group_lock	blender/scripts/startup/bl_ui/properties_data_mesh.py:52
+widget	menu:MESH_MT_vertex_group_context_menu	places-operator	operator:object.vertex_group_mirror	blender/scripts/startup/bl_ui/properties_data_mesh.py:36
+widget	menu:MESH_MT_vertex_group_context_menu	places-operator	operator:object.vertex_group_mirror	blender/scripts/startup/bl_ui/properties_data_mesh.py:37
+widget	menu:MESH_MT_vertex_group_context_menu	places-operator	operator:object.vertex_group_remove	blender/scripts/startup/bl_ui/properties_data_mesh.py:45
+widget	menu:MESH_MT_vertex_group_context_menu	places-operator	operator:object.vertex_group_remove	blender/scripts/startup/bl_ui/properties_data_mesh.py:46
+widget	menu:MESH_MT_vertex_group_context_menu	places-operator	operator:object.vertex_group_remove_from	blender/scripts/startup/bl_ui/properties_data_mesh.py:39
+widget	menu:MESH_MT_vertex_group_context_menu	places-operator	operator:object.vertex_group_remove_from	blender/scripts/startup/bl_ui/properties_data_mesh.py:44
+widget	menu:MESH_MT_vertex_group_context_menu	places-operator	operator:object.vertex_group_sort	blender/scripts/startup/bl_ui/properties_data_mesh.py:22
+widget	menu:MESH_MT_vertex_group_context_menu	places-operator	operator:object.vertex_group_sort	blender/scripts/startup/bl_ui/properties_data_mesh.py:27
+widget	menu:NodeMenu	places-menu	menu:cls.pathing_dict[path]	blender/scripts/startup/bl_ui/node_add_menu.py:381
+widget	menu:NodeMenu	places-menu	menu:cls.root_asset_menu	blender/scripts/startup/bl_ui/node_add_menu.py:434
+widget	menu:POINTCLOUD_MT_add_attribute	places-operator	operator:geometry.attribute_add	blender/scripts/startup/bl_ui/properties_data_pointcloud.py:80
+widget	menu:POINTCLOUD_MT_attribute_context_menu	places-operator	operator:geometry.attribute_convert	blender/scripts/startup/bl_ui/properties_data_pointcloud.py:49
+widget	menu:SwapNodeMenu	places-template	template:template_node_asset_menu_items	blender/scripts/startup/bl_ui/node_add_menu.py:468
+widget	menu:UI_MT_button_context_menu	places-menu	menu:WM_MT_button_context	blender/scripts/startup/bl_ui/__init__.py:316
+widget	menu:WM_MT_operator_presets	places-operator	operator:wm.operator_defaults	blender/scripts/startup/bl_operators/presets.py:884
+widget	menu:WM_MT_splash	places-operator	operator:wm.open_mainfile	blender/scripts/startup/bl_operators/wm.py:3494
+widget	menu:WM_MT_splash	places-operator	operator:wm.recover_last_session	blender/scripts/startup/bl_operators/wm.py:3495
+widget	menu:WM_MT_splash	places-operator	operator:wm.search_single_menu	blender/scripts/startup/bl_operators/wm.py:3472
+widget	menu:WM_MT_splash	places-operator	operator:wm.url_open	blender/scripts/startup/bl_operators/wm.py:3479
+widget	menu:WM_MT_splash	places-operator	operator:wm.url_open	blender/scripts/startup/bl_operators/wm.py:3480
+widget	menu:WM_MT_splash	places-operator	operator:wm.url_open	blender/scripts/startup/bl_operators/wm.py:3481
+widget	menu:WM_MT_splash	places-operator	operator:wm.url_open_preset	blender/scripts/startup/bl_operators/wm.py:3478
+widget	menu:WM_MT_splash	places-operator	operator:wm.url_open_preset	blender/scripts/startup/bl_operators/wm.py:3482
+widget	menu:WM_MT_splash	places-operator	operator:wm.url_open_preset	blender/scripts/startup/bl_operators/wm.py:3499
+widget	menu:WM_MT_splash	places-operator	operator:wm.url_open_preset	blender/scripts/startup/bl_operators/wm.py:3500
+widget	menu:WM_MT_splash	places-template	template:template_recent_files	blender/scripts/startup/bl_operators/wm.py:3465
+widget	menu:WM_MT_splash_about	places-operator	operator:wm.url_open	blender/scripts/startup/bl_operators/wm.py:3550
+widget	menu:WM_MT_splash_about	places-operator	operator:wm.url_open	blender/scripts/startup/bl_operators/wm.py:3551
+widget	menu:WM_MT_splash_about	places-operator	operator:wm.url_open_preset	blender/scripts/startup/bl_operators/wm.py:3546
+widget	menu:WM_MT_splash_about	places-operator	operator:wm.url_open_preset	blender/scripts/startup/bl_operators/wm.py:3547
+widget	menu:WM_MT_splash_about	places-operator	operator:wm.url_open_preset	blender/scripts/startup/bl_operators/wm.py:3549
+widget	menu:WM_MT_splash_about	places-operator	operator:wm.url_open_preset	blender/scripts/startup/bl_operators/wm.py:3552
+widget	menu:WM_MT_splash_quick_setup	places-menu	menu:USERPREF_MT_interface_theme_presets	blender/scripts/startup/bl_operators/wm.py:3413
+widget	menu:WM_MT_splash_quick_setup	places-menu	menu:USERPREF_MT_keyconfigs	blender/scripts/startup/bl_operators/wm.py:3425
+widget	menu:WM_MT_splash_quick_setup	places-operator	operator:preferences.copy_prev	blender/scripts/startup/bl_operators/wm.py:3383
+widget	menu:WM_MT_splash_quick_setup	places-operator	operator:wm.save_userpref	blender/scripts/startup/bl_operators/wm.py:3438
+widget	menu:WM_MT_splash_quick_setup	places-operator	operator:wm.save_userpref	blender/scripts/startup/bl_operators/wm.py:3440
+widget	menu:WM_MT_splash_quick_setup	places-property	property:kc_prefs.select_mouse	blender/scripts/startup/bl_operators/wm.py:3428
+widget	menu:WM_MT_splash_quick_setup	places-property	property:kc_prefs.spacebar_action	blender/scripts/startup/bl_operators/wm.py:3431
+widget	menu:WM_MT_splash_quick_setup	places-property	property:prefs.view.language	blender/scripts/startup/bl_operators/wm.py:3406
+widget	menu:WM_MT_toolsystem_submenu	places-operator	operator:wm.tool_set_by_id	blender/scripts/startup/bl_ui/space_toolsystem_common.py:986
+widget	mixin:AnnotationDataPanel	places-operator	operator:gpencil.annotation_active_frame_delete	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:438
+widget	mixin:AnnotationDataPanel	places-operator	operator:gpencil.layer_annotation_add	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:408
+widget	mixin:AnnotationDataPanel	places-operator	operator:gpencil.layer_annotation_move	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:417
+widget	mixin:AnnotationDataPanel	places-operator	operator:gpencil.layer_annotation_move	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:418
+widget	mixin:AnnotationDataPanel	places-operator	operator:gpencil.layer_annotation_remove	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:409
+widget	mixin:AnnotationDataPanel	places-property	property:gpl.annotation_opacity	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:422
+widget	mixin:AnnotationDataPanel	places-property	property:gpl.lock_frame	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:437
+widget	mixin:AnnotationDataPanel	places-property	property:gpl.thickness	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:423
+widget	mixin:AnnotationDataPanel	places-property	property:space.annotation_source	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:376
+widget	mixin:AnnotationDataPanel	places-property	property:space.show_annotation	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:358
+widget	mixin:AnnotationDataPanel	places-property	property:tool_settings.annotation_thickness	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:425
+widget	mixin:AnnotationDataPanel	places-template	template:template_ID	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:386
+widget	mixin:AnnotationDataPanel	places-template	template:template_list	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:400
+widget	mixin:AnnotationDrawingToolsPanel	places-operator	operator:gpencil.annotate	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:39
+widget	mixin:AnnotationDrawingToolsPanel	places-operator	operator:gpencil.annotate	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:41
+widget	mixin:AnnotationDrawingToolsPanel	places-operator	operator:gpencil.annotate	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:44
+widget	mixin:AnnotationDrawingToolsPanel	places-operator	operator:gpencil.annotate	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:45
+widget	mixin:AnnotationDrawingToolsPanel	places-property	property:tool_settings.annotation_stroke_placement_view2d	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:51
+widget	mixin:AnnotationDrawingToolsPanel	places-property	property:tool_settings.annotation_stroke_placement_view2d	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:52
+widget	mixin:AnnotationOnionSkin	places-property	property:gpl.annotation_onion_after_color	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:486
+widget	mixin:AnnotationOnionSkin	places-property	property:gpl.annotation_onion_after_range	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:487
+widget	mixin:AnnotationOnionSkin	places-property	property:gpl.annotation_onion_before_color	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:479
+widget	mixin:AnnotationOnionSkin	places-property	property:gpl.annotation_onion_before_range	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:480
+widget	mixin:AnnotationOnionSkin	places-property	property:gpl.annotation_onion_use_custom_color	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:471
+widget	mixin:AnnotationOnionSkin	places-property	property:gpl.use_annotation_onion_skinning	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:463
+widget	mixin:BoneOptions	places-operator	operator:wm.context_collection_boolean_set	blender/scripts/startup/bl_ui/space_view3d.py:4480
+widget	mixin:BrushAssetShelf	places-menu	menu:VIEW3D_MT_brush_context_menu	blender/scripts/startup/bl_ui/properties_paint_common.py:143
+widget	mixin:BrushAssetShelf	places-template	template:template_asset_shelf_popover	blender/scripts/startup/bl_ui/properties_paint_common.py:198
+widget	mixin:CompositorDenoisePerformanceButtonsPanel	places-property	property:rd.compositor_denoise_device	blender/scripts/startup/bl_ui/properties_render.py:867
+widget	mixin:CompositorDenoisePerformanceButtonsPanel	places-property	property:rd.compositor_denoise_final_quality	blender/scripts/startup/bl_ui/properties_render.py:869
+widget	mixin:CompositorDenoisePerformanceButtonsPanel	places-property	property:rd.compositor_denoise_preview_quality	blender/scripts/startup/bl_ui/properties_render.py:868
+widget	mixin:CompositorPerformanceButtonsPanel	places-property	property:rd.compositor_device	blender/scripts/startup/bl_ui/properties_render.py:849
+widget	mixin:CompositorPerformanceButtonsPanel	places-property	property:rd.compositor_precision	blender/scripts/startup/bl_ui/properties_render.py:851
+widget	mixin:DopesheetActionPanelBase	places-property	property:action.frame_end	blender/scripts/startup/bl_ui/space_dopesheet.py:723
+widget	mixin:DopesheetActionPanelBase	places-property	property:action.frame_start	blender/scripts/startup/bl_ui/space_dopesheet.py:722
+widget	mixin:DopesheetActionPanelBase	places-property	property:action.use_cyclic	blender/scripts/startup/bl_ui/space_dopesheet.py:725
+widget	mixin:DopesheetActionPanelBase	places-property	property:action.use_frame_range	blender/scripts/startup/bl_ui/space_dopesheet.py:716
+widget	mixin:DopesheetFilterPopoverBase	places-property	property:dopesheet.filter_collection	blender/scripts/startup/bl_ui/space_dopesheet.py:90
+widget	mixin:DopesheetFilterPopoverBase	places-property	property:dopesheet.filter_fcurve_name	blender/scripts/startup/bl_ui/space_dopesheet.py:83
+widget	mixin:DopesheetFilterPopoverBase	places-property	property:dopesheet.filter_text	blender/scripts/startup/bl_ui/space_dopesheet.py:86
+widget	mixin:DopesheetFilterPopoverBase	places-property	property:dopesheet.show_armatures	blender/scripts/startup/bl_ui/space_dopesheet.py:106
+widget	mixin:DopesheetFilterPopoverBase	places-property	property:dopesheet.show_cache_files	blender/scripts/startup/bl_ui/space_dopesheet.py:145
+widget	mixin:DopesheetFilterPopoverBase	places-property	property:dopesheet.show_cameras	blender/scripts/startup/bl_ui/space_dopesheet.py:108
+widget	mixin:DopesheetFilterPopoverBase	places-property	property:dopesheet.show_curves	blender/scripts/startup/bl_ui/space_dopesheet.py:116
+widget	mixin:DopesheetFilterPopoverBase	places-property	property:dopesheet.show_gpencil	blender/scripts/startup/bl_ui/space_dopesheet.py:110
+widget	mixin:DopesheetFilterPopoverBase	places-property	property:dopesheet.show_hair_curves	blender/scripts/startup/bl_ui/space_dopesheet.py:122
+widget	mixin:DopesheetFilterPopoverBase	places-property	property:dopesheet.show_hidden	blender/scripts/startup/bl_ui/space_dopesheet.py:66
+widget	mixin:DopesheetFilterPopoverBase	places-property	property:dopesheet.show_lattices	blender/scripts/startup/bl_ui/space_dopesheet.py:118
+widget	mixin:DopesheetFilterPopoverBase	places-property	property:dopesheet.show_lightprobes	blender/scripts/startup/bl_ui/space_dopesheet.py:128
+widget	mixin:DopesheetFilterPopoverBase	places-property	property:dopesheet.show_lights	blender/scripts/startup/bl_ui/space_dopesheet.py:112
+widget	mixin:DopesheetFilterPopoverBase	places-property	property:dopesheet.show_linestyles	blender/scripts/startup/bl_ui/space_dopesheet.py:135
+widget	mixin:DopesheetFilterPopoverBase	places-property	property:dopesheet.show_materials	blender/scripts/startup/bl_ui/space_dopesheet.py:139
+widget	mixin:DopesheetFilterPopoverBase	places-property	property:dopesheet.show_meshes	blender/scripts/startup/bl_ui/space_dopesheet.py:114
+widget	mixin:DopesheetFilterPopoverBase	places-property	property:dopesheet.show_metaballs	blender/scripts/startup/bl_ui/space_dopesheet.py:120
+widget	mixin:DopesheetFilterPopoverBase	places-property	property:dopesheet.show_missing_nla	blender/scripts/startup/bl_ui/space_dopesheet.py:69
+widget	mixin:DopesheetFilterPopoverBase	places-property	property:dopesheet.show_modifiers	blender/scripts/startup/bl_ui/space_dopesheet.py:160
+widget	mixin:DopesheetFilterPopoverBase	places-property	property:dopesheet.show_movieclips	blender/scripts/startup/bl_ui/space_dopesheet.py:147
+widget	mixin:DopesheetFilterPopoverBase	places-property	property:dopesheet.show_nodes	blender/scripts/startup/bl_ui/space_dopesheet.py:102
+widget	mixin:DopesheetFilterPopoverBase	places-property	property:dopesheet.show_only_errors	blender/scripts/startup/bl_ui/space_dopesheet.py:71
+widget	mixin:DopesheetFilterPopoverBase	places-property	property:dopesheet.show_only_selected	blender/scripts/startup/bl_ui/space_dopesheet.py:65
+widget	mixin:DopesheetFilterPopoverBase	places-property	property:dopesheet.show_particles	blender/scripts/startup/bl_ui/space_dopesheet.py:133
+widget	mixin:DopesheetFilterPopoverBase	places-property	property:dopesheet.show_pointclouds	blender/scripts/startup/bl_ui/space_dopesheet.py:124
+widget	mixin:DopesheetFilterPopoverBase	places-property	property:dopesheet.show_scenes	blender/scripts/startup/bl_ui/space_dopesheet.py:101
+widget	mixin:DopesheetFilterPopoverBase	places-property	property:dopesheet.show_shapekeys	blender/scripts/startup/bl_ui/space_dopesheet.py:143
+widget	mixin:DopesheetFilterPopoverBase	places-property	property:dopesheet.show_speakers	blender/scripts/startup/bl_ui/space_dopesheet.py:137
+widget	mixin:DopesheetFilterPopoverBase	places-property	property:dopesheet.show_textures	blender/scripts/startup/bl_ui/space_dopesheet.py:141
+widget	mixin:DopesheetFilterPopoverBase	places-property	property:dopesheet.show_transforms	blender/scripts/startup/bl_ui/space_dopesheet.py:157
+widget	mixin:DopesheetFilterPopoverBase	places-property	property:dopesheet.show_volumes	blender/scripts/startup/bl_ui/space_dopesheet.py:126
+widget	mixin:DopesheetFilterPopoverBase	places-property	property:dopesheet.show_worlds	blender/scripts/startup/bl_ui/space_dopesheet.py:131
+widget	mixin:DopesheetFilterPopoverBase	places-property	property:dopesheet.use_datablock_sort	blender/scripts/startup/bl_ui/space_dopesheet.py:167
+widget	mixin:GreasePencilBrushFalloff	places-property	property:brush.curve_distance_falloff_preset	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:187
+widget	mixin:GreasePencilBrushFalloff	places-property	property:brush.curve_distance_falloff_preset	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:189
+widget	mixin:GreasePencilBrushFalloff	places-template	template:template_curve_mapping	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:192
+widget	mixin:GreasePencilDisplayPanel	places-property	property:brush.cursor_color_add	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:150
+widget	mixin:GreasePencilDisplayPanel	places-property	property:brush.cursor_color_add	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:158
+widget	mixin:GreasePencilDisplayPanel	places-property	property:brush.cursor_color_subtract	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:152
+widget	mixin:GreasePencilDisplayPanel	places-property	property:gp_settings.show_lasso	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:144
+widget	mixin:GreasePencilDisplayPanel	places-property	property:settings.show_brush	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:111
+widget	mixin:GreasePencilDisplayPanel	places-property	property:settings.show_brush	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:134
+widget	mixin:GreasePencilDisplayPanel	places-property	property:settings.show_brush	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:139
+widget	mixin:GreasePencilDisplayPanel	places-property	property:settings.show_brush	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:162
+widget	mixin:GreasePencilMaterialsPanel	places-menu	menu:GREASE_PENCIL_MT_material_context_menu	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:524
+widget	mixin:GreasePencilMaterialsPanel	places-operator	operator:grease_pencil.material_isolate	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:535
+widget	mixin:GreasePencilMaterialsPanel	places-operator	operator:grease_pencil.material_isolate	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:540
+widget	mixin:GreasePencilMaterialsPanel	places-operator	operator:grease_pencil.material_select	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:555
+widget	mixin:GreasePencilMaterialsPanel	places-operator	operator:grease_pencil.material_select	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:556
+widget	mixin:GreasePencilMaterialsPanel	places-operator	operator:grease_pencil.stroke_material_set	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:554
+widget	mixin:GreasePencilMaterialsPanel	places-operator	operator:object.material_slot_add	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:519
+widget	mixin:GreasePencilMaterialsPanel	places-operator	operator:object.material_slot_move	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:529
+widget	mixin:GreasePencilMaterialsPanel	places-operator	operator:object.material_slot_move	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:530
+widget	mixin:GreasePencilMaterialsPanel	places-operator	operator:object.material_slot_remove	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:520
+widget	mixin:GreasePencilMaterialsPanel	places-property	property:gpcolor.color	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:574
+widget	mixin:GreasePencilMaterialsPanel	places-property	property:gpcolor.fill_color	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:576
+widget	mixin:GreasePencilMaterialsPanel	places-property	property:slot.link	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:550
+widget	mixin:GreasePencilMaterialsPanel	places-template	template:template_ID	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:545
+widget	mixin:GreasePencilMaterialsPanel	places-template	template:template_ID	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:580
+widget	mixin:GreasePencilMaterialsPanel	places-template	template:template_list	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:509
+widget	mixin:GreasePencilSculptAdvancedPanel	places-property	property:gp_settings.use_edit_position	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:69
+widget	mixin:GreasePencilSculptAdvancedPanel	places-property	property:gp_settings.use_edit_strength	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:70
+widget	mixin:GreasePencilSculptAdvancedPanel	places-property	property:gp_settings.use_edit_thickness	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:71
+widget	mixin:GreasePencilSculptAdvancedPanel	places-property	property:gp_settings.use_edit_uv	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:72
+widget	mixin:GreasePencilSimplifyPanel	places-property	property:rd.simplify_gpencil	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:587
+widget	mixin:GreasePencilSimplifyPanel	places-property	property:rd.simplify_gpencil_antialiasing	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:604
+widget	mixin:GreasePencilSimplifyPanel	places-property	property:rd.simplify_gpencil_modifier	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:601
+widget	mixin:GreasePencilSimplifyPanel	places-property	property:rd.simplify_gpencil_onplay	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:599
+widget	mixin:GreasePencilSimplifyPanel	places-property	property:rd.simplify_gpencil_shader_fx	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:602
+widget	mixin:GreasePencilSimplifyPanel	places-property	property:rd.simplify_gpencil_tint	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:603
+widget	mixin:GreasePencilSimplifyPanel	places-property	property:rd.simplify_gpencil_view_fill	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:600
+widget	mixin:GreasePencil_LayerAdjustmentsPanel	places-property	property:layer.radius_offset	blender/scripts/startup/bl_ui/properties_data_grease_pencil.py:112
+widget	mixin:GreasePencil_LayerAdjustmentsPanel	places-property	property:layer.tint_color	blender/scripts/startup/bl_ui/properties_data_grease_pencil.py:108
+widget	mixin:GreasePencil_LayerAdjustmentsPanel	places-property	property:layer.tint_factor	blender/scripts/startup/bl_ui/properties_data_grease_pencil.py:109
+widget	mixin:GreasePencil_LayerDisplayPanel	places-property	property:layer.channel_color	blender/scripts/startup/bl_ui/properties_data_grease_pencil.py:155
+widget	mixin:GreasePencil_LayerMaskPanel	places-menu	menu:GREASE_PENCIL_MT_layer_mask_add	blender/scripts/startup/bl_ui/properties_data_grease_pencil.py:67
+widget	mixin:GreasePencil_LayerMaskPanel	places-operator	operator:grease_pencil.layer_mask_remove	blender/scripts/startup/bl_ui/properties_data_grease_pencil.py:68
+widget	mixin:GreasePencil_LayerMaskPanel	places-operator	operator:grease_pencil.layer_mask_reorder	blender/scripts/startup/bl_ui/properties_data_grease_pencil.py:73
+widget	mixin:GreasePencil_LayerMaskPanel	places-operator	operator:grease_pencil.layer_mask_reorder	blender/scripts/startup/bl_ui/properties_data_grease_pencil.py:74
+widget	mixin:GreasePencil_LayerMaskPanel	places-property	property:layer.use_masks	blender/scripts/startup/bl_ui/properties_data_grease_pencil.py:45
+widget	mixin:GreasePencil_LayerMaskPanel	places-template	template:template_list	blender/scripts/startup/bl_ui/properties_data_grease_pencil.py:61
+widget	mixin:GreasePencil_LayerRelationsPanel	places-property	property:layer.parent	blender/scripts/startup/bl_ui/properties_data_grease_pencil.py:125
+widget	mixin:GreasePencil_LayerRelationsPanel	places-property	property:layer.parent_bone	blender/scripts/startup/bl_ui/properties_data_grease_pencil.py:129
+widget	mixin:GreasePencil_LayerRelationsPanel	places-property	property:layer.pass_index	blender/scripts/startup/bl_ui/properties_data_grease_pencil.py:134
+widget	mixin:GreasePencil_LayerRelationsPanel	places-property	property:layer.use_viewlayer_masks	blender/scripts/startup/bl_ui/properties_data_grease_pencil.py:142
+widget	mixin:GreasePencil_LayerRelationsPanel	places-property	property:layer.viewlayer_render	blender/scripts/startup/bl_ui/properties_data_grease_pencil.py:137
+widget	mixin:GreasePencil_LayerTransformPanel	places-property	property:layer.rotation	blender/scripts/startup/bl_ui/properties_data_grease_pencil.py:90
+widget	mixin:GreasePencil_LayerTransformPanel	places-property	property:layer.scale	blender/scripts/startup/bl_ui/properties_data_grease_pencil.py:93
+widget	mixin:GreasePencil_LayerTransformPanel	places-property	property:layer.translation	blender/scripts/startup/bl_ui/properties_data_grease_pencil.py:87
+widget	mixin:MaterialProperties_MixIn	places-property	property:self.emit_strength	blender/scripts/startup/bl_operators/image_as_planes.py:331
+widget	mixin:MaterialProperties_MixIn	places-property	property:self.overwrite_material	blender/scripts/startup/bl_operators/image_as_planes.py:343
+widget	mixin:MaterialProperties_MixIn	places-property	property:self.render_method	blender/scripts/startup/bl_operators/image_as_planes.py:333
+widget	mixin:MaterialProperties_MixIn	places-property	property:self.shader	blender/scripts/startup/bl_operators/image_as_planes.py:329
+widget	mixin:MaterialProperties_MixIn	places-property	property:self.show_transparent_back	blender/scripts/startup/bl_operators/image_as_planes.py:335
+widget	mixin:MaterialProperties_MixIn	places-property	property:self.use_backface_culling	blender/scripts/startup/bl_operators/image_as_planes.py:337
+widget	mixin:PreferenceThemeWidgetColorPanel	places-property	property:widget_style.inner	blender/scripts/startup/bl_ui/space_userpref.py:1125
+widget	mixin:PreferenceThemeWidgetColorPanel	places-property	property:widget_style.inner_sel	blender/scripts/startup/bl_ui/space_userpref.py:1126
+widget	mixin:PreferenceThemeWidgetColorPanel	places-property	property:widget_style.item	blender/scripts/startup/bl_ui/space_userpref.py:1122
+widget	mixin:PreferenceThemeWidgetColorPanel	places-property	property:widget_style.outline	blender/scripts/startup/bl_ui/space_userpref.py:1129
+widget	mixin:PreferenceThemeWidgetColorPanel	places-property	property:widget_style.outline_sel	blender/scripts/startup/bl_ui/space_userpref.py:1130
+widget	mixin:PreferenceThemeWidgetColorPanel	places-property	property:widget_style.roundness	blender/scripts/startup/bl_ui/space_userpref.py:1134
+widget	mixin:PreferenceThemeWidgetColorPanel	places-property	property:widget_style.text	blender/scripts/startup/bl_ui/space_userpref.py:1120
+widget	mixin:PreferenceThemeWidgetColorPanel	places-property	property:widget_style.text_sel	blender/scripts/startup/bl_ui/space_userpref.py:1121
+widget	mixin:PreferenceThemeWidgetShadePanel	places-property	property:widget_style.shadedown	blender/scripts/startup/bl_ui/space_userpref.py:1152
+widget	mixin:PreferenceThemeWidgetShadePanel	places-property	property:widget_style.shadetop	blender/scripts/startup/bl_ui/space_userpref.py:1151
+widget	mixin:PreferenceThemeWidgetShadePanel	places-property	property:widget_style.show_shaded	blender/scripts/startup/bl_ui/space_userpref.py:1159
+widget	mixin:ShowHideMenu	places-operator	operator:'{:s}.hide'.format(self._operator_name)	blender/scripts/startup/bl_ui/space_view3d.py:1252
+widget	mixin:ShowHideMenu	places-operator	operator:'{:s}.hide'.format(self._operator_name)	blender/scripts/startup/bl_ui/space_view3d.py:1253
+widget	mixin:ShowHideMenu	places-operator	operator:'{:s}.reveal'.format(self._operator_name)	blender/scripts/startup/bl_ui/space_view3d.py:1251
+widget	mixin:StudioLightPanelMixin	places-operator	operator:preferences.studiolight_copy_settings	blender/scripts/startup/bl_ui/space_userpref.py:2812
+widget	mixin:StudioLightPanelMixin	places-operator	operator:preferences.studiolight_uninstall	blender/scripts/startup/bl_ui/space_userpref.py:2808
+widget	mixin:StudioLightPanelMixin	places-template	template:template_icon	blender/scripts/startup/bl_ui/space_userpref.py:2806
+widget	mixin:TextureProperties_MixIn	places-property	property:self.extension	blender/scripts/startup/bl_operators/image_as_planes.py:392
+widget	mixin:TextureProperties_MixIn	places-property	property:self.interpolation	blender/scripts/startup/bl_operators/image_as_planes.py:391
+widget	mixin:TextureProperties_MixIn	places-property	property:self.use_auto_refresh	blender/scripts/startup/bl_operators/image_as_planes.py:397
+widget	mixin:TextureProperties_MixIn	places-property	property:self.use_transparency	blender/scripts/startup/bl_operators/image_as_planes.py:395
+widget	mixin:ToolSelectPanelHelper	places-operator	operator:wm.tool_set_by_id	blender/scripts/startup/bl_ui/space_toolsystem_common.py:734
+widget	mixin:ToolSelectPanelHelper	places-operator	operator:wm.tool_set_by_id	blender/scripts/startup/bl_ui/space_toolsystem_common.py:742
+widget	mixin:ToolSelectPanelHelper	places-operator	operator:wm.tool_set_by_id	blender/scripts/startup/bl_ui/space_toolsystem_common.py:891
+widget	mixin:ToolSelectPanelHelper	places-operator	operator:wm.tool_set_by_id	blender/scripts/startup/bl_ui/space_toolsystem_common.py:941
+widget	mixin:ToolSelectPanelHelper	places-popover	popover:	blender/scripts/startup/bl_ui/space_toolsystem_common.py:848
+widget	mixin:ToolSelectPanelHelper	places-property	property:tool_settings.workspace_tool_type	blender/scripts/startup/bl_ui/space_toolsystem_common.py:874
+widget	mixin:ToolSelectPanelHelper	places-property	property:tool_settings.workspace_tool_type	blender/scripts/startup/bl_ui/space_toolsystem_common.py:925
+widget	mixin:ToolSelectPanelHelper	places-template	template:template_icon	blender/scripts/startup/bl_ui/space_toolsystem_common.py:827
+widget	mixin:VIEW3D_GGT_xform_extrude	places-property	property:props.axis_type	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:106
+widget	mixin:VIEW3D_GGT_xform_gizmo	places-property	property:orient_slot.type	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:113
+widget	mixin:_defs_annotate	places-popover	popover:	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:199
+widget	mixin:_defs_annotate	places-popover	popover:	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:206
+widget	mixin:_defs_annotate	places-property	property:gpl.color	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:195
+widget	mixin:_defs_annotate	places-property	property:gpl.color	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:198
+widget	mixin:_defs_annotate	places-property	property:gpl.color	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:205
+widget	mixin:_defs_annotate	places-property	property:gpl.color	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:212
+widget	mixin:_defs_annotate	places-property	property:props.arrowstyle_end	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:238
+widget	mixin:_defs_annotate	places-property	property:props.arrowstyle_end	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:242
+widget	mixin:_defs_annotate	places-property	property:props.arrowstyle_start	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:236
+widget	mixin:_defs_annotate	places-property	property:props.arrowstyle_start	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:241
+widget	mixin:_defs_annotate	places-property	property:props.stabilizer_factor	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:251
+widget	mixin:_defs_annotate	places-property	property:props.stabilizer_factor	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:257
+widget	mixin:_defs_annotate	places-property	property:props.stabilizer_radius	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:250
+widget	mixin:_defs_annotate	places-property	property:props.stabilizer_radius	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:256
+widget	mixin:_defs_annotate	places-property	property:props.use_stabilizer	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:247
+widget	mixin:_defs_annotate	places-property	property:props.use_stabilizer	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:253
+widget	mixin:_defs_annotate	places-property	property:tool_settings.annotation_stroke_placement_view2d	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:229
+widget	mixin:_defs_annotate	places-property	property:tool_settings.annotation_stroke_placement_view3d	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:222
+widget	mixin:_defs_annotate	places-property	property:tool_settings.use_annotation_project_only_selected	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:225
+widget	mixin:_defs_annotate	places-property	property:tool_settings.use_annotation_stroke_endpoints	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:224
+widget	mixin:_defs_sculpt	places-popover	popover:TOPBAR_PT_tool_settings_extra	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:1561
+widget	mixin:_defs_sculpt	places-property	property:props.smooth_stroke_factor	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:1558
+widget	mixin:_defs_sculpt	places-property	property:props.smooth_stroke_radius	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:1557
+widget	mixin:_defs_sculpt	places-property	property:props.use_smooth_stroke	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:1551
+widget	mixin:_defs_transform	places-property	property:context.tool_settings.sculpt.transform_mode	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:317
+widget	mixin:_defs_view3d_add	places-property	property:props.plane_aspect_base	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:577
+widget	mixin:_defs_view3d_add	places-property	property:props.plane_aspect_depth	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:580
+widget	mixin:_defs_view3d_add	places-property	property:props.plane_origin_base	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:576
+widget	mixin:_defs_view3d_add	places-property	property:props.plane_origin_depth	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:579
+widget	mixin:_defs_view3d_add	places-property	property:tool_settings.plane_axis	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:572
+widget	mixin:_defs_view3d_add	places-property	property:tool_settings.plane_axis_auto	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:573
+widget	mixin:_defs_view3d_add	places-property	property:tool_settings.plane_depth	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:556
+widget	mixin:_defs_view3d_add	places-property	property:tool_settings.plane_orientation	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:558
+widget	mixin:_defs_view3d_add	places-property	property:tool_settings.snap_elements_tool	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:560
+widget	mixin:mesh.primitive_torus_add	places-property	property:self.abso_major_rad	blender/scripts/startup/bl_operators/add_mesh_torus.py:208
+widget	mixin:mesh.primitive_torus_add	places-property	property:self.abso_minor_rad	blender/scripts/startup/bl_operators/add_mesh_torus.py:209
+widget	mixin:mesh.primitive_torus_add	places-property	property:self.align	blender/scripts/startup/bl_operators/add_mesh_torus.py:214
+widget	mixin:mesh.primitive_torus_add	places-property	property:self.generate_uvs	blender/scripts/startup/bl_operators/add_mesh_torus.py:213
+widget	mixin:mesh.primitive_torus_add	places-property	property:self.location	blender/scripts/startup/bl_operators/add_mesh_torus.py:215
+widget	mixin:mesh.primitive_torus_add	places-property	property:self.major_radius	blender/scripts/startup/bl_operators/add_mesh_torus.py:205
+widget	mixin:mesh.primitive_torus_add	places-property	property:self.major_segments	blender/scripts/startup/bl_operators/add_mesh_torus.py:198
+widget	mixin:mesh.primitive_torus_add	places-property	property:self.minor_radius	blender/scripts/startup/bl_operators/add_mesh_torus.py:206
+widget	mixin:mesh.primitive_torus_add	places-property	property:self.minor_segments	blender/scripts/startup/bl_operators/add_mesh_torus.py:199
+widget	mixin:mesh.primitive_torus_add	places-property	property:self.mode	blender/scripts/startup/bl_operators/add_mesh_torus.py:203
+widget	mixin:mesh.primitive_torus_add	places-property	property:self.rotation	blender/scripts/startup/bl_operators/add_mesh_torus.py:216
+widget	mixin:object.select_pattern	places-property	property:self.case_sensitive	blender/scripts/startup/bl_operators/object.py:103
+widget	mixin:object.select_pattern	places-property	property:self.extend	blender/scripts/startup/bl_operators/object.py:104
+widget	mixin:object.select_pattern	places-property	property:self.pattern	blender/scripts/startup/bl_operators/object.py:101
+widget	mixin:preferences.studiolight_new	places-property	property:self.filename	blender/scripts/startup/bl_operators/userpref.py:1195
+widget	mixin:uv.align_rotation	places-property	property:self.axis	blender/scripts/startup/bl_operators/uvcalc_transform.py:367
+widget	mixin:uv.align_rotation	places-property	property:self.correct_aspect	blender/scripts/startup/bl_operators/uvcalc_transform.py:368
+widget	mixin:uv.align_rotation	places-property	property:self.method	blender/scripts/startup/bl_operators/uvcalc_transform.py:365
+widget	mixin:uv.lightmap_pack	places-property	property:self.PREF_BOX_DIV	blender/scripts/startup/bl_operators/uvcalc_lightmap.py:656
+widget	mixin:uv.lightmap_pack	places-property	property:self.PREF_CONTEXT	blender/scripts/startup/bl_operators/uvcalc_lightmap.py:652
+widget	mixin:uv.lightmap_pack	places-property	property:self.PREF_MARGIN_DIV	blender/scripts/startup/bl_operators/uvcalc_lightmap.py:657
+widget	mixin:uv.lightmap_pack	places-property	property:self.PREF_NEW_UVLAYER	blender/scripts/startup/bl_operators/uvcalc_lightmap.py:655
+widget	mixin:uv.lightmap_pack	places-property	property:self.PREF_PACK_IN_ONE	blender/scripts/startup/bl_operators/uvcalc_lightmap.py:654
+widget	mixin:wm.batch_rename	places-property	property:action.case_method	blender/scripts/startup/bl_operators/wm.py:3280
+widget	mixin:wm.batch_rename	places-property	property:action.op_add	blender/scripts/startup/bl_operators/wm.py:3285
+widget	mixin:wm.batch_rename	places-property	property:action.op_remove	blender/scripts/startup/bl_operators/wm.py:3284
+widget	mixin:wm.batch_rename	places-property	property:action.replace_dst	blender/scripts/startup/bl_operators/wm.py:3258
+widget	mixin:wm.batch_rename	places-property	property:action.replace_match_case	blender/scripts/startup/bl_operators/wm.py:3273
+widget	mixin:wm.batch_rename	places-property	property:action.replace_src	blender/scripts/startup/bl_operators/wm.py:3232
+widget	mixin:wm.batch_rename	places-property	property:action.set_method	blender/scripts/startup/bl_operators/wm.py:3196
+widget	mixin:wm.batch_rename	places-property	property:action.set_name	blender/scripts/startup/bl_operators/wm.py:3202
+widget	mixin:wm.batch_rename	places-property	property:action.strip_chars	blender/scripts/startup/bl_operators/wm.py:3209
+widget	mixin:wm.batch_rename	places-property	property:action.strip_part	blender/scripts/startup/bl_operators/wm.py:3215
+widget	mixin:wm.batch_rename	places-property	property:action.type	blender/scripts/startup/bl_operators/wm.py:3188
+widget	mixin:wm.batch_rename	places-property	property:action.use_replace_regex_dst	blender/scripts/startup/bl_operators/wm.py:3261
+widget	mixin:wm.batch_rename	places-property	property:action.use_replace_regex_src	blender/scripts/startup/bl_operators/wm.py:3233
+widget	mixin:wm.batch_rename	places-property	property:self.data_source	blender/scripts/startup/bl_operators/wm.py:3171
+widget	mixin:wm.batch_rename	places-property	property:self.data_type	blender/scripts/startup/bl_operators/wm.py:3172
+widget	mixin:wm.drop_blend_file	places-operator	operator:wm.open_mainfile	blender/scripts/startup/bl_operators/wm.py:3711
+widget	mixin:wm.drop_blend_file	places-property	property:self.use_scripts	blender/scripts/startup/bl_operators/wm.py:3718
+widget	mixin:wm.drop_blend_file	places-property	property:self.use_scripts	blender/scripts/startup/bl_operators/wm.py:3721
+widget	mixin:wm.drop_blend_file	places-template	template:template_popup_confirm	blender/scripts/startup/bl_operators/wm.py:3729
+widget	mixin:wm.drop_blend_file	places-template	template:template_popup_confirm	blender/scripts/startup/bl_operators/wm.py:3732
+widget	mixin:wm.properties_edit	places-property	property:self.array_length	blender/scripts/startup/bl_operators/wm.py:2039
+widget	mixin:wm.properties_edit	places-property	property:self.array_length	blender/scripts/startup/bl_operators/wm.py:2065
+widget	mixin:wm.properties_edit	places-property	property:self.array_length	blender/scripts/startup/bl_operators/wm.py:2088
+widget	mixin:wm.properties_edit	places-property	property:self.default_bool	blender/scripts/startup/bl_operators/wm.py:2090
+widget	mixin:wm.properties_edit	places-property	property:self.default_bool	blender/scripts/startup/bl_operators/wm.py:2092
+widget	mixin:wm.properties_edit	places-property	property:self.default_bool	blender/scripts/startup/bl_operators/wm.py:2094
+widget	mixin:wm.properties_edit	places-property	property:self.default_float	blender/scripts/startup/bl_operators/wm.py:2041
+widget	mixin:wm.properties_edit	places-property	property:self.default_float	blender/scripts/startup/bl_operators/wm.py:2043
+widget	mixin:wm.properties_edit	places-property	property:self.default_float	blender/scripts/startup/bl_operators/wm.py:2045
+widget	mixin:wm.properties_edit	places-property	property:self.default_int	blender/scripts/startup/bl_operators/wm.py:2067
+widget	mixin:wm.properties_edit	places-property	property:self.default_int	blender/scripts/startup/bl_operators/wm.py:2069
+widget	mixin:wm.properties_edit	places-property	property:self.default_int	blender/scripts/startup/bl_operators/wm.py:2071
+widget	mixin:wm.properties_edit	places-property	property:self.default_string	blender/scripts/startup/bl_operators/wm.py:2096
+widget	mixin:wm.properties_edit	places-property	property:self.description	blender/scripts/startup/bl_operators/wm.py:2103
+widget	mixin:wm.properties_edit	places-property	property:self.eval_string	blender/scripts/startup/bl_operators/wm.py:2101
+widget	mixin:wm.properties_edit	places-property	property:self.id_type	blender/scripts/startup/bl_operators/wm.py:2098
+widget	mixin:wm.properties_edit	places-property	property:self.is_overridable_library	blender/scripts/startup/bl_operators/wm.py:2105
+widget	mixin:wm.properties_edit	places-property	property:self.max_float	blender/scripts/startup/bl_operators/wm.py:2049
+widget	mixin:wm.properties_edit	places-property	property:self.max_int	blender/scripts/startup/bl_operators/wm.py:2075
+widget	mixin:wm.properties_edit	places-property	property:self.min_float	blender/scripts/startup/bl_operators/wm.py:2048
+widget	mixin:wm.properties_edit	places-property	property:self.min_int	blender/scripts/startup/bl_operators/wm.py:2074
+widget	mixin:wm.properties_edit	places-property	property:self.precision	blender/scripts/startup/bl_operators/wm.py:2060
+widget	mixin:wm.properties_edit	places-property	property:self.property_name	blender/scripts/startup/bl_operators/wm.py:2035
+widget	mixin:wm.properties_edit	places-property	property:self.property_type	blender/scripts/startup/bl_operators/wm.py:2034
+widget	mixin:wm.properties_edit	places-property	property:self.soft_max_float	blender/scripts/startup/bl_operators/wm.py:2057
+widget	mixin:wm.properties_edit	places-property	property:self.soft_max_int	blender/scripts/startup/bl_operators/wm.py:2083
+widget	mixin:wm.properties_edit	places-property	property:self.soft_min_float	blender/scripts/startup/bl_operators/wm.py:2056
+widget	mixin:wm.properties_edit	places-property	property:self.soft_min_int	blender/scripts/startup/bl_operators/wm.py:2082
+widget	mixin:wm.properties_edit	places-property	property:self.step_float	blender/scripts/startup/bl_operators/wm.py:2059
+widget	mixin:wm.properties_edit	places-property	property:self.step_int	blender/scripts/startup/bl_operators/wm.py:2085
+widget	mixin:wm.properties_edit	places-property	property:self.subtype	blender/scripts/startup/bl_operators/wm.py:2062
+widget	mixin:wm.properties_edit	places-property	property:self.use_soft_limits	blender/scripts/startup/bl_operators/wm.py:2052
+widget	mixin:wm.properties_edit	places-property	property:self.use_soft_limits	blender/scripts/startup/bl_operators/wm.py:2078
+widget	mixin:wm.properties_edit_value	places-property	property:rna_item.'["{:s}"]'.format(escape_identifier(self.property_name))	blender/scripts/startup/bl_operators/wm.py:2160
+widget	mixin:wm.properties_edit_value	places-property	property:self.eval_string	blender/scripts/startup/bl_operators/wm.py:2157
+widget	operator:'wm.owner_disable' if is_enabled else 'wm.owner_enable'	resolves-to	operator:wm.owner_disable	blender/scripts/startup/bl_ui/properties_workspace.py:167
+widget	operator:'wm.owner_disable' if is_enabled else 'wm.owner_enable'	resolves-to	operator:wm.owner_enable	blender/scripts/startup/bl_ui/properties_workspace.py:167
+widget	operator:'{:s}.hide'.format(self._operator_name)	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:1252 '{:s}.hide'.format(self._operator_name)	blender/scripts/startup/bl_ui/space_view3d.py:1252
+widget	operator:'{:s}.hide'.format(self._operator_name)	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:1253 '{:s}.hide'.format(self._operator_name)	blender/scripts/startup/bl_ui/space_view3d.py:1253
+widget	operator:'{:s}.reveal'.format(self._operator_name)	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:1251 '{:s}.reveal'.format(self._operator_name)	blender/scripts/startup/bl_ui/space_view3d.py:1251
+widget	operator:operator	resolves-to	operator:action.extrapolation_type	blender/scripts/startup/bl_ui/space_dopesheet.py:908
+widget	panel:ASSETBROWSER_PT_display	places-property	property:params.display_size	blender/scripts/startup/bl_ui/space_filebrowser.py:611
+widget	panel:ASSETBROWSER_PT_display	places-property	property:params.display_type	blender/scripts/startup/bl_ui/space_filebrowser.py:608
+widget	panel:ASSETBROWSER_PT_display	places-property	property:params.list_column_size	blender/scripts/startup/bl_ui/space_filebrowser.py:615
+widget	panel:ASSETBROWSER_PT_display	places-property	property:params.list_display_size	blender/scripts/startup/bl_ui/space_filebrowser.py:613
+widget	panel:ASSETBROWSER_PT_display	places-property	property:params.sort_method	blender/scripts/startup/bl_ui/space_filebrowser.py:619
+widget	panel:ASSETBROWSER_PT_filter	places-property	property:filter_id.identifier	blender/scripts/startup/bl_ui/space_filebrowser.py:646
+widget	panel:ASSETBROWSER_PT_filter	places-property	property:params.asset_access	blender/scripts/startup/bl_ui/space_filebrowser.py:652
+widget	panel:ASSETBROWSER_PT_import	places-property	property:metadata.preferred_import_method	blender/scripts/startup/bl_ui/space_filebrowser.py:845
+widget	panel:ASSETBROWSER_PT_import	places-property	property:metadata.preferred_import_method	blender/scripts/startup/bl_ui/space_filebrowser.py:851
+widget	panel:ASSETBROWSER_PT_import	places-property	property:metadata.use_preferred_import_method	blender/scripts/startup/bl_ui/space_filebrowser.py:848
+widget	panel:ASSETBROWSER_PT_import_settings	places-property	property:params.import_method	blender/scripts/startup/bl_ui/space_filebrowser.py:749
+widget	panel:ASSETBROWSER_PT_import_settings	places-property	property:params.instance_collections_on_append	blender/scripts/startup/bl_ui/space_filebrowser.py:753
+widget	panel:ASSETBROWSER_PT_import_settings	places-property	property:params.instance_collections_on_link	blender/scripts/startup/bl_ui/space_filebrowser.py:752
+widget	panel:ASSETBROWSER_PT_metadata	places-operator	operator:asset.open_containing_blend_file	blender/scripts/startup/bl_ui/space_filebrowser.py:808
+widget	panel:ASSETBROWSER_PT_metadata	places-property	property:asset.local_id.asset_data.catalog_id	blender/scripts/startup/bl_ui/space_filebrowser.py:793
+widget	panel:ASSETBROWSER_PT_metadata	places-property	property:asset.local_id.asset_data.catalog_simple_name	blender/scripts/startup/bl_ui/space_filebrowser.py:794
+widget	panel:ASSETBROWSER_PT_metadata	places-property	property:asset.local_id.name	blender/scripts/startup/bl_ui/space_filebrowser.py:788
+widget	panel:ASSETBROWSER_PT_metadata	places-property	property:asset.metadata.catalog_id	blender/scripts/startup/bl_ui/space_filebrowser.py:802
+widget	panel:ASSETBROWSER_PT_metadata	places-property	property:asset.metadata.catalog_simple_name	blender/scripts/startup/bl_ui/space_filebrowser.py:803
+widget	panel:ASSETBROWSER_PT_metadata	places-property	property:asset.name	blender/scripts/startup/bl_ui/space_filebrowser.py:796
+widget	panel:ASSETBROWSER_PT_metadata	places-property	property:wm.asset_path_dummy	blender/scripts/startup/bl_ui/space_filebrowser.py:807
+widget	panel:ASSETBROWSER_PT_metadata_preview	places-menu	menu:ASSETBROWSER_MT_metadata_preview_menu	blender/scripts/startup/bl_ui/space_filebrowser.py:869
+widget	panel:ASSETBROWSER_PT_metadata_preview	places-operator	operator:ed.lib_id_generate_preview	blender/scripts/startup/bl_ui/space_filebrowser.py:868
+widget	panel:ASSETBROWSER_PT_metadata_preview	places-operator	operator:ed.lib_id_load_custom_preview	blender/scripts/startup/bl_ui/space_filebrowser.py:866
+widget	panel:ASSETBROWSER_PT_metadata_preview	places-template	template:template_icon	blender/scripts/startup/bl_ui/space_filebrowser.py:863
+widget	panel:ASSETBROWSER_PT_metadata_tags	places-operator	operator:asset.tag_add	blender/scripts/startup/bl_ui/space_filebrowser.py:898
+widget	panel:ASSETBROWSER_PT_metadata_tags	places-operator	operator:asset.tag_remove	blender/scripts/startup/bl_ui/space_filebrowser.py:899
+widget	panel:ASSETBROWSER_PT_metadata_tags	places-template	template:template_list	blender/scripts/startup/bl_ui/space_filebrowser.py:892
+widget	panel:BrushSelectPanel	places-menu	menu:VIEW3D_MT_brush_context_menu	blender/scripts/startup/bl_ui/properties_paint_common.py:413
+widget	panel:BrushSelectPanel	places-property	property:brush.name	blender/scripts/startup/bl_ui/properties_paint_common.py:407
+widget	panel:ClonePanel	places-menu	menu:VIEW3D_MT_tools_projectpaint_clone	blender/scripts/startup/bl_ui/properties_paint_common.py:508
+widget	panel:ClonePanel	places-property	property:settings.use_clone_layer	blender/scripts/startup/bl_ui/properties_paint_common.py:470
+widget	panel:ClonePanel	places-template	template:template_ID	blender/scripts/startup/bl_ui/properties_paint_common.py:506
+widget	panel:ClonePanel	places-template	template:template_list	blender/scripts/startup/bl_ui/properties_paint_common.py:484
+widget	panel:ClonePanel	places-template	template:template_list	blender/scripts/startup/bl_ui/properties_paint_common.py:494
+widget	panel:ColorPalettePanel	places-template	template:template_ID	blender/scripts/startup/bl_ui/properties_paint_common.py:446
+widget	panel:ColorPalettePanel	places-template	template:template_palette	blender/scripts/startup/bl_ui/properties_paint_common.py:448
+widget	panel:DisplayPanel	places-property	property:brush.cursor_color_add	blender/scripts/startup/bl_ui/properties_paint_common.py:760
+widget	panel:DisplayPanel	places-property	property:brush.cursor_color_subtract	blender/scripts/startup/bl_ui/properties_paint_common.py:762
+widget	panel:DisplayPanel	places-property	property:brush.cursor_overlay_alpha	blender/scripts/startup/bl_ui/properties_paint_common.py:768
+widget	panel:DisplayPanel	places-property	property:brush.mask_overlay_alpha	blender/scripts/startup/bl_ui/properties_paint_common.py:792
+widget	panel:DisplayPanel	places-property	property:brush.texture_overlay_alpha	blender/scripts/startup/bl_ui/properties_paint_common.py:781
+widget	panel:DisplayPanel	places-property	property:brush.use_cursor_overlay	blender/scripts/startup/bl_ui/properties_paint_common.py:770
+widget	panel:DisplayPanel	places-property	property:brush.use_cursor_overlay_override	blender/scripts/startup/bl_ui/properties_paint_common.py:769
+widget	panel:DisplayPanel	places-property	property:brush.use_primary_overlay	blender/scripts/startup/bl_ui/properties_paint_common.py:784
+widget	panel:DisplayPanel	places-property	property:brush.use_primary_overlay_override	blender/scripts/startup/bl_ui/properties_paint_common.py:782
+widget	panel:DisplayPanel	places-property	property:brush.use_secondary_overlay	blender/scripts/startup/bl_ui/properties_paint_common.py:795
+widget	panel:DisplayPanel	places-property	property:brush.use_secondary_overlay_override	blender/scripts/startup/bl_ui/properties_paint_common.py:793
+widget	panel:DisplayPanel	places-property	property:settings.show_brush	blender/scripts/startup/bl_ui/properties_paint_common.py:739
+widget	panel:DisplayPanel	places-property	property:settings.show_brush	blender/scripts/startup/bl_ui/properties_paint_common.py:755
+widget	panel:FalloffPanel	places-property	property:brush.curve_distance_falloff_preset	blender/scripts/startup/bl_ui/properties_paint_common.py:703
+widget	panel:FalloffPanel	places-property	property:brush.curve_distance_falloff_preset	blender/scripts/startup/bl_ui/properties_paint_common.py:706
+widget	panel:FalloffPanel	places-property	property:brush.falloff_shape	blender/scripts/startup/bl_ui/properties_paint_common.py:729
+widget	panel:FalloffPanel	places-template	template:template_curve_mapping	blender/scripts/startup/bl_ui/properties_paint_common.py:709
+widget	panel:MASK_PT_display	places-property	property:space_data.blend_factor	blender/scripts/startup/bl_ui/properties_mask_common.py:283
+widget	panel:MASK_PT_display	places-property	property:space_data.mask_display_type	blender/scripts/startup/bl_ui/properties_mask_common.py:275
+widget	panel:MASK_PT_display	places-property	property:space_data.mask_overlay_mode	blender/scripts/startup/bl_ui/properties_mask_common.py:280
+widget	panel:MASK_PT_display	places-property	property:space_data.show_mask_overlay	blender/scripts/startup/bl_ui/properties_mask_common.py:277
+widget	panel:MASK_PT_display	places-property	property:space_data.show_mask_spline	blender/scripts/startup/bl_ui/properties_mask_common.py:272
+widget	panel:MASK_PT_layers	places-operator	operator:mask.layer_move	blender/scripts/startup/bl_ui/properties_mask_common.py:111
+widget	panel:MASK_PT_layers	places-operator	operator:mask.layer_move	blender/scripts/startup/bl_ui/properties_mask_common.py:112
+widget	panel:MASK_PT_layers	places-operator	operator:mask.layer_new	blender/scripts/startup/bl_ui/properties_mask_common.py:105
+widget	panel:MASK_PT_layers	places-operator	operator:mask.layer_remove	blender/scripts/startup/bl_ui/properties_mask_common.py:106
+widget	panel:MASK_PT_layers	places-property	property:active_layer.alpha	blender/scripts/startup/bl_ui/properties_mask_common.py:116
+widget	panel:MASK_PT_layers	places-property	property:active_layer.blend	blender/scripts/startup/bl_ui/properties_mask_common.py:119
+widget	panel:MASK_PT_layers	places-property	property:active_layer.falloff	blender/scripts/startup/bl_ui/properties_mask_common.py:120
+widget	panel:MASK_PT_layers	places-property	property:active_layer.fill_solver	blender/scripts/startup/bl_ui/properties_mask_common.py:123
+widget	panel:MASK_PT_layers	places-property	property:active_layer.invert	blender/scripts/startup/bl_ui/properties_mask_common.py:117
+widget	panel:MASK_PT_layers	places-property	property:active_layer.use_fill_holes	blender/scripts/startup/bl_ui/properties_mask_common.py:130
+widget	panel:MASK_PT_layers	places-property	property:active_layer.use_fill_overlap	blender/scripts/startup/bl_ui/properties_mask_common.py:129
+widget	panel:MASK_PT_layers	places-template	template:template_list	blender/scripts/startup/bl_ui/properties_mask_common.py:98
+widget	panel:MASK_PT_mask	places-property	property:mask.frame_end	blender/scripts/startup/bl_ui/properties_mask_common.py:72
+widget	panel:MASK_PT_mask	places-property	property:mask.frame_start	blender/scripts/startup/bl_ui/properties_mask_common.py:71
+widget	panel:MASK_PT_point	places-property	property:parent.id	blender/scripts/startup/bl_ui/properties_mask_common.py:204
+widget	panel:MASK_PT_point	places-property	property:parent.parent	blender/scripts/startup/bl_ui/properties_mask_common.py:213
+widget	panel:MASK_PT_point	places-property	property:parent.sub_parent	blender/scripts/startup/bl_ui/properties_mask_common.py:219
+widget	panel:MASK_PT_point	places-property	property:parent.sub_parent	blender/scripts/startup/bl_ui/properties_mask_common.py:224
+widget	panel:MASK_PT_point	places-property	property:parent.type	blender/scripts/startup/bl_ui/properties_mask_common.py:211
+widget	panel:MASK_PT_spline	places-property	property:spline.offset_mode	blender/scripts/startup/bl_ui/properties_mask_common.py:159
+widget	panel:MASK_PT_spline	places-property	property:spline.use_cyclic	blender/scripts/startup/bl_ui/properties_mask_common.py:162
+widget	panel:MASK_PT_spline	places-property	property:spline.use_fill	blender/scripts/startup/bl_ui/properties_mask_common.py:163
+widget	panel:MASK_PT_spline	places-property	property:spline.use_self_intersection_check	blender/scripts/startup/bl_ui/properties_mask_common.py:165
+widget	panel:MASK_PT_spline	places-property	property:spline.weight_interpolation	blender/scripts/startup/bl_ui/properties_mask_common.py:160
+widget	panel:MASK_PT_tools	places-operator	operator:mask.cyclic_toggle	blender/scripts/startup/bl_ui/properties_mask_common.py:324
+widget	panel:MASK_PT_tools	places-operator	operator:mask.delete	blender/scripts/startup/bl_ui/properties_mask_common.py:323
+widget	panel:MASK_PT_tools	places-operator	operator:mask.feather_weight_clear	blender/scripts/startup/bl_ui/properties_mask_common.py:327
+widget	panel:MASK_PT_tools	places-operator	operator:mask.handle_type_set	blender/scripts/startup/bl_ui/properties_mask_common.py:326
+widget	panel:MASK_PT_tools	places-operator	operator:mask.parent_clear	blender/scripts/startup/bl_ui/properties_mask_common.py:333
+widget	panel:MASK_PT_tools	places-operator	operator:mask.parent_set	blender/scripts/startup/bl_ui/properties_mask_common.py:332
+widget	panel:MASK_PT_tools	places-operator	operator:mask.shape_key_clear	blender/scripts/startup/bl_ui/properties_mask_common.py:339
+widget	panel:MASK_PT_tools	places-operator	operator:mask.shape_key_feather_reset	blender/scripts/startup/bl_ui/properties_mask_common.py:340
+widget	panel:MASK_PT_tools	places-operator	operator:mask.shape_key_insert	blender/scripts/startup/bl_ui/properties_mask_common.py:338
+widget	panel:MASK_PT_tools	places-operator	operator:mask.shape_key_rekey	blender/scripts/startup/bl_ui/properties_mask_common.py:341
+widget	panel:MASK_PT_tools	places-operator	operator:mask.switch_direction	blender/scripts/startup/bl_ui/properties_mask_common.py:325
+widget	panel:MASK_PT_transforms	places-operator	operator:transform.resize	blender/scripts/startup/bl_ui/properties_mask_common.py:305
+widget	panel:MASK_PT_transforms	places-operator	operator:transform.rotate	blender/scripts/startup/bl_ui/properties_mask_common.py:304
+widget	panel:MASK_PT_transforms	places-operator	operator:transform.transform	blender/scripts/startup/bl_ui/properties_mask_common.py:306
+widget	panel:MASK_PT_transforms	places-operator	operator:transform.translate	blender/scripts/startup/bl_ui/properties_mask_common.py:303
+widget	panel:SmoothStrokePanel	places-property	property:brush.smooth_stroke_factor	blender/scripts/startup/bl_ui/properties_paint_common.py:672
+widget	panel:SmoothStrokePanel	places-property	property:brush.smooth_stroke_radius	blender/scripts/startup/bl_ui/properties_paint_common.py:671
+widget	panel:SmoothStrokePanel	places-property	property:brush.use_smooth_stroke	blender/scripts/startup/bl_ui/properties_paint_common.py:659
+widget	panel:StrokePanel	places-operator	operator:paintcurve.draw	blender/scripts/startup/bl_ui/properties_paint_common.py:597
+widget	panel:StrokePanel	places-property	property:brush.dash_ratio	blender/scripts/startup/bl_ui/properties_paint_common.py:603
+widget	panel:StrokePanel	places-property	property:brush.dash_samples	blender/scripts/startup/bl_ui/properties_paint_common.py:604
+widget	panel:StrokePanel	places-property	property:brush.jitter	blender/scripts/startup/bl_ui/properties_paint_common.py:610
+widget	panel:StrokePanel	places-property	property:brush.jitter_absolute	blender/scripts/startup/bl_ui/properties_paint_common.py:612
+widget	panel:StrokePanel	places-property	property:brush.jitter_unit	blender/scripts/startup/bl_ui/properties_paint_common.py:627
+widget	panel:StrokePanel	places-property	property:brush.rate	blender/scripts/startup/bl_ui/properties_paint_common.py:576
+widget	panel:StrokePanel	places-property	property:brush.spacing	blender/scripts/startup/bl_ui/properties_paint_common.py:580
+widget	panel:StrokePanel	places-property	property:brush.spacing	blender/scripts/startup/bl_ui/properties_paint_common.py:585
+widget	panel:StrokePanel	places-property	property:brush.stroke_method	blender/scripts/startup/bl_ui/properties_paint_common.py:569
+widget	panel:StrokePanel	places-property	property:brush.use_edge_to_edge	blender/scripts/startup/bl_ui/properties_paint_common.py:573
+widget	panel:StrokePanel	places-property	property:brush.use_pressure_jitter	blender/scripts/startup/bl_ui/properties_paint_common.py:613
+widget	panel:StrokePanel	places-property	property:brush.use_pressure_spacing	blender/scripts/startup/bl_ui/properties_paint_common.py:581
+widget	panel:StrokePanel	places-property	property:brush.use_scene_spacing	blender/scripts/startup/bl_ui/properties_paint_common.py:588
+widget	panel:StrokePanel	places-property	property:brush.use_space_attenuation	blender/scripts/startup/bl_ui/properties_paint_common.py:592
+widget	panel:StrokePanel	places-property	property:settings.show_jitter_curve	blender/scripts/startup/bl_ui/properties_paint_common.py:615
+widget	panel:StrokePanel	places-template	template:template_ID	blender/scripts/startup/bl_ui/properties_paint_common.py:596
+widget	panel:StrokePanel	places-template	template:template_curve_mapping	blender/scripts/startup/bl_ui/properties_paint_common.py:626
+widget	panel:TextureMaskPanel	places-operator	operator:brush.stencil_fit_image_aspect	blender/scripts/startup/bl_ui/properties_paint_common.py:531
+widget	panel:TextureMaskPanel	places-operator	operator:brush.stencil_reset_transform	blender/scripts/startup/bl_ui/properties_paint_common.py:532
+widget	panel:TextureMaskPanel	places-property	property:brush.use_pressure_masking	blender/scripts/startup/bl_ui/properties_paint_common.py:535
+widget	panel:TextureMaskPanel	places-property	property:mask_tex_slot.angle	blender/scripts/startup/bl_ui/properties_paint_common.py:539
+widget	panel:TextureMaskPanel	places-property	property:mask_tex_slot.mask_map_mode	blender/scripts/startup/bl_ui/properties_paint_common.py:527
+widget	panel:TextureMaskPanel	places-property	property:mask_tex_slot.offset	blender/scripts/startup/bl_ui/properties_paint_common.py:549
+widget	panel:TextureMaskPanel	places-property	property:mask_tex_slot.random_angle	blender/scripts/startup/bl_ui/properties_paint_common.py:546
+widget	panel:TextureMaskPanel	places-property	property:mask_tex_slot.scale	blender/scripts/startup/bl_ui/properties_paint_common.py:550
+widget	panel:TextureMaskPanel	places-property	property:mask_tex_slot.use_rake	blender/scripts/startup/bl_ui/properties_paint_common.py:541
+widget	panel:TextureMaskPanel	places-property	property:mask_tex_slot.use_random	blender/scripts/startup/bl_ui/properties_paint_common.py:544
+widget	panel:TextureMaskPanel	places-template	template:template_ID_preview	blender/scripts/startup/bl_ui/properties_paint_common.py:524
+widget	property:action.case_method	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:3280 action.case_method	blender/scripts/startup/bl_operators/wm.py:3280
+widget	property:action.frame_end	resolves-to	property:Action.frame_end	blender/scripts/startup/bl_ui/space_dopesheet.py:723
+widget	property:action.frame_start	resolves-to	property:Action.frame_start	blender/scripts/startup/bl_ui/space_dopesheet.py:722
+widget	property:action.op_add	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:3285 action.op_add	blender/scripts/startup/bl_operators/wm.py:3285
+widget	property:action.op_remove	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:3284 action.op_remove	blender/scripts/startup/bl_operators/wm.py:3284
+widget	property:action.replace_dst	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:3258 action.replace_dst	blender/scripts/startup/bl_operators/wm.py:3258
+widget	property:action.replace_match_case	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:3273 action.replace_match_case	blender/scripts/startup/bl_operators/wm.py:3273
+widget	property:action.replace_src	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:3232 action.replace_src	blender/scripts/startup/bl_operators/wm.py:3232
+widget	property:action.set_method	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:3196 action.set_method	blender/scripts/startup/bl_operators/wm.py:3196
+widget	property:action.set_name	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:3202 action.set_name	blender/scripts/startup/bl_operators/wm.py:3202
+widget	property:action.strip_chars	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:3209 action.strip_chars	blender/scripts/startup/bl_operators/wm.py:3209
+widget	property:action.strip_part	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:3215 action.strip_part	blender/scripts/startup/bl_operators/wm.py:3215
+widget	property:action.type	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:3188 action.type	blender/scripts/startup/bl_operators/wm.py:3188
+widget	property:action.use_cyclic	resolves-to	property:Action.use_cyclic	blender/scripts/startup/bl_ui/space_dopesheet.py:725
+widget	property:action.use_frame_range	resolves-to	property:Action.use_frame_range	blender/scripts/startup/bl_ui/space_dopesheet.py:716
+widget	property:action.use_replace_regex_dst	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:3261 action.use_replace_regex_dst	blender/scripts/startup/bl_operators/wm.py:3261
+widget	property:action.use_replace_regex_src	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:3233 action.use_replace_regex_src	blender/scripts/startup/bl_operators/wm.py:3233
+widget	property:active_layer.alpha	resolves-to	property:MaskLayer.alpha	blender/scripts/startup/bl_ui/properties_mask_common.py:116
+widget	property:active_layer.blend	resolves-to	property:MaskLayer.blend	blender/scripts/startup/bl_ui/properties_mask_common.py:119
+widget	property:active_layer.falloff	resolves-to	property:MaskLayer.falloff	blender/scripts/startup/bl_ui/properties_mask_common.py:120
+widget	property:active_layer.fill_solver	resolves-to	property:MaskLayer.fill_solver	blender/scripts/startup/bl_ui/properties_mask_common.py:123
+widget	property:active_layer.invert	resolves-to	property:MaskLayer.invert	blender/scripts/startup/bl_ui/properties_mask_common.py:117
+widget	property:active_layer.use_fill_holes	resolves-to	property:MaskLayer.use_fill_holes	blender/scripts/startup/bl_ui/properties_mask_common.py:130
+widget	property:active_layer.use_fill_overlap	resolves-to	property:MaskLayer.use_fill_overlap	blender/scripts/startup/bl_ui/properties_mask_common.py:129
+widget	property:asset.local_id.asset_data.catalog_id	resolves-to	property:AssetMetaData.catalog_id	blender/scripts/startup/bl_ui/space_filebrowser.py:793
+widget	property:asset.local_id.asset_data.catalog_simple_name	resolves-to	property:AssetMetaData.catalog_simple_name	blender/scripts/startup/bl_ui/space_filebrowser.py:794
+widget	property:asset.local_id.name	resolves-to	property:ID.name	blender/scripts/startup/bl_ui/space_filebrowser.py:788
+widget	property:asset.metadata.catalog_id	resolves-to	property:AssetMetaData.catalog_id	blender/scripts/startup/bl_ui/space_filebrowser.py:802
+widget	property:asset.metadata.catalog_simple_name	resolves-to	property:AssetMetaData.catalog_simple_name	blender/scripts/startup/bl_ui/space_filebrowser.py:803
+widget	property:asset.name	resolves-to	property:AssetRepresentation.name	blender/scripts/startup/bl_ui/space_filebrowser.py:796
+widget	property:attribute.name	resolves-to	unresolved:blender/scripts/startup/bl_ui/properties_data_curves.py:144 attribute.name	blender/scripts/startup/bl_ui/properties_data_curves.py:144
+widget	property:attribute.name	resolves-to	unresolved:blender/scripts/startup/bl_ui/properties_data_grease_pencil.py:476 attribute.name	blender/scripts/startup/bl_ui/properties_data_grease_pencil.py:476
+widget	property:attribute.name	resolves-to	unresolved:blender/scripts/startup/bl_ui/properties_data_mesh.py:535 attribute.name	blender/scripts/startup/bl_ui/properties_data_mesh.py:535
+widget	property:attribute.name	resolves-to	unresolved:blender/scripts/startup/bl_ui/properties_data_mesh.py:658 attribute.name	blender/scripts/startup/bl_ui/properties_data_mesh.py:658
+widget	property:attribute.name	resolves-to	unresolved:blender/scripts/startup/bl_ui/properties_data_mesh.py:680 attribute.name	blender/scripts/startup/bl_ui/properties_data_mesh.py:680
+widget	property:attribute.name	resolves-to	unresolved:blender/scripts/startup/bl_ui/properties_data_pointcloud.py:112 attribute.name	blender/scripts/startup/bl_ui/properties_data_pointcloud.py:112
+widget	property:bcoll.is_local_override	resolves-to	unresolved:blender/scripts/startup/bl_ui/properties_data_armature.py:95 bcoll.is_local_override	blender/scripts/startup/bl_ui/properties_data_armature.py:95
+widget	property:bcoll.is_visible	resolves-to	unresolved:blender/scripts/startup/bl_ui/properties_data_armature.py:97 bcoll.is_visible	blender/scripts/startup/bl_ui/properties_data_armature.py:97
+widget	property:bcoll.name	resolves-to	unresolved:blender/scripts/startup/bl_ui/properties_data_armature.py:91 bcoll.name	blender/scripts/startup/bl_ui/properties_data_armature.py:91
+widget	property:brush.cursor_color_add	resolves-to	property:Brush.cursor_color_add	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:150
+widget	property:brush.cursor_color_add	resolves-to	property:Brush.cursor_color_add	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:158
+widget	property:brush.cursor_color_add	resolves-to	property:Brush.cursor_color_add	blender/scripts/startup/bl_ui/properties_paint_common.py:760
+widget	property:brush.cursor_color_subtract	resolves-to	property:Brush.cursor_color_subtract	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:152
+widget	property:brush.cursor_color_subtract	resolves-to	property:Brush.cursor_color_subtract	blender/scripts/startup/bl_ui/properties_paint_common.py:762
+widget	property:brush.cursor_overlay_alpha	resolves-to	property:Brush.cursor_overlay_alpha	blender/scripts/startup/bl_ui/properties_paint_common.py:768
+widget	property:brush.curve_distance_falloff_preset	resolves-to	property:Brush.curve_distance_falloff_preset	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:187
+widget	property:brush.curve_distance_falloff_preset	resolves-to	property:Brush.curve_distance_falloff_preset	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:189
+widget	property:brush.curve_distance_falloff_preset	resolves-to	property:Brush.curve_distance_falloff_preset	blender/scripts/startup/bl_ui/properties_paint_common.py:703
+widget	property:brush.curve_distance_falloff_preset	resolves-to	property:Brush.curve_distance_falloff_preset	blender/scripts/startup/bl_ui/properties_paint_common.py:706
+widget	property:brush.dash_ratio	resolves-to	property:Brush.dash_ratio	blender/scripts/startup/bl_ui/properties_paint_common.py:603
+widget	property:brush.dash_samples	resolves-to	property:Brush.dash_samples	blender/scripts/startup/bl_ui/properties_paint_common.py:604
+widget	property:brush.falloff_shape	resolves-to	property:Brush.falloff_shape	blender/scripts/startup/bl_ui/properties_paint_common.py:729
+widget	property:brush.jitter	resolves-to	property:Brush.jitter	blender/scripts/startup/bl_ui/properties_paint_common.py:610
+widget	property:brush.jitter_absolute	resolves-to	property:Brush.jitter_absolute	blender/scripts/startup/bl_ui/properties_paint_common.py:612
+widget	property:brush.jitter_unit	resolves-to	property:Brush.jitter_unit	blender/scripts/startup/bl_ui/properties_paint_common.py:627
+widget	property:brush.mask_overlay_alpha	resolves-to	property:Brush.mask_overlay_alpha	blender/scripts/startup/bl_ui/properties_paint_common.py:792
+widget	property:brush.name	resolves-to	property:ID.name	blender/scripts/startup/bl_ui/properties_paint_common.py:407
+widget	property:brush.rate	resolves-to	property:Brush.rate	blender/scripts/startup/bl_ui/properties_paint_common.py:576
+widget	property:brush.smooth_stroke_factor	resolves-to	property:Brush.smooth_stroke_factor	blender/scripts/startup/bl_ui/properties_paint_common.py:672
+widget	property:brush.smooth_stroke_radius	resolves-to	property:Brush.smooth_stroke_radius	blender/scripts/startup/bl_ui/properties_paint_common.py:671
+widget	property:brush.spacing	resolves-to	property:Brush.spacing	blender/scripts/startup/bl_ui/properties_paint_common.py:580
+widget	property:brush.spacing	resolves-to	property:Brush.spacing	blender/scripts/startup/bl_ui/properties_paint_common.py:585
+widget	property:brush.stroke_method	resolves-to	property:Brush.stroke_method	blender/scripts/startup/bl_ui/properties_paint_common.py:569
+widget	property:brush.texture_overlay_alpha	resolves-to	property:Brush.texture_overlay_alpha	blender/scripts/startup/bl_ui/properties_paint_common.py:781
+widget	property:brush.use_cursor_overlay	resolves-to	property:Brush.use_cursor_overlay	blender/scripts/startup/bl_ui/properties_paint_common.py:770
+widget	property:brush.use_cursor_overlay_override	resolves-to	property:Brush.use_cursor_overlay_override	blender/scripts/startup/bl_ui/properties_paint_common.py:769
+widget	property:brush.use_edge_to_edge	resolves-to	property:Brush.use_edge_to_edge	blender/scripts/startup/bl_ui/properties_paint_common.py:573
+widget	property:brush.use_pressure_jitter	resolves-to	property:Brush.use_pressure_jitter	blender/scripts/startup/bl_ui/properties_paint_common.py:613
+widget	property:brush.use_pressure_masking	resolves-to	property:Brush.use_pressure_masking	blender/scripts/startup/bl_ui/properties_paint_common.py:535
+widget	property:brush.use_pressure_spacing	resolves-to	property:Brush.use_pressure_spacing	blender/scripts/startup/bl_ui/properties_paint_common.py:581
+widget	property:brush.use_primary_overlay	resolves-to	property:Brush.use_primary_overlay	blender/scripts/startup/bl_ui/properties_paint_common.py:784
+widget	property:brush.use_primary_overlay_override	resolves-to	property:Brush.use_primary_overlay_override	blender/scripts/startup/bl_ui/properties_paint_common.py:782
+widget	property:brush.use_scene_spacing	resolves-to	property:Brush.use_scene_spacing	blender/scripts/startup/bl_ui/properties_paint_common.py:588
+widget	property:brush.use_secondary_overlay	resolves-to	property:Brush.use_secondary_overlay	blender/scripts/startup/bl_ui/properties_paint_common.py:795
+widget	property:brush.use_secondary_overlay_override	resolves-to	property:Brush.use_secondary_overlay_override	blender/scripts/startup/bl_ui/properties_paint_common.py:793
+widget	property:brush.use_smooth_stroke	resolves-to	property:Brush.use_smooth_stroke	blender/scripts/startup/bl_ui/properties_paint_common.py:659
+widget	property:brush.use_space_attenuation	resolves-to	property:Brush.use_space_attenuation	blender/scripts/startup/bl_ui/properties_paint_common.py:592
+widget	property:context.screen.show_statusbar	resolves-to	property:Screen.show_statusbar	blender/scripts/startup/bl_ui/space_topbar.py:578
+widget	property:context.space_data.pivot_point	resolves-to	property:SpaceClipEditor.pivot_point	blender/scripts/startup/bl_ui/space_clip.py:1744
+widget	property:context.space_data.pivot_point	resolves-to	property:SpaceClipEditor.pivot_point	blender/scripts/startup/bl_ui/space_clip.py:1745
+widget	property:context.space_data.pivot_point	resolves-to	property:SpaceClipEditor.pivot_point	blender/scripts/startup/bl_ui/space_clip.py:1746
+widget	property:context.space_data.pivot_point	resolves-to	property:SpaceClipEditor.pivot_point	blender/scripts/startup/bl_ui/space_clip.py:1747
+widget	property:context.space_data.pivot_point	resolves-to	property:SpaceClipEditor.pivot_point	blender/scripts/startup/bl_ui/space_graph.py:569
+widget	property:context.space_data.pivot_point	resolves-to	property:SpaceClipEditor.pivot_point	blender/scripts/startup/bl_ui/space_graph.py:570
+widget	property:context.space_data.pivot_point	resolves-to	property:SpaceClipEditor.pivot_point	blender/scripts/startup/bl_ui/space_graph.py:571
+widget	property:context.space_data.pivot_point	resolves-to	property:SpaceGraphEditor.pivot_point	blender/scripts/startup/bl_ui/space_clip.py:1744
+widget	property:context.space_data.pivot_point	resolves-to	property:SpaceGraphEditor.pivot_point	blender/scripts/startup/bl_ui/space_clip.py:1745
+widget	property:context.space_data.pivot_point	resolves-to	property:SpaceGraphEditor.pivot_point	blender/scripts/startup/bl_ui/space_clip.py:1746
+widget	property:context.space_data.pivot_point	resolves-to	property:SpaceGraphEditor.pivot_point	blender/scripts/startup/bl_ui/space_clip.py:1747
+widget	property:context.space_data.pivot_point	resolves-to	property:SpaceGraphEditor.pivot_point	blender/scripts/startup/bl_ui/space_graph.py:569
+widget	property:context.space_data.pivot_point	resolves-to	property:SpaceGraphEditor.pivot_point	blender/scripts/startup/bl_ui/space_graph.py:570
+widget	property:context.space_data.pivot_point	resolves-to	property:SpaceGraphEditor.pivot_point	blender/scripts/startup/bl_ui/space_graph.py:571
+widget	property:context.space_data.pivot_point	resolves-to	property:SpaceImageEditor.pivot_point	blender/scripts/startup/bl_ui/space_clip.py:1744
+widget	property:context.space_data.pivot_point	resolves-to	property:SpaceImageEditor.pivot_point	blender/scripts/startup/bl_ui/space_clip.py:1745
+widget	property:context.space_data.pivot_point	resolves-to	property:SpaceImageEditor.pivot_point	blender/scripts/startup/bl_ui/space_clip.py:1746
+widget	property:context.space_data.pivot_point	resolves-to	property:SpaceImageEditor.pivot_point	blender/scripts/startup/bl_ui/space_clip.py:1747
+widget	property:context.space_data.pivot_point	resolves-to	property:SpaceImageEditor.pivot_point	blender/scripts/startup/bl_ui/space_graph.py:569
+widget	property:context.space_data.pivot_point	resolves-to	property:SpaceImageEditor.pivot_point	blender/scripts/startup/bl_ui/space_graph.py:570
+widget	property:context.space_data.pivot_point	resolves-to	property:SpaceImageEditor.pivot_point	blender/scripts/startup/bl_ui/space_graph.py:571
+widget	property:context.space_data.show_gizmo	resolves-to	property:SpaceClipEditor.show_gizmo	blender/scripts/startup/bl_ui/space_view3d.py:6114
+widget	property:context.space_data.show_gizmo	resolves-to	property:SpaceImageEditor.show_gizmo	blender/scripts/startup/bl_ui/space_view3d.py:6114
+widget	property:context.space_data.show_gizmo	resolves-to	property:SpaceNodeEditor.show_gizmo	blender/scripts/startup/bl_ui/space_view3d.py:6114
+widget	property:context.space_data.show_gizmo	resolves-to	property:SpaceSequenceEditor.show_gizmo	blender/scripts/startup/bl_ui/space_view3d.py:6114
+widget	property:context.space_data.show_gizmo	resolves-to	property:SpaceView3D.show_gizmo	blender/scripts/startup/bl_ui/space_view3d.py:6114
+widget	property:context.tool_settings.sculpt.transform_mode	resolves-to	property:Sculpt.transform_mode	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:317
+widget	property:context.tool_settings.use_uv_custom_region	resolves-to	property:ToolSettings.use_uv_custom_region	blender/scripts/startup/bl_ui/space_image.py:485
+widget	property:direntry.name	resolves-to	property:FileBrowserFSMenuEntry.name	blender/scripts/startup/bl_ui/space_filebrowser.py:218
+widget	property:dopesheet.filter_collection	resolves-to	property:DopeSheet.filter_collection	blender/scripts/startup/bl_ui/space_dopesheet.py:90
+widget	property:dopesheet.filter_fcurve_name	resolves-to	property:DopeSheet.filter_fcurve_name	blender/scripts/startup/bl_ui/space_dopesheet.py:83
+widget	property:dopesheet.filter_text	resolves-to	property:DopeSheet.filter_text	blender/scripts/startup/bl_ui/space_dopesheet.py:86
+widget	property:dopesheet.show_armatures	resolves-to	property:DopeSheet.show_armatures	blender/scripts/startup/bl_ui/space_dopesheet.py:106
+widget	property:dopesheet.show_cache_files	resolves-to	property:DopeSheet.show_cache_files	blender/scripts/startup/bl_ui/space_dopesheet.py:145
+widget	property:dopesheet.show_cameras	resolves-to	property:DopeSheet.show_cameras	blender/scripts/startup/bl_ui/space_dopesheet.py:108
+widget	property:dopesheet.show_curves	resolves-to	property:DopeSheet.show_curves	blender/scripts/startup/bl_ui/space_dopesheet.py:116
+widget	property:dopesheet.show_gpencil	resolves-to	property:DopeSheet.show_gpencil	blender/scripts/startup/bl_ui/space_dopesheet.py:110
+widget	property:dopesheet.show_hair_curves	resolves-to	property:DopeSheet.show_hair_curves	blender/scripts/startup/bl_ui/space_dopesheet.py:122
+widget	property:dopesheet.show_hidden	resolves-to	property:DopeSheet.show_hidden	blender/scripts/startup/bl_ui/space_dopesheet.py:66
+widget	property:dopesheet.show_lattices	resolves-to	property:DopeSheet.show_lattices	blender/scripts/startup/bl_ui/space_dopesheet.py:118
+widget	property:dopesheet.show_lightprobes	resolves-to	property:DopeSheet.show_lightprobes	blender/scripts/startup/bl_ui/space_dopesheet.py:128
+widget	property:dopesheet.show_lights	resolves-to	property:DopeSheet.show_lights	blender/scripts/startup/bl_ui/space_dopesheet.py:112
+widget	property:dopesheet.show_linestyles	resolves-to	property:DopeSheet.show_linestyles	blender/scripts/startup/bl_ui/space_dopesheet.py:135
+widget	property:dopesheet.show_materials	resolves-to	property:DopeSheet.show_materials	blender/scripts/startup/bl_ui/space_dopesheet.py:139
+widget	property:dopesheet.show_meshes	resolves-to	property:DopeSheet.show_meshes	blender/scripts/startup/bl_ui/space_dopesheet.py:114
+widget	property:dopesheet.show_metaballs	resolves-to	property:DopeSheet.show_metaballs	blender/scripts/startup/bl_ui/space_dopesheet.py:120
+widget	property:dopesheet.show_missing_nla	resolves-to	property:DopeSheet.show_missing_nla	blender/scripts/startup/bl_ui/space_dopesheet.py:69
+widget	property:dopesheet.show_modifiers	resolves-to	property:DopeSheet.show_modifiers	blender/scripts/startup/bl_ui/space_dopesheet.py:160
+widget	property:dopesheet.show_movieclips	resolves-to	property:DopeSheet.show_movieclips	blender/scripts/startup/bl_ui/space_dopesheet.py:147
+widget	property:dopesheet.show_nodes	resolves-to	property:DopeSheet.show_nodes	blender/scripts/startup/bl_ui/space_dopesheet.py:102
+widget	property:dopesheet.show_only_errors	resolves-to	property:DopeSheet.show_only_errors	blender/scripts/startup/bl_ui/space_dopesheet.py:71
+widget	property:dopesheet.show_only_selected	resolves-to	property:DopeSheet.show_only_selected	blender/scripts/startup/bl_ui/space_dopesheet.py:65
+widget	property:dopesheet.show_particles	resolves-to	property:DopeSheet.show_particles	blender/scripts/startup/bl_ui/space_dopesheet.py:133
+widget	property:dopesheet.show_pointclouds	resolves-to	property:DopeSheet.show_pointclouds	blender/scripts/startup/bl_ui/space_dopesheet.py:124
+widget	property:dopesheet.show_scenes	resolves-to	property:DopeSheet.show_scenes	blender/scripts/startup/bl_ui/space_dopesheet.py:101
+widget	property:dopesheet.show_shapekeys	resolves-to	property:DopeSheet.show_shapekeys	blender/scripts/startup/bl_ui/space_dopesheet.py:143
+widget	property:dopesheet.show_speakers	resolves-to	property:DopeSheet.show_speakers	blender/scripts/startup/bl_ui/space_dopesheet.py:137
+widget	property:dopesheet.show_textures	resolves-to	property:DopeSheet.show_textures	blender/scripts/startup/bl_ui/space_dopesheet.py:141
+widget	property:dopesheet.show_transforms	resolves-to	property:DopeSheet.show_transforms	blender/scripts/startup/bl_ui/space_dopesheet.py:157
+widget	property:dopesheet.show_volumes	resolves-to	property:DopeSheet.show_volumes	blender/scripts/startup/bl_ui/space_dopesheet.py:126
+widget	property:dopesheet.show_worlds	resolves-to	property:DopeSheet.show_worlds	blender/scripts/startup/bl_ui/space_dopesheet.py:131
+widget	property:dopesheet.use_datablock_sort	resolves-to	property:DopeSheet.use_datablock_sort	blender/scripts/startup/bl_ui/space_dopesheet.py:167
+widget	property:filter_id.identifier	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_filebrowser.py:646 filter_id.identifier	blender/scripts/startup/bl_ui/space_filebrowser.py:646
+widget	property:gp_settings.show_lasso	resolves-to	property:BrushGpencilSettings.show_lasso	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:144
+widget	property:gp_settings.use_edit_position	resolves-to	property:BrushGpencilSettings.use_edit_position	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:69
+widget	property:gp_settings.use_edit_strength	resolves-to	property:BrushGpencilSettings.use_edit_strength	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:70
+widget	property:gp_settings.use_edit_thickness	resolves-to	property:BrushGpencilSettings.use_edit_thickness	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:71
+widget	property:gp_settings.use_edit_uv	resolves-to	property:BrushGpencilSettings.use_edit_uv	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:72
+widget	property:gpcolor.color	resolves-to	property:MaterialGPencilStyle.color	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:574
+widget	property:gpcolor.fill_color	resolves-to	property:MaterialGPencilStyle.fill_color	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:576
+widget	property:gpcolor.ghost	resolves-to	property:MaterialGPencilStyle.ghost	blender/scripts/startup/bl_ui/properties_material_gpencil.py:70
+widget	property:gpcolor.hide	resolves-to	property:MaterialGPencilStyle.hide	blender/scripts/startup/bl_ui/properties_material_gpencil.py:71
+widget	property:gpcolor.lock	resolves-to	property:MaterialGPencilStyle.lock	blender/scripts/startup/bl_ui/properties_material_gpencil.py:72
+widget	property:gpl.annotation_hide	resolves-to	unresolved:blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:340 gpl.annotation_hide	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:340
+widget	property:gpl.annotation_onion_after_color	resolves-to	property:AnnotationLayer.annotation_onion_after_color	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:486
+widget	property:gpl.annotation_onion_after_range	resolves-to	property:AnnotationLayer.annotation_onion_after_range	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:487
+widget	property:gpl.annotation_onion_before_color	resolves-to	property:AnnotationLayer.annotation_onion_before_color	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:479
+widget	property:gpl.annotation_onion_before_range	resolves-to	property:AnnotationLayer.annotation_onion_before_range	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:480
+widget	property:gpl.annotation_onion_use_custom_color	resolves-to	property:AnnotationLayer.annotation_onion_use_custom_color	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:471
+widget	property:gpl.annotation_opacity	resolves-to	property:AnnotationLayer.annotation_opacity	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:422
+widget	property:gpl.color	resolves-to	property:AnnotationLayer.color	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:195
+widget	property:gpl.color	resolves-to	property:AnnotationLayer.color	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:198
+widget	property:gpl.color	resolves-to	property:AnnotationLayer.color	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:205
+widget	property:gpl.color	resolves-to	property:AnnotationLayer.color	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:212
+widget	property:gpl.color	resolves-to	unresolved:blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:333 gpl.color	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:333
+widget	property:gpl.info	resolves-to	unresolved:blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:334 gpl.info	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:334
+widget	property:gpl.lock_frame	resolves-to	property:AnnotationLayer.lock_frame	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:437
+widget	property:gpl.show_in_front	resolves-to	unresolved:blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:338 gpl.show_in_front	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:338
+widget	property:gpl.thickness	resolves-to	property:AnnotationLayer.thickness	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:423
+widget	property:gpl.use_annotation_onion_skinning	resolves-to	property:AnnotationLayer.use_annotation_onion_skinning	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:463
+widget	property:grease_pencil.use_autolock_layers	resolves-to	property:GreasePencil.use_autolock_layers	blender/scripts/startup/bl_ui/properties_data_grease_pencil.py:216
+widget	property:item.active_render	resolves-to	property:MeshUVLoopLayer.active_render	blender/scripts/startup/bl_ui/properties_data_mesh.py:137
+widget	property:item.is_selected	resolves-to	unresolved:blender/scripts/startup/bl_ui/properties_data_armature.py:389 item.is_selected	blender/scripts/startup/bl_ui/properties_data_armature.py:389
+widget	property:item.name	resolves-to	property:AOV.name	blender/scripts/startup/bl_ui/properties_view_layer.py:36
+widget	property:item.name	resolves-to	property:MeshUVLoopLayer.name	blender/scripts/startup/bl_ui/properties_data_mesh.py:135
+widget	property:item.name	resolves-to	unresolved:blender/scripts/startup/bl_ui/properties_data_armature.py:388 item.name	blender/scripts/startup/bl_ui/properties_data_armature.py:388
+widget	property:item.type	resolves-to	property:AOV.type	blender/scripts/startup/bl_ui/properties_view_layer.py:37
+widget	property:kc_prefs.select_mouse	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:3428 kc_prefs.select_mouse	blender/scripts/startup/bl_operators/wm.py:3428
+widget	property:kc_prefs.spacebar_action	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:3431 kc_prefs.spacebar_action	blender/scripts/startup/bl_operators/wm.py:3431
+widget	property:layer.channel_color	resolves-to	property:GreasePencilTreeNode.channel_color	blender/scripts/startup/bl_ui/properties_data_grease_pencil.py:155
+widget	property:layer.ignore_locked_materials	resolves-to	property:GreasePencilLayer.ignore_locked_materials	blender/scripts/startup/bl_ui/properties_data_grease_pencil.py:219
+widget	property:layer.parent	resolves-to	property:GreasePencilLayer.parent	blender/scripts/startup/bl_ui/properties_data_grease_pencil.py:125
+widget	property:layer.parent_bone	resolves-to	property:GreasePencilLayer.parent_bone	blender/scripts/startup/bl_ui/properties_data_grease_pencil.py:129
+widget	property:layer.pass_index	resolves-to	property:GreasePencilLayer.pass_index	blender/scripts/startup/bl_ui/properties_data_grease_pencil.py:134
+widget	property:layer.radius_offset	resolves-to	property:GreasePencilLayer.radius_offset	blender/scripts/startup/bl_ui/properties_data_grease_pencil.py:112
+widget	property:layer.rotation	resolves-to	property:GreasePencilLayer.rotation	blender/scripts/startup/bl_ui/properties_data_grease_pencil.py:90
+widget	property:layer.scale	resolves-to	property:GreasePencilLayer.scale	blender/scripts/startup/bl_ui/properties_data_grease_pencil.py:93
+widget	property:layer.tint_color	resolves-to	property:GreasePencilLayer.tint_color	blender/scripts/startup/bl_ui/properties_data_grease_pencil.py:108
+widget	property:layer.tint_factor	resolves-to	property:GreasePencilLayer.tint_factor	blender/scripts/startup/bl_ui/properties_data_grease_pencil.py:109
+widget	property:layer.translation	resolves-to	property:GreasePencilLayer.translation	blender/scripts/startup/bl_ui/properties_data_grease_pencil.py:87
+widget	property:layer.use_masks	resolves-to	property:GreasePencilTreeNode.use_masks	blender/scripts/startup/bl_ui/properties_data_grease_pencil.py:45
+widget	property:layer.use_viewlayer_masks	resolves-to	property:GreasePencilLayer.use_viewlayer_masks	blender/scripts/startup/bl_ui/properties_data_grease_pencil.py:142
+widget	property:layer.viewlayer_render	resolves-to	property:GreasePencilLayer.viewlayer_render	blender/scripts/startup/bl_ui/properties_data_grease_pencil.py:137
+widget	property:lineset.name	resolves-to	property:FreestyleLineSet.name	blender/scripts/startup/bl_ui/properties_freestyle.py:119
+widget	property:lineset.show_render	resolves-to	property:FreestyleLineSet.show_render	blender/scripts/startup/bl_ui/properties_freestyle.py:120
+widget	property:ma.name	resolves-to	property:ID.name	blender/scripts/startup/bl_ui/properties_material.py:39
+widget	property:ma.name	resolves-to	property:ID.name	blender/scripts/startup/bl_ui/properties_material_gpencil.py:62
+widget	property:mask.frame_end	resolves-to	property:Mask.frame_end	blender/scripts/startup/bl_ui/properties_mask_common.py:72
+widget	property:mask.frame_start	resolves-to	property:Mask.frame_start	blender/scripts/startup/bl_ui/properties_mask_common.py:71
+widget	property:mask.hide	resolves-to	property:GreasePencilLayerMask.hide	blender/scripts/startup/bl_ui/properties_data_grease_pencil.py:37
+widget	property:mask.hide	resolves-to	property:MaskLayer.hide	blender/scripts/startup/bl_ui/properties_mask_common.py:45
+widget	property:mask.hide_render	resolves-to	property:MaskLayer.hide_render	blender/scripts/startup/bl_ui/properties_mask_common.py:47
+widget	property:mask.hide_select	resolves-to	property:MaskLayer.hide_select	blender/scripts/startup/bl_ui/properties_mask_common.py:46
+widget	property:mask.invert	resolves-to	property:GreasePencilLayerMask.invert	blender/scripts/startup/bl_ui/properties_data_grease_pencil.py:36
+widget	property:mask.name	resolves-to	property:GreasePencilLayerMask.name	blender/scripts/startup/bl_ui/properties_data_grease_pencil.py:35
+widget	property:mask.name	resolves-to	property:MaskLayer.name	blender/scripts/startup/bl_ui/properties_mask_common.py:43
+widget	property:mask_tex_slot.angle	resolves-to	property:BrushTextureSlot.angle	blender/scripts/startup/bl_ui/properties_paint_common.py:539
+widget	property:mask_tex_slot.mask_map_mode	resolves-to	property:BrushTextureSlot.mask_map_mode	blender/scripts/startup/bl_ui/properties_paint_common.py:527
+widget	property:mask_tex_slot.offset	resolves-to	property:TextureSlot.offset	blender/scripts/startup/bl_ui/properties_paint_common.py:549
+widget	property:mask_tex_slot.random_angle	resolves-to	property:BrushTextureSlot.random_angle	blender/scripts/startup/bl_ui/properties_paint_common.py:546
+widget	property:mask_tex_slot.scale	resolves-to	property:TextureSlot.scale	blender/scripts/startup/bl_ui/properties_paint_common.py:550
+widget	property:mask_tex_slot.use_rake	resolves-to	property:BrushTextureSlot.use_rake	blender/scripts/startup/bl_ui/properties_paint_common.py:541
+widget	property:mask_tex_slot.use_random	resolves-to	property:BrushTextureSlot.use_random	blender/scripts/startup/bl_ui/properties_paint_common.py:544
+widget	property:md.show_render	resolves-to	unresolved:blender/scripts/startup/bl_ui/properties_particle.py:148 md.show_render	blender/scripts/startup/bl_ui/properties_particle.py:148
+widget	property:md.show_viewport	resolves-to	unresolved:blender/scripts/startup/bl_ui/properties_particle.py:142 md.show_viewport	blender/scripts/startup/bl_ui/properties_particle.py:142
+widget	property:metadata.preferred_import_method	resolves-to	property:AssetMetaData.preferred_import_method	blender/scripts/startup/bl_ui/space_filebrowser.py:845
+widget	property:metadata.preferred_import_method	resolves-to	property:AssetMetaData.preferred_import_method	blender/scripts/startup/bl_ui/space_filebrowser.py:851
+widget	property:metadata.use_preferred_import_method	resolves-to	property:AssetMetaData.use_preferred_import_method	blender/scripts/startup/bl_ui/space_filebrowser.py:848
+widget	property:orient_slot.type	resolves-to	property:TransformOrientationSlot.type	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:113
+widget	property:params.asset_access	resolves-to	property:FileAssetSelectParams.asset_access	blender/scripts/startup/bl_ui/space_filebrowser.py:652
+widget	property:params.display_size	resolves-to	property:FileSelectParams.display_size	blender/scripts/startup/bl_ui/space_filebrowser.py:611
+widget	property:params.display_size_discrete	resolves-to	property:FileSelectParams.display_size_discrete	blender/scripts/startup/bl_ui/space_filebrowser.py:513
+widget	property:params.display_size_discrete	resolves-to	property:FileSelectParams.display_size_discrete	blender/scripts/startup/bl_ui/space_filebrowser.py:573
+widget	property:params.display_size_discrete	resolves-to	property:FileSelectParams.display_size_discrete	blender/scripts/startup/bl_ui/space_filebrowser.py:689
+widget	property:params.display_size_discrete	resolves-to	property:FileSelectParams.display_size_discrete	blender/scripts/startup/bl_ui/space_filebrowser.py:944
+widget	property:params.display_type	resolves-to	property:FileSelectParams.display_type	blender/scripts/startup/bl_ui/space_filebrowser.py:571
+widget	property:params.display_type	resolves-to	property:FileSelectParams.display_type	blender/scripts/startup/bl_ui/space_filebrowser.py:608
+widget	property:params.import_method	resolves-to	property:FileAssetSelectParams.import_method	blender/scripts/startup/bl_ui/space_filebrowser.py:749
+widget	property:params.instance_collections_on_append	resolves-to	property:FileAssetSelectParams.instance_collections_on_append	blender/scripts/startup/bl_ui/space_filebrowser.py:753
+widget	property:params.instance_collections_on_link	resolves-to	property:FileAssetSelectParams.instance_collections_on_link	blender/scripts/startup/bl_ui/space_filebrowser.py:752
+widget	property:params.list_column_size	resolves-to	property:FileSelectParams.list_column_size	blender/scripts/startup/bl_ui/space_filebrowser.py:615
+widget	property:params.list_display_size	resolves-to	property:FileSelectParams.list_display_size	blender/scripts/startup/bl_ui/space_filebrowser.py:613
+widget	property:params.recursion_level	resolves-to	property:FileSelectParams.recursion_level	blender/scripts/startup/bl_ui/space_filebrowser.py:514
+widget	property:params.recursion_level	resolves-to	property:FileSelectParams.recursion_level	blender/scripts/startup/bl_ui/space_filebrowser.py:574
+widget	property:params.sort_method	resolves-to	property:FileSelectParams.sort_method	blender/scripts/startup/bl_ui/space_filebrowser.py:575
+widget	property:params.sort_method	resolves-to	property:FileSelectParams.sort_method	blender/scripts/startup/bl_ui/space_filebrowser.py:619
+widget	property:params.sort_method	resolves-to	property:FileSelectParams.sort_method	blender/scripts/startup/bl_ui/space_filebrowser.py:945
+widget	property:parent.id	resolves-to	property:MaskParent.id	blender/scripts/startup/bl_ui/properties_mask_common.py:204
+widget	property:parent.parent	resolves-to	property:MaskParent.parent	blender/scripts/startup/bl_ui/properties_mask_common.py:213
+widget	property:parent.sub_parent	resolves-to	property:MaskParent.sub_parent	blender/scripts/startup/bl_ui/properties_mask_common.py:219
+widget	property:parent.sub_parent	resolves-to	property:MaskParent.sub_parent	blender/scripts/startup/bl_ui/properties_mask_common.py:224
+widget	property:parent.type	resolves-to	property:MaskParent.type	blender/scripts/startup/bl_ui/properties_mask_common.py:211
+widget	property:prefs.use_preferences_save	resolves-to	property:Preferences.use_preferences_save	blender/scripts/startup/bl_ui/space_userpref.py:124
+widget	property:prefs.view.language	resolves-to	property:PreferencesView.language	blender/scripts/startup/bl_operators/wm.py:3406
+widget	property:props.arrowstyle_end	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:238 props.arrowstyle_end	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:238
+widget	property:props.arrowstyle_end	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:242 props.arrowstyle_end	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:242
+widget	property:props.arrowstyle_start	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:236 props.arrowstyle_start	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:236
+widget	property:props.arrowstyle_start	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:241 props.arrowstyle_start	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:241
+widget	property:props.axis_type	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:106 props.axis_type	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:106
+widget	property:props.plane_aspect_base	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:577 props.plane_aspect_base	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:577
+widget	property:props.plane_aspect_depth	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:580 props.plane_aspect_depth	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:580
+widget	property:props.plane_origin_base	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:576 props.plane_origin_base	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:576
+widget	property:props.plane_origin_depth	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:579 props.plane_origin_depth	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:579
+widget	property:props.smooth_stroke_factor	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:1558 props.smooth_stroke_factor	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:1558
+widget	property:props.smooth_stroke_radius	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:1557 props.smooth_stroke_radius	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:1557
+widget	property:props.stabilizer_factor	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:251 props.stabilizer_factor	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:251
+widget	property:props.stabilizer_factor	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:257 props.stabilizer_factor	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:257
+widget	property:props.stabilizer_radius	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:250 props.stabilizer_radius	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:250
+widget	property:props.stabilizer_radius	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:256 props.stabilizer_radius	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:256
+widget	property:props.use_smooth_stroke	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:1551 props.use_smooth_stroke	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:1551
+widget	property:props.use_stabilizer	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:247 props.use_stabilizer	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:247
+widget	property:props.use_stabilizer	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:253 props.use_stabilizer	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:253
+widget	property:psys.name	resolves-to	property:ParticleSystem.name	blender/scripts/startup/bl_ui/properties_particle.py:140
+widget	property:rd.compositor_denoise_device	resolves-to	property:RenderSettings.compositor_denoise_device	blender/scripts/startup/bl_ui/properties_render.py:867
+widget	property:rd.compositor_denoise_final_quality	resolves-to	property:RenderSettings.compositor_denoise_final_quality	blender/scripts/startup/bl_ui/properties_render.py:869
+widget	property:rd.compositor_denoise_preview_quality	resolves-to	property:RenderSettings.compositor_denoise_preview_quality	blender/scripts/startup/bl_ui/properties_render.py:868
+widget	property:rd.compositor_device	resolves-to	property:RenderSettings.compositor_device	blender/scripts/startup/bl_ui/properties_render.py:849
+widget	property:rd.compositor_precision	resolves-to	property:RenderSettings.compositor_precision	blender/scripts/startup/bl_ui/properties_render.py:851
+widget	property:rd.simplify_gpencil	resolves-to	property:RenderSettings.simplify_gpencil	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:587
+widget	property:rd.simplify_gpencil_antialiasing	resolves-to	property:RenderSettings.simplify_gpencil_antialiasing	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:604
+widget	property:rd.simplify_gpencil_modifier	resolves-to	property:RenderSettings.simplify_gpencil_modifier	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:601
+widget	property:rd.simplify_gpencil_onplay	resolves-to	property:RenderSettings.simplify_gpencil_onplay	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:599
+widget	property:rd.simplify_gpencil_shader_fx	resolves-to	property:RenderSettings.simplify_gpencil_shader_fx	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:602
+widget	property:rd.simplify_gpencil_tint	resolves-to	property:RenderSettings.simplify_gpencil_tint	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:603
+widget	property:rd.simplify_gpencil_view_fill	resolves-to	property:RenderSettings.simplify_gpencil_view_fill	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:600
+widget	property:rd.use_lock_interface	resolves-to	property:RenderSettings.use_lock_interface	blender/scripts/startup/bl_ui/space_topbar.py:508
+widget	property:repo.enabled	resolves-to	property:UserExtensionRepo.enabled	blender/scripts/startup/bl_ui/space_userpref.py:1772
+widget	property:repo.name	resolves-to	property:UserExtensionRepo.name	blender/scripts/startup/bl_ui/space_userpref.py:1762
+widget	property:rna_item.'["{:s}"]'.format(escape_identifier(self.property_name))	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:2160 rna_item.'["{:s}"]'.format(escape_identifier(self.property_name))	blender/scripts/startup/bl_operators/wm.py:2160
+widget	property:sc.show_locked_time	resolves-to	property:Space.show_locked_time	blender/scripts/startup/bl_ui/space_clip.py:1357
+widget	property:sc.show_metadata	resolves-to	property:SpaceClipEditor.show_metadata	blender/scripts/startup/bl_ui/space_clip.py:1339
+widget	property:sc.show_region_hud	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_clip.py:1336 sc.show_region_hud	blender/scripts/startup/bl_ui/space_clip.py:1336
+widget	property:sc.show_region_toolbar	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_clip.py:1334 sc.show_region_toolbar	blender/scripts/startup/bl_ui/space_clip.py:1334
+widget	property:sc.show_region_ui	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_clip.py:1335 sc.show_region_ui	blender/scripts/startup/bl_ui/space_clip.py:1335
+widget	property:sc.show_seconds	resolves-to	property:SpaceClipEditor.show_seconds	blender/scripts/startup/bl_ui/space_clip.py:1356
+widget	property:sc.show_seconds	resolves-to	property:SpaceDopeSheetEditor.show_seconds	blender/scripts/startup/bl_ui/space_clip.py:1356
+widget	property:sc.show_seconds	resolves-to	property:SpaceGraphEditor.show_seconds	blender/scripts/startup/bl_ui/space_clip.py:1356
+widget	property:sc.show_seconds	resolves-to	property:SpaceNLA.show_seconds	blender/scripts/startup/bl_ui/space_clip.py:1356
+widget	property:sc.show_seconds	resolves-to	property:SpaceSequenceEditor.show_seconds	blender/scripts/startup/bl_ui/space_clip.py:1356
+widget	property:scene.show_keys_from_selected_only	resolves-to	property:Scene.show_keys_from_selected_only	blender/scripts/startup/bl_ui/space_time.py:160
+widget	property:scene.transform_orientation_slots[0].type	resolves-to	property:TransformOrientationSlot.type	blender/scripts/startup/bl_ui/space_view3d.py:6181
+widget	property:sculpt.use_automasking_layer_active	resolves-to	property:GPencilSculptSettings.use_automasking_layer_active	blender/scripts/startup/bl_ui/space_view3d.py:6284
+widget	property:sculpt.use_automasking_layer_stroke	resolves-to	property:GPencilSculptSettings.use_automasking_layer_stroke	blender/scripts/startup/bl_ui/space_view3d.py:6282
+widget	property:sculpt.use_automasking_material_active	resolves-to	property:GPencilSculptSettings.use_automasking_material_active	blender/scripts/startup/bl_ui/space_view3d.py:6285
+widget	property:sculpt.use_automasking_material_stroke	resolves-to	property:GPencilSculptSettings.use_automasking_material_stroke	blender/scripts/startup/bl_ui/space_view3d.py:6283
+widget	property:sculpt.use_automasking_stroke	resolves-to	property:GPencilSculptSettings.use_automasking_stroke	blender/scripts/startup/bl_ui/space_view3d.py:6281
+widget	property:self.PREF_BOX_DIV	resolves-to	unresolved:blender/scripts/startup/bl_operators/uvcalc_lightmap.py:656 self.PREF_BOX_DIV	blender/scripts/startup/bl_operators/uvcalc_lightmap.py:656
+widget	property:self.PREF_CONTEXT	resolves-to	unresolved:blender/scripts/startup/bl_operators/uvcalc_lightmap.py:652 self.PREF_CONTEXT	blender/scripts/startup/bl_operators/uvcalc_lightmap.py:652
+widget	property:self.PREF_MARGIN_DIV	resolves-to	unresolved:blender/scripts/startup/bl_operators/uvcalc_lightmap.py:657 self.PREF_MARGIN_DIV	blender/scripts/startup/bl_operators/uvcalc_lightmap.py:657
+widget	property:self.PREF_NEW_UVLAYER	resolves-to	unresolved:blender/scripts/startup/bl_operators/uvcalc_lightmap.py:655 self.PREF_NEW_UVLAYER	blender/scripts/startup/bl_operators/uvcalc_lightmap.py:655
+widget	property:self.PREF_PACK_IN_ONE	resolves-to	unresolved:blender/scripts/startup/bl_operators/uvcalc_lightmap.py:654 self.PREF_PACK_IN_ONE	blender/scripts/startup/bl_operators/uvcalc_lightmap.py:654
+widget	property:self.abso_major_rad	resolves-to	unresolved:blender/scripts/startup/bl_operators/add_mesh_torus.py:208 self.abso_major_rad	blender/scripts/startup/bl_operators/add_mesh_torus.py:208
+widget	property:self.abso_minor_rad	resolves-to	unresolved:blender/scripts/startup/bl_operators/add_mesh_torus.py:209 self.abso_minor_rad	blender/scripts/startup/bl_operators/add_mesh_torus.py:209
+widget	property:self.align	resolves-to	unresolved:blender/scripts/startup/bl_operators/add_mesh_torus.py:214 self.align	blender/scripts/startup/bl_operators/add_mesh_torus.py:214
+widget	property:self.align_axis	resolves-to	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:820 self.align_axis	blender/scripts/startup/bl_operators/image_as_planes.py:820
+widget	property:self.align_track	resolves-to	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:822 self.align_track	blender/scripts/startup/bl_operators/image_as_planes.py:822
+widget	property:self.array_length	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:2039 self.array_length	blender/scripts/startup/bl_operators/wm.py:2039
+widget	property:self.array_length	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:2065 self.array_length	blender/scripts/startup/bl_operators/wm.py:2065
+widget	property:self.array_length	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:2088 self.array_length	blender/scripts/startup/bl_operators/wm.py:2088
+widget	property:self.axis	resolves-to	unresolved:blender/scripts/startup/bl_operators/uvcalc_transform.py:367 self.axis	blender/scripts/startup/bl_operators/uvcalc_transform.py:367
+widget	property:self.case_sensitive	resolves-to	unresolved:blender/scripts/startup/bl_operators/object.py:103 self.case_sensitive	blender/scripts/startup/bl_operators/object.py:103
+widget	property:self.correct_aspect	resolves-to	unresolved:blender/scripts/startup/bl_operators/uvcalc_transform.py:368 self.correct_aspect	blender/scripts/startup/bl_operators/uvcalc_transform.py:368
+widget	property:self.data_source	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:3171 self.data_source	blender/scripts/startup/bl_operators/wm.py:3171
+widget	property:self.data_type	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:3172 self.data_type	blender/scripts/startup/bl_operators/wm.py:3172
+widget	property:self.default_bool	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:2090 self.default_bool	blender/scripts/startup/bl_operators/wm.py:2090
+widget	property:self.default_bool	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:2092 self.default_bool	blender/scripts/startup/bl_operators/wm.py:2092
+widget	property:self.default_bool	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:2094 self.default_bool	blender/scripts/startup/bl_operators/wm.py:2094
+widget	property:self.default_float	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:2041 self.default_float	blender/scripts/startup/bl_operators/wm.py:2041
+widget	property:self.default_float	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:2043 self.default_float	blender/scripts/startup/bl_operators/wm.py:2043
+widget	property:self.default_float	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:2045 self.default_float	blender/scripts/startup/bl_operators/wm.py:2045
+widget	property:self.default_int	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:2067 self.default_int	blender/scripts/startup/bl_operators/wm.py:2067
+widget	property:self.default_int	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:2069 self.default_int	blender/scripts/startup/bl_operators/wm.py:2069
+widget	property:self.default_int	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:2071 self.default_int	blender/scripts/startup/bl_operators/wm.py:2071
+widget	property:self.default_string	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:2096 self.default_string	blender/scripts/startup/bl_operators/wm.py:2096
+widget	property:self.delete_ref	resolves-to	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:1207 self.delete_ref	blender/scripts/startup/bl_operators/image_as_planes.py:1207
+widget	property:self.description	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:2103 self.description	blender/scripts/startup/bl_operators/wm.py:2103
+widget	property:self.emit_strength	resolves-to	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:331 self.emit_strength	blender/scripts/startup/bl_operators/image_as_planes.py:331
+widget	property:self.eval_string	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:2101 self.eval_string	blender/scripts/startup/bl_operators/wm.py:2101
+widget	property:self.eval_string	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:2157 self.eval_string	blender/scripts/startup/bl_operators/wm.py:2157
+widget	property:self.extend	resolves-to	unresolved:blender/scripts/startup/bl_operators/object.py:104 self.extend	blender/scripts/startup/bl_operators/object.py:104
+widget	property:self.extension	resolves-to	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:392 self.extension	blender/scripts/startup/bl_operators/image_as_planes.py:392
+widget	property:self.factor	resolves-to	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:816 self.factor	blender/scripts/startup/bl_operators/image_as_planes.py:816
+widget	property:self.filename	resolves-to	unresolved:blender/scripts/startup/bl_operators/userpref.py:1195 self.filename	blender/scripts/startup/bl_operators/userpref.py:1195
+widget	property:self.fill_mode	resolves-to	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:814 self.fill_mode	blender/scripts/startup/bl_operators/image_as_planes.py:814
+widget	property:self.force_reload	resolves-to	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:800 self.force_reload	blender/scripts/startup/bl_operators/image_as_planes.py:800
+widget	property:self.generate_uvs	resolves-to	unresolved:blender/scripts/startup/bl_operators/add_mesh_torus.py:213 self.generate_uvs	blender/scripts/startup/bl_operators/add_mesh_torus.py:213
+widget	property:self.height	resolves-to	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:812 self.height	blender/scripts/startup/bl_operators/image_as_planes.py:812
+widget	property:self.id_type	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:2098 self.id_type	blender/scripts/startup/bl_operators/wm.py:2098
+widget	property:self.image_sequence	resolves-to	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:801 self.image_sequence	blender/scripts/startup/bl_operators/image_as_planes.py:801
+widget	property:self.interpolation	resolves-to	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:391 self.interpolation	blender/scripts/startup/bl_operators/image_as_planes.py:391
+widget	property:self.is_overridable_library	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:2105 self.is_overridable_library	blender/scripts/startup/bl_operators/wm.py:2105
+widget	property:self.location	resolves-to	unresolved:blender/scripts/startup/bl_operators/add_mesh_torus.py:215 self.location	blender/scripts/startup/bl_operators/add_mesh_torus.py:215
+widget	property:self.major_radius	resolves-to	unresolved:blender/scripts/startup/bl_operators/add_mesh_torus.py:205 self.major_radius	blender/scripts/startup/bl_operators/add_mesh_torus.py:205
+widget	property:self.major_segments	resolves-to	unresolved:blender/scripts/startup/bl_operators/add_mesh_torus.py:198 self.major_segments	blender/scripts/startup/bl_operators/add_mesh_torus.py:198
+widget	property:self.max_float	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:2049 self.max_float	blender/scripts/startup/bl_operators/wm.py:2049
+widget	property:self.max_int	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:2075 self.max_int	blender/scripts/startup/bl_operators/wm.py:2075
+widget	property:self.method	resolves-to	unresolved:blender/scripts/startup/bl_operators/uvcalc_transform.py:365 self.method	blender/scripts/startup/bl_operators/uvcalc_transform.py:365
+widget	property:self.min_float	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:2048 self.min_float	blender/scripts/startup/bl_operators/wm.py:2048
+widget	property:self.min_int	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:2074 self.min_int	blender/scripts/startup/bl_operators/wm.py:2074
+widget	property:self.minor_radius	resolves-to	unresolved:blender/scripts/startup/bl_operators/add_mesh_torus.py:206 self.minor_radius	blender/scripts/startup/bl_operators/add_mesh_torus.py:206
+widget	property:self.minor_segments	resolves-to	unresolved:blender/scripts/startup/bl_operators/add_mesh_torus.py:199 self.minor_segments	blender/scripts/startup/bl_operators/add_mesh_torus.py:199
+widget	property:self.mode	resolves-to	unresolved:blender/scripts/startup/bl_operators/add_mesh_torus.py:203 self.mode	blender/scripts/startup/bl_operators/add_mesh_torus.py:203
+widget	property:self.name_from	resolves-to	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:1206 self.name_from	blender/scripts/startup/bl_operators/image_as_planes.py:1206
+widget	property:self.offset	resolves-to	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:824 self.offset	blender/scripts/startup/bl_operators/image_as_planes.py:824
+widget	property:self.offset_amount	resolves-to	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:828 self.offset_amount	blender/scripts/startup/bl_operators/image_as_planes.py:828
+widget	property:self.offset_axis	resolves-to	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:827 self.offset_axis	blender/scripts/startup/bl_operators/image_as_planes.py:827
+widget	property:self.overwrite_material	resolves-to	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:343 self.overwrite_material	blender/scripts/startup/bl_operators/image_as_planes.py:343
+widget	property:self.pattern	resolves-to	unresolved:blender/scripts/startup/bl_operators/object.py:101 self.pattern	blender/scripts/startup/bl_operators/object.py:101
+widget	property:self.precision	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:2060 self.precision	blender/scripts/startup/bl_operators/wm.py:2060
+widget	property:self.property_name	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:2035 self.property_name	blender/scripts/startup/bl_operators/wm.py:2035
+widget	property:self.property_type	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:2034 self.property_type	blender/scripts/startup/bl_operators/wm.py:2034
+widget	property:self.relative	resolves-to	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:799 self.relative	blender/scripts/startup/bl_operators/image_as_planes.py:799
+widget	property:self.render_method	resolves-to	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:333 self.render_method	blender/scripts/startup/bl_operators/image_as_planes.py:333
+widget	property:self.rotation	resolves-to	unresolved:blender/scripts/startup/bl_operators/add_mesh_torus.py:216 self.rotation	blender/scripts/startup/bl_operators/add_mesh_torus.py:216
+widget	property:self.shader	resolves-to	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:329 self.shader	blender/scripts/startup/bl_operators/image_as_planes.py:329
+widget	property:self.show_transparent_back	resolves-to	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:335 self.show_transparent_back	blender/scripts/startup/bl_operators/image_as_planes.py:335
+widget	property:self.size_mode	resolves-to	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:810 self.size_mode	blender/scripts/startup/bl_operators/image_as_planes.py:810
+widget	property:self.soft_max_float	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:2057 self.soft_max_float	blender/scripts/startup/bl_operators/wm.py:2057
+widget	property:self.soft_max_int	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:2083 self.soft_max_int	blender/scripts/startup/bl_operators/wm.py:2083
+widget	property:self.soft_min_float	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:2056 self.soft_min_float	blender/scripts/startup/bl_operators/wm.py:2056
+widget	property:self.soft_min_int	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:2082 self.soft_min_int	blender/scripts/startup/bl_operators/wm.py:2082
+widget	property:self.step_float	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:2059 self.step_float	blender/scripts/startup/bl_operators/wm.py:2059
+widget	property:self.step_int	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:2085 self.step_int	blender/scripts/startup/bl_operators/wm.py:2085
+widget	property:self.subtype	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:2062 self.subtype	blender/scripts/startup/bl_operators/wm.py:2062
+widget	property:self.use_auto_refresh	resolves-to	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:397 self.use_auto_refresh	blender/scripts/startup/bl_operators/image_as_planes.py:397
+widget	property:self.use_backface_culling	resolves-to	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:337 self.use_backface_culling	blender/scripts/startup/bl_operators/image_as_planes.py:337
+widget	property:self.use_scripts	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:3718 self.use_scripts	blender/scripts/startup/bl_operators/wm.py:3718
+widget	property:self.use_scripts	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:3721 self.use_scripts	blender/scripts/startup/bl_operators/wm.py:3721
+widget	property:self.use_soft_limits	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:2052 self.use_soft_limits	blender/scripts/startup/bl_operators/wm.py:2052
+widget	property:self.use_soft_limits	resolves-to	unresolved:blender/scripts/startup/bl_operators/wm.py:2078 self.use_soft_limits	blender/scripts/startup/bl_operators/wm.py:2078
+widget	property:self.use_transparency	resolves-to	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:395 self.use_transparency	blender/scripts/startup/bl_operators/image_as_planes.py:395
+widget	property:sequencer_tool_settings.pivot_point	resolves-to	property:SequencerToolSettings.pivot_point	blender/scripts/startup/bl_ui/space_sequencer.py:1441
+widget	property:sequencer_tool_settings.pivot_point	resolves-to	property:SequencerToolSettings.pivot_point	blender/scripts/startup/bl_ui/space_sequencer.py:1442
+widget	property:sequencer_tool_settings.pivot_point	resolves-to	property:SequencerToolSettings.pivot_point	blender/scripts/startup/bl_ui/space_sequencer.py:1443
+widget	property:sequencer_tool_settings.pivot_point	resolves-to	property:SequencerToolSettings.pivot_point	blender/scripts/startup/bl_ui/space_sequencer.py:1444
+widget	property:settings.show_brush	resolves-to	property:Paint.show_brush	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:111
+widget	property:settings.show_brush	resolves-to	property:Paint.show_brush	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:134
+widget	property:settings.show_brush	resolves-to	property:Paint.show_brush	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:139
+widget	property:settings.show_brush	resolves-to	property:Paint.show_brush	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:162
+widget	property:settings.show_brush	resolves-to	property:Paint.show_brush	blender/scripts/startup/bl_ui/properties_paint_common.py:739
+widget	property:settings.show_brush	resolves-to	property:Paint.show_brush	blender/scripts/startup/bl_ui/properties_paint_common.py:755
+widget	property:settings.show_jitter_curve	resolves-to	unresolved:blender/scripts/startup/bl_ui/properties_paint_common.py:615 settings.show_jitter_curve	blender/scripts/startup/bl_ui/properties_paint_common.py:615
+widget	property:settings.use_automasking_boundary_edges	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:6263 settings.use_automasking_boundary_edges	blender/scripts/startup/bl_ui/space_view3d.py:6263
+widget	property:settings.use_automasking_boundary_face_sets	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:6264 settings.use_automasking_boundary_face_sets	blender/scripts/startup/bl_ui/space_view3d.py:6264
+widget	property:settings.use_automasking_cavity	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:6265 settings.use_automasking_cavity	blender/scripts/startup/bl_ui/space_view3d.py:6265
+widget	property:settings.use_automasking_cavity_inverted	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:6266 settings.use_automasking_cavity_inverted	blender/scripts/startup/bl_ui/space_view3d.py:6266
+widget	property:settings.use_automasking_face_sets	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:6262 settings.use_automasking_face_sets	blender/scripts/startup/bl_ui/space_view3d.py:6262
+widget	property:settings.use_automasking_start_normal	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:6267 settings.use_automasking_start_normal	blender/scripts/startup/bl_ui/space_view3d.py:6267
+widget	property:settings.use_automasking_topology	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:6261 settings.use_automasking_topology	blender/scripts/startup/bl_ui/space_view3d.py:6261
+widget	property:settings.use_automasking_view_normal	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:6268 settings.use_automasking_view_normal	blender/scripts/startup/bl_ui/space_view3d.py:6268
+widget	property:settings.use_clone_layer	resolves-to	property:ImagePaint.use_clone_layer	blender/scripts/startup/bl_ui/properties_paint_common.py:470
+widget	property:settings.use_scale_thickness	resolves-to	property:GPencilSculptSettings.use_scale_thickness	blender/scripts/startup/bl_ui/space_view3d.py:5918
+widget	property:settings.use_tripod_solver	resolves-to	property:MovieTrackingSettings.use_tripod_solver	blender/scripts/startup/bl_ui/space_clip.py:1850
+widget	property:sima.pivot_point	resolves-to	property:SpaceClipEditor.pivot_point	blender/scripts/startup/bl_ui/space_image.py:627
+widget	property:sima.pivot_point	resolves-to	property:SpaceClipEditor.pivot_point	blender/scripts/startup/bl_ui/space_image.py:628
+widget	property:sima.pivot_point	resolves-to	property:SpaceClipEditor.pivot_point	blender/scripts/startup/bl_ui/space_image.py:629
+widget	property:sima.pivot_point	resolves-to	property:SpaceClipEditor.pivot_point	blender/scripts/startup/bl_ui/space_image.py:630
+widget	property:sima.pivot_point	resolves-to	property:SpaceGraphEditor.pivot_point	blender/scripts/startup/bl_ui/space_image.py:627
+widget	property:sima.pivot_point	resolves-to	property:SpaceGraphEditor.pivot_point	blender/scripts/startup/bl_ui/space_image.py:628
+widget	property:sima.pivot_point	resolves-to	property:SpaceGraphEditor.pivot_point	blender/scripts/startup/bl_ui/space_image.py:629
+widget	property:sima.pivot_point	resolves-to	property:SpaceGraphEditor.pivot_point	blender/scripts/startup/bl_ui/space_image.py:630
+widget	property:sima.pivot_point	resolves-to	property:SpaceImageEditor.pivot_point	blender/scripts/startup/bl_ui/space_image.py:627
+widget	property:sima.pivot_point	resolves-to	property:SpaceImageEditor.pivot_point	blender/scripts/startup/bl_ui/space_image.py:628
+widget	property:sima.pivot_point	resolves-to	property:SpaceImageEditor.pivot_point	blender/scripts/startup/bl_ui/space_image.py:629
+widget	property:sima.pivot_point	resolves-to	property:SpaceImageEditor.pivot_point	blender/scripts/startup/bl_ui/space_image.py:630
+widget	property:sima.show_region_asset_shelf	resolves-to	property:Space.show_region_asset_shelf	blender/scripts/startup/bl_ui/space_image.py:81
+widget	property:sima.show_region_hud	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_image.py:82 sima.show_region_hud	blender/scripts/startup/bl_ui/space_image.py:82
+widget	property:sima.show_region_tool_header	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_image.py:80 sima.show_region_tool_header	blender/scripts/startup/bl_ui/space_image.py:80
+widget	property:sima.show_region_toolbar	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_image.py:78 sima.show_region_toolbar	blender/scripts/startup/bl_ui/space_image.py:78
+widget	property:sima.show_region_ui	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_image.py:79 sima.show_region_ui	blender/scripts/startup/bl_ui/space_image.py:79
+widget	property:sima.use_realtime_update	resolves-to	property:SpaceDopeSheetEditor.use_realtime_update	blender/scripts/startup/bl_ui/space_image.py:86
+widget	property:sima.use_realtime_update	resolves-to	property:SpaceGraphEditor.use_realtime_update	blender/scripts/startup/bl_ui/space_image.py:86
+widget	property:sima.use_realtime_update	resolves-to	property:SpaceImageEditor.use_realtime_update	blender/scripts/startup/bl_ui/space_image.py:86
+widget	property:sima.use_realtime_update	resolves-to	property:SpaceNLA.use_realtime_update	blender/scripts/startup/bl_ui/space_image.py:86
+widget	property:slot.link	resolves-to	property:MaterialSlot.link	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:550
+widget	property:slot.name	resolves-to	property:RenderSlot.name	blender/scripts/startup/bl_ui/space_image.py:1170
+widget	property:snode.show_region_asset_shelf	resolves-to	property:Space.show_region_asset_shelf	blender/scripts/startup/bl_ui/space_node.py:371
+widget	property:snode.show_region_toolbar	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_node.py:367 snode.show_region_toolbar	blender/scripts/startup/bl_ui/space_node.py:367
+widget	property:snode.show_region_ui	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_node.py:368 snode.show_region_ui	blender/scripts/startup/bl_ui/space_node.py:368
+widget	property:space.annotation_source	resolves-to	property:SpaceClipEditor.annotation_source	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:376
+widget	property:space.show_annotation	resolves-to	property:SpaceClipEditor.show_annotation	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:358
+widget	property:space.show_annotation	resolves-to	property:SpaceImageEditor.show_annotation	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:358
+widget	property:space.show_annotation	resolves-to	property:SpaceNodeEditor.show_annotation	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:358
+widget	property:space_data.blend_factor	resolves-to	property:SpaceClipEditor.blend_factor	blender/scripts/startup/bl_ui/properties_mask_common.py:283
+widget	property:space_data.blend_factor	resolves-to	property:SpaceImageEditor.blend_factor	blender/scripts/startup/bl_ui/properties_mask_common.py:283
+widget	property:space_data.mask_display_type	resolves-to	property:SpaceClipEditor.mask_display_type	blender/scripts/startup/bl_ui/properties_mask_common.py:275
+widget	property:space_data.mask_display_type	resolves-to	property:SpaceImageEditor.mask_display_type	blender/scripts/startup/bl_ui/properties_mask_common.py:275
+widget	property:space_data.mask_overlay_mode	resolves-to	property:SpaceClipEditor.mask_overlay_mode	blender/scripts/startup/bl_ui/properties_mask_common.py:280
+widget	property:space_data.mask_overlay_mode	resolves-to	property:SpaceImageEditor.mask_overlay_mode	blender/scripts/startup/bl_ui/properties_mask_common.py:280
+widget	property:space_data.show_mask_overlay	resolves-to	property:SpaceClipEditor.show_mask_overlay	blender/scripts/startup/bl_ui/properties_mask_common.py:277
+widget	property:space_data.show_mask_overlay	resolves-to	property:SpaceImageEditor.show_mask_overlay	blender/scripts/startup/bl_ui/properties_mask_common.py:277
+widget	property:space_data.show_mask_spline	resolves-to	property:SpaceClipEditor.show_mask_spline	blender/scripts/startup/bl_ui/properties_mask_common.py:272
+widget	property:space_data.show_mask_spline	resolves-to	property:SpaceImageEditor.show_mask_spline	blender/scripts/startup/bl_ui/properties_mask_common.py:272
+widget	property:spline.offset_mode	resolves-to	property:MaskSpline.offset_mode	blender/scripts/startup/bl_ui/properties_mask_common.py:159
+widget	property:spline.use_cyclic	resolves-to	property:MaskSpline.use_cyclic	blender/scripts/startup/bl_ui/properties_mask_common.py:162
+widget	property:spline.use_fill	resolves-to	property:MaskSpline.use_fill	blender/scripts/startup/bl_ui/properties_mask_common.py:163
+widget	property:spline.use_self_intersection_check	resolves-to	property:MaskSpline.use_self_intersection_check	blender/scripts/startup/bl_ui/properties_mask_common.py:165
+widget	property:spline.weight_interpolation	resolves-to	property:MaskSpline.weight_interpolation	blender/scripts/startup/bl_ui/properties_mask_common.py:160
+widget	property:sspreadsheet.show_internal_attributes	resolves-to	property:SpaceSpreadsheet.show_internal_attributes	blender/scripts/startup/bl_ui/space_spreadsheet.py:72
+widget	property:sspreadsheet.show_region_toolbar	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_spreadsheet.py:67 sspreadsheet.show_region_toolbar	blender/scripts/startup/bl_ui/space_spreadsheet.py:67
+widget	property:sspreadsheet.show_region_ui	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_spreadsheet.py:68 sspreadsheet.show_region_ui	blender/scripts/startup/bl_ui/space_spreadsheet.py:68
+widget	property:st.cache_cloth	resolves-to	property:SpaceDopeSheetEditor.cache_cloth	blender/scripts/startup/bl_ui/space_dopesheet.py:524
+widget	property:st.cache_dynamicpaint	resolves-to	property:SpaceDopeSheetEditor.cache_dynamicpaint	blender/scripts/startup/bl_ui/space_dopesheet.py:527
+widget	property:st.cache_particles	resolves-to	property:SpaceDopeSheetEditor.cache_particles	blender/scripts/startup/bl_ui/space_dopesheet.py:523
+widget	property:st.cache_rigidbody	resolves-to	property:SpaceDopeSheetEditor.cache_rigidbody	blender/scripts/startup/bl_ui/space_dopesheet.py:528
+widget	property:st.cache_simulation_nodes	resolves-to	property:SpaceDopeSheetEditor.cache_simulation_nodes	blender/scripts/startup/bl_ui/space_dopesheet.py:525
+widget	property:st.cache_smoke	resolves-to	property:SpaceDopeSheetEditor.cache_smoke	blender/scripts/startup/bl_ui/space_dopesheet.py:526
+widget	property:st.cache_softbody	resolves-to	property:SpaceDopeSheetEditor.cache_softbody	blender/scripts/startup/bl_ui/space_dopesheet.py:522
+widget	property:st.dopesheet.show_hidden	resolves-to	property:DopeSheet.show_hidden	blender/scripts/startup/bl_ui/space_dopesheet.py:267
+widget	property:st.dopesheet.show_only_errors	resolves-to	property:DopeSheet.show_only_errors	blender/scripts/startup/bl_ui/space_time.py:161
+widget	property:st.dopesheet.show_only_selected	resolves-to	property:DopeSheet.show_only_selected	blender/scripts/startup/bl_ui/space_dopesheet.py:266
+widget	property:st.dopesheet.use_multi_word_filter	resolves-to	property:DopeSheet.use_multi_word_filter	blender/scripts/startup/bl_ui/space_dopesheet.py:455
+widget	property:st.proxy_render_size	resolves-to	property:SpaceSequenceEditor.proxy_render_size	blender/scripts/startup/bl_ui/space_sequencer.py:398
+widget	property:st.show_cache	resolves-to	property:SpaceDopeSheetEditor.show_cache	blender/scripts/startup/bl_ui/space_dopesheet.py:516
+widget	property:st.show_cursor	resolves-to	property:SpaceGraphEditor.show_cursor	blender/scripts/startup/bl_ui/space_graph.py:240
+widget	property:st.show_extrapolation	resolves-to	property:SpaceGraphEditor.show_extrapolation	blender/scripts/startup/bl_ui/space_graph.py:245
+widget	property:st.show_extremes	resolves-to	property:SpaceDopeSheetEditor.show_extremes	blender/scripts/startup/bl_ui/space_dopesheet.py:466
+widget	property:st.show_handles	resolves-to	property:SpaceGraphEditor.show_handles	blender/scripts/startup/bl_ui/space_graph.py:246
+widget	property:st.show_interpolation	resolves-to	property:SpaceDopeSheetEditor.show_interpolation	blender/scripts/startup/bl_ui/space_dopesheet.py:465
+widget	property:st.show_line_highlight	resolves-to	property:SpaceTextEditor.show_line_highlight	blender/scripts/startup/bl_ui/space_text.py:223
+widget	property:st.show_line_numbers	resolves-to	property:SpaceTextEditor.show_line_numbers	blender/scripts/startup/bl_ui/space_text.py:218
+widget	property:st.show_local_markers	resolves-to	property:SpaceNLA.show_local_markers	blender/scripts/startup/bl_ui/space_nla.py:144
+widget	property:st.show_locked_time	resolves-to	property:Space.show_locked_time	blender/scripts/startup/bl_ui/space_dopesheet.py:472
+widget	property:st.show_locked_time	resolves-to	property:Space.show_locked_time	blender/scripts/startup/bl_ui/space_graph.py:242
+widget	property:st.show_locked_time	resolves-to	property:Space.show_locked_time	blender/scripts/startup/bl_ui/space_nla.py:146
+widget	property:st.show_locked_time	resolves-to	property:Space.show_locked_time	blender/scripts/startup/bl_ui/space_sequencer.py:483
+widget	property:st.show_locked_time	resolves-to	property:Space.show_locked_time	blender/scripts/startup/bl_ui/space_time.py:158
+widget	property:st.show_markers	resolves-to	property:SpaceDopeSheetEditor.show_markers	blender/scripts/startup/bl_ui/space_dopesheet.py:470
+widget	property:st.show_markers	resolves-to	property:SpaceDopeSheetEditor.show_markers	blender/scripts/startup/bl_ui/space_graph.py:239
+widget	property:st.show_markers	resolves-to	property:SpaceDopeSheetEditor.show_markers	blender/scripts/startup/bl_ui/space_nla.py:143
+widget	property:st.show_markers	resolves-to	property:SpaceDopeSheetEditor.show_markers	blender/scripts/startup/bl_ui/space_sequencer.py:482
+widget	property:st.show_markers	resolves-to	property:SpaceDopeSheetEditor.show_markers	blender/scripts/startup/bl_ui/space_time.py:156
+widget	property:st.show_markers	resolves-to	property:SpaceGraphEditor.show_markers	blender/scripts/startup/bl_ui/space_dopesheet.py:470

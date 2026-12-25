@@ -1,0 +1,19 @@
+form	split
+panel	input.keyboard	Keyboard
+node	body	0		arriving	Default to Advanced Numeric Input	L05 (#1241)
+panel	input.mouse	Mouse
+node	body	0		toggle	input.emulate_3_button_mouse	Emulate 3 Button Mouse
+node	body	0		enabled	input.emulate_3_button_mouse
+node	body	1		segmented	input.emulate_3_button_modifier	Emulate 3 Button Modifier	ALT=Option|OSKEY=Command
+node	body	0		toggle	input.continuous_grab	Continuous Grab
+node	body	0		toggle	input.release_confirms	Release Confirms
+node	body	0		whole	input.double_click_speed	Double Click Speed	1	1000	ms
+node	body	0		whole	input.mouse_drag_threshold	Mouse Drag Threshold	1	255	px
+node	body	0		whole	input.tablet_drag_threshold	Tablet Drag Threshold	1	255	px
+node	body	0		whole	input.drag_threshold	Drag Threshold	1	255	px
+node	body	0		whole	input.motion_threshold	Motion Threshold	0	255	px
+panel	input.touchpad	Touchpad
+node	body	0		toggle	input.multi_touch_gestures	Multi-touch Gestures
+panel	input.tablet	Tablet
+node	body	0		real	input.pressure_threshold_max	Max Threshold	0	1	0.01	3
+node	body	0		real	input.pressure_softness	Softness	-1	1	0.1	2

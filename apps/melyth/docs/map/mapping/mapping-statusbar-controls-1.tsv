@@ -1,0 +1,5 @@
+node	kind	reference_chain	reference_reads	reference_writes	melyth_owner	melyth_chain	component	decision	state
+STATUSBAR_HT_header/template/template_input_status	UI and engine	blender/scripts/startup/bl_ui/space_statusbar.py:15 template:template_input_status			missing			melyth: Melyth has no panel or menu of that name, and no row elsewhere binds its property	missing
+STATUSBAR_HT_header/template/template_reports_banner	UI and engine	blender/scripts/startup/bl_ui/space_statusbar.py:20 template:template_reports_banner			missing			melyth: Melyth has no panel or menu of that name, and no row elsewhere binds its property	missing
+STATUSBAR_HT_header/template/template_running_jobs	UI and engine	blender/scripts/startup/bl_ui/space_statusbar.py:23 template:template_running_jobs			missing			melyth: Melyth has no panel or menu of that name, and no row elsewhere binds its property	missing
+STATUSBAR_HT_header/template/template_status_info	UI and engine	blender/scripts/startup/bl_ui/space_statusbar.py:31 template:template_status_info			missing			melyth: Melyth has no panel or menu of that name, and no row elsewhere binds its property	missing

@@ -1,0 +1,138 @@
+form	split
+panel	USERPREF_PT_theme	Themes	headless
+node	body	0		listed_segmented	themes.theme	Theme
+node	body	0		label	Light and Dark hold the shade you choose, and Match System follows the machine's own appearance setting.
+node	body	0		row
+node	body	1		listed	themes.preset	Presets
+node	body	1		operator	wm.interface_theme_preset_add	Add Theme Preset
+node	body	1		enabled	themes.preset_removable
+node	body	2		operator	wm.interface_theme_preset_remove	Remove Theme Preset
+node	body	2		operator	wm.interface_theme_preset_save	Save Theme Preset
+node	body	1		operator	preferences.theme_install	Install…
+node	body	1		operator	preferences.reset_default_theme	Reset
+panel	USERPREF_PT_theme_user_interface	User Interface	closed
+panel	USERPREF_PT_theme_interface_panel	Panel	closed		USERPREF_PT_theme_user_interface
+node	body	0		arriving	Header	L02 (#1238)
+node	body	0		arriving	Background	L02 (#1238)
+node	body	0		arriving	Sub-Panel	L02 (#1238)
+node	body	0		arriving	Active	L02 (#1238)
+node	body	0		arriving	Title	L02 (#1238)
+node	body	0		arriving	Text	L02 (#1238)
+node	body	0		arriving	Outline	L02 (#1238)
+node	body	0		arriving	Roundness	L02 (#1238)
+panel	USERPREF_PT_theme_interface_state	State	closed		USERPREF_PT_theme_user_interface
+node	body	0		arriving	Error	L02 (#1238)
+node	body	0		arriving	Warning	L02 (#1238)
+node	body	0		arriving	Info	L02 (#1238)
+node	body	0		arriving	Success	L02 (#1238)
+node	body	0		arriving	Animated	L02 (#1238)
+node	body	0		arriving	Animated Selected	L02 (#1238)
+node	body	0		arriving	Driven	L02 (#1238)
+node	body	0		arriving	Driven Selected	L02 (#1238)
+node	body	0		arriving	Keyframe	L02 (#1238)
+node	body	0		arriving	Keyframe Selected	L02 (#1238)
+node	body	0		arriving	Overridden	L02 (#1238)
+node	body	0		arriving	Overridden Selected	L02 (#1238)
+node	body	0		arriving	Changed	L02 (#1238)
+node	body	0		arriving	Changed Selected	L02 (#1238)
+node	body	0		arriving	Blend	L02 (#1238)
+panel	USERPREF_PT_theme_interface_icons	Icons	closed		USERPREF_PT_theme_user_interface
+node	body	0		arriving	Scene	L02 (#1238)
+node	body	0		arriving	Collection	L02 (#1238)
+node	body	0		arriving	Object	L02 (#1238)
+node	body	0		arriving	Object Data	L02 (#1238)
+node	body	0		arriving	Modifier	L02 (#1238)
+node	body	0		arriving	Shading	L02 (#1238)
+node	body	0		arriving	File Folders	L02 (#1238)
+node	body	0		arriving	Auto Keying Indicator	L02 (#1238)
+node	body	0		arriving	Icon Border	L02 (#1238)
+node	body	0		arriving	Icon Alpha	L02 (#1238)
+node	body	0		arriving	Toolbar Saturation	L02 (#1238)
+panel	USERPREF_PT_theme_text_style	Text Style	closed		USERPREF_PT_theme_user_interface
+node	body	0		label	Panel Title
+node	body	0		arriving	Panel Title Points	L02 (#1238)
+node	body	0		arriving	Panel Title Weight	L02 (#1238)
+node	body	0		arriving	Panel Title Shadow Offset X	L02 (#1238)
+node	body	0		arriving	Panel Title Shadow Offset Y	L02 (#1238)
+node	body	0		arriving	Panel Title Shadow Size	L02 (#1238)
+node	body	0		arriving	Panel Title Shadow Alpha	L02 (#1238)
+node	body	0		arriving	Panel Title Shadow Brightness	L02 (#1238)
+node	body	0		label	Widget
+node	body	0		arriving	Widget Points	L02 (#1238)
+node	body	0		arriving	Widget Weight	L02 (#1238)
+node	body	0		arriving	Widget Shadow Offset X	L02 (#1238)
+node	body	0		arriving	Widget Shadow Offset Y	L02 (#1238)
+node	body	0		arriving	Widget Shadow Size	L02 (#1238)
+node	body	0		arriving	Widget Shadow Alpha	L02 (#1238)
+node	body	0		arriving	Widget Shadow Brightness	L02 (#1238)
+node	body	0		label	Tooltip
+node	body	0		arriving	Tooltip Points	L02 (#1238)
+node	body	0		arriving	Tooltip Weight	L02 (#1238)
+node	body	0		arriving	Tooltip Shadow Offset X	L02 (#1238)
+node	body	0		arriving	Tooltip Shadow Offset Y	L02 (#1238)
+node	body	0		arriving	Tooltip Shadow Size	L02 (#1238)
+node	body	0		arriving	Tooltip Shadow Alpha	L02 (#1238)
+node	body	0		arriving	Tooltip Shadow Brightness	L02 (#1238)
+panel	USERPREF_PT_theme_interface_gizmos	Axes & Gizmos	closed		USERPREF_PT_theme_user_interface
+node	body	0		arriving	Axis X	L02 (#1238)
+node	body	0		arriving	Axis Y	L02 (#1238)
+node	body	0		arriving	Axis Z	L02 (#1238)
+node	body	0		arriving	Axis W	L02 (#1238)
+node	body	0		arriving	Gizmo Primary	L02 (#1238)
+node	body	0		arriving	Gizmo Secondary	L02 (#1238)
+node	body	0		arriving	Gizmo A	L02 (#1238)
+node	body	0		arriving	Gizmo B	L02 (#1238)
+node	body	0		arriving	Gizmo View Align	L02 (#1238)
+panel	USERPREF_PT_theme_interface_styles	Editor & Widgets	closed		USERPREF_PT_theme_user_interface
+node	body	0		arriving	Editor Border	L02 (#1238)
+node	body	0		arriving	Editor Outline	L02 (#1238)
+node	body	0		arriving	Active Editor Outline	L02 (#1238)
+node	body	0		arriving	Panel/Menu Shadow	L02 (#1238)
+node	body	0		arriving	Shadow Width	L02 (#1238)
+node	body	0		arriving	Widget Emboss	L02 (#1238)
+node	body	0		arriving	Text Cursor	L02 (#1238)
+panel	USERPREF_PT_theme_interface_transparent_checker	Transparent Checkerboard	closed		USERPREF_PT_theme_interface_styles
+node	body	0		arriving	Primary Color	L02 (#1238)
+node	body	0		arriving	Secondary Color	L02 (#1238)
+node	body	0		arriving	Checkerboard Size	L02 (#1238)
+panel	USERPREF_PT_theme_color_sets	Color Sets	closed
+panel	USERPREF_PT_theme_bone_color_sets	Bone Color Sets	closed		USERPREF_PT_theme_color_sets
+node	body	0		arriving	Color Set 1	L02 (#1238)
+node	body	0		arriving	Color Set 2	L02 (#1238)
+node	body	0		arriving	Color Set 3	L02 (#1238)
+node	body	0		arriving	Color Set 4	L02 (#1238)
+node	body	0		arriving	Color Set 5	L02 (#1238)
+node	body	0		arriving	Color Set 6	L02 (#1238)
+node	body	0		arriving	Color Set 7	L02 (#1238)
+node	body	0		arriving	Color Set 8	L02 (#1238)
+node	body	0		arriving	Color Set 9	L02 (#1238)
+node	body	0		arriving	Color Set 10	L02 (#1238)
+node	body	0		arriving	Color Set 11	L02 (#1238)
+node	body	0		arriving	Color Set 12	L02 (#1238)
+node	body	0		arriving	Color Set 13	L02 (#1238)
+node	body	0		arriving	Color Set 14	L02 (#1238)
+node	body	0		arriving	Color Set 15	L02 (#1238)
+node	body	0		arriving	Color Set 16	L02 (#1238)
+node	body	0		arriving	Color Set 17	L02 (#1238)
+node	body	0		arriving	Color Set 18	L02 (#1238)
+node	body	0		arriving	Color Set 19	L02 (#1238)
+node	body	0		arriving	Color Set 20	L02 (#1238)
+panel	USERPREF_PT_theme_collection_colors	Collection Colors	closed		USERPREF_PT_theme_color_sets
+node	body	0		arriving	Collection Color 1	L02 (#1238)
+node	body	0		arriving	Collection Color 2	L02 (#1238)
+node	body	0		arriving	Collection Color 3	L02 (#1238)
+node	body	0		arriving	Collection Color 4	L02 (#1238)
+node	body	0		arriving	Collection Color 5	L02 (#1238)
+node	body	0		arriving	Collection Color 6	L02 (#1238)
+node	body	0		arriving	Collection Color 7	L02 (#1238)
+node	body	0		arriving	Collection Color 8	L02 (#1238)
+panel	USERPREF_PT_theme_strip_colors	Sequencer Strip Color Tags	closed		USERPREF_PT_theme_color_sets
+node	body	0		arriving	Strip Color 1	L02 (#1238)
+node	body	0		arriving	Strip Color 2	L02 (#1238)
+node	body	0		arriving	Strip Color 3	L02 (#1238)
+node	body	0		arriving	Strip Color 4	L02 (#1238)
+node	body	0		arriving	Strip Color 5	L02 (#1238)
+node	body	0		arriving	Strip Color 6	L02 (#1238)
+node	body	0		arriving	Strip Color 7	L02 (#1238)
+node	body	0		arriving	Strip Color 8	L02 (#1238)
+node	body	0		arriving	Strip Color 9	L02 (#1238)

@@ -1,0 +1,46 @@
+form	split
+panel	general.melyth_tools	Melyth Tools
+node	body	0		toggle	general.show_melyth_tools	Show Melyth tools
+node	body	0		label	The photo-to-model tools (references, cut-outs, alignment, the skeleton and lofted outlines) are hidden by default. Turn them on to use them.
+panel	general.ai_control	AI Control
+node	body	0		toggle	general.control_enabled	Allow AI clients to control Melyth
+node	body	0		label	An AI client, such as Claude, can then read your project, trace and edit it, undo, import and export, and take screenshots of the 3D view. Its edits appear live and in Undo with its name. Only apps running as your user on this Mac can connect, and only with the token below.
+panel	general.ai_clients	AI Clients		general.control_enabled
+node	body	0		toggle	general.clients_edit	Edit the project
+node	body	0		toggle	general.clients_render	Render and other long jobs
+node	body	0		toggle	general.clients_files	Import, export, save and open files
+node	body	0		real	general.commands_per_minute	Commands per minute	0	6000	60	0
+node	body	0		whole	general.render_minutes	Render time per session	0	600	min
+node	body	0		label	A client can always read the project and take screenshots. Turning a switch off takes effect at once for every connected client, and the budgets stop a client that runs away.
+panel	general.connection	Connection		general.control_enabled
+node	body	0		label	Clients connected: {text:general.clients_connected}
+node	body	0		label	Socket: {text:general.socket}
+node	body	0		row
+node	body	1		operator	general.show_token_in_finder	Show Token in Finder
+node	body	1		operator	general.new_token	New Token
+node	body	0	text:general.token_note	label	{text:general.token_note}
+panel	general.activity	Activity		general.control_enabled
+node	body	0	!list:general.clients	label	No client has connected yet.
+node	body	0		operator	general.show_log_in_finder	Show Log in Finder
+node	body	0		label	Every request a client makes is listed here, newest first, and kept when Melyth quits. Disconnecting a client closes its connection and refuses it until you allow it again.
+panel_each	general.clients	general.client.{id}	{label}	closed	general.control_enabled	general.activity
+node	body	0		row
+node	body	1		label	{detail}
+node	body	1	entry.enabled	operator	general.client.disconnect.{id}	Disconnect
+node	body	1	!entry.enabled	operator	general.client.allow.{id}	Allow Again
+node	body	0		each	general.client_log.{id}
+node	body	1		row
+node	body	2		label	{label}
+node	body	2		label	{detail}
+panel	general.connect_claude	Connect Claude
+node	body	0		row
+node	body	1		label	Claude Code
+node	body	1	text:general.copied==general.copy.claude_code	operator	general.copy.claude_code	Copied
+node	body	1	!text:general.copied==general.copy.claude_code	operator	general.copy.claude_code	Copy
+node	body	0		lines	{text:general.claude_code_command}
+node	body	0		row
+node	body	1		label	Claude Desktop and other MCP clients
+node	body	1	text:general.copied==general.copy.mcp_config	operator	general.copy.mcp_config	Copied
+node	body	1	!text:general.copied==general.copy.mcp_config	operator	general.copy.mcp_config	Copy
+node	body	0		lines	{text:general.mcp_config}
+node	body	0		label	Melyth includes an MCP server. Run the command in Terminal, or add the configuration to your client. It connects only while the switch above is on.

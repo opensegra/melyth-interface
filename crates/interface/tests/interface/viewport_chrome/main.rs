@@ -1,0 +1,13 @@
+mod active_tool_mode_change;
+mod brush_mode_toolbar_behaviour;
+mod last_operation_behaviour;
+mod shading_popover_behaviour;
+mod sidebar_template_panels_behaviour;
+mod stroke_and_particle_toolbar;
+mod suggestion_strip_behaviour;
+mod tool_header_behaviour;
+mod viewport_chrome_behaviour;
+mod viewport_chrome_harness;
+mod viewport_guides_behaviour;
+mod viewport_header_behaviour;
+mod viewport_panels_behaviour;

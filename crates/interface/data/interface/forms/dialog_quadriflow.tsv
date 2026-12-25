@@ -1,0 +1,17 @@
+form
+panel	quadriflow		headless
+node	body	0		label	QuadriFlow Remesh
+node	body	0		toggle	use_mesh_symmetry	Use Mesh Symmetry
+node	body	0		toggle	use_preserve_sharp	Preserve Sharp
+node	body	0		toggle	use_preserve_boundary	Preserve Mesh Boundary
+node	body	0		toggle	preserve_attributes	Preserve Attributes
+node	body	0		toggle	smooth_normals	Smooth Normals
+node	body	0		typed_choice	mode	Mode	mode
+node	body	0	mode==RATIO	soft	target_ratio	Ratio	{text:quadriflow.target_ratio.minimum}	{text:quadriflow.target_ratio.maximum}	{text:quadriflow.target_ratio.soft_minimum}	{text:quadriflow.target_ratio.soft_maximum}	0.01	3
+node	body	0	mode==EDGE	soft	target_edge_length	Edge Length	{text:quadriflow.target_edge_length.minimum}	{text:quadriflow.target_edge_length.maximum}	{text:quadriflow.target_edge_length.soft_minimum}	{text:quadriflow.target_edge_length.soft_maximum}	0.01	3
+node	body	0	mode!=RATIO && mode!=EDGE	soft	target_faces	Number of Faces	{text:quadriflow.target_faces.minimum}	{text:quadriflow.target_faces.maximum}	{text:quadriflow.target_faces.soft_minimum}	{text:quadriflow.target_faces.soft_maximum}	1	0
+node	body	0		soft	seed	Seed	{text:quadriflow.seed.minimum}	{text:quadriflow.seed.maximum}	{text:quadriflow.seed.soft_minimum}	{text:quadriflow.seed.soft_maximum}	1	0
+node	body	0		separator
+node	body	0		row
+node	body	1		operator	quadriflow.cancel	Cancel
+node	body	1		operator	quadriflow.confirm	OK

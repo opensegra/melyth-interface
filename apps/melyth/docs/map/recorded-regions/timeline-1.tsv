@@ -1,0 +1,6 @@
+editor	region	panel	label	state	path
+timeline	header.timeline.playback	TIME_PT_playback	Playback	data	crates/interface/data/interface/panels/panels_header.tsv
+timeline	header.timeline.keyframing	TIME_PT_keyframing_settings	Keyframing Settings	data	crates/interface/data/interface/panels/panels_header.tsv
+timeline	header.timeline.keyframing	TIME_PT_auto_keyframing	Auto Keyframing	data	crates/interface/data/interface/panels/panels_header.tsv
+timeline	header.timeline.jump	TIME_PT_jump	Time Jump	data	crates/interface/data/interface/panels/panels_header.tsv
+timeline	header.timeline.playhead_snapping	TIME_PT_playhead_snapping	Playhead	data	crates/interface/data/interface/panels/panels_header.tsv

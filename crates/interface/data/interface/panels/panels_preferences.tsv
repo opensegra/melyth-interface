@@ -1,0 +1,903 @@
+panel	preferences.interface	USERPREF_PT_interface_display	Display		0	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			column	0
+node	body	3			property	property.ui_scale	PreferencesView.ui_scale	Resolution Scale	number	1.00	
+node	body	3			property	property.ui_line_width	PreferencesView.ui_line_width	Line Width	choice	Default	
+node	body	3			property	property.show_splash	PreferencesView.show_splash	Splash Screen	toggle	1	
+node	body	3			property	property.show_developer_ui	PreferencesView.show_developer_ui	Developer Extras	toggle	0	
+node	body	3			separator
+node	body	2			column	1
+node	body	3			property	property.show_tooltips	PreferencesView.show_tooltips	User Tooltips	toggle	1	
+node	body	3			column	0
+node	body	4			property	property.show_tooltips_python	PreferencesView.show_tooltips_python	Python Tooltips	toggle	0	
+node	body	3			separator
+node	body	2			column	1
+node	body	3			property	property.use_recent_searches	Preferences.use_recent_searches	Sort by Most Recent	toggle	1	
+node	body	3			property	property.show_hidden_ids	Preferences.show_hidden_ids	Show Hidden	toggle	0	
+panel	preferences.interface	USERPREF_PT_interface_text	Text Rendering		1	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			column	0
+node	body	3			property	property.use_text_antialiasing	PreferencesView.use_text_antialiasing	Anti-Aliasing	toggle	1	
+node	body	3			column	0
+node	body	4			property	property.use_text_render_subpixelaa	PreferencesView.use_text_render_subpixelaa	Subpixel Anti-Aliasing	toggle	0	
+node	body	4			property	property.text_hinting	PreferencesView.text_hinting	Hinting	choice	Auto	
+node	body	3			property	property.font_path_ui	PreferencesView.font_path_ui	Interface Font	text		
+node	body	3			property	property.font_path_ui_mono	PreferencesView.font_path_ui_mono	Monospaced Font	text		
+panel	preferences.interface	USERPREF_PT_interface_accessibility	Accessibility		1	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			column	0
+node	body	3			property	property.use_reduce_motion	PreferencesView.use_reduce_motion	Reduce Motion	toggle	0	
+panel	preferences.interface	USERPREF_PT_interface_translation	Language		0	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			property	property.language	PreferencesView.language	Language	choice	English (US)	
+node	body	2			column	0
+node	body	3			property	property.use_translate_tooltips	PreferencesView.use_translate_tooltips	Tooltips	toggle	1	
+node	body	3			property	property.use_translate_interface	PreferencesView.use_translate_interface	Interface	toggle	1	
+node	body	3			property	property.use_translate_reports	PreferencesView.use_translate_reports	Reports	toggle	1	
+node	body	3			property	property.use_translate_new_dataname	PreferencesView.use_translate_new_dataname	New Data	toggle	1	
+node	body	2			property	property.date_format	PreferencesView.date_format	Date Format	choice	20 Mar 1960	
+node	body	2			property	property.time_format	PreferencesView.time_format	Time	choice	24-Hour (23:59)	
+panel	preferences.interface	USERPREF_PT_interface_editors	Editors		0	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			column	0
+node	body	3			property	property.use_region_overlap	PreferencesSystem.use_region_overlap	Region Overlap	toggle	1	
+node	body	2			column	1
+node	body	3			property	property.show_area_handle	PreferencesView.show_area_handle	Corner Handles	toggle	0	
+node	body	3			property	property.show_number_arrows	PreferencesView.show_number_arrows	Numeric Input Arrows	toggle	0	
+node	body	3			property	property.show_navigate_ui	PreferencesView.show_navigate_ui	Navigation Controls	toggle	1	
+node	body	2			column	0
+node	body	3			property	property.border_width	PreferencesView.border_width	Border Width	number	2	
+node	body	3			property	property.color_picker_type	PreferencesView.color_picker_type	Color Picker Type	choice	Circle (HSV)	
+node	body	3			row	0
+node	body	4			property	property.header_align	PreferencesView.header_align	Header Position	choice	Keep Existing	
+node	body	3			property	property.factor_display_type	PreferencesView.factor_display_type	Factor Display Type	choice	Factor	
+panel	preferences.interface	USERPREF_PT_interface_temporary_windows	Temporary Editors	USERPREF_PT_interface_editors	1	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			column	0
+node	body	3			property	property.render_display_type	PreferencesView.render_display_type	Render In	choice	New Window	
+node	body	3			property	property.filebrowser_display_type	PreferencesView.filebrowser_display_type	File Browser	choice	New Window	
+node	body	3			property	property.preferences_display_type	PreferencesView.preferences_display_type	Preferences	choice	New Window	
+panel	preferences.interface	USERPREF_PT_interface_statusbar	Status Bar	USERPREF_PT_interface_editors	1	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			column	0
+node	body	3			property	property.show_statusbar_stats	PreferencesView.show_statusbar_stats	Scene Statistics	toggle	0	
+node	body	3			property	property.show_statusbar_scene_duration	PreferencesView.show_statusbar_scene_duration	Scene Duration	toggle	0	
+node	body	3			property	property.show_statusbar_memory	PreferencesView.show_statusbar_memory	System Memory	toggle	0	
+node	body	3			property	property.show_statusbar_vram	PreferencesView.show_statusbar_vram	Video Memory	toggle	0	
+node	body	3			property	property.show_extensions_updates	PreferencesView.show_extensions_updates	Extensions Updates	toggle	1	
+node	body	3			property	property.show_statusbar_version	PreferencesView.show_statusbar_version	Blender Version	toggle	1	
+panel	preferences.interface	USERPREF_PT_interface_menus	Menus		1	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			column	0
+node	body	3			property	property.menu_close_leave	PreferencesView.menu_close_leave	Close Menu on Leave	toggle	0	
+panel	preferences.interface	USERPREF_PT_interface_menus_mouse_over	Open on Mouse Over	USERPREF_PT_interface_menus	0	0		
+node	header	0			property	property.use_mouse_over_open	PreferencesView.use_mouse_over_open		toggle	0	
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			column	0
+node	body	3			property	property.open_toplevel_delay	PreferencesView.open_toplevel_delay	Top Level	number	5	
+node	body	3			property	property.open_sublevel_delay	PreferencesView.open_sublevel_delay	Sub Level	number	2	
+panel	preferences.interface	USERPREF_PT_interface_menus_pie	Pie Menus	USERPREF_PT_interface_menus	0	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			column	0
+node	body	3			property	property.pie_animation_timeout	PreferencesView.pie_animation_timeout	Animation Timeout	number	6	
+node	body	3			property	property.pie_tap_timeout	PreferencesView.pie_tap_timeout	Tap Key Timeout	number	20	
+node	body	3			property	property.pie_initial_timeout	PreferencesView.pie_initial_timeout	Recenter Timeout	number	0	
+node	body	3			property	property.pie_menu_radius	PreferencesView.pie_menu_radius	Radius	number	100 px	
+node	body	3			property	property.pie_menu_threshold	PreferencesView.pie_menu_threshold	Threshold	number	12 px	
+node	body	3			property	property.pie_menu_confirm	PreferencesView.pie_menu_confirm	Confirm Threshold	number	0 px	
+panel	preferences.viewport	USERPREF_PT_viewport_display	Display		0	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			column	0
+node	body	3			property	property.show_object_info	PreferencesView.show_object_info	Object Info	toggle	1	
+node	body	3			property	property.show_view_name	PreferencesView.show_view_name	View Name	toggle	1	
+node	body	2			column	0
+node	body	3			row	0
+node	body	4			property	property.show_playback_fps	PreferencesView.show_playback_fps		toggle	1	
+node	body	4			row	0
+node	body	5			property	property.playback_fps_samples	PreferencesView.playback_fps_samples	Samples	number	8	
+node	body	2			separator
+node	body	2			column	0
+node	body	3			property	property.gizmo_size	PreferencesView.gizmo_size	Gizmo Size	number	75 px	
+node	body	3			property	property.lookdev_sphere_size	PreferencesView.lookdev_sphere_size	Reference Sphere Size	number	150 px	
+node	body	3			separator
+node	body	3			property	property.mini_axis_type	PreferencesView.mini_axis_type	3D Viewport Axes	choice	Interactive Navigation	
+node	body	3			property	property.gizmo_size_navigate_v3d	PreferencesView.gizmo_size_navigate_v3d	Size	number	80 px	
+node	body	2			separator
+node	body	2			column	0
+node	body	3			property	property.use_fresnel_edit	PreferencesView.use_fresnel_edit	Edit Mode	toggle	0	
+panel	preferences.viewport	USERPREF_PT_viewport_quality	Quality		0	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			column	0
+node	body	3			property	property.viewport_aa	PreferencesSystem.viewport_aa	Viewport Anti-Aliasing	choice	8 Samples	
+node	body	2			column	0
+node	body	3			property	property.use_overlay_smooth_wire	PreferencesSystem.use_overlay_smooth_wire	Overlay	toggle	1	
+node	body	3			property	property.use_edit_mode_smooth_wire	PreferencesSystem.use_edit_mode_smooth_wire	Edit Mode	toggle	1	
+panel	preferences.viewport	USERPREF_PT_viewport_textures	Textures		0	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			column	0
+node	body	3			property	property.gl_texture_limit	PreferencesSystem.gl_texture_limit	Limit Size	choice	Off	
+node	body	3			property	property.anisotropic_filter	PreferencesSystem.anisotropic_filter	Anisotropic Filtering	choice	2×	
+node	body	3			property	property.gl_clip_alpha	PreferencesSystem.gl_clip_alpha	Clip Alpha	number	0.004	
+panel	preferences.viewport	USERPREF_PT_viewport_subdivision	Subdivision		1	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			property	property.use_gpu_subdivision	PreferencesSystem.use_gpu_subdivision	GPU Subdivision	toggle	1	
+panel	preferences.editing	USERPREF_PT_edit_objects	Objects		0	0		
+panel	preferences.editing	USERPREF_PT_edit_objects_new	New Objects	USERPREF_PT_edit_objects	0	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			column	0
+node	body	3			property	property.material_link	PreferencesEdit.material_link	Link Materials To	choice	Object Data	
+node	body	3			property	property.object_align	PreferencesEdit.object_align	Align To	choice	World	
+node	body	3			property	property.use_enter_edit_mode	PreferencesEdit.use_enter_edit_mode	Enter Edit Mode	toggle	0	
+node	body	3			property	property.collection_instance_empty_size	PreferencesEdit.collection_instance_empty_size	Instance Empty Size	number	1.000	
+panel	preferences.editing	USERPREF_PT_edit_objects_duplicate_data	Copy on Duplicate	USERPREF_PT_edit_objects	1	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			column	1
+node	body	3			column	0
+node	body	4			row	0
+node	body	5			row	0
+node	body	6			property	property.use_duplicate_action	PreferencesEdit.use_duplicate_action		toggle	1	
+node	body	5			row	0
+node	body	6			label	Action	ACTION
+node	body	4			row	0
+node	body	5			row	0
+node	body	6			property	property.use_duplicate_armature	PreferencesEdit.use_duplicate_armature		toggle	1	
+node	body	5			row	0
+node	body	6			label	Armature	OUTLINER_DATA_ARMATURE
+node	body	4			row	0
+node	body	5			row	0
+node	body	6			property	property.use_duplicate_camera	PreferencesEdit.use_duplicate_camera		toggle	1	
+node	body	5			row	0
+node	body	6			label	Camera	OUTLINER_DATA_CAMERA
+node	body	4			row	0
+node	body	5			row	0
+node	body	6			property	property.use_duplicate_curve	PreferencesEdit.use_duplicate_curve		toggle	1	
+node	body	5			row	0
+node	body	6			label	Curve	OUTLINER_DATA_CURVE
+node	body	4			row	0
+node	body	5			row	0
+node	body	6			property	property.use_duplicate_curves	PreferencesEdit.use_duplicate_curves		toggle	1	
+node	body	5			row	0
+node	body	6			label	Curves	OUTLINER_DATA_CURVES
+node	body	4			row	0
+node	body	5			row	0
+node	body	6			property	property.use_duplicate_grease_pencil	PreferencesEdit.use_duplicate_grease_pencil		toggle	1	
+node	body	5			row	0
+node	body	6			label	Grease Pencil	OUTLINER_OB_GREASEPENCIL
+node	body	4			row	0
+node	body	5			row	0
+node	body	6			property	property.use_duplicate_lattice	PreferencesEdit.use_duplicate_lattice		toggle	1	
+node	body	5			row	0
+node	body	6			label	Lattice	OUTLINER_DATA_LATTICE
+node	body	3			column	0
+node	body	4			row	0
+node	body	5			row	0
+node	body	6			property	property.use_duplicate_light	PreferencesEdit.use_duplicate_light		toggle	1	
+node	body	5			row	0
+node	body	6			label	Light	OUTLINER_DATA_LIGHT
+node	body	4			row	0
+node	body	5			row	0
+node	body	6			property	property.use_duplicate_lightprobe	PreferencesEdit.use_duplicate_lightprobe		toggle	1	
+node	body	5			row	0
+node	body	6			label	Light Probe	OUTLINER_DATA_LIGHTPROBE
+node	body	4			row	0
+node	body	5			row	0
+node	body	6			property	property.use_duplicate_material	PreferencesEdit.use_duplicate_material		toggle	0	
+node	body	5			row	0
+node	body	6			label	Material	MATERIAL_DATA
+node	body	4			row	0
+node	body	5			row	0
+node	body	6			property	property.use_duplicate_mesh	PreferencesEdit.use_duplicate_mesh		toggle	1	
+node	body	5			row	0
+node	body	6			label	Mesh	OUTLINER_DATA_MESH
+node	body	4			row	0
+node	body	5			row	0
+node	body	6			property	property.use_duplicate_metaball	PreferencesEdit.use_duplicate_metaball		toggle	1	
+node	body	5			row	0
+node	body	6			label	Metaball	OUTLINER_DATA_META
+node	body	4			row	0
+node	body	5			row	0
+node	body	6			property	property.use_duplicate_node_tree	PreferencesEdit.use_duplicate_node_tree		toggle	0	
+node	body	5			row	0
+node	body	6			label	Node Tree	NODETREE
+node	body	4			row	0
+node	body	5			row	0
+node	body	6			property	property.use_duplicate_particle	PreferencesEdit.use_duplicate_particle		toggle	0	
+node	body	5			row	0
+node	body	6			label	Particle	PARTICLES
+node	body	3			column	0
+node	body	4			row	0
+node	body	5			row	0
+node	body	6			property	property.use_duplicate_pointcloud	PreferencesEdit.use_duplicate_pointcloud		toggle	1	
+node	body	5			row	0
+node	body	6			label	Point Cloud	OUTLINER_DATA_POINTCLOUD
+node	body	4			row	0
+node	body	5			row	0
+node	body	6			property	property.use_duplicate_speaker	PreferencesEdit.use_duplicate_speaker		toggle	1	
+node	body	5			row	0
+node	body	6			label	Speaker	OUTLINER_DATA_SPEAKER
+node	body	4			row	0
+node	body	5			row	0
+node	body	6			property	property.use_duplicate_surface	PreferencesEdit.use_duplicate_surface		toggle	1	
+node	body	5			row	0
+node	body	6			label	Surface	OUTLINER_DATA_SURFACE
+node	body	4			row	0
+node	body	5			row	0
+node	body	6			property	property.use_duplicate_text	PreferencesEdit.use_duplicate_text		toggle	1	
+node	body	5			row	0
+node	body	6			label	Text	OUTLINER_DATA_FONT
+node	body	4			row	0
+node	body	5			row	0
+node	body	6			property	property.use_duplicate_volume	PreferencesEdit.use_duplicate_volume		toggle	0	
+node	body	5			row	0
+node	body	6			label	Volume	OUTLINER_DATA_VOLUME
+panel	preferences.editing	USERPREF_PT_edit_weight_paint	Weight Paint		1	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			property	property.use_weight_color_range	PreferencesView.use_weight_color_range	Custom Gradient	toggle	0	
+node	body	0			operator	template.color_ramp	Color Ramp		
+panel	preferences.editing	USERPREF_PT_edit_gpencil	Grease Pencil		1	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			column	0
+node	body	3			property	property.grease_pencil_manhattan_distance	PreferencesEdit.grease_pencil_manhattan_distance	Manhattan	number	1 px	#158
+node	body	3			property	property.grease_pencil_euclidean_distance	PreferencesEdit.grease_pencil_euclidean_distance	Euclidean	number	2 px	#158
+panel	preferences.editing	USERPREF_PT_edit_annotations	Annotations		0	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			column	0
+node	body	3			property	property.grease_pencil_default_color	PreferencesEdit.grease_pencil_default_color	Default Color	number	0.380|0.610|0.780|0.900	#158
+node	body	3			property	property.grease_pencil_eraser_radius	PreferencesEdit.grease_pencil_eraser_radius	Eraser Radius	number	25 px	#158
+panel	preferences.editing	USERPREF_PT_edit_text_editor	Text Editor		1	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			property	property.use_text_edit_auto_close	PreferencesEdit.use_text_edit_auto_close	Auto Close Character Pairs	toggle	0	#157
+panel	preferences.editing	USERPREF_PT_edit_node_editor	Node Editor		1	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			column	0
+node	body	3			row	0
+node	body	4			property	property.node_use_insert_offset	PreferencesEdit.node_use_insert_offset		toggle	1	
+node	body	4			row	0
+node	body	5			property	property.node_margin	PreferencesEdit.node_margin		number	40 px	
+node	body	2			property	property.node_preview_resolution	PreferencesEdit.node_preview_resolution	Preview Resolution	number	120 px	
+panel	preferences.editing	USERPREF_PT_edit_sequence_editor	Video Sequencer		1	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			property	property.connect_strips_by_default	PreferencesEdit.connect_strips_by_default	Connect Movie Strips by Default	toggle	1	
+panel	preferences.editing	USERPREF_PT_edit_cursor	3D Cursor		0	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			column	0
+node	body	3			property	property.use_mouse_depth_cursor	PreferencesEdit.use_mouse_depth_cursor	Surface Project	toggle	1	
+node	body	3			property	property.use_cursor_lock_adjust	PreferencesEdit.use_cursor_lock_adjust	Lock Adjust	toggle	1	
+panel	preferences.editing	USERPREF_PT_edit_misc	Miscellaneous		1	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			column	0
+node	body	3			property	property.sculpt_paint_overlay_color	PreferencesEdit.sculpt_paint_overlay_color	Sculpt Overlay Color	number	0.000|0.000|0.000	
+panel	preferences.animation	USERPREF_PT_animation_timeline	Timeline		0	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			column	0
+node	body	3			property	property.view2d_grid_spacing_min	PreferencesView.view2d_grid_spacing_min	Minimum Grid Spacing	number	45 px	
+node	body	3			property	property.timecode_style	PreferencesView.timecode_style	Timecode Style	choice	Minimal Info	
+node	body	3			property	property.view_frame_type	PreferencesView.view_frame_type	Zoom to Frame Type	choice	Keep Range	
+panel	preferences.animation	USERPREF_PT_animation_timeline_advanced	Advanced	USERPREF_PT_animation_timeline	1	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			property	property.use_negative_frames	PreferencesEdit.use_negative_frames	Allow Negative Frames	toggle	0	
+node	body	2			row	0
+node	body	3			label	Negative frames can cause issues with audio playback and exporters.	ERROR
+panel	preferences.animation	USERPREF_PT_animation_keyframes	Keyframes		0	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			property	property.key_insert_channels	PreferencesEdit.key_insert_channels	Default Key Channels	expanded	Location	
+node	body	2			row	1
+node	body	3			property	property.use_keyframe_insert_needed	PreferencesEdit.use_keyframe_insert_needed	Manual	toggle	0	
+node	body	3			property	property.use_auto_keyframe_insert_needed	PreferencesEdit.use_auto_keyframe_insert_needed	Auto	toggle	1	
+node	body	2			column	0
+node	body	3			property	property.use_visual_keying	PreferencesEdit.use_visual_keying	Visual Keying	toggle	0	
+node	body	2			column	0
+node	body	3			property	property.use_auto_keying	PreferencesEdit.use_auto_keying	Enable in New Scenes	toggle	0	
+node	body	3			property	property.use_auto_keying_warning	PreferencesEdit.use_auto_keying_warning	Show Warning	toggle	1	
+node	body	3			property	property.use_keyframe_insert_available	PreferencesEdit.use_keyframe_insert_available	Only Insert Available	toggle	1	
+panel	preferences.animation	USERPREF_PT_animation_fcurves	F-Curves		0	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			column	0
+node	body	3			property	property.fcurve_unselected_alpha	PreferencesEdit.fcurve_unselected_alpha	Unselected Opacity	number	0.250	
+node	body	3			property	property.fcurve_new_auto_smoothing	PreferencesEdit.fcurve_new_auto_smoothing	Default Smoothing Mode	choice	Continuous Acceleration	
+node	body	3			property	property.keyframe_new_interpolation_type	PreferencesEdit.keyframe_new_interpolation_type	Default Interpolation	choice	Bézier	
+node	body	3			property	property.keyframe_new_handle_type	PreferencesEdit.keyframe_new_handle_type	Default Handles	choice	Auto Clamped	
+node	body	3			property	property.use_insertkey_xyz_to_rgb	PreferencesEdit.use_insertkey_xyz_to_rgb	XYZ to RGB	toggle	1	
+node	body	3			property	property.use_anim_channel_group_colors	PreferencesEdit.use_anim_channel_group_colors	Channel Group Colors	toggle	0	
+node	body	3			property	property.show_only_selected_curve_keyframes	PreferencesEdit.show_only_selected_curve_keyframes	Only Show Selected F-Curve Keyframes	toggle	0	
+node	body	3			property	property.use_fcurve_high_quality_drawing	PreferencesEdit.use_fcurve_high_quality_drawing	F-Curve High Quality Drawing	toggle	1	
+panel	preferences.extensions	USERPREF_PT_extensions	Extensions		0	1		
+node	body	0			row	0
+node	body	1			row	0
+node	body	2			property	property.extension_search	WindowManager.extension_search		text			VIEWZOOM
+node	body	1			row	1
+node	body	2			property	property.extension_type	WindowManager.extension_type		choice	Add-ons	
+node	body	2			separator
+node	body	2			property	property.extension_use_filter	WindowManager.extension_use_filter		toggle	0		FILTER
+node	body	2			separator
+node	body	2			submenu	USERPREF_MT_extensions_settings	Extension Settings	DOWNARROW_HLT	
+node	body	0			label	Online Extensions
+node	body	0			label	Internet access is required to install and update online extensions. 
+node	body	0			label	You can adjust this later from "System" preferences.
+node	body	0			label	While offline, use "Install from Disk" instead.
+node	body	0			operator	wm.url_open.https://docs.blender.org/manual/en/5.2/editors/preferences/extensions.html#installing-extensions		URL	#1267
+node	body	0			operator	wm.context_set_boolean.preferences.extensions.use_online_access_handled	Continue Offline	X	#157
+node	body	0			operator	extensions.userpref_allow_online	Allow Online Access	CHECKMARK	
+panel	preferences.addons	USERPREF_PT_addons	Add-ons		0	1		
+node	body	0			row	0
+node	body	1			row	0
+node	body	2			property	property.addon_search	WindowManager.addon_search		text			VIEWZOOM
+node	body	1			row	0
+node	body	2			property	property.show_addons_enabled_only	PreferencesView.show_addons_enabled_only	Enabled Only	toggle	0	
+node	body	2			row	1
+node	body	3			separator
+node	body	3			submenu	USERPREF_MT_addons_settings	Add-ons Settings	DOWNARROW_HLT	
+node	body	0			column	0
+node	body	1			boxed
+node	body	2			column	0
+node	body	3			row	1
+node	body	4			operator	preferences.addon_expand.cycles		RIGHTARROW	
+node	body	4			operator	preferences.addon_disable.cycles	Disable Add-on	CHECKBOX_HLT	
+node	body	4			row	0
+node	body	5			label	 Cycles Render Engine
+node	body	0			column	0
+node	body	1			boxed
+node	body	2			column	0
+node	body	3			row	1
+node	body	4			operator	preferences.addon_expand.fixture_addon		RIGHTARROW	
+node	body	4			operator	preferences.addon_enable.fixture_addon	Enable Add-on	CHECKBOX_DEHLT	
+node	body	4			row	0
+node	body	5			label	 Fixture Addon
+node	body	0			column	0
+node	body	1			boxed
+node	body	2			column	0
+node	body	3			row	1
+node	body	4			operator	preferences.addon_expand.io_scene_gltf2		RIGHTARROW	
+node	body	4			operator	preferences.addon_disable.io_scene_gltf2	Disable Add-on	CHECKBOX_HLT	
+node	body	4			row	0
+node	body	5			label	 glTF 2.0 format
+node	body	0			column	0
+node	body	1			boxed
+node	body	2			column	0
+node	body	3			row	1
+node	body	4			operator	preferences.addon_expand.hydra_storm		RIGHTARROW	
+node	body	4			operator	preferences.addon_enable.hydra_storm	Enable Add-on	CHECKBOX_DEHLT	
+node	body	4			row	0
+node	body	5			label	 Hydra Storm render engine
+node	body	0			column	0
+node	body	1			boxed
+node	body	2			column	0
+node	body	3			row	1
+node	body	4			operator	preferences.addon_expand.ui_translate		RIGHTARROW	
+node	body	4			operator	preferences.addon_enable.ui_translate	Enable Add-on	CHECKBOX_DEHLT	
+node	body	4			row	0
+node	body	5			label	 Manage UI translations
+node	body	0			column	0
+node	body	1			boxed
+node	body	2			column	0
+node	body	3			row	1
+node	body	4			operator	preferences.addon_expand.blender_mcp		RIGHTARROW	
+node	body	4			operator	preferences.addon_enable.blender_mcp	Enable Add-on	CHECKBOX_DEHLT	
+node	body	4			row	0
+node	body	5			label	 MCP for Melyth
+node	body	0			column	0
+node	body	1			boxed
+node	body	2			column	0
+node	body	3			row	1
+node	body	4			operator	preferences.addon_expand.node_wrangler		RIGHTARROW	
+node	body	4			operator	preferences.addon_enable.node_wrangler	Enable Add-on	CHECKBOX_DEHLT	
+node	body	4			row	0
+node	body	5			label	 Node Wrangler
+node	body	0			column	0
+node	body	1			boxed
+node	body	2			column	0
+node	body	3			row	1
+node	body	4			operator	preferences.addon_expand.pose_library		RIGHTARROW	
+node	body	4			operator	preferences.addon_disable.pose_library	Disable Add-on	CHECKBOX_HLT	
+node	body	4			row	0
+node	body	5			label	 Pose Library
+node	body	0			column	0
+node	body	1			boxed
+node	body	2			column	0
+node	body	3			row	1
+node	body	4			operator	preferences.addon_expand.rigify		RIGHTARROW	
+node	body	4			operator	preferences.addon_enable.rigify	Enable Add-on	CHECKBOX_DEHLT	
+node	body	4			row	0
+node	body	5			label	 Rigify
+node	body	0			column	0
+node	body	1			boxed
+node	body	2			column	0
+node	body	3			row	1
+node	body	4			operator	preferences.addon_expand.viewport_vr_preview		RIGHTARROW	
+node	body	4			operator	preferences.addon_enable.viewport_vr_preview	Enable Add-on	CHECKBOX_DEHLT	
+node	body	4			row	0
+node	body	5			label	 VR Scene Inspection
+panel	preferences.input	USERPREF_PT_input_keyboard	Keyboard		0	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			property	property.use_emulate_numpad	PreferencesInput.use_emulate_numpad	Emulate Numpad	toggle	0	
+node	body	2			property	property.use_numeric_input_advanced	PreferencesInput.use_numeric_input_advanced	Default to Advanced Numeric Input	toggle	0	
+panel	preferences.input	USERPREF_PT_input_mouse	Mouse		0	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			column	0
+node	body	3			column	0
+node	body	4			row	0
+node	body	5			property	property.use_mouse_emulate_3_button	PreferencesInput.use_mouse_emulate_3_button		toggle	0	
+node	body	5			row	0
+node	body	6			property	property.mouse_emulate_3_button_modifier	PreferencesInput.mouse_emulate_3_button_modifier		choice	Alt	
+node	body	3			property	property.use_mouse_continuous	PreferencesInput.use_mouse_continuous	Continuous Grab	toggle	1	
+node	body	3			property	property.use_drag_immediately	PreferencesInput.use_drag_immediately	Release Confirms	toggle	1	
+node	body	3			property	property.mouse_double_click_time	PreferencesInput.mouse_double_click_time	Double Click Speed	number	350	
+node	body	3			property	property.drag_threshold_mouse	PreferencesInput.drag_threshold_mouse	Mouse Drag Threshold	number	3 px	
+node	body	3			property	property.drag_threshold_tablet	PreferencesInput.drag_threshold_tablet	Tablet Drag Threshold	number	10 px	
+node	body	3			property	property.drag_threshold	PreferencesInput.drag_threshold	Drag Threshold	number	30 px	
+node	body	3			property	property.move_threshold	PreferencesInput.move_threshold	Motion Threshold	number	2 px	
+panel	preferences.input	USERPREF_PT_input_touchpad	Touchpad		1	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			column	0
+node	body	3			property	property.use_multitouch_gestures	PreferencesInput.use_multitouch_gestures	Multi-touch Gestures	toggle	1	
+panel	preferences.input	USERPREF_PT_input_tablet	Tablet		0	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			column	0
+node	body	3			property	property.pressure_threshold_max	PreferencesInput.pressure_threshold_max	Max Threshold	number	1.000	
+node	body	3			property	property.pressure_softness	PreferencesInput.pressure_softness	Softness	number	0.00	
+panel	preferences.input	USERPREF_PT_input_ndof	NDOF		1	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			column	0
+node	body	3			row	0
+node	body	4			property	property.ndof_navigation_mode	PreferencesInput.ndof_navigation_mode	Navigation Mode	choice	Object	
+node	body	3			column	0
+node	body	4			property	property.ndof_lock_horizon	PreferencesInput.ndof_lock_horizon	Lock Horizon	toggle	1	
+node	body	3			column	0
+node	body	4			property	property.ndof_fly_speed_auto	PreferencesInput.ndof_fly_speed_auto	Auto Fly Speed	toggle	0	
+node	body	2			separator
+node	body	2			column	0
+node	body	3			property	property.ndof_orbit_center_auto	PreferencesInput.ndof_orbit_center_auto	Auto	toggle	1	
+node	body	3			column	0
+node	body	4			property	property.ndof_orbit_center_selected	PreferencesInput.ndof_orbit_center_selected	Selected Items	toggle	0	
+node	body	3			separator
+node	body	2			column	0
+node	body	3			property	property.ndof_show_guide_orbit_axis	PreferencesInput.ndof_show_guide_orbit_axis	Orbit Axis	toggle	0	
+node	body	3			column	0
+node	body	4			property	property.ndof_show_guide_orbit_center	PreferencesInput.ndof_show_guide_orbit_center	Orbit Center	toggle	1	
+node	body	2			separator
+node	body	1			label	Advanced
+node	body	0			property	property.ndof_translation_sensitivity	PreferencesInput.ndof_translation_sensitivity	Pan Sensitivity	number	4.000	
+node	body	0			property	property.ndof_rotation_sensitivity	PreferencesInput.ndof_rotation_sensitivity	Orbit Sensitivity	number	4.000	
+node	body	0			property	property.ndof_deadzone	PreferencesInput.ndof_deadzone	Deadzone	number	0.000	
+node	body	0			separator
+node	body	0			property	property.ndof_zoom_direction	PreferencesInput.ndof_zoom_direction	Zoom direction	choice	Forward/Backward	
+node	body	0			separator
+node	body	0			property	property.ndof_panx_invert_axis	PreferencesInput.ndof_panx_invert_axis	X	toggle	0	
+node	body	0			property	property.ndof_pany_invert_axis	PreferencesInput.ndof_pany_invert_axis	Y	toggle	0	
+node	body	0			property	property.ndof_panz_invert_axis	PreferencesInput.ndof_panz_invert_axis	Z	toggle	0	
+node	body	0			property	property.ndof_rotx_invert_axis	PreferencesInput.ndof_rotx_invert_axis	X	toggle	0	
+node	body	0			property	property.ndof_roty_invert_axis	PreferencesInput.ndof_roty_invert_axis	Y	toggle	0	
+node	body	0			property	property.ndof_rotz_invert_axis	PreferencesInput.ndof_rotz_invert_axis	Z	toggle	0	
+node	body	0			property	property.ndof_lock_camera_pan_zoom	PreferencesInput.ndof_lock_camera_pan_zoom	Pan / Zoom Camera View	toggle	1	
+panel	preferences.navigation	USERPREF_PT_navigation_orbit	Orbit & Pan		0	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			column	0
+node	body	3			row	0
+node	body	4			property	property.view_rotate_method	PreferencesInput.view_rotate_method	Orbit Method	expanded	Turntable	
+node	body	3			property	property.view_rotate_sensitivity_turntable	PreferencesInput.view_rotate_sensitivity_turntable	Orbit Sensitivity	number	0.4°	
+node	body	3			property	property.use_rotate_around_active	PreferencesInput.use_rotate_around_active	Orbit Around Selection	toggle	0	
+node	body	3			separator
+node	body	2			column	0
+node	body	3			property	property.use_auto_perspective	PreferencesInput.use_auto_perspective	Perspective	toggle	1	
+node	body	3			property	property.use_mouse_depth_navigate	PreferencesInput.use_mouse_depth_navigate	Depth	toggle	0	
+node	body	2			column	0
+node	body	3			property	property.smooth_view	PreferencesView.smooth_view	Smooth View	number	200	
+node	body	3			property	property.rotation_angle	PreferencesView.rotation_angle	Rotation Angle	number	15.000	
+panel	preferences.navigation	USERPREF_PT_navigation_zoom	Zoom		0	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			column	0
+node	body	3			row	0
+node	body	4			property	property.view_zoom_method	PreferencesInput.view_zoom_method	Zoom Method	choice	Dolly	
+node	body	3			row	0
+node	body	4			property	property.view_zoom_axis	PreferencesInput.view_zoom_axis	Zoom Axis	choice	Vertical	
+node	body	3			property	property.use_zoom_to_mouse	PreferencesInput.use_zoom_to_mouse	Zoom to Mouse Position	toggle	0	
+node	body	2			column	1
+node	body	3			property	property.invert_mouse_zoom	PreferencesInput.invert_mouse_zoom	Mouse	toggle	0	
+node	body	3			property	property.invert_zoom_wheel	PreferencesInput.invert_zoom_wheel	Wheel	toggle	0	
+panel	preferences.navigation	USERPREF_PT_navigation_fly_walk	Fly & Walk		0	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			row	0
+node	body	3			property	property.navigation_mode	PreferencesInput.navigation_mode	View Navigation	expanded	Walk	
+panel	preferences.navigation	USERPREF_PT_navigation_fly_walk_navigation	Walk	USERPREF_PT_navigation_fly_walk	1	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			column	0
+node	body	3			property	property.use_mouse_reverse	WalkNavigation.use_mouse_reverse	Reverse Mouse	toggle	0	
+node	body	3			property	property.mouse_speed	WalkNavigation.mouse_speed	Mouse Sensitivity	number	1.000	
+node	body	3			property	property.teleport_time	WalkNavigation.teleport_time	Teleport Duration	number	0.200	
+node	body	2			column	1
+node	body	3			property	property.walk_speed	WalkNavigation.walk_speed	Walk Speed	number	2.500	
+node	body	3			property	property.walk_speed_factor	WalkNavigation.walk_speed_factor	Speed Factor	number	5.000	
+panel	preferences.navigation	USERPREF_PT_navigation_fly_walk_gravity	Gravity	USERPREF_PT_navigation_fly_walk	1	0		
+node	header	0			property	property.use_gravity	WalkNavigation.use_gravity		toggle	0	
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			column	0
+node	body	3			property	property.view_height	WalkNavigation.view_height	View Height	number	1.6 m	
+node	body	3			property	property.jump_height	WalkNavigation.jump_height	Jump Height	number	0.4 m	
+panel	preferences.keymap	USERPREF_PT_keymap	Keymap		0	1		
+node	body	0			row	0
+node	body	1			row	0
+node	body	2			row	1
+node	body	3			submenu	USERPREF_MT_keyconfigs	Melyth		
+node	body	3			operator	wm.keyconfig_preset_add	Add Custom Keymap Configuration	ADD	#2300
+node	body	3			operator	wm.keyconfig_preset_remove	Remove Keymap Configuration	REMOVE	#2300
+node	body	1			row	1
+node	body	2			operator	preferences.keyconfig_import	Import...	IMPORT	#2300
+node	body	2			operator	preferences.keyconfig_export	Export...	EXPORT	#2300
+node	body	0			row	0
+node	body	1			row	1
+node	body	2			row	1
+node	body	3			property	property.filter_type	SpacePreferences.filter_type	Filter Type	expanded	Name	
+node	body	2			row	1
+node	body	3			property	property.filter_text	SpacePreferences.filter_text		text			VIEWZOOM
+node	body	0			separator
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			row	1
+node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
+node	body	3			label	Window
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			row	1
+node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
+node	body	3			label	Screen
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			row	1
+node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
+node	body	3			label	View2D
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			row	1
+node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
+node	body	3			label	User Interface
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			row	1
+node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
+node	body	3			label	3D View
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			row	1
+node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
+node	body	3			label	Graph Editor
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			row	1
+node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
+node	body	3			label	Dopesheet
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			row	1
+node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
+node	body	3			label	NLA Editor
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			row	1
+node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
+node	body	3			label	Image
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			row	1
+node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
+node	body	3			label	Outliner
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			row	1
+node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
+node	body	3			label	Node Editor
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			row	1
+node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
+node	body	3			label	Spreadsheet Generic
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			row	1
+node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
+node	body	3			label	Video Sequence Editor
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			row	1
+node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
+node	body	3			label	File Browser
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			row	1
+node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
+node	body	3			label	Info
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			row	1
+node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
+node	body	3			label	Property Editor
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			row	1
+node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
+node	body	3			label	Text
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			row	1
+node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
+node	body	3			label	Console
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			row	1
+node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
+node	body	3			label	Clip
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			row	1
+node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
+node	body	3			label	Grease Pencil
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			row	1
+node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
+node	body	3			label	Mask Editing
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			row	1
+node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
+node	body	3			label	Frames
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			row	1
+node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
+node	body	3			label	Markers
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			row	1
+node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
+node	body	3			label	Animation
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			row	1
+node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
+node	body	3			label	Animation Channels
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			row	1
+node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
+node	body	3			label	View3D Gesture Circle
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			row	1
+node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
+node	body	3			label	Gesture Straight Line
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			row	1
+node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
+node	body	3			label	Gesture Zoom Border
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			row	1
+node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
+node	body	3			label	Gesture Box
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			row	1
+node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
+node	body	3			label	Standard Modal Map
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			row	1
+node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
+node	body	3			label	Transform Modal Map
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			row	1
+node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
+node	body	3			label	Eyedropper Modal Map
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			row	1
+node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
+node	body	3			label	Eyedropper ColorRamp PointSampling Map
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			row	1
+node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
+node	body	3			label	Mesh Filter Modal Map
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			row	1
+node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
+node	body	3			label	Fill Tool Modal Map
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			row	1
+node	body	3			property	property.show_expanded_children	KeyMap.show_expanded_children		toggle	0	
+node	body	3			label	Generic Gizmo
+panel	preferences.system	USERPREF_PT_system_cycles_devices	Cycles Render Devices		0	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			column	0
+node	body	3			row	0
+node	body	4			property	property.compute_device_type	CyclesPreferences.compute_device_type	Compute Device Type	expanded	Metal	
+node	body	3			row	0
+node	body	4			boxed
+node	body	5			property	property.use	CyclesDeviceSettings.use	Apple M1 (GPU - 7 cores)	toggle	1	
+node	body	5			property	property.use	CyclesDeviceSettings.use	Apple M1	toggle	0	
+node	body	3			column	0
+node	body	4			property	property.kernel_optimization_level	CyclesPreferences.kernel_optimization_level	Kernel Optimization	choice	Full	
+node	body	4			row	0
+node	body	5			property	property.metalrt	CyclesPreferences.metalrt	MetalRT	choice	Auto	
+panel	preferences.system	USERPREF_PT_system_memory	Memory & Limits		0	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			column	0
+node	body	3			property	property.undo_steps	PreferencesEdit.undo_steps	Undo Steps	number	32	
+node	body	3			property	property.undo_memory_limit	PreferencesEdit.undo_memory_limit	Undo Memory Limit	number	0	
+node	body	3			property	property.use_global_undo	PreferencesEdit.use_global_undo	Global Undo	toggle	1	
+node	body	2			separator
+node	body	2			column	0
+node	body	3			property	property.scrollback	PreferencesSystem.scrollback	Console Scrollback Lines	number	256	
+node	body	2			separator
+node	body	2			column	0
+node	body	3			property	property.texture_time_out	PreferencesSystem.texture_time_out	Texture Time Out	number	120	
+node	body	3			property	property.texture_collection_rate	PreferencesSystem.texture_collection_rate	Garbage Collection Rate	number	60	
+node	body	2			separator
+node	body	2			column	0
+node	body	3			property	property.vbo_time_out	PreferencesSystem.vbo_time_out	VBO Time Out	number	120	
+node	body	3			property	property.vbo_collection_rate	PreferencesSystem.vbo_collection_rate	Garbage Collection Rate	number	60	
+node	body	2			separator
+node	body	2			column	0
+node	body	3			property	property.geometry_nodes_stack_limit	PreferencesSystem.geometry_nodes_stack_limit	Geometry Nodes Stack Limit	number	100	
+panel	preferences.system	USERPREF_PT_system_sound	Sound		1	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			property	property.audio_device	PreferencesSystem.audio_device	Audio Device	choice	CoreAudio	
+node	body	2			column	0
+node	body	3			property	property.audio_channels	PreferencesSystem.audio_channels	Channels	choice	Stereo	
+node	body	3			property	property.audio_mixing_buffer	PreferencesSystem.audio_mixing_buffer	Mixing Buffer	choice	2048 Samples	
+node	body	3			property	property.audio_sample_rate	PreferencesSystem.audio_sample_rate	Sample Rate	choice	48 kHz	
+node	body	3			property	property.audio_sample_format	PreferencesSystem.audio_sample_format	Sample Format	choice	32-bit Float	
+panel	preferences.system	USERPREF_PT_system_video_sequencer	Video Sequencer		0	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			property	property.memory_cache_limit	PreferencesSystem.memory_cache_limit	Memory Cache Limit	number	4096	
+node	body	2			separator
+node	body	2			property	property.sequencer_proxy_setup	PreferencesSystem.sequencer_proxy_setup	Proxy Setup	choice	Automatic	
+panel	preferences.system	USERPREF_PT_system_network	Network		0	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			row	0
+node	body	3			property	property.use_online_access	PreferencesSystem.use_online_access	Allow Online Access	toggle	0	
+node	body	2			row	0
+node	body	3			property	property.network_timeout	PreferencesSystem.network_timeout	Time Out	number	10	
+node	body	2			row	0
+node	body	3			property	property.network_connection_limit	PreferencesSystem.network_connection_limit	Connection Limit	number	5	
+panel	preferences.save_and_load	USERPREF_PT_saveload_blend	Melyth Files		0	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			column	0
+node	body	3			property	property.use_save_prompt	PreferencesView.use_save_prompt	Save Prompt	toggle	1	
+node	body	2			property	property.save_modified_images	PreferencesFilePaths.save_modified_images	Save Modified Images	choice	Ask Every Time	
+node	body	2			column	0
+node	body	3			property	property.save_version	PreferencesFilePaths.save_version	Save Versions	number	1	
+node	body	3			property	property.recent_files	PreferencesFilePaths.recent_files	Recent Files	number	200	
+node	body	2			separator
+node	body	2			column	0
+node	body	3			row	0
+node	body	4			property	property.use_auto_save_temporary_files	PreferencesFilePaths.use_auto_save_temporary_files		toggle	1	
+node	body	4			row	0
+node	body	5			property	property.auto_save_time	PreferencesFilePaths.auto_save_time	Timer (Minutes)	number	2	
+node	body	2			separator
+node	body	2			property	property.file_preview_type	PreferencesFilePaths.file_preview_type	File Preview Type	choice	Auto	
+node	body	2			separator
+node	body	2			column	0
+node	body	3			property	property.use_relative_paths	PreferencesFilePaths.use_relative_paths	Relative Paths	toggle	1	
+node	body	3			property	property.use_file_compression	PreferencesFilePaths.use_file_compression	Compress File	toggle	1	
+node	body	3			property	property.use_load_ui	PreferencesFilePaths.use_load_ui	Load UI	toggle	1	
+node	body	2			column	0
+node	body	3			property	property.use_tabs_as_spaces	PreferencesFilePaths.use_tabs_as_spaces	Tabs as Spaces	toggle	1	
+panel	preferences.save_and_load	USERPREF_PT_saveload_autorun	Auto Run Python Scripts	USERPREF_PT_saveload_blend	0	0		
+node	header	0			property	property.use_scripts_auto_execute	PreferencesFilePaths.use_scripts_auto_execute		toggle	0	
+node	body	0			boxed
+node	body	1			row	0
+node	body	2			label	Excluded Paths
+node	body	2			operator	preferences.autoexec_path_add	Add Auto-Execution Path	ADD	
+panel	preferences.save_and_load	USERPREF_PT_saveload_file_browser	File Browser		0	0		
+node	body	0			row	0
+node	body	1			column	0
+node	body	2			column	0
+node	body	3			property	property.show_recent_locations	PreferencesFilePaths.show_recent_locations	Recent	toggle	1	
+node	body	3			property	property.show_system_bookmarks	PreferencesFilePaths.show_system_bookmarks	System	toggle	1	
+node	body	2			column	0
+node	body	3			property	property.use_filter_files	PreferencesFilePaths.use_filter_files	Filter Files	toggle	1	
+node	body	3			property	property.show_hidden_files_datablocks	PreferencesFilePaths.show_hidden_files_datablocks	Show Hidden Files/Data-Blocks	toggle	1	
+panel	preferences.file_paths	USERPREF_PT_file_paths_data	Data		0	0		
+node	body	0			column	0
+node	body	1			property	property.font_directory	PreferencesFilePaths.font_directory	Fonts	text	/Users/arijit/Library/Fonts/	
+node	body	1			property	property.texture_directory	PreferencesFilePaths.texture_directory	Textures	text	//	
+node	body	1			property	property.sound_directory	PreferencesFilePaths.sound_directory	Sounds	text	//	
+node	body	1			property	property.temporary_directory	PreferencesFilePaths.temporary_directory	Temporary Files	text		
+panel	preferences.file_paths	USERPREF_PT_file_paths_render	Render	USERPREF_PT_file_paths_data	0	0		
+node	body	0			column	0
+node	body	1			property	property.texture_cache_directory	PreferencesFilePaths.texture_cache_directory	Texture Cache	text		
+node	body	1			property	property.render_output_directory	PreferencesFilePaths.render_output_directory	Render Output	text	//	
+node	body	1			property	property.render_cache_directory	PreferencesFilePaths.render_cache_directory	Render Cache	text		
+panel	preferences.file_paths	USERPREF_PT_file_paths_applications	Applications		1	0		
+node	body	0			column	0
+node	body	1			property	property.image_editor	PreferencesFilePaths.image_editor	Image Editor	text		
+node	body	1			property	property.animation_player_preset	PreferencesFilePaths.animation_player_preset	Animation Player	choice	Internal	
+panel	preferences.file_paths	USERPREF_PT_text_editor	Text Editor	USERPREF_PT_file_paths_applications	0	0		
+node	header	0			choices	Text Editor Presets	PRESET		preset.USERPREF_PT_text_editor_presets.internal	Internal	preset.USERPREF_PT_text_editor_presets.visual_studio_code	Visual Studio Code
+node	body	0			column	0
+node	body	1			property	property.text_editor	PreferencesFilePaths.text_editor	Program	text		
+node	body	1			property	property.text_editor_args	PreferencesFilePaths.text_editor_args	Arguments	text		
+panel	preferences.file_paths	USERPREF_PT_file_paths_development	Development		1	0	state in engineWorkbench|engineCycles|outputMovie|freestyleOn|viewsStereo|bakeMultiresNormals|bakeMultiresDisplacement|bakeMultiresVector|engineWorkbenchOutputMovie|engineWorkbenchFreestyleOn|engineWorkbenchViewsStereo|engineWorkbenchBakeMultiresNormals|engineWorkbenchBakeMultiresDisplacement|engineWorkbenchBakeMultiresVector|engineCyclesOutputMovie|engineCyclesFreestyleOn|engineCyclesViewsStereo|engineCyclesBakeMultiresNormals|engineCyclesBakeMultiresDisplacement|engineCyclesBakeMultiresVector|outputMovieFreestyleOn|outputMovieViewsStereo|outputMovieBakeMultiresNormals|outputMovieBakeMultiresDisplacement|outputMovieBakeMultiresVector|freestyleOnViewsStereo|freestyleOnBakeMultiresNormals|freestyleOnBakeMultiresDisplacement|freestyleOnBakeMultiresVector|viewsStereoBakeMultiresNormals|viewsStereoBakeMultiresDisplacement|viewsStereoBakeMultiresVector|developerExtras	
+node	body	0			property	property.i18n_branches_directory	PreferencesFilePaths.i18n_branches_directory	I18n Branches	text		
+panel	preferences.file_paths	USERPREF_PT_file_paths_script_directories	Script Directories		0	0		
+node	body	0			operator	preferences.script_directory_add	Add	ADD	
+panel	preferences.assets	USERPREF_PT_assets	Assets		0	1		
+node	body	0			label	Internet Access Required
+node	body	0			label	Internet access is required to browse and download online assets.
+node	body	0			label	You can adjust this later from "System" preferences.
+node	body	0			operator	wm.context_set_boolean.preferences.extensions.use_online_access_handled	Continue Offline	X	#157
+node	body	0			operator	extensions.userpref_allow_online	Allow Online Access	CHECKMARK	
+panel	preferences.developer_tools	USERPREF_PT_developer_tools	Debug		0	0	state in engineWorkbench|engineCycles|outputMovie|freestyleOn|viewsStereo|bakeMultiresNormals|bakeMultiresDisplacement|bakeMultiresVector|engineWorkbenchOutputMovie|engineWorkbenchFreestyleOn|engineWorkbenchViewsStereo|engineWorkbenchBakeMultiresNormals|engineWorkbenchBakeMultiresDisplacement|engineWorkbenchBakeMultiresVector|engineCyclesOutputMovie|engineCyclesFreestyleOn|engineCyclesViewsStereo|engineCyclesBakeMultiresNormals|engineCyclesBakeMultiresDisplacement|engineCyclesBakeMultiresVector|outputMovieFreestyleOn|outputMovieViewsStereo|outputMovieBakeMultiresNormals|outputMovieBakeMultiresDisplacement|outputMovieBakeMultiresVector|freestyleOnViewsStereo|freestyleOnBakeMultiresNormals|freestyleOnBakeMultiresDisplacement|freestyleOnBakeMultiresVector|viewsStereoBakeMultiresNormals|viewsStereoBakeMultiresDisplacement|viewsStereoBakeMultiresVector|developerExtras	
+node	body	0			row	0
+node	body	1			row	0
+node	body	2			operator	wm.url_open.https://projects.blender.org/blender/blender/issues/60695	#60695	URL	#1267
+node	body	0			row	0
+node	body	1			row	0
+node	body	2			operator	wm.url_open.https://projects.blender.org/blender/blender/issues/83811	#83811	URL	#1267
+node	body	0			row	0
+node	body	1			row	0
+node	body	2			operator	wm.url_open.https://projects.blender.org//blender/blender/issues/119521	#119521	URL	#1267
+node	body	0			row	0
+node	body	1			row	0
+node	body	2			operator	wm.url_open.https://projects.blender.org//blender/blender/issues/129309	#129309	URL	#1267
+node	body	0			row	0
+node	body	1			row	0
+node	body	2			operator	wm.url_open.https://projects.blender.org//blender/blender/issues/132167	#132167	URL	#1267
+panel	preferences.navigation_bar	USERPREF_PT_navigation_bar	Preferences Navigation		0	1		
+node	body	0			property	property.search_filter	SpacePreferences.search_filter		text			VIEWZOOM
+node	body	0			separator
+node	body	0			column	0
+node	body	1			property	property.active_section	Preferences.active_section	Active Section	expanded	Interface	
+panel	preferences.save	USERPREF_PT_save_preferences	Save Preferences		0	1		
+node	body	0			row	0
+node	body	1			submenu	USERPREF_MT_save_load	Save & Load	COLLAPSEMENU	
+node	body	1			operator	wm.save_userpref	* Save Preferences		

@@ -1,0 +1,50 @@
+physics	RIGID_BODY_WORLD
+subpanel	Rigid Body World	-1		1	SCENE_PT_rigid_body_world
+node	header	0		prop	enabled	RigidBodyWorld.enabled		
+node	body	0		operator	rigidbody.world_remove	Remove Rigid Body World		
+subpanel	Settings	0		0	SCENE_PT_rigid_body_world_settings
+node	body	0		column	1
+node	body	1		column	0
+node	body	2		prop	collection	RigidBodyWorld.collection	-	pointer=Collection
+node	body	2		prop	constraints	RigidBodyWorld.constraints	-	pointer=Collection
+node	body	2		prop	time_scale	RigidBodyWorld.time_scale	Speed	
+node	body	1		column	0
+node	body	2		prop	use_split_impulse	RigidBodyWorld.use_split_impulse	-	
+node	body	2		prop	substeps_per_frame	RigidBodyWorld.substeps_per_frame	-	
+node	body	2		prop	solver_iterations	RigidBodyWorld.solver_iterations	-	
+subpanel	Cache	0		1	SCENE_PT_rigid_body_cache
+node	body	0		column	1
+node	body	1		prop	point_cache.frame_start	PointCache.frame_start	Simulation Start	
+node	body	1		prop	point_cache.frame_end	PointCache.frame_end	-	
+node	body	0		separator
+node	body	0		column	1
+node	body	1		column	0
+node	body	2		operator	ptcache.bake	Bake		
+node	body	2		operator	ptcache.bake_to_frame	Calculate to Frame		
+node	body	2		operator	ptcache.bake_from_cache	Current Cache to Bake		
+node	body	1		column	0
+node	body	2		operator	ptcache.bake_all	Bake All Physics		
+node	body	2		operator	ptcache.free_bake_all	Delete All Bakes		
+node	body	2		operator	ptcache.bake_all_to_frame	Update All to Frame		
+subpanel	Field Weights	0		1	SCENE_PT_rigid_body_field_weights
+node	body	0		prop	effector_weights.collection	EffectorWeights.collection	-	pointer=Collection
+node	body	0		column	1
+node	body	1		column	0
+node	body	2		prop	effector_weights.gravity	EffectorWeights.gravity	-	slider
+node	body	2		prop	effector_weights.all	EffectorWeights.all	-	slider
+node	body	2		prop	effector_weights.force	EffectorWeights.force	-	slider
+node	body	2		prop	effector_weights.vortex	EffectorWeights.vortex	-	slider
+node	body	1		column	0
+node	body	2		prop	effector_weights.magnetic	EffectorWeights.magnetic	-	slider
+node	body	2		prop	effector_weights.harmonic	EffectorWeights.harmonic	-	slider
+node	body	2		prop	effector_weights.charge	EffectorWeights.charge	-	slider
+node	body	2		prop	effector_weights.lennardjones	EffectorWeights.lennardjones	-	slider
+node	body	1		column	0
+node	body	2		prop	effector_weights.wind	EffectorWeights.wind	-	slider
+node	body	2		prop	effector_weights.curve_guide	EffectorWeights.curve_guide	-	slider
+node	body	2		prop	effector_weights.texture	EffectorWeights.texture	-	slider
+node	body	2		prop	effector_weights.smokeflow	EffectorWeights.smokeflow	-	slider
+node	body	1		column	0
+node	body	2		prop	effector_weights.turbulence	EffectorWeights.turbulence	-	slider
+node	body	2		prop	effector_weights.drag	EffectorWeights.drag	-	slider
+node	body	2		prop	effector_weights.boid	EffectorWeights.boid	-	slider

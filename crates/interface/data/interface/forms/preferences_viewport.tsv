@@ -1,0 +1,25 @@
+form	split
+panel	viewport.display	Display
+node	body	0		toggle	viewport.object_info	Object Info
+node	body	0		toggle	viewport.view_name	View Name
+node	body	0		row
+node	body	1		toggle	viewport.shows_playback_fps	Playback Frame Rate (FPS)
+node	body	1		enabled	viewport.shows_playback_fps
+node	body	2		ranged_whole	viewport.playback_fps_samples	Samples
+node	body	0		ranged_whole	viewport.gizmo_size	Gizmo Size
+node	body	0		ranged_whole	viewport.lookdev_sphere_size	Reference Sphere Size
+node	body	0		listed	viewport.axes_type	3D Viewport Axes
+node	body	0	viewport.shows_simple_axes	ranged_whole	viewport.simple_axes_size	Size
+node	body	0	viewport.shows_simple_axes	ranged_whole	viewport.simple_axes_brightness	Brightness
+node	body	0	viewport.shows_navigation_gizmo	ranged_whole	viewport.navigate_gizmo_size	Size
+node	body	0		toggle	viewport.fresnel_edit_mode	Fresnel ▸ Edit Mode
+panel	viewport.quality	Quality
+node	body	0		listed	viewport.anti_aliasing	Viewport Anti-Aliasing
+node	body	0		toggle	viewport.smooth_wires_overlay	Smooth Wires ▸ Overlay
+node	body	0		toggle	viewport.smooth_wires_edit_mode	Smooth Wires ▸ Edit Mode
+panel	viewport.textures	Textures
+node	body	0		listed	viewport.limit_size	Limit Size
+node	body	0		listed	viewport.anisotropic_filtering	Anisotropic Filtering
+node	body	0		slider	viewport.clip_alpha	Clip Alpha	0	1	3
+panel	viewport.subdivision	Subdivision
+node	body	0		toggle	viewport.gpu_subdivision	GPU Subdivision

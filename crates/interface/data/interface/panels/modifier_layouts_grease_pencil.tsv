@@ -1,0 +1,906 @@
+modifier	GreasePencilOpacity
+node	body	0		prop	color_mode	-	
+node	body	0	$color_mode == "HARDNESS"	prop	hardness_factor	-	
+node	body	0	$color_mode != "HARDNESS"	prop	use_uniform_opacity	-	
+node	body	0	$color_mode != "HARDNESS"	active	!$use_weight_as_factor || $use_uniform_opacity
+node	body	1		row	1
+node	body	2	$use_uniform_opacity	prop	color_factor	Opacity	
+node	body	2	!$use_uniform_opacity	prop	color_factor	Opacity Factor	
+node	body	2	!$use_uniform_opacity	prop	use_weight_as_factor		icon=MOD_VERTEX_WEIGHT
+subpanel	Influence
+node	body	0		column	1
+node	body	1		row	1
+node	body	2	$use_layer_group_filter	prop	tree_node_filter	Group	icon=GREASEPENCIL_LAYER_GROUP
+node	body	2	!$use_layer_group_filter	prop	tree_node_filter	-	icon=OUTLINER_DATA_GP_LAYER
+node	body	2		prop	use_layer_group_filter		icon=GREASEPENCIL_LAYER_GROUP
+node	body	2		prop	invert_layer_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Layer Pass
+node	body	2		prop	use_layer_pass_filter		
+node	body	2		active	$use_layer_pass_filter
+node	body	3		prop	layer_pass_filter		
+node	body	3		prop	invert_layer_pass_filter		icon=ARROW_LEFTRIGHT
+node	body	0		column	1
+node	body	1		row	1
+node	body	2		prop	material_filter	-	icon=SHADING_TEXTURE
+node	body	2		prop	invert_material_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Material Pass
+node	body	2		prop	use_material_pass_filter		
+node	body	2		active	$use_material_pass_filter
+node	body	3		prop	material_pass_filter		
+node	body	3		prop	invert_material_pass_filter		icon=ARROW_LEFTRIGHT
+node	body	0		vgroup	vertex_group_name	invert_vertex_group	-
+node	body	0		prop	use_custom_curve	Custom Curve	
+endsubpanel
+modifier	GreasePencilColor
+node	body	0		prop	color_mode	-	
+node	body	0		prop	hue	-	slider
+node	body	0		prop	saturation	-	slider
+node	body	0		prop	value	-	slider
+subpanel	Influence
+node	body	0		column	1
+node	body	1		row	1
+node	body	2	$use_layer_group_filter	prop	tree_node_filter	Group	icon=GREASEPENCIL_LAYER_GROUP
+node	body	2	!$use_layer_group_filter	prop	tree_node_filter	-	icon=OUTLINER_DATA_GP_LAYER
+node	body	2		prop	use_layer_group_filter		icon=GREASEPENCIL_LAYER_GROUP
+node	body	2		prop	invert_layer_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Layer Pass
+node	body	2		prop	use_layer_pass_filter		
+node	body	2		active	$use_layer_pass_filter
+node	body	3		prop	layer_pass_filter		
+node	body	3		prop	invert_layer_pass_filter		icon=ARROW_LEFTRIGHT
+node	body	0		column	1
+node	body	1		row	1
+node	body	2		prop	material_filter	-	icon=SHADING_TEXTURE
+node	body	2		prop	invert_material_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Material Pass
+node	body	2		prop	use_material_pass_filter		
+node	body	2		active	$use_material_pass_filter
+node	body	3		prop	material_pass_filter		
+node	body	3		prop	invert_material_pass_filter		icon=ARROW_LEFTRIGHT
+node	body	0		prop	use_custom_curve	Custom Curve	
+endsubpanel
+modifier	GreasePencilTint
+node	body	0		prop	color_mode	-	
+node	body	0		active	!$use_weight_as_factor
+node	body	1		row	1
+node	body	2		prop	factor	-	
+node	body	2		prop	use_weight_as_factor		icon=MOD_VERTEX_WEIGHT
+node	body	0		prop	tint_mode	-	expands
+node	body	0	$tint_mode == "UNIFORM"	prop	color	-	
+node	body	0	$tint_mode == "GRADIENT"	separator
+node	body	0	$tint_mode == "GRADIENT"	prop	object	-	
+node	body	0	$tint_mode == "GRADIENT"	prop	radius	-	
+subpanel	Influence
+node	body	0		column	1
+node	body	1		row	1
+node	body	2	$use_layer_group_filter	prop	tree_node_filter	Group	icon=GREASEPENCIL_LAYER_GROUP
+node	body	2	!$use_layer_group_filter	prop	tree_node_filter	-	icon=OUTLINER_DATA_GP_LAYER
+node	body	2		prop	use_layer_group_filter		icon=GREASEPENCIL_LAYER_GROUP
+node	body	2		prop	invert_layer_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Layer Pass
+node	body	2		prop	use_layer_pass_filter		
+node	body	2		active	$use_layer_pass_filter
+node	body	3		prop	layer_pass_filter		
+node	body	3		prop	invert_layer_pass_filter		icon=ARROW_LEFTRIGHT
+node	body	0		column	1
+node	body	1		row	1
+node	body	2		prop	material_filter	-	icon=SHADING_TEXTURE
+node	body	2		prop	invert_material_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Material Pass
+node	body	2		prop	use_material_pass_filter		
+node	body	2		active	$use_material_pass_filter
+node	body	3		prop	material_pass_filter		
+node	body	3		prop	invert_material_pass_filter		icon=ARROW_LEFTRIGHT
+node	body	0		vgroup	vertex_group_name	invert_vertex_group	-
+node	body	0		prop	use_custom_curve	Custom Curve	
+endsubpanel
+modifier	GreasePencilTexture
+node	body	0		prop	mode	-	
+node	body	0	$mode == "STROKE" || $mode == "STROKE_AND_FILL"	column	0
+node	body	1		prop	fit_method	Stroke Fit Method	
+node	body	1		prop	uv_offset	-	
+node	body	1		prop	alignment_rotation	-	
+node	body	1		prop	uv_scale	Scale	
+node	body	0	$mode == "STROKE_AND_FILL"	separator
+node	body	0	$mode == "FILL" || $mode == "STROKE_AND_FILL"	column	0
+node	body	1		prop	fill_rotation	-	
+node	body	1		prop	fill_offset	Offset	
+node	body	1		prop	fill_scale	Scale	
+subpanel	Influence
+node	body	0		column	1
+node	body	1		row	1
+node	body	2	$use_layer_group_filter	prop	tree_node_filter	Group	icon=GREASEPENCIL_LAYER_GROUP
+node	body	2	!$use_layer_group_filter	prop	tree_node_filter	-	icon=OUTLINER_DATA_GP_LAYER
+node	body	2		prop	use_layer_group_filter		icon=GREASEPENCIL_LAYER_GROUP
+node	body	2		prop	invert_layer_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Layer Pass
+node	body	2		prop	use_layer_pass_filter		
+node	body	2		active	$use_layer_pass_filter
+node	body	3		prop	layer_pass_filter		
+node	body	3		prop	invert_layer_pass_filter		icon=ARROW_LEFTRIGHT
+node	body	0		column	1
+node	body	1		row	1
+node	body	2		prop	material_filter	-	icon=SHADING_TEXTURE
+node	body	2		prop	invert_material_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Material Pass
+node	body	2		prop	use_material_pass_filter		
+node	body	2		active	$use_material_pass_filter
+node	body	3		prop	material_pass_filter		
+node	body	3		prop	invert_material_pass_filter		icon=ARROW_LEFTRIGHT
+endsubpanel
+modifier	GreasePencilThickModifierData
+node	body	0		prop	use_uniform_thickness	-	
+node	body	0	$use_uniform_thickness	prop	thickness	-	
+node	body	0	!$use_uniform_thickness	active	!$use_weight_factor
+node	body	1		row	1
+node	body	2		prop	thickness_factor	-	
+node	body	2		prop	use_weight_factor		icon=MOD_VERTEX_WEIGHT
+subpanel	Influence
+node	body	0		column	1
+node	body	1		row	1
+node	body	2	$use_layer_group_filter	prop	tree_node_filter	Group	icon=GREASEPENCIL_LAYER_GROUP
+node	body	2	!$use_layer_group_filter	prop	tree_node_filter	-	icon=OUTLINER_DATA_GP_LAYER
+node	body	2		prop	use_layer_group_filter		icon=GREASEPENCIL_LAYER_GROUP
+node	body	2		prop	invert_layer_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Layer Pass
+node	body	2		prop	use_layer_pass_filter		
+node	body	2		active	$use_layer_pass_filter
+node	body	3		prop	layer_pass_filter		
+node	body	3		prop	invert_layer_pass_filter		icon=ARROW_LEFTRIGHT
+node	body	0		column	1
+node	body	1		row	1
+node	body	2		prop	material_filter	-	icon=SHADING_TEXTURE
+node	body	2		prop	invert_material_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Material Pass
+node	body	2		prop	use_material_pass_filter		
+node	body	2		active	$use_material_pass_filter
+node	body	3		prop	material_pass_filter		
+node	body	3		prop	invert_material_pass_filter		icon=ARROW_LEFTRIGHT
+node	body	0		vgroup	vertex_group_name	invert_vertex_group	-
+node	body	0		prop	use_custom_curve	Custom Curve	
+endsubpanel
+modifier	GreasePencilSmooth
+node	body	0		row	1
+node	body	1		prop	use_edit_position	Position	
+node	body	1		prop	use_edit_strength	Strength	
+node	body	1		prop	use_edit_thickness	Thickness	
+node	body	1		prop	use_edit_uv	UV	
+node	body	0		prop	factor	-	
+node	body	0		prop	step	Repeat	
+node	body	0		active	$use_edit_position
+node	body	1		column	0
+node	body	2		prop	use_keep_shape	-	
+node	body	2		prop	use_smooth_ends	-	
+subpanel	Influence
+node	body	0		column	1
+node	body	1		row	1
+node	body	2	$use_layer_group_filter	prop	tree_node_filter	Group	icon=GREASEPENCIL_LAYER_GROUP
+node	body	2	!$use_layer_group_filter	prop	tree_node_filter	-	icon=OUTLINER_DATA_GP_LAYER
+node	body	2		prop	use_layer_group_filter		icon=GREASEPENCIL_LAYER_GROUP
+node	body	2		prop	invert_layer_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Layer Pass
+node	body	2		prop	use_layer_pass_filter		
+node	body	2		active	$use_layer_pass_filter
+node	body	3		prop	layer_pass_filter		
+node	body	3		prop	invert_layer_pass_filter		icon=ARROW_LEFTRIGHT
+node	body	0		column	1
+node	body	1		row	1
+node	body	2		prop	material_filter	-	icon=SHADING_TEXTURE
+node	body	2		prop	invert_material_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Material Pass
+node	body	2		prop	use_material_pass_filter		
+node	body	2		active	$use_material_pass_filter
+node	body	3		prop	material_pass_filter		
+node	body	3		prop	invert_material_pass_filter		icon=ARROW_LEFTRIGHT
+node	body	0		vgroup	vertex_group_name	invert_vertex_group	-
+endsubpanel
+modifier	GreasePencilOffset
+subpanel	General
+node	body	0		prop	location	-	
+node	body	0		prop	rotation	-	
+node	body	0		prop	scale	-	
+endsubpanel
+subpanel	Advanced
+node	body	0		prop	offset_mode	-	
+node	body	0		prop	stroke_location	Offset	
+node	body	0		prop	stroke_rotation	Rotation	
+node	body	0		prop	stroke_scale	Scale	
+node	body	0	$offset_mode == "RANDOM"	prop	use_uniform_random_scale	-	
+node	body	0	$offset_mode == "RANDOM"	prop	seed	-	
+node	body	0	$offset_mode == "STROKE"	column	1
+node	body	1		prop	stroke_step	Stroke Step	
+node	body	1		prop	stroke_start_offset	Offset	
+node	body	0	$offset_mode == "MATERIAL"	column	1
+node	body	1		prop	stroke_step	Material Step	
+node	body	1		prop	stroke_start_offset	Offset	
+node	body	0	$offset_mode == "LAYER"	column	1
+node	body	1		prop	stroke_step	Layer Step	
+node	body	1		prop	stroke_start_offset	Offset	
+endsubpanel
+subpanel	Influence
+node	body	0		column	1
+node	body	1		row	1
+node	body	2	$use_layer_group_filter	prop	tree_node_filter	Group	icon=GREASEPENCIL_LAYER_GROUP
+node	body	2	!$use_layer_group_filter	prop	tree_node_filter	-	icon=OUTLINER_DATA_GP_LAYER
+node	body	2		prop	use_layer_group_filter		icon=GREASEPENCIL_LAYER_GROUP
+node	body	2		prop	invert_layer_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Layer Pass
+node	body	2		prop	use_layer_pass_filter		
+node	body	2		active	$use_layer_pass_filter
+node	body	3		prop	layer_pass_filter		
+node	body	3		prop	invert_layer_pass_filter		icon=ARROW_LEFTRIGHT
+node	body	0		column	1
+node	body	1		row	1
+node	body	2		prop	material_filter	-	icon=SHADING_TEXTURE
+node	body	2		prop	invert_material_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Material Pass
+node	body	2		prop	use_material_pass_filter		
+node	body	2		active	$use_material_pass_filter
+node	body	3		prop	material_pass_filter		
+node	body	3		prop	invert_material_pass_filter		icon=ARROW_LEFTRIGHT
+node	body	0		vgroup	vertex_group_name	invert_vertex_group	-
+endsubpanel
+modifier	GreasePencilNoise
+node	body	0		column	0
+node	body	1		prop	factor	Position	
+node	body	1		prop	factor_strength	Strength	
+node	body	1		prop	factor_thickness	Thickness	
+node	body	1		prop	factor_uvs	UV	
+node	body	1		prop	noise_scale	-	
+node	body	1		prop	noise_offset	-	
+node	body	1		prop	seed	-	
+subpanel	
+node	header	0		prop	use_random	-	
+node	body	0		active	$use_random
+node	body	1		column	0
+node	body	2		prop	random_mode	-	
+node	body	2	$random_mode != "KEYFRAME"	prop	step	-	
+endsubpanel
+subpanel	Influence
+node	body	0		column	1
+node	body	1		row	1
+node	body	2	$use_layer_group_filter	prop	tree_node_filter	Group	icon=GREASEPENCIL_LAYER_GROUP
+node	body	2	!$use_layer_group_filter	prop	tree_node_filter	-	icon=OUTLINER_DATA_GP_LAYER
+node	body	2		prop	use_layer_group_filter		icon=GREASEPENCIL_LAYER_GROUP
+node	body	2		prop	invert_layer_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Layer Pass
+node	body	2		prop	use_layer_pass_filter		
+node	body	2		active	$use_layer_pass_filter
+node	body	3		prop	layer_pass_filter		
+node	body	3		prop	invert_layer_pass_filter		icon=ARROW_LEFTRIGHT
+node	body	0		column	1
+node	body	1		row	1
+node	body	2		prop	material_filter	-	icon=SHADING_TEXTURE
+node	body	2		prop	invert_material_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Material Pass
+node	body	2		prop	use_material_pass_filter		
+node	body	2		active	$use_material_pass_filter
+node	body	3		prop	material_pass_filter		
+node	body	3		prop	invert_material_pass_filter		icon=ARROW_LEFTRIGHT
+node	body	0		vgroup	vertex_group_name	invert_vertex_group	-
+node	body	0		prop	use_custom_curve	Custom Curve	
+endsubpanel
+modifier	GreasePencilMirror
+node	body	0		row	1
+node	body	1		label	Axis
+node	body	1		prop	use_axis_x	-	
+node	body	1		prop	use_axis_y	-	
+node	body	1		prop	use_axis_z	-	
+node	body	0		prop	object	-	
+subpanel	Influence
+node	body	0		column	1
+node	body	1		row	1
+node	body	2	$use_layer_group_filter	prop	tree_node_filter	Group	icon=GREASEPENCIL_LAYER_GROUP
+node	body	2	!$use_layer_group_filter	prop	tree_node_filter	-	icon=OUTLINER_DATA_GP_LAYER
+node	body	2		prop	use_layer_group_filter		icon=GREASEPENCIL_LAYER_GROUP
+node	body	2		prop	invert_layer_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Layer Pass
+node	body	2		prop	use_layer_pass_filter		
+node	body	2		active	$use_layer_pass_filter
+node	body	3		prop	layer_pass_filter		
+node	body	3		prop	invert_layer_pass_filter		icon=ARROW_LEFTRIGHT
+node	body	0		column	1
+node	body	1		row	1
+node	body	2		prop	material_filter	-	icon=SHADING_TEXTURE
+node	body	2		prop	invert_material_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Material Pass
+node	body	2		prop	use_material_pass_filter		
+node	body	2		active	$use_material_pass_filter
+node	body	3		prop	material_pass_filter		
+node	body	3		prop	invert_material_pass_filter		icon=ARROW_LEFTRIGHT
+endsubpanel
+modifier	GreasePencilLattice
+node	body	0		prop	object	-	
+node	body	0		prop	strength	-	slider
+subpanel	Influence
+node	body	0		column	1
+node	body	1		row	1
+node	body	2	$use_layer_group_filter	prop	tree_node_filter	Group	icon=GREASEPENCIL_LAYER_GROUP
+node	body	2	!$use_layer_group_filter	prop	tree_node_filter	-	icon=OUTLINER_DATA_GP_LAYER
+node	body	2		prop	use_layer_group_filter		icon=GREASEPENCIL_LAYER_GROUP
+node	body	2		prop	invert_layer_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Layer Pass
+node	body	2		prop	use_layer_pass_filter		
+node	body	2		active	$use_layer_pass_filter
+node	body	3		prop	layer_pass_filter		
+node	body	3		prop	invert_layer_pass_filter		icon=ARROW_LEFTRIGHT
+node	body	0		column	1
+node	body	1		row	1
+node	body	2		prop	material_filter	-	icon=SHADING_TEXTURE
+node	body	2		prop	invert_material_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Material Pass
+node	body	2		prop	use_material_pass_filter		
+node	body	2		active	$use_material_pass_filter
+node	body	3		prop	material_pass_filter		
+node	body	3		prop	invert_material_pass_filter		icon=ARROW_LEFTRIGHT
+node	body	0		vgroup	vertex_group_name	invert_vertex_group	-
+endsubpanel
+modifier	GreasePencilHook
+node	body	0		column	0
+node	body	1		prop	object	-	
+node	body	1	properties_editor.hook_object_is_armature	prop	subtarget	Bone	
+node	body	0		prop	strength	-	slider
+subpanel	Falloff
+node	body	0		prop	falloff_type	Type	
+node	body	0		active	$falloff_type != "NONE"
+node	body	1		prop	falloff_radius	-	
+node	body	0		prop	use_falloff_uniform	-	
+node	body	0		curve	falloff_type
+endsubpanel
+subpanel	Influence
+node	body	0		column	1
+node	body	1		row	1
+node	body	2	$use_layer_group_filter	prop	tree_node_filter	Group	icon=GREASEPENCIL_LAYER_GROUP
+node	body	2	!$use_layer_group_filter	prop	tree_node_filter	-	icon=OUTLINER_DATA_GP_LAYER
+node	body	2		prop	use_layer_group_filter		icon=GREASEPENCIL_LAYER_GROUP
+node	body	2		prop	invert_layer_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Layer Pass
+node	body	2		prop	use_layer_pass_filter		
+node	body	2		active	$use_layer_pass_filter
+node	body	3		prop	layer_pass_filter		
+node	body	3		prop	invert_layer_pass_filter		icon=ARROW_LEFTRIGHT
+node	body	0		column	1
+node	body	1		row	1
+node	body	2		prop	material_filter	-	icon=SHADING_TEXTURE
+node	body	2		prop	invert_material_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Material Pass
+node	body	2		prop	use_material_pass_filter		
+node	body	2		active	$use_material_pass_filter
+node	body	3		prop	material_pass_filter		
+node	body	3		prop	invert_material_pass_filter		icon=ARROW_LEFTRIGHT
+node	body	0		vgroup	vertex_group_name	invert_vertex_group	-
+endsubpanel
+modifier	GreasePencilArmature
+node	body	0		prop	object	-	
+node	body	0		vgroup	vertex_group_name	invert_vertex_group	-
+node	body	0		column	1
+node	body	1		label	Bind To
+node	body	1		prop	use_vertex_groups	Vertex Groups	
+node	body	1		prop	use_bone_envelopes	Bone Envelopes	
+modifier	GreasePencilShrinkwrap
+node	body	0		prop	wrap_method	-	
+node	body	0	$wrap_method != "NEAREST_VERTEX"	prop	wrap_mode	-	
+node	body	0	$wrap_method == "PROJECT"	prop	project_limit	Limit	
+node	body	0	$wrap_method == "PROJECT"	prop	subsurf_levels	-	
+node	body	0	$wrap_method == "PROJECT"	column	0
+node	body	1		row	1
+node	body	2		label	Axis
+node	body	2		prop	use_project_x	-	
+node	body	2		prop	use_project_y	-	
+node	body	2		prop	use_project_z	-	
+node	body	1		prop	use_negative_direction	-	
+node	body	1		prop	use_positive_direction	-	
+node	body	0	$wrap_method == "PROJECT"	prop	cull_face	-	expands
+node	body	0	$wrap_method == "PROJECT"	active	$use_negative_direction && $cull_face != "OFF"
+node	body	1		prop	use_invert_cull	-	
+node	body	0		prop	target	-	
+node	body	0	$wrap_method == "PROJECT"	prop	auxiliary_target	-	
+node	body	0		prop	offset	-	
+node	body	0		prop	smooth_factor	-	
+node	body	0		prop	smooth_step	Repeat	
+subpanel	Influence
+node	body	0		column	1
+node	body	1		row	1
+node	body	2	$use_layer_group_filter	prop	tree_node_filter	Group	icon=GREASEPENCIL_LAYER_GROUP
+node	body	2	!$use_layer_group_filter	prop	tree_node_filter	-	icon=OUTLINER_DATA_GP_LAYER
+node	body	2		prop	use_layer_group_filter		icon=GREASEPENCIL_LAYER_GROUP
+node	body	2		prop	invert_layer_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Layer Pass
+node	body	2		prop	use_layer_pass_filter		
+node	body	2		active	$use_layer_pass_filter
+node	body	3		prop	layer_pass_filter		
+node	body	3		prop	invert_layer_pass_filter		icon=ARROW_LEFTRIGHT
+node	body	0		column	1
+node	body	1		row	1
+node	body	2		prop	material_filter	-	icon=SHADING_TEXTURE
+node	body	2		prop	invert_material_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Material Pass
+node	body	2		prop	use_material_pass_filter		
+node	body	2		active	$use_material_pass_filter
+node	body	3		prop	material_pass_filter		
+node	body	3		prop	invert_material_pass_filter		icon=ARROW_LEFTRIGHT
+node	body	0		vgroup	vertex_group_name	invert_vertex_group	-
+endsubpanel
+modifier	GreasePencilWeightAngle
+node	body	0		vgroup	target_vertex_group	use_invert_output	-
+node	body	0		prop	angle	-	
+node	body	0		prop	axis	-	
+node	body	0		prop	space	-	
+node	body	0		prop	minimum_weight	-	
+node	body	0		prop	use_multiply	-	
+subpanel	Influence
+node	body	0		column	1
+node	body	1		row	1
+node	body	2	$use_layer_group_filter	prop	tree_node_filter	Group	icon=GREASEPENCIL_LAYER_GROUP
+node	body	2	!$use_layer_group_filter	prop	tree_node_filter	-	icon=OUTLINER_DATA_GP_LAYER
+node	body	2		prop	use_layer_group_filter		icon=GREASEPENCIL_LAYER_GROUP
+node	body	2		prop	invert_layer_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Layer Pass
+node	body	2		prop	use_layer_pass_filter		
+node	body	2		active	$use_layer_pass_filter
+node	body	3		prop	layer_pass_filter		
+node	body	3		prop	invert_layer_pass_filter		icon=ARROW_LEFTRIGHT
+node	body	0		column	1
+node	body	1		row	1
+node	body	2		prop	material_filter	-	icon=SHADING_TEXTURE
+node	body	2		prop	invert_material_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Material Pass
+node	body	2		prop	use_material_pass_filter		
+node	body	2		active	$use_material_pass_filter
+node	body	3		prop	material_pass_filter		
+node	body	3		prop	invert_material_pass_filter		icon=ARROW_LEFTRIGHT
+node	body	0		vgroup	vertex_group_name	invert_vertex_group	-
+endsubpanel
+modifier	GreasePencilWeightProximity
+node	body	0		vgroup	target_vertex_group	use_invert_output	-
+node	body	0		prop	object	-	
+node	body	0		column	1
+node	body	1		prop	distance_start	-	
+node	body	1		prop	distance_end	-	
+node	body	0		prop	minimum_weight	-	
+node	body	0		prop	use_multiply	-	
+subpanel	Influence
+node	body	0		column	1
+node	body	1		row	1
+node	body	2	$use_layer_group_filter	prop	tree_node_filter	Group	icon=GREASEPENCIL_LAYER_GROUP
+node	body	2	!$use_layer_group_filter	prop	tree_node_filter	-	icon=OUTLINER_DATA_GP_LAYER
+node	body	2		prop	use_layer_group_filter		icon=GREASEPENCIL_LAYER_GROUP
+node	body	2		prop	invert_layer_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Layer Pass
+node	body	2		prop	use_layer_pass_filter		
+node	body	2		active	$use_layer_pass_filter
+node	body	3		prop	layer_pass_filter		
+node	body	3		prop	invert_layer_pass_filter		icon=ARROW_LEFTRIGHT
+node	body	0		column	1
+node	body	1		row	1
+node	body	2		prop	material_filter	-	icon=SHADING_TEXTURE
+node	body	2		prop	invert_material_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Material Pass
+node	body	2		prop	use_material_pass_filter		
+node	body	2		active	$use_material_pass_filter
+node	body	3		prop	material_pass_filter		
+node	body	3		prop	invert_material_pass_filter		icon=ARROW_LEFTRIGHT
+node	body	0		vgroup	vertex_group_name	invert_vertex_group	-
+endsubpanel
+modifier	GreasePencilSubdiv
+node	body	0		prop	subdivision_type	-	
+node	body	0		prop	level	Subdivisions	
+subpanel	Influence
+node	body	0		column	1
+node	body	1		row	1
+node	body	2	$use_layer_group_filter	prop	tree_node_filter	Group	icon=GREASEPENCIL_LAYER_GROUP
+node	body	2	!$use_layer_group_filter	prop	tree_node_filter	-	icon=OUTLINER_DATA_GP_LAYER
+node	body	2		prop	use_layer_group_filter		icon=GREASEPENCIL_LAYER_GROUP
+node	body	2		prop	invert_layer_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Layer Pass
+node	body	2		prop	use_layer_pass_filter		
+node	body	2		active	$use_layer_pass_filter
+node	body	3		prop	layer_pass_filter		
+node	body	3		prop	invert_layer_pass_filter		icon=ARROW_LEFTRIGHT
+node	body	0		column	1
+node	body	1		row	1
+node	body	2		prop	material_filter	-	icon=SHADING_TEXTURE
+node	body	2		prop	invert_material_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Material Pass
+node	body	2		prop	use_material_pass_filter		
+node	body	2		active	$use_material_pass_filter
+node	body	3		prop	material_pass_filter		
+node	body	3		prop	invert_material_pass_filter		icon=ARROW_LEFTRIGHT
+endsubpanel
+modifier	GreasePencilSimplify
+node	body	0		prop	mode	-	
+node	body	0	$mode == "FIXED"	prop	step	-	
+node	body	0	$mode == "ADAPTIVE"	prop	factor	-	
+node	body	0	$mode == "SAMPLE"	prop	length	-	
+node	body	0	$mode == "MERGE"	prop	distance	-	
+subpanel	Influence
+node	body	0		column	1
+node	body	1		row	1
+node	body	2	$use_layer_group_filter	prop	tree_node_filter	Group	icon=GREASEPENCIL_LAYER_GROUP
+node	body	2	!$use_layer_group_filter	prop	tree_node_filter	-	icon=OUTLINER_DATA_GP_LAYER
+node	body	2		prop	use_layer_group_filter		icon=GREASEPENCIL_LAYER_GROUP
+node	body	2		prop	invert_layer_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Layer Pass
+node	body	2		prop	use_layer_pass_filter		
+node	body	2		active	$use_layer_pass_filter
+node	body	3		prop	layer_pass_filter		
+node	body	3		prop	invert_layer_pass_filter		icon=ARROW_LEFTRIGHT
+node	body	0		column	1
+node	body	1		row	1
+node	body	2		prop	material_filter	-	icon=SHADING_TEXTURE
+node	body	2		prop	invert_material_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Material Pass
+node	body	2		prop	use_material_pass_filter		
+node	body	2		active	$use_material_pass_filter
+node	body	3		prop	material_pass_filter		
+node	body	3		prop	invert_material_pass_filter		icon=ARROW_LEFTRIGHT
+endsubpanel
+modifier	GreasePencilMultiply
+node	body	0		prop	duplicates	-	
+node	body	0		active	$duplicates
+node	body	1		column	0
+node	body	2		prop	distance	-	
+node	body	2		prop	offset	-	slider
+subpanel	
+node	header	0		prop	use_fade	Fade	
+node	body	0		active	$use_fade
+node	body	1		column	0
+node	body	2		prop	fading_center	-	
+node	body	2		prop	fading_thickness	-	slider
+node	body	2		prop	fading_opacity	-	slider
+endsubpanel
+subpanel	Influence
+node	body	0		column	1
+node	body	1		row	1
+node	body	2	$use_layer_group_filter	prop	tree_node_filter	Group	icon=GREASEPENCIL_LAYER_GROUP
+node	body	2	!$use_layer_group_filter	prop	tree_node_filter	-	icon=OUTLINER_DATA_GP_LAYER
+node	body	2		prop	use_layer_group_filter		icon=GREASEPENCIL_LAYER_GROUP
+node	body	2		prop	invert_layer_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Layer Pass
+node	body	2		prop	use_layer_pass_filter		
+node	body	2		active	$use_layer_pass_filter
+node	body	3		prop	layer_pass_filter		
+node	body	3		prop	invert_layer_pass_filter		icon=ARROW_LEFTRIGHT
+node	body	0		column	1
+node	body	1		row	1
+node	body	2		prop	material_filter	-	icon=SHADING_TEXTURE
+node	body	2		prop	invert_material_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Material Pass
+node	body	2		prop	use_material_pass_filter		
+node	body	2		active	$use_material_pass_filter
+node	body	3		prop	material_pass_filter		
+node	body	3		prop	invert_material_pass_filter		icon=ARROW_LEFTRIGHT
+endsubpanel
+modifier	GreasePencilArray
+node	body	0		prop	count	-	
+node	body	0		prop	replace_material	Material Override	
+subpanel	
+node	header	0		prop	use_relative_offset	Relative Offset	
+node	body	0		active	$use_relative_offset
+node	body	1		column	0
+node	body	2		prop	relative_offset	Factor	
+endsubpanel
+subpanel	
+node	header	0		prop	use_constant_offset	Constant Offset	
+node	body	0		active	$use_constant_offset
+node	body	1		column	0
+node	body	2		prop	constant_offset	Distance	
+endsubpanel
+subpanel	
+node	header	0		prop	use_object_offset	Object Offset	
+node	body	0		active	$use_object_offset
+node	body	1		column	0
+node	body	2		prop	offset_object	Object	
+endsubpanel
+subpanel	Randomize
+node	body	0		prop	random_offset	Offset	
+node	body	0		prop	random_rotation	Rotation	
+node	body	0		prop	random_scale	Scale	
+node	body	0		prop	use_uniform_random_scale	-	
+node	body	0		prop	seed	-	
+endsubpanel
+subpanel	Influence
+node	body	0		column	1
+node	body	1		row	1
+node	body	2	$use_layer_group_filter	prop	tree_node_filter	Group	icon=GREASEPENCIL_LAYER_GROUP
+node	body	2	!$use_layer_group_filter	prop	tree_node_filter	-	icon=OUTLINER_DATA_GP_LAYER
+node	body	2		prop	use_layer_group_filter		icon=GREASEPENCIL_LAYER_GROUP
+node	body	2		prop	invert_layer_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Layer Pass
+node	body	2		prop	use_layer_pass_filter		
+node	body	2		active	$use_layer_pass_filter
+node	body	3		prop	layer_pass_filter		
+node	body	3		prop	invert_layer_pass_filter		icon=ARROW_LEFTRIGHT
+node	body	0		column	1
+node	body	1		row	1
+node	body	2		prop	material_filter	-	icon=SHADING_TEXTURE
+node	body	2		prop	invert_material_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Material Pass
+node	body	2		prop	use_material_pass_filter		
+node	body	2		active	$use_material_pass_filter
+node	body	3		prop	material_pass_filter		
+node	body	3		prop	invert_material_pass_filter		icon=ARROW_LEFTRIGHT
+endsubpanel
+modifier	GreasePencilDashModifierData
+node	body	0		prop	dash_offset	-	
+node	body	0		row	0
+node	body	1		list	segments	Segments	3
+node	body	1		column	0
+node	body	2		column	1
+node	body	3		command	grease_pencil_dash_modifier_segment_add	Add Segment	
+node	body	3		command	grease_pencil_dash_modifier_segment_remove	Remove Segment	
+node	body	2		separator
+node	body	2		column	1
+node	body	3		command	grease_pencil_dash_modifier_segment_move	Move Up	type=UP
+node	body	3		command	grease_pencil_dash_modifier_segment_move	Move Down	type=DOWN
+subpanel	Influence
+node	body	0		column	1
+node	body	1		row	1
+node	body	2	$use_layer_group_filter	prop	tree_node_filter	Group	icon=GREASEPENCIL_LAYER_GROUP
+node	body	2	!$use_layer_group_filter	prop	tree_node_filter	-	icon=OUTLINER_DATA_GP_LAYER
+node	body	2		prop	use_layer_group_filter		icon=GREASEPENCIL_LAYER_GROUP
+node	body	2		prop	invert_layer_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Layer Pass
+node	body	2		prop	use_layer_pass_filter		
+node	body	2		active	$use_layer_pass_filter
+node	body	3		prop	layer_pass_filter		
+node	body	3		prop	invert_layer_pass_filter		icon=ARROW_LEFTRIGHT
+node	body	0		column	1
+node	body	1		row	1
+node	body	2		prop	material_filter	-	icon=SHADING_TEXTURE
+node	body	2		prop	invert_material_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Material Pass
+node	body	2		prop	use_material_pass_filter		
+node	body	2		active	$use_material_pass_filter
+node	body	3		prop	material_pass_filter		
+node	body	3		prop	invert_material_pass_filter		icon=ARROW_LEFTRIGHT
+endsubpanel
+modifier	GreasePencilLength
+node	body	0		prop	mode	-	
+node	body	0	$mode == "RELATIVE"	column	1
+node	body	1		prop	start_factor	Start	
+node	body	1		prop	end_factor	End	
+node	body	0	$mode != "RELATIVE"	column	1
+node	body	1		prop	start_length	Start	
+node	body	1		prop	end_length	End	
+node	body	0		prop	overshoot_factor	Used Length	slider
+subpanel	
+node	header	0		prop	use_random	Randomize	
+node	body	0		active	$use_random
+node	body	1		column	0
+node	body	2		prop	step	-	
+node	body	2		prop	random_start_factor	Offset Start	
+node	body	2		prop	random_end_factor	End	
+node	body	2		prop	random_offset	Noise Offset	
+node	body	2		prop	seed	-	
+endsubpanel
+subpanel	
+node	header	0		prop	use_curvature	Curvature	
+node	body	0		active	$use_curvature
+node	body	1		column	0
+node	body	2		prop	point_density	-	
+node	body	2		prop	segment_influence	-	
+node	body	2		prop	max_angle	-	
+node	body	2		prop	invert_curvature	Invert	
+endsubpanel
+subpanel	Influence
+node	body	0		column	1
+node	body	1		row	1
+node	body	2	$use_layer_group_filter	prop	tree_node_filter	Group	icon=GREASEPENCIL_LAYER_GROUP
+node	body	2	!$use_layer_group_filter	prop	tree_node_filter	-	icon=OUTLINER_DATA_GP_LAYER
+node	body	2		prop	use_layer_group_filter		icon=GREASEPENCIL_LAYER_GROUP
+node	body	2		prop	invert_layer_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Layer Pass
+node	body	2		prop	use_layer_pass_filter		
+node	body	2		active	$use_layer_pass_filter
+node	body	3		prop	layer_pass_filter		
+node	body	3		prop	invert_layer_pass_filter		icon=ARROW_LEFTRIGHT
+node	body	0		column	1
+node	body	1		row	1
+node	body	2		prop	material_filter	-	icon=SHADING_TEXTURE
+node	body	2		prop	invert_material_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Material Pass
+node	body	2		prop	use_material_pass_filter		
+node	body	2		active	$use_material_pass_filter
+node	body	3		prop	material_pass_filter		
+node	body	3		prop	invert_material_pass_filter		icon=ARROW_LEFTRIGHT
+endsubpanel
+modifier	GreasePencilEnvelope
+node	body	0		prop	mode	-	
+node	body	0		prop	spread	-	
+node	body	0		prop	thickness	-	
+node	body	0	$mode != "DEFORM"	prop	strength	-	
+node	body	0	$mode != "DEFORM"	prop	mat_nr	-	
+node	body	0	$mode != "DEFORM"	prop	skip	-	
+subpanel	Influence
+node	body	0		column	1
+node	body	1		row	1
+node	body	2	$use_layer_group_filter	prop	tree_node_filter	Group	icon=GREASEPENCIL_LAYER_GROUP
+node	body	2	!$use_layer_group_filter	prop	tree_node_filter	-	icon=OUTLINER_DATA_GP_LAYER
+node	body	2		prop	use_layer_group_filter		icon=GREASEPENCIL_LAYER_GROUP
+node	body	2		prop	invert_layer_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Layer Pass
+node	body	2		prop	use_layer_pass_filter		
+node	body	2		active	$use_layer_pass_filter
+node	body	3		prop	layer_pass_filter		
+node	body	3		prop	invert_layer_pass_filter		icon=ARROW_LEFTRIGHT
+node	body	0		column	1
+node	body	1		row	1
+node	body	2		prop	material_filter	-	icon=SHADING_TEXTURE
+node	body	2		prop	invert_material_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Material Pass
+node	body	2		prop	use_material_pass_filter		
+node	body	2		active	$use_material_pass_filter
+node	body	3		prop	material_pass_filter		
+node	body	3		prop	invert_material_pass_filter		icon=ARROW_LEFTRIGHT
+node	body	0		vgroup	vertex_group_name	invert_vertex_group	-
+endsubpanel
+modifier	GreasePencilOutline
+node	body	0		prop	thickness	-	
+node	body	0		prop	use_keep_shape	-	
+node	body	0		prop	subdivision	-	
+node	body	0		prop	sample_length	-	
+node	body	0		prop	outline_material	-	
+node	body	0		prop	object	-	
+node	body	0		computed	outline_needs_camera	ERROR
+subpanel	Influence
+node	body	0		column	1
+node	body	1		row	1
+node	body	2	$use_layer_group_filter	prop	tree_node_filter	Group	icon=GREASEPENCIL_LAYER_GROUP
+node	body	2	!$use_layer_group_filter	prop	tree_node_filter	-	icon=OUTLINER_DATA_GP_LAYER
+node	body	2		prop	use_layer_group_filter		icon=GREASEPENCIL_LAYER_GROUP
+node	body	2		prop	invert_layer_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Layer Pass
+node	body	2		prop	use_layer_pass_filter		
+node	body	2		active	$use_layer_pass_filter
+node	body	3		prop	layer_pass_filter		
+node	body	3		prop	invert_layer_pass_filter		icon=ARROW_LEFTRIGHT
+node	body	0		column	1
+node	body	1		row	1
+node	body	2		prop	material_filter	-	icon=SHADING_TEXTURE
+node	body	2		prop	invert_material_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Material Pass
+node	body	2		prop	use_material_pass_filter		
+node	body	2		active	$use_material_pass_filter
+node	body	3		prop	material_pass_filter		
+node	body	3		prop	invert_material_pass_filter		icon=ARROW_LEFTRIGHT
+endsubpanel
+modifier	GreasePencilTime
+node	body	0		prop	mode	-	
+node	body	0		column	0
+node	body	1	$mode == "FIX"	prop	offset	Frame	
+node	body	1	$mode != "FIX"	prop	offset	Frame Offset	
+node	body	1		active	$mode != "FIX"
+node	body	2		prop	frame_scale	Scale	
+node	body	0		active	$mode != "FIX"
+node	body	1		prop	use_keep_loop	-	
+node	body	0	$mode == "CHAIN"	row	0
+node	body	1		list	segments	Segments	3
+node	body	1		column	0
+node	body	2		column	1
+node	body	3		command	grease_pencil_time_modifier_segment_add	Add Segment	
+node	body	3		command	grease_pencil_time_modifier_segment_remove	Remove Segment	
+node	body	2		separator
+node	body	2		column	1
+node	body	3		command	grease_pencil_time_modifier_segment_move	Move Up	type=UP
+node	body	3		command	grease_pencil_time_modifier_segment_move	Move Down	type=DOWN
+subpanel	
+node	header	0		active	$mode != "FIX" && $mode != "CHAIN"
+node	header	1		prop	use_custom_frame_range	-	
+node	body	0		active	$mode != "FIX" && $mode != "CHAIN" && $use_custom_frame_range
+node	body	1		column	1
+node	body	2		prop	frame_start	Frame Start	
+node	body	2		prop	frame_end	End	
+endsubpanel
+subpanel	Influence
+node	body	0		column	1
+node	body	1		row	1
+node	body	2	$use_layer_group_filter	prop	tree_node_filter	Group	icon=GREASEPENCIL_LAYER_GROUP
+node	body	2	!$use_layer_group_filter	prop	tree_node_filter	-	icon=OUTLINER_DATA_GP_LAYER
+node	body	2		prop	use_layer_group_filter		icon=GREASEPENCIL_LAYER_GROUP
+node	body	2		prop	invert_layer_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Layer Pass
+node	body	2		prop	use_layer_pass_filter		
+node	body	2		active	$use_layer_pass_filter
+node	body	3		prop	layer_pass_filter		
+node	body	3		prop	invert_layer_pass_filter		icon=ARROW_LEFTRIGHT
+endsubpanel
+modifier	GreasePencilBuild
+node	body	0		prop	mode	-	
+node	body	0	$mode == "SEQUENTIAL" || $mode == "CONCURRENT"	prop	transition	-	
+node	body	0		separator
+node	body	0		prop	time_mode	-	
+node	body	0	$mode == "CONCURRENT"	prop	concurrent_time_alignment	-	
+node	body	0	$time_mode == "DRAWSPEED" && $mode != "CONCURRENT"	prop	speed_factor	-	
+node	body	0	$time_mode == "DRAWSPEED" && $mode != "CONCURRENT"	prop	speed_maxgap	-	
+node	body	0	$time_mode == "FRAMES" || $time_mode == "DRAWSPEED" && $mode == "CONCURRENT"	prop	length	Frames	
+node	body	0	$time_mode == "FRAMES" && $mode != "ADDITIVE" || $time_mode == "DRAWSPEED" && $mode == "CONCURRENT"	prop	start_delay	-	
+node	body	0	$time_mode == "PERCENTAGE"	prop	percentage_factor	-	
+node	body	0		separator
+node	body	0		prop	object	-	
+subpanel	
+node	header	0		prop	use_restrict_frame_range	Effective Range	
+node	body	0		active	$use_restrict_frame_range
+node	body	1		column	0
+node	body	2		prop	frame_start	Start	
+node	body	2		prop	frame_end	End	
+endsubpanel
+subpanel	
+node	header	0		prop	use_fading	Fading	
+node	body	0		active	$use_fading
+node	body	1		column	0
+node	body	2		prop	fade_factor	Factor	
+node	body	2		column	1
+node	body	3		prop	fade_thickness_strength	Thickness	
+node	body	3		prop	fade_opacity_strength	Opacity	
+node	body	2		prop	target_vertex_group	Weight Output	
+endsubpanel
+subpanel	Influence
+node	body	0		column	1
+node	body	1		row	1
+node	body	2	$use_layer_group_filter	prop	tree_node_filter	Group	icon=GREASEPENCIL_LAYER_GROUP
+node	body	2	!$use_layer_group_filter	prop	tree_node_filter	-	icon=OUTLINER_DATA_GP_LAYER
+node	body	2		prop	use_layer_group_filter		icon=GREASEPENCIL_LAYER_GROUP
+node	body	2		prop	invert_layer_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Layer Pass
+node	body	2		prop	use_layer_pass_filter		
+node	body	2		active	$use_layer_pass_filter
+node	body	3		prop	layer_pass_filter		
+node	body	3		prop	invert_layer_pass_filter		icon=ARROW_LEFTRIGHT
+node	body	0		column	1
+node	body	1		row	1
+node	body	2		prop	material_filter	-	icon=SHADING_TEXTURE
+node	body	2		prop	invert_material_filter		icon=ARROW_LEFTRIGHT
+node	body	1		row	1
+node	body	2		label	Material Pass
+node	body	2		prop	use_material_pass_filter		
+node	body	2		active	$use_material_pass_filter
+node	body	3		prop	material_pass_filter		
+node	body	3		prop	invert_material_pass_filter		icon=ARROW_LEFTRIGHT
+endsubpanel

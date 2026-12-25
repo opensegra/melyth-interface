@@ -1,0 +1,69 @@
+operation	gap	detail
+image.clear_render_border	no Melyth action	
+image.clipboard_copy	no Melyth action	
+image.clipboard_paste	no Melyth action	
+image.convert_to_mesh_plane	property not taken	use_auto_refresh
+image.convert_to_mesh_plane	property not taken	relative
+image.convert_to_mesh_plane	property not taken	delete_ref
+image.external_edit	no Melyth action	filepath
+image.file_browse	no Melyth action	filepath,hide_props_region,check_existing,filter_blender,filter_backup,filter_image,filter_movie,filter_python,filter_font,filter_sound,filter_text,filter_archive,filter_btx,filter_alembic,filter_usd,filter_obj,filter_volume,filter_folder,filter_blenlib,filemode,relative_path,show_multiview,use_multiview,display_type,sort_method
+image.import_as_mesh_planes	property not taken	use_auto_refresh
+image.import_as_mesh_planes	property not taken	relative
+image.import_as_mesh_planes	property not taken	align
+image.import_as_mesh_planes	property not taken	rotation
+image.import_as_mesh_planes	property not taken	force_reload
+image.import_as_mesh_planes	property not taken	image_sequence
+image.match_movie_length	no Melyth action	
+image.open	property not taken	filepath
+image.open	property not taken	directory
+image.open	property not taken	relative_path
+image.open	property not taken	use_sequence_detection
+image.open	property not taken	use_udim_detecting
+image.open_images	property not taken	relative_path
+image.open_images	property not taken	use_sequence_detection
+image.open_images	property not taken	use_udim_detection
+image.project_apply	no Melyth action	
+image.project_edit	no Melyth action	
+image.replace	property not taken	filepath
+image.replace	property not taken	relative_path
+image.resize	property not taken	all_udims
+image.rotate_orthogonal	default not converted	degrees: u32 <- degrees
+image.sample	no Melyth action	size
+image.sample_line	no Melyth action	xstart,xend,ystart,yend,flip,cursor
+image.save_as	property not taken	filepath
+image.save_as	property not taken	relative_path
+image.save_sequence	no Melyth action	
+image.tile_add	property not taken	color
+image.tile_add	property not taken	generated_type
+image.tile_add	property not taken	width
+image.tile_add	property not taken	height
+image.tile_add	property not taken	float
+image.tile_add	property not taken	alpha
+image.tile_fill	property not taken	color
+image.tile_fill	property not taken	generated_type
+image.tile_fill	property not taken	width
+image.tile_fill	property not taken	height
+image.tile_fill	property not taken	float
+image.tile_fill	property not taken	alpha
+image.unpack	property not taken	id
+image.view_all	no Melyth action	fit_view
+image.view_center_cursor	no Melyth action	
+image.view_cursor_center	no Melyth action	fit_view
+image.view_selected	no Melyth action	
+image.view_zoom	no Melyth action	factor,use_cursor_init
+image.view_zoom_border	no Melyth action	xmin,xmax,ymin,ymax,wait_for_input,zoom_out
+image.view_zoom_in	no Melyth action	location
+image.view_zoom_out	no Melyth action	location
+image.view_zoom_ratio	no Melyth action	ratio
+render.color_management_white_balance_preset_add	no Melyth action	name,remove_name,remove_active
+render.cycles_integrator_preset_add	no Melyth action	name,remove_name,remove_active
+render.cycles_performance_preset_add	no Melyth action	name,remove_name,remove_active
+render.cycles_sampling_preset_add	no Melyth action	name,remove_name,remove_active
+render.cycles_viewport_sampling_preset_add	no Melyth action	name,remove_name,remove_active
+render.eevee_raytracing_preset_add	no Melyth action	name,remove_name,remove_active
+render.play_rendered_anim	no Melyth action	
+render.preset_add	no Melyth action	name,remove_name,remove_active
+render.render	property not taken	write_still
+render.view_cancel	no Melyth action	
+render.view_show	no Melyth action	
+texture.slot_move	property not taken	type

@@ -1,0 +1,6 @@
+form	stacked
+panel	dialog.buttons		headless
+node	body	0		row
+node	body	1		operator	dialog.cancel	Cancel
+node	body	1	text:dialog.action	operator	dialog.confirm	{text:dialog.action}
+node	body	1	!text:dialog.action	operator	dialog.confirm	OK

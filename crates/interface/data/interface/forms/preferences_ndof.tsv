@@ -1,0 +1,32 @@
+form	split
+panel	ndof.mode		headless
+node	body	0		listed_segmented	ndof.navigation_mode	Navigation Mode
+node	body	0		enabled	!ndof.mode_is_drone
+node	body	1		toggle	ndof.lock_horizon	Lock Horizon
+node	body	0		enabled	!ndof.mode_is_object
+node	body	1		toggle	ndof.auto_fly_speed	Auto Fly Speed
+panel	ndof.orbit_center	Orbit Center
+node	body	0		enabled	ndof.mode_is_object
+node	body	1		toggle	ndof.orbit_center_auto	Auto
+node	body	0		enabled	ndof.mode_is_object && ndof.orbit_center_auto
+node	body	1		toggle	ndof.orbit_center_selected	Selected Items
+panel	ndof.show	Show
+node	body	0		toggle	ndof.show_orbit_axis	Orbit Axis
+node	body	0		enabled	ndof.mode_is_object
+node	body	1		toggle	ndof.show_orbit_center	Orbit Center
+panel	ndof.advanced	Advanced	closed
+node	body	0		ranged	ndof.pan_sensitivity	Pan Sensitivity	0.1	3	
+node	body	0		ranged	ndof.orbit_sensitivity	Orbit Sensitivity	0.1	3	
+node	body	0		real	ndof.deadzone	Deadzone	0	1	0.1	3
+node	body	0		segmented	ndof.zoom_direction	Zoom direction	forward_backward=Forward/Backward|up_down=Up/Down
+node	body	0		headed_column	Invert Pan
+node	body	1		row
+node	body	2		toggle	ndof.invert_pan_x	X
+node	body	2		toggle	ndof.invert_pan_y	Y
+node	body	2		toggle	ndof.invert_pan_z	Z
+node	body	0		headed_column	Invert Rotate
+node	body	1		row
+node	body	2		toggle	ndof.invert_rotate_x	X
+node	body	2		toggle	ndof.invert_rotate_y	Y
+node	body	2		toggle	ndof.invert_rotate_z	Z
+node	body	0		toggle	ndof.pan_zoom_camera_view	Pan / Zoom Camera View

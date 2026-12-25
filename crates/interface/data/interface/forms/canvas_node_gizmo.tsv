@@ -1,0 +1,5 @@
+panel	canvas.node_gizmo
+node	body	0	!text:pin	label_icon		EMPTY_ARROWS
+node	body	0	text:pin	tooltip	Show this value's gizmo in the 3D viewport even when the node is not selected
+node	body	1		presented	look
+node	body	2		bound_operator	operation		EMPTY_ARROWS

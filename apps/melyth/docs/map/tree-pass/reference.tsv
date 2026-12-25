@@ -1,0 +1,11 @@
+widget	part	region	control	intent	component	reads	builder	state
+widget:align/1/header.mode	reference	Header Window	header.mode	"intent:Control/""header.mode"""	Button		crates/interface/src/tree_builders/reference_builder.rs	unmapped
+widget:align/1/menu.editor_type	reference	Header Window	menu.editor_type	"intent:Control/""menu.editor_type"""	MenuButton		crates/interface/src/tree_builders/reference_builder.rs	unmapped
+widget:align/1/sidebar.auto_align	reference	Header Window	sidebar.auto_align	"intent:Control/""sidebar.auto_align"""	Button		crates/interface/src/tree_builders/reference_builder.rs	unmapped
+widget:align/1/sidebar.real_height	reference	Header Window	sidebar.real_height	"intent:Control/""sidebar.real_height"""	NumberField		crates/interface/src/tree_builders/reference_builder.rs	unmapped
+widget:outline/1/header.mode	reference	Header Window	header.mode	"intent:Control/""header.mode"""	Button		crates/interface/src/tree_builders/reference_builder.rs	unmapped
+widget:outline/1/menu.editor_type	reference	Header Window	menu.editor_type	"intent:Control/""menu.editor_type"""	MenuButton		crates/interface/src/tree_builders/reference_builder.rs	unmapped
+widget:reference/1/header.mode	reference	Header Window	header.mode	"intent:Control/""header.mode"""	Button		crates/interface/src/tree_builders/reference_builder.rs	unmapped
+widget:reference/1/menu.editor_type	reference	Header Window	menu.editor_type	"intent:Control/""menu.editor_type"""	MenuButton		crates/interface/src/tree_builders/reference_builder.rs	unmapped
+widget:rig/1/header.mode	reference	Header Window	header.mode	"intent:Control/""header.mode"""	Button		crates/interface/src/tree_builders/reference_builder.rs	unmapped
+widget:rig/1/menu.editor_type	reference	Header Window	menu.editor_type	"intent:Control/""menu.editor_type"""	MenuButton		crates/interface/src/tree_builders/reference_builder.rs	unmapped

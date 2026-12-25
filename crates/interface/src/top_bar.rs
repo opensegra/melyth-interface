@@ -1,0 +1,12 @@
+pub mod melyth_top_bar_snapshot;
+pub(crate) mod top_bar_colours;
+pub mod top_bar_header_rows;
+mod top_bar_layout;
+pub mod top_bar_operation;
+pub mod top_bar_operators;
+mod top_bar_painter;
+mod top_bar_part_tree;
+pub mod top_bar_reads;
+pub mod top_bar_region;
+pub mod top_bar_shown_reads;
+pub mod top_bar_snapshot;

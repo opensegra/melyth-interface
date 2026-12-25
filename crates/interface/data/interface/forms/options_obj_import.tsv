@@ -1,0 +1,15 @@
+form	split
+panel	obj_import.general	General
+node	body	0		real	global_scale	Scale	0.0001	10000	0.1	3
+node	body	0		real	clamp_size	Clamp Bounding Box	0	1000	0.1	3
+node	body	0		options_segmented	forward_axis	Forward Axis	forward_axis
+node	body	0		options_segmented	up_axis	Up Axis	up_axis
+panel	obj_import.options	Options
+node	body	0		toggle	use_split_objects	Split By Object
+node	body	0		toggle	use_split_groups	Split By Group
+node	body	0		toggle	import_vertex_groups	Vertex Groups
+node	body	0		toggle	validate_meshes	Validate Meshes
+node	body	0		toggle	close_spline_loops	Detect Cyclic Curves
+node	body	0		text	collection_separator	Path Separator
+panel	obj_import.materials	Materials
+node	body	0		options_choice	mtl_name_collision_mode	Name Collision	mtl_name_collision_mode

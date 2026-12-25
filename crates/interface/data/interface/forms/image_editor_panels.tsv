@@ -1,0 +1,222 @@
+panel	image_editor.form.new_image		headless
+node	body	0		label	Create a New Image
+node	body	0		tooltip	Name
+node	body	1		text	image_editor.new_image.name	Name
+node	body	0		tooltip	Width
+node	body	1		bound_property	image_editor.new_image.width	Width	image_editor.new_image.width
+node	body	0		tooltip	Height
+node	body	1		bound_property	image_editor.new_image.height	Height	image_editor.new_image.height
+node	body	0		tooltip	Generated Type: what the new image holds
+node	body	1		bound_property	image_editor.new_image.generated_type	Generated Type	image_editor.new_image.generated_type
+node	body	0	image_editor.new_image.generated_type==blank	tooltip	Color: choose a color
+node	body	1		colour	image_editor.new_image.color	Color	0
+node	body	0		tooltip	Alpha: create an image with an alpha channel
+node	body	1		toggle	image_editor.new_image.alpha	Alpha
+node	body	0		tooltip	32-bit Float: create an image with floating-point color
+node	body	1		toggle	image_editor.new_image.float	32-bit Float
+node	body	0		tooltip	Tiled: create a tiled image
+node	body	1		toggle	image_editor.new_image.tiled	Tiled
+node	body	0		row
+node	body	1		tooltip	Cancel
+node	body	2		presented	form.plain
+node	body	3		bound_operator	image_editor.dialog.cancel	Cancel
+node	body	1		tooltip	New Image
+node	body	2		presented	form.plain
+node	body	3		bound_operator	image_editor.dialog.confirm	New Image
+panel	image_editor.form.resize_image		headless
+node	body	0		label	Resize Image
+node	body	0		tooltip	Width
+node	body	1		bound_property	image_editor.resize_image.width	Width	image_editor.resize_image.width
+node	body	0		tooltip	Height
+node	body	1		bound_property	image_editor.resize_image.height	Height	image_editor.resize_image.height
+node	body	0		row
+node	body	1		tooltip	Cancel
+node	body	2		presented	form.plain
+node	body	3		bound_operator	image_editor.dialog.cancel	Cancel
+node	body	1		tooltip	Resize
+node	body	2		presented	form.plain
+node	body	3		bound_operator	image_editor.dialog.confirm	Resize
+panel	image_editor.form.sculpt_options		headless
+node	body	0		tooltip	Lock Borders: keep each island's boundary UVs in place
+node	body	1		toggle	image_editor.sculpt.lock_borders	Lock Borders
+node	body	0		tooltip	Sculpt All Islands: a stroke moves every island, not only the one nearest where it starts
+node	body	1		toggle	image_editor.sculpt.all_islands	Sculpt All Islands
+panel	image_editor.form.image		headless
+node	body	0	form.no_image	dimmed	No image
+node	body	0	form.unloaded	dimmed	Cannot Load Image
+node	body	0	form.loaded && form.dirty	row
+node	body	1		tooltip	Save: write the image to its file
+node	body	2		presented	form.plain
+node	body	3		bound_operator	image_editor.image.save	Save
+node	body	1		tooltip	Discard: read the image's file again, dropping the changes
+node	body	2		presented	form.plain
+node	body	3		bound_operator	image_editor.image.reload	Discard
+node	body	0	form.loaded	enabled	!form.dirty
+node	body	1		tooltip	Source: where the image's pixels come from
+node	body	2		bound_property	image_editor.image.source	Source	image_editor.image.source
+node	body	1	form.missing_driver	dimmed	Movies need the FFmpeg driver: {text:form.driver_reason}
+node	body	1	form.missing_driver	row
+node	body	2		tooltip	Install: download and install the FFmpeg driver Melyth decodes movies with
+node	body	3		presented	form.plain
+node	body	4		bound_operator	image_editor.image.install_movie_driver	Install
+node	body	1	form.animated	group
+node	body	2		tooltip	Frames: how many images of the sequence or movie are used
+node	body	3		bound_property	image_editor.image.frame_duration	Frames	image_editor.image.frame_duration
+node	body	2		row
+node	body	3		tooltip	Match Movie Length: set Frames to the movie's own length
+node	body	4		presented	form.plain
+node	body	5		enabled	form.has_movie_length
+node	body	6		bound_operator	image.match_movie_length	Match Movie Length
+node	body	2		tooltip	Start Frame: the scene frame that shows the first image
+node	body	3		bound_property	image_editor.image.frame_start	Start	image_editor.image.frame_start
+node	body	2		tooltip	Offset: added to the frame the scene picks
+node	body	3		bound_property	image_editor.image.frame_offset	Offset	image_editor.image.frame_offset
+node	body	2		tooltip	Cyclic: the frames repeat from the start
+node	body	3		toggle	image_editor.image.use_cyclic	Cyclic
+node	body	2		tooltip	Auto Refresh: read the image again on every frame change
+node	body	3		toggle	image_editor.image.use_auto_refresh	Auto Refresh
+node	body	2	form.movie	tooltip	Deinterlace: weave each frame's two fields together
+node	body	3		toggle	image_editor.image.use_deinterlace	Deinterlace
+node	body	1	form.generated	group
+node	body	2		tooltip	Width in pixels
+node	body	3		bound_property	image_editor.image.generated_width	X	image_editor.image.generated_width
+node	body	2		tooltip	Height in pixels
+node	body	3		bound_property	image_editor.image.generated_height	Y	image_editor.image.generated_height
+node	body	2		tooltip	Float Buffer: generate floating-point pixels
+node	body	3		toggle	image_editor.image.generated_float	Float Buffer
+node	body	2		tooltip	Type
+node	body	3		bound_property	image_editor.image.generated_type		image_editor.image.generated_type
+node	body	2	image_editor.image.generated_type==blank	tooltip	Color: choose a color
+node	body	3		colour	image_editor.image.generated_color	Color	0
+node	body	1	!form.generated	group
+node	body	2		tooltip	File Path: the file this image reads
+node	body	3		text	image_editor.image.filepath	File
+node	body	2		row
+node	body	3	form.packed	tooltip	Unpack: write the packed file back out
+node	body	4		presented	form.plain
+node	body	5		bound_operator	image_editor.image.pack	Unpack
+node	body	3	!form.packed	tooltip	Pack: keep a copy of the file inside the project
+node	body	4		presented	form.plain
+node	body	5		bound_operator	image_editor.image.pack	Pack
+node	body	3		tooltip	Browse: choose the file this image reads
+node	body	4		presented	form.plain
+node	body	5		enabled	!form.packed
+node	body	6		bound_operator	image.replace	Browse
+node	body	3		tooltip	Reload: read the image's file again
+node	body	4		presented	form.plain
+node	body	5		bound_operator	image_editor.image.reload	Reload
+node	body	2		dimmed	{text:form.pixels}
+node	body	2	form.scene_views	group
+node	body	3		tooltip	Use Multi-View: use multiple views in the image
+node	body	4		toggle	image_editor.image.use_multiview	Use Multi-View
+node	body	3	image_editor.image.use_multiview	tooltip	Views Format: mode to load image views
+node	body	4		bound_property	image_editor.image.views_format		image_editor.image.views_format
+node	body	3	image_editor.image.use_multiview && image_editor.image.views_format==STEREO_3D	group
+node	body	4		tooltip	Stereo Mode: how the two eyes are packed in the file
+node	body	5		bound_property	image_editor.image.stereo_display_mode	Stereo Mode	image_editor.image.stereo_display_mode
+node	body	4	image_editor.image.stereo_display_mode==ANAGLYPH	tooltip	Anaglyph Type: the colours of the two eyes
+node	body	5		bound_property	image_editor.image.stereo_anaglyph_type	Anaglyph Type	image_editor.image.stereo_anaglyph_type
+node	body	4	image_editor.image.stereo_display_mode==INTERLACE	tooltip	Interlace Type: how the eyes alternate
+node	body	5		bound_property	image_editor.image.stereo_interlace_type	Interlace Type	image_editor.image.stereo_interlace_type
+node	body	4	image_editor.image.stereo_display_mode==INTERLACE	tooltip	Swap Left/Right: swap the left and right eyes
+node	body	5		toggle	image_editor.image.stereo_interlace_swap	Swap Left/Right
+node	body	4	image_editor.image.stereo_display_mode==SIDEBYSIDE	tooltip	Cross-Eyed: right eye on the left
+node	body	5		toggle	image_editor.image.stereo_crosseyed	Cross-Eyed
+node	body	4	image_editor.image.stereo_display_mode!=ANAGLYPH && image_editor.image.stereo_display_mode!=INTERLACE	tooltip	Squeezed Frame: the halves are squeezed to the frame's size
+node	body	5		toggle	image_editor.image.stereo_squeezed_frame	Squeezed Frame
+node	body	1		tooltip	Color Space: the space the pixels are stored in
+node	body	2		bound_property	image_editor.image.colour_space	Color Space	image_editor.image.colour_space
+node	body	1	!form.generated	tooltip	Alpha: how the image's alpha is read
+node	body	2		bound_property	image_editor.image.alpha_mode	Alpha	image_editor.image.alpha_mode
+node	body	1	!form.generated && form.float	tooltip	Half Float Precision: keep the pixels as half floats
+node	body	2		toggle	image_editor.image.half_precision	Half Float Precision
+node	body	1		tooltip	View as Render: apply the scene's view transform to this image
+node	body	2		toggle	image_editor.image.view_as_render	View as Render
+node	body	1		tooltip	Seam Margin: pixels painting bleeds past UV seams
+node	body	2		bound_property	image_editor.image.seam_margin	Seam Margin	image_editor.image.seam_margin
+panel	image_editor.form.uv_vertex		headless
+node	body	0		tooltip	UV Vertex X: the selection's median
+node	body	1		enabled	form.has_median
+node	body	2		bound_property	image_editor.uv_vertex.x	X	image_editor.uv_vertex.x
+node	body	0		tooltip	UV Vertex Y: the selection's median
+node	body	1		enabled	form.has_median
+node	body	2		bound_property	image_editor.uv_vertex.y	Y	image_editor.uv_vertex.y
+panel	image_editor.form.display_aspect		headless
+node	body	0		row
+node	body	1		tooltip	Display Aspect X
+node	body	2		bound_property	image_editor.display_aspect.x	{text:form.label}	image_editor.display_aspect.x
+node	body	1		tooltip	Display Aspect Y
+node	body	2		bound_property	image_editor.display_aspect.y		image_editor.display_aspect.y
+panel	image_editor.form.uv_cursor		headless
+node	body	0		dimmed	{text:form.label}
+node	body	0		tooltip	2D Cursor X
+node	body	1		bound_property	image_editor.uv_cursor.x	X	image_editor.uv_cursor.x
+node	body	0		tooltip	2D Cursor Y
+node	body	1		bound_property	image_editor.uv_cursor.y	Y	image_editor.uv_cursor.y
+panel	image_editor.form.overlay_subdivisions		headless
+node	body	0		row
+node	body	1		tooltip	{text:form.tooltip}
+node	body	2		bound_property	image_editor.overlay.subdivisions_x	Fixed Subdivisions	image_editor.overlay.subdivisions_x
+node	body	1		tooltip	{text:form.tooltip}
+node	body	2		bound_property	image_editor.overlay.subdivisions_y		image_editor.overlay.subdivisions_y
+panel	image_editor.form.overlay_tiles		headless
+node	body	0		row
+node	body	1		tooltip	{text:form.tooltip}
+node	body	2		bound_property	image_editor.overlay.tiles_x	Tiles	image_editor.overlay.tiles_x
+node	body	1		tooltip	{text:form.tooltip}
+node	body	2		bound_property	image_editor.overlay.tiles_y		image_editor.overlay.tiles_y
+panel	image_editor.form.snap_elements		headless
+node	body	0		tooltip	Snap to increments of the grid
+node	body	1		toggle	image_editor.snap.increment	Increment
+node	body	0		tooltip	Snap to the grid
+node	body	1		toggle	image_editor.snap.grid	Grid
+node	body	0		tooltip	Snap to the nearest unselected UV vertex
+node	body	1		toggle	image_editor.snap.vertex	Vertex
+panel	image_editor.form.active_tool		headless
+node	body	0		label	{text:form.tool_title}
+panel	image_editor.form.tool_settings		headless
+node	body	0	form.selects_by_region	tooltip	Mode
+node	body	1		bound_property	image_editor.tool_settings.select_mode		image_editor.tool_settings.select_mode
+node	body	0	form.circle	tooltip	Radius: the circle's radius in pixels
+node	body	1		bound_property	image_editor.tool_settings.circle_radius	Radius	image_editor.tool_settings.circle_radius
+node	body	0	form.sculpts	group
+node	body	1		tooltip	Size: the brush radius in pixels
+node	body	2		bound_property	image_editor.sculpt.size	Size	image_editor.sculpt.size
+node	body	1		tooltip	Strength: how strongly a stroke moves the UVs
+node	body	2		bound_property	image_editor.sculpt.strength	Strength	image_editor.sculpt.strength
+node	body	1		tooltip	Falloff: how the brush fades towards its edge
+node	body	2		bound_property	image_editor.sculpt.falloff	Falloff	image_editor.sculpt.falloff
+node	body	1	image_editor.sculpt.falloff==custom	curve	image_editor.sculpt.falloff_curve	image_editor.sculpt.falloff_curve
+node	body	1		row
+node	body	2		tooltip	Options: borders and islands the brush touches
+node	body	3		presented	form.plain
+node	body	4		bound_operator	image_editor.sculpt.options	Options
+node	body	1	form.relaxes	tooltip	Method: how Relax evens out the UVs, by neighbours (Laplacian, HC) or the 3D shape (Geometry)
+node	body	2		bound_property	image_editor.sculpt.relax_method	Method	image_editor.sculpt.relax_method
+node	body	0	form.samples	tooltip	Sample Size: the square of pixels the Sample tool averages
+node	body	1		bound_property	image_editor.tool_settings.sample_size	Sample Size	image_editor.tool_settings.sample_size
+panel	image_editor.form.paint_header		headless
+node	body	0		each	paint.rows
+node	body	1	entry.detail==colour	tooltip	Color: choose a color
+node	body	2		bound_property	{id}	{label}	{id}
+node	body	1	entry.detail==property	tooltip	{label}
+node	body	2		bound_property	{id}	{label}	{id}
+node	body	1	entry.detail==flag	row
+node	body	2		tooltip	Pressure: scale by the pen pressure
+node	body	3		presented	{id}.look
+node	body	4		bound_operator	{id}		{text:{id}.icon}
+node	body	0		each	paint.popovers
+node	body	1		row
+node	body	2		tooltip	{label}
+node	body	3		presented	form.popover
+node	body	4		bound_operator	{id}	{label}
+panel	image_editor.form.list		headless
+node	body	0		boxed
+node	body	1		column
+node	body	2		each	lines
+node	body	3	entry.detail==rename	bound_property	{text:form.rename_path}		{text:form.rename_path}
+node	body	3	!entry.detail==rename	presented	{id}.look
+node	body	4		bound_operator	{id}	{label}	{text:{id}.icon}
+panel	image_editor.form.scope		headless
+node	body	0	form.no_image	dimmed	No image
+node	body	0	!form.no_image	scope	scope	{text:form.scope_height}

@@ -1,0 +1,54 @@
+form	split
+panel	{prefix}fbx_export.file		headless
+node	body	0		row
+node	body	1		options_choice	{prefix}path_mode	Path Mode	path_mode
+node	body	1		enabled	{prefix}path_mode && {prefix}path_mode == "COPY"
+node	body	2		toggle	{prefix}embed_textures	Embed Textures
+node	body	0	!text:exporter.kind	row
+node	body	1		options_choice	{prefix}batch_mode	Batch Mode	batch_mode
+node	body	1		toggle	{prefix}use_batch_own_dir	Batch Own Dir
+panel	{prefix}fbx_export.include	Include
+node	body	0	!text:exporter.kind	group
+node	body	1		headed	Limit to
+node	body	2		enabled	{prefix}batch_mode && {prefix}batch_mode == "OFF"
+node	body	3		toggle	{prefix}use_selection	Selected Objects
+node	body	3		toggle	{prefix}use_visible	Visible Objects
+node	body	3		toggle	{prefix}use_active_collection	Active Collection
+node	body	0		headed	Object Types
+node	body	1		row
+node	body	2		each	options.object_types
+node	body	3		toggle	{prefix}object_types.{id}	{label}
+node	body	0		toggle	{prefix}use_custom_props	Custom Properties
+panel	{prefix}fbx_export.transform	Transform
+node	body	0		real	{prefix}global_scale	Scale	0.001	1000	0.1	3
+node	body	0		options_choice	{prefix}apply_scale_options	Apply Scalings	apply_scale_options
+node	body	0		options_segmented	{prefix}axis_forward	Forward	axis_forward
+node	body	0		options_segmented	{prefix}axis_up	Up	axis_up
+node	body	0		toggle	{prefix}apply_unit_scale	Apply Unit
+node	body	0		toggle	{prefix}use_space_transform	Use Space Transform
+node	body	0		row
+node	body	1		toggle	{prefix}bake_space_transform	Apply Transform
+node	body	1		label_icon		ERROR
+panel	{prefix}fbx_export.geometry	Geometry	closed
+node	body	0		options_choice	{prefix}mesh_smooth_type	Smoothing	mesh_smooth_type
+node	body	0		toggle	{prefix}use_subsurf	Export Subdivision Surface
+node	body	0		toggle	{prefix}use_mesh_modifiers	Apply Modifiers
+node	body	0		toggle	{prefix}use_mesh_edges	Loose Edges
+node	body	0		toggle	{prefix}use_triangles	Triangulate Faces
+node	body	0		toggle	{prefix}use_tspace	Tangent Space
+node	body	0		options_choice	{prefix}colors_type	Vertex Colors	colors_type
+node	body	0		toggle	{prefix}prioritize_active_color	Prioritize Active Color
+panel	{prefix}fbx_export.armature	Armature	closed
+node	body	0		options_choice	{prefix}primary_bone_axis	Primary Bone Axis	primary_bone_axis
+node	body	0		options_choice	{prefix}secondary_bone_axis	Secondary Bone Axis	secondary_bone_axis
+node	body	0		options_choice	{prefix}armature_nodetype	Armature FBXNode Type	armature_nodetype
+node	body	0		toggle	{prefix}use_armature_deform_only	Only Deform Bones
+node	body	0		toggle	{prefix}add_leaf_bones	Add Leaf Bones
+panel	{prefix}fbx_export.bake_anim	Animation	closed
+node	header	0		toggle	{prefix}bake_anim	
+node	body	0		toggle	{prefix}bake_anim_use_all_bones	Key All Bones
+node	body	0		toggle	{prefix}bake_anim_use_nla_strips	NLA Strips
+node	body	0		toggle	{prefix}bake_anim_use_all_actions	All Actions
+node	body	0		toggle	{prefix}bake_anim_force_startend_keying	Force Start/End Keying
+node	body	0		real	{prefix}bake_anim_step	Sampling Rate	0.01	100	0.1	2
+node	body	0		real	{prefix}bake_anim_simplify_factor	Simplify	0	100	0.1	2

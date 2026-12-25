@@ -1,0 +1,558 @@
+panel	bone_constraint.ACTION	BONE_PT_bActionConstraint			0	0	1fff800000000008000000000000000	
+node	header	0			operator	template.constraint_header	Constraint Header		
+node	body	0			property	property.target	ActionConstraint.target	Target	reference	None	
+node	body	0			property	property.use_eval_time	ActionConstraint.use_eval_time	Evaluation Time	toggle	0	
+node	body	0			property	property.eval_time	ActionConstraint.eval_time	Evaluation Time	number	0.000	
+node	body	0			property	property.mix_mode	ActionConstraint.mix_mode	Mix	choice	Before Original (Split Channels)	
+node	body	0			separator
+node	body	0			property	property.influence	Constraint.influence	Influence	number	1.000	
+node	body	0			operator	constraint.disable_keep_transform	Disable and Keep Transform		
+node	body	0	when		active	!ActionConstraint.use_eval_time
+node	body	1	when ActionConstraint.target && Object.type == "ARMATURE"		property	property.subtarget	ActionConstraint.subtarget	Bone	search		
+node	body	0	when		active	!ActionConstraint.use_eval_time
+node	body	1	when ActionConstraint.target && Object.type == "MESH" || ActionConstraint.target && Object.type == "LATTICE"		property	property.subtarget	ActionConstraint.subtarget	Vertex Group	search		
+panel	bone_constraint.ACTION	BONE_PT_bActionConstraint_target	Target	BONE_PT_bActionConstraint	0	0	1fff800000000008000000000000000	
+node	body	0			property	property.transform_channel	ActionConstraint.transform_channel	Channel	choice	X Location	
+node	body	0			property	property.target_space	Constraint.target_space	Target	choice	World Space	
+node	body	0	when		active	!ActionConstraint.use_eval_time
+node	body	1	when Constraint.target_space == "CUSTOM" || Constraint.owner_space == "CUSTOM"		property	property.space_object	Constraint.space_object	Object	reference		
+node	body	0	when		active	!ActionConstraint.use_eval_time
+node	body	1	when Constraint.target_space == "CUSTOM" && Constraint.space_object && Object.type == "ARMATURE" || Constraint.owner_space == "CUSTOM" && Constraint.space_object && Object.type == "ARMATURE"		property	property.space_subtarget	Constraint.space_subtarget	Bone	search		
+node	body	0	when		active	!ActionConstraint.use_eval_time
+node	body	1	when Constraint.target_space == "CUSTOM" && Constraint.space_object && Object.type == "MESH" || Constraint.target_space == "CUSTOM" && Constraint.space_object && Object.type == "LATTICE" || Constraint.owner_space == "CUSTOM" && Constraint.space_object && Object.type == "MESH" || Constraint.owner_space == "CUSTOM" && Constraint.space_object && Object.type == "LATTICE"		property	property.space_subtarget	Constraint.space_subtarget	Vertex Group	search		
+node	body	0			property	property.min	ActionConstraint.min	Range Min	number	0.000	
+node	body	0			property	property.max	ActionConstraint.max	Max	number	0.000	
+panel	bone_constraint.ACTION	BONE_PT_bActionConstraint_action	Action	BONE_PT_bActionConstraint	0	0	1fff800000000008000000000000000	
+node	body	0			property	property.action	ActionConstraint.action	Action	reference	None	
+node	body	0	when ActionConstraint.action		operator	template.search	Slot		
+node	body	0			property	property.use_bone_object_action	ActionConstraint.use_bone_object_action	Object Action	toggle	0	
+node	body	0			property	property.frame_start	ActionConstraint.frame_start	Frame Start	number	0	
+node	body	0			property	property.frame_end	ActionConstraint.frame_end	End	number	0	
+panel	bone_constraint.ARMATURE	BONE_PT_bArmatureConstraint			0	0	1fff800000000008000000000000000	
+node	header	0			operator	template.constraint_header	Constraint Header		
+node	body	0			property	property.use_deform_preserve_volume	ArmatureConstraint.use_deform_preserve_volume	Preserve Volume	toggle	0	
+node	body	0			property	property.use_bone_envelopes	ArmatureConstraint.use_bone_envelopes	Use Envelopes	toggle	0	
+node	body	0			property	property.use_current_location	ArmatureConstraint.use_current_location	Use Current Location	toggle	0	
+node	body	0			operator	constraint.add_target	Add Target Bone		
+node	body	0			operator	constraint.normalize_target_weights	Normalize Weights		
+node	body	0			separator
+node	body	0			property	property.influence	Constraint.influence	Influence	number	1.000	
+node	body	0			operator	constraint.disable_keep_transform	Disable and Keep Transform		
+node	body	0			label	No target bones added
+panel	bone_constraint.ARMATURE	BONE_PT_bArmatureConstraint_bones	Bones	BONE_PT_bArmatureConstraint	0	0	1fff800000000008000000000000000	
+node	body	0	when		property	property.target	ConstraintTargetBone.target		reference		
+node	body	0	when		active	ConstraintTargetBone.target
+node	body	1	when ConstraintTargetBone.target		property	property.subtarget	ConstraintTargetBone.subtarget		search		
+node	body	0	when		active	ConstraintTargetBone.target
+node	body	1	when !ConstraintTargetBone.target		property	property.subtarget	ConstraintTargetBone.subtarget		text			BONE_DATA
+node	body	0	when		operator	constraint.remove_target		X	
+node	body	0	when		active	ConstraintTargetBone.target && ConstraintTargetBone.subtarget != ""
+node	body	1	when		property	property.weight	ConstraintTargetBone.weight	Weight	number	0.000	
+panel	bone_constraint.CAMERA_SOLVER	BONE_PT_bCameraSolverConstraint			0	0	1fff800000000008000000000000000	
+node	header	0			operator	template.constraint_header	Constraint Header		
+node	body	0			property	property.use_active_clip	CameraSolverConstraint.use_active_clip	Active Clip	toggle	1	#158
+node	body	0			operator	clip.constraint_to_fcurve	Constraint to F-Curve		#159
+node	body	0			separator
+node	body	0			property	property.influence	Constraint.influence	Influence	number	1.000	#158
+node	body	0			operator	constraint.disable_keep_transform	Disable and Keep Transform		
+node	body	0	when !CameraSolverConstraint.use_active_clip		property	property.clip	CameraSolverConstraint.clip	Movie Clip	reference		
+panel	bone_constraint.CHILD_OF	BONE_PT_bChildOfConstraint			0	0	1fff800000000008000000000000000	
+node	header	0			operator	template.constraint_header	Constraint Header		
+node	body	0			property	property.target	ChildOfConstraint.target	Target	reference	None	
+node	body	0			property	property.use_location_x	ChildOfConstraint.use_location_x	X	toggle	1	
+node	body	0			property	property.use_location_y	ChildOfConstraint.use_location_y	Y	toggle	1	
+node	body	0			property	property.use_location_z	ChildOfConstraint.use_location_z	Z	toggle	1	
+node	body	0			property	property.use_rotation_x	ChildOfConstraint.use_rotation_x	X	toggle	1	
+node	body	0			property	property.use_rotation_y	ChildOfConstraint.use_rotation_y	Y	toggle	1	
+node	body	0			property	property.use_rotation_z	ChildOfConstraint.use_rotation_z	Z	toggle	1	
+node	body	0			property	property.use_scale_x	ChildOfConstraint.use_scale_x	X	toggle	1	
+node	body	0			property	property.use_scale_y	ChildOfConstraint.use_scale_y	Y	toggle	1	
+node	body	0			property	property.use_scale_z	ChildOfConstraint.use_scale_z	Z	toggle	1	
+node	body	0			operator	constraint.childof_set_inverse	Set Inverse		
+node	body	0			operator	constraint.childof_clear_inverse	Clear Inverse		
+node	body	0			separator
+node	body	0			property	property.influence	Constraint.influence	Influence	number	1.000	
+node	body	0			operator	constraint.disable_keep_transform	Disable and Keep Transform		
+node	body	0	when ChildOfConstraint.target && Object.type == "ARMATURE"		property	property.subtarget	ChildOfConstraint.subtarget	Bone	search		
+node	body	0	when ChildOfConstraint.target && Object.type == "MESH" || ChildOfConstraint.target && Object.type == "LATTICE"		property	property.subtarget	ChildOfConstraint.subtarget	Vertex Group	search		
+panel	bone_constraint.CLAMP_TO	BONE_PT_bClampToConstraint			0	0	1fff800000000008000000000000000	
+node	header	0			operator	template.constraint_header	Constraint Header		
+node	body	0			property	property.target	ClampToConstraint.target	Target	reference	None	
+node	body	0			property	property.main_axis	ClampToConstraint.main_axis	Main Axis	choice	Auto	
+node	body	0			property	property.use_cyclic	ClampToConstraint.use_cyclic	Cyclic	toggle	0	
+node	body	0			separator
+node	body	0			property	property.influence	Constraint.influence	Influence	number	1.000	
+node	body	0			operator	constraint.disable_keep_transform	Disable and Keep Transform		
+node	body	0	when ClampToConstraint.target && Object.type == "ARMATURE"		property	property.subtarget	ActionConstraint.subtarget	Bone	search		
+node	body	0	when ClampToConstraint.target && Object.type == "MESH" || ClampToConstraint.target && Object.type == "LATTICE"		property	property.subtarget	ActionConstraint.subtarget	Vertex Group	search		
+panel	bone_constraint.COPY_LOCATION	BONE_PT_bLocateLikeConstraint			0	0	1fff800000000008000000000000000	
+node	header	0			operator	template.constraint_header	Constraint Header		
+node	body	0			property	property.target	CopyLocationConstraint.target	Target	reference	None	
+node	body	0			property	property.use_x	CopyLocationConstraint.use_x	X	toggle	1	
+node	body	0			property	property.use_y	CopyLocationConstraint.use_y	Y	toggle	1	
+node	body	0			property	property.use_z	CopyLocationConstraint.use_z	Z	toggle	1	
+node	body	0			property	property.invert_x	CopyLocationConstraint.invert_x	X	toggle	0	
+node	body	0			property	property.invert_y	CopyLocationConstraint.invert_y	Y	toggle	0	
+node	body	0			property	property.invert_z	CopyLocationConstraint.invert_z	Z	toggle	0	
+node	body	0			property	property.use_offset	CopyLocationConstraint.use_offset	Offset	toggle	0	
+node	body	0			separator
+node	body	0			property	property.target_space	Constraint.target_space	Target	choice	World Space	
+node	body	0			property	property.owner_space	Constraint.owner_space	Owner	choice	World Space	
+node	body	0			separator
+node	body	0			property	property.influence	Constraint.influence	Influence	number	1.000	
+node	body	0			operator	constraint.disable_keep_transform	Disable and Keep Transform		
+node	body	0	when CopyLocationConstraint.target && Object.type == "ARMATURE"		property	property.subtarget	CopyLocationConstraint.subtarget	Bone	search		
+node	body	0	when CopyLocationConstraint.target && Object.type == "ARMATURE" && CopyLocationConstraint.subtarget		property	property.head_tail	CopyLocationConstraint.head_tail	Head/Tail	number	0.000	
+node	body	0	when CopyLocationConstraint.target && Object.type == "ARMATURE" && CopyLocationConstraint.subtarget		property	property.use_bbone_shape	CopyLocationConstraint.use_bbone_shape		toggle	0		IPO_BEZIER
+node	body	0	when CopyLocationConstraint.target && Object.type == "MESH" || CopyLocationConstraint.target && Object.type == "LATTICE"		property	property.subtarget	CopyLocationConstraint.subtarget	Vertex Group	search		
+node	body	0	when Constraint.target_space == "CUSTOM" || Constraint.owner_space == "CUSTOM"		property	property.space_object	Constraint.space_object	Object	reference		
+node	body	0	when Constraint.target_space == "CUSTOM" && Constraint.space_object && Object.type == "ARMATURE" || Constraint.owner_space == "CUSTOM" && Constraint.space_object && Object.type == "ARMATURE"		property	property.space_subtarget	Constraint.space_subtarget	Bone	search		
+node	body	0	when Constraint.target_space == "CUSTOM" && Constraint.space_object && Object.type == "MESH" || Constraint.target_space == "CUSTOM" && Constraint.space_object && Object.type == "LATTICE" || Constraint.owner_space == "CUSTOM" && Constraint.space_object && Object.type == "MESH" || Constraint.owner_space == "CUSTOM" && Constraint.space_object && Object.type == "LATTICE"		property	property.space_subtarget	Constraint.space_subtarget	Vertex Group	search		
+panel	bone_constraint.COPY_ROTATION	BONE_PT_bRotateLikeConstraint			0	0	1fff800000000008000000000000000	
+node	header	0			operator	template.constraint_header	Constraint Header		
+node	body	0			property	property.target	CopyRotationConstraint.target	Target	reference	None	
+node	body	0			property	property.euler_order	CopyRotationConstraint.euler_order	Order	choice	Default	
+node	body	0			property	property.use_x	CopyRotationConstraint.use_x	X	toggle	1	
+node	body	0			property	property.use_y	CopyRotationConstraint.use_y	Y	toggle	1	
+node	body	0			property	property.use_z	CopyRotationConstraint.use_z	Z	toggle	1	
+node	body	0			property	property.invert_x	CopyRotationConstraint.invert_x	X	toggle	0	
+node	body	0			property	property.invert_y	CopyRotationConstraint.invert_y	Y	toggle	0	
+node	body	0			property	property.invert_z	CopyRotationConstraint.invert_z	Z	toggle	0	
+node	body	0			property	property.mix_mode	CopyRotationConstraint.mix_mode	Mix	choice	Replace	
+node	body	0			separator
+node	body	0			property	property.target_space	Constraint.target_space	Target	choice	World Space	
+node	body	0			property	property.owner_space	Constraint.owner_space	Owner	choice	World Space	
+node	body	0			separator
+node	body	0			property	property.influence	Constraint.influence	Influence	number	1.000	
+node	body	0			operator	constraint.disable_keep_transform	Disable and Keep Transform		
+node	body	0	when CopyRotationConstraint.target && Object.type == "ARMATURE"		property	property.subtarget	CopyRotationConstraint.subtarget	Bone	search		
+node	body	0	when CopyRotationConstraint.target && Object.type == "MESH" || CopyRotationConstraint.target && Object.type == "LATTICE"		property	property.subtarget	CopyRotationConstraint.subtarget	Vertex Group	search		
+node	body	0	when Constraint.target_space == "CUSTOM" || Constraint.owner_space == "CUSTOM"		property	property.space_object	Constraint.space_object	Object	reference		
+node	body	0	when Constraint.target_space == "CUSTOM" && Constraint.space_object && Object.type == "ARMATURE" || Constraint.owner_space == "CUSTOM" && Constraint.space_object && Object.type == "ARMATURE"		property	property.space_subtarget	Constraint.space_subtarget	Bone	search		
+node	body	0	when Constraint.target_space == "CUSTOM" && Constraint.space_object && Object.type == "MESH" || Constraint.target_space == "CUSTOM" && Constraint.space_object && Object.type == "LATTICE" || Constraint.owner_space == "CUSTOM" && Constraint.space_object && Object.type == "MESH" || Constraint.owner_space == "CUSTOM" && Constraint.space_object && Object.type == "LATTICE"		property	property.space_subtarget	Constraint.space_subtarget	Vertex Group	search		
+panel	bone_constraint.COPY_SCALE	BONE_PT_bSizeLikeConstraint			0	0	1fff800000000008000000000000000	
+node	header	0			operator	template.constraint_header	Constraint Header		
+node	body	0			property	property.target	CopyScaleConstraint.target	Target	reference	None	
+node	body	0			property	property.use_x	CopyScaleConstraint.use_x	X	toggle	1	
+node	body	0			property	property.use_y	CopyScaleConstraint.use_y	Y	toggle	1	
+node	body	0			property	property.use_z	CopyScaleConstraint.use_z	Z	toggle	1	
+node	body	0			property	property.power	CopyScaleConstraint.power	Power	number	1.000	
+node	body	0			property	property.use_make_uniform	CopyScaleConstraint.use_make_uniform	Make Uniform	toggle	0	
+node	body	0			property	property.use_offset	CopyScaleConstraint.use_offset	Offset	toggle	0	
+node	body	0			property	property.use_add	CopyScaleConstraint.use_add	Additive	toggle	0	
+node	body	0			separator
+node	body	0			property	property.target_space	Constraint.target_space	Target	choice	World Space	
+node	body	0			property	property.owner_space	Constraint.owner_space	Owner	choice	World Space	
+node	body	0			separator
+node	body	0			property	property.influence	Constraint.influence	Influence	number	1.000	
+node	body	0			operator	constraint.disable_keep_transform	Disable and Keep Transform		
+node	body	0	when CopyScaleConstraint.target && Object.type == "ARMATURE"		property	property.subtarget	CopyScaleConstraint.subtarget	Bone	search		
+node	body	0	when CopyScaleConstraint.target && Object.type == "MESH" || CopyScaleConstraint.target && Object.type == "LATTICE"		property	property.subtarget	CopyScaleConstraint.subtarget	Vertex Group	search		
+node	body	0	when Constraint.target_space == "CUSTOM" || Constraint.owner_space == "CUSTOM"		property	property.space_object	Constraint.space_object	Object	reference		
+node	body	0	when Constraint.target_space == "CUSTOM" && Constraint.space_object && Object.type == "ARMATURE" || Constraint.owner_space == "CUSTOM" && Constraint.space_object && Object.type == "ARMATURE"		property	property.space_subtarget	Constraint.space_subtarget	Bone	search		
+node	body	0	when Constraint.target_space == "CUSTOM" && Constraint.space_object && Object.type == "MESH" || Constraint.target_space == "CUSTOM" && Constraint.space_object && Object.type == "LATTICE" || Constraint.owner_space == "CUSTOM" && Constraint.space_object && Object.type == "MESH" || Constraint.owner_space == "CUSTOM" && Constraint.space_object && Object.type == "LATTICE"		property	property.space_subtarget	Constraint.space_subtarget	Vertex Group	search		
+panel	bone_constraint.COPY_TRANSFORMS	BONE_PT_bTransLikeConstraint			0	0	1fff800000000008000000000000000	
+node	header	0			operator	template.constraint_header	Constraint Header		
+node	body	0			property	property.target	CopyTransformsConstraint.target	Target	reference	None	
+node	body	0			property	property.remove_target_shear	CopyTransformsConstraint.remove_target_shear	Remove Target Shear	toggle	0	
+node	body	0			property	property.mix_mode	CopyTransformsConstraint.mix_mode	Mix	choice	Replace	
+node	body	0			separator
+node	body	0			property	property.target_space	Constraint.target_space	Target	choice	World Space	
+node	body	0			property	property.owner_space	Constraint.owner_space	Owner	choice	World Space	
+node	body	0			separator
+node	body	0			property	property.influence	Constraint.influence	Influence	number	1.000	
+node	body	0			operator	constraint.disable_keep_transform	Disable and Keep Transform		
+node	body	0	when CopyTransformsConstraint.target && Object.type == "ARMATURE"		property	property.subtarget	CopyTransformsConstraint.subtarget	Bone	search		
+node	body	0	when CopyTransformsConstraint.target && Object.type == "ARMATURE" && CopyTransformsConstraint.subtarget		property	property.head_tail	CopyTransformsConstraint.head_tail	Head/Tail	number	0.000	
+node	body	0	when CopyTransformsConstraint.target && Object.type == "ARMATURE" && CopyTransformsConstraint.subtarget		property	property.use_bbone_shape	CopyTransformsConstraint.use_bbone_shape		toggle	0		IPO_BEZIER
+node	body	0	when CopyTransformsConstraint.target && Object.type == "MESH" || CopyTransformsConstraint.target && Object.type == "LATTICE"		property	property.subtarget	CopyTransformsConstraint.subtarget	Vertex Group	search		
+node	body	0	when Constraint.target_space == "CUSTOM" || Constraint.owner_space == "CUSTOM"		property	property.space_object	Constraint.space_object	Object	reference		
+node	body	0	when Constraint.target_space == "CUSTOM" && Constraint.space_object && Object.type == "ARMATURE" || Constraint.owner_space == "CUSTOM" && Constraint.space_object && Object.type == "ARMATURE"		property	property.space_subtarget	Constraint.space_subtarget	Bone	search		
+node	body	0	when Constraint.target_space == "CUSTOM" && Constraint.space_object && Object.type == "MESH" || Constraint.target_space == "CUSTOM" && Constraint.space_object && Object.type == "LATTICE" || Constraint.owner_space == "CUSTOM" && Constraint.space_object && Object.type == "MESH" || Constraint.owner_space == "CUSTOM" && Constraint.space_object && Object.type == "LATTICE"		property	property.space_subtarget	Constraint.space_subtarget	Vertex Group	search		
+panel	bone_constraint.DAMPED_TRACK	BONE_PT_bDampTrackConstraint			0	0	1fff800000000008000000000000000	
+node	header	0			operator	template.constraint_header	Constraint Header		
+node	body	0			property	property.target	DampedTrackConstraint.target	Target	reference	None	
+node	body	0			property	property.track_axis	DampedTrackConstraint.track_axis	Track Axis	choice	Y	
+node	body	0			separator
+node	body	0			property	property.influence	Constraint.influence	Influence	number	1.000	
+node	body	0			operator	constraint.disable_keep_transform	Disable and Keep Transform		
+node	body	0	when DampedTrackConstraint.target && Object.type == "ARMATURE"		property	property.subtarget	DampedTrackConstraint.subtarget	Bone	search		
+node	body	0	when DampedTrackConstraint.target && Object.type == "ARMATURE" && DampedTrackConstraint.subtarget		property	property.head_tail	DampedTrackConstraint.head_tail	Head/Tail	number	0.000	
+node	body	0	when DampedTrackConstraint.target && Object.type == "ARMATURE" && DampedTrackConstraint.subtarget		property	property.use_bbone_shape	DampedTrackConstraint.use_bbone_shape		toggle	0		IPO_BEZIER
+node	body	0	when DampedTrackConstraint.target && Object.type == "MESH" || DampedTrackConstraint.target && Object.type == "LATTICE"		property	property.subtarget	DampedTrackConstraint.subtarget	Vertex Group	search		
+panel	bone_constraint.FLOOR	BONE_PT_bMinMaxConstraint			0	0	1fff800000000008000000000000000	
+node	header	0			operator	template.constraint_header	Constraint Header		
+node	body	0			property	property.target	FloorConstraint.target	Target	reference	None	
+node	body	0			property	property.offset	FloorConstraint.offset	Offset	number	0 m	
+node	body	0			property	property.floor_location	FloorConstraint.floor_location	Min/Max	choice	Z	
+node	body	0			property	property.use_rotation	FloorConstraint.use_rotation	Use Rotation	toggle	0	
+node	body	0			separator
+node	body	0			property	property.target_space	Constraint.target_space	Target	choice	World Space	
+node	body	0			property	property.owner_space	Constraint.owner_space	Owner	choice	World Space	
+node	body	0			separator
+node	body	0			property	property.influence	Constraint.influence	Influence	number	1.000	
+node	body	0			operator	constraint.disable_keep_transform	Disable and Keep Transform		
+node	body	0	when FloorConstraint.target && Object.type == "ARMATURE"		property	property.subtarget	FloorConstraint.subtarget	Bone	search		
+node	body	0	when FloorConstraint.target && Object.type == "MESH" || FloorConstraint.target && Object.type == "LATTICE"		property	property.subtarget	FloorConstraint.subtarget	Vertex Group	search		
+node	body	0	when Constraint.target_space == "CUSTOM" || Constraint.owner_space == "CUSTOM"		property	property.space_object	Constraint.space_object	Object	reference		
+node	body	0	when Constraint.target_space == "CUSTOM" && Constraint.space_object && Object.type == "ARMATURE" || Constraint.owner_space == "CUSTOM" && Constraint.space_object && Object.type == "ARMATURE"		property	property.space_subtarget	Constraint.space_subtarget	Bone	search		
+node	body	0	when Constraint.target_space == "CUSTOM" && Constraint.space_object && Object.type == "MESH" || Constraint.target_space == "CUSTOM" && Constraint.space_object && Object.type == "LATTICE" || Constraint.owner_space == "CUSTOM" && Constraint.space_object && Object.type == "MESH" || Constraint.owner_space == "CUSTOM" && Constraint.space_object && Object.type == "LATTICE"		property	property.space_subtarget	Constraint.space_subtarget	Vertex Group	search		
+panel	bone_constraint.FOLLOW_PATH	BONE_PT_bFollowPathConstraint			0	0	1fff800000000008000000000000000	
+node	header	0			operator	template.constraint_header	Constraint Header		
+node	body	0			property	property.target	FollowPathConstraint.target	Target	reference	None	
+node	body	0			property	property.offset	FollowPathConstraint.offset	Offset	number	0.000	
+node	body	0			property	property.forward_axis	FollowPathConstraint.forward_axis	Forward Axis	choice	Y	
+node	body	0			property	property.up_axis	FollowPathConstraint.up_axis	Up Axis	choice	Z	
+node	body	0			property	property.use_fixed_location	FollowPathConstraint.use_fixed_location	Fixed Position	toggle	0	
+node	body	0			property	property.use_curve_radius	FollowPathConstraint.use_curve_radius	Curve Radius	toggle	0	
+node	body	0			property	property.use_curve_follow	FollowPathConstraint.use_curve_follow	Follow Curve	toggle	0	
+node	body	0			operator	constraint.followpath_path_animate	Animate Path		
+node	body	0			separator
+node	body	0			property	property.influence	Constraint.influence	Influence	number	1.000	
+node	body	0			operator	constraint.disable_keep_transform	Disable and Keep Transform		
+node	body	0	when FollowPathConstraint.target && Object.type == "ARMATURE"		property	property.subtarget	ActionConstraint.subtarget	Bone	search		
+node	body	0	when FollowPathConstraint.target && Object.type == "MESH" || FollowPathConstraint.target && Object.type == "LATTICE"		property	property.subtarget	ActionConstraint.subtarget	Vertex Group	search		
+node	body	0	when FollowPathConstraint.use_fixed_location		property	property.offset_factor	FollowPathConstraint.offset_factor	Offset Factor	number	0.000	
+panel	bone_constraint.FOLLOW_TRACK	BONE_PT_bFollowTrackConstraint			0	0	1fff800000000008000000000000000	
+node	header	0			operator	template.constraint_header	Constraint Header		
+node	body	0			property	property.use_active_clip	FollowTrackConstraint.use_active_clip	Active Clip	toggle	1	#158
+node	body	0			property	property.use_3d_position	FollowTrackConstraint.use_3d_position	3D Position	toggle	0	#158
+node	body	0			property	property.use_undistorted_position	FollowTrackConstraint.use_undistorted_position	Undistort	toggle	0	#158
+node	body	0			property	property.frame_method	FollowTrackConstraint.frame_method	Frame Method	choice	Stretch	#158
+node	body	0			property	property.camera	FollowTrackConstraint.camera	Camera	reference	None	#158
+node	body	0			property	property.depth_object	FollowTrackConstraint.depth_object	Depth Object	reference	None	#158
+node	body	0			operator	clip.constraint_to_fcurve	Constraint to F-Curve		#159
+node	body	0			separator
+node	body	0			property	property.influence	Constraint.influence	Influence	number	1.000	#158
+node	body	0			operator	constraint.disable_keep_transform	Disable and Keep Transform		
+node	body	0	when !FollowTrackConstraint.use_active_clip		property	property.clip	FollowTrackConstraint.clip	Movie Clip	reference		
+node	body	0	when FollowTrackConstraint.use_active_clip && Scene.active_clip || !FollowTrackConstraint.use_active_clip && FollowTrackConstraint.clip		property	property.object	FollowTrackConstraint.object	Object	search			OBJECT_DATA
+node	body	0	when FollowTrackConstraint.use_active_clip && Scene.active_clip || !FollowTrackConstraint.use_active_clip && FollowTrackConstraint.clip		property	property.track	FollowTrackConstraint.track	Track	search			ANIM_DATA
+panel	bone_constraint.GEOMETRY_ATTRIBUTE	BONE_PT_bGeometryAttributeConstraint			0	0	1fff800000000008000000000000000	
+node	header	0			operator	template.constraint_header	Constraint Header		
+node	body	0			property	property.target	GeometryAttributeConstraint.target	Target	reference	None	
+node	body	0			property	property.apply_target_transform	GeometryAttributeConstraint.apply_target_transform	Offset with Target Transform	toggle	0	
+node	body	0			property	property.attribute_name	GeometryAttributeConstraint.attribute_name	Attribute Name	text	position	
+node	body	0			property	property.data_type	GeometryAttributeConstraint.data_type	Data Type	choice	Vector	
+node	body	0			property	property.domain	GeometryAttributeConstraint.domain	Domain	choice	Point	
+node	body	0			property	property.sample_index	GeometryAttributeConstraint.sample_index	Sample Index	number	0	
+node	body	0			separator
+node	body	0			property	property.mix_mode	GeometryAttributeConstraint.mix_mode	Mix Mode	choice	Replace	
+node	body	0			separator
+node	body	0			property	property.influence	Constraint.influence	Influence	number	1.000	
+node	body	0			operator	constraint.disable_keep_transform	Disable and Keep Transform		
+node	body	0	when GeometryAttributeConstraint.data_type == "FLOAT4X4"		property	property.mix_loc	GeometryAttributeConstraint.mix_loc	Location	toggle	0	
+node	body	0	when GeometryAttributeConstraint.data_type == "FLOAT4X4"		property	property.mix_rot	GeometryAttributeConstraint.mix_rot	Rotation	toggle	0	
+node	body	0	when GeometryAttributeConstraint.data_type == "FLOAT4X4"		property	property.mix_scl	GeometryAttributeConstraint.mix_scl	Scale	toggle	0	
+panel	bone_constraint.IK	BONE_PT_bKinematicConstraint			0	0	1fffc10000000008000000000000000	
+node	header	0			operator	template.constraint_header	Constraint Header		
+node	body	0	1fffc10000000008000000000000000		property	property.target	KinematicConstraint.target	Target	reference	None	
+node	body	0	1fffc10000000000000000000000000		property	property.ik_type	KinematicConstraint.ik_type	IK Type	choice	Copy Pose	
+node	body	0	1fffc10000000008000000000000000		property	property.pole_target	KinematicConstraint.pole_target	Pole Target	reference	None	
+node	body	0	1fff800000000008000000000000000		property	property.iterations	KinematicConstraint.iterations	Iterations	number	500	
+node	body	0	1fff800000000008000000000000000		property	property.chain_count	KinematicConstraint.chain_count	Chain Length	number	0	
+node	body	0	1fffc10000000008000000000000000		property	property.use_tail	KinematicConstraint.use_tail	Use Tail	toggle	1	
+node	body	0	1fffc10000000008000000000000000		property	property.use_stretch	KinematicConstraint.use_stretch	Stretch	toggle	1	
+node	body	0	1fffc10000000000000000000000000		property	property.chain_count	KinematicConstraint.chain_count	Chain Length	number	0	
+node	body	0	1fff810000000000000000000000000		property	property.reference_axis	KinematicConstraint.reference_axis	Axis Reference	choice	Bone	
+node	body	0	1fff810000000000000000000000000		property	property.use_location	KinematicConstraint.use_location	Position	toggle	1	
+node	body	0	1fff810000000000000000000000000		property	property.weight	KinematicConstraint.weight	Weight	number	1.000	
+node	body	0	1fff810000000000000000000000000		property	property.lock_location_x	KinematicConstraint.lock_location_x	X	toggle	1	
+node	body	0	1fff810000000000000000000000000		property	property.lock_location_y	KinematicConstraint.lock_location_y	Y	toggle	1	
+node	body	0	1fff810000000000000000000000000		property	property.lock_location_z	KinematicConstraint.lock_location_z	Z	toggle	1	
+node	body	0	1fff810000000000000000000000000		property	property.use_rotation	KinematicConstraint.use_rotation	Rotation	toggle	0	
+node	body	0	1fff810000000000000000000000000		property	property.orient_weight	KinematicConstraint.orient_weight	Weight	number	1.000	
+node	body	0	1fff810000000000000000000000000		property	property.lock_rotation_x	KinematicConstraint.lock_rotation_x	X	toggle	1	
+node	body	0	1fff810000000000000000000000000		property	property.lock_rotation_y	KinematicConstraint.lock_rotation_y	Y	toggle	1	
+node	body	0	1fff810000000000000000000000000		property	property.lock_rotation_z	KinematicConstraint.lock_rotation_z	Z	toggle	1	
+node	body	0	1fffc00000000000000000000000000		property	property.limit_mode	KinematicConstraint.limit_mode	Limit Mode	choice	Inside	
+node	body	0	1fffc00000000000000000000000000		property	property.weight	KinematicConstraint.weight	Weight	number	1.000	
+node	body	0	1fffc00000000000000000000000000		property	property.distance	KinematicConstraint.distance	Distance	number	1.000	
+node	body	0	1fff800000000008000000000000000		property	property.use_location	KinematicConstraint.use_location	Weight Position	toggle	1	
+node	body	0	1fff800000000008000000000000000		property	property.weight	KinematicConstraint.weight	Weight	number	1.000	
+node	body	0	1fff800000000008000000000000000		property	property.use_rotation	KinematicConstraint.use_rotation	Rotation	toggle	0	
+node	body	0	1fff800000000008000000000000000		property	property.orient_weight	KinematicConstraint.orient_weight	Orientation Weight	number	1.000	
+node	body	0	1fffc10000000008000000000000000		separator
+node	body	0	1fffc10000000008000000000000000		property	property.influence	Constraint.influence	Influence	number	1.000	
+node	body	0	when KinematicConstraint.target && Object.type == "ARMATURE"		property	property.subtarget	KinematicConstraint.subtarget	Bone	search		
+node	body	0	when KinematicConstraint.target && Object.type == "MESH" || KinematicConstraint.target && Object.type == "LATTICE"		property	property.subtarget	KinematicConstraint.subtarget	Vertex Group	search		
+node	body	0	when Pose.ik_solver == "ITASC" && KinematicConstraint.pole_target && Object.type == "ARMATURE"		property	property.pole_subtarget	KinematicConstraint.pole_subtarget	Bone	search		
+node	body	0	when Pose.ik_solver == "ITASC" && KinematicConstraint.pole_target		property	property.pole_angle	KinematicConstraint.pole_angle	Pole Angle	number	0.000	
+node	body	0	when Pose.ik_solver != "ITASC" && KinematicConstraint.pole_target && Object.type == "ARMATURE"		property	property.pole_subtarget	KinematicConstraint.pole_subtarget	Bone	search		
+node	body	0	when Pose.ik_solver != "ITASC" && KinematicConstraint.pole_target		property	property.pole_angle	KinematicConstraint.pole_angle	Pole Angle	number	0.000	
+node	body	0	when Constraint.type != "IK" && Constraint.type != "SPLINE_IK"		operator	constraint.disable_keep_transform		CANCEL	
+panel	bone_constraint.LIMIT_DISTANCE	BONE_PT_bDistLimitConstraint			0	0	1fff800000000008000000000000000	
+node	header	0			operator	template.constraint_header	Constraint Header		
+node	body	0			property	property.target	LimitDistanceConstraint.target	Target	reference	None	
+node	body	0			property	property.distance	LimitDistanceConstraint.distance	Distance	number	0 m	
+node	body	0			operator	constraint.limitdistance_reset	Reset Distance	X	
+node	body	0			property	property.limit_mode	LimitDistanceConstraint.limit_mode	Clamp Region	choice	Inside	
+node	body	0			property	property.use_transform_limit	LimitDistanceConstraint.use_transform_limit	Affect Transform	toggle	0	
+node	body	0			separator
+node	body	0			property	property.target_space	Constraint.target_space	Target	choice	World Space	
+node	body	0			property	property.owner_space	Constraint.owner_space	Owner	choice	World Space	
+node	body	0			separator
+node	body	0			property	property.influence	Constraint.influence	Influence	number	1.000	
+node	body	0			operator	constraint.disable_keep_transform	Disable and Keep Transform		
+node	body	0	when LimitDistanceConstraint.target && Object.type == "ARMATURE"		property	property.subtarget	LimitDistanceConstraint.subtarget	Bone	search		
+node	body	0	when LimitDistanceConstraint.target && Object.type == "ARMATURE" && LimitDistanceConstraint.subtarget		property	property.head_tail	LimitDistanceConstraint.head_tail	Head/Tail	number	0.000	
+node	body	0	when LimitDistanceConstraint.target && Object.type == "ARMATURE" && LimitDistanceConstraint.subtarget		property	property.use_bbone_shape	LimitDistanceConstraint.use_bbone_shape		toggle	0		IPO_BEZIER
+node	body	0	when LimitDistanceConstraint.target && Object.type == "MESH" || LimitDistanceConstraint.target && Object.type == "LATTICE"		property	property.subtarget	LimitDistanceConstraint.subtarget	Vertex Group	search		
+node	body	0	when Constraint.target_space == "CUSTOM" || Constraint.owner_space == "CUSTOM"		property	property.space_object	Constraint.space_object	Object	reference		
+node	body	0	when Constraint.target_space == "CUSTOM" && Constraint.space_object && Object.type == "ARMATURE" || Constraint.owner_space == "CUSTOM" && Constraint.space_object && Object.type == "ARMATURE"		property	property.space_subtarget	Constraint.space_subtarget	Bone	search		
+node	body	0	when Constraint.target_space == "CUSTOM" && Constraint.space_object && Object.type == "MESH" || Constraint.target_space == "CUSTOM" && Constraint.space_object && Object.type == "LATTICE" || Constraint.owner_space == "CUSTOM" && Constraint.space_object && Object.type == "MESH" || Constraint.owner_space == "CUSTOM" && Constraint.space_object && Object.type == "LATTICE"		property	property.space_subtarget	Constraint.space_subtarget	Vertex Group	search		
+panel	bone_constraint.LIMIT_LOCATION	BONE_PT_bLocLimitConstraint			0	0	1fff800000000008000000000000000	
+node	header	0			operator	template.constraint_header	Constraint Header		
+node	body	0			property	property.use_min_x	LimitLocationConstraint.use_min_x	Minimum X	toggle	0	
+node	body	0			property	property.min_x	LimitLocationConstraint.min_x	Minimum X	number	0 m	
+node	body	0			property	property.use_min_y	LimitLocationConstraint.use_min_y	Y	toggle	0	
+node	body	0			property	property.min_y	LimitLocationConstraint.min_y	Minimum Y	number	0 m	
+node	body	0			property	property.use_min_z	LimitLocationConstraint.use_min_z	Z	toggle	0	
+node	body	0			property	property.min_z	LimitLocationConstraint.min_z	Minimum Z	number	0 m	
+node	body	0			separator
+node	body	0			property	property.use_max_x	LimitLocationConstraint.use_max_x	Maximum X	toggle	0	
+node	body	0			property	property.max_x	LimitLocationConstraint.max_x	Maximum X	number	0 m	
+node	body	0			property	property.use_max_y	LimitLocationConstraint.use_max_y	Y	toggle	0	
+node	body	0			property	property.max_y	LimitLocationConstraint.max_y	Maximum Y	number	0 m	
+node	body	0			property	property.use_max_z	LimitLocationConstraint.use_max_z	Z	toggle	0	
+node	body	0			property	property.max_z	LimitLocationConstraint.max_z	Maximum Z	number	0 m	
+node	body	0			property	property.use_transform_limit	LimitLocationConstraint.use_transform_limit	Affect Transform	toggle	0	
+node	body	0			separator
+node	body	0			property	property.owner_space	Constraint.owner_space	Owner	choice	World Space	
+node	body	0			separator
+node	body	0			property	property.influence	Constraint.influence	Influence	number	1.000	
+node	body	0			operator	constraint.disable_keep_transform	Disable and Keep Transform		
+node	body	0	when Constraint.target_space == "CUSTOM" || Constraint.owner_space == "CUSTOM"		property	property.space_object	Constraint.space_object	Object	reference		
+node	body	0	when Constraint.target_space == "CUSTOM" && Constraint.space_object && Object.type == "ARMATURE" || Constraint.owner_space == "CUSTOM" && Constraint.space_object && Object.type == "ARMATURE"		property	property.space_subtarget	Constraint.space_subtarget	Bone	search		
+node	body	0	when Constraint.target_space == "CUSTOM" && Constraint.space_object && Object.type == "MESH" || Constraint.target_space == "CUSTOM" && Constraint.space_object && Object.type == "LATTICE" || Constraint.owner_space == "CUSTOM" && Constraint.space_object && Object.type == "MESH" || Constraint.owner_space == "CUSTOM" && Constraint.space_object && Object.type == "LATTICE"		property	property.space_subtarget	Constraint.space_subtarget	Vertex Group	search		
+panel	bone_constraint.LIMIT_ROTATION	BONE_PT_bRotLimitConstraint			0	0	1fff800000000008000000000000000	
+node	header	0			operator	template.constraint_header	Constraint Header		
+node	body	0			property	property.use_limit_x	LimitRotationConstraint.use_limit_x	Limit X	toggle	0	
+node	body	0			property	property.min_x	LimitRotationConstraint.min_x	Min	number	0°	
+node	body	0			property	property.max_x	LimitRotationConstraint.max_x	Max	number	0°	
+node	body	0			property	property.use_limit_y	LimitRotationConstraint.use_limit_y	Y	toggle	0	
+node	body	0			property	property.min_y	LimitRotationConstraint.min_y	Min	number	0°	
+node	body	0			property	property.max_y	LimitRotationConstraint.max_y	Max	number	0°	
+node	body	0			property	property.use_limit_z	LimitRotationConstraint.use_limit_z	Z	toggle	0	
+node	body	0			property	property.min_z	LimitRotationConstraint.min_z	Min	number	0°	
+node	body	0			property	property.max_z	LimitRotationConstraint.max_z	Max	number	0°	
+node	body	0			property	property.euler_order	LimitRotationConstraint.euler_order	Order	choice	Default	
+node	body	0			property	property.use_transform_limit	LimitRotationConstraint.use_transform_limit	Affect Transform	toggle	0	
+node	body	0			property	property.use_legacy_behavior	LimitRotationConstraint.use_legacy_behavior	Legacy Behavior	toggle	0	
+node	body	0			separator
+node	body	0			property	property.owner_space	Constraint.owner_space	Owner	choice	World Space	
+node	body	0			separator
+node	body	0			property	property.influence	Constraint.influence	Influence	number	1.000	
+node	body	0			operator	constraint.disable_keep_transform	Disable and Keep Transform		
+node	body	0	when Constraint.target_space == "CUSTOM" || Constraint.owner_space == "CUSTOM"		property	property.space_object	Constraint.space_object	Object	reference		
+node	body	0	when Constraint.target_space == "CUSTOM" && Constraint.space_object && Object.type == "ARMATURE" || Constraint.owner_space == "CUSTOM" && Constraint.space_object && Object.type == "ARMATURE"		property	property.space_subtarget	Constraint.space_subtarget	Bone	search		
+node	body	0	when Constraint.target_space == "CUSTOM" && Constraint.space_object && Object.type == "MESH" || Constraint.target_space == "CUSTOM" && Constraint.space_object && Object.type == "LATTICE" || Constraint.owner_space == "CUSTOM" && Constraint.space_object && Object.type == "MESH" || Constraint.owner_space == "CUSTOM" && Constraint.space_object && Object.type == "LATTICE"		property	property.space_subtarget	Constraint.space_subtarget	Vertex Group	search		
+panel	bone_constraint.LIMIT_SCALE	BONE_PT_bSizeLimitConstraint			0	0	1fff800000000008000000000000000	
+node	header	0			operator	template.constraint_header	Constraint Header		
+node	body	0			property	property.use_min_x	LimitScaleConstraint.use_min_x	Minimum X	toggle	0	
+node	body	0			property	property.min_x	LimitScaleConstraint.min_x	Minimum X	number	0.000	
+node	body	0			property	property.use_min_y	LimitScaleConstraint.use_min_y	Y	toggle	0	
+node	body	0			property	property.min_y	LimitScaleConstraint.min_y	Minimum Y	number	0.000	
+node	body	0			property	property.use_min_z	LimitScaleConstraint.use_min_z	Z	toggle	0	
+node	body	0			property	property.min_z	LimitScaleConstraint.min_z	Minimum Z	number	0.000	
+node	body	0			separator
+node	body	0			property	property.use_max_x	LimitScaleConstraint.use_max_x	Maximum X	toggle	0	
+node	body	0			property	property.max_x	LimitScaleConstraint.max_x	Maximum X	number	0.000	
+node	body	0			property	property.use_max_y	LimitScaleConstraint.use_max_y	Y	toggle	0	
+node	body	0			property	property.max_y	LimitScaleConstraint.max_y	Maximum Y	number	0.000	
+node	body	0			property	property.use_max_z	LimitScaleConstraint.use_max_z	Z	toggle	0	
+node	body	0			property	property.max_z	LimitScaleConstraint.max_z	Maximum Z	number	0.000	
+node	body	0			property	property.use_transform_limit	LimitScaleConstraint.use_transform_limit	Affect Transform	toggle	0	
+node	body	0			separator
+node	body	0			property	property.owner_space	Constraint.owner_space	Owner	choice	World Space	
+node	body	0			separator
+node	body	0			property	property.influence	Constraint.influence	Influence	number	1.000	
+node	body	0			operator	constraint.disable_keep_transform	Disable and Keep Transform		
+node	body	0	when Constraint.target_space == "CUSTOM" || Constraint.owner_space == "CUSTOM"		property	property.space_object	Constraint.space_object	Object	reference		
+node	body	0	when Constraint.target_space == "CUSTOM" && Constraint.space_object && Object.type == "ARMATURE" || Constraint.owner_space == "CUSTOM" && Constraint.space_object && Object.type == "ARMATURE"		property	property.space_subtarget	Constraint.space_subtarget	Bone	search		
+node	body	0	when Constraint.target_space == "CUSTOM" && Constraint.space_object && Object.type == "MESH" || Constraint.target_space == "CUSTOM" && Constraint.space_object && Object.type == "LATTICE" || Constraint.owner_space == "CUSTOM" && Constraint.space_object && Object.type == "MESH" || Constraint.owner_space == "CUSTOM" && Constraint.space_object && Object.type == "LATTICE"		property	property.space_subtarget	Constraint.space_subtarget	Vertex Group	search		
+panel	bone_constraint.LOCKED_TRACK	BONE_PT_bLockTrackConstraint			0	0	1fff800000000008000000000000000	
+node	header	0			operator	template.constraint_header	Constraint Header		
+node	body	0			property	property.target	LockedTrackConstraint.target	Target	reference	None	
+node	body	0			property	property.track_axis	LockedTrackConstraint.track_axis	Track Axis	choice	Y	
+node	body	0			property	property.lock_axis	LockedTrackConstraint.lock_axis	Locked Axis	choice	Z	
+node	body	0			separator
+node	body	0			property	property.influence	Constraint.influence	Influence	number	1.000	
+node	body	0			operator	constraint.disable_keep_transform	Disable and Keep Transform		
+node	body	0	when LockedTrackConstraint.target && Object.type == "ARMATURE"		property	property.subtarget	LockedTrackConstraint.subtarget	Bone	search		
+node	body	0	when LockedTrackConstraint.target && Object.type == "ARMATURE" && LockedTrackConstraint.subtarget		property	property.head_tail	LockedTrackConstraint.head_tail	Head/Tail	number	0.000	
+node	body	0	when LockedTrackConstraint.target && Object.type == "ARMATURE" && LockedTrackConstraint.subtarget		property	property.use_bbone_shape	LockedTrackConstraint.use_bbone_shape		toggle	0		IPO_BEZIER
+node	body	0	when LockedTrackConstraint.target && Object.type == "MESH" || LockedTrackConstraint.target && Object.type == "LATTICE"		property	property.subtarget	LockedTrackConstraint.subtarget	Vertex Group	search		
+panel	bone_constraint.MAINTAIN_VOLUME	BONE_PT_bSameVolumeConstraint			0	0	1fff800000000008000000000000000	
+node	header	0			operator	template.constraint_header	Constraint Header		
+node	body	0			property	property.mode	MaintainVolumeConstraint.mode	Mode	choice	Strict	
+node	body	0			property	property.free_axis	MaintainVolumeConstraint.free_axis	Free Axis	choice	Y	
+node	body	0			property	property.volume	MaintainVolumeConstraint.volume	Volume	number	1.000	
+node	body	0			separator
+node	body	0			property	property.owner_space	Constraint.owner_space	Owner	choice	World Space	
+node	body	0			separator
+node	body	0			property	property.influence	Constraint.influence	Influence	number	1.000	
+node	body	0			operator	constraint.disable_keep_transform	Disable and Keep Transform		
+node	body	0	when Constraint.target_space == "CUSTOM" || Constraint.owner_space == "CUSTOM"		property	property.space_object	Constraint.space_object	Object	reference		
+node	body	0	when Constraint.target_space == "CUSTOM" && Constraint.space_object && Object.type == "ARMATURE" || Constraint.owner_space == "CUSTOM" && Constraint.space_object && Object.type == "ARMATURE"		property	property.space_subtarget	Constraint.space_subtarget	Bone	search		
+node	body	0	when Constraint.target_space == "CUSTOM" && Constraint.space_object && Object.type == "MESH" || Constraint.target_space == "CUSTOM" && Constraint.space_object && Object.type == "LATTICE" || Constraint.owner_space == "CUSTOM" && Constraint.space_object && Object.type == "MESH" || Constraint.owner_space == "CUSTOM" && Constraint.space_object && Object.type == "LATTICE"		property	property.space_subtarget	Constraint.space_subtarget	Vertex Group	search		
+panel	bone_constraint.OBJECT_SOLVER	BONE_PT_bObjectSolverConstraint			0	0	1fff800000000008000000000000000	
+node	header	0			operator	template.constraint_header	Constraint Header		
+node	body	0			property	property.use_active_clip	ObjectSolverConstraint.use_active_clip	Active Clip	toggle	1	#158
+node	body	0			property	property.camera	ObjectSolverConstraint.camera	Camera	reference	None	#158
+node	body	0			operator	constraint.objectsolver_set_inverse	Set Inverse		
+node	body	0			operator	constraint.objectsolver_clear_inverse	Clear Inverse		
+node	body	0			operator	clip.constraint_to_fcurve	Constraint to F-Curve		#159
+node	body	0			separator
+node	body	0			property	property.influence	Constraint.influence	Influence	number	1.000	#158
+node	body	0			operator	constraint.disable_keep_transform	Disable and Keep Transform		
+node	body	0	when !ObjectSolverConstraint.use_active_clip		property	property.clip	ObjectSolverConstraint.clip	Movie Clip	reference		
+node	body	0	when ObjectSolverConstraint.use_active_clip && Scene.active_clip || !ObjectSolverConstraint.use_active_clip && ObjectSolverConstraint.clip		property	property.object	ObjectSolverConstraint.object	Object	search			OBJECT_DATA
+panel	bone_constraint.PIVOT	BONE_PT_bPivotConstraint			0	0	1fff800000000008000000000000000	
+node	header	0			operator	template.constraint_header	Constraint Header		
+node	body	0			property	property.target	PivotConstraint.target	Target	reference	None	
+node	body	0			property	property.use_relative_location	PivotConstraint.use_relative_location	Use Relative Offset	toggle	1	
+node	body	0			property	property.offset	PivotConstraint.offset	Pivot Point	number	0 m|0 m|0 m	
+node	body	0			property	property.rotation_range	PivotConstraint.rotation_range	Rotation Range	choice	-X Rotation	
+node	body	0			separator
+node	body	0			property	property.influence	Constraint.influence	Influence	number	1.000	
+node	body	0			operator	constraint.disable_keep_transform	Disable and Keep Transform		
+node	body	0	when PivotConstraint.target && Object.type == "ARMATURE"		property	property.subtarget	PivotConstraint.subtarget	Bone	search		
+node	body	0	when PivotConstraint.target && Object.type == "ARMATURE" && PivotConstraint.subtarget		property	property.head_tail	PivotConstraint.head_tail	Head/Tail	number	0.000	
+node	body	0	when PivotConstraint.target && Object.type == "ARMATURE" && PivotConstraint.subtarget		property	property.use_bbone_shape	PivotConstraint.use_bbone_shape		toggle	0		IPO_BEZIER
+node	body	0	when PivotConstraint.target && Object.type == "MESH" || PivotConstraint.target && Object.type == "LATTICE"		property	property.subtarget	PivotConstraint.subtarget	Vertex Group	search		
+panel	bone_constraint.SHRINKWRAP	BONE_PT_bShrinkwrapConstraint			0	0	1fff800000000008000000000000000	
+node	header	0			operator	template.constraint_header	Constraint Header		
+node	body	0			property	property.target	ShrinkwrapConstraint.target	Target	reference	None	
+node	body	0			property	property.distance	ShrinkwrapConstraint.distance	Distance	number	0 m	
+node	body	0			property	property.shrinkwrap_type	ShrinkwrapConstraint.shrinkwrap_type	Mode	choice	Nearest Surface Point	
+node	body	0			separator
+node	body	0			property	property.wrap_mode	ShrinkwrapConstraint.wrap_mode	Snap Mode	choice	On Surface	
+node	body	0			property	property.use_track_normal	ShrinkwrapConstraint.use_track_normal	Align to Normal	toggle	0	
+node	body	0			property	property.track_axis	ShrinkwrapConstraint.track_axis	Track Axis	choice	X	
+node	body	0			separator
+node	body	0			property	property.influence	Constraint.influence	Influence	number	1.000	
+node	body	0			operator	constraint.disable_keep_transform	Disable and Keep Transform		
+node	body	0	when ShrinkwrapConstraint.shrinkwrap_type == "PROJECT"		property	property.project_axis	ShrinkwrapConstraint.project_axis	Project Axis	expanded	+X	
+node	body	0	when ShrinkwrapConstraint.shrinkwrap_type == "PROJECT"		property	property.project_axis_space	ShrinkwrapConstraint.project_axis_space	Space	choice	World Space	
+node	body	0	when ShrinkwrapConstraint.shrinkwrap_type == "PROJECT" && ShrinkwrapConstraint.project_axis_space == "CUSTOM"		property	property.space_object	Constraint.space_object	Object	reference		
+node	body	0	when ShrinkwrapConstraint.shrinkwrap_type == "PROJECT" && ShrinkwrapConstraint.project_axis_space == "CUSTOM" && Constraint.space_object && Object.type == "ARMATURE"		property	property.space_subtarget	Constraint.space_subtarget	Bone	search		
+node	body	0	when ShrinkwrapConstraint.shrinkwrap_type == "PROJECT" && ShrinkwrapConstraint.project_axis_space == "CUSTOM" && Constraint.space_object && Object.type == "MESH" || ShrinkwrapConstraint.shrinkwrap_type == "PROJECT" && ShrinkwrapConstraint.project_axis_space == "CUSTOM" && Constraint.space_object && Object.type == "LATTICE"		property	property.space_subtarget	Constraint.space_subtarget	Vertex Group	search		
+node	body	0	when ShrinkwrapConstraint.shrinkwrap_type == "PROJECT"		property	property.project_limit	ShrinkwrapConstraint.project_limit	Distance	number	0.000	
+node	body	0	when ShrinkwrapConstraint.shrinkwrap_type == "PROJECT"		property	property.use_project_opposite	ShrinkwrapConstraint.use_project_opposite	Project Opposite	toggle	0	
+node	body	0	when ShrinkwrapConstraint.shrinkwrap_type == "PROJECT"		property	property.cull_face	ShrinkwrapConstraint.cull_face	Face Cull	expanded	Off	
+node	body	0	when		active	ShrinkwrapConstraint.use_project_opposite && ShrinkwrapConstraint.cull_face != "OFF"
+node	body	1	when ShrinkwrapConstraint.shrinkwrap_type == "PROJECT"		property	property.use_invert_cull	ShrinkwrapConstraint.use_invert_cull	Invert Cull	toggle	0	
+panel	bone_constraint.SPLINE_IK	BONE_PT_bSplineIKConstraint			0	0	1fff800000000008000000000000000	
+node	header	0			operator	template.constraint_header	Constraint Header		
+node	body	0			property	property.target	SplineIKConstraint.target	Target	reference	None	
+node	body	0			separator
+node	body	0			property	property.influence	Constraint.influence	Influence	number	1.000	
+node	body	0	when SplineIKConstraint.target && Object.type == "ARMATURE"		property	property.subtarget	ActionConstraint.subtarget	Bone	search		
+node	body	0	when SplineIKConstraint.target && Object.type == "MESH" || SplineIKConstraint.target && Object.type == "LATTICE"		property	property.subtarget	ActionConstraint.subtarget	Vertex Group	search		
+node	body	0	when Constraint.type != "IK" && Constraint.type != "SPLINE_IK"		operator	constraint.disable_keep_transform		CANCEL	
+panel	bone_constraint.SPLINE_IK	BONE_PT_bSplineIKConstraint_fitting	Fitting	BONE_PT_bSplineIKConstraint	0	0	1fff800000000008000000000000000	
+node	body	0			property	property.chain_count	KinematicConstraint.chain_count	Chain Length	number	1	
+node	body	0			property	property.use_even_divisions	SplineIKConstraint.use_even_divisions	Even Divisions	toggle	0	
+node	body	0			property	property.use_chain_offset	SplineIKConstraint.use_chain_offset	Chain Offset	toggle	0	
+panel	bone_constraint.SPLINE_IK	BONE_PT_bSplineIKConstraint_chain_scaling	Chain Scaling	BONE_PT_bSplineIKConstraint	0	0	1fff800000000008000000000000000	
+node	body	0			property	property.use_curve_radius	FollowPathConstraint.use_curve_radius	Curve Radius	toggle	1	
+node	body	0			property	property.y_scale_mode	SplineIKConstraint.y_scale_mode	Y Scale Mode	choice	Fit Curve	
+node	body	0			property	property.xz_scale_mode	SplineIKConstraint.xz_scale_mode	XZ Scale Mode	choice	None	
+node	body	0	when FollowPathConstraint.xz_scale_mode == "INVERSE_PRESERVE" || FollowPathConstraint.xz_scale_mode == "VOLUME_PRESERVE"		property	property.use_original_scale	SplineIKConstraint.use_original_scale	Use Original Scale	toggle	0	
+node	body	0	when FollowPathConstraint.xz_scale_mode == "VOLUME_PRESERVE"		property	property.bulge	SplineIKConstraint.bulge	Volume Variation	number	0.000	
+node	body	0	when FollowPathConstraint.xz_scale_mode == "VOLUME_PRESERVE"		property	property.use_bulge_min	SplineIKConstraint.use_bulge_min		toggle	0	
+node	body	0	when		active	FollowPathConstraint.use_bulge_min
+node	body	1	when FollowPathConstraint.xz_scale_mode == "VOLUME_PRESERVE"		property	property.bulge_min	SplineIKConstraint.bulge_min		number	0.000	
+node	body	0	when FollowPathConstraint.xz_scale_mode == "VOLUME_PRESERVE"		property	property.use_bulge_max	SplineIKConstraint.use_bulge_max		toggle	0	
+node	body	0	when		active	FollowPathConstraint.use_bulge_max
+node	body	1	when FollowPathConstraint.xz_scale_mode == "VOLUME_PRESERVE"		property	property.bulge_max	SplineIKConstraint.bulge_max		number	0.000	
+node	body	0	when		active	FollowPathConstraint.use_bulge_min || FollowPathConstraint.use_bulge_max
+node	body	1	when FollowPathConstraint.xz_scale_mode == "VOLUME_PRESERVE"		property	property.bulge_smooth	SplineIKConstraint.bulge_smooth	Smooth	number	0.000	
+panel	bone_constraint.STRETCH_TO	BONE_PT_bStretchToConstraint			0	0	1fff800000000008000000000000000	
+node	header	0			operator	template.constraint_header	Constraint Header		
+node	body	0			property	property.target	StretchToConstraint.target	Target	reference	None	
+node	body	0			property	property.rest_length	StretchToConstraint.rest_length	Original Length	number	0 m	
+node	body	0			operator	constraint.stretchto_reset	Reset Original Length	X	
+node	body	0			separator
+node	body	0			property	property.bulge	StretchToConstraint.bulge	Volume Variation	number	1.000	
+node	body	0			property	property.use_bulge_min	StretchToConstraint.use_bulge_min	Volume Min	toggle	0	
+node	body	0			property	property.bulge_min	StretchToConstraint.bulge_min	Volume Variation Minimum	number	1.000	
+node	body	0			property	property.use_bulge_max	StretchToConstraint.use_bulge_max	Max	toggle	0	
+node	body	0			property	property.bulge_max	StretchToConstraint.bulge_max	Volume Variation Maximum	number	1.000	
+node	body	0			property	property.bulge_smooth	StretchToConstraint.bulge_smooth	Smooth	number	0.000	
+node	body	0			property	property.volume	StretchToConstraint.volume	Maintain Volume	choice	XZ	
+node	body	0			property	property.keep_axis	StretchToConstraint.keep_axis	Rotation	choice	Swing	
+node	body	0			separator
+node	body	0			property	property.influence	Constraint.influence	Influence	number	1.000	
+node	body	0			operator	constraint.disable_keep_transform	Disable and Keep Transform		
+node	body	0	when StretchToConstraint.target && Object.type == "ARMATURE"		property	property.subtarget	StretchToConstraint.subtarget	Bone	search		
+node	body	0	when StretchToConstraint.target && Object.type == "ARMATURE" && StretchToConstraint.subtarget		property	property.head_tail	StretchToConstraint.head_tail	Head/Tail	number	0.000	
+node	body	0	when StretchToConstraint.target && Object.type == "ARMATURE" && StretchToConstraint.subtarget		property	property.use_bbone_shape	StretchToConstraint.use_bbone_shape		toggle	0		IPO_BEZIER
+node	body	0	when StretchToConstraint.target && Object.type == "MESH" || StretchToConstraint.target && Object.type == "LATTICE"		property	property.subtarget	StretchToConstraint.subtarget	Vertex Group	search		
+panel	bone_constraint.TRACK_TO	BONE_PT_bTrackToConstraint			0	0	1fff800000000008000000000000000	
+node	header	0			operator	template.constraint_header	Constraint Header		
+node	body	0			property	property.target	TrackToConstraint.target	Target	reference	None	
+node	body	0			property	property.track_axis	TrackToConstraint.track_axis	Track Axis	choice	-Z	
+node	body	0			property	property.up_axis	TrackToConstraint.up_axis	Up	choice	Y	
+node	body	0			property	property.use_target_z	TrackToConstraint.use_target_z	Target Z	toggle	0	
+node	body	0			separator
+node	body	0			property	property.target_space	Constraint.target_space	Target	choice	World Space	
+node	body	0			property	property.owner_space	Constraint.owner_space	Owner	choice	World Space	
+node	body	0			separator
+node	body	0			property	property.influence	Constraint.influence	Influence	number	1.000	
+node	body	0			operator	constraint.disable_keep_transform	Disable and Keep Transform		
+node	body	0	when TrackToConstraint.target && Object.type == "ARMATURE"		property	property.subtarget	TrackToConstraint.subtarget	Bone	search		
+node	body	0	when TrackToConstraint.target && Object.type == "ARMATURE" && TrackToConstraint.subtarget		property	property.head_tail	TrackToConstraint.head_tail	Head/Tail	number	0.000	
+node	body	0	when TrackToConstraint.target && Object.type == "ARMATURE" && TrackToConstraint.subtarget		property	property.use_bbone_shape	TrackToConstraint.use_bbone_shape		toggle	0		IPO_BEZIER
+node	body	0	when TrackToConstraint.target && Object.type == "MESH" || TrackToConstraint.target && Object.type == "LATTICE"		property	property.subtarget	TrackToConstraint.subtarget	Vertex Group	search		
+node	body	0	when Constraint.target_space == "CUSTOM" || Constraint.owner_space == "CUSTOM"		property	property.space_object	Constraint.space_object	Object	reference		
+node	body	0	when Constraint.target_space == "CUSTOM" && Constraint.space_object && Object.type == "ARMATURE" || Constraint.owner_space == "CUSTOM" && Constraint.space_object && Object.type == "ARMATURE"		property	property.space_subtarget	Constraint.space_subtarget	Bone	search		
+node	body	0	when Constraint.target_space == "CUSTOM" && Constraint.space_object && Object.type == "MESH" || Constraint.target_space == "CUSTOM" && Constraint.space_object && Object.type == "LATTICE" || Constraint.owner_space == "CUSTOM" && Constraint.space_object && Object.type == "MESH" || Constraint.owner_space == "CUSTOM" && Constraint.space_object && Object.type == "LATTICE"		property	property.space_subtarget	Constraint.space_subtarget	Vertex Group	search		
+panel	bone_constraint.TRANSFORM	BONE_PT_bTransformConstraint			0	0	1fff800000000008000000000000000	
+node	header	0			operator	template.constraint_header	Constraint Header		
+node	body	0			property	property.target	TransformConstraint.target	Target	reference	None	
+node	body	0			property	property.use_motion_extrapolate	TransformConstraint.use_motion_extrapolate	Extrapolate	toggle	0	
+node	body	0			separator
+node	body	0			property	property.target_space	Constraint.target_space	Target	choice	World Space	
+node	body	0			property	property.owner_space	Constraint.owner_space	Owner	choice	World Space	
+node	body	0			separator
+node	body	0			property	property.influence	Constraint.influence	Influence	number	1.000	
+node	body	0			operator	constraint.disable_keep_transform	Disable and Keep Transform		
+node	body	0	when TransformConstraint.target && Object.type == "ARMATURE"		property	property.subtarget	TransformConstraint.subtarget	Bone	search		
+node	body	0	when TransformConstraint.target && Object.type == "MESH" || TransformConstraint.target && Object.type == "LATTICE"		property	property.subtarget	TransformConstraint.subtarget	Vertex Group	search		
+node	body	0	when Constraint.target_space == "CUSTOM" || Constraint.owner_space == "CUSTOM"		property	property.space_object	Constraint.space_object	Object	reference		
+node	body	0	when Constraint.target_space == "CUSTOM" && Constraint.space_object && Object.type == "ARMATURE" || Constraint.owner_space == "CUSTOM" && Constraint.space_object && Object.type == "ARMATURE"		property	property.space_subtarget	Constraint.space_subtarget	Bone	search		
+node	body	0	when Constraint.target_space == "CUSTOM" && Constraint.space_object && Object.type == "MESH" || Constraint.target_space == "CUSTOM" && Constraint.space_object && Object.type == "LATTICE" || Constraint.owner_space == "CUSTOM" && Constraint.space_object && Object.type == "MESH" || Constraint.owner_space == "CUSTOM" && Constraint.space_object && Object.type == "LATTICE"		property	property.space_subtarget	Constraint.space_subtarget	Vertex Group	search		
+panel	bone_constraint.TRANSFORM	BONE_PT_bTransformConstraint_from	Map From	BONE_PT_bTransformConstraint	0	0	1fff800000000008000000000000000	
+node	body	0			property	property.map_from	TransformConstraint.map_from	Map From	choice	Location	
+node	body	0			property	property.from_min_x	TransformConstraint.from_min_x	X Min	number	0 m	
+node	body	0			property	property.from_max_x	TransformConstraint.from_max_x	Max	number	0 m	
+node	body	0			property	property.from_min_y	TransformConstraint.from_min_y	Y Min	number	0 m	
+node	body	0			property	property.from_max_y	TransformConstraint.from_max_y	Max	number	0 m	
+node	body	0			property	property.from_min_z	TransformConstraint.from_min_z	Z Min	number	0 m	
+node	body	0			property	property.from_max_z	TransformConstraint.from_max_z	Max	number	0 m	
+node	body	0	when TransformConstraint.map_from == "ROTATION"		property	property.from_rotation_mode	TransformConstraint.from_rotation_mode	Mode	choice	Auto Euler	
+panel	bone_constraint.TRANSFORM	BONE_PT_bTransformConstraint_to	Map To	BONE_PT_bTransformConstraint	0	0	1fff800000000008000000000000000	
+node	body	0			property	property.map_to	TransformConstraint.map_to	Map To	choice	Location	
+node	body	0	when TransformConstraint.map_to == "ROTATION"		property	property.to_euler_order	TransformConstraint.to_euler_order	Order	choice	Default	
+node	body	0			property	property.map_to_x_from	TransformConstraint.map_to_x_from	X Source Axis	choice	X	
+node	body	0			property	property.to_min_x	TransformConstraint.to_min_x	Min	number	0 m	
+node	body	0			property	property.to_max_x	TransformConstraint.to_max_x	Max	number	0 m	
+node	body	0			property	property.map_to_y_from	TransformConstraint.map_to_y_from	Y Source Axis	choice	Y	
+node	body	0			property	property.to_min_y	TransformConstraint.to_min_y	Min	number	0 m	
+node	body	0			property	property.to_max_y	TransformConstraint.to_max_y	Max	number	0 m	
+node	body	0			property	property.map_to_z_from	TransformConstraint.map_to_z_from	Z Source Axis	choice	Z	
+node	body	0			property	property.to_min_z	TransformConstraint.to_min_z	Min	number	0 m	
+node	body	0			property	property.to_max_z	TransformConstraint.to_max_z	Max	number	0 m	
+node	body	0			property	property.mix_mode	TransformConstraint.mix_mode	Mix	choice	Add	
+panel	bone_constraint.TRANSFORM_CACHE	BONE_PT_bTransformCacheConstraint			0	0	1fff800000000008000000000000000	
+node	header	0			operator	template.constraint_header	Constraint Header		
+node	body	0			operator	template.cache_file	Cache File		
+node	body	0			separator
+node	body	0			property	property.influence	Constraint.influence	Influence	number	1.000	
+node	body	0			operator	constraint.disable_keep_transform	Disable and Keep Transform		
+node	body	0	when TransformCacheConstraint.cache_file		property	property.object_path	TransformCacheConstraint.object_path	Object Path	search		
+panel	bone_constraint.TRANSFORM_CACHE	BONE_PT_bTransformCacheConstraint_time	Time	BONE_PT_bTransformCacheConstraint	0	0	1fff800000000008000000000000000	
+panel	bone_constraint.TRANSFORM_CACHE	BONE_PT_bTransformCacheConstraint_velocity	Velocity	BONE_PT_bTransformCacheConstraint	0	0	1fff800000000008000000000000000	
+panel	bone_constraint.TRANSFORM_CACHE	BONE_PT_bTransformCacheConstraint_layers	Override Layers	BONE_PT_bTransformCacheConstraint	0	0	1fff800000000008000000000000000	

@@ -1,0 +1,22 @@
+panel	collection	COLLECTION_PT_collection_flags	Visibility		0	0		
+node	body	0			property	property.hide_select	Collection.hide_select	Selectable	toggle	0	
+node	body	0			property	property.hide_render	Collection.hide_render	Renders	toggle	0	
+panel	collection	COLLECTION_PT_viewlayer_flags	View Layer	COLLECTION_PT_collection_flags	0	0		
+node	body	0			property	property.exclude	LayerCollection.exclude	Include	toggle	0	
+node	body	0			property	property.holdout	LayerCollection.holdout	Holdout	toggle	0	
+node	body	0			property	property.indirect_only	LayerCollection.indirect_only	Indirect Only	toggle	0	
+panel	collection	COLLECTION_PT_instancing	Instancing		0	0		
+node	body	0			property	property.instance_offset	Collection.instance_offset	Instance Offset	number	0 m|0 m|0 m	
+node	body	0			submenu	COLLECTION_MT_context_menu_instance_offset	Instance Offset	DOWNARROW_HLT
+panel	collection	COLLECTION_PT_importer	Importer		0	0		
+node	body	0	when		operator	template.collection_importer	Collection Importer		
+panel	collection	COLLECTION_PT_exporters	Exporters		0	0		
+node	body	0			operator	template.collection_exporters	Collection Exporters		
+panel	collection	COLLECTION_PT_lineart_collection	Line Art		0	0		
+node	body	0			property	property.lineart_usage	Collection.lineart_usage	Usage	choice	Include	#158
+node	body	0			property	property.lineart_use_intersection_mask	Collection.lineart_use_intersection_mask	Collection Mask	toggle	0	#158
+node	body	0			property	property.lineart_intersection_mask	Collection.lineart_intersection_mask	 	toggle	0	#158
+node	body	0			property	property.use_lineart_intersection_priority	Collection.use_lineart_intersection_priority	Intersection Priority	toggle	0	#158
+node	body	0			property	property.lineart_intersection_priority	Collection.lineart_intersection_priority	Intersection Priority	number	0	#158
+panel	collection	COLLECTION_PT_collection_custom_props	Custom Properties		1	0		
+node	body	0			operator	wm.properties_add.collection	New		

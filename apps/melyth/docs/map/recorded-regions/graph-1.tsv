@@ -1,0 +1,7 @@
+editor	region	panel	label	state	path
+graph	header.graph.filters	GRAPH_PT_filters	Filters	table	crates/interface/data/interface/panels/panels_header.tsv
+graph	header.graph.snapping	GRAPH_PT_snapping	Snapping	table	crates/interface/data/interface/panels/panels_header.tsv
+graph	header.graph.driver_snapping	GRAPH_PT_driver_snapping	Snapping	table	crates/interface/data/interface/panels/panels_header.tsv
+graph	header.graph.proportional	GRAPH_PT_proportional_edit	Proportional Editing	data	crates/interface/data/interface/panels/panels_header.tsv
+graph	sidebar.graph.drivers	GRAPH_PT_drivers_popover	Add/Edit Driver	unbuilt	
+graph	sidebar.graph.view	GRAPH_PT_view	Show Cursor	data	crates/interface/data/interface/panels/panels_sidebar.tsv

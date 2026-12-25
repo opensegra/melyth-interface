@@ -1,0 +1,13 @@
+form	stacked
+panel	preferences.sections		headless
+node	body	0		column
+node	body	1		text	preferences.search	Filter
+node	body	1	text:preferences.search	operator	preferences.clear_filter	Clear Filter
+node	body	1		separator
+node	body	1		each	preferences.section_list
+node	body	2	entry.detail==group	separator
+node	body	2		enabled	entry.enabled
+node	body	3		operator	preferences.section.{id}	{label}
+node	body	1	!preferences.auto_save	separator
+node	body	1	!preferences.auto_save && preferences.changed	operator	preferences.save	* Save Preferences
+node	body	1	!preferences.auto_save && !preferences.changed	operator	preferences.save	Save Preferences

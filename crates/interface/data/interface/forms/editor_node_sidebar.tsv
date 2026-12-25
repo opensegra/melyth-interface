@@ -1,0 +1,59 @@
+form	split
+panel	node_inputs	Properties		text:shown.node_inputs
+node	body	0	text:node.script	bound_operator	node.update_script	Update	FILE_REFRESH
+node	body	0	text:node.file_output	group
+node	body	1		label	Node Format
+node	body	1		each	node.format_rows
+node	body	2		enabled	entry.enabled
+node	body	3		bound_property	{id}	{label}	{id}
+node	body	1		label	Output Path
+node	body	1		each	node.output_paths
+node	body	2		label	{label}
+node	body	1	text:node.item_format	label	Item Format
+node	body	1	text:node.item_format	each	node.item_format_rows
+node	body	2		enabled	entry.enabled
+node	body	3		bound_property	{id}	{label}	{id}
+node	body	0		each	node.sidebar_rows
+node	body	1	entry.detail==pin	spaced_row
+node	body	2		enabled	entry.enabled
+node	body	3		bound_property	{id}	{label}	{id}
+node	body	2		bound_operator	{id}.pin		{text:{id}.pin_icon}
+node	body	1	!entry.detail==pin	enabled	entry.enabled
+node	body	2		bound_property	{id}	{label}	{id}
+node	body	0	text:node.syncs	bound_operator	node.sockets_sync	Sync	FILE_REFRESH
+node	body	0		each	node.item_lists
+node	body	1		boxed
+node	body	2		label	{label}
+node	body	2	entry.detail==adds	group
+node	body	3		bound_operator	{id}.add	Add Item	ADD
+node	body	3		each	{id}.items
+node	body	4		spaced_row
+node	body	5		label	{label}
+node	body	5		bound_operator	{id}.remove		X
+node	body	2	!entry.detail==adds	group
+node	body	3		each	{id}.items
+node	body	4		bound_operator	{id}.activate	{label}	{detail}
+node	body	3		row
+node	body	4		bound_operator	{id}.add		ADD
+node	body	4		enabled	text:{id}.active
+node	body	5		bound_operator	{id}.remove		REMOVE
+node	body	5		bound_operator	{id}.move_up		TRIA_UP
+node	body	5		bound_operator	{id}.move_down		TRIA_DOWN
+node	body	3		each	{id}.active_rows
+node	body	4		enabled	entry.enabled
+node	body	5		bound_property	{id}	{label}	{id}
+panel	tool	Tool		text:shown.tool
+node	body	0		bound_property	{text:tool.path}	Tool	{text:tool.path}
+panel	NODE_PT_node_tree_interface	Group Sockets		text:shown.group_sockets
+node	body	0		each	group.interface
+node	body	1		bound_operator	{id}.activate	{label}	{detail}
+node	body	0		row
+node	body	1		bound_operator	group.add_input	Input	ADD
+node	body	1		bound_operator	group.add_output	Output	ADD
+node	body	1		bound_operator	group.add_panel	Panel	ADD
+node	body	0	text:group.active	row
+node	body	1		bound_operator	group.remove	Remove	REMOVE
+node	body	1		bound_operator	group.duplicate	Duplicate	DUPLICATE
+node	body	0		each	group.active_settings
+node	body	1		enabled	entry.enabled
+node	body	2		bound_property	{id}	{label}	{id}

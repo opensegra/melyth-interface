@@ -1,0 +1,27 @@
+[package]
+name = "melyth-interface-draw"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+autotests = false
+autoexamples = false
+autobenches = false
+description = "The interface's draw list, layout tree, region rectangles, area drags, region blends, property units and cache strips"
+
+[lib]
+doctest = false
+
+[lints]
+workspace = true
+
+[dependencies]
+melyth-foundation.workspace = true
+
+[[test]]
+name = "interface_draw_frame_ruler_frame_steps_behaviour"
+path = "tests/interface_draw/frame_ruler/frame_steps_behaviour.rs"
+
+[[test]]
+name = "interface_draw_frame_ruler_ruler_labels_behaviour"
+path = "tests/interface_draw/frame_ruler/ruler_labels_behaviour.rs"

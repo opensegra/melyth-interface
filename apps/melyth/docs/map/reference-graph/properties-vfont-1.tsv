@@ -1,0 +1,9 @@
+layer	from	edge	to	where
+back-to-screen	property:VectorFont.filepath	notifies	notifier:NC_GEOM	blender/source/blender/makesrna/intern/rna_vfont.cc:72
+property	property:VectorFont.filepath	stores-in	dna:VFont.filepath	blender/source/blender/makesrna/intern/rna_vfont.cc:68
+property	property:VectorFont.filepath	updates	function:rna_VectorFont_reload_update	blender/source/blender/makesrna/intern/rna_vfont.cc:72
+property	property:VectorFont.packed_file	points-to	struct:PackedFile	blender/source/blender/makesrna/intern/rna_vfont.cc:75
+property	property:VectorFont.packed_file	stores-in	dna:VFont.packedfile	blender/source/blender/makesrna/intern/rna_vfont.cc:75
+property	struct:VectorFont	has-property	property:VectorFont.filepath	blender/source/blender/makesrna/intern/rna_vfont.cc:67
+property	struct:VectorFont	has-property	property:VectorFont.packed_file	blender/source/blender/makesrna/intern/rna_vfont.cc:74
+property	struct:VectorFont	inherits	struct:ID	blender/source/blender/makesrna/intern/rna_vfont.cc:62

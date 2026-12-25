@@ -1,0 +1,735 @@
+clear_transform	toggle	Clear Delta	clear_delta	0		
+transforms_to_deltas	choice	Mode	mode	all	all=All Transforms;location=Location;rotation=Rotation;scale=Scale	
+transforms_to_deltas	toggle	Reset Values	reset_values	1		
+reveal_hidden_objects	toggle	Select	select	1		
+edge_slide	number	Factor	factor	0	-1,1,3	
+edge_slide	toggle	Even	use_even	0		
+edge_slide	toggle	Flipped	flipped	0		
+edge_slide	toggle	Clamp	use_clamp	1		
+edge_slide	toggle	Mirror Editing	mirror	1		
+edge_slide	toggle	Correct UVs	correct_uv	1		
+vertex_slide	number	Factor	factor	0	-1,1,3	
+vertex_slide	toggle	Even	use_even	0		
+vertex_slide	toggle	Flipped	flipped	0		
+vertex_slide	toggle	Clamp	use_clamp	1		
+vertex_slide	toggle	Mirror Editing	mirror	1		
+vertex_slide	toggle	Correct UVs	correct_uv	1		
+select_random_points	whole	Seed	seed	0	0,1000000000	
+select_random_points	number	Probability	probability	0.5	0,1,3	
+select_mirror	toggle	Extend	extend	0		
+select_hierarchy	choice	Direction	direction	parent	parent=Select Parent;child=Select Child	
+select_hierarchy	toggle	Extend	extend	0		
+select_pattern	text	Pattern	pattern	*		
+select_pattern	toggle	Case Sensitive	case_sensitive	0		
+select_pattern	toggle	Extend	extend	1		
+snap_selection	toggle	Offset	keep_offset	0		
+snap_selection	toggle	Rotation	use_rotation	0		
+move_to_collection	text	Name	new_collection_name			
+link_to_collection	text	Name	new_collection_name			
+new_collection	toggle	Nested	nested	1		
+create_collection	text	Name	name			
+make_single_user_objects	choice	Type	type	SELECTED_OBJECTS	SELECTED_OBJECTS=Selected Objects;ALL=All	
+make_single_user_objects	toggle	Object	object	1		
+make_single_user_objects	toggle	Object Data	obdata	0		
+make_single_user_objects	toggle	Materials	material	0		
+make_single_user_objects	toggle	Object Animation	animation	0		
+make_single_user_objects	toggle	Object Data Animation	obdata_animation	0		
+isolate_collection	toggle	Extend	extend	0		
+delete_outliner_selection	toggle	Hierarchy	hierarchy	0		
+delete_elements	choice	Type	kind	vertices	vertices=Vertices;edges=Edges;faces=Faces;edges_and_faces=Only Edges & Faces;only_faces=Only Faces	
+dissolve_vertices	toggle	Face Split	use_face_split	0		
+dissolve_vertices	toggle	Tear Boundary	use_boundary_tear	0		
+dissolve_edges	toggle	Dissolve Vertices	use_verts	1		
+dissolve_edges	degrees	Angle Threshold	angle_threshold_degrees	180	0,180	
+dissolve_edges	toggle	Face Split	use_face_split	0		
+dissolve_edges	toggle	Preserve Quads	use_preserve_quads	1		
+dissolve_faces	toggle	Dissolve Vertices	use_verts	0		
+shade_smooth	toggle	Keep Sharp Edges	keep_sharp_edges	1		
+shade_flat	toggle	Keep Sharp Edges	keep_sharp_edges	1		
+shade_auto_smooth	toggle	Auto Smooth	use_auto_smooth	1		
+shade_auto_smooth	degrees	Angle	angle_degrees	30	0,180	
+mark_sharp	toggle	Vertices	use_verts	0		
+rotate_uvs	toggle	Counter Clockwise	use_ccw	0		
+rotate_colors	toggle	Counter Clockwise	use_ccw	0		
+mirror_vertex_group	toggle	Mirror Weights	mirror_weights	1		
+mirror_vertex_group	toggle	Flip Group Names	flip_group_names	1		
+mirror_vertex_group	toggle	All Groups	all_groups	0		
+mirror_vertex_group	toggle	Topology Mirror	use_topology	0		
+move_vertex_group	choice	Direction	direction	up	up=Up;down=Down	
+normalize_all_vertex_groups	choice	Subset	group_select_mode	all	all=All Groups;active=Active Group;bone_deform=Deform Pose Bones;bone_not_deform=Non Deforming Bones;selected=Selected Pose Bones	
+normalize_all_vertex_groups	toggle	Lock Active	lock_active	1		
+invert_vertex_groups	choice	Subset	group_select_mode	active	all=All Groups;active=Active Group;bone_deform=Deform Pose Bones;bone_not_deform=Non Deforming Bones;selected=Selected Pose Bones	
+invert_vertex_groups	toggle	Add Weights	auto_assign	1		
+invert_vertex_groups	toggle	Remove Weights	auto_remove	1		
+smooth_vertex_groups	choice	Subset	group_select_mode	active	all=All Groups;active=Active Group;bone_deform=Deform Pose Bones;bone_not_deform=Non Deforming Bones;selected=Selected Pose Bones	
+smooth_vertex_groups	number	Factor	factor	0.5	0,1,3	
+smooth_vertex_groups	whole	Iterations	repeat	1	1,200	
+smooth_vertex_groups	number	Expand/Contract	expand	0	-1,1,3	
+clean_vertex_groups	choice	Subset	group_select_mode	active	all=All Groups;active=Active Group;bone_deform=Deform Pose Bones;bone_not_deform=Non Deforming Bones;selected=Selected Pose Bones	
+clean_vertex_groups	number	Limit	limit	0	0,1,3	
+clean_vertex_groups	toggle	Keep Single	keep_single	0		
+quantize_vertex_groups	choice	Subset	group_select_mode	active	all=All Groups;active=Active Group;bone_deform=Deform Pose Bones;bone_not_deform=Non Deforming Bones;selected=Selected Pose Bones	
+quantize_vertex_groups	whole	Steps	steps	4	1,100	
+levels_vertex_groups	choice	Subset	group_select_mode	active	all=All Groups;active=Active Group;bone_deform=Deform Pose Bones;bone_not_deform=Non Deforming Bones;selected=Selected Pose Bones	
+levels_vertex_groups	number	Offset	offset	0	-1,1,3	
+levels_vertex_groups	number	Gain	gain	1	0,10,3	
+limit_total_vertex_groups	choice	Subset	group_select_mode	all	all=All Groups;active=Active Group;bone_deform=Deform Pose Bones;bone_not_deform=Non Deforming Bones;selected=Selected Pose Bones	
+limit_total_vertex_groups	whole	Limit	limit	4	1,32	
+lock_vertex_groups	choice	Action	lock	toggle	toggle=Toggle;lock=Lock;unlock=Unlock;invert=Invert	
+add_color_attribute	text	Name	name	Color		
+add_color_attribute	choice	Domain	domain	point	point=Vertex;corner=Face Corner	
+add_color_attribute	choice	Data Type	data_type	color	color=Color;byte_color=Byte Color	
+convert_color_attribute	choice	Domain	domain	point	point=Vertex;corner=Face Corner	
+convert_color_attribute	choice	Data Type	data_type	color	color=Color;byte_color=Byte Color	
+set_sharpness_by_angle	degrees	Angle	angle_degrees	30	0,180	
+set_sharpness_by_angle	toggle	Extend	extend	0		
+flip_normals	toggle	Custom Normals Only	only_clnors	0		
+recalculate_normals	toggle	Inside	inside	0		
+set_normals_from_faces	toggle	Keep Sharp Edges	keep_sharp	0		
+average_normals	choice	Type	average_type	custom_normal	custom_normal=Custom Normal;face_area=Face Area;corner_angle=Corner Angle	
+average_normals	whole	Weight	weight	50	1,100	average_type!=custom_normal
+average_normals	number	Threshold	threshold	0.01	0,10,3	average_type!=custom_normal
+normals_tools	toggle	Absolute Coordinates	absolute	0		mode=paste
+smooth_normals	number	Factor	factor	0.5	0,1,3	
+face_strength	toggle	Set Value	set	0		
+face_strength	choice	Face Strength	face_strength	weak	weak=Weak;medium=Medium;strong=Strong	
+point_normals	toggle	Invert	invert	0		
+point_normals	toggle	Align	align	0		
+point_normals	vector	Target	target_location	0,0,0	m,world	
+point_normals	toggle	Spherize	spherize	0		
+point_normals	number	Spherize Strength	spherize_strength	0.1	0,1,3	spherize=true
+rotate_normals	degrees	Angle	angle_degrees	0	-360,360	
+extrude_elements	toggle	Flip Normals	use_normal_flip	0		
+extrude_elements	toggle	Dissolve Orthogonal Edges	use_dissolve_ortho_edges	0		
+poke_faces	number	Poke Offset	offset	0	-1000,10,3	
+poke_faces	toggle	Offset Relative	use_relative_offset	0		
+poke_faces	choice	Poke Center	center_mode	median_weighted	median_weighted=Weighted Median;median=Median;bounds=Bounds	
+subdivide_edges	whole	Number of Cuts	number_cuts	1	1,100	
+subdivide_edges	number	Smoothness	smoothness	0	0,1000,3	
+subdivide_edges	toggle	Create N-Gons	ngon	1		
+subdivide_edges	choice	Quad Corner Type	quadcorner	straight_cut	straight_cut=Straight Cut;inner_vert=Inner Vert;path=Path;fan=Fan	
+subdivide_edges	number	Fractal	fractal	0	0,1000000,3	
+subdivide_edges	number	Along Normal	fractal_along_normal	0	0,1,3	
+subdivide_edges	whole	Random Seed	seed	0	0,2147483647	
+subdivide_edge_ring	whole	Number of Cuts	number_cuts	10	0,1000	
+subdivide_edge_ring	choice	Interpolation	interpolation	linear	linear=Linear;path=Blend Path;surface=Blend Surface	
+subdivide_edge_ring	number	Smoothness	smoothness	1	0,1000,3	
+subdivide_edge_ring	number	Profile Factor	profile_shape_factor	0	-1000,1000,3	
+subdivide_edge_ring	choice	Profile Shape	profile_shape	smooth	smooth=Smooth;sphere=Sphere;root=Root;inverse_square=Inverse Square;sharp=Sharp;linear=Linear	
+bridge_edge_loops	choice	Connect Loops	kind	single	single=Open Loop;closed=Closed Loop;pairs=Loop Pairs	
+bridge_edge_loops	toggle	Merge	use_merge	0		
+bridge_edge_loops	number	Merge Factor	merge_factor	0.5	0,1,3	
+bridge_edge_loops	whole	Twist	twist_offset	0	-1000,1000	
+bridge_edge_loops	whole	Number of Cuts	number_cuts	0	0,1000	
+bridge_edge_loops	choice	Interpolation	interpolation	linear	linear=Linear;path=Blend Path;surface=Blend Surface	
+bridge_edge_loops	number	Smoothness	smoothness	1	0,1000,3	
+bridge_edge_loops	number	Profile Factor	profile_shape_factor	0	-1000,1000,3	
+bridge_edge_loops	choice	Profile Shape	profile_shape	smooth	smooth=Smooth;sphere=Sphere;root=Root;inverse_square=Inverse Square;sharp=Sharp;linear=Linear	
+fill_grid	whole	Span	span	1	1,1000	
+fill_grid	whole	Offset	offset	0	-1000,1000	
+fill_grid	toggle	Simple Blending	use_interp_simple	0		
+fill_edges	toggle	Beauty	use_beauty	1		
+rotate_edges	toggle	Counter Clockwise	use_ccw	0		
+beautify_faces	degrees	Max Angle	angle_limit_degrees	180	0,180	
+make_planar_faces	number	Factor	factor	1	-10,10,3	
+make_planar_faces	whole	Iterations	repeat	1	1,10000	
+smooth_vertices	number	Smoothing	factor	0	-10,10,3	
+smooth_vertices	whole	Repeat	repeat	1	1,1000	
+smooth_vertices	toggle	X-Axis	xaxis	1		
+smooth_vertices	toggle	Y-Axis	yaxis	1		
+smooth_vertices	toggle	Z-Axis	zaxis	1		
+smooth_vertices_laplacian	whole	Number of iterations to smooth the mesh	repeat	1	1,1000	
+smooth_vertices_laplacian	number	Lambda factor	lambda_factor	1	0.0000001,1000,3	
+smooth_vertices_laplacian	number	Lambda factor in border	lambda_border	5e-05	0.0000001,1000,3	
+smooth_vertices_laplacian	toggle	Smooth X Axis	use_x	1		
+smooth_vertices_laplacian	toggle	Smooth Y Axis	use_y	1		
+smooth_vertices_laplacian	toggle	Smooth Z Axis	use_z	1		
+smooth_vertices_laplacian	toggle	Preserve Volume	preserve_volume	1		
+randomize_vertices	number	Amount	offset	0	-10,10,3	
+randomize_vertices	number	Uniform	uniform	0	0,1,3	
+randomize_vertices	number	Normal	normal	0	0,1,3	
+randomize_vertices	whole	Random Seed	seed	0	0,10000	
+warp_vertices	degrees	Warp Angle	warp_angle_degrees	360	-360,360	
+warp_vertices	degrees	Offset Angle	offset_angle_degrees	0	-360,360	
+warp_vertices	number	Min	min	-1	-100,100,3	
+warp_vertices	number	Max	max	1	-100,100,3	
+dissolve_degenerate	number	Merge Distance	threshold_metres	0.0001	0.000001,50,4	
+delete_edge_loops	toggle	Face Split	use_face_split	0		
+symmetrize	choice	Direction	direction	negative_x	negative_x=-X to +X;positive_x=+X to -X;negative_y=-Y to +Y;positive_y=+Y to -Y;negative_z=-Z to +Z;positive_z=+Z to -Z	
+symmetrize	number	Threshold	threshold	0.0001	0,10,4	
+snap_to_symmetry	choice	Direction	direction	negative_x	negative_x=-X to +X;positive_x=+X to -X;negative_y=-Y to +Y;positive_y=+Y to -Y;negative_z=-Z to +Z;positive_z=+Z to -Z	
+snap_to_symmetry	number	Threshold	threshold	0.05	0,10,4	
+snap_to_symmetry	number	Factor	factor	0.5	0,1,3	
+snap_to_symmetry	toggle	Center	use_center	1		
+snap_to_symmetry	toggle	Topology Mirror	use_topology	0		
+intersect_knife	choice	Source	mode	select	select=Self Intersect;select_unselect=Selected/Unselected	
+intersect_knife	choice	Separate Mode	separate_mode	all	all=All;cut=Cut;none=Merge	
+intersect_knife	choice	Solver	solver	exact	exact=Exact;float=Float	
+intersect_knife	number	Merge Threshold	threshold	1e-06	0,0.01,6	solver=float
+knife_project	toggle	Cut Through	cut_through	0		
+intersect_boolean	choice	Boolean Operation	operation	intersect	intersect=Intersect;union=Union;difference=Difference	
+intersect_boolean	choice	Solver	solver	exact	exact=Exact;float=Float	
+intersect_boolean	toggle	Swap	use_swap	0		
+intersect_boolean	toggle	Self Intersection	use_self	0		
+intersect_boolean	number	Merge Threshold	threshold	1e-06	0,0.01,6	solver=float
+decimate_geometry	number	Ratio	ratio	1	0,1,3	
+decimate_geometry	toggle	Vertex Group	use_vertex_group	0		
+decimate_geometry	number	Weight	vertex_group_factor	1	0,1000,3	
+decimate_geometry	toggle	Invert	invert_vertex_group	0		
+decimate_geometry	toggle	Symmetry	use_symmetry	0		
+decimate_geometry	choice	Axis	symmetry_axis	x	x=X;y=Y;z=Z	
+wireframe	toggle	Boundary	use_boundary	1		
+wireframe	toggle	Offset Even	use_even_offset	1		
+wireframe	toggle	Offset Relative	use_relative_offset	0		
+wireframe	toggle	Replace	use_replace	1		
+wireframe	number	Thickness	thickness	0	0,1,3	
+wireframe	number	Offset	offset	0	0,10,3	
+wireframe	toggle	Crease	use_crease	0		
+wireframe	number	Crease Weight	crease_weight	0.01	0,1000,2	
+solidify_faces	number	Thickness	thickness	0	-10000,10,3	
+split_edges	choice	Type	type	edges	edges=Faces by Edges;vertices=Faces by Vertices	
+select_loose_elements	toggle	Extend	extend	0		
+select_ungrouped	toggle	Extend	extend	0		
+select_faces_by_sides	whole	Number of Vertices	number	4	0,1000	
+select_faces_by_sides	choice	Type	type	equal	less=Less Than;equal=Equal To;greater=Greater Than;not_equal=Not Equal To	
+select_faces_by_sides	toggle	Extend	extend	1		
+select_poles_by_count	whole	Pole Count	pole_count	4	0,1000	
+select_poles_by_count	choice	Type	type	not_equal	not_equal=Not Equal To;less=Less Than;equal=Equal To;greater=Greater Than	
+select_poles_by_count	toggle	Extend	extend	0		
+select_poles_by_count	toggle	Exclude Non Manifold	exclude_nonmanifold	1		
+select_non_manifold	toggle	Extend	extend	1		
+select_non_manifold	toggle	Wire	use_wire	1		
+select_non_manifold	toggle	Boundaries	use_boundary	1		
+select_non_manifold	toggle	Multiple Faces	use_multi_face	1		
+select_non_manifold	toggle	Non Contiguous	use_non_contiguous	1		
+select_non_manifold	toggle	Vertices	use_verts	1		
+select_sharp_edges	degrees	Sharpness	sharpness_degrees	30	0,180	
+select_linked_flat_faces	degrees	Sharpness	sharpness_degrees	1	0,180	
+select_linked_elements	flags	Delimit	delimit		normal=Normal;material=Material;seam=Seam;sharp=Sharp;uv=UVs	
+select_edge_loops	flags	Delimit	delimit_edge_loop	outer_corners,ngons	seam=Seam;sharp=Sharp;ngons=N-gons;inner_corners=Inner Corners;outer_corners=Outer Corners	
+select_edge_rings	flags	Edge Ring Delimit	delimit_edge_ring	ngons	seam=Seam;sharp=Sharp;material=Material;ngons=N-gons	
+select_boundary_loops	toggle	Extend	extend	1		
+select_boundary_loops	flags	Delimit	delimit_edge_loop		seam=Seam;sharp=Sharp;ngons=N-gons;inner_corners=Inner Corners;outer_corners=Outer Corners	
+select_loop_inner_region	toggle	Select Bigger	select_bigger	0		
+select_more_elements	toggle	Face Step	use_face_step	1		
+select_less_elements	toggle	Face Step	use_face_step	1		
+checker_deselect	whole	Deselected	skip	1	1,100	
+checker_deselect	whole	Selected	nth	1	1,100	
+checker_deselect	whole	Offset	offset	0	-100,100	
+select_mirror_elements	flags	Axis	axis	x	x=X;y=Y;z=Z	
+select_mirror_elements	toggle	Extend	extend	0		
+select_side_of_active	choice	Axis Mode	orientation	local	local=Local;global=Global;normal=Normal;gimbal=Gimbal;view=View;cursor=Cursor;parent=Parent	
+select_side_of_active	choice	Axis Sign	sign	positive	positive=Positive Axis;negative=Negative Axis;aligned=Aligned Axis	
+select_side_of_active	choice	Axis	axis	x	x=X;y=Y;z=Z	
+select_side_of_active	number	Threshold	threshold	0.0001	0.000001,50,5	
+dissolve_limited	degrees	Max Angle	angle_limit_degrees	5	0,180	
+dissolve_limited	toggle	All Boundaries	use_dissolve_boundaries	0		
+dissolve_limited	flags	Delimit	delimit	normal	normal=Normal;material=Material;seam=Seam;sharp=Sharp;uv=UVs	
+fill_holes	whole	Sides	sides	4	0,1000	
+delete_loose	toggle	Vertices	use_verts	1		
+delete_loose	toggle	Edges	use_edges	1		
+delete_loose	toggle	Faces	use_faces	0		
+split_non_planar_faces	degrees	Max Angle	angle_limit_degrees	5	0,180	
+unsubdivide_elements	whole	Iterations	iterations	2	1,1000	
+triangulate_faces	choice	Quad Method	quad_method	beauty	beauty=Beauty;fixed=Fixed;fixed_alternate=Fixed Alternate;shortest_diagonal=Shortest Diagonal;longest_diagonal=Longest Diagonal	
+triangulate_faces	choice	N-gon Method	ngon_method	beauty	beauty=Beauty;clip=Clip	
+triangles_to_quads	degrees	Max Face Angle	face_threshold_degrees	40	0,180	
+triangles_to_quads	degrees	Max Shape Angle	shape_threshold_degrees	40	0,180	
+triangles_to_quads	number	Topology Influence	topology_influence	0	0,2,3	
+convex_hull	toggle	Delete Unused	delete_unused	1		
+convex_hull	toggle	Use Existing Faces	use_existing_faces	1		
+convex_hull	toggle	Make Holes	make_holes	0		
+convex_hull	toggle	Join Triangles	join_triangles	1		
+convex_hull	degrees	Max Face Angle	face_threshold_degrees	40	0,180	
+convex_hull	degrees	Max Shape Angle	shape_threshold_degrees	40	0,180	
+convex_hull	number	Topology Influence	topology_influence	0	0,2,3	
+inset_faces	toggle	Boundary	use_boundary	1		
+inset_faces	toggle	Offset Even	use_even_offset	1		
+inset_faces	toggle	Offset Relative	use_relative_offset	0		
+inset_faces	toggle	Edge Rail	use_edge_rail	0		
+inset_faces	number	Thickness	thickness	0	0,1,3	
+inset_faces	number	Depth	depth	0	-10,10,3	
+inset_faces	toggle	Outset	use_outset	0		
+inset_faces	toggle	Select Outer	use_select_inset	0		
+inset_faces	toggle	Individual	use_individual	0		
+inset_faces	toggle	Interpolate	use_interpolate	1		
+extrude_repeat	whole	Steps	steps	10	0,180	
+extrude_repeat	vector	Offset	offset	0,0,1	m,world	
+extrude_repeat	number	Scale Offset	scale_offset	1	0,100,3	
+spin_elements	whole	Steps	steps	12	0,1000	
+spin_elements	toggle	Use Duplicates	dupli	0		
+spin_elements	degrees	Angle	angle_degrees	90	-360,360	
+spin_elements	toggle	Auto Merge	use_auto_merge	1		dupli!=true
+spin_elements	toggle	Flip Normals	use_normal_flip	0		dupli!=true
+spin_elements	vector	Center	center	0,0,0	m,world	
+spin_elements	vector	Axis	axis	0,0,0	,world	
+screw_elements	whole	Steps	steps	9	0,256	
+screw_elements	whole	Turns	turns	1	0,256	
+screw_elements	vector	Center	center	0,0,0	m,world	
+screw_elements	vector	Axis	axis	0,0,0	,world	
+hide_elements	toggle	Unselected	unselected	0		
+reveal_elements	toggle	Select	select	1		
+merge_by_distance	number	Merge Distance	threshold_metres	0.0001	0.000001,50,4	
+merge_by_distance	toggle	Centroid Merge	use_centroid	1		
+merge_by_distance	toggle	Unselected	use_unselected	0		
+merge_by_distance	toggle	Sharp Edges	use_sharp_edge_from_normals	0		
+make_instances_real	toggle	Parent	use_base_parent	0		
+make_instances_real	toggle	Keep Hierarchy	use_hierarchy	0		
+translate	vector	Move	value_metres	0,0,0	m	
+translate	choice	Orientation	orient_type	global	global=Global;local=Local;normal=Normal;gimbal=Gimbal;view=View;cursor=Cursor;parent=Parent	
+translate	toggle	Mirror Editing	mirror	0		
+translate	toggle	Proportional Editing	use_proportional_edit	0		
+translate	choice	Proportional Falloff	proportional_edit_falloff	smooth	smooth=Smooth;sphere=Sphere;root=Root;inverse_square=Inverse Square;sharp=Sharp;linear=Linear;constant=Constant;random=Random	use_proportional_edit=true
+translate	number	Proportional Size	proportional_size	1	0.000001,1000000000,3	use_proportional_edit=true
+translate	toggle	Connected	use_proportional_connected	0		use_proportional_edit=true
+translate	toggle	Projected (2D)	use_proportional_projected	0		use_proportional_edit=true
+duplicate_elements_and_move	vector	Move	value_metres	0,0,0	m	
+duplicate_elements_and_move	choice	Orientation	orient_type	global	global=Global;local=Local;normal=Normal;gimbal=Gimbal;view=View;cursor=Cursor;parent=Parent	
+duplicate_elements_and_move	toggle	Mirror Editing	mirror	0		
+duplicate_elements_and_move	toggle	Proportional Editing	use_proportional_edit	0		
+duplicate_elements_and_move	choice	Proportional Falloff	proportional_edit_falloff	smooth	smooth=Smooth;sphere=Sphere;root=Root;inverse_square=Inverse Square;sharp=Sharp;linear=Linear;constant=Constant;random=Random	use_proportional_edit=true
+duplicate_elements_and_move	number	Proportional Size	proportional_size	1	0.000001,1000000000,3	use_proportional_edit=true
+duplicate_elements_and_move	toggle	Connected	use_proportional_connected	0		use_proportional_edit=true
+duplicate_elements_and_move	toggle	Projected (2D)	use_proportional_projected	0		use_proportional_edit=true
+extend_vertices_and_move	vector	Move	value_metres	0,0,0	m	
+extend_vertices_and_move	choice	Orientation	orient_type	global	global=Global;local=Local;normal=Normal;gimbal=Gimbal;view=View;cursor=Cursor;parent=Parent	
+extend_vertices_and_move	toggle	Mirror Editing	mirror	0		
+extend_vertices_and_move	toggle	Proportional Editing	use_proportional_edit	0		
+extend_vertices_and_move	choice	Proportional Falloff	proportional_edit_falloff	smooth	smooth=Smooth;sphere=Sphere;root=Root;inverse_square=Inverse Square;sharp=Sharp;linear=Linear;constant=Constant;random=Random	use_proportional_edit=true
+extend_vertices_and_move	number	Proportional Size	proportional_size	1	0.000001,1000000000,3	use_proportional_edit=true
+extend_vertices_and_move	toggle	Connected	use_proportional_connected	0		use_proportional_edit=true
+extend_vertices_and_move	toggle	Projected (2D)	use_proportional_projected	0		use_proportional_edit=true
+duplicate_points_and_move	vector	Move	value_metres	0,0,0	m	
+duplicate_points_and_move	choice	Orientation	orient_type	global	global=Global;local=Local;normal=Normal;gimbal=Gimbal;view=View;cursor=Cursor;parent=Parent	
+duplicate_points_and_move	toggle	Mirror Editing	mirror	0		
+duplicate_points_and_move	toggle	Proportional Editing	use_proportional_edit	0		
+duplicate_points_and_move	choice	Proportional Falloff	proportional_edit_falloff	smooth	smooth=Smooth;sphere=Sphere;root=Root;inverse_square=Inverse Square;sharp=Sharp;linear=Linear;constant=Constant;random=Random	use_proportional_edit=true
+duplicate_points_and_move	number	Proportional Size	proportional_size	1	0.000001,1000000000,3	use_proportional_edit=true
+duplicate_points_and_move	toggle	Connected	use_proportional_connected	0		use_proportional_edit=true
+duplicate_points_and_move	toggle	Projected (2D)	use_proportional_projected	0		use_proportional_edit=true
+duplicate_curve_points_and_move	vector	Move	value_metres	0,0,0	m	
+duplicate_curve_points_and_move	choice	Orientation	orient_type	global	global=Global;local=Local;normal=Normal;gimbal=Gimbal;view=View;cursor=Cursor;parent=Parent	
+duplicate_curve_points_and_move	toggle	Mirror Editing	mirror	0		
+duplicate_curve_points_and_move	toggle	Proportional Editing	use_proportional_edit	0		
+duplicate_curve_points_and_move	choice	Proportional Falloff	proportional_edit_falloff	smooth	smooth=Smooth;sphere=Sphere;root=Root;inverse_square=Inverse Square;sharp=Sharp;linear=Linear;constant=Constant;random=Random	use_proportional_edit=true
+duplicate_curve_points_and_move	number	Proportional Size	proportional_size	1	0.000001,1000000000,3	use_proportional_edit=true
+duplicate_curve_points_and_move	toggle	Connected	use_proportional_connected	0		use_proportional_edit=true
+duplicate_curve_points_and_move	toggle	Projected (2D)	use_proportional_projected	0		use_proportional_edit=true
+extrude_curve_points_and_move	vector	Move	value_metres	0,0,0	m	
+extrude_curve_points_and_move	choice	Orientation	orient_type	global	global=Global;local=Local;normal=Normal;gimbal=Gimbal;view=View;cursor=Cursor;parent=Parent	
+extrude_curve_points_and_move	toggle	Mirror Editing	mirror	0		
+extrude_curve_points_and_move	toggle	Proportional Editing	use_proportional_edit	0		
+extrude_curve_points_and_move	choice	Proportional Falloff	proportional_edit_falloff	smooth	smooth=Smooth;sphere=Sphere;root=Root;inverse_square=Inverse Square;sharp=Sharp;linear=Linear;constant=Constant;random=Random	use_proportional_edit=true
+extrude_curve_points_and_move	number	Proportional Size	proportional_size	1	0.000001,1000000000,3	use_proportional_edit=true
+extrude_curve_points_and_move	toggle	Connected	use_proportional_connected	0		use_proportional_edit=true
+extrude_curve_points_and_move	toggle	Projected (2D)	use_proportional_projected	0		use_proportional_edit=true
+duplicate_objects	toggle	Linked	linked	0		
+duplicate_objects	vector	Move	value_metres	0,0,0	m	
+duplicate_objects	choice	Orientation	orient_type	global	global=Global;local=Local;normal=Normal;gimbal=Gimbal;view=View;cursor=Cursor;parent=Parent	
+duplicate_objects	toggle	Mirror Editing	mirror	0		
+duplicate_objects	toggle	Proportional Editing	use_proportional_edit	0		
+duplicate_objects	choice	Proportional Falloff	proportional_edit_falloff	smooth	smooth=Smooth;sphere=Sphere;root=Root;inverse_square=Inverse Square;sharp=Sharp;linear=Linear;constant=Constant;random=Random	use_proportional_edit=true
+duplicate_objects	number	Proportional Size	proportional_size	1	0.000001,1000000000,3	use_proportional_edit=true
+duplicate_objects	toggle	Connected	use_proportional_connected	0		use_proportional_edit=true
+duplicate_objects	toggle	Projected (2D)	use_proportional_projected	0		use_proportional_edit=true
+rotate	degrees	Angle	angle_degrees	0	-360,360	
+rotate	choice	Axis	orient_axis	z	x=X;y=Y;z=Z	
+rotate	choice	Orientation	orient_type	global	global=Global;local=Local;normal=Normal;gimbal=Gimbal;view=View;cursor=Cursor;parent=Parent	
+rotate	toggle	Mirror Editing	mirror	0		
+rotate	toggle	Proportional Editing	use_proportional_edit	0		
+rotate	choice	Proportional Falloff	proportional_edit_falloff	smooth	smooth=Smooth;sphere=Sphere;root=Root;inverse_square=Inverse Square;sharp=Sharp;linear=Linear;constant=Constant;random=Random	use_proportional_edit=true
+rotate	number	Proportional Size	proportional_size	1	0.000001,1000000000,3	use_proportional_edit=true
+rotate	toggle	Connected	use_proportional_connected	0		use_proportional_edit=true
+rotate	toggle	Projected (2D)	use_proportional_projected	0		use_proportional_edit=true
+resize	vector	Scale	value	1,1,1		
+resize	choice	Orientation	orient_type	global	global=Global;local=Local;normal=Normal;gimbal=Gimbal;view=View;cursor=Cursor;parent=Parent	
+resize	toggle	Mirror Editing	mirror	0		
+resize	toggle	Proportional Editing	use_proportional_edit	0		
+resize	choice	Proportional Falloff	proportional_edit_falloff	smooth	smooth=Smooth;sphere=Sphere;root=Root;inverse_square=Inverse Square;sharp=Sharp;linear=Linear;constant=Constant;random=Random	use_proportional_edit=true
+resize	number	Proportional Size	proportional_size	1	0.000001,1000000000,3	use_proportional_edit=true
+resize	toggle	Connected	use_proportional_connected	0		use_proportional_edit=true
+resize	toggle	Projected (2D)	use_proportional_projected	0		use_proportional_edit=true
+skin_resize	vector	Scale	value	1,1,1		
+skin_resize	choice	Orientation	orient_type	global	global=Global;local=Local;normal=Normal;gimbal=Gimbal;view=View;cursor=Cursor;parent=Parent	
+skin_resize	toggle	Mirror Editing	mirror	0		
+skin_resize	toggle	Proportional Editing	use_proportional_edit	0		
+skin_resize	choice	Proportional Falloff	proportional_edit_falloff	smooth	smooth=Smooth;sphere=Sphere;root=Root;inverse_square=Inverse Square;sharp=Sharp;linear=Linear;constant=Constant;random=Random	use_proportional_edit=true
+skin_resize	number	Proportional Size	proportional_size	1	0.000001,1000000000,3	use_proportional_edit=true
+skin_resize	toggle	Connected	use_proportional_connected	0		use_proportional_edit=true
+skin_resize	toggle	Projected (2D)	use_proportional_projected	0		use_proportional_edit=true
+mirror	choice	Orientation	orient_type	global	global=Global;local=Local;normal=Normal;gimbal=Gimbal;view=View;cursor=Cursor;parent=Parent	
+mirror	axes	Constraint Axis	constraint_axis	0,0,0		
+extrude_and_move	toggle	Flip Normals	use_normal_flip	0		kind!=vertices
+extrude_and_move	toggle	Dissolve Orthogonal Edges	use_dissolve_ortho_edges	0		kind!=vertices|edges
+extrude_and_move	vector	Move	value_metres	0,0,0	m	
+extrude_and_move	choice	Orientation	orient_type	global	global=Global;local=Local;normal=Normal;gimbal=Gimbal;view=View;cursor=Cursor;parent=Parent	
+extrude_and_move	toggle	Mirror Editing	mirror	0		
+extrude_and_move	toggle	Proportional Editing	use_proportional_edit	0		
+extrude_and_move	choice	Proportional Falloff	proportional_edit_falloff	smooth	smooth=Smooth;sphere=Sphere;root=Root;inverse_square=Inverse Square;sharp=Sharp;linear=Linear;constant=Constant;random=Random	use_proportional_edit=true
+extrude_and_move	number	Proportional Size	proportional_size	1	0.000001,1000000000,3	use_proportional_edit=true
+extrude_and_move	toggle	Connected	use_proportional_connected	0		use_proportional_edit=true
+extrude_and_move	toggle	Projected (2D)	use_proportional_projected	0		use_proportional_edit=true
+extrude_and_shrink_fatten	toggle	Flip Normals	use_normal_flip	0		kind!=faces
+extrude_and_shrink_fatten	toggle	Dissolve Orthogonal Edges	use_dissolve_ortho_edges	0		kind!=faces
+extrude_and_shrink_fatten	number	Offset	value	0	-1000000000,1000000000,4	
+extrude_and_shrink_fatten	toggle	Offset Even	use_even_offset	0		kind!=faces
+extrude_and_shrink_fatten	toggle	Mirror Editing	mirror	0		
+extrude_and_shrink_fatten	toggle	Proportional Editing	use_proportional_edit	0		
+extrude_and_shrink_fatten	choice	Proportional Falloff	proportional_edit_falloff	smooth	smooth=Smooth;sphere=Sphere;root=Root;inverse_square=Inverse Square;sharp=Sharp;linear=Linear;constant=Constant;random=Random	use_proportional_edit=true
+extrude_and_shrink_fatten	number	Proportional Size	proportional_size	1	0.000001,1000000000,3	use_proportional_edit=true
+extrude_and_shrink_fatten	toggle	Connected	use_proportional_connected	0		use_proportional_edit=true
+extrude_and_shrink_fatten	toggle	Projected (2D)	use_proportional_projected	0		use_proportional_edit=true
+shrink_fatten	number	Offset	value	0	-1000000000,1000000000,4	
+shrink_fatten	toggle	Offset Even	use_even_offset	0		
+shrink_fatten	toggle	Mirror Editing	mirror	0		
+shrink_fatten	toggle	Proportional Editing	use_proportional_edit	0		
+shrink_fatten	choice	Proportional Falloff	proportional_edit_falloff	smooth	smooth=Smooth;sphere=Sphere;root=Root;inverse_square=Inverse Square;sharp=Sharp;linear=Linear;constant=Constant;random=Random	use_proportional_edit=true
+shrink_fatten	number	Proportional Size	proportional_size	1	0.000001,1000000000,3	use_proportional_edit=true
+shrink_fatten	toggle	Connected	use_proportional_connected	0		use_proportional_edit=true
+shrink_fatten	toggle	Projected (2D)	use_proportional_projected	0		use_proportional_edit=true
+to_sphere	number	Factor	value	0	0,1,3	
+to_sphere	toggle	Mirror Editing	mirror	0		
+to_sphere	toggle	Proportional Editing	use_proportional_edit	0		
+to_sphere	choice	Proportional Falloff	proportional_edit_falloff	smooth	smooth=Smooth;sphere=Sphere;root=Root;inverse_square=Inverse Square;sharp=Sharp;linear=Linear;constant=Constant;random=Random	use_proportional_edit=true
+to_sphere	number	Proportional Size	proportional_size	1	0.000001,1000000000,3	use_proportional_edit=true
+to_sphere	toggle	Connected	use_proportional_connected	0		use_proportional_edit=true
+to_sphere	toggle	Projected (2D)	use_proportional_projected	0		use_proportional_edit=true
+shear	degrees	Angle	angle_degrees	0	-360,360	
+shear	choice	Axis	orient_axis	z	x=X;y=Y;z=Z	
+shear	choice	Axis Ortho	orient_axis_ortho	x	x=X;y=Y;z=Z	
+shear	choice	Orientation	orient_type	global	global=Global;local=Local;normal=Normal;gimbal=Gimbal;view=View;cursor=Cursor;parent=Parent	
+shear	toggle	Mirror Editing	mirror	0		
+shear	toggle	Proportional Editing	use_proportional_edit	0		
+shear	choice	Proportional Falloff	proportional_edit_falloff	smooth	smooth=Smooth;sphere=Sphere;root=Root;inverse_square=Inverse Square;sharp=Sharp;linear=Linear;constant=Constant;random=Random	use_proportional_edit=true
+shear	number	Proportional Size	proportional_size	1	0.000001,1000000000,3	use_proportional_edit=true
+shear	toggle	Connected	use_proportional_connected	0		use_proportional_edit=true
+shear	toggle	Projected (2D)	use_proportional_projected	0		use_proportional_edit=true
+tilt	degrees	Angle	angle_degrees	0	-360,360	
+tilt	toggle	Proportional Editing	use_proportional_edit	0		
+tilt	choice	Proportional Falloff	proportional_edit_falloff	smooth	smooth=Smooth;sphere=Sphere;root=Root;inverse_square=Inverse Square;sharp=Sharp;linear=Linear;constant=Constant;random=Random	use_proportional_edit=true
+tilt	number	Proportional Size	proportional_size	1	0.000001,1000000000,3	use_proportional_edit=true
+tilt	toggle	Connected	use_proportional_connected	0		use_proportional_edit=true
+tilt	toggle	Projected (2D)	use_proportional_projected	0		use_proportional_edit=true
+curve_shrink_fatten	number	Value	value	1	-1000000000,1000000000,3	
+curve_shrink_fatten	toggle	Proportional Editing	use_proportional_edit	0		
+curve_shrink_fatten	choice	Proportional Falloff	proportional_edit_falloff	smooth	smooth=Smooth;sphere=Sphere;root=Root;inverse_square=Inverse Square;sharp=Sharp;linear=Linear;constant=Constant;random=Random	use_proportional_edit=true
+curve_shrink_fatten	number	Proportional Size	proportional_size	1	0.000001,1000000000,3	use_proportional_edit=true
+curve_shrink_fatten	toggle	Connected	use_proportional_connected	0		use_proportional_edit=true
+curve_shrink_fatten	toggle	Projected (2D)	use_proportional_projected	0		use_proportional_edit=true
+push_pull	number	Distance	value	0	-1000000000,1000000000,3	
+push_pull	toggle	Mirror Editing	mirror	0		
+push_pull	toggle	Proportional Editing	use_proportional_edit	0		
+push_pull	choice	Proportional Falloff	proportional_edit_falloff	smooth	smooth=Smooth;sphere=Sphere;root=Root;inverse_square=Inverse Square;sharp=Sharp;linear=Linear;constant=Constant;random=Random	use_proportional_edit=true
+push_pull	number	Proportional Size	proportional_size	1	0.000001,1000000000,3	use_proportional_edit=true
+push_pull	toggle	Connected	use_proportional_connected	0		use_proportional_edit=true
+push_pull	toggle	Projected (2D)	use_proportional_projected	0		use_proportional_edit=true
+trackball	vector	Angle	angle_degrees	0,0	°,2	
+trackball	toggle	Mirror Editing	mirror	0		
+trackball	toggle	Proportional Editing	use_proportional_edit	0		
+trackball	choice	Proportional Falloff	proportional_edit_falloff	smooth	smooth=Smooth;sphere=Sphere;root=Root;inverse_square=Inverse Square;sharp=Sharp;linear=Linear;constant=Constant;random=Random	use_proportional_edit=true
+trackball	number	Proportional Size	proportional_size	1	0.000001,1000000000,3	use_proportional_edit=true
+trackball	toggle	Connected	use_proportional_connected	0		use_proportional_edit=true
+trackball	toggle	Projected (2D)	use_proportional_projected	0		use_proportional_edit=true
+select_random	number	Ratio	ratio	0.5	0,1,3	
+select_random	whole	Random Seed	seed	0	0,2147483647	
+select_random	choice	Action	@action	select	select=Select;deselect=Deselect	
+select_random_elements	number	Ratio	ratio	0.5	0,1,3	
+select_random_elements	whole	Random Seed	seed	0	0,2147483647	
+select_random_elements	choice	Action	@action	select	select=Select;deselect=Deselect	
+clear_parent	choice	Type	type	clear	clear=Clear Parent;clear_keep_transform=Clear and Keep Transformation;clear_inverse=Clear Parent Inverse	
+make_parent	toggle	Keep Transform	keep_transform	0		
+set_origin	choice	Type	type	origin_to_geometry	geometry_to_origin=Geometry to Origin;origin_to_geometry=Origin to Geometry;origin_to_cursor=Origin to 3D Cursor;origin_to_center_of_mass_surface=Origin to Center of Mass (Surface);origin_to_center_of_mass_volume=Origin to Center of Mass (Volume)	
+set_origin	choice	Center	center	median	median=Median Center;bounds=Bounds Center	
+apply_transform	toggle	Location	location	1		
+apply_transform	toggle	Rotation	rotation	1		
+apply_transform	toggle	Scale	scale	1		
+apply_transform	toggle	Apply Properties	properties	1		
+apply_transform	toggle	Corrective Flip Normals	corrective_flip_normals	1		
+paste_objects	toggle	Select	select	1		
+paste_objects	toggle	Active Collection	active_collection	1		
+randomize_transform	whole	Random Seed	random_seed	0	0,10000	
+randomize_transform	toggle	Transform Delta	use_delta	0		
+randomize_transform	toggle	Randomize Location	use_loc	1		
+randomize_transform	vector	Location	loc	0,0,0	m	
+randomize_transform	toggle	Randomize Rotation	use_rot	1		
+randomize_transform	vector	Rotation	rot_degrees	0,0,0	°	
+randomize_transform	toggle	Randomize Scale	use_scale	1		
+randomize_transform	toggle	Scale Even	scale_even	0		
+randomize_transform	vector	Scale	scale	1,1,1		
+align_objects	toggle	High Quality	bb_quality	1		
+align_objects	choice	Align Mode	align_mode	centers	centers=Centers;negative_sides=Negative Sides;positive_sides=Positive Sides	
+align_objects	choice	Relative To	relative_to	active	active=Active;scene_origin=Scene Origin;cursor=3D Cursor;selection=Selection	
+align_objects	axes	Align	align_axis	0,0,0		
+circularize	number	Factor	factor	1	0,1,3	
+circularize	choice	Method	fit_method	least_square	least_square=Best Fit;contract=Interior Fit	
+circularize	degrees	Rotation	angle_degrees	0	-360,360	
+circularize	toggle	Use Custom Radius	use_custom_radius	0		
+circularize	number	Radius	custom_radius	1	0,1000000000,4	~use_custom_radius=true
+circularize	toggle	Space Evenly	regular	1		
+circularize	number	Flatten	flatten	1	0,1,3	
+circularize	axes	Lock	lock	0,0,0		
+flatten	number	Factor	factor	1	0,1,3	
+flatten	choice	Method	method	best_fit	best_fit=Best Fit;normal=Normal;view=View	
+flatten	axes	Lock	lock	0,0,0		
+space_edge_loops_evenly	number	Factor	factor	1	0,1,3	
+space_edge_loops_evenly	choice	Interpolation	interpolation	cubic	cubic=Cubic;linear=Linear	
+space_edge_loops_evenly	axes	Lock	lock	0,0,0		
+convert_objects	choice	Target	target	mesh	mesh=Mesh;curve=Curve;curves=Curves;point_cloud=Point Cloud	
+convert_objects	toggle	Keep Original	keep_original	0		
+select_linked	toggle	Extend	extend	0		
+select_linked	note	Type	@type_note		Object Data	
+select_by_type	toggle	Extend	extend	0		
+select_by_type	choice	Type	kind	mesh	mesh=Mesh;empty=Empty;light=Light;camera=Camera;curve=Curve;surface=Surface;point_cloud=Point Cloud;lattice=Lattice;metaball=Metaball;text=Text;hair_curves=Hair Curves;volume=Volume;armature=Armature;light_probe=Light Probe	
+select_grouped	toggle	Extend	extend	0		
+select_grouped	choice	Type	kind	children_recursive	children_recursive=Children Recursive;children=Children;parent=Parent;siblings=Siblings;type=Type;collection=Collection;hook=Hook;pass=Pass;color=Color;light_type=Light Type	
+add_attribute	text	Name	name	Attribute		
+add_attribute	choice	Domain	domain	point	point=Point;edge=Edge;face=Face;corner=Face Corner	
+add_attribute	choice	Data Type	data_type	float	float=Float;int=Integer;bool=Boolean;float3=Vector;color=Color;quaternion=Quaternion;float4x4=4x4 Matrix;string=String;int8=8-Bit Integer;short2=2D 16-Bit Integer Vector;int2=2D Integer Vector;float2=2D Vector;float4=4D Vector;byte_color=Byte Color	
+convert_attribute	choice	Mode	mode	generic	generic=Generic;vertex_group=Vertex Group	
+convert_attribute	choice	Domain	domain	point	point=Point;edge=Edge;face=Face;corner=Face Corner	
+convert_attribute	choice	Data Type	data_type	float	float=Float;int=Integer;bool=Boolean;float3=Vector;color=Color;quaternion=Quaternion;float4x4=4x4 Matrix;string=String;int8=8-Bit Integer;short2=2D 16-Bit Integer Vector;int2=2D Integer Vector;float2=2D Vector;float4=4D Vector;byte_color=Byte Color	
+select_shortest_path	choice	Edge Tag	edge_mode	select	select=Select;seam=Tag Seam;sharp=Tag Sharp;crease=Tag Crease;bevel=Tag Bevel;freestyle=Tag Freestyle Edge Mark	@select_edge=true
+select_shortest_path	toggle	Face Stepping	use_face_step	0		
+select_shortest_path	toggle	Topology Distance	use_topology_distance	0		
+select_shortest_path	toggle	Fill Region	use_fill	0		
+select_shortest_path	whole	Deselected	skip	0	0,100	
+select_shortest_path	whole	Selected	nth	1	1,100	
+select_shortest_path	whole	Offset	offset	0	-100,100	
+dissolve_selection	toggle	Dissolve Vertices	use_verts	1		
+dissolve_selection	degrees	Angle Threshold	angle_threshold_degrees	180	0,180	@select_mode=edge
+dissolve_selection	toggle	Preserve Quads	use_preserve_quads	1		@select_mode=edge
+dissolve_selection	toggle	Face Split	use_face_split	0		
+dissolve_selection	toggle	Tear Boundary	use_boundary_tear	0		
+sort_elements	choice	Type	type	view_z_axis	view_z_axis=View Z Axis;view_x_axis=View X Axis;cursor_distance=Cursor Distance;material=Material;selected=Selected;randomize=Randomize;reverse=Reverse	
+sort_elements	flags	Elements	elements	vertices	vertices=Vertices;edges=Edges;faces=Faces	
+sort_elements	toggle	Reverse	reverse	0		type!=randomize|reverse
+sort_elements	whole	Seed	seed	0	0,2147483647	type=randomize
+select_similar	listed	Type	type	vertex_normal	vertex_normal=Normal	
+select_similar	choice	Compare	compare	equal	equal=Equal;greater=Greater;less=Less	type!=vertex_groups
+select_similar	number	Threshold	threshold	0.01	0,100000,5	type=vertex_normal|edge_bevel|edge_crease|edge_direction|edge_length|edge_face_angle|face_area|face_perimeter|face_normal|face_coplanar
+bevel_elements	choice	Affect	affect	edges	edges=Edges;vertices=Vertices	
+bevel_elements	choice	Width Type	offset_type	offset	offset=Offset;width=Width;depth=Depth;percent=Percent;absolute=Absolute	
+bevel_elements	number	Width Percent	offset_pct	0	0,100,3	offset_type=percent
+bevel_elements	number	Width	offset	0	0,1000000000,4	offset_type!=percent
+bevel_elements	whole	Segments	segments	1	1,1000	
+bevel_elements	number	Profile Shape;profile_type=custom;Miter Profile Shape	profile	0.5	0,1,3	
+bevel_elements	whole	Material Index	material	-1	-1,32766	
+bevel_elements	toggle	Harden Normals	harden_normals	0		
+bevel_elements	toggle	Clamp Overlap	clamp_overlap	0		
+bevel_elements	toggle	Loop Slide	loop_slide	1		
+bevel_elements	toggle	Mark Seams	mark_seam	0		~affect!=vertices
+bevel_elements	toggle	Mark Sharp	mark_sharp	0		~affect!=vertices
+bevel_elements	choice	Miter Outer	miter_outer	sharp	sharp=Sharp;patch=Patch;arc=Arc	~affect!=vertices
+bevel_elements	choice	Inner	miter_inner	sharp	sharp=Sharp;arc=Arc	~affect!=vertices
+bevel_elements	number	Spread	spread	0.1	0,1000000,3	miter_inner=arc
+bevel_elements	choice	Intersection Type	vmesh_method	adj	adj=Grid Fill;cutoff=Cutoff	~affect!=vertices
+bevel_elements	choice	Face Strength	face_strength_mode	none	none=None;new=New;affected=Affected;all=All	
+bevel_elements	choice	Profile Type	profile_type	superellipse	superellipse=Superellipse;custom=Custom	
+merge_vertices	listed	Type	kind	center	center=At Center;cursor=At Cursor;collapse=Collapse	
+merge_vertices	toggle	UVs	uvs	0		
+data_transfer	toggle	Freeze Operator	use_freeze	0		
+data_transfer	choice	Data Type	data_type	VGROUP_WEIGHTS	VGROUP_WEIGHTS=Vertex Group(s);BEVEL_WEIGHT_VERT=Bevel Weight;COLOR_VERTEX=Colors;SHARP_EDGE=Sharp;SEAM=UV Seam;CREASE=Subdivision Crease;BEVEL_WEIGHT_EDGE=Bevel Weight;FREESTYLE_EDGE=Freestyle Mark;CUSTOM_NORMAL=Custom Normals;COLOR_CORNER=Colors;UV=UVs;SMOOTH=Smooth;FREESTYLE_FACE=Freestyle Mark	
+data_transfer	toggle	Create Data	use_create	1		
+data_transfer	choice	Vertex Mapping	vert_mapping	NEAREST	TOPOLOGY=Topology;NEAREST=Nearest Vertex;EDGE_NEAREST=Nearest Edge Vertex;EDGEINTERP_NEAREST=Nearest Edge Interpolated;POLY_NEAREST=Nearest Face Vertex;POLYINTERP_NEAREST=Nearest Face Interpolated;POLYINTERP_VNORPROJ=Projected Face Interpolated	data_type=VGROUP_WEIGHTS|BEVEL_WEIGHT_VERT|COLOR_VERTEX
+data_transfer	choice	Edge Mapping	edge_mapping	NEAREST	TOPOLOGY=Topology;VERT_NEAREST=Nearest Vertices;NEAREST=Nearest Edge;POLY_NEAREST=Nearest Face Edge;EDGEINTERP_VNORPROJ=Projected Edge Interpolated	data_type=SHARP_EDGE|SEAM|CREASE|BEVEL_WEIGHT_EDGE|FREESTYLE_EDGE
+data_transfer	choice	Face Corner Mapping	loop_mapping	NEAREST_POLYNOR	TOPOLOGY=Topology;NEAREST_NORMAL=Nearest Corner and Best Matching Normal;NEAREST_POLYNOR=Nearest Corner and Best Matching Face Normal;NEAREST_POLY=Nearest Corner of Nearest Face;POLYINTERP_NEAREST=Nearest Face Interpolated;POLYINTERP_LNORPROJ=Projected Face Interpolated	data_type=CUSTOM_NORMAL|COLOR_CORNER|UV
+data_transfer	choice	Face Mapping	poly_mapping	NEAREST	TOPOLOGY=Topology;NEAREST=Nearest Face;NORMAL=Best Normal-Matching;POLYINTERP_PNORPROJ=Projected Face Interpolated	data_type=SMOOTH|FREESTYLE_FACE
+data_transfer	toggle	Auto Transform	use_auto_transform	0		
+data_transfer	toggle	Object Transform	use_object_transform	1		use_auto_transform!=true
+data_transfer	toggle	Only Neighbor Geometry	use_max_distance	0		
+data_transfer	number	Max Distance	max_distance	1	0,1000000000,3	use_max_distance=true
+data_transfer	number	Ray Radius	ray_radius	0	0,1000000000,3	
+data_transfer	number	Islands Precision	islands_precision	0.1	0,10,3	data_type=CUSTOM_NORMAL|COLOR_CORNER|UV
+data_transfer	listed	Source Layers Selection;use_reverse_transfer=true;Destination Layers Matching	layers_select_src	ACTIVE	ACTIVE=Active Layer;ALL=All Layers	data_type=VGROUP_WEIGHTS|COLOR_VERTEX|COLOR_CORNER|UV
+data_transfer	listed	Destination Layers Matching;use_reverse_transfer=true;Source Layers Selection	layers_select_dst	ACTIVE	ACTIVE=Active Layer;NAME=By Name;INDEX=By Order	data_type=VGROUP_WEIGHTS|COLOR_VERTEX|COLOR_CORNER|UV
+data_transfer	listed	Mix Mode	mix_mode	REPLACE	REPLACE=Replace	
+data_transfer	number	Mix Factor	mix_factor	1	0,1,3	
+datalayout_transfer	choice	Data Type	data_type	VGROUP_WEIGHTS	VGROUP_WEIGHTS=Vertex Group(s);BEVEL_WEIGHT_VERT=Bevel Weight;COLOR_VERTEX=Colors;SHARP_EDGE=Sharp;SEAM=UV Seam;CREASE=Subdivision Crease;BEVEL_WEIGHT_EDGE=Bevel Weight;FREESTYLE_EDGE=Freestyle Mark;CUSTOM_NORMAL=Custom Normals;COLOR_CORNER=Colors;UV=UVs;SMOOTH=Smooth;FREESTYLE_FACE=Freestyle Mark	
+datalayout_transfer	toggle	Exact Match	use_delete	0		
+datalayout_transfer	listed	Source Layers Selection;use_reverse_transfer=true;Destination Layers Matching	layers_select_src	ACTIVE	ACTIVE=Active Layer;ALL=All Layers	data_type=VGROUP_WEIGHTS|COLOR_VERTEX|COLOR_CORNER|UV
+datalayout_transfer	listed	Destination Layers Matching;use_reverse_transfer=true;Source Layers Selection	layers_select_dst	ACTIVE	ACTIVE=Active Layer;NAME=By Name;INDEX=By Order	data_type=VGROUP_WEIGHTS|COLOR_VERTEX|COLOR_CORNER|UV
+edit_curve_points	choice	Direction	edit.direction	cyclic_u	cyclic_u=Cyclic U;cyclic_v=Cyclic V	edit.edit=toggle_cyclic
+edit_curve_points	listed	Type	edit.type	automatic	automatic=Automatic	edit.edit=set_handle_type|set_spline_type|delete
+edit_curve_points	toggle	Unselected	edit.unselected	0		edit.edit=hide
+edit_curve_points	toggle	Select	edit.select	1		edit.edit=reveal
+edit_curve_points	number	Radius	edit.radius	1	0,1000000000,3	edit.edit=set_radius
+edit_curve_points	number	Weight	edit.weight	1	0,1,3	edit.edit=set_weight
+edit_curve_points	toggle	Length	edit.calc_length	0		edit.edit=recalculate_handles
+edit_curve_points	whole	Number of Cuts	edit.number_cuts	1	1,1000	edit.edit=subdivide
+edit_curve_points	toggle	Handles	edit.use_handles	0		edit.edit=set_spline_type
+edit_curve_points	vector	Center	edit.center	0,0,0	m,world	edit.edit=spin
+edit_curve_points	vector	Axis	edit.axis	0,0,0	,world	edit.edit=spin
+edit_curve_points	number	Ratio	edit.ratio	1	0,1,3	edit.edit=decimate
+add_collection_instance	listed	Collection	collection			
+add_collection_instance	choice	Align	align	world	world=World;view=View;cursor=3D Cursor	
+add_collection_instance	vector	Location	location_metres	0,0,0	m,world	
+add_collection_instance	vector	Rotation	reference_euler_radians	0,0,0	°,radians	
+create_orientation	text	Name	name			
+create_orientation	toggle	Use View	@use_view	0		
+create_orientation	toggle	Use After Creation	use	0		
+create_orientation	toggle	Overwrite Previous	overwrite	0		
+uv_unwrap	choice	Method	method	conformal	angle_based=Angle Based;conformal=Conformal;minimum_stretch=Minimum Stretch	
+uv_unwrap	whole	Iterations	iterations	10	0,10000	method=minimum_stretch
+uv_unwrap	toggle	No Flip	no_flip	0		method=minimum_stretch
+uv_unwrap	toggle	Importance Weights	use_weights	0		method=minimum_stretch
+uv_unwrap	text	Weight Group	weight_group	uv_importance		method=minimum_stretch&use_weights=true
+uv_unwrap	number	Weight Factor	weight_factor	1	-10000,10000,3	method=minimum_stretch&use_weights=true
+uv_unwrap	toggle	Fill Holes	fill_holes	0		method!=minimum_stretch
+uv_unwrap	toggle	Use Subdivision Surface	use_subsurf_data	0		
+uv_unwrap	toggle	Original Bounds	use_original_bounds	0		
+uv_unwrap	toggle	Correct Aspect	correct_aspect	1		~use_original_bounds!=true
+uv_unwrap	choice	Margin Method	margin_method	scaled	scaled=Scaled;add=Add;fraction=Fraction	~use_original_bounds!=true
+uv_unwrap	number	Margin	margin	0.001	0,1,3	~use_original_bounds!=true
+uv_smart_project	degrees	Angle Limit	angle_limit@degrees	66	0,89	
+uv_smart_project	choice	Margin Method	margin_method	scaled	scaled=Scaled;add=Add;fraction=Fraction	
+uv_smart_project	choice	Rotation Method	rotate_method	axis_aligned_y	any=Any;cardinal=Cardinal;axis_aligned=Axis-aligned;axis_aligned_x=Axis-aligned (Horizontal);axis_aligned_y=Axis-aligned (Vertical)	
+uv_smart_project	number	Island Margin	island_margin	0	0,1,3	
+uv_smart_project	number	Area Weight	area_weight	0	0,1,3	
+uv_smart_project	toggle	Correct Aspect	correct_aspect	1		
+uv_smart_project	toggle	Scale to Bounds	scale_to_bounds	0		
+uv_cube_project	number	Cube Size	cube_size	1	0,1000000000,3	
+uv_cube_project	toggle	Correct Aspect	correct_aspect	1		
+uv_cube_project	toggle	Clip to Bounds	clip_to_bounds	0		
+uv_cube_project	toggle	Scale to Bounds	scale_to_bounds	0		
+uv_cylinder_project	choice	Direction	direction	view_on_equator	view_on_equator=View on Equator;view_on_poles=View on Poles;align_to_object=Align to Object	
+uv_cylinder_project	choice	Align	align	polar_zx	polar_zx=Polar ZX;polar_zy=Polar ZY	
+uv_cylinder_project	choice	Pole	pole	pinch	pinch=Pinch;fan=Fan	
+uv_cylinder_project	toggle	Preserve Seams	seam	0		
+uv_cylinder_project	number	Radius	radius	1	0,1000000000,3	
+uv_cylinder_project	toggle	Correct Aspect	correct_aspect	1		
+uv_cylinder_project	toggle	Clip to Bounds	clip_to_bounds	0		
+uv_cylinder_project	toggle	Scale to Bounds	scale_to_bounds	0		
+uv_sphere_project	choice	Direction	direction	view_on_equator	view_on_equator=View on Equator;view_on_poles=View on Poles;align_to_object=Align to Object	
+uv_sphere_project	choice	Align	align	polar_zx	polar_zx=Polar ZX;polar_zy=Polar ZY	
+uv_sphere_project	choice	Pole	pole	pinch	pinch=Pinch;fan=Fan	
+uv_sphere_project	toggle	Preserve Seams	seam	0		
+uv_sphere_project	toggle	Correct Aspect	correct_aspect	1		
+uv_sphere_project	toggle	Clip to Bounds	clip_to_bounds	0		
+uv_sphere_project	toggle	Scale to Bounds	scale_to_bounds	0		
+uv_project_from_view	toggle	Orthographic	orthographic	0		
+uv_project_from_view	toggle	Correct Aspect	correct_aspect	1		
+uv_project_from_view	toggle	Clip to Bounds	clip_to_bounds	0		
+uv_project_from_view	toggle	Scale to Bounds	scale_to_bounds	0		
+add_empty	choice	Type	display	plain_axes	plain_axes=Plain Axes;arrows=Arrows;single_arrow=Single Arrow;circle=Circle;cube=Cube;sphere=Sphere;cone=Cone;image=Image	
+add_empty	number	Radius	radius_metres	1	0,1000000000,3	
+add_empty	choice	Align	align	world	world=World;view=View;cursor=3D Cursor	
+add_empty	vector	Location	location_metres	0,0,0	m,world	
+add_empty	vector	Rotation	reference_euler_radians	0,0,0	°,radians	
+add_camera	vector	Location	location_metres	0,0,0	m,world	
+add_camera	vector	Rotation	reference_euler_radians	0,0,0	°,radians	
+add_light	choice	Type	light	point	point=Point;sun=Sun;spot=Spot;area=Area	
+add_light	number	Radius	radius_metres	1	0,1000000000,3	
+add_light	choice	Align	align	world	world=World;view=View;cursor=3D Cursor	
+add_light	vector	Location	location_metres	0,0,0	m,world	
+add_light	vector	Rotation	reference_euler_radians	0,0,0	°,radians	
+add_light_probe	choice	Type	probe	SPHERE	SPHERE=Sphere;PLANE=Plane;VOLUME=Volume	
+add_light_probe	number	Radius	radius_metres	1	0,1000000000,3	
+add_light_probe	choice	Align	align	world	world=World;view=View;cursor=3D Cursor	
+add_light_probe	vector	Location	location_metres	0,0,0	m,world	
+add_light_probe	vector	Rotation	reference_euler_radians	0,0,0	°,radians	
+add_curve_primitive	number	Radius	radius_metres	1	0,1000000000,3	
+add_curve_primitive	choice	Align	align	world	world=World;view=View;cursor=3D Cursor	
+add_curve_primitive	vector	Location	location_metres	0,0,0	m,world	
+add_curve_primitive	vector	Rotation	reference_euler_radians	0,0,0	°,radians	
+add_armature	number	Radius	radius_metres	1	0,1000000000,3	
+add_armature	choice	Align	align	world	world=World;view=View;cursor=3D Cursor	
+add_armature	vector	Location	location_metres	0,0,0	m,world	
+add_armature	vector	Rotation	reference_euler_radians	0,0,0	°,radians	
+add_lattice	number	Radius	radius_metres	1	0,1000000000,3	
+add_lattice	choice	Align	align	world	world=World;view=View;cursor=3D Cursor	
+add_lattice	vector	Location	location_metres	0,0,0	m,world	
+add_lattice	vector	Rotation	reference_euler_radians	0,0,0	°,radians	
+add_plane	number	Size	size_metres	2	0,1000000000,3	
+add_plane	toggle	Generate UVs	generate_uvs	1		
+add_plane	choice	Align	align	world	world=World;view=View;cursor=3D Cursor	
+add_plane	vector	Location	location_metres	0,0,0	m,world	
+add_plane	vector	Rotation	reference_euler_radians	0,0,0	°,radians	
+add_cube	number	Size	size_metres	2	0,1000000000,3	
+add_cube	toggle	Generate UVs	generate_uvs	1		
+add_cube	choice	Align	align	world	world=World;view=View;cursor=3D Cursor	
+add_cube	vector	Location	location_metres	0,0,0	m,world	
+add_cube	vector	Rotation	reference_euler_radians	0,0,0	°,radians	
+add_monkey	number	Size	size_metres	2	0,1000000000,3	
+add_monkey	toggle	Generate UVs	generate_uvs	1		
+add_monkey	choice	Align	align	world	world=World;view=View;cursor=3D Cursor	
+add_monkey	vector	Location	location_metres	0,0,0	m,world	
+add_monkey	vector	Rotation	reference_euler_radians	0,0,0	°,radians	
+add_circle	whole	Vertices	vertices	32	3,10000000	
+add_circle	number	Radius	radius_metres	1	0,1000000000,3	
+add_circle	choice	Fill Type	fill	nothing	nothing=Nothing;ngon=N-Gon;triangle_fan=Triangle Fan	
+add_circle	toggle	Generate UVs	generate_uvs	1		
+add_circle	choice	Align	align	world	world=World;view=View;cursor=3D Cursor	
+add_circle	vector	Location	location_metres	0,0,0	m,world	
+add_circle	vector	Rotation	reference_euler_radians	0,0,0	°,radians	
+add_uv_sphere	whole	Segments	segments	32	3,100000	
+add_uv_sphere	whole	Rings	rings	16	3,100000	
+add_uv_sphere	number	Radius	radius_metres	1	0,1000000000,3	
+add_uv_sphere	toggle	Generate UVs	generate_uvs	1		
+add_uv_sphere	choice	Align	align	world	world=World;view=View;cursor=3D Cursor	
+add_uv_sphere	vector	Location	location_metres	0,0,0	m,world	
+add_uv_sphere	vector	Rotation	reference_euler_radians	0,0,0	°,radians	
+add_ico_sphere	whole	Subdivisions	subdivisions	2	1,10	
+add_ico_sphere	number	Radius	radius_metres	1	0,1000000000,3	
+add_ico_sphere	toggle	Generate UVs	generate_uvs	1		
+add_ico_sphere	choice	Align	align	world	world=World;view=View;cursor=3D Cursor	
+add_ico_sphere	vector	Location	location_metres	0,0,0	m,world	
+add_ico_sphere	vector	Rotation	reference_euler_radians	0,0,0	°,radians	
+add_cylinder	whole	Vertices	vertices	32	3,10000000	
+add_cylinder	number	Radius	radius_metres	1	0,1000000000,3	
+add_cylinder	number	Depth	depth_metres	2	0,1000000000,3	
+add_cylinder	choice	Cap Fill Type	cap_fill	ngon	nothing=Nothing;ngon=N-Gon;triangle_fan=Triangle Fan	
+add_cylinder	toggle	Generate UVs	generate_uvs	1		
+add_cylinder	choice	Align	align	world	world=World;view=View;cursor=3D Cursor	
+add_cylinder	vector	Location	location_metres	0,0,0	m,world	
+add_cylinder	vector	Rotation	reference_euler_radians	0,0,0	°,radians	
+add_cone	whole	Vertices	vertices	32	3,10000000	
+add_cone	number	Radius 1	base_radius_metres	1	0,1000000000,3	
+add_cone	number	Radius 2	top_radius_metres	0	0,1000000000,3	
+add_cone	number	Depth	depth_metres	2	0,1000000000,3	
+add_cone	choice	Base Fill Type	cap_fill	ngon	nothing=Nothing;ngon=N-Gon;triangle_fan=Triangle Fan	
+add_cone	toggle	Generate UVs	generate_uvs	1		
+add_cone	choice	Align	align	world	world=World;view=View;cursor=3D Cursor	
+add_cone	vector	Location	location_metres	0,0,0	m,world	
+add_cone	vector	Rotation	reference_euler_radians	0,0,0	°,radians	
+add_torus	whole	Major Segments	major_segments	48	3,256	
+add_torus	whole	Minor Segments	minor_segments	12	3,256	
+add_torus	choice	Dimensions Mode	@dimensions_mode	major_minor	major_minor=Major/Minor;exterior_interior=Exterior/Interior	
+add_torus	number	Major Radius	major_radius_metres	1	0,1000000000,3	@dimensions_mode=major_minor
+add_torus	number	Minor Radius	minor_radius_metres	0.25	0,1000000000,3	@dimensions_mode=major_minor
+add_torus	number	Exterior Radius	@exterior_radius	1.25	0,1000000000,3	@dimensions_mode=exterior_interior
+add_torus	number	Interior Radius	@interior_radius	0.75	0,1000000000,3	@dimensions_mode=exterior_interior
+add_torus	toggle	Generate UVs	generate_uvs	1		
+add_torus	choice	Align	align	world	world=World;view=View;cursor=3D Cursor	
+add_torus	vector	Location	location_metres	0,0,0	m,world	
+add_torus	vector	Rotation	reference_euler_radians	0,0,0	°,radians	
+add_grid	whole	X Subdivisions	x_subdivisions	10	1,10000000	
+add_grid	whole	Y Subdivisions	y_subdivisions	10	1,10000000	
+add_grid	number	Size	size_metres	2	0,1000000000,3	
+add_grid	toggle	Generate UVs	generate_uvs	1		
+add_grid	choice	Align	align	world	world=World;view=View;cursor=3D Cursor	
+add_grid	vector	Location	location_metres	0,0,0	m,world	
+add_grid	vector	Rotation	reference_euler_radians	0,0,0	°,radians	
+add_metaball	choice	Align	align	world	world=World;view=View;cursor=3D Cursor	
+add_metaball	vector	Location	location_metres	0,0,0	m,world	
+add_metaball	vector	Rotation	reference_euler_radians	0,0,0	°,radians	
+add_text	choice	Align	align	world	world=World;view=View;cursor=3D Cursor	
+add_text	vector	Location	location_metres	0,0,0	m,world	
+add_text	vector	Rotation	reference_euler_radians	0,0,0	°,radians	
+add_point_cloud	choice	Align	align	world	world=World;view=View;cursor=3D Cursor	
+add_point_cloud	vector	Location	location_metres	0,0,0	m,world	
+add_point_cloud	vector	Rotation	reference_euler_radians	0,0,0	°,radians	
+add_volume	choice	Align	align	world	world=World;view=View;cursor=3D Cursor	
+add_volume	vector	Location	location_metres	0,0,0	m,world	
+add_volume	vector	Rotation	reference_euler_radians	0,0,0	°,radians	
+add_empty_image	choice	Align	align	world	world=World;view=View;cursor=3D Cursor	
+add_empty_image	vector	Location	location_metres	0,0,0	m,world	
+add_empty_image	vector	Rotation	reference_euler_radians	0,0,0	°,radians	
+add_curves_primitive	choice	Align	align	world	world=World;view=View;cursor=3D Cursor	
+add_curves_primitive	vector	Location	location_metres	0,0,0	m,world	
+add_curves_primitive	vector	Rotation	reference_euler_radians	0,0,0	°,radians	
+add_random_curves	choice	Align	align	world	world=World;view=View;cursor=3D Cursor	
+add_random_curves	vector	Location	location_metres	0,0,0	m,world	
+add_random_curves	vector	Rotation	reference_euler_radians	0,0,0	°,radians	
+add_lattice_to_selected	choice	Align	align	world	world=World;view=View;cursor=3D Cursor	
+add_lattice_to_selected	vector	Location	location_metres	0,0,0	m,world	
+add_lattice_to_selected	vector	Rotation	reference_euler_radians	0,0,0	°,radians	

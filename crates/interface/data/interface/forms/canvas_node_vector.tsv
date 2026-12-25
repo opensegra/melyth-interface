@@ -1,0 +1,5 @@
+panel	canvas.node_vector
+node	body	0		inactive_when	text:inactive
+node	body	1		spaced_column
+node	body	2		styled	{text:label}	left	normal
+node	body	2		bound_property	{text:path}		{text:path}

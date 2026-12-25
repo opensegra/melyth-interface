@@ -1,0 +1,855 @@
+editor	region	panel	label	state	path
+properties	tool.object	VIEW3D_PT_active_tool	Active Tool	hand	crates/interface/src/viewport_chrome/sidebar_panels.rs
+properties	tool.object	VIEW3D_PT_active_tool_duplicate	Active Tool	unbuilt	
+properties	tool.object	VIEW3D_PT_tools_object_options	Options	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.object	VIEW3D_PT_tools_object_options_transform	Transform	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.object	WORKSPACE_PT_main	Workspace	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.object	WORKSPACE_PT_addons	Filter Add-ons	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.object	WORKSPACE_PT_custom_props	Custom Properties	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.edit	VIEW3D_PT_active_tool	Active Tool	hand	crates/interface/src/viewport_chrome/sidebar_panels.rs
+properties	tool.edit	VIEW3D_PT_tools_meshedit_options	Options	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.edit	VIEW3D_PT_tools_meshedit_options_transform	Transform	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.edit	VIEW3D_PT_tools_meshedit_options_uvs	UVs	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.edit	WORKSPACE_PT_main	Workspace	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.edit	WORKSPACE_PT_addons	Filter Add-ons	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.edit	WORKSPACE_PT_custom_props	Custom Properties	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.pose	VIEW3D_PT_active_tool	Active Tool	hand	crates/interface/src/viewport_chrome/sidebar_panels.rs
+properties	tool.pose	VIEW3D_PT_tools_posemode_options	Pose Options	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.pose	WORKSPACE_PT_main	Workspace	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.pose	WORKSPACE_PT_addons	Filter Add-ons	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.pose	WORKSPACE_PT_custom_props	Custom Properties	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.sculpt	VIEW3D_PT_tools_brush_select	Brush Asset	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.sculpt	VIEW3D_PT_tools_brush_settings	Brush Settings	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.sculpt	VIEW3D_PT_tools_brush_color	Color Picker	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.sculpt	VIEW3D_PT_tools_brush_swatches	Color Palette	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.sculpt	VIEW3D_PT_tools_brush_settings_advanced	Advanced	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.sculpt	VIEW3D_PT_tools_brush_clone	Clone from Paint Slot	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.sculpt	VIEW3D_PT_tools_brush_texture	Texture	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.sculpt	VIEW3D_PT_tools_mask_texture	Texture Mask	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.sculpt	VIEW3D_PT_tools_brush_stroke	Stroke	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.sculpt	VIEW3D_PT_tools_brush_stroke_smooth_stroke	Stabilize Stroke	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.sculpt	VIEW3D_PT_tools_brush_falloff	Falloff	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.sculpt	VIEW3D_PT_tools_brush_falloff_frontface	Front-Face Falloff	unbuilt	
+properties	tool.sculpt	VIEW3D_PT_tools_brush_falloff_normal	Normal Falloff	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.sculpt	VIEW3D_PT_tools_brush_display	Cursor	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.sculpt	VIEW3D_PT_sculpt_dyntopo	Dyntopo	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.sculpt	VIEW3D_PT_sculpt_voxel_remesh	Remesh	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.sculpt	VIEW3D_PT_sculpt_symmetry	Symmetry	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.sculpt	VIEW3D_PT_sculpt_options	Options	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.sculpt	VIEW3D_PT_sculpt_options_gravity	Gravity	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.sculpt	WORKSPACE_PT_main	Workspace	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.sculpt	WORKSPACE_PT_addons	Filter Add-ons	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.sculpt	WORKSPACE_PT_custom_props	Custom Properties	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.texture_paint	VIEW3D_PT_tools_brush_select	Brush Asset	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.texture_paint	VIEW3D_PT_tools_brush_settings	Brush Settings	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.texture_paint	VIEW3D_PT_tools_brush_color	Color Picker	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.texture_paint	VIEW3D_PT_tools_brush_swatches	Color Palette	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.texture_paint	VIEW3D_PT_tools_brush_settings_advanced	Advanced	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.texture_paint	VIEW3D_PT_tools_brush_clone	Clone from Paint Slot	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.texture_paint	VIEW3D_PT_tools_brush_texture	Texture	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.texture_paint	VIEW3D_PT_tools_mask_texture	Texture Mask	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.texture_paint	VIEW3D_PT_tools_brush_stroke	Stroke	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.texture_paint	VIEW3D_PT_tools_brush_stroke_smooth_stroke	Stabilize Stroke	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.texture_paint	VIEW3D_PT_tools_brush_falloff	Falloff	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.texture_paint	VIEW3D_PT_tools_brush_falloff_frontface	Front-Face Falloff	unbuilt	
+properties	tool.texture_paint	VIEW3D_PT_tools_brush_falloff_normal	Normal Falloff	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.texture_paint	VIEW3D_PT_tools_brush_display	Cursor	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.texture_paint	VIEW3D_PT_tools_imagepaint_symmetry	Symmetry	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.texture_paint	VIEW3D_PT_tools_imagepaint_options	Options	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.texture_paint	VIEW3D_PT_tools_imagepaint_options_external	External	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.texture_paint	WORKSPACE_PT_main	Workspace	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.texture_paint	WORKSPACE_PT_addons	Filter Add-ons	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.texture_paint	WORKSPACE_PT_custom_props	Custom Properties	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.vertex_paint	VIEW3D_PT_tools_brush_select	Brush Asset	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.vertex_paint	VIEW3D_PT_tools_brush_settings	Brush Settings	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.vertex_paint	VIEW3D_PT_tools_brush_color	Color Picker	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.vertex_paint	VIEW3D_PT_tools_brush_swatches	Color Palette	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.vertex_paint	VIEW3D_PT_tools_brush_settings_advanced	Advanced	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.vertex_paint	VIEW3D_PT_tools_brush_clone	Clone from Paint Slot	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.vertex_paint	VIEW3D_PT_tools_brush_texture	Texture	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.vertex_paint	VIEW3D_PT_tools_mask_texture	Texture Mask	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.vertex_paint	VIEW3D_PT_tools_brush_stroke	Stroke	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.vertex_paint	VIEW3D_PT_tools_brush_stroke_smooth_stroke	Stabilize Stroke	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.vertex_paint	VIEW3D_PT_tools_brush_falloff	Falloff	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.vertex_paint	VIEW3D_PT_tools_brush_falloff_frontface	Front-Face Falloff	unbuilt	
+properties	tool.vertex_paint	VIEW3D_PT_tools_brush_falloff_normal	Normal Falloff	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.vertex_paint	VIEW3D_PT_tools_brush_display	Cursor	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.vertex_paint	VIEW3D_PT_tools_vertexpaint_options	Options	data	crates/interface/data/interface/panels/panels_tool.tsv
+properties	tool.vertex_paint	VIEW3D_PT_tools_vertexpaint_symmetry	Symmetry	data	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.vertex_paint	WORKSPACE_PT_main	Workspace	data	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.vertex_paint	WORKSPACE_PT_addons	Filter Add-ons	data	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.vertex_paint	WORKSPACE_PT_custom_props	Custom Properties	data	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.weight_paint	VIEW3D_PT_tools_brush_select	Brush Asset	data	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.weight_paint	VIEW3D_PT_tools_brush_settings	Brush Settings	data	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.weight_paint	VIEW3D_PT_tools_brush_color	Color Picker	data	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.weight_paint	VIEW3D_PT_tools_brush_swatches	Color Palette	data	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.weight_paint	VIEW3D_PT_tools_brush_settings_advanced	Advanced	data	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.weight_paint	VIEW3D_PT_tools_brush_clone	Clone from Paint Slot	data	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.weight_paint	VIEW3D_PT_tools_brush_texture	Texture	data	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.weight_paint	VIEW3D_PT_tools_mask_texture	Texture Mask	data	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.weight_paint	VIEW3D_PT_tools_brush_stroke	Stroke	data	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.weight_paint	VIEW3D_PT_tools_brush_stroke_smooth_stroke	Stabilize Stroke	data	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.weight_paint	VIEW3D_PT_tools_brush_falloff	Falloff	data	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.weight_paint	VIEW3D_PT_tools_brush_falloff_frontface	Front-Face Falloff	unbuilt	
+properties	tool.weight_paint	VIEW3D_PT_tools_brush_falloff_normal	Normal Falloff	data	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.weight_paint	VIEW3D_PT_tools_brush_display	Cursor	data	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.weight_paint	VIEW3D_PT_tools_weightpaint_symmetry	Symmetry	data	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.weight_paint	VIEW3D_PT_tools_weightpaint_options	Options	data	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.weight_paint	WORKSPACE_PT_main	Workspace	data	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.weight_paint	WORKSPACE_PT_addons	Filter Add-ons	data	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.weight_paint	WORKSPACE_PT_custom_props	Custom Properties	data	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.grease_pencil_paint	VIEW3D_PT_tools_grease_pencil_v3_brush_select	Brush Asset	partial	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.grease_pencil_paint	VIEW3D_PT_tools_grease_pencil_v3_brush_settings	Brush Settings	data	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.grease_pencil_paint	VIEW3D_PT_tools_grease_pencil_v3_brush_advanced	Advanced	data	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.grease_pencil_paint	VIEW3D_PT_tools_grease_pencil_v3_brush_fill_advanced	Advanced	data	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.grease_pencil_paint	VIEW3D_PT_tools_grease_pencil_v3_brush_gap_closure	Gap Closure	data	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.grease_pencil_paint	VIEW3D_PT_tools_grease_pencil_v3_brush_stroke	Stroke	data	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.grease_pencil_paint	VIEW3D_PT_tools_grease_pencil_v3_brush_post_processing	Post-Processing	data	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.grease_pencil_paint	VIEW3D_PT_tools_grease_pencil_v3_brush_random	Randomize	data	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.grease_pencil_paint	VIEW3D_PT_tools_grease_pencil_v3_brush_stabilizer	Stabilize Stroke	data	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.grease_pencil_paint	VIEW3D_PT_tools_grease_pencil_paint_appearance	Cursor	partial	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.grease_pencil_paint	VIEW3D_PT_tools_grease_pencil_v3_brush_mixcolor	Color	data	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.grease_pencil_paint	VIEW3D_PT_tools_grease_pencil_v3_brush_mix_palette	Palette	data	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.grease_pencil_sculpt	VIEW3D_PT_tools_grease_pencil_sculpt_brush_popover	Brush	partial	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.grease_pencil_sculpt	VIEW3D_PT_tools_grease_pencil_sculpt_appearance	Cursor	partial	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.grease_pencil_vertex_paint	VIEW3D_PT_tools_grease_pencil_vertex_paint_select	Brush Asset	partial	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.grease_pencil_vertex_paint	VIEW3D_PT_tools_grease_pencil_vertex_paint_settings	Brush Settings	data	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.grease_pencil_vertex_paint	VIEW3D_PT_tools_grease_pencil_vertex_appearance	Cursor	partial	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.grease_pencil_vertex_paint	VIEW3D_PT_tools_grease_pencil_brush_vertex_color	Color	data	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.grease_pencil_vertex_paint	VIEW3D_PT_tools_grease_pencil_brush_vertex_palette	Palette	data	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.grease_pencil_vertex_paint	VIEW3D_PT_tools_grease_pencil_brush_vertex_falloff	Falloff	partial	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.grease_pencil_weight_paint	VIEW3D_PT_tools_grease_pencil_weight_paint_select	Brush Asset	partial	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.grease_pencil_weight_paint	VIEW3D_PT_tools_grease_pencil_weight_paint_settings	Brush Settings	data	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.grease_pencil_weight_paint	VIEW3D_PT_tools_grease_pencil_weight_appearance	Cursor	partial	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.grease_pencil_weight_paint	VIEW3D_PT_tools_grease_pencil_brush_weight_falloff	Falloff	partial	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	tool.grease_pencil_weight_paint	VIEW3D_PT_tools_grease_pencil_weight_options	Options	data	crates/interface/data/interface/panels/panels_tool_2.tsv
+properties	render	CAMERA_PT_presets	Camera Presets	unbuilt	
+properties	render	PROPERTIES_PT_navigation_bar	Navigation Bar	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CAMERA_PT_safe_areas_presets	Camera Presets	unbuilt	
+properties	render	MATERIAL_PT_gpencil_material_presets	Material Presets	unbuilt	
+properties	render	PARTICLE_PT_hair_dynamics_presets	Hair Dynamics Presets	unbuilt	
+properties	render	CLOTH_PT_presets	Cloth Presets	unbuilt	
+properties	render	FLUID_PT_presets	Fluid Presets	unbuilt	
+properties	render	RENDER_PT_eevee_raytracing_presets	Raytracing Presets	unbuilt	
+properties	render	RENDER_PT_color_management_white_balance_presets	White Balance Presets	unbuilt	
+properties	render	RENDER_PT_format_presets	Format Presets	unbuilt	
+properties	render	RENDER_PT_ffmpeg_presets	FFmpeg Presets	unbuilt	
+properties	render	STRIP_PT_effect_text_style_presets	Text Style Presets	unbuilt	
+properties	render	CLIP_PT_camera_presets	Camera Presets	unbuilt	
+properties	render	CLIP_PT_track_color_presets	Color Presets	unbuilt	
+properties	render	CLIP_PT_tracking_settings_presets	Tracking Presets	unbuilt	
+properties	render	NODE_PT_node_color_presets	Color Presets	unbuilt	
+properties	render	PROPERTIES_PT_options	Options	named	crates/interface/src/region/properties_header.rs
+properties	render	PROPERTIES_PT_visibility	Visibility	unbuilt	
+properties	render	USERPREF_PT_text_editor_presets	Text Editor Presets	unbuilt	
+properties	render	VIEW3D_PT_gpencil_brush_presets	Brush Presets	unbuilt	
+properties	render	CYCLES_PT_sampling_presets	Sampling Presets	unbuilt	
+properties	render	CYCLES_PT_viewport_sampling_presets	Viewport Sampling Presets	unbuilt	
+properties	render	CYCLES_PT_integrator_presets	Integrator Presets	unbuilt	
+properties	render	CYCLES_PT_performance_presets	Performance Presets	unbuilt	
+properties	render	RENDER_PT_context		data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	WM_PT_operator_presets	Operator Presets	unbuilt	
+properties	render	RENDER_PT_eevee_sampling	Sampling	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_eevee_sampling_viewport	Viewport	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_eevee_sampling_render	Render	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_eevee_sampling_shadows	Shadows	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_eevee_sampling_advanced	Advanced	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_eevee_light_paths	Light Paths	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_eevee_clamping	Clamping	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_eevee_clamping_surface	Surface	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_eevee_clamping_volume	Volume	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_eevee_light_paths_intensity	Intensity	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_eevee_raytracing	Raytracing	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_eevee_screen_trace	Screen Tracing	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_eevee_denoise	Denoising	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_eevee_gi_approximation	Fast GI Approximation	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_eevee_volumes	Volumes	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_eevee_volumes_range	Custom Range	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_eevee_hair	Curves	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_simplify	Simplify	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_simplify_viewport	Viewport	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_simplify_render	Render	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_simplify_greasepencil	Grease Pencil	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_eevee_depth_of_field	Depth of Field	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_eevee_motion_blur	Motion Blur	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_eevee_motion_blur_curve	Shutter Curve	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_eevee_film	Film	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_eevee_performance	Performance	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_eevee_performance_memory	Memory	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_eevee_performance_viewport	Viewport	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_eevee_performance_compositor	Compositor	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_eevee_performance_compositor_denoise_settings	Denoise Nodes	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_opengl_sampling	Sampling	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_opengl_lighting	Lighting	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_opengl_color	Object Color	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_opengl_options	Options	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_opengl_film	Film	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_RENDER_PT_sampling	Sampling	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_RENDER_PT_sampling_viewport	Viewport	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_RENDER_PT_sampling_viewport_denoise	Denoise	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_RENDER_PT_sampling_render	Render	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_RENDER_PT_sampling_render_denoise	Denoise	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_RENDER_PT_sampling_path_guiding	Path Guiding	unbuilt	
+properties	render	CYCLES_RENDER_PT_sampling_path_guiding_debug	Debug	unbuilt	
+properties	render	CYCLES_RENDER_PT_sampling_lights	Lights	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_RENDER_PT_sampling_advanced	Advanced	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_RENDER_PT_sampling_advanced_sample_subset	Sample Subset	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_RENDER_PT_light_paths	Light Paths	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_RENDER_PT_light_paths_max_bounces	Max Bounces	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_RENDER_PT_light_paths_clamping	Clamping	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_RENDER_PT_light_paths_caustics	Caustics	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_RENDER_PT_light_paths_fast_gi	Fast GI Approximation	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_RENDER_PT_volumes	Volumes	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_RENDER_PT_subdivision	Subdivision	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_RENDER_PT_curves	Curves	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_RENDER_PT_curves_viewport_display	Viewport Display	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_RENDER_PT_simplify	Simplify	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_RENDER_PT_simplify_viewport	Viewport	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_RENDER_PT_simplify_render	Render	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_RENDER_PT_simplify_culling	Culling	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_VIEW3D_PT_simplify_greasepencil	Grease Pencil	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_RENDER_PT_motion_blur	Motion Blur	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_RENDER_PT_motion_blur_curve	Shutter Curve	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_RENDER_PT_film	Film	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_RENDER_PT_film_pixel_filter	Pixel Filter	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_RENDER_PT_film_transparency	Transparent	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_RENDER_PT_performance	Performance	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_RENDER_PT_performance_compositor	Compositor	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_RENDER_PT_performance_compositor_denoise_settings	Denoise Nodes	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_RENDER_PT_performance_threads	Threads	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_RENDER_PT_performance_memory	Memory	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_RENDER_PT_performance_texture_cache	Texture Cache	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_RENDER_PT_performance_acceleration_structure	Acceleration Structure	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_RENDER_PT_performance_final_render	Final Render	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_RENDER_PT_performance_viewport	Viewport	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_RENDER_PT_bake	Bake	partial	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_RENDER_PT_bake_influence	Influence	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_RENDER_PT_bake_selected_to_active	Selected to Active	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_RENDER_PT_bake_output	Output	partial	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_RENDER_PT_bake_output_margin	Margin	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	CYCLES_RENDER_PT_debug	Debug	unbuilt	
+properties	render	RENDER_PT_gpencil	Grease Pencil	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_grease_pencil_viewport	Viewport	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_grease_pencil_render	Render	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_freestyle	Freestyle	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_color_management	Color Management	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_color_management_curves	Curves	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_color_management_white_balance	White Balance	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_color_management_working_space	Working Space	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_color_management_advanced	Advanced	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	RENDER_PT_hydra_debug	Hydra Debug	data	crates/interface/data/interface/panels/panels_render.tsv
+properties	render	STORM_HYDRA_RENDER_PT_quality	Quality	unbuilt	
+properties	render	STORM_HYDRA_RENDER_PT_quality_viewport	Viewport	unbuilt	
+properties	render	STORM_HYDRA_RENDER_PT_quality_render	Render	unbuilt	
+properties	render	STORM_HYDRA_RENDER_PT_volumes	Volumes	unbuilt	
+properties	render	STORM_HYDRA_RENDER_PT_volumes_viewport	Viewport	unbuilt	
+properties	render	STORM_HYDRA_RENDER_PT_volumes_render	Render	unbuilt	
+properties	render	STORM_HYDRA_RENDER_PT_film	Film	unbuilt	
+properties	render	UI_PT_i18n_update_translations_settings	I18n Update Translation	unbuilt	
+properties	output	RENDER_PT_format	Format	data	crates/interface/data/interface/panels/panels_output.tsv
+properties	output	RENDER_PT_frame_range	Frame Range	data	crates/interface/data/interface/panels/panels_output.tsv
+properties	output	RENDER_PT_time_stretching	Time Stretching	data	crates/interface/data/interface/panels/panels_output.tsv
+properties	output	RENDER_PT_stereoscopy	Stereoscopy	data	crates/interface/data/interface/panels/panels_output.tsv
+properties	output	RENDER_PT_output	Output	data	crates/interface/data/interface/panels/panels_output.tsv
+properties	output	RENDER_PT_output_views	Views	data	crates/interface/data/interface/panels/panels_output.tsv
+properties	output	RENDER_PT_output_color_management	Color Management	data	crates/interface/data/interface/panels/panels_output.tsv
+properties	output	RENDER_PT_output_pixel_density	Pixel Density	data	crates/interface/data/interface/panels/panels_output.tsv
+properties	output	RENDER_PT_encoding	Encoding	data	crates/interface/data/interface/panels/panels_output.tsv
+properties	output	RENDER_PT_encoding_video	Video	data	crates/interface/data/interface/panels/panels_output.tsv
+properties	output	RENDER_PT_encoding_audio	Audio	data	crates/interface/data/interface/panels/panels_output.tsv
+properties	output	RENDER_PT_stamp	Metadata	data	crates/interface/data/interface/panels/panels_output.tsv
+properties	output	RENDER_PT_stamp_note	Note	data	crates/interface/data/interface/panels/panels_output.tsv
+properties	output	RENDER_PT_stamp_burn	Burn Into Image	data	crates/interface/data/interface/panels/panels_output.tsv
+properties	output	RENDER_PT_post_processing	Post Processing	data	crates/interface/data/interface/panels/panels_output.tsv
+properties	output	CYCLES_PT_post_processing	Post Processing	data	crates/interface/data/interface/panels/panels_output.tsv
+properties	viewLayer	VIEWLAYER_PT_context_layer		data	crates/interface/data/interface/panels/panels_viewlayer.tsv
+properties	viewLayer	VIEWLAYER_PT_layer	View Layer	data	crates/interface/data/interface/panels/panels_viewlayer.tsv
+properties	viewLayer	VIEWLAYER_PT_layer_passes	Passes	data	crates/interface/data/interface/panels/panels_viewlayer.tsv
+properties	viewLayer	VIEWLAYER_PT_workbench_layer_passes_data	Data	data	crates/interface/data/interface/panels/panels_viewlayer.tsv
+properties	viewLayer	VIEWLAYER_PT_eevee_layer_passes_data	Data	data	crates/interface/data/interface/panels/panels_viewlayer.tsv
+properties	viewLayer	VIEWLAYER_PT_eevee_layer_passes_light	Light	data	crates/interface/data/interface/panels/panels_viewlayer.tsv
+properties	viewLayer	VIEWLAYER_PT_layer_passes_cryptomatte	Cryptomatte	data	crates/interface/data/interface/panels/panels_viewlayer.tsv
+properties	viewLayer	VIEWLAYER_PT_layer_passes_aov	Shader AOV	data	crates/interface/data/interface/panels/panels_viewlayer.tsv
+properties	viewLayer	VIEWLAYER_PT_layer_passes_lightgroups	Light Groups	data	crates/interface/data/interface/panels/panels_viewlayer.tsv
+properties	viewLayer	VIEWLAYER_PT_filter	Filter	data	crates/interface/data/interface/panels/panels_viewlayer.tsv
+properties	viewLayer	VIEWLAYER_PT_override	Override	data	crates/interface/data/interface/panels/panels_viewlayer.tsv
+properties	viewLayer	CYCLES_RENDER_PT_passes	Passes	data	crates/interface/data/interface/panels/panels_viewlayer.tsv
+properties	viewLayer	CYCLES_RENDER_PT_passes_data	Data	data	crates/interface/data/interface/panels/panels_viewlayer.tsv
+properties	viewLayer	CYCLES_RENDER_PT_passes_light	Light	data	crates/interface/data/interface/panels/panels_viewlayer.tsv
+properties	viewLayer	CYCLES_RENDER_PT_passes_crypto	Cryptomatte	data	crates/interface/data/interface/panels/panels_viewlayer.tsv
+properties	viewLayer	CYCLES_RENDER_PT_passes_aov	Shader AOV	data	crates/interface/data/interface/panels/panels_viewlayer.tsv
+properties	viewLayer	CYCLES_RENDER_PT_passes_lightgroups	Light Groups	data	crates/interface/data/interface/panels/panels_viewlayer.tsv
+properties	viewLayer	CYCLES_RENDER_PT_filter	Filter	data	crates/interface/data/interface/panels/panels_viewlayer.tsv
+properties	viewLayer	VIEWLAYER_PT_freestyle	Freestyle	data	crates/interface/data/interface/panels/panels_viewlayer.tsv
+properties	viewLayer	VIEWLAYER_PT_freestyle_edge_detection	Edge Detection	data	crates/interface/data/interface/panels/panels_viewlayer.tsv
+properties	viewLayer	VIEWLAYER_PT_freestyle_style_modules	Style Modules	data	crates/interface/data/interface/panels/panels_viewlayer.tsv
+properties	viewLayer	VIEWLAYER_PT_freestyle_lineset	Freestyle Line Set	data	crates/interface/data/interface/panels/panels_viewlayer.tsv
+properties	viewLayer	VIEWLAYER_PT_freestyle_lineset_visibilty	Visibility	data	crates/interface/data/interface/panels/panels_viewlayer.tsv
+properties	viewLayer	VIEWLAYER_PT_freestyle_lineset_edgetype	Edge Type	data	crates/interface/data/interface/panels/panels_viewlayer.tsv
+properties	viewLayer	VIEWLAYER_PT_freestyle_lineset_facemarks	Face Marks	data	crates/interface/data/interface/panels/panels_viewlayer.tsv
+properties	viewLayer	VIEWLAYER_PT_freestyle_lineset_collection	Collection	data	crates/interface/data/interface/panels/panels_viewlayer.tsv
+properties	viewLayer	VIEWLAYER_PT_freestyle_linestyle_strokes	Freestyle Strokes	data	crates/interface/data/interface/panels/panels_viewlayer.tsv
+properties	viewLayer	VIEWLAYER_PT_freestyle_linestyle_strokes_chaining	Chaining	data	crates/interface/data/interface/panels/panels_viewlayer.tsv
+properties	viewLayer	VIEWLAYER_PT_freestyle_linestyle_strokes_splitting	Splitting	data	crates/interface/data/interface/panels/panels_viewlayer.tsv
+properties	viewLayer	VIEWLAYER_PT_freestyle_linestyle_strokes_splitting_pattern	Split Pattern	data	crates/interface/data/interface/panels/panels_viewlayer.tsv
+properties	viewLayer	VIEWLAYER_PT_freestyle_linestyle_strokes_sorting	Sorting	data	crates/interface/data/interface/panels/panels_viewlayer.tsv
+properties	viewLayer	VIEWLAYER_PT_freestyle_linestyle_strokes_selection	Selection	data	crates/interface/data/interface/panels/panels_viewlayer.tsv
+properties	viewLayer	VIEWLAYER_PT_freestyle_linestyle_strokes_dashedline	Dashed Line	data	crates/interface/data/interface/panels/panels_viewlayer.tsv
+properties	viewLayer	VIEWLAYER_PT_freestyle_linestyle_color	Freestyle Color	data	crates/interface/data/interface/panels/panels_viewlayer.tsv
+properties	viewLayer	VIEWLAYER_PT_freestyle_linestyle_alpha	Freestyle Alpha	data	crates/interface/data/interface/panels/panels_viewlayer.tsv
+properties	viewLayer	VIEWLAYER_PT_freestyle_linestyle_thickness	Freestyle Thickness	data	crates/interface/data/interface/panels/panels_viewlayer.tsv
+properties	viewLayer	VIEWLAYER_PT_freestyle_linestyle_geometry	Freestyle Geometry	data	crates/interface/data/interface/panels/panels_viewlayer.tsv
+properties	viewLayer	VIEWLAYER_PT_freestyle_linestyle_texture	Freestyle Texture	data	crates/interface/data/interface/panels/panels_viewlayer.tsv
+properties	viewLayer	VIEWLAYER_PT_freestyle_animation	Freestyle Animation	data	crates/interface/data/interface/panels/panels_viewlayer.tsv
+properties	viewLayer	VIEWLAYER_PT_layer_custom_props	Custom Properties	data	crates/interface/data/interface/panels/panels_viewlayer.tsv
+properties	viewLayer	STORM_HYDRA_RENDER_PT_passes	Passes	unbuilt	
+properties	viewLayer	STORM_HYDRA_RENDER_PT_passes_data	Data	unbuilt	
+properties	scene	SCENE_PT_context_scene		data	crates/interface/data/interface/panels/panels_scene.tsv
+properties	scene	SCENE_PT_scene	Scene	data	crates/interface/data/interface/panels/panels_scene.tsv
+properties	scene	SCENE_PT_unit	Units	data	crates/interface/data/interface/panels/panels_scene.tsv
+properties	scene	SCENE_PT_physics	Gravity	data	crates/interface/data/interface/panels/panels_scene.tsv
+properties	scene	SCENE_PT_simulation	Simulation	data	crates/interface/data/interface/panels/panels_scene.tsv
+properties	scene	SCENE_PT_keying_sets	Keying Sets	data	crates/interface/data/interface/panels/panels_scene.tsv
+properties	scene	SCENE_PT_keying_set_paths	Active Keying Set	data	crates/interface/data/interface/panels/panels_scene.tsv
+properties	scene	SCENE_PT_keyframing_settings	Keyframing Settings	data	crates/interface/data/interface/panels/panels_scene.tsv
+properties	scene	SCENE_PT_audio	Audio	data	crates/interface/data/interface/panels/panels_scene.tsv
+properties	scene	SCENE_PT_rigid_body_world	Rigid Body World	data	crates/interface/data/interface/panels/panels_scene.tsv
+properties	scene	SCENE_PT_rigid_body_world_settings	Settings	data	crates/interface/data/interface/panels/panels_scene.tsv
+properties	scene	SCENE_PT_rigid_body_cache	Cache	data	crates/interface/data/interface/panels/physics_layouts_scene.tsv
+properties	scene	SCENE_PT_rigid_body_field_weights	Field Weights	data	crates/interface/data/interface/panels/physics_layouts_scene.tsv
+properties	scene	SCENE_PT_eevee_light_probes	Light Probes	data	crates/interface/data/interface/panels/panels_scene.tsv
+properties	scene	SCENE_PT_animation	Animation	data	crates/interface/data/interface/panels/panels_scene.tsv
+properties	scene	SCENE_PT_custom_props	Custom Properties	data	crates/interface/data/interface/panels/panels_scene.tsv
+properties	world	WORLD_PT_context_world		data	crates/interface/data/interface/panels/panels_world.tsv
+properties	world	EEVEE_WORLD_PT_surface	Surface	data	crates/interface/data/interface/panels/panels_world.tsv
+properties	world	EEVEE_WORLD_PT_volume	Volume	data	crates/interface/data/interface/panels/panels_world.tsv
+properties	world	EEVEE_WORLD_PT_mist	Mist Pass	data	crates/interface/data/interface/panels/panels_world.tsv
+properties	world	EEVEE_WORLD_PT_settings	Settings	data	crates/interface/data/interface/panels/panels_world.tsv
+properties	world	EEVEE_WORLD_PT_lightprobe	Light Probe	data	crates/interface/data/interface/panels/panels_world.tsv
+properties	world	EEVEE_WORLD_PT_sun	Sun	data	crates/interface/data/interface/panels/panels_world.tsv
+properties	world	EEVEE_WORLD_PT_sun_shadow	Shadow	data	crates/interface/data/interface/panels/panels_world.tsv
+properties	world	CYCLES_WORLD_PT_preview	Preview	data	crates/interface/data/interface/panels/panels_world.tsv
+properties	world	CYCLES_WORLD_PT_surface	Surface	data	crates/interface/data/interface/panels/panels_world.tsv
+properties	world	CYCLES_WORLD_PT_volume	Volume	data	crates/interface/data/interface/panels/panels_world.tsv
+properties	world	CYCLES_WORLD_PT_mist	Mist Pass	unbuilt	
+properties	world	CYCLES_WORLD_PT_ray_visibility	Ray Visibility	data	crates/interface/data/interface/panels/panels_world.tsv
+properties	world	CYCLES_WORLD_PT_settings	Settings	data	crates/interface/data/interface/panels/panels_world.tsv
+properties	world	CYCLES_WORLD_PT_settings_surface	Surface	data	crates/interface/data/interface/panels/panels_world.tsv
+properties	world	CYCLES_WORLD_PT_settings_volume	Volume	data	crates/interface/data/interface/panels/panels_world.tsv
+properties	world	CYCLES_WORLD_PT_settings_light_group	Light Group	data	crates/interface/data/interface/panels/panels_world.tsv
+properties	world	WORLD_PT_viewport_display	Viewport Display	data	crates/interface/data/interface/panels/panels_world.tsv
+properties	world	WORLD_PT_animation	Animation	data	crates/interface/data/interface/panels/panels_world.tsv
+properties	world	WORLD_PT_custom_props	Custom Properties	data	crates/interface/data/interface/panels/panels_world.tsv
+properties	collection	COLLECTION_PT_collection_flags	Visibility	data	crates/interface/data/interface/panels/panels_collection.tsv
+properties	collection	COLLECTION_PT_viewlayer_flags	View Layer	data	crates/interface/data/interface/panels/panels_collection.tsv
+properties	collection	COLLECTION_PT_instancing	Instancing	data	crates/interface/data/interface/panels/panels_collection.tsv
+properties	collection	COLLECTION_PT_importer	Importer	data	crates/interface/data/interface/panels/panels_collection.tsv
+properties	collection	COLLECTION_PT_exporters	Exporters	data	crates/interface/data/interface/panels/panels_collection.tsv
+properties	collection	COLLECTION_PT_lineart_collection	Line Art	data	crates/interface/data/interface/panels/panels_collection.tsv
+properties	collection	COLLECTION_PT_collection_custom_props	Custom Properties	data	crates/interface/data/interface/panels/panels_collection.tsv
+properties	object	OBJECT_PT_context_object		data	crates/interface/data/interface/panels/panels_object.tsv
+properties	object	PROPERTIES_PT_context	Context	unbuilt	
+properties	object	OBJECT_PT_transform	Transform	data	crates/interface/data/interface/panels/panels_object.tsv
+properties	object	OBJECT_PT_delta_transform	Delta Transform	data	crates/interface/data/interface/panels/panels_object.tsv
+properties	object	OBJECT_PT_parent_inverse_transform	Parent Inverse Transform	data	crates/interface/data/interface/panels/panels_object.tsv
+properties	object	OBJECT_PT_relations	Relations	data	crates/interface/data/interface/panels/panels_object.tsv
+properties	object	OBJECT_PT_collections	Collections	data	crates/interface/data/interface/panels/panels_object.tsv
+properties	object	OBJECT_PT_instancing	Instancing	data	crates/interface/data/interface/panels/panels_object.tsv
+properties	object	OBJECT_PT_instancing_size	Scale by Face Size	data	crates/interface/data/interface/panels/panels_object.tsv
+properties	object	OBJECT_PT_motion_paths	Motion Paths	data	crates/interface/data/interface/panels/panels_object.tsv
+properties	object	OBJECT_PT_motion_paths_display	Display	data	crates/interface/data/interface/panels/panels_object.tsv
+properties	object	OBJECT_PT_shading	Shading	data	crates/interface/data/interface/panels/panels_object.tsv
+properties	object	OBJECT_PT_light_linking	Light Linking	data	crates/interface/data/interface/panels/panels_object.tsv
+properties	object	OBJECT_PT_shadow_linking	Shadow Linking	data	crates/interface/data/interface/panels/panels_object.tsv
+properties	object	OBJECT_PT_shadow_terminator	Shadow Terminator	data	crates/interface/data/interface/panels/panels_object.tsv
+properties	object	CYCLES_OBJECT_PT_shading_gi_approximation	Fast GI Approximation	data	crates/interface/data/interface/panels/panels_object.tsv
+properties	object	CYCLES_OBJECT_PT_shading_caustics	Caustics	data	crates/interface/data/interface/panels/panels_object.tsv
+properties	object	CYCLES_OBJECT_PT_lightgroup	Light Group	data	crates/interface/data/interface/panels/panels_object.tsv
+properties	object	OBJECT_PT_visibility	Visibility	data	crates/interface/data/interface/panels/panels_object.tsv
+properties	object	CYCLES_OBJECT_PT_motion_blur	Motion Blur	data	crates/interface/data/interface/panels/panels_object.tsv
+properties	object	CYCLES_OBJECT_PT_visibility	Visibility	data	crates/interface/data/interface/panels/panels_object.tsv
+properties	object	CYCLES_OBJECT_PT_visibility_ray_visibility	Ray Visibility	data	crates/interface/data/interface/panels/panels_object.tsv
+properties	object	CYCLES_OBJECT_PT_visibility_culling	Culling	data	crates/interface/data/interface/panels/panels_object.tsv
+properties	object	OBJECT_PT_display	Viewport Display	data	crates/interface/data/interface/panels/panels_object.tsv
+properties	object	OBJECT_PT_lineart	Line Art	data	crates/interface/data/interface/panels/panels_object.tsv
+properties	object	OBJECT_PT_animation	Animation	data	crates/interface/data/interface/panels/panels_object.tsv
+properties	object	OBJECT_PT_custom_props	Custom Properties	data	crates/interface/data/interface/panels/panels_object.tsv
+properties	modifiers	DATA_PT_modifiers	Modifiers	data	crates/interface/data/interface/panels/panels_modifiers.tsv
+properties	particles	PARTICLE_PT_context_particles		data	crates/interface/data/interface/panels/panels_particles.tsv
+properties	particles	PARTICLE_PT_emission	Emission	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_emission_source	Source	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_hair_dynamics	Hair Dynamics	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_hair_dynamics_collision	Collisions	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_hair_dynamics_structure	Structure	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_hair_dynamics_volume	Volume	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_cache	Cache	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_velocity	Velocity	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_rotation	Rotation	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_rotation_angular_velocity	Angular Velocity	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_physics	Physics	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_physics_boids_movement	Movement	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_physics_boids_battle	Battle	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_physics_boids_misc	Misc	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_physics_forces	Forces	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_physics_deflection	Deflection	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_physics_integration	Integration	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_physics_relations	Relations	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_physics_fluid_springs	Springs	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_physics_fluid_springs_viscoelastic	Viscoelastic Springs	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_physics_fluid_springs_advanced	Advanced	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_physics_fluid_advanced	Advanced	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_physics_fluid_interaction	Fluid Interaction	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_boidbrain	Boid Brain	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_render	Render	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_render_path	Path	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_render_path_timing	Timing	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_render_object	Object	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_render_collection	Collection	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_render_collection_use_count	Use Count	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_render_extra	Extra	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_draw	Viewport Display	unbuilt	
+properties	particles	PARTICLE_PT_children	Children	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_children_parting	Parting	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_children_clumping	Clumping	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_children_clumping_noise	Clump Noise	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_children_roughness	Roughness	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_children_kink	Kink	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_hair_shape	Hair Shape	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_field_weights	Field Weights	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_force_fields	Force Field Settings	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_force_fields_type1	Type 1	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_force_fields_type1_falloff	Falloff	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_force_fields_type2	Type 2	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_force_fields_type2_falloff	Falloff	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_vertexgroups	Vertex Groups	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_textures	Textures	data	crates/interface/data/interface/panels/physics_layouts_particles.tsv
+properties	particles	PARTICLE_PT_animation	Animation	unbuilt	
+properties	particles	PARTICLE_PT_custom_props	Custom Properties	unbuilt	
+properties	physics	PHYSICS_PT_add		partial	crates/interface/data/interface/panels/panels_physics.tsv
+properties	physics	PHYSICS_PT_cloth	Cloth	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_cloth_physical_properties	Physical Properties	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_cloth_stiffness	Stiffness	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_cloth_damping	Damping	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_cloth_internal_springs	Internal Springs	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_cloth_pressure	Pressure	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_cloth_cache	Cache	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_cloth_shape	Shape	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_cloth_collision	Collisions	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_cloth_object_collision	Object Collisions	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_cloth_self_collision	Self Collisions	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_cloth_property_weights	Property Weights	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_cloth_field_weights	Field Weights	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_dynamic_paint	Dynamic Paint	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_dynamic_paint_settings	Settings	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_dp_surface_canvas	Surface	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_dp_surface_canvas_paint_dissolve	Dissolve	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_dp_surface_canvas_paint_dry	Dry	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_dp_cache	Cache	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_dp_effects	Effects	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_dp_effects_spread	Spread	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_dp_effects_drip	Drip	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_dp_effects_drip_weights	Weights	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_dp_effects_shrink	Shrink	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_dp_canvas_initial_color	Initial Color	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_dp_brush_source	Source	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_dp_brush_source_color_ramp	Falloff Ramp	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_dp_brush_velocity	Velocity	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_dp_brush_velocity_color_ramp	Ramp	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_dp_brush_velocity_smudge	Smudge	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_dp_brush_wave	Waves	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_dp_canvas_output	Output	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_dp_canvas_output_paintmaps	Paintmaps	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_dp_canvas_output_wetmaps	Wetmaps	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_field	Force Fields	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_field_settings	Settings	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_field_settings_kink	Kink	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_field_settings_texture_select	Texture	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_field_falloff	Falloff	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_field_falloff_angular	Angular	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_field_falloff_radial	Radial	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_collision	Collision	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_collision_particle	Particle	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_collision_softbody	Softbody & Cloth	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_geometry_nodes	Simulation Nodes	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_rigid_body	Rigid Body	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_rigid_body_settings	Settings	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_rigid_body_collisions	Collisions	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_rigid_body_collisions_surface	Surface Response	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_rigid_body_collisions_sensitivity	Sensitivity	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_rigid_body_collisions_collections	Collections	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_rigid_body_dynamics	Dynamics	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_rigid_body_dynamics_deactivation	Deactivation	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_rigid_body_constraint	Rigid Body Constraint	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_rigid_body_constraint_settings	Settings	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_rigid_body_constraint_limits	Limits	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_rigid_body_constraint_limits_angular	Angular	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_rigid_body_constraint_limits_linear	Linear	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_rigid_body_constraint_motor	Motor	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_rigid_body_constraint_motor_angular	Angular	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_rigid_body_constraint_motor_linear	Linear	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_rigid_body_constraint_objects	Objects	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_rigid_body_constraint_override_iterations	Override Iterations	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_rigid_body_constraint_springs	Springs	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_rigid_body_constraint_springs_angular	Angular	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_rigid_body_constraint_springs_linear	Linear	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_fluid	Fluid	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_settings	Settings	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_borders	Border Collisions	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_adaptive_domain	Adaptive Domain	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_flow_source	Flow Source	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_flow_initial_velocity	Initial Velocity	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_flow_texture	Texture	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_smoke	Gas	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_smoke_dissolve	Dissolve	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_noise	Noise	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_fire	Fire	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_liquid	Liquid	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_diffusion	Diffusion	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_viscosity	High Viscosity Solver	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_particles	Particles	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_mesh	Mesh	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_guide	Guides	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_collections	Collections	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_cache	Cache	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_export	Volumetric Data	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_field_weights	Field Weights	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_viewport_display	Viewport Display	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_viewport_display_slicing	Slice	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_viewport_display_color	Grid Display	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_viewport_display_debug	Vector Display	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_viewport_display_advanced	Advanced	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_fluid_domain_render	Render	data	crates/interface/data/interface/panels/physics_layouts_fluid_and_paint.tsv
+properties	physics	PHYSICS_PT_softbody	Soft Body	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_softbody_object	Object	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_softbody_simulation	Simulation	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_softbody_cache	Cache	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_softbody_goal	Goal	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_softbody_goal_settings	Settings	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_softbody_goal_strengths	Strengths	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_softbody_edge	Edges	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_softbody_edge_aerodynamics	Aerodynamics	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_softbody_edge_stiffness	Stiffness	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_softbody_collision	Self Collision	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_softbody_solver	Solver	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_softbody_solver_diagnostics	Diagnostics	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_softbody_solver_helpers	Helpers	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_softbody_field_weights	Field Weights	data	crates/interface/data/interface/panels/physics_layouts.tsv
+properties	physics	PHYSICS_PT_rigidbody_panel	PHYSICS_PT_rigidbody_panel	unbuilt	
+properties	physics	PHYSICS_PT_rigidbody_constraint_panel	PHYSICS_PT_rigidbody_constraint_panel	unbuilt	
+properties	constraints	OBJECT_PT_constraints	Object Constraints	data	crates/interface/data/interface/panels/panels_constraints.tsv
+properties	constraints	OBJECT_PT_bKinematicConstraint		unbuilt	
+properties	constraint.ACTION	OBJECT_PT_bActionConstraint		data	crates/interface/data/interface/panels/panels_constraint.tsv
+properties	constraint.ACTION	OBJECT_PT_bActionConstraint_target	Target	data	crates/interface/data/interface/panels/panels_constraint.tsv
+properties	constraint.ACTION	OBJECT_PT_bActionConstraint_action	Action	data	crates/interface/data/interface/panels/panels_constraint.tsv
+properties	constraint.ARMATURE	OBJECT_PT_bArmatureConstraint		data	crates/interface/data/interface/panels/panels_constraint.tsv
+properties	constraint.ARMATURE	OBJECT_PT_bArmatureConstraint_bones	Bones	data	crates/interface/data/interface/panels/panels_constraint.tsv
+properties	constraint.CAMERA_SOLVER	OBJECT_PT_bCameraSolverConstraint		data	crates/interface/data/interface/panels/panels_constraint.tsv
+properties	constraint.CHILD_OF	OBJECT_PT_bChildOfConstraint		data	crates/interface/data/interface/panels/panels_constraint.tsv
+properties	constraint.CLAMP_TO	OBJECT_PT_bClampToConstraint		data	crates/interface/data/interface/panels/panels_constraint.tsv
+properties	constraint.COPY_LOCATION	OBJECT_PT_bLocateLikeConstraint		data	crates/interface/data/interface/panels/panels_constraint.tsv
+properties	constraint.COPY_ROTATION	OBJECT_PT_bRotateLikeConstraint		data	crates/interface/data/interface/panels/panels_constraint.tsv
+properties	constraint.COPY_SCALE	OBJECT_PT_bSizeLikeConstraint		data	crates/interface/data/interface/panels/panels_constraint.tsv
+properties	constraint.COPY_TRANSFORMS	OBJECT_PT_bTransLikeConstraint		data	crates/interface/data/interface/panels/panels_constraint.tsv
+properties	constraint.DAMPED_TRACK	OBJECT_PT_bDampTrackConstraint		data	crates/interface/data/interface/panels/panels_constraint.tsv
+properties	constraint.FLOOR	OBJECT_PT_bMinMaxConstraint		data	crates/interface/data/interface/panels/panels_constraint.tsv
+properties	constraint.FOLLOW_PATH	OBJECT_PT_bFollowPathConstraint		data	crates/interface/data/interface/panels/panels_constraint.tsv
+properties	constraint.FOLLOW_TRACK	OBJECT_PT_bFollowTrackConstraint		data	crates/interface/data/interface/panels/panels_constraint.tsv
+properties	constraint.GEOMETRY_ATTRIBUTE	OBJECT_PT_bGeometryAttributeConstraint		data	crates/interface/data/interface/panels/panels_constraint.tsv
+properties	constraint.LIMIT_DISTANCE	OBJECT_PT_bDistLimitConstraint		data	crates/interface/data/interface/panels/panels_constraint.tsv
+properties	constraint.LIMIT_LOCATION	OBJECT_PT_bLocLimitConstraint		data	crates/interface/data/interface/panels/panels_constraint.tsv
+properties	constraint.LIMIT_ROTATION	OBJECT_PT_bRotLimitConstraint		data	crates/interface/data/interface/panels/panels_constraint.tsv
+properties	constraint.LIMIT_SCALE	OBJECT_PT_bSizeLimitConstraint		data	crates/interface/data/interface/panels/panels_constraint.tsv
+properties	constraint.LOCKED_TRACK	OBJECT_PT_bLockTrackConstraint		data	crates/interface/data/interface/panels/panels_constraint.tsv
+properties	constraint.MAINTAIN_VOLUME	OBJECT_PT_bSameVolumeConstraint		data	crates/interface/data/interface/panels/panels_constraint.tsv
+properties	constraint.OBJECT_SOLVER	OBJECT_PT_bObjectSolverConstraint		data	crates/interface/data/interface/panels/panels_constraint.tsv
+properties	constraint.PIVOT	OBJECT_PT_bPivotConstraint		data	crates/interface/data/interface/panels/panels_constraint.tsv
+properties	constraint.SHRINKWRAP	OBJECT_PT_bShrinkwrapConstraint		data	crates/interface/data/interface/panels/panels_constraint.tsv
+properties	constraint.STRETCH_TO	OBJECT_PT_bStretchToConstraint		data	crates/interface/data/interface/panels/panels_constraint.tsv
+properties	constraint.TRACK_TO	OBJECT_PT_bTrackToConstraint		data	crates/interface/data/interface/panels/panels_constraint.tsv
+properties	constraint.TRANSFORM	OBJECT_PT_bTransformConstraint		data	crates/interface/data/interface/panels/panels_constraint.tsv
+properties	constraint.TRANSFORM	OBJECT_PT_bTransformConstraint_source	Map From	data	crates/interface/data/interface/panels/panels_constraint.tsv
+properties	constraint.TRANSFORM	OBJECT_PT_bTransformConstraint_destination	Map To	data	crates/interface/data/interface/panels/panels_constraint.tsv
+properties	constraint.TRANSFORM_CACHE	OBJECT_PT_bTransformCacheConstraint		data	crates/interface/data/interface/panels/panels_constraint.tsv
+properties	constraint.TRANSFORM_CACHE	OBJECT_PT_bTransformCacheConstraint_time	Time	data	crates/interface/data/interface/panels/panels_constraint.tsv
+properties	constraint.TRANSFORM_CACHE	OBJECT_PT_bTransformCacheConstraint_velocity	Velocity	data	crates/interface/data/interface/panels/panels_constraint.tsv
+properties	constraint.TRANSFORM_CACHE	OBJECT_PT_bTransformCacheConstraint_layers	Override Layers	data	crates/interface/data/interface/panels/panels_constraint.tsv
+properties	bone_constraint.ACTION	BONE_PT_bActionConstraint		data	crates/interface/data/interface/panels/panels_bone_constraint.tsv
+properties	bone_constraint.ACTION	BONE_PT_bActionConstraint_target	Target	data	crates/interface/data/interface/panels/panels_bone_constraint.tsv
+properties	bone_constraint.ACTION	BONE_PT_bActionConstraint_action	Action	data	crates/interface/data/interface/panels/panels_bone_constraint.tsv
+properties	bone_constraint.ARMATURE	BONE_PT_bArmatureConstraint		data	crates/interface/data/interface/panels/panels_bone_constraint.tsv
+properties	bone_constraint.ARMATURE	BONE_PT_bArmatureConstraint_bones	Bones	data	crates/interface/data/interface/panels/panels_bone_constraint.tsv
+properties	bone_constraint.CAMERA_SOLVER	BONE_PT_bCameraSolverConstraint		data	crates/interface/data/interface/panels/panels_bone_constraint.tsv
+properties	bone_constraint.CHILD_OF	BONE_PT_bChildOfConstraint		data	crates/interface/data/interface/panels/panels_bone_constraint.tsv
+properties	bone_constraint.CLAMP_TO	BONE_PT_bClampToConstraint		data	crates/interface/data/interface/panels/panels_bone_constraint.tsv
+properties	bone_constraint.COPY_LOCATION	BONE_PT_bLocateLikeConstraint		data	crates/interface/data/interface/panels/panels_bone_constraint.tsv
+properties	bone_constraint.COPY_ROTATION	BONE_PT_bRotateLikeConstraint		data	crates/interface/data/interface/panels/panels_bone_constraint.tsv
+properties	bone_constraint.COPY_SCALE	BONE_PT_bSizeLikeConstraint		data	crates/interface/data/interface/panels/panels_bone_constraint.tsv
+properties	bone_constraint.COPY_TRANSFORMS	BONE_PT_bTransLikeConstraint		data	crates/interface/data/interface/panels/panels_bone_constraint.tsv
+properties	bone_constraint.DAMPED_TRACK	BONE_PT_bDampTrackConstraint		data	crates/interface/data/interface/panels/panels_bone_constraint.tsv
+properties	bone_constraint.FLOOR	BONE_PT_bMinMaxConstraint		data	crates/interface/data/interface/panels/panels_bone_constraint.tsv
+properties	bone_constraint.FOLLOW_PATH	BONE_PT_bFollowPathConstraint		data	crates/interface/data/interface/panels/panels_bone_constraint.tsv
+properties	bone_constraint.FOLLOW_TRACK	BONE_PT_bFollowTrackConstraint		data	crates/interface/data/interface/panels/panels_bone_constraint.tsv
+properties	bone_constraint.GEOMETRY_ATTRIBUTE	BONE_PT_bGeometryAttributeConstraint		data	crates/interface/data/interface/panels/panels_bone_constraint.tsv
+properties	bone_constraint.IK	BONE_PT_bKinematicConstraint		data	crates/interface/data/interface/panels/panels_bone_constraint.tsv
+properties	bone_constraint.LIMIT_DISTANCE	BONE_PT_bDistLimitConstraint		data	crates/interface/data/interface/panels/panels_bone_constraint.tsv
+properties	bone_constraint.LIMIT_LOCATION	BONE_PT_bLocLimitConstraint		data	crates/interface/data/interface/panels/panels_bone_constraint.tsv
+properties	bone_constraint.LIMIT_ROTATION	BONE_PT_bRotLimitConstraint		data	crates/interface/data/interface/panels/panels_bone_constraint.tsv
+properties	bone_constraint.LIMIT_SCALE	BONE_PT_bSizeLimitConstraint		data	crates/interface/data/interface/panels/panels_bone_constraint.tsv
+properties	bone_constraint.LOCKED_TRACK	BONE_PT_bLockTrackConstraint		data	crates/interface/data/interface/panels/panels_bone_constraint.tsv
+properties	bone_constraint.MAINTAIN_VOLUME	BONE_PT_bSameVolumeConstraint		data	crates/interface/data/interface/panels/panels_bone_constraint.tsv
+properties	bone_constraint.OBJECT_SOLVER	BONE_PT_bObjectSolverConstraint		data	crates/interface/data/interface/panels/panels_bone_constraint.tsv
+properties	bone_constraint.PIVOT	BONE_PT_bPivotConstraint		data	crates/interface/data/interface/panels/panels_bone_constraint.tsv
+properties	bone_constraint.SHRINKWRAP	BONE_PT_bShrinkwrapConstraint		data	crates/interface/data/interface/panels/panels_bone_constraint.tsv
+properties	bone_constraint.SPLINE_IK	BONE_PT_bSplineIKConstraint		data	crates/interface/data/interface/panels/panels_bone_constraint.tsv
+properties	bone_constraint.SPLINE_IK	BONE_PT_bSplineIKConstraint_fitting	Fitting	data	crates/interface/data/interface/panels/panels_bone_constraint.tsv
+properties	bone_constraint.SPLINE_IK	BONE_PT_bSplineIKConstraint_chain_scaling	Chain Scaling	data	crates/interface/data/interface/panels/panels_bone_constraint.tsv
+properties	bone_constraint.STRETCH_TO	BONE_PT_bStretchToConstraint		data	crates/interface/data/interface/panels/panels_bone_constraint.tsv
+properties	bone_constraint.TRACK_TO	BONE_PT_bTrackToConstraint		data	crates/interface/data/interface/panels/panels_bone_constraint.tsv
+properties	bone_constraint.TRANSFORM	BONE_PT_bTransformConstraint		data	crates/interface/data/interface/panels/panels_bone_constraint.tsv
+properties	bone_constraint.TRANSFORM	BONE_PT_bTransformConstraint_from	Map From	data	crates/interface/data/interface/panels/panels_bone_constraint.tsv
+properties	bone_constraint.TRANSFORM	BONE_PT_bTransformConstraint_to	Map To	data	crates/interface/data/interface/panels/panels_bone_constraint.tsv
+properties	bone_constraint.TRANSFORM_CACHE	BONE_PT_bTransformCacheConstraint		data	crates/interface/data/interface/panels/panels_bone_constraint.tsv
+properties	bone_constraint.TRANSFORM_CACHE	BONE_PT_bTransformCacheConstraint_time	Time	data	crates/interface/data/interface/panels/panels_bone_constraint.tsv
+properties	bone_constraint.TRANSFORM_CACHE	BONE_PT_bTransformCacheConstraint_velocity	Velocity	data	crates/interface/data/interface/panels/panels_bone_constraint.tsv
+properties	bone_constraint.TRANSFORM_CACHE	BONE_PT_bTransformCacheConstraint_layers	Override Layers	data	crates/interface/data/interface/panels/panels_bone_constraint.tsv
+properties	data.mesh	DATA_PT_context_mesh		data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.mesh	DATA_PT_vertex_groups	Vertex Groups	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.mesh	DATA_PT_shape_keys	Shape Keys	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.mesh	DATA_PT_uv_texture	UV Maps	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.mesh	DATA_PT_vertex_colors	Color Attributes	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.mesh	DATA_PT_mesh_attributes	Attributes	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.mesh	DATA_PT_texture_space	Texture Space	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.mesh	DATA_PT_remesh	Remesh	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.mesh	DATA_PT_customdata	Geometry Data	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.mesh	DATA_PT_mesh_animation	Animation	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.mesh	DATA_PT_custom_props_mesh	Custom Properties	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.curve	DATA_PT_context_curve		data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.curve	DATA_PT_shape_curve	Shape	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.curve	DATA_PT_curve_texture_space	Texture Space	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.curve	DATA_PT_geometry_curve	Geometry	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.curve	DATA_PT_geometry_curve_bevel	Bevel	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.curve	DATA_PT_geometry_curve_start_end	Start & End Mapping	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.curve	DATA_PT_pathanim	Path Animation	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.curve	DATA_PT_font	Font	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.curve	DATA_PT_font_transform	Transform	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.curve	DATA_PT_paragraph	Paragraph	unbuilt	
+properties	data.curve	DATA_PT_paragraph_alignment	Alignment	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.curve	DATA_PT_paragraph_spacing	Spacing	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.curve	DATA_PT_text_boxes	Text Boxes	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.curve	DATA_PT_shape_keys	Shape Keys	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.curve	DATA_PT_curve_animation	Animation	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.curve	DATA_PT_custom_props_curve	Custom Properties	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.pointcloud	DATA_PT_context_pointcloud		data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.pointcloud	DATA_PT_pointcloud_attributes	Attributes	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.pointcloud	DATA_PT_custom_props_pointcloud	Custom Properties	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.lattice	DATA_PT_context_lattice		data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.lattice	DATA_PT_lattice	Lattice	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.lattice	DATA_PT_vertex_groups	Vertex Groups	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.lattice	DATA_PT_shape_keys	Shape Keys	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.lattice	DATA_PT_lattice_animation	Animation	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.lattice	DATA_PT_custom_props_lattice	Custom Properties	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.metaball	DATA_PT_context_metaball		data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.metaball	DATA_PT_metaball	Metaball	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.metaball	DATA_PT_mball_texture_space	Texture Space	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.metaball	DATA_PT_metaball_element	Active Element	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.metaball	DATA_PT_metaball_animation	Animation	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.metaball	DATA_PT_custom_props_metaball	Custom Properties	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.curves	DATA_PT_context_curves		data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.curves	DATA_PT_CURVES_attributes	Attributes	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.curves	DATA_PT_curves_surface	Surface	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.curves	DATA_PT_curves_animation	Animation	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.curves	DATA_PT_custom_props_curves	Custom Properties	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.volume	DATA_PT_context_volume		data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.volume	DATA_PT_volume_grids	Grids	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.volume	DATA_PT_volume_file	OpenVDB File	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.volume	DATA_PT_volume_viewport_display	Viewport Display	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.volume	DATA_PT_volume_viewport_display_slicing		data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.volume	DATA_PT_volume_render	Render	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.volume	DATA_PT_volume_animation	Animation	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.volume	DATA_PT_custom_props_volume	Custom Properties	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.empty	DATA_PT_empty	Empty	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.empty	DATA_PT_empty_image	Image	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.camera	DATA_PT_context_camera		data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.camera	DATA_PT_lens	Lens	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.camera	CYCLES_CAMERA_PT_lens_custom_parameters	Parameters	unbuilt	
+properties	data.camera	DATA_PT_camera_dof	Depth of Field	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.camera	DATA_PT_camera_dof_aperture	Aperture	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.camera	DATA_PT_camera	Camera	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.camera	DATA_PT_camera_stereoscopy	Stereoscopy	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.camera	DATA_PT_camera_safe_areas	Safe Areas	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.camera	DATA_PT_camera_safe_areas_center_cut	Center-Cut Safe Areas	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.camera	DATA_PT_camera_background_image	Background Images	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.camera	DATA_PT_camera_display	Viewport Display	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.camera	DATA_PT_camera_display_composition_guides	Composition Guides	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.camera	CYCLES_CAMERA_PT_dof	Depth of Field	unbuilt	
+properties	data.camera	CYCLES_CAMERA_PT_dof_aperture	Aperture	unbuilt	
+properties	data.camera	DATA_PT_camera_animation	Animation	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.camera	DATA_PT_custom_props_camera	Custom Properties	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.light	DATA_PT_context_light		data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.light	DATA_PT_preview	Preview	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.light	DATA_PT_light	Light	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.light	DATA_PT_EEVEE_light	Light	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.light	DATA_PT_spot	Beam Shape	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.light	DATA_PT_EEVEE_light_shadow	Shadow	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.light	DATA_PT_EEVEE_light_influence	Influence	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.light	DATA_PT_EEVEE_light_distance	Custom Distance	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.light	CYCLES_LIGHT_PT_preview	Preview	unbuilt	
+properties	data.light	CYCLES_LIGHT_PT_light	Light	unbuilt	
+properties	data.light	CYCLES_LIGHT_PT_beam_shape	Beam Shape	unbuilt	
+properties	data.light	CYCLES_LIGHT_PT_settings	Settings	unbuilt	
+properties	data.light	CYCLES_LIGHT_PT_nodes	Nodes	unbuilt	
+properties	data.light	DATA_PT_light_animation	Animation	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.light	DATA_PT_custom_props_light	Custom Properties	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.light	STORM_HYDRA_LIGHT_PT_light	Light	unbuilt	
+properties	data.lightprobe	DATA_PT_context_lightprobe		data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.lightprobe	DATA_PT_lightprobe	Probe	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.lightprobe	DATA_PT_lightprobe_visibility	Visibility	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.lightprobe	DATA_PT_lightprobe_eevee	Probe	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.lightprobe	DATA_PT_lightprobe_capture	Capture	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.lightprobe	DATA_PT_lightprobe_bake	Bake	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.lightprobe	DATA_PT_lightprobe_bake_resolution	Resolution	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.lightprobe	DATA_PT_lightprobe_bake_capture	Capture	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.lightprobe	DATA_PT_lightprobe_bake_clamping	Clamping	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.lightprobe	DATA_PT_lightprobe_bake_offset	Offset	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.lightprobe	DATA_PT_lightprobe_parallax	Custom Parallax	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.lightprobe	DATA_PT_lightprobe_display	Viewport Display	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.lightprobe	DATA_PT_lightprobe_display_eevee	Viewport Display	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.lightprobe	DATA_PT_lightprobe_animation	Animation	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.grease_pencil	DATA_PT_context_grease_pencil		data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.grease_pencil	DATA_PT_grease_pencil_layers	Layers	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.grease_pencil	DATA_PT_grease_pencil_layer_masks	Masks	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.grease_pencil	DATA_PT_grease_pencil_layer_transform	Transform	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.grease_pencil	DATA_PT_grease_pencil_layer_adjustments	Adjustments	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.grease_pencil	DATA_PT_grease_pencil_layer_relations	Relations	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.grease_pencil	DATA_PT_grease_pencil_layer_display	Display	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.grease_pencil	DATA_PT_grease_pencil_layer_group_display	Display	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.grease_pencil	DATA_PT_grease_pencil_onion_skinning	Onion Skinning	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.grease_pencil	DATA_PT_grease_pencil_onion_skinning_custom_colors	Custom Colors	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.grease_pencil	DATA_PT_grease_pencil_onion_skinning_display	Display	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.grease_pencil	DATA_PT_grease_pencil_settings	Settings	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.grease_pencil	DATA_PT_grease_pencil_attributes	Attributes	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.grease_pencil	DATA_PT_grease_pencil_animation	Animation	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.grease_pencil	DATA_PT_grease_pencil_custom_props	Custom Properties	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.armature	DATA_PT_context_arm		data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.armature	DATA_PT_pose	Pose	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.armature	DATA_PT_bone_collections	Bone Collections	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.armature	DATA_PT_custom_props_bcoll	Custom Properties	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.armature	DATA_PT_motion_paths	Motion Paths	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.armature	DATA_PT_motion_paths_display	Display	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.armature	DATA_PT_display	Viewport Display	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.armature	DATA_PT_iksolver_itasc	Inverse Kinematics	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.armature	POSE_PT_selection_sets	Selection Sets	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.armature	DATA_PT_armature_animation	Animation	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.armature	DATA_PT_custom_props_arm	Custom Properties	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.armature	DATA_PT_rigify	Rigify	unbuilt	
+properties	data.armature	DATA_PT_rigify_actions	Actions	unbuilt	
+properties	data.armature	DATA_PT_rigify_advanced	Advanced	unbuilt	
+properties	data.armature	DATA_PT_rigify_samples	Samples	unbuilt	
+properties	data.armature	DATA_PT_rigify_collection_list	Bone Collection UI	unbuilt	
+properties	data.armature	DATA_PT_rigify_collection_ui	UI Layout	unbuilt	
+properties	data.armature	DATA_PT_rigify_color_sets	Color Sets	unbuilt	
+properties	bone	BONE_PT_context_bone		data	crates/interface/data/interface/panels/panels_bone.tsv
+properties	bone	BONE_PT_transform	Transform	data	crates/interface/data/interface/panels/panels_bone.tsv
+properties	bone	BONE_PT_curved	Bendy Bones	data	crates/interface/data/interface/panels/panels_bone.tsv
+properties	bone	BONE_PT_relations	Relations	data	crates/interface/data/interface/panels/panels_bone.tsv
+properties	bone	BONE_PT_collections	Bone Collections	data	crates/interface/data/interface/panels/panels_bone.tsv
+properties	bone	BONE_PT_inverse_kinematics	Inverse Kinematics	data	crates/interface/data/interface/panels/panels_bone.tsv
+properties	bone	BONE_PT_deform	Deform	data	crates/interface/data/interface/panels/panels_bone.tsv
+properties	bone	BONE_PT_display	Viewport Display	data	crates/interface/data/interface/panels/panels_bone.tsv
+properties	bone	BONE_PT_display_custom_shape	Custom Shape	data	crates/interface/data/interface/panels/panels_bone.tsv
+properties	bone	BONE_PT_custom_props	Custom Properties	data	crates/interface/data/interface/panels/panels_bone.tsv
+properties	bone	BONE_PT_rigify_buttons	Rigify Type	unbuilt	
+properties	bone_constraints	BONE_PT_constraints	Bone Constraints	data	crates/interface/data/interface/panels/panels_bone_constraints.tsv
+properties	material	EEVEE_MATERIAL_PT_context_material		data	crates/interface/data/interface/panels/panels_material.tsv
+properties	material	CYCLES_PT_context_material		data	crates/interface/data/interface/panels/panels_material.tsv
+properties	material	MATERIAL_PT_preview	Preview	data	crates/interface/data/interface/panels/panels_material.tsv
+properties	material	EEVEE_MATERIAL_PT_surface	Surface	data	crates/interface/data/interface/panels/panels_material.tsv
+properties	material	EEVEE_MATERIAL_PT_volume	Volume	data	crates/interface/data/interface/panels/panels_material.tsv
+properties	material	EEVEE_MATERIAL_PT_displacement	Displacement	data	crates/interface/data/interface/panels/panels_material.tsv
+properties	material	EEVEE_MATERIAL_PT_thickness	Thickness	data	crates/interface/data/interface/panels/panels_material.tsv
+properties	material	EEVEE_MATERIAL_PT_settings	Settings	data	crates/interface/data/interface/panels/panels_material.tsv
+properties	material	EEVEE_MATERIAL_PT_settings_surface	Surface	data	crates/interface/data/interface/panels/panels_material.tsv
+properties	material	EEVEE_MATERIAL_PT_settings_volume	Volume	data	crates/interface/data/interface/panels/panels_material.tsv
+properties	material	MATERIAL_PT_freestyle_line	Freestyle Line	data	crates/interface/data/interface/panels/panels_material.tsv
+properties	material	CYCLES_MATERIAL_PT_preview	Preview	data	crates/interface/data/interface/panels/panels_material.tsv
+properties	material	CYCLES_MATERIAL_PT_surface	Surface	data	crates/interface/data/interface/panels/panels_material.tsv
+properties	material	CYCLES_MATERIAL_PT_volume	Volume	data	crates/interface/data/interface/panels/panels_material.tsv
+properties	material	CYCLES_MATERIAL_PT_displacement	Displacement	data	crates/interface/data/interface/panels/panels_material.tsv
+properties	material	CYCLES_MATERIAL_PT_settings	Settings	data	crates/interface/data/interface/panels/panels_material.tsv
+properties	material	CYCLES_MATERIAL_PT_settings_surface	Surface	data	crates/interface/data/interface/panels/panels_material.tsv
+properties	material	CYCLES_MATERIAL_PT_settings_volume	Volume	data	crates/interface/data/interface/panels/panels_material.tsv
+properties	material	MATERIAL_PT_lineart	Line Art	data	crates/interface/data/interface/panels/panels_material.tsv
+properties	material	MATERIAL_PT_viewport	Viewport Display	data	crates/interface/data/interface/panels/panels_material.tsv
+properties	material	EEVEE_MATERIAL_PT_viewport_settings	Settings	unbuilt	
+properties	material	MATERIAL_PT_animation	Animation	data	crates/interface/data/interface/panels/panels_material.tsv
+properties	material	MATERIAL_PT_custom_props	Custom Properties	data	crates/interface/data/interface/panels/panels_material.tsv
+properties	material	MESH_PT_gltf2_mesh_variants	glTF Material Variants	unbuilt	
+properties	material.grease_pencil	MATERIAL_PT_gpencil_slots	Grease Pencil Material Slots	partial	crates/interface/data/interface/panels/panels_material.tsv
+properties	material.grease_pencil	MATERIAL_PT_gpencil_preview	Preview	data	crates/interface/data/interface/panels/panels_material.tsv
+properties	material.grease_pencil	MATERIAL_PT_gpencil_surface	Surface	data	crates/interface/data/interface/panels/panels_material.tsv
+properties	material.grease_pencil	MATERIAL_PT_gpencil_strokecolor	Stroke	data	crates/interface/data/interface/panels/panels_material.tsv
+properties	material.grease_pencil	MATERIAL_PT_gpencil_random	Randomize	data	crates/interface/data/interface/panels/panels_material.tsv
+properties	material.grease_pencil	MATERIAL_PT_gpencil_fillcolor	Fill	data	crates/interface/data/interface/panels/panels_material.tsv
+properties	material.grease_pencil	MATERIAL_PT_gpencil_settings	Settings	data	crates/interface/data/interface/panels/panels_material.tsv
+properties	material.grease_pencil	MATERIAL_PT_gpencil_animation	Animation	data	crates/interface/data/interface/panels/panels_material.tsv
+properties	material.grease_pencil	MATERIAL_PT_gpencil_custom_props	Custom Properties	data	crates/interface/data/interface/panels/panels_material.tsv
+properties	texture	TEXTURE_PT_context		data	crates/interface/data/interface/panels/panels_texture.tsv
+properties	texture	TEXTURE_PT_preview	Preview	data	crates/interface/data/interface/panels/panels_texture.tsv
+properties	texture	TEXTURE_PT_node	Node	data	crates/interface/data/interface/panels/panels_texture.tsv
+properties	texture	TEXTURE_PT_clouds	Clouds	data	crates/interface/data/interface/panels/panels_texture.tsv
+properties	texture	TEXTURE_PT_wood	Wood	data	crates/interface/data/interface/panels/panels_texture.tsv
+properties	texture	TEXTURE_PT_marble	Marble	data	crates/interface/data/interface/panels/panels_texture.tsv
+properties	texture	TEXTURE_PT_magic	Magic	data	crates/interface/data/interface/panels/panels_texture.tsv
+properties	texture	TEXTURE_PT_blend	Blend	data	crates/interface/data/interface/panels/panels_texture.tsv
+properties	texture	TEXTURE_PT_stucci	Stucci	data	crates/interface/data/interface/panels/panels_texture.tsv
+properties	texture	TEXTURE_PT_image	Image	data	crates/interface/data/interface/panels/panels_texture.tsv
+properties	texture	TEXTURE_PT_image_settings	Settings	data	crates/interface/data/interface/panels/panels_texture.tsv
+properties	texture	TEXTURE_PT_image_alpha	Alpha	data	crates/interface/data/interface/panels/panels_texture.tsv
+properties	texture	TEXTURE_PT_image_mapping	Mapping	data	crates/interface/data/interface/panels/panels_texture.tsv
+properties	texture	TEXTURE_PT_image_mapping_crop	Crop	data	crates/interface/data/interface/panels/panels_texture.tsv
+properties	texture	TEXTURE_PT_image_sampling	Sampling	data	crates/interface/data/interface/panels/panels_texture.tsv
+properties	texture	TEXTURE_PT_musgrave	Musgrave	data	crates/interface/data/interface/panels/panels_texture.tsv
+properties	texture	TEXTURE_PT_voronoi	Voronoi	data	crates/interface/data/interface/panels/panels_texture.tsv
+properties	texture	TEXTURE_PT_voronoi_feature_weights	Feature Weights	data	crates/interface/data/interface/panels/panels_texture.tsv
+properties	texture	TEXTURE_PT_distortednoise	Distorted Noise	data	crates/interface/data/interface/panels/panels_texture.tsv
+properties	texture	TEXTURE_PT_influence	Influence	data	crates/interface/data/interface/panels/panels_texture.tsv
+properties	texture	TEXTURE_PT_mapping	Mapping	data	crates/interface/data/interface/panels/panels_texture.tsv
+properties	texture	TEXTURE_PT_colors	Colors	data	crates/interface/data/interface/panels/panels_texture.tsv
+properties	texture	TEXTURE_PT_colors_ramp	Color Ramp	data	crates/interface/data/interface/panels/panels_texture.tsv
+properties	texture	TEXTURE_PT_animation	Animation	data	crates/interface/data/interface/panels/panels_texture.tsv
+properties	texture	TEXTURE_PT_custom_props	Custom Properties	data	crates/interface/data/interface/panels/panels_texture.tsv
+properties	strip	STRIP_PT_strip		data	crates/interface/data/interface/panels/panels_strip.tsv
+properties	strip	STRIP_PT_effect	Effect Strip	data	crates/interface/data/interface/panels/panels_strip.tsv
+properties	strip	STRIP_PT_effect_text_style	Style	data	crates/interface/data/interface/panels/panels_strip.tsv
+properties	strip	STRIP_PT_effect_text_outline	Outline	data	crates/interface/data/interface/panels/panels_strip.tsv
+properties	strip	STRIP_PT_effect_text_shadow	Shadow	data	crates/interface/data/interface/panels/panels_strip.tsv
+properties	strip	STRIP_PT_effect_text_box	Box	data	crates/interface/data/interface/panels/panels_strip.tsv
+properties	strip	STRIP_PT_effect_text_layout	Layout	data	crates/interface/data/interface/panels/panels_strip.tsv
+properties	strip	STRIP_PT_scene	Scene	data	crates/interface/data/interface/panels/panels_strip.tsv
+properties	strip	STRIP_PT_scene_sound	Sound	data	crates/interface/data/interface/panels/panels_strip.tsv
+properties	strip	STRIP_PT_mask	Mask	data	crates/interface/data/interface/panels/panels_strip.tsv
+properties	strip	STRIP_PT_movie_clip	Movie Clip	data	crates/interface/data/interface/panels/panels_strip.tsv
+properties	strip	STRIP_PT_adjust_comp	Compositing	data	crates/interface/data/interface/panels/panels_strip.tsv
+properties	strip	STRIP_PT_adjust_transform	Transform	data	crates/interface/data/interface/panels/panels_strip.tsv
+properties	strip	STRIP_PT_adjust_crop	Crop	data	crates/interface/data/interface/panels/panels_strip.tsv
+properties	strip	STRIP_PT_adjust_video	Video	data	crates/interface/data/interface/panels/panels_strip.tsv
+properties	strip	STRIP_PT_adjust_color	Color	data	crates/interface/data/interface/panels/panels_strip.tsv
+properties	strip	STRIP_PT_adjust_sound	Sound	data	crates/interface/data/interface/panels/panels_strip.tsv
+properties	strip	STRIP_PT_time	Time	data	crates/interface/data/interface/panels/panels_strip.tsv
+properties	strip	STRIP_PT_source	Source	data	crates/interface/data/interface/panels/panels_strip.tsv
+properties	strip	STRIP_PT_custom_props	Custom Properties	unbuilt	
+properties	stripModifier	STRIP_PT_modifiers	Modifiers	data	crates/interface/data/interface/panels/panels_strip_modifier.tsv
+properties	header.properties.stripColorTag	STRIP_PT_color_tag_picker	Color Tag	data	crates/interface/data/interface/panels/panels_header_properties.tsv
+properties	header.properties.stripTextStylePresets	STRIP_PT_effect_text_style_presets	Text Style Presets	unbuilt	
+properties	shaderfx	DATA_PT_shader_fx	Effects	data	crates/interface/data/interface/panels/panels_shaderfx.tsv
+properties	header.properties.options	PROPERTIES_PT_options	Options	data	crates/interface/data/interface/panels/panels_header_properties.tsv
+properties	header.properties.visibility	PROPERTIES_PT_visibility	Visibility	partial	crates/interface/data/interface/panels/panels_header_properties.tsv
+properties	tool.uv_sculpt	IMAGE_PT_uv_sculpt_curve	Falloff	unbuilt	
+properties	tool.uv_sculpt	IMAGE_PT_uv_sculpt_options	Options	named	crates/interface/src/image_editor/popover_layout.rs
+properties	tool.armature_edit	VIEW3D_PT_tools_armatureedit_options	Options	unbuilt	
+properties	data.speaker	DATA_PT_context_speaker		data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.speaker	DATA_PT_speaker	Sound	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.speaker	DATA_PT_distance	Distance	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.speaker	DATA_PT_cone	Cone	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.speaker	DATA_PT_speaker_animation	Animation	data	crates/interface/data/interface/panels/panels_data.tsv
+properties	data.speaker	DATA_PT_custom_props_speaker	Custom Properties	unbuilt	

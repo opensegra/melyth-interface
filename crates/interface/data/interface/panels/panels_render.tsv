@@ -1,0 +1,468 @@
+panel	render	RENDER_PT_context			0	1		
+node	body	0			property	property.engine	RenderSettings.engine	Render Engine	choice	EEVEE	
+node	body	0	381000000000000000000000000000		property	property.device	CyclesRenderSettings.device	Device	choice	GPU Compute	
+panel	render	RENDER_PT_eevee_sampling	Sampling		0	0	3ffc0e7ffffffffffffffffffffffffff	
+panel	render	RENDER_PT_eevee_sampling_viewport	Viewport	RENDER_PT_eevee_sampling	0	0	3ffc0e7ffffffffffffffffffffffffff	
+node	body	0			property	property.taa_samples	SceneEEVEE.taa_samples	Samples	number	16	
+node	body	0			property	property.use_taa_reprojection	SceneEEVEE.use_taa_reprojection	Temporal Reprojection	toggle	1	
+node	body	0			property	property.use_shadow_jitter_viewport	SceneEEVEE.use_shadow_jitter_viewport	Jittered Shadows	toggle	0	
+panel	render	RENDER_PT_eevee_sampling_render	Render	RENDER_PT_eevee_sampling	0	0	3ffc0e7ffffffffffffffffffffffffff	
+node	body	0			property	property.taa_render_samples	SceneEEVEE.taa_render_samples	Samples	number	64	
+panel	render	RENDER_PT_eevee_sampling_shadows	Shadows	RENDER_PT_eevee_sampling	1	0	3ffc0e7ffffffffffffffffffffffffff	
+node	header	0			property	property.use_shadows	SceneEEVEE.use_shadows	Shadows	toggle	1	
+node	body	0			property	property.shadow_ray_count	SceneEEVEE.shadow_ray_count	Rays	number	1	
+node	body	0			property	property.shadow_step_count	SceneEEVEE.shadow_step_count	Steps	number	6	
+node	body	0			property	property.use_volumetric_shadows	SceneEEVEE.use_volumetric_shadows	Volume Shadows	toggle	0	
+node	body	0			property	property.volumetric_shadow_samples	SceneEEVEE.volumetric_shadow_samples	Steps	number	16	
+node	body	0			property	property.shadow_resolution_scale	SceneEEVEE.shadow_resolution_scale	Resolution	number	1.000	
+panel	render	RENDER_PT_eevee_sampling_advanced	Advanced	RENDER_PT_eevee_sampling	1	0	3ffc0e7ffffffffffffffffffffffffff	
+node	body	0			property	property.light_threshold	SceneEEVEE.light_threshold	Light Threshold	number	0.010	
+panel	render	RENDER_PT_eevee_light_paths	Light Paths		1	0	3ffc0e7ffffffffffffffffffffffffff	
+panel	render	RENDER_PT_eevee_clamping	Clamping	RENDER_PT_eevee_light_paths	0	0	3ffc0e7ffffffffffffffffffffffffff	
+panel	render	RENDER_PT_eevee_clamping_surface	Surface	RENDER_PT_eevee_clamping	0	0	3ffc0e7ffffffffffffffffffffffffff	
+node	body	0			property	property.clamp_surface_direct	SceneEEVEE.clamp_surface_direct	Direct Light	number	0.000	
+node	body	0			property	property.clamp_surface_indirect	SceneEEVEE.clamp_surface_indirect	Indirect Light	number	10.000	
+panel	render	RENDER_PT_eevee_clamping_volume	Volume	RENDER_PT_eevee_clamping	0	0	3ffc0e7ffffffffffffffffffffffffff	
+node	body	0			property	property.clamp_volume_direct	SceneEEVEE.clamp_volume_direct	Direct Light	number	0.000	
+node	body	0			property	property.clamp_volume_indirect	SceneEEVEE.clamp_volume_indirect	Indirect Light	number	0.000	
+panel	render	RENDER_PT_eevee_light_paths_intensity	Intensity	RENDER_PT_eevee_light_paths	0	0	3ffc0e7ffffffffffffffffffffffffff	
+node	body	0			property	property.direct_light_intensity	SceneEEVEE.direct_light_intensity	Direct Light	number	1.000	
+node	body	0			property	property.indirect_light_intensity	SceneEEVEE.indirect_light_intensity	Indirect Light	number	1.000	
+panel	render	RENDER_PT_eevee_raytracing	Raytracing		1	0	3ffc0e7ffffffffffffffffffffffffff	
+node	header	0			property	property.use_raytracing	SceneEEVEE.use_raytracing	Use Ray-Tracing	toggle	0	
+node	header	0			separator
+node	header	0			choices		PRESET		preset.RENDER_PT_eevee_raytracing_presets.default	Default
+node	body	0			property	property.ray_tracing_method	SceneEEVEE.ray_tracing_method	Method	choice	Screen-Trace	
+node	body	0			property	property.resolution_scale	RaytraceEEVEE.resolution_scale	Resolution	choice	1:2	
+panel	render	RENDER_PT_eevee_screen_trace	Screen Tracing	RENDER_PT_eevee_raytracing	1	0	3ffc0e7ffffffffffffffffffffffffff	
+node	body	0			property	property.screen_trace_quality	RaytraceEEVEE.screen_trace_quality	Precision	number	0.250	
+node	body	0			property	property.screen_trace_thickness	RaytraceEEVEE.screen_trace_thickness	Thickness	number	0.1 m	
+node	body	0			property	property.use_backface_hit	RaytraceEEVEE.use_backface_hit	Backface	toggle	1	
+node	body	0			property	property.backface_radiance_scale	RaytraceEEVEE.backface_radiance_scale	Backface Radiance Scale	number	0.250	
+panel	render	RENDER_PT_eevee_denoise	Denoising	RENDER_PT_eevee_raytracing	1	0	3ffc0e7ffffffffffffffffffffffffff	
+node	header	0			property	property.use_denoise	RaytraceEEVEE.use_denoise	Denoise	toggle	1	
+node	body	0			property	property.denoise_spatial	RaytraceEEVEE.denoise_spatial	Spatial Reuse	toggle	1	
+node	body	0			property	property.denoise_temporal	RaytraceEEVEE.denoise_temporal	Temporal Accumulation	toggle	1	
+node	body	0			property	property.denoise_bilateral	RaytraceEEVEE.denoise_bilateral	Bilateral Filter	toggle	1	
+panel	render	RENDER_PT_eevee_gi_approximation	Fast GI Approximation	RENDER_PT_eevee_raytracing	1	0	3ffc0e7ffffffffffffffffffffffffff	
+node	header	0			property	property.use_fast_gi	SceneEEVEE.use_fast_gi	Fast GI Approximation	toggle	1	
+node	body	0			property	property.trace_max_roughness	RaytraceEEVEE.trace_max_roughness	Threshold	number	0.500	
+node	body	0			property	property.fast_gi_method	SceneEEVEE.fast_gi_method	Method	choice	Global Illumination	
+node	body	0			property	property.fast_gi_resolution	SceneEEVEE.fast_gi_resolution	Resolution	choice	1:2	
+node	body	0			property	property.fast_gi_ray_count	SceneEEVEE.fast_gi_ray_count	Rays	number	2	
+node	body	0			property	property.fast_gi_step_count	SceneEEVEE.fast_gi_step_count	Steps	number	8	
+node	body	0			property	property.fast_gi_quality	SceneEEVEE.fast_gi_quality	Precision	number	0.250	
+node	body	0			property	property.fast_gi_distance	SceneEEVEE.fast_gi_distance	Distance	number	0 m	
+node	body	0			property	property.fast_gi_thickness_near	SceneEEVEE.fast_gi_thickness_near	Thickness	number	0.1 m	
+node	body	0			property	property.fast_gi_bias	SceneEEVEE.fast_gi_bias	Bias	number	0.05	
+panel	render	RENDER_PT_eevee_volumes	Volumes		1	0	3ffc0e7ffffffffffffffffffffffffff	
+node	body	0			property	property.volumetric_tile_size	SceneEEVEE.volumetric_tile_size	Resolution	choice	1:8	
+node	body	0			property	property.volumetric_samples	SceneEEVEE.volumetric_samples	Steps	number	64	
+node	body	0			property	property.volumetric_sample_distribution	SceneEEVEE.volumetric_sample_distribution	Distribution	number	0.800	
+node	body	0			property	property.volumetric_ray_depth	SceneEEVEE.volumetric_ray_depth	Max Depth	number	16	
+panel	render	RENDER_PT_eevee_volumes_range	Custom Range	RENDER_PT_eevee_volumes	1	0	3ffc0e7ffffffffffffffffffffffffff	
+node	header	0			property	property.use_volume_custom_range	SceneEEVEE.use_volume_custom_range	Volume Custom Range	toggle	0	
+node	body	0			property	property.volumetric_start	SceneEEVEE.volumetric_start	Start	number	0.1 m	
+node	body	0			property	property.volumetric_end	SceneEEVEE.volumetric_end	End	number	100 m	
+panel	render	RENDER_PT_eevee_hair	Curves		1	0	3ffc7efffffffffffffffffffffffffff	
+node	body	0			property	property.hair_type	RenderSettings.hair_type	Shape	choice	Strand	
+node	body	0			property	property.hair_subdiv	RenderSettings.hair_subdiv	Additional Subdivision	number	0	
+panel	render	RENDER_PT_simplify	Simplify		1	0	3ffc7efffffffffffffffffffffffffff	
+node	header	0			property	property.use_simplify	RenderSettings.use_simplify	Use Simplify	toggle	0	
+panel	render	RENDER_PT_simplify_viewport	Viewport	RENDER_PT_simplify	0	0		
+node	body	0			property	property.simplify_subdivision	RenderSettings.simplify_subdivision	Max Subdivision	number	6	
+node	body	0			property	property.simplify_child_particles	RenderSettings.simplify_child_particles	Max Child Particles	number	1.000	#155
+node	body	0			property	property.simplify_volumes	RenderSettings.simplify_volumes	Volume Resolution	number	1.000	
+node	body	0			property	property.use_simplify_normals	RenderSettings.use_simplify_normals	Normals	toggle	0	
+panel	render	RENDER_PT_simplify_render	Render	RENDER_PT_simplify	0	0		
+node	body	0			property	property.simplify_subdivision_render	RenderSettings.simplify_subdivision_render	Max Subdivision	number	6	
+node	body	0			property	property.simplify_child_particles_render	RenderSettings.simplify_child_particles_render	Max Child Particles	number	1.000	#155
+panel	render	RENDER_PT_simplify_greasepencil	Grease Pencil	RENDER_PT_simplify	1	0		
+node	header	0			property	property.simplify_gpencil	RenderSettings.simplify_gpencil	Simplify	toggle	0	#158
+node	body	0			property	property.simplify_gpencil_onplay	RenderSettings.simplify_gpencil_onplay	Playback Only	toggle	0	#158
+node	body	0			property	property.simplify_gpencil_view_fill	RenderSettings.simplify_gpencil_view_fill	Fill	toggle	1	#158
+node	body	0			property	property.simplify_gpencil_modifier	RenderSettings.simplify_gpencil_modifier	Modifiers	toggle	1	#158
+node	body	0			property	property.simplify_gpencil_shader_fx	RenderSettings.simplify_gpencil_shader_fx	Shader Effects	toggle	1	#158
+node	body	0			property	property.simplify_gpencil_tint	RenderSettings.simplify_gpencil_tint	Layers Tinting	toggle	1	#158
+node	body	0			property	property.simplify_gpencil_antialiasing	RenderSettings.simplify_gpencil_antialiasing	Antialiasing	toggle	1	#158
+panel	render	RENDER_PT_eevee_depth_of_field	Depth of Field		1	0	3ffc0e7ffffffffffffffffffffffffff	
+node	body	0			property	property.bokeh_max_size	SceneEEVEE.bokeh_max_size	Max Size	number	100.0	
+node	body	0			property	property.bokeh_threshold	SceneEEVEE.bokeh_threshold	Sprite Threshold	number	1.00	
+node	body	0			property	property.bokeh_neighbor_max	SceneEEVEE.bokeh_neighbor_max	Neighbor Rejection	number	10.00	
+node	body	0			property	property.use_bokeh_jittered	SceneEEVEE.use_bokeh_jittered	Jitter Camera	toggle	0	
+node	body	0			property	property.bokeh_overblur	SceneEEVEE.bokeh_overblur	Over-blur	number	5%	
+panel	render	RENDER_PT_eevee_motion_blur	Motion Blur		1	0	3ffc0e7ffffffffffffffffffffffffff	
+node	header	0			property	property.use_motion_blur	RenderSettings.use_motion_blur	Motion Blur	toggle	0	
+node	body	0			property	property.motion_blur_position	RenderSettings.motion_blur_position	Position	choice	Center on Frame	
+node	body	0			property	property.motion_blur_shutter	RenderSettings.motion_blur_shutter	Shutter	number	0.50	
+node	body	0			separator
+node	body	0			property	property.motion_blur_depth_scale	SceneEEVEE.motion_blur_depth_scale	Bleeding Bias	number	100.00	
+node	body	0			property	property.motion_blur_max	SceneEEVEE.motion_blur_max	Max Blur	number	32 px	
+node	body	0			property	property.motion_blur_steps	SceneEEVEE.motion_blur_steps	Steps	number	1	
+panel	render	RENDER_PT_eevee_motion_blur_curve	Shutter Curve	RENDER_PT_eevee_motion_blur	1	0	3ffc0e7ffffffffffffffffffffffffff	
+node	body	0			operator	template.curve_mapping	Curve Mapping		
+node	body	0			operator	render.shutter_curve_preset	Shutter Curve Preset	SMOOTHCURVE	
+node	body	0			operator	render.shutter_curve_preset.round	Shutter Curve Preset	SPHERECURVE	
+node	body	0			operator	render.shutter_curve_preset.root	Shutter Curve Preset	function	
+node	body	0			operator	render.shutter_curve_preset.sharp	Shutter Curve Preset	SHARPCURVE	
+node	body	0			operator	render.shutter_curve_preset.line	Shutter Curve Preset	LINCURVE	
+node	body	0			operator	render.shutter_curve_preset.max	Shutter Curve Preset	REMOVE	
+panel	render	RENDER_PT_eevee_film	Film		1	0	3ffc0e7ffffffffffffffffffffffffff	
+node	body	0			property	property.filter_size	RenderSettings.filter_size	Filter Size	number	1.50	
+node	body	0			property	property.film_transparent	RenderSettings.film_transparent	Transparent	toggle	0	
+node	body	0			property	property.use_overscan	SceneEEVEE.use_overscan	Overscan	toggle	0	
+node	body	0			property	property.overscan_size	SceneEEVEE.overscan_size	Overscan Size	number	3%	
+panel	render	RENDER_PT_eevee_performance	Performance		1	0	3ffc7efffffffffffffffffffffffffff	
+node	body	0			property	property.use_high_quality_normals	RenderSettings.use_high_quality_normals	High Quality Normals	toggle	0	
+node	body	0			property	property.anisotropic_filter	RenderSettings.anisotropic_filter	Anisotropic Filtering	choice	2×	
+panel	render	RENDER_PT_eevee_performance_memory	Memory	RENDER_PT_eevee_performance	1	0	3ffc0e7ffffffffffffffffffffffffff	
+node	body	0			property	property.shadow_pool_size	SceneEEVEE.shadow_pool_size	Shadow Pool	choice	512 MB	
+node	body	0			property	property.gi_irradiance_pool_size	SceneEEVEE.gi_irradiance_pool_size	Light Probes Volume Pool	choice	16 MB	
+panel	render	RENDER_PT_eevee_performance_viewport	Viewport	RENDER_PT_eevee_performance	1	0	3ffc0e7ffffffffffffffffffffffffff	
+node	body	0			property	property.preview_pixel_size	RenderSettings.preview_pixel_size	Pixel Size	choice	Automatic	
+panel	render	RENDER_PT_eevee_performance_compositor	Compositor	RENDER_PT_eevee_performance	1	0	3ffc7efffffffffffffffffffffffffff	
+node	body	0			property	property.compositor_device	RenderSettings.compositor_device	Device	choice	GPU	
+node	body	0			property	property.compositor_precision	RenderSettings.compositor_precision	Precision	choice	Auto	
+panel	render	RENDER_PT_eevee_performance_compositor_denoise_settings	Denoise Nodes	RENDER_PT_eevee_performance_compositor	1	0	3ffc7efffffffffffffffffffffffffff	
+node	body	0			property	property.compositor_denoise_device	RenderSettings.compositor_denoise_device	Denoising Device	choice	Auto	
+node	body	0			property	property.compositor_denoise_preview_quality	RenderSettings.compositor_denoise_preview_quality	Preview Quality	choice	Balanced	
+node	body	0			property	property.compositor_denoise_final_quality	RenderSettings.compositor_denoise_final_quality	Final Quality	choice	High	
+panel	render	RENDER_PT_opengl_sampling	Sampling		0	0	70800000000000000000000000000	
+node	body	0			property	property.render_aa	SceneDisplay.render_aa	Render	choice	8 Samples	
+node	body	0			property	property.viewport_aa	SceneDisplay.viewport_aa	Viewport	choice	Single Pass Anti-Aliasing	
+panel	render	RENDER_PT_opengl_lighting	Lighting		0	0	70800000000000000000000000000	
+node	body	0			property	property.light	View3DShading.light	Lighting	choice	Studio	
+node	body	0			operator	template.icon_view	Icon View		
+node	body	0	when View3DShading.type == "SOLID" && View3DShading.light == "STUDIO" && PreferencesSystem.use_studio_light_edit		property	property.use_studio_light_edit	PreferencesSystem.use_studio_light_edit	Disable Studio Light Edit	toggle	0		NONE
+node	body	0			operator	screen.userpref_show.lights	Open Preferences...	PREFERENCES	
+node	body	0			property	property.use_world_space_lighting	View3DShading.use_world_space_lighting	World Space Lighting	toggle	0	
+node	body	0			property	property.studiolight_rotate_z	View3DShading.studiolight_rotate_z	Rotation	number	0°	
+node	body	0	when View3DShading.type == "SOLID" && View3DShading.light == "MATCAP"		operator	view3d.toggle_matcap_flip		ARROW_LEFTRIGHT	
+node	body	0	when View3DShading.type == "MATERIAL"		property	property.use_scene_lights	View3DShading.use_scene_lights	Scene Lights	toggle	0	
+node	body	0	when View3DShading.type == "MATERIAL"		property	property.use_scene_world	View3DShading.use_scene_world	Scene World	toggle	0	
+node	body	0	when View3DShading.type == "MATERIAL" && !View3DShading.use_scene_world		property	property.use_studiolight_view_rotation	View3DShading.use_studiolight_view_rotation		toggle	1		WORLD
+node	body	0	when View3DShading.type == "MATERIAL" && !View3DShading.use_scene_world		property	property.studiolight_intensity	View3DShading.studiolight_intensity	Strength	number	1.000	
+node	body	0	when View3DShading.type == "MATERIAL" && !View3DShading.use_scene_world		property	property.studiolight_background_alpha	View3DShading.studiolight_background_alpha	World Opacity	number	0.000	
+node	body	0	when View3DShading.type == "MATERIAL" && !View3DShading.use_scene_world		property	property.studiolight_background_blur	View3DShading.studiolight_background_blur	Blur	number	0.500	
+node	body	0	when View3DShading.type == "RENDERED"		property	property.use_scene_lights_render	View3DShading.use_scene_lights_render	Scene Lights	toggle	1	
+node	body	0	when View3DShading.type == "RENDERED"		property	property.use_scene_world_render	View3DShading.use_scene_world_render	Scene World	toggle	1	
+node	body	0	when View3DShading.type == "RENDERED" && !View3DShading.use_scene_world_render		property	property.studiolight_intensity	View3DShading.studiolight_intensity	Strength	number	1.000	
+node	body	0	when View3DShading.type == "RENDERED" && !View3DShading.use_scene_world_render		property	property.studiolight_background_alpha	View3DShading.studiolight_background_alpha	World Opacity	number	0.000	
+node	body	0	when View3DShading.type == "RENDERED" && !View3DShading.use_scene_world_render		property	property.studiolight_background_blur	View3DShading.studiolight_background_blur	Blur	number	0.500	
+panel	render	RENDER_PT_opengl_color	Object Color		0	0	70800000000000000000000000000	
+node	body	0			property	property.color_type	View3DShading.color_type	Color	choice	Material	
+node	body	0	when View3DShading.color_type == "SINGLE"		property	property.single_color	View3DShading.single_color		number	0.8,0.8,0.8	
+panel	render	RENDER_PT_opengl_options	Options		0	0	70800000000000000000000000000	
+node	body	0			property	property.show_backface_culling	View3DShading.show_backface_culling	Backface Culling	toggle	0	
+node	body	0			property	property.show_object_outline	View3DShading.show_object_outline	Outline	toggle	0	
+node	body	0			property	property.object_outline_color	View3DShading.object_outline_color	Outline Color	number	0.000|0.000|0.000	
+node	body	0			property	property.show_specular_highlight	View3DShading.show_specular_highlight	Specular Lighting	toggle	1	
+node	body	0	when View3DShading.type == "WIREFRAME"		property	property.show_xray_wireframe	View3DShading.show_xray_wireframe		toggle	1	
+node	body	0	when		active	View3DShading.show_xray_wireframe
+node	body	1	when View3DShading.type == "WIREFRAME"		property	property.xray_alpha_wireframe	View3DShading.xray_alpha_wireframe	X-Ray	number	0.500	
+node	body	0			property	property.show_xray	View3DShading.show_xray	Show X-Ray	toggle	0	
+node	body	0			property	property.xray_alpha	View3DShading.xray_alpha	X-Ray	number	0.500	
+node	body	0			property	property.show_shadows	View3DShading.show_shadows	Shadow	toggle	0	
+node	body	0			property	property.shadow_intensity	View3DShading.shadow_intensity	Shadow	number	0.500	
+node	body	0			property	property.use_dof	View3DShading.use_dof	Depth of Field	toggle	0	
+node	body	0			property	property.show_cavity	View3DShading.show_cavity	Cavity	toggle	0	
+node	body	0			property	property.cavity_type	View3DShading.cavity_type	Type	choice	World	
+node	body	0			label	World Space
+node	body	0			property	property.cavity_ridge_factor	View3DShading.cavity_ridge_factor	Ridge	number	1.000	
+node	body	0			property	property.cavity_valley_factor	View3DShading.cavity_valley_factor	Valley	number	1.000	
+node	body	0	when		active	!View3DShading.show_xray && View3DShading.show_cavity || View3DShading.xray_alpha == "1" && View3DShading.show_cavity
+node	body	1	when View3DShading.cavity_type == "SCREEN" || View3DShading.cavity_type == "BOTH"		property	property.curvature_ridge_factor	View3DShading.curvature_ridge_factor	Ridge	number	1.000	
+node	body	0	when		active	!View3DShading.show_xray && View3DShading.show_cavity || View3DShading.xray_alpha == "1" && View3DShading.show_cavity
+node	body	1	when View3DShading.cavity_type == "SCREEN" || View3DShading.cavity_type == "BOTH"		property	property.curvature_valley_factor	View3DShading.curvature_valley_factor	Valley	number	1.000	
+panel	render	RENDER_PT_opengl_film	Film		1	0	70800000000000000000000000000	
+node	body	0			property	property.film_transparent	RenderSettings.film_transparent	Transparent	toggle	0	
+panel	render	CYCLES_RENDER_PT_sampling	Sampling		0	0	381000000000000000000000000000	
+panel	render	CYCLES_RENDER_PT_sampling_viewport	Viewport	CYCLES_RENDER_PT_sampling	0	0	1fff800000000000000000000000000	
+node	header	0			choices	Viewport Sampling Presets	PRESET		preset.CYCLES_PT_viewport_sampling_presets.final	Final	preset.CYCLES_PT_viewport_sampling_presets.preview	Preview
+node	body	0			property	property.use_preview_adaptive_sampling	CyclesRenderSettings.use_preview_adaptive_sampling	Noise Threshold	toggle	1	
+node	body	0			property	property.preview_adaptive_threshold	CyclesRenderSettings.preview_adaptive_threshold	Adaptive Sampling Threshold	number	0.1000	
+node	body	0			property	property.preview_samples	CyclesRenderSettings.preview_samples	Max Samples	number	1024	
+node	body	0			property	property.preview_adaptive_min_samples	CyclesRenderSettings.preview_adaptive_min_samples	Min Samples	number	0	
+panel	render	CYCLES_RENDER_PT_sampling_viewport_denoise	Denoise	CYCLES_RENDER_PT_sampling_viewport	1	0	1fff800000000000000000000000000	
+node	header	0			property	property.use_preview_denoising	CyclesRenderSettings.use_preview_denoising	Use Viewport Denoising	toggle	0	
+node	body	0			property	property.preview_denoiser	CyclesRenderSettings.preview_denoiser	Denoiser	choice	Automatic	
+node	body	0			property	property.preview_denoising_input_passes	CyclesRenderSettings.preview_denoising_input_passes	Passes	choice	Albedo	
+node	body	0			property	property.preview_denoising_prefilter	CyclesRenderSettings.preview_denoising_prefilter	Prefilter	choice	Fast	
+node	body	0			property	property.preview_denoising_quality	CyclesRenderSettings.preview_denoising_quality	Quality	choice	Balanced	
+node	body	0			property	property.preview_denoising_start_sample	CyclesRenderSettings.preview_denoising_start_sample	Start Sample	number	1	
+node	body	0			property	property.preview_denoising_use_gpu	CyclesRenderSettings.preview_denoising_use_gpu	Use GPU	toggle	1	
+panel	render	CYCLES_RENDER_PT_sampling_render	Render	CYCLES_RENDER_PT_sampling	0	0	1fff800000000000000000000000000	
+node	header	0			choices	Sampling Presets	PRESET		preset.CYCLES_PT_sampling_presets.final	Final	preset.CYCLES_PT_sampling_presets.preview	Preview
+node	body	0			property	property.use_adaptive_sampling	CyclesRenderSettings.use_adaptive_sampling	Noise Threshold	toggle	1	
+node	body	0			property	property.adaptive_threshold	CyclesRenderSettings.adaptive_threshold	Adaptive Sampling Threshold	number	0.0100	
+node	body	0			property	property.samples	CyclesRenderSettings.samples	Max Samples	number	4096	
+node	body	0			property	property.adaptive_min_samples	CyclesRenderSettings.adaptive_min_samples	Min Samples	number	0	
+node	body	0			property	property.time_limit	CyclesRenderSettings.time_limit	Time Limit	number	0.00	
+panel	render	CYCLES_RENDER_PT_sampling_render_denoise	Denoise	CYCLES_RENDER_PT_sampling_render	1	0	1fff800000000000000000000000000	
+node	header	0			property	property.use_denoising	CyclesRenderSettings.use_denoising	Use Denoising	toggle	1	
+node	body	0			property	property.denoiser	CyclesRenderSettings.denoiser	Denoiser	choice	OpenImageDenoise	
+node	body	0			property	property.denoising_input_passes	CyclesRenderSettings.denoising_input_passes	Passes	choice	Albedo and Normal	
+node	body	0			property	property.denoising_prefilter	CyclesRenderSettings.denoising_prefilter	Prefilter	choice	Accurate	
+node	body	0			property	property.denoising_quality	CyclesRenderSettings.denoising_quality	Quality	choice	High	
+node	body	0			property	property.denoising_use_gpu	CyclesRenderSettings.denoising_use_gpu	Use GPU	toggle	0	
+panel	render	CYCLES_RENDER_PT_sampling_path_guiding	Path Guiding	CYCLES_RENDER_PT_sampling	1	0		
+node	header	0	when		property	property.use_guiding	CyclesRenderSettings.use_guiding		toggle	0	
+node	body	0	when		active	CyclesRenderSettings.use_guiding
+node	body	1	when		property	property.guiding_training_samples	CyclesRenderSettings.guiding_training_samples	Training Samples	number	128	
+node	body	0	when		active	CyclesRenderSettings.use_guiding
+node	body	1	when		property	property.use_surface_guiding	CyclesRenderSettings.use_surface_guiding	Surface	toggle	1	
+node	body	0	when		active	CyclesRenderSettings.use_guiding
+node	body	1	when		property	property.use_volume_guiding	CyclesRenderSettings.use_volume_guiding	Volume	toggle	1	
+node	body	0	when		active	CyclesRenderSettings.use_guiding
+node	body	1	when CyclesRenderSettings.use_guiding		label	May work poorly with render tiling	INFO
+panel	render	CYCLES_RENDER_PT_sampling_path_guiding_debug	Debug	CYCLES_RENDER_PT_sampling_path_guiding	1	0		
+node	body	0	when		active	CyclesRenderSettings.use_guiding
+node	body	1	when		property	property.guiding_distribution_type	CyclesRenderSettings.guiding_distribution_type	Distribution Type	choice	Parallax-Aware VMM	
+node	body	0	when		active	CyclesRenderSettings.use_guiding
+node	body	1	when		property	property.guiding_roughness_threshold	CyclesRenderSettings.guiding_roughness_threshold	Guiding Roughness Threshold	number	0.050	
+node	body	0	when		active	CyclesRenderSettings.use_guiding
+node	body	1	when		property	property.guiding_directional_sampling_type	CyclesRenderSettings.guiding_directional_sampling_type	Directional Sampling Type	choice	Re-sampled Importance Sampling	
+node	body	0	when		active	CyclesRenderSettings.use_guiding
+node	body	1	when		property	property.surface_guiding_probability	CyclesRenderSettings.surface_guiding_probability	Surface Guiding Probability	number	0.500	
+node	body	0	when		active	CyclesRenderSettings.use_guiding
+node	body	1	when		property	property.volume_guiding_probability	CyclesRenderSettings.volume_guiding_probability	Volume Guiding Probability	number	0.500	
+node	body	0	when		active	CyclesRenderSettings.use_guiding
+node	body	1	when		property	property.use_deterministic_guiding	CyclesRenderSettings.use_deterministic_guiding	Deterministic	toggle	1	
+node	body	0	when		active	CyclesRenderSettings.use_guiding
+node	body	1	when		property	property.use_guiding_direct_light	CyclesRenderSettings.use_guiding_direct_light	Guide Direct Light	toggle	1	
+node	body	0	when		active	CyclesRenderSettings.use_guiding
+node	body	1	when		property	property.use_guiding_mis_weights	CyclesRenderSettings.use_guiding_mis_weights	Use MIS Weights	toggle	1	
+panel	render	CYCLES_RENDER_PT_sampling_lights	Lights	CYCLES_RENDER_PT_sampling	1	0	1fff800000000000000000000000000	
+node	body	0			property	property.use_light_tree	CyclesRenderSettings.use_light_tree	Light Tree	toggle	1	
+node	body	0			property	property.light_sampling_threshold	CyclesRenderSettings.light_sampling_threshold	Light Threshold	number	0.01	
+panel	render	CYCLES_RENDER_PT_sampling_advanced	Advanced	CYCLES_RENDER_PT_sampling	1	0	1fff800000000000000000000000000	
+node	body	0			property	property.sampling_pattern	CyclesRenderSettings.sampling_pattern	Pattern	choice	Automatic	
+node	body	0			property	property.seed	CyclesRenderSettings.seed	Seed	number	0	
+node	body	0			property	property.use_animated_seed	CyclesRenderSettings.use_animated_seed	Use Animated Seed	toggle	0	
+node	body	0			separator
+node	body	0	when PreferencesExperimental.use_cycles_debug && PreferencesView.show_developer_ui		property	property.use_pixel_jitter	CyclesRenderSettings.use_pixel_jitter	Use Pixel Jitter	toggle	0	
+node	body	0	when CyclesRenderSettings.sampling_pattern == "TABULATED_SOBOL"		property	property.auto_scrambling_distance	CyclesRenderSettings.auto_scrambling_distance	Automatic	toggle	0	
+node	body	0	when CyclesRenderSettings.sampling_pattern == "TABULATED_SOBOL"		property	property.preview_scrambling_distance	CyclesRenderSettings.preview_scrambling_distance	Viewport	toggle	0	
+node	body	0	when CyclesRenderSettings.sampling_pattern == "TABULATED_SOBOL"		property	property.scrambling_distance	CyclesRenderSettings.scrambling_distance	Multiplier	number	1.000	
+node	body	0			property	property.min_light_bounces	CyclesRenderSettings.min_light_bounces	Min Light Bounces	number	0	
+node	body	0			property	property.min_transparent_bounces	CyclesRenderSettings.min_transparent_bounces	Min Transparent Bounces	number	0	
+node	body	0	when samples > 0		property	property.use_layer_samples	CyclesRenderSettings.use_layer_samples	Layer Samples	choice	Use	
+panel	render	CYCLES_RENDER_PT_sampling_advanced_sample_subset	Sample Subset	CYCLES_RENDER_PT_sampling_advanced	1	0	1fff800000000000000000000000000	
+node	header	0			property	property.use_sample_subset	CyclesRenderSettings.use_sample_subset	Use Sample Subset	toggle	0	
+node	body	0			property	property.sample_offset	CyclesRenderSettings.sample_offset	Offset	number	0	
+node	body	0			property	property.sample_subset_length	CyclesRenderSettings.sample_subset_length	Length	number	2048	
+panel	render	CYCLES_RENDER_PT_light_paths	Light Paths		1	0	381000000000000000000000000000	
+node	header	0			choices	Integrator Presets	PRESET		preset.CYCLES_PT_integrator_presets.default	Default	preset.CYCLES_PT_integrator_presets.direct_light	Direct Light	preset.CYCLES_PT_integrator_presets.fast_global_illumination	Fast Global Illumination	preset.CYCLES_PT_integrator_presets.full_global_illumination	Full Global Illumination	preset.CYCLES_PT_integrator_presets.limited_global_illumination	Limited Global Illumination
+panel	render	CYCLES_RENDER_PT_light_paths_max_bounces	Max Bounces	CYCLES_RENDER_PT_light_paths	0	0	1fff800000000000000000000000000	
+node	body	0			property	property.max_bounces	CyclesRenderSettings.max_bounces	Total	number	12	
+node	body	0			property	property.diffuse_bounces	CyclesRenderSettings.diffuse_bounces	Diffuse	number	4	
+node	body	0			property	property.glossy_bounces	CyclesRenderSettings.glossy_bounces	Glossy	number	4	
+node	body	0			property	property.transmission_bounces	CyclesRenderSettings.transmission_bounces	Transmission	number	12	
+node	body	0			property	property.volume_bounces	CyclesRenderSettings.volume_bounces	Volume	number	0	
+node	body	0			property	property.transparent_max_bounces	CyclesRenderSettings.transparent_max_bounces	Transparent	number	8	
+panel	render	CYCLES_RENDER_PT_light_paths_clamping	Clamping	CYCLES_RENDER_PT_light_paths	0	0	1fff800000000000000000000000000	
+node	body	0			property	property.sample_clamp_direct	CyclesRenderSettings.sample_clamp_direct	Direct Light	number	0.00	
+node	body	0			property	property.sample_clamp_indirect	CyclesRenderSettings.sample_clamp_indirect	Indirect Light	number	10.00	
+panel	render	CYCLES_RENDER_PT_light_paths_caustics	Caustics	CYCLES_RENDER_PT_light_paths	0	0	1fff800000000000000000000000000	
+node	body	0			property	property.blur_glossy	CyclesRenderSettings.blur_glossy	Filter Glossy	number	1.00	
+node	body	0			property	property.caustics_reflective	CyclesRenderSettings.caustics_reflective	Reflective	toggle	1	
+node	body	0			property	property.caustics_refractive	CyclesRenderSettings.caustics_refractive	Refractive	toggle	1	
+panel	render	CYCLES_RENDER_PT_light_paths_fast_gi	Fast GI Approximation	CYCLES_RENDER_PT_light_paths	1	0	1fff800000000000000000000000000	
+node	header	0			property	property.use_fast_gi	CyclesRenderSettings.use_fast_gi	Fast GI Approximation	toggle	0	
+node	body	0			property	property.fast_gi_method	CyclesRenderSettings.fast_gi_method	Method	choice	Replace	
+node	body	0			property	property.ao_factor	WorldLighting.ao_factor	AO Factor	number	1.00	
+node	body	0			property	property.distance	WorldLighting.distance	AO Distance	number	10 m	
+node	body	0			property	property.ao_bounces	CyclesRenderSettings.ao_bounces	Viewport Bounces	number	1	
+node	body	0			property	property.ao_bounces_render	CyclesRenderSettings.ao_bounces_render	Render Bounces	number	1	
+panel	render	CYCLES_RENDER_PT_volumes	Volumes		1	0	381000000000000000000000000000	
+node	body	0			property	property.volume_biased	CyclesRenderSettings.volume_biased	Biased	toggle	0	
+node	body	0	when CyclesRenderSettings.volume_biased		property	property.volume_step_rate	CyclesRenderSettings.volume_step_rate	Step Rate Render	number	1.000	
+node	body	0	when CyclesRenderSettings.volume_biased		property	property.volume_preview_step_rate	CyclesRenderSettings.volume_preview_step_rate	Viewport	number	1.000	
+node	body	0	when CyclesRenderSettings.volume_biased		property	property.volume_max_steps	CyclesRenderSettings.volume_max_steps	Max Steps	number	1024	
+panel	render	CYCLES_RENDER_PT_subdivision	Subdivision		1	0	381000000000000000000000000000	
+node	body	0			property	property.dicing_rate	CyclesRenderSettings.dicing_rate	Dicing Rate Render	number	1.00	
+node	body	0			property	property.preview_dicing_rate	CyclesRenderSettings.preview_dicing_rate	Viewport	number	8.00	
+node	body	0			separator
+node	body	0			property	property.offscreen_dicing_scale	CyclesRenderSettings.offscreen_dicing_scale	Offscreen Scale	number	4.00	
+node	body	0			property	property.max_subdivisions	CyclesRenderSettings.max_subdivisions	Max Subdivisions	number	12	
+node	body	0			property	property.dicing_camera	CyclesRenderSettings.dicing_camera	Dicing Camera	reference	None	
+panel	render	CYCLES_RENDER_PT_curves	Curves		1	0	381000000000000000000000000000	
+node	body	0			property	property.shape	CyclesCurveRenderSettings.shape	Shape	choice	Rounded Ribbons	
+node	body	0			property	property.subdivisions	CyclesCurveRenderSettings.subdivisions	Curve Subdivisions	number	2	
+panel	render	CYCLES_RENDER_PT_curves_viewport_display	Viewport Display	CYCLES_RENDER_PT_curves	1	0	1fff800000000000000000000000000	
+node	body	0			property	property.hair_type	RenderSettings.hair_type	Shape	choice	Strand	
+node	body	0			property	property.hair_subdiv	RenderSettings.hair_subdiv	Additional Subdivision	number	0	
+panel	render	CYCLES_RENDER_PT_simplify	Simplify		1	0	381000000000000000000000000000	
+node	header	0			property	property.use_simplify	RenderSettings.use_simplify	Use Simplify	toggle	0	
+panel	render	CYCLES_RENDER_PT_simplify_viewport	Viewport	CYCLES_RENDER_PT_simplify	0	0	1fff800000000000000000000000000	
+node	body	0			property	property.simplify_subdivision	RenderSettings.simplify_subdivision	Max Subdivision	number	6	
+node	body	0			property	property.simplify_child_particles	RenderSettings.simplify_child_particles	Child Particles	number	1.000	
+node	body	0			property	property.use_simplify_normals	RenderSettings.use_simplify_normals	Normals	toggle	0	
+node	body	0			property	property.simplify_volumes	RenderSettings.simplify_volumes	Volume Resolution	number	1.000	
+node	body	0			separator
+node	body	0			property	property.texture_resolution	CyclesRenderSettings.texture_resolution	Texture Resolution	number	1.00	
+node	body	0			property	property.texture_limit	CyclesRenderSettings.texture_limit	Texture Size Limit	choice	No Limit	
+panel	render	CYCLES_RENDER_PT_simplify_render	Render	CYCLES_RENDER_PT_simplify	0	0	1fff800000000000000000000000000	
+node	body	0			property	property.simplify_subdivision_render	RenderSettings.simplify_subdivision_render	Max Subdivision	number	6	
+node	body	0			property	property.simplify_child_particles_render	RenderSettings.simplify_child_particles_render	Child Particles	number	1.000	
+node	body	0			separator
+node	body	0			property	property.texture_resolution_render	CyclesRenderSettings.texture_resolution_render	Texture Resolution	number	1.00	
+node	body	0			property	property.texture_limit_render	CyclesRenderSettings.texture_limit_render	Texture Size Limit	choice	No Limit	
+panel	render	CYCLES_RENDER_PT_simplify_culling	Culling	CYCLES_RENDER_PT_simplify	1	0	1fff800000000000000000000000000	
+node	body	0			property	property.use_camera_cull	CyclesRenderSettings.use_camera_cull	Camera Culling	toggle	0	
+node	body	0			property	property.camera_cull_margin	CyclesRenderSettings.camera_cull_margin	Camera Cull Margin	number	0.10	
+node	body	0			property	property.use_distance_cull	CyclesRenderSettings.use_distance_cull	Distance Culling	toggle	0	
+node	body	0			property	property.distance_cull_margin	CyclesRenderSettings.distance_cull_margin	Cull Distance	number	50 m	
+panel	render	CYCLES_VIEW3D_PT_simplify_greasepencil	Grease Pencil	CYCLES_RENDER_PT_simplify	1	0	1fff800000000000000000000000000	
+node	header	0			property	property.simplify_gpencil	RenderSettings.simplify_gpencil	Simplify	toggle	0	#158
+node	body	0			property	property.simplify_gpencil_onplay	RenderSettings.simplify_gpencil_onplay	Playback Only	toggle	0	#158
+node	body	0			property	property.simplify_gpencil_view_fill	RenderSettings.simplify_gpencil_view_fill	Fill	toggle	1	#158
+node	body	0			property	property.simplify_gpencil_modifier	RenderSettings.simplify_gpencil_modifier	Modifiers	toggle	1	#158
+node	body	0			property	property.simplify_gpencil_shader_fx	RenderSettings.simplify_gpencil_shader_fx	Shader Effects	toggle	1	#158
+node	body	0			property	property.simplify_gpencil_tint	RenderSettings.simplify_gpencil_tint	Layers Tinting	toggle	1	#158
+node	body	0			property	property.simplify_gpencil_antialiasing	RenderSettings.simplify_gpencil_antialiasing	Antialiasing	toggle	1	#158
+panel	render	CYCLES_RENDER_PT_motion_blur	Motion Blur		1	0	381000000000000000000000000000	
+node	header	0			property	property.use_motion_blur	RenderSettings.use_motion_blur	Motion Blur	toggle	0	
+node	body	0			property	property.motion_blur_position	RenderSettings.motion_blur_position	Position	choice	Center on Frame	
+node	body	0			property	property.motion_blur_shutter	RenderSettings.motion_blur_shutter	Shutter	number	0.50	
+node	body	0			separator
+node	body	0			property	property.rolling_shutter_type	CyclesRenderSettings.rolling_shutter_type	Rolling Shutter	choice	None	
+node	body	0			property	property.rolling_shutter_duration	CyclesRenderSettings.rolling_shutter_duration	Rolling Shutter Duration	number	0.10	
+panel	render	CYCLES_RENDER_PT_motion_blur_curve	Shutter Curve	CYCLES_RENDER_PT_motion_blur	1	0	1fff800000000000000000000000000	
+node	body	0			operator	template.curve_mapping	Curve Mapping		
+node	body	0			operator	render.shutter_curve_preset	Shutter Curve Preset	SMOOTHCURVE	
+node	body	0			operator	render.shutter_curve_preset.round	Shutter Curve Preset	SPHERECURVE	
+node	body	0			operator	render.shutter_curve_preset.root	Shutter Curve Preset	function	
+node	body	0			operator	render.shutter_curve_preset.sharp	Shutter Curve Preset	SHARPCURVE	
+node	body	0			operator	render.shutter_curve_preset.line	Shutter Curve Preset	LINCURVE	
+node	body	0			operator	render.shutter_curve_preset.max	Shutter Curve Preset	REMOVE	
+panel	render	CYCLES_RENDER_PT_film	Film		1	0	381000000000000000000000000000	
+node	body	0			property	property.film_exposure	CyclesRenderSettings.film_exposure	Exposure	number	1.00	
+panel	render	CYCLES_RENDER_PT_film_pixel_filter	Pixel Filter	CYCLES_RENDER_PT_film	0	0	1fff800000000000000000000000000	
+node	body	0			property	property.pixel_filter_type	CyclesRenderSettings.pixel_filter_type	Type	choice	Blackman-Harris	
+node	body	0			property	property.filter_width	CyclesRenderSettings.filter_width	Width	number	1.50	
+panel	render	CYCLES_RENDER_PT_film_transparency	Transparent	CYCLES_RENDER_PT_film	0	0	1fff800000000000000000000000000	
+node	header	0			property	property.film_transparent	RenderSettings.film_transparent	Transparent	toggle	0	
+node	body	0			property	property.film_transparent_glass	CyclesRenderSettings.film_transparent_glass	Transparent Glass	toggle	0	
+node	body	0			property	property.film_transparent_roughness	CyclesRenderSettings.film_transparent_roughness	Roughness Threshold	number	0.10	
+panel	render	CYCLES_RENDER_PT_performance	Performance		1	0	381000000000000000000000000000	
+node	header	0			choices	Performance Presets	PRESET		preset.CYCLES_PT_performance_presets.default	Default	preset.CYCLES_PT_performance_presets.faster_render	Faster Render	preset.CYCLES_PT_performance_presets.lower_memory	Lower Memory
+panel	render	CYCLES_RENDER_PT_performance_compositor	Compositor	CYCLES_RENDER_PT_performance	1	0	1fff800000000000000000000000000	
+node	body	0			property	property.compositor_device	RenderSettings.compositor_device	Device	choice	GPU	
+node	body	0			property	property.compositor_precision	RenderSettings.compositor_precision	Precision	choice	Auto	
+panel	render	CYCLES_RENDER_PT_performance_compositor_denoise_settings	Denoise Nodes	CYCLES_RENDER_PT_performance_compositor	1	0	1fff800000000000000000000000000	
+node	body	0			property	property.compositor_denoise_device	RenderSettings.compositor_denoise_device	Denoising Device	choice	Auto	
+node	body	0			property	property.compositor_denoise_preview_quality	RenderSettings.compositor_denoise_preview_quality	Preview Quality	choice	Balanced	
+node	body	0			property	property.compositor_denoise_final_quality	RenderSettings.compositor_denoise_final_quality	Final Quality	choice	High	
+panel	render	CYCLES_RENDER_PT_performance_threads	Threads	CYCLES_RENDER_PT_performance	0	0	1fff800000000000000000000000000	
+node	body	0			property	property.threads_mode	RenderSettings.threads_mode	Threads Mode	choice	Auto-Detect	
+node	body	0			property	property.threads	RenderSettings.threads	Threads	number	8	
+panel	render	CYCLES_RENDER_PT_performance_memory	Memory	CYCLES_RENDER_PT_performance	0	0	1fff800000000000000000000000000	
+node	body	0			property	property.tile_size	CyclesRenderSettings.tile_size	Tile Size	number	2048	
+panel	render	CYCLES_RENDER_PT_performance_texture_cache	Texture Cache	CYCLES_RENDER_PT_performance	0	0	1fff800000000000000000000000000	
+node	header	0			property	property.use_texture_cache	RenderSettings.use_texture_cache	Texture Cache	toggle	1	
+node	body	0			property	property.use_auto_generate_texture_cache	RenderSettings.use_auto_generate_texture_cache	Auto Generate	toggle	0	
+node	body	0			operator	render.generate_texture_cache	Generate		
+node	body	0			operator	render.clear_texture_cache	Clear		
+node	body	0	when		active	render.use_texture_cache
+node	body	1	when PreferencesExperimental.use_cycles_debug && PreferencesView.show_developer_ui		property	property.debug_use_texture_cache_eviction	CyclesRenderSettings.debug_use_texture_cache_eviction	Cache Eviction	toggle	1	
+node	body	0	when		active	CyclesRenderSettings.debug_use_texture_cache_eviction
+node	body	1	when		active	render.use_texture_cache
+node	body	2	when PreferencesExperimental.use_cycles_debug && PreferencesView.show_developer_ui		property	property.debug_texture_cache_preserve_unused	CyclesRenderSettings.debug_texture_cache_preserve_unused	Preserve Unused MB	number	0	
+panel	render	CYCLES_RENDER_PT_performance_acceleration_structure	Acceleration Structure	CYCLES_RENDER_PT_performance	0	0	1fff800000000000000000000000000	
+node	body	0			property	property.debug_use_spatial_splits	CyclesRenderSettings.debug_use_spatial_splits	Use Spatial Splits	toggle	0	
+node	body	0	when with_embree		property	property.debug_use_compact_bvh	CyclesRenderSettings.debug_use_compact_bvh	Use Compact BVH	toggle	0	
+node	body	0			property	property.debug_bvh_time_steps	CyclesRenderSettings.debug_bvh_time_steps	BVH Time Steps	number	0	
+node	body	0			property	property.debug_use_hair_bvh	CyclesRenderSettings.debug_use_hair_bvh	Use Curves BVH	toggle	1	
+node	body	0	when with_embree		property	property.debug_use_compact_bvh	CyclesRenderSettings.debug_use_compact_bvh	Use Compact BVH	toggle	0	
+panel	render	CYCLES_RENDER_PT_performance_final_render	Final Render	CYCLES_RENDER_PT_performance	0	0	1fff800000000000000000000000000	
+node	body	0			property	property.use_persistent_data	RenderSettings.use_persistent_data	Persistent Data	toggle	0	
+panel	render	CYCLES_RENDER_PT_performance_viewport	Viewport	CYCLES_RENDER_PT_performance	0	0	1fff800000000000000000000000000	
+node	body	0			property	property.preview_pixel_size	RenderSettings.preview_pixel_size	Pixel Size	choice	Automatic	
+panel	render	CYCLES_RENDER_PT_bake	Bake		1	0	381000000000000000000000000000	
+node	body	0	when render.bake.use_multires		operator	object.bake_image	Bake	RENDER_STILL	
+node	body	0	when render.bake.use_multires		property	property.type	BakeSettings.type	Bake Type	choice	Normals	
+node	body	0			operator	object.bake	Bake		
+node	body	0			property	property.use_multires	BakeSettings.use_multires	Bake from Multires	toggle	0	#1786
+node	body	0			property	property.bake_type	CyclesRenderSettings.bake_type	Bake Type	choice	Combined	
+node	body	0			property	property.view_from	BakeSettings.view_from	View From	choice	Above Surface	
+panel	render	CYCLES_RENDER_PT_bake_influence	Influence	CYCLES_RENDER_PT_bake	0	0	1fff800000000000000000000000000	
+node	body	0	when CyclesRenderSettings.bake_type == "NORMAL"		property	property.normal_space	BakeSettings.normal_space	Space	choice	Tangent	
+node	body	0	when CyclesRenderSettings.bake_type == "NORMAL"		property	property.normal_r	BakeSettings.normal_r	Swizzle R	choice	+X	
+node	body	0	when CyclesRenderSettings.bake_type == "NORMAL"		property	property.normal_g	BakeSettings.normal_g	G	choice	+Y	
+node	body	0	when CyclesRenderSettings.bake_type == "NORMAL"		property	property.normal_b	BakeSettings.normal_b	B	choice	+Z	
+node	body	0			property	property.use_pass_direct	BakeSettings.use_pass_direct	Direct	toggle	1	
+node	body	0			property	property.use_pass_indirect	BakeSettings.use_pass_indirect	Indirect	toggle	1	
+node	body	0			property	property.use_pass_diffuse	BakeSettings.use_pass_diffuse	Diffuse	toggle	1	
+node	body	0			property	property.use_pass_glossy	BakeSettings.use_pass_glossy	Glossy	toggle	1	
+node	body	0			property	property.use_pass_transmission	BakeSettings.use_pass_transmission	Transmission	toggle	1	
+node	body	0			property	property.use_pass_emit	BakeSettings.use_pass_emit	Emission	toggle	1	
+node	body	0	when CyclesRenderSettings.bake_type == "DIFFUSE" || CyclesRenderSettings.bake_type == "GLOSSY" || CyclesRenderSettings.bake_type == "TRANSMISSION"		property	property.use_pass_color	BakeSettings.use_pass_color	Color	toggle	1	
+panel	render	CYCLES_RENDER_PT_bake_selected_to_active	Selected to Active	CYCLES_RENDER_PT_bake	1	0	1fff800000000000000000000000000	
+node	header	0			property	property.use_selected_to_active	BakeSettings.use_selected_to_active	Selected to Active	toggle	0	
+node	body	0			property	property.use_cage	BakeSettings.use_cage	Cage	toggle	0	
+node	body	0	when		active	render.bake.use_selected_to_active
+node	body	1	when render.bake.use_cage		property	property.cage_object	BakeSettings.cage_object	Cage Object	reference		
+node	body	0			property	property.cage_extrusion	BakeSettings.cage_extrusion	Extrusion	number	0 m	
+node	body	0			property	property.max_ray_distance	BakeSettings.max_ray_distance	Max Ray Distance	number	0 m	
+panel	render	CYCLES_RENDER_PT_bake_output	Output	CYCLES_RENDER_PT_bake	0	0	1fff800000000000000000000000000	
+node	body	0	when render.bake.use_multires && render.bake.type == "DISPLACEMENT" || render.bake.use_multires && render.bake.type == "VECTOR_DISPLACEMENT"		property	property.use_lores_mesh	BakeSettings.use_lores_mesh	Low Resolution Mesh	toggle	0	
+node	body	0	when render.bake.use_multires && render.bake.type == "VECTOR_DISPLACEMENT"		property	property.displacement_space	BakeSettings.displacement_space	Space	choice	Object	
+node	body	0			property	property.target	BakeSettings.target	Target	choice	Image Textures	
+node	body	0			property	property.use_clear	BakeSettings.use_clear	Clear Image	toggle	1	
+panel	render	CYCLES_RENDER_PT_bake_output_margin	Margin	CYCLES_RENDER_PT_bake_output	0	0	1fff800000000000000000000000000	
+node	body	0			property	property.margin_type	BakeSettings.margin_type	Type	choice	Adjacent Faces	
+node	body	0			property	property.margin	BakeSettings.margin	Size	number	16 px	
+panel	render	CYCLES_RENDER_PT_debug	Debug		1	0	state in developerCyclesDebug|developerCyclesDebugSystemOther	
+node	body	0	when		property	property.debug_use_cpu_sse42	CyclesRenderSettings.debug_use_cpu_sse42	SSE42	toggle	1	
+node	body	0	when		property	property.debug_use_cpu_avx2	CyclesRenderSettings.debug_use_cpu_avx2	AVX2	toggle	1	
+node	body	0	when		property	property.debug_bvh_layout	CyclesRenderSettings.debug_bvh_layout	BVH	choice	Embree	
+node	body	0	when		separator
+node	body	0	when		property	property.debug_use_metal_adaptive_compile	CyclesRenderSettings.debug_use_metal_adaptive_compile	Adaptive Compile	toggle	0	
+node	body	0	when		property	property.debug_use_cuda_adaptive_compile	CyclesRenderSettings.debug_use_cuda_adaptive_compile	Adaptive Compile	toggle	0	
+node	body	0	when		property	property.debug_use_optix_debug	CyclesRenderSettings.debug_use_optix_debug	Module Debug	toggle	0	
+node	body	0	when		separator
+node	body	0	when		property	property.debug_use_hip_adaptive_compile	CyclesRenderSettings.debug_use_hip_adaptive_compile	Adaptive Compile	toggle	0	
+node	body	0	when		separator
+node	body	0	when		property	property.debug_bvh_type	CyclesRenderSettings.debug_bvh_type	Viewport BVH	choice	Dynamic BVH	
+node	body	0	when		separator
+node	body	0	when with_debug		property	property.direct_light_sampling_type	CyclesRenderSettings.direct_light_sampling_type	Direct Light Sampling	choice	Multiple Importance Sampling	
+panel	render	RENDER_PT_gpencil	Grease Pencil		1	0		
+panel	render	RENDER_PT_grease_pencil_viewport	Viewport	RENDER_PT_gpencil	1	0		
+node	body	0			property	property.antialias_threshold	SceneGpencil.antialias_threshold	SMAA Threshold	number	1.000	#158
+panel	render	RENDER_PT_grease_pencil_render	Render	RENDER_PT_gpencil	1	0		
+node	body	0			property	property.antialias_threshold_render	SceneGpencil.antialias_threshold_render	SMAA Threshold	number	0.250	#158
+node	body	0			property	property.aa_samples	SceneGpencil.aa_samples	SSAA Samples	number	8	#158
+node	body	0			property	property.motion_blur_steps	SceneEEVEE.motion_blur_steps	Motion Blur Steps	number	8	#158
+panel	render	RENDER_PT_freestyle	Freestyle		1	0		
+node	header	0			property	property.use_freestyle	RenderSettings.use_freestyle	Use Freestyle	toggle	0	
+node	body	0			property	property.line_thickness_mode	RenderSettings.line_thickness_mode	Line Thickness Mode	choice	Absolute	
+node	body	0			property	property.line_thickness	RenderSettings.line_thickness	Line Thickness	number	1.000	
+panel	render	RENDER_PT_color_management	Color Management		1	0		
+node	body	0			property	property.display_device	ColorManagedDisplaySettings.display_device	Display	choice	sRGB	
+node	body	0			separator
+node	body	0			property	property.view_transform	ColorManagedViewSettings.view_transform	View	choice	AgX	
+node	body	0			property	property.look	ColorManagedViewSettings.look	Look	choice	None	
+node	body	0			property	property.exposure	ColorManagedViewSettings.exposure	Exposure	number	0.000	
+node	body	0			property	property.gamma	ColorManagedViewSettings.gamma	Gamma	number	1.000	
+panel	render	RENDER_PT_color_management_curves	Curves	RENDER_PT_color_management	1	0		
+node	header	0			property	property.use_curve_mapping	ColorManagedViewSettings.use_curve_mapping	Use Curves	toggle	0	
+node	body	0			operator	template.curve_mapping	Curve Mapping		
+panel	render	RENDER_PT_color_management_white_balance	White Balance	RENDER_PT_color_management	1	0		
+node	header	0			property	property.use_white_balance	ColorManagedViewSettings.use_white_balance	Use White Balance	toggle	0	
+node	header	0			choices	White Balance Presets	PRESET		preset.RENDER_PT_color_management_white_balance_presets.illuminant_a	Illuminant A	preset.RENDER_PT_color_management_white_balance_presets.illuminant_b	Illuminant B	preset.RENDER_PT_color_management_white_balance_presets.illuminant_c	Illuminant C	preset.RENDER_PT_color_management_white_balance_presets.illuminant_d50	Illuminant D50	preset.RENDER_PT_color_management_white_balance_presets.illuminant_d55	Illuminant D55	preset.RENDER_PT_color_management_white_balance_presets.illuminant_d65	Illuminant D65	preset.RENDER_PT_color_management_white_balance_presets.illuminant_d75	Illuminant D75	preset.RENDER_PT_color_management_white_balance_presets.illuminant_d93	Illuminant D93	preset.RENDER_PT_color_management_white_balance_presets.illuminant_e	Illuminant E	preset.RENDER_PT_color_management_white_balance_presets.illuminant_f1	Illuminant F1	preset.RENDER_PT_color_management_white_balance_presets.illuminant_f2	Illuminant F2	preset.RENDER_PT_color_management_white_balance_presets.illuminant_f3	Illuminant F3	preset.RENDER_PT_color_management_white_balance_presets.illuminant_f4	Illuminant F4	preset.RENDER_PT_color_management_white_balance_presets.illuminant_f5	Illuminant F5	preset.RENDER_PT_color_management_white_balance_presets.illuminant_f6	Illuminant F6	preset.RENDER_PT_color_management_white_balance_presets.illuminant_f7	Illuminant F7	preset.RENDER_PT_color_management_white_balance_presets.illuminant_f8	Illuminant F8	preset.RENDER_PT_color_management_white_balance_presets.illuminant_f9	Illuminant F9	preset.RENDER_PT_color_management_white_balance_presets.illuminant_f10	Illuminant F10	preset.RENDER_PT_color_management_white_balance_presets.illuminant_f11	Illuminant F11	preset.RENDER_PT_color_management_white_balance_presets.illuminant_f12	Illuminant F12	preset.RENDER_PT_color_management_white_balance_presets.illuminant_led-b1	Illuminant LED-B1	preset.RENDER_PT_color_management_white_balance_presets.illuminant_led-b2	Illuminant LED-B2	preset.RENDER_PT_color_management_white_balance_presets.illuminant_led-b3	Illuminant LED-B3	preset.RENDER_PT_color_management_white_balance_presets.illuminant_led-b4	Illuminant LED-B4	preset.RENDER_PT_color_management_white_balance_presets.illuminant_led-b5	Illuminant LED-B5	preset.RENDER_PT_color_management_white_balance_presets.illuminant_led-bh1	Illuminant LED-BH1	preset.RENDER_PT_color_management_white_balance_presets.illuminant_led-rgb1	Illuminant LED-RGB1	preset.RENDER_PT_color_management_white_balance_presets.illuminant_led-v1	Illuminant LED-V1	preset.RENDER_PT_color_management_white_balance_presets.illuminant_led-v2	Illuminant LED-V2
+node	header	0			operator	ui.eyedropper_color.scene.view_settings.white_balance_whitepoint	Eyedropper	EYEDROPPER	
+node	body	0			property	property.white_balance_temperature	ColorManagedViewSettings.white_balance_temperature	Temperature	number	6500	
+node	body	0			property	property.white_balance_tint	ColorManagedViewSettings.white_balance_tint	Tint	number	10.0	
+panel	render	RENDER_PT_color_management_working_space	Working Space	RENDER_PT_color_management	1	0		
+node	body	0			label	File
+node	body	0			operator	wm.set_working_color_space	Linear Rec.709		
+node	body	0			property	property.name	ColorManagedSequencerColorspaceSettings.name	Sequencer	text		#159
+panel	render	RENDER_PT_color_management_advanced	Advanced	RENDER_PT_color_management	1	0		
+node	body	0			property	property.emulation	ColorManagedDisplaySettings.emulation	Display Emulation	choice	Automatic	
+panel	render	RENDER_PT_hydra_debug	Hydra Debug		1	0		
+node	body	0	when		property	property.export_method	SceneHydra.export_method	Export Method	choice	Hydra	
+panel	render	PROPERTIES_PT_navigation_bar	Navigation Bar		0	1		
+node	body	0	when SpaceProperties.search_filter		property	property.context	SpaceProperties.context		choice	Render	
+node	body	0	when !SpaceProperties.search_filter		property	property.context	SpaceProperties.context		choice	Render	
+node	body	0	when		separator

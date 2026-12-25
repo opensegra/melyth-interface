@@ -1,0 +1,163 @@
+form	split
+panel	{prefix}gltf_export.file		headless
+node	body	0		typed_choice	{prefix}export_format	Format	export_format
+node	body	0	{prefix}export_format && {prefix}export_format == "GLTF_SEPARATE"	group
+node	body	1		toggle	{prefix}export_keep_originals	Keep Original
+node	body	1	!{prefix}export_keep_originals	text	{prefix}export_texture_dir	Textures
+node	body	0		text	{prefix}export_copyright	Copyright
+node	body	0	!text:exporter.kind	toggle	{prefix}will_save_settings	Remember Export Settings
+panel	{prefix}gltf_export.collection	Collection	closed	text:exporter.kind
+node	body	0		toggle	{prefix}at_collection_center	Export at Collection Center
+panel	{prefix}gltf_export.include	Include
+node	body	0	!text:exporter.kind	headed	Limit to
+node	body	1		toggle	{prefix}use_selection	Selected Objects
+node	body	1		toggle	{prefix}use_visible	Visible Objects
+node	body	1		toggle	{prefix}use_renderable	Renderable Objects
+node	body	1		toggle	{prefix}use_active_collection	Active Collection
+node	body	1	{prefix}use_active_collection	toggle	{prefix}use_active_collection_with_nested	Include Nested Collections
+node	body	1		toggle	{prefix}use_active_scene	Active Scene
+node	body	0		headed	Data
+node	body	1		toggle	{prefix}export_extras	Custom Properties
+node	body	1		toggle	{prefix}export_cameras	Cameras
+node	body	1		toggle	{prefix}export_lights	Punctual Lights
+panel	{prefix}gltf_export.transform	Transform	closed
+node	body	0		toggle	{prefix}export_yup	+Y Up
+panel	{prefix}gltf_export.data	Data	closed
+node	body	0		headed	Scene Graph
+node	body	1		toggle	{prefix}export_gn_mesh	Geometry Nodes Instances (Experimental)
+node	body	1		toggle	{prefix}export_gpu_instances	GPU Instances
+node	body	1		toggle	{prefix}export_hierarchy_flatten_objs	Flatten Object Hierarchy
+node	body	1		toggle	{prefix}export_hierarchy_full_collections	Full Collection Hierarchy
+node	body	0		headed	Mesh
+node	body	1		toggle	{prefix}export_apply	Apply Modifiers
+node	body	1		toggle	{prefix}export_texcoords	UVs
+node	body	1		toggle	{prefix}export_normals	Normals
+node	body	1		enabled	{prefix}export_normals
+node	body	2		toggle	{prefix}export_tangents	Tangents
+node	body	1		toggle	{prefix}export_attributes	Attributes
+node	body	1		toggle	{prefix}use_mesh_edges	Loose Edges
+node	body	1		toggle	{prefix}use_mesh_vertices	Loose Points
+node	body	1		toggle	{prefix}export_shared_accessors	Shared Accessors
+node	body	0		typed_choice	{prefix}export_vertex_color	Use Vertex Color	export_vertex_color
+node	body	0	{prefix}export_vertex_color && {prefix}export_vertex_color == "NAME"	text	{prefix}export_vertex_color_name	Vertex Color Name
+node	body	0		toggle	{prefix}export_all_vertex_colors	Export All Vertex Colors
+node	body	0		toggle	{prefix}export_active_vertex_color_when_no_material	Export Active Vertex Color When No Material
+node	body	0		headed	Shape Keys
+node	body	1		toggle	{prefix}export_morph	Shape Keys
+node	body	1	{prefix}export_morph	group
+node	body	2		enabled	{prefix}export_normals
+node	body	3		toggle	{prefix}export_morph_normal	Shape Key Normals
+node	body	2		enabled	{prefix}export_morph_normal
+node	body	3		toggle	{prefix}export_morph_tangent	Shape Key Tangents
+node	body	0	{prefix}export_morph	headed	Optimize Shape Keys
+node	body	1		toggle	{prefix}export_try_sparse_sk	Use Sparse Accessor if Better
+node	body	1		enabled	{prefix}export_try_sparse_sk
+node	body	2		toggle	{prefix}export_try_omit_sparse_sk	Omitting Sparse Accessor if Data Is Empty
+node	body	0		headed	Armature
+node	body	1		enabled	{prefix}export_skins
+node	body	2		toggle	{prefix}export_rest_position_armature	Use Rest Position Armature
+node	body	1		enabled	{prefix}export_skins && {prefix}export_force_sampling
+node	body	2		toggle	{prefix}export_def_bones	Export Deformation Bones Only
+node	body	1		enabled	{prefix}export_skins
+node	body	2		toggle	{prefix}export_armature_object_remove	Remove Armature Object
+node	body	2		toggle	{prefix}export_hierarchy_flatten_bones	Flatten Bone Hierarchy
+node	body	2		toggle	{prefix}export_leaf_bone	Add Leaf Bones
+node	body	0		headed	Skinning
+node	body	1		toggle	{prefix}export_skins	Skinning
+node	body	0		enabled	{prefix}export_skins && !{prefix}export_all_influences
+node	body	1		whole	{prefix}export_influence_nb	Bone Influences	1	64
+node	body	0		enabled	{prefix}export_skins
+node	body	1		toggle	{prefix}export_all_influences	Include All Bone Influences
+node	body	0		typed_choice	{prefix}export_import_convert_lighting_mode	Lighting Mode	export_import_convert_lighting_mode
+panel	{prefix}gltf_export.material	Material	closed
+node	body	0		typed_choice	{prefix}export_materials	Materials	export_materials
+node	body	0		enabled	{prefix}export_materials && {prefix}export_materials == "EXPORT"
+node	body	1		typed_choice	{prefix}export_image_format	Images	export_image_format
+node	body	0	{prefix}export_image_format != "NONE"	group
+node	body	1		enabled	{prefix}export_materials && {prefix}export_materials == "EXPORT"
+node	body	2		whole	{prefix}export_image_quality	Image Quality	0	100
+node	body	0		enabled	{prefix}export_materials && {prefix}export_materials == "EXPORT" && {prefix}export_image_format != "WEBP"
+node	body	1		toggle	{prefix}export_image_add_webp	Create WebP
+node	body	1		toggle	{prefix}export_image_webp_fallback	WebP Fallback
+node	body	0		headed	Unused
+node	body	1		enabled	{prefix}export_materials && {prefix}export_materials == "EXPORT"
+node	body	2		toggle	{prefix}export_unused_images	Unused Images
+node	body	2		toggle	{prefix}export_unused_textures	Prepare Unused Textures
+panel	{prefix}gltf_export.compression	Compression	closed
+node	body	0		toggle	{prefix}export_draco_mesh_compression_enable	Draco Mesh Compression
+node	body	0		enabled	{prefix}export_draco_mesh_compression_enable
+node	body	1		whole	{prefix}export_draco_mesh_compression_level	Compression Level	0	10
+node	body	1		whole	{prefix}export_draco_position_quantization	Quantize Position	0	30
+node	body	1		whole	{prefix}export_draco_normal_quantization	Normal	0	30
+node	body	1		whole	{prefix}export_draco_texcoord_quantization	Tex Coord	0	30
+node	body	1		whole	{prefix}export_draco_color_quantization	Color	0	30
+node	body	1		whole	{prefix}export_draco_generic_quantization	Generic	0	30
+node	body	0		toggle	{prefix}export_meshopt_compression_enable	Meshopt Compression
+node	body	0		enabled	{prefix}export_meshopt_compression_enable
+node	body	1		typed_choice	{prefix}export_meshopt_extension	Meshopt Extension	export_meshopt_extension
+panel	{prefix}gltf_export.gltfpack	gltfpack	closed
+node	body	0		headed	gltfpack
+node	body	1		enabled	!text:gltf.gltfpack_missing
+node	body	2		toggle	{prefix}export_use_gltfpack	Use Gltfpack
+node	body	0	text:gltf.gltfpack_missing	row
+node	body	1		label_icon	{text:gltf.gltfpack_missing}	ERROR
+node	body	1		operator	gltf.install_gltfpack	Install…
+node	body	0		enabled	!text:gltf.gltfpack_missing
+node	body	1		headed	Textures
+node	body	2		toggle	{prefix}export_gltfpack_tc	KTX2 Compression
+node	body	1		whole	{prefix}export_gltfpack_tq	Texture Encoding Quality	1	10
+node	body	1		real	{prefix}export_gltfpack_si	Mesh Simplification Ratio	0	1	0.01	3
+node	body	1		toggle	{prefix}export_gltfpack_sa	Aggressive Mesh Simplification
+node	body	1		toggle	{prefix}export_gltfpack_slb	Lock Mesh Border Vertices
+node	body	1		whole	{prefix}export_gltfpack_vp	Position Quantization	1	16
+node	body	1		whole	{prefix}export_gltfpack_vt	Texture Coordinate Quantization	1	16
+node	body	1		whole	{prefix}export_gltfpack_vn	Normal/Tangent Quantization	1	16
+node	body	1		whole	{prefix}export_gltfpack_vc	Vertex Color Quantization	1	16
+node	body	1		typed_choice	{prefix}export_gltfpack_vpi	Vertex Position Attributes	export_gltfpack_vpi
+node	body	1		headed	Miscellaneous
+node	body	2		toggle	{prefix}export_gltfpack_noq	Disable Quantization
+node	body	2		toggle	{prefix}export_gltfpack_kn	Keep Named Nodes
+panel	{prefix}gltf_export.export_animations	Animation	closed
+node	header	0		toggle	{prefix}export_animations	
+node	body	0		typed_choice	{prefix}export_animation_mode	Animation Mode	export_animation_mode
+node	body	0	{prefix}export_animation_mode && {prefix}export_animation_mode == "ACTIVE_ACTIONS"	text	{prefix}export_nla_strips_merged_animation_name	Merged Animation Name
+node	body	0		headed	Bake & Merge
+node	body	1		enabled	{prefix}export_force_sampling && {prefix}export_animation_mode != "NLA_TRACKS" && {prefix}export_animation_mode != "SCENE"
+node	body	2		toggle	{prefix}export_bake_animation	Bake All Objects Animations
+node	body	1	{prefix}export_animation_mode && {prefix}export_animation_mode == "SCENE"	toggle	{prefix}export_anim_scene_split_object	Split Animation by Object
+node	body	0		enabled	{prefix}export_force_sampling && {prefix}export_animation_mode && {prefix}export_animation_mode == "ACTIONS"
+node	body	1		typed_choice	{prefix}export_merge_animation	Merge Animation	export_merge_animation
+node	body	0		headed	Rest & Ranges
+node	body	1		toggle	{prefix}export_current_frame	Use Current Frame as Object Rest Transformations
+node	body	1		enabled	{prefix}export_animation_mode != "SCENE"
+node	body	2		toggle	{prefix}export_frame_range	Limit to Playback Frame Range
+node	body	1		toggle	{prefix}export_anim_slide_to_zero	Set All glTF Animation Starting at 0
+node	body	0		typed_choice	{prefix}export_negative_frame	Negative Frames	export_negative_frame
+node	body	0		headed	Armature
+node	body	1		enabled	{prefix}export_animation_mode && {prefix}export_animation_mode == "ACTIONS"
+node	body	2		toggle	{prefix}export_anim_single_armature	Export all Armature Actions
+node	body	1		toggle	{prefix}export_reset_pose_bones	Reset Pose Bones Between Actions
+node	body	0		headed	Shape Keys
+node	body	1		toggle	{prefix}export_morph_animation	Shape Keys Animation
+node	body	1		toggle	{prefix}export_morph_reset_sk_data	Reset Shape Keys Between Actions
+node	body	0		headed	Sampling
+node	body	1		toggle	{prefix}export_force_sampling	Sampling Animations
+node	body	0		whole	{prefix}export_frame_step	Sampling Rate	1	120
+node	body	0		typed_choice	{prefix}export_sampling_interpolation_fallback	Sampling Interpolation Fallback	export_sampling_interpolation_fallback
+node	body	0		headed	Animation Pointer
+node	body	1		enabled	{prefix}export_animation_mode && {prefix}export_animation_mode == "NLA_TRACKS" || {prefix}export_animation_mode && {prefix}export_animation_mode == "SCENE"
+node	body	2		toggle	{prefix}export_pointer_animation	Export Animation Pointer (Experimental)
+node	body	1		enabled	{prefix}export_animation_mode && {prefix}export_animation_mode == "NLA_TRACKS" && {prefix}export_pointer_animation || {prefix}export_animation_mode && {prefix}export_animation_mode == "SCENE" && {prefix}export_pointer_animation
+node	body	2		toggle	{prefix}export_convert_animation_pointer	Convert TRS/Weights to Animation Pointer
+node	body	0		headed	Optimize
+node	body	1		toggle	{prefix}export_optimize_animation_size	Optimize Animation Size
+node	body	1		toggle	{prefix}export_optimize_animation_keep_anim_armature	Force Keeping Channels for Bones
+node	body	1		toggle	{prefix}export_optimize_animation_keep_anim_object	Force Keeping Channels for Objects
+node	body	1		toggle	{prefix}export_optimize_disable_viewport	Disable Viewport for Other Objects
+node	body	0	{prefix}export_animation_mode && {prefix}export_animation_mode == "ACTIONS" || {prefix}export_animation_mode && {prefix}export_animation_mode == "ACTIVE_ACTIONS"	headed	Extra Animations
+node	body	1		toggle	{prefix}export_extra_animations	Prepare Extra Animations
+node	body	0	{prefix}export_animation_mode && {prefix}export_animation_mode == "ACTIONS" || {prefix}export_animation_mode && {prefix}export_animation_mode == "ACTIVE_ACTIONS" || {prefix}export_animation_mode && {prefix}export_animation_mode == "BROADCAST"	headed	Action Filter
+node	body	1		toggle	{prefix}export_action_filter	Filter Actions
+node	body	1	{prefix}export_action_filter	group
+node	body	2		each	gltf.actions
+node	body	3		toggle	gltf.action_filter.{id}	{label}

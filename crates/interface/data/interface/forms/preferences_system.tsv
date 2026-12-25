@@ -1,0 +1,38 @@
+form	split
+panel	system.sound	Sound	closed
+node	body	0		arriving	Audio Device	#157
+node	body	0		arriving	Channels	#157
+node	body	0		arriving	Mixing Buffer	#157
+node	body	0		arriving	Sample Rate	#157
+node	body	0		arriving	Sample Format	#157
+panel	system.media	Media
+node	body	0		choice_reason	system.media_backend	Media Backend	FFMPEG=FFmpeg|NATIVE=Built-in	FFMPEG	{text:system.media_backend_reason}
+node	body	0	text:system.media_backend_reason	dimmed	{text:system.media_backend_reason}
+node	body	0	text:system.media_backend_reason	label	Install it in Settings ▸ Drivers, then choose FFmpeg here. Until then the built-in backend opens only what it can read.
+panel	system.render_devices	Render Devices
+node	body	0		arriving	Render Device	L12 (#43)
+panel	USERPREF_PT_system_display_graphics	Display Graphics
+node	body	0		arriving	Backend	L12 (#1248)
+node	body	0		arriving	Device	L12 (#1248)
+panel	USERPREF_PT_system_os_settings	Operating System Settings
+node	body	0		label	Open Melyth projects with this copy
+node	body	0		arriving	Register	#157
+node	body	0		arriving	Unregister	#157
+node	body	0		arriving	For All Users	#157
+panel	system.network	Network
+node	body	0		arriving	Allow Online Access	#157
+node	body	0		arriving	Time Out	#157
+node	body	0		arriving	Connection Limit	#157
+panel	system.memory_limits	Memory & Limits
+node	body	0		whole	system.undo_steps	Undo Steps	0	256
+node	body	0		whole	system.undo_memory_limit	Undo Memory Limit	0	32767	MiB
+node	body	0		toggle	system.global_undo	Global Undo
+node	body	0		arriving	Console Scrollback Lines	#157
+node	body	0		whole	system.texture_time_out	Texture Time Out	0	3600
+node	body	0		whole	system.texture_collection_rate	Garbage Collection Rate	1	3600
+node	body	0		whole	system.vbo_time_out	VBO Time Out	0	3600
+node	body	0		whole	system.vbo_collection_rate	Garbage Collection Rate	1	3600
+node	body	0		whole	system.geometry_nodes_stack_limit	Geometry Nodes Stack Limit	1	2147483647
+panel	system.video_sequencer	Video Sequencer
+node	body	0		arriving	Memory Cache Limit	#157
+node	body	0		arriving	Proxy Setup	#157

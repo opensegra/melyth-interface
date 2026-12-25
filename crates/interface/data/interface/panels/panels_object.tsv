@@ -1,0 +1,166 @@
+panel	object	OBJECT_PT_context_object			0	1		
+node	body	0			operator	template.ID	Data-Block		
+panel	object	OBJECT_PT_transform	Transform		0	0	3fffffffffffffffffffffffdffffffff	
+node	body	0	3fffffffffffffffffffffffdffffffff		property	property.location	Object.location	Location	number	0 m|0 m|0 m	
+node	body	0	3fffffffffffffffffffffffdffffffff		property	property.lock_location	Object.lock_location	Lock Location	toggle	0	
+node	body	0	3fffffffffffffffffffffffdfc333fe7		property	property.rotation_euler	Object.rotation_euler	Rotation	number	0°|-0°|0°	
+node	body	0	1fff800000000000000000000c44008		property	property.rotation_quaternion	Object.rotation_quaternion	Rotation	number	1.000|0.000|0.000|0.000	
+node	body	0	1fff800000000000000000003088010		property	property.rotation_axis_angle	Object.rotation_axis_angle	Rotation	number	0.000|0.000|1.000|0.000	
+node	body	0	1fff800000000000000000003ccc018		property	property.lock_rotation_w	Object.lock_rotation_w	Lock Rotation (4D Angle)	toggle	0	
+node	body	0	3fffffffffffffffffffffffdffffffff		property	property.lock_rotation	Object.lock_rotation	Lock Rotation	toggle	0	
+node	body	0	3fffffffffffffffffffffffdffffffff		property	property.rotation_mode	Object.rotation_mode	Mode	choice	XYZ Euler	
+node	body	0	3fffffffffffffffffffffffdffffffff		property	property.scale	Object.scale	Scale	number	1.000|1.000|1.000	
+node	body	0	3fffffffffffffffffffffffdffffffff		property	property.lock_scale	Object.lock_scale	Lock Scale	toggle	0	
+panel	object	OBJECT_PT_delta_transform	Delta Transform	OBJECT_PT_transform	1	0		
+node	body	0			property	property.delta_location	Object.delta_location	Location	number	0 m|0 m|0 m	
+node	body	0	3fffffffffffffffffffffffffc333fe7		property	property.delta_rotation_euler	Object.delta_rotation_euler	Rotation	number	0°|0°|0°	
+node	body	0	1fff800000000000000000000c44008		property	property.delta_rotation_quaternion	Object.delta_rotation_quaternion	Rotation	number	1.000|0.000|0.000|0.000	
+node	body	0			property	property.delta_scale	Object.delta_scale	Scale	number	1.000|1.000|1.000	
+panel	object	OBJECT_PT_parent_inverse_transform	Parent Inverse Transform	OBJECT_PT_transform	1	0	1fff8003fffffff00000000783c2004	
+node	body	0			operator	template.matrix	Matrix		
+node	body	0			operator	object.parent_clear.clear_inverse	Clear Parent Inverse Transform		
+panel	object	OBJECT_PT_relations	Relations		1	0	3fffffffffffffffffffffffdffffffff	
+node	body	0			property	property.parent	Object.parent	Parent	reference	None	
+node	body	0			property	property.parent_type	Object.parent_type	Parent Type	choice	Object	
+node	body	0	when Object.parent && Object.parent_type == "BONE" && Object.type == "ARMATURE"		property	property.parent_bone	Object.parent_bone	Parent Bone	search		
+node	body	0	when Object.parent && Object.parent_type == "BONE" && Object.type == "ARMATURE"		property	property.parent_bone_head_tail_factor	Object.parent_bone_head_tail_factor	Head/Tail	number	1.000	
+node	body	0	when !Object.parent && Object.parent_type == "VERTEX" || Object.parent_type == "VERTEX" || Object.type != "ARMATURE" && Object.parent_type == "VERTEX"		property	property.parent_vertices	Object.parent_vertices	Parent Vertex	number	0,0,0	
+node	body	0	when !Object.parent && Object.parent_type == "VERTEX" || Object.parent_type == "VERTEX" || Object.type != "ARMATURE" && Object.parent_type == "VERTEX"		property	property.use_parent_final_indices	Object.use_parent_final_indices	Use Final Indices	toggle	0	
+node	body	0	when !Object.parent && Object.parent_type == "VERTEX_3" || Object.parent_type == "VERTEX_3" || Object.type != "ARMATURE" && Object.parent_type == "VERTEX_3"		property	property.parent_vertices	Object.parent_vertices	Parent Vertices	number	0,0,0	
+node	body	0	when !Object.parent && Object.parent_type == "VERTEX_3" || Object.parent_type == "VERTEX_3" || Object.type != "ARMATURE" && Object.parent_type == "VERTEX_3"		property	property.use_parent_final_indices	Object.use_parent_final_indices	Use Final Indices	toggle	0	
+node	body	0			property	property.use_camera_lock_parent	Object.use_camera_lock_parent	Camera Parent Lock	toggle	0	
+node	body	0			separator
+node	body	0			property	property.track_axis	Object.track_axis	Tracking Axis	choice	+Y	
+node	body	0			property	property.up_axis	Object.up_axis	Up Axis	choice	Z	
+node	body	0			separator
+node	body	0			property	property.pass_index	Object.pass_index	Pass Index	number	0	
+panel	object	OBJECT_PT_collections	Collections		1	0	3fffffffffffffffffffffffdffffffff	
+node	body	0			operator	object.collection_link	Add to Collection		
+node	body	0			operator	object.collection_add	Add to Collection	ADD	
+node	body	0			property	property.name		Name	text	Collection	
+node	body	0			operator	object.collection_remove	Remove Collection	X	
+node	body	0			submenu	COLLECTION_MT_context_menu	Collection Specials	DOWNARROW_HLT
+node	body	0			property	property.instance_offset	Collection.instance_offset	Instance Offset	number	0 m|0 m|0 m	
+panel	object	OBJECT_PT_instancing	Instancing		1	0	3fffffc00001800c000600301ffffffff	
+node	body	0			property	property.instance_type	Object.instance_type	Instance Type	choice	None	
+node	body	0	when Object.instance_type == "VERTS"		property	property.use_instance_vertices_rotation	Object.use_instance_vertices_rotation	Align to Vertex Normal	toggle	0	
+node	body	0	when Object.instance_type == "COLLECTION"		property	property.instance_collection	Object.instance_collection	Collection	reference		
+node	body	0	when Object.instance_type != "NONE" || Object.particle_systems		property	property.show_instancer_for_viewport	Object.show_instancer_for_viewport	Viewport	toggle	1	
+node	body	0	when Object.instance_type != "NONE" || Object.particle_systems		property	property.show_instancer_for_render	Object.show_instancer_for_render	Render	toggle	1	
+panel	object	OBJECT_PT_instancing_size	Scale by Face Size	OBJECT_PT_instancing	0	0		
+node	header	0	when		property	property.use_instance_faces_scale	Object.use_instance_faces_scale		toggle	0	
+node	body	0	when		active	Object.use_instance_faces_scale
+node	body	1	when		property	property.instance_faces_scale	Object.instance_faces_scale	Factor	number	1.000	
+panel	object	OBJECT_PT_motion_paths	Motion Paths		1	0	3fffffffffffffffffffffffdffffffff	
+node	body	0			property	property.type	Object.type	Paths Type	choice	In Range	
+node	body	0			property	property.range	AnimVizMotionPaths.range	Calculation Range	choice	Scene Frame Range	
+node	body	0	when AnimVizMotionPaths.type == "CURRENT_FRAME"		property	property.frame_before	AnimVizMotionPaths.frame_before	Frame Range Before	number	0	
+node	body	0	when AnimVizMotionPaths.type == "CURRENT_FRAME"		property	property.frame_after	AnimVizMotionPaths.frame_after	After	number	0	
+node	body	0			property	property.frame_start	AnimVizMotionPaths.frame_start	Frame Range Start	number	1	
+node	body	0			property	property.frame_end	AnimVizMotionPaths.frame_end	End	number	250	
+node	body	0			property	property.frame_step	AnimVizMotionPaths.frame_step	Step	number	1	
+node	body	0			property	property.use_camera_space_bake	AnimVizMotionPaths.use_camera_space_bake	Bake to Active Camera	toggle	0	
+node	body	0			label	Nothing to show yet...
+node	body	0			operator	object.paths_calculate	Calculate...		
+node	body	0			operator	object.paths_update_visible	Update All Paths		
+node	body	0			operator	object.paths_clear	Clear Object Paths	X	
+panel	object	OBJECT_PT_motion_paths_display	Display	OBJECT_PT_motion_paths	1	0		
+node	body	0			property	property.show_frame_numbers	AnimVizMotionPaths.show_frame_numbers	Frame Numbers	toggle	0	
+node	body	0			property	property.show_keyframe_highlight	AnimVizMotionPaths.show_keyframe_highlight	Keyframes	toggle	1	
+node	body	0			property	property.show_keyframe_numbers	AnimVizMotionPaths.show_keyframe_numbers	Keyframe Numbers	toggle	1	
+node	body	0	when Object.motion_path		property	property.lines	MotionPath.lines	Lines	toggle	0	
+node	body	0	when Object.motion_path		property	property.line_thickness	MotionPath.line_thickness	Thickness	number	0	
+node	body	0	when Object.motion_path		property	property.use_custom_color	MotionPath.use_custom_color	Custom Color	toggle	0	
+node	body	0	when		enabled	MotionPath.use_custom_color
+node	body	1	when Object.motion_path		property	property.color	MotionPath.color	Before	number	0.0,0.0,0.0	
+node	body	0	when		enabled	MotionPath.use_custom_color
+node	body	1	when Object.motion_path		property	property.color_post	MotionPath.color_post	After	number	0.0,0.0,0.0	
+panel	object	OBJECT_PT_shading	Shading		1	0	3fff8f40000fe7f3c03f9fcf1ffffffff	
+panel	object	OBJECT_PT_light_linking	Light Linking	OBJECT_PT_shading	1	0		
+node	body	0			operator	template.ID	Data-Block		
+node	body	0	when ObjectLightLinking.receiver_collection		operator	template.light_linking_collection	Light Linking Collection		
+node	body	0	when ObjectLightLinking.receiver_collection		operator	object.light_linking_receivers_link		ADD	
+node	body	0	when ObjectLightLinking.receiver_collection		operator	object.light_linking_unlink_from_collection		REMOVE	
+node	body	0	when ObjectLightLinking.receiver_collection		submenu	OBJECT_MT_light_linking_context_menu		DOWNARROW_HLT	
+panel	object	OBJECT_PT_shadow_linking	Shadow Linking	OBJECT_PT_shading	1	0		
+node	body	0			operator	template.ID	Data-Block		
+node	body	0	when ObjectLightLinking.blocker_collection		operator	template.light_linking_collection	Light Linking Collection		
+node	body	0	when ObjectLightLinking.blocker_collection		operator	object.light_linking_blockers_link		ADD	
+node	body	0	when ObjectLightLinking.blocker_collection		operator	object.light_linking_unlink_from_collection		REMOVE	
+node	body	0	when ObjectLightLinking.blocker_collection		submenu	OBJECT_MT_shadow_linking_context_menu		DOWNARROW_HLT	
+panel	object	OBJECT_PT_shadow_terminator	Shadow Terminator	OBJECT_PT_shading	0	0	3ffffffffffffffc3ffffff0fffffffff	
+node	body	0	3ffc7efffffffffc3ffffff0fffffffff		property	property.shadow_terminator_normal_offset	Object.shadow_terminator_normal_offset	Normal Offset	number	0 m	
+node	body	0	3ffffffffffffffc3ffffff0fffffffff		property	property.shadow_terminator_geometry_offset	Object.shadow_terminator_geometry_offset	Geometry Offset	number	0.10	
+node	body	0	3f1800000000000000000000000000		property	property.shadow_terminator_shading_offset	Object.shadow_terminator_shading_offset	Shading Offset	number	0.00	
+panel	object	CYCLES_OBJECT_PT_shading_gi_approximation	Fast GI Approximation	OBJECT_PT_shading	0	0	3f1800000000000000000000000000	
+node	body	0			property	property.ao_distance	CyclesObjectSettings.ao_distance	AO Distance	number	0 m	
+panel	object	CYCLES_OBJECT_PT_shading_caustics	Caustics	OBJECT_PT_shading	0	0	3f1800000000000000000000000000	
+node	body	0			property	property.is_caustics_caster	CyclesObjectSettings.is_caustics_caster	Cast Shadow Caustics	toggle	0	
+node	body	0			property	property.is_caustics_receiver	CyclesObjectSettings.is_caustics_receiver	Receive Shadow Caustics	toggle	0	
+panel	object	CYCLES_OBJECT_PT_lightgroup	Light Group	OBJECT_PT_shading	1	0	3f1800000000000000000000000000	
+node	body	0	when		property	property.lightgroup	Object.lightgroup	Light Group	search		
+node	body	0			operator	scene.view_layer_add_lightgroup	Add Lightgroup	ADD	
+panel	object	OBJECT_PT_visibility	Visibility		1	0	3ffc7effffffffffffffffffdffffffff	
+node	body	0	3ffc7effffffffffffffffffdffffffff		property	property.hide_select	Object.hide_select	Selectable	toggle	0	
+node	body	0	3ffc7effffffffffffffffffdffffffff		property	property.hide_surface_pick	Object.hide_surface_pick	Surface Picking	toggle	0	
+node	body	0	3ffc7effffffffffffffffffdffffffff		separator
+node	body	0	3ffc7effffffffffffffffffdffffffff		property	property.hide_viewport	Object.hide_viewport	Viewports	toggle	0	
+node	body	0	3ffc7effffffffffffffffffdffffffff		property	property.hide_render	Object.hide_render	Renders	toggle	0	
+node	body	0	3ffc7effffffffffffffffffdffffffff		separator
+node	body	0	3ffc0e40000fe7f3c03f9fcf1ffffffff		property	property.visible_camera	Object.visible_camera	Camera	toggle	1	
+node	body	0	3ffc0e40000fe7f0003f9fc01ffffffff		property	property.visible_shadow	Object.visible_shadow	Shadow	toggle	1	
+node	body	0	3ffc0e40000fe7f0003f9fc01ffffffff		property	property.visible_raycast	Object.visible_raycast	Raycast	toggle	1	
+node	body	0	3c000000f000000000		property	property.visible_diffuse	Object.visible_diffuse	Diffuse	toggle	1	
+node	body	0	3c000000f000000000		property	property.visible_glossy	Object.visible_glossy	Glossy	toggle	1	
+node	body	0	3c000000f000000000		property	property.visible_transmission	Object.visible_transmission	Transmission	toggle	1	
+node	body	0	3c000000f000000000		property	property.visible_volume_scatter	Object.visible_volume_scatter	Volume Scatter	toggle	1	
+node	body	0	3ffc0e40000fe7f3c03f9fcf1ffffffff		separator
+node	body	0	3ffc0e40000fe7f0003f9fc01ffffffff		property	property.hide_probe_volume	Object.hide_probe_volume	Volume	toggle	0	
+node	body	0	3ffc0e40000fe7f0003f9fc01ffffffff		property	property.hide_probe_sphere	Object.hide_probe_sphere	Sphere	toggle	0	
+node	body	0	3ffc0e40000fe7f0003f9fc01ffffffff		property	property.hide_probe_plane	Object.hide_probe_plane	Plane	toggle	0	
+node	body	0	3ffc0e40000fe7f0003f9fc01ffffffff		separator
+node	body	0	when Object.type == "GREASEPENCIL"		property	property.use_grease_pencil_lights	Object.use_grease_pencil_lights	Use Lights	toggle	1	
+node	body	0	3ffc7effffffffffffffffffdffffffff		property	property.is_holdout	Object.is_holdout	Holdout	toggle	0	
+panel	object	CYCLES_OBJECT_PT_motion_blur	Motion Blur		1	0	381000000000000000000000000000	
+node	header	0			property	property.use_motion_blur	CyclesObjectSettings.use_motion_blur	Use Motion Blur	toggle	1	
+node	body	0			property	property.motion_steps	CyclesObjectSettings.motion_steps	Steps	number	1	
+node	body	0			property	property.use_deform_motion	CyclesObjectSettings.use_deform_motion	Deformation	toggle	1	
+panel	object	CYCLES_OBJECT_PT_visibility	Visibility		1	0	381000000000000000000000000000	
+node	body	0			property	property.hide_select	Object.hide_select	Selectable	toggle	0	
+node	body	0			property	property.hide_surface_pick	Object.hide_surface_pick	Surface Picking	toggle	0	
+node	body	0			property	property.hide_viewport	Object.hide_viewport	Viewports	toggle	0	
+node	body	0			property	property.hide_render	Object.hide_render	Renders	toggle	0	
+node	body	0			property	property.is_shadow_catcher	Object.is_shadow_catcher	Shadow Catcher	toggle	0	
+node	body	0			property	property.is_holdout	Object.is_holdout	Holdout	toggle	0	
+panel	object	CYCLES_OBJECT_PT_visibility_ray_visibility	Ray Visibility	CYCLES_OBJECT_PT_visibility	0	0	1fff800000000000000000000000000	
+node	body	0			property	property.visible_camera	Object.visible_camera	Camera	toggle	1	
+node	body	0			property	property.visible_diffuse	Object.visible_diffuse	Diffuse	toggle	1	
+node	body	0			property	property.visible_glossy	Object.visible_glossy	Glossy	toggle	1	
+node	body	0			property	property.visible_transmission	Object.visible_transmission	Transmission	toggle	1	
+node	body	0			property	property.visible_volume_scatter	Object.visible_volume_scatter	Volume Scatter	toggle	1	
+node	body	0			property	property.visible_shadow	Object.visible_shadow	Shadow	toggle	1	
+panel	object	CYCLES_OBJECT_PT_visibility_culling	Culling	CYCLES_OBJECT_PT_visibility	0	0	1fff800000000000000000000000000	
+node	body	0			property	property.use_camera_cull	CyclesObjectSettings.use_camera_cull	Use Camera Cull	toggle	0	
+node	body	0			property	property.use_distance_cull	CyclesObjectSettings.use_distance_cull	Use Distance Cull	toggle	0	
+panel	object	OBJECT_PT_display	Viewport Display		1	0	3fffffffffffffffffffffffdffffffff	
+node	body	0	3fffffffffffffffffffffffdffffffff		property	property.show_name	Object.show_name	Name	toggle	0	
+node	body	0	3fffffffffffffffffffffffdffffffff		property	property.show_axis	Object.show_axis	Axes	toggle	0	
+node	body	0	3fffffc0000fe7fc003f9ff01ffffffff		property	property.show_wire	Object.show_wire	Wireframe	toggle	0	
+node	body	0	3fffffc000000000000000001ffffffff		property	property.show_all_edges	Object.show_all_edges	All Edges	toggle	0	
+node	body	0	3fffffc0000fe7fc003f9ff01ffffffff		property	property.show_texture_space	Object.show_texture_space	Texture Space	toggle	0	
+node	body	0	3fffffc0000fe7fc003f9ff01ffffffff		property	property.show_shadows	ObjectDisplay.show_shadows	Shadow	toggle	1	
+node	body	0	3fffffffffffffffffffffffdffffffff		property	property.show_in_front	Object.show_in_front	In Front	toggle	0	
+node	body	0	3fffffc0000fe7fc003f9ff01ffffffff		property	property.color	Object.color	Color	number	1.000|1.000|1.000|1.000	
+node	body	0	3fffffffffffffffffffffffdffffffff		property	property.display_type	Object.display_type	Display As	choice	Textured	
+node	body	0	3fffffffff8ffffc0e3ffff01ffffffff		property	property.show_bounds	Object.show_bounds	Bounds	toggle	0	
+node	body	0	3fffffffff8ffffc0e3ffff01ffffffff		property	property.display_bounds_type	Object.display_bounds_type	Display Bounds Type	choice	Box	
+panel	object	OBJECT_PT_lineart	Line Art		1	0	3fffffc0000781f0001e07c01ffffffff	
+node	body	0			property	property.usage	ObjectLineArt.usage	Usage	choice	Inherit	#158
+node	body	0			property	property.use_crease_override	ObjectLineArt.use_crease_override	Override Crease	toggle	0	#158
+node	body	0			property	property.crease_threshold	ObjectLineArt.crease_threshold	Crease	number	0°	#158
+node	body	0			property	property.use_intersection_priority_override	MaterialLineArt.use_intersection_priority_override	Intersection Priority	toggle	0	#158
+node	body	0			property	property.intersection_priority	MaterialLineArt.intersection_priority	Intersection Priority	number	0	#158
+panel	object	OBJECT_PT_animation	Animation		1	0	3fffffffffffffffffffffffdffffffff	
+node	body	0			operator	template.action	Action		#642
+panel	object	OBJECT_PT_custom_props	Custom Properties		1	0		
+node	body	0			operator	wm.properties_add.object	New		

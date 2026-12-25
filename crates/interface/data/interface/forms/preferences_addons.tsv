@@ -1,0 +1,90 @@
+form	stacked
+panel	USERPREF_PT_addons_tags	Add-on Tags	closed
+node	body	0		label	Show Tags
+node	body	0		arriving	Select All Tags	L10 (#157)
+node	body	0		arriving	Select No Tags	L10 (#157)
+panel	addons.all		headless
+node	body	0		column
+node	body	1		split	0.6
+node	body	2		row
+node	body	3		toggle	addons.support_official	Official
+node	body	3		toggle	addons.support_community	Community
+node	body	3		toggle	addons.support_testing	Testing
+node	body	2		row
+node	body	3		operator	addons.install	Install…	IMPORT
+node	body	3		operator	addons.refresh	Refresh	FILE_REFRESH
+node	body	1		spaced_row
+node	body	2		toggle	addons.enabled_only	Enabled Add-ons Only
+node	body	2		listed	addons.category_filter	
+node	body	2		icon_text	addons.search	VIEWZOOM
+node	body	1	addons.python_missing	boxed
+node	body	2		row
+node	body	3	!text:addons.python_reason	label	Add-ons run their code in the Python 3.13 driver, which is not installed.
+node	body	3	text:addons.python_reason	label	Add-ons run their code in the Python 3.13 driver, which is not installed. {text:addons.python_reason}
+node	body	3		label_icon		ERROR
+node	body	2		operator	addons.install_python	Install Python…
+node	body	1	list:addons.missing	separator
+node	body	1	list:addons.missing	label	Missing script files
+node	body	1		each	addons.missing
+node	body	2		boxed
+node	body	3		row
+node	body	4		label_icon		ERROR
+node	body	4	entry.enabled	operator	addons.disable.{id}		CHECKBOX_HLT
+node	body	4		label	{label}
+node	body	1	list:addons.duplicates	boxed
+node	body	2		column
+node	body	3		row
+node	body	4		label	Multiple add-ons with the same name found!
+node	body	4		label_icon		ERROR
+node	body	3		label	Delete one of each pair to resolve:
+node	body	3		each	addons.duplicates
+node	body	4		separator
+node	body	4		label	{label}:
+node	body	4		row
+node	body	5		label	    {detail}
+node	body	5		operator	addons.duplicate_first_folder.{id}		FILE_FOLDER
+node	body	4		row
+node	body	5		label	    {text:addons.duplicate_second_file.{id}}
+node	body	5		operator	addons.duplicate_second_folder.{id}		FILE_FOLDER
+node	body	1		each	addons.installed
+node	body	2		boxed
+node	body	3		column
+node	body	4		row
+node	body	5	addons.expanded.{id}	operator	addons.expand.{id}		DISCLOSURE_TRI_DOWN
+node	body	5	!addons.expanded.{id}	operator	addons.expand.{id}		DISCLOSURE_TRI_RIGHT
+node	body	5	entry.enabled	operator	addons.disable.{id}		CHECKBOX_HLT
+node	body	5	!entry.enabled	operator	addons.enable.{id}		CHECKBOX_DEHLT
+node	body	5		inactive_when	!entry.enabled
+node	body	6		row
+node	body	7		label	{label}
+node	body	7	entry.detail	label_icon		ERROR
+node	body	7	text:addons.support.{id}==Community	label_icon		COMMUNITY
+node	body	7	text:addons.support.{id}==Testing	label_icon		EXPERIMENTAL
+node	body	7	!text:addons.support.{id}==Official && !text:addons.support.{id}==Community && !text:addons.support.{id}==Testing	label_icon		QUESTION
+node	body	4	addons.expanded.{id}	group
+node	body	5	text:addons.description.{id}	split	0.15
+node	body	6		label	Description:
+node	body	6		label	{text:addons.description.{id}}
+node	body	5	text:addons.location.{id}	split	0.15
+node	body	6		label	Location:
+node	body	6		label	{text:addons.location.{id}}
+node	body	5	text:addons.file.{id}	split	0.15
+node	body	6		label	File:
+node	body	6		label	{text:addons.file.{id}}
+node	body	5	text:addons.author.{id}	split	0.15
+node	body	6		label	Author:
+node	body	6		label	{text:addons.author.{id}}
+node	body	5	text:addons.version.{id}	split	0.15
+node	body	6		label	Version:
+node	body	6		label	{text:addons.version.{id}}
+node	body	5	text:addons.warning.{id}	split	0.15
+node	body	6		label	Warning:
+node	body	6		label_icon	  {text:addons.warning.{id}}	ERROR
+node	body	5	addons.has_documentation.{id} || addons.has_tracker.{id}	split	0.15
+node	body	6		label	Internet:
+node	body	6		row
+node	body	7	addons.has_documentation.{id}	operator	addons.documentation.{id}	Documentation	HELP
+node	body	7	addons.has_tracker.{id}	operator	addons.tracker.{id}	Report a Bug	URL
+node	body	5	addons.is_user_addon.{id}	split	0.15
+node	body	6		label	User:
+node	body	6		operator	addons.remove.{id}	Remove	CANCEL

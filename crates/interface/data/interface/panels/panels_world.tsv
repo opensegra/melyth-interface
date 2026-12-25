@@ -1,0 +1,63 @@
+panel	world	WORLD_PT_context_world			0	1		
+node	body	0			operator	template.ID	Data-Block		
+panel	world	EEVEE_WORLD_PT_surface	Surface		0	0	3ffc0e7ffffffffffffffffffffffffff	
+node	body	0			operator	template.node_view	Node View		
+panel	world	EEVEE_WORLD_PT_volume	Volume		1	0	3ffc0e7ffffffffffffffffffffffffff	
+node	body	0	when World.use_eevee_finite_volume		operator	world.convert_volume_to_mesh	Convert Volume	WORLD	
+node	body	0			operator	template.node_view	Node View		
+panel	world	EEVEE_WORLD_PT_mist	Mist Pass		1	0	3ffc0e7ffffffffffffffffffffffffff	
+node	body	0			property	property.start	WorldMistSettings.start	Start	number	5 m	
+node	body	0			property	property.depth	WorldMistSettings.depth	Depth	number	25 m	
+node	body	0			property	property.falloff	WorldMistSettings.falloff	Falloff	choice	Quadratic	
+panel	world	EEVEE_WORLD_PT_settings	Settings		1	0	3ffc0e7ffffffffffffffffffffffffff	
+panel	world	EEVEE_WORLD_PT_lightprobe	Light Probe	EEVEE_WORLD_PT_settings	0	0	3ffc0e7ffffffffffffffffffffffffff	
+node	body	0			property	property.probe_resolution	World.probe_resolution	Resolution	choice	1024	
+panel	world	EEVEE_WORLD_PT_sun	Sun	EEVEE_WORLD_PT_settings	0	0	3ffc0e7ffffffffffffffffffffffffff	
+node	body	0			property	property.sun_threshold	World.sun_threshold	Threshold	number	10.000	
+node	body	0			property	property.sun_angle	World.sun_angle	Angle	number	0.526°	
+panel	world	EEVEE_WORLD_PT_sun_shadow	Shadow	EEVEE_WORLD_PT_sun	1	0	3ffc0e7ffffffffffffffffffffffffff	
+node	header	0			property	property.use_sun_shadow	World.use_sun_shadow	Use Shadow	toggle	1	#1709
+node	body	0			property	property.use_sun_shadow_jitter	World.use_sun_shadow_jitter	Jitter	toggle	0	#1709
+node	body	0			property	property.sun_shadow_jitter_overblur	World.sun_shadow_jitter_overblur	Overblur	number	0%	#1709
+node	body	0			separator
+node	body	0			property	property.sun_shadow_filter_radius	World.sun_shadow_filter_radius	Filter	number	1.00	#1709
+node	body	0			property	property.sun_shadow_maximum_resolution	World.sun_shadow_maximum_resolution	Resolution Limit	number	0.001 m	#1709
+panel	world	CYCLES_WORLD_PT_preview	Preview		1	0	381000000000000000000000000000	
+node	body	0			operator	template.preview	Preview		
+panel	world	CYCLES_WORLD_PT_surface	Surface		0	0	381000000000000000000000000000	
+node	body	0	when		property	property.color	World.color	Color	number	0.05,0.05,0.05	
+node	body	0			operator	template.node_view	Node View		
+panel	world	CYCLES_WORLD_PT_volume	Volume		1	0	381000000000000000000000000000	
+node	body	0			operator	template.node_view	Node View		
+panel	world	CYCLES_WORLD_PT_mist	Mist Pass		1	0		
+node	body	0	when		property	property.start	WorldMistSettings.start	Start	number	5.000	
+node	body	0	when		property	property.depth	WorldMistSettings.depth	Depth	number	25.000	
+node	body	0	when		property	property.falloff	WorldMistSettings.falloff	Falloff	choice	Quadratic	
+panel	world	CYCLES_WORLD_PT_ray_visibility	Ray Visibility		1	0	381000000000000000000000000000	
+node	body	0			property	property.camera		Camera	toggle	1	
+node	body	0			property	property.diffuse		Diffuse	toggle	1	
+node	body	0			property	property.glossy		Glossy	toggle	1	
+node	body	0			property	property.transmission		Transmission	toggle	1	
+node	body	0			property	property.scatter		Volume Scatter	toggle	1	
+panel	world	CYCLES_WORLD_PT_settings	Settings		1	0	381000000000000000000000000000	
+panel	world	CYCLES_WORLD_PT_settings_surface	Surface	CYCLES_WORLD_PT_settings	0	0	1fff800000000000000000000000000	
+node	body	0			property	property.sampling_method	CyclesWorldSettings.sampling_method	Sampling	choice	Auto	
+node	body	0			property	property.sample_map_resolution	CyclesWorldSettings.sample_map_resolution	Map Resolution	number	1024	
+node	body	0			property	property.max_bounces	CyclesWorldSettings.max_bounces	Max Bounces	number	1024	
+node	body	0			property	property.is_caustics_light	CyclesWorldSettings.is_caustics_light	Shadow Caustics	toggle	0	
+node	body	0			property	property.use_shadows	CyclesWorldSettings.use_shadows	Cast Shadow	toggle	1	
+panel	world	CYCLES_WORLD_PT_settings_volume	Volume	CYCLES_WORLD_PT_settings	0	0	1fff800000000000000000000000000	
+node	body	0			property	property.volume_sampling	CyclesWorldSettings.volume_sampling	Sampling	choice	Equiangular	
+node	body	0			property	property.volume_interpolation	CyclesWorldSettings.volume_interpolation	Interpolation	choice	Linear	
+node	body	0	when CyclesRenderSettings.volume_biased		property	property.volume_step_size	CyclesWorldSettings.volume_step_size	Step Size	number	1.000	
+panel	world	CYCLES_WORLD_PT_settings_light_group	Light Group	CYCLES_WORLD_PT_settings	0	0	1fff800000000000000000000000000	
+node	body	0	when		property	property.lightgroup	World.lightgroup	Light Group	search		
+node	body	0			operator	scene.view_layer_add_lightgroup	Add Lightgroup	ADD	
+panel	world	WORLD_PT_viewport_display	Viewport Display		1	0		
+node	body	0			property	property.color	World.color	Color	number	0.051|0.051|0.051	
+panel	world	WORLD_PT_animation	Animation		1	0		
+node	body	0			label	World
+node	body	0			operator	template.action	Action		#642
+node	body	0			label	Shader Node Tree
+panel	world	WORLD_PT_custom_props	Custom Properties		1	0		
+node	body	0			operator	wm.properties_add.world	New		

@@ -1,0 +1,22 @@
+form	split
+panel	gltf_import.shading		headless
+node	body	0		options_choice	import_shading	Shading	import_shading
+node	body	0		choice	export_import_convert_lighting_mode	Lighting Mode	SPEC=Standard|COMPAT=Unitless|RAW=Raw (Deprecated)
+panel	gltf_import.mesh	Mesh
+node	body	0		toggle	merge_vertices	Merge Vertices
+node	body	0		toggle	import_merge_material_slots	Merge Material Slot when possible
+node	body	0		toggle	import_point_as_pointcloud	Import Points as Point Cloud
+panel	gltf_import.texture	Texture
+node	body	0		toggle	import_pack_images	Pack Images
+node	body	0		toggle	import_webp_texture	Import WebP Textures
+node	body	0		toggle	import_unused_materials	Import Unused Materials & Images
+panel	gltf_import.bones	Bones & Skin
+node	body	0		options_choice	bone_heuristic	Bone Dir	bone_heuristic
+node	body	0	bone_heuristic && bone_heuristic == "ROUND_TRIP"	group
+node	body	1		toggle	guess_original_bind_pose	Guess Original Bind Pose
+node	body	1		toggle	disable_bone_shape	Disable Bone Shape
+node	body	1		real	bone_shape_scale_factor	Bone Shape Scale	-340282346638528860000000000000000000000	340282346638528860000000000000000000000	0.1	3
+panel	gltf_import.pipeline	Pipeline
+node	body	0		toggle	import_scene_as_collection	Import Scene as Collection
+node	body	0	import_scene_as_collection	toggle	import_select_created_objects	Select Imported Objects
+node	body	0		toggle	import_scene_extras	Import Scene Extras

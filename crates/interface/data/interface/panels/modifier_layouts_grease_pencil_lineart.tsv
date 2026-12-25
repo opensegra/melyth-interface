@@ -1,0 +1,146 @@
+modifier	GreasePencilLineart
+node	body	0		enabled	!$is_baked
+node	body	1	!properties_editor.lineart_is_first	prop	use_cache	-	
+node	body	1		prop	source_type	-	
+node	body	1	$source_type == "OBJECT"	prop	source_object	-	icon=OBJECT_DATA
+node	body	1	$source_type == "COLLECTION"	row	1
+node	body	2		prop	source_collection	-	icon=OUTLINER_COLLECTION
+node	body	2		prop	use_invert_collection		icon=ARROW_LEFTRIGHT
+node	body	1		column	0
+node	body	2		prop	target_layer	-	icon=OUTLINER_DATA_GP_LAYER
+node	body	2		prop	target_material	-	icon=MATERIAL
+node	body	1		column	0
+node	body	2		prop	radius	Line Radius	slider
+node	body	2		prop	opacity	-	slider
+node	body	2		prop	fill_strokes	-	
+subpanel	Edge Types
+node	body	0		enabled	!$is_baked
+node	body	1		active	$light_contour_object
+node	body	2		prop	shadow_region_filtering	Illumination Filtering	
+node	body	1		column	1
+node	body	2		row	0
+node	body	3		label	Create
+node	body	3		prop	use_contour		
+node	body	3		active	$use_contour
+node	body	4		prop	silhouette_filtering		
+node	body	4	$silhouette_filtering != "NONE"	prop	use_invert_silhouette		icon=ARROW_LEFTRIGHT
+node	body	2		row	0
+node	body	3	$use_cache && !properties_editor.lineart_is_first	prop	use_crease	Crease (Angle Cached)	
+node	body	3	!$use_cache || properties_editor.lineart_is_first	prop	use_crease		
+node	body	3	!$use_cache || properties_editor.lineart_is_first	prop	crease_threshold	-	slider
+node	body	2		prop	use_intersection	Intersections	
+node	body	2		prop	use_material	Material Borders	
+node	body	2		prop	use_edge_mark	Edge Marks	
+node	body	2		prop	use_loose	Loose	
+node	body	2		active	$light_contour_object
+node	body	3		prop	use_light_contour	Light Contour	
+node	body	3		prop	use_shadow	Cast Shadow	
+node	body	1		label	Options
+node	body	1	$use_cache && !properties_editor.lineart_is_first	label	Type overlapping cached
+node	body	1	!$use_cache || properties_editor.lineart_is_first	prop	use_overlap_edge_type_support	Allow Overlapping Types	
+endsubpanel
+subpanel	Light Reference
+node	body	0		enabled	!$is_baked
+node	body	1	$use_cache && !properties_editor.lineart_is_first	label	Cached from the first Line Art modifier.
+node	body	1	!$use_cache || properties_editor.lineart_is_first	prop	light_contour_object	-	
+node	body	1	!$use_cache || properties_editor.lineart_is_first	active	$light_contour_object
+node	body	2		prop	shadow_camera_size	-	
+node	body	2		column	1
+node	body	3		prop	shadow_camera_near	Near	
+node	body	3		prop	shadow_camera_far	Far	
+endsubpanel
+subpanel	Geometry Processing
+node	body	0		enabled	!$is_baked
+node	body	1	$use_cache && !properties_editor.lineart_is_first	label	Cached from the first Line Art modifier
+node	body	1	!$use_cache || properties_editor.lineart_is_first	row	0
+node	body	2		label	Custom Camera
+node	body	2		prop	use_custom_camera		
+node	body	2		active	$use_custom_camera
+node	body	3		prop	source_camera		icon=OBJECT_DATA
+node	body	1	!$use_cache || properties_editor.lineart_is_first	column	1
+node	body	2		prop	use_edge_overlap	Overlapping Edges As Contour	
+node	body	2		prop	use_object_instances	-	
+node	body	2		prop	use_clip_plane_boundaries	-	
+node	body	2		prop	use_crease_on_smooth	Crease On Smooth	
+node	body	2		prop	use_crease_on_sharp	Crease On Sharp	
+node	body	2		prop	use_back_face_culling	Force Backface Culling	
+endsubpanel
+subpanel	Occlusion
+node	body	0		enabled	!$is_baked
+node	body	1		computed	occlusion_not_in_front	INFO
+node	body	1		active	properties_editor.object_shown_in_front
+node	body	2		prop	use_multiple_levels	Range	
+node	body	2	$use_multiple_levels	column	1
+node	body	3		prop	level_start	-	
+node	body	3		prop	level_end	End	
+node	body	2	!$use_multiple_levels	prop	level_start	Level	
+endsubpanel
+subpanel		3	
+node	header	0		prop	use_material_mask	Material Mask	
+node	body	0		enabled	!$is_baked
+node	body	1		enabled	$use_material_mask
+node	body	2		column	1
+node	body	3		row	1
+node	body	4		label	Masks
+node	body	4		prop	use_material_mask_bits		
+node	body	2		prop	use_material_mask_match	Exact Match	
+endsubpanel
+subpanel	Intersection
+node	body	0		enabled	!$is_baked
+node	body	1		active	$use_intersection
+node	body	2		column	1
+node	body	3		row	1
+node	body	4		label	Collection Masks
+node	body	4		prop	use_intersection_mask		
+node	body	2		prop	use_intersection_match	Exact Match	
+endsubpanel
+subpanel	
+node	header	0		prop	use_face_mark	Face Mark Filtering	
+node	body	0		enabled	!$is_baked
+node	body	1	$use_cache && !properties_editor.lineart_is_first	label	Cached from the first Line Art modifier
+node	body	1	!$use_cache || properties_editor.lineart_is_first	active	$use_face_mark
+node	body	2		prop	use_face_mark_invert	-	
+node	body	2		prop	use_face_mark_boundaries	-	
+node	body	2		prop	use_face_mark_keep_contour	-	
+endsubpanel
+subpanel	Chaining
+node	body	0		enabled	!$is_baked
+node	body	1	$use_cache && !properties_editor.lineart_is_first	label	Cached from the first Line Art modifier
+node	body	1	!$use_cache || properties_editor.lineart_is_first	column	0
+node	body	2		column	1
+node	body	3		label	Chain
+node	body	3		prop	use_fuzzy_intersections	-	
+node	body	3		prop	use_fuzzy_all	-	
+node	body	3		prop	use_loose_edge_chain	Loose Edges	
+node	body	3		prop	use_loose_as_contour	Loose Edges As Contour	
+node	body	3		prop	use_geometry_space_chain	Geometry Space	
+node	body	2	$use_geometry_space_chain	prop	chaining_image_threshold	Geometry Threshold	
+node	body	2	!$use_geometry_space_chain	prop	chaining_image_threshold	-	
+node	body	2		prop	smooth_tolerance	-	slider
+node	body	2		prop	split_angle	-	slider
+endsubpanel
+subpanel	Vertex Weight Transfer
+node	body	0		enabled	!$is_baked
+node	body	1	$use_cache && !properties_editor.lineart_is_first	label	Cached from the first Line Art modifier
+node	body	1	!$use_cache || properties_editor.lineart_is_first	column	1
+node	body	2		vgroup	source_vertex_group	invert_source_vertex_group	Filter Source
+node	body	2		prop	vertex_group	Target	
+endsubpanel
+subpanel	Composition
+node	body	0		prop	overscan	-	
+node	body	0		prop	use_image_boundary_trimming	-	
+node	body	0		computed	composition_shown_in_front	ERROR
+node	body	0		active	!properties_editor.object_shown_in_front
+node	body	1		prop	stroke_depth_offset	Depth Offset	
+node	body	1		prop	use_offset_towards_custom_camera	Towards Custom Camera	
+endsubpanel
+subpanel	Bake
+node	body	0	$is_baked	column	0
+node	body	1		label	Modifier has baked data
+node	body	1		prop	is_baked	Continue Without Clearing	
+node	body	0		enabled	!$is_baked
+node	body	1		column	0
+node	body	2		command	lineart_bake_strokes	Bake Line Art	part_only
+node	body	0		column	0
+node	body	1		command	lineart_clear	Clear Baked Line Art	part_only
+endsubpanel

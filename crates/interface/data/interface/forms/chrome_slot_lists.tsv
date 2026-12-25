@@ -1,0 +1,19 @@
+panel	slots		headless
+node	body	0	!list:slots	label	None
+node	body	0		each	slots
+node	body	1	slots.pressable:{id}	bound_operator	slot:{id}	{label}	{detail}
+node	body	1	!slots.pressable:{id}	label_icon	{label}	{detail}
+node	body	0	slots.adds_paint_slot	separator
+node	body	0	slots.adds_paint_slot	label	Add Paint Slot
+node	body	0	slots.adds_paint_slot	each	paint_slot_layers
+node	body	1		bound_operator	add:{id}	{label}	ADD
+panel	texture_masking		headless
+node	body	0		label	Masking
+node	body	0		toggle	scene.tool_settings.image_paint.use_stencil_layer	Stencil Mask
+node	body	0		enabled	scene.tool_settings.image_paint.use_stencil_layer
+node	body	1		bound_property	view.engine_text.scene.tool_settings.image_paint.stencil_image	Stencil Image	stencil_image
+node	body	1		bound_property	view.engine_text.stencil_uv_layer	UV Layer	stencil_uv
+node	body	1		colour	scene.tool_settings.image_paint.stencil_color	Display Color	0
+node	body	1		toggle	scene.tool_settings.image_paint.invert_stencil	Invert Stencil
+node	body	0		separator
+node	body	0		toggle	scene.tool_settings.image_paint.use_cavity	Cavity Mask

@@ -1,0 +1,331 @@
+panel	strip	STRIP_PT_strip			0	1		
+node	body	0	when		separator
+node	body	0	when		property	property.name	Strip.name		text		
+node	body	0	when		separator
+node	body	0	when		property	property.mute	Strip.mute		toggle	0	
+panel	strip	STRIP_PT_effect	Effect Strip		0	0		
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "COMPOSITOR"		operator	template.ID	Id		
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.input_count > 0		property	property.input_1	AddStrip.input_1	Input 1	text		
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.input_count > 0 && Strip.input_count > 1		operator	sequencer.swap_inputs		SORT_ASC	
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.input_count > 0 && Strip.input_count > 1		property	property.input_2	AddStrip.input_2	Input 2	text		
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.input_count > 0 && Strip.input_count > 1		operator	sequencer.swap_inputs		SORT_DESC	
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "COLOR"		operator	template.color_picker	Color Picker		
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "COLOR"		property	property.color	ColorStrip.color		text		
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "WIPE"		property	property.transition_type	WipeStrip.transition_type	Transition Type	text		
+node	body	0	when Strip.type == "WIPE"		property	property.direction	WipeStrip.direction	Direction	text		
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "WIPE"		property	property.blur_width	WipeStrip.blur_width	Blur Width	text		
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "WIPE" && Strip.transition_type == "SINGLE" || Strip.type == "WIPE" && Strip.transition_type == "DOUBLE"		property	property.angle	WipeStrip.angle	Angle	text		
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "GLOW"		property	property.threshold	GlowStrip.threshold	Threshold	text		
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "GLOW"		property	property.clamp	GlowStrip.clamp	Clamp	text		
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "GLOW"		property	property.boost_factor	GlowStrip.boost_factor	Boost Factor	text		
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "GLOW"		property	property.blur_radius	GlowStrip.blur_radius	Blur Distance	text		
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "GLOW"		property	property.quality	GlowStrip.quality	Quality	text		
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "GLOW"		property	property.use_only_boost	GlowStrip.use_only_boost	Only Boost	text		
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "SPEED"		property	property.speed_control	SpeedControlStrip.speed_control	Speed Control	text		
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "SPEED" && Strip.speed_control == "MULTIPLY"		property	property.speed_factor	SpeedControlStrip.speed_factor		text		
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "SPEED" && Strip.speed_control == "LENGTH"		property	property.speed_length	SpeedControlStrip.speed_length		text		
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "SPEED" && Strip.speed_control == "FRAME_NUMBER"		property	property.speed_frame_number	SpeedControlStrip.speed_frame_number		text		
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "SPEED"		property	property.use_frame_interpolate	SpeedControlStrip.use_frame_interpolate		text		
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "MULTICAM"		property	property.multicam_source	MulticamStrip.multicam_source	Source Channel	text		
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "MULTICAM" && Strip.channel > 2		label	Cut To
+node	body	0	when		enabled	never
+node	body	1	when		active	!Strip.mute
+node	body	2	when Strip.type == "MULTICAM" && Strip.channel > 2		operator	sequencer.split_multicam	Split Multicam		
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "MULTICAM" && Strip.channel > 2		operator	sequencer.split_multicam	Split Multicam		
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "MULTICAM" && Strip.channel <= 2		separator
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "MULTICAM" && Strip.channel <= 2		label	Two or more channels are needed below this strip	INFO
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "TEXT"		property	property.wrap_width	TextStrip.wrap_width	Wrap Width	text		
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "CROSS" || Strip.type == "GAMMA_CROSS" || Strip.type == "WIPE" || Strip.type == "ALPHA_OVER" || Strip.type == "ALPHA_UNDER" || Strip.type == "COMPOSITOR"		property	property.use_default_fade	Strip.use_default_fade	Default Fade	toggle	0	
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "CROSS" && !Strip.use_default_fade || Strip.type == "GAMMA_CROSS" && !Strip.use_default_fade || Strip.type == "WIPE" && !Strip.use_default_fade || Strip.type == "ALPHA_OVER" && !Strip.use_default_fade || Strip.type == "ALPHA_UNDER" && !Strip.use_default_fade || Strip.type == "COMPOSITOR" && !Strip.use_default_fade		property	property.effect_fader	Strip.effect_fader	Effect Fader	number	0.000	
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "GAUSSIAN_BLUR"		property	property.size_x	GaussianBlurStrip.size_x	Size X	text		
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "GAUSSIAN_BLUR"		property	property.size_y	GaussianBlurStrip.size_y	Y	text		
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "COLORMIX"		property	property.blend_effect	ColorMixStrip.blend_effect	Blend Mode	text		
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "COLORMIX"		property	property.factor	ColorMixStrip.factor	Blend Factor	text		
+panel	strip	STRIP_PT_effect_text_style	Style	STRIP_PT_effect	0	0		
+node	body	0	when		operator	template.ID	Id		
+node	body	0	when		property	property.use_bold	TextStrip.use_bold		text			BOLD
+node	body	0	when		property	property.use_italic	TextStrip.use_italic		text			ITALIC
+node	body	0	when		property	property.font_size	TextStrip.font_size	Size	text		
+node	body	0	when Strip.use_absolute_line_spacing		property	property.abs_space_line	TextStrip.abs_space_line	Line Spacing	text		
+node	body	0	when !Strip.use_absolute_line_spacing		property	property.space_line	TextStrip.space_line	Line Spacing	text		
+node	body	0	when		property	property.use_absolute_line_spacing	TextStrip.use_absolute_line_spacing		text			FIXED_SIZE
+node	body	0	when		property	property.color	ColorStrip.color	Color	text		
+panel	strip	STRIP_PT_effect_text_outline	Outline	STRIP_PT_effect_text_style	1	0		
+node	header	0	when		property	property.use_outline	TextStrip.use_outline		text		
+node	body	0	when		active	Strip.use_outline && !Strip.mute
+node	body	1	when		property	property.outline_color	TextStrip.outline_color	Color	text		
+node	body	0	when		active	Strip.use_outline && !Strip.mute
+node	body	1	when		property	property.outline_width	TextStrip.outline_width	Width	text		
+panel	strip	STRIP_PT_effect_text_shadow	Shadow	STRIP_PT_effect_text_style	1	0		
+node	header	0	when		property	property.use_shadow	TextStrip.use_shadow		text		
+node	body	0	when		active	Strip.use_shadow && !Strip.mute
+node	body	1	when		property	property.shadow_color	TextStrip.shadow_color	Color	text		
+node	body	0	when		active	Strip.use_shadow && !Strip.mute
+node	body	1	when		property	property.shadow_angle	TextStrip.shadow_angle	Angle	text		
+node	body	0	when		active	Strip.use_shadow && !Strip.mute
+node	body	1	when		property	property.shadow_offset	TextStrip.shadow_offset	Offset	text		
+node	body	0	when		active	Strip.use_shadow && !Strip.mute
+node	body	1	when		property	property.shadow_blur	TextStrip.shadow_blur	Blur	text		
+panel	strip	STRIP_PT_effect_text_box	Box	STRIP_PT_effect_text_style	1	0		
+node	header	0	when		property	property.use_box	TextStrip.use_box		text		
+node	body	0	when		active	Strip.use_box && !Strip.mute
+node	body	1	when		property	property.box_color	TextStrip.box_color	Color	text		
+node	body	0	when		active	Strip.use_box && !Strip.mute
+node	body	1	when		property	property.box_margin	TextStrip.box_margin	Margin	text		
+node	body	0	when		active	Strip.use_box && !Strip.mute
+node	body	1	when		property	property.box_roundness	TextStrip.box_roundness	Roundness	text		
+panel	strip	STRIP_PT_effect_text_layout	Layout	STRIP_PT_effect	0	0		
+node	body	0	when		property	property.location	TextStrip.location	Location	text		
+node	body	0	when		property	property.alignment_x	TextStrip.alignment_x	Alignment X	text		
+node	body	0	when		property	property.anchor_x	TextStrip.anchor_x	Anchor X	text		
+node	body	0	when		property	property.anchor_y	TextStrip.anchor_y	Y	text		
+panel	strip	STRIP_PT_scene	Scene		0	0		
+node	body	0	when		active	!Strip.mute
+node	body	1	when		operator	template.ID	Scene		
+node	body	0	when		enabled	Strip.scene_input == "CAMERA"
+node	body	1	when		active	!Strip.mute
+node	body	2	when Strip.scene		operator	template.search	View Layer		
+node	body	0	when		active	!Strip.mute
+node	body	1	when		property	property.scene_input	SceneStrip.scene_input	Input	choice	Camera	
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.scene_input == "CAMERA"		operator	template.ID	Camera		
+node	body	0	when Strip.scene_input == "CAMERA"		property	property.use_annotations	SceneStrip.use_annotations	Annotations	toggle	1	
+node	body	0	when Strip.scene_input == "CAMERA" && Strip.scene		property	property.film_transparent	RenderSettings.film_transparent	Transparent	toggle	0	
+panel	strip	STRIP_PT_scene_sound	Sound		0	0		
+node	body	0	when		active	!Strip.mute
+node	body	1	when		label	Strip Volume
+node	body	0	when		active	!Strip.mute
+node	body	1	when		property	property.volume	MetaStrip.volume		number	1.000	
+panel	strip	STRIP_PT_mask	Mask		0	0		
+node	body	0	when		active	!Strip.mute
+node	body	1	when		operator	template.ID	Id		
+panel	strip	STRIP_PT_movie_clip	Movie Clip		0	0		
+node	body	0	when		active	!Strip.mute
+node	body	1	when		operator	template.ID	Id		
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "MOVIECLIP"		property	property.stabilize2d	MovieClipStrip.stabilize2d	2D Stabilized Clip	toggle	0	
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "MOVIECLIP"		property	property.undistort	MovieClipStrip.undistort	Undistorted Clip	toggle	0	
+panel	strip	STRIP_PT_adjust_comp	Compositing		0	0		
+node	body	0	when		active	!Strip.mute
+node	body	1	when		property	property.blend_type	Strip.blend_type	Blend	choice	Alpha Over	
+node	body	0	when		active	!Strip.mute
+node	body	1	when		property	property.blend_alpha	Strip.blend_alpha	Opacity	number	1.000	
+panel	strip	STRIP_PT_adjust_transform	Transform		0	0		
+node	body	0	when		active	!Strip.mute
+node	body	1	when		property	property.filter	StripTransform.filter	Filter	choice	Auto	
+node	body	0	when		active	!Strip.mute
+node	body	1	when		property	property.offset_x	StripTransform.offset_x	Position X	number	0.000	
+node	body	0	when		active	!Strip.mute
+node	body	1	when		property	property.offset_y	StripTransform.offset_y	Y	number	0.000	
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "COLOR"		property	property.width	ColorStrip.width	Width	text		
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "COLOR"		property	property.height	ColorStrip.height	Height	text		
+node	body	0	when		active	!Strip.mute
+node	body	1	when		property	property.scale_x	StripTransform.scale_x	Scale X	number	1.000	
+node	body	0	when		active	!Strip.mute
+node	body	1	when		property	property.scale_y	StripTransform.scale_y	Y	number	1.000	
+node	body	0	when		active	!Strip.mute
+node	body	1	when		property	property.rotation	StripTransform.rotation	Rotation	number	0.000	
+node	body	0	when		active	!Strip.mute
+node	body	1	when		property	property.origin	StripTransform.origin	Origin	number	0.0,0.0	
+node	body	0	when		active	!Strip.mute
+node	body	1	when		property	property.use_flip_x	ImageStrip.use_flip_x	X	toggle	0	
+node	body	0	when		active	!Strip.mute
+node	body	1	when		property	property.use_flip_y	ImageStrip.use_flip_y	Y	toggle	0	
+panel	strip	STRIP_PT_adjust_crop	Crop		1	0		
+node	body	0	when		active	!Strip.mute
+node	body	1	when		property	property.min_x	StripCrop.min_x	Left	number	0	
+node	body	0	when		active	!Strip.mute
+node	body	1	when		property	property.max_x	StripCrop.max_x	Right	number	0	
+node	body	0	when		active	!Strip.mute
+node	body	1	when		property	property.max_y	StripCrop.max_y	Top	number	0	
+node	body	0	when		active	!Strip.mute
+node	body	1	when		property	property.min_y	StripCrop.min_y	Bottom	number	0	
+panel	strip	STRIP_PT_adjust_video	Video		1	0		
+node	body	0	when		active	!Strip.mute
+node	body	1	when		property	property.strobe	ImageStrip.strobe	Strobe	number	0.000	
+node	body	0	when		active	!Strip.mute
+node	body	1	when		property	property.use_reverse_frames	ImageStrip.use_reverse_frames	Reverse Frames	toggle	0	
+panel	strip	STRIP_PT_adjust_color	Color		1	0		
+node	body	0	when		active	!Strip.mute
+node	body	1	when		property	property.color_saturation	ImageStrip.color_saturation	Saturation	number	1.000	
+node	body	0	when		active	!Strip.mute
+node	body	1	when		property	property.color_multiply	ImageStrip.color_multiply	Multiply	number	1.000	
+node	body	0	when		active	!Strip.mute
+node	body	1	when		property	property.multiply_alpha	ImageStrip.multiply_alpha	Multiply Alpha	toggle	0	
+node	body	0	when		active	!Strip.mute
+node	body	1	when		property	property.use_float	ImageStrip.use_float	Convert to Float	toggle	0	
+panel	strip	STRIP_PT_adjust_sound	Sound		0	0		
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.sound || Strip.type == "META"		label	Volume
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.sound || Strip.type == "META"		property	property.volume	MetaStrip.volume		number	1.000	
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.sound		property	property.use_mono	Sound.use_mono	Mono	toggle	0	
+node	body	0	when		enabled	Sound.use_mono && render.ffmpeg.audio_channels != "MONO"
+node	body	1	when		active	!Strip.mute
+node	body	2	when Strip.sound		label	Pan
+node	body	0	when		enabled	Sound.use_mono && render.ffmpeg.audio_channels != "MONO"
+node	body	1	when		active	!Strip.mute
+node	body	2	when Strip.sound		property	property.pan	SoundStrip.pan		number	0.000	
+node	body	0	when		enabled	Sound.use_mono && render.ffmpeg.audio_channels != "MONO"
+node	body	1	when		active	!Strip.mute
+node	body	2	when Strip.sound && render.ffmpeg.audio_channels != "MONO" && render.ffmpeg.audio_channels != "STEREO"		label	Pan Angle
+node	body	0	when		enabled	Sound.use_mono && render.ffmpeg.audio_channels != "MONO"
+node	body	1	when		enabled	Sound.use_mono && render.ffmpeg.audio_channels != "MONO"
+node	body	2	when		active	!Strip.mute
+node	body	3	when Strip.sound && render.ffmpeg.audio_channels != "MONO" && render.ffmpeg.audio_channels != "STEREO"		label	 
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.sound		property	property.pitch_correction	SoundStrip.pitch_correction	Preserve Pitch	toggle	0	
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.sound		property	property.show_waveform	SoundStrip.show_waveform	Display Waveform	toggle	0	
+panel	strip	STRIP_PT_time	Time		0	0		
+node	header	0	when		property	property.lock	Strip.lock		toggle	0	
+node	body	0	when		enabled	!Strip.lock
+node	body	1	when		active	!Strip.mute
+node	body	2	when		label	Channel
+node	body	0	when		enabled	!Strip.lock
+node	body	1	when		active	!Strip.mute
+node	body	2	when		property	property.channel	Strip.channel		number	0	
+node	body	0	when		enabled	!Strip.lock
+node	body	1	when		active	!Strip.mute
+node	body	2	when		label	Left Handle
+node	body	0	when		enabled	!Strip.lock
+node	body	1	when		active	!Strip.mute
+node	body	2	when		property	property.left_handle	Strip.left_handle	Left Handle	number	0	
+node	body	0	when		enabled	!Strip.lock
+node	body	1	when		active	!Strip.mute
+node	body	2	when		label	Strip Duration
+node	body	0	when		enabled	!Strip.lock
+node	body	1	when		active	!Strip.mute
+node	body	2	when		property	property.duration	Strip.duration	Strip Duration	number	0	
+node	body	0	when		enabled	!Strip.lock
+node	body	1	when		active	!Strip.mute
+node	body	2	when		label	Right Handle
+node	body	0	when		enabled	!Strip.lock
+node	body	1	when		active	!Strip.mute
+node	body	2	when		property	property.right_handle	Strip.right_handle	End Frame	number	0	
+node	body	0	when		enabled	!Strip.lock
+node	body	1	when		active	!Strip.mute
+node	body	2	when		label	Content Start
+node	body	0	when		enabled	!Strip.lock
+node	body	1	when		active	!Strip.mute
+node	body	2	when		property	property.content_start	Strip.content_start	Content Start	number	0.000	
+node	body	0	when		enabled	!Strip.lock
+node	body	1	when		active	!Strip.mute
+node	body	2	when		label	Duration
+node	body	0	when		enabled	!Strip.lock
+node	body	1	when		active	!Strip.mute
+node	body	2	when		property	property.content_duration	Strip.content_duration	Content Duration	number	0	
+node	body	0	when		enabled	!Strip.lock
+node	body	1	when		active	!Strip.mute
+node	body	2	when		label	End
+node	body	0	when		enabled	!Strip.lock
+node	body	1	when		active	!Strip.mute
+node	body	2	when		property	property.content_end	Strip.content_end	Content End	number	0	
+node	body	0	when		enabled	!Strip.lock
+node	body	1	when		active	!Strip.mute
+node	body	2	when		label	Content Trim Start
+node	body	0	when		enabled	!Strip.lock
+node	body	1	when		active	!Strip.mute
+node	body	2	when		property	property.content_trim_start	ImageStrip.content_trim_start	Content Trim Start	number	0	
+node	body	0	when		enabled	!Strip.lock
+node	body	1	when		active	!Strip.mute
+node	body	2	when		label	End
+node	body	0	when		enabled	!Strip.lock
+node	body	1	when		active	!Strip.mute
+node	body	2	when		property	property.content_trim_end	ImageStrip.content_trim_end	Content Trim End	number	0	
+node	body	0	when		enabled	!Strip.lock
+node	body	1	when		active	!Strip.mute
+node	body	2	when Strip.type == "SOUND"		label	Sound Offset
+node	body	0	when		enabled	!Strip.lock
+node	body	1	when		active	!Strip.mute
+node	body	2	when Strip.type == "SOUND"		property	property.sound_offset	SoundStrip.sound_offset		number	0.000	
+node	body	0	when		active	Scene.frame_current >= Strip.left_handle && Scene.frame_current <= Strip.left_handle + Strip.duration
+node	body	1	when		label	Playhead Offset
+node	body	0	when		active	scene.frame_current >= Strip.left_handle && scene.frame_current <= Strip.left_handle + Strip.duration
+node	body	1	when Strip.type == "SCENE" && Strip.scene		label	Scene Frame Range
+node	body	0	when		enabled	!Strip.lock
+node	body	1	when		active	!Strip.mute
+node	body	2	when		property	property.show_retiming_keys	Strip.show_retiming_keys	Show Retiming Keys	toggle	0	
+panel	strip	STRIP_PT_source	Source		0	0		
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "SOUND"		operator	template.ID	Id		
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "SOUND" && Strip.sound		property	property.filepath	Sound.filepath		text		
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "SOUND" && Strip.sound && Sound.packed_file		label	Unpack
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "SOUND" && Strip.sound && Sound.packed_file		operator	sound.unpack		PACKAGE	
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "SOUND" && Strip.sound && !Sound.packed_file		label	Pack
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "SOUND" && Strip.sound && !Sound.packed_file		operator	sound.pack		UGLYPACKAGE	
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "SOUND" && Strip.sound		property	property.use_memory_cache	Sound.use_memory_cache	Caching	toggle	0	
+node	body	0	when Strip.type == "SOUND" && Strip.sound		label	Sample Rate
+node	body	0	when Strip.type == "SOUND" && Strip.sound && Sound.samplerate <= 0		label	Unknown
+node	body	0	when Strip.type == "SOUND" && Strip.sound		label	Channels
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "IMAGE"		property	property.directory	ImageStrip.directory		text		
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "IMAGE"		property	property.filename			text		
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "IMAGE"		property	property.name	ColorManagedInputColorspaceSettings.name	Color Space	choice	NONE	
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "IMAGE"		property	property.alpha_mode	ImageStrip.alpha_mode	Alpha	choice	Straight	
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type == "IMAGE"		operator	sequencer.change_path	Change Data/Files	FILEBROWSER	
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type != "SOUND" && Strip.type != "IMAGE"		property	property.filepath	MovieStrip.filepath		text		
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type != "SOUND" && Strip.type != "IMAGE"		property	property.name	ColorManagedInputColorspaceSettings.name	Color Space	choice	NONE	
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type != "SOUND" && Strip.type != "IMAGE"		property	property.stream_index	MovieStrip.stream_index	Stream Index	number	0	
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type != "SOUND" && Strip.type != "IMAGE"		property	property.use_deinterlace	ImageStrip.use_deinterlace	Deinterlace	toggle	0	
+node	body	0	when		active	!Strip.mute
+node	body	1	when Strip.type != "SOUND" && render.use_multiview		property	property.use_multiview	ImageStrip.use_multiview	Use Multi-View	toggle	0	
+node	body	0	when Strip.type != "SOUND" && render.use_multiview		property	property.views_format	ImageStrip.views_format	Views Format	expanded	Individual	
+node	body	0	when		active	Strip.views_format == "STEREO_3D"
+node	body	1	when		active	Strip.use_multiview
+node	body	2	when		active	!Strip.mute
+node	body	3	when Strip.type != "SOUND" && render.use_multiview		operator	template.image_stereo_3d	Image Stereo 3D		
+node	body	0	when Strip.type != "SOUND"		label	Resolution
+node	body	0	when Strip.type != "SOUND"		label	None
+node	body	0	when Strip.type == "IMAGE" || Strip.type != "SOUND" && Strip.type != "IMAGE"		label	FPS

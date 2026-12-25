@@ -1,0 +1,45 @@
+form	split
+panel	keymap.search	Keymap
+node	body	0		segmented	keymap.search_by	Search by	name=Name|key=Key-Binding
+node	body	0		text	keymap.query	Filter
+node	body	0		enabled	keymap.has_overrides
+node	body	1		operator	keymap.reset_all	Reset All
+node	body	0	text:keymap.clash	label	{text:keymap.clash}
+panel	keymap.preferences	Preferences	closed
+node	body	0		row
+node	body	1		listed	keymap.preset	Preset
+node	body	1		operator	wm.keyconfig_preset_add	Add Keymap Preset
+node	body	1		operator	wm.keyconfig_preset_remove	Remove Keymap Preset
+node	body	0		row
+node	body	1		operator	keymap.import	Import…
+node	body	1		operator	keymap.export	Export…
+node	body	0		operator	preferences.keyconfig_test	Test for Conflicts
+node	body	0	keymap.shows_preferences	each	keymap.preferences
+node	body	1	entry.detail==toggle	toggle	keymap.preference.{id}	{label}
+node	body	1	!entry.detail==toggle	listed	keymap.preference.{id}	{label}
+node	body	0	keymap.shows_preferences	each	keymap.arriving_preferences
+node	body	1		arriving	{label}	{detail}
+panel	keymap.keymaps	Keymaps
+node	body	0		each	keymap.sections
+node	body	1		row
+node	body	2		enabled	!keymap.filtering
+node	body	3		pulldown
+node	body	4	keymap.filtering || keymap.expanded.{id}	operator	keymap.open.{id}	▾ {label}
+node	body	4	!keymap.filtering && !keymap.expanded.{id}	operator	keymap.open.{id}	▸ {label}
+node	body	2		enabled	entry.enabled
+node	body	3		operator	keymap.restore.{id}	Restore
+node	body	1	keymap.filtering || keymap.expanded.{id}	group
+node	body	2		each	keymap.bindings.{id}
+node	body	3		row
+node	body	4		toggle	keymap.active.{id}	{label}
+node	body	4		operator	keymap.record.{id}	{detail}
+node	body	3	text:keymap.shared.{id}	label	Also on this key: {text:keymap.shared.{id}}
+node	body	2		each	keymap.pointers.{id}
+node	body	3		tooltip	Mouse, trackpad and area-corner bindings can't be changed yet
+node	body	4		row
+node	body	5		label	{label}
+node	body	5		dimmed	{detail}
+node	body	2		row
+node	body	3		text	keymap.new_operation.{id}	Operator, such as view3d.view_all
+node	body	3		enabled	keymap.new_operation_found.{id}
+node	body	4		operator	preferences.keyitem_add.{id}	Add New

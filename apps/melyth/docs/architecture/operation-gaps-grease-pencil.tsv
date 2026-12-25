@@ -1,0 +1,16 @@
+operation	gap	detail
+grease_pencil.erase_lasso	property not taken	use_smooth_stroke
+grease_pencil.erase_lasso	property not taken	smooth_stroke_factor
+grease_pencil.erase_lasso	property not taken	smooth_stroke_radius
+grease_pencil.layer_group_color_tag	default not converted	color_tag: Option<melyth_grease_pencil_core::grease_pencil_choices::GroupColorTag> <- color_tag
+grease_pencil.layer_group_color_tag	property not taken	color_tag
+grease_pencil.primitive_arc	property not taken	type
+grease_pencil.primitive_box	property not taken	type
+grease_pencil.primitive_circle	property not taken	type
+grease_pencil.primitive_curve	property not taken	type
+grease_pencil.primitive_line	property not taken	type
+grease_pencil.primitive_polyline	property not taken	type
+grease_pencil.set_handle_type	property not taken	type
+grease_pencil.stroke_trim	property not taken	use_smooth_stroke
+grease_pencil.stroke_trim	property not taken	smooth_stroke_factor
+grease_pencil.stroke_trim	property not taken	smooth_stroke_radius

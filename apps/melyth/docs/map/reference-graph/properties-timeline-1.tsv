@@ -1,0 +1,13 @@
+layer	from	edge	to	where
+property	property:TimelineMarker.camera	points-to	struct:Object	blender/source/blender/makesrna/intern/rna_timeline.cc:90
+property	property:TimelineMarker.camera	stores-in	dna:TimeMarker.camera	blender/source/blender/makesrna/intern/rna_timeline.cc:89
+property	property:TimelineMarker.camera	updates	function:rna_TimelineMarker_camera_update	blender/source/blender/makesrna/intern/rna_timeline.cc:94
+property	property:TimelineMarker.frame	stores-in	dna:TimeMarker.frame	blender/source/blender/makesrna/intern/rna_timeline.cc:80
+property	property:TimelineMarker.frame	updates	function:rna_TimelineMarker_update	blender/source/blender/makesrna/intern/rna_timeline.cc:82
+property	property:TimelineMarker.name	stores-in	dna:TimeMarker.name	blender/source/blender/makesrna/intern/rna_timeline.cc:75
+property	property:TimelineMarker.select	stores-in	dna:TimeMarker.flag	blender/source/blender/makesrna/intern/rna_timeline.cc:85
+property	property:TimelineMarker.select	updates	function:rna_TimelineMarker_update	blender/source/blender/makesrna/intern/rna_timeline.cc:87
+property	struct:TimelineMarker	has-property	property:TimelineMarker.camera	blender/source/blender/makesrna/intern/rna_timeline.cc:89
+property	struct:TimelineMarker	has-property	property:TimelineMarker.frame	blender/source/blender/makesrna/intern/rna_timeline.cc:80
+property	struct:TimelineMarker	has-property	property:TimelineMarker.name	blender/source/blender/makesrna/intern/rna_timeline.cc:75
+property	struct:TimelineMarker	has-property	property:TimelineMarker.select	blender/source/blender/makesrna/intern/rna_timeline.cc:84

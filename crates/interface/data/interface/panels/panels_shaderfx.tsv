@@ -1,0 +1,2 @@
+panel	shaderfx	DATA_PT_shader_fx	Effects		0	1		
+node	body	0	when		operator	object.shaderfx_add	Add Effect		

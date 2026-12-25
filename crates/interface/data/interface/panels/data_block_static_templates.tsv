@@ -1,0 +1,4 @@
+SCENE_PT_context_scene	ID	scene	scene.name
+VIEWLAYER_PT_context_layer	search	view_layer	scene.view_layer.name
+VIEWLAYER_PT_freestyle_lineset	ID	linestyle	scene.view_layer.freestyle_settings.linesets.active.linestyle.name
+VIEWLAYER_PT_freestyle_linestyle_texture	ID	linestyle_texture	scene.view_layer.freestyle_settings.linesets.active.linestyle.active_texture.name

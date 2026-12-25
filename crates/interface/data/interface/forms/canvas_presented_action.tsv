@@ -1,0 +1,5 @@
+panel	canvas.presented_action
+node	body	0		tooltip	{text:tooltip}
+node	body	1		enabled	text:enabled
+node	body	2		presented	look
+node	body	3		bound_operator	operation	{text:label}	{text:icon}

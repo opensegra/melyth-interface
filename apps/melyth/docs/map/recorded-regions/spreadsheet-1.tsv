@@ -1,0 +1,3 @@
+editor	region	panel	label	state	path
+spreadsheet	sidebar.spreadsheet.data_set	SPREADSHEET_PT_data_set	Data Set	unbuilt	
+spreadsheet	sidebar.spreadsheet.filters	SPREADSHEET_PT_filter		unbuilt	

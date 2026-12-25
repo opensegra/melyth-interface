@@ -1,0 +1,256 @@
+use std::path::PathBuf;
+
+use crate::ffi_editor_snapshots::melyth_text_editors_snapshot::open_text_file;
+use crate::ffi_host::melyth_engine::MelythEngine;
+use crate::part_hosts::part_host::AreaCommandRun;
+use melyth_action_values::operator_connection::OperatorId;
+use melyth_action_values::operator_connection::choice::OperatorChoice;
+use melyth_action_values::rigging::cache_file_users::CacheFileUser;
+use melyth_actions::actions_library::library_action::LibraryAction;
+use melyth_actions::data::{DataAction, FileAction};
+use melyth_actions::operator_ids::Action;
+use melyth_actions::pipeline::PipelineAction;
+use melyth_interface::data_browsers::file_browser_region::FileBrowserRegion;
+use melyth_interface::layout::region_frame::RegionType;
+use melyth_interface::region::melyth_region_file_open::FileOpenTarget;
+use melyth_interface::view_state::file_select_operation::{
+    FileSelectFormat, FileSelectOperation, FileSelectProperties, FileSelectReply, FileSelectRequest,
+};
+use melyth_interface::view_state::screen_entry::ScreenEntry;
+use melyth_operators::l16_animation_row_values::{dance_sync_row_action, pattern_svg_row_action};
+use melyth_operators::motion_library_host::motion_clip_import_action;
+
+const PATH_SEPARATOR: char = '/';
+
+fn started_request(melyth: &MelythEngine, operation: FileSelectOperation) -> FileSelectRequest {
+    let mut request = FileSelectRequest::of_operation(operation);
+    let Some(document) = melyth.engine.document_path() else { return request };
+
+    request.directory = document.parent().map(|parent| parent.display().to_string());
+
+    let stem = document.file_stem().map(|stem| stem.to_string_lossy().into_owned());
+
+    if let (true, Some(stem), Some(extension)) =
+        (request.operation.saves(), stem, request.operation.extensions().first().cloned())
+    {
+        request.filename = format!("{stem}.{extension}");
+    }
+
+    request
+}
+
+pub fn asked_file_select(melyth: &mut MelythEngine, operator: OperatorId, choice: &OperatorChoice) -> bool {
+    if choice.free_text().is_some() {
+        return false;
+    }
+
+    let Some(operation) = FileSelectOperation::of_operator(operator) else { return false };
+
+    melyth.file_select_wanted = Some(started_request(melyth, operation));
+
+    true
+}
+
+pub fn asked_file_select_of(melyth: &mut MelythEngine, operation: FileSelectOperation) {
+    melyth.file_select_wanted = Some(started_request(melyth, operation));
+}
+
+pub fn begun_file_select(entry: &mut ScreenEntry, request: FileSelectRequest) -> bool {
+    let Some(workspace) = entry.screen.shown_workspace().map(str::to_owned) else { return false };
+    let Some(area) =
+        entry.screen.every_shown_area_mut().find(|area| area.typed_region::<FileBrowserRegion>().is_some())
+    else {
+        return false;
+    };
+
+    area.show_region(RegionType::Execute, true);
+    area.show_region(RegionType::ToolProps, request.operation.shows_operator_properties());
+    area.read_revision = None;
+    entry.hosts.file_browser(&(workspace, area.id)).begin_file_select(request);
+
+    true
+}
+
+pub fn finished_file_select(run: &mut AreaCommandRun<'_>, paths: Vec<String>) {
+    let state = run.hosts.file_browser(run.key);
+    let Some(operation) = state.select_operation.clone() else { return };
+
+    let properties = state.select_properties;
+
+    let applied = applied_file_select(run.melyth, &operation, &paths, properties);
+
+    run.hosts.file_select_reply = Some(FileSelectReply::Executed { operation, paths, applied });
+}
+
+pub fn cancelled_file_select(run: &mut AreaCommandRun<'_>) {
+    if run.hosts.file_browser(run.key).select_operation.is_some() {
+        run.hosts.file_select_reply = Some(FileSelectReply::Cancelled);
+    }
+}
+
+fn library_parts(paths: &[String]) -> (Option<String>, Option<String>, Vec<String>) {
+    let split: Vec<(&str, &str)> = paths.iter().filter_map(|path| path.rsplit_once(PATH_SEPARATOR)).collect();
+    let directory = split.first().map(|(directory, _)| format!("{directory}{PATH_SEPARATOR}"));
+    let names: Vec<String> = split.iter().map(|(_, name)| (*name).to_owned()).collect();
+
+    (directory, names.first().cloned(), names)
+}
+
+fn library_action(
+    operation: &FileSelectOperation,
+    paths: &[String],
+    properties: FileSelectProperties,
+) -> Option<Action> {
+    let (directory, filename, files) = library_parts(paths);
+    let filepath = paths.first().cloned();
+
+    match operation {
+        FileSelectOperation::Link => Some(Action::Library(LibraryAction::Link {
+            filepath,
+            directory,
+            filename,
+            files: Some(files),
+            relative_path: Some(properties.relative_path),
+            autoselect: Some(properties.select),
+            active_collection: Some(properties.active_collection),
+            instance_collections: Some(properties.instance_collections),
+            instance_object_data: Some(properties.instance_object_data),
+        })),
+        FileSelectOperation::Append => Some(Action::Library(LibraryAction::Append {
+            filepath,
+            directory,
+            filename,
+            files: Some(files),
+            relative_path: None,
+            autoselect: Some(properties.select),
+            active_collection: Some(properties.active_collection),
+            instance_collections: Some(properties.instance_collections),
+            instance_object_data: Some(properties.instance_object_data),
+            set_fake: Some(properties.fake_user),
+            use_recursive: Some(properties.localize_all),
+            do_reuse_local_id: None,
+            clear_asset_data: None,
+        })),
+        _ => None,
+    }
+}
+
+fn import_action(format: FileSelectFormat, paths: Vec<PathBuf>) -> Option<Action> {
+    let file_action = match format {
+        FileSelectFormat::Obj => FileAction::ImportObj { paths, settings: Default::default() },
+        FileSelectFormat::Ply => FileAction::ImportPly { paths, settings: Default::default() },
+        FileSelectFormat::Stl => FileAction::ImportStl { paths, settings: Default::default() },
+        FileSelectFormat::Usd => FileAction::ImportUsd { paths, settings: Default::default() },
+        FileSelectFormat::Alembic => FileAction::ImportAlembic { paths, settings: Default::default() },
+        FileSelectFormat::Fbx => FileAction::ImportFbx { paths, settings: Default::default() },
+        FileSelectFormat::FbxLegacy => FileAction::ImportFbxLegacy { paths, settings: Default::default() },
+        FileSelectFormat::Gltf => FileAction::ImportGltf { paths, settings: Default::default() },
+        FileSelectFormat::MotionCapture => {
+            FileAction::ImportMotionCapture { path: paths.into_iter().next()?, settings: Default::default() }
+        }
+        FileSelectFormat::Svg => FileAction::ImportSvg { paths },
+    };
+
+    Some(Action::File(file_action))
+}
+
+fn export_action(format: FileSelectFormat, path: PathBuf) -> Option<Action> {
+    let file_action = match format {
+        FileSelectFormat::Obj => FileAction::ExportObj { path, settings: Default::default() },
+        FileSelectFormat::Ply => FileAction::ExportPly { path, settings: Default::default() },
+        FileSelectFormat::Stl => FileAction::ExportStl { path, settings: Default::default() },
+        FileSelectFormat::Usd => FileAction::ExportUsd { path, settings: Default::default() },
+        FileSelectFormat::Alembic => FileAction::ExportAlembic { path, settings: Default::default() },
+        FileSelectFormat::Fbx => FileAction::ExportFbx { path, settings: Default::default() },
+        FileSelectFormat::Gltf => FileAction::ExportGltf { path, settings: Default::default() },
+        FileSelectFormat::MotionCapture => FileAction::ExportMotionCapture { path, settings: Default::default() },
+        FileSelectFormat::FbxLegacy | FileSelectFormat::Svg => return None,
+    };
+
+    Some(Action::File(file_action))
+}
+
+pub fn file_select_action(
+    operation: &FileSelectOperation,
+    paths: &[String],
+    properties: FileSelectProperties,
+) -> Option<Action> {
+    let first = paths.first().map(PathBuf::from)?;
+
+    match operation {
+        FileSelectOperation::SaveProjectAs => Some(Action::File(FileAction::Save { path: first })),
+        FileSelectOperation::ImportReferences => {
+            Some(Action::Pipeline(PipelineAction::Import { paths: paths.iter().map(PathBuf::from).collect() }))
+        }
+        FileSelectOperation::Import(format) => import_action(*format, paths.iter().map(PathBuf::from).collect()),
+        FileSelectOperation::Export(format) => export_action(*format, first),
+        FileSelectOperation::Link | FileSelectOperation::Append => library_action(operation, paths, properties),
+        FileSelectOperation::OpenProject
+        | FileSelectOperation::OpenText
+        | FileSelectOperation::OpenCacheFile(_)
+        | FileSelectOperation::ImportMotionClip
+        | FileSelectOperation::DanceMusic
+        | FileSelectOperation::ExportPatternSvg => None,
+    }
+}
+
+fn applied_action(melyth: &mut MelythEngine, action: Action) -> bool {
+    let applied = melyth.engine.apply_action(action).is_ok();
+
+    if applied {
+        melyth.note_unpublished_change();
+    }
+
+    applied
+}
+
+fn applied_cache_file_open(melyth: &mut MelythEngine, target: FileOpenTarget, path: PathBuf) -> bool {
+    let action = match target {
+        FileOpenTarget::OpenCacheFile { part, modifier } => Action::Data(DataAction::OpenCacheFile {
+            path,
+            user: CacheFileUser::Modifier { part, modifier },
+            relative_path: false,
+        }),
+        FileOpenTarget::AddCacheFileLayer { cache_file } => {
+            Action::Data(DataAction::AddCacheFileLayer { cache_file, path, relative_path: false })
+        }
+    };
+
+    applied_action(melyth, action)
+}
+
+pub fn opened_project_file(melyth: &mut MelythEngine, path: PathBuf) -> bool {
+    applied_action(melyth, Action::File(FileAction::OpenBlendAsProject { path }))
+}
+
+fn applied_text_file_open(melyth: &mut MelythEngine, filepath: String) -> bool {
+    let applied = open_text_file(melyth, filepath);
+
+    if applied {
+        melyth.note_unpublished_change();
+    }
+
+    applied
+}
+
+pub fn applied_file_select(
+    melyth: &mut MelythEngine,
+    operation: &FileSelectOperation,
+    paths: &[String],
+    properties: FileSelectProperties,
+) -> bool {
+    let Some(first) = paths.first() else { return false };
+
+    match operation {
+        FileSelectOperation::OpenProject => opened_project_file(melyth, PathBuf::from(first)),
+        FileSelectOperation::OpenText => applied_text_file_open(melyth, first.clone()),
+        FileSelectOperation::ImportMotionClip => applied_action(melyth, motion_clip_import_action(first)),
+        FileSelectOperation::DanceMusic => dance_sync_row_action(&*melyth.engine.published_snapshot(), first.clone())
+            .is_some_and(|action| applied_action(melyth, action)),
+        FileSelectOperation::ExportPatternSvg => applied_action(melyth, pattern_svg_row_action(PathBuf::from(first))),
+        FileSelectOperation::OpenCacheFile(request) => {
+            applied_cache_file_open(melyth, request.target.clone(), PathBuf::from(first))
+        }
+        _ => file_select_action(operation, paths, properties).is_some_and(|action| applied_action(melyth, action)),
+    }
+}

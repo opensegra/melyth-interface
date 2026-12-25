@@ -1,0 +1,18 @@
+form	split
+panel	fbx_import.general	General
+node	body	0		real	global_scale	Scale	1e-06	1000000	0.1	3
+node	body	0		toggle	use_custom_props	Custom Properties
+node	body	0		enabled	use_custom_props
+node	body	1		toggle	use_custom_props_enum_as_string	Enums As Strings
+panel	fbx_import.geometry	Geometry
+node	body	0		toggle	use_custom_normals	Custom Normals
+node	body	0		toggle	import_subdivision	Subdivision Data
+node	body	0		options_choice	import_colors	Vertex Colors	import_colors
+node	body	0		toggle	validate_meshes	Validate Meshes
+panel	fbx_import.materials	Materials	closed
+node	body	0		options_choice	mtl_name_collision_mode	Material Name Collision	mtl_name_collision_mode
+panel	fbx_import.use_anim	Animation	closed
+node	header	0		toggle	use_anim	
+node	body	0		real	anim_offset	Offset	-1000000	1000000	1	3
+panel	fbx_import.armature	Armature
+node	body	0		toggle	ignore_leaf_bones	Ignore Leaf Bones

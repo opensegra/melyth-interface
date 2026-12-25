@@ -1,0 +1,10 @@
+operation	gap	detail
+armature.copy_bone_color_to_selected	property not taken	bone_type
+armature.duplicate	property not taken	do_flip_names
+armature.duplicate_rename	property not taken	do_flip_names
+armature.flip_names	property not taken	do_strip_numbers
+pose.constraint_add	property not taken	type
+pose.constraint_add_with_targets	property not taken	type
+pose.flip_names	property not taken	do_strip_numbers
+pose.paths_calculate	no Melyth action	display_type,range,bake_location
+pose.paths_clear	no Melyth action	only_selected

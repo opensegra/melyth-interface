@@ -1,0 +1,5 @@
+panel	canvas.node_panel_header
+node	body	0		inactive_when	text:inactive
+node	body	1		enabled	text:enabled
+node	body	2		presented	look
+node	body	3		bound_operator	operation	{text:label}	{text:icon}

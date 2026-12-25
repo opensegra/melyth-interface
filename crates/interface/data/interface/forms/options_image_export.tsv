@@ -1,0 +1,19 @@
+form	split
+panel	image_export.format		headless
+node	body	0		typed_choice	media_type	Media Type	media_type
+node	body	0	media_type && media_type == "image"	options_choice	format	File Format	format
+node	body	0	list:options.color_mode	options_segmented	color_mode	Color	color_mode
+node	body	0	many:options.color_depth	options_segmented	color_depth	Color Depth	color_depth
+node	body	0	choices.shows_quality	slider	quality	Quality	0	100	0
+node	body	0	choices.shows_compression	slider	compression	Compression	0	100	0
+node	body	0	choices.shows_exr_codec	options_choice	exr_codec	Codec	exr_codec
+node	body	0	choices.shows_dwa_quality	slider	quality	Quality	0	100	0
+node	body	0	choices.shows_interleave	toggle	exr_interleave	Interleave
+node	body	0	choices.shows_jpeg2000	group
+node	body	1		typed_choice	jpeg2000_codec	Codec	jpeg2000_codec
+node	body	1		toggle	jpeg2000_cinema	Cinema
+node	body	1		toggle	jpeg2000_cinema_48	Cinema (48)
+node	body	1		toggle	jpeg2000_ycc	YCC
+node	body	0	choices.shows_cineon_log	toggle	cineon_log	Log
+node	body	0	choices.shows_cineon_note	label	Hard coded Non-Linear, Gamma:1.7
+node	body	0	choices.shows_tiff_codec	typed_choice	tiff_codec	Compression	tiff_codec

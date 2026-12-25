@@ -1,0 +1,551 @@
+physics	PARTICLES
+subpanel	Emission	-1		0	PARTICLE_PT_emission
+node	body	0		column	0
+node	body	1		prop	settings.count	ParticleSettings.count	-	
+node	body	1		prop	seed	ParticleSystem.seed	-	
+node	body	1	$settings.type == "HAIR"	prop	settings.hair_length	ParticleSettings.hair_length	-	
+node	body	1	$settings.type == "HAIR"	prop	settings.hair_step	ParticleSettings.hair_step	-	
+node	body	0	$settings.type == "EMITTER"	column	0
+node	body	1	$settings.type == "EMITTER"	column	1
+node	body	2	$settings.type == "EMITTER"	prop	settings.frame_start	ParticleSettings.frame_start	Frame Start	
+node	body	2	$settings.type == "EMITTER"	prop	settings.frame_end	ParticleSettings.frame_end	End	
+node	body	1	$settings.type == "EMITTER"	prop	settings.lifetime	ParticleSettings.lifetime	-	
+node	body	1	$settings.type == "EMITTER"	prop	settings.lifetime_random	ParticleSettings.lifetime_random	Lifetime Randomness	slider
+subpanel	Source	0		1	PARTICLE_PT_emission_source
+node	body	0		column	0
+node	body	1		prop	settings.emit_from	ParticleSettings.emit_from	-	
+node	body	1		prop	settings.use_modifier_stack	ParticleSettings.use_modifier_stack	-	
+node	body	1		prop	settings.distribution	ParticleSettings.distribution	-	
+node	body	1		prop	settings.use_emit_random	ParticleSettings.use_emit_random	Random Order	
+node	body	1		prop	settings.use_even_distribution	ParticleSettings.use_even_distribution	-	
+node	body	1		prop	settings.userjit	ParticleSettings.userjit	Particles/Face	
+node	body	1		prop	settings.jitter_factor	ParticleSettings.jitter_factor	Jittering Amount	slider
+node	body	0	$settings.emit_from != "VERT" && $settings.distribution == "GRID"	prop	settings.invert_grid	ParticleSettings.invert_grid	Invert Grid	
+node	body	0	$settings.emit_from != "VERT" && $settings.distribution == "GRID"	prop	settings.hexagonal_grid	ParticleSettings.hexagonal_grid	Hexagonal Grid	
+node	body	0	$settings.emit_from == "FACE" && $settings.distribution == "GRID" || $settings.emit_from == "VOLUME" && $settings.distribution == "GRID"	prop	settings.grid_resolution	ParticleSettings.grid_resolution	Resolution	
+node	body	0	$settings.emit_from == "FACE" && $settings.distribution == "GRID" || $settings.emit_from == "VOLUME" && $settings.distribution == "GRID"	prop	settings.grid_random	ParticleSettings.grid_random	Random	
+subpanel	Hair Dynamics	-1	$settings.type == "HAIR"	1	PARTICLE_PT_hair_dynamics
+node	header	0		prop	use_hair_dynamics	ParticleSystem.use_hair_dynamics		
+node	header	0	$use_hair_dynamics	operator	popover.PARTICLE_PT_hair_dynamics_presets	Presets	PRESET	#748
+node	body	0	$settings.physics_type == "NO" || !$use_hair_dynamics || $settings.child_type == "SIMPLE" || $settings.child_type == "INTERPOLATED"	label	Hair dynamics disabled
+node	body	0	$use_hair_dynamics	separator
+node	body	0	$use_hair_dynamics	column	0
+node	body	1	$use_hair_dynamics	prop	cloth.settings.quality	ClothSettings.quality	Quality Steps	slider
+node	body	0	$use_hair_dynamics	separator
+node	body	0	$use_hair_dynamics	column	0
+node	body	1	$use_hair_dynamics	prop	cloth.settings.pin_stiffness	ClothSettings.pin_stiffness	Pin Goal Strength	
+node	body	0	$use_hair_dynamics	separator
+subpanel	Collisions	2	$use_hair_dynamics	1	PARTICLE_PT_hair_dynamics_collision
+node	body	0		column	0
+node	body	1		prop	cloth.collision_settings.collision_quality	ClothCollisionSettings.collision_quality	Quality	
+node	body	0		separator
+node	body	0		column	0
+node	body	1		prop	cloth.collision_settings.distance_min	ClothCollisionSettings.distance_min	Distance	slider
+node	body	1		prop	cloth.collision_settings.impulse_clamp	ClothCollisionSettings.impulse_clamp	-	
+node	body	1		prop	cloth.collision_settings.collection	ClothCollisionSettings.collection	-	
+subpanel	Structure	2	$use_hair_dynamics	1	PARTICLE_PT_hair_dynamics_structure
+node	body	0		column	0
+node	body	1		prop	cloth.settings.mass	ClothSettings.mass	-	
+node	body	1		column	1
+node	body	2		prop	cloth.settings.bending_stiffness	ClothSettings.bending_stiffness	Stiffness	
+node	body	2		prop	settings.bending_random	ParticleSettings.bending_random	Random	
+node	body	1		prop	cloth.settings.bending_damping	ClothSettings.bending_damping	Damping	
+subpanel	Volume	2	$use_hair_dynamics	1	PARTICLE_PT_hair_dynamics_volume
+node	body	0		column	0
+node	body	1		prop	cloth.settings.air_damping	ClothSettings.air_damping	Air Drag	
+node	body	1		prop	cloth.settings.internal_friction	ClothSettings.internal_friction	-	slider
+node	body	1		prop	cloth.settings.voxel_cell_size	ClothSettings.voxel_cell_size	-	
+node	body	1		separator
+node	body	1		prop	cloth.settings.density_target	ClothSettings.density_target	Density Target	
+node	body	1		prop	cloth.settings.density_strength	ClothSettings.density_strength	Density Strength	slider
+subpanel	Cache	-1	$settings.type == "EMITTER" && $settings.physics_type == "NEWTON" || $settings.physics_type == "BOIDS" || $settings.physics_type == "FLUID" || $use_hair_dynamics || $settings.render_type == "NONE" || $settings.render_type == "LINE" || $settings.render_type == "PATH" || $settings.render_type == "OBJECT" || $settings.render_type == "COLLECTION" || $settings.textured	1	PARTICLE_PT_cache
+node	body	0		row	0
+node	body	1		list	point_caches		1	
+node	body	1		column	1
+node	body	2		operator	ptcache.add		ADD	
+node	body	2		operator	ptcache.remove		REMOVE	
+node	body	0		column	0
+node	body	1		prop	point_cache.use_external	PointCache.use_external	-	
+node	body	0		column	1
+node	body	1	$settings.type == "HAIR"	prop	point_cache.frame_start	PointCache.frame_start	Simulation Start	
+node	body	1	$settings.type == "HAIR"	prop	point_cache.frame_end	PointCache.frame_end	-	
+node	body	1		prop	point_cache.frame_step	PointCache.frame_step	-	
+node	body	0		column	1
+node	body	1	$settings.type == "EMITTER"	label	Options are disabled until the file is saved
+node	body	1	$settings.type == "HAIR"	label	0 frames in memory (0 B).
+node	body	0	$settings.type == "HAIR"	column	1
+node	body	1	$settings.type == "HAIR"	label	Options are disabled until the file is saved
+node	body	0		column	1
+node	body	1		column	1
+node	body	2		prop	point_cache.use_disk_cache	PointCache.use_disk_cache	-	
+node	body	2		column	0
+node	body	3		prop	point_cache.use_library_path	PointCache.use_library_path	Use Library Path	
+node	body	0		column	0
+node	body	1		column	0
+node	body	2		operator	ptcache.bake	Bake		
+node	body	2		row	0
+node	body	3		operator	ptcache.bake_to_frame	Calculate to Frame		
+node	body	2		column	0
+node	body	3		operator	ptcache.bake_from_cache	Current Cache to Bake		
+node	body	1		column	0
+node	body	2		operator	ptcache.bake_all	Bake All Physics		
+node	body	2		operator	ptcache.free_bake_all	Delete All Bakes		
+node	body	2		operator	ptcache.bake_all_to_frame	Update All to Frame		
+subpanel	Velocity	-1	$settings.type == "EMITTER" && $settings.physics_type == "NO" || $settings.type == "EMITTER" && $settings.physics_type == "NEWTON" || $settings.physics_type == "KEYED" || $settings.physics_type == "FLUID" || $settings.render_type == "NONE" || $settings.render_type == "LINE" || $settings.render_type == "PATH" || $settings.render_type == "OBJECT" || $settings.render_type == "COLLECTION" || $settings.textured	1	PARTICLE_PT_velocity
+node	body	0		column	0
+node	body	1		prop	settings.normal_factor	ParticleSettings.normal_factor	-	
+node	body	1		column	1
+node	body	2		prop	settings.tangent_factor	ParticleSettings.tangent_factor	Tangent	
+node	body	2		prop	settings.tangent_phase	ParticleSettings.tangent_phase	Tangent Phase	slider
+node	body	1		separator
+node	body	1		prop	settings.object_align_factor	ParticleSettings.object_align_factor	-	
+node	body	1		separator
+node	body	1		prop	settings.object_factor	ParticleSettings.object_factor	-	slider
+node	body	1		prop	settings.factor_random	ParticleSettings.factor_random	Randomize	
+node	body	0		enabled	!context.particle_system || context.particle_system && $settings.type == "EMITTER" && $settings.physics_type == "NO" || context.particle_system && $settings.type == "EMITTER" && $settings.physics_type == "KEYED" || context.particle_system && $settings.type == "REACTOR" && $settings.physics_type == "NO" || context.particle_system && $settings.type == "REACTOR" && $settings.physics_type == "KEYED" || context.particle_system && $settings.type != "EMITTER" && $settings.type != "REACTOR" && !$point_cache.is_baked && !$is_edited && !context.particle_system_editable || context.particle_system && $settings.physics_type != "NO" && $settings.physics_type != "KEYED" && !$point_cache.is_baked && !$is_edited && !context.particle_system_editable
+node	body	1	$settings.emit_from == "PARTICLE"	prop	settings.particle_factor	ParticleSettings.particle_factor	Particle	
+subpanel	Rotation	-1	$settings.type == "EMITTER" && $settings.physics_type == "NO" || $settings.type == "EMITTER" && $settings.physics_type == "NEWTON" || $settings.physics_type == "KEYED" || $settings.physics_type == "FLUID" || $settings.render_type == "NONE" || $settings.render_type == "LINE" || $settings.render_type == "PATH" || $settings.render_type == "OBJECT" || $settings.render_type == "COLLECTION" || $settings.textured	1	PARTICLE_PT_rotation
+node	header	0		prop	settings.use_rotations	ParticleSettings.use_rotations		
+node	body	0		column	0
+node	body	1		prop	settings.rotation_mode	ParticleSettings.rotation_mode	-	
+node	body	1		prop	settings.rotation_factor_random	ParticleSettings.rotation_factor_random	Randomize	slider
+node	body	1		separator
+node	body	1		prop	settings.phase_factor	ParticleSettings.phase_factor	-	slider
+node	body	1		prop	settings.phase_factor_random	ParticleSettings.phase_factor_random	Randomize Phase	slider
+node	body	1		prop	settings.use_dynamic_rotation	ParticleSettings.use_dynamic_rotation	-	
+subpanel	Angular Velocity	8	$settings.type == "EMITTER" && $settings.physics_type == "NO" || $settings.type == "EMITTER" && $settings.physics_type == "NEWTON" || $settings.physics_type == "KEYED" || $settings.physics_type == "FLUID" || $settings.render_type == "NONE" || $settings.render_type == "LINE" || $settings.render_type == "PATH" || $settings.render_type == "OBJECT" || $settings.render_type == "COLLECTION" || $settings.textured	1	PARTICLE_PT_rotation_angular_velocity
+node	body	0		column	0
+node	body	1		prop	settings.angular_velocity_mode	ParticleSettings.angular_velocity_mode	Axis	
+node	body	1		column	1
+node	body	2		prop	settings.angular_velocity_factor	ParticleSettings.angular_velocity_factor	Amount	
+subpanel	Physics	-1	$settings.type == "EMITTER"	1	PARTICLE_PT_physics
+node	body	0		prop	settings.physics_type	ParticleSettings.physics_type	-	
+node	body	0		column	0
+node	body	1	$settings.physics_type == "NEWTON" || $settings.physics_type == "KEYED" || $settings.physics_type == "BOIDS" || $settings.physics_type == "FLUID"	column	0
+node	body	2	$settings.physics_type == "NEWTON" || $settings.physics_type == "KEYED" || $settings.physics_type == "BOIDS" || $settings.physics_type == "FLUID"	prop	settings.mass	ParticleSettings.mass	-	
+node	body	2	$settings.physics_type == "NEWTON" || $settings.physics_type == "KEYED" || $settings.physics_type == "BOIDS" || $settings.physics_type == "FLUID"	prop	settings.use_multiply_size_mass	ParticleSettings.use_multiply_size_mass	Multiply Mass with Size	
+node	body	2	$settings.physics_type == "KEYED"	column	0
+node	body	3	$settings.physics_type == "KEYED"	prop	settings.keyed_loops	ParticleSettings.keyed_loops	Loops	
+node	body	2	$settings.physics_type == "KEYED"	prop	use_keyed_timing	ParticleSystem.use_keyed_timing	Use Timing	
+node	body	2	$settings.physics_type == "FLUID"	separator
+node	body	2	$settings.physics_type == "FLUID"	prop	settings.fluid.solver	SPHFluidSettings.solver	-	
+node	body	2	$settings.physics_type == "FLUID"	prop	settings.fluid.stiffness	SPHFluidSettings.stiffness	Stiffness	
+node	body	2	$settings.physics_type == "FLUID"	prop	settings.fluid.linear_viscosity	SPHFluidSettings.linear_viscosity	Viscosity	
+node	body	2	$settings.physics_type == "FLUID"	prop	settings.fluid.buoyancy	SPHFluidSettings.buoyancy	Buoyancy	slider
+subpanel	Movement	10	$settings.physics_type == "BOIDS"	1	PARTICLE_PT_physics_boids_movement
+node	body	0		column	0
+node	body	1		prop	settings.boids.use_flight	BoidSettings.use_flight	-	
+node	body	1		prop	settings.boids.use_land	BoidSettings.use_land	-	
+node	body	1		prop	settings.boids.use_climb	BoidSettings.use_climb	-	
+node	body	0		column	0
+node	body	1		column	0
+node	body	2		prop	settings.boids.air_speed_max	BoidSettings.air_speed_max	-	
+node	body	2		prop	settings.boids.air_speed_min	BoidSettings.air_speed_min	-	slider
+node	body	1		prop	settings.boids.air_acc_max	BoidSettings.air_acc_max	-	slider
+node	body	1		prop	settings.boids.air_ave_max	BoidSettings.air_ave_max	-	slider
+node	body	1		prop	settings.boids.air_personal_space	BoidSettings.air_personal_space	-	
+node	body	1		row	1
+node	body	2		prop	settings.boids.land_smooth	BoidSettings.land_smooth	-	
+node	body	0		separator
+node	body	0		column	0
+node	body	1		prop	settings.boids.land_speed_max	BoidSettings.land_speed_max	-	
+node	body	1		prop	settings.boids.land_jump_speed	BoidSettings.land_jump_speed	-	
+node	body	1		prop	settings.boids.land_acc_max	BoidSettings.land_acc_max	-	slider
+node	body	1		prop	settings.boids.land_ave_max	BoidSettings.land_ave_max	-	slider
+node	body	1		prop	settings.boids.land_personal_space	BoidSettings.land_personal_space	-	
+node	body	1		prop	settings.boids.land_stick_force	BoidSettings.land_stick_force	-	
+node	body	0		separator
+node	body	0		prop	settings.collision_collection	ParticleSettings.collision_collection	-	
+subpanel	Battle	10	$settings.physics_type == "BOIDS"	1	PARTICLE_PT_physics_boids_battle
+node	body	0		column	0
+node	body	1		prop	settings.boids.health	BoidSettings.health	-	
+node	body	1		prop	settings.boids.strength	BoidSettings.strength	-	
+node	body	1		prop	settings.boids.aggression	BoidSettings.aggression	-	
+node	body	1		prop	settings.boids.accuracy	BoidSettings.accuracy	-	
+node	body	1		prop	settings.boids.range	BoidSettings.range	-	
+subpanel	Misc	10	$settings.physics_type == "BOIDS"	1	PARTICLE_PT_physics_boids_misc
+node	body	0		column	0
+node	body	1		prop	settings.boids.bank	BoidSettings.bank	-	slider
+node	body	1		prop	settings.boids.pitch	BoidSettings.pitch	-	slider
+node	body	1		prop	settings.boids.height	BoidSettings.height	-	slider
+subpanel	Forces	10	$settings.type == "EMITTER" && $settings.physics_type == "NEWTON" || $settings.physics_type == "FLUID" || $settings.render_type == "NONE" || $settings.render_type == "LINE" || $settings.render_type == "PATH" || $settings.render_type == "OBJECT" || $settings.render_type == "COLLECTION" || $settings.textured	0	PARTICLE_PT_physics_forces
+node	body	0		column	0
+node	body	1		prop	settings.brownian_factor	ParticleSettings.brownian_factor	-	
+node	body	1		prop	settings.drag_factor	ParticleSettings.drag_factor	-	slider
+node	body	1		prop	settings.damping	ParticleSettings.damping	-	slider
+subpanel	Deflection	10	$settings.type == "EMITTER" && $settings.physics_type == "NEWTON" || $settings.physics_type == "FLUID" || $settings.render_type == "NONE" || $settings.render_type == "LINE" || $settings.render_type == "PATH" || $settings.render_type == "OBJECT" || $settings.render_type == "COLLECTION" || $settings.textured	1	PARTICLE_PT_physics_deflection
+node	body	0		column	0
+node	body	1		prop	settings.use_size_deflect	ParticleSettings.use_size_deflect	-	
+node	body	1		prop	settings.use_die_on_collision	ParticleSettings.use_die_on_collision	-	
+node	body	1		prop	settings.collision_collection	ParticleSettings.collision_collection	-	
+subpanel	Integration	10	$settings.type == "EMITTER" && $settings.physics_type == "NEWTON" || $settings.physics_type == "FLUID" || $settings.render_type == "NONE" || $settings.render_type == "LINE" || $settings.render_type == "PATH" || $settings.render_type == "OBJECT" || $settings.render_type == "COLLECTION" || $settings.textured	1	PARTICLE_PT_physics_integration
+node	body	0		column	0
+node	body	1		prop	settings.integrator	ParticleSettings.integrator	-	
+node	body	1		prop	settings.timestep	ParticleSettings.timestep	-	
+node	body	1		prop	settings.subframes	ParticleSettings.subframes	-	
+node	body	1	$settings.physics_type == "FLUID"	prop	settings.use_adaptive_subframes	ParticleSettings.use_adaptive_subframes	Adaptive	
+node	body	1	$settings.physics_type == "FLUID"	row	0
+node	body	2	$settings.physics_type == "FLUID"	prop	settings.courant_target	ParticleSettings.courant_target	Threshold	
+subpanel	Relations	10	$settings.physics_type == "KEYED" || $settings.physics_type == "BOIDS"	1	PARTICLE_PT_physics_relations
+node	body	0		row	0
+node	body	1		list	targets		4	
+node	body	1		column	0
+node	body	2		row	0
+node	body	3		column	1
+node	body	4		operator	particle.new_target		ADD	
+node	body	4		operator	particle.target_remove		REMOVE	
+node	body	2		row	0
+node	body	3		column	1
+node	body	4		operator	particle.target_move_up		TRIA_UP	
+node	body	4		operator	particle.target_move_down		TRIA_DOWN	
+node	body	0	$active_particle_target && ParticleSettings.physics_type == "KEYED"	prop	active_particle_target.object	ParticleTarget.object	Target Object	
+node	body	0	$active_particle_target && ParticleSettings.physics_type == "KEYED"	prop	active_particle_target.system	ParticleTarget.system	System	
+node	body	0		active	$use_keyed_timing
+node	body	1	$active_particle_target && ParticleSettings.physics_type == "KEYED"	prop	active_particle_target.time	ParticleTarget.time	Time	
+node	body	0		active	$use_keyed_timing
+node	body	1	$active_particle_target && ParticleSettings.physics_type == "KEYED"	prop	active_particle_target.duration	ParticleTarget.duration	Duration	
+node	body	0	$active_particle_target && ParticleSettings.physics_type == "BOIDS"	prop	active_particle_target.object	ParticleTarget.object	Target Object	
+node	body	0	$active_particle_target && ParticleSettings.physics_type == "BOIDS"	prop	active_particle_target.system	ParticleTarget.system	System	
+node	body	0	$active_particle_target && ParticleSettings.physics_type == "BOIDS"	prop	active_particle_target.alliance	ParticleTarget.alliance	Mode	
+subpanel	Springs	10	$settings.physics_type == "FLUID"	1	PARTICLE_PT_physics_fluid_springs
+node	body	0		column	0
+node	body	1		prop	settings.fluid.spring_force	SPHFluidSettings.spring_force	Force	
+subpanel	Viscoelastic Springs	18	$settings.physics_type == "FLUID"	1	PARTICLE_PT_physics_fluid_springs_viscoelastic
+node	header	0		prop	settings.fluid.use_viscoelastic_springs	SPHFluidSettings.use_viscoelastic_springs		
+node	body	0		column	0
+node	body	1		prop	settings.fluid.yield_ratio	SPHFluidSettings.yield_ratio	-	slider
+node	body	1		prop	settings.fluid.plasticity	SPHFluidSettings.plasticity	-	slider
+node	body	1		separator
+node	body	1		prop	settings.fluid.use_initial_rest_length	SPHFluidSettings.use_initial_rest_length	-	
+node	body	1		prop	settings.fluid.spring_frames	SPHFluidSettings.spring_frames	Frames	
+subpanel	Advanced	18	$settings.physics_type == "FLUID"	1	PARTICLE_PT_physics_fluid_springs_advanced
+node	body	0		column	0
+node	body	1		prop	settings.fluid.rest_length	SPHFluidSettings.rest_length	-	slider
+node	body	1		prop	settings.fluid.use_factor_rest_length	SPHFluidSettings.use_factor_rest_length	-	
+subpanel	Advanced	10	$settings.physics_type == "FLUID"	1	PARTICLE_PT_physics_fluid_advanced
+node	body	0		column	0
+node	body	1		column	0
+node	body	2		prop	settings.fluid.repulsion	SPHFluidSettings.repulsion	-	slider
+node	body	2		prop	settings.fluid.use_factor_repulsion	SPHFluidSettings.use_factor_repulsion	-	
+node	body	2		prop	settings.fluid.stiff_viscosity	SPHFluidSettings.stiff_viscosity	-	slider
+node	body	2		prop	settings.fluid.use_factor_stiff_viscosity	SPHFluidSettings.use_factor_stiff_viscosity	-	
+node	body	1		column	0
+node	body	2		prop	settings.fluid.fluid_radius	SPHFluidSettings.fluid_radius	-	slider
+node	body	2		prop	settings.fluid.use_factor_radius	SPHFluidSettings.use_factor_radius	-	
+node	body	2		prop	settings.fluid.rest_density	SPHFluidSettings.rest_density	-	slider
+node	body	2		prop	settings.fluid.use_factor_density	SPHFluidSettings.use_factor_density	-	
+subpanel	Fluid Interaction	10	$settings.physics_type == "FLUID"	1	PARTICLE_PT_physics_fluid_interaction
+node	body	0		row	0
+node	body	1		list	targets		4	
+node	body	1		column	0
+node	body	2		row	0
+node	body	3		column	1
+node	body	4		operator	particle.new_target		ADD	
+node	body	4		operator	particle.target_remove		REMOVE	
+node	body	2		row	0
+node	body	3		column	1
+node	body	4		operator	particle.target_move_up		TRIA_UP	
+node	body	4		operator	particle.target_move_down		TRIA_DOWN	
+subpanel	Boid Brain	10	$settings.physics_type == "BOIDS"	1	PARTICLE_PT_boidbrain
+node	body	0		row	0
+node	body	1		list	rules		4	
+node	body	1		column	0
+node	body	2		row	0
+node	body	3		column	1
+node	body	4		operator	menu.boid.rule_add		ADD	
+node	body	4		operator	boid.rule_del		REMOVE	
+node	body	2		row	0
+node	body	3		column	1
+node	body	4		operator	boid.rule_move_up		TRIA_UP	
+node	body	4		operator	boid.rule_move_down		TRIA_DOWN	
+node	body	0		prop	settings.ruleset_type	BoidState.ruleset_type	-	
+node	body	0		prop	settings.rule_fuzzy	BoidState.rule_fuzzy	-	slider
+node	body	0		column	1
+node	body	1		prop	settings.boids.rule.use_in_air	BoidRule.use_in_air	-	
+node	body	1		prop	settings.boids.rule.use_on_land	BoidRule.use_on_land	-	
+node	body	0		column	0
+node	body	0		enabled	!context.particle_system || context.particle_system && ParticleSettings.type == "EMITTER" && ParticleSettings.physics_type == "NO" || context.particle_system && ParticleSettings.type == "EMITTER" && ParticleSettings.physics_type == "KEYED" || context.particle_system && ParticleSettings.type == "REACTOR" && ParticleSettings.physics_type == "NO" || context.particle_system && ParticleSettings.type == "REACTOR" && ParticleSettings.physics_type == "KEYED" || context.particle_system && ParticleSettings.type != "EMITTER" && ParticleSettings.type != "REACTOR" && !PointCache.is_baked && !ParticleSystem.is_edited && !context.particle_system_editable || context.particle_system && ParticleSettings.physics_type != "NO" && ParticleSettings.physics_type != "KEYED" && !PointCache.is_baked && !ParticleSystem.is_edited && !context.particle_system_editable
+node	body	1		operator	boid.rule_add		ADD	
+node	body	0		enabled	!context.particle_system || context.particle_system && ParticleSettings.type == "EMITTER" && ParticleSettings.physics_type == "NO" || context.particle_system && ParticleSettings.type == "EMITTER" && ParticleSettings.physics_type == "KEYED" || context.particle_system && ParticleSettings.type == "REACTOR" && ParticleSettings.physics_type == "NO" || context.particle_system && ParticleSettings.type == "REACTOR" && ParticleSettings.physics_type == "KEYED" || context.particle_system && ParticleSettings.type != "EMITTER" && ParticleSettings.type != "REACTOR" && !PointCache.is_baked && !ParticleSystem.is_edited && !context.particle_system_editable || context.particle_system && ParticleSettings.physics_type != "NO" && ParticleSettings.physics_type != "KEYED" && !PointCache.is_baked && !ParticleSystem.is_edited && !context.particle_system_editable
+node	body	1	$settings.active_boid_rule && $settings.boids.rule.type == "GOAL"	prop	settings.boids.rule.object	BoidRuleGoal.object	Object	
+node	body	0		enabled	!context.particle_system || context.particle_system && ParticleSettings.type == "EMITTER" && ParticleSettings.physics_type == "NO" || context.particle_system && ParticleSettings.type == "EMITTER" && ParticleSettings.physics_type == "KEYED" || context.particle_system && ParticleSettings.type == "REACTOR" && ParticleSettings.physics_type == "NO" || context.particle_system && ParticleSettings.type == "REACTOR" && ParticleSettings.physics_type == "KEYED" || context.particle_system && ParticleSettings.type != "EMITTER" && ParticleSettings.type != "REACTOR" && !PointCache.is_baked && !ParticleSystem.is_edited && !context.particle_system_editable || context.particle_system && ParticleSettings.physics_type != "NO" && ParticleSettings.physics_type != "KEYED" && !PointCache.is_baked && !ParticleSystem.is_edited && !context.particle_system_editable
+node	body	1	$settings.active_boid_rule && $settings.boids.rule.type == "GOAL"	prop	settings.boids.rule.use_predict	BoidRuleGoal.use_predict	Predict	
+node	body	0		enabled	!context.particle_system || context.particle_system && ParticleSettings.type == "EMITTER" && ParticleSettings.physics_type == "NO" || context.particle_system && ParticleSettings.type == "EMITTER" && ParticleSettings.physics_type == "KEYED" || context.particle_system && ParticleSettings.type == "REACTOR" && ParticleSettings.physics_type == "NO" || context.particle_system && ParticleSettings.type == "REACTOR" && ParticleSettings.physics_type == "KEYED" || context.particle_system && ParticleSettings.type != "EMITTER" && ParticleSettings.type != "REACTOR" && !PointCache.is_baked && !ParticleSystem.is_edited && !context.particle_system_editable || context.particle_system && ParticleSettings.physics_type != "NO" && ParticleSettings.physics_type != "KEYED" && !PointCache.is_baked && !ParticleSystem.is_edited && !context.particle_system_editable
+node	body	1	$settings.active_boid_rule && $settings.boids.rule.type == "AVOID"	prop	settings.boids.rule.object	BoidRuleAvoid.object	Object	
+node	body	0		enabled	!context.particle_system || context.particle_system && ParticleSettings.type == "EMITTER" && ParticleSettings.physics_type == "NO" || context.particle_system && ParticleSettings.type == "EMITTER" && ParticleSettings.physics_type == "KEYED" || context.particle_system && ParticleSettings.type == "REACTOR" && ParticleSettings.physics_type == "NO" || context.particle_system && ParticleSettings.type == "REACTOR" && ParticleSettings.physics_type == "KEYED" || context.particle_system && ParticleSettings.type != "EMITTER" && ParticleSettings.type != "REACTOR" && !PointCache.is_baked && !ParticleSystem.is_edited && !context.particle_system_editable || context.particle_system && ParticleSettings.physics_type != "NO" && ParticleSettings.physics_type != "KEYED" && !PointCache.is_baked && !ParticleSystem.is_edited && !context.particle_system_editable
+node	body	1	$settings.active_boid_rule && $settings.boids.rule.type == "AVOID"	prop	settings.boids.rule.use_predict	BoidRuleAvoid.use_predict	Predict	
+node	body	0		enabled	!context.particle_system || context.particle_system && ParticleSettings.type == "EMITTER" && ParticleSettings.physics_type == "NO" || context.particle_system && ParticleSettings.type == "EMITTER" && ParticleSettings.physics_type == "KEYED" || context.particle_system && ParticleSettings.type == "REACTOR" && ParticleSettings.physics_type == "NO" || context.particle_system && ParticleSettings.type == "REACTOR" && ParticleSettings.physics_type == "KEYED" || context.particle_system && ParticleSettings.type != "EMITTER" && ParticleSettings.type != "REACTOR" && !PointCache.is_baked && !ParticleSystem.is_edited && !context.particle_system_editable || context.particle_system && ParticleSettings.physics_type != "NO" && ParticleSettings.physics_type != "KEYED" && !PointCache.is_baked && !ParticleSystem.is_edited && !context.particle_system_editable
+node	body	1	$settings.active_boid_rule && $settings.boids.rule.type == "AVOID"	prop	settings.boids.rule.fear_factor	BoidRuleAvoid.fear_factor	Fear Factor	
+node	body	0		enabled	!context.particle_system || context.particle_system && ParticleSettings.type == "EMITTER" && ParticleSettings.physics_type == "NO" || context.particle_system && ParticleSettings.type == "EMITTER" && ParticleSettings.physics_type == "KEYED" || context.particle_system && ParticleSettings.type == "REACTOR" && ParticleSettings.physics_type == "NO" || context.particle_system && ParticleSettings.type == "REACTOR" && ParticleSettings.physics_type == "KEYED" || context.particle_system && ParticleSettings.type != "EMITTER" && ParticleSettings.type != "REACTOR" && !PointCache.is_baked && !ParticleSystem.is_edited && !context.particle_system_editable || context.particle_system && ParticleSettings.physics_type != "NO" && ParticleSettings.physics_type != "KEYED" && !PointCache.is_baked && !ParticleSystem.is_edited && !context.particle_system_editable
+node	body	1	$settings.active_boid_rule && $settings.boids.rule.type == "AVOID_COLLISION"	prop	settings.boids.rule.use_avoid	BoidRuleAvoidCollision.use_avoid	Boids	
+node	body	0		enabled	!context.particle_system || context.particle_system && ParticleSettings.type == "EMITTER" && ParticleSettings.physics_type == "NO" || context.particle_system && ParticleSettings.type == "EMITTER" && ParticleSettings.physics_type == "KEYED" || context.particle_system && ParticleSettings.type == "REACTOR" && ParticleSettings.physics_type == "NO" || context.particle_system && ParticleSettings.type == "REACTOR" && ParticleSettings.physics_type == "KEYED" || context.particle_system && ParticleSettings.type != "EMITTER" && ParticleSettings.type != "REACTOR" && !PointCache.is_baked && !ParticleSystem.is_edited && !context.particle_system_editable || context.particle_system && ParticleSettings.physics_type != "NO" && ParticleSettings.physics_type != "KEYED" && !PointCache.is_baked && !ParticleSystem.is_edited && !context.particle_system_editable
+node	body	1	$settings.active_boid_rule && $settings.boids.rule.type == "AVOID_COLLISION"	prop	settings.boids.rule.use_avoid_collision	BoidRuleAvoidCollision.use_avoid_collision	Deflectors	
+node	body	0		enabled	!context.particle_system || context.particle_system && ParticleSettings.type == "EMITTER" && ParticleSettings.physics_type == "NO" || context.particle_system && ParticleSettings.type == "EMITTER" && ParticleSettings.physics_type == "KEYED" || context.particle_system && ParticleSettings.type == "REACTOR" && ParticleSettings.physics_type == "NO" || context.particle_system && ParticleSettings.type == "REACTOR" && ParticleSettings.physics_type == "KEYED" || context.particle_system && ParticleSettings.type != "EMITTER" && ParticleSettings.type != "REACTOR" && !PointCache.is_baked && !ParticleSystem.is_edited && !context.particle_system_editable || context.particle_system && ParticleSettings.physics_type != "NO" && ParticleSettings.physics_type != "KEYED" && !PointCache.is_baked && !ParticleSystem.is_edited && !context.particle_system_editable
+node	body	1	$settings.active_boid_rule && $settings.boids.rule.type == "AVOID_COLLISION"	prop	settings.boids.rule.look_ahead	BoidRuleAvoidCollision.look_ahead	Look Ahead	
+node	body	0		enabled	!context.particle_system || context.particle_system && ParticleSettings.type == "EMITTER" && ParticleSettings.physics_type == "NO" || context.particle_system && ParticleSettings.type == "EMITTER" && ParticleSettings.physics_type == "KEYED" || context.particle_system && ParticleSettings.type == "REACTOR" && ParticleSettings.physics_type == "NO" || context.particle_system && ParticleSettings.type == "REACTOR" && ParticleSettings.physics_type == "KEYED" || context.particle_system && ParticleSettings.type != "EMITTER" && ParticleSettings.type != "REACTOR" && !PointCache.is_baked && !ParticleSystem.is_edited && !context.particle_system_editable || context.particle_system && ParticleSettings.physics_type != "NO" && ParticleSettings.physics_type != "KEYED" && !PointCache.is_baked && !ParticleSystem.is_edited && !context.particle_system_editable
+node	body	1	$settings.active_boid_rule && $settings.boids.rule.type == "FOLLOW_LEADER"	prop	settings.boids.rule.object	BoidRuleFollowLeader.object	Object	
+node	body	0		enabled	!context.particle_system || context.particle_system && ParticleSettings.type == "EMITTER" && ParticleSettings.physics_type == "NO" || context.particle_system && ParticleSettings.type == "EMITTER" && ParticleSettings.physics_type == "KEYED" || context.particle_system && ParticleSettings.type == "REACTOR" && ParticleSettings.physics_type == "NO" || context.particle_system && ParticleSettings.type == "REACTOR" && ParticleSettings.physics_type == "KEYED" || context.particle_system && ParticleSettings.type != "EMITTER" && ParticleSettings.type != "REACTOR" && !PointCache.is_baked && !ParticleSystem.is_edited && !context.particle_system_editable || context.particle_system && ParticleSettings.physics_type != "NO" && ParticleSettings.physics_type != "KEYED" && !PointCache.is_baked && !ParticleSystem.is_edited && !context.particle_system_editable
+node	body	1	$settings.active_boid_rule && $settings.boids.rule.type == "FOLLOW_LEADER"	prop	settings.boids.rule.distance	BoidRuleFollowLeader.distance	Distance	
+node	body	0		enabled	!context.particle_system || context.particle_system && ParticleSettings.type == "EMITTER" && ParticleSettings.physics_type == "NO" || context.particle_system && ParticleSettings.type == "EMITTER" && ParticleSettings.physics_type == "KEYED" || context.particle_system && ParticleSettings.type == "REACTOR" && ParticleSettings.physics_type == "NO" || context.particle_system && ParticleSettings.type == "REACTOR" && ParticleSettings.physics_type == "KEYED" || context.particle_system && ParticleSettings.type != "EMITTER" && ParticleSettings.type != "REACTOR" && !PointCache.is_baked && !ParticleSystem.is_edited && !context.particle_system_editable || context.particle_system && ParticleSettings.physics_type != "NO" && ParticleSettings.physics_type != "KEYED" && !PointCache.is_baked && !ParticleSystem.is_edited && !context.particle_system_editable
+node	body	1	$settings.active_boid_rule && $settings.boids.rule.type == "FOLLOW_LEADER"	prop	settings.boids.rule.use_line	BoidRuleFollowLeader.use_line	Line	
+node	body	0		active	$settings.boids.rule.use_line
+node	body	1		enabled	!context.particle_system || context.particle_system && ParticleSettings.type == "EMITTER" && ParticleSettings.physics_type == "NO" || context.particle_system && ParticleSettings.type == "EMITTER" && ParticleSettings.physics_type == "KEYED" || context.particle_system && ParticleSettings.type == "REACTOR" && ParticleSettings.physics_type == "NO" || context.particle_system && ParticleSettings.type == "REACTOR" && ParticleSettings.physics_type == "KEYED" || context.particle_system && ParticleSettings.type != "EMITTER" && ParticleSettings.type != "REACTOR" && !PointCache.is_baked && !ParticleSystem.is_edited && !context.particle_system_editable || context.particle_system && ParticleSettings.physics_type != "NO" && ParticleSettings.physics_type != "KEYED" && !PointCache.is_baked && !ParticleSystem.is_edited && !context.particle_system_editable
+node	body	2	$settings.active_boid_rule && $settings.boids.rule.type == "FOLLOW_LEADER"	prop	settings.boids.rule.queue_count	BoidRuleFollowLeader.queue_count	Queue Size	
+node	body	0		enabled	!context.particle_system || context.particle_system && ParticleSettings.type == "EMITTER" && ParticleSettings.physics_type == "NO" || context.particle_system && ParticleSettings.type == "EMITTER" && ParticleSettings.physics_type == "KEYED" || context.particle_system && ParticleSettings.type == "REACTOR" && ParticleSettings.physics_type == "NO" || context.particle_system && ParticleSettings.type == "REACTOR" && ParticleSettings.physics_type == "KEYED" || context.particle_system && ParticleSettings.type != "EMITTER" && ParticleSettings.type != "REACTOR" && !PointCache.is_baked && !ParticleSystem.is_edited && !context.particle_system_editable || context.particle_system && ParticleSettings.physics_type != "NO" && ParticleSettings.physics_type != "KEYED" && !PointCache.is_baked && !ParticleSystem.is_edited && !context.particle_system_editable
+node	body	1	$settings.active_boid_rule && $settings.boids.rule.type == "AVERAGE_SPEED"	prop	settings.boids.rule.speed	BoidRuleAverageSpeed.speed	Speed	
+node	body	0		enabled	!context.particle_system || context.particle_system && ParticleSettings.type == "EMITTER" && ParticleSettings.physics_type == "NO" || context.particle_system && ParticleSettings.type == "EMITTER" && ParticleSettings.physics_type == "KEYED" || context.particle_system && ParticleSettings.type == "REACTOR" && ParticleSettings.physics_type == "NO" || context.particle_system && ParticleSettings.type == "REACTOR" && ParticleSettings.physics_type == "KEYED" || context.particle_system && ParticleSettings.type != "EMITTER" && ParticleSettings.type != "REACTOR" && !PointCache.is_baked && !ParticleSystem.is_edited && !context.particle_system_editable || context.particle_system && ParticleSettings.physics_type != "NO" && ParticleSettings.physics_type != "KEYED" && !PointCache.is_baked && !ParticleSystem.is_edited && !context.particle_system_editable
+node	body	1	$settings.active_boid_rule && $settings.boids.rule.type == "AVERAGE_SPEED"	prop	settings.boids.rule.wander	BoidRuleAverageSpeed.wander	Wander	
+node	body	0		enabled	!context.particle_system || context.particle_system && ParticleSettings.type == "EMITTER" && ParticleSettings.physics_type == "NO" || context.particle_system && ParticleSettings.type == "EMITTER" && ParticleSettings.physics_type == "KEYED" || context.particle_system && ParticleSettings.type == "REACTOR" && ParticleSettings.physics_type == "NO" || context.particle_system && ParticleSettings.type == "REACTOR" && ParticleSettings.physics_type == "KEYED" || context.particle_system && ParticleSettings.type != "EMITTER" && ParticleSettings.type != "REACTOR" && !PointCache.is_baked && !ParticleSystem.is_edited && !context.particle_system_editable || context.particle_system && ParticleSettings.physics_type != "NO" && ParticleSettings.physics_type != "KEYED" && !PointCache.is_baked && !ParticleSystem.is_edited && !context.particle_system_editable
+node	body	1	$settings.active_boid_rule && $settings.boids.rule.type == "AVERAGE_SPEED"	prop	settings.boids.rule.level	BoidRuleAverageSpeed.level	Level	
+node	body	0		enabled	!context.particle_system || context.particle_system && ParticleSettings.type == "EMITTER" && ParticleSettings.physics_type == "NO" || context.particle_system && ParticleSettings.type == "EMITTER" && ParticleSettings.physics_type == "KEYED" || context.particle_system && ParticleSettings.type == "REACTOR" && ParticleSettings.physics_type == "NO" || context.particle_system && ParticleSettings.type == "REACTOR" && ParticleSettings.physics_type == "KEYED" || context.particle_system && ParticleSettings.type != "EMITTER" && ParticleSettings.type != "REACTOR" && !PointCache.is_baked && !ParticleSystem.is_edited && !context.particle_system_editable || context.particle_system && ParticleSettings.physics_type != "NO" && ParticleSettings.physics_type != "KEYED" && !PointCache.is_baked && !ParticleSystem.is_edited && !context.particle_system_editable
+node	body	1	$settings.active_boid_rule && $settings.boids.rule.type == "FIGHT"	prop	settings.boids.rule.distance	BoidRuleFight.distance	Fight Distance	
+node	body	0		enabled	!context.particle_system || context.particle_system && ParticleSettings.type == "EMITTER" && ParticleSettings.physics_type == "NO" || context.particle_system && ParticleSettings.type == "EMITTER" && ParticleSettings.physics_type == "KEYED" || context.particle_system && ParticleSettings.type == "REACTOR" && ParticleSettings.physics_type == "NO" || context.particle_system && ParticleSettings.type == "REACTOR" && ParticleSettings.physics_type == "KEYED" || context.particle_system && ParticleSettings.type != "EMITTER" && ParticleSettings.type != "REACTOR" && !PointCache.is_baked && !ParticleSystem.is_edited && !context.particle_system_editable || context.particle_system && ParticleSettings.physics_type != "NO" && ParticleSettings.physics_type != "KEYED" && !PointCache.is_baked && !ParticleSystem.is_edited && !context.particle_system_editable
+node	body	1	$settings.active_boid_rule && $settings.boids.rule.type == "FIGHT"	prop	settings.boids.rule.flee_distance	BoidRuleFight.flee_distance	Flee Distance	
+subpanel	Render	-1		1	PARTICLE_PT_render
+node	body	0		prop	settings.render_type	ParticleSettings.render_type	Render As	
+node	body	0	$settings.type == "EMITTER" && $settings.physics_type == "NO" || $settings.type == "EMITTER" && $settings.render_type == "HALO" || $settings.physics_type == "KEYED" || $settings.physics_type == "BOIDS" || $settings.physics_type == "FLUID" || $settings.render_type == "LINE" || $settings.render_type == "PATH" || $settings.render_type == "OBJECT" || $settings.render_type == "COLLECTION" || $settings.textured	column	1
+node	body	1	$settings.type == "EMITTER" && $settings.physics_type == "NO" || $settings.type == "EMITTER" && $settings.render_type == "HALO" || $settings.physics_type == "KEYED" || $settings.physics_type == "BOIDS" || $settings.physics_type == "FLUID" || $settings.render_type == "LINE" || $settings.render_type == "PATH" || $settings.render_type == "OBJECT" || $settings.render_type == "COLLECTION" || $settings.textured	prop	settings.particle_size	ParticleSettings.particle_size	Scale	
+node	body	1	$settings.type == "EMITTER" && $settings.physics_type == "NO" || $settings.type == "EMITTER" && $settings.render_type == "HALO" || $settings.physics_type == "KEYED" || $settings.physics_type == "BOIDS" || $settings.physics_type == "FLUID" || $settings.render_type == "LINE" || $settings.render_type == "PATH" || $settings.render_type == "OBJECT" || $settings.render_type == "COLLECTION" || $settings.textured	prop	settings.size_random	ParticleSettings.size_random	Scale Randomness	slider
+node	body	0		column	0
+node	body	1	$settings.physics_type == "NO" || $settings.render_type == "HALO" || $settings.physics_type == "KEYED" || $settings.physics_type == "BOIDS" || $settings.physics_type == "FLUID" || $settings.type == "HAIR" || $settings.render_type == "LINE" || $settings.render_type == "PATH"	prop	settings.material_slot	ParticleSettings.material_slot	Material	
+node	body	1	$settings.physics_type == "NO" || $settings.render_type == "HALO" || $settings.physics_type == "KEYED" || $settings.physics_type == "BOIDS" || $settings.physics_type == "FLUID" || $settings.type == "HAIR" || $settings.render_type == "LINE" || $settings.render_type == "PATH"	prop	parent	ParticleSystem.parent	Coordinate System	
+node	body	0		separator
+node	body	0		objprop	show_instancer_for_render	Object.show_instancer_for_render	Show Emitter	
+subpanel	Path	24	$settings.type == "HAIR" || $settings.render_type == "PATH"	0	PARTICLE_PT_render_path
+node	body	0		column	0
+node	body	1		prop	settings.use_hair_bspline	ParticleSettings.use_hair_bspline	-	
+node	body	1		prop	settings.render_step	ParticleSettings.render_step	Steps	
+subpanel	Timing	24	$settings.type == "HAIR" || $settings.render_type == "PATH"	1	PARTICLE_PT_render_path_timing
+node	body	0		column	0
+node	body	1		prop	settings.use_absolute_path_time	ParticleSettings.use_absolute_path_time	-	
+node	body	1	$settings.type == "HAIR"	prop	settings.path_start	ParticleSettings.path_start	Start	slider
+node	body	1		prop	settings.path_end	ParticleSettings.path_end	End	slider
+node	body	1		prop	settings.length_random	ParticleSettings.length_random	Random	slider
+subpanel	Object	24	$settings.render_type == "OBJECT"	0	PARTICLE_PT_render_object
+node	body	0		column	0
+node	body	1		prop	settings.instance_object	ParticleSettings.instance_object	Instance Object	
+node	body	1		column	0
+node	body	2		prop	settings.use_global_instance	ParticleSettings.use_global_instance	Global Coordinates	
+node	body	2		prop	settings.use_rotation_instance	ParticleSettings.use_rotation_instance	Object Rotation	
+node	body	2		prop	settings.use_scale_instance	ParticleSettings.use_scale_instance	Object Scale	
+subpanel	Collection	24	$settings.render_type == "COLLECTION"	0	PARTICLE_PT_render_collection
+node	body	0		column	0
+node	body	1		prop	settings.instance_collection	ParticleSettings.instance_collection	Instance Collection	
+node	body	1		prop	settings.use_whole_collection	ParticleSettings.use_whole_collection	-	
+node	body	1		column	0
+node	body	2		prop	settings.use_collection_pick_random	ParticleSettings.use_collection_pick_random	-	
+node	body	2		prop	settings.use_global_instance	ParticleSettings.use_global_instance	Global Coordinates	
+node	body	2		prop	settings.use_rotation_instance	ParticleSettings.use_rotation_instance	Object Rotation	
+node	body	2		prop	settings.use_scale_instance	ParticleSettings.use_scale_instance	Object Scale	
+subpanel	Use Count	28	$settings.render_type == "COLLECTION"	1	PARTICLE_PT_render_collection_use_count
+node	header	0		prop	settings.use_collection_count	ParticleSettings.use_collection_count		
+node	body	0		column	0
+node	body	0		row	0
+node	body	1		list	instance_weights		0	
+node	body	1		column	0
+node	body	2		row	0
+node	body	3		column	1
+node	body	4		operator	particle.dupliob_copy		ADD	
+node	body	4		operator	particle.dupliob_remove		REMOVE	
+node	body	4		operator	particle.dupliob_move_up		TRIA_UP	
+node	body	4		operator	particle.dupliob_move_down		TRIA_DOWN	
+node	body	4		separator
+node	body	4		operator	particle.dupliob_refresh		FILE_REFRESH	
+node	body	0		active	$settings.use_collection_count && !$settings.use_whole_collection
+node	body	1	$settings.active_instanceweight	prop	settings.active_instanceweight.count	ParticleDupliWeight.count	Count	
+subpanel	Extra	24	$settings.physics_type == "NO" || $settings.render_type == "HALO" || $settings.physics_type == "KEYED" || $settings.physics_type == "BOIDS" || $settings.physics_type == "FLUID" || $settings.type == "HAIR" || $settings.render_type == "LINE" || $settings.render_type == "PATH" || $settings.render_type == "OBJECT" || $settings.render_type == "COLLECTION"	1	PARTICLE_PT_render_extra
+node	body	0		column	0
+node	body	0		column	0
+node	body	1		prop	settings.use_parent_particles	ParticleSettings.use_parent_particles	Parent Particles	
+node	body	1		prop	settings.show_unborn	ParticleSettings.show_unborn	Unborn	
+node	body	1		prop	settings.use_dead	ParticleSettings.use_dead	Dead	
+subpanel	Viewport Display	-1		1	WORLD_PT_viewport_display
+node	body	0		prop	settings.display_method	ParticleSettings.display_method	Display As	
+node	body	0	$settings.physics_type == "NO" || $settings.render_type == "HALO" || $settings.physics_type == "KEYED" || $settings.physics_type == "BOIDS" || $settings.physics_type == "FLUID" || $settings.type == "HAIR" || $settings.render_type == "LINE" || $settings.render_type == "PATH" || $settings.render_type == "OBJECT" || $settings.render_type == "COLLECTION"	separator
+node	body	0	$settings.physics_type == "NO" || $settings.render_type == "HALO" || $settings.physics_type == "KEYED" || $settings.physics_type == "BOIDS" || $settings.physics_type == "FLUID" || $settings.type == "HAIR" || $settings.render_type == "LINE" || $settings.render_type == "PATH" || $settings.render_type == "OBJECT" || $settings.render_type == "COLLECTION"	column	0
+node	body	1	$settings.physics_type == "NO" || $settings.render_type == "HALO" || $settings.physics_type == "KEYED" || $settings.physics_type == "BOIDS" || $settings.physics_type == "FLUID" || $settings.type == "HAIR" || $settings.render_type == "LINE" || $settings.render_type == "PATH" || $settings.render_type == "OBJECT" || $settings.render_type == "COLLECTION"	prop	settings.display_color	ParticleSettings.display_color	Color	
+node	body	0	$settings.physics_type == "NO" || $settings.render_type == "HALO" || $settings.physics_type == "KEYED" || $settings.physics_type == "BOIDS" || $settings.physics_type == "FLUID" || $settings.type == "HAIR" || $settings.render_type == "LINE" || $settings.render_type == "PATH" || $settings.render_type == "OBJECT" || $settings.render_type == "COLLECTION"	column	0
+node	body	1	$settings.type == "HAIR" || $settings.render_type == "PATH"	prop	settings.display_step	ParticleSettings.display_step	Strand Steps	
+node	body	1	$settings.physics_type == "NO" || $settings.render_type == "HALO" || $settings.physics_type == "KEYED" || $settings.physics_type == "BOIDS" || $settings.physics_type == "FLUID" || $settings.type == "HAIR" || $settings.render_type == "LINE" || $settings.render_type == "PATH" || $settings.render_type == "OBJECT" || $settings.render_type == "COLLECTION"	prop	settings.display_percentage	ParticleSettings.display_percentage	Amount	slider
+node	body	1	$settings.type == "EMITTER" && $settings.physics_type == "NO" || $settings.type == "EMITTER" && $settings.render_type == "HALO" || $settings.physics_type == "KEYED" || $settings.physics_type == "BOIDS" || $settings.physics_type == "FLUID" || $settings.textured	prop	settings.display_size	ParticleSettings.display_size	Size	
+node	body	0	$settings.physics_type == "NO" || $settings.render_type == "HALO" || $settings.physics_type == "KEYED" || $settings.physics_type == "BOIDS" || $settings.physics_type == "FLUID" || $settings.type == "HAIR" || $settings.render_type == "LINE" || $settings.render_type == "PATH" || $settings.render_type == "OBJECT" || $settings.render_type == "COLLECTION"	separator
+node	body	0	$settings.physics_type == "NO" || $settings.render_type == "HALO" || $settings.physics_type == "KEYED" || $settings.physics_type == "BOIDS" || $settings.physics_type == "FLUID" || $settings.type == "HAIR" || $settings.render_type == "LINE" || $settings.render_type == "PATH" || $settings.render_type == "OBJECT" || $settings.render_type == "COLLECTION"	separator
+node	body	0	$settings.physics_type == "NO" || $settings.render_type == "HALO" || $settings.physics_type == "KEYED" || $settings.physics_type == "BOIDS" || $settings.physics_type == "FLUID" || $settings.type == "HAIR" || $settings.render_type == "LINE" || $settings.render_type == "PATH" || $settings.render_type == "OBJECT" || $settings.render_type == "COLLECTION"	objprop	show_instancer_for_viewport	Object.show_instancer_for_viewport	Show Emitter	
+node	body	0	$settings.display_method != "NONE" && $settings.render_type != "NONE" && $settings.display_color == "VELOCITY" || $settings.display_method != "NONE" && $settings.render_type != "NONE" && $settings.display_color == "ACCELERATION" || $settings.display_method != "NONE" && $settings.display_method != "RENDER" && $settings.display_color == "VELOCITY" || $settings.display_method != "NONE" && $settings.display_method != "RENDER" && $settings.display_color == "ACCELERATION"	prop	settings.color_maximum	ParticleSettings.color_maximum	Fade Distance	
+subpanel	Children	-1		1	PARTICLE_PT_children
+node	body	0		row	0
+node	body	1		prop	settings.child_type	ParticleSettings.child_type	-	expands
+node	body	0	$settings.child_type == "SIMPLE" || $settings.child_type == "INTERPOLATED"	column	0
+node	body	1	$settings.child_type == "SIMPLE" || $settings.child_type == "INTERPOLATED"	column	1
+node	body	2	$settings.child_type == "SIMPLE" || $settings.child_type == "INTERPOLATED"	prop	settings.child_percent	ParticleSettings.child_percent	Display Amount	
+node	body	2	$settings.child_type == "SIMPLE" || $settings.child_type == "INTERPOLATED"	prop	settings.rendered_child_count	ParticleSettings.rendered_child_count	Render Amount	
+node	body	1	$settings.child_type == "SIMPLE" || $settings.child_type == "INTERPOLATED"	separator
+node	body	1	$settings.child_type == "SIMPLE" || $settings.child_type == "INTERPOLATED"	prop	settings.child_length	ParticleSettings.child_length	-	slider
+node	body	1	$settings.child_type == "SIMPLE" || $settings.child_type == "INTERPOLATED"	prop	settings.child_length_threshold	ParticleSettings.child_length_threshold	-	slider
+node	body	1	$settings.child_type == "SIMPLE" || $settings.child_type == "INTERPOLATED"	prop	child_seed	ParticleSystem.child_seed	Seed	
+node	body	1	$settings.child_type == "SIMPLE" || $settings.child_type == "INTERPOLATED"	separator
+node	body	1	$settings.child_type == "SIMPLE"	separator
+node	body	1	$settings.child_type == "SIMPLE"	column	1
+node	body	2	$settings.child_type == "SIMPLE"	prop	settings.child_size	ParticleSettings.child_size	Size	
+node	body	2	$settings.child_type == "SIMPLE"	prop	settings.child_size_random	ParticleSettings.child_size_random	Randomize Size	slider
+node	body	1	$settings.child_type == "SIMPLE"	separator
+node	body	1	$settings.child_type == "SIMPLE"	prop	settings.child_radius	ParticleSettings.child_radius	Radius	
+node	body	1	$settings.child_type == "SIMPLE"	prop	settings.child_roundness	ParticleSettings.child_roundness	Roundness	slider
+node	body	1	$settings.child_type == "INTERPOLATED"	prop	settings.virtual_parents	ParticleSettings.virtual_parents	-	slider
+node	body	1	$settings.child_type == "INTERPOLATED"	prop	settings.create_long_hair_children	ParticleSettings.create_long_hair_children	-	
+subpanel	Parting	32	$settings.child_type == "INTERPOLATED"	1	PARTICLE_PT_children_parting
+node	body	0		column	0
+node	body	1		prop	settings.child_parting_factor	ParticleSettings.child_parting_factor	Parting	slider
+node	body	1		column	1
+node	body	2		prop	settings.child_parting_min	ParticleSettings.child_parting_min	Min	
+node	body	2		prop	settings.child_parting_max	ParticleSettings.child_parting_max	Max	
+subpanel	Clumping	32	$settings.child_type == "SIMPLE" || $settings.child_type == "INTERPOLATED"	1	PARTICLE_PT_children_clumping
+node	body	0		column	0
+node	body	1		column	0
+node	body	2		prop	settings.use_clump_curve	ParticleSettings.use_clump_curve	-	
+node	body	2		prop	settings.clump_factor	ParticleSettings.clump_factor	-	slider
+node	body	2		prop	settings.clump_shape	ParticleSettings.clump_shape	-	slider
+node	body	1	$settings.child_type == "SIMPLE"	prop	settings.twist	ParticleSettings.twist	-	
+node	body	1	$settings.child_type == "SIMPLE"	prop	settings.use_twist_curve	ParticleSettings.use_twist_curve	-	
+node	body	0	$settings.use_clump_curve	operator	template.curve_mapping	Curve Mapping		
+node	body	0	$settings.child_type == "SIMPLE" && $settings.use_twist_curve	operator	template.curve_mapping	Curve Mapping		
+subpanel	Clump Noise	34	$settings.child_type == "SIMPLE" || $settings.child_type == "INTERPOLATED"	1	PARTICLE_PT_children_clumping_noise
+node	header	0		prop	settings.use_clump_noise	ParticleSettings.use_clump_noise		
+node	body	0		prop	settings.clump_noise_size	ParticleSettings.clump_noise_size	-	
+subpanel	Roughness	32	$settings.child_type == "SIMPLE" || $settings.child_type == "INTERPOLATED"	1	PARTICLE_PT_children_roughness
+node	body	0		column	0
+node	body	1		prop	settings.use_roughness_curve	ParticleSettings.use_roughness_curve	-	
+node	body	1		column	1
+node	body	2		prop	settings.roughness_1	ParticleSettings.roughness_1	Uniform	
+node	body	2		prop	settings.roughness_1_size	ParticleSettings.roughness_1_size	Size	
+node	body	1		column	1
+node	body	2		prop	settings.roughness_endpoint	ParticleSettings.roughness_endpoint	Endpoint	
+node	body	2		prop	settings.roughness_end_shape	ParticleSettings.roughness_end_shape	-	
+node	body	1		column	1
+node	body	2		prop	settings.roughness_2	ParticleSettings.roughness_2	Random	
+node	body	2		prop	settings.roughness_2_size	ParticleSettings.roughness_2_size	Size	
+node	body	2		prop	settings.roughness_2_threshold	ParticleSettings.roughness_2_threshold	-	slider
+subpanel	Kink	32	$settings.child_type == "SIMPLE" || $settings.child_type == "INTERPOLATED"	1	PARTICLE_PT_children_kink
+node	body	0		column	0
+node	body	1		prop	settings.kink	ParticleSettings.kink	Kink Type	
+node	body	0		column	0
+node	body	0		active	$settings.kink != "NO"
+node	body	1	$settings.kink == "SPIRAL"	prop	settings.kink_amplitude	ParticleSettings.kink_amplitude	Amplitude	
+node	body	0		active	$settings.kink != "NO"
+node	body	1	$settings.kink == "SPIRAL"	prop	settings.kink_amplitude_random	ParticleSettings.kink_amplitude_random	Randomize Amplitude	
+node	body	0		active	$settings.kink != "NO"
+node	body	1	$settings.kink == "SPIRAL"	prop	settings.kink_axis	ParticleSettings.kink_axis	Axis	
+node	body	0		active	$settings.kink != "NO"
+node	body	1	$settings.kink == "SPIRAL"	prop	settings.kink_axis_random	ParticleSettings.kink_axis_random	Randomize Axis	
+node	body	0		active	$settings.kink != "NO"
+node	body	1	$settings.kink == "SPIRAL"	prop	settings.kink_frequency	ParticleSettings.kink_frequency	Frequency	
+node	body	0		active	$settings.kink != "NO"
+node	body	1	$settings.kink == "SPIRAL"	prop	settings.kink_shape	ParticleSettings.kink_shape	Shape	
+node	body	0		active	$settings.kink != "NO"
+node	body	1	$settings.kink == "SPIRAL"	prop	settings.kink_extra_steps	ParticleSettings.kink_extra_steps	Steps	
+node	body	0		active	$settings.kink != "NO"
+node	body	1	$settings.kink == "CURL" || $settings.kink == "RADIAL" || $settings.kink == "WAVE" || $settings.kink == "BRAID"	prop	settings.kink_amplitude	ParticleSettings.kink_amplitude	Amplitude	
+node	body	0		active	$settings.kink != "NO"
+node	body	1	$settings.kink == "CURL" || $settings.kink == "RADIAL" || $settings.kink == "WAVE" || $settings.kink == "BRAID"	prop	settings.kink_amplitude_clump	ParticleSettings.kink_amplitude_clump	Clump	
+node	body	0		active	$settings.kink != "NO"
+node	body	1	$settings.kink == "CURL" || $settings.kink == "RADIAL" || $settings.kink == "WAVE" || $settings.kink == "BRAID"	prop	settings.kink_flat	ParticleSettings.kink_flat	Flatness	
+node	body	0		active	$settings.kink != "NO"
+node	body	1	$settings.kink == "CURL" || $settings.kink == "RADIAL" || $settings.kink == "WAVE" || $settings.kink == "BRAID"	prop	settings.kink_frequency	ParticleSettings.kink_frequency	Frequency	
+node	body	0		active	$settings.kink != "NO"
+node	body	1	$settings.kink == "CURL" || $settings.kink == "RADIAL" || $settings.kink == "WAVE" || $settings.kink == "BRAID"	prop	settings.kink_shape	ParticleSettings.kink_shape	Shape	
+subpanel	Hair Shape	-1	$settings.type == "HAIR"	1	PARTICLE_PT_hair_shape
+node	body	0		prop	settings.shape	ParticleSettings.shape	Strand Shape	
+node	body	0		column	1
+node	body	1		prop	settings.root_radius	ParticleSettings.root_radius	Diameter Root	
+node	body	1		prop	settings.tip_radius	ParticleSettings.tip_radius	Tip	
+node	body	0		column	0
+node	body	1		prop	settings.radius_scale	ParticleSettings.radius_scale	-	
+node	body	1		prop	settings.use_close_tip	ParticleSettings.use_close_tip	-	
+subpanel	Field Weights	-1		1	PARTICLE_PT_field_weights
+node	body	0		prop	settings.effector_weights.collection	EffectorWeights.collection	-	
+node	body	0		column	1
+node	body	1		column	0
+node	body	2		prop	settings.effector_weights.gravity	EffectorWeights.gravity	-	slider
+node	body	2		prop	settings.effector_weights.all	EffectorWeights.all	-	slider
+node	body	2		prop	settings.effector_weights.force	EffectorWeights.force	-	slider
+node	body	2		prop	settings.effector_weights.vortex	EffectorWeights.vortex	-	slider
+node	body	1		column	0
+node	body	2		prop	settings.effector_weights.magnetic	EffectorWeights.magnetic	-	slider
+node	body	2		prop	settings.effector_weights.harmonic	EffectorWeights.harmonic	-	slider
+node	body	2		prop	settings.effector_weights.charge	EffectorWeights.charge	-	slider
+node	body	2		prop	settings.effector_weights.lennardjones	EffectorWeights.lennardjones	-	slider
+node	body	1		column	0
+node	body	2		prop	settings.effector_weights.wind	EffectorWeights.wind	-	slider
+node	body	2		prop	settings.effector_weights.curve_guide	EffectorWeights.curve_guide	-	slider
+node	body	2		prop	settings.effector_weights.texture	EffectorWeights.texture	-	slider
+node	body	2		prop	settings.effector_weights.smokeflow	EffectorWeights.smokeflow	-	slider
+node	body	1		column	0
+node	body	2		prop	settings.effector_weights.turbulence	EffectorWeights.turbulence	-	slider
+node	body	2		prop	settings.effector_weights.drag	EffectorWeights.drag	-	slider
+node	body	2		prop	settings.effector_weights.boid	EffectorWeights.boid	-	slider
+node	body	0	$settings.type == "HAIR"	row	0
+node	body	1	$settings.type == "HAIR"	prop	settings.effector_weights.apply_to_hair_growing	EffectorWeights.apply_to_hair_growing	-	
+node	body	1	$settings.type == "HAIR"	prop	settings.apply_effector_to_children	ParticleSettings.apply_effector_to_children	-	
+node	body	0	$settings.type == "HAIR"	row	0
+node	body	1	$settings.type == "HAIR"	prop	settings.effect_hair	ParticleSettings.effect_hair	-	slider
+subpanel	Force Field Settings	-1		1	PARTICLE_PT_force_fields
+node	body	0		column	0
+node	body	1		prop	settings.use_self_effect	ParticleSettings.use_self_effect	-	
+node	body	1		prop	settings.effector_amount	ParticleSettings.effector_amount	Effector Amount	
+subpanel	Type 1	40		0	PARTICLE_PT_force_fields_type1
+node	body	0		column	0
+node	body	1		prop	settings.force_field_1.type	FieldSettings.type	Type 1	
+subpanel	Falloff	41		1	PARTICLE_PT_force_fields_type1_falloff
+subpanel	Type 2	40		0	PARTICLE_PT_force_fields_type2
+node	body	0		column	0
+node	body	1		prop	settings.force_field_2.type	FieldSettings.type	Type 2	
+subpanel	Falloff	43		1	PARTICLE_PT_force_fields_type2_falloff
+subpanel	Vertex Groups	-1		1	PARTICLE_PT_vertexgroups
+node	body	0		column	0
+node	body	1		row	1
+node	body	2		row	1
+node	body	3		prop	vertex_group_density	ParticleSystem.vertex_group_density	Density	
+node	body	2		prop	invert_vertex_group_density	ParticleSystem.invert_vertex_group_density		
+node	body	1		row	1
+node	body	2		row	1
+node	body	3		prop	vertex_group_length	ParticleSystem.vertex_group_length	Length	
+node	body	2		prop	invert_vertex_group_length	ParticleSystem.invert_vertex_group_length		
+node	body	1		row	1
+node	body	2		row	1
+node	body	3		prop	vertex_group_clump	ParticleSystem.vertex_group_clump	Clump	
+node	body	2		prop	invert_vertex_group_clump	ParticleSystem.invert_vertex_group_clump		
+node	body	1		row	1
+node	body	2		row	1
+node	body	3		prop	vertex_group_kink	ParticleSystem.vertex_group_kink	Kink	
+node	body	2		prop	invert_vertex_group_kink	ParticleSystem.invert_vertex_group_kink		
+node	body	1		row	1
+node	body	2		row	1
+node	body	3		prop	vertex_group_roughness_1	ParticleSystem.vertex_group_roughness_1	Roughness 1	
+node	body	2		prop	invert_vertex_group_roughness_1	ParticleSystem.invert_vertex_group_roughness_1		
+node	body	1		row	1
+node	body	2		row	1
+node	body	3		prop	vertex_group_roughness_2	ParticleSystem.vertex_group_roughness_2	Roughness 2	
+node	body	2		prop	invert_vertex_group_roughness_2	ParticleSystem.invert_vertex_group_roughness_2		
+node	body	1		row	1
+node	body	2		row	1
+node	body	3		prop	vertex_group_roughness_end	ParticleSystem.vertex_group_roughness_end	Roughness End	
+node	body	2		prop	invert_vertex_group_roughness_end	ParticleSystem.invert_vertex_group_roughness_end		
+node	body	1		row	1
+node	body	2		row	1
+node	body	3		prop	vertex_group_twist	ParticleSystem.vertex_group_twist	Twist	
+node	body	2		prop	invert_vertex_group_twist	ParticleSystem.invert_vertex_group_twist		
+subpanel	Textures	-1		1	PARTICLE_PT_textures
+node	body	0		row	0
+node	body	1		list	texture_slots		2	
+node	body	1		column	1
+node	body	2		operator	texture.slot_move		TRIA_UP	
+node	body	2		operator	texture.slot_move.down		TRIA_DOWN	
+node	body	2		operator	menu.TEXTURE_MT_context_menu		DOWNARROW_HLT	
+node	body	0		operator	template.ID	Data-Block		#748
+subpanel	Animation	-1		1	WORLD_PT_animation
+node	body	0		column	1
+node	body	1		operator	template.action	Action		#642
+subpanel	Custom Properties	-1		1	WORLD_PT_custom_props
+node	body	0		row	0
+node	body	1		operator	wm.properties_add.particle_settings	New	ADD	
+node	body	0		separator

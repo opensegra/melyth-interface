@@ -1,0 +1,36 @@
+form	split
+panel	navigation.orbit_pan	Orbit & Pan
+node	body	0		segmented	navigation.orbit_method	Orbit Method	turntable=Turntable|trackball=Trackball
+node	body	0	navigation.orbit_method && navigation.orbit_method == "trackball"	ranged	navigation.trackball_sensitivity	Orbit Sensitivity	0.1	2	
+node	body	0	navigation.orbit_method != "trackball"	ranged	navigation.turntable_sensitivity	Orbit Sensitivity	0.01	3	°
+node	body	0		toggle	navigation.orbit_around_selection	Orbit Around Selection
+node	body	0		toggle	navigation.auto_perspective	Auto Perspective
+node	body	0		toggle	navigation.auto_depth	Auto Depth
+node	body	0		ranged	navigation.smooth_view	Smooth View	10	0	ms
+node	body	0		ranged	navigation.rotation_angle	Rotation Angle	1	1	°
+panel	navigation.zoom	Zoom
+node	body	0		listed	navigation.zoom_method	Zoom Method
+node	body	0		enabled	!navigation.zoom_method_is_scale
+node	body	1		segmented	navigation.zoom_axis	Zoom Axis	vertical=Vertical|horizontal=Horizontal
+node	body	0		toggle	navigation.invert_mouse_zoom_direction	Invert Mouse Zoom Direction
+node	body	0		toggle	navigation.invert_wheel_zoom_direction	Invert Wheel Zoom Direction
+node	body	0		toggle	navigation.zoom_to_mouse_position	Zoom to Mouse Position
+panel	navigation.fly_walk	Fly & Walk
+node	body	0		listed_segmented	navigation.view_navigation	View Navigation
+panel	navigation.walk	Walk		navigation.walks
+node	body	0		toggle	navigation.reverse_mouse	Reverse Mouse
+node	body	0		real	navigation.mouse_sensitivity	Mouse Sensitivity	0.01	10	0.1	2
+node	body	0		real	navigation.teleport_duration	Teleport Duration	0	10	0.1	2
+node	body	0		real	navigation.walk_speed	Walk Speed	0.01	100	0.1	2	m/s
+node	body	0		real	navigation.speed_factor	Speed Factor	0.01	10	0.1	2
+panel	navigation.gravity	Gravity		navigation.walks
+node	body	0		toggle	navigation.gravity	Gravity
+node	body	0		enabled	navigation.gravity
+node	body	1		real	navigation.view_height	View Height	0	1000	0.1	2	m
+node	body	1		real	navigation.jump_height	Jump Height	0.1	100	0.1	2	m
+panel	USERPREF_PT_vr_navigation	VR Navigation
+node	body	0		arriving	Vignette Intensity	L10 (#157)
+node	body	0		arriving	Turn Amount	L10 (#157)
+node	body	0		arriving	Turn Speed	L10 (#157)
+node	body	0		arriving	Snap Turn	L10 (#157)
+node	body	0		arriving	Invert Rotation	L10 (#157)

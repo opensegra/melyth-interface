@@ -1,0 +1,4 @@
+form	stacked
+panel	studio_light.button		headless
+node	body	0	text:studio_light.shown_picture	picture	{text:studio_light.shown_picture}	56	56	studio_light.open
+node	body	0	!text:studio_light.shown_picture	operator	studio_light.open	{text:studio_light.shown_label}

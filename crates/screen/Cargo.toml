@@ -1,0 +1,31 @@
+[package]
+name = "melyth-screen"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+autotests = false
+autoexamples = false
+autobenches = false
+description = "The screen's workspaces, areas, editors and their state, keymaps and input, below both the engine and the interface"
+
+[lib]
+doctest = false
+
+[lints]
+workspace = true
+
+[dependencies]
+melyth-screen-values.workspace = true
+melyth-action-values.workspace = true
+melyth-field-reflect-derive.workspace = true
+melyth-actions.workspace = true
+melyth-actions-core.workspace = true
+melyth-foundation.workspace = true
+melyth-io-core.workspace = true
+melyth-nodes.workspace = true
+melyth-rigging-core.workspace = true
+glam.workspace = true
+schemars.workspace = true
+serde.workspace = true
+

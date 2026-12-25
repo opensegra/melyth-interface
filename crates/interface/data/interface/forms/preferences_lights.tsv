@@ -1,0 +1,63 @@
+form	split
+panel	USERPREF_PT_studiolight_lights	Studio Lights
+node	body	0		operator	preferences.studiolight_install.studio	Install…
+node	body	0	!list:lights.studio	label	No custom Studio Lights configured
+node	body	0		each	lights.studio
+node	body	1		row
+node	body	2		label	{label}
+node	body	2		operator	preferences.studiolight_uninstall.studio.{id}	Remove
+node	body	2		operator	preferences.studiolight_copy_settings.{id}	Copy Settings
+panel	USERPREF_PT_studiolight_light_editor	Editor	closed		USERPREF_PT_studiolight_lights
+node	body	0		toggle	lights.editing	Edit Studio Light
+node	body	0		row
+node	body	1		text	lights.saving_name	Name
+node	body	1		operator	lights.save_as_studio_light	Save as Studio light
+node	body	0		row
+node	body	1		column
+node	body	2		enabled	lights.editing
+node	body	3		toggle	lights.lamp.0.used	Use Light
+node	body	2		enabled	lights.editing && lights.lamp.0.used
+node	body	3		colour	lights.lamp.0.diffuse	Diffuse	0
+node	body	3		colour	lights.lamp.0.specular	Specular	0
+node	body	3		slider	lights.lamp.0.smooth	Smooth	0	1	3
+node	body	3		vector	lights.lamp.0.direction	Direction	3	-1	1	3
+node	body	1		column
+node	body	2		enabled	lights.editing
+node	body	3		toggle	lights.lamp.1.used	Use Light
+node	body	2		enabled	lights.editing && lights.lamp.1.used
+node	body	3		colour	lights.lamp.1.diffuse	Diffuse	0
+node	body	3		colour	lights.lamp.1.specular	Specular	0
+node	body	3		slider	lights.lamp.1.smooth	Smooth	0	1	3
+node	body	3		vector	lights.lamp.1.direction	Direction	3	-1	1	3
+node	body	0		row
+node	body	1		column
+node	body	2		enabled	lights.editing
+node	body	3		toggle	lights.lamp.2.used	Use Light
+node	body	2		enabled	lights.editing && lights.lamp.2.used
+node	body	3		colour	lights.lamp.2.diffuse	Diffuse	0
+node	body	3		colour	lights.lamp.2.specular	Specular	0
+node	body	3		slider	lights.lamp.2.smooth	Smooth	0	1	3
+node	body	3		vector	lights.lamp.2.direction	Direction	3	-1	1	3
+node	body	1		column
+node	body	2		enabled	lights.editing
+node	body	3		toggle	lights.lamp.3.used	Use Light
+node	body	2		enabled	lights.editing && lights.lamp.3.used
+node	body	3		colour	lights.lamp.3.diffuse	Diffuse	0
+node	body	3		colour	lights.lamp.3.specular	Specular	0
+node	body	3		slider	lights.lamp.3.smooth	Smooth	0	1	3
+node	body	3		vector	lights.lamp.3.direction	Direction	3	-1	1	3
+node	body	0		colour	lights.ambient	Ambient Color	0
+panel	USERPREF_PT_studiolight_matcaps	MatCaps
+node	body	0		operator	preferences.studiolight_install.matcap	Install…
+node	body	0	!list:lights.matcap	label	No custom MatCaps configured
+node	body	0		each	lights.matcap
+node	body	1		row
+node	body	2		label	{label}
+node	body	2		operator	preferences.studiolight_uninstall.matcap.{id}	Remove
+panel	USERPREF_PT_studiolight_world	HDRIs
+node	body	0		operator	preferences.studiolight_install.world	Install…
+node	body	0	!list:lights.world	label	No custom HDRIs configured
+node	body	0		each	lights.world
+node	body	1		row
+node	body	2		label	{label}
+node	body	2		operator	preferences.studiolight_uninstall.world.{id}	Remove

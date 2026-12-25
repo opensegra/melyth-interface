@@ -1,0 +1,14 @@
+form	split
+panel	shown	Surface	
+node	body	0		toggle	shown.toggle	Shadow
+node	body	0		real	shown.number	Samples	0	4096	1	0
+node	body	0		slider	shown.slider	Roughness	0	1	3
+node	body	0		choice	shown.choice	Shading	flat=Flat|smooth=Smooth
+node	body	0		segmented	shown.expanded	Falloff	sharp=Sharp|smooth=Smooth|root=Root
+node	body	0		colour	shown.colour	Base Colour	1
+node	body	0		vector	shown.vector	Location	3	-1000	1000	3
+node	body	0		text	shown.text	Name
+node	body	0		separator
+node	body	0		operator	object.shade_smooth	Shade Smooth
+node	body	0		disabled
+node	body	1		operator	object.shade_flat	Shade Flat

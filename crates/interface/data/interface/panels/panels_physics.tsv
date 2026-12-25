@@ -1,0 +1,6 @@
+panel	physics	PHYSICS_PT_add			0	1		
+node	body	0	when !Object.field || FieldSettings.type == "NONE"		operator	object.forcefield_toggle	Force Field	FORCE_FORCE	
+node	body	0	when Object.field && FieldSettings.type != "NONE"		operator	object.forcefield_toggle	Force Field	X	
+node	body	0	when Object.type == "MESH" && Object.collision		property	property.use	CollisionSettings.use		toggle	1	
+node	body	0			operator	template.physics_buttons	Physics		
+node	body	0			operator	template.physics	Physics Cards		

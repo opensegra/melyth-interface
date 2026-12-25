@@ -1,0 +1,333 @@
+layer	coordination	600
+file	apps/melyth/docs/map/melyth-graph/coordination-1.tsv
+layer	crates	744
+file	apps/melyth/docs/map/melyth-graph/crates-1.tsv
+layer	engine	2836
+file	apps/melyth/docs/map/melyth-graph/engine-1.tsv
+file	apps/melyth/docs/map/melyth-graph/engine-2.tsv
+file	apps/melyth/docs/map/melyth-graph/engine-3.tsv
+file	apps/melyth/docs/map/melyth-graph/engine-4.tsv
+layer	slices	6
+file	apps/melyth/docs/map/melyth-graph/slices-1.tsv
+layer	ui	1645
+file	apps/melyth/docs/map/melyth-graph/ui-1.tsv
+file	apps/melyth/docs/map/melyth-graph/ui-2.tsv
+rule	cycle	0
+rule	edge-against-ranks	224
+rule	crate-without-rank	0
+rule	widget-without-read-keys	698
+rule	region-off-the-tree	127
+rule	project-write-outside-command	7
+rule	published-keys-differ	0
+rule	key-reaches-non-reader	600
+rule	evaluation-walks-every-part	1
+rule	main-thread-wait	1
+rule	editor-not-its-own-part	34
+rule	slice-over-budget	3
+violation	edge-against-ranks	melyth-actions -> melyth-actions-core	1
+violation	edge-against-ranks	melyth-actions -> melyth-curves	1
+violation	edge-against-ranks	melyth-actions -> melyth-document	1
+violation	edge-against-ranks	melyth-actions -> melyth-document-tools	1
+violation	edge-against-ranks	melyth-actions -> melyth-engine	1
+violation	edge-against-ranks	melyth-actions -> melyth-field-reflect-derive	1
+violation	edge-against-ranks	melyth-actions -> melyth-foundation	1
+violation	edge-against-ranks	melyth-actions -> melyth-geometry	1
+violation	edge-against-ranks	melyth-actions -> melyth-grease-pencil-core	1
+violation	edge-against-ranks	melyth-actions -> melyth-io-core	1
+violation	edge-against-ranks	melyth-actions -> melyth-modeling	1
+violation	edge-against-ranks	melyth-actions -> melyth-modeling-core	1
+violation	edge-against-ranks	melyth-actions -> melyth-modifiers	1
+violation	edge-against-ranks	melyth-actions -> melyth-rigging-core	1
+violation	edge-against-ranks	melyth-actions -> melyth-scripting-core	1
+violation	edge-against-ranks	melyth-actions -> melyth-video-editing-core	1
+violation	edge-against-ranks	melyth-actions-core -> melyth-document	1
+violation	edge-against-ranks	melyth-actions-core -> melyth-field-reflect-derive	1
+violation	edge-against-ranks	melyth-actions-core -> melyth-foundation	1
+violation	edge-against-ranks	melyth-actions-core -> melyth-geometry	1
+violation	edge-against-ranks	melyth-animation-core -> melyth-document	1
+violation	edge-against-ranks	melyth-animation-core -> melyth-imaging	1
+violation	edge-against-ranks	melyth-animation-operations -> melyth-render	1
+violation	edge-against-ranks	melyth-app -> melyth-control	1
+violation	edge-against-ranks	melyth-application -> melyth-action-wire	1
+violation	edge-against-ranks	melyth-application -> melyth-interface	1
+violation	edge-against-ranks	melyth-application -> melyth-render	1
+violation	edge-against-ranks	melyth-application -> melyth-screen	1
+violation	edge-against-ranks	melyth-assets -> melyth-document	1
+violation	edge-against-ranks	melyth-assets -> melyth-engine	1
+violation	edge-against-ranks	melyth-assets -> melyth-grease-pencil-core	1
+violation	edge-against-ranks	melyth-assets -> melyth-io-core	1
+violation	edge-against-ranks	melyth-assets -> melyth-rigging-core	1
+violation	edge-against-ranks	melyth-assets -> melyth-sculpt-paint	1
+violation	edge-against-ranks	melyth-assets-core -> melyth-assets	1
+violation	edge-against-ranks	melyth-assets-core -> melyth-document-tools	1
+violation	edge-against-ranks	melyth-assets-core -> melyth-engine	1
+violation	edge-against-ranks	melyth-compositing -> melyth-compositing-core	1
+violation	edge-against-ranks	melyth-compositing -> melyth-document	1
+violation	edge-against-ranks	melyth-compositing -> melyth-engine	1
+violation	edge-against-ranks	melyth-compositing -> melyth-nodes	1
+violation	edge-against-ranks	melyth-compositing -> melyth-nodes-core	1
+violation	edge-against-ranks	melyth-compositing -> melyth-rigging-core	1
+violation	edge-against-ranks	melyth-compositing-core -> melyth-document	1
+violation	edge-against-ranks	melyth-compositing-core -> melyth-geometry	1
+violation	edge-against-ranks	melyth-compositing-core -> melyth-imaging	1
+violation	edge-against-ranks	melyth-compositing-core -> melyth-io-core	1
+violation	edge-against-ranks	melyth-compositing-core -> melyth-rigging-core	1
+violation	edge-against-ranks	melyth-control -> melyth-action-wire	1
+violation	edge-against-ranks	melyth-curves -> melyth-document	1
+violation	edge-against-ranks	melyth-curves -> melyth-engine	1
+violation	edge-against-ranks	melyth-curves -> melyth-geometry	1
+violation	edge-against-ranks	melyth-curves -> melyth-imaging	1
+violation	edge-against-ranks	melyth-curves -> melyth-modeling-core	1
+violation	edge-against-ranks	melyth-curves-core -> melyth-document	1
+violation	edge-against-ranks	melyth-curves-core -> melyth-engine	1
+violation	edge-against-ranks	melyth-curves-core -> melyth-geometry	1
+violation	edge-against-ranks	melyth-curves-core -> melyth-imaging	1
+violation	edge-against-ranks	melyth-curves-operations -> melyth-render	1
+violation	edge-against-ranks	melyth-document-tools -> melyth-document	1
+violation	edge-against-ranks	melyth-document-tools -> melyth-engine	1
+violation	edge-against-ranks	melyth-engine-library -> melyth-mcp	1
+violation	edge-against-ranks	melyth-engine-view -> melyth-engine	1
+violation	edge-against-ranks	melyth-engine-view -> melyth-io	1
+violation	edge-against-ranks	melyth-engine-view -> melyth-nodes	1
+violation	edge-against-ranks	melyth-freestyle -> melyth-engine	1
+violation	edge-against-ranks	melyth-freestyle -> melyth-freestyle-core	1
+violation	edge-against-ranks	melyth-freestyle -> melyth-imaging	1
+violation	edge-against-ranks	melyth-freestyle -> melyth-nodes	1
+violation	edge-against-ranks	melyth-freestyle -> melyth-nodes-core	1
+violation	edge-against-ranks	melyth-freestyle -> melyth-rigging-core	1
+violation	edge-against-ranks	melyth-freestyle-core -> melyth-document	1
+violation	edge-against-ranks	melyth-freestyle-core -> melyth-geometry	1
+violation	edge-against-ranks	melyth-freestyle-core -> melyth-imaging	1
+violation	edge-against-ranks	melyth-grease-pencil -> melyth-animation-core	1
+violation	edge-against-ranks	melyth-grease-pencil -> melyth-curves-core	1
+violation	edge-against-ranks	melyth-grease-pencil -> melyth-document	1
+violation	edge-against-ranks	melyth-grease-pencil -> melyth-document-tools	1
+violation	edge-against-ranks	melyth-grease-pencil -> melyth-geometry	1
+violation	edge-against-ranks	melyth-grease-pencil -> melyth-grease-pencil-core	1
+violation	edge-against-ranks	melyth-grease-pencil -> melyth-imaging	1
+violation	edge-against-ranks	melyth-grease-pencil -> melyth-io	1
+violation	edge-against-ranks	melyth-grease-pencil -> melyth-io-core	1
+violation	edge-against-ranks	melyth-grease-pencil -> melyth-modifiers	1
+violation	edge-against-ranks	melyth-grease-pencil -> melyth-nodes	1
+violation	edge-against-ranks	melyth-grease-pencil -> melyth-rigging-core	1
+violation	edge-against-ranks	melyth-grease-pencil -> melyth-sculpt-paint	1
+violation	edge-against-ranks	melyth-grease-pencil-core -> melyth-document	1
+violation	edge-against-ranks	melyth-grease-pencil-core -> melyth-geometry	1
+violation	edge-against-ranks	melyth-grease-pencil-core -> melyth-imaging	1
+violation	edge-against-ranks	melyth-grease-pencil-core -> melyth-io-core	1
+violation	edge-against-ranks	melyth-grease-pencil-operations -> melyth-render	1
+violation	edge-against-ranks	melyth-imaging -> melyth-geometry	1
+violation	edge-against-ranks	melyth-interface -> melyth-render	1
+violation	edge-against-ranks	melyth-io-core -> melyth-document	1
+violation	edge-against-ranks	melyth-io-core -> melyth-geometry	1
+violation	edge-against-ranks	melyth-io-operations -> melyth-render	1
+violation	edge-against-ranks	melyth-mcp -> melyth-action-wire	1
+violation	edge-against-ranks	melyth-modeling -> melyth-curves-core	1
+violation	edge-against-ranks	melyth-modeling -> melyth-engine	1
+violation	edge-against-ranks	melyth-modeling -> melyth-modeling-core	1
+violation	edge-against-ranks	melyth-modeling-core -> melyth-curves-core	1
+violation	edge-against-ranks	melyth-modeling-core -> melyth-document	1
+violation	edge-against-ranks	melyth-modeling-core -> melyth-engine	1
+violation	edge-against-ranks	melyth-modeling-core -> melyth-geometry	1
+violation	edge-against-ranks	melyth-modeling-core -> melyth-imaging	1
+violation	edge-against-ranks	melyth-modeling-operations -> melyth-render	1
+violation	edge-against-ranks	melyth-modifiers -> melyth-document	1
+violation	edge-against-ranks	melyth-modifiers -> melyth-engine	1
+violation	edge-against-ranks	melyth-modifiers -> melyth-imaging	1
+violation	edge-against-ranks	melyth-modifiers -> melyth-io-core	1
+violation	edge-against-ranks	melyth-modifiers -> melyth-rigging-core	1
+violation	edge-against-ranks	melyth-modifiers -> melyth-sculpt-paint-core	1
+violation	edge-against-ranks	melyth-modifiers -> melyth-simulation-core	1
+violation	edge-against-ranks	melyth-modifiers-core -> melyth-geometry	1
+violation	edge-against-ranks	melyth-modifiers-core -> melyth-rigging-core	1
+violation	edge-against-ranks	melyth-node-core-library -> melyth-nodes	1
+violation	edge-against-ranks	melyth-node-core-library -> melyth-nodes-core	1
+violation	edge-against-ranks	melyth-node-core-library -> melyth-rigging-core	1
+violation	edge-against-ranks	melyth-nodes -> melyth-engine	1
+violation	edge-against-ranks	melyth-nodes -> melyth-io	1
+violation	edge-against-ranks	melyth-nodes -> melyth-render	1
+violation	edge-against-ranks	melyth-nodes -> melyth-scripting	1
+violation	edge-against-ranks	melyth-nodes -> melyth-session	1
+violation	edge-against-ranks	melyth-nodes-core -> melyth-curves-core	1
+violation	edge-against-ranks	melyth-nodes-core -> melyth-document	1
+violation	edge-against-ranks	melyth-nodes-core -> melyth-engine	1
+violation	edge-against-ranks	melyth-nodes-core -> melyth-geometry	1
+violation	edge-against-ranks	melyth-nodes-core -> melyth-imaging	1
+violation	edge-against-ranks	melyth-nodes-core -> melyth-io-core	1
+violation	edge-against-ranks	melyth-nodes-core -> melyth-rigging-core	1
+violation	edge-against-ranks	melyth-nodes-core -> melyth-uv-core	1
+violation	edge-against-ranks	melyth-nodes-operations -> melyth-render	1
+violation	edge-against-ranks	melyth-objects-operations -> melyth-render	1
+violation	edge-against-ranks	melyth-operators -> melyth-io	1
+violation	edge-against-ranks	melyth-operators -> melyth-render	1
+violation	edge-against-ranks	melyth-operators -> melyth-screen	1
+violation	edge-against-ranks	melyth-operators -> melyth-scripting	1
+violation	edge-against-ranks	melyth-operators -> melyth-session	1
+violation	edge-against-ranks	melyth-render -> melyth-io	1
+violation	edge-against-ranks	melyth-render-core -> melyth-geometry	1
+violation	edge-against-ranks	melyth-render-operations -> melyth-render	1
+violation	edge-against-ranks	melyth-rigging -> melyth-curves-core	1
+violation	edge-against-ranks	melyth-rigging -> melyth-document	1
+violation	edge-against-ranks	melyth-rigging -> melyth-document-tools	1
+violation	edge-against-ranks	melyth-rigging -> melyth-engine	1
+violation	edge-against-ranks	melyth-rigging -> melyth-geometry	1
+violation	edge-against-ranks	melyth-rigging -> melyth-grease-pencil-core	1
+violation	edge-against-ranks	melyth-rigging -> melyth-imaging	1
+violation	edge-against-ranks	melyth-rigging -> melyth-io-core	1
+violation	edge-against-ranks	melyth-rigging -> melyth-modifiers	1
+violation	edge-against-ranks	melyth-rigging -> melyth-modifiers-core	1
+violation	edge-against-ranks	melyth-rigging -> melyth-rigging-core	1
+violation	edge-against-ranks	melyth-rigging-core -> melyth-curves-core	1
+violation	edge-against-ranks	melyth-rigging-core -> melyth-document	1
+violation	edge-against-ranks	melyth-rigging-core -> melyth-engine	1
+violation	edge-against-ranks	melyth-rigging-core -> melyth-geometry	1
+violation	edge-against-ranks	melyth-rigging-core -> melyth-grease-pencil-core	1
+violation	edge-against-ranks	melyth-rigging-core -> melyth-imaging	1
+violation	edge-against-ranks	melyth-rigging-core -> melyth-io-core	1
+violation	edge-against-ranks	melyth-rigging-core -> melyth-modeling-core	1
+violation	edge-against-ranks	melyth-rigging-core -> melyth-video-editing-core	1
+violation	edge-against-ranks	melyth-rigging-operations -> melyth-render	1
+violation	edge-against-ranks	melyth-scripting-core -> melyth-document	1
+violation	edge-against-ranks	melyth-scripting-core -> melyth-geometry	1
+violation	edge-against-ranks	melyth-scripting-core -> melyth-grease-pencil-core	1
+violation	edge-against-ranks	melyth-scripting-core -> melyth-imaging	1
+violation	edge-against-ranks	melyth-scripting-core -> melyth-io-core	1
+violation	edge-against-ranks	melyth-scripting-core -> melyth-modeling-core	1
+violation	edge-against-ranks	melyth-scripting-core -> melyth-nodes-core	1
+violation	edge-against-ranks	melyth-scripting-core -> melyth-rigging-core	1
+violation	edge-against-ranks	melyth-sculpt-paint -> melyth-animation-core	1
+violation	edge-against-ranks	melyth-sculpt-paint -> melyth-document	1
+violation	edge-against-ranks	melyth-sculpt-paint -> melyth-engine	1
+violation	edge-against-ranks	melyth-sculpt-paint -> melyth-geometry	1
+violation	edge-against-ranks	melyth-sculpt-paint -> melyth-grease-pencil-core	1
+violation	edge-against-ranks	melyth-sculpt-paint -> melyth-imaging	1
+violation	edge-against-ranks	melyth-sculpt-paint -> melyth-io-core	1
+violation	edge-against-ranks	melyth-sculpt-paint -> melyth-modifiers-core	1
+violation	edge-against-ranks	melyth-sculpt-paint -> melyth-rigging-core	1
+violation	edge-against-ranks	melyth-sculpt-paint -> melyth-scripting-core	1
+violation	edge-against-ranks	melyth-sculpt-paint -> melyth-sculpt-paint-core	1
+violation	edge-against-ranks	melyth-sculpt-paint -> melyth-uv-core	1
+violation	edge-against-ranks	melyth-sculpt-paint-core -> melyth-animation-core	1
+violation	edge-against-ranks	melyth-sculpt-paint-core -> melyth-document	1
+violation	edge-against-ranks	melyth-sculpt-paint-core -> melyth-engine	1
+violation	edge-against-ranks	melyth-sculpt-paint-core -> melyth-io-core	1
+violation	edge-against-ranks	melyth-sculpt-paint-core -> melyth-modeling-core	1
+violation	edge-against-ranks	melyth-sculpt-paint-core -> melyth-rigging-core	1
+violation	edge-against-ranks	melyth-sculpt-paint-core -> melyth-simulation-core	1
+violation	edge-against-ranks	melyth-sculpt-paint-operations -> melyth-render	1
+violation	edge-against-ranks	melyth-session -> melyth-io	1
+violation	edge-against-ranks	melyth-simulation -> melyth-animation-core	1
+violation	edge-against-ranks	melyth-simulation -> melyth-document	1
+violation	edge-against-ranks	melyth-simulation -> melyth-engine	1
+violation	edge-against-ranks	melyth-simulation -> melyth-io-core	1
+violation	edge-against-ranks	melyth-simulation -> melyth-rigging-core	1
+violation	edge-against-ranks	melyth-simulation -> melyth-sculpt-paint-core	1
+violation	edge-against-ranks	melyth-simulation -> melyth-simulation-core	1
+violation	edge-against-ranks	melyth-simulation-core -> melyth-animation-core	1
+violation	edge-against-ranks	melyth-simulation-core -> melyth-document	1
+violation	edge-against-ranks	melyth-simulation-core -> melyth-engine	1
+violation	edge-against-ranks	melyth-simulation-core -> melyth-geometry	1
+violation	edge-against-ranks	melyth-simulation-core -> melyth-imaging	1
+violation	edge-against-ranks	melyth-simulation-core -> melyth-io-core	1
+violation	edge-against-ranks	melyth-simulation-core -> melyth-nodes-core	1
+violation	edge-against-ranks	melyth-simulation-core -> melyth-rigging-core	1
+violation	edge-against-ranks	melyth-simulation-operations -> melyth-render	1
+violation	edge-against-ranks	melyth-uv-core -> melyth-geometry	1
+violation	edge-against-ranks	melyth-uv-core -> melyth-imaging	1
+violation	edge-against-ranks	melyth-video-editing -> melyth-document	1
+violation	edge-against-ranks	melyth-video-editing -> melyth-engine	1
+violation	edge-against-ranks	melyth-video-editing -> melyth-io-core	1
+violation	edge-against-ranks	melyth-video-editing -> melyth-rigging-core	1
+violation	edge-against-ranks	melyth-video-editing -> melyth-video-editing-core	1
+violation	edge-against-ranks	melyth-video-editing-core -> melyth-animation-core	1
+violation	edge-against-ranks	melyth-video-editing-core -> melyth-document	1
+violation	edge-against-ranks	melyth-video-editing-core -> melyth-engine	1
+violation	edge-against-ranks	melyth-video-editing-core -> melyth-geometry	1
+violation	edge-against-ranks	melyth-video-editing-core -> melyth-grease-pencil-core	1
+violation	edge-against-ranks	melyth-video-editing-core -> melyth-imaging	1
+violation	edge-against-ranks	melyth-video-editing-core -> melyth-io-core	1
+violation	edge-against-ranks	melyth-video-editing-operations -> melyth-render	1
+violation	edge-against-ranks	melyth-workspace-operations -> melyth-render	1
+violation	widget-without-read-keys	part:animation	11
+violation	widget-without-read-keys	part:console	1
+violation	widget-without-read-keys	part:file_browser	4
+violation	widget-without-read-keys	part:image	61
+violation	widget-without-read-keys	part:info	1
+violation	widget-without-read-keys	part:nodes	15
+violation	widget-without-read-keys	part:reference	10
+violation	widget-without-read-keys	part:spreadsheet	2
+violation	widget-without-read-keys	part:text	6
+violation	widget-without-read-keys	part:timeline	92
+violation	widget-without-read-keys	part:viewport	495
+violation	region-off-the-tree	part:animation	5
+violation	region-off-the-tree	part:console	2
+violation	region-off-the-tree	part:file_browser	3
+violation	region-off-the-tree	part:image	18
+violation	region-off-the-tree	part:info	1
+violation	region-off-the-tree	part:nodes	9
+violation	region-off-the-tree	part:properties	6
+violation	region-off-the-tree	part:reference	8
+violation	region-off-the-tree	part:spreadsheet	4
+violation	region-off-the-tree	part:text	3
+violation	region-off-the-tree	part:timeline	8
+violation	region-off-the-tree	part:viewport	60
+violation	project-write-outside-command	operation:keep_slide_uv_correction	1
+violation	project-write-outside-command	operation:open_sample	1
+violation	project-write-outside-command	operation:step_playback	1
+violation	project-write-outside-command	operation:undo	1
+violation	project-write-outside-command	operation:undo_and_redo	1
+violation	project-write-outside-command	operation:undo_history	1
+violation	project-write-outside-command	operation:viewport_render	1
+violation	key-reaches-non-reader	part:animation	48
+violation	key-reaches-non-reader	part:console	9
+violation	key-reaches-non-reader	part:file_browser	49
+violation	key-reaches-non-reader	part:image	49
+violation	key-reaches-non-reader	part:info	9
+violation	key-reaches-non-reader	part:media	49
+violation	key-reaches-non-reader	part:nodes	49
+violation	key-reaches-non-reader	part:outliner	29
+violation	key-reaches-non-reader	part:properties	54
+violation	key-reaches-non-reader	part:reference	49
+violation	key-reaches-non-reader	part:spreadsheet	54
+violation	key-reaches-non-reader	part:text	49
+violation	key-reaches-non-reader	part:timeline	49
+violation	key-reaches-non-reader	part:viewport	54
+violation	evaluation-walks-every-part	evaluation:solved-meshes	1
+violation	main-thread-wait	job:modifier-stack	1
+violation	editor-not-its-own-part	editor:assetBrowser shown by part:file_browser	1
+violation	editor-not-its-own-part	editor:clip shown by part:media	1
+violation	editor-not-its-own-part	editor:compositor shown by part:nodes	1
+violation	editor-not-its-own-part	editor:dopeSheet shown by part:animation	1
+violation	editor-not-its-own-part	editor:drivers shown by part:animation	1
+violation	editor-not-its-own-part	editor:fileBrowser shown by part:file_browser	1
+violation	editor-not-its-own-part	editor:geometryNodes shown by part:nodes	1
+violation	editor-not-its-own-part	editor:graph shown by part:animation	1
+violation	editor-not-its-own-part	editor:image shown by part:image	1
+violation	editor-not-its-own-part	editor:nonlinearAnimation shown by part:animation	1
+violation	editor-not-its-own-part	editor:preferences shown by part:media	1
+violation	editor-not-its-own-part	editor:reference/align shown by part:reference	1
+violation	editor-not-its-own-part	editor:reference/cutOut shown by part:reference	1
+violation	editor-not-its-own-part	editor:reference/image shown by part:reference	1
+violation	editor-not-its-own-part	editor:reference/net shown by part:reference	1
+violation	editor-not-its-own-part	editor:reference/rig shown by part:reference	1
+violation	editor-not-its-own-part	editor:sequencer shown by part:media	1
+violation	editor-not-its-own-part	editor:shader shown by part:nodes	1
+violation	editor-not-its-own-part	editor:textureNodes shown by part:nodes	1
+violation	editor-not-its-own-part	editor:uv shown by part:image	1
+violation	editor-not-its-own-part	part:animation has no worker	1
+violation	editor-not-its-own-part	part:console has no worker	1
+violation	editor-not-its-own-part	part:file_browser has no worker	1
+violation	editor-not-its-own-part	part:image has no worker	1
+violation	editor-not-its-own-part	part:info has no worker	1
+violation	editor-not-its-own-part	part:media has no worker	1
+violation	editor-not-its-own-part	part:nodes has no worker	1
+violation	editor-not-its-own-part	part:outliner has no worker	1
+violation	editor-not-its-own-part	part:properties has no worker	1
+violation	editor-not-its-own-part	part:reference has no worker	1
+violation	editor-not-its-own-part	part:spreadsheet has no worker	1
+violation	editor-not-its-own-part	part:text has no worker	1
+violation	editor-not-its-own-part	part:timeline has no worker	1
+violation	editor-not-its-own-part	part:viewport has no worker	1
+violation	slice-over-budget	slice:architecture_slices::moving_every_vertex_of_a_dense_sphere_in_edit_mode_meets_the_interaction_budget	1
+violation	slice-over-budget	slice:architecture_slices::moving_one_of_a_thousand_subdivided_objects_reaches_only_its_readers_within_the_interaction_budget	1
+violation	slice-over-budget	slice:session_tests::published_keys::every_action_that_changes_the_project_publishes_exactly_the_keys_it_wrote	1

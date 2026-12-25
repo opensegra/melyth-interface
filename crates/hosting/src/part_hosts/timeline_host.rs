@@ -1,0 +1,59 @@
+use melyth_interface::hit_path::pressed_operation::PressedOperation;
+use melyth_interface::screen::melyth_screen_refresh::editor_area_key;
+use melyth_interface::screen::part_region::typed_part_mut;
+use melyth_interface::screen::screen_area::ScreenArea;
+use melyth_interface::screen::screen_reply::AreaCommand;
+use melyth_interface::screen::snapshot_read::SnapshotRead;
+use melyth_interface::timeline::timeline_region::TimelineRegion;
+
+use crate::ffi_editor_snapshots::melyth_animation_editors_commands::apply_timeline_mode_keys;
+use crate::ffi_editor_snapshots::melyth_timeline_snapshot::apply_timeline_operation;
+use crate::part_hosts::part_host::{AreaCommandRun, AreaRefresh, OperatorPress, PartHost, RefreshEnd};
+use melyth_interface::timeline::melyth_timeline_snapshot::{timeline_snapshot, timeline_snapshot_patch};
+
+pub struct TimelinePartHost;
+
+impl PartHost for TimelinePartHost {
+    fn refresh_values(&self, area: &mut ScreenArea, refresh: &mut AreaRefresh<'_>) -> RefreshEnd {
+        if !refresh.stale {
+            return RefreshEnd::ReadRevision;
+        }
+
+        let changed =
+            area.read_revision.and_then(|through| refresh.melyth.shown_changes.keys_since(through)).unwrap_or_default();
+        let published = refresh.melyth.engine.published_snapshot();
+        let preferences = refresh.hosts.preferences_values.clone();
+
+        area.read_snapshot_on_part(SnapshotRead::new("timeline", published, move |engine, region| {
+            let Some(region) = typed_part_mut::<TimelineRegion>(region) else { return };
+
+            let patched = timeline_snapshot_patch(engine, region.snapshot(), &changed);
+
+            region.note_changed_keys(&changed);
+            region.adopt(patched.unwrap_or_else(|| timeline_snapshot(engine, preferences.as_ref())));
+        }));
+
+        RefreshEnd::ReadRevision
+    }
+
+    fn run_operator(
+        &self,
+        _area: &mut ScreenArea,
+        run: &mut AreaCommandRun<'_>,
+        press: &OperatorPress<'_>,
+    ) -> Vec<AreaCommand> {
+        let applied = match press.operation {
+            PressedOperation::Timeline(operation) => apply_timeline_operation(run.melyth, *operation),
+            PressedOperation::Animation(command) => {
+                let area_key = editor_area_key(&run.key.0, press.area_id);
+
+                apply_timeline_mode_keys(run.melyth, &area_key, command.clone()).applied
+            }
+            _ => return Vec::new(),
+        };
+
+        run.outcome.adopt_applied(applied, press.operation, press.area_id);
+
+        Vec::new()
+    }
+}

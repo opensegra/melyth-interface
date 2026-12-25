@@ -1,0 +1,165 @@
+[package]
+name = "melyth-hosting"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+autotests = false
+autoexamples = false
+autobenches = false
+description = "Melyth hosting: the main-thread host that joins the interface's parts to the engine, its presses and its picture sources"
+
+[lib]
+doctest = false
+
+[lints]
+workspace = true
+
+[dependencies]
+melyth-engine-session.workspace = true
+melyth-action-values.workspace = true
+melyth-actions.workspace = true
+melyth-application.workspace = true
+melyth-interface-orchestrator.workspace = true
+melyth-assets.workspace = true
+melyth-document-tools.workspace = true
+melyth-engine.workspace = true
+melyth-engine-view.workspace = true
+melyth-foundation.workspace = true
+melyth-interface-draw.workspace = true
+melyth-interface.workspace = true
+melyth-nodes.workspace = true
+melyth-operators.workspace = true
+melyth-render.workspace = true
+melyth-render-core.workspace = true
+melyth-rigging-core.workspace = true
+melyth-screen.workspace = true
+melyth-screen-values.workspace = true
+melyth-sculpt-paint-core.workspace = true
+glam.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+melyth-video-editing-core.workspace = true
+melyth-simulation.workspace = true
+melyth-scripting-core.workspace = true
+melyth-io-formats.workspace = true
+melyth-grease-pencil-core.workspace = true
+melyth-actions-core.workspace = true
+melyth-action-wire.workspace = true
+melyth-document.workspace = true
+melyth-engine-library.workspace = true
+miniz_oxide.workspace = true
+thiserror.workspace = true
+
+[[test]]
+name = "hosting_edit_tool_gizmos_main"
+path = "tests/hosting/edit_tool_gizmos/main.rs"
+
+[[test]]
+name = "hosting_ffi_editor_snapshots_main"
+path = "tests/hosting/ffi_editor_snapshots/main.rs"
+
+[[test]]
+name = "hosting_ffi_outliner_main"
+path = "tests/hosting/ffi_outliner/main.rs"
+
+[[test]]
+name = "hosting_operator_connector_operator_counts"
+path = "tests/hosting/operator_connector/operator_counts.rs"
+
+[[test]]
+name = "hosting_operator_connector_perform"
+path = "tests/hosting/operator_connector/perform.rs"
+
+[[test]]
+name = "hosting_operator_connector_operator_scenarios"
+path = "tests/hosting/operator_connector/operator_scenarios/main.rs"
+
+[[test]]
+name = "hosting_ffi_host_shown_changes"
+path = "tests/hosting/ffi_host/shown_changes.rs"
+
+[[test]]
+name = "hosting_properties_rows_main"
+path = "tests/hosting/properties_rows/main.rs"
+
+[[test]]
+name = "hosting_session_architecture_slices"
+path = "tests/hosting/session/architecture_slices.rs"
+
+[[test]]
+name = "hosting_session_add_cube_whole_chain"
+path = "tests/hosting/session/add_cube_whole_chain.rs"
+
+[[test]]
+name = "hosting_session_computed_jobs"
+path = "tests/hosting/session/computed_jobs.rs"
+
+[[test]]
+name = "hosting_session_l16_animation_form_rows"
+path = "tests/hosting/session/l16_animation_form_rows.rs"
+
+[[test]]
+name = "hosting_session_l16_lasting_constraints"
+path = "tests/hosting/session/l16_lasting_constraints.rs"
+
+[[test]]
+name = "hosting_session_l16_prop_drag"
+path = "tests/hosting/session/l16_prop_drag.rs"
+
+[[test]]
+name = "hosting_session_l16_version_changes"
+path = "tests/hosting/session/l16_version_changes.rs"
+
+[[test]]
+name = "hosting_session_l16_cut_away"
+path = "tests/hosting/session/l16_cut_away.rs"
+
+[[test]]
+name = "hosting_session_l16_scatter_row"
+path = "tests/hosting/session/l16_scatter_row.rs"
+
+[[test]]
+name = "hosting_architecture_graph"
+path = "tests/hosting/architecture_graph/main.rs"
+
+[[test]]
+name = "hosting_view_sessions_main"
+path = "tests/hosting/view_sessions/main.rs"
+
+[[test]]
+name = "hosting_brush_shelf_shelf_commands"
+path = "tests/hosting/brush_shelf/shelf_commands.rs"
+
+[[test]]
+name = "hosting_brush_shelf_shelf_popover"
+path = "tests/hosting/brush_shelf/shelf_popover.rs"
+
+[[test]]
+name = "hosting_region_properties_grease_pencil"
+path = "tests/hosting/region_properties/grease_pencil.rs"
+
+[[test]]
+name = "hosting_region_properties_physics_lists"
+path = "tests/hosting/region_properties/physics_lists.rs"
+
+[[test]]
+name = "hosting_region_properties_unified_paint_owner"
+path = "tests/hosting/region_properties/unified_paint_owner.rs"
+
+[[test]]
+name = "hosting_region_properties_value_sweep"
+path = "tests/hosting/region_properties/value_sweep.rs"
+
+[[test]]
+name = "hosting_screen_operators_app_operators"
+path = "tests/hosting/screen_operators/app_operators.rs"
+
+[[test]]
+name = "hosting_screen_operators_keymap_runs"
+path = "tests/hosting/screen_operators/keymap_runs.rs"
+
+[[test]]
+name = "hosting_screen_operators_area_refresh"
+path = "tests/hosting/screen_operators/area_refresh.rs"

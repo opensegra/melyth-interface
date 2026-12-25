@@ -1,0 +1,45 @@
+operation	gap	detail
+brush.asset_save_as	default not converted	asset_library_reference: Option<melyth_engine::asset_catalog_core::asset_weak_reference::AssetLibraryReference> <- asset_library_reference
+brush.asset_save_as	property not taken	asset_library_reference
+paint.add_texture_paint_slot	property not taken	slot_type
+paint.add_texture_paint_slot	property not taken	domain
+paint.add_texture_paint_slot	property not taken	data_type
+paint.hide_show	no Melyth action	xmin,xmax,ymin,ymax,wait_for_input,action,area,use_front_faces_only
+paint.hide_show_lasso_gesture	no Melyth action	use_smooth_stroke,smooth_stroke_factor,smooth_stroke_radius,action,area,use_front_faces_only
+paint.hide_show_line_gesture	no Melyth action	xstart,xend,ystart,yend,flip,cursor,action,area,use_front_faces_only,use_limit_to_segment
+paint.hide_show_polyline_gesture	no Melyth action	action,area,use_front_faces_only
+paint.image_from_view	property not taken	filepath
+paint.mask_box_gesture	no Melyth action	xmin,xmax,ymin,ymax,wait_for_input,use_front_faces_only,mode,value
+paint.mask_lasso_gesture	no Melyth action	use_smooth_stroke,smooth_stroke_factor,smooth_stroke_radius,use_front_faces_only,mode,value
+paint.mask_line_gesture	no Melyth action	xstart,xend,ystart,yend,flip,cursor,use_front_faces_only,use_limit_to_segment,mode,value
+paint.mask_polyline_gesture	no Melyth action	use_front_faces_only,mode,value
+paintcurve.cursor	no Melyth action	
+sculpt.cloth_filter	property not taken	start_mouse
+sculpt.cloth_filter	property not taken	area_normal_radius
+sculpt.cloth_filter	property not taken	iteration_count
+sculpt.color_filter	property not taken	start_mouse
+sculpt.color_filter	property not taken	area_normal_radius
+sculpt.color_filter	property not taken	iteration_count
+sculpt.dyntopo_detail_size_edit	no Melyth action	
+sculpt.expand	property not taken	use_reposition_pivot
+sculpt.expand	property not taken	max_geodesic_move_preview
+sculpt.face_set_box_gesture	no Melyth action	xmin,xmax,ymin,ymax,wait_for_input,use_front_faces_only
+sculpt.face_set_extract	property not taken	add_boundary_loop
+sculpt.face_set_extract	property not taken	smooth_iterations
+sculpt.face_set_extract	property not taken	apply_shrinkwrap
+sculpt.face_set_extract	property not taken	add_solidify
+sculpt.face_set_lasso_gesture	no Melyth action	use_smooth_stroke,smooth_stroke_factor,smooth_stroke_radius,use_front_faces_only
+sculpt.face_set_line_gesture	no Melyth action	xstart,xend,ystart,yend,flip,cursor,use_front_faces_only,use_limit_to_segment
+sculpt.face_set_polyline_gesture	no Melyth action	use_front_faces_only
+sculpt.mesh_filter	property not taken	start_mouse
+sculpt.mesh_filter	property not taken	area_normal_radius
+sculpt.project_line_gesture	property not taken	use_limit_to_segment
+sculpt.trim_box_gesture	no Melyth action	xmin,xmax,ymin,ymax,wait_for_input,use_front_faces_only,location,trim_mode,use_cursor_depth,trim_orientation,trim_extrude_mode,trim_solver
+sculpt.trim_lasso_gesture	no Melyth action	use_smooth_stroke,smooth_stroke_factor,smooth_stroke_radius,use_front_faces_only,location,trim_mode,use_cursor_depth,trim_orientation,trim_extrude_mode,trim_solver
+sculpt.trim_line_gesture	no Melyth action	xstart,xend,ystart,yend,flip,cursor,use_front_faces_only,use_limit_to_segment,location,trim_mode,use_cursor_depth,trim_orientation,trim_extrude_mode,trim_solver
+sculpt.trim_polyline_gesture	no Melyth action	use_front_faces_only,location,trim_mode,use_cursor_depth,trim_orientation,trim_extrude_mode,trim_solver
+sculpt.uv_sculpt_grab	action variant not found	UvSculptTool::Grab
+sculpt.uv_sculpt_pinch	action variant not found	UvSculptTool::Pinch
+sculpt.uv_sculpt_relax	action variant not found	UvSculptTool::Relax
+sculpt_curves.min_distance_edit	no Melyth action	
+sculpt_curves.select_random	property not taken	constant_per_curve

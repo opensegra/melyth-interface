@@ -1,0 +1,403 @@
+layer	from	edge	to	where
+widget	property:st.show_markers	resolves-to	property:SpaceGraphEditor.show_markers	blender/scripts/startup/bl_ui/space_graph.py:239
+widget	property:st.show_markers	resolves-to	property:SpaceGraphEditor.show_markers	blender/scripts/startup/bl_ui/space_nla.py:143
+widget	property:st.show_markers	resolves-to	property:SpaceGraphEditor.show_markers	blender/scripts/startup/bl_ui/space_sequencer.py:482
+widget	property:st.show_markers	resolves-to	property:SpaceGraphEditor.show_markers	blender/scripts/startup/bl_ui/space_time.py:156
+widget	property:st.show_markers	resolves-to	property:SpaceNLA.show_markers	blender/scripts/startup/bl_ui/space_dopesheet.py:470
+widget	property:st.show_markers	resolves-to	property:SpaceNLA.show_markers	blender/scripts/startup/bl_ui/space_graph.py:239
+widget	property:st.show_markers	resolves-to	property:SpaceNLA.show_markers	blender/scripts/startup/bl_ui/space_nla.py:143
+widget	property:st.show_markers	resolves-to	property:SpaceNLA.show_markers	blender/scripts/startup/bl_ui/space_sequencer.py:482
+widget	property:st.show_markers	resolves-to	property:SpaceNLA.show_markers	blender/scripts/startup/bl_ui/space_time.py:156
+widget	property:st.show_markers	resolves-to	property:SpaceSequenceEditor.show_markers	blender/scripts/startup/bl_ui/space_dopesheet.py:470
+widget	property:st.show_markers	resolves-to	property:SpaceSequenceEditor.show_markers	blender/scripts/startup/bl_ui/space_graph.py:239
+widget	property:st.show_markers	resolves-to	property:SpaceSequenceEditor.show_markers	blender/scripts/startup/bl_ui/space_nla.py:143
+widget	property:st.show_markers	resolves-to	property:SpaceSequenceEditor.show_markers	blender/scripts/startup/bl_ui/space_sequencer.py:482
+widget	property:st.show_markers	resolves-to	property:SpaceSequenceEditor.show_markers	blender/scripts/startup/bl_ui/space_time.py:156
+widget	property:st.show_pose_markers	resolves-to	property:SpaceDopeSheetEditor.show_pose_markers	blender/scripts/startup/bl_ui/space_dopesheet.py:586
+widget	property:st.show_region_channels	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_dopesheet.py:442 st.show_region_channels	blender/scripts/startup/bl_ui/space_dopesheet.py:442
+widget	property:st.show_region_channels	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_graph.py:217 st.show_region_channels	blender/scripts/startup/bl_ui/space_graph.py:217
+widget	property:st.show_region_channels	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_nla.py:126 st.show_region_channels	blender/scripts/startup/bl_ui/space_nla.py:126
+widget	property:st.show_region_channels	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_sequencer.py:435 st.show_region_channels	blender/scripts/startup/bl_ui/space_sequencer.py:435
+widget	property:st.show_region_channels	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_time.py:147 st.show_region_channels	blender/scripts/startup/bl_ui/space_time.py:147
+widget	property:st.show_region_footer	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_dopesheet.py:443 st.show_region_footer	blender/scripts/startup/bl_ui/space_dopesheet.py:443
+widget	property:st.show_region_footer	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_graph.py:219 st.show_region_footer	blender/scripts/startup/bl_ui/space_graph.py:219
+widget	property:st.show_region_footer	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_nla.py:127 st.show_region_footer	blender/scripts/startup/bl_ui/space_nla.py:127
+widget	property:st.show_region_footer	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_sequencer.py:436 st.show_region_footer	blender/scripts/startup/bl_ui/space_sequencer.py:436
+widget	property:st.show_region_hud	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_dopesheet.py:441 st.show_region_hud	blender/scripts/startup/bl_ui/space_dopesheet.py:441
+widget	property:st.show_region_hud	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_graph.py:216 st.show_region_hud	blender/scripts/startup/bl_ui/space_graph.py:216
+widget	property:st.show_region_hud	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_nla.py:125 st.show_region_hud	blender/scripts/startup/bl_ui/space_nla.py:125
+widget	property:st.show_region_hud	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_sequencer.py:433 st.show_region_hud	blender/scripts/startup/bl_ui/space_sequencer.py:433
+widget	property:st.show_region_hud	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_time.py:146 st.show_region_hud	blender/scripts/startup/bl_ui/space_time.py:146
+widget	property:st.show_region_tool_header	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_sequencer.py:430 st.show_region_tool_header	blender/scripts/startup/bl_ui/space_sequencer.py:430
+widget	property:st.show_region_tool_props	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_filebrowser.py:684 st.show_region_tool_props	blender/scripts/startup/bl_ui/space_filebrowser.py:684
+widget	property:st.show_region_toolbar	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_filebrowser.py:507 st.show_region_toolbar	blender/scripts/startup/bl_ui/space_filebrowser.py:507
+widget	property:st.show_region_toolbar	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_filebrowser.py:683 st.show_region_toolbar	blender/scripts/startup/bl_ui/space_filebrowser.py:683
+widget	property:st.show_region_toolbar	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_sequencer.py:428 st.show_region_toolbar	blender/scripts/startup/bl_ui/space_sequencer.py:428
+widget	property:st.show_region_ui	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_dopesheet.py:440 st.show_region_ui	blender/scripts/startup/bl_ui/space_dopesheet.py:440
+widget	property:st.show_region_ui	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_filebrowser.py:508 st.show_region_ui	blender/scripts/startup/bl_ui/space_filebrowser.py:508
+widget	property:st.show_region_ui	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_graph.py:215 st.show_region_ui	blender/scripts/startup/bl_ui/space_graph.py:215
+widget	property:st.show_region_ui	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_nla.py:124 st.show_region_ui	blender/scripts/startup/bl_ui/space_nla.py:124
+widget	property:st.show_region_ui	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_sequencer.py:429 st.show_region_ui	blender/scripts/startup/bl_ui/space_sequencer.py:429
+widget	property:st.show_region_ui	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_text.py:214 st.show_region_ui	blender/scripts/startup/bl_ui/space_text.py:214
+widget	property:st.show_seconds	resolves-to	property:SpaceClipEditor.show_seconds	blender/scripts/startup/bl_ui/space_dopesheet.py:471
+widget	property:st.show_seconds	resolves-to	property:SpaceClipEditor.show_seconds	blender/scripts/startup/bl_ui/space_graph.py:241
+widget	property:st.show_seconds	resolves-to	property:SpaceClipEditor.show_seconds	blender/scripts/startup/bl_ui/space_nla.py:145
+widget	property:st.show_seconds	resolves-to	property:SpaceClipEditor.show_seconds	blender/scripts/startup/bl_ui/space_sequencer.py:478
+widget	property:st.show_seconds	resolves-to	property:SpaceClipEditor.show_seconds	blender/scripts/startup/bl_ui/space_time.py:157
+widget	property:st.show_seconds	resolves-to	property:SpaceDopeSheetEditor.show_seconds	blender/scripts/startup/bl_ui/space_dopesheet.py:471
+widget	property:st.show_seconds	resolves-to	property:SpaceDopeSheetEditor.show_seconds	blender/scripts/startup/bl_ui/space_graph.py:241
+widget	property:st.show_seconds	resolves-to	property:SpaceDopeSheetEditor.show_seconds	blender/scripts/startup/bl_ui/space_nla.py:145
+widget	property:st.show_seconds	resolves-to	property:SpaceDopeSheetEditor.show_seconds	blender/scripts/startup/bl_ui/space_sequencer.py:478
+widget	property:st.show_seconds	resolves-to	property:SpaceDopeSheetEditor.show_seconds	blender/scripts/startup/bl_ui/space_time.py:157
+widget	property:st.show_seconds	resolves-to	property:SpaceGraphEditor.show_seconds	blender/scripts/startup/bl_ui/space_dopesheet.py:471
+widget	property:st.show_seconds	resolves-to	property:SpaceGraphEditor.show_seconds	blender/scripts/startup/bl_ui/space_graph.py:241
+widget	property:st.show_seconds	resolves-to	property:SpaceGraphEditor.show_seconds	blender/scripts/startup/bl_ui/space_nla.py:145
+widget	property:st.show_seconds	resolves-to	property:SpaceGraphEditor.show_seconds	blender/scripts/startup/bl_ui/space_sequencer.py:478
+widget	property:st.show_seconds	resolves-to	property:SpaceGraphEditor.show_seconds	blender/scripts/startup/bl_ui/space_time.py:157
+widget	property:st.show_seconds	resolves-to	property:SpaceNLA.show_seconds	blender/scripts/startup/bl_ui/space_dopesheet.py:471
+widget	property:st.show_seconds	resolves-to	property:SpaceNLA.show_seconds	blender/scripts/startup/bl_ui/space_graph.py:241
+widget	property:st.show_seconds	resolves-to	property:SpaceNLA.show_seconds	blender/scripts/startup/bl_ui/space_nla.py:145
+widget	property:st.show_seconds	resolves-to	property:SpaceNLA.show_seconds	blender/scripts/startup/bl_ui/space_sequencer.py:478
+widget	property:st.show_seconds	resolves-to	property:SpaceNLA.show_seconds	blender/scripts/startup/bl_ui/space_time.py:157
+widget	property:st.show_seconds	resolves-to	property:SpaceSequenceEditor.show_seconds	blender/scripts/startup/bl_ui/space_dopesheet.py:471
+widget	property:st.show_seconds	resolves-to	property:SpaceSequenceEditor.show_seconds	blender/scripts/startup/bl_ui/space_graph.py:241
+widget	property:st.show_seconds	resolves-to	property:SpaceSequenceEditor.show_seconds	blender/scripts/startup/bl_ui/space_nla.py:145
+widget	property:st.show_seconds	resolves-to	property:SpaceSequenceEditor.show_seconds	blender/scripts/startup/bl_ui/space_sequencer.py:478
+widget	property:st.show_seconds	resolves-to	property:SpaceSequenceEditor.show_seconds	blender/scripts/startup/bl_ui/space_time.py:157
+widget	property:st.show_sliders	resolves-to	property:SpaceDopeSheetEditor.show_sliders	blender/scripts/startup/bl_ui/space_dopesheet.py:463
+widget	property:st.show_sliders	resolves-to	property:SpaceDopeSheetEditor.show_sliders	blender/scripts/startup/bl_ui/space_graph.py:233
+widget	property:st.show_sliders	resolves-to	property:SpaceGraphEditor.show_sliders	blender/scripts/startup/bl_ui/space_dopesheet.py:463
+widget	property:st.show_sliders	resolves-to	property:SpaceGraphEditor.show_sliders	blender/scripts/startup/bl_ui/space_graph.py:233
+widget	property:st.show_strip_curves	resolves-to	property:SpaceNLA.show_strip_curves	blender/scripts/startup/bl_ui/space_nla.py:140
+widget	property:st.show_syntax_highlight	resolves-to	property:SpaceTextEditor.show_syntax_highlight	blender/scripts/startup/bl_ui/space_text.py:222
+widget	property:st.show_transform_preview	resolves-to	property:SpaceSequenceEditor.show_transform_preview	blender/scripts/startup/bl_ui/space_sequencer.py:440
+widget	property:st.show_word_wrap	resolves-to	property:SpaceTextEditor.show_word_wrap	blender/scripts/startup/bl_ui/space_text.py:219
+widget	property:st.use_auto_lock_translation_axis	resolves-to	property:SpaceGraphEditor.use_auto_lock_translation_axis	blender/scripts/startup/bl_ui/space_graph.py:235
+widget	property:st.use_auto_merge_keyframes	resolves-to	property:SpaceDopeSheetEditor.use_auto_merge_keyframes	blender/scripts/startup/bl_ui/space_dopesheet.py:467
+widget	property:st.use_auto_merge_keyframes	resolves-to	property:SpaceDopeSheetEditor.use_auto_merge_keyframes	blender/scripts/startup/bl_ui/space_graph.py:234
+widget	property:st.use_auto_merge_keyframes	resolves-to	property:SpaceGraphEditor.use_auto_merge_keyframes	blender/scripts/startup/bl_ui/space_dopesheet.py:467
+widget	property:st.use_auto_merge_keyframes	resolves-to	property:SpaceGraphEditor.use_auto_merge_keyframes	blender/scripts/startup/bl_ui/space_graph.py:234
+widget	property:st.use_clamp_view	resolves-to	property:SpaceSequenceEditor.use_clamp_view	blender/scripts/startup/bl_ui/space_sequencer.py:461
+widget	property:st.use_live_edit	resolves-to	property:SpaceTextEditor.use_live_edit	blender/scripts/startup/bl_ui/space_text.py:277
+widget	property:st.use_marker_sync	resolves-to	property:SpaceDopeSheetEditor.use_marker_sync	blender/scripts/startup/bl_ui/space_dopesheet.py:591
+widget	property:st.use_marker_sync	resolves-to	property:SpaceDopeSheetEditor.use_marker_sync	blender/scripts/startup/bl_ui/space_sequencer.py:610
+widget	property:st.use_marker_sync	resolves-to	property:SpaceSequenceEditor.use_marker_sync	blender/scripts/startup/bl_ui/space_dopesheet.py:591
+widget	property:st.use_marker_sync	resolves-to	property:SpaceSequenceEditor.use_marker_sync	blender/scripts/startup/bl_ui/space_sequencer.py:610
+widget	property:st.use_only_selected_keyframe_handles	resolves-to	property:SpaceGraphEditor.use_only_selected_keyframe_handles	blender/scripts/startup/bl_ui/space_graph.py:247
+widget	property:st.use_realtime_update	resolves-to	property:SpaceDopeSheetEditor.use_realtime_update	blender/scripts/startup/bl_ui/space_dopesheet.py:458
+widget	property:st.use_realtime_update	resolves-to	property:SpaceDopeSheetEditor.use_realtime_update	blender/scripts/startup/bl_ui/space_graph.py:232
+widget	property:st.use_realtime_update	resolves-to	property:SpaceDopeSheetEditor.use_realtime_update	blender/scripts/startup/bl_ui/space_nla.py:139
+widget	property:st.use_realtime_update	resolves-to	property:SpaceGraphEditor.use_realtime_update	blender/scripts/startup/bl_ui/space_dopesheet.py:458
+widget	property:st.use_realtime_update	resolves-to	property:SpaceGraphEditor.use_realtime_update	blender/scripts/startup/bl_ui/space_graph.py:232
+widget	property:st.use_realtime_update	resolves-to	property:SpaceGraphEditor.use_realtime_update	blender/scripts/startup/bl_ui/space_nla.py:139
+widget	property:st.use_realtime_update	resolves-to	property:SpaceImageEditor.use_realtime_update	blender/scripts/startup/bl_ui/space_dopesheet.py:458
+widget	property:st.use_realtime_update	resolves-to	property:SpaceImageEditor.use_realtime_update	blender/scripts/startup/bl_ui/space_graph.py:232
+widget	property:st.use_realtime_update	resolves-to	property:SpaceImageEditor.use_realtime_update	blender/scripts/startup/bl_ui/space_nla.py:139
+widget	property:st.use_realtime_update	resolves-to	property:SpaceNLA.use_realtime_update	blender/scripts/startup/bl_ui/space_dopesheet.py:458
+widget	property:st.use_realtime_update	resolves-to	property:SpaceNLA.use_realtime_update	blender/scripts/startup/bl_ui/space_graph.py:232
+widget	property:st.use_realtime_update	resolves-to	property:SpaceNLA.use_realtime_update	blender/scripts/startup/bl_ui/space_nla.py:139
+widget	property:st.use_zoom_to_fit	resolves-to	property:SpaceSequenceEditor.use_zoom_to_fit	blender/scripts/startup/bl_ui/space_sequencer.py:472
+widget	property:surf.is_active	resolves-to	property:DynamicPaintSurface.is_active	blender/scripts/startup/bl_ui/properties_physics_dynamicpaint.py:26
+widget	property:surf.name	resolves-to	property:DynamicPaintSurface.name	blender/scripts/startup/bl_ui/properties_physics_dynamicpaint.py:24
+widget	property:tag.name	resolves-to	property:AssetTag.name	blender/scripts/startup/bl_ui/space_filebrowser.py:911
+widget	property:tex.name	resolves-to	unresolved:blender/scripts/startup/bl_ui/properties_texture.py:42 tex.name	blender/scripts/startup/bl_ui/properties_texture.py:42
+widget	property:text.use_module	resolves-to	property:Text.use_module	blender/scripts/startup/bl_ui/space_text.py:275
+widget	property:tile.label	resolves-to	property:UDIMTile.label	blender/scripts/startup/bl_ui/space_image.py:1210
+widget	property:tobj.name	resolves-to	property:MovieTrackingObject.name	blender/scripts/startup/bl_ui/space_clip.py:23
+widget	property:tool_settings.annotation_stroke_placement_view2d	resolves-to	property:ToolSettings.annotation_stroke_placement_view2d	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:51
+widget	property:tool_settings.annotation_stroke_placement_view2d	resolves-to	property:ToolSettings.annotation_stroke_placement_view2d	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:52
+widget	property:tool_settings.annotation_stroke_placement_view2d	resolves-to	property:ToolSettings.annotation_stroke_placement_view2d	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:229
+widget	property:tool_settings.annotation_stroke_placement_view3d	resolves-to	property:ToolSettings.annotation_stroke_placement_view3d	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:222
+widget	property:tool_settings.annotation_thickness	resolves-to	property:ToolSettings.annotation_thickness	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:425
+widget	property:tool_settings.gpencil_sculpt.use_scale_thickness	resolves-to	property:GPencilSculptSettings.use_scale_thickness	blender/scripts/startup/bl_ui/space_view3d.py:6170
+widget	property:tool_settings.lock_object_mode	resolves-to	property:ToolSettings.lock_object_mode	blender/scripts/startup/bl_ui/space_topbar.py:548
+widget	property:tool_settings.plane_axis	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:572 tool_settings.plane_axis	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:572
+widget	property:tool_settings.plane_axis_auto	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:573 tool_settings.plane_axis_auto	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:573
+widget	property:tool_settings.plane_depth	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:556 tool_settings.plane_depth	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:556
+widget	property:tool_settings.plane_orientation	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:558 tool_settings.plane_orientation	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:558
+widget	property:tool_settings.proportional_edit_falloff	resolves-to	property:ToolSettings.proportional_edit_falloff	blender/scripts/startup/bl_ui/space_dopesheet.py:291
+widget	property:tool_settings.proportional_edit_falloff	resolves-to	property:ToolSettings.proportional_edit_falloff	blender/scripts/startup/bl_ui/space_view3d.py:6218
+widget	property:tool_settings.show_uv_local_view	resolves-to	property:ToolSettings.show_uv_local_view	blender/scripts/startup/bl_ui/space_image.py:112
+widget	property:tool_settings.snap_elements_tool	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:560 tool_settings.snap_elements_tool	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:560
+widget	property:tool_settings.transform_pivot_point	resolves-to	property:ToolSettings.transform_pivot_point	blender/scripts/startup/bl_ui/space_view3d.py:6162
+widget	property:tool_settings.transform_pivot_point	resolves-to	property:ToolSettings.transform_pivot_point	blender/scripts/startup/bl_ui/space_view3d.py:6163
+widget	property:tool_settings.transform_pivot_point	resolves-to	property:ToolSettings.transform_pivot_point	blender/scripts/startup/bl_ui/space_view3d.py:6164
+widget	property:tool_settings.transform_pivot_point	resolves-to	property:ToolSettings.transform_pivot_point	blender/scripts/startup/bl_ui/space_view3d.py:6165
+widget	property:tool_settings.transform_pivot_point	resolves-to	property:ToolSettings.transform_pivot_point	blender/scripts/startup/bl_ui/space_view3d.py:6166
+widget	property:tool_settings.use_annotation_project_only_selected	resolves-to	property:ToolSettings.use_annotation_project_only_selected	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:225
+widget	property:tool_settings.use_annotation_stroke_endpoints	resolves-to	property:ToolSettings.use_annotation_stroke_endpoints	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:224
+widget	property:tool_settings.use_proportional_action	resolves-to	property:ToolSettings.use_proportional_action	blender/scripts/startup/bl_ui/space_dopesheet.py:288
+widget	property:tool_settings.use_snap_anim	resolves-to	property:ToolSettings.use_snap_anim	blender/scripts/startup/bl_ui/space_dopesheet.py:280
+widget	property:tool_settings.use_transform_pivot_point_align	resolves-to	property:ToolSettings.use_transform_pivot_point_align	blender/scripts/startup/bl_ui/space_view3d.py:6168
+widget	property:tool_settings.use_uv_select_island	resolves-to	property:ToolSettings.use_uv_select_island	blender/scripts/startup/bl_ui/space_image.py:552
+widget	property:tool_settings.workspace_tool_type	resolves-to	property:ToolSettings.workspace_tool_type	blender/scripts/startup/bl_ui/space_toolsystem_common.py:874
+widget	property:tool_settings.workspace_tool_type	resolves-to	property:ToolSettings.workspace_tool_type	blender/scripts/startup/bl_ui/space_toolsystem_common.py:925
+widget	property:track_active.use_brute	resolves-to	property:MovieTrackingTrack.use_brute	blender/scripts/startup/bl_ui/space_clip.py:1782
+widget	property:track_active.use_normalization	resolves-to	property:MovieTrackingTrack.use_normalization	blender/scripts/startup/bl_ui/space_clip.py:1780
+widget	property:uv.lock_bounds	resolves-to	property:SpaceUVEditor.lock_bounds	blender/scripts/startup/bl_ui/space_image.py:447
+widget	property:uv.pixel_round_mode	resolves-to	property:SpaceUVEditor.pixel_round_mode	blender/scripts/startup/bl_ui/space_image.py:446
+widget	property:uv.show_metadata	resolves-to	property:SpaceUVEditor.show_metadata	blender/scripts/startup/bl_ui/space_image.py:87
+widget	property:uv.use_live_unwrap	resolves-to	property:SpaceUVEditor.use_live_unwrap	blender/scripts/startup/bl_ui/space_image.py:460
+widget	property:vgroup.lock_weight	resolves-to	property:VertexGroup.lock_weight	blender/scripts/startup/bl_ui/properties_data_mesh.py:129
+widget	property:vgroup.name	resolves-to	property:VertexGroup.name	blender/scripts/startup/bl_ui/properties_data_mesh.py:127
+widget	property:view.name	resolves-to	property:SceneRenderView.name	blender/scripts/startup/bl_ui/properties_output.py:672
+widget	property:view.overlay.show_overlays	resolves-to	property:SpaceClipOverlay.show_overlays	blender/scripts/startup/bl_ui/space_view3d.py:6145
+widget	property:view.overlay.show_overlays	resolves-to	property:SpaceImageOverlay.show_overlays	blender/scripts/startup/bl_ui/space_view3d.py:6145
+widget	property:view.overlay.show_overlays	resolves-to	property:SpaceNodeOverlay.show_overlays	blender/scripts/startup/bl_ui/space_view3d.py:6145
+widget	property:view.overlay.show_overlays	resolves-to	property:View3DOverlay.show_overlays	blender/scripts/startup/bl_ui/space_view3d.py:6145
+widget	property:view.params.display_type	resolves-to	property:FileSelectParams.display_type	blender/scripts/startup/bl_ui/space_filebrowser.py:588
+widget	property:view.params.display_type	resolves-to	property:FileSelectParams.display_type	blender/scripts/startup/bl_ui/space_filebrowser.py:589
+widget	property:view.params.display_type	resolves-to	property:FileSelectParams.display_type	blender/scripts/startup/bl_ui/space_filebrowser.py:590
+widget	property:view.shading.type	resolves-to	property:View3DShading.type	blender/scripts/startup/bl_ui/space_view3d.py:6128
+widget	property:view.shading.type	resolves-to	property:View3DShading.type	blender/scripts/startup/bl_ui/space_view3d.py:6140
+widget	property:view.shading.type	resolves-to	property:View3DShading.type	blender/scripts/startup/bl_ui/space_view3d.py:6141
+widget	property:view.shading.type	resolves-to	property:View3DShading.type	blender/scripts/startup/bl_ui/space_view3d.py:6147
+widget	property:view.shading.type	resolves-to	property:View3DShading.type	blender/scripts/startup/bl_ui/space_view3d.py:6148
+widget	property:view.show_region_asset_shelf	resolves-to	property:Space.show_region_asset_shelf	blender/scripts/startup/bl_ui/space_view3d.py:1463
+widget	property:view.show_region_hud	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:1464 view.show_region_hud	blender/scripts/startup/bl_ui/space_view3d.py:1464
+widget	property:view.show_region_tool_header	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:1462 view.show_region_tool_header	blender/scripts/startup/bl_ui/space_view3d.py:1462
+widget	property:view.show_region_toolbar	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:1460 view.show_region_toolbar	blender/scripts/startup/bl_ui/space_view3d.py:1460
+widget	property:view.show_region_ui	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:108 view.show_region_ui	blender/scripts/startup/bl_ui/space_userpref.py:108
+widget	property:view.show_region_ui	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:1461 view.show_region_ui	blender/scripts/startup/bl_ui/space_view3d.py:1461
+widget	property:view.show_viewer	resolves-to	property:SpaceView3D.show_viewer	blender/scripts/startup/bl_ui/space_view3d.py:1478
+widget	property:view.use	resolves-to	property:SceneRenderView.use	blender/scripts/startup/bl_ui/properties_output.py:673
+widget	property:widget_style.inner	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:1125 widget_style.inner	blender/scripts/startup/bl_ui/space_userpref.py:1125
+widget	property:widget_style.inner_sel	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:1126 widget_style.inner_sel	blender/scripts/startup/bl_ui/space_userpref.py:1126
+widget	property:widget_style.item	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:1122 widget_style.item	blender/scripts/startup/bl_ui/space_userpref.py:1122
+widget	property:widget_style.outline	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:1129 widget_style.outline	blender/scripts/startup/bl_ui/space_userpref.py:1129
+widget	property:widget_style.outline_sel	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:1130 widget_style.outline_sel	blender/scripts/startup/bl_ui/space_userpref.py:1130
+widget	property:widget_style.roundness	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:1134 widget_style.roundness	blender/scripts/startup/bl_ui/space_userpref.py:1134
+widget	property:widget_style.shadedown	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:1152 widget_style.shadedown	blender/scripts/startup/bl_ui/space_userpref.py:1152
+widget	property:widget_style.shadetop	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:1151 widget_style.shadetop	blender/scripts/startup/bl_ui/space_userpref.py:1151
+widget	property:widget_style.show_shaded	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:1159 widget_style.show_shaded	blender/scripts/startup/bl_ui/space_userpref.py:1159
+widget	property:widget_style.text	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:1120 widget_style.text	blender/scripts/startup/bl_ui/space_userpref.py:1120
+widget	property:widget_style.text_sel	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:1121 widget_style.text_sel	blender/scripts/startup/bl_ui/space_userpref.py:1121
+widget	property:wm.asset_path_dummy	resolves-to	unresolved:blender/scripts/startup/bl_ui/space_filebrowser.py:807 wm.asset_path_dummy	blender/scripts/startup/bl_ui/space_filebrowser.py:807
+widget	template:template_ID	resolves-to	property:Brush.paint_curve	blender/scripts/startup/bl_ui/properties_paint_common.py:596
+widget	template:template_ID	resolves-to	property:ImagePaint.clone_image	blender/scripts/startup/bl_ui/properties_paint_common.py:506
+widget	template:template_ID	resolves-to	property:MovieClip.annotation	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:386
+widget	template:template_ID	resolves-to	property:NodeTree.annotation	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:386
+widget	template:template_ID	resolves-to	property:Object.active_material	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:545
+widget	template:template_ID	resolves-to	property:Paint.palette	blender/scripts/startup/bl_ui/properties_paint_common.py:446
+widget	template:template_ID	resolves-to	property:Scene.annotation	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:386
+widget	template:template_ID	resolves-to	property:SpaceProperties.pin_id	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:580
+widget	template:template_ID_preview	resolves-to	property:TextureSlot.texture	blender/scripts/startup/bl_ui/properties_paint_common.py:524
+widget	template:template_curve_mapping	resolves-to	property:Brush.curve_distance_falloff	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:192
+widget	template:template_curve_mapping	resolves-to	property:Brush.curve_distance_falloff	blender/scripts/startup/bl_ui/properties_paint_common.py:709
+widget	template:template_curve_mapping	resolves-to	property:Brush.curve_jitter	blender/scripts/startup/bl_ui/properties_paint_common.py:626
+widget	template:template_list	resolves-to	property:AssetMetaData.tags	blender/scripts/startup/bl_ui/space_filebrowser.py:892
+widget	template:template_list	resolves-to	property:GreasePencil.layers	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:400
+widget	template:template_list	resolves-to	property:GreasePencilLayer.mask_layers	blender/scripts/startup/bl_ui/properties_data_grease_pencil.py:61
+widget	template:template_list	resolves-to	property:Mask.layers	blender/scripts/startup/bl_ui/properties_mask_common.py:98
+widget	template:template_list	resolves-to	property:Material.texture_paint_slots	blender/scripts/startup/bl_ui/properties_paint_common.py:494
+widget	template:template_list	resolves-to	property:Object.material_slots	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:509
+widget	template:template_list	resolves-to	property:Object.material_slots	blender/scripts/startup/bl_ui/properties_paint_common.py:484
+widget	template:template_palette	resolves-to	property:Paint.palette	blender/scripts/startup/bl_ui/properties_paint_common.py:448
+widget	unresolved:blender/scripts/startup/bl_operators/add_mesh_torus.py:198 self.major_segments	because	reason:Operator and its subtypes define no RNA property major_segments in the C sources	blender/scripts/startup/bl_operators/add_mesh_torus.py:198
+widget	unresolved:blender/scripts/startup/bl_operators/add_mesh_torus.py:199 self.minor_segments	because	reason:Operator and its subtypes define no RNA property minor_segments in the C sources	blender/scripts/startup/bl_operators/add_mesh_torus.py:199
+widget	unresolved:blender/scripts/startup/bl_operators/add_mesh_torus.py:203 self.mode	because	reason:Operator and its subtypes define no RNA property mode in the C sources	blender/scripts/startup/bl_operators/add_mesh_torus.py:203
+widget	unresolved:blender/scripts/startup/bl_operators/add_mesh_torus.py:205 self.major_radius	because	reason:Operator and its subtypes define no RNA property major_radius in the C sources	blender/scripts/startup/bl_operators/add_mesh_torus.py:205
+widget	unresolved:blender/scripts/startup/bl_operators/add_mesh_torus.py:206 self.minor_radius	because	reason:Operator and its subtypes define no RNA property minor_radius in the C sources	blender/scripts/startup/bl_operators/add_mesh_torus.py:206
+widget	unresolved:blender/scripts/startup/bl_operators/add_mesh_torus.py:208 self.abso_major_rad	because	reason:Operator and its subtypes define no RNA property abso_major_rad in the C sources	blender/scripts/startup/bl_operators/add_mesh_torus.py:208
+widget	unresolved:blender/scripts/startup/bl_operators/add_mesh_torus.py:209 self.abso_minor_rad	because	reason:Operator and its subtypes define no RNA property abso_minor_rad in the C sources	blender/scripts/startup/bl_operators/add_mesh_torus.py:209
+widget	unresolved:blender/scripts/startup/bl_operators/add_mesh_torus.py:213 self.generate_uvs	because	reason:Operator and its subtypes define no RNA property generate_uvs in the C sources	blender/scripts/startup/bl_operators/add_mesh_torus.py:213
+widget	unresolved:blender/scripts/startup/bl_operators/add_mesh_torus.py:214 self.align	because	reason:Operator and its subtypes define no RNA property align in the C sources	blender/scripts/startup/bl_operators/add_mesh_torus.py:214
+widget	unresolved:blender/scripts/startup/bl_operators/add_mesh_torus.py:215 self.location	because	reason:Operator and its subtypes define no RNA property location in the C sources	blender/scripts/startup/bl_operators/add_mesh_torus.py:215
+widget	unresolved:blender/scripts/startup/bl_operators/add_mesh_torus.py:216 self.rotation	because	reason:Operator and its subtypes define no RNA property rotation in the C sources	blender/scripts/startup/bl_operators/add_mesh_torus.py:216
+widget	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:1206 self.name_from	because	reason:Operator and its subtypes define no RNA property name_from in the C sources	blender/scripts/startup/bl_operators/image_as_planes.py:1206
+widget	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:1207 self.delete_ref	because	reason:Operator and its subtypes define no RNA property delete_ref in the C sources	blender/scripts/startup/bl_operators/image_as_planes.py:1207
+widget	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:329 self.shader	because	reason:Operator and its subtypes define no RNA property shader in the C sources	blender/scripts/startup/bl_operators/image_as_planes.py:329
+widget	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:331 self.emit_strength	because	reason:Operator and its subtypes define no RNA property emit_strength in the C sources	blender/scripts/startup/bl_operators/image_as_planes.py:331
+widget	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:333 self.render_method	because	reason:Operator and its subtypes define no RNA property render_method in the C sources	blender/scripts/startup/bl_operators/image_as_planes.py:333
+widget	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:335 self.show_transparent_back	because	reason:Operator and its subtypes define no RNA property show_transparent_back in the C sources	blender/scripts/startup/bl_operators/image_as_planes.py:335
+widget	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:337 self.use_backface_culling	because	reason:Operator and its subtypes define no RNA property use_backface_culling in the C sources	blender/scripts/startup/bl_operators/image_as_planes.py:337
+widget	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:343 self.overwrite_material	because	reason:Operator and its subtypes define no RNA property overwrite_material in the C sources	blender/scripts/startup/bl_operators/image_as_planes.py:343
+widget	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:391 self.interpolation	because	reason:Operator and its subtypes define no RNA property interpolation in the C sources	blender/scripts/startup/bl_operators/image_as_planes.py:391
+widget	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:392 self.extension	because	reason:Operator and its subtypes define no RNA property extension in the C sources	blender/scripts/startup/bl_operators/image_as_planes.py:392
+widget	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:395 self.use_transparency	because	reason:Operator and its subtypes define no RNA property use_transparency in the C sources	blender/scripts/startup/bl_operators/image_as_planes.py:395
+widget	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:397 self.use_auto_refresh	because	reason:Operator and its subtypes define no RNA property use_auto_refresh in the C sources	blender/scripts/startup/bl_operators/image_as_planes.py:397
+widget	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:799 self.relative	because	reason:Operator and its subtypes define no RNA property relative in the C sources	blender/scripts/startup/bl_operators/image_as_planes.py:799
+widget	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:800 self.force_reload	because	reason:Operator and its subtypes define no RNA property force_reload in the C sources	blender/scripts/startup/bl_operators/image_as_planes.py:800
+widget	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:801 self.image_sequence	because	reason:Operator and its subtypes define no RNA property image_sequence in the C sources	blender/scripts/startup/bl_operators/image_as_planes.py:801
+widget	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:810 self.size_mode	because	reason:Operator and its subtypes define no RNA property size_mode in the C sources	blender/scripts/startup/bl_operators/image_as_planes.py:810
+widget	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:812 self.height	because	reason:Operator and its subtypes define no RNA property height in the C sources	blender/scripts/startup/bl_operators/image_as_planes.py:812
+widget	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:814 self.fill_mode	because	reason:Operator and its subtypes define no RNA property fill_mode in the C sources	blender/scripts/startup/bl_operators/image_as_planes.py:814
+widget	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:816 self.factor	because	reason:Operator and its subtypes define no RNA property factor in the C sources	blender/scripts/startup/bl_operators/image_as_planes.py:816
+widget	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:820 self.align_axis	because	reason:Operator and its subtypes define no RNA property align_axis in the C sources	blender/scripts/startup/bl_operators/image_as_planes.py:820
+widget	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:822 self.align_track	because	reason:Operator and its subtypes define no RNA property align_track in the C sources	blender/scripts/startup/bl_operators/image_as_planes.py:822
+widget	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:824 self.offset	because	reason:Operator and its subtypes define no RNA property offset in the C sources	blender/scripts/startup/bl_operators/image_as_planes.py:824
+widget	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:827 self.offset_axis	because	reason:Operator and its subtypes define no RNA property offset_axis in the C sources	blender/scripts/startup/bl_operators/image_as_planes.py:827
+widget	unresolved:blender/scripts/startup/bl_operators/image_as_planes.py:828 self.offset_amount	because	reason:Operator and its subtypes define no RNA property offset_amount in the C sources	blender/scripts/startup/bl_operators/image_as_planes.py:828
+widget	unresolved:blender/scripts/startup/bl_operators/object.py:101 self.pattern	because	reason:Operator and its subtypes define no RNA property pattern in the C sources	blender/scripts/startup/bl_operators/object.py:101
+widget	unresolved:blender/scripts/startup/bl_operators/object.py:103 self.case_sensitive	because	reason:Operator and its subtypes define no RNA property case_sensitive in the C sources	blender/scripts/startup/bl_operators/object.py:103
+widget	unresolved:blender/scripts/startup/bl_operators/object.py:104 self.extend	because	reason:Operator and its subtypes define no RNA property extend in the C sources	blender/scripts/startup/bl_operators/object.py:104
+widget	unresolved:blender/scripts/startup/bl_operators/userpref.py:1195 self.filename	because	reason:Operator and its subtypes define no RNA property filename in the C sources	blender/scripts/startup/bl_operators/userpref.py:1195
+widget	unresolved:blender/scripts/startup/bl_operators/uvcalc_lightmap.py:652 self.PREF_CONTEXT	because	reason:Operator and its subtypes define no RNA property PREF_CONTEXT in the C sources	blender/scripts/startup/bl_operators/uvcalc_lightmap.py:652
+widget	unresolved:blender/scripts/startup/bl_operators/uvcalc_lightmap.py:654 self.PREF_PACK_IN_ONE	because	reason:Operator and its subtypes define no RNA property PREF_PACK_IN_ONE in the C sources	blender/scripts/startup/bl_operators/uvcalc_lightmap.py:654
+widget	unresolved:blender/scripts/startup/bl_operators/uvcalc_lightmap.py:655 self.PREF_NEW_UVLAYER	because	reason:Operator and its subtypes define no RNA property PREF_NEW_UVLAYER in the C sources	blender/scripts/startup/bl_operators/uvcalc_lightmap.py:655
+widget	unresolved:blender/scripts/startup/bl_operators/uvcalc_lightmap.py:656 self.PREF_BOX_DIV	because	reason:Operator and its subtypes define no RNA property PREF_BOX_DIV in the C sources	blender/scripts/startup/bl_operators/uvcalc_lightmap.py:656
+widget	unresolved:blender/scripts/startup/bl_operators/uvcalc_lightmap.py:657 self.PREF_MARGIN_DIV	because	reason:Operator and its subtypes define no RNA property PREF_MARGIN_DIV in the C sources	blender/scripts/startup/bl_operators/uvcalc_lightmap.py:657
+widget	unresolved:blender/scripts/startup/bl_operators/uvcalc_transform.py:365 self.method	because	reason:Operator and its subtypes define no RNA property method in the C sources	blender/scripts/startup/bl_operators/uvcalc_transform.py:365
+widget	unresolved:blender/scripts/startup/bl_operators/uvcalc_transform.py:367 self.axis	because	reason:Operator and its subtypes define no RNA property axis in the C sources	blender/scripts/startup/bl_operators/uvcalc_transform.py:367
+widget	unresolved:blender/scripts/startup/bl_operators/uvcalc_transform.py:368 self.correct_aspect	because	reason:Operator and its subtypes define no RNA property correct_aspect in the C sources	blender/scripts/startup/bl_operators/uvcalc_transform.py:368
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:2034 self.property_type	because	reason:Operator and its subtypes define no RNA property property_type in the C sources	blender/scripts/startup/bl_operators/wm.py:2034
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:2035 self.property_name	because	reason:Operator and its subtypes define no RNA property property_name in the C sources	blender/scripts/startup/bl_operators/wm.py:2035
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:2039 self.array_length	because	reason:Operator and its subtypes define no RNA property array_length in the C sources	blender/scripts/startup/bl_operators/wm.py:2039
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:2041 self.default_float	because	reason:Operator and its subtypes define no RNA property default_float in the C sources	blender/scripts/startup/bl_operators/wm.py:2041
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:2043 self.default_float	because	reason:Operator and its subtypes define no RNA property default_float in the C sources	blender/scripts/startup/bl_operators/wm.py:2043
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:2045 self.default_float	because	reason:Operator and its subtypes define no RNA property default_float in the C sources	blender/scripts/startup/bl_operators/wm.py:2045
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:2048 self.min_float	because	reason:Operator and its subtypes define no RNA property min_float in the C sources	blender/scripts/startup/bl_operators/wm.py:2048
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:2049 self.max_float	because	reason:Operator and its subtypes define no RNA property max_float in the C sources	blender/scripts/startup/bl_operators/wm.py:2049
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:2052 self.use_soft_limits	because	reason:Operator and its subtypes define no RNA property use_soft_limits in the C sources	blender/scripts/startup/bl_operators/wm.py:2052
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:2056 self.soft_min_float	because	reason:Operator and its subtypes define no RNA property soft_min_float in the C sources	blender/scripts/startup/bl_operators/wm.py:2056
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:2057 self.soft_max_float	because	reason:Operator and its subtypes define no RNA property soft_max_float in the C sources	blender/scripts/startup/bl_operators/wm.py:2057
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:2059 self.step_float	because	reason:Operator and its subtypes define no RNA property step_float in the C sources	blender/scripts/startup/bl_operators/wm.py:2059
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:2060 self.precision	because	reason:Operator and its subtypes define no RNA property precision in the C sources	blender/scripts/startup/bl_operators/wm.py:2060
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:2062 self.subtype	because	reason:Operator and its subtypes define no RNA property subtype in the C sources	blender/scripts/startup/bl_operators/wm.py:2062
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:2065 self.array_length	because	reason:Operator and its subtypes define no RNA property array_length in the C sources	blender/scripts/startup/bl_operators/wm.py:2065
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:2067 self.default_int	because	reason:Operator and its subtypes define no RNA property default_int in the C sources	blender/scripts/startup/bl_operators/wm.py:2067
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:2069 self.default_int	because	reason:Operator and its subtypes define no RNA property default_int in the C sources	blender/scripts/startup/bl_operators/wm.py:2069
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:2071 self.default_int	because	reason:Operator and its subtypes define no RNA property default_int in the C sources	blender/scripts/startup/bl_operators/wm.py:2071
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:2074 self.min_int	because	reason:Operator and its subtypes define no RNA property min_int in the C sources	blender/scripts/startup/bl_operators/wm.py:2074
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:2075 self.max_int	because	reason:Operator and its subtypes define no RNA property max_int in the C sources	blender/scripts/startup/bl_operators/wm.py:2075
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:2078 self.use_soft_limits	because	reason:Operator and its subtypes define no RNA property use_soft_limits in the C sources	blender/scripts/startup/bl_operators/wm.py:2078
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:2082 self.soft_min_int	because	reason:Operator and its subtypes define no RNA property soft_min_int in the C sources	blender/scripts/startup/bl_operators/wm.py:2082
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:2083 self.soft_max_int	because	reason:Operator and its subtypes define no RNA property soft_max_int in the C sources	blender/scripts/startup/bl_operators/wm.py:2083
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:2085 self.step_int	because	reason:Operator and its subtypes define no RNA property step_int in the C sources	blender/scripts/startup/bl_operators/wm.py:2085
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:2088 self.array_length	because	reason:Operator and its subtypes define no RNA property array_length in the C sources	blender/scripts/startup/bl_operators/wm.py:2088
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:2090 self.default_bool	because	reason:Operator and its subtypes define no RNA property default_bool in the C sources	blender/scripts/startup/bl_operators/wm.py:2090
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:2092 self.default_bool	because	reason:Operator and its subtypes define no RNA property default_bool in the C sources	blender/scripts/startup/bl_operators/wm.py:2092
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:2094 self.default_bool	because	reason:Operator and its subtypes define no RNA property default_bool in the C sources	blender/scripts/startup/bl_operators/wm.py:2094
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:2096 self.default_string	because	reason:Operator and its subtypes define no RNA property default_string in the C sources	blender/scripts/startup/bl_operators/wm.py:2096
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:2098 self.id_type	because	reason:Operator and its subtypes define no RNA property id_type in the C sources	blender/scripts/startup/bl_operators/wm.py:2098
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:2101 self.eval_string	because	reason:Operator and its subtypes define no RNA property eval_string in the C sources	blender/scripts/startup/bl_operators/wm.py:2101
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:2103 self.description	because	reason:Operator and its subtypes define no RNA property description in the C sources	blender/scripts/startup/bl_operators/wm.py:2103
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:2105 self.is_overridable_library	because	reason:Operator and its subtypes define no RNA property is_overridable_library in the C sources	blender/scripts/startup/bl_operators/wm.py:2105
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:2157 self.eval_string	because	reason:Operator and its subtypes define no RNA property eval_string in the C sources	blender/scripts/startup/bl_operators/wm.py:2157
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:2160 rna_item.'["{:s}"]'.format(escape_identifier(self.property_name))	because	reason:the property name is computed at run time	blender/scripts/startup/bl_operators/wm.py:2160
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:3171 self.data_source	because	reason:Operator and its subtypes define no RNA property data_source in the C sources	blender/scripts/startup/bl_operators/wm.py:3171
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:3172 self.data_type	because	reason:Operator and its subtypes define no RNA property data_type in the C sources	blender/scripts/startup/bl_operators/wm.py:3172
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:3188 action.type	because	reason:Operator and its subtypes define no RNA property actions in the C sources	blender/scripts/startup/bl_operators/wm.py:3188
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:3196 action.set_method	because	reason:Operator and its subtypes define no RNA property actions in the C sources	blender/scripts/startup/bl_operators/wm.py:3196
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:3202 action.set_name	because	reason:Operator and its subtypes define no RNA property actions in the C sources	blender/scripts/startup/bl_operators/wm.py:3202
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:3209 action.strip_chars	because	reason:Operator and its subtypes define no RNA property actions in the C sources	blender/scripts/startup/bl_operators/wm.py:3209
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:3215 action.strip_part	because	reason:Operator and its subtypes define no RNA property actions in the C sources	blender/scripts/startup/bl_operators/wm.py:3215
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:3232 action.replace_src	because	reason:Operator and its subtypes define no RNA property actions in the C sources	blender/scripts/startup/bl_operators/wm.py:3232
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:3233 action.use_replace_regex_src	because	reason:Operator and its subtypes define no RNA property actions in the C sources	blender/scripts/startup/bl_operators/wm.py:3233
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:3258 action.replace_dst	because	reason:Operator and its subtypes define no RNA property actions in the C sources	blender/scripts/startup/bl_operators/wm.py:3258
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:3261 action.use_replace_regex_dst	because	reason:Operator and its subtypes define no RNA property actions in the C sources	blender/scripts/startup/bl_operators/wm.py:3261
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:3273 action.replace_match_case	because	reason:Operator and its subtypes define no RNA property actions in the C sources	blender/scripts/startup/bl_operators/wm.py:3273
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:3280 action.case_method	because	reason:Operator and its subtypes define no RNA property actions in the C sources	blender/scripts/startup/bl_operators/wm.py:3280
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:3284 action.op_remove	because	reason:Operator and its subtypes define no RNA property actions in the C sources	blender/scripts/startup/bl_operators/wm.py:3284
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:3285 action.op_add	because	reason:Operator and its subtypes define no RNA property actions in the C sources	blender/scripts/startup/bl_operators/wm.py:3285
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:3428 kc_prefs.select_mouse	because	reason:KeyConfigPreferences and its subtypes define no RNA property select_mouse in the C sources	blender/scripts/startup/bl_operators/wm.py:3428
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:3431 kc_prefs.spacebar_action	because	reason:KeyConfigPreferences and its subtypes define no RNA property spacebar_action in the C sources	blender/scripts/startup/bl_operators/wm.py:3431
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:3718 self.use_scripts	because	reason:Operator and its subtypes define no RNA property use_scripts in the C sources	blender/scripts/startup/bl_operators/wm.py:3718
+widget	unresolved:blender/scripts/startup/bl_operators/wm.py:3721 self.use_scripts	because	reason:Operator and its subtypes define no RNA property use_scripts in the C sources	blender/scripts/startup/bl_operators/wm.py:3721
+widget	unresolved:blender/scripts/startup/bl_ui/properties_data_armature.py:388 item.name	because	reason:Object and its subtypes define no RNA property selection_sets in the C sources	blender/scripts/startup/bl_ui/properties_data_armature.py:388
+widget	unresolved:blender/scripts/startup/bl_ui/properties_data_armature.py:389 item.is_selected	because	reason:Object and its subtypes define no RNA property selection_sets in the C sources	blender/scripts/startup/bl_ui/properties_data_armature.py:389
+widget	unresolved:blender/scripts/startup/bl_ui/properties_data_armature.py:91 bcoll.name	because	reason:the parameter bcoll of draw_item takes its type from callers that give none	blender/scripts/startup/bl_ui/properties_data_armature.py:91
+widget	unresolved:blender/scripts/startup/bl_ui/properties_data_armature.py:95 bcoll.is_local_override	because	reason:the parameter bcoll of draw_item takes its type from callers that give none	blender/scripts/startup/bl_ui/properties_data_armature.py:95
+widget	unresolved:blender/scripts/startup/bl_ui/properties_data_armature.py:97 bcoll.is_visible	because	reason:the parameter bcoll of draw_item takes its type from callers that give none	blender/scripts/startup/bl_ui/properties_data_armature.py:97
+widget	unresolved:blender/scripts/startup/bl_ui/properties_data_curves.py:144 attribute.name	because	reason:the parameter attribute of draw_item takes its type from callers that give none	blender/scripts/startup/bl_ui/properties_data_curves.py:144
+widget	unresolved:blender/scripts/startup/bl_ui/properties_data_grease_pencil.py:476 attribute.name	because	reason:the parameter attribute of draw_item takes its type from callers that give none	blender/scripts/startup/bl_ui/properties_data_grease_pencil.py:476
+widget	unresolved:blender/scripts/startup/bl_ui/properties_data_mesh.py:535 attribute.name	because	reason:the parameter attribute of draw_item takes its type from callers that give none	blender/scripts/startup/bl_ui/properties_data_mesh.py:535
+widget	unresolved:blender/scripts/startup/bl_ui/properties_data_mesh.py:658 attribute.name	because	reason:the parameter attribute of draw_item takes its type from callers that give none	blender/scripts/startup/bl_ui/properties_data_mesh.py:658
+widget	unresolved:blender/scripts/startup/bl_ui/properties_data_mesh.py:680 attribute.name	because	reason:the parameter attribute of draw_item takes its type from callers that give none	blender/scripts/startup/bl_ui/properties_data_mesh.py:680
+widget	unresolved:blender/scripts/startup/bl_ui/properties_data_pointcloud.py:112 attribute.name	because	reason:the parameter attribute of draw_item takes its type from callers that give none	blender/scripts/startup/bl_ui/properties_data_pointcloud.py:112
+widget	unresolved:blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:333 gpl.color	because	reason:GreasePencilLayer and its subtypes define no RNA property color in the C sources	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:333
+widget	unresolved:blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:334 gpl.info	because	reason:GreasePencilLayer and its subtypes define no RNA property info in the C sources	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:334
+widget	unresolved:blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:338 gpl.show_in_front	because	reason:GreasePencilLayer and its subtypes define no RNA property show_in_front in the C sources	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:338
+widget	unresolved:blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:340 gpl.annotation_hide	because	reason:GreasePencilLayer and its subtypes define no RNA property annotation_hide in the C sources	blender/scripts/startup/bl_ui/properties_grease_pencil_common.py:340
+widget	unresolved:blender/scripts/startup/bl_ui/properties_paint_common.py:615 settings.show_jitter_curve	because	reason:CurvesSculpt and its subtypes define no RNA property show_jitter_curve in the C sources	blender/scripts/startup/bl_ui/properties_paint_common.py:615
+widget	unresolved:blender/scripts/startup/bl_ui/properties_particle.py:142 md.show_viewport	because	reason:the parameter ob of find_modifier takes its type from callers that give none	blender/scripts/startup/bl_ui/properties_particle.py:142
+widget	unresolved:blender/scripts/startup/bl_ui/properties_particle.py:148 md.show_render	because	reason:the parameter ob of find_modifier takes its type from callers that give none	blender/scripts/startup/bl_ui/properties_particle.py:148
+widget	unresolved:blender/scripts/startup/bl_ui/properties_texture.py:42 tex.name	because	reason:an item of something that is not an RNA collection	blender/scripts/startup/bl_ui/properties_texture.py:42
+widget	unresolved:blender/scripts/startup/bl_ui/space_clip.py:1334 sc.show_region_toolbar	because	reason:Space and its subtypes define no RNA property show_region_toolbar in the C sources	blender/scripts/startup/bl_ui/space_clip.py:1334
+widget	unresolved:blender/scripts/startup/bl_ui/space_clip.py:1335 sc.show_region_ui	because	reason:Space and its subtypes define no RNA property show_region_ui in the C sources	blender/scripts/startup/bl_ui/space_clip.py:1335
+widget	unresolved:blender/scripts/startup/bl_ui/space_clip.py:1336 sc.show_region_hud	because	reason:Space and its subtypes define no RNA property show_region_hud in the C sources	blender/scripts/startup/bl_ui/space_clip.py:1336
+widget	unresolved:blender/scripts/startup/bl_ui/space_dopesheet.py:440 st.show_region_ui	because	reason:Space and its subtypes define no RNA property show_region_ui in the C sources	blender/scripts/startup/bl_ui/space_dopesheet.py:440
+widget	unresolved:blender/scripts/startup/bl_ui/space_dopesheet.py:441 st.show_region_hud	because	reason:Space and its subtypes define no RNA property show_region_hud in the C sources	blender/scripts/startup/bl_ui/space_dopesheet.py:441
+widget	unresolved:blender/scripts/startup/bl_ui/space_dopesheet.py:442 st.show_region_channels	because	reason:Space and its subtypes define no RNA property show_region_channels in the C sources	blender/scripts/startup/bl_ui/space_dopesheet.py:442
+widget	unresolved:blender/scripts/startup/bl_ui/space_dopesheet.py:443 st.show_region_footer	because	reason:Space and its subtypes define no RNA property show_region_footer in the C sources	blender/scripts/startup/bl_ui/space_dopesheet.py:443
+widget	unresolved:blender/scripts/startup/bl_ui/space_filebrowser.py:507 st.show_region_toolbar	because	reason:Space and its subtypes define no RNA property show_region_toolbar in the C sources	blender/scripts/startup/bl_ui/space_filebrowser.py:507
+widget	unresolved:blender/scripts/startup/bl_ui/space_filebrowser.py:508 st.show_region_ui	because	reason:Space and its subtypes define no RNA property show_region_ui in the C sources	blender/scripts/startup/bl_ui/space_filebrowser.py:508
+widget	unresolved:blender/scripts/startup/bl_ui/space_filebrowser.py:646 filter_id.identifier	because	reason:the property name is computed at run time	blender/scripts/startup/bl_ui/space_filebrowser.py:646
+widget	unresolved:blender/scripts/startup/bl_ui/space_filebrowser.py:683 st.show_region_toolbar	because	reason:Space and its subtypes define no RNA property show_region_toolbar in the C sources	blender/scripts/startup/bl_ui/space_filebrowser.py:683
+widget	unresolved:blender/scripts/startup/bl_ui/space_filebrowser.py:684 st.show_region_tool_props	because	reason:Space and its subtypes define no RNA property show_region_tool_props in the C sources	blender/scripts/startup/bl_ui/space_filebrowser.py:684
+widget	unresolved:blender/scripts/startup/bl_ui/space_filebrowser.py:807 wm.asset_path_dummy	because	reason:WindowManager and its subtypes define no RNA property asset_path_dummy in the C sources	blender/scripts/startup/bl_ui/space_filebrowser.py:807
+widget	unresolved:blender/scripts/startup/bl_ui/space_graph.py:215 st.show_region_ui	because	reason:Space and its subtypes define no RNA property show_region_ui in the C sources	blender/scripts/startup/bl_ui/space_graph.py:215
+widget	unresolved:blender/scripts/startup/bl_ui/space_graph.py:216 st.show_region_hud	because	reason:Space and its subtypes define no RNA property show_region_hud in the C sources	blender/scripts/startup/bl_ui/space_graph.py:216
+widget	unresolved:blender/scripts/startup/bl_ui/space_graph.py:217 st.show_region_channels	because	reason:Space and its subtypes define no RNA property show_region_channels in the C sources	blender/scripts/startup/bl_ui/space_graph.py:217
+widget	unresolved:blender/scripts/startup/bl_ui/space_graph.py:219 st.show_region_footer	because	reason:Space and its subtypes define no RNA property show_region_footer in the C sources	blender/scripts/startup/bl_ui/space_graph.py:219
+widget	unresolved:blender/scripts/startup/bl_ui/space_image.py:78 sima.show_region_toolbar	because	reason:Space and its subtypes define no RNA property show_region_toolbar in the C sources	blender/scripts/startup/bl_ui/space_image.py:78
+widget	unresolved:blender/scripts/startup/bl_ui/space_image.py:79 sima.show_region_ui	because	reason:Space and its subtypes define no RNA property show_region_ui in the C sources	blender/scripts/startup/bl_ui/space_image.py:79
+widget	unresolved:blender/scripts/startup/bl_ui/space_image.py:80 sima.show_region_tool_header	because	reason:Space and its subtypes define no RNA property show_region_tool_header in the C sources	blender/scripts/startup/bl_ui/space_image.py:80
+widget	unresolved:blender/scripts/startup/bl_ui/space_image.py:82 sima.show_region_hud	because	reason:Space and its subtypes define no RNA property show_region_hud in the C sources	blender/scripts/startup/bl_ui/space_image.py:82
+widget	unresolved:blender/scripts/startup/bl_ui/space_nla.py:124 st.show_region_ui	because	reason:Space and its subtypes define no RNA property show_region_ui in the C sources	blender/scripts/startup/bl_ui/space_nla.py:124
+widget	unresolved:blender/scripts/startup/bl_ui/space_nla.py:125 st.show_region_hud	because	reason:Space and its subtypes define no RNA property show_region_hud in the C sources	blender/scripts/startup/bl_ui/space_nla.py:125
+widget	unresolved:blender/scripts/startup/bl_ui/space_nla.py:126 st.show_region_channels	because	reason:Space and its subtypes define no RNA property show_region_channels in the C sources	blender/scripts/startup/bl_ui/space_nla.py:126
+widget	unresolved:blender/scripts/startup/bl_ui/space_nla.py:127 st.show_region_footer	because	reason:Space and its subtypes define no RNA property show_region_footer in the C sources	blender/scripts/startup/bl_ui/space_nla.py:127
+widget	unresolved:blender/scripts/startup/bl_ui/space_node.py:367 snode.show_region_toolbar	because	reason:Space and its subtypes define no RNA property show_region_toolbar in the C sources	blender/scripts/startup/bl_ui/space_node.py:367
+widget	unresolved:blender/scripts/startup/bl_ui/space_node.py:368 snode.show_region_ui	because	reason:Space and its subtypes define no RNA property show_region_ui in the C sources	blender/scripts/startup/bl_ui/space_node.py:368
+widget	unresolved:blender/scripts/startup/bl_ui/space_sequencer.py:428 st.show_region_toolbar	because	reason:Space and its subtypes define no RNA property show_region_toolbar in the C sources	blender/scripts/startup/bl_ui/space_sequencer.py:428
+widget	unresolved:blender/scripts/startup/bl_ui/space_sequencer.py:429 st.show_region_ui	because	reason:Space and its subtypes define no RNA property show_region_ui in the C sources	blender/scripts/startup/bl_ui/space_sequencer.py:429
+widget	unresolved:blender/scripts/startup/bl_ui/space_sequencer.py:430 st.show_region_tool_header	because	reason:Space and its subtypes define no RNA property show_region_tool_header in the C sources	blender/scripts/startup/bl_ui/space_sequencer.py:430
+widget	unresolved:blender/scripts/startup/bl_ui/space_sequencer.py:433 st.show_region_hud	because	reason:Space and its subtypes define no RNA property show_region_hud in the C sources	blender/scripts/startup/bl_ui/space_sequencer.py:433
+widget	unresolved:blender/scripts/startup/bl_ui/space_sequencer.py:435 st.show_region_channels	because	reason:Space and its subtypes define no RNA property show_region_channels in the C sources	blender/scripts/startup/bl_ui/space_sequencer.py:435
+widget	unresolved:blender/scripts/startup/bl_ui/space_sequencer.py:436 st.show_region_footer	because	reason:Space and its subtypes define no RNA property show_region_footer in the C sources	blender/scripts/startup/bl_ui/space_sequencer.py:436
+widget	unresolved:blender/scripts/startup/bl_ui/space_spreadsheet.py:67 sspreadsheet.show_region_toolbar	because	reason:Space and its subtypes define no RNA property show_region_toolbar in the C sources	blender/scripts/startup/bl_ui/space_spreadsheet.py:67
+widget	unresolved:blender/scripts/startup/bl_ui/space_spreadsheet.py:68 sspreadsheet.show_region_ui	because	reason:Space and its subtypes define no RNA property show_region_ui in the C sources	blender/scripts/startup/bl_ui/space_spreadsheet.py:68
+widget	unresolved:blender/scripts/startup/bl_ui/space_text.py:214 st.show_region_ui	because	reason:Space and its subtypes define no RNA property show_region_ui in the C sources	blender/scripts/startup/bl_ui/space_text.py:214
+widget	unresolved:blender/scripts/startup/bl_ui/space_time.py:146 st.show_region_hud	because	reason:Space and its subtypes define no RNA property show_region_hud in the C sources	blender/scripts/startup/bl_ui/space_time.py:146
+widget	unresolved:blender/scripts/startup/bl_ui/space_time.py:147 st.show_region_channels	because	reason:Space and its subtypes define no RNA property show_region_channels in the C sources	blender/scripts/startup/bl_ui/space_time.py:147
+widget	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:106 props.axis_type	because	reason:the RNA function gizmo_group_properties is not typed by the index	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:106
+widget	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:1551 props.use_smooth_stroke	because	reason:the parameter props of draw_lasso_stroke_settings takes its type from callers that give none	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:1551
+widget	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:1557 props.smooth_stroke_radius	because	reason:the parameter props of draw_lasso_stroke_settings takes its type from callers that give none	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:1557
+widget	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:1558 props.smooth_stroke_factor	because	reason:the parameter props of draw_lasso_stroke_settings takes its type from callers that give none	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:1558
+widget	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:236 props.arrowstyle_start	because	reason:the RNA function operator_properties is not typed by the index	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:236
+widget	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:238 props.arrowstyle_end	because	reason:the RNA function operator_properties is not typed by the index	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:238
+widget	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:241 props.arrowstyle_start	because	reason:the RNA function operator_properties is not typed by the index	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:241
+widget	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:242 props.arrowstyle_end	because	reason:the RNA function operator_properties is not typed by the index	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:242
+widget	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:247 props.use_stabilizer	because	reason:the RNA function operator_properties is not typed by the index	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:247
+widget	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:250 props.stabilizer_radius	because	reason:the RNA function operator_properties is not typed by the index	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:250
+widget	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:251 props.stabilizer_factor	because	reason:the RNA function operator_properties is not typed by the index	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:251
+widget	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:253 props.use_stabilizer	because	reason:the RNA function operator_properties is not typed by the index	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:253
+widget	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:256 props.stabilizer_radius	because	reason:the RNA function operator_properties is not typed by the index	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:256
+widget	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:257 props.stabilizer_factor	because	reason:the RNA function operator_properties is not typed by the index	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:257
+widget	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:556 tool_settings.plane_depth	because	reason:the parameter tool_settings of draw_settings_interactive_add takes its type from callers that give none	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:556
+widget	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:558 tool_settings.plane_orientation	because	reason:the parameter tool_settings of draw_settings_interactive_add takes its type from callers that give none	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:558
+widget	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:560 tool_settings.snap_elements_tool	because	reason:the parameter tool_settings of draw_settings_interactive_add takes its type from callers that give none	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:560
+widget	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:572 tool_settings.plane_axis	because	reason:the parameter tool_settings of draw_settings_interactive_add takes its type from callers that give none	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:572
+widget	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:573 tool_settings.plane_axis_auto	because	reason:the parameter tool_settings of draw_settings_interactive_add takes its type from callers that give none	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:573
+widget	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:576 props.plane_origin_base	because	reason:the RNA function operator_properties is not typed by the index	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:576
+widget	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:577 props.plane_aspect_base	because	reason:the RNA function operator_properties is not typed by the index	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:577
+widget	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:579 props.plane_origin_depth	because	reason:the RNA function operator_properties is not typed by the index	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:579
+widget	unresolved:blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:580 props.plane_aspect_depth	because	reason:the RNA function operator_properties is not typed by the index	blender/scripts/startup/bl_ui/space_toolsystem_toolbar.py:580
+widget	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:108 view.show_region_ui	because	reason:Space and its subtypes define no RNA property show_region_ui in the C sources	blender/scripts/startup/bl_ui/space_userpref.py:108
+widget	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:1120 widget_style.text	because	reason:getattr with a computed name	blender/scripts/startup/bl_ui/space_userpref.py:1120
+widget	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:1121 widget_style.text_sel	because	reason:getattr with a computed name	blender/scripts/startup/bl_ui/space_userpref.py:1121
+widget	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:1122 widget_style.item	because	reason:getattr with a computed name	blender/scripts/startup/bl_ui/space_userpref.py:1122
+widget	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:1125 widget_style.inner	because	reason:getattr with a computed name	blender/scripts/startup/bl_ui/space_userpref.py:1125
+widget	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:1126 widget_style.inner_sel	because	reason:getattr with a computed name	blender/scripts/startup/bl_ui/space_userpref.py:1126
+widget	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:1129 widget_style.outline	because	reason:getattr with a computed name	blender/scripts/startup/bl_ui/space_userpref.py:1129
+widget	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:1130 widget_style.outline_sel	because	reason:getattr with a computed name	blender/scripts/startup/bl_ui/space_userpref.py:1130
+widget	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:1134 widget_style.roundness	because	reason:getattr with a computed name	blender/scripts/startup/bl_ui/space_userpref.py:1134
+widget	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:1151 widget_style.shadetop	because	reason:getattr with a computed name	blender/scripts/startup/bl_ui/space_userpref.py:1151
+widget	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:1152 widget_style.shadedown	because	reason:getattr with a computed name	blender/scripts/startup/bl_ui/space_userpref.py:1152
+widget	unresolved:blender/scripts/startup/bl_ui/space_userpref.py:1159 widget_style.show_shaded	because	reason:getattr with a computed name	blender/scripts/startup/bl_ui/space_userpref.py:1159
+widget	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:1251 '{:s}.reveal'.format(self._operator_name)	because	reason:the operator name is computed at run time	blender/scripts/startup/bl_ui/space_view3d.py:1251
+widget	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:1252 '{:s}.hide'.format(self._operator_name)	because	reason:the operator name is computed at run time	blender/scripts/startup/bl_ui/space_view3d.py:1252
+widget	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:1253 '{:s}.hide'.format(self._operator_name)	because	reason:the operator name is computed at run time	blender/scripts/startup/bl_ui/space_view3d.py:1253
+widget	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:1460 view.show_region_toolbar	because	reason:Space and its subtypes define no RNA property show_region_toolbar in the C sources	blender/scripts/startup/bl_ui/space_view3d.py:1460
+widget	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:1461 view.show_region_ui	because	reason:Space and its subtypes define no RNA property show_region_ui in the C sources	blender/scripts/startup/bl_ui/space_view3d.py:1461
+widget	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:1462 view.show_region_tool_header	because	reason:Space and its subtypes define no RNA property show_region_tool_header in the C sources	blender/scripts/startup/bl_ui/space_view3d.py:1462
+widget	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:1464 view.show_region_hud	because	reason:Space and its subtypes define no RNA property show_region_hud in the C sources	blender/scripts/startup/bl_ui/space_view3d.py:1464
+widget	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:6261 settings.use_automasking_topology	because	reason:MeshAutomaskingSettings and its subtypes define no RNA property use_automasking_topology in the C sources	blender/scripts/startup/bl_ui/space_view3d.py:6261
+widget	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:6262 settings.use_automasking_face_sets	because	reason:MeshAutomaskingSettings and its subtypes define no RNA property use_automasking_face_sets in the C sources	blender/scripts/startup/bl_ui/space_view3d.py:6262
+widget	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:6263 settings.use_automasking_boundary_edges	because	reason:MeshAutomaskingSettings and its subtypes define no RNA property use_automasking_boundary_edges in the C sources	blender/scripts/startup/bl_ui/space_view3d.py:6263
+widget	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:6264 settings.use_automasking_boundary_face_sets	because	reason:MeshAutomaskingSettings and its subtypes define no RNA property use_automasking_boundary_face_sets in the C sources	blender/scripts/startup/bl_ui/space_view3d.py:6264
+widget	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:6265 settings.use_automasking_cavity	because	reason:MeshAutomaskingSettings and its subtypes define no RNA property use_automasking_cavity in the C sources	blender/scripts/startup/bl_ui/space_view3d.py:6265
+widget	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:6266 settings.use_automasking_cavity_inverted	because	reason:MeshAutomaskingSettings and its subtypes define no RNA property use_automasking_cavity_inverted in the C sources	blender/scripts/startup/bl_ui/space_view3d.py:6266
+widget	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:6267 settings.use_automasking_start_normal	because	reason:MeshAutomaskingSettings and its subtypes define no RNA property use_automasking_start_normal in the C sources	blender/scripts/startup/bl_ui/space_view3d.py:6267
+widget	unresolved:blender/scripts/startup/bl_ui/space_view3d.py:6268 settings.use_automasking_view_normal	because	reason:MeshAutomaskingSettings and its subtypes define no RNA property use_automasking_view_normal in the C sources	blender/scripts/startup/bl_ui/space_view3d.py:6268

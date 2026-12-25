@@ -1,0 +1,59 @@
+form	split
+panel	file_paths.data	Data
+node	body	0		row
+node	body	1		text	file_paths.fonts	Fonts
+node	body	1		operator	file_paths.choose.file_paths.fonts	Choose…
+node	body	0		row
+node	body	1		text	file_paths.textures	Textures
+node	body	1		operator	file_paths.choose.file_paths.textures	Choose…
+node	body	0		arriving	Sounds	#157
+node	body	0		row
+node	body	1		text	file_paths.temporary_files	Temporary Files
+node	body	1		operator	file_paths.choose.file_paths.temporary_files	Choose…
+panel	file_paths.render	Render			file_paths.data
+node	body	0		arriving	Texture Cache	L12 (#43)
+node	body	0		row
+node	body	1		text	file_paths.render_output	Render Output
+node	body	1		operator	file_paths.choose.file_paths.render_output	Choose…
+node	body	0		row
+node	body	1		text	file_paths.render_cache	Render Cache
+node	body	1		operator	file_paths.choose.file_paths.render_cache	Choose…
+panel	file_paths.script_directories	Script Directories
+node	body	0	!list:file_paths.script_directories	operator	file_paths.script_directory_add	Add	ADD
+node	body	0	list:file_paths.script_directories	boxed
+node	body	1		split	0.35
+node	body	2		column
+node	body	3		row
+node	body	4		label	Name
+node	body	3		each	file_paths.script_directories
+node	body	4	entry.label	text	file_paths.script_directory_name.{id}	
+node	body	4	!entry.label	row
+node	body	5		text	file_paths.script_directory_name.{id}	
+node	body	5		label_icon		ERROR
+node	body	2		column
+node	body	3		row
+node	body	4		label	Path
+node	body	4		operator	file_paths.script_directory_add		ADD
+node	body	3		each	file_paths.script_directories
+node	body	4		row
+node	body	5	entry.detail	text	file_paths.script_directory_path.{id}	
+node	body	5	!entry.detail	row
+node	body	6		text	file_paths.script_directory_path.{id}	
+node	body	6		label_icon		ERROR
+node	body	5		operator	file_paths.script_directory_remove.{id}		X
+panel	file_paths.applications	Applications
+node	body	0		row
+node	body	1		text	file_paths.image_editor	Image Editor
+node	body	1		operator	file_paths.choose.file_paths.image_editor	Choose…
+node	body	0		listed	file_paths.animation_player_preset	Animation Player
+node	body	0	file_paths.shows_custom_animation_player	row
+node	body	1		text	file_paths.animation_player	Animation Player
+node	body	1		operator	file_paths.choose.file_paths.animation_player	Choose…
+panel	USERPREF_PT_file_paths_asset_libraries	Asset Libraries
+node	body	0		arriving	Asset Libraries	L10 (#156)
+node	body	0		arriving	Add Asset Library	L10 (#156)
+node	body	0		arriving	Remove Asset Library	L10 (#156)
+node	body	0		arriving	Include Online Essentials	L10 (#156)
+node	body	0		arriving	Path	L10 (#156)
+node	body	0		arriving	Import Method	L10 (#156)
+node	body	0		arriving	Relative Path	L10 (#156)

@@ -1,0 +1,3 @@
+mod motion_blocks_tests;
+mod panels_and_presets_tests;
+mod workflows_and_adaptive_tests;

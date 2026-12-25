@@ -1,0 +1,7 @@
+layer	from	edge	to	where
+property	property:PackedFile.data	gets	function:rna_PackedImage_data_get	blender/source/blender/makesrna/intern/rna_packedfile.cc:69
+property	property:PackedFile.data	sets	function:rna_PackedImage_data_len	blender/source/blender/makesrna/intern/rna_packedfile.cc:69
+property	property:PackedFile.data	stores-in	dna:PackedFile.data	blender/source/blender/makesrna/intern/rna_packedfile.cc:68
+property	property:PackedFile.size	stores-in	dna:PackedFile.size	blender/source/blender/makesrna/intern/rna_packedfile.cc:64
+property	struct:PackedFile	has-property	property:PackedFile.data	blender/source/blender/makesrna/intern/rna_packedfile.cc:68
+property	struct:PackedFile	has-property	property:PackedFile.size	blender/source/blender/makesrna/intern/rna_packedfile.cc:64

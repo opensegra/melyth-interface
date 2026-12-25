@@ -1,0 +1,51 @@
+form	split
+panel	usd_import.general	General	
+node	body	0		text	prim_path_mask	Path Mask
+node	body	0		headed	Include
+node	body	1		toggle	import_visible_only	Visible Primitives Only
+node	body	1		toggle	import_defined_only	Defined Primitives Only
+node	body	1		toggle	set_frame_range	Set Frame Range
+node	body	1		toggle	create_collection	Create Collection
+node	body	1		toggle	relative_path	Relative Path
+node	body	1		toggle	apply_unit_conversion_scale	Apply Unit Conversion Scale
+node	body	0		real	scale	Scale	0.0001	1000	0.1	3
+node	body	0		real	light_intensity_scale	Light Intensity Scale	0.0001	10000	0.1	3
+node	body	0		options_choice	property_import_mode	Custom Properties	property_import_mode
+panel	usd_import.object_types	Object Types	
+node	body	0		toggle	import_cameras	Cameras
+node	body	0		toggle	import_curves	Curves
+node	body	0		toggle	import_lights	Lights
+node	body	0		toggle	create_world_material	World Dome Light
+node	body	0		toggle	import_materials	Materials
+node	body	0		toggle	import_meshes	Meshes
+node	body	0		arriving_toggle	import_volumes	Volumes	#155
+node	body	0		toggle	import_points	Point Clouds
+node	body	0		toggle	import_shapes	USD Shapes
+node	body	0		headed	Display Purpose
+node	body	1		toggle	import_render	Render
+node	body	1		toggle	import_proxy	Proxy
+node	body	1		toggle	import_guide	Guide
+node	body	0		options_choice	mtl_purpose	Material Purpose	mtl_purpose
+panel	usd_import.geometry	Geometry	closed
+node	body	0		toggle	read_mesh_uvs	UV Coordinates
+node	body	0		toggle	read_mesh_colors	Color Attributes
+node	body	0		toggle	read_mesh_attributes	Mesh Attributes
+node	body	0		toggle	import_subdivision	Subdivision
+node	body	0		toggle	validate_meshes	Validate Meshes
+node	body	0		toggle	merge_parent_xform	Merge parent Xform
+panel	usd_import.rigging	Rigging	closed
+node	body	0		toggle	import_blendshapes	Shape Keys
+node	body	0		toggle	import_skeletons	Armatures
+panel	usd_import.materials	Materials	closed
+node	body	0		toggle	import_all_materials	Import All Materials
+node	body	0		toggle	import_usd_preview	Import USD Preview
+node	body	0		toggle	set_material_blend	Set Material Blend
+node	body	0		options_choice	mtl_name_collision_mode	Material Name Collision	mtl_name_collision_mode
+panel	usd_import.textures	Textures	closed
+node	body	0		enabled	import_materials
+node	body	1		options_choice	import_textures_mode	Import Textures	import_textures_mode
+node	body	0		enabled	import_materials && import_textures_mode && import_textures_mode == "IMPORT_COPY"
+node	body	1		text	import_textures_dir	Textures Directory
+node	body	1		options_choice	tex_name_collision_mode	File Name Collision	tex_name_collision_mode
+panel	usd_import.instancing	Particles and Instancing	closed
+node	body	0		toggle	support_scene_instancing	Scene Instancing

@@ -1,0 +1,34 @@
+form	stacked
+panel	check_views		headless
+node	body	0		label	Check Views
+node	body	0		label	{text:check.summary}
+node	body	0		spaced_row
+node	body	1		each	check.legend
+node	body	2	entry.picture	spaced_row
+node	body	3		picture	{picture}	12	12
+node	body	3		label	{label}
+node	body	2	!entry.picture	label	{label}
+node	body	0		separator
+node	body	0		grid	3
+node	body	1		each	check.views
+node	body	2		boxed
+node	body	3		column
+node	body	4	text:check.card_width.{id}	picture	{picture}	{text:check.card_width.{id}}	{text:check.card_height.{id}}
+node	body	4		spaced_row
+node	body	5		label	{label}
+node	body	5		label	{detail}
+node	body	5	text:check.score.{id} && text:check.score_picture_id.{id}	picture	{text:check.score_picture_id.{id}}	12	12
+node	body	5	text:check.score.{id}	label	{text:check.score.{id}}
+node	body	4		each	check.lines.{id}
+node	body	5	entry.picture	spaced_row
+node	body	6		picture	{picture}	12	12
+node	body	6		label	{label}
+node	body	5	!entry.picture	label	{label}
+node	body	0		separator
+node	body	0		row
+node	body	1		enabled	!check.running
+node	body	2		operator	check.again	Check Again
+node	body	1	check.running	slider	check.progress		0	1	2
+node	body	1	check.running	operator	check.stop	Stop
+node	body	1		label
+node	body	1		operator	check.done	Done

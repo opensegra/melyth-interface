@@ -1,0 +1,2 @@
+widget	part	region	control	intent	component	reads	builder	state
+widget:scripting/3/info.header.editor_type	info	Window	info.header.editor_type	"intent:Control/""info.header.editor_type"""	MenuButton		crates/interface/src/tree_builders/info_builder.rs	unmapped

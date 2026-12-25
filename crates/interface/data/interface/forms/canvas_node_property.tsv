@@ -1,0 +1,3 @@
+panel	canvas.node_property
+node	body	0		inactive_when	text:inactive
+node	body	1		bound_property	{text:path}	{text:label}	{text:path}

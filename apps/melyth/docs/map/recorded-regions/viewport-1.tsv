@@ -1,0 +1,122 @@
+editor	region	panel	label	state	path
+viewport	sidebar.item	VIEW3D_PT_context_properties	Properties	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+viewport	sidebar.item	VIEW3D_PT_active_spline	Active Spline	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+viewport	sidebar.item	VIEW3D_PT_curves	Curve Data	unbuilt	
+viewport	sidebar.tool	VIEW3D_PT_active_tool	Active Tool	hand	crates/interface/src/viewport_chrome/sidebar_panels.rs
+viewport	sidebar.tool	VIEW3D_PT_tools_object_options	Options	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+viewport	sidebar.tool	VIEW3D_PT_tools_object_options_transform	Transform	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+viewport	sidebar.tool	WORKSPACE_PT_main	Workspace	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+viewport	sidebar.tool	WORKSPACE_PT_addons	Filter Add-ons	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+viewport	sidebar.tool	WORKSPACE_PT_custom_props	Custom Properties	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+viewport	sidebar.tool	VIEW3D_PT_curves_sculpt_symmetry	Symmetry	unbuilt	
+viewport	sidebar.tool	VIEW3D_PT_tools_brush_falloff_frontface	Front-Face Falloff	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+viewport	sidebar.tool	VIEW3D_PT_tools_particlemode	Particle Tool	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+viewport	sidebar.tool	VIEW3D_PT_tools_particlemode_options	Options	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+viewport	sidebar.tool	VIEW3D_PT_tools_particlemode_options_shapecut	Cut Particles to Shape	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+viewport	sidebar.tool	VIEW3D_PT_tools_particlemode_options_display	Viewport Display	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+viewport	sidebar.view	VIEW3D_PT_view3d_properties	View	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+viewport	sidebar.view	VIEW3D_PT_view3d_lock	View Lock	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+viewport	sidebar.view	VIEW3D_PT_view3d_cursor	3D Cursor	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+viewport	sidebar.view	VIEW3D_PT_collections	Collections	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+viewport	sidebar.view	VIEW3D_PT_grease_pencil	Annotations	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+viewport	sidebar.view	VIEW3D_PT_annotation_onion	Onion Skin	unbuilt	
+viewport	sidebar.view	VIEW3D_PT_view3d_stereo	Stereoscopy	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+viewport	sidebar.animation	VIEW3D_PT_copy_global_transform	Global Transform	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+viewport	sidebar.animation	VIEW3D_PT_copy_global_transform_mirror	Mirror	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+viewport	sidebar.animation	VIEW3D_PT_copy_global_transform_relative	Relative	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+viewport	sidebar.animation	VIEW3D_PT_copy_global_transform_fix_to_camera	Fix to Camera	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+viewport	header.visibility	VIEW3D_PT_object_type_visibility	Selectability & Visibility	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.gizmos	VIEW3D_PT_gizmo_display	Gizmos	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.overlays	VIEW3D_PT_overlay	Overlays	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.overlays	VIEW3D_PT_overlay_guides	Guides	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.overlays	VIEW3D_PT_overlay_text	Text	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.overlays	VIEW3D_PT_overlay_object	Objects	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.overlays	VIEW3D_PT_overlay_geometry	Geometry	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.overlays	VIEW3D_PT_overlay_viewer_node	Viewer Node	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.overlays	VIEW3D_PT_overlay_motion_tracking	Motion Tracking	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.overlays	VIEW3D_PT_viewport_debug	Viewport Debug	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.overlays	VIEW3D_PT_overlay_edit_curve	Curve Edit Mode	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.overlays	VIEW3D_PT_overlay_edit_curves	Curves Edit Mode	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.overlays	VIEW3D_PT_overlay_sculpt	Sculpt	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.overlays	VIEW3D_PT_overlay_sculpt_curves	Sculpt	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.overlays	VIEW3D_PT_overlay_bones	Bones	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.overlays	VIEW3D_PT_overlay_texture_paint	Texture Paint	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.overlays	VIEW3D_PT_overlay_vertex_paint	Vertex Paint	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.overlays	VIEW3D_PT_overlay_weight_paint	Weight Paint	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.overlays	VIEW3D_PT_overlay_grease_pencil_options	Grease Pencil Options	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.overlays	VIEW3D_PT_overlay_grease_pencil_canvas_options	Canvas	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.edit_mesh_overlays	VIEW3D_PT_overlay_edit_mesh	Mesh Edit Mode	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.edit_mesh_overlays	VIEW3D_PT_overlay_edit_mesh_shading	Shading	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.edit_mesh_overlays	VIEW3D_PT_overlay_edit_mesh_measurement	Measurement	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.edit_mesh_overlays	VIEW3D_PT_overlay_edit_mesh_normals	Normals	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.edit_mesh_overlays	VIEW3D_PT_overlay_edit_mesh_freestyle	Freestyle	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.shading	VIEW3D_PT_shading	Shading	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.shading	VIEW3D_PT_shading_lighting	Lighting	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.shading	VIEW3D_PT_shading_color	Color	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.shading	VIEW3D_PT_shading_options	Options	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.shading	VIEW3D_PT_shading_cavity	Cavity	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.shading	VIEW3D_PT_shading_render_pass	Render Pass	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.shading	CYCLES_VIEW3D_PT_shading_lighting	Lighting	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.shading	CYCLES_VIEW3D_PT_shading_render_pass	Render Pass	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.shading	CYCLES_VIEW3D_PT_shading_debug	Debug	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.shading	VIEW3D_PT_shading_compositor	Compositor	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.shading	VIEW3D_PT_shading_options_shadow	Shadow Settings	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.shading	VIEW3D_PT_shading_options_ssao	SSAO Settings	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.snapping	VIEW3D_PT_snapping	Snapping	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.snapping	VIEW3D_PT_sculpt_snapping	Snapping	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.proportional	VIEW3D_PT_proportional_edit	Proportional Editing	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.orientations	VIEW3D_PT_transform_orientations	Transform Orientations	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.sculpt_automasking	VIEW3D_PT_sculpt_automasking	Auto-Masking	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.mask	VIEW3D_PT_mask	Masking	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.mask	VIEW3D_PT_stencil_projectpaint	Stencil Mask	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.mask	VIEW3D_PT_tools_imagepaint_options_cavity	Cavity Mask	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.slots.color_attributes	VIEW3D_PT_slots_color_attributes	Color Attributes	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.slots.paint_canvas	VIEW3D_PT_slots_paint_canvas	Canvas	table	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.slots.projectpaint	VIEW3D_PT_slots_projectpaint	Texture Slots	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.slots.vertex_groups	VIEW3D_PT_slots_vertex_groups	Vertex Groups	data	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.weight_gradient	VIEW3D_PT_tools_weight_gradient	Falloff	table	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.annotation_layers	TOPBAR_PT_annotation_layers	Layers	table	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.grease_pencil.guide	VIEW3D_PT_grease_pencil_guide	Guides	table	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.grease_pencil.lock	VIEW3D_PT_grease_pencil_lock	Drawing Plane	table	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.grease_pencil.multi_frame	VIEW3D_PT_grease_pencil_multi_frame	Multi Frame	table	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.grease_pencil.origin	VIEW3D_PT_grease_pencil_origin	Stroke Placement	table	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.grease_pencil.sculpt_automasking	VIEW3D_PT_grease_pencil_sculpt_automasking	Auto-Masking	table	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.grease_pencil.primitive	TOPBAR_PT_gpencil_primitive	Primitives	table	crates/interface/data/interface/panels/panels_header.tsv
+viewport	context.sculpt	VIEW3D_PT_sculpt_context_menu	Sculpt	unbuilt	
+viewport	context.vertex_paint	VIEW3D_PT_paint_vertex_context_menu	Vertex Paint	unbuilt	
+viewport	context.weight_paint	VIEW3D_PT_paint_weight_context_menu	Weights	unbuilt	
+viewport	context.texture_paint	VIEW3D_PT_paint_texture_context_menu	Texture Paint	unbuilt	
+viewport	context.curves_sculpt	VIEW3D_PT_curves_sculpt_add_shape	Curves Sculpt Add Curve Options	unbuilt	
+viewport	context.curves_sculpt	VIEW3D_PT_curves_sculpt_grow_shrink_scaling	Curves Grow/Shrink Scaling	unbuilt	
+viewport	context.curves_sculpt	VIEW3D_PT_curves_sculpt_parameter_falloff	Curves Sculpt Parameter Falloff	unbuilt	
+viewport	context.grease_pencil_draw	VIEW3D_PT_greasepencil_draw_context_menu	Draw	unbuilt	
+viewport	context.grease_pencil_vertex_paint	VIEW3D_PT_greasepencil_vertex_paint_context_menu	Vertex Paint	unbuilt	
+viewport	context.grease_pencil_sculpt	VIEW3D_PT_greasepencil_sculpt_context_menu	Sculpt	unbuilt	
+viewport	context.grease_pencil_weight	VIEW3D_PT_greasepencil_weight_context_menu	Weight Paint	unbuilt	
+viewport	topbar.sculpt_symmetry	VIEW3D_PT_sculpt_symmetry_for_topbar	Symmetry	unbuilt	
+viewport	topbar.curves_sculpt_symmetry	VIEW3D_PT_curves_sculpt_symmetry_for_topbar	Symmetry	unbuilt	
+viewport	topbar.vertexpaint_symmetry	VIEW3D_PT_tools_vertexpaint_symmetry_for_topbar	Symmetry	unbuilt	
+viewport	topbar.weightpaint_symmetry	VIEW3D_PT_tools_weightpaint_symmetry_for_topbar	Symmetry	unbuilt	
+viewport	sidebar.vr	VIEW3D_PT_vr_info	VR Info	unbuilt	
+viewport	sidebar.vr	VIEW3D_PT_vr_session	VR Session	unbuilt	
+viewport	sidebar.vr	VIEW3D_PT_vr_session_view	View	unbuilt	
+viewport	sidebar.vr	VIEW3D_PT_vr_landmarks	Landmarks	unbuilt	
+viewport	sidebar.vr	VIEW3D_PT_vr_actionmaps	Action Maps	unbuilt	
+viewport	sidebar.vr	VIEW3D_PT_vr_location_scouting	Location Scouting	unbuilt	
+viewport	sidebar.vr	VIEW3D_PT_vr_location_scouting_captures	Captured Shots	unbuilt	
+viewport	sidebar.vr	VIEW3D_PT_vr_location_scouting_viewfinder	VR Viewfinder	unbuilt	
+viewport	sidebar.vr	VIEW3D_PT_vr_location_scouting_viewfinder_passepartout	Passepartout	unbuilt	
+viewport	sidebar.vr	VIEW3D_PT_vr_viewport_feedback	Viewport Feedback	unbuilt	
+viewport	sidebar.rigify	VIEW3D_PT_rigify_animation_tools	Rigify Animation Tools	unbuilt	
+viewport	sidebar.rigify	VIEW3D_PT_tools_rigify_dev	Rigify Dev Tools	unbuilt	
+viewport	sidebar.gltf_variants	SCENE_PT_gltf2_variants	glTF Material Variants	unbuilt	
+viewport	header.vr_visibility	VIEW3D_PT_vr_session_view_object_type_visibility	Selectability & Visibility	table	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.asset_shelf	ASSETSHELF_PT_display	Display Settings	table	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.asset_shelf	ASSETSHELF_PT_filter	Filter	table	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.asset_shelf	ASSETSHELF_PT_catalog_selector	Catalog Selector	table	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.asset_shelf	ASSETSHELF_PT_popover_panel	Asset Shelf Panel	table	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.grease_pencil.layers	TOPBAR_PT_grease_pencil_layers	Layers	table	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.grease_pencil.layers	TOPBAR_PT_grease_pencil_materials	Materials	table	crates/interface/data/interface/panels/panels_header.tsv
+viewport	header.grease_pencil.layers	TOPBAR_PT_grease_pencil_vertex_color	Color Attribute	table	crates/interface/data/interface/panels/panels_header.tsv
+viewport	hud.redo	OPERATOR_PT_redo	Redo	unbuilt	
+viewport	hud.redo	WM_PT_operator_presets	Operator Presets	unbuilt	

@@ -1,0 +1,3 @@
+panel	canvas.channel_slider
+node	body	0		tooltip	Value
+node	body	1		real	{text:path}		-1.7976931348623157e308	1.7976931348623157e308	0.1	3

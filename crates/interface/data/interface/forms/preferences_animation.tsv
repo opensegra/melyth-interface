@@ -1,0 +1,36 @@
+form	split
+panel	animation.timeline	Timeline
+node	body	0		whole	animation.minimum_grid_spacing	Minimum Grid Spacing	1	500	px
+node	body	0		listed	animation.timecode_style	Timecode Style
+node	body	0		listed	animation.zoom_to_frame_type	Zoom to Frame Type
+node	body	0	animation.shows_zoom_seconds	real	animation.zoom_seconds	Zoom Seconds	0	10000	0.1	3
+node	body	0	!animation.shows_zoom_seconds && animation.shows_zoom_keyframes	whole	animation.zoom_keyframes	Zoom Keyframes	1	500
+panel	animation.advanced	Advanced
+node	body	0		toggle	animation.allow_negative_frames	Allow Negative Frames
+node	body	0		label_icon	Negative frames can cause issues with audio playback and exporters.	ERROR
+panel	animation.keyframes	Keyframes
+node	body	0		headed_column	Default Key Channels
+node	body	1		toggle	animation.key_location	Location
+node	body	1		toggle	animation.key_rotation	Rotation
+node	body	1		toggle	animation.key_scale	Scale
+node	body	1		toggle	animation.key_rotation_mode	Rotation Mode
+node	body	1		toggle	animation.key_custom_properties	Custom Properties
+node	body	0		headed_column	Only Insert Needed
+node	body	1		row
+node	body	2		toggle	animation.only_insert_needed_manual	Manual
+node	body	2		toggle	animation.only_insert_needed_auto	Auto
+node	body	0		headed_column	Keyframing
+node	body	1		toggle	animation.visual_keying	Visual Keying
+node	body	0		headed_column	Auto-Keyframing
+node	body	1		toggle	animation.enable_in_new_scenes	Enable in New Scenes
+node	body	1		toggle	animation.show_warning	Show Warning
+node	body	1		toggle	animation.only_insert_available	Only Insert Available
+panel	animation.f_curves	F-Curves
+node	body	0		slider	animation.unselected_opacity	Unselected Opacity	0.001	1	3
+node	body	0		listed	animation.default_smoothing_mode	Default Smoothing Mode
+node	body	0		listed	animation.default_interpolation	Default Interpolation
+node	body	0		listed	animation.default_handles	Default Handles
+node	body	0		toggle	animation.xyz_to_rgb	XYZ to RGB
+node	body	0		toggle	animation.channel_group_colors	Channel Group Colors
+node	body	0		toggle	animation.only_selected_curve_keyframes	Only Selected Curve Keyframes
+node	body	0		toggle	animation.use_high_quality_display	Use High Quality Display

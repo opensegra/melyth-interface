@@ -1,0 +1,345 @@
+Volume.velocity_grid	Velocity Grid	Name of the velocity field, or the base name if the velocity is split into multiple grids	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Volume.velocity_unit	Velocity Unit	Define how the velocity vectors are interpreted with regard to time, 'frame' means the delta time is 1 frame, 'second' means the delta time is 1 / FPS	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:FRAME
+Volume.velocity_scale	Velocity Scale	Factor to control the amount of motion blur	Float	NONE	NONE	0	0.0	3.402823466385289e38	0.0	3.402823466385289e38	10.0	3	f:1.0
+Volume.velocity_x_grid	Velocity X Grid	Name of the grid for the X axis component of the velocity field if it was split into multiple grids	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Volume.velocity_y_grid	Velocity Y Grid	Name of the grid for the Y axis component of the velocity field if it was split into multiple grids	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Volume.velocity_z_grid	Velocity Z Grid	Name of the grid for the Z axis component of the velocity field if it was split into multiple grids	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Volume.animation_data	Animation Data	Animation data for this data-block	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+VolumeDisplaceModifier.strength	Strength	Strength of the displacement	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-3.402823466385289e38	3.402823466385289e38	0.1	4	f:0.0
+VolumeDisplaceModifier.texture	Texture		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+VolumeDisplaceModifier.texture_map_mode	Texture Mapping Mode		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LOCAL
+VolumeDisplaceModifier.texture_map_object	Object	Object to use for texture mapping	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+VolumeDisplaceModifier.texture_mid_level	Texture Mid Level	Subtracted from the texture color to get a displacement vector	Float	XYZ	NONE	3	-3.402823466385289e38	3.402823466385289e38	0.0	1.0	0.1	5	fs:0.0,0.0,0.0
+VolumeDisplaceModifier.texture_sample_radius	Texture Sample Radius	Smaller values result in better performance but might cut off the volume	Float	FACTOR	NONE	0	0.0	3.402823466385289e38	0.0	1.0	0.1	5	f:0.0
+VolumeDisplay.density	Density	Thickness of volume display in the viewport	Float	NONE	NONE	0	1e-5	3.402823466385289e38	0.1	100.0	1.0	3	f:1.0
+VolumeDisplay.wireframe_type	Wireframe	Type of wireframe display	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:BOXES
+VolumeDisplay.wireframe_detail	Wireframe Detail	Amount of detail for wireframe display	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:COARSE
+VolumeDisplay.interpolation_method	Interpolation	Interpolation method to use for volumes in solid mode	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LINEAR
+VolumeDisplay.use_slice	Slice	Perform a single slice of the domain object	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+VolumeDisplay.slice_axis	Axis		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:AUTO
+VolumeDisplay.slice_depth	Position	Position of the slice	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	0.1	3	f:0.5
+VolumeGrid.name	Name	Volume grid name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+VolumeGrid.data_type	Data Type	Data type of voxel values	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:UNKNOWN
+VolumeGrid.channels	Channels	Number of dimensions of the grid data type	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+VolumeGrid.matrix_object	Matrix Object	Transformation matrix from voxel index to object space	Float	MATRIX	NONE	16	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+VolumeGrid.is_loaded	Is Loaded	Grid tree is loaded in memory	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+VolumeGrids.active_index	Active Grid Index	Index of active volume grid	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+VolumeGrids.error_message	Error Message	If loading grids failed, error message with details	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+VolumeGrids.is_loaded	Is Loaded	List of grids and metadata are loaded in memory	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+VolumeGrids.frame	Frame	Frame number that volume grids will be loaded at, based on scene time and volume parameters	Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+VolumeGrids.frame_filepath	Frame File Path	Volume file used for loading the volume at the current frame. Empty if the volume has not be loaded or the frame only exists in memory.	String	FILE_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+VolumeRender.precision	Precision	Specify volume data precision. Lower values reduce memory consumption at the cost of detail.	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:HALF
+VolumeRender.space	Space	Specify volume density and step size in object or world space	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:OBJECT
+VolumeRender.step_size	Step Size	Distance between volume samples. Lower values render more detail at the cost of performance. If set to zero, the step size is automatically determined based on voxel size.	Float	DISTANCE	LENGTH	0	0.0	3.402823466385289e38	0.0	100.0	1.0	3	f:0.0
+VolumeRender.clipping	Clipping	Value under which voxels are considered empty space to optimize rendering	Float	NONE	NONE	0	0.0	1.0	0.0	1.0	0.1	3	f:0.001
+VolumeToMeshModifier.object	Object	Object	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+VolumeToMeshModifier.threshold	Threshold	Voxels with a larger value are inside the generated mesh	Float	NONE	NONE	0	0.0	3.402823466385289e38	0.001	1.0	0.1	5	f:0.0
+VolumeToMeshModifier.adaptivity	Adaptivity	Reduces the final face count by simplifying geometry where detail is not needed	Float	NONE	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+VolumeToMeshModifier.use_smooth_shade	Smooth Shading	Output faces with smooth shading rather than flat shaded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+VolumeToMeshModifier.grid_name	Grid Name	Grid in the volume object that is converted to a mesh	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+VolumeToMeshModifier.resolution_mode	Resolution Mode	Mode for how the desired voxel size is specified	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:GRID
+VolumeToMeshModifier.voxel_size	Voxel Size	Smaller values result in a higher resolution output	Float	NONE	NONE	0	0.0	3.402823466385289e38	0.0	3.402823466385289e38	0.01	4	f:0.0
+VolumeToMeshModifier.voxel_amount	Voxel Amount	Approximate number of voxels along one axis	Int	NONE	NONE	0	0.0	2147483647.0	0.0	2147483647.0	1.0	0	i:0
+VoronoiTexture.weight_1	Weight 1	Voronoi feature weight 1	Float	NONE	NONE	0	-2.0	2.0	-2.0	2.0	10.0	3	f:1.0
+VoronoiTexture.weight_2	Weight 2	Voronoi feature weight 2	Float	NONE	NONE	0	-2.0	2.0	-2.0	2.0	10.0	3	f:0.0
+VoronoiTexture.weight_3	Weight 3	Voronoi feature weight 3	Float	NONE	NONE	0	-2.0	2.0	-2.0	2.0	10.0	3	f:0.0
+VoronoiTexture.weight_4	Weight 4	Voronoi feature weight 4	Float	NONE	NONE	0	-2.0	2.0	-2.0	2.0	10.0	3	f:0.0
+VoronoiTexture.minkovsky_exponent	Minkowski Exponent	Minkowski exponent	Float	NONE	NONE	0	0.01	10.0	0.01	10.0	10.0	3	f:2.5
+VoronoiTexture.distance_metric	Distance Metric	Algorithm used to calculate distance of sample points to feature points	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:DISTANCE
+VoronoiTexture.color_mode	Coloring		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:INTENSITY
+VoronoiTexture.noise_intensity	Noise Intensity	Scales the intensity of the noise	Float	NONE	NONE	0	0.01	10.0	0.01	10.0	10.0	3	f:1.0
+VoronoiTexture.noise_scale	Noise Size	Scaling for noise input	Float	NONE	NONE	0	0.0001	3.402823466385289e38	0.0001	2.0	1.0	2	f:0.25
+VoronoiTexture.nabla	Nabla	Size of derivative offset used for calculating normal	Float	NONE	NONE	0	0.001	0.1	0.001	0.1	1.0	2	f:0.025
+WalkNavigation.mouse_speed	Mouse Sensitivity	Speed factor for when looking around, high values mean faster mouse movement	Float	NONE	NONE	0	0.01	10.0	0.01	10.0	10.0	3	f:1.0
+WalkNavigation.walk_speed	Walk Speed	Base speed for walking and flying	Float	VELOCITY	VELOCITY	0	0.01	100.0	0.01	100.0	10.0	3	f:2.5
+WalkNavigation.walk_speed_factor	Speed Factor	Multiplication factor when using the fast or slow modifiers	Float	NONE	NONE	0	0.01	10.0	0.01	10.0	10.0	3	f:5.0
+WalkNavigation.view_height	View Height	View distance from the floor when walking	Float		LENGTH	0	0.0	1000.0	0.0	1000.0	0.1	2	f:1.6
+WalkNavigation.jump_height	Jump Height	Maximum height of a jump	Float		LENGTH	0	0.1	100.0	0.1	100.0	0.1	2	f:0.4
+WalkNavigation.teleport_time	Teleport Duration	Interval of time warp when teleporting in navigation mode	Float	NONE	NONE	0	0.0	10.0	0.0	10.0	10.0	3	f:0.2
+WalkNavigation.use_gravity	Gravity	Walk with gravity, or free navigate	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+WalkNavigation.use_mouse_reverse	Reverse Mouse	Reverse the vertical movement of the mouse	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+WarpModifier.object_from	Object From	Object to transform from	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+WarpModifier.bone_from	Bone From	Bone to transform from	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+WarpModifier.object_to	Object To	Object to transform to	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+WarpModifier.bone_to	Bone To	Bone defining offset	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+WarpModifier.strength	Strength		Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-100.0	100.0	10.0	2	f:1.0
+WarpModifier.falloff_type	Falloff Type		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:SMOOTH
+WarpModifier.falloff_radius	Radius	Radius to apply	Float	DISTANCE	LENGTH	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:1.0
+WarpModifier.falloff_curve	Falloff Curve	Custom falloff curve	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+WarpModifier.use_volume_preserve	Preserve Volume	Preserve volume when rotations are used	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+WarpModifier.vertex_group	Vertex Group	Vertex group name for modulating the deform	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+WarpModifier.invert_vertex_group	Invert	Invert vertex group influence	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+WarpModifier.texture	Texture		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+WarpModifier.texture_coords	Texture Coordinates		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LOCAL
+WarpModifier.uv_layer	UV Map	UV map name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+WarpModifier.texture_coords_object	Texture Coordinate Object	Object to set the texture coordinates	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+WarpModifier.texture_coords_bone	Texture Coordinate Bone	Bone to set the texture coordinates	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+WaveModifier.use_x	X	X axis motion	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+WaveModifier.use_y	Y	Y axis motion	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+WaveModifier.use_cyclic	Cyclic	Cyclic wave effect	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+WaveModifier.use_normal	Normals	Displace along normals	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+WaveModifier.use_normal_x	X Normal	Enable displacement along the X normal	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+WaveModifier.use_normal_y	Y Normal	Enable displacement along the Y normal	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+WaveModifier.use_normal_z	Z Normal	Enable displacement along the Z normal	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+WaveModifier.time_offset	Time Offset	Either the starting frame (for positive speed) or ending frame (for negative speed)	Float	TIME	TIME	0	-1048574.0	1048574.0	-1048574.0	1048574.0	10.0	3	f:0.0
+WaveModifier.lifetime	Lifetime	Lifetime of the wave in frames, zero means infinite	Float	TIME	TIME	0	-1048574.0	1048574.0	-1048574.0	1048574.0	10.0	3	f:0.0
+WaveModifier.damping_time	Damping Time	Number of frames in which the wave damps out after it dies	Float	TIME	TIME	0	-1048574.0	1048574.0	-1048574.0	1048574.0	10.0	3	f:10.0
+WaveModifier.falloff_radius	Falloff Radius	Distance after which it fades out	Float	DISTANCE	LENGTH	0	0.0	3.402823466385289e38	0.0	100.0	100.0	2	f:0.0
+WaveModifier.start_position_x	Start Position X	X coordinate of the start position	Float	DISTANCE	LENGTH	0	-3.402823466385289e38	3.402823466385289e38	-100.0	100.0	100.0	2	f:0.0
+WaveModifier.start_position_y	Start Position Y	Y coordinate of the start position	Float	DISTANCE	LENGTH	0	-3.402823466385289e38	3.402823466385289e38	-100.0	100.0	100.0	2	f:0.0
+WaveModifier.start_position_object	Start Position Object	Object which defines the wave center	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+WaveModifier.vertex_group	Vertex Group	Vertex group name for modulating the wave	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+WaveModifier.invert_vertex_group	Invert	Invert vertex group influence	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+WaveModifier.speed	Speed	Speed of the wave, towards the starting point when negative	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-1.0	1.0	10.0	2	f:0.25
+WaveModifier.height	Height	Height of the wave	Float	DISTANCE	LENGTH	0	-3.402823466385289e38	3.402823466385289e38	-2.0	2.0	10.0	2	f:0.5
+WaveModifier.width	Width	Distance between the waves	Float	DISTANCE	LENGTH	0	0.0	3.402823466385289e38	0.0	5.0	10.0	2	f:1.5
+WaveModifier.narrowness	Narrowness	Distance between the top and the base of a wave, the higher the value, the more narrow the wave	Float	DISTANCE	LENGTH	0	0.0	3.402823466385289e38	0.0	10.0	10.0	2	f:1.5
+WaveModifier.texture	Texture		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+WaveModifier.texture_coords	Texture Coordinates		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LOCAL
+WaveModifier.uv_layer	UV Map	UV map name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+WaveModifier.texture_coords_object	Texture Coordinate Object	Object to set the texture coordinates	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+WaveModifier.texture_coords_bone	Texture Coordinate Bone	Bone to set the texture coordinates	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+WeightedNormalModifier.weight	Weight	Corrective factor applied to faces' weights, 50 is neutral, lower values increase weight of weak faces, higher values increase weight of strong faces	Int	NONE	NONE	0	1.0	100.0	1.0	100.0	1.0	0	i:50
+WeightedNormalModifier.mode	Weighting Mode	Weighted vertex normal mode to use	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:FACE_AREA
+WeightedNormalModifier.thresh	Threshold	Threshold value for different weights to be considered equal	Float	NONE	NONE	0	0.0	10.0	0.0	10.0	1.0	2	f:0.01
+WeightedNormalModifier.keep_sharp	Keep Sharp	Keep sharp edges as computed for default custom normals, instead of setting a single weighted normal for each vertex	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+WeightedNormalModifier.vertex_group	Vertex Group	Vertex group name for modifying the selected areas	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+WeightedNormalModifier.invert_vertex_group	Invert	Invert vertex group influence	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+WeightedNormalModifier.use_face_influence	Face Influence	Use influence of face for weighting	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+WeldModifier.mode	Mode	Mode defines the merge rule	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ALL
+WeldModifier.merge_threshold	Merge Distance	Limit below which to merge vertices	Float	DISTANCE	LENGTH	0	0.0	3.402823466385289e38	0.0	1.0	0.001	6	f:0.001
+WeldModifier.vertex_group	Vertex Group	Vertex group name for selecting the affected areas	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+WeldModifier.invert_vertex_group	Invert	Invert vertex group influence	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+WeldModifier.loose_edges	Only Loose Edges	Collapse edges without faces, cloth sewing edges	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+WhiteBalanceModifier.white_value	White Value	This color defines white in the strip	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
+WhiteBalanceModifier.open_mask_input_panel	open_mask_input_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Window.parent	Parent Window	Active workspace and scene follow this window	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Window.scene	Scene	Active scene to be edited in the window	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Window.workspace	Workspace	Active workspace showing in the window	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Window.screen	Screen	Active workspace screen showing in the window	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Window.view_layer	Active View Layer	The active workspace view layer showing in the window	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Window.x	X Position	Horizontal location of the window	Int	NONE	NONE	0	-32768.0	32767.0	-32768.0	32767.0	1.0	0	i:0
+Window.y	Y Position	Vertical location of the window	Int	NONE	NONE	0	-32768.0	32767.0	-32768.0	32767.0	1.0	0	i:0
+Window.width	Width	Window width	Int	UNSIGNED	NONE	0	0.0	32767.0	0.0	32767.0	1.0	0	i:0
+Window.height	Height	Window height	Int	UNSIGNED	NONE	0	0.0	32767.0	0.0	32767.0	1.0	0	i:0
+Window.stereo_3d_display	Stereo 3D Display	Settings for stereo 3D display	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Window.support_hdr_color	Support HDR Color	The window has a HDR graphics buffer that wide gamut and high dynamic range colors can be written to, in extended sRGB color space.	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Window.modal_operators	Modal Operators	A list of currently running modal operators	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+WindowManager.operators	Operators	Operator registry	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+WindowManager.reports	Reports	Collection of reports	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+WindowManager.windows	Windows	Open windows	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+WindowManager.keyconfigs	Key Configurations	Registered key configurations	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+WindowManager.xr_session_settings	XR Session Settings		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+WindowManager.xr_session_state	XR Session State	Runtime state information about the VR session	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+WindowManager.extensions_updates	Extensions Updates	Number of extensions with available update	Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+WindowManager.extensions_blocked	Extensions Blocked	Number of installed extensions which are blocked	Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+WindowManager.is_event_handling_break	Event Handling Break	Remaining events in the queue are delayed until the next main loop iteration	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+WindowManager.is_interface_locked	Is Interface Locked	If true, the interface is currently locked by a running job and data should not be modified from application timers. Otherwise, the running job might conflict with the handler causing unexpected results or even crashes.	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+WindowManager.preset_name	Preset Name	Name for new preset	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:New Preset
+WindowManager.asset_path_dummy	Asset Blend Path	Full path to the Melyth file containing the active asset	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+WindowManager.addon_search	Filter	Filter by add-on name, author & category	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+WindowManager.addon_filter	Category	Filter add-ons by category	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:
+WindowManager.addon_support	Support	Display support level	EnumFlags	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	flags:COMMUNITY|OFFICIAL
+WindowManager.addon_tags	Addon Tags		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+WindowManager.extension_tags	Extension Tags		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+WindowManager.extension_search	Filter	Filter by extension name, author & category	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+WindowManager.extension_type	Filter by Type	Show extensions by type	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ADDON
+WindowManager.extension_use_filter	Filter Extensions	Filter Extensions by Tags & Repository	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+WindowManager.extension_show_panel_installed	Show Installed Extensions	Show the installed extensions panel	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+WindowManager.extension_show_panel_available	Show Available Extensions	Show the available extensions panel	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+WindowManager.extension_repo_filter	Filter by Repository	Filter extensions by repository	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:
+WindowManager.poselib_previous_action	poselib_previous_action		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+WireframeModifier.thickness	Thickness	Thickness factor	Float	DISTANCE	LENGTH	0	-3.402823466385289e38	3.402823466385289e38	0.0	1.0	0.01	4	f:0.02
+WireframeModifier.thickness_vertex_group	Vertex Group Factor	Thickness factor to use for zero vertex group influence	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	0.1	3	f:0.0
+WireframeModifier.offset	Offset	Offset the thickness from the center	Float	FACTOR	NONE	0	-3.402823466385289e38	3.402823466385289e38	-1.0	1.0	0.1	4	f:0.0
+WireframeModifier.use_replace	Replace	Remove original geometry	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+WireframeModifier.use_boundary	Boundary	Support face boundaries	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+WireframeModifier.use_even_offset	Offset Even	Scale the offset to give more even thickness	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+WireframeModifier.use_relative_offset	Offset Relative	Scale the offset by surrounding geometry	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+WireframeModifier.use_crease	Offset Relative	Crease hub edges for improved subdivision surface	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+WireframeModifier.crease_weight	Weight	Crease weight (if active)	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	0.0	1.0	0.1	1	f:1.0
+WireframeModifier.material_offset	Material Offset	Offset material index of generated faces	Int	NONE	NONE	0	-32768.0	32767.0	-32768.0	32767.0	1.0	0	i:0
+WireframeModifier.vertex_group	Vertex Group	Vertex group name for selecting the affected areas	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+WireframeModifier.invert_vertex_group	Invert	Invert vertex group influence	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+WoodTexture.noise_scale	Noise Size	Scaling for noise input	Float	NONE	NONE	0	0.0001	3.402823466385289e38	0.0001	2.0	1.0	2	f:0.25
+WoodTexture.turbulence	Turbulence	Turbulence of the bandnoise and ringnoise types	Float	NONE	NONE	0	0.0001	3.402823466385289e38	0.0001	200.0	10.0	2	f:5.0
+WoodTexture.noise_basis	Noise Basis	Noise basis used for turbulence	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:BLENDER_ORIGINAL
+WoodTexture.noise_type	Noise Type		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:SOFT_NOISE
+WoodTexture.wood_type	Pattern		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:BANDS
+WoodTexture.noise_basis_2	Noise Basis 2		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:SIN
+WoodTexture.nabla	Nabla	Size of derivative offset used for calculating normal	Float	NONE	NONE	0	0.001	0.1	0.001	0.1	1.0	2	f:0.025
+WorkSpace.screens	Screens	Screen layouts of a workspace	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+WorkSpace.owner_ids	UI Tags		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+WorkSpace.tools	Tools		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+WorkSpace.object_mode	Object Mode	Switch to this object mode when activating the workspace	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:OBJECT
+WorkSpace.use_pin_scene	Pin Scene	Remember the last used scene for the workspace and switch to it whenever this workspace is activated again	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+WorkSpace.use_filter_by_owner	Use UI Tags	Filter the UI by tags	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+WorkSpace.asset_library_reference	Asset Library	Active asset library to show in the UI, not used by the Asset Browser (which has its own active asset library)	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ALL
+WorkSpace.sequencer_scene	Sequencer Scene		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+WorkSpace.use_scene_time_sync	Sync Scene Time	Set the active scene and time based on the current scene strip	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+WorkSpace.active_addon	Active Add-on	Active Add-on in the Workspace Add-ons filter	Int	NONE	NONE	0	-2147483648.0	2147483647.0	-2147483648.0	2147483647.0	1.0	0	i:0
+WorkSpaceTool.idname	Identifier		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+WorkSpaceTool.idname_fallback	Identifier Fallback		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+WorkSpaceTool.index	Index		Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+WorkSpaceTool.space_type	Space Type		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:EMPTY
+WorkSpaceTool.mode	Tool Mode		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:DEFAULT
+WorkSpaceTool.use_paint_canvas	Use Paint Canvas	Does this tool use a painting canvas	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+WorkSpaceTool.has_datablock	Has Data-Block		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+WorkSpaceTool.use_brushes	Uses Brushes		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+WorkSpaceTool.brush_type	Brush Type	If the tool uses brushes and is limited to a specific brush type, the identifier of the brush type	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:DEFAULT
+WorkSpaceTool.widget	Widget		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+World.animation_data	Animation Data	Animation data for this data-block	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+World.use_eevee_finite_volume	Finite Volume	The world's volume used to be rendered by EEVEE Legacy. Conversion is needed for it to render properly.	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+World.color	Color	Color of the background	Float	COLOR	NONE	3	0.0	3.402823466385289e38	0.0	1.0	10.0	3	fs:0.05,0.05,0.05
+World.light_settings	Lighting	World lighting settings	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+World.mist_settings	Mist	World mist settings	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+World.node_tree	Node Tree	Node tree for node based worlds	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+World.use_nodes	Use Nodes	Use shader nodes to render the world	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+World.lightgroup	Lightgroup	Lightgroup that the world belongs to	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+World.probe_resolution	Resolution	Resolution when baked to a texture	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:1024
+World.sun_threshold	Sun Threshold	If non-zero, the maximum value for world contribution that will be recorded inside the world light probe. The excess contribution is converted to a sun light. This reduces the light bleeding caused by very bright light sources.	Float	NONE	NONE	0	0.0	3.402823466385289e38	0.0	3.402823466385289e38	10.0	3	f:10.0
+World.sun_angle	Sun Angle	Angular diameter of the Sun as seen from the Earth	Float	ANGLE	ROTATION	0	0.0	3.141592653589793	0.0	3.141592653589793	10.0	3	f:0.009180432
+World.use_sun_shadow	Use Shadow	Enable sun shadow casting	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+World.sun_shadow_maximum_resolution	Shadows Resolution Limit	Maximum size of a shadow map pixel. Higher values use less memory at the cost of shadow quality.	Float	DISTANCE	LENGTH	0	0.0	3.402823466385289e38	0.0001	0.02	0.05	4	f:0.001
+World.sun_shadow_filter_radius	Shadow Filter Radius	Blur shadow aliasing using Percentage Closer Filtering	Float	NONE	NONE	0	0.0	3.402823466385289e38	0.0	5.0	1.0	2	f:1.0
+World.use_sun_shadow_jitter	Shadow Jitter	Enable jittered soft shadows to increase shadow precision (disabled in viewport unless enabled in the render settings). Has a high performance impact.	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+World.sun_shadow_jitter_overblur	Shadow Jitter Overblur	Apply shadow tracing to each jittered sample to reduce under-sampling artifacts	Float	PERCENTAGE	NONE	0	0.0	100.0	0.0	20.0	10.0	0	f:10.0
+WorldLighting.ao_factor	Factor	Factor for ambient occlusion blending	Float	FACTOR	NONE	0	0.0	2147483648.0	0.0	1.0	0.1	2	f:1.0
+WorldLighting.distance	Distance	Length of rays, defines how far away other faces give occlusion effect	Float	DISTANCE	LENGTH	0	0.0	3.402823466385289e38	0.0	3.402823466385289e38	10.0	3	f:10.0
+WorldMistSettings.use_mist	Use Mist	Occlude objects with the environment color as they are further away	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+WorldMistSettings.intensity	Minimum	Overall minimum intensity of the mist effect	Float	NONE	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+WorldMistSettings.start	Start	Starting distance of the mist, measured from the camera	Float	DISTANCE	LENGTH	0	0.0	3.402823466385289e38	0.0	10000.0	10.0	2	f:5.0
+WorldMistSettings.depth	Depth	Distance over which the mist effect fades in	Float	DISTANCE	LENGTH	0	0.0	3.402823466385289e38	0.0	10000.0	10.0	2	f:25.0
+WorldMistSettings.height	Height	Control how much mist density decreases with height	Float	DISTANCE	LENGTH	0	0.0	100.0	0.0	100.0	10.0	3	f:0.0
+WorldMistSettings.falloff	Falloff	Type of transition used to fade mist	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:QUADRATIC
+XrActionMap.name	Name	Name of the action map	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+XrActionMap.actionmap_items	Items	Items in the action map, mapping an XR event to an operator, pose, or haptic output	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+XrActionMap.selected_item	Selected Item		Int	NONE	NONE	0	-32768.0	32767.0	-32768.0	32767.0	1.0	0	i:0
+XrActionMapBinding.name	Name	Name of the action map binding	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+XrActionMapBinding.profile	Profile	OpenXR interaction profile path	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+XrActionMapBinding.component_paths	Component Paths	OpenXR component paths	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+XrActionMapBinding.threshold	Threshold	Input threshold for button/axis actions	Float	NONE	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+XrActionMapBinding.axis0_region	Axis 0 Region	Action execution region for the first input axis	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ANY
+XrActionMapBinding.axis1_region	Axis 1 Region	Action execution region for the second input axis	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ANY
+XrActionMapBinding.pose_location	Pose Location Offset		Float	TRANSLATION	LENGTH	3	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0
+XrActionMapBinding.pose_rotation	Pose Rotation Offset		Float	EULER	ROTATION	3	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0
+XrActionMapItem.name	Name	Name of the action map item	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+XrActionMapItem.type	Type	Action type	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:FLOAT
+XrActionMapItem.user_paths	User Paths	OpenXR user paths	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+XrActionMapItem.op	Operator	Identifier of operator to call on action event	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+XrActionMapItem.op_name	Operator Name	Name of operator (translated) to call on action event	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+XrActionMapItem.op_properties	Operator Properties	Properties to set when the operator is called	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+XrActionMapItem.op_mode	Operator Mode	Operator execution mode	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:PRESS
+XrActionMapItem.bimanual	Bimanual	The action depends on the states/poses of both user paths	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+XrActionMapItem.pose_is_controller_grip	Is Controller Grip	The action poses will be used for the VR controller grips	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+XrActionMapItem.pose_is_controller_aim	Is Controller Aim	The action poses will be used for the VR controller aims	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+XrActionMapItem.haptic_name	Haptic Name	Name of the haptic action to apply when executing this action	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+XrActionMapItem.haptic_match_user_paths	Haptic Match User Paths	Apply haptics to the same user paths for the haptic action and this action	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+XrActionMapItem.haptic_duration	Haptic Duration	Haptic duration in seconds. 0.0 is the minimum supported duration.	Float	NONE	NONE	0	0.0	3.402823466385289e38	0.0	3.402823466385289e38	10.0	3	f:0.0
+XrActionMapItem.haptic_frequency	Haptic Frequency	Frequency of the haptic vibration in hertz. 0.0 specifies the OpenXR runtime's default frequency.	Float	NONE	NONE	0	0.0	3.402823466385289e38	0.0	3.402823466385289e38	10.0	3	f:0.0
+XrActionMapItem.haptic_amplitude	Haptic Amplitude	Intensity of the haptic vibration, ranging from 0.0 to 1.0	Float	NONE	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+XrActionMapItem.haptic_mode	Haptic mode	Haptic application mode	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:PRESS
+XrActionMapItem.bindings	Bindings	Bindings for the action map item, mapping the action to an XR input	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+XrActionMapItem.selected_binding	Selected Binding	Currently selected binding	Int	NONE	NONE	0	-32768.0	32767.0	-32768.0	32767.0	1.0	0	i:0
+XrComponentPath.path	Path	OpenXR component path	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+XrEventData.action_set	Action Set	XR action set name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+XrEventData.action	Action	XR action name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+XrEventData.user_path	User Path	User path of the action. E.g. "/user/hand/left"	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+XrEventData.user_path_other	User Path Other	Other user path, for bimanual actions. E.g. "/user/hand/right"	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+XrEventData.type	Type	XR action type	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:FLOAT
+XrEventData.state	State	XR action values corresponding to type	Float	NONE	NONE	2	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0
+XrEventData.state_other	State Other	State of the other user path for bimanual actions	Float	NONE	NONE	2	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0
+XrEventData.float_threshold	Float Threshold	Input threshold for float/2D vector actions	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+XrEventData.controller_location	Controller Location	Location of the action's corresponding controller aim in world space	Float	TRANSLATION	LENGTH	3	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0
+XrEventData.controller_rotation	Controller Rotation	Rotation of the action's corresponding controller aim in world space	Float	QUATERNION	NONE	4	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0,0.0
+XrEventData.controller_location_other	Controller Location Other	Controller aim location of the other user path for bimanual actions	Float	TRANSLATION	LENGTH	3	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0
+XrEventData.controller_rotation_other	Controller Rotation Other	Controller aim rotation of the other user path for bimanual actions	Float	QUATERNION	NONE	4	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0,0.0
+XrEventData.bimanual	Bimanual	Whether bimanual interaction is occurring	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+XrNavigation.vignette_intensity	Vignette Intensity	Intensity of vignette that appears when moving	Float	PERCENTAGE	NONE	0	0.0	100.0	0.0	100.0	1000.0	0	f:70.0
+XrNavigation.turn_speed	Turn Speed	Turn speed in degrees per second	Float	ANGLE	ROTATION	0	0.0	3.402823466385289e38	0.0	3.402823466385289e38	1000.0	0	f:1.0471975511965979
+XrNavigation.turn_amount	Turn Amount	Amount in degrees per turn when using snap turn	Float	ANGLE	ROTATION	0	0.0	6.283185307179586	0.0	6.283185307179586	1000.0	0	f:0.5235987755982989
+XrNavigation.snap_turn	Snap Turn	Instantly rotates the camera by a fixed angle instead of smoothly turning	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+XrNavigation.invert_rotation	Invert Rotation	Reverses the direction of rotation input	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+XrSessionSettings.shading	Shading Settings		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+XrSessionSettings.base_pose_type	Base Pose Type	Define where the location and rotation for the VR view come from, to which translation and rotation deltas from the VR headset will be applied to	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:SCENE_CAMERA
+XrSessionSettings.base_pose_object	Base Pose Object	Object to take the location and rotation to which translation and rotation deltas from the VR headset will be applied to	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+XrSessionSettings.base_pose_location	Base Pose Location	Coordinates to apply translation deltas from the VR headset to	Float	TRANSLATION	LENGTH	3	-3.402823466385289e38	3.402823466385289e38	-3.402823466385289e38	3.402823466385289e38	1.0	5	fs:0.0,0.0,0.0
+XrSessionSettings.base_pose_angle	Base Pose Angle	Rotation angle around the Z-Axis to apply the rotation deltas from the VR headset to	Float	AXISANGLE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+XrSessionSettings.base_scale	Base Scale	Uniform base pose scale to apply to VR view	Float	NONE	NONE	0	1e-6	3.402823466385289e38	0.001	3.402823466385289e38	10.0	3	f:1.0
+XrSessionSettings.show_floor	Display Grid Floor	Show the ground plane grid	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+XrSessionSettings.show_passthrough	Show Passthrough	Show the passthrough view	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+XrSessionSettings.show_annotation	Show Annotation	Show annotations for this view	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+XrSessionSettings.show_selection	Show Selection	Show selection outlines	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+XrSessionSettings.show_controllers	Show Controllers	Show VR controllers (requires VR actions for controller poses)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+XrSessionSettings.show_custom_overlays	Show Custom Overlays	Show custom VR overlays	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+XrSessionSettings.show_object_extras	Show Object Extras	Show object extras, including empties, lights, and cameras	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+XrSessionSettings.controller_draw_style	Controller Draw Style	Style to use when drawing VR controllers	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:DARK
+XrSessionSettings.viewfinder_enabled	Viewfinder Enabled	Enable the Location Scouting Viewfinder	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+XrSessionSettings.viewfinder_hand	Viewfinder Hand	Hand on which to place the Location Scouting Viewfinder	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LEFT
+XrSessionSettings.viewfinder_scale	Viewfinder Scale	Location Scouting Viewfinder size scale	Float	NONE	NONE	0	-3.0	3.402823466385289e38	0.001	3.0	1.0	3	f:1.0
+XrSessionSettings.viewfinder_crosshair_enabled	Viewfinder Crosshair Enabled	Enable the Viewfinder Crosshair	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+XrSessionSettings.viewfinder_passepartout_overscan	Viewfinder Passepartout Overscan	Border size of the Viewfinder Passepartout overlay	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.5
+XrSessionSettings.viewfinder_passepartout_opacity	Viewfinder Passepartout Opacity	Opacity of the darkened Viewfinder Passepartout overlay	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.5
+XrSessionSettings.clip_start	Clip Start	VR viewport near clipping distance	Float	DISTANCE	LENGTH	0	1e-6	3.402823466385289e38	0.001	3.402823466385289e38	10.0	3	f:0.0
+XrSessionSettings.clip_end	Clip End	VR viewport far clipping distance	Float	DISTANCE	LENGTH	0	1e-6	3.402823466385289e38	0.001	3.402823466385289e38	1000.0	3	f:0.0
+XrSessionSettings.fly_speed	Fly Speed	Fly speed in meters per second	Float	NONE	NONE	0	1e-6	3.402823466385289e38	0.001	3.402823466385289e38	50.0	3	f:0.0
+XrSessionSettings.view_scale	View Scale	Scaling factor applied to the VR view for fine adjustements. Modifying this value will keep the viewer at the same world relative position	Float	NONE	NONE	0	1e-6	3.402823466385289e38	0.001	100.0	0.1	4	f:1.0
+XrSessionSettings.use_positional_tracking	Positional Tracking	Allow VR headsets to affect the location in virtual space, in addition to the rotation	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+XrSessionSettings.use_absolute_tracking	Absolute Tracking	Allow the VR tracking origin to be defined independently of the headset location	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+XrSessionSettings.show_object_viewport_mesh	Mesh	Show mesh objects	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+XrSessionSettings.show_object_viewport_curve	Curve	Show curves	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+XrSessionSettings.show_object_viewport_surf	Surface	Show surfaces	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+XrSessionSettings.show_object_viewport_meta	Meta	Show metaballs	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+XrSessionSettings.show_object_viewport_font	Font	Show text objects	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+XrSessionSettings.show_object_viewport_curves	Hair Curves	Show hair curves	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+XrSessionSettings.show_object_viewport_pointcloud	Point Cloud	Show point clouds	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+XrSessionSettings.show_object_viewport_volume	Volume	Show volumes	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+XrSessionSettings.show_object_viewport_armature	Armature	Show armatures	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+XrSessionSettings.show_object_viewport_lattice	Lattice	Show lattices	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+XrSessionSettings.show_object_viewport_empty	Empty	Show empties	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+XrSessionSettings.show_object_viewport_grease_pencil	Grease Pencil	Show Grease Pencil objects	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+XrSessionSettings.show_object_viewport_camera	Camera	Show cameras	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+XrSessionSettings.show_object_viewport_light	Light	Show lights	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+XrSessionSettings.show_object_viewport_speaker	Speaker	Show speakers	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+XrSessionSettings.show_object_viewport_light_probe	Light Probe	Show light probes	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+XrSessionSettings.show_object_select_mesh	Mesh	Allow selection of mesh objects	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+XrSessionSettings.show_object_select_curve	Curve	Allow selection of curves	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+XrSessionSettings.show_object_select_surf	Surface	Allow selection of surfaces	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+XrSessionSettings.show_object_select_meta	Meta	Allow selection of metaballs	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+XrSessionSettings.show_object_select_font	Font	Allow selection of text objects	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+XrSessionSettings.show_object_select_curves	Hair Curves	Allow selection of hair curves	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+XrSessionSettings.show_object_select_pointcloud	Point Cloud	Allow selection of point clouds	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+XrSessionSettings.show_object_select_volume	Volume	Allow selection of volumes	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+XrSessionSettings.show_object_select_armature	Armature	Allow selection of armatures	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+XrSessionSettings.show_object_select_lattice	Lattice	Allow selection of lattices	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+XrSessionSettings.show_object_select_empty	Empty	Allow selection of empties	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+XrSessionSettings.show_object_select_grease_pencil	Grease Pencil	Allow selection of Grease Pencil objects	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+XrSessionSettings.show_object_select_camera	Camera	Allow selection of cameras	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+XrSessionSettings.show_object_select_light	Light	Allow selection of lights	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+XrSessionSettings.show_object_select_speaker	Speaker	Allow selection of speakers	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+XrSessionSettings.show_object_select_light_probe	Light Probe	Allow selection of light probes	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+XrSessionSettings.icon_from_show_object_viewport	Visibility Icon		Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+XrSessionState.viewfinder	Viewfinder	Viewfinder State	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+XrSessionState.viewer_pose_location	Viewer Pose Location	Last known location of the viewer pose (center between the eyes) in world space	Float	TRANSLATION	LENGTH	3	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0
+XrSessionState.viewer_pose_rotation	Viewer Pose Rotation	Last known rotation of the viewer pose (center between the eyes) in world space	Float	QUATERNION	NONE	4	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0,0.0
+XrSessionState.navigation_location	Navigation Location	Location offset to apply to base pose when determining viewer location	Float	TRANSLATION	LENGTH	3	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0
+XrSessionState.navigation_rotation	Navigation Rotation	Rotation offset to apply to base pose when determining viewer rotation	Float	QUATERNION	NONE	4	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0,0.0
+XrSessionState.navigation_scale	Navigation Scale	Navigation scale multiplier applied when determining viewer scale	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+XrSessionState.viewer_scale	Viewer Scale	Viewer XR scale factor, computed from the navigation scale, view scale session setting, and active scene unit scale	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+XrSessionState.actionmaps	XR Action Maps		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+XrSessionState.active_actionmap	Active Action Map		Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+XrSessionState.selected_actionmap	Selected Action Map		Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+XrUserPath.path	Path	OpenXR user path	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+XrViewfinderState.location	Viewfinder Location	Last known location of the viewfinder in world space	Float	TRANSLATION	LENGTH	3	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0
+XrViewfinderState.orientation	Viewfinder Rotation	Last known orientation of the viewfinder in world space	Float	QUATERNION	NONE	4	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0,0.0
+XrViewfinderState.capture_dof_enabled	Viewfinder Capture Depth of Field Enabled	Enable viewfinder capture depth of field	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+XrViewfinderState.capture_lens_focal	Viewfinder Capture Focal Length	Viewfinder capture focal length value in millimeters	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+XrViewfinderState.capture_dof_distance	Viewfinder Capture Focus Distance	Viewfinder capture distance to the focus point for depth of field	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+XrViewfinderState.capture_dof_fstop	Viewfinder Capture F-Stop	Viewfinder capture f-stop ratio	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+XrViewfinderState.playback_show_active_capture_in_space_enabled	Viewfinder Playback Show active capture in space enabled	Display active capture in space when in Viewfinder Playback mode	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+XrViewfinderState.active_mode	Viewfinder Mode	Active viewfinder mode, live or playback	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LIVE
+XrViewfinderState.active_action_live	Viewfinder Live Action	Active viewfinder live action	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LENS
+XrViewfinderState.active_action_playback	Viewfinder Playback Action	Active viewfinder playback action	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:BROWSE
+XrViewfinderState.active_action_confirm	Viewfinder Confirm Action	Active viewfinder confirm action	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:CONFIRM
+wmOwnerID.name	Name		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+VIEW3D_OT_select_box.mode	Mode		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:SET

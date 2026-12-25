@@ -1,0 +1,138 @@
+form
+panel	REFERENCE_PT_opening		headless,closed_when:closed.REFERENCE_PT_opening	sheet.opening
+node	body	0	mode.image	label	Import a front and a side drawing at the same scale with File ▸ Import Images…. Character sheets work best.
+node	body	0	mode.cut_out	label	{text:cut.not_mesh}
+node	body	0	mode.align	tooltip	Find the subject in every view and line them up at the real height below.
+node	body	1		operator	sidebar.auto_align	Auto Align
+node	body	0	mode.align	real	sidebar.real_height	Real height	0.001	10000	0.01	2	LENGTH
+node	body	0	mode.align	label	How tall the subject really is, top guide to ground. Every view shares it, so a front and a side drawn at different sizes still build the right shape.
+panel_each	references	REFERENCE_PT_reference_{id}	{label}	closed_when:closed.REFERENCE_PT_reference_{id}	mode.image
+node	body	0		spaced_row
+node	body	1		thumbnail	{picture}	48
+node	body	1		column
+node	body	2		toned	{label}	normal
+node	body	2		toned	{detail}	dimmed
+node	body	0		options_choice	sidebar.view.{id}	View	views
+node	body	0		real	sidebar.height.{id}	Height	0.001	10000	0.01	2	LENGTH
+node	body	0		real	sidebar.u.{id}	Offset U	-1000000	1000000	0.01	2
+node	body	0		real	sidebar.v.{id}	Offset V	-1000000	1000000	0.01	2
+node	body	0		toggle	sidebar.flip.{id}	Flip Horizontally
+node	body	0		operator	sidebar.remove_reference.{id}	Remove Reference
+panel	REFERENCE_PT_{text:cut.title}	{text:cut.title}	closed_when:closed.REFERENCE_PT_{text:cut.title}	cut.active
+node	body	0		split	0.42
+node	body	1		label	Points
+node	body	1		toned	{text:cut.points}	normal
+node	body	0		split	0.42
+node	body	1		label	Outline
+node	body	1		toned	{text:cut.status}	normal
+node	body	0		tooltip	Trace the subject automatically. On a busy background, Melyth asks for a box instead.
+node	body	1		operator	sidebar.auto_outline	Auto Outline
+node	body	0		toggle	sidebar.lasso	Lasso
+node	body	0		toggle	sidebar.box	Box
+node	body	0		enabled	cut.closed
+node	body	1		toggle	sidebar.hide_background	Hide Background
+node	body	0		enabled	!cut.closed
+node	body	1		toggle	sidebar.magnetic_lasso	Magnetic Lasso
+node	body	0		enabled	cut.closed
+node	body	1		operator	sidebar.snap_to_edges	Snap to Edges
+node	body	0		tooltip	Tighten each point onto the nearest edge, keeping the points you placed. Hold ⌥ while placing a point to put it on the edge.
+node	body	1		enabled	cut.closed
+node	body	2		operator	sidebar.refine_outline	Refine
+node	body	0		enabled	cut.has_outline
+node	body	1		operator	sidebar.clear_outline	Clear Outline
+panel	REFERENCE_PT_Grid	Grid	closed_when:closed.REFERENCE_PT_Grid	cut.active
+node	body	0		toggle	sidebar.show_grid	Show Grid
+node	body	0		enabled	sidebar.show_grid
+node	body	1		options_choice	sidebar.rows	Rows	grid_rows
+node	body	1		toggle	sidebar.snap_to_grid	Snap to Grid
+node	body	0	!grid.aligned	label	Rows divide the whole picture. Align the views and they divide the subject instead, so a row is the same height in every view.
+node	body	0	grid.aligned	label	Rows divide the subject from the top guide to the ground, so a row is the same height in every view. Hold ⌘ to place a point off the grid.
+panel	REFERENCE_PT_Every view	Every view	closed_when:closed.REFERENCE_PT_Every view	cut.active
+node	body	0		each	cut.statuses
+node	body	1		split	0.42
+node	body	2		label	{label}
+node	body	2		toned	{detail}	{text:tone.{id}}
+node	body	0		label	The shape appears once a front or back view and a side view each have a closed outline.
+panel	REFERENCE_PT_Pen	Pen	closed_when:closed.REFERENCE_PT_Pen	mode.cut_out
+node	body	0		label	Click to add a corner, or drag to add a curve.
+node	body	0		label	Click the first point to close the outline.
+node	body	0		label	Drag points and handles to adjust. ⌥ breaks a curve's handles.
+node	body	0		label	Double-click a point to switch corner and curve. ⌫ deletes it.
+node	body	0		label	Two fingers pan, pinch zooms.
+node	body	0		label	Auto Outline traces a subject on a plain background, while Lasso or Box cut one out of a busy background.
+panel	REFERENCE_PT_Views	Views	closed_when:closed.REFERENCE_PT_Views	mode.align
+node	body	0		each	align.views
+node	body	1		split	0.42
+node	body	2		label	{label}
+node	body	2		toned	{detail}	{text:tone.{id}}
+panel	REFERENCE_PT_Guides	Guides	closed_when:closed.REFERENCE_PT_Guides	mode.align
+node	body	0		label	Drag the top line to the top of the subject and the ground line to where it stands.
+node	body	0		label	Drag the centre line to its middle.
+node	body	0		label	Auto Align places all three from the traced outline, or finds the subject itself.
+panel	REFERENCE_PT_Skeleton	Skeleton	closed_when:closed.REFERENCE_PT_Skeleton	mode.rig && !rig.skeleton
+node	body	0		label	Add a skeleton with Add ▸ Skeleton in the 3D view's header.
+node	body	0	!rig.aligned	label	Align the views first: the skeleton is placed by each view's top, ground and centre.
+node	body	0	rig.aligned	label	Puts 30 joints on every aligned view, sized to the real height, ready to drag onto the person.
+panel	REFERENCE_PT_Next Joint	Next Joint	closed_when:closed.REFERENCE_PT_Next Joint	mode.rig && rig.skeleton && rig.checklist
+node	body	0	rig.next	label	{text:rig.next_prompt}
+node	body	0	rig.next	operator	sidebar.show_me	Show Me
+node	body	0	!rig.next	toned	Every joint is placed	info
+node	body	0		progress	{text:rig.placed}	{text:rig.placed_fraction}
+node	body	0		label	Hollow rings are guesses. Click where the joint really is, or click its ring if the guess is already right, and the next joint follows.
+panel	REFERENCE_PT_Bone Widths	Bone Widths	closed_when:closed.REFERENCE_PT_Bone Widths	mode.rig && rig.skeleton && sheet.reference
+node	body	0		toggle	sidebar.measure_widths	Measure Widths
+node	body	0		tooltip	Measure every joint on this view to the cut-out's edges, across its bone. One undo step.
+node	body	1		operator	sidebar.measure_from_cut_out	Measure from Cut-Out
+node	body	0		progress	{text:rig.measured}	{text:rig.measured_fraction}
+node	body	0		label	Measure from Cut-Out finds the body's edges across every joint. To fix one, turn on Measure Widths and click its two edges: a click near the suggested edge lands on it, otherwise on the grid (hold ⌘ to click off it). The front gives the width and the side the depth, and each bone becomes a tapered segment in the 3D view.
+panel	REFERENCE_PT_Centre	Centre	closed_when:closed.REFERENCE_PT_Centre	mode.rig && rig.skeleton
+node	body	0		each	rig.joints.centre
+node	body	1		spaced_row
+node	body	2		toggle	sidebar.joint.{id}	{label}
+node	body	2		toned	{detail}	{text:tone.joint.{id}}	right
+panel	REFERENCE_PT_Left	Left	closed_when:closed.REFERENCE_PT_Left	mode.rig && rig.skeleton
+node	body	0		each	rig.joints.left
+node	body	1		spaced_row
+node	body	2		toggle	sidebar.joint.{id}	{label}
+node	body	2		toned	{detail}	{text:tone.joint.{id}}	right
+panel	REFERENCE_PT_Right	Right	closed_when:closed.REFERENCE_PT_Right	mode.rig && rig.skeleton
+node	body	0		each	rig.joints.right
+node	body	1		spaced_row
+node	body	2		toggle	sidebar.joint.{id}	{label}
+node	body	2		toned	{detail}	{text:tone.joint.{id}}	right
+node	body	0		operator	sidebar.remove_skeleton	Remove Skeleton
+node	body	0		label	Drag joints onto the person in every view. A joint a view cannot see — the far arm on a side view — takes its depth from the other side.
+panel	REFERENCE_PT_Grid	Grid	closed_when:closed.REFERENCE_PT_Grid	mode.rig && sheet.reference
+node	body	0		toggle	sidebar.show_grid	Show Grid
+node	body	0		enabled	sidebar.show_grid
+node	body	1		options_choice	sidebar.rows	Rows	grid_rows
+node	body	1		toggle	sidebar.snap_to_grid	Snap to Grid
+node	body	0	!grid.aligned	label	Rows divide the whole picture. Align the views and they divide the subject instead, so a row is the same height in every view.
+node	body	0	grid.aligned	label	Rows divide the subject from the top guide to the ground, so a row is the same height in every view. Hold ⌘ to place a point off the grid.
+panel	REFERENCE_PT_Net	Net	closed_when:closed.REFERENCE_PT_Net	mode.net
+node	body	0	net.skeleton	operator	sidebar.wrap_bones	Wrap Measured Bones in Net
+node	body	0	net.skeleton	dimmed	{text:net.wrapped}
+node	body	0	net.skeleton	label	Each bone with measured widths gets a cage of three rings sized from them. Drag its points onto the body's edges: a front view sets the width, a side view the depth. Wrapping again starts those nets over.
+node	body	0	!net.skeleton	label	Add a skeleton and measure its widths in Joints mode first.
+panel	REFERENCE_PT_Bones	Bones	closed_when:closed.REFERENCE_PT_Bones	mode.net && net.skeleton
+node	body	0		each	net.bones
+node	body	1		spaced_row
+node	body	2		toggle	sidebar.bone.{id}	{label}
+node	body	2		toned	{detail}	dimmed	right
+panel	REFERENCE_PT_{text:cage.title}	{text:cage.title}	closed_when:closed.REFERENCE_PT_{text:cage.title}	mode.net && net.skeleton && net.cage
+node	body	0		each	net.rings
+node	body	1		spaced_row
+node	body	2		label	{label}
+node	body	2		tooltip	Remove this ring. A net keeps at least two
+node	body	3		enabled	entry.enabled
+node	body	4		operator	sidebar.remove_ring.{text:cage.bone}.{id}		REMOVE
+node	body	0		operator	sidebar.add_ring.{text:cage.bone}	Add Ring
+node	body	0		operator	sidebar.remove_net.{text:cage.bone}	Remove Net
+node	body	0		label	Add a ring where the shape changes — a calf, a bicep, a waist. It starts between its neighbours.
+panel	REFERENCE_PT_Grid	Grid	closed_when:closed.REFERENCE_PT_Grid	mode.net && sheet.reference
+node	body	0		toggle	sidebar.show_grid	Show Grid
+node	body	0		enabled	sidebar.show_grid
+node	body	1		options_choice	sidebar.rows	Rows	grid_rows
+node	body	1		toggle	sidebar.snap_to_grid	Snap to Grid
+node	body	0	!grid.aligned	label	Rows divide the whole picture. Align the views and they divide the subject instead, so a row is the same height in every view.
+node	body	0	grid.aligned	label	Rows divide the subject from the top guide to the ground, so a row is the same height in every view. Hold ⌘ to place a point off the grid.

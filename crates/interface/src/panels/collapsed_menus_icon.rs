@@ -1,0 +1,1 @@
+pub const COLLAPSED_MENUS_ICON: &str = "COLLAPSEMENU";

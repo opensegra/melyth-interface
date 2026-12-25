@@ -1,0 +1,57 @@
+use melyth_action_values::io::export::property::PropertyKind;
+use melyth_action_values::io::export::property::PropertyValue;
+use melyth_actions::data::DataAction;
+use melyth_foundation::interface_draw_list::shown_value::ShownValue;
+use melyth_actions::operator_ids::Action;
+use melyth_operators::properties_property_tools::property_access::engine::PropertyReads;
+use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
+
+use crate::region::live_property_reading::parse_engine_path;
+use crate::region::melyth_region_data_blocks::data_block_browse_request;
+use crate::region::melyth_region_node_modifier::node_modifier_property_request;
+use crate::region::melyth_region_node_view::node_view_request;
+use crate::region::melyth_region_widgets::parse_widget_property_request;
+use crate::region::settings_row_reading::settings_row_request;
+
+pub fn property_action_of(
+    engine: &EngineSnapshot,
+    path: &str,
+    shown: &ShownValue,
+    gesture: Option<u64>,
+) -> Option<Action> {
+    if let Some(built) = node_modifier_property_request(engine, path, shown) {
+        return Some(built);
+    }
+
+    let mapped = settings_row_request(engine, path, shown)
+        .or_else(|| parse_widget_property_request(path, shown, gesture))
+        .or_else(|| node_view_request(engine, engine.project().active_part(), path, shown, gesture))
+        .or_else(|| data_block_browse_request(path, shown));
+    if mapped.is_some() {
+        return mapped;
+    }
+
+    let path = parse_engine_path(path).ok()?;
+    let element_kind = engine.property(&path).ok().map(|reading| reading.kind);
+    let property_value = property_value_of(shown, element_kind)?;
+
+    Some(Action::Data(DataAction::SetProperty { path, value: property_value, scope: Default::default(), gesture }))
+}
+
+fn property_value_of(shown: &ShownValue, element_kind: Option<PropertyKind>) -> Option<PropertyValue> {
+    match shown {
+        ShownValue::Flag(flag) => Some(PropertyValue::Boolean(*flag)),
+        ShownValue::Whole(whole) => Some(PropertyValue::Int(*whole)),
+        ShownValue::Real(real) => Some(PropertyValue::Float(*real)),
+        ShownValue::Reals(reals) => Some(match element_kind {
+            Some(PropertyKind::Boolean) => PropertyValue::Booleans(reals.iter().map(|real| *real != 0.0).collect()),
+            Some(PropertyKind::Int) => PropertyValue::Ints(reals.iter().map(|real| *real as i64).collect()),
+            _ => PropertyValue::Floats(reals.clone()),
+        }),
+        ShownValue::Flags(flags) => Some(PropertyValue::Booleans(flags.clone())),
+        ShownValue::Choice(choice) => Some(PropertyValue::Choice(choice.clone())),
+        ShownValue::Text(text) => Some(PropertyValue::Text(text.clone())),
+        ShownValue::Missing => None,
+    }
+}

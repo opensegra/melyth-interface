@@ -1,0 +1,49 @@
+form	split
+panel	editing.new_objects	New Objects
+node	body	0		listed	editing.material_link	Link Materials To
+node	body	0		listed	editing.align_to	Align To
+node	body	0		toggle	editing.enter_edit_mode	Enter Edit Mode
+node	body	0		real	editing.instance_empty_size	Instance Empty Size	0.001	1000000	1	3	m
+panel	editing.copy_on_duplicate	Copy on Duplicate
+node	body	0		toggle	editing.duplicate.action	Action
+node	body	0		toggle	editing.duplicate.armature	Armature
+node	body	0		toggle	editing.duplicate.camera	Camera
+node	body	0		toggle	editing.duplicate.curve	Curve
+node	body	0		toggle	editing.duplicate.curves	Curves
+node	body	0		arriving	Grease Pencil	#157
+node	body	0		toggle	editing.duplicate.lattice	Lattice
+node	body	0		toggle	editing.duplicate.light	Light
+node	body	0		toggle	editing.duplicate.lightprobe	Light Probe
+node	body	0		toggle	editing.duplicate.material	Material
+node	body	0		toggle	editing.duplicate.mesh	Mesh
+node	body	0		toggle	editing.duplicate.metaball	Metaball
+node	body	0		toggle	editing.duplicate.node_tree	Node Tree
+node	body	0		arriving	Particle	#155
+node	body	0		toggle	editing.duplicate.point_cloud	Point Cloud
+node	body	0		arriving	Speaker	#157
+node	body	0		toggle	editing.duplicate.surface	Surface
+node	body	0		toggle	editing.duplicate.text	Text
+node	body	0		toggle	editing.duplicate.volume	Volume
+panel	editing.cursor	3D Cursor
+node	body	0		toggle	editing.surface_project	Surface Project
+node	body	0		toggle	editing.lock_adjust	Lock Adjust
+panel	editing.grease_pencil	Grease Pencil
+node	body	0		arriving	Manhattan Distance	#157
+node	body	0		arriving	Euclidean Distance	#157
+panel	editing.annotations	Annotations
+node	body	0		arriving	Default Color	#157
+node	body	0		arriving	Eraser Radius	#157
+panel	editing.weight_paint	Weight Paint
+node	body	0		arriving	Custom Gradient	#157
+panel	editing.text_editor	Text Editor
+node	body	0		arriving	Auto Close Character Pairs	#157
+panel	editing.node_editor	Node Editor
+node	body	0		row
+node	body	1		toggle	editing.auto_offset	Auto-Offset
+node	body	1		enabled	editing.auto_offset
+node	body	2		whole	editing.auto_offset_margin	Auto-offset Margin	0	255
+node	body	0		whole	editing.preview_resolution	Preview Resolution	50	250	px
+panel	editing.video_sequencer	Video Sequencer
+node	body	0		arriving	Connect Strips by Default	#157
+panel	editing.miscellaneous	Miscellaneous
+node	body	0		colour	editing.sculpt_overlay_color	Sculpt Overlay Color	0

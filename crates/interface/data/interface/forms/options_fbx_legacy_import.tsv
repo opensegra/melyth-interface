@@ -1,0 +1,30 @@
+form	split
+panel	fbx_legacy_import.include	Include
+node	body	0		toggle	use_custom_normals	Custom Normals
+node	body	0		toggle	use_subsurf	Subdivision Data
+node	body	0		toggle	use_custom_props	Custom Properties
+node	body	0		enabled	use_custom_props
+node	body	1		toggle	use_custom_props_enum_as_string	Import Enums As Strings
+node	body	0		toggle	use_image_search	Image Search
+node	body	0		options_choice	colors_type	Vertex Colors	colors_type
+panel	fbx_legacy_import.transform	Transform
+node	body	0		real	global_scale	Scale	0.001	1000	0.1	3
+node	body	0		real	decal_offset	Decal Offset	0	1	0.1	3
+node	body	0		row
+node	body	1		toggle	bake_space_transform	Apply Transform
+node	body	1		label_icon		ERROR
+node	body	0		toggle	use_prepost_rot	Use Pre/Post Rotation
+panel	fbx_legacy_import.use_manual_orientation	Manual Orientation	switched:use_manual_orientation		fbx_legacy_import.transform
+node	body	0		options_segmented	axis_forward	Forward	axis_forward
+node	body	0		options_segmented	axis_up	Up	axis_up
+panel	fbx_legacy_import.materials	Materials	closed
+node	body	0		options_choice	mtl_name_collision_mode	Material Name Collision	mtl_name_collision_mode
+panel	fbx_legacy_import.use_anim	Animation	closed,switched:use_anim
+node	body	0		real	anim_offset	Animation Offset	-340282346638528860000000000000000000000	340282346638528860000000000000000000000	1	3
+panel	fbx_legacy_import.armature	Armature	closed
+node	body	0		toggle	ignore_leaf_bones	Ignore Leaf Bones
+node	body	0		toggle	force_connect_children	Force Connect Children
+node	body	0		toggle	automatic_bone_orientation	Automatic Bone Orientation
+node	body	0		enabled	!automatic_bone_orientation
+node	body	1		options_choice	primary_bone_axis	Primary Bone Axis	primary_bone_axis
+node	body	1		options_choice	secondary_bone_axis	Secondary Bone Axis	secondary_bone_axis

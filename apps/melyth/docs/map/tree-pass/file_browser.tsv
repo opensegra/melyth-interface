@@ -1,0 +1,5 @@
+widget	part	region	control	intent	component	reads	builder	state
+widget:shading/1/file.sort_column:FILE_SORT_ALPHA	file_browser	Header Ui Window	file.sort_column:FILE_SORT_ALPHA	"intent:Control/""file.sort_column:FILE_SORT_ALPHA"""	Button		crates/interface/src/tree_builders/file_browser_builder.rs	unmapped
+widget:shading/1/menu.FILEBROWSER_MT_select	file_browser	Header Ui Window	menu.FILEBROWSER_MT_select	"intent:Control/""menu.FILEBROWSER_MT_select"""	MenuButton		crates/interface/src/tree_builders/file_browser_builder.rs	unmapped
+widget:shading/1/menu.FILEBROWSER_MT_view	file_browser	Header Ui Window	menu.FILEBROWSER_MT_view	"intent:Control/""menu.FILEBROWSER_MT_view"""	MenuButton		crates/interface/src/tree_builders/file_browser_builder.rs	unmapped
+widget:shading/1/menu.editor_type	file_browser	Header Ui Window	menu.editor_type	"intent:Control/""menu.editor_type"""	MenuButton		crates/interface/src/tree_builders/file_browser_builder.rs	unmapped

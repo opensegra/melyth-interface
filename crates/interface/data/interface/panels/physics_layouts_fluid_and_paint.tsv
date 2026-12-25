@@ -1,0 +1,604 @@
+physics	FLUID
+subpanel	Fluid	-1		0	PHYSICS_PT_fluid
+node	body	0		prop	fluid_type	FluidModifier.fluid_type	-	
+subpanel	Settings	0		0	PHYSICS_PT_settings
+node	body	0		row	0
+node	body	1	$fluid_type == "DOMAIN"	prop	domain_settings.domain_type	FluidDomainSettings.domain_type	-	
+node	body	1	$fluid_type == "FLOW"	prop	flow_settings.flow_type	FluidFlowSettings.flow_type	-	
+node	body	1	$fluid_type == "EFFECTOR"	prop	effector_settings.effector_type	FluidEffectorSettings.effector_type	-	
+node	body	0		column	0
+node	body	1	$fluid_type == "DOMAIN" || $flow_settings.flow_type == "SMOKE" || $flow_settings.flow_type == "LIQUID" || $fluid_type == "EFFECTOR"	column	0
+node	body	2	$fluid_type == "DOMAIN"	prop	domain_settings.resolution_max	FluidDomainSettings.resolution_max	Resolution Divisions	
+node	body	2	$fluid_type == "DOMAIN"	prop	domain_settings.time_scale	FluidDomainSettings.time_scale	Time Scale	
+node	body	2	$fluid_type == "FLOW" && $flow_settings.flow_type == "SMOKE" || $flow_settings.flow_type == "LIQUID"	prop	flow_settings.flow_behavior	FluidFlowSettings.flow_behavior	-	
+node	body	2	$fluid_type == "FLOW" && $flow_settings.flow_type == "SMOKE" || $flow_settings.flow_type == "LIQUID"	prop	flow_settings.subframes	FluidFlowSettings.subframes	Sampling Substeps	
+node	body	2	$fluid_type == "FLOW" && $flow_settings.flow_type == "SMOKE"	prop	flow_settings.smoke_color	FluidFlowSettings.smoke_color	Smoke Color	
+node	body	2	$fluid_type == "EFFECTOR"	prop	effector_settings.subframes	FluidEffectorSettings.subframes	Sampling Substeps	
+node	body	2	$fluid_type == "EFFECTOR"	prop	effector_settings.surface_distance	FluidEffectorSettings.surface_distance	Surface Thickness	
+node	body	1	$fluid_type == "DOMAIN" || $fluid_type == "EFFECTOR"	column	0
+node	body	2	$fluid_type == "DOMAIN"	prop	domain_settings.use_adaptive_timesteps	FluidDomainSettings.use_adaptive_timesteps	-	
+node	body	2	$fluid_type == "DOMAIN"	column	1
+node	body	3	$fluid_type == "DOMAIN"	prop	domain_settings.cfl_condition	FluidDomainSettings.cfl_condition	CFL Number	
+node	body	3	$fluid_type == "DOMAIN"	prop	domain_settings.timesteps_max	FluidDomainSettings.timesteps_max	Timesteps Maximum	
+node	body	3	$fluid_type == "DOMAIN"	prop	domain_settings.timesteps_min	FluidDomainSettings.timesteps_min	Minimum	
+node	body	2	$fluid_type == "DOMAIN"	separator
+node	body	2	$fluid_type == "EFFECTOR"	prop	effector_settings.use_effector	FluidEffectorSettings.use_effector	Use Effector	
+node	body	2	$fluid_type == "EFFECTOR"	prop	effector_settings.use_plane_init	FluidEffectorSettings.use_plane_init	Is Planar	
+node	body	1	$fluid_type == "DOMAIN"	column	0
+node	body	2	$fluid_type == "DOMAIN"	column	0
+node	body	3	$fluid_type == "DOMAIN"	prop	domain_settings.gravity	FluidDomainSettings.gravity	Scene Gravity	
+node	body	1	$fluid_type == "DOMAIN" || $flow_settings.flow_type == "FIRE" || $flow_settings.flow_type == "BOTH"	column	0
+node	body	2	$fluid_type == "DOMAIN" && $domain_settings.domain_type == "GAS" || $domain_settings.use_noise || $domain_settings.use_adaptive_domain || $domain_settings.use_guide || $domain_settings.show_gridlines	prop	domain_settings.clipping	FluidDomainSettings.clipping	Empty Space	
+node	body	2	$fluid_type == "DOMAIN"	prop	domain_settings.delete_in_obstacle	FluidDomainSettings.delete_in_obstacle	Delete in Obstacle	
+node	body	2	$flow_settings.flow_type == "FIRE" || $flow_settings.flow_type == "BOTH"	prop	flow_settings.flow_behavior	FluidFlowSettings.flow_behavior	-	
+node	body	2	$flow_settings.flow_type == "FIRE" || $flow_settings.flow_type == "BOTH"	prop	flow_settings.subframes	FluidFlowSettings.subframes	Sampling Substeps	
+node	body	2	$flow_settings.flow_type == "BOTH"	prop	flow_settings.smoke_color	FluidFlowSettings.smoke_color	Smoke Color	
+node	body	1	$fluid_type == "FLOW" && $flow_settings.flow_type == "SMOKE" || $flow_settings.flow_type == "FIRE" || $flow_settings.flow_type == "BOTH"	column	1
+node	body	2	$fluid_type == "FLOW" && $flow_settings.flow_type == "SMOKE" || $flow_settings.flow_type == "FIRE" || $flow_settings.flow_type == "BOTH"	prop	flow_settings.use_absolute	FluidFlowSettings.use_absolute	Absolute Density	
+node	body	2	$fluid_type == "FLOW" && $flow_settings.flow_type == "SMOKE" || $flow_settings.flow_type == "BOTH"	prop	flow_settings.temperature	FluidFlowSettings.temperature	Initial Temperature	
+node	body	2	$fluid_type == "FLOW" && $flow_settings.flow_type == "SMOKE" || $flow_settings.flow_type == "BOTH"	prop	flow_settings.density	FluidFlowSettings.density	Density	
+node	body	2	$flow_settings.flow_type == "FIRE" || $flow_settings.flow_type == "BOTH"	prop	flow_settings.fuel_amount	FluidFlowSettings.fuel_amount	Fuel	
+node	body	2	$fluid_type == "FLOW" && $flow_settings.flow_type == "SMOKE" || $flow_settings.flow_type == "FIRE" || $flow_settings.flow_type == "BOTH"	separator
+node	body	2	$fluid_type == "FLOW" && $flow_settings.flow_type == "SMOKE" || $flow_settings.flow_type == "FIRE" || $flow_settings.flow_type == "BOTH"	prop	flow_settings.density_vertex_group	FluidFlowSettings.density_vertex_group	Vertex Group	
+node	body	0		enabled	!$domain_settings.use_guide && Object.mode == "OBJECT" || !$domain_settings.use_guide && $domain_settings.has_cache_baked_guide && Object.mode == "OBJECT" || !$domain_settings.use_guide && $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_source != "DOMAIN" && Object.mode == "OBJECT" || !$domain_settings.use_guide && $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_parent && Object.mode == "OBJECT" || $domain_settings.has_cache_baked_guide && !$domain_settings.use_guide && Object.mode == "OBJECT" || $domain_settings.has_cache_baked_guide && Object.mode == "OBJECT" || $domain_settings.has_cache_baked_guide && $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_source != "DOMAIN" && Object.mode == "OBJECT" || $domain_settings.has_cache_baked_guide && $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_parent && Object.mode == "OBJECT" || $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_source != "DOMAIN" && !$domain_settings.use_guide && Object.mode == "OBJECT" || $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_source != "DOMAIN" && $domain_settings.has_cache_baked_guide && Object.mode == "OBJECT" || $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_source != "DOMAIN" && Object.mode == "OBJECT" || $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_source != "DOMAIN" && $domain_settings.guide_parent && Object.mode == "OBJECT" || $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_parent && !$domain_settings.use_guide && Object.mode == "OBJECT" || $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_parent && $domain_settings.has_cache_baked_guide && Object.mode == "OBJECT" || $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_parent && $domain_settings.guide_source != "DOMAIN" && Object.mode == "OBJECT" || $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_parent && Object.mode == "OBJECT"
+node	body	1	$fluid_type == "DOMAIN" && $domain_settings.cache_type == "MODULAR" && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && !$domain_settings.is_cache_baking_data && $domain_settings.cache_frame_pause_data < $domain_settings.cache_frame_end	operator	fluid.bake_data	Resume		
+node	body	0		enabled	!$domain_settings.use_guide && Object.mode == "OBJECT" || !$domain_settings.use_guide && $domain_settings.has_cache_baked_guide && Object.mode == "OBJECT" || !$domain_settings.use_guide && $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_source != "DOMAIN" && Object.mode == "OBJECT" || !$domain_settings.use_guide && $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_parent && Object.mode == "OBJECT" || $domain_settings.has_cache_baked_guide && !$domain_settings.use_guide && Object.mode == "OBJECT" || $domain_settings.has_cache_baked_guide && Object.mode == "OBJECT" || $domain_settings.has_cache_baked_guide && $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_source != "DOMAIN" && Object.mode == "OBJECT" || $domain_settings.has_cache_baked_guide && $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_parent && Object.mode == "OBJECT" || $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_source != "DOMAIN" && !$domain_settings.use_guide && Object.mode == "OBJECT" || $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_source != "DOMAIN" && $domain_settings.has_cache_baked_guide && Object.mode == "OBJECT" || $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_source != "DOMAIN" && Object.mode == "OBJECT" || $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_source != "DOMAIN" && $domain_settings.guide_parent && Object.mode == "OBJECT" || $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_parent && !$domain_settings.use_guide && Object.mode == "OBJECT" || $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_parent && $domain_settings.has_cache_baked_guide && Object.mode == "OBJECT" || $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_parent && $domain_settings.guide_source != "DOMAIN" && Object.mode == "OBJECT" || $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_parent && Object.mode == "OBJECT"
+node	body	1	$fluid_type == "DOMAIN" && $domain_settings.cache_type == "MODULAR" && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && !$domain_settings.is_cache_baking_data && $domain_settings.cache_frame_pause_data < $domain_settings.cache_frame_end	operator	fluid.free_data	Free		
+node	body	0		enabled	!$domain_settings.use_guide && Object.mode == "OBJECT" || !$domain_settings.use_guide && $domain_settings.has_cache_baked_guide && Object.mode == "OBJECT" || !$domain_settings.use_guide && $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_source != "DOMAIN" && Object.mode == "OBJECT" || !$domain_settings.use_guide && $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_parent && Object.mode == "OBJECT" || $domain_settings.has_cache_baked_guide && !$domain_settings.use_guide && Object.mode == "OBJECT" || $domain_settings.has_cache_baked_guide && Object.mode == "OBJECT" || $domain_settings.has_cache_baked_guide && $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_source != "DOMAIN" && Object.mode == "OBJECT" || $domain_settings.has_cache_baked_guide && $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_parent && Object.mode == "OBJECT" || $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_source != "DOMAIN" && !$domain_settings.use_guide && Object.mode == "OBJECT" || $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_source != "DOMAIN" && $domain_settings.has_cache_baked_guide && Object.mode == "OBJECT" || $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_source != "DOMAIN" && Object.mode == "OBJECT" || $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_source != "DOMAIN" && $domain_settings.guide_parent && Object.mode == "OBJECT" || $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_parent && !$domain_settings.use_guide && Object.mode == "OBJECT" || $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_parent && $domain_settings.has_cache_baked_guide && Object.mode == "OBJECT" || $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_parent && $domain_settings.guide_source != "DOMAIN" && Object.mode == "OBJECT" || $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_parent && Object.mode == "OBJECT"
+node	body	1		enabled	never
+node	body	2	$fluid_type == "DOMAIN" && $domain_settings.cache_type == "MODULAR" && !$domain_settings.cache_resumable && $domain_settings.is_cache_baking_data && !$domain_settings.has_cache_baked_data || $fluid_type == "DOMAIN" && $domain_settings.cache_type == "MODULAR" && !$domain_settings.has_cache_baked_data && $domain_settings.is_cache_baking_data || $fluid_type == "DOMAIN" && $domain_settings.cache_type == "MODULAR" && $domain_settings.is_cache_baking_data && !$domain_settings.has_cache_baked_data || $fluid_type == "DOMAIN" && $domain_settings.cache_type == "MODULAR" && $domain_settings.cache_frame_pause_data >= $domain_settings.cache_frame_end && $domain_settings.is_cache_baking_data && !$domain_settings.has_cache_baked_data	operator	fluid.pause_bake	Baking Data - ESC to pause		
+node	body	0		enabled	!$domain_settings.use_guide && Object.mode == "OBJECT" || !$domain_settings.use_guide && $domain_settings.has_cache_baked_guide && Object.mode == "OBJECT" || !$domain_settings.use_guide && $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_source != "DOMAIN" && Object.mode == "OBJECT" || !$domain_settings.use_guide && $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_parent && Object.mode == "OBJECT" || $domain_settings.has_cache_baked_guide && !$domain_settings.use_guide && Object.mode == "OBJECT" || $domain_settings.has_cache_baked_guide && Object.mode == "OBJECT" || $domain_settings.has_cache_baked_guide && $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_source != "DOMAIN" && Object.mode == "OBJECT" || $domain_settings.has_cache_baked_guide && $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_parent && Object.mode == "OBJECT" || $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_source != "DOMAIN" && !$domain_settings.use_guide && Object.mode == "OBJECT" || $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_source != "DOMAIN" && $domain_settings.has_cache_baked_guide && Object.mode == "OBJECT" || $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_source != "DOMAIN" && Object.mode == "OBJECT" || $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_source != "DOMAIN" && $domain_settings.guide_parent && Object.mode == "OBJECT" || $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_parent && !$domain_settings.use_guide && Object.mode == "OBJECT" || $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_parent && $domain_settings.has_cache_baked_guide && Object.mode == "OBJECT" || $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_parent && $domain_settings.guide_source != "DOMAIN" && Object.mode == "OBJECT" || $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_parent && Object.mode == "OBJECT"
+node	body	1	$fluid_type == "DOMAIN" && $domain_settings.cache_type == "MODULAR" && !$domain_settings.cache_resumable && !$domain_settings.is_cache_baking_data && !$domain_settings.has_cache_baked_data || $fluid_type == "DOMAIN" && $domain_settings.cache_type == "MODULAR" && !$domain_settings.has_cache_baked_data && !$domain_settings.is_cache_baking_data || $fluid_type == "DOMAIN" && $domain_settings.cache_type == "MODULAR" && $domain_settings.cache_frame_pause_data >= $domain_settings.cache_frame_end && !$domain_settings.is_cache_baking_data && !$domain_settings.has_cache_baked_data	operator	fluid.bake_data	Bake Data		
+node	body	0		enabled	!$domain_settings.use_guide && Object.mode == "OBJECT" || !$domain_settings.use_guide && $domain_settings.has_cache_baked_guide && Object.mode == "OBJECT" || !$domain_settings.use_guide && $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_source != "DOMAIN" && Object.mode == "OBJECT" || !$domain_settings.use_guide && $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_parent && Object.mode == "OBJECT" || $domain_settings.has_cache_baked_guide && !$domain_settings.use_guide && Object.mode == "OBJECT" || $domain_settings.has_cache_baked_guide && Object.mode == "OBJECT" || $domain_settings.has_cache_baked_guide && $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_source != "DOMAIN" && Object.mode == "OBJECT" || $domain_settings.has_cache_baked_guide && $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_parent && Object.mode == "OBJECT" || $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_source != "DOMAIN" && !$domain_settings.use_guide && Object.mode == "OBJECT" || $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_source != "DOMAIN" && $domain_settings.has_cache_baked_guide && Object.mode == "OBJECT" || $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_source != "DOMAIN" && Object.mode == "OBJECT" || $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_source != "DOMAIN" && $domain_settings.guide_parent && Object.mode == "OBJECT" || $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_parent && !$domain_settings.use_guide && Object.mode == "OBJECT" || $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_parent && $domain_settings.has_cache_baked_guide && Object.mode == "OBJECT" || $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_parent && $domain_settings.guide_source != "DOMAIN" && Object.mode == "OBJECT" || $domain_settings.guide_source != "EFFECTOR" && $domain_settings.guide_parent && Object.mode == "OBJECT"
+node	body	1	$fluid_type == "DOMAIN" && $domain_settings.cache_type == "MODULAR" && !$domain_settings.cache_resumable && !$domain_settings.is_cache_baking_data && $domain_settings.has_cache_baked_data || $fluid_type == "DOMAIN" && $domain_settings.cache_type == "MODULAR" && !$domain_settings.cache_resumable && $domain_settings.has_cache_baked_data || $fluid_type == "DOMAIN" && $domain_settings.cache_type == "MODULAR" && !$domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && $domain_settings.is_cache_baking_data || $fluid_type == "DOMAIN" && $domain_settings.cache_type == "MODULAR" && $domain_settings.is_cache_baking_data && $domain_settings.has_cache_baked_data || $fluid_type == "DOMAIN" && $domain_settings.cache_type == "MODULAR" && $domain_settings.cache_frame_pause_data >= $domain_settings.cache_frame_end && !$domain_settings.is_cache_baking_data && $domain_settings.has_cache_baked_data || $fluid_type == "DOMAIN" && $domain_settings.cache_type == "MODULAR" && $domain_settings.cache_frame_pause_data >= $domain_settings.cache_frame_end && $domain_settings.has_cache_baked_data || $fluid_type == "DOMAIN" && $domain_settings.cache_type == "MODULAR" && $domain_settings.cache_frame_pause_data >= $domain_settings.cache_frame_end && $domain_settings.has_cache_baked_data && $domain_settings.is_cache_baking_data	operator	fluid.free_data	Free Data		
+node	body	0	$fluid_type == "FLOW" && $flow_settings.flow_behavior == "INFLOW" || $fluid_type == "FLOW" && $flow_settings.flow_behavior == "OUTFLOW"	prop	flow_settings.use_inflow	FluidFlowSettings.use_inflow	Use Flow	
+node	body	0	$fluid_type == "EFFECTOR" && $effector_settings.effector_type == "GUIDE"	prop	effector_settings.velocity_factor	FluidEffectorSettings.velocity_factor	Velocity Factor	
+node	body	0	$fluid_type == "EFFECTOR" && $effector_settings.effector_type == "GUIDE"	prop	effector_settings.guide_mode	FluidEffectorSettings.guide_mode	Guide Mode	
+subpanel	Border Collisions	1	$fluid_type == "DOMAIN"	0	PHYSICS_PT_borders
+node	body	0		column	1
+node	body	1		prop	domain_settings.use_collision_border_front	FluidDomainSettings.use_collision_border_front	-	
+node	body	1		prop	domain_settings.use_collision_border_back	FluidDomainSettings.use_collision_border_back	-	
+node	body	1		prop	domain_settings.use_collision_border_right	FluidDomainSettings.use_collision_border_right	-	
+node	body	1		prop	domain_settings.use_collision_border_left	FluidDomainSettings.use_collision_border_left	-	
+node	body	1		prop	domain_settings.use_collision_border_top	FluidDomainSettings.use_collision_border_top	-	
+node	body	1		prop	domain_settings.use_collision_border_bottom	FluidDomainSettings.use_collision_border_bottom	-	
+subpanel	Adaptive Domain	1	$fluid_type == "DOMAIN" && $domain_settings.domain_type == "GAS" || $domain_settings.use_noise || $domain_settings.use_adaptive_domain || $domain_settings.use_guide || $domain_settings.show_gridlines	1	PHYSICS_PT_adaptive_domain
+node	header	0		prop	domain_settings.use_adaptive_domain	FluidDomainSettings.use_adaptive_domain		
+node	body	0		column	1
+node	body	1		column	0
+node	body	2		prop	domain_settings.additional_res	FluidDomainSettings.additional_res	Add Resolution	
+node	body	2		prop	domain_settings.adapt_margin	FluidDomainSettings.adapt_margin	-	
+node	body	2		separator
+node	body	1		column	0
+node	body	2		prop	domain_settings.adapt_threshold	FluidDomainSettings.adapt_threshold	Threshold	
+subpanel	Gas	0	$fluid_type == "DOMAIN" && $domain_settings.domain_type == "GAS" || $domain_settings.use_noise || $domain_settings.use_adaptive_domain || $domain_settings.use_guide || $domain_settings.show_gridlines	0	PHYSICS_PT_smoke
+node	body	0		column	0
+node	body	1		column	1
+node	body	2		prop	domain_settings.alpha	FluidDomainSettings.alpha	Buoyancy Density	
+node	body	2		prop	domain_settings.beta	FluidDomainSettings.beta	Heat	
+node	body	1		column	0
+node	body	2		prop	domain_settings.vorticity	FluidDomainSettings.vorticity	-	
+subpanel	Dissolve	4	$fluid_type == "DOMAIN" && $domain_settings.domain_type == "GAS" || $domain_settings.use_noise || $domain_settings.use_adaptive_domain || $domain_settings.use_guide || $domain_settings.show_gridlines	1	PHYSICS_PT_smoke_dissolve
+node	header	0		prop	domain_settings.use_dissolve_smoke	FluidDomainSettings.use_dissolve_smoke		
+node	body	0		column	0
+node	body	1		column	0
+node	body	2		prop	domain_settings.dissolve_speed	FluidDomainSettings.dissolve_speed	Time	
+node	body	1		column	0
+node	body	2		prop	domain_settings.use_dissolve_smoke_log	FluidDomainSettings.use_dissolve_smoke_log	Slow	
+subpanel	Noise	4	$fluid_type == "DOMAIN" && $domain_settings.domain_type == "GAS" || $domain_settings.use_noise || $domain_settings.use_adaptive_domain || $domain_settings.use_guide || $domain_settings.show_gridlines	1	PHYSICS_PT_noise
+node	header	0		prop	domain_settings.use_noise	FluidDomainSettings.use_noise		
+node	body	0		column	0
+node	body	1		column	0
+node	body	2		prop	domain_settings.noise_scale	FluidDomainSettings.noise_scale	Upres Factor	
+node	body	2		prop	domain_settings.noise_strength	FluidDomainSettings.noise_strength	Strength	
+node	body	1		column	0
+node	body	2		prop	domain_settings.noise_pos_scale	FluidDomainSettings.noise_pos_scale	Scale	
+node	body	2		prop	domain_settings.noise_time_anim	FluidDomainSettings.noise_time_anim	Time	
+node	body	0		enabled	$domain_settings.has_cache_baked_data && $domain_settings.use_noise && $domain_settings.cache_resumable && Object.mode == "OBJECT" || $domain_settings.has_cache_baked_data && !$domain_settings.use_noise && Object.mode == "OBJECT"
+node	body	1		active	$domain_settings.use_noise
+node	body	2	$domain_settings.cache_type == "MODULAR" && $domain_settings.has_cache_baked_noise && !$domain_settings.is_cache_baking_noise && $domain_settings.cache_frame_pause_noise < $domain_settings.cache_frame_end	operator	fluid.bake_noise	Resume		
+node	body	0		enabled	$domain_settings.has_cache_baked_data && $domain_settings.use_noise && $domain_settings.cache_resumable && Object.mode == "OBJECT" || $domain_settings.has_cache_baked_data && !$domain_settings.use_noise && Object.mode == "OBJECT"
+node	body	1		active	$domain_settings.use_noise
+node	body	2	$domain_settings.cache_type == "MODULAR" && $domain_settings.has_cache_baked_noise && !$domain_settings.is_cache_baking_noise && $domain_settings.cache_frame_pause_noise < $domain_settings.cache_frame_end	operator	fluid.free_noise	Free		
+node	body	0		enabled	$domain_settings.has_cache_baked_data && $domain_settings.use_noise && $domain_settings.cache_resumable && Object.mode == "OBJECT" || $domain_settings.has_cache_baked_data && !$domain_settings.use_noise && Object.mode == "OBJECT"
+node	body	1		active	$domain_settings.use_noise
+node	body	2	$domain_settings.cache_type == "MODULAR" && !$domain_settings.has_cache_baked_noise && !$domain_settings.is_cache_baking_noise || $domain_settings.cache_type == "MODULAR" && $domain_settings.cache_frame_pause_noise >= $domain_settings.cache_frame_end && !$domain_settings.is_cache_baking_noise && !$domain_settings.has_cache_baked_noise	operator	fluid.bake_noise	Bake Noise		
+node	body	0		enabled	$domain_settings.has_cache_baked_data && $domain_settings.use_noise && $domain_settings.cache_resumable && Object.mode == "OBJECT" || $domain_settings.has_cache_baked_data && !$domain_settings.use_noise && Object.mode == "OBJECT"
+node	body	1		active	$domain_settings.use_noise
+node	body	2	$domain_settings.cache_type == "MODULAR" && $domain_settings.is_cache_baking_noise && $domain_settings.has_cache_baked_noise || $domain_settings.cache_type == "MODULAR" && $domain_settings.cache_frame_pause_noise >= $domain_settings.cache_frame_end && $domain_settings.has_cache_baked_noise || $domain_settings.cache_type == "MODULAR" && $domain_settings.cache_frame_pause_noise >= $domain_settings.cache_frame_end && $domain_settings.has_cache_baked_noise && $domain_settings.is_cache_baking_noise || $domain_settings.cache_type == "MODULAR" && $domain_settings.cache_frame_pause_noise >= $domain_settings.cache_frame_end && !$domain_settings.is_cache_baking_noise && $domain_settings.has_cache_baked_noise	operator	fluid.free_noise	Free Noise		
+subpanel	Fire	4	$fluid_type == "DOMAIN" && $domain_settings.domain_type == "GAS" || $domain_settings.use_noise || $domain_settings.use_adaptive_domain || $domain_settings.use_guide || $domain_settings.show_gridlines	1	PHYSICS_PT_fire
+node	body	0		column	0
+node	body	1		column	0
+node	body	2		prop	domain_settings.burning_rate	FluidDomainSettings.burning_rate	Reaction Speed	
+node	body	2		row	0
+node	body	3		column	1
+node	body	4		prop	domain_settings.flame_smoke	FluidDomainSettings.flame_smoke	Flame Smoke	
+node	body	4		prop	domain_settings.flame_vorticity	FluidDomainSettings.flame_vorticity	Vorticity	
+node	body	1		column	1
+node	body	2		prop	domain_settings.flame_max_temp	FluidDomainSettings.flame_max_temp	Temperature Maximum	
+node	body	2		prop	domain_settings.flame_ignition	FluidDomainSettings.flame_ignition	Minimum	
+node	body	2		row	0
+node	body	3		prop	domain_settings.flame_smoke_color	FluidDomainSettings.flame_smoke_color	Smoke Color	
+subpanel	Liquid	0	$domain_settings.domain_type == "LIQUID"	0	PHYSICS_PT_liquid
+node	header	0		prop	domain_settings.use_flip_particles	FluidDomainSettings.use_flip_particles		
+node	body	0		column	0
+node	body	1		column	0
+node	body	2		prop	domain_settings.simulation_method	FluidDomainSettings.simulation_method	-	
+node	body	2		prop	domain_settings.flip_ratio	FluidDomainSettings.flip_ratio	FLIP Ratio	
+node	body	2		prop	domain_settings.sys_particle_maximum	FluidDomainSettings.sys_particle_maximum	System Maximum	
+node	body	2		column	1
+node	body	3		prop	domain_settings.particle_radius	FluidDomainSettings.particle_radius	Particle Radius	
+node	body	3		prop	domain_settings.particle_number	FluidDomainSettings.particle_number	Sampling	
+node	body	3		prop	domain_settings.particle_randomness	FluidDomainSettings.particle_randomness	Randomness	
+node	body	1		column	0
+node	body	2		column	1
+node	body	3		prop	domain_settings.particle_max	FluidDomainSettings.particle_max	Particles Maximum	
+node	body	3		prop	domain_settings.particle_min	FluidDomainSettings.particle_min	Minimum	
+node	body	3		separator
+node	body	3		column	0
+node	body	4		prop	domain_settings.particle_band_width	FluidDomainSettings.particle_band_width	Narrow Band Width	
+node	body	4		column	0
+node	body	5		prop	domain_settings.use_fractions	FluidDomainSettings.use_fractions	Fractional Obstacles	
+node	body	5		column	0
+node	body	6		prop	domain_settings.fractions_distance	FluidDomainSettings.fractions_distance	Obstacle Distance	
+node	body	6		prop	domain_settings.fractions_threshold	FluidDomainSettings.fractions_threshold	Threshold	
+subpanel	Diffusion	8	$domain_settings.domain_type == "LIQUID"	1	PHYSICS_PT_diffusion
+node	header	0		prop	domain_settings.use_diffusion	FluidDomainSettings.use_diffusion		
+node	header	0		operator	popover.FLUID_PT_presets	Presets	PRESET	#748
+node	body	0		column	0
+node	body	1		column	1
+node	body	2		prop	domain_settings.viscosity_base	FluidDomainSettings.viscosity_base	Base	
+node	body	2		prop	domain_settings.viscosity_exponent	FluidDomainSettings.viscosity_exponent	Exponent	slider
+node	body	1		column	0
+node	body	2		prop	domain_settings.surface_tension	FluidDomainSettings.surface_tension	Surface Tension	
+subpanel	High Viscosity Solver	9	$domain_settings.domain_type == "LIQUID"	1	PHYSICS_PT_viscosity
+node	header	0		prop	domain_settings.use_viscosity	FluidDomainSettings.use_viscosity		
+node	body	0		column	0
+node	body	1		column	1
+node	body	2		prop	domain_settings.viscosity_value	FluidDomainSettings.viscosity_value	Strength	
+subpanel	Particles	8	$domain_settings.domain_type == "LIQUID"	1	PHYSICS_PT_particles
+node	body	0		column	0
+node	body	1		column	0
+node	body	2		row	0
+node	body	3		prop	domain_settings.use_spray_particles	FluidDomainSettings.use_spray_particles	Spray	
+node	body	3		prop	domain_settings.use_foam_particles	FluidDomainSettings.use_foam_particles	Foam	
+node	body	3		prop	domain_settings.use_bubble_particles	FluidDomainSettings.use_bubble_particles	Bubbles	
+node	body	2		separator
+node	body	2		prop	domain_settings.sndparticle_combined_export	FluidDomainSettings.sndparticle_combined_export	-	
+node	body	0		column	0
+node	body	1		column	0
+node	body	2		prop	domain_settings.particle_scale	FluidDomainSettings.particle_scale	Upres Factor	
+node	body	2		separator
+node	body	1		column	1
+node	body	2		prop	domain_settings.sndparticle_potential_max_wavecrest	FluidDomainSettings.sndparticle_potential_max_wavecrest	Wave Crest Potential Maximum	
+node	body	2		prop	domain_settings.sndparticle_potential_min_wavecrest	FluidDomainSettings.sndparticle_potential_min_wavecrest	Minimum	
+node	body	2		separator
+node	body	1		column	1
+node	body	2		prop	domain_settings.sndparticle_potential_max_trappedair	FluidDomainSettings.sndparticle_potential_max_trappedair	Trapped Air Potential Maximum	
+node	body	2		prop	domain_settings.sndparticle_potential_min_trappedair	FluidDomainSettings.sndparticle_potential_min_trappedair	Minimum	
+node	body	2		separator
+node	body	1		column	1
+node	body	2		prop	domain_settings.sndparticle_potential_max_energy	FluidDomainSettings.sndparticle_potential_max_energy	Kinetic Energy Potential Maximum	
+node	body	2		prop	domain_settings.sndparticle_potential_min_energy	FluidDomainSettings.sndparticle_potential_min_energy	Minimum	
+node	body	2		separator
+node	body	1		column	1
+node	body	2		prop	domain_settings.sndparticle_potential_radius	FluidDomainSettings.sndparticle_potential_radius	Potential Radius	
+node	body	2		prop	domain_settings.sndparticle_update_radius	FluidDomainSettings.sndparticle_update_radius	Particle Update Radius	
+node	body	2		separator
+node	body	1		column	1
+node	body	2		prop	domain_settings.sndparticle_sampling_wavecrest	FluidDomainSettings.sndparticle_sampling_wavecrest	Wave Crest Particle Sampling	
+node	body	2		prop	domain_settings.sndparticle_sampling_trappedair	FluidDomainSettings.sndparticle_sampling_trappedair	Trapped Air Particle Sampling	
+node	body	2		separator
+node	body	1		column	1
+node	body	2		prop	domain_settings.sndparticle_life_max	FluidDomainSettings.sndparticle_life_max	Particle Life Maximum	
+node	body	2		prop	domain_settings.sndparticle_life_min	FluidDomainSettings.sndparticle_life_min	Minimum	
+node	body	2		separator
+node	body	1		column	1
+node	body	2		prop	domain_settings.sndparticle_bubble_buoyancy	FluidDomainSettings.sndparticle_bubble_buoyancy	Bubble Buoyancy	
+node	body	2		prop	domain_settings.sndparticle_bubble_drag	FluidDomainSettings.sndparticle_bubble_drag	Bubble Drag	
+node	body	2		separator
+node	body	1		column	0
+node	body	2		prop	domain_settings.sndparticle_boundary	FluidDomainSettings.sndparticle_boundary	Particles in Boundary	
+node	body	0		enabled	$domain_settings.use_spray_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" || $domain_settings.use_spray_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" && $domain_settings.use_bubble_particles || $domain_settings.use_spray_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" && $domain_settings.use_foam_particles || $domain_settings.use_spray_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" && $domain_settings.use_tracer_particles || $domain_settings.use_foam_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" && $domain_settings.use_spray_particles || $domain_settings.use_foam_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" && $domain_settings.use_bubble_particles || $domain_settings.use_foam_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" || $domain_settings.use_foam_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" && $domain_settings.use_tracer_particles || $domain_settings.use_bubble_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" && $domain_settings.use_spray_particles || $domain_settings.use_bubble_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" || $domain_settings.use_bubble_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" && $domain_settings.use_foam_particles || $domain_settings.use_bubble_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" && $domain_settings.use_tracer_particles || !$domain_settings.use_spray_particles && !$domain_settings.use_foam_particles && !$domain_settings.use_bubble_particles && Object.mode == "OBJECT" && $domain_settings.has_cache_baked_data && $domain_settings.use_tracer_particles
+node	body	1	$domain_settings.cache_type == "MODULAR" && $domain_settings.has_cache_baked_particles && !$domain_settings.is_cache_baking_particles && $domain_settings.cache_frame_pause_particles < $domain_settings.cache_frame_end	operator	fluid.bake_particles	Resume		
+node	body	0		enabled	$domain_settings.use_spray_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" || $domain_settings.use_spray_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" && $domain_settings.use_bubble_particles || $domain_settings.use_spray_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" && $domain_settings.use_foam_particles || $domain_settings.use_spray_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" && $domain_settings.use_tracer_particles || $domain_settings.use_foam_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" && $domain_settings.use_spray_particles || $domain_settings.use_foam_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" && $domain_settings.use_bubble_particles || $domain_settings.use_foam_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" || $domain_settings.use_foam_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" && $domain_settings.use_tracer_particles || $domain_settings.use_bubble_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" && $domain_settings.use_spray_particles || $domain_settings.use_bubble_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" || $domain_settings.use_bubble_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" && $domain_settings.use_foam_particles || $domain_settings.use_bubble_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" && $domain_settings.use_tracer_particles || !$domain_settings.use_spray_particles && !$domain_settings.use_foam_particles && !$domain_settings.use_bubble_particles && Object.mode == "OBJECT" && $domain_settings.has_cache_baked_data && $domain_settings.use_tracer_particles
+node	body	1	$domain_settings.cache_type == "MODULAR" && $domain_settings.has_cache_baked_particles && !$domain_settings.is_cache_baking_particles && $domain_settings.cache_frame_pause_particles < $domain_settings.cache_frame_end	operator	fluid.free_particles	Free		
+node	body	0		enabled	$domain_settings.use_spray_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" || $domain_settings.use_spray_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" && $domain_settings.use_bubble_particles || $domain_settings.use_spray_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" && $domain_settings.use_foam_particles || $domain_settings.use_spray_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" && $domain_settings.use_tracer_particles || $domain_settings.use_foam_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" && $domain_settings.use_spray_particles || $domain_settings.use_foam_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" && $domain_settings.use_bubble_particles || $domain_settings.use_foam_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" || $domain_settings.use_foam_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" && $domain_settings.use_tracer_particles || $domain_settings.use_bubble_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" && $domain_settings.use_spray_particles || $domain_settings.use_bubble_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" || $domain_settings.use_bubble_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" && $domain_settings.use_foam_particles || $domain_settings.use_bubble_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" && $domain_settings.use_tracer_particles || !$domain_settings.use_spray_particles && !$domain_settings.use_foam_particles && !$domain_settings.use_bubble_particles && Object.mode == "OBJECT" && $domain_settings.has_cache_baked_data && $domain_settings.use_tracer_particles
+node	body	1	$domain_settings.cache_type == "MODULAR" && !$domain_settings.has_cache_baked_particles && !$domain_settings.is_cache_baking_particles || $domain_settings.cache_type == "MODULAR" && $domain_settings.cache_frame_pause_particles >= $domain_settings.cache_frame_end && !$domain_settings.is_cache_baking_particles && !$domain_settings.has_cache_baked_particles	operator	fluid.bake_particles	Bake Particles		
+node	body	0		enabled	$domain_settings.use_spray_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" || $domain_settings.use_spray_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" && $domain_settings.use_bubble_particles || $domain_settings.use_spray_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" && $domain_settings.use_foam_particles || $domain_settings.use_spray_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" && $domain_settings.use_tracer_particles || $domain_settings.use_foam_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" && $domain_settings.use_spray_particles || $domain_settings.use_foam_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" && $domain_settings.use_bubble_particles || $domain_settings.use_foam_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" || $domain_settings.use_foam_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" && $domain_settings.use_tracer_particles || $domain_settings.use_bubble_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" && $domain_settings.use_spray_particles || $domain_settings.use_bubble_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" || $domain_settings.use_bubble_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" && $domain_settings.use_foam_particles || $domain_settings.use_bubble_particles && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && Object.mode == "OBJECT" && $domain_settings.use_tracer_particles || !$domain_settings.use_spray_particles && !$domain_settings.use_foam_particles && !$domain_settings.use_bubble_particles && Object.mode == "OBJECT" && $domain_settings.has_cache_baked_data && $domain_settings.use_tracer_particles
+node	body	1	$domain_settings.cache_type == "MODULAR" && $domain_settings.is_cache_baking_particles && $domain_settings.has_cache_baked_particles || $domain_settings.cache_type == "MODULAR" && $domain_settings.cache_frame_pause_particles >= $domain_settings.cache_frame_end && $domain_settings.has_cache_baked_particles || $domain_settings.cache_type == "MODULAR" && $domain_settings.cache_frame_pause_particles >= $domain_settings.cache_frame_end && $domain_settings.has_cache_baked_particles && $domain_settings.is_cache_baking_particles || $domain_settings.cache_type == "MODULAR" && $domain_settings.cache_frame_pause_particles >= $domain_settings.cache_frame_end && !$domain_settings.is_cache_baking_particles && $domain_settings.has_cache_baked_particles	operator	fluid.free_particles	Free Particles		
+subpanel	Mesh	8	$domain_settings.domain_type == "LIQUID"	1	PHYSICS_PT_mesh
+node	header	0		prop	domain_settings.use_mesh	FluidDomainSettings.use_mesh		
+node	body	0		column	0
+node	body	1		column	0
+node	body	2		prop	domain_settings.mesh_scale	FluidDomainSettings.mesh_scale	Upres Factor	
+node	body	2		prop	domain_settings.mesh_particle_radius	FluidDomainSettings.mesh_particle_radius	Particle Radius	
+node	body	1		column	0
+node	body	2		prop	domain_settings.use_speed_vectors	FluidDomainSettings.use_speed_vectors	Speed Vectors	
+node	body	2		separator
+node	body	2		prop	domain_settings.mesh_generator	FluidDomainSettings.mesh_generator	Mesh Generator	
+node	body	1		column	1
+node	body	2		prop	domain_settings.mesh_smoothen_pos	FluidDomainSettings.mesh_smoothen_pos	Smoothing Positive	
+node	body	2		prop	domain_settings.mesh_smoothen_neg	FluidDomainSettings.mesh_smoothen_neg	Negative	
+node	body	1		column	1
+node	body	2		prop	domain_settings.mesh_concave_upper	FluidDomainSettings.mesh_concave_upper	Concavity Upper	
+node	body	2		prop	domain_settings.mesh_concave_lower	FluidDomainSettings.mesh_concave_lower	Lower	
+node	body	0		enabled	$domain_settings.has_cache_baked_data && $domain_settings.use_mesh && $domain_settings.cache_resumable && Object.mode == "OBJECT" || $domain_settings.has_cache_baked_data && !$domain_settings.use_mesh && Object.mode == "OBJECT"
+node	body	1		active	$domain_settings.use_mesh
+node	body	2	$domain_settings.cache_type == "MODULAR" && $domain_settings.has_cache_baked_mesh && !$domain_settings.is_cache_baking_mesh && $domain_settings.cache_frame_pause_mesh < $domain_settings.cache_frame_end	operator	fluid.bake_mesh	Resume		
+node	body	0		enabled	$domain_settings.has_cache_baked_data && $domain_settings.use_mesh && $domain_settings.cache_resumable && Object.mode == "OBJECT" || $domain_settings.has_cache_baked_data && !$domain_settings.use_mesh && Object.mode == "OBJECT"
+node	body	1		active	$domain_settings.use_mesh
+node	body	2	$domain_settings.cache_type == "MODULAR" && $domain_settings.has_cache_baked_mesh && !$domain_settings.is_cache_baking_mesh && $domain_settings.cache_frame_pause_mesh < $domain_settings.cache_frame_end	operator	fluid.free_mesh	Free		
+node	body	0		enabled	$domain_settings.has_cache_baked_data && $domain_settings.use_mesh && $domain_settings.cache_resumable && Object.mode == "OBJECT" || $domain_settings.has_cache_baked_data && !$domain_settings.use_mesh && Object.mode == "OBJECT"
+node	body	1		active	$domain_settings.use_mesh
+node	body	2	$domain_settings.cache_type == "MODULAR" && !$domain_settings.has_cache_baked_mesh && !$domain_settings.is_cache_baking_mesh || $domain_settings.cache_type == "MODULAR" && $domain_settings.cache_frame_pause_mesh >= $domain_settings.cache_frame_end && !$domain_settings.is_cache_baking_mesh && !$domain_settings.has_cache_baked_mesh	operator	fluid.bake_mesh	Bake Mesh		
+node	body	0		enabled	$domain_settings.has_cache_baked_data && $domain_settings.use_mesh && $domain_settings.cache_resumable && Object.mode == "OBJECT" || $domain_settings.has_cache_baked_data && !$domain_settings.use_mesh && Object.mode == "OBJECT"
+node	body	1		active	$domain_settings.use_mesh
+node	body	2	$domain_settings.cache_type == "MODULAR" && $domain_settings.is_cache_baking_mesh && $domain_settings.has_cache_baked_mesh || $domain_settings.cache_type == "MODULAR" && $domain_settings.cache_frame_pause_mesh >= $domain_settings.cache_frame_end && $domain_settings.has_cache_baked_mesh || $domain_settings.cache_type == "MODULAR" && $domain_settings.cache_frame_pause_mesh >= $domain_settings.cache_frame_end && $domain_settings.has_cache_baked_mesh && $domain_settings.is_cache_baking_mesh || $domain_settings.cache_type == "MODULAR" && $domain_settings.cache_frame_pause_mesh >= $domain_settings.cache_frame_end && !$domain_settings.is_cache_baking_mesh && $domain_settings.has_cache_baked_mesh	operator	fluid.free_mesh	Free Mesh		
+subpanel	Guides	0	$fluid_type == "DOMAIN"	1	PHYSICS_PT_guide
+node	header	0		prop	domain_settings.use_guide	FluidDomainSettings.use_guide		
+node	body	0		column	0
+node	body	1		column	0
+node	body	2		prop	domain_settings.guide_alpha	FluidDomainSettings.guide_alpha	Weight	
+node	body	2		prop	domain_settings.guide_beta	FluidDomainSettings.guide_beta	Size	
+node	body	2		prop	domain_settings.guide_vel_factor	FluidDomainSettings.guide_vel_factor	Velocity Factor	
+node	body	1		column	0
+node	body	2		prop	domain_settings.guide_source	FluidDomainSettings.guide_source	Velocity Source	
+node	body	2		prop	domain_settings.guide_parent	FluidDomainSettings.guide_parent	Guide Parent	
+node	body	0		active	$domain_settings.use_guide
+node	body	1	$domain_settings.cache_type == "MODULAR" && $domain_settings.guide_source == "EFFECTOR" && $domain_settings.has_cache_baked_guide && !$domain_settings.is_cache_baking_guide && $domain_settings.cache_frame_pause_guide < $domain_settings.cache_frame_end	operator	fluid.bake_guides	Resume		
+node	body	0		active	$domain_settings.use_guide
+node	body	1	$domain_settings.cache_type == "MODULAR" && $domain_settings.guide_source == "EFFECTOR" && $domain_settings.has_cache_baked_guide && !$domain_settings.is_cache_baking_guide && $domain_settings.cache_frame_pause_guide < $domain_settings.cache_frame_end	operator	fluid.free_guides	Free		
+node	body	0		active	$domain_settings.use_guide
+node	body	1	$domain_settings.cache_type == "MODULAR" && $domain_settings.guide_source == "EFFECTOR" && !$domain_settings.has_cache_baked_guide && !$domain_settings.is_cache_baking_guide || $domain_settings.cache_type == "MODULAR" && $domain_settings.guide_source == "EFFECTOR" && $domain_settings.cache_frame_pause_guide >= $domain_settings.cache_frame_end && !$domain_settings.is_cache_baking_guide && !$domain_settings.has_cache_baked_guide	operator	fluid.bake_guides	Bake Guides		
+node	body	0		active	$domain_settings.use_guide
+node	body	1	$domain_settings.cache_type == "MODULAR" && $domain_settings.guide_source == "EFFECTOR" && $domain_settings.is_cache_baking_guide && $domain_settings.has_cache_baked_guide || $domain_settings.cache_type == "MODULAR" && $domain_settings.guide_source == "EFFECTOR" && $domain_settings.cache_frame_pause_guide >= $domain_settings.cache_frame_end && $domain_settings.has_cache_baked_guide || $domain_settings.cache_type == "MODULAR" && $domain_settings.guide_source == "EFFECTOR" && $domain_settings.cache_frame_pause_guide >= $domain_settings.cache_frame_end && $domain_settings.has_cache_baked_guide && $domain_settings.is_cache_baking_guide || $domain_settings.cache_type == "MODULAR" && $domain_settings.guide_source == "EFFECTOR" && $domain_settings.cache_frame_pause_guide >= $domain_settings.cache_frame_end && !$domain_settings.is_cache_baking_guide && $domain_settings.has_cache_baked_guide	operator	fluid.free_guides	Free Guides		
+subpanel	Collections	0	$fluid_type == "DOMAIN"	1	PHYSICS_PT_collections
+node	body	0		column	0
+node	body	1		column	0
+node	body	2		prop	domain_settings.fluid_group	FluidDomainSettings.fluid_group	Flow	
+node	body	2		prop	domain_settings.effector_group	FluidDomainSettings.effector_group	Effector	
+subpanel	Cache	0	$fluid_type == "DOMAIN"	0	PHYSICS_PT_cache
+node	body	0		column	0
+node	body	1		prop	domain_settings.cache_directory	FluidDomainSettings.cache_directory		
+node	body	0		column	0
+node	body	1		column	0
+node	body	2		row	0
+node	body	3		column	1
+node	body	4		prop	domain_settings.cache_frame_start	FluidDomainSettings.cache_frame_start	Frame Start	
+node	body	4		prop	domain_settings.cache_frame_end	FluidDomainSettings.cache_frame_end	End	
+node	body	2		row	0
+node	body	3		prop	domain_settings.cache_frame_offset	FluidDomainSettings.cache_frame_offset	Offset	
+node	body	2		separator
+node	body	1		column	0
+node	body	2		prop	domain_settings.cache_type	FluidDomainSettings.cache_type	-	
+node	body	2		row	0
+node	body	3		prop	domain_settings.cache_resumable	FluidDomainSettings.cache_resumable	Resumable	
+node	body	0		enabled	Object.mode == "OBJECT"
+node	body	1	$domain_settings.cache_type == "ALL" && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && !$domain_settings.is_cache_baking_data && $domain_settings.cache_frame_pause_data < $domain_settings.cache_frame_end	operator	fluid.bake_all	Resume		
+node	body	0		enabled	Object.mode == "OBJECT"
+node	body	1	$domain_settings.cache_type == "ALL" && $domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && !$domain_settings.is_cache_baking_data && $domain_settings.cache_frame_pause_data < $domain_settings.cache_frame_end	operator	fluid.free_all	Free		
+node	body	0		enabled	Object.mode == "OBJECT"
+node	body	1	$domain_settings.cache_type == "ALL" && !$domain_settings.cache_resumable && !$domain_settings.is_cache_baking_data && !$domain_settings.has_cache_baked_data || $domain_settings.cache_type == "ALL" && !$domain_settings.has_cache_baked_data && !$domain_settings.is_cache_baking_data || $domain_settings.cache_type == "ALL" && $domain_settings.cache_frame_pause_data >= $domain_settings.cache_frame_end && !$domain_settings.is_cache_baking_data && !$domain_settings.has_cache_baked_data	operator	fluid.bake_all	Bake All		
+node	body	0		enabled	Object.mode == "OBJECT"
+node	body	1	$domain_settings.cache_type == "ALL" && !$domain_settings.cache_resumable && !$domain_settings.is_cache_baking_data && $domain_settings.has_cache_baked_data || $domain_settings.cache_type == "ALL" && !$domain_settings.cache_resumable && $domain_settings.has_cache_baked_data || $domain_settings.cache_type == "ALL" && !$domain_settings.cache_resumable && $domain_settings.has_cache_baked_data && $domain_settings.is_cache_baking_data || $domain_settings.cache_type == "ALL" && $domain_settings.is_cache_baking_data && $domain_settings.has_cache_baked_data || $domain_settings.cache_type == "ALL" && $domain_settings.cache_frame_pause_data >= $domain_settings.cache_frame_end && !$domain_settings.is_cache_baking_data && $domain_settings.has_cache_baked_data || $domain_settings.cache_type == "ALL" && $domain_settings.cache_frame_pause_data >= $domain_settings.cache_frame_end && $domain_settings.has_cache_baked_data || $domain_settings.cache_type == "ALL" && $domain_settings.cache_frame_pause_data >= $domain_settings.cache_frame_end && $domain_settings.has_cache_baked_data && $domain_settings.is_cache_baking_data	operator	fluid.free_all	Free All		
+subpanel	Volumetric Data	15	$fluid_type == "DOMAIN"	1	PHYSICS_PT_export
+node	body	0		column	0
+node	body	1		column	0
+node	body	2		row	0
+node	body	3		prop	domain_settings.cache_data_format	FluidDomainSettings.cache_data_format	Format	
+node	body	2		prop	domain_settings.openvdb_cache_compress_type	FluidDomainSettings.openvdb_cache_compress_type	Compression	
+node	body	1		column	0
+node	body	2		prop	domain_settings.openvdb_data_depth	FluidDomainSettings.openvdb_data_depth	Precision	
+node	body	2	$domain_settings.domain_type == "LIQUID"	row	0
+node	body	3	$domain_settings.domain_type == "LIQUID"	prop	domain_settings.cache_mesh_format	FluidDomainSettings.cache_mesh_format	Meshes	
+subpanel	Field Weights	0	$fluid_type == "DOMAIN"	1	PHYSICS_PT_field_weights
+node	body	0		prop	domain_settings.effector_weights.collection	EffectorWeights.collection	-	
+node	body	0		column	1
+node	body	1		column	0
+node	body	2		prop	domain_settings.effector_weights.gravity	EffectorWeights.gravity	-	slider
+node	body	2		prop	domain_settings.effector_weights.all	EffectorWeights.all	-	slider
+node	body	2		prop	domain_settings.effector_weights.force	EffectorWeights.force	-	slider
+node	body	2		prop	domain_settings.effector_weights.vortex	EffectorWeights.vortex	-	slider
+node	body	1		column	0
+node	body	2		prop	domain_settings.effector_weights.magnetic	EffectorWeights.magnetic	-	slider
+node	body	2		prop	domain_settings.effector_weights.harmonic	EffectorWeights.harmonic	-	slider
+node	body	2		prop	domain_settings.effector_weights.charge	EffectorWeights.charge	-	slider
+node	body	2		prop	domain_settings.effector_weights.lennardjones	EffectorWeights.lennardjones	-	slider
+node	body	1		column	0
+node	body	2		prop	domain_settings.effector_weights.wind	EffectorWeights.wind	-	slider
+node	body	2		prop	domain_settings.effector_weights.curve_guide	EffectorWeights.curve_guide	-	slider
+node	body	2		prop	domain_settings.effector_weights.texture	EffectorWeights.texture	-	slider
+node	body	2		prop	domain_settings.effector_weights.smokeflow	EffectorWeights.smokeflow	-	slider
+node	body	1		column	0
+node	body	2		prop	domain_settings.effector_weights.turbulence	EffectorWeights.turbulence	-	slider
+node	body	2		prop	domain_settings.effector_weights.drag	EffectorWeights.drag	-	slider
+node	body	2		prop	domain_settings.effector_weights.boid	EffectorWeights.boid	-	slider
+subpanel	Flow Source	1	$fluid_type == "FLOW"	1	PHYSICS_PT_flow_source
+node	body	0		column	0
+node	body	1		prop	flow_settings.flow_source	FluidFlowSettings.flow_source	Flow Source	
+node	body	0		column	0
+node	body	1		column	0
+node	body	2		prop	flow_settings.use_plane_init	FluidFlowSettings.use_plane_init	Is Planar	
+node	body	2		prop	flow_settings.surface_distance	FluidFlowSettings.surface_distance	Surface Emission	
+node	body	1	$flow_settings.flow_type == "SMOKE" || $flow_settings.flow_type == "FIRE" || $flow_settings.flow_type == "BOTH"	column	0
+node	body	2	$flow_settings.flow_type == "SMOKE" || $flow_settings.flow_type == "FIRE" || $flow_settings.flow_type == "BOTH"	prop	flow_settings.volume_density	FluidFlowSettings.volume_density	Volume Emission	
+node	body	0	$flow_settings.flow_source == "PARTICLES"	prop	flow_settings.particle_system	FluidFlowSettings.particle_system	Particle System	
+node	body	0	$flow_settings.flow_source == "PARTICLES"	prop	flow_settings.use_particle_size	FluidFlowSettings.use_particle_size	Set Size	
+node	body	0		active	$flow_settings.use_particle_size
+node	body	1	$flow_settings.flow_source == "PARTICLES"	prop	flow_settings.particle_size	FluidFlowSettings.particle_size	Size	
+subpanel	Initial Velocity	1	$fluid_type == "FLOW"	0	PHYSICS_PT_flow_initial_velocity
+node	header	0		prop	flow_settings.use_initial_velocity	FluidFlowSettings.use_initial_velocity		
+node	body	0		column	1
+node	body	1		column	0
+node	body	2		prop	flow_settings.velocity_factor	FluidFlowSettings.velocity_factor	-	
+node	body	2		prop	flow_settings.velocity_normal	FluidFlowSettings.velocity_normal	-	
+node	body	1		column	0
+node	body	2		prop	flow_settings.velocity_coord	FluidFlowSettings.velocity_coord	-	
+subpanel	Texture	1	$fluid_type == "FLOW" && $flow_settings.flow_type == "SMOKE" || $flow_settings.flow_type == "FIRE" || $flow_settings.flow_type == "BOTH"	1	PHYSICS_PT_flow_texture
+node	header	0		prop	flow_settings.use_texture	FluidFlowSettings.use_texture		
+node	body	0		column	0
+node	body	1		column	0
+node	body	2		prop	flow_settings.noise_texture	FluidFlowSettings.noise_texture	-	
+node	body	2		prop	flow_settings.texture_map_type	FluidFlowSettings.texture_map_type	Mapping	
+node	body	1		column	0
+node	body	2		column	0
+node	body	3		prop	flow_settings.texture_size	FluidFlowSettings.texture_size	-	
+node	body	3		prop	flow_settings.texture_offset	FluidFlowSettings.texture_offset	-	
+node	body	0		active	$flow_settings.use_texture
+node	body	1	$flow_settings.texture_map_type == "UV"	prop	flow_settings.uv_layer	FluidFlowSettings.uv_layer	UV Map	
+subpanel	Viewport Display	0	$fluid_type == "DOMAIN"	1	PHYSICS_PT_viewport_display
+node	body	0		column	1
+node	body	1		column	0
+node	body	2		prop	domain_settings.display_thickness	FluidDomainSettings.display_thickness	-	
+node	body	2		column	0
+node	body	3		prop	domain_settings.display_interpolation	FluidDomainSettings.display_interpolation	-	
+node	body	2		column	0
+node	body	3		prop	domain_settings.slice_per_voxel	FluidDomainSettings.slice_per_voxel	-	
+subpanel	Slice	21	$fluid_type == "DOMAIN"	1	PHYSICS_PT_viewport_display_slicing
+node	header	0		prop	domain_settings.use_slice	FluidDomainSettings.use_slice		
+node	body	0		column	0
+node	body	1		prop	domain_settings.slice_axis	FluidDomainSettings.slice_axis	-	
+node	body	1		prop	domain_settings.slice_depth	FluidDomainSettings.slice_depth	-	
+node	body	1		column	0
+node	body	2		prop	domain_settings.show_gridlines	FluidDomainSettings.show_gridlines	-	
+subpanel	Grid Display	21	$fluid_type == "DOMAIN"	1	PHYSICS_PT_viewport_display_color
+node	header	0		prop	domain_settings.use_color_ramp	FluidDomainSettings.use_color_ramp		
+node	body	0		column	0
+node	body	1		prop	domain_settings.color_ramp_field	FluidDomainSettings.color_ramp_field	-	
+node	body	1		prop	domain_settings.color_ramp_field_scale	FluidDomainSettings.color_ramp_field_scale	-	
+node	body	1	$domain_settings.domain_type == "GAS"	column	0
+node	body	2	$domain_settings.domain_type == "GAS"	operator	template.color_ramp	Color Ramp		#748
+subpanel	Vector Display	21	$fluid_type == "DOMAIN"	1	PHYSICS_PT_viewport_display_debug
+node	header	0		prop	domain_settings.show_velocity	FluidDomainSettings.show_velocity		
+node	body	0		column	1
+node	body	1		column	0
+node	body	2		prop	domain_settings.vector_display_type	FluidDomainSettings.vector_display_type	Display As	
+node	body	2		prop	domain_settings.vector_scale_with_magnitude	FluidDomainSettings.vector_scale_with_magnitude	-	
+node	body	2		prop	domain_settings.vector_field	FluidDomainSettings.vector_field	-	
+node	body	2		prop	domain_settings.vector_scale	FluidDomainSettings.vector_scale	-	
+node	body	0		active	$domain_settings.show_velocity
+node	body	1	$domain_settings.vector_display_type == "MAC"	prop	domain_settings.vector_show_mac_x	FluidDomainSettings.vector_show_mac_x	X	
+node	body	0		active	$domain_settings.show_velocity
+node	body	1	$domain_settings.vector_display_type == "MAC"	prop	domain_settings.vector_show_mac_y	FluidDomainSettings.vector_show_mac_y	Y	
+node	body	0		active	$domain_settings.show_velocity
+node	body	1	$domain_settings.vector_display_type == "MAC"	prop	domain_settings.vector_show_mac_z	FluidDomainSettings.vector_show_mac_z	Z	
+subpanel	Advanced	21	$domain_settings.show_gridlines	1	PHYSICS_PT_viewport_display_advanced
+node	body	0		column	0
+node	body	1		prop	domain_settings.gridlines_color_field	FluidDomainSettings.gridlines_color_field	Color Gridlines	
+node	body	0		active	$domain_settings.display_interpolation == "CLOSEST" || $domain_settings.color_ramp_field == "FLAGS"
+node	body	1	$domain_settings.gridlines_color_field == "RANGE" && $domain_settings.use_color_ramp && $domain_settings.color_ramp_field != "FLAGS"	prop	domain_settings.gridlines_lower_bound	FluidDomainSettings.gridlines_lower_bound	Lower Bound	
+node	body	0		active	$domain_settings.display_interpolation == "CLOSEST" || $domain_settings.color_ramp_field == "FLAGS"
+node	body	1	$domain_settings.gridlines_color_field == "RANGE" && $domain_settings.use_color_ramp && $domain_settings.color_ramp_field != "FLAGS"	prop	domain_settings.gridlines_upper_bound	FluidDomainSettings.gridlines_upper_bound	Upper Bound	
+node	body	0		active	$domain_settings.display_interpolation == "CLOSEST" || $domain_settings.color_ramp_field == "FLAGS"
+node	body	1	$domain_settings.gridlines_color_field == "RANGE" && $domain_settings.use_color_ramp && $domain_settings.color_ramp_field != "FLAGS"	prop	domain_settings.gridlines_range_color	FluidDomainSettings.gridlines_range_color	Color	
+node	body	0		active	$domain_settings.display_interpolation == "CLOSEST" || $domain_settings.color_ramp_field == "FLAGS"
+node	body	1	$domain_settings.gridlines_color_field == "RANGE" && $domain_settings.use_color_ramp && $domain_settings.color_ramp_field != "FLAGS"	prop	domain_settings.gridlines_cell_filter	FluidDomainSettings.gridlines_cell_filter	Cell Type	
+subpanel	Render	0	$fluid_type == "DOMAIN" && $domain_settings.domain_type == "GAS" || $domain_settings.use_noise || $domain_settings.use_adaptive_domain || $domain_settings.use_guide || $domain_settings.show_gridlines	1	PHYSICS_PT_fluid_domain_render
+node	body	0		prop	domain_settings.velocity_scale	FluidDomainSettings.velocity_scale	-	
+physics	DYNAMIC_PAINT
+subpanel	Dynamic Paint	-1	$canvas_settings.surface.surface_type == "PAINT" || $ui_type == "BRUSH"	0	PHYSICS_PT_dynamic_paint
+node	body	0		prop	ui_type	DynamicPaintModifier.ui_type	-	
+subpanel	Settings	0	$canvas_settings.surface.surface_type == "PAINT" || $ui_type == "BRUSH"	0	PHYSICS_PT_dynamic_paint_settings
+node	body	0	$ui_type == "CANVAS"	operator	dpaint.type_toggle.canvas	Remove Canvas	X	
+node	body	0	$ui_type == "CANVAS"	row	0
+node	body	1	$ui_type == "CANVAS"	list	canvas_surfaces		1	
+node	body	1	$ui_type == "CANVAS"	column	1
+node	body	2	$ui_type == "CANVAS"	operator	dpaint.surface_slot_add		ADD	
+node	body	2	$ui_type == "CANVAS"	operator	dpaint.surface_slot_remove		REMOVE	
+node	body	0	$ui_type == "CANVAS"	separator
+node	body	0	$ui_type == "BRUSH"	operator	dpaint.type_toggle.brush	Remove Brush	X	
+node	body	0		column	0
+node	body	1		column	0
+node	body	2	$ui_type == "CANVAS"	prop	canvas_settings.surface.surface_format	DynamicPaintSurface.surface_format	-	
+node	body	2	$canvas_settings.surface.surface_format == "IMAGE"	prop	canvas_settings.surface.image_resolution	DynamicPaintSurface.image_resolution	-	
+node	body	2	$ui_type == "CANVAS"	prop	canvas_settings.surface.use_antialiasing	DynamicPaintSurface.use_antialiasing	-	
+node	body	2	$ui_type == "BRUSH"	prop	brush_settings.paint_color	DynamicPaintBrushSettings.paint_color	-	
+node	body	2	$ui_type == "BRUSH"	prop	brush_settings.paint_alpha	DynamicPaintBrushSettings.paint_alpha	Alpha	slider
+node	body	1	$ui_type == "CANVAS"	column	1
+node	body	2	$ui_type == "CANVAS"	prop	canvas_settings.surface.frame_start	DynamicPaintSurface.frame_start	Frame Start	
+node	body	2	$ui_type == "CANVAS"	prop	canvas_settings.surface.frame_end	DynamicPaintSurface.frame_end	End	
+node	body	2	$ui_type == "CANVAS"	prop	canvas_settings.surface.frame_substeps	DynamicPaintSurface.frame_substeps	-	
+node	body	1	$ui_type == "BRUSH"	column	0
+node	body	2	$ui_type == "BRUSH"	prop	brush_settings.paint_wetness	DynamicPaintBrushSettings.paint_wetness	Wetness	slider
+node	body	2	$ui_type == "BRUSH"	prop	brush_settings.use_absolute_alpha	DynamicPaintBrushSettings.use_absolute_alpha	-	
+node	body	2	$ui_type == "BRUSH"	prop	brush_settings.use_paint_erase	DynamicPaintBrushSettings.use_paint_erase	-	
+node	body	0	$ui_type == "CANVAS" && !$canvas_settings	operator	dpaint.type_toggle	Add Canvas		
+node	body	0	$ui_type == "CANVAS" && $canvas_settings	operator	dpaint.type_toggle	Remove Canvas	X	
+node	body	0	$ui_type == "BRUSH" && !$brush_settings	operator	dpaint.type_toggle	Add Brush		
+node	body	0	$ui_type == "BRUSH" && $brush_settings	operator	dpaint.type_toggle	Remove Brush	X	
+subpanel	Surface	0	$ui_type == "CANVAS" && $canvas_settings.surface.surface_type == "PAINT"	0	PHYSICS_PT_dp_surface_canvas
+node	body	0		prop	canvas_settings.surface.surface_type	DynamicPaintSurface.surface_type	-	
+node	body	0		separator
+node	body	0		column	1
+node	body	1		column	0
+node	body	2		prop	canvas_settings.surface.brush_collection	DynamicPaintSurface.brush_collection	-	
+node	body	1		column	0
+node	body	2		prop	canvas_settings.surface.brush_influence_scale	DynamicPaintSurface.brush_influence_scale	Scale Influence	
+node	body	2		prop	canvas_settings.surface.brush_radius_scale	DynamicPaintSurface.brush_radius_scale	Radius	
+node	body	0	$canvas_settings.surface.surface_type == "DISPLACE" && $canvas_settings.surface.surface_format == "VERTEX"	prop	canvas_settings.surface.depth_clamp	DynamicPaintSurface.depth_clamp	Max Displace	
+node	body	0	$canvas_settings.surface.surface_type == "DISPLACE" && $canvas_settings.surface.surface_format == "VERTEX"	prop	canvas_settings.surface.displace_factor	DynamicPaintSurface.displace_factor	Displace Factor	
+node	body	0	$canvas_settings.surface.surface_type == "DISPLACE"	prop	canvas_settings.surface.use_incremental_displace	DynamicPaintSurface.use_incremental_displace	Incremental	
+node	body	0	$canvas_settings.surface.surface_type == "WAVE"	prop	canvas_settings.surface.use_wave_open_border	DynamicPaintSurface.use_wave_open_border	Open Borders	
+node	body	0	$canvas_settings.surface.surface_type == "WAVE"	prop	canvas_settings.surface.wave_timescale	DynamicPaintSurface.wave_timescale	Timescale	
+node	body	0	$canvas_settings.surface.surface_type == "WAVE"	prop	canvas_settings.surface.wave_speed	DynamicPaintSurface.wave_speed	Speed	
+node	body	0	$canvas_settings.surface.surface_type == "WAVE"	prop	canvas_settings.surface.wave_damping	DynamicPaintSurface.wave_damping	Damping	
+node	body	0	$canvas_settings.surface.surface_type == "WAVE"	prop	canvas_settings.surface.wave_spring	DynamicPaintSurface.wave_spring	Spring	
+node	body	0	$canvas_settings.surface.surface_type == "WAVE"	prop	canvas_settings.surface.wave_smoothness	DynamicPaintSurface.wave_smoothness	Smoothness	
+subpanel	Dissolve	2	$ui_type == "CANVAS" && $canvas_settings.surface.surface_type == "PAINT"	1	PHYSICS_PT_dp_surface_canvas_paint_dissolve
+node	header	0		prop	canvas_settings.surface.use_dissolve	DynamicPaintSurface.use_dissolve		
+node	body	0		column	0
+node	body	1		column	0
+node	body	2		prop	canvas_settings.surface.dissolve_speed	DynamicPaintSurface.dissolve_speed	Time	
+node	body	1		column	0
+node	body	2		prop	canvas_settings.surface.use_dissolve_log	DynamicPaintSurface.use_dissolve_log	Slow	
+subpanel	Dry	2	$ui_type == "CANVAS" && $canvas_settings.surface.surface_type == "PAINT"	1	PHYSICS_PT_dp_surface_canvas_paint_dry
+node	header	0		prop	canvas_settings.surface.use_drying	DynamicPaintSurface.use_drying		
+node	body	0		column	0
+node	body	1		column	0
+node	body	2		prop	canvas_settings.surface.dry_speed	DynamicPaintSurface.dry_speed	Time	
+node	body	1		column	0
+node	body	2		prop	canvas_settings.surface.color_dry_threshold	DynamicPaintSurface.color_dry_threshold	Color	
+node	body	2		prop	canvas_settings.surface.use_dry_log	DynamicPaintSurface.use_dry_log	Slow	
+subpanel	Cache	0	$ui_type == "CANVAS" && $canvas_settings.surface.surface_type == "PAINT" && $canvas_settings.surface.surface_format == "VERTEX"	1	PHYSICS_PT_dp_cache
+node	body	0		row	0
+node	body	1		list	point_caches		1	
+node	body	1		column	1
+node	body	2		operator	ptcache.add		ADD	
+node	body	2		operator	ptcache.remove		REMOVE	
+node	body	0		column	1
+node	body	1		label	Cache is disabled until the file is saved
+node	body	0		column	1
+node	body	0		column	1
+node	body	1		label	0 frames on disk.
+node	body	0		separator
+node	body	0		column	0
+node	body	1		column	0
+node	body	2		operator	ptcache.bake	Bake		
+node	body	2		row	0
+node	body	3		operator	ptcache.bake_to_frame	Calculate to Frame		
+node	body	2		column	0
+node	body	3		operator	ptcache.bake_from_cache	Current Cache to Bake		
+node	body	1		column	0
+node	body	2		operator	ptcache.bake_all	Bake All Physics		
+node	body	2		operator	ptcache.free_bake_all	Delete All Bakes		
+node	body	2		operator	ptcache.bake_all_to_frame	Update All to Frame		
+subpanel	Effects	0	$ui_type == "CANVAS" && $canvas_settings.surface.surface_type == "PAINT"	1	PHYSICS_PT_dp_effects
+subpanel	Spread	6	$ui_type == "CANVAS" && $canvas_settings.surface.surface_type == "PAINT"	1	PHYSICS_PT_dp_effects_spread
+node	header	0		prop	canvas_settings.surface.use_spread	DynamicPaintSurface.use_spread		
+node	body	0		column	0
+node	body	1		column	0
+node	body	2		prop	canvas_settings.surface.spread_speed	DynamicPaintSurface.spread_speed	Speed	
+node	body	1		column	0
+node	body	2		prop	canvas_settings.surface.color_spread_speed	DynamicPaintSurface.color_spread_speed	Color	
+subpanel	Drip	6	$ui_type == "CANVAS" && $canvas_settings.surface.surface_type == "PAINT"	1	PHYSICS_PT_dp_effects_drip
+node	header	0		prop	canvas_settings.surface.use_drip	DynamicPaintSurface.use_drip		
+node	body	0		column	0
+node	body	1		column	0
+node	body	2		prop	canvas_settings.surface.drip_velocity	DynamicPaintSurface.drip_velocity	-	slider
+node	body	1		column	0
+node	body	2		prop	canvas_settings.surface.drip_acceleration	DynamicPaintSurface.drip_acceleration	-	slider
+subpanel	Weights	8	$ui_type == "CANVAS" && $canvas_settings.surface.surface_type == "PAINT"	1	PHYSICS_PT_dp_effects_drip_weights
+node	body	0		prop	canvas_settings.surface.effector_weights.collection	EffectorWeights.collection	-	
+node	body	0		column	1
+node	body	1		column	0
+node	body	2		prop	canvas_settings.surface.effector_weights.gravity	EffectorWeights.gravity	-	slider
+node	body	2		prop	canvas_settings.surface.effector_weights.all	EffectorWeights.all	-	slider
+node	body	2		prop	canvas_settings.surface.effector_weights.force	EffectorWeights.force	-	slider
+node	body	2		prop	canvas_settings.surface.effector_weights.vortex	EffectorWeights.vortex	-	slider
+node	body	1		column	0
+node	body	2		prop	canvas_settings.surface.effector_weights.magnetic	EffectorWeights.magnetic	-	slider
+node	body	2		prop	canvas_settings.surface.effector_weights.harmonic	EffectorWeights.harmonic	-	slider
+node	body	2		prop	canvas_settings.surface.effector_weights.charge	EffectorWeights.charge	-	slider
+node	body	2		prop	canvas_settings.surface.effector_weights.lennardjones	EffectorWeights.lennardjones	-	slider
+node	body	1		column	0
+node	body	2		prop	canvas_settings.surface.effector_weights.wind	EffectorWeights.wind	-	slider
+node	body	2		prop	canvas_settings.surface.effector_weights.curve_guide	EffectorWeights.curve_guide	-	slider
+node	body	2		prop	canvas_settings.surface.effector_weights.texture	EffectorWeights.texture	-	slider
+node	body	2		prop	canvas_settings.surface.effector_weights.smokeflow	EffectorWeights.smokeflow	-	slider
+node	body	1		column	0
+node	body	2		prop	canvas_settings.surface.effector_weights.turbulence	EffectorWeights.turbulence	-	slider
+node	body	2		prop	canvas_settings.surface.effector_weights.drag	EffectorWeights.drag	-	slider
+node	body	2		prop	canvas_settings.surface.effector_weights.boid	EffectorWeights.boid	-	slider
+subpanel	Shrink	6	$ui_type == "CANVAS" && $canvas_settings.surface.surface_type == "PAINT"	1	PHYSICS_PT_dp_effects_shrink
+node	header	0		prop	canvas_settings.surface.use_shrink	DynamicPaintSurface.use_shrink		
+node	body	0		prop	canvas_settings.surface.shrink_speed	DynamicPaintSurface.shrink_speed	Speed	
+subpanel	Initial Color	0	$ui_type == "CANVAS" && $canvas_settings.surface.surface_type == "PAINT"	1	PHYSICS_PT_dp_canvas_initial_color
+node	body	0		column	0
+node	body	1		prop	canvas_settings.surface.init_color_type	DynamicPaintSurface.init_color_type	Type	
+node	body	0	$canvas_settings.surface.init_color_type == "COLOR"	prop	canvas_settings.surface.init_color	DynamicPaintSurface.init_color	Color	
+node	body	0	$canvas_settings.surface.init_color_type == "TEXTURE"	prop	canvas_settings.surface.init_texture	DynamicPaintSurface.init_texture	Texture	
+node	body	0	$canvas_settings.surface.init_color_type == "TEXTURE"	prop	canvas_settings.surface.init_layername	DynamicPaintSurface.init_layername	UV Map	
+node	body	0	$canvas_settings.surface.init_color_type == "VERTEX_COLOR"	prop	canvas_settings.surface.init_layername	DynamicPaintSurface.init_layername	Color Layer	
+subpanel	Source	0	$ui_type == "BRUSH"	0	PHYSICS_PT_dp_brush_source
+node	body	0		prop	brush_settings.paint_source	DynamicPaintBrushSettings.paint_source	Paint	
+node	body	0		column	0
+node	body	1	$brush_settings.paint_source == "DISTANCE"	column	0
+node	body	2	$brush_settings.paint_source == "DISTANCE"	separator
+node	body	2	$brush_settings.paint_source == "DISTANCE"	prop	brush_settings.paint_distance	DynamicPaintBrushSettings.paint_distance	Distance	
+node	body	2	$brush_settings.paint_source == "DISTANCE"	prop	brush_settings.proximity_falloff	DynamicPaintBrushSettings.proximity_falloff	-	
+node	body	1	$brush_settings.paint_source == "DISTANCE"	column	0
+node	body	2	$brush_settings.paint_source == "DISTANCE"	prop	brush_settings.use_proximity_project	DynamicPaintBrushSettings.use_proximity_project	-	
+node	body	2	$brush_settings.paint_source == "DISTANCE"	column	0
+node	body	3	$brush_settings.paint_source == "DISTANCE"	prop	brush_settings.ray_direction	DynamicPaintBrushSettings.ray_direction	-	
+node	body	0	$brush_settings.paint_source == "PARTICLE_SYSTEM"	prop	brush_settings.particle_system	DynamicPaintBrushSettings.particle_system	Particle Systems	
+node	body	0		active	!$brush_settings.use_particle_radius
+node	body	1	$brush_settings.paint_source == "PARTICLE_SYSTEM" && $brush_settings.particle_system	prop	brush_settings.solid_radius	DynamicPaintBrushSettings.solid_radius	Effect Solid Radius	
+node	body	0	$brush_settings.paint_source == "PARTICLE_SYSTEM" && $brush_settings.particle_system	prop	brush_settings.use_particle_radius	DynamicPaintBrushSettings.use_particle_radius	Use Particle's Radius	
+node	body	0	$brush_settings.paint_source == "PARTICLE_SYSTEM" && $brush_settings.particle_system	prop	brush_settings.smooth_radius	DynamicPaintBrushSettings.smooth_radius	Smooth Radius	
+node	body	0	$brush_settings.paint_source == "VOLUME_DISTANCE"	prop	brush_settings.invert_proximity	DynamicPaintBrushSettings.invert_proximity	Inner Proximity	
+node	body	0	$brush_settings.paint_source == "VOLUME_DISTANCE"	prop	brush_settings.use_negative_volume	DynamicPaintBrushSettings.use_negative_volume	Negate Volume	
+subpanel	Falloff Ramp	12	$brush_settings.paint_source == "DISTANCE"	0	PHYSICS_PT_dp_brush_source_color_ramp
+node	body	0		prop	brush_settings.use_proximity_ramp_alpha	DynamicPaintBrushSettings.use_proximity_ramp_alpha	Only Use Alpha	
+node	body	0		operator	template.color_ramp	Color Ramp		#748
+subpanel	Velocity	0	$ui_type == "BRUSH"	1	PHYSICS_PT_dp_brush_velocity
+node	body	0		column	0
+node	body	1		column	0
+node	body	2		prop	brush_settings.use_velocity_alpha	DynamicPaintBrushSettings.use_velocity_alpha	-	
+node	body	2		prop	brush_settings.use_velocity_color	DynamicPaintBrushSettings.use_velocity_color	-	
+node	body	1		column	0
+node	body	2		prop	brush_settings.use_velocity_depth	DynamicPaintBrushSettings.use_velocity_depth	-	
+node	body	2		column	0
+node	body	3		prop	brush_settings.velocity_max	DynamicPaintBrushSettings.velocity_max	-	
+subpanel	Ramp	14	$ui_type == "BRUSH"	1	PHYSICS_PT_dp_brush_velocity_color_ramp
+node	body	0		operator	template.color_ramp	Color Ramp		#748
+subpanel	Smudge	14	$ui_type == "BRUSH"	1	PHYSICS_PT_dp_brush_velocity_smudge
+node	header	0		prop	brush_settings.use_smudge	DynamicPaintBrushSettings.use_smudge		
+node	body	0		prop	brush_settings.smudge_strength	DynamicPaintBrushSettings.smudge_strength	Strength	slider
+subpanel	Waves	0	$ui_type == "BRUSH"	1	PHYSICS_PT_dp_brush_wave
+node	body	0		prop	brush_settings.wave_type	DynamicPaintBrushSettings.wave_type	Type	
+node	body	0		column	1
+node	body	1		column	0
+node	body	2		prop	brush_settings.wave_factor	DynamicPaintBrushSettings.wave_factor	-	
+node	body	1		column	0
+node	body	2		prop	brush_settings.wave_clamp	DynamicPaintBrushSettings.wave_clamp	-	
+subpanel	Output	0	$ui_type == "CANVAS" && $canvas_settings.surface.surface_format != "VERTEX" || $ui_type == "CANVAS" && $canvas_settings.surface.surface_type != "DISPLACE" && $canvas_settings.surface.surface_type != "WAVE"	1	PHYSICS_PT_dp_canvas_output
+node	body	0	$canvas_settings.surface.surface_format == "VERTEX" && $canvas_settings.surface.surface_type == "PAINT"	row	0
+node	body	1	$canvas_settings.surface.surface_format == "VERTEX" && $canvas_settings.surface.surface_type == "PAINT"	prop	canvas_settings.surface.output_name_a	DynamicPaintSurface.output_name_a	Paintmap Layer	
+node	body	1	$canvas_settings.surface.surface_format == "VERTEX" && $canvas_settings.surface.surface_type == "PAINT"	operator	dpaint.output_toggle.a		ADD	
+node	body	0	$canvas_settings.surface.surface_format == "VERTEX" && $canvas_settings.surface.surface_type == "PAINT"	row	0
+node	body	1	$canvas_settings.surface.surface_format == "VERTEX" && $canvas_settings.surface.surface_type == "PAINT"	prop	canvas_settings.surface.output_name_b	DynamicPaintSurface.output_name_b	Wetmap Layer	
+node	body	1	$canvas_settings.surface.surface_format == "VERTEX" && $canvas_settings.surface.surface_type == "PAINT"	operator	dpaint.output_toggle.b		ADD	
+node	body	0	$canvas_settings.surface.surface_format == "VERTEX" && $canvas_settings.surface.surface_type == "WEIGHT"	row	0
+node	body	1	$canvas_settings.surface.surface_format == "VERTEX" && $canvas_settings.surface.surface_type == "WEIGHT"	prop	canvas_settings.surface.output_name_a	DynamicPaintSurface.output_name_a	Vertex Group	
+node	body	1	$canvas_settings.surface.surface_format == "VERTEX" && $canvas_settings.surface.surface_type == "WEIGHT"	operator	dpaint.output_toggle.a		ADD	
+node	body	0	$canvas_settings.surface.surface_format == "IMAGE"	operator	dpaint.bake	Bake Image Sequence	MOD_DYNAMICPAINT	
+node	body	0	$canvas_settings.surface.surface_format == "IMAGE"	prop	canvas_settings.surface.image_output_path	DynamicPaintSurface.image_output_path	Cache Path	
+node	body	0	$canvas_settings.surface.surface_format == "IMAGE"	column	0
+node	body	1	$canvas_settings.surface.surface_format == "IMAGE"	column	0
+node	body	2	$canvas_settings.surface.surface_format == "IMAGE"	prop	canvas_settings.surface.uv_layer	DynamicPaintSurface.uv_layer	UV Map	
+node	body	1	$canvas_settings.surface.surface_format == "IMAGE"	column	0
+node	body	2	$canvas_settings.surface.surface_format == "IMAGE"	prop	canvas_settings.surface.image_fileformat	DynamicPaintSurface.image_fileformat	-	
+node	body	2	$canvas_settings.surface.surface_format == "IMAGE"	prop	canvas_settings.surface.use_premultiply	DynamicPaintSurface.use_premultiply	Premultiply Alpha	
+node	body	0	$canvas_settings.surface.surface_format == "VERTEX" && $canvas_settings.surface.surface_type == "PAINT"	operator	dpaint.output_toggle			
+node	body	0	$canvas_settings.surface.surface_format == "VERTEX" && $canvas_settings.surface.surface_type == "PAINT"	operator	dpaint.output_toggle			
+node	body	0	$canvas_settings.surface.surface_format == "VERTEX" && $canvas_settings.surface.surface_type == "WEIGHT"	operator	dpaint.output_toggle			
+node	body	0	$canvas_settings.surface.surface_format == "IMAGE" && $canvas_settings.surface.surface_type == "DISPLACE"	prop	canvas_settings.surface.displace_type	DynamicPaintSurface.displace_type	Displace Type	
+subpanel	Paintmaps	18	$canvas_settings.surface.surface_type == "PAINT" && $canvas_settings.surface.surface_format == "IMAGE"	1	PHYSICS_PT_dp_canvas_output_paintmaps
+node	header	0		prop	canvas_settings.surface.use_output_a	DynamicPaintSurface.use_output_a		
+node	body	0		column	0
+node	body	1		prop	canvas_settings.surface.output_name_a	DynamicPaintSurface.output_name_a	Name	
+subpanel	Wetmaps	18	$canvas_settings.surface.surface_type == "PAINT" && $canvas_settings.surface.surface_format == "IMAGE"	1	PHYSICS_PT_dp_canvas_output_wetmaps
+node	header	0		prop	canvas_settings.surface.use_output_b	DynamicPaintSurface.use_output_b		
+node	body	0		column	0
+node	body	1		prop	canvas_settings.surface.output_name_b	DynamicPaintSurface.output_name_b	Name	

@@ -1,0 +1,11 @@
+form	stacked
+panel	search		headless
+node	body	0		column
+node	body	1		label_icon	{text:search.shown_query}	VIEWZOOM
+node	body	1		separator
+node	body	1	!list:search.results	label	Nothing matches “{value:search.query}”
+node	body	1		pulldown
+node	body	2		each	search.results
+node	body	3		enabled	entry.enabled
+node	body	4	entry.detail	operator	search.result.{id}	{label}    {detail}
+node	body	4	!entry.detail	operator	search.result.{id}	{label}

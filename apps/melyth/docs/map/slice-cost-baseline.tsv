@@ -1,0 +1,65 @@
+# slice-cost add-cube; machine Darwin 25.5.0 arm64; hw.memsize 8589934592; date 2026-12-20; runs 5
+slice	member	metric	value	unit	command
+add-cube	kernel_cube	workspace_crates_compiled	0	count	cargo tree -e normal,dev -p melyth-nodes
+add-cube	kernel_cube	compile_seconds	41.0	s	cargo test -j 2 --target-dir /Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target -p melyth-nodes --lib --no-run --message-format=json
+add-cube	kernel_cube	compile_peak_bytes	1372520448	bytes	/usr/bin/time -l cargo test -j 2 --target-dir /Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target -p melyth-nodes --lib --no-run --message-format=json
+add-cube	kernel_cube	test_program_bytes	8322576	bytes	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/melyth_nodes-383bc59fcf9ae71a
+add-cube	kernel_cube	run_seconds_1	0.70	s	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/melyth_nodes-383bc59fcf9ae71a primitive_meshes
+add-cube	kernel_cube	run_peak_bytes_1	34750464	bytes	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/melyth_nodes-383bc59fcf9ae71a primitive_meshes
+add-cube	kernel_cube	run_seconds_2	0.03	s	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/melyth_nodes-383bc59fcf9ae71a primitive_meshes
+add-cube	kernel_cube	run_peak_bytes_2	34701312	bytes	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/melyth_nodes-383bc59fcf9ae71a primitive_meshes
+add-cube	kernel_cube	run_seconds_3	0.03	s	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/melyth_nodes-383bc59fcf9ae71a primitive_meshes
+add-cube	kernel_cube	run_peak_bytes_3	35028992	bytes	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/melyth_nodes-383bc59fcf9ae71a primitive_meshes
+add-cube	kernel_cube	run_seconds_4	0.03	s	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/melyth_nodes-383bc59fcf9ae71a primitive_meshes
+add-cube	kernel_cube	run_peak_bytes_4	34635776	bytes	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/melyth_nodes-383bc59fcf9ae71a primitive_meshes
+add-cube	kernel_cube	run_seconds_5	0.03	s	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/melyth_nodes-383bc59fcf9ae71a primitive_meshes
+add-cube	kernel_cube	run_peak_bytes_5	34668544	bytes	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/melyth_nodes-383bc59fcf9ae71a primitive_meshes
+add-cube	kernel_mesh_primitive	workspace_crates_compiled	0	count	cargo tree -e normal,dev -p melyth-document
+add-cube	kernel_mesh_primitive	compile_seconds	3.1	s	cargo test -j 2 --target-dir /Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target -p melyth-document --lib --no-run --message-format=json
+add-cube	kernel_mesh_primitive	compile_peak_bytes	402538496	bytes	/usr/bin/time -l cargo test -j 2 --target-dir /Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target -p melyth-document --lib --no-run --message-format=json
+add-cube	kernel_mesh_primitive	test_program_bytes	1738176	bytes	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/melyth_document-55676fe50309806c
+add-cube	kernel_mesh_primitive	run_seconds_1	0.55	s	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/melyth_document-55676fe50309806c mesh_primitive
+add-cube	kernel_mesh_primitive	run_peak_bytes_1	2654208	bytes	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/melyth_document-55676fe50309806c mesh_primitive
+add-cube	kernel_mesh_primitive	run_seconds_2	0.01	s	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/melyth_document-55676fe50309806c mesh_primitive
+add-cube	kernel_mesh_primitive	run_peak_bytes_2	2686976	bytes	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/melyth_document-55676fe50309806c mesh_primitive
+add-cube	kernel_mesh_primitive	run_seconds_3	0.01	s	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/melyth_document-55676fe50309806c mesh_primitive
+add-cube	kernel_mesh_primitive	run_peak_bytes_3	2686976	bytes	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/melyth_document-55676fe50309806c mesh_primitive
+add-cube	kernel_mesh_primitive	run_seconds_4	0.01	s	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/melyth_document-55676fe50309806c mesh_primitive
+add-cube	kernel_mesh_primitive	run_peak_bytes_4	2719744	bytes	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/melyth_document-55676fe50309806c mesh_primitive
+add-cube	kernel_mesh_primitive	run_seconds_5	0.01	s	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/melyth_document-55676fe50309806c mesh_primitive
+add-cube	kernel_mesh_primitive	run_peak_bytes_5	2686976	bytes	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/melyth_document-55676fe50309806c mesh_primitive
+add-cube	engine_operation	workspace_crates_compiled	0	count	cargo tree -e normal,dev -p melyth-application
+add-cube	engine_operation	compile_seconds	0.3	s	cargo test -j 2 --target-dir /Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target -p melyth-application --test application --no-run --message-format=json
+add-cube	engine_operation	compile_peak_bytes	92880896	bytes	/usr/bin/time -l cargo test -j 2 --target-dir /Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target -p melyth-application --test application --no-run --message-format=json
+add-cube	engine_operation	test_program_bytes	not-found	bytes	cargo test -j 2 --target-dir /Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target -p melyth-application --test application --no-run --message-format=json
+add-cube	interface_add_menu	workspace_crates_compiled	0	count	cargo tree -e normal,dev -p melyth-interface
+add-cube	interface_add_menu	compile_seconds	23.2	s	cargo test -j 2 --target-dir /Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target -p melyth-interface --test interface_popup_popup_behaviour --no-run --message-format=json
+add-cube	interface_add_menu	compile_peak_bytes	1302740992	bytes	/usr/bin/time -l cargo test -j 2 --target-dir /Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target -p melyth-interface --test interface_popup_popup_behaviour --no-run --message-format=json
+add-cube	interface_add_menu	test_program_bytes	21410720	bytes	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/interface_popup_popup_behaviour-ea1b11e1fbe3d025
+add-cube	interface_add_menu	run_seconds_1	0.89	s	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/interface_popup_popup_behaviour-ea1b11e1fbe3d025 menu_list_
+add-cube	interface_add_menu	run_peak_bytes_1	386138112	bytes	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/interface_popup_popup_behaviour-ea1b11e1fbe3d025 menu_list_
+add-cube	interface_add_menu	run_seconds_2	0.09	s	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/interface_popup_popup_behaviour-ea1b11e1fbe3d025 menu_list_
+add-cube	interface_add_menu	run_peak_bytes_2	385859584	bytes	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/interface_popup_popup_behaviour-ea1b11e1fbe3d025 menu_list_
+add-cube	interface_add_menu	run_seconds_3	0.08	s	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/interface_popup_popup_behaviour-ea1b11e1fbe3d025 menu_list_
+add-cube	interface_add_menu	run_peak_bytes_3	401932288	bytes	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/interface_popup_popup_behaviour-ea1b11e1fbe3d025 menu_list_
+add-cube	interface_add_menu	run_seconds_4	0.08	s	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/interface_popup_popup_behaviour-ea1b11e1fbe3d025 menu_list_
+add-cube	interface_add_menu	run_peak_bytes_4	370180096	bytes	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/interface_popup_popup_behaviour-ea1b11e1fbe3d025 menu_list_
+add-cube	interface_add_menu	run_seconds_5	0.09	s	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/interface_popup_popup_behaviour-ea1b11e1fbe3d025 menu_list_
+add-cube	interface_add_menu	run_peak_bytes_5	394018816	bytes	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/interface_popup_popup_behaviour-ea1b11e1fbe3d025 menu_list_
+add-cube	json_rpc	workspace_crates_compiled	0	count	cargo tree -e normal,dev -p melyth-engine-rpc
+add-cube	json_rpc	compile_seconds	27.4	s	cargo test -j 2 --target-dir /Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target -p melyth-engine-rpc --lib --no-run --message-format=json
+add-cube	json_rpc	compile_peak_bytes	1330741248	bytes	/usr/bin/time -l cargo test -j 2 --target-dir /Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target -p melyth-engine-rpc --lib --no-run --message-format=json
+add-cube	json_rpc	test_program_bytes	81674640	bytes	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/melyth_engine_rpc-4563caec014d32b4
+add-cube	json_rpc	run_seconds_1	1.82	s	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/melyth_engine_rpc-4563caec014d32b4 client_plans_tests
+add-cube	json_rpc	run_peak_bytes_1	174964736	bytes	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/melyth_engine_rpc-4563caec014d32b4 client_plans_tests
+add-cube	json_rpc	run_seconds_2	0.30	s	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/melyth_engine_rpc-4563caec014d32b4 client_plans_tests
+add-cube	json_rpc	run_peak_bytes_2	175472640	bytes	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/melyth_engine_rpc-4563caec014d32b4 client_plans_tests
+add-cube	json_rpc	run_seconds_3	0.31	s	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/melyth_engine_rpc-4563caec014d32b4 client_plans_tests
+add-cube	json_rpc	run_peak_bytes_3	174964736	bytes	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/melyth_engine_rpc-4563caec014d32b4 client_plans_tests
+add-cube	json_rpc	run_seconds_4	0.31	s	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/melyth_engine_rpc-4563caec014d32b4 client_plans_tests
+add-cube	json_rpc	run_peak_bytes_4	175538176	bytes	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/melyth_engine_rpc-4563caec014d32b4 client_plans_tests
+add-cube	json_rpc	run_seconds_5	0.31	s	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/melyth_engine_rpc-4563caec014d32b4 client_plans_tests
+add-cube	json_rpc	run_peak_bytes_5	175013888	bytes	/Users/arijit/Documents/Github/maker/maker/.claude/worktrees/issue-2317-c85a65/target/debug/deps/melyth_engine_rpc-4563caec014d32b4 client_plans_tests
+add-cube	test_programs	count	721	count	target/debug/deps executables
+add-cube	test_programs	largest_bytes	691035296	bytes	target/debug/deps
+add-cube	test_programs	total_bytes	18517506544	bytes	target/debug/deps

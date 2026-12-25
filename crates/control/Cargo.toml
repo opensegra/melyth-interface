@@ -1,0 +1,36 @@
+[package]
+name = "melyth-control"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "The JSON edge: JSON-RPC requests decoded into the same typed calls the interface makes, and their answers encoded back"
+
+[lints]
+workspace = true
+
+[lib]
+test = false
+doctest = false
+
+[dependencies]
+melyth-action-wire.workspace = true
+melyth-screen.workspace = true
+melyth-interface-orchestrator.workspace = true
+melyth-engine-rpc.workspace = true
+melyth-interface.workspace = true
+melyth-io-core.workspace = true
+melyth-operators.workspace = true
+melyth-engine-session.workspace = true
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+base64.workspace = true
+image.workspace = true
+melyth-action-values.workspace = true
+melyth-actions.workspace = true
+melyth-document-tools.workspace = true
+melyth-engine-library.workspace = true
+melyth-nodes.workspace = true
+melyth-render.workspace = true

@@ -1,0 +1,4 @@
+pub const CHECKED_ICON: &str = "CHECKBOX_HLT";
+pub const UNCHECKED_ICON: &str = "CHECKBOX_DEHLT";
+pub const NUMBER_LEFT_ARROW_ICON: &str = "LEFTARROW_THIN";
+pub const NUMBER_RIGHT_ARROW_ICON: &str = "RIGHTARROW_THIN";

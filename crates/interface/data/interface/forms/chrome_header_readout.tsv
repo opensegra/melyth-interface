@@ -1,0 +1,2 @@
+panel	header_readout		headless
+node	body	0		label	{text:header.readout}

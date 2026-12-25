@@ -1,0 +1,1956 @@
+ActionConstraint.mix_mode	REPLACE	Replace	
+ActionConstraint.mix_mode	BEFORE_FULL	Before Original (Full)	
+ActionConstraint.mix_mode	BEFORE	Before Original (Aligned)	
+ActionConstraint.mix_mode	BEFORE_SPLIT	Before Original (Split Channels)	
+ActionConstraint.mix_mode	AFTER_FULL	After Original (Full)	
+ActionConstraint.mix_mode	AFTER	After Original (Aligned)	
+ActionConstraint.mix_mode	AFTER_SPLIT	After Original (Split Channels)	
+ActionConstraint.target_space	WORLD	World Space	
+ActionConstraint.target_space	CUSTOM	Custom Space	
+ActionConstraint.target_space	POSE	Pose Space	
+ActionConstraint.target_space	LOCAL_WITH_PARENT	Local With Parent	
+ActionConstraint.target_space	LOCAL	Local Space	
+ActionConstraint.target_space	LOCAL_OWNER_ORIENT	Local Space (Owner Orientation)	
+ActionConstraint.transform_channel	LOCATION_X	X Location	
+ActionConstraint.transform_channel	LOCATION_Y	Y Location	
+ActionConstraint.transform_channel	LOCATION_Z	Z Location	
+ActionConstraint.transform_channel	ROTATION_X	X Rotation	
+ActionConstraint.transform_channel	ROTATION_Y	Y Rotation	
+ActionConstraint.transform_channel	ROTATION_Z	Z Rotation	
+ActionConstraint.transform_channel	SCALE_X	X Scale	
+ActionConstraint.transform_channel	SCALE_Y	Y Scale	
+ActionConstraint.transform_channel	SCALE_Z	Z Scale	
+AnimVizMotionPaths.range	KEYS_ALL	All Keys	
+AnimVizMotionPaths.range	KEYS_SELECTED	Selected Keys	
+AnimVizMotionPaths.range	SCENE	Scene Frame Range	
+AnimVizMotionPaths.range	MANUAL	Manual Range	
+AnimVizMotionPaths.type	CURRENT_FRAME	Around Frame	
+AnimVizMotionPaths.type	RANGE	In Range	
+AreaLight.shape	SQUARE	Square	
+AreaLight.shape	RECTANGLE	Rectangle	
+AreaLight.shape	DISK	Disk	
+AreaLight.shape	ELLIPSE	Ellipse	
+Armature.display_type	OCTAHEDRAL	Octahedral	
+Armature.display_type	STICK	Stick	
+Armature.display_type	BBONE	B-Bone	
+Armature.display_type	ENVELOPE	Envelope	
+Armature.display_type	WIRE	Wire	
+Armature.pose_position	POSE	Pose Position	
+Armature.pose_position	REST	Rest Position	
+Armature.relation_line_position	TAIL	Tail	
+Armature.relation_line_position	HEAD	Head	
+BakeSettings.displacement_space	OBJECT	Object	
+BakeSettings.displacement_space	TANGENT	Tangent	
+BakeSettings.margin_type	ADJACENT_FACES	Adjacent Faces	
+BakeSettings.margin_type	EXTEND	Extend	
+BakeSettings.target	IMAGE_TEXTURES	Image Textures	
+BakeSettings.target	VERTEX_COLORS	Active Color Attribute	
+BakeSettings.type	NORMALS	Normals	
+BakeSettings.type	DISPLACEMENT	Displacement	
+BakeSettings.type	VECTOR_DISPLACEMENT	Vector Displacement	
+BakeSettings.view_from	ABOVE_SURFACE	Above Surface	
+BakeSettings.view_from	ACTIVE_CAMERA	Active Camera	
+BlendTexture.progression	LINEAR	Linear	
+BlendTexture.progression	QUADRATIC	Quadratic	
+BlendTexture.progression	EASING	Easing	
+BlendTexture.progression	DIAGONAL	Diagonal	
+BlendTexture.progression	SPHERICAL	Spherical	
+BlendTexture.progression	QUADRATIC_SPHERE	Quadratic Sphere	
+BlendTexture.progression	RADIAL	Radial	
+BlendTexture.type	NONE	None	
+BlendTexture.type	BLEND	Blend	
+BlendTexture.type	CLOUDS	Clouds	
+BlendTexture.type	DISTORTED_NOISE	Distorted Noise	
+BlendTexture.type	IMAGE	Image or Movie	
+BlendTexture.type	MAGIC	Magic	
+BlendTexture.type	MARBLE	Marble	
+BlendTexture.type	MUSGRAVE	Musgrave	
+BlendTexture.type	NOISE	Noise	
+BlendTexture.type	STUCCI	Stucci	
+BlendTexture.type	VORONOI	Voronoi	
+BlendTexture.type	WOOD	Wood	
+BlendTexture.use_flip_axis	HORIZONTAL	Horizontal	
+BlendTexture.use_flip_axis	VERTICAL	Vertical	
+BoidState.ruleset_type	FUZZY	Fuzzy	
+BoidState.ruleset_type	RANDOM	Random	
+BoidState.ruleset_type	AVERAGE	Average	
+Bone.bbone_handle_type_end	AUTO	Automatic	
+Bone.bbone_handle_type_end	ABSOLUTE	Absolute	
+Bone.bbone_handle_type_end	RELATIVE	Relative	
+Bone.bbone_handle_type_end	TANGENT	Tangent	
+Bone.bbone_handle_type_start	AUTO	Automatic	
+Bone.bbone_handle_type_start	ABSOLUTE	Absolute	
+Bone.bbone_handle_type_start	RELATIVE	Relative	
+Bone.bbone_handle_type_start	TANGENT	Tangent	
+Bone.bbone_mapping_mode	STRAIGHT	Straight	
+Bone.bbone_mapping_mode	CURVED	Curved	
+Bone.display_type	OCTAHEDRAL	Octahedral	
+Bone.display_type	STICK	Stick	
+Bone.display_type	BBONE	B-Bone	
+Bone.display_type	ENVELOPE	Envelope	
+Bone.display_type	WIRE	Wire	
+Bone.inherit_scale	FULL	Full	
+Bone.inherit_scale	FIX_SHEAR	Fix Shear	
+Bone.inherit_scale	ALIGNED	Aligned	
+Bone.inherit_scale	AVERAGE	Average	
+Bone.inherit_scale	NONE	None	
+Bone.inherit_scale	NONE_LEGACY	None (Legacy)	
+BoneColor.palette	DEFAULT	Default Colors	
+BoneColor.palette	THEME01	01 - Theme Color Set	COLORSET_01_VEC
+BoneColor.palette	THEME02	02 - Theme Color Set	COLORSET_02_VEC
+BoneColor.palette	THEME03	03 - Theme Color Set	COLORSET_03_VEC
+BoneColor.palette	THEME04	04 - Theme Color Set	COLORSET_04_VEC
+BoneColor.palette	THEME05	05 - Theme Color Set	COLORSET_05_VEC
+BoneColor.palette	THEME06	06 - Theme Color Set	COLORSET_06_VEC
+BoneColor.palette	THEME07	07 - Theme Color Set	COLORSET_07_VEC
+BoneColor.palette	THEME08	08 - Theme Color Set	COLORSET_08_VEC
+BoneColor.palette	THEME09	09 - Theme Color Set	COLORSET_09_VEC
+BoneColor.palette	THEME10	10 - Theme Color Set	COLORSET_10_VEC
+BoneColor.palette	THEME11	11 - Theme Color Set	COLORSET_11_VEC
+BoneColor.palette	THEME12	12 - Theme Color Set	COLORSET_12_VEC
+BoneColor.palette	THEME13	13 - Theme Color Set	COLORSET_13_VEC
+BoneColor.palette	THEME14	14 - Theme Color Set	COLORSET_14_VEC
+BoneColor.palette	THEME15	15 - Theme Color Set	COLORSET_15_VEC
+BoneColor.palette	THEME16	16 - Theme Color Set	COLORSET_16_VEC
+BoneColor.palette	THEME17	17 - Theme Color Set	COLORSET_17_VEC
+BoneColor.palette	THEME18	18 - Theme Color Set	COLORSET_18_VEC
+BoneColor.palette	THEME19	19 - Theme Color Set	COLORSET_19_VEC
+BoneColor.palette	THEME20	20 - Theme Color Set	COLORSET_20_VEC
+BoneColor.palette	CUSTOM	Custom Color Set	
+Brush.blend	MIX	Mix	
+Brush.blend	DARKEN	Darken	
+Brush.blend	MUL	Multiply	
+Brush.blend	COLORBURN	Color Burn	
+Brush.blend	LINEARBURN	Linear Burn	
+Brush.blend	LIGHTEN	Lighten	
+Brush.blend	SCREEN	Screen	
+Brush.blend	COLORDODGE	Color Dodge	
+Brush.blend	ADD	Add	
+Brush.blend	OVERLAY	Overlay	
+Brush.blend	SOFTLIGHT	Soft Light	
+Brush.blend	HARDLIGHT	Hard Light	
+Brush.blend	VIVIDLIGHT	Vivid Light	
+Brush.blend	LINEARLIGHT	Linear Light	
+Brush.blend	PINLIGHT	Pin Light	
+Brush.blend	DIFFERENCE	Difference	
+Brush.blend	EXCLUSION	Exclusion	
+Brush.blend	SUB	Subtract	
+Brush.blend	HUE	Hue	
+Brush.blend	SATURATION	Saturation	
+Brush.blend	COLOR	Color	
+Brush.blend	LUMINOSITY	Value	
+Brush.blend	ERASE_ALPHA	Erase Alpha	
+Brush.blend	ADD_ALPHA	Add Alpha	
+Brush.blur_mode	BOX	Box	
+Brush.blur_mode	GAUSSIAN	Gaussian	
+Brush.boundary_deform_type	BEND	Bend	
+Brush.boundary_deform_type	EXPAND	Expand	
+Brush.boundary_deform_type	INFLATE	Inflate	
+Brush.boundary_deform_type	GRAB	Grab	
+Brush.boundary_deform_type	TWIST	Twist	
+Brush.boundary_deform_type	SMOOTH	Smooth	
+Brush.boundary_falloff_type	CONSTANT	Constant	
+Brush.boundary_falloff_type	RADIUS	Brush Radius	
+Brush.boundary_falloff_type	LOOP	Loop	
+Brush.boundary_falloff_type	LOOP_INVERT	Loop and Invert	
+Brush.cloth_deform_type	DRAG	Drag	
+Brush.cloth_deform_type	PUSH	Push	
+Brush.cloth_deform_type	PINCH_POINT	Pinch Point	
+Brush.cloth_deform_type	PINCH_PERPENDICULAR	Pinch Perpendicular	
+Brush.cloth_deform_type	INFLATE	Inflate	
+Brush.cloth_deform_type	GRAB	Grab	
+Brush.cloth_deform_type	EXPAND	Expand	
+Brush.cloth_deform_type	SNAKE_HOOK	Snake Hook	
+Brush.cloth_force_falloff_type	RADIAL	Radial	
+Brush.cloth_force_falloff_type	PLANE	Plane	
+Brush.cloth_simulation_area_type	LOCAL	Local	
+Brush.cloth_simulation_area_type	GLOBAL	Global	
+Brush.cloth_simulation_area_type	DYNAMIC	Dynamic	
+Brush.color_type	COLOR	Color	
+Brush.color_type	GRADIENT	Gradient	
+Brush.curve_distance_falloff_preset	CUSTOM	Custom	RNDCURVE
+Brush.curve_distance_falloff_preset	SMOOTH	Smooth	SMOOTHCURVE
+Brush.curve_distance_falloff_preset	SMOOTHER	Smoother	SMOOTHCURVE
+Brush.curve_distance_falloff_preset	SPHERE	Sphere	SPHERECURVE
+Brush.curve_distance_falloff_preset	ROOT	Root	ROOTCURVE
+Brush.curve_distance_falloff_preset	SHARP	Sharp	SHARPCURVE
+Brush.curve_distance_falloff_preset	LIN	Linear	LINCURVE
+Brush.curve_distance_falloff_preset	POW4	Sharper	SHARPCURVE
+Brush.curve_distance_falloff_preset	INVSQUARE	Inverse Square	INVERSESQUARECURVE
+Brush.curve_distance_falloff_preset	CONSTANT	Constant	NOCURVE
+Brush.deform_target	GEOMETRY	Geometry	
+Brush.deform_target	CLOTH_SIM	Cloth Simulation	
+Brush.direction	ADD	Add	ADD
+Brush.direction	SUBTRACT	Subtract	REMOVE
+Brush.elastic_deform_type	GRAB	Grab	
+Brush.elastic_deform_type	GRAB_BISCALE	Bi-Scale Grab	
+Brush.elastic_deform_type	GRAB_TRISCALE	Tri-Scale Grab	
+Brush.elastic_deform_type	SCALE	Scale	
+Brush.elastic_deform_type	TWIST	Twist	
+Brush.falloff_shape	SPHERE	Sphere	
+Brush.falloff_shape	PROJECTED	Projected	
+Brush.gradient_fill_mode	LINEAR	Linear	
+Brush.gradient_fill_mode	RADIAL	Radial	
+Brush.gradient_stroke_mode	PRESSURE	Pressure	
+Brush.gradient_stroke_mode	SPACING_REPEAT	Repeat	
+Brush.gradient_stroke_mode	SPACING_CLAMP	Clamp	
+Brush.image_brush_type	DRAW	Draw	
+Brush.image_brush_type	SOFTEN	Soften	
+Brush.image_brush_type	SMEAR	Smear	
+Brush.image_brush_type	CLONE	Clone	
+Brush.image_brush_type	FILL	Fill	
+Brush.image_brush_type	MASK	Mask	
+Brush.jitter_unit	VIEW	View	
+Brush.jitter_unit	BRUSH	Brush	
+Brush.mask_tool	DRAW	Draw	
+Brush.mask_tool	SMOOTH	Smooth	
+Brush.plane_inversion_mode	INVERT_DISPLACEMENT	Invert Displacement	
+Brush.plane_inversion_mode	SWAP_DEPTH_AND_HEIGHT	Swap Height and Depth	
+Brush.pose_deform_type	ROTATE_TWIST	Rotate/Twist	
+Brush.pose_deform_type	SCALE_TRANSLATE	Scale/Translate	
+Brush.pose_deform_type	SQUASH_STRETCH	Squash & Stretch	
+Brush.pose_origin_type	TOPOLOGY	Topology	
+Brush.pose_origin_type	FACE_SETS	Face Sets	
+Brush.pose_origin_type	FACE_SETS_FK	Face Sets FK	
+Brush.project_ray_direction_type	VIEW_NORMAL	View Normal	
+Brush.project_ray_direction_type	PLANE_NORMAL	Plane Normal	
+Brush.sculpt_brush_type	DRAW	Draw	
+Brush.sculpt_brush_type	DRAW_SHARP	Draw Sharp	
+Brush.sculpt_brush_type	CLAY	Clay	
+Brush.sculpt_brush_type	CLAY_STRIPS	Clay Strips	
+Brush.sculpt_brush_type	CLAY_THUMB	Clay Thumb	
+Brush.sculpt_brush_type	LAYER	Layer	
+Brush.sculpt_brush_type	INFLATE	Inflate	
+Brush.sculpt_brush_type	BLOB	Blob	
+Brush.sculpt_brush_type	CREASE	Crease	
+Brush.sculpt_brush_type	SMOOTH	Smooth	
+Brush.sculpt_brush_type	PLANE	Plane	
+Brush.sculpt_brush_type	MULTIPLANE_SCRAPE	Multi-plane Scrape	
+Brush.sculpt_brush_type	PINCH	Pinch	
+Brush.sculpt_brush_type	GRAB	Grab	
+Brush.sculpt_brush_type	ELASTIC_DEFORM	Elastic Deform	
+Brush.sculpt_brush_type	SNAKE_HOOK	Snake Hook	
+Brush.sculpt_brush_type	THUMB	Thumb	
+Brush.sculpt_brush_type	POSE	Pose	
+Brush.sculpt_brush_type	NUDGE	Nudge	
+Brush.sculpt_brush_type	ROTATE	Rotate	
+Brush.sculpt_brush_type	TOPOLOGY	Slide Relax	
+Brush.sculpt_brush_type	BOUNDARY	Boundary	
+Brush.sculpt_brush_type	SCENE_PROJECT	Scene Project	
+Brush.sculpt_brush_type	CLOTH	Cloth	
+Brush.sculpt_brush_type	SIMPLIFY	Simplify	
+Brush.sculpt_brush_type	MASK	Mask	
+Brush.sculpt_brush_type	DRAW_FACE_SETS	Draw Face Sets	
+Brush.sculpt_brush_type	DISPLACEMENT_ERASER	Multires Displacement Eraser	
+Brush.sculpt_brush_type	DISPLACEMENT_SMEAR	Multires Displacement Smear	
+Brush.sculpt_brush_type	PAINT	Paint	
+Brush.sculpt_brush_type	SMEAR	Smear	
+Brush.sculpt_brush_type	BLUR	Blur	
+Brush.sculpt_plane	AREA	Area Plane	
+Brush.sculpt_plane	VIEW	View Plane	
+Brush.sculpt_plane	X	X Plane	
+Brush.sculpt_plane	Y	Y Plane	
+Brush.sculpt_plane	Z	Z Plane	
+Brush.slide_deform_type	DRAG	Drag	
+Brush.slide_deform_type	PINCH	Pinch	
+Brush.slide_deform_type	EXPAND	Expand	
+Brush.smear_deform_type	DRAG	Drag	
+Brush.smear_deform_type	PINCH	Pinch	
+Brush.smear_deform_type	EXPAND	Expand	
+Brush.smooth_deform_type	LAPLACIAN	Laplacian	
+Brush.smooth_deform_type	SURFACE	Surface	
+Brush.snake_hook_deform_type	FALLOFF	Radius Falloff	
+Brush.snake_hook_deform_type	ELASTIC	Elastic	
+Brush.stroke_method	DOTS	Dots	
+Brush.stroke_method	DRAG_DOT	Drag Dot	
+Brush.stroke_method	SPACE	Space	
+Brush.stroke_method	AIRBRUSH	Airbrush	
+Brush.stroke_method	ANCHORED	Anchored	
+Brush.stroke_method	LINE	Line	
+Brush.stroke_method	CURVE	Curve	
+Brush.use_locked_size	VIEW	View	
+Brush.use_locked_size	SCENE	Scene	
+Brush.use_pressure_masking	NONE	Off	
+Brush.use_pressure_masking	RAMP	Ramp	STYLUS_PRESSURE
+Brush.use_pressure_masking	CUTOFF	Cutoff	STYLUS_PRESSURE
+Brush.use_scene_spacing	VIEW	View	
+Brush.use_scene_spacing	SCENE	Scene	
+Brush.vertex_brush_type	DRAW	Draw	
+Brush.vertex_brush_type	BLUR	Blur	
+Brush.vertex_brush_type	AVERAGE	Average	
+Brush.vertex_brush_type	SMEAR	Smear	
+Brush.weight_brush_type	DRAW	Draw	
+Brush.weight_brush_type	BLUR	Blur	
+Brush.weight_brush_type	AVERAGE	Average	
+Brush.weight_brush_type	SMEAR	Smear	
+BrushTextureSlot.blend_type	MIX	Mix	
+BrushTextureSlot.blend_type	DARKEN	Darken	
+BrushTextureSlot.blend_type	MULTIPLY	Multiply	
+BrushTextureSlot.blend_type	LIGHTEN	Lighten	
+BrushTextureSlot.blend_type	SCREEN	Screen	
+BrushTextureSlot.blend_type	ADD	Add	
+BrushTextureSlot.blend_type	OVERLAY	Overlay	
+BrushTextureSlot.blend_type	SOFT_LIGHT	Soft Light	
+BrushTextureSlot.blend_type	LINEAR_LIGHT	Linear Light	
+BrushTextureSlot.blend_type	DIFFERENCE	Difference	
+BrushTextureSlot.blend_type	SUBTRACT	Subtract	
+BrushTextureSlot.blend_type	DIVIDE	Divide	
+BrushTextureSlot.blend_type	HUE	Hue	
+BrushTextureSlot.blend_type	SATURATION	Saturation	
+BrushTextureSlot.blend_type	COLOR	Color	
+BrushTextureSlot.blend_type	VALUE	Value	
+BrushTextureSlot.map_mode	VIEW_PLANE	View Plane	
+BrushTextureSlot.map_mode	AREA_PLANE	Area Plane	
+BrushTextureSlot.map_mode	TILED	Tiled	
+BrushTextureSlot.map_mode	3D	3D	
+BrushTextureSlot.map_mode	RANDOM	Random	
+BrushTextureSlot.map_mode	STENCIL	Stencil	
+BrushTextureSlot.mask_map_mode	VIEW_PLANE	View Plane	
+BrushTextureSlot.mask_map_mode	TILED	Tiled	
+BrushTextureSlot.mask_map_mode	RANDOM	Random	
+BrushTextureSlot.mask_map_mode	STENCIL	Stencil	
+Camera.lens_unit	MILLIMETERS	Millimeters	
+Camera.lens_unit	FOV	Field of View	
+Camera.sensor_fit	AUTO	Auto	
+Camera.sensor_fit	HORIZONTAL	Horizontal	
+Camera.sensor_fit	VERTICAL	Vertical	
+Camera.type	PERSP	Perspective	
+Camera.type	ORTHO	Orthographic	
+Camera.type	PANO	Panoramic	
+Camera.type	CUSTOM	Custom	
+ClampToConstraint.main_axis	CLAMPTO_AUTO	Auto	
+ClampToConstraint.main_axis	CLAMPTO_X	X	
+ClampToConstraint.main_axis	CLAMPTO_Y	Y	
+ClampToConstraint.main_axis	CLAMPTO_Z	Z	
+ClothSettings.bending_model	ANGULAR	Angular	
+ClothSettings.bending_model	LINEAR	Linear	
+CloudsTexture.cloud_type	GRAYSCALE	Grayscale	
+CloudsTexture.cloud_type	COLOR	Color	
+CloudsTexture.noise_basis	BLENDER_ORIGINAL	Blender Original	
+CloudsTexture.noise_basis	ORIGINAL_PERLIN	Original Perlin	
+CloudsTexture.noise_basis	IMPROVED_PERLIN	Improved Perlin	
+CloudsTexture.noise_basis	VORONOI_F1	Voronoi F1	
+CloudsTexture.noise_basis	VORONOI_F2	Voronoi F2	
+CloudsTexture.noise_basis	VORONOI_F3	Voronoi F3	
+CloudsTexture.noise_basis	VORONOI_F4	Voronoi F4	
+CloudsTexture.noise_basis	VORONOI_F2_F1	Voronoi F2-F1	
+CloudsTexture.noise_basis	VORONOI_CRACKLE	Voronoi Crackle	
+CloudsTexture.noise_basis	CELL_NOISE	Cell Noise	
+CloudsTexture.noise_type	SOFT_NOISE	Soft	
+CloudsTexture.noise_type	HARD_NOISE	Hard	
+Collection.lineart_usage	INCLUDE	Include	
+Collection.lineart_usage	OCCLUSION_ONLY	Occlusion Only	
+Collection.lineart_usage	EXCLUDE	Exclude	
+Collection.lineart_usage	INTERSECTION_ONLY	Intersection Only	
+Collection.lineart_usage	NO_INTERSECTION	No Intersection	
+Collection.lineart_usage	FORCE_INTERSECTION	Force Intersection	
+ColorManagedDisplaySettings.display_device	NONE	None	X
+ColorManagedDisplaySettings.emulation	OFF	Off	
+ColorManagedDisplaySettings.emulation	AUTO	Automatic	
+ColorManagedViewSettings.look	NONE	None	X
+ColorManagedViewSettings.view_transform	NONE	None	X
+CopyLocationConstraint.owner_space	WORLD	World Space	
+CopyLocationConstraint.owner_space	CUSTOM	Custom Space	
+CopyLocationConstraint.owner_space	POSE	Pose Space	
+CopyLocationConstraint.owner_space	LOCAL_WITH_PARENT	Local With Parent	
+CopyLocationConstraint.owner_space	LOCAL	Local Space	
+CopyLocationConstraint.target_space	WORLD	World Space	
+CopyLocationConstraint.target_space	CUSTOM	Custom Space	
+CopyLocationConstraint.target_space	POSE	Pose Space	
+CopyLocationConstraint.target_space	LOCAL_WITH_PARENT	Local With Parent	
+CopyLocationConstraint.target_space	LOCAL	Local Space	
+CopyLocationConstraint.target_space	LOCAL_OWNER_ORIENT	Local Space (Owner Orientation)	
+CopyRotationConstraint.euler_order	AUTO	Default	
+CopyRotationConstraint.euler_order	XYZ	XYZ Euler	
+CopyRotationConstraint.euler_order	XZY	XZY Euler	
+CopyRotationConstraint.euler_order	YXZ	YXZ Euler	
+CopyRotationConstraint.euler_order	YZX	YZX Euler	
+CopyRotationConstraint.euler_order	ZXY	ZXY Euler	
+CopyRotationConstraint.euler_order	ZYX	ZYX Euler	
+CopyRotationConstraint.mix_mode	REPLACE	Replace	
+CopyRotationConstraint.mix_mode	BEFORE	Before Original	
+CopyRotationConstraint.mix_mode	AFTER	After Original	
+CopyRotationConstraint.owner_space	WORLD	World Space	
+CopyRotationConstraint.owner_space	CUSTOM	Custom Space	
+CopyRotationConstraint.owner_space	POSE	Pose Space	
+CopyRotationConstraint.owner_space	LOCAL_WITH_PARENT	Local With Parent	
+CopyRotationConstraint.owner_space	LOCAL	Local Space	
+CopyRotationConstraint.target_space	WORLD	World Space	
+CopyRotationConstraint.target_space	CUSTOM	Custom Space	
+CopyRotationConstraint.target_space	POSE	Pose Space	
+CopyRotationConstraint.target_space	LOCAL_WITH_PARENT	Local With Parent	
+CopyRotationConstraint.target_space	LOCAL	Local Space	
+CopyRotationConstraint.target_space	LOCAL_OWNER_ORIENT	Local Space (Owner Orientation)	
+CopyScaleConstraint.owner_space	WORLD	World Space	
+CopyScaleConstraint.owner_space	CUSTOM	Custom Space	
+CopyScaleConstraint.owner_space	POSE	Pose Space	
+CopyScaleConstraint.owner_space	LOCAL_WITH_PARENT	Local With Parent	
+CopyScaleConstraint.owner_space	LOCAL	Local Space	
+CopyScaleConstraint.target_space	WORLD	World Space	
+CopyScaleConstraint.target_space	CUSTOM	Custom Space	
+CopyScaleConstraint.target_space	POSE	Pose Space	
+CopyScaleConstraint.target_space	LOCAL_WITH_PARENT	Local With Parent	
+CopyScaleConstraint.target_space	LOCAL	Local Space	
+CopyScaleConstraint.target_space	LOCAL_OWNER_ORIENT	Local Space (Owner Orientation)	
+CopyTransformsConstraint.mix_mode	REPLACE	Replace	
+CopyTransformsConstraint.mix_mode	BEFORE_FULL	Before Original (Full)	
+CopyTransformsConstraint.mix_mode	BEFORE	Before Original (Aligned)	
+CopyTransformsConstraint.mix_mode	BEFORE_SPLIT	Before Original (Split Channels)	
+CopyTransformsConstraint.mix_mode	AFTER_FULL	After Original (Full)	
+CopyTransformsConstraint.mix_mode	AFTER	After Original (Aligned)	
+CopyTransformsConstraint.mix_mode	AFTER_SPLIT	After Original (Split Channels)	
+CopyTransformsConstraint.owner_space	WORLD	World Space	
+CopyTransformsConstraint.owner_space	CUSTOM	Custom Space	
+CopyTransformsConstraint.owner_space	POSE	Pose Space	
+CopyTransformsConstraint.owner_space	LOCAL_WITH_PARENT	Local With Parent	
+CopyTransformsConstraint.owner_space	LOCAL	Local Space	
+CopyTransformsConstraint.target_space	WORLD	World Space	
+CopyTransformsConstraint.target_space	CUSTOM	Custom Space	
+CopyTransformsConstraint.target_space	POSE	Pose Space	
+CopyTransformsConstraint.target_space	LOCAL_WITH_PARENT	Local With Parent	
+CopyTransformsConstraint.target_space	LOCAL	Local Space	
+CopyTransformsConstraint.target_space	LOCAL_OWNER_ORIENT	Local Space (Owner Orientation)	
+Curve.bevel_factor_mapping_end	RESOLUTION	Resolution	
+Curve.bevel_factor_mapping_end	SEGMENTS	Segments	
+Curve.bevel_factor_mapping_end	SPLINE	Spline	
+Curve.bevel_factor_mapping_start	RESOLUTION	Resolution	
+Curve.bevel_factor_mapping_start	SEGMENTS	Segments	
+Curve.bevel_factor_mapping_start	SPLINE	Spline	
+Curve.bevel_mode	ROUND	Round	
+Curve.bevel_mode	OBJECT	Object	
+Curve.bevel_mode	PROFILE	Profile	
+Curve.dimensions	2D	2D	
+Curve.dimensions	3D	3D	
+Curve.fill_mode	FULL	Full	
+Curve.fill_mode	BACK	Back	
+Curve.fill_mode	FRONT	Front	
+Curve.fill_mode	HALF	Half	
+Curve.fill_rule	EVEN_ODD	Even-Odd	
+Curve.fill_rule	NONZERO	Non-Zero	
+Curve.fill_solver	SWEEP_LINE	Sweep Line	
+Curve.fill_solver	CDT	Delaunay	
+Curve.taper_radius_mode	OVERRIDE	Override	
+Curve.taper_radius_mode	MULTIPLY	Multiply	
+Curve.taper_radius_mode	ADD	Add	
+Curve.twist_mode	Z_UP	Z-Up	
+Curve.twist_mode	MINIMUM	Minimum	
+Curve.twist_mode	TANGENT	Tangent	
+CyclesCurveRenderSettings.shape	RIBBONS	Rounded Ribbons	
+CyclesCurveRenderSettings.shape	THICK	3D Curves	
+CyclesCurveRenderSettings.shape	THICK_LINEAR	Linear 3D Curves	
+CyclesMaterialSettings.emission_sampling	NONE	None	
+CyclesMaterialSettings.emission_sampling	AUTO	Auto	
+CyclesMaterialSettings.emission_sampling	FRONT	Front	
+CyclesMaterialSettings.emission_sampling	BACK	Back	
+CyclesMaterialSettings.emission_sampling	FRONT_BACK	Front and Back	
+CyclesMaterialSettings.volume_interpolation	LINEAR	Linear	IPO_LINEAR
+CyclesMaterialSettings.volume_interpolation	CUBIC	Cubic	IPO_CUBIC
+CyclesMaterialSettings.volume_sampling	DISTANCE	Distance	
+CyclesMaterialSettings.volume_sampling	EQUIANGULAR	Equiangular	
+CyclesMaterialSettings.volume_sampling	MULTIPLE_IMPORTANCE	Multiple Importance	
+CyclesPreferences.kernel_optimization_level	OFF	Off	
+CyclesPreferences.kernel_optimization_level	INTERSECT	Intersection only	
+CyclesPreferences.kernel_optimization_level	FULL	Full	
+CyclesPreferences.metalrt	OFF	Off	
+CyclesPreferences.metalrt	ON	On	
+CyclesPreferences.metalrt	AUTO	Auto	
+CyclesRenderSettings.bake_type	COMBINED	Combined	
+CyclesRenderSettings.bake_type	AO	Ambient Occlusion	
+CyclesRenderSettings.bake_type	SHADOW	Shadow	
+CyclesRenderSettings.bake_type	POSITION	Position	
+CyclesRenderSettings.bake_type	NORMAL	Normal	
+CyclesRenderSettings.bake_type	UV	UV	
+CyclesRenderSettings.bake_type	ROUGHNESS	Roughness	
+CyclesRenderSettings.bake_type	EMIT	Emission	
+CyclesRenderSettings.bake_type	ENVIRONMENT	Environment	
+CyclesRenderSettings.bake_type	DIFFUSE	Diffuse	
+CyclesRenderSettings.bake_type	GLOSSY	Glossy	
+CyclesRenderSettings.bake_type	TRANSMISSION	Transmission	
+CyclesRenderSettings.debug_bvh_layout	BVH2	BVH2	
+CyclesRenderSettings.debug_bvh_layout	EMBREE	Embree	
+CyclesRenderSettings.debug_bvh_type	DYNAMIC_BVH	Dynamic BVH	
+CyclesRenderSettings.debug_bvh_type	STATIC_BVH	Static BVH	
+CyclesRenderSettings.denoising_input_passes	RGB	None	
+CyclesRenderSettings.denoising_input_passes	RGB_ALBEDO	Albedo	
+CyclesRenderSettings.denoising_input_passes	RGB_ALBEDO_NORMAL	Albedo and Normal	
+CyclesRenderSettings.denoising_prefilter	NONE	None	
+CyclesRenderSettings.denoising_prefilter	FAST	Fast	
+CyclesRenderSettings.denoising_prefilter	ACCURATE	Accurate	
+CyclesRenderSettings.denoising_quality	HIGH	High	
+CyclesRenderSettings.denoising_quality	BALANCED	Balanced	
+CyclesRenderSettings.denoising_quality	FAST	Fast	
+CyclesRenderSettings.device	CPU	CPU	
+CyclesRenderSettings.device	GPU	GPU Compute	
+CyclesRenderSettings.fast_gi_method	REPLACE	Replace	
+CyclesRenderSettings.fast_gi_method	ADD	Add	
+CyclesRenderSettings.pixel_filter_type	BOX	Box	
+CyclesRenderSettings.pixel_filter_type	GAUSSIAN	Gaussian	
+CyclesRenderSettings.pixel_filter_type	BLACKMAN_HARRIS	Blackman-Harris	
+CyclesRenderSettings.preview_denoising_input_passes	RGB	None	
+CyclesRenderSettings.preview_denoising_input_passes	RGB_ALBEDO	Albedo	
+CyclesRenderSettings.preview_denoising_input_passes	RGB_ALBEDO_NORMAL	Albedo and Normal	
+CyclesRenderSettings.preview_denoising_prefilter	NONE	None	
+CyclesRenderSettings.preview_denoising_prefilter	FAST	Fast	
+CyclesRenderSettings.preview_denoising_prefilter	ACCURATE	Accurate	
+CyclesRenderSettings.preview_denoising_quality	HIGH	High	
+CyclesRenderSettings.preview_denoising_quality	BALANCED	Balanced	
+CyclesRenderSettings.preview_denoising_quality	FAST	Fast	
+CyclesRenderSettings.rolling_shutter_type	NONE	None	
+CyclesRenderSettings.rolling_shutter_type	TOP	Top-Bottom	
+CyclesRenderSettings.texture_limit	OFF	No Limit	
+CyclesRenderSettings.texture_limit	128	128	
+CyclesRenderSettings.texture_limit	256	256	
+CyclesRenderSettings.texture_limit	512	512	
+CyclesRenderSettings.texture_limit	1024	1024	
+CyclesRenderSettings.texture_limit	2048	2048	
+CyclesRenderSettings.texture_limit	4096	4096	
+CyclesRenderSettings.texture_limit	8192	8192	
+CyclesRenderSettings.texture_limit_render	OFF	No Limit	
+CyclesRenderSettings.texture_limit_render	128	128	
+CyclesRenderSettings.texture_limit_render	256	256	
+CyclesRenderSettings.texture_limit_render	512	512	
+CyclesRenderSettings.texture_limit_render	1024	1024	
+CyclesRenderSettings.texture_limit_render	2048	2048	
+CyclesRenderSettings.texture_limit_render	4096	4096	
+CyclesRenderSettings.texture_limit_render	8192	8192	
+CyclesWorldSettings.sampling_method	NONE	None	
+CyclesWorldSettings.sampling_method	AUTOMATIC	Auto	
+CyclesWorldSettings.sampling_method	MANUAL	Manual	
+CyclesWorldSettings.volume_interpolation	LINEAR	Linear	IPO_LINEAR
+CyclesWorldSettings.volume_interpolation	CUBIC	Cubic	IPO_CUBIC
+CyclesWorldSettings.volume_sampling	DISTANCE	Distance	
+CyclesWorldSettings.volume_sampling	EQUIANGULAR	Equiangular	
+CyclesWorldSettings.volume_sampling	MULTIPLE_IMPORTANCE	Multiple Importance	
+DampedTrackConstraint.track_axis	TRACK_X	X	
+DampedTrackConstraint.track_axis	TRACK_Y	Y	
+DampedTrackConstraint.track_axis	TRACK_Z	Z	
+DampedTrackConstraint.track_axis	TRACK_NEGATIVE_X	-X	
+DampedTrackConstraint.track_axis	TRACK_NEGATIVE_Y	-Y	
+DampedTrackConstraint.track_axis	TRACK_NEGATIVE_Z	-Z	
+DistortedNoiseTexture.noise_basis	BLENDER_ORIGINAL	Blender Original	
+DistortedNoiseTexture.noise_basis	ORIGINAL_PERLIN	Original Perlin	
+DistortedNoiseTexture.noise_basis	IMPROVED_PERLIN	Improved Perlin	
+DistortedNoiseTexture.noise_basis	VORONOI_F1	Voronoi F1	
+DistortedNoiseTexture.noise_basis	VORONOI_F2	Voronoi F2	
+DistortedNoiseTexture.noise_basis	VORONOI_F3	Voronoi F3	
+DistortedNoiseTexture.noise_basis	VORONOI_F4	Voronoi F4	
+DistortedNoiseTexture.noise_basis	VORONOI_F2_F1	Voronoi F2-F1	
+DistortedNoiseTexture.noise_basis	VORONOI_CRACKLE	Voronoi Crackle	
+DistortedNoiseTexture.noise_basis	CELL_NOISE	Cell Noise	
+DistortedNoiseTexture.noise_distortion	BLENDER_ORIGINAL	Blender Original	
+DistortedNoiseTexture.noise_distortion	ORIGINAL_PERLIN	Original Perlin	
+DistortedNoiseTexture.noise_distortion	IMPROVED_PERLIN	Improved Perlin	
+DistortedNoiseTexture.noise_distortion	VORONOI_F1	Voronoi F1	
+DistortedNoiseTexture.noise_distortion	VORONOI_F2	Voronoi F2	
+DistortedNoiseTexture.noise_distortion	VORONOI_F3	Voronoi F3	
+DistortedNoiseTexture.noise_distortion	VORONOI_F4	Voronoi F4	
+DistortedNoiseTexture.noise_distortion	VORONOI_F2_F1	Voronoi F2-F1	
+DistortedNoiseTexture.noise_distortion	VORONOI_CRACKLE	Voronoi Crackle	
+DistortedNoiseTexture.noise_distortion	CELL_NOISE	Cell Noise	
+DynamicPaintBrushSettings.paint_source	PARTICLE_SYSTEM	Particle System	PARTICLES
+DynamicPaintBrushSettings.paint_source	POINT	Object Center	EMPTY_AXIS
+DynamicPaintBrushSettings.paint_source	DISTANCE	Proximity	DRIVER_DISTANCE
+DynamicPaintBrushSettings.paint_source	VOLUME_DISTANCE	Mesh Volume + Proximity	META_CUBE
+DynamicPaintBrushSettings.paint_source	VOLUME	Mesh Volume	MESH_CUBE
+DynamicPaintBrushSettings.proximity_falloff	SMOOTH	Smooth	SPHERECURVE
+DynamicPaintBrushSettings.proximity_falloff	CONSTANT	Constant	NOCURVE
+DynamicPaintBrushSettings.proximity_falloff	RAMP	Color Ramp	COLOR
+DynamicPaintBrushSettings.ray_direction	CANVAS	Canvas Normal	
+DynamicPaintBrushSettings.ray_direction	BRUSH	Brush Normal	
+DynamicPaintBrushSettings.ray_direction	Z_AXIS	Z-Axis	
+DynamicPaintBrushSettings.wave_type	CHANGE	Depth Change	
+DynamicPaintBrushSettings.wave_type	DEPTH	Obstacle	
+DynamicPaintBrushSettings.wave_type	FORCE	Force	
+DynamicPaintBrushSettings.wave_type	REFLECT	Reflect Only	
+DynamicPaintModifier.ui_type	CANVAS	Canvas	
+DynamicPaintModifier.ui_type	BRUSH	Brush	
+DynamicPaintSurface.image_fileformat	PNG	PNG	
+DynamicPaintSurface.image_fileformat	OPENEXR	OpenEXR	
+DynamicPaintSurface.init_color_type	NONE	None	
+DynamicPaintSurface.init_color_type	COLOR	Color	COLOR
+DynamicPaintSurface.init_color_type	TEXTURE	UV Texture	TEXTURE
+DynamicPaintSurface.init_color_type	VERTEX_COLOR	Vertex Color	GROUP_VCOL
+DynamicPaintSurface.surface_format	VERTEX	Vertex	OUTLINER_DATA_MESH
+DynamicPaintSurface.surface_format	IMAGE	Image Sequence	FILE_IMAGE
+DynamicPaintSurface.surface_type	PAINT	Paint	TPAINT_HLT
+EditBone.bbone_handle_type_end	AUTO	Automatic	
+EditBone.bbone_handle_type_end	ABSOLUTE	Absolute	
+EditBone.bbone_handle_type_end	RELATIVE	Relative	
+EditBone.bbone_handle_type_end	TANGENT	Tangent	
+EditBone.bbone_handle_type_start	AUTO	Automatic	
+EditBone.bbone_handle_type_start	ABSOLUTE	Absolute	
+EditBone.bbone_handle_type_start	RELATIVE	Relative	
+EditBone.bbone_handle_type_start	TANGENT	Tangent	
+EditBone.bbone_mapping_mode	STRAIGHT	Straight	
+EditBone.bbone_mapping_mode	CURVED	Curved	
+EditBone.display_type	OCTAHEDRAL	Octahedral	
+EditBone.display_type	STICK	Stick	
+EditBone.display_type	BBONE	B-Bone	
+EditBone.display_type	ENVELOPE	Envelope	
+EditBone.display_type	WIRE	Wire	
+EditBone.inherit_scale	FULL	Full	
+EditBone.inherit_scale	FIX_SHEAR	Fix Shear	
+EditBone.inherit_scale	ALIGNED	Aligned	
+EditBone.inherit_scale	AVERAGE	Average	
+EditBone.inherit_scale	NONE	None	
+EditBone.inherit_scale	NONE_LEGACY	None (Legacy)	
+FFmpegSettings.audio_codec	NONE	No Audio	
+FFmpegSettings.audio_codec	AAC	AAC	
+FFmpegSettings.audio_codec	AC3	AC3	
+FFmpegSettings.audio_codec	FLAC	FLAC	
+FFmpegSettings.audio_codec	MP2	MP2	
+FFmpegSettings.audio_codec	MP3	MP3	
+FFmpegSettings.audio_codec	OPUS	Opus	
+FFmpegSettings.audio_codec	PCM	PCM	
+FFmpegSettings.audio_codec	VORBIS	Vorbis	
+FFmpegSettings.codec	NONE	No Video	
+FFmpegSettings.codec	AV1	AV1	
+FFmpegSettings.codec	H264	H.264	
+FFmpegSettings.codec	H265	H.265 / HEVC	
+FFmpegSettings.codec	WEBM	WebM / VP9	
+FFmpegSettings.codec	DNXHD	DNxHD	
+FFmpegSettings.codec	DV	DV	
+FFmpegSettings.codec	FFV1	FFmpeg video codec #1	
+FFmpegSettings.codec	FLASH	Flash Video	
+FFmpegSettings.codec	HUFFYUV	HuffYUV	
+FFmpegSettings.codec	MPEG1	MPEG-1	
+FFmpegSettings.codec	MPEG2	MPEG-2	
+FFmpegSettings.codec	MPEG4	MPEG-4 (divx)	
+FFmpegSettings.codec	PNG	PNG	
+FFmpegSettings.codec	PRORES	ProRes	
+FFmpegSettings.codec	QTRLE	QuickTime Animation	
+FFmpegSettings.codec	THEORA	Theora	
+FFmpegSettings.constant_rate_factor	NONE	Constant Bitrate	
+FFmpegSettings.constant_rate_factor	LOSSLESS	Lossless	
+FFmpegSettings.constant_rate_factor	PERC_LOSSLESS	Perceptually Lossless	
+FFmpegSettings.constant_rate_factor	HIGH	High Quality	
+FFmpegSettings.constant_rate_factor	MEDIUM	Medium Quality	
+FFmpegSettings.constant_rate_factor	LOW	Low Quality	
+FFmpegSettings.constant_rate_factor	VERYLOW	Very Low Quality	
+FFmpegSettings.constant_rate_factor	LOWEST	Lowest Quality	
+FFmpegSettings.constant_rate_factor	CUSTOM	Custom Quality	
+FFmpegSettings.ffmpeg_preset	BEST	Slowest	
+FFmpegSettings.ffmpeg_preset	GOOD	Good	
+FFmpegSettings.ffmpeg_preset	REALTIME	Realtime	
+FFmpegSettings.format	MPEG4	MPEG-4	
+FFmpegSettings.format	MKV	Matroska	
+FFmpegSettings.format	WEBM	WebM	
+FFmpegSettings.format	AVI	AVI	
+FFmpegSettings.format	DV	DV	
+FFmpegSettings.format	FLASH	Flash	
+FFmpegSettings.format	MPEG1	MPEG-1	
+FFmpegSettings.format	MPEG2	MPEG-2	
+FFmpegSettings.format	OGG	Ogg	
+FFmpegSettings.format	QUICKTIME	QuickTime	
+FieldSettings.falloff_type	CONE	Cone	
+FieldSettings.falloff_type	SPHERE	Sphere	
+FieldSettings.falloff_type	TUBE	Tube	
+FieldSettings.guide_kink_type	NONE	None	
+FieldSettings.guide_kink_type	BRAID	Braid	
+FieldSettings.guide_kink_type	CURL	Curl	
+FieldSettings.guide_kink_type	RADIAL	Radial	
+FieldSettings.guide_kink_type	ROLL	Roll	
+FieldSettings.guide_kink_type	ROTATION	Rotation	
+FieldSettings.guide_kink_type	WAVE	Wave	
+FieldSettings.shape	POINT	Point	
+FieldSettings.shape	LINE	Line	
+FieldSettings.shape	PLANE	Plane	
+FieldSettings.shape	SURFACE	Surface	
+FieldSettings.shape	POINTS	Every Point	
+FieldSettings.texture_mode	CURL	Curl	
+FieldSettings.texture_mode	GRADIENT	Gradient	
+FieldSettings.texture_mode	RGB	RGB	
+FieldSettings.type	NONE	None	BLANK1
+FieldSettings.type	BOID	Boid	FORCE_BOID
+FieldSettings.type	CHARGE	Charge	FORCE_CHARGE
+FieldSettings.type	GUIDE	Curve Guide	FORCE_CURVE
+FieldSettings.type	DRAG	Drag	FORCE_DRAG
+FieldSettings.type	FLUID_FLOW	Fluid Flow	FORCE_FLUIDFLOW
+FieldSettings.type	FORCE	Force	FORCE_FORCE
+FieldSettings.type	HARMONIC	Harmonic	FORCE_HARMONIC
+FieldSettings.type	LENNARDJ	Lennard-Jones	FORCE_LENNARDJONES
+FieldSettings.type	MAGNET	Magnetic	FORCE_MAGNETIC
+FieldSettings.type	TEXTURE	Texture	FORCE_TEXTURE
+FieldSettings.type	TURBULENCE	Turbulence	FORCE_TURBULENCE
+FieldSettings.type	VORTEX	Vortex	FORCE_VORTEX
+FieldSettings.type	WIND	Wind	FORCE_WIND
+FieldSettings.z_direction	POSITIVE	+Z	
+FieldSettings.z_direction	NEGATIVE	-Z	
+FieldSettings.z_direction	BOTH	Both Z	
+FloorConstraint.floor_location	FLOOR_X	X	
+FloorConstraint.floor_location	FLOOR_Y	Y	
+FloorConstraint.floor_location	FLOOR_Z	Z	
+FloorConstraint.floor_location	FLOOR_NEGATIVE_X	-X	
+FloorConstraint.floor_location	FLOOR_NEGATIVE_Y	-Y	
+FloorConstraint.floor_location	FLOOR_NEGATIVE_Z	-Z	
+FloorConstraint.owner_space	WORLD	World Space	
+FloorConstraint.owner_space	CUSTOM	Custom Space	
+FloorConstraint.owner_space	POSE	Pose Space	
+FloorConstraint.owner_space	LOCAL_WITH_PARENT	Local With Parent	
+FloorConstraint.owner_space	LOCAL	Local Space	
+FloorConstraint.target_space	WORLD	World Space	
+FloorConstraint.target_space	CUSTOM	Custom Space	
+FloorConstraint.target_space	POSE	Pose Space	
+FloorConstraint.target_space	LOCAL_WITH_PARENT	Local With Parent	
+FloorConstraint.target_space	LOCAL	Local Space	
+FloorConstraint.target_space	LOCAL_OWNER_ORIENT	Local Space (Owner Orientation)	
+FluidDomainSettings.cache_data_format	UNI	Uni Cache	
+FluidDomainSettings.cache_data_format	OPENVDB	OpenVDB	
+FluidDomainSettings.cache_data_format	RAW	Raw Cache	
+FluidDomainSettings.cache_mesh_format	UNI	Uni Cache	
+FluidDomainSettings.cache_mesh_format	OPENVDB	OpenVDB	
+FluidDomainSettings.cache_mesh_format	RAW	Raw Cache	
+FluidDomainSettings.cache_type	REPLAY	Replay	
+FluidDomainSettings.cache_type	MODULAR	Modular	
+FluidDomainSettings.cache_type	ALL	All	
+FluidDomainSettings.color_ramp_field	NONE		X
+FluidDomainSettings.display_interpolation	LINEAR	Linear	
+FluidDomainSettings.display_interpolation	CUBIC	Cubic	
+FluidDomainSettings.display_interpolation	CLOSEST	Closest	
+FluidDomainSettings.domain_type	GAS	Gas	
+FluidDomainSettings.domain_type	LIQUID	Liquid	
+FluidDomainSettings.gridlines_color_field	NONE	None	
+FluidDomainSettings.gridlines_color_field	FLAGS	Flags	
+FluidDomainSettings.gridlines_color_field	RANGE	Highlight Range	
+FluidDomainSettings.guide_source	DOMAIN	Domain	
+FluidDomainSettings.guide_source	EFFECTOR	Effector	
+FluidDomainSettings.mesh_generator	IMPROVED	Final	
+FluidDomainSettings.mesh_generator	UNION	Preview	
+FluidDomainSettings.openvdb_cache_compress_type	ZIP	Zip	
+FluidDomainSettings.openvdb_cache_compress_type	BLOSC	Blosc	
+FluidDomainSettings.openvdb_cache_compress_type	NONE	None	
+FluidDomainSettings.openvdb_data_depth	NONE		X
+FluidDomainSettings.simulation_method	FLIP	FLIP	
+FluidDomainSettings.simulation_method	APIC	APIC	
+FluidDomainSettings.slice_axis	AUTO	Auto	
+FluidDomainSettings.slice_axis	X	X	
+FluidDomainSettings.slice_axis	Y	Y	
+FluidDomainSettings.slice_axis	Z	Z	
+FluidDomainSettings.sndparticle_boundary	DELETE	Delete	
+FluidDomainSettings.sndparticle_boundary	PUSHOUT	Push Out	
+FluidDomainSettings.sndparticle_combined_export	OFF	Off	
+FluidDomainSettings.sndparticle_combined_export	SPRAY_FOAM	Spray + Foam	
+FluidDomainSettings.sndparticle_combined_export	SPRAY_BUBBLES	Spray + Bubbles	
+FluidDomainSettings.sndparticle_combined_export	FOAM_BUBBLES	Foam + Bubbles	
+FluidDomainSettings.sndparticle_combined_export	SPRAY_FOAM_BUBBLES	Spray + Foam + Bubbles	
+FluidDomainSettings.vector_display_type	NEEDLE	Needle	
+FluidDomainSettings.vector_display_type	STREAMLINE	Streamlines	
+FluidDomainSettings.vector_display_type	MAC	MAC Grid	
+FluidDomainSettings.vector_field	FLUID_VELOCITY	Fluid Velocity	
+FluidDomainSettings.vector_field	GUIDE_VELOCITY	Guide Velocity	
+FluidDomainSettings.vector_field	FORCE	Force	
+FluidEffectorSettings.effector_type	COLLISION	Collision	
+FluidEffectorSettings.effector_type	GUIDE	Guide	
+FluidFlowSettings.flow_behavior	INFLOW	Inflow	
+FluidFlowSettings.flow_behavior	OUTFLOW	Outflow	
+FluidFlowSettings.flow_behavior	GEOMETRY	Geometry	
+FluidFlowSettings.flow_source	NONE		X
+FluidFlowSettings.flow_type	SMOKE	Smoke	
+FluidFlowSettings.flow_type	BOTH	Fire + Smoke	
+FluidFlowSettings.flow_type	FIRE	Fire	
+FluidFlowSettings.flow_type	LIQUID	Liquid	
+FluidFlowSettings.texture_map_type	AUTO	Generated	
+FluidFlowSettings.texture_map_type	UV	UV	
+FluidModifier.fluid_type	NONE	None	
+FluidModifier.fluid_type	DOMAIN	Domain	
+FluidModifier.fluid_type	FLOW	Flow	
+FluidModifier.fluid_type	EFFECTOR	Effector	
+FollowPathConstraint.forward_axis	FORWARD_X	X	
+FollowPathConstraint.forward_axis	FORWARD_Y	Y	
+FollowPathConstraint.forward_axis	FORWARD_Z	Z	
+FollowPathConstraint.forward_axis	TRACK_NEGATIVE_X	-X	
+FollowPathConstraint.forward_axis	TRACK_NEGATIVE_Y	-Y	
+FollowPathConstraint.forward_axis	TRACK_NEGATIVE_Z	-Z	
+FollowPathConstraint.up_axis	UP_X	X	
+FollowPathConstraint.up_axis	UP_Y	Y	
+FollowPathConstraint.up_axis	UP_Z	Z	
+FollowTrackConstraint.frame_method	STRETCH	Stretch	
+FollowTrackConstraint.frame_method	FIT	Fit	
+FollowTrackConstraint.frame_method	CROP	Crop	
+FreestyleLineSet.collection_negation	INCLUSIVE	Inclusive	
+FreestyleLineSet.collection_negation	EXCLUSIVE	Exclusive	
+FreestyleLineSet.edge_type_combination	OR	Logical OR	
+FreestyleLineSet.edge_type_combination	AND	Logical AND	
+FreestyleLineSet.edge_type_negation	INCLUSIVE	Inclusive	
+FreestyleLineSet.edge_type_negation	EXCLUSIVE	Exclusive	
+FreestyleLineSet.face_mark_condition	ONE	One Face	
+FreestyleLineSet.face_mark_condition	BOTH	Both Faces	
+FreestyleLineSet.face_mark_negation	INCLUSIVE	Inclusive	
+FreestyleLineSet.face_mark_negation	EXCLUSIVE	Exclusive	
+FreestyleLineSet.visibility	VISIBLE	Visible	
+FreestyleLineSet.visibility	HIDDEN	Hidden	
+FreestyleLineSet.visibility	RANGE	Quantitative Invisibility	
+FreestyleLineStyle.caps	BUTT	Butt	
+FreestyleLineStyle.caps	ROUND	Round	
+FreestyleLineStyle.caps	SQUARE	Square	
+FreestyleLineStyle.chaining	PLAIN	Plain	
+FreestyleLineStyle.chaining	SKETCHY	Sketchy	
+FreestyleLineStyle.integration_type	MEAN	Mean	
+FreestyleLineStyle.integration_type	MIN	Min	
+FreestyleLineStyle.integration_type	MAX	Max	
+FreestyleLineStyle.integration_type	FIRST	First	
+FreestyleLineStyle.integration_type	LAST	Last	
+FreestyleLineStyle.sort_key	DISTANCE_FROM_CAMERA	Distance from Camera	
+FreestyleLineStyle.sort_key	2D_LENGTH	2D Length	
+FreestyleLineStyle.sort_key	PROJECTED_X	Projected X	
+FreestyleLineStyle.sort_key	PROJECTED_Y	Projected Y	
+FreestyleLineStyle.sort_order	DEFAULT	Default	
+FreestyleLineStyle.sort_order	REVERSE	Reverse	
+FreestyleLineStyle.thickness_position	CENTER	Center	
+FreestyleLineStyle.thickness_position	INSIDE	Inside	
+FreestyleLineStyle.thickness_position	OUTSIDE	Outside	
+FreestyleLineStyle.thickness_position	RELATIVE	Relative	
+FreestyleSettings.mode	SCRIPT	Python Scripting	
+FreestyleSettings.mode	EDITOR	Parameter Editor	
+GPencilSculptGuide.reference_point	CURSOR	Cursor	
+GPencilSculptGuide.reference_point	CUSTOM	Custom	
+GPencilSculptGuide.reference_point	OBJECT	Object	
+GPencilSculptGuide.type	CIRCULAR	Circular	
+GPencilSculptGuide.type	RADIAL	Radial	
+GPencilSculptGuide.type	PARALLEL	Parallel	
+GPencilSculptGuide.type	GRID	Grid	
+GPencilSculptGuide.type	ISO	Isometric	
+GPencilSculptSettings.lock_axis	VIEW	View	RESTRICT_VIEW_ON
+GPencilSculptSettings.lock_axis	AXIS_Y	Front (X-Z)	AXIS_FRONT
+GPencilSculptSettings.lock_axis	AXIS_X	Side (Y-Z)	AXIS_SIDE
+GPencilSculptSettings.lock_axis	AXIS_Z	Top (X-Y)	AXIS_TOP
+GPencilSculptSettings.lock_axis	CURSOR	Cursor	PIVOT_CURSOR
+GeometryAttributeConstraint.data_type	VECTOR	Vector	
+GeometryAttributeConstraint.data_type	QUATERNION	Quaternion	
+GeometryAttributeConstraint.data_type	FLOAT4X4	4x4 Matrix	
+GeometryAttributeConstraint.domain	POINT	Point	
+GeometryAttributeConstraint.domain	EDGE	Edge	
+GeometryAttributeConstraint.domain	FACE	Face	
+GeometryAttributeConstraint.domain	FACE_CORNER	Face Corner	
+GeometryAttributeConstraint.domain	CURVE	Spline	
+GeometryAttributeConstraint.domain	INSTANCE	Instance	
+GeometryAttributeConstraint.mix_mode	REPLACE	Replace	
+GeometryAttributeConstraint.mix_mode	BEFORE_FULL	Before Original (Full)	
+GeometryAttributeConstraint.mix_mode	BEFORE_SPLIT	Before Original (Split Channels)	
+GeometryAttributeConstraint.mix_mode	AFTER_FULL	After Original (Full)	
+GeometryAttributeConstraint.mix_mode	AFTER_SPLIT	After Original (Split Channels)	
+ImageFormatSettings.color_depth	8	8	
+ImageFormatSettings.color_depth	10	10	
+ImageFormatSettings.color_depth	12	12	
+ImageFormatSettings.color_depth	16	16	
+ImageFormatSettings.color_depth	32	32	
+ImageFormatSettings.color_management	FOLLOW_SCENE	Follow Scene	
+ImageFormatSettings.color_management	OVERRIDE	Override	
+ImagePaint.mode	MATERIAL	Material	NODE_SOCKET_MATERIAL
+ImagePaint.mode	IMAGE	Single Image	NODE_SOCKET_IMAGE
+ImageTexture.extension	EXTEND	Extend	
+ImageTexture.extension	CLIP	Clip	
+ImageTexture.extension	REPEAT	Repeat	
+Itasc.mode	ANIMATION	Animation	
+Itasc.mode	SIMULATION	Simulation	
+Itasc.reiteration_method	NEVER	Never	
+Itasc.reiteration_method	INITIAL	Initial	
+Itasc.reiteration_method	ALWAYS	Always	
+Itasc.solver	SDLS	SDLS	
+Itasc.solver	DLS	DLS	
+KinematicConstraint.ik_type	COPY_POSE	Copy Pose	
+KinematicConstraint.ik_type	DISTANCE	Distance	
+KinematicConstraint.limit_mode	LIMITDIST_INSIDE	Inside	
+KinematicConstraint.limit_mode	LIMITDIST_OUTSIDE	Outside	
+KinematicConstraint.limit_mode	LIMITDIST_ONSURFACE	On Surface	
+KinematicConstraint.reference_axis	BONE	Bone	
+KinematicConstraint.reference_axis	TARGET	Target	
+Lattice.interpolation_type_u	KEY_LINEAR	Linear	
+Lattice.interpolation_type_u	KEY_CARDINAL	Cardinal	
+Lattice.interpolation_type_u	KEY_CATMULL_ROM	Catmull-Rom	
+Lattice.interpolation_type_u	KEY_BSPLINE	BSpline	
+Lattice.interpolation_type_v	KEY_LINEAR	Linear	
+Lattice.interpolation_type_v	KEY_CARDINAL	Cardinal	
+Lattice.interpolation_type_v	KEY_CATMULL_ROM	Catmull-Rom	
+Lattice.interpolation_type_v	KEY_BSPLINE	BSpline	
+Lattice.interpolation_type_w	KEY_LINEAR	Linear	
+Lattice.interpolation_type_w	KEY_CARDINAL	Cardinal	
+Lattice.interpolation_type_w	KEY_CATMULL_ROM	Catmull-Rom	
+Lattice.interpolation_type_w	KEY_BSPLINE	BSpline	
+LightProbeSphere.influence_type	ELIPSOID	Sphere	
+LightProbeSphere.influence_type	BOX	Box	
+LightProbeSphere.parallax_type	ELIPSOID	Sphere	
+LightProbeSphere.parallax_type	BOX	Box	
+LimitDistanceConstraint.limit_mode	LIMITDIST_INSIDE	Inside	
+LimitDistanceConstraint.limit_mode	LIMITDIST_OUTSIDE	Outside	
+LimitDistanceConstraint.limit_mode	LIMITDIST_ONSURFACE	On Surface	
+LimitDistanceConstraint.owner_space	WORLD	World Space	
+LimitDistanceConstraint.owner_space	CUSTOM	Custom Space	
+LimitDistanceConstraint.owner_space	POSE	Pose Space	
+LimitDistanceConstraint.owner_space	LOCAL_WITH_PARENT	Local With Parent	
+LimitDistanceConstraint.owner_space	LOCAL	Local Space	
+LimitDistanceConstraint.target_space	WORLD	World Space	
+LimitDistanceConstraint.target_space	CUSTOM	Custom Space	
+LimitDistanceConstraint.target_space	POSE	Pose Space	
+LimitDistanceConstraint.target_space	LOCAL_WITH_PARENT	Local With Parent	
+LimitDistanceConstraint.target_space	LOCAL	Local Space	
+LimitDistanceConstraint.target_space	LOCAL_OWNER_ORIENT	Local Space (Owner Orientation)	
+LimitLocationConstraint.owner_space	WORLD	World Space	
+LimitLocationConstraint.owner_space	CUSTOM	Custom Space	
+LimitLocationConstraint.owner_space	POSE	Pose Space	
+LimitLocationConstraint.owner_space	LOCAL_WITH_PARENT	Local With Parent	
+LimitLocationConstraint.owner_space	LOCAL	Local Space	
+LimitRotationConstraint.euler_order	AUTO	Default	
+LimitRotationConstraint.euler_order	XYZ	XYZ Euler	
+LimitRotationConstraint.euler_order	XZY	XZY Euler	
+LimitRotationConstraint.euler_order	YXZ	YXZ Euler	
+LimitRotationConstraint.euler_order	YZX	YZX Euler	
+LimitRotationConstraint.euler_order	ZXY	ZXY Euler	
+LimitRotationConstraint.euler_order	ZYX	ZYX Euler	
+LimitRotationConstraint.owner_space	WORLD	World Space	
+LimitRotationConstraint.owner_space	CUSTOM	Custom Space	
+LimitRotationConstraint.owner_space	POSE	Pose Space	
+LimitRotationConstraint.owner_space	LOCAL_WITH_PARENT	Local With Parent	
+LimitRotationConstraint.owner_space	LOCAL	Local Space	
+LimitScaleConstraint.owner_space	WORLD	World Space	
+LimitScaleConstraint.owner_space	CUSTOM	Custom Space	
+LimitScaleConstraint.owner_space	POSE	Pose Space	
+LimitScaleConstraint.owner_space	LOCAL_WITH_PARENT	Local With Parent	
+LimitScaleConstraint.owner_space	LOCAL	Local Space	
+LockedTrackConstraint.lock_axis	LOCK_X	X	
+LockedTrackConstraint.lock_axis	LOCK_Y	Y	
+LockedTrackConstraint.lock_axis	LOCK_Z	Z	
+LockedTrackConstraint.track_axis	TRACK_X	X	
+LockedTrackConstraint.track_axis	TRACK_Y	Y	
+LockedTrackConstraint.track_axis	TRACK_Z	Z	
+LockedTrackConstraint.track_axis	TRACK_NEGATIVE_X	-X	
+LockedTrackConstraint.track_axis	TRACK_NEGATIVE_Y	-Y	
+LockedTrackConstraint.track_axis	TRACK_NEGATIVE_Z	-Z	
+MaintainVolumeConstraint.free_axis	SAMEVOL_X	X	
+MaintainVolumeConstraint.free_axis	SAMEVOL_Y	Y	
+MaintainVolumeConstraint.free_axis	SAMEVOL_Z	Z	
+MaintainVolumeConstraint.mode	STRICT	Strict	
+MaintainVolumeConstraint.mode	UNIFORM	Uniform	
+MaintainVolumeConstraint.mode	SINGLE_AXIS	Single Axis	
+MaintainVolumeConstraint.owner_space	WORLD	World Space	
+MaintainVolumeConstraint.owner_space	CUSTOM	Custom Space	
+MaintainVolumeConstraint.owner_space	POSE	Pose Space	
+MaintainVolumeConstraint.owner_space	LOCAL_WITH_PARENT	Local With Parent	
+MaintainVolumeConstraint.owner_space	LOCAL	Local Space	
+MarbleTexture.marble_type	SOFT	Soft	
+MarbleTexture.marble_type	SHARP	Sharp	
+MarbleTexture.marble_type	SHARPER	Sharper	
+MarbleTexture.noise_basis	BLENDER_ORIGINAL	Blender Original	
+MarbleTexture.noise_basis	ORIGINAL_PERLIN	Original Perlin	
+MarbleTexture.noise_basis	IMPROVED_PERLIN	Improved Perlin	
+MarbleTexture.noise_basis	VORONOI_F1	Voronoi F1	
+MarbleTexture.noise_basis	VORONOI_F2	Voronoi F2	
+MarbleTexture.noise_basis	VORONOI_F3	Voronoi F3	
+MarbleTexture.noise_basis	VORONOI_F4	Voronoi F4	
+MarbleTexture.noise_basis	VORONOI_F2_F1	Voronoi F2-F1	
+MarbleTexture.noise_basis	VORONOI_CRACKLE	Voronoi Crackle	
+MarbleTexture.noise_basis	CELL_NOISE	Cell Noise	
+MarbleTexture.noise_basis_2	SIN	Sin	
+MarbleTexture.noise_basis_2	SAW	Saw	
+MarbleTexture.noise_basis_2	TRI	Tri	
+MarbleTexture.noise_type	SOFT_NOISE	Soft	
+MarbleTexture.noise_type	HARD_NOISE	Hard	
+Material.displacement_method	BUMP	Bump Only	
+Material.displacement_method	DISPLACEMENT	Displacement Only	
+Material.displacement_method	BOTH	Displacement and Bump	
+Material.surface_render_method	DITHERED	Dithered	
+Material.surface_render_method	BLENDED	Blended	
+Material.thickness_mode	SPHERE	Sphere	
+Material.thickness_mode	SLAB	Slab	
+Material.volume_intersection_method	FAST	Fast	
+Material.volume_intersection_method	ACCURATE	Accurate	
+MaterialSlot.link	OBJECT	Object	OBJECT_DATAMODE
+MaterialSlot.link	DATA	Data	MESH_DATA
+Mesh.remesh_mode	VOXEL	Voxel	
+Mesh.remesh_mode	QUAD	Quad	
+MetaBall.update_method	UPDATE_ALWAYS	Always	
+MetaBall.update_method	HALFRES	Half	
+MetaBall.update_method	FAST	Fast	
+MetaBall.update_method	NEVER	Never	
+MetaElement.type	BALL	Ball	META_BALL
+MetaElement.type	CAPSULE	Capsule	META_CAPSULE
+MetaElement.type	PLANE	Plane	META_PLANE
+MetaElement.type	ELLIPSOID	Ellipsoid	META_ELLIPSOID
+MetaElement.type	CUBE	Cube	META_CUBE
+MusgraveTexture.musgrave_type	MULTIFRACTAL	Multifractal	
+MusgraveTexture.musgrave_type	RIDGED_MULTIFRACTAL	Ridged Multifractal	
+MusgraveTexture.musgrave_type	HYBRID_MULTIFRACTAL	Hybrid Multifractal	
+MusgraveTexture.musgrave_type	FBM	fBM	
+MusgraveTexture.musgrave_type	HETERO_TERRAIN	Hetero Terrain	
+MusgraveTexture.noise_basis	BLENDER_ORIGINAL	Blender Original	
+MusgraveTexture.noise_basis	ORIGINAL_PERLIN	Original Perlin	
+MusgraveTexture.noise_basis	IMPROVED_PERLIN	Improved Perlin	
+MusgraveTexture.noise_basis	VORONOI_F1	Voronoi F1	
+MusgraveTexture.noise_basis	VORONOI_F2	Voronoi F2	
+MusgraveTexture.noise_basis	VORONOI_F3	Voronoi F3	
+MusgraveTexture.noise_basis	VORONOI_F4	Voronoi F4	
+MusgraveTexture.noise_basis	VORONOI_F2_F1	Voronoi F2-F1	
+MusgraveTexture.noise_basis	VORONOI_CRACKLE	Voronoi Crackle	
+MusgraveTexture.noise_basis	CELL_NOISE	Cell Noise	
+Object.display_bounds_type	BOX	Box	MESH_CUBE
+Object.display_bounds_type	SPHERE	Sphere	MESH_UVSPHERE
+Object.display_bounds_type	CYLINDER	Cylinder	MESH_CYLINDER
+Object.display_bounds_type	CONE	Cone	MESH_CONE
+Object.display_bounds_type	CAPSULE	Capsule	MESH_CAPSULE
+Object.display_type	BOUNDS	Bounds	
+Object.display_type	WIRE	Wire	
+Object.display_type	SOLID	Solid	
+Object.display_type	TEXTURED	Textured	
+Object.empty_display_type	PLAIN_AXES	Plain Axes	EMPTY_AXIS
+Object.empty_display_type	ARROWS	Arrows	EMPTY_ARROWS
+Object.empty_display_type	SINGLE_ARROW	Single Arrow	EMPTY_SINGLE_ARROW
+Object.empty_display_type	CIRCLE	Circle	MESH_CIRCLE
+Object.empty_display_type	CUBE	Cube	CUBE
+Object.empty_display_type	SPHERE	Sphere	SPHERE
+Object.empty_display_type	CONE	Cone	CONE
+Object.empty_display_type	IMAGE	Image	FILE_IMAGE
+Object.empty_image_depth	DEFAULT	Default	
+Object.empty_image_depth	FRONT	Front	
+Object.empty_image_depth	BACK	Back	
+Object.empty_image_side	DOUBLE_SIDED	Both	
+Object.empty_image_side	FRONT	Front	
+Object.empty_image_side	BACK	Back	
+Object.instance_type	NONE	None	
+Object.instance_type	VERTS	Vertices	
+Object.instance_type	FACES	Faces	
+Object.instance_type	COLLECTION	Collection	
+Object.parent_type	OBJECT	Object	
+Object.parent_type	ARMATURE	Armature	
+Object.parent_type	LATTICE	Lattice	
+Object.parent_type	VERTEX	Vertex	
+Object.parent_type	VERTEX_3	3 Vertices	
+Object.parent_type	BONE	Bone	
+Object.rotation_mode	QUATERNION	Quaternion (WXYZ)	
+Object.rotation_mode	XYZ	XYZ Euler	
+Object.rotation_mode	XZY	XZY Euler	
+Object.rotation_mode	YXZ	YXZ Euler	
+Object.rotation_mode	YZX	YZX Euler	
+Object.rotation_mode	ZXY	ZXY Euler	
+Object.rotation_mode	ZYX	ZYX Euler	
+Object.rotation_mode	AXIS_ANGLE	Axis Angle	
+Object.track_axis	POS_X	+X	
+Object.track_axis	POS_Y	+Y	
+Object.track_axis	POS_Z	+Z	
+Object.track_axis	NEG_X	-X	
+Object.track_axis	NEG_Y	-Y	
+Object.track_axis	NEG_Z	-Z	
+Object.up_axis	X	X	
+Object.up_axis	Y	Y	
+Object.up_axis	Z	Z	
+ObjectLineArt.usage	INHERIT	Inherit	
+ObjectLineArt.usage	INCLUDE	Include	
+ObjectLineArt.usage	OCCLUSION_ONLY	Occlusion Only	
+ObjectLineArt.usage	EXCLUDE	Exclude	
+ObjectLineArt.usage	INTERSECTION_ONLY	Intersection Only	
+ObjectLineArt.usage	NO_INTERSECTION	No Intersection	
+ObjectLineArt.usage	FORCE_INTERSECTION	Force Intersection	
+ParticleSettings.angular_velocity_mode	NONE	None	
+ParticleSettings.angular_velocity_mode	VELOCITY	Velocity	
+ParticleSettings.angular_velocity_mode	HORIZONTAL	Horizontal	
+ParticleSettings.angular_velocity_mode	VERTICAL	Vertical	
+ParticleSettings.angular_velocity_mode	GLOBAL_X	Global X	
+ParticleSettings.angular_velocity_mode	GLOBAL_Y	Global Y	
+ParticleSettings.angular_velocity_mode	GLOBAL_Z	Global Z	
+ParticleSettings.angular_velocity_mode	RAND	Random	
+ParticleSettings.child_type	NONE	None	
+ParticleSettings.child_type	SIMPLE	Simple	
+ParticleSettings.child_type	INTERPOLATED	Interpolated	
+ParticleSettings.display_color	NONE	None	
+ParticleSettings.display_color	MATERIAL	Material	
+ParticleSettings.display_color	VELOCITY	Velocity	
+ParticleSettings.display_color	ACCELERATION	Acceleration	
+ParticleSettings.display_method	NONE	None	
+ParticleSettings.display_method	RENDER	Rendered	
+ParticleSettings.display_method	DOT	Point	
+ParticleSettings.display_method	CIRC	Circle	
+ParticleSettings.display_method	CROSS	Cross	
+ParticleSettings.display_method	AXIS	Axis	
+ParticleSettings.distribution	JIT	Jittered	
+ParticleSettings.distribution	RAND	Random	
+ParticleSettings.distribution	GRID	Grid	
+ParticleSettings.emit_from	VERT	Vertices	
+ParticleSettings.emit_from	FACE	Faces	
+ParticleSettings.emit_from	VOLUME	Volume	
+ParticleSettings.integrator	EULER	Euler	
+ParticleSettings.integrator	VERLET	Verlet	
+ParticleSettings.integrator	MIDPOINT	Midpoint	
+ParticleSettings.integrator	RK4	RK4	
+ParticleSettings.kink	NO	Nothing	
+ParticleSettings.kink	CURL	Curl	
+ParticleSettings.kink	RADIAL	Radial	
+ParticleSettings.kink	WAVE	Wave	
+ParticleSettings.kink	BRAID	Braid	
+ParticleSettings.kink	SPIRAL	Spiral	
+ParticleSettings.material_slot	DEFAULT	Default	ORIENTATION_GLOBAL
+ParticleSettings.physics_type	NO	None	
+ParticleSettings.physics_type	NEWTON	Newtonian	
+ParticleSettings.physics_type	KEYED	Keyed	
+ParticleSettings.physics_type	BOIDS	Boids	
+ParticleSettings.physics_type	FLUID	Fluid	
+ParticleSettings.render_type	NONE	None	
+ParticleSettings.render_type	HALO	Halo	
+ParticleSettings.render_type	LINE	Line	
+ParticleSettings.render_type	PATH	Path	
+ParticleSettings.render_type	OBJECT	Object	
+ParticleSettings.render_type	COLLECTION	Collection	
+ParticleSettings.rotation_mode	NONE	None	
+ParticleSettings.rotation_mode	NOR	Normal	
+ParticleSettings.rotation_mode	NOR_TAN	Normal-Tangent	
+ParticleSettings.rotation_mode	VEL	Velocity / Hair	
+ParticleSettings.rotation_mode	GLOB_X	Global X	
+ParticleSettings.rotation_mode	GLOB_Y	Global Y	
+ParticleSettings.rotation_mode	GLOB_Z	Global Z	
+ParticleSettings.rotation_mode	OB_X	Object X	
+ParticleSettings.rotation_mode	OB_Y	Object Y	
+ParticleSettings.rotation_mode	OB_Z	Object Z	
+ParticleSettings.type	EMITTER	Emitter	
+ParticleSettings.type	HAIR	Hair	
+PivotConstraint.rotation_range	ALWAYS_ACTIVE	Always	
+PivotConstraint.rotation_range	NX	-X Rotation	
+PivotConstraint.rotation_range	NY	-Y Rotation	
+PivotConstraint.rotation_range	NZ	-Z Rotation	
+PivotConstraint.rotation_range	X	X Rotation	
+PivotConstraint.rotation_range	Y	Y Rotation	
+PivotConstraint.rotation_range	Z	Z Rotation	
+PointLight.type	POINT	Point	LIGHT_POINT
+PointLight.type	SUN	Sun	LIGHT_SUN
+PointLight.type	SPOT	Spot	LIGHT_SPOT
+PointLight.type	AREA	Area	LIGHT_AREA
+Pose.ik_solver	LEGACY	Standard	
+Pose.ik_solver	ITASC	iTaSC	
+PoseBone.rotation_mode	QUATERNION	Quaternion (WXYZ)	
+PoseBone.rotation_mode	XYZ	XYZ Euler	
+PoseBone.rotation_mode	XZY	XZY Euler	
+PoseBone.rotation_mode	YXZ	YXZ Euler	
+PoseBone.rotation_mode	YZX	YZX Euler	
+PoseBone.rotation_mode	ZXY	ZXY Euler	
+PoseBone.rotation_mode	ZYX	ZYX Euler	
+PoseBone.rotation_mode	AXIS_ANGLE	Axis Angle	
+Preferences.active_section	INTERFACE	Interface	
+Preferences.active_section	VIEWPORT	Viewport	
+Preferences.active_section	LIGHTS	Lights	
+Preferences.active_section	EDITING	Editing	
+Preferences.active_section	ANIMATION	Animation	
+Preferences.active_section	EXTENSIONS	Get Extensions	
+Preferences.active_section	ADDONS	Add-ons	
+Preferences.active_section	THEMES	Themes	
+Preferences.active_section	ASSETS	Asset Libraries	
+Preferences.active_section	INPUT	Input	
+Preferences.active_section	NAVIGATION	Navigation	
+Preferences.active_section	KEYMAP	Keymap	
+Preferences.active_section	SYSTEM	System	
+Preferences.active_section	SAVE_LOAD	Save & Load	
+Preferences.active_section	FILE_PATHS	File Paths	
+Preferences.active_section	DEVELOPER_TOOLS	Developer Tools	
+Preferences.active_section	EXPERIMENTAL	Experimental	
+PreferencesEdit.fcurve_new_auto_smoothing	NONE	None	
+PreferencesEdit.fcurve_new_auto_smoothing	CONT_ACCEL	Continuous Acceleration	
+PreferencesEdit.key_insert_channels	LOCATION	Location	
+PreferencesEdit.key_insert_channels	ROTATION	Rotation	
+PreferencesEdit.key_insert_channels	SCALE	Scale	
+PreferencesEdit.key_insert_channels	ROTATE_MODE	Rotation Mode	
+PreferencesEdit.key_insert_channels	CUSTOM_PROPS	Custom Properties	
+PreferencesEdit.keyframe_new_handle_type	FREE	Free	HANDLE_FREE
+PreferencesEdit.keyframe_new_handle_type	ALIGNED	Aligned	HANDLE_ALIGNED
+PreferencesEdit.keyframe_new_handle_type	VECTOR	Vector	HANDLE_VECTOR
+PreferencesEdit.keyframe_new_handle_type	AUTO	Automatic	HANDLE_AUTO
+PreferencesEdit.keyframe_new_handle_type	AUTO_CLAMPED	Auto Clamped	HANDLE_AUTOCLAMPED
+PreferencesEdit.keyframe_new_interpolation_type	CONSTANT	Constant	IPO_CONSTANT
+PreferencesEdit.keyframe_new_interpolation_type	LINEAR	Linear	IPO_LINEAR
+PreferencesEdit.keyframe_new_interpolation_type	BEZIER	Bézier	IPO_BEZIER
+PreferencesEdit.keyframe_new_interpolation_type	SINE	Sinusoidal	IPO_SINE
+PreferencesEdit.keyframe_new_interpolation_type	QUAD	Quadratic	IPO_QUAD
+PreferencesEdit.keyframe_new_interpolation_type	CUBIC	Cubic	IPO_CUBIC
+PreferencesEdit.keyframe_new_interpolation_type	QUART	Quartic	IPO_QUART
+PreferencesEdit.keyframe_new_interpolation_type	QUINT	Quintic	IPO_QUINT
+PreferencesEdit.keyframe_new_interpolation_type	EXPO	Exponential	IPO_EXPO
+PreferencesEdit.keyframe_new_interpolation_type	CIRC	Circular	IPO_CIRC
+PreferencesEdit.keyframe_new_interpolation_type	BACK	Back	IPO_BACK
+PreferencesEdit.keyframe_new_interpolation_type	BOUNCE	Bounce	IPO_BOUNCE
+PreferencesEdit.keyframe_new_interpolation_type	ELASTIC	Elastic	IPO_ELASTIC
+PreferencesEdit.material_link	OBDATA	Object Data	
+PreferencesEdit.material_link	OBJECT	Object	
+PreferencesEdit.object_align	WORLD	World	
+PreferencesEdit.object_align	VIEW	View	
+PreferencesEdit.object_align	CURSOR	3D Cursor	
+PreferencesFilePaths.animation_player_preset	INTERNAL	Internal	
+PreferencesFilePaths.animation_player_preset	DJV	DJV	
+PreferencesFilePaths.animation_player_preset	FRAMECYCLER	FrameCycler	
+PreferencesFilePaths.animation_player_preset	RV	RV	
+PreferencesFilePaths.animation_player_preset	MPLAYER	MPlayer	
+PreferencesFilePaths.animation_player_preset	CUSTOM	Custom	
+PreferencesFilePaths.file_preview_type	NONE	None	
+PreferencesFilePaths.file_preview_type	AUTO	Auto	
+PreferencesFilePaths.file_preview_type	SCREENSHOT	Screenshot	
+PreferencesFilePaths.file_preview_type	CAMERA	Camera View	
+PreferencesFilePaths.save_modified_images	ASK	Ask Every Time	
+PreferencesFilePaths.save_modified_images	ALWAYS_SAVE	Always Save	
+PreferencesFilePaths.save_modified_images	NEVER_SAVE	Never Save	
+PreferencesInput.mouse_emulate_3_button_modifier	ALT	Alt	
+PreferencesInput.mouse_emulate_3_button_modifier	OSKEY	OS-Key	
+PreferencesInput.navigation_mode	WALK	Walk	
+PreferencesInput.navigation_mode	FLY	Fly	
+PreferencesInput.ndof_navigation_mode	OBJECT	Object	
+PreferencesInput.ndof_navigation_mode	FLY	Fly	
+PreferencesInput.ndof_navigation_mode	DRONE	Drone	
+PreferencesInput.ndof_zoom_direction	NDOF_ZOOM_FORWARD	Forward/Backward	
+PreferencesInput.ndof_zoom_direction	NDOF_ZOOM_UP	Up/Down	
+PreferencesInput.view_rotate_method	TURNTABLE	Turntable	
+PreferencesInput.view_rotate_method	TRACKBALL	Trackball	
+PreferencesInput.view_zoom_axis	VERTICAL	Vertical	
+PreferencesInput.view_zoom_axis	HORIZONTAL	Horizontal	
+PreferencesInput.view_zoom_method	CONTINUE	Continue	
+PreferencesInput.view_zoom_method	DOLLY	Dolly	
+PreferencesInput.view_zoom_method	SCALE	Scale	
+PreferencesSystem.anisotropic_filter	FILTER_0	Off	
+PreferencesSystem.anisotropic_filter	FILTER_2	2×	
+PreferencesSystem.anisotropic_filter	FILTER_4	4×	
+PreferencesSystem.anisotropic_filter	FILTER_8	8×	
+PreferencesSystem.anisotropic_filter	FILTER_16	16×	
+PreferencesSystem.audio_channels	MONO	Mono	
+PreferencesSystem.audio_channels	STEREO	Stereo	
+PreferencesSystem.audio_channels	SURROUND4	4 Channels	
+PreferencesSystem.audio_channels	SURROUND51	5.1 Surround	
+PreferencesSystem.audio_channels	SURROUND71	7.1 Surround	
+PreferencesSystem.audio_device	None	None	
+PreferencesSystem.audio_mixing_buffer	SAMPLES_256	256 Samples	
+PreferencesSystem.audio_mixing_buffer	SAMPLES_512	512 Samples	
+PreferencesSystem.audio_mixing_buffer	SAMPLES_1024	1024 Samples	
+PreferencesSystem.audio_mixing_buffer	SAMPLES_2048	2048 Samples	
+PreferencesSystem.audio_mixing_buffer	SAMPLES_4096	4096 Samples	
+PreferencesSystem.audio_mixing_buffer	SAMPLES_8192	8192 Samples	
+PreferencesSystem.audio_mixing_buffer	SAMPLES_16384	16384 Samples	
+PreferencesSystem.audio_mixing_buffer	SAMPLES_32768	32768 Samples	
+PreferencesSystem.audio_sample_format	U8	8-bit Unsigned	
+PreferencesSystem.audio_sample_format	S16	16-bit Signed	
+PreferencesSystem.audio_sample_format	S24	24-bit Signed	
+PreferencesSystem.audio_sample_format	S32	32-bit Signed	
+PreferencesSystem.audio_sample_format	FLOAT	32-bit Float	
+PreferencesSystem.audio_sample_format	DOUBLE	64-bit Float	
+PreferencesSystem.audio_sample_rate	RATE_44100	44.1 kHz	
+PreferencesSystem.audio_sample_rate	RATE_48000	48 kHz	
+PreferencesSystem.audio_sample_rate	RATE_96000	96 kHz	
+PreferencesSystem.audio_sample_rate	RATE_192000	192 kHz	
+PreferencesSystem.gl_texture_limit	CLAMP_OFF	Off	
+PreferencesSystem.gl_texture_limit	CLAMP_8192	8192	
+PreferencesSystem.gl_texture_limit	CLAMP_4096	4096	
+PreferencesSystem.gl_texture_limit	CLAMP_2048	2048	
+PreferencesSystem.gl_texture_limit	CLAMP_1024	1024	
+PreferencesSystem.gl_texture_limit	CLAMP_512	512	
+PreferencesSystem.gl_texture_limit	CLAMP_256	256	
+PreferencesSystem.gl_texture_limit	CLAMP_128	128	
+PreferencesSystem.sequencer_proxy_setup	MANUAL	Manual	
+PreferencesSystem.sequencer_proxy_setup	AUTOMATIC	Automatic	
+PreferencesSystem.viewport_aa	OFF	No Anti-Aliasing	
+PreferencesSystem.viewport_aa	FXAA	Single Pass Anti-Aliasing	
+PreferencesSystem.viewport_aa	5	5 Samples	
+PreferencesSystem.viewport_aa	8	8 Samples	
+PreferencesSystem.viewport_aa	11	11 Samples	
+PreferencesSystem.viewport_aa	16	16 Samples	
+PreferencesSystem.viewport_aa	32	32 Samples	
+PreferencesView.asset_access	ALL	Online and Offline	
+PreferencesView.asset_access	ONLY_ONLINE	Online Only	
+PreferencesView.asset_access	ONLY_OFFLINE	Offline Only	
+PreferencesView.color_picker_type	CIRCLE_HSV	Circle (HSV)	
+PreferencesView.color_picker_type	CIRCLE_HSL	Circle (HSL)	
+PreferencesView.color_picker_type	SQUARE_SV	Square (SV + H)	
+PreferencesView.color_picker_type	SQUARE_HS	Square (HS + V)	
+PreferencesView.color_picker_type	SQUARE_HV	Square (HV + S)	
+PreferencesView.date_format	DEFAULT	Default	
+PreferencesView.date_format	LE_SLASH	dd/mm/yyyy	
+PreferencesView.date_format	LE_DOT	dd.mm.yyyy	
+PreferencesView.date_format	LE_DASH	dd-mm-yyyy	
+PreferencesView.date_format	ME_SLASH	mm/dd/yyyy	
+PreferencesView.date_format	BE_SLASH	yyyy/mm/dd	
+PreferencesView.date_format	BE_DOT	yyyy.mm.dd	
+PreferencesView.date_format	BE_DASH	yyyy-mm-dd	
+PreferencesView.factor_display_type	FACTOR	Factor	
+PreferencesView.factor_display_type	PERCENTAGE	Percentage	
+PreferencesView.filebrowser_display_type	SCREEN	Maximized Area	
+PreferencesView.filebrowser_display_type	WINDOW	New Window	
+PreferencesView.header_align	NONE	Keep Existing	
+PreferencesView.header_align	TOP	Top	
+PreferencesView.header_align	BOTTOM	Bottom	
+PreferencesView.language	DEFAULT	Automatic	
+PreferencesView.language	ab	Abkhaz - Аԥсуа бызшәа	
+PreferencesView.language	ar_EG	Arabic - ﺔﻴﺑﺮﻌﻟﺍ	
+PreferencesView.language	eu_EU	Basque - Euskara	
+PreferencesView.language	be	Belarusian - Беларуская	
+PreferencesView.language	bg_BG	Bulgarian - Български	
+PreferencesView.language	ca_AD	Catalan - Català	
+PreferencesView.language	zh_HANS	Chinese (Simplified) - 简体中文	
+PreferencesView.language	zh_HANT	Chinese (Traditional) - 繁體中文	
+PreferencesView.language	hr	Croatian - Hrvatski	
+PreferencesView.language	cs_CZ	Czech - Čeština	
+PreferencesView.language	da	Danish - Dansk	
+PreferencesView.language	nl_NL	Dutch - Nederlands	
+PreferencesView.language	en_GB	English (UK)	
+PreferencesView.language	en_US	English (US)	
+PreferencesView.language	eo	Esperanto - Esperanto	
+PreferencesView.language	fi_FI	Finnish - Suomi	
+PreferencesView.language	fr_FR	French - Français	
+PreferencesView.language	ka	Georgian - ქართული	
+PreferencesView.language	de_DE	German - Deutsch	
+PreferencesView.language	el_GR	Greek - Ελληνικά	
+PreferencesView.language	he_IL	Hebrew - תירִבְעִ	
+PreferencesView.language	hi_IN	Hindi - हिन्दी	
+PreferencesView.language	hu_HU	Hungarian - Magyar	
+PreferencesView.language	id_ID	Indonesian - Bahasa indonesia	
+PreferencesView.language	it_IT	Italian - Italiano	
+PreferencesView.language	ja_JP	Japanese - 日本語	
+PreferencesView.language	ko_KR	Korean - 한국어	
+PreferencesView.language	ky_KG	Kyrgyz - Кыргыз тили	
+PreferencesView.language	lt	Lithuanian - Lietuviškai	
+PreferencesView.language	ml	Malayalam - മലയാളം	
+PreferencesView.language	nb	Norwegian (Bokmål) - Norsk bokmål	
+PreferencesView.language	fa_IR	Persian - ﯽﺳﺭﺎﻓ	
+PreferencesView.language	pl_PL	Polish - Polski	
+PreferencesView.language	pt_BR	Portuguese (Brazil) - Português brasileiro	
+PreferencesView.language	pt_PT	Portuguese (Portugal) - Português europeu	
+PreferencesView.language	ro_RO	Romanian - Român	
+PreferencesView.language	ru_RU	Russian - Русский	
+PreferencesView.language	sr_RS	Serbian (Cyrillic) - Српски	
+PreferencesView.language	sr_RS@latin	Serbian (Latin) - Srpski latinica	
+PreferencesView.language	sk_SK	Slovak - Slovenčina	
+PreferencesView.language	sl	Slovenian - Slovenščina	
+PreferencesView.language	es	Spanish - Español	
+PreferencesView.language	sw	Swahili - Kiswahili	
+PreferencesView.language	sv_SE	Swedish - Svenska	
+PreferencesView.language	ta	Tamil - தமிழ்	
+PreferencesView.language	th_TH	Thai - ภาษาไทย	
+PreferencesView.language	tr_TR	Turkish - Türkçe	
+PreferencesView.language	uk_UA	Ukrainian - Українська	
+PreferencesView.language	ur	Urdu - وُدرُا	
+PreferencesView.language	vi_VN	Vietnamese - Tiếng Việt	
+PreferencesView.mini_axis_type	NONE	Off	
+PreferencesView.mini_axis_type	MINIMAL	Simple Axes	
+PreferencesView.mini_axis_type	GIZMO	Interactive Navigation	
+PreferencesView.preferences_display_type	SCREEN	Maximized Area	
+PreferencesView.preferences_display_type	WINDOW	New Window	
+PreferencesView.render_display_type	NONE	Keep User Interface	
+PreferencesView.render_display_type	SCREEN	Maximized Area	
+PreferencesView.render_display_type	AREA	Image Editor	
+PreferencesView.render_display_type	WINDOW	New Window	
+PreferencesView.text_hinting	AUTO	Auto	
+PreferencesView.text_hinting	NONE	None	
+PreferencesView.text_hinting	SLIGHT	Slight	
+PreferencesView.text_hinting	FULL	Full	
+PreferencesView.time_format	H24	24-Hour (23:59)	
+PreferencesView.time_format	H12	12-Hour (11:59 PM)	
+PreferencesView.timecode_style	MINIMAL	Minimal Info	
+PreferencesView.timecode_style	SMPTE	SMPTE (Full)	
+PreferencesView.timecode_style	SMPTE_COMPACT	SMPTE (Compact)	
+PreferencesView.timecode_style	MILLISECONDS	Compact with Decimals	
+PreferencesView.timecode_style	SECONDS_ONLY	Only Seconds	
+PreferencesView.ui_line_width	THIN	Thin	
+PreferencesView.ui_line_width	AUTO	Default	
+PreferencesView.ui_line_width	THICK	Thick	
+PreferencesView.view_frame_type	KEEP_RANGE	Keep Range	
+PreferencesView.view_frame_type	SECONDS	Seconds	
+PreferencesView.view_frame_type	KEYFRAMES	Keyframes	
+RaytraceEEVEE.resolution_scale	1	1:1	
+RaytraceEEVEE.resolution_scale	2	1:2	
+RaytraceEEVEE.resolution_scale	4	1:4	
+RaytraceEEVEE.resolution_scale	8	1:8	
+RaytraceEEVEE.resolution_scale	16	1:16	
+RenderSettings.anisotropic_filter	FILTER_0	Off	
+RenderSettings.anisotropic_filter	FILTER_2	2×	
+RenderSettings.anisotropic_filter	FILTER_4	4×	
+RenderSettings.anisotropic_filter	FILTER_8	8×	
+RenderSettings.anisotropic_filter	FILTER_16	16×	
+RenderSettings.compositor_denoise_device	AUTO	Auto	
+RenderSettings.compositor_denoise_device	CPU	CPU	
+RenderSettings.compositor_denoise_device	GPU	GPU	
+RenderSettings.compositor_denoise_final_quality	HIGH	High	
+RenderSettings.compositor_denoise_final_quality	BALANCED	Balanced	
+RenderSettings.compositor_denoise_final_quality	FAST	Fast	
+RenderSettings.compositor_denoise_preview_quality	HIGH	High	
+RenderSettings.compositor_denoise_preview_quality	BALANCED	Balanced	
+RenderSettings.compositor_denoise_preview_quality	FAST	Fast	
+RenderSettings.compositor_device	CPU	CPU	
+RenderSettings.compositor_device	GPU	GPU	
+RenderSettings.compositor_precision	AUTO	Auto	
+RenderSettings.compositor_precision	FULL	Full	
+RenderSettings.engine	BLENDER_EEVEE	EEVEE	
+RenderSettings.hair_type	STRAND	Strand	
+RenderSettings.hair_type	STRIP	Strip	
+RenderSettings.hair_type	CYLINDER	Cylinder	
+RenderSettings.line_thickness_mode	ABSOLUTE	Absolute	
+RenderSettings.line_thickness_mode	RELATIVE	Relative	
+RenderSettings.metadata_input	SCENE	Scene	
+RenderSettings.metadata_input	STRIPS	Sequencer Strips	
+RenderSettings.motion_blur_position	START	Start on Frame	
+RenderSettings.motion_blur_position	CENTER	Center on Frame	
+RenderSettings.motion_blur_position	END	End on Frame	
+RenderSettings.preview_pixel_size	AUTO	Automatic	
+RenderSettings.preview_pixel_size	1	1×	
+RenderSettings.preview_pixel_size	2	2×	
+RenderSettings.preview_pixel_size	4	4×	
+RenderSettings.preview_pixel_size	8	8×	
+RenderSettings.threads_mode	AUTO	Auto-Detect	
+RenderSettings.threads_mode	FIXED	Fixed	
+RenderSettings.views_format	STEREO_3D	Stereo 3D	
+RenderSettings.views_format	MULTIVIEW	Multi-View	
+RigidBodyConstraint.spring_type	SPRING1	Blender 2.7	
+RigidBodyConstraint.spring_type	SPRING2	Blender 2.8	
+RigidBodyConstraint.type	POINT	Point	LIGHT_POINT
+RigidBodyObject.collision_shape	BOX	Box	MESH_CUBE
+RigidBodyObject.collision_shape	SPHERE	Sphere	MESH_UVSPHERE
+RigidBodyObject.collision_shape	CAPSULE	Capsule	MESH_CAPSULE
+RigidBodyObject.collision_shape	CYLINDER	Cylinder	MESH_CYLINDER
+RigidBodyObject.collision_shape	CONE	Cone	MESH_CONE
+RigidBodyObject.collision_shape	CONVEX_HULL	Convex Hull	MESH_ICOSPHERE
+RigidBodyObject.collision_shape	MESH	Mesh	MESH_MONKEY
+RigidBodyObject.collision_shape	COMPOUND	Compound Parent	MESH_DATA
+RigidBodyObject.mesh_source	BASE	Base	
+RigidBodyObject.mesh_source	DEFORM	Deform	
+RigidBodyObject.mesh_source	FINAL	Final	
+RigidBodyObject.type	ACTIVE	Active	
+RigidBodyObject.type	PASSIVE	Passive	
+SPHFluidSettings.solver	DDR	Double-Density	
+SPHFluidSettings.solver	CLASSICAL	Classical	
+Scene.audio_distance_model	NONE	None	
+Scene.audio_distance_model	INVERSE	Inverse	
+Scene.audio_distance_model	INVERSE_CLAMPED	Inverse Clamped	
+Scene.audio_distance_model	LINEAR	Linear	
+Scene.audio_distance_model	LINEAR_CLAMPED	Linear Clamped	
+Scene.audio_distance_model	EXPONENT	Exponential	
+Scene.audio_distance_model	EXPONENT_CLAMPED	Exponential Clamped	
+Scene.playback_loop_mode	INFINITE	Infinite	
+Scene.playback_loop_mode	STOP_END_FRAME	Stop at End Frame	
+Scene.playback_loop_mode	STOP_START_FRAME	Stop at Start Frame	
+Scene.playback_loop_mode	RESTORE	Restore Frame	
+Scene.playback_loop_mode	BOUNCE	Bounce	
+Scene.sync_mode	NONE	Play Every Frame	
+Scene.sync_mode	FRAME_DROP	Frame Dropping	
+Scene.sync_mode	AUDIO_SYNC	Sync to Audio	
+Scene.time_jump_unit	FRAME	Frame	
+Scene.time_jump_unit	SECOND	Second	
+SceneDisplay.render_aa	OFF	No Anti-Aliasing	
+SceneDisplay.render_aa	FXAA	Single Pass Anti-Aliasing	
+SceneDisplay.render_aa	5	5 Samples	
+SceneDisplay.render_aa	8	8 Samples	
+SceneDisplay.render_aa	11	11 Samples	
+SceneDisplay.render_aa	16	16 Samples	
+SceneDisplay.render_aa	32	32 Samples	
+SceneDisplay.viewport_aa	OFF	No Anti-Aliasing	
+SceneDisplay.viewport_aa	FXAA	Single Pass Anti-Aliasing	
+SceneDisplay.viewport_aa	5	5 Samples	
+SceneDisplay.viewport_aa	8	8 Samples	
+SceneDisplay.viewport_aa	11	11 Samples	
+SceneDisplay.viewport_aa	16	16 Samples	
+SceneDisplay.viewport_aa	32	32 Samples	
+SceneEEVEE.fast_gi_method	AMBIENT_OCCLUSION_ONLY	Ambient Occlusion	
+SceneEEVEE.fast_gi_method	GLOBAL_ILLUMINATION	Global Illumination	
+SceneEEVEE.fast_gi_resolution	1	1:1	
+SceneEEVEE.fast_gi_resolution	2	1:2	
+SceneEEVEE.fast_gi_resolution	4	1:4	
+SceneEEVEE.fast_gi_resolution	8	1:8	
+SceneEEVEE.fast_gi_resolution	16	1:16	
+SceneEEVEE.gi_cubemap_resolution	128	128 px	
+SceneEEVEE.gi_cubemap_resolution	256	256 px	
+SceneEEVEE.gi_cubemap_resolution	512	512 px	
+SceneEEVEE.gi_cubemap_resolution	1024	1024 px	
+SceneEEVEE.gi_cubemap_resolution	2048	2048 px	
+SceneEEVEE.gi_cubemap_resolution	4096	4096 px	
+SceneEEVEE.gi_irradiance_pool_size	16	16 MB	
+SceneEEVEE.gi_irradiance_pool_size	32	32 MB	
+SceneEEVEE.gi_irradiance_pool_size	64	64 MB	
+SceneEEVEE.gi_irradiance_pool_size	128	128 MB	
+SceneEEVEE.gi_irradiance_pool_size	256	256 MB	
+SceneEEVEE.gi_irradiance_pool_size	512	512 MB	
+SceneEEVEE.gi_irradiance_pool_size	1024	1 GB	
+SceneEEVEE.ray_tracing_method	PROBE	Light Probe	
+SceneEEVEE.ray_tracing_method	SCREEN	Screen-Trace	
+SceneEEVEE.shadow_pool_size	16	16 MB	
+SceneEEVEE.shadow_pool_size	32	32 MB	
+SceneEEVEE.shadow_pool_size	64	64 MB	
+SceneEEVEE.shadow_pool_size	128	128 MB	
+SceneEEVEE.shadow_pool_size	256	256 MB	
+SceneEEVEE.shadow_pool_size	512	512 MB	
+SceneEEVEE.shadow_pool_size	1024	1 GB	
+SceneEEVEE.shadow_pool_size	1536	1.5 GB	
+SceneEEVEE.shadow_pool_size	2048	2 GB	
+SceneEEVEE.volumetric_tile_size	1	1:1	
+SceneEEVEE.volumetric_tile_size	2	1:2	
+SceneEEVEE.volumetric_tile_size	4	1:4	
+SceneEEVEE.volumetric_tile_size	8	1:8	
+SceneEEVEE.volumetric_tile_size	16	1:16	
+Sculpt.detail_refine_method	SUBDIVIDE	Subdivide Edges	
+Sculpt.detail_refine_method	COLLAPSE	Collapse Edges	
+Sculpt.detail_refine_method	SUBDIVIDE_COLLAPSE	Subdivide Collapse	
+Sculpt.detail_type_method	RELATIVE	Relative Detail	
+Sculpt.detail_type_method	CONSTANT	Constant Detail	
+Sculpt.detail_type_method	BRUSH	Brush Detail	
+Sculpt.detail_type_method	MANUAL	Manual Detail	
+Sculpt.symmetrize_direction	NEGATIVE_X	-X to +X	
+Sculpt.symmetrize_direction	POSITIVE_X	+X to -X	
+Sculpt.symmetrize_direction	NEGATIVE_Y	-Y to +Y	
+Sculpt.symmetrize_direction	POSITIVE_Y	+Y to -Y	
+Sculpt.symmetrize_direction	NEGATIVE_Z	-Z to +Z	
+Sculpt.symmetrize_direction	POSITIVE_Z	+Z to -Z	
+SequencerTimelineOverlay.thumbnail_display_style	NO_THUMBNAILS	None	
+SequencerTimelineOverlay.thumbnail_display_style	STRIP_ENDS	Strip Ends	
+SequencerTimelineOverlay.thumbnail_display_style	CONTINUOUS	Continuous	
+SequencerTimelineOverlay.waveform_display_style	FULL_WAVEFORMS	Full	
+SequencerTimelineOverlay.waveform_display_style	HALF_WAVEFORMS	Half	
+SequencerTimelineOverlay.waveform_display_type	ALL_WAVEFORMS	On	
+SequencerTimelineOverlay.waveform_display_type	DEFAULT_WAVEFORMS	Strip	
+SequencerTimelineOverlay.waveform_display_type	NO_WAVEFORMS	Off	
+ShrinkwrapConstraint.shrinkwrap_type	NEAREST_SURFACE	Nearest Surface Point	
+ShrinkwrapConstraint.shrinkwrap_type	PROJECT	Project	
+ShrinkwrapConstraint.shrinkwrap_type	NEAREST_VERTEX	Nearest Vertex	
+ShrinkwrapConstraint.shrinkwrap_type	TARGET_PROJECT	Target Normal Project	
+ShrinkwrapConstraint.track_axis	TRACK_X	X	
+ShrinkwrapConstraint.track_axis	TRACK_Y	Y	
+ShrinkwrapConstraint.track_axis	TRACK_Z	Z	
+ShrinkwrapConstraint.track_axis	TRACK_NEGATIVE_X	-X	
+ShrinkwrapConstraint.track_axis	TRACK_NEGATIVE_Y	-Y	
+ShrinkwrapConstraint.track_axis	TRACK_NEGATIVE_Z	-Z	
+ShrinkwrapConstraint.wrap_mode	ON_SURFACE	On Surface	
+ShrinkwrapConstraint.wrap_mode	INSIDE	Inside	
+ShrinkwrapConstraint.wrap_mode	OUTSIDE	Outside	
+ShrinkwrapConstraint.wrap_mode	OUTSIDE_SURFACE	Outside Surface	
+ShrinkwrapConstraint.wrap_mode	ABOVE_SURFACE	Above Surface	
+SoftBodySettings.aerodynamics_type	SIMPLE	Simple	
+SoftBodySettings.aerodynamics_type	LIFT_FORCE	Lift Force	
+SoftBodySettings.collision_type	MANUAL	Manual	
+SoftBodySettings.collision_type	AVERAGE	Average	
+SoftBodySettings.collision_type	MINIMAL	Minimal	
+SoftBodySettings.collision_type	MAXIMAL	Maximal	
+SoftBodySettings.collision_type	MINMAX	AvMinMax	
+SpaceClipEditor.mode	TRACKING	Tracking	ANIM_DATA
+SpaceClipEditor.mode	MASK	Mask	MOD_MASK
+SpaceClipEditor.pivot_point	BOUNDING_BOX_CENTER	Bounding Box Center	PIVOT_BOUNDBOX
+SpaceClipEditor.pivot_point	CURSOR	2D Cursor	PIVOT_CURSOR
+SpaceClipEditor.pivot_point	INDIVIDUAL_ORIGINS	Individual Origins	PIVOT_INDIVIDUAL
+SpaceClipEditor.pivot_point	MEDIAN_POINT	Median Point	PIVOT_MEDIAN
+SpaceClipEditor.view	CLIP	Clip	SEQUENCE
+SpaceClipEditor.view	GRAPH	Graph	GRAPH
+SpaceClipEditor.view	DOPESHEET	Dope Sheet	ACTION
+SpaceGraphEditor.pivot_point	BOUNDING_BOX_CENTER	Bounding Box Center	PIVOT_BOUNDBOX
+SpaceGraphEditor.pivot_point	CURSOR	2D Cursor	PIVOT_CURSOR
+SpaceGraphEditor.pivot_point	INDIVIDUAL_ORIGINS	Individual Centers	PIVOT_INDIVIDUAL
+SpaceImageEditor.pivot_point	BOUNDING_BOX_CENTER	Bounding Box Center	PIVOT_BOUNDBOX
+SpaceImageEditor.pivot_point	CURSOR	3D Cursor	PIVOT_CURSOR
+SpaceImageEditor.pivot_point	INDIVIDUAL_ORIGINS	Individual Origins	PIVOT_INDIVIDUAL
+SpaceImageEditor.pivot_point	MEDIAN_POINT	Median Point	PIVOT_MEDIAN
+SpaceImageEditor.pivot_point	ACTIVE_ELEMENT	Active Element	PIVOT_ACTIVE
+SpaceImageEditor.ui_mode	VIEW	View	FILE_IMAGE
+SpaceImageEditor.ui_mode	PAINT	Paint	TPAINT_HLT
+SpaceImageEditor.ui_mode	MASK	Mask	MOD_MASK
+SpaceOutliner.display_mode	SCENES	Scenes	SCENE_DATA
+SpaceOutliner.display_mode	VIEW_LAYER	View Layer	RENDER_RESULT
+SpaceOutliner.display_mode	SEQUENCE	Video Sequencer	SEQUENCE
+SpaceOutliner.display_mode	LIBRARIES	Blender File	FILE_BLEND
+SpaceOutliner.display_mode	DATA_API	Data API	RNA
+SpaceOutliner.display_mode	LIBRARY_OVERRIDES	Library Overrides	LIBRARY_DATA_OVERRIDE
+SpaceOutliner.display_mode	ORPHAN_DATA	Unused Data	ORPHAN_DATA
+SpaceOutliner.filter_id_type	ACTION	Action	ACTION
+SpaceOutliner.filter_id_type	ARMATURE	Armature	ARMATURE_DATA
+SpaceOutliner.filter_id_type	BRUSH	Brush	BRUSH_DATA
+SpaceOutliner.filter_id_type	CACHEFILE	Cache File	FILE
+SpaceOutliner.filter_id_type	CAMERA	Camera	CAMERA_DATA
+SpaceOutliner.filter_id_type	COLLECTION	Collection	OUTLINER_COLLECTION
+SpaceOutliner.filter_id_type	CURVE	Curve	CURVE_DATA
+SpaceOutliner.filter_id_type	CURVES	Curves	CURVES_DATA
+SpaceOutliner.filter_id_type	FONT	Font	FONT_DATA
+SpaceOutliner.filter_id_type	GREASEPENCIL	Grease Pencil	GREASEPENCIL
+SpaceOutliner.filter_id_type	GREASEPENCIL_V3	Grease Pencil v3	GREASEPENCIL
+SpaceOutliner.filter_id_type	IMAGE	Image	IMAGE_DATA
+SpaceOutliner.filter_id_type	KEY	Key	SHAPEKEY_DATA
+SpaceOutliner.filter_id_type	LATTICE	Lattice	LATTICE_DATA
+SpaceOutliner.filter_id_type	LIBRARY	Library	LIBRARY_DATA_DIRECT
+SpaceOutliner.filter_id_type	LIGHT	Light	LIGHT_DATA
+SpaceOutliner.filter_id_type	LIGHT_PROBE	Light Probe	LIGHTPROBE_SPHERE
+SpaceOutliner.filter_id_type	LINESTYLE	Line Style	LINE_DATA
+SpaceOutliner.filter_id_type	MASK	Mask	MOD_MASK
+SpaceOutliner.filter_id_type	MATERIAL	Material	MATERIAL_DATA
+SpaceOutliner.filter_id_type	MESH	Mesh	MESH_DATA
+SpaceOutliner.filter_id_type	META	Metaball	META_DATA
+SpaceOutliner.filter_id_type	MOVIECLIP	Movie Clip	TRACKER
+SpaceOutliner.filter_id_type	NODETREE	Node Tree	NODETREE
+SpaceOutliner.filter_id_type	OBJECT	Object	OBJECT_DATA
+SpaceOutliner.filter_id_type	PAINTCURVE	Paint Curve	CURVE_BEZCURVE
+SpaceOutliner.filter_id_type	PALETTE	Palette	COLOR
+SpaceOutliner.filter_id_type	PARTICLE	Particle	PARTICLE_DATA
+SpaceOutliner.filter_id_type	POINTCLOUD	Point Cloud	POINTCLOUD_DATA
+SpaceOutliner.filter_id_type	SCENE	Scene	SCENE_DATA
+SpaceOutliner.filter_id_type	SCREEN	Screen	WORKSPACE
+SpaceOutliner.filter_id_type	SOUND	Sound	SOUND
+SpaceOutliner.filter_id_type	SPEAKER	Speaker	SPEAKER
+SpaceOutliner.filter_id_type	TEXT	Text	TEXT
+SpaceOutliner.filter_id_type	TEXTURE	Texture	TEXTURE_DATA
+SpaceOutliner.filter_id_type	VOLUME	Volume	VOLUME_DATA
+SpaceOutliner.filter_id_type	WINDOWMANAGER	Window Manager	WINDOW
+SpaceOutliner.filter_id_type	WORKSPACE	Workspace	WORKSPACE
+SpaceOutliner.filter_id_type	WORLD	World	WORLD_DATA
+SpaceOutliner.filter_state	ALL	All	
+SpaceOutliner.filter_state	VISIBLE	Visible	
+SpaceOutliner.filter_state	SELECTED	Selected	
+SpaceOutliner.filter_state	ACTIVE	Active	
+SpaceOutliner.filter_state	SELECTABLE	Selectable	
+SpaceOutliner.lib_override_view_mode	PROPERTIES	Properties	
+SpaceOutliner.lib_override_view_mode	HIERARCHIES	Hierarchies	
+SpacePreferences.filter_type	NAME	Name	
+SpacePreferences.filter_type	KEY	Key-Binding	
+SpaceProperties.context	TOOL	Tool	TOOL_SETTINGS
+SpaceProperties.context	SCENE	Scene	SCENE_DATA
+SpaceProperties.context	RENDER	Render	SCENE
+SpaceProperties.context	OUTPUT	Output	OUTPUT
+SpaceProperties.context	VIEW_LAYER	View Layer	RENDER_RESULT
+SpaceProperties.context	WORLD	World	WORLD
+SpaceProperties.context	COLLECTION	Collection	GROUP
+SpaceProperties.context	OBJECT	Object	OBJECT_DATA
+SpaceProperties.context	CONSTRAINT	Constraints	CONSTRAINT
+SpaceProperties.context	MODIFIER	Modifiers	MODIFIER
+SpaceProperties.context	DATA	Data	
+SpaceProperties.context	BONE	Bone	BONE_DATA
+SpaceProperties.context	BONE_CONSTRAINT	Bone Constraints	CONSTRAINT_BONE
+SpaceProperties.context	MATERIAL	Material	MATERIAL
+SpaceProperties.context	TEXTURE	Texture	TEXTURE
+SpaceProperties.context	PARTICLES	Particles	PARTICLES
+SpaceProperties.context	PHYSICS	Physics	PHYSICS
+SpaceProperties.context	SHADERFX	Effects	SHADERFX
+SpaceProperties.context	STRIP	Strip	SEQ_SEQUENCER
+SpaceProperties.context	STRIP_MODIFIER	Strip Modifiers	SEQ_STRIP_MODIFIER
+SpaceProperties.outliner_sync	ALWAYS	Always	
+SpaceProperties.outliner_sync	NEVER	Never	
+SpaceProperties.outliner_sync	AUTO	Auto	
+SpaceSequenceEditor.proxy_render_size	NONE	No display	
+SpaceSequenceEditor.proxy_render_size	SCENE	Scene size	
+SpaceSequenceEditor.proxy_render_size	PROXY_25	25%	
+SpaceSequenceEditor.proxy_render_size	PROXY_50	50%	
+SpaceSequenceEditor.proxy_render_size	PROXY_75	75%	
+SpaceSequenceEditor.proxy_render_size	PROXY_100	100%	
+SpaceSequenceEditor.view_type	SEQUENCER	Sequencer	SEQ_SEQUENCER
+SpaceSequenceEditor.view_type	PREVIEW	Preview	SEQ_PREVIEW
+SpaceSequenceEditor.view_type	SEQUENCER_PREVIEW	Sequencer & Preview	SEQ_SPLITVIEW
+SpaceUVEditor.grid_shape_source	DYNAMIC	Dynamic	
+SpaceUVEditor.grid_shape_source	FIXED	Fixed	
+SpaceUVEditor.grid_shape_source	PIXEL	Pixel	
+SpaceUVEditor.pixel_round_mode	DISABLED	Disabled	
+SpaceUVEditor.pixel_round_mode	CORNER	Corner	
+SpaceUVEditor.pixel_round_mode	CENTER	Center	
+SpaceView3D.stereo_3d_camera	LEFT	Left	RESTRICT_RENDER_OFF
+SpaceView3D.stereo_3d_camera	RIGHT	Right	RESTRICT_RENDER_OFF
+SpaceView3D.stereo_3d_camera	S3D	3D	CAMERA_STEREO
+SpaceView3D.tracks_display_type	PLAIN_AXES	Plain Axes	EMPTY_AXIS
+SpaceView3D.tracks_display_type	ARROWS	Arrows	EMPTY_ARROWS
+SpaceView3D.tracks_display_type	SINGLE_ARROW	Single Arrow	EMPTY_SINGLE_ARROW
+SpaceView3D.tracks_display_type	CIRCLE	Circle	MESH_CIRCLE
+SpaceView3D.tracks_display_type	CUBE	Cube	CUBE
+SpaceView3D.tracks_display_type	SPHERE	Sphere	SPHERE
+SpaceView3D.tracks_display_type	CONE	Cone	CONE
+Spline.radius_interpolation	LINEAR	Linear	
+Spline.radius_interpolation	CARDINAL	Cardinal	
+Spline.radius_interpolation	BSPLINE	BSpline	
+Spline.radius_interpolation	EASE	Ease	
+Spline.tilt_interpolation	LINEAR	Linear	
+Spline.tilt_interpolation	CARDINAL	Cardinal	
+Spline.tilt_interpolation	BSPLINE	BSpline	
+Spline.tilt_interpolation	EASE	Ease	
+SplineIKConstraint.xz_scale_mode	NONE	None	
+SplineIKConstraint.xz_scale_mode	BONE_ORIGINAL	Bone Original	
+SplineIKConstraint.xz_scale_mode	INVERSE_PRESERVE	Inverse Scale	
+SplineIKConstraint.xz_scale_mode	VOLUME_PRESERVE	Volume Preservation	
+SplineIKConstraint.y_scale_mode	NONE	None	
+SplineIKConstraint.y_scale_mode	FIT_CURVE	Fit Curve	
+SplineIKConstraint.y_scale_mode	BONE_ORIGINAL	Bone Original	
+StretchToConstraint.keep_axis	PLANE_X	XZ	
+StretchToConstraint.keep_axis	PLANE_Z	ZX	
+StretchToConstraint.keep_axis	SWING_Y	Swing	
+StretchToConstraint.volume	VOLUME_XZX	XZ	
+StretchToConstraint.volume	VOLUME_X	X	
+StretchToConstraint.volume	VOLUME_Z	Z	
+StretchToConstraint.volume	NO_VOLUME	None	
+StucciTexture.noise_basis	BLENDER_ORIGINAL	Blender Original	
+StucciTexture.noise_basis	ORIGINAL_PERLIN	Original Perlin	
+StucciTexture.noise_basis	IMPROVED_PERLIN	Improved Perlin	
+StucciTexture.noise_basis	VORONOI_F1	Voronoi F1	
+StucciTexture.noise_basis	VORONOI_F2	Voronoi F2	
+StucciTexture.noise_basis	VORONOI_F3	Voronoi F3	
+StucciTexture.noise_basis	VORONOI_F4	Voronoi F4	
+StucciTexture.noise_basis	VORONOI_F2_F1	Voronoi F2-F1	
+StucciTexture.noise_basis	VORONOI_CRACKLE	Voronoi Crackle	
+StucciTexture.noise_basis	CELL_NOISE	Cell Noise	
+StucciTexture.noise_type	SOFT_NOISE	Soft	
+StucciTexture.noise_type	HARD_NOISE	Hard	
+StucciTexture.stucci_type	PLASTIC	Plastic	
+StucciTexture.stucci_type	WALL_IN	Wall In	
+StucciTexture.stucci_type	WALL_OUT	Wall Out	
+TextCurve.align_x	LEFT	Left	ALIGN_LEFT
+TextCurve.align_x	CENTER	Center	ALIGN_CENTER
+TextCurve.align_x	RIGHT	Right	ALIGN_RIGHT
+TextCurve.align_x	JUSTIFY	Justify	ALIGN_JUSTIFY
+TextCurve.align_x	FLUSH	Flush	ALIGN_FLUSH
+TextCurve.align_y	TOP	Top	ALIGN_TOP
+TextCurve.align_y	TOP_BASELINE	Top Baseline	ALIGN_TOP
+TextCurve.align_y	CENTER	Middle	ALIGN_MIDDLE
+TextCurve.align_y	BOTTOM_BASELINE	Bottom Baseline	ALIGN_BOTTOM
+TextCurve.align_y	BOTTOM	Bottom	ALIGN_BOTTOM
+TextCurve.overflow	NONE	Overflow	
+TextCurve.overflow	SCALE	Scale to Fit	
+TextCurve.overflow	TRUNCATE	Truncate	
+ThemeGradientColors.background_type	SINGLE_COLOR	Single Color	
+ThemeGradientColors.background_type	LINEAR	Linear Gradient	
+ThemeGradientColors.background_type	RADIAL	Vignette	
+ToolSettings.annotation_stroke_placement_view2d	IMAGE	Image	
+ToolSettings.annotation_stroke_placement_view2d	VIEW	View	
+ToolSettings.auto_keying_mode	ADD_REPLACE_KEYS	Add & Replace	
+ToolSettings.auto_keying_mode	REPLACE_KEYS	Replace	
+ToolSettings.gpencil_stroke_placement_view3d	ORIGIN	Origin	OBJECT_ORIGIN
+ToolSettings.gpencil_stroke_placement_view3d	CURSOR	3D Cursor	PIVOT_CURSOR
+ToolSettings.gpencil_stroke_placement_view3d	SURFACE	Surface	SNAP_FACE
+ToolSettings.gpencil_stroke_placement_view3d	STROKE	Stroke	STROKE
+ToolSettings.keyframe_type	KEYFRAME	Keyframe	KEYTYPE_KEYFRAME_VEC
+ToolSettings.keyframe_type	BREAKDOWN	Breakdown	KEYTYPE_BREAKDOWN_VEC
+ToolSettings.keyframe_type	MOVING_HOLD	Moving Hold	KEYTYPE_MOVING_HOLD_VEC
+ToolSettings.keyframe_type	EXTREME	Extreme	KEYTYPE_EXTREME_VEC
+ToolSettings.keyframe_type	JITTER	Jitter	KEYTYPE_JITTER_VEC
+ToolSettings.keyframe_type	GENERATED	Generated	KEYTYPE_GENERATED_VEC
+ToolSettings.proportional_edit_falloff	SMOOTH	Smooth	SMOOTHCURVE
+ToolSettings.proportional_edit_falloff	SPHERE	Sphere	SPHERECURVE
+ToolSettings.proportional_edit_falloff	ROOT	Root	ROOTCURVE
+ToolSettings.proportional_edit_falloff	INVERSE_SQUARE	Inverse Square	INVERSESQUARECURVE
+ToolSettings.proportional_edit_falloff	SHARP	Sharp	SHARPCURVE
+ToolSettings.proportional_edit_falloff	LINEAR	Linear	LINCURVE
+ToolSettings.proportional_edit_falloff	CONSTANT	Constant	NOCURVE
+ToolSettings.proportional_edit_falloff	RANDOM	Random	RNDCURVE
+ToolSettings.snap_anim_element	FRAME	Frame	
+ToolSettings.snap_anim_element	SECOND	Second	
+ToolSettings.snap_anim_element	MARKER	Nearest Marker	
+ToolSettings.snap_elements_base	INCREMENT	Increment	SNAP_INCREMENT
+ToolSettings.snap_elements_base	GRID	Grid	SNAP_GRID
+ToolSettings.snap_elements_base	VERTEX	Vertex	SNAP_VERTEX
+ToolSettings.snap_elements_base	EDGE	Edge	SNAP_EDGE
+ToolSettings.snap_elements_base	FACE	Face	SNAP_FACE
+ToolSettings.snap_elements_base	VOLUME	Volume	SNAP_VOLUME
+ToolSettings.snap_elements_base	EDGE_MIDPOINT	Edge Center	SNAP_MIDPOINT
+ToolSettings.snap_elements_base	EDGE_PERPENDICULAR	Edge Perpendicular	SNAP_PERPENDICULAR
+ToolSettings.snap_elements_base	FACE_MIDPOINT	Face Center	SNAP_FACE_CENTER
+ToolSettings.snap_elements_individual	FACE_PROJECT	Face Project	SNAP_FACE
+ToolSettings.snap_elements_individual	FACE_NEAREST	Face Nearest	SNAP_FACE_NEAREST
+ToolSettings.snap_playhead_element	FRAME	Frames	
+ToolSettings.snap_playhead_element	SECOND	Seconds	
+ToolSettings.snap_playhead_element	MARKER	Markers	
+ToolSettings.snap_playhead_element	KEY	Keyframes	
+ToolSettings.snap_playhead_element	Strip	Strips	
+ToolSettings.snap_target	CLOSEST	Closest	
+ToolSettings.snap_target	CENTER	Center	
+ToolSettings.snap_target	MEDIAN	Median	
+ToolSettings.snap_target	ACTIVE	Active	
+ToolSettings.snap_uv_element	INCREMENT	Increment	SNAP_INCREMENT
+ToolSettings.snap_uv_element	GRID	Grid	SNAP_GRID
+ToolSettings.snap_uv_element	VERTEX	Vertex	SNAP_VERTEX
+ToolSettings.transform_pivot_point	BOUNDING_BOX_CENTER	Bounding Box Center	PIVOT_BOUNDBOX
+ToolSettings.transform_pivot_point	CURSOR	3D Cursor	PIVOT_CURSOR
+ToolSettings.transform_pivot_point	INDIVIDUAL_ORIGINS	Individual Origins	PIVOT_INDIVIDUAL
+ToolSettings.transform_pivot_point	MEDIAN_POINT	Median Point	PIVOT_MEDIAN
+ToolSettings.transform_pivot_point	ACTIVE_ELEMENT	Active Element	PIVOT_ACTIVE
+ToolSettings.vertex_group_user	NONE	None	
+ToolSettings.vertex_group_user	ACTIVE	Active	
+ToolSettings.vertex_group_user	ALL	All	
+ToolSettings.workspace_tool_type	DEFAULT	Active Tool	
+ToolSettings.workspace_tool_type	FALLBACK	Select	
+TrackToConstraint.owner_space	WORLD	World Space	
+TrackToConstraint.owner_space	CUSTOM	Custom Space	
+TrackToConstraint.owner_space	POSE	Pose Space	
+TrackToConstraint.owner_space	LOCAL_WITH_PARENT	Local With Parent	
+TrackToConstraint.owner_space	LOCAL	Local Space	
+TrackToConstraint.target_space	WORLD	World Space	
+TrackToConstraint.target_space	CUSTOM	Custom Space	
+TrackToConstraint.target_space	POSE	Pose Space	
+TrackToConstraint.target_space	LOCAL_WITH_PARENT	Local With Parent	
+TrackToConstraint.target_space	LOCAL	Local Space	
+TrackToConstraint.target_space	LOCAL_OWNER_ORIENT	Local Space (Owner Orientation)	
+TrackToConstraint.track_axis	TRACK_X	X	
+TrackToConstraint.track_axis	TRACK_Y	Y	
+TrackToConstraint.track_axis	TRACK_Z	Z	
+TrackToConstraint.track_axis	TRACK_NEGATIVE_X	-X	
+TrackToConstraint.track_axis	TRACK_NEGATIVE_Y	-Y	
+TrackToConstraint.track_axis	TRACK_NEGATIVE_Z	-Z	
+TrackToConstraint.up_axis	UP_X	X	
+TrackToConstraint.up_axis	UP_Y	Y	
+TrackToConstraint.up_axis	UP_Z	Z	
+TransformConstraint.map_from	LOCATION	Location	
+TransformConstraint.map_from	ROTATION	Rotation	
+TransformConstraint.map_from	SCALE	Scale	
+TransformConstraint.map_to	LOCATION	Location	
+TransformConstraint.map_to	ROTATION	Rotation	
+TransformConstraint.map_to	SCALE	Scale	
+TransformConstraint.map_to_x_from	X	X	
+TransformConstraint.map_to_x_from	Y	Y	
+TransformConstraint.map_to_x_from	Z	Z	
+TransformConstraint.map_to_y_from	X	X	
+TransformConstraint.map_to_y_from	Y	Y	
+TransformConstraint.map_to_y_from	Z	Z	
+TransformConstraint.map_to_z_from	X	X	
+TransformConstraint.map_to_z_from	Y	Y	
+TransformConstraint.map_to_z_from	Z	Z	
+TransformConstraint.mix_mode	REPLACE	Replace	
+TransformConstraint.owner_space	WORLD	World Space	
+TransformConstraint.owner_space	CUSTOM	Custom Space	
+TransformConstraint.owner_space	POSE	Pose Space	
+TransformConstraint.owner_space	LOCAL_WITH_PARENT	Local With Parent	
+TransformConstraint.owner_space	LOCAL	Local Space	
+TransformConstraint.target_space	WORLD	World Space	
+TransformConstraint.target_space	CUSTOM	Custom Space	
+TransformConstraint.target_space	POSE	Pose Space	
+TransformConstraint.target_space	LOCAL_WITH_PARENT	Local With Parent	
+TransformConstraint.target_space	LOCAL	Local Space	
+TransformConstraint.target_space	LOCAL_OWNER_ORIENT	Local Space (Owner Orientation)	
+TransformOrientationSlot.type	GLOBAL	Global	ORIENTATION_GLOBAL
+TransformOrientationSlot.type	LOCAL	Local	ORIENTATION_LOCAL
+TransformOrientationSlot.type	NORMAL	Normal	ORIENTATION_NORMAL
+TransformOrientationSlot.type	GIMBAL	Gimbal	ORIENTATION_GIMBAL
+TransformOrientationSlot.type	VIEW	View	ORIENTATION_VIEW
+TransformOrientationSlot.type	CURSOR	Cursor	ORIENTATION_CURSOR
+TransformOrientationSlot.type	PARENT	Parent	ORIENTATION_PARENT
+UnifiedPaintSettings.use_locked_size	VIEW	View	
+UnifiedPaintSettings.use_locked_size	SCENE	Scene	
+UnitSettings.length_unit	DEFAULT	Default	ORIENTATION_GLOBAL
+UnitSettings.mass_unit	DEFAULT	Default	ORIENTATION_GLOBAL
+UnitSettings.system	NONE	None	
+UnitSettings.system	METRIC	Metric	
+UnitSettings.system	IMPERIAL	Imperial	
+UnitSettings.system_rotation	DEGREES	Degrees	
+UnitSettings.system_rotation	RADIANS	Radians	
+UnitSettings.temperature_unit	DEFAULT	Default	ORIENTATION_GLOBAL
+UnitSettings.time_unit	DEFAULT	Default	ORIENTATION_GLOBAL
+UvSculpt.curve_distance_falloff_preset	CUSTOM	Custom	RNDCURVE
+UvSculpt.curve_distance_falloff_preset	SMOOTH	Smooth	SMOOTHCURVE
+UvSculpt.curve_distance_falloff_preset	SMOOTHER	Smoother	SMOOTHCURVE
+UvSculpt.curve_distance_falloff_preset	SPHERE	Sphere	SPHERECURVE
+UvSculpt.curve_distance_falloff_preset	ROOT	Root	ROOTCURVE
+UvSculpt.curve_distance_falloff_preset	SHARP	Sharp	SHARPCURVE
+UvSculpt.curve_distance_falloff_preset	LIN	Linear	LINCURVE
+UvSculpt.curve_distance_falloff_preset	POW4	Sharper	SHARPCURVE
+UvSculpt.curve_distance_falloff_preset	INVSQUARE	Inverse Square	INVERSESQUARECURVE
+UvSculpt.curve_distance_falloff_preset	CONSTANT	Constant	NOCURVE
+VIEW3D_OT_select_box.mode	SET	Set	
+VIEW3D_OT_select_box.mode	ADD	Extend	
+VIEW3D_OT_select_box.mode	SUB	Subtract	
+VIEW3D_OT_select_box.mode	XOR	Difference	
+VIEW3D_OT_select_box.mode	AND	Intersect	
+View3DCursor.rotation_mode	QUATERNION	Quaternion (WXYZ)	
+View3DCursor.rotation_mode	XYZ	XYZ Euler	
+View3DCursor.rotation_mode	XZY	XZY Euler	
+View3DCursor.rotation_mode	YXZ	YXZ Euler	
+View3DCursor.rotation_mode	YZX	YZX Euler	
+View3DCursor.rotation_mode	ZXY	ZXY Euler	
+View3DCursor.rotation_mode	ZYX	ZYX Euler	
+View3DCursor.rotation_mode	AXIS_ANGLE	Axis Angle	
+View3DOverlay.display_handle	NONE	None	
+View3DOverlay.display_handle	SELECTED	Selected	
+View3DOverlay.display_handle	ALL	All	
+View3DShading.background_type	THEME	Theme	
+View3DShading.background_type	WORLD	World	
+View3DShading.background_type	VIEWPORT	Custom	
+View3DShading.cavity_type	WORLD	World	
+View3DShading.cavity_type	SCREEN	Screen	
+View3DShading.cavity_type	BOTH	Both	
+View3DShading.color_type	MATERIAL	Material	
+View3DShading.color_type	OBJECT	Object	
+View3DShading.color_type	RANDOM	Random	
+View3DShading.color_type	VERTEX	Attribute	
+View3DShading.color_type	TEXTURE	Texture	
+View3DShading.color_type	SINGLE	Custom	
+View3DShading.light	STUDIO	Studio	
+View3DShading.light	MATCAP	MatCap	
+View3DShading.light	FLAT	Flat	
+View3DShading.render_pass	COMBINED	Combined	
+View3DShading.render_pass	EMISSION	Emission	
+View3DShading.render_pass	ENVIRONMENT	Environment	
+View3DShading.render_pass	AO	Ambient Occlusion	
+View3DShading.render_pass	SHADOW	Shadow	
+View3DShading.render_pass	TRANSPARENT	Transparent	
+View3DShading.render_pass	DIFFUSE_LIGHT	Diffuse Light	
+View3DShading.render_pass	DIFFUSE_COLOR	Diffuse Color	
+View3DShading.render_pass	SPECULAR_LIGHT	Specular Light	
+View3DShading.render_pass	SPECULAR_COLOR	Specular Color	
+View3DShading.render_pass	VOLUME_LIGHT	Volume Light	
+View3DShading.render_pass	POSITION	Position	
+View3DShading.render_pass	NORMAL	Normal	
+View3DShading.render_pass	MIST	Mist	
+View3DShading.render_pass	CryptoObject	CryptoObject	
+View3DShading.render_pass	CryptoAsset	CryptoAsset	
+View3DShading.render_pass	CryptoMaterial	CryptoMaterial	
+View3DShading.render_pass	AOV	AOV	
+View3DShading.type	WIREFRAME	Wireframe	SHADING_WIRE
+View3DShading.type	SOLID	Solid	SHADING_SOLID
+View3DShading.type	MATERIAL	Material Preview	SHADING_TEXTURE
+View3DShading.type	RENDERED	Rendered	SHADING_RENDERED
+View3DShading.use_compositor	DISABLED	Disabled	
+View3DShading.use_compositor	CAMERA	Camera	
+View3DShading.use_compositor	ALWAYS	Always	
+View3DShading.wireframe_color_type	THEME	Theme	
+View3DShading.wireframe_color_type	OBJECT	Object	
+View3DShading.wireframe_color_type	RANDOM	Random	
+VolumeDisplay.interpolation_method	LINEAR	Linear	
+VolumeDisplay.interpolation_method	CUBIC	Cubic	
+VolumeDisplay.interpolation_method	CLOSEST	Closest	
+VolumeDisplay.slice_axis	AUTO	Auto	
+VolumeDisplay.slice_axis	X	X	
+VolumeDisplay.slice_axis	Y	Y	
+VolumeDisplay.slice_axis	Z	Z	
+VolumeDisplay.wireframe_detail	COARSE	Coarse	
+VolumeDisplay.wireframe_detail	FINE	Fine	
+VolumeDisplay.wireframe_type	NONE	None	
+VolumeDisplay.wireframe_type	BOUNDS	Bounds	
+VolumeDisplay.wireframe_type	BOXES	Boxes	
+VolumeDisplay.wireframe_type	POINTS	Points	
+VolumeRender.space	OBJECT	Object	OBJECT_DATA
+VolumeRender.space	WORLD	World	WORLD_DATA
+VoronoiTexture.color_mode	INTENSITY	Intensity	
+VoronoiTexture.color_mode	POSITION	Position	
+VoronoiTexture.color_mode	POSITION_OUTLINE	Position and Outline	
+VoronoiTexture.color_mode	POSITION_OUTLINE_INTENSITY	Position, Outline, and Intensity	
+VoronoiTexture.distance_metric	DISTANCE	Actual Distance	
+VoronoiTexture.distance_metric	DISTANCE_SQUARED	Distance Squared	
+VoronoiTexture.distance_metric	MANHATTAN	Manhattan	
+VoronoiTexture.distance_metric	CHEBYCHEV	Chebychev	
+VoronoiTexture.distance_metric	MINKOVSKY_HALF	Minkowski 1/2	
+VoronoiTexture.distance_metric	MINKOVSKY_FOUR	Minkowski 4	
+VoronoiTexture.distance_metric	MINKOVSKY	Minkowski	
+WindowManager.addon_support	OFFICIAL	Official	
+WindowManager.addon_support	COMMUNITY	Community	
+WindowManager.extension_type	ALL	All	
+WindowManager.extension_type	ADDON	Add-ons	
+WindowManager.extension_type	THEME	Themes	
+WoodTexture.noise_basis	BLENDER_ORIGINAL	Blender Original	
+WoodTexture.noise_basis	ORIGINAL_PERLIN	Original Perlin	
+WoodTexture.noise_basis	IMPROVED_PERLIN	Improved Perlin	
+WoodTexture.noise_basis	VORONOI_F1	Voronoi F1	
+WoodTexture.noise_basis	VORONOI_F2	Voronoi F2	
+WoodTexture.noise_basis	VORONOI_F3	Voronoi F3	
+WoodTexture.noise_basis	VORONOI_F4	Voronoi F4	
+WoodTexture.noise_basis	VORONOI_F2_F1	Voronoi F2-F1	
+WoodTexture.noise_basis	VORONOI_CRACKLE	Voronoi Crackle	
+WoodTexture.noise_basis	CELL_NOISE	Cell Noise	
+WoodTexture.noise_basis_2	SIN	Sine	
+WoodTexture.noise_basis_2	SAW	Saw	
+WoodTexture.noise_basis_2	TRI	Tri	
+WoodTexture.noise_type	SOFT_NOISE	Soft	
+WoodTexture.noise_type	HARD_NOISE	Hard	
+WoodTexture.wood_type	BANDS	Bands	
+WoodTexture.wood_type	RINGS	Rings	
+WoodTexture.wood_type	BANDNOISE	Band Noise	
+WoodTexture.wood_type	RINGNOISE	Ring Noise	
+WorkSpace.object_mode	OBJECT	Object Mode	OBJECT_DATAMODE
+WorkSpace.object_mode	EDIT	Edit Mode	EDITMODE_HLT
+WorkSpace.object_mode	POSE	Pose Mode	POSE_HLT
+WorkSpace.object_mode	SCULPT	Sculpt Mode	SCULPTMODE_HLT
+WorkSpace.object_mode	VERTEX_PAINT	Vertex Paint	VPAINT_HLT
+WorkSpace.object_mode	WEIGHT_PAINT	Weight Paint	WPAINT_HLT
+WorkSpace.object_mode	TEXTURE_PAINT	Texture Paint	TPAINT_HLT
+WorkSpace.object_mode	PARTICLE_EDIT	Particle Edit	PARTICLEMODE
+WorkSpace.object_mode	EDIT_GPENCIL	Grease Pencil Edit Mode	EDITMODE_HLT
+WorkSpace.object_mode	SCULPT_GREASE_PENCIL	Grease Pencil Sculpt Mode	SCULPTMODE_HLT
+WorkSpace.object_mode	PAINT_GREASE_PENCIL	Grease Pencil Draw	GREASEPENCIL
+WorkSpace.object_mode	VERTEX_GREASE_PENCIL	Grease Pencil Vertex Paint	VPAINT_HLT
+WorkSpace.object_mode	WEIGHT_GREASE_PENCIL	Grease Pencil Weight Paint	WPAINT_HLT
+World.probe_resolution	128	128	
+World.probe_resolution	256	256	
+World.probe_resolution	512	512	
+World.probe_resolution	1024	1024	
+World.probe_resolution	2048	2048	
+World.probe_resolution	4096	4096	
+WorldMistSettings.falloff	QUADRATIC	Quadratic	
+WorldMistSettings.falloff	LINEAR	Linear	LINCURVE
+WorldMistSettings.falloff	INVERSE_QUADRATIC	Inverse Quadratic	

@@ -1,0 +1,856 @@
+modifier	Array
+node	body	0		prop	fit_type	-	
+node	body	0	$fit_type == "FIXED_COUNT"	prop	count	-	
+node	body	0	$fit_type == "FIT_LENGTH"	prop	fit_length	-	
+node	body	0	$fit_type == "FIT_CURVE"	prop	curve	-	
+subpanel	
+node	header	0		prop	use_relative_offset	-	
+node	body	0		active	$use_relative_offset
+node	body	1		prop	relative_offset_displace	Factor	
+endsubpanel
+subpanel	
+node	header	0		prop	use_constant_offset	-	
+node	body	0		active	$use_constant_offset
+node	body	1		prop	constant_offset_displace	Distance	
+endsubpanel
+subpanel	
+node	header	0		prop	use_object_offset	-	
+node	body	0		active	$use_object_offset
+node	body	1		prop	offset_object	Object	
+endsubpanel
+subpanel	
+node	header	0		prop	use_merge_vertices	Merge	
+node	body	0		active	$use_merge_vertices
+node	body	1		column	0
+node	body	2		prop	merge_threshold	Distance	
+node	body	2		prop	use_merge_vertices_cap	First and Last Copies	
+endsubpanel
+subpanel	UVs
+node	body	0		prop	offset_u	Offset U	expands
+node	body	0		prop	offset_v	V	expands
+endsubpanel
+subpanel	Caps
+node	body	0		prop	start_cap	Cap Start	
+node	body	0		prop	end_cap	End	
+endsubpanel
+modifier	Bevel
+node	body	0		prop	affect	-	expands
+node	body	0		column	0
+node	body	1		prop	offset_type	-	
+node	body	1	$offset_type == "PERCENT"	prop	width_pct	-	
+node	body	1	$offset_type != "PERCENT"	prop	width	Amount	
+node	body	0		prop	segments	-	
+node	body	0		separator
+node	body	0		column	0
+node	body	1		prop	limit_method	-	
+node	body	1	$limit_method == "ANGLE"	active	$affect != "VERTICES"
+node	body	2		prop	angle_limit	-	
+node	body	1	$limit_method == "WEIGHT" && $affect != "VERTICES"	prop	edge_weight	-	
+node	body	1	$limit_method == "WEIGHT" && $affect == "VERTICES"	prop	vertex_weight	-	
+node	body	1	$limit_method == "VGROUP"	vgroup	vertex_group	invert_vertex_group	-
+subpanel	Profile
+node	body	0		prop	profile_type	-	expands
+node	body	0	$profile_type == "SUPERELLIPSE" || $profile_type == "CUSTOM"	active	$profile_type == "SUPERELLIPSE" || $profile_type == "CUSTOM" && $affect != "VERTICES" && $miter_inner != "MITER_SHARP" || $profile_type == "CUSTOM" && $affect != "VERTICES" && $miter_outer != "MITER_SHARP"
+node	body	1		prop	profile	-	slider
+node	body	0	$profile_type == "CUSTOM"	profile
+endsubpanel
+subpanel	Geometry
+node	body	0		active	$affect != "VERTICES"
+node	body	1		prop	miter_outer	Miter Outer	
+node	body	0		active	$affect != "VERTICES"
+node	body	1		prop	miter_inner	Inner	
+node	body	0	$miter_inner == "MITER_ARC"	active	$affect != "VERTICES"
+node	body	1		prop	spread	-	
+node	body	0		separator
+node	body	0		active	$affect != "VERTICES"
+node	body	1		prop	vmesh_method	Intersections	
+node	body	0		prop	use_clamp_overlap	-	
+node	body	0		active	$affect != "VERTICES"
+node	body	1		prop	loop_slide	-	
+endsubpanel
+subpanel	Shading
+node	body	0		prop	harden_normals	-	
+node	body	0		active	$affect != "VERTICES"
+node	body	1		column	0
+node	body	2		row	0
+node	body	3		label	Mark
+node	body	3		prop	mark_seam	Seam	
+node	body	2		prop	mark_sharp	Sharp	
+node	body	0		prop	material	-	
+node	body	0		prop	face_strength_mode	-	
+endsubpanel
+modifier	Boolean
+node	body	0		prop	operation	-	expands
+node	body	0		prop	operand_type	-	
+node	body	0	$operand_type == "OBJECT"	prop	object	-	
+node	body	0	$operand_type != "OBJECT"	prop	collection	-	
+node	body	0		prop	solver	-	expands
+subpanel	Solver Options
+node	body	0		column	0
+node	body	1	$solver == "EXACT"	prop	material_mode	Materials	
+node	body	1	$solver == "EXACT" && $operand_type == "OBJECT"	prop	use_self	-	
+node	body	1	$solver == "EXACT"	prop	use_hole_tolerant	-	
+node	body	1	$solver == "MANIFOLD"	prop	material_mode	Materials	
+node	body	1	$solver != "EXACT" && $solver != "MANIFOLD"	prop	double_threshold	-	
+endsubpanel
+modifier	Build
+node	body	0		prop	frame_start	-	
+node	body	0		prop	frame_duration	-	
+node	body	0		prop	use_reverse	-	
+subpanel	
+node	header	0		prop	use_random_order	-	
+node	body	0		active	$use_random_order
+node	body	1		prop	seed	-	
+endsubpanel
+modifier	Decimate
+node	body	0		prop	decimate_type	-	expands
+node	body	0	$decimate_type == "COLLAPSE"	prop	ratio	-	slider
+node	body	0	$decimate_type == "COLLAPSE"	row	0
+node	body	1		label	Symmetry
+node	body	1		prop	use_symmetry		
+node	body	1		active	$use_symmetry
+node	body	2		prop	symmetry_axis		expands
+node	body	0	$decimate_type == "COLLAPSE"	prop	use_collapse_triangulate	-	
+node	body	0	$decimate_type == "COLLAPSE"	vgroup	vertex_group	invert_vertex_group	-
+node	body	0	$decimate_type == "COLLAPSE"	active	$vertex_group
+node	body	1		prop	vertex_group_factor	-	
+node	body	0	$decimate_type == "UNSUBDIV"	prop	iterations	-	
+node	body	0	$decimate_type != "COLLAPSE" && $decimate_type != "UNSUBDIV"	prop	angle_limit	-	
+node	body	0	$decimate_type != "COLLAPSE" && $decimate_type != "UNSUBDIV"	prop	delimit	-	
+node	body	0	$decimate_type != "COLLAPSE" && $decimate_type != "UNSUBDIV"	prop	use_dissolve_boundaries	-	
+node	body	0		computed	face_count	
+modifier	EdgeSplit
+node	body	0		row	0
+node	body	1		label	Edge Angle
+node	body	1		prop	use_edge_angle		
+node	body	1		active	$use_edge_angle
+node	body	2		prop	split_angle		
+node	body	0		prop	use_edge_sharp	Sharp Edges	
+modifier	Mask
+node	body	0		prop	mode	-	expands
+node	body	0	$mode == "ARMATURE"	row	0
+node	body	1		prop	armature	-	
+node	body	1		prop	invert_vertex_group		icon=ARROW_LEFTRIGHT
+node	body	0	$mode == "VERTEX_GROUP"	vgroup	vertex_group	invert_vertex_group	-
+node	body	0	$mode == "VERTEX_GROUP"	prop	use_smooth	-	
+node	body	0		prop	threshold	-	
+modifier	Mirror
+node	body	0		column	0
+node	body	1		prop	use_axis	Axis	
+node	body	1		prop	use_bisect_axis	Bisect	
+node	body	1		active	$use_bisect_axis
+node	body	2		prop	use_bisect_flip_axis	Flip	
+node	body	1		separator
+node	body	1		prop	mirror_object	-	
+node	body	1		prop	use_clip	Clipping	
+node	body	1		row	0
+node	body	2		label	Merge
+node	body	2		prop	use_mirror_merge		
+node	body	2		active	$use_mirror_merge
+node	body	3		prop	merge_threshold		
+node	body	1		active	$use_bisect_axis
+node	body	2		prop	bisect_threshold	Bisect Distance	
+subpanel	Data
+node	body	0		column	0
+node	body	1		row	0
+node	body	2		label	Mirror U
+node	body	2		prop	use_mirror_u		
+node	body	2		active	$use_mirror_u
+node	body	3		prop	mirror_offset_u		slider
+node	body	1		row	0
+node	body	2		label	V
+node	body	2		prop	use_mirror_v		
+node	body	2		active	$use_mirror_v
+node	body	3		prop	mirror_offset_v		slider
+node	body	0		column	0
+node	body	1		prop	offset_u	Offset U	slider
+node	body	1		prop	offset_v	V	slider
+node	body	0		prop	use_mirror_vertex_groups	Vertex Groups	
+node	body	0		prop	use_mirror_udim	Flip UDIM	
+endsubpanel
+modifier	Multires
+node	body	0		column	0
+node	body	1		prop	levels	Levels Viewport	
+node	body	1		prop	sculpt_levels	Sculpt	
+node	body	1		prop	render_levels	Render	
+node	body	1		prop	use_sculpt_base_mesh	Sculpt Base Mesh	
+node	body	0		prop	show_only_control_edges	-	
+subpanel	Subdivision
+node	body	0		enabled	!properties_editor.object_in_edit_mode
+node	body	1		column	0
+node	body	2		command	multires_subdivide	Subdivide	mode=catmull_clark
+node	body	2		row	0
+node	body	3		command	multires_subdivide	Simple	mode=simple
+node	body	3		command	multires_subdivide	Linear	mode=linear
+node	body	2		separator
+node	body	2		command	multires_unsubdivide	Unsubdivide	
+node	body	2		command	multires_higher_levels_delete	Delete Higher	
+endsubpanel
+subpanel	Shape
+node	body	0		enabled	!properties_editor.object_in_edit_mode
+node	body	1		column	0
+node	body	2		enabled	properties_editor.has_reshape_source
+node	body	3		command	multires_reshape	Reshape	
+node	body	2		row	0
+node	body	3		command	multires_base_apply	Apply Base	
+node	body	3		command	multires_base_apply	Conform Base	
+endsubpanel
+subpanel	Generate
+node	body	0	!$total_levels	command	multires_rebuild_subdiv	Rebuild Subdivisions	
+node	body	0		column	0
+node	body	1	$is_external	command	multires_external_pack	Pack External	
+node	body	1	$is_external	prop	filepath	-	
+node	body	1	!$is_external	command	multires_external_save	Save External...	
+endsubpanel
+subpanel	Advanced
+node	body	0		active	!$total_levels
+node	body	1		prop	quality	-	
+node	body	0		column	0
+node	body	1		prop	uv_smooth	-	
+node	body	1		prop	boundary_smooth	-	
+node	body	0		active	!$total_levels
+node	body	1		prop	use_creases	-	
+node	body	0		active	!$total_levels
+node	body	1		prop	use_custom_normals	-	
+endsubpanel
+modifier	Remesh
+node	body	0		prop	mode	-	expands
+node	body	0	$mode == "VOXEL"	column	0
+node	body	1		prop	voxel_size	-	
+node	body	1		prop	adaptivity	-	
+node	body	0	$mode != "VOXEL"	column	0
+node	body	1		prop	octree_depth	-	
+node	body	1		prop	scale	-	
+node	body	1	$mode == "SHARP"	prop	sharpness	-	
+node	body	0	$mode != "VOXEL"	prop	use_remove_disconnected	-	
+node	body	0	$mode != "VOXEL"	active	$use_remove_disconnected
+node	body	1		prop	threshold	-	
+node	body	0		prop	use_smooth_shade	-	
+modifier	Screw
+node	body	0		column	0
+node	body	1		prop	angle	-	
+node	body	1		active	!$object || !$use_object_screw_offset
+node	body	2		prop	screw_offset	-	
+node	body	1		prop	iterations	-	
+node	body	0		separator
+node	body	0		column	0
+node	body	1		prop	axis	-	expands
+node	body	1		prop	object	Axis Object	
+node	body	1		active	$object
+node	body	2		prop	use_object_screw_offset	-	
+node	body	0		separator
+node	body	0		column	0
+node	body	1		prop	steps	Steps Viewport	
+node	body	1		prop	render_steps	Render	
+node	body	0		separator
+node	body	0		row	0
+node	body	1		label	Merge
+node	body	1		prop	use_merge_vertices		
+node	body	1		active	$use_merge_vertices
+node	body	2		prop	merge_threshold		
+node	body	0		separator
+node	body	0		row	0
+node	body	1		label	Stretch UVs
+node	body	1		prop	use_stretch_u	U	
+node	body	1		prop	use_stretch_v	V	
+subpanel	Normals
+node	body	0		column	0
+node	body	1		prop	use_smooth_shade	-	
+node	body	1		prop	use_normal_calculate	-	
+node	body	1		prop	use_normal_flip	-	
+endsubpanel
+modifier	Skin
+node	body	0		prop	branch_smoothing	-	
+node	body	0		row	0
+node	body	1		label	Symmetry
+node	body	1		prop	use_x_symmetry	-	
+node	body	1		prop	use_y_symmetry	-	
+node	body	1		prop	use_z_symmetry	-	
+node	body	0		prop	use_smooth_shade	-	
+node	body	0		row	0
+node	body	1		tooltip	Create an armature that parallels the skin layout
+node	body	2		command	skin_armature_create	Create Armature	
+node	body	1		enabled	!properties_editor.object_has_skin_data
+node	body	2		command	add_skin_data	Add Skin Data	part_only
+node	body	0		enabled	properties_editor.object_in_edit_mode
+node	body	1		row	0
+node	body	2		command	skin_loose_mark_clear	Mark Loose	loose=mark,part_only
+node	body	2		command	skin_loose_mark_clear	Clear Loose	loose=clear,part_only
+node	body	0		enabled	properties_editor.object_in_edit_mode
+node	body	1		command	skin_root_mark	Mark Root	part_only
+node	body	0		enabled	properties_editor.object_in_edit_mode
+node	body	1		command	skin_radii_equalize	Equalize Radii	part_only
+modifier	Solidify
+node	body	0		prop	solidify_mode	-	
+node	body	0	$solidify_mode == "NON_MANIFOLD"	prop	nonmanifold_thickness_mode	Thickness Mode	
+node	body	0	$solidify_mode == "NON_MANIFOLD"	prop	nonmanifold_boundary_mode	Boundary	
+node	body	0		prop	thickness	-	
+node	body	0		prop	offset	-	
+node	body	0	$solidify_mode == "NON_MANIFOLD"	prop	nonmanifold_merge_threshold	-	
+node	body	0	$solidify_mode != "NON_MANIFOLD"	prop	use_even_offset	-	
+node	body	0		column	0
+node	body	1		row	0
+node	body	2		label	Rim
+node	body	2		prop	use_rim	Fill	
+node	body	1		active	$use_rim
+node	body	2		prop	use_rim_only	-	
+node	body	0		separator
+node	body	0		vgroup	vertex_group	invert_vertex_group	-
+node	body	0		active	$vertex_group
+node	body	1		prop	thickness_vertex_group	Factor	
+node	body	0	$solidify_mode == "NON_MANIFOLD"	active	$vertex_group
+node	body	1		prop	use_flat_faces	-	
+subpanel	Normals
+node	body	0		column	0
+node	body	1		prop	use_flip_normals	Flip	
+node	body	1	$solidify_mode == "EXTRUDE"	prop	use_quality_normals	High Quality	
+endsubpanel
+subpanel	Materials
+node	body	0		prop	material_offset	-	
+node	body	0		active	$use_rim
+node	body	1		prop	material_offset_rim	Rim	
+endsubpanel
+subpanel	Edge Data
+node	body	0	$solidify_mode == "EXTRUDE"	column	0
+node	body	1		prop	edge_crease_inner	Crease Inner	
+node	body	1		prop	edge_crease_outer	Outer	
+node	body	1		prop	edge_crease_rim	Rim	
+node	body	0		prop	bevel_convex	-	slider
+endsubpanel
+subpanel	Thickness Clamp
+node	body	0		column	0
+node	body	1		prop	thickness_clamp	-	
+node	body	1		active	$thickness_clamp
+node	body	2		prop	use_thickness_angle_clamp	-	
+endsubpanel
+subpanel	Output Vertex Groups
+node	body	0		column	0
+node	body	1		prop	shell_vertex_group	Shell	icon=GROUP_VERTEX
+node	body	1		prop	rim_vertex_group	Rim	icon=GROUP_VERTEX
+endsubpanel
+modifier	Subsurf
+node	body	0		prop	subdivision_type	-	expands
+node	body	0		column	0
+node	body	1		prop	levels	Levels Viewport	
+node	body	1		prop	render_levels	Render	
+node	body	0		prop	show_only_control_edges	-	
+node	body	0		computed	gpu_subdivision_refused	INFO
+node	body	0		row	0
+node	body	1		prop	open_advanced_panel		
+node	body	1		label	Advanced
+node	body	0	$open_advanced_panel	column	0
+node	body	1		prop	use_limit_surface	-	
+node	body	1		active	$use_adaptive_subdivision || $use_limit_surface
+node	body	2		prop	quality	-	
+node	body	1		prop	uv_smooth	-	
+node	body	1		prop	boundary_smooth	-	
+node	body	1		prop	use_creases	-	
+node	body	1		prop	use_custom_normals	-	
+modifier	Triangulate
+node	body	0		prop	quad_method	-	
+node	body	0		prop	ngon_method	-	
+node	body	0		prop	min_vertices	-	
+node	body	0		prop	keep_custom_normals	-	
+modifier	VolumeToMesh
+node	body	0		column	0
+node	body	1		prop	object	-	
+node	body	1		prop	grid_name	-	
+node	body	0		column	0
+node	body	1		prop	resolution_mode	-	
+node	body	1	$resolution_mode == "VOXEL_AMOUNT"	prop	voxel_amount	-	
+node	body	1	$resolution_mode == "VOXEL_SIZE"	prop	voxel_size	-	
+node	body	0		column	0
+node	body	1		prop	threshold	-	
+node	body	1		prop	adaptivity	-	
+node	body	1		prop	use_smooth_shade	-	
+modifier	Weld
+node	body	0		prop	mode	-	
+node	body	0		prop	merge_threshold	Distance	
+node	body	0	$mode == "CONNECTED"	prop	loose_edges	-	
+node	body	0		vgroup	vertex_group	invert_vertex_group	-
+modifier	Wireframe
+node	body	0		prop	thickness	Thickness	
+node	body	0		prop	offset	-	
+node	body	0		column	0
+node	body	1		prop	use_boundary	Boundary	
+node	body	1		prop	use_replace	Replace Original	
+node	body	0		column	0
+node	body	1		row	0
+node	body	2		label	Thickness
+node	body	2		prop	use_even_offset	Even	
+node	body	1		prop	use_relative_offset	Relative	
+node	body	0		row	0
+node	body	1		label	Crease Edges
+node	body	1		prop	use_crease		
+node	body	1		active	$use_crease
+node	body	2		prop	crease_weight		slider
+node	body	0		prop	material_offset	Material Offset	
+subpanel	Vertex Group
+node	body	0		vgroup	vertex_group	invert_vertex_group	-
+node	body	0		active	$vertex_group
+node	body	1		prop	thickness_vertex_group	Factor	
+endsubpanel
+modifier	MeshToVolume
+node	body	0		prop	object	-	
+node	body	0		prop	density	-	
+node	body	0		prop	interior_band_width	-	
+node	body	0		column	0
+node	body	1		prop	resolution_mode	-	
+node	body	1	$resolution_mode == "VOXEL_AMOUNT"	prop	voxel_amount	-	
+node	body	1	$resolution_mode != "VOXEL_AMOUNT"	prop	voxel_size	-	
+modifier	Cast
+node	body	0		prop	cast_type	-	
+node	body	0		row	0
+node	body	1		label	Axis
+node	body	1		prop	use_x		
+node	body	1		prop	use_y		
+node	body	1		prop	use_z		
+node	body	0		prop	factor	-	
+node	body	0		prop	radius	-	
+node	body	0		prop	size	-	
+node	body	0		prop	use_radius_as_size	-	
+node	body	0		vgroup	vertex_group	invert_vertex_group	-
+node	body	0		prop	object	-	
+node	body	0	$object	prop	use_transform	-	
+modifier	Curve
+node	body	0		prop	object	Curve Object	
+node	body	0		prop	deform_axis	-	
+node	body	0		vgroup	vertex_group	invert_vertex_group	-
+modifier	Displace
+node	body	0		prop	texture	Texture	
+node	body	0		active	$texture
+node	body	1		column	0
+node	body	2		prop	texture_coords	Coordinates	
+node	body	2	$texture_coords == "OBJECT"	prop	texture_coords_object	Object	
+node	body	2	$texture_coords == "UV"	prop	uv_layer	-	
+node	body	0		separator
+node	body	0		column	0
+node	body	1		prop	direction	-	
+node	body	1	$direction == "X" || $direction == "Y" || $direction == "Z" || $direction == "RGB_TO_XYZ"	prop	space	-	
+node	body	0		separator
+node	body	0		column	0
+node	body	1		prop	strength	-	
+node	body	1		prop	mid_level	-	
+node	body	1		vgroup	vertex_group	invert_vertex_group	-
+modifier	Hook
+node	body	0		prop	object	-	
+node	body	0		vgroup	vertex_group	invert_vertex_group	-
+node	body	0		prop	strength	-	slider
+node	body	0	properties_editor.object_in_edit_mode	row	0
+node	body	1		command	hook_reset	Reset	
+node	body	1		command	hook_recenter	Recenter	
+node	body	0	properties_editor.object_in_edit_mode	row	0
+node	body	1		command	hook_select	Select	
+node	body	1		command	hook_assign	Assign	
+subpanel	Falloff
+node	body	0		prop	falloff_type	Type	
+node	body	0		active	$falloff_type != "NONE"
+node	body	1		prop	falloff_radius	-	
+node	body	0		prop	use_falloff_uniform	-	
+node	body	0		curve	falloff_type
+endsubpanel
+modifier	LaplacianDeform
+node	body	0		prop	iterations	-	
+node	body	0		vgroup	vertex_group	invert_vertex_group	-
+node	body	0		separator
+node	body	0		enabled	$vertex_group
+node	body	1		row	0
+node	body	2		command	bind_laplacian_deform	Bind	
+modifier	Lattice
+node	body	0		prop	object	-	
+node	body	0		vgroup	vertex_group	invert_vertex_group	-
+node	body	0		prop	strength	-	slider
+modifier	MeshDeform
+node	body	0		enabled	!$is_bound
+node	body	1		prop	object	-	
+node	body	0		vgroup	vertex_group	invert_vertex_group	-
+node	body	0		enabled	!$is_bound
+node	body	1		column	0
+node	body	2		prop	precision	-	
+node	body	2		prop	use_dynamic_bind	-	
+node	body	0		command	bind_mesh_deform	Bind	
+modifier	Shrinkwrap
+node	body	0		prop	wrap_method	-	
+node	body	0	$wrap_method == "PROJECT" || $wrap_method == "NEAREST_SURFACEPOINT" || $wrap_method == "TARGET_PROJECT"	prop	wrap_mode	-	
+node	body	0	$wrap_method == "PROJECT"	prop	project_limit	Limit	
+node	body	0	$wrap_method == "PROJECT"	prop	subsurf_levels	-	
+node	body	0	$wrap_method == "PROJECT"	column	0
+node	body	1		row	0
+node	body	2		label	Axis
+node	body	2		prop	use_project_x		
+node	body	2		prop	use_project_y		
+node	body	2		prop	use_project_z		
+node	body	1		prop	use_negative_direction	-	
+node	body	1		prop	use_positive_direction	-	
+node	body	0	$wrap_method == "PROJECT"	prop	cull_face	-	expands
+node	body	0	$wrap_method == "PROJECT"	active	$use_negative_direction && $cull_face != "OFF"
+node	body	1		prop	use_invert_cull	-	
+node	body	0		prop	target	-	
+node	body	0	$wrap_method == "PROJECT"	prop	auxiliary_target	-	
+node	body	0		prop	offset	-	
+node	body	0		vgroup	vertex_group	invert_vertex_group	-
+modifier	SimpleDeform
+node	body	0		prop	deform_method		expands
+node	body	0	$deform_method == "TAPER" || $deform_method == "STRETCH"	prop	factor	-	
+node	body	0	$deform_method != "TAPER" && $deform_method != "STRETCH"	prop	angle	-	
+node	body	0		prop	origin	-	
+node	body	0		prop	deform_axis	-	expands
+subpanel	Restrictions
+node	body	0		prop	limits	-	slider
+node	body	0	$deform_method == "TAPER" || $deform_method == "STRETCH" || $deform_method == "TWIST"	row	0
+node	body	1		label	Lock
+node	body	1	$deform_axis != "X"	prop	lock_x		
+node	body	1	$deform_axis != "Y"	prop	lock_y		
+node	body	1	$deform_axis != "Z"	prop	lock_z		
+node	body	0		vgroup	vertex_group	invert_vertex_group	-
+endsubpanel
+modifier	Smooth
+node	body	0		row	0
+node	body	1		label	Axis
+node	body	1		prop	use_x		
+node	body	1		prop	use_y		
+node	body	1		prop	use_z		
+node	body	0		column	0
+node	body	1		prop	factor	-	
+node	body	1		prop	iterations	-	
+node	body	0		vgroup	vertex_group	invert_vertex_group	-
+modifier	CorrectiveSmooth
+node	body	0		prop	factor	Factor	
+node	body	0		prop	iterations	-	
+node	body	0		prop	scale	-	
+node	body	0		prop	smooth_type	-	
+node	body	0		vgroup	vertex_group	invert_vertex_group	-
+node	body	0		prop	use_only_smooth	-	
+node	body	0		prop	use_pin_boundary	-	
+node	body	0		prop	rest_source	-	
+node	body	0	$rest_source == "BIND"	command	bind_corrective_smooth	Bind	
+modifier	LaplacianSmooth
+node	body	0		prop	iterations	-	
+node	body	0		row	0
+node	body	1		label	Axis
+node	body	1		prop	use_x		
+node	body	1		prop	use_y		
+node	body	1		prop	use_z		
+node	body	0		prop	lambda_factor	-	
+node	body	0		prop	lambda_border	-	
+node	body	0		prop	use_volume_preserve	-	
+node	body	0		prop	use_normalized	-	
+node	body	0		vgroup	vertex_group	invert_vertex_group	-
+modifier	SurfaceDeform
+node	body	0		active	!$is_bound
+node	body	1		column	0
+node	body	2		prop	target	-	
+node	body	2		prop	falloff	-	
+node	body	0		prop	strength	-	
+node	body	0		vgroup	vertex_group	invert_vertex_group	-
+node	body	0		enabled	!$is_bound
+node	body	1		active	!$is_bound && $vertex_group
+node	body	2		prop	use_sparse_bind	-	
+node	body	0		separator
+node	body	0		active	$is_bound || $target
+node	body	1		command	bind_surface_deform	Bind	
+modifier	Warp
+node	body	0		prop	object_from	-	
+node	body	0		prop	object_to	-	
+node	body	0		prop	use_volume_preserve	-	
+node	body	0		prop	strength	-	
+node	body	0		vgroup	vertex_group	invert_vertex_group	-
+subpanel	Falloff
+node	body	0		prop	falloff_type	-	
+node	body	0	$falloff_type != "NONE"	prop	falloff_radius	-	
+node	body	0	$falloff_type != "NONE"	curve	falloff_type
+endsubpanel
+subpanel	Texture
+node	body	0		prop	texture	Texture	
+node	body	0		column	0
+node	body	1		prop	texture_coords	Coordinates	
+node	body	1	$texture_coords == "OBJECT"	prop	texture_coords_object	Object	
+node	body	1	$texture_coords == "UV"	prop	uv_layer	-	
+endsubpanel
+modifier	Wave
+node	body	0		row	0
+node	body	1		label	Motion
+node	body	1		prop	use_x		
+node	body	1		prop	use_y		
+node	body	0		prop	use_cyclic	-	
+node	body	0		row	0
+node	body	1		label	Along Normals
+node	body	1		prop	use_normal		
+node	body	1		active	$use_normal
+node	body	2		row	0
+node	body	3		prop	use_normal_x	X	
+node	body	3		prop	use_normal_y	Y	
+node	body	3		prop	use_normal_z	Z	
+node	body	0		column	0
+node	body	1		prop	falloff_radius	Falloff	
+node	body	1		prop	height	-	slider
+node	body	1		prop	width	-	slider
+node	body	1		prop	narrowness	-	slider
+node	body	0		vgroup	vertex_group	invert_vertex_group	-
+subpanel	Start Position
+node	body	0		prop	start_position_object	Object	
+node	body	0		column	0
+node	body	1		prop	start_position_x	Start Position X	
+node	body	1		prop	start_position_y	Y	
+endsubpanel
+subpanel	Time
+node	body	0		column	0
+node	body	1		prop	time_offset	Offset	
+node	body	1		prop	lifetime	Life	
+node	body	1		prop	damping_time	Damping	
+node	body	1		prop	speed	-	slider
+endsubpanel
+subpanel	Texture
+node	body	0		prop	texture	Texture	
+node	body	0		column	0
+node	body	1		prop	texture_coords	Coordinates	
+node	body	1	$texture_coords == "OBJECT"	prop	texture_coords_object	Object	
+node	body	1	$texture_coords == "UV"	prop	uv_layer	-	
+endsubpanel
+modifier	VolumeDisplace
+node	body	0		prop	texture	Texture	
+node	body	0		prop	texture_map_mode	Texture Mapping	
+node	body	0	$texture_map_mode == "OBJECT"	prop	texture_map_object	Object	
+node	body	0		prop	strength	-	
+node	body	0		prop	texture_sample_radius	Sample Radius	
+node	body	0		prop	texture_mid_level	Mid Level	
+modifier	DataTransfer
+node	body	0		row	0
+node	body	1		prop	object	Source	
+node	body	1		prop	use_object_transform		icon=ORIENTATION_GLOBAL
+node	body	0		prop	mix_mode	-	
+node	body	0		active	$mix_mode != "ABOVE_THRESHOLD" && $mix_mode != "BELOW_THRESHOLD"
+node	body	1		prop	mix_factor	-	
+node	body	0		vgroup	vertex_group	invert_vertex_group	-
+node	body	0		command	datalayout_transfer	Generate Data Layers	
+subpanel	
+node	header	0		prop	use_vert_data	-	
+node	body	0		active	$use_vert_data
+node	body	1		column	0
+node	body	2		prop	data_types_verts	-	expands
+node	body	2		prop	vert_mapping	Mapping	
+subpanel	Vertex Groups
+node	body	0		active	$data_types_verts has "VGROUP_WEIGHTS"
+node	body	1		column	0
+node	body	2		prop	layers_vgroup_select_src	Layer Selection	
+node	body	2		prop	layers_vgroup_select_dst	Layer Mapping	
+endsubpanel
+subpanel	Colors
+node	body	0		active	$data_types_verts has "COLOR_VERTEX"
+node	body	1		column	0
+node	body	2		prop	layers_vcol_vert_select_src	Layer Selection	
+node	body	2		prop	layers_vcol_vert_select_dst	Layer Mapping	
+endsubpanel
+endsubpanel
+subpanel	
+node	header	0		prop	use_edge_data	-	
+node	body	0		active	$use_edge_data
+node	body	1		column	0
+node	body	2		prop	data_types_edges	-	expands
+node	body	2		prop	edge_mapping	Mapping	
+endsubpanel
+subpanel	
+node	header	0		prop	use_loop_data	-	
+node	body	0		active	$use_loop_data
+node	body	1		column	0
+node	body	2		prop	data_types_loops	-	expands
+node	body	2		prop	loop_mapping	Mapping	
+subpanel	Colors
+node	body	0		active	$data_types_loops has "COLOR_CORNER"
+node	body	1		column	0
+node	body	2		prop	layers_vcol_loop_select_src	Layer Selection	
+node	body	2		prop	layers_vcol_loop_select_dst	Layer Mapping	
+endsubpanel
+subpanel	UVs
+node	body	0		active	$data_types_loops has "UV"
+node	body	1		column	0
+node	body	2		prop	layers_uv_select_src	Layer Selection	
+node	body	2		prop	layers_uv_select_dst	Layer Mapping	
+node	body	2		prop	islands_precision	-	
+endsubpanel
+endsubpanel
+subpanel	
+node	header	0		prop	use_poly_data	-	
+node	body	0		active	$use_poly_data
+node	body	1		column	0
+node	body	2		prop	data_types_polys	-	
+node	body	2		prop	poly_mapping	Mapping	
+endsubpanel
+subpanel	Topology Mapping
+node	body	0		row	0
+node	body	1		label	Max Distance
+node	body	1		row	0
+node	body	2		prop	use_max_distance		
+node	body	2		active	$use_max_distance
+node	body	3		prop	max_distance		
+node	body	0		prop	ray_radius	-	
+endsubpanel
+modifier	MeshCache
+node	body	0		prop	cache_format	-	
+node	body	0		prop	filepath	-	
+node	body	0		prop	factor	-	slider
+node	body	0		prop	deform_mode	-	
+node	body	0		prop	interpolation	-	
+node	body	0		vgroup	vertex_group	invert_vertex_group	-
+subpanel	Time Remapping
+node	body	0		prop	time_mode	-	expands
+node	body	0		prop	play_mode	-	expands
+node	body	0	$play_mode == "SCENE"	prop	frame_start	-	
+node	body	0	$play_mode == "SCENE"	prop	frame_scale	-	
+node	body	0	$play_mode != "SCENE" && $time_mode == "FRAME"	prop	eval_frame	-	
+node	body	0	$play_mode != "SCENE" && $time_mode == "TIME"	prop	eval_time	-	
+node	body	0	$play_mode != "SCENE" && $time_mode != "FRAME" && $time_mode != "TIME"	prop	eval_factor	-	
+endsubpanel
+subpanel	Axis Mapping
+node	body	0		column	0
+node	body	1		prop	forward_axis	-	
+node	body	1		prop	up_axis	-	
+node	body	1		prop	flip_axis	Flip Axis	
+endsubpanel
+modifier	MeshSequenceCache
+node	body	0		cachefile
+node	body	0	$cache_file	prop	object_path	-	
+node	body	0	properties_editor.object_is_mesh	prop	read_data	-	expands
+node	body	0	properties_editor.object_is_mesh	prop	use_vertex_interpolation	-	
+node	body	0	!properties_editor.object_is_mesh	column	0
+node	body	1	properties_editor.object_is_hair_curves	prop	use_vertex_interpolation	-	
+subpanel	Time
+node	body	0	$cache_file	cachetime
+endsubpanel
+subpanel	Velocity
+node	body	0	$cache_file	cachevelocity
+node	body	0		prop	velocity_scale	-	
+endsubpanel
+subpanel	Override Layers
+node	body	0	$cache_file	cachelayers
+endsubpanel
+modifier	UVProject
+node	body	0		prop	uv_layer	-	
+node	body	0		active	$projector_has_camera
+node	body	1		column	0
+node	body	2		prop	aspect_x	-	
+node	body	2		prop	aspect_y	Y	
+node	body	0		active	$projector_has_camera
+node	body	1		column	0
+node	body	2		prop	scale_x	-	
+node	body	2		prop	scale_y	Y	
+node	body	0		prop	projector_count	Projectors	
+node	body	0		projectors
+modifier	UVWarp
+node	body	0		prop	uv_layer	-	
+node	body	0		prop	center	-	
+node	body	0		column	0
+node	body	1		prop	axis_u	Axis U	
+node	body	1		prop	axis_v	V	
+node	body	0		column	0
+node	body	1		prop	object_from	-	
+node	body	1		prop	object_to	To	
+node	body	0		vgroup	vertex_group	invert_vertex_group	-
+subpanel	Transform
+node	body	0		prop	offset	-	
+node	body	0		prop	scale	-	
+node	body	0		prop	rotation	-	
+endsubpanel
+modifier	VertexWeightEdit
+node	body	0		vgroup	vertex_group		-
+node	body	0		prop	default_weight	-	slider
+node	body	0		row	0
+node	body	1		label	Group Add
+node	body	1		row	0
+node	body	2		prop	use_add		
+node	body	2		active	$use_add
+node	body	3		prop	add_threshold	Threshold	slider
+node	body	0		row	0
+node	body	1		label	Group Remove
+node	body	1		row	0
+node	body	2		prop	use_remove		
+node	body	2		active	$use_remove
+node	body	3		prop	remove_threshold	Threshold	slider
+node	body	0		prop	normalize	-	
+subpanel	Falloff
+node	body	0		row	0
+node	body	1		prop	falloff_type	Type	
+node	body	1		prop	invert_falloff		icon=ARROW_LEFTRIGHT
+node	body	0		curve	falloff_type
+endsubpanel
+subpanel	Influence
+node	body	0		prop	mask_constant	Global Influence:	slider
+node	body	0	!$mask_texture	vgroup	mask_vertex_group	invert_mask_vertex_group	-
+node	body	0	!$mask_vertex_group	prop	mask_texture	Mask Texture	
+node	body	0	!$mask_vertex_group && $mask_texture	prop	mask_tex_use_channel	Channel	
+node	body	0	!$mask_vertex_group && $mask_texture	prop	mask_tex_mapping	-	
+node	body	0	!$mask_vertex_group && $mask_texture && $mask_tex_mapping == "OBJECT"	prop	mask_tex_map_object	Object	
+node	body	0	!$mask_vertex_group && $mask_texture && $mask_tex_mapping != "OBJECT"	column	0
+node	body	1	$mask_tex_mapping == "UV"	prop	mask_tex_uv_layer	-	
+endsubpanel
+modifier	VertexWeightMix
+node	body	0		vgroup	vertex_group_a	invert_vertex_group_a	-
+node	body	0		vgroup	vertex_group_b	invert_vertex_group_b	B
+node	body	0		separator
+node	body	0		prop	default_weight_a	-	
+node	body	0		prop	default_weight_b	B	
+node	body	0		separator
+node	body	0		prop	mix_set	-	
+node	body	0		prop	mix_mode	-	
+node	body	0		prop	normalize	-	
+subpanel	Influence
+node	body	0		prop	mask_constant	Global Influence:	slider
+node	body	0	!$mask_texture	vgroup	mask_vertex_group	invert_mask_vertex_group	-
+node	body	0	!$mask_vertex_group	prop	mask_texture	Mask Texture	
+node	body	0	!$mask_vertex_group && $mask_texture	prop	mask_tex_use_channel	Channel	
+node	body	0	!$mask_vertex_group && $mask_texture	prop	mask_tex_mapping	-	
+node	body	0	!$mask_vertex_group && $mask_texture && $mask_tex_mapping == "OBJECT"	prop	mask_tex_map_object	Object	
+node	body	0	!$mask_vertex_group && $mask_texture && $mask_tex_mapping != "OBJECT"	column	0
+node	body	1	$mask_tex_mapping == "UV"	prop	mask_tex_uv_layer	-	
+endsubpanel
+modifier	VertexWeightProximity
+node	body	0		vgroup	vertex_group		-
+node	body	0		prop	target	-	
+node	body	0		separator
+node	body	0		prop	proximity_mode	-	
+node	body	0	$proximity_mode == "GEOMETRY"	prop	proximity_geometry	Geometry	expands
+node	body	0		column	0
+node	body	1		prop	min_dist	-	
+node	body	1		prop	max_dist	-	
+node	body	0		prop	normalize	-	
+subpanel	Falloff
+node	body	0		row	0
+node	body	1		prop	falloff_type	Type	
+node	body	1		prop	invert_falloff		icon=ARROW_LEFTRIGHT
+node	body	0		curve	falloff_type
+endsubpanel
+subpanel	Influence
+node	body	0		prop	mask_constant	Global Influence:	slider
+node	body	0	!$mask_texture	vgroup	mask_vertex_group	invert_mask_vertex_group	-
+node	body	0	!$mask_vertex_group	prop	mask_texture	Mask Texture	
+node	body	0	!$mask_vertex_group && $mask_texture	prop	mask_tex_use_channel	Channel	
+node	body	0	!$mask_vertex_group && $mask_texture	prop	mask_tex_mapping	-	
+node	body	0	!$mask_vertex_group && $mask_texture && $mask_tex_mapping == "OBJECT"	prop	mask_tex_map_object	Object	
+node	body	0	!$mask_vertex_group && $mask_texture && $mask_tex_mapping != "OBJECT"	column	0
+node	body	1	$mask_tex_mapping == "UV"	prop	mask_tex_uv_layer	-	
+endsubpanel
+modifier	NormalEdit
+node	body	0		prop	mode	-	expands
+node	body	0		prop	target	-	
+node	body	0		active	$mode == "DIRECTIONAL"
+node	body	1		prop	use_direction_parallel	-	
+subpanel	Mix
+node	body	0		prop	mix_mode	-	
+node	body	0		prop	mix_factor	-	
+node	body	0		vgroup	vertex_group	invert_vertex_group	-
+node	body	0		row	0
+node	body	1		prop	mix_limit	-	
+node	body	1		prop	no_polynors_fix		
+endsubpanel
+subpanel	Offset
+node	body	0		active	$mode == "RADIAL" && !$target || $mode == "DIRECTIONAL" && $use_direction_parallel
+node	body	1		prop	offset	-	
+endsubpanel
+modifier	WeightedNormal
+node	body	0		prop	mode	-	
+node	body	0		prop	weight	Weight	
+node	body	0		prop	thresh	Threshold	
+node	body	0		column	0
+node	body	1		prop	keep_sharp	-	
+node	body	1		prop	use_face_influence	-	
+node	body	0		vgroup	vertex_group	invert_vertex_group	-

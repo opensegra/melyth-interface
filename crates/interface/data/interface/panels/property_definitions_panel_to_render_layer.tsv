@@ -1,0 +1,880 @@
+Panel.bl_ui_units_x	Units X	When set, defines popup panel width	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+Panel.bl_order	Order	Panels with lower numbers are default ordered before panels with higher numbers	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+Panel.use_pin	Pin Panel	Show the panel on all tabs	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Panel.is_popover	Popover		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Particle.location	Particle Location		Float	TRANSLATION	LENGTH	3	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0
+Particle.velocity	Particle Velocity		Float	VELOCITY	VELOCITY	3	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0
+Particle.angular_velocity	Angular Velocity		Float	VELOCITY	VELOCITY	3	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0
+Particle.rotation	Rotation		Float	QUATERNION	NONE	4	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0,0.0
+Particle.prev_location	Previous Particle Location		Float	TRANSLATION	LENGTH	3	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0
+Particle.prev_velocity	Previous Particle Velocity		Float	VELOCITY	VELOCITY	3	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0
+Particle.prev_angular_velocity	Previous Angular Velocity		Float	VELOCITY	VELOCITY	3	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0
+Particle.prev_rotation	Previous Rotation		Float	QUATERNION	NONE	4	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0,0.0
+Particle.hair_keys	Hair		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Particle.particle_keys	Keyed States		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Particle.birth_time	Birth Time		Float	TIME	TIME	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+Particle.lifetime	Lifetime		Float	TIME	TIME	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+Particle.die_time	Die Time		Float	TIME	TIME	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+Particle.size	Size		Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+Particle.is_exist	Exists		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+Particle.is_visible	Visible		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+Particle.alive_state	Alive State		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:DEAD
+ParticleBrush.size	Radius	Radius of the brush in pixels	Int	PIXEL	NONE	0	1.0	32767.0	1.0	500.0	10.0	0	i:50
+ParticleBrush.strength	Strength	Brush strength	Float	FACTOR	NONE	0	0.001	1.0	0.001	1.0	10.0	3	f:0.5
+ParticleBrush.count	Count	Particle count	Int	NONE	NONE	0	1.0	1000.0	1.0	100.0	10.0	0	i:10
+ParticleBrush.steps	Steps	Brush steps	Int	NONE	NONE	0	1.0	32767.0	1.0	50.0	10.0	0	i:10
+ParticleBrush.puff_mode	Puff Mode		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ADD
+ParticleBrush.use_puff_volume	Puff Volume	Apply puff to unselected end-points (helps maintain hair volume when puffing root)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleBrush.length_mode	Length Mode		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:GROW
+ParticleBrush.curve	Curve		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ParticleDupliWeight.name	Name	Particle instance object name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+ParticleDupliWeight.count	Count	The number of times this object is repeated with respect to other objects	Int	UNSIGNED	NONE	0	0.0	32767.0	0.0	32767.0	1.0	0	i:0
+ParticleEdit.tool	Tool		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:COMB
+ParticleEdit.select_mode	Selection Mode	Particle select and display mode	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:PATH
+ParticleEdit.use_preserve_length	Keep Lengths	Keep path lengths constant	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+ParticleEdit.use_preserve_root	Keep Root	Keep root keys unmodified	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+ParticleEdit.use_emitter_deflect	Deflect Emitter	Keep paths from intersecting the emitter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+ParticleEdit.emitter_distance	Emitter Distance	Distance to keep particles away from the emitter	Float	DISTANCE	LENGTH	0	-3.402823466385289e38	3.402823466385289e38	0.0	10.0	10.0	3	f:0.25
+ParticleEdit.use_fade_time	Fade Time	Fade paths and keys further away from current frame	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleEdit.use_auto_velocity	Auto Velocity	Calculate point velocities automatically	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleEdit.show_particles	Display Particles	Display actual particles	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleEdit.use_default_interpolate	Interpolate	Interpolate new particles from the existing ones	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleEdit.default_key_count	Keys	How many keys to make new particles with	Int	NONE	NONE	0	2.0	32767.0	2.0	20.0	10.0	0	i:5
+ParticleEdit.brush	Brush		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ParticleEdit.display_step	Steps	How many steps to display the path with	Int	NONE	NONE	0	1.0	10.0	1.0	10.0	1.0	0	i:2
+ParticleEdit.fade_frames	Frames	How many frames to fade	Int	NONE	NONE	0	1.0	100.0	1.0	100.0	1.0	0	i:0
+ParticleEdit.type	Type		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:PARTICLES
+ParticleEdit.is_editable	Editable	A valid edit mode exists	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleEdit.is_hair	Hair	Editing hair	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleEdit.object	Object	The edited object	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ParticleEdit.shape_object	Shape Object	Outer shape to use for tools	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ParticleHairKey.time	Time	Relative time of key over hair length	Float	UNSIGNED	NONE	0	0.0	3.402823466385289e38	0.0	10000.0	10.0	3	f:0.0
+ParticleHairKey.weight	Weight	Weight for cloth simulation	Float	UNSIGNED	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+ParticleHairKey.co	Location (Object Space)	Location of the hair key in object space	Float	TRANSLATION	LENGTH	3	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0
+ParticleHairKey.co_local	Location	Location of the hair key in its local coordinate system, relative to the emitting face	Float	TRANSLATION	LENGTH	3	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0
+ParticleInstanceModifier.object	Object	Object that has the particle system	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ParticleInstanceModifier.particle_system_index	Particle System Number		Int	NONE	NONE	0	1.0	32767.0	1.0	32767.0	1.0	0	i:1
+ParticleInstanceModifier.particle_system	Particle System		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ParticleInstanceModifier.axis	Axis	Pole axis for rotation	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:Z
+ParticleInstanceModifier.space	Space	Space to use for copying mesh data	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:WORLD
+ParticleInstanceModifier.use_normal	Regular	Create instances from normal particles	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+ParticleInstanceModifier.use_children	Children	Create instances from child particles	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleInstanceModifier.use_path	Path	Create instances along particle paths	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleInstanceModifier.show_unborn	Unborn	Show instances when particles are unborn	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+ParticleInstanceModifier.show_alive	Alive	Show instances when particles are alive	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+ParticleInstanceModifier.show_dead	Dead	Show instances when particles are dead	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+ParticleInstanceModifier.use_preserve_shape	Keep Shape	Don't stretch the object	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleInstanceModifier.use_size	Size	Use particle size to scale the instances	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleInstanceModifier.position	Position	Position along path	Float	NONE	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:1.0
+ParticleInstanceModifier.random_position	Random Position	Randomize position along path	Float	NONE	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+ParticleInstanceModifier.rotation	Rotation	Rotation around path	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+ParticleInstanceModifier.random_rotation	Random Rotation	Randomize rotation around path	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+ParticleInstanceModifier.particle_amount	Particle Amount	Amount of particles to use for instancing	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:1.0
+ParticleInstanceModifier.particle_offset	Particle Offset	Relative offset of particles to use for instancing, to avoid overlap of multiple instances	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+ParticleInstanceModifier.index_layer_name	Index Layer Name	Custom data layer name for the index	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+ParticleInstanceModifier.value_layer_name	Value Layer Name	Custom data layer name for the randomized value	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+ParticleKey.location	Location	Key location	Float	TRANSLATION	LENGTH	3	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0
+ParticleKey.velocity	Velocity	Key velocity	Float	VELOCITY	VELOCITY	3	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0
+ParticleKey.rotation	Rotation	Key rotation quaternion	Float	QUATERNION	NONE	4	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0,0.0
+ParticleKey.angular_velocity	Angular Velocity	Key angular velocity	Float	VELOCITY	VELOCITY	3	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0
+ParticleKey.time	Time	Time of key over the simulation	Float	UNSIGNED	NONE	0	0.0	3.402823466385289e38	0.0	10000.0	10.0	3	f:0.0
+ParticleSettings.texture_slots	Textures	Texture slots defining the mapping and influence of textures	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ParticleSettings.active_texture	Active Texture	Active texture slot being displayed	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ParticleSettings.active_texture_index	Active Texture Index	Index of active texture slot	Int	UNSIGNED	NONE	0	0.0	17.0	0.0	17.0	1.0	0	i:0
+ParticleSettings.is_fluid	Fluid	Particles were created by a fluid simulation	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.use_react_start_end	Start/End	Give birth to unreacted particles eventually	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.use_react_multiple	Multi React	React multiple times	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.use_regrow_hair	Regrow	Regrow hair for each frame	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.show_unborn	Unborn	Show particles before they are emitted	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.use_dead	Died	Show particles after they have died	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.use_emit_random	Random	Emit in random order of elements	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+ParticleSettings.use_even_distribution	Even Distribution	Use even distribution from faces based on face areas or edge lengths	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+ParticleSettings.use_die_on_collision	Die on Hit	Particles die when they collide with a deflector object	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.use_size_deflect	Size Deflect	Use particle's size in deflection	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.use_rotations	Rotations	Calculate particle rotations	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.use_dynamic_rotation	Dynamic	Particle rotations are affected by collisions and effectors	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.use_multiply_size_mass	Mass from Size	Multiply mass by particle size	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.use_advanced_hair	Advanced	Use full physics calculations for growing hair	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.lock_boids_to_surface	Boids 2D	Constrain boids to a surface	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.use_hair_bspline	B-Spline	Interpolate hair using B-Splines	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.invert_grid	Invert Grid	Invert what is considered object and what is not	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.hexagonal_grid	Hexagonal Grid	Create the grid in a hexagonal pattern	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.apply_effector_to_children	Affect Children	Apply effectors to children	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.create_long_hair_children	Long Hair	Calculate children that suit long hair well	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.apply_guide_to_children	apply_guide_to_children		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.use_self_effect	Self Effect	Particle effectors affect themselves	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.type	Type	Particle type	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:EMITTER
+ParticleSettings.emit_from	Emit From	Where to emit particles from	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:FACE
+ParticleSettings.distribution	Distribution	How to distribute particles on selected element	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:JIT
+ParticleSettings.physics_type	Physics Type	Particle physics type	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:BOIDS
+ParticleSettings.rotation_mode	Orientation Axis	Particle orientation axis (does not affect Explode modifier's results)	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:VEL
+ParticleSettings.angular_velocity_mode	Angular Velocity Axis	What axis is used to change particle rotation with time	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:VELOCITY
+ParticleSettings.react_event	React On	The event of target particles to react on	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:DEATH
+ParticleSettings.show_guide_hairs	Guide Hairs	Show guide hairs	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.show_hair_grid	Guide Hairs	Show hair simulation grid	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.show_velocity	Velocity	Show particle velocity	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.show_size	Size	Show particle size	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.show_health	Health	Display boid health	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.use_absolute_path_time	Absolute Path Time	Path timing is in absolute frames	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.use_parent_particles	Parents	Render parent particles	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.show_number	Number	Show particle number	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.use_collection_pick_random	Pick Random	Pick objects from collection randomly	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.use_collection_count	Use Count	Use object multiple times in the same collection	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.use_global_instance	Global	Use object's global coordinates for duplication	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.use_rotation_instance	Rotation	Use object's rotation for duplication (global x-axis is aligned particle rotation axis)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.use_scale_instance	Scale	Use object's scale for duplication	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+ParticleSettings.use_render_adaptive	Adaptive Render	Display steps of the particle path	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.use_velocity_length	Speed	Multiply line length by particle speed	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.use_whole_collection	Whole Collection	Use whole collection at once	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.use_strand_primitive	Strand Render	Use the strand primitive for rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.display_method	Particle Display	How particles are displayed in viewport	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:RENDER
+ParticleSettings.render_type	Particle Rendering	How particles are rendered	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:HALO
+ParticleSettings.display_color	Display Color	Display additional particle data as a color	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:MATERIAL
+ParticleSettings.display_size	Display Size	Size of particles on viewport	Float	DISTANCE	LENGTH	0	0.0	1000.0	0.0	100.0	1.0	2	f:0.1
+ParticleSettings.child_type	Children From	Create child particles	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NONE
+ParticleSettings.display_step	Steps	How many steps paths are displayed with (power of 2)	Int	NONE	NONE	0	0.0	10.0	0.0	7.0	1.0	0	i:2
+ParticleSettings.render_step	Render	How many steps paths are rendered with (power of 2)	Int	NONE	NONE	0	0.0	20.0	0.0	9.0	1.0	0	i:3
+ParticleSettings.hair_step	Segments	Number of hair segments	Int	NONE	NONE	0	2.0	32767.0	2.0	50.0	1.0	0	i:5
+ParticleSettings.bending_random	Random Bending Stiffness	Random stiffness of hairs	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+ParticleSettings.keys_step	Keys Step		Int	NONE	NONE	0	0.0	32767.0	0.0	32767.0	1.0	0	i:5
+ParticleSettings.adaptive_angle	Degrees	How many degrees path has to curve to make another render segment	Int	NONE	NONE	0	0.0	45.0	0.0	45.0	1.0	0	i:5
+ParticleSettings.adaptive_pixel	Pixel	How many pixels path has to cover to make another render segment	Int	NONE	NONE	0	0.0	50.0	0.0	50.0	1.0	0	i:3
+ParticleSettings.display_percentage	Display	Percentage of particles to display in 3D view	Int	PERCENTAGE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:100
+ParticleSettings.material	Material Index	Index of material slot used for rendering particles	Int	NONE	NONE	0	1.0	32767.0	1.0	32767.0	1.0	0	i:1
+ParticleSettings.material_slot	Material Slot	Material slot used for rendering particles	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:Default Material
+ParticleSettings.integrator	Integration	Algorithm used to calculate physics, from the fastest to the most stable and accurate: Midpoint, Euler, Verlet, RK4	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:MIDPOINT
+ParticleSettings.kink	Kink	Type of periodic offset on the path	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NO
+ParticleSettings.kink_axis	Axis	Which axis to use for offset	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:Z
+ParticleSettings.color_maximum	Color Maximum	Maximum length of the particle color vector	Float	NONE	NONE	0	0.01	100.0	0.01	100.0	10.0	3	f:1.0
+ParticleSettings.frame_start	Start	Frame number to start emitting particles	Float	TIME	TIME	0	-1048574.0	1048574.0	-1048574.0	1048574.0	10.0	3	f:1.0
+ParticleSettings.frame_end	End	Frame number to stop emitting particles	Float	TIME	TIME	0	-1048574.0	1048574.0	-1048574.0	1048574.0	10.0	3	f:200.0
+ParticleSettings.lifetime	Lifetime	Life span of the particles	Float	TIME	TIME	0	1.0	1048574.0	1.0	1048574.0	10.0	3	f:50.0
+ParticleSettings.lifetime_random	Random	Give the particle life a random variation	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+ParticleSettings.time_tweak	Tweak	A multiplier for physics timestep (1.0 means one frame = 1/25 seconds)	Float	NONE	NONE	0	0.0	100.0	0.0	10.0	1.0	3	f:1.0
+ParticleSettings.timestep	Timestep	The simulation timestep per frame (seconds per frame)	Float	NONE	NONE	0	0.0001	100.0	0.01	10.0	1.0	3	f:0.04
+ParticleSettings.use_adaptive_subframes	Automatic Subframes	Automatically set the number of subframes	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.subframes	Subframes	Subframes to simulate for improved stability and finer granularity simulations (dt = timestep / (subframes + 1))	Int	NONE	NONE	0	0.0	1000.0	0.0	1000.0	1.0	0	i:0
+ParticleSettings.courant_target	Adaptive Subframe Threshold	The relative distance a particle can move before requiring more subframes (target Courant number), 0.01 to 0.3 is the recommended range	Float	NONE	NONE	0	0.0001	10.0	0.0001	10.0	10.0	3	f:0.2
+ParticleSettings.jitter_factor	Amount	Amount of jitter applied to the sampling	Float	NONE	NONE	0	0.0	2.0	0.0	2.0	10.0	3	f:1.0
+ParticleSettings.effect_hair	Stiffness	Hair stiffness for effectors	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+ParticleSettings.count	Number	Total number of particles	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	1000000.0	1.0	0	i:1000
+ParticleSettings.userjit	Particles/Face	Emission locations per face (0 = automatic)	Int	UNSIGNED	NONE	0	0.0	1000.0	0.0	1000.0	1.0	0	i:0
+ParticleSettings.grid_resolution	Resolution	The resolution of the particle grid	Int	UNSIGNED	NONE	0	1.0	250.0	1.0	50.0	1.0	0	i:10
+ParticleSettings.grid_random	Grid Randomness	Add random offset to the grid locations	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+ParticleSettings.effector_amount	Effector Number	How many particles are effectors (0 is all particles)	Int	UNSIGNED	NONE	0	0.0	10000.0	0.0	100.0	1.0	0	i:0
+ParticleSettings.normal_factor	Normal	Let the surface normal give the particle a starting velocity	Float	VELOCITY	VELOCITY	0	-1000.0	1000.0	0.0	100.0	1.0	3	f:1.0
+ParticleSettings.object_factor	Object Velocity	Let the object give the particle a starting velocity	Float	NONE	NONE	0	-200.0	200.0	-1.0	1.0	0.1	3	f:0.0
+ParticleSettings.factor_random	Random	Give the starting velocity a random variation	Float	NONE	NONE	0	0.0	200.0	0.0	100.0	1.0	3	f:0.0
+ParticleSettings.particle_factor	Particle	Let the target particle give the particle a starting velocity	Float	NONE	NONE	0	-200.0	200.0	-1.0	1.0	0.1	3	f:0.0
+ParticleSettings.tangent_factor	Tangent	Let the surface tangent give the particle a starting velocity	Float	VELOCITY	VELOCITY	0	-1000.0	1000.0	-100.0	100.0	1.0	2	f:0.0
+ParticleSettings.tangent_phase	Rotation	Rotate the surface tangent	Float	NONE	NONE	0	-1.0	1.0	-1.0	1.0	10.0	3	f:0.0
+ParticleSettings.reactor_factor	Reactor	Let the vector away from the target particle's location give the particle a starting velocity	Float	NONE	NONE	0	-10.0	10.0	-10.0	10.0	10.0	3	f:0.0
+ParticleSettings.object_align_factor	Object Aligned	Let the emitter object orientation give the particle a starting velocity	Float	VELOCITY	VELOCITY	3	-200.0	200.0	-100.0	100.0	1.0	3	fs:0.0,0.0,0.0
+ParticleSettings.angular_velocity_factor	Angular Velocity	Angular velocity amount (in radians per second)	Float	NONE	NONE	0	-200.0	200.0	-100.0	100.0	10.0	3	f:0.0
+ParticleSettings.phase_factor	Phase	Rotation around the chosen orientation axis	Float	NONE	NONE	0	-1.0	1.0	-1.0	1.0	10.0	3	f:0.0
+ParticleSettings.rotation_factor_random	Random Orientation	Randomize particle orientation	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+ParticleSettings.phase_factor_random	Random Phase	Randomize rotation around the chosen orientation axis	Float	FACTOR	NONE	0	0.0	2.0	0.0	2.0	10.0	3	f:0.0
+ParticleSettings.hair_length	Hair Length	Length of the hair	Float	DISTANCE	LENGTH	0	0.0	1000.0	0.0	10.0	1.0	3	f:4.0
+ParticleSettings.mass	Mass	Mass of the particles	Float	MASS	MASS	0	1e-8	100000.0	0.01	100.0	1.0	4	f:1.0
+ParticleSettings.particle_size	Size	The size of the particles	Float	NONE	NONE	0	0.001	100000.0	0.01	100.0	1.0	3	f:0.05
+ParticleSettings.size_random	Random Size	Give the particle size a random variation	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+ParticleSettings.collision_collection	Collision Collection	Limit colliders to this collection	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ParticleSettings.drag_factor	Drag	Amount of air drag	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+ParticleSettings.brownian_factor	Brownian	Amount of random, erratic particle movement	Float	NONE	NONE	0	0.0	200.0	0.0	20.0	1.0	3	f:0.0
+ParticleSettings.damping	Damp	Amount of damping	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+ParticleSettings.length_random	Random Length	Give path length a random variation	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+ParticleSettings.child_percent	Children Per Parent	Number of children per parent	Int	NONE	NONE	0	0.0	100000.0	0.0	1000.0	1.0	0	i:10
+ParticleSettings.rendered_child_count	Rendered Children	Number of children per parent for rendering	Int	NONE	NONE	0	0.0	100000.0	0.0	10000.0	1.0	0	i:100
+ParticleSettings.virtual_parents	Virtual Parents	Relative amount of virtual parents	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+ParticleSettings.child_size	Child Size	A multiplier for the child particle size	Float	NONE	NONE	0	0.001	100000.0	0.01	100.0	0.1	3	f:1.0
+ParticleSettings.child_size_random	Random Child Size	Random variation to the size of the child particles	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+ParticleSettings.child_radius	Child Radius	Radius of children around parent	Float	DISTANCE	LENGTH	0	0.0	100000.0	0.0	10.0	0.1	3	f:0.2
+ParticleSettings.child_roundness	Child Roundness	Roundness of children around parent	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+ParticleSettings.clump_factor	Clump	Amount of clumping	Float	NONE	NONE	0	-1.0	1.0	-1.0	1.0	10.0	3	f:0.0
+ParticleSettings.clump_shape	Shape	Shape of clumping	Float	NONE	NONE	0	-0.999	0.999	-0.999	0.999	10.0	3	f:0.0
+ParticleSettings.use_clump_curve	Use Clump Curve	Use a curve to define clump tapering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.clump_curve	Clump Curve	Curve defining clump tapering	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ParticleSettings.use_clump_noise	Use Clump Noise	Create random clumps around the parent	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.clump_noise_size	Clump Noise Size	Size of clump noise	Float	NONE	NONE	0	1e-5	100000.0	0.01	10.0	0.1	3	f:1.0
+ParticleSettings.kink_amplitude	Amplitude	The amplitude of the offset	Float	DISTANCE	LENGTH	0	-100000.0	100000.0	-10.0	10.0	0.1	3	f:0.2
+ParticleSettings.kink_amplitude_clump	Amplitude Clump	How much clump affects kink amplitude	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:1.0
+ParticleSettings.kink_amplitude_random	Amplitude Random	Random variation of the amplitude	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+ParticleSettings.kink_frequency	Frequency	The frequency of the offset (1/total length)	Float	NONE	NONE	0	-100000.0	100000.0	-10.0	10.0	0.1	3	f:2.0
+ParticleSettings.kink_shape	Shape	Adjust the offset to the beginning/end	Float	NONE	NONE	0	-0.999	0.999	-0.999	0.999	10.0	3	f:0.0
+ParticleSettings.kink_flat	Flatness	How flat the hairs are	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+ParticleSettings.kink_extra_steps	Extra Steps	Extra steps for resolution of special kink features	Int	NONE	NONE	0	1.0	2147483647.0	1.0	100.0	1.0	0	i:4
+ParticleSettings.kink_axis_random	Axis Random	Random variation of the orientation	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+ParticleSettings.roughness_1	Roughness 1	Amount of location dependent roughness	Float	NONE	NONE	0	0.0	100000.0	0.0	10.0	0.1	3	f:0.0
+ParticleSettings.roughness_1_size	Size 1	Size of location dependent roughness	Float	NONE	NONE	0	0.01	100000.0	0.01	10.0	0.1	3	f:1.0
+ParticleSettings.roughness_2	Roughness 2	Amount of random roughness	Float	NONE	NONE	0	0.0	100000.0	0.0	10.0	0.1	3	f:0.0
+ParticleSettings.roughness_2_size	Size 2	Size of random roughness	Float	NONE	NONE	0	0.01	100000.0	0.01	10.0	0.1	3	f:1.0
+ParticleSettings.roughness_2_threshold	Threshold	Amount of particles left untouched by random roughness	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+ParticleSettings.roughness_endpoint	Roughness Endpoint	Amount of endpoint roughness	Float	NONE	NONE	0	0.0	100000.0	0.0	10.0	0.1	3	f:0.0
+ParticleSettings.roughness_end_shape	Shape	Shape of endpoint roughness	Float	NONE	NONE	0	0.0	10.0	0.0	10.0	10.0	3	f:1.0
+ParticleSettings.use_roughness_curve	Use Roughness Curve	Use a curve to define roughness	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.roughness_curve	Roughness Curve	Curve defining roughness	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ParticleSettings.child_length	Length	Length of child paths	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:1.0
+ParticleSettings.child_length_threshold	Threshold	Amount of particles left untouched by child path length	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+ParticleSettings.child_parting_factor	Parting Factor	Create parting in the children based on parent strands	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+ParticleSettings.child_parting_min	Parting Minimum	Minimum root to tip angle (tip distance/root distance for long hair)	Float	NONE	NONE	0	0.0	180.0	0.0	180.0	10.0	3	f:0.0
+ParticleSettings.child_parting_max	Parting Maximum	Maximum root to tip angle (tip distance/root distance for long hair)	Float	NONE	NONE	0	0.0	180.0	0.0	180.0	10.0	3	f:0.0
+ParticleSettings.branch_threshold	Threshold	Threshold of branching	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+ParticleSettings.line_length_tail	Tail	Length of the line's tail	Float	NONE	NONE	0	0.0	100000.0	0.0	10.0	0.1	3	f:0.5
+ParticleSettings.line_length_head	Head	Length of the line's head	Float	NONE	NONE	0	0.0	100000.0	0.0	10.0	0.1	3	f:0.0
+ParticleSettings.path_start	Path Start	Starting time of path	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+ParticleSettings.path_end	Path End	End time of path	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:1.0
+ParticleSettings.trail_count	Trail Count	Number of trail particles	Int	NONE	NONE	0	1.0	100000.0	1.0	100.0	1.0	0	i:0
+ParticleSettings.keyed_loops	Loop Count	Number of times the keys are looped	Int	NONE	NONE	0	1.0	10000.0	1.0	100.0	1.0	0	i:1
+ParticleSettings.use_modifier_stack	Use Modifier Stack	Emit particles from mesh with modifiers applied (must use same subdivision surface level for viewport and render for correct results)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.instance_collection	Instance Collection	Show objects in this collection in place of particles	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ParticleSettings.instance_weights	Instance Collection Weights	Weights for all of the objects in the instance collection	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ParticleSettings.active_instanceweight	Active Instance Object		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ParticleSettings.active_instanceweight_index	Active Instance Object Index		Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+ParticleSettings.instance_object	Instance Object	Show this object in place of particles	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ParticleSettings.boids	Boid Settings		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ParticleSettings.fluid	SPH Fluid Settings		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ParticleSettings.effector_weights	Effector Weights		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ParticleSettings.animation_data	Animation Data	Animation data for this data-block	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ParticleSettings.force_field_1	Force Field 1		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ParticleSettings.force_field_2	Force Field 2		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ParticleSettings.twist	Twist	Number of turns around parent along the strand	Float	NONE	NONE	0	-100000.0	100000.0	-10.0	10.0	0.1	3	f:0.0
+ParticleSettings.use_twist_curve	Use Twist Curve	Use a curve to define twist	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettings.twist_curve	Twist Curve	Curve defining twist	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ParticleSettings.use_close_tip	Close Tip	Set tip radius to zero	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+ParticleSettings.shape	Shape	Strand shape parameter	Float	FACTOR	NONE	0	-1.0	1.0	-1.0	1.0	10.0	3	f:0.0
+ParticleSettings.root_radius	Root Diameter	Strand diameter width at the root	Float	DISTANCE	LENGTH	0	0.0	3.402823466385289e38	0.0	10.0	0.1	2	f:1.0
+ParticleSettings.tip_radius	Tip Diameter	Strand diameter width at the tip	Float	DISTANCE	LENGTH	0	0.0	3.402823466385289e38	0.0	10.0	0.1	2	f:0.0
+ParticleSettings.radius_scale	Diameter Scale	Multiplier of diameter properties	Float	NONE	NONE	0	0.0	3.402823466385289e38	0.0	10.0	0.1	2	f:0.01
+ParticleSettingsTextureSlot.texture_coords	Texture Coordinates	Texture coordinates used to map the texture onto the background	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:UV
+ParticleSettingsTextureSlot.object	Object	Object to use for mapping with Object texture coordinates	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ParticleSettingsTextureSlot.uv_layer	UV Map	UV map to use for mapping with UV texture coordinates	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+ParticleSettingsTextureSlot.mapping_x	X Mapping		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:X
+ParticleSettingsTextureSlot.mapping_y	Y Mapping		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:Y
+ParticleSettingsTextureSlot.mapping_z	Z Mapping		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:Z
+ParticleSettingsTextureSlot.mapping	Mapping		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:FLAT
+ParticleSettingsTextureSlot.use_map_time	Emission Time	Affect the emission time of the particles	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+ParticleSettingsTextureSlot.use_map_life	Life Time	Affect the life time of the particles	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettingsTextureSlot.use_map_density	Density	Affect the density of the particles	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettingsTextureSlot.use_map_size	Size	Affect the particle size	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettingsTextureSlot.use_map_velocity	Initial Velocity	Affect the particle initial velocity	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettingsTextureSlot.use_map_field	Force Field	Affect the particle force fields	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettingsTextureSlot.use_map_gravity	Gravity	Affect the particle gravity	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettingsTextureSlot.use_map_damp	Damp	Affect the particle velocity damping	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettingsTextureSlot.use_map_clump	Clump	Affect the child clumping	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettingsTextureSlot.use_map_kink_amp	Kink Amplitude	Affect the child kink amplitude	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettingsTextureSlot.use_map_kink_freq	Kink Frequency	Affect the child kink frequency	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettingsTextureSlot.use_map_rough	Rough	Affect the child rough	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettingsTextureSlot.use_map_length	Length	Affect the child hair length	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettingsTextureSlot.use_map_twist	Twist	Affect the child twist	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSettingsTextureSlot.time_factor	Emission Time Factor	Amount texture affects particle emission time	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	0.0	1.0	10.0	3	f:1.0
+ParticleSettingsTextureSlot.life_factor	Life Time Factor	Amount texture affects particle life time	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	0.0	1.0	10.0	3	f:1.0
+ParticleSettingsTextureSlot.density_factor	Density Factor	Amount texture affects particle density	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	0.0	1.0	10.0	3	f:1.0
+ParticleSettingsTextureSlot.size_factor	Size Factor	Amount texture affects physical particle size	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	0.0	1.0	10.0	3	f:1.0
+ParticleSettingsTextureSlot.velocity_factor	Velocity Factor	Amount texture affects particle initial velocity	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	0.0	1.0	10.0	3	f:1.0
+ParticleSettingsTextureSlot.field_factor	Field Factor	Amount texture affects particle force fields	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	0.0	1.0	10.0	3	f:1.0
+ParticleSettingsTextureSlot.gravity_factor	Gravity Factor	Amount texture affects particle gravity	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	0.0	1.0	10.0	3	f:1.0
+ParticleSettingsTextureSlot.damp_factor	Damp Factor	Amount texture affects particle damping	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	0.0	1.0	10.0	3	f:1.0
+ParticleSettingsTextureSlot.length_factor	Length Factor	Amount texture affects child hair length	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	0.0	1.0	10.0	3	f:1.0
+ParticleSettingsTextureSlot.clump_factor	Clump Factor	Amount texture affects child clump	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	0.0	1.0	10.0	3	f:1.0
+ParticleSettingsTextureSlot.kink_amp_factor	Kink Amplitude Factor	Amount texture affects child kink amplitude	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	0.0	1.0	10.0	3	f:1.0
+ParticleSettingsTextureSlot.kink_freq_factor	Kink Frequency Factor	Amount texture affects child kink frequency	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	0.0	1.0	10.0	3	f:1.0
+ParticleSettingsTextureSlot.rough_factor	Rough Factor	Amount texture affects child roughness	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	0.0	1.0	10.0	3	f:1.0
+ParticleSettingsTextureSlot.twist_factor	Twist Factor	Amount texture affects child twist	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	0.0	1.0	10.0	3	f:1.0
+ParticleSystem.name	Name	Particle system name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:ParticleSystem
+ParticleSystem.settings	Settings	Particle system settings	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ParticleSystem.particles	Particles	Particles generated by the particle system	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ParticleSystem.child_particles	Child Particles	Child particles generated by the particle system	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ParticleSystem.seed	Seed	Offset in the random number table, to get a different randomized result	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+ParticleSystem.child_seed	Child Seed	Offset in the random number table for child particles, to get a different randomized result	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+ParticleSystem.is_global_hair	Global Hair	Hair keys are in global coordinate space	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSystem.use_hair_dynamics	Hair Dynamics	Enable hair dynamics using cloth simulation	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSystem.cloth	Cloth	Cloth dynamics for hair	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ParticleSystem.reactor_target_object	Reactor Target Object	For reactor systems, the object that has the target particle system (empty if same object)	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ParticleSystem.reactor_target_particle_system	Reactor Target Particle System	For reactor systems, index of particle system on the target object	Int	UNSIGNED	NONE	0	1.0	32767.0	1.0	32767.0	1.0	0	i:0
+ParticleSystem.use_keyed_timing	Keyed Timing	Use key times	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSystem.targets	Targets	Target particle systems	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ParticleSystem.active_particle_target	Active Particle Target		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ParticleSystem.active_particle_target_index	Active Particle Target Index		Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+ParticleSystem.vertex_group_density	Vertex Group Density	Vertex group to control density	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+ParticleSystem.invert_vertex_group_density	Vertex Group Density Negate	Negate the effect of the density vertex group	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSystem.vertex_group_velocity	Vertex Group Velocity	Vertex group to control velocity	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+ParticleSystem.invert_vertex_group_velocity	Vertex Group Velocity Negate	Negate the effect of the velocity vertex group	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSystem.vertex_group_length	Vertex Group Length	Vertex group to control length	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+ParticleSystem.invert_vertex_group_length	Vertex Group Length Negate	Negate the effect of the length vertex group	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSystem.vertex_group_clump	Vertex Group Clump	Vertex group to control clump	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+ParticleSystem.invert_vertex_group_clump	Vertex Group Clump Negate	Negate the effect of the clump vertex group	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSystem.vertex_group_kink	Vertex Group Kink	Vertex group to control kink	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+ParticleSystem.invert_vertex_group_kink	Vertex Group Kink Negate	Negate the effect of the kink vertex group	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSystem.vertex_group_roughness_1	Vertex Group Roughness 1	Vertex group to control roughness 1	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+ParticleSystem.invert_vertex_group_roughness_1	Vertex Group Roughness 1 Negate	Negate the effect of the roughness 1 vertex group	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSystem.vertex_group_roughness_2	Vertex Group Roughness 2	Vertex group to control roughness 2	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+ParticleSystem.invert_vertex_group_roughness_2	Vertex Group Roughness 2 Negate	Negate the effect of the roughness 2 vertex group	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSystem.vertex_group_roughness_end	Vertex Group Roughness End	Vertex group to control roughness end	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+ParticleSystem.invert_vertex_group_roughness_end	Vertex Group Roughness End Negate	Negate the effect of the roughness end vertex group	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSystem.vertex_group_size	Vertex Group Size	Vertex group to control size	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+ParticleSystem.invert_vertex_group_size	Vertex Group Size Negate	Negate the effect of the size vertex group	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSystem.vertex_group_tangent	Vertex Group Tangent	Vertex group to control tangent	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+ParticleSystem.invert_vertex_group_tangent	Vertex Group Tangent Negate	Negate the effect of the tangent vertex group	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSystem.vertex_group_rotation	Vertex Group Rotation	Vertex group to control rotation	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+ParticleSystem.invert_vertex_group_rotation	Vertex Group Rotation Negate	Negate the effect of the rotation vertex group	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSystem.vertex_group_field	Vertex Group Field	Vertex group to control field	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+ParticleSystem.invert_vertex_group_field	Vertex Group Field Negate	Negate the effect of the field vertex group	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSystem.vertex_group_twist	Vertex Group Twist	Vertex group to control twist	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+ParticleSystem.invert_vertex_group_twist	Vertex Group Twist Negate	Negate the effect of the twist vertex group	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSystem.point_cache	Point Cache		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ParticleSystem.has_multiple_caches	Multiple Caches	Particle system has multiple point caches	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSystem.parent	Parent	Use this object's coordinate system instead of global coordinate system	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ParticleSystem.is_editable	Editable	Particle system can be edited in particle mode	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSystem.is_edited	Edited	Particle system has been edited in particle mode	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleSystem.dt_frac	Timestep	The current simulation time step size, as a fraction of a frame	Float	NONE	NONE	0	0.00990099	1.0	0.00990099	1.0	10.0	3	f:0.0
+ParticleSystemModifier.particle_system	Particle System	Particle System that this modifier controls	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ParticleSystems.active	Active Particle System	Active particle system being displayed	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ParticleSystems.active_index	Active Particle System Index	Index of active particle system slot	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+ParticleTarget.name	Name	Particle target name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+ParticleTarget.object	Target Object	The object that has the target particle system (empty if same object)	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ParticleTarget.system	Target Particle System	The index of particle system on the target object	Int	UNSIGNED	NONE	0	1.0	2147483647.0	1.0	2147483647.0	1.0	0	i:0
+ParticleTarget.time	Time		Float	TIME	TIME	0	0.0	1048574.0	0.0	1048574.0	10.0	3	f:0.0
+ParticleTarget.duration	Duration		Float	NONE	NONE	0	0.0	1048574.0	0.0	1048574.0	10.0	3	f:0.0
+ParticleTarget.is_valid	Valid	Keyed particles target is valid	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ParticleTarget.alliance	Mode		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NEUTRAL
+PathCompare.path	Path		String	DIR_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+PathCompare.use_glob	Use Wildcard	Enable wildcard globbing	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PitchModifier.mode	Mode	Mode of the pitch shift	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:SEMITONES
+PitchModifier.semitones	Semitones	Number of semitones to shift the pitch.	Int	FACTOR	NONE	0	-12.0	12.0	-12.0	12.0	1.0	0	i:0
+PitchModifier.cents	Cents	A cent is one one-hundredth of a semi-tone.	Int	FACTOR	NONE	0	-100.0	100.0	-100.0	100.0	1.0	0	i:0
+PitchModifier.ratio	Ratio	Factor by which the audio pitch is scaled.	Float	NONE	NONE	0	0.5	2.0	0.5	2.0	0.1	3	f:0.0
+PitchModifier.preserve_formant	Preserve Vocal Formants	Whether to preserve the vocal formants when shifting the pitch.	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PitchModifier.quality	Quality	Quality of the pitch shifting	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:HIGH
+PivotConstraint.head_tail	Head/Tail	Target along length of bone: Head is 0, Tail is 1	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+PivotConstraint.use_bbone_shape	Follow B-Bone	Follow shape of B-Bone segments when calculating Head/Tail position	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PivotConstraint.target	Target	Target Object, defining the position of the pivot when defined	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+PivotConstraint.subtarget	Sub-Target		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+PivotConstraint.use_relative_location	Use Relative Offset	Offset will be an absolute point in space instead of relative to the target	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PivotConstraint.offset	Offset	Offset of pivot from target (when set), or from owner's location (when Fixed Position is off), or the absolute pivot point	Float	TRANSLATION	LENGTH	3	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0
+PivotConstraint.rotation_range	Enabled Rotation Range	Rotation range on which pivoting should occur	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ALWAYS_ACTIVE
+Point.co	Location		Float	TRANSLATION	LENGTH	3	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0
+Point.radius	Radius		Float	DISTANCE	LENGTH	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+Point.index	Index	Index of this point	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+PointCache.frame_start	Start	Frame on which the simulation starts	Int	TIME	TIME	0	-1048574.0	1048574.0	0.0	1048574.0	1.0	0	i:1
+PointCache.frame_end	End	Frame on which the simulation stops	Int	TIME	TIME	0	1.0	1048574.0	1.0	1048574.0	1.0	0	i:250
+PointCache.frame_step	Cache Step	Number of frames between cached frames	Int	NONE	NONE	0	1.0	20.0	1.0	20.0	1.0	0	i:1
+PointCache.index	Cache Index	Index number of cache files	Int	NONE	NONE	0	-1.0	100.0	-1.0	100.0	1.0	0	i:-1
+PointCache.is_baked		The cache is baked	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PointCache.is_baking		The cache is being baked	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PointCache.use_disk_cache	Disk Cache	Save cache files to disk (.melyth file must be saved first)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PointCache.is_outdated	Cache Is Outdated		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PointCache.is_frame_skip		Some frames were skipped while baking/saving that cache	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PointCache.name	Name	Cache name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+PointCache.filepath	File Path	Cache file path	String	DIR_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+PointCache.info	Cache Info	Info on current cache status	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:0 frames in memory (0 B), cache is outdated!
+PointCache.use_external	External	Read cache from an external location	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PointCache.use_library_path	Library Path	Use this file's path for the disk cache when library linked into another file (for local bakes per scene file, disable this option)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PointCache.point_caches	Point Cache List		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+PointCaches.active_index	Active Point Cache Index		Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+PointCloud.points	Points		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+PointCloud.materials	Materials		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+PointCloud.attributes	Attributes	Geometry attributes	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+PointCloud.color_attributes	Color Attributes	Geometry color attributes	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+PointCloud.animation_data	Animation Data	Animation data for this data-block	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+PointLight.use_soft_falloff	Soft Falloff	Apply falloff to avoid sharp edges when the light geometry intersects with other objects	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PointLight.energy	Power	Light energy emitted over the entire area of the light in all directions, in units of radiant power (W)	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	0.0	1000000.0	10.0	3	f:10.0
+PointLight.shadow_buffer_clip_start	Shadow Buffer Clip Start	Shadow map clip start, below which objects will not generate shadows	Float	DISTANCE	LENGTH	0	1e-6	3.402823466385289e38	0.001	3.402823466385289e38	10.0	3	f:0.05
+PointLight.shadow_soft_size	Shadow Soft Size	Light size for ray shadow sampling (Raytraced shadows)	Float	DISTANCE	LENGTH	0	0.0	3.402823466385289e38	0.0	100.0	0.1	3	f:0.0
+PointLight.shadow_filter_radius	Shadow Filter Radius	Blur shadow aliasing using Percentage Closer Filtering	Float	NONE	NONE	0	0.0	3.402823466385289e38	0.0	5.0	1.0	2	f:1.0
+PointLight.shadow_maximum_resolution	Shadows Resolution Limit	Minimum size of a shadow map pixel. Higher values use less memory at the cost of shadow quality.	Float	DISTANCE	LENGTH	0	0.0	3.402823466385289e38	0.0001	0.02	0.05	4	f:0.001
+PointLight.use_shadow_jitter	Shadow Jitter	Enable jittered soft shadows to increase shadow precision (disabled in viewport unless enabled in the render settings). Has a high performance impact.	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PointLight.shadow_jitter_overblur	Shadow Jitter Overblur	Apply shadow tracing to each jittered sample to reduce under-sampling artifacts	Float	PERCENTAGE	NONE	0	0.0	100.0	0.0	20.0	10.0	0	f:10.0
+PointLight.use_absolute_resolution	Absolute Resolution Limit	Limit the resolution at 1 unit from the light origin instead of relative to the shadowed pixel	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Pose.bones	Pose Bones	Individual pose bones for the armature	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Pose.ik_solver	IK Solver	Selection of IK solver for IK chain	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LEGACY
+Pose.ik_param	IK Param	Parameters for IK solver	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Pose.use_mirror_x	X-Axis Mirror	Apply changes to matching bone on opposite side of X-Axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Pose.use_mirror_relative	Relative Mirror	Apply relative transformations in X-mirror mode (not supported with Auto IK)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Pose.use_auto_ik	Auto IK	Add temporary IK constraints while grabbing bones in Pose Mode	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Pose.animation_visualization	Animation Visualization	Animation data for this data-block	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+PoseBone.constraints	Constraints	Constraints that act on this pose channel	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+PoseBone.name	Name		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+PoseBone.motion_path	Motion Path	Motion Path for this element	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+PoseBone.bone	Bone	Bone associated with this PoseBone	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+PoseBone.parent	Parent	Parent of this pose bone	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+PoseBone.child	Child	Child of this pose bone	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+PoseBone.location	Location		Float	TRANSLATION	LENGTH	3	-3.402823466385289e38	3.402823466385289e38	-3.402823466385289e38	3.402823466385289e38	1.0	5	fs:0.0,0.0,0.0
+PoseBone.scale	Scale		Float	XYZ	NONE	3	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:1.0,1.0,1.0
+PoseBone.rotation_quaternion	Quaternion Rotation	Rotation in Quaternions	Float	QUATERNION	NONE	4	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:1.0,0.0,0.0,0.0
+PoseBone.rotation_axis_angle	Axis-Angle Rotation	Angle of Rotation for Axis-Angle rotation representation	Float	AXISANGLE	NONE	4	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,1.0,0.0
+PoseBone.rotation_euler	Euler Rotation	Rotation in Eulers	Float	EULER	ROTATION	3	-3.402823466385289e38	3.402823466385289e38	-3.402823466385289e38	3.402823466385289e38	100.0	5	fs:0.0,0.0,0.0
+PoseBone.rotation_mode	Rotation Mode	The kind of rotation to apply, values from other rotation modes are not used	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:QUATERNION
+PoseBone.bbone_rollin	Roll In	Roll offset for the start of the B-Bone, adjusts twist	Float	ANGLE	ROTATION	0	-3.402823466385289e38	3.402823466385289e38	-6.283185307179586	6.283185307179586	10.0	2	f:0.0
+PoseBone.bbone_rollout	Roll Out	Roll offset for the end of the B-Bone, adjusts twist	Float	ANGLE	ROTATION	0	-3.402823466385289e38	3.402823466385289e38	-6.283185307179586	6.283185307179586	10.0	2	f:0.0
+PoseBone.bbone_curveinx	In X	X-axis handle offset for start of the B-Bone's curve, adjusts curvature	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-3.402823466385289e38	3.402823466385289e38	1.0	5	f:0.0
+PoseBone.bbone_curveinz	In Z	Z-axis handle offset for start of the B-Bone's curve, adjusts curvature	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-3.402823466385289e38	3.402823466385289e38	1.0	5	f:0.0
+PoseBone.bbone_curveoutx	Out X	X-axis handle offset for end of the B-Bone's curve, adjusts curvature	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-3.402823466385289e38	3.402823466385289e38	1.0	5	f:0.0
+PoseBone.bbone_curveoutz	Out Z	Z-axis handle offset for end of the B-Bone's curve, adjusts curvature	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-3.402823466385289e38	3.402823466385289e38	1.0	5	f:0.0
+PoseBone.bbone_easein	Ease In	Length of first Bézier Handle (for B-Bones only)	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-5.0	5.0	1.0	3	f:0.0
+PoseBone.bbone_easeout	Ease Out	Length of second Bézier Handle (for B-Bones only)	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-5.0	5.0	1.0	3	f:0.0
+PoseBone.bbone_scalein	Scale In	Scale factors for the start of the B-Bone, adjusts thickness (for tapering effects)	Float	XYZ	NONE	3	-3.402823466385289e38	3.402823466385289e38	0.0	3.402823466385289e38	1.0	3	fs:1.0,1.0,1.0
+PoseBone.bbone_scaleout	Scale Out	Scale factors for the end of the B-Bone, adjusts thickness (for tapering effects)	Float	XYZ	NONE	3	-3.402823466385289e38	3.402823466385289e38	0.0	3.402823466385289e38	1.0	3	fs:1.0,1.0,1.0
+PoseBone.bbone_custom_handle_start	B-Bone Start Handle	Bone that serves as the start handle for the B-Bone curve	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+PoseBone.bbone_custom_handle_end	B-Bone End Handle	Bone that serves as the end handle for the B-Bone curve	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+PoseBone.matrix_channel	Channel Matrix	4×4 matrix of the bone's location/rotation/scale channels (including animation and drivers) and the effect of bone constraints	Float	MATRIX	NONE	16	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+PoseBone.matrix_basis	Basis Matrix	Alternative access to location/scale/rotation relative to the parent and own rest bone	Float	MATRIX	NONE	16	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+PoseBone.matrix	Pose Matrix	Final 4×4 matrix after constraints and drivers are applied, in the armature object space	Float	MATRIX	NONE	16	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+PoseBone.head	Pose Head Position	Location of head of the channel's bone	Float	TRANSLATION	LENGTH	3	-3.402823466385289e38	3.402823466385289e38	-3.402823466385289e38	3.402823466385289e38	1.0	5	fs:0.0,0.0,0.0
+PoseBone.tail	Pose Tail Position	Location of tail of the channel's bone	Float	TRANSLATION	LENGTH	3	-3.402823466385289e38	3.402823466385289e38	-3.402823466385289e38	3.402823466385289e38	1.0	5	fs:0.0,0.0,0.0
+PoseBone.length	Length	Length of the bone	Float	DISTANCE	LENGTH	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+PoseBone.is_in_ik_chain	Has IK	Is part of an IK chain	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PoseBone.lock_ik_x	IK X Lock	Disallow movement around the X axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PoseBone.lock_ik_y	IK Y Lock	Disallow movement around the Y axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PoseBone.lock_ik_z	IK Z Lock	Disallow movement around the Z axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PoseBone.use_ik_limit_x	IK X Limit	Limit movement around the X axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PoseBone.use_ik_limit_y	IK Y Limit	Limit movement around the Y axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PoseBone.use_ik_limit_z	IK Z Limit	Limit movement around the Z axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PoseBone.use_ik_rotation_control	IK Rotation Control	Apply channel rotation as IK constraint	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PoseBone.use_ik_linear_control	IK Linear Control	Apply channel size as IK constraint if stretching is enabled	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PoseBone.ik_min_x	IK X Minimum	Minimum angles for IK Limit	Float	ANGLE	ROTATION	0	-3.141592653589793	0.0	-3.141592653589793	0.0	10.0	3	f:0.0
+PoseBone.ik_max_x	IK X Maximum	Maximum angles for IK Limit	Float	ANGLE	ROTATION	0	0.0	3.141592653589793	0.0	3.141592653589793	10.0	3	f:0.0
+PoseBone.ik_min_y	IK Y Minimum	Minimum angles for IK Limit	Float	ANGLE	ROTATION	0	-3.141592653589793	0.0	-3.141592653589793	0.0	10.0	3	f:0.0
+PoseBone.ik_max_y	IK Y Maximum	Maximum angles for IK Limit	Float	ANGLE	ROTATION	0	0.0	3.141592653589793	0.0	3.141592653589793	10.0	3	f:0.0
+PoseBone.ik_min_z	IK Z Minimum	Minimum angles for IK Limit	Float	ANGLE	ROTATION	0	-3.141592653589793	0.0	-3.141592653589793	0.0	10.0	3	f:0.0
+PoseBone.ik_max_z	IK Z Maximum	Maximum angles for IK Limit	Float	ANGLE	ROTATION	0	0.0	3.141592653589793	0.0	3.141592653589793	10.0	3	f:0.0
+PoseBone.ik_stiffness_x	IK X Stiffness	IK stiffness around the X axis	Float	NONE	NONE	0	0.0	0.99	0.0	0.99	10.0	3	f:0.0
+PoseBone.ik_stiffness_y	IK Y Stiffness	IK stiffness around the Y axis	Float	NONE	NONE	0	0.0	0.99	0.0	0.99	10.0	3	f:0.0
+PoseBone.ik_stiffness_z	IK Z Stiffness	IK stiffness around the Z axis	Float	NONE	NONE	0	0.0	0.99	0.0	0.99	10.0	3	f:0.0
+PoseBone.ik_stretch	IK Stretch	Allow scaling of the bone for IK	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+PoseBone.ik_rotation_weight	IK Rotation Weight	Weight of rotation constraint for IK	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+PoseBone.ik_linear_weight	IK Lin Weight	Weight of scale constraint for IK	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+PoseBone.custom_shape	Custom Object	Object that defines custom display shape for this bone	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+PoseBone.custom_shape_scale_xyz	Custom Shape Scale	Adjust the size of the custom shape	Float	XYZ	NONE	3	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:1.0,1.0,1.0
+PoseBone.custom_shape_translation	Custom Shape Translation	Adjust the location of the custom shape	Float	XYZ	NONE	3	-3.402823466385289e38	3.402823466385289e38	-3.402823466385289e38	3.402823466385289e38	1.0	5	fs:0.0,0.0,0.0
+PoseBone.custom_shape_rotation_euler	Custom Shape Rotation	Adjust the rotation of the custom shape	Float	EULER	ROTATION	3	-3.402823466385289e38	3.402823466385289e38	-3.402823466385289e38	3.402823466385289e38	100.0	5	fs:0.0,0.0,0.0
+PoseBone.use_transform_at_custom_shape	Affect Gizmo	The location and orientation of the Custom Shape Transform bone will be used for transform gizmos and for other transform operators in the 3D Viewport. When disabled, the 3D Viewport will still use the actual bone transform for these, even when the custom bone shape transform is overridden.	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PoseBone.use_transform_around_custom_shape	Use As Pivot	Transform the bone as if it was a child of the Custom Shape Transform bone. This can be useful when combining shape-key and armature deformations.	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PoseBone.use_custom_shape_bone_size	Scale to Bone Length	Scale the custom object by the bone length	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PoseBone.hide	Hide	Bone is not visible except for Edit Mode	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PoseBone.select	Select	Bone is selected in Pose Mode	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PoseBone.custom_shape_transform	Custom Shape Transform	Bone that defines the display transform of this custom shape	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+PoseBone.custom_shape_wire_width	Wire Width	Adjust the line thickness of custom shapes	Float	NONE	NONE	0	1.0	16.0	1.0	10.0	1.0	2	f:0.0
+PoseBone.color	color		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+PoseBone.lock_location	Lock Location	Lock editing of location when transforming	Boolean	NONE	NONE	3	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	bs:0,0,0
+PoseBone.lock_rotation	Lock Rotation	Lock editing of rotation when transforming	Boolean	NONE	NONE	3	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	bs:0,0,0
+PoseBone.lock_rotation_w	Lock Rotation (4D Angle)	Lock editing of 'angle' component of four-component rotations when transforming	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PoseBone.lock_rotations_4d	Lock Rotations (4D)	Lock editing of four component rotations by components (instead of as Eulers)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PoseBone.lock_scale	Lock Scale	Lock editing of scale when transforming	Boolean	NONE	NONE	3	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	bs:0,0,0
+PoseBoneConstraints.active	Active Constraint	Active PoseChannel constraint	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Preferences.active_section	Active Section	Preferences	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:INTERFACE
+Preferences.app_template	Application Template		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Preferences.themes	Themes		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Preferences.ui_styles	Styles		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Preferences.addons	Add-on		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Preferences.autoexec_paths	Auto-Execution Paths		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Preferences.use_recent_searches	Recent Searches	Sort the recently searched items at the top	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+Preferences.show_hidden_ids	Show Hidden	Show data-blocks with dot-prefixed names in search menus	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Preferences.view	View & Controls	Preferences related to viewing data	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Preferences.edit	Edit Methods	Settings for interacting with Melyth data	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Preferences.inputs	Inputs	Settings for input devices	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Preferences.keymap	Keymap	Shortcut setup for keyboards and other input devices	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Preferences.filepaths	File Paths	Default paths for external files	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Preferences.asset_libraries	Asset Libraries	Setup for custom and builtin asset libraries	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Preferences.extensions	Extensions	Settings for extensions	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Preferences.system	System & OpenGL	Graphics driver and operating system settings	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Preferences.apps	Apps	Preferences that work only for apps	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Preferences.experimental	Experimental	Settings for features that are still early in their development stage	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Preferences.version	Version	Version of Melyth the userpref.blend was saved with	Int	XYZ	NONE	3	0.0	2147483647.0	0.0	2147483647.0	1.0	0	is:0,0,0
+Preferences.studio_lights	Studio Lights		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Preferences.use_preferences_save	Save on Exit	Save preferences on exit when modified (unless factory settings have been loaded)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+Preferences.is_dirty	Dirty	Preferences have changed	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesApps.show_corner_split	Corner Splitting	Split and join editors by dragging from corners	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesApps.show_edge_resize	Edge Resize	Resize editors by dragging from the edges	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesApps.show_regions_visibility_toggle	Regions Visibility Toggle	Header and side bars visibility toggles	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesAssetLibraries.use_online_essentials	Online Essentials	Include remote assets in the Essentials asset library. Downloading requires Online Access to be enabled under System > Network in the Preferences	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesEdit.material_link	Material Link To	Toggle whether the material is linked to object data or the object block	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:OBDATA
+PreferencesEdit.object_align	Align Object To	The default alignment for objects added from a 3D viewport menu	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:WORLD
+PreferencesEdit.use_enter_edit_mode	Enter Edit Mode	Enter edit mode automatically after adding a new object	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesEdit.collection_instance_empty_size	Collection Instance Empty Size	Display size of the empty when new collection instances are created	Float	NONE	NONE	0	0.001	3.402823466385289e38	0.001	3.402823466385289e38	10.0	3	f:1.0
+PreferencesEdit.use_text_edit_auto_close	Auto Close Character Pairs	Automatically close relevant character pairs when typing in the text editor	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesEdit.undo_steps	Undo Steps	Number of undo steps available (smaller values conserve memory)	Int	NONE	NONE	0	0.0	256.0	0.0	256.0	1.0	0	i:32
+PreferencesEdit.undo_memory_limit	Undo Memory Size	Maximum memory usage in megabytes (0 means unlimited)	Int	NONE	NONE	0	0.0	2147483647.0	0.0	2147483647.0	1.0	0	i:0
+PreferencesEdit.use_global_undo	Global Undo	Global undo works by keeping a full copy of the file itself in memory, so takes extra memory	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesEdit.use_auto_keying	Auto Keying Enable	Automatic keyframe insertion for Objects and Bones (default setting used for new Scenes)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesEdit.auto_keying_mode	Auto Keying Mode	Mode of automatic keyframe insertion for Objects and Bones (default setting used for new Scenes)	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ADD_REPLACE_KEYS
+PreferencesEdit.use_keyframe_insert_available	Auto Keyframe Insert Available	Insert Keyframes only for properties that are already animated	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesEdit.use_auto_keying_warning	Show Auto Keying Warning	Show warning indicators when transforming objects and bones if auto keying is enabled	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesEdit.key_insert_channels	Default Key Channels	Which channels to insert keys at when no keying set is active	EnumFlags	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	flags:CUSTOM_PROPS|LOCATION|ROTATION|SCALE
+PreferencesEdit.use_auto_keyframe_insert_needed	Autokey Insert Needed	Auto-Keying will skip inserting keys that don't affect the animation	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesEdit.use_keyframe_insert_needed	Keyframe Insert Needed	When keying manually, skip inserting keys that don't affect the animation	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesEdit.use_visual_keying	Visual Keying	Use Visual keying automatically for constrained objects	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesEdit.use_insertkey_xyz_to_rgb	New F-Curve Colors - XYZ to RGB	Color for newly added transformation F-Curves (Location, Rotation, Scale) and also Color is based on the transform axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesEdit.use_anim_channel_group_colors	Channel Group Colors	Use animation channel group colors. Generally this is used to show bone group colors	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesEdit.fcurve_new_auto_smoothing	New Curve Smoothing Mode	Auto Handle Smoothing mode used for newly added F-Curves	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:CONT_ACCEL
+PreferencesEdit.keyframe_new_interpolation_type	New Interpolation Type	Interpolation mode used for first keyframe on newly added F-Curves (subsequent keyframes take interpolation from preceding keyframe)	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:BEZIER
+PreferencesEdit.keyframe_new_handle_type	New Handles Type	Handle type for handles of new keyframes	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:FREE
+PreferencesEdit.use_negative_frames	Allow Negative Frames	Current frame number can be manually set to a negative value	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesEdit.fcurve_unselected_alpha	Unselected F-Curve Opacity	The opacity of unselected F-Curves against the background of the Graph Editor	Float	FACTOR	NONE	0	0.001	1.0	0.001	1.0	10.0	3	f:0.25
+PreferencesEdit.show_only_selected_curve_keyframes	Only Show Selected F-Curve Keyframes	Only keyframes of selected F-Curves are visible and editable	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesEdit.use_fcurve_high_quality_drawing	F-Curve High Quality Drawing	Draw F-Curves using Anti-Aliasing (disable for better performance)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesEdit.grease_pencil_manhattan_distance	Grease Pencil Manhattan Distance	Pixels moved by mouse per axis when drawing stroke	Int	PIXEL	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:1
+PreferencesEdit.grease_pencil_euclidean_distance	Grease Pencil Euclidean Distance	Distance moved by mouse when drawing stroke to include	Int	PIXEL	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:2
+PreferencesEdit.grease_pencil_eraser_radius	Grease Pencil Eraser Radius	Radius of eraser 'brush'	Int	PIXEL	NONE	0	1.0	500.0	1.0	500.0	1.0	0	i:25
+PreferencesEdit.grease_pencil_default_color	Annotation Default Color	Color of new annotation layers	Float	COLOR_GAMMA	NONE	4	0.0	3.402823466385289e38	0.0	1.0	10.0	3	fs:0.38,0.61,0.78,0.9
+PreferencesEdit.sculpt_paint_overlay_color	Sculpt/Paint Overlay Color	Color of texture overlay	Float	COLOR_GAMMA	NONE	3	0.0	3.402823466385289e38	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
+PreferencesEdit.connect_strips_by_default	Connect Movie Strips by Default	Connect newly added movie strips by default if they have multiple channels	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesEdit.use_duplicate_mesh	Duplicate Mesh	Causes mesh data to be duplicated with the object	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesEdit.use_duplicate_surface	Duplicate Surface	Causes surface data to be duplicated with the object	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesEdit.use_duplicate_curve	Duplicate Curve	Causes curve data to be duplicated with the object	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesEdit.use_duplicate_lattice	Duplicate Lattice	Causes lattice data to be duplicated with the object	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesEdit.use_duplicate_text	Duplicate Text	Causes text data to be duplicated with the object	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesEdit.use_duplicate_metaball	Duplicate Metaball	Causes metaball data to be duplicated with the object	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesEdit.use_duplicate_armature	Duplicate Armature	Causes armature data to be duplicated with the object	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesEdit.use_duplicate_camera	Duplicate Camera	Causes camera data to be duplicated with the object	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesEdit.use_duplicate_speaker	Duplicate Speaker	Causes speaker data to be duplicated with the object	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesEdit.use_duplicate_light	Duplicate Light	Causes light data to be duplicated with the object	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesEdit.use_duplicate_material	Duplicate Material	Causes material data to be duplicated with the object	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesEdit.use_duplicate_action	Duplicate Action	Causes actions to be duplicated with the data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesEdit.use_duplicate_particle	Duplicate Particle	Causes particle systems to be duplicated with the object	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesEdit.use_duplicate_lightprobe	Duplicate Light Probe	Causes light probe data to be duplicated with the object	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesEdit.use_duplicate_grease_pencil	Duplicate Grease Pencil	Causes Grease Pencil data to be duplicated with the object	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesEdit.use_duplicate_curves	Duplicate Curves	Causes curves data to be duplicated with the object	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesEdit.use_duplicate_pointcloud	Duplicate Point Cloud	Causes point cloud data to be duplicated with the object	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesEdit.use_duplicate_volume	Duplicate Volume	Causes volume data to be duplicated with the object	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesEdit.use_duplicate_node_tree	Duplicate Node Tree	Make copies of node groups when duplicating nodes in the node editor	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesEdit.node_use_insert_offset	Auto-offset	Automatically offset the following or previous nodes in a chain when inserting a new node	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesEdit.node_margin	Auto-offset Margin	Minimum distance between nodes for Auto-offsetting nodes	Int	PIXEL	NONE	0	0.0	255.0	0.0	255.0	1.0	0	i:40
+PreferencesEdit.node_preview_resolution	Node Preview Resolution	Resolution used for Shader node previews (should be changed for performance convenience)	Int	PIXEL	NONE	0	50.0	250.0	50.0	250.0	1.0	0	i:120
+PreferencesEdit.use_cursor_lock_adjust	Cursor Lock Adjust	Place the cursor without 'jumping' to the new location (when lock-to-cursor is used)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesEdit.use_mouse_depth_cursor	Cursor Surface Project	Use the surface depth for cursor placement	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesExperimental.use_undo_legacy	Undo Legacy	Use legacy undo (slower than the new default one, but may be more stable in some cases)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesExperimental.override_auto_resync	No Override Auto Resync	Disable library overrides automatic resync detection and process on file load (can be useful to help fixing broken files). Also see the "--disable-liboverride-auto-resync" command line option	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesExperimental.use_new_curves_tools	New Curves Tools	Enable additional features for the new curves data block	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesExperimental.use_cycles_debug	Cycles Debug	Enable Cycles debugging options for developers	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesExperimental.use_eevee_debug	EEVEE Debug	Enable EEVEE debugging options for developers	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesExperimental.use_sculpt_texture_paint	Sculpt Texture Paint	Use texture painting in Sculpt Mode	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesExperimental.use_extended_asset_browser	Extended Asset Browser	Enable Asset Browser editor and operators to manage regular data-blocks as assets, not just poses	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesExperimental.show_asset_debug_info	Asset Debug Info	Enable some extra fields in the Asset Browser to aid in debugging	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesExperimental.use_asset_indexing	No Asset Indexing	Disable the asset indexer, to force every asset library refresh to completely reread assets from disk	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesExperimental.use_viewport_debug	Viewport Debug	Enable viewport debugging options for developers in the overlays pop-over	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesExperimental.write_legacy_blend_file_format	Write Legacy Melyth File Format	Use file format used before Melyth 5.0. This format is more limited but it may have better compatibility with tools that don't support the new format yet	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesExperimental.no_data_block_packing	No Data-Block Packing	Fall-back to appending instead of packing data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesExperimental.use_all_linked_data_direct	All Linked Data Direct	Forces all linked data to be considered as directly linked. Workaround for current issues/limitations in BAT (Melyth studio pipeline tool)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesExperimental.use_shader_node_previews	Shader Node Previews	Enables previews in the shader node editor	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesExperimental.use_remote_asset_libraries	Remote Asset Libraries	Enable asset libraries served over HTTP/HTTPS	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesExperimental.use_collection_importer	Collection Import	Enables a file importer to be configured on a Collection	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesExperimental.use_extensions_debug	Extensions Debug	Extra debugging information & developer support utilities for extensions	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesExperimental.use_recompute_usercount_on_save_debug	Recompute ID User Count On Save	Recompute all ID user-counts before saving to a blend-file. Allows to work around invalid user-count handling in code that may lead to loss of data due to wrongly detected unused data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesExperimental.use_paint_debug	Paint Debug	Enable paint & sculpt debugging options for developers	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesExtensions.use_online_access_handled	Online Access	The user has been shown the "Online Access" prompt and made a choice	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesExtensions.repos	Extension Repositories		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+PreferencesExtensions.active_repo	Active Extension Repository	Index of the extensions repository being edited in the Preferences UI	Int	NONE	NONE	0	-32768.0	32767.0	-32768.0	32767.0	1.0	0	i:0
+PreferencesFilePaths.show_hidden_files_datablocks	Show Hidden Files/Data-Blocks	Show files and data-blocks that are normally hidden	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesFilePaths.use_filter_files	Filter Files	Enable filtering of files in the File Browser	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesFilePaths.show_recent_locations	Show Recent Locations	Show Recent locations list in the File Browser	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesFilePaths.show_system_bookmarks	Show System Locations	Show System locations list in the File Browser	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesFilePaths.use_relative_paths	Relative Paths	Default relative path option for the file selector, when no path is defined yet	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesFilePaths.use_file_compression	Compress File	Enable file compression when saving .melyth files	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesFilePaths.use_load_ui	Load UI	Load user interface setup when loading .melyth files	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesFilePaths.use_scripts_auto_execute	Auto Run Python Scripts	Allow any .melyth file to run scripts automatically (unsafe with .melyth files from an untrusted source)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesFilePaths.use_tabs_as_spaces	Tabs as Spaces	Automatically convert all new tabs into spaces for new and loaded text files	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesFilePaths.use_extension_online_access_handled	Online Access	The user has been shown the "Online Access" prompt and made a choice	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesFilePaths.font_directory	Fonts Directory	The default directory to search for loading fonts	String	DIR_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t://
+PreferencesFilePaths.texture_directory	Textures Directory	The default directory to search for textures	String	DIR_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t://
+PreferencesFilePaths.render_output_directory	Render Output Directory	The default directory for rendering output, for new scenes	String	DIR_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t://
+PreferencesFilePaths.script_directories	Python Scripts Directory		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+PreferencesFilePaths.i18n_branches_directory	Translation Branches Directory	The path to the '/branches' directory of your local svn-translation copy, to allow translating from the UI	String	DIR_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+PreferencesFilePaths.sound_directory	Sounds Directory	The default directory to search for sounds	String	DIR_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t://
+PreferencesFilePaths.temporary_directory	Temporary Directory	The directory for storing temporary save files. The path must reference an existing directory or it will be ignored	String	DIR_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+PreferencesFilePaths.render_cache_directory	Render Cache Path	Where to cache raw render results	String	DIR_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+PreferencesFilePaths.texture_cache_directory	Texture Cache Path	The directory for storing tx files generated from image files, for more efficient rendering. Paths may be absolute, or relative to the image file. Leave blank to store tx files in the same directory as image files	String	DIR_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+PreferencesFilePaths.image_editor	Image Editor	Path to an image editor	String	FILE_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+PreferencesFilePaths.text_editor	Text Editor	Command to launch the text editor, either a full path or a command in $PATH.\nUse the internal editor when left blank	String	FILE_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+PreferencesFilePaths.text_editor_args	Text Editor Args	Defines the specific format of the arguments with which the text editor opens files. The supported expansions are as follows:\n\n$filepath The absolute path of the file.\n$line The line to open at (Optional).\n$column The column to open from the beginning of the line (Optional).\n$line0 & column0 start at zero.\nExample: -f $filepath -l $line -c $column	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+PreferencesFilePaths.animation_player	Animation Player	Path to a custom animation/frame sequence player	String	FILE_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+PreferencesFilePaths.animation_player_preset	Animation Player Preset	Preset configs for external animation players	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:INTERNAL
+PreferencesFilePaths.save_version	Save Versions	The number of old versions to maintain in the current directory, when manually saving	Int	NONE	NONE	0	0.0	32.0	0.0	32.0	1.0	0	i:1
+PreferencesFilePaths.use_auto_save_temporary_files	Auto Save Temporary Files	Automatic saving of temporary files in temp directory, uses process ID.\nWarning: Sculpt and edit mode data won't be saved	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesFilePaths.save_modified_images	Save Modified Images	How modified images should be handled when saving the .melyth file	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ASK
+PreferencesFilePaths.auto_save_time	Auto Save Time	The time (in minutes) to wait between automatic temporary saves	Int	NONE	NONE	0	1.0	60.0	1.0	60.0	1.0	0	i:2
+PreferencesFilePaths.recent_files	Recent Files	Maximum number of recently opened files to remember	Int	NONE	NONE	0	0.0	1000.0	0.0	1000.0	1.0	0	i:200
+PreferencesFilePaths.file_preview_type	File Preview Type	What type of blend preview to create	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:AUTO
+PreferencesFilePaths.asset_libraries	Asset Libraries		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+PreferencesFilePaths.active_asset_library	Active Asset Library	Index of the asset library being edited in the Preferences UI	Int	NONE	NONE	0	-32768.0	32767.0	-32768.0	32767.0	1.0	0	i:0
+PreferencesInput.view_zoom_method	Zoom Style	Which style to use for viewport scaling	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:DOLLY
+PreferencesInput.view_zoom_axis	Zoom Axis	Axis of mouse movement to zoom in or out on	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:VERTICAL
+PreferencesInput.use_multitouch_gestures	Multi-touch Gestures	Use multi-touch gestures for navigation with touchpad, instead of scroll wheel emulation	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesInput.invert_mouse_zoom	Invert Zoom Direction	Invert the axis of mouse movement for zooming	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesInput.use_mouse_depth_navigate	Auto Depth	Use the depth under the mouse to improve view pan/rotate/zoom functionality	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesInput.use_zoom_to_mouse	Zoom to Mouse Position	Zoom in towards the mouse pointer's position in the 3D view, rather than the 2D window center	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesInput.use_auto_perspective	Auto Perspective	Automatically switch between orthographic and perspective when changing from top/front/side views	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesInput.use_rotate_around_active	Orbit Around Selection	Use the selection (or the last stroke center in Paint modes) as the pivot point for orbiting	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesInput.view_rotate_method	Orbit Method	Orbit method in the viewport	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:TURNTABLE
+PreferencesInput.use_mouse_continuous	Continuous Grab	Let the mouse wrap around the view boundaries so mouse movements are not limited by the screen size (used by transform, dragging of UI controls, etc.)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesInput.use_drag_immediately	Release Confirms	Moving things with a mouse drag confirms when releasing the button	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesInput.use_numeric_input_advanced	Default to Advanced Numeric Input	When entering numbers while transforming, default to advanced mode for full math expression evaluation	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesInput.navigation_mode	View Navigation	Which method to use for viewport navigation	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:WALK
+PreferencesInput.walk_navigation	Walk Navigation	Settings for walk navigation mode	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+PreferencesInput.view_rotate_sensitivity_turntable	Orbit Sensitivity	Rotation amount per pixel to control how fast the viewport orbits	Float	ANGLE	ROTATION	0	1.74533e-5	0.2617994	1.74533e-5	0.2617994	1.0	2	f:0.006981317
+PreferencesInput.view_rotate_sensitivity_trackball	Orbit Sensitivity	Scale trackball orbit sensitivity	Float	FACTOR	NONE	0	0.1	10.0	0.1	2.0	0.01	2	f:1.0
+PreferencesInput.drag_threshold_mouse	Mouse Drag Threshold	Number of pixels to drag before a drag event is triggered for mouse/trackpad input (otherwise click events are detected)	Int	PIXEL	NONE	0	1.0	255.0	1.0	255.0	1.0	0	i:3
+PreferencesInput.drag_threshold_tablet	Tablet Drag Threshold	Number of pixels to drag before a drag event is triggered for tablet input (otherwise click events are detected)	Int	PIXEL	NONE	0	1.0	255.0	1.0	255.0	1.0	0	i:10
+PreferencesInput.drag_threshold	Drag Threshold	Number of pixels to drag before a drag event is triggered for keyboard and other non mouse/tablet input (otherwise click events are detected)	Int	PIXEL	NONE	0	1.0	255.0	1.0	255.0	1.0	0	i:30
+PreferencesInput.move_threshold	Motion Threshold	Number of pixels to before the cursor is considered to have moved (used for cycling selected items on successive clicks)	Int	PIXEL	NONE	0	0.0	255.0	0.0	10.0	1.0	0	i:2
+PreferencesInput.pressure_threshold_max	Max Threshold	Raw input pressure value that is interpreted as 100% by Melyth	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	0.01	3	f:1.0
+PreferencesInput.pressure_softness	Softness	Adjusts softness of the low pressure response onset using a gamma curve	Float	FACTOR	NONE	0	-3.402823466385289e38	3.402823466385289e38	-1.0	1.0	0.1	2	f:0.0
+PreferencesInput.tablet_api	Tablet API	Select the tablet API to use for pressure sensitivity (may require restarting Melyth for changes to take effect)	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:AUTOMATIC
+PreferencesInput.show_tablet_debug_values	Show Tablet Debug Values	Show pressure values when using a paint operator	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesInput.xr_navigation	XR Navigation	Settings for navigation in XR	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+PreferencesInput.ndof_translation_sensitivity	Pan Sensitivity	Overall sensitivity of the 3D Mouse for translation	Float	NONE	NONE	0	0.01	40.0	0.01	40.0	10.0	3	f:4.0
+PreferencesInput.ndof_rotation_sensitivity	Orbit Sensitivity	Overall sensitivity of the 3D Mouse for rotation	Float	NONE	NONE	0	0.01	40.0	0.01	40.0	10.0	3	f:4.0
+PreferencesInput.ndof_deadzone	Deadzone	Threshold of initial movement needed from the device's rest position	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+PreferencesInput.ndof_zoom_direction	Zoom direction	Which axis of the 3D Mouse cap zooms the view	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NDOF_ZOOM_FORWARD
+PreferencesInput.ndof_show_guide_orbit_axis	Show Orbit Axis Guide	Display the center and axis during rotation	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesInput.ndof_show_guide_orbit_center	Show Orbit Center Guide	Display the orbit center during rotation	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesInput.ndof_navigation_mode	NDOF View Navigate	3D Mouse Navigation Mode	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:OBJECT
+PreferencesInput.ndof_lock_horizon	NDOF Lock Horizon	Lock Horizon forces the horizon to be kept leveled as it currently is	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesInput.ndof_fly_speed_auto	Auto Fly Speed	Automatically adjusts fly navigation speed based on the distance of objects near the center of the viewport, making it easier to navigate complex scenes. Speed is recalculated each time movement starts.	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesInput.ndof_orbit_center_auto	Auto	Auto sets the orbit center dynamically. When the complete model is in view, the center of volume of the whole model is used as the rotation point. When you move closer, the orbit center will be set on an object close to your center of the view.	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesInput.ndof_orbit_center_selected	Selected Items	Selected Item forces the orbit center to only take the currently selected objects into account.	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesInput.ndof_rotx_invert_axis	Invert Pitch (X) Axis		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesInput.ndof_roty_invert_axis	Invert Yaw (Y) Axis		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesInput.ndof_rotz_invert_axis	Invert Roll (Z) Axis		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesInput.ndof_panx_invert_axis	Invert X Axis		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesInput.ndof_pany_invert_axis	Invert Y Axis		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesInput.ndof_panz_invert_axis	Invert Z Axis		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesInput.ndof_fly_helicopter	Helicopter Mode	Device up/down directly controls the Z position of the 3D viewport	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesInput.ndof_lock_camera_pan_zoom	Pan / Zoom Camera View	Pan/zoom the camera view instead of leaving the camera view when orbiting	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesInput.mouse_double_click_time	Double Click Timeout	Time/delay (in ms) for a double click	Int	NONE	NONE	0	1.0	1000.0	1.0	1000.0	1.0	0	i:350
+PreferencesInput.use_mouse_emulate_3_button	Emulate 3 Button Mouse	Emulate Middle Mouse with Alt+Left Mouse	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesInput.mouse_emulate_3_button_modifier	Emulate 3 Button Modifier	Hold this modifier to emulate the middle mouse button	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ALT
+PreferencesInput.use_emulate_numpad	Emulate Numpad	Main 1 to 0 keys act as the numpad ones (useful for laptops)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesInput.invert_zoom_wheel	Wheel Invert Zoom	Swap the Mouse Wheel zoom direction	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesInput.touchpad_scroll_direction	Touchpad Scroll Direction	Scroll direction (Wayland only)	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:TRADITIONAL
+PreferencesKeymap.show_ui_keyconfig	Show UI Key-Config		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesKeymap.active_keyconfig	Key Config	The name of the active key configuration	String	DIR_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:Melyth
+PreferencesSystem.ui_scale	UI Scale	Size multiplier to use when displaying custom user interface elements, so that they are scaled correctly on screens with different DPI. This value is based on operating system DPI settings and Melyth display scale.	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+PreferencesSystem.ui_line_width	UI Line Width	Suggested line thickness and point size in pixels, for add-ons displaying custom user interface elements, based on operating system settings and Melyth UI scale	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:1.0
+PreferencesSystem.dpi	dpi		Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+PreferencesSystem.pixel_size	pixel_size		Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:1.0
+PreferencesSystem.memory_cache_limit	Memory Cache Limit	Memory cache limit (in megabytes)	Int	NONE	NONE	0	0.0	2147483647.0	0.0	2147483647.0	1.0	0	i:4096
+PreferencesSystem.geometry_nodes_stack_limit	Geometry Nodes Stack Limit	Approximate maximum size of the call stack used by Geometry Nodes. For example, this corresponds to the number of allowed nested node groups. Setting this too high can result in crashes caused by running out of stack memory.	Int	NONE	NONE	0	1.0	2147483647.0	1.0	2147483647.0	1.0	0	i:100
+PreferencesSystem.sequencer_proxy_setup	Proxy Setup	When and how proxies are created	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:AUTOMATIC
+PreferencesSystem.scrollback	Scrollback	Maximum number of lines to store for the console buffer	Int	UNSIGNED	NONE	0	32.0	32768.0	32.0	32768.0	1.0	0	i:256
+PreferencesSystem.use_overlay_smooth_wire	Overlay Smooth Wires	Enable overlay smooth wires, reducing aliasing	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesSystem.use_edit_mode_smooth_wire	Edit Mode Smooth Wires	Enable edit mode edge smoothing, reducing aliasing (requires restart)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesSystem.use_region_overlap	Region Overlap	Display tool/property regions over the main region	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesSystem.show_panel_tabs_compact	Compact Sidebar Tabs	Display sidebar tabs in a compact size that shows icons when available	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesSystem.viewport_aa	Viewport Anti-Aliasing	Method of anti-aliasing in 3d viewport	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:8
+PreferencesSystem.solid_lights	Solid Lights	Lights used to display objects in solid shading mode	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+PreferencesSystem.light_ambient	Ambient Color	Color of the ambient light that uniformly lit the scene	Float	COLOR	NONE	3	0.0	3.402823466385289e38	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
+PreferencesSystem.use_studio_light_edit	Edit Studio Light	View the result of the studio light editor in the viewport	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesSystem.gl_clip_alpha	Clip Alpha	Clip alpha below this threshold in the 3D textured view	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.004
+PreferencesSystem.anisotropic_filter	Anisotropic Filtering	Quality of anisotropic filtering	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:FILTER_2
+PreferencesSystem.gl_texture_limit	GL Texture Limit	Limit the texture size to save graphics memory	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:CLAMP_OFF
+PreferencesSystem.texture_time_out	Texture Time Out	Time since last access of a GL texture in seconds after which it is freed (set to 0 to keep textures allocated)	Int	NONE	NONE	0	0.0	3600.0	0.0	3600.0	1.0	0	i:120
+PreferencesSystem.texture_collection_rate	Texture Collection Rate	Number of seconds between each run of the GL texture garbage collector	Int	NONE	NONE	0	1.0	3600.0	1.0	3600.0	1.0	0	i:60
+PreferencesSystem.vbo_time_out	VBO Time Out	Time since last access of a GL vertex buffer object in seconds after which it is freed (set to 0 to keep VBO allocated)	Int	NONE	NONE	0	0.0	3600.0	0.0	3600.0	1.0	0	i:120
+PreferencesSystem.vbo_collection_rate	VBO Collection Rate	Number of seconds between each run of the GL vertex buffer object garbage collector	Int	NONE	NONE	0	1.0	3600.0	1.0	3600.0	1.0	0	i:60
+PreferencesSystem.use_gpu_subdivision	GPU Subdivision	Enable GPU acceleration for evaluating the last subdivision surface modifiers in the stack	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesSystem.gpu_backend	GPU Backend	GPU backend to use (requires restarting Melyth for changes to take effect)	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:METAL
+PreferencesSystem.gpu_preferred_device	Device	Preferred device to select during detection (requires restarting Melyth for changes to take effect)	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:AUTO
+PreferencesSystem.gpu_shader_workers	Shader Compilation Workers	Number of shader compilation threads or subprocesses, clamped at the max threads supported by the CPU (requires restarting Melyth for changes to take effect). A higher number increases the RAM usage while reducing compilation time. A value of 0 will use automatic configuration. (OpenGL only)	Int	NONE	NONE	0	0.0	32.0	0.0	32.0	1.0	0	i:0
+PreferencesSystem.shader_compilation_method	Shader Compilation Method	Compilation method used for compiling shaders in parallel. Subprocess requires a lot more RAM for each worker but might compile shaders faster on some systems. Requires restarting Melyth for changes to take effect. (OpenGL only)	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:THREAD
+PreferencesSystem.use_online_access	Allow Online Access	Allow Melyth to access the internet. Add-ons that follow this setting will only connect to the internet if enabled. However, Melyth cannot prevent third-party add-ons from violating this rule.	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesSystem.network_timeout	Network Timeout	The time in seconds to wait for online operations before a connection may fail with a time-out error. Zero uses the systems default.	Int	UNSIGNED	NONE	0	0.0	255.0	0.0	255.0	1.0	0	i:0
+PreferencesSystem.network_connection_limit	Network Connection Limit	Limit the number of simultaneous internet connections online operations may make at once. Zero disables the limit.	Int	UNSIGNED	NONE	0	0.0	255.0	0.0	255.0	1.0	0	i:0
+PreferencesSystem.audio_mixing_buffer	Audio Mixing Buffer	Number of samples used by the audio mixing buffer	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:SAMPLES_2048
+PreferencesSystem.audio_device	Audio Device	Audio output device	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:None
+PreferencesSystem.audio_sample_rate	Audio Sample Rate	Audio sample rate	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:RATE_48000
+PreferencesSystem.audio_sample_format	Audio Sample Format	Audio sample format	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:FLOAT
+PreferencesSystem.audio_channels	Audio Channels	Audio channel count	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:STEREO
+PreferencesSystem.legacy_compute_device_type	Legacy Compute Device Type	For backwards compatibility only	Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+PreferencesSystem.register_all_users	Register for All Users	Make this Melyth version open .melyth files for all users. Requires elevated privileges.	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesSystem.is_microsoft_store_install	Is Microsoft Store Install	Whether this blender installation is a sandboxed Microsoft Store version	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesView.ui_scale	UI Scale	Changes the size of the fonts and widgets in the interface	Float	NONE	NONE	0	0.5	6.0	0.5	3.0	1.0	2	f:1.0
+PreferencesView.border_width	Border Width	Size of the padding around each editor.	Int	NONE	NONE	0	1.0	10.0	1.0	10.0	1.0	0	i:2
+PreferencesView.ui_line_width	UI Line Width	Changes the thickness of widget outlines, lines and dots in the interface	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:AUTO
+PreferencesView.show_tooltips	Tooltips	Display tooltips (when disabled, hold Alt then hover to force display)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesView.show_tooltips_python	Python Tooltips	Show Python references in tooltips	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesView.show_developer_ui	Developer Extras	Display advanced settings and tools for developers	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesView.show_area_handle	Corner Handles	Show visible area maintenance corner handles	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesView.show_number_arrows	Show Numeric Input Arrows	Display arrows in numeric input fields for increasing or decreasing values	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesView.show_object_info	Display Object Info	Include the name of the active object and the current frame number in the text info overlay	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesView.show_view_name	Display View Name	Include the name of the view orientation in the text info overlay	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesView.show_splash	Show Splash	Display splash screen on startup	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesView.show_playback_fps	Display Playback Frame Rate (FPS)	Include the number of frames displayed per second in the text info overlay while animation is played back	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesView.playback_fps_samples	FPS Average Samples	The number of frames to use for calculating FPS average. Zero to calculate this automatically, where the number of samples matches the target FPS.	Int	NONE	NONE	0	0.0	5000.0	0.0	500.0	1.0	0	i:8
+PreferencesView.use_fresnel_edit	Edit Mode	Enable a fresnel effect on edit mesh overlays.\nIt improves shape readability of very dense meshes, but increases eye fatigue when modeling lower poly	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesView.show_addons_enabled_only	Enabled Add-ons Only	Only show enabled add-ons. Un-check to see all installed add-ons.	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesView.factor_display_type	Factor Display Type	How factor values are displayed	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:FACTOR
+PreferencesView.use_weight_color_range	Use Weight Color Range	Enable color range used for weight visualization in weight painting mode	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesView.weight_color_range	Weight Color Range	Color range used for weight visualization in weight painting mode	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+PreferencesView.show_navigate_ui	Navigation Controls	Show navigation controls in 2D and 3D views which do not have scroll bars	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesView.use_mouse_over_open	Open on Mouse Over	Open menu buttons and pull-downs automatically when the mouse is hovering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesView.menu_close_leave	Close Menu on Leave	Close menus when the mouse is moved out of the region.	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesView.open_toplevel_delay	Top Level Menu Open Delay	Time delay in 1/10 seconds before automatically opening top level menus	Int	NONE	NONE	0	1.0	40.0	1.0	40.0	1.0	0	i:5
+PreferencesView.open_sublevel_delay	Sub Level Menu Open Delay	Time delay in 1/10 seconds before automatically opening sub level menus	Int	NONE	NONE	0	1.0	40.0	1.0	40.0	1.0	0	i:2
+PreferencesView.color_picker_type	Color Picker Type	Different styles of displaying the color picker widget	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:CIRCLE_HSV
+PreferencesView.pie_initial_timeout	Recenter Timeout	Pie menus will use the initial mouse position as center for this amount of time (in 1/100ths of sec)	Int	NONE	NONE	0	0.0	1000.0	0.0	1000.0	1.0	0	i:0
+PreferencesView.pie_tap_timeout	Tap Key Timeout	Pie menu button held longer than this will dismiss menu on release (in 1/100ths of sec)	Int	NONE	NONE	0	0.0	1000.0	0.0	1000.0	1.0	0	i:20
+PreferencesView.pie_animation_timeout	Animation Timeout	Time needed to fully animate the pie to unfolded state (in 1/100ths of sec)	Int	NONE	NONE	0	0.0	1000.0	0.0	1000.0	1.0	0	i:6
+PreferencesView.pie_menu_radius	Radius	Pie menu size in pixels	Int	PIXEL	NONE	0	0.0	1000.0	0.0	1000.0	1.0	0	i:100
+PreferencesView.pie_menu_threshold	Threshold	Distance from center needed before a selection can be made	Int	PIXEL	NONE	0	0.0	1000.0	0.0	1000.0	1.0	0	i:12
+PreferencesView.pie_menu_confirm	Confirm Threshold	Distance threshold after which selection is made (zero to disable)	Int	PIXEL	NONE	0	0.0	1000.0	0.0	1000.0	1.0	0	i:0
+PreferencesView.use_save_prompt	Save Prompt	Ask for confirmation when quitting with unsaved changes	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesView.show_column_layout	Toolbox Column Layout	Use a column layout for toolbox	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesView.use_filter_brushes_by_tool	Filter Brushes by Tool	Only show brushes applicable for the currently active tool in the asset shelf. Stored in the Preferences, which may have to be saved manually if Auto-Save Preferences is disabled	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesView.asset_access	Asset Access	Choose the visibility of online and offline assets	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ALL
+PreferencesView.header_align	Header Position	Default header position for new space-types	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:BOTTOM
+PreferencesView.render_display_type	Render Display Type	Default location where rendered images will be displayed in	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:WINDOW
+PreferencesView.filebrowser_display_type	File Browser Display Type	Default location where the File Editor will be displayed in	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:WINDOW
+PreferencesView.preferences_display_type	Preferences Display Type	Default location where the Preferences will be displayed in	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:WINDOW
+PreferencesView.mini_axis_type	Mini Axes Type	Show small rotating 3D axes in the top right corner of the 3D viewport	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:GIZMO
+PreferencesView.mini_axis_size	Mini Axes Size	The axes icon's size	Int	PIXEL	NONE	0	10.0	64.0	10.0	64.0	1.0	0	i:25
+PreferencesView.mini_axis_brightness	Mini Axes Brightness	Brightness of the icon	Int	NONE	NONE	0	0.0	10.0	0.0	10.0	1.0	0	i:8
+PreferencesView.smooth_view	Smooth View	Time to animate the view in milliseconds, zero to disable	Int	NONE	NONE	0	0.0	1000.0	0.0	1000.0	1.0	0	i:200
+PreferencesView.rotation_angle	Rotation Angle	Rotation step for numerical pad keys (2 4 6 8)	Float	NONE	NONE	0	0.0	90.0	0.0	90.0	10.0	3	f:15.0
+PreferencesView.show_gizmo	Gizmos	Use transform gizmos by default	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesView.gizmo_size	Gizmo Size	Diameter of the gizmo	Int	PIXEL	NONE	0	10.0	200.0	10.0	200.0	1.0	0	i:75
+PreferencesView.gizmo_size_navigate_v3d	Navigate Gizmo Size	The Navigate Gizmo size	Int	PIXEL	NONE	0	30.0	200.0	30.0	200.0	1.0	0	i:80
+PreferencesView.lookdev_sphere_size	Reference Sphere Size	Diameter of the HDRI reference spheres	Int	PIXEL	NONE	0	50.0	400.0	50.0	400.0	1.0	0	i:150
+PreferencesView.view2d_grid_spacing_min	2D View Minimum Grid Spacing	Minimum number of pixels between each gridline in 2D Viewports	Int	PIXEL	NONE	0	1.0	500.0	1.0	500.0	1.0	0	i:45
+PreferencesView.timecode_style	Timecode Style	Format of timecode displayed when not displaying timing in terms of frames	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:MINIMAL
+PreferencesView.view_frame_type	Zoom to Frame Type	How zooming to frame focuses around current frame	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:KEEP_RANGE
+PreferencesView.view_frame_keyframes	Zoom Keyframes	Keyframes around cursor that we zoom around	Int	NONE	NONE	0	1.0	500.0	1.0	500.0	1.0	0	i:0
+PreferencesView.view_frame_seconds	Zoom Seconds	Seconds around cursor that we zoom around	Float	TIME	TIME	0	0.0	10000.0	0.0	10000.0	10.0	3	f:0.0
+PreferencesView.use_text_antialiasing	Text Anti-Aliasing	Smooth jagged edges of user interface text	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesView.use_text_render_subpixelaa	Text Subpixel Anti-Aliasing	Render text for optimal horizontal placement	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesView.text_hinting	Text Hinting	Method for making user interface text render sharp	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:AUTO
+PreferencesView.font_path_ui	Interface Font	Path to interface font	String	FILE_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+PreferencesView.font_path_ui_mono	Monospaced Font	Path to interface monospaced Font	String	FILE_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+PreferencesView.language	Language	Language used for translation	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:DEFAULT
+PreferencesView.use_translate_tooltips	Translate Tooltips	Translate the descriptions when hovering UI elements (recommended)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesView.use_translate_interface	Translate Interface	Translate all labels in menus, buttons and panels (note that this might make it hard to follow tutorials or the manual)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesView.use_translate_reports	Translate Reports	Translate additional information, such as error messages	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesView.use_translate_new_dataname	Translate New Names	Translate the names of new data-blocks (objects, materials...)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesView.date_format	Date Format	Format for displaying date strings	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:DEFAULT
+PreferencesView.time_format	Time Format	Format for displaying time strings	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:H24
+PreferencesView.show_statusbar_memory	Show Memory	Show Melyth memory usage	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesView.show_statusbar_vram	Show VRAM	Show GPU video memory usage	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesView.show_statusbar_version	Show Version	Show Melyth version string	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesView.show_statusbar_stats	Show Statistics	Show scene statistics	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesView.show_statusbar_scene_duration	Show Scene Duration	Show scene duration	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PreferencesView.show_extensions_updates	Extensions Updates	Show Extensions Update Count	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+PreferencesView.use_reduce_motion	Reduce Motion	Avoid animations and other motion effects in the interface	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PrimitiveBoolean.value	value		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PrimitiveFloat.value	value		Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+PrimitiveInt.value	value		Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+PrimitiveString.value	value		String	BYTE_STRING	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Property.name	Name	Human readable name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Property.identifier	Identifier	Unique name used in the code and scripting	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Property.description	Description	Description of the property for tooltips	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Property.translation_context	Translation Context	Translation context of the property's name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Property.type	Type	Data type of the property	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:BOOLEAN
+Property.subtype	Subtype	Semantic interpretation of the property	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NONE
+Property.srna	Base	Struct definition used for properties assigned to this item	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Property.unit	Unit	Type of units for this property	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NONE
+Property.icon	Icon	Icon of the item	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NONE
+Property.is_readonly	Read Only	Property is editable through RNA	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Property.is_animatable	Animatable	Property is animatable through RNA	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Property.is_overridable	Overridable	Property is overridable through RNA	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Property.is_required	Required	False when this property is an optional argument in an RNA function	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Property.is_argument_optional	Optional Argument	True when the property is optional in a Python function implementing an RNA function	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Property.is_never_none	Never None	True when this value cannot be set to None	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Property.is_hidden	Hidden	True when the property is hidden	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Property.is_skip_save	Skip Save	True when the property uses ghost values	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Property.is_skip_preset	Skip Preset	True when the property is not saved in presets	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Property.is_output	Return	True when this property is an output value from an RNA function	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Property.is_registered	Registered	Property is registered as part of type registration	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Property.is_registered_optional	Registered Optionally	Property is optionally registered as part of type registration	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Property.is_runtime	Runtime	Property has been dynamically created at runtime	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Property.is_enum_flag	Enum Flag	True when multiple enums	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Property.is_library_editable	Library Editable	Property is editable from linked instances (changes not saved)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Property.is_path_output	Path Output	Property is a filename, filepath or directory output	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Property.is_path_supports_blend_relative	Path Relative	Property is a path which supports the "//" prefix, signifying the location as relative to the ".blend" file's directory	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Property.is_path_supports_templates	Variable Expression Support	Property is a path which supports the "{variable_name}" variable expression syntax, which substitutes the value of the referenced variable in place of the expression	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Property.is_deprecated	Deprecated	The property is deprecated	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Property.deprecated_note	Deprecated Note	A note regarding deprecation	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Property.deprecated_version	Deprecated Version	The Melyth version this was deprecated	Int	NONE	NONE	3	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	is:0,0,0
+Property.deprecated_removal_version	Deprecated Removal Version	The Melyth version this is expected to be removed	Int	NONE	NONE	3	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	is:0,0,0
+Property.tags	Tags	Subset of tags (defined in parent struct) that are set for this property	EnumFlags	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	flags:
+PropertyGroup.name	Name	Unique name used in the code and scripting, can be re-defined in Python sub-classes if needed	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+PropertyGroupItem.string	string		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+PropertyGroupItem.int	int		Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+PropertyGroupItem.int_array	int_array		Int	NONE	NONE	1	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	is:0
+PropertyGroupItem.float	float		Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+PropertyGroupItem.float_array	float_array		Float	NONE	NONE	1	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0
+PropertyGroupItem.double	double		Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+PropertyGroupItem.double_array	double_array		Float	NONE	NONE	1	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0
+PropertyGroupItem.bool	bool		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+PropertyGroupItem.bool_array	bool_array		Boolean	NONE	NONE	1	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	bs:0
+PropertyGroupItem.enum	enum		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:DEFAULT
+PropertyGroupItem.group	group		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+PropertyGroupItem.collection	collection		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+PropertyGroupItem.idp_array	idp_array		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+PropertyGroupItem.id	id		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+QuaternionAttribute.data	data		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+QuaternionAttributeValue.value	Value	Quaternion	Float	NONE	NONE	4	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0,0.0
+RaytraceEEVEE.resolution_scale	Resolution	Determines the number of rays per pixel. Higher resolution uses more memory.	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:2
+RaytraceEEVEE.use_backface_hit	Hit Backfaces	Consider rays hitting backfaces as valid	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+RaytraceEEVEE.backface_radiance_scale	Backface Radiance Scale	Amount of the front face lighting to reuse for backface lighting approximation	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.25
+RaytraceEEVEE.use_denoise	Denoise	Enable noise reduction techniques for raytraced effects	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+RaytraceEEVEE.denoise_spatial	Spatial Reuse	Reuse neighbor pixels' rays	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+RaytraceEEVEE.denoise_temporal	Temporal Accumulation	Accumulate samples by reprojecting last tracing results	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+RaytraceEEVEE.denoise_bilateral	Bilateral Filter	Blur the resolved radiance using a bilateral filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+RaytraceEEVEE.screen_trace_thickness	Screen-Trace Thickness	Surface thickness used to detect intersection when using screen-tracing	Float	DISTANCE	LENGTH	0	1e-6	3.402823466385289e38	0.001	3.402823466385289e38	5.0	3	f:0.1
+RaytraceEEVEE.trace_max_roughness	Raytrace Max Roughness	Maximum roughness to use the tracing pipeline for. Higher roughness surfaces will use fast GI approximation. A value of 1 will disable fast GI approximation.	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.5
+RaytraceEEVEE.screen_trace_quality	Screen-Trace Precision	Precision of the screen space ray-tracing	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.25
+ReadOnlyInteger.value	Value		Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+Region.type	Region Type	Type of this region	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:WINDOW
+Region.x	X Position	The window relative vertical location of the region	Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+Region.y	Y Position	The window relative horizontal location of the region	Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+Region.width	Width	Region width	Int	UNSIGNED	NONE	0	0.0	32767.0	0.0	32767.0	1.0	0	i:0
+Region.height	Height	Region height	Int	UNSIGNED	NONE	0	0.0	32767.0	0.0	32767.0	1.0	0	i:0
+Region.view2d	View2D	2D view of the region	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Region.alignment	Alignment	Alignment of the region within the area	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NONE
+Region.data	Region Data	Region specific data (the type depends on the region type)	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Region.active_panel_category	Active Panel Category	The current active panel category, may be Null if the region does not support this feature (NOTE: these categories are generated at runtime, so list may be empty at initialization, before any drawing took place)	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:UNSUPPORTED
+RegionView3D.lock_rotation	Lock Rotation	Lock view rotation of side views to Top/Front/Right	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+RegionView3D.show_sync_view	Sync Zoom/Pan	Sync view position between side views	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+RegionView3D.use_box_clip	Clip Contents	Clip view contents based on what is visible in other side views	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+RegionView3D.perspective_matrix	Perspective Matrix	Current perspective matrix (``window_matrix * view_matrix``)	Float	MATRIX	NONE	16	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+RegionView3D.window_matrix	Window Matrix	Current window matrix	Float	MATRIX	NONE	16	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+RegionView3D.view_matrix	View Matrix	Current view matrix	Float	MATRIX	NONE	16	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+RegionView3D.view_perspective	Perspective	View Perspective	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ORTHO
+RegionView3D.is_perspective	Is Perspective		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+RegionView3D.is_orthographic_side_view	Is Axis Aligned	Whether the current view is aligned to an axis (does not check whether the view is orthographic, use "is_perspective" for that). Setting this will rotate the view to the closest axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+RegionView3D.use_clip_planes	Use Clip Planes		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+RegionView3D.clip_planes	Clip Planes		Float	NONE	NONE	24	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+RegionView3D.view_location	View Location	View pivot location	Float	TRANSLATION	LENGTH	3	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	5	fs:0.0,0.0,0.0
+RegionView3D.view_rotation	View Rotation	Rotation in quaternions (keep normalized)	Float	QUATERNION	NONE	4	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0,0.0
+RegionView3D.view_distance	Distance	Distance to the view location	Float	UNSIGNED	NONE	0	0.0	3.402823466385289e38	0.0	10000.0	10.0	3	f:0.0
+RegionView3D.view_camera_zoom	Camera Zoom	Zoom factor in camera view	Float	UNSIGNED	NONE	0	-30.0	600.0	-30.0	600.0	10.0	3	f:0.0
+RegionView3D.view_camera_offset	Camera Offset	View shift in camera view	Float	NONE	NONE	2	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0
+RemeshModifier.mode	Mode		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:VOXEL
+RemeshModifier.scale	Scale	The ratio of the largest dimension of the model over the size of the grid	Float	NONE	NONE	0	0.0	0.99	0.0	0.99	0.01	3	f:0.9
+RemeshModifier.threshold	Threshold	If removing disconnected pieces, minimum size of components to preserve as a ratio of the number of polygons in the largest component	Float	NONE	NONE	0	0.0	1.0	0.0	1.0	0.1	3	f:1.0
+RemeshModifier.octree_depth	Octree Depth	Resolution of the octree. Higher values give finer details	Int	NONE	NONE	0	1.0	24.0	1.0	12.0	1.0	0	i:4
+RemeshModifier.sharpness	Sharpness	Tolerance for outliers. Lower values filter noise while higher values will reproduce edges closer to the input	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	0.0	2.0	0.1	3	f:1.0
+RemeshModifier.voxel_size	Voxel Size	Size of the voxel in object space used for volume evaluation. Lower values preserve finer details.	Float	DISTANCE	LENGTH	0	0.0	3.402823466385289e38	0.0001	2.0	0.1	3	f:0.1
+RemeshModifier.adaptivity	Adaptivity	Reduces the final face count by simplifying geometry where detail is not needed, generating triangles. A value greater than 0 disables Fix Poles.	Float	DISTANCE	LENGTH	0	-3.402823466385289e38	3.402823466385289e38	0.0	1.0	0.1	3	f:0.0
+RemeshModifier.use_remove_disconnected	Remove Disconnected		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+RemeshModifier.use_smooth_shade	Smooth Shading	Output faces with smooth shading rather than flat shaded	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+RenderEngine.is_animation	is_animation		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+RenderEngine.is_preview	is_preview		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+RenderEngine.camera_override	camera_override		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+RenderEngine.layer_override	layer_override		Boolean	LAYER_MEMBER	NONE	20	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	bs:0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+RenderEngine.resolution_x	resolution_x		Int	PIXEL	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+RenderEngine.resolution_y	resolution_y		Int	PIXEL	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+RenderEngine.temporary_directory	temporary_directory		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+RenderEngine.render	Render Data		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+RenderEngine.use_highlight_tiles	use_highlight_tiles		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+RenderEngine.bl_idname	bl_idname		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+RenderEngine.bl_label	bl_label		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+RenderEngine.bl_use_preview	Use Preview Render	Render engine supports being used for rendering previews of materials, lights and worlds	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+RenderEngine.bl_use_postprocess	Use Post Processing	Apply compositing on render results	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+RenderEngine.bl_use_eevee_viewport	Use EEVEE Viewport	Uses EEVEE for viewport shading in Material Preview shading mode	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+RenderEngine.bl_use_custom_freestyle	Use Custom Freestyle	Handles freestyle rendering on its own, instead of delegating it to EEVEE	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+RenderEngine.bl_use_image_save	Use Image Save	Save images/movie to disk while rendering an animation. Disabling image saving is only supported when bl_use_postprocess is also disabled.	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+RenderEngine.bl_use_gpu_context	Use GPU Context	Enable OpenGL context for the render method, for engines that render using OpenGL	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+RenderEngine.bl_use_shading_nodes_custom	Use Custom Shading Nodes	Don't expose Cycles and EEVEE shading nodes in the node editor user interface, so separate nodes can be used instead	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+RenderEngine.bl_use_spherical_stereo	Use Spherical Stereo	Support spherical stereo camera models	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+RenderEngine.bl_use_stereo_viewport	Use Stereo Viewport	Support rendering stereo 3D viewport	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+RenderEngine.bl_use_materialx	Use MaterialX	Use MaterialX for exporting materials to Hydra	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+RenderLayer.name	Name	View layer name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:

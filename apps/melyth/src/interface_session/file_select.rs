@@ -1,0 +1,53 @@
+use super::*;
+use melyth_hosting::ffi_screen::file_select_actions::{asked_file_select_of, begun_file_select};
+use melyth_interface::view_state::file_select_operation::FileSelectReply;
+
+impl InterfaceSession {
+    pub(super) fn asked_file_select(&mut self, operation: FileSelectOperation) {
+        asked_file_select_of(&mut self.melyth, operation);
+    }
+
+    pub fn wanted_file_select_title(&self) -> Option<String> {
+        self.melyth.file_select_wanted.as_ref().map(|request| request.operation.title())
+    }
+
+    pub fn asked_wanted_file_select(&mut self) {
+        if self.melyth.file_select_wanted.is_none() {
+            return;
+        }
+        if self.panel.is_some() {
+            self.melyth.file_select_wanted = None;
+
+            return;
+        }
+
+        self.ask_for_panel(ScreenEditor::FileBrowser { assets: false });
+    }
+
+    pub fn began_wanted_file_select(&mut self) {
+        let Some(request) = self.melyth.file_select_wanted.take() else { return };
+        let Some(panel) = self.panel.as_mut() else { return };
+
+        if begun_file_select(panel, request) {
+            self.panel_refreshed();
+        }
+    }
+
+    pub fn finished_file_select(&mut self) -> bool {
+        let Some(reply) = self.panel.as_mut().and_then(|panel| panel.hosts.file_select_reply.take()) else {
+            return false;
+        };
+
+        if let FileSelectReply::Executed { operation: FileSelectOperation::OpenProject, paths, applied: true } = &reply
+            && let Some(path) = paths.first()
+        {
+            self.user_state.record_recent_file(path);
+
+            let _ = write_default_user_state(&self.user_state);
+        }
+
+        self.refreshed_areas();
+
+        true
+    }
+}

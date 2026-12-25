@@ -1,0 +1,8 @@
+editor	region	panel	label	state	path
+nonlinear_animation	sidebar.nla.strip	NLA_PT_action	Action	table	crates/interface/data/interface/panels/panels_sidebar.tsv
+nonlinear_animation	sidebar.nla.strip	NLA_PT_properties	Active Strip	unbuilt	
+nonlinear_animation	sidebar.nla.strip	NLA_PT_animated_strip_time	Animated Strip Time	unbuilt	
+nonlinear_animation	sidebar.nla.strip	NLA_PT_evaluation	Animated Influence	unbuilt	
+nonlinear_animation	sidebar.nla.strip	NLA_PT_actionclip	Action Clip	unbuilt	
+nonlinear_animation	header.nla.filters	NLA_PT_filters	Filters	table	crates/interface/data/interface/panels/panels_header.tsv
+nonlinear_animation	header.nla.snapping	NLA_PT_snapping	Snapping	table	crates/interface/data/interface/panels/panels_header.tsv

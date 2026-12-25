@@ -1,0 +1,6 @@
+operation	gap	detail
+cachefile.layer_add	property not taken	filepath
+cachefile.open	property not taken	filepath
+cloth.preset_add	no Melyth action	name,remove_name,remove_active
+dpaint.type_toggle	property not taken	type
+particle.hair_dynamics_preset_add	no Melyth action	name,remove_name,remove_active

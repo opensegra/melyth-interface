@@ -1,0 +1,520 @@
+operation	gap	detail
+asset.screenshot_preview	property not taken	p1
+asset.screenshot_preview	property not taken	p2
+buttons.clear_filter	no Melyth action	
+buttons.context_menu	no Melyth action	
+buttons.start_filter	no Melyth action	
+buttons.toggle_pin	no Melyth action	
+ed.lib_id_fake_user_toggle	no Melyth action	
+ed.lib_id_unlink	no Melyth action	
+ed.redo	no Melyth action	
+ed.undo	no Melyth action	
+ed.undo_history	no Melyth action	item
+extensions.package_disable	no Melyth action	
+extensions.package_install	no Melyth action	repo_directory,repo_index,pkg_id,enable_on_install,url,do_legacy_replace
+extensions.package_install_files	no Melyth action	filter_glob,directory,filepath,repo,enable_on_install,target,overwrite,url
+extensions.package_install_marked	no Melyth action	enable_on_install
+extensions.package_mark_clear	no Melyth action	pkg_id,repo_index
+extensions.package_mark_clear_all	no Melyth action	
+extensions.package_mark_set	no Melyth action	pkg_id,repo_index
+extensions.package_mark_set_all	no Melyth action	
+extensions.package_obsolete_marked	no Melyth action	
+extensions.package_show_clear	no Melyth action	pkg_id,repo_index
+extensions.package_show_set	no Melyth action	pkg_id,repo_index
+extensions.package_show_settings	no Melyth action	pkg_id,repo_index
+extensions.package_theme_disable	no Melyth action	pkg_id,repo_index
+extensions.package_theme_enable	no Melyth action	pkg_id,repo_index
+extensions.package_uninstall	no Melyth action	repo_directory,repo_index,pkg_id
+extensions.package_uninstall_marked	no Melyth action	
+extensions.package_uninstall_system	no Melyth action	
+extensions.package_upgrade_all	no Melyth action	use_active_only
+extensions.repo_enable_from_drop	no Melyth action	repo_index
+extensions.repo_lock_all	no Melyth action	
+extensions.repo_refresh_all	no Melyth action	use_active_only
+extensions.repo_sync	no Melyth action	repo_directory,repo_index
+extensions.repo_sync_all	no Melyth action	use_active_only
+extensions.repo_unlock	no Melyth action	
+extensions.repo_unlock_all	no Melyth action	
+extensions.status_clear	no Melyth action	
+extensions.status_clear_errors	no Melyth action	
+extensions.userpref_allow_online	no Melyth action	
+extensions.userpref_allow_online_popup	no Melyth action	
+extensions.userpref_show_for_update	no Melyth action	
+extensions.userpref_show_online	no Melyth action	
+extensions.userpref_tags_set	no Melyth action	value,data_path
+file.bookmark_add	no Melyth action	
+file.bookmark_cleanup	no Melyth action	
+file.bookmark_delete	no Melyth action	index
+file.bookmark_move	no Melyth action	direction
+file.cancel	no Melyth action	
+file.delete	no Melyth action	
+file.directory_new	no Melyth action	directory,open,confirm
+file.edit_directory_path	no Melyth action	
+file.execute	no Melyth action	
+file.filenum	no Melyth action	increment
+file.find_missing_files	default not converted	directory: std::path::PathBuf <- directory
+file.find_missing_files	property not taken	directory
+file.hidedot	no Melyth action	
+file.highlight	no Melyth action	
+file.mouse_execute	no Melyth action	
+file.next	no Melyth action	
+file.parent	no Melyth action	
+file.previous	no Melyth action	
+file.refresh	no Melyth action	
+file.rename	no Melyth action	
+file.reset_recent	no Melyth action	
+file.select	no Melyth action	wait_to_deselect_others,use_select_on_click,mouse_x,mouse_y,extend,fill,open,deselect_all,only_activate_if_selected,pass_through
+file.select_all	no Melyth action	action
+file.select_bookmark	no Melyth action	dir
+file.select_box	no Melyth action	xmin,xmax,ymin,ymax,wait_for_input,mode
+file.select_walk	no Melyth action	direction,extend,fill
+file.smoothscroll	no Melyth action	
+file.sort_column_ui_context	no Melyth action	
+file.start_filter	no Melyth action	
+file.unpack_item	property not taken	id_name
+file.unpack_item	property not taken	id_type
+file.view_selected	no Melyth action	
+gizmogroup.gizmo_tweak	no Melyth action	
+info.report_copy	no Melyth action	
+info.report_delete	no Melyth action	
+info.report_replay	no Melyth action	
+info.reports_display_update	no Melyth action	
+info.select_all	no Melyth action	action
+info.select_box	no Melyth action	xmin,xmax,ymin,ymax,wait_for_input,mode
+info.select_pick	no Melyth action	report_index,extend
+outliner.action_set	default not converted	action: Option<melyth_rigging_core::project_settings_driver_core_drivers::ActionId> <- action
+outliner.action_set	property not taken	action
+outliner.animdata_operation	property not taken	type
+outliner.clear_filter	no Melyth action	
+outliner.collection_color_tag_set	no Melyth action	color
+outliner.collection_disable	no Melyth action	
+outliner.collection_disable_render	no Melyth action	
+outliner.collection_enable	no Melyth action	
+outliner.collection_enable_render	no Melyth action	
+outliner.data_operation	property not taken	type
+outliner.drivers_add_selected	no Melyth action	
+outliner.drivers_delete_selected	no Melyth action	
+outliner.expanded_toggle	no Melyth action	
+outliner.highlight_update	no Melyth action	
+outliner.id_copy	no Melyth action	
+outliner.id_linked_relocate	no Melyth action	
+outliner.id_operation	property not taken	type
+outliner.id_paste	no Melyth action	
+outliner.id_remap	property not taken	new_id
+outliner.item_drag_drop	no Melyth action	
+outliner.item_openclose	no Melyth action	all
+outliner.item_rename	no Melyth action	use_active
+outliner.keyingset_add_selected	no Melyth action	
+outliner.keyingset_remove_selected	no Melyth action	
+outliner.modifier_operation	property not taken	type
+outliner.object_operation	no Melyth action	type
+outliner.operation	no Melyth action	
+outliner.orphans_manage	no Melyth action	
+outliner.scroll_page	no Melyth action	up
+outliner.show_active	no Melyth action	
+outliner.show_hierarchy	no Melyth action	
+outliner.show_one_level	no Melyth action	open
+outliner.start_filter	no Melyth action	
+preferences.addon_disable	no Melyth action	module
+preferences.addon_enable	no Melyth action	module
+preferences.addon_expand	no Melyth action	module
+preferences.addon_install	no Melyth action	overwrite,enable_on_install,target,filepath,filter_folder,filter_python,filter_glob
+preferences.addon_refresh	no Melyth action	
+preferences.addon_remove	no Melyth action	module
+preferences.addon_show	no Melyth action	module
+preferences.app_template_install	no Melyth action	overwrite,filepath,filter_folder,filter_glob
+preferences.associate_blend	no Melyth action	
+preferences.clear_filter	no Melyth action	
+preferences.copy_prev	no Melyth action	
+preferences.extension_repo_add	no Melyth action	name,remote_url,use_access_token,access_token,use_sync_on_startup,use_custom_directory,custom_directory,type
+preferences.extension_repo_remove	no Melyth action	index,remove_files
+preferences.extension_url_drop	no Melyth action	url
+preferences.keyconfig_activate	no Melyth action	filepath
+preferences.keyconfig_export	no Melyth action	all,filepath,filter_folder,filter_text,filter_python
+preferences.keyconfig_import	no Melyth action	filepath,filter_folder,filter_text,filter_python,keep_original
+preferences.keyconfig_remove	no Melyth action	
+preferences.keyconfig_test	no Melyth action	
+preferences.keyitem_add	no Melyth action	
+preferences.keyitem_remove	no Melyth action	item_id
+preferences.keyitem_restore	no Melyth action	item_id
+preferences.keymap_restore	no Melyth action	all
+preferences.start_filter	no Melyth action	
+preferences.studiolight_copy_settings	no Melyth action	index
+preferences.studiolight_install	property not taken	directory
+preferences.studiolight_new	property not taken	filename
+preferences.studiolight_uninstall	property not taken	index
+preferences.theme_install	property not taken	overwrite
+preferences.theme_install	property not taken	filepath
+preferences.unassociate_blend	no Melyth action	
+screen.actionzone	no Melyth action	modifier
+screen.area_close	no Melyth action	
+screen.area_dupli	no Melyth action	
+screen.area_join	no Melyth action	source_xy,target_xy
+screen.area_move	no Melyth action	x,y,delta,snap
+screen.area_options	no Melyth action	
+screen.area_split	no Melyth action	direction,factor,cursor
+screen.area_swap	no Melyth action	cursor
+screen.back_to_previous	no Melyth action	
+screen.delete	no Melyth action	
+screen.drivers_editor_show	no Melyth action	
+screen.edge_merge	no Melyth action	cursor
+screen.frame_jump	property not taken	end
+screen.frame_offset	property not taken	delta
+screen.header_toggle_menus	no Melyth action	
+screen.info_log_show	no Melyth action	
+screen.keyframe_jump	property not taken	next
+screen.marker_jump	no Melyth action	next
+screen.new	no Melyth action	
+screen.quadview_size	no Melyth action	
+screen.redo_last	no Melyth action	
+screen.region_blend	no Melyth action	
+screen.region_context_menu	no Melyth action	
+screen.region_flip	no Melyth action	
+screen.region_quadview	no Melyth action	
+screen.region_scale	no Melyth action	
+screen.region_toggle	no Melyth action	region_type
+screen.repeat_history	no Melyth action	index
+screen.repeat_last	no Melyth action	
+screen.screen_full_area	no Melyth action	use_hide_panels
+screen.screenshot	no Melyth action	filepath,hide_props_region,check_existing,filter_blender,filter_backup,filter_image,filter_movie,filter_python,filter_font,filter_sound,filter_text,filter_archive,filter_btx,filter_alembic,filter_usd,filter_obj,filter_volume,filter_folder,filter_blenlib,filemode,show_multiview,use_multiview,display_type,sort_method
+screen.screenshot_area	no Melyth action	filepath,hide_props_region,check_existing,filter_blender,filter_backup,filter_image,filter_movie,filter_python,filter_font,filter_sound,filter_text,filter_archive,filter_btx,filter_alembic,filter_usd,filter_obj,filter_volume,filter_folder,filter_blenlib,filemode,show_multiview,use_multiview,display_type,sort_method
+screen.space_context_cycle	no Melyth action	direction
+screen.space_type_set_or_cycle	no Melyth action	space_type
+screen.spacedata_cleanup	no Melyth action	
+screen.time_jump	no Melyth action	backward
+screen.userpref_show	no Melyth action	section
+screen.workspace_cycle	no Melyth action	direction
+spreadsheet.add_row_filter_rule	no Melyth action	
+spreadsheet.change_spreadsheet_data_source	no Melyth action	component_type,attribute_domain_type
+spreadsheet.fit_column	no Melyth action	
+spreadsheet.remove_row_filter_rule	no Melyth action	index
+spreadsheet.reorder_columns	no Melyth action	
+spreadsheet.resize_column	no Melyth action	
+spreadsheet.toggle_pin	no Melyth action	
+text.cursor_set	property not taken	x
+text.cursor_set	property not taken	y
+text.open	property not taken	relative_path
+ui.button_execute	no Melyth action	skip_depressed
+ui.button_string_clear	no Melyth action	
+ui.copy_data_path_button	no Melyth action	full_path
+ui.copy_python_command_button	no Melyth action	
+ui.copy_to_selected_button	no Melyth action	all
+ui.drop_color	no Melyth action	color,gamma,has_alpha
+ui.drop_name	property not taken	string
+ui.eyedropper_bone	no Melyth action	
+ui.eyedropper_color	no Melyth action	prop_data_path
+ui.eyedropper_colorramp	no Melyth action	
+ui.eyedropper_colorramp_point	no Melyth action	
+ui.eyedropper_depth	no Melyth action	prop_data_path
+ui.eyedropper_driver	property not taken	mapping_type
+ui.eyedropper_grease_pencil_color	no Melyth action	mode,material_mode
+ui.eyedropper_id	no Melyth action	
+ui.reloadtranslation	no Melyth action	
+ui.reset_default_button	no Melyth action	all
+ui.view_item_select	no Melyth action	wait_to_deselect_others,use_select_on_click,mouse_x,mouse_y,extend,range_select
+view2d.edge_pan	no Melyth action	inside_padding,outside_padding,speed_ramp,max_speed,delay,zoom_influence
+view2d.ndof	no Melyth action	
+view2d.pan	no Melyth action	deltax,deltay
+view2d.reset	no Melyth action	
+view2d.scroll_down	no Melyth action	deltax,deltay,page
+view2d.scroll_left	no Melyth action	deltax,deltay
+view2d.scroll_right	no Melyth action	deltax,deltay
+view2d.scroll_up	no Melyth action	deltax,deltay,page
+view2d.scroller_activate	no Melyth action	
+view2d.smoothview	no Melyth action	xmin,xmax,ymin,ymax,wait_for_input
+view2d.zoom	no Melyth action	deltax,deltay,use_cursor_init
+view2d.zoom_border	no Melyth action	xmin,xmax,ymin,ymax,wait_for_input,zoom_out
+view2d.zoom_in	no Melyth action	zoomfacx,zoomfacy
+view2d.zoom_out	no Melyth action	zoomfacx,zoomfacy
+view3d.camera_to_view	no Melyth action	
+view3d.camera_to_view_selected	no Melyth action	
+view3d.clear_render_border	applier is not in the engine layer	ViewNavigation
+view3d.clip_border	no Melyth action	xmin,xmax,ymin,ymax,wait_for_input
+view3d.copybuffer	no Melyth action	
+view3d.cursor3d	no Melyth action	use_depth,orientation
+view3d.dolly	no Melyth action	mx,my,delta,use_cursor_init
+view3d.edit_mesh_extrude_individual_move	no Melyth action	
+view3d.edit_mesh_extrude_manifold_normal	no Melyth action	
+view3d.edit_mesh_extrude_move_normal	no Melyth action	dissolve_and_intersect
+view3d.edit_mesh_extrude_move_shrink_fatten	no Melyth action	
+view3d.fly	no Melyth action	
+view3d.interactive_add	no Melyth action	primitive_type,plane_origin_base,plane_origin_depth,plane_aspect_base,plane_aspect_depth,wait_for_input
+view3d.localview	applier is not in the engine layer	ViewNavigation
+view3d.localview_remove_from	no Melyth action	
+view3d.move	no Melyth action	use_cursor_init
+view3d.navigate	no Melyth action	
+view3d.ndof_all	no Melyth action	
+view3d.ndof_orbit	no Melyth action	
+view3d.ndof_orbit_zoom	no Melyth action	
+view3d.ndof_pan	no Melyth action	
+view3d.object_as_camera	no Melyth action	
+view3d.object_mode_pie_or_toggle	no Melyth action	
+view3d.pastebuffer	property not taken	autoselect
+view3d.render_border	no Melyth action	xmin,xmax,ymin,ymax,wait_for_input
+view3d.rotate	no Melyth action	use_cursor_init
+view3d.ruler_add	no Melyth action	
+view3d.ruler_remove	no Melyth action	
+view3d.select_box	no Melyth action	xmin,xmax,ymin,ymax,wait_for_input,mode
+view3d.select_circle	no Melyth action	x,y,radius,wait_for_input,mode
+view3d.select_lasso	no Melyth action	use_smooth_stroke,smooth_stroke_factor,smooth_stroke_radius,mode
+view3d.smoothview	no Melyth action	
+view3d.snap_selected_to_cursor	property not taken	use_offset
+view3d.toggle_matcap_flip	no Melyth action	
+view3d.toggle_shading	no Melyth action	type
+view3d.toggle_xray	no Melyth action	
+view3d.transform_gizmo_set	no Melyth action	extend,type
+view3d.view_all	property not taken	center
+view3d.view_axis	no Melyth action	type,align_active,relative
+view3d.view_camera	no Melyth action	
+view3d.view_center_camera	no Melyth action	
+view3d.view_center_cursor	no Melyth action	
+view3d.view_center_lock	no Melyth action	
+view3d.view_center_pick	no Melyth action	
+view3d.view_lock_clear	no Melyth action	
+view3d.view_lock_to_active	no Melyth action	
+view3d.view_orbit	no Melyth action	angle,type
+view3d.view_pan	no Melyth action	type
+view3d.view_persportho	no Melyth action	
+view3d.view_roll	no Melyth action	angle,type
+view3d.vr_location_scouting_capture_review	no Melyth action	
+view3d.walk	no Melyth action	
+view3d.zoom	no Melyth action	mx,my,delta,use_cursor_init
+view3d.zoom_border	no Melyth action	xmin,xmax,ymin,ymax,wait_for_input,zoom_out
+view3d.zoom_camera_1_to_1	no Melyth action	
+wm.alembic_export	no Melyth action	filepath,check_existing,filter_blender,filter_backup,filter_image,filter_movie,filter_python,filter_font,filter_sound,filter_text,filter_archive,filter_btx,filter_alembic,filter_usd,filter_obj,filter_volume,filter_folder,filter_blenlib,filemode,display_type,sort_method,filter_glob,start,end,xsamples,gsamples,sh_open,sh_close,selected,flatten,collection,uvs,packuv,normals,vcolors,orcos,face_sets,subdiv_schema,apply_subdiv,curves_as_mesh,use_instancing,global_scale,triangulate,quad_method,ngon_method,export_hair,export_particles,export_custom_properties,as_background_job,evaluation_mode,init_scene_frame_range
+wm.alembic_import	property not taken	filepath
+wm.alembic_import	property not taken	directory
+wm.alembic_import	property not taken	relative_path
+wm.alembic_import	property not taken	scale
+wm.alembic_import	property not taken	set_frame_range
+wm.alembic_import	property not taken	validate_meshes
+wm.alembic_import	property not taken	always_add_cache_reader
+wm.alembic_import	property not taken	is_sequence
+wm.alembic_import	property not taken	as_background_job
+wm.append	property not taken	filepath
+wm.append	property not taken	directory
+wm.append	property not taken	filename
+wm.append	property not taken	set_fake
+wm.append	property not taken	use_recursive
+wm.call_asset_shelf_popover	no Melyth action	name
+wm.call_menu	no Melyth action	name
+wm.call_menu_pie	no Melyth action	name
+wm.call_panel	no Melyth action	name,keep_open
+wm.clear_recent_files	no Melyth action	remove
+wm.context_collection_boolean_set	property not taken	data_path_iter
+wm.context_collection_boolean_set	property not taken	data_path_item
+wm.context_cycle_array	no Melyth action	data_path,reverse
+wm.context_cycle_enum	no Melyth action	data_path,reverse,wrap
+wm.context_cycle_int	no Melyth action	data_path,reverse,wrap
+wm.context_menu_enum	no Melyth action	data_path
+wm.context_modal_mouse	no Melyth action	data_path_iter,data_path_item,header_text,input_scale,invert,initial_x
+wm.context_pie_enum	no Melyth action	data_path
+wm.context_scale_float	no Melyth action	data_path,value
+wm.context_scale_int	no Melyth action	data_path,value,always_step
+wm.context_set_boolean	no Melyth action	data_path,value
+wm.context_set_enum	no Melyth action	data_path,value
+wm.context_set_float	no Melyth action	data_path,value,relative
+wm.context_set_id	no Melyth action	data_path,value
+wm.context_set_int	no Melyth action	data_path,value,relative
+wm.context_set_string	property not taken	data_path
+wm.context_set_string	property not taken	value
+wm.context_set_value	property not taken	data_path
+wm.context_set_value	property not taken	value
+wm.context_toggle	no Melyth action	data_path,module
+wm.context_toggle_enum	no Melyth action	data_path,value_1,value_2
+wm.debug_menu	no Melyth action	debug_value
+wm.doc_view	no Melyth action	doc_id
+wm.doc_view_manual	no Melyth action	doc_id
+wm.doc_view_manual_ui_context	no Melyth action	
+wm.fbx_import	property not taken	filepath
+wm.fbx_import	property not taken	directory
+wm.fbx_import	property not taken	global_scale
+wm.fbx_import	property not taken	mtl_name_collision_mode
+wm.fbx_import	property not taken	import_colors
+wm.fbx_import	property not taken	use_custom_normals
+wm.fbx_import	property not taken	use_custom_props
+wm.fbx_import	property not taken	use_custom_props_enum_as_string
+wm.fbx_import	property not taken	import_subdivision
+wm.fbx_import	property not taken	ignore_leaf_bones
+wm.fbx_import	property not taken	validate_meshes
+wm.fbx_import	property not taken	use_anim
+wm.fbx_import	property not taken	anim_offset
+wm.grease_pencil_import_svg	property not taken	directory
+wm.grease_pencil_import_svg	property not taken	relative_path
+wm.grease_pencil_import_svg	property not taken	resolution
+wm.grease_pencil_import_svg	property not taken	recenter_bounds
+wm.lib_reload	property not taken	filepath
+wm.lib_reload	property not taken	directory
+wm.lib_reload	property not taken	filename
+wm.lib_reload	property not taken	relative_path
+wm.memory_statistics	no Melyth action	
+wm.obj_export	no Melyth action	filepath,check_existing,filter_blender,filter_backup,filter_image,filter_movie,filter_python,filter_font,filter_sound,filter_text,filter_archive,filter_btx,filter_alembic,filter_usd,filter_obj,filter_volume,filter_folder,filter_blenlib,filemode,display_type,sort_method,export_animation,start_frame,end_frame,forward_axis,up_axis,global_scale,apply_modifiers,apply_transform,export_eval_mode,export_selected_objects,export_uv,export_normals,export_colors,export_materials,export_pbr_extensions,path_mode,export_triangulated_mesh,export_curves_as_nurbs,export_object_groups,export_material_groups,export_vertex_groups,export_smooth_groups,smooth_group_bitflags,filter_glob,collection
+wm.obj_import	property not taken	filepath
+wm.obj_import	property not taken	directory
+wm.obj_import	property not taken	global_scale
+wm.obj_import	property not taken	clamp_size
+wm.obj_import	property not taken	forward_axis
+wm.obj_import	property not taken	up_axis
+wm.obj_import	property not taken	use_split_objects
+wm.obj_import	property not taken	use_split_groups
+wm.obj_import	property not taken	import_vertex_groups
+wm.obj_import	property not taken	validate_meshes
+wm.obj_import	property not taken	close_spline_loops
+wm.obj_import	property not taken	collection_separator
+wm.obj_import	property not taken	mtl_name_collision_mode
+wm.open_mainfile	property not taken	filepath
+wm.open_mainfile	property not taken	load_ui
+wm.open_mainfile	property not taken	use_scripts
+wm.operator_defaults	no Melyth action	
+wm.operator_pie_enum	no Melyth action	data_path,prop_string
+wm.operator_presets_cleanup	no Melyth action	operator
+wm.path_open	no Melyth action	filepath
+wm.ply_export	no Melyth action	filepath,check_existing,filter_blender,filter_backup,filter_image,filter_movie,filter_python,filter_font,filter_sound,filter_text,filter_archive,filter_btx,filter_alembic,filter_usd,filter_obj,filter_volume,filter_folder,filter_blenlib,filemode,display_type,sort_method,forward_axis,up_axis,global_scale,apply_modifiers,export_selected_objects,collection,export_uv,export_normals,export_colors,export_attributes,export_triangulated_mesh,ascii_format,filter_glob
+wm.ply_import	property not taken	filepath
+wm.ply_import	property not taken	directory
+wm.ply_import	property not taken	global_scale
+wm.ply_import	property not taken	use_scene_unit
+wm.ply_import	property not taken	forward_axis
+wm.ply_import	property not taken	up_axis
+wm.ply_import	property not taken	merge_verts
+wm.ply_import	property not taken	import_colors
+wm.ply_import	property not taken	import_attributes
+wm.previews_batch_clear	property not taken	use_scenes
+wm.previews_batch_clear	property not taken	use_collections
+wm.previews_batch_clear	property not taken	use_objects
+wm.previews_batch_clear	property not taken	use_intern_data
+wm.previews_batch_clear	property not taken	use_trusted
+wm.previews_batch_clear	property not taken	use_backups
+wm.previews_batch_generate	property not taken	use_scenes
+wm.previews_batch_generate	property not taken	use_collections
+wm.previews_batch_generate	property not taken	use_objects
+wm.previews_batch_generate	property not taken	use_intern_data
+wm.previews_batch_generate	property not taken	use_trusted
+wm.previews_batch_generate	property not taken	use_backups
+wm.previews_clear	property not taken	id_type
+wm.properties_context_change	no Melyth action	context
+wm.properties_edit	property not taken	is_overridable_library
+wm.properties_edit	property not taken	default_int
+wm.properties_edit	property not taken	min_int
+wm.properties_edit	property not taken	max_int
+wm.properties_edit	property not taken	soft_min_int
+wm.properties_edit	property not taken	soft_max_int
+wm.properties_edit	property not taken	step_int
+wm.properties_edit	property not taken	default_bool
+wm.properties_edit	property not taken	default_float
+wm.properties_edit	property not taken	min_float
+wm.properties_edit	property not taken	max_float
+wm.properties_edit	property not taken	soft_min_float
+wm.properties_edit	property not taken	soft_max_float
+wm.properties_edit	property not taken	step_float
+wm.properties_edit	property not taken	default_string
+wm.properties_edit	property not taken	eval_string
+wm.properties_edit_value	property not taken	property_name
+wm.properties_edit_value	property not taken	eval_string
+wm.properties_remove	property not taken	property_name
+wm.quit_blender	no Melyth action	
+wm.radial_control	no Melyth action	data_path_primary,data_path_secondary,use_secondary,rotation_path,color_path,fill_color_path,fill_color_override_path,fill_color_override_test_path,zoom_path,image_id,secondary_tex,release_confirm
+wm.read_factory_settings	no Melyth action	use_factory_startup_app_template_only,app_template,use_empty
+wm.read_factory_userpref	no Melyth action	use_factory_startup_app_template_only
+wm.read_history	no Melyth action	
+wm.read_homefile	no Melyth action	filepath,load_ui,use_splash,use_factory_startup,use_factory_startup_app_template_only,app_template,use_empty
+wm.read_userpref	no Melyth action	
+wm.recover_auto_save	no Melyth action	filepath,hide_props_region,check_existing,filter_blender,filter_backup,filter_image,filter_movie,filter_python,filter_font,filter_sound,filter_text,filter_archive,filter_btx,filter_alembic,filter_usd,filter_obj,filter_volume,filter_folder,filter_blenlib,filemode,display_type,sort_method,use_scripts
+wm.recover_last_session	no Melyth action	use_scripts
+wm.redraw_timer	no Melyth action	type,iterations,time_limit
+wm.revert_mainfile	no Melyth action	use_scripts
+wm.save_as_mainfile	property not taken	filepath
+wm.save_as_mainfile	property not taken	compress
+wm.save_as_mainfile	property not taken	relative_remap
+wm.save_auto_save	no Melyth action	
+wm.save_homefile	no Melyth action	
+wm.save_mainfile	no Melyth action	filepath,hide_props_region,check_existing,filter_blender,filter_backup,filter_image,filter_movie,filter_python,filter_font,filter_sound,filter_text,filter_archive,filter_btx,filter_alembic,filter_usd,filter_obj,filter_volume,filter_folder,filter_blenlib,filemode,display_type,sort_method,compress,relative_remap,exit,incremental,show_save_modified_images_dialog
+wm.save_userpref	no Melyth action	
+wm.search_menu	no Melyth action	
+wm.search_operator	no Melyth action	
+wm.search_single_menu	no Melyth action	menu_idname,initial_query
+wm.set_working_color_space	default not converted	working_space: melyth_foundation::raster::WorkingColourSpace <- working_space
+wm.set_working_color_space	property not taken	working_space
+wm.splash	no Melyth action	
+wm.splash_about	no Melyth action	
+wm.stl_export	no Melyth action	filepath,check_existing,filter_blender,filter_backup,filter_image,filter_movie,filter_python,filter_font,filter_sound,filter_text,filter_archive,filter_btx,filter_alembic,filter_usd,filter_obj,filter_volume,filter_folder,filter_blenlib,filemode,display_type,sort_method,ascii_format,use_batch,export_selected_objects,collection,global_scale,use_scene_unit,forward_axis,up_axis,apply_modifiers,evaluation_mode,filter_glob
+wm.stl_import	property not taken	filepath
+wm.stl_import	property not taken	directory
+wm.stl_import	property not taken	global_scale
+wm.stl_import	property not taken	use_scene_unit
+wm.stl_import	property not taken	use_facet_normal
+wm.stl_import	property not taken	forward_axis
+wm.stl_import	property not taken	up_axis
+wm.stl_import	property not taken	use_mesh_validate
+wm.tool_set_by_brush_type	no Melyth action	brush_type,space_type
+wm.tool_set_by_id	no Melyth action	name,cycle,as_fallback,space_type
+wm.tool_set_by_index	no Melyth action	index,cycle,expand,as_fallback,space_type
+wm.toolbar	no Melyth action	
+wm.toolbar_fallback_pie	no Melyth action	
+wm.toolbar_prompt	no Melyth action	
+wm.url_open	no Melyth action	url
+wm.url_open_preset	no Melyth action	type
+wm.usd_export	no Melyth action	filepath,check_existing,filter_blender,filter_backup,filter_image,filter_movie,filter_python,filter_font,filter_sound,filter_text,filter_archive,filter_btx,filter_alembic,filter_usd,filter_obj,filter_volume,filter_folder,filter_blenlib,filemode,display_type,sort_method,filter_glob,selected_objects_only,collection,export_animation,incremental_frames,export_hair,export_uvmaps,rename_uvmaps,export_mesh_colors,export_normals,export_materials,export_subdivision,export_armatures,only_deform_bones,export_shapekeys,use_instancing,evaluation_mode,generate_preview_surface,generate_materialx_network,convert_orientation,export_global_forward_selection,export_global_up_selection,export_textures_mode,overwrite_textures,relative_paths,xform_op_mode,root_prim_path,export_custom_properties,custom_properties_namespace,accessibility_label,accessibility_description,author_blender_name,convert_world_material,allow_unicode,export_meshes,export_lights,export_cameras,export_curves,export_points,export_volumes,triangulate_meshes,quad_method,ngon_method,usdz_downscale_size,usdz_downscale_custom_size,merge_parent_xform,convert_scene_units,meters_per_unit
+wm.usd_import	property not taken	filepath
+wm.usd_import	property not taken	relative_path
+wm.usd_import	property not taken	scale
+wm.usd_import	property not taken	set_frame_range
+wm.usd_import	property not taken	import_cameras
+wm.usd_import	property not taken	import_curves
+wm.usd_import	property not taken	import_lights
+wm.usd_import	property not taken	import_materials
+wm.usd_import	property not taken	import_meshes
+wm.usd_import	property not taken	import_volumes
+wm.usd_import	property not taken	import_shapes
+wm.usd_import	property not taken	import_skeletons
+wm.usd_import	property not taken	import_blendshapes
+wm.usd_import	property not taken	import_points
+wm.usd_import	property not taken	import_subdivision
+wm.usd_import	property not taken	support_scene_instancing
+wm.usd_import	property not taken	import_visible_only
+wm.usd_import	property not taken	create_collection
+wm.usd_import	property not taken	read_mesh_uvs
+wm.usd_import	property not taken	read_mesh_colors
+wm.usd_import	property not taken	read_mesh_attributes
+wm.usd_import	property not taken	prim_path_mask
+wm.usd_import	property not taken	import_guide
+wm.usd_import	property not taken	import_proxy
+wm.usd_import	property not taken	import_render
+wm.usd_import	property not taken	import_all_materials
+wm.usd_import	property not taken	import_usd_preview
+wm.usd_import	property not taken	set_material_blend
+wm.usd_import	property not taken	light_intensity_scale
+wm.usd_import	property not taken	mtl_purpose
+wm.usd_import	property not taken	mtl_name_collision_mode
+wm.usd_import	property not taken	import_textures_mode
+wm.usd_import	property not taken	import_textures_dir
+wm.usd_import	property not taken	tex_name_collision_mode
+wm.usd_import	property not taken	property_import_mode
+wm.usd_import	property not taken	validate_meshes
+wm.usd_import	property not taken	create_world_material
+wm.usd_import	property not taken	import_defined_only
+wm.usd_import	property not taken	merge_parent_xform
+wm.usd_import	property not taken	apply_unit_conversion_scale
+wm.window_close	no Melyth action	
+wm.window_fullscreen_toggle	no Melyth action	
+wm.window_new	no Melyth action	
+wm.window_new_main	no Melyth action	
+wm.xr_navigation_fly	property not taken	turn_speed_factor
+wm.xr_navigation_fly	property not taken	fly_speed_factor
+wm.xr_navigation_fly	property not taken	speed_interpolation0
+wm.xr_navigation_fly	property not taken	speed_interpolation1
+wm.xr_navigation_fly	property not taken	alt_mode
+wm.xr_navigation_fly	property not taken	alt_lock_location_z
+wm.xr_navigation_fly	property not taken	alt_lock_direction
+wm.xr_navigation_teleport	property not taken	selectable_only
+wm.xr_navigation_teleport	property not taken	ray_line_width
+wm.xr_navigation_teleport	property not taken	destination_indicator_width
+wm.xr_navigation_teleport	property not taken	hit_color
+wm.xr_navigation_teleport	property not taken	miss_color
+wm.xr_navigation_teleport	property not taken	fallback_color
+workspace.add	no Melyth action	
+workspace.delete	no Melyth action	
+workspace.delete_all_others	no Melyth action	
+workspace.duplicate	no Melyth action	
+workspace.reorder_to_back	no Melyth action	
+workspace.reorder_to_front	no Melyth action	

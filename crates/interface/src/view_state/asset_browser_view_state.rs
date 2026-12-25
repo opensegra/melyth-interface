@@ -1,0 +1,52 @@
+use crate::data_browsers::file_browser_snapshot::BrowserDisplayMode;
+use melyth_foundation::file_browser_view::file_selection::FileSelection;
+use melyth_interface_draw::draw_list::PictureId;
+use melyth_action_values::document::preview_subject::PreviewSubject;
+
+pub const ALL_LIBRARIES: &str = "ALL";
+
+pub const ALL_CATALOGUES: &str = "ALL";
+
+pub const ASSET_THUMBNAIL_POINTS: f32 = 96.0;
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct AssetBrowserViewState {
+    pub library: String,
+    pub catalogue: String,
+    pub search: String,
+    pub display_mode: BrowserDisplayMode,
+    pub thumbnail_points: f32,
+    pub shows_places: bool,
+    pub selection: FileSelection,
+    pub listed_keys: Vec<String>,
+    pub preview_sources: Vec<(PictureId, PreviewSubject)>,
+    pub next_picture: u64,
+}
+
+impl Default for AssetBrowserViewState {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+impl AssetBrowserViewState {
+    pub fn new() -> Self {
+        Self {
+            library: ALL_LIBRARIES.to_owned(),
+            catalogue: ALL_CATALOGUES.to_owned(),
+            search: String::new(),
+            display_mode: BrowserDisplayMode::Thumbnails,
+            thumbnail_points: ASSET_THUMBNAIL_POINTS,
+            shows_places: true,
+            selection: FileSelection::new(),
+            listed_keys: Vec::new(),
+            preview_sources: Vec::new(),
+            next_picture: 1,
+        }
+    }
+
+    pub fn follow_listing(&mut self, keys: Vec<String>) {
+        self.selection.follow(&self.listed_keys, &keys);
+        self.listed_keys = keys;
+    }
+}

@@ -1,0 +1,20 @@
+form	stacked
+panel	proposal		headless
+node	body	0		spaced_row
+node	body	1		picture	1	16	16
+node	body	1		label	{text:proposal.title}
+node	body	0	text:proposal.summary	label	{text:proposal.summary}
+node	body	0		separator
+node	body	0		each	proposal.parts
+node	body	1		spaced_row
+node	body	2	entry.picture	picture	{picture}	16	16
+node	body	2		column
+node	body	3		toggle	proposal.part.{id}	{text:proposal.part_title.{id}}
+node	body	3		label	{detail}
+node	body	3	text:proposal.reason.{id}	label	{text:proposal.reason.{id}}
+node	body	0		separator
+node	body	0		label	You can undo this, and refine every outline afterwards.
+node	body	0		row
+node	body	1		operator	proposal.dismiss	Dismiss
+node	body	1		enabled	proposal.any_chosen
+node	body	2		operator	proposal.add	{text:proposal.add_title}

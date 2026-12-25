@@ -1,0 +1,16 @@
+widget	part	region	control	intent	component	reads	builder	state
+widget:compositing/2/header.shader_type	nodes	AssetShelf AssetShelfHeader Header Ui Window	header.shader_type	intent:SetProperty	NumberField	property:header.shader_type	crates/interface/src/tree_builders/nodes_builder.rs	unmapped
+widget:compositing/2/menu.editor_type	nodes	AssetShelf AssetShelfHeader Header Ui Window	menu.editor_type	"intent:Control/""menu.editor_type"""	MenuButton		crates/interface/src/tree_builders/nodes_builder.rs	unmapped
+widget:compositing/2/view.overlay_options	nodes	AssetShelf AssetShelfHeader Header Ui Window	view.overlay_options	intent:SetProperty	NumberField	property:view.overlay_options	crates/interface/src/tree_builders/nodes_builder.rs	unmapped
+widget:compositing/2/view.show_overlays	nodes	AssetShelf AssetShelfHeader Header Ui Window	view.show_overlays	intent:SetProperty	Toggle	property:view.show_overlays	crates/interface/src/tree_builders/nodes_builder.rs	unmapped
+widget:compositing/2/view.use_snap	nodes	AssetShelf AssetShelfHeader Header Ui Window	view.use_snap	intent:SetProperty	Toggle	property:view.use_snap	crates/interface/src/tree_builders/nodes_builder.rs	unmapped
+widget:geometry-nodes/3/header.shader_type	nodes	Header Window	header.shader_type	intent:SetProperty	NumberField	property:header.shader_type	crates/interface/src/tree_builders/nodes_builder.rs	unmapped
+widget:geometry-nodes/3/menu.editor_type	nodes	Header Window	menu.editor_type	"intent:Control/""menu.editor_type"""	MenuButton		crates/interface/src/tree_builders/nodes_builder.rs	unmapped
+widget:geometry-nodes/3/view.overlay_options	nodes	Header Window	view.overlay_options	intent:SetProperty	NumberField	property:view.overlay_options	crates/interface/src/tree_builders/nodes_builder.rs	unmapped
+widget:geometry-nodes/3/view.show_overlays	nodes	Header Window	view.show_overlays	intent:SetProperty	Toggle	property:view.show_overlays	crates/interface/src/tree_builders/nodes_builder.rs	unmapped
+widget:geometry-nodes/3/view.use_snap	nodes	Header Window	view.use_snap	intent:SetProperty	Toggle	property:view.use_snap	crates/interface/src/tree_builders/nodes_builder.rs	unmapped
+widget:shading/4/header.shader_type	nodes	Header Window	header.shader_type	intent:SetProperty	NumberField	property:header.shader_type	crates/interface/src/tree_builders/nodes_builder.rs	unmapped
+widget:shading/4/menu.editor_type	nodes	Header Window	menu.editor_type	"intent:Control/""menu.editor_type"""	MenuButton		crates/interface/src/tree_builders/nodes_builder.rs	unmapped
+widget:shading/4/view.overlay_options	nodes	Header Window	view.overlay_options	intent:SetProperty	NumberField	property:view.overlay_options	crates/interface/src/tree_builders/nodes_builder.rs	unmapped
+widget:shading/4/view.show_overlays	nodes	Header Window	view.show_overlays	intent:SetProperty	Toggle	property:view.show_overlays	crates/interface/src/tree_builders/nodes_builder.rs	unmapped
+widget:shading/4/view.use_snap	nodes	Header Window	view.use_snap	intent:SetProperty	Toggle	property:view.use_snap	crates/interface/src/tree_builders/nodes_builder.rs	unmapped

@@ -1,0 +1,22 @@
+form	stacked
+panel	welcome		headless
+node	body	0		spaced_row
+node	body	1		label	Melyth
+node	body	1		label	{text:welcome.version}
+node	body	0		separator
+node	body	0		pulldown
+node	body	1		spaced_row
+node	body	2		column
+node	body	3		label	New File
+node	body	3		operator	welcome.new.general	General	FILE_NEW
+node	body	3		each	welcome.templates
+node	body	4	entry.enabled	operator	welcome.new.{id}	{label}	FILE_NEW
+node	body	4	!entry.enabled	arriving	{label}	{detail}
+node	body	2		column
+node	body	3		label	Recent Files
+node	body	3		each	welcome.recent
+node	body	4		operator	welcome.recent.{id}	{label}	FILE_BLEND
+node	body	3		separator
+node	body	3		operator	welcome.open	Open…	FILE_FOLDER
+node	body	3		enabled	welcome.can_recover
+node	body	4		operator	welcome.recover	Recover Last Session	RECOVER_LAST

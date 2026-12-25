@@ -1,0 +1,109 @@
+operation	gap	detail
+lattice.select_random	property not taken	action
+mball.select_random_metaelems	property not taken	action
+mesh.blend_from_shape	no Melyth action	shape,blend,add
+mesh.edgering_select	property not taken	delimit_edge_ring
+mesh.extrude_context	no Melyth action	use_normal_flip,use_dissolve_ortho_edges,mirror
+mesh.extrude_context_move	no Melyth action	
+mesh.extrude_edges_indiv	no Melyth action	use_normal_flip,mirror
+mesh.extrude_edges_move	no Melyth action	
+mesh.extrude_faces_indiv	no Melyth action	mirror
+mesh.extrude_faces_move	no Melyth action	
+mesh.extrude_manifold	no Melyth action	
+mesh.extrude_region	no Melyth action	use_normal_flip,use_dissolve_ortho_edges,mirror
+mesh.extrude_region_move	no Melyth action	
+mesh.extrude_region_shrink_fatten	no Melyth action	
+mesh.extrude_vertices_move	no Melyth action	
+mesh.extrude_verts_indiv	no Melyth action	mirror
+mesh.loop_select	property not taken	delimit_edge_loop
+mesh.loop_select	property not taken	delimit_face_loop
+mesh.polybuild_delete_at_cursor	property not taken	use_proportional_edit
+mesh.polybuild_delete_at_cursor	property not taken	proportional_edit_falloff
+mesh.polybuild_delete_at_cursor	property not taken	proportional_size
+mesh.polybuild_delete_at_cursor	property not taken	use_proportional_connected
+mesh.polybuild_delete_at_cursor	property not taken	use_proportional_projected
+mesh.polybuild_face_at_cursor	no Melyth action	create_quads,mirror,use_proportional_edit,proportional_edit_falloff,proportional_size,use_proportional_connected,use_proportional_projected,release_confirm,use_accurate
+mesh.polybuild_split_at_cursor	property not taken	use_proportional_edit
+mesh.polybuild_split_at_cursor	property not taken	proportional_edit_falloff
+mesh.polybuild_split_at_cursor	property not taken	proportional_size
+mesh.polybuild_split_at_cursor	property not taken	use_proportional_connected
+mesh.polybuild_split_at_cursor	property not taken	use_proportional_projected
+mesh.polybuild_split_at_cursor_move	no Melyth action	
+mesh.polybuild_transform_at_cursor	property not taken	use_proportional_edit
+mesh.polybuild_transform_at_cursor	property not taken	proportional_edit_falloff
+mesh.polybuild_transform_at_cursor	property not taken	proportional_size
+mesh.polybuild_transform_at_cursor	property not taken	use_proportional_connected
+mesh.polybuild_transform_at_cursor	property not taken	use_proportional_projected
+mesh.polybuild_transform_at_cursor_move	no Melyth action	
+mesh.primitive_circle_add	property not taken	fill_type
+mesh.primitive_circle_add	property not taken	calc_uvs
+mesh.primitive_cone_add	property not taken	radius1
+mesh.primitive_cone_add	property not taken	radius2
+mesh.primitive_cone_add	property not taken	end_fill_type
+mesh.primitive_cone_add	property not taken	calc_uvs
+mesh.primitive_cube_add	property not taken	calc_uvs
+mesh.primitive_cube_add_gizmo	no Melyth action	calc_uvs,enter_editmode,align,location,rotation,scale,matrix
+mesh.primitive_cylinder_add	property not taken	end_fill_type
+mesh.primitive_cylinder_add	property not taken	calc_uvs
+mesh.primitive_grid_add	property not taken	calc_uvs
+mesh.primitive_ico_sphere_add	property not taken	calc_uvs
+mesh.primitive_monkey_add	property not taken	calc_uvs
+mesh.primitive_plane_add	property not taken	calc_uvs
+mesh.primitive_torus_add	property not taken	rotation
+mesh.primitive_torus_add	property not taken	mode
+mesh.primitive_torus_add	property not taken	abso_major_rad
+mesh.primitive_torus_add	property not taken	abso_minor_rad
+mesh.primitive_uv_sphere_add	property not taken	ring_count
+mesh.primitive_uv_sphere_add	property not taken	calc_uvs
+mesh.rip	property not taken	use_proportional_edit
+mesh.rip	property not taken	proportional_edit_falloff
+mesh.rip	property not taken	proportional_size
+mesh.rip	property not taken	use_proportional_connected
+mesh.rip	property not taken	use_proportional_projected
+mesh.rip_move	no Melyth action	
+mesh.select_linked_pick	default not converted	index: u32 <- index
+mesh.select_linked_pick	property not taken	deselect
+mesh.select_random	property not taken	action
+mesh.select_similar	property not taken	type
+mesh.shape_propagate_to_all	no Melyth action	
+mesh.shortest_path_pick	default not converted	index: u32 <- index
+uv.align_rotation	property not taken	correct_aspect
+uv.arrange_islands	property not taken	axis
+uv.copy_mirrored_faces	default not converted	mesh_axis: Option<u32> <- mesh_axis
+uv.copy_mirrored_faces	default not converted	uv_axis: Option<u32> <- uv_axis
+uv.copy_mirrored_faces	property not taken	mesh_axis
+uv.copy_mirrored_faces	property not taken	uv_axis
+uv.cursor_set	no Melyth action	location
+uv.custom_region_set	no Melyth action	xmin,xmax,ymin,ymax,wait_for_input
+uv.lightmap_pack	property not taken	PREF_CONTEXT
+uv.lightmap_pack	property not taken	PREF_PACK_IN_ONE
+uv.lightmap_pack	property not taken	PREF_NEW_UVLAYER
+uv.lightmap_pack	property not taken	PREF_BOX_DIV
+uv.lightmap_pack	property not taken	PREF_MARGIN_DIV
+uv.move_on_axis	property not taken	type
+uv.move_on_axis	property not taken	axis
+uv.project_from_view	property not taken	camera_bounds
+uv.rip_move	no Melyth action	
+uv.select_all	action variant not found	UvSelectAllAction::Toggle
+uv.select_box	property not taken	pinned
+uv.select_by_winding	default not converted	winding: Option<melyth_actions_core::uv::uv_action::UvWinding> <- winding
+uv.select_by_winding	property not taken	winding
+uv.select_lasso	property not taken	use_smooth_stroke
+uv.select_lasso	property not taken	smooth_stroke_factor
+uv.select_lasso	property not taken	smooth_stroke_radius
+uv.select_linked	property not taken	delimit
+uv.select_linked_pick	property not taken	delimit
+uv.select_mode	no Melyth action	type
+uv.shortest_path_pick	property not taken	use_face_step
+uv.shortest_path_pick	property not taken	use_topology_distance
+uv.shortest_path_pick	property not taken	use_fill
+uv.shortest_path_pick	property not taken	skip
+uv.shortest_path_pick	property not taken	nth
+uv.shortest_path_pick	property not taken	offset
+uv.shortest_path_select	property not taken	use_face_step
+uv.shortest_path_select	property not taken	use_topology_distance
+uv.shortest_path_select	property not taken	use_fill
+uv.shortest_path_select	property not taken	skip
+uv.shortest_path_select	property not taken	nth
+uv.shortest_path_select	property not taken	offset
+uv.snap_cursor	no Melyth action	target

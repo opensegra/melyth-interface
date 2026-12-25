@@ -1,0 +1,4 @@
+panel	canvas.popover_toggle
+node	body	0		tooltip	{text:tooltip}
+node	body	1		enabled	text:enabled
+node	body	2		toggle	{text:path}	{text:label}

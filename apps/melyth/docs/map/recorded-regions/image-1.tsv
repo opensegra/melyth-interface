@@ -1,0 +1,50 @@
+editor	region	panel	label	state	path
+image	sidebar.image.tool	IMAGE_PT_active_tool	Active Tool	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+image	sidebar.image.paint	IMAGE_PT_active_tool	Active Tool	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+image	sidebar.image.paint	IMAGE_PT_paint_select	Brush Asset	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+image	sidebar.image.paint	IMAGE_PT_paint_settings	Brush Settings	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+image	sidebar.image.paint	IMAGE_PT_paint_color	Color Picker	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+image	sidebar.image.paint	IMAGE_PT_paint_swatches	Color Palette	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+image	sidebar.image.paint	IMAGE_PT_paint_settings_advanced	Advanced	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+image	sidebar.image.paint	IMAGE_PT_paint_clone	Clone from Image/UV Map	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+image	sidebar.image.paint	IMAGE_PT_tools_brush_texture	Texture	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+image	sidebar.image.paint	IMAGE_PT_tools_mask_texture	Texture Mask	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+image	sidebar.image.paint	IMAGE_PT_paint_stroke	Stroke	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+image	sidebar.image.paint	IMAGE_PT_paint_stroke_smooth_stroke	Stabilize Stroke	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+image	sidebar.image.paint	IMAGE_PT_paint_curve	Falloff	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+image	sidebar.image.paint	IMAGE_PT_tools_brush_display	Cursor	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+image	sidebar.image.paint	IMAGE_PT_tools_imagepaint_symmetry	Tiling	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+image	sidebar.image.image	IMAGE_PT_image_properties	Image	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+image	sidebar.image.image	IMAGE_PT_render_slots	Render Slots	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+image	sidebar.image.image	IMAGE_PT_udim_tiles	UDIM Tiles	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+image	sidebar.image.image	IMAGE_PT_metadata	Metadata	unbuilt	
+image	sidebar.image.image	IMAGE_PT_uv	UV Vertex	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+image	sidebar.image.view	IMAGE_PT_view_display	Display	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+image	sidebar.image.view	IMAGE_PT_annotation	Annotations	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+image	sidebar.image.mask	IMAGE_PT_mask	Mask Settings	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+image	sidebar.image.mask	IMAGE_PT_mask_layers	Mask Layers	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+image	sidebar.image.mask	IMAGE_PT_active_mask_spline	Active Spline	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+image	sidebar.image.mask	IMAGE_PT_active_mask_point	Active Point	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+image	sidebar.image.mask	IMAGE_PT_mask_animation	Animation	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+image	sidebar.image.scopes	IMAGE_PT_view_histogram	Histogram	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+image	sidebar.image.scopes	IMAGE_PT_view_waveform	Waveform	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+image	sidebar.image.scopes	IMAGE_PT_view_vectorscope	Vectorscope	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+image	sidebar.image.scopes	IMAGE_PT_sample_line	Sample Line	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+image	sidebar.image.scopes	IMAGE_PT_scope_sample	Samples	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+image	sidebar.uv.tool	IMAGE_PT_active_tool	Active Tool	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+image	sidebar.uv.image	IMAGE_PT_image_properties	Image	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+image	sidebar.uv.image	IMAGE_PT_udim_tiles	UDIM Tiles	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+image	sidebar.uv.view	IMAGE_PT_view_display	Display	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+image	sidebar.uv.view	IMAGE_PT_uv_cursor	2D Cursor	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+image	sidebar.uv.view	IMAGE_PT_annotation	Annotations	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+image	header.image.overlays	IMAGE_PT_overlay	Overlays	data	crates/interface/data/interface/panels/panels_header.tsv
+image	header.image.overlays	IMAGE_PT_overlay_guides	Guides	data	crates/interface/data/interface/panels/panels_header.tsv
+image	header.image.overlays	IMAGE_PT_overlay_uv_stretch	UV Stretch	data	crates/interface/data/interface/panels/panels_header.tsv
+image	header.image.overlays	IMAGE_PT_overlay_uv_edit_geometry	Geometry	data	crates/interface/data/interface/panels/panels_header.tsv
+image	header.image.overlays	IMAGE_PT_overlay_uv_display	Geometry	data	crates/interface/data/interface/panels/panels_header.tsv
+image	header.image.overlays	IMAGE_PT_overlay_image	Image	data	crates/interface/data/interface/panels/panels_header.tsv
+image	header.image.overlays	IMAGE_PT_overlay_render_guides	Guides	data	crates/interface/data/interface/panels/panels_header.tsv
+image	header.image.gizmos	IMAGE_PT_gizmo_display	Gizmos	data	crates/interface/data/interface/panels/panels_header.tsv
+image	header.image.snapping	IMAGE_PT_snapping	Snapping	data	crates/interface/data/interface/panels/panels_header.tsv
+image	header.image.proportional	IMAGE_PT_proportional_edit	Proportional Editing	data	crates/interface/data/interface/panels/panels_header.tsv
+image	toolbar.image.tools	IMAGE_PT_tools_active	Tools	unbuilt	

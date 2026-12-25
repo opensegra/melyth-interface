@@ -1,0 +1,3 @@
+editor	region	panel	label	state	path
+text	sidebar.text.text	TEXT_PT_properties	Properties	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+text	sidebar.text.text	TEXT_PT_find	Find & Replace	data	crates/interface/data/interface/panels/panels_sidebar.tsv

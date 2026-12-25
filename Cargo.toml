@@ -1,0 +1,233 @@
+[workspace]
+resolver = "1"
+members = ["apps/melyth", "crates/interface", "crates/interface-orchestrator", "crates/interface-draw", "crates/screen", "crates/hosting", "crates/control", "tools/ui-shots"]
+
+[workspace.package]
+version = "0.0.1"
+edition = "2024"
+rust-version = "1.90"
+publish = false
+
+[workspace.dependencies]
+melyth-engine-view = { path = "../maker/crates/engine-view" }
+melyth-screen = { path = "crates/screen" }
+melyth-screen-values = { path = "../maker/crates/screen-values" }
+melyth-action-wire = { path = "../maker/crates/action-wire" }
+melyth-control = { path = "crates/control" }
+melyth-engine-rpc = { path = "../maker/crates/engine-rpc" }
+melyth-field-reflect-derive = { path = "../maker/crates/field-reflect-derive" }
+xtask-control-ledger = { path = "../maker/tools/control-ledger" }
+melyth-animation-operations = { path = "../maker/crates/animation-operations" }
+melyth-curves-operations = { path = "../maker/crates/curves-operations" }
+melyth-grease-pencil-operations = { path = "../maker/crates/grease-pencil-operations" }
+melyth-io-operations = { path = "../maker/crates/io-operations" }
+melyth-modeling-operations = { path = "../maker/crates/modeling-operations" }
+melyth-nodes-operations = { path = "../maker/crates/nodes-operations" }
+melyth-objects-operations = { path = "../maker/crates/objects-operations" }
+melyth-render-operations = { path = "../maker/crates/render-operations" }
+melyth-rigging-operations = { path = "../maker/crates/rigging-operations" }
+melyth-sculpt-paint-operations = { path = "../maker/crates/sculpt-paint-operations" }
+melyth-simulation-operations = { path = "../maker/crates/simulation-operations" }
+melyth-video-editing-operations = { path = "../maker/crates/video-editing-operations" }
+melyth-workspace-operations = { path = "../maker/crates/workspace-operations" }
+melyth-grease-pencil = { path = "../maker/crates/grease-pencil" }
+melyth-video-editing-core = { path = "../maker/crates/video-editing-core" }
+melyth-video-editing = { path = "../maker/crates/video-editing" }
+melyth-uv-core = { path = "../maker/crates/uv-core" }
+melyth-simulation-core = { path = "../maker/crates/simulation-core" }
+melyth-simulation = { path = "../maker/crates/simulation" }
+melyth-session = { path = "../maker/crates/session" }
+melyth-sculpt-paint-core = { path = "../maker/crates/sculpt-paint-core" }
+melyth-sculpt-paint = { path = "../maker/crates/sculpt-paint" }
+melyth-scripting-core = { path = "../maker/crates/scripting-core" }
+melyth-rigging-core = { path = "../maker/crates/rigging-core" }
+melyth-rigging = { path = "../maker/crates/rigging" }
+melyth-render-core = { path = "../maker/crates/render-core" }
+melyth-render = { path = "../maker/crates/render" }
+melyth-operators = { path = "../maker/crates/operators" }
+melyth-nodes-core = { path = "../maker/crates/nodes-core" }
+melyth-nodes = { path = "../maker/crates/nodes" }
+melyth-modifiers-core = { path = "../maker/crates/modifiers-core" }
+melyth-modifiers = { path = "../maker/crates/modifiers" }
+melyth-modeling-core = { path = "../maker/crates/modeling-core" }
+melyth-modeling = { path = "../maker/crates/modeling" }
+melyth-io-core = { path = "../maker/crates/io-core" }
+melyth-io = { path = "../maker/crates/io" }
+melyth-io-formats = { path = "../maker/crates/io-formats" }
+melyth-interface = { path = "crates/interface" }
+melyth-imaging = { path = "../maker/crates/imaging" }
+melyth-grease-pencil-core = { path = "../maker/crates/grease-pencil-core" }
+melyth-geometry = { path = "../maker/crates/geometry" }
+melyth-freestyle-core = { path = "../maker/crates/freestyle-core" }
+melyth-foundation = { path = "../maker/crates/foundation" }
+melyth-interface-draw = { path = "crates/interface-draw" }
+melyth-engine-foundation = { path = "../maker/crates/engine-foundation" }
+melyth-action-values = { path = "../maker/crates/action-values" }
+melyth-message-digest = { path = "../maker/crates/message-digest" }
+melyth-engine = { path = "../maker/crates/engine" }
+melyth-document-tools = { path = "../maker/crates/document-tools" }
+melyth-document = { path = "../maker/crates/document" }
+melyth-curves-core = { path = "../maker/crates/curves-core" }
+melyth-curves = { path = "../maker/crates/curves" }
+melyth-compositing-core = { path = "../maker/crates/compositing-core" }
+melyth-compositing = { path = "../maker/crates/compositing" }
+melyth-assets-core = { path = "../maker/crates/assets-core" }
+melyth-assets = { path = "../maker/crates/assets" }
+melyth-application = { path = "../maker/crates/application" }
+melyth-interface-orchestrator = { path = "crates/interface-orchestrator" }
+melyth-hosting = { path = "crates/hosting" }
+melyth-animation-core = { path = "../maker/crates/animation-core" }
+melyth-actions-core = { path = "../maker/crates/actions-core" }
+melyth-connection-values = { path = "../maker/crates/connection-values" }
+melyth-engine-session = { path = "../maker/crates/engine-session" }
+melyth-actions = { path = "../maker/crates/actions" }
+melyth-project-data-blocks-volume = { path = "../maker/packages/project-data-blocks-volume", version = "0.0.1" }
+melyth-project-part-record = { path = "../maker/packages/project-part-record", version = "0.0.1" }
+melyth-evaluate-primitives-core-curve-strands = { path = "../maker/packages/evaluate-primitives-core-curve-strands", version = "0.0.1" }
+melyth-mcp = { path = "../maker/crates/mcp" }
+melyth-engine-library = { path = "../maker/crates/engine-library" }
+melyth-nodes-geometry-core-mesh-to-curves = { path = "../maker/packages/nodes-geometry-core-mesh-to-curves", version = "0.0.1" }
+melyth-nodes-bundle-core-curve-primitive = { path = "../maker/packages/nodes-bundle-core-curve-primitive", version = "0.0.1" }
+melyth-nodes-operation-core-curve-write = { path = "../maker/packages/nodes-operation-core-curve-write", version = "0.0.1" }
+melyth-nodes-operation-core-curve = { path = "../maker/packages/nodes-operation-core-curve", version = "0.0.1" }
+melyth-nodes-add-core-xpbd-effectors = { path = "../maker/packages/nodes-add-core-xpbd-effectors", version = "0.0.1" }
+glam = { version = "0.33", features = ["serde", "bytemuck"] }
+bytemuck = { version = "1", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+realfft = "3.5"
+rustfft = "6.4"
+openusd = "0.8"
+unicode-ident = "1"
+openusd-schemas = { version = "0.8", features = ["geom", "lux", "shade", "skel", "vol"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "bmp", "tga", "tiff", "hdr", "exr"] }
+png = "0.18"
+tiff = { version = "0.11", default-features = false, features = ["deflate", "lzw"] }
+exr = "1.74"
+ravif = { version = "0.13", default-features = false }
+rav1e = { version = "0.8", default-features = false }
+avif-serialize = "0.8"
+hayro-jpeg2000 = { version = "0.4", default-features = false, features = ["std"] }
+webp = { version = "0.3", default-features = false }
+flate2 = "1.1"
+jpeg-decoder = { version = "0.3", default-features = false }
+naga = { version = "30", default-features = false, features = ["wgsl-in"] }
+ttf-parser = { version = "0.25", default-features = false, features = ["std"] }
+wgpu = { version = "30", default-features = false, features = ["std", "parking_lot", "metal", "wgsl"] }
+pollster = "0.4"
+base64 = "0.23"
+schemars = "1"
+syn = { version = "2", features = ["full", "visit"] }
+quote = "1"
+proc-macro2 = "1"
+toml = "1"
+gltf = { version = "1.4", default-features = false, features = ["utils", "names", "extras"] }
+miniz_oxide = "0.8"
+roxmltree = { version = "0.21", default-features = false }
+fancy-regex = { version = "0.14", default-features = false, features = ["perf", "unicode"] }
+num-bigint = "0.4"
+num-integer = "0.1"
+num-traits = "0.2"
+symphonia = { version = "0.5", default-features = false, features = ["all-codecs", "all-formats"] }
+hound = "3.5"
+nalgebra = { version = "0.34", default-features = false, features = ["std"] }
+levenberg-marquardt = "0.15"
+ruzstd = "0.9"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+
+# Debug info is most of what a dev build writes to disk. Our crates keep line tables, so panics
+# and backtraces still name file:line; dependencies carry none, since nobody steps through wgpu.
+[profile.dev]
+opt-level = 0
+debug = false
+
+[profile.dev.package.melyth-rigging-core]
+opt-level = 1
+[profile.dev.package.melyth-render-core]
+opt-level = 1
+[profile.dev.package.melyth-render]
+opt-level = 1
+[profile.dev.package.melyth-nodes-core]
+opt-level = 1
+[profile.dev.package.melyth-modeling-core]
+opt-level = 1
+[profile.dev.package.melyth-modeling]
+opt-level = 1
+[profile.dev.package.melyth-interface]
+opt-level = 1
+[profile.dev.package.melyth-imaging]
+opt-level = 1
+[profile.dev.package.melyth-geometry]
+opt-level = 1
+[profile.dev.package.melyth-foundation]
+opt-level = 1
+[profile.dev.package.melyth-engine]
+opt-level = 1
+[profile.dev.package.melyth-curves]
+opt-level = 1
+[profile.dev.package.melyth-compositing-core]
+opt-level = 1
+[profile.dev.package.melyth-compositing]
+opt-level = 1
+[profile.dev.package.melyth-operators]
+opt-level = 1
+[profile.dev.package.melyth-nodes]
+opt-level = 1
+[profile.dev.package.melyth-document-tools]
+opt-level = 1
+[profile.dev.package.glam]
+opt-level = 3
+[profile.dev.package.roxmltree]
+opt-level = 3
+
+[profile.dev.package.png]
+opt-level = 3
+
+[profile.dev.package.fdeflate]
+opt-level = 3
+
+[profile.dev.package.flate2]
+opt-level = 3
+
+[profile.dev.package.miniz_oxide]
+opt-level = 3
+
+[profile.dev.package.crc32fast]
+opt-level = 3
+
+[profile.dev.package.simd-adler32]
+opt-level = 3
+
+[profile.dev.package.zlib-rs]
+opt-level = 3
+
+[profile.dev.package.ttf-parser]
+opt-level = 2
+
+[profile.dev.package."*"]
+opt-level = 1
+debug = false
+
+[profile.dev.build-override]
+opt-level = 1
+debug = false
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+strip = true
+panic = "abort"
+
+[profile.fast]
+inherits = "release"
+lto = false
+codegen-units = 16
+

@@ -1,0 +1,134 @@
+panel	bone	BONE_PT_context_bone			0	1	1fffbfff8000000e000000000000000	
+node	body	0			property	property.name	Bone.name	Name	text	Bone	
+panel	bone	BONE_PT_transform	Transform		0	0	1fffbf030000000c000000000000000	
+node	body	0	1fffbf0200000008000000000000000		property	property.location	PoseBone.location	Location	number	0 m|0 m|0 m	
+node	body	0	1fffbf0200000008000000000000000		property	property.lock_location	PoseBone.lock_location	Lock Location	toggle	0	
+node	body	0	when context.bone && context.object && PoseBone.rotation_mode == "AXIS_ANGLE"		property	property.rotation_axis_angle	PoseBone.rotation_axis_angle	Rotation	number	0.0,0.0,1.0,0.0	
+node	body	0	when context.bone && context.object && PoseBone.rotation_mode != "QUATERNION" && PoseBone.rotation_mode != "AXIS_ANGLE"		property	property.rotation_euler	PoseBone.rotation_euler	Rotation	number	0.0,0.0,0.0	
+node	body	0	1fff800100000004000000000000000		property	property.head	Bone.head	Head	number	0 m|0 m|0 m	
+node	body	0	1fff800100000004000000000000000		property	property.tail	Bone.tail	Tail	number	0 m|0 m|1 m	
+node	body	0	1fffbf0200000008000000000000000		property	property.rotation_quaternion	PoseBone.rotation_quaternion	Rotation	number	1.000|0.000|0.000|0.000	
+node	body	0	1fffbf0200000008000000000000000		property	property.lock_rotation_w	PoseBone.lock_rotation_w	Lock Rotation (4D Angle)	toggle	0	
+node	body	0	1fffbf0200000008000000000000000		property	property.lock_rotation	PoseBone.lock_rotation	Lock Rotation	toggle	0	
+node	body	0	1fffbf0200000008000000000000000		property	property.rotation_mode	PoseBone.rotation_mode	Mode	choice	Quaternion (WXYZ)	
+node	body	0	1fff800100000004000000000000000		property	property.roll	EditBone.roll	Roll	number	0°	
+node	body	0	1fff800100000004000000000000000		property	property.length	Bone.length	Length	number	1 m	
+node	body	0	1fff800100000004000000000000000		property	property.lock	EditBone.lock	Lock	toggle	0	
+node	body	0	1fffbf0200000008000000000000000		property	property.scale	PoseBone.scale	Scale	number	1.000|1.000|1.000	
+node	body	0	1fffbf0200000008000000000000000		property	property.lock_scale	PoseBone.lock_scale	Lock Scale	toggle	0	
+panel	bone	BONE_PT_curved	Bendy Bones		1	0	1fffbfff8000000e000000000000000	
+node	body	0	1fffbfff8000000e000000000000000		property	property.bbone_segments	Bone.bbone_segments	Segments	number	1	
+node	body	0	1fffbfff8000000e000000000000000		property	property.bbone_x	Bone.bbone_x	Display Size X	number	0.10000	
+node	body	0	1fffbfff8000000e000000000000000		property	property.bbone_z	Bone.bbone_z	Z	number	0.10000	
+node	body	0	1fffbfff8000000e000000000000000		property	property.bbone_mapping_mode	Bone.bbone_mapping_mode	Vertex Mapping	choice	Straight	
+node	body	0	1fffbfff8000000e000000000000000		property	property.bbone_curveinx	Bone.bbone_curveinx	Curve In X	number	0.00000	
+node	body	0	1fffbfff8000000e000000000000000		property	property.bbone_curveinz	Bone.bbone_curveinz	Z	number	0.00000	
+node	body	0	1fffbfff8000000e000000000000000		property	property.bbone_curveoutx	Bone.bbone_curveoutx	Curve Out X	number	0.00000	
+node	body	0	1fffbfff8000000e000000000000000		property	property.bbone_curveoutz	Bone.bbone_curveoutz	Z	number	0.00000	
+node	body	0	1fffbfff8000000e000000000000000		property	property.bbone_rollin	Bone.bbone_rollin	Roll In	number	0°	
+node	body	0	1fffbfff8000000e000000000000000		property	property.bbone_rollout	Bone.bbone_rollout	Out	number	0°	
+node	body	0	1fffbfff8000000e000000000000000		property	property.use_endroll_as_inroll	Bone.use_endroll_as_inroll	Inherit End Roll	toggle	0	
+node	body	0	1fffbfff8000000e000000000000000		property	property.bbone_scalein	Bone.bbone_scalein	Scale In	number	1.000|1.000|1.000	
+node	body	0	1fffbfff8000000e000000000000000		property	property.bbone_scaleout	Bone.bbone_scaleout	Scale Out	number	1.000|1.000|1.000	
+node	body	0	1fffbffe8000000a000000000000000		property	property.bbone_easein	Bone.bbone_easein	Ease In	number	0.000	
+node	body	0	1fffbffe8000000a000000000000000		property	property.bbone_easeout	Bone.bbone_easeout	Out	number	0.000	
+node	body	0	1fff800100000004000000000000000		property	property.bbone_easein	Bone.bbone_easein	Ease In	number	1.000	
+node	body	0	1fff800100000004000000000000000		property	property.bbone_easeout	Bone.bbone_easeout	Out	number	1.000	
+node	body	0	1fffbfff8000000e000000000000000		property	property.use_scale_easing	Bone.use_scale_easing	Scale Easing	toggle	0	
+node	body	0	1fffbfff8000000e000000000000000		property	property.bbone_handle_type_start	Bone.bbone_handle_type_start	Start Handle	choice	Automatic	
+node	body	0	1fffbfff8000000e000000000000000		label	Scale
+node	body	0	when		active	EditBone.bbone_handle_type_start != "AUTO"
+node	body	1	when		active	EditBone.bbone_segments > 1
+node	body	2	when		property	property.bbone_custom_handle_start	EditBone.bbone_custom_handle_start	Custom	search		
+node	body	0	1fffbfff8000000e000000000000000		property	property.bbone_handle_use_scale_start	Bone.bbone_handle_use_scale_start	X	toggle	0	
+node	body	0	1fffbfff8000000e000000000000000		property	property.bbone_handle_use_scale_start	Bone.bbone_handle_use_scale_start	Y	toggle	0	
+node	body	0	1fffbfff8000000e000000000000000		property	property.bbone_handle_use_scale_start	Bone.bbone_handle_use_scale_start	Z	toggle	0	
+node	body	0	1fffbfff8000000e000000000000000		property	property.bbone_handle_use_ease_start	Bone.bbone_handle_use_ease_start	Ease	toggle	0	
+node	body	0	1fffbfff8000000e000000000000000		property	property.bbone_handle_type_end	Bone.bbone_handle_type_end	End Handle	choice	Automatic	
+node	body	0	when		active	EditBone.bbone_handle_type_end != "AUTO"
+node	body	1	when		active	EditBone.bbone_segments > 1
+node	body	2	when		property	property.bbone_custom_handle_end	EditBone.bbone_custom_handle_end	Custom	search		
+node	body	0	1fffbfff8000000e000000000000000		property	property.bbone_handle_use_scale_end	Bone.bbone_handle_use_scale_end	X	toggle	0	
+node	body	0	1fffbfff8000000e000000000000000		property	property.bbone_handle_use_scale_end	Bone.bbone_handle_use_scale_end	Y	toggle	0	
+node	body	0	1fffbfff8000000e000000000000000		property	property.bbone_handle_use_scale_end	Bone.bbone_handle_use_scale_end	Z	toggle	0	
+node	body	0	1fffbfff8000000e000000000000000		property	property.bbone_handle_use_ease_end	Bone.bbone_handle_use_ease_end	Ease	toggle	0	
+panel	bone	BONE_PT_relations	Relations		1	0	1fffbfff8000000e000000000000000	
+node	body	0	1fffbffe8000000a000000000000000		property	property.parent	Bone.parent	Parent	reference	None	
+node	body	0	when !context.bone		property	property.parent	EditBone.parent	Parent	search		
+node	body	0	1fffbffe8000000a000000000000000		property	property.use_relative_parent	Bone.use_relative_parent	Relative Parenting	toggle	0	
+node	body	0	1fffbfff8000000e000000000000000		property	property.use_connect	Bone.use_connect	Connected	toggle	0	
+node	body	0	1fffbfff8000000e000000000000000		property	property.use_local_location	Bone.use_local_location	Local Location	toggle	1	
+node	body	0	1fffbfff8000000e000000000000000		property	property.use_inherit_rotation	Bone.use_inherit_rotation	Inherit Rotation	toggle	1	
+node	body	0	1fffbfff8000000e000000000000000		property	property.inherit_scale	Bone.inherit_scale	Inherit Scale	choice	Full	
+panel	bone	BONE_PT_collections	Bone Collections	BONE_PT_relations	0	0	1fffbfff8000000e000000000000000	
+node	body	0			label	Bones
+node	body	0			property	property.is_visible	BoneCollection.is_visible	Visible	toggle	1	
+node	body	0			property	property.is_solo	BoneCollection.is_solo	Solo	toggle	0	
+node	body	0			operator	armature.collection_unassign_named.bone.bones	Remove Bone from Bone Collection	X	
+panel	bone	BONE_PT_inverse_kinematics	Inverse Kinematics		1	0	1fffbf0200000008000000000000000	
+node	body	0	1fffbf0200000008000000000000000		property	property.ik_stretch	PoseBone.ik_stretch	IK Stretch	number	0.000	
+node	body	0	1fffbf0200000008000000000000000		separator
+node	body	0	1fffbf0200000008000000000000000		property	property.lock_ik_x	PoseBone.lock_ik_x	Lock IK X	toggle	0	
+node	body	0	1fffbf0200000008000000000000000		property	property.lock_ik_y	PoseBone.lock_ik_y	Y	toggle	0	
+node	body	0	1fffbf0200000008000000000000000		property	property.lock_ik_z	PoseBone.lock_ik_z	Z	toggle	0	
+node	body	0	1fffbf0200000008000000000000000		property	property.ik_stiffness_x	PoseBone.ik_stiffness_x	Stiffness X	number	0.000	
+node	body	0	1fffbf0200000008000000000000000		property	property.ik_stiffness_y	PoseBone.ik_stiffness_y	Y	number	0.000	
+node	body	0	1fffbf0200000008000000000000000		property	property.ik_stiffness_z	PoseBone.ik_stiffness_z	Z	number	0.000	
+node	body	0	1fffbf0200000008000000000000000		property	property.use_ik_limit_x	PoseBone.use_ik_limit_x	Limit X	toggle	0	
+node	body	0	1fffbf0200000008000000000000000		property	property.ik_min_x	PoseBone.ik_min_x	Min	number	-180°	
+node	body	0	1fffbf0200000008000000000000000		property	property.ik_max_x	PoseBone.ik_max_x	Max	number	180°	
+node	body	0	1fffbf0200000008000000000000000		separator
+node	body	0	1fffbf0200000008000000000000000		property	property.use_ik_limit_y	PoseBone.use_ik_limit_y	Limit Y	toggle	0	
+node	body	0	1fffbf0200000008000000000000000		property	property.ik_min_y	PoseBone.ik_min_y	Min	number	-180°	
+node	body	0	1fffbf0200000008000000000000000		property	property.ik_max_y	PoseBone.ik_max_y	Max	number	180°	
+node	body	0	1fffbf0200000008000000000000000		separator
+node	body	0	1fffbf0200000008000000000000000		property	property.use_ik_limit_z	PoseBone.use_ik_limit_z	Limit Z	toggle	0	
+node	body	0	1fffbf0200000008000000000000000		property	property.ik_min_z	PoseBone.ik_min_z	Min	number	-180°	
+node	body	0	1fffbf0200000008000000000000000		property	property.ik_max_z	PoseBone.ik_max_z	Max	number	180°	
+node	body	0	1fffbf0200000008000000000000000		separator
+node	body	0	1fffbf0000000000000000000000000		property	property.use_ik_rotation_control	PoseBone.use_ik_rotation_control	Control Rotation	toggle	0	
+node	body	0	1fffbf0000000000000000000000000		property	property.ik_rotation_weight	PoseBone.ik_rotation_weight	IK Rotation Weight	number	0.000	
+panel	bone	BONE_PT_deform	Deform		1	0	1fffbfff8000000e000000000000000	
+node	header	0			property	property.use_deform	Bone.use_deform	Deform	toggle	1	
+node	body	0			property	property.envelope_distance	Bone.envelope_distance	Envelope Distance	number	0.25 m	
+node	body	0			property	property.envelope_weight	Bone.envelope_weight	Envelope Weight	number	1.000	
+node	body	0			property	property.use_envelope_multiply	Bone.use_envelope_multiply	Envelope Multiply	toggle	0	
+node	body	0			separator
+node	body	0			property	property.head_radius	Bone.head_radius	Radius Head	number	0.1 m	
+node	body	0			property	property.tail_radius	Bone.tail_radius	Tail	number	0.05 m	
+panel	bone	BONE_PT_display	Viewport Display		1	0	1fffbfff8000000e000000000000000	
+node	body	0	1fff800100000004000000000000000		property	property.hide	Bone.hide	Hide	toggle	0	
+node	body	0	1fffbfff8000000e000000000000000		property	property.hide_select	Bone.hide_select	Selectable	toggle	0	
+node	body	0	1fffbffe8000000a000000000000000		property	property.hide	Bone.hide	Hide	toggle	0	
+node	body	0	1fffbfff8000000e000000000000000		property	property.display_type	Bone.display_type	Display As	choice	Armature Defined	
+node	body	0	1fffbfff8000000e000000000000000		property	property.palette	BoneColor.palette	Bone Color	choice	Default Colors	
+node	body	0	1fffbffe8000000a000000000000000		operator	armature.copy_bone_color_to_selected	Copy Colors to Selected	UV_SYNC_SELECT	
+node	body	0	1fffbffe8000000a000000000000000		property	property.palette	BoneColor.palette	Pose Bone Color	choice	Default Colors	
+node	body	0	1fffbffe8000000a000000000000000		operator	armature.copy_bone_color_to_selected.pose	Copy Colors to Selected	COPY_ID	
+node	body	0	when !context.bone && context.edit_bone && BoneColor.is_custom		property	property.normal	ThemeBoneColorSet.normal		number	0.0,0.0,0.0	
+node	body	0	when !context.bone && context.edit_bone && BoneColor.is_custom		property	property.select	ThemeBoneColorSet.select		number	0.0,0.0,0.0	
+node	body	0	when !context.bone && context.edit_bone && BoneColor.is_custom		property	property.active	ThemeBoneColorSet.active		number	0.0,0.0,0.0	
+node	body	0	when context.bone && context.object && BoneColor.is_custom		property	property.normal	ThemeBoneColorSet.normal		number	0.0,0.0,0.0	
+node	body	0	when context.bone && context.object && BoneColor.is_custom		property	property.select	ThemeBoneColorSet.select		number	0.0,0.0,0.0	
+node	body	0	when context.bone && context.object && BoneColor.is_custom		property	property.active	ThemeBoneColorSet.active		number	0.0,0.0,0.0	
+node	body	0	when context.bone && context.object && BoneColor.is_custom		property	property.normal	ThemeBoneColorSet.normal		number	0.0,0.0,0.0	
+node	body	0	when context.bone && context.object && BoneColor.is_custom		property	property.select	ThemeBoneColorSet.select		number	0.0,0.0,0.0	
+node	body	0	when context.bone && context.object && BoneColor.is_custom		property	property.active	ThemeBoneColorSet.active		number	0.0,0.0,0.0	
+panel	bone	BONE_PT_display_custom_shape	Custom Shape	BONE_PT_display	0	0	1fffbffe8000000a000000000000000	
+node	body	0			property	property.custom_shape	PoseBone.custom_shape	Custom Object	reference	None	
+node	body	0			separator
+node	body	0			property	property.custom_shape_translation	PoseBone.custom_shape_translation	Translation	number	0.00000|0.00000|0.00000	
+node	body	0			property	property.custom_shape_rotation_euler	PoseBone.custom_shape_rotation_euler	Rotation	number	0°|0°|0°	
+node	body	0			property	property.custom_shape_scale_xyz	PoseBone.custom_shape_scale_xyz	Scale	number	1.000|1.000|1.000	
+node	body	0	when		active	context.object && context.bone && PoseBone.custom_shape
+node	body	1	when context.object && context.bone		property	property.custom_shape_transform	PoseBone.custom_shape_transform	Override Transform	search		
+node	body	0			property	property.use_transform_at_custom_shape	PoseBone.use_transform_at_custom_shape	Affect Gizmo	toggle	0	
+node	body	0			property	property.use_transform_around_custom_shape	PoseBone.use_transform_around_custom_shape	Use As Pivot	toggle	0	
+node	body	0			property	property.use_custom_shape_bone_size	PoseBone.use_custom_shape_bone_size	Scale to Bone Length	toggle	1	
+node	body	0			separator
+node	body	0			property	property.show_wire	Bone.show_wire	Wireframe	toggle	0	
+node	body	0			property	property.custom_shape_wire_width	PoseBone.custom_shape_wire_width	Wire Width	number	1.00	
+panel	bone	BONE_PT_custom_props	Custom Properties		1	0	1fffbfff8000000e000000000000000	
+node	body	0	1fff80fc80000002000000000000000		operator	wm.properties_add.active_bone	New		
+node	body	0	1fff800100000004000000000000000		operator	wm.properties_add.edit_bone	New		
+node	body	0	1fffbf0200000008000000000000000		operator	wm.properties_add.active_pose_bone	New		

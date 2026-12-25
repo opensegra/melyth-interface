@@ -1,0 +1,46 @@
+operation	gap	detail
+curve.cyclic_toggle	no Melyth action	direction
+curve.de_select_first	no Melyth action	
+curve.de_select_last	no Melyth action	
+curve.decimate	no Melyth action	ratio
+curve.delete	no Melyth action	type
+curve.dissolve_verts	no Melyth action	
+curve.duplicate	no Melyth action	
+curve.extrude	no Melyth action	mode
+curve.handle_type_set	no Melyth action	type
+curve.hide	no Melyth action	unselected
+curve.make_segment	no Melyth action	
+curve.normals_make_consistent	no Melyth action	calc_length
+curve.radius_set	no Melyth action	radius
+curve.reveal	no Melyth action	select
+curve.select_all	no Melyth action	action
+curve.select_less	no Melyth action	
+curve.select_linked	no Melyth action	
+curve.select_linked_pick	no Melyth action	deselect
+curve.select_more	no Melyth action	
+curve.select_next	no Melyth action	
+curve.select_nth	no Melyth action	skip,nth,offset
+curve.select_previous	no Melyth action	
+curve.select_random	no Melyth action	ratio,seed,action
+curve.select_row	no Melyth action	
+curve.select_similar	no Melyth action	type,compare,threshold
+curve.separate	no Melyth action	
+curve.shade_flat	no Melyth action	
+curve.shade_smooth	no Melyth action	
+curve.shortest_path_pick	no Melyth action	
+curve.smooth	no Melyth action	
+curve.smooth_radius	no Melyth action	
+curve.smooth_tilt	no Melyth action	
+curve.smooth_weight	no Melyth action	
+curve.spin	no Melyth action	center,axis
+curve.spline_type_set	no Melyth action	type,use_handles
+curve.spline_weight_set	no Melyth action	weight
+curve.split	no Melyth action	
+curve.subdivide	no Melyth action	number_cuts
+curve.switch_direction	no Melyth action	
+curve.tilt_clear	no Melyth action	
+font.open	property not taken	filepath
+font.open	property not taken	relative_path
+font.text_copy	no Melyth action	
+font.text_insert_unicode	no Melyth action	
+font.text_paste_from_file	no Melyth action	filepath,hide_props_region,check_existing,filter_blender,filter_backup,filter_image,filter_movie,filter_python,filter_font,filter_sound,filter_text,filter_archive,filter_btx,filter_alembic,filter_usd,filter_obj,filter_volume,filter_folder,filter_blenlib,filemode,display_type,sort_method

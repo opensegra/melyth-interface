@@ -1,0 +1,9 @@
+mod node_editor_drawing_behaviour;
+mod node_editor_region_behaviour;
+mod node_editor_tools_behaviour;
+mod node_editor_without_tree;
+mod node_row_tables;
+mod node_sidebar_template_table;
+mod published_operators;
+mod retained_parts;
+mod sidebar_tables_behaviour;

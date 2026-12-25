@@ -1,0 +1,7 @@
+form	split
+panel	link_library.options		headless
+node	body	0		toggle	relative_path	Relative Path
+node	body	0		toggle	autoselect	Select
+node	body	0		toggle	active_collection	Active Collection
+node	body	0		toggle	instance_collections	Instance Collections
+node	body	0		toggle	instance_object_data	Instance Object Data

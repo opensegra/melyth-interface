@@ -1,0 +1,3 @@
+widget	part	region	control	intent	component	reads	builder	state
+widget:geometry-nodes/1/spreadsheet.show_only_selected	spreadsheet	Footer Header Tools Window	spreadsheet.show_only_selected	intent:SetProperty	Toggle	property:spreadsheet.show_only_selected	crates/interface/src/tree_builders/spreadsheet_builder.rs	unmapped
+widget:geometry-nodes/1/spreadsheet.use_filter	spreadsheet	Footer Header Tools Window	spreadsheet.use_filter	intent:SetProperty	Toggle	property:spreadsheet.use_filter	crates/interface/src/tree_builders/spreadsheet_builder.rs	unmapped

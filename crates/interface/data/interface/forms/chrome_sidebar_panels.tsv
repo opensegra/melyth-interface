@@ -1,0 +1,83 @@
+panel	collections		headless
+node	body	0		toggle	view.collections.local	Local Collections
+node	body	0		each	sidebar.collections
+node	body	1	sidebar.collection_group:{id}	separator
+node	body	1		row
+node	body	2		bound_operator	isolate:{id}	{label}	{detail}
+node	body	2		enabled	sidebar.collection_parent_shown:{id}
+node	body	3	view.collections.shown:{id}	icon_toggle	view.collections.shown:{id}	HIDE_OFF
+node	body	3	!view.collections.shown:{id}	icon_toggle	view.collections.shown:{id}	HIDE_ON
+panel	custom_properties		headless
+node	body	0		each	sidebar.custom_properties
+node	body	1	entry.detail==number	real	{id}	{label}	-1e9	1e9	0.1	3
+node	body	1	entry.detail==flag	toggle	{id}	{label}
+node	body	1	entry.detail==text	text	{id}	{label}
+node	body	1	entry.detail==reals	vector	{id}	{label}	{text:sidebar.custom_length:{id}}	-1e9	1e9	3
+node	body	1	entry.detail==other	disabled
+node	body	2		text	{id}	{label}
+panel	point_median		headless
+node	body	0	!sidebar.points	label	Nothing selected
+node	body	0	sidebar.points	group
+node	body	1		label	{text:sidebar.point_heading}
+node	body	1		vector	median.point.location		3	-1e9	1e9	4
+node	body	1	sidebar.nurbs_weight	real	median.point.nurbs_weight	W	0.01	100	0.1	3
+node	body	1		segmented	view.median_global		global=Global|local=Local
+node	body	1	sidebar.softbody_weight && sidebar.single_point	slider	median.point.softbody_weight	Weight	0	1	3
+node	body	1	sidebar.softbody_weight && !sidebar.single_point	slider	median.point.softbody_weight	Mean Weight	0	1	3
+node	body	1	sidebar.radius && sidebar.single_point	real	median.point.radius	Radius	0	100	0.1	3
+node	body	1	sidebar.radius && !sidebar.single_point	real	median.point.radius	Mean Radius	0	100	0.1	3
+node	body	1	sidebar.tilt && sidebar.single_point	real	median.point.tilt@degrees	Tilt	-21600	21600	1	3	°
+node	body	1	sidebar.tilt && !sidebar.single_point	real	median.point.tilt@degrees	Mean Tilt	-21600	21600	1	3	°
+panel	meta_element		headless
+node	body	0	!sidebar.meta_element	label	Nothing selected
+node	body	0	sidebar.meta_element	group
+node	body	1		vector	{text:sidebar.meta_root}.co	Location	3	-1e9	1e9	4
+node	body	1		real	{text:sidebar.meta_root}.radius	Radius	0	1e9	0.1	3
+node	body	1		real	{text:sidebar.meta_root}.stiffness	Stiffness	0	10	0.1	3
+node	body	1		choice	{text:sidebar.meta_root}.type	Type:	BALL=Ball|CAPSULE=Capsule|PLANE=Plane|ELLIPSOID=Ellipsoid|CUBE=Cube
+node	body	1	text:sidebar.meta_type==CUBE || text:sidebar.meta_type==ELLIPSOID || text:sidebar.meta_type==CAPSULE || text:sidebar.meta_type==PLANE	label	Size:
+node	body	1	text:sidebar.meta_type==CUBE || text:sidebar.meta_type==ELLIPSOID || text:sidebar.meta_type==CAPSULE || text:sidebar.meta_type==PLANE	real	{text:sidebar.meta_root}.size_x	X	0	1e9	0.1	3
+node	body	1	text:sidebar.meta_type==CUBE || text:sidebar.meta_type==ELLIPSOID || text:sidebar.meta_type==PLANE	real	{text:sidebar.meta_root}.size_y	Y	0	1e9	0.1	3
+node	body	1	text:sidebar.meta_type==CUBE || text:sidebar.meta_type==ELLIPSOID	real	{text:sidebar.meta_root}.size_z	Z	0	1e9	0.1	3
+panel	mesh_median		headless
+node	body	0	!sidebar.vertices	label	Nothing selected
+node	body	0	sidebar.vertices	group
+node	body	1	sidebar.single_vertex	label	Vertex:
+node	body	1	!sidebar.single_vertex	label	Median:
+node	body	1		vector	median.location		3	-1e9	1e9	4
+node	body	1		segmented	view.median_global	Space	global=Global|local=Local
+node	body	1	sidebar.single_vertex	label	Vertex Data:
+node	body	1	!sidebar.single_vertex	label	Vertices Data:
+node	body	1	sidebar.single_vertex	slider	median.vertex_bevel_weight	Bevel Weight:	0	1	3
+node	body	1	!sidebar.single_vertex	slider	median.vertex_bevel_weight	Mean Bevel Weight:	0	1	3
+node	body	1	sidebar.single_vertex	slider	median.vertex_crease	Vertex Crease:	0	1	3
+node	body	1	!sidebar.single_vertex	slider	median.vertex_crease	Mean Vertex Crease:	0	1	3
+node	body	1	sidebar.edges	group
+node	body	2	sidebar.single_edge	label	Edge Data:
+node	body	2	!sidebar.single_edge	label	Edges Data:
+node	body	2	sidebar.single_edge	slider	median.edge_bevel_weight	Bevel Weight:	0	1	3
+node	body	2	!sidebar.single_edge	slider	median.edge_bevel_weight	Mean Bevel Weight:	0	1	3
+node	body	2	sidebar.single_edge	slider	median.edge_crease	Crease:	0	1	3
+node	body	2	!sidebar.single_edge	slider	median.edge_crease	Mean Crease:	0	1	3
+panel	vertex_weights		headless
+node	body	0		segmented	tool.vertex_group_subset	Subset	all=All|bone_deform=Deform|other_deform=Other
+node	body	0		each	sidebar.weight_groups
+node	body	1		row
+node	body	2		bound_operator	weight.active:{id}	{label}	{detail}
+node	body	2		enabled	!sidebar.weight_locked:{id}
+node	body	3		slider	weights.{id}	{label}	0	1	3
+node	body	3		bound_operator	weight.paste:{id}		PASTEDOWN
+node	body	3	sidebar.weight_locked:{id}	bound_operator	weight.delete:{id}		LOCKED
+node	body	3	!sidebar.weight_locked:{id}	bound_operator	weight.delete:{id}		X
+node	body	0		row
+node	body	1		bound_operator	weight.normalize	Normalize
+node	body	1		enabled	!sidebar.weight_copy_disabled
+node	body	2		bound_operator	weight.copy	Copy
+panel	pivot_point		headless
+node	body	0		bound_property	{text:pivot.path}		pivot.grid
+panel	icon_view		headless
+node	body	0		bound_property	{text:icon_view.path}		icon_view.control
+panel	flag_set		headless
+node	body	0		column
+node	body	1		each	flag_set.members
+node	body	2		bound_property	{text:flag_set.path}:{id}	{label}	flag_set.toggle	{detail}

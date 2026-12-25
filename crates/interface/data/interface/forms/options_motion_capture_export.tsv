@@ -1,0 +1,9 @@
+form	split
+panel	motion_capture_export.transform	Transform
+node	body	0		real	global_scale	Scale	0.0001	1000000	0.1	3
+node	body	0		options_choice	rotate_mode	Rotation	rotate_mode
+node	body	0		toggle	root_transform_only	Root Translation Only
+node	body	0		toggle	sort_children_by_names	Sort Children By Name
+panel	motion_capture_export.animation	Animation
+node	body	0		whole	frame_start	Frame Start	-1048574	1048574
+node	body	0		whole	frame_end	End	-1048574	1048574

@@ -1,0 +1,20 @@
+editor	region	panel	label	state	path
+node_editor	sidebar.node.node	NODE_PT_active_node_generic	Node	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+node_editor	sidebar.node.node	NODE_PT_active_node_properties	Properties	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+node_editor	sidebar.node.node	NODE_PT_texture_mapping	Texture Mapping	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+node_editor	sidebar.node.node	NODE_PT_active_node_custom_properties	Custom Properties	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+node_editor	sidebar.node.tool	NODE_PT_active_tool	Active Tool	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+node_editor	sidebar.node.view	NODE_PT_backdrop	Backdrop	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+node_editor	sidebar.node.view	NODE_PT_annotation	Annotations	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+node_editor	sidebar.node.options	NODE_PT_quality	Performance	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+node_editor	sidebar.node.group	NODE_PT_node_tree_properties	Group	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+node_editor	sidebar.node.group	NODE_PT_node_tree_animation	Animation	data	crates/interface/data/interface/panels/panels_sidebar.tsv
+node_editor	header.node.overlays	NODE_PT_overlay	Overlays	table	crates/interface/data/interface/panels/panels_header.tsv
+node_editor	header.node.gizmos	NODE_PT_gizmo_display	Gizmos	table	crates/interface/data/interface/panels/panels_header.tsv
+node_editor	header.node.slots	NODE_PT_material_slots	Slot	table	crates/interface/data/interface/panels/panels_header.tsv
+node_editor	header.node.tool	NODE_PT_geometry_node_tool_mode	Modes	table	crates/interface/data/interface/panels/panels_header.tsv
+node_editor	header.node.tool	NODE_PT_geometry_node_tool_options	Options	table	crates/interface/data/interface/panels/panels_header.tsv
+node_editor	header.node.tool_object_types	NODE_PT_geometry_node_tool_object_types	Object Types	table	crates/interface/data/interface/panels/panels_header.tsv
+node_editor	header.node.color_presets	NODE_PT_node_color_presets	Color Presets	table	crates/interface/data/interface/panels/panels_header.tsv
+node_editor	toolbar.node.tools	NODE_PT_tools_active	Tools	unbuilt	
+node_editor	sidebar.node.node_wrangler	NODE_PT_nw_node_wrangler	Node Wrangler	unbuilt	

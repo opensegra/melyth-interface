@@ -1,0 +1,1226 @@
+panel	sidebar.item	VIEW3D_PT_transform	Transform		0	0	when context.active_base	
+node	body	0			operator	template.transform	Transform		
+panel	sidebar.item	VIEW3D_PT_vgroup	Vertex Weights		0	0	when context.active_object && Object.type == "MESH" && Object.mode == "EDIT" && #Mesh.active_vertex_weights > 0 || context.active_object && Object.type == "MESH" && Object.mode == "WEIGHT_PAINT" && Mesh.use_paint_mask_vertex && #Mesh.active_vertex_weights > 0	
+node	body	0			operator	template.vertex_weights	Vertex Weights		
+panel	sidebar.item	VIEW3D_PT_context_properties	Properties		1	0	when context.object && Object.mode == "POSE" && context.active_pose_bone && PoseBone.keys || context.object && Object.mode == "EDIT" && Object.type == "ARMATURE" && context.active_bone && Bone.keys || context.object && Object.mode != "POSE" && Object.mode != "EDIT" && Object.keys || context.object && Object.mode != "POSE" && Object.mode != "EDIT" && Object.type != "ARMATURE" && Object.keys || context.object && Object.mode != "POSE" && Object.type != "ARMATURE" && Object.mode != "EDIT" && Object.keys || context.object && Object.mode != "POSE" && Object.type != "ARMATURE" && Object.keys	
+node	body	0			operator	template.custom_properties	Properties		
+panel	sidebar.item	VIEW3D_PT_active_spline	Active Spline		0	0	state in objectCurveModeEdit|objectCurveModeEditParent|engineWorkbench|engineCycles|outputMovie|freestyleOn|viewsStereo|bakeMultiresNormals|bakeMultiresDisplacement|bakeMultiresVector|engineWorkbenchOutputMovie|engineWorkbenchFreestyleOn|engineWorkbenchViewsStereo|engineWorkbenchBakeMultiresNormals|engineWorkbenchBakeMultiresDisplacement|engineWorkbenchBakeMultiresVector|engineCyclesOutputMovie|engineCyclesFreestyleOn|engineCyclesViewsStereo|engineCyclesBakeMultiresNormals|engineCyclesBakeMultiresDisplacement|engineCyclesBakeMultiresVector|outputMovieFreestyleOn|outputMovieViewsStereo|outputMovieBakeMultiresNormals|outputMovieBakeMultiresDisplacement|outputMovieBakeMultiresVector|freestyleOnViewsStereo|freestyleOnBakeMultiresNormals|freestyleOnBakeMultiresDisplacement|freestyleOnBakeMultiresVector|viewsStereoBakeMultiresNormals|viewsStereoBakeMultiresDisplacement|viewsStereoBakeMultiresVector	
+node	body	0			column	0
+node	body	1			column	1
+node	body	2			property	property.use_cyclic_u	Spline.use_cyclic_u	U	toggle	0	
+node	body	1			column	1
+node	body	2	when Spline.type != "POLY" && Object.data is "SurfaceCurve"		property	property.use_cyclic_v	Spline.use_cyclic_v	V	toggle	0	
+node	body	2	when Spline.type == "NURBS"		property	property.use_bezier_u	Spline.use_bezier_u	U	toggle	0	
+node	body	2	when Spline.type == "NURBS" && Object.data is "SurfaceCurve"		property	property.use_bezier_v	Spline.use_bezier_v	V	toggle	0	
+node	body	2	when Spline.type == "NURBS"		property	property.use_endpoint_u	Spline.use_endpoint_u	U	toggle	0	
+node	body	2	when Spline.type == "NURBS" && Object.data is "SurfaceCurve"		property	property.use_endpoint_v	Spline.use_endpoint_v	V	toggle	0	
+node	body	2	when Spline.type == "NURBS"		property	property.order_u	Spline.order_u	Order U	number	0	
+node	body	2	when Spline.type == "NURBS" && Object.data is "SurfaceCurve"		property	property.order_v	Spline.order_v	V	number	0	
+node	body	2			property	property.resolution_u	Spline.resolution_u	Resolution U	number	12	
+node	body	1			separator
+node	body	1			column	0
+node	body	2	when Spline.type != "POLY" && Object.data is "SurfaceCurve"		property	property.resolution_v	Spline.resolution_v	V	number	0	
+node	body	2	when		active	ID.dimensions == "3D"
+node	body	3			property	property.tilt_interpolation	Spline.tilt_interpolation	Interpolation Tilt	choice	Linear	
+node	body	1			property	property.radius_interpolation	Spline.radius_interpolation	Radius	choice	Linear	
+node	body	0			property	property.use_smooth	Spline.use_smooth	Smooth	toggle	1	
+panel	sidebar.tool	VIEW3D_PT_active_tool	Active Tool		0	0	when Area.type == "VIEW_3D"	
+node	body	0			column	0
+node	body	1	state not in objectMeshModeEdit|objectMeshModeSculpt|objectMeshModeVertexPaint|objectMeshModeWeightPaint|objectMeshModeTexturePaint|objectMeshLists2ModeEdit|objectMeshParentModeEdit|objectMeshRotationQuaternionModeEdit|objectMeshRotationAxisAngleModeEdit|objectMeshSelected2ModeEdit|objectMeshParentModeSculpt|objectMeshParentModeVertexPaint|objectMeshParentModeWeightPaint|objectMeshParentModeTexturePaint|objectMeshSelectEdgeModeEdit|objectMeshSelectFaceModeEdit|objectCurveModeEdit|objectPointcloudModeEdit|objectLatticeModeEdit|objectMetaModeEdit|objectFontModeEdit|objectCurvesModeEdit|objectArmatureModeEdit|objectArmatureModePose|objectCurveModeEditParent|objectPointcloudModeEditParent|objectLatticeModeEditParent|objectMetaModeEditParent|objectFontModeEditParent|objectCurvesModeEditParent|objectArmatureModeEditParent|objectArmatureModePoseParent|objectArmatureModePoseIksolverItasc|objectArmatureModePoseIksolverItascSimulation|objectArmatureModePoseIksolverItascSimulationStepsFixed|objectArmatureModePoseIksolverItascSolverDls|objectArmatureModePoseIksolverItascSimulationSolverDls|objectArmatureModePoseIksolverItascSimulationStepsFixedSolverDls		operator	template.active_tool_name	Select Box		
+node	body	1	state in objectMeshModeSculpt|objectMeshModeVertexPaint|objectMeshModeWeightPaint|objectMeshModeTexturePaint|objectMeshParentModeSculpt|objectMeshParentModeVertexPaint|objectMeshParentModeWeightPaint|objectMeshParentModeTexturePaint|engineWorkbench|engineCycles|outputMovie|freestyleOn|viewsStereo|bakeMultiresNormals|bakeMultiresDisplacement|bakeMultiresVector|engineWorkbenchOutputMovie|engineWorkbenchFreestyleOn|engineWorkbenchViewsStereo|engineWorkbenchBakeMultiresNormals|engineWorkbenchBakeMultiresDisplacement|engineWorkbenchBakeMultiresVector|engineCyclesOutputMovie|engineCyclesFreestyleOn|engineCyclesViewsStereo|engineCyclesBakeMultiresNormals|engineCyclesBakeMultiresDisplacement|engineCyclesBakeMultiresVector|outputMovieFreestyleOn|outputMovieViewsStereo|outputMovieBakeMultiresNormals|outputMovieBakeMultiresDisplacement|outputMovieBakeMultiresVector|freestyleOnViewsStereo|freestyleOnBakeMultiresNormals|freestyleOnBakeMultiresDisplacement|freestyleOnBakeMultiresVector|viewsStereoBakeMultiresNormals|viewsStereoBakeMultiresDisplacement|viewsStereoBakeMultiresVector		operator	template.active_tool_name	Brush		
+node	body	1	state not in objectMeshModeEdit|objectMeshLists2ModeEdit|objectMeshParentModeEdit|objectMeshRotationQuaternionModeEdit|objectMeshRotationAxisAngleModeEdit|objectMeshSelected2ModeEdit|objectMeshSelectEdgeModeEdit|objectMeshSelectFaceModeEdit|objectCurveModeEdit|objectPointcloudModeEdit|objectLatticeModeEdit|objectMetaModeEdit|objectFontModeEdit|objectCurvesModeEdit|objectArmatureModeEdit|objectArmatureModePose|objectCurveModeEditParent|objectPointcloudModeEditParent|objectLatticeModeEditParent|objectMetaModeEditParent|objectFontModeEditParent|objectCurvesModeEditParent|objectArmatureModeEditParent|objectArmatureModePoseParent|objectArmatureModePoseIksolverItasc|objectArmatureModePoseIksolverItascSimulation|objectArmatureModePoseIksolverItascSimulationStepsFixed|objectArmatureModePoseIksolverItascSolverDls|objectArmatureModePoseIksolverItascSimulationSolverDls|objectArmatureModePoseIksolverItascSimulationStepsFixedSolverDls		separator
+node	body	1			row	0
+node	body	2	state not in objectMeshModeEdit|objectMeshModeSculpt|objectMeshModeVertexPaint|objectMeshModeWeightPaint|objectMeshModeTexturePaint|objectMeshLists2ModeEdit|objectMeshParentModeEdit|objectMeshRotationQuaternionModeEdit|objectMeshRotationAxisAngleModeEdit|objectMeshSelected2ModeEdit|objectMeshParentModeSculpt|objectMeshParentModeVertexPaint|objectMeshParentModeWeightPaint|objectMeshParentModeTexturePaint|objectMeshSelectEdgeModeEdit|objectMeshSelectFaceModeEdit|objectCurveModeEdit|objectPointcloudModeEdit|objectLatticeModeEdit|objectMetaModeEdit|objectFontModeEdit|objectCurvesModeEdit|objectArmatureModeEdit|objectArmatureModePose|objectCurveModeEditParent|objectPointcloudModeEditParent|objectLatticeModeEditParent|objectMetaModeEditParent|objectFontModeEditParent|objectCurvesModeEditParent|objectArmatureModeEditParent|objectArmatureModePoseParent|objectArmatureModePoseIksolverItasc|objectArmatureModePoseIksolverItascSimulation|objectArmatureModePoseIksolverItascSimulationStepsFixed|objectArmatureModePoseIksolverItascSolverDls|objectArmatureModePoseIksolverItascSimulationSolverDls|objectArmatureModePoseIksolverItascSimulationStepsFixedSolverDls		property	property.mode	VIEW3D_OT_select_box.mode		expanded	Set	
+panel	sidebar.tool	VIEW3D_PT_tools_object_options	Options		0	0	state not in objectMeshModeEdit|objectMeshModeSculpt|objectMeshModeVertexPaint|objectMeshModeWeightPaint|objectMeshModeTexturePaint|objectMeshLists2ModeEdit|objectMeshParentModeEdit|objectMeshRotationQuaternionModeEdit|objectMeshRotationAxisAngleModeEdit|objectMeshSelected2ModeEdit|objectMeshParentModeSculpt|objectMeshParentModeVertexPaint|objectMeshParentModeWeightPaint|objectMeshParentModeTexturePaint|objectMeshSelectEdgeModeEdit|objectMeshSelectFaceModeEdit|objectCurveModeEdit|objectPointcloudModeEdit|objectLatticeModeEdit|objectMetaModeEdit|objectFontModeEdit|objectCurvesModeEdit|objectArmatureModeEdit|objectArmatureModePose|objectCurveModeEditParent|objectPointcloudModeEditParent|objectLatticeModeEditParent|objectMetaModeEditParent|objectFontModeEditParent|objectCurvesModeEditParent|objectArmatureModeEditParent|objectArmatureModePoseParent|objectArmatureModePoseIksolverItasc|objectArmatureModePoseIksolverItascSimulation|objectArmatureModePoseIksolverItascSimulationStepsFixed|objectArmatureModePoseIksolverItascSolverDls|objectArmatureModePoseIksolverItascSimulationSolverDls|objectArmatureModePoseIksolverItascSimulationStepsFixedSolverDls	
+panel	sidebar.tool	VIEW3D_PT_tools_object_options_transform	Transform	VIEW3D_PT_tools_object_options	0	1		
+node	body	0			column	1
+node	body	1			property	property.use_transform_data_origin	ToolSettings.use_transform_data_origin	Origins	toggle	0	
+node	body	1			property	property.use_transform_pivot_point_align	ToolSettings.use_transform_pivot_point_align	Locations	toggle	0	
+node	body	1			property	property.use_transform_skip_children	ToolSettings.use_transform_skip_children	Parents	toggle	0	
+panel	sidebar.tool	WORKSPACE_PT_main	Workspace		1	0		
+node	body	0			property	property.use_pin_scene	WorkSpace.use_pin_scene	Pin Scene	toggle	0	
+node	body	0			property	property.object_mode	WorkSpace.object_mode	Mode	choice	Object Mode	
+node	body	0			property	property.sequencer_scene	WorkSpace.sequencer_scene	Sequencer Scene	reference	None	#159
+node	body	0			property	property.use_scene_time_sync	WorkSpace.use_scene_time_sync	Sync Scene Time	toggle	0	#159
+panel	sidebar.tool	WORKSPACE_PT_addons	Filter Add-ons	WORKSPACE_PT_main	0	0		
+node	header	0			property	property.use_filter_by_owner	WorkSpace.use_filter_by_owner		toggle	0	#157
+node	body	0			list	addons	Add-on	8
+node	body	0	when		operator	wm.owner_disable	Disable Add-on	CHECKBOX_HLT	
+panel	sidebar.tool	WORKSPACE_PT_custom_props	Custom Properties	WORKSPACE_PT_main	1	0	when context.workspace	
+node	body	0			row	0
+node	body	1			operator	wm.properties_add.workspace	New	ADD	#157
+panel	sidebar.tool	VIEW3D_PT_tools_brush_falloff_frontface	Front-Face Falloff		1	0	when context.weight_paint_object || context.vertex_paint_object	
+node	body	0			property	property.use_frontface_falloff		Use Front-Face Falloff	toggle	0	
+node	body	0	when		active	Brush.use_frontface_falloff
+node	body	1			property	property.falloff_angle	Brush.falloff_angle	Angle	number	0°	
+panel	sidebar.tool	VIEW3D_PT_tools_particlemode	Particle Tool		0	0	when ToolSettings.particle_edit && ParticleEdit.brush && context.particle_edit_object	
+node	body	0			property	property.size	ParticleBrush.size	Radius	number	70	
+node	body	0			property	property.count	ParticleBrush.count	Count	number	10	
+node	body	0			property	property.use_default_interpolate	ParticleEdit.use_default_interpolate	Interpolate	toggle	0	
+node	body	0			property	property.steps	ParticleBrush.steps	Steps	number	10	
+node	body	0			property	property.default_key_count	ParticleEdit.default_key_count	Keys	number	5	
+node	body	0			property	property.strength	ParticleBrush.strength	Strength	number	1.000	
+node	body	0			property	property.length_mode	ParticleBrush.length_mode	Length Mode	choice	Grow	
+node	body	0			property	property.puff_mode	ParticleBrush.puff_mode	Puff Mode	choice	Add	
+node	body	0			property	property.use_puff_volume	ParticleBrush.use_puff_volume	Puff Volume	toggle	0	
+node	body	0			property	property.use_emitter_deflect	ParticleEdit.use_emitter_deflect	Deflect Emitter	toggle	1	
+node	body	0	when		active	ParticleEdit.use_emitter_deflect
+node	body	1			property	property.emitter_distance	ParticleEdit.emitter_distance	Emitter Distance	number	0.25 m	
+panel	sidebar.tool	VIEW3D_PT_tools_particlemode_options	Options		1	0		
+node	body	0			property	property.type	ParticleEdit.type	Editing Type	choice	3D Viewport	
+node	body	0			list		List	5
+node	body	0			label	Point cache must be baked
+node	body	0			label	in memory to enable editing!
+node	body	0	when ParticleEdit.type == "PARTICLES" && Object.particle_systems && #Object.particle_systems > 1		list	particle_systems		2
+node	body	0	when ParticleEdit.type == "PARTICLES" && Object.particle_systems && ParticleSystem.point_cache && #PointCache.point_caches > 1 || ParticleEdit.type != "PARTICLES" && type == ParticleEdit.type && point_cache && #PointCache.point_caches > 1		list	point_caches		2
+node	body	0	when		active	ParticleEdit.is_editable
+node	body	1			property	property.use_auto_velocity	ParticleEdit.use_auto_velocity	Auto-Velocity	toggle	1	
+node	body	0			separator
+node	body	0	when		active	ParticleEdit.is_editable
+node	body	1			property	property.use_mirror_x	Armature.use_mirror_x	X-Axis Mirror	toggle	0	
+node	body	0	when		active	ParticleEdit.is_editable
+node	body	1			property	property.use_mirror_topology	Mesh.use_mirror_topology	Topology Mirror	toggle	0	
+node	body	0			separator
+node	body	0	when		active	ParticleEdit.is_editable
+node	body	1			property	property.use_preserve_length	ParticleEdit.use_preserve_length	Strand Lengths	toggle	1	
+node	body	0	when		active	ParticleEdit.is_editable
+node	body	1			property	property.use_preserve_root	ParticleEdit.use_preserve_root	Root Positions	toggle	1	
+panel	sidebar.tool	VIEW3D_PT_tools_particlemode_options_shapecut	Cut Particles to Shape	VIEW3D_PT_tools_particlemode_options	1	0		
+node	body	0			property	property.shape_object	ParticleEdit.shape_object	Shape Object	reference	None	
+node	body	0			operator	particle.shape_cut	Cut		
+panel	sidebar.tool	VIEW3D_PT_tools_particlemode_options_display	Viewport Display	VIEW3D_PT_tools_particlemode_options	0	0		
+node	body	0			column	0
+node	body	1	when		active	ParticleEdit.is_editable
+node	body	2			property	property.display_step	ParticleEdit.display_step	Path Steps	number	2	
+node	body	1	when		active	ParticleEdit.is_editable
+node	body	2			property	property.show_particles	ParticleEdit.show_particles	Particles	toggle	1	
+node	body	0			column	0
+node	body	1			row	1
+node	body	2			row	1
+node	body	3			property	property.use_fade_time	ParticleEdit.use_fade_time		toggle	0	
+node	body	3			row	1
+node	body	4	when		active	ParticleEdit.use_fade_time
+node	body	5			property	property.fade_frames	ParticleEdit.fade_frames		number	2	
+panel	sidebar.tool	VIEW3D_PT_tools_particlemode_options_shapecut	Cut Particles to Shape		1	0		
+node	body	0			property	property.shape_object	ParticleEdit.shape_object	Shape Object	reference	None	
+node	body	0			operator	particle.shape_cut	Cut		
+panel	sidebar.tool	VIEW3D_PT_tools_particlemode_options_display	Viewport Display		0	0		
+node	body	0			column	0
+node	body	1	when		active	ParticleEdit.is_editable
+node	body	2			property	property.display_step	ParticleEdit.display_step	Path Steps	number	2	
+node	body	1	when		active	ParticleEdit.is_editable
+node	body	2			property	property.show_particles	ParticleEdit.show_particles	Particles	toggle	1	
+node	body	0			column	0
+node	body	1			row	1
+node	body	2			row	1
+node	body	3			property	property.use_fade_time	ParticleEdit.use_fade_time		toggle	0	
+node	body	3			row	1
+node	body	4	when		active	ParticleEdit.use_fade_time
+node	body	5			property	property.fade_frames	ParticleEdit.fade_frames		number	2	
+panel	sidebar.view	VIEW3D_PT_view3d_properties	View		0	0		
+node	body	0			column	0
+node	body	1			column	0
+node	body	2	when		active	RegionView3D.view_perspective != "CAMERA" || SpaceView3D.region_quadviews
+node	body	3			property	property.lens	SpaceView3D.lens	Focal Length	number	50 mm	
+node	body	1			column	1
+node	body	2			property	property.clip_start	SpaceView3D.clip_start	Clip Start	number	0.01 m	
+node	body	2			property	property.clip_end	SpaceView3D.clip_end	End	number	1000 m	
+node	body	0			separator
+node	body	0			column	0
+node	body	1			row	1
+node	body	2			row	1
+node	body	3			property	property.use_local_camera	SpaceView3D.use_local_camera		toggle	0	
+node	body	3			row	1
+node	body	4	when		enabled	SpaceView3D.use_local_camera
+node	body	5			property	property.camera	SpaceView3D.camera		reference	Camera	
+node	body	1			row	0
+node	body	2	when		active	RegionView3D.view_perspective == "CAMERA"
+node	body	3			property	property.show_camera_passepartout	View3DOverlay.show_camera_passepartout	Passepartout	toggle	1	
+node	body	0			separator
+node	body	0			column	1
+node	body	1	when		active	RegionView3D.view_perspective != "CAMERA"
+node	body	2			property	property.use_render_border	SpaceView3D.use_render_border	Render Region	toggle	0	
+panel	sidebar.view	VIEW3D_PT_view3d_lock	View Lock	VIEW3D_PT_view3d_properties	0	0		
+node	body	0			column	1
+node	body	1			column	0
+node	body	2	when		active	RegionView3D.view_perspective != "CAMERA" || SpaceView3D.region_quadviews
+node	body	3			property	property.lock_object	SpaceView3D.lock_object	Lock to Object	reference	None	
+node	body	0			column	1
+node	body	1	when		active	RegionView3D.view_perspective != "CAMERA" || SpaceView3D.region_quadviews
+node	body	2	when SpaceView3D.lock_object && Object.type == "ARMATURE"		property	property.lock_bone	SpaceView3D.lock_bone	Bone	search		
+node	body	1			property	property.lock_cursor	SpaceView3D.lock_cursor	To 3D Cursor	toggle	0	
+node	body	1			property	property.lock_camera	SpaceView3D.lock_camera	Camera to View	toggle	0	
+node	body	1			property	property.lock_rotation	RegionView3D.lock_rotation	Rotation	toggle	0	
+panel	sidebar.view	VIEW3D_PT_view3d_cursor	3D Cursor		0	0		
+node	body	0			column	0
+node	body	1			property	property.location	View3DCursor.location	Location	number	0 m|0 m|0 m	
+node	body	0			column	0
+node	body	1	when View3DCursor.rotation_mode == "QUATERNION"		property	property.rotation_quaternion	View3DCursor.rotation_quaternion	Rotation	number	1.0,0.0,0.0,0.0	
+node	body	1	when View3DCursor.rotation_mode == "AXIS_ANGLE"		property	property.rotation_axis_angle	View3DCursor.rotation_axis_angle	Rotation	number	0.0,0.0,1.0,0.0	
+node	body	1			property	property.rotation_euler	View3DCursor.rotation_euler	Rotation	number	0°|0°|0°	
+node	body	0			property	property.rotation_mode	View3DCursor.rotation_mode		choice	XYZ Euler	
+panel	sidebar.view	VIEW3D_PT_collections	Collections		1	0		
+node	body	0			operator	template.collections	Collections		
+panel	sidebar.view	VIEW3D_PT_quad_view	Quad View		1	0	when SpaceView3D.region_quadviews	
+node	body	0	when		property	property.lock_rotation	RegionView3D.lock_rotation	Lock Rotation	toggle	0	
+node	body	0	when		enabled	RegionView3D.lock_rotation
+node	body	1	when		property	property.show_sync_view	RegionView3D.show_sync_view	Sync Zoom/Pan	toggle	0	
+node	body	0	when		enabled	RegionView3D.lock_rotation && RegionView3D.show_sync_view
+node	body	1	when		property	property.use_box_clip	RegionView3D.use_box_clip	Clip Contents	toggle	0	
+panel	sidebar.view	VIEW3D_PT_grease_pencil	Annotations		1	0		
+node	header	0	when Space.type != "VIEW_3D" && Space.type != "TOPBAR" && Space.type != "SEQUENCE_EDITOR" && Space.type != "IMAGE_EDITOR" && Space.type != "NODE_EDITOR" && Space.type != "PROPERTIES"		property	property.show_annotation	SpaceClipEditor.show_annotation		toggle	1	
+node	body	0	when Space.type == "CLIP_EDITOR"		property	property.annotation_source	SpaceClipEditor.annotation_source	Annotation Source	expanded	Clip	
+node	body	0			operator	template.ID	Data-Block		#158
+node	body	0	when context.annotation_data_owner && context.annotation_data && Annotation.layers		list	layers		3
+node	body	0	when context.annotation_data_owner && context.annotation_data && Annotation.layers		operator	gpencil.layer_annotation_add		ADD	
+node	body	0	when context.annotation_data_owner && context.annotation_data && Annotation.layers		operator	gpencil.layer_annotation_remove		REMOVE	
+node	body	0	when context.annotation_data_owner && context.annotation_data && Annotation.layers && context.active_annotation_layer && #Annotation.layers > 1		operator	gpencil.layer_annotation_move		TRIA_UP	
+node	body	0	when context.annotation_data_owner && context.annotation_data && Annotation.layers && context.active_annotation_layer && #Annotation.layers > 1		operator	gpencil.layer_annotation_move		TRIA_DOWN	
+node	body	0	when context.annotation_data_owner && context.annotation_data && Annotation.layers && context.active_annotation_layer		property	property.annotation_opacity	AnnotationLayer.annotation_opacity	Opacity	number	0.000	
+node	body	0	when context.annotation_data_owner && context.annotation_data && Annotation.layers && context.active_annotation_layer		property	property.thickness	AnnotationLayer.thickness	Thickness	number	0	
+node	body	0	when context.annotation_data_owner && context.annotation_data && Annotation.layers && !context.active_annotation_layer		property	property.annotation_thickness	ToolSettings.annotation_thickness	Thickness	number	3	
+node	body	0	when		active	!AnnotationLayer.lock
+node	body	1	when context.annotation_data_owner && context.annotation_data && Annotation.layers && context.active_annotation_layer		property	property.lock_frame	AnnotationLayer.lock_frame	Frame Locked	toggle	0		UNLOCKED
+node	body	0	when		active	!AnnotationLayer.lock
+node	body	1	when context.annotation_data_owner && context.annotation_data && Annotation.layers && context.active_annotation_layer		operator	gpencil.annotation_active_frame_delete		X	
+panel	sidebar.view	VIEW3D_PT_view3d_stereo	Stereoscopy		1	0	state in viewsStereo|engineWorkbenchViewsStereo|engineCyclesViewsStereo|outputMovieViewsStereo|freestyleOnViewsStereo|viewsStereoBakeMultiresNormals|viewsStereoBakeMultiresDisplacement|viewsStereoBakeMultiresVector	
+node	body	0			column	0
+node	body	1			row	0
+node	body	2			property	property.stereo_3d_camera	SpaceView3D.stereo_3d_camera	Camera	expanded	3D	#2300
+node	body	1			label	Display
+node	body	1			row	0
+node	body	2	when		active	render.views_format == "STEREO_3D"
+node	body	3			property	property.show_stereo_3d_cameras	SpaceView3D.show_stereo_3d_cameras	Cameras	toggle	0	#2300
+node	body	1			row	0
+node	body	2			row	0
+node	body	3	when		active	render.views_format == "STEREO_3D"
+node	body	4			property	property.show_stereo_3d_convergence_plane	SpaceView3D.show_stereo_3d_convergence_plane	Plane	toggle	1	#2300
+node	body	2			row	0
+node	body	3	when		active	SpaceView3D.show_stereo_3d_convergence_plane
+node	body	4	when		active	render.views_format == "STEREO_3D"
+node	body	5			property	property.stereo_3d_convergence_plane_alpha	SpaceView3D.stereo_3d_convergence_plane_alpha	Alpha	number	0.150	#2300
+node	body	1			row	0
+node	body	2			row	0
+node	body	3			property	property.show_stereo_3d_volume	SpaceView3D.show_stereo_3d_volume	Volume	toggle	0	#2300
+node	body	2			row	0
+node	body	3	when		active	SpaceView3D.show_stereo_3d_volume
+node	body	4			property	property.stereo_3d_volume_alpha	SpaceView3D.stereo_3d_volume_alpha	Alpha	number	0.050	#2300
+panel	sidebar.animation	VIEW3D_PT_copy_global_transform	Global Transform		0	0		
+node	body	0			operator	object.copy_global_transform	Copy	COPYDOWN	
+node	body	0			column	1
+node	body	1			row	1
+node	body	2			operator	object.paste_transform	Paste	PASTEDOWN	
+node	body	2			operator	object.paste_transform.use_mirror	Mirrored	PASTEFLIPDOWN	
+node	body	1			column	0
+node	body	2			label	These require auto-key:
+node	body	2			column	1
+node	body	3	when		enabled	ToolSettings.use_keyframe_insert_auto
+node	body	4			operator	object.paste_transform.existing_keys	Paste to Selected Keys	PASTEDOWN	
+node	body	3	when		enabled	ToolSettings.use_keyframe_insert_auto
+node	body	4			operator	object.paste_transform.bake	Paste and Bake	PASTEDOWN	
+panel	sidebar.animation	VIEW3D_PT_copy_global_transform_mirror	Mirror	VIEW3D_PT_copy_global_transform	1	0		
+node	body	0			column	1
+node	body	1			property	property.anim_mirror_object	ToolSettings.anim_mirror_object	Object	reference	None	
+node	body	0	when !ToolSettings.anim_mirror_object && context.object && Object.type == "ARMATURE"		property	property.anim_mirror_bone	ToolSettings.anim_mirror_bone	Bone	search		
+node	body	0	when ToolSettings.anim_mirror_object && Object.type == "ARMATURE"		property	property.anim_mirror_bone	ToolSettings.anim_mirror_bone	Bone	search		
+node	body	0	state not in objectArmature|objectArmatureModeEdit|objectArmatureModePose|objectArmatureParent|objectArmatureModeEditParent|objectArmatureModePoseParent|objectArmatureIksolverItasc|objectArmatureIksolverItascSimulation|objectArmatureIksolverItascSimulationStepsFixed|objectArmatureIksolverItascSolverDls|objectArmatureIksolverItascSimulationSolverDls|objectArmatureIksolverItascSimulationStepsFixedSolverDls|objectArmatureModePoseIksolverItasc|objectArmatureModePoseIksolverItascSimulation|objectArmatureModePoseIksolverItascSimulationStepsFixed|objectArmatureModePoseIksolverItascSolverDls|objectArmatureModePoseIksolverItascSimulationSolverDls|objectArmatureModePoseIksolverItascSimulationStepsFixedSolverDls		property	property.anim_mirror_bone	ToolSettings.anim_mirror_bone	Bone	text		
+panel	sidebar.animation	VIEW3D_PT_copy_global_transform_relative	Relative	VIEW3D_PT_copy_global_transform	1	0		
+node	body	0			column	0
+node	body	1			property	property.anim_relative_object	ToolSettings.anim_relative_object	Object	reference	None	
+node	body	1			label	Using Active Scene Camera
+node	body	1			row	1
+node	body	2	when		enabled	ToolSettings.anim_relative_object || Scene.camera
+node	body	3			operator	object.copy_relative_transform	Copy	COPYDOWN	
+node	body	2	when		enabled	ToolSettings.anim_relative_object || Scene.camera
+node	body	3			operator	object.paste_transform.use_relative	Paste	PASTEDOWN	
+panel	sidebar.animation	VIEW3D_PT_copy_global_transform_fix_to_camera	Fix to Camera	VIEW3D_PT_copy_global_transform	1	0		
+node	body	0			column	1
+node	body	1			property	property.anim_fix_to_cam_use_loc	ToolSettings.anim_fix_to_cam_use_loc	Location	toggle	1	
+node	body	1			property	property.anim_fix_to_cam_use_rot	ToolSettings.anim_fix_to_cam_use_rot	Rotation	toggle	1	
+node	body	1			property	property.anim_fix_to_cam_use_scale	ToolSettings.anim_fix_to_cam_use_scale	Scale	toggle	1	
+node	body	0			row	1
+node	body	1			operator	object.fix_to_camera	Fix to Scene Camera		
+node	body	1			operator	object.delete_fix_to_camera_keys	Delete Generated Keys	TRASH	
+panel	sidebar.image.tool	IMAGE_PT_active_tool	Active Tool		0	0		
+node	body	0			operator	template.icon	Icon		
+panel	sidebar.image.paint	IMAGE_PT_active_tool	Active Tool		0	0		
+node	body	0			operator	template.icon	Icon		
+panel	sidebar.image.paint	IMAGE_PT_paint_select	Brush Asset		0	0	when context.mode != "PARTICLE" && wmTools.from_space_image_mode && WorkSpaceTool.use_brushes	
+node	body	0			operator	template.asset_shelf_popover	Asset Shelf Popover		
+node	body	0			property	property.name		Name	text	Scene	
+node	body	0			submenu	VIEW3D_MT_brush_context_menu	Brush Specials	DOWNARROW_HLT	
+panel	sidebar.image.paint	IMAGE_PT_paint_settings	Brush Settings		0	0	when context.mode != "PARTICLE" && wmTools.from_space_image_mode && WorkSpaceTool.use_brushes && ToolSettings.image_paint && Paint.brush	
+node	body	0			property	property.blend		Blend	choice	Mix	
+node	body	0			separator
+node	body	0			operator	template.curve_mapping	Curve Mapping		
+node	body	0			property	property.use_locked_size		Size Unit	choice	View	
+node	body	0			separator
+node	body	0			property	property.direction		Direction	choice	Add	
+node	body	0			property	property.normal_radius_factor		Normal Radius	number	0.500	
+node	body	0			property	property.tilt_strength_factor		Tilt Strength	number	0.000	
+node	body	0			property	property.hardness		Hardness	number	0.000	
+node	body	0			property	property.invert_hardness_pressure		Invert Pressure for Hardness	toggle	0	
+node	body	0			property	property.use_hardness_pressure		Use Pressure for Hardness	toggle	0	
+node	body	0			property	property.topology_rake_factor		Topology Rake	number	0.000	
+node	body	0			property	property.normal_weight		Normal Weight	number	0.000	
+node	body	0			property	property.crease_pinch_factor		Crease Brush Pinch Factor	number	0.500	
+node	body	0			property	property.rake_factor		Rake	number	0.000	
+node	body	0			separator
+node	body	0			property	property.use_plane_trim		Use Plane Trim	toggle	0	
+node	body	0			property	property.plane_trim		Plane Trim	number	0.5 m	
+node	body	0			separator
+node	body	0			property	property.height		Height	number	0.5 m	
+node	body	0			property	property.plane_height		Height	number	1.000	
+node	body	0			property	property.plane_depth		Depth	choice	Surface	
+node	body	0			separator
+node	body	0			property	property.use_persistent		Persistent	toggle	0	
+node	body	0			operator	sculpt.set_persistent_base	Set Persistent Base		
+node	body	0			separator
+node	body	0			operator	paint.brush_colors_flip	Swap Colors	FILE_REFRESH	
+node	body	0			property	property.use_unified_color		Use Unified Color	toggle	1	
+node	body	0			property	property.tip_roundness		Tip Roundness	number	1.000	
+node	body	0			property	property.tip_scale_x		Tip Scale X	number	1.000	
+node	body	0			separator
+node	body	0			property	property.elastic_deform_type		Deformation	choice	Grab	
+node	body	0			property	property.elastic_deform_volume_preservation		Volume Preservation	number	0.000	
+node	body	0			separator
+node	body	0			property	property.deform_target		Deformation Target	choice	Geometry	
+node	body	0			separator
+node	body	0			property	property.pose_origin_type		Rotation Origins	choice	Topology	
+node	body	0			property	property.pose_offset		Pose Origin Offset	number	0.000	
+node	body	0			property	property.pose_smooth_iterations		Smooth Iterations	number	4	
+node	body	0			property	property.pose_ik_segments		Pose IK Segments	number	1	
+node	body	0			property	property.use_pose_lock_rotation		Lock Rotation When Scaling	toggle	0	
+node	body	0			property	property.use_pose_ik_anchored		Keep Anchor Point	toggle	0	
+node	body	0			property	property.use_connected_only		Connected Only	toggle	0	
+node	body	0			property	property.disconnected_distance_max		Max Element Distance	number	0.1 m	
+node	body	0			separator
+node	body	0			property	property.cloth_simulation_area_type		Simulation Area	choice	Local	
+node	body	0			property	property.cloth_sim_limit		Simulation Limit	number	2.500	
+node	body	0			property	property.cloth_sim_falloff		Simulation Falloff	number	0.750	
+node	body	0			property	property.use_cloth_pin_simulation_boundary		Pin Simulation Boundary	toggle	0	
+node	body	0			separator
+node	body	0			property	property.cloth_force_falloff_type		Force Falloff	choice	Radial	
+node	body	0			separator
+node	body	0			property	property.cloth_mass		Cloth Mass	number	1.000	
+node	body	0			property	property.cloth_damping		Cloth Damping	number	0.010	
+node	body	0			property	property.cloth_constraint_softbody_strength		Soft Body Plasticity	number	0.000	
+node	body	0			separator
+node	body	0			property	property.use_cloth_collision		Enable Collision	toggle	0	
+node	body	0			separator
+node	body	0			property	property.area_radius_factor		Area Radius	number	0.500	
+node	body	0			property	property.use_pressure_area_radius		Area Radius Pressure	toggle	0	
+node	body	0			separator
+node	body	0			property	property.plane_inversion_mode		Inversion Mode	choice	Invert Displacement	
+node	body	0			separator
+node	body	0			property	property.stabilize_normal		Stabilize Normal	number	0.000	
+node	body	0			property	property.stabilize_plane		Stabilize Center	number	0.000	
+node	body	0			property	property.use_grab_active_vertex		Grab Active Vertex	toggle	0	
+node	body	0			property	property.use_grab_silhouette		Grab Silhouette	toggle	0	
+node	body	0			separator
+node	body	0			property	property.project_ray_direction_type		Ray Direction	choice	View Normal	
+node	body	0			property	property.minimum_distance		Minimum Distance	number	0 m	
+node	body	0			property	property.use_bidirectional		Bidirectional	toggle	0	
+node	body	0			property	property.flow		Flow	number	0.000	
+node	body	0			property	property.invert_flow_pressure		Invert Pressure for Flow	toggle	0	
+node	body	0			property	property.use_flow_pressure		Use Pressure for Flow	toggle	0	
+node	body	0			property	property.wet_mix		Wet Mix	number	0.000	
+node	body	0			property	property.invert_wet_mix_pressure		Invert Pressure for Wet Mix	toggle	0	
+node	body	0			property	property.use_wet_mix_pressure		Use Pressure for Wet Mix	toggle	0	
+node	body	0			property	property.wet_persistence		Wet Persistence	number	0.000	
+node	body	0			property	property.invert_wet_persistence_pressure		Invert Pressure for Wet Persistence	toggle	0	
+node	body	0			property	property.use_wet_persistence_pressure		Use Pressure for Wet Persistence	toggle	0	
+node	body	0			property	property.wet_paint_radius_factor		Wet Paint Radius	number	0.500	
+node	body	0			property	property.density		Density	number	0.000	
+node	body	0			property	property.invert_density_pressure		Invert Pressure for Density	toggle	0	
+node	body	0			property	property.use_density_pressure		Use Pressure for Density	toggle	0	
+node	body	0			separator
+node	body	0			property	property.boundary_falloff_type		Boundary Falloff	choice	Constant	
+node	body	0			property	property.boundary_offset		Boundary Origin Offset	number	0.000	
+node	body	0			property	property.multiplane_scrape_angle		Plane Angle	number	0.000	
+node	body	0			property	property.use_multiplane_scrape_dynamic		Dynamic Mode	toggle	0	
+node	body	0			property	property.show_multiplane_scrape_planes_preview		Show Cursor Preview	toggle	0	
+node	body	0			property	property.surface_smooth_shape_preservation		Shape Preservation	number	0.000	
+node	body	0			property	property.surface_smooth_current_vertex		Per Vertex Displacement	number	0.000	
+node	body	0			property	property.surface_smooth_iterations		Iterations	number	0	
+node	body	0			property	property.mask_tool		Mask Tool	choice	Draw	
+node	body	0			property	property.fill_threshold		Fill Threshold	number	0.200	
+node	body	0			property	property.gradient_fill_mode		Gradient Fill Mode	choice	Linear	
+node	body	0			property	property.add_amount		Count	number	0	
+node	body	0			property	property.use_length_interpolate		Length	toggle	0	
+node	body	0			property	property.use_radius_interpolate		Radius	toggle	1	
+node	body	0			property	property.use_shape_interpolate		Shape	toggle	0	
+node	body	0			property	property.use_point_count_interpolate		Point Count	toggle	0	
+node	body	0			property	property.curve_length		Length	number	0 m	
+node	body	0			property	property.curve_radius		Radius	number	0.01 m	
+node	body	0			property	property.points_per_curve		Points	number	0	
+node	body	0			property	property.density_add_attempts		Count Max	number	0	
+node	body	0			property	property.use_uniform_scale		Scale Uniform	toggle	0	
+node	body	0			property	property.minimum_length		Minimum Length	number	0 m	
+panel	sidebar.image.paint	IMAGE_PT_paint_color	Color Picker	IMAGE_PT_paint_settings	0	0	when Paint.brush && BrushCapabilitiesImagePaint.has_color	
+panel	sidebar.image.paint	IMAGE_PT_paint_swatches	Color Palette	IMAGE_PT_paint_settings	1	0	when context.mode != "PARTICLE" && wmTools.from_space_image_mode && WorkSpaceTool.use_brushes && Paint.brush && BrushCapabilitiesImagePaint.has_color || context.mode != "PARTICLE" && wmTools.from_space_image_mode && WorkSpaceTool.use_brushes && Paint.brush && context.image_paint_object && BrushCapabilitiesImagePaint.has_color	
+node	body	0			operator	template.ID	Data-Block		
+node	body	0			operator	template.palette	Palette		#1956
+panel	sidebar.image.paint	IMAGE_PT_paint_settings_advanced	Advanced	IMAGE_PT_paint_settings	0	0	when context.mode != "PARTICLE" && wmTools.from_space_image_mode && WorkSpaceTool.use_brushes && ToolSettings.image_paint && Paint.brush	
+node	body	0			property	property.blend		Blend	choice	Mix	
+node	body	0			separator
+node	body	0			operator	template.curve_mapping	Curve Mapping		
+node	body	0			property	property.use_locked_size		Size Unit	choice	View	
+node	body	0			separator
+node	body	0			property	property.direction		Direction	choice	Add	
+node	body	0			property	property.normal_radius_factor		Normal Radius	number	0.500	
+node	body	0			property	property.tilt_strength_factor		Tilt Strength	number	0.000	
+node	body	0			property	property.hardness		Hardness	number	0.000	
+node	body	0			property	property.invert_hardness_pressure		Invert Pressure for Hardness	toggle	0	
+node	body	0			property	property.use_hardness_pressure		Use Pressure for Hardness	toggle	0	
+node	body	0			property	property.topology_rake_factor		Topology Rake	number	0.000	
+node	body	0			property	property.normal_weight		Normal Weight	number	0.000	
+node	body	0			property	property.crease_pinch_factor		Crease Brush Pinch Factor	number	0.500	
+node	body	0			property	property.rake_factor		Rake	number	0.000	
+node	body	0			separator
+node	body	0			property	property.use_plane_trim		Use Plane Trim	toggle	0	
+node	body	0			property	property.plane_trim		Plane Trim	number	0.5 m	
+node	body	0			separator
+node	body	0			property	property.height		Height	number	0.5 m	
+node	body	0			property	property.plane_height		Height	number	1.000	
+node	body	0			property	property.plane_depth		Depth	choice	Surface	
+node	body	0			separator
+node	body	0			property	property.use_persistent		Persistent	toggle	0	
+node	body	0			operator	sculpt.set_persistent_base	Set Persistent Base		
+node	body	0			separator
+node	body	0			operator	paint.brush_colors_flip	Swap Colors	FILE_REFRESH	
+node	body	0			property	property.use_unified_color		Use Unified Color	toggle	1	
+node	body	0			property	property.tip_roundness		Tip Roundness	number	1.000	
+node	body	0			property	property.tip_scale_x		Tip Scale X	number	1.000	
+node	body	0			separator
+node	body	0			property	property.elastic_deform_type		Deformation	choice	Grab	
+node	body	0			property	property.elastic_deform_volume_preservation		Volume Preservation	number	0.000	
+node	body	0			separator
+node	body	0			property	property.deform_target		Deformation Target	choice	Geometry	
+node	body	0			separator
+node	body	0			property	property.pose_origin_type		Rotation Origins	choice	Topology	
+node	body	0			property	property.pose_offset		Pose Origin Offset	number	0.000	
+node	body	0			property	property.pose_smooth_iterations		Smooth Iterations	number	4	
+node	body	0			property	property.pose_ik_segments		Pose IK Segments	number	1	
+node	body	0			property	property.use_pose_lock_rotation		Lock Rotation When Scaling	toggle	0	
+node	body	0			property	property.use_pose_ik_anchored		Keep Anchor Point	toggle	0	
+node	body	0			property	property.use_connected_only		Connected Only	toggle	0	
+node	body	0			property	property.disconnected_distance_max		Max Element Distance	number	0.1 m	
+node	body	0			separator
+node	body	0			property	property.cloth_simulation_area_type		Simulation Area	choice	Local	
+node	body	0			property	property.cloth_sim_limit		Simulation Limit	number	2.500	
+node	body	0			property	property.cloth_sim_falloff		Simulation Falloff	number	0.750	
+node	body	0			property	property.use_cloth_pin_simulation_boundary		Pin Simulation Boundary	toggle	0	
+node	body	0			separator
+node	body	0			property	property.cloth_force_falloff_type		Force Falloff	choice	Radial	
+node	body	0			separator
+node	body	0			property	property.cloth_mass		Cloth Mass	number	1.000	
+node	body	0			property	property.cloth_damping		Cloth Damping	number	0.010	
+node	body	0			property	property.cloth_constraint_softbody_strength		Soft Body Plasticity	number	0.000	
+node	body	0			separator
+node	body	0			property	property.use_cloth_collision		Enable Collision	toggle	0	
+node	body	0			separator
+node	body	0			property	property.area_radius_factor		Area Radius	number	0.500	
+node	body	0			property	property.use_pressure_area_radius		Area Radius Pressure	toggle	0	
+node	body	0			separator
+node	body	0			property	property.plane_inversion_mode		Inversion Mode	choice	Invert Displacement	
+node	body	0			separator
+node	body	0			property	property.stabilize_normal		Stabilize Normal	number	0.000	
+node	body	0			property	property.stabilize_plane		Stabilize Center	number	0.000	
+node	body	0			property	property.use_grab_active_vertex		Grab Active Vertex	toggle	0	
+node	body	0			property	property.use_grab_silhouette		Grab Silhouette	toggle	0	
+node	body	0			separator
+node	body	0			property	property.project_ray_direction_type		Ray Direction	choice	View Normal	
+node	body	0			property	property.minimum_distance		Minimum Distance	number	0 m	
+node	body	0			property	property.use_bidirectional		Bidirectional	toggle	0	
+node	body	0			property	property.flow		Flow	number	0.000	
+node	body	0			property	property.invert_flow_pressure		Invert Pressure for Flow	toggle	0	
+node	body	0			property	property.use_flow_pressure		Use Pressure for Flow	toggle	0	
+node	body	0			property	property.wet_mix		Wet Mix	number	0.000	
+node	body	0			property	property.invert_wet_mix_pressure		Invert Pressure for Wet Mix	toggle	0	
+node	body	0			property	property.use_wet_mix_pressure		Use Pressure for Wet Mix	toggle	0	
+node	body	0			property	property.wet_persistence		Wet Persistence	number	0.000	
+node	body	0			property	property.invert_wet_persistence_pressure		Invert Pressure for Wet Persistence	toggle	0	
+node	body	0			property	property.use_wet_persistence_pressure		Use Pressure for Wet Persistence	toggle	0	
+node	body	0			property	property.wet_paint_radius_factor		Wet Paint Radius	number	0.500	
+node	body	0			property	property.density		Density	number	0.000	
+node	body	0			property	property.invert_density_pressure		Invert Pressure for Density	toggle	0	
+node	body	0			property	property.use_density_pressure		Use Pressure for Density	toggle	0	
+node	body	0			separator
+node	body	0			property	property.boundary_falloff_type		Boundary Falloff	choice	Constant	
+node	body	0			property	property.boundary_offset		Boundary Origin Offset	number	0.000	
+node	body	0			property	property.multiplane_scrape_angle		Plane Angle	number	0.000	
+node	body	0			property	property.use_multiplane_scrape_dynamic		Dynamic Mode	toggle	0	
+node	body	0			property	property.show_multiplane_scrape_planes_preview		Show Cursor Preview	toggle	0	
+node	body	0			property	property.surface_smooth_shape_preservation		Shape Preservation	number	0.000	
+node	body	0			property	property.surface_smooth_current_vertex		Per Vertex Displacement	number	0.000	
+node	body	0			property	property.surface_smooth_iterations		Iterations	number	0	
+node	body	0			property	property.mask_tool		Mask Tool	choice	Draw	
+node	body	0			property	property.fill_threshold		Fill Threshold	number	0.200	
+node	body	0			property	property.gradient_fill_mode		Gradient Fill Mode	choice	Linear	
+node	body	0			property	property.add_amount		Count	number	0	
+node	body	0			property	property.use_length_interpolate		Length	toggle	0	
+node	body	0			property	property.use_radius_interpolate		Radius	toggle	1	
+node	body	0			property	property.use_shape_interpolate		Shape	toggle	0	
+node	body	0			property	property.use_point_count_interpolate		Point Count	toggle	0	
+node	body	0			property	property.curve_length		Length	number	0 m	
+node	body	0			property	property.curve_radius		Radius	number	0.01 m	
+node	body	0			property	property.points_per_curve		Points	number	0	
+node	body	0			property	property.density_add_attempts		Count Max	number	0	
+node	body	0			property	property.use_uniform_scale		Scale Uniform	toggle	0	
+node	body	0			property	property.minimum_length		Minimum Length	number	0 m	
+node	body	0			separator
+node	body	0			label	Advanced
+node	body	0			property	property.sculpt_brush_type		Brush Type	choice	Draw	
+node	body	0			property	property.use_accumulate		Accumulate	toggle	0	
+node	body	0			property	property.use_frontface		Front Faces Only	toggle	0	
+node	body	0			property	property.sculpt_plane		Sculpt Plane	choice	Area Plane	
+node	body	0			property	property.use_original_normal		Normal	toggle	0	
+node	body	0			property	property.use_original_plane		Plane	toggle	0	
+node	body	0			label	Auto-Masking
+node	body	0			property	property.use_automasking_topology		Topology	toggle	0	
+node	body	0			property	property.use_automasking_face_sets		Face Sets	toggle	0	
+node	body	0			separator
+node	body	0			property	property.use_automasking_boundary_edges		Mesh Boundary	toggle	0	
+node	body	0			operator	sculpt.mask_from_boundary.brush	Create Mask		
+node	body	0			property	property.use_automasking_boundary_face_sets		Face Sets Boundary	toggle	0	
+node	body	0			operator	sculpt.mask_from_boundary.face_sets.brush	Create Mask		
+node	body	0			property	property.boundary_edges_propagation_steps		Propagation Steps	number	1	
+node	body	0			separator
+node	body	0			property	property.use_automasking_cavity		Cavity	toggle	0	
+node	body	0			operator	sculpt.mask_from_cavity.brush	Create Mask		
+node	body	0			property	property.use_automasking_cavity_inverted		Cavity (inverted)	toggle	0	
+node	body	0			property	property.cavity_factor		Factor	number	1.000	
+node	body	0			property	property.cavity_blur_steps		Blur	number	0	
+node	body	0			property	property.use_automasking_custom_cavity_curve		Custom Curve	toggle	0	
+node	body	0			separator
+node	body	0			property	property.use_automasking_view_normal		View Normal	toggle	0	
+node	body	0			property	property.use_automasking_view_occlusion		Occlusion	toggle	0	
+node	body	0			property	property.view_normal_limit		Limit	number	90°	
+node	body	0			property	property.view_normal_falloff		Falloff	number	0.250	
+node	body	0			property	property.use_automasking_start_normal		Area Normal	toggle	0	
+node	body	0			property	property.start_normal_limit		Limit	number	20°	
+node	body	0			property	property.start_normal_falloff		Falloff	number	0.250	
+node	body	0			property	property.use_color_jitter		Randomize Color	toggle	0	
+node	body	0			property	property.hue_jitter		Hue	number	0.00	
+node	body	0			property	property.use_stroke_random_hue		Stroke Random	toggle	0	
+node	body	0			property	property.use_random_press_hue		Use Pressure	toggle	0	
+node	body	0			property	property.saturation_jitter		Saturation	number	0.00	
+node	body	0			property	property.use_stroke_random_sat		Stroke Random	toggle	0	
+node	body	0			property	property.use_random_press_sat		Use Pressure	toggle	0	
+node	body	0			property	property.value_jitter		Value	number	0.00	
+node	body	0			property	property.use_stroke_random_val		Stroke Random	toggle	0	
+node	body	0			property	property.use_random_press_val		Use Pressure	toggle	0	
+node	body	0			property	property.use_edit_position		Position	toggle	0	
+node	body	0			property	property.use_edit_strength		Strength	toggle	0	
+node	body	0			property	property.use_edit_thickness		Thickness	toggle	0	
+node	body	0			property	property.use_edit_uv		UV	toggle	0	
+node	body	0			property	property.use_paint_antialiasing		Anti-Aliasing	toggle	1	
+node	body	0			property	property.use_alpha		Affect Alpha	toggle	1	
+node	body	0			property	property.sharp_threshold		Sharp Threshold	number	0.000	
+node	body	0			property	property.blur_kernel_radius		Kernel Radius	number	2	
+node	body	0			property	property.blur_mode		Blur Mode	choice	Gaussian	
+node	body	0			property	property.weight		Mask Value	number	1.000	
+node	body	0			property	property.clone_image		Image	reference	None	
+node	body	0			property	property.clone_alpha		Alpha	number	0.500	
+panel	sidebar.image.paint	IMAGE_PT_paint_clone	Clone from Image/UV Map	IMAGE_PT_paint_settings	1	0	when never	
+node	body	0			property	property.use_clone_layer		Clone Map	toggle	0	
+node	body	0			label	Materials
+node	body	0			list		List	5
+node	body	0			label	Source Clone Slot
+node	body	0			label	Source Clone Image
+node	body	0			operator	template.ID	Data-Block		
+node	body	0			label	Source Clone UV Map
+node	body	0			submenu	VIEW3D_MT_tools_projectpaint_clone	Clone Layer		
+panel	sidebar.image.paint	IMAGE_PT_tools_brush_texture	Texture	IMAGE_PT_paint_settings	1	0	when Paint.brush	
+node	body	0			operator	template.ID_preview	ID Preview		#1956
+node	body	0			column	0
+node	body	1			property	property.map_mode	BrushTextureSlot.map_mode	Mapping	choice	View Plane	
+node	body	1			separator
+node	body	0			operator	brush.stencil_fit_image_aspect	Image Aspect		
+node	body	0			operator	brush.stencil_reset_transform	Reset Transform		
+node	body	0			column	0
+node	body	1			column	0
+node	body	2			property	property.angle	BrushTextureSlot.angle	Angle	number	0°	
+node	body	2			property	property.use_rake	BrushTextureSlot.use_rake	Rake	toggle	0	
+node	body	2			property	property.use_random	BrushTextureSlot.use_random	Random	toggle	0	
+node	body	0			property	property.random_angle		Random Angle	number	360°	
+node	body	0			column	0
+node	body	1			property	property.offset	BrushTextureSlot.offset	Offset	number	0 m|0 m|0 m	
+node	body	1			property	property.scale	BrushTextureSlot.scale	Size	number	1.000|1.000|1.000	
+node	body	0			property	property.texture_sample_bias		Sample Bias	number	0.000	
+node	body	0			property	property.use_color_as_displacement		Vector Displacement	toggle	0	
+panel	sidebar.image.paint	IMAGE_PT_tools_mask_texture	Texture Mask	IMAGE_PT_paint_settings	1	0	when Paint.brush	
+node	body	0			operator	template.ID_preview	ID Preview		#1956
+node	body	0			row	0
+node	body	1			property	property.mask_map_mode	BrushTextureSlot.mask_map_mode	Mask Mapping	choice	View Plane	
+node	body	0			operator	brush.stencil_fit_image_aspect.mask	Image Aspect		
+node	body	0			operator	brush.stencil_reset_transform.mask	Reset Transform		
+node	body	0			column	0
+node	body	1			property	property.use_pressure_masking	Brush.use_pressure_masking	Pressure Masking	choice	Off	
+node	body	0			column	0
+node	body	1			property	property.angle	BrushTextureSlot.angle	Angle	number	0°	
+node	body	1			property	property.use_rake	BrushTextureSlot.use_rake	Rake	toggle	0	
+node	body	1			property	property.use_random	BrushTextureSlot.use_random	Random	toggle	0	
+node	body	0			property	property.random_angle		Random Angle	number	360°	
+node	body	0			column	0
+node	body	1			property	property.offset	BrushTextureSlot.offset	Offset	number	0 m|0 m|0 m	
+node	body	1			property	property.scale	BrushTextureSlot.scale	Size	number	1.000|1.000|1.000	
+panel	sidebar.image.paint	IMAGE_PT_paint_stroke	Stroke	IMAGE_PT_paint_settings	1	0	when Paint.brush	
+node	body	0			property	property.stroke_method		Stroke Method	choice	Dots	
+node	body	0			separator
+node	body	0			property	property.use_edge_to_edge		Edge to Edge	toggle	0	
+node	body	0			property	property.rate		Rate	number	0.100	
+node	body	0			property	property.spacing		Spacing	number	10%	
+node	body	0			property	property.use_pressure_spacing		Spacing Pressure	toggle	0	
+node	body	0			property	property.use_scene_spacing		Spacing Distance	choice	View	
+node	body	0			property	property.use_space_attenuation		Adjust Strength for Spacing	toggle	1	
+node	body	0			separator
+node	body	0			operator	template.ID	Data-Block		
+node	body	0			operator	paintcurve.draw	Draw Curve		
+node	body	0			separator
+node	body	0			property	property.dash_ratio		Dash Ratio	number	1.000	
+node	body	0			property	property.dash_samples		Dash Length	number	20	
+node	body	0			separator
+node	body	0			property	property.jitter		Jitter	number	0.0000	
+node	body	0			property	property.use_pressure_jitter		Jitter Pressure	toggle	0	
+node	body	0			property	property.show_jitter_curve		Show Jitter Curve	toggle	0	
+node	body	0			operator	template.curve_mapping	Curve Mapping		
+node	body	0			property	property.jitter_unit		Jitter Unit	choice	View	
+panel	sidebar.image.paint	IMAGE_PT_paint_stroke_smooth_stroke	Stabilize Stroke	IMAGE_PT_paint_stroke	1	0	when Paint.brush	
+node	body	0			property	property.use_smooth_stroke		Smooth Stroke	toggle	0	
+node	body	0			property	property.smooth_stroke_radius		Radius	number	75 px	
+node	body	0			property	property.smooth_stroke_factor		Factor	number	0.900	
+panel	sidebar.image.paint	IMAGE_PT_paint_curve	Falloff	IMAGE_PT_paint_settings	1	0	when Paint.brush	
+node	body	0			property	property.curve_distance_falloff_preset		Falloff Curve Preset	choice	Custom	
+node	body	0			operator	template.curve_mapping	Curve Mapping		
+node	body	0			separator
+node	body	0			property	property.falloff_shape		Falloff Shape	choice	Sphere	
+panel	sidebar.image.paint	IMAGE_PT_tools_brush_display	Cursor	IMAGE_PT_paint_settings	1	0	when Paint.brush	
+node	body	0			property	property.show_brush		Show Brush	toggle	1	
+node	body	0			property	property.cursor_color_add		Cursor Color	number	1.000|0.390|0.390|0.900	
+node	body	0			property	property.cursor_color_subtract		Inverse Color	number	0.390|0.390|1.000|0.900	
+node	body	0			separator
+node	body	0			property	property.cursor_overlay_alpha		Falloff Opacity	number	33%	
+node	body	0			property	property.use_cursor_overlay_override		Override Overlay	toggle	0	
+node	body	0			property	property.use_cursor_overlay		Use Cursor Overlay	toggle	0	
+node	body	0			property	property.texture_overlay_alpha		Texture Opacity	number	33%	
+node	body	0			property	property.use_primary_overlay_override		Override Overlay	toggle	0	
+node	body	0			property	property.use_primary_overlay		Use Texture Overlay	toggle	0	
+node	body	0			property	property.mask_overlay_alpha		Mask Texture Opacity	number	33%	
+node	body	0			property	property.use_secondary_overlay_override		Override Overlay	toggle	0	
+node	body	0			property	property.use_secondary_overlay		Use Texture Overlay	toggle	0	
+panel	sidebar.image.paint	IMAGE_PT_tools_imagepaint_symmetry	Tiling		1	0	when Paint.brush	
+node	body	0			column	1
+node	body	1			row	1
+node	body	2			property	property.tile_x	ImagePaint.tile_x	X	toggle	0	
+node	body	2			property	property.tile_y	ImagePaint.tile_y	Y	toggle	0	
+panel	sidebar.image.image	IMAGE_PT_image_properties	Image		0	0	when SpaceImageEditor.image	
+node	body	0			operator	template.image	Image		#1956
+panel	sidebar.image.image	IMAGE_PT_render_slots	Render Slots		0	0	when SpaceImageEditor.image && SpaceImageEditor.show_render	
+node	body	0			list		List	5
+node	body	0			operator	image.add_render_slot	Add Render Slot	ADD	
+node	body	0			operator	image.remove_render_slot	Remove Render Slot	REMOVE	
+node	body	0			separator
+node	body	0			operator	image.clear_render_slot	Clear Render Slot	X	
+panel	sidebar.image.image	IMAGE_PT_udim_tiles	UDIM Tiles		0	0	when SpaceImageEditor.image && Image.source == "TILED"	
+node	body	0			list		List	5
+node	body	0			operator	image.tile_add	Add Tile	ADD	
+node	body	0			operator	image.tile_remove	Remove Tile	REMOVE	
+node	body	0			operator	image.tile_fill	Fill Tile		
+panel	sidebar.image.image	IMAGE_PT_uv	UV Vertex		0	0	when SpaceImageEditor.mode == "UV" && context.edit_object && Object.type == "MESH" && #Mesh.polygons > 0 && #Mesh.uv_layers > 0	
+node	body	0			operator	template.uv_vertex	UV Vertex		
+panel	sidebar.image.view	IMAGE_PT_view_display	Display		0	0	when SpaceImageEditor.image || SpaceImageEditor.show_uvedit	
+node	body	0			property	property.display_aspect		Aspect Ratio	number	1.00|1.00	
+node	body	0			property	property.show_repeat		Repeat Image	toggle	0	
+node	body	0			property	property.show_pixel_coords		Pixel Coordinates	toggle	1	
+panel	sidebar.image.view	IMAGE_PT_annotation	Annotations		1	0		
+node	body	0			property	property.show_annotation		Show Annotation	toggle	1	#158
+node	body	0			label	Data Source:
+node	body	0			property	property.annotation_source		Annotation Source	choice	Clip	#158
+node	body	0			label	No annotation source
+node	body	0			operator	template.ID	Data-Block		#158
+node	body	0			list		List	5
+node	body	0			operator	gpencil.layer_annotation_add	Add New Annotation Layer	ADD	#158
+node	body	0			operator	gpencil.layer_annotation_remove	Remove Annotation Layer	REMOVE	#158
+node	body	0			separator
+node	body	0			operator	gpencil.layer_annotation_move	Move Annotation Layer	TRIA_UP	#158
+node	body	0			operator	gpencil.layer_annotation_move.down	Move Annotation Layer	TRIA_DOWN	#158
+node	body	0			property	property.annotation_opacity		Opacity	number	0.000	#158
+node	body	0			property	property.thickness		Thickness	number	3.000	#158
+node	body	0			property	property.lock_frame		Frame Locked	toggle	0	#158
+node	body	0			operator	gpencil.annotation_active_frame_delete	Delete Active Frame	X	#158
+panel	sidebar.image.mask	IMAGE_PT_mask	Mask Settings		1	0	when SpaceImageEditor.mask && SpaceImageEditor.mode == "MASK"	
+node	body	0			property	property.frame_start		Start Frame	number	1	
+node	body	0			property	property.frame_end		End Frame	number	250	
+panel	sidebar.image.mask	IMAGE_PT_mask_layers	Mask Layers		0	0	when SpaceImageEditor.mask && SpaceImageEditor.mode == "MASK"	
+node	body	0			list		List	5
+node	body	0			operator	mask.layer_new	Add Mask Layer	ADD	
+node	body	0			operator	mask.layer_remove	Remove Mask Layer	REMOVE	
+node	body	0			separator
+node	body	0			operator	mask.layer_move	Move Layer	TRIA_UP	
+node	body	0			operator	mask.layer_move.down	Move Layer	TRIA_DOWN	
+node	body	0			property	property.alpha		Opacity	number	0.000	
+node	body	0			property	property.invert		Invert	toggle	0	
+node	body	0			property	property.blend		Blending Mode	choice	Mix	
+node	body	0			property	property.falloff		Falloff	choice	Smooth	
+node	body	0			property	property.fill_solver		Fill Solver	choice	Delaunay	
+node	body	0			property	property.use_fill_overlap		Overlap	toggle	0	
+node	body	0			property	property.use_fill_holes		Holes	toggle	1	
+panel	sidebar.image.mask	IMAGE_PT_active_mask_spline	Active Spline		0	0	when SpaceImageEditor.mask && SpaceImageEditor.mode == "MASK" && MaskLayers.active && MaskSplines.active	
+node	body	0			property	property.offset_mode		Feather Offset	choice	Even	
+node	body	0			property	property.weight_interpolation		Interpolation	choice	Linear	
+node	body	0			property	property.use_cyclic		Cyclic	toggle	0	
+node	body	0			property	property.use_fill		Fill	toggle	1	
+node	body	0			property	property.use_self_intersection_check		Self Intersection Check	toggle	0	
+panel	sidebar.image.mask	IMAGE_PT_active_mask_point	Active Point		0	0	when SpaceImageEditor.mask && SpaceImageEditor.mode == "MASK" && MaskLayers.active && MaskSplines.active_point	
+node	body	0			label	Parent:
+node	body	0			property	property.id		ID	reference	None	
+node	body	0			property	property.type		Type	choice	Mesh	
+node	body	0			property	property.parent		Object	reference	None	
+node	body	0			property	property.sub_parent		Track	text		
+panel	sidebar.image.mask	IMAGE_PT_mask_animation	Animation		1	0	when SpaceImageEditor.mask && SpaceImageEditor.mode == "MASK"	
+panel	sidebar.image.scopes	IMAGE_PT_view_histogram	Histogram		0	0	when SpaceImageEditor.image && SpaceImageEditor.mode != "PAINT" && !context.active_object || SpaceImageEditor.image && SpaceImageEditor.mode != "PAINT" && Object.mode != "TEXTURE_PAINT" && Object.mode != "EDIT"	
+node	body	0			operator	template.histogram	Histogram		#159
+node	body	0			property	property.mode		Mode	choice	Object Mode	
+node	body	0			property	property.show_line		Show Line	toggle	0	
+panel	sidebar.image.scopes	IMAGE_PT_view_waveform	Waveform		0	0	when SpaceImageEditor.image && SpaceImageEditor.mode != "PAINT" && !context.active_object || SpaceImageEditor.image && SpaceImageEditor.mode != "PAINT" && Object.mode != "TEXTURE_PAINT" && Object.mode != "EDIT"	
+node	body	0			operator	template.waveform	Waveform		#159
+node	body	0			property	property.waveform_alpha		Waveform Opacity	number	0.000	
+node	body	0			property	property.waveform_mode		Waveform Mode	choice	Luma	
+panel	sidebar.image.scopes	IMAGE_PT_view_vectorscope	Vectorscope		0	0	when SpaceImageEditor.image && SpaceImageEditor.mode != "PAINT" && !context.active_object || SpaceImageEditor.image && SpaceImageEditor.mode != "PAINT" && Object.mode != "TEXTURE_PAINT" && Object.mode != "EDIT"	
+node	body	0			operator	template.vectorscope	Vectorscope		#159
+node	body	0			property	property.vectorscope_alpha		Vectorscope Opacity	number	0.000	
+node	body	0			property	property.vectorscope_mode		Vectorscope Mode	choice	Red Green Blue	
+panel	sidebar.image.scopes	IMAGE_PT_sample_line	Sample Line		0	0	when SpaceImageEditor.image && SpaceImageEditor.mode != "PAINT" && !context.active_object || SpaceImageEditor.image && SpaceImageEditor.mode != "PAINT" && Object.mode != "TEXTURE_PAINT" && Object.mode != "EDIT"	
+node	body	0			operator	image.sample_line	Sample Line		
+node	body	0			operator	template.histogram	Histogram		#159
+node	body	0			property	property.mode		Mode	choice	Object Mode	
+node	body	0			property	property.show_line		Show Line	toggle	0	
+panel	sidebar.image.scopes	IMAGE_PT_scope_sample	Samples		1	0	when SpaceImageEditor.image && SpaceImageEditor.mode != "PAINT" && !context.active_object || SpaceImageEditor.image && SpaceImageEditor.mode != "PAINT" && Object.mode != "TEXTURE_PAINT" && Object.mode != "EDIT"	
+node	body	0			property	property.use_full_resolution		Full Sample	toggle	0	
+node	body	0			property	property.accuracy		Accuracy	number	0%	
+panel	sidebar.uv.tool	IMAGE_PT_active_tool	Active Tool		0	0		
+node	body	0			operator	template.icon	Icon		
+panel	sidebar.uv.image	IMAGE_PT_image_properties	Image		0	0	when SpaceImageEditor.image	
+node	body	0			operator	template.image	Image		#1956
+panel	sidebar.uv.image	IMAGE_PT_udim_tiles	UDIM Tiles		0	0	when SpaceImageEditor.image && Image.source == "TILED"	
+node	body	0			list		List	5
+node	body	0			operator	image.tile_add	Add Tile	ADD	
+node	body	0			operator	image.tile_remove	Remove Tile	REMOVE	
+node	body	0			operator	image.tile_fill	Fill Tile		
+panel	sidebar.uv.view	IMAGE_PT_view_display	Display		0	0	when SpaceImageEditor.image || SpaceImageEditor.show_uvedit	
+node	body	0			property	property.display_aspect		Aspect Ratio	number	1.00|1.00	
+node	body	0			property	property.show_repeat		Repeat Image	toggle	0	
+node	body	0			property	property.show_pixel_coords		Pixel Coordinates	toggle	1	
+panel	sidebar.uv.view	IMAGE_PT_uv_cursor	2D Cursor		0	0	when SpaceImageEditor.show_uvedit || SpaceImageEditor.show_maskedit	
+node	body	0			property	property.cursor_location		Location	number	0.000|0.000	
+panel	sidebar.uv.view	IMAGE_PT_annotation	Annotations		1	0		
+node	body	0			property	property.show_annotation		Show Annotation	toggle	1	#158
+node	body	0			label	Data Source:
+node	body	0			property	property.annotation_source		Annotation Source	choice	Clip	#158
+node	body	0			label	No annotation source
+node	body	0			operator	template.ID	Data-Block		#158
+node	body	0			list		List	5
+node	body	0			operator	gpencil.layer_annotation_add	Add New Annotation Layer	ADD	#158
+node	body	0			operator	gpencil.layer_annotation_remove	Remove Annotation Layer	REMOVE	#158
+node	body	0			separator
+node	body	0			operator	gpencil.layer_annotation_move	Move Annotation Layer	TRIA_UP	#158
+node	body	0			operator	gpencil.layer_annotation_move.down	Move Annotation Layer	TRIA_DOWN	#158
+node	body	0			property	property.annotation_opacity		Opacity	number	0.000	#158
+node	body	0			property	property.thickness		Thickness	number	3.000	#158
+node	body	0			property	property.lock_frame		Frame Locked	toggle	0	#158
+node	body	0			operator	gpencil.annotation_active_frame_delete	Delete Active Frame	X	#158
+panel	sidebar.node.node	NODE_PT_active_node_generic	Node		0	0	when context.active_node	
+node	body	0			property	property.name	Node.name	Name	text	Scene	
+node	body	0			property	property.label	Node.label	Label	text		
+node	body	0	when		active	Node.bl_idname != "NodeReroute"
+node	body	1			property	property.use_custom_color	Node.use_custom_color	Custom Color	toggle	0	
+node	body	0	when		active	Node.use_custom_color
+node	body	1	when		active	Node.bl_idname != "NodeReroute"
+node	body	2			property	property.color	Node.color	Color	number	0.051|0.051|0.051	
+node	body	0	when		active	Node.use_custom_color
+node	body	1	when		active	Node.bl_idname != "NodeReroute"
+node	body	2			submenu	NODE_MT_node_color_context_menu	Node Color Specials	DOWNARROW_HLT	
+node	body	0			property	property.show_options	Node.show_options	Show Options	toggle	0	
+node	body	0			property	property.mute	Node.mute	Mute	toggle	0	
+node	body	0			property	property.warning_propagation	Node.warning_propagation	Propagate	choice	All Messages	
+node	body	0			submenu	NODE_MT_node_color_context_menu	Node Color Specials	DOWNARROW_HLT	
+node	body	0			operator	node.nw_save_viewer	Save Viewer Image	FILE_IMAGE	#157
+panel	sidebar.node.node	NODE_PT_active_node_properties	Properties		0	0	when context.active_node	
+node	body	0			operator	template.node_inputs	Node Inputs		#1956
+panel	sidebar.node.node	NODE_PT_texture_mapping	Texture Mapping		1	0	when context.active_node && Node.texture_mapping exists && render.engine == "BLENDER_RENDER" || context.active_node && Node.texture_mapping exists && render.engine == "BLENDER_WORKBENCH"	
+node	body	0			property	property.vector_type	TexMapping.vector_type	Type	choice	Point	
+node	body	0			separator
+node	body	0			property	property.mapping_x		Projection X	choice	None	
+node	body	0			property	property.mapping_y		Y	choice	None	
+node	body	0			property	property.mapping_z		Z	choice	None	
+node	body	0			separator
+node	body	0			property	property.translation		Location	number	0 m|0 m|0 m	
+node	body	0			property	property.rotation		Rotation	number	0°|0°|0°	
+node	body	0			property	property.scale		Scale	number	1.000|1.000|1.000	
+panel	sidebar.node.node	NODE_PT_active_node_custom_properties	Custom Properties		1	0	when context.active_node	
+node	body	0			operator	wm.properties_add	New	ADD	
+node	body	0			separator
+node	body	0			operator	wm.properties_edit_value	Edit Value		
+node	body	0			operator	template.ID	Data-Block		
+node	body	0			label	API Defined
+node	body	0			operator	wm.properties_edit	Edit Property	PREFERENCES	
+node	body	0			operator	wm.properties_remove	Remove Property	X	
+panel	sidebar.node.tool	NODE_PT_active_tool	Active Tool		0	0		
+node	body	0			operator	template.icon	Icon		
+panel	sidebar.node.view	NODE_PT_backdrop	Backdrop		0	0	when SpaceNodeEditor.tree_type == "CompositorNodeTree"	
+node	body	0			property	property.show_backdrop	SpaceNodeEditor.show_backdrop	Backdrop	toggle	0	
+node	body	0	when		active	SpaceNodeEditor.show_backdrop
+node	body	1			property	property.backdrop_channels	SpaceNodeEditor.backdrop_channels	Channels	choice	Color	
+node	body	0	when		active	SpaceNodeEditor.show_backdrop
+node	body	1			property	property.backdrop_zoom	SpaceNodeEditor.backdrop_zoom	Zoom	number	1.00	
+node	body	0	when		active	SpaceNodeEditor.show_backdrop
+node	body	1			property	property.backdrop_offset	SpaceNodeEditor.backdrop_offset	Offset	number	0.000|0.000	
+node	body	0			separator
+node	body	0	when		active	SpaceNodeEditor.show_backdrop
+node	body	1			operator	node.backimage_move	Move		
+node	body	0	when		active	SpaceNodeEditor.show_backdrop
+node	body	1			operator	node.backimage_fit	Fit		
+node	body	0			operator	node.nw_bg_reset	Reset Backdrop		#157
+panel	sidebar.node.view	NODE_PT_annotation	Annotations		1	0	when SpaceNodeEditor.node_tree	
+node	body	0			property	property.show_annotation	SpaceNodeEditor.show_annotation	Show Annotation	toggle	1	
+node	body	0			label	Data Source:
+node	body	0			property	property.annotation_source	SpaceClipEditor.annotation_source	Annotation Source	choice	Clip	
+node	body	0			label	No annotation source
+node	body	0			operator	template.ID	Data-Block		
+node	body	0			list		List	5
+node	body	0	when context.annotation_data_owner && context.annotation_data && Annotation.layers		list	layers		3
+node	body	0			operator	gpencil.layer_annotation_add	Add New Annotation Layer	ADD	
+node	body	0			operator	gpencil.layer_annotation_remove	Remove Annotation Layer	REMOVE	
+node	body	0			separator
+node	body	0			operator	gpencil.layer_annotation_move	Move Annotation Layer	TRIA_UP	
+node	body	0			operator	gpencil.layer_annotation_move.down	Move Annotation Layer	TRIA_DOWN	
+node	body	0			property	property.annotation_opacity	AnnotationLayer.annotation_opacity	Opacity	number	0.000	
+node	body	0			property	property.thickness	AnnotationLayer.thickness	Thickness	number	3.000	
+node	body	0	when context.annotation_data_owner && context.annotation_data && Annotation.layers && !context.active_annotation_layer		property	property.annotation_thickness	ToolSettings.annotation_thickness	Thickness	number	3	
+node	body	0	when		active	!AnnotationLayer.lock
+node	body	1			property	property.lock_frame	AnnotationLayer.lock_frame	Frame Locked	toggle	0	
+node	body	0	when		active	!AnnotationLayer.lock
+node	body	1			operator	gpencil.annotation_active_frame_delete	Delete Active Frame	X	
+panel	sidebar.node.options	NODE_PT_quality	Performance		0	0	when SpaceNodeEditor.tree_type == "CompositorNodeTree" && SpaceNodeEditor.node_tree	
+node	body	0			property	property.compositor_device	RenderSettings.compositor_device	Device	choice	GPU	
+node	body	0			property	property.compositor_precision	RenderSettings.compositor_precision	Precision	choice	Auto	
+panel	sidebar.node.group	NODE_PT_node_tree_properties	Group		0	0	when SpaceNodeEditor.edit_tree && !ID.is_embedded_data	
+node	body	0			property	property.name	ID.name	Name	text	Scene	
+node	body	0			property	property.description	AssetMetaData.description	Description	text		
+node	body	0			property	property.color_tag	NodeTree.color_tag	Color Tag	choice	None	
+node	body	0			property	property.default_group_node_width	NodeTree.default_group_node_width	Node Width	number	140	
+node	body	0			operator	node.default_group_width_set	Set Default Group Node Width	NODE	
+node	body	0	when		active	NodeTree.is_modifier
+node	body	1			property	property.show_modifier_manage_panel	GeometryNodeTree.show_modifier_manage_panel	Show Manage Panel	toggle	1	
+node	body	0			label	Usage
+node	body	0			property	property.is_modifier	GeometryNodeTree.is_modifier	Modifier	toggle	0	
+node	body	0			property	property.is_tool	GeometryNodeTree.is_tool	Tool	toggle	0	
+node	body	0			label	Usage
+node	body	0			property	property.is_strip_modifier	CompositorNodeTree.is_strip_modifier	Strip Modifier	toggle	0	
+panel	sidebar.node.group	NODE_PT_node_tree_animation	Animation		1	0	when SpaceNodeEditor.edit_tree && !ID.is_embedded_data	
+panel	sidebar.dopesheet.action	DOPESHEET_PT_action	Action		0	0	when context.active_action	
+node	body	0			property	property.use_frame_range	Action.use_frame_range	Manual Frame Range	toggle	0	
+node	body	0	when		active	Action.use_frame_range
+node	body	1			property	property.frame_start	Action.frame_start	Start	number	1	
+node	body	0	when		active	Action.use_frame_range
+node	body	1			property	property.frame_end	Action.frame_end	End	number	250	
+node	body	0	when		active	Action.use_frame_range
+node	body	1			property	property.use_cyclic	Action.use_cyclic	Cyclic Animation	toggle	0	
+panel	sidebar.dopesheet.action	DOPESHEET_PT_action_slot	Slot		0	0	when context.active_action && ActionSlots.active	
+node	body	0			property	property.name_display	ActionSlot.name_display	Name	text		
+node	body	0			label	Type
+panel	sidebar.dopesheet.action	DOPESHEET_PT_custom_props_action	Custom Properties		1	0	when context.active_action	
+node	body	0			operator	wm.properties_add	New	ADD	
+node	body	0			separator
+node	body	0			operator	wm.properties_edit_value	Edit Value		
+node	body	0			operator	template.ID	Data-Block		
+node	body	0			label	API Defined
+node	body	0			operator	wm.properties_edit	Edit Property	PREFERENCES	
+node	body	0			operator	wm.properties_remove	Remove Property	X	
+panel	sidebar.nla.strip	NLA_PT_action	Action		1	0	when context.active_nla_strip && NlaStrip.type == "CLIP" && NlaStrip.action	
+node	body	0			property	property.use_frame_range		Manual Frame Range	toggle	0	
+node	body	0			property	property.frame_start		Start	number	1	
+node	body	0			property	property.frame_end		End	number	250	
+node	body	0			property	property.use_cyclic		Cyclic Animation	toggle	0	
+panel	sidebar.sequencer.tool	SEQUENCER_PT_active_tool	Active Tool		0	0		
+node	body	0			operator	template.icon	Icon		
+panel	sidebar.sequencer.proxy	SEQUENCER_PT_proxy_settings	Proxy Settings		0	0	when SpaceSequenceEditor.view_type == "SEQUENCER" && context.sequencer_scene && Scene.sequence_editor || SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW" && context.sequencer_scene && Scene.sequence_editor	
+node	body	0			property	property.proxy_storage		Storage	choice	Per Strip	#159
+node	body	0			property	property.proxy_dir		Directory	text		#159
+node	body	0			operator	sequencer.enable_proxies	Set Selected Strip Proxies		#159
+node	body	0			operator	sequencer.rebuild_proxy	Rebuild Proxy		#159
+panel	sidebar.sequencer.proxy	SEQUENCER_PT_strip_proxy	Strip Proxy		0	0	when SpaceSequenceEditor.view_type == "SEQUENCER" && context.sequencer_scene && Scene.sequence_editor && context.active_strip && Strip.type == "MOVIE" || SpaceSequenceEditor.view_type == "SEQUENCER" && context.sequencer_scene && Scene.sequence_editor && context.active_strip && Strip.type == "IMAGE" || SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW" && context.sequencer_scene && Scene.sequence_editor && context.active_strip && Strip.type == "MOVIE" || SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW" && context.sequencer_scene && Scene.sequence_editor && context.active_strip && Strip.type == "IMAGE"	
+node	body	0			property	property.use_proxy		Use Proxy	toggle	0	#159
+node	body	0			property	property.use_proxy_custom_directory		Directory	toggle	0	#159
+node	body	0			property	property.directory		Directory	text		#159
+node	body	0			property	property.use_proxy_custom_file		File	toggle	0	#159
+node	body	0			property	property.filepath		Path	text	/tmp/	#159
+node	body	0			property	property.build_25		25%	toggle	1	#159
+node	body	0			property	property.build_50		50%	toggle	0	#159
+node	body	0			property	property.build_75		75%	toggle	0	#159
+node	body	0			property	property.build_100		100%	toggle	0	#159
+node	body	0			property	property.use_overwrite		Overwrite	toggle	1	#159
+node	body	0			property	property.quality		Quality	number	90%	#159
+panel	sidebar.sequencer.cache	SEQUENCER_PT_cache_settings	Cache Settings		0	0	when SpaceSequenceEditor.view_type == "SEQUENCER" && context.sequencer_scene && Scene.sequence_editor || SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW" && context.sequencer_scene && Scene.sequence_editor	
+node	body	0			property	property.use_prefetch		Prefetch Frames	toggle	0	#159
+node	body	0			property	property.use_cache_raw		Raw	toggle	0	#159
+node	body	0			property	property.use_cache_final		Final	toggle	0	#159
+panel	sidebar.sequencer.cache	SEQUENCER_PT_cache_view_settings	Display	SEQUENCER_PT_cache_settings	0	0	when SpaceSequenceEditor.view_type == "SEQUENCER" && context.sequencer_scene && Scene.sequence_editor || SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW" && context.sequencer_scene && Scene.sequence_editor	
+node	body	0			property	property.show_cache		Show Cache	toggle	0	#159
+node	body	0			property	property.show_cache_raw		Raw	toggle	0	#159
+node	body	0			property	property.show_cache_final_out		Final	toggle	0	#159
+node	body	0			label	Current Cache Size
+node	body	0			label	Raw
+node	body	0			label	Final
+panel	sidebar.sequencer.view	SEQUENCER_PT_preview	Scene Strip Display		1	0	when SpaceSequenceEditor.view_type == "PREVIEW" && context.sequencer_scene || SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW" && context.sequencer_scene	
+node	body	0			property	property.sequencer_gl_preview		Shading	choice	Solid	#159
+node	body	0			property	property.use_sequencer_override_scene_strip		Override Render Settings	toggle	0	#159
+panel	sidebar.sequencer.view	SEQUENCER_PT_view	View Settings		0	0	when SpaceSequenceEditor.view_type == "PREVIEW" || SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW"	
+node	body	0			property	property.proxy_render_size	SpaceSequenceEditor.proxy_render_size	Proxy Render Size	choice	Scene size	#2300
+node	body	0			property	property.use_proxies	SpaceSequenceEditor.use_proxies	Use Proxies	toggle	0	#159
+node	body	0			property	property.display_channel	SpaceSequenceEditor.display_channel	Channel	number	0	#159
+node	body	0			property	property.show_overexposed	SpaceSequenceEditor.show_overexposed	Show Overexposed	number	0	#159
+node	body	0			property	property.show_missing_media		Show Missing Media	toggle	0	#159
+panel	sidebar.sequencer.view	SEQUENCER_PT_view_cursor	2D Cursor		0	0	when SpaceSequenceEditor.view_type == "PREVIEW" || SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW"	
+node	body	0			property	property.cursor_location	SpaceSequenceEditor.cursor_location	Location	number	0.000|0.000	#159
+panel	sidebar.sequencer.view	SEQUENCER_PT_frame_overlay	Frame Overlay		1	0	when context.sequencer_scene && Scene.sequence_editor && SpaceSequenceEditor.view_type == "PREVIEW" || context.sequencer_scene && Scene.sequence_editor && SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW"	
+node	body	0			property	property.show_overlay_frame		Show Overlay	toggle	0	#159
+node	body	0			operator	sequencer.view_ghost_border	Set Overlay Region		#159
+node	body	0			property	property.overlay_frame		Frame Offset	number	0	#159
+node	body	0			property	property.overlay_frame_type	SpaceSequenceEditor.overlay_frame_type	Overlay Type	choice	Rectangle	#159
+node	body	0			property	property.use_overlay_frame_lock		Overlay Lock	toggle	0	#159
+panel	sidebar.sequencer.view	SEQUENCER_PT_view_safe_areas	Safe Areas		1	0	when SpaceSequenceEditor.view_type == "PREVIEW" && SpaceSequenceEditor.display_mode == "IMAGE" && context.sequencer_scene || SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW" && SpaceSequenceEditor.display_mode == "IMAGE" && context.sequencer_scene	
+node	body	0			property	property.show_safe_areas		Show Safe Areas	toggle	0	#159
+node	body	0			property	property.title		Title Safe Margins	number	0.100|0.050	#159
+node	body	0			property	property.action		Action	reference	None	#159
+panel	sidebar.sequencer.view	SEQUENCER_PT_view_safe_areas_center_cut	Center-Cut Safe Areas	SEQUENCER_PT_view_safe_areas	1	0	when SpaceSequenceEditor.view_type == "PREVIEW" && context.sequencer_scene || SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW" && context.sequencer_scene	
+node	body	0			property	property.show_safe_center		Show Center-Cut Safe Areas	toggle	0	#159
+node	body	0			property	property.title_center		Center Title Safe Margins	number	0.175|0.050	#159
+node	body	0			property	property.action_center		Center Action Safe Margins	number	0.150|0.050	#159
+panel	sidebar.sequencer.view	SEQUENCER_PT_view_composition_guides	Composition Guides		1	0	when SpaceSequenceEditor.view_type == "PREVIEW" && SpaceSequenceEditor.display_mode == "IMAGE" && context.sequencer_scene || SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW" && SpaceSequenceEditor.display_mode == "IMAGE" && context.sequencer_scene	
+node	body	0			property	property.show_composition_thirds		Thirds	toggle	0	#159
+node	body	0			property	property.show_composition_center		Center	toggle	0	#159
+node	body	0			property	property.show_composition_center_diagonal		Diagonal	toggle	0	#159
+node	body	0			property	property.show_composition_golden		Ratio	toggle	0	#159
+node	body	0			property	property.show_composition_golden_tria_a		Triangle A	toggle	0	#159
+node	body	0			property	property.show_composition_golden_tria_b		Triangle B	toggle	0	#159
+node	body	0			property	property.show_composition_harmony_tri_a		Triangle A	toggle	0	#159
+node	body	0			property	property.show_composition_harmony_tri_b		Triangle B	toggle	0	#159
+node	body	0			property	property.composition_guide_color		Color	number	0.500|0.500|0.500|1.000	#159
+panel	sidebar.sequencer.view	SEQUENCER_PT_annotation	Annotations		1	0	when SpaceSequenceEditor.view_type == "PREVIEW" || SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW"	
+node	body	0			property	property.show_annotation		Show Annotation	toggle	1	
+node	body	0			label	Data Source:
+node	body	0			property	property.annotation_source		Annotation Source	choice	Clip	
+node	body	0			label	No annotation source
+node	body	0			operator	template.ID	Data-Block		
+node	body	0			list		List	5
+node	body	0			operator	gpencil.layer_annotation_add	Add New Annotation Layer	ADD	
+node	body	0			operator	gpencil.layer_annotation_remove	Remove Annotation Layer	REMOVE	
+node	body	0			separator
+node	body	0			operator	gpencil.layer_annotation_move	Move Annotation Layer	TRIA_UP	
+node	body	0			operator	gpencil.layer_annotation_move.down	Move Annotation Layer	TRIA_DOWN	
+node	body	0			property	property.annotation_opacity		Opacity	number	0.000	
+node	body	0			property	property.thickness		Thickness	number	3.000	
+node	body	0			property	property.lock_frame		Frame Locked	toggle	0	
+node	body	0			operator	gpencil.annotation_active_frame_delete	Delete Active Frame	X	
+panel	sidebar.sequencer.view	SEQUENCER_PT_annotation_onion	Onion Skin	SEQUENCER_PT_annotation	1	0	when context.annotation_data_owner && context.annotation_data_owner is not "Object" && context.active_annotation_layer && SpaceSequenceEditor.view_type == "PREVIEW" || context.annotation_data_owner && context.annotation_data_owner is not "Object" && context.active_annotation_layer && SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW"	
+node	body	0			property	property.use_annotation_onion_skinning		Onion Skinning	toggle	0	
+node	body	0			property	property.annotation_onion_use_custom_color		Custom Onion Skin Colors	toggle	0	
+node	body	0			property	property.annotation_onion_before_color		Before Color	number	0.302|0.851|0.302	
+node	body	0			property	property.annotation_onion_before_range		Before	number	0	
+node	body	0			property	property.annotation_onion_after_color		After Color	number	0.250|0.100|1.000	
+node	body	0			property	property.annotation_onion_after_range		After	number	0	
+panel	sidebar.clip.track	CLIP_PT_objects	Objects		1	0	when SpaceClipEditor.clip && SpaceClipEditor.view == "CLIP"	
+node	body	0	when		list	objects		1
+node	body	0			list		List	5
+node	body	0			operator	clip.tracking_object_new	Add Tracking Object	ADD	#159
+node	body	0			operator	clip.tracking_object_remove	Remove Tracking Object	REMOVE	#159
+panel	sidebar.clip.track	CLIP_PT_track	Track		0	0	when SpaceClipEditor.clip && SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.view == "CLIP"	
+node	body	0			label	No active track
+node	body	0			property	property.name	MovieTrackingTrack.name	Name	text	Scene	#159
+node	body	0			operator	template.marker	Marker		#159
+node	body	0			property	property.lock	MovieTrackingTrack.lock	Lock	toggle	0	#159
+node	body	0			operator	template.track	Track		#159
+node	body	0			property	property.use_red_channel	MovieTrackingTrack.use_red_channel	R	toggle	1	#159
+node	body	0			property	property.use_green_channel	MovieTrackingTrack.use_green_channel	G	toggle	1	#159
+node	body	0			property	property.use_blue_channel	MovieTrackingTrack.use_blue_channel	B	toggle	1	#159
+node	body	0			separator
+node	body	0			property	property.use_grayscale_preview	MovieTrackingTrack.use_grayscale_preview	B/W	toggle	0	#159
+node	body	0			separator
+node	body	0			property	property.use_alpha_preview	MovieTrackingTrack.use_alpha_preview	Alpha	toggle	0	#159
+node	body	0			property	property.weight	MovieTrackingTrack.weight	Weight	number	1.000	#159
+node	body	0			property	property.weight_stab	MovieTrackingTrack.weight_stab	Stab Weight	number	0.000	#159
+node	body	0			property	property.use_custom_color	MovieTrackingTrack.use_custom_color	Custom Color	toggle	0	#159
+node	body	0			choices	Custom Color Presets	PRESET		preset.CLIP_PT_track_color_presets.default	Default	preset.CLIP_PT_track_color_presets.far_plane	Far Plane	preset.CLIP_PT_track_color_presets.near_plane	Near Plane	preset.CLIP_PT_track_color_presets.object	Object
+node	body	0			operator	clip.track_copy_color	Copy Color	COPY_ID	#159
+node	body	0			property	property.color	MovieTrackingTrack.color	Color	number	0.051|0.051|0.051	#159
+panel	sidebar.clip.track	CLIP_PT_plane_track	Plane Track		1	0	when SpaceClipEditor.clip && SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.view == "CLIP"	
+node	body	0			label	No active plane track
+node	body	0			property	property.name	MovieTrackingPlaneTrack.name	Name	text	Scene	#159
+node	body	0			property	property.use_auto_keying	MovieTrackingPlaneTrack.use_auto_keying	Auto Keyframe	toggle	0	#159
+node	body	0			operator	template.ID	Data-Block		#159
+node	body	0			submenu	CLIP_MT_plane_track_image_context_menu	Plane Track Image Specials	DOWNARROW_HLT	
+node	body	0	when		active	MovieTrackingPlaneTrack.image
+node	body	1			property	property.image_opacity	MovieTrackingPlaneTrack.image_opacity	Opacity	number	0.000	#159
+panel	sidebar.clip.track	CLIP_PT_track_settings	Tracking Settings		1	0	when SpaceClipEditor.clip && SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.view == "CLIP"	
+node	body	0			label	No active track
+node	body	0			property	property.motion_model	MovieTrackingTrack.motion_model	Motion Model	choice	Location	#159
+node	body	0			property	property.pattern_match	MovieTrackingTrack.pattern_match	Match	choice	Keyframe	#159
+node	body	0			property	property.use_brute	MovieTrackingTrack.use_brute	Prepass	toggle	0	#1211
+node	body	0			property	property.use_normalization	MovieTrackingTrack.use_normalization	Normalize	toggle	0	#1211
+panel	sidebar.clip.track	CLIP_PT_track_settings_extras	Tracking Settings Extras	CLIP_PT_track_settings	1	0	when MovieTrackingTracks.active	
+node	body	0			property	property.correlation_min	MovieTrackingTrack.correlation_min	Correlation	number	0.000	#159
+node	body	0			property	property.margin	MovieTrackingTrack.margin	Margin	number	16 px	#159
+node	body	0			property	property.use_mask	MovieTrackingTrack.use_mask	Use Mask	toggle	0	#159
+node	body	0			property	property.frames_limit	MovieTrackingTrack.frames_limit	Frames Limit	number	0	#159
+node	body	0			property	property.speed	MovieTrackingSettings.speed	Speed	choice	Fastest	#159
+panel	sidebar.clip.track	CLIP_PT_tracking_camera	Camera		1	0	when SpaceClipEditor.clip && SpaceClipEditor.view == "CLIP" && SpaceClipEditor.mode == "TRACKING"	
+node	header	0			choices	Camera Presets	PRESET		preset.CLIP_PT_camera_presets.1_inch	1 inch	preset.CLIP_PT_camera_presets.1_slash_1.8_inch	1/1.8 inch	preset.CLIP_PT_camera_presets.1_slash_2.3_inch	1/2.3 inch	preset.CLIP_PT_camera_presets.1_slash_2.5_inch	1/2.5 inch	preset.CLIP_PT_camera_presets.1_slash_2.7_inch	1/2.7 inch	preset.CLIP_PT_camera_presets.1_slash_3.2_inch	1/3.2 inch	preset.CLIP_PT_camera_presets.2_slash_3_inch	2/3 inch	preset.CLIP_PT_camera_presets.analog_16mm	Analog 16mm	preset.CLIP_PT_camera_presets.analog_35mm	Analog 35mm	preset.CLIP_PT_camera_presets.analog_65mm	Analog 65mm	preset.CLIP_PT_camera_presets.analog_imax	Analog IMAX	preset.CLIP_PT_camera_presets.analog_super_16	Analog Super 16	preset.CLIP_PT_camera_presets.analog_super_35	Analog Super 35	preset.CLIP_PT_camera_presets.aps-c	APS-C	preset.CLIP_PT_camera_presets.aps-c_(canon)	APS-C (Canon)	preset.CLIP_PT_camera_presets.aps-h_(canon)	APS-H (Canon)	preset.CLIP_PT_camera_presets.arri_alexa_65	Arri Alexa 65	preset.CLIP_PT_camera_presets.arri_alexa_lf	Arri Alexa LF	preset.CLIP_PT_camera_presets.arri_alexa_mini_&_sxt	Arri Alexa Mini & SXT	preset.CLIP_PT_camera_presets.blackmagic_pocket_4k	Blackmagic Pocket 4K	preset.CLIP_PT_camera_presets.blackmagic_pocket_6k	Blackmagic Pocket 6k	preset.CLIP_PT_camera_presets.blackmagic_pocket_&_studio	Blackmagic Pocket & Studio	preset.CLIP_PT_camera_presets.blackmagic_ursa_4.6k	Blackmagic URSA 4.6K	preset.CLIP_PT_camera_presets.foveon_(sigma)	Foveon (Sigma)	preset.CLIP_PT_camera_presets.fullframe	Fullframe	preset.CLIP_PT_camera_presets.medium-format_(hasselblad)	Medium-format (Hasselblad)	preset.CLIP_PT_camera_presets.mft	MFT	preset.CLIP_PT_camera_presets.red_dragon_5k	RED Dragon 5K	preset.CLIP_PT_camera_presets.red_dragon_6k	RED Dragon 6K	preset.CLIP_PT_camera_presets.red_helium_8k	RED Helium 8K	preset.CLIP_PT_camera_presets.red_monstro_8k	RED Monstro 8K
+node	body	0			property	property.sensor_width	MovieTrackingCamera.sensor_width	Sensor Width	number	36 mm	#159
+node	body	0			property	property.pixel_aspect	MovieTrackingCamera.pixel_aspect	Pixel Aspect	number	1.00	#159
+panel	sidebar.clip.track	CLIP_PT_tracking_lens	Lens	CLIP_PT_tracking_camera	1	0	when SpaceClipEditor.clip && SpaceClipEditor.view == "CLIP" && SpaceClipEditor.mode == "TRACKING"	
+node	body	0			property	property.focal_length	MovieTrackingCamera.focal_length	Focal Length	number	0.00	#159
+node	body	0	when MovieTrackingCamera.units != "MILLIMETERS"		property	property.focal_length_pixels	MovieTrackingCamera.focal_length_pixels	Focal Length	number	0.000	
+node	body	0			property	property.units	MovieTrackingCamera.units	Units	choice	px	#159
+node	body	0			property	property.principal_point	MovieTrackingCamera.principal_point	Optical Center	number	0.000|0.000	#159
+node	body	0			property	property.distortion_model	MovieTrackingCamera.distortion_model	Lens Distortion	choice	Polynomial	#159
+node	body	0			property	property.k1	MovieTrackingCamera.k1	K1	number	0.000	#159
+node	body	0			property	property.k2	MovieTrackingCamera.k2	K2	number	0.000	#159
+node	body	0			property	property.k3	MovieTrackingCamera.k3	K3	number	0.000	#159
+node	body	0			separator
+node	body	0	when MovieTrackingCamera.distortion_model == "DIVISION"		property	property.division_k1	MovieTrackingCamera.division_k1	K1	number	0.000	
+node	body	0	when MovieTrackingCamera.distortion_model == "DIVISION"		property	property.division_k2	MovieTrackingCamera.division_k2	K2	number	0.000	
+node	body	0	when MovieTrackingCamera.distortion_model == "NUKE"		property	property.nuke_k1	MovieTrackingCamera.nuke_k1	K1	number	0.000	
+node	body	0	when MovieTrackingCamera.distortion_model == "NUKE"		property	property.nuke_k2	MovieTrackingCamera.nuke_k2	K2	number	0.000	
+node	body	0			property	property.nuke_p1	MovieTrackingCamera.nuke_p1	P1	number	0.000	#159
+node	body	0			property	property.nuke_p2	MovieTrackingCamera.nuke_p2	P2	number	0.000	#159
+node	body	0	when MovieTrackingCamera.distortion_model == "BROWN"		property	property.brown_k1	MovieTrackingCamera.brown_k1	K1	number	0.000	
+node	body	0	when MovieTrackingCamera.distortion_model == "BROWN"		property	property.brown_k2	MovieTrackingCamera.brown_k2	K2	number	0.000	
+node	body	0	when MovieTrackingCamera.distortion_model == "BROWN"		property	property.brown_k3	MovieTrackingCamera.brown_k3	K3	number	0.000	
+node	body	0			property	property.brown_k4	MovieTrackingCamera.brown_k4	K4	number	0.000	#159
+node	body	0	when MovieTrackingCamera.distortion_model == "BROWN"		property	property.brown_p1	MovieTrackingCamera.brown_p1	P1	number	0.000	
+node	body	0	when MovieTrackingCamera.distortion_model == "BROWN"		property	property.brown_p2	MovieTrackingCamera.brown_p2	P2	number	0.000	
+panel	sidebar.clip.track	CLIP_PT_marker	Marker		1	0	when SpaceClipEditor.clip && SpaceClipEditor.mode == "TRACKING" && SpaceClipEditor.view == "CLIP"	
+node	body	0			operator	template.marker	Marker		#159
+node	body	0			label	No active track
+panel	sidebar.clip.stabilization	CLIP_PT_stabilization	2D Stabilization		0	0	when SpaceClipEditor.clip && SpaceClipEditor.view == "CLIP" && SpaceClipEditor.mode == "TRACKING"	
+node	body	0			property	property.use_2d_stabilization		Use 2D Stabilization	toggle	0	#159
+node	body	0	when		active	MovieTrackingStabilization.use_2d_stabilization
+node	body	1			property	property.anchor_frame	MovieTrackingStabilization.anchor_frame	Anchor Frame	number	0	#159
+node	body	0	when		active	MovieTrackingStabilization.use_2d_stabilization
+node	body	1			property	property.use_stabilize_rotation	MovieTrackingStabilization.use_stabilize_rotation	Rotation	toggle	0	#159
+node	body	0	when		active	MovieTrackingStabilization.use_stabilize_rotation
+node	body	1	when		active	MovieTrackingStabilization.use_2d_stabilization
+node	body	2			property	property.use_stabilize_scale	MovieTrackingStabilization.use_stabilize_scale	Scale	toggle	0	#159
+node	body	0	when		active	MovieTrackingStabilization.use_2d_stabilization
+node	body	1			property	property.show_tracks_expanded	MovieTrackingStabilization.show_tracks_expanded	Show Tracks	toggle	0	#159
+node	body	0			label	Tracks for Stabilization
+node	body	0			label	Tracks for Location
+node	body	0			list		List	5
+node	body	0	when		active	MovieTrackingStabilization.use_2d_stabilization
+node	body	1	when MovieTrackingStabilization.show_tracks_expanded		list	tracks		2
+node	body	0	when		active	MovieTrackingStabilization.use_2d_stabilization
+node	body	1			operator	clip.stabilize_2d_add	Add Stabilization Tracks	ADD	#159
+node	body	0	when		active	MovieTrackingStabilization.use_2d_stabilization
+node	body	1			operator	clip.stabilize_2d_remove	Remove Stabilization Track	REMOVE	#159
+node	body	0	when		active	MovieTrackingStabilization.use_2d_stabilization
+node	body	1			submenu	CLIP_MT_stabilize_2d_context_menu	Translation Track Specials	DOWNARROW_HLT	
+node	body	0			label	Tracks for Rotation/Scale
+node	body	0	when		active	MovieTrackingStabilization.use_2d_stabilization
+node	body	1	when MovieTrackingStabilization.show_tracks_expanded && MovieTrackingStabilization.use_stabilize_rotation		list	rotation_tracks		2
+node	body	0	when		active	MovieTrackingStabilization.use_2d_stabilization
+node	body	1			operator	clip.stabilize_2d_rotation_add	Add Stabilization Rotation Tracks	ADD	#159
+node	body	0	when		active	MovieTrackingStabilization.use_2d_stabilization
+node	body	1			operator	clip.stabilize_2d_rotation_remove	Remove Stabilization Rotation Track	REMOVE	#159
+node	body	0	when		active	MovieTrackingStabilization.use_2d_stabilization
+node	body	1			submenu	CLIP_MT_stabilize_2d_rotation_context_menu	Rotation Track Specials	DOWNARROW_HLT	
+node	body	0	when		active	MovieTrackingStabilization.use_2d_stabilization
+node	body	1			property	property.use_autoscale	MovieTrackingStabilization.use_autoscale	Autoscale	toggle	0	#159
+node	body	0	when		active	MovieTrackingStabilization.use_autoscale
+node	body	1	when		active	MovieTrackingStabilization.use_2d_stabilization
+node	body	2			property	property.scale_max	MovieTrackingStabilization.scale_max	Max	number	0.000	#159
+node	body	0	when		active	MovieTrackingStabilization.use_2d_stabilization
+node	body	1			property	property.target_position	MovieTrackingStabilization.target_position	Target	number	0 m|0 m	#159
+node	body	0	when		active	MovieTrackingStabilization.use_2d_stabilization
+node	body	1			property	property.target_rotation	MovieTrackingStabilization.target_rotation	Expected Rotation	number	0°	#159
+node	body	0	when		active	!MovieTrackingStabilization.use_autoscale
+node	body	1	when		active	MovieTrackingStabilization.use_2d_stabilization
+node	body	2			property	property.target_scale	MovieTrackingStabilization.target_scale	Expected Scale	number	0.000	#159
+node	body	0	when		active	MovieTrackingStabilization.use_2d_stabilization
+node	body	1			property	property.influence_location	MovieTrackingStabilization.influence_location	Location Influence	number	0.000	#159
+node	body	0	when		active	MovieTrackingStabilization.use_stabilize_rotation
+node	body	1	when		active	MovieTrackingStabilization.use_2d_stabilization
+node	body	2			property	property.influence_rotation	MovieTrackingStabilization.influence_rotation	Rotation Influence	number	0.000	#159
+node	body	0	when		active	MovieTrackingStabilization.use_stabilize_rotation
+node	body	1	when		active	MovieTrackingStabilization.use_2d_stabilization
+node	body	2			property	property.influence_scale	MovieTrackingStabilization.influence_scale	Scale Influence	number	0.000	#159
+node	body	0	when		active	MovieTrackingStabilization.use_2d_stabilization
+node	body	1			property	property.filter_type	MovieTrackingStabilization.filter_type	Interpolate	choice	Nearest	#159
+panel	sidebar.clip.view	CLIP_PT_2d_cursor	2D Cursor		0	0	when SpaceClipEditor.clip && SpaceClipEditor.view == "CLIP" && SpaceClipEditor.pivot_point == "CURSOR" || SpaceClipEditor.clip && SpaceClipEditor.view == "CLIP" && SpaceClipEditor.mode == "MASK"	
+node	body	0			property	property.cursor_location	SpaceClipEditor.cursor_location	Location	number	0.000|0.000	#159
+panel	sidebar.clip.view	CLIP_PT_annotation	Annotations		0	0	when SpaceClipEditor.clip && SpaceClipEditor.view == "CLIP"	
+node	body	0			property	property.show_annotation		Show Annotation	toggle	1	
+node	body	0			label	Data Source:
+node	body	0			property	property.annotation_source	SpaceClipEditor.annotation_source	Annotation Source	choice	Clip	
+node	body	0			label	No annotation source
+node	body	0			operator	template.ID	Data-Block		
+node	body	0			list		List	5
+node	body	0	when context.annotation_data_owner && context.annotation_data && Annotation.layers		list	layers		3
+node	body	0			operator	gpencil.layer_annotation_add	Add New Annotation Layer	ADD	
+node	body	0			operator	gpencil.layer_annotation_remove	Remove Annotation Layer	REMOVE	
+node	body	0			separator
+node	body	0			operator	gpencil.layer_annotation_move	Move Annotation Layer	TRIA_UP	
+node	body	0			operator	gpencil.layer_annotation_move.down	Move Annotation Layer	TRIA_DOWN	
+node	body	0			property	property.annotation_opacity	AnnotationLayer.annotation_opacity	Opacity	number	0.000	
+node	body	0			property	property.thickness	AnnotationLayer.thickness	Thickness	number	3.000	
+node	body	0	when context.annotation_data_owner && context.annotation_data && Annotation.layers && !context.active_annotation_layer		property	property.annotation_thickness	ToolSettings.annotation_thickness	Thickness	number	3	
+node	body	0	when		active	!AnnotationLayer.lock
+node	body	1			property	property.lock_frame	AnnotationLayer.lock_frame	Frame Locked	toggle	0	
+node	body	0	when		active	!AnnotationLayer.lock
+node	body	1			operator	gpencil.annotation_active_frame_delete	Delete Active Frame	X	
+panel	sidebar.clip.footage	CLIP_PT_proxy	Proxy		1	0	when SpaceClipEditor.clip && SpaceClipEditor.view == "CLIP"	
+node	body	0			property	property.use_proxy		Use Proxy	toggle	0	#159
+node	body	0			label	Build Original:
+node	body	0	when		active	MovieClip.use_proxy
+node	body	1			property	property.build_25	MovieClipProxy.build_25	25%	toggle	1	#159
+node	body	0	when		active	MovieClip.use_proxy
+node	body	1			property	property.build_50	MovieClipProxy.build_50	50%	toggle	0	#159
+node	body	0	when		active	MovieClip.use_proxy
+node	body	1			property	property.build_75	MovieClipProxy.build_75	75%	toggle	0	#159
+node	body	0	when		active	MovieClip.use_proxy
+node	body	1			property	property.build_100	MovieClipProxy.build_100	100%	toggle	0	#159
+node	body	0			label	Build Undistorted:
+node	body	0	when		active	MovieClip.use_proxy
+node	body	1			property	property.build_undistorted_25	MovieClipProxy.build_undistorted_25	25%	toggle	0	#159
+node	body	0	when		active	MovieClip.use_proxy
+node	body	1			property	property.build_undistorted_50	MovieClipProxy.build_undistorted_50	50%	toggle	0	#159
+node	body	0	when		active	MovieClip.use_proxy
+node	body	1			property	property.build_undistorted_75	MovieClipProxy.build_undistorted_75	75%	toggle	0	#159
+node	body	0	when		active	MovieClip.use_proxy
+node	body	1			property	property.build_undistorted_100	MovieClipProxy.build_undistorted_100	100%	toggle	0	#159
+node	body	0			property	property.quality	MovieClipProxy.quality	Quality	number	90%	#159
+node	body	0			property	property.use_proxy_custom_directory	MovieClip.use_proxy_custom_directory	Proxy Custom Directory	toggle	0	#159
+node	body	0			property	property.directory	MovieClipProxy.directory	Directory	text		#159
+node	body	0			operator	clip.rebuild_proxy	Build Proxy		#159
+node	body	0			separator
+node	body	0			property	property.proxy_render_size	MovieClipUser.proxy_render_size	Proxy Size	choice	None, full render	#2300
+panel	sidebar.clip.footage	CLIP_PT_footage	Footage Settings		0	0	when SpaceClipEditor.view == "CLIP"	
+node	body	0			label	No active movie clip	INFO
+node	body	0			operator	template.movieclip	Movieclip		#159
+node	body	0			operator	template.movieclip_information	Movieclip Information		#159
+panel	sidebar.clip.footage	CLIP_PT_animation	Animation		0	0	when SpaceClipEditor.clip && SpaceClipEditor.view == "CLIP"	
+panel	sidebar.clip.mask	CLIP_PT_mask	Mask Settings		1	0	when SpaceClipEditor.mask && SpaceClipEditor.mode == "MASK"	
+node	body	0			property	property.frame_start	Mask.frame_start	Start Frame	number	1	
+node	body	0			property	property.frame_end	Mask.frame_end	End Frame	number	250	
+panel	sidebar.clip.mask	CLIP_PT_mask_layers	Mask Layers		0	0	when SpaceClipEditor.mask && SpaceClipEditor.mode == "MASK"	
+node	body	0	when		list	layers		3
+node	body	0			list		List	5
+node	body	0			operator	mask.layer_new	Add Mask Layer	ADD	
+node	body	0			operator	mask.layer_remove	Remove Mask Layer	REMOVE	
+node	body	0			separator
+node	body	0			operator	mask.layer_move	Move Layer	TRIA_UP	
+node	body	0			operator	mask.layer_move.down	Move Layer	TRIA_DOWN	
+node	body	0			property	property.alpha	MaskLayer.alpha	Opacity	number	0.000	
+node	body	0			property	property.invert	MaskLayer.invert	Invert	toggle	0	
+node	body	0			property	property.blend	MaskLayer.blend	Blend	choice	Mix	
+node	body	0			property	property.falloff	MaskLayer.falloff	Falloff	choice	Smooth	
+node	body	0			property	property.fill_solver	MaskLayer.fill_solver	Fill Solver	choice	Delaunay	
+node	body	0			property	property.use_fill_overlap	MaskLayer.use_fill_overlap	Overlap	toggle	0	
+node	body	0			property	property.use_fill_holes	MaskLayer.use_fill_holes	Holes	toggle	1	
+panel	sidebar.clip.mask	CLIP_PT_active_mask_spline	Active Spline		0	0	when SpaceClipEditor.mask && SpaceClipEditor.mode == "MASK" && MaskLayers.active && MaskSplines.active	
+node	body	0			property	property.offset_mode	MaskSpline.offset_mode	Feather Offset	choice	Even	
+node	body	0			property	property.weight_interpolation	MaskSpline.weight_interpolation	Interpolation	choice	Linear	
+node	body	0			property	property.use_cyclic	MaskSpline.use_cyclic	Cyclic	toggle	0	
+node	body	0			property	property.use_fill	MaskSpline.use_fill	Fill	toggle	1	
+node	body	0			property	property.use_self_intersection_check	MaskSpline.use_self_intersection_check	Self Intersection Check	toggle	0	
+panel	sidebar.clip.mask	CLIP_PT_active_mask_point	Active Point		0	0	when SpaceClipEditor.mask && SpaceClipEditor.mode == "MASK" && MaskLayers.active && MaskSplines.active_point	
+node	body	0			label	Parent:
+node	body	0			property	property.id	MaskParent.id	ID	reference	None	
+node	body	0			property	property.type	MaskParent.type	Parent Type	choice	Mesh	
+node	body	0			property	property.parent	MaskParent.parent	Object	reference	None	
+node	body	0			property	property.sub_parent	MaskParent.sub_parent	Track	text		
+node	body	0	when MaskParent.id_type == "MOVIECLIP" && MaskParent.id		property	property.sub_parent	MaskParent.sub_parent	Track	search			ANIM_DATA
+panel	sidebar.clip.mask	CLIP_PT_mask_animation	Animation		1	0	when SpaceClipEditor.mask && SpaceClipEditor.mode == "MASK"	
+panel	sidebar.text.text	TEXT_PT_properties	Properties		0	0		
+node	body	0			column	0
+node	body	1			row	1
+node	body	2			row	1
+node	body	3			property	property.show_margin	SpaceTextEditor.show_margin		toggle	0	#157
+node	body	3			row	1
+node	body	4	when		active	SpaceTextEditor.show_margin
+node	body	5			property	property.margin_column	SpaceTextEditor.margin_column		number	0	#157
+node	body	0			property	property.font_size	SpaceTextEditor.font_size	Font Size	number	0	#157
+node	body	0			property	property.tab_width	SpaceTextEditor.tab_width	Tab Width	number	0	#157
+node	body	0			property	property.indentation	Text.indentation	Indentation	choice	Tabs	#157
+panel	sidebar.text.text	TEXT_PT_find	Find & Replace		0	0		
+node	body	0			column	0
+node	body	1			row	1
+node	body	2			property	property.find_text	SpaceTextEditor.find_text		text		#157	VIEWZOOM
+node	body	2			operator	text.find_set_selected	Find & Set Selection	EYEDROPPER	#157
+node	body	1			operator	text.find	Find Next		#157
+node	body	0			separator
+node	body	0			column	0
+node	body	1			row	1
+node	body	2			property	property.replace_text	SpaceTextEditor.replace_text		text		#157	DECORATE_OVERRIDE
+node	body	2			operator	text.replace_set_selected	Replace & Set Selection	EYEDROPPER	#157
+node	body	1			row	1
+node	body	2			operator	text.replace	Replace		#157
+node	body	2			operator	text.replace.all	Replace All		#157
+node	body	0			separator
+node	body	0			column	0
+node	body	1			property	property.use_match_case	SpaceTextEditor.use_match_case	Match Case	toggle	0	#157
+node	body	1			property	property.use_find_wrap	SpaceTextEditor.use_find_wrap	Wrap Around	toggle	0	#157
+node	body	1			property	property.use_find_all	SpaceTextEditor.use_find_all	All Data-Blocks	toggle	0	#157
+panel	sidebar.assetbrowser.metadata	ASSETBROWSER_PT_metadata	Asset Metadata		0	1	when SpaceFileBrowser.browse_mode == "ASSETS"	
+node	body	0	when !context.asset		label	No active asset	INFO
+node	body	0	when context.asset && AssetRepresentation.local_id		property	property.name	ID.name	Name	text		
+node	body	0			column	1
+node	body	1	when context.asset && AssetRepresentation.local_id && PreferencesView.show_developer_ui && PreferencesExperimental.show_asset_debug_info		label	Asset Catalog:
+node	body	1	when context.asset && AssetRepresentation.local_id && PreferencesView.show_developer_ui && PreferencesExperimental.show_asset_debug_info		property	property.catalog_id	AssetMetaData.catalog_id	UUID	text		
+node	body	1	when context.asset && AssetRepresentation.local_id && PreferencesView.show_developer_ui && PreferencesExperimental.show_asset_debug_info		property	property.catalog_simple_name	AssetMetaData.catalog_simple_name	Simple Name	text		
+node	body	0	when context.asset && !AssetRepresentation.local_id		property	property.name	AssetRepresentation.name	Name	text		
+node	body	0			column	1
+node	body	1	when		enabled	never
+node	body	2	when context.asset && !AssetRepresentation.local_id && PreferencesView.show_developer_ui && PreferencesExperimental.show_asset_debug_info		label	Asset Catalog:
+node	body	1	when		enabled	never
+node	body	2	when context.asset && !AssetRepresentation.local_id && PreferencesView.show_developer_ui && PreferencesExperimental.show_asset_debug_info		property	property.catalog_id	AssetMetaData.catalog_id	UUID	text		
+node	body	1	when		enabled	never
+node	body	2	when context.asset && !AssetRepresentation.local_id && PreferencesView.show_developer_ui && PreferencesExperimental.show_asset_debug_info		property	property.catalog_simple_name	AssetMetaData.catalog_simple_name	Simple Name	text		
+node	body	0			row	1
+node	body	1	when context.asset && !AssetRepresentation.is_online		property	property.asset_path_dummy	WindowManager.asset_path_dummy	Source	text		
+node	body	1	when context.asset && !AssetRepresentation.is_online		operator	asset.open_containing_blend_file		FILE_BLEND	
+node	body	0	when context.asset && AssetMetaData.description || context.asset && AssetMetaData.description editable		property	property.description	AssetMetaData.description	Description	text		
+node	body	0	when context.asset && AssetMetaData.license || context.asset && AssetMetaData.license editable		property	property.license	AssetMetaData.license	License	text		
+node	body	0	when context.asset && AssetMetaData.copyright || context.asset && AssetMetaData.copyright editable		property	property.copyright	AssetMetaData.copyright	Copyright	text		
+node	body	0	when context.asset && AssetMetaData.author || context.asset && AssetMetaData.author editable		property	property.author	AssetMetaData.author	Author	text		
+panel	sidebar.assetbrowser.metadata	ASSETBROWSER_PT_metadata_preview	Preview		0	0	when SpaceFileBrowser.browse_mode == "ASSETS" && context.active_file && FileSelectEntry.asset_data	
+node	body	0			row	0
+node	body	1			boxed
+node	body	2	when		operator	template.icon	Icon		
+node	body	1			column	1
+node	body	2	when		operator	ed.lib_id_load_custom_preview		FILEBROWSER	
+node	body	2	when		separator
+node	body	2	when		operator	ed.lib_id_generate_preview		FILE_REFRESH	
+node	body	2	when		submenu	ASSETBROWSER_MT_metadata_preview_menu		DOWNARROW_HLT	
+panel	sidebar.assetbrowser.metadata	ASSETBROWSER_PT_metadata_tags	Tags		0	0	when SpaceFileBrowser.browse_mode == "ASSETS" && context.active_file && FileSelectEntry.asset_data	
+node	body	0			row	0
+node	body	1	when		list	tags		4
+node	body	1			column	1
+node	body	2	when		operator	asset.tag_add		ADD	
+node	body	2	when		operator	asset.tag_remove		REMOVE	
+panel	sidebar.assetbrowser.import	ASSETBROWSER_PT_import	Import		1	0	when SpaceFileBrowser.browse_mode == "ASSETS" && context.active_file && FileSelectEntry.asset_data && AssetMetaData.use_preferred_import_method editable || SpaceFileBrowser.browse_mode == "ASSETS" && context.active_file && FileSelectEntry.asset_data && AssetMetaData.use_preferred_import_method	
+node	body	0	when AssetMetaData.use_preferred_import_method readonly		property	property.preferred_import_method	AssetMetaData.preferred_import_method	Preferred Method	choice	Append	
+node	body	0			column	0	Preferred Method
+node	body	1			row	1
+node	body	2	when AssetMetaData.use_preferred_import_method editable		property	property.use_preferred_import_method	AssetMetaData.use_preferred_import_method		toggle	0	
+node	body	2			row	1
+node	body	3	when		active	AssetMetaData.use_preferred_import_method
+node	body	4	when AssetMetaData.use_preferred_import_method editable		property	property.preferred_import_method	AssetMetaData.preferred_import_method		choice	Append	
+panel	sidebar.graph.view	GRAPH_PT_view	Show Cursor		0	0		
+node	body	0			property	property.show_cursor	SpaceGraphEditor.show_cursor	Show Cursor	toggle	1	#2300
+node	body	0			property	property.cursor_position_x	SpaceGraphEditor.cursor_position_x	Cursor X	number	0.000	
+node	body	0			property	property.cursor_position_y	SpaceGraphEditor.cursor_position_y	Y	number	0.000	
+node	body	0			operator	graph.frame_jump	Cursor to Selection		
+node	body	0			operator	graph.snap_cursor_value	Cursor Value to Selection		

@@ -1,0 +1,39 @@
+form	split
+panel	save_and_load.project_files	Project Files
+node	body	0		toggle	save_and_load.save_prompt	Save Prompt
+node	body	0		listed	save_and_load.save_modified_images	Save Modified Images
+node	body	0		ranged_whole	save_and_load.save_versions	Save Versions
+node	body	0		ranged_whole	save_and_load.recent_files	Recent Files
+node	body	0		row
+node	body	1		toggle	save_and_load.auto_saves	Auto-Save
+node	body	1		enabled	save_and_load.auto_saves
+node	body	2		whole	save_and_load.timer_minutes	Timer (Minutes)	1	60
+node	body	0		listed	save_and_load.file_preview_type	File Preview Type
+node	body	0		headed_column	Default To
+node	body	1		toggle	save_and_load.relative_paths	Relative Paths
+node	body	1		toggle	save_and_load.compress_file	Compress File
+node	body	1		toggle	save_and_load.load_ui	Load UI
+node	body	0		arriving	Tabs as Spaces	#157
+panel	save_and_load.auto_run	Auto Run Python Scripts			save_and_load.project_files
+node	header	0		toggle	save_and_load.auto_run_scripts	
+node	body	0		inactive_when	!save_and_load.auto_run_scripts
+node	body	1		boxed
+node	body	2		column
+node	body	3		row
+node	body	4		label	Excluded Paths
+node	body	4		operator	save_and_load.excluded_auto_run_path_add		ADD
+node	body	3		each	save_and_load.excluded_auto_run_paths
+node	body	4		row
+node	body	5	entry.label	text	save_and_load.excluded_auto_run_path.{id}	
+node	body	5	!entry.label	row
+node	body	6		text	save_and_load.excluded_auto_run_path.{id}	
+node	body	6		label_icon		ERROR
+node	body	5		icon_toggle	save_and_load.excluded_auto_run_glob.{id}	FILTER
+node	body	5		operator	save_and_load.excluded_auto_run_path_remove.{id}		X
+panel	save_and_load.file_browser	File Browser
+node	body	0		headed_column	Show Locations
+node	body	1		toggle	save_and_load.recent	Recent
+node	body	1		toggle	save_and_load.system	System
+node	body	0		headed_column	Defaults
+node	body	1		toggle	save_and_load.filter_files	Filter Files
+node	body	1		toggle	save_and_load.show_hidden_files	Show Hidden Files/Data-Blocks

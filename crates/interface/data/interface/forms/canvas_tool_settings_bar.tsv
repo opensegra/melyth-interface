@@ -1,0 +1,4 @@
+panel	canvas.tool_settings_bar
+node	body	0		bar
+node	body	1		presented	look
+node	body	2		label	{text:title}

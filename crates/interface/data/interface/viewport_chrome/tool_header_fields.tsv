@@ -1,0 +1,138 @@
+select.select_box	choice	Mode	select_mode	set	set=Set;add=Extend;subtract=Subtract;difference=Difference;intersect=Intersect	
+select.select_lasso	choice	Mode	select_mode	set	set=Set;add=Extend;subtract=Subtract;difference=Difference;intersect=Intersect	
+select.select_circle	choice	Mode	select_mode	set	set=Set;add=Extend;subtract=Subtract	
+select.select_circle	whole	Radius	circle_radius	25	1,500	
+gizmo.transform	choice	Drag Action	drag_action	Move	Move=Move;Rotate=Rotate;Scale=Scale;None=None	
+gizmo.move	listed	Orientation	orientation	default	default=Default;global=Global;local=Local;normal=Normal;gimbal=Gimbal;view=View;cursor=Cursor;parent=Parent	
+gizmo.rotate	listed	Orientation	orientation	default	default=Default;global=Global;local=Local;normal=Normal;gimbal=Gimbal;view=View;cursor=Cursor;parent=Parent	
+gizmo.scale	listed	Orientation	orientation	default	default=Default;global=Global;local=Local;normal=Normal;gimbal=Gimbal;view=View;cursor=Cursor;parent=Parent	
+gizmo.transform	listed	Orientation	orientation	default	default=Default;global=Global;local=Local;normal=Normal;gimbal=Gimbal;view=View;cursor=Cursor;parent=Parent	
+gizmo.scale_cage	listed	Orientation	orientation	default	default=Default;global=Global;local=Local;normal=Normal;gimbal=Gimbal;view=View;cursor=Cursor;parent=Parent	
+drag	listed	Drag	drag	active	active=Active Tool;Tweak=Tweak;Select Box=Select Box;Select Circle=Select Circle;Select Lasso=Select Lasso	
+edit_mesh.extrude_region	choice	Axis Type	edit_mesh.extrudeAxisType	normal	normal=Normal;xyz=XYZ	
+edit_mesh.extrude_along_normals	toggle	Offset Even	edit_mesh.extrudeAlongNormalsEvenOffset	0		
+edit_mesh.extrude_to_cursor	toggle	Rotate Source	edit_mesh.extrudeToCursorRotatesSource	1		
+edit_mesh.inset_faces	toggle	Outset	edit_mesh.insetOutset	0		
+edit_mesh.inset_faces	toggle	Individual	edit_mesh.insetIndividual	0		
+edit_mesh.inset_faces	toggle	Offset Even	edit_mesh.insetEvenOffset	1		
+edit_mesh.inset_faces	toggle	Offset Relative	edit_mesh.insetRelativeOffset	0		
+edit_mesh.bevel	choice	Width Type	edit_mesh.bevelOffsetType	offset	offset=Offset;width=Width;depth=Depth;percent=Percent;absolute=Absolute	
+edit_mesh.bevel	whole	Segments	edit_mesh.bevelSegments	1	1,1000	
+edit_mesh.bevel	choice	Affect	edit_mesh.bevelAffect	edges	vertices=Vertices;edges=Edges	
+edit_mesh.bevel	number	Shape	edit_mesh.bevelProfile	0.5	0,1,3	
+edit_mesh.bevel	whole	Material Index	edit_mesh.bevelMaterial	-1	-1,32766	
+edit_mesh.bevel	toggle	Harden Normals	edit_mesh.bevelHardenNormals	0		
+edit_mesh.bevel	toggle	Clamp Overlap	edit_mesh.bevelClampOverlap	0		
+edit_mesh.bevel	toggle	Loop Slide	edit_mesh.bevelLoopSlide	1		
+edit_mesh.bevel	toggle	Mark Seam	edit_mesh.bevelMarkSeam	0		~edit_mesh.bevelAffect=edges
+edit_mesh.bevel	toggle	Mark Sharp	edit_mesh.bevelMarkSharp	0		~edit_mesh.bevelAffect=edges
+edit_mesh.bevel	choice	Miter Outer	edit_mesh.bevelMiterOuter	sharp	sharp=Sharp;patch=Patch;arc=Arc	~edit_mesh.bevelAffect=edges
+edit_mesh.bevel	choice	Inner	edit_mesh.bevelMiterInner	sharp	sharp=Sharp;arc=Arc	~edit_mesh.bevelAffect=edges
+edit_mesh.bevel	number	Spread	edit_mesh.bevelSpread	0.1	0,1000000,3	edit_mesh.bevelMiterInner=arc
+edit_mesh.bevel	choice	Intersections	edit_mesh.bevelVertexMesh	adj	adj=Grid Fill;cutoff=Cutoff	~edit_mesh.bevelAffect=edges
+edit_mesh.bevel	choice	Face Strength	edit_mesh.bevelFaceStrength	none	none=None;new=New;affected=Affected;all=All	
+edit_mesh.bevel	choice	Profile Type	edit_mesh.bevelProfileType	superellipse	superellipse=Superellipse;custom=Custom	
+edit_mesh.loop_cut	whole	Number of Cuts	edit_mesh.loopCutNumberCuts	1	1,1000000	
+edit_mesh.loop_cut	toggle	Correct UVs	edit_mesh.loopCutCorrectsUVs	1		
+edit_mesh.knife	toggle	Occlude Geometry	edit_mesh.knifeOccludesGeometry	1		
+edit_mesh.knife	toggle	Only Selected	edit_mesh.knifeOnlySelected	0		
+edit_mesh.knife	toggle	X-Ray	edit_mesh.knifeXray	1		
+edit_mesh.knife	choice	Measurements	edit_mesh.knifeMeasurements	none	none=None;both=Both;distance=Distance;angle=Angle	
+edit_mesh.knife	choice	Angle Snapping	edit_mesh.knifeAngleSnapping	none	none=None;screen=Screen;relative=Relative	
+edit_mesh.knife	degrees	Snap Increment	edit_mesh.knifeAngleIncrementDegrees	30	0,180	
+edit_mesh.bisect	toggle	Fill	edit_mesh.bisectFills	0		
+edit_mesh.bisect	toggle	Clear Inner	edit_mesh.bisectClearsInner	0		
+edit_mesh.bisect	toggle	Clear Outer	edit_mesh.bisectClearsOuter	0		
+edit_mesh.bisect	number	Axis Threshold	edit_mesh.bisectThresholdMetres	0.0001	0,10,5	
+edit_mesh.spin	whole	Steps	edit_mesh.spinSteps	12	0,1000000	
+edit_mesh.spin	toggle	Use Duplicates	edit_mesh.spinDuplicates	0		
+edit_mesh.spin	axes	Axis	edit_mesh.spinAxes	0,0,1		
+edit_mesh.smooth	whole	Repeat	edit_mesh.smoothRepeat	1	1,1000	
+edit_mesh.randomize	number	Uniform	edit_mesh.randomizeUniform	0	0,1,3	
+edit_mesh.randomize	number	Normal	edit_mesh.randomizeNormal	0	0,1,3	
+edit_mesh.randomize	whole	Random Seed	edit_mesh.randomizeSeed	0	0,10000	
+edit_mesh.edge_slide	toggle	Correct UVs	edit_mesh.edgeSlideCorrectsUVs	1		
+edit_mesh.vertex_slide	toggle	Correct UVs	edit_mesh.vertexSlideCorrectsUVs	1		
+edit_mesh.shrink_fatten	toggle	Offset Even	edit_mesh.shrinkFattenEvenOffset	0		
+edit_mesh.shear	listed	Orientation	orientation	default	default=Default;global=Global;local=Local;normal=Normal;gimbal=Gimbal;view=View;cursor=Cursor;parent=Parent	
+edit_mesh.rip_region	toggle	Fill	edit_mesh.ripRegionFills	0		
+edit_mesh.poly_build	toggle	Create Quads	edit_mesh.polyBuildCreatesQuads	1		
+edit_curve.draw	choice	Type	scene.curve_paint.curve_type	bezier	poly=Poly;bezier=Bézier	
+edit_curve.draw	choice	Depth	scene.curve_paint.depth_mode	cursor	cursor=Cursor;surface=Surface	
+edit_curve.draw	choice	Method	scene.curve_paint.fit_method	refit	refit=Refit;split=Split	scene.curve_paint.curve_type=bezier
+edit_curve.draw	whole	Tolerance	scene.curve_paint.error_threshold_pixels	8	1,100	scene.curve_paint.curve_type=bezier
+edit_curve.draw	toggle	Corners	scene.curve_paint.detects_corners	1		scene.curve_paint.curve_type=bezier
+edit_curve.draw	degrees	Corner Angle	scene.curve_paint.corner_angle_radians@degrees	70	0,180	scene.curve_paint.curve_type=bezier&scene.curve_paint.detects_corners=true
+edit_curve.draw	number	Taper Start	scene.curve_paint.taper_start	0	0,1,3	
+edit_curve.draw	number	End	scene.curve_paint.taper_end	0	0,10,3	
+edit_curve.draw	number	Radius Min	scene.curve_paint.radius_min	0	0,100,3	
+edit_curve.draw	number	Max	scene.curve_paint.radius_max	1	0,100,3	
+edit_curve.draw	toggle	Use Pressure	scene.curve_paint.uses_pressure_radius	0		
+edit_curve.draw	toggle	Project Onto Selected	scene.curve_paint.projects_only_selected	0		scene.curve_paint.depth_mode=surface
+edit_curve.draw	number	Offset	scene.curve_paint.surface_offset	0	-10,10,3	scene.curve_paint.depth_mode=surface
+edit_curve.draw	toggle	Absolute Offset	scene.curve_paint.offset_is_absolute	0		scene.curve_paint.depth_mode=surface
+edit_curve.draw	toggle	Only First	scene.curve_paint.uses_stroke_endpoints	0		scene.curve_paint.depth_mode=surface
+edit_curve.draw	choice	Plane	scene.curve_paint.surface_plane	normal_view	normal_view=Normal to Surface;normal_surface=Tangent to Surface;view=View	scene.curve_paint.depth_mode=surface&scene.curve_paint.uses_stroke_endpoints=true
+edit_curve.draw	toggle	Curve 2D	edit_curve.drawsCurve2D	0		editing_hair_curves=true
+edit_curve.draw	toggle	As NURBS	edit_curve.drawsBezierAsNurbs	0		editing_hair_curves=true
+edit_curve.curve_pen	number	Size	edit_curve.curvesPenSize	0.01	0,1000,3	editing_hair_curves=true
+edit_curve.curve_pen	toggle	Close Spline	edit_curve.penClosesSpline	1		editing_hair_curves=false
+edit_curve.curve_pen	choice	Extrude Handle Type	edit_curve.penExtrudeHandle	vector	auto=Auto;vector=Vector	editing_hair_curves=false
+edit_curve.extrude	choice	Axis Type	edit_curve.extrudeAxisType	normal	normal=Normal;xyz=XYZ	
+edit_curve.randomize	number	Uniform	edit_curve.randomizeUniform	0	0,1,3	
+edit_curve.randomize	number	Normal	edit_curve.randomizeNormal	0	0,1,3	
+edit_curve.randomize	whole	Random Seed	edit_curve.randomizeSeed	0	0,10000	
+edit_curve.shear	listed	Orientation	orientation	default	default=Default;global=Global;local=Local;normal=Normal;gimbal=Gimbal;view=View;cursor=Cursor;parent=Parent	
+placement	choice	Depth	scene.placement_depth	surface	surface=Surface;cursor_plane=Cursor Plane;cursor_view=Cursor View	
+placement	choice	Orientation	scene.placement_orientation	surface	surface=Surface;default=Default	
+placement	choice	Snap to	scene.placement_snap_target	geometry	geometry=Geometry;default=Default	
+placement	choice	Plane Axis	scene.placement_axis	z	x=X;y=Y;z=Z	
+placement	toggle	Auto Axis	scene.placement_auto_axis	0		
+placement	choice	Base Origin	placement.base_origin	edge	edge=Edge;center=Center	
+placement	choice	Base Aspect	placement.base_aspect	free	free=Free;fixed=Fixed	
+placement	choice	Height Origin	placement.height_origin	edge	edge=Edge;center=Center	
+placement	choice	Height Aspect	placement.height_aspect	free	free=Free;fixed=Fixed	
+placement.cylinder	whole	Vertices	placement.vertices	32	3,10000000	
+placement.cylinder	choice	Cap Fill Type	placement.cap_fill	ngon	nothing=Nothing;ngon=N-Gon;triangle_fan=Triangle Fan	
+placement.cone	whole	Vertices	placement.vertices	32	3,10000000	
+placement.cone	choice	Base Fill Type	placement.cap_fill	ngon	nothing=Nothing;ngon=N-Gon;triangle_fan=Triangle Fan	
+placement.uv_sphere	whole	Segments	placement.segments	32	3,100000	
+placement.uv_sphere	whole	Rings	placement.rings	16	3,100000	
+placement.ico_sphere	whole	Subdivisions	placement.subdivisions	2	1,10	
+cursor	toggle	Surface Project	cursor.surface_project	1		
+cursor	listed	Orientation	cursor.orientation			
+sculpt.mesh_filter	choice	Filter Type	sculpt.meshFilter	INFLATE	SMOOTH=Smooth;SCALE=Scale;INFLATE=Inflate;SPHERE=Sphere;RANDOM=Random;RELAX=Relax Topology;RELAX_FACE_SETS=Relax Face Sets;SURFACE_SMOOTH=Surface Smooth;SHARPEN=Sharpen;ENHANCE_DETAILS=Enhance Details;ERASE_DISPLACEMENT=Erase Multires Displacement	
+sculpt.mesh_filter	number	Strength	sculpt.meshFilterStrength	1	-10,10,3	
+sculpt.mesh_filter	axes	Axes	sculpt.filterAxes	1,1,1		
+sculpt.mesh_filter	choice	Orientation	sculpt.filterOrientation	LOCAL	LOCAL=Local;WORLD=World;VIEW=View	
+sculpt.cloth_filter	choice	Filter Type	sculpt.clothFilter	GRAVITY	GRAVITY=Gravity;INFLATE=Inflate;EXPAND=Expand;PINCH=Pinch;SCALE=Scale	
+sculpt.cloth_filter	number	Strength	sculpt.clothFilterStrength	1	-10,10,3	
+sculpt.cloth_filter	axes	Axes	sculpt.filterAxes	1,1,1		
+sculpt.cloth_filter	choice	Orientation	sculpt.filterOrientation	LOCAL	LOCAL=Local;WORLD=World;VIEW=View	
+sculpt.cloth_filter	number	Cloth Mass	sculpt.clothMass	1	0,2,3	
+sculpt.cloth_filter	number	Cloth Damping	sculpt.clothDamping	0	0,1,3	
+sculpt.cloth_filter	toggle	Use Face Sets	sculpt.clothUsesFaceSets	0		
+sculpt.color_filter	choice	Filter Type	sculpt.colorFilter	FILL	FILL=Fill;HUE=Hue;SATURATION=Saturation;VALUE=Value;BRIGHTNESS=Brightness;CONTRAST=Contrast;SMOOTH=Smooth;RED=Red;GREEN=Green;BLUE=Blue	
+sculpt.color_filter	number	Strength	sculpt.colorFilterStrength	1	-10,10,3	
+sculpt.edit_face_set	choice	Mode	sculpt.faceSetEdit	GROW	GROW=Grow;SHRINK=Shrink;DELETE_GEOMETRY=Delete Geometry;FAIR_POSITIONS=Fair Positions;FAIR_TANGENCY=Fair Tangency	
+sculpt.edit_face_set	number	Strength	sculpt.faceSetEditStrength	1	0,1,3	
+sculpt.edit_face_set	toggle	Modify Hidden	sculpt.faceSetModifiesHidden	1		
+sculpt.mask_by_color	toggle	Contiguous	sculpt.colorMaskContiguous	0		
+sculpt.mask_by_color	toggle	Invert	sculpt.colorMaskInverts	0		
+sculpt.mask_by_color	toggle	Preserve Mask	sculpt.colorMaskPreserves	0		
+sculpt.mask_by_color	number	Threshold	sculpt.colorMaskThreshold	0.35	0,1,3	
+sculpt.gesture.mask	choice	Mode	sculpt.maskMode	VALUE	VALUE=Value;VALUE_INVERSE=Value Inverted;INVERT=Invert	
+sculpt.gesture.mask	number	Value	sculpt.maskValue	1	0,1,3	
+sculpt.gesture.hide	choice	Action	sculpt.hideAction	HIDE	HIDE=Hide;SHOW=Show	
+sculpt.gesture.hide	choice	Area	sculpt.hideSide	INSIDE	INSIDE=Inside;OUTSIDE=Outside	
+sculpt.gesture.mask	toggle	Front Faces Only	sculpt.frontFacesOnly	0		
+sculpt.gesture.hide	toggle	Front Faces Only	sculpt.frontFacesOnly	0		
+sculpt.gesture.face_set	toggle	Front Faces Only	sculpt.frontFacesOnly	0		
+sculpt.gesture.project	toggle	Front Faces Only	sculpt.frontFacesOnly	0		
+sculpt.gesture.trim	choice	Trim Mode	sculpt.trimMode	DIFFERENCE	DIFFERENCE=Difference;UNION=Union;JOIN=Join	
+sculpt.gesture.trim	choice	Shape Orientation	sculpt.trimOrientation	VIEW	VIEW=View;SURFACE=Surface	
+sculpt.gesture.trim	choice	Extrude Mode	sculpt.trimExtrude	FIXED	PROJECT=Project;FIXED=Fixed	
+sculpt.gesture.trim	choice	Solver	sculpt.trimSolver	MANIFOLD	EXACT=Exact;FLOAT=Float;MANIFOLD=Manifold	
+sculpt.gesture.trim	toggle	Use Cursor for Depth	sculpt.trimUsesCursorDepth	0		
+sculpt.gesture_line	toggle	Limit to Segment	sculpt.limitToSegment	0		
+paint.weight_gradient	choice	Type	weight_gradient_type	linear	linear=Linear;radial=Radial	

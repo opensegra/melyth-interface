@@ -1,0 +1,3 @@
+panel	canvas.icon_action
+node	body	0		tooltip	{text:tooltip}
+node	body	1		bound_operator	operation		{text:icon}

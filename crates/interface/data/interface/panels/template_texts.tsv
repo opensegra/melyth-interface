@@ -1,0 +1,133 @@
+DecoratorBlankIcon	BLANK1
+ListActiveRowIcon	RADIOBUT_ON
+ListRowIcon	RADIOBUT_OFF
+ListArrives	{title} arrives in {arrival}
+ListSideIcons	ADD REMOVE DOWNARROW_HLT TRIA_UP TRIA_DOWN X
+SceneTab	scene
+ViewLayerTab	view_layer
+ViewLayerTableTab	viewLayer
+PinnedIcon	PINNED
+UnpinnedIcon	UNPINNED
+PinTooltip	Toggle Pin ID: keep the current data-block displayed
+BreadcrumbArrowIcon	RIGHTARROW
+NodeViewPrefix	node_view
+NodeViewRemoveChoice	remove
+NodeViewNothingLinked	None
+NodeViewPanelInputs	_surface=Surface|_volume=Volume|_displacement=Displacement|_thickness=Thickness
+NodeViewLinkTooltip	Link a node to {input}: arrives in #140
+TextureUserPath	properties_editor.texture_user
+RampPositionSuffix	.active_position
+RampColourSuffix	.active_colour
+BrushCardKey	brush_card
+ActiveToolNameKey	active_tool.name
+ActiveToolIconKey	active_tool.icon
+ActiveToolIconSpacing	    
+CurvePanels	VIEW3D_PT_tools_brush_falloff=distance_falloff|VIEW3D_PT_tools_brush_stroke=jitter
+CurveFields	show_size_curve=size|blend=size|show_strength_curve=strength
+NoTextureUsers	No Texture Users
+TextureLabel	Texture
+PresetIcon	PRESET
+RampAddIcon	ADD
+RampAddLabel	Add Stop
+RampRemoveIcon	REMOVE
+RampRemoveLabel	Delete Stop
+RampPositionLabel	Pos
+LockedValues	location=lock_location|rotation_euler=lock_rotation|rotation_quaternion=lock_rotation|rotation_axis_angle=lock_rotation|scale=lock_scale
+FourDLock	lock_rotation_w
+RotationMode	rotation_mode
+LockWord	lock
+LockIcon	DECORATE_UNLOCKED
+LockTooltip	Lock {label}: lock editing of this value when transforming
+ThreeAxes	X Y Z
+FourAxes	W X Y Z
+KeyframeInsertTooltip	Animate Property: insert a keyframe on this value at the current frame
+KeyframeDeleteTooltip	Animate Property: delete the keyframe on this value at the current frame
+KeyframeDrivenTooltip	Animate Property: this value is driven, so it cannot be keyed
+DecoratePlainIcon	DECORATE
+DecorateAnimatedIcon	DECORATE_ANIMATE
+DecorateKeyedIcon	DECORATE_KEYFRAME
+DecorateDrivenIcon	DECORATE_DRIVER
+PhysicsWorldCard	RIGID_BODY_WORLD
+PhysicsWorldAddLabel	Add Rigid Body World
+PhysicsWorldAddIcon	RIGID_BODY
+PhysicsWorldAddOperator	rigidbody.world_add
+PhysicsRemoveIcon	X
+PhysicsShownToggles	show_viewport=RESTRICT_VIEW_OFF|show_render=RESTRICT_RENDER_OFF
+PhysicsLeftColumn	left
+StackInfluenceField	influence
+StackNodesModifier	NodesModifier
+StackBaseFields	name type show_viewport show_render show_in_editmode show_on_cage show_expanded is_active use_pin_to_last is_override_data use_apply_on_spline execution_time persistent_uid
+StackModifierToggles	show_in_editmode=EDITMODE_HLT|show_viewport=RESTRICT_VIEW_OFF|show_render=RESTRICT_RENDER_OFF
+StackConstraintToggles	enabled=HIDE_OFF
+StackConstraintOwner	Constraint
+BrowsePrefix	template_id
+DataBlockFakeUserIcon	FAKE_USER_OFF
+DataBlockDuplicateIcon	DUPLICATE
+DataBlockNewIcon	ADD
+DataBlockUnlinkIcon	X
+DataBlockNewLabel	New
+DataBlockFakeUserTooltip	Fake User: save this data-block even if it has no users
+DataBlockBrowseTooltip	Browse {title} to be linked
+DataBlockNewTooltip	New {title}
+DataBlockUnlinkTooltip	Unlink {title}
+DataBlockArriving	{tooltip}: arrives in #642
+DataBlockNameWord	name
+DataBlockFakeUserField	use_fake_user
+DataBlockDataFamily	data
+DataBlockKindIcons	empty=IMAGE_DATA
+DataBlockAnyFamily	*
+DataBlockKindPlaceholder	{KIND}
+DataBlockWired	wired
+DataBlockAbsent	absent
+NodeGroupLabel	Node Group
+NodeTreeIcon	NODETREE
+MoveToNodesLabel	Move to Nodes
+GroupSelectorField	show_group_selector
+AttributeToggleIcon	SPREADSHEET
+DisclosureIcon	DISCLOSURE_TRI_RIGHT
+NoNamedAttributes	No named attributes used
+InfoIcon	INFO
+AttributeSearchIcon	VIEWZOOM
+AttributeSearchTooltip	Attribute Search: choose an attribute the object's geometry has
+CommandIdentifierField	identifier
+CommandUseAttributeField	use_attribute
+FalseWord	false
+TrueWord	true
+WarningsToggle	open_warnings_panel
+OutputAttributeTooltip	The attribute this output is stored under
+OutputAttributesTitle	Output Attributes
+OutputAttributesToggle	open_output_attributes_panel
+BakeTitle	Bake
+BakeToggle	open_bake_panel
+BakeFields	bake_target=Bake Target|bake_directory=Bake Path
+NamedAttributesTitle	Named Attributes
+NamedAttributesToggle	open_named_attributes_panel
+ManageTitle	Manage
+ManageToggle	open_manage_panel
+ManageField	show_manage_panel
+NodesModifierOwner	NodesModifier
+ProjectorDefinition	UVProjector.object
+ProjectorField	projectors[{place}].object
+CacheFileOwner	CacheFile
+CacheModifierOwner	MeshSequenceCacheModifier
+CacheIdOwner	ID
+CacheFileLabel	Cache File
+CacheLayersTitle	Override Layers
+CacheOpenLabel	Open
+CacheFileBrowserIcon	FILEBROWSER
+CacheFilepathField	filepath
+CacheRefreshIcon	FILE_REFRESH
+CacheOverrideFrameLabel	Override Frame
+CacheOverrideFrameField	override_frame
+CacheFrameField	frame
+CacheOverrideCondition	@override_frame
+CacheSequenceField	is_sequence
+CacheSequenceCondition	!@is_sequence
+CacheFrameOffsetField	frame_offset
+CacheVelocityFields	velocity_name velocity_unit
+CacheLayerRemoveIcon	REMOVE
+CacheLayerUpIcon	TRIA_UP
+CacheLayerDownIcon	TRIA_DOWN
+CacheDirectionField	direction
+CacheDirectionUp	up
+CacheDirectionDown	down

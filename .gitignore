@@ -1,0 +1,7 @@
+target/
+.DS_Store
+__pycache__/
+.handoff.md
+.claude/worktrees/
+apps/melyth/build/
+apps/melyth/docs/map/view/

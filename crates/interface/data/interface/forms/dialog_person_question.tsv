@@ -1,0 +1,8 @@
+form	stacked
+panel	question		headless
+node	body	0		label_icon	{text:question.question}	ERROR
+node	body	0		label	{text:question.consequence}
+node	body	0		label	{text:question.note}
+node	body	0		row
+node	body	1		operator	question.deny	Deny
+node	body	1		operator	question.allow	Allow

@@ -1,0 +1,880 @@
+GreasePencilColorModifier.layer_pass_filter	Layer Pass	Layer pass filter	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilColorModifier.invert_layer_filter	Invert Layer	Invert layer filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilColorModifier.invert_layer_pass_filter	Invert Layer Pass	Invert layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilColorModifier.use_layer_group_filter	Layer Group	Filter by layer group name	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilColorModifier.material_filter	Material	Material used for filtering	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilColorModifier.use_material_pass_filter	Use Material Pass	Use material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilColorModifier.material_pass_filter	Material Pass	Material pass	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilColorModifier.invert_material_filter	Invert Material	Invert material filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilColorModifier.invert_material_pass_filter	Invert Material Pass	Invert material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilColorModifier.use_custom_curve	Use Custom Curve	Use a custom curve to define a factor along the strokes	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilColorModifier.custom_curve	Curve	Custom curve to apply effect	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilColorModifier.open_influence_panel	open_influence_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilColorModifier.color_mode	Mode	Attributes to modify	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:BOTH
+GreasePencilColorModifier.hue	Hue	Color hue offset	Float	NONE	NONE	0	0.0	1.0	0.0	1.0	0.1	3	f:0.5
+GreasePencilColorModifier.saturation	Saturation	Color saturation factor	Float	NONE	NONE	0	0.0	3.402823466385289e38	0.0	2.0	0.1	3	f:0.5
+GreasePencilColorModifier.value	Value	Color value factor	Float	NONE	NONE	0	0.0	3.402823466385289e38	0.0	2.0	0.1	3	f:0.5
+GreasePencilDashModifierData.tree_node_filter	Layer	Layer name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilDashModifierData.use_layer_pass_filter	Use Layer Pass	Use layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilDashModifierData.layer_pass_filter	Layer Pass	Layer pass filter	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilDashModifierData.invert_layer_filter	Invert Layer	Invert layer filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilDashModifierData.invert_layer_pass_filter	Invert Layer Pass	Invert layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilDashModifierData.use_layer_group_filter	Layer Group	Filter by layer group name	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilDashModifierData.material_filter	Material	Material used for filtering	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilDashModifierData.use_material_pass_filter	Use Material Pass	Use material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilDashModifierData.material_pass_filter	Material Pass	Material pass	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilDashModifierData.invert_material_filter	Invert Material	Invert material filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilDashModifierData.invert_material_pass_filter	Invert Material Pass	Invert material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilDashModifierData.open_influence_panel	open_influence_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilDashModifierData.segments	Segments		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilDashModifierData.segment_active_index	Active Dash Segment Index	Active index in the segment list	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+GreasePencilDashModifierData.dash_offset	Offset	Offset into each stroke before the beginning of the dashed segment generation	Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+GreasePencilDashModifierSegment.name	Name	Name of the dash segment	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:Segment
+GreasePencilDashModifierSegment.dash	Dash	The number of consecutive points from the original stroke to include in this segment	Int	NONE	NONE	0	1.0	32767.0	1.0	32767.0	1.0	0	i:2
+GreasePencilDashModifierSegment.gap	Gap	The number of points skipped after this segment	Int	NONE	NONE	0	0.0	32767.0	0.0	32767.0	1.0	0	i:1
+GreasePencilDashModifierSegment.radius	Radius	The factor to apply to the original point's radius for the new points	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	0.1	2	f:1.0
+GreasePencilDashModifierSegment.opacity	Opacity	The factor to apply to the original point's opacity for the new points	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	0.1	2	f:1.0
+GreasePencilDashModifierSegment.material_index	Material Index	Use this index on generated segment. -1 means using the existing material.	Int	NONE	NONE	0	-1.0	32767.0	-1.0	32767.0	1.0	0	i:-1
+GreasePencilDashModifierSegment.use_cyclic	Cyclic	Enable cyclic on individual stroke dashes	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilDrawing.type	Type	Drawing type	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:DRAWING
+GreasePencilDrawing.user_count	User Count	The number of keyframes this drawing is used by	Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+GreasePencilDrawing.curve_offsets	Curve Offsets	Offset indices of the first point of each curve	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilDrawing.attributes	Attributes	Geometry attributes	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilDrawing.color_attributes	Color Attributes	Geometry color attributes	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilEnvelopeModifier.tree_node_filter	Layer	Layer name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilEnvelopeModifier.use_layer_pass_filter	Use Layer Pass	Use layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilEnvelopeModifier.layer_pass_filter	Layer Pass	Layer pass filter	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilEnvelopeModifier.invert_layer_filter	Invert Layer	Invert layer filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilEnvelopeModifier.invert_layer_pass_filter	Invert Layer Pass	Invert layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilEnvelopeModifier.use_layer_group_filter	Layer Group	Filter by layer group name	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilEnvelopeModifier.material_filter	Material	Material used for filtering	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilEnvelopeModifier.use_material_pass_filter	Use Material Pass	Use material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilEnvelopeModifier.material_pass_filter	Material Pass	Material pass	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilEnvelopeModifier.invert_material_filter	Invert Material	Invert material filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilEnvelopeModifier.invert_material_pass_filter	Invert Material Pass	Invert material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilEnvelopeModifier.vertex_group_name	Vertex Group	Vertex group name for modulating the deform	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilEnvelopeModifier.invert_vertex_group	Invert Vertex Group	Invert vertex group weights	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilEnvelopeModifier.open_influence_panel	open_influence_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilEnvelopeModifier.mode	Mode	Algorithm to use for generating the envelope	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:SEGMENTS
+GreasePencilEnvelopeModifier.spread	Spread Length	The number of points to skip to create straight segments	Int	NONE	NONE	0	1.0	2147483647.0	1.0	2147483647.0	1.0	0	i:10
+GreasePencilEnvelopeModifier.mat_nr	Material Index	The material to use for the new strokes	Int	NONE	NONE	0	-1.0	32767.0	-1.0	32767.0	1.0	0	i:-1
+GreasePencilEnvelopeModifier.thickness	Thickness	Multiplier for the thickness of the new strokes	Float	FACTOR	NONE	0	0.0	3.402823466385289e38	0.0	1.0	10.0	3	f:1.0
+GreasePencilEnvelopeModifier.strength	Strength	Multiplier for the strength of the new strokes	Float	FACTOR	NONE	0	0.0	3.402823466385289e38	0.0	1.0	10.0	3	f:1.0
+GreasePencilEnvelopeModifier.skip	Skip Segments	The number of generated segments to skip to reduce complexity	Int	NONE	NONE	0	0.0	2147483647.0	0.0	2147483647.0	1.0	0	i:0
+GreasePencilFrame.drawing	Drawing	A Grease Pencil drawing	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilFrame.frame_number	Frame Number	The frame number in the scene	Int	NONE	NONE	0	-1048574.0	1048574.0	-1048574.0	1048574.0	1.0	0	i:0
+GreasePencilFrame.select	Select	Frame Selection in the Dope Sheet	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilFrame.keyframe_type	Keyframe Type	Type of keyframe	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:KEYFRAME
+GreasePencilHookModifier.tree_node_filter	Layer	Layer name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilHookModifier.use_layer_pass_filter	Use Layer Pass	Use layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilHookModifier.layer_pass_filter	Layer Pass	Layer pass filter	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilHookModifier.invert_layer_filter	Invert Layer	Invert layer filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilHookModifier.invert_layer_pass_filter	Invert Layer Pass	Invert layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilHookModifier.use_layer_group_filter	Layer Group	Filter by layer group name	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilHookModifier.material_filter	Material	Material used for filtering	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilHookModifier.use_material_pass_filter	Use Material Pass	Use material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilHookModifier.material_pass_filter	Material Pass	Material pass	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilHookModifier.invert_material_filter	Invert Material	Invert material filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilHookModifier.invert_material_pass_filter	Invert Material Pass	Invert material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilHookModifier.vertex_group_name	Vertex Group	Vertex group name for modulating the deform	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilHookModifier.invert_vertex_group	Invert Vertex Group	Invert vertex group weights	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilHookModifier.use_custom_curve	Use Custom Curve	Use a custom curve to define a factor along the strokes	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilHookModifier.custom_curve	Curve	Custom curve to apply effect	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilHookModifier.open_influence_panel	open_influence_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilHookModifier.open_falloff_panel	open_falloff_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilHookModifier.object	Object	Parent Object for hook, also recalculates and clears offset	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilHookModifier.subtarget	Sub-Target	Name of Parent Bone for hook (if applicable), also recalculates and clears offset	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilHookModifier.strength	Strength	Relative force of the hook	Float	NONE	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.5
+GreasePencilHookModifier.falloff_type	Falloff Type		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:SMOOTH
+GreasePencilHookModifier.falloff_radius	Radius	If not zero, the distance from the hook where influence ends	Float	DISTANCE	LENGTH	0	0.0	3.402823466385289e38	0.0	100.0	100.0	2	f:0.0
+GreasePencilHookModifier.center	Hook Center		Float	NONE	NONE	3	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0
+GreasePencilHookModifier.matrix_inverse	Matrix	Reverse the transformation between this object and its target	Float	MATRIX	NONE	16	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0
+GreasePencilHookModifier.use_falloff_uniform	Uniform Falloff	Compensate for non-uniform object scale	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLatticeModifier.tree_node_filter	Layer	Layer name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilLatticeModifier.use_layer_pass_filter	Use Layer Pass	Use layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLatticeModifier.layer_pass_filter	Layer Pass	Layer pass filter	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilLatticeModifier.invert_layer_filter	Invert Layer	Invert layer filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLatticeModifier.invert_layer_pass_filter	Invert Layer Pass	Invert layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLatticeModifier.use_layer_group_filter	Layer Group	Filter by layer group name	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLatticeModifier.material_filter	Material	Material used for filtering	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilLatticeModifier.use_material_pass_filter	Use Material Pass	Use material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLatticeModifier.material_pass_filter	Material Pass	Material pass	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilLatticeModifier.invert_material_filter	Invert Material	Invert material filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLatticeModifier.invert_material_pass_filter	Invert Material Pass	Invert material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLatticeModifier.vertex_group_name	Vertex Group	Vertex group name for modulating the deform	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilLatticeModifier.invert_vertex_group	Invert Vertex Group	Invert vertex group weights	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLatticeModifier.open_influence_panel	open_influence_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLatticeModifier.object	Object	Lattice object to deform with	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilLatticeModifier.strength	Strength	Strength of modifier effect	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	0.0	1.0	10.0	2	f:1.0
+GreasePencilLayer.frames	Frames	Grease Pencil frames	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilLayer.mask_layers	Masks	List of Masking Layers	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilLayer.lock_frame	Frame Locked	Lock current frame displayed by layer	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLayer.opacity	Opacity	Layer Opacity	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+GreasePencilLayer.tint_color	Tint Color	Color for tinting stroke colors	Float	COLOR	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
+GreasePencilLayer.tint_factor	Tint Factor	Factor of tinting color	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+GreasePencilLayer.radius_offset	Radius Offset	Radius change to apply to current strokes	Float	TRANSLATION	LENGTH	0	-3.402823466385289e38	3.402823466385289e38	-3.402823466385289e38	3.402823466385289e38	1.0	5	f:0.0
+GreasePencilLayer.use_lights	Use Lights	Enable the use of lights on stroke and fill materials	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLayer.pass_index	Pass Index	Index number for the "Layer Index" pass	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+GreasePencilLayer.parent	Parent	Parent object	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilLayer.parent_bone	Parent Bone	Name of parent bone. Only used when the parent object is an armature.	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilLayer.translation	Translation	Translation of the layer	Float	TRANSLATION	LENGTH	3	-3.402823466385289e38	3.402823466385289e38	-3.402823466385289e38	3.402823466385289e38	1.0	5	fs:0.0,0.0,0.0
+GreasePencilLayer.rotation	Rotation	Euler rotation of the layer	Float	EULER	ROTATION	3	-3.402823466385289e38	3.402823466385289e38	-3.402823466385289e38	3.402823466385289e38	1.0	5	fs:0.0,0.0,0.0
+GreasePencilLayer.scale	Scale	Scale of the layer	Float	XYZ	NONE	3	-3.402823466385289e38	3.402823466385289e38	-3.402823466385289e38	3.402823466385289e38	1.0	3	fs:1.0,1.0,1.0
+GreasePencilLayer.viewlayer_render	ViewLayer	Only include Layer in this View Layer render output (leave blank to include always)	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilLayer.use_viewlayer_masks	Use Masks in Render	Include the mask layers when rendering the view-layer	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+GreasePencilLayer.blend_mode	Blend Mode	Blend mode	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:REGULAR
+GreasePencilLayer.ignore_locked_materials	Ignore Material Locking	Allow editing strokes even if they use locked materials	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLayer.matrix_local	Local Matrix	Local transformation matrix of the layer	Float	MATRIX	NONE	16	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+GreasePencilLayer.matrix_parent_inverse	Inverse Parent Matrix	Inverse of layer's parent transformation matrix	Float	MATRIX	NONE	16	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+GreasePencilLayerGroup.is_expanded	Expanded	The layer group is expanded in the UI	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLayerGroup.color_tag	color_tag		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:COLOR1
+GreasePencilLayerGroup.children	Children	The direct children of this layer group. Ordered by stack order, meaning the first child is the bottom most child in the layer tree.	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilLayerMask.name	Layer	Mask layer name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilLayerMask.hide	Hide	Set mask Visibility	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLayerMask.invert	Invert	Invert mask	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLayerMasks.active_mask_index	Active Layer Mask Index	Active index in layer mask array	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+GreasePencilLengthModifier.tree_node_filter	Layer	Layer name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilLengthModifier.use_layer_pass_filter	Use Layer Pass	Use layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLengthModifier.layer_pass_filter	Layer Pass	Layer pass filter	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilLengthModifier.invert_layer_filter	Invert Layer	Invert layer filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLengthModifier.invert_layer_pass_filter	Invert Layer Pass	Invert layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLengthModifier.use_layer_group_filter	Layer Group	Filter by layer group name	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLengthModifier.material_filter	Material	Material used for filtering	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilLengthModifier.use_material_pass_filter	Use Material Pass	Use material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLengthModifier.material_pass_filter	Material Pass	Material pass	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilLengthModifier.invert_material_filter	Invert Material	Invert material filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLengthModifier.invert_material_pass_filter	Invert Material Pass	Invert material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLengthModifier.open_random_panel	open_random_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLengthModifier.open_curvature_panel	open_curvature_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLengthModifier.open_influence_panel	open_influence_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLengthModifier.start_factor	Start Factor	Added length to the start of each stroke relative to its length	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10.0	10.0	0.1	2	f:0.1
+GreasePencilLengthModifier.end_factor	End Factor	Added length to the end of each stroke relative to its length	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10.0	10.0	0.1	2	f:0.1
+GreasePencilLengthModifier.start_length	Start Factor	Absolute added length to the start of each stroke	Float	DISTANCE	LENGTH	0	-3.402823466385289e38	3.402823466385289e38	-100.0	100.0	0.1	3	f:0.1
+GreasePencilLengthModifier.end_length	End Factor	Absolute added length to the end of each stroke	Float	DISTANCE	LENGTH	0	-3.402823466385289e38	3.402823466385289e38	-100.0	100.0	0.1	3	f:0.1
+GreasePencilLengthModifier.random_start_factor	Random Start Factor	Size of random length added to the start of each stroke	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10.0	10.0	0.1	1	f:0.0
+GreasePencilLengthModifier.random_end_factor	Random End Factor	Size of random length added to the end of each stroke	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10.0	10.0	0.1	1	f:0.0
+GreasePencilLengthModifier.random_offset	Random Noise Offset	Smoothly offset each stroke's random value	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	0.0	100.0	0.1	3	f:0.0
+GreasePencilLengthModifier.use_random	Random	Use random values over time	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLengthModifier.seed	Seed	Random seed	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+GreasePencilLengthModifier.step	Step	Number of frames between randomization steps	Int	NONE	NONE	0	1.0	100.0	1.0	100.0	1.0	0	i:4
+GreasePencilLengthModifier.overshoot_factor	Used Length	Defines what portion of the stroke is used for the calculation of the extension	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.1
+GreasePencilLengthModifier.mode	Mode	Mode to define length	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:RELATIVE
+GreasePencilLengthModifier.use_curvature	Use Curvature	Follow the curvature of the stroke	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+GreasePencilLengthModifier.invert_curvature	Invert Curvature	Invert the curvature of the stroke's extension	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLengthModifier.point_density	Point Density	Multiplied by Start/End for the total added point count	Float	NONE	NONE	0	0.1	1000.0	0.1	1000.0	1.0	1	f:30.0
+GreasePencilLengthModifier.segment_influence	Segment Influence	Factor to determine how much the length of the individual segments should influence the final computed curvature. Higher factors makes small segments influence the overall curvature less.	Float	FACTOR	NONE	0	-2.0	3.0	0.0	1.0	0.1	2	f:0.0
+GreasePencilLengthModifier.max_angle	Filter Angle	Ignore points on the stroke that deviate from their neighbors by more than this angle when determining the extrapolation shape	Float	ANGLE	ROTATION	0	0.0	3.141592653589793	0.0	3.132866	10.0	1	f:2.9670596
+GreasePencilLineartModifier.use_custom_camera	Use Custom Camera	Use custom camera instead of the active camera	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLineartModifier.use_fuzzy_intersections	Intersection With Contour	Treat intersection and contour lines as if they were the same type so they can be chained together	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLineartModifier.use_fuzzy_all	All Lines	Treat all lines as the same line type so they can be chained together	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLineartModifier.use_object_instances	Instanced Objects	Allow particle objects and face/vertex instances to show in Line Art	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+GreasePencilLineartModifier.use_edge_overlap	Handle Overlapping Edges	Allow edges in the same location (i.e. from edge split) to show properly. May run slower.	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLineartModifier.use_clip_plane_boundaries	Clipping Boundaries	Allow lines generated by the near/far clipping plane to be shown	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+GreasePencilLineartModifier.crease_threshold	Crease Threshold	Angles smaller than this will be treated as creases. Crease angle priority: object Line Art crease override > mesh auto smooth angle > Line Art default crease.	Float	ANGLE	ROTATION	0	0.0	3.141592653589793	0.0	3.141592653589793	0.01	1	f:2.443461
+GreasePencilLineartModifier.split_angle	Angle Splitting	Angle in screen space below which a stroke is split in two	Float	ANGLE	ROTATION	0	0.0	3.141592653589793	0.0	3.141592653589793	0.01	1	f:0.0
+GreasePencilLineartModifier.smooth_tolerance	Smooth Tolerance	Strength of smoothing applied on jagged chains	Float	NONE	NONE	0	0.0	30.0	0.0	30.0	0.05	4	f:0.0
+GreasePencilLineartModifier.use_loose_as_contour	Loose As Contour	Loose edges will have contour type	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLineartModifier.invert_source_vertex_group	Invert Vertex Group	Invert source vertex group values	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLineartModifier.use_output_vertex_group_match_by_name	Match Output	Match output vertex group based on name	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+GreasePencilLineartModifier.use_face_mark	Filter Face Marks	Filter feature lines using Freestyle face marks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLineartModifier.use_face_mark_invert	Invert	Invert face mark filtering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLineartModifier.use_face_mark_boundaries	Boundaries	Filter feature lines based on face mark boundaries	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLineartModifier.use_face_mark_keep_contour	Keep Contour	Preserve contour lines while filtering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+GreasePencilLineartModifier.chaining_image_threshold	Image Threshold	Segments with an image distance smaller than this will be chained together	Float	DISTANCE	LENGTH	0	0.0	0.3	0.0	0.3	0.001	4	f:0.001
+GreasePencilLineartModifier.use_loose_edge_chain	Chain Loose Edges	Allow loose edges to be chained together	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLineartModifier.use_geometry_space_chain	Use Geometry Space	Use geometry distance for chaining instead of image space	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLineartModifier.use_detail_preserve	Preserve Details	Keep the zig-zag "noise" in initial chaining	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLineartModifier.use_overlap_edge_type_support	Overlapping Edge Types	Allow an edge to have multiple overlapping types. This will create a separate stroke for each overlapping type.	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLineartModifier.stroke_depth_offset	Stroke Depth Offset	Move strokes slightly towards the camera to avoid clipping while preserve depth for the viewport	Float	DISTANCE	LENGTH	0	-0.1	3.402823466385289e38	-0.1	3.402823466385289e38	0.001	4	f:0.05
+GreasePencilLineartModifier.use_offset_towards_custom_camera	Offset Towards Custom Camera	Offset strokes towards selected camera instead of the active camera	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLineartModifier.source_camera	Camera Object	Use specified camera object for generating Line Art strokes	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilLineartModifier.light_contour_object	Light Object	Use this light object to generate light contour	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilLineartModifier.source_type	Source Type	Line Art stroke source type	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:COLLECTION
+GreasePencilLineartModifier.source_object	Object	Generate strokes from this object	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilLineartModifier.source_collection	Collection	Generate strokes from the objects in this collection	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilLineartModifier.use_contour	Use Contour	Generate strokes from contours lines	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLineartModifier.use_loose	Use Loose	Generate strokes from loose edges	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLineartModifier.use_crease	Use Crease	Generate strokes from creased edges	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLineartModifier.use_material	Use Material	Generate strokes from borders between materials	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLineartModifier.use_edge_mark	Use Edge Mark	Generate strokes from Freestyle marked edges	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLineartModifier.use_intersection	Use Intersection	Generate strokes from intersections	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLineartModifier.use_light_contour	Use Light Contour	Generate light/shadow separation lines from a reference light object	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLineartModifier.use_shadow	Use Shadow	Project contour lines using a light source object	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLineartModifier.shadow_region_filtering	Shadow Region Filtering	Select feature lines that comes from lit or shaded regions. Will not affect cast shadow and light contour since they are at the border.	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NONE
+GreasePencilLineartModifier.silhouette_filtering	Silhouette Filtering	Select contour or silhouette	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NONE
+GreasePencilLineartModifier.fill_strokes	Fill Strokes	Generate filled strokes instead of only outline	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLineartModifier.use_multiple_levels	Use Occlusion Range	Generate strokes from a range of occlusion levels	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLineartModifier.level_start	Level Start	Minimum number of occlusions for the generated strokes	Int	NONE	NONE	0	0.0	128.0	0.0	128.0	1.0	0	i:0
+GreasePencilLineartModifier.level_end	Level End	Maximum number of occlusions for the generated strokes	Int	NONE	NONE	0	0.0	128.0	0.0	128.0	1.0	0	i:0
+GreasePencilLineartModifier.target_layer	Layer	Grease Pencil layer to which assign the generated strokes	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilLineartModifier.target_material	Material	Grease Pencil material assigned to the generated strokes	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilLineartModifier.source_vertex_group	Source Vertex Group	Match the beginning of vertex group names from mesh objects, match all when left empty	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilLineartModifier.vertex_group	Vertex Group	Vertex group name for selected strokes	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilLineartModifier.is_baked	Is Baked	This modifier has baked data	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLineartModifier.use_cache	Use Cache	Use cached scene data from the first Line Art modifier in the stack. Certain settings will be unavailable.	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLineartModifier.overscan	Overscan	A margin to prevent strokes from ending abruptly at the edge of the image	Float	NONE	NONE	0	0.0	0.5	0.0	0.5	0.01	3	f:0.1
+GreasePencilLineartModifier.radius	Radius	The radius for the generated strokes	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	0.01	2	f:0.0025
+GreasePencilLineartModifier.opacity	Opacity	The strength value for the generate strokes	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	0.01	2	f:1.0
+GreasePencilLineartModifier.use_material_mask	Use Material Mask	Use material masks to filter out occluded strokes	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLineartModifier.use_material_mask_match	Match Masks	Require matching all material masks instead of just one	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLineartModifier.use_material_mask_bits	Masks	Mask bits to match from Material Line Art settings	Boolean	NONE	NONE	8	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	bs:0,0,0,0,0,0,0,0
+GreasePencilLineartModifier.use_intersection_match	Match Intersection	Require matching all intersection masks instead of just one	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLineartModifier.use_intersection_mask	Masks	Mask bits to match from Collection Line Art settings	Boolean	NONE	NONE	8	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	bs:0,0,0,0,0,0,0,0
+GreasePencilLineartModifier.use_crease_on_smooth	Crease On Smooth Surfaces	Allow crease edges to show inside smooth surfaces	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLineartModifier.use_crease_on_sharp	Crease On Sharp Edges	Allow crease to show on sharp edges	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+GreasePencilLineartModifier.use_image_boundary_trimming	Image Boundary Trimming	Trim all edges right at the boundary of image (including overscan region)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLineartModifier.use_back_face_culling	Back Face Culling	Remove all back faces to speed up calculation, this will create edges in different occlusion levels than when disabled	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLineartModifier.shadow_camera_near	Shadow Camera Near	Near clipping distance of shadow camera	Float	NONE	NONE	0	0.0	10000.0	0.0	10000.0	0.1	2	f:0.1
+GreasePencilLineartModifier.shadow_camera_far	Shadow Camera Far	Far clipping distance of shadow camera	Float	NONE	NONE	0	0.0	10000.0	0.0	10000.0	0.1	2	f:200.0
+GreasePencilLineartModifier.shadow_camera_size	Shadow Camera Size	Represents the "Orthographic Scale" of an orthographic camera. If the camera is positioned at the light's location with this scale, it will represent the coverage of the shadow "camera".	Float	NONE	NONE	0	0.0	10000.0	0.0	10000.0	0.1	2	f:200.0
+GreasePencilLineartModifier.use_invert_collection	Invert Collection Filtering	Select everything except lines from specified collection	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilLineartModifier.use_invert_silhouette	Invert Silhouette Filtering	Select anti-silhouette lines	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilMirrorModifier.tree_node_filter	Layer	Layer name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilMirrorModifier.use_layer_pass_filter	Use Layer Pass	Use layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilMirrorModifier.layer_pass_filter	Layer Pass	Layer pass filter	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilMirrorModifier.invert_layer_filter	Invert Layer	Invert layer filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilMirrorModifier.invert_layer_pass_filter	Invert Layer Pass	Invert layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilMirrorModifier.use_layer_group_filter	Layer Group	Filter by layer group name	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilMirrorModifier.material_filter	Material	Material used for filtering	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilMirrorModifier.use_material_pass_filter	Use Material Pass	Use material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilMirrorModifier.material_pass_filter	Material Pass	Material pass	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilMirrorModifier.invert_material_filter	Invert Material	Invert material filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilMirrorModifier.invert_material_pass_filter	Invert Material Pass	Invert material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilMirrorModifier.open_influence_panel	open_influence_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilMirrorModifier.object	Object	Object used as center	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilMirrorModifier.use_axis_x	X	Mirror the X axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+GreasePencilMirrorModifier.use_axis_y	Y	Mirror the Y axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilMirrorModifier.use_axis_z	Z	Mirror the Z axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilMultiplyModifier.tree_node_filter	Layer	Layer name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilMultiplyModifier.use_layer_pass_filter	Use Layer Pass	Use layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilMultiplyModifier.layer_pass_filter	Layer Pass	Layer pass filter	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilMultiplyModifier.invert_layer_filter	Invert Layer	Invert layer filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilMultiplyModifier.invert_layer_pass_filter	Invert Layer Pass	Invert layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilMultiplyModifier.use_layer_group_filter	Layer Group	Filter by layer group name	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilMultiplyModifier.material_filter	Material	Material used for filtering	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilMultiplyModifier.use_material_pass_filter	Use Material Pass	Use material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilMultiplyModifier.material_pass_filter	Material Pass	Material pass	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilMultiplyModifier.invert_material_filter	Invert Material	Invert material filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilMultiplyModifier.invert_material_pass_filter	Invert Material Pass	Invert material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilMultiplyModifier.open_fading_panel	open_fading_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilMultiplyModifier.open_influence_panel	open_influence_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilMultiplyModifier.use_fade	Fade	Fade the stroke thickness for each generated stroke	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilMultiplyModifier.duplicates	Duplicates	How many copies of strokes be displayed	Int	NONE	NONE	0	0.0	999.0	1.0	10.0	1.0	0	i:3
+GreasePencilMultiplyModifier.distance	Distance	Distance of duplications	Float	DISTANCE	LENGTH	0	-3.402823466385289e38	3.402823466385289e38	0.0	1.0	0.01	3	f:0.1
+GreasePencilMultiplyModifier.offset	Offset	Offset of duplicates, -1 to 1 (inner to outer)	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-1.0	1.0	0.01	3	f:0.0
+GreasePencilMultiplyModifier.fading_thickness	Thickness	Fade influence of stroke's thickness	Float	NONE	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.5
+GreasePencilMultiplyModifier.fading_opacity	Opacity	Fade influence of stroke's opacity	Float	NONE	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.5
+GreasePencilMultiplyModifier.fading_center	Center	Fade center	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.5
+GreasePencilNoiseModifier.tree_node_filter	Layer	Layer name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilNoiseModifier.use_layer_pass_filter	Use Layer Pass	Use layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilNoiseModifier.layer_pass_filter	Layer Pass	Layer pass filter	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilNoiseModifier.invert_layer_filter	Invert Layer	Invert layer filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilNoiseModifier.invert_layer_pass_filter	Invert Layer Pass	Invert layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilNoiseModifier.use_layer_group_filter	Layer Group	Filter by layer group name	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilNoiseModifier.material_filter	Material	Material used for filtering	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilNoiseModifier.use_material_pass_filter	Use Material Pass	Use material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilNoiseModifier.material_pass_filter	Material Pass	Material pass	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilNoiseModifier.invert_material_filter	Invert Material	Invert material filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilNoiseModifier.invert_material_pass_filter	Invert Material Pass	Invert material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilNoiseModifier.vertex_group_name	Vertex Group	Vertex group name for modulating the deform	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilNoiseModifier.invert_vertex_group	Invert Vertex Group	Invert vertex group weights	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilNoiseModifier.use_custom_curve	Use Custom Curve	Use a custom curve to define a factor along the strokes	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilNoiseModifier.custom_curve	Curve	Custom curve to apply effect	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilNoiseModifier.open_influence_panel	open_influence_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilNoiseModifier.open_random_panel	open_random_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilNoiseModifier.factor	Position Factor	Amount of noise to apply	Float	FACTOR	NONE	0	0.0	3.402823466385289e38	0.0	1.0	0.1	2	f:0.5
+GreasePencilNoiseModifier.factor_strength	Strength Factor	Amount of noise to apply to opacity	Float	FACTOR	NONE	0	0.0	3.402823466385289e38	0.0	1.0	0.1	2	f:0.0
+GreasePencilNoiseModifier.factor_thickness	Thickness Factor	Amount of noise to apply to thickness	Float	FACTOR	NONE	0	0.0	3.402823466385289e38	0.0	1.0	0.1	2	f:0.0
+GreasePencilNoiseModifier.factor_uvs	UV Factor	Amount of noise to apply to UV rotation	Float	FACTOR	NONE	0	0.0	3.402823466385289e38	0.0	1.0	0.1	2	f:0.0
+GreasePencilNoiseModifier.use_random	Random	Use random values over time	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+GreasePencilNoiseModifier.seed	Noise Seed	Random seed	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:1
+GreasePencilNoiseModifier.noise_scale	Noise Scale	Scale the noise frequency	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+GreasePencilNoiseModifier.noise_offset	Noise Offset	Offset the noise along the strokes	Float	FACTOR	NONE	0	0.0	3.402823466385289e38	0.0	100.0	0.1	3	f:0.0
+GreasePencilNoiseModifier.step	Step	Number of frames between randomization steps	Int	NONE	NONE	0	1.0	100.0	1.0	100.0	1.0	0	i:4
+GreasePencilNoiseModifier.random_mode	Mode	Where to perform randomization	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:STEP
+GreasePencilOffsetModifier.tree_node_filter	Layer	Layer name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilOffsetModifier.use_layer_pass_filter	Use Layer Pass	Use layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilOffsetModifier.layer_pass_filter	Layer Pass	Layer pass filter	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilOffsetModifier.invert_layer_filter	Invert Layer	Invert layer filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilOffsetModifier.invert_layer_pass_filter	Invert Layer Pass	Invert layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilOffsetModifier.use_layer_group_filter	Layer Group	Filter by layer group name	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilOffsetModifier.material_filter	Material	Material used for filtering	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilOffsetModifier.use_material_pass_filter	Use Material Pass	Use material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilOffsetModifier.material_pass_filter	Material Pass	Material pass	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilOffsetModifier.invert_material_filter	Invert Material	Invert material filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilOffsetModifier.invert_material_pass_filter	Invert Material Pass	Invert material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilOffsetModifier.vertex_group_name	Vertex Group	Vertex group name for modulating the deform	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilOffsetModifier.invert_vertex_group	Invert Vertex Group	Invert vertex group weights	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilOffsetModifier.open_general_panel	open_general_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilOffsetModifier.open_influence_panel	open_influence_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilOffsetModifier.offset_mode	Mode		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:RANDOM
+GreasePencilOffsetModifier.location	Location	Values for change location	Float	TRANSLATION	LENGTH	3	-3.402823466385289e38	3.402823466385289e38	-3.402823466385289e38	3.402823466385289e38	1.0	5	fs:0.0,0.0,0.0
+GreasePencilOffsetModifier.rotation	Rotation	Values for changes in rotation	Float	EULER	ROTATION	3	-3.402823466385289e38	3.402823466385289e38	-3.402823466385289e38	3.402823466385289e38	100.0	5	fs:0.0,0.0,0.0
+GreasePencilOffsetModifier.scale	Scale	Values for changes in scale	Float	XYZ	NONE	3	-3.402823466385289e38	3.402823466385289e38	-3.402823466385289e38	3.402823466385289e38	1.0	5	fs:0.0,0.0,0.0
+GreasePencilOffsetModifier.stroke_location	Random Offset	Value for changes in location	Float	XYZ	NONE	3	-3.402823466385289e38	3.402823466385289e38	-3.402823466385289e38	3.402823466385289e38	1.0	5	fs:0.0,0.0,0.0
+GreasePencilOffsetModifier.stroke_rotation	Random Rotation	Value for changes in rotation	Float	EULER	ROTATION	3	-3.402823466385289e38	3.402823466385289e38	-3.402823466385289e38	3.402823466385289e38	100.0	5	fs:0.0,0.0,0.0
+GreasePencilOffsetModifier.stroke_scale	Scale	Value for changes in scale	Float	XYZ	NONE	3	-3.402823466385289e38	3.402823466385289e38	-3.402823466385289e38	3.402823466385289e38	1.0	5	fs:0.0,0.0,0.0
+GreasePencilOffsetModifier.seed	Seed	Random seed	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+GreasePencilOffsetModifier.stroke_step	Step	Number of elements that will be grouped	Int	UNSIGNED	NONE	0	1.0	500.0	1.0	500.0	1.0	0	i:1
+GreasePencilOffsetModifier.stroke_start_offset	Start Offset	Offset starting point	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+GreasePencilOffsetModifier.use_uniform_random_scale	Uniform Scale	Use the same random seed for each scale axis for a uniform scale	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilOpacityModifier.tree_node_filter	Layer	Layer name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilOpacityModifier.use_layer_pass_filter	Use Layer Pass	Use layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilOpacityModifier.layer_pass_filter	Layer Pass	Layer pass filter	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilOpacityModifier.invert_layer_filter	Invert Layer	Invert layer filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilOpacityModifier.invert_layer_pass_filter	Invert Layer Pass	Invert layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilOpacityModifier.use_layer_group_filter	Layer Group	Filter by layer group name	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilOpacityModifier.material_filter	Material	Material used for filtering	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilOpacityModifier.use_material_pass_filter	Use Material Pass	Use material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilOpacityModifier.material_pass_filter	Material Pass	Material pass	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilOpacityModifier.invert_material_filter	Invert Material	Invert material filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilOpacityModifier.invert_material_pass_filter	Invert Material Pass	Invert material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilOpacityModifier.vertex_group_name	Vertex Group	Vertex group name for modulating the deform	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilOpacityModifier.invert_vertex_group	Invert Vertex Group	Invert vertex group weights	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilOpacityModifier.use_custom_curve	Use Custom Curve	Use a custom curve to define a factor along the strokes	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilOpacityModifier.custom_curve	Curve	Custom curve to apply effect	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilOpacityModifier.open_influence_panel	open_influence_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilOpacityModifier.color_mode	Mode	Attributes to modify	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:BOTH
+GreasePencilOpacityModifier.color_factor	Opacity Factor	Factor of opacity	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	0.0	2.0	0.1	2	f:1.0
+GreasePencilOpacityModifier.hardness_factor	Hardness Factor	Factor of stroke hardness	Float	NONE	NONE	0	0.0	3.402823466385289e38	0.0	3.402823466385289e38	0.1	2	f:1.0
+GreasePencilOpacityModifier.use_weight_as_factor	Use Weight as Factor	Use vertex group weight as factor instead of influence	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilOpacityModifier.use_uniform_opacity	Uniform Opacity	Replace the stroke opacity instead of modulating each point	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilOutlineModifier.tree_node_filter	Layer	Layer name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilOutlineModifier.use_layer_pass_filter	Use Layer Pass	Use layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilOutlineModifier.layer_pass_filter	Layer Pass	Layer pass filter	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilOutlineModifier.invert_layer_filter	Invert Layer	Invert layer filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilOutlineModifier.invert_layer_pass_filter	Invert Layer Pass	Invert layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilOutlineModifier.use_layer_group_filter	Layer Group	Filter by layer group name	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilOutlineModifier.material_filter	Material	Material used for filtering	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilOutlineModifier.use_material_pass_filter	Use Material Pass	Use material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilOutlineModifier.material_pass_filter	Material Pass	Material pass	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilOutlineModifier.invert_material_filter	Invert Material	Invert material filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilOutlineModifier.invert_material_pass_filter	Invert Material Pass	Invert material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilOutlineModifier.open_influence_panel	open_influence_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilOutlineModifier.thickness	Thickness	Thickness of the perimeter stroke	Int	NONE	NONE	0	1.0	1000.0	1.0	1000.0	1.0	0	i:1
+GreasePencilOutlineModifier.sample_length	Sample Length		Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	0.0	100.0	0.1	2	f:0.0
+GreasePencilOutlineModifier.subdivision	Subdivisions	Number of subdivisions	Int	NONE	NONE	0	0.0	10.0	0.0	10.0	1.0	0	i:3
+GreasePencilOutlineModifier.use_keep_shape	Keep Shape	Try to keep global shape	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+GreasePencilOutlineModifier.outline_material	Outline Material	Material used for outline strokes	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilOutlineModifier.object	Target Object	Target object to define stroke start	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilShrinkwrapModifier.tree_node_filter	Layer	Layer name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilShrinkwrapModifier.use_layer_pass_filter	Use Layer Pass	Use layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilShrinkwrapModifier.layer_pass_filter	Layer Pass	Layer pass filter	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilShrinkwrapModifier.invert_layer_filter	Invert Layer	Invert layer filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilShrinkwrapModifier.invert_layer_pass_filter	Invert Layer Pass	Invert layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilShrinkwrapModifier.use_layer_group_filter	Layer Group	Filter by layer group name	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilShrinkwrapModifier.material_filter	Material	Material used for filtering	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilShrinkwrapModifier.use_material_pass_filter	Use Material Pass	Use material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilShrinkwrapModifier.material_pass_filter	Material Pass	Material pass	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilShrinkwrapModifier.invert_material_filter	Invert Material	Invert material filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilShrinkwrapModifier.invert_material_pass_filter	Invert Material Pass	Invert material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilShrinkwrapModifier.vertex_group_name	Vertex Group	Vertex group name for modulating the deform	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilShrinkwrapModifier.invert_vertex_group	Invert Vertex Group	Invert vertex group weights	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilShrinkwrapModifier.open_influence_panel	open_influence_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilShrinkwrapModifier.wrap_method	Wrap Method		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NEAREST_SURFACEPOINT
+GreasePencilShrinkwrapModifier.wrap_mode	Snap Mode	Select how vertices are constrained to the target surface	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ON_SURFACE
+GreasePencilShrinkwrapModifier.cull_face	Face Cull	Stop vertices from projecting to a face on the target when facing towards/away	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:OFF
+GreasePencilShrinkwrapModifier.target	Target	Mesh target to shrink to	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilShrinkwrapModifier.auxiliary_target	Auxiliary Target	Additional mesh target to shrink to	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilShrinkwrapModifier.offset	Offset	Distance to keep from the target	Float	DISTANCE	LENGTH	0	-3.402823466385289e38	3.402823466385289e38	-100.0	100.0	1.0	2	f:0.05
+GreasePencilShrinkwrapModifier.project_limit	Project Limit	Limit the distance used for projection (zero disables)	Float	DISTANCE	LENGTH	0	0.0	3.402823466385289e38	0.0	100.0	1.0	2	f:0.0
+GreasePencilShrinkwrapModifier.use_project_x	X		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilShrinkwrapModifier.use_project_y	Y		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilShrinkwrapModifier.use_project_z	Z		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilShrinkwrapModifier.subsurf_levels	Subdivision Levels	Number of subdivisions that must be performed before extracting vertices' positions and normals	Int	NONE	NONE	0	0.0	6.0	0.0	6.0	1.0	0	i:0
+GreasePencilShrinkwrapModifier.use_negative_direction	Negative	Allow vertices to move in the negative direction of axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilShrinkwrapModifier.use_positive_direction	Positive	Allow vertices to move in the positive direction of axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+GreasePencilShrinkwrapModifier.use_invert_cull	Invert Cull	When projecting in the negative direction invert the face cull mode	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilShrinkwrapModifier.smooth_factor	Smooth Factor	Amount of smoothing to apply	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.05
+GreasePencilShrinkwrapModifier.smooth_step	Steps	Number of times to apply smooth (high numbers can reduce FPS)	Int	NONE	NONE	0	1.0	10.0	1.0	10.0	1.0	0	i:1
+GreasePencilSimplifyModifier.tree_node_filter	Layer	Layer name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilSimplifyModifier.use_layer_pass_filter	Use Layer Pass	Use layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilSimplifyModifier.layer_pass_filter	Layer Pass	Layer pass filter	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilSimplifyModifier.invert_layer_filter	Invert Layer	Invert layer filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilSimplifyModifier.invert_layer_pass_filter	Invert Layer Pass	Invert layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilSimplifyModifier.use_layer_group_filter	Layer Group	Filter by layer group name	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilSimplifyModifier.material_filter	Material	Material used for filtering	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilSimplifyModifier.use_material_pass_filter	Use Material Pass	Use material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilSimplifyModifier.material_pass_filter	Material Pass	Material pass	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilSimplifyModifier.invert_material_filter	Invert Material	Invert material filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilSimplifyModifier.invert_material_pass_filter	Invert Material Pass	Invert material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilSimplifyModifier.vertex_group_name	Vertex Group	Vertex group name for modulating the deform	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilSimplifyModifier.invert_vertex_group	Invert Vertex Group	Invert vertex group weights	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilSimplifyModifier.open_influence_panel	open_influence_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilSimplifyModifier.factor	Factor	Factor of Simplify	Float	FACTOR	NONE	0	0.0	100.0	0.0	5.0	1.0	3	f:0.0
+GreasePencilSimplifyModifier.mode	Mode	How to simplify the stroke	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:FIXED
+GreasePencilSimplifyModifier.step	Iterations	Number of times to apply simplify	Int	UNSIGNED	NONE	0	1.0	50.0	1.0	50.0	1.0	0	i:1
+GreasePencilSimplifyModifier.length	Length	Length of each segment	Float	DISTANCE	LENGTH	0	0.0	3.402823466385289e38	0.005	1.0	0.05	3	f:0.1
+GreasePencilSimplifyModifier.sharp_threshold	Sharp Threshold	Preserve corners that have sharper angle than this threshold	Float	ANGLE	ROTATION	0	0.0	3.141592653589793	0.0	3.141592653589793	1.0	1	f:0.0
+GreasePencilSimplifyModifier.distance	Distance	Distance between points	Float	DISTANCE	LENGTH	0	0.0	3.402823466385289e38	0.0	1.0	0.01	3	f:0.1
+GreasePencilSmoothModifier.tree_node_filter	Layer	Layer name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilSmoothModifier.use_layer_pass_filter	Use Layer Pass	Use layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilSmoothModifier.layer_pass_filter	Layer Pass	Layer pass filter	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilSmoothModifier.invert_layer_filter	Invert Layer	Invert layer filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilSmoothModifier.invert_layer_pass_filter	Invert Layer Pass	Invert layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilSmoothModifier.use_layer_group_filter	Layer Group	Filter by layer group name	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilSmoothModifier.material_filter	Material	Material used for filtering	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilSmoothModifier.use_material_pass_filter	Use Material Pass	Use material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilSmoothModifier.material_pass_filter	Material Pass	Material pass	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilSmoothModifier.invert_material_filter	Invert Material	Invert material filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilSmoothModifier.invert_material_pass_filter	Invert Material Pass	Invert material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilSmoothModifier.vertex_group_name	Vertex Group	Vertex group name for modulating the deform	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilSmoothModifier.invert_vertex_group	Invert Vertex Group	Invert vertex group weights	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilSmoothModifier.use_custom_curve	Use Custom Curve	Use a custom curve to define a factor along the strokes	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilSmoothModifier.custom_curve	Curve	Custom curve to apply effect	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilSmoothModifier.open_influence_panel	open_influence_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilSmoothModifier.factor	Factor	Amount of smooth to apply	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:1.0
+GreasePencilSmoothModifier.use_edit_position	Affect Position	The modifier affects the position of the point	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+GreasePencilSmoothModifier.use_edit_strength	Affect Strength	The modifier affects the color strength of the point	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilSmoothModifier.use_edit_thickness	Affect Thickness	The modifier affects the thickness of the point	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilSmoothModifier.use_edit_uv	Affect UV	The modifier affects the UV rotation factor of the point	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilSmoothModifier.step	Steps	Number of times to apply smooth (high numbers can reduce fps)	Int	NONE	NONE	0	1.0	1000.0	1.0	1000.0	1.0	0	i:1
+GreasePencilSmoothModifier.use_keep_shape	Keep Shape	Smooth the details, but keep the overall shape	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilSmoothModifier.use_smooth_ends	Smooth Ends	Smooth ends of strokes	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilSubdivModifier.tree_node_filter	Layer	Layer name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilSubdivModifier.use_layer_pass_filter	Use Layer Pass	Use layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilSubdivModifier.layer_pass_filter	Layer Pass	Layer pass filter	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilSubdivModifier.invert_layer_filter	Invert Layer	Invert layer filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilSubdivModifier.invert_layer_pass_filter	Invert Layer Pass	Invert layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilSubdivModifier.use_layer_group_filter	Layer Group	Filter by layer group name	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilSubdivModifier.material_filter	Material	Material used for filtering	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilSubdivModifier.use_material_pass_filter	Use Material Pass	Use material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilSubdivModifier.material_pass_filter	Material Pass	Material pass	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilSubdivModifier.invert_material_filter	Invert Material	Invert material filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilSubdivModifier.invert_material_pass_filter	Invert Material Pass	Invert material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilSubdivModifier.open_influence_panel	open_influence_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilSubdivModifier.level	Level	Level of subdivision	Int	NONE	NONE	0	0.0	16.0	0.0	6.0	1.0	0	i:1
+GreasePencilSubdivModifier.subdivision_type	Subdivision Type	Select type of subdivision algorithm	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:CATMULL_CLARK
+GreasePencilTextureModifier.tree_node_filter	Layer	Layer name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilTextureModifier.use_layer_pass_filter	Use Layer Pass	Use layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilTextureModifier.layer_pass_filter	Layer Pass	Layer pass filter	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilTextureModifier.invert_layer_filter	Invert Layer	Invert layer filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilTextureModifier.invert_layer_pass_filter	Invert Layer Pass	Invert layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilTextureModifier.use_layer_group_filter	Layer Group	Filter by layer group name	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilTextureModifier.material_filter	Material	Material used for filtering	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilTextureModifier.use_material_pass_filter	Use Material Pass	Use material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilTextureModifier.material_pass_filter	Material Pass	Material pass	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilTextureModifier.invert_material_filter	Invert Material	Invert material filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilTextureModifier.invert_material_pass_filter	Invert Material Pass	Invert material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilTextureModifier.open_influence_panel	open_influence_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilTextureModifier.uv_offset	UV Offset	Offset value to add to stroke UVs	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-100.0	100.0	0.1	3	f:0.0
+GreasePencilTextureModifier.uv_scale	UV Scale	Factor to scale the UVs	Float	NONE	NONE	0	0.0	3.402823466385289e38	0.0	100.0	0.1	3	f:1.0
+GreasePencilTextureModifier.alignment_rotation	Rotation	Additional rotation applied to dots and square strokes	Float	ANGLE	ROTATION	0	-1.5707963267948966	1.5707963267948966	-1.5707963267948966	1.5707963267948966	10.0	3	f:0.0
+GreasePencilTextureModifier.fill_rotation	Fill Rotation	Additional rotation of the fill UV	Float	ANGLE	ROTATION	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+GreasePencilTextureModifier.fill_offset	Fill Offset	Additional offset of the fill UV	Float	COORDINATES	NONE	2	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0
+GreasePencilTextureModifier.fill_scale	Fill Scale	Additional scale of the fill UV	Float	COORDINATES	NONE	0	0.01	100.0	0.01	100.0	10.0	3	f:1.0
+GreasePencilTextureModifier.fit_method	Fit Method		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:CONSTANT_LENGTH
+GreasePencilTextureModifier.mode	Mode		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:STROKE
+GreasePencilThickModifierData.tree_node_filter	Layer	Layer name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilThickModifierData.use_layer_pass_filter	Use Layer Pass	Use layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilThickModifierData.layer_pass_filter	Layer Pass	Layer pass filter	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilThickModifierData.invert_layer_filter	Invert Layer	Invert layer filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilThickModifierData.invert_layer_pass_filter	Invert Layer Pass	Invert layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilThickModifierData.use_layer_group_filter	Layer Group	Filter by layer group name	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilThickModifierData.material_filter	Material	Material used for filtering	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilThickModifierData.use_material_pass_filter	Use Material Pass	Use material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilThickModifierData.material_pass_filter	Material Pass	Material pass	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilThickModifierData.invert_material_filter	Invert Material	Invert material filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilThickModifierData.invert_material_pass_filter	Invert Material Pass	Invert material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilThickModifierData.vertex_group_name	Vertex Group	Vertex group name for modulating the deform	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilThickModifierData.invert_vertex_group	Invert Vertex Group	Invert vertex group weights	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilThickModifierData.use_custom_curve	Use Custom Curve	Use a custom curve to define a factor along the strokes	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilThickModifierData.custom_curve	Curve	Custom curve to apply effect	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilThickModifierData.open_influence_panel	open_influence_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilThickModifierData.thickness	Thickness	Absolute thickness to apply everywhere	Float	NONE	NONE	0	-10.0	100.0	-1.0	1.0	0.005	3	f:0.02
+GreasePencilThickModifierData.thickness_factor	Thickness Factor	Factor to multiply the thickness with	Float	NONE	NONE	0	0.0	3.402823466385289e38	0.0	10.0	0.1	3	f:1.0
+GreasePencilThickModifierData.use_weight_factor	Weighted	Use weight to modulate effect	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilThickModifierData.use_uniform_thickness	Uniform Thickness	Replace the stroke thickness	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilTimeModifier.tree_node_filter	Layer	Layer name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilTimeModifier.use_layer_pass_filter	Use Layer Pass	Use layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilTimeModifier.layer_pass_filter	Layer Pass	Layer pass filter	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilTimeModifier.invert_layer_filter	Invert Layer	Invert layer filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilTimeModifier.invert_layer_pass_filter	Invert Layer Pass	Invert layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilTimeModifier.use_layer_group_filter	Layer Group	Filter by layer group name	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilTimeModifier.open_influence_panel	open_influence_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilTimeModifier.open_custom_range_panel	open_custom_range_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilTimeModifier.segments	Segments		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilTimeModifier.segment_active_index	Active Time Segment Index	Active index in the segment list	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+GreasePencilTimeModifier.mode	Mode		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NORMAL
+GreasePencilTimeModifier.offset	Frame Offset	Number of frames to offset original keyframe number or frame to fix	Int	NONE	NONE	0	-32768.0	32767.0	-32768.0	32767.0	1.0	0	i:1
+GreasePencilTimeModifier.frame_scale	Frame Scale	Evaluation time in seconds	Float	NONE	NONE	0	0.001	100.0	0.001	100.0	10.0	3	f:1.0
+GreasePencilTimeModifier.frame_start	Start Frame	First frame of the range	Int	TIME	TIME	0	-1048574.0	1048574.0	0.0	1048574.0	1.0	0	i:1
+GreasePencilTimeModifier.frame_end	End Frame	Final frame of the range	Int	TIME	TIME	0	-1048574.0	1048574.0	0.0	1048574.0	1.0	0	i:250
+GreasePencilTimeModifier.use_keep_loop	Keep Loop	Retiming end frames and move to start of animation to keep loop	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+GreasePencilTimeModifier.use_custom_frame_range	Custom Range	Define a custom range of frames to use in modifier	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilTimeModifierSegment.name	Name	Name of the dash segment	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:Segment
+GreasePencilTimeModifierSegment.segment_start	Frame Start	First frame of the segment	Int	NONE	NONE	0	0.0	32767.0	0.0	32767.0	1.0	0	i:1
+GreasePencilTimeModifierSegment.segment_end	End	Last frame of the segment	Int	NONE	NONE	0	0.0	32767.0	0.0	32767.0	1.0	0	i:2
+GreasePencilTimeModifierSegment.segment_repeat	Repeat	Number of cycle repeats	Int	NONE	NONE	0	1.0	32767.0	1.0	32767.0	1.0	0	i:1
+GreasePencilTimeModifierSegment.segment_mode	Mode		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NORMAL
+GreasePencilTintModifier.tree_node_filter	Layer	Layer name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilTintModifier.use_layer_pass_filter	Use Layer Pass	Use layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilTintModifier.layer_pass_filter	Layer Pass	Layer pass filter	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilTintModifier.invert_layer_filter	Invert Layer	Invert layer filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilTintModifier.invert_layer_pass_filter	Invert Layer Pass	Invert layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilTintModifier.use_layer_group_filter	Layer Group	Filter by layer group name	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilTintModifier.material_filter	Material	Material used for filtering	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilTintModifier.use_material_pass_filter	Use Material Pass	Use material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilTintModifier.material_pass_filter	Material Pass	Material pass	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilTintModifier.invert_material_filter	Invert Material	Invert material filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilTintModifier.invert_material_pass_filter	Invert Material Pass	Invert material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilTintModifier.vertex_group_name	Vertex Group	Vertex group name for modulating the deform	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilTintModifier.invert_vertex_group	Invert Vertex Group	Invert vertex group weights	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilTintModifier.use_custom_curve	Use Custom Curve	Use a custom curve to define a factor along the strokes	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilTintModifier.custom_curve	Curve	Custom curve to apply effect	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilTintModifier.open_influence_panel	open_influence_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilTintModifier.color_mode	Mode	Attributes to modify	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:BOTH
+GreasePencilTintModifier.factor	Factor	Factor for tinting	Float	NONE	NONE	0	0.0	2.0	0.0	2.0	0.1	2	f:0.5
+GreasePencilTintModifier.tint_mode	Tint Mode		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:UNIFORM
+GreasePencilTintModifier.color	Color	Color used for tinting	Float	COLOR	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:1.0,1.0,1.0
+GreasePencilTintModifier.color_ramp	Color Ramp	Gradient tinting colors	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilTintModifier.object	Object	Object used for the gradient direction	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilTintModifier.radius	Radius	Influence distance from the object	Float	DISTANCE	LENGTH	0	1e-6	3.402823466385289e38	0.001	3.402823466385289e38	1.0	3	f:1.0
+GreasePencilTintModifier.use_weight_as_factor	Use Weight as Factor	Use vertex group weight as factor instead of influence	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilTreeNode.name	Name	The name of the tree node	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilTreeNode.hide	Hide	Set tree node visibility	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilTreeNode.lock	Locked	Protect tree node from editing	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilTreeNode.select	Select	Tree node is selected	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilTreeNode.use_onion_skinning	Onion Skinning	Display onion skins before and after the current frame	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+GreasePencilTreeNode.use_masks	Use Masks	The visibility of drawings in this tree node is affected by the layers in the masks list	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+GreasePencilTreeNode.channel_color	Channel Color	Color of the channel in the dope sheet	Float	COLOR	NONE	3	0.0	3.402823466385289e38	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
+GreasePencilTreeNode.next_node	Next Node	The layer tree node after (i.e. above) this one	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilTreeNode.prev_node	Previous Node	The layer tree node before (i.e. below) this one	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilTreeNode.parent_group	Parent Layer Group	The parent group of this layer tree node	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilWeightAngleModifier.tree_node_filter	Layer	Layer name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilWeightAngleModifier.use_layer_pass_filter	Use Layer Pass	Use layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilWeightAngleModifier.layer_pass_filter	Layer Pass	Layer pass filter	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilWeightAngleModifier.invert_layer_filter	Invert Layer	Invert layer filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilWeightAngleModifier.invert_layer_pass_filter	Invert Layer Pass	Invert layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilWeightAngleModifier.use_layer_group_filter	Layer Group	Filter by layer group name	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilWeightAngleModifier.material_filter	Material	Material used for filtering	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilWeightAngleModifier.use_material_pass_filter	Use Material Pass	Use material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilWeightAngleModifier.material_pass_filter	Material Pass	Material pass	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilWeightAngleModifier.invert_material_filter	Invert Material	Invert material filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilWeightAngleModifier.invert_material_pass_filter	Invert Material Pass	Invert material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilWeightAngleModifier.vertex_group_name	Vertex Group	Vertex group name for modulating the deform	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilWeightAngleModifier.invert_vertex_group	Invert Vertex Group	Invert vertex group weights	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilWeightAngleModifier.open_influence_panel	open_influence_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilWeightAngleModifier.target_vertex_group	Vertex Group	Output Vertex group	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilWeightAngleModifier.use_multiply	Multiply Weights	Multiply the calculated weights with the existing values in the vertex group	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilWeightAngleModifier.use_invert_output	Invert	Invert output weight values	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilWeightAngleModifier.angle	Angle	Angle	Float	ANGLE	ROTATION	0	0.0	3.141592653589793	0.0	3.141592653589793	10.0	3	f:0.0
+GreasePencilWeightAngleModifier.axis	Axis		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:Y
+GreasePencilWeightAngleModifier.space	Space	Coordinates space	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LOCAL
+GreasePencilWeightAngleModifier.minimum_weight	Minimum	Minimum value for vertex weight	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+GreasePencilWeightProximityModifier.tree_node_filter	Layer	Layer name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilWeightProximityModifier.use_layer_pass_filter	Use Layer Pass	Use layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilWeightProximityModifier.layer_pass_filter	Layer Pass	Layer pass filter	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilWeightProximityModifier.invert_layer_filter	Invert Layer	Invert layer filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilWeightProximityModifier.invert_layer_pass_filter	Invert Layer Pass	Invert layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilWeightProximityModifier.use_layer_group_filter	Layer Group	Filter by layer group name	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilWeightProximityModifier.material_filter	Material	Material used for filtering	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilWeightProximityModifier.use_material_pass_filter	Use Material Pass	Use material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilWeightProximityModifier.material_pass_filter	Material Pass	Material pass	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilWeightProximityModifier.invert_material_filter	Invert Material	Invert material filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilWeightProximityModifier.invert_material_pass_filter	Invert Material Pass	Invert material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilWeightProximityModifier.vertex_group_name	Vertex Group	Vertex group name for modulating the deform	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilWeightProximityModifier.invert_vertex_group	Invert Vertex Group	Invert vertex group weights	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilWeightProximityModifier.open_influence_panel	open_influence_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilWeightProximityModifier.use_multiply	Multiply Weights	Multiply the calculated weights with the existing values in the vertex group	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilWeightProximityModifier.use_invert_output	Invert	Invert output weight values	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilWeightProximityModifier.target_vertex_group	Vertex Group	Output Vertex group	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilWeightProximityModifier.object	Target Object	Object used as distance reference	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilWeightProximityModifier.distance_start	Lowest	Distance mapping to 0.0 weight	Float	DISTANCE	LENGTH	0	0.0	3.402823466385289e38	0.0	1000.0	1.0	2	f:0.0
+GreasePencilWeightProximityModifier.minimum_weight	Minimum	Minimum value for vertex weight	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+GreasePencilWeightProximityModifier.distance_end	Highest	Distance mapping to 1.0 weight	Float	DISTANCE	LENGTH	0	0.0	3.402823466385289e38	0.0	1000.0	1.0	2	f:20.0
+GreasePencilv3LayerGroup.active	Active Layer Group	Active Grease Pencil layer group	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilv3Layers.active	Active Layer	Active Grease Pencil layer	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GroupNodeViewerPathElem.node_id	Node ID		Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+Header.layout	Layout	Structure of the header in the UI	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Header.bl_idname	ID Name	If this is set, the header gets a custom ID, otherwise it takes the name of the class used to define the header. For example, if the class name is "OBJECT_HT_hello", and bl_idname is not set by the script, then bl_idname = "OBJECT_HT_hello"	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Header.bl_space_type	Space Type	The space where the header is going to be used in	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:EMPTY
+Header.bl_region_type	Region Type	The region where the header is going to be used in (defaults to header region)	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:HEADER
+Histogram.mode	Mode	Channels to display in the histogram	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LUMA
+Histogram.show_line	Show Line	Display lines rather than filled shapes	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+HookModifier.strength	Strength	Relative force of the hook	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:1.0
+HookModifier.falloff_type	Falloff Type		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:SMOOTH
+HookModifier.falloff_radius	Radius	If not zero, the distance from the hook where influence ends	Float	DISTANCE	LENGTH	0	0.0	3.402823466385289e38	0.0	100.0	100.0	2	f:0.0
+HookModifier.falloff_curve	Falloff Curve	Custom falloff curve	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+HookModifier.center	Hook Center	Center of the hook, used for falloff and display	Float	TRANSLATION	LENGTH	3	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0
+HookModifier.matrix_inverse	Matrix	Reverse the transformation between this object and its target	Float	MATRIX	NONE	16	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0
+HookModifier.object	Object	Parent Object for hook, also recalculates and clears offset	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+HookModifier.subtarget	Sub-Target	Name of Parent Bone for hook (if applicable), also recalculates and clears offset	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+HookModifier.use_falloff_uniform	Uniform Falloff	Compensate for non-uniform object scale	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+HookModifier.vertex_group	Vertex Group	Name of Vertex Group which determines influence of modifier per point	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+HookModifier.vertex_indices	Vertex Indices	Indices of vertices bound to the modifier. For Bézier curves, handles count as additional vertices.	Int	UNSIGNED	NONE	64	0.0	2147483647.0	0.0	10000.0	1.0	0	is:0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+HookModifier.invert_vertex_group	Invert	Invert vertex group influence	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+HueCorrectModifier.curve_mapping	Curve Mapping		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+HueCorrectModifier.open_mask_input_panel	open_mask_input_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ID.name	Name	Unique data-block ID name (within a same type and library)	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+ID.name_full	Full Name	Unique data-block ID name, including library one if any	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+ID.id_type	Type	Type identifier of this data-block	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ACTION
+ID.session_uid	Session UID	A session-wide unique identifier for the data block that remains the same across renames and internal reallocations, unchanged when reloading the file	Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+ID.is_evaluated	Is Evaluated	Whether this ID is runtime-only, evaluated data-block, or actual data from .melyth file	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ID.original	Original ID	Actual data-block from .melyth file (Main database) that generated that evaluated one	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ID.users	Users	Number of times this data-block is referenced	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+ID.use_fake_user	Fake User	Save this data-block even if it has no users	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ID.use_extra_user	Extra User	Indicates whether an extra user is set or not (mainly for internal/debug usages)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ID.is_embedded_data	Embedded Data	This data-block is not an independent one, but is actually a sub-data of another ID (typical example: root node trees or master collections)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ID.is_linked_packed	Linked Packed	This data-block is linked and packed into the .melyth file	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ID.is_missing	Missing Data	This data-block is a place-holder for missing linked data (i.e. it is [an override of] a linked data that could not be found anymore)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ID.is_runtime_data	Runtime Data	This data-block is runtime data, i.e. it won't be saved in .melyth file. Note that e.g. evaluated IDs are always runtime, so this value is only editable for data-blocks in Main data-base.	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ID.is_editable	Editable	This data-block is editable in the user interface. Linked data-blocks are not editable, except if they were loaded as editable assets.	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ID.tag	Tag	Tools can use this to tag data for their own purposes (initial state is undefined)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ID.is_library_indirect	Is Indirect	Is this ID block linked indirectly	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ID.library	Library	Library file the data-block is linked from	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ID.library_weak_reference	Library Weak Reference	Weak reference to a data-block in another library .melyth file (used to re-use already appended data instead of appending new copies)	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ID.asset_data	Asset Data	Additional data for an asset data-block	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ID.override_library	Library Override	Library override data	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ID.preview	Preview	Preview image and icon of this data-block (always None if not supported for this type of data)	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+IDOverrideLibrary.reference	Reference ID	Linked ID used as reference by this override	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+IDOverrideLibrary.hierarchy_root	Hierarchy Root ID	Library override ID used as root of the override hierarchy this ID is a member of	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+IDOverrideLibrary.is_in_hierarchy	Is In Hierarchy	Whether this library override is defined as part of a library hierarchy, or as a single, isolated and autonomous override	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+IDOverrideLibrary.is_system_override	Is System Override	Whether this library override exists only for the override hierarchy, or if it is actually editable by the user	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+IDOverrideLibrary.properties	Properties	List of overridden properties	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+IDOverrideLibraryProperty.rna_path	RNA Path	RNA path leading to that property, from owning ID	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+IDOverrideLibraryProperty.operations	Operations	List of overriding operations for a property	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+IDOverrideLibraryPropertyOperation.operation	Operation	What override operation is performed	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:REPLACE
+IDOverrideLibraryPropertyOperation.flag	Flags	Status flags	EnumFlags	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	flags:
+IDOverrideLibraryPropertyOperation.subitem_reference_name	Subitem Reference Name	Used to handle changes into collection	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+IDOverrideLibraryPropertyOperation.subitem_local_name	Subitem Local Name	Used to handle changes into collection	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+IDOverrideLibraryPropertyOperation.subitem_reference_id	Subitem Reference ID	Collection of IDs only, used to disambiguate between potential IDs with same name from different libraries	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+IDOverrideLibraryPropertyOperation.subitem_local_id	Subitem Local ID	Collection of IDs only, used to disambiguate between potential IDs with same name from different libraries	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+IDOverrideLibraryPropertyOperation.subitem_reference_index	Subitem Reference Index	Used to handle changes into collection	Int	NONE	NONE	0	-1.0	2147483647.0	-1.0	2147483647.0	1.0	0	i:-1
+IDOverrideLibraryPropertyOperation.subitem_local_index	Subitem Local Index	Used to handle changes into collection	Int	NONE	NONE	0	-1.0	2147483647.0	-1.0	2147483647.0	1.0	0	i:-1
+IDOverrideLibraryPropertyOperation.label	UI Label	UI label to display in dedicated view of the Outliner, in place of the actual UI widget to edit the value	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+IDOverrideLibraryPropertyOperation.tooltip	UI Tooltip	UI tooltip to display in dedicated view of the Outliner, when the label itself cannot provide all required information	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+IDViewerPathElem.id	ID		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+IKParam.ik_solver	IK Solver	IK solver for which these parameters are defined	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LEGACY
+Image.filepath	File Name	Image/Movie file name	String	FILE_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Image.filepath_raw	File Name	Image/Movie file name (without data refreshing)	String	FILE_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+Image.file_format	File Format	Format used for re-saving this file	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:TARGA
+Image.source	Source	Where the image comes from	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:FILE
+Image.type	Type	How to generate the image	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:IMAGE
+Image.packed_file	Packed File	First packed file of the image	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Image.packed_files	Packed Files	Collection of packed images	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Image.use_view_as_render	View as Render	Apply render part of display transformation when displaying this image on the screen	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Image.use_deinterlace	Deinterlace	Deinterlace movie file on load	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Image.use_multiview	Use Multi-View	Use Multiple Views (when available)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Image.is_stereo_3d	Stereo 3D	Image has left and right views	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Image.is_multiview	Multiple Views	Image has more than one view	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Image.is_dirty	Dirty	Image has changed and is not saved	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Image.generated_type	Generated Type	Generated image type	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:UV_GRID
+Image.generated_width	Generated Width	Generated image width	Int	PIXEL	NONE	0	1.0	65536.0	1.0	65536.0	1.0	0	i:1024
+Image.generated_height	Generated Height	Generated image height	Int	PIXEL	NONE	0	1.0	65536.0	1.0	65536.0	1.0	0	i:1024
+Image.use_generated_float	Float Buffer	Generate floating-point buffer	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Image.generated_color	Color	Fill color for the generated image	Float	COLOR_GAMMA	NONE	4	0.0	3.402823466385289e38	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
+Image.display_aspect	Display Aspect	Display Aspect for this image, does not affect rendering	Float	XYZ	NONE	2	0.1	3.402823466385289e38	0.1	5000.0	1.0	2	fs:1.0,1.0
+Image.render_slots	Render Slots	Render slots of the image	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Image.tiles	Image Tiles	Tiles of the image	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Image.has_data	Has Data	True if the image data is loaded into memory	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Image.depth	Depth	Image bit depth	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+Image.size	Size	Width and height of the image buffer in pixels, zero when image data cannot be loaded	Int	PIXEL	NONE	2	-2147483648.0	2147483647.0	0.0	0.0	1.0	0	is:0,0
+Image.resolution	Resolution	X/Y pixels per meter, for the image buffer	Float	XYZ	NONE	2	-3.402823466385289e38	3.402823466385289e38	0.0	0.0	1.0	3	fs:0.0,0.0
+Image.frame_duration	Duration	Duration (in frames) of the image (1 when not a video/sequence)	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+Image.pixels	Pixels	Image buffer pixels in floating-point values	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+Image.channels	Channels	Number of channels in pixels buffer	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+Image.is_float	Is Float	True if this image is stored in floating-point buffer	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Image.colorspace_settings	Color Space Settings	Input color space settings	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Image.alpha_mode	Alpha Mode	Representation of alpha in the image file, to convert to and from when saving and loading the image	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:STRAIGHT
+Image.use_half_precision	Half Float Precision	Use 16 bits per channel to lower the memory usage during rendering.\nNote: Not supported by Cycles	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+Image.seam_margin	Seam Margin	Margin to take into account when fixing UV seams during painting. Higher number would improve seam-fixes for mipmaps, but decreases performance.	Int	NONE	NONE	0	-32768.0	32767.0	1.0	100.0	1.0	0	i:8
+Image.views_format	Views Format	Mode to load image views	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:INDIVIDUAL
+Image.stereo_3d_format	Stereo 3D Format	Settings for stereo 3d	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ImageFormatSettings.media_type	Media Type	The type of media to save	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:IMAGE
+ImageFormatSettings.file_format	File Format	File format to save the rendered images as	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:PNG
+ImageFormatSettings.color_mode	Color Mode	Choose BW for saving grayscale images, RGB for saving red, green and blue channels, and RGBA for saving red, green, blue and alpha channels	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:RGBA
+ImageFormatSettings.color_depth	Color Depth	Bit depth per channel	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:8
+ImageFormatSettings.quality	Quality	Quality for image formats that support lossy compression	Int	PERCENTAGE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:90
+ImageFormatSettings.compression	Compression	Amount of time to determine best compression: 0 = no compression with fast file output, 100 = maximum lossless compression with slow file output	Int	PERCENTAGE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:15
+ImageFormatSettings.use_preview	Preview	When rendering animations, save JPG preview images in same directory	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImageFormatSettings.exr_codec	Codec	Compression codec settings for OpenEXR	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NONE
+ImageFormatSettings.use_exr_interleave	Interleave	Use legacy interleaved storage of views, layers and passes for compatibility with applications that do not support more efficient multi-part OpenEXR files.	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImageFormatSettings.use_jpeg2k_ycc	YCC	Save luminance-chrominance-chrominance channels instead of RGB colors	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImageFormatSettings.use_jpeg2k_cinema_preset	Cinema	Use OpenJPEG Cinema Preset	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImageFormatSettings.use_jpeg2k_cinema_48	Cinema (48)	Use OpenJPEG Cinema Preset (48fps)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImageFormatSettings.jpeg2k_codec	Codec	Codec settings for JPEG 2000	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:JP2
+ImageFormatSettings.tiff_codec	Compression	Compression mode for TIFF	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:DEFLATE
+ImageFormatSettings.use_cineon_log	Log	Convert to logarithmic color space	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImageFormatSettings.cineon_black	Black	Log conversion reference blackpoint	Int	NONE	NONE	0	0.0	1024.0	0.0	1024.0	1.0	0	i:0
+ImageFormatSettings.cineon_white	White	Log conversion reference whitepoint	Int	NONE	NONE	0	0.0	1024.0	0.0	1024.0	1.0	0	i:0
+ImageFormatSettings.cineon_gamma	Gamma	Log conversion gamma	Float	NONE	NONE	0	0.0	10.0	0.0	10.0	10.0	3	f:0.0
+ImageFormatSettings.views_format	Views Format	Format of multiview media	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:INDIVIDUAL
+ImageFormatSettings.stereo_3d_format	Stereo 3D Format	Settings for stereo 3D	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ImageFormatSettings.color_management	Color Management	Which color management settings to use for file saving	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:FOLLOW_SCENE
+ImageFormatSettings.view_settings	View Settings	Color management settings applied on image before saving	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ImageFormatSettings.display_settings	Display Settings	Settings of device saved image would be displayed on	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ImageFormatSettings.linear_colorspace_settings	Color Space Settings	Output color space settings	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ImageFormatSettings.has_linear_colorspace	Has Linear Color Space	File format expects linear color space	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImagePackedFile.packed_file	Packed File		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ImagePackedFile.filepath	filepath		String	FILE_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+ImagePackedFile.view	View Index		Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+ImagePackedFile.tile_number	Tile Number		Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+ImagePaint.use_occlude	Occlude	Only paint onto the faces directly under the brush (slower)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+ImagePaint.use_backface_culling	Cull	Ignore faces pointing away from the view (faster)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+ImagePaint.use_normal_falloff	Normal	Paint most on faces pointing towards the view	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+ImagePaint.use_stencil_layer	Stencil Layer	Set the mask layer from the UV map buttons	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImagePaint.invert_stencil	Invert	Invert the stencil layer	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImagePaint.stencil_image	Stencil Image	Image used as stencil	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ImagePaint.canvas	Canvas	Image used as canvas	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ImagePaint.clone_image	Clone Image	Image used as clone source	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ImagePaint.stencil_color	Stencil Color	Stencil color in the viewport	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
+ImagePaint.dither	Dither	Amount of dithering when painting on byte images	Float	NONE	NONE	0	0.0	2.0	0.0	2.0	10.0	3	f:0.0
+ImagePaint.use_clone_layer	Clone Map	Use another UV map as clone source, otherwise use the 3D cursor as the source	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImagePaint.seam_bleed	Bleed	Extend paint beyond the faces' UVs to reduce seams (in pixels, slower)	Int	PIXEL	NONE	0	-32768.0	32767.0	0.0	8.0	1.0	0	i:2
+ImagePaint.normal_angle	Angle	Paint most on faces pointing towards the view according to this angle	Int	UNSIGNED	NONE	0	0.0	90.0	0.0	90.0	1.0	0	i:80
+ImagePaint.screen_grab_size	Screen Grab Size	Size to capture the image for re-projecting	Int	PIXEL	NONE	2	512.0	16384.0	512.0	16384.0	1.0	0	is:0,0
+ImagePaint.mode	Mode	Mode of operation for projection painting	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:MATERIAL
+ImagePaint.interpolation	Interpolation	Texture filtering type	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LINEAR
+ImagePaint.missing_uvs	Missing UVs	A UV layer is missing on the mesh	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImagePaint.missing_materials	Missing Materials	The mesh is missing materials	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImagePaint.missing_stencil	Missing Stencil	Image Painting does not have a stencil	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImagePaint.missing_texture	Missing Texture	Image Painting does not have a texture to paint on	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImagePaint.clone_alpha	Clone Alpha	Opacity of clone image display	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.5
+ImagePaint.clone_offset	Clone Offset		Float	XYZ	NONE	2	-3.402823466385289e38	3.402823466385289e38	-1.0	1.0	10.0	3	fs:0.0,0.0
+ImagePreview.is_image_custom	Custom Image	True if this preview image has been modified by py script, and is no more auto-generated by Melyth	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImagePreview.image_size	Image Size	Width and height in pixels	Int	PIXEL	NONE	2	-2147483648.0	2147483647.0	0.0	0.0	1.0	0	is:0,0
+ImagePreview.image_pixels	Image Pixels	Image pixels, as bytes (always 32-bit RGBA)	Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+ImagePreview.image_pixels_float	Float Image Pixels	Image pixels components, as floats (RGBA concatenated values)	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+ImagePreview.is_icon_custom	Custom Icon	True if this preview icon has been modified by py script, and is no more auto-generated by Melyth	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImagePreview.icon_size	Icon Size	Width and height in pixels	Int	PIXEL	NONE	2	-2147483648.0	2147483647.0	0.0	0.0	1.0	0	is:0,0
+ImagePreview.icon_pixels	Icon Pixels	Icon pixels, as bytes (always 32-bit RGBA)	Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+ImagePreview.icon_pixels_float	Float Icon Pixels	Icon pixels components, as floats (RGBA concatenated values)	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+ImagePreview.icon_id	Icon ID	Unique integer identifying this preview as an icon (zero means invalid)	Int	NONE	NONE	0	-2147483648.0	2147483647.0	-2147483648.0	2147483647.0	1.0	0	i:0
+ImageStrip.directory	Directory		String	DIR_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+ImageStrip.elements	Elements		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ImageStrip.retiming_keys	Retiming Keys		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ImageStrip.use_multiview	Use Multi-View	Use Multiple Views (when available)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImageStrip.views_format	Views Format	Mode to load image views	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:INDIVIDUAL
+ImageStrip.stereo_3d_format	Stereo 3D Format	Settings for stereo 3D	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ImageStrip.use_deinterlace	Deinterlace	Remove fields from video movies	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImageStrip.alpha_mode	Alpha Mode	Representation of alpha information in the RGBA pixels	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:STRAIGHT
+ImageStrip.use_flip_x	Flip X	Flip on the X axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImageStrip.use_flip_y	Flip Y	Flip on the Y axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImageStrip.use_float	Convert Float	Convert input to float data	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImageStrip.use_reverse_frames	Reverse Frames	Reverse frame order	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImageStrip.color_multiply	Multiply Colors		Float	UNSIGNED	NONE	0	0.0	20.0	0.0	20.0	10.0	3	f:1.0
+ImageStrip.multiply_alpha	Multiply Alpha	Multiply alpha along with color channels	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImageStrip.color_saturation	Saturation	Adjust the intensity of the input's color	Float	UNSIGNED	NONE	0	0.0	20.0	0.0	2.0	3.0	3	f:1.0
+ImageStrip.strobe	Strobe	Only display every nth frame	Float	NONE	NONE	0	1.0	30.0	1.0	30.0	10.0	3	f:0.0
+ImageStrip.transform	Transform		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ImageStrip.crop	Crop		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ImageStrip.use_proxy	Use Proxy	Use a preview proxy for this strip	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImageStrip.proxy	Proxy		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ImageStrip.animation_offset_start	Animation Start Offset	Animation start offset (trim start)	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+ImageStrip.content_trim_start	Content Trim Start	Number of frames to ignore from the start of the underlying source. The source content is trimmed, and previous frames are turned into holds	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+ImageStrip.animation_offset_end	Animation End Offset	Animation end offset (trim end)	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+ImageStrip.content_trim_end	Content Trim End	Number of frames to ignore from the end of the underlying source. The source content is trimmed, and future frames are turned into holds	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+ImageStrip.colorspace_settings	Color Space Settings	Input color space settings	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ImageTexture.use_interpolation	Interpolation	Interpolate pixels using selected filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+ImageTexture.use_flip_axis	Flip Axis	Flip the texture's X and Y axis	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImageTexture.use_alpha	Use Alpha	Use the alpha channel information in the image	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+ImageTexture.use_calculate_alpha	Calculate Alpha	Calculate an alpha channel based on RGB values in the image	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImageTexture.invert_alpha	Invert Alpha	Invert all the alpha values in the image	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImageTexture.filter_size	Filter Size	Multiply the filter size used by interpolation	Float	NONE	NONE	0	0.1	50.0	0.1	50.0	1.0	2	f:1.0
+ImageTexture.extension	Extension	How the image is extrapolated past its original bounds	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:REPEAT
+ImageTexture.repeat_x	Repeat X	Repetition multiplier in the X direction	Int	NONE	NONE	0	1.0	512.0	1.0	512.0	1.0	0	i:1
+ImageTexture.repeat_y	Repeat Y	Repetition multiplier in the Y direction	Int	NONE	NONE	0	1.0	512.0	1.0	512.0	1.0	0	i:1
+ImageTexture.use_mirror_x	Mirror X	Mirror the image repetition on the X direction	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImageTexture.use_mirror_y	Mirror Y	Mirror the image repetition on the Y direction	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImageTexture.use_checker_odd	Checker Odd	Odd checker tiles	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+ImageTexture.use_checker_even	Checker Even	Even checker tiles	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImageTexture.checker_distance	Checker Distance	Distance between checker tiles	Float	NONE	NONE	0	0.0	0.99	0.0	0.99	0.1	2	f:0.0
+ImageTexture.crop_min_x	Crop Minimum X	Minimum X value to crop the image	Float	NONE	NONE	0	-10.0	10.0	-10.0	10.0	1.0	2	f:0.0
+ImageTexture.crop_min_y	Crop Minimum Y	Minimum Y value to crop the image	Float	NONE	NONE	0	-10.0	10.0	-10.0	10.0	1.0	2	f:0.0
+ImageTexture.crop_max_x	Crop Maximum X	Maximum X value to crop the image	Float	NONE	NONE	0	-10.0	10.0	-10.0	10.0	1.0	2	f:1.0
+ImageTexture.crop_max_y	Crop Maximum Y	Maximum Y value to crop the image	Float	NONE	NONE	0	-10.0	10.0	-10.0	10.0	1.0	2	f:1.0
+ImageTexture.image	Image		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ImageTexture.image_user	Image User	Parameters defining which layer, pass and frame of the image is displayed	Pointer		NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+ImageTexture.use_normal_map	Normal Map	Use image RGB values for normal mapping	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImageUser.use_auto_refresh	Auto Refresh	Always refresh image on frame changes	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImageUser.frame_current	Current Frame	Current frame number in image sequence or movie	Int	TIME	TIME	0	-1048574.0	1048574.0	-1048574.0	1048574.0	1.0	0	i:0
+ImageUser.use_cyclic	Cyclic	Cycle the images in the movie	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+ImageUser.frame_duration	Frames	Number of images of a movie to use	Int	NONE	NONE	0	0.0	1048574.0	0.0	1048574.0	1.0	0	i:0
+ImageUser.frame_offset	Offset	Offset the number of the frame to use in the animation	Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+ImageUser.frame_start	Start Frame	Global starting frame of the movie/sequence, assuming first picture has a #1	Int	TIME	TIME	0	-1048574.0	1048574.0	-1048574.0	1048574.0	1.0	0	i:0
+ImageUser.multilayer_layer	Layer	Layer in multilayer image	Int	UNSIGNED	NONE	0	0.0	32767.0	0.0	32767.0	1.0	0	i:0
+ImageUser.multilayer_pass	Pass	Pass in multilayer image	Int	UNSIGNED	NONE	0	0.0	32767.0	0.0	32767.0	1.0	0	i:0
+ImageUser.multilayer_view	View	View in multilayer image	Int	UNSIGNED	NONE	0	0.0	32767.0	0.0	32767.0	1.0	0	i:0
+ImageUser.tile	Tile	Tile in tiled image	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+IndexSwitchItem.identifier	Identifier	Consistent identifier used for the item	Int	NONE	NONE	0	-2147483648.0	2147483647.0	0.0	2147483647.0	1.0	0	i:0
+Int2Attribute.data	data		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Int2AttributeValue.value	Vector	2D vector	Int	NONE	NONE	2	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	is:0,0
+IntAttribute.data	data		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+IntAttributeValue.value	value		Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+Itasc.precision	Precision	Precision of convergence in case of reiteration	Float	NONE	NONE	0	0.0	0.1	0.0	0.1	10.0	3	f:0.0
+Itasc.iterations	Iterations	Maximum number of iterations for convergence in case of reiteration	Int	NONE	NONE	0	0.0	1000.0	0.0	1000.0	1.0	0	i:0
+Itasc.step_count	Num Steps	Divide the frame interval into this many steps	Int	NONE	NONE	0	1.0	50.0	1.0	50.0	1.0	0	i:0
+Itasc.translate_root_bones	Translate Roots	Translate root (i.e. parentless) bones to the armature origin	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Itasc.mode	Mode		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ANIMATION
+Itasc.reiteration_method	Reiteration	Defines if the solver is allowed to reiterate (converge until precision is met) on none, first or all frames	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NEVER
+Itasc.use_auto_step	Auto Step	Automatically determine the optimal number of steps for best performance/accuracy trade off	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Itasc.step_min	Min Step	Lower bound for timestep in second in case of automatic substeps	Float	FACTOR	NONE	0	0.0	0.1	0.0	0.1	10.0	3	f:0.0
+Itasc.step_max	Max Step	Higher bound for timestep in second in case of automatic substeps	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+Itasc.feedback	Feedback	Feedback coefficient for error correction, average response time is 1/feedback	Float	NONE	NONE	0	0.0	100.0	0.0	100.0	10.0	3	f:0.0
+Itasc.velocity_max	Max Velocity	Maximum joint velocity in radians/second	Float	NONE	NONE	0	0.0	100.0	0.0	100.0	10.0	3	f:0.0
+Itasc.solver	Solver	Solving method selection: automatic damping or manual damping	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:SDLS
+Itasc.damping_max	Damp	Maximum damping coefficient when singular value is nearly 0 (higher values produce results with more stability, less reactivity)	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+Itasc.damping_epsilon	Epsilon	Singular value under which damping is progressively applied (higher values produce results with more stability, less reactivity)	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+Key.reference_key	Reference Key		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Key.key_blocks	Key Blocks	Shape keys	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Key.animation_data	Animation Data	Animation data for this data-block	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Key.user	User	Data-block using these shape keys	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Key.use_relative	Relative	Make shape keys relative, otherwise play through shapes as a sequence using the evaluation time	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Key.eval_time	Evaluation Time	Evaluation time for absolute shape keys	Float	NONE	NONE	0	0.0	1048574.0	0.0	1048574.0	10.0	3	f:0.0
+KeyConfig.name	Name	Name of the key configuration	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+KeyConfig.keymaps	Key Maps	Key maps configured as part of this configuration	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+KeyConfig.is_user_defined	User Defined	Indicates that a keyconfig was defined by the user	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KeyConfig.preferences	preferences		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+KeyConfigPreferences.bl_idname	bl_idname		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+KeyConfigurations.active	Active KeyConfig	Active key configuration (preset)	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+KeyConfigurations.default	Default Key Configuration	Default builtin key configuration	Pointer		NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+KeyConfigurations.addon	Add-on Key Configuration	Key configuration that can be extended by add-ons, and is added to the active configuration when handling events	Pointer		NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+KeyConfigurations.user	User Key Configuration	Final key configuration that combines keymaps from the active and add-on configurations, and can be edited by the user	Pointer		NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+KeyMap.name	Name	Name of the key map	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+KeyMap.bl_owner_id	Owner	Internal owner	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+KeyMap.space_type	Space Type	Optional space type keymap is associated with	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:EMPTY
+KeyMap.region_type	Region Type	Optional region type keymap is associated with	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:WINDOW
+KeyMap.keymap_items	Items	Items in the keymap, linking an operator to an input event	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+KeyMap.is_user_modified	User Defined	Keymap is defined by the user	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KeyMap.is_modal	Modal Keymap	Indicates that a keymap is used for translate modal events for an operator	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KeyMap.show_expanded_items	Items Expanded	Expanded in the user interface	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KeyMap.show_expanded_children	Children Expanded	Children expanded in the user interface	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KeyMap.modal_event_values	Modal Events	Give access to the possible event values of this modal keymap's items (#KeyMapItem.propvalue), for API introspection	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+KeyMapItem.idname	Identifier	Identifier of operator to call on input event	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+KeyMapItem.name	Name	Name of operator (translated) to call on input event	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+KeyMapItem.properties	Properties	Properties to set when the operator is called	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+KeyMapItem.map_type	Map Type	Type of event mapping	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:KEYBOARD
+KeyMapItem.type	Type	Type of event	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NONE
+KeyMapItem.value	Value		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NOTHING
+KeyMapItem.direction	Direction	The direction (only applies to drag events)	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ANY
+KeyMapItem.id	ID	ID of the item	Int	NONE	NONE	0	-32768.0	32767.0	-32768.0	32767.0	1.0	0	i:0
+KeyMapItem.any	Any	Any modifier keys pressed	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KeyMapItem.shift	Shift	Shift key pressed, -1 for any state	Int	NONE	NONE	0	-1.0	1.0	-1.0	1.0	1.0	0	i:0
+KeyMapItem.ctrl	Ctrl	Control key pressed, -1 for any state	Int	NONE	NONE	0	-1.0	1.0	-1.0	1.0	1.0	0	i:0
+KeyMapItem.alt	Alt	Alt key pressed, -1 for any state	Int	NONE	NONE	0	-1.0	1.0	-1.0	1.0	1.0	0	i:0
+KeyMapItem.oskey	OS Key	Operating system key pressed, -1 for any state	Int	NONE	NONE	0	-1.0	1.0	-1.0	1.0	1.0	0	i:0
+KeyMapItem.hyper	Hyper	Hyper key pressed, -1 for any state	Int	NONE	NONE	0	-1.0	1.0	-1.0	1.0	1.0	0	i:0
+KeyMapItem.shift_ui	Shift	Shift key pressed	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KeyMapItem.ctrl_ui	Ctrl	Control key pressed	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KeyMapItem.alt_ui	Alt	Alt key pressed	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KeyMapItem.oskey_ui	OS Key	Operating system key pressed	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KeyMapItem.hyper_ui	Hyper	Hyper key pressed. An additional modifier which can be configured on Linux, typically replacing CapsLock	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KeyMapItem.key_modifier	Key Modifier	Regular key pressed as a modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NONE
+KeyMapItem.repeat	Repeat	Active on key-repeat events (when a key is held)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KeyMapItem.show_expanded	Expanded	Show key map event and property details in the user interface	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KeyMapItem.propvalue	Property Value	The value this event translates to in a modal keymap	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NONE
+KeyMapItem.active	Active	Activate or deactivate item	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KeyMapItem.is_user_modified	User Modified	Is this keymap item modified by the user	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KeyMapItem.is_user_defined	User Defined	Is this keymap item user defined (does not just replace a builtin item)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Keyframe.select_left_handle	Handle 1 selected	Left handle selection status	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Keyframe.select_right_handle	Handle 2 selected	Right handle selection status	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Keyframe.select_control_point	Select	Control point selection status	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Keyframe.handle_left_type	Left Handle Type	Handle types	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:FREE
+Keyframe.handle_right_type	Right Handle Type	Handle types	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:FREE
+Keyframe.interpolation	Interpolation	Interpolation method to use for segment of the F-Curve from this Keyframe until the next Keyframe	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:CONSTANT
+Keyframe.type	Type	Type of keyframe (for visual purposes only)	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:KEYFRAME
+Keyframe.easing	Easing	Which ends of the segment between this and the next keyframe easing interpolation is applied to	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:AUTO
+Keyframe.back	Back	Amount of overshoot for 'back' easing	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+Keyframe.amplitude	Amplitude	Amount to boost elastic bounces for 'elastic' easing	Float	NONE	NONE	0	0.0	3.402823466385289e38	0.0	3.402823466385289e38	10.0	3	f:0.0
+Keyframe.period	Period	Time between bounces for elastic easing	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0

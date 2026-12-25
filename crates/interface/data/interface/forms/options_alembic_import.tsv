@@ -1,0 +1,9 @@
+form	split
+panel	alembic_import.general	General
+node	body	0		real	scale	Scale	0.0001	1000	0.1	3
+panel	alembic_import.options	Options
+node	body	0		toggle	relative_path	Relative Path
+node	body	0		toggle	set_frame_range	Set Frame Range
+node	body	0		toggle	is_sequence	Is Sequence
+node	body	0		toggle	validate_meshes	Validate Meshes
+node	body	0		toggle	always_add_cache_reader	Always Add Cache Reader

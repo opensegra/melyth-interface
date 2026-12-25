@@ -1,0 +1,458 @@
+use crate::animation_editors::animation_editor_kind::AnimationEditorKind;
+use crate::animation_editors::animation_snapshot::{
+    ActionChoice, ChannelLine, ChannelLineKind, CurveKeyPoint, CurveLine, DiamondKey, HeaderFacts, KeyHandle, KeyKind,
+    KeyframeInterpolation, SnapshotRequest, StripBox, StripLook,
+};
+use crate::animation_editors::animation_snapshot::{AnimationEditorsSnapshot, KeySliderFacts, MarkerFlag};
+use crate::animation_editors::animation_snapshot::{ChannelSlider, DisplayFacts, FrameRange, GhostLine};
+use crate::animation_editors::editor_property::dope_sheet_mode_options;
+use crate::animation_editors::melyth_animation_editors_engine::action_identifier;
+use crate::animation_editors::melyth_animation_editors_engine::action_options;
+use crate::animation_editors::melyth_animation_editors_engine::active_part_animation;
+use crate::animation_editors::melyth_animation_editors_engine::animation_editor_of;
+use crate::animation_editors::melyth_animation_editors_engine::channel_key_at;
+use crate::animation_editors::melyth_animation_editors_engine::curves_of_row;
+use crate::animation_editors::melyth_animation_editors_engine::marker_target_of;
+use crate::animation_editors::melyth_animation_editors_engine::other_editor_of;
+use crate::animation_editors::melyth_animation_editors_engine::rgba_of;
+use crate::animation_editors::melyth_animation_editors_engine::serde_name_of;
+use crate::animation_editors::melyth_animation_editors_sidebar::sidebar_of;
+use crate::app_windows::app_window_snapshot::AppWindowSnapshot;
+use crate::panels::header_menu::HeaderMenu;
+use crate::timeline::melyth_editor_cache_strips::{active_object_cache_strips, cache_display_in};
+use melyth_action_values::document::keyframe::Interpolation;
+use melyth_action_values::document::keyframe::Keyframe;
+use melyth_action_values::rigging::animated_owner::AnimatedOwner;
+use melyth_action_values::rigging::drivers::action::ActionId;
+use melyth_interface_draw::layout_tree::ChoiceOption;
+use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_operators::animate_animation_core::animated_properties::owner_root;
+use melyth_operators::animate_animation_core::animation_channels::listed_curve;
+use melyth_operators::animate_animation_core::animation_channels::{channel_rows, shown_rows_of};
+use melyth_operators::animate_key_core::key_editing::normalization_of;
+use melyth_operators::select_core::engine::engine_reads::EngineReads;
+use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
+use melyth_action_values::animation_core_values::animation_channels::AnimationChannelKind;
+use melyth_action_values::animation_core_values::animation_channels::{AnimationEditorMode, ChannelFilter, ChannelRow};
+use melyth_rigging_core::action_values_preferences_tools_requests::animation_display_preferences::{
+    only_selected_curve_keyframes, unselected_opacity,
+};
+use melyth_action_values::rigging::animation_area::animation_area_settings::cursor_value_key;
+use melyth_action_values::rigging::animation_area::animation_area_settings::{AnimationAreaSettings, GraphPivot};
+use melyth_action_values::rigging::animation_area::animation_area_settings::{GhostCurve, shows_cursor_key};
+use melyth_action_values::rigging::animation_area::animation_view_toggles::AnimationViewToggle;
+use melyth_action_values::rigging::animation_area::marker_target::MarkerTarget;
+use melyth_rigging_core::fcurve_core::fcurve_evaluation::curve_value;
+use std::collections::BTreeMap;
+
+pub fn holds_to(key: &Keyframe, next: &Keyframe) -> bool {
+    let same_value = key.point[1] == next.point[1];
+    let flat =
+        key.interpolation != Interpolation::Bezier || (key.right[1] == key.point[1] && next.left[1] == next.point[1]);
+
+    same_value && flat
+}
+
+pub fn slider_of(engine: &EngineSnapshot, kind: &AnimationChannelKind) -> Option<ChannelSlider> {
+    let AnimationChannelKind::Curve { curve } = kind else { return None };
+
+    let root = owner_root(engine.project(), curve.owner)?;
+    let found = listed_curve(engine.project(), curve)?;
+    let path = match curve.owner {
+        AnimatedOwner::ShapeKeys(_) | AnimatedOwner::CurveShapeKeys(_) | AnimatedOwner::LatticeShapeKeys(_) => {
+            format!("{root}.{}", curve.path)
+        }
+        _ => format!("{root}.{}[{}]", curve.path, curve.index),
+    };
+    let frame =
+        engine.project().scenes().get(engine.project().active_scene_index()).map_or(1.0, |scene| scene.timing.frame());
+
+    Some(ChannelSlider { path, shown_value: f64::from(curve_value(found, frame)) })
+}
+
+pub fn can_push_down(engine: &EngineSnapshot, kind: &AnimationChannelKind) -> bool {
+    let AnimationChannelKind::NlaAction { owner } = kind else { return false };
+
+    engine
+        .project()
+        .anim_data_of(*owner)
+        .is_some_and(|animation| animation.action.is_some() && animation.tweak.is_none())
+}
+
+#[derive(Default)]
+pub struct TrackSoloFacts {
+    pub solo: bool,
+    pub tweaked: bool,
+    pub owner_has_solo_track: bool,
+}
+
+pub fn track_solo_facts(engine: &EngineSnapshot, kind: &AnimationChannelKind) -> TrackSoloFacts {
+    let AnimationChannelKind::NlaTrack { owner, track } = kind else { return TrackSoloFacts::default() };
+    let Some(animation) = engine.project().anim_data_of(*owner) else { return TrackSoloFacts::default() };
+
+    TrackSoloFacts {
+        solo: animation.tracks.get(*track).is_some_and(|found| found.solo),
+        tweaked: animation.tweak.as_ref().is_some_and(|tweak| tweak.track == *track),
+        owner_has_solo_track: animation.tracks.iter().any(|found| found.solo),
+    }
+}
+
+pub fn display_of(engine: &EngineSnapshot, area: &str) -> DisplayFacts {
+    let state = &engine.view().animation_area;
+    let defaults = &state.defaults;
+
+    DisplayFacts {
+        show_sliders: state.is_on(AnimationViewToggle::ShowSliders, area),
+        show_interpolation: state.is_on(AnimationViewToggle::ShowInterpolation, area),
+        show_markers: state.is_on(AnimationViewToggle::ShowMarkers, area),
+        show_handles: state.is_on(AnimationViewToggle::ShowHandles, area),
+        only_selected_key_handles: state.is_on(AnimationViewToggle::OnlySelectedKeyframeHandles, area),
+        show_extrapolation: state.is_on(AnimationViewToggle::ShowExtrapolation, area),
+        show_strip_curves: state.is_on(AnimationViewToggle::ShowStripCurves, area),
+        show_cursor: defaults.flag(&shows_cursor_key(area), true),
+        only_selected_curve_keyframes: only_selected_curve_keyframes(defaults),
+        unselected_opacity: unselected_opacity(defaults) as f32,
+        auto_lock_axis: state.is_on(AnimationViewToggle::AutoLockAxis, area),
+        channels_shown: true,
+    }
+}
+
+pub fn ghost_lines_of(ghosts: &[GhostCurve]) -> Vec<GhostLine> {
+    let colour_of = |colour: &Vec<f64>| {
+        (colour.len() == 3).then(|| Rgba::new(colour[0] as f32, colour[1] as f32, colour[2] as f32, 1.0))
+    };
+
+    ghosts
+        .iter()
+        .map(|ghost| GhostLine {
+            sampled: FrameRange { first: ghost.frame_start as f32, last: ghost.frame_end as f32 },
+            samples: ghost.values.iter().map(|sample| *sample as f32).collect(),
+            colour: ghost.colour.as_ref().and_then(colour_of),
+        })
+        .collect()
+}
+
+pub fn diamonds_of(engine: &EngineSnapshot, rows: &[ChannelRow], index: usize) -> Vec<DiamondKey> {
+    let row = &rows[index];
+    let curves: Vec<_> =
+        curves_of_row(rows, index).iter().filter_map(|reference| listed_curve(engine.project(), reference)).collect();
+    if curves.is_empty() {
+        let mut diamonds: Vec<DiamondKey> = row
+            .key_frames
+            .iter()
+            .map(|frame| DiamondKey {
+                frame: *frame,
+                selected: row.selected_frames.contains(frame),
+                ..DiamondKey::default()
+            })
+            .collect();
+
+        diamonds.dedup_by(|later, kept| later.frame == kept.frame);
+
+        return diamonds;
+    }
+
+    let mut by_frame: BTreeMap<i64, (DiamondKey, bool, Option<f32>)> = BTreeMap::new();
+
+    for curve in &curves {
+        for (position, key) in curve.keys.iter().enumerate() {
+            let next = curve.keys.get(position + 1);
+            let holds = next.is_some_and(|next| holds_to(key, next));
+            let next_frame = next.map(|next| next.point[0]);
+            let slot = (f64::from(key.point[0]) * 1000.0).round() as i64;
+            let shown = DiamondKey {
+                frame: key.point[0],
+                selected: key.selected,
+                kind: KeyKind::of_name(&serde_name_of(&key.key_type)),
+                handle: KeyHandle::of_name(&serde_name_of(&key.right_handle)),
+                interpolation: KeyframeInterpolation::of_name(&serde_name_of(&key.interpolation)),
+                holds_to_next: false,
+            };
+
+            by_frame
+                .entry(slot)
+                .and_modify(|(kept, all_hold, kept_next)| {
+                    kept.selected |= shown.selected;
+                    if kept.kind != shown.kind {
+                        kept.kind = KeyKind::Keyframe;
+                    }
+                    if kept.handle != shown.handle {
+                        kept.handle = KeyHandle::AutoClamped;
+                    }
+                    if kept.interpolation != shown.interpolation {
+                        kept.interpolation = KeyframeInterpolation::Bezier;
+                    }
+
+                    *all_hold &= holds && *kept_next == next_frame;
+                })
+                .or_insert((shown, holds, next_frame));
+        }
+    }
+
+    let frames: Vec<f32> = by_frame.values().map(|(key, ..)| key.frame).collect();
+
+    by_frame
+        .into_values()
+        .enumerate()
+        .map(|(position, (mut key, all_hold, next_frame))| {
+            key.holds_to_next = all_hold && next_frame.is_some() && next_frame == frames.get(position + 1).copied();
+            key
+        })
+        .collect()
+}
+
+pub fn strips_of(engine: &EngineSnapshot, kind: &AnimationChannelKind) -> Vec<StripBox> {
+    let AnimationChannelKind::NlaTrack { owner, track } = kind else { return Vec::new() };
+    let Some(found) = engine.project().anim_data_of(*owner).and_then(|animation| animation.tracks.get(*track)) else {
+        return Vec::new();
+    };
+
+    found
+        .strips
+        .iter()
+        .map(|strip| StripBox {
+            name: strip.name.clone(),
+            start: strip.start,
+            end: strip.end,
+            selected: strip.selected,
+            active: strip.active,
+            muted: strip.muted,
+            look: StripLook::of_name(&serde_name_of(&strip.kind)),
+            influence: strip
+                .curves
+                .iter()
+                .find(|curve| curve.path == "influence")
+                .map(|curve| curve.keys.iter().map(|key| key.point).collect())
+                .unwrap_or_default(),
+        })
+        .collect()
+}
+
+pub fn channel_lines_of(
+    engine: &EngineSnapshot,
+    rows: &[ChannelRow],
+    shown: &[usize],
+    kind: AnimationEditorKind,
+) -> Vec<ChannelLine> {
+    shown
+        .iter()
+        .filter_map(|index| rows.get(*index).map(|row| (*index, row)))
+        .map(|(index, row)| {
+            let track = track_solo_facts(engine, &row.kind);
+
+            ChannelLine {
+                key: channel_key_at(index),
+                name: row.name.clone(),
+                kind: ChannelLineKind::of_name(row.kind.kind_name()),
+                depth: row.depth,
+                selected: row.selected,
+                expanded: row.expanded,
+                muted: row.muted,
+                locked: row.locked,
+                hidden: row.hidden,
+                solo: track.solo,
+                tweaked: track.tweaked,
+                owner_has_solo_track: track.owner_has_solo_track,
+                colour: row.colour.map(rgba_of),
+                group_colour: row.group_colour.map(rgba_of),
+                error: row.error.clone(),
+                keys: if kind.uses_values() { Vec::new() } else { diamonds_of(engine, rows, index) },
+                strips: strips_of(engine, &row.kind),
+                slider: if kind == AnimationEditorKind::DopeSheet { slider_of(engine, &row.kind) } else { None },
+                can_push_down: can_push_down(engine, &row.kind),
+            }
+        })
+        .collect()
+}
+
+pub fn curve_point_of(key: &Keyframe, shown: impl Fn(f32) -> f32) -> CurveKeyPoint {
+    CurveKeyPoint {
+        frame: key.point[0],
+        key_value: shown(key.point[1]),
+        left: [key.left[0], shown(key.left[1])],
+        right: [key.right[0], shown(key.right[1])],
+        selected: key.selected,
+        left_selected: key.left_selected,
+        right_selected: key.right_selected,
+        interpolation: KeyframeInterpolation::of_name(&serde_name_of(&key.interpolation)),
+        left_handle: KeyHandle::of_name(&serde_name_of(&key.left_handle)),
+        right_handle: KeyHandle::of_name(&serde_name_of(&key.right_handle)),
+    }
+}
+
+pub fn curve_lines_of(
+    engine: &EngineSnapshot,
+    filter: &ChannelFilter,
+    rows: &[ChannelRow],
+    request: SnapshotRequest,
+) -> Vec<CurveLine> {
+    let count = request.samples.clamp(2, 4096) as usize;
+    let sampled = request.frames;
+    let step = sampled.span() / (count - 1) as f32;
+
+    rows.iter()
+        .enumerate()
+        .filter_map(|(index, row)| {
+            let AnimationChannelKind::Curve { curve: reference } = &row.kind else { return None };
+
+            let found = listed_curve(engine.project(), reference)?;
+            let normalization = normalization_of(engine, filter, reference);
+            let shown = |raw: f32| normalization.shown(raw);
+
+            Some(CurveLine {
+                key: channel_key_at(index),
+                name: row.name.clone(),
+                colour: row.colour.map(rgba_of),
+                selected: row.selected,
+                locked: row.locked,
+                muted: row.muted,
+                hidden: row.hidden,
+                active: found.active,
+                points: found.keys.iter().map(|key| curve_point_of(key, shown)).collect(),
+                samples: (0..count)
+                    .map(|sample| shown(curve_value(found, sampled.first + step * sample as f32)))
+                    .collect(),
+                sampled,
+            })
+        })
+        .collect()
+}
+
+pub fn action_choice_of(engine: &EngineSnapshot, mode: AnimationEditorMode) -> Option<ActionChoice> {
+    let owner = MarkerTarget::action_owner(mode, active_part_animation(engine).as_ref())?;
+    let current = owner.current.map(ActionId);
+    let current_name =
+        current.and_then(|id| engine.project().action(id)).map_or_else(String::new, |action| action.name.clone());
+
+    Some(ActionChoice { current: current.map(action_identifier), current_name, options: action_options(engine) })
+}
+
+pub fn header_of(
+    engine: &EngineSnapshot,
+    kind: AnimationEditorKind,
+    area: &str,
+    settings: &AnimationAreaSettings,
+) -> HeaderFacts {
+    let other = other_editor_of(kind);
+    let mut menus = vec![HeaderMenu { title: "View".to_owned(), menu_id: other.view_menu().to_owned() }];
+
+    menus.extend(
+        other
+            .menus()
+            .into_iter()
+            .map(|(menu_id, title)| HeaderMenu { title: title.to_owned(), menu_id: menu_id.to_owned() }),
+    );
+
+    let keyframing = &engine.project().tool_settings().keyframing;
+    let snaps = if kind == AnimationEditorKind::Drivers { keyframing.snap_driver_keys } else { keyframing.snap_keys };
+    let proportional = if kind.uses_values() { keyframing.proportional_curves } else { keyframing.proportional_action };
+    let mode = serde_name_of(&settings.mode);
+    let pivot_options = [GraphPivot::BoundingBoxCenter, GraphPivot::Cursor, GraphPivot::IndividualOrigins]
+        .into_iter()
+        .map(|pivot| ChoiceOption {
+            identifier: serde_name_of(&pivot),
+            label: pivot.title().to_owned(),
+            icon: Some(pivot.icon().to_owned()),
+            tooltip: None,
+            arrives: None,
+        })
+        .collect();
+
+    HeaderFacts {
+        menus,
+        mode_options: dope_sheet_mode_options(),
+        only_selected: settings.only_selected,
+        show_hidden: settings.show_hidden,
+        only_errors: settings.only_errors,
+        search: settings.search.clone(),
+        show_missing_nla: settings.show_missing_nla,
+        only_slot_of_active: settings.only_slot_of_active,
+        normalize: settings.normalize,
+        auto_normalize: settings.auto_normalize,
+        shows_overlays: settings.shows_overlays,
+        snaps,
+        proportional,
+        has_ghosts: engine.view().animation_area.store.ghosts.contains_key(area),
+        pivot: serde_name_of(&settings.pivot),
+        pivot_options,
+        action: if kind == AnimationEditorKind::DopeSheet { action_choice_of(engine, settings.mode) } else { None },
+        mode,
+    }
+}
+
+pub fn animation_editors_snapshot(
+    engine: &EngineSnapshot,
+    kind: AnimationEditorKind,
+    area: &str,
+    request: SnapshotRequest,
+    preferences: Option<&AppWindowSnapshot>,
+) -> AnimationEditorsSnapshot {
+    let editor = animation_editor_of(kind);
+    let filter = engine.view().animation_area.filter(editor, area);
+    let settings = engine.view().animation_area.settings(area, editor);
+
+    let cache_display = cache_display_in(preferences);
+    let cache_strips =
+        if kind == AnimationEditorKind::DopeSheet { active_object_cache_strips(engine) } else { Vec::new() };
+    let rows = channel_rows(engine, &filter);
+    let marker_target = marker_target_of(engine, kind, area);
+    let header = header_of(engine, kind, area, &settings);
+    let sidebar = sidebar_of(engine, kind, &rows);
+    let display = display_of(engine, area);
+    let shown = shown_rows_of(&rows);
+    let channels = channel_lines_of(engine, &rows, &shown, kind);
+    let curves = if kind.uses_values() { curve_lines_of(engine, &filter, &rows, request) } else { Vec::new() };
+    let ghosts =
+        engine.view().animation_area.store.ghosts.get(area).map_or_else(Vec::new, |ghosts| ghost_lines_of(ghosts));
+    let key_slider =
+        engine.view().animation_area.key_sliders.get(area).filter(|session| session.slider.is_some()).map(|session| {
+            KeySliderFacts {
+                title: session.title.clone(),
+                factor: session.factor,
+                minimum: session.range_start,
+                maximum: session.range_end,
+            }
+        });
+    let project = engine.project();
+    let mut snapshot = AnimationEditorsSnapshot {
+        header,
+        display,
+        channels,
+        curves,
+        ghosts,
+        sidebar,
+        key_slider,
+        cursor_value: engine.view().animation_area.defaults.real(&cursor_value_key(area), 0.0) as f32,
+        cache_display,
+        cache_strips,
+        ..AnimationEditorsSnapshot::default()
+    };
+
+    if let Some(timing) = project.scenes().get(project.active_scene_index()).map(|scene| &scene.timing) {
+        let range = if timing.use_preview_range {
+            [timing.preview_start, timing.preview_end]
+        } else {
+            [timing.frame_start, timing.frame_end]
+        };
+
+        snapshot.current_frame = timing.frame();
+        [snapshot.frame_start, snapshot.frame_end] = range;
+        snapshot.frames_per_second = timing.frames_per_second();
+        snapshot.use_preview_range = timing.use_preview_range;
+        snapshot.markers_locked = timing.markers_locked;
+
+        let markers = match marker_target {
+            MarkerTarget::Scene => Some(&timing.markers),
+            MarkerTarget::Action(action) => project.action(ActionId(action)).map(|found| &found.markers),
+        };
+
+        snapshot.pose_markers = matches!(marker_target, MarkerTarget::Action(_));
+        snapshot.markers = markers
+            .into_iter()
+            .flatten()
+            .map(|marker| MarkerFlag { name: marker.name.clone(), frame: marker.frame, selected: marker.selected })
+            .collect();
+    }
+
+    snapshot
+}

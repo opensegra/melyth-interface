@@ -1,0 +1,7 @@
+widget	part	region	control	intent	component	reads	builder	state
+widget:scripting/4/text.header.editor_type	text	Footer Header Window	text.header.editor_type	"intent:Control/""text.header.editor_type"""	MenuButton		crates/interface/src/tree_builders/text_builder.rs	unmapped
+widget:scripting/4/text.new	text	Footer Header Window	text.new	"intent:Control/""text.new"""	Button		crates/interface/src/tree_builders/text_builder.rs	unmapped
+widget:scripting/4/text.open	text	Footer Header Window	text.open	"intent:Control/""text.open"""	Button		crates/interface/src/tree_builders/text_builder.rs	unmapped
+widget:scripting/4/text.show_line_numbers	text	Footer Header Window	text.show_line_numbers	"intent:Control/""text.show_line_numbers"""	Toggle		crates/interface/src/tree_builders/text_builder.rs	unmapped
+widget:scripting/4/text.show_syntax_highlight	text	Footer Header Window	text.show_syntax_highlight	"intent:Control/""text.show_syntax_highlight"""	Toggle		crates/interface/src/tree_builders/text_builder.rs	unmapped
+widget:scripting/4/text.show_word_wrap	text	Footer Header Window	text.show_word_wrap	"intent:Control/""text.show_word_wrap"""	Toggle		crates/interface/src/tree_builders/text_builder.rs	unmapped
