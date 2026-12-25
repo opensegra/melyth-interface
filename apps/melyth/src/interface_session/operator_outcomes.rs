@@ -51,6 +51,7 @@ impl InterfaceSession {
             .or_else(|| self.ran_clear_recent(operation))
             .or_else(|| self.ran_menu_search(operation))
             .or_else(|| self.ran_web_operator(operation))
+            .or_else(|| self.ran_context_setter(operation))
     }
 
     fn ran_web_operator(&mut self, operation: &PressedOperation) -> Option<bool> {
