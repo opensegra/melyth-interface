@@ -1,12 +1,9 @@
 use crate::panels::list_site::card_list_key;
 use crate::panels::properties_content::{ListContent, PhysicsCard, PropertiesContent};
 use crate::region::melyth_region_list_rows::ListRowRequest;
-use melyth_action_values::document::part::id::PartId;
 use melyth_actions::operator_ids::Action;
-use melyth_operators::physics_card_lists::{
-    PhysicsCardKind, PhysicsListRows, boid_rule_rows, canvas_surface_rows, instance_weight_rows, particle_target_rows,
-    particle_texture_slot_rows, point_cache_rows,
-};
+use crate::region::physics_card_kind::PhysicsCardKind;
+use melyth_engine_session::physics_facts::{PartPhysicsFacts, PhysicsListRows};
 use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_actions::actions_physics::dynamic_paint_action::DynamicPaintAction;
@@ -34,13 +31,13 @@ pub fn listed(rows: PhysicsListRows) -> ListContent {
     ListContent { rows: rows.rows, active, arrival: None }
 }
 
-pub fn add_physics_card_lists(engine: &EngineSnapshot, part: Option<PartId>, content: &mut PropertiesContent) {
+pub fn add_physics_card_lists(part: Option<&PartPhysicsFacts>, content: &mut PropertiesContent) {
     let Some(part) = part else { return };
 
     let mut added: Vec<(String, ListContent)> = Vec::new();
 
     for (card, found) in content.physics.iter().enumerate() {
-        for (list, rows) in card_lists_of(engine, part, found) {
+        for (list, rows) in card_lists_of(part, found) {
             added.push((card_list_key(Some(card), list), listed(rows)));
         }
     }
@@ -48,35 +45,35 @@ pub fn add_physics_card_lists(engine: &EngineSnapshot, part: Option<PartId>, con
     content.add_lists(added);
 }
 
-pub fn card_lists_of(
-    engine: &EngineSnapshot,
-    part: PartId,
-    card: &PhysicsCard,
-) -> Vec<(&'static str, PhysicsListRows)> {
+pub fn card_lists_of(part: &PartPhysicsFacts, card: &PhysicsCard) -> Vec<(&'static str, PhysicsListRows)> {
     let mut lists = Vec::new();
 
-    if let Some(kind) = PhysicsCardKind::of_card(&card.kind)
-        && let Some(caches) = point_cache_rows(engine, part, kind, card.cache_slot)
+    if let Some(kind) = PhysicsCardKind::of_card(&card.kind).map(PhysicsCardKind::point_cache_kind)
+        && let Some(caches) =
+            part.point_caches.iter().find(|caches| caches.kind == kind && caches.slot == card.cache_slot)
     {
-        lists.push((POINT_CACHES, caches));
+        lists.push((POINT_CACHES, caches.rows.clone()));
     }
 
     if card.kind == DYNAMIC_PAINT_CARD
-        && let Some(surfaces) = canvas_surface_rows(engine, part)
+        && let Some(surfaces) = &part.canvas_surfaces
     {
-        lists.push((CANVAS_SURFACES, surfaces));
+        lists.push((CANVAS_SURFACES, surfaces.clone()));
     }
 
     if card.kind != PARTICLES_CARD {
         return lists;
     }
 
-    let system = card.cache_slot;
+    let Some(system) = part.particle_system_lists.get(card.cache_slot as usize) else { return lists };
+    let system_lists = [
+        (TARGETS, &system.targets),
+        (BOID_RULES, &system.boid_rules),
+        (INSTANCE_WEIGHTS, &system.instance_weights),
+        (TEXTURE_SLOTS, &system.texture_slots),
+    ];
 
-    lists.extend(particle_target_rows(engine, part, system).map(|rows| (TARGETS, rows)));
-    lists.extend(boid_rule_rows(engine, part, system).map(|rows| (BOID_RULES, rows)));
-    lists.extend(instance_weight_rows(engine, part, system).map(|rows| (INSTANCE_WEIGHTS, rows)));
-    lists.extend(particle_texture_slot_rows(engine, part, system).map(|rows| (TEXTURE_SLOTS, rows)));
+    lists.extend(system_lists.into_iter().filter_map(|(list, rows)| Some((list, rows.clone()?))));
 
     lists
 }

@@ -1,13 +1,9 @@
-use melyth_operators::select_core::engine::engine_reads::EngineReads;
-use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use std::collections::HashMap;
 use std::sync::LazyLock;
 
 use crate::panels::properties_content::{PhysicsCard, PhysicsEnableButton, PropertiesContent};
-use melyth_action_values::document::part::id::PartId;
-use melyth_action_values::rigging::object::kind::ObjectKind;
+use melyth_engine_session::physics_facts::{PartPhysicsFacts, PhysicsFacts, PhysicsHolderKind};
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_operators::physics_card_lists::active_canvas_surface;
 
 use crate::region::path_key_quoting::quoted;
 
@@ -35,7 +31,6 @@ static MODIFIER_STRUCTS_BY_KIND: LazyLock<HashMap<&'static str, &'static str>> =
 const BUTTON_ORDER: [&str; 8] =
     ["FORCE_FIELD", "COLLISION", "CLOTH", "DYNAMIC_PAINT", "SOFT_BODY", "FLUID", "RIGID_BODY", "RIGID_BODY_CONSTRAINT"];
 
-const SOFT_BODY_KINDS: [&str; 5] = ["MESH", "LATTICE", "CURVE", "SURFACE", "FONT"];
 const EVERY_OBJECT_BUTTONS: [&str; 2] = ["FORCE_FIELD", "RIGID_BODY_CONSTRAINT"];
 
 struct PhysicsHolders {
@@ -47,11 +42,11 @@ struct PhysicsHolders {
     rigid_body: bool,
     rigid_body_constraint: bool,
     particle_systems: usize,
-    kind: &'static str,
+    kind: PhysicsHolderKind,
 }
 
-pub fn add_physics_content(engine: &EngineSnapshot, part: Option<PartId>, content: &mut PropertiesContent) {
-    if engine.project().active_scene().is_some_and(|scene| scene.rigid_body_world.is_some()) {
+pub fn add_physics_content(facts: &PhysicsFacts, content: &mut PropertiesContent) {
+    if facts.has_rigid_body_world {
         content.physics.push(PhysicsCard {
             kind: "RIGID_BODY_WORLD".to_owned(),
             tab: SCENE_TAB.to_owned(),
@@ -62,7 +57,7 @@ pub fn add_physics_content(engine: &EngineSnapshot, part: Option<PartId>, conten
         });
     }
 
-    let holders = physics_holders_of(engine, part);
+    let holders = facts.part.as_ref().map(physics_holders_of);
     let has_particle_system = holders.as_ref().is_some_and(|found| found.particle_systems > 0);
 
     content.local_values.extend([
@@ -76,16 +71,14 @@ pub fn add_physics_content(engine: &EngineSnapshot, part: Option<PartId>, conten
     content.physics_buttons = enable_buttons_of(&holders);
 }
 
-fn physics_holders_of(engine: &EngineSnapshot, part: Option<PartId>) -> Option<PhysicsHolders> {
-    let found = engine.project().parts().iter().find(|candidate| Some(candidate.id) == part)?;
+fn physics_holders_of(found: &PartPhysicsFacts) -> PhysicsHolders {
     let object = format!("objects[\"{}\"]", quoted(&found.name));
     let modifiers: Vec<(&'static str, usize, String)> = found
         .modifiers
         .iter()
         .enumerate()
         .filter_map(|(index, modifier)| {
-            let struct_name = modifier.settings.struct_name();
-            let kind = MODIFIER_KINDS_BY_STRUCT.get(struct_name).copied()?;
+            let kind = MODIFIER_KINDS_BY_STRUCT.get(modifier.struct_name.as_str()).copied()?;
 
             Some((kind, index, format!("{object}.modifiers[\"{}\"]", quoted(&modifier.name))))
         })
@@ -93,27 +86,16 @@ fn physics_holders_of(engine: &EngineSnapshot, part: Option<PartId>) -> Option<P
 
     let has_collision_modifier = modifiers.iter().any(|(kind, _, _)| *kind == "COLLISION");
 
-    Some(PhysicsHolders {
+    PhysicsHolders {
         object,
-        canvas_surface: active_canvas_surface(engine, found.id),
-        field: found.physics.field.is_some(),
-        collision: has_collision_modifier || found.physics.collision.is_some(),
+        canvas_surface: found.active_canvas_surface,
+        field: found.has_field,
+        collision: has_collision_modifier || found.has_collision,
         modifiers,
-        rigid_body: found.physics.rigid_body.is_some(),
-        rigid_body_constraint: found.physics.rigid_body_constraint.is_some(),
-        particle_systems: found.physics.particle_systems.len(),
-        kind: object_kind_name(&found.kind),
-    })
-}
-
-fn object_kind_name(kind: &ObjectKind) -> &'static str {
-    match kind {
-        ObjectKind::Mesh => "MESH",
-        ObjectKind::Curve { .. } => "CURVE",
-        ObjectKind::Surface { .. } => "SURFACE",
-        ObjectKind::Text { .. } => "FONT",
-        ObjectKind::Lattice { .. } => "LATTICE",
-        _ => "OTHER",
+        rigid_body: found.has_rigid_body,
+        rigid_body_constraint: found.has_rigid_body_constraint,
+        particle_systems: found.particle_systems.rows.len(),
+        kind: found.holder_kind,
     }
 }
 
@@ -202,15 +184,15 @@ fn enable_buttons_of(holders: &PhysicsHolders) -> Vec<PhysicsEnableButton> {
         .collect()
 }
 
-fn shows_button(object_kind: &str, button: &str) -> bool {
+fn shows_button(object_kind: PhysicsHolderKind, button: &str) -> bool {
     if EVERY_OBJECT_BUTTONS.contains(&button) {
         return true;
     }
     if button == "SOFT_BODY" {
-        return SOFT_BODY_KINDS.contains(&object_kind);
+        return object_kind != PhysicsHolderKind::Other;
     }
 
-    object_kind == "MESH"
+    object_kind == PhysicsHolderKind::Mesh
 }
 
 fn holder_path_of(holders: &PhysicsHolders, button: &str) -> Option<String> {

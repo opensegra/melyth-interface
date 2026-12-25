@@ -29,9 +29,8 @@ use melyth_interface::region::melyth_region_physics_lists::POINT_CACHES;
 use melyth_interface::region::melyth_region_physics_lists::TARGETS;
 use melyth_interface::region::melyth_region_physics_lists::physics_card_row_request;
 use melyth_operators::action_context::ActionContext;
-use melyth_operators::physics_card_lists::boid_rule_rows;
-use melyth_operators::physics_card_lists::canvas_surface_rows;
-use melyth_operators::physics_card_lists::instance_weight_rows;
+use melyth_engine_session::physics_facts::{PartPhysicsFacts, ParticleSystemLists};
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_core::Engine;
 
 use melyth_hosting::interface_region_content::melyth_region_properties::melyth_region_content::properties_content_of;
@@ -194,6 +193,18 @@ fn cube_with_one_particle_system() -> (Engine, PartId) {
     (engine, cube)
 }
 
+fn physics_of(engine: &mut Engine, part: PartId) -> PartPhysicsFacts {
+    let facts = engine.published_snapshot().physics_facts(Some(part));
+
+    facts.part.unwrap_or_else(|| panic!("the part is in the snapshot"))
+}
+
+fn first_system_of(engine: &mut Engine, part: PartId) -> ParticleSystemLists {
+    let mut systems = physics_of(engine, part).particle_system_lists;
+
+    systems.remove(0)
+}
+
 fn card_of_kind(content: &PropertiesContent, kind: &str) -> usize {
     let drawn: Vec<&String> = content.physics.iter().map(|card| &card.kind).collect();
 
@@ -212,11 +223,11 @@ fn picking_a_boid_rule_row_moves_the_active_states_own_rule_index() {
     let card = card_of_kind(&content, PARTICLES_CARD);
 
     assert_eq!(content.list(&card_list_key(Some(card), BOID_RULES)).map(|list| list.rows.len()), Some(3));
-    assert_eq!(boid_rule_rows(&engine, cube, 0).map(|rows| rows.active), Some(2), "the rule just added is active");
+    assert_eq!(first_system_of(&mut engine, cube).boid_rules.map(|rows| rows.active), Some(2), "the rule just added is active");
 
     pick_row(&mut engine, &content, &ListRowOperator { list: card_list_key(Some(card), BOID_RULES), index: 0 });
 
-    assert_eq!(boid_rule_rows(&engine, cube, 0).map(|rows| rows.active), Some(0));
+    assert_eq!(first_system_of(&mut engine, cube).boid_rules.map(|rows| rows.active), Some(0));
 }
 
 #[test]
@@ -234,11 +245,11 @@ fn picking_an_instance_weight_row_moves_that_cards_own_active_weight() {
     let card = card_of_kind(&content, PARTICLES_CARD);
 
     assert_eq!(content.list(&card_list_key(Some(card), INSTANCE_WEIGHTS)).map(|list| list.rows.len()), Some(2));
-    assert_eq!(instance_weight_rows(&engine, cube, 0).map(|rows| rows.active), Some(0));
+    assert_eq!(first_system_of(&mut engine, cube).instance_weights.map(|rows| rows.active), Some(0));
 
     pick_row(&mut engine, &content, &ListRowOperator { list: card_list_key(Some(card), INSTANCE_WEIGHTS), index: 1 });
 
-    assert_eq!(instance_weight_rows(&engine, cube, 0).map(|rows| rows.active), Some(1));
+    assert_eq!(first_system_of(&mut engine, cube).instance_weights.map(|rows| rows.active), Some(1));
 }
 
 #[test]
@@ -269,10 +280,10 @@ fn picking_a_canvas_surface_row_moves_the_canvass_active_surface() {
     let card = card_of_kind(&content, DYNAMIC_PAINT_CARD);
 
     assert_eq!(content.list(&card_list_key(Some(card), CANVAS_SURFACES)).map(|list| list.rows.len()), Some(2));
-    assert_eq!(canvas_surface_rows(&engine, cube).map(|rows| rows.active), Some(1));
+    assert_eq!(physics_of(&mut engine, cube).canvas_surfaces.map(|rows| rows.active), Some(1));
 
     pick_row(&mut engine, &content, &ListRowOperator { list: card_list_key(Some(card), CANVAS_SURFACES), index: 0 });
 
-    assert_eq!(canvas_surface_rows(&engine, cube).map(|rows| rows.active), Some(0));
+    assert_eq!(physics_of(&mut engine, cube).canvas_surfaces.map(|rows| rows.active), Some(0));
     assert_eq!(content.physics[card].cache_slot, 1, "the card drew the surface that was active");
 }
