@@ -70,7 +70,6 @@ pub mod tool_header_layout;
 mod tool_settings_items;
 mod tool_settings_strip;
 pub mod tool_slots;
-pub mod view_collections;
 mod view_guides_layout;
 mod view_labels_layout;
 mod view_overlay_layout;
