@@ -114,6 +114,7 @@ mod batch_rename;
 mod child_window_store;
 mod child_windows;
 mod clear_recent;
+mod clip_view;
 mod context_setters;
 mod eyedropper;
 mod file_select;

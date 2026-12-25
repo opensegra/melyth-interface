@@ -207,6 +207,7 @@ pub struct ClipCanvas {
     pub picture: Option<PictureId>,
     pub width_pixels: u32,
     pub height_pixels: u32,
+    pub display_aspect: Option<[f32; 2]>,
     pub tracks: Vec<ClipTrack>,
     pub plane_tracks: Vec<ClipPlaneTrack>,
     pub cursor: Option<[f32; 2]>,

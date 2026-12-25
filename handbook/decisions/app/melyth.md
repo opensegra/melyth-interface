@@ -12563,3 +12563,15 @@ seconds or neighbouring keys around it are not read yet.
 2026-12-25. Only the keys reached `SequencerViewNavigation`; the View menu rows named the same operators and stopped at the
 session. Both now read as one navigation, and a zoom row takes its ratio from the row. Frame Scene Range joined the list
 with the margin the animation editors use.
+
+## D-22419 · The Clip editor places its picture with a zoom and a centre
+**Where:** crates/interface/src/media_editors/clip_view_navigation.rs, crates/interface/src/media_editors/media_editor_region/clip_view.rs, apps/melyth/src/interface_session/clip_view.rs
+
+2026-12-25. The clip was always drawn at nine tenths of the editor. Its region now holds a zoom and a centre and reuses the
+Image editor's transform, so the picture, its markers and their hover areas move together. Menu rows and keys read as one
+entry of `ClipViewNavigation`; the view belongs to the interface, so no engine action runs. The picture opens as Frame All
+places it, and takes the clip's display aspect.
+
+A zoom outside 0.1 to 4 is refused when it would hide the picture or show less than one pixel. Frame Selected bounds the
+selected tracks' markers. In mask mode it does nothing yet, because the canvas holds no mask points. Lock to Selection does
+not move the view yet. A mouse wheel pans as it does in the Image editor, since the event does not say which device sent it.

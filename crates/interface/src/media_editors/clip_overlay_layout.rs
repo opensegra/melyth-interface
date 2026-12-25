@@ -1,7 +1,7 @@
 use crate::hit_path::hit_list::{HitAction, HitTarget, WidgetKind};
 use crate::layout::widget_identity::widget_id_of;
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::media_editors::clip_canvas_snapshot::{
     ClipCanvas, ClipMarker, ClipPathPoint, ClipPlaneTrack, ClipTrack, plane_track_control, track_control,
@@ -206,7 +206,33 @@ fn paint_track_path(painter: &mut MediaPainter<'_>, picture: PointRect, canvas: 
     paint_path_segment(painter, picture, &track.path[split..], (path_after(), path_keyframe_after()));
 }
 
-fn paint_plane_track(painter: &mut MediaPainter<'_>, picture: PointRect, plane_track: &ClipPlaneTrack) {
+fn push_name_target(
+    painter: &mut MediaPainter<'_>,
+    canvas: PointRect,
+    rect: PointRect,
+    control_id: String,
+    name: &str,
+) {
+    let Some(rect) = rect.clipped_to(canvas) else { return };
+
+    painter.push_hit(HitTarget {
+        rect,
+        widget: widget_id_of(&control_id),
+        kind: WidgetKind::Button,
+        control_id,
+        tooltip: Some(name.to_owned()),
+        action: HitAction::ShowTooltip,
+        enabled: true,
+        ..HitTarget::default()
+    });
+}
+
+fn paint_plane_track(
+    painter: &mut MediaPainter<'_>,
+    canvas: PointRect,
+    picture: PointRect,
+    plane_track: &ClipPlaneTrack,
+) {
     let corners = [
         point_in(picture, plane_track.corners[0]),
         point_in(picture, plane_track.corners[1]),
@@ -221,22 +247,14 @@ fn paint_plane_track(painter: &mut MediaPainter<'_>, picture: PointRect, plane_t
 
     push_quad_outline(painter, corners, PATH_LINE_WIDTH_POINTS, colour);
 
-    let control_id = plane_track_control(&plane_track.name);
     let lowest_x = corners.iter().fold(f32::MAX, |bound, corner| bound.min(corner.x));
     let lowest_y = corners.iter().fold(f32::MAX, |bound, corner| bound.min(corner.y));
     let highest_x = corners.iter().fold(f32::MIN, |bound, corner| bound.max(corner.x));
     let highest_y = corners.iter().fold(f32::MIN, |bound, corner| bound.max(corner.y));
 
-    painter.push_hit(HitTarget {
-        rect: PointRect::new(lowest_x, lowest_y, highest_x - lowest_x, highest_y - lowest_y),
-        widget: widget_id_of(&control_id),
-        kind: WidgetKind::Button,
-        control_id,
-        tooltip: Some(plane_track.name.clone()),
-        action: HitAction::ShowTooltip,
-        enabled: true,
-        ..HitTarget::default()
-    });
+    let covered = PointRect::new(lowest_x, lowest_y, highest_x - lowest_x, highest_y - lowest_y);
+
+    push_name_target(painter, canvas, covered, plane_track_control(&plane_track.name), &plane_track.name);
 }
 
 fn paint_cursor(painter: &mut MediaPainter<'_>, picture: PointRect, canvas: &ClipCanvas) {
@@ -277,9 +295,9 @@ fn paint_marker_name(painter: &mut MediaPainter<'_>, picture: PointRect, canvas:
     );
 }
 
-pub fn lay_out_clip_overlays(painter: &mut MediaPainter<'_>, picture: PointRect, canvas: &ClipCanvas) {
+pub fn lay_out_clip_overlays(painter: &mut MediaPainter<'_>, area: PointRect, picture: PointRect, canvas: &ClipCanvas) {
     for plane_track in &canvas.plane_tracks {
-        paint_plane_track(painter, picture, plane_track);
+        paint_plane_track(painter, area, picture, plane_track);
     }
 
     for track in &canvas.tracks {
@@ -293,21 +311,13 @@ pub fn lay_out_clip_overlays(painter: &mut MediaPainter<'_>, picture: PointRect,
 
         let Some(marker) = &track.marker else { continue };
 
-        let control_id = track_control(&track.name);
         let centre = point_in(picture, marker.offset_position);
         let reach = POSITION_DASH_OUTER_POINTS;
         let side = 2.0 * reach;
 
-        painter.push_hit(HitTarget {
-            rect: PointRect::new(centre.x - reach, centre.y - reach, side, side),
-            widget: widget_id_of(&control_id),
-            kind: WidgetKind::Button,
-            control_id,
-            tooltip: Some(track.name.clone()),
-            action: HitAction::ShowTooltip,
-            enabled: true,
-            ..HitTarget::default()
-        });
+        let covered = PointRect::new(centre.x - reach, centre.y - reach, side, side);
+
+        push_name_target(painter, area, covered, track_control(&track.name), &track.name);
     }
 
     paint_cursor(painter, picture, canvas);

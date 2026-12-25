@@ -1554,3 +1554,33 @@ drawn_by = "crates/interface/src/media_editors/sequencer_preview_view.rs"
 operator = "sequencer.view_selected"
 control = "SEQUENCER_VIEW_SELECTED"
 drawn_by = "crates/interface/src/media_editors/sequencer_preview_view.rs"
+
+[[control]]
+operator = "clip.view_all"
+control = "CLIP_VIEW_ALL"
+drawn_by = "crates/interface/src/media_editors/clip_view_navigation.rs"
+
+[[control]]
+operator = "clip.view_center_cursor"
+control = "CLIP_VIEW_CENTER_CURSOR"
+drawn_by = "crates/interface/src/media_editors/clip_view_navigation.rs"
+
+[[control]]
+operator = "clip.view_selected"
+control = "CLIP_VIEW_SELECTED"
+drawn_by = "crates/interface/src/media_editors/clip_view_navigation.rs"
+
+[[control]]
+operator = "clip.view_zoom_in"
+control = "CLIP_VIEW_ZOOM_IN"
+drawn_by = "crates/interface/src/media_editors/clip_view_navigation.rs"
+
+[[control]]
+operator = "clip.view_zoom_out"
+control = "CLIP_VIEW_ZOOM_OUT"
+drawn_by = "crates/interface/src/media_editors/clip_view_navigation.rs"
+
+[[control]]
+operator = "clip.view_zoom_ratio"
+control = "CLIP_VIEW_ZOOM_RATIO"
+drawn_by = "crates/interface/src/media_editors/clip_view_navigation.rs"
