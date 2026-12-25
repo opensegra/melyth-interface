@@ -50,7 +50,7 @@ node	body	0	when		active	ConstraintTargetBone.target && ConstraintTargetBone.sub
 node	body	1	when		property	property.weight	ConstraintTargetBone.weight	Weight	number	0.000	
 panel	constraint.CAMERA_SOLVER	OBJECT_PT_bCameraSolverConstraint			0	0		
 node	header	0			operator	template.constraint_header	Constraint Header		
-node	body	0			property	property.use_active_clip	CameraSolverConstraint.use_active_clip	Active Clip	toggle	1	#158
+node	body	0			property	property.use_active_clip	CameraSolverConstraint.use_active_clip	Active Clip	toggle	1	
 node	body	0			operator	clip.constraint_to_fcurve	Constraint to F-Curve		#159
 node	body	0			separator
 node	body	0			property	property.influence	Constraint.influence	Influence	number	1.000	#158
@@ -215,12 +215,12 @@ node	body	0	when FollowPathConstraint.target && Object.type == "MESH" || FollowP
 node	body	0	when FollowPathConstraint.use_fixed_location		property	property.offset_factor	FollowPathConstraint.offset_factor	Offset Factor	number	0.000	
 panel	constraint.FOLLOW_TRACK	OBJECT_PT_bFollowTrackConstraint			0	0		
 node	header	0			operator	template.constraint_header	Constraint Header		
-node	body	0			property	property.use_active_clip	FollowTrackConstraint.use_active_clip	Active Clip	toggle	1	#158
-node	body	0			property	property.use_3d_position	FollowTrackConstraint.use_3d_position	3D Position	toggle	0	#158
-node	body	0			property	property.use_undistorted_position	FollowTrackConstraint.use_undistorted_position	Undistort	toggle	0	#158
-node	body	0			property	property.frame_method	FollowTrackConstraint.frame_method	Frame Method	choice	Stretch	#158
-node	body	0			property	property.camera	FollowTrackConstraint.camera	Camera	reference	None	#158
-node	body	0			property	property.depth_object	FollowTrackConstraint.depth_object	Depth Object	reference	None	#158
+node	body	0			property	property.use_active_clip	FollowTrackConstraint.use_active_clip	Active Clip	toggle	1	
+node	body	0			property	property.use_3d_position	FollowTrackConstraint.use_3d_position	3D Position	toggle	0	
+node	body	0			property	property.use_undistorted_position	FollowTrackConstraint.use_undistorted_position	Undistort	toggle	0	
+node	body	0			property	property.frame_method	FollowTrackConstraint.frame_method	Frame Method	choice	Stretch	
+node	body	0			property	property.camera	FollowTrackConstraint.camera	Camera	reference	None	
+node	body	0			property	property.depth_object	FollowTrackConstraint.depth_object	Depth Object	reference	None	
 node	body	0			operator	clip.constraint_to_fcurve	Constraint to F-Curve		#159
 node	body	0			separator
 node	body	0			property	property.influence	Constraint.influence	Influence	number	1.000	#158
@@ -361,8 +361,8 @@ node	body	0	when Constraint.target_space == "CUSTOM" && Constraint.space_object 
 node	body	0	when Constraint.target_space == "CUSTOM" && Constraint.space_object && Object.type == "MESH" || Constraint.target_space == "CUSTOM" && Constraint.space_object && Object.type == "LATTICE" || Constraint.owner_space == "CUSTOM" && Constraint.space_object && Object.type == "MESH" || Constraint.owner_space == "CUSTOM" && Constraint.space_object && Object.type == "LATTICE"		property	property.space_subtarget	Constraint.space_subtarget	Vertex Group	search		
 panel	constraint.OBJECT_SOLVER	OBJECT_PT_bObjectSolverConstraint			0	0		
 node	header	0			operator	template.constraint_header	Constraint Header		
-node	body	0			property	property.use_active_clip	ObjectSolverConstraint.use_active_clip	Active Clip	toggle	1	#158
-node	body	0			property	property.camera	ObjectSolverConstraint.camera	Camera	reference	None	#158
+node	body	0			property	property.use_active_clip	ObjectSolverConstraint.use_active_clip	Active Clip	toggle	1	
+node	body	0			property	property.camera	ObjectSolverConstraint.camera	Camera	reference	None	
 node	body	0			operator	constraint.objectsolver_set_inverse	Set Inverse		
 node	body	0			operator	constraint.objectsolver_clear_inverse	Clear Inverse		
 node	body	0			operator	clip.constraint_to_fcurve	Constraint to F-Curve		#159

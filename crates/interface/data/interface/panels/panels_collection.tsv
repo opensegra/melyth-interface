@@ -23,10 +23,22 @@ node	body	2			operator	collection.exporter_move.down	Move Exporter	TRIA_DOWN
 node	body	0			enabled	properties_editor.collection_has_exporters
 node	body	1			operator	collection.export_all	Export All	EXPORT	
 panel	collection	COLLECTION_PT_lineart_collection	Line Art		0	0	when properties_editor.shows_a_collection	
-node	body	0			property	property.lineart_usage	Collection.lineart_usage	Usage	choice	Include	#158
-node	body	0			property	property.lineart_use_intersection_mask	Collection.lineart_use_intersection_mask	Collection Mask	toggle	0	#158
-node	body	0			property	property.lineart_intersection_mask	Collection.lineart_intersection_mask	 	toggle	0	#158
-node	body	0			property	property.use_lineart_intersection_priority	Collection.use_lineart_intersection_priority	Intersection Priority	toggle	0	#158
-node	body	0			property	property.lineart_intersection_priority	Collection.lineart_intersection_priority	Intersection Priority	number	0	#158
+node	body	0			property	property.lineart_usage	Collection.lineart_usage	Usage	choice	Include	
+node	body	0			property	property.lineart_use_intersection_mask	Collection.lineart_use_intersection_mask	Collection Mask	toggle	0	
+node	body	0			active	Collection.lineart_use_intersection_mask
+node	body	1			column	1	Masks
+node	body	2			row	1
+node	body	3			property	property.lineart_intersection_mask	Collection.lineart_intersection_mask[0]	 	toggle	0	
+node	body	3			property	property.lineart_intersection_mask	Collection.lineart_intersection_mask[1]	 	toggle	0	
+node	body	3			property	property.lineart_intersection_mask	Collection.lineart_intersection_mask[2]	 	toggle	0	
+node	body	3			property	property.lineart_intersection_mask	Collection.lineart_intersection_mask[3]	 	toggle	0	
+node	body	2			row	1
+node	body	3			property	property.lineart_intersection_mask	Collection.lineart_intersection_mask[4]	 	toggle	0	
+node	body	3			property	property.lineart_intersection_mask	Collection.lineart_intersection_mask[5]	 	toggle	0	
+node	body	3			property	property.lineart_intersection_mask	Collection.lineart_intersection_mask[6]	 	toggle	0	
+node	body	3			property	property.lineart_intersection_mask	Collection.lineart_intersection_mask[7]	 	toggle	0	
+node	body	0			property	property.use_lineart_intersection_priority	Collection.use_lineart_intersection_priority	Intersection Priority	toggle	0	
+node	body	0			active	Collection.use_lineart_intersection_priority
+node	body	1			property	property.lineart_intersection_priority	Collection.lineart_intersection_priority	Intersection Priority	number	0	
 panel	collection	COLLECTION_PT_collection_custom_props	Custom Properties		1	0	when properties_editor.shows_a_collection	
 node	body	0			operator	wm.properties_add.collection	New		

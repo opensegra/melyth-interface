@@ -201,6 +201,7 @@ pub fn add_part_content(part: &ObjectFacts, content: &mut PropertiesContent, own
     owner_roots.extend([
         ("Object", object.clone()),
         ("ObjectDisplay", format!("{object}.display")),
+        ("ObjectLineArt", format!("{object}.lineart")),
         ("CyclesObjectSettings", format!("{object}.cycles")),
         ("Pose", format!("{object}.pose")),
         ("Itasc", format!("{object}.pose.ik_param")),

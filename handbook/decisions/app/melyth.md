@@ -12999,3 +12999,17 @@ Not here: renaming an exporter in its row, saving whether its panel is open, cho
 #3117), and one undo step for a whole drag of a number, for which the engine's action has no gesture.
 
 **Proved by** the unit tests of `collection_exporter_content.rs` and `file_format_settings.rs`: written, not yet run.
+
+## D-22447 · Rows marked as waiting are enabled once the engine reads and writes them
+**Where:** crates/interface/data/interface/panels/panels_*.tsv, crates/interface/src/panels/content_panels.rs, crates/interface/src/region/melyth_region_content.rs
+
+2026-12-25. The issue number on a disabled row is written by hand, and stayed after the engine had the setting. Each marked row was compared
+with the engine's property reads and writes. 44 rows are now enabled: Line Art of collections, materials and objects, the world sun's shadow, a
+volume's viewport display and slicing, the motion tracking constraints, and the blend mode of a brush texture.
+
+The Line Art masks are eight switches, one for each element, as the reference draws them. A row may now name one element of a property:
+`rooted_row_path` refused every path with a bracket, which was meant only for paths that already name their data-block.
+
+The object's Line Art rows named the material's type, so they could never be read; they name the object's own now.
+
+**Proved by** the unit test `an_element_row_reads_one_element_of_its_owner`: written, not yet run.

@@ -879,12 +879,12 @@ node	body	0	when Volume.filepath && Volume.is_sequence		property	property.sequen
 panel	data.volume	DATA_PT_volume_viewport_display	Viewport Display		0	0	8000000200000000000000	
 node	body	0			property	property.wireframe_type	VolumeDisplay.wireframe_type	Wireframe	choice	Boxes	
 node	body	0			property	property.wireframe_detail	VolumeDisplay.wireframe_detail	Detail	choice	Coarse	
-node	body	0			property	property.density	VolumeDisplay.density	Density	number	1.000	#1787
-node	body	0			property	property.interpolation_method	VolumeDisplay.interpolation_method	Interpolation	choice	Linear	#1787
+node	body	0			property	property.density	VolumeDisplay.density	Density	number	1.000	
+node	body	0			property	property.interpolation_method	VolumeDisplay.interpolation_method	Interpolation	choice	Linear	
 panel	data.volume	DATA_PT_volume_viewport_display_slicing		DATA_PT_volume_viewport_display	0	0	1fff800008000000200000000000000	
-node	header	0			property	property.use_slice	VolumeDisplay.use_slice	Slice	toggle	0	#1787
-node	body	0			property	property.slice_axis	VolumeDisplay.slice_axis	Axis	choice	Auto	#1787
-node	body	0			property	property.slice_depth	VolumeDisplay.slice_depth	Position	number	0.500	#1787
+node	header	0			property	property.use_slice	VolumeDisplay.use_slice	Slice	toggle	0	
+node	body	0			property	property.slice_axis	VolumeDisplay.slice_axis	Axis	choice	Auto	
+node	body	0			property	property.slice_depth	VolumeDisplay.slice_depth	Position	number	0.500	
 panel	data.volume	DATA_PT_volume_render	Render		0	0	8000000200000000000000	
 node	body	0			property	property.space	VolumeRender.space	Space	choice	Object	
 node	body	0	when render.engine == "CYCLES"		property	property.step_size	VolumeRender.step_size	Step Size	number	0.000	

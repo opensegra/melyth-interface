@@ -155,11 +155,13 @@ node	body	0	3fffffffffffffffffffffffdffffffff		property	property.display_type	Ob
 node	body	0	3fffffffff8ffffc0e3ffff01ffffffff		property	property.show_bounds	Object.show_bounds	Bounds	toggle	0	
 node	body	0	3fffffffff8ffffc0e3ffff01ffffffff		property	property.display_bounds_type	Object.display_bounds_type	Display Bounds Type	choice	Box	
 panel	object	OBJECT_PT_lineart	Line Art		1	0	3fffffc0000781f0001e07c01ffffffff	
-node	body	0			property	property.usage	ObjectLineArt.usage	Usage	choice	Inherit	#158
-node	body	0			property	property.use_crease_override	ObjectLineArt.use_crease_override	Override Crease	toggle	0	#158
-node	body	0			property	property.crease_threshold	ObjectLineArt.crease_threshold	Crease	number	0°	#158
-node	body	0			property	property.use_intersection_priority_override	MaterialLineArt.use_intersection_priority_override	Intersection Priority	toggle	0	#158
-node	body	0			property	property.intersection_priority	MaterialLineArt.intersection_priority	Intersection Priority	number	0	#158
+node	body	0			property	property.usage	ObjectLineArt.usage	Usage	choice	Inherit	
+node	body	0			property	property.use_crease_override	ObjectLineArt.use_crease_override	Override Crease	toggle	0	
+node	body	0			active	ObjectLineArt.use_crease_override
+node	body	1			property	property.crease_threshold	ObjectLineArt.crease_threshold	Crease	number	0°	
+node	body	0			property	property.use_intersection_priority_override	ObjectLineArt.use_intersection_priority_override	Intersection Priority	toggle	0	
+node	body	0			active	ObjectLineArt.use_intersection_priority_override
+node	body	1			property	property.intersection_priority	ObjectLineArt.intersection_priority	Intersection Priority	number	0	
 panel	object	OBJECT_PT_animation	Animation		1	0	3fffffffffffffffffffffffdffffffff	
 node	body	0			operator	template.action	Action		#642
 panel	object	OBJECT_PT_custom_props	Custom Properties		1	0		
