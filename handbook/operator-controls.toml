@@ -1534,3 +1534,23 @@ drawn_by = "crates/interface/src/animation_editors/view_framing.rs"
 operator = "anim.channels_view_selected"
 control = "ANIM_CHANNELS_VIEW_SELECTED"
 drawn_by = "crates/interface/src/animation_editors/view_framing.rs"
+
+[[control]]
+operator = "sequencer.view_all"
+control = "SEQUENCER_VIEW_ALL"
+drawn_by = "crates/interface/src/media_editors/sequencer_preview_view.rs"
+
+[[control]]
+operator = "sequencer.view_all_preview"
+control = "SEQUENCER_VIEW_ALL_PREVIEW"
+drawn_by = "crates/interface/src/media_editors/sequencer_preview_view.rs"
+
+[[control]]
+operator = "sequencer.view_frame"
+control = "SEQUENCER_VIEW_FRAME"
+drawn_by = "crates/interface/src/media_editors/sequencer_preview_view.rs"
+
+[[control]]
+operator = "sequencer.view_selected"
+control = "SEQUENCER_VIEW_SELECTED"
+drawn_by = "crates/interface/src/media_editors/sequencer_preview_view.rs"

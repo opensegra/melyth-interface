@@ -1,4 +1,6 @@
+use crate::hit_path::pressed_operation::PressedOperation;
 use melyth_action_values::operator_connection::OperatorId;
+use melyth_action_values::operator_connection::choice_words::ChoiceWord;
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::media_editors::sequencer_preview_snapshot::{PreviewDisplayShown, SequencerPreview};
@@ -159,6 +161,7 @@ pub const VIEW_ALL: &str = OperatorId::SEQUENCER_VIEW_ALL.idname();
 pub const VIEW_ALL_PREVIEW: &str = OperatorId::SEQUENCER_VIEW_ALL_PREVIEW.idname();
 pub const VIEW_FRAME: &str = OperatorId::SEQUENCER_VIEW_FRAME.idname();
 pub const VIEW_SELECTED: &str = OperatorId::SEQUENCER_VIEW_SELECTED.idname();
+pub const SCENE_RANGE: &str = OperatorId::ANIM_SCENE_RANGE_FRAME.idname();
 pub const VIEW_ZOOM_RATIO_PREFIX: &str = "sequencer.view_zoom_ratio:";
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -167,6 +170,7 @@ pub enum SequencerViewNavigation {
     FitPreviewInWindow,
     GoToCurrentFrame,
     FrameSelected,
+    FrameSceneRange,
     ZoomRatio { ratio: f32 },
 }
 
@@ -177,7 +181,21 @@ impl SequencerViewNavigation {
             Self::FitPreviewInWindow => VIEW_ALL_PREVIEW.to_owned(),
             Self::GoToCurrentFrame => VIEW_FRAME.to_owned(),
             Self::FrameSelected => VIEW_SELECTED.to_owned(),
+            Self::FrameSceneRange => SCENE_RANGE.to_owned(),
             Self::ZoomRatio { ratio } => format!("{VIEW_ZOOM_RATIO_PREFIX}{ratio}"),
+        }
+    }
+
+    pub fn of_operation(operation: &PressedOperation) -> Option<Self> {
+        match operation {
+            PressedOperation::SequencerView(navigation) => Some(*navigation),
+            PressedOperation::Operator { operator: OperatorId::SEQUENCER_VIEW_ZOOM_RATIO, choice } => {
+                let ratio = choice.number_of(ChoiceWord::Ratio).unwrap_or(1.0);
+
+                Some(Self::ZoomRatio { ratio: ratio as f32 })
+            }
+            PressedOperation::Operator { operator, .. } => Self::parse(operator.idname()),
+            _ => None,
         }
     }
 
@@ -187,6 +205,7 @@ impl SequencerViewNavigation {
             VIEW_ALL_PREVIEW => Some(Self::FitPreviewInWindow),
             VIEW_FRAME => Some(Self::GoToCurrentFrame),
             VIEW_SELECTED => Some(Self::FrameSelected),
+            SCENE_RANGE => Some(Self::FrameSceneRange),
             _ => {
                 let operator = words_after(operator_id, &["sequencer"], '.')?;
                 let ratio = words_after(operator, &["view_zoom_ratio"], ':')?;
