@@ -17,6 +17,7 @@ use melyth_hosting::interface_region_content::unified_paint_owner::paint_owner_r
 use melyth_interface::panels::panel_row::PanelRow;
 use melyth_interface::viewport_chrome::chrome_mode::ChromeMode;
 use melyth_interface::viewport_chrome::melyth_viewport_tool_header_glue::DIRECTION_IDENTIFIER;
+use melyth_interface::viewport_chrome::paint_context_panels::paint_context_panel_of;
 
 const PAINT: &str = "scene.tool_settings.sculpt";
 const UNIFIED: &str = "scene.tool_settings.sculpt.unified_paint_settings";
@@ -59,11 +60,15 @@ fn property_paths(nodes: &[PanelRow], paths: &mut Vec<String>) {
 }
 
 fn brush_settings_paths(engine: &EngineSnapshot) -> Vec<String> {
+    paths_of_panel(engine, "tool", BRUSH_SETTINGS)
+}
+
+fn paths_of_panel(engine: &EngineSnapshot, tab: &str, panel_id: &str) -> Vec<String> {
     let part = engine.project().active_part();
     let content = properties_content_of(engine, part, None);
     let mut paths = Vec::new();
 
-    for panel in panels_with_content("tool", &content).iter().filter(|panel| panel.id == BRUSH_SETTINGS) {
+    for panel in panels_with_content(tab, &content).iter().filter(|panel| panel.id == panel_id) {
         property_paths(&panel.body, &mut paths);
     }
 
@@ -130,4 +135,16 @@ fn the_sculpt_brush_header_reads_size_strength_their_pressure_and_the_direction_
         ]
     );
     assert_eq!(rows.iter().filter(|(row, _)| row.icon.is_some()).count(), 2, "two pressure toggles");
+}
+
+#[test]
+fn the_sculpt_context_panel_reads_the_same_owners_as_the_brush_settings() {
+    let mut engine = sculpting_cube();
+    let shown = paint_context_panel_of(PaintMode::Sculpt);
+    let paths = paths_of_panel(&engine.published_snapshot(), shown.tab, shown.popup.panel_id);
+
+    assert_owned_by(&paths, "size", UNIFIED, BRUSH);
+    assert_owned_by(&paths, "strength", BRUSH, UNIFIED);
+    assert_owned_by(&paths, "use_pressure_size", BRUSH, UNIFIED);
+    assert_owned_by(&paths, "auto_smooth_factor", BRUSH, UNIFIED);
 }

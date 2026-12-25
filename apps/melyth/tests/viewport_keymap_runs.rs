@@ -6,7 +6,8 @@ use melyth_app::host_chrome::chrome_of;
 use melyth_app::interface_session::InterfaceSession;
 use melyth_application::engine_host::hosted_engine_of;
 use melyth_application::engine_host::hosted_project_of;
-use melyth_interface::hit_path::region_event::{KeyModifiers, RegionEvent};
+use melyth_interface::hit_path::pressed_operation::PressedOperation;
+use melyth_interface::hit_path::region_event::{KeyModifiers, LogicalPointerButton, RegionEvent};
 use melyth_interface_draw::point_rect::RegionPoint;
 use melyth_render::renderer_core_viewport_new::gpu::shared_context;
 use melyth_render::renderer_core_viewport_new::window_surface::WindowSurface;
@@ -305,4 +306,42 @@ fn c_over_the_viewport_waits_for_the_circle_and_registers_nothing() {
             .len(),
         selected
     );
+}
+
+fn right_clicked_viewport(session: &mut InterfaceSession) {
+    let viewport = session.area_frames().into_iter().find(|(id, _)| *id == 1).expect("the viewport is shown").1;
+    let point = RegionPoint { x: viewport.x + viewport.width * 0.5, y: viewport.y + viewport.height * 0.5 };
+    let modifiers = KeyModifiers::default();
+
+    session.respond(&RegionEvent::PointerMoved { point, modifiers });
+    session.respond(&RegionEvent::PointerPressed {
+        point,
+        button: LogicalPointerButton::Secondary,
+        modifiers,
+        clicks: 1,
+    });
+}
+
+#[test]
+fn a_right_click_in_object_mode_opens_the_object_context_menu() {
+    let Some(mut session) = opened_twin_session() else {
+        return;
+    };
+
+    right_clicked_viewport(&mut session);
+
+    assert!(session.popup_kinds().iter().any(|kind| kind.contains("menu")), "{:?}", session.popup_kinds());
+}
+
+#[test]
+fn a_right_click_in_sculpt_mode_opens_the_brush_panel() {
+    let Some(mut session) = opened_twin_session() else {
+        return;
+    };
+
+    assert!(session.run_operator(&PressedOperation::of_operator(OperatorId::SCULPT_SCULPTMODE_TOGGLE)));
+    session.refreshed_areas();
+    right_clicked_viewport(&mut session);
+
+    assert!(session.popup_kinds().iter().any(|kind| kind.contains("hosted")), "{:?}", session.popup_kinds());
 }

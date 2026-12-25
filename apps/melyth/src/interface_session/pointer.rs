@@ -414,6 +414,12 @@ impl InterfaceSession {
         let mut outcome = OperatorEventOutcome::Unrouted;
 
         for operation in pointer_operations_of(&self.entry.screen, family, button, event, held) {
+            if let PressedOperation::Menu { menu } = &operation
+                && self.open_menu_at_pointer(menu, point)
+            {
+                return OperatorEventOutcome::Finished;
+            }
+
             let ran = self.operator_outcome_at(&operation, place);
 
             if ran.taken() {

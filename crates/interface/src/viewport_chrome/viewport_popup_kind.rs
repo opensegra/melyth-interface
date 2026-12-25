@@ -1,5 +1,8 @@
 use crate::viewport_chrome::last_operation_layout::LAST_OPERATION_PANEL_ID;
 use crate::viewport_chrome::mode_overlay::ModeOverlay;
+use crate::viewport_chrome::paint_context_panels::{
+    SCULPT_CONTEXT, TEXTURE_PAINT_CONTEXT, VERTEX_PAINT_CONTEXT, WEIGHT_PAINT_CONTEXT,
+};
 use crate::viewport_chrome::table_popup::TablePopup;
 use melyth_foundation::interface_theme::interface_scale::reference_scale_roots;
 use std::collections::HashMap;
@@ -123,7 +126,7 @@ pub const DECLARED_WIDTH_UNITS: [(&str, f32); 20] = [
     ("VIEW3D_PT_transform_orientations", 8.0),
 ];
 
-pub const TABLE_POPUPS: [TablePopup; 21] = [
+pub const TABLE_POPUPS: [TablePopup; 25] = [
     TEXTURE_PAINT_MASKING,
     COLOR_ATTRIBUTE_SLOTS,
     VERTEX_GROUP_SLOTS,
@@ -145,6 +148,10 @@ pub const TABLE_POPUPS: [TablePopup; 21] = [
     WEIGHT_PAINT_OPTIONS,
     IMAGE_PAINT_OPTIONS,
     IMAGE_PAINT_TILING,
+    SCULPT_CONTEXT,
+    VERTEX_PAINT_CONTEXT,
+    WEIGHT_PAINT_CONTEXT,
+    TEXTURE_PAINT_CONTEXT,
 ];
 
 pub const TOOL_HEADER_PANEL_ID: &str = "VIEW3D_PT_tools_active";

@@ -124,6 +124,7 @@ mod operator_outcomes;
 mod painting;
 mod panels;
 mod pointer;
+mod pointer_popovers;
 mod popups;
 pub mod project_files;
 mod property_drivers;
@@ -644,19 +645,17 @@ impl InterfaceSession {
     }
 
     pub(crate) fn open_named_menu(&mut self, menu: &str, area: Option<i64>) -> bool {
+        if let Some(opened) = self.opened_paint_context_panel(menu) {
+            return opened;
+        }
+
         let bounds = self.entry.screen.bounds();
         let anchor = area
             .and_then(|area_id| self.entry.screen.every_shown_area().find(|shown| shown.id == area_id))
             .map(|shown| shown.content)
             .unwrap_or(bounds);
-        let _control_id = PressedOperation::Menu { menu: menu.to_owned() }.control_id();
-        let Some(mut spec) = reference_menu_popup_spec(menu, anchor, bounds, false) else {
-            return false;
-        };
 
-        list_recent_files(&mut spec, &self.user_state.recent_files);
-
-        self.popups.open(spec, &mut self.atlas).is_ok()
+        self.open_menu_at(menu, anchor)
     }
 
     fn seconds(&self) -> f64 {
