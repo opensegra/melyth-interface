@@ -1,0 +1,22 @@
+name: Bug report
+description: Report something in the interface that is wrong or broken.
+labels: ['bug']
+body:
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to repeat it, or the file and line where you see it
+    validations:
+      required: true
