@@ -14230,3 +14230,14 @@ which already reads the engine, fills it. The values can be tested without an en
 
 **Proved by** `a_sequencer_without_an_active_strip_shows_no_strip_type` and
 `a_clip_editor_shows_its_own_mode_and_no_sequencer_values`.
+
+## D-22225 · A character no drawn face has is drawn with a listed stand-in
+
+**Where:** crates/interface/assets/interface/glyph_atlas/fonts/stand_in_glyphs.tsv, crates/interface/src/glyph_atlas/stand_in_glyph.rs, crates/interface/src/glyph_atlas/face_font.rs
+
+2026-12-25 (opensegra/melyth#2734). Action descriptions write a menu path as `Image Editor ▸ Sidebar`, 2,027 times, and
+neither the interface face nor the emoji face has `U+25B8`, so tooltips drew the missing-glyph box. The interface
+face has `▶`, the same mark drawn larger. A face that lacks a character now looks up its stand-in in the table. The
+descriptions keep the character they mean, and a third font is not loaded for one mark.
+
+**Proved by** `a_menu_path_separator_no_face_has_draws_its_stand_in`.

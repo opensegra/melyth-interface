@@ -275,3 +275,21 @@ fn an_emoji_the_interface_face_lacks_draws_from_the_emoji_face() -> TestOutcome 
 
     Ok(())
 }
+
+#[test]
+fn a_menu_path_separator_no_face_has_draws_its_stand_in() -> TestOutcome {
+    let mut atlas = load_interface_atlas(2.0)?;
+
+    let separator = atlas.glyph_quads(&label_run("\u{25B8}", None));
+    let stand_in = atlas.glyph_quads(&label_run("\u{25B6}", None));
+    let missing = atlas.glyph_quads(&label_run("\u{25B9}", None));
+    let ([separator], [stand_in], [missing]) = (separator.as_slice(), stand_in.as_slice(), missing.as_slice()) else {
+        return Err("each character draws one glyph".into());
+    };
+
+    assert_eq!(separator.rect, stand_in.rect, "the separator is drawn with its stand-in");
+    assert_ne!(separator.rect, missing.rect, "the separator is not the missing-glyph box");
+    assert!(covered_bytes_under(&atlas, separator.atlas_uv) > 10, "the separator has coverage in the atlas");
+
+    Ok(())
+}
