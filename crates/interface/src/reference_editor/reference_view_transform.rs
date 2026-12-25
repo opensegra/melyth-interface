@@ -1,8 +1,7 @@
 use glam::{DVec2, Vec2};
-use melyth_action_values::geometry::transform::bezier::BezierPoint;
+use melyth_action_values::geometry::transform::bezier::{self, BezierPoint};
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
-use melyth_geometry::transform_tools::bezier;
-use melyth_geometry::transform_tools::grid_snap;
+use melyth_action_values::geometry::transform::grid_snap;
 
 use crate::reference_editor::reference_snapshot::{GridShown, OutlineShown, PixelPoint};
 
