@@ -3,8 +3,8 @@ use std::collections::BTreeMap;
 use melyth_actions::keymap::pointer_binding::generated_pointer_bindings;
 use melyth_actions::keymap::shortcut::ModifierFlags;
 use melyth_actions::mask::mask_action::{MaskAction, MaskSelectMode};
-use melyth_interface_draw::layout_tree::PropertyControl;
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
+use melyth_actions::operator_ids::Action;
+use melyth_engine_session::mask_drawing::{MaskDrawing, MaskSplineShown};
 use melyth_interface::glyph_atlas::GlyphAtlas;
 use melyth_interface::hit_path::hit_list::HitAction;
 use melyth_interface::hit_path::menu_choice::MenuChoice;
@@ -22,8 +22,11 @@ use melyth_interface::image_editor::mask_editor_tools::MaskEditorTool;
 use melyth_interface::image_editor::sidebar_layout::sidebar_tabs;
 use melyth_interface::image_editor::tool_column::{active_tool_title, tool_groups};
 use melyth_interface::layout::region_view::RegionView;
+use melyth_interface::mask_overlay::mask_canvas_shown::MaskCanvasShown;
 use melyth_interface::screen::editor_part::ImageMode;
-use melyth_actions::operator_ids::Action;
+use melyth_interface_draw::draw_list::DrawItem;
+use melyth_interface_draw::layout_tree::PropertyControl;
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_screen_values::workspace::image_editor_mode::ImageEditorMode;
 
 const SYSTEM_FONT_PATH: &str = "/System/Library/Fonts/SFNS.ttf";
@@ -80,6 +83,7 @@ fn mask_snapshot() -> ImageEditorSnapshot {
             selection_median: Some([0.5, 0.5]),
             has_active_spline: false,
             has_active_point: false,
+            canvas: MaskCanvasShown::default(),
         },
         ..ImageEditorSnapshot::default()
     }
@@ -378,7 +382,11 @@ fn the_shown_masks_are_found_by_their_id() {
 
 #[test]
 fn every_mask_tool_names_the_idname_the_reference_toolbar_gives_it() {
-    assert_eq!(MaskEditorTool::Tweak.idname(), "builtin.select", "space_toolsystem_toolbar.py _defs_image_mask_select.select");
+    assert_eq!(
+        MaskEditorTool::Tweak.idname(),
+        "builtin.select",
+        "space_toolsystem_toolbar.py _defs_image_mask_select.select"
+    );
     assert_eq!(MaskEditorTool::Move.idname(), "builtin.move", "_defs_image_mask_transform.translate");
 
     for tool in MaskEditorTool::ALL {
@@ -386,4 +394,40 @@ fn every_mask_tool_names_the_idname_the_reference_toolbar_gives_it() {
 
         assert_eq!(named, Some(tool), "{} has its own idname", tool.title());
     }
+}
+
+fn drawn_lines(region: &mut ImageEditorRegion, atlas: &mut GlyphAtlas) -> usize {
+    let laid = region.laid_out(&REGION_VIEW, atlas);
+
+    laid.draw.items.iter().filter(|drawn| matches!(drawn, DrawItem::Line(_))).count()
+}
+
+#[test]
+fn mask_mode_draws_the_splines_and_hides_them_with_their_setting() -> TestOutcome {
+    let mut atlas = load_system_atlas()?;
+    let spline = MaskSplineShown {
+        in_active_layer: true,
+        active: true,
+        selected: true,
+        cyclic: false,
+        curve: vec![[0.25, 0.5], [0.75, 0.5]],
+        feathers: Vec::new(),
+        feather_points: Vec::new(),
+        points: Vec::new(),
+        centre: None,
+    };
+    let mut shown = mask_snapshot();
+
+    shown.mask.canvas.drawing = MaskDrawing { splines: vec![spline] };
+
+    let mut hidden = shown.clone();
+
+    hidden.mask.canvas.shows_spline = false;
+
+    let with_spline = drawn_lines(&mut region_in_mask_mode(shown, &mut atlas), &mut atlas);
+    let without = drawn_lines(&mut region_in_mask_mode(hidden, &mut atlas), &mut atlas);
+
+    assert_eq!(with_spline, without + 2, "an outlined segment is one wide black line and one coloured line");
+
+    Ok(())
 }

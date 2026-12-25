@@ -1044,28 +1044,28 @@ node	body	0	when		active	SpaceImageOverlay.show_overlays
 node	body	1	when		property	property.show_metadata	SpaceUVEditor.show_metadata	Show Metadata	toggle	0	
 panel	header.image.overlays	IMAGE_PT_overlay_render_guides	Guides	IMAGE_PT_overlay	0	0	when SpaceImageEditor.mode == "MASK" && SpaceImageEditor.image && Image.source == "VIEWER" && Image.type == "COMPOSITING" || SpaceImageEditor.mode == "VIEW" && SpaceImageEditor.image && Image.source == "VIEWER" && Image.type == "COMPOSITING"	
 node	body	0	when		active	SpaceImageOverlay.show_overlays
-node	body	1	when		property	property.show_text_info	SpaceImageOverlay.show_text_info	Text Info	toggle	0	#2300
+node	body	1	when		property	property.show_text_info	SpaceImageOverlay.show_text_info	Text Info	toggle	0	
 node	body	0			row	1
 node	body	1	when		active	SpaceImageOverlay.show_overlays
-node	body	2	when		property	property.show_render_size	SpaceImageOverlay.show_render_size	Render Region	toggle	0	#2300
+node	body	2	when		property	property.show_render_size	SpaceImageOverlay.show_render_size	Render Region	toggle	0	
 node	body	1			row	0
 node	body	2	when		active	SpaceImageOverlay.show_render_size
 node	body	3	when		active	SpaceImageOverlay.show_overlays
-node	body	4	when		property	property.passepartout_alpha	SpaceImageOverlay.passepartout_alpha	Passepartout	number	0.500	#2300
+node	body	4	when		property	property.passepartout_alpha	SpaceImageOverlay.passepartout_alpha	Passepartout	number	0.500	
 panel	header.image.overlays	IMAGE_PT_overlay_mask	Mask Display	IMAGE_PT_overlay	0	0	when SpaceImageEditor.mode == "MASK"	
 node	body	0			row	1
-node	body	1	when		property	property.show_mask_spline	SpaceImageEditor.show_mask_spline	Spline	toggle	1	#2300
+node	body	1	when		property	property.show_mask_spline	SpaceImageEditor.show_mask_spline	Spline	toggle	1	
 node	body	1			row	0
 node	body	2	when		active	SpaceImageEditor.show_mask_spline
-node	body	3	when		property	property.mask_display_type	SpaceImageEditor.mask_display_type		choice	Outline	#2300
+node	body	3	when		property	property.mask_display_type	SpaceImageEditor.mask_display_type		choice	Outline	
 node	body	0			row	1
-node	body	1	when		property	property.show_mask_overlay	SpaceImageEditor.show_mask_overlay	Overlay	toggle	0	#2300
+node	body	1	when		property	property.show_mask_overlay	SpaceImageEditor.show_mask_overlay	Overlay	toggle	0	
 node	body	1			row	0
 node	body	2	when		active	SpaceImageEditor.show_mask_overlay
-node	body	3	when		property	property.mask_overlay_mode	SpaceImageEditor.mask_overlay_mode		choice	Alpha Channel	#2300
+node	body	3	when		property	property.mask_overlay_mode	SpaceImageEditor.mask_overlay_mode		choice	Alpha Channel	
 node	body	0			row	0
 node	body	1	when		active	SpaceImageEditor.show_mask_overlay && SpaceImageEditor.mask_overlay_mode == "COMBINED"
-node	body	2	when		property	property.blend_factor	SpaceImageEditor.blend_factor	Blending Factor	number	0.700	#2300
+node	body	2	when		property	property.blend_factor	SpaceImageEditor.blend_factor	Blending Factor	number	0.700	
 panel	header.image.gizmos	IMAGE_PT_gizmo_display	Gizmos		0	0		
 node	body	0			column	0
 node	body	1	when		active	SpaceImageEditor.show_gizmo
@@ -1175,7 +1175,7 @@ node	body	0			property	property.show_image_outline	SequencerPreviewOverlay.show_
 node	body	0			property	property.show_overlay_frame	SequenceEditor.show_overlay_frame	Frame Overlay	toggle	0	
 node	body	0			property	property.show_metadata	SequencerPreviewOverlay.show_metadata	Metadata	toggle	0	
 node	body	0			property	property.show_annotation	SequencerPreviewOverlay.show_annotation	Annotations	toggle	0	
-node	body	0			property	property.show_cursor	SequencerPreviewOverlay.show_cursor	2D Cursor	toggle	0	#2300
+node	body	0			property	property.show_cursor	SequencerPreviewOverlay.show_cursor	2D Cursor	toggle	0	
 node	body	0			property	property.show_safe_areas	SequencerPreviewOverlay.show_safe_areas	Safe Areas	toggle	0	
 node	body	0			property	property.show_composition_guides	SequencerPreviewOverlay.show_composition_guides	Guides	toggle	0	
 panel	header.sequencer.overlays	SEQUENCER_PT_sequencer_overlay	Sequencer Overlays	SEQUENCER_PT_overlay	0	0	when SpaceSequenceEditor.view_type == "SEQUENCER" || SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW"	

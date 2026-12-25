@@ -396,9 +396,6 @@ fn each_unbound_image_popover_row_is_disabled_and_names_the_issue_it_arrives_in(
     let waiting = [
         ("IMAGE_PT_snapping", "ToolSettings.snap_angle_increment_2d_precision", "Arrives in #2300"),
         ("IMAGE_PT_proportional_edit", "ToolSettings.proportional_size", "Proportional Size: arrives in #2300"),
-        ("IMAGE_PT_overlay_render_guides", "SpaceImageOverlay.show_text_info", "Text Info: arrives in #2300"),
-        ("IMAGE_PT_overlay_render_guides", "SpaceImageOverlay.show_render_size", "Render Region: arrives in #2300"),
-        ("IMAGE_PT_overlay_render_guides", "SpaceImageOverlay.passepartout_alpha", "Passepartout: arrives in #2300"),
     ];
 
     for (panel_id, path, tooltip) in waiting {

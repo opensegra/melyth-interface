@@ -2,6 +2,7 @@ pub mod animation_host;
 pub mod annotation_presses;
 pub mod data_browser_hosts;
 pub mod image_host;
+mod mask_overlay_upload;
 pub mod media_host;
 pub mod node_editor_host;
 pub mod outliner_host;

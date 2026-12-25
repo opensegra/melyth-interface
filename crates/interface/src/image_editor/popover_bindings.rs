@@ -6,16 +6,19 @@ use melyth_screen_values::image_view_geometry::image_grid_lines::{ImageGridShape
 use melyth_screen_values::workspace::image_editor_mode::ImageEditorMode;
 
 use crate::image_editor_drawing::image_editor_widgets::choice_option;
+use crate::mask_overlay::mask_canvas_shown::{MASK_DISPLAY_CHOICES, MASK_OVERLAY_CHOICES, MaskCanvasShown};
 use crate::panels::header_bars::{BarField, BarOperation};
 
 use crate::image_editor::image_area_settings::{ImageAreaSettings, UvEdgeDisplay};
 use crate::image_editor::image_editor_controls::{
-    GIZMO_SHOW_ACTIVE_NODE, GIZMO_SHOW_NAVIGATE, OVERLAY_EDGE_DISPLAY, OVERLAY_GRID_SHAPE, OVERLAY_SHOW_FACES,
-    OVERLAY_SHOW_GRID, OVERLAY_SHOW_GRID_OVER_IMAGE, OVERLAY_SHOW_METADATA, OVERLAY_SHOW_MODIFIED_EDGES,
-    OVERLAY_SHOW_STRETCH, OVERLAY_SHOW_UV, OVERLAY_STRETCH_KIND, OVERLAY_STRETCH_OPACITY, OVERLAY_SUBDIVISIONS_X,
-    OVERLAY_SUBDIVISIONS_Y, OVERLAY_TILES_X, OVERLAY_TILES_Y, OVERLAY_UV_EDGE_OPACITY, OVERLAY_UV_FACE_OPACITY,
-    OVERLAY_UV_OPACITY, PROPORTIONAL_CONNECTED, PROPORTIONAL_FALLOFF, SNAP_AFFECT_MOVE, SNAP_AFFECT_ROTATE,
-    SNAP_AFFECT_SCALE, SNAP_BASE, SNAP_ROTATION_INCREMENT, SNAP_TARGET_GRID, SNAP_TARGET_INCREMENT, SNAP_TARGET_VERTEX,
+    GIZMO_SHOW_ACTIVE_NODE, GIZMO_SHOW_NAVIGATE, OVERLAY_EDGE_DISPLAY, OVERLAY_GRID_SHAPE, OVERLAY_MASK_BLEND_FACTOR,
+    OVERLAY_MASK_DISPLAY, OVERLAY_MASK_OVERLAY_MODE, OVERLAY_PASSEPARTOUT, OVERLAY_SHOW_FACES, OVERLAY_SHOW_GRID,
+    OVERLAY_SHOW_GRID_OVER_IMAGE, OVERLAY_SHOW_MASK_OVERLAY, OVERLAY_SHOW_MASK_SPLINE, OVERLAY_SHOW_METADATA,
+    OVERLAY_SHOW_MODIFIED_EDGES, OVERLAY_SHOW_RENDER_REGION, OVERLAY_SHOW_STRETCH, OVERLAY_SHOW_TEXT_INFO,
+    OVERLAY_SHOW_UV, OVERLAY_STRETCH_KIND, OVERLAY_STRETCH_OPACITY, OVERLAY_SUBDIVISIONS_X, OVERLAY_SUBDIVISIONS_Y,
+    OVERLAY_TILES_X, OVERLAY_TILES_Y, OVERLAY_UV_EDGE_OPACITY, OVERLAY_UV_FACE_OPACITY, OVERLAY_UV_OPACITY,
+    PROPORTIONAL_CONNECTED, PROPORTIONAL_FALLOFF, SNAP_AFFECT_MOVE, SNAP_AFFECT_ROTATE, SNAP_AFFECT_SCALE, SNAP_BASE,
+    SNAP_ROTATION_INCREMENT, SNAP_TARGET_GRID, SNAP_TARGET_INCREMENT, SNAP_TARGET_VERTEX,
 };
 use crate::image_editor::image_editor_shown::StretchKindShown;
 use crate::image_editor::image_editor_snapshot::ImageEditorSnapshot;
@@ -48,12 +51,16 @@ const SUBDIVISIONS_FIELD: &str = "SpaceUVEditor.custom_grid_subdivisions";
 const TILES_FIELD: &str = "SpaceUVEditor.tile_grid_shape";
 const STRETCH_KIND_FIELD: &str = "SpaceUVEditor.display_stretch_type";
 const EDGE_DISPLAY_FIELD: &str = "SpaceUVEditor.edge_display_type";
+const MASK_SPLINE_FIELD: &str = "SpaceImageEditor.show_mask_spline";
+const MASK_DISPLAY_FIELD: &str = "SpaceImageEditor.mask_display_type";
+const MASK_OVERLAY_FIELD: &str = "SpaceImageEditor.show_mask_overlay";
+const MASK_OVERLAY_MODE_FIELD: &str = "SpaceImageEditor.mask_overlay_mode";
 const SNAP_ELEMENT_FIELD: &str = "ToolSettings.snap_uv_element";
 const SNAP_TARGET_FIELD: &str = "ToolSettings.snap_target";
 const ROTATION_INCREMENT_FIELD: &str = "ToolSettings.snap_angle_increment_2d";
 const FALLOFF_FIELD: &str = "ToolSettings.proportional_edit_falloff";
 
-const FLAG_FIELDS: [(&str, &str); 13] = [
+const FLAG_FIELDS: [(&str, &str); 17] = [
     ("SpaceImageOverlay.show_grid_background", OVERLAY_SHOW_GRID),
     ("SpaceUVEditor.show_grid_over_image", OVERLAY_SHOW_GRID_OVER_IMAGE),
     ("SpaceUVEditor.show_stretch", OVERLAY_SHOW_STRETCH),
@@ -61,6 +68,10 @@ const FLAG_FIELDS: [(&str, &str); 13] = [
     ("SpaceUVEditor.show_faces", OVERLAY_SHOW_FACES),
     ("SpaceUVEditor.show_uv", OVERLAY_SHOW_UV),
     ("SpaceUVEditor.show_metadata", OVERLAY_SHOW_METADATA),
+    ("SpaceImageOverlay.show_text_info", OVERLAY_SHOW_TEXT_INFO),
+    (SHOW_RENDER_SIZE_READ, OVERLAY_SHOW_RENDER_REGION),
+    (MASK_SPLINE_FIELD, OVERLAY_SHOW_MASK_SPLINE),
+    (MASK_OVERLAY_FIELD, OVERLAY_SHOW_MASK_OVERLAY),
     ("SpaceImageEditor.show_gizmo_navigate", GIZMO_SHOW_NAVIGATE),
     ("SpaceImageEditor.show_gizmo_active_node", GIZMO_SHOW_ACTIVE_NODE),
     ("ToolSettings.use_snap_translate", SNAP_AFFECT_MOVE),
@@ -68,11 +79,13 @@ const FLAG_FIELDS: [(&str, &str); 13] = [
     ("ToolSettings.use_snap_scale", SNAP_AFFECT_SCALE),
     ("ToolSettings.use_proportional_connected", PROPORTIONAL_CONNECTED),
 ];
-const FACTOR_FIELDS: [(&str, &str); 4] = [
+const FACTOR_FIELDS: [(&str, &str); 6] = [
     ("SpaceUVEditor.stretch_opacity", OVERLAY_STRETCH_OPACITY),
     ("SpaceUVEditor.uv_opacity", OVERLAY_UV_OPACITY),
     ("SpaceUVEditor.uv_face_opacity", OVERLAY_UV_FACE_OPACITY),
     ("SpaceUVEditor.uv_edge_opacity", OVERLAY_UV_EDGE_OPACITY),
+    ("SpaceImageOverlay.passepartout_alpha", OVERLAY_PASSEPARTOUT),
+    ("SpaceImageEditor.blend_factor", OVERLAY_MASK_BLEND_FACTOR),
 ];
 const FACTOR_STEP: f64 = 0.01;
 const FACTOR_PRECISION: u8 = 3;
@@ -160,6 +173,10 @@ fn flag_values(settings: &ImageAreaSettings, snapshot: &ImageEditorSnapshot) -> 
         (OVERLAY_SHOW_FACES, settings.shows_faces),
         (OVERLAY_SHOW_UV, settings.shows_uv),
         (OVERLAY_SHOW_METADATA, settings.shows_metadata),
+        (OVERLAY_SHOW_TEXT_INFO, settings.shows_text_info),
+        (OVERLAY_SHOW_RENDER_REGION, settings.shows_render_region),
+        (OVERLAY_SHOW_MASK_SPLINE, snapshot.mask.canvas.shows_spline),
+        (OVERLAY_SHOW_MASK_OVERLAY, snapshot.mask.canvas.shows_overlay),
         (GIZMO_SHOW_NAVIGATE, settings.shows_navigate_gizmo),
         (GIZMO_SHOW_ACTIVE_NODE, settings.shows_active_node_gizmo),
         (SNAP_AFFECT_MOVE, tools.snap_affects_move),
@@ -169,17 +186,20 @@ fn flag_values(settings: &ImageAreaSettings, snapshot: &ImageEditorSnapshot) -> 
     ])
 }
 
-fn factor_values(settings: &ImageAreaSettings) -> HashMap<&'static str, f32> {
+fn factor_values(settings: &ImageAreaSettings, mask: &MaskCanvasShown) -> HashMap<&'static str, f32> {
     HashMap::from([
         (OVERLAY_STRETCH_OPACITY, settings.stretch_opacity),
         (OVERLAY_UV_OPACITY, settings.uv_opacity),
         (OVERLAY_UV_FACE_OPACITY, settings.uv_face_opacity),
         (OVERLAY_UV_EDGE_OPACITY, settings.uv_edge_opacity),
+        (OVERLAY_PASSEPARTOUT, settings.passepartout_alpha),
+        (OVERLAY_MASK_BLEND_FACTOR, mask.blend_factor),
     ])
 }
 
 fn bind_reads(bindings: &mut PopoverBindings, snapshot: &ImageEditorSnapshot, settings: &ImageAreaSettings) {
     let mode = settings.mode(snapshot.in_texture_paint);
+    let mask = &snapshot.mask.canvas;
     let has_image = settings.image.is_some() || snapshot.shown_entry().is_some();
     let image_type = if snapshot.shows_compositing() { COMPOSITING_TYPE } else { IMAGE_TYPE };
     let image_source = if snapshot.shows_render() { VIEWER_SOURCE } else { FILE_SOURCE };
@@ -188,7 +208,7 @@ fn bind_reads(bindings: &mut PopoverBindings, snapshot: &ImageEditorSnapshot, se
 
     bindings.read(SHOW_OVERLAYS_READ, ShownValue::Flag(settings.shows_overlays));
     bindings.read(SHOW_GRID_READ, ShownValue::Flag(settings.shows_grid));
-    bindings.read(SHOW_RENDER_SIZE_READ, ShownValue::Flag(false));
+    bindings.read(SHOW_RENDER_SIZE_READ, ShownValue::Flag(settings.shows_render_region));
     bindings.read(IMAGE_READ, ShownValue::Flag(has_image));
     bindings.read(MODE_READ, ShownValue::Choice(space_mode.to_owned()));
     bindings.read(UI_MODE_READ, ShownValue::Choice(ui_mode.to_owned()));
@@ -200,6 +220,9 @@ fn bind_reads(bindings: &mut PopoverBindings, snapshot: &ImageEditorSnapshot, se
     bindings.read(GRID_SHAPE_READ, ShownValue::Choice(settings.grid_shape.identifier().to_uppercase()));
     bindings.read(SHOW_STRETCH_READ, ShownValue::Flag(settings.shows_stretch));
     bindings.read(SHOW_UV_READ, ShownValue::Flag(settings.shows_uv));
+    bindings.read(MASK_SPLINE_FIELD, ShownValue::Flag(mask.shows_spline));
+    bindings.read(MASK_OVERLAY_FIELD, ShownValue::Flag(mask.shows_overlay));
+    bindings.read(MASK_OVERLAY_MODE_FIELD, ShownValue::Choice(mask.overlay_identifier().to_owned()));
 }
 
 fn pair_form(paths: [&str; 2], numbers: [i64; 2], limits: (i64, i64)) -> ImageForm {
@@ -210,7 +233,15 @@ fn pair_form(paths: [&str; 2], numbers: [i64; 2], limits: (i64, i64)) -> ImageFo
     )
 }
 
-fn bind_overlays(bindings: &mut PopoverBindings, settings: &ImageAreaSettings) {
+fn bind_mask_choices(bindings: &mut PopoverBindings, mask: &MaskCanvasShown) {
+    let displays = MASK_DISPLAY_CHOICES.map(|(identifier, title, _)| choice_option(identifier, title, None)).to_vec();
+    let modes = MASK_OVERLAY_CHOICES.map(|(identifier, title, _)| choice_option(identifier, title, None)).to_vec();
+
+    bindings.bind_choice(MASK_DISPLAY_FIELD, OVERLAY_MASK_DISPLAY, mask.display_identifier(), displays);
+    bindings.bind_choice(MASK_OVERLAY_MODE_FIELD, OVERLAY_MASK_OVERLAY_MODE, mask.overlay_identifier(), modes);
+}
+
+fn bind_overlays(bindings: &mut PopoverBindings, settings: &ImageAreaSettings, mask: &MaskCanvasShown) {
     let shapes =
         ImageGridShape::ALL.iter().map(|shape| choice_option(shape.identifier(), shape.title(), None)).collect();
     let stretch_kinds = [StretchKindShown::Angle, StretchKindShown::Area]
@@ -221,7 +252,7 @@ fn bind_overlays(bindings: &mut PopoverBindings, settings: &ImageAreaSettings) {
         UvEdgeDisplay::ALL.iter().map(|display| choice_option(display.identifier(), display.title(), None)).collect();
     let subdivisions = [OVERLAY_SUBDIVISIONS_X, OVERLAY_SUBDIVISIONS_Y];
     let tiles = [OVERLAY_TILES_X, OVERLAY_TILES_Y];
-    let factors = factor_values(settings);
+    let factors = factor_values(settings, mask);
 
     bindings.bind_choice(GRID_SHAPE_FIELD, OVERLAY_GRID_SHAPE, settings.grid_shape.identifier(), shapes);
     bindings.bind_choice(STRETCH_KIND_FIELD, OVERLAY_STRETCH_KIND, settings.stretch_kind.identifier(), stretch_kinds);
@@ -270,7 +301,8 @@ pub fn popover_bindings(snapshot: &ImageEditorSnapshot, settings: &ImageAreaSett
         bindings.bind(recorded, control_id, ShownValue::Flag(on), None);
     }
 
-    bind_overlays(&mut bindings, settings);
+    bind_overlays(&mut bindings, settings, &snapshot.mask.canvas);
+    bind_mask_choices(&mut bindings, &snapshot.mask.canvas);
     bind_tool_settings(&mut bindings, snapshot);
 
     bindings

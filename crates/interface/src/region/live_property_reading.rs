@@ -2,6 +2,7 @@ use crate::panels::cpu_device_rows::{cpu_device_row_arrival, is_a_cpu_device_row
 use crate::panels::id_pointer_types::id_pointer_control;
 use crate::panels::property_definitions::display_unit_token;
 use crate::region::annotation_rows::annotation_property;
+use crate::region::clip_editor_rows::clip_editor_property;
 use crate::region::custom_property_reading::custom_property_reading;
 use crate::region::live_property::LiveProperty;
 use crate::region::settings_row_reading::settings_row_property;
@@ -51,7 +52,8 @@ pub fn live_property_of(engine: &dyn SnapshotReads, path: &str) -> LiveProperty 
         .or_else(|| annotation_property(engine, path))
         .or_else(|| custom_property_reading(engine, path))
         .or_else(|| strip_info_property(engine, path))
-        .or_else(|| text_editor_property(engine, path));
+        .or_else(|| text_editor_property(engine, path))
+        .or_else(|| clip_editor_property(engine, path));
 
     if let Some(property) = mapped {
         return match skipped {

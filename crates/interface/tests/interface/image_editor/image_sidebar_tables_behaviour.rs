@@ -21,6 +21,7 @@ use melyth_interface::image_editor::image_editor_snapshot::{
 use melyth_interface::image_editor::sidebar_tables::{SidebarContent, panels_closed_at_first, sidebar_content};
 use melyth_interface::image_editor::sidebar_template_rows::SidebarFacts;
 use melyth_interface::layout::region_view::RegionView;
+use melyth_interface::mask_overlay::mask_canvas_shown::MaskCanvasShown;
 use melyth_interface::panels::panel_row::PanelRow;
 use melyth_interface::panels::recorded_tables::recorded_panels_of_tab;
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
@@ -74,6 +75,7 @@ fn mask_snapshot() -> ImageEditorSnapshot {
             selection_median: Some([0.5, 0.5]),
             has_active_spline: true,
             has_active_point: true,
+            canvas: MaskCanvasShown::default(),
         },
         ..ImageEditorSnapshot::default()
     }

@@ -8,14 +8,14 @@ use melyth_action_values::tracking::tracker::DopesheetSort;
 use melyth_action_values::tracking::tracker::marker::TrackingMarker;
 use melyth_action_values::tracking::tracker::track::TrackingTrack;
 use melyth_action_values::video_editing::clip_editor_kinds::{ClipEditorMode, ClipEditorViewType};
-use melyth_action_values::video_editing::tracking::movie_clip::MovieClip;
-use melyth_action_values::video_editing::tracking::movie_clip::MovieClipId;
-use melyth_action_values::video_editing::tracking_tracker_movie_clip_object::TrackingObject;
-use melyth_interface_draw::draw_list::PictureId;
-use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_action_values::video_editing::clip_editor_state::ClipMarkerDisplay;
 use melyth_action_values::video_editing::clip_graph_display::{ClipGraphDisplay, ClipGraphValueSource};
 use melyth_action_values::video_editing::dopesheet_rows::Coverage;
+use melyth_action_values::video_editing::tracking::movie_clip::MovieClip;
+use melyth_action_values::video_editing::tracking::movie_clip::MovieClipId;
+use melyth_action_values::video_editing::tracking_tracker_movie_clip_object::TrackingObject;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
+use melyth_interface_draw::draw_list::PictureId;
 
 const PICTURE_SEED: u64 = 0xcbf2_9ce4_8422_2325;
 const PICTURE_PRIME: u64 = 0x100_0000_01b3;
@@ -358,6 +358,12 @@ pub fn clip_canvas_of(engine: &dyn SnapshotReads) -> (Option<ClipCanvas>, Option
         Some(frame) => (frame.width as u32, frame.height as u32),
         None => (clip.size[0], clip.size[1]),
     };
+    let display_aspect = shown_aspect(clip);
+    let mask_frame = (masks && draws_picture).then(|| {
+        let [across, up] = display_aspect.unwrap_or([1.0, 1.0]);
+
+        [(width_pixels as f32 * across).round() as u32, (height_pixels as f32 * up).round() as u32]
+    });
     let object = clip.tracking.active_object();
     let tracks = object.map(|object| drawn_tracks(object, shown_clip_frame, &display)).unwrap_or_default();
     let plane_tracks = object.map(|object| drawn_plane_tracks(object, shown_clip_frame)).unwrap_or_default();
@@ -367,12 +373,13 @@ pub fn clip_canvas_of(engine: &dyn SnapshotReads) -> (Option<ClipCanvas>, Option
         picture,
         width_pixels,
         height_pixels,
-        display_aspect: shown_aspect(clip),
+        display_aspect,
         tracks,
         plane_tracks,
         cursor,
         display: shown_display(&display),
         masking: masks,
+        mask: mask_canvas_shown(engine, mask_frame),
         view,
         graph: drawn_graph(engine),
         dopesheet: drawn_dopesheet(engine, clip),

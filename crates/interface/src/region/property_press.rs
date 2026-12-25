@@ -6,6 +6,7 @@ use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 
 use crate::region::annotation_rows::annotation_request;
+use crate::region::clip_editor_rows::clip_editor_request;
 use crate::region::collection_exporter_rows::exporter_request;
 use crate::region::custom_property_reading::custom_property_request;
 use crate::region::live_property_reading::parse_engine_path;
@@ -37,7 +38,8 @@ pub fn property_action_of(
         .or_else(|| parse_widget_property_request(path, shown, gesture))
         .or_else(|| node_view_request(engine, engine.active_part(), path, shown, gesture))
         .or_else(|| data_block_browse_request(path, shown))
-        .or_else(|| text_editor_request(path, shown));
+        .or_else(|| text_editor_request(path, shown))
+        .or_else(|| clip_editor_request(path, shown));
     if mapped.is_some() {
         return mapped;
     }

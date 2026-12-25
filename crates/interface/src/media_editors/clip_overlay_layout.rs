@@ -1,6 +1,9 @@
 use crate::hit_path::hit_list::{HitAction, HitTarget, WidgetKind};
 use crate::layout::widget_identity::widget_id_of;
+use crate::mask_overlay::mask_overlay_picture::mask_overlay_mark;
+use crate::mask_overlay::mask_spline_drawing::{mask_point_in, mask_spline_items};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_foundation::interface_theme::interface_scale::reference_scale_roots;
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::media_editors::clip_canvas_snapshot::{
@@ -295,6 +298,20 @@ fn paint_marker_name(painter: &mut MediaPainter<'_>, picture: PointRect, canvas:
     );
 }
 
+fn paint_mask(painter: &mut MediaPainter<'_>, picture: PointRect, canvas: &ClipCanvas) {
+    if !canvas.masking {
+        return;
+    }
+
+    let scale = reference_scale_roots().ui_scale_factor;
+    let place = |position: [f32; 2]| mask_point_in(picture, position);
+    let overlay = mask_overlay_mark(&canvas.mask, picture);
+
+    for drawn in overlay.into_iter().chain(mask_spline_items(&canvas.mask, scale, &place)) {
+        painter.push_item(drawn);
+    }
+}
+
 pub fn lay_out_clip_overlays(painter: &mut MediaPainter<'_>, area: PointRect, picture: PointRect, canvas: &ClipCanvas) {
     for plane_track in &canvas.plane_tracks {
         paint_plane_track(painter, area, picture, plane_track);
@@ -320,5 +337,6 @@ pub fn lay_out_clip_overlays(painter: &mut MediaPainter<'_>, area: PointRect, pi
         push_name_target(painter, area, covered, track_control(&track.name), &track.name);
     }
 
+    paint_mask(painter, picture, canvas);
     paint_cursor(painter, picture, canvas);
 }

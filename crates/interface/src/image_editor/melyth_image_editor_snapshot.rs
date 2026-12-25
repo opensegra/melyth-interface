@@ -9,13 +9,14 @@ use crate::image_editor::image_editor_shown::{
     StereoFormatShown, TileShown, UvSculptShown, WaveformModeShown,
 };
 use crate::image_editor::image_editor_snapshot::{
-    ImageEditorSnapshot, MaskLayerShown, MaskShown, ShownPicture, SnapshotRequest, UvMeshShown,
-    UvSelectModeShown, UvStickyShown, UvToolsShown,
+    ImageEditorSnapshot, MaskLayerShown, MaskShown, ShownPicture, SnapshotRequest, UvMeshShown, UvSelectModeShown,
+    UvStickyShown, UvToolsShown,
 };
 use crate::image_editor::image_menu_table::ImageMenuName;
 use crate::image_editor::image_menus::ImageMenuRow;
 use crate::image_editor::image_pictures::picture_id_of;
 use crate::image_editor::node_gizmo_shown::{GizmoHandleShown, NodeGizmoShown};
+use crate::mask_overlay::mask_canvas_reading::mask_canvas_shown;
 use crate::popup::menu_list_spec::{MenuListSpec, MenuRow};
 use crate::popup::popup_geometry::{PopupPlacement, SpecRect};
 use crate::popup::popup_spec::{PopupContent, PopupSpec};
@@ -34,28 +35,28 @@ use melyth_action_values::grease_pencil::tool::ProportionalFalloff;
 use melyth_action_values::grease_pencil::tool::SnapBase;
 use melyth_action_values::grease_pencil::tool::uv::UvSelectMode;
 use melyth_action_values::grease_pencil::tool::uv::UvStickySelect;
+use melyth_action_values::mask::point_queries::selected_points_median;
+use melyth_action_values::node_editor::compositor_gizmo_drag::CompositorGizmoSurface;
 use melyth_action_values::sculpt_paint::brush::common_choices::BrushImageBrushType;
 use melyth_action_values::sculpt_paint::modes::PaintMode;
 use melyth_actions_core::uv::UvStretchKind;
-use melyth_interface_draw::draw_list::PictureId;
-use melyth_interface_draw::layout_tree::ChoiceOption;
-use melyth_interface_draw::layout_tree::CurvePoints;
+use melyth_engine_session::compositor_gizmo_shown::CompositorGizmoView;
+use melyth_engine_session::metadata_picture::MetadataPicture;
+use melyth_engine_session::part_lists::NamedRows;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
+use melyth_engine_session::uv_layout::UvLayoutMesh;
+use melyth_engine_session::uv_layout_request::LayoutRequest;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_interface_draw::point_rect::PointRect;
 use melyth_foundation::names::shown_fields::ShownField;
 use melyth_foundation::names::variant_names::named_variant;
 use melyth_foundation::names::variant_names::variant_name;
 use melyth_foundation::names::variant_names::variant_name_or_empty;
 use melyth_foundation::raster::Histogram;
-use melyth_action_values::node_editor::compositor_gizmo_drag::CompositorGizmoSurface;
-use melyth_engine_session::compositor_gizmo_shown::CompositorGizmoView;
-use melyth_engine_session::part_lists::NamedRows;
-use melyth_engine_session::metadata_picture::MetadataPicture;
-use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_engine_session::uv_layout_request::LayoutRequest;
-use melyth_engine_session::uv_layout::UvLayoutMesh;
+use melyth_interface_draw::draw_list::PictureId;
+use melyth_interface_draw::layout_tree::ChoiceOption;
+use melyth_interface_draw::layout_tree::CurvePoints;
+use melyth_interface_draw::point_rect::PointRect;
 use melyth_screen_values::screen_layout::other_editor::OtherEditor;
-use melyth_action_values::mask::point_queries::selected_points_median;
 use std::collections::HashMap;
 use std::sync::LazyLock;
 
@@ -233,8 +234,7 @@ pub fn uv_layout_request(request: &SnapshotRequest, in_edit_mode: bool) -> Optio
 
     Some(LayoutRequest {
         image: if editing { request.shown_image } else { None },
-        stretch: stretch
-            .and_then(|wanted| named_variant::<UvStretchKind>(wanted.kind.identifier())),
+        stretch: stretch.and_then(|wanted| named_variant::<UvStretchKind>(wanted.kind.identifier())),
         aspect: stretch.map_or(Vec2::ONE, |wanted| Vec2::from_array(wanted.aspect)),
         modified: editing && request.modified_edges,
     })
@@ -487,10 +487,11 @@ pub fn node_gizmo_of(engine: &dyn SnapshotReads, points_per_pixel: f32) -> Optio
     })
 }
 
-pub fn mask_shown(engine: &dyn SnapshotReads) -> MaskShown {
+pub fn mask_shown(engine: &dyn SnapshotReads, frame_size: Option<[u32; 2]>) -> MaskShown {
     let masks = engine.masks().into_iter().map(|mask| (mask.id.0, mask.name.clone())).collect();
+    let canvas = mask_canvas_shown(engine, frame_size);
     let Some(mask) = engine.edited_mask() else {
-        return MaskShown { masks, ..MaskShown::default() };
+        return MaskShown { masks, canvas, ..MaskShown::default() };
     };
 
     let active_layer = mask.active_layer_index.filter(|index| *index < mask.layers.len());
@@ -510,6 +511,7 @@ pub fn mask_shown(engine: &dyn SnapshotReads) -> MaskShown {
         selection_median: selected_points_median(mask).map(|median| median.to_array()),
         has_active_spline: layer.is_some_and(|layer| layer.active_spline.is_some()),
         has_active_point: layer.is_some_and(|layer| layer.active_point.is_some()),
+        canvas,
     }
 }
 

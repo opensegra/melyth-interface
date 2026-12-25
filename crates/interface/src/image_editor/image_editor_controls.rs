@@ -117,6 +117,14 @@ pub const OVERLAY_SHOW_UV: &str = "image_editor.overlay.show_uv";
 pub const OVERLAY_UV_FACE_OPACITY: &str = "image_editor.overlay.uv_face_opacity";
 pub const OVERLAY_UV_EDGE_OPACITY: &str = "image_editor.overlay.uv_edge_opacity";
 pub const OVERLAY_SHOW_METADATA: &str = "image_editor.overlay.show_metadata";
+pub const OVERLAY_SHOW_TEXT_INFO: &str = "image_editor.overlay.show_text_info";
+pub const OVERLAY_SHOW_RENDER_REGION: &str = "image_editor.overlay.show_render_region";
+pub const OVERLAY_PASSEPARTOUT: &str = "image_editor.overlay.passepartout";
+pub const OVERLAY_SHOW_MASK_SPLINE: &str = "image_editor.overlay.show_mask_spline";
+pub const OVERLAY_MASK_DISPLAY: &str = "image_editor.overlay.mask_display";
+pub const OVERLAY_SHOW_MASK_OVERLAY: &str = "image_editor.overlay.show_mask_overlay";
+pub const OVERLAY_MASK_OVERLAY_MODE: &str = "image_editor.overlay.mask_overlay_mode";
+pub const OVERLAY_MASK_BLEND_FACTOR: &str = "image_editor.overlay.mask_blend_factor";
 pub const GIZMO_SHOW_NAVIGATE: &str = "image_editor.gizmo.show_navigate";
 pub const GIZMO_SHOW_ACTIVE_NODE: &str = "image_editor.gizmo.show_active_node";
 

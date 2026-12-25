@@ -1893,3 +1893,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22451 | The Strip tab edits the active strip | [app/melyth.md](app/melyth.md) |
 | D-22452 | Strip modifiers are cards in the Properties editor | [app/melyth.md](app/melyth.md) |
 | D-22453 | The Text editor's sidebar opens, and its rows work | [app/melyth.md](app/melyth.md) |
+| D-22454 | Masks are drawn in the Image and Clip editors | [app/melyth.md](app/melyth.md) |

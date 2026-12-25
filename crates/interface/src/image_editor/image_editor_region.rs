@@ -45,6 +45,7 @@ use crate::image_editor::tool_settings_layout::lay_out_tool_settings;
 use crate::image_editor::uv_editor_tools::{OneShotSelect, UvEditorTool};
 use crate::image_editor::uv_sculpt_radial::sculpt_radial_ring;
 use crate::image_editor::widget_commands::open_new_image_dialog;
+use crate::mask_overlay::mask_overlay_picture::MaskOverlayPicture;
 use crate::region::interface_region::InterfaceRegion;
 use crate::screen::editor_part::ImageMode;
 use crate::tree::node_id::TreePartId;
@@ -318,6 +319,10 @@ impl ImageEditorRegion {
             .collect()
     }
 
+    pub fn mask_overlay(&self) -> Option<&MaskOverlayPicture> {
+        self.snapshot.mask.canvas.overlay.as_ref().filter(|_| self.edits_masks())
+    }
+
     fn shows_scopes(&self) -> bool {
         self.settings.shows_sidebar && shown_sidebar_tab(&self.snapshot, &self.settings) == SidebarTab::Scopes
     }
@@ -344,6 +349,7 @@ impl ImageEditorRegion {
         SnapshotRequest {
             is_uv_editor: self.is_uv_editor,
             in_paint_mode: self.paints_in_space(),
+            edits_masks: self.edits_masks(),
             shown_image: self.settings.image,
             channels: self.settings.channels,
             wants_uv_layout: self.is_uv_editor || mode == ImageEditorMode::Paint,
