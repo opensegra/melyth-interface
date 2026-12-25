@@ -95,7 +95,7 @@ node	body	0			operator	template.action	Action		#642
 node	body	0			label	Shader Node Tree
 panel	material	MATERIAL_PT_custom_props	Custom Properties		1	0	3fffffc000000000000000001ffffffff	
 node	body	0			operator	wm.properties_add.material	New		
-panel	material	MESH_PT_gltf2_mesh_variants	glTF Material Variants		0	0		
+panel	material	MESH_PT_gltf2_mesh_variants	glTF Material Variants		0	0	when context.object && Object.type == "MESH" && AddonPreferences.KHR_materials_variants_ui && #Object.material_slots > 0	
 node	body	0	when		list	variants		3
 node	body	0	when		operator	scene.gltf2_variants_slot_add		ADD	
 node	body	0	when		operator	scene.gltf2_remove_material_variant		REMOVE	

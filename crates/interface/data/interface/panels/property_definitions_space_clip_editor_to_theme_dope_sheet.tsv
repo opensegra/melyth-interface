@@ -1,3 +1,81 @@
+SpaceClipEditor.scopes	Scopes	Scopes to visualize movie clip statistics	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+SpaceClipEditor.show_names	Show Names	Show track names and status	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceClipEditor.show_grid	Show Grid	Show grid showing lens distortion	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceClipEditor.show_stable	Show Stable	Show stable footage in editor (if stabilization is enabled)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceClipEditor.use_manual_calibration	Manual Calibration	Use manual calibration helpers	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceClipEditor.show_annotation	Show Annotation	Show annotations for this view	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+SpaceClipEditor.show_filters	Show Filters	Show filters for graph editor	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceClipEditor.show_graph_frames	Show Frames	Show curve for per-frame average error (camera motion should be solved first)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+SpaceClipEditor.show_graph_tracks_motion	Show Tracks Motion	Display speed curves for the selected tracks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+SpaceClipEditor.show_graph_tracks_error	Show Tracks Error	Display the reprojection error curve for selected tracks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceClipEditor.show_graph_only_selected	Only Show Selected	Only include channels relating to selected objects and data	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceClipEditor.show_graph_hidden	Display Hidden	Include channels from objects/bone that are not visible	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceClipEditor.show_red_channel	Show Red Channel	Show red channel in the frame	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+SpaceClipEditor.show_green_channel	Show Green Channel	Show green channel in the frame	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+SpaceClipEditor.show_blue_channel	Show Blue Channel	Show blue channel in the frame	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+SpaceClipEditor.use_grayscale_preview	Grayscale	Display frame in grayscale mode	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceClipEditor.show_seconds	Use Timecode	Show timing as a timecode instead of frames	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceClipEditor.annotation_source	Annotation Source	Where the annotation comes from	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:CLIP
+SpaceClipEditor.cursor_location	2D Cursor Location	2D cursor location for this view	Float	XYZ	NONE	2	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0
+SpaceClipEditor.pivot_point	Pivot Point	Pivot center for rotation/scaling	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:MEDIAN_POINT
+SpaceClipEditor.show_gizmo	Show Gizmo	Show gizmos of all types	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+SpaceClipEditor.show_gizmo_navigate	Navigate Gizmo	Viewport navigation gizmo	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+SpaceClipEditor.zoom_percentage	Zoom	Zoom percentage	Float	PERCENTAGE	NONE	0	0.4	80000.0	25.0	400.0	100.0	0	f:100.0
+SpaceClipEditor.overlay	Overlay Settings	Settings for display of overlays in the Movie Clip editor	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+SpaceClipOverlay.show_overlays	Show Overlays	Display overlays like cursor and annotations	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+SpaceClipOverlay.show_cursor	Show Overlays	Display 2D cursor	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+SpaceConsole.font_size	Font Size	Font size to use for displaying the text	Int	NONE	NONE	0	1.0	256.0	1.0	256.0	1.0	0	i:0
+SpaceConsole.select_start	select_start		Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+SpaceConsole.select_end	select_end		Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
+SpaceConsole.prompt	Prompt	Command line prompt	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+SpaceConsole.language	Language	Command line prompt language	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+SpaceConsole.history	History	Command history	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+SpaceConsole.scrollback	Output	Command output	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+SpaceDopeSheetEditor.show_region_footer	Footer		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceDopeSheetEditor.show_region_channels	Channels		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceDopeSheetEditor.show_region_ui	Sidebar		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceDopeSheetEditor.show_region_hud	Adjust Last Operation		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceDopeSheetEditor.mode	Mode	Editing context being displayed	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ACTION
+SpaceDopeSheetEditor.ui_mode	Mode	Editing context being displayed	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ACTION
+SpaceDopeSheetEditor.show_seconds	Use Timecode	Show timing as a timecode instead of frames	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceDopeSheetEditor.show_sliders	Show Sliders	Show sliders beside F-Curve channels	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceDopeSheetEditor.show_pose_markers	Show Pose Markers	Show markers belonging to the active action instead of Scene markers (Action and Shape Key Editors only)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceDopeSheetEditor.show_interpolation	Show Handles and Interpolation	Display keyframe handle types and non-Bézier interpolation modes	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceDopeSheetEditor.show_extremes	Show Curve Extremes	Mark keyframes where the key value flow changes direction, based on comparison with adjacent keys	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceDopeSheetEditor.show_markers	Show Markers	If any exists, show markers in a separate row at the bottom of the editor	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceDopeSheetEditor.use_auto_merge_keyframes	Auto-Merge Keyframes	Automatically merge nearby keyframes	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+SpaceDopeSheetEditor.use_realtime_update	Realtime Updates	When transforming keyframes, changes to the animation data are flushed to other views	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+SpaceDopeSheetEditor.use_marker_sync	Sync Markers	Sync Markers with keyframe edits	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceDopeSheetEditor.dopesheet	Dope Sheet	Settings for filtering animation data	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+SpaceDopeSheetEditor.show_cache	Show Cache	Show the status of cached frames in the timeline	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceDopeSheetEditor.cache_softbody	Softbody	Show the active object's softbody point cache	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceDopeSheetEditor.cache_particles	Particles	Show the active object's particle point cache	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceDopeSheetEditor.cache_cloth	Cloth	Show the active object's cloth point cache	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceDopeSheetEditor.cache_smoke	Smoke	Show the active object's smoke cache	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceDopeSheetEditor.cache_simulation_nodes	Simulation Nodes	Show the active object's simulation nodes cache and bake data	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceDopeSheetEditor.cache_dynamicpaint	Dynamic Paint	Show the active object's Dynamic Paint cache	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceDopeSheetEditor.cache_rigidbody	Rigid Body	Show the active object's Rigid Body cache	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceDopeSheetEditor.overlays	Overlay Settings	Settings for display of overlays	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+SpaceDopeSheetOverlay.show_overlays	Show Overlays	Display overlays	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+SpaceDopeSheetOverlay.show_scene_strip_range	Show Scene Strip Range	When using scene time synchronization in the sequence editor, display the range of the current scene strip	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceFileBrowser.show_region_toolbar	Toolbar		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceFileBrowser.show_region_tool_props	Toolbar		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceFileBrowser.show_region_ui	Sidebar		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceFileBrowser.browse_mode	Browsing Mode	Type of the File Editor view (regular file browsing or asset browsing)	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:FILES
+SpaceFileBrowser.params	Filebrowser Parameter	Parameters and Settings for the Filebrowser	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+SpaceFileBrowser.active_operator	Active Operator		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+SpaceFileBrowser.operator	Active Operator		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+SpaceFileBrowser.system_folders	System Folders	System's folders (usually root, available hard drives, etc)	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+SpaceFileBrowser.system_folders_active	Active System Folder	Index of active system folder (-1 if none)	Int	NONE	NONE	0	-32768.0	32767.0	-32768.0	32767.0	1.0	0	i:0
+SpaceFileBrowser.system_bookmarks	System Bookmarks	System's bookmarks	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+SpaceFileBrowser.system_bookmarks_active	Active System Bookmark	Index of active system bookmark (-1 if none)	Int	NONE	NONE	0	-32768.0	32767.0	-32768.0	32767.0	1.0	0	i:0
+SpaceFileBrowser.bookmarks	Bookmarks	User's bookmarks	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+SpaceFileBrowser.bookmarks_active	Active Bookmark	Index of active bookmark (-1 if none)	Int	NONE	NONE	0	-32768.0	32767.0	-32768.0	32767.0	1.0	0	i:0
+SpaceFileBrowser.recent_folders	Recent Folders		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+SpaceFileBrowser.recent_folders_active	Active Recent Folder	Index of active recent folder (-1 if none)	Int	NONE	NONE	0	-32768.0	32767.0	-32768.0	32767.0	1.0	0	i:0
+SpaceGraphEditor.show_region_footer	Footer		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceGraphEditor.show_region_channels	Channels		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+SpaceGraphEditor.show_region_ui	Sidebar		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 SpaceGraphEditor.show_region_hud	Adjust Last Operation		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 SpaceGraphEditor.mode	Mode	Editing context being displayed	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:FCURVES
 SpaceGraphEditor.show_seconds	Use Timecode	Show timing as a timecode instead of frames	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
@@ -800,81 +878,3 @@ ThemeDopeSheet.space	Theme Space	Settings for space	Pointer	NONE	NONE	0	-1.79769
 ThemeDopeSheet.grid	Grid		Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
 ThemeDopeSheet.keyframe_border	Keyframe Border	Color of keyframe border	Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
 ThemeDopeSheet.keyframe_border_selected	Keyframe Border Selected	Color of selected keyframe border	Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
-ThemeDopeSheet.keyframe_scale_factor	Keyframe Scale Factor	Scale factor for adjusting the height of keyframes	Float	NONE	NONE	0	0.8	5.0	0.8	5.0	10.0	3	f:1.0
-ThemeDopeSheet.summary	Summary	Color of summary channel	Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
-ThemeDopeSheet.anim_interpolation_linear	Linear Interpolation	Color of lines showing linear interpolation mode	Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
-ThemeDopeSheet.anim_interpolation_constant	Constant Interpolation	Color of lines showing constant interpolation mode	Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
-ThemeDopeSheet.anim_interpolation_other	Other Interpolation	Color of lines showing easings & dynamic interpolation mode	Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
-ThemeDopeSheet.simulated_frames	Simulated Frames		Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
-ThemeFileBrowser.space	Theme Space	Settings for space	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-ThemeFileBrowser.selected_file	Selected File		Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeFileBrowser.row_alternate	Alternate Rows	Overlay color on every other row	Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
-ThemeFontStyle.points	Points	Font size in points	Float	UNSIGNED	NONE	0	6.0	32.0	8.0	20.0	10.0	1	f:0.0
-ThemeFontStyle.character_weight	Character Weight	Weight of the characters. 100-900, 400 is normal.	Int	NONE	NONE	0	100.0	900.0	100.0	900.0	50.0	0	i:400
-ThemeFontStyle.shadow	Shadow Size	Shadow type (0 none, 3, 5 blur, 6 outline)	Int	NONE	NONE	0	0.0	6.0	0.0	6.0	1.0	0	i:0
-ThemeFontStyle.shadow_offset_x	Shadow X Offset	Shadow offset in pixels	Int	PIXEL	NONE	0	-10.0	10.0	-10.0	10.0	1.0	0	i:0
-ThemeFontStyle.shadow_offset_y	Shadow Y Offset	Shadow offset in pixels	Int	PIXEL	NONE	0	-10.0	10.0	-10.0	10.0	1.0	0	i:0
-ThemeFontStyle.shadow_alpha	Shadow Alpha		Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
-ThemeFontStyle.shadow_value	Shadow Brightness	Shadow color in gray value	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
-ThemeGradientColors.background_type	Background Type	Type of background in the 3D viewport	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:SINGLE_COLOR
-ThemeGradientColors.high_gradient	Gradient High/Off		Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeGradientColors.gradient	Gradient Low		Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeGraphEditor.space	Theme Space	Settings for space	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-ThemeGraphEditor.grid	Grid		Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeGraphEditor.vertex	Vertex		Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeGraphEditor.vertex_select	Vertex Select		Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeGraphEditor.vertex_active	Active Vertex		Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeGraphEditor.vertex_size	Vertex Size		Int	PIXEL	NONE	0	1.0	32.0	1.0	32.0	1.0	0	i:0
-ThemeImageEditor.space	Theme Space	Settings for space	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-ThemeImageEditor.grid	Grid		Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
-ThemeImageEditor.vertex	Vertex		Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeImageEditor.vertex_select	Vertex Select		Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeImageEditor.vertex_size	Vertex Size		Int	PIXEL	NONE	0	1.0	32.0	1.0	32.0	1.0	0	i:0
-ThemeImageEditor.face	Face		Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
-ThemeImageEditor.face_select	Face Selection		Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
-ThemeImageEditor.face_mode_select	Face Mode Selection		Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
-ThemeImageEditor.facedot_size	Face Dot Size		Int	PIXEL	NONE	0	1.0	10.0	1.0	10.0	1.0	0	i:0
-ThemeImageEditor.editmesh_active	Active Vertex/Edge/Face		Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
-ThemeImageEditor.wire_edit	Wire Edit		Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeImageEditor.edge_width	Edge Width		Int	PIXEL	NONE	0	1.0	32.0	1.0	32.0	1.0	0	i:0
-ThemeImageEditor.edge_select	Edge Select		Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeImageEditor.scope_back	Scope Region Background		Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
-ThemeImageEditor.preview_stitch_face	Stitch Preview Face		Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
-ThemeImageEditor.preview_stitch_edge	Stitch Preview Edge		Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
-ThemeImageEditor.preview_stitch_vert	Stitch Preview Vertex		Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
-ThemeImageEditor.preview_stitch_stitchable	Stitch Preview Stitchable		Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
-ThemeImageEditor.preview_stitch_unstitchable	Stitch Preview Unstitchable		Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
-ThemeImageEditor.preview_stitch_active	Stitch Preview Active Island		Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
-ThemeImageEditor.uv_shadow	Texture Paint/Modifier UVs		Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
-ThemeImageEditor.metadatabg	Metadata Background		Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeImageEditor.metadatatext	Metadata Text		Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeInfo.space	Theme Space	Settings for space	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-ThemeInfo.info_selected	Selected Line Background	Background color of selected line	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeInfo.info_selected_text	Selected Line Text Color	Text color of selected line	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeInfo.info_error_text	Error Icon Foreground	Foreground color of Error icon	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeInfo.info_warning_text	Warning Icon Foreground	Foreground color of Warning icon	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeInfo.info_info_text	Info Icon Foreground	Foreground color of Info icon	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeInfo.info_debug	Debug Icon Background	Background color of Debug icon	Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
-ThemeInfo.info_debug_text	Debug Icon Foreground	Foreground color of Debug icon	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeInfo.info_property	Property Icon Background	Background color of Property icon	Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
-ThemeInfo.info_property_text	Property Icon Foreground	Foreground color of Property icon	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeInfo.info_operator	Operator Icon Background	Background color of Operator icon	Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
-ThemeInfo.info_operator_text	Operator Icon Foreground	Foreground color of Operator icon	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeNLAEditor.space	Theme Space	Settings for space	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-ThemeNLAEditor.grid	Grid		Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeNLAEditor.active_action	Active Action	Animation data-block has active action	Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
-ThemeNLAEditor.active_action_unset	No Active Action	Animation data-block does not have active action	Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
-ThemeNLAEditor.strips	Strips	Unselected Action-Clip Strip	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeNLAEditor.strips_selected	Strips Selected	Selected Action-Clip Strip	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeNLAEditor.transition_strips	Transitions	Unselected Transition Strip	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeNLAEditor.transition_strips_selected	Transitions Selected	Selected Transition Strip	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeNLAEditor.meta_strips	Meta Strips	Unselected Meta Strip (for grouping related strips)	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeNLAEditor.meta_strips_selected	Meta Strips Selected	Selected Meta Strip (for grouping related strips)	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeNLAEditor.sound_strips	Sound Strips	Unselected Sound Strip (for timing speaker sounds)	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeNLAEditor.sound_strips_selected	Sound Strips Selected	Selected Sound Strip (for timing speaker sounds)	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeNLAEditor.tweak	Tweak	Color for strip/action being "tweaked" or edited	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeNLAEditor.tweak_duplicate	Tweak Duplicate Flag	Warning/error indicator color for strips referencing the strip being tweaked	Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0
-ThemeNLAEditor.keyframe_border	Keyframe Border	Color of keyframe border	Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
-ThemeNLAEditor.keyframe_border_selected	Keyframe Border Selected	Color of selected keyframe border	Float	COLOR_GAMMA	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
-ThemeNodeEditor.space	Theme Space	Settings for space	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-ThemeNodeEditor.grid	Grid		Float	COLOR_GAMMA	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0

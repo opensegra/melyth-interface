@@ -487,7 +487,6 @@ fn data_block_rows(block: &BarDataBlock, open: Option<&BarOperation>) -> Vec<Pan
     vec![aligned_row(children)]
 }
 
-pub const EDITOR_TYPE_WIDTH_POINTS: f32 = 36.0;
 
 pub fn operation_row(operation: PressedOperation, label: &str, icon: Option<&str>) -> PanelRow {
     PanelRow::Operator { operation, label: label.to_owned(), icon: icon.map(str::to_owned), enabled: true }
@@ -542,10 +541,6 @@ pub fn tooltip_row(text: &str, row: PanelRow) -> PanelRow {
 
 pub fn presented_row(look: RowLook, row: PanelRow) -> PanelRow {
     PanelRow::Presented { look, children: vec![row] }
-}
-
-pub fn gap_row(look: RowLook) -> PanelRow {
-    PanelRow::Presented { look, children: Vec::new() }
 }
 
 pub fn aligned_row(children: Vec<PanelRow>) -> PanelRow {

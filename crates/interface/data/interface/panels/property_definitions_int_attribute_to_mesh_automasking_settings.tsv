@@ -1,3 +1,81 @@
+IntAttribute.data	data		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+IntAttributeValue.value	value		Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
+Itasc.precision	Precision	Precision of convergence in case of reiteration	Float	NONE	NONE	0	0.0	0.1	0.0	0.1	10.0	3	f:0.0
+Itasc.iterations	Iterations	Maximum number of iterations for convergence in case of reiteration	Int	NONE	NONE	0	0.0	1000.0	0.0	1000.0	1.0	0	i:0
+Itasc.step_count	Num Steps	Divide the frame interval into this many steps	Int	NONE	NONE	0	1.0	50.0	1.0	50.0	1.0	0	i:0
+Itasc.translate_root_bones	Translate Roots	Translate root (i.e. parentless) bones to the armature origin	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Itasc.mode	Mode		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ANIMATION
+Itasc.reiteration_method	Reiteration	Defines if the solver is allowed to reiterate (converge until precision is met) on none, first or all frames	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NEVER
+Itasc.use_auto_step	Auto Step	Automatically determine the optimal number of steps for best performance/accuracy trade off	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Itasc.step_min	Min Step	Lower bound for timestep in second in case of automatic substeps	Float	FACTOR	NONE	0	0.0	0.1	0.0	0.1	10.0	3	f:0.0
+Itasc.step_max	Max Step	Higher bound for timestep in second in case of automatic substeps	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+Itasc.feedback	Feedback	Feedback coefficient for error correction, average response time is 1/feedback	Float	NONE	NONE	0	0.0	100.0	0.0	100.0	10.0	3	f:0.0
+Itasc.velocity_max	Max Velocity	Maximum joint velocity in radians/second	Float	NONE	NONE	0	0.0	100.0	0.0	100.0	10.0	3	f:0.0
+Itasc.solver	Solver	Solving method selection: automatic damping or manual damping	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:SDLS
+Itasc.damping_max	Damp	Maximum damping coefficient when singular value is nearly 0 (higher values produce results with more stability, less reactivity)	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+Itasc.damping_epsilon	Epsilon	Singular value under which damping is progressively applied (higher values produce results with more stability, less reactivity)	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+Key.reference_key	Reference Key		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Key.key_blocks	Key Blocks	Shape keys	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Key.animation_data	Animation Data	Animation data for this data-block	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Key.user	User	Data-block using these shape keys	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+Key.use_relative	Relative	Make shape keys relative, otherwise play through shapes as a sequence using the evaluation time	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Key.eval_time	Evaluation Time	Evaluation time for absolute shape keys	Float	NONE	NONE	0	0.0	1048574.0	0.0	1048574.0	10.0	3	f:0.0
+KeyConfig.name	Name	Name of the key configuration	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+KeyConfig.keymaps	Key Maps	Key maps configured as part of this configuration	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+KeyConfig.is_user_defined	User Defined	Indicates that a keyconfig was defined by the user	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KeyConfig.preferences	preferences		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+KeyConfigPreferences.mel_idname	mel_idname		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+KeyConfigurations.active	Active KeyConfig	Active key configuration (preset)	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+KeyConfigurations.default	Default Key Configuration	Default builtin key configuration	Pointer		NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+KeyConfigurations.addon	Add-on Key Configuration	Key configuration that can be extended by add-ons, and is added to the active configuration when handling events	Pointer		NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+KeyConfigurations.user	User Key Configuration	Final key configuration that combines keymaps from the active and add-on configurations, and can be edited by the user	Pointer		NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+KeyMap.name	Name	Name of the key map	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+KeyMap.mel_owner_id	Owner	Internal owner	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+KeyMap.space_type	Space Type	Optional space type keymap is associated with	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:EMPTY
+KeyMap.region_type	Region Type	Optional region type keymap is associated with	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:WINDOW
+KeyMap.keymap_items	Items	Items in the keymap, linking an operator to an input event	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+KeyMap.is_user_modified	User Defined	Keymap is defined by the user	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KeyMap.is_modal	Modal Keymap	Indicates that a keymap is used for translate modal events for an operator	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KeyMap.show_expanded_items	Items Expanded	Expanded in the user interface	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KeyMap.show_expanded_children	Children Expanded	Children expanded in the user interface	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KeyMap.modal_event_values	Modal Events	Give access to the possible event values of this modal keymap's items (#KeyMapItem.propvalue), for API introspection	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+KeyMapItem.idname	Identifier	Identifier of operator to call on input event	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+KeyMapItem.name	Name	Name of operator (translated) to call on input event	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+KeyMapItem.properties	Properties	Properties to set when the operator is called	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+KeyMapItem.map_type	Map Type	Type of event mapping	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:KEYBOARD
+KeyMapItem.type	Type	Type of event	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NONE
+KeyMapItem.value	Value		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NOTHING
+KeyMapItem.direction	Direction	The direction (only applies to drag events)	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ANY
+KeyMapItem.id	ID	ID of the item	Int	NONE	NONE	0	-32768.0	32767.0	-32768.0	32767.0	1.0	0	i:0
+KeyMapItem.any	Any	Any modifier keys pressed	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KeyMapItem.shift	Shift	Shift key pressed, -1 for any state	Int	NONE	NONE	0	-1.0	1.0	-1.0	1.0	1.0	0	i:0
+KeyMapItem.ctrl	Ctrl	Control key pressed, -1 for any state	Int	NONE	NONE	0	-1.0	1.0	-1.0	1.0	1.0	0	i:0
+KeyMapItem.alt	Alt	Alt key pressed, -1 for any state	Int	NONE	NONE	0	-1.0	1.0	-1.0	1.0	1.0	0	i:0
+KeyMapItem.oskey	OS Key	Operating system key pressed, -1 for any state	Int	NONE	NONE	0	-1.0	1.0	-1.0	1.0	1.0	0	i:0
+KeyMapItem.hyper	Hyper	Hyper key pressed, -1 for any state	Int	NONE	NONE	0	-1.0	1.0	-1.0	1.0	1.0	0	i:0
+KeyMapItem.shift_ui	Shift	Shift key pressed	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KeyMapItem.ctrl_ui	Ctrl	Control key pressed	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KeyMapItem.alt_ui	Alt	Alt key pressed	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KeyMapItem.oskey_ui	OS Key	Operating system key pressed	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KeyMapItem.hyper_ui	Hyper	Hyper key pressed. An additional modifier which can be configured on Linux, typically replacing CapsLock	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KeyMapItem.key_modifier	Key Modifier	Regular key pressed as a modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NONE
+KeyMapItem.repeat	Repeat	Active on key-repeat events (when a key is held)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KeyMapItem.show_expanded	Expanded	Show key map event and property details in the user interface	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KeyMapItem.propvalue	Property Value	The value this event translates to in a modal keymap	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NONE
+KeyMapItem.active	Active	Activate or deactivate item	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KeyMapItem.is_user_modified	User Modified	Is this keymap item modified by the user	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+KeyMapItem.is_user_defined	User Defined	Is this keymap item user defined (does not just replace a builtin item)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Keyframe.select_left_handle	Handle 1 selected	Left handle selection status	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Keyframe.select_right_handle	Handle 2 selected	Right handle selection status	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Keyframe.select_control_point	Select	Control point selection status	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+Keyframe.handle_left_type	Left Handle Type	Handle types	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:FREE
+Keyframe.handle_right_type	Right Handle Type	Handle types	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:FREE
+Keyframe.interpolation	Interpolation	Interpolation method to use for segment of the F-Curve from this Keyframe until the next Keyframe	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:CONSTANT
+Keyframe.type	Type	Type of keyframe (for visual purposes only)	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:KEYFRAME
+Keyframe.easing	Easing	Which ends of the segment between this and the next keyframe easing interpolation is applied to	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:AUTO
+Keyframe.back	Back	Amount of overshoot for 'back' easing	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
+Keyframe.amplitude	Amplitude	Amount to boost elastic bounces for 'elastic' easing	Float	NONE	NONE	0	0.0	3.402823466385289e38	0.0	3.402823466385289e38	10.0	3	f:0.0
+Keyframe.period	Period	Time between bounces for elastic easing	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
 Keyframe.handle_left	Left Handle	Coordinates of the left handle (before the control point)	Float	COORDINATES	NONE	2	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0
 Keyframe.co	Control Point	Coordinates of the control point	Float	COORDINATES	NONE	2	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0
 Keyframe.co_ui	Control Point	Coordinates of the control point. Note: Changing this value also updates the handles similar to using the graph editor transform operator	Float	COORDINATES	NONE	2	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0
@@ -800,81 +878,3 @@ MeshAutomaskingSettings.use_automasking_cavity	Cavity Mask	Do not affect vertice
 MeshAutomaskingSettings.use_automasking_cavity_inverted	Inverted Cavity Mask	Do not affect vertices within crevices, based on the surface curvature	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 MeshAutomaskingSettings.use_automasking_custom_cavity_curve	Custom Cavity Curve	Use custom curve	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 MeshAutomaskingSettings.use_automasking_start_normal	Area Normal	Affect only vertices with a similar normal to where the stroke starts	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-MeshAutomaskingSettings.use_automasking_view_normal	View Normal	Affect only vertices with a normal that faces the viewer	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-MeshAutomaskingSettings.use_automasking_view_occlusion	Occlusion	Only affect vertices that are not occluded by other faces (slower performance)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-MeshAutomaskingSettings.boundary_edges_propagation_steps	Propagation Steps	Distance where boundary edge automasking is going to protect vertices from the fully masked edge	Int	UNSIGNED	NONE	0	1.0	20.0	1.0	20.0	1.0	0	i:1
-MeshAutomaskingSettings.cavity_factor	Cavity Factor	The contrast of the cavity mask	Float	FACTOR	NONE	0	0.0	5.0	0.0	1.0	0.1	3	f:1.0
-MeshAutomaskingSettings.cavity_blur_steps	Blur Steps	The number of times the cavity mask is blurred	Int	NONE	NONE	0	0.0	25.0	0.0	10.0	1.0	0	i:0
-MeshAutomaskingSettings.cavity_curve	Cavity Curve	Curve used for the sensitivity	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-MeshAutomaskingSettings.cavity_curve_op	Cavity Curve	Curve used for the sensitivity	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-MeshAutomaskingSettings.start_normal_limit	Area Normal Limit	The range of angles that will be affected	Float	ANGLE	ROTATION	0	0.0001	3.141592653589793	0.0001	3.141592653589793	10.0	3	f:0.34906584
-MeshAutomaskingSettings.start_normal_falloff	Area Normal Falloff	Extend the angular range with a falloff gradient	Float	FACTOR	NONE	0	0.0001	1.0	0.0001	1.0	10.0	3	f:0.25
-MeshAutomaskingSettings.view_normal_limit	View Normal Limit	The range of angles that will be affected	Float	ANGLE	ROTATION	0	0.0001	3.141592653589793	0.0001	3.141592653589793	10.0	3	f:1.570796
-MeshAutomaskingSettings.view_normal_falloff	View Normal Falloff	Extend the angular range with a falloff gradient	Float	FACTOR	NONE	0	0.0001	1.0	0.0001	1.0	10.0	3	f:0.25
-MeshCacheModifier.cache_format	Format		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:MDD
-MeshCacheModifier.interpolation	Interpolation		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:LINEAR
-MeshCacheModifier.time_mode	Time Mode	Method to control playback time	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:FRAME
-MeshCacheModifier.play_mode	Play Mode		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:SCENE
-MeshCacheModifier.deform_mode	Deform Mode		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:OVERWRITE
-MeshCacheModifier.filepath	File Path	Path to external displacements file	String	FILE_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-MeshCacheModifier.factor	Influence	Influence of the deformation	Float	NONE	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:1.0
-MeshCacheModifier.vertex_group	Vertex Group	Name of the Vertex Group which determines the influence of the modifier per point	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-MeshCacheModifier.invert_vertex_group	Invert	Invert vertex group influence	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-MeshCacheModifier.forward_axis	Forward		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:POS_Y
-MeshCacheModifier.up_axis	Up		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:POS_Z
-MeshCacheModifier.flip_axis	Flip Axis		Boolean	NONE	NONE	3	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	bs:0,0,0
-MeshCacheModifier.frame_start	Frame Start	Add this to the start frame	Float	TIME	TIME	0	-1048574.0	1048574.0	-1048574.0	1048574.0	10.0	3	f:0.0
-MeshCacheModifier.frame_scale	Frame Scale	Evaluation time in seconds	Float	NONE	NONE	0	0.0	100.0	0.0	100.0	10.0	3	f:1.0
-MeshCacheModifier.eval_frame	Evaluation Frame	The frame to evaluate (starting at 0)	Float	NONE	NONE	0	0.0	1048574.0	0.0	1048574.0	10.0	3	f:0.0
-MeshCacheModifier.eval_time	Evaluation Time	Evaluation time in seconds	Float	NONE	NONE	0	0.0	3.402823466385289e38	0.0	3.402823466385289e38	10.0	3	f:0.0
-MeshCacheModifier.eval_factor	Evaluation Factor	Evaluation time in seconds	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
-MeshDeformModifier.object	Object	Mesh object to deform with	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-MeshDeformModifier.is_bound	Bound	Whether geometry has been bound to control cage	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-MeshDeformModifier.invert_vertex_group	Invert	Invert vertex group influence	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-MeshDeformModifier.vertex_group	Vertex Group	Vertex group name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-MeshDeformModifier.precision	Precision	The grid size for binding	Int	NONE	NONE	0	2.0	10.0	2.0	10.0	1.0	0	i:5
-MeshDeformModifier.use_dynamic_bind	Dynamic	Recompute binding dynamically on top of other deformers (slower and more memory consuming)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-MeshDeformModifier.method	Method	How the cage's weights are found	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:harmonic
-MeshEdge.vertices	Vertices	Vertex indices	Int	UNSIGNED	NONE	2	0.0	2147483647.0	0.0	10000.0	1.0	0	is:0,0
-MeshEdge.select	Select		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-MeshEdge.hide	Hide		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-MeshEdge.use_seam	Seam	Seam edge for UV unwrapping	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-MeshEdge.use_edge_sharp	Sharp	Sharp edge for shading	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-MeshEdge.is_loose	Loose	Edge is not connected to any faces	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-MeshEdge.index	Index	Index of this edge	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
-MeshLoop.vertex_index	Vertex	Vertex index	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
-MeshLoop.edge_index	Edge	Edge index	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
-MeshLoop.index	Index	Index of this loop	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
-MeshLoop.normal	Normal	The normal direction of the face corner, taking into account sharp faces, sharp edges, and custom normal data	Float	DIRECTION	NONE	3	-1.0	1.0	-1.0	1.0	10.0	3	fs:0.0,0.0,0.0
-MeshLoop.tangent	Tangent	Local space unit length tangent vector of this vertex for this face (must be computed beforehand using calc_tangents)	Float	DIRECTION	NONE	3	-1.0	1.0	-1.0	1.0	10.0	3	fs:0.0,0.0,0.0
-MeshLoop.bitangent_sign	Bitangent Sign	Sign of the bitangent vector of this vertex for this face (must be computed beforehand using calc_tangents, bitangent = bitangent_sign * cross(normal, tangent))	Float	NONE	NONE	0	-1.0	1.0	-1.0	1.0	10.0	3	f:0.0
-MeshLoop.bitangent	Bitangent	Bitangent vector of this vertex for this face (must be computed beforehand using calc_tangents, use it only if really needed, slower access than bitangent_sign)	Float	DIRECTION	NONE	3	-1.0	1.0	-1.0	1.0	10.0	3	fs:0.0,0.0,0.0
-MeshLoopColor.color	Color	Color in sRGB color space	Float	COLOR	NONE	4	0.0	1.0	0.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0
-MeshLoopColorLayer.name	Name	Name of Vertex color layer	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-MeshLoopColorLayer.active	Active	Sets the layer as active for display and editing	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-MeshLoopColorLayer.active_render	Active Render	Sets the layer as active for rendering	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-MeshLoopColorLayer.data	Data		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-MeshLoopTriangle.vertices	Vertices	Indices of triangle vertices	Int	UNSIGNED	NONE	3	0.0	2147483647.0	0.0	10000.0	1.0	0	is:0,0,0
-MeshLoopTriangle.loops	Loops	Indices of mesh loops that make up the triangle	Int	UNSIGNED	NONE	3	0.0	2147483647.0	0.0	10000.0	1.0	0	is:0,0,0
-MeshLoopTriangle.polygon_index	Polygon	Index of mesh face that the triangle is a part of	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
-MeshLoopTriangle.normal	Triangle Normal	Local space unit length normal vector for this triangle	Float	DIRECTION	NONE	3	-1.0	1.0	-1.0	1.0	10.0	3	fs:0.0,0.0,0.0
-MeshLoopTriangle.split_normals	Custom Normals	Local space unit length custom normal vectors of the face corners of this triangle	Float	DIRECTION	NONE	9	-1.0	1.0	-1.0	1.0	10.0	3	fs:0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-MeshLoopTriangle.area	Triangle Area	Area of this triangle	Float	UNSIGNED	NONE	0	0.0	3.402823466385289e38	0.0	10000.0	10.0	3	f:0.0
-MeshLoopTriangle.index	Index	Index of this loop triangle	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
-MeshLoopTriangle.material_index	Material Index	Material slot index of this triangle	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
-MeshLoopTriangle.use_smooth	Smooth		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-MeshNormalValue.vector	Vector	3D vector	Float	DIRECTION	NONE	3	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0
-MeshPolygon.vertices	Vertices	Vertex indices	Int	UNSIGNED	NONE	3	0.0	2147483647.0	0.0	10000.0	1.0	0	is:0,0,0
-MeshPolygon.loop_start	Loop Start	Index of the first loop of this face	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
-MeshPolygon.loop_total	Loop Total	Number of loops used by this face	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
-MeshPolygon.material_index	Material Index	Material slot index of this face	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
-MeshPolygon.select	Select		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-MeshPolygon.hide	Hide		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-MeshPolygon.use_smooth	Smooth		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-MeshPolygon.normal	Polygon Normal	Local space unit length normal vector for this face	Float	DIRECTION	NONE	3	-1.0	1.0	-1.0	1.0	10.0	3	fs:0.0,0.0,0.0
-MeshPolygon.center	Polygon Center	Center of this face	Float	XYZ	NONE	3	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	fs:0.0,0.0,0.0
-MeshPolygon.area	Polygon Area	Read only area of this face	Float	UNSIGNED	NONE	0	0.0	3.402823466385289e38	0.0	10000.0	10.0	3	f:0.0
-MeshPolygon.index	Index	Index of this face	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
-MeshPolygons.active	Active Polygon	The active face for this mesh	Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
-MeshSequenceCacheModifier.cache_file	Cache File		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-MeshSequenceCacheModifier.object_path	Object Path	Path to the object in the Alembic archive used to lookup geometric data	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:

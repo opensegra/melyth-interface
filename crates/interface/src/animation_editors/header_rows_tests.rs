@@ -63,7 +63,7 @@ fn the_graph_header_draws_its_recorded_rows_in_the_reference_s_order() {
             AREA_ONLY_SELECTED,
             AREA_SHOW_HIDDEN,
             AREA_ONLY_ERRORS,
-            "graph.ghost_curves_create",
+            "arriving.#2758.Create Ghost Curves",
             "menu.GRAPH_PT_filters",
             AREA_PIVOT,
             SNAP_KEYS,

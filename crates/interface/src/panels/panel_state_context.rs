@@ -73,26 +73,44 @@ pub struct ListedStates {
 impl ListedStates {
     fn of(listed_text: &str, negated: bool) -> Self {
         let names = state_names();
-        let mut members = vec![0_u64; names.names.len().div_ceil(MEMBER_BITS)];
-        let lists = |wanted: &str| listed_text.split(LISTED_SEPARATOR).any(|listed| listed == wanted);
+        let mut states = ListedStates {
+            members: vec![0_u64; names.names.len().div_ceil(MEMBER_BITS)],
+            negated,
+            names_independent_families: [false; INDEPENDENT_STATE_FAMILIES.len()],
+            names_only_cycles_debug: true,
+            listed_object_count: 0,
+            lists_developer_extras: false,
+            lists_object_mesh: false,
+            lists_cycles_debug: false,
+        };
 
         for listed in listed_text.split(LISTED_SEPARATOR) {
-            if let Some(index) = names.index_by_name.get(listed) {
-                members[index / MEMBER_BITS] |= 1_u64 << (index % MEMBER_BITS);
+            let traits = match names.index_by_name.get(listed) {
+                Some(index) => {
+                    states.members[index / MEMBER_BITS] |= 1_u64 << (index % MEMBER_BITS);
+                    names.traits[*index]
+                }
+                None => StateTraits::of(listed),
+            };
+
+            if let Some(family) = traits.independent_family {
+                states.names_independent_families[family] = true;
             }
+
+            states.names_only_cycles_debug &= traits.is_cycles_debug;
+            states.listed_object_count += usize::from(!traits.is_scene);
+            states.lists_developer_extras |= listed == DEVELOPER_EXTRAS_STATE;
+            states.lists_object_mesh |= listed == OBJECT_MESH_STATE;
+            states.lists_cycles_debug |= listed == cycles_debug_state_name();
         }
 
-        ListedStates {
-            members,
-            negated,
-            names_independent_families: INDEPENDENT_STATE_FAMILIES
-                .map(|family| listed_text.split(LISTED_SEPARATOR).any(|listed| state_family(listed) == family)),
-            names_only_cycles_debug: names_only_the_cycles_debug_states(listed_text, negated),
-            listed_object_count: listed_text.split(LISTED_SEPARATOR).filter(|name| !is_scene_state(name)).count(),
-            lists_developer_extras: lists(DEVELOPER_EXTRAS_STATE),
-            lists_object_mesh: lists(OBJECT_MESH_STATE),
-            lists_cycles_debug: lists(cycles_debug_state_name()),
+        if negated {
+            let member_count: u32 = states.members.iter().map(|word| word.count_ones()).sum();
+
+            states.names_only_cycles_debug = member_count as usize == names.index_by_name.len();
         }
+
+        states
     }
 
     fn shows(&self, state: &KnownState) -> bool {
@@ -149,8 +167,28 @@ pub struct PanelStateContext {
     shows_cycles_engine: bool,
 }
 
+#[derive(Clone, Copy)]
+struct StateTraits {
+    independent_family: Option<usize>,
+    is_scene: bool,
+    is_cycles_debug: bool,
+}
+
+impl StateTraits {
+    fn of(name: &str) -> StateTraits {
+        let family = state_family(name);
+
+        StateTraits {
+            independent_family: INDEPENDENT_STATE_FAMILIES.iter().position(|independent| *independent == family),
+            is_scene: SCENE_STATE_FAMILIES.contains(&family),
+            is_cycles_debug: name == CYCLES_DEBUG_STATE || name == CYCLES_DEBUG_STATE_ON_ANOTHER_SYSTEM,
+        }
+    }
+}
+
 struct StateNames {
     names: Vec<&'static str>,
+    traits: Vec<StateTraits>,
     index_by_name: HashMap<&'static str, usize>,
     object_count: usize,
 }
@@ -160,19 +198,16 @@ static STATE_NAMES: OnceLock<StateNames> = OnceLock::new();
 fn state_names() -> &'static StateNames {
     STATE_NAMES.get_or_init(|| {
         let names: Vec<&'static str> = PANEL_STATE_NAMES.lines().filter(|line| !line.is_empty()).collect();
-        let object_count = names.iter().filter(|name| !is_scene_state(name)).count();
+        let traits: Vec<StateTraits> = names.iter().map(|name| StateTraits::of(name)).collect();
+        let object_count = traits.iter().filter(|traits| !traits.is_scene).count();
         let mut index_by_name = HashMap::with_capacity(names.len());
 
         for (index, name) in names.iter().enumerate() {
             index_by_name.entry(*name).or_insert(index);
         }
 
-        StateNames { names, index_by_name, object_count }
+        StateNames { names, traits, index_by_name, object_count }
     })
-}
-
-fn is_scene_state(name: &str) -> bool {
-    SCENE_STATE_FAMILIES.contains(&state_family(name))
 }
 
 pub fn state_name_of(recorded: &str) -> Option<&'static str> {
@@ -439,16 +474,6 @@ impl PanelStateContext {
 
 fn names_the_cycles_engine(scene_states: &[&str]) -> bool {
     scene_states.iter().any(|recorded| state_name_of(recorded) == Some(CYCLES_ENGINE_STATE))
-}
-
-fn names_only_the_cycles_debug_states(listed_text: &str, negated: bool) -> bool {
-    let names_cycles_debug = |name: &str| name == CYCLES_DEBUG_STATE || name == CYCLES_DEBUG_STATE_ON_ANOTHER_SYSTEM;
-
-    if negated {
-        return state_names().names.iter().all(|name| listed_text.split('|').any(|found| found == *name));
-    }
-
-    listed_text.split('|').all(names_cycles_debug)
 }
 
 fn cycles_debug_state_name() -> &'static str {

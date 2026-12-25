@@ -285,6 +285,41 @@ FieldSettings.guide_kink_axis	Axis	Which axis to use for offset	Enum	NONE	NONE	0
 FieldSettings.guide_kink_frequency	Frequency	The frequency of the offset (1/total length)	Float	NONE	NONE	0	0.0	10.0	0.0	10.0	10.0	3	f:0.0
 FieldSettings.guide_kink_shape	Shape	Adjust the offset to the beginning/end	Float	NONE	NONE	0	-0.999	0.999	-0.999	0.999	10.0	3	f:0.0
 FieldSettings.guide_kink_amplitude	Amplitude	The amplitude of the offset	Float	NONE	NONE	0	0.0	10.0	0.0	10.0	10.0	3	f:0.0
+FileAssetSelectIDFilter.filter_action	Actions	Show Action data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileAssetSelectIDFilter.experimental_filter_armature	Armatures	Show Armature data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileAssetSelectIDFilter.filter_brush	Brushes	Show Brushes data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileAssetSelectIDFilter.experimental_filter_camera	Cameras	Show Camera data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileAssetSelectIDFilter.experimental_filter_cachefile	Cache Files	Show Cache File data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileAssetSelectIDFilter.experimental_filter_curve	Curves	Show Curve data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileAssetSelectIDFilter.experimental_filter_annotations	Annotations	Show Annotation data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileAssetSelectIDFilter.experimental_filter_grease_pencil	Grease Pencil	Show Grease Pencil data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileAssetSelectIDFilter.filter_group	Collections	Show Collection data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileAssetSelectIDFilter.experimental_filter_curves	Hair Curves	Show/hide Curves data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileAssetSelectIDFilter.experimental_filter_image	Images	Show Image data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileAssetSelectIDFilter.experimental_filter_light	Lights	Show Light data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileAssetSelectIDFilter.experimental_filter_light_probe	Light Probes	Show Light Probe data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileAssetSelectIDFilter.experimental_filter_linestyle	Freestyle Linestyles	Show Freestyle's Line Style data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileAssetSelectIDFilter.experimental_filter_lattice	Lattices	Show Lattice data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileAssetSelectIDFilter.filter_material	Materials	Show Material data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileAssetSelectIDFilter.experimental_filter_metaball	Metaballs	Show Metaball data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileAssetSelectIDFilter.experimental_filter_movie_clip	Movie Clips	Show Movie Clip data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileAssetSelectIDFilter.experimental_filter_mesh	Meshes	Show Mesh data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileAssetSelectIDFilter.experimental_filter_mask	Masks	Show Mask data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileAssetSelectIDFilter.filter_node_tree	Node Trees	Show Node Tree data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileAssetSelectIDFilter.filter_object	Objects	Show Object data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileAssetSelectIDFilter.experimental_filter_particle_settings	Particles Settings	Show Particle Settings data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileAssetSelectIDFilter.experimental_filter_palette	Palettes	Show Palette data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileAssetSelectIDFilter.experimental_filter_paint_curve	Paint Curves	Show Paint Curve data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileAssetSelectIDFilter.experimental_filter_pointcloud	Point Clouds	Show/hide Point Cloud data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileAssetSelectIDFilter.filter_scene	Scenes	Show Scene data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileAssetSelectIDFilter.experimental_filter_speaker	Speakers	Show Speaker data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileAssetSelectIDFilter.experimental_filter_sound	Sounds	Show Sound data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileAssetSelectIDFilter.experimental_filter_texture	Textures	Show Texture data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileAssetSelectIDFilter.experimental_filter_text	Texts	Show Text data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileAssetSelectIDFilter.experimental_filter_font	Fonts	Show Font data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileAssetSelectIDFilter.experimental_filter_volume	Volumes	Show/hide Volume data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileAssetSelectIDFilter.filter_world	Worlds	Show World data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileAssetSelectIDFilter.experimental_filter_work_space	Workspaces	Show workspace data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 FileAssetSelectParams.asset_library_reference	Asset Library		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ALL
 FileAssetSelectParams.catalog_id	Catalog UUID	The UUID of the catalog shown in the browser	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
 FileAssetSelectParams.asset_catalog_visibility	Catalog Visibility	Which assets to show based on catalog filter	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ALL
@@ -306,6 +341,49 @@ FileSelectEntry.name	Name		String	FILE_NAME	NONE	0	-1.7976931348623157e308	1.797
 FileSelectEntry.relative_path	Relative Path	Path relative to the directory currently displayed in the File Browser (includes the file name)	String	FILE_PATH	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
 FileSelectEntry.preview_icon_id	Icon ID	Unique integer identifying the preview of this file as an icon (zero means invalid)	Int	NONE	NONE	0	-2147483648.0	2147483647.0	-2147483648.0	2147483647.0	1.0	0	i:0
 FileSelectEntry.asset_data	Asset Data	Asset data, valid if the file represents an asset	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+FileSelectIDFilter.filter_action	Actions	Show Action data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.filter_armature	Armatures	Show Armature data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.filter_brush	Brushes	Show Brushes data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.filter_camera	Cameras	Show Camera data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.filter_cachefile	Cache Files	Show Cache File data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.filter_curve	Curves	Show Curve data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.filter_annotations	Annotations	Show Annotation data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.filter_grease_pencil	Grease Pencil	Show Grease Pencil data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.filter_group	Collections	Show Collection data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.filter_curves	Hair Curves	Show/hide Curves data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.filter_image	Images	Show Image data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.filter_light	Lights	Show Light data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.filter_light_probe	Light Probes	Show Light Probe data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.filter_linestyle	Freestyle Linestyles	Show Freestyle's Line Style data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.filter_lattice	Lattices	Show Lattice data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.filter_material	Materials	Show Material data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.filter_metaball	Metaballs	Show Metaball data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.filter_movie_clip	Movie Clips	Show Movie Clip data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.filter_mesh	Meshes	Show Mesh data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.filter_mask	Masks	Show Mask data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.filter_node_tree	Node Trees	Show Node Tree data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.filter_object	Objects	Show Object data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.filter_particle_settings	Particles Settings	Show Particle Settings data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.filter_palette	Palettes	Show Palette data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.filter_paint_curve	Paint Curves	Show Paint Curve data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.filter_pointcloud	Point Clouds	Show/hide Point Cloud data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.filter_scene	Scenes	Show Scene data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.filter_speaker	Speakers	Show Speaker data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.filter_sound	Sounds	Show Sound data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.filter_texture	Textures	Show Texture data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.filter_text	Texts	Show Text data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.filter_font	Fonts	Show Font data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.filter_volume	Volumes	Show/hide Volume data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.filter_world	Worlds	Show World data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.filter_work_space	Workspaces	Show workspace data-blocks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.category_scene	Scenes	Show scenes	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.category_animation	Animations	Show animation data	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.category_object	Objects & Collections	Show objects and collections	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.category_geometry	Geometry	Show meshes, curves, lattice, armatures and metaballs data	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.category_shading	Shading	Show materials, node-trees, textures and Freestyle's line-styles	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.category_image	Images & Sounds	Show images, movie clips, sounds and masks	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.category_environment	Environment	Show worlds, lights, cameras and speakers	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+FileSelectIDFilter.category_misc	Miscellaneous	Show other data types	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 FileSelectParams.title	Title	Title for the file browser	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
 FileSelectParams.directory	Directory	Directory displayed in the file browser	String	BYTE_STRING	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
 FileSelectParams.filename	File Name	Active file in the file browser	String	FILE_NAME	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
@@ -800,81 +878,3 @@ GreasePencil.stroke_depth_order	Stroke Depth Order	Defines how the strokes are o
 GreasePencil.ghost_before_range	Frames Before	Maximum number of frames to show before current frame (0 = don't show any frames before current)	Int	NONE	NONE	0	0.0	120.0	0.0	120.0	1.0	0	i:1
 GreasePencil.ghost_after_range	Frames After	Maximum number of frames to show after current frame (0 = don't show any frames after current)	Int	NONE	NONE	0	0.0	120.0	0.0	120.0	1.0	0	i:1
 GreasePencil.use_ghost_custom_colors	Use Custom Ghost Colors	Use custom colors for ghost frames	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-GreasePencil.before_color	Before Color	Base color for ghosts before the active frame	Float	COLOR	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.145098,0.419608,0.137255
-GreasePencil.after_color	After Color	Base color for ghosts after the active frame	Float	COLOR	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.12549,0.082353,0.529412
-GreasePencil.onion_mode	Mode	Mode to display frames	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ABSOLUTE
-GreasePencil.onion_keyframe_type	Filter by Type	Type of keyframe (for filtering)	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ALL
-GreasePencil.use_onion_fade	Fade	Display onion keyframes with a fade in color transparency	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-GreasePencil.use_onion_loop	Show Start Frame	Display onion keyframes for looping animations	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-GreasePencil.onion_factor	Onion Opacity	Change fade opacity of displayed onion frames	Float	NONE	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.5
-GreasePencilArmatureModifier.vertex_group_name	Vertex Group	Vertex group name for modulating the deform	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-GreasePencilArmatureModifier.invert_vertex_group	Invert Vertex Group	Invert vertex group weights	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-GreasePencilArmatureModifier.open_influence_panel	open_influence_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-GreasePencilArmatureModifier.object	Object	Armature object to deform with	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-GreasePencilArmatureModifier.use_bone_envelopes	Use Bone Envelopes	Bind Bone envelopes to armature modifier	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-GreasePencilArmatureModifier.use_vertex_groups	Use Vertex Groups	Bind vertex groups to armature modifier	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
-GreasePencilArmatureModifier.use_deform_preserve_volume	Preserve Volume	Deform rotation interpolation with quaternions	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-GreasePencilArrayModifier.tree_node_filter	Layer	Layer name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-GreasePencilArrayModifier.use_layer_pass_filter	Use Layer Pass	Use layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-GreasePencilArrayModifier.layer_pass_filter	Layer Pass	Layer pass filter	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
-GreasePencilArrayModifier.invert_layer_filter	Invert Layer	Invert layer filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-GreasePencilArrayModifier.invert_layer_pass_filter	Invert Layer Pass	Invert layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-GreasePencilArrayModifier.use_layer_group_filter	Layer Group	Filter by layer group name	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-GreasePencilArrayModifier.material_filter	Material	Material used for filtering	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-GreasePencilArrayModifier.use_material_pass_filter	Use Material Pass	Use material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-GreasePencilArrayModifier.material_pass_filter	Material Pass	Material pass	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
-GreasePencilArrayModifier.invert_material_filter	Invert Material	Invert material filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-GreasePencilArrayModifier.invert_material_pass_filter	Invert Material Pass	Invert material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-GreasePencilArrayModifier.open_constant_offset_panel	open_constant_offset_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-GreasePencilArrayModifier.open_relative_offset_panel	open_relative_offset_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-GreasePencilArrayModifier.open_object_offset_panel	open_object_offset_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-GreasePencilArrayModifier.open_randomize_panel	open_randomize_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-GreasePencilArrayModifier.open_influence_panel	open_influence_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-GreasePencilArrayModifier.count	Count	Number of items	Int	NONE	NONE	0	1.0	32767.0	1.0	50.0	1.0	0	i:2
-GreasePencilArrayModifier.offset_object	Offset Object	Use the location and rotation of another object to determine the distance and rotational change between arrayed items	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-GreasePencilArrayModifier.constant_offset	Constant Offset	Value for the distance between items	Float	TRANSLATION	LENGTH	3	-3.402823466385289e38	3.402823466385289e38	-3.402823466385289e38	3.402823466385289e38	1.0	5	fs:0.0,0.0,0.0
-GreasePencilArrayModifier.relative_offset	Relative Offset	The size of the geometry will determine the distance between arrayed items	Float	XYZ	NONE	3	-3.402823466385289e38	3.402823466385289e38	-3.402823466385289e38	3.402823466385289e38	1.0	5	fs:1.0,0.0,0.0
-GreasePencilArrayModifier.random_offset	Random Offset	Value for changes in location	Float	XYZ	NONE	3	-3.402823466385289e38	3.402823466385289e38	-3.402823466385289e38	3.402823466385289e38	1.0	5	fs:0.0,0.0,0.0
-GreasePencilArrayModifier.random_rotation	Random Rotation	Value for changes in rotation	Float	EULER	ROTATION	3	-3.402823466385289e38	3.402823466385289e38	-3.402823466385289e38	3.402823466385289e38	100.0	5	fs:0.0,0.0,0.0
-GreasePencilArrayModifier.random_scale	Scale	Value for changes in scale	Float	XYZ	NONE	3	-3.402823466385289e38	3.402823466385289e38	-3.402823466385289e38	3.402823466385289e38	1.0	5	fs:0.0,0.0,0.0
-GreasePencilArrayModifier.seed	Seed	Random seed	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:1
-GreasePencilArrayModifier.replace_material	Material	Index of the material used for generated strokes (0 keep original material)	Int	NONE	NONE	0	0.0	32767.0	0.0	32767.0	1.0	0	i:0
-GreasePencilArrayModifier.use_constant_offset	Offset	Enable offset	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-GreasePencilArrayModifier.use_object_offset	Use Object Offset	Add another object's transformation to the total offset	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-GreasePencilArrayModifier.use_relative_offset	Shift	Add an offset relative to the object's bounding box	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
-GreasePencilArrayModifier.use_uniform_random_scale	Uniform Scale	Use the same random seed for each scale axis for a uniform scale	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-GreasePencilBuildModifier.tree_node_filter	Layer	Layer name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-GreasePencilBuildModifier.use_layer_pass_filter	Use Layer Pass	Use layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-GreasePencilBuildModifier.layer_pass_filter	Layer Pass	Layer pass filter	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
-GreasePencilBuildModifier.invert_layer_filter	Invert Layer	Invert layer filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-GreasePencilBuildModifier.invert_layer_pass_filter	Invert Layer Pass	Invert layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-GreasePencilBuildModifier.use_layer_group_filter	Layer Group	Filter by layer group name	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-GreasePencilBuildModifier.material_filter	Material	Material used for filtering	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-GreasePencilBuildModifier.use_material_pass_filter	Use Material Pass	Use material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-GreasePencilBuildModifier.material_pass_filter	Material Pass	Material pass	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
-GreasePencilBuildModifier.invert_material_filter	Invert Material	Invert material filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-GreasePencilBuildModifier.invert_material_pass_filter	Invert Material Pass	Invert material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-GreasePencilBuildModifier.open_influence_panel	open_influence_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-GreasePencilBuildModifier.open_frame_range_panel	open_frame_range_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-GreasePencilBuildModifier.open_fading_panel	open_fading_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-GreasePencilBuildModifier.mode	Mode	How strokes are being built	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:SEQUENTIAL
-GreasePencilBuildModifier.transition	Transition	How are strokes animated (i.e. are they appearing or disappearing)	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:GROW
-GreasePencilBuildModifier.start_delay	Delay	Number of frames after each GP keyframe before the modifier has any effect	Float	NONE	NONE	0	0.0	1048574.0	0.0	200.0	1.0	2	f:0.0
-GreasePencilBuildModifier.length	Length	Maximum number of frames that the build effect can run for (unless another GP keyframe occurs before this time has elapsed)	Float	NONE	NONE	0	1.0	1048574.0	1.0	1000.0	1.0	2	f:100.0
-GreasePencilBuildModifier.concurrent_time_alignment	Time Alignment	How should strokes start to appear/disappear	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:START
-GreasePencilBuildModifier.time_mode	Timing	Use drawing speed, a number of frames, or a manual factor to build strokes	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:FRAMES
-GreasePencilBuildModifier.speed_factor	Speed Factor	Multiply recorded drawing speed by a factor	Float	FACTOR	NONE	0	0.0	100.0	0.0	5.0	0.001	2	f:1.2
-GreasePencilBuildModifier.speed_maxgap	Maximum Gap	The maximum gap between strokes in seconds	Float	NONE	NONE	0	0.0	100.0	0.0	4.0	0.01	2	f:0.5
-GreasePencilBuildModifier.use_restrict_frame_range	Restrict Frame Range	Only modify strokes during the specified frame range	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-GreasePencilBuildModifier.use_percentage	Restrict Visible Points	Use a percentage factor to determine the visible points	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-GreasePencilBuildModifier.percentage_factor	Factor	Defines how much of the stroke is visible	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
-GreasePencilBuildModifier.frame_start	Start Frame	Start Frame (when Restrict Frame Range is enabled)	Float	NONE	NONE	0	-1048574.0	1048574.0	-1048574.0	1048574.0	10.0	3	f:1.0
-GreasePencilBuildModifier.frame_end	End Frame	End Frame (when Restrict Frame Range is enabled)	Float	NONE	NONE	0	-1048574.0	1048574.0	-1048574.0	1048574.0	10.0	3	f:125.0
-GreasePencilBuildModifier.use_fading	Use Fading	Fade out strokes instead of directly cutting off	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-GreasePencilBuildModifier.fade_factor	Fade Factor	Defines how much of the stroke is fading in/out	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
-GreasePencilBuildModifier.target_vertex_group	Vertex Group	Output Vertex group	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-GreasePencilBuildModifier.fade_opacity_strength	Opacity Strength	How much strength fading applies on top of stroke opacity	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
-GreasePencilBuildModifier.fade_thickness_strength	Thickness Strength	How much strength fading applies on top of stroke thickness	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
-GreasePencilBuildModifier.object	Object	Object used as build starting position	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-GreasePencilColorModifier.tree_node_filter	Layer	Layer name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-GreasePencilColorModifier.use_layer_pass_filter	Use Layer Pass	Use layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0

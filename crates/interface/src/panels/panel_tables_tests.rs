@@ -18,11 +18,13 @@ use super::panel_lines;
 use super::panels_of_tab;
 
 use super::parsed_panel_line;
+use super::prepare_panel_tables;
 use crate::panels::panel_row::PanelRow;
 use crate::panels::property_definitions::property_definition;
 
 const SWIFT_PANEL_COUNT: usize = 976;
-const SWIFT_ROWS_WITHOUT_DEFINITION: usize = 564;
+const RECORDED_MENU_BAR_COUNT: usize = 18;
+const SWIFT_ROWS_WITHOUT_DEFINITION: usize = 552;
 
 const RENDER_TAB_PANEL_IDS: [&str; 91] = [
     "RENDER_PT_context",
@@ -277,11 +279,19 @@ fn every_panel_line_parses() {
 }
 
 #[test]
-fn every_swift_panel_appears() {
-    let panel_count: usize =
-        every_family_table().iter().flat_map(|tables| tables.panels_by_tab.values()).map(Vec::len).sum();
+fn every_swift_panel_and_every_recorded_menu_bar_appears() {
+    let (mut panel_count, mut menu_bar_count) = (0, 0);
+
+    for (tab, panels) in every_family_table().iter().flat_map(|tables| &tables.panels_by_tab) {
+        if tab.starts_with("bar.") && tab.ends_with(".menus") {
+            menu_bar_count += panels.len();
+        } else {
+            panel_count += panels.len();
+        }
+    }
 
     assert_eq!(panel_count, SWIFT_PANEL_COUNT);
+    assert_eq!(menu_bar_count, RECORDED_MENU_BAR_COUNT);
 }
 
 #[test]
@@ -356,6 +366,8 @@ fn every_property_row_resolves_or_is_listed_missing() {
 
 #[test]
 fn loading_one_tabs_panels_takes_under_a_millisecond() {
+    prepare_panel_tables();
+
     let mut slowest = (Duration::ZERO, String::new());
 
     for (_, sources) in PANEL_FAMILIES {

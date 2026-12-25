@@ -234,11 +234,11 @@ fn one_material_template_is_drawn_for_an_object_with_a_material() {
 }
 
 #[test]
-fn the_line_style_and_texture_use_nodes_toggles_read_their_own_fields() {
+fn the_line_style_and_texture_use_nodes_toggles_read_the_edited_id() {
     let paths: Vec<String> =
         property_paths_of(&node_bar().body).into_iter().filter(|path| path.ends_with(".use_nodes")).collect();
 
-    assert_eq!(paths, vec!["FreestyleLineStyle.use_nodes".to_owned(), "SpaceNodeEditor.id.use_nodes".to_owned()]);
+    assert_eq!(paths, vec!["SpaceNodeEditor.id.use_nodes".to_owned(), "SpaceNodeEditor.id.use_nodes".to_owned()]);
 }
 
 #[test]
@@ -253,6 +253,8 @@ fn the_shader_header_shows_the_editor_type_its_type_menu_then_its_menus() {
     );
 }
 
+const SAVE_PRESSED: &str = "save_pressed";
+
 fn preferences_save_label(label: Option<&str>) -> Option<String> {
     let read = read_of(&[
         ("Area.show_menus", ShownValue::Flag(true)),
@@ -262,7 +264,7 @@ fn preferences_save_label(label: Option<&str>) -> Option<String> {
     let fields = HashMap::new();
     let data_blocks = HashMap::new();
     let save = BarOperation::Pressed {
-        operation: PressedOperation::Menu { menu: "USERPREF_MT_save_load".to_owned() },
+        operation: PressedOperation::Menu { menu: SAVE_PRESSED.to_owned() },
         icon: None,
         tooltip: String::new(),
         look: None,
@@ -279,7 +281,7 @@ fn preferences_save_label(label: Option<&str>) -> Option<String> {
         data_blocks: &data_blocks,
     };
 
-    labels_of(&header_bar_rows("preferences", "header", &values), "USERPREF_MT_save_load")
+    labels_of(&header_bar_rows("preferences", "header", &values), SAVE_PRESSED)
 }
 
 fn labels_of(rows: &[PanelRow], menu: &str) -> Option<String> {

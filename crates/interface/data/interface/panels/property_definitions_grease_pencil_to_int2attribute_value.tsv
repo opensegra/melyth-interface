@@ -1,3 +1,81 @@
+GreasePencil.before_color	Before Color	Base color for ghosts before the active frame	Float	COLOR	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.145098,0.419608,0.137255
+GreasePencil.after_color	After Color	Base color for ghosts after the active frame	Float	COLOR	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.12549,0.082353,0.529412
+GreasePencil.onion_mode	Mode	Mode to display frames	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ABSOLUTE
+GreasePencil.onion_keyframe_type	Filter by Type	Type of keyframe (for filtering)	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ALL
+GreasePencil.use_onion_fade	Fade	Display onion keyframes with a fade in color transparency	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencil.use_onion_loop	Show Start Frame	Display onion keyframes for looping animations	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencil.onion_factor	Onion Opacity	Change fade opacity of displayed onion frames	Float	NONE	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.5
+GreasePencilArmatureModifier.vertex_group_name	Vertex Group	Vertex group name for modulating the deform	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilArmatureModifier.invert_vertex_group	Invert Vertex Group	Invert vertex group weights	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilArmatureModifier.open_influence_panel	open_influence_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilArmatureModifier.object	Object	Armature object to deform with	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilArmatureModifier.use_bone_envelopes	Use Bone Envelopes	Bind Bone envelopes to armature modifier	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilArmatureModifier.use_vertex_groups	Use Vertex Groups	Bind vertex groups to armature modifier	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+GreasePencilArmatureModifier.use_deform_preserve_volume	Preserve Volume	Deform rotation interpolation with quaternions	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilArrayModifier.tree_node_filter	Layer	Layer name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilArrayModifier.use_layer_pass_filter	Use Layer Pass	Use layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilArrayModifier.layer_pass_filter	Layer Pass	Layer pass filter	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilArrayModifier.invert_layer_filter	Invert Layer	Invert layer filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilArrayModifier.invert_layer_pass_filter	Invert Layer Pass	Invert layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilArrayModifier.use_layer_group_filter	Layer Group	Filter by layer group name	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilArrayModifier.material_filter	Material	Material used for filtering	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilArrayModifier.use_material_pass_filter	Use Material Pass	Use material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilArrayModifier.material_pass_filter	Material Pass	Material pass	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilArrayModifier.invert_material_filter	Invert Material	Invert material filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilArrayModifier.invert_material_pass_filter	Invert Material Pass	Invert material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilArrayModifier.open_constant_offset_panel	open_constant_offset_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilArrayModifier.open_relative_offset_panel	open_relative_offset_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilArrayModifier.open_object_offset_panel	open_object_offset_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilArrayModifier.open_randomize_panel	open_randomize_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilArrayModifier.open_influence_panel	open_influence_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilArrayModifier.count	Count	Number of items	Int	NONE	NONE	0	1.0	32767.0	1.0	50.0	1.0	0	i:2
+GreasePencilArrayModifier.offset_object	Offset Object	Use the location and rotation of another object to determine the distance and rotational change between arrayed items	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilArrayModifier.constant_offset	Constant Offset	Value for the distance between items	Float	TRANSLATION	LENGTH	3	-3.402823466385289e38	3.402823466385289e38	-3.402823466385289e38	3.402823466385289e38	1.0	5	fs:0.0,0.0,0.0
+GreasePencilArrayModifier.relative_offset	Relative Offset	The size of the geometry will determine the distance between arrayed items	Float	XYZ	NONE	3	-3.402823466385289e38	3.402823466385289e38	-3.402823466385289e38	3.402823466385289e38	1.0	5	fs:1.0,0.0,0.0
+GreasePencilArrayModifier.random_offset	Random Offset	Value for changes in location	Float	XYZ	NONE	3	-3.402823466385289e38	3.402823466385289e38	-3.402823466385289e38	3.402823466385289e38	1.0	5	fs:0.0,0.0,0.0
+GreasePencilArrayModifier.random_rotation	Random Rotation	Value for changes in rotation	Float	EULER	ROTATION	3	-3.402823466385289e38	3.402823466385289e38	-3.402823466385289e38	3.402823466385289e38	100.0	5	fs:0.0,0.0,0.0
+GreasePencilArrayModifier.random_scale	Scale	Value for changes in scale	Float	XYZ	NONE	3	-3.402823466385289e38	3.402823466385289e38	-3.402823466385289e38	3.402823466385289e38	1.0	5	fs:0.0,0.0,0.0
+GreasePencilArrayModifier.seed	Seed	Random seed	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:1
+GreasePencilArrayModifier.replace_material	Material	Index of the material used for generated strokes (0 keep original material)	Int	NONE	NONE	0	0.0	32767.0	0.0	32767.0	1.0	0	i:0
+GreasePencilArrayModifier.use_constant_offset	Offset	Enable offset	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilArrayModifier.use_object_offset	Use Object Offset	Add another object's transformation to the total offset	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilArrayModifier.use_relative_offset	Shift	Add an offset relative to the object's bounding box	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
+GreasePencilArrayModifier.use_uniform_random_scale	Uniform Scale	Use the same random seed for each scale axis for a uniform scale	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilBuildModifier.tree_node_filter	Layer	Layer name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilBuildModifier.use_layer_pass_filter	Use Layer Pass	Use layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilBuildModifier.layer_pass_filter	Layer Pass	Layer pass filter	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilBuildModifier.invert_layer_filter	Invert Layer	Invert layer filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilBuildModifier.invert_layer_pass_filter	Invert Layer Pass	Invert layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilBuildModifier.use_layer_group_filter	Layer Group	Filter by layer group name	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilBuildModifier.material_filter	Material	Material used for filtering	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilBuildModifier.use_material_pass_filter	Use Material Pass	Use material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilBuildModifier.material_pass_filter	Material Pass	Material pass	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
+GreasePencilBuildModifier.invert_material_filter	Invert Material	Invert material filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilBuildModifier.invert_material_pass_filter	Invert Material Pass	Invert material pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilBuildModifier.open_influence_panel	open_influence_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilBuildModifier.open_frame_range_panel	open_frame_range_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilBuildModifier.open_fading_panel	open_fading_panel		Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilBuildModifier.mode	Mode	How strokes are being built	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:SEQUENTIAL
+GreasePencilBuildModifier.transition	Transition	How are strokes animated (i.e. are they appearing or disappearing)	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:GROW
+GreasePencilBuildModifier.start_delay	Delay	Number of frames after each GP keyframe before the modifier has any effect	Float	NONE	NONE	0	0.0	1048574.0	0.0	200.0	1.0	2	f:0.0
+GreasePencilBuildModifier.length	Length	Maximum number of frames that the build effect can run for (unless another GP keyframe occurs before this time has elapsed)	Float	NONE	NONE	0	1.0	1048574.0	1.0	1000.0	1.0	2	f:100.0
+GreasePencilBuildModifier.concurrent_time_alignment	Time Alignment	How should strokes start to appear/disappear	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:START
+GreasePencilBuildModifier.time_mode	Timing	Use drawing speed, a number of frames, or a manual factor to build strokes	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:FRAMES
+GreasePencilBuildModifier.speed_factor	Speed Factor	Multiply recorded drawing speed by a factor	Float	FACTOR	NONE	0	0.0	100.0	0.0	5.0	0.001	2	f:1.2
+GreasePencilBuildModifier.speed_maxgap	Maximum Gap	The maximum gap between strokes in seconds	Float	NONE	NONE	0	0.0	100.0	0.0	4.0	0.01	2	f:0.5
+GreasePencilBuildModifier.use_restrict_frame_range	Restrict Frame Range	Only modify strokes during the specified frame range	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilBuildModifier.use_percentage	Restrict Visible Points	Use a percentage factor to determine the visible points	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilBuildModifier.percentage_factor	Factor	Defines how much of the stroke is visible	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+GreasePencilBuildModifier.frame_start	Start Frame	Start Frame (when Restrict Frame Range is enabled)	Float	NONE	NONE	0	-1048574.0	1048574.0	-1048574.0	1048574.0	10.0	3	f:1.0
+GreasePencilBuildModifier.frame_end	End Frame	End Frame (when Restrict Frame Range is enabled)	Float	NONE	NONE	0	-1048574.0	1048574.0	-1048574.0	1048574.0	10.0	3	f:125.0
+GreasePencilBuildModifier.use_fading	Use Fading	Fade out strokes instead of directly cutting off	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+GreasePencilBuildModifier.fade_factor	Fade Factor	Defines how much of the stroke is fading in/out	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+GreasePencilBuildModifier.target_vertex_group	Vertex Group	Output Vertex group	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilBuildModifier.fade_opacity_strength	Opacity Strength	How much strength fading applies on top of stroke opacity	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+GreasePencilBuildModifier.fade_thickness_strength	Thickness Strength	How much strength fading applies on top of stroke thickness	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
+GreasePencilBuildModifier.object	Object	Object used as build starting position	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+GreasePencilColorModifier.tree_node_filter	Layer	Layer name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
+GreasePencilColorModifier.use_layer_pass_filter	Use Layer Pass	Use layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 GreasePencilColorModifier.layer_pass_filter	Layer Pass	Layer pass filter	Int	NONE	NONE	0	0.0	100.0	0.0	100.0	1.0	0	i:0
 GreasePencilColorModifier.invert_layer_filter	Invert Layer	Invert layer filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 GreasePencilColorModifier.invert_layer_pass_filter	Invert Layer Pass	Invert layer pass filter	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
@@ -800,81 +878,3 @@ ImageUser.tile	Tile	Tile in tiled image	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0
 IndexSwitchItem.identifier	Identifier	Consistent identifier used for the item	Int	NONE	NONE	0	-2147483648.0	2147483647.0	0.0	2147483647.0	1.0	0	i:0
 Int2Attribute.data	data		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 Int2AttributeValue.value	Vector	2D vector	Int	NONE	NONE	2	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	is:0,0
-IntAttribute.data	data		Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-IntAttributeValue.value	value		Int	NONE	NONE	0	-2147483648.0	2147483647.0	-10000.0	10000.0	1.0	0	i:0
-Itasc.precision	Precision	Precision of convergence in case of reiteration	Float	NONE	NONE	0	0.0	0.1	0.0	0.1	10.0	3	f:0.0
-Itasc.iterations	Iterations	Maximum number of iterations for convergence in case of reiteration	Int	NONE	NONE	0	0.0	1000.0	0.0	1000.0	1.0	0	i:0
-Itasc.step_count	Num Steps	Divide the frame interval into this many steps	Int	NONE	NONE	0	1.0	50.0	1.0	50.0	1.0	0	i:0
-Itasc.translate_root_bones	Translate Roots	Translate root (i.e. parentless) bones to the armature origin	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Itasc.mode	Mode		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ANIMATION
-Itasc.reiteration_method	Reiteration	Defines if the solver is allowed to reiterate (converge until precision is met) on none, first or all frames	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NEVER
-Itasc.use_auto_step	Auto Step	Automatically determine the optimal number of steps for best performance/accuracy trade off	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Itasc.step_min	Min Step	Lower bound for timestep in second in case of automatic substeps	Float	FACTOR	NONE	0	0.0	0.1	0.0	0.1	10.0	3	f:0.0
-Itasc.step_max	Max Step	Higher bound for timestep in second in case of automatic substeps	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
-Itasc.feedback	Feedback	Feedback coefficient for error correction, average response time is 1/feedback	Float	NONE	NONE	0	0.0	100.0	0.0	100.0	10.0	3	f:0.0
-Itasc.velocity_max	Max Velocity	Maximum joint velocity in radians/second	Float	NONE	NONE	0	0.0	100.0	0.0	100.0	10.0	3	f:0.0
-Itasc.solver	Solver	Solving method selection: automatic damping or manual damping	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:SDLS
-Itasc.damping_max	Damp	Maximum damping coefficient when singular value is nearly 0 (higher values produce results with more stability, less reactivity)	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
-Itasc.damping_epsilon	Epsilon	Singular value under which damping is progressively applied (higher values produce results with more stability, less reactivity)	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.0
-Key.reference_key	Reference Key		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Key.key_blocks	Key Blocks	Shape keys	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Key.animation_data	Animation Data	Animation data for this data-block	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Key.user	User	Data-block using these shape keys	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-Key.use_relative	Relative	Make shape keys relative, otherwise play through shapes as a sequence using the evaluation time	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Key.eval_time	Evaluation Time	Evaluation time for absolute shape keys	Float	NONE	NONE	0	0.0	1048574.0	0.0	1048574.0	10.0	3	f:0.0
-KeyConfig.name	Name	Name of the key configuration	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-KeyConfig.keymaps	Key Maps	Key maps configured as part of this configuration	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-KeyConfig.is_user_defined	User Defined	Indicates that a keyconfig was defined by the user	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-KeyConfig.preferences	preferences		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-KeyConfigPreferences.mel_idname	mel_idname		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-KeyConfigurations.active	Active KeyConfig	Active key configuration (preset)	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-KeyConfigurations.default	Default Key Configuration	Default builtin key configuration	Pointer		NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-KeyConfigurations.addon	Add-on Key Configuration	Key configuration that can be extended by add-ons, and is added to the active configuration when handling events	Pointer		NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-KeyConfigurations.user	User Key Configuration	Final key configuration that combines keymaps from the active and add-on configurations, and can be edited by the user	Pointer		NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-KeyMap.name	Name	Name of the key map	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-KeyMap.mel_owner_id	Owner	Internal owner	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-KeyMap.space_type	Space Type	Optional space type keymap is associated with	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:EMPTY
-KeyMap.region_type	Region Type	Optional region type keymap is associated with	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:WINDOW
-KeyMap.keymap_items	Items	Items in the keymap, linking an operator to an input event	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-KeyMap.is_user_modified	User Defined	Keymap is defined by the user	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-KeyMap.is_modal	Modal Keymap	Indicates that a keymap is used for translate modal events for an operator	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-KeyMap.show_expanded_items	Items Expanded	Expanded in the user interface	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-KeyMap.show_expanded_children	Children Expanded	Children expanded in the user interface	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-KeyMap.modal_event_values	Modal Events	Give access to the possible event values of this modal keymap's items (#KeyMapItem.propvalue), for API introspection	Collection	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-KeyMapItem.idname	Identifier	Identifier of operator to call on input event	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-KeyMapItem.name	Name	Name of operator (translated) to call on input event	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
-KeyMapItem.properties	Properties	Properties to set when the operator is called	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
-KeyMapItem.map_type	Map Type	Type of event mapping	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:KEYBOARD
-KeyMapItem.type	Type	Type of event	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NONE
-KeyMapItem.value	Value		Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NOTHING
-KeyMapItem.direction	Direction	The direction (only applies to drag events)	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:ANY
-KeyMapItem.id	ID	ID of the item	Int	NONE	NONE	0	-32768.0	32767.0	-32768.0	32767.0	1.0	0	i:0
-KeyMapItem.any	Any	Any modifier keys pressed	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-KeyMapItem.shift	Shift	Shift key pressed, -1 for any state	Int	NONE	NONE	0	-1.0	1.0	-1.0	1.0	1.0	0	i:0
-KeyMapItem.ctrl	Ctrl	Control key pressed, -1 for any state	Int	NONE	NONE	0	-1.0	1.0	-1.0	1.0	1.0	0	i:0
-KeyMapItem.alt	Alt	Alt key pressed, -1 for any state	Int	NONE	NONE	0	-1.0	1.0	-1.0	1.0	1.0	0	i:0
-KeyMapItem.oskey	OS Key	Operating system key pressed, -1 for any state	Int	NONE	NONE	0	-1.0	1.0	-1.0	1.0	1.0	0	i:0
-KeyMapItem.hyper	Hyper	Hyper key pressed, -1 for any state	Int	NONE	NONE	0	-1.0	1.0	-1.0	1.0	1.0	0	i:0
-KeyMapItem.shift_ui	Shift	Shift key pressed	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-KeyMapItem.ctrl_ui	Ctrl	Control key pressed	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-KeyMapItem.alt_ui	Alt	Alt key pressed	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-KeyMapItem.oskey_ui	OS Key	Operating system key pressed	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-KeyMapItem.hyper_ui	Hyper	Hyper key pressed. An additional modifier which can be configured on Linux, typically replacing CapsLock	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-KeyMapItem.key_modifier	Key Modifier	Regular key pressed as a modifier	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NONE
-KeyMapItem.repeat	Repeat	Active on key-repeat events (when a key is held)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-KeyMapItem.show_expanded	Expanded	Show key map event and property details in the user interface	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-KeyMapItem.propvalue	Property Value	The value this event translates to in a modal keymap	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:NONE
-KeyMapItem.active	Active	Activate or deactivate item	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-KeyMapItem.is_user_modified	User Modified	Is this keymap item modified by the user	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-KeyMapItem.is_user_defined	User Defined	Is this keymap item user defined (does not just replace a builtin item)	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Keyframe.select_left_handle	Handle 1 selected	Left handle selection status	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Keyframe.select_right_handle	Handle 2 selected	Right handle selection status	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Keyframe.select_control_point	Select	Control point selection status	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
-Keyframe.handle_left_type	Left Handle Type	Handle types	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:FREE
-Keyframe.handle_right_type	Right Handle Type	Handle types	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:FREE
-Keyframe.interpolation	Interpolation	Interpolation method to use for segment of the F-Curve from this Keyframe until the next Keyframe	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:CONSTANT
-Keyframe.type	Type	Type of keyframe (for visual purposes only)	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:KEYFRAME
-Keyframe.easing	Easing	Which ends of the segment between this and the next keyframe easing interpolation is applied to	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:AUTO
-Keyframe.back	Back	Amount of overshoot for 'back' easing	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0
-Keyframe.amplitude	Amplitude	Amount to boost elastic bounces for 'elastic' easing	Float	NONE	NONE	0	0.0	3.402823466385289e38	0.0	3.402823466385289e38	10.0	3	f:0.0
-Keyframe.period	Period	Time between bounces for elastic easing	Float	NONE	NONE	0	-3.402823466385289e38	3.402823466385289e38	-10000.0	10000.0	10.0	3	f:0.0

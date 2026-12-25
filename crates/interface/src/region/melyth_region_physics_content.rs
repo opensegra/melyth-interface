@@ -6,12 +6,15 @@ use std::sync::LazyLock;
 use crate::panels::properties_content::{PhysicsCard, PhysicsEnableButton, PropertiesContent};
 use melyth_action_values::document::part::id::PartId;
 use melyth_action_values::rigging::object::kind::ObjectKind;
+use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_operators::physics_card_lists::active_canvas_surface;
 
 use crate::region::path_key_quoting::quoted;
 
 const PHYSICS_TAB: &str = "physics";
 const PARTICLES_TAB: &str = "particles";
+const PARTICLE_SYSTEM_READ: &str = "context.particle_system";
+const PINNED_BLOCK_READ: &str = "SpaceProperties.pin_id";
 const SCENE_TAB: &str = "scene";
 
 const MODIFIER_CARDS: [(&str, &str); 6] = [
@@ -59,7 +62,15 @@ pub fn add_physics_content(engine: &EngineSnapshot, part: Option<PartId>, conten
         });
     }
 
-    let Some(holders) = physics_holders_of(engine, part) else { return };
+    let holders = physics_holders_of(engine, part);
+    let has_particle_system = holders.as_ref().is_some_and(|found| found.particle_systems > 0);
+
+    content.local_values.extend([
+        (PARTICLE_SYSTEM_READ.to_owned(), ShownValue::Flag(has_particle_system)),
+        (PINNED_BLOCK_READ.to_owned(), ShownValue::Flag(false)),
+    ]);
+
+    let Some(holders) = holders else { return };
 
     content.physics.extend(physics_cards_of(&holders));
     content.physics_buttons = enable_buttons_of(&holders);
