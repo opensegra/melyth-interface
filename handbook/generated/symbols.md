@@ -123,6 +123,7 @@ The pure-Rust host: the window, its events and the run loop that drives the inte
 | `HostPanelWindow::holds` | method | apps/melyth/src/host_panel_window.rs |
 | `HostPanelWindow::point_of` | method | apps/melyth/src/host_panel_window.rs |
 | `HostPanelWindow::closed_by_hand` | method | apps/melyth/src/host_panel_window.rs |
+| `HostPanelWindow::raised` | method | apps/melyth/src/host_panel_window.rs |
 | `HostPanelWindow::closed` | method | apps/melyth/src/host_panel_window.rs |
 | `DRAG_THRESHOLD_POINTS` | const | apps/melyth/src/host_pointer_gesture.rs |
 | `DOUBLE_CLICK_COUNT` | const | apps/melyth/src/host_pointer_gesture.rs |
@@ -198,6 +199,7 @@ The pure-Rust host: the window, its events and the run loop that drives the inte
 | `HostWindow::size_points` | method | apps/melyth/src/host_window.rs |
 | `HostWindow::pixels_per_point` | method | apps/melyth/src/host_window.rs |
 | `HostWindow::shown` | method | apps/melyth/src/host_window.rs |
+| `HostWindow::raised` | method | apps/melyth/src/host_window.rs |
 | `HostWindow::toggle_full_screen` | method | apps/melyth/src/host_window.rs |
 | `HostWindow::closed_by_hand` | method | apps/melyth/src/host_window.rs |
 | `HostWindow::closed` | method | apps/melyth/src/host_window.rs |
@@ -266,9 +268,13 @@ The pure-Rust host: the window, its events and the run loop that drives the inte
 | `InterfaceSession::area_maximized` | method | apps/melyth/src/interface_session/area_tree_runs.rs |
 | `ChildWindow` | struct | apps/melyth/src/interface_session/child_window_store.rs |
 | `ChildWindows` | struct | apps/melyth/src/interface_session/child_window_store.rs |
+| `ChildWindowChange` | enum | apps/melyth/src/interface_session/child_window_store.rs |
+| `ChildWindows::raise_render_window` | method | apps/melyth/src/interface_session/child_window_store.rs |
+| `ChildWindows::dismiss_render_window` | method | apps/melyth/src/interface_session/child_window_store.rs |
 | `InterfaceSession::take_window_requests` | method | apps/melyth/src/interface_session/child_windows.rs |
 | `InterfaceSession::open_child_window` | method | apps/melyth/src/interface_session/child_windows.rs |
 | `InterfaceSession::close_child_window` | method | apps/melyth/src/interface_session/child_windows.rs |
+| `InterfaceSession::take_window_changes` | method | apps/melyth/src/interface_session/child_windows.rs |
 | `InterfaceSession::child_window_resized` | method | apps/melyth/src/interface_session/child_windows.rs |
 | `InterfaceSession::child_window_responds` | method | apps/melyth/src/interface_session/child_windows.rs |
 | `InterfaceSession::refreshed_child_windows` | method | apps/melyth/src/interface_session/child_windows.rs |
@@ -7428,6 +7434,11 @@ Melyth interface: 38 modules as one library
 | `InterfaceScreen::region_context_popup` | method | crates/interface/src/screen/interface_screen/region_context.rs |
 | `InterfaceScreen::button_context_popup` | method | crates/interface/src/screen/interface_screen/region_context.rs |
 | `InterfaceScreen::flip_area_region` | method | crates/interface/src/screen/interface_screen/region_context.rs |
+| `RenderViewArea` | struct | crates/interface/src/screen/interface_screen/render_view.rs |
+| `RenderViewOpened` | enum | crates/interface/src/screen/interface_screen/render_view.rs |
+| `InterfaceScreen::open_render_view` | method | crates/interface/src/screen/interface_screen/render_view.rs |
+| `InterfaceScreen::area_showing_render` | method | crates/interface/src/screen/interface_screen/render_view.rs |
+| `InterfaceScreen::close_render_view` | method | crates/interface/src/screen/interface_screen/render_view.rs |
 | `InterfaceScreen::needs_paint` | method | crates/interface/src/screen/interface_screen/screen_painting.rs |
 | `InterfaceScreen::step_region_blend` | method | crates/interface/src/screen/interface_screen/screen_painting.rs |
 | `InterfaceScreen::paint_tally` | method | crates/interface/src/screen/interface_screen/screen_painting.rs |
@@ -7680,6 +7691,9 @@ Melyth interface: 38 modules as one library
 | `SCRUBBING_POINTS` | const | crates/interface/src/screen/region_frame_tables.rs |
 | `ToolbarStartWidth` | enum | crates/interface/src/screen/region_frame_tables.rs |
 | `viewport_toolbar_start_of` | fn | crates/interface/src/screen/region_frame_tables.rs |
+| `RenderViewFacts` | struct | crates/interface/src/screen/render_view_facts.rs |
+| `RenderViewFacts::of_engine` | method | crates/interface/src/screen/render_view_facts.rs |
+| `RenderViewFacts::window_points` | method | crates/interface/src/screen/render_view_facts.rs |
 | `repeat_history_menu` | fn | crates/interface/src/screen/repeat_history_menu.rs |
 | `repeated_index` | fn | crates/interface/src/screen/repeat_history_menu.rs |
 | `ScreenArea` | struct | crates/interface/src/screen/screen_area.rs |
@@ -7863,6 +7877,7 @@ Melyth interface: 38 modules as one library
 | `WindowLayoutRequest::duplicating_area` | method | crates/interface/src/screen/window_requests.rs |
 | `WindowLayoutRequest::of_biggest_area` | method | crates/interface/src/screen/window_requests.rs |
 | `WindowLayoutRequest::showing_editor` | method | crates/interface/src/screen/window_requests.rs |
+| `WindowLayoutRequest::showing_render` | method | crates/interface/src/screen/window_requests.rs |
 | `WindowLayoutRequest::copying_window` | method | crates/interface/src/screen/window_requests.rs |
 | `WindowLayoutRequest::titled_editor` | method | crates/interface/src/screen/window_requests.rs |
 | `WindowLayoutRequest::placed_in_window` | method | crates/interface/src/screen/window_requests.rs |
@@ -9752,7 +9767,6 @@ Melyth interface: 38 modules as one library
 | `loop_cut_status_bar_hints` | fn | crates/interface/src/window_bars/modal_tool_status_hints.rs |
 | `CANCEL_TOOLTIP` | const | crates/interface/src/window_bars/running_jobs_template.rs |
 | `SHOW_RENDER_TITLE` | const | crates/interface/src/window_bars/running_jobs_template.rs |
-| `SHOW_RENDER_ARRIVES` | const | crates/interface/src/window_bars/running_jobs_template.rs |
 | `STOPPING_TITLE` | const | crates/interface/src/window_bars/running_jobs_template.rs |
 | `UNKNOWN_REMAINING` | const | crates/interface/src/window_bars/running_jobs_template.rs |
 | `job_kind_icon` | fn | crates/interface/src/window_bars/running_jobs_template.rs |

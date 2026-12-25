@@ -4,7 +4,7 @@ use melyth_operators::jobs_core::jobs::JobStatus;
 use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_operators::session_preset_core::scene_rendering::rendered_size;
-use melyth_rigging_core::action_values_preferences_tools_requests::interface_preferences::RenderDisplay;
+use melyth_action_values::preference_values::interface_preferences::RenderDisplay;
 
 const WINDOW_MARGIN_POINTS: [f32; 2] = [30.0, 60.0];
 const SMALLEST_WINDOW_PIXELS: [f32; 2] = [320.0, 256.0];

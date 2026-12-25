@@ -1,4 +1,4 @@
-use melyth_rigging_core::action_values_preferences_tools_requests::playback_editors::PlayInEditor;
+use melyth_action_values::preference_values::playback_editors::PlayInEditor;
 
 use melyth_screen_values::screen_layout::other_editor::OtherEditor;
 

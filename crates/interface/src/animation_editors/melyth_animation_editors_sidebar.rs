@@ -24,7 +24,7 @@ use melyth_operators::animate_animation_core::animation_channels::listed_curve;
 use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
 use melyth_action_values::animation_core_values::animation_channels::ChannelRow;
-use melyth_rigging_core::fcurve_core::fcurve_modifier_choices::ModifierEditing;
+use melyth_action_values::animation::fcurve_modifier_choices::ModifierEditing;
 
 pub const NO_OBJECT: &str = "none";
 

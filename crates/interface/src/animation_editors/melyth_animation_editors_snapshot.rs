@@ -35,11 +35,12 @@ use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface_draw::layout_tree::ChoiceOption;
 use melyth_operators::animate_animation_core::animated_properties::owner_root;
 use melyth_operators::animate_animation_core::animation_channels::listed_curve;
-use melyth_operators::animate_animation_core::animation_channels::{channel_rows, shown_rows_of};
+use melyth_action_values::animation_core_values::animation_channels::shown_rows_of;
+use melyth_operators::animate_animation_core::animation_channels::channel_rows;
 use melyth_operators::animate_key_core::key_editing::normalization_of;
 use melyth_operators::select_core::engine::engine_reads::EngineReads;
 use melyth_operators::select_core::engine::engine_snapshot::EngineSnapshot;
-use melyth_rigging_core::action_values_preferences_tools_requests::animation_display_preferences::{
+use melyth_action_values::preference_values::animation_display_preferences::{
     only_selected_curve_keyframes, unselected_opacity,
 };
 use melyth_rigging_core::fcurve_core::fcurve_evaluation::curve_value;
