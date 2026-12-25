@@ -12941,3 +12941,24 @@ changed. The file `preferences.json` lies beside the user state and holds only w
 and the theme. After Load Factory Preferences, or when the file cannot be read, quitting does not write over it.
 
 **Proved by** the unit tests of both files and `save_preferences_without_auto_save_can_be_pressed`: written, not yet run.
+
+## D-22444 · The System menu, the shown image and linked data-blocks act on what the interface already holds
+**Where:** apps/melyth/src/interface_session/redraw_timer.rs, apps/melyth/src/interface_session/image_host_operators.rs, crates/interface/src/operations/editor_switch.rs, crates/interface/src/outliner/outliner_row_targets.rs
+
+2026-12-25. Redraw Timer repeats its test ten times and writes the total and the average to the Info Log. A paint in Melyth always
+presents, so Draw Region and Draw Window take the same path as their Swap rows. Animation Step changes the frame there and back;
+Animation Play paints every frame of the range and then returns to the frame shown before. The paints run in the event on purpose: they
+are what is measured.
+
+Copy in the Image editor puts the shown image on the clipboard as an 8-bit PNG, encoded for display when its pixels are linear. Edit
+Externally opens the file of the shown tile or frame in the editor named in Preferences, or in the system's own choice, and says in the
+Info Log why it could not: packed, no path, or no such file.
+
+Toggle Graph Editor and Toggle Dope Sheet name an editor, not a setting, so they are one typed operation that changes the area. Relocate
+is listed for a linked data-block only and is disabled when other linked data uses the block.
+
+Three rows are hidden. Debug Menu sets a number nothing reads. Clean Up Operator Presets removes properties a saved preset cannot hold.
+Install Application Template waits for templates in the engine. Four operators have no row: associating project files is not a choice an
+app makes on this system, the settings folder has no version to copy from, and opening a path has no caller.
+
+**Proved by** the unit tests of `editor_switch.rs`, `system_report_words.rs` and `menu_hidden_operations.rs`: written, not yet run.

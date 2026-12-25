@@ -85,14 +85,10 @@ pub fn heap_statistics_report(parts: HeapReportParts) -> String {
     )
 }
 
-pub fn redraw_timer_report(title: &str, iterations: u32, average_milliseconds: f64, each: Vec<f64>) -> String {
-    let listed = if each.is_empty() {
-        String::new()
-    } else {
-        format!(" ({})", each.iter().map(|time| format!("{time:.2}")).collect::<Vec<String>>().join(", "))
-    };
+pub fn redraw_timer_report(title: &str, iterations: u32, total_milliseconds: f64) -> String {
+    let average_milliseconds = total_milliseconds / f64::from(iterations.max(1));
 
-    format!("{title}: {iterations} × {average_milliseconds:.3} ms{listed}")
+    format!("{iterations} × {title}: {total_milliseconds:.4} ms, average: {average_milliseconds:.8} ms")
 }
 
 pub fn unused_editor_settings_report(removed: u64) -> String {
@@ -189,8 +185,10 @@ mod tests {
     }
 
     #[test]
-    fn the_redraw_report_lists_each_run_only_when_it_is_asked_for() {
-        assert_eq!(redraw_timer_report("Draw", 10, 1.2345, Vec::new()), "Draw: 10 × 1.234 ms");
-        assert_eq!(redraw_timer_report("Draw", 2, 1.0, vec![1.005, 0.995]), "Draw: 2 × 1.000 ms (1.00, 0.99)");
+    fn the_redraw_report_gives_the_total_and_the_average_time() {
+        assert_eq!(
+            redraw_timer_report("Draw Region", 10, 12.5),
+            "10 × Draw Region: 12.5000 ms, average: 1.25000000 ms"
+        );
     }
 }

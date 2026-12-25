@@ -3,7 +3,7 @@ use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_interface::outliner::outliner_context_menu::OutlinerPopup;
 use melyth_interface::outliner::outliner_menu_press::offers_library_pick;
 use melyth_interface::outliner::outliner_menu_tables::{
-    MenuEntry, RELOCATE_LIBRARY, has_shared_tail, menu_table, shared_tail,
+    MenuEntry, RELOCATE_LIBRARY, RELOCATE_LINKED_BLOCK, has_shared_tail, menu_table, shared_tail,
 };
 use melyth_interface::outliner::outliner_menus::{FlatEntry, MENU_WIDTH_POINTS, REMAP, pick_key};
 use melyth_interface::outliner::outliner_menus::{MenuFacts, is_object_row, menu_facts, menu_row, remap_row};
@@ -14,6 +14,9 @@ use melyth_interface::popup::menu_list_spec::{MenuListSpec, MenuRow};
 fn is_available(key: &str, facts: &MenuFacts) -> bool {
     if key == RELOCATE_LIBRARY {
         return facts.relocates_library;
+    }
+    if key == RELOCATE_LINKED_BLOCK {
+        return facts.clicked_linked_block.as_ref().is_some_and(|linked| !linked.is_indirect);
     }
     if let Some(offered) = OutlinerPick::parse_pick(key).and_then(|pick| offers_library_pick(&pick, &facts.target)) {
         return offered;
@@ -54,6 +57,8 @@ fn appended_rows(entries: &[MenuEntry], facts: &MenuFacts, rows: &mut Vec<MenuRo
     for entry in entries {
         match entry {
             MenuEntry::Separator => *starts_group = true,
+            MenuEntry::Operation { key, .. }
+                if *key == RELOCATE_LINKED_BLOCK && facts.clicked_linked_block.is_none() => {}
             MenuEntry::Operation { key, title, arrives, icon } => {
                 let listed = FlatEntry {
                     key,

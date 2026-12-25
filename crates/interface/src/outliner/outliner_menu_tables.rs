@@ -14,6 +14,7 @@ pub struct MenuTable {
 const ASSETS_ARRIVE: Option<&str> = Some("#156");
 const LIBRARIES_ARRIVE: Option<&str> = Some("#157");
 pub const RELOCATE_LIBRARY: &str = "outliner.lib_operation.relocate";
+pub const RELOCATE_LINKED_BLOCK: &str = OperatorId::OUTLINER_ID_LINKED_RELOCATE.idname();
 
 const fn operation(key: &'static str, title: &'static str) -> MenuEntry {
     MenuEntry::Operation { key, title, arrives: None, icon: None }
@@ -190,6 +191,8 @@ const ID_DATA: &[MenuEntry] = &[
     operation("outliner.id_operation.clear_fake", "Clear Fake User"),
     operation("outliner.id_operation.rename", "Rename"),
     operation("outliner.id_operation.select_linked", "Select Linked"),
+    SEPARATOR,
+    operation(RELOCATE_LINKED_BLOCK, "Relocate"),
 ];
 
 const LIBRARY_OVERRIDE: &[MenuEntry] = &[

@@ -67,8 +67,7 @@ pub enum InterfaceAppWindowsRequest {
     SystemReportWordsRedrawTimerReport {
         title: String,
         iterations: u32,
-        average_milliseconds: f64,
-        each: Vec<f64>,
+        total_milliseconds: f64,
     },
     SystemReportWordsUnusedEditorSettingsReport {
         removed: u64,
@@ -133,17 +132,13 @@ pub fn answer_interface_app_windows_request(request: InterfaceAppWindowsRequest)
         InterfaceAppWindowsRequest::SystemReportWordsMemoryStatisticsReport { parts } => {
             InterfaceAppWindowsReply::SystemReportWordsMemoryStatisticsReport(memory_statistics_report(parts))
         }
-        InterfaceAppWindowsRequest::SystemReportWordsRedrawTimerReport {
-            title,
-            iterations,
-            average_milliseconds,
-            each,
-        } => InterfaceAppWindowsReply::SystemReportWordsRedrawTimerReport(redraw_timer_report(
-            &title,
-            iterations,
-            average_milliseconds,
-            each,
-        )),
+        InterfaceAppWindowsRequest::SystemReportWordsRedrawTimerReport { title, iterations, total_milliseconds } => {
+            InterfaceAppWindowsReply::SystemReportWordsRedrawTimerReport(redraw_timer_report(
+                &title,
+                iterations,
+                total_milliseconds,
+            ))
+        }
         InterfaceAppWindowsRequest::SystemReportWordsUnusedEditorSettingsReport { removed } => {
             InterfaceAppWindowsReply::SystemReportWordsUnusedEditorSettingsReport(unused_editor_settings_report(
                 removed,

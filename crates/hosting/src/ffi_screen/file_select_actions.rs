@@ -6,6 +6,7 @@ use crate::ffi_screen::session_recovery::recovered_project_file;
 use crate::ffi_viewport_chrome::motion_clip_actions::motion_clip_import_action;
 use crate::ffi_viewport_chrome::tool_row_actions::pattern_svg_row_action;
 use crate::part_hosts::part_host::AreaCommandRun;
+use melyth_action_values::assets::library::data::block_key::DataBlockKey;
 use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::operator_connection::choice::OperatorChoice;
 use melyth_action_values::rigging::cache_file_users::CacheFileUser;
@@ -59,14 +60,18 @@ pub fn asked_file_select_of(melyth: &mut MelythEngine, operation: FileSelectOper
     melyth.file_select_wanted = Some(started_request(melyth, operation));
 }
 
-pub fn library_place(document: Option<&Path>, filepath: &str) -> (Option<String>, String) {
+pub fn located_path(document: Option<&Path>, filepath: &str) -> PathBuf {
     let project_folder = document.and_then(Path::parent);
-    let located = match (filepath.strip_prefix(PROJECT_FOLDER_PREFIX), project_folder) {
+
+    match (filepath.strip_prefix(PROJECT_FOLDER_PREFIX), project_folder) {
         (Some(inside), Some(folder)) => folder.join(inside),
         (Some(inside), None) => PathBuf::from(inside),
         (None, _) => PathBuf::from(filepath),
-    };
+    }
+}
 
+pub fn library_place(document: Option<&Path>, filepath: &str) -> (Option<String>, String) {
+    let located = located_path(document, filepath);
     let folder = located.parent().filter(|folder| folder.is_absolute()).map(|folder| folder.display().to_string());
     let name = located.file_name().map(|name| name.to_string_lossy().into_owned()).unwrap_or_default();
 
@@ -79,6 +84,17 @@ pub fn asked_library_relocate(melyth: &mut MelythEngine, library: String, filepa
 
     request.directory = folder.or(request.directory);
     request.filename = filename;
+    melyth.file_select_wanted = Some(request);
+}
+
+pub fn asked_linked_block_relocate(melyth: &mut MelythEngine, target: DataBlockKey, filepath: &str) {
+    let mut request = started_request(melyth, FileSelectOperation::RelocateLinkedBlock { target });
+    let library = located_path(melyth.engine.document_path(), filepath);
+
+    if library.is_absolute() {
+        request.directory = Some(library.display().to_string());
+    }
+
     melyth.file_select_wanted = Some(request);
 }
 
@@ -166,6 +182,14 @@ fn library_action(
             files: Some(files),
             relative_path: Some(properties.relative_path),
         })),
+        FileSelectOperation::RelocateLinkedBlock { target } => Some(Action::Library(LibraryAction::IdLinkedRelocate {
+            target: *target,
+            filepath,
+            directory,
+            filename,
+            files: Some(files),
+            relative_path: Some(properties.relative_path),
+        })),
         _ => None,
     }
 }
@@ -220,9 +244,10 @@ pub fn file_select_action(
         }
         FileSelectOperation::Import(format) => import_action(*format, paths.iter().map(PathBuf::from).collect()),
         FileSelectOperation::Export(format) => export_action(*format, first),
-        FileSelectOperation::Link | FileSelectOperation::Append | FileSelectOperation::RelocateLibrary { .. } => {
-            library_action(operation, paths, properties)
-        }
+        FileSelectOperation::Link
+        | FileSelectOperation::Append
+        | FileSelectOperation::RelocateLibrary { .. }
+        | FileSelectOperation::RelocateLinkedBlock { .. } => library_action(operation, paths, properties),
         FileSelectOperation::OpenProject
         | FileSelectOperation::RecoverAutoSave
         | FileSelectOperation::OpenText

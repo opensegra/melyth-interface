@@ -1,4 +1,5 @@
 pub mod cache_operator_site;
+pub mod editor_switch;
 pub mod interface_operators;
 pub mod l16_adaptive_ui;
 pub mod node_editor_operator;

@@ -65,6 +65,7 @@ impl InterfaceSession {
             .or_else(|| self.ran_sequencer_view(operation))
             .or_else(|| self.ran_clip_view(operation))
             .or_else(|| self.ran_image_view(operation))
+            .or_else(|| self.ran_image_host_operator(operation))
             .or_else(|| self.ran_node_view(operation))
             .or_else(|| self.ran_render_view(operation))
             .or_else(|| self.ran_view_animation(operation))
@@ -72,6 +73,7 @@ impl InterfaceSession {
             .or_else(|| self.ran_property_animation(operation))
             .or_else(|| self.ran_custom_property_edit(operation))
             .or_else(|| self.ran_preset_popover(operation))
+            .or_else(|| self.ran_redraw_timer(operation))
             .or_else(|| self.ran_system_menu(operation))
     }
 

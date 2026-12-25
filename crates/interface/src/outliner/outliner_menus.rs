@@ -2,8 +2,9 @@ use crate::outliner::outliner_actions::object_data_block;
 use crate::outliner::outliner_file_rows::blocks_of_kind;
 use crate::outliner::outliner_operator::OutlinerOperator;
 use crate::outliner::outliner_pick::OutlinerPick;
+use crate::outliner::outliner_project_libraries::ListedLinkedBlock;
 use crate::outliner::outliner_row_targets::RowTarget;
-use crate::outliner::outliner_row_targets::{parse_row_target, relocatable_library};
+use crate::outliner::outliner_row_targets::{clicked_linked_block, parse_row_target, relocatable_library};
 use crate::popup::menu_list_spec::MenuRow;
 use melyth_action_values::assets::library::data::block_key::{DataBlockKey, DataBlockKind};
 use melyth_action_values::document::data_block_users::DataBlock;
@@ -117,6 +118,7 @@ pub struct MenuFacts {
     pub has_selection: bool,
     pub has_active: bool,
     pub relocates_library: bool,
+    pub clicked_linked_block: Option<ListedLinkedBlock>,
 }
 
 fn clicked_row(target: &RowTarget) -> Option<OutlinerSelectable> {
@@ -191,6 +193,7 @@ pub fn menu_facts(engine: &dyn SnapshotReads, row: Option<&str>) -> MenuFacts {
         linked_block: linked_block_of(engine, &target),
         remap_candidates: remap_candidates(engine, &target),
         relocates_library: relocatable_library(engine, &target).is_some(),
+        clicked_linked_block: clicked_linked_block(engine, &target),
         target,
         row: row.map(str::to_owned),
         targets,

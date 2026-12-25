@@ -1,3 +1,4 @@
+use melyth_action_values::assets::library::data::block_key::DataBlockKey;
 use melyth_action_values::operator_connection::OperatorId;
 use melyth_actions::operator_names::name_of;
 use melyth_foundation::file_browser_view::file_browser_entry::FileKind;
@@ -112,6 +113,7 @@ pub enum FileSelectOperation {
     Link,
     Append,
     RelocateLibrary { library: String },
+    RelocateLinkedBlock { target: DataBlockKey },
     Import(FileSelectFormat),
     Export(FileSelectFormat),
     OpenText,
@@ -155,6 +157,7 @@ impl FileSelectOperation {
             FileSelectOperation::Link => Some(OperatorId::WM_LINK),
             FileSelectOperation::Append => Some(OperatorId::WM_APPEND),
             FileSelectOperation::RelocateLibrary { .. } => Some(OperatorId::WM_LIB_RELOCATE),
+            FileSelectOperation::RelocateLinkedBlock { .. } => Some(OperatorId::WM_ID_LINKED_RELOCATE),
             FileSelectOperation::Import(format) => Some(format.import_operator()),
             FileSelectOperation::Export(format) => format.export_operator(),
             FileSelectOperation::OpenText => Some(OperatorId::TEXT_OPEN),
@@ -204,7 +207,10 @@ impl FileSelectOperation {
     }
 
     pub fn browses_library(&self) -> bool {
-        matches!(self, FileSelectOperation::Link | FileSelectOperation::Append)
+        matches!(
+            self,
+            FileSelectOperation::Link | FileSelectOperation::Append | FileSelectOperation::RelocateLinkedBlock { .. }
+        )
     }
 
     pub fn shows_operator_properties(&self) -> bool {
@@ -213,6 +219,7 @@ impl FileSelectOperation {
             FileSelectOperation::Link
                 | FileSelectOperation::Append
                 | FileSelectOperation::RelocateLibrary { .. }
+                | FileSelectOperation::RelocateLinkedBlock { .. }
                 | FileSelectOperation::Import(_)
                 | FileSelectOperation::Export(_)
         )
@@ -233,7 +240,10 @@ impl FileSelectOperation {
             FileSelectOperation::DanceMusic => MUSIC_EXTENSIONS,
             FileSelectOperation::ExportPatternSvg => SVG_EXTENSIONS,
             FileSelectOperation::SaveScreenshot => SCREENSHOT_EXTENSIONS,
-            FileSelectOperation::Link | FileSelectOperation::Append | FileSelectOperation::OpenText => &[],
+            FileSelectOperation::Link
+            | FileSelectOperation::Append
+            | FileSelectOperation::RelocateLinkedBlock { .. }
+            | FileSelectOperation::OpenText => &[],
         };
 
         listed.iter().map(|extension| (*extension).to_owned()).collect()
@@ -250,7 +260,9 @@ impl FileSelectOperation {
         match self {
             FileSelectOperation::Link => &LINK_FLAGS,
             FileSelectOperation::Append => &APPEND_FLAGS,
-            FileSelectOperation::RelocateLibrary { .. } => &RELOCATE_FLAGS,
+            FileSelectOperation::RelocateLibrary { .. } | FileSelectOperation::RelocateLinkedBlock { .. } => {
+                &RELOCATE_FLAGS
+            }
             _ => &[],
         }
     }

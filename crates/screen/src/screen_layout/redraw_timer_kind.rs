@@ -31,6 +31,32 @@ pub enum RedrawTimerKind {
 }
 
 impl RedrawTimerKind {
+    pub const ALL: [RedrawTimerKind; 7] = [
+        RedrawTimerKind::Draw,
+        RedrawTimerKind::DrawSwap,
+        RedrawTimerKind::DrawWindow,
+        RedrawTimerKind::DrawWindowSwap,
+        RedrawTimerKind::AnimationStep,
+        RedrawTimerKind::AnimationPlay,
+        RedrawTimerKind::Undo,
+    ];
+
+    pub fn word(self) -> &'static str {
+        match self {
+            RedrawTimerKind::Draw => "draw",
+            RedrawTimerKind::DrawSwap => "draw_swap",
+            RedrawTimerKind::DrawWindow => "draw_win",
+            RedrawTimerKind::DrawWindowSwap => "draw_win_swap",
+            RedrawTimerKind::AnimationStep => "anim_step",
+            RedrawTimerKind::AnimationPlay => "anim_play",
+            RedrawTimerKind::Undo => "undo",
+        }
+    }
+
+    pub fn of_word(word: &str) -> Option<RedrawTimerKind> {
+        RedrawTimerKind::ALL.into_iter().find(|kind| kind.word() == word)
+    }
+
     pub fn title(self) -> &'static str {
         match self {
             RedrawTimerKind::Draw => "Draw Region",

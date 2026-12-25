@@ -15,6 +15,7 @@ use crate::media_editors::media_editor_operators::MediaEditorOperator;
 use crate::media_editors::media_widget_press::MediaWidgetPress;
 use crate::media_editors::sequencer_preview_view::SequencerViewNavigation;
 use crate::operations::cache_operator_site::CacheOperatorSite;
+use crate::operations::editor_switch::EditorSwitch;
 use crate::operations::node_editor_operator::{NodeEditorOperator, NodeEditorViewOperation};
 use crate::operations::properties_tab_id::tab_control_id;
 use crate::operations::property_animation::PropertyAnimation;
@@ -117,6 +118,7 @@ pub enum PressedOperation {
     Shortcut(ShortcutEdit),
     PropertiesTab { tab: PropertiesTab },
     ShowEditor { area: i64, editor: EditorKind },
+    SwitchEditor(EditorSwitch),
     RegionContextMenu { region: RegionType, at: RegionPoint },
     ButtonContextMenu { region: RegionType, at: RegionPoint, choices: Vec<OperationChoice> },
     ToggleAreaRegion { region: RegionType },
@@ -185,6 +187,7 @@ impl PressedOperation {
             PressedOperation::Workspace(operation) => operation.operator_id(),
             PressedOperation::CancelJob { job } => cancel_job_operator(*job),
             PressedOperation::PropertiesTab { tab } => tab_control_id(tab.id()),
+            PressedOperation::SwitchEditor(switch) => switch.control_id().to_owned(),
             PressedOperation::ShowEditor { area, editor } => format!("{SHOW_EDITOR_PREFIX}{editor:?}|{area}"),
             PressedOperation::FileBrowser(command) => command.operator_id(),
             PressedOperation::Spreadsheet(command) => command.operator_id(),

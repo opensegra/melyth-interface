@@ -6,12 +6,13 @@ use objc2::{MainThreadMarker, MainThreadOnly};
 use objc2_app_kit::{
     NSAppearance, NSAppearanceCustomization, NSAppearanceNameVibrantDark, NSAppearanceNameVibrantLight, NSApplication,
     NSApplicationActivationPolicy, NSBackingStoreType, NSColor, NSColorSpace, NSCursor, NSPasteboard,
-    NSPasteboardTypeString, NSScreen, NSView, NSWindow, NSWindowOcclusionState, NSWindowStyleMask, NSWorkspace,
+    NSPasteboardTypePNG, NSPasteboardTypeString, NSScreen, NSView, NSWindow, NSWindowOcclusionState, NSWindowStyleMask,
+    NSWorkspace,
 };
 use std::sync::atomic::{AtomicBool, Ordering};
 
 use crate::detached_layer::DetachedLayer;
-use objc2_foundation::{NSPoint, NSRect, NSSize, NSString};
+use objc2_foundation::{NSData, NSPoint, NSRect, NSSize, NSString};
 use objc2_quartz_core::{CALayer, CAMetalLayer};
 
 use crate::host_error::HostError;
@@ -35,6 +36,14 @@ pub fn write_pasteboard_text(text: &str) -> bool {
     pasteboard.clearContents();
 
     pasteboard.setString_forType(&NSString::from_str(text), unsafe { NSPasteboardTypeString })
+}
+
+pub fn write_pasteboard_png(encoded: &[u8]) -> bool {
+    let pasteboard = NSPasteboard::generalPasteboard();
+
+    pasteboard.clearContents();
+
+    pasteboard.setData_forType(Some(&NSData::with_bytes(encoded)), unsafe { NSPasteboardTypePNG })
 }
 
 pub struct HostWindow {

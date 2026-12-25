@@ -12,11 +12,11 @@ use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::operator_connection::choice::OperatorChoice;
 use melyth_action_values::operator_connection::choice_words::ChoiceWord;
 use melyth_action_values::rigging::preferences::defaults::local_unpacking;
+use melyth_actions::actions_paint::PaintAction;
 use melyth_actions::data::FileAction;
 use melyth_actions::interface::InterfaceAction;
-use melyth_actions::production::production_action::ProductionAction;
 use melyth_actions::operator_ids::Action;
-use melyth_actions::actions_paint::PaintAction;
+use melyth_actions::production::production_action::ProductionAction;
 
 fn host(operator: OperatorId, word: Option<ChoiceWord>) -> MenuEffect {
     MenuEffect::Host(PressedOperation::of_choice(
@@ -115,6 +115,8 @@ fn host_effect(menu_item: ImageMenuItem) -> MenuEffect {
     match menu_item {
         ImageMenuItem::ImageOpen => host(OperatorId::IMAGE_OPEN, None),
         ImageMenuItem::ImageReplace => host(OperatorId::IMAGE_REPLACE, None),
+        ImageMenuItem::ImageExternalEdit => host(OperatorId::IMAGE_EXTERNAL_EDIT, None),
+        ImageMenuItem::ImageClipboardCopy => host(OperatorId::IMAGE_CLIPBOARD_COPY, None),
         ImageMenuItem::ImageClipboardPaste => host(OperatorId::IMAGE_CLIPBOARD_PASTE, None),
         ImageMenuItem::ImageSaveAs => host(OperatorId::IMAGE_SAVE_AS, None),
         ImageMenuItem::ImageSaveAsCopy => host(OperatorId::IMAGE_SAVE_AS, Some(ChoiceWord::Copy)),

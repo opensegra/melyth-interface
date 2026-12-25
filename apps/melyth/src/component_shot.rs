@@ -1,14 +1,14 @@
 use std::fs::File;
-use std::io::BufWriter;
+use std::io::{BufWriter, Write};
 use std::path::Path;
 
-use melyth_interface_draw::draw_list::DrawList;
-use melyth_interface_draw::point_rect::PointRect;
 use melyth_foundation::interface_theme::reference_themes::reference_theme;
 use melyth_foundation::interface_theme::theme_choice::ThemeShade;
 use melyth_interface::glyph_atlas::GlyphAtlas;
 use melyth_interface::glyph_atlas::interface_font::INTERFACE_FONT_BYTES;
 use melyth_interface::render_interface_region::retained_window::{RegionAlpha, RetainedWindow};
+use melyth_interface_draw::draw_list::DrawList;
+use melyth_interface_draw::point_rect::PointRect;
 use melyth_render::renderer_core_viewport_new::gpu::shared_context;
 use thiserror::Error;
 
@@ -101,8 +101,19 @@ pub fn painted_component<Shown: InterfaceComponent>(
 }
 
 pub fn written_shot(rgba: &[u8], width: u32, height: u32, into: &Path) -> Result<(), ComponentShotError> {
-    let file = File::create(into)?;
-    let mut encoder = png::Encoder::new(BufWriter::new(file), width, height);
+    write_png(rgba, width, height, BufWriter::new(File::create(into)?))
+}
+
+pub fn encoded_png(rgba: &[u8], width: u32, height: u32) -> Result<Vec<u8>, ComponentShotError> {
+    let mut encoded = Vec::new();
+
+    write_png(rgba, width, height, &mut encoded)?;
+
+    Ok(encoded)
+}
+
+fn write_png(rgba: &[u8], width: u32, height: u32, into: impl Write) -> Result<(), ComponentShotError> {
+    let mut encoder = png::Encoder::new(into, width, height);
 
     encoder.set_color(png::ColorType::Rgba);
     encoder.set_depth(png::BitDepth::Eight);
