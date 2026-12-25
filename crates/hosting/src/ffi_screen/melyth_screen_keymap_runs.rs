@@ -23,7 +23,7 @@ pub fn binding_polls(melyth: &mut MelythEngine, bound: &BoundOperation) -> bool 
             readiness(melyth, *operator, &OperatorCall { choice, place, values: &[] })
         }
         BoundOperation::Property { field } => readiness_of_field(melyth, *field, place),
-        BoundOperation::Menu { .. } => None,
+        BoundOperation::Menu { .. } | BoundOperation::AreaType { .. } => None,
     };
 
     found.is_none_or(Readiness::polls)

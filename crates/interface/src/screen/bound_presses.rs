@@ -35,6 +35,29 @@ pub fn pressed_operation_of_bound(bound: &BoundOperation) -> Option<PressedOpera
     match bound {
         BoundOperation::Operator { operator, choice } => Some(PressedOperation::of_choice(*operator, choice.clone())),
         BoundOperation::Menu { menu } => Some(PressedOperation::Menu { menu: menu.clone() }),
+        BoundOperation::AreaType { .. } => PressedOperation::parsed(&bound.text()),
         BoundOperation::Property { .. } => None,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::operations::editor_switch::EditorSwitch;
+    use melyth_action_values::operator_connection::choice_words::ChoiceWord;
+
+    #[test]
+    fn a_key_bound_to_an_area_type_switches_the_editor() {
+        let pressed_of = |editor: ChoiceWord| pressed_operation_of_bound(&BoundOperation::AreaType { editor });
+
+        assert_eq!(
+            pressed_of(ChoiceWord::GraphEditor),
+            Some(PressedOperation::SwitchEditor(EditorSwitch::GraphEditor))
+        );
+        assert_eq!(
+            pressed_of(ChoiceWord::DopesheetEditor),
+            Some(PressedOperation::SwitchEditor(EditorSwitch::DopeSheet))
+        );
+        assert_eq!(pressed_of(ChoiceWord::ShowGizmo), None);
     }
 }
