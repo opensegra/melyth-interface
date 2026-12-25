@@ -52,7 +52,7 @@ use melyth_interface::viewport_chrome::melyth_viewport_typed_commands::typed_chr
 
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
 use melyth_interface::region::annotation_rows::{AnnotationSubject, annotation_poll_reads};
-use melyth_interface::region::melyth_region_data_blocks::data_block_operator_request;
+use melyth_interface::region::properties_press::template_operator_request;
 use melyth_interface_draw::point_rect::RegionPoint;
 
 use melyth_action_values::assets::library::data::block_key::{DataBlockKey, DataBlockKind};
@@ -259,7 +259,9 @@ pub fn applied_pressed_in_chrome(melyth: &mut MelythEngine, view: Option<u32>, o
         }
         PressedOperation::ListRow(row) => return melyth_viewport_panels_glue::applied_list_row(melyth, row),
         PressedOperation::Template { .. } => {
-            return data_block_operator_request(operation).is_some_and(|action| apply_chrome_action(melyth, action));
+            let asked = template_operator_request(&*melyth.engine.published_snapshot(), operation);
+
+            return asked.is_some_and(|action| apply_chrome_action(melyth, action));
         }
         _ => return false,
     };

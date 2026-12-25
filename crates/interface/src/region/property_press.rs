@@ -7,6 +7,7 @@ use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 
 use crate::region::animated_action_rows::action_row_request;
 use crate::region::annotation_rows::annotation_request;
+use crate::region::brush_texture_rows::brush_texture_request;
 use crate::region::clip_editor_rows::clip_editor_request;
 use crate::region::collection_exporter_rows::exporter_request;
 use crate::region::custom_property_reading::custom_property_request;
@@ -15,6 +16,7 @@ use crate::region::melyth_region_data_blocks::data_block_browse_request;
 use crate::region::melyth_region_node_modifier::node_modifier_property_request;
 use crate::region::melyth_region_node_view::node_view_request;
 use crate::region::melyth_region_widgets::parse_widget_property_request;
+use crate::region::palette_requests::palette_request;
 use crate::region::settings_row_reading::settings_row_request;
 use crate::region::strip_tab_reading::strip_element_path;
 use crate::region::text_editor_rows::text_editor_request;
@@ -39,6 +41,8 @@ pub fn property_action_of(
         .or_else(|| parse_widget_property_request(path, shown, gesture))
         .or_else(|| node_view_request(engine, engine.active_part(), path, shown, gesture))
         .or_else(|| action_row_request(path, shown))
+        .or_else(|| palette_request(engine, path, shown))
+        .or_else(|| brush_texture_request(engine, path, shown))
         .or_else(|| data_block_browse_request(path, shown))
         .or_else(|| text_editor_request(path, shown))
         .or_else(|| clip_editor_request(path, shown));

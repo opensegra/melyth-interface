@@ -1,7 +1,7 @@
 panel	context.sculpt	VIEW3D_PT_sculpt_context_menu	Sculpt		0	0		
 node	body	0			row	0
 node	body	1	when BrushCapabilitiesSculpt.has_color		property	property.color	Brush.color		number	1.0,1.0,1.0	
-node	body	1	when BrushCapabilitiesSculpt.has_color		operator	template.color_picker	Color Picker		#1956
+node	body	1	when BrushCapabilitiesSculpt.has_color		property	property.color	Brush.color		wheel		
 node	body	0	when BrushCapabilitiesSculpt.has_color		property	property.blend	Brush.blend		choice	Mix	
 node	body	0			row	1
 node	body	1	when Brush.use_locked_size == "SCENE"		property	property.unprojected_size	Brush.unprojected_size	Size	number	0.100		NONE
@@ -23,7 +23,7 @@ node	body	0	when BrushCapabilitiesSculpt.has_height		property	property.height	Br
 panel	context.vertex_paint	VIEW3D_PT_paint_vertex_context_menu	Vertex Paint		0	0		
 node	body	0			row	0
 node	body	1	when BrushCapabilitiesVertexPaint.has_color		property	property.color	Brush.color		number	1.0,1.0,1.0	
-node	body	1	when BrushCapabilitiesVertexPaint.has_color		operator	template.color_picker	Color Picker		#1956
+node	body	1	when BrushCapabilitiesVertexPaint.has_color		property	property.color	Brush.color		wheel		
 node	body	0	when BrushCapabilitiesVertexPaint.has_color		property	property.blend	Brush.blend		choice	Mix	
 node	body	0			row	1
 node	body	1	when		property	property.size	Brush.size	Size	number	70		NONE
@@ -48,7 +48,7 @@ node	body	1	when		property	property.use_pressure_strength	Brush.use_pressure_str
 panel	context.texture_paint	VIEW3D_PT_paint_texture_context_menu	Texture Paint		0	0		
 node	body	0			row	0
 node	body	1	when BrushCapabilitiesImagePaint.has_color		property	property.color	Brush.color		number	1.0,1.0,1.0	
-node	body	1	when BrushCapabilitiesImagePaint.has_color		operator	template.color_picker	Color Picker		#1956
+node	body	1	when BrushCapabilitiesImagePaint.has_color		property	property.color	Brush.color		wheel		
 node	body	0	when BrushCapabilitiesImagePaint.has_color		property	property.blend	Brush.blend		choice	Mix	
 node	body	0			row	1
 node	body	1	when BrushCapabilitiesImagePaint.has_radius		property	property.size	Brush.size	Size	number	70		NONE

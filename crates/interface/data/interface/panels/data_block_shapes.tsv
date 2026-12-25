@@ -11,7 +11,9 @@ node_annotation	OUTLINER_DATA_GREASEPENCIL	Annotation	arriving	0	arriving	arrivi
 action	ACTION	Action	wired	1	wired	wired
 action_slot	ACTION_SLOT	Slot	arriving	0	wired	wired
 texture	TEXTURE	Texture	arriving	1	arriving	arriving
-palette	COLOR	Palette	arriving	1	arriving	arriving
+palette	COLOR	Palette	wired	0	wired	wired
+brush_texture	TEXTURE	Texture	wired	0	wired	wired
+brush_mask_texture	TEXTURE	Texture	wired	0	wired	wired
 paint_curve	CURVE_BEZCURVE	Paint Curve	arriving	1	arriving	arriving
 light_linking	OUTLINER_COLLECTION	Collection	arriving	0	arriving	arriving
 *	OUTLINER_COLLECTION	Collection	arriving	0	absent	absent

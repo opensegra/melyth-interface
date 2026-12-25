@@ -1,6 +1,7 @@
 use melyth_interface_draw::layout_tree::PropertyControl;
 
 use crate::components::column_heading::headed_children;
+use crate::layout::colour_wheel_painting::COLOUR_WHEEL_UNITS;
 use crate::layout::interface_metrics::InterfaceMetrics;
 use crate::layout::template_widget_placement::{CURVE_HEIGHT_UNITS, RAMP_HEIGHT_UNITS};
 use crate::panels::panel_row::PanelRow;
@@ -94,6 +95,9 @@ fn estimate_property_height(
 ) -> f32 {
     if matches!(control, PropertyControl::IconView { .. }) {
         return ICON_VIEW_UNITS * metrics.unit;
+    }
+    if matches!(control, PropertyControl::ColourWheel) {
+        return COLOUR_WHEEL_UNITS * metrics.unit;
     }
     if let PropertyControl::ChoiceGrid { options, columns } = control {
         return grid_row_count(options.len(), *columns) as f32 * metrics.unit;

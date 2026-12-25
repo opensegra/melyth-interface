@@ -2,8 +2,8 @@ use crate::fields::panel_field::PanelField;
 use crate::hit_path::hit_list::{HitAction, HitTarget, WidgetKind};
 use crate::hit_path::pressed_operation::OperationChoice;
 use crate::hit_path::region_event::KeyModifiers;
-use melyth_interface_draw::layout_tree::{ChoiceOption, PropertyControl};
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
+use melyth_interface_draw::layout_tree::{ChoiceOption, PropertyControl};
 
 pub const ID_POINTER_CLEAR_ELEMENT: u8 = 1;
 
@@ -12,6 +12,8 @@ pub enum PressBehaviour<'hits> {
     FlipOnRelease { field: &'hits PanelField, flag: bool },
     RunOnRelease { operation: &'hits crate::hit_path::pressed_operation::PressedOperation },
     DragNumber,
+    DragColour,
+    PickColour { current: &'hits ShownValue },
     EditText,
     ClearOnRelease { field: &'hits PanelField },
     OpenMenu { options: &'hits [ChoiceOption] },
@@ -96,5 +98,8 @@ fn classify_property_press<'hits>(
             PressBehaviour::OpenMenu { options }
         }
         PropertyControl::Colour { .. } => PressBehaviour::Ignore,
+        PropertyControl::ColourWheel => PressBehaviour::DragColour,
+        PropertyControl::PaletteSwatch { .. } if modifiers.control => PressBehaviour::PickColour { current },
+        PropertyControl::PaletteSwatch { .. } => PressBehaviour::FlipOnRelease { field, flag: false },
     }
 }

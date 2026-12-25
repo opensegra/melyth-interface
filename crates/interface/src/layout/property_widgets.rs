@@ -250,6 +250,10 @@ impl LayoutPass<'_> {
                 self.paint_choice_grid(property, options, *columns, shown, rect, neighbours);
             }
             PropertyControl::Colour { has_alpha } => self.paint_swatch(property, *has_alpha, shown, rect, neighbours),
+            PropertyControl::ColourWheel => self.paint_colour_wheel(property, shown, rect),
+            PropertyControl::PaletteSwatch { is_active } => {
+                self.paint_palette_swatch(property, *is_active, shown, rect);
+            }
             PropertyControl::Vector { length, precision, unit, .. } => {
                 let shape = VectorShape { length: *length, precision: *precision, unit: unit.as_deref() };
                 self.paint_vector(property, label, shape, shown, rect, neighbours);

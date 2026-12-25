@@ -1,3 +1,9 @@
+use std::f32::consts::TAU;
+
+use crate::point_rect::{PointRect, RegionPoint};
+
+pub const WHEEL_CELLS: usize = 28;
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct HueSaturationValue {
     pub hue: f32,
@@ -59,4 +65,41 @@ pub fn rgb_of_hex(text: &str) -> Option<[f32; 3]> {
     let channel = |shift: u32| ((packed >> shift) & 0xff) as f32 / 255.0;
 
     Some([channel(16), channel(8), channel(0)])
+}
+
+pub fn hue_and_saturation_at(wheel: PointRect, point: RegionPoint) -> (f32, f32) {
+    let centre = wheel.centre();
+    let radius = wheel.width * 0.5;
+    let dx = point.x - centre.x;
+    let dy = point.y - centre.y;
+
+    (((-dy).atan2(dx) / TAU).rem_euclid(1.0), (dx.hypot(dy) / radius).min(1.0))
+}
+
+pub fn wheel_point_of(wheel: PointRect, shown: HueSaturationValue) -> RegionPoint {
+    let centre = wheel.centre();
+    let angle = shown.hue * TAU;
+    let reach = shown.saturation * wheel.width * 0.5;
+
+    RegionPoint { x: centre.x + reach * angle.cos(), y: centre.y - reach * angle.sin() }
+}
+
+pub fn wheel_cells(wheel: PointRect, brightness: f32) -> impl Iterator<Item = (PointRect, [f32; 3])> {
+    let side = wheel.width / WHEEL_CELLS as f32;
+    let radius = wheel.width * 0.5;
+
+    (0..WHEEL_CELLS * WHEEL_CELLS).filter_map(move |index| {
+        let left = wheel.x + (index % WHEEL_CELLS) as f32 * side;
+        let top = wheel.y + (index / WHEEL_CELLS) as f32 * side;
+        let middle = RegionPoint { x: left + side * 0.5, y: top + side * 0.5 };
+        let centre = wheel.centre();
+        if (middle.x - centre.x).hypot(middle.y - centre.y) > radius {
+            return None;
+        }
+
+        let (hue, saturation) = hue_and_saturation_at(wheel, middle);
+        let rgb = rgb_of_hsv(HueSaturationValue { hue, saturation, value: brightness });
+
+        Some((PointRect::new(left, top, side + 0.5, side + 0.5), rgb))
+    })
 }

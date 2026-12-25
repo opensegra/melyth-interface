@@ -1896,3 +1896,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22454 | Masks are drawn in the Image and Clip editors | [app/melyth.md](app/melyth.md) |
 | D-22455 | The Clip and Sequencer header popovers are table panels with settings of their own area | [app/melyth.md](app/melyth.md) |
 | D-22456 | An Animation panel picks, names and unlinks the action of its data-block | [app/melyth.md](app/melyth.md) |
+| D-22457 | The colour wheel is a property control, and the palette and brush textures are edited in the Tool tab | [app/melyth.md](app/melyth.md) |

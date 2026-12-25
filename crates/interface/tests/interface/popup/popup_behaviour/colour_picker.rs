@@ -1,11 +1,11 @@
 use melyth_interface::popup::colour_picker_region::{FIELD_DRAG_POINTS_PER_UNIT, PickerPart};
 use melyth_interface::popup::colour_picker_spec::{ColourPickerSpec, PickerMode};
-use melyth_interface::popup::colour_space::{hex_of_rgb, hsv_of_rgb, rgb_of_hex, rgb_of_hsv};
 use melyth_interface::popup::popup_geometry::{ANCHOR_OVERLAP_POINTS, PopupPlacement, SpecRect};
 use melyth_interface::popup::popup_region::PopupRegion;
 use melyth_interface::popup::popup_reply::PickedValue;
 use melyth_interface::popup::popup_spec::PopupContent;
 use melyth_interface::popup::popup_stack::PopupStack;
+use melyth_interface_draw::hue_saturation_value::{hex_of_rgb, hsv_of_rgb, rgb_of_hex, rgb_of_hsv};
 
 use crate::support::{TestOutcome, key, load_system_atlas, moved, open_in, pressed, released, spec_of, typed};
 use melyth_interface::popup::popup_reply::PopupChoice;

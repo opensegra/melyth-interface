@@ -1,11 +1,14 @@
 use crate::glyph_atlas::text_measure::TextMeasure;
 use crate::hit_path::hit_list::WidgetKind;
 use crate::hit_path::region_event::{LogicalPointerButton, RegionEvent};
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_interface_draw::hue_saturation_value::{
+    HueSaturationValue, hex_of_rgb, hsv_of_rgb, hue_and_saturation_at, rgb_of_hex, rgb_of_hsv, wheel_cells,
+    wheel_point_of,
+};
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::popup::colour_picker_spec::{ColourPickerSpec, PickerMode};
-use crate::popup::colour_space::{HueSaturationValue, hex_of_rgb, hsv_of_rgb, rgb_of_hex, rgb_of_hsv};
 use crate::popup::popup_colours::{
     BUTTON_INNER_HOVER, FIELD_INNER_HOVER, TRANSPARENT, button_inner, button_outline, check_mark, field_inner,
     menu_back_inner, menu_back_outline, menu_item_selected, menu_text, menu_text_dimmed,
@@ -20,7 +23,6 @@ pub const WHEEL_DIAMETER_POINTS: f32 = 160.0;
 pub const VALUE_SLIDER_WIDTH_POINTS: f32 = 18.0;
 pub const PICKER_ROW_POINTS: f32 = 20.0;
 pub const PICKER_ROW_GAP_POINTS: f32 = 4.0;
-pub const WHEEL_CELLS: usize = 28;
 pub const FIELD_DRAG_POINTS_PER_UNIT: f32 = 200.0;
 const LABEL_WIDTH_POINTS: f32 = 28.0;
 const WIDGET_RADIUS_POINTS: f32 = 4.0;
@@ -226,13 +228,7 @@ impl ColourPickerRegion {
     }
 
     fn set_from_wheel(&mut self, point: RegionPoint) -> RegionPopupReply {
-        let rect = wheel_rect();
-        let radius = rect.width * 0.5;
-        let dx = point.x - (rect.x + radius);
-        let dy = point.y - (rect.y + radius);
-
-        self.shown.hue = ((-dy).atan2(dx) / std::f32::consts::TAU).rem_euclid(1.0);
-        self.shown.saturation = ((dx * dx + dy * dy).sqrt() / radius).min(1.0);
+        (self.shown.hue, self.shown.saturation) = hue_and_saturation_at(wheel_rect(), point);
 
         self.changed()
     }
@@ -394,34 +390,17 @@ impl ColourPickerRegion {
 
     fn paint_wheel(&self, painter: &mut PopupPainter) {
         let rect = wheel_rect();
-        let radius = rect.width * 0.5;
-        let cell = rect.width / WHEEL_CELLS as f32;
 
-        for row in 0..WHEEL_CELLS {
-            for column in 0..WHEEL_CELLS {
-                let dx = (column as f32 + 0.5) * cell - radius;
-                let dy = (row as f32 + 0.5) * cell - radius;
-                let distance = (dx * dx + dy * dy).sqrt();
-                if distance > radius {
-                    continue;
-                }
+        for (square, rgb) in wheel_cells(rect, self.shown.value) {
+            let fill = rgba_of(rgb, 1.0);
 
-                let hue = ((-dy).atan2(dx) / std::f32::consts::TAU).rem_euclid(1.0);
-                let rgb =
-                    rgb_of_hsv(HueSaturationValue { hue, saturation: distance / radius, value: self.shown.value });
-                let fill = rgba_of(rgb, 1.0);
-                let square =
-                    PointRect::new(rect.x + column as f32 * cell, rect.y + row as f32 * cell, cell + 0.5, cell + 0.5);
-
-                painter.round_box(square, 0.0, fill, fill);
-            }
+            painter.round_box(square, 0.0, fill, fill);
         }
 
-        let angle = self.shown.hue * std::f32::consts::TAU;
-        let reach = self.shown.saturation * radius;
+        let chosen = wheel_point_of(rect, self.shown);
         let marker = PointRect::new(
-            rect.x + radius + reach * angle.cos() - MARKER_POINTS * 0.5,
-            rect.y + radius - reach * angle.sin() - MARKER_POINTS * 0.5,
+            chosen.x - MARKER_POINTS * 0.5,
+            chosen.y - MARKER_POINTS * 0.5,
             MARKER_POINTS,
             MARKER_POINTS,
         );

@@ -1,8 +1,8 @@
 use crate::hit_path::hit_list::WidgetKind;
-use melyth_interface_draw::draw_list::RoundedCorners;
-use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_interface_draw::point_rect::PointRect;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_foundation::interface_draw_list::shown_value::ShownValue;
+use melyth_interface_draw::draw_list::RoundedCorners;
+use melyth_interface_draw::point_rect::PointRect;
 
 use crate::layout::aligned_neighbours::AlignedNeighbours;
 use crate::layout::layout_colours::emboss_under;
@@ -14,7 +14,50 @@ const ALPHA_CHECKER_DARK: f32 = 100.0 / 255.0;
 const ALPHA_CHECKER_LIGHT: f32 = 160.0 / 255.0;
 const ALPHA_CHECKER_SQUARE_POINTS: f32 = 8.0;
 
+const ACTIVE_MARK_SHARE: f32 = 0.35;
+const LIGHT_COLOUR_SUM: f32 = 1.5;
+
 impl LayoutPass<'_> {
+    pub fn paint_palette_swatch(
+        &mut self,
+        property: &PropertyNode<'_>,
+        is_active: bool,
+        shown: &ShownValue,
+        rect: PointRect,
+    ) {
+        let channels = match shown {
+            ShownValue::Reals(numbers) => numbers.as_slice(),
+            _ => &[],
+        };
+        let channel = |index: usize| channels.get(index).copied().unwrap_or(0.0) as f32;
+        let colour = Rgba::new(channel(0), channel(1), channel(2), 1.0);
+
+        self.push_round_box(BoxPaint {
+            rect,
+            radius: 0.0,
+            corners: RoundedCorners::NONE,
+            fill_top: colour,
+            fill_bottom: colour,
+            outline: self.theme.regular.outline,
+            emboss: None,
+        });
+
+        if is_active {
+            let side = rect.height * ACTIVE_MARK_SHARE;
+            let is_light = colour.red + colour.green + colour.blue > LIGHT_COLOUR_SUM;
+            let shade = if is_light { 0.0 } else { 1.0 };
+
+            self.push_flat_box(
+                PointRect::new(rect.x, rect.y, side, side),
+                0.0,
+                RoundedCorners::NONE,
+                Rgba::new(shade, shade, shade, 1.0),
+            );
+        }
+
+        self.push_property_hit(property, shown, None, rect, widget_id_of(property.path), WidgetKind::Button);
+    }
+
     pub fn paint_swatch(
         &mut self,
         property: &PropertyNode<'_>,

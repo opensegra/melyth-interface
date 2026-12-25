@@ -49,7 +49,7 @@ impl ComponentKind {
             | ComponentKind::Waveform
             | ComponentKind::Vectorscope
             | ComponentKind::TrackPreview => Some("Part 5 (image, clip and sequencer editors)"),
-            ComponentKind::ColourWheel | ComponentKind::ColourCube => Some("Part 4 (colour picker popup)"),
+            ComponentKind::ColourCube => Some("Part 4 (colour picker popup)"),
             ComponentKind::ProfileEditor | ComponentKind::VectorBall => Some("Part 4 (properties editor)"),
             ComponentKind::KeyCapture => Some("Part 5 (preferences keymap)"),
             ComponentKind::NodeSocket => Some("Part 5 (node editors)"),
@@ -68,7 +68,8 @@ pub fn component_of_leaf(leaf: &PanelRow) -> Option<ComponentKind> {
                 ComponentKind::ChoiceRow
             }
             PropertyControl::Choice { expanded: false, .. } => ComponentKind::ChoiceMenu,
-            PropertyControl::Colour { .. } => ComponentKind::ColourSwatch,
+            PropertyControl::Colour { .. } | PropertyControl::PaletteSwatch { .. } => ComponentKind::ColourSwatch,
+            PropertyControl::ColourWheel => ComponentKind::ColourWheel,
             PropertyControl::Text => ComponentKind::TextField,
             PropertyControl::IdPointer { .. } | PropertyControl::Search { .. } => ComponentKind::SearchMenu,
             PropertyControl::IconView { .. } => ComponentKind::GridView,

@@ -8,6 +8,8 @@ pub enum PropertyControl {
     Choice { options: Vec<ChoiceOption>, expanded: bool },
     ChoiceGrid { options: Vec<ChoiceOption>, columns: u8 },
     Colour { has_alpha: bool },
+    ColourWheel,
+    PaletteSwatch { is_active: bool },
     Vector { length: u8, minimum: f64, maximum: f64, precision: u8, unit: Option<String> },
     Text,
     Search { options: Vec<ChoiceOption> },

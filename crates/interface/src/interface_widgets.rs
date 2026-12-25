@@ -1,3 +1,4 @@
+pub mod colour_wheel_drag;
 pub mod edited_field;
 pub mod hit_lookup;
 pub mod number_drag;

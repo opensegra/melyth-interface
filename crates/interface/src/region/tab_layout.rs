@@ -9,8 +9,8 @@ use crate::panels::row_availability::arriving_tooltip;
 use crate::panels::shown_condition::{condition_paths, is_condition_met};
 use crate::panels::shown_panels::shown_panel_ids_of;
 use crate::panels::template_texts::{TemplateText, template_text};
-use melyth_interface_draw::layout_tree::PropertyControl;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
+use melyth_interface_draw::layout_tree::PropertyControl;
 
 use crate::panels::panel_row::{PanelLayout, PanelRow, RegionLayout};
 use crate::region::live_property::LiveProperty;
@@ -199,6 +199,7 @@ fn live_control_in_table_shape(live: PropertyControl, table: &PropertyControl) -
         }
         (PropertyControl::Search { .. }, PropertyControl::Text) => PropertyControl::Text,
         (PropertyControl::Text, PropertyControl::Search { .. }) => table.clone(),
+        (_, PropertyControl::ColourWheel) => PropertyControl::ColourWheel,
         (live, _) => live,
     }
 }
