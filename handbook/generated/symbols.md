@@ -4671,7 +4671,6 @@ Melyth interface: 38 modules as one library
 | `PreviewContent` | struct | crates/interface/src/media_editors/melyth_media_editors_preview_content.rs |
 | `preview_content_of` | fn | crates/interface/src/media_editors/melyth_media_editors_preview_content.rs |
 | `sequencer_preview_pixels` | fn | crates/interface/src/media_editors/melyth_media_editors_preview_content.rs |
-| `scene_frames_per_second` | fn | crates/interface/src/media_editors/melyth_media_editors_sequencer_content.rs |
 | `drawn_strips` | fn | crates/interface/src/media_editors/melyth_media_editors_sequencer_content.rs |
 | `drawn_channels` | fn | crates/interface/src/media_editors/melyth_media_editors_sequencer_content.rs |
 | `strip_named_by_id` | fn | crates/interface/src/media_editors/melyth_media_editors_sequencer_content.rs |
@@ -4726,7 +4725,6 @@ Melyth interface: 38 modules as one library
 | `is_locked` | fn | crates/interface/src/media_editors/sequencer_layout.rs |
 | `strip_rect_of` | fn | crates/interface/src/media_editors/sequencer_layout.rs |
 | `lay_out_sequencer` | fn | crates/interface/src/media_editors/sequencer_layout.rs |
-| `active_strip_of` | fn | crates/interface/src/media_editors/sequencer_panel_content.rs |
 | `add_sequencer_panel_content` | fn | crates/interface/src/media_editors/sequencer_panel_content.rs |
 | `lay_out_sequencer_preview` | fn | crates/interface/src/media_editors/sequencer_preview_layout.rs |
 | `lay_out_preview_border` | fn | crates/interface/src/media_editors/sequencer_preview_layout.rs |
@@ -6136,6 +6134,7 @@ Melyth interface: 38 modules as one library
 | `STACK_OPERATOR_PREFIX` | const | crates/interface/src/panels/stack_operator.rs |
 | `StackVerb` | enum | crates/interface/src/panels/stack_operator.rs |
 | `StackVerb::ALL` | const | crates/interface/src/panels/stack_operator.rs |
+| `StackVerb::is_offered_by` | method | crates/interface/src/panels/stack_operator.rs |
 | `StackVerb::id` | method | crates/interface/src/panels/stack_operator.rs |
 | `StackVerb::label` | method | crates/interface/src/panels/stack_operator.rs |
 | `StackVerb::icon` | method | crates/interface/src/panels/stack_operator.rs |
@@ -6146,6 +6145,9 @@ Melyth interface: 38 modules as one library
 | `rooted_path` | fn | crates/interface/src/panels/stack_panels.rs |
 | `rooted_nodes` | fn | crates/interface/src/panels/stack_panels.rs |
 | `stack_panels` | fn | crates/interface/src/panels/stack_panels.rs |
+| `is_sound_modifier` | fn | crates/interface/src/panels/strip_modifier_layouts.rs |
+| `strip_modifier_struct` | fn | crates/interface/src/panels/strip_modifier_layouts.rs |
+| `strip_modifier_layout` | fn | crates/interface/src/panels/strip_modifier_layouts.rs |
 | `SubjectRule` | struct | crates/interface/src/panels/subject_condition.rs |
 | `SubjectCondition` | struct | crates/interface/src/panels/subject_condition.rs |
 | `SubjectCondition::parse` | method | crates/interface/src/panels/subject_condition.rs |
@@ -7087,6 +7089,7 @@ Melyth interface: 38 modules as one library
 | `CURVE_MAPPING_PREFIX` | const | crates/interface/src/region/melyth_region_modifier_content.rs |
 | `CURVE_PROFILE_PREFIX` | const | crates/interface/src/region/melyth_region_modifier_content.rs |
 | `modifier_control_id` | fn | crates/interface/src/region/melyth_region_modifier_content.rs |
+| `mapping_curve_content` | fn | crates/interface/src/region/melyth_region_modifier_content.rs |
 | `add_modifier_content` | fn | crates/interface/src/region/melyth_region_modifier_content.rs |
 | `add_node_modifier_content` | fn | crates/interface/src/region/melyth_region_node_modifier.rs |
 | `node_modifier_property_request` | fn | crates/interface/src/region/melyth_region_node_modifier.rs |
@@ -7313,6 +7316,22 @@ Melyth interface: 38 modules as one library
 | `settings_row_request` | fn | crates/interface/src/region/settings_row_reading.rs |
 | `vertex_group_names` | fn | crates/interface/src/region/shape_key_rows.rs |
 | `shape_key_owner_roots` | fn | crates/interface/src/region/shape_key_rows.rs |
+| `add_strip_modifier_content` | fn | crates/interface/src/region/strip_modifier_content.rs |
+| `strip_modifier_action` | fn | crates/interface/src/region/strip_modifier_content.rs |
+| `STRIP_CAMERAS` | const | crates/interface/src/region/strip_tab_content.rs |
+| `add_strip_tab_content` | fn | crates/interface/src/region/strip_tab_content.rs |
+| `camera_cut_action` | fn | crates/interface/src/region/strip_tab_content.rs |
+| `ACTIVE_STRIP` | const | crates/interface/src/region/strip_tab_reading.rs |
+| `active_strip_of` | fn | crates/interface/src/region/strip_tab_reading.rs |
+| `scene_frames_per_second` | fn | crates/interface/src/region/strip_tab_reading.rs |
+| `strip_element_path` | fn | crates/interface/src/region/strip_tab_reading.rs |
+| `read_property` | fn | crates/interface/src/region/strip_tab_reading.rs |
+| `pointed_name` | fn | crates/interface/src/region/strip_tab_reading.rs |
+| `frame_timecode` | fn | crates/interface/src/region/strip_tab_reading.rs |
+| `frame_range_text` | fn | crates/interface/src/region/strip_tab_reading.rs |
+| `NodeGroupFaults` | struct | crates/interface/src/region/strip_tab_reading.rs |
+| `NodeGroupFaults::of_tree` | method | crates/interface/src/region/strip_tab_reading.rs |
+| `strip_info_property` | fn | crates/interface/src/region/strip_tab_reading.rs |
 | `panels_of_tab` | fn | crates/interface/src/region/tab_layout.rs |
 | `panels_of_tabs` | fn | crates/interface/src/region/tab_layout.rs |
 | `property_paths_of` | fn | crates/interface/src/region/tab_layout.rs |
