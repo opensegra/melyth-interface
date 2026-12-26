@@ -14,6 +14,7 @@ use crate::node_editor::node_view::{NodeView, WHEEL_ZOOM_STEP};
 use crate::node_editor::node_view_navigation::{BACKDROP_ZOOM_STEP, NodeViewNavigation};
 
 use crate::hit_path::pressed_operation::PressedOperation;
+use crate::operations::new_node::NewNode;
 use crate::operations::node_editor_operator::{NodeEditorOperator, NodeEditorViewOperation, PathTool};
 use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::rigging::part_selection::SelectAllAction;
@@ -170,6 +171,22 @@ impl NodeEditorRegion {
     }
 
     pub fn start_modal_move(&mut self) -> RegionReply {
+        self.start_move(false, false)
+    }
+
+    pub fn place_new_node(&mut self, node: NewNode) -> RegionReply {
+        if self.snapshot.tree.is_none() {
+            return RegionReply::default();
+        }
+
+        let mut reply = running(vec![NodeEditorOperator::AddNew { node, location: Some(self.paste_location()) }]);
+
+        reply.commands.extend(self.start_move(false, true).commands);
+
+        reply
+    }
+
+    fn start_move(&mut self, detach_links: bool, added: bool) -> RegionReply {
         let pointer = self.pointer_or_centre();
 
         self.gesture = Some(CanvasGesture::Moving {
@@ -177,7 +194,8 @@ impl NodeEditorRegion {
             offset: [0.0, 0.0],
             nodes: Vec::new(),
             modal: true,
-            detach_links: false,
+            detach_links,
+            added,
         });
         self.forget_layout();
 
@@ -357,21 +375,6 @@ impl NodeEditorRegion {
         ])
     }
 
-    fn start_detaching_move(&mut self) -> RegionReply {
-        let pointer = self.pointer_or_centre();
-
-        self.gesture = Some(CanvasGesture::Moving {
-            start: pointer,
-            offset: [0.0, 0.0],
-            nodes: Vec::new(),
-            modal: true,
-            detach_links: true,
-        });
-        self.forget_layout();
-
-        redraw()
-    }
-
     fn edit_group(&mut self) -> RegionReply {
         let entering = self
             .snapshot
@@ -511,7 +514,7 @@ impl NodeEditorRegion {
             },
             "node.attach" => self.attach_to_frame_under_pointer(),
             "node.select_link_viewer" => self.select_and_link_viewer(),
-            "node.move_detach_links" | "node.move_detach_links_release" => self.start_detaching_move(),
+            "node.move_detach_links" | "node.move_detach_links_release" => self.start_move(true, false),
             "node.detach_translate_attach" => {
                 let mut reply = running(vec![NodeEditorOperator::Detach]);
 
@@ -519,7 +522,7 @@ impl NodeEditorRegion {
 
                 reply
             }
-            "node.translate_attach_remove_on_cancel" => self.start_modal_move(),
+            "node.translate_attach_remove_on_cancel" => self.start_move(false, true),
             "node.group_edit.exit" => running(vec![NodeEditorOperator::ExitGroup]),
             "node.group_separate.copy" => running(vec![NodeEditorOperator::SeparateFromGroup { copy: true }]),
             "node.group_separate.move" => running(vec![NodeEditorOperator::SeparateFromGroup { copy: false }]),

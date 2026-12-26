@@ -1814,3 +1814,53 @@ drawn_by = "crates/interface/src/operations/property_animation.rs"
 operator = "anim.keyingset_button_remove"
 control = "ANIM_KEYINGSET_BUTTON_REMOVE"
 drawn_by = "crates/interface/src/operations/property_animation.rs"
+
+[[control]]
+operator = "node.add_node"
+control = "node.add_node"
+drawn_by = "crates/interface/src/screen/node_add_menus.rs"
+
+[[control]]
+operator = "node.add_zone"
+control = "node.add_zone"
+drawn_by = "crates/interface/src/screen/node_add_menus.rs"
+
+[[control]]
+operator = "node.add_empty_group"
+control = "node.add_empty_group"
+drawn_by = "crates/interface/src/screen/node_add_menus.rs"
+
+[[control]]
+operator = "node.add_typed_bundle"
+control = "node.add_typed_bundle"
+drawn_by = "crates/interface/src/screen/node_add_menus.rs"
+
+[[control]]
+operator = "node.add_group"
+control = "node.add_group"
+drawn_by = "crates/interface/src/screen/node_add_menus.rs"
+
+[[control]]
+operator = "node.swap_node"
+control = "node.swap_node"
+drawn_by = "crates/interface/src/screen/node_add_menus.rs"
+
+[[control]]
+operator = "node.swap_zone"
+control = "node.swap_zone"
+drawn_by = "crates/interface/src/screen/node_add_menus.rs"
+
+[[control]]
+operator = "node.swap_empty_group"
+control = "node.swap_empty_group"
+drawn_by = "crates/interface/src/screen/node_add_menus.rs"
+
+[[control]]
+operator = "node.swap_typed_bundle"
+control = "node.swap_typed_bundle"
+drawn_by = "crates/interface/src/screen/node_add_menus.rs"
+
+[[control]]
+operator = "node.swap_group_asset"
+control = "node.swap_group_asset"
+drawn_by = "crates/interface/src/screen/node_add_menus.rs"

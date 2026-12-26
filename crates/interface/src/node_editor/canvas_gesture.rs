@@ -54,6 +54,7 @@ pub enum CanvasGesture {
         nodes: Vec<i32>,
         modal: bool,
         detach_links: bool,
+        added: bool,
     },
     Transforming {
         kind: CanvasTransformKind,
@@ -236,6 +237,7 @@ pub fn begin_drag(drag: &DragStart<'_>, commands: &mut Vec<NodeEditorOperator>) 
                 nodes,
                 modal: false,
                 detach_links: modifiers.option,
+                added: false,
             })
         }
     }

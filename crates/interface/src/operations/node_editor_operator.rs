@@ -8,6 +8,7 @@ use std::sync::LazyLock;
 
 use crate::node_editor::node_sidebar_tab::SidebarTab;
 use crate::node_editor::node_value_path::ViewOption;
+use crate::operations::new_node::NewNode;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum PathTool {
@@ -142,6 +143,8 @@ pub enum NodeEditorOperator {
     DefaultGroupWidthSet,
     ReadViewLayers,
     RenderChanged,
+    AddNew { node: NewNode, location: Option<[f32; 2]> },
+    SwapFor { node: NewNode },
     AddGroupAsset { asset: String, location: [f32; 2] },
     AddImageFiles { paths: Vec<String>, location: [f32; 2] },
     AddImportNodes { paths: Vec<String>, location: [f32; 2] },
@@ -518,6 +521,21 @@ impl NodeEditorOperator {
                 words
             }
             Self::UpdateScript { node } => vec!["node.script_update".to_owned(), node_word(*node)],
+            Self::AddNew { node, location } => {
+                let mut words = vec![node.add_operator().idname().to_owned()];
+
+                words.extend(node.words());
+                words.extend(location.iter().flatten().map(f32::to_string));
+
+                words
+            }
+            Self::SwapFor { node } => {
+                let mut words = vec![node.swap_operator().idname().to_owned()];
+
+                words.extend(node.words());
+
+                words
+            }
             Self::AddGroupAsset { asset, location } => {
                 vec![
                     OperatorId::NODE_ADD_GROUP_ASSET.idname().to_owned(),

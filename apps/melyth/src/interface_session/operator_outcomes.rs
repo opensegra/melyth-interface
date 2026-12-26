@@ -76,6 +76,7 @@ impl InterfaceSession {
             .or_else(|| self.ran_image_host_operator(operation))
             .or_else(|| self.ran_strip_operator(operation))
             .or_else(|| self.ran_node_view(operation))
+            .or_else(|| self.ran_node_region_operator(operation))
             .or_else(|| self.ran_render_view(operation))
             .or_else(|| self.ran_view_animation(operation))
             .or_else(|| self.ran_extension_repository(operation))

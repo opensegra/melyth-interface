@@ -1,9 +1,6 @@
 use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::rigging::part_selection::SelectAllAction;
 use melyth_connection_values::node_select_mode::SelectMode;
-use melyth_interface_draw::draw_list::{DrawItem, PictureId};
-use melyth_interface_draw::point_rect::PointRect;
-use melyth_interface_draw::point_rect::RegionPoint;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface::glyph_atlas::GlyphAtlas;
 use melyth_interface::hit_path::menu_choice::MenuChoice;
@@ -21,12 +18,16 @@ use melyth_interface::node_editor::node_metrics::FILL_PADDING_VIEW_UNITS;
 use melyth_interface::node_editor::node_row_snapshot::{DrawnRow, GizmoMark, RowSetting, ShownNodeRowKind};
 use melyth_interface::node_editor::node_sidebar_tab::SidebarTab;
 use melyth_interface::node_editor::node_value_path::ViewOption;
+use melyth_interface::operations::new_node::NewNode;
 use melyth_interface::operations::node_editor_operator::OVERLAY_OPTIONS_CONTROL;
 use melyth_interface::operations::node_editor_operator::{
     GizmoDrag, InsertRequest, InterfaceEdit, NodeEditorOperator, NodeEditorViewOperation, NodeItemEdit, OwnedSocketEnd,
     PathTool,
 };
 use melyth_interface::operations::node_editor_operator::{ViewOptionsEntry, ViewOptionsMenu};
+use melyth_interface_draw::draw_list::{DrawItem, PictureId};
+use melyth_interface_draw::point_rect::PointRect;
+use melyth_interface_draw::point_rect::RegionPoint;
 use melyth_screen_values::node_editor_tools::NodeTool;
 
 const SYSTEM_FONT_PATH: &str = "/System/Library/Fonts/SFNS.ttf";
@@ -290,7 +291,8 @@ fn path_tools_sweep_on_drag_even_from_a_node_and_do_nothing_on_click() -> TestOu
         assert!(operators_of(&click_commands).is_empty(), "{tool:?} click should not run an operator");
 
         let path = [point(360.0, 300.0), point(400.0, 320.0), point(440.0, 340.0)];
-        let drag_commands = drag(&mut region, &mut atlas, &path, LogicalPointerButton::Primary, KeyModifiers::default());
+        let drag_commands =
+            drag(&mut region, &mut atlas, &path, LogicalPointerButton::Primary, KeyModifiers::default());
         let view = region.node_view();
         let expected: Vec<[f32; 2]> = path.iter().map(|at| view.tree_point(*at)).collect();
 
@@ -344,12 +346,10 @@ fn the_circle_tool_honours_modifiers_and_single_press() -> TestOutcome {
         let operators = operators_of(&drag(&mut region, &mut atlas, &path, LogicalPointerButton::Primary, modifiers));
 
         assert!(!operators.is_empty());
-        assert!(
-            operators.iter().all(|operator| matches!(
-                operator,
-                NodeEditorOperator::SelectCircle { mode, .. } if *mode == expected_mode
-            ))
-        );
+        assert!(operators.iter().all(|operator| matches!(
+            operator,
+            NodeEditorOperator::SelectCircle { mode, .. } if *mode == expected_mode
+        )));
     }
 
     Ok(())
@@ -398,7 +398,8 @@ fn the_tweak_tool_only_box_selects_or_deselects_without_modifiers() -> TestOutco
     let oskey = KeyModifiers { command: true, ..KeyModifiers::default() };
 
     for modifiers in [held(true, false, false), oskey, held(false, true, false)] {
-        let modified_drag = operators_of(&drag(&mut region, &mut atlas, &path, LogicalPointerButton::Primary, modifiers));
+        let modified_drag =
+            operators_of(&drag(&mut region, &mut atlas, &path, LogicalPointerButton::Primary, modifiers));
 
         assert!(modified_drag.is_empty());
 
@@ -408,10 +409,7 @@ fn the_tweak_tool_only_box_selects_or_deselects_without_modifiers() -> TestOutco
             &region.respond(&release(point(50.0, 50.0), LogicalPointerButton::Primary, modifiers)).commands,
         );
 
-        assert_eq!(
-            click_ops,
-            vec![NodeEditorOperator::SelectClick { node: None, extend: false, deselect_all: false }]
-        );
+        assert_eq!(click_ops, vec![NodeEditorOperator::SelectClick { node: None, extend: false, deselect_all: false }]);
     }
 
     region.respond(&press(point(50.0, 50.0), LogicalPointerButton::Primary, KeyModifiers::default()));
@@ -420,10 +418,7 @@ fn the_tweak_tool_only_box_selects_or_deselects_without_modifiers() -> TestOutco
         &region.respond(&release(point(50.0, 50.0), LogicalPointerButton::Primary, KeyModifiers::default())).commands,
     );
 
-    assert_eq!(
-        plain_click,
-        vec![NodeEditorOperator::SelectClick { node: None, extend: false, deselect_all: true }]
-    );
+    assert_eq!(plain_click, vec![NodeEditorOperator::SelectClick { node: None, extend: false, deselect_all: true }]);
 
     Ok(())
 }
@@ -790,6 +785,31 @@ fn menu_operators_and_dropped_assets_become_commands() -> TestOutcome {
 }
 
 #[test]
+fn a_new_node_follows_the_pointer_and_goes_when_the_move_is_cancelled() -> TestOutcome {
+    let mut atlas = load_system_atlas()?;
+    let mut region = region_with(base_snapshot(Vec::new()), &mut atlas);
+    let math = NewNode::Node { idname: "ShaderNodeMath".to_owned(), settings: Vec::new() };
+
+    let placed = region.place_new_node(math.clone()).commands;
+    let cancelled = operators_of(&region.respond(&key("escape")).commands);
+
+    region.place_new_node(math);
+    region.respond(&moved(point(420.0, 300.0)));
+
+    let confirmed =
+        region.respond(&press(point(420.0, 300.0), LogicalPointerButton::Primary, KeyModifiers::default())).commands;
+
+    assert!(placed[0].run_operation().is_some_and(|asked| matches!(
+        asked,
+        PressedOperation::NodeEditor(NodeEditorOperator::AddNew { location: Some(_), .. })
+    )));
+    assert_eq!(cancelled, vec![NodeEditorOperator::Delete]);
+    assert!(!operators_of(&confirmed).contains(&NodeEditorOperator::Delete));
+
+    Ok(())
+}
+
+#[test]
 fn the_group_tab_shows_the_group_name_and_the_overlay_menu_toggles_wire_colours() -> TestOutcome {
     let mut atlas = load_system_atlas()?;
     let snapshot = NodeEditorSnapshot {
@@ -898,7 +918,8 @@ fn shift_tab_leaves_group_edit_alone_and_use_snap_node_flips_snaps() -> TestOutc
     group.group = Some(9);
 
     let mut region = region_with(base_snapshot(vec![group]), &mut atlas);
-    let shift_tab = region.respond(&RegionEvent::KeyPressed { key: "tab".to_owned(), modifiers: held(true, false, false) });
+    let shift_tab =
+        region.respond(&RegionEvent::KeyPressed { key: "tab".to_owned(), modifiers: held(true, false, false) });
 
     assert!(operators_of(&shift_tab.commands).is_empty());
     assert!(!region.snaps());
