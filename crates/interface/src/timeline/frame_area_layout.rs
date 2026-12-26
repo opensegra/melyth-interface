@@ -14,6 +14,7 @@ use crate::timeline::timeline_geometry::{
     HEADER_HEIGHT_POINTS, KEY_SIDE_POINTS, RULER_BASELINE_BELOW_CENTRE_POINTS, SMALLEST_GRID_GAP_POINTS,
     TimelineGeometry,
 };
+use crate::timeline::timeline_marker_layout::lay_out_timeline_markers;
 use crate::timeline::timeline_operators::{KEY_ICON, SELECTED_KEY_ICON};
 use crate::timeline::timeline_painter::TimelinePainter;
 use crate::timeline::timeline_snapshot::TimelineSnapshot;
@@ -69,6 +70,7 @@ pub fn lay_out_frame_area(
     paint_ruler(painter, geometry, &snapshot.clock, view, &steps);
     paint_cache_strips(painter, geometry, snapshot, view);
     paint_keys(painter, geometry, snapshot, view);
+    lay_out_timeline_markers(painter, geometry, snapshot, view);
     paint_playhead(painter, geometry, snapshot, view);
     painter.pop_clip();
 }

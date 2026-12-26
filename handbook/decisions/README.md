@@ -1965,3 +1965,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-23323 | Mask mode answers the pointer in the Movie Clip and Image Editors | [app/melyth.md](app/melyth.md) |
 | D-23324 | Animation editors answer every recorded mouse row of channels, markers and curves | [app/melyth.md](app/melyth.md) |
 | D-23325 | The Sequencer timeline answers its tools, keys and mouse rows | [app/melyth.md](app/melyth.md) |
+| D-23326 | Markers show and answer in the Sequencer and the Timeline editor | [app/melyth.md](app/melyth.md) |

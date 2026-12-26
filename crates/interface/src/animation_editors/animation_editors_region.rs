@@ -422,6 +422,12 @@ impl AnimationEditorsRegion {
         sidebar.contains(point)
     }
 
+    pub fn pointer_is_over_markers(&self) -> bool {
+        let Some(point) = self.pointer else { return false };
+
+        self.geometry().marker_band.is_some_and(|band| band.contains(point)) && !self.point_in_sidebar(point)
+    }
+
     pub fn reset_view(&mut self) {
         let opening = opening_frames(self.snapshot.frame_start, self.snapshot.frame_end);
         let values = self.editor.uses_values().then_some(ValueRange::OPENING);

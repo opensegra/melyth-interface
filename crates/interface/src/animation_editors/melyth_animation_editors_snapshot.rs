@@ -3,7 +3,7 @@ use crate::animation_editors::animation_snapshot::{
     ActionChoice, ChannelLine, ChannelLineKind, CurveKeyPoint, CurveLine, DiamondKey, HeaderFacts, KeyHandle, KeyKind,
     KeyframeInterpolation, SnapshotRequest, StripBox, StripLook, StripTweak,
 };
-use crate::animation_editors::animation_snapshot::{AnimationEditorsSnapshot, KeySliderFacts, MarkerFlag};
+use crate::animation_editors::animation_snapshot::{AnimationEditorsSnapshot, KeySliderFacts};
 use crate::animation_editors::animation_snapshot::{ChannelSlider, DisplayFacts, FrameRange, GhostLine};
 use crate::animation_editors::editor_property::dope_sheet_mode_options;
 use crate::animation_editors::key_extremes::KeyExtreme;
@@ -22,6 +22,7 @@ use crate::panels::header_menu::HeaderMenu;
 use crate::region::frame_clock::FrameClock;
 use crate::timeline::melyth_editor_cache_strips::{active_object_cache_strips, cache_display_in};
 use crate::timeline::playback_state::playback_state_of;
+use crate::timeline::scene_markers::marker_flag_of;
 use melyth_action_values::animation_core_values::animation_channels::AnimationChannelKind;
 use melyth_action_values::animation_core_values::animation_channels::shown_rows_of;
 use melyth_action_values::animation_core_values::animation_channels::{
@@ -539,11 +540,7 @@ pub fn animation_editors_snapshot(
         };
 
         snapshot.pose_markers = matches!(marker_target, MarkerTarget::Action(_));
-        snapshot.markers = markers
-            .into_iter()
-            .flatten()
-            .map(|marker| MarkerFlag { name: marker.name.clone(), frame: marker.frame, selected: marker.selected })
-            .collect();
+        snapshot.markers = markers.into_iter().flatten().map(|marker| marker_flag_of(engine, marker)).collect();
     }
 
     snapshot

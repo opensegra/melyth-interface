@@ -439,7 +439,7 @@ impl InterfaceSession {
         }
 
         let keys_held = matches!(event, RegionEvent::KeyPressed { .. })
-            && (self.clip_canvas_holds_keys() || self.mask_canvas_holds_keys());
+            && (self.clip_canvas_holds_keys() || self.mask_canvas_holds_keys() || self.timeline_holds_keys());
         let outcome = routed_event(&mut self.melyth, &mut self.entry, event);
 
         self.cursor = outcome.cursor;
@@ -467,6 +467,7 @@ impl InterfaceSession {
             write_pasteboard_text(text);
         }
 
+        let area_ran = outcome.engine_changed;
         let left_to_app = match outcome.operator {
             Some((operation, area)) => self.ran_left_over_operator(&operation, area, event),
             None => false,
@@ -477,7 +478,7 @@ impl InterfaceSession {
 
         let taken = carried || left_to_app || self.entry.screen.needs_paint() || !self.popups.is_empty();
 
-        if keys_held {
+        if keys_held || (matches!(event, RegionEvent::KeyPressed { .. }) && (area_ran || left_to_app)) {
             return true;
         }
         if self.popups.is_empty()

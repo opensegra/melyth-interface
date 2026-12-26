@@ -49,7 +49,7 @@ fn shown_snapshot() -> AnimationEditorsSnapshot {
             ChannelLine { depth: 1, ..ChannelLine::new("curve.y", "Y Location", ChannelLineKind::Curve) },
         ],
         curves: vec![curve_line("curve.x")],
-        markers: vec![MarkerFlag { name: "F_10".to_owned(), frame: 10, selected: false }],
+        markers: vec![MarkerFlag { name: "F_10".to_owned(), frame: 10, selected: false, camera: None }],
         current_frame: 25.0,
         view_range: Some(FrameRange { first: 0.0, last: 100.0 }),
         ..AnimationEditorsSnapshot::default()

@@ -1,5 +1,7 @@
 use super::*;
 use melyth_action_values::animation_core_values::marker_operations::MarkerOperation;
+use melyth_action_values::operator_connection::choice::OperatorChoice;
+use melyth_action_values::operator_connection::choice_words::ChoiceWord;
 use melyth_action_values::rigging::animation_area::editor_drag_step::EditorDragStep;
 use melyth_action_values::rigging::animation_area::marker_target::MarkerTarget;
 use melyth_action_values::rigging::drivers::action::ActionId;
@@ -31,8 +33,9 @@ impl InterfaceSession {
     pub(super) fn ran_marker_drag(&mut self, operation: &PressedOperation) -> Option<bool> {
         let PressedOperation::Operator { operator, choice } = operation else { return None };
         let duplicates = *operator == OperatorId::MARKER_DUPLICATE;
+        let from_held_button = *choice == OperatorChoice::of_word(ChoiceWord::Tweak);
 
-        if !choice.is_empty() || !(duplicates || *operator == OperatorId::MARKER_MOVE) {
+        if !(choice.is_empty() || from_held_button) || !(duplicates || *operator == OperatorId::MARKER_MOVE) {
             return None;
         }
 
@@ -49,7 +52,41 @@ impl InterfaceSession {
             return Some(false);
         }
 
-        Some(self.started_marker_drag(format!("{area}{DRAG_AREA_SUFFIX}"), points_per_frame, target))
+        let started = self.started_marker_drag(format!("{area}{DRAG_AREA_SUFFIX}"), points_per_frame, target);
+
+        self.dialogs.marker_drag =
+            self.dialogs.marker_drag.take().map(|drag| drag.confirming_on_release(from_held_button));
+
+        Some(started)
+    }
+
+    pub(super) fn ran_marker_box(&mut self, operation: &PressedOperation) -> Option<bool> {
+        let PressedOperation::Operator { operator: OperatorId::MARKER_SELECT_BOX, choice } = operation else {
+            return None;
+        };
+
+        if !choice.is_empty() {
+            return None;
+        }
+
+        let area_id = operator_area_of_screen(&self.entry.screen)?;
+        let area = self.entry.screen.area_mut(area_id)?;
+
+        if let Some(region) = area.typed_region_mut::<AnimationEditorsRegion>() {
+            return Some(region.box_armed);
+        }
+        if let Some(region) = area.typed_region_mut::<TimelineRegion>() {
+            return Some(region.arm_marker_box());
+        }
+
+        area.typed_region_mut::<MediaPartRegion>().map(|media| media.region.arm_marker_box())
+    }
+
+    pub(super) fn timeline_holds_keys(&self) -> bool {
+        operator_area_of_screen(&self.entry.screen)
+            .and_then(|area_id| self.entry.screen.shown_area(area_id))
+            .and_then(|area| area.typed_region::<TimelineRegion>())
+            .is_some_and(TimelineRegion::holds_marker_box)
     }
 
     fn marker_plot(&mut self, area_id: i64) -> Option<(Option<AnimationEditorKind>, f32)> {
@@ -121,6 +158,13 @@ impl InterfaceSession {
                 self.finished_marker_drag(&drag, true);
 
                 return true;
+            }
+            RegionEvent::PointerReleased { button: LogicalPointerButton::Primary, .. }
+                if drag.confirms_on_release() =>
+            {
+                self.finished_marker_drag(&drag, false);
+
+                return false;
             }
             RegionEvent::KeyPressed { key, .. } => match key.to_ascii_lowercase().as_str() {
                 "escape" => {

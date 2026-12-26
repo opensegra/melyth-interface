@@ -1,12 +1,15 @@
+use melyth_action_values::animation_core_values::marker_operations::MarkerOperation;
 use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::operator_connection::choice::OperatorChoice;
 use melyth_action_values::operator_connection::choice_words::ChoiceWord;
 use melyth_action_values::video_editing::strip_select_kinds::{FrameSide, StripSelectOperation};
+use melyth_actions::actions_animation::AnimationAction;
 use melyth_actions::actions_sequencer::sequencer_action::SequencerAction;
 use melyth_actions::actions_sequencer::sequencer_action_values::SplitSide;
 use melyth_actions::actions_sequencer::sequencer_select_action::SequencerSelectAction;
 use melyth_actions::interface::interface_actions::InterfaceAction;
 use melyth_actions::operator_ids::Action;
+use melyth_interface::animation_editors::animation_snapshot::MarkerFlag;
 use melyth_interface::glyph_atlas::text_measure::TextMeasure;
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
 use melyth_interface::hit_path::region_event::{KeyModifiers, LogicalPointerButton, RegionCommand, RegionEvent};
@@ -18,6 +21,7 @@ use melyth_interface::media_editors::media_editor_snapshot::{
 use melyth_interface::media_editors::sequencer_preview_snapshot::SequencerViewShown;
 use melyth_interface::region::canvas_answer::CanvasAnswer;
 use melyth_interface::timeline::playback_state::PlaybackState;
+use melyth_interface::timeline::scene_markers::SceneMarkers;
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::laid_out_media_region::{REGION_VIEW, TestOutcome, load_system_atlas, point, region_with, target};
@@ -309,6 +313,94 @@ fn a_box_from_the_key_waits_for_its_drag_and_keeps_the_handles_word() -> TestOut
         boxed[..],
         [Action::SequencerSelect(SequencerSelectAction::SelectBox { include_handles: Some(true), .. })]
     ));
+
+    Ok(())
+}
+
+fn marked_strips() -> MediaEditorSnapshot {
+    let marker =
+        |name: &str, frame: i32, selected: bool| MarkerFlag { name: name.to_owned(), frame, selected, camera: None };
+    let marks = vec![marker("In", 20, false), marker("Out", 60, true)];
+
+    MediaEditorSnapshot { markers: SceneMarkers { marks, locked: false }, ..one_selected_strip() }
+}
+
+fn over_marker(region: &MediaEditorRegion, strip: PointRect, frame: f32) -> RegionPoint {
+    let frames = region.view_range();
+
+    point(strip.x + (frame - frames.first.max(1.0)) * region.points_per_frame(), REGION_VIEW.height_points - 12.0)
+}
+
+fn marker_edits(region: &mut MediaEditorRegion, event: &RegionEvent) -> Vec<MarkerOperation> {
+    sent(region, event)
+        .into_iter()
+        .filter_map(|action| match action {
+            Action::Animation(AnimationAction::EditMarkers { operation, pose_markers_of: None }) => Some(operation),
+            _ => None,
+        })
+        .collect()
+}
+
+#[test]
+fn a_press_in_the_marker_band_selects_a_marker_and_a_drag_moves_it() -> TestOutcome {
+    let mut atlas = load_system_atlas()?;
+    let mut region = region_with(marked_strips(), &mut atlas);
+    let strip = strip_rect(&mut region, &mut atlas).ok_or("no strip")?;
+    let at = over_marker(&region, strip, 20.0);
+
+    assert_eq!(
+        marker_edits(&mut region, &pressed(at, PLAIN)),
+        [MarkerOperation::Select { frame: Some(20), extend: false, camera: false }]
+    );
+
+    let dragged = region.respond(&moved(point(at.x + 8.0, at.y))).commands;
+
+    assert!(
+        matches!(
+            &dragged[..],
+            [RegionCommand::RunOperator {
+                operation: PressedOperation::Operator { operator: OperatorId::MARKER_MOVE, choice }
+            }] if *choice == OperatorChoice::of_word(ChoiceWord::Tweak)
+        ),
+        "{dragged:?}"
+    );
+
+    Ok(())
+}
+
+#[test]
+fn a_drag_over_an_empty_part_of_the_band_boxes_the_markers_it_passes() -> TestOutcome {
+    let mut atlas = load_system_atlas()?;
+    let mut region = region_with(marked_strips(), &mut atlas);
+    let strip = strip_rect(&mut region, &mut atlas).ok_or("no strip")?;
+    let (start, end) = (over_marker(&region, strip, 35.5), over_marker(&region, strip, 65.5));
+
+    assert!(marker_edits(&mut region, &pressed(start, PLAIN)).is_empty());
+    region.respond(&moved(end));
+    assert!(matches!(
+        marker_edits(&mut region, &released(end))[..],
+        [MarkerOperation::SelectBox { frames: [36, 65], extend: false, deselect: false }]
+    ));
+
+    Ok(())
+}
+
+#[test]
+fn the_markers_keymap_waits_for_the_pointer_over_a_band_with_markers() -> TestOutcome {
+    let mut atlas = load_system_atlas()?;
+
+    for (snapshot, over_band) in [(marked_strips(), true), (one_selected_strip(), false)] {
+        let mut region = region_with(snapshot, &mut atlas);
+        let strip = strip_rect(&mut region, &mut atlas).ok_or("no strip")?;
+        let low = point(middle_of(strip).x, REGION_VIEW.height_points - 12.0);
+
+        region.respond(&moved(middle_of(strip)));
+        assert!(!region.pointer_is_over_markers());
+        region.respond(&moved(low));
+        assert_eq!(region.pointer_is_over_markers(), over_band);
+        assert_eq!(region.arm_marker_box(), over_band);
+        assert_eq!(region.holds_keys(), over_band);
+    }
 
     Ok(())
 }

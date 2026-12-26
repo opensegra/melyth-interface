@@ -7,11 +7,27 @@ pub struct MarkerDrag {
     start_x_points: Option<f32>,
     dragged_frames: i32,
     typed: String,
+    confirms_on_release: bool,
 }
 
 impl MarkerDrag {
     pub fn started(area: String, points_per_frame: f32, start_x_points: Option<f32>) -> Self {
-        Self { area, points_per_frame, start_x_points, dragged_frames: 0, typed: String::new() }
+        Self {
+            area,
+            points_per_frame,
+            start_x_points,
+            dragged_frames: 0,
+            typed: String::new(),
+            confirms_on_release: false,
+        }
+    }
+
+    pub fn confirming_on_release(self, confirms_on_release: bool) -> Self {
+        Self { confirms_on_release, ..self }
+    }
+
+    pub fn confirms_on_release(&self) -> bool {
+        self.confirms_on_release
     }
 
     pub fn area(&self) -> &str {
@@ -99,6 +115,12 @@ mod tests {
         }
 
         assert_eq!(drag.frames(), 10);
+    }
+
+    #[test]
+    fn only_a_drag_from_a_held_button_ends_on_its_release() {
+        assert!(!drag().confirms_on_release());
+        assert!(drag().confirming_on_release(true).confirms_on_release());
     }
 
     #[test]
