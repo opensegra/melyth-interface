@@ -56,4 +56,6 @@ mod uv_layout_painter;
 pub mod uv_menu_effects;
 pub mod uv_modal;
 mod uv_sculpt_radial;
+pub mod uv_stitch_modal;
+mod uv_stitch_painter;
 mod widget_commands;

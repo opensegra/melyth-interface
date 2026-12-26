@@ -75,6 +75,11 @@ pub fn syntax_symbol() -> Rgba {
 
     HELD.drawn()
 }
+pub fn syntax_reserved() -> Rgba {
+    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Text, "syntaxr", rgba_from_hex(0xc475_3bff));
+
+    HELD.drawn()
+}
 pub fn syntax_keyword() -> Rgba {
     static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Text, "syntaxb", rgba_from_hex(0xe62e_67ff));
 
@@ -187,6 +192,17 @@ pub fn info_error_text_colour() -> Rgba {
 }
 pub fn info_operator_colour() -> Rgba {
     static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Info, "info_operator", rgba_from_hex(0x2352_66ff));
+
+    HELD.drawn()
+}
+pub fn info_property_colour() -> Rgba {
+    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Info, "info_property", rgba_from_hex(0x2366_66ff));
+
+    HELD.drawn()
+}
+pub fn info_property_text_colour() -> Rgba {
+    static HELD: SpaceThemeColour =
+        SpaceThemeColour::new(SpaceKind::Info, "info_property_text", rgba_from_hex(0xffff_ffff));
 
     HELD.drawn()
 }

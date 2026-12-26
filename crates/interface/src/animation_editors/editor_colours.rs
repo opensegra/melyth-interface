@@ -211,6 +211,11 @@ pub fn cursor_line_colour() -> Rgba {
 
     HELD.drawn()
 }
+pub fn baked_end_colour(selected: bool) -> Rgba {
+    let colours = space_colours(SpaceKind::Graph);
+
+    if selected { colours.text_highlighted } else { colours.text }
+}
 pub fn vertex_colour() -> Rgba {
     static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Graph, "vertex", rgba_of_hex(0x0000_00ff));
 

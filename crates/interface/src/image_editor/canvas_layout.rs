@@ -28,6 +28,7 @@ use crate::image_editor::node_gizmo::paint_node_gizmo;
 use crate::image_editor::node_gizmo_shown::NodeGizmoShown;
 use crate::image_editor::render_guides::{paint_render_region, paint_text_info};
 use crate::image_editor::uv_layout_painter::{UvLayoutStyle, paint_uv_editing, paint_uv_guide};
+use crate::image_editor::uv_stitch_painter::paint_uv_stitch;
 use crate::region::annotation_canvas::annotation_lines;
 use melyth_action_values::node_editor::compositor_gizmo_drag::CompositorGizmoHandle;
 use melyth_interface_orchestrator::annotation_gesture::AnnotationGesture;
@@ -392,6 +393,9 @@ pub fn lay_out_canvas(painter: &mut ImageEditorPainter<'_>, inputs: &CanvasInput
             }
 
             paint_uv_editing(painter, &snapshot.uv_meshes, &inputs.view, &style);
+        }
+        if let Some(preview) = &snapshot.uv_stitch {
+            paint_uv_stitch(painter, preview, &inputs.view);
         }
 
         paint_uv_cursor(painter, inputs);

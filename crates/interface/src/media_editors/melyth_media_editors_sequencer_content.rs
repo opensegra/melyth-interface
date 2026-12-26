@@ -1,5 +1,7 @@
+use crate::animation_editors::animation_snapshot::KeyKind;
 use crate::media_editors::media_editor_snapshot::STRIP_TEXT_SEPARATOR;
 use crate::media_editors::media_editor_snapshot::{SequencerChannel, SequencerStrip, ShownStripKind, StripColourTag};
+use crate::media_editors::retiming_keys::{RetimingKeyShown, RetimingSegmentShown, StripRetiming};
 use crate::region::path_key_quoting::quoted;
 use crate::region::strip_tab_reading::{read_property, scene_frames_per_second};
 use melyth_action_values::assets::library::data::block_key::{DataBlockKey, DataBlockKind};
@@ -9,6 +11,7 @@ use melyth_action_values::sequencer::strip::Strip;
 use melyth_action_values::sequencer::strip::StripColorTag;
 use melyth_action_values::sequencer::strip::effect::EffectSettings;
 use melyth_action_values::sequencer::strip::kind::StripKind as EngineStripKind;
+use melyth_action_values::sequencer::strip::retiming_key::RetimingKey;
 use melyth_action_values::sequencer::strip::sequence_editor::SequenceEditor;
 use melyth_action_values::sequencer::strip::timeline_channel::MAX_CHANNELS;
 use melyth_action_values::sequencer::strip::timeline_channel::clamp_channel;
@@ -101,6 +104,61 @@ fn strip_source_text(engine: &dyn SnapshotReads, strip: &Strip) -> String {
     source.unwrap_or_default()
 }
 
+fn percent(speed: f32) -> String {
+    format!("{}%", (speed * 100.0).round() as i32)
+}
+
+fn segment_speed(strip: &Strip, start: usize) -> String {
+    if strip.retiming_keys[start].transition_in {
+        let (before, after) = (strip.retiming_key_speed(start), strip.retiming_key_speed(start + 2));
+
+        return format!("{} - {}", percent(before), percent(after));
+    }
+
+    percent(strip.retiming_key_speed(start + 1))
+}
+
+fn retiming_key_kind(key: &RetimingKey) -> KeyKind {
+    if key.is_transition() {
+        KeyKind::MovingHold
+    } else if key.is_freeze_frame() {
+        KeyKind::Breakdown
+    } else {
+        KeyKind::Keyframe
+    }
+}
+
+fn strip_retiming(strip: &Strip, frames_per_second: f32) -> Option<StripRetiming> {
+    if !strip.flags.show_retiming || !strip.allows_retiming() {
+        return None;
+    }
+
+    let frame_of = |key: &RetimingKey| strip.retiming_key_frame(key.strip_frame_index, frames_per_second);
+    let end_keys = strip
+        .outer_retiming_frames(frames_per_second)
+        .into_iter()
+        .filter(|frame| strip.retiming_key_at_frame(*frame, frames_per_second).is_none())
+        .map(|frame| RetimingKeyShown { frame, ..RetimingKeyShown::default() });
+    let own_keys = strip.retiming_keys.iter().map(|key| RetimingKeyShown {
+        frame: frame_of(key),
+        kind: retiming_key_kind(key),
+        selected: key.selected,
+    });
+    let segments = strip
+        .retiming_keys
+        .windows(2)
+        .enumerate()
+        .map(|(start, pair)| RetimingSegmentShown {
+            from: frame_of(&pair[0]),
+            to: frame_of(&pair[1]),
+            selected: pair[0].selected || pair[1].selected,
+            speed: segment_speed(strip, start),
+        })
+        .collect();
+
+    Some(StripRetiming { keys: end_keys.chain(own_keys).collect(), segments })
+}
+
 fn drawn_strip(
     engine: &dyn SnapshotReads,
     editor: &SequenceEditor,
@@ -127,6 +185,7 @@ fn drawn_strip(
         muted: strip.flags.muted,
         locked: strip.flags.locked,
         source: strip_source_text(engine, strip),
+        retiming: strip_retiming(strip, frames_per_second),
     }
 }
 

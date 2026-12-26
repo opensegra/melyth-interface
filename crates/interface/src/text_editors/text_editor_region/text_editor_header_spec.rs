@@ -8,7 +8,6 @@ use crate::hit_path::pressed_operation::{OperationChoice, PressedOperation};
 use crate::panels::header_bars::BarOperation;
 use crate::panels::row_look::RowLook;
 use crate::text_editors::editor_header::HeaderSpec;
-use crate::text_editors::syntax_support::supports_syntax_highlight;
 use crate::text_editors::text_editor_region::TextEditorRegion;
 use crate::text_editors::text_operator_ids::TextOperator;
 use crate::text_editors::view_flag::ViewFlag;
@@ -75,7 +74,7 @@ impl TextEditorRegion {
         read.insert(MODIFIED_PATH.to_owned(), ShownValue::Flag(false));
         read.insert(
             HIGHLIGHT_SUPPORTED_PATH.to_owned(),
-            ShownValue::Flag(text.is_none_or(|shown| supports_syntax_highlight(&shown.name))),
+            ShownValue::Flag(text.is_none_or(|shown| shown.language.is_some())),
         );
 
         if let Some(shown) = text {

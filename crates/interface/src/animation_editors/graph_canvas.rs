@@ -8,7 +8,7 @@ use crate::animation_editors::animation_snapshot::{
 };
 use crate::animation_editors::canvas_axes::CanvasAxes;
 use crate::animation_editors::editor_colours::{
-    CURVE_DEFAULT, LOCAL_VIEW_TEXT, TRANSPARENT, cursor_line_colour, handle_vertex_colour,
+    CURVE_DEFAULT, LOCAL_VIEW_TEXT, TRANSPARENT, baked_end_colour, cursor_line_colour, handle_vertex_colour,
     handle_vertex_selected_colour, key_handle_colour_of, vertex_active_colour, vertex_colour, vertex_selected_colour,
     with_alpha,
 };
@@ -21,6 +21,8 @@ const FALLBACK_VERTEX_POINTS: f32 = 6.0;
 const FALLBACK_HANDLE_VERTEX_POINTS: f32 = 5.0;
 const HANDLE_ARM_POINTS: f32 = 1.0;
 const GHOST_ALPHA: f32 = 0.4;
+const CROSS_REACH: f32 = 0.7;
+const CROSS_WIDTH_POINTS: f32 = 1.0;
 const MUTED_DASH_SAMPLES: usize = 2;
 
 fn vertex_half_points() -> f32 {
@@ -132,6 +134,26 @@ fn paint_samples(
     }
 }
 
+fn paint_baked_ends(painter: &mut EditorPainter<'_>, axes: &CanvasAxes, curve: &CurveLine) {
+    let Some(ends) = curve.baked_ends.filter(|_| curve.points.is_empty()) else { return };
+
+    let reach = 2.0 * CROSS_REACH * vertex_half_points();
+    let colour = baked_end_colour(curve.selected);
+
+    for [frame, height] in ends {
+        let (x, y) = (axes.x_of_frame(frame), axes.y_of_value(height));
+
+        for slope in [-reach, reach] {
+            painter.push_line(
+                RegionPoint { x: x - reach, y: y - slope },
+                RegionPoint { x: x + reach, y: y + slope },
+                CROSS_WIDTH_POINTS,
+                colour,
+            );
+        }
+    }
+}
+
 fn paint_curve(painter: &mut EditorPainter<'_>, axes: &CanvasAxes, curve: &CurveLine, display: &DisplayFacts) {
     let base = curve.colour.unwrap_or(CURVE_DEFAULT);
     let colour = if curve.selected { base } else { with_alpha(base, display.unselected_opacity) };
@@ -148,8 +170,9 @@ fn paint_curve(painter: &mut EditorPainter<'_>, axes: &CanvasAxes, curve: &Curve
         return;
     }
 
-    let plot = axes.plot;
+    paint_baked_ends(painter, axes, curve);
 
+    let plot = axes.plot;
     let vertex_half = vertex_half_points();
     let handle_radius = handle_radius_points();
     let active_key = curve.active_key();

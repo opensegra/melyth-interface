@@ -1,9 +1,10 @@
+use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface_draw::draw_list::{DrawItem, FilledPolygon, PictureMark};
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
-use melyth_foundation::interface_draw_list::rgba::Rgba;
 
 use crate::media_editors::media_colours::{
-    PICTURE_TINT, PREVIEW_CURSOR_RED, PREVIEW_CURSOR_WHITE, preview_back, preview_border, preview_safe_area,
+    PICTURE_TINT, PREVIEW_CURSOR_RED, PREVIEW_CURSOR_WHITE, preview_back, preview_border, preview_metadata_back,
+    preview_metadata_text, preview_safe_area, text_strip_cursor, text_strip_selection,
 };
 use crate::media_editors::media_painter::MediaPainter;
 use crate::media_editors::sequencer_preview_snapshot::{
@@ -11,6 +12,9 @@ use crate::media_editors::sequencer_preview_snapshot::{
     SequencerPreview,
 };
 use crate::media_editors::sequencer_preview_view::PreviewView;
+use crate::region::metadata_boxes_drawing::MetadataPainter;
+use melyth_engine_session::preview_pictures::StripTextEditMarks;
+use melyth_engine_session::render_slots_view::MetadataBoxes;
 
 const CURSOR_RADII: [f32; 3] = [0.25, 0.5, 1.0];
 const CURSOR_UNIT_POINTS: f32 = 20.0;
@@ -139,6 +143,29 @@ fn lay_out_frame_overlay(painter: &mut MediaPainter<'_>, frame: PointRect, overl
     }
 }
 
+fn lay_out_metadata(painter: &mut MediaPainter<'_>, frame: PointRect, boxes: &MetadataBoxes) {
+    let mut metadata = MetadataPainter {
+        draw: &mut *painter.draw,
+        atlas: &mut *painter.atlas,
+        theme: painter.theme,
+        back: preview_metadata_back(),
+        text: preview_metadata_text(),
+    };
+
+    metadata.paint(frame, boxes);
+}
+
+fn lay_out_text_marks(painter: &mut MediaPainter<'_>, frame: PointRect, marks: &StripTextEditMarks) {
+    let selection = marks.selection.iter().map(|corners| (corners, text_strip_selection()));
+    let cursor = marks.cursor.iter().map(|corners| (corners, text_strip_cursor()));
+
+    for (corners, colour) in selection.chain(cursor) {
+        let points = corners.iter().map(|corner| point_in(frame, *corner)).collect();
+
+        painter.push_item(DrawItem::Polygon(FilledPolygon { points, colour }));
+    }
+}
+
 pub fn lay_out_sequencer_preview(
     painter: &mut MediaPainter<'_>,
     area: PointRect,
@@ -171,6 +198,12 @@ pub fn lay_out_sequencer_preview(
 
         if !preview.guides.is_empty() {
             lay_out_guides(painter, frame, &preview.guides);
+        }
+
+        lay_out_metadata(painter, frame, &preview.metadata);
+
+        if let Some(marks) = &preview.text_marks {
+            lay_out_text_marks(painter, frame, marks);
         }
     }
 

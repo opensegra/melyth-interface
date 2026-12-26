@@ -5,16 +5,18 @@ use crate::media_editors::sequencer_preview_snapshot::{
 };
 use melyth_action_values::composition::guides_guide_flags::CompositionGuideFlags;
 use melyth_action_values::composition::guides_safe_area_flags::SafeAreaFlags;
+use melyth_action_values::sequencer::scope_graticule::{GraticuleBlend, ScopeGraticule};
 use melyth_action_values::sequencer::strip::view::CompositionGuides;
 use melyth_action_values::sequencer::strip::view::OverlayFrameType;
 use melyth_action_values::sequencer::strip::view::PreviewDisplayMode;
 use melyth_action_values::sequencer::strip::view::SequencerViewSettings;
 use melyth_action_values::sequencer::strip::view::SequencerViewType;
-use melyth_interface_draw::draw_list::PictureId;
-use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_engine_session::camera_guides::{FrameShape, composition_segments, safe_area_boxes};
-use melyth_action_values::sequencer::scope_graticule::{GraticuleBlend, ScopeGraticule};
-use melyth_engine_session::preview_pictures::PreviewPicture;
+use melyth_engine_session::metadata_picture::MetadataPicture;
+use melyth_engine_session::preview_pictures::{PreviewPicture, StripTextEditMarks};
+use melyth_engine_session::render_slots_view::MetadataBoxes;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
+use melyth_interface_draw::draw_list::PictureId;
 
 const PICTURE_SEED: u64 = 0x9e37_79b9_7f4a_7c15;
 const PICTURE_PRIME: u64 = 0x100_0000_01b3;
@@ -155,6 +157,26 @@ fn edits_text(engine: &dyn SnapshotReads) -> bool {
     editor.strips.by_id(active).is_some_and(|strip| strip.flags.text_editing_active)
 }
 
+fn shows_image_overlays(view: &SequencerViewSettings) -> bool {
+    view.shows_overlay && view.display_mode == PreviewDisplayMode::Image
+}
+
+fn shown_text_marks(engine: &dyn SnapshotReads, view: &SequencerViewSettings) -> Option<StripTextEditMarks> {
+    let is_shown = shows_image_overlays(view)
+        && view.view_type == SequencerViewType::Preview
+        && view.preview_overlay.shows_selected_outline;
+
+    engine.strip_text_edit_marks().filter(|_| is_shown)
+}
+
+fn shown_metadata(engine: &dyn SnapshotReads, view: &SequencerViewSettings) -> MetadataBoxes {
+    if !shows_image_overlays(view) || !view.preview_overlay.shows_metadata {
+        return MetadataBoxes::default();
+    }
+
+    engine.metadata_boxes(MetadataPicture::SequencerPreview)
+}
+
 fn display_byte(channel: f32) -> u8 {
     (channel.clamp(0.0, 1.0) * 255.0).round() as u8
 }
@@ -214,6 +236,8 @@ pub fn preview_content_of(engine: &dyn SnapshotReads) -> Option<PreviewContent> 
         frame_overlay,
         zooms_to_fit: view.zooms_to_fit,
         edits_text: edits,
+        text_marks: shown_text_marks(engine, &view),
+        metadata: shown_metadata(engine, &view),
     };
     let Some(published) = engine.sequencer_preview() else { return Some(PreviewContent { shown, pictures }) };
 

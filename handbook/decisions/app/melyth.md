@@ -14020,3 +14020,15 @@ The UV editor takes the vertex, face dot and edge sizes from the theme, fills th
 While scene time sync is on, the Dope Sheet and the Timeline shade the frames outside the scene strip that is followed. The overlay popover offers that switch, not a second copy of the header's overlay toggle. The Timeline's two overlay controls were disabled; they now use the same area settings and the same popover as the Dope Sheet.
 
 The 3D view's background type is a choice in the theme preferences.
+
+## D-23304 · Stitch shows what it will do, and the last theme colors are drawn
+
+**Where:** `crates/interface/src/image_editor/uv_stitch_modal.rs`, `crates/interface/src/image_editor/uv_stitch_painter.rs`, `crates/interface/src/media_editors/retiming_keys.rs`, `crates/interface/src/text_editors/language_syntax.rs`, `crates/interface/src/animation_editors/graph_canvas.rs`, `crates/interface/src/text_editors/info_log.rs`
+
+2026-12-26: Stitch in the UV editor stays open until it is confirmed. The engine works out the preview for the current settings, the editor draws it, and the confirmed action carries the island and the object that the preview showed. When the engine answers without a preview, nothing can be stitched and the modal ends.
+
+A strip that shows its retiming draws its keys and segments. A press selects a key and a drag moves the selected keys. The sequencer preview draws the metadata of the frame, and the cursor and selection of a text strip being edited.
+
+OSL, GLSL, POV and POV settings files are colored with their own words, which are listed in `syntax_words.tsv`. The language comes from the engine's reading of the file name; the interface's own copy of that rule is gone. A file of an unknown kind is drawn plain.
+
+A changed property is reported in the Info editor as `path = setting`, once per drag, and shows no banner. The two debug colors of the Info editor stay disabled: Melyth writes no debug reports.

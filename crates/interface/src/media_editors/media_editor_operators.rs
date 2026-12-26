@@ -8,6 +8,7 @@ use crate::media_editors::media_area_settings::MediaAreaFlag;
 
 pub const MENU_PREFIX: &str = "menu.";
 pub const STRIP_CONTROL_PREFIX: &str = "sequencer.strip.";
+pub const RETIMING_CONTROL_PREFIX: &str = "sequencer.retiming_key.";
 pub const SIDEBAR_TAB_PREFIX: &str = "sidebar_tab.";
 pub const TOOLBAR_TAB_PREFIX: &str = "toolbar_tab.";
 
@@ -23,6 +24,8 @@ const SEQUENCER_OVERLAYS_PREFIX: &str = "sequencer.show_overlays_set:";
 const AREA_FLAG_PREFIX: &str = "media.area_flag_set:";
 const EDIT_MASK_PREFIX: &str = "mask.active_mask_set:";
 const SLIDE: &str = "transform.seq_slide:";
+const SELECT_RETIMING_KEY: &str = "sequencer.select.retiming_key:";
+const MOVE_RETIMING_KEYS: &str = "sequencer.retiming_key_move:";
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum MediaEditorOperator {
@@ -31,6 +34,8 @@ pub enum MediaEditorOperator {
     SelectStrip { strip: String, extend: bool },
     DeselectAllStrips,
     MoveStrips { frames: i64, channels: i64 },
+    SelectRetimingKey { strip: String, frame: i32, extend: bool },
+    MoveRetimingKeys { frames: i64 },
     SetChannelMute { channel: u32, muted: bool },
     SetChannelLock { channel: u32, locked: bool },
     SetViewType { view_type: SequencerViewType },
@@ -60,6 +65,10 @@ impl MediaEditorOperator {
             Self::SelectStrip { strip, extend: true } => format!("{SELECT_EXTEND}{strip}"),
             Self::DeselectAllStrips => DESELECT_ALL.to_owned(),
             Self::MoveStrips { frames, channels } => format!("{SLIDE}{frames}:{channels}"),
+            Self::SelectRetimingKey { strip, frame, extend } => {
+                format!("{SELECT_RETIMING_KEY}{strip}:{frame}:{extend}")
+            }
+            Self::MoveRetimingKeys { frames } => format!("{MOVE_RETIMING_KEYS}{frames}"),
             Self::SetChannelMute { channel, muted } => format!("{}:{muted}", channel_mute_control(*channel)),
             Self::SetChannelLock { channel, locked } => format!("{}:{locked}", channel_lock_control(*channel)),
             Self::SetViewType { .. } => "sequencer.view_properties".to_owned(),

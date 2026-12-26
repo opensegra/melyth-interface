@@ -4,10 +4,10 @@ use crate::image_editor::image_menu_effect::{
 use crate::image_editor::image_menu_item::ImageMenuItem;
 use crate::image_editor::image_tool_field::ImageToolField;
 use crate::image_editor::uv_editor_tools::{OneShotSelect, UvModalKind};
+use melyth_actions::operator_ids::Action;
 use melyth_actions_core::uv::uv_action::{
     UvAction, UvAlignAxis, UvSelectAllAction, UvSelectOperation, UvSimilarType, UvSnapTarget, UvUnwrapMethod,
 };
-use melyth_actions::operator_ids::Action;
 
 fn uv(action: UvAction) -> MenuEffect {
     applied(Action::Uv(action))
@@ -144,16 +144,6 @@ fn align_effect(menu_item: ImageMenuItem, context: &MenuContext<'_>) -> Option<M
         }),
         ImageMenuItem::UvCopy => uv(UvAction::Copy),
         ImageMenuItem::UvPaste => uv(UvAction::Paste),
-        ImageMenuItem::UvStitch => uv(UvAction::Stitch {
-            use_limit: None,
-            snap_islands: None,
-            limit: None,
-            static_island: None,
-            active_object_index: None,
-            midpoint_snap: None,
-            clear_seams: None,
-            mode: None,
-        }),
         ImageMenuItem::UvArrangeIslands => uv(UvAction::ArrangeIslands {
             initial_position: None,
             axis_y: None,
@@ -280,6 +270,7 @@ fn transform_effect(menu_item: ImageMenuItem, context: &MenuContext<'_>) -> Opti
         ImageMenuItem::TransformVertSlide => MenuEffect::StartModal(UvModalKind::VertexSlide),
         ImageMenuItem::TransformEdgeSlide => MenuEffect::StartModal(UvModalKind::EdgeSlide),
         ImageMenuItem::UvRipMove => MenuEffect::RipMove,
+        ImageMenuItem::UvStitch => MenuEffect::Stitch,
         ImageMenuItem::TransformMirrorConstraintAxis0 => mirrored([-1.0, 1.0]),
         ImageMenuItem::TransformMirrorConstraintAxis1 => mirrored([1.0, -1.0]),
         ImageMenuItem::PropertyLockBounds => MenuEffect::Toggle(LocalToggle::LockBounds),

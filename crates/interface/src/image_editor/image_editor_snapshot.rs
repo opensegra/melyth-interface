@@ -9,6 +9,8 @@ use crate::image_editor::node_gizmo_shown::NodeGizmoShown;
 use crate::mask_overlay::mask_canvas_shown::MaskCanvasShown;
 use crate::region::annotation_panel::AnnotationPanelShown;
 use crate::region::live_property::LiveProperty;
+use melyth_engine_session::uv_layout::UvStitchPreview;
+use melyth_engine_session::uv_layout_request::StitchPreviewRequest;
 use melyth_foundation::data_block_store::Store;
 use melyth_foundation::data_block_store::StoredBlock;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
@@ -196,6 +198,7 @@ pub struct ImageEditorSnapshot {
     pub picture: Option<ShownPicture>,
     pub uv_tools: UvToolsShown,
     pub uv_meshes: Vec<UvMeshShown>,
+    pub uv_stitch: Option<UvStitchPreview>,
     pub details: Option<ImageDetails>,
     pub views: ImageViewsShown,
     pub render_slots: RenderSlotsShown,
@@ -227,6 +230,7 @@ pub struct SnapshotRequest {
     pub wants_uv_layout: bool,
     pub modified_edges: bool,
     pub stretch: Option<StretchRequest>,
+    pub stitch: Option<StitchPreviewRequest>,
     pub sample_pixel: Option<[u32; 2]>,
     pub sample_size: u32,
     pub scopes: Option<ScopeRequest>,

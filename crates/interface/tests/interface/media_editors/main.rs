@@ -10,4 +10,5 @@ mod media_editor_sequencer_preview;
 mod media_editor_side_regions;
 mod media_playhead_and_arrows;
 mod retained_parts;
+mod retiming_keys_drawn;
 mod sequencer_cache_marks;

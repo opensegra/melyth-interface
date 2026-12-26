@@ -2,6 +2,7 @@
 pub enum InfoRowKind {
     #[default]
     Operation,
+    Property,
     Info,
     Warning,
     Error,
@@ -11,6 +12,7 @@ impl InfoRowKind {
     pub fn icon(self) -> &'static str {
         match self {
             InfoRowKind::Operation => "CHECKMARK",
+            InfoRowKind::Property => "OPTIONS",
             InfoRowKind::Info => "INFO",
             InfoRowKind::Warning => "ERROR",
             InfoRowKind::Error => "CANCEL",

@@ -6,6 +6,7 @@ use crate::layout::region_frame::PreviewPlacement;
 use crate::media_editors::cache_marks::CacheMarks;
 use crate::media_editors::clip_canvas_snapshot::{ClipCanvas, ClipEditorView};
 use crate::media_editors::media_area_settings::TimelineOverlays;
+use crate::media_editors::retiming_keys::StripRetiming;
 use crate::media_editors::sequencer_preview_snapshot::{SequencerPreview, SequencerViewShown};
 use melyth_foundation::data_block_store::Store;
 use melyth_foundation::data_block_store::StoredBlock;
@@ -119,6 +120,7 @@ pub struct SequencerStrip {
     pub muted: bool,
     pub locked: bool,
     pub source: String,
+    pub retiming: Option<StripRetiming>,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Eq)]

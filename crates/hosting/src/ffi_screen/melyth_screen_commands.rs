@@ -113,6 +113,12 @@ pub fn routed_outcome(melyth: &mut MelythEngine, entry: &mut ScreenEntry, answer
         {
             entry.hosts.record_operator(&operation.control_id());
         }
+        if outcome.engine_changed
+            && !before_engine
+            && let RegionCommand::SetProperty { field, value: shown, gesture } = &area_command.command
+        {
+            entry.hosts.info_log.record_property(field, shown, *gesture);
+        }
 
         pending.extend(forwarded);
     }

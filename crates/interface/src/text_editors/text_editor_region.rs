@@ -20,7 +20,8 @@ use crate::text_editors::editor_scroll_bar::ScrollerBar;
 use crate::text_editors::editor_header::{HeaderRelease, HeaderStates, lay_out_header};
 use crate::text_editors::editor_painter::EditorPainter;
 use crate::text_editors::header_press::HeaderPress;
-use crate::text_editors::python_syntax::{LineOpening, openings_of_python_lines};
+use crate::text_editors::language_syntax::openings_of_lines;
+use crate::text_editors::python_syntax::LineOpening;
 use crate::text_editors::text_buffer::{CharacterTextPosition, TextBuffer};
 use crate::text_editors::text_editor_body::{
     DEFAULT_TEXT_POINTS, LARGEST_TEXT_POINTS, SIDEBAR_WIDTH_POINTS, SMALLEST_TEXT_POINTS, TextBodyView, TextGeometry,
@@ -38,6 +39,7 @@ use crate::text_editors::view_flag::ViewFlag;
 use crate::tree::node_id::TreePartId;
 use crate::tree::sectioned_part_tree::SectionedPartTree;
 use melyth_action_values::data_keys::DataKey;
+use melyth_action_values::text_buffer::syntax_language::SyntaxLanguage;
 use melyth_foundation::interface_theme::drawn_theme::DrawnTheme;
 use melyth_foundation::names::name_words::leads_with;
 
@@ -73,7 +75,7 @@ pub struct TextEditorRegion {
     buffer: TextBuffer,
     adopted_text: Option<(String, u64)>,
     openings: Vec<LineOpening>,
-    openings_revision: Option<u64>,
+    openings_revision: Option<(u64, SyntaxLanguage)>,
     rows: TextRows,
     rows_laid_for: Option<(u64, f32, f32, bool, usize, usize)>,
     settings: TextViewSettings,
@@ -331,7 +333,7 @@ impl TextEditorRegion {
             scroll_x: self.scroll_x,
             scroll_y: self.scroll_y,
             has_text: self.snapshot.text.is_some(),
-            colours_python: self.snapshot.text.as_ref().is_some_and(|text| text.is_python),
+            language: self.snapshot.text.as_ref().and_then(|text| text.language),
             focused: self.focused,
         };
 
@@ -870,12 +872,15 @@ impl TextEditorRegion {
     }
 
     fn refresh_openings(&mut self) {
-        if self.openings_revision == Some(self.buffer.revision()) && self.openings.len() == self.buffer.line_count() {
+        let language = self.snapshot.text.as_ref().and_then(|text| text.language).unwrap_or_default();
+        let shown = Some((self.buffer.revision(), language));
+
+        if self.openings_revision == shown && self.openings.len() == self.buffer.line_count() {
             return;
         }
 
-        self.openings = openings_of_python_lines(self.buffer.lines());
-        self.openings_revision = Some(self.buffer.revision());
+        self.openings = openings_of_lines(language, self.buffer.lines());
+        self.openings_revision = shown;
     }
 
     pub fn forget_painting(&mut self) {
