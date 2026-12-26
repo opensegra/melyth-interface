@@ -457,7 +457,7 @@ node	body	0			property	property.white_balance_tint	ColorManagedViewSettings.whit
 panel	render	RENDER_PT_color_management_working_space	Working Space	RENDER_PT_color_management	1	0		
 node	body	0			label	File
 node	body	0			operator	wm.set_working_color_space	Linear Rec.709		
-node	body	0			property	property.name	ColorManagedSequencerColorspaceSettings.name	Sequencer	text		#159
+node	body	0			property	property.name	ColorManagedSequencerColorspaceSettings.name	Sequencer	choice	sRGB	
 panel	render	RENDER_PT_color_management_advanced	Advanced	RENDER_PT_color_management	1	0		
 node	body	0			property	property.emulation	ColorManagedDisplaySettings.emulation	Display Emulation	choice	Automatic	
 panel	render	RENDER_PT_hydra_debug	Hydra Debug		1	0		

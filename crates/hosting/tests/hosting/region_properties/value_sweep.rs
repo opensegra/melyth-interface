@@ -365,6 +365,7 @@ fn the_startup_scene_shows_the_reference_values_that_were_missing() {
     assert_eq!(render.get("scene.view_settings.look"), Some(&choice("None")));
     assert_eq!(render.get("scene.display_settings.display_device"), Some(&choice("sRGB")));
     assert_eq!(render.get("scene.display_settings.emulation"), Some(&choice("AUTO")));
+    assert_eq!(render.get("scene.sequencer_colorspace_settings.name"), Some(&choice("sRGB")));
     assert_eq!(render.get("scene.view_settings.use_curve_mapping"), Some(&ShownValue::Flag(false)));
     assert_eq!(output.get("scene.render.views.active.file_suffix"), Some(&ShownValue::Text("_L".to_owned())));
     assert_eq!(scene.get("scene.use_gravity"), Some(&ShownValue::Flag(true)));

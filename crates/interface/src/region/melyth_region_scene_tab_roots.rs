@@ -4,7 +4,7 @@ const WORLD_FAMILY: &str = "world";
 const NAME_ATTRIBUTE: &str = "name";
 const ACTIVE_LINE_SET: &str = "scene.view_layer.freestyle_settings.linesets.active";
 
-const SCENE_OWNERS: [(&str, &str); 18] = [
+const SCENE_OWNERS: [(&str, &str); 20] = [
     ("Scene", "scene"),
     ("RenderSettings", "scene.render"),
     ("BakeSettings", "scene.render.bake"),
@@ -18,6 +18,7 @@ const SCENE_OWNERS: [(&str, &str); 18] = [
     ("UnitSettings", "scene.unit_settings"),
     ("ColorManagedViewSettings", "scene.view_settings"),
     ("ColorManagedDisplaySettings", "scene.display_settings"),
+    ("ColorManagedSequencerColorspaceSettings", "scene.sequencer_colorspace_settings"),
     ("SceneDisplay", "scene.display"),
     ("View3DShading", "scene.display.shading"),
     ("ViewLayer", "scene.view_layer"),
