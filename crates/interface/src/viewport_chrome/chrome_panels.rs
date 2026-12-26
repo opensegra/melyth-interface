@@ -57,6 +57,7 @@ impl Default for ChromeRegionsShown {
 pub struct ChromePanels {
     pub regions: ChromeRegionsShown,
     pub sidebar_tab: SidebarTab,
+    pub shows_gltf_variants: bool,
     pub sidebar: PanelSurface,
     pub last_operation: PanelSurface,
     pub tool_fields: PanelSurface,
@@ -73,6 +74,7 @@ impl Default for ChromePanels {
         Self {
             regions: ChromeRegionsShown::default(),
             sidebar_tab: SidebarTab::default(),
+            shows_gltf_variants: false,
             sidebar: PanelSurface::reordered_by_grip(),
             last_operation: PanelSurface::new(),
             tool_fields: PanelSurface::new(),
@@ -110,13 +112,18 @@ impl ChromePanels {
         self.regions.sidebar_width_points.is_some()
     }
 
+    pub fn shown_tabs(&self) -> Vec<SidebarTab> {
+        SidebarTab::shown_tabs(self.shows_gltf_variants)
+    }
+
     pub fn show_sidebar_tab(&mut self, tab: SidebarTab) {
         self.sidebar_tab = tab;
     }
 }
 
 fn push_sidebar_tabs(canvas: &mut ChromeCanvas<'_>, panels: &ChromePanels, column: PointRect) {
-    let tabs: Vec<CategoryTab> = SidebarTab::ALL
+    let tabs: Vec<CategoryTab> = panels
+        .shown_tabs()
         .into_iter()
         .map(|tab| CategoryTab {
             title: tab.title().to_owned(),

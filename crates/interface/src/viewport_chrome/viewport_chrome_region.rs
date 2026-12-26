@@ -117,6 +117,24 @@ impl ViewportChromeRegion {
         self.panels.sidebar_tab
     }
 
+    pub fn shown_sidebar_tabs(&self) -> Vec<SidebarTab> {
+        self.panels.shown_tabs()
+    }
+
+    pub fn show_gltf_variants(&mut self, shows: bool) {
+        if self.panels.shows_gltf_variants == shows {
+            return;
+        }
+
+        self.panels.shows_gltf_variants = shows;
+
+        if !self.panels.shown_tabs().contains(&self.panels.sidebar_tab) {
+            self.panels.show_sidebar_tab(SidebarTab::default());
+        }
+
+        self.forget_layout();
+    }
+
     pub fn toggle_sidebar(&mut self) {
         let width = match self.panels.regions.sidebar_width_points {
             Some(_) => None,
@@ -127,7 +145,7 @@ impl ViewportChromeRegion {
     }
 
     pub fn show_sidebar_tab(&mut self, title: &str) -> bool {
-        let Some(tab) = SidebarTab::ALL.into_iter().find(|tab| tab.title() == title) else { return false };
+        let Some(tab) = self.shown_sidebar_tabs().into_iter().find(|tab| tab.title() == title) else { return false };
 
         self.panels.sidebar_tab = tab;
         self.forget_layout();

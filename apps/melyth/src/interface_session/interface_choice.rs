@@ -4,6 +4,7 @@ use melyth_interface::app_windows::preferences_pages::interface_page::{ICON_SET_
 use melyth_interface::region::properties_editor::PropertiesEditor;
 use melyth_interface::screen::preferences_area::PreferencesArea;
 use melyth_interface::screen::screen_command_outcome::PreferenceSet;
+use melyth_interface::viewport_chrome::viewport_chrome_region::ViewportChromeRegion;
 use melyth_render_core::interface_icons::icon_set::{draw_icon_set, drawn_icon_set};
 use melyth_screen_values::workspace::Workspace;
 
@@ -127,6 +128,7 @@ impl InterfaceSession {
             entry.screen.forget_painting();
             entry.screen.ask_areas_holding::<PreferencesArea>();
             entry.screen.ask_areas_holding::<PropertiesEditor>();
+            entry.screen.ask_areas_holding::<ViewportChromeRegion>();
         }
     }
 }

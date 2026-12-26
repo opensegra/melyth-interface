@@ -5,6 +5,7 @@ use crate::region::annotation_rows::annotation_property;
 use crate::region::clip_editor_rows::clip_editor_property;
 use crate::region::clip_marker_rows::clip_marker_property;
 use crate::region::custom_property_reading::custom_property_reading;
+use crate::region::gltf_variant_rows::gltf_variant_property;
 use crate::region::keying_set_rows::keying_set_presence;
 use crate::region::live_property::LiveProperty;
 use crate::region::scene_list_rows::scene_list_check_property;
@@ -67,7 +68,8 @@ pub fn live_property_of(engine: &dyn SnapshotReads, path: &str) -> LiveProperty 
         .or_else(|| keying_set_presence(engine, path))
         .or_else(|| stroke_mask_property(engine, path))
         .or_else(|| selected_curve_property(engine, path))
-        .or_else(|| symmetrize_property(engine, path));
+        .or_else(|| symmetrize_property(engine, path))
+        .or_else(|| gltf_variant_property(engine, path));
 
     if let Some(property) = mapped {
         return match skipped {

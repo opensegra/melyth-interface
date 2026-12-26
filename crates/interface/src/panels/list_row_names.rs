@@ -7,6 +7,7 @@ use crate::hit_path::hit_list::{HitAction, HitTarget};
 use crate::hit_path::pressed_operation::PressedOperation;
 use crate::panels::properties_content::ListRowOperator;
 use crate::panels::stroke_layer_rows::LAYER_TREE_LIST;
+use crate::region::gltf_variant_rows::{GLTF_SLOT_VARIANTS, GLTF_VARIANTS};
 use crate::region::keying_set_rows::KEYING_SETS;
 use crate::region::melyth_region_lists::{
     ATTRIBUTES, COLOR_ATTRIBUTES, MATERIAL_SLOTS, PARTICLE_SYSTEMS, SELECTION_SETS, SHAPE_KEYS, UV_LAYERS,
@@ -17,7 +18,7 @@ use crate::region::scene_list_rows::{LINE_SETS, RENDER_VIEWS};
 pub const ROW_NAME_PREFIX: &str = "list_row_name.";
 pub const REPOSITORIES: &str = "repos";
 const ASSET_TAGS: &str = "tags";
-const RENAMED_LISTS: [&str; 14] = [
+const RENAMED_LISTS: [&str; 16] = [
     LAYER_TREE_LIST,
     VERTEX_GROUPS,
     UV_LAYERS,
@@ -32,6 +33,8 @@ const RENAMED_LISTS: [&str; 14] = [
     KEYING_SETS,
     ASSET_TAGS,
     REPOSITORIES,
+    GLTF_VARIANTS,
+    GLTF_SLOT_VARIANTS,
 ];
 
 pub fn row_name_path(row: &ListRowOperator) -> String {

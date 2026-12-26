@@ -14,11 +14,18 @@ pub const SIDEBAR_TOOL_TABLE: &str = "sidebar.tool";
 pub const SIDEBAR_ITEM_TABLE: &str = "sidebar.item";
 pub const SIDEBAR_VIEW_TABLE: &str = "sidebar.view";
 pub const SIDEBAR_ANIMATION_TABLE: &str = "sidebar.animation";
-pub const SIDEBAR_TABLES: [&str; 3] = [SIDEBAR_ITEM_TABLE, SIDEBAR_VIEW_TABLE, SIDEBAR_ANIMATION_TABLE];
+pub const SIDEBAR_GLTF_TABLE: &str = "sidebar.gltf_variants";
+pub const SIDEBAR_TABLES: [&str; 4] =
+    [SIDEBAR_ITEM_TABLE, SIDEBAR_VIEW_TABLE, SIDEBAR_ANIMATION_TABLE, SIDEBAR_GLTF_TABLE];
 pub const CURSOR_LOCATION_PATH: &str = "scene.cursor.location";
 
 fn tool_panels(snapshot: &ViewportChromeSnapshot) -> Vec<PanelLayout> {
-    snapshot.panels.table_layouts.get(SIDEBAR_TOOL_TABLE).map(|table| table.panels.clone().into_vec()).unwrap_or_default()
+    snapshot
+        .panels
+        .table_layouts
+        .get(SIDEBAR_TOOL_TABLE)
+        .map(|table| table.panels.clone().into_vec())
+        .unwrap_or_default()
 }
 
 pub fn object_choices(objects: &[String]) -> Vec<ChoiceOption> {
@@ -82,6 +89,7 @@ pub fn sidebar_layout(tab: SidebarTab, snapshot: &ViewportChromeSnapshot) -> Reg
         SidebarTab::Tool => tool_panels(snapshot),
         SidebarTab::View => table_panels(SIDEBAR_VIEW_TABLE, snapshot),
         SidebarTab::Animation => table_panels(SIDEBAR_ANIMATION_TABLE, snapshot),
+        SidebarTab::GltfVariants => table_panels(SIDEBAR_GLTF_TABLE, snapshot),
     };
 
     RegionLayout { panels: panels.into(), property_split: true }

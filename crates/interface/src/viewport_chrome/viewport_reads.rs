@@ -30,7 +30,12 @@ pub fn viewport_reads_of(region: RegionType) -> Vec<DataKey> {
         RegionType::Header => joined_reads(&[&MODE_READS, &VIEW_READS, &[SCENE_SELECTION]]),
         RegionType::ToolHeader | RegionType::Tools => TOOL_READS.to_vec(),
         RegionType::Ui => reads_of_fields(
-            &[&OBJECT_FIELDS[..], &GEOMETRY_FIELDS[..], &[DataField::Units, DataField::SceneCamera][..]].concat(),
+            &[
+                &OBJECT_FIELDS[..],
+                &GEOMETRY_FIELDS[..],
+                &[DataField::Units, DataField::SceneCamera, DataField::GltfExport][..],
+            ]
+            .concat(),
             &joined_reads(&[&MODE_READS, &VIEW_READS, &[SCENE_SELECTION, SCENE_FRAME]]),
         ),
         RegionType::Hud => reads_of_fields(&L16_TOOL_FIELDS, &[UNDO_HISTORY, INTERFACE_STATE]),

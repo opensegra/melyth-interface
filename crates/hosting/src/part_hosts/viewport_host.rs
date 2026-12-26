@@ -1,13 +1,17 @@
 use crate::ffi_viewport_chrome::melyth_viewport_chrome_snapshot::melyth_viewport_guides_glue::applied_finished_view_turn;
 use melyth_actions::render_gpu_core::OrbitCamera;
-use melyth_interface_draw::draw_list::PictureId;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
+use melyth_engine_session::view_overlays::ViewOverlays;
+use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
+use melyth_interface::preferences_editor::preferences_values::preference_value;
+use melyth_interface::region::gltf_variant_rows::GLTF_VARIANTS_PREFERENCE;
 use melyth_interface::screen::part_region::typed_part_mut;
 use melyth_interface::screen::screen_area::ScreenArea;
 use melyth_interface::screen::screen_reply::AreaCommand;
 use melyth_interface::screen::snapshot_read::SnapshotRead;
 use melyth_interface::viewport_chrome::viewport_chrome_region::ViewportChromeRegion;
-use melyth_engine_session::view_overlays::ViewOverlays;
+use melyth_interface_draw::draw_list::PictureId;
 use melyth_screen_values::workspace::Workspace;
 
 use crate::ffi_host::melyth_engine::MelythEngine;
@@ -33,12 +37,28 @@ pub fn viewport_chrome_of_mut(area: &mut ScreenArea) -> Option<&mut ViewportChro
     area.typed_region_mut::<ViewportChromeRegion>()
 }
 
+fn shows_gltf_variants(melyth: &mut MelythEngine, hosts: &ScreenHosts) -> bool {
+    let is_wanted = hosts
+        .preferences_values
+        .as_ref()
+        .is_some_and(|held| preference_value(GLTF_VARIANTS_PREFERENCE, &held.values) == ShownValue::Flag(true));
+
+    is_wanted
+        || melyth
+            .engine
+            .published_snapshot()
+            .scene_facts()
+            .is_some_and(|scene| !scene.gltf_variants.variants.names.is_empty())
+}
+
 impl PartHost for ViewportPartHost {
     fn refresh_values(&self, area: &mut ScreenArea, refresh: &mut AreaRefresh<'_>) -> RefreshEnd {
         let bound_view = area.bound_view;
         let Some(region) = viewport_chrome_of_mut(area) else { return RefreshEnd::ReadRevision };
 
         let melyth = &mut *refresh.melyth;
+
+        region.show_gltf_variants(shows_gltf_variants(melyth, refresh.hosts));
 
         if let Some(view) = bound_view {
             let state = refresh.hosts.l16_tools.entry(refresh.key.clone()).or_default();
