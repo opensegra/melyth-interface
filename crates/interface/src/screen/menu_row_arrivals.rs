@@ -2,7 +2,7 @@ use melyth_actions::operator_names::app_shell_operators::arrival_of;
 
 use crate::panels::recorded_tables::RecordedRowRule;
 
-const ARRIVED_ROWS: [&str; 18] = [
+const ARRIVED_ROWS: [&str; 20] = [
     "file.select_all.deselect",
     "file.select_all.invert",
     "file.select_all.select",
@@ -17,6 +17,8 @@ const ARRIVED_ROWS: [&str; 18] = [
     "object.convert.greasepencil",
     "object.make_links_data.effects",
     "poselib.create_pose_asset",
+    "render.opengl.animation.sequencer",
+    "render.opengl.sequencer",
     "sequencer.view_zoom_ratio",
     "transform.transform.mask_shrinkfatten",
     "view2d.zoom_border",

@@ -13788,3 +13788,18 @@ in frames only.
 
 **Proved by** tests in `marker_drag.rs`, `timeline_framing.rs`, `outliner_id_operands.rs` and `preferences_file.rs`: written, not
 yet run.
+
+## D-22491 · Sequencer preview renders, Use UI Tags and Continue Offline
+
+**Where:** `crates/interface/src/region/workspace_rows.rs`, `crates/interface/src/region/melyth_region_lists.rs`, `crates/interface/src/screen/menu_row_arrivals.rs`
+
+2026-12-26: Render Still Preview and Render Sequence Preview run from the Sequencer's menus.
+
+**Use UI Tags** is a switch of the active workspace. The list under it shows that workspace's tags, each with a check box that
+takes the tag off. The separate row that removed a tag without naming one is gone from the sidebar.
+
+**Continue Offline** closes the online access question in the preferences.
+
+Limit: no panel belongs to an add-on yet, so the filter hides nothing.
+
+**Proved by** tests in `workspace_rows.rs`: written, not yet run. Continue Offline and the two renders have no interface test.
