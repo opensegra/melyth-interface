@@ -13,6 +13,7 @@ use crate::viewport_chrome::automasking_settings::{AUTOMASKING_PATH, automasking
 use crate::viewport_chrome::chrome_mode::ChromeMode;
 use crate::viewport_chrome::flag_set_rows::with_flag_set_rows;
 use crate::viewport_chrome::melyth_viewport_panels_glue::tool_options_panel_of;
+use crate::viewport_chrome::mesh_analysis_settings::MESH_ANALYSIS_PATH;
 use crate::viewport_chrome::mode_overlay::ModeOverlay;
 use crate::viewport_chrome::popover_transform::{ORIENTATION_PATH, SNAP_INDIVIDUAL_PATH, SNAP_TARGETS_PATH};
 use crate::viewport_chrome::popover_view_options::orientation_slot_options;
@@ -23,8 +24,9 @@ use crate::viewport_chrome::setting_path::{
 use crate::viewport_chrome::viewport_panels_snapshot::ViewportPanelsSnapshot;
 use crate::viewport_chrome::viewport_popup_kind::ViewportPopup;
 
-const HEADER_OWNER_ROOTS: [(&str, &str); 5] = [
+const HEADER_OWNER_ROOTS: [(&str, &str); 6] = [
     ("header:MeshAutomaskingSettings", AUTOMASKING_PATH),
+    ("header:MeshStatVis", MESH_ANALYSIS_PATH),
     ("header:View3DOverlay", "view.overlays"),
     ("header:View3DShading", "view.shading"),
     ("header:SpaceView3D", "view"),

@@ -13818,3 +13818,16 @@ Also connected: Mirror Vertex Groups in Weight Paint, the material's volume Step
 for newly typed text.
 
 **Proved by** a test in `melyth_region_content.rs` for the two texture slots: written, not yet run. The other rows have no test.
+
+## D-22493 · Mask, Mesh Analysis, light, world and collection rows reach their settings
+
+**Where:** `crates/interface/src/region/mask_panel_rows.rs`, `crates/interface/src/viewport_chrome/mesh_analysis_settings.rs`, `crates/hosting/src/part_hosts/media_host.rs`
+
+2026-12-26: the mask panels of the Clip editor and the Image editor show and edit the same mask through the same paths. The Clip
+editor lists the mask's layers, and a press on one makes it active. The point's parent offers the project's movie clips.
+
+Also connected: Mesh Analysis in the overlays popover, a light's four path tracer settings, the world's ray visibility, and
+Exclude, Holdout and Indirect Only of the active collection.
+
+**Proved by** tests in `mask_panel_rows.rs` and `image_sidebar_tables_behaviour.rs` for the mask rows: written, not yet run.
+The other rows have no test.

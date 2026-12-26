@@ -20,6 +20,7 @@ use crate::mask_overlay::mask_canvas_reading::mask_canvas_shown;
 use crate::popup::menu_list_spec::{MenuListSpec, MenuRow};
 use crate::popup::popup_geometry::{PopupPlacement, SpecRect};
 use crate::popup::popup_spec::{PopupContent, PopupSpec};
+use crate::region::mask_panel_rows::mask_panel_properties;
 use crate::viewport_chrome::chrome_mode::ChromeMode;
 use crate::viewport_chrome::viewport_popup::brush_popups_of;
 use crate::viewport_chrome::viewport_popup_kind::IMAGE_PAINT_TILING;
@@ -500,6 +501,7 @@ pub fn mask_shown(engine: &dyn SnapshotReads, frame_size: Option<[u32; 2]>) -> M
         active_layer,
         has_active_spline: layer.is_some_and(|layer| layer.active_spline.is_some()),
         has_active_point: layer.is_some_and(|layer| layer.active_point.is_some()),
+        live: mask_panel_properties(engine, mask),
         canvas,
     }
 }

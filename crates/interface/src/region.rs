@@ -18,6 +18,7 @@ pub mod list_row_dragging;
 pub mod list_row_edits;
 pub mod live_property;
 pub mod live_property_reading;
+pub mod mask_panel_rows;
 pub mod melyth_region_brush_subject;
 pub mod melyth_region_content;
 pub mod melyth_region_data_blocks;

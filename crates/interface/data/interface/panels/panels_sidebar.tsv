@@ -546,23 +546,23 @@ node	body	0			operator	mask.layer_move	Move Layer	TRIA_UP
 node	body	0			operator	mask.layer_move.down	Move Layer	TRIA_DOWN	
 node	body	0			property	property.alpha		Opacity	number	0.000	
 node	body	0			property	property.invert		Invert	toggle	0	
-node	body	0			property	property.blend		Blending Mode	choice	Mix	
-node	body	0			property	property.falloff		Falloff	choice	Smooth	
-node	body	0			property	property.fill_solver		Fill Solver	choice	Delaunay	
-node	body	0			property	property.use_fill_overlap		Overlap	toggle	0	
-node	body	0			property	property.use_fill_holes		Holes	toggle	1	
+node	body	0			property	property.blend	MaskLayer.blend	Blending Mode	choice	Mix	
+node	body	0			property	property.falloff	MaskLayer.falloff	Falloff	choice	Smooth	
+node	body	0			property	property.fill_solver	MaskLayer.fill_solver	Fill Solver	choice	Delaunay	
+node	body	0			property	property.use_fill_overlap	MaskLayer.use_fill_overlap	Overlap	toggle	0	
+node	body	0			property	property.use_fill_holes	MaskLayer.use_fill_holes	Holes	toggle	1	
 panel	sidebar.image.mask	IMAGE_PT_active_mask_spline	Active Spline		0	0	when SpaceImageEditor.mask && SpaceImageEditor.mode == "MASK" && MaskLayers.active && MaskSplines.active	
-node	body	0			property	property.offset_mode		Feather Offset	choice	Even	
-node	body	0			property	property.weight_interpolation		Interpolation	choice	Linear	
-node	body	0			property	property.use_cyclic		Cyclic	toggle	0	
-node	body	0			property	property.use_fill		Fill	toggle	1	
-node	body	0			property	property.use_self_intersection_check		Self Intersection Check	toggle	0	
+node	body	0			property	property.offset_mode	MaskSpline.offset_mode	Feather Offset	choice	Even	
+node	body	0			property	property.weight_interpolation	MaskSpline.weight_interpolation	Interpolation	choice	Linear	
+node	body	0			property	property.use_cyclic	MaskSpline.use_cyclic	Cyclic	toggle	0	
+node	body	0			property	property.use_fill	MaskSpline.use_fill	Fill	toggle	1	
+node	body	0			property	property.use_self_intersection_check	MaskSpline.use_self_intersection_check	Self Intersection Check	toggle	0	
 panel	sidebar.image.mask	IMAGE_PT_active_mask_point	Active Point		0	0	when SpaceImageEditor.mask && SpaceImageEditor.mode == "MASK" && MaskLayers.active && MaskSplines.active_point	
 node	body	0			label	Parent:
-node	body	0			property	property.id		ID	reference	None	
-node	body	0			property	property.type		Type	choice	Mesh	
-node	body	0			property	property.parent		Object	reference	None	
-node	body	0			property	property.sub_parent		Track	text		
+node	body	0			property	property.id	MaskParent.id	ID	reference	None	
+node	body	0			property	property.type	MaskParent.type	Type	choice	Mesh	
+node	body	0			property	property.parent	MaskParent.parent	Object	reference	None	
+node	body	0			property	property.sub_parent	MaskParent.sub_parent	Track	text		
 panel	sidebar.image.mask	IMAGE_PT_mask_animation	Animation		1	0	when SpaceImageEditor.mask && SpaceImageEditor.mode == "MASK"	
 panel	sidebar.image.scopes	IMAGE_PT_view_histogram	Histogram		0	0	when SpaceImageEditor.image && SpaceImageEditor.mode != "PAINT" && !context.active_object || SpaceImageEditor.image && SpaceImageEditor.mode != "PAINT" && Object.mode != "TEXTURE_PAINT" && Object.mode != "EDIT"	
 node	body	0			operator	template.histogram	Histogram		
@@ -1017,7 +1017,7 @@ node	body	0			property	property.frame_start	Mask.frame_start	Start Frame	number	
 node	body	0			property	property.frame_end	Mask.frame_end	End Frame	number	250	
 panel	sidebar.clip.mask	CLIP_PT_mask_layers	Mask Layers		0	0	when SpaceClipEditor.mask && SpaceClipEditor.mode == "MASK"	
 node	body	0	when		list	layers		3
-node	body	0			list		List	5
+node	body	0			list	mask_layers	List	5
 node	body	0			operator	mask.layer_new	Add Mask Layer	ADD	
 node	body	0			operator	mask.layer_remove	Remove Mask Layer	REMOVE	
 node	body	0			separator

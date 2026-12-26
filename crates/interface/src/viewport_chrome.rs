@@ -49,6 +49,7 @@ pub mod melyth_viewport_sidebar_tables_glue;
 pub mod melyth_viewport_suggestions_glue;
 pub mod melyth_viewport_tool_header_glue;
 pub mod melyth_viewport_typed_commands;
+pub mod mesh_analysis_settings;
 pub mod mode_overlay;
 mod navigation_axes_layout;
 mod outlined_text;

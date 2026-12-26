@@ -125,6 +125,7 @@ pub fn properties_content_of(
         content
             .bare_paths
             .extend(COLLECTION_FLAG_ROWS.iter().map(|flag| (format!("collection:{flag}"), format!("{root}.{flag}"))));
+        owner_roots.push(("collection:LayerCollection", root.clone()));
         owner_roots.push(("collection:Collection", root));
     }
     owner_roots.extend(slot_roots);
