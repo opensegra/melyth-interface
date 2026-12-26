@@ -1,19 +1,26 @@
 use crate::ffi_host::melyth_engine::MelythEngine;
 use crate::part_hosts::part_host::{AreaRefresh, RefreshEnd, WindowBarRefresh, WindowBarShown};
 use crate::part_hosts::part_host_factory::part_host_of;
+use melyth_action_values::preference_values::playback_editors::PlayInEditor;
+use melyth_action_values::rigging::anim_data_scene_timing::SceneTiming;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_interface::popup::asset_shelf_spec::AssetShelfSpec;
 use melyth_interface::popup::melyth_brush_shelf::brush_shelf_content;
 use melyth_interface::popup::melyth_brush_shelf::brush_shelf_spec;
+use melyth_interface::region::playback_screen_rows::{follows_current_frame, plays_in};
 use melyth_interface::screen::editor_part::EditorPart;
 use melyth_interface::screen::interface_screen::InterfaceScreen;
+use melyth_interface::screen::playback_areas::plays_along;
 use melyth_interface::screen::screen_area::ScreenArea;
+use melyth_interface::timeline::playback_clock::PlaybackOrigin;
 use melyth_interface::view_state::melyth_screen_hosts::{AreaKey, ScreenHosts};
+use melyth_interface::view_state::playback_hold::PlaybackHold;
 use melyth_interface::view_state::screen_entry::ScreenEntry;
 use melyth_interface::view_state::screen_view_inputs::ScreenViewInputs;
 use melyth_interface::view_state::window_facts::WindowFacts;
 use melyth_interface::viewport_chrome::chrome_readings::{chrome_mode_of, chrome_object_kind_of};
 use melyth_interface::viewport_chrome::default_tool::DefaultToolContext;
+use std::collections::BTreeSet;
 
 fn claim_last_operation(melyth: &mut MelythEngine, screen: &InterfaceScreen, hosts: &mut ScreenHosts, workspace: &str) {
     let snapshot = melyth.engine.published_snapshot();
@@ -33,6 +40,55 @@ fn claim_last_operation(melyth: &mut MelythEngine, screen: &InterfaceScreen, hos
         .or_else(|| viewports.first().map(|area| area.id));
 
     hosts.last_operation_owner = owner.map(|area| (marker, (workspace.to_owned(), area)));
+}
+
+fn still_areas(melyth: &MelythEngine, screen: &InterfaceScreen, workspace: &str) -> BTreeSet<i64> {
+    let snapshot = melyth.engine.published_snapshot();
+    let defaults = &snapshot.animation_area().defaults;
+    let origin = melyth.playback.origin();
+    let began_in = origin.map(|origin| origin.part);
+    let began_here = |area_id: i64| {
+        origin.is_some_and(|origin| origin.area.0 == workspace && origin.area.1 == area_id)
+            && plays_in(defaults, PlayInEditor::ActiveEditor)
+    };
+
+    screen
+        .every_shown_area()
+        .filter(|area| area.has_read && !screen.is_area_asked(area.id) && !began_here(area.id))
+        .filter(|area| !plays_along(area.part(), began_in, &|editor| plays_in(defaults, editor)))
+        .map(|area| area.id)
+        .collect()
+}
+
+fn hold_areas_that_do_not_play(melyth: &mut MelythEngine, entry: &mut ScreenEntry, workspace: &str) -> BTreeSet<i64> {
+    let hovered = entry.screen.hovered_area().and_then(|area_id| entry.screen.shown_area(area_id));
+
+    if let Some(area) = hovered.filter(|area| !area.region().family().belongs_to_window()) {
+        let origin = PlaybackOrigin { part: area.part(), area: (workspace.to_owned(), area.id) };
+
+        melyth.playback.note_origin(origin);
+    }
+
+    let playing = melyth.playback.is_running();
+    let evaluating = melyth.engine.evaluation_pending();
+    let holds = entry.hosts.playback_hold.holds_areas(playing, melyth.edits_noted, evaluating);
+    let still = if holds { still_areas(melyth, &entry.screen, workspace) } else { BTreeSet::new() };
+
+    entry.hosts.playback_hold.keep_still(still)
+}
+
+fn follow_current_frame(melyth: &MelythEngine, screen: &mut InterfaceScreen, hold: &mut PlaybackHold) {
+    let snapshot = melyth.engine.published_snapshot();
+    let Some(frame) = snapshot.scene_timing().map(SceneTiming::frame) else { return };
+    let Some(moved) = hold.moved_frame(frame) else { return };
+
+    if !follows_current_frame(&snapshot.animation_area().defaults) {
+        return;
+    }
+
+    let centres = !melyth.playback.is_running() && moved.abs() > 1.0;
+
+    screen.follow_frame(frame, centres, &|area_id| !hold.is_still(area_id));
 }
 
 pub fn refresh_reached_areas(melyth: &mut MelythEngine, entry: &mut ScreenEntry) {
@@ -58,16 +114,20 @@ pub fn refresh_reached_areas(melyth: &mut MelythEngine, entry: &mut ScreenEntry)
     }
 
     let revision = melyth.shown_changes.latest();
-    let reached = match melyth.shown_changes.keys_since(entry.areas_read_through) {
+    let shown_workspace = entry.screen.shown_workspace().map(str::to_owned).unwrap_or_default();
+    let freed = hold_areas_that_do_not_play(melyth, entry, &shown_workspace);
+    let mut reached = match melyth.shown_changes.keys_since(entry.areas_read_through) {
         Some(changed) => entry.screen.areas_reading(&changed),
         None => entry.screen.every_shown_area_id(),
     };
     let active_tools = entry.screen.active_tools_of_shown_editors();
-    let shown_workspace = entry.screen.shown_workspace().map(str::to_owned).unwrap_or_default();
     let compact_sidebar_points = entry.screen.chrome().compact_sidebar_points;
     let ScreenEntry { screen, facts, hosts, .. } = entry;
 
+    reached.extend(freed);
+    reached.retain(|area_id| !hosts.playback_hold.is_still(*area_id));
     claim_last_operation(melyth, screen, hosts, &shown_workspace);
+    follow_current_frame(melyth, screen, &mut hosts.playback_hold);
 
     for area_id in reached {
         let Some(area) = screen.shown_area_mut(area_id) else { continue };

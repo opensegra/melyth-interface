@@ -1,5 +1,8 @@
 use melyth_action_values::rigging::anim_data_scene_timing::{PlaybackLoopMode, PlaybackSync, SceneTiming};
 
+use crate::screen::editor_part::EditorPart;
+use crate::view_state::melyth_screen_hosts::AreaKey;
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct PlaybackStep {
     pub reverse: bool,
@@ -7,11 +10,19 @@ pub struct PlaybackStep {
     pub stops: bool,
 }
 
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct PlaybackOrigin {
+    pub part: EditorPart,
+    pub area: AreaKey,
+}
+
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct PlaybackClock {
     running: bool,
     reverse: bool,
+    stepped: bool,
     waited_seconds: f32,
+    origin: Option<PlaybackOrigin>,
 }
 
 impl PlaybackClock {
@@ -20,7 +31,17 @@ impl PlaybackClock {
     }
 
     pub fn start(&mut self, reverse: bool) {
-        *self = PlaybackClock { running: true, reverse, waited_seconds: 0.0 };
+        *self = PlaybackClock { running: true, reverse, ..PlaybackClock::default() };
+    }
+
+    pub fn origin(&self) -> Option<&PlaybackOrigin> {
+        self.origin.as_ref()
+    }
+
+    pub fn note_origin(&mut self, origin: PlaybackOrigin) {
+        if self.running && !self.stepped && self.origin.is_none() {
+            self.origin = Some(origin);
+        }
     }
 
     pub fn follow_engine(&mut self, playing: bool) {
@@ -42,6 +63,8 @@ impl PlaybackClock {
         if frames == 0 {
             return None;
         }
+
+        self.stepped = true;
 
         let reverse = self.reverse;
         let passes_end = passes_range_end(timing, reverse, frames);
@@ -168,6 +191,22 @@ mod tests {
 
         assert_eq!(clock.step_due(0.15, &end, false), Some(PlaybackStep { reverse: false, frames: 1, stops: false }));
         assert_eq!(clock.step_due(0.1, &before, false), Some(PlaybackStep { reverse: true, frames: 1, stops: false }));
+    }
+
+    #[test]
+    fn playback_began_where_it_was_first_noted_before_the_first_step() {
+        let timing = timing_at(1, PlaybackLoopMode::Infinite, PlaybackSync::PlayEveryFrame);
+        let origin = |area: i64| PlaybackOrigin { part: EditorPart::Timeline, area: ("Layout".to_owned(), area) };
+        let mut clock = running(false);
+        let mut remote = running(false);
+
+        clock.note_origin(origin(1));
+        clock.note_origin(origin(2));
+        assert_eq!(clock.origin(), Some(&origin(1)));
+
+        assert!(remote.step_due(0.15, &timing, false).is_some());
+        remote.note_origin(origin(1));
+        assert_eq!(remote.origin(), None);
     }
 
     #[test]

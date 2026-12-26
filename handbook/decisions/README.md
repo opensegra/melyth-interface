@@ -1936,3 +1936,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22494 | Freestyle modifiers and style modules are cards | [app/melyth.md](app/melyth.md) |
 | D-22495 | Keying sets, Particle Edit and the active spline have live rows | [app/melyth.md](app/melyth.md) |
 | D-22496 | Playback runs from one clock, with its footers and popovers | [app/melyth.md](app/melyth.md) |
+| D-22497 | Playback refreshes the chosen editors and follows the current frame | [app/melyth.md](app/melyth.md) |

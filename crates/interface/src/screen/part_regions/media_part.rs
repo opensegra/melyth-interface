@@ -103,6 +103,10 @@ impl PartRegion for MediaPartRegion {
         self.region.adopt_shared_frames(frames);
     }
 
+    fn visible_frames(&self) -> Option<FrameRange> {
+        self.region.visible_frames()
+    }
+
     fn set_shows_menus(&mut self, shows_menus: bool) {
         self.region.set_shows_menus(shows_menus);
     }

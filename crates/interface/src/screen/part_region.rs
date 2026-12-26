@@ -123,6 +123,10 @@ pub trait PartRegion: Any + Send {
 
     fn adopt_shared_frames(&mut self, _frames: FrameRange) {}
 
+    fn visible_frames(&self) -> Option<FrameRange> {
+        None
+    }
+
     fn advance_time(&mut self, _elapsed_seconds: f32) -> RegionReply {
         RegionReply::default()
     }

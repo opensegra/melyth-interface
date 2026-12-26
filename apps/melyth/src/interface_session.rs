@@ -863,10 +863,19 @@ impl InterfaceSession {
         self.entry
             .screen
             .every_shown_area()
+            .filter(|area| !self.entry.hosts.playback_hold.is_still(area.id))
             .filter_map(|area| Some((area.id, views.get(&area.bound_view?)?)))
             .filter(|(_, view)| changed.as_ref().is_none_or(|keys| keys.iter().any(|key| view.reads_key(key.key))))
             .map(|(area_id, _)| area_id)
             .collect()
+    }
+
+    pub fn take_released_viewports(&mut self) -> Vec<i64> {
+        let released = self.entry.hosts.playback_hold.take_released();
+        let is_viewport =
+            |area_id: &i64| self.entry.screen.shown_area(*area_id).is_some_and(|area| area.bound_view.is_some());
+
+        released.into_iter().filter(is_viewport).collect()
     }
 
     pub fn paint_tally(&self) -> PaintTally {

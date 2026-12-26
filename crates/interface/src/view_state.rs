@@ -12,6 +12,7 @@ pub mod media_file_operation;
 pub mod melyth_file_select;
 pub mod melyth_screen_hosts;
 pub mod node_editor_place;
+pub mod playback_hold;
 pub mod popup_host_entry;
 pub mod properties_subject;
 pub mod region_entry;

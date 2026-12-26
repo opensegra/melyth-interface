@@ -92,6 +92,10 @@ impl PartRegion for AnimationEditorsRegion {
         AnimationEditorsRegion::adopt_shared_frames(self, frames);
     }
 
+    fn visible_frames(&self) -> Option<FrameRange> {
+        AnimationEditorsRegion::visible_frames(self)
+    }
+
     fn set_shows_menus(&mut self, shows_menus: bool) {
         AnimationEditorsRegion::set_shows_menus(self, shows_menus);
     }

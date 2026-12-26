@@ -55,6 +55,10 @@ impl InterfaceScreen {
         !self.asked_areas.is_empty()
     }
 
+    pub fn is_area_asked(&self, area_id: i64) -> bool {
+        self.asked_areas.contains(&area_id)
+    }
+
     pub fn ask_window_areas(&mut self) {
         let window_ids: Vec<i64> = self.window_areas.iter().map(|area| area.id).collect();
 

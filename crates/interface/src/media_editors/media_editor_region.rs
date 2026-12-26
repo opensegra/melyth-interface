@@ -244,6 +244,12 @@ impl MediaEditorRegion {
         self.forget_layout();
     }
 
+    pub fn visible_frames(&self) -> Option<FrameRange> {
+        let shows_timeline = timing_of(&self.snapshot).is_some() && self.snapshot.sequencer_view().shows_timeline();
+
+        shows_timeline.then(|| self.view_range())
+    }
+
     pub fn view_range(&self) -> FrameRange {
         self.frame_view(&self.geometry()).range
     }

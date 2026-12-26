@@ -23,7 +23,7 @@ pub fn advanced_playback(melyth: &mut MelythEngine, elapsed_seconds: f32) -> boo
         }
     }
 
-    melyth.note_unpublished_change();
+    melyth.delivered_published_keys();
 
     true
 }
