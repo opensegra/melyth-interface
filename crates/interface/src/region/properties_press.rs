@@ -1,10 +1,6 @@
 use crate::region::constraint_cards::constraint_card_request;
 use crate::region::line_style_content::freestyle_action;
-use crate::region::path_key_quoting::quoted;
 use melyth_action_values::animation_core_values::keying_targets::KeyTarget;
-use melyth_action_values::assets::library::data::block_key::DataBlockKind;
-use melyth_action_values::document::preferences::bone_placement::ListMoveDirection;
-use melyth_action_values::rigging::cache_file_users::CacheFileUser;
 use melyth_action_values::rigging::constraint_choices::ConstraintDirection;
 use melyth_actions::actions_animation::AnimationAction;
 use melyth_actions::data::DataAction;
@@ -19,13 +15,11 @@ use crate::hit_path::pressed_operation::PressedOperation;
 use crate::operations::property_animation::PropertyAnimation;
 use crate::operations::row_operation::KeyframeEdit;
 use crate::panels::modifier_command::ModifierCommand;
-use crate::panels::modifier_widget_keys::{
-    CACHE_FILE_KEY, CACHE_FILE_RELOAD, CACHE_FILE_UNLINK, CACHE_LAYER_MOVE, CACHE_LAYER_REMOVE, modifier_widget_key,
-};
 use crate::panels::properties_content::{PropertiesContent, StackKind};
 use crate::panels::stack_operator::{StackOperator, StackVerb};
 use crate::region::animated_action_rows::action_row_operator_request;
 use crate::region::brush_texture_rows::brush_texture_operator_request;
+use crate::region::cache_file_cards::{cache_file_request, is_cache_file_command};
 use crate::region::custom_property_reading::custom_property_operator_request;
 use crate::region::list_row_edits::list_row_drop_action;
 use crate::region::live_property_reading::parse_engine_path;
@@ -43,24 +37,6 @@ use crate::region::property_curves::property_animation_action;
 use crate::region::property_press::property_action_of;
 use crate::region::repeated_row_content::repeated_row_request;
 use crate::region::strip_modifier_content::strip_modifier_action;
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-enum CacheFileCommand {
-    Reload,
-    Unlink,
-    LayerRemove,
-    LayerMove,
-}
-
-fn parse_cache_file_command(action: &str) -> Option<CacheFileCommand> {
-    match action {
-        CACHE_FILE_RELOAD => Some(CacheFileCommand::Reload),
-        CACHE_FILE_UNLINK => Some(CacheFileCommand::Unlink),
-        CACHE_LAYER_REMOVE => Some(CacheFileCommand::LayerRemove),
-        CACHE_LAYER_MOVE => Some(CacheFileCommand::LayerMove),
-        _ => None,
-    }
-}
 
 fn needs_the_app(edit: PropertyAnimation) -> bool {
     matches!(
@@ -153,11 +129,13 @@ fn modifier_command_request(
     editor: &PropertiesEditor,
     command: &ModifierCommand,
 ) -> Option<Action> {
+    if is_cache_file_command(command) {
+        return cache_file_request(engine, editor.content(), command);
+    }
+
     let name = editor.content().modifiers.get(command.index)?.name.clone();
     let part = engine.active_part()?;
-    if let Some(cache_command) = parse_cache_file_command(&command.action) {
-        return cache_file_request(engine, editor, (command, cache_command), part.0, &name);
-    }
+
     if let Some(action) = node_modifier_command_request(command, part.0, &name) {
         return Some(action);
     }
@@ -165,41 +143,6 @@ fn modifier_command_request(
     let reshape_from = engine.selected_parts().into_iter().find(|selected| *selected != part).map(|from| from.0);
 
     modifier_panel_action(command, part.0, &name, reshape_from)
-}
-
-fn cache_file_request(
-    engine: &dyn SnapshotReads,
-    editor: &PropertiesEditor,
-    (command, cache_command): (&ModifierCommand, CacheFileCommand),
-    part: u64,
-    name: &str,
-) -> Option<Action> {
-    let root = editor.content().panel_root_of(&modifier_widget_key(command.index, CACHE_FILE_KEY))?;
-    let cache_file = engine
-        .data_block_rows(DataBlockKind::CacheFile)
-        .into_iter()
-        .find(|found| format!("cache_files[\"{}\"]", quoted(&found.name)) == root)?
-        .id;
-    let field = |key: &str| command.fields.iter().find(|(found, _)| found == key).map(|(_, shown)| shown.clone());
-
-    let built = match cache_command {
-        CacheFileCommand::Reload => DataAction::ReloadCacheFile { cache_file },
-        CacheFileCommand::Unlink => DataAction::SetCacheFileUser {
-            user: CacheFileUser::Modifier { part, modifier: name.to_owned() },
-            cache_file: None,
-        },
-        CacheFileCommand::LayerRemove => DataAction::RemoveCacheFileLayer { cache_file },
-        CacheFileCommand::LayerMove => DataAction::MoveCacheFileLayer {
-            cache_file,
-            direction: match field("direction")?.as_str() {
-                "up" => ListMoveDirection::Up,
-                "down" => ListMoveDirection::Down,
-                _ => return None,
-            },
-        },
-    };
-
-    Some(Action::Data(built))
 }
 
 fn stack_request_of(engine: &dyn SnapshotReads, editor: &PropertiesEditor, operator: StackOperator) -> Option<Action> {

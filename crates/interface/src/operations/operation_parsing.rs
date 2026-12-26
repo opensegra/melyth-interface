@@ -46,9 +46,11 @@ impl PressedOperation {
             MENU_FAMILY => Some(PressedOperation::Menu { menu: rest.to_owned() }),
             POPOVER_FAMILY => Some(PressedOperation::Popover { panel: rest.to_owned() }),
             CONTENTS_FAMILY => Some(PressedOperation::MenuContents { menu: rest.to_owned() }),
-            FILE_OPEN_FAMILY => {
-                file_open_of_rest(rest).map(|(kind, index)| PressedOperation::FileOpen { kind: kind.to_owned(), index })
-            }
+            FILE_OPEN_FAMILY => file_open_of_rest(rest).map(|(kind, stack, index)| PressedOperation::FileOpen {
+                kind: kind.to_owned(),
+                stack,
+                index,
+            }),
             DECORATOR_FAMILY => decorated_path_of(rest, keyframe_verb())
                 .map(|path| PressedOperation::Keyframe { path: path.to_owned(), edit: KeyframeEdit::Insert })
                 .or_else(|| {

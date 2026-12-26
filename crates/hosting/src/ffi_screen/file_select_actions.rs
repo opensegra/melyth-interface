@@ -11,7 +11,6 @@ use crate::part_hosts::part_host::AreaCommandRun;
 use melyth_action_values::assets::library::data::block_key::DataBlockKey;
 use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::operator_connection::choice::OperatorChoice;
-use melyth_action_values::rigging::cache_file_users::CacheFileUser;
 use melyth_action_values::rigging::preferences::defaults::load_ui_by_default;
 use melyth_actions::actions_library::library_action::LibraryAction;
 use melyth_actions::data::{DataAction, FileAction};
@@ -330,11 +329,9 @@ pub fn applied_action(melyth: &mut MelythEngine, action: Action) -> bool {
 
 fn applied_cache_file_open(melyth: &mut MelythEngine, target: FileOpenTarget, path: PathBuf) -> bool {
     let action = match target {
-        FileOpenTarget::OpenCacheFile { part, modifier } => Action::Data(DataAction::OpenCacheFile {
-            path,
-            user: CacheFileUser::Modifier { part, modifier },
-            relative_path: false,
-        }),
+        FileOpenTarget::OpenCacheFile { user } => {
+            Action::Data(DataAction::OpenCacheFile { path, user, relative_path: false })
+        }
         FileOpenTarget::AddCacheFileLayer { cache_file } => {
             Action::Data(DataAction::AddCacheFileLayer { cache_file, path, relative_path: false })
         }

@@ -33,7 +33,7 @@ use crate::outliner::outliner_operator::OutlinerOperator;
 use crate::panels::header_menu::HeaderMenu;
 use crate::panels::list_site::{LIST_PREFIX, ListSite};
 use crate::panels::modifier_command::ModifierCommand;
-use crate::panels::properties_content::ListRowOperator;
+use crate::panels::properties_content::{ListRowOperator, StackKind};
 use crate::panels::stack_operator::StackOperator;
 use crate::reference_editor::reference_command::ReferenceCommand;
 use crate::reference_editor::reference_header_press::ReferenceHeaderPress;
@@ -111,7 +111,7 @@ pub enum PressedOperation {
     Popover { panel: String },
     MenuContents { menu: String },
     RampStop { ramp: String, edit: RampEdit },
-    FileOpen { kind: String, index: usize },
+    FileOpen { kind: String, stack: StackKind, index: usize },
     Keyframe { path: String, edit: KeyframeEdit },
     PropertyAnimation { path: String, edit: PropertyAnimation },
     AssetShelf(ShelfPick),
@@ -225,7 +225,7 @@ impl PressedOperation {
             PressedOperation::MenuContents { menu } => format!("{CONTENTS_PREFIX}{menu}"),
             PressedOperation::RampStop { ramp, edit: RampEdit::AddStop } => format!("{ramp}{RAMP_ADD_SUFFIX}"),
             PressedOperation::RampStop { ramp, edit: RampEdit::RemoveStop } => format!("{ramp}{RAMP_REMOVE_SUFFIX}"),
-            PressedOperation::FileOpen { kind, index } => file_open_id(kind, *index),
+            PressedOperation::FileOpen { kind, stack, index } => file_open_id(kind, *stack, *index),
             PressedOperation::Keyframe { path, edit: KeyframeEdit::Insert } => keyframe_decorator_id(path),
             PressedOperation::Keyframe { path, edit: KeyframeEdit::Delete } => unkey_decorator_id(path),
             PressedOperation::PropertyAnimation { path, edit } => edit.control_id(path),

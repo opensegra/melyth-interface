@@ -11,8 +11,22 @@ use crate::panels::modifier_command::command_of;
 use crate::panels::modifier_widget_keys::{FALLOFF_CURVE_KEY, PROFILE_KEY};
 use crate::panels::modifier_widget_nodes::ModifierWidgetSite;
 use crate::panels::panel_row::PanelRow;
-use crate::panels::properties_content::PropertiesContent;
+use crate::panels::properties_content::{PropertiesContent, StackKind};
 use crate::panels::property_definitions::property_definition;
+
+const PART_NAME_FIELDS: [&str; 11] = [
+    "bone_from",
+    "bone_to",
+    "mask_tex_map_bone",
+    "mask_tex_uv_layer",
+    "object_path",
+    "particle_uv",
+    "subtarget",
+    "target_layer",
+    "texture_coords_bone",
+    "tree_node_filter",
+    "uv_layer",
+];
 
 const DEFAULT_LABEL: &str = "-";
 const ARRIVAL_FLAG: &str = "arrives=";
@@ -185,6 +199,11 @@ impl LayoutBuilder<'_> {
             (given, _) => given.to_owned(),
         };
         let mut control = definition.map_or(PropertyControl::Text, |found| found.control.clone());
+
+        if control == PropertyControl::Text && names_a_part(identifier) {
+            control = PropertyControl::Search { options: Vec::new() };
+        }
+
         let mut icon = None;
         let mut arrival = "";
 
@@ -229,7 +248,7 @@ impl LayoutBuilder<'_> {
     }
 
     fn site(&self) -> ModifierWidgetSite<'_> {
-        ModifierWidgetSite { root: self.root, index: self.index, content: self.content }
+        ModifierWidgetSite { root: self.root, stack: StackKind::Modifier, index: self.index, content: self.content }
     }
 
     fn arriving(&self, node: PanelRow, label: &str, arrival: &str) -> PanelRow {
@@ -361,6 +380,10 @@ impl LayoutBuilder<'_> {
                 .collect(),
         }
     }
+}
+
+fn names_a_part(identifier: &str) -> bool {
+    identifier.contains("vertex_group") || PART_NAME_FIELDS.contains(&identifier)
 }
 
 fn disabled(node: PanelRow) -> PanelRow {

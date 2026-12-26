@@ -4,6 +4,7 @@ pub mod annotation_canvas;
 pub mod annotation_panel;
 pub mod annotation_rows;
 pub mod brush_texture_rows;
+pub mod cache_file_cards;
 pub mod clip_editor_rows;
 pub mod clip_marker_rows;
 pub mod collection_exporter_rows;

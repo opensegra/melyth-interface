@@ -1,9 +1,8 @@
 use crate::panels::curve_lines::{mapping_points, profile_points};
 use crate::panels::modifier_widget_keys::{
-    CACHE_FILE_KEY, CACHE_LAYERS_KEY, FALLOFF_CURVE_KEY, PROFILE_KEY, PROJECTORS_KEY, modifier_ramp_key,
-    modifier_widget_key,
+    FALLOFF_CURVE_KEY, PROFILE_KEY, PROJECTORS_KEY, modifier_ramp_key, modifier_widget_key,
 };
-use crate::panels::properties_content::{CurveContent, CurveWidgetOwner, ListContent, PropertiesContent};
+use crate::panels::properties_content::{CurveContent, CurveWidgetOwner, ListContent, PropertiesContent, StackKind};
 use melyth_action_values::curve_mapping::tables::CurveMapping;
 use melyth_action_values::document::part::id::PartId;
 use melyth_action_values::document::preferences::mapping_edits::CurveMappingOwner;
@@ -13,6 +12,7 @@ use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
 
+use crate::region::cache_file_cards::add_cache_file;
 use crate::region::color_ramp_content::add_modifier_ramp;
 use crate::region::live_property_reading::live_property_of;
 use crate::region::path_key_quoting::quoted;
@@ -118,25 +118,6 @@ fn add_projectors(engine: &dyn SnapshotReads, shown: &ShownModifier<'_>, content
     ));
 }
 
-fn add_cache_file(engine: &dyn SnapshotReads, shown: &ShownModifier<'_>, content: &mut PropertiesContent) {
-    let Some(name) = shown_text(engine, &format!("{}.{CACHE_FILE_KEY}", shown.path)) else { return };
-    let Some(cache_file) = engine.cache_file_facts(&name) else { return };
-
-    content
-        .panel_roots
-        .push((modifier_widget_key(shown.index, CACHE_FILE_KEY), format!("cache_files[\"{}\"]", quoted(&name))));
-    content.add_list((
-        modifier_widget_key(shown.index, CACHE_LAYERS_KEY),
-        ListContent {
-            rows: cache_file.layers.names,
-            active: cache_file.layers.active,
-            arrival: None,
-            checks: Vec::new(),
-            icons: Vec::new(),
-        },
-    ));
-}
-
 fn shown_modifiers_of(facts: &PartModifierFacts) -> Vec<ShownModifier<'_>> {
     let object = format!("objects[\"{}\"]", quoted(&facts.object_name));
 
@@ -211,7 +192,9 @@ pub fn add_modifier_content(
                 ));
             }
             "UVProjectModifier" => add_projectors(engine, &shown, content),
-            "MeshSequenceCacheModifier" => add_cache_file(engine, &shown, content),
+            "MeshSequenceCacheModifier" => {
+                add_cache_file(engine, (StackKind::Modifier, shown.index, &shown.path), content);
+            }
             _ => {}
         }
     }

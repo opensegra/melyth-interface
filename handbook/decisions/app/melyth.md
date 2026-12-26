@@ -14107,3 +14107,17 @@ or sounds are added by one action with one undo step.
 `an_armature_constraint_has_a_box_for_each_target_bone`, `a_cards_button_names_its_constraint_and_its_target`,
 `every_card_operator_names_its_constraint`, `a_targets_button_removes_that_target`, `several_movies_are_added_by_one_action`: written, not
 yet run.
+
+## D-23312 · A cache file card belongs to a stack entry, and name fields of modifiers open as lists
+
+**Where:** `crates/interface/src/region/cache_file_cards.rs`, `crates/interface/src/panels/modifier_widget_nodes.rs`, `crates/interface/src/panels/layout_table.rs`
+
+2026-12-26: the card for a cache file (choose, open, reload, unlink, time, velocity and override layers) was keyed by the place of a modifier.
+It is now keyed by a stack and a place in it, so the Transform Cache constraint of an object or of a bone shows the same card. The reading,
+the commands and the file window all ask one module which modifier or constraint uses the file. A constraint's card also shows Manual Scale.
+Its Time, Velocity and Override Layers panels, which were empty, get their rows from the tables.
+
+A modifier field that names a vertex group, UV map, bone, layer or object path is drawn as a search list. The names come from the engine. The
+Action constraint's Slot is a search list as well.
+
+**Proved by** `a_transform_cache_card_shows_its_file_and_scale`, `a_widget_key_names_its_stack_and_place`: written, not yet run.

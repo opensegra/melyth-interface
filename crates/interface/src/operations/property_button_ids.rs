@@ -1,3 +1,5 @@
+use crate::panels::properties_content::StackKind;
+
 pub const FILE_OPEN_FAMILY: &str = "properties_file_open";
 
 pub const KEYFRAME_DECORATOR_PREFIX: &str = "decorator.keyframe:";
@@ -40,12 +42,13 @@ pub fn unkey_verb() -> &'static str {
     UNKEY_DECORATOR
 }
 
-pub fn file_open_id(kind: &str, index: usize) -> String {
-    format!("{FILE_OPEN_PREFIX}{kind}.{index}")
+pub fn file_open_id(kind: &str, stack: StackKind, index: usize) -> String {
+    format!("{FILE_OPEN_PREFIX}{kind}.{}.{index}", stack.id())
 }
 
-pub fn file_open_of_rest(rest: &str) -> Option<(&str, usize)> {
-    let (kind, index) = rest.split_once('.')?;
+pub fn file_open_of_rest(rest: &str) -> Option<(&str, StackKind, usize)> {
+    let (kind, place) = rest.split_once('.')?;
+    let (stack, index) = place.split_once('.')?;
 
-    Some((kind, index.parse().ok()?))
+    Some((kind, StackKind::of_id(stack)?, index.parse().ok()?))
 }
