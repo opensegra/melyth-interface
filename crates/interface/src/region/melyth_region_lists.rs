@@ -11,6 +11,7 @@ use crate::region::melyth_region_physics_lists::physics_card_row_request;
 use crate::region::scene_list_rows::{scene_list_row_request, scene_lists_of};
 use crate::region::strip_tab_content::{STRIP_CAMERAS, camera_cut_action};
 use crate::region::stroke_layer_reading::{stroke_layer_list_rows, stroke_list_row_action};
+use crate::region::workspace_rows::tagged_owners;
 use melyth_action_values::document::part::id::PartId;
 use melyth_action_values::rigging::mesh_marker_operations::ShapeKeyOperation;
 use melyth_actions::actions_paint::paint_action::PaintAction;
@@ -41,8 +42,6 @@ pub const MATERIAL_SLOTS: &str = "material_slots";
 
 pub const ADD_ONS: &str = "addons";
 
-pub const ADD_ONS_ARRIVAL: &str = "#157";
-
 pub const TEXTURE_PAINT_SLOTS: &str = "texture_paint_slots";
 
 pub const GRIDS: &str = "grids";
@@ -63,8 +62,7 @@ pub fn engine_lists_of(
     mode: ViewportMode,
     physics: Option<&PartPhysicsFacts>,
 ) -> Vec<(String, ListContent)> {
-    let mut lists =
-        vec![(ADD_ONS.to_owned(), ListContent { arrival: Some(ADD_ONS_ARRIVAL.to_owned()), ..ListContent::default() })];
+    let mut lists = vec![(ADD_ONS.to_owned(), tagged_owners(engine.workspace_pins()))];
 
     lists.extend(engine.scene_facts().iter().flat_map(scene_lists_of));
 

@@ -9,6 +9,7 @@ use melyth_interface_draw::layout_tree::{ChoiceOption, PropertyControl};
 use melyth_screen_values::editor_area_state::workspace_layout_store::WorkspaceLayoutStore;
 use melyth_screen_values::workspace::workspace_shelf::WorkspaceShelf;
 
+use crate::panels::properties_content::ListContent;
 use crate::region::clip_editor_rows::choice_row;
 use crate::region::live_property::LiveProperty;
 use crate::region::melyth_region_data_blocks::choices_of;
@@ -20,6 +21,9 @@ const PIN_SCENE: &str = "use_pin_scene";
 const OBJECT_MODE: &str = "object_mode";
 const SEQUENCER_SCENE: &str = "sequencer_scene";
 const SCENE_TIME_SYNC: &str = "use_scene_time_sync";
+const OWNER_FILTER: &str = "use_filter_by_owner";
+pub const OWNER_TAG_CHECK: &str = "workspace.owner_tag.";
+const OWNER_TAG: &str = "owner_tag.";
 const NO_SCENE: &str = "none";
 
 const MODE_CHOICES: [(&str, &str, ObjectMode); 11] = [
@@ -67,7 +71,18 @@ fn sequencer_scene_row(pins: &WorkspaceScenePins, scenes: Vec<ChoiceOption>) -> 
 }
 
 fn workspace_row(pins: &WorkspaceScenePins, field: &str) -> Option<LiveProperty> {
+    if let Some(owner_id) = field.strip_prefix(OWNER_TAG) {
+        let tagged = pins.tags_owner(&WorkspaceShelf::active_id(pins)?, owner_id);
+
+        return Some(settable_row(ShownValue::Flag(tagged), PropertyControl::Toggle));
+    }
+
     match field {
+        OWNER_FILTER => {
+            let active = WorkspaceShelf::active_id(pins)?;
+
+            Some(settable_row(ShownValue::Flag(pins.filters_owners(&active)), PropertyControl::Toggle))
+        }
         SCENE_TIME_SYNC => {
             let active = WorkspaceShelf::active_id(pins)?;
 
@@ -91,6 +106,13 @@ fn workspace_row(pins: &WorkspaceScenePins, field: &str) -> Option<LiveProperty>
     }
 }
 
+pub fn tagged_owners(pins: &WorkspaceScenePins) -> ListContent {
+    let rows = WorkspaceShelf::active_id(pins).map(|active| pins.owner_tags(&active)).unwrap_or_default();
+    let checks = rows.iter().map(|owner_id| format!("{OWNER_TAG_CHECK}{owner_id}")).collect();
+
+    ListContent { rows, active: None, arrival: None, checks }
+}
+
 pub fn workspace_property(engine: &dyn SnapshotReads, path: &str) -> Option<LiveProperty> {
     let pins = engine.workspace_pins();
 
@@ -101,7 +123,20 @@ pub fn workspace_property(engine: &dyn SnapshotReads, path: &str) -> Option<Live
 }
 
 fn workspace_change(pins: &WorkspaceScenePins, field: &str, shown: &ShownValue) -> Option<WorkspaceAction> {
+    if let (Some(owner_id), ShownValue::Flag(tagged)) = (field.strip_prefix(OWNER_TAG), shown) {
+        let owner_id = owner_id.to_owned();
+
+        return Some(if *tagged {
+            WorkspaceAction::EnableWorkspaceOwner { owner_id }
+        } else {
+            WorkspaceAction::DisableWorkspaceOwner { owner_id }
+        });
+    }
+
     match (field, shown) {
+        (OWNER_FILTER, ShownValue::Flag(enabled)) => {
+            Some(WorkspaceAction::SetWorkspaceOwnerFilter { workspace: None, enabled: *enabled })
+        }
         (SEQUENCER_SCENE, ShownValue::Choice(chosen)) => {
             let scene = if chosen == NO_SCENE { None } else { Some(chosen.parse().ok()?) };
 
@@ -195,6 +230,40 @@ mod tests {
         pins.set_scene_time_sync(&active, true);
 
         assert_eq!(workspace_row(&pins, SCENE_TIME_SYNC).map(|row| row.value), Some(on));
+    }
+
+    #[test]
+    fn ui_tags_are_listed_with_a_check_that_takes_them_off() {
+        let mut pins = WorkspaceScenePins::default();
+        let active = WorkspaceShelf::active_id(&pins).unwrap_or_default();
+
+        pins.add_owner_tag(&active, "bl_ext.user.tool");
+
+        let listed = tagged_owners(&pins);
+        let field = workspace_field(&listed.checks[0]).unwrap_or_default();
+
+        assert_eq!(listed.rows, ["bl_ext.user.tool"]);
+        assert_eq!(workspace_row(&pins, field).map(|row| row.value), Some(ShownValue::Flag(true)));
+        assert_eq!(
+            workspace_change(&pins, field, &ShownValue::Flag(false)),
+            Some(WorkspaceAction::DisableWorkspaceOwner { owner_id: "bl_ext.user.tool".to_owned() })
+        );
+    }
+
+    #[test]
+    fn use_ui_tags_is_a_switch_of_the_active_workspace() {
+        let mut pins = WorkspaceScenePins::default();
+        let active = WorkspaceShelf::active_id(&pins).unwrap_or_default();
+        let on = ShownValue::Flag(true);
+
+        assert_eq!(
+            workspace_change(&pins, OWNER_FILTER, &on),
+            Some(WorkspaceAction::SetWorkspaceOwnerFilter { workspace: None, enabled: true })
+        );
+
+        pins.set_owner_filter(&active, true);
+
+        assert_eq!(workspace_row(&pins, OWNER_FILTER).map(|row| row.value), Some(on));
     }
 
     #[test]

@@ -65,9 +65,8 @@ node	body	0			property	property.object_mode	WorkSpace.object_mode	Mode	choice	Ob
 node	body	0			property	property.sequencer_scene	WorkSpace.sequencer_scene	Sequencer Scene	reference	None	
 node	body	0			property	property.use_scene_time_sync	WorkSpace.use_scene_time_sync	Sync Scene Time	toggle	0	
 panel	sidebar.tool	WORKSPACE_PT_addons	Filter Add-ons	WORKSPACE_PT_main	0	0		
-node	header	0			property	property.use_filter_by_owner	WorkSpace.use_filter_by_owner		toggle	0	#157
+node	header	0			property	property.use_filter_by_owner	WorkSpace.use_filter_by_owner		toggle	0	
 node	body	0			list	addons	Add-on	8
-node	body	0	when		operator	wm.owner_disable	Disable Add-on	CHECKBOX_HLT	
 panel	sidebar.tool	WORKSPACE_PT_custom_props	Custom Properties	WORKSPACE_PT_main	1	0	when context.workspace	
 node	body	0			row	0
 node	body	1			operator	wm.properties_add.workspace	New	ADD	
