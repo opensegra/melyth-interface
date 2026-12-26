@@ -10,11 +10,14 @@ use crate::outliner::outliner_snapshot::{
 use crate::outliner::outliner_view_state::OutlinerViewState;
 use melyth_action_values::io::export::property::PropertyDefinition;
 use melyth_action_values::io::export::property::PropertyKind;
+use melyth_action_values::rigging::anim_data_scene_timing::SceneTiming;
+use melyth_action_values::rigging::driver::keying_set::ActiveKeyingSet;
 use melyth_action_values::rigging::property_catalogue::property_definition;
+use melyth_action_values::rigging::property_catalogue::property_identifiers;
 use melyth_action_values::rigging::property_catalogue::struct_definition;
 use melyth_actions::outliner_view::outliner_settings::OutlinerSearch;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_action_values::rigging::property_catalogue::property_identifiers;
+use melyth_interface_draw::layout_tree::ChoiceOption;
 use std::collections::BTreeSet;
 
 pub const ELEMENT_LETTERS: [&str; 4] = ["X", "Y", "Z", "W"];
@@ -144,10 +147,31 @@ pub fn data_block_names(engine: &dyn SnapshotReads, collection: &str) -> Vec<Str
         .collect()
 }
 
+fn keying_set_choice(timing: &SceneTiming) -> (Option<String>, Vec<ChoiceOption>) {
+    let offered: Vec<ChoiceOption> = timing
+        .keying_sets
+        .iter()
+        .map(|set| ChoiceOption {
+            identifier: set.name.clone(),
+            label: set.name.clone(),
+            icon: None,
+            tooltip: None,
+            arrives: None,
+        })
+        .collect();
+    let active = match timing.active_keying_set {
+        ActiveKeyingSet::Scene(index) => offered.get(index).map(|option| option.identifier.clone()),
+        _ => None,
+    };
+
+    (active, offered)
+}
+
 pub fn data_api_snapshot(engine: &dyn SnapshotReads, state: &OutlinerViewState) -> OutlinerSnapshot {
     let (display, displays) = displays_shown(state);
     let searched = state.search_text.clone();
     let pass = RnaPass { state, matches: (!searched.is_empty()).then_some(searched.as_str()) };
+    let (active_keying_set, keying_sets) = engine.scene_timing().map(keying_set_choice).unwrap_or_default();
     let mut rows = Vec::new();
 
     appended_collection_rows(engine, &mut rows, &pass);
@@ -159,6 +183,8 @@ pub fn data_api_snapshot(engine: &dyn SnapshotReads, state: &OutlinerViewState) 
             shows_search: true,
             is_filtered: !state.search_text.is_empty(),
             shows_edit_menu: true,
+            active_keying_set,
+            keying_sets,
             ..OutlinerHeaderShown::default()
         },
         rows: rows.into(),

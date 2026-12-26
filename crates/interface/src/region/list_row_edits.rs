@@ -10,6 +10,7 @@ use crate::hit_path::list_row_drop::ListRowDrop;
 use crate::panels::list_row_names::named_row;
 use crate::panels::properties_content::ListRowOperator;
 use crate::panels::stroke_layer_rows::{LAYER_TREE_LIST, tree_node_root};
+use crate::region::keying_set_rows::keying_set_rename;
 use crate::region::live_property_reading::live_property_of;
 use crate::region::melyth_region_lists::{
     ATTRIBUTES, COLOR_ATTRIBUTES, MATERIAL_SLOTS, PARTICLE_SYSTEMS, SELECTION_SETS, SHAPE_KEYS, UV_LAYERS,
@@ -66,7 +67,9 @@ pub fn list_row_rename(engine: &dyn SnapshotReads, path: &str, shown: &ShownValu
     let row = named_row(path)?;
     let ShownValue::Text(name) = shown else { return None };
 
-    if let Some(renamed) = scene_list_rename(&row.list, row.index, name) {
+    let renamed = scene_list_rename(&row.list, row.index, name);
+
+    if let Some(renamed) = renamed.or_else(|| keying_set_rename(engine, &row.list, row.index, name)) {
         return Some(renamed);
     }
 

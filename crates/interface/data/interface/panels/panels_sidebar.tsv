@@ -4,26 +4,32 @@ panel	sidebar.item	VIEW3D_PT_vgroup	Vertex Weights		0	0	when context.active_obje
 node	body	0			operator	template.vertex_weights	Vertex Weights		
 panel	sidebar.item	VIEW3D_PT_context_properties	Properties		1	0	when context.object && Object.mode == "POSE" && context.active_pose_bone && PoseBone.keys || context.object && Object.mode == "EDIT" && Object.type == "ARMATURE" && context.active_bone && Bone.keys || context.object && Object.mode != "POSE" && Object.mode != "EDIT" && Object.keys || context.object && Object.mode != "POSE" && Object.mode != "EDIT" && Object.type != "ARMATURE" && Object.keys || context.object && Object.mode != "POSE" && Object.type != "ARMATURE" && Object.mode != "EDIT" && Object.keys || context.object && Object.mode != "POSE" && Object.type != "ARMATURE" && Object.keys	
 node	body	0			operator	template.custom_properties	Properties		
-panel	sidebar.item	VIEW3D_PT_active_spline	Active Spline		0	0	state in objectCurveModeEdit|objectCurveModeEditParent|engineWorkbench|engineCycles|outputMovie|freestyleOn|viewsStereo|bakeMultiresNormals|bakeMultiresDisplacement|bakeMultiresVector|engineWorkbenchOutputMovie|engineWorkbenchFreestyleOn|engineWorkbenchViewsStereo|engineWorkbenchBakeMultiresNormals|engineWorkbenchBakeMultiresDisplacement|engineWorkbenchBakeMultiresVector|engineCyclesOutputMovie|engineCyclesFreestyleOn|engineCyclesViewsStereo|engineCyclesBakeMultiresNormals|engineCyclesBakeMultiresDisplacement|engineCyclesBakeMultiresVector|outputMovieFreestyleOn|outputMovieViewsStereo|outputMovieBakeMultiresNormals|outputMovieBakeMultiresDisplacement|outputMovieBakeMultiresVector|freestyleOnViewsStereo|freestyleOnBakeMultiresNormals|freestyleOnBakeMultiresDisplacement|freestyleOnBakeMultiresVector|viewsStereoBakeMultiresNormals|viewsStereoBakeMultiresDisplacement|viewsStereoBakeMultiresVector	
-node	body	0			column	0
-node	body	1			column	1
-node	body	2			property	property.use_cyclic_u	Spline.use_cyclic_u	U	toggle	0	
-node	body	1			column	1
-node	body	2	when Spline.type != "POLY" && Object.data is "SurfaceCurve"		property	property.use_cyclic_v	Spline.use_cyclic_v	V	toggle	0	
-node	body	2	when Spline.type == "NURBS"		property	property.use_bezier_u	Spline.use_bezier_u	U	toggle	0	
-node	body	2	when Spline.type == "NURBS" && Object.data is "SurfaceCurve"		property	property.use_bezier_v	Spline.use_bezier_v	V	toggle	0	
-node	body	2	when Spline.type == "NURBS"		property	property.use_endpoint_u	Spline.use_endpoint_u	U	toggle	0	
-node	body	2	when Spline.type == "NURBS" && Object.data is "SurfaceCurve"		property	property.use_endpoint_v	Spline.use_endpoint_v	V	toggle	0	
-node	body	2	when Spline.type == "NURBS"		property	property.order_u	Spline.order_u	Order U	number	0	
-node	body	2	when Spline.type == "NURBS" && Object.data is "SurfaceCurve"		property	property.order_v	Spline.order_v	V	number	0	
-node	body	2			property	property.resolution_u	Spline.resolution_u	Resolution U	number	12	
-node	body	1			separator
-node	body	1			column	0
-node	body	2	when Spline.type != "POLY" && Object.data is "SurfaceCurve"		property	property.resolution_v	Spline.resolution_v	V	number	0	
-node	body	2	when		active	ID.dimensions == "3D"
-node	body	3			property	property.tilt_interpolation	Spline.tilt_interpolation	Interpolation Tilt	choice	Linear	
-node	body	1			property	property.radius_interpolation	Spline.radius_interpolation	Radius	choice	Linear	
-node	body	0			property	property.use_smooth	Spline.use_smooth	Smooth	toggle	1	
+panel	sidebar.item	VIEW3D_PT_active_spline	Active Spline		0	0	when context.mode == "EDIT_CURVE" && Spline.type || context.mode == "EDIT_SURFACE" && Spline.type	
+node	body	0	when Spline.type == "POLY"		property	property.use_cyclic_u	Spline.use_cyclic_u	Cyclic U	toggle	0	
+node	body	0	when Spline.type == "POLY"		property	property.use_smooth	Spline.use_smooth	Smooth	toggle	1	
+node	body	0	when Spline.type != "POLY"		column	1
+node	body	1	when Spline.type != "POLY"		label	Cyclic
+node	body	1	when Spline.type != "POLY"		property	property.use_cyclic_u	Spline.use_cyclic_u	U	toggle	0	
+node	body	1	when Spline.type != "POLY" && Object.data is "SurfaceCurve"		property	property.use_cyclic_v	Spline.use_cyclic_v	V	toggle	0	
+node	body	0	when Spline.type == "NURBS"		column	1
+node	body	1	when Spline.type == "NURBS"		label	Bézier
+node	body	1	when Spline.type == "NURBS"		property	property.use_bezier_u	Spline.use_bezier_u	U	toggle	0	
+node	body	1	when Spline.type == "NURBS" && Object.data is "SurfaceCurve"		property	property.use_bezier_v	Spline.use_bezier_v	V	toggle	0	
+node	body	0	when Spline.type == "NURBS"		column	1
+node	body	1	when Spline.type == "NURBS"		label	Endpoint
+node	body	1	when Spline.type == "NURBS"		property	property.use_endpoint_u	Spline.use_endpoint_u	U	toggle	0	
+node	body	1	when Spline.type == "NURBS" && Object.data is "SurfaceCurve"		property	property.use_endpoint_v	Spline.use_endpoint_v	V	toggle	0	
+node	body	0	when Spline.type == "NURBS"		column	1
+node	body	1	when Spline.type == "NURBS"		property	property.order_u	Spline.order_u	Order U	number	0	
+node	body	1	when Spline.type == "NURBS" && Object.data is "SurfaceCurve"		property	property.order_v	Spline.order_v	V	number	0	
+node	body	0	when Spline.type != "POLY"		column	1
+node	body	1	when Spline.type != "POLY"		property	property.resolution_u	Spline.resolution_u	Resolution U	number	12	
+node	body	1	when Spline.type != "POLY" && Object.data is "SurfaceCurve"		property	property.resolution_v	Spline.resolution_v	V	number	0	
+node	body	0	when Spline.type == "BEZIER"		separator
+node	body	0	when Spline.type == "BEZIER"		active	Curve.dimensions == "3D"
+node	body	1	when Spline.type == "BEZIER"		property	property.tilt_interpolation	Spline.tilt_interpolation	Interpolation Tilt	choice	Linear	
+node	body	0	when Spline.type == "BEZIER"		property	property.radius_interpolation	Spline.radius_interpolation	Radius	choice	Linear	
+node	body	0	when Spline.type != "POLY"		property	property.use_smooth	Spline.use_smooth	Smooth	toggle	1	
 panel	sidebar.item	VIEW3D_PT_curves	Curve Data		0	0	when context.mode == "EDIT_CURVES" || context.mode == "EDIT_GREASE_PENCIL"	
 node	body	0	when SelectedCurves.curve_count == 0		label	Nothing selected
 node	body	0	when		active	!SelectedCurves.mixed_cyclic
@@ -76,33 +82,32 @@ node	body	1			row	1
 node	body	2	when		property	property.use_mirror_x	Curves.use_mirror_x	X	toggle	0	
 node	body	2	when		property	property.use_mirror_y	Curves.use_mirror_y	Y	toggle	0	
 node	body	2	when		property	property.use_mirror_z	Curves.use_mirror_z	Z	toggle	0	
-panel	sidebar.tool	VIEW3D_PT_tools_particlemode	Particle Tool		0	0	when ToolSettings.particle_edit && ParticleEdit.brush && context.particle_edit_object	
-node	body	0			property	property.size	ParticleBrush.size	Radius	number	70	
-node	body	0			property	property.count	ParticleBrush.count	Count	number	10	
-node	body	0			property	property.use_default_interpolate	ParticleEdit.use_default_interpolate	Interpolate	toggle	0	
-node	body	0			property	property.steps	ParticleBrush.steps	Steps	number	10	
-node	body	0			property	property.default_key_count	ParticleEdit.default_key_count	Keys	number	5	
-node	body	0			property	property.strength	ParticleBrush.strength	Strength	number	1.000	
-node	body	0			property	property.length_mode	ParticleBrush.length_mode	Length Mode	choice	Grow	
-node	body	0			property	property.puff_mode	ParticleBrush.puff_mode	Puff Mode	choice	Add	
-node	body	0			property	property.use_puff_volume	ParticleBrush.use_puff_volume	Puff Volume	toggle	0	
-node	body	0			property	property.use_emitter_deflect	ParticleEdit.use_emitter_deflect	Deflect Emitter	toggle	1	
-node	body	0	when		active	ParticleEdit.use_emitter_deflect
-node	body	1			property	property.emitter_distance	ParticleEdit.emitter_distance	Emitter Distance	number	0.25 m	
+panel	sidebar.tool	VIEW3D_PT_tools_particlemode	Particle Tool		0	0	when context.particle_edit_object	
+node	body	0	when ParticleEdit.tool == "COMB" || ParticleEdit.tool == "SMOOTH" || ParticleEdit.tool == "ADD" || ParticleEdit.tool == "LENGTH" || ParticleEdit.tool == "PUFF" || ParticleEdit.tool == "CUT" || ParticleEdit.tool == "WEIGHT"		property	property.size	ParticleBrush.size	Radius	number	70	
+node	body	0	when ParticleEdit.tool == "ADD"		property	property.count	ParticleBrush.count	Count	number	10	
+node	body	0	when ParticleEdit.tool == "ADD"		property	property.use_default_interpolate	ParticleEdit.use_default_interpolate	Interpolate	toggle	0	
+node	body	0	when ParticleEdit.tool == "ADD"		property	property.steps	ParticleBrush.steps	Steps	number	10	
+node	body	0	when ParticleEdit.tool == "ADD"		property	property.default_key_count	ParticleEdit.default_key_count	Keys	number	5	
+node	body	0	when ParticleEdit.tool == "COMB" || ParticleEdit.tool == "SMOOTH" || ParticleEdit.tool == "LENGTH" || ParticleEdit.tool == "PUFF" || ParticleEdit.tool == "CUT" || ParticleEdit.tool == "WEIGHT"		property	property.strength	ParticleBrush.strength	Strength	number	1.000	
+node	body	0	when ParticleEdit.tool == "LENGTH"		property	property.length_mode	ParticleBrush.length_mode	Length Mode	expanded	Grow	
+node	body	0	when ParticleEdit.tool == "PUFF"		property	property.puff_mode	ParticleBrush.puff_mode	Puff Mode	expanded	Add	
+node	body	0	when ParticleEdit.tool == "PUFF"		property	property.use_puff_volume	ParticleBrush.use_puff_volume	Puff Volume	toggle	0	
+node	body	0	when ParticleEdit.tool == "COMB"		property	property.use_emitter_deflect	ParticleEdit.use_emitter_deflect	Deflect Emitter	toggle	1	
+node	body	0	when ParticleEdit.tool == "COMB"		active	ParticleEdit.use_emitter_deflect
+node	body	1	when ParticleEdit.tool == "COMB"		property	property.emitter_distance	ParticleEdit.emitter_distance	Emitter Distance	number	0.25 m	
 panel	sidebar.tool	VIEW3D_PT_tools_particlemode_options	Options		1	0	when context.mode == "PARTICLE"	
 node	body	0			property	property.type	ParticleEdit.type	Editing Type	choice	3D Viewport	
-node	body	0			list		List	5
-node	body	0			label	Point cache must be baked
-node	body	0			label	in memory to enable editing!
 node	body	0	when ParticleEdit.type == "PARTICLES" && Object.particle_systems && #Object.particle_systems > 1		list	particle_systems		2
 node	body	0	when ParticleEdit.type == "PARTICLES" && Object.particle_systems && ParticleSystem.point_cache && #PointCache.point_caches > 1 || ParticleEdit.type != "PARTICLES" && type == ParticleEdit.type && point_cache && #PointCache.point_caches > 1		list	point_caches		2
+node	body	0	when !ParticleEdit.is_editable		label	Point cache must be baked
+node	body	0	when !ParticleEdit.is_editable		label	in memory to enable editing!
 node	body	0	when		active	ParticleEdit.is_editable
-node	body	1			property	property.use_auto_velocity	ParticleEdit.use_auto_velocity	Auto-Velocity	toggle	1	
-node	body	0			separator
+node	body	1	when !ParticleEdit.is_hair		property	property.use_auto_velocity	ParticleEdit.use_auto_velocity	Auto-Velocity	toggle	1	
+node	body	0	when !ParticleEdit.is_hair		separator
 node	body	0	when		active	ParticleEdit.is_editable
-node	body	1			property	property.use_mirror_x	Armature.use_mirror_x	X-Axis Mirror	toggle	0	
+node	body	1			property	property.use_mirror_x	Mesh.use_mirror_x	X	toggle	0	
 node	body	0	when		active	ParticleEdit.is_editable
-node	body	1			property	property.use_mirror_topology	Mesh.use_mirror_topology	Topology Mirror	toggle	0	
+node	body	1	when ParticleEdit.tool == "ADD"		property	property.use_mirror_topology	Mesh.use_mirror_topology	Topology Mirror	toggle	0	
 node	body	0			separator
 node	body	0	when		active	ParticleEdit.is_editable
 node	body	1			property	property.use_preserve_length	ParticleEdit.use_preserve_length	Strand Lengths	toggle	1	
@@ -116,14 +121,15 @@ node	body	0			column	0
 node	body	1	when		active	ParticleEdit.is_editable
 node	body	2			property	property.display_step	ParticleEdit.display_step	Path Steps	number	2	
 node	body	1	when		active	ParticleEdit.is_editable
-node	body	2			property	property.show_particles	ParticleEdit.show_particles	Particles	toggle	1	
+node	body	2	when ParticleEdit.is_hair		property	property.show_particles	ParticleEdit.show_particles	Children	toggle	1	
+node	body	2	when !ParticleEdit.is_hair && ParticleEdit.type == "PARTICLES"		property	property.show_particles	ParticleEdit.show_particles	Particles	toggle	1	
 node	body	0			column	0
 node	body	1			row	1
 node	body	2			row	1
-node	body	3			property	property.use_fade_time	ParticleEdit.use_fade_time		toggle	0	
+node	body	3	when !ParticleEdit.is_hair		property	property.use_fade_time	ParticleEdit.use_fade_time	Fade Time	toggle	0	
 node	body	3			row	1
 node	body	4	when		active	ParticleEdit.use_fade_time
-node	body	5			property	property.fade_frames	ParticleEdit.fade_frames		number	2	
+node	body	5	when !ParticleEdit.is_hair		property	property.fade_frames	ParticleEdit.fade_frames		number	2	
 panel	sidebar.tool	VIEW3D_PT_tools_particlemode_options_shapecut	Cut Particles to Shape		1	0	when context.mode == "PARTICLE"	
 node	body	0			property	property.shape_object	ParticleEdit.shape_object	Shape Object	reference	None	
 node	body	0			operator	particle.shape_cut	Cut		
@@ -132,14 +138,15 @@ node	body	0			column	0
 node	body	1	when		active	ParticleEdit.is_editable
 node	body	2			property	property.display_step	ParticleEdit.display_step	Path Steps	number	2	
 node	body	1	when		active	ParticleEdit.is_editable
-node	body	2			property	property.show_particles	ParticleEdit.show_particles	Particles	toggle	1	
+node	body	2	when ParticleEdit.is_hair		property	property.show_particles	ParticleEdit.show_particles	Children	toggle	1	
+node	body	2	when !ParticleEdit.is_hair && ParticleEdit.type == "PARTICLES"		property	property.show_particles	ParticleEdit.show_particles	Particles	toggle	1	
 node	body	0			column	0
 node	body	1			row	1
 node	body	2			row	1
-node	body	3			property	property.use_fade_time	ParticleEdit.use_fade_time		toggle	0	
+node	body	3	when !ParticleEdit.is_hair		property	property.use_fade_time	ParticleEdit.use_fade_time	Fade Time	toggle	0	
 node	body	3			row	1
 node	body	4	when		active	ParticleEdit.use_fade_time
-node	body	5			property	property.fade_frames	ParticleEdit.fade_frames		number	2	
+node	body	5	when !ParticleEdit.is_hair		property	property.fade_frames	ParticleEdit.fade_frames		number	2	
 panel	sidebar.view	VIEW3D_PT_view3d_properties	View		0	0		
 node	body	0			column	0
 node	body	1			column	0
@@ -281,7 +288,7 @@ panel	sidebar.image.paint	IMAGE_PT_active_tool	Active Tool		0	0
 node	body	0			operator	template.active_tool_name	Active Tool		
 panel	sidebar.image.paint	IMAGE_PT_paint_select	Brush Asset		0	0	1fff800000000000000000078000780	
 node	body	0	1fff800000000000000000078000780		operator	template.asset_shelf_popover	Asset Shelf Popover		
-node	body	0	1fff800000000000000000050000500		property	property.name		Name	text	Paint Hard	
+node	body	0	1fff800000000000000000050000500		property	property.name	Brush.name	Name	text	Paint Hard	
 node	body	0	1fff800000000000000000078000780		submenu	VIEW3D_MT_brush_context_menu	Brush Specials	DOWNARROW_HLT
 panel	sidebar.image.paint	IMAGE_PT_paint_settings	Brush Settings		0	0	1fff800000000000000000078000780	
 node	body	0	1fff800000000000000000040000400	150	property	property.size	Brush.size	Size	number	100	

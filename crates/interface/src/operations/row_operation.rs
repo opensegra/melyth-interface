@@ -31,7 +31,6 @@ pub enum PanelTemplate {
     Action,
     ActiveToolName,
     ActiveToolSettings,
-    AnyId,
     AssetShelfPopover,
     BoneCollectionTree,
     CacheFile,
@@ -80,7 +79,6 @@ pub enum PanelTemplate {
     NodeOperatorRegistrationErrors,
     NodeView,
     Palette,
-    PathBuilder,
     Physics,
     PhysicsButtons,
     Preview,
@@ -102,10 +100,9 @@ pub enum PanelTemplate {
     Waveform,
 }
 
-const TEMPLATES: [(PanelTemplate, &str); 72] = [
+const TEMPLATES: [(PanelTemplate, &str); 70] = [
     (PanelTemplate::Id, "ID"),
     (PanelTemplate::IdPreview, "ID_preview"),
-    (PanelTemplate::AnyId, "any_ID"),
     (PanelTemplate::Action, "action"),
     (PanelTemplate::ActiveToolName, "active_tool_name"),
     (PanelTemplate::ActiveToolSettings, "active_tool_settings"),
@@ -150,7 +147,6 @@ const TEMPLATES: [(PanelTemplate, &str); 72] = [
     (PanelTemplate::NodeOperatorRegistrationErrors, "node_operator_registration_errors"),
     (PanelTemplate::NodeView, "node_view"),
     (PanelTemplate::Palette, "palette"),
-    (PanelTemplate::PathBuilder, "path_builder"),
     (PanelTemplate::Physics, "physics"),
     (PanelTemplate::PhysicsButtons, "physics_buttons"),
     (PanelTemplate::Preview, "preview"),
@@ -177,15 +173,13 @@ const TEMPLATES: [(PanelTemplate, &str); 72] = [
     (PanelTemplate::StatusInfo, "status_info"),
 ];
 
-const ARRIVING_TEMPLATES: [(PanelTemplate, &str); 8] = [
-    (PanelTemplate::AnyId, "#2300"),
+const ARRIVING_TEMPLATES: [(PanelTemplate, &str); 6] = [
     (PanelTemplate::CollectionImporter, "#2300"),
     (PanelTemplate::Icon, "#2300"),
     (PanelTemplate::ImageStereo3d, "#2300"),
     (PanelTemplate::LightLinkingCollection, "#2300"),
     (PanelTemplate::NodeOperatorAssetRootItems, "#156"),
     (PanelTemplate::NodeOperatorRegistrationErrors, "#156"),
-    (PanelTemplate::PathBuilder, "#2300"),
 ];
 
 impl PanelTemplate {

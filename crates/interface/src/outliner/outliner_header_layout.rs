@@ -50,7 +50,7 @@ const OVERRIDE_FORM_PATH: &str = "SpaceOutliner.lib_override_view_mode";
 const FILTER_TEXT_PATH: &str = "SpaceOutliner.filter_text";
 const TYPE_FILTER_PATH: &str = "SpaceOutliner.use_filter_id_type";
 const TYPE_KIND_PATH: &str = "SpaceOutliner.filter_id_type";
-const ACTIVE_KEYING_SET_PATH: &str = "keying_sets.active";
+const ACTIVE_KEYING_SET_PATH: &str = "KeyingSets.active";
 const FILTER_POPOVER_PANEL: &str = "OUTLINER_PT_filter";
 const NEW_COLLECTION_OPERATOR: &str = "outliner.collection_new";
 const PURGE_OPERATOR: &str = "outliner.orphans_purge";
@@ -60,6 +60,7 @@ const TYPE_TOGGLE_TOOLTIP: &str = "Filter by Type: list only one type of data-bl
 const NEW_COLLECTION_TOOLTIP: &str = "New Collection: add one inside the selected collection, or beside the others";
 const PURGE_TOOLTIP: &str = "Purge All: delete the data-blocks nothing uses";
 const OVERRIDE_FORM_TOOLTIP: &str = "Library Override View Mode: which way to show library override data";
+const KEYING_SET_TOOLTIP: &str = "Active Keying Set: the one used to insert and delete keyframes";
 const SEARCH_PLACEHOLDER: &str = "Search";
 
 type ShownValues = HashMap<String, ShownValue>;
@@ -112,7 +113,7 @@ fn read_values(snapshot: &OutlinerSnapshot, shows_menus: bool) -> ShownValues {
         (SHOW_MENUS_PATH.to_owned(), ShownValue::Flag(shows_menus)),
         (OVERRIDE_FORM_PATH.to_owned(), ShownValue::Choice(override_form_of(snapshot))),
         (TYPE_FILTER_PATH.to_owned(), ShownValue::Flag(snapshot.header.type_filter_on)),
-        (ACTIVE_KEYING_SET_PATH.to_owned(), ShownValue::Flag(false)),
+        (ACTIVE_KEYING_SET_PATH.to_owned(), ShownValue::Flag(snapshot.header.active_keying_set.is_some())),
     ])
 }
 
@@ -202,6 +203,17 @@ fn bar_operations(snapshot: &OutlinerSnapshot, look: &OutlinerHeaderLook<'_>) ->
                 RowLook::PLAIN,
                 true,
             ),
+        ),
+        (
+            ACTIVE_KEYING_SET_PATH.to_owned(),
+            BarOperation::Pressed {
+                operation: PressedOperation::OutlinerHeader(HeaderControl::KeyingSet),
+                label: header.active_keying_set.clone(),
+                icon: None,
+                tooltip: KEYING_SET_TOOLTIP.to_owned(),
+                look: Some(RowLook::PLAIN.menu()),
+                enabled: true,
+            },
         ),
         (
             PURGE_OPERATOR.to_owned(),

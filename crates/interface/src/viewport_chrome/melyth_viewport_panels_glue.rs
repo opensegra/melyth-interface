@@ -24,6 +24,7 @@ use crate::viewport_chrome::slot_lists::{
     IMAGE_PAINT_PATH, STENCIL_IMAGE_PATH, STENCIL_UV_PATH, texture_masking_layout, texture_masking_paths,
 };
 use crate::viewport_chrome::viewport_chrome_snapshot::ViewportChromeSnapshot;
+use crate::viewport_chrome::viewport_panels_snapshot::PARTICLE_SELECT_MODE_PATH;
 use crate::viewport_chrome::viewport_panels_snapshot::ViewportPanelsSnapshot;
 use crate::viewport_chrome::viewport_panels_snapshot::{InfoRow, MedianFacts, VertexWeightsFacts, WeightRowFacts};
 use crate::viewport_chrome::viewport_popup_kind::TEXTURE_PAINT_MASKING;
@@ -256,6 +257,10 @@ pub fn insert_tool_extras(panels: &mut ViewportPanelsSnapshot, engine: &dyn Snap
 
         panels.values.insert(kind.shown_path(), ShownValue::Flag(on));
     }
+
+    let particle_mode = live_property_of(engine, PARTICLE_SELECT_MODE_PATH).value;
+
+    panels.values.insert(PARTICLE_SELECT_MODE_PATH.to_owned(), particle_mode);
 }
 
 pub fn parse_orientation_slot(choice: &str, settings: &ToolSettings) -> Option<OrientationSlot> {

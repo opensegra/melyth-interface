@@ -3,6 +3,7 @@ use melyth_action_values::data_keys::key_field::FieldKey;
 use melyth_action_values::document::part::id::PartId;
 use melyth_action_values::io::export::property::PropertyPath;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
+use melyth_interface::region::live_property::LiveProperty;
 use melyth_interface::region::live_property_reading::live_property_of;
 use melyth_interface::region::melyth_region_content::{active_collection_name, viewport_mode_of};
 use melyth_interface::region::melyth_region_properties::{
@@ -47,6 +48,10 @@ pub fn refresh_properties_values(editor: &mut PropertiesEditor, melyth: &mut Mel
     true
 }
 
+fn shown_property_of(editor: &PropertiesEditor, engine: &dyn SnapshotReads, path: &str) -> LiveProperty {
+    editor.preference_row(path).unwrap_or_else(|| live_property_of(engine, path))
+}
+
 pub fn read_every_shown_value(editor: &mut PropertiesEditor, engine: &dyn SnapshotReads, revision: u64) {
     resolve_path_reads(editor, engine);
     editor.note_values_read_through(revision);
@@ -57,9 +62,19 @@ pub fn read_every_shown_value(editor: &mut PropertiesEditor, engine: &dyn Snapsh
         return;
     }
 
-    let live = panels.property_paths().iter().map(|path| (path.clone(), live_property_of(engine, path))).collect();
+    let paths = panels.property_paths().to_vec();
+    let live = paths
+        .into_iter()
+        .map(|path| {
+            let property = shown_property_of(editor, engine, &path);
 
-    panels.adopt_values(revision, live);
+            (path, property)
+        })
+        .collect();
+
+    if let Some(panels) = editor.active_panels_mut() {
+        panels.adopt_values(revision, live);
+    }
 }
 
 pub fn read_changed_values(
@@ -79,7 +94,7 @@ pub fn read_changed_values(
     let live = reached
         .into_iter()
         .map(|path| {
-            let property = live_property_of(engine, &path);
+            let property = shown_property_of(editor, engine, &path);
 
             (path, property)
         })

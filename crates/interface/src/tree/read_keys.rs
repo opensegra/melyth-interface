@@ -110,7 +110,7 @@ pub const GEOMETRY_FIELDS: [DataField; 10] = [
     DataField::DataTransform,
 ];
 
-pub const OUTLINER_FIELDS: [DataField; 40] = [
+pub const OUTLINER_FIELDS: [DataField; 41] = [
     DataField::Exists,
     DataField::Name,
     DataField::Contents,
@@ -151,6 +151,7 @@ pub const OUTLINER_FIELDS: [DataField; 40] = [
     DataField::StoredSceneObjects,
     DataField::ShaderEffects,
     DataField::Physics,
+    DataField::Timing,
 ];
 
 pub const ANIMATION_FIELDS: [DataField; 9] = [

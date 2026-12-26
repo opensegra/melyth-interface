@@ -5,8 +5,8 @@ use crate::interface_widgets::text_editing::{TextKeyOutcome, apply_text_key, beg
 use crate::panels::header_menu::HeaderMenu;
 use crate::popup::popup_identity::PopupIdentity;
 use melyth_action_values::operator_connection::OperatorId;
-use melyth_interface_draw::layout_tree::ChoiceOption;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
+use melyth_interface_draw::layout_tree::ChoiceOption;
 use melyth_interface_draw::point_rect::PointRect;
 
 use crate::outliner::outliner_context_menu::{EDIT_DATA_BLOCKS_MENU, OutlinerPopup, VIEW_PIE_MENU};
@@ -17,6 +17,7 @@ use crate::outliner::outliner_region::{OutlinerRegion, TextEntry, open_menu, run
 use crate::outliner::outliner_row_value::TypedValueKind;
 use crate::outliner::outliner_snapshot::{FilterEntryControl, override_form_choices};
 use crate::outliner::outliner_view_state::OutlinerViewOpening;
+use crate::region::keying_set_rows::ACTIVE_SCENE_SET_PATH;
 
 const OUTLINER_EDITOR_MENUS: &str = "OUTLINER_MT_editor_menus";
 const EDIT_MENU_TITLE: &str = "Edit";
@@ -211,6 +212,12 @@ impl OutlinerRegion {
                 let options = override_form_choices();
 
                 open_menu(&mut self.open_menu, OutlinerOpenMenu::OverrideForm, options, menu_below(rect), reply);
+            }
+            HeaderControl::KeyingSet => {
+                let options = self.snapshot.header.keying_sets.clone();
+                let menu = OutlinerOpenMenu::Value { path: ACTIVE_SCENE_SET_PATH.to_owned() };
+
+                open_menu(&mut self.open_menu, menu, options, menu_below(rect), reply);
             }
         }
     }

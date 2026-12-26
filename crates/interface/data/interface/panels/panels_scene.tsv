@@ -27,37 +27,46 @@ node	body	2			list	keying_sets	Absolute Keying Sets	1
 node	body	1			column	1
 node	body	2			operator	anim.keying_set_add	Add Empty Keying Set	ADD	
 node	body	2			operator	anim.keying_set_remove	Remove Active Keying Set	REMOVE	
-node	body	0	when KeyingSets.active && KeyingSet.is_path_absolute		property	property.mel_description	KeyingSet.mel_description	Description	text		
+node	body	0	when KeyingSets.active && KeyingSet.is_path_absolute		property	property.bl_description	KeyingSet.bl_description	Description	text		
 node	body	0	when KeyingSets.active && KeyingSet.is_path_absolute		operator	anim.keying_set_export	Export to File		
-panel	scene	SCENE_PT_keying_set_paths	Active Keying Set	SCENE_PT_keying_sets	0	0		
+panel	scene	SCENE_PT_keying_set_paths	Active Keying Set	SCENE_PT_keying_sets	0	0	when KeyingSet.is_path_absolute	
 node	body	0	when		label	Paths:
 node	body	0	when		list	paths		1
 node	body	0	when		operator	anim.keying_set_path_add		ADD	
 node	body	0	when		operator	anim.keying_set_path_remove		REMOVE	
-node	body	0	when KeyingSetPaths.active		operator	template.any_ID	Target ID-Block		
+node	body	0	when KeyingSetPaths.active		label	Target ID-Block:
+node	body	0	when KeyingSetPaths.active		row	1
+node	body	1	when KeyingSetPaths.active		property	property.id_type	KeyingSetPath.id_type		choice	Object	
+node	body	1	when KeyingSetPaths.active		property	property.id	KeyingSetPath.id		search		
 node	body	0	when KeyingSetPaths.active		separator
-node	body	0	when KeyingSetPaths.active		operator	template.path_builder	Data Path		
+node	body	0	when KeyingSetPaths.active		property	property.data_path	KeyingSetPath.data_path	Data Path	text		
 node	body	0	when KeyingSetPaths.active		property	property.use_entire_array	KeyingSetPath.use_entire_array	Array All Items	toggle	0	
 node	body	0	when KeyingSetPaths.active && !KeyingSetPath.use_entire_array		property	property.array_index	KeyingSetPath.array_index	Index	number	0	
 node	body	0	when KeyingSetPaths.active		separator
 node	body	0	when KeyingSetPaths.active		property	property.group_method	KeyingSetPath.group_method	F-Curve Grouping	choice	Named Group	
 node	body	0	when KeyingSetPaths.active && KeyingSetPath.group_method == "NAMED"		property	property.group	KeyingSetPath.group	Group Name	text		
-panel	scene	SCENE_PT_keyframing_settings	Keyframing Settings	SCENE_PT_keying_sets	0	0		
-node	body	0	when		label	General Override
-node	body	0	when		active	KeyingSet.use_insertkey_override_needed
-node	body	1	when		property	property.use_insertkey_needed	KeyingSet.use_insertkey_needed	Needed	toggle	0	
-node	body	0	when		property	property.use_insertkey_override_needed	KeyingSet.use_insertkey_override_needed		toggle	0		STYLUS_PRESSURE
-node	body	0	when		active	KeyingSet.use_insertkey_override_visual
-node	body	1	when		property	property.use_insertkey_visual	KeyingSet.use_insertkey_visual	Visual	toggle	0	
-node	body	0	when		property	property.use_insertkey_override_visual	KeyingSet.use_insertkey_override_visual		toggle	0		STYLUS_PRESSURE
+panel	scene	SCENE_PT_keyframing_settings	Keyframing Settings	SCENE_PT_keying_sets	0	0	when KeyingSet.is_path_absolute	
+node	body	0			label	General Override
+node	body	0	when KeyingSet.use_insertkey_override_needed		property	property.use_insertkey_needed	KeyingSet.use_insertkey_needed	Needed	toggle	0	
+node	body	0	when !KeyingSet.use_insertkey_override_needed		active	KeyingSet.use_insertkey_override_needed
+node	body	1	when !KeyingSet.use_insertkey_override_needed		property	property.use_auto_keyframe_insert_needed	PreferencesEdit.use_auto_keyframe_insert_needed	Needed	toggle	0	
+node	body	0			property	property.use_insertkey_override_needed	KeyingSet.use_insertkey_override_needed		toggle	0		STYLUS_PRESSURE
+node	body	0	when KeyingSet.use_insertkey_override_visual		property	property.use_insertkey_visual	KeyingSet.use_insertkey_visual	Visual	toggle	0	
+node	body	0	when !KeyingSet.use_insertkey_override_visual		active	KeyingSet.use_insertkey_override_visual
+node	body	1	when !KeyingSet.use_insertkey_override_visual		property	property.use_visual_keying	PreferencesEdit.use_visual_keying	Visual	toggle	0	
+node	body	0			property	property.use_insertkey_override_visual	KeyingSet.use_insertkey_override_visual		toggle	0		STYLUS_PRESSURE
 node	body	0	when KeyingSetPaths.active		separator
 node	body	0	when KeyingSetPaths.active		label	Active Set Override
-node	body	0	when		active	KeyingSetPaths.active && KeyingSetPath.use_insertkey_override_needed || !KeyingSetPaths.active && KeyingSet.use_insertkey_override_needed
-node	body	1	when KeyingSetPaths.active		property	property.use_insertkey_needed		Needed	text		
-node	body	0	when KeyingSetPaths.active		property	property.use_insertkey_override_needed			text			STYLUS_PRESSURE
-node	body	0	when		active	KeyingSetPaths.active && KeyingSetPath.use_insertkey_override_visual || !KeyingSetPaths.active && KeyingSet.use_insertkey_override_visual
-node	body	1	when KeyingSetPaths.active		property	property.use_insertkey_visual		Visual	text		
-node	body	0	when KeyingSetPaths.active		property	property.use_insertkey_override_visual			text			STYLUS_PRESSURE
+node	body	0	when KeyingSetPaths.active && KeyingSetPath.use_insertkey_override_needed		property	property.use_insertkey_needed	KeyingSetPath.use_insertkey_needed	Needed	toggle	0	
+node	body	0	when KeyingSetPaths.active && !KeyingSetPath.use_insertkey_override_needed		active	KeyingSetPath.use_insertkey_override_needed
+node	body	1	when KeyingSetPaths.active && !KeyingSetPath.use_insertkey_override_needed && KeyingSet.use_insertkey_override_needed		property	property.use_insertkey_needed	KeyingSet.use_insertkey_needed	Needed	toggle	0	
+node	body	1	when KeyingSetPaths.active && !KeyingSetPath.use_insertkey_override_needed && !KeyingSet.use_insertkey_override_needed		property	property.use_auto_keyframe_insert_needed	PreferencesEdit.use_auto_keyframe_insert_needed	Needed	toggle	0	
+node	body	0	when KeyingSetPaths.active		property	property.use_insertkey_override_needed	KeyingSetPath.use_insertkey_override_needed		toggle	0		STYLUS_PRESSURE
+node	body	0	when KeyingSetPaths.active && KeyingSetPath.use_insertkey_override_visual		property	property.use_insertkey_visual	KeyingSetPath.use_insertkey_visual	Visual	toggle	0	
+node	body	0	when KeyingSetPaths.active && !KeyingSetPath.use_insertkey_override_visual		active	KeyingSetPath.use_insertkey_override_visual
+node	body	1	when KeyingSetPaths.active && !KeyingSetPath.use_insertkey_override_visual && KeyingSet.use_insertkey_override_visual		property	property.use_insertkey_visual	KeyingSet.use_insertkey_visual	Visual	toggle	0	
+node	body	1	when KeyingSetPaths.active && !KeyingSetPath.use_insertkey_override_visual && !KeyingSet.use_insertkey_override_visual		property	property.use_visual_keying	PreferencesEdit.use_visual_keying	Visual	toggle	0	
+node	body	0	when KeyingSetPaths.active		property	property.use_insertkey_override_visual	KeyingSetPath.use_insertkey_override_visual		toggle	0		STYLUS_PRESSURE
 panel	scene	SCENE_PT_audio	Audio		1	0		
 node	body	0			property	property.audio_volume	Scene.audio_volume	Volume	number	1.000	
 node	body	0			separator

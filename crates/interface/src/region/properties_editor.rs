@@ -20,6 +20,7 @@ use crate::layout::header_strip::{HeaderStrip, LaidOutHeader, scrolled_by};
 use crate::layout::kept_header::KeptHeader;
 use crate::region::draw_translation::{moved_event, moved_rect};
 use crate::region::interface_region::InterfaceRegion;
+use crate::region::live_property::LiveProperty;
 use crate::region::navigation_chrome::{EditorFrames, RailPlacement};
 
 use crate::popup::popup_identity::PopupIdentity;
@@ -86,6 +87,7 @@ pub struct PropertiesEditor {
     pub(super) recorded_tabs: HashMap<PropertiesTab, CachedTabPanels>,
     pub(super) pending_changes: Vec<FieldKey>,
     pub(super) painted_values: HashMap<String, ShownValue>,
+    pub(super) preference_rows: HashMap<String, LiveProperty>,
     pub(super) last_placement_radius: BlastRadius,
     pub(super) values_read_through: Option<u64>,
     pub(super) header_stale: bool,
@@ -143,6 +145,7 @@ impl PropertiesEditor {
             recorded_tabs: HashMap::new(),
             pending_changes: Vec::new(),
             painted_values: HashMap::new(),
+            preference_rows: HashMap::new(),
             last_placement_radius: BlastRadius::default(),
             values_read_through: None,
             header_stale: true,
