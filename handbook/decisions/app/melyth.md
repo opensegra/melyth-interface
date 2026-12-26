@@ -13611,3 +13611,14 @@ numbers, axis locks and snapping do not reach mask transforms. Scale Feather has
 
 **Proved by** tests in `mask_transform_modal.rs`, `melyth_region_texture_users.rs`, `plane_track_image_rows.rs` and
 `crates/interface/tests/interface/media_editors/clip_mask_transform.rs`: written, not yet run.
+
+## D-22482 · Color Management chooses the color space the Sequencer works in
+
+**Where:** `crates/interface/data/interface/panels/panels_render.tsv`, `crates/interface/src/region/melyth_region_scene_tab_roots.rs`
+
+2026-12-26: Working Space ▸ Sequencer in the Render tab's Color Management panel is a list of the image color spaces and writes
+the scene's own setting. The names come from the engine's reading of the property, so the table lists none.
+
+Limits: the row edits the scene the Properties editor shows, also when the workspace's Sequencer shows another one.
+
+**Proved by** `the_startup_scene_shows_the_reference_values_that_were_missing`: extended, not yet run.
