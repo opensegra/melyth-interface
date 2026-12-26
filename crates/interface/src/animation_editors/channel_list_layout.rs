@@ -1,17 +1,19 @@
 use crate::hit_path::hit_list::{HitAction, HitTarget, WidgetKind};
 use crate::layout::widget_identity::widget_id_of;
-use melyth_interface_draw::layout_tree::PropertyControl;
-use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_interface_draw::point_rect::PointRect;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_foundation::interface_draw_list::shown_value::ShownValue;
+use melyth_interface_draw::layout_tree::PropertyControl;
+use melyth_interface_draw::point_rect::PointRect;
 
 use crate::animation_editors::animation_command::{AnimationEditorCommand, ChannelToggle};
 use crate::animation_editors::animation_editor_icons::{
-    ACTION_TYPE_ICON, COLLAPSED_ICON, EXPANDED_ICON, HIDDEN_ICON, LOCKED_ICON, MUTED_ICON, OWNER_TYPE_ICON,
-    PUSH_DOWN_ICON, SHAPE_KEY_TYPE_ICON, SOLO_ICON, UNLOCKED_ICON, UNMUTED_ICON, VISIBLE_ICON,
+    ACTION_TYPE_ICON, COLLAPSED_ICON, EXPANDED_ICON, HIDDEN_ICON, LAYER_GROUP_TYPE_ICON, LOCKED_ICON, MUTED_ICON,
+    OWNER_TYPE_ICON, PUSH_DOWN_ICON, SHAPE_KEY_TYPE_ICON, SOLO_ICON, STROKE_DATA_TYPE_ICON, UNLOCKED_ICON,
+    UNMUTED_ICON, VISIBLE_ICON,
 };
 use crate::animation_editors::animation_editor_kind::AnimationEditorKind;
 use crate::animation_editors::animation_snapshot::{AnimationEditorsSnapshot, ChannelLine, ChannelLineKind};
+use crate::animation_editors::canvas_controls::{CHANNEL_SLIDER, ICON_ACTION, TEXT_FIELD};
 use crate::animation_editors::editor_colours::{
     CHANNEL_ICON, CHANNEL_TEXT_SELECTED, DISABLED_ALPHA, ERROR_TEXT, SELECTED_ROW, channel_list_back, channel_text,
     region_edge, row_background_of, with_alpha,
@@ -23,7 +25,6 @@ use crate::animation_editors::editor_geometry::{
     group_colour_rect_width_points, rename_least_width_points, scroll_bar_width_points, slider_width_points,
 };
 use crate::animation_editors::editor_painter::EditorPainter;
-use crate::animation_editors::canvas_controls::{CHANNEL_SLIDER, ICON_ACTION, TEXT_FIELD};
 
 const GROUP_COLOUR_MARGIN_POINTS: f32 = 2.0;
 const NAME_OFFSET_POINTS: f32 = 3.0;
@@ -49,7 +50,13 @@ fn type_icon_of(kind: ChannelLineKind) -> Option<&'static str> {
         ChannelLineKind::Owner => Some(OWNER_TYPE_ICON),
         ChannelLineKind::Action | ChannelLineKind::NlaAction => Some(ACTION_TYPE_ICON),
         ChannelLineKind::ShapeKey => Some(SHAPE_KEY_TYPE_ICON),
-        ChannelLineKind::Summary | ChannelLineKind::Group | ChannelLineKind::Curve | ChannelLineKind::NlaTrack => None,
+        ChannelLineKind::StrokeData => Some(STROKE_DATA_TYPE_ICON),
+        ChannelLineKind::LayerGroup => Some(LAYER_GROUP_TYPE_ICON),
+        ChannelLineKind::Summary
+        | ChannelLineKind::Group
+        | ChannelLineKind::Curve
+        | ChannelLineKind::Layer
+        | ChannelLineKind::NlaTrack => None,
     }
 }
 
@@ -62,7 +69,7 @@ fn setting_toggles_of(editor: AnimationEditorKind, line: &ChannelLine) -> Vec<Ch
 
     match line.kind {
         ChannelLineKind::Summary | ChannelLineKind::Action | ChannelLineKind::NlaAction => Vec::new(),
-        ChannelLineKind::Owner => {
+        ChannelLineKind::Owner | ChannelLineKind::StrokeData => {
             if in_nla {
                 vec![ChannelToggle::Mute]
             } else {
@@ -78,14 +85,15 @@ fn setting_toggles_of(editor: AnimationEditorKind, line: &ChannelLine) -> Vec<Ch
 
             toggles
         }
-        ChannelLineKind::Group | ChannelLineKind::Curve | ChannelLineKind::ShapeKey => {
+        ChannelLineKind::LayerGroup => vec![ChannelToggle::Protect],
+        ChannelLineKind::Group | ChannelLineKind::Curve | ChannelLineKind::ShapeKey | ChannelLineKind::Layer => {
             vec![ChannelToggle::Protect, ChannelToggle::Mute]
         }
     }
 }
 
 fn left_pad_points(line: &ChannelLine) -> f32 {
-    if line.is_expandable() || line.kind == ChannelLineKind::Curve {
+    if line.is_expandable() || matches!(line.kind, ChannelLineKind::Curve | ChannelLineKind::Layer) {
         return 0.0;
     }
 

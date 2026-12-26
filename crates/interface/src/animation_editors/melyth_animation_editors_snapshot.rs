@@ -21,7 +21,9 @@ use crate::panels::header_menu::HeaderMenu;
 use crate::timeline::melyth_editor_cache_strips::{active_object_cache_strips, cache_display_in};
 use melyth_action_values::animation_core_values::animation_channels::AnimationChannelKind;
 use melyth_action_values::animation_core_values::animation_channels::shown_rows_of;
-use melyth_action_values::animation_core_values::animation_channels::{AnimationEditorMode, ChannelFilter, ChannelRow};
+use melyth_action_values::animation_core_values::animation_channels::{
+    AnimationEditorMode, ChannelFilter, ChannelRow, CurveRef,
+};
 use melyth_action_values::document::keyframe::Interpolation;
 use melyth_action_values::document::keyframe::Keyframe;
 use melyth_action_values::preference_values::animation_display_preferences::{
@@ -33,10 +35,12 @@ use melyth_action_values::rigging::animation_area::animation_area_settings::{Ani
 use melyth_action_values::rigging::animation_area::animation_area_settings::{GhostCurve, shows_cursor_key};
 use melyth_action_values::rigging::animation_area::animation_view_toggles::AnimationViewToggle;
 use melyth_action_values::rigging::animation_area::marker_target::MarkerTarget;
+use melyth_action_values::rigging::driver::drivers_fcurve::FCurve;
 use melyth_action_values::rigging::drivers::action::ActionId;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface_draw::layout_tree::ChoiceOption;
+use std::borrow::Cow;
 use std::collections::BTreeMap;
 
 pub fn holds_to(key: &Keyframe, next: &Keyframe) -> bool {
@@ -122,10 +126,21 @@ pub fn ghost_lines_of(ghosts: &[GhostCurve]) -> Vec<GhostLine> {
         .collect()
 }
 
+fn line_kind_of(kind: &AnimationChannelKind) -> ChannelLineKind {
+    match kind {
+        AnimationChannelKind::Owner { owner: AnimatedOwner::GreasePencil(_) } => ChannelLineKind::StrokeData,
+        _ => ChannelLineKind::of_name(kind.kind_name()),
+    }
+}
+
+fn key_curve_of<'engine>(engine: &'engine dyn SnapshotReads, reference: &CurveRef) -> Option<Cow<'engine, FCurve>> {
+    engine.stroke_layer_curve(reference).map(Cow::Owned).or_else(|| engine.animated_curve(reference).map(Cow::Borrowed))
+}
+
 pub fn diamonds_of(engine: &dyn SnapshotReads, rows: &[ChannelRow], index: usize) -> Vec<DiamondKey> {
     let row = &rows[index];
     let curves: Vec<_> =
-        curves_of_row(rows, index).iter().filter_map(|reference| engine.animated_curve(reference)).collect();
+        curves_of_row(rows, index).iter().filter_map(|reference| key_curve_of(engine, reference)).collect();
     if curves.is_empty() {
         let mut diamonds: Vec<DiamondKey> = row
             .key_frames
@@ -145,18 +160,27 @@ pub fn diamonds_of(engine: &dyn SnapshotReads, rows: &[ChannelRow], index: usize
     let mut by_frame: BTreeMap<i64, (DiamondKey, bool, Option<f32>)> = BTreeMap::new();
 
     for curve in &curves {
+        let is_layer = matches!(curve, Cow::Owned(_));
+
         for (position, key) in curve.keys.iter().enumerate() {
-            let next = curve.keys.get(position + 1);
+            let next = curve.keys[position + 1..].iter().find(|next| next.point[0] != key.point[0]);
             let holds = next.is_some_and(|next| holds_to(key, next));
             let next_frame = next.map(|next| next.point[0]);
             let slot = (f64::from(key.point[0]) * 1000.0).round() as i64;
-            let shown = DiamondKey {
+            let placed = DiamondKey {
                 frame: key.point[0],
                 selected: key.selected,
                 kind: KeyKind::of_name(&serde_name_of(&key.key_type)),
-                handle: KeyHandle::of_name(&serde_name_of(&key.right_handle)),
-                interpolation: KeyframeInterpolation::of_name(&serde_name_of(&key.interpolation)),
-                holds_to_next: false,
+                ..DiamondKey::default()
+            };
+            let shown = if is_layer {
+                placed
+            } else {
+                DiamondKey {
+                    handle: KeyHandle::of_name(&serde_name_of(&key.right_handle)),
+                    interpolation: KeyframeInterpolation::of_name(&serde_name_of(&key.interpolation)),
+                    ..placed
+                }
             };
 
             by_frame
@@ -233,7 +257,7 @@ pub fn channel_lines_of(
             ChannelLine {
                 key: channel_key_at(index),
                 name: row.name.clone(),
-                kind: ChannelLineKind::of_name(row.kind.kind_name()),
+                kind: line_kind_of(&row.kind),
                 depth: row.depth,
                 selected: row.selected,
                 expanded: row.expanded,

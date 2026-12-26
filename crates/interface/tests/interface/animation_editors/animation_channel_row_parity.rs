@@ -1,5 +1,3 @@
-use melyth_interface_draw::draw_list::DrawItem;
-use melyth_interface_draw::point_rect::PointRect;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_theme::interface_scale::reference_scale_roots;
 use melyth_interface::animation_editors::animation_command::{AnimationEditorCommand, ChannelToggle};
@@ -15,6 +13,8 @@ use melyth_interface::animation_editors::editor_geometry::{
 use melyth_interface::glyph_atlas::GlyphAtlas;
 use melyth_interface::hit_path::region_event::RegionEvent;
 use melyth_interface::layout::region_view::RegionView;
+use melyth_interface_draw::draw_list::DrawItem;
+use melyth_interface_draw::point_rect::PointRect;
 
 const SYSTEM_FONT_PATH: &str = "/System/Library/Fonts/SFNS.ttf";
 const REGION_VIEW: RegionView = RegionView { width_points: 1200.0, height_points: 400.0, scroll_y_points: 0.0 };
@@ -300,7 +300,7 @@ fn every_unbuilt_dope_sheet_mode_names_the_issue_it_arrives_in() {
     assert_eq!(arrival_of("dope_sheet"), None);
     assert_eq!(arrival_of("action"), None);
     assert_eq!(arrival_of("shape_key"), None);
-    assert_eq!(arrival_of("grease_pencil"), Some("#158".to_owned()));
+    assert_eq!(arrival_of("grease_pencil"), None);
     assert_eq!(arrival_of("mask"), Some("#1211".to_owned()));
     assert_eq!(arrival_of("cache_file"), Some("#1659".to_owned()));
 }
@@ -382,6 +382,28 @@ fn every_channel_kind_carries_the_settings_its_editor_gives_it() -> TestOutcome 
         toggles_of(&mut nla, &mut atlas, "track.0"),
         vec![ChannelToggle::Solo, ChannelToggle::Protect, ChannelToggle::Mute]
     );
+
+    Ok(())
+}
+
+#[test]
+fn layers_lock_and_mute_while_their_groups_only_lock() -> TestOutcome {
+    let mut atlas = load_system_atlas()?;
+    let listed = vec![
+        ChannelLine::new("strokes", "Stroke", ChannelLineKind::StrokeData),
+        ChannelLine::new("group", "Characters", ChannelLineKind::LayerGroup),
+        ChannelLine::new("layer", "Lines", ChannelLineKind::Layer),
+    ];
+
+    assert!(listed[0].is_expandable());
+    assert!(listed[1].is_expandable());
+    assert!(!listed[2].is_expandable());
+
+    let mut sheet = region_with(AnimationEditorKind::DopeSheet, snapshot_of(listed), &mut atlas);
+
+    assert_eq!(toggles_of(&mut sheet, &mut atlas, "strokes"), Vec::new());
+    assert_eq!(toggles_of(&mut sheet, &mut atlas, "group"), vec![ChannelToggle::Protect]);
+    assert_eq!(toggles_of(&mut sheet, &mut atlas, "layer"), vec![ChannelToggle::Protect, ChannelToggle::Mute]);
 
     Ok(())
 }
