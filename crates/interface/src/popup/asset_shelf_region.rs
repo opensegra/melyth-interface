@@ -1,4 +1,5 @@
 use crate::glyph_atlas::text_measure::TextMeasure;
+use crate::glyph_atlas::text_style_look::widget_text_points;
 use crate::hit_path::hit_list::WidgetKind;
 use crate::hit_path::region_event::{LogicalPointerButton, RegionEvent};
 use melyth_interface_draw::draw_list::PictureId;
@@ -17,7 +18,7 @@ use crate::popup::popup_colours::{
 };
 use crate::popup::popup_event::{DELETE_KEY, PopupEvent};
 use crate::popup::popup_geometry::PopupPlacement;
-use crate::popup::popup_painter::{LaidOutPopup, PopupPainter, TEXT_POINTS};
+use crate::popup::popup_painter::{LaidOutPopup, PopupPainter};
 use crate::popup::popup_reply::{ChildPopupRequest, PickedValue, PopupPick, RegionPopupReply};
 use crate::popup::popup_spec::PopupContent;
 use crate::popup::shelf_view::{CATALOGS_CONTROL, DISPLAY_CONTROL, TAB_CONTROL};
@@ -522,7 +523,7 @@ impl AssetShelfRegion {
 
         painter.clip_push(tabs_room);
         for (catalog, title) in tabs {
-            let tab_width = painter.measure(&title, TEXT_POINTS).ceil() + 2.0 * TAB_PADDING_POINTS;
+            let tab_width = painter.measure(&title, widget_text_points()).ceil() + 2.0 * TAB_PADDING_POINTS;
             let rect = PointRect::new(left, top, tab_width, HEADER_BUTTON_POINTS);
             let part = ShelfPart::Tab(catalog.clone());
             let chosen = self.spec.tab == catalog;

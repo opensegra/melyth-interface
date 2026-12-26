@@ -3,7 +3,9 @@ use crate::hit_path::hit_list::{HitList, WidgetStates};
 use crate::region::frame_clock::FrameClock;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_draw_list::widget_colours::InterfaceTheme;
-use melyth_interface_draw::draw_list::{DrawItem, DrawList, IconMark, LineSegment, RoundBox, RoundedCorners, TextRun};
+use melyth_interface_draw::draw_list::{
+    DrawItem, DrawList, IconMark, LineSegment, RoundBox, RoundedCorners, TextRun, TextStyle,
+};
 use melyth_interface_draw::frame_ruler::ruler_labels::widest_label_points;
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
@@ -92,6 +94,13 @@ impl<'frame> TimelinePainter<'frame> {
     pub fn push_text_at(&mut self, text: String, baseline_origin: RegionPoint, colour: Rgba) {
         let size_points = self.text_size();
 
-        self.draw.push(DrawItem::Text(TextRun { baseline_origin, text, size_points, colour, clip: None }));
+        self.draw.push(DrawItem::Text(TextRun {
+            baseline_origin,
+            text,
+            size_points,
+            colour,
+            clip: None,
+            style: TextStyle::Plain,
+        }));
     }
 }

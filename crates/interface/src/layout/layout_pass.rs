@@ -175,7 +175,14 @@ impl<'frame> LayoutPass<'frame> {
         };
         let baseline_origin = RegionPoint { x, y: self.baseline_in(content_rect) - self.scroll_y_points };
 
-        self.draw.push(DrawItem::Text(TextRun { baseline_origin, text: fitted, size_points, colour, clip: None }));
+        self.draw.push(DrawItem::Text(TextRun {
+            baseline_origin,
+            text: fitted,
+            size_points,
+            colour,
+            clip: None,
+            style: self.atlas.worn_style(),
+        }));
     }
 
     pub fn push_clipped_text(&mut self, text: &str, origin_x: f32, content_rect: PointRect, colour: Rgba) {
@@ -188,6 +195,7 @@ impl<'frame> LayoutPass<'frame> {
             size_points: self.metrics.text_size,
             colour,
             clip,
+            style: self.atlas.worn_style(),
         }));
     }
 

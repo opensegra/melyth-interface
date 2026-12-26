@@ -1,3 +1,4 @@
+use crate::glyph_atlas::text_style_look::widget_text_points;
 use crate::hit_path::pressed_operation::PressedOperation;
 use crate::panels::row_look::RowLook;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
@@ -19,7 +20,6 @@ const SIDE_MARGIN_POINTS: f32 = 8.0;
 const HEADER_HEIGHT_POINTS: f32 = HEADER_POINTS;
 const ROW_HEIGHT_POINTS: f32 = 1.1 * WIDGET_UNIT_POINTS;
 const SECTION_GAP_POINTS: f32 = 6.0;
-const SECTION_TEXT_POINTS: f32 = 11.0;
 const LABEL_RIGHT_PADDING_POINTS: f32 = 8.0;
 const ADD_BUTTON_WIDTH_POINTS: f32 = WIDGET_UNIT_POINTS;
 const ADD_BUTTON_HEIGHT_POINTS: f32 = ROW_HEIGHT_POINTS;
@@ -103,7 +103,7 @@ fn place_section(
     }
     if !compact {
         let title_rect = PointRect::new(header.x + SIDE_MARGIN_POINTS, header.y, title_width.max(0.0), header.height);
-        painter.push_text(title, title_rect, TextAlignment::Left, SECTION_TEXT_POINTS, sidebar_section_text());
+        painter.push_text(title, title_rect, TextAlignment::Left, widget_text_points(), sidebar_section_text());
     }
 
     let mut y = header.max_y();
@@ -179,12 +179,12 @@ fn place_row(painter: &mut BarPainter<'_>, states: BarPointerStates, place: &Row
 
     let arrives = workspace.arrives.as_deref();
     let badge_width =
-        arrives.map_or(0.0, |text| painter.measure(text, SECTION_TEXT_POINTS).ceil() + LABEL_RIGHT_PADDING_POINTS);
+        arrives.map_or(0.0, |text| painter.measure(text, widget_text_points()).ceil() + LABEL_RIGHT_PADDING_POINTS);
     let label_x = highlight.x + ICON_INSET_POINTS + ICON_SIZE_POINTS + ICON_LABEL_GAP_POINTS;
     let label_right = highlight.max_x() - badge_width - LABEL_RIGHT_PADDING_POINTS;
     let label_rect = PointRect::new(label_x, highlight.y, (label_right - label_x).max(0.0), highlight.height);
 
-    painter.push_text(&workspace.title, label_rect, TextAlignment::Left, SECTION_TEXT_POINTS, colour);
+    painter.push_text(&workspace.title, label_rect, TextAlignment::Left, widget_text_points(), colour);
 
     let Some(arrives) = arrives else { return };
 

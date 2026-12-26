@@ -6,7 +6,9 @@ use crate::panels::panel_row::PanelRow;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_foundation::interface_draw_list::widget_colours::InterfaceTheme;
-use melyth_interface_draw::draw_list::{DrawItem, DrawList, IconMark, LineSegment, RoundBox, RoundedCorners, TextRun};
+use melyth_interface_draw::draw_list::{
+    DrawItem, DrawList, IconMark, LineSegment, RoundBox, RoundedCorners, TextRun, TextStyle,
+};
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::node_editor::node_editor_colours::TRANSPARENT;
@@ -135,7 +137,14 @@ impl<'frame> NodePainter<'frame> {
     }
 
     pub fn push_text_at(&mut self, text: String, baseline_origin: RegionPoint, size_points: f32, colour: Rgba) {
-        self.draw.push(DrawItem::Text(TextRun { baseline_origin, text, size_points, colour, clip: None }));
+        self.draw.push(DrawItem::Text(TextRun {
+            baseline_origin,
+            text,
+            size_points,
+            colour,
+            clip: None,
+            style: TextStyle::Widget,
+        }));
     }
 
     pub fn push_text(

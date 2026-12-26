@@ -1,7 +1,7 @@
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_theme::drawn_values::DrawnColour;
 use melyth_foundation::interface_theme::view_theme;
-use melyth_interface_draw::draw_list::{DrawItem, LineSegment, RoundedCorners, TextRun};
+use melyth_interface_draw::draw_list::{DrawItem, LineSegment, RoundedCorners, TextRun, TextStyle};
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::viewport_chrome::chrome_canvas::ChromeCanvas;
@@ -76,6 +76,7 @@ fn lay_out_motion_path(canvas: &mut ChromeCanvas<'_>, path: &MotionPathFacts) {
                 size_points: FRAME_NUMBER_POINTS,
                 colour: if is_key && path.shows_keyframe_numbers { key_colour } else { number_colour },
                 clip: None,
+                style: TextStyle::Plain,
             }));
         }
     }

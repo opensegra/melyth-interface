@@ -1,7 +1,7 @@
 use crate::glyph_atlas::text_measure::TextMeasure;
-use melyth_interface_draw::draw_list::TextFace;
+use crate::glyph_atlas::text_style_look::text_style_points;
+use melyth_interface_draw::draw_list::{TextFace, TextStyle};
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
-use melyth_foundation::interface_theme::drawn_theme::drawn_theme;
 
 use crate::popup::popup_painter::{LaidOutPopup, PopupPainter};
 use crate::popup::tooltip_colours::{TooltipColourId, TooltipColours};
@@ -117,8 +117,9 @@ impl TooltipRegion {
     }
 
     pub fn new(spec: &TooltipSpec, window: PointRect, atlas: &mut TextMeasure) -> Self {
-        let metrics = TooltipMetrics::of_atlas(atlas, drawn_theme().text_size_points);
+        let metrics = TooltipMetrics::of_atlas(atlas, text_style_points(TextStyle::Tooltip));
         let wrap_width_points = metrics.wrap_width_points(window.width);
+        let kept_style = atlas.wear_style(TextStyle::Tooltip);
         let fields = tooltip_fields_of(spec);
         let shown: Vec<ShownTooltipField> =
             fields.iter().map(|field| shown_field(field, &metrics, atlas, wrap_width_points)).collect();
@@ -133,6 +134,8 @@ impl TooltipRegion {
                 content_height_points += metrics.spacer_points;
             }
         }
+
+        atlas.wear_style(kept_style);
 
         Self { shown, metrics, content_width_points, content_height_points, laid_out: None }
     }
@@ -182,6 +185,7 @@ impl TooltipRegion {
         let metrics = &self.metrics;
         let colours = TooltipColours::of_drawn_theme();
         let (width, height) = self.size_points();
+        let kept_style = atlas.wear_style(TextStyle::Tooltip);
         let mut painter = PopupPainter::new(atlas);
         let left = metrics.inset_x_points();
         let mut top = metrics.inset_y_points();
@@ -232,6 +236,8 @@ impl TooltipRegion {
 
             top += field.lines.len() as f32 * metrics.line_height_points;
         }
+
+        painter.atlas.wear_style(kept_style);
 
         painter.finish()
     }

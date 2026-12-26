@@ -26,6 +26,15 @@ pub struct RoundBox {
     pub emboss: Option<Rgba>,
 }
 
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+pub enum TextStyle {
+    #[default]
+    Widget,
+    PanelTitle,
+    Tooltip,
+    Plain,
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub struct TextRun {
     pub baseline_origin: RegionPoint,
@@ -33,6 +42,7 @@ pub struct TextRun {
     pub size_points: f32,
     pub colour: Rgba,
     pub clip: Option<PointRect>,
+    pub style: TextStyle,
 }
 
 #[derive(Clone, Debug, PartialEq)]

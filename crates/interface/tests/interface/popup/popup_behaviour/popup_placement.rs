@@ -1,8 +1,8 @@
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_theme::interface_scale::{
     InterfaceScaleRoots, REFERENCE_DEFAULT_DPI, REFERENCE_DEFAULT_LINE_WIDTH_LINES, reference_scale_roots,
 };
+use melyth_interface::glyph_atlas::text_style_look::widget_text_points;
 use melyth_interface::popup::hosted_key::HostedKey;
 use melyth_interface::popup::menu_list_spec::ROW_HEIGHT_POINTS;
 use melyth_interface::popup::popover_arrow::popover_arrow_polygons;
@@ -11,8 +11,9 @@ use melyth_interface::popup::popup_geometry::{
     menu_padding_points, opens_below_its_anchor, opens_right_of_its_anchor, place_popup, popover_arrow_points,
     popup_region_frame, shadow_allowance_points, trimmed_to_anchor_width,
 };
-use melyth_interface::popup::popup_painter::{ICON_POINTS, TEXT_POINTS, UNIT_POINTS};
+use melyth_interface::popup::popup_painter::{ICON_POINTS, UNIT_POINTS};
 use melyth_interface::screen::melyth_popup_hosted::hosted_popover_spec;
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::support::{SCREEN_HEIGHT_POINTS, SCREEN_WIDTH_POINTS, TestOutcome};
 
@@ -322,7 +323,7 @@ fn a_hosted_chevron_popover_opens_centred_below_its_anchor_as_the_reference_plac
 fn the_menu_metrics_are_the_reference_s() {
     assert_eq!(ANCHOR_OVERLAP_POINTS, 1.0, "interface_region_popup.cc:247 (max(U.pixelsize, 1))");
     assert_eq!(ROW_HEIGHT_POINTS, 20.0, "a menu row is one widget unit (UI_UNIT_Y)");
-    assert_eq!(TEXT_POINTS, 11.0, "the widget text style's points");
+    assert_eq!(widget_text_points(), 11.0, "the widget text style's points");
     assert_eq!(UNIT_POINTS, 20.0, "the widget unit");
     assert_eq!(ICON_POINTS, 16.0, "interface_widgets.cc:6363 (UI_ICON_SIZE)");
 }

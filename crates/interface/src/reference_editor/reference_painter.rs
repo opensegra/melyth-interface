@@ -1,12 +1,15 @@
 use crate::glyph_atlas::text_measure::TextMeasure;
+use crate::glyph_atlas::text_style_look::widget_text_points;
 use crate::hit_path::hit_list::HitList;
-use melyth_interface_draw::draw_list::{DrawItem, DrawList, LineSegment, MaskedPictureMark, PictureId, PictureMark, PictureMask, RoundBox, RoundedCorners, TextRun};
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_interface_draw::draw_list::{
+    DrawItem, DrawList, LineSegment, MaskedPictureMark, PictureId, PictureMark, PictureMask, RoundBox, RoundedCorners,
+    TextRun, TextStyle,
+};
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::reference_editor::reference_colours::{ACCENT, TRANSPARENT, WHITE};
 
-pub const TEXT_POINTS: f32 = 11.0;
 pub const PILL_TEXT_POINTS: f32 = 13.0;
 const DASH_POINTS: f32 = 6.0;
 const DASH_GAP_POINTS: f32 = 4.0;
@@ -140,6 +143,7 @@ impl ReferencePainter<'_> {
             size_points,
             colour,
             clip: None,
+            style: TextStyle::Widget,
         }));
     }
 
@@ -162,11 +166,16 @@ impl ReferencePainter<'_> {
     }
 
     pub fn push_badge(&mut self, at: RegionPoint, text: &str, fill: Rgba) {
-        let width = self.measure(text, TEXT_POINTS);
-        let height = TEXT_POINTS + 6.0;
+        let width = self.measure(text, widget_text_points());
+        let height = widget_text_points() + 6.0;
         let rect = PointRect::new(at.x, at.y - height / 2.0, width + 10.0, height);
 
         self.push_box(rect, 4.0, fill, TRANSPARENT);
-        self.push_text_in_box(PointRect::new(rect.x + 5.0, rect.y, width + 1.0, height), text, TEXT_POINTS, WHITE);
+        self.push_text_in_box(
+            PointRect::new(rect.x + 5.0, rect.y, width + 1.0, height),
+            text,
+            widget_text_points(),
+            WHITE,
+        );
     }
 }

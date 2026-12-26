@@ -10,7 +10,7 @@ use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_foundation::interface_draw_list::widget_colours::InterfaceTheme;
 use melyth_interface_draw::draw_list::{
     DrawItem, DrawList, FilledPolygon, IconMark, LineSegment, PictureId, PictureMark, RoundBox, RoundedCorners,
-    StyledTextRun, TextFace, TextRun,
+    StyledTextRun, TextFace, TextRun, TextStyle,
 };
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
@@ -155,6 +155,16 @@ impl<'frame> ImageEditorPainter<'frame> {
     }
 
     pub fn push_dashed_line(&mut self, from: RegionPoint, to: RegionPoint, dash_points: f32, colour: Rgba) {
+        self.push_wide_dashed_line([from, to], 1.0, dash_points, colour);
+    }
+
+    pub fn push_wide_dashed_line(
+        &mut self,
+        [from, to]: [RegionPoint; 2],
+        width_points: f32,
+        dash_points: f32,
+        colour: Rgba,
+    ) {
         let length = (to.x - from.x).hypot(to.y - from.y);
         if length <= 0.0 || dash_points <= 0.0 {
             return;
@@ -169,7 +179,7 @@ impl<'frame> ImageEditorPainter<'frame> {
             self.push_line(
                 RegionPoint { x: from.x + (to.x - from.x) * start, y: from.y + (to.y - from.y) * start },
                 RegionPoint { x: from.x + (to.x - from.x) * end, y: from.y + (to.y - from.y) * end },
-                1.0,
+                width_points,
                 colour,
             );
         }
@@ -230,7 +240,7 @@ impl<'frame> ImageEditorPainter<'frame> {
             return;
         }
 
-        let run = TextRun { baseline_origin, text, size_points, colour, clip: None };
+        let run = TextRun { baseline_origin, text, size_points, colour, clip: None, style: TextStyle::Plain };
 
         self.draw.push(DrawItem::StyledText(StyledTextRun {
             run,
@@ -249,7 +259,14 @@ impl<'frame> ImageEditorPainter<'frame> {
     pub fn push_text_at(&mut self, text: String, baseline_origin: RegionPoint, colour: Rgba) {
         let size_points = self.theme.text_size_points;
 
-        self.draw.push(DrawItem::Text(TextRun { baseline_origin, text, size_points, colour, clip: None }));
+        self.draw.push(DrawItem::Text(TextRun {
+            baseline_origin,
+            text,
+            size_points,
+            colour,
+            clip: None,
+            style: TextStyle::Plain,
+        }));
     }
 
     pub fn push_text(&mut self, text: &str, rect: PointRect, alignment: TextAlignment, colour: Rgba) {

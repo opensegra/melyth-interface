@@ -12,6 +12,7 @@ use melyth_action_values::data_keys::key_field::FieldKey;
 use melyth_action_values::preference_values::timeline_settings::{
     LOCKS_TIME_KEY, ONLY_ERRORS_KEY, SHOWS_MARKERS_KEY, SHOWS_SECONDS_KEY,
 };
+use melyth_action_values::rigging::animation_area::animation_editor::AnimationEditor;
 use melyth_actions::actions_animation::AnimationAction;
 use melyth_actions::data::DataAction;
 use melyth_actions::operator_ids::Action;
@@ -61,9 +62,14 @@ pub fn shows_markers_in(preferences: Option<&AppWindowSnapshot>) -> bool {
     stored_flag(preferences, SHOWS_MARKERS_KEY, true)
 }
 
-pub fn timeline_snapshot(engine: &dyn SnapshotReads, preferences: Option<&AppWindowSnapshot>) -> TimelineSnapshot {
+pub fn timeline_snapshot(
+    engine: &dyn SnapshotReads,
+    area: &str,
+    preferences: Option<&AppWindowSnapshot>,
+) -> TimelineSnapshot {
     let Some(timing) = engine.scene_timing() else { return TimelineSnapshot::default() };
 
+    let overlays = engine.animation_area().settings(area, AnimationEditor::DopeSheet);
     let keyframing = &engine.tool_settings().keyframing;
     let (frame_start, frame_end) = if timing.use_preview_range {
         (timing.preview_start, timing.preview_end)
@@ -85,6 +91,9 @@ pub fn timeline_snapshot(engine: &dyn SnapshotReads, preferences: Option<&AppWin
         keyframe_type: keyframing.keyframe_type,
         keying_set: active_keying_set_name(engine),
         use_preview_range: timing.use_preview_range,
+        shows_overlays: overlays.shows_overlays,
+        shows_scene_strip_range: overlays.shows_scene_strip_range,
+        scene_strip_range: engine.scene_strip_frame_range(),
         shows_markers: shows_markers_in(preferences),
         shows_subframe: timing.show_subframe,
         shows_keys_from_selected_only: timing.show_keys_from_selected_only,
@@ -109,6 +118,7 @@ pub fn timeline_snapshot_patch(
     Some(TimelineSnapshot {
         current_frame: timing.frame(),
         playing: engine.is_playing(),
+        scene_strip_range: engine.scene_strip_frame_range(),
         cache_strips: active_object_cache_strips(engine),
         ..previous.clone()
     })

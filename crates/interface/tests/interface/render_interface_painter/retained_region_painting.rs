@@ -2,13 +2,13 @@
 
 use std::time::Instant;
 
-use melyth_interface_draw::draw_list::{DrawItem, DrawList, RoundBox, RoundedCorners, TextRun};
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface::glyph_atlas::GlyphAtlas;
 use melyth_interface::render_interface_painter::interface_painter::{InterfacePainter, InterfaceSurfaceTarget};
 use melyth_interface::render_interface_painter::paint_instance::PaintInstance;
 use melyth_interface::render_interface_painter::retained_region::RetainedRegion;
+use melyth_interface_draw::draw_list::{DrawItem, DrawList, RoundBox, RoundedCorners, TextRun, TextStyle};
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 const WIDTH_PIXELS: u32 = 1280;
 const HEIGHT_PIXELS: u32 = 800;
@@ -62,6 +62,7 @@ impl Grid {
                 size_points: 9.0,
                 colour: Rgba::new(0.9, 0.9, 0.9, 1.0),
                 clip: None,
+                style: TextStyle::Plain,
             }));
         }
 
@@ -249,7 +250,14 @@ fn a_retained_region_redraws_only_its_damage_and_matches_a_full_repaint() {
     let target =
         InterfaceSurfaceTarget { view: &view, size_pixels: (WIDTH_PIXELS, HEIGHT_PIXELS), pixels_per_point: 1.0 };
 
-    painter.paint_whole_list(&device, &queue, &mut encoder, target, &small.whole_list(Some((changed_widget, 0.9))), &mut atlas);
+    painter.paint_whole_list(
+        &device,
+        &queue,
+        &mut encoder,
+        target,
+        &small.whole_list(Some((changed_widget, 0.9))),
+        &mut atlas,
+    );
     queue.submit([encoder.finish()]);
 
     let full_pixels = read_back(&device, &queue, &full);

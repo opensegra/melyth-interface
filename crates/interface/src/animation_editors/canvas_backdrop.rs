@@ -11,7 +11,8 @@ use crate::animation_editors::animation_snapshot::AnimationEditorsSnapshot;
 use crate::animation_editors::canvas_axes::CanvasAxes;
 use crate::animation_editors::editor_colours::{
     MARKER_TEXT, OUTSIDE_RANGE, PLAYHEAD_SHADOW, canvas_back, grid_of, marker_colour, marker_selected_colour,
-    minor_grid_of, outside_preview_colour, playhead_colour, playhead_text, scrub_back, scrub_text,
+    minor_grid_of, outside_preview_colour, outside_scene_strip_colour, playhead_colour, playhead_text, scrub_back,
+    scrub_text,
 };
 use crate::animation_editors::editor_geometry::{
     EditorGeometry, RULER_BASELINE_BELOW_CENTRE_POINTS, SMALLEST_GRID_GAP_POINTS, SMALLEST_VALUE_GAP_POINTS,
@@ -78,6 +79,9 @@ pub fn lay_out_backdrop(
     if editor.scrubs_frames() {
         paint_range_shading(painter, geometry, snapshot, axes);
     }
+    if snapshot.header.shows_overlays && snapshot.header.shows_scene_strip_range {
+        paint_scene_strip_range(painter, geometry, snapshot.scene_strip_range, axes);
+    }
 
     paint_vertical_grid(painter, geometry, editor, axes, steps);
 
@@ -103,6 +107,25 @@ fn paint_range_shading(
         painter.push_flat_box(PointRect::new(canvas.x, top, canvas.width, height), shade);
         return;
     }
+
+    painter.push_flat_box(PointRect::new(canvas.x, top, start_x - canvas.x, height), shade);
+    painter.push_flat_box(PointRect::new(end_x, top, canvas.max_x() - end_x, height), shade);
+}
+
+fn paint_scene_strip_range(
+    painter: &mut EditorPainter<'_>,
+    geometry: &EditorGeometry,
+    range: Option<[f32; 2]>,
+    axes: &CanvasAxes,
+) {
+    let Some([first, last]) = range else { return };
+
+    let canvas = geometry.canvas;
+    let top = geometry.scrub_strip.max_y();
+    let height = (canvas.max_y() - top).max(0.0);
+    let start_x = axes.x_of_frame(first).clamp(canvas.x, canvas.max_x());
+    let end_x = axes.x_of_frame(last).clamp(canvas.x, canvas.max_x());
+    let shade = outside_scene_strip_colour();
 
     painter.push_flat_box(PointRect::new(canvas.x, top, start_x - canvas.x, height), shade);
     painter.push_flat_box(PointRect::new(end_x, top, canvas.max_x() - end_x, height), shade);

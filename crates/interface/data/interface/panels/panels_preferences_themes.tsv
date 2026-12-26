@@ -482,7 +482,7 @@ node	body	4			property	property.panel_sub_back	Theme.user_interface.panel_sub_ba
 node	body	4			property	property.panel_active	Theme.user_interface.panel_active	Active	color		
 node	body	3			column	1
 node	body	4			property	property.panel_title	Theme.user_interface.panel_title	Title	color		
-node	body	4			property	property.panel_text	Theme.user_interface.panel_text	Text	color		#3248
+node	body	4			property	property.panel_text	Theme.user_interface.panel_text	Text	color		
 node	body	4			property	property.panel_outline	Theme.user_interface.panel_outline	Outline	color		
 node	body	4			property	property.panel_roundness	Theme.user_interface.panel_roundness	Roundness	number		
 panel	preferences.themes	USERPREF_PT_theme_interface_state	State	USERPREF_PT_theme_user_interface	1	0		
@@ -545,13 +545,13 @@ node	body	4			property	property.axis_y	Theme.user_interface.axis_y	Y	color
 node	body	4			property	property.axis_z	Theme.user_interface.axis_z	Z	color		
 node	body	4			property	property.axis_w	Theme.user_interface.axis_w	W	color		
 node	body	3			column	1
-node	body	4			property	property.gizmo_primary	Theme.user_interface.gizmo_primary	Gizmo Primary	color		#3248
-node	body	4			property	property.gizmo_secondary	Theme.user_interface.gizmo_secondary	Secondary	color		#3248
+node	body	4			property	property.gizmo_primary	Theme.user_interface.gizmo_primary	Gizmo Primary	color		
+node	body	4			property	property.gizmo_secondary	Theme.user_interface.gizmo_secondary	Secondary	color		
 node	body	3			column	1
-node	body	4			property	property.gizmo_a	Theme.user_interface.gizmo_a	Gizmo A	color		#3248
-node	body	4			property	property.gizmo_b	Theme.user_interface.gizmo_b	B	color		#3248
+node	body	4			property	property.gizmo_a	Theme.user_interface.gizmo_a	Gizmo A	color		
+node	body	4			property	property.gizmo_b	Theme.user_interface.gizmo_b	B	color		
 node	body	3			column	1
-node	body	4			property	property.gizmo_view_align	Theme.user_interface.gizmo_view_align	View Align	color		#3248
+node	body	4			property	property.gizmo_view_align	Theme.user_interface.gizmo_view_align	View Align	color		
 panel	preferences.themes	USERPREF_PT_theme_interface_icons	Icons	USERPREF_PT_theme_user_interface	1	0		
 node	body	0			row	0
 node	body	1			column	0
@@ -572,39 +572,39 @@ node	body	4			property	property.icon_saturation	Theme.user_interface.icon_satura
 panel	preferences.themes	USERPREF_PT_theme_text_style	Text Style	USERPREF_PT_theme_user_interface	1	0		
 node	body	0			label	Panel Title
 node	body	0			column	1
-node	body	1			property	property.points	Theme.style.panel_title.points	Points	number		#3248
-node	body	1			property	property.character_weight	Theme.style.panel_title.character_weight	Weight	number		#3248
+node	body	1			property	property.points	Theme.style.panel_title.points	Points	number		
+node	body	1			property	property.character_weight	Theme.style.panel_title.character_weight	Weight	number		
 node	body	0			column	1
-node	body	1			property	property.shadow_offset_x	Theme.style.panel_title.shadow_offset_x	Shadow Offset X	number		#3248
-node	body	1			property	property.shadow_offset_y	Theme.style.panel_title.shadow_offset_y	Y	number		#3248
+node	body	1			property	property.shadow_offset_x	Theme.style.panel_title.shadow_offset_x	Shadow Offset X	number		
+node	body	1			property	property.shadow_offset_y	Theme.style.panel_title.shadow_offset_y	Y	number		
 node	body	0			column	1
-node	body	1			property	property.shadow	Theme.style.panel_title.shadow	Shadow Size	number		#3248
-node	body	1			property	property.shadow_alpha	Theme.style.panel_title.shadow_alpha	Alpha	number		#3248
-node	body	1			property	property.shadow_value	Theme.style.panel_title.shadow_value	Brightness	number		#3248
+node	body	1			property	property.shadow	Theme.style.panel_title.shadow	Shadow Size	number		
+node	body	1			property	property.shadow_alpha	Theme.style.panel_title.shadow_alpha	Alpha	number		
+node	body	1			property	property.shadow_value	Theme.style.panel_title.shadow_value	Brightness	number		
 node	body	0			separator
 node	body	0			label	Widget
 node	body	0			column	1
-node	body	1			property	property.points	Theme.style.widget.points	Points	number		#3248
-node	body	1			property	property.character_weight	Theme.style.widget.character_weight	Weight	number		#3248
+node	body	1			property	property.points	Theme.style.widget.points	Points	number		
+node	body	1			property	property.character_weight	Theme.style.widget.character_weight	Weight	number		
 node	body	0			column	1
-node	body	1			property	property.shadow_offset_x	Theme.style.widget.shadow_offset_x	Shadow Offset X	number		#3248
-node	body	1			property	property.shadow_offset_y	Theme.style.widget.shadow_offset_y	Y	number		#3248
+node	body	1			property	property.shadow_offset_x	Theme.style.widget.shadow_offset_x	Shadow Offset X	number		
+node	body	1			property	property.shadow_offset_y	Theme.style.widget.shadow_offset_y	Y	number		
 node	body	0			column	1
-node	body	1			property	property.shadow	Theme.style.widget.shadow	Shadow Size	number		#3248
-node	body	1			property	property.shadow_alpha	Theme.style.widget.shadow_alpha	Alpha	number		#3248
-node	body	1			property	property.shadow_value	Theme.style.widget.shadow_value	Brightness	number		#3248
+node	body	1			property	property.shadow	Theme.style.widget.shadow	Shadow Size	number		
+node	body	1			property	property.shadow_alpha	Theme.style.widget.shadow_alpha	Alpha	number		
+node	body	1			property	property.shadow_value	Theme.style.widget.shadow_value	Brightness	number		
 node	body	0			separator
 node	body	0			label	Tooltip
 node	body	0			column	1
-node	body	1			property	property.points	Theme.style.tooltip.points	Points	number		#3248
-node	body	1			property	property.character_weight	Theme.style.tooltip.character_weight	Weight	number		#3248
+node	body	1			property	property.points	Theme.style.tooltip.points	Points	number		
+node	body	1			property	property.character_weight	Theme.style.tooltip.character_weight	Weight	number		
 node	body	0			column	1
-node	body	1			property	property.shadow_offset_x	Theme.style.tooltip.shadow_offset_x	Shadow Offset X	number		#3248
-node	body	1			property	property.shadow_offset_y	Theme.style.tooltip.shadow_offset_y	Y	number		#3248
+node	body	1			property	property.shadow_offset_x	Theme.style.tooltip.shadow_offset_x	Shadow Offset X	number		
+node	body	1			property	property.shadow_offset_y	Theme.style.tooltip.shadow_offset_y	Y	number		
 node	body	0			column	1
-node	body	1			property	property.shadow	Theme.style.tooltip.shadow	Shadow Size	number		#3248
-node	body	1			property	property.shadow_alpha	Theme.style.tooltip.shadow_alpha	Alpha	number		#3248
-node	body	1			property	property.shadow_value	Theme.style.tooltip.shadow_value	Brightness	number		#3248
+node	body	1			property	property.shadow	Theme.style.tooltip.shadow	Shadow Size	number		
+node	body	1			property	property.shadow_alpha	Theme.style.tooltip.shadow_alpha	Alpha	number		
+node	body	1			property	property.shadow_value	Theme.style.tooltip.shadow_value	Brightness	number		
 panel	preferences.themes	USERPREF_PT_theme_color_sets	Color Sets		1	0		
 panel	preferences.themes	USERPREF_PT_theme_bone_color_sets	Bone Color Sets	USERPREF_PT_theme_color_sets	1	0		
 node	body	0			label	Color Set 1
@@ -788,7 +788,7 @@ node	body	2			column	0
 node	body	3			column	1
 node	body	4			property	property.playhead	Theme.common.anim.playhead	Playhead	color		
 node	body	4			property	property.preview_range	Theme.common.anim.preview_range	Preview Range	color		
-node	body	4			property	property.scene_strip_range	Theme.common.anim.scene_strip_range	Scene Strip Range	color		#3248
+node	body	4			property	property.scene_strip_range	Theme.common.anim.scene_strip_range	Scene Strip Range	color		
 node	body	4			property	property.channels	Theme.common.anim.channels	Channels	color		
 node	body	4			property	property.channels_sub	Theme.common.anim.channels_sub	Sub-channels	color		
 node	body	4			property	property.channel_group	Theme.common.anim.channel_group	Channel Group	color		

@@ -2,6 +2,7 @@ use std::collections::{BTreeSet, HashMap};
 use std::ops::Range;
 
 use crate::glyph_atlas::GlyphAtlas;
+use crate::glyph_atlas::text_style_look::text_style_shadow;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_theme::drawn_theme::drawn_theme;
 use melyth_interface_draw::draw_list::{
@@ -192,18 +193,36 @@ impl PaintBatch {
             atlas.glyph_quads_in(face, &TextRun { clip: None, ..text_run.clone() })
         };
 
+        let shadow = text_style_shadow(text_run.style);
+        let (shadow_kind, reach_pixels) = shadow.map_or((0.0, 0.0), |cast| (cast.kind, cast.reach_pixels));
+        let shadow_offset = shadow.map_or([0.0; 2], |cast| cast.offset_pixels);
+        let shadow_colour = shadow.map_or([0.0; 4], |cast| {
+            let alpha = cast.colour.alpha * text_run.colour.alpha;
+
+            frame.colour_space.shader_colour(Rgba { alpha, ..cast.colour })
+        });
+
         for glyph_quad in glyph_quads {
             let rect = turns.turned_rect(PixelClip::from_points(glyph_quad.rect, scale), pivot);
+            let bounds = PixelClip {
+                min_x: rect.min_x - reach_pixels,
+                min_y: rect.min_y - reach_pixels,
+                max_x: rect.max_x + reach_pixels,
+                max_y: rect.max_y + reach_pixels,
+            };
             let instance = PaintInstance {
                 shape_pixels: rect.as_shader_rect(),
+                corner_radii_pixels: glyph_quad.atlas_uv,
+                outline: shadow_colour,
+                emboss: [shadow_offset[0], shadow_offset[1], 0.0, 0.0],
                 fill_top: colour,
                 fill_bottom: colour,
                 atlas_uv: glyph_quad.atlas_uv,
-                shape_parameters: [PaintShape::Glyph.shader_code(), turns.shader_code(), 0.0, 0.0],
+                shape_parameters: [PaintShape::Glyph.shader_code(), turns.shader_code(), shadow_kind, reach_pixels],
                 ..PaintInstance::default()
             };
 
-            self.push_instance(instance, rect, run_clip, None);
+            self.push_instance(instance, bounds, run_clip, None);
         }
     }
 

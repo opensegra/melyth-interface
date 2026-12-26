@@ -1,12 +1,12 @@
-use melyth_interface_draw::draw_list::{DrawItem, RoundedCorners, TextRun};
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_interface_draw::draw_list::{DrawItem, RoundedCorners, TextRun, TextStyle};
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
+use crate::glyph_atlas::text_style_look::widget_text_points;
 use crate::viewport_chrome::chrome_canvas::ChromeCanvas;
 use crate::viewport_chrome::chrome_colours::{info_shadow, rgba_from_hex};
 use crate::viewport_chrome::viewport_panels_snapshot::{PanelLabelAnchor, ViewLabel, ViewportPanelsSnapshot};
 
-const LABEL_TEXT_POINTS: f32 = 11.0;
 const OUTLINE: Rgba = rgba_from_hex(0x0000_00ff);
 const OUTLINE_OFFSETS: [(f32, f32); 8] =
     [(-1.0, -1.0), (0.0, -1.0), (1.0, -1.0), (-1.0, 0.0), (1.0, 0.0), (-1.0, 1.0), (0.0, 1.0), (1.0, 1.0)];
@@ -23,15 +23,16 @@ fn push_run(canvas: &mut ChromeCanvas<'_>, text: &str, origin: RegionPoint, colo
     canvas.draw.push(DrawItem::Text(TextRun {
         baseline_origin: origin,
         text: text.to_owned(),
-        size_points: LABEL_TEXT_POINTS,
+        size_points: widget_text_points(),
         colour,
         clip: None,
+        style: TextStyle::Plain,
     }));
 }
 
 fn baseline_origin_of(canvas: &mut ChromeCanvas<'_>, label: &ViewLabel) -> RegionPoint {
-    let width = canvas.atlas.measure_width_points(&label.text, LABEL_TEXT_POINTS);
-    let metrics = canvas.atlas.line_metrics(LABEL_TEXT_POINTS);
+    let width = canvas.atlas.measure_width_points(&label.text, widget_text_points());
+    let metrics = canvas.atlas.line_metrics(widget_text_points());
 
     match label.anchor {
         PanelLabelAnchor::BottomLeft => {

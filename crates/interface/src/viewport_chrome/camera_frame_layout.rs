@@ -2,9 +2,10 @@ use melyth_engine_session::camera_guides::{CameraGuides, FrameBox};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_theme::drawn_values::shaded_bytes;
 use melyth_foundation::interface_theme::view_theme;
-use melyth_interface_draw::draw_list::{DrawItem, LineSegment, RoundedCorners, TextRun};
+use melyth_interface_draw::draw_list::{DrawItem, LineSegment, RoundedCorners, TextRun, TextStyle};
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
+use crate::glyph_atlas::text_style_look::widget_text_points;
 use crate::viewport_chrome::chrome_canvas::ChromeCanvas;
 use crate::viewport_chrome::chrome_colours::{alarm_colour, rgba_of_bytes, theme_rgba};
 use crate::viewport_chrome::view_guides_layout::{DashStyle, push_dashed};
@@ -14,7 +15,6 @@ const FRAME_DASH: DashStyle = DashStyle { dash_points: 3.0, width_points: 1.0 };
 const RENDER_REGION_COLOUR: Rgba = Rgba::new(1.0, 0.25, 0.25, 1.0);
 const SAFE_AREA_ALPHA: f32 = 0.75;
 const SENSOR_SHADE: i32 = 100;
-const NAME_TEXT_POINTS: f32 = 11.0;
 const NAME_DROP_POINTS: f32 = 14.0;
 
 fn corners_of(rect: PointRect) -> [RegionPoint; 4] {
@@ -125,9 +125,10 @@ pub fn lay_out_camera_frame(canvas: &mut ChromeCanvas<'_>, shown: &CameraFrameFa
         canvas.draw.push(DrawItem::Text(TextRun {
             baseline_origin: RegionPoint { x: frame.x, y: frame.max_y() + NAME_DROP_POINTS },
             text: name.clone(),
-            size_points: NAME_TEXT_POINTS,
+            size_points: widget_text_points(),
             colour: theme_rgba(&view_theme::TEXT_HIGHLIGHTED),
             clip: None,
+            style: TextStyle::Plain,
         }));
     }
 

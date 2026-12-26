@@ -171,8 +171,7 @@ impl FaceFont {
     pub fn kerning_26_6(&self, left_glyph: u16, right_glyph: u16, size: GlyphSize) -> i64 {
         let Some(kerning) = &self.kerning else { return 0 };
         let Some(units) = kerning.glyphs_kerning(GlyphId(left_glyph), GlyphId(right_glyph)) else { return 0 };
-        let Some(size_metrics) =
-            self.with_thread_renderer(|renderer| renderer.size_metrics(i64::from(size.sixty_fourths_of_pixel)).ok())
+        let Some(size_metrics) = self.with_thread_renderer(|renderer| renderer.size_metrics(size.rendered()).ok())
         else {
             return 0;
         };
@@ -186,16 +185,14 @@ impl FaceFont {
     }
 
     pub fn glyph_metrics(&self, glyph_index: u16, size: GlyphSize) -> GlyphMetrics {
-        self.with_thread_renderer(|renderer| {
-            renderer.measure_glyph(u32::from(glyph_index), i64::from(size.sixty_fourths_of_pixel)).ok()
-        })
-        .map_or(GlyphMetrics::default(), |hinted| GlyphMetrics::of(&hinted))
+        self.with_thread_renderer(|renderer| renderer.measure_glyph(u32::from(glyph_index), size.rendered()).ok())
+            .map_or(GlyphMetrics::default(), |hinted| GlyphMetrics::of(&hinted))
     }
 
     pub fn rasterised_glyph(&self, glyph_index: u16, size: GlyphSize) -> (GlyphMetrics, GlyphBitmap) {
-        let Some(rendered) = self.with_thread_renderer(|renderer| {
-            renderer.render_glyph(u32::from(glyph_index), i64::from(size.sixty_fourths_of_pixel)).ok()
-        }) else {
+        let Some(rendered) =
+            self.with_thread_renderer(|renderer| renderer.render_glyph(u32::from(glyph_index), size.rendered()).ok())
+        else {
             return (GlyphMetrics::default(), GlyphBitmap::default());
         };
 

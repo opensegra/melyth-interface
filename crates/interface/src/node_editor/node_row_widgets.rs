@@ -17,7 +17,6 @@ use crate::panels::panel_row::PanelRow;
 use crate::panels::row_look::RowLook;
 
 pub const ROW_MARGIN: f32 = 8.0;
-pub const FONT_POINTS: f32 = 11.0;
 pub const DETAILS_ZOOM_FLOOR: f32 = 0.2;
 const CORNER_RADIUS: f32 = 4.0;
 const GIZMO_ICON_SIDE: f32 = 16.0;

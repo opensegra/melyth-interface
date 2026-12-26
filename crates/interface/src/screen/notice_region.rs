@@ -4,9 +4,9 @@ use crate::hit_path::region_event::{RegionEvent, RegionReply};
 use crate::layout::laid_out_region::LaidOutRegion;
 use crate::layout::region_view::RegionView;
 use melyth_foundation::data_block_store::Store;
-use melyth_interface_draw::draw_list::{DrawItem, DrawList, TextRun};
-use melyth_interface_draw::point_rect::RegionPoint;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_interface_draw::draw_list::{DrawItem, DrawList, TextRun, TextStyle};
+use melyth_interface_draw::point_rect::RegionPoint;
 
 const TITLE_SIZE_POINTS: f32 = 20.0;
 const LINE_SIZE_POINTS: f32 = 13.0;
@@ -72,6 +72,7 @@ impl NoticeRegion {
                 size_points,
                 colour,
                 clip: None,
+                style: TextStyle::Widget,
             }));
             baseline_y += LINE_GAP_POINTS;
         }

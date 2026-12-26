@@ -2,6 +2,7 @@ use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface_draw::draw_list::{LineSegment, RoundBox, RoundedCorners};
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
+use crate::glyph_atlas::text_style_look::widget_text_points;
 use crate::node_editor::canvas_extras::{BackdropPlacement, SweepShape};
 use crate::node_editor::canvas_gesture::DraggedLink;
 use crate::node_editor::link_curve::{LinkLook, link_look};
@@ -13,7 +14,7 @@ use crate::node_editor::node_editor_colours::{
 use crate::node_editor::node_editor_snapshot::{DrawnNode, DrawnSocket, NodeEditorSnapshot, NodeShape, ZoneShape};
 use crate::node_editor::node_metrics::{FILL_PADDING_VIEW_UNITS, NodeMetrics};
 use crate::node_editor::node_painter::NodePainter;
-use crate::node_editor::node_row_widgets::{DETAILS_ZOOM_FLOOR, FONT_POINTS, RowFrame};
+use crate::node_editor::node_row_widgets::{DETAILS_ZOOM_FLOOR, RowFrame};
 use crate::node_editor::node_view::NodeView;
 use melyth_action_values::rigging::driver::node_socket::SocketShape;
 use melyth_action_values::sequencer::strip::effect::TextAlignment;
@@ -204,7 +205,7 @@ impl NodePainter<'_> {
 
         let label = PointRect::new(rect.x, rect.y, rect.width, metrics.row_height_points() * view.zoom);
 
-        self.push_text(&node.title, label, FONT_POINTS * view.zoom, TextAlignment::Center, node_text());
+        self.push_text(&node.title, label, widget_text_points() * view.zoom, TextAlignment::Center, node_text());
     }
 
     fn paint_diamond(&mut self, centre: RegionPoint, radius: f32, fill: Rgba) {
@@ -287,7 +288,7 @@ impl NodePainter<'_> {
         shows_preview_toggle: bool,
     ) {
         let metrics = self.metrics();
-        let size = FONT_POINTS * zoom;
+        let size = widget_text_points() * zoom;
         let chevron_side = metrics.header_icon_points() * zoom;
         let chevron_x = rect.x
             + metrics.chevron_inset_points() * zoom

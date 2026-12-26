@@ -1,4 +1,5 @@
 use crate::glyph_atlas::text_measure::TextMeasure;
+use crate::glyph_atlas::text_style_look::widget_text_points;
 use crate::hit_path::hit_list::{HitAction, HitList, HitTarget, WidgetId, WidgetKind};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_theme::drawn_values::DrawnNumber;
@@ -10,7 +11,6 @@ use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::popup::popup_colours::{SHADOW, TRANSPARENT, with_alpha};
 
-pub const TEXT_POINTS: f32 = 11.0;
 pub const UNIT_POINTS: f32 = 20.0;
 pub const ICON_POINTS: f32 = 16.0;
 pub const CHECKED_ICON: &str = "CHECKBOX_HLT";
@@ -134,6 +134,7 @@ impl<'atlas> PopupPainter<'atlas> {
             size_points,
             colour,
             clip: None,
+            style: self.atlas.worn_style(),
         }));
     }
 
@@ -156,6 +157,7 @@ impl<'atlas> PopupPainter<'atlas> {
             size_points,
             colour,
             clip: None,
+            style: self.atlas.worn_style(),
         };
 
         self.draw.push(DrawItem::StyledText(StyledTextRun { run, face, quarter_turns: 0 }));
@@ -167,31 +169,31 @@ impl<'atlas> PopupPainter<'atlas> {
             return x;
         }
 
-        let shown = self.atlas.fitted_text(text, TEXT_POINTS, room);
-        let width = self.measure(&shown, TEXT_POINTS);
-        let baseline = self.baseline_in(rect, TEXT_POINTS);
+        let shown = self.atlas.fitted_text(text, widget_text_points(), room);
+        let width = self.measure(&shown, widget_text_points());
+        let baseline = self.baseline_in(rect, widget_text_points());
 
-        self.text_at(x, baseline, &shown, TEXT_POINTS, colour);
+        self.text_at(x, baseline, &shown, widget_text_points(), colour);
 
         x + width
     }
 
     pub fn text_right_in(&mut self, rect: PointRect, right_x: f32, text: &str, colour: Rgba) -> f32 {
-        let width = self.measure(text, TEXT_POINTS);
+        let width = self.measure(text, widget_text_points());
         let left = right_x - width;
-        let baseline = self.baseline_in(rect, TEXT_POINTS);
+        let baseline = self.baseline_in(rect, widget_text_points());
 
-        self.text_at(left, baseline, text, TEXT_POINTS, colour);
+        self.text_at(left, baseline, text, widget_text_points(), colour);
 
         left
     }
 
     pub fn text_centred_in(&mut self, rect: PointRect, text: &str, colour: Rgba) {
-        let shown = self.atlas.fitted_text(text, TEXT_POINTS, rect.width);
-        let width = self.measure(&shown, TEXT_POINTS);
-        let baseline = self.baseline_in(rect, TEXT_POINTS);
+        let shown = self.atlas.fitted_text(text, widget_text_points(), rect.width);
+        let width = self.measure(&shown, widget_text_points());
+        let baseline = self.baseline_in(rect, widget_text_points());
 
-        self.text_at(rect.x + 0.5 * (rect.width - width), baseline, &shown, TEXT_POINTS, colour);
+        self.text_at(rect.x + 0.5 * (rect.width - width), baseline, &shown, widget_text_points(), colour);
     }
 
     pub fn icon(&mut self, rect: PointRect, icon: &str, tint: Rgba) {

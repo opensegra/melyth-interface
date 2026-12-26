@@ -1,14 +1,15 @@
 use melyth_action_values::document::reference::ReferenceId;
+use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface_draw::draw_list::PictureMask;
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
-use melyth_foundation::interface_draw_list::rgba::Rgba;
 
+use crate::glyph_atlas::text_style_look::widget_text_points;
 use crate::reference_editor::reference_colours::{
     ACCENT, CANVAS, GRID_LABEL, GRID_LABEL_BACK, GRID_MAJOR, GRID_MINOR, GRID_ORIGIN, LABEL_BACK, LASSO_ADD,
     LASSO_SUBTRACT, LOUPE_BACK, OTHER_OUTLINE, PLACED_JOINT_RING, SECONDARY_LABEL, SHADOW, SUGGESTED_WIDTH,
     TEXT_DIMMED, TEXT_STRONG, TRACE, TRANSPARENT, UNPLACED_JOINT, WHITE, joint_colour, with_alpha,
 };
-use crate::reference_editor::reference_painter::{PILL_TEXT_POINTS, ReferencePainter, TEXT_POINTS};
+use crate::reference_editor::reference_painter::{PILL_TEXT_POINTS, ReferencePainter};
 use crate::reference_editor::reference_snapshot::{
     CageHandleShown, GridShown, GuidesShown, JointShown, OutlineShown, PixelPoint, ReferenceEditorSnapshot,
     ReferenceShown,
@@ -112,7 +113,9 @@ impl CanvasLook<'_> {
         let middle = self.canvas.y + self.canvas.height / 2.0;
 
         for (line, (text, size, colour)) in
-            [(title, PILL_TEXT_POINTS, TEXT_STRONG), (detail, TEXT_POINTS, TEXT_DIMMED)].into_iter().enumerate()
+            [(title, PILL_TEXT_POINTS, TEXT_STRONG), (detail, widget_text_points(), TEXT_DIMMED)]
+                .into_iter()
+                .enumerate()
         {
             let measured = painter.measure(text, size).min(width);
             let left = self.canvas.x + (self.canvas.width - measured) / 2.0;
@@ -447,14 +450,14 @@ impl CanvasLook<'_> {
     }
 
     fn push_joint_label(&self, painter: &mut ReferencePainter<'_>, text: &str, at: RegionPoint) {
-        let width = painter.measure(text, TEXT_POINTS);
+        let width = painter.measure(text, widget_text_points());
         let rect = PointRect::new(at.x + 10.0, at.y - 8.5, width + 10.0, 17.0);
 
         painter.push_box(rect, 4.0, LABEL_BACK, TRANSPARENT);
         painter.push_text_in_box(
             PointRect::new(rect.x + 5.0, rect.y, width + 1.0, rect.height),
             text,
-            TEXT_POINTS,
+            widget_text_points(),
             WHITE,
         );
     }

@@ -1,9 +1,9 @@
+use melyth_interface::animation_editors::animation_popover_kind::AnimationPopover;
+use melyth_interface::animation_editors::editor_colours::outside_scene_strip_colour;
+use melyth_interface::popup::hosted_key::HostedPopoverOpening;
 use std::time::{Duration, Instant};
 
-use melyth_interface_draw::frame_ruler::frame_steps::{major_step_frames, minor_step_frames};
-use melyth_interface_draw::draw_list::DrawItem;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_interface_draw::point_rect::RegionPoint;
 use melyth_interface::animation_editors::animation_snapshot::FrameRange;
 use melyth_interface::glyph_atlas::GlyphAtlas;
 use melyth_interface::hit_path::hit_list::HitAction;
@@ -15,13 +15,16 @@ use melyth_interface::layout::region_view::RegionView;
 use melyth_interface::timeline::timeline_operators::TimelinePopup;
 use melyth_interface::timeline::timeline_operators::{
     AUTO_KEYING_POPOVER, EDITOR_TYPE_MENU, FRAME_CURRENT_PATH, JUMP_TO_END, JUMP_TO_NEXT_KEY, JUMP_TO_PREVIOUS_KEY,
-    JUMP_TO_START, KEY_ICON, MARKER_MENU, OVERLAYS_ARRIVES, OVERLAYS_POPOVER, PAUSE_ICON, PLAY, PLAY_ICON,
-    PLAY_REVERSE, PLAYBACK_POPOVER, PLAYHEAD_SNAPPING_POPOVER, SELECTED_KEY_ICON, SNAP_PLAYHEAD_OFF_ICON,
-    SNAP_PLAYHEAD_ON_ICON, TIME_JUMP_BACKWARD, TIME_JUMP_FORWARD, TIME_JUMP_POPOVER, TIMELINE_ICONS,
-    TOGGLE_AUTO_KEYING, TOGGLE_OVERLAYS, TOGGLE_SNAP_PLAYHEAD, TimelineOperation, USE_PREVIEW_RANGE_PATH, VIEW_MENU,
+    JUMP_TO_START, KEY_ICON, MARKER_MENU, OVERLAYS_POPOVER, PAUSE_ICON, PLAY, PLAY_ICON, PLAY_REVERSE,
+    PLAYBACK_POPOVER, PLAYHEAD_SNAPPING_POPOVER, SELECTED_KEY_ICON, SNAP_PLAYHEAD_OFF_ICON, SNAP_PLAYHEAD_ON_ICON,
+    TIME_JUMP_BACKWARD, TIME_JUMP_FORWARD, TIME_JUMP_POPOVER, TIMELINE_ICONS, TOGGLE_AUTO_KEYING, TOGGLE_OVERLAYS,
+    TOGGLE_SNAP_PLAYHEAD, TimelineOperation, USE_PREVIEW_RANGE_PATH, VIEW_MENU,
 };
 use melyth_interface::timeline::timeline_region::TimelineRegion;
 use melyth_interface::timeline::timeline_snapshot::{MarkedKey, TimelineSnapshot};
+use melyth_interface_draw::draw_list::DrawItem;
+use melyth_interface_draw::frame_ruler::frame_steps::{major_step_frames, minor_step_frames};
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 const SYSTEM_FONT_PATH: &str = "/System/Library/Fonts/SFNS.ttf";
 const REGION_VIEW: RegionView = RegionView { width_points: 1200.0, height_points: 160.0, scroll_y_points: 0.0 };
@@ -307,26 +310,57 @@ fn play_in_reverse_runs_the_reverse_operator_not_play() {
 }
 
 #[test]
-fn the_overlay_controls_are_disabled_with_their_arrival() -> TestOutcome {
+fn the_overlay_controls_toggle_overlays_and_open_the_dope_sheet_popover() -> TestOutcome {
     let mut atlas = load_system_atlas()?;
     let mut region = region_with(keyed_snapshot(), &mut atlas);
+    let toggle = centre_of(&mut region, &mut atlas, TOGGLE_OVERLAYS).ok_or("no overlay toggle")?;
+    let opener = centre_of(&mut region, &mut atlas, OVERLAYS_POPOVER).ok_or("no overlay popover")?;
+    let toggled = click(&mut region, &mut atlas, toggle);
+    let opened = click(&mut region, &mut atlas, opener);
 
-    for control_id in [TOGGLE_OVERLAYS, OVERLAYS_POPOVER] {
-        let laid = region.laid_out(&REGION_VIEW, &mut atlas);
-        let target = laid
-            .hits
-            .targets
-            .iter()
-            .find(|target| target.control_id == control_id)
-            .ok_or(format!("missing {control_id}"))?;
-        let enabled = target.enabled;
-        let tooltip = target.tooltip.clone().unwrap_or_default();
-        let at = centre_of(&mut region, &mut atlas, control_id).ok_or("control not laid out")?;
+    assert!(toggled.contains(&RegionCommand::RunOperator {
+        operation: PressedOperation::Timeline(TimelineOperation::ToggleOverlays)
+    }));
+    assert!(opened.iter().any(|command| matches!(
+        command,
+        RegionCommand::OpenHostedPopover {
+            popover: HostedPopoverOpening::Animation { popover: AnimationPopover::DopeSheetOverlays, .. },
+            ..
+        }
+    )));
 
-        assert!(!enabled, "{control_id} is enabled");
-        assert!(tooltip.ends_with(&format!("arrives with {OVERLAYS_ARRIVES}")), "{control_id}: {tooltip}");
-        assert!(click(&mut region, &mut atlas, at).is_empty(), "{control_id} answered a click");
-    }
+    Ok(())
+}
+
+fn scene_strip_shades(snapshot: TimelineSnapshot, atlas: &mut GlyphAtlas) -> Vec<PointRect> {
+    let shade = outside_scene_strip_colour();
+    let mut region = region_with(snapshot, atlas);
+
+    region
+        .laid_out(&REGION_VIEW, atlas)
+        .draw
+        .items
+        .iter()
+        .filter_map(|draw_item| match draw_item {
+            DrawItem::RoundBox(shaded) if shaded.fill_top == shade => Some(shaded.rect),
+            _ => None,
+        })
+        .collect()
+}
+
+#[test]
+fn frames_outside_the_followed_scene_strip_are_shaded_while_the_overlay_is_on() -> TestOutcome {
+    let mut atlas = load_system_atlas()?;
+    let followed = TimelineSnapshot { scene_strip_range: Some([20.0, 60.0]), ..keyed_snapshot() };
+    let shades = scene_strip_shades(followed.clone(), &mut atlas);
+    let hidden = TimelineSnapshot { shows_scene_strip_range: false, ..followed.clone() };
+    let without_overlays = TimelineSnapshot { shows_overlays: false, ..followed };
+
+    assert_eq!(shades.len(), 2, "{shades:?}");
+    assert!(shades[0].max_x() < shades[1].x, "the strip's own frames stay clear");
+    assert!(scene_strip_shades(hidden, &mut atlas).is_empty());
+    assert!(scene_strip_shades(without_overlays, &mut atlas).is_empty());
+    assert!(scene_strip_shades(keyed_snapshot(), &mut atlas).is_empty(), "no strip is followed");
 
     Ok(())
 }

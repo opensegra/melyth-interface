@@ -1,7 +1,8 @@
+use crate::glyph_atlas::text_style_look::text_style_points;
 use crate::hit_path::hit_list::{HitAction, WidgetKind};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_theme::drawn_values::DrawnColour;
-use melyth_interface_draw::draw_list::RoundedCorners;
+use melyth_interface_draw::draw_list::{RoundedCorners, TextStyle};
 use melyth_interface_draw::layout_tree::PropertyControl;
 use melyth_interface_draw::point_rect::PointRect;
 
@@ -271,7 +272,27 @@ impl LayoutPass<'_> {
             header_rect.height + 2.0 * metrics.pixel,
         );
 
-        self.push_text(&panel.title, title_rect, TextAlignment::Left, title_colour);
+        if is_sub_panel {
+            self.push_text(&panel.title, title_rect, TextAlignment::Left, title_colour);
+        } else {
+            self.push_panel_title(&panel.title, title_rect, title_colour);
+        }
+    }
+
+    fn push_panel_title(&mut self, title: &str, title_rect: PointRect, colour: Rgba) {
+        let title_points = text_style_points(TextStyle::PanelTitle);
+        let line = self.atlas.line_metrics(title_points);
+        let kept_style = self.atlas.wear_style(TextStyle::PanelTitle);
+        let kept_points = std::mem::replace(&mut self.metrics.text_size, title_points);
+        let kept_ascent = std::mem::replace(&mut self.text_ascent_points, line.ascent_points);
+        let kept_descent = std::mem::replace(&mut self.text_descent_points, line.descent_points);
+
+        self.push_text(title, title_rect, TextAlignment::Left, colour);
+
+        self.atlas.wear_style(kept_style);
+        self.metrics.text_size = kept_points;
+        self.text_ascent_points = kept_ascent;
+        self.text_descent_points = kept_descent;
     }
 
     fn place_reorder_grip(&mut self, panel: &PanelLayout, header_rect: PointRect, reach: PointRect, colour: Rgba) {

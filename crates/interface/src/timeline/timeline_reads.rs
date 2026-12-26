@@ -10,7 +10,7 @@ impl TimelineRegion {
             RegionType::Header => joined_reads(&[&FRAME_READS, &[TOOL_SETTINGS, ACTIVE_OBJECT, SCENE_SELECTION]]),
             _ => reads_of_fields(
                 &[&ANIMATION_FIELDS[..], &SELECTION_FIELDS[..]].concat(),
-                &joined_reads(&[&FRAME_READS, &[ACTIVE_OBJECT, SCENE_SELECTION, TOOL_SETTINGS]]),
+                &joined_reads(&[&FRAME_READS, &[ACTIVE_OBJECT, SCENE_SELECTION, TOOL_SETTINGS, ACTIVE_WORKSPACE]]),
             ),
         }
     }

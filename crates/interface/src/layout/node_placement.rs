@@ -542,6 +542,7 @@ impl LayoutPass<'_> {
             size_points: self.metrics.text_size,
             colour,
             clip: Some(rect),
+            style: self.atlas.worn_style(),
         };
 
         self.draw.push(DrawItem::StyledText(StyledTextRun { run, face: TextFace::Interface, quarter_turns }));

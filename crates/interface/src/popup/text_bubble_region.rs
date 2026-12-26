@@ -1,11 +1,12 @@
 use crate::glyph_atlas::text_measure::TextMeasure;
-use melyth_interface_draw::point_rect::PointRect;
+use crate::glyph_atlas::text_style_look::widget_text_points;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_interface_draw::point_rect::PointRect;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
 use crate::popup::popup_colours::{bubble_inner, bubble_outline, menu_text, menu_text_dimmed, rgba_from_hex};
-use crate::popup::popup_painter::{ICON_POINTS, LaidOutPopup, PopupPainter, TEXT_POINTS};
+use crate::popup::popup_painter::{ICON_POINTS, LaidOutPopup, PopupPainter};
 
 const PADDING_X_POINTS: f32 = 8.0;
 const PADDING_Y_POINTS: f32 = 6.0;
@@ -42,7 +43,7 @@ fn wrapped_lines(atlas: &mut TextMeasure, text: &str, room_points: f32) -> Vec<S
     for word in text.split_whitespace() {
         let candidate = if current.is_empty() { word.to_owned() } else { format!("{current} {word}") };
 
-        if !current.is_empty() && atlas.measure_width_points(&candidate, TEXT_POINTS) > room_points {
+        if !current.is_empty() && atlas.measure_width_points(&candidate, widget_text_points()) > room_points {
             lines.push(std::mem::replace(&mut current, word.to_owned()));
         } else {
             current = candidate;
@@ -62,8 +63,10 @@ impl TextBubbleRegion {
         let room =
             spec.max_width_points.map_or(UNBOUNDED_WIDTH_POINTS, |width| width - 2.0 * PADDING_X_POINTS - icon_room);
         let shown_lines: Vec<String> = spec.lines.iter().flat_map(|line| wrapped_lines(atlas, line, room)).collect();
-        let widest =
-            shown_lines.iter().map(|line| atlas.measure_width_points(line, TEXT_POINTS)).fold(0.0_f32, f32::max);
+        let widest = shown_lines
+            .iter()
+            .map(|line| atlas.measure_width_points(line, widget_text_points()))
+            .fold(0.0_f32, f32::max);
         let width_points = (widest + icon_room + 2.0 * PADDING_X_POINTS).ceil();
 
         Self { spec, shown_lines, width_points, laid_out: None }

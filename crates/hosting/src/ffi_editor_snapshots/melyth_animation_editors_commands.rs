@@ -38,7 +38,6 @@ use melyth_action_values::animation_core_values::animation_channels::AnimationCh
 use melyth_action_values::rigging::animation_area::animation_area_settings::AnimationAreaSettings;
 use melyth_action_values::rigging::animation_area::animation_editor::AnimationEditor;
 use melyth_engine_session::animation_area_engine_requests::{AnimationAreaEngineReply, AnimationAreaEngineRequest};
-use melyth_engine_session::snapshot_reads::SnapshotReads;
 
 use melyth_action_values::rigging::animation_area::animation_area_settings::{cursor_value_key, shows_cursor_key};
 
@@ -129,6 +128,7 @@ fn change_area_setting(
         AreaSetting::Normalize => settings.normalize = flag_of(shown)?,
         AreaSetting::AutoNormalize => settings.auto_normalize = flag_of(shown)?,
         AreaSetting::ShowsOverlays => settings.shows_overlays = flag_of(shown)?,
+        AreaSetting::ShowsSceneStripRange => settings.shows_scene_strip_range = flag_of(shown)?,
         AreaSetting::Mode => settings.mode = named_of(text_of(shown)?)?,
         AreaSetting::Pivot => settings.pivot = named_of(text_of(shown)?)?,
     }

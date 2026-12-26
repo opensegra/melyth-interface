@@ -10,7 +10,9 @@ use crate::tree::section_cuts::SectionCuts;
 use crate::window_bars::bar_cells::{BarCell, bar_cell_layout};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_draw_list::widget_colours::InterfaceTheme;
-use melyth_interface_draw::draw_list::{DrawItem, DrawList, IconMark, LineSegment, RoundBox, RoundedCorners, TextRun};
+use melyth_interface_draw::draw_list::{
+    DrawItem, DrawList, IconMark, LineSegment, RoundBox, RoundedCorners, TextRun, TextStyle,
+};
 use melyth_interface_draw::frame_ruler::ruler_labels::widest_label_points;
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
@@ -180,14 +182,28 @@ impl<'frame> MediaPainter<'frame> {
     pub fn push_text_at(&mut self, text: String, baseline_origin: RegionPoint, colour: Rgba) {
         let size_points = self.text_size();
 
-        self.draw.push(DrawItem::Text(TextRun { baseline_origin, text, size_points, colour, clip: None }));
+        self.draw.push(DrawItem::Text(TextRun {
+            baseline_origin,
+            text,
+            size_points,
+            colour,
+            clip: None,
+            style: TextStyle::Plain,
+        }));
     }
 
     pub fn push_clipped_text(&mut self, text: String, rect: PointRect, colour: Rgba) {
         let size_points = self.text_size();
         let baseline_origin = RegionPoint { x: rect.x, y: self.baseline_in(rect) };
 
-        self.draw.push(DrawItem::Text(TextRun { baseline_origin, text, size_points, colour, clip: Some(rect) }));
+        self.draw.push(DrawItem::Text(TextRun {
+            baseline_origin,
+            text,
+            size_points,
+            colour,
+            clip: Some(rect),
+            style: TextStyle::Plain,
+        }));
     }
 
     pub fn push_text(&mut self, text: &str, rect: PointRect, alignment: TextAlignment, colour: Rgba) {

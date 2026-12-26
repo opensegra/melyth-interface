@@ -7,7 +7,7 @@ use crate::layout::widget_identity::widget_id_of;
 use crate::panels::panel_row::PanelRow;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_draw_list::widget_colours::InterfaceTheme;
-use melyth_interface_draw::draw_list::{DrawItem, DrawList, IconMark, RoundBox, RoundedCorners, TextRun};
+use melyth_interface_draw::draw_list::{DrawItem, DrawList, IconMark, RoundBox, RoundedCorners, TextRun, TextStyle};
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::viewport_chrome::chrome_colours::TRANSPARENT;
@@ -83,6 +83,7 @@ impl<'pass> ChromeCanvas<'pass> {
             size_points: self.theme.text_size_points,
             colour,
             clip: None,
+            style: TextStyle::Plain,
         }));
     }
 

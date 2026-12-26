@@ -1,4 +1,5 @@
 use crate::glyph_atlas::text_measure::TextMeasure;
+use crate::glyph_atlas::text_style_look::widget_text_points;
 use crate::hit_path::hit_list::WidgetKind;
 use crate::hit_path::region_event::{KeyModifiers, LogicalPointerButton, RegionEvent};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
@@ -17,8 +18,7 @@ use crate::popup::popup_colours::{
 use crate::popup::popup_event::{DOWN_KEY, LEFT_KEY, PopupEvent, RETURN_KEY, RIGHT_KEY, SPACE_KEY, UP_KEY};
 use crate::popup::popup_geometry::PopupPlacement;
 use crate::popup::popup_painter::{
-    CHECKED_ICON, CHOSEN_ICON, ICON_POINTS, LaidOutPopup, PopupPainter, TEXT_POINTS, UNCHECKED_ICON, UNCHOSEN_ICON,
-    UNIT_POINTS,
+    CHECKED_ICON, CHOSEN_ICON, ICON_POINTS, LaidOutPopup, PopupPainter, UNCHECKED_ICON, UNCHOSEN_ICON, UNIT_POINTS,
 };
 use crate::popup::popup_reply::{ChildPopupRequest, PickedValue, RegionPopupReply};
 use crate::popup::popup_spec::PopupContent;
@@ -696,7 +696,7 @@ pub fn drawn_row_text(row: &MenuRow) -> String {
 }
 
 pub fn row_text_width_points(row: &MenuRow, atlas: &mut TextMeasure) -> f32 {
-    atlas.measure_width_points(&drawn_row_text(row), TEXT_POINTS)
+    atlas.measure_width_points(&drawn_row_text(row), widget_text_points())
 }
 
 struct RowLook {
@@ -784,9 +784,9 @@ fn paint_accelerator(
     let Some(offset) = offset else { return };
     let Some((start, letter)) = row.label.char_indices().nth(offset) else { return };
 
-    let before = painter.measure(&row.label[..start], TEXT_POINTS);
-    let width = painter.measure(&letter.to_string(), TEXT_POINTS);
-    let underline_y = painter.baseline_in(rect, TEXT_POINTS) + UNDERLINE_DROP_POINTS;
+    let before = painter.measure(&row.label[..start], widget_text_points());
+    let width = painter.measure(&letter.to_string(), widget_text_points());
+    let underline_y = painter.baseline_in(rect, widget_text_points()) + UNDERLINE_DROP_POINTS;
 
     painter.line(
         RegionPoint { x: label_x + before, y: underline_y },

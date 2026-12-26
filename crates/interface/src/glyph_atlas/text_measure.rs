@@ -2,7 +2,7 @@ use std::collections::HashMap;
 use std::sync::Arc;
 
 use crate::glyph_raster::fixed_arithmetic::{pixel_ceil, pixel_round};
-use melyth_interface_draw::draw_list::TextFace;
+use melyth_interface_draw::draw_list::{TextFace, TextStyle};
 
 use crate::glyph_atlas::cached_glyph::{CachedGlyph, GlyphKey};
 use crate::glyph_atlas::face_font::FaceFont;
@@ -12,6 +12,7 @@ use crate::glyph_atlas::glyph_source::GlyphSource;
 use crate::glyph_atlas::kerning_key::KerningKey;
 use crate::glyph_atlas::line_metrics::LineMetrics;
 use crate::glyph_atlas::printable_characters::drawn_character;
+use crate::glyph_atlas::text_style_look::text_style_weight;
 
 const ELLIPSIS: char = '\u{2026}';
 const FIRST_PREPARED_CHARACTER: u8 = b' ';
@@ -23,6 +24,7 @@ pub struct TextMeasure {
     pub(crate) monospace_face: Option<Arc<FaceFont>>,
     pub(crate) emoji_face: Arc<FaceFont>,
     pub(crate) pixels_per_point: f32,
+    pub(crate) worn_style: TextStyle,
     pub(crate) glyphs: HashMap<GlyphKey, CachedGlyph, GlyphKeyHashBuilder>,
     pub(crate) kerning: HashMap<KerningKey, i64, GlyphKeyHashBuilder>,
 }
@@ -34,6 +36,7 @@ impl TextMeasure {
             monospace_face: self.monospace_face.clone(),
             emoji_face: Arc::clone(&self.emoji_face),
             pixels_per_point: self.pixels_per_point,
+            worn_style: self.worn_style,
             glyphs: self.glyphs.iter().map(|(key, glyph)| (*key, glyph.unplaced())).collect(),
             kerning: self.kerning.clone(),
         }
@@ -63,6 +66,14 @@ impl TextMeasure {
 
     pub fn prepared_glyph_count(&self) -> usize {
         self.glyphs.len()
+    }
+
+    pub fn worn_style(&self) -> TextStyle {
+        self.worn_style
+    }
+
+    pub fn wear_style(&mut self, style: TextStyle) -> TextStyle {
+        std::mem::replace(&mut self.worn_style, style)
     }
 
     pub fn pixels_per_point(&self) -> f32 {
@@ -140,7 +151,11 @@ impl TextMeasure {
     }
 
     pub(crate) fn glyph_size(&self, size_points: f32) -> Option<GlyphSize> {
-        GlyphSize::from_pixels(size_points * self.pixels_per_point)
+        self.styled_glyph_size(self.worn_style, size_points)
+    }
+
+    pub(crate) fn styled_glyph_size(&self, style: TextStyle, size_points: f32) -> Option<GlyphSize> {
+        GlyphSize::from_pixels(size_points * self.pixels_per_point, text_style_weight(style))
     }
 
     pub(crate) fn face_font(&self, face: TextFace) -> &FaceFont {

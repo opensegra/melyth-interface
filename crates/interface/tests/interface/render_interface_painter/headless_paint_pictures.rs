@@ -10,7 +10,7 @@ use melyth_interface::render_interface_painter::picture_textures::{PicturePixels
 use melyth_interface::render_interface_painter::pixel_clip::PixelClip;
 use melyth_interface_draw::draw_list::{
     DrawItem, DrawList, FilledPolygon, IconMark, MaskedPictureMark, PictureId, PictureMark, PictureMask, RoundBox,
-    RoundedCorners, StyledTextRun, TextFace, TextRun,
+    RoundedCorners, StyledTextRun, TextFace, TextRun, TextStyle,
 };
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
@@ -97,7 +97,14 @@ fn solid_rgba(width: u32, height: u32, texel: [u8; 4]) -> Vec<u8> {
 }
 
 fn label_run(origin: RegionPoint, text: &str) -> TextRun {
-    TextRun { baseline_origin: origin, text: text.to_owned(), size_points: 13.0, colour: Rgba::grey(1.0), clip: None }
+    TextRun {
+        baseline_origin: origin,
+        text: text.to_owned(),
+        size_points: 13.0,
+        colour: Rgba::grey(1.0),
+        clip: None,
+        style: TextStyle::Plain,
+    }
 }
 
 #[test]

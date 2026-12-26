@@ -1,10 +1,10 @@
 use std::time::Instant;
 
-use melyth_interface_draw::draw_list::{DrawItem, DrawList, LineSegment, RoundBox, RoundedCorners, TextRun};
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface::glyph_atlas::GlyphAtlas;
 use melyth_interface::render_interface_painter::interface_painter::{InterfacePainter, InterfaceSurfaceTarget};
+use melyth_interface_draw::draw_list::{DrawItem, DrawList, LineSegment, RoundBox, RoundedCorners, TextRun, TextStyle};
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 const TARGET_WIDTH: u32 = 256;
 const TARGET_HEIGHT: u32 = 128;
@@ -52,6 +52,7 @@ fn sample_list() -> DrawList {
         size_points: 20.0,
         colour: Rgba::new(1.0, 1.0, 1.0, 1.0),
         clip: None,
+        style: TextStyle::Plain,
     }));
 
     list
@@ -170,6 +171,7 @@ fn a_properties_sized_list_encodes_quickly_after_the_first_frame() {
             size_points: 11.0,
             colour: Rgba::grey(0.9),
             clip: Some(PointRect::new(4.0, top_points, 120.0, 5.0)),
+            style: TextStyle::Plain,
         }));
         list.push(DrawItem::ClipPop);
     }

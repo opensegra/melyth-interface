@@ -5,7 +5,9 @@ use crate::layout::laid_out_region::LaidOutRegion;
 use crate::layout::region_view::RegionView;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_interface_draw::draw_list::{DrawItem, DrawList, PictureId, PictureMark, RoundBox, RoundedCorners, TextRun};
+use melyth_interface_draw::draw_list::{
+    DrawItem, DrawList, PictureId, PictureMark, RoundBox, RoundedCorners, TextRun, TextStyle,
+};
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::app_windows::app_window_reply::CLOSE_WINDOW_OPERATOR;
@@ -193,6 +195,7 @@ fn lay_out_player(snapshot: &AppWindowSnapshot, view: &RegionView, atlas: &mut T
             size_points: TEXT_SIZE_POINTS,
             colour: MISSING_COLOUR,
             clip: None,
+            style: TextStyle::Plain,
         }));
     }
 

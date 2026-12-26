@@ -1,3 +1,4 @@
+use crate::animation_editors::animation_popover_kind::AnimationPopover;
 use crate::glyph_atlas::text_measure::TextMeasure;
 use crate::hit_path::region_event::{KeyModifiers, LogicalPointerButton, RegionCommand, RegionEvent, RegionReply};
 use crate::interface_widgets::hit_lookup::find_target_with_control;
@@ -9,6 +10,7 @@ use crate::layout::kept_header::KeptHeader;
 use crate::layout::laid_out_region::LaidOutRegion;
 use crate::layout::region_frame::RegionType;
 use crate::layout::region_view::RegionView;
+use crate::popup::hosted_key::HostedPopoverOpening;
 use crate::popup::popup_identity::PopupIdentity;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface_draw::point_rect::RegionPoint;
@@ -321,6 +323,20 @@ impl TimelineRegion {
         let hits = &self.laid_out.hits;
 
         for command in &mut reply.commands {
+            if let RegionCommand::RunOperator { operation: PressedOperation::Timeline(TimelineOperation::Overlays) } =
+                command
+                && let Some(target) = find_target_with_control(hits, TimelineOperation::Overlays.operator_id())
+            {
+                let opening = HostedPopoverOpening::Animation {
+                    popover: AnimationPopover::DopeSheetOverlays,
+                    search_focused: false,
+                };
+
+                *command = RegionCommand::OpenHostedPopover { popover: opening, below: target.rect };
+
+                continue;
+            }
+
             let RegionCommand::RunOperator { operation: PressedOperation::Timeline(TimelineOperation::Popup(popup)) } =
                 command
             else {

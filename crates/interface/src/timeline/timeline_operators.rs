@@ -34,8 +34,6 @@ pub const KEYS_FROM_SELECTED_ONLY_PATH: &str = "scene.show_keys_from_selected_on
 pub const FRAME_CURRENT_PATH: &str = "scene.frame_current";
 pub const USE_PREVIEW_RANGE_PATH: &str = "scene.use_preview_range";
 
-pub const OVERLAYS_ARRIVES: &str = "#159";
-
 pub const TIMELINE_EDITOR_ICON: &str = "TIME";
 pub const AUTO_KEYING_OFF_ICON: &str = "RECORD_OFF";
 pub const AUTO_KEYING_ON_ICON: &str = "RECORD_ON";
