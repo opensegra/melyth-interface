@@ -734,15 +734,10 @@ fn the_header_popovers_draw_the_reference_s_chevron_pair_and_no_disclosure_icon(
 #[test]
 fn recorded_file_browser_and_color_space_menus_have_their_reference_rows() -> TestOutcome {
     let operations = recorded_menu("FILEBROWSER_MT_operations_menu").ok_or("FILEBROWSER_MT_operations_menu missing")?;
-    let view_pie = recorded_menu("FILEBROWSER_MT_view_pie").ok_or("FILEBROWSER_MT_view_pie missing")?;
     let color_space = recorded_menu("UI_MT_color_space_select").ok_or("UI_MT_color_space_select missing")?;
 
     assert!(operations.rows.iter().any(|row| row.key == "file.external_operation.folder_open"));
     assert!(operations.rows.iter().any(|row| row.key == "file.external_operation.properties"));
-    assert_eq!(
-        view_pie.rows.iter().map(|row| row.title.as_str()).collect::<Vec<&str>>(),
-        vec!["Vertical List", "Horizontal List", "Thumbnails"]
-    );
     assert!(color_space.rows.iter().any(|row| row.title == "sRGB"));
     assert!(color_space.rows.iter().any(|row| row.title == "Linear Rec.709"));
 

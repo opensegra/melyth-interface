@@ -1,8 +1,6 @@
 use melyth_action_values::operator_connection::OperatorId;
 use std::time::Instant;
 
-use melyth_interface_draw::draw_list::DrawItem;
-use melyth_screen_values::screen_geometry::pie_menu::PieDirection;
 use melyth_interface::glyph_atlas::GlyphAtlas;
 use melyth_interface::hit_path::region_event::LogicalPointerButton;
 use melyth_interface::popup::pie_menu_spec::{PieAccelerator, PieEntry, PieMenuSpec};
@@ -12,6 +10,8 @@ use melyth_interface::popup::popup_region::PopupRegion;
 use melyth_interface::popup::popup_reply::{PickedValue, PopupChoice};
 use melyth_interface::popup::popup_spec::PopupContent;
 use melyth_interface::popup::popup_stack::PopupStack;
+use melyth_interface_draw::draw_list::DrawItem;
+use melyth_screen_values::screen_geometry::pie_menu::PieDirection;
 
 use crate::support::{TestOutcome, at, key, load_system_atlas, moved, open_in, pressed, pressed_with, spec_of};
 
@@ -193,25 +193,59 @@ fn digits_accelerators_escape_and_right_click() -> TestOutcome {
 }
 
 #[test]
-fn releasing_the_opening_key_after_the_tap_time_runs_the_pointed_item() -> TestOutcome {
+fn releasing_the_opening_key_after_a_drag_runs_the_pointed_item_however_early() -> TestOutcome {
     let mut atlas = load_system_atlas()?;
     let mut stack = PopupStack::new();
 
     open_pie(&mut stack, 700.0, 450.0)?;
     stack.respond(&moved(800.0, 450.0), 0.05, &mut atlas);
 
-    let early = stack.respond(&PopupEvent::KeyReleased { key: "z".to_owned() }, 0.1, &mut atlas);
-    let late = stack.respond(&PopupEvent::KeyReleased { key: "Z".to_owned() }, 0.3, &mut atlas);
+    let released = stack.respond(&PopupEvent::KeyReleased { key: "Z".to_owned() }, 0.1, &mut atlas);
 
-    assert!(early.choices.is_empty() && early.closed.is_empty());
-    assert_eq!(late.choices.first().map(|choice| &choice.picked), Some(&PickedValue::Pressed));
-    assert_eq!(picked_keys(&late.choices), vec!["shading.rendered"]);
+    assert_eq!(released.choices.first().map(|choice| &choice.picked), Some(&PickedValue::Pressed));
+    assert_eq!(picked_keys(&released.choices), vec!["shading.rendered"]);
 
     Ok(())
 }
 
 #[test]
-fn moving_past_the_confirm_distance_runs_the_item() -> TestOutcome {
+fn a_quick_tap_keeps_the_pie_open_for_a_click() -> TestOutcome {
+    let mut atlas = load_system_atlas()?;
+    let mut stack = PopupStack::new();
+    let release = PopupEvent::KeyReleased { key: "z".to_owned() };
+
+    open_pie(&mut stack, 700.0, 450.0)?;
+
+    let repeated = stack.respond(&key("z"), 0.05, &mut atlas);
+    let tapped = stack.respond(&release, 0.1, &mut atlas);
+
+    stack.respond(&moved(800.0, 450.0), 0.5, &mut atlas);
+
+    let later = stack.respond(&release, 0.6, &mut atlas);
+    let clicked = stack.respond(&pressed(800.0, 450.0), 0.7, &mut atlas);
+
+    assert!(repeated.closed.is_empty() && tapped.closed.is_empty() && later.closed.is_empty());
+    assert_eq!(picked_keys(&clicked.choices), vec!["shading.rendered"]);
+
+    Ok(())
+}
+
+#[test]
+fn a_held_key_released_over_nothing_closes_the_pie() -> TestOutcome {
+    let mut atlas = load_system_atlas()?;
+    let mut stack = PopupStack::new();
+
+    open_pie(&mut stack, 700.0, 450.0)?;
+
+    let released = stack.respond(&PopupEvent::KeyReleased { key: "z".to_owned() }, 0.4, &mut atlas);
+
+    assert!(released.choices.is_empty() && !released.closed.is_empty() && stack.is_empty());
+
+    Ok(())
+}
+
+#[test]
+fn resting_past_the_confirm_distance_runs_the_item() -> TestOutcome {
     let mut atlas = load_system_atlas()?;
     let mut stack = PopupStack::new();
     let mut pie = shading_pie();
@@ -224,9 +258,11 @@ fn moving_past_the_confirm_distance_runs_the_item() -> TestOutcome {
 
     let near = stack.respond(&moved(700.0, 420.0), 0.5, &mut atlas);
     let far = stack.respond(&moved(700.0, 390.0), 0.5, &mut atlas);
+    let moving = stack.respond(&moved(700.0, 380.0), 0.51, &mut atlas);
+    let rested = stack.respond(&PopupEvent::FrameTick, 0.54, &mut atlas);
 
-    assert!(near.choices.is_empty());
-    assert_eq!(picked_keys(&far.choices), vec!["shading.solid"]);
+    assert!(near.choices.is_empty() && far.choices.is_empty() && moving.choices.is_empty());
+    assert_eq!(picked_keys(&rested.choices), vec!["shading.solid"]);
 
     Ok(())
 }

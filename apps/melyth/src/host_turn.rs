@@ -17,7 +17,7 @@ use crate::host_interaction_timings::{HostInteractionTimings, interaction_kind_o
 use crate::host_menu_choices::picked_operators;
 use crate::host_panel_window::HostPanelWindow;
 use crate::host_quit_requests::{ask_before_quitting, quit_was_asked};
-use crate::host_region_events::region_events_at;
+use crate::host_region_events::{key_of, region_events_at};
 use crate::host_viewport::{modifier_flags_of, viewport_reach};
 use crate::host_viewport_layers::ViewportLayers;
 use crate::host_window::HostWindow;
@@ -37,6 +37,7 @@ pub struct HostTurn {
     pixels_per_point: f32,
     traces: bool,
     held: ModifierFlags,
+    held_keys: std::collections::BTreeMap<u16, String>,
     shown_workspace: Option<String>,
     shown_cursor: (CursorShape, bool),
     painted: u64,
@@ -76,6 +77,7 @@ impl HostTurn {
             pixels_per_point,
             traces,
             held: ModifierFlags::NONE,
+            held_keys: std::collections::BTreeMap::new(),
             shown_workspace,
             shown_cursor: (CursorShape::Arrow, false),
             painted: 0,
@@ -212,6 +214,9 @@ impl HostTurn {
     }
 
     pub fn took(&mut self, event: &NSEvent, main: MainThreadMarker, regions: Vec<RegionEvent>) {
+        if self.released_held_key(event) {
+            return;
+        }
         if self.panel_took(event, main) || self.child_windows.took(&mut self.session, event, main) {
             return;
         }
@@ -258,6 +263,26 @@ impl HostTurn {
             }
 
             self.timings.worked(worked.elapsed());
+        }
+    }
+
+    fn released_held_key(&mut self, event: &NSEvent) -> bool {
+        match event.r#type() {
+            NSEventType::KeyDown => {
+                if let Some(key) = key_of(event) {
+                    self.held_keys.insert(event.keyCode(), key);
+                }
+
+                false
+            }
+            NSEventType::KeyUp => {
+                if let Some(key) = self.held_keys.remove(&event.keyCode()) {
+                    self.session.released_key(&key);
+                }
+
+                true
+            }
+            _ => false,
         }
     }
 

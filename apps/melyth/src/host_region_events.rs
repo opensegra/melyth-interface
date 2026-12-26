@@ -1,9 +1,15 @@
-use melyth_interface_draw::point_rect::RegionPoint;
 use melyth_interface::hit_path::region_event::RegionEvent;
+use melyth_interface_draw::point_rect::RegionPoint;
 use objc2_app_kit::{NSEvent, NSEventType};
 
 use crate::host_events::{ScrollDirection, moved, pressed, released, scrolled};
-use crate::host_keys::{key_events, media_key_events};
+use crate::host_keys::{key_events, key_name, media_key_events};
+
+pub fn key_of(event: &NSEvent) -> Option<String> {
+    let unmodified = event.charactersIgnoringModifiers().unwrap_or_default().to_string();
+
+    key_name(event.keyCode(), &unmodified)
+}
 
 pub fn region_events_at(event: &NSEvent, point: Option<RegionPoint>) -> Vec<RegionEvent> {
     let flags = event.modifierFlags().bits();

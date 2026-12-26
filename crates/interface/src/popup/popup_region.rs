@@ -209,7 +209,7 @@ impl PopupRegion {
 
     pub fn is_animating(&self) -> bool {
         match self {
-            Self::PieMenu(region) => region.is_unfolding(),
+            Self::PieMenu(region) => region.wants_frames(),
             Self::MenuList(region) => region.is_timing(),
             _ => false,
         }

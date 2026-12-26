@@ -4,6 +4,7 @@ use melyth_interface::popup::pose_asset_menu::ASSET_BROWSER_CONTEXT_MENU;
 use melyth_interface::region::melyth_region_widgets::paint_mode_of;
 use melyth_interface::screen::melyth_popup_hosted::hosted_popover_spec;
 use melyth_interface::screen::named_row_menus::list_named_rows;
+use melyth_interface::screen::pie_menus::is_pie_menu;
 use melyth_interface::screen::stroke_layer_menus::list_stroke_layers;
 use melyth_interface::viewport_chrome::paint_context_panels::paint_context_panel_of;
 use melyth_interface::viewport_chrome::viewport_popup_kind::ViewportPopup;
@@ -30,6 +31,10 @@ impl InterfaceSession {
     }
 
     pub(super) fn open_menu_at(&mut self, menu: &str, anchor: PointRect) -> bool {
+        if is_pie_menu(menu) {
+            return self.open_pie_menu(menu, anchor, None);
+        }
+
         let Some(mut spec) = reference_menu_popup_spec(menu, anchor, self.entry.screen.bounds(), false) else {
             return false;
         };
