@@ -19,6 +19,7 @@ const ARRIVAL_FLAG: &str = "arrives=";
 const POINTER_FLAG: &str = "pointer=";
 const ICON_FLAG: &str = "icon=";
 const ROOT_MARK: char = '$';
+const INDEX_MARK: char = '#';
 const INVERT_ICON: &str = "ARROW_LEFTRIGHT";
 const SUBPANEL_KEYWORD: &str = "subpanel";
 const END_SUBPANEL_KEYWORD: &str = "endsubpanel";
@@ -145,6 +146,10 @@ pub struct LayoutBuilder<'entry> {
 
 impl LayoutBuilder<'_> {
     fn parse_layout_operation(&self, id: &str) -> Option<PressedOperation> {
+        if let Some(operator) = id.strip_suffix(INDEX_MARK) {
+            return PressedOperation::parsed(&format!("{operator}{}", self.index));
+        }
+
         let cache = id
             .split_once('.')
             .filter(|(family, _)| *family == CACHE_OPERATOR_FAMILY && self.names_definitions)

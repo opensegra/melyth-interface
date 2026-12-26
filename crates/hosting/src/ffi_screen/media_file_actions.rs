@@ -266,9 +266,11 @@ pub fn media_file_action(operation: &MediaFileOperation, paths: &[String], relat
             Some(Action::Asset(AssetAction::InstallAssetBundle { library_name: None, filepath: first }))
         }
         MediaFileOperation::RunPythonFile => Some(Action::Script(ScriptAction::PythonFileRun { filepath: first })),
-        MediaFileOperation::OpenFreestyleModule => {
-            Some(Action::Data(DataAction::OpenFreestyleModule { filepath: first }))
-        }
+        MediaFileOperation::OpenFreestyleModule { module } => Some(Action::Data(DataAction::OpenFreestyleModule {
+            filepath: first,
+            module_index: Some(module),
+            make_internal: None,
+        })),
         MediaFileOperation::ImportGreasePencilSvg => {
             Some(Action::GreasePencilModifier(GreasePencilModifierAction::GreasePencilImportSvg {
                 filepath: first,

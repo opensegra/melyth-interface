@@ -148,18 +148,7 @@ node	body	0			property	property.kr_derivative_epsilon	FreestyleSettings.kr_deriv
 panel	viewLayer	VIEWLAYER_PT_freestyle_style_modules	Style Modules	VIEWLAYER_PT_freestyle	0	0		
 node	body	0	when		active	ViewLayer.use_freestyle
 node	body	1	when		operator	scene.freestyle_module_add	Add		
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when		property	property.use	FreestyleModuleSettings.use		toggle	0	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when		property	property.script	FreestyleModuleSettings.script		reference		
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when		operator	scene.freestyle_module_open		FILEBROWSER	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when		operator	scene.freestyle_module_remove		X	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when		operator	scene.freestyle_module_move		TRIA_UP	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when		operator	scene.freestyle_module_move		TRIA_DOWN	
+node	body	0			operator	template.style_modules	Style Modules		
 panel	viewLayer	VIEWLAYER_PT_freestyle_lineset	Freestyle Line Set		0	0	1524000000000000000000000000000	
 node	body	0			row	0
 node	body	1			boxed
@@ -258,91 +247,18 @@ node	body	0			property	property.gap1	FreestyleLineStyle.gap1	Gap 1	number	0
 node	body	0			property	property.gap2	FreestyleLineStyle.gap2	2	number	0	
 node	body	0			property	property.gap3	FreestyleLineStyle.gap3	3	number	0	
 panel	viewLayer	VIEWLAYER_PT_freestyle_linestyle_color	Freestyle Color		1	0	1524000000000000000000000000000	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleColorModifier_DistanceFromObject.expanded && LineStyleColorModifier_DistanceFromObject.type == "DISTANCE_FROM_OBJECT"		property	property.target	LineStyleColorModifier_DistanceFromObject.target	Target	reference		
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleColorModifier_DistanceFromObject.expanded && LineStyleColorModifier_DistanceFromObject.type == "DISTANCE_FROM_OBJECT"		operator	scene.freestyle_fill_range_by_selection	Fill Range by Selection		
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleColorModifier_DistanceFromObject.expanded && LineStyleColorModifier_DistanceFromObject.type == "DISTANCE_FROM_CAMERA"		operator	scene.freestyle_fill_range_by_selection	Fill Range by Selection		
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleColorModifier_DistanceFromObject.expanded && LineStyleColorModifier_DistanceFromObject.type == "MATERIAL"		property	property.material_attribute	LineStyleColorModifier_Material.material_attribute	Material Attribute	choice	Line Color	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleColorModifier_DistanceFromObject.expanded && LineStyleColorModifier_DistanceFromObject.type == "MATERIAL"		property	property.use_ramp	LineStyleColorModifier_Material.use_ramp	Ramp	toggle	0	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleColorModifier_DistanceFromObject.expanded && LineStyleColorModifier_DistanceFromObject.type == "NOISE"		property	property.amplitude	LineStyleColorModifier_Noise.amplitude	Amplitude	number	0.000	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleColorModifier_DistanceFromObject.expanded && LineStyleColorModifier_DistanceFromObject.type == "NOISE"		property	property.period	LineStyleColorModifier_Noise.period	Period	number	0.000	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleColorModifier_DistanceFromObject.expanded && LineStyleColorModifier_DistanceFromObject.type == "NOISE"		property	property.seed	LineStyleColorModifier_Noise.seed	Seed	number	0	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleColorModifier_DistanceFromObject.expanded && LineStyleColorModifier_DistanceFromObject.type == "CREASE_ANGLE"		property	property.angle_min	LineStyleColorModifier_CreaseAngle.angle_min	Angle Min	number	0.000	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleColorModifier_DistanceFromObject.expanded && LineStyleColorModifier_DistanceFromObject.type == "CREASE_ANGLE"		property	property.angle_max	LineStyleColorModifier_CreaseAngle.angle_max	Max	number	0.000	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleColorModifier_DistanceFromObject.expanded && LineStyleColorModifier_DistanceFromObject.type == "CURVATURE_3D"		property	property.curvature_min	LineStyleColorModifier_Curvature_3D.curvature_min	Curvature Min	number	0.000	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleColorModifier_DistanceFromObject.expanded && LineStyleColorModifier_DistanceFromObject.type == "CURVATURE_3D"		property	property.curvature_max	LineStyleColorModifier_Curvature_3D.curvature_max	Max	number	0.000	
 node	body	0			label	LineSet
 node	body	0			label	LineStyle
 node	body	0			property	property.color	FreestyleLineStyle.color	Base Color	number	0.000|0.000|0.000	
 node	body	0			choices	Add Modifier			scene.freestyle_color_modifier_add.along_stroke	Along Stroke	scene.freestyle_color_modifier_add.crease_angle	Crease Angle	scene.freestyle_color_modifier_add.curvature_3d	Curvature 3D	scene.freestyle_color_modifier_add.distance_from_camera	Distance from Camera	scene.freestyle_color_modifier_add.distance_from_object	Distance from Object	scene.freestyle_color_modifier_add.material	Material	scene.freestyle_color_modifier_add.noise	Noise	scene.freestyle_color_modifier_add.tangent	Tangent
+node	body	0			operator	template.line_style_modifiers.color	Modifiers		
 panel	viewLayer	VIEWLAYER_PT_freestyle_linestyle_alpha	Freestyle Alpha		1	0	1524000000000000000000000000000	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleAlphaModifier_DistanceFromObject.expanded && LineStyleAlphaModifier_DistanceFromObject.type == "DISTANCE_FROM_OBJECT"		property	property.target	LineStyleAlphaModifier_DistanceFromObject.target	Target	reference		
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleAlphaModifier_DistanceFromObject.expanded && LineStyleAlphaModifier_DistanceFromObject.type == "DISTANCE_FROM_OBJECT"		operator	scene.freestyle_fill_range_by_selection	Fill Range by Selection		
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleAlphaModifier_DistanceFromObject.expanded && LineStyleAlphaModifier_DistanceFromObject.type == "DISTANCE_FROM_CAMERA"		operator	scene.freestyle_fill_range_by_selection	Fill Range by Selection		
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleAlphaModifier_DistanceFromObject.expanded && LineStyleAlphaModifier_DistanceFromObject.type == "MATERIAL"		property	property.material_attribute	LineStyleAlphaModifier_Material.material_attribute	Material Attribute	choice	Line Color	
-node	body	0	when Linesets.active && FreestyleLineSet.linestyle && LineStyleAlphaModifier_DistanceFromObject.expanded && LineStyleAlphaModifier_DistanceFromObject.type == "NOISE"		property	property.amplitude	LineStyleAlphaModifier_Noise.amplitude	Amplitude	number	0.000	
-node	body	0	when Linesets.active && FreestyleLineSet.linestyle && LineStyleAlphaModifier_DistanceFromObject.expanded && LineStyleAlphaModifier_DistanceFromObject.type == "NOISE"		property	property.period	LineStyleAlphaModifier_Noise.period	Period	number	0.000	
-node	body	0	when Linesets.active && FreestyleLineSet.linestyle && LineStyleAlphaModifier_DistanceFromObject.expanded && LineStyleAlphaModifier_DistanceFromObject.type == "NOISE"		property	property.seed	LineStyleAlphaModifier_Noise.seed	Seed	number	0	
-node	body	0	when Linesets.active && FreestyleLineSet.linestyle && LineStyleAlphaModifier_DistanceFromObject.expanded && LineStyleAlphaModifier_DistanceFromObject.type == "CREASE_ANGLE"		property	property.angle_min	LineStyleAlphaModifier_CreaseAngle.angle_min	Angle Min	number	0.000	
-node	body	0	when Linesets.active && FreestyleLineSet.linestyle && LineStyleAlphaModifier_DistanceFromObject.expanded && LineStyleAlphaModifier_DistanceFromObject.type == "CREASE_ANGLE"		property	property.angle_max	LineStyleAlphaModifier_CreaseAngle.angle_max	Max	number	0.000	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleAlphaModifier_DistanceFromObject.expanded && LineStyleAlphaModifier_DistanceFromObject.type == "CURVATURE_3D"		property	property.curvature_min	LineStyleAlphaModifier_Curvature_3D.curvature_min	Curvature Min	number	0.000	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleAlphaModifier_DistanceFromObject.expanded && LineStyleAlphaModifier_DistanceFromObject.type == "CURVATURE_3D"		property	property.curvature_max	LineStyleAlphaModifier_Curvature_3D.curvature_max	Max	number	0.000	
 node	body	0			label	LineSet
 node	body	0			label	LineStyle
 node	body	0			property	property.alpha	FreestyleLineStyle.alpha	Base Transparency	number	1.000	
 node	body	0			choices	Add Modifier			scene.freestyle_alpha_modifier_add.along_stroke	Along Stroke	scene.freestyle_alpha_modifier_add.crease_angle	Crease Angle	scene.freestyle_alpha_modifier_add.curvature_3d	Curvature 3D	scene.freestyle_alpha_modifier_add.distance_from_camera	Distance from Camera	scene.freestyle_alpha_modifier_add.distance_from_object	Distance from Object	scene.freestyle_alpha_modifier_add.material	Material	scene.freestyle_alpha_modifier_add.noise	Noise	scene.freestyle_alpha_modifier_add.tangent	Tangent
+node	body	0			operator	template.line_style_modifiers.alpha	Modifiers		
 panel	viewLayer	VIEWLAYER_PT_freestyle_linestyle_thickness	Freestyle Thickness		1	0	1524000000000000000000000000000	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleThicknessModifier_DistanceFromObject.expanded && LineStyleThicknessModifier_DistanceFromObject.type == "DISTANCE_FROM_OBJECT"		property	property.target	LineStyleThicknessModifier_DistanceFromObject.target	Target	reference		
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleThicknessModifier_DistanceFromObject.expanded && LineStyleThicknessModifier_DistanceFromObject.type == "DISTANCE_FROM_OBJECT"		operator	scene.freestyle_fill_range_by_selection	Fill Range by Selection		
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleThicknessModifier_DistanceFromObject.expanded && LineStyleThicknessModifier_DistanceFromObject.type == "DISTANCE_FROM_CAMERA"		operator	scene.freestyle_fill_range_by_selection	Fill Range by Selection		
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleThicknessModifier_DistanceFromObject.expanded && LineStyleThicknessModifier_DistanceFromObject.type == "MATERIAL"		property	property.material_attribute	LineStyleThicknessModifier_Material.material_attribute	Material Attribute	choice	Line Color	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleThicknessModifier_DistanceFromObject.expanded && LineStyleThicknessModifier_DistanceFromObject.type == "CALLIGRAPHY"		property	property.orientation	LineStyleThicknessModifier_Calligraphy.orientation	Orientation	number	0.000	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleThicknessModifier_DistanceFromObject.expanded && LineStyleThicknessModifier_DistanceFromObject.type == "CALLIGRAPHY"		property	property.thickness_min	LineStyleThicknessModifier_Calligraphy.thickness_min	Thickness Min	number	0.000	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleThicknessModifier_DistanceFromObject.expanded && LineStyleThicknessModifier_DistanceFromObject.type == "CALLIGRAPHY"		property	property.thickness_max	LineStyleThicknessModifier_Calligraphy.thickness_max	Max	number	0.000	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleThicknessModifier_DistanceFromObject.expanded && LineStyleThicknessModifier_DistanceFromObject.type == "TANGENT"		property	property.thickness_min	LineStyleThicknessModifier_Tangent.thickness_min	Thickness Min	number	0.000	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleThicknessModifier_DistanceFromObject.expanded && LineStyleThicknessModifier_DistanceFromObject.type == "TANGENT"		property	property.thickness_max	LineStyleThicknessModifier_Tangent.thickness_max	Max	number	0.000	
-node	body	0	when Linesets.active && FreestyleLineSet.linestyle && LineStyleThicknessModifier_DistanceFromObject.expanded && LineStyleThicknessModifier_DistanceFromObject.type == "NOISE"		property	property.amplitude	LineStyleThicknessModifier_Noise.amplitude	Amplitude	number	0.000	
-node	body	0	when Linesets.active && FreestyleLineSet.linestyle && LineStyleThicknessModifier_DistanceFromObject.expanded && LineStyleThicknessModifier_DistanceFromObject.type == "NOISE"		property	property.period	LineStyleThicknessModifier_Noise.period	Period	number	0.000	
-node	body	0	when Linesets.active && FreestyleLineSet.linestyle && LineStyleThicknessModifier_DistanceFromObject.expanded && LineStyleThicknessModifier_DistanceFromObject.type == "NOISE"		property	property.seed	LineStyleThicknessModifier_Noise.seed	Seed	number	0	
-node	body	0	when Linesets.active && FreestyleLineSet.linestyle && LineStyleThicknessModifier_DistanceFromObject.expanded && LineStyleThicknessModifier_DistanceFromObject.type == "NOISE"		property	property.use_asymmetric	LineStyleThicknessModifier_Noise.use_asymmetric	Asymmetric	toggle	0	
-node	body	0	when Linesets.active && FreestyleLineSet.linestyle && LineStyleThicknessModifier_DistanceFromObject.expanded && LineStyleThicknessModifier_DistanceFromObject.type == "CREASE_ANGLE"		property	property.thickness_min	LineStyleThicknessModifier_CreaseAngle.thickness_min	Thickness Min	number	0.000	
-node	body	0	when Linesets.active && FreestyleLineSet.linestyle && LineStyleThicknessModifier_DistanceFromObject.expanded && LineStyleThicknessModifier_DistanceFromObject.type == "CREASE_ANGLE"		property	property.thickness_max	LineStyleThicknessModifier_CreaseAngle.thickness_max	Max	number	0.000	
-node	body	0	when Linesets.active && FreestyleLineSet.linestyle && LineStyleThicknessModifier_DistanceFromObject.expanded && LineStyleThicknessModifier_DistanceFromObject.type == "CREASE_ANGLE"		property	property.angle_min	LineStyleThicknessModifier_CreaseAngle.angle_min	Angle Min	number	0.000	
-node	body	0	when Linesets.active && FreestyleLineSet.linestyle && LineStyleThicknessModifier_DistanceFromObject.expanded && LineStyleThicknessModifier_DistanceFromObject.type == "CREASE_ANGLE"		property	property.angle_max	LineStyleThicknessModifier_CreaseAngle.angle_max	Max	number	0.000	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleThicknessModifier_DistanceFromObject.expanded && LineStyleThicknessModifier_DistanceFromObject.type == "CURVATURE_3D"		property	property.thickness_min	LineStyleThicknessModifier_Curvature_3D.thickness_min	Thickness Min	number	0.000	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleThicknessModifier_DistanceFromObject.expanded && LineStyleThicknessModifier_DistanceFromObject.type == "CURVATURE_3D"		property	property.thickness_max	LineStyleThicknessModifier_Curvature_3D.thickness_max	Max	number	0.000	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleThicknessModifier_DistanceFromObject.expanded && LineStyleThicknessModifier_DistanceFromObject.type == "CURVATURE_3D"		property	property.curvature_min	LineStyleThicknessModifier_Curvature_3D.curvature_min	Min Curvature	number	0.000	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleThicknessModifier_DistanceFromObject.expanded && LineStyleThicknessModifier_DistanceFromObject.type == "CURVATURE_3D"		property	property.curvature_max	LineStyleThicknessModifier_Curvature_3D.curvature_max	Max Curvature	number	0.000	
 node	body	0			label	LineSet
 node	body	0			label	LineStyle
 node	body	0			property	property.thickness	FreestyleLineStyle.thickness	Base Thickness	number	3.000	
@@ -351,82 +267,12 @@ node	body	0	when		active	FreestyleLineStyle.chaining == "PLAIN" && FreestyleLine
 node	body	1	when		active	ViewLayer.use_freestyle
 node	body	2	when Linesets.active && FreestyleLineSet.linestyle && FreestyleLineStyle.thickness_position == "RELATIVE"		property	property.thickness_ratio	FreestyleLineStyle.thickness_ratio	Thickness Ratio	number	0.500	
 node	body	0			choices	Add Modifier			scene.freestyle_thickness_modifier_add.along_stroke	Along Stroke	scene.freestyle_thickness_modifier_add.calligraphy	Calligraphy	scene.freestyle_thickness_modifier_add.crease_angle	Crease Angle	scene.freestyle_thickness_modifier_add.curvature_3d	Curvature 3D	scene.freestyle_thickness_modifier_add.distance_from_camera	Distance from Camera	scene.freestyle_thickness_modifier_add.distance_from_object	Distance from Object	scene.freestyle_thickness_modifier_add.material	Material	scene.freestyle_thickness_modifier_add.noise	Noise	scene.freestyle_thickness_modifier_add.tangent	Tangent
+node	body	0			operator	template.line_style_modifiers.thickness	Modifiers		
 panel	viewLayer	VIEWLAYER_PT_freestyle_linestyle_geometry	Freestyle Geometry		1	0	1524000000000000000000000000000	
 node	body	0			label	LineSet
 node	body	0			label	LineStyle
 node	body	0			choices	Add Modifier			scene.freestyle_geometry_modifier_add.2d_offset	2D Offset	scene.freestyle_geometry_modifier_add.2d_transform	2D Transform	scene.freestyle_geometry_modifier_add.backbone_stretcher	Backbone Stretcher	scene.freestyle_geometry_modifier_add.bezier_curve	Bézier Curve	scene.freestyle_geometry_modifier_add.blueprint	Blueprint	scene.freestyle_geometry_modifier_add.guiding_lines	Guiding Lines	scene.freestyle_geometry_modifier_add.perlin_noise_1d	Perlin Noise 1D	scene.freestyle_geometry_modifier_add.perlin_noise_2d	Perlin Noise 2D	scene.freestyle_geometry_modifier_add.polygonization	Polygonization	scene.freestyle_geometry_modifier_add.sampling	Sampling	scene.freestyle_geometry_modifier_add.simplification	Simplification	scene.freestyle_geometry_modifier_add.sinus_displacement	Sinus Displacement	scene.freestyle_geometry_modifier_add.spatial_noise	Spatial Noise	scene.freestyle_geometry_modifier_add.tip_remover	Tip Remover
-node	body	0			property	property.expanded		Expanded	toggle	1	
-node	body	0			property	property.name	ViewLayer.name	Modifier Name	text	Sampling	
-node	body	0			property	property.use	ViewLayer.use	Use	toggle	1	
-node	body	0			operator	scene.freestyle_modifier_copy	Copy Modifier	DUPLICATE	
-node	body	0			operator	scene.freestyle_modifier_move	Move Modifier	TRIA_UP	
-node	body	0			operator	scene.freestyle_modifier_move.down	Move Modifier	TRIA_DOWN	
-node	body	0			operator	scene.freestyle_modifier_remove	Remove Modifier	X	
-node	body	0			property	property.sampling	LineStyleGeometryModifier_Sampling.sampling	Sampling	number	10.000	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "BEZIER_CURVE"		property	property.error	LineStyleGeometryModifier_BezierCurve.error	Error	number	0.000	
-node	body	0	when Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "SINUS_DISPLACEMENT"		property	property.wavelength	LineStyleGeometryModifier_SinusDisplacement.wavelength	Wavelength	number	0.000	
-node	body	0	when Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "SINUS_DISPLACEMENT"		property	property.amplitude	LineStyleGeometryModifier_SinusDisplacement.amplitude	Amplitude	number	0.000	
-node	body	0	when Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "SINUS_DISPLACEMENT"		property	property.phase	LineStyleGeometryModifier_SinusDisplacement.phase	Phase	number	0.000	
-node	body	0	when Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "SPATIAL_NOISE"		property	property.amplitude	LineStyleGeometryModifier_SpatialNoise.amplitude	Amplitude	number	0.000	
-node	body	0	when Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "SPATIAL_NOISE"		property	property.scale	LineStyleGeometryModifier_SpatialNoise.scale	Scale	number	0.000	
-node	body	0	when Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "SPATIAL_NOISE"		property	property.octaves	LineStyleGeometryModifier_SpatialNoise.octaves	Octaves	number	0	
-node	body	0	when Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "SPATIAL_NOISE"		property	property.smooth	LineStyleGeometryModifier_SpatialNoise.smooth	Smooth	toggle	0	
-node	body	0	when Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "SPATIAL_NOISE"		property	property.use_pure_random	LineStyleGeometryModifier_SpatialNoise.use_pure_random	Pure Random	toggle	0	
-node	body	0	when Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "PERLIN_NOISE_1D"		property	property.frequency	LineStyleGeometryModifier_PerlinNoise1D.frequency	Frequency	number	0.000	
-node	body	0	when Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "PERLIN_NOISE_1D"		property	property.amplitude	LineStyleGeometryModifier_PerlinNoise1D.amplitude	Amplitude	number	0.000	
-node	body	0	when Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "PERLIN_NOISE_1D"		property	property.seed	LineStyleGeometryModifier_PerlinNoise1D.seed	Seed	number	0	
-node	body	0	when Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "PERLIN_NOISE_1D"		property	property.octaves	LineStyleGeometryModifier_PerlinNoise1D.octaves	Octaves	number	0	
-node	body	0	when Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "PERLIN_NOISE_1D"		property	property.angle	LineStyleGeometryModifier_PerlinNoise1D.angle	Angle	number	0.000	
-node	body	0	when Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "PERLIN_NOISE_2D"		property	property.frequency	LineStyleGeometryModifier_PerlinNoise2D.frequency	Frequency	number	0.000	
-node	body	0	when Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "PERLIN_NOISE_2D"		property	property.amplitude	LineStyleGeometryModifier_PerlinNoise2D.amplitude	Amplitude	number	0.000	
-node	body	0	when Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "PERLIN_NOISE_2D"		property	property.seed	LineStyleGeometryModifier_PerlinNoise2D.seed	Seed	number	0	
-node	body	0	when Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "PERLIN_NOISE_2D"		property	property.octaves	LineStyleGeometryModifier_PerlinNoise2D.octaves	Octaves	number	0	
-node	body	0	when Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "PERLIN_NOISE_2D"		property	property.angle	LineStyleGeometryModifier_PerlinNoise2D.angle	Angle	number	0.000	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "BACKBONE_STRETCHER"		property	property.backbone_length	LineStyleGeometryModifier_BackboneStretcher.backbone_length	Backbone Length	number	0.000	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "TIP_REMOVER"		property	property.tip_length	LineStyleGeometryModifier_TipRemover.tip_length	Tip Length	number	0.000	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "POLYGONIZATION"		property	property.error	LineStyleGeometryModifier_Polygonalization.error	Error	number	0.000	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "GUIDING_LINES"		property	property.offset	LineStyleGeometryModifier_GuidingLines.offset	Offset	number	0.000	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "BLUEPRINT"		property	property.shape	LineStyleGeometryModifier_Blueprint.shape	Shape	expanded	Circles	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "BLUEPRINT"		property	property.rounds	LineStyleGeometryModifier_Blueprint.rounds	Rounds	number	0	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "BLUEPRINT" && LineStyleGeometryModifier_Sampling.shape == "CIRCLES" || Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "BLUEPRINT" && LineStyleGeometryModifier_Sampling.shape == "ELLIPSES"		property	property.random_radius	LineStyleGeometryModifier_Blueprint.random_radius	Random Radius	number	0	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "BLUEPRINT" && LineStyleGeometryModifier_Sampling.shape == "CIRCLES" || Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "BLUEPRINT" && LineStyleGeometryModifier_Sampling.shape == "ELLIPSES"		property	property.random_center	LineStyleGeometryModifier_Blueprint.random_center	Center	number	0	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "BLUEPRINT" && LineStyleGeometryModifier_Sampling.shape == "SQUARES"		property	property.backbone_length	LineStyleGeometryModifier_Blueprint.backbone_length	Backbone Length	number	0.000	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "BLUEPRINT" && LineStyleGeometryModifier_Sampling.shape == "SQUARES"		property	property.random_backbone	LineStyleGeometryModifier_Blueprint.random_backbone	Randomness	number	0	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "2D_OFFSET"		property	property.start	LineStyleGeometryModifier_2DOffset.start	Start	number	0.000	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "2D_OFFSET"		property	property.end	LineStyleGeometryModifier_2DOffset.end	End	number	0.000	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "2D_OFFSET"		property	property.x	LineStyleGeometryModifier_2DOffset.x	X	number	0.000	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "2D_OFFSET"		property	property.y	LineStyleGeometryModifier_2DOffset.y	Y	number	0.000	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "2D_TRANSFORM"		property	property.pivot	LineStyleGeometryModifier_2DTransform.pivot	Pivot	choice	Stroke Center	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "2D_TRANSFORM" && LineStyleGeometryModifier_Sampling.pivot == "PARAM"		property	property.pivot_u	LineStyleGeometryModifier_2DTransform.pivot_u	Stroke Point Parameter	number	0.000	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "2D_TRANSFORM" && LineStyleGeometryModifier_Sampling.pivot == "ABSOLUTE"		property	property.pivot_x	LineStyleGeometryModifier_2DTransform.pivot_x	Pivot X	number	0.000	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "2D_TRANSFORM" && LineStyleGeometryModifier_Sampling.pivot == "ABSOLUTE"		property	property.pivot_y	LineStyleGeometryModifier_2DTransform.pivot_y	Y	number	0.000	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "2D_TRANSFORM"		property	property.scale_x	LineStyleGeometryModifier_2DTransform.scale_x	Scale X	number	0.000	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "2D_TRANSFORM"		property	property.scale_y	LineStyleGeometryModifier_2DTransform.scale_y	Y	number	0.000	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "2D_TRANSFORM"		property	property.angle	LineStyleGeometryModifier_2DTransform.angle	Rotation Angle	number	0.000	
-node	body	0	when		active	ViewLayer.use_freestyle
-node	body	1	when Linesets.active && FreestyleLineSet.linestyle && LineStyleGeometryModifier_Sampling.expanded && LineStyleGeometryModifier_Sampling.type == "SIMPLIFICATION"		property	property.tolerance	LineStyleGeometryModifier_Simplification.tolerance	Tolerance	number	0.000	
+node	body	0			operator	template.line_style_modifiers.geometry	Modifiers		
 panel	viewLayer	VIEWLAYER_PT_freestyle_linestyle_texture	Freestyle Texture		1	0	1524000000000000000000000000000	
 node	body	0			label	LineSet
 node	body	0			label	LineStyle

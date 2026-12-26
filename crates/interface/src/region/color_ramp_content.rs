@@ -2,6 +2,8 @@ use melyth_action_values::curves::text_color_band::ColorBand;
 use melyth_action_values::document::part::id::PartId;
 use melyth_action_values::document::preferences::mapping_edits::ColorRampOwner;
 use melyth_action_values::modifiers::color_ramps::ModifierRamp;
+use melyth_action_values::rigging::line_style::data::LineStyleModifierStack;
+use melyth_action_values::rigging::line_style::id::LineStyleId;
 use melyth_action_values::sculpt_paint::modes::PaintMode;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
@@ -13,6 +15,8 @@ use crate::panels::template_widgets::{ramp_colour_suffix, ramp_position_suffix};
 pub const RAMP_PREFIX: &str = "colour_ramp.";
 pub const PAINT_BRUSH_OWNER: &str = "paint_brush";
 pub const TEXTURE_OWNER: &str = "texture";
+
+pub const LINE_STYLE_OWNER: &str = "line_style";
 
 const MODIFIER_OWNER: &str = "modifier";
 
@@ -79,6 +83,33 @@ fn parse_modifier_ramp(owner: &str) -> Option<ColorRampOwner> {
     Some(ColorRampOwner::Modifier { part, index, ramp })
 }
 
+pub fn add_line_style_ramp(
+    family: String,
+    (line_style, stack, index): (LineStyleId, LineStyleModifierStack, u32),
+    band: &ColorBand,
+    content: &mut PropertiesContent,
+) {
+    let stops: Vec<(f32, [f32; 4])> = band.stops.iter().map(|stop| (stop.position, stop.color)).collect();
+    let shown = ramp_content_of(
+        format!("{RAMP_PREFIX}{LINE_STYLE_OWNER}.{}.{}.{index}", line_style.0, stack.identifier()),
+        ColorRampOwner::LineStyleModifier { line_style: line_style.0, stack, index },
+        &stops,
+        band.active,
+    );
+
+    ramp_locals(&shown, content);
+    content.ramps.push((family, shown));
+}
+
+fn parse_line_style_ramp(owner: &str) -> Option<ColorRampOwner> {
+    let mut words = owner.strip_prefix(LINE_STYLE_OWNER)?.strip_prefix('.')?.splitn(3, '.');
+    let line_style = words.next()?.parse().ok()?;
+    let stack = LineStyleModifierStack::named(words.next()?)?;
+    let index = words.next()?.parse().ok()?;
+
+    Some(ColorRampOwner::LineStyleModifier { line_style, stack, index })
+}
+
 pub fn parse_ramp_owner(paint_mode: Option<PaintMode>, control_id: &str) -> Option<ColorRampOwner> {
     let owner = control_id.strip_prefix(RAMP_PREFIX)?;
     if owner == PAINT_BRUSH_OWNER {
@@ -86,6 +117,10 @@ pub fn parse_ramp_owner(paint_mode: Option<PaintMode>, control_id: &str) -> Opti
     }
 
     if let Some(found) = parse_modifier_ramp(owner) {
+        return Some(found);
+    }
+
+    if let Some(found) = parse_line_style_ramp(owner) {
         return Some(found);
     }
 

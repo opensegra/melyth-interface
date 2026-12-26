@@ -10,6 +10,7 @@ use melyth_interface::region::animated_action_rows::add_action_rows;
 use melyth_interface::region::brush_texture_rows::add_brush_textures;
 use melyth_interface::region::custom_property_owners::shown_property_owners;
 use melyth_interface::region::custom_property_reading::custom_properties_content;
+use melyth_interface::region::line_style_content::add_freestyle_content;
 use melyth_interface::region::melyth_region_content::{
     COLLECTION_FLAG_ROWS, HIDDEN_ROWS, TEXTURE_OWNERS, WORLD_FAMILY, active_collection_name, add_part_content,
     armature_edit_tool_table, grease_pencil_tool_table, paint_owner_roots, paint_settings_name, part_facts_of, roots,
@@ -147,6 +148,7 @@ pub fn properties_content_of(
     content.owner_roots = roots(&owner_roots);
     content.owner_roots.extend(scene_tab_owner_roots(content.data_block_name_of(WORLD_FAMILY)));
     content.add_lists(engine_lists);
+    add_freestyle_content(engine, &mut content);
     add_strip_tab_content(engine, &mut content);
     add_strip_modifier_content(engine, &mut content);
 

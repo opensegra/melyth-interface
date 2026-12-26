@@ -13,23 +13,29 @@ pub enum StackVerb {
     MoveDown,
     Duplicate,
     Remove,
+    FillRange,
 }
 
 impl StackVerb {
-    pub const ALL: [StackVerb; 6] = [
+    pub const ALL: [StackVerb; 7] = [
         StackVerb::Apply,
         StackVerb::Activate,
         StackVerb::MoveUp,
         StackVerb::MoveDown,
         StackVerb::Duplicate,
         StackVerb::Remove,
+        StackVerb::FillRange,
     ];
 
     pub fn is_offered_by(self, kind: StackKind) -> bool {
         match self {
-            StackVerb::Apply => !matches!(kind, StackKind::StripModifier | StackKind::ShaderEffect),
+            StackVerb::Apply => {
+                matches!(kind, StackKind::Modifier | StackKind::ObjectConstraint | StackKind::BoneConstraint)
+            }
+            StackVerb::Duplicate => kind != StackKind::StyleModule,
+            StackVerb::FillRange => false,
             StackVerb::Activate => kind == StackKind::StripModifier,
-            StackVerb::MoveUp | StackVerb::MoveDown | StackVerb::Duplicate | StackVerb::Remove => true,
+            StackVerb::MoveUp | StackVerb::MoveDown | StackVerb::Remove => true,
         }
     }
 
@@ -41,6 +47,7 @@ impl StackVerb {
             StackVerb::MoveDown => "move_down",
             StackVerb::Duplicate => "duplicate",
             StackVerb::Remove => "remove",
+            StackVerb::FillRange => "fill_range",
         }
     }
 
@@ -52,6 +59,7 @@ impl StackVerb {
             StackVerb::MoveDown => "Move Down",
             StackVerb::Duplicate => "Duplicate",
             StackVerb::Remove => "Delete",
+            StackVerb::FillRange => "Fill Range by Selection",
         }
     }
 
@@ -63,6 +71,7 @@ impl StackVerb {
             StackVerb::MoveDown => "TRIA_DOWN",
             StackVerb::Duplicate => "DUPLICATE",
             StackVerb::Remove => "X",
+            StackVerb::FillRange => "",
         }
     }
 }
@@ -100,6 +109,7 @@ static STACK_VERBS_BY_ID: std::sync::LazyLock<std::collections::HashMap<&'static
 #[cfg(test)]
 mod tests {
     use super::*;
+    use melyth_action_values::rigging::line_style::data::LineStyleModifierStack;
 
     #[test]
     fn a_stack_operator_round_trips_through_its_id() {
@@ -107,6 +117,12 @@ mod tests {
 
         assert_eq!(StackOperator::parse(&operator.id()), Some(operator));
         assert_eq!(StackOperator::parse("properties_stack.modifier.explode.0"), None);
+
+        for stack in LineStyleModifierStack::ALL {
+            let fills = StackOperator { kind: StackKind::LineStyle(stack), verb: StackVerb::FillRange, index: 1 };
+
+            assert_eq!(StackOperator::parse(&fills.id()), Some(fills));
+        }
     }
 
     #[test]
@@ -115,5 +131,6 @@ mod tests {
         assert!(!StackVerb::Activate.is_offered_by(StackKind::Modifier));
         assert!(!StackVerb::Apply.is_offered_by(StackKind::StripModifier));
         assert!(!StackVerb::Apply.is_offered_by(StackKind::ShaderEffect));
+        assert!(!StackVerb::Duplicate.is_offered_by(StackKind::StyleModule));
     }
 }

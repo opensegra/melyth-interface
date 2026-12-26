@@ -45,7 +45,7 @@ pub enum MediaFileOperation {
     InstallStudioLights { kind: StudioLightKind },
     RunPythonFile,
     ExportKeyingSet,
-    OpenFreestyleModule,
+    OpenFreestyleModule { module: usize },
     SoundToSamples,
     ImportGreasePencilSvg,
     ExportRigidBodyWorld,
@@ -73,6 +73,11 @@ impl MediaFileOperation {
                 let background = choice.first_name() == Some(BACKGROUND_CHOICE);
 
                 return Some(MediaFileOperation::AddEmptyImage { background });
+            }
+            OperatorId::SCENE_FREESTYLE_MODULE_OPEN => {
+                let module = choice.text().parse().unwrap_or_default();
+
+                return Some(MediaFileOperation::OpenFreestyleModule { module });
             }
             _ => {}
         }
@@ -108,7 +113,6 @@ impl MediaFileOperation {
             OperatorId::EXTENSIONS_PACKAGE_INSTALL_FILES => Some(MediaFileOperation::InstallExtension),
             OperatorId::SCRIPT_PYTHON_FILE_RUN => Some(MediaFileOperation::RunPythonFile),
             OperatorId::ANIM_KEYING_SET_EXPORT => Some(MediaFileOperation::ExportKeyingSet),
-            OperatorId::SCENE_FREESTYLE_MODULE_OPEN => Some(MediaFileOperation::OpenFreestyleModule),
             OperatorId::GRAPH_SOUND_TO_SAMPLES => Some(MediaFileOperation::SoundToSamples),
             OperatorId::WM_GREASE_PENCIL_IMPORT_SVG => Some(MediaFileOperation::ImportGreasePencilSvg),
             OperatorId::RIGIDBODY_WORLD_EXPORT => Some(MediaFileOperation::ExportRigidBodyWorld),
@@ -152,7 +156,7 @@ impl MediaFileOperation {
             MediaFileOperation::InstallStudioLights { .. } => OperatorId::PREFERENCES_STUDIOLIGHT_INSTALL,
             MediaFileOperation::RunPythonFile => OperatorId::SCRIPT_PYTHON_FILE_RUN,
             MediaFileOperation::ExportKeyingSet => OperatorId::ANIM_KEYING_SET_EXPORT,
-            MediaFileOperation::OpenFreestyleModule => OperatorId::SCENE_FREESTYLE_MODULE_OPEN,
+            MediaFileOperation::OpenFreestyleModule { .. } => OperatorId::SCENE_FREESTYLE_MODULE_OPEN,
             MediaFileOperation::SoundToSamples => OperatorId::GRAPH_SOUND_TO_SAMPLES,
             MediaFileOperation::ImportGreasePencilSvg => OperatorId::WM_GREASE_PENCIL_IMPORT_SVG,
             MediaFileOperation::ExportRigidBodyWorld => OperatorId::RIGIDBODY_WORLD_EXPORT,
@@ -247,7 +251,9 @@ impl MediaFileOperation {
             MediaFileOperation::PasteTextFile | MediaFileOperation::SaveTextAs => {
                 vec![FileKind::Text, FileKind::Script]
             }
-            MediaFileOperation::RunPythonFile | MediaFileOperation::OpenFreestyleModule => vec![FileKind::Script],
+            MediaFileOperation::RunPythonFile | MediaFileOperation::OpenFreestyleModule { .. } => {
+                vec![FileKind::Script]
+            }
             MediaFileOperation::ImportVolume => vec![FileKind::Volume],
             MediaFileOperation::SaveSystemReport => vec![FileKind::Text],
             _ => Vec::new(),

@@ -11,6 +11,7 @@ use crate::panels::panel_state_context::PanelStateContext;
 use crate::panels::studio_light_rows::InstalledLight;
 use melyth_action_values::document::preferences::mapping_edits::{ColorRampOwner, CurveMappingOwner};
 use melyth_action_values::document::preferences::profile_edits::ProfileOwner;
+use melyth_action_values::rigging::line_style::data::LineStyleModifierStack;
 use melyth_foundation::data_block_store::Store;
 use melyth_foundation::names::name_words::words_after;
 
@@ -23,6 +24,8 @@ pub enum StackKind {
     BoneConstraint,
     StripModifier,
     ShaderEffect,
+    LineStyle(LineStyleModifierStack),
+    StyleModule,
 }
 
 impl StackKind {
@@ -33,6 +36,11 @@ impl StackKind {
             StackKind::BoneConstraint => "bone_constraint",
             StackKind::StripModifier => "strip_modifier",
             StackKind::ShaderEffect => "shader_effect",
+            StackKind::LineStyle(LineStyleModifierStack::Color) => "line_style_color",
+            StackKind::LineStyle(LineStyleModifierStack::Alpha) => "line_style_alpha",
+            StackKind::LineStyle(LineStyleModifierStack::Thickness) => "line_style_thickness",
+            StackKind::LineStyle(LineStyleModifierStack::Geometry) => "line_style_geometry",
+            StackKind::StyleModule => "style_module",
         }
     }
 
@@ -43,8 +51,10 @@ impl StackKind {
             StackKind::BoneConstraint,
             StackKind::StripModifier,
             StackKind::ShaderEffect,
+            StackKind::StyleModule,
         ]
         .into_iter()
+        .chain(LineStyleModifierStack::ALL.map(StackKind::LineStyle))
         .find(|kind| kind.id() == id)
     }
 }
@@ -182,6 +192,8 @@ pub struct PropertiesContent {
     pub bone_constraints: Vec<StackEntry>,
     pub strip_modifiers: Vec<StackEntry>,
     pub shader_effects: Vec<StackEntry>,
+    pub line_style_modifiers: Vec<(LineStyleModifierStack, Vec<StackEntry>)>,
+    pub style_modules: Vec<StackEntry>,
     pub lists: BTreeMap<String, ListContent>,
     pub panel_roots: Vec<(String, String)>,
     pub hidden_rows: Vec<String>,
@@ -295,6 +307,12 @@ impl PropertiesContent {
             StackKind::BoneConstraint => &self.bone_constraints,
             StackKind::StripModifier => &self.strip_modifiers,
             StackKind::ShaderEffect => &self.shader_effects,
+            StackKind::LineStyle(stack) => self
+                .line_style_modifiers
+                .iter()
+                .find(|(listed, _)| *listed == stack)
+                .map_or(&[], |(_, entries)| entries.as_slice()),
+            StackKind::StyleModule => &self.style_modules,
         }
     }
 }
