@@ -6,10 +6,12 @@ use crate::fields::panel_field::PanelField;
 use crate::hit_path::pressed_operation::PressedOperation;
 
 use crate::panels::action_template::action_template_rows;
+use crate::panels::bone_collection_rows::bone_collection_node;
 use crate::panels::custom_property_rows::with_custom_property_rows;
 use crate::panels::data_block_template::{data_block_template, pointer_key};
 use crate::panels::decorator_columns::with_decorator_columns;
 use crate::panels::exporter_panels::{EXPORTERS_PANEL, exporter_panels};
+use crate::panels::light_link_rows::{choose_unlinked_row, light_link_node};
 use crate::panels::list_box_node::list_node;
 use crate::panels::list_side_buttons::{is_list_button, list_side_column, list_with_side_column};
 use crate::panels::list_site::{ListSite, list_of_key};
@@ -112,6 +114,7 @@ pub fn panels_with_content(tab: &str, content: &PropertiesContent) -> Vec<PanelD
         let (element_rows, body_rows) = parted_element_rows(&found.id, &found.body);
         let mut body = visible_rows(&body_rows, content);
 
+        choose_unlinked_row(&found.id, &mut body, content);
         root_rows(&mut header, &root_of_path, true);
         root_rows(&mut body, &root_of_path, true);
         root_conditions(&mut header, &root_of_read);
@@ -412,6 +415,12 @@ impl Expansion<'_> {
                 Some(vec![list_node(SHAPE_KEY_LIST, SHAPE_KEY_TITLE, self.content.list(SHAPE_KEY_LIST), 0)])
             }
             PanelTemplate::GreasePencilLayerTree => Some(vec![layer_tree_node(self.content.stroke_layers.as_ref())]),
+            PanelTemplate::BoneCollectionTree => {
+                Some(vec![bone_collection_node(self.content.bone_collections.as_ref())])
+            }
+            PanelTemplate::LightLinkingCollection => {
+                light_link_node(self.panel_id, self.content).map(|list| vec![list])
+            }
             PanelTemplate::AssetShelfPopover => {
                 let site = TemplateSite {
                     template: PanelTemplate::AssetShelfPopover,

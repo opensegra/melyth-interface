@@ -1,5 +1,5 @@
 use melyth_actions::grease_pencil_data_action::LayerDropPlace;
-use melyth_engine_session::part_lists::{StrokeTreeNodeKind, StrokeTreeRow};
+use melyth_engine_session::part_lists::{BoneCollectionTree, StrokeTreeNodeKind, StrokeTreeRow};
 use melyth_interface_draw::point_rect::RegionPoint;
 
 use crate::hit_path::hit_list::{HitAction, HitList, HitTarget};
@@ -7,12 +7,14 @@ use crate::hit_path::list_row_drop::{ListRowDrop, RowLanding};
 use crate::hit_path::pressed_operation::PressedOperation;
 use crate::hit_path::region_event::{LogicalPointerButton, RegionEvent};
 use crate::interface_widgets::pointer_thresholds::PointerThresholds;
+use crate::panels::bone_collection_rows::BONE_COLLECTIONS;
 use crate::panels::properties_content::{ListRowOperator, PropertiesContent};
 use crate::panels::stroke_layer_rows::LAYER_TREE_LIST;
 use crate::region::melyth_region_lists::SHAPE_KEYS;
 
 const GROUP_MENU: &str = "GREASE_PENCIL_MT_group_context_menu";
 const SHAPE_KEY_MENU: &str = "MESH_MT_shape_key_tree_context_menu";
+const BONE_COLLECTION_MENU: &str = "ARMATURE_MT_collection_tree_context_menu";
 const CANCEL_KEY: &str = "escape";
 
 #[derive(Clone, Debug, PartialEq)]
@@ -48,29 +50,43 @@ fn half_of(fraction: f32) -> LayerDropPlace {
     if fraction < 0.5 { LayerDropPlace::Above } else { LayerDropPlace::Below }
 }
 
-fn holds_rows(tree: &[StrokeTreeRow], group: usize) -> bool {
-    tree.get(group).zip(tree.get(group + 1)).is_some_and(|(group, next)| next.depth > group.depth)
+fn holds_rows(depths: &[usize], group: usize) -> bool {
+    depths.get(group).zip(depths.get(group + 1)).is_some_and(|(group, next)| next > group)
 }
 
-fn is_inside(tree: &[StrokeTreeRow], group: usize, row: usize) -> bool {
-    let Some(depth) = tree.get(group).map(|found| found.depth) else { return false };
+fn is_inside(depths: &[usize], group: usize, row: usize) -> bool {
+    let Some(depth) = depths.get(group) else { return false };
 
-    row > group && tree.get(group + 1..=row).is_some_and(|between| between.iter().all(|found| found.depth > depth))
+    row > group && depths.get(group + 1..=row).is_some_and(|between| between.iter().all(|found| found > depth))
 }
 
-fn tree_place(tree: &[StrokeTreeRow], from: usize, onto: usize, fraction: f32) -> Option<LayerDropPlace> {
-    if is_inside(tree, from, onto) {
+fn third_of(depths: &[usize], onto: usize, fraction: f32) -> LayerDropPlace {
+    if fraction < 1.0 / 3.0 {
+        LayerDropPlace::Above
+    } else if fraction < 2.0 / 3.0 || holds_rows(depths, onto) {
+        LayerDropPlace::Into
+    } else {
+        LayerDropPlace::Below
+    }
+}
+
+fn layer_place(tree: &[StrokeTreeRow], from: usize, onto: usize, fraction: f32) -> Option<LayerDropPlace> {
+    let depths: Vec<usize> = tree.iter().map(|row| row.depth).collect();
+
+    if is_inside(&depths, from, onto) {
         return None;
     }
 
-    let target = tree.get(onto)?;
-
-    Some(match target.kind {
+    Some(match tree.get(onto)?.kind {
         StrokeTreeNodeKind::Layer => half_of(fraction),
-        StrokeTreeNodeKind::Group(_) if fraction < 1.0 / 3.0 => LayerDropPlace::Above,
-        StrokeTreeNodeKind::Group(_) if fraction < 2.0 / 3.0 || holds_rows(tree, onto) => LayerDropPlace::Into,
-        StrokeTreeNodeKind::Group(_) => LayerDropPlace::Below,
+        StrokeTreeNodeKind::Group(_) => third_of(&depths, onto, fraction),
     })
+}
+
+fn collection_place(tree: &BoneCollectionTree, from: usize, onto: usize, fraction: f32) -> Option<LayerDropPlace> {
+    let depths: Vec<usize> = tree.rows.iter().map(|row| row.depth).collect();
+
+    (!is_inside(&depths, from, onto)).then(|| third_of(&depths, onto, fraction))
 }
 
 fn place_of(content: &PropertiesContent, held: &ListRowOperator, onto: usize, fraction: f32) -> Option<LayerDropPlace> {
@@ -79,7 +95,8 @@ fn place_of(content: &PropertiesContent, held: &ListRowOperator, onto: usize, fr
     }
 
     match held.list.as_str() {
-        LAYER_TREE_LIST => tree_place(&content.stroke_layers.as_ref()?.tree, held.index, onto, fraction),
+        LAYER_TREE_LIST => layer_place(&content.stroke_layers.as_ref()?.tree, held.index, onto, fraction),
+        BONE_COLLECTIONS => collection_place(content.bone_collections.as_ref()?, held.index, onto, fraction),
         SHAPE_KEYS => Some(half_of(fraction)).filter(|place| onto > 0 || *place == LayerDropPlace::Below),
         _ => None,
     }
@@ -87,7 +104,7 @@ fn place_of(content: &PropertiesContent, held: &ListRowOperator, onto: usize, fr
 
 fn can_be_dragged(row: &ListRowOperator) -> bool {
     match row.list.as_str() {
-        LAYER_TREE_LIST => true,
+        LAYER_TREE_LIST | BONE_COLLECTIONS => true,
         SHAPE_KEYS => row.index > 0,
         _ => false,
     }
@@ -122,6 +139,7 @@ pub fn row_menu_at<'hits>(
 
     match row.list.as_str() {
         SHAPE_KEYS => Some((row, SHAPE_KEY_MENU)),
+        BONE_COLLECTIONS => Some((row, BONE_COLLECTION_MENU)),
         LAYER_TREE_LIST => {
             let node = content.stroke_layers.as_ref()?.tree.get(row.index)?;
 
@@ -194,7 +212,7 @@ mod tests {
     use crate::hit_path::hit_list::WidgetId;
     use crate::hit_path::region_event::KeyModifiers;
     use melyth_action_values::grease_pencil::grease_pencil_choices::GroupColorTag;
-    use melyth_engine_session::part_lists::{StrokeLayerLists, StrokeTreeParent};
+    use melyth_engine_session::part_lists::{BoneCollectionRow, StrokeLayerLists, StrokeTreeParent};
     use melyth_interface_draw::point_rect::PointRect;
 
     fn node(name: &str, depth: usize, is_group: bool) -> StrokeTreeRow {
@@ -279,6 +297,28 @@ mod tests {
         assert_eq!(dragged(5.0, 18.0), None);
         assert_eq!(dragged(5.0, 30.0), None);
         assert_eq!(dragged(5.0, 55.0).map(|dropped| dropped.onto), Some(2));
+    }
+
+    #[test]
+    fn a_bone_collection_lands_inside_any_other_but_not_its_own_child() {
+        let row = |depth: usize| BoneCollectionRow {
+            name: depth.to_string(),
+            depth,
+            has_children: false,
+            is_expanded: true,
+            is_visible: true,
+            are_ancestors_visible: true,
+            is_solo: false,
+            is_editable: true,
+            holds_active_bone: false,
+            holds_selected_bones: false,
+        };
+        let tree = BoneCollectionTree { rows: vec![row(0), row(1), row(0)], ..BoneCollectionTree::default() };
+
+        assert_eq!(collection_place(&tree, 0, 1, 0.5), None);
+        assert_eq!(collection_place(&tree, 2, 1, 0.5), Some(LayerDropPlace::Into));
+        assert_eq!(collection_place(&tree, 1, 2, 0.9), Some(LayerDropPlace::Below));
+        assert_eq!(collection_place(&tree, 2, 0, 0.9), Some(LayerDropPlace::Into));
     }
 
     #[test]

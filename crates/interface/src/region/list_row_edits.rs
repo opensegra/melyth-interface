@@ -1,12 +1,15 @@
 use melyth_action_values::rigging::mesh_marker_operations::{ShapeKeyOperation, ShapeKeySettings};
+use melyth_actions::actions_rigging::rigging_actions::RiggingAction;
 use melyth_actions::grease_pencil_data_action::{GreasePencilDataAction, LayerDropPlace};
 use melyth_actions::mesh::mesh_data_actions::mesh_data_action::MeshDataAction;
 use melyth_actions::object::object_data_actions::object_data_action::ObjectDataAction;
 use melyth_actions::operator_ids::Action;
+use melyth_engine_session::part_lists::BoneCollectionTree;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 
 use crate::hit_path::list_row_drop::ListRowDrop;
+use crate::panels::bone_collection_rows::{BONE_COLLECTIONS, bone_collection_root};
 use crate::panels::list_row_names::named_row;
 use crate::panels::properties_content::ListRowOperator;
 use crate::panels::stroke_layer_rows::{LAYER_TREE_LIST, tree_node_root};
@@ -37,11 +40,22 @@ fn attribute_name(engine: &dyn SnapshotReads, row: &ListRowOperator) -> Option<S
     names.into_iter().nth(row.index)
 }
 
+fn active_bone_collections(engine: &dyn SnapshotReads) -> Option<BoneCollectionTree> {
+    engine.part_lists(engine.active_part()?).bone_collections
+}
+
 fn name_path(engine: &dyn SnapshotReads, row: &ListRowOperator) -> Option<String> {
     if row.list == LAYER_TREE_LIST {
         let lists = active_stroke_layers(engine)?;
 
         return Some(format!("{}.name", tree_node_root(&lists.data_name, lists.tree.get(row.index)?)));
+    }
+
+    if row.list == BONE_COLLECTIONS {
+        let tree = active_bone_collections(engine)?;
+        let found = tree.rows.get(row.index).filter(|found| found.is_editable)?;
+
+        return Some(format!("{}.name", bone_collection_root(&tree.armature_name, &found.name)));
     }
 
     let part = engine.active_part()?;
@@ -109,6 +123,15 @@ pub fn list_row_drop_action(engine: &dyn SnapshotReads, dropped: &ListRowDrop) -
             Some(Action::GreasePencilData(GreasePencilDataAction::LayerDrop {
                 name: tree.get(dropped.from)?.name.clone(),
                 target: tree.get(dropped.onto)?.name.clone(),
+                place: dropped.place,
+            }))
+        }
+        BONE_COLLECTIONS => {
+            let rows = active_bone_collections(engine)?.rows;
+
+            Some(Action::Rigging(RiggingAction::DropBoneCollection {
+                name: rows.get(dropped.from)?.name.clone(),
+                target: rows.get(dropped.onto)?.name.clone(),
                 place: dropped.place,
             }))
         }

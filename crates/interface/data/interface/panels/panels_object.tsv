@@ -78,16 +78,18 @@ node	body	1	when Object.motion_path		property	property.color_post	MotionPath.col
 panel	object	OBJECT_PT_shading	Shading		1	0	3fff8f40000fe7f3c03f9fcf1ffffffff	
 panel	object	OBJECT_PT_light_linking	Light Linking	OBJECT_PT_shading	1	0		
 node	body	0			operator	template.ID	Data-Block		
-node	body	0	when ObjectLightLinking.receiver_collection		operator	template.light_linking_collection	Light Linking Collection		
-node	body	0	when ObjectLightLinking.receiver_collection		operator	object.light_linking_receivers_link		ADD	
-node	body	0	when ObjectLightLinking.receiver_collection		operator	object.light_linking_unlink_from_collection		REMOVE	
-node	body	0	when ObjectLightLinking.receiver_collection		submenu	OBJECT_MT_light_linking_context_menu		DOWNARROW_HLT	
+node	body	0	when ObjectLightLinking.receiver_collection		column	0
+node	body	1			operator	template.light_linking_collection	Light Linking Collection		
+node	body	1			operator	object.light_linking_receivers_link		ADD	
+node	body	1			operator	object.light_linking_unlink_from_collection		REMOVE	
+node	body	1			submenu	OBJECT_MT_light_linking_context_menu		DOWNARROW_HLT	
 panel	object	OBJECT_PT_shadow_linking	Shadow Linking	OBJECT_PT_shading	1	0		
 node	body	0			operator	template.ID	Data-Block		
-node	body	0	when ObjectLightLinking.blocker_collection		operator	template.light_linking_collection	Light Linking Collection		
-node	body	0	when ObjectLightLinking.blocker_collection		operator	object.light_linking_blockers_link		ADD	
-node	body	0	when ObjectLightLinking.blocker_collection		operator	object.light_linking_unlink_from_collection		REMOVE	
-node	body	0	when ObjectLightLinking.blocker_collection		submenu	OBJECT_MT_shadow_linking_context_menu		DOWNARROW_HLT	
+node	body	0	when ObjectLightLinking.blocker_collection		column	0
+node	body	1			operator	template.light_linking_collection	Light Linking Collection		
+node	body	1			operator	object.light_linking_blockers_link		ADD	
+node	body	1			operator	object.light_linking_unlink_from_collection		REMOVE	
+node	body	1			submenu	OBJECT_MT_shadow_linking_context_menu		DOWNARROW_HLT	
 panel	object	OBJECT_PT_shadow_terminator	Shadow Terminator	OBJECT_PT_shading	0	0	3ffffffffffffffc3ffffff0fffffffff	
 node	body	0	3ffc7efffffffffc3ffffff0fffffffff		property	property.shadow_terminator_normal_offset	Object.shadow_terminator_normal_offset	Normal Offset	number	0 m	
 node	body	0	3ffffffffffffffc3ffffff0fffffffff		property	property.shadow_terminator_geometry_offset	Object.shadow_terminator_geometry_offset	Geometry Offset	number	0.10	

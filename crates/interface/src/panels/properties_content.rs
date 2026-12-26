@@ -1,4 +1,4 @@
-use melyth_engine_session::part_lists::StrokeLayerLists;
+use melyth_engine_session::part_lists::{BoneCollectionTree, StrokeLayerLists};
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface_draw::layout_tree::{ChoiceOption, CurvePoints, PropertyControl, RampStop};
 use std::collections::BTreeMap;
@@ -221,6 +221,7 @@ pub struct PropertiesContent {
     pub studio_lights: Vec<InstalledLight>,
     pub exporter_panels: Vec<PanelLayout>,
     pub stroke_layers: Option<StrokeLayerLists>,
+    pub bone_collections: Option<BoneCollectionTree>,
 }
 
 impl PropertiesContent {

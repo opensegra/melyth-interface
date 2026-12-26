@@ -8,6 +8,7 @@ use crate::hit_path::pressed_operation::PressedOperation;
 use crate::hit_path::region_event::{CursorShape, LogicalPointerButton, RegionCommand, RegionEvent, RegionReply};
 use crate::layout::default_theme::default_theme;
 use crate::layout::header_side::HeaderSide;
+use crate::panels::light_link_rows::is_light_link_list;
 use crate::panels::properties_content::PropertiesContent;
 use crate::panels::template_widgets::texture_user_path;
 use melyth_action_values::data_keys::key_field::FieldKey;
@@ -18,6 +19,7 @@ use melyth_screen_values::screen_layout::editor_kind::PropertiesTab;
 
 use crate::layout::header_strip::{HeaderStrip, LaidOutHeader, scrolled_by};
 use crate::layout::kept_header::KeptHeader;
+use crate::region::chosen_links::ChosenLinks;
 use crate::region::draw_translation::{moved_event, moved_rect};
 use crate::region::interface_region::InterfaceRegion;
 use crate::region::live_property::LiveProperty;
@@ -47,6 +49,7 @@ pub struct PropertiesEditor {
     pub(super) navigation: Option<PropertiesNavigation>,
     pub(super) content: Arc<PropertiesContent>,
     pub(super) chosen_texture_user: Option<String>,
+    pub(super) chosen_links: ChosenLinks,
     pub(super) content_stale: bool,
     pub(super) header_side: HeaderSide,
     pub(super) rail_on_right: bool,
@@ -105,6 +108,7 @@ impl PropertiesEditor {
             navigation: None,
             content: Arc::default(),
             chosen_texture_user: None,
+            chosen_links: ChosenLinks::default(),
             content_stale: false,
             header_side: HeaderSide::Top,
             rail_on_right: false,
@@ -221,7 +225,8 @@ impl PropertiesEditor {
         &self.content
     }
 
-    pub fn set_content(&mut self, content: PropertiesContent) -> bool {
+    pub fn set_content(&mut self, mut content: PropertiesContent) -> bool {
+        self.chosen_links.mark_active(&mut content);
         if content == *self.content {
             return false;
         }
@@ -555,6 +560,7 @@ impl PropertiesEditor {
 
         let mut reply = region.respond(&moved_event(event, RegionPoint { x: -origin.x, y: -origin.y }));
         let mut chosen_user = None;
+        let mut chosen_link = None;
 
         reply.commands.retain(|command| match command {
             RegionCommand::SetProperty { field: path, value: ShownValue::Choice(user), .. }
@@ -564,10 +570,23 @@ impl PropertiesEditor {
 
                 false
             }
+            RegionCommand::RunOperator { operation: PressedOperation::ListRow(row) }
+                if is_light_link_list(&row.list) =>
+            {
+                chosen_link = Some(row.clone());
+
+                false
+            }
             _ => true,
         });
         if let Some(user) = chosen_user {
             self.chosen_texture_user = Some(user);
+            self.content_stale = true;
+            reply.redraw = true;
+        }
+
+        if let Some(row) = chosen_link {
+            self.chosen_links.choose(&self.content, &row);
             self.content_stale = true;
             reply.redraw = true;
         }

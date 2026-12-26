@@ -63,7 +63,10 @@ pub fn properties_content_of(
         add_texture_users(engine, mode, part, physics.part.as_ref(), chosen_texture_user, &mut content);
     let engine_lists = engine_lists_of(engine, part, mode, physics.part.as_ref());
 
-    content.stroke_layers = part.and_then(|id| engine.part_lists(id).stroke_layers);
+    if let Some(lists) = part.map(|id| engine.part_lists(id)) {
+        content.stroke_layers = lists.stroke_layers;
+        content.bone_collections = lists.bone_collections;
+    }
     if let Some(lists) = &content.stroke_layers {
         let reads = stroke_layer_reads(lists).into_iter().map(|(path, shown)| (path.to_owned(), shown));
 

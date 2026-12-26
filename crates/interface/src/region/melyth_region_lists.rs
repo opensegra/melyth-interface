@@ -1,3 +1,4 @@
+use crate::panels::bone_collection_rows::{BONE_COLLECTIONS, armature_root};
 use crate::panels::list_site::list_of_key;
 use crate::panels::modifier_widget_keys::{CACHE_FILE_KEY, CACHE_LAYERS_KEY, stack_place_of_key, stack_widget_key};
 use crate::panels::properties_content::ListContent;
@@ -6,6 +7,7 @@ use crate::region::annotation_rows::{ANNOTATION_LAYERS, AnnotationSubject, annot
 use crate::region::collection_exporter_rows::{EXPORTERS, exporter_row_action};
 use crate::region::gltf_variant_rows::{gltf_variant_lists_of, gltf_variant_row_request};
 use crate::region::keying_set_rows::{keying_set_lists_of, keying_set_row_request};
+use crate::region::light_link_reading::light_link_lists_of;
 use crate::region::melyth_region_list_rows::ListRowRequest;
 use crate::region::melyth_region_physics_lists::physics_card_row_request;
 use crate::region::scene_list_rows::{scene_list_row_request, scene_lists_of};
@@ -19,7 +21,7 @@ use melyth_actions::actions_physics::particle_action::ParticleAction;
 use melyth_actions::mesh::mesh_data_actions::mesh_data_action::MeshDataAction;
 use melyth_actions::object::object_data_actions::object_data_action::ObjectDataAction;
 use melyth_actions::operator_ids::Action;
-use melyth_engine_session::part_lists::NamedRows;
+use melyth_engine_session::part_lists::{BoneCollectionTree, NamedRows};
 use melyth_engine_session::physics_facts::PartPhysicsFacts;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
@@ -54,6 +56,12 @@ pub fn listed(rows: Vec<String>, active: Option<usize>) -> ListContent {
 
 fn listed_rows(rows: NamedRows) -> ListContent {
     listed(rows.names, rows.active)
+}
+
+fn bone_collection_list(tree: &BoneCollectionTree) -> (String, ListContent) {
+    let names = tree.rows.iter().map(|row| row.name.clone()).collect();
+
+    (BONE_COLLECTIONS.to_owned(), listed(names, tree.active_row))
 }
 
 pub fn engine_lists_of(
@@ -99,6 +107,8 @@ pub fn engine_lists_of(
     }
 
     lists.extend(found.stroke_layers.iter().flat_map(stroke_layer_list_rows));
+    lists.extend(found.bone_collections.iter().map(bone_collection_list));
+    lists.extend(light_link_lists_of(&found));
 
     lists.extend(engine.part_shape_keys(part_id).map(|(_, keys)| {
         let names = keys.keys.iter().map(|key| key.name.clone()).collect();
@@ -140,6 +150,12 @@ pub fn list_row_request(
 
     if let Some(built) = scene_row.or_else(|| keying_set_row_request(engine, list, row.index)) {
         return Some(ListRowRequest::Action(Box::new(built)));
+    }
+
+    if list == BONE_COLLECTIONS {
+        let armature = armature_root(&content.bone_collections.as_ref()?.armature_name);
+
+        return Some(ListRowRequest::Text { path: format!("{armature}.collections.active_name"), text: name });
     }
 
     if let Some(built) = stroke_list_row_action(engine, list, (row.index, &name)) {
