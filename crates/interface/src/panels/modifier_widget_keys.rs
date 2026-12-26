@@ -18,6 +18,10 @@ pub fn modifier_widget_key(index: usize, name: &str) -> String {
     format!("{MODIFIER_KEY_PREFIX}{index}.{name}")
 }
 
+pub fn modifier_ramp_key(root: &str, name: &str) -> String {
+    format!("{root}.{name}")
+}
+
 pub fn modifier_index_of_key(key: &str, name: &str) -> Option<usize> {
     let (index, keyed_name) = words_after(key, &["modifier"], '.')?.split_once('.')?;
 

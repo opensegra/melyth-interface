@@ -541,7 +541,7 @@ node	body	1		column	1
 node	body	2		operator	texture.slot_move		TRIA_UP	
 node	body	2		operator	texture.slot_move.down		TRIA_DOWN	
 node	body	2		operator	menu.TEXTURE_MT_context_menu		DOWNARROW_HLT	
-node	body	0		operator	template.ID	Data-Block		#748
+node	body	0		prop	settings.active_texture	ParticleSettings.active_texture		pointer=Texture
 subpanel	Animation	-1		1	WORLD_PT_animation
 node	body	0		column	1
 node	body	1		operator	template.action.particle_settings	Action		

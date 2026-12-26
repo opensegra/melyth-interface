@@ -13527,3 +13527,19 @@ by its place in the list, as in the reference, so deleting a layer above it move
 Nothing waits for #158 in the interface any more.
 
 **Proved by** a test in the same file: written, not yet run.
+
+## D-22476 · Physics panels show their color ramps and textures
+
+**Where:** `crates/interface/src/region/color_ramp_content.rs`, `crates/interface/src/panels/physics_layouts.rs`
+
+2026-12-26: the falloff and velocity ramps of a Dynamic Paint brush and the grid display ramp of a fluid domain are live.
+A `ramp` line in a layout table names the field, and the ramp shown is found by the modifier's path and that field, so two
+ramps in one card stay apart. The code that names and reads back ramp ids moved to a file of its own.
+
+The textures of force fields, of the active particle texture slot and of fluid flows are pointer rows, typed by name and
+cleared with the cross. The flow texture was drawn as a text row before, and the engine refused it.
+
+Nothing waits for #748 in the interface any more.
+
+**Proved by** tests in both files and in `crates/hosting/tests/hosting/region_properties/physics_lists.rs`: written, not
+yet run.

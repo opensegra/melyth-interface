@@ -15,20 +15,18 @@ use melyth_action_values::sculpt_paint::brush::BrushCurve;
 use melyth_action_values::sculpt_paint::modes::PaintMode;
 use melyth_actions::data::DataAction;
 use melyth_actions::operator_ids::Action;
-use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface_draw::area_drag::{AreaDrag, AreaDragStep};
-use melyth_interface_draw::layout_tree::RampStop;
 use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
 
-const RAMP_PREFIX: &str = "colour_ramp.";
+use crate::region::color_ramp_content::{
+    PAINT_BRUSH_OWNER, RAMP_PREFIX, TEXTURE_OWNER, parse_ramp_owner, ramp_content_of, ramp_locals,
+};
 use crate::region::melyth_region_modifier_content::{CURVE_MAPPING_PREFIX, mapping_curve_content};
 use crate::region::stroke_brush_owner::active_stroke_brush;
 
-const PAINT_BRUSH_OWNER: &str = "paint_brush";
 const STROKE_BRUSH_OWNER: &str = "stroke_brush";
 const STROKE_THICKNESS: &str = "stroke_thickness";
-const TEXTURE_OWNER: &str = "texture";
 const TOOL_FAMILY: &str = "tool";
 const TEXTURE_FAMILY: &str = "texture";
 const INTERFACE_SCALE: f32 = 1.0;
@@ -58,36 +56,6 @@ pub fn paint_mode_of(mode: ViewportMode) -> Option<PaintMode> {
         ViewportMode::SculptCurves => Some(PaintMode::SculptCurves),
         ViewportMode::Object | ViewportMode::Edit | ViewportMode::Pose => None,
     }
-}
-
-fn rgba_of(colour: [f32; 4]) -> Rgba {
-    Rgba::new(colour[0], colour[1], colour[2], colour[3])
-}
-
-fn ramp_content_of(control_id: String, owner: ColorRampOwner, stops: &[(f32, [f32; 4])], active: usize) -> RampContent {
-    RampContent {
-        control_id,
-        owner: CurveWidgetOwner::Ramp(owner),
-        stops: stops
-            .iter()
-            .map(|(position, colour)| RampStop { position: *position, colour: rgba_of(*colour) })
-            .collect(),
-        active: (active < stops.len()).then_some(active),
-    }
-}
-
-fn ramp_locals(ramp: &RampContent, content: &mut PropertiesContent) {
-    let Some(stop) = ramp.active.and_then(|index| ramp.stops.get(index)) else { return };
-
-    let colour = stop.colour;
-
-    content.local_values.extend([
-        (format!("{}{}", ramp.control_id, ramp_position_suffix()), ShownValue::Real(f64::from(stop.position))),
-        (
-            format!("{}{}", ramp.control_id, ramp_colour_suffix()),
-            ShownValue::Reals([colour.red, colour.green, colour.blue, colour.alpha].map(f64::from).to_vec()),
-        ),
-    ]);
 }
 
 fn add_stroke_curves(engine: &dyn SnapshotReads, content: &mut PropertiesContent) {
@@ -250,17 +218,6 @@ pub fn area_drag_request(content: &PropertiesContent, drag: &AreaDrag) -> Option
     };
 
     Some(Action::Data(DataAction::EditCurveMapping { owner, edit, gesture: Some(drag.gesture) }))
-}
-
-fn parse_ramp_owner(paint_mode: Option<PaintMode>, control_id: &str) -> Option<ColorRampOwner> {
-    let owner = control_id.strip_prefix(RAMP_PREFIX)?;
-    if owner == PAINT_BRUSH_OWNER {
-        return Some(ColorRampOwner::PaintBrush { paint_mode });
-    }
-
-    let texture: u64 = owner.strip_prefix(TEXTURE_OWNER)?.strip_prefix('.')?.parse().ok()?;
-
-    Some(ColorRampOwner::Texture { texture })
 }
 
 pub fn parse_widget_property_request(

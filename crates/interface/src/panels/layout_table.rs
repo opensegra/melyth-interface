@@ -291,6 +291,7 @@ impl LayoutBuilder<'_> {
             },
             "profile" => self.site().curve_node(PROFILE_KEY)?,
             "mapping" => self.site().curve_node(argument(0))?,
+            "ramp" => self.site().ramp_node(argument(0))?,
             "computed" => self.site().computed_node(argument(0), argument(1))?,
             "projectors" => self.site().projector_nodes()?,
             "cachefile" => self.site().cache_file_nodes(),

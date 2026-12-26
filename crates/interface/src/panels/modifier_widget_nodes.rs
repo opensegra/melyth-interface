@@ -4,14 +4,15 @@ use crate::fields::panel_field::PanelField;
 use crate::hit_path::pressed_operation::PressedOperation;
 use crate::panels::list_box_node::list_node;
 use crate::panels::modifier_command::ModifierCommand;
+use crate::panels::modifier_widget_keys::{
+    CACHE_FILE_KEY, CACHE_FILE_OPEN, CACHE_FILE_RELOAD, CACHE_FILE_UNLINK, CACHE_LAYER_ADD, CACHE_LAYER_MOVE,
+    CACHE_LAYER_REMOVE, CACHE_LAYERS_KEY, PROJECTORS_KEY, modifier_ramp_key, modifier_widget_key,
+};
 use crate::panels::panel_row::PanelRow;
 use crate::panels::properties_content::PropertiesContent;
 use crate::panels::property_definitions::property_definition;
-use crate::panels::modifier_widget_keys::{
-    CACHE_FILE_KEY, CACHE_FILE_OPEN, CACHE_FILE_RELOAD, CACHE_FILE_UNLINK, CACHE_LAYER_ADD, CACHE_LAYER_MOVE,
-    CACHE_LAYER_REMOVE, CACHE_LAYERS_KEY, PROJECTORS_KEY, modifier_widget_key,
-};
 use crate::panels::template_texts::{TemplateText, template_text, template_words};
+use crate::panels::template_widgets::ramp_nodes;
 
 const CACHE_ROOT_MARK: char = '@';
 const PATH_SEPARATOR: char = '.';
@@ -37,6 +38,13 @@ impl ModifierWidgetSite<'_> {
             view: curve.view,
             enabled: true,
         })
+    }
+
+    pub fn ramp_node(&self, name: &str) -> Option<PanelRow> {
+        let ramp = self.content.ramp_of(&modifier_ramp_key(self.root, name))?;
+        let children = ramp_nodes(&ramp.control_id, ramp.stops.clone(), ramp.active);
+
+        Some(PanelRow::Column { children, aligned: false, heading: None })
     }
 
     pub fn computed_node(&self, name: &str, icon: &str) -> Option<PanelRow> {
