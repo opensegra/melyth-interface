@@ -112,6 +112,21 @@ fn dragging_a_tile_hands_its_payload_to_the_host() -> TestOutcome {
 }
 
 #[test]
+fn the_display_button_of_a_brush_shelf_opens_its_settings() -> TestOutcome {
+    let mut atlas = load_system_atlas()?;
+    let mut dock = AssetShelfDockRegion::new(AssetShelfSpec { shelf: Some("brush_sculpt".to_owned()), ..shelf() });
+    let (_, hits) = dock.laid_out(&mut atlas);
+    let display = hits.targets.iter().find(|target| target.control_id == "display").ok_or("no display")?.rect;
+
+    let opened = dock.respond(&pressed(display.x + 2.0, display.y + 2.0));
+    let settings = PressedOperation::Popover { panel: "ASSETSHELF_PT_display".to_owned() };
+
+    assert_eq!(opened.commands, vec![RegionCommand::RunOperator { operation: settings }]);
+
+    Ok(())
+}
+
+#[test]
 fn the_display_menu_opens_as_a_host_menu_and_its_choice_comes_back() -> TestOutcome {
     let mut atlas = load_system_atlas()?;
     let mut dock = AssetShelfDockRegion::new(shelf());

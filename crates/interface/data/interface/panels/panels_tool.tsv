@@ -583,7 +583,7 @@ node	body	0			property	property.tile_offset	Paint.tile_offset	Tile Offset	number
 node	body	0			separator
 node	body	0			label	Symmetrize
 node	body	0			property	property.symmetrize_direction	Sculpt.symmetrize_direction	Direction	choice	-X to +X	
-node	body	0			property	property.merge_tolerance		Merge Distance	number	0.00050	
+node	body	0			property	property.merge_tolerance	ToolSettings.symmetrize_merge_tolerance	Merge Distance	number	0.00050	
 node	body	0			operator	sculpt.symmetrize	Symmetrize		
 panel	tool.sculpt	VIEW3D_PT_sculpt_options	Options		1	0	1fff800000000000000000008000080	
 node	body	0			property	property.show_low_resolution	Paint.show_low_resolution	Fast Navigate	toggle	1	

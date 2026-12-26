@@ -45,7 +45,7 @@ node	body	0			operator	template.image_views	Image Views
 panel	output	RENDER_PT_output_color_management	Color Management	RENDER_PT_output	1	0		
 node	body	0			property	property.color_management	ImageFormatSettings.color_management	 	choice	Follow Scene	
 node	body	0	when		active	render.save_output
-node	body	1	when render.image_settings.has_linear_colorspace && render.image_settings.color_management == "OVERRIDE"		property	property.name		Color Space	text		
+node	body	1	when render.image_settings.has_linear_colorspace && render.image_settings.color_management == "OVERRIDE"		property	property.name	ColorManagedInputColorspaceSettings.name	Color Space	choice		
 node	body	0			property	property.display_device	ColorManagedDisplaySettings.display_device	Display	choice	sRGB	
 node	body	0			separator
 node	body	0			operator	template.colormanaged_view_settings	Colormanaged View Settings		

@@ -602,7 +602,7 @@ panel	header.shading	CYCLES_VIEW3D_PT_shading_render_pass	Render Pass	VIEW3D_PT_
 node	body	0			property	property.render_pass	View3DShading.render_pass	Render Pass	choice	Combined	
 panel	header.shading	CYCLES_VIEW3D_PT_shading_debug	Debug	VIEW3D_PT_shading	0	0	when render.engine == "CYCLES" && PreferencesExperimental.use_cycles_debug && PreferencesView.show_developer_ui && View3DShading.type == "RENDERED"	
 node	body	0	when		active	CyclesRenderSettings.use_preview_adaptive_sampling
-node	body	1			property	property.show_active_pixels		Show Active Pixels	text		
+node	body	1			property	property.show_active_pixels	View3DShading.show_active_pixels	Show Active Pixels	toggle	0	
 panel	header.shading	VIEW3D_PT_shading_compositor	Compositor	VIEW3D_PT_shading	0	0	state in engineWorkbench|engineCycles|outputMovie|freestyleOn|viewsStereo|bakeMultiresNormals|bakeMultiresDisplacement|bakeMultiresVector|engineWorkbenchOutputMovie|engineWorkbenchFreestyleOn|engineWorkbenchViewsStereo|engineWorkbenchBakeMultiresNormals|engineWorkbenchBakeMultiresDisplacement|engineWorkbenchBakeMultiresVector|engineCyclesOutputMovie|engineCyclesFreestyleOn|engineCyclesViewsStereo|engineCyclesBakeMultiresNormals|engineCyclesBakeMultiresDisplacement|engineCyclesBakeMultiresVector|outputMovieFreestyleOn|outputMovieViewsStereo|outputMovieBakeMultiresNormals|outputMovieBakeMultiresDisplacement|outputMovieBakeMultiresVector|freestyleOnViewsStereo|freestyleOnBakeMultiresNormals|freestyleOnBakeMultiresDisplacement|freestyleOnBakeMultiresVector|viewsStereoBakeMultiresNormals|viewsStereoBakeMultiresDisplacement|viewsStereoBakeMultiresVector|shadingMaterial|shadingRendered|shadingSceneWorld	
 node	body	0			row	0
 node	body	1			property	property.use_compositor	View3DShading.use_compositor	Compositor	expanded	Disabled	
@@ -873,11 +873,11 @@ panel	header.vr_visibility	VIEW3D_PT_vr_session_view_object_type_visibility	Sele
 node	body	0			label	Selectability & Visibility
 panel	header.asset_shelf	ASSETSHELF_PT_display	Display Settings		0	0	when context.asset_shelf	
 node	body	0			property	property.preview_size	AssetShelf.preview_size	Size	number	0	
-node	body	0			property	property.show_names		Names	toggle	0	
+node	body	0			property	property.show_names	AssetShelf.show_names	Names	toggle	0	
 panel	header.asset_shelf	ASSETSHELF_PT_filter	Filter	ASSETSHELF_PT_display	0	0		
 node	body	0			column	0
 node	body	1			property	property.asset_access	PreferencesView.asset_access	Access	choice	Online and Offline	
-node	body	0			property	property.use_filter_brushes_by_tool		By Active Tool	toggle	0	
+node	body	0			property	property.use_filter_brushes_by_tool	PreferencesView.use_filter_brushes_by_tool	By Active Tool	toggle	0	
 panel	header.asset_shelf	ASSETSHELF_PT_catalog_selector	Catalog Selector		0	0	never	
 panel	header.asset_shelf	ASSETSHELF_PT_popover_panel	Asset Shelf Panel		0	0	never	
 node	body	0			property	property.search_filter		Display Filter	text		

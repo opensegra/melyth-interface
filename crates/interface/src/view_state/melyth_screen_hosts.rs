@@ -56,6 +56,7 @@ pub struct ScreenHosts {
     pub chrome_digests: HashMap<AreaKey, u64>,
     pub shelf_views: HashMap<String, ShelfView>,
     pub shelf_view_revision: u64,
+    pub shelf_tool: Option<String>,
     pub view_stamp: ScreenViewStamp,
     pub file_select_reply: Option<FileSelectReply>,
     pub l16_tools: HashMap<AreaKey, L16ToolsHostState>,
@@ -81,6 +82,7 @@ impl Default for ScreenHosts {
             chrome_digests: HashMap::new(),
             shelf_views: HashMap::new(),
             shelf_view_revision: 0,
+            shelf_tool: None,
             view_stamp: ScreenViewStamp::default(),
             file_select_reply: None,
             l16_tools: HashMap::new(),
@@ -158,6 +160,16 @@ impl ScreenHosts {
 
     pub fn shelf_view(&mut self, shelf_id: &str, preview_points: f32) -> &mut ShelfView {
         self.shelf_views.entry(shelf_id.to_owned()).or_insert_with(|| ShelfView::starting(preview_points, true))
+    }
+
+    pub fn adopt_shelf_tool(&mut self, tool: Option<String>) -> bool {
+        if self.shelf_tool == tool {
+            return false;
+        }
+
+        self.shelf_tool = tool;
+
+        true
     }
 
     pub fn note_shelf_view_changed(&mut self) {

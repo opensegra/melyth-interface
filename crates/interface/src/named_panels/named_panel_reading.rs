@@ -3,6 +3,7 @@ use std::collections::HashMap;
 use melyth_actions::press_plan::PressPlan;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
+use melyth_interface_draw::layout_tree::PropertyControl;
 
 use crate::named_panels::active_name::{active_name_plan, active_name_reads, marker_name_plan, marker_name_reads};
 use crate::named_panels::named_panel::{NamedPanel, NamingPlace};
@@ -10,6 +11,7 @@ use crate::named_panels::repository_rows::{
     DIRECTORY_FIELD, SOURCE_FIELD, repository_list, repository_reads, repository_rename, repository_request,
     repository_row_action, source_control,
 };
+use crate::named_panels::shelf_display::{ShelfDisplayShown, shelf_display_control};
 use crate::panels::list_row_names::{REPOSITORIES, named_row};
 use crate::panels::panel_definition::PanelDefinition;
 use crate::panels::panel_row::RegionLayout;
@@ -19,7 +21,17 @@ use crate::panels::properties_content::{ListRowOperator, PropertiesContent};
 use crate::region::live_property::LiveProperty;
 use crate::region::tab_layout::{panels_of_tab, property_paths_of, region_layout_of};
 
-const OWN_ROOTS: [&str; 7] = ["UserExtensionRepo", "Strip", "Node", "NlaStrip", "Bone", "Object", "TimelineMarker"];
+const OWN_ROOTS: [&str; 9] = [
+    "UserExtensionRepo",
+    "Strip",
+    "Node",
+    "NlaStrip",
+    "Bone",
+    "Object",
+    "TimelineMarker",
+    "AssetShelf",
+    "PreferencesView",
+];
 
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct NamedPanelShown {
@@ -54,17 +66,36 @@ fn shown_panels(panel: NamedPanel, content: &PropertiesContent) -> Vec<PanelDefi
     panels
 }
 
-fn panel_reads(engine: &dyn SnapshotReads, panel: NamedPanel, place: &NamingPlace) -> Vec<(String, ShownValue)> {
+fn panel_reads(
+    engine: &dyn SnapshotReads,
+    panel: NamedPanel,
+    place: &NamingPlace,
+    shelf: &ShelfDisplayShown,
+) -> Vec<(String, ShownValue)> {
     match panel {
         NamedPanel::ExtensionRepositories => repository_reads(engine.active_extension_repository().as_ref()),
         NamedPanel::RenameActive => active_name_reads(engine, place.space),
         NamedPanel::RenameMarker => marker_name_reads(engine, place),
+        NamedPanel::ShelfDisplay => shelf.reads(),
     }
 }
 
-pub fn named_panel_shown(engine: &dyn SnapshotReads, panel: NamedPanel, place: &NamingPlace) -> NamedPanelShown {
+fn own_control(path: &str) -> Option<PropertyControl> {
+    if path == SOURCE_FIELD {
+        return Some(source_control());
+    }
+
+    shelf_display_control(path)
+}
+
+pub fn named_panel_shown(
+    engine: &dyn SnapshotReads,
+    panel: NamedPanel,
+    place: &NamingPlace,
+    shelf: &ShelfDisplayShown,
+) -> NamedPanelShown {
     let panels = shown_panels(panel, &panel_content(engine, panel));
-    let read: HashMap<String, ShownValue> = panel_reads(engine, panel, place).into_iter().collect();
+    let read: HashMap<String, ShownValue> = panel_reads(engine, panel, place, shelf).into_iter().collect();
     let mut paths = property_paths_of(&panels);
 
     paths.extend(read.keys().cloned());
@@ -74,7 +105,7 @@ pub fn named_panel_shown(engine: &dyn SnapshotReads, panel: NamedPanel, place: &
         .map(|path| {
             let found = LiveProperty {
                 value: read.get(&path).cloned().unwrap_or(ShownValue::Missing),
-                control: (path == SOURCE_FIELD).then(source_control),
+                control: own_control(&path),
                 settable: path != DIRECTORY_FIELD,
                 arrives: None,
             };
@@ -99,6 +130,7 @@ pub fn named_panel_plan(
     match panel {
         NamedPanel::RenameActive => active_name_plan(engine, place.space, shown),
         NamedPanel::RenameMarker => marker_name_plan(engine, place, shown),
+        NamedPanel::ShelfDisplay => None,
         NamedPanel::ExtensionRepositories => {
             let active = engine.active_extension_repository()?;
             let edit = match named_row(path) {

@@ -9,7 +9,7 @@ use melyth_actions::keymap_requests::keymap_spaces::KeymapSpaces;
 use melyth_hosting::ffi_host::melyth_engine::MelythEngine;
 use melyth_hosting::ffi_screen::file_select_actions::opened_project_file;
 use melyth_hosting::ffi_screen::melyth_playback::advanced_playback;
-use melyth_hosting::ffi_screen::melyth_popup_hosted::{adopt_hosted_events, hosted_popover_of};
+use melyth_hosting::ffi_screen::melyth_popup_hosted::{adopt_hosted_events, hosted_popover_of, refresh_hosted_popover};
 use melyth_hosting::ffi_screen::melyth_screen_app_operators::{PointerPlace, pointer_place_of, ran_app_operator};
 use melyth_hosting::ffi_screen::melyth_screen_commands::{advanced_screen, drop_node_asset, routed_event};
 use melyth_hosting::ffi_screen::melyth_screen_drop::dropped_on_property;
@@ -192,6 +192,7 @@ pub struct InterfaceSession {
     cursor: CursorShape,
     hides_cursor: bool,
     hosted: std::collections::BTreeMap<u32, HostedPopover>,
+    hosted_edits_read: u64,
     known_workspaces: std::collections::BTreeMap<String, (ScreenAreaTree, bool)>,
     workspace_order: Vec<String>,
     gesture: Option<HostPointerGesture>,
@@ -263,6 +264,7 @@ impl InterfaceSession {
             popups_drawn_over: false,
             opened_at: Instant::now(),
             hosted: std::collections::BTreeMap::new(),
+            hosted_edits_read: 0,
             known_workspaces: std::collections::BTreeMap::new(),
             workspace_order: Vec::new(),
             gesture: None,

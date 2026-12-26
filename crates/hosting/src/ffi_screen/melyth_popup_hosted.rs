@@ -2,6 +2,7 @@ use crate::ffi_editor_snapshots::melyth_animation_editors_commands::apply_animat
 use crate::ffi_editor_snapshots::melyth_asset_browser_snapshot::apply_asset_browser_command;
 use crate::ffi_editor_snapshots::melyth_media_editors_snapshot::store_media_area_settings;
 use crate::ffi_host::melyth_engine::MelythEngine;
+use crate::ffi_screen::brush_shelf_popover::applied_brush_shelf_pick;
 use crate::ffi_viewport_chrome::melyth_viewport_chrome_snapshot::{
     applied_pressed_in_chrome, viewport_chrome_snapshot, viewport_chrome_snapshot_in_view,
 };
@@ -10,6 +11,8 @@ use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface::animation_editors::animation_popover::AnimationPopoverRegion;
 use melyth_interface::animation_editors::animation_snapshot::{FrameRange, SnapshotRequest};
 use melyth_interface::animation_editors::melyth_animation_editors_snapshot::animation_editors_snapshot;
+use melyth_interface::data_browsers::asset_detail_edits::AssetDetailEdit;
+use melyth_interface::data_browsers::file_browser_commands::FileBrowserCommand;
 use melyth_interface::data_browsers::file_browser_popovers::FileBrowserPopoverRegion;
 use melyth_interface::data_browsers::melyth_asset_browser_snapshot::{AssetBrowserOutcome, asset_popover_snapshot};
 use melyth_interface::data_browsers::melyth_file_browser_snapshot::{
@@ -20,25 +23,44 @@ use melyth_interface::hit_path::pressed_operation::PressedOperation;
 use melyth_interface::hit_path::region_event::{RegionCommand, RegionEvent};
 use melyth_interface::media_editors::media_area_settings::changed_area_row;
 use melyth_interface::media_editors::media_popover_region::{MediaPopoverRegion, media_popover_shown};
+use melyth_interface::named_panels::named_panel::NamedPanel;
 use melyth_interface::named_panels::named_panel_reading::{named_panel_plan, named_panel_row_plan, named_panel_shown};
 use melyth_interface::named_panels::named_panel_region::NamedPanelRegion;
+use melyth_interface::named_panels::shelf_display::{SHELF_PREFERENCES, ShelfDisplayShown, shelf_display_pick};
 use melyth_interface::popup::hosted_key::HostedKey;
 use melyth_interface::popup::hosted_region::{choice_menu_of, operation_menu_of};
+use melyth_interface::popup::melyth_brush_shelf::brush_shelf_content;
 use melyth_interface::popup::popup_reply::{PopupId, StackReply};
 use melyth_interface::popup::popup_spec::PopupContent;
 use melyth_interface::popup::popup_stack::PopupStack;
+use melyth_interface::preferences_editor::preferences_values::{preference_value, rooted_preference_path};
 use melyth_interface::region::playback_screen_rows::changed_screen_row;
 use melyth_interface::screen::melyth_popup_hosted::{
     POPOVER_SAMPLE_COUNT, PickerRequest, icon_grid_cells, supply_hosted,
 };
 use melyth_interface::screen::melyth_screen_menus::reference_menu_popup_spec;
+use melyth_interface::screen::screen_command_outcome::PreferenceSet;
 use melyth_interface::view_state::hosted_popover::{
     AnimationHost, BrowserHost, HostedPopover, MediaHost, NamedPanelHost, ViewportHost,
 };
+use melyth_interface::view_state::melyth_screen_hosts::ScreenHosts;
 use melyth_interface::view_state::screen_entry::ScreenEntry;
 use melyth_interface::viewport_chrome::viewport_chrome_snapshot::ViewportChromeSnapshot;
 use melyth_interface::viewport_chrome::viewport_popover_region::ViewportPopoverRegion;
 use std::collections::BTreeMap;
+
+#[derive(Default)]
+struct HostedAsks {
+    requests: Vec<PickerRequest>,
+    operations: Vec<PressedOperation>,
+    preferences: Vec<PreferenceSet>,
+}
+
+#[derive(Default)]
+pub struct HostedOutcome {
+    pub engine_changed: bool,
+    pub preferences: Vec<PreferenceSet>,
+}
 
 fn chrome_snapshot_of(melyth: &mut MelythEngine, view: Option<u32>) -> ViewportChromeSnapshot {
     view.and_then(|view| viewport_chrome_snapshot_in_view(melyth, view))
@@ -62,8 +84,26 @@ fn adopt_media_values(melyth: &mut MelythEngine, host: &mut MediaHost) {
     host.region.adopt(media_popover_shown(&*melyth.engine.published_snapshot(), host.popover, &host.area_key));
 }
 
-fn adopt_named_panel(melyth: &mut MelythEngine, host: &mut NamedPanelHost) {
-    host.region.adopt(named_panel_shown(&*melyth.engine.published_snapshot(), host.panel, &host.place));
+fn shelf_display_shown(melyth: &mut MelythEngine, hosts: &mut ScreenHosts, panel: NamedPanel) -> ShelfDisplayShown {
+    if panel != NamedPanel::ShelfDisplay {
+        return ShelfDisplayShown::default();
+    }
+
+    let view = brush_shelf_content(&*melyth.engine.published_snapshot())
+        .map(|content| hosts.shelf_view(&content.id, content.default_preview_size as f32).clone());
+    let preferences = hosts
+        .preferences_values
+        .iter()
+        .flat_map(|held| SHELF_PREFERENCES.map(|path| (path.to_owned(), preference_value(path, &held.values))))
+        .collect();
+
+    ShelfDisplayShown { view, preferences }
+}
+
+fn adopt_named_panel(melyth: &mut MelythEngine, hosts: &mut ScreenHosts, host: &mut NamedPanelHost) {
+    let shelf = shelf_display_shown(melyth, hosts, host.panel);
+
+    host.region.adopt(named_panel_shown(&*melyth.engine.published_snapshot(), host.panel, &host.place, &shelf));
 }
 
 fn adopt_browser_snapshot(melyth: &mut MelythEngine, entry: &mut ScreenEntry, host: &mut BrowserHost) {
@@ -121,11 +161,21 @@ pub fn hosted_popover_of(melyth: &mut MelythEngine, entry: &mut ScreenEntry, key
             let mut host =
                 NamedPanelHost { region: NamedPanelRegion::new(*panel), panel: *panel, place: place.clone() };
 
-            adopt_named_panel(melyth, &mut host);
+            adopt_named_panel(melyth, &mut entry.hosts, &mut host);
 
             Some(HostedPopover::Panel(Box::new(host)))
         }
         HostedKey::Splash => None,
+    }
+}
+
+pub fn refresh_hosted_popover(melyth: &mut MelythEngine, entry: &mut ScreenEntry, popover: &mut HostedPopover) {
+    match popover {
+        HostedPopover::Viewport(host) => host.region.adopt(chrome_snapshot_of(melyth, host.view)),
+        HostedPopover::Animation(host) => adopt_animation_snapshot(melyth, host.as_mut()),
+        HostedPopover::Media(host) => adopt_media_values(melyth, host.as_mut()),
+        HostedPopover::Panel(host) => adopt_named_panel(melyth, &mut entry.hosts, host.as_mut()),
+        HostedPopover::Browser(host) => adopt_browser_snapshot(melyth, entry, host.as_mut()),
     }
 }
 
@@ -136,8 +186,8 @@ pub fn adopt_hosted_events(
     hosted: &mut BTreeMap<u32, HostedPopover>,
     atlas: &mut GlyphAtlas,
     answered: &mut StackReply,
-) -> bool {
-    let mut engine_changed = false;
+) -> HostedOutcome {
+    let mut outcome = HostedOutcome::default();
 
     loop {
         let delivered = stack.take_hosted_events();
@@ -145,21 +195,24 @@ pub fn adopt_hosted_events(
             break;
         }
 
-        let mut requests = Vec::new();
+        let mut asks = HostedAsks::default();
 
         for (id, _, events) in delivered {
             let Some(popover) = hosted.get_mut(&id.0) else { continue };
 
-            engine_changed |= match popover {
+            outcome.engine_changed |= match popover {
                 HostedPopover::Browser(host) => {
-                    deliver_browser_events(melyth, entry, host.as_mut(), (id, events), &mut requests)
+                    deliver_browser_events(melyth, entry, host.as_mut(), (id, events), &mut asks)
                 }
-                popover => deliver_events(melyth, popover, (id, events), &mut requests, &mut answered.operations),
+                popover => deliver_events(melyth, &mut entry.hosts, popover, (id, events), &mut asks),
             };
             supply_hosted(stack, id, popover, atlas);
         }
 
-        for request in requests {
+        answered.operations.append(&mut asks.operations);
+        outcome.preferences.append(&mut asks.preferences);
+
+        for request in asks.requests {
             let opened = match request {
                 PickerRequest::Choices { owner, control_id, options, below } => {
                     stack.open_choice_menu(owner, &control_id, below, choice_menu_of(&options), atlas)
@@ -194,23 +247,30 @@ pub fn adopt_hosted_events(
     hosted.retain(|id, _| stack.popup(PopupId(*id)).is_some());
     answered.frame = stack.frame();
 
-    engine_changed
+    outcome
 }
 
 fn deliver_events(
     melyth: &mut MelythEngine,
+    hosts: &mut ScreenHosts,
     popover: &mut HostedPopover,
     (id, events): (PopupId, Vec<RegionEvent>),
-    requests: &mut Vec<PickerRequest>,
-    operations: &mut Vec<PressedOperation>,
+    asks: &mut HostedAsks,
 ) -> bool {
     match popover {
-        HostedPopover::Viewport(host) => deliver_viewport_events(melyth, host.as_mut(), id, events, requests),
-        HostedPopover::Animation(host) => deliver_animation_events(melyth, host.as_mut(), id, events, requests),
-        HostedPopover::Media(host) => deliver_media_events(melyth, host.as_mut(), (id, events), requests, operations),
-        HostedPopover::Panel(host) => deliver_panel_events(melyth, host.as_mut(), (id, events), requests, operations),
+        HostedPopover::Viewport(host) => deliver_viewport_events(melyth, host.as_mut(), id, events, asks),
+        HostedPopover::Animation(host) => deliver_animation_events(melyth, host.as_mut(), id, events, asks),
+        HostedPopover::Media(host) => deliver_media_events(melyth, host.as_mut(), (id, events), asks),
+        HostedPopover::Panel(host) => deliver_panel_events(melyth, hosts, host.as_mut(), (id, events), asks),
         HostedPopover::Browser(_) => false,
     }
+}
+
+fn browser_takes(operation: &PressedOperation, shows_assets: bool) -> bool {
+    let command = RegionCommand::RunOperator { operation: operation.clone() };
+
+    FileBrowserCommand::of_region_command(&command).is_some()
+        || (shows_assets && AssetDetailEdit::of_command(&command).is_some())
 }
 
 fn deliver_browser_events(
@@ -218,7 +278,7 @@ fn deliver_browser_events(
     entry: &mut ScreenEntry,
     host: &mut BrowserHost,
     (id, events): (PopupId, Vec<RegionEvent>),
-    requests: &mut Vec<PickerRequest>,
+    asks: &mut HostedAsks,
 ) -> bool {
     let key = (host.workspace.clone(), host.area);
     let shows_assets = host.region.popover().shows_assets();
@@ -228,10 +288,13 @@ fn deliver_browser_events(
         for command in host.region.respond(&event).commands {
             match command {
                 RegionCommand::OpenMenu { control_id, options, below } => {
-                    requests.push(PickerRequest::Choices { owner: id, control_id, options, below });
+                    asks.requests.push(PickerRequest::Choices { owner: id, control_id, options, below });
                 }
                 RegionCommand::OpenOperationMenu { control_id, choices, below } => {
-                    requests.push(PickerRequest::Operations { owner: id, control_id, choices, below });
+                    asks.requests.push(PickerRequest::Operations { owner: id, control_id, choices, below });
+                }
+                RegionCommand::RunOperator { operation } if !browser_takes(&operation, shows_assets) => {
+                    asks.operations.push(operation);
                 }
                 command if shows_assets => {
                     let state = entry.hosts.asset_browser(&key);
@@ -265,27 +328,36 @@ fn deliver_viewport_events(
     host: &mut ViewportHost,
     id: PopupId,
     events: Vec<RegionEvent>,
-    requests: &mut Vec<PickerRequest>,
+    asks: &mut HostedAsks,
 ) -> bool {
     let mut changed = false;
 
     for event in events {
         for command in host.region.respond(&event).commands {
             match command {
-                RegionCommand::RunOperator { operation } => {
-                    changed |= applied_pressed_in_chrome(melyth, host.view, &operation);
-                }
+                RegionCommand::RunOperator { operation } => match operation {
+                    PressedOperation::Chrome(_)
+                    | PressedOperation::Setting(_)
+                    | PressedOperation::AreaDrag(_)
+                    | PressedOperation::ListRow(_) => {
+                        changed |= applied_pressed_in_chrome(melyth, host.view, &operation);
+                    }
+                    PressedOperation::Template { .. } if applied_pressed_in_chrome(melyth, host.view, &operation) => {
+                        changed = true;
+                    }
+                    operation => asks.operations.push(operation),
+                },
                 RegionCommand::SetProperty { field: path, value: shown, gesture } => {
                     changed |= apply_property(melyth, &path, &shown, gesture);
                 }
                 RegionCommand::OpenMenu { control_id, options, below } => {
-                    requests.push(PickerRequest::Choices { owner: id, control_id, options, below });
+                    asks.requests.push(PickerRequest::Choices { owner: id, control_id, options, below });
                 }
                 RegionCommand::OpenOperationMenu { control_id, choices, below } => {
-                    requests.push(PickerRequest::Operations { owner: id, control_id, choices, below });
+                    asks.requests.push(PickerRequest::Operations { owner: id, control_id, choices, below });
                 }
                 RegionCommand::OpenIconGrid { control_id, options, pictures, chosen, below } => {
-                    requests.push(PickerRequest::IconGrid {
+                    asks.requests.push(PickerRequest::IconGrid {
                         owner: id,
                         control_id,
                         cells: icon_grid_cells(&options, &pictures),
@@ -311,7 +383,7 @@ fn deliver_animation_events(
     host: &mut AnimationHost,
     id: PopupId,
     events: Vec<RegionEvent>,
-    requests: &mut Vec<PickerRequest>,
+    asks: &mut HostedAsks,
 ) -> bool {
     let mut changed = false;
 
@@ -330,11 +402,12 @@ fn deliver_animation_events(
                     changed |= edited.applied || !edited.changed_preferences.stored.is_empty();
                 }
                 RegionCommand::OpenMenu { control_id, options, below } => {
-                    requests.push(PickerRequest::Choices { owner: id, control_id, options, below });
+                    asks.requests.push(PickerRequest::Choices { owner: id, control_id, options, below });
                 }
                 RegionCommand::OpenOperationMenu { control_id, choices, below } => {
-                    requests.push(PickerRequest::Operations { owner: id, control_id, choices, below });
+                    asks.requests.push(PickerRequest::Operations { owner: id, control_id, choices, below });
                 }
+                RegionCommand::RunOperator { operation } => asks.operations.push(operation),
                 _ => {}
             }
         }
@@ -360,21 +433,49 @@ fn applied_media_setting(
     }
 }
 
+fn applied_shelf_display(
+    melyth: &mut MelythEngine,
+    hosts: &mut ScreenHosts,
+    path: &str,
+    shown: ShownValue,
+    asks: &mut HostedAsks,
+) -> bool {
+    if SHELF_PREFERENCES.contains(&path) {
+        asks.preferences.push(PreferenceSet { area: 0, path: rooted_preference_path(path), value: shown });
+
+        return false;
+    }
+
+    let view = shelf_display_shown(melyth, hosts, NamedPanel::ShelfDisplay).view;
+    let Some(pick) = view.and_then(|view| shelf_display_pick(&view, path, &shown)) else { return false };
+
+    applied_brush_shelf_pick(melyth, hosts, &pick);
+
+    true
+}
+
 fn deliver_panel_events(
     melyth: &mut MelythEngine,
+    hosts: &mut ScreenHosts,
     host: &mut NamedPanelHost,
     (id, events): (PopupId, Vec<RegionEvent>),
-    requests: &mut Vec<PickerRequest>,
-    operations: &mut Vec<PressedOperation>,
+    asks: &mut HostedAsks,
 ) -> bool {
     let mut changed = false;
 
     for event in events {
         for command in host.region.respond(&event).commands {
             let plan = match command {
+                RegionCommand::SetProperty { field: path, value: shown, .. }
+                    if host.panel == NamedPanel::ShelfDisplay =>
+                {
+                    changed |= applied_shelf_display(melyth, hosts, &path, shown, asks);
+
+                    None
+                }
                 RegionCommand::SetProperty { field: path, value: shown, .. } => {
                     if host.panel.asks_for_one_name() {
-                        requests.push(PickerRequest::Close { popup: id });
+                        asks.requests.push(PickerRequest::Close { popup: id });
                     }
 
                     named_panel_plan(&*melyth.engine.published_snapshot(), host.panel, &host.place, &path, &shown)
@@ -387,20 +488,20 @@ fn deliver_panel_events(
 
                     match (operation, host.region.control_rect(&control_id)) {
                         (PressedOperation::Menu { menu }, Some(below)) => {
-                            requests.push(PickerRequest::RecordedMenu { owner: id, control_id, menu, below });
+                            asks.requests.push(PickerRequest::RecordedMenu { owner: id, control_id, menu, below });
                         }
-                        (operation, _) => operations.push(operation),
+                        (operation, _) => asks.operations.push(operation),
                     }
 
                     None
                 }
                 RegionCommand::OpenMenu { control_id, options, below } => {
-                    requests.push(PickerRequest::Choices { owner: id, control_id, options, below });
+                    asks.requests.push(PickerRequest::Choices { owner: id, control_id, options, below });
 
                     None
                 }
                 RegionCommand::OpenOperationMenu { control_id, choices, below } => {
-                    requests.push(PickerRequest::Operations { owner: id, control_id, choices, below });
+                    asks.requests.push(PickerRequest::Operations { owner: id, control_id, choices, below });
 
                     None
                 }
@@ -413,7 +514,7 @@ fn deliver_panel_events(
 
     if changed {
         melyth.note_unpublished_change();
-        adopt_named_panel(melyth, host);
+        adopt_named_panel(melyth, hosts, host);
     }
 
     changed
@@ -423,8 +524,7 @@ fn deliver_media_events(
     melyth: &mut MelythEngine,
     host: &mut MediaHost,
     (id, events): (PopupId, Vec<RegionEvent>),
-    requests: &mut Vec<PickerRequest>,
-    operations: &mut Vec<PressedOperation>,
+    asks: &mut HostedAsks,
 ) -> bool {
     let mut changed = false;
 
@@ -434,12 +534,12 @@ fn deliver_media_events(
                 RegionCommand::SetProperty { field: path, value: shown, gesture } => {
                     changed |= applied_media_setting(melyth, host, &path, (&shown, gesture));
                 }
-                RegionCommand::RunOperator { operation } => operations.push(operation),
+                RegionCommand::RunOperator { operation } => asks.operations.push(operation),
                 RegionCommand::OpenOperationMenu { control_id, choices, below } => {
-                    requests.push(PickerRequest::Operations { owner: id, control_id, choices, below });
+                    asks.requests.push(PickerRequest::Operations { owner: id, control_id, choices, below });
                 }
                 RegionCommand::OpenMenu { control_id, options, below } => {
-                    requests.push(PickerRequest::Choices { owner: id, control_id, options, below });
+                    asks.requests.push(PickerRequest::Choices { owner: id, control_id, options, below });
                 }
                 _ => {}
             }

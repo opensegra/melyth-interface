@@ -5,6 +5,7 @@ pub enum NamedPanel {
     ExtensionRepositories,
     RenameActive,
     RenameMarker,
+    ShelfDisplay,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -22,13 +23,15 @@ pub struct NamingPlace {
 }
 
 impl NamedPanel {
-    pub const ALL: [NamedPanel; 3] = [Self::ExtensionRepositories, Self::RenameActive, Self::RenameMarker];
+    pub const ALL: [NamedPanel; 4] =
+        [Self::ExtensionRepositories, Self::RenameActive, Self::RenameMarker, Self::ShelfDisplay];
 
     pub const fn panel_id(self) -> &'static str {
         match self {
             Self::ExtensionRepositories => "USERPREF_PT_extensions_repos",
             Self::RenameActive => "TOPBAR_PT_name",
             Self::RenameMarker => "TOPBAR_PT_name_marker",
+            Self::ShelfDisplay => "ASSETSHELF_PT_display",
         }
     }
 
@@ -36,6 +39,7 @@ impl NamedPanel {
         match self {
             Self::ExtensionRepositories => 16.0,
             Self::RenameActive | Self::RenameMarker => 14.0,
+            Self::ShelfDisplay => 10.0,
         }
     }
 

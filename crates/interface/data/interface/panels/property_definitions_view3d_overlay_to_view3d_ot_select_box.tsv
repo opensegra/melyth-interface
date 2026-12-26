@@ -89,6 +89,7 @@ View3DShading.single_color	Color	Color for single color mode	Float	COLOR	NONE	3	
 View3DShading.background_type	Background	Way to display the background	Enum	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	c:THEME
 View3DShading.background_color	Background Color	Color for custom background color	Float	COLOR	NONE	3	0.0	1.0	0.0	1.0	10.0	3	fs:0.05,0.05,0.05
 View3DShading.show_shadows	Shadow	Show Shadow	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
+View3DShading.show_active_pixels	Show Active Pixels	When using adaptive sampling highlight pixels which are being sampled	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 View3DShading.show_xray	Show X-Ray	Show whole scene transparent	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 View3DShading.show_xray_wireframe	Show X-Ray	Show whole scene transparent	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:1
 View3DShading.xray_alpha	X-Ray Opacity	Amount of opacity to use	Float	FACTOR	NONE	0	0.0	1.0	0.0	1.0	10.0	3	f:0.5
