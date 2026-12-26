@@ -14323,3 +14323,13 @@ Renaming a channel moved from a Control click to the double click. A channel wit
 - Graph and Drivers: Control click selects one side of the frame, Control with Alt selects the whole curve, and Control with the right button inserts a key on a click and lassos on a drag.
 - Lasso adds to the selection, or takes from it with Shift, and Command works as Control does.
 - B boxes from the next drag in the canvas, the marker band or the channel list. Shift with B zooms again; the canvas press had been taking its drag.
+
+## D-23325 · The Sequencer timeline answers its tools, keys and mouse rows
+
+**Where:** `crates/interface/src/media_editors/media_editor_region/strip_operators.rs`, `timeline_pick.rs`, `strip_slide.rs`, `strip_slip.rs`
+
+2026-12-26: box, circle and lasso selection, the blade, slipping, sliding, extending and duplicating reached the engine without a pointer position, so they did nothing. The region now answers those operators itself: it holds the gesture, draws it, and sends one action with its frames and channels when the gesture ends.
+
+A press on empty rows is a box that has not moved yet; without a drag it is a click. The tools reuse the same pick with another shape. A slide draws the strips at their new place and changes the project only when it is confirmed, so Escape has nothing to undo. A cancelled duplicate still leaves its copies, moved clear of the originals. A slip shows its content while dragging, so it runs as one engine gesture.
+
+Channels are renamed in the name dialog, because this region has no text field of its own.

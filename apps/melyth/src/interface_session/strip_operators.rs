@@ -8,10 +8,13 @@ use melyth_actions::actions_sequencer::sequencer_action_values::ModifierCopyType
 use melyth_actions::operator_ids::Action;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
+use melyth_interface::media_editors::media_editor_operators::MediaEditorOperator;
 use melyth_interface::region::path_key_quoting::quoted;
 use melyth_interface::region::property_press::property_action_of;
 use melyth_interface::region::strip_tab_reading::{active_strip_of, read_property};
 use melyth_interface::text_editors::info_log::InfoReportKind;
+
+use crate::interface_session::name_dialog::NamedThing;
 
 const STRIP_CHOICE: &str = "strip";
 const MOST_NUMBERED_NAMES: u32 = 999;
@@ -79,6 +82,18 @@ impl InterfaceSession {
             }
             _ => None,
         }
+    }
+
+    pub(super) fn ran_channel_rename(&mut self, operation: &PressedOperation) -> Option<bool> {
+        let PressedOperation::MediaEditor(MediaEditorOperator::RenameChannel { channel, name }) = operation else {
+            return None;
+        };
+
+        Some(self.opened_name_dialog_for(NamedThing::StripChannel { channel: *channel }, name))
+    }
+
+    pub(super) fn renamed_strip_channel(&mut self, channel: u32, name: String) -> bool {
+        self.applied_strip_action(SequencerAction::RenameChannel { channel: channel as i32, name })
     }
 
     fn applied_strip_action(&mut self, action: SequencerAction) -> bool {

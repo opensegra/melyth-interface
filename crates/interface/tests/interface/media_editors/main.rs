@@ -15,3 +15,4 @@ mod retained_parts;
 mod retiming_keys_drawn;
 mod sequencer_cache_marks;
 mod strip_handle_drags;
+mod timeline_presses;

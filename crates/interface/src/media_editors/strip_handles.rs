@@ -9,7 +9,7 @@ use crate::media_editors::media_editor_snapshot::SequencerStrip;
 use crate::media_editors::media_painter::MediaPainter;
 
 const DRAWN_HANDLE_POINTS: f32 = 5.0;
-const PRESSED_HANDLE_POINTS: f32 = 15.0;
+pub const PRESSED_HANDLE_POINTS: f32 = 15.0;
 const NARROWEST_STRIP_POINTS: f32 = 25.0;
 const HANDLE_RADIUS_POINTS: f32 = 3.0;
 const FRAME_NUMBER_GAP_POINTS: f32 = 20.0;

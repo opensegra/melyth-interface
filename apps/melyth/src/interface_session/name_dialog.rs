@@ -8,6 +8,7 @@ pub(super) enum NamedThing {
     KeymapPreset,
     StudioLight,
     PoseAsset,
+    StripChannel { channel: u32 },
 }
 
 pub(super) struct NameDialog {
@@ -22,6 +23,7 @@ impl NamedThing {
             Self::KeymapPreset => "Add Custom Keymap Configuration",
             Self::StudioLight => "Save Custom Studio Light",
             Self::PoseAsset => "Create Pose Asset",
+            Self::StripChannel { .. } => "Rename Channel",
         }
     }
 
@@ -30,20 +32,25 @@ impl NamedThing {
             Self::KeymapPreset => "New Preset",
             Self::StudioLight => "StudioLight",
             Self::PoseAsset => "Pose",
+            Self::StripChannel { .. } => "Channel",
         }
     }
 }
 
 impl InterfaceSession {
     pub(super) fn opened_name_dialog(&mut self, thing: NamedThing) -> bool {
+        self.opened_name_dialog_for(thing, thing.first_name())
+    }
+
+    pub(super) fn opened_name_dialog_for(&mut self, thing: NamedThing, first_name: &str) -> bool {
         self.closed_popups();
 
         let bounds = self.entry.screen.bounds();
-        let content = PopupContent::Form(name_dialog_form(thing.title(), thing.first_name()));
+        let content = PopupContent::Form(name_dialog_form(thing.title(), first_name));
         let spec = centred_popup_spec(bounds.width, bounds.height, content);
         let Ok((popup, _)) = self.popups.open(spec, &mut self.atlas) else { return false };
 
-        self.dialogs.name_dialog = Some(NameDialog { popup, name: thing.first_name().to_owned(), thing });
+        self.dialogs.name_dialog = Some(NameDialog { popup, name: first_name.to_owned(), thing });
 
         true
     }
@@ -69,6 +76,7 @@ impl InterfaceSession {
                 NamedThing::KeymapPreset => self.added_keymap_preset(dialog.name),
                 NamedThing::StudioLight => self.saved_studio_light(dialog.name),
                 NamedThing::PoseAsset => self.created_pose_asset(dialog.name),
+                NamedThing::StripChannel { channel } => self.renamed_strip_channel(channel, dialog.name),
             };
         }
 

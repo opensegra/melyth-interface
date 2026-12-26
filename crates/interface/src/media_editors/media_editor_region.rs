@@ -29,6 +29,9 @@ use self::clip_pick::{ClipPick, lay_out_clip_pick};
 use self::retiming_press::RetimingPress;
 use self::scrubbing::lay_out_scrubbing_region;
 use self::strip_press::StripPress;
+use self::strip_slide::StripSlide;
+use self::strip_slip::StripSlip;
+use self::timeline_pick::TimelinePick;
 
 use crate::media_editors::canvas_layout::{lay_out_clip_canvas, lay_out_notice};
 use crate::media_editors::clip_view_navigation::ClipViewPlace;
@@ -60,7 +63,9 @@ enum PointerGesture {
     Pan { last: RegionPoint },
     StripPress(StripPress),
     RetimingPress(RetimingPress),
-    BackgroundPress,
+    TimelinePick(TimelinePick),
+    StripSlide(StripSlide),
+    StripSlip(StripSlip),
     Widget { widget: WidgetId, press: MediaWidgetPress },
     Panels(PanelSide),
     PreviewPan { last: RegionPoint },
@@ -164,9 +169,13 @@ mod media_part_tree;
 mod retiming_press;
 mod scrubbing;
 mod side_panels;
+mod strip_operators;
 mod strip_press;
 mod strip_scrolling;
+mod strip_slide;
+mod strip_slip;
 mod timeline_framing;
+mod timeline_pick;
 
 impl MediaEditorRegion {
     pub fn body_trees(&self) -> Vec<&crate::tree::placed_tree::PlacedTree> {
@@ -367,6 +376,7 @@ impl MediaEditorRegion {
         };
         let offset = match &self.gesture {
             Some(PointerGesture::StripPress(press)) => Some(&press.offset),
+            Some(PointerGesture::StripSlide(slide)) => Some(&slide.offset),
             _ => None,
         };
 
@@ -394,6 +404,7 @@ impl MediaEditorRegion {
                     };
 
                     lay_out_sequencer(&mut painter, &geometry, &shown);
+                    lay_out_clip_pick(&mut painter, geometry.rows, (&pick_outline, waiting_corner));
                 }
 
                 if let (Some(area), Some(shown)) = (geometry.preview, preview.as_ref()) {
@@ -529,9 +540,12 @@ impl MediaEditorRegion {
             {
                 self.respond_in_footer(event, &mut reply)
             }
-            RegionEvent::PointerPressed { point, button, modifiers, .. } => {
+            RegionEvent::PointerPressed { point, button, modifiers, clicks } => {
                 self.last_pointer = Some(*point);
-                self.press_pointer(*point, *button, *modifiers, &geometry, &mut reply)
+
+                if !self.renamed_channel_at((*point, *button), (*modifiers, *clicks), &geometry, &mut reply) {
+                    self.press_pointer(*point, *button, *modifiers, &geometry, &mut reply);
+                }
             }
             RegionEvent::PointerMoved { point, .. } => {
                 let held = self.footer.holds_pointer();
@@ -637,6 +651,9 @@ impl MediaEditorRegion {
             || self.pressed_open_annotation(point, button, modifiers, reply)
             || self.pressed_canvas_modal((point, button), modifiers, reply)
             || self.pressed_clip_pick((point, button), modifiers, reply)
+            || self.pressed_timeline_pick((point, button), modifiers, reply)
+            || self.pressed_strip_slide(button, reply)
+            || self.pressed_strip_slip(button, reply)
         {
             return;
         }
@@ -677,15 +694,14 @@ impl MediaEditorRegion {
             self.leave_press_to_keymap(point, button);
             return;
         }
+        if in_strips && self.press_timeline(point, modifiers, geometry, reply) {
+            return;
+        }
 
         let pressed = self.target_at(point).and_then(press_of);
 
         match pressed {
-            Some((_, _, PressedOperation::MediaWidget(MediaWidgetPress::Strip { .. }))) => {
-                if let Some(pointed) = self.strip_pointed_at(point, geometry) {
-                    self.press_strip(point, pointed, modifiers.shift, reply);
-                }
-            }
+            Some((_, _, PressedOperation::MediaWidget(MediaWidgetPress::Strip { .. }))) => {}
             Some((_, _, PressedOperation::MediaWidget(MediaWidgetPress::RetimingKey { strip, frame }))) => {
                 self.press_retiming_key(point, (strip, frame), modifiers.shift, reply);
             }
@@ -716,10 +732,6 @@ impl MediaEditorRegion {
                 self.begin_scrub(point, true, geometry, reply)
             }
             None if geometry.scrub_strip.contains(point) => self.begin_scrub(point, false, geometry, reply),
-            None if geometry.rows.contains(point) && in_strips => match self.strip_pointed_at(point, geometry) {
-                Some(pointed) => self.press_strip(point, pointed, modifiers.shift, reply),
-                None => self.gesture = Some(PointerGesture::BackgroundPress),
-            },
             None => {}
         }
     }
@@ -786,6 +798,9 @@ impl MediaEditorRegion {
         if self.moved_open_annotation(event, point, reply)
             || self.moved_canvas_modal(event, point, reply)
             || self.moved_clip_pick(point, reply)
+            || self.moved_timeline_pick(point, reply)
+            || self.moved_strip_slide(point, reply)
+            || self.moved_strip_slip(event, point, reply)
         {
             return;
         }
@@ -845,8 +860,9 @@ impl MediaEditorRegion {
                     reply.redraw = true;
                 }
             }
-            Some(PointerGesture::BackgroundPress | PointerGesture::Widget { .. }) => {}
-            Some(PointerGesture::Annotate(_) | PointerGesture::CanvasModal(_) | PointerGesture::ClipPick(_)) => {}
+            Some(PointerGesture::Widget { .. } | PointerGesture::Annotate(_)) => {}
+            Some(PointerGesture::CanvasModal(_) | PointerGesture::ClipPick(_)) => {}
+            Some(PointerGesture::TimelinePick(_) | PointerGesture::StripSlide(_) | PointerGesture::StripSlip(_)) => {}
             None => {
                 let hovered = self.target_at(point).map(|target| target.widget);
 
@@ -877,11 +893,9 @@ impl MediaEditorRegion {
             }
             PointerGesture::StripPress(press) => self.release_strip(press, reply),
             PointerGesture::RetimingPress(pressed) => self.release_retiming_key(pressed, reply),
-            PointerGesture::BackgroundPress => {
-                if self.target_at(point).is_none() {
-                    run_operator(reply, MediaEditorOperator::DeselectAllStrips.into());
-                }
-            }
+            PointerGesture::TimelinePick(pick) => self.release_timeline_pick(pick, reply),
+            PointerGesture::StripSlip(slip) => self.release_strip_slip(slip, reply),
+            PointerGesture::StripSlide(_) => self.gesture = Some(gesture),
             PointerGesture::Widget { widget, press } => {
                 if self.target_at(point).is_some_and(|target| target.widget == widget) {
                     self.choose_local(&press);

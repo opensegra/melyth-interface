@@ -48,3 +48,4 @@ mod side_columns_layout;
 mod sidebar_panels;
 pub mod strip_handles;
 mod time_strip;
+mod typed_amount;

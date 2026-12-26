@@ -3,7 +3,7 @@ use melyth_interface_draw::point_rect::RegionPoint;
 
 use crate::hit_path::hit_list::{HitAction, HitTarget};
 use crate::hit_path::pressed_operation::PressedOperation;
-use crate::hit_path::region_event::{CursorShape, RegionReply};
+use crate::hit_path::region_event::{CursorShape, KeyModifiers, RegionReply};
 use crate::media_editors::media_editor_operators::MediaEditorOperator;
 use crate::media_editors::media_editor_snapshot::{MediaContent, SequencerStrip};
 use crate::media_editors::media_geometry::{CHANNEL_HEIGHT_POINTS, MediaGeometry};
@@ -11,14 +11,14 @@ use crate::media_editors::media_widget_press::MediaWidgetPress;
 use crate::media_editors::sequencer_layout::{StripOffset, is_locked};
 use crate::media_editors::strip_handles::{PlacedStrip, PointedStrip, pointed_strip};
 
+use super::strip_operators::names_other_side;
 use super::{DRAG_THRESHOLD_POINTS, MediaEditorRegion, PointerGesture, run_operator};
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct StripPress {
     start: RegionPoint,
     pointed: PointedStrip,
-    was_selected: bool,
-    extend: bool,
+    click: Option<PressedOperation>,
     dragging: bool,
     pub offset: StripOffset,
 }
@@ -48,7 +48,7 @@ fn is_held(strip: &SequencerStrip, side: Option<StripSide>) -> bool {
         }
 }
 
-fn select_operator(pointed: &PointedStrip, extend: bool) -> MediaEditorOperator {
+pub(super) fn select_operator(pointed: &PointedStrip, extend: bool) -> MediaEditorOperator {
     let strip = pointed.strip.clone();
 
     match pointed.side {
@@ -104,32 +104,36 @@ impl MediaEditorRegion {
     pub(super) fn press_strip(
         &mut self,
         start: RegionPoint,
-        pointed: PointedStrip,
-        extend: bool,
+        mut pointed: PointedStrip,
+        modifiers: KeyModifiers,
         reply: &mut RegionReply,
     ) {
+        let takes_time = names_other_side(modifiers);
         let was_selected = self.holds_the_pointed(&pointed);
+        let selects = !was_selected || modifiers.shift;
+        let mut click = None;
 
-        if !was_selected || extend {
-            run_operator(reply, select_operator(&pointed, extend).into());
+        if takes_time {
+            pointed.side = None;
+            click = Some(self.frame_side_click(start, modifiers.shift));
+
+            if let Some(taken) = self.time_click(&pointed, modifiers.shift) {
+                run_operator(reply, taken);
+            }
+        } else if selects {
+            run_operator(reply, self.strip_click(&pointed, modifiers));
+        } else {
+            click = Some(self.strip_click(&pointed, modifiers));
         }
 
         let offset = StripOffset {
             pressed_strip: pointed.strip.clone(),
-            only_pressed: !was_selected && !extend && pointed.side.is_none(),
+            only_pressed: selects && !modifiers.shift && !takes_time && pointed.side.is_none(),
             handle: pointed.side,
-            frames: 0,
-            channels: 0,
+            ..StripOffset::default()
         };
 
-        self.gesture = Some(PointerGesture::StripPress(StripPress {
-            start,
-            pointed,
-            was_selected,
-            extend,
-            dragging: false,
-            offset,
-        }));
+        self.gesture = Some(PointerGesture::StripPress(StripPress { start, pointed, click, dragging: false, offset }));
         self.forget_layout();
         reply.redraw = true;
     }
@@ -184,7 +188,7 @@ impl MediaEditorRegion {
         strips.iter().any(|strip| offset.moves(strip, channels))
     }
 
-    pub(super) fn release_strip(&mut self, press: StripPress, reply: &mut RegionReply) {
+    pub(super) fn release_strip(&mut self, mut press: StripPress, reply: &mut RegionReply) {
         if press.drags_a_handle() {
             run_operator(reply, MediaEditorOperator::PreviewHandles { frames: None }.into());
         }
@@ -193,8 +197,10 @@ impl MediaEditorRegion {
             let StripOffset { frames, channels, .. } = press.offset;
 
             run_operator(reply, MediaEditorOperator::MoveStrips { frames, channels }.into());
-        } else if !press.dragging && press.was_selected && !press.extend {
-            run_operator(reply, select_operator(&press.pointed, false).into());
+        } else if !press.dragging
+            && let Some(click) = press.click.take()
+        {
+            run_operator(reply, click);
         }
 
         self.forget_layout();

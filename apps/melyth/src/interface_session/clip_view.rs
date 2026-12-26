@@ -65,7 +65,10 @@ impl InterfaceSession {
     pub(super) fn clip_canvas_outcome(&mut self, operation: &PressedOperation) -> Option<OperatorEventOutcome> {
         let PressedOperation::Operator { operator, choice } = operation else { return None };
         let area = operator_area_of_screen(&self.entry.screen).and_then(|area| self.entry.screen.area_mut(area))?;
-        let answer = area.typed_region_mut::<MediaPartRegion>()?.region.answer_clip_operator(*operator, choice)?;
+        let region = &mut area.typed_region_mut::<MediaPartRegion>()?.region;
+        let answer = region
+            .answer_clip_operator(*operator, choice)
+            .or_else(|| region.answer_strip_operator(*operator, choice))?;
 
         Some(self.answered_canvas(answer))
     }
