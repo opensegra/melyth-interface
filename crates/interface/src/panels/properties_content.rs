@@ -178,6 +178,8 @@ pub struct NodeViewContent {
     pub sockets: Vec<SurfaceSocketContent>,
 }
 
+pub type ElementRoots = Vec<(String, String)>;
+
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct PropertiesContent {
     pub states: PanelStateContext,
@@ -186,6 +188,8 @@ pub struct PropertiesContent {
     pub row_roots: Vec<(String, String)>,
     pub bare_paths: Vec<(String, String)>,
     pub data_block_names: Vec<(String, String)>,
+    pub pointers: Vec<(String, String)>,
+    pub repeated_rows: Vec<(String, Vec<ElementRoots>)>,
     pub animated_owners: Vec<(String, String)>,
     pub modifiers: Vec<StackEntry>,
     pub physics: Vec<PhysicsCard>,
@@ -246,6 +250,27 @@ impl PropertiesContent {
 
     pub fn data_block_name_of(&self, family: &str) -> Option<&str> {
         self.data_block_names.iter().find(|(key, _)| key == family).map(|(_, path)| path.as_str())
+    }
+
+    pub fn pointer_of(&self, family: &str) -> Option<&str> {
+        self.pointers.iter().find(|(key, _)| key == family).map(|(_, path)| path.as_str())
+    }
+
+    pub fn elements_of(&self, panel_id: &str) -> &[ElementRoots] {
+        self.repeated_rows.iter().find(|(key, _)| key == panel_id).map_or(&[], |(_, elements)| elements.as_slice())
+    }
+
+    pub fn of_element(&self, roots: &ElementRoots) -> PropertiesContent {
+        PropertiesContent {
+            states: self.states.clone(),
+            tables: self.tables.clone(),
+            owner_roots: roots.iter().chain(&self.owner_roots).cloned().collect(),
+            data_block_names: self.data_block_names.clone(),
+            data_block_choices: self.data_block_choices.clone(),
+            hidden_rows: self.hidden_rows.clone(),
+            decorators: self.decorators.clone(),
+            ..PropertiesContent::default()
+        }
     }
 
     pub fn animated_owner_of(&self, subject: &str) -> Option<&str> {

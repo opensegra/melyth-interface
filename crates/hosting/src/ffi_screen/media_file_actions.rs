@@ -1,5 +1,6 @@
 use std::path::PathBuf;
 
+use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::rigging::preferences::defaults::regular_font_slot;
 use melyth_actions::actions_asset::asset_action::AssetAction;
 use melyth_actions::actions_asset::brush_asset_action::BrushAssetAction;
@@ -13,10 +14,10 @@ use melyth_actions::actions_sequencer::sequencer_action::SequencerAction;
 use melyth_actions::actions_text::text_action::TextAction;
 use melyth_actions::data::FileAction;
 use melyth_actions::data::data_actions::data_action::DataAction;
+use melyth_actions::data::file_actions::image_open_settings::ImageOpenSettings;
 use melyth_actions::grease_pencil_modifier_action::GreasePencilModifierAction;
 use melyth_actions::interface::interface_actions::InterfaceAction;
 use melyth_actions::interface::preset_actions::PresetAction;
-use melyth_actions::object::object_actions::object_action::ObjectAction;
 use melyth_actions::object::object_add_actions::image_plane_settings::{ImagePlaneMaterial, ImagePlanePlacement};
 use melyth_actions::object::object_add_actions::object_add_action::ObjectAddAction;
 use melyth_actions::operator_ids::Action;
@@ -42,14 +43,15 @@ impl StripPlace {
     }
 }
 
-fn image_open_action(paths: &[String]) -> Option<Action> {
-    let file_action = match paths {
-        [] => return None,
-        [path] => FileAction::OpenImage { path: path.clone() },
-        _ => FileAction::OpenImages { paths: paths.iter().map(PathBuf::from).collect() },
-    };
+fn image_open_action(paths: &[String], relative_path: bool) -> Option<Action> {
+    if paths.is_empty() {
+        return None;
+    }
 
-    Some(Action::File(file_action))
+    Some(Action::File(FileAction::OpenImage {
+        paths: paths.iter().map(PathBuf::from).collect(),
+        settings: ImageOpenSettings { relative_path, ..ImageOpenSettings::default() },
+    }))
 }
 
 fn movie_strip_action(filepath: String, place: StripPlace) -> Action {
@@ -141,9 +143,6 @@ fn object_action(operation: &MediaFileOperation, paths: &[String]) -> Option<Act
     let listed = paths.to_vec();
 
     match operation {
-        MediaFileOperation::AddCameraBackground => {
-            Some(Action::Object(ObjectAction::AddCameraBackgroundImage { part: None, image: None, paths: listed }))
-        }
         MediaFileOperation::AddEmptyImage { background } => Some(Action::ObjectAdd(ObjectAddAction::AddEmptyImage {
             paths: listed,
             image: None,
@@ -216,12 +215,31 @@ fn written_file_action(operation: &MediaFileOperation, filepath: String) -> Opti
     }
 }
 
+fn opened_pointer_action(operator: OperatorId, pointer: &str, paths: &[String], relative_path: bool) -> Option<Action> {
+    let first = paths.first().cloned()?;
+
+    match operator {
+        OperatorId::IMAGE_OPEN => image_open_action(paths.get(..1)?, relative_path),
+        OperatorId::CLIP_OPEN => media_file_action(&MediaFileOperation::OpenClip, paths, relative_path),
+        OperatorId::SOUND_OPEN_MONO => sound_action(&MediaFileOperation::OpenMonoSound, first),
+        OperatorId::FONT_OPEN => {
+            let slot = pointer.rsplit('.').next()?.to_owned();
+
+            Some(Action::Curve(CurveAction::OpenFont { path: first, slot }))
+        }
+        _ => None,
+    }
+}
+
 pub fn media_file_action(operation: &MediaFileOperation, paths: &[String], relative_path: bool) -> Option<Action> {
     let first = paths.first().cloned()?;
     let (directory, _, files) = library_parts(paths);
 
     match operation {
-        MediaFileOperation::OpenImages => image_open_action(paths),
+        MediaFileOperation::OpenImages => image_open_action(paths, relative_path),
+        MediaFileOperation::OpenIntoPointer { operator, pointer } => {
+            opened_pointer_action(*operator, pointer, paths, relative_path)
+        }
         MediaFileOperation::ReplaceImage { image } => {
             Some(Action::File(FileAction::ReplaceImage { image: *image, path: first }))
         }
@@ -233,7 +251,6 @@ pub fn media_file_action(operation: &MediaFileOperation, paths: &[String], relat
             directory,
             files: Some(files),
             relative_path: Some(relative_path),
-            check_existing: None,
         })),
         MediaFileOperation::AddMovieStrip => Some(movie_strip_action(first, StripPlace::default())),
         MediaFileOperation::AddSoundStrip => Some(sound_strip_action(first, StripPlace::default())),
@@ -268,7 +285,7 @@ pub fn media_file_action(operation: &MediaFileOperation, paths: &[String], relat
         MediaFileOperation::RunPythonFile => Some(Action::Script(ScriptAction::PythonFileRun { filepath: first })),
         MediaFileOperation::OpenFreestyleModule { module } => Some(Action::Data(DataAction::OpenFreestyleModule {
             filepath: first,
-            module_index: Some(module),
+            module_index: Some(*module),
             make_internal: None,
         })),
         MediaFileOperation::ImportGreasePencilSvg => {
@@ -282,9 +299,9 @@ pub fn media_file_action(operation: &MediaFileOperation, paths: &[String], relat
         | MediaFileOperation::OpenMonoSound
         | MediaFileOperation::MixdownSound
         | MediaFileOperation::SoundToSamples => sound_action(operation, first),
-        MediaFileOperation::AddCameraBackground
-        | MediaFileOperation::AddEmptyImage { .. }
-        | MediaFileOperation::ImportImagePlanes => object_action(operation, paths),
+        MediaFileOperation::AddEmptyImage { .. } | MediaFileOperation::ImportImagePlanes => {
+            object_action(operation, paths)
+        }
         MediaFileOperation::InstallTheme
         | MediaFileOperation::InstallAddon
         | MediaFileOperation::InstallAppTemplate

@@ -24,7 +24,7 @@ node	body	1	when Strip.color_tag == "COLOR_08"		submenu	SEQUENCER_MT_color_tag_p
 node	body	1	when Strip.color_tag == "COLOR_09"		submenu	SEQUENCER_MT_color_tag_picker		STRIP_COLOR_09
 node	body	1	when		property	property.mute	Strip.mute		toggle	0	
 panel	strip	STRIP_PT_effect	Effect Strip		0	0	when Strip.type == "ADD" || Strip.type == "SUBTRACT" || Strip.type == "ALPHA_OVER" || Strip.type == "ALPHA_UNDER" || Strip.type == "CROSS" || Strip.type == "GAMMA_CROSS" || Strip.type == "COMPOSITOR" || Strip.type == "MULTIPLY" || Strip.type == "WIPE" || Strip.type == "GLOW" || Strip.type == "COLOR" || Strip.type == "SPEED" || Strip.type == "MULTICAM" || Strip.type == "GAUSSIAN_BLUR" || Strip.type == "TEXT" || Strip.type == "COLORMIX"	
-node	header	0	when Strip.type == "TEXT"		operator	popover.STRIP_PT_effect_text_style_presets	Text Style Presets	PRESET	#3117
+node	header	0	when Strip.type == "TEXT"		operator	popover.STRIP_PT_effect_text_style_presets	Text Style Presets	PRESET	
 node	body	0	when		active	!Strip.mute
 node	body	1	when Strip.type == "COMPOSITOR"		row	1
 node	body	2	when		property	property.node_group	CompositorStrip.node_group	Node Group	reference	None	

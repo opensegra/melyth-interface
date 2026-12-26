@@ -1,5 +1,4 @@
-use std::collections::{HashMap, HashSet};
-use std::sync::LazyLock;
+use std::collections::HashSet;
 
 use crate::operations::row_operation::PanelTemplate;
 
@@ -8,7 +7,7 @@ use crate::hit_path::pressed_operation::PressedOperation;
 
 use crate::panels::action_template::action_template_rows;
 use crate::panels::custom_property_rows::with_custom_property_rows;
-use crate::panels::data_block_template::data_block_template;
+use crate::panels::data_block_template::{data_block_template, pointer_key};
 use crate::panels::decorator_columns::with_decorator_columns;
 use crate::panels::exporter_panels::{EXPORTERS_PANEL, exporter_panels};
 use crate::panels::list_box_node::list_node;
@@ -21,6 +20,7 @@ use crate::panels::panel_row::PanelRow;
 use crate::panels::panel_tables::panels_of_tab;
 use crate::panels::physics_panels::physics_panels;
 use crate::panels::properties_content::{PropertiesContent, StackKind};
+use crate::panels::repeated_rows::{number_rows, parted_element_rows};
 use crate::panels::stack_panels::{rooted_path, stack_panels};
 use crate::panels::stroke_layer_rows::{MASK_LAYERS_LIST, layer_tree_node, mask_list_node};
 use crate::panels::template_widgets::{TemplateSite, template_widget_nodes};
@@ -38,14 +38,23 @@ const PANEL_TEMPLATES: [(&str, &str, &str, &str); 5] = [
     ("SEQUENCER_PT_annotation", "annotation", "AnnotationOwner", "annotation"),
     ("VIEW3D_PT_grease_pencil", "annotation", "AnnotationOwner", "annotation"),
 ];
-const BOUND_TEMPLATES: [(&str, &str, &str, &str, &str); 7] = [
+const DATA_TAB: &str = "data";
+const EMPTY_TABLE: &str = "data.empty";
+const EMPTY_IMAGE_PANEL: &str = "DATA_PT_empty_image";
+const BOUND_TEMPLATES: [(&str, &str, &str, &str, &str); 13] = [
     ("DATA_PT_camera_background_image", "source", "image", "CameraBackgroundImage", "image"),
     ("DATA_PT_camera_background_image", "use_camera_clip", "movieclip", "CameraBackgroundImage", "clip"),
     ("DATA_PT_font", "Regular", "font", "Curve", "font"),
     ("DATA_PT_font", "Bold", "font", "Curve", "font_bold"),
     ("DATA_PT_font", "Italic", "font", "Curve", "font_italic"),
     ("DATA_PT_font", "Bold & Italic", "font", "Curve", "font_bold_italic"),
+    (EMPTY_IMAGE_PANEL, "", "image", "Object", "data"),
+    ("DATA_PT_speaker", "", "sound", "Speaker", "sound"),
+    ("OBJECT_PT_light_linking", "", "light_linking", "Object", "light_linking.receiver_collection"),
+    ("OBJECT_PT_shadow_linking", "", "light_linking", "Object", "light_linking.blocker_collection"),
     ("PARTICLE_PT_context_particles", "", "particle", "ParticleSystem", "settings"),
+    ("VIEWLAYER_PT_freestyle_lineset", "", "linestyle", "FreestyleLineSet", "linestyle"),
+    ("VIEWLAYER_PT_freestyle_linestyle_texture", "", "linestyle_texture", "FreestyleLineStyle", "active_texture"),
 ];
 pub const PLANE_TRACK_IMAGE_FAMILY: &str = "plane_track_image";
 
@@ -60,11 +69,23 @@ const NAMED_BLOCK_PANELS: [(&str, &str); 9] = [
     ("IMAGE_PT_paint_stroke", PAINT_CURVE_FAMILY),
     ("CLIP_PT_plane_track", PLANE_TRACK_IMAGE_FAMILY),
 ];
-const LINKED_COLLECTION_TEMPLATES: [(&str, &str); 2] = [
-    ("OBJECT_PT_light_linking", "light_linking.receiver_collection"),
-    ("OBJECT_PT_shadow_linking", "light_linking.blocker_collection"),
-];
-const LINKED_COLLECTION_FAMILY: &str = "light_linking";
+
+pub fn bound_pointers(content: &PropertiesContent) -> Vec<(&'static str, String)> {
+    let mut pointers = Vec::new();
+
+    for (panel, _, family, owner, identifier) in BOUND_TEMPLATES {
+        if panel == EMPTY_IMAGE_PANEL && content.table_of(DATA_TAB) != EMPTY_TABLE {
+            continue;
+        }
+
+        let root = content.owner_roots.iter().find(|(key, _)| key.rsplit(':').next() == Some(owner));
+        let path = root.map(|(_, root)| format!("{root}.{identifier}"));
+
+        pointers.extend(path.map(|path| (family, path)));
+    }
+
+    pointers
+}
 
 pub fn panels_with_content(tab: &str, content: &PropertiesContent) -> Vec<PanelDefinition> {
     let table = content.table_of(tab);
@@ -87,7 +108,8 @@ pub fn panels_with_content(tab: &str, content: &PropertiesContent) -> Vec<PanelD
             previous_word: None,
         };
         let mut header = visible_rows(&found.header, content);
-        let mut body = visible_rows(&found.body, content);
+        let (element_rows, body_rows) = parted_element_rows(&found.id, &found.body);
+        let mut body = visible_rows(&body_rows, content);
 
         root_rows(&mut header, &root_of_path, true);
         root_rows(&mut body, &root_of_path, true);
@@ -95,7 +117,11 @@ pub fn panels_with_content(tab: &str, content: &PropertiesContent) -> Vec<PanelD
         root_conditions(&mut body, &root_of_read);
 
         let header = expansion.expanded_nodes(&header);
-        let body = with_decorator_columns(with_lock_columns(expansion.expanded_nodes(&body), content), content);
+        let mut body = with_decorator_columns(with_lock_columns(expansion.expanded_nodes(&body), content), content);
+
+        for (index, roots) in content.elements_of(&found.id).iter().enumerate() {
+            body.extend(drawn_element_rows(&element_rows, (&found.id, family, index), &content.of_element(roots)));
+        }
 
         panels.push(PanelDefinition {
             id: found.id.clone(),
@@ -127,6 +153,30 @@ pub fn panels_with_content(tab: &str, content: &PropertiesContent) -> Vec<PanelD
     }
 
     with_custom_property_rows(panels, content)
+}
+
+fn drawn_element_rows(
+    rows: &[PanelRow],
+    (panel_id, family, index): (&str, &str, usize),
+    content: &PropertiesContent,
+) -> Vec<PanelRow> {
+    let mut drawn = visible_rows(rows, content);
+
+    root_rows(&mut drawn, &|path| rooted_row_path(content, family, None, path), true);
+    root_conditions(&mut drawn, &|path| rooted_read_path(content, family, None, &HashSet::new(), path));
+    number_rows(&mut drawn, index);
+
+    let mut expansion = Expansion {
+        content,
+        family,
+        panel_id,
+        stack: None,
+        shows_physics: false,
+        previous_identifier: None,
+        previous_word: None,
+    };
+
+    with_decorator_columns(with_lock_columns(expansion.expanded_nodes(&drawn), content), content)
 }
 
 pub fn rooted_row_path(
@@ -309,6 +359,33 @@ struct Expansion<'content> {
 }
 
 impl Expansion<'_> {
+    fn id_template_row(&self) -> PanelRow {
+        let (content, family) = (self.content, self.family);
+
+        if let Some((block, owner, identifier)) = bound_template_of(self.panel_id, self.previous_word.as_deref()) {
+            let Some(root) = content.root_of(family, owner) else { return data_block_template(block, content, None) };
+
+            let key = pointer_key(block, &format!("{root}.{identifier}"));
+
+            return data_block_template(&key, content, content.data_block_name_of(&key));
+        }
+        if let Some((_, block, owner, identifier)) = PANEL_TEMPLATES.iter().find(|(panel, ..)| *panel == self.panel_id)
+        {
+            let name_path = content.root_of(family, owner).map(|root| format!("{root}.{identifier}.name"));
+
+            return data_block_template(block, content, name_path.as_deref());
+        }
+
+        let named_block = NAMED_BLOCK_PANELS.iter().find(|(panel, _)| *panel == self.panel_id);
+        let block = named_block.map_or(family, |(_, block)| *block);
+        let name_path = content.data_block_name_of(block);
+
+        match content.pointer_of(block) {
+            Some(path) => data_block_template(&pointer_key(block, path), content, name_path),
+            None => data_block_template(block, content, name_path),
+        }
+    }
+
     fn expanded_nodes(&mut self, nodes: &[PanelRow]) -> Vec<PanelRow> {
         let mut expanded = Vec::with_capacity(nodes.len());
         let mut index = 0;
@@ -417,32 +494,7 @@ impl Expansion<'_> {
                 operation: PressedOperation::Template { template: PanelTemplate::Id, choice },
                 ..
             } if choice.is_empty() => {
-                static LINKED_MAP: LazyLock<HashMap<&'static str, &'static str>> =
-                    LazyLock::new(|| LINKED_COLLECTION_TEMPLATES.iter().copied().collect());
-                static PANEL_MAP: LazyLock<HashMap<&'static str, (&'static str, &'static str, &'static str)>> =
-                    LazyLock::new(|| {
-                        PANEL_TEMPLATES
-                            .iter()
-                            .map(|(panel_id, key, owner, identifier)| (*panel_id, (*key, *owner, *identifier)))
-                            .collect()
-                    });
-
-                let bound = bound_template_of(self.panel_id, self.previous_word.as_deref());
-                let named_block = NAMED_BLOCK_PANELS.iter().find(|(panel, _)| *panel == self.panel_id);
-                let (template_family, name_path) = match bound.or_else(|| PANEL_MAP.get(self.panel_id).copied()) {
-                    Some((key, owner, identifier)) => {
-                        (key, content.root_of(family, owner).map(|root| format!("{root}.{identifier}.name")))
-                    }
-                    None => match (named_block, LINKED_MAP.get(self.panel_id).copied()) {
-                        (Some((_, block)), _) => (*block, content.data_block_name_of(block).map(str::to_owned)),
-                        (None, Some(pointer)) => {
-                            (LINKED_COLLECTION_FAMILY, content.data_block_name_of(pointer).map(str::to_owned))
-                        }
-                        (None, None) => (family, content.data_block_name_of(family).map(str::to_owned)),
-                    },
-                };
-
-                expanded.push(data_block_template(template_family, content, name_path.as_deref()));
+                expanded.push(self.id_template_row());
             }
             PanelRow::Operator {
                 operation: PressedOperation::Template { template: PanelTemplate::Action, choice },

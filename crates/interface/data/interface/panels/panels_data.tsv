@@ -211,59 +211,51 @@ node	body	0			property	property.action_center	DisplaySafeAreas.action_center	Cen
 panel	data.camera	DATA_PT_camera_background_image	Background Images		1	0	30000000c00000000	
 node	header	0			property	property.show_background_images	Camera.show_background_images	Display Background Images	toggle	0	
 node	body	0			operator	view3d.camera_background_image_add	Add Image		
-node	body	0	when		active	Camera.show_background_images
-node	body	1	when		property	property.show_expanded	CameraBackgroundImage.show_expanded		toggle	0	
-node	body	0	when		active	Camera.show_background_images
-node	body	1	when CameraBackgroundImage.source == "IMAGE" && CameraBackgroundImage.image		property	property.name	ID.name		text		
-node	body	0	when		active	Camera.show_background_images
-node	body	1	when CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.clip || !CameraBackgroundImage.image && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.clip		property	property.name	ID.name		text		
-node	body	0	when		active	Camera.show_background_images
-node	body	1	when		property	property.show_background_image	CameraBackgroundImage.show_background_image		toggle	1	
-node	body	0	when		active	Camera.show_background_images
-node	body	1	when		operator	view3d.camera_background_image_remove		X	
-node	body	0	when		active	Camera.show_background_images
-node	body	1	when CameraBackgroundImage.show_expanded		property	property.source	CameraBackgroundImage.source	Background Source	expanded	Image	
-node	body	0	when		active	Camera.show_background_images
-node	body	1	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "IMAGE"		operator	template.ID	Id		
-node	body	0	when		active	Camera.show_background_images
-node	body	1	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "IMAGE" && CameraBackgroundImage.image		operator	template.image	Image		
-node	body	0	when		active	Camera.show_background_images
-node	body	1	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "IMAGE" && CameraBackgroundImage.image && render.use_multiview		property	property.use_multiview	Image.use_multiview	Use Multi-View	toggle	0	
-node	body	0	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "IMAGE" && CameraBackgroundImage.image && render.use_multiview		property	property.views_format	Image.views_format	Views Format	expanded	Individual	
-node	body	0	when		active	Image.views_format == "STEREO_3D"
-node	body	1	when		active	Image.use_multiview
-node	body	2	when		active	Camera.show_background_images
-node	body	3	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "IMAGE" && CameraBackgroundImage.image && render.use_multiview		operator	template.image_stereo_3d	Image Stereo 3D		
-node	body	0	when		active	Camera.show_background_images
-node	body	1	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP"		property	property.use_camera_clip	CameraBackgroundImage.use_camera_clip	Active Clip	toggle	0	
-node	body	0	when		active	!CameraBackgroundImage.use_camera_clip
-node	body	1	when		active	Camera.show_background_images
-node	body	2	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP"		operator	template.ID	Id		
-node	body	0	when		active	!CameraBackgroundImage.use_camera_clip
-node	body	1	when		active	Camera.show_background_images
-node	body	2	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.clip		operator	template.movieclip	Movieclip		#3163
-node	body	0	when		active	CameraBackgroundImage.use_camera_clip || CameraBackgroundImage.clip
-node	body	1	when		active	Camera.show_background_images
-node	body	2	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP"		property	property.use_render_undistorted	MovieClipUser.use_render_undistorted	Render Undistorted	toggle	0	
-node	body	0	when		active	CameraBackgroundImage.use_camera_clip || CameraBackgroundImage.clip
-node	body	1	when		active	Camera.show_background_images
-node	body	2	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP"		property	property.proxy_render_size	MovieClipUser.proxy_render_size	Proxy Render Size	choice	None, full render	
-node	body	0	when		active	Camera.show_background_images
-node	body	1	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "IMAGE" && CameraBackgroundImage.image || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.use_camera_clip && CameraBackgroundImage.image || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.clip && CameraBackgroundImage.image		property	property.use_view_as_render	Image.use_view_as_render	View as Render	toggle	0	
-node	body	0	when		active	Camera.show_background_images
-node	body	1	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "IMAGE" && CameraBackgroundImage.image || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.use_camera_clip || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.clip		property	property.alpha	CameraBackgroundImage.alpha	Opacity	number	0.000	
-node	body	0	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "IMAGE" && CameraBackgroundImage.image || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.use_camera_clip || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.clip		property	property.display_depth	CameraBackgroundImage.display_depth	Depth	expanded	Back	
-node	body	0	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "IMAGE" && CameraBackgroundImage.image || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.use_camera_clip || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.clip		property	property.frame_method	CameraBackgroundImage.frame_method	Frame Method	expanded	Fit	
-node	body	0	when		active	Camera.show_background_images
-node	body	1	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "IMAGE" && CameraBackgroundImage.image || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.use_camera_clip || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.clip		property	property.offset	CameraBackgroundImage.offset	Offset	number	0.0,0.0	
-node	body	0	when		active	Camera.show_background_images
-node	body	1	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "IMAGE" && CameraBackgroundImage.image || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.use_camera_clip || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.clip		property	property.rotation	CameraBackgroundImage.rotation	Rotation	number	0.000	
-node	body	0	when		active	Camera.show_background_images
-node	body	1	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "IMAGE" && CameraBackgroundImage.image || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.use_camera_clip || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.clip		property	property.scale	CameraBackgroundImage.scale	Scale	number	0.000	
-node	body	0	when		active	Camera.show_background_images
-node	body	1	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "IMAGE" && CameraBackgroundImage.image || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.use_camera_clip || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.clip		property	property.use_flip_x	CameraBackgroundImage.use_flip_x	X	toggle	0	
-node	body	0	when		active	Camera.show_background_images
-node	body	1	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "IMAGE" && CameraBackgroundImage.image || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.use_camera_clip || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.clip		property	property.use_flip_y	CameraBackgroundImage.use_flip_y	Y	toggle	0	
+node	body	0			active	Camera.show_background_images
+node	body	1			boxed
+node	body	2			row	1
+node	body	3			property	property.show_expanded	CameraBackgroundImage.show_expanded		toggle	0		DISCLOSURE_TRI_RIGHT
+node	body	3	when CameraBackgroundImage.source == "IMAGE" && CameraBackgroundImage.image || CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.clip		property	property.name	ID.name		text		
+node	body	3	when CameraBackgroundImage.source == "IMAGE" && !CameraBackgroundImage.image && CameraBackgroundImage.use_camera_clip || CameraBackgroundImage.source == "MOVIE_CLIP" && !CameraBackgroundImage.clip && CameraBackgroundImage.use_camera_clip		label	Active Clip
+node	body	3	when CameraBackgroundImage.source == "IMAGE" && !CameraBackgroundImage.image && !CameraBackgroundImage.use_camera_clip || CameraBackgroundImage.source == "MOVIE_CLIP" && !CameraBackgroundImage.clip && !CameraBackgroundImage.use_camera_clip		label	Not Set
+node	body	3			property	property.show_background_image	CameraBackgroundImage.show_background_image		toggle	1		RESTRICT_VIEW_OFF
+node	body	3			operator	view3d.camera_background_image_remove		X	
+node	body	2	when CameraBackgroundImage.show_expanded		property	property.source	CameraBackgroundImage.source	Background Source	expanded	Image	
+node	body	2	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "IMAGE"		operator	template.ID	Id		
+node	body	2	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "IMAGE" && CameraBackgroundImage.image		operator	template.image	Image		
+node	body	2	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "IMAGE" && CameraBackgroundImage.image && render.use_multiview		property	property.use_multiview	Image.use_multiview	Use Multi-View	toggle	0	
+node	body	2			active	Image.use_multiview
+node	body	3	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "IMAGE" && CameraBackgroundImage.image && render.use_multiview		column	0
+node	body	4			label	Views Format:
+node	body	4			property	property.views_format	Image.views_format		expanded	Individual	
+node	body	4			active	Image.views_format == "STEREO_3D"
+node	body	5			boxed
+node	body	6			operator	template.image_stereo_3d	Image Stereo 3D		
+node	body	2	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP"		property	property.use_camera_clip	CameraBackgroundImage.use_camera_clip	Active Clip	toggle	0	
+node	body	2			active	!CameraBackgroundImage.use_camera_clip
+node	body	3	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP"		column	0
+node	body	4			operator	template.ID	Id		
+node	body	4	when CameraBackgroundImage.clip		label	File Path:
+node	body	4	when CameraBackgroundImage.clip		row	1
+node	body	5			property	property.filepath	MovieClip.filepath		text		
+node	body	5			operator	clip.reload		FILE_REFRESH	
+node	body	4	when CameraBackgroundImage.clip		property	property.frame_start	MovieClip.frame_start	Start Frame	number	1	
+node	body	4	when CameraBackgroundImage.clip		property	property.frame_offset	MovieClip.frame_offset	Frame Offset	number	0	
+node	body	4	when CameraBackgroundImage.clip		property	property.name	ColorManagedInputColorspaceSettings.name	Color Space	choice	sRGB	
+node	body	2			active	CameraBackgroundImage.use_camera_clip || CameraBackgroundImage.clip
+node	body	3	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP"		column	0
+node	body	4			property	property.use_render_undistorted	MovieClipUser.use_render_undistorted	Render Undistorted	toggle	0	
+node	body	4			property	property.proxy_render_size	MovieClipUser.proxy_render_size	Proxy Render Size	choice	None, full render	
+node	body	2	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "IMAGE" && CameraBackgroundImage.image || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.use_camera_clip && CameraBackgroundImage.image || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.clip && CameraBackgroundImage.image		property	property.use_view_as_render	Image.use_view_as_render	View as Render	toggle	0	
+node	body	2	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "IMAGE" && CameraBackgroundImage.image || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.use_camera_clip || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.clip		property	property.alpha	CameraBackgroundImage.alpha	Opacity	number	0.000	
+node	body	2	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "IMAGE" && CameraBackgroundImage.image || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.use_camera_clip || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.clip		property	property.display_depth	CameraBackgroundImage.display_depth	Depth	expanded	Back	
+node	body	2	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "IMAGE" && CameraBackgroundImage.image || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.use_camera_clip || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.clip		property	property.frame_method	CameraBackgroundImage.frame_method	Frame Method	expanded	Fit	
+node	body	2	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "IMAGE" && CameraBackgroundImage.image || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.use_camera_clip || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.clip		property	property.offset	CameraBackgroundImage.offset	Offset	number	0.0,0.0	
+node	body	2	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "IMAGE" && CameraBackgroundImage.image || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.use_camera_clip || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.clip		property	property.rotation	CameraBackgroundImage.rotation	Rotation	number	0.000	
+node	body	2	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "IMAGE" && CameraBackgroundImage.image || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.use_camera_clip || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.clip		property	property.scale	CameraBackgroundImage.scale	Scale	number	0.000	
+node	body	2	when CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "IMAGE" && CameraBackgroundImage.image || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.use_camera_clip || CameraBackgroundImage.show_expanded && CameraBackgroundImage.source == "MOVIE_CLIP" && CameraBackgroundImage.clip		column	0	Flip
+node	body	3			property	property.use_flip_x	CameraBackgroundImage.use_flip_x	X	toggle	0	
+node	body	3			property	property.use_flip_y	CameraBackgroundImage.use_flip_y	Y	toggle	0	
 panel	data.camera	DATA_PT_camera_display	Viewport Display		1	0	30000000c00000000	
 node	body	0			property	property.display_size	Camera.display_size	Size	number	1 m	
 node	body	0			property	property.show_limits	Camera.show_limits	Limits	toggle	0	
@@ -411,11 +403,16 @@ node	body	0	when		property	property.offset_y	TextCurve.offset_y	Y	number	0.000
 panel	data.curve	DATA_PT_text_boxes	Text Boxes		1	0	state in objectFont|objectFontModeEdit|objectFontParent|objectFontModeEditParent|engineWorkbench|engineCycles|outputMovie|freestyleOn|viewsStereo|bakeMultiresNormals|bakeMultiresDisplacement|bakeMultiresVector|engineWorkbenchOutputMovie|engineWorkbenchFreestyleOn|engineWorkbenchViewsStereo|engineWorkbenchBakeMultiresNormals|engineWorkbenchBakeMultiresDisplacement|engineWorkbenchBakeMultiresVector|engineCyclesOutputMovie|engineCyclesFreestyleOn|engineCyclesViewsStereo|engineCyclesBakeMultiresNormals|engineCyclesBakeMultiresDisplacement|engineCyclesBakeMultiresVector|outputMovieFreestyleOn|outputMovieViewsStereo|outputMovieBakeMultiresNormals|outputMovieBakeMultiresDisplacement|outputMovieBakeMultiresVector|freestyleOnViewsStereo|freestyleOnBakeMultiresNormals|freestyleOnBakeMultiresDisplacement|freestyleOnBakeMultiresVector|viewsStereoBakeMultiresNormals|viewsStereoBakeMultiresDisplacement|viewsStereoBakeMultiresVector	
 node	body	0	when		operator	font.textbox_add	Add Text Box	ADD	
 node	body	0	when		property	property.overflow	TextCurve.overflow	Overflow	choice	Overflow	
-node	body	0	when		property	property.width	TextBox.width	Size X	number	0.000	
-node	body	0	when		property	property.height	TextBox.height	Y	number	0.000	
-node	body	0	when		property	property.x	TextBox.x	Offset X	number	0.000	
-node	body	0	when		property	property.y	TextBox.y	Y	number	0.000	
-node	body	0	when		operator	font.textbox_remove		X	
+node	body	0			boxed
+node	body	1			row	0
+node	body	2			column	0
+node	body	3			column	1
+node	body	4			property	property.width	TextBox.width	Size X	number	0.000	
+node	body	4			property	property.height	TextBox.height	Y	number	0.000	
+node	body	3			column	1
+node	body	4			property	property.x	TextBox.x	Offset X	number	0.000	
+node	body	4			property	property.y	TextBox.y	Y	number	0.000	
+node	body	2			operator	font.textbox_remove		X	
 panel	data.curve	DATA_PT_shape_keys	Shape Keys		0	0	3fffffc0000019f0000067c01ffffffff	
 node	body	0	3fffffc0000019f0000067c01ffffffff		operator	template.shape_key_tree	Shape Key Tree		
 node	body	0	3fffffc0000019f0000067c01ffffffff		operator	object.shape_key_add.no_from_mix	Add Shape Key	ADD	

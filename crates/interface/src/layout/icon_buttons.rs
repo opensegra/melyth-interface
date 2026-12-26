@@ -16,8 +16,12 @@ const DECORATOR_ICON_WORD: &str = "DECORATE";
 const TOGGLED_SUFFIXES: [(&str, &str); 2] = [("_UNLOCKED", "_LOCKED"), ("_OFF", "_ON")];
 const RESTRICTION_WORDS: [&str; 2] = ["HIDE", "RESTRICT"];
 const HIDE_FIELD: &str = "hide";
-const TOGGLED_ICONS: [(&str, &str); 3] =
-    [("UNLOCKED", "LOCKED"), ("CLIPUV_HLT", "CLIPUV_DEHLT"), ("SELECT_INTERSECT", "SELECT_DIFFERENCE")];
+const TOGGLED_ICONS: [(&str, &str); 4] = [
+    ("UNLOCKED", "LOCKED"),
+    ("CLIPUV_HLT", "CLIPUV_DEHLT"),
+    ("SELECT_INTERSECT", "SELECT_DIFFERENCE"),
+    ("DISCLOSURE_TRI_RIGHT", "DISCLOSURE_TRI_DOWN"),
+];
 
 pub fn is_embossless_icon(icon: Option<&str>) -> bool {
     icon.is_some_and(|name| name.split('_').next() == Some(DECORATOR_ICON_WORD))

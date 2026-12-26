@@ -1949,3 +1949,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-23307 | The glTF material variants have their sidebar tab, their lists and their setting | [app/melyth.md](app/melyth.md) |
 | D-23308 | Adjust Last Operation shows in every editor that runs undoable operators, and the quick setup is in the splash | [app/melyth.md](app/melyth.md) |
 | D-23309 | Node groups marked as tools run from the 3D view's header, and the color space and tool group menus list live choices | [app/melyth.md](app/melyth.md) |
+| D-23310 | One picker serves every data-block pointer, and list panels repeat a box per element | [app/melyth.md](app/melyth.md) |

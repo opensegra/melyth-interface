@@ -86,6 +86,9 @@ pub enum TemplateText {
     DataBlockNewIcon,
     DataBlockUnlinkIcon,
     DataBlockNewLabel,
+    DataBlockOpenIcon,
+    DataBlockOpenLabel,
+    DataBlockOpenTooltip,
     DataBlockFakeUserTooltip,
     DataBlockBrowseTooltip,
     DataBlockNewTooltip,
@@ -172,7 +175,7 @@ pub fn template_pairs(text: TemplateText) -> impl Iterator<Item = (&'static str,
 mod tests {
     use super::*;
 
-    const EVERY_TEXT: [TemplateText; 143] = [
+    const EVERY_TEXT: [TemplateText; 146] = [
         TemplateText::DecoratorBlankIcon,
         TemplateText::ListActiveRowIcon,
         TemplateText::ListRowIcon,
@@ -251,6 +254,9 @@ mod tests {
         TemplateText::DataBlockNewIcon,
         TemplateText::DataBlockUnlinkIcon,
         TemplateText::DataBlockNewLabel,
+        TemplateText::DataBlockOpenIcon,
+        TemplateText::DataBlockOpenLabel,
+        TemplateText::DataBlockOpenTooltip,
         TemplateText::DataBlockFakeUserTooltip,
         TemplateText::DataBlockBrowseTooltip,
         TemplateText::DataBlockNewTooltip,

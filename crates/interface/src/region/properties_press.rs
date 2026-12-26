@@ -36,9 +36,11 @@ use crate::region::melyth_region_physics_commands::{physics_cache_request, physi
 use crate::region::melyth_region_widgets::{area_drag_request, ramp_stop_request};
 use crate::region::modifier_panel_commands::modifier_panel_action;
 use crate::region::plane_track_image_rows::plane_track_image_operator_request;
+use crate::region::pointer_pickers::pointer_operator_request;
 use crate::region::properties_editor::PropertiesEditor;
 use crate::region::property_curves::property_animation_action;
 use crate::region::property_press::property_action_of;
+use crate::region::repeated_row_content::repeated_row_request;
 use crate::region::strip_modifier_content::strip_modifier_action;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -71,6 +73,7 @@ pub fn template_operator_request(engine: &dyn SnapshotReads, operation: &Pressed
         .or_else(|| data_block_operator_request(None, operation))
         .or_else(|| plane_track_image_operator_request(engine, operation))
         .or_else(|| brush_texture_operator_request(engine, None, operation))
+        .or_else(|| pointer_operator_request(operation))
 }
 
 pub fn panel_press_request(
@@ -116,7 +119,8 @@ fn press_action_of(
         PressedOperation::ListRowDrop(dropped) => list_row_drop_action(engine, dropped),
         PressedOperation::Cache(site) => physics_cache_request(editor.content(), site),
         PressedOperation::Operator { operator, choice } => physics_tab_operator_request(*operator, choice)
-            .or_else(|| custom_property_operator_request(*operator, choice)),
+            .or_else(|| custom_property_operator_request(*operator, choice))
+            .or_else(|| repeated_row_request(engine, *operator, choice)),
         _ => None,
     }
 }

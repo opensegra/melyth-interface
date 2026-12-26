@@ -1,4 +1,5 @@
-use melyth_action_values::operator_connection::choice::OperatorChoice;
+use melyth_action_values::operator_connection::OperatorId;
+use melyth_action_values::operator_connection::choice::{ChoicePart, OperatorChoice};
 use melyth_action_values::operator_connection::choice_words::ChoiceWord;
 use std::collections::HashMap;
 use std::sync::LazyLock;
@@ -48,6 +49,7 @@ struct TemplateShape {
     shows_fake_user: bool,
     new: TemplateAction,
     unlink: TemplateAction,
+    open: Option<OperatorId>,
 }
 
 struct StaticTemplate {
@@ -116,7 +118,7 @@ fn template_family_of(operation: &PressedOperation, verb: ChoiceWord) -> Option<
         return None;
     }
 
-    choice.part_name(1).filter(|family| !family.is_empty())
+    choice.part_name(1).map(family_word_of).filter(|family| !family.is_empty())
 }
 
 pub fn template_key_of(operation: &PressedOperation, verb: ChoiceWord) -> Option<String> {
@@ -137,8 +139,16 @@ pub fn unlinked_family_of(operation: &PressedOperation) -> Option<&str> {
     template_family_of(operation, ChoiceWord::Unlink)
 }
 
+pub fn pointer_key(family: &str, path: &str) -> String {
+    format!("{family}{PATH_SEPARATOR}{path}")
+}
+
+pub fn pointer_of_key(key: &str) -> Option<(&str, &str)> {
+    key.split_once(PATH_SEPARATOR)
+}
+
 pub fn data_block_template(family: &str, content: &PropertiesContent, name_path: Option<&str>) -> PanelRow {
-    let shape = template_shape(family, content.table_of(family));
+    let shape = template_shape(family, content.table_of(family_word_of(family)));
     let mut children = vec![browse_node(family, &shape, content)];
 
     let Some(name_path) = name_path else {
@@ -147,6 +157,7 @@ pub fn data_block_template(family: &str, content: &PropertiesContent, name_path:
 
             children.push(template_button(family, ChoiceWord::New, new_label, TemplateText::DataBlockNewIcon, &shape));
         }
+        children.extend(open_button(family, template_text(TemplateText::DataBlockOpenLabel), &shape));
 
         return PanelRow::Row { children, aligned: true };
     };
@@ -177,6 +188,7 @@ pub fn data_block_template(family: &str, content: &PropertiesContent, name_path:
     if shape.new != TemplateAction::Absent {
         children.push(template_button(family, ChoiceWord::New, "", TemplateText::DataBlockDuplicateIcon, &shape));
     }
+    children.extend(open_button(family, "", &shape));
     if shape.unlink != TemplateAction::Absent {
         children.push(template_button(family, ChoiceWord::Unlink, "", TemplateText::DataBlockUnlinkIcon, &shape));
     }
@@ -230,6 +242,24 @@ fn template_button(family: &str, verb: ChoiceWord, label: &str, icon: TemplateTe
     }
 }
 
+fn open_button(family: &str, label: &str, shape: &TemplateShape) -> Option<PanelRow> {
+    let operator = shape.open?;
+    let (_, pointer) = pointer_of_key(family)?;
+
+    Some(PanelRow::Tooltip {
+        text: template_text(TemplateText::DataBlockOpenTooltip).replace("{title}", shape.type_title),
+        children: vec![PanelRow::Operator {
+            operation: PressedOperation::Operator {
+                operator,
+                choice: OperatorChoice::of_parts(vec![ChoicePart::Text(pointer.to_owned())]),
+            },
+            label: label.to_owned(),
+            icon: Some(template_text(TemplateText::DataBlockOpenIcon).to_owned()),
+            enabled: true,
+        }],
+    })
+}
+
 fn family_word_of(family: &str) -> &str {
     family.split(PATH_SEPARATOR).next().unwrap_or(family)
 }
@@ -242,6 +272,8 @@ fn shape_line_of(family: &str) -> Option<&'static str> {
 }
 
 fn type_icon_of(icon: &str, family: &str, data_table: &str) -> String {
+    let family = family_word_of(family);
+
     if family != template_text(TemplateText::DataBlockDataFamily) {
         return icon.to_owned();
     }
@@ -265,6 +297,7 @@ fn template_shape(family: &str, data_table: &str) -> TemplateShape {
         shows_fake_user: field(4) == SHOWN_FAKE_USER,
         new: TemplateAction::of_table(field(5)),
         unlink: TemplateAction::of_table(field(6)),
+        open: OperatorId::from_idname(field(7)),
     }
 }
 
@@ -321,12 +354,12 @@ mod tests {
     }
 
     #[test]
-    fn mesh_data_adds_the_shield_and_waits_to_browse() {
+    fn mesh_data_adds_the_shield_and_browses() {
         let row = data_block_template("data", &content_with("data", "data.mesh"), Some("objects[\"Cube\"].data.name"));
 
         assert!(text_of(&row).contains("MESH_DATA"));
         assert!(text_of(&row).contains("objects[\\\"Cube\\\"].data.use_fake_user"));
-        assert!(text_of(&row).contains("arrives in #642"));
+        assert!(!text_of(&row).contains("arrives in"));
         assert!(!text_of(&row).contains("\"new."));
     }
 
@@ -390,6 +423,20 @@ mod tests {
         assert!(!text.contains("Data-Block"), "{text}");
         assert!(names_the_scene, "{text}");
         assert!(operations_in(body).iter().any(|(operation, _)| new_family_of(operation) == Some("scene")), "{text}");
+    }
+
+    #[test]
+    fn an_image_pointer_opens_a_file_into_its_own_path() {
+        let key = pointer_key("image", "objects[\"Empty\"].data");
+        let row = data_block_template(&key, &content_with(&key, ""), None);
+        let operations = operations_in(std::slice::from_ref(&row));
+        let opened = operations.iter().find_map(|(operation, _)| match operation {
+            PressedOperation::Operator { operator: OperatorId::IMAGE_OPEN, choice } => Some(choice.text()),
+            _ => None,
+        });
+
+        assert_eq!(opened.as_deref(), Some("objects[\"Empty\"].data"));
+        assert!(text_of(&row).contains("label: \"Open\""));
     }
 
     #[test]

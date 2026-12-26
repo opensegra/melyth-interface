@@ -22,7 +22,7 @@ use melyth_interface::region::melyth_region_lists::engine_lists_of;
 use melyth_interface::region::melyth_region_modifier_content::add_modifier_content;
 use melyth_interface::region::melyth_region_node_modifier::add_node_modifier_content;
 use melyth_interface::region::melyth_region_node_view::add_node_views;
-use melyth_interface::region::melyth_region_physics_content::add_physics_content;
+use melyth_interface::region::melyth_region_physics_content::{add_physics_content, particle_owner_roots};
 use melyth_interface::region::melyth_region_physics_lists::add_physics_card_lists;
 use melyth_interface::region::melyth_region_previews::{PropertiesPreview, preview_picture_id};
 use melyth_interface::region::melyth_region_scene_tab_roots::scene_tab_owner_roots;
@@ -31,6 +31,8 @@ use melyth_interface::region::melyth_region_widgets::{add_widget_content, paint_
 use melyth_interface::region::paint_curve_requests::add_paint_curves;
 use melyth_interface::region::palette_requests::add_palette;
 use melyth_interface::region::path_key_quoting::quoted;
+use melyth_interface::region::pointer_pickers::{DATA_POINTER, TEXTURE_POINTER, add_pointer_pickers};
+use melyth_interface::region::repeated_row_content::add_repeated_rows;
 use melyth_interface::region::shape_key_rows::shape_key_owner_roots;
 use melyth_interface::region::strip_modifier_content::add_strip_modifier_content;
 use melyth_interface::region::strip_tab_content::add_strip_tab_content;
@@ -142,9 +144,17 @@ pub fn properties_content_of(
     if let Some(found) = &object {
         let object_data = format!("objects[\"{}\"].data", quoted(&found.name));
 
+        content.pointers.push((DATA_POINTER.to_owned(), object_data.clone()));
         add_part_content(found, &mut content, &mut owner_roots);
         owner_roots.push(("CameraStereoData", format!("{object_data}.stereo")));
         owner_roots.extend(part.map(|id| shape_key_owner_roots(engine, id)).unwrap_or_default());
+    }
+
+    if let Some(found) = physics.part.as_ref() {
+        owner_roots.extend(particle_owner_roots(found));
+    }
+    if let Some(user) = content.chosen_texture_user.clone() {
+        content.pointers.push((TEXTURE_POINTER.to_owned(), user));
     }
 
     content.owner_roots = roots(&owner_roots);
@@ -153,6 +163,10 @@ pub fn properties_content_of(
     add_freestyle_content(engine, &mut content);
     add_strip_tab_content(engine, &mut content);
     add_strip_modifier_content(engine, &mut content);
+    add_pointer_pickers(engine, &mut content);
+    if let Some(found) = &object {
+        add_repeated_rows(engine, found, &mut content);
+    }
 
     let owners =
         shown_property_owners(engine, (part, object.as_ref()), scene.as_ref(), texture.as_ref().map(|shown| shown.id));

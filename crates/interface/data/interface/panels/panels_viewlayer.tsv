@@ -285,5 +285,5 @@ panel	viewLayer	VIEWLAYER_PT_layer_custom_props	Custom Properties		1	0
 node	body	0			operator	wm.properties_add.view_layer	New		
 node	body	0			separator
 node	body	0	3fff800000000000000000000000000		label	cycles
-node	body	0	3fff800000000000000000000000000		property	property.cycles		Cycles ViewLayer Settings	reference		
+node	body	0	3fff800000000000000000000000000		label	Cycles ViewLayer Settings
 node	body	0	3fff800000000000000000000000000		label	API Defined

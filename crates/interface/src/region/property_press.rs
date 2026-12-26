@@ -23,6 +23,7 @@ use crate::region::melyth_region_widgets::parse_widget_property_request;
 use crate::region::paint_curve_requests::paint_curve_request;
 use crate::region::palette_requests::palette_request;
 use crate::region::plane_track_image_rows::plane_track_image_request;
+use crate::region::pointer_pickers::pointer_browse_request;
 use crate::region::scene_list_rows::scene_list_check_request;
 use crate::region::selected_curve_rows::selected_curve_request;
 use crate::region::settings_row_reading::settings_row_request;
@@ -49,7 +50,8 @@ pub fn property_action_of(
         return Some(built);
     }
 
-    let mapped = settings_row_request(engine, path, shown)
+    let mapped = pointer_browse_request(path, shown)
+        .or_else(|| settings_row_request(engine, path, shown))
         .or_else(|| annotation_request(engine, path, shown, gesture))
         .or_else(|| exporter_request(engine, path, shown))
         .or_else(|| custom_property_request(engine, path, shown, gesture))
