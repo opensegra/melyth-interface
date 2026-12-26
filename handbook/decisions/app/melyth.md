@@ -14236,3 +14236,17 @@ Open Melyth File starts a second Melyth with the asset's file and refreshes the 
 
 The Types, Modes and Options popovers of a node tool open from the node editor's header, and the registration errors of a node tool are shown there. Duplicate identifiers are found among
 this file's tools, not among those of asset libraries.
+
+## D-23319 · Menus show the rows of the active object and mode, and Add Modifier lists node groups and Grease Pencil kinds
+
+**Where:** `crates/interface/src/screen/menu_row_states.rs`, `crates/interface/src/screen/modifier_add_menus.rs`, `crates/interface/src/operations/node_group_modifier.rs`, `apps/melyth/src/interface_session/modifier_additions.rs`, `crates/interface/src/region/spline_messages.rs`
+
+2026-12-26: Recorded menu rows carry the object types and modes they belong to, but opened menus ignored that and showed every row. A menu now leaves out the rows of other states, by the same rule the
+panels use. With several mesh select modes on, the rows of each mode are shown. Only conditions that name an object state hide a row: Outliner display modes, the quad view and developer extras are not read here yet,
+so those rows stay. The recording has no Grease Pencil object, so its menus stay unfiltered, except Add Modifier, which lists the Grease Pencil kinds itself.
+
+Add Modifier also lists the bundled node groups by catalog and this file's own modifier groups under Unassigned. A strip's Add Modifier menu lists its kinds and the compositing groups marked as strip modifiers.
+A modifier added while the 3D viewport has the focus goes to every selected object. Not done: holding Alt elsewhere for the same effect, the modifier assets of the user's own libraries, and the bundled strip modifier assets, whose
+flags cannot be read from the repository.
+
+An active NURBS spline says what its control points lack, and Particle Edit lists the point caches of the edited system.

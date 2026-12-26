@@ -22,6 +22,8 @@ pub struct GroupSnapshot {
     pub is_modifier: bool,
     pub is_tool: bool,
     pub is_geometry: bool,
+    pub is_compositor: bool,
+    pub is_strip_modifier: bool,
     pub interface: Vec<InterfaceEntry>,
     pub active_item: Option<String>,
 }

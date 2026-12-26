@@ -351,6 +351,8 @@ fn group_of(drawing: &TreeDrawing, tree_type: NodeTreeType) -> GroupSnapshot {
         is_modifier: drawing.is_modifier,
         is_tool: drawing.is_tool,
         is_geometry: tree_type == NodeTreeType::Geometry,
+        is_compositor: tree_type == NodeTreeType::Compositor,
+        is_strip_modifier: drawing.is_strip_modifier,
         interface: drawing
             .interface
             .iter()

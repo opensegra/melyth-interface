@@ -396,6 +396,7 @@ mod tests {
                 import_method: Some(import_method),
             }],
             online_access: false,
+            bundled_modifiers: Vec::new(),
         }
     }
 

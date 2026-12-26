@@ -12,6 +12,7 @@ use melyth_interface::screen::menu_search::{
     FoundCommand, SearchedEditor, TOP_BAR_PREFIX, commands_of_editors, commands_of_menu, commands_of_operators,
     editor_menu_bar_of, editor_title_of, menu_id_of_word, menus_of_bar,
 };
+use melyth_interface::screen::named_row_menus::list_engine_rows;
 use melyth_interface::screen::node_add_menus::searched_node_menu;
 use melyth_interface::top_bar::top_bar_header_rows::TOP_BAR_EDITOR_MENUS;
 
@@ -43,10 +44,12 @@ impl InterfaceSession {
         let commands = match *operator {
             OperatorId::WM_SEARCH_MENU => {
                 let editors = self.searched_editors();
+                let snapshot = self.melyth.engine.published_snapshot();
 
                 commands_of_editors(&editors, |menu, area| {
                     let mut rows = rows_of_recorded_menu(menu);
 
+                    list_engine_rows(Some(menu), &mut rows, &*snapshot);
                     self.placed_node_menus(&mut rows, area);
 
                     rows
@@ -71,6 +74,7 @@ impl InterfaceSession {
         let Some(recorded) = recorded_menu(menu) else { return Vec::new() };
         let mut rows = rows_of_recorded_menu(menu);
 
+        list_engine_rows(Some(menu), &mut rows, &*self.melyth.engine.published_snapshot());
         self.placed_node_menus(&mut rows, area);
 
         commands_of_menu(menu, &recorded.title, rows, area)

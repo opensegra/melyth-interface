@@ -88,6 +88,7 @@ pub mod scene_rigid_body_world;
 pub mod selected_curve_rows;
 pub mod settings_row_reading;
 pub mod shape_key_rows;
+pub mod spline_messages;
 pub mod strip_modifier_content;
 pub mod strip_tab_content;
 pub mod strip_tab_reading;

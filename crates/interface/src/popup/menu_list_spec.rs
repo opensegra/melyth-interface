@@ -1,5 +1,6 @@
 use crate::hit_path::menu_choice::ChoiceMenuOperation;
 use crate::hit_path::region_event::KeyModifiers;
+use crate::panels::shown_condition::Condition;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
@@ -76,6 +77,9 @@ pub struct MenuRow {
     #[serde(skip)]
     #[schemars(skip)]
     pub operation: Option<ChoiceMenuOperation>,
+    #[serde(skip)]
+    #[schemars(skip)]
+    pub shown_when: Option<Condition>,
 }
 
 impl Default for MenuRow {
@@ -96,6 +100,7 @@ impl Default for MenuRow {
             accelerator: None,
             submenu: Vec::new(),
             operation: None,
+            shown_when: None,
         }
     }
 }

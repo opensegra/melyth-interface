@@ -133,9 +133,8 @@ fn scene_enum_items(
     Some(items)
 }
 
-pub fn operator_enum_popup_spec(menu: &OpenedEnumMenu, below: PointRect, confine: PointRect) -> PopupSpec {
-    let rows = menu
-        .items
+pub fn operator_enum_rows(menu: &OpenedEnumMenu) -> Vec<MenuRow> {
+    menu.items
         .iter()
         .map(|enum_item| MenuRow {
             key: format!("{}.{}", menu.operator.idname(), enum_item.choice.text()),
@@ -147,8 +146,10 @@ pub fn operator_enum_popup_spec(menu: &OpenedEnumMenu, below: PointRect, confine
             })),
             ..MenuRow::default()
         })
-        .collect();
+        .collect()
+}
 
+pub fn operator_enum_popup_spec(menu: &OpenedEnumMenu, below: PointRect, confine: PointRect) -> PopupSpec {
     PopupSpec {
         anchor: spec_rect(below),
         confine: spec_rect(confine),
@@ -158,7 +159,7 @@ pub fn operator_enum_popup_spec(menu: &OpenedEnumMenu, below: PointRect, confine
         anchor_shows_text: false,
         content: PopupContent::MenuList(MenuListSpec {
             title: Some(menu.title.to_owned()),
-            rows,
+            rows: operator_enum_rows(menu),
             ..MenuListSpec::default()
         }),
     }

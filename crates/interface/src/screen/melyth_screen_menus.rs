@@ -10,6 +10,7 @@ use crate::popup::menu_list_spec::{MenuListSpec, MenuRow, MenuSearchStart};
 use crate::popup::popup_geometry::{PopupPlacement, SpecRect};
 use crate::popup::popup_spec::{PopupContent, PopupSpec};
 use crate::screen::menu_row_arrivals::row_arrival;
+use crate::screen::menu_row_states::object_condition;
 use crate::viewport_chrome::chrome_press::menu_rows_scale_y;
 use crate::viewport_chrome::melyth_header_menus::NODE_TOOLS_MENU;
 use crate::window_bars::workspace_operation::WorkspaceOperation;
@@ -150,6 +151,7 @@ fn parse_recorded_menu_rows(rows: &[RecordedRowRule], titles: &HashMap<String, S
             arrives,
             starts_group: std::mem::take(&mut starts_group),
             submenu,
+            shown_when: row.shown_when.as_deref().and_then(object_condition),
             ..MenuRow::default()
         });
     }

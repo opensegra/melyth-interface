@@ -1,4 +1,3 @@
 panel	stripModifier	STRIP_PT_modifiers	Modifiers		0	1	when Strip.type exists	
-node	body	0	when Strip.type != "SOUND"		choices	Add Modifier	ADD		sequencer.strip_modifier_add.bright_contrast	Brightness/Contrast	sequencer.strip_modifier_add.color_balance	Color Balance	sequencer.strip_modifier_add.compositor	Compositor	sequencer.strip_modifier_add.curves	Curves	sequencer.strip_modifier_add.hue_correct	Hue Correct	sequencer.strip_modifier_add.mask	Mask	sequencer.strip_modifier_add.tonemap	Tone Map	sequencer.strip_modifier_add.white_balance	White Balance
-node	body	0	when Strip.type == "SOUND"		choices	Add Modifier	ADD		sequencer.strip_modifier_add.sound_equalizer	Equalizer	sequencer.strip_modifier_add.pitch	Pitch	sequencer.strip_modifier_add.echo	Echo
+node	body	0			submenu	SEQUENCER_MT_modifier_add	Add Modifier	ADD
 node	body	0	when		operator	template.modifiers	Modifiers		

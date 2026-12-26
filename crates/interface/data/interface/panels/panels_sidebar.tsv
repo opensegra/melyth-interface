@@ -30,6 +30,7 @@ node	body	0	when Spline.type == "BEZIER"		active	Curve.dimensions == "3D"
 node	body	1	when Spline.type == "BEZIER"		property	property.tilt_interpolation	Spline.tilt_interpolation	Interpolation Tilt	choice	Linear	
 node	body	0	when Spline.type == "BEZIER"		property	property.radius_interpolation	Spline.radius_interpolation	Radius	choice	Linear	
 node	body	0	when Spline.type != "POLY"		property	property.use_smooth	Spline.use_smooth	Smooth	toggle	1	
+node	body	0	when Spline.type == "NURBS"		operator	template.spline_messages	Spline Messages		
 panel	sidebar.item	VIEW3D_PT_curves	Curve Data		0	0	when context.mode == "EDIT_CURVES" || context.mode == "EDIT_GREASE_PENCIL"	
 node	body	0	when SelectedCurves.curve_count == 0		label	Nothing selected
 node	body	0	when		active	!SelectedCurves.mixed_cyclic
@@ -98,7 +99,7 @@ node	body	1	when ParticleEdit.tool == "COMB"		property	property.emitter_distance
 panel	sidebar.tool	VIEW3D_PT_tools_particlemode_options	Options		1	0	when context.mode == "PARTICLE"	
 node	body	0			property	property.type	ParticleEdit.type	Editing Type	choice	3D Viewport	
 node	body	0	when ParticleEdit.type == "PARTICLES" && Object.particle_systems && #Object.particle_systems > 1		list	particle_systems		2
-node	body	0	when ParticleEdit.type == "PARTICLES" && Object.particle_systems && ParticleSystem.point_cache && #PointCache.point_caches > 1 || ParticleEdit.type != "PARTICLES" && type == ParticleEdit.type && point_cache && #PointCache.point_caches > 1		list	point_caches		2
+node	body	0	when #PointCache.point_caches > 1		list	point_caches		2
 node	body	0	when !ParticleEdit.is_editable		label	Point cache must be baked
 node	body	0	when !ParticleEdit.is_editable		label	in memory to enable editing!
 node	body	0	when		active	ParticleEdit.is_editable
@@ -708,10 +709,10 @@ node	body	0			property	property.default_group_node_width	NodeTree.default_group_
 node	body	0			operator	node.default_group_width_set	Set Default Group Node Width	NODE	
 node	body	0	when		active	NodeTree.is_modifier
 node	body	1			property	property.show_modifier_manage_panel	GeometryNodeTree.show_modifier_manage_panel	Show Manage Panel	toggle	1	
-node	body	0			label	Usage
+node	body	0	when SpaceNodeEditor.tree_type == "GeometryNodeTree"		label	Usage
 node	body	0			property	property.is_modifier	GeometryNodeTree.is_modifier	Modifier	toggle	0	
 node	body	0			property	property.is_tool	GeometryNodeTree.is_tool	Tool	toggle	0	
-node	body	0			label	Usage
+node	body	0	when SpaceNodeEditor.tree_type == "CompositorNodeTree"		label	Usage
 node	body	0			property	property.is_strip_modifier	CompositorNodeTree.is_strip_modifier	Strip Modifier	toggle	0	
 panel	sidebar.node.group	NODE_PT_node_tree_animation	Animation		1	0	when SpaceNodeEditor.edit_tree && !ID.is_embedded_data	
 panel	sidebar.dopesheet.action	DOPESHEET_PT_action	Action		0	0	when context.active_action	

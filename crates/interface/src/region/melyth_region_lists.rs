@@ -9,7 +9,9 @@ use crate::region::gltf_variant_rows::{gltf_variant_lists_of, gltf_variant_row_r
 use crate::region::keying_set_rows::{keying_set_lists_of, keying_set_row_request};
 use crate::region::light_link_reading::light_link_lists_of;
 use crate::region::melyth_region_list_rows::ListRowRequest;
-use crate::region::melyth_region_physics_lists::physics_card_row_request;
+use crate::region::melyth_region_physics_lists::{
+    POINT_CACHES, edited_point_cache_list, edited_point_cache_request, physics_card_row_request,
+};
 use crate::region::scene_list_rows::{scene_list_row_request, scene_lists_of};
 use crate::region::strip_tab_content::{STRIP_CAMERAS, camera_cut_action};
 use crate::region::stroke_layer_reading::{stroke_layer_list_rows, stroke_list_row_action};
@@ -88,6 +90,8 @@ pub fn engine_lists_of(
         lists.push((PARTICLE_SYSTEMS.to_owned(), listed(systems.rows.clone(), Some(systems.active))));
     }
 
+    lists.extend(physics.and_then(|part| edited_point_cache_list(engine, part)));
+
     if mode == ViewportMode::TexturePaint {
         lists.push((TEXTURE_PAINT_SLOTS.to_owned(), listed_rows(engine.paint_slot_rows(part_id))));
     }
@@ -130,6 +134,10 @@ pub fn list_row_request(
 
     if let Some(card) = card {
         return physics_card_row_request(content, engine, (card, list), row.index);
+    }
+
+    if list == POINT_CACHES {
+        return edited_point_cache_request(engine, row.index);
     }
 
     if list == ANNOTATION_LAYERS {

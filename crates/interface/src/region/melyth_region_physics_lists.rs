@@ -2,10 +2,12 @@ use crate::panels::list_site::card_list_key;
 use crate::panels::properties_content::{ListContent, PhysicsCard, PropertiesContent};
 use crate::region::melyth_region_list_rows::ListRowRequest;
 use crate::region::physics_card_kind::PhysicsCardKind;
+use crate::region::strip_tab_reading::read_property;
+use melyth_action_values::simulation::physics::particle::edit::ParticleEditType;
 use melyth_actions::actions_physics::dynamic_paint_action::DynamicPaintAction;
-use melyth_actions::actions_physics::point_cache_action::{PointCacheAction, PointCacheTarget};
+use melyth_actions::actions_physics::point_cache_action::{PointCacheAction, PointCacheKind, PointCacheTarget};
 use melyth_actions::operator_ids::Action;
-use melyth_engine_session::physics_facts::{PartPhysicsFacts, PhysicsListRows};
+use melyth_engine_session::physics_facts::{PartPhysicsFacts, PhysicsListRows, PointCacheFacts};
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 
 pub const POINT_CACHES: &str = "point_caches";
@@ -23,6 +25,8 @@ pub const CANVAS_SURFACES: &str = "canvas_surfaces";
 pub const PARTICLES_CARD: &str = "PARTICLES";
 
 pub const DYNAMIC_PAINT_CARD: &str = "DYNAMIC_PAINT";
+
+const PARTICLE_EDIT_TYPE: &str = "scene.tool_settings.particle_edit.type";
 
 pub fn listed(rows: PhysicsListRows) -> ListContent {
     let active = Some(rows.active).filter(|index| *index < rows.rows.len());
@@ -42,6 +46,41 @@ pub fn add_physics_card_lists(part: Option<&PartPhysicsFacts>, content: &mut Pro
     }
 
     content.add_lists(added);
+}
+
+fn edited_point_caches<'part>(
+    engine: &dyn SnapshotReads,
+    part: &'part PartPhysicsFacts,
+) -> Option<&'part PointCacheFacts> {
+    if !engine.mode_facts().edits_particles {
+        return None;
+    }
+
+    let chosen = read_property(engine, PARTICLE_EDIT_TYPE)?;
+    let (kind, slot) = match ParticleEditType::from_identifier(chosen.as_text()?)? {
+        ParticleEditType::Particles => (PointCacheKind::Particles, u32::try_from(part.particle_systems.active).ok()?),
+        ParticleEditType::SoftBody => (PointCacheKind::SoftBody, 0),
+        ParticleEditType::Cloth => (PointCacheKind::Cloth, 0),
+    };
+
+    part.point_caches.iter().find(|caches| caches.kind == kind && caches.slot == slot)
+}
+
+pub fn edited_point_cache_list(engine: &dyn SnapshotReads, part: &PartPhysicsFacts) -> Option<(String, ListContent)> {
+    let caches = edited_point_caches(engine, part)?;
+
+    Some((POINT_CACHES.to_owned(), listed(caches.rows.clone())))
+}
+
+pub fn edited_point_cache_request(engine: &dyn SnapshotReads, row: usize) -> Option<ListRowRequest> {
+    let part = engine.active_part()?;
+    let physics = engine.physics_facts(Some(part)).part?;
+    let caches = edited_point_caches(engine, &physics)?;
+
+    Some(ListRowRequest::Action(Box::new(Action::PointCache(PointCacheAction::SetActive {
+        target: PointCacheTarget { part: Some(part), kind: caches.kind, slot: Some(caches.slot) },
+        index: row,
+    }))))
 }
 
 pub fn card_lists_of(part: &PartPhysicsFacts, card: &PhysicsCard) -> Vec<(&'static str, PhysicsListRows)> {
