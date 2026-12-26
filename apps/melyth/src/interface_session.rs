@@ -433,6 +433,7 @@ impl InterfaceSession {
             return ran;
         }
 
+        let keys_held = matches!(event, RegionEvent::KeyPressed { .. }) && self.clip_canvas_holds_keys();
         let outcome = routed_event(&mut self.melyth, &mut self.entry, event);
 
         self.cursor = outcome.cursor;
@@ -470,6 +471,9 @@ impl InterfaceSession {
 
         let taken = carried || left_to_app || self.entry.screen.needs_paint() || !self.popups.is_empty();
 
+        if keys_held {
+            return true;
+        }
         if self.popups.is_empty()
             && let RegionEvent::KeyPressed { key, modifiers } = event
             && self.entry.screen.focus_passes_through()

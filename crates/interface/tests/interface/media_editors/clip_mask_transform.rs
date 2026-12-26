@@ -35,7 +35,7 @@ fn sent(region: &mut MediaEditorRegion, event: &RegionEvent) -> Vec<Action> {
         .into_iter()
         .filter_map(|command| match command {
             RegionCommand::RunOperator {
-                operation: PressedOperation::MediaEditor(MediaEditorOperator::TransformMask { action }),
+                operation: PressedOperation::MediaEditor(MediaEditorOperator::EditCanvas { action }),
             } => Some(*action),
             _ => None,
         })
@@ -58,7 +58,7 @@ fn scale_feather_follows_the_pointer_and_a_press_keeps_it() -> TestOutcome {
 
     region.respond(&moved(near));
 
-    assert_eq!(region.start_mask_transform(MaskModalKind::Feather), Some(true));
+    assert_eq!(region.start_canvas_transform(MaskModalKind::Feather), Some(true));
 
     let steps = sent(&mut region, &moved(far));
     let [
@@ -112,6 +112,6 @@ fn the_move_key_starts_over_the_clip_and_a_secondary_press_undoes_it() -> TestOu
 
 #[test]
 fn nothing_starts_without_a_selected_point_or_outside_mask_mode() {
-    assert_eq!(masked_region(None, true).start_mask_transform(MaskModalKind::Move), Some(false));
-    assert_eq!(masked_region(Some([0.5, 0.5]), false).start_mask_transform(MaskModalKind::Move), None);
+    assert_eq!(masked_region(None, true).start_canvas_transform(MaskModalKind::Move), Some(false));
+    assert_eq!(masked_region(Some([0.5, 0.5]), false).start_canvas_transform(MaskModalKind::Move), Some(false));
 }

@@ -227,6 +227,12 @@ fn lay_out_channel_name(
     });
 }
 
+pub fn dopesheet_rows_of(area: PointRect) -> PointRect {
+    let names_width = CHANNEL_NAME_WIDTH_POINTS.min(0.4 * area.width);
+
+    PointRect::new(area.x + names_width, area.y, area.width - names_width, area.height)
+}
+
 pub fn lay_out_clip_dopesheet(painter: &mut MediaPainter<'_>, area: PointRect, canvas: &ClipCanvas) {
     painter.push_flat_box(area, clip_back());
 
@@ -235,9 +241,8 @@ pub fn lay_out_clip_dopesheet(painter: &mut MediaPainter<'_>, area: PointRect, c
     }
 
     let metrics = DopesheetMetrics::of(painter.theme.widget_unit_points);
-    let names_width = CHANNEL_NAME_WIDTH_POINTS.min(0.4 * area.width);
-    let names = PointRect::new(area.x, area.y, names_width, area.height);
-    let rows = PointRect::new(area.x + names_width, area.y, area.width - names_width, area.height);
+    let rows = dopesheet_rows_of(area);
+    let names = PointRect::new(area.x, area.y, rows.x - area.x, area.height);
     let frame = DopesheetFrame::of(rows, &canvas.dopesheet);
 
     painter.push_clip(area);

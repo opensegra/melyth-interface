@@ -246,17 +246,21 @@ impl InterfaceSession {
         };
 
         let held = HostPointerGesture::began(button, family, point, modifiers, clicks);
-        let event = PointerRowEvent::of(held.pressed_value());
+        let pressed_value = held.pressed_value();
+        let mut outcome = OperatorEventOutcome::Unrouted;
 
         self.gesture = Some(held);
 
-        let pressed = pointer_operation_of(&self.entry.screen, family, button, event, modifier_flags_of(modifiers));
+        for event_value in [Some(pressed_value), (pressed_value != PRESS_VALUE).then_some(PRESS_VALUE)] {
+            let Some(event) = event_value.map(PointerRowEvent::of).filter(|_| !outcome.taken()) else { continue };
+            let pressed = pointer_operation_of(&self.entry.screen, family, button, event, modifier_flags_of(modifiers));
 
-        if let Some(operation) = pressed.filter(RegionGesture::paints_from_press) {
-            return self.began_region_gesture_at(&operation, point, point, modifiers);
+            if let Some(operation) = pressed.filter(RegionGesture::paints_from_press) {
+                return self.began_region_gesture_at(&operation, point, point, modifiers);
+            }
+
+            outcome = self.pointer_binding_outcome(button, family, event, modifiers, point, false);
         }
-
-        let outcome = self.pointer_binding_outcome(button, family, event, modifiers, point, false);
 
         if let Some(held) = &mut self.gesture {
             held.took_press(outcome);

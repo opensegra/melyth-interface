@@ -2,6 +2,7 @@ use crate::image_editor::image_editor_region::ImageEditorRegion;
 use crate::screen::area_family::AreaFamily;
 use crate::screen::interface_screen::InterfaceScreen;
 use crate::screen::part_region::typed_part;
+use crate::screen::part_regions::media_part::MediaPartRegion;
 use crate::screen::screen_area_tree::ScreenEditor;
 use crate::viewport_chrome::tool_slots::ToolEntry;
 use melyth_action_values::rigging::object::kind::ObjectType;
@@ -80,6 +81,11 @@ pub fn polled_keymaps(mut live: HashSet<String>, screen: &InterfaceScreen) -> Ha
 
     if image.is_some_and(|image| !image.edits_masks()) {
         live.remove(KeymapSpaces::MASK_EDITING_KEYMAP);
+    }
+    if let Some(media) = area.and_then(|area| typed_part::<MediaPartRegion>(area.region())) {
+        for unread in media.region.unread_keymaps() {
+            live.remove(*unread);
+        }
     }
 
     live

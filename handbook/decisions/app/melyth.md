@@ -14279,3 +14279,17 @@ The header control, the pie and the 2D Cursor panel read that one setting.
 
 Moving, turning and scaling mask points follows the pivot in both the Movie Clip and Image Editors: the median, the middle of the bounding box, the 2D cursor, or each point about itself.
 The cursor is drawn in Tracking mode too when it is the pivot.
+
+## D-23322 · The Movie Clip Editor's canvas answers the pointer
+
+**Where:** `crates/interface/src/media_editors/media_editor_region/clip_canvas_presses.rs`, `crates/interface/src/media_editors/media_editor_region/canvas_modal.rs`, `crates/interface/src/media_editors/media_editor_region/clip_pick.rs`, `apps/melyth/src/interface_session/clip_view.rs`
+
+2026-12-26: Presses on the canvas of the Movie Clip Editor never reached its keymap, so a marker could be selected or moved only through menus. A press that hits no control now goes to the keymap of the shown view, and the region answers the operators that need the pointer's place.
+The Clip, Graph and Dope Sheet views each read only their own keymap.
+
+An open move, slide or selection keeps every key until it ends, so X locks an axis and does not delete a track.
+A click that selects lets the next row of the keymap run, so one drag can select a marker and slide it.
+Before an operator runs, the engine is told which marker areas the hovered editor shows and how far it is zoomed in, only when either differs from what it holds.
+
+Presses in mask mode stay with the region until the mask operators take a place from the canvas, because the engine would otherwise apply them at their default places.
+A double click with no row of its own runs the row of a single press, in every editor.

@@ -1,3 +1,4 @@
+mod clip_canvas_presses;
 mod clip_lens_overlays;
 mod clip_mask_transform;
 mod laid_out_media_region;

@@ -4,6 +4,8 @@ use melyth_engine_session::render_slots_view::MetadataBoxes;
 use melyth_interface_draw::draw_list::PictureId;
 
 use crate::mask_overlay::mask_canvas_shown::MaskCanvasShown;
+use crate::media_editors::clip_frame_strip::ClipFrameStrip;
+use melyth_action_values::video_editing::clip_transform_centers::ClipTransformCenters;
 
 const TRACK_CONTROL_PREFIX: &str = "clip.track.";
 const PLANE_TRACK_CONTROL_PREFIX: &str = "clip.plane_track.";
@@ -183,6 +185,7 @@ pub struct ClipMarkerDisplayShown {
     pub show_track_path: bool,
     pub show_tiny_markers: bool,
     pub show_names: bool,
+    pub hides_disabled: bool,
 }
 
 impl Default for ClipMarkerDisplayShown {
@@ -193,6 +196,7 @@ impl Default for ClipMarkerDisplayShown {
             show_track_path: true,
             show_tiny_markers: false,
             show_names: false,
+            hides_disabled: false,
         }
     }
 }
@@ -210,6 +214,25 @@ pub struct ClipGraphDisplayShown {
 pub struct ClipSceneClock {
     pub clock: FrameClock,
     pub current_frame: f32,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct ShownTransformCenters {
+    pub median: Option<[f32; 2]>,
+    pub bounds_middle: Option<[f32; 2]>,
+}
+
+impl ShownTransformCenters {
+    pub fn of_centers(centers: Option<ClipTransformCenters>) -> Self {
+        Self {
+            median: centers.map(|found| found.median.to_array()),
+            bounds_middle: centers.map(|found| found.bounds_middle.to_array()),
+        }
+    }
+
+    pub const fn selection(self) -> (Option<[f32; 2]>, Option<[f32; 2]>) {
+        (self.median, self.bounds_middle)
+    }
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -235,6 +258,10 @@ pub struct ClipCanvas {
     pub lens: ClipLensView,
     pub scene_clock: Option<ClipSceneClock>,
     pub metadata: MetadataBoxes,
+    pub marker_centers: ShownTransformCenters,
+    pub speed_centers: ShownTransformCenters,
+    pub frames_before_clip: f32,
+    pub frame_strip: ClipFrameStrip,
 }
 
 impl ClipCanvas {

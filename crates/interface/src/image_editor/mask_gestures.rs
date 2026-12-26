@@ -76,9 +76,10 @@ fn circle(context: &GestureContext<'_>, point: RegionPoint, mode: MaskSelectMode
 fn modal_pivot(context: &GestureContext<'_>, start: RegionPoint) -> MaskPivot {
     let view = &context.view;
     let cursor = view.point_of_uv(context.settings.uv_cursor);
+    let canvas = &context.snapshot.mask.canvas;
 
     MaskPivot::of_selection(
-        &context.snapshot.mask.canvas,
+        (canvas.selection_median, canvas.selection_middle),
         (&context.snapshot.uv_tools.pivot, cursor),
         &|position| point_of_mask(view, position),
         &|point| mask_at(view, point),
