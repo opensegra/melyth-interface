@@ -1,4 +1,5 @@
 use crate::hit_path::hit_list::{HitAction, HitList, HitTarget, TextEditing, WidgetKind, WidgetStates};
+use crate::hit_path::list_row_drop::RowLanding;
 use crate::hit_path::menu_choice::MenuChoice;
 use crate::hit_path::region_event::{
     CursorShape, KeyModifiers, LogicalPointerButton, RegionCommand, RegionEvent, RegionReply,
@@ -23,6 +24,7 @@ use crate::interface_widgets::text_editing::{
     select_word_at_cursor,
 };
 use crate::interface_widgets::text_undo_stack::TextUndoStack;
+use crate::panels::list_row_names::{keeps_the_row_name, renamed_row_target};
 
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct WidgetBehaviour {
@@ -92,6 +94,14 @@ impl WidgetBehaviour {
         let hovered = self.states.hovered?;
 
         find_target_with_widget(hits, hovered).map(HitTarget::hovered_control_facts)
+    }
+
+    pub fn forget_press(&mut self) {
+        self.states.pressed = None;
+    }
+
+    pub fn show_landing(&mut self, landing: Option<RowLanding>) {
+        self.states.landing = landing;
     }
 
     pub fn take_scroll(&mut self) -> f32 {
@@ -256,6 +266,14 @@ impl WidgetBehaviour {
 
         self.states.hovered = Some(target.widget);
         reply.redraw = true;
+
+        if clicks >= 2
+            && let Some(named) = renamed_row_target(target)
+        {
+            self.start_text_editing(&named, reply);
+
+            return;
+        }
 
         match classify_press(target, modifiers) {
             PressBehaviour::FlipOnRelease { .. }
@@ -594,7 +612,9 @@ impl WidgetBehaviour {
 
         let editing = std::mem::take(&mut self.states.editing);
 
-        if let Ok(command) = field.build_commit_command(&editing.text) {
+        let is_unchanged = keeps_the_row_name(field.field.path(), &field.current, &editing.text);
+
+        if !is_unchanged && let Ok(command) = field.build_commit_command(&editing.text) {
             reply.commands.push(command);
         }
 

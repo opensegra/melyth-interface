@@ -1,9 +1,7 @@
 use std::collections::HashMap;
 
-use melyth_interface_draw::draw_list::{DrawItem, RoundBox, RoundedCorners};
-use melyth_interface_draw::layout_tree::{ChoiceOption, LabelAlignment, LabelTone, PropertyControl};
-use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_foundation::interface_theme::drawn_theme::DrawnTheme;
 use melyth_foundation::interface_theme::reference_themes::reference_theme;
 use melyth_foundation::interface_theme::theme_choice::ThemeShade;
@@ -19,6 +17,8 @@ use melyth_interface::layout::region_view::RegionView;
 use melyth_interface::layout::widget_identity::widget_id_of;
 use melyth_interface::operations::row_operation::KeyframeEdit;
 use melyth_interface::panels::panel_row::{PanelLayout, PanelRow, RegionLayout};
+use melyth_interface_draw::draw_list::{DrawItem, RoundBox, RoundedCorners};
+use melyth_interface_draw::layout_tree::{ChoiceOption, LabelAlignment, LabelTone, PropertyControl};
 
 const SYSTEM_FONT_PATH: &str = "/System/Library/Fonts/SFNS.ttf";
 const REGION_WIDTH_POINTS: f32 = 300.0;
@@ -259,6 +259,7 @@ fn an_edited_field_sizes_its_caret_and_selection_in_whole_pixels() -> TestOutcom
         hovered: None,
         pressed: None,
         dragging: None,
+        landing: None,
         editing: TextEditing {
             widget: Some(widget_id_of("object.name")),
             text: "Cube".to_owned(),

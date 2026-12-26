@@ -483,6 +483,7 @@ mod tests {
             hovered: Some(widget_id_of(control_id)),
             pressed: None,
             dragging: None,
+            landing: None,
             editing: TextEditing::default(),
         }
     }

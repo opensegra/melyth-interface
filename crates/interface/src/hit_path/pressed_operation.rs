@@ -7,6 +7,7 @@ use crate::animation_editors::animation_popover_kind::AnimationPopover;
 use crate::animation_editors::animation_sidebar_tab::AnimationSidebarTab;
 use crate::data_browsers::file_browser_commands::FileBrowserCommand;
 use crate::data_browsers::spreadsheet_commands::SpreadsheetCommand;
+use crate::hit_path::list_row_drop::ListRowDrop;
 use crate::hit_path::shortcut_edit::ShortcutEdit;
 use crate::image_editor::engine_request::ImageEditorCommand;
 use crate::image_editor::image_editor_controls::ImageEditorPress;
@@ -95,6 +96,7 @@ pub enum PressedOperation {
     List(ListSite),
     ListPlaceholder { list: String },
     ListRow(ListRowOperator),
+    ListRowDrop(ListRowDrop),
     Modifier(ModifierCommand),
     Stack(StackOperator),
     Cache(CacheOperatorSite),
@@ -202,6 +204,7 @@ impl PressedOperation {
             PressedOperation::List(site) => site.id(),
             PressedOperation::ListPlaceholder { list } => format!("{LIST_PREFIX}{list}"),
             PressedOperation::ListRow(row) => row.id(),
+            PressedOperation::ListRowDrop(dropped) => dropped.id(),
             PressedOperation::Modifier(command) => command.id(),
             PressedOperation::Stack(operator) => operator.id(),
             PressedOperation::Cache(site) => site.id(),

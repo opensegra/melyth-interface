@@ -264,6 +264,7 @@ fn header_states(look: &OutlinerHeaderLook<'_>) -> WidgetStates {
         hovered: look.hovered.map(|control| widget_id_of(control.control_id())),
         pressed: None,
         dragging: None,
+        landing: None,
         editing: editing.unwrap_or_default(),
     }
 }

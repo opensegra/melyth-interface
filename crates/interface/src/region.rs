@@ -12,6 +12,8 @@ pub mod custom_property_reading;
 pub mod draw_translation;
 pub mod image_paint_requests;
 pub mod interface_region;
+pub mod list_row_dragging;
+pub mod list_row_edits;
 pub mod live_property;
 pub mod live_property_reading;
 pub mod melyth_region_brush_subject;

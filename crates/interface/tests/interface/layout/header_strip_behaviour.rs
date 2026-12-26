@@ -1,6 +1,3 @@
-use melyth_interface_draw::draw_list::{DrawItem, RoundBox, TextRun};
-use melyth_interface_draw::layout_tree::ChoiceOption;
-use melyth_interface_draw::point_rect::PointRect;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_theme::interface_scale::{REFERENCE_DEFAULT_TEXT_POINTS, reference_scale_roots};
 use melyth_foundation::interface_theme::space_colours::{SpaceKind, space_colours};
@@ -14,6 +11,9 @@ use melyth_interface::layout::header_strip::{
 use melyth_interface::layout::header_widget::{HeaderControl, NumberFace, NumberFill};
 use melyth_interface::layout::interface_metrics::{InterfaceMetrics, SeparatorPlacement};
 use melyth_interface::layout::widget_identity::widget_id_of;
+use melyth_interface_draw::draw_list::{DrawItem, RoundBox, TextRun};
+use melyth_interface_draw::layout_tree::ChoiceOption;
+use melyth_interface_draw::point_rect::PointRect;
 
 const TEXT_MARGIN_UNITS: f32 = 0.4;
 const SPACER_WIDTH_UNITS: f32 = 0.3;
@@ -164,6 +164,7 @@ fn an_edited_number_draws_the_typed_text_in_place_of_its_value() {
         hovered: None,
         pressed: None,
         dragging: None,
+        landing: None,
         editing: TextEditing {
             widget: Some(widget_id_of("scene.frame_current")),
             text: "37".to_owned(),
@@ -227,6 +228,7 @@ fn editing_text(control_id: &str, text: &str, cursor_chars: usize, anchor: Optio
         hovered: None,
         pressed: None,
         dragging: None,
+        landing: None,
         editing: TextEditing {
             widget: Some(widget_id_of(control_id)),
             text: text.to_owned(),

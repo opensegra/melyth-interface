@@ -631,6 +631,7 @@ pub fn lay_out_header(
         hovered: painter.hovered,
         pressed: painter.pressed,
         dragging: None,
+        landing: None,
         editing: TextEditing::default(),
     };
     let hovered = kept.show_states(&states);

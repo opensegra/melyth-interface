@@ -538,7 +538,7 @@ impl LayoutPass<'_> {
         });
     }
 
-    fn paint_editing_field(&mut self, rect: PointRect, neighbours: AlignedNeighbours) {
+    pub(super) fn paint_editing_field(&mut self, rect: PointRect, neighbours: AlignedNeighbours) {
         let theme = self.theme;
         let states = self.states;
         let editing = &states.editing;

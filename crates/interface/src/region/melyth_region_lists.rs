@@ -170,7 +170,7 @@ pub fn list_row_request(
         }
         SHAPE_KEYS => Action::ObjectData(ObjectDataAction::EditShapeKeys {
             owner: engine.part_shape_keys(part)?.0,
-            operation: ShapeKeyOperation::SetActive { index: row.index },
+            operation: ShapeKeyOperation::Select { index: row.index, extend: false, range: false },
         }),
         TEXTURE_PAINT_SLOTS => Action::Paint(PaintAction::SetActivePaintSlot { index: row.index }),
         PARTICLE_SYSTEMS => {

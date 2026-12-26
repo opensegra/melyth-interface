@@ -12,8 +12,8 @@ use crate::region::live_property::LiveProperty;
 use crate::region::text_editor_rows::settable_row;
 
 const STEREO_VIEWS: &str = "stereo_views";
-const RENDER_VIEWS: &str = "views";
-const LINE_SETS: &str = "linesets";
+pub const RENDER_VIEWS: &str = "views";
+pub const LINE_SETS: &str = "linesets";
 const VIEW_CHECK: &str = "render_view_use.";
 const LINE_SET_CHECK: &str = "line_set_render.";
 
@@ -43,6 +43,16 @@ pub fn scene_lists_of(scene: &SceneFacts) -> Vec<(String, ListContent)> {
         (RENDER_VIEWS.to_owned(), checked_list(views, &every_view, VIEW_CHECK)),
         (LINE_SETS.to_owned(), checked_list(line_sets, &every_line_set, LINE_SET_CHECK)),
     ]
+}
+
+pub fn scene_list_rename(list: &str, index: usize, name: &str) -> Option<Action> {
+    let name = Some(name.to_owned());
+
+    Some(Action::Data(match list {
+        RENDER_VIEWS => DataAction::SetRenderView { index, active: false, name, use_view: None },
+        LINE_SETS => DataAction::SetFreestyleLineSet { index, active: false, name, show_render: None },
+        _ => return None,
+    }))
 }
 
 fn view_change(index: usize, active: bool, use_view: Option<bool>) -> DataAction {

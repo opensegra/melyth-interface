@@ -1,10 +1,10 @@
 use crate::hit_path::hit_list::{HitTarget, WidgetKind, WidgetStates};
 use crate::layout::header_strip::HeaderStrip;
 use crate::layout::header_strip::{EDGE_INSET_POINTS, HeaderShown};
-use melyth_interface_draw::draw_list::RoundedCorners;
-use melyth_interface_draw::point_rect::PointRect;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_theme::space_colours::SpaceKind;
+use melyth_interface_draw::draw_list::RoundedCorners;
+use melyth_interface_draw::point_rect::PointRect;
 
 use crate::viewport_chrome::chrome_canvas::ChromeCanvas;
 use crate::viewport_chrome::chrome_header_rows::KeptChromeHeader;
@@ -34,6 +34,7 @@ fn shown_field_states(canvas: &ChromeCanvas<'_>, fields: &WidgetStates) -> Widge
         hovered: fields.dragging.or(fields.hovered).or(chrome.hovered),
         pressed: fields.pressed.or(chrome.pressed),
         dragging: fields.dragging,
+        landing: None,
         editing: fields.editing.clone(),
     }
 }
