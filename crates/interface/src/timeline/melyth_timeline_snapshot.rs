@@ -3,6 +3,7 @@ use crate::region::frame_clock::FrameClock;
 use crate::region::property_press::property_action_of;
 use crate::timeline::melyth_editor_cache_strips::{active_object_cache_strips, cache_display_in, stored_flag};
 use crate::timeline::playback_state::active_keying_set_name;
+use crate::timeline::scene_markers::{SceneMarkers, scene_markers_of};
 use crate::timeline::timeline_operators::{KEYS_FROM_SELECTED_ONLY_PATH, TimelineOperation};
 use crate::timeline::timeline_snapshot::{MarkedKey, TimelineSnapshot};
 use crate::tree::changed_fields::changes_stay_within;
@@ -78,6 +79,8 @@ pub fn timeline_snapshot(
     };
     let frames_per_second = if timing.fps_base > 0.0 { timing.fps as f32 / timing.fps_base } else { timing.fps as f32 };
 
+    let shows_markers = shows_markers_in(preferences);
+
     TimelineSnapshot {
         clock: FrameClock::of_scene(engine, stored_flag(preferences, SHOWS_SECONDS_KEY, false)),
         locks_time: stored_flag(preferences, LOCKS_TIME_KEY, false),
@@ -94,10 +97,11 @@ pub fn timeline_snapshot(
         shows_overlays: overlays.shows_overlays,
         shows_scene_strip_range: overlays.shows_scene_strip_range,
         scene_strip_range: engine.scene_strip_frame_range(),
-        shows_markers: shows_markers_in(preferences),
+        shows_markers,
         shows_subframe: timing.show_subframe,
         shows_keys_from_selected_only: timing.show_keys_from_selected_only,
         key_frames: marked_keys_of(engine, stored_flag(preferences, ONLY_ERRORS_KEY, false)),
+        markers: if shows_markers { scene_markers_of(engine, timing) } else { SceneMarkers::default() },
         view_range: None,
         cache_display: cache_display_in(preferences),
         cache_strips: active_object_cache_strips(engine),

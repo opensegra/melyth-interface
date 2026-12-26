@@ -13,6 +13,7 @@ use crate::layout::region_frame::RegionType;
 use crate::layout::region_view::RegionView;
 use crate::popup::hosted_key::HostedPopoverOpening;
 use crate::timeline::frame_view::FrameView;
+use crate::timeline::marker_band::MarkerGesture;
 use crate::timeline::playback_footer::{FooterCanvas, FooterSpace, PlaybackFrames, lay_out_footer};
 use crate::timeline::playback_footer_controls::FooterControls;
 use crate::timeline::timeline_operators::FRAME_CURRENT_PATH;
@@ -26,6 +27,7 @@ use self::annotation::{MediaAnnotation, lay_out_annotations};
 use self::canvas_modal::CanvasModal;
 use self::clip_canvas_presses::CanvasPress;
 use self::clip_pick::{ClipPick, lay_out_clip_pick};
+use self::marker_band_presses::lay_out_media_markers;
 use self::retiming_press::RetimingPress;
 use self::scrubbing::lay_out_scrubbing_region;
 use self::strip_press::StripPress;
@@ -75,6 +77,7 @@ enum PointerGesture {
     Annotate(AnnotationGesture),
     CanvasModal(CanvasModal),
     ClipPick(ClipPick),
+    Markers(MarkerGesture),
 }
 
 #[derive(Clone)]
@@ -163,6 +166,7 @@ mod canvas_modal;
 pub mod clip_canvas_presses;
 mod clip_pick;
 mod clip_view;
+mod marker_band_presses;
 mod mask_canvas_presses;
 mod media_editor_preview;
 mod media_part_tree;
@@ -361,6 +365,7 @@ impl MediaEditorRegion {
         let annotations = self.shown_annotations();
         let pick_outline = self.shown_pick_outline();
         let waiting_corner = self.waiting_box_corner();
+        let marker_plot = self.marker_plot(&geometry);
         let mut draw = std::mem::take(&mut self.laid_out.draw);
         let mut hits = std::mem::take(&mut self.laid_out.hits);
 
@@ -404,6 +409,11 @@ impl MediaEditorRegion {
                     };
 
                     lay_out_sequencer(&mut painter, &geometry, &shown);
+
+                    if let Some(plot) = &marker_plot {
+                        lay_out_media_markers(&mut painter, &geometry, plot, (&self.snapshot.markers, timing));
+                    }
+
                     lay_out_clip_pick(&mut painter, geometry.rows, (&pick_outline, waiting_corner));
                 }
 
@@ -543,7 +553,12 @@ impl MediaEditorRegion {
             RegionEvent::PointerPressed { point, button, modifiers, clicks } => {
                 self.last_pointer = Some(*point);
 
-                if !self.renamed_channel_at((*point, *button), (*modifiers, *clicks), &geometry, &mut reply) {
+                let pressed = (*point, *button);
+                let held = (*modifiers, *clicks);
+
+                if !self.renamed_channel_at(pressed, held, &geometry, &mut reply)
+                    && !self.pressed_markers(pressed, held, &geometry, &mut reply)
+                {
                     self.press_pointer(*point, *button, *modifiers, &geometry, &mut reply);
                 }
             }
@@ -740,6 +755,9 @@ impl MediaEditorRegion {
         if key == "escape" && self.cancel_gesture(reply) {
             return;
         }
+        if self.holds_marker_box() || self.pointer_is_over_markers() {
+            return;
+        }
 
         let scopes: &[&str] = match self.pointer_is_in_preview(geometry) {
             true => &[PREVIEW_SCOPE, EDITOR_SCOPE],
@@ -801,6 +819,7 @@ impl MediaEditorRegion {
             || self.moved_timeline_pick(point, reply)
             || self.moved_strip_slide(point, reply)
             || self.moved_strip_slip(event, point, reply)
+            || self.moved_markers(point, reply)
         {
             return;
         }
@@ -861,7 +880,7 @@ impl MediaEditorRegion {
                 }
             }
             Some(PointerGesture::Widget { .. } | PointerGesture::Annotate(_)) => {}
-            Some(PointerGesture::CanvasModal(_) | PointerGesture::ClipPick(_)) => {}
+            Some(PointerGesture::CanvasModal(_) | PointerGesture::ClipPick(_) | PointerGesture::Markers(_)) => {}
             Some(PointerGesture::TimelinePick(_) | PointerGesture::StripSlide(_) | PointerGesture::StripSlip(_)) => {}
             None => {
                 let hovered = self.target_at(point).map(|target| target.widget);
@@ -887,6 +906,7 @@ impl MediaEditorRegion {
             PointerGesture::Annotate(annotation) => self.release_annotation(annotation, reply),
             PointerGesture::CanvasModal(open) => self.release_canvas_modal(open, event, reply),
             PointerGesture::ClipPick(pick) => self.release_clip_pick(pick, reply),
+            PointerGesture::Markers(held) => self.release_markers(held, reply),
             PointerGesture::PreviewBorder { start: None, .. } => self.gesture = Some(gesture),
             PointerGesture::PreviewBorder { start: Some(start), corner, purpose } => {
                 self.finish_preview_border((start, corner), purpose, reply);

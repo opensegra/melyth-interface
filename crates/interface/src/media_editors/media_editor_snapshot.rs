@@ -1,5 +1,6 @@
 use crate::region::frame_clock::FrameClock;
 use crate::timeline::playback_state::PlaybackState;
+use crate::timeline::scene_markers::SceneMarkers;
 use crate::timeline::timeline_snapshot::{DEFAULT_FRAMES_PER_SECOND, FIRST_DEFAULT_FRAME, LAST_DEFAULT_FRAME};
 
 use crate::layout::region_frame::PreviewPlacement;
@@ -221,6 +222,7 @@ pub struct MediaEditorSnapshot {
     pub content: MediaContent,
     pub timeline_overlays: TimelineOverlays,
     pub cache_marks: CacheMarks,
+    pub markers: SceneMarkers,
     pub handle_limits: Option<HandleLimits>,
 }
 

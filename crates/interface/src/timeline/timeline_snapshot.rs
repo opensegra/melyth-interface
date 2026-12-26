@@ -1,5 +1,6 @@
 use crate::animation_editors::animation_snapshot::FrameRange;
 use crate::region::frame_clock::FrameClock;
+use crate::timeline::scene_markers::SceneMarkers;
 use melyth_action_values::document::keyframe::KeyframeType;
 use melyth_interface_draw::cache_strips::cache_strip::{CacheDisplaySettings, CacheStrip};
 
@@ -34,6 +35,7 @@ pub struct TimelineSnapshot {
     pub shows_subframe: bool,
     pub shows_keys_from_selected_only: bool,
     pub key_frames: Vec<MarkedKey>,
+    pub markers: SceneMarkers,
     pub view_range: Option<FrameRange>,
     pub cache_display: CacheDisplaySettings,
     pub cache_strips: Vec<CacheStrip>,
@@ -61,6 +63,7 @@ impl Default for TimelineSnapshot {
             shows_subframe: false,
             shows_keys_from_selected_only: true,
             key_frames: Vec::new(),
+            markers: SceneMarkers::default(),
             view_range: None,
             cache_display: CacheDisplaySettings::default(),
             cache_strips: Vec::new(),

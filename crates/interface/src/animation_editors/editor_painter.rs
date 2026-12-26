@@ -189,9 +189,12 @@ impl<'frame> EditorPainter<'frame> {
         widest_label_points(&labels, pixels_per_point, |text| self.measure(text))
     }
 
+    pub fn line_height(&self) -> f32 {
+        self.text_ascent_points - self.text_descent_points
+    }
+
     pub fn baseline_in(&self, rect: PointRect) -> f32 {
-        let text_height = self.text_ascent_points - self.text_descent_points;
-        let offset = (0.5 * (rect.height - text_height)).ceil().max(0.0);
+        let offset = (0.5 * (rect.height - self.line_height())).ceil().max(0.0);
 
         rect.max_y() - offset
     }

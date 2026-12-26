@@ -26,8 +26,10 @@ use crate::layout::leaf_paint_context::LeafPaintContext;
 use crate::timeline::frame_area_layout::lay_out_frame_area;
 use crate::timeline::frame_view::FrameView;
 use crate::timeline::header_rows::lay_out_header;
+use crate::timeline::marker_band::MarkerGesture;
 use crate::timeline::timeline_colours::frame_area_back;
 use crate::timeline::timeline_geometry::TimelineGeometry;
+use crate::timeline::timeline_marker_layout::lay_out_marker_gesture;
 use crate::timeline::timeline_operators::{FRAME_CURRENT_PATH, TimelineOperation};
 use crate::timeline::timeline_painter::TimelinePainter;
 use crate::timeline::timeline_part_tree::{adopt_timeline_changes, adopt_timeline_sections};
@@ -38,6 +40,8 @@ use crate::tree::sectioned_part_tree::SectionedPartTree;
 use melyth_action_values::data_keys::key_field::FieldKey;
 use melyth_foundation::interface_theme::drawn_theme::DrawnTheme;
 use std::collections::HashMap;
+
+mod marker_presses;
 
 fn timeline_key_commands(commands: Vec<AnimationEditorCommand>) -> RegionReply {
     let commands: Vec<RegionCommand> =
@@ -57,6 +61,7 @@ enum PointerGesture {
     Pan { last_x: f32 },
     KeyBox(TimelineKeyBox),
     KeyDrag(TimelineKeyDrag),
+    Markers(MarkerGesture),
 }
 
 #[derive(Clone)]
@@ -66,6 +71,7 @@ pub struct TimelineRegion {
     adopted_view_range: Option<FrameRange>,
     behaviour: WidgetBehaviour,
     gesture: Option<PointerGesture>,
+    pointer: Option<RegionPoint>,
     scrub_count: u64,
     theme: DrawnTheme,
     view: RegionView,
@@ -102,6 +108,7 @@ impl TimelineRegion {
             adopted_view_range: None,
             behaviour: WidgetBehaviour::new(),
             gesture: None,
+            pointer: None,
             scrub_count: 0,
             theme: default_theme(),
             view: RegionView::default(),
@@ -221,6 +228,11 @@ impl TimelineRegion {
         let mut cuts = SectionCuts::default();
 
         lay_out_frame_area(&mut painter, &geometry, &self.snapshot, &frame_view);
+
+        if let Some(PointerGesture::Markers(held)) = &self.gesture {
+            lay_out_marker_gesture(&mut painter, geometry.frame_area, held);
+        }
+
         cuts.cut(RegionType::Window, painter.draw.items.len(), painter.hits.targets.len());
 
         lay_out_header(
@@ -262,6 +274,10 @@ impl TimelineRegion {
     pub fn respond(&mut self, event: &RegionEvent) -> RegionReply {
         let geometry = self.geometry();
         let editing_text = self.behaviour.states().editing.widget.is_some();
+
+        if !editing_text && let Some(answered) = self.answered_over_markers(event) {
+            return answered;
+        }
 
         match event {
             RegionEvent::Resized { width_points, height_points, .. } => {
@@ -401,7 +417,7 @@ impl TimelineRegion {
 
                 timeline_key_commands(commands)
             }
-            Some(PointerGesture::KeyBox(_)) | None => RegionReply::default(),
+            Some(PointerGesture::KeyBox(_) | PointerGesture::Markers(_)) | None => RegionReply::default(),
         }
     }
 

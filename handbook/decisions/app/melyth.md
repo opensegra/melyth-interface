@@ -14333,3 +14333,9 @@ Renaming a channel moved from a Control click to the double click. A channel wit
 A press on empty rows is a box that has not moved yet; without a drag it is a click. The tools reuse the same pick with another shape. A slide draws the strips at their new place and changes the project only when it is confirmed, so Escape has nothing to undo. A cancelled duplicate still leaves its copies, moved clear of the originals. A slip shows its content while dragging, so it runs as one engine gesture.
 
 Channels are renamed in the name dialog, because this region has no text field of its own.
+
+## D-23326 · Markers show and answer in the Sequencer and the Timeline editor
+
+**Where:** `crates/interface/src/timeline/marker_band.rs`, `marker_marks.rs`, `scene_markers.rs`
+
+2026-12-26. The Sequencer and the Timeline editor draw the scene's markers in a band at the bottom, and one module answers its presses for both: click, extend, camera, side, box, double click to rename, and a drag that ends when the button is released. The Sequencer shows the markers of its own scene. One layout draws the markers of every time editor: a dashed line, an icon, and a name that ends at the next marker; selected and current names stand higher, and a bound camera gives its name. The Markers keymap is read only while the pointer is over a band that has markers, because its keys would otherwise take B, G and A from the keys and strips above. A key that the editor under the pointer has already run is not run a second time by the application keymap.

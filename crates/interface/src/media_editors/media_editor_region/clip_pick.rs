@@ -332,7 +332,12 @@ impl MediaEditorRegion {
     }
 
     pub(super) fn shown_pick_outline(&self) -> Vec<RegionPoint> {
-        let Some(PointerGesture::ClipPick(pick)) = &self.gesture else { return self.timeline_pick_outline() };
+        let Some(PointerGesture::ClipPick(pick)) = &self.gesture else {
+            return match self.marker_box_corners() {
+                Some([start, corner]) => box_outline(start, corner),
+                None => self.timeline_pick_outline(),
+            };
+        };
 
         match pick {
             ClipPick::Box { start: Some(start), corner, .. } => box_outline(*start, *corner),
@@ -345,7 +350,7 @@ impl MediaEditorRegion {
     pub(super) fn waiting_box_corner(&self) -> Option<RegionPoint> {
         match &self.gesture {
             Some(PointerGesture::ClipPick(ClipPick::Box { start: None, corner, .. })) => Some(*corner),
-            _ => self.waiting_timeline_corner(),
+            _ => self.waiting_marker_corner().or_else(|| self.waiting_timeline_corner()),
         }
     }
 }

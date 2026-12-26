@@ -34,6 +34,12 @@ impl<'frame> TimelinePainter<'frame> {
         self.theme.text_size_points
     }
 
+    pub fn text_height(&self) -> f32 {
+        let metrics = self.atlas.line_metrics(self.text_size());
+
+        metrics.ascent_points - metrics.descent_points
+    }
+
     pub fn push_flat_box(&mut self, rect: PointRect, fill: Rgba) {
         if rect.width <= 0.0 || rect.height <= 0.0 {
             return;

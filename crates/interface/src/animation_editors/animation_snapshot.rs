@@ -339,10 +339,17 @@ pub struct GhostLine {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+pub struct MarkerCamera {
+    pub name: String,
+    pub renders: bool,
+}
+
+#[derive(Clone, Debug, PartialEq)]
 pub struct MarkerFlag {
     pub name: String,
     pub frame: i32,
     pub selected: bool,
+    pub camera: Option<MarkerCamera>,
 }
 
 #[derive(Clone, Debug, PartialEq)]

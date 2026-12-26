@@ -1,8 +1,9 @@
+use melyth_action_values::animation_core_values::key_operations::{KeyPart, KeySelection};
 use melyth_action_values::operator_connection::OperatorId;
 use melyth_actions::actions_animation::animation_actions::AnimationAction;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_interface_draw::point_rect::RegionPoint;
 use melyth_interface::animation_editors::animation_command::AnimationEditorCommand;
+use melyth_interface::animation_editors::animation_snapshot::MarkerFlag;
 use melyth_interface::animation_editors::timeline_mode_keys::{TIMELINE_SUMMARY_CHANNEL, timeline_mode_filter};
 use melyth_interface::glyph_atlas::GlyphAtlas;
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
@@ -10,15 +11,17 @@ use melyth_interface::hit_path::region_event::{
     KeyModifiers, LogicalPointerButton, RegionCommand, RegionEvent, RegionReply,
 };
 use melyth_interface::layout::region_view::RegionView;
+use melyth_interface::timeline::scene_markers::SceneMarkers;
 use melyth_interface::timeline::timeline_operators::FRAME_CURRENT_PATH;
 use melyth_interface::timeline::timeline_region::TimelineRegion;
 use melyth_interface::timeline::timeline_snapshot::{MarkedKey, TimelineSnapshot};
-use melyth_action_values::animation_core_values::key_operations::{KeyPart, KeySelection};
+use melyth_interface_draw::point_rect::RegionPoint;
 
 const SYSTEM_FONT_PATH: &str = "/System/Library/Fonts/SFNS.ttf";
 const REGION_VIEW: RegionView = RegionView { width_points: 1200.0, height_points: 160.0, scroll_y_points: 0.0 };
 const SCRUB_Y: f32 = 36.0;
 const KEYS_Y: f32 = 100.0;
+const MARKERS_Y: f32 = 150.0;
 
 type TestOutcome = Result<(), Box<dyn std::error::Error>>;
 
@@ -174,10 +177,7 @@ fn a_control_click_selects_one_side_and_a_control_drag_box_deselects_in_timeline
 
     let boxed = dope_sheet_commands(&region.respond(&released(control, 700.0)));
 
-    assert!(
-        matches!(boxed.as_slice(), [AnimationEditorCommand::BoxSelectKeys { deselect: true, .. }]),
-        "{boxed:?}"
-    );
+    assert!(matches!(boxed.as_slice(), [AnimationEditorCommand::BoxSelectKeys { deselect: true, .. }]), "{boxed:?}");
 
     Ok(())
 }
@@ -202,4 +202,47 @@ fn the_dope_sheet_s_timeline_mode_keeps_the_dope_sheet_s_key_operators() {
     };
 
     assert_eq!(side.operator_id(), Some(OperatorId::ACTION_SELECT_LEFTRIGHT.idname()));
+}
+
+fn marked_timeline() -> Result<TimelineRegion, Box<dyn std::error::Error>> {
+    let font_bytes = std::fs::read(SYSTEM_FONT_PATH)?;
+    let mut atlas = GlyphAtlas::new(&font_bytes, 2.0)?;
+    let mut region = TimelineRegion::new();
+    let marker = MarkerFlag { name: "Cut".to_owned(), frame: 125, selected: false, camera: None };
+
+    region.adopt(TimelineSnapshot {
+        current_frame: 1.0,
+        frame_start: 1,
+        frame_end: 250,
+        markers: SceneMarkers { marks: vec![marker], locked: false },
+        ..TimelineSnapshot::default()
+    });
+    region.laid_out(&REGION_VIEW, &mut atlas);
+
+    Ok(region)
+}
+
+#[test]
+fn a_press_in_the_marker_band_picks_a_marker_and_one_above_it_does_not() -> TestOutcome {
+    let mut region = marked_timeline()?;
+    let x = (125.0 - region.view_range().first) * region.points_per_frame();
+    let press = |y: f32| RegionEvent::PointerPressed {
+        point: RegionPoint { x, y },
+        button: LogicalPointerButton::Primary,
+        modifiers: KeyModifiers::default(),
+        clicks: 1,
+    };
+    let picks_a_marker = |reply: &RegionReply| {
+        reply.commands.iter().any(|command| {
+            matches!(command, RegionCommand::RunOperator { operation: PressedOperation::MediaEditor(_) })
+        })
+    };
+
+    assert!(!picks_a_marker(&region.respond(&press(KEYS_Y))));
+    region.respond(&released(KeyModifiers::default(), x));
+    assert!(!region.pointer_is_over_markers());
+    assert!(picks_a_marker(&region.respond(&press(MARKERS_Y))));
+    assert!(region.pointer_is_over_markers());
+
+    Ok(())
 }

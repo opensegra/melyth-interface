@@ -53,7 +53,7 @@ fn key(frame: f32, selected: bool) -> DiamondKey {
 }
 
 fn marker(name: &str, frame: i32, selected: bool) -> MarkerFlag {
-    MarkerFlag { name: name.to_owned(), frame, selected }
+    MarkerFlag { name: name.to_owned(), frame, selected, camera: None }
 }
 
 fn dope_sheet_snapshot() -> AnimationEditorsSnapshot {

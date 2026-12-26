@@ -10,23 +10,21 @@ use crate::animation_editors::animation_editor_kind::AnimationEditorKind;
 use crate::animation_editors::animation_snapshot::AnimationEditorsSnapshot;
 use crate::animation_editors::canvas_axes::CanvasAxes;
 use crate::animation_editors::editor_colours::{
-    MARKER_TEXT, OUTSIDE_RANGE, PLAYHEAD_SHADOW, canvas_back, grid_of, marker_colour, marker_selected_colour,
-    minor_grid_of, outside_preview_colour, outside_scene_strip_colour, playhead_colour, playhead_text, scrub_back,
-    scrub_text,
+    OUTSIDE_RANGE, PLAYHEAD_SHADOW, canvas_back, grid_of, minor_grid_of, outside_preview_colour,
+    outside_scene_strip_colour, playhead_colour, playhead_text, scrub_back, scrub_text,
 };
 use crate::animation_editors::editor_geometry::{
     EditorGeometry, RULER_BASELINE_BELOW_CENTRE_POINTS, SMALLEST_GRID_GAP_POINTS, SMALLEST_VALUE_GAP_POINTS,
-    marker_name_offset_points,
 };
 use crate::animation_editors::editor_painter::EditorPainter;
 use crate::animation_editors::grid_steps::{value_label, value_step};
 use crate::region::frame_clock::FrameClock;
+use crate::timeline::marker_marks::{MarkerRow, lay_out_marker_row};
 use melyth_action_values::sequencer::strip::effect::TextAlignment;
 
 const MINOR_GAP_DIVISOR: f32 = 5.0;
 const VALUE_LABEL_INSET_POINTS: f32 = 4.0;
 const VALUE_LABEL_HEIGHT_POINTS: f32 = 14.0;
-const MARKER_LINE_POINTS: f32 = 1.0;
 
 const LARGEST_GRID_LINES: i64 = 2000;
 
@@ -238,30 +236,18 @@ pub fn lay_out_markers(
     axes: &CanvasAxes,
 ) {
     let Some(band) = geometry.marker_band else { return };
-    if band.height <= 0.0 {
-        return;
-    }
 
-    painter.push_flat_box(band, scrub_back());
+    let row = MarkerRow {
+        markers: &snapshot.markers,
+        are_local: snapshot.pose_markers,
+        band,
+        top: geometry.scrub_strip.max_y(),
+        current_frame: snapshot.current_frame,
+        text_size_points: painter.text_size(),
+        text_height_points: painter.line_height(),
+    };
 
-    for marker in &snapshot.markers {
-        let x = axes.x_of_frame(marker.frame as f32).floor() + 0.5;
-        if x < band.x || x > band.max_x() {
-            continue;
-        }
-
-        let colour = if marker.selected { marker_selected_colour() } else { marker_colour() };
-
-        painter.push_vertical_line(x, geometry.scrub_strip.max_y(), band.max_y(), MARKER_LINE_POINTS, colour);
-
-        let text_rect = PointRect::new(x + marker_name_offset_points(), band.y, 120.0, band.height);
-
-        painter.push_clipped_text(
-            &marker.name,
-            text_rect,
-            if marker.selected { marker_selected_colour() } else { MARKER_TEXT },
-        );
-    }
+    lay_out_marker_row(painter.draw, &row, &|frame| axes.x_of_frame(frame));
 }
 
 pub fn lay_out_playhead(

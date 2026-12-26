@@ -4,6 +4,7 @@ use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface::animation_editors::animation_editor_kind::AnimationEditorKind;
 use melyth_interface::animation_editors::animation_editor_paths::AREA_SHOWS_OVERLAYS;
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
+use melyth_interface::media_editors::media_editor_operators::MediaEditorOperator;
 use melyth_interface::screen::melyth_screen_refresh::editor_area_key;
 use melyth_interface::screen::part_region::typed_part_mut;
 use melyth_interface::screen::screen_area::ScreenArea;
@@ -16,7 +17,9 @@ use crate::ffi_editor_snapshots::melyth_animation_editors_commands::{
     apply_animation_editors_property, apply_timeline_mode_keys,
 };
 use crate::ffi_editor_snapshots::melyth_timeline_snapshot::apply_timeline_operation;
-use crate::part_hosts::part_host::{AreaCommandRun, AreaRefresh, OperatorPress, PartHost, RefreshEnd};
+use crate::part_hosts::part_host::{
+    AreaCommandRun, AreaRefresh, OperatorPress, PartHost, RefreshEnd, left_to_app_operator,
+};
 use melyth_interface::timeline::melyth_timeline_snapshot::{timeline_snapshot, timeline_snapshot_patch};
 
 pub struct TimelinePartHost;
@@ -77,7 +80,10 @@ impl PartHost for TimelinePartHost {
 
                 apply_timeline_mode_keys(run.melyth, &area_key, command.clone()).applied
             }
-            _ => return Vec::new(),
+            PressedOperation::MediaEditor(MediaEditorOperator::EditCanvas { action }) => {
+                run.melyth.engine.start_or_apply_action((**action).clone()).is_ok()
+            }
+            _ => return left_to_app_operator(run, press),
         };
 
         run.outcome.adopt_applied(applied, press.operation, press.area_id);

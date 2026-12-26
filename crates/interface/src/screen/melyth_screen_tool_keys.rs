@@ -1,9 +1,11 @@
+use crate::animation_editors::animation_editors_region::AnimationEditorsRegion;
 use crate::image_editor::image_editor_region::ImageEditorRegion;
 use crate::screen::area_family::AreaFamily;
 use crate::screen::interface_screen::InterfaceScreen;
-use crate::screen::part_region::typed_part;
+use crate::screen::part_region::{PartRegion, typed_part};
 use crate::screen::part_regions::media_part::MediaPartRegion;
 use crate::screen::screen_area_tree::ScreenEditor;
+use crate::timeline::timeline_region::TimelineRegion;
 use crate::viewport_chrome::tool_slots::ToolEntry;
 use melyth_action_values::rigging::object::kind::ObjectType;
 use melyth_actions::keymap_requests::keymap_spaces::KeymapSpaces;
@@ -17,6 +19,7 @@ use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
 use melyth_screen_values::workspace::pointer_keymaps::PointerKeymaps;
 use std::collections::HashSet;
 
+const MARKERS_KEYMAP: &str = KeymapSpaces::ANIMATION[0];
 const EDIT_MODE: &str = "EDIT";
 const STROKE_EDIT_CONTEXT: &str = "EDIT_GREASE_PENCIL";
 
@@ -75,10 +78,21 @@ pub fn live_keymaps(
     ModeKeymaps::live(&named, engine_mode, active, tool)
 }
 
+fn is_over_markers(region: &dyn PartRegion) -> bool {
+    typed_part::<AnimationEditorsRegion>(region)
+        .map(AnimationEditorsRegion::pointer_is_over_markers)
+        .or_else(|| typed_part::<TimelineRegion>(region).map(TimelineRegion::pointer_is_over_markers))
+        .or_else(|| typed_part::<MediaPartRegion>(region).map(|media| media.region.pointer_is_over_markers()))
+        .unwrap_or(false)
+}
+
 pub fn polled_keymaps(mut live: HashSet<String>, screen: &InterfaceScreen) -> HashSet<String> {
     let area = screen.hovered_area().and_then(|area_id| screen.shown_area(area_id));
     let image = area.and_then(|area| typed_part::<ImageEditorRegion>(area.region()));
 
+    if !area.is_some_and(|area| is_over_markers(area.region())) {
+        live.remove(MARKERS_KEYMAP);
+    }
     if image.is_some_and(|image| !image.edits_masks()) {
         live.remove(KeymapSpaces::MASK_EDITING_KEYMAP);
     }

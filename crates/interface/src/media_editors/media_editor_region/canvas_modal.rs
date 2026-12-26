@@ -388,5 +388,6 @@ impl MediaEditorRegion {
             || self.holds_timeline_pick()
             || self.holds_strip_slide()
             || self.holds_strip_slip()
+            || self.holds_marker_box()
     }
 }

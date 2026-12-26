@@ -22,6 +22,7 @@ use crate::media_editors::melyth_media_editors_sidebar::{
 };
 use crate::region::property_press::property_action_of;
 use crate::timeline::playback_state::playback_state_of;
+use crate::timeline::scene_markers::scene_markers_of;
 use melyth_action_values::animation_core_values::marker_operations::MarkerOperation;
 use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::sequencer::strip::view::OverlayFrameType;
@@ -296,6 +297,11 @@ pub fn media_editor_snapshot(
     let header = header_shown_of(engine, editor, &settings);
     let timeline_overlays = settings.timeline_overlays(header.shows_overlays);
     let handle_limits = selected_handle_limits(engine);
+    let markers = engine
+        .sequencer_timing()
+        .filter(|_| editor != OtherEditor::Clip && header.shows_markers)
+        .map(|timing| scene_markers_of(engine, timing))
+        .unwrap_or_default();
     let cache_marks = CacheMarks::of(engine.sequencer_cached_frames(), &settings, header.shows_overlays);
 
     Some(MediaEditorSnapshot {
@@ -309,6 +315,7 @@ pub fn media_editor_snapshot(
         content,
         timeline_overlays,
         cache_marks,
+        markers,
         handle_limits,
     })
 }
