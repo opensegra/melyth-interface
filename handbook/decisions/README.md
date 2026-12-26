@@ -1917,3 +1917,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22475 | The Spreadsheet's Grease Pencil data set is live | [app/melyth.md](app/melyth.md) |
 | D-22476 | Physics panels show their color ramps and textures | [app/melyth.md](app/melyth.md) |
 | D-22477 | Viewport Debug is on the Developer Tools page and shows Freeze Culling | [app/melyth.md](app/melyth.md) |
+| D-22478 | Every row of the Output tab is live | [app/melyth.md](app/melyth.md) |
