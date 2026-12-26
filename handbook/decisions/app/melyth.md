@@ -13766,3 +13766,25 @@ Limits: the extra room below the first channel is left out. Material rows show n
 
 **Proved by** tests in `named_row_menus.rs`, `media_editor_region_behaviour.rs` and `media_editor_clip_canvas.rs`: written, not
 yet run.
+
+## D-22490 · Rows whose work exists are no longer switched off
+
+**Where:** `apps/melyth/src/interface_session/marker_drags.rs`, `crates/interface-orchestrator/src/marker_drag.rs`, `crates/interface/src/timeline/timeline_framing.rs`, `crates/interface/src/outliner/outliner_id_operands.rs`
+
+2026-12-26: Move Marker and Duplicate Marker follow the pointer in whole frames in the Timeline, the animation editors and the
+Sequencer. A typed number takes the pointer's place. A click or Return keeps the move; Escape or a right click takes it back, and
+duplicated markers then stay where they were made.
+
+**Timeline view rows.** Frame All shows every key, or the scene's range when there are no keys. Go to Current Frame keeps the
+zoom. Frame Scene Range and Frame Selected act there too.
+
+**Outliner rows.** Mark as Asset, Clear Asset and Clear Asset (Set Fake User) act on the chosen rows that can be assets, and are
+greyed out when none can. Make Local acts on the chosen data-blocks. Each is one undo step.
+
+**Factory rows for an app template** keep the saved preferences, because an app template brings no preferences of its own.
+
+Limits: while pose markers are shown, a move with none selected still starts and moves nothing. The status bar gives the offset
+in frames only.
+
+**Proved by** tests in `marker_drag.rs`, `timeline_framing.rs`, `outliner_id_operands.rs` and `preferences_file.rs`: written, not
+yet run.

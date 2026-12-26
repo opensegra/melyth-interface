@@ -11,6 +11,7 @@ use crate::interface_session::save_prompt::SavePrompt;
 use crate::interface_session::stroke_eyedropper::OpenStrokeEyedropper;
 use crate::interface_session::window_commands::WindowCommands;
 use melyth_interface::popup::popup_reply::StackReply;
+use melyth_interface_orchestrator::marker_drag::MarkerDrag;
 use melyth_interface_orchestrator::value_drag::ValueDrag;
 
 #[derive(Default)]
@@ -26,6 +27,7 @@ pub(super) struct SessionDialogs {
     pub(super) name_dialog: Option<NameDialog>,
     pub(super) menu_search: MenuSearchDialog,
     pub(super) value_drag: Option<ValueDrag>,
+    pub(super) marker_drag: Option<MarkerDrag>,
     pub(super) stroke_eyedropper: Option<OpenStrokeEyedropper>,
     pub(super) image_open_area: Option<(String, i64)>,
     pub(super) sound_open_strip: Option<String>,

@@ -8,7 +8,7 @@ use melyth_interface::window_bars::transform_status_bar_hints::transform_status_
 
 impl InterfaceSession {
     pub fn modal_status_hints(&mut self) -> Option<Vec<StatusHint>> {
-        if let Some(hints) = self.value_drag_hints() {
+        if let Some(hints) = self.value_drag_hints().or_else(|| self.marker_drag_hints()) {
             return Some(hints);
         }
 

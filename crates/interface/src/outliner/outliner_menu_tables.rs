@@ -11,8 +11,6 @@ pub struct MenuTable {
     pub entries: &'static [MenuEntry],
 }
 
-const ASSETS_ARRIVE: Option<&str> = Some("#156");
-const LIBRARIES_ARRIVE: Option<&str> = Some("#157");
 pub const RELOCATE_LIBRARY: &str = "outliner.lib_operation.relocate";
 pub const RELOCATE_LINKED_BLOCK: &str = OperatorId::OUTLINER_ID_LINKED_RELOCATE.idname();
 
@@ -22,19 +20,6 @@ const fn operation(key: &'static str, title: &'static str) -> MenuEntry {
 
 const fn drawn(key: &'static str, title: &'static str, icon: &'static str) -> MenuEntry {
     MenuEntry::Operation { key, title, arrives: None, icon: Some(icon) }
-}
-
-const fn arriving(key: &'static str, title: &'static str, arrives: Option<&'static str>) -> MenuEntry {
-    MenuEntry::Operation { key, title, arrives, icon: None }
-}
-
-const fn arriving_drawn(
-    key: &'static str,
-    title: &'static str,
-    arrives: Option<&'static str>,
-    icon: &'static str,
-) -> MenuEntry {
-    MenuEntry::Operation { key, title, arrives, icon: Some(icon) }
 }
 
 const fn submenu(menu: &'static str, title: &'static str) -> MenuEntry {
@@ -48,9 +33,9 @@ const fn drawn_submenu(menu: &'static str, title: &'static str, icon: &'static s
 const SEPARATOR: MenuEntry = MenuEntry::Separator;
 
 const ASSET_AND_VIEW_TAIL: &[MenuEntry] = &[
-    arriving_drawn(OperatorId::ASSET_MARK.idname(), "Mark as Asset", ASSETS_ARRIVE, "ASSET_MANAGER"),
-    arriving(OperatorId::ASSET_CLEAR.idname(), "Clear Asset", ASSETS_ARRIVE),
-    arriving("asset.clear.set_fake_user", "Clear Asset (Set Fake User)", ASSETS_ARRIVE),
+    drawn(OperatorId::ASSET_MARK.idname(), "Mark as Asset", "ASSET_MANAGER"),
+    operation(OperatorId::ASSET_CLEAR.idname(), "Clear Asset"),
+    operation("asset.clear.set_fake_user", "Clear Asset (Set Fake User)"),
     SEPARATOR,
     drawn_submenu("OUTLINER_MT_liboverride", "Library Override", "LIBRARY_DATA_OVERRIDE"),
     SEPARATOR,
@@ -181,7 +166,7 @@ const LIBRARY_OVERRIDE_PROPERTY: &[MenuEntry] = &[
 
 const ID_DATA: &[MenuEntry] = &[
     operation("outliner.id_operation.unlink", "Unlink"),
-    arriving("outliner.id_operation.local", "Make Local", LIBRARIES_ARRIVE),
+    operation("outliner.id_operation.local", "Make Local"),
     operation("outliner.id_operation.single", "Make Single User"),
     operation("outliner.id_operation.delete", "Delete"),
     operation("outliner.id_operation.remap", "Remap Users"),
