@@ -4,14 +4,18 @@ use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface::hit_path::menu_choice::MenuChoice;
 use melyth_interface::hit_path::region_event::LogicalPointerButton;
 use melyth_interface::popup::hosted_region::menu_choice_of;
+use melyth_interface::popup::popup_geometry::SpecRect;
 use melyth_interface::popup::popup_openers::PopupOpener;
 use melyth_interface::popup::popup_reply::{PopupChoice, StackReply};
+use melyth_interface::popup::popup_spec::PopupSpec;
 use melyth_interface::screen::menu_hover_switch::{MenuOpening, OpenMenu};
 use melyth_interface::screen::named_row_menus::list_named_rows;
 use melyth_interface::screen::operator_enum_menus::{OpenedEnumMenu, operator_enum_popup_spec};
 use melyth_interface::screen::stroke_layer_menus::list_stroke_layers;
 
-pub(super) fn chosen_event_of(choice: &PopupChoice) -> Option<RegionEvent> {
+const ROW_SEPARATOR: char = '|';
+
+fn chosen_event_of(choice: &PopupChoice) -> Option<RegionEvent> {
     let control_id = choice.control_id.clone();
 
     match &choice.picked {
@@ -26,6 +30,64 @@ pub(super) fn chosen_event_of(choice: &PopupChoice) -> Option<RegionEvent> {
 }
 
 impl InterfaceSession {
+    pub(super) fn answered_popups(&mut self, event: &PopupEvent) -> Option<bool> {
+        let reply = self.popups.respond(event, self.seconds(), &mut self.atlas);
+
+        if self.adopted_popup_reply(&reply) {
+            return Some(true);
+        }
+
+        reply.consumed.then(|| reply.redraw || self.entry.screen.needs_paint())
+    }
+
+    pub(super) fn adopted_popup_reply(&mut self, reply: &StackReply) -> bool {
+        self.dismissed_popup_openers(reply);
+
+        if self.answered_dialog(reply) {
+            return true;
+        }
+
+        let splash_picks: Vec<PressedOperation> = reply
+            .choices
+            .iter()
+            .filter(|choice| self.splash_popup == Some(choice.popup))
+            .filter_map(|choice| match &choice.picked {
+                PickedValue::Operation(ChoiceMenuOperation::Session(operation)) => Some(operation.clone()),
+                _ => None,
+            })
+            .collect();
+
+        for operation in &splash_picks {
+            if self.responded_splash_choice(operation) {
+                self.refreshed_areas();
+            }
+        }
+
+        let chosen: Vec<RegionEvent> = reply
+            .choices
+            .iter()
+            .filter(|choice| self.splash_popup != Some(choice.popup))
+            .filter_map(chosen_event_of)
+            .collect();
+
+        self.ran_chosen_menu_rows(chosen);
+
+        if !reply.closed.is_empty() && self.popups.is_empty() {
+            self.repaint_every_region();
+        }
+
+        false
+    }
+
+    fn unfolded_requested_pie(&self, control_id: &str, spec: &mut PopupSpec) {
+        if !control_id.split(ROW_SEPARATOR).next().is_some_and(is_pie_menu) || !self.unfolded_pie(spec) {
+            return;
+        }
+        if let Some(point) = self.last_pointer_point {
+            spec.anchor = SpecRect { x: point.x, y: point.y, width: 0.0, height: 0.0 };
+        }
+    }
+
     pub(super) fn open_requested_popups(&mut self) {
         let area = self.entry.screen.keyed_area();
 
@@ -41,6 +103,7 @@ impl InterfaceSession {
             self.listed_node_menus(&mut spec);
             self.connected_menu_settings(&mut spec);
             self.listed_tool_group(&mut spec);
+            self.unfolded_requested_pie(&control_id, &mut spec);
 
             let is_tooltip = matches!(spec.content, PopupContent::Tooltip(_));
 

@@ -14250,3 +14250,22 @@ A modifier added while the 3D viewport has the focus goes to every selected obje
 flags cannot be read from the repository.
 
 An active NURBS spline says what its control points lack, and Particle Edit lists the point caches of the edited system.
+
+## D-23320 · Pie menus open as pies, and a menu row shows one title
+
+**Where:** `crates/interface/src/screen/pie_menus.rs`, `crates/interface/src/screen/menu_row_titles.rs`, `crates/interface/src/popup/pie_menu_region.rs`, `apps/melyth/src/interface_session/pie_menus.rs`, `apps/melyth/src/host_turn.rs`
+
+2026-12-26: Every key bound to a pie menu opened a plain list, five of those menus were empty, and the pie preferences were never read. A menu whose id ends in `_pie` now opens as a pie at the pointer, with the
+radius, threshold, confirm distance and times from Preferences. Rows fill the directions in the reference's order and a separator leaves one direction empty. The view pies of the Image and Movie Clip Editors
+hold rows of several branches in the recording, so their directions are chosen by the shown view and mode.
+
+The recording has no rows for the pivot pies of the Graph, Image, Movie Clip and Sequencer editors, the File Browser's view pie and the region toggle pie. These rows are built from the engine's choices and the area's own regions.
+The clip and sequencer pivots have no engine setting yet, so those rows are disabled and name the issue they wait for.
+
+The host now reports key releases, which nothing did before. While the opening key is held, its repeats are ignored. Releasing it after a drag or after the tap time runs the pointed item, or closes the pie when nothing usable is pointed at.
+A quick tap keeps the pie open for a click. With a confirm distance set, the pie runs the pointed item once the pointer rests past it, instead of at the moment it crosses.
+
+A menu opened with a key now opens at the pointer instead of the area's corner.
+
+The recording joins the two titles of a row that changes its title. Such a row now shows the title that fits: the preview or scene range, and the three dots only when there are more than ten entries to choose from.
+The backdrop zoom has a row for each way, and the strip Mirror menu lists its four direct mirrors.

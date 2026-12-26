@@ -8,6 +8,7 @@ use crate::popup::menu_list_spec::MenuRow;
 use crate::popup::popup_spec::{PopupContent, PopupSpec};
 use crate::region::collection_importer_rows::{IMPORTER_HANDLERS, importer_title};
 use crate::screen::menu_row_states::drop_rows_of_other_states;
+use crate::screen::menu_row_titles::choose_row_titles;
 use crate::screen::modifier_add_menus::place_modifier_rows;
 use crate::screen::node_tool_menu::node_tool_rows;
 use crate::screen::stroke_layer_menus::text_operation;
@@ -139,6 +140,7 @@ fn fill_submenus(rows: &mut [MenuRow], rows_of: &dyn Fn(NamedMenu) -> Vec<MenuRo
 
 pub fn list_engine_rows(menu: Option<&str>, rows: &mut Vec<MenuRow>, engine: &dyn SnapshotReads) {
     drop_rows_of_other_states(rows, engine);
+    choose_row_titles(menu, rows, engine);
     place_modifier_rows(menu, rows, engine);
 
     match menu.and_then(NamedMenu::of_id) {

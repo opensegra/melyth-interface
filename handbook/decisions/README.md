@@ -1959,3 +1959,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-23317 | A strip's ends can be dragged, and the preview shows the frame at the dragged end | [app/melyth.md](app/melyth.md) |
 | D-23318 | The pose shelf applies and blends poses, shelves list every asset library, and node tool popovers open | [app/melyth.md](app/melyth.md) |
 | D-23319 | Menus show the rows of the active object and mode, and Add Modifier lists node groups and Grease Pencil kinds | [app/melyth.md](app/melyth.md) |
+| D-23320 | Pie menus open as pies, and a menu row shows one title | [app/melyth.md](app/melyth.md) |

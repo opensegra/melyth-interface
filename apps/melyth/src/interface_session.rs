@@ -56,7 +56,6 @@ use crate::component_shot::offscreen_surface_with_alpha;
 use crate::engine_start::{EngineControl, started_melyth_engine};
 use crate::host_shot_composite::{ViewportPixels, composed_shot};
 use crate::host_shown_area::ShownArea;
-use crate::interface_session::popups::chosen_event_of;
 use crate::interface_session::session_dialogs::SessionDialogs;
 use crate::interface_session::session_recovery::SessionRecovery;
 use crate::interface_session::window_focus::WindowFocus;
@@ -93,6 +92,7 @@ use melyth_foundation::part_workers::any_part_preparing;
 use melyth_interface::screen::interface_screen::InterfaceScreen;
 use melyth_interface::screen::operator_enum_menus::opens_enum_menu_over;
 use melyth_interface::screen::paint_tally::PaintTally;
+use melyth_interface::screen::pie_menus::is_pie_menu;
 use melyth_interface::viewport_chrome::chrome_mode::ChromeMode;
 use melyth_json_edge::rpc_server::RpcError;
 use melyth_render::renderer_core_viewport_new::{gpu::Gpu, window_surface::WindowSurface};
@@ -136,6 +136,7 @@ mod opening_mode;
 mod operator_outcomes;
 mod painting;
 mod panels;
+mod pie_menus;
 mod pointer;
 mod pointer_popovers;
 mod popups;
@@ -217,6 +218,7 @@ pub struct InterfaceSession {
     views_animating: bool,
     first_person_last_pixel: Option<Vec2>,
     last_pointer_point: Option<RegionPoint>,
+    held_key: Option<String>,
     sculpt_stroke: Option<u32>,
     user_state: UserState,
     preferences_state: PreferencesState,
@@ -289,6 +291,7 @@ impl InterfaceSession {
             views_animating: false,
             first_person_last_pixel: None,
             last_pointer_point: None,
+            held_key: None,
             sculpt_stroke: None,
             user_state: read_default_user_state(),
             preferences_state,
@@ -390,6 +393,9 @@ impl InterfaceSession {
             RegionEvent::PointerLeft => {
                 self.last_pointer_point = None;
             }
+            RegionEvent::KeyPressed { key, .. } => {
+                self.held_key = Some(key.clone());
+            }
             _ => {}
         }
 
@@ -404,45 +410,10 @@ impl InterfaceSession {
         }
 
         if !self.popups.is_empty() {
-            let reply = self.popups.respond(&PopupEvent::Region(event.clone()), self.seconds(), &mut self.atlas);
+            let answered = self.answered_popups(&PopupEvent::Region(event.clone()));
 
-            self.dismissed_popup_openers(&reply);
-
-            if self.answered_dialog(&reply) {
-                return true;
-            }
-
-            let splash_picks: Vec<PressedOperation> = reply
-                .choices
-                .iter()
-                .filter(|choice| self.splash_popup == Some(choice.popup))
-                .filter_map(|choice| match &choice.picked {
-                    PickedValue::Operation(ChoiceMenuOperation::Session(operation)) => Some(operation.clone()),
-                    _ => None,
-                })
-                .collect();
-
-            for operation in &splash_picks {
-                if self.responded_splash_choice(operation) {
-                    self.refreshed_areas();
-                }
-            }
-
-            let chosen: Vec<RegionEvent> = reply
-                .choices
-                .iter()
-                .filter(|choice| self.splash_popup != Some(choice.popup))
-                .filter_map(chosen_event_of)
-                .collect();
-
-            self.ran_chosen_menu_rows(chosen);
-
-            if !reply.closed.is_empty() && self.popups.is_empty() {
-                self.repaint_every_region();
-            }
-
-            if reply.consumed {
-                return reply.redraw || self.entry.screen.needs_paint();
+            if let Some(redraws) = answered {
+                return redraws;
             }
         }
 
@@ -659,11 +630,17 @@ impl InterfaceSession {
             return opened;
         }
 
-        let bounds = self.entry.screen.bounds();
-        let anchor = area
+        let shown = area
             .and_then(|area_id| self.entry.screen.every_shown_area().find(|shown| shown.id == area_id))
-            .map(|shown| shown.content)
-            .unwrap_or(bounds);
+            .map_or_else(|| self.entry.screen.bounds(), |shown| shown.content);
+        let anchor = self
+            .last_pointer_point
+            .filter(|point| shown.contains(*point))
+            .map_or(shown, |point| PointRect::new(point.x, point.y, 0.0, 0.0));
+
+        if is_pie_menu(menu) {
+            return self.open_pie_menu(menu, anchor, area);
+        }
 
         self.open_menu_at(menu, anchor)
     }

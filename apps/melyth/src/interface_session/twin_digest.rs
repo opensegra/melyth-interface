@@ -416,6 +416,25 @@ impl InterfaceSession {
                         rows: Some(rows),
                     }))
                 }
+                PopupRegion::PieMenu(pie) => {
+                    let spec = pie.spec();
+                    let rows = spec
+                        .items
+                        .iter()
+                        .map(|entry| MenuRowReading {
+                            label: &entry.title,
+                            shortcut: None,
+                            enabled: entry.enabled,
+                            checked: entry.on.then_some(true),
+                        })
+                        .collect();
+
+                    Some(reading_value(&OpenMenu {
+                        kind: popup.kind,
+                        title: Some(Some(spec.title.as_str())),
+                        rows: Some(rows),
+                    }))
+                }
                 PopupRegion::Tooltip(_) => None,
                 _ => Some(reading_value(&OpenMenu { kind: popup.kind, title: None, rows: None })),
             })

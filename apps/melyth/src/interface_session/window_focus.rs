@@ -144,13 +144,21 @@ impl InterfaceSession {
 
         let reply = self.popups.respond(&PopupEvent::FrameTick, self.seconds(), &mut self.atlas);
 
-        self.dismissed_popup_openers(&reply);
-
-        if !reply.closed.is_empty() && self.popups.is_empty() {
-            self.repaint_every_region();
-        }
+        self.adopted_popup_reply(&reply);
 
         reply.redraw || reply.animating || self.entry.screen.needs_paint()
+    }
+
+    pub fn released_key(&mut self, key: &str) -> bool {
+        self.held_key = None;
+
+        let mut redraws = self.answered_key_release(key);
+
+        for window in self.secondary_windows() {
+            redraws |= self.in_window(window, |session| session.answered_key_release(key)).unwrap_or(false);
+        }
+
+        redraws
     }
 
     pub(super) fn advanced_secondary_windows(&mut self, elapsed_seconds: f32) -> bool {

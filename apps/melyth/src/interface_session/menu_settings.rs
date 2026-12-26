@@ -9,7 +9,8 @@ use melyth_hosting::ffi_editor_snapshots::melyth_animation_editors_engine::answe
 use melyth_hosting::ffi_editor_snapshots::melyth_media_editors_snapshot::store_media_area_settings;
 use melyth_hosting::interface_region_content::property_apply::apply_property;
 use melyth_interface::animation_editors::animation_editor_kind::AnimationEditorKind;
-use melyth_interface::animation_editors::animation_editor_paths::SHOW_CURSOR;
+use melyth_interface::animation_editors::animation_editor_paths::{AREA_PIVOT, SHOW_CURSOR};
+use melyth_interface::animation_editors::melyth_animation_editors_engine::serde_name_of;
 use melyth_interface::hit_path::region_event::RegionCommand;
 use melyth_interface::image_editor::image_editor_region::ImageEditorRegion;
 use melyth_interface::image_editor::image_menu_item::ImageMenuItem;
@@ -30,12 +31,20 @@ impl InterfaceSession {
         }
 
         let Some(area_id) = operator_area_of_screen(&self.entry.screen) else { return };
-        let Some(workspace) = self.shown_workspace() else { return };
 
+        self.on_setting_site(area_id, |site| site.connect_menu(spec));
+    }
+
+    pub(super) fn on_setting_site<Answer>(
+        &mut self,
+        area_id: i64,
+        connect: impl FnOnce(&MenuSettingSite) -> Answer,
+    ) -> Option<Answer> {
+        let workspace = self.shown_workspace()?;
         let area_key = editor_area_key(&workspace, area_id);
         let spreadsheet_shows_internal =
             self.entry.hosts.spreadsheet(&(workspace, area_id)).settings.shows_internal_attributes;
-        let Some(area) = self.entry.screen.every_shown_area().find(|shown| shown.id == area_id) else { return };
+        let area = self.entry.screen.every_shown_area().find(|shown| shown.id == area_id)?;
         let snapshot = self.melyth.engine.published_snapshot();
         let site = MenuSettingSite {
             area,
@@ -46,7 +55,7 @@ impl InterfaceSession {
             shows_status_bar: self.entry.screen.chrome().shows_status_bar,
         };
 
-        site.connect_menu(spec);
+        Some(connect(&site))
     }
 
     pub(super) fn ran_menu_setting(&mut self, operation: &PressedOperation) -> Option<bool> {
@@ -85,6 +94,14 @@ impl InterfaceSession {
                     SHOW_CURSOR,
                     (&shown, None),
                 );
+                self.melyth.note_unpublished_change();
+
+                true
+            }
+            MenuSettingTarget::AnimationPivot { editor, pivot } => {
+                let shown = ShownValue::Choice(serde_name_of(pivot));
+
+                apply_animation_editors_property(&mut self.melyth, *editor, &area, AREA_PIVOT, (&shown, None));
                 self.melyth.note_unpublished_change();
 
                 true

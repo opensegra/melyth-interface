@@ -27,6 +27,16 @@ const POINTED_ARC_RADIANS: f32 = std::f32::consts::FRAC_PI_4;
 const POINTED_ARC_SEGMENTS: usize = 8;
 const EDGE_ROOM_POINTS: f32 = 8.0;
 const UNDERLINE_DROP_POINTS: f32 = 2.0;
+const DRAG_START_SQUARED_POINTS: f32 = 50.0;
+const NUMPAD_PREFIX: &str = "numpad_";
+const REST_CHECK_SECONDS: f64 = 0.02;
+const REST_POINTS: f32 = 1.0;
+
+#[derive(Clone, Copy, Debug)]
+struct GestureEnd {
+    point: RegionPoint,
+    seconds: f64,
+}
 
 pub struct PieMenuRegion {
     spec: PieMenuSpec,
@@ -38,6 +48,11 @@ pub struct PieMenuRegion {
     pointer: PieOffset,
     laid_out: Option<LaidOutPopup>,
     unfold_share: f32,
+    last_point: RegionPoint,
+    holds_opening_key: bool,
+    was_dragged: bool,
+    was_tapped: bool,
+    gesture_end: Option<GestureEnd>,
 }
 
 fn slot_icon(entry: &PieEntry) -> Option<&str> {
@@ -145,6 +160,11 @@ impl PieMenuRegion {
             centre: centre_local,
             rect,
             pointer: PieOffset::default(),
+            last_point: local(pointer),
+            holds_opening_key: spec.opening_key.is_some(),
+            was_dragged: false,
+            was_tapped: false,
+            gesture_end: None,
             spec,
             laid_out: None,
             unfold_share: 1.0,
@@ -158,8 +178,12 @@ impl PieMenuRegion {
         self
     }
 
-    pub fn is_unfolding(&self) -> bool {
-        self.unfold_share < 1.0
+    pub fn wants_frames(&self) -> bool {
+        self.unfold_share < 1.0 || self.gesture_end.is_some()
+    }
+
+    pub fn spec(&self) -> &PieMenuSpec {
+        &self.spec
     }
 
     pub fn unfold_share(&self) -> f32 {
@@ -176,6 +200,25 @@ impl PieMenuRegion {
         self.laid_out = None;
 
         RegionPopupReply::redrawn(true)
+    }
+
+    fn advance_frame(&mut self, now_seconds: f64) -> RegionPopupReply {
+        let unfolded = self.advance_unfold(now_seconds);
+        let Some(end) = self.gesture_end else { return unfolded };
+
+        if now_seconds - end.seconds <= REST_CHECK_SECONDS {
+            return unfolded;
+        }
+
+        self.gesture_end = Some(GestureEnd { point: self.last_point, seconds: now_seconds });
+
+        let rests = length_points(offset_between(end.point, self.last_point)) < REST_POINTS;
+        let chosen = self.highlighted().filter(|_| rests).cloned();
+
+        match chosen {
+            Some(entry) => self.choose(Some(&entry), true),
+            None => unfolded,
+        }
     }
 
     pub fn rect(&self) -> PointRect {
@@ -211,7 +254,7 @@ impl PieMenuRegion {
             PopupEvent::Region(RegionEvent::PointerPressed { .. }) => RegionPopupReply::closing(),
             PopupEvent::Region(RegionEvent::KeyPressed { key, .. }) => self.press_key(key),
             PopupEvent::KeyReleased { key } => self.release_key(key, now_seconds),
-            PopupEvent::FrameTick => self.advance_unfold(now_seconds),
+            PopupEvent::FrameTick => self.advance_frame(now_seconds),
             _ => RegionPopupReply::default(),
         }
     }
@@ -226,12 +269,13 @@ impl PieMenuRegion {
 
         let pointing = length_points(self.pointer) > self.spec.threshold_points;
         let confirm = self.spec.confirm_points;
+        let drag = offset_between(self.spawn, point);
 
-        if confirm > 0.0 && length_points(self.pointer) >= self.spec.threshold_points + confirm {
-            let chosen = self.highlighted().cloned();
-            if chosen.is_some() {
-                return self.choose(chosen.as_ref(), false);
-            }
+        self.last_point = point;
+        self.was_dragged |= length_points(drag).powi(2) > DRAG_START_SQUARED_POINTS;
+
+        if !self.was_tapped && confirm > 0.0 && length_points(self.pointer) >= self.spec.threshold_points + confirm {
+            self.gesture_end = Some(GestureEnd { point, seconds: now_seconds });
         }
 
         let changed = pointing || was_pointing || before != self.highlighted().map(|entry| entry.direction);
@@ -258,8 +302,16 @@ impl PieMenuRegion {
         }
     }
 
+    fn is_opening_key(&self, key: &str) -> bool {
+        self.spec.opening_key.as_deref().is_some_and(|opening| opening == key.to_lowercase())
+    }
+
     fn press_key(&self, key: &str) -> RegionPopupReply {
-        let mut characters = key.chars();
+        if self.holds_opening_key && self.is_opening_key(key) {
+            return RegionPopupReply::default();
+        }
+
+        let mut characters = key.strip_prefix(NUMPAD_PREFIX).unwrap_or(key).chars();
         let typed_direction = match (characters.next(), characters.next()) {
             (Some(character), None) => PieDirection::typed(character),
             _ => None,
@@ -281,14 +333,20 @@ impl PieMenuRegion {
         self.choose(entry, false)
     }
 
-    fn release_key(&self, key: &str, now_seconds: f64) -> RegionPopupReply {
-        let is_opening_key = self.spec.opening_key.as_deref().is_some_and(|opening| opening == key.to_lowercase());
-        let held = now_seconds - self.spec.opened_seconds >= self.spec.tap_seconds;
-        if !is_opening_key || !held {
+    fn release_key(&mut self, key: &str, now_seconds: f64) -> RegionPopupReply {
+        if !self.holds_opening_key || !self.is_opening_key(key) {
             return RegionPopupReply::default();
         }
 
-        self.choose(self.highlighted(), false)
+        self.holds_opening_key = false;
+
+        if !self.was_dragged && now_seconds - self.spec.opened_seconds < self.spec.tap_seconds {
+            self.was_tapped = true;
+
+            return RegionPopupReply::default();
+        }
+
+        self.choose(self.highlighted(), true)
     }
 
     pub fn laid_out(&mut self, atlas: &mut TextMeasure) -> &LaidOutPopup {
@@ -385,7 +443,7 @@ fn paint_item(painter: &mut PopupPainter, entry: &PieEntry, rect: PointRect, hig
     let lit = highlighted && entry.enabled;
     let alpha = unfold_share * if entry.enabled { 1.0 } else { DISABLED_ALPHA };
     let colours = drawn_theme().pie_menu;
-    let look = WidgetLook::resolve(&colours, WidgetFlags { selected: lit, ..WidgetFlags::default() });
+    let look = WidgetLook::resolve(&colours, WidgetFlags { selected: lit || entry.on, ..WidgetFlags::default() });
     let text = with_alpha(look.text, alpha);
     let dimmed = with_alpha(menu_text_dimmed(), alpha);
     let mut x = rect.x + ITEM_PADDING_POINTS;
