@@ -1,12 +1,11 @@
 use melyth_action_values::grease_pencil::grease_pencil_choices::GroupColorTag;
 use melyth_engine_session::part_lists::{StrokeLayerLists, StrokeMaskRow, StrokeTreeNodeKind, StrokeTreeRow};
-use melyth_interface_draw::layout_tree::PropertyControl;
 
-use crate::fields::panel_field::PanelField;
-use crate::hit_path::pressed_operation::PressedOperation;
 use crate::panels::panel_row::PanelRow;
-use crate::panels::properties_content::ListRowOperator;
 use crate::panels::row_look::RowLook;
+use crate::panels::tree_rows::{
+    BLANK_ICON, HIDE_ICON, boxed_rows, disclosure, flat_row, icon_label, icon_toggle, indented, name_button,
+};
 use crate::region::path_key_quoting::quoted;
 
 pub const LAYER_TREE_LIST: &str = "stroke_layer_tree";
@@ -28,12 +27,8 @@ const GROUP_COLOR_ICONS: [(GroupColorTag, &str); 8] = [
     (GroupColorTag::Color07, "LAYERGROUP_COLOR_07"),
     (GroupColorTag::Color08, "LAYERGROUP_COLOR_08"),
 ];
-const NO_DISCLOSURE_ICON: &str = "BLANK1";
-const OPEN_ICON: &str = "DISCLOSURE_TRI_DOWN";
-const CLOSED_ICON: &str = "DISCLOSURE_TRI_RIGHT";
 const MASKS_ICON: &str = "CLIPUV_HLT";
 const ONION_ICON: &str = "ONIONSKIN_OFF";
-const HIDE_ICON: &str = "HIDE_OFF";
 const LOCK_ICON: &str = "UNLOCKED";
 const INVERT_ICON: &str = "SELECT_INTERSECT";
 
@@ -59,52 +54,11 @@ fn icon_of(kind: StrokeTreeNodeKind) -> &'static str {
     }
 }
 
-fn icon_toggle(path: String, tooltip: &str, icon: &str, is_active: bool) -> PanelRow {
-    let toggle = PanelRow::Property {
-        field: PanelField::of(path),
-        label: String::new(),
-        control: PropertyControl::Toggle,
-        icon: Some(icon.to_owned()),
-        enabled: true,
-    };
-    let named = PanelRow::Tooltip { text: tooltip.to_owned(), children: vec![toggle] };
-
-    if is_active { named } else { PanelRow::Inactive { children: vec![named] } }
-}
-
-fn name_button(list: &str, index: usize, (name, icon): (&str, Option<&str>), look: RowLook) -> PanelRow {
-    PanelRow::Presented {
-        look: look.flat().text_left(),
-        children: vec![PanelRow::Operator {
-            operation: PressedOperation::ListRow(ListRowOperator { list: list.to_owned(), index }),
-            label: name.to_owned(),
-            icon: icon.map(str::to_owned),
-            enabled: true,
-        }],
-    }
-}
-
-fn flat_row(children: Vec<PanelRow>) -> PanelRow {
-    PanelRow::Presented { look: RowLook::PLAIN.flat(), children: vec![PanelRow::Row { children, aligned: true }] }
-}
-
-fn boxed_rows(mut rows: Vec<PanelRow>, least_rows: usize) -> PanelRow {
-    while rows.len() < least_rows {
-        rows.push(PanelRow::Label { text: String::new(), icon: None });
-    }
-
-    PanelRow::Boxed { children: vec![PanelRow::Column { children: rows, aligned: true, heading: None }] }
-}
-
 fn tree_row(lists: &StrokeLayerLists, index: usize, row: &StrokeTreeRow) -> PanelRow {
     let root = tree_node_root(&lists.data_name, row);
     let disclosure = match row.kind {
-        StrokeTreeNodeKind::Layer => PanelRow::Label { text: String::new(), icon: Some(NO_DISCLOSURE_ICON.to_owned()) },
-        StrokeTreeNodeKind::Group(_) => {
-            let icon = if row.is_expanded { OPEN_ICON } else { CLOSED_ICON };
-
-            icon_toggle(format!("{root}.is_expanded"), "Expanded", icon, true)
-        }
+        StrokeTreeNodeKind::Layer => icon_label(BLANK_ICON),
+        StrokeTreeNodeKind::Group(_) => disclosure(&root, row.is_expanded),
     };
     let look = RowLook { dimmed: !row.is_editable, ..RowLook::PLAIN.pressed(lists.active_row == Some(index)) };
     let shown = flat_row(vec![
@@ -116,10 +70,7 @@ fn tree_row(lists: &StrokeLayerLists, index: usize, row: &StrokeTreeRow) -> Pane
         icon_toggle(format!("{root}.lock"), "Locked", LOCK_ICON, row.parent.is_unlocked),
     ]);
 
-    match row.depth {
-        0 => shown,
-        depth => PanelRow::Indented { levels: u8::try_from(depth).unwrap_or(u8::MAX), children: vec![shown] },
-    }
+    indented(shown, row.depth)
 }
 
 pub fn layer_tree_node(lists: Option<&StrokeLayerLists>) -> PanelRow {

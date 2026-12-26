@@ -5,6 +5,7 @@ use melyth_interface_draw::layout_tree::PropertyControl;
 use crate::fields::panel_field::PanelField;
 use crate::hit_path::hit_list::{HitAction, HitTarget};
 use crate::hit_path::pressed_operation::PressedOperation;
+use crate::panels::bone_collection_rows::BONE_COLLECTIONS;
 use crate::panels::properties_content::ListRowOperator;
 use crate::panels::stroke_layer_rows::LAYER_TREE_LIST;
 use crate::region::gltf_variant_rows::{GLTF_SLOT_VARIANTS, GLTF_VARIANTS};
@@ -18,8 +19,9 @@ use crate::region::scene_list_rows::{LINE_SETS, RENDER_VIEWS};
 pub const ROW_NAME_PREFIX: &str = "list_row_name.";
 pub const REPOSITORIES: &str = "repos";
 const ASSET_TAGS: &str = "tags";
-const RENAMED_LISTS: [&str; 16] = [
+const RENAMED_LISTS: [&str; 17] = [
     LAYER_TREE_LIST,
+    BONE_COLLECTIONS,
     VERTEX_GROUPS,
     UV_LAYERS,
     COLOR_ATTRIBUTES,

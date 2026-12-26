@@ -235,6 +235,7 @@ impl InterfaceRegion {
             || self.content.bone_constraints != content.bone_constraints
             || self.content.lists != content.lists
             || self.content.stroke_layers != content.stroke_layers
+            || self.content.bone_collections != content.bone_collections
             || self.content.panel_roots != content.panel_roots
             || self.content.hidden_rows != content.hidden_rows
             || self.content.pictures != content.pictures

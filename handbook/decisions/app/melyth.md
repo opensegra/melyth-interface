@@ -14136,3 +14136,20 @@ the curve or color ramp its control names; only the profile widget edits the pro
 
 **Proved by** `a_press_on_a_particle_curve_edits_the_curve_of_its_settings`, `a_press_on_the_bevel_profile_edits_the_profile_of_its_curve`,
 `a_particle_card_draws_the_curve_its_row_names`: written, not yet run.
+
+## D-23314 · Bone collections are a tree, and light linking shows its members
+
+**Where:** `crates/interface/src/panels/bone_collection_rows.rs`, `crates/interface/src/panels/light_link_rows.rs`, `crates/interface/src/region/chosen_links.rs`
+
+2026-12-26: the armature's Bone Collections panel draws the engine's tree: a disclosure, the name, whether the collection holds the active or a
+selected bone, the eye and the star. A press makes a collection active, a double click renames an editable one, a drag puts it above, inside or
+below another, and a right click opens its menu. A collection does not land inside its own children. The row parts it shares with the Grease
+Pencil layer tree are in `tree_rows.rs`.
+
+Light Linking and Shadow Linking list the members of their collection, each with a check for Include. Which member is active is view state of
+the Properties editor, not project data, so a press writes nothing and adds no undo step. The editor keeps the member by name and kind, so it
+stays active when the list changes. The remove button names that member. Dragging objects from the Outliner into the list, and changing the
+order in it, are not covered.
+
+**Proved by** `a_child_collection_is_indented_and_marks_its_bones`, `a_bone_collection_lands_inside_any_other_but_not_its_own_child`,
+`the_remove_button_names_the_active_member`, `the_chosen_member_stays_active_when_the_list_changes`: written, not yet run.
