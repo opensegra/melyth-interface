@@ -36,7 +36,7 @@ use melyth_interface::viewport_chrome::viewport_chrome_snapshot::{ViewportChrome
 use melyth_interface::viewport_chrome::viewport_panels_snapshot::{
     ConstraintLineFacts, ObjectTypeFacts, PanelLabelAnchor, ViewportPanelsSnapshot,
 };
-use melyth_interface::viewport_chrome::viewport_poll_reads::viewport_poll_reads;
+use melyth_interface::viewport_chrome::viewport_poll_reads::{VIEWPORT_DEBUG_READ, viewport_poll_reads};
 use melyth_interface::viewport_chrome::viewport_setting_press::{operation_setting_plan, tool_setting_plan};
 
 use melyth_interface::viewport_chrome::melyth_viewport_panels_glue::StudioLightPicture;
@@ -129,6 +129,10 @@ pub fn chrome_view_read(
 
     insert_view_values(&mut view_values, shown, lock_name);
     view_values.insert("view.statistics".to_owned(), ShownValue::Flag(shown.shows_statistics));
+    view_values.insert(
+        VIEWPORT_DEBUG_READ.to_owned(),
+        ShownValue::Flag(melyth.engine.session().viewport_preferences().use_viewport_debug),
+    );
     melyth_viewport_sidebar_glue::insert_sidebar_view_facts(&mut panels, shown);
     view_values.extend(std::mem::take(&mut panels.values));
 

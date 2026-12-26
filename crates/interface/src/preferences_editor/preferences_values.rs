@@ -6,7 +6,7 @@ use crate::panels::properties_content::PropertiesContent;
 use crate::panels::property_definitions::property_definition;
 use crate::region::live_property::LiveProperty;
 
-const OWNER_ROOTS: [(&str, &str); 16] = [
+const OWNER_ROOTS: [(&str, &str); 17] = [
     ("Preferences", "Preferences"),
     ("PreferencesView", "Preferences.view"),
     ("PreferencesEdit", "Preferences.edit"),
@@ -17,6 +17,7 @@ const OWNER_ROOTS: [(&str, &str); 16] = [
     ("PreferencesExtensions", "Preferences.extensions"),
     ("PreferencesSystem", "Preferences.system"),
     ("PreferencesApps", "Preferences.apps"),
+    ("PreferencesExperimental", "Preferences.experimental"),
     ("WalkNavigation", "Preferences.inputs.walk_navigation"),
     ("SpacePreferences", "SpacePreferences"),
     ("KeyMap", "KeyMap"),

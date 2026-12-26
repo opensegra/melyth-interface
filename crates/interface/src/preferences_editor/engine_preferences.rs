@@ -90,10 +90,12 @@ static ANIMATION: [EngineField; 12] = [
     ("PreferencesEdit.use_duplicate_action", "duplicate_action"),
 ];
 
-static VIEWPORT: [EngineField; 10] = [
+static VIEWPORT: [EngineField; 12] = [
     ("PreferencesView.gizmo_size", "gizmo_size"),
     ("PreferencesView.lookdev_sphere_size", "lookdev_sphere_size"),
     ("PreferencesView.use_fresnel_edit", "use_fresnel_edit"),
+    ("PreferencesView.show_developer_ui", "show_developer_ui"),
+    ("PreferencesExperimental.use_viewport_debug", "use_viewport_debug"),
     ("PreferencesSystem.viewport_aa", "viewport_aa"),
     ("PreferencesSystem.use_overlay_smooth_wire", "use_overlay_smooth_wire"),
     ("PreferencesSystem.use_edit_mode_smooth_wire", "use_edit_mode_smooth_wire"),

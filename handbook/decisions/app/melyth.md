@@ -13543,3 +13543,17 @@ Nothing waits for #748 in the interface any more.
 
 **Proved by** tests in both files and in `crates/hosting/tests/hosting/region_properties/physics_lists.rs`: written, not
 yet run.
+
+## D-22477 · Viewport Debug is on the Developer Tools page and shows Freeze Culling
+
+**Where:** `crates/interface/src/screen/preferences_area.rs`, `crates/interface/src/preferences_editor/engine_preferences.rs`, `crates/interface/src/viewport_chrome/viewport_poll_reads.rs`
+
+2026-12-26: Viewport Debug is a row of the Debug panel on the Developer Tools page, where the reference has it, not on the
+Experimental page. The page shows its panel only while Developer Extras is on. Both preferences are sent to the engine
+with the viewport preferences and saved with the others.
+
+While Viewport Debug is on, the Overlays popover shows its Viewport Debug panel with Freeze Culling, which is live. The
+other debug preferences of that page are not recorded in the panel table and stay out until each has something to switch.
+
+**Proved by** tests in `header_table_layouts.rs`, `viewport_poll_reads.rs`, `engine_preferences_tests.rs` and
+`crates/interface/tests/interface/screen/preferences_part.rs`: written, not yet run.

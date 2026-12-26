@@ -22,7 +22,7 @@ use crate::preferences_editor::preferences_header::preferences_header_rows;
 use crate::preferences_editor::preferences_section::{
     ACTIVE_SECTION_PATH, EXECUTE_TAB, NAVIGATION_TAB, PreferencesSection,
 };
-use crate::preferences_editor::preferences_values::{live_preferences_of, preferences_content};
+use crate::preferences_editor::preferences_values::{live_preferences_of, preference_value, preferences_content};
 use crate::region::interface_region::InterfaceRegion;
 use crate::screen::draw_list_translation::{append_translated, moved_event, pointer_point_of, translated_targets};
 use crate::screen::region_frame_tables::preferences_frames;
@@ -33,6 +33,7 @@ use crate::tree::section_cuts::{DrawnSection, SectionCuts};
 use crate::tree::sectioned_part_tree::{SectionedPartTree, SectionsLaidOut};
 
 const FALLBACK_PIXELS_PER_POINT: f32 = 1.0;
+const DEVELOPER_EXTRAS_PATH: &str = "PreferencesView.show_developer_ui";
 
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct PreferencesRegionRects {
@@ -202,6 +203,9 @@ impl PreferencesArea {
 
     fn shown_page_content(&mut self) -> PropertiesContent {
         let mut content = preferences_content();
+        let shows_developer_extras = preference_value(DEVELOPER_EXTRAS_PATH, &self.values) == ShownValue::Flag(true);
+
+        content.states = content.states.with_developer_extras(shows_developer_extras);
 
         if self.section == PreferencesSection::Keymap {
             if !self.keymap.is_current() {

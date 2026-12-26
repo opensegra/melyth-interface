@@ -60,3 +60,20 @@ fn closing_pairs_is_sent_to_the_text_editor() {
         Action::Text(TextAction::EditorSet { settings })
     );
 }
+
+#[test]
+fn viewport_debug_and_developer_extras_are_sent_with_the_viewport_preferences() {
+    let path = rooted_preference_path("PreferencesExperimental.use_viewport_debug");
+    let values = HashMap::from([
+        (path.clone(), ShownValue::Flag(true)),
+        (rooted_preference_path("PreferencesView.show_developer_ui"), ShownValue::Flag(true)),
+    ]);
+    let preferences =
+        ViewportPreferences { show_developer_ui: true, use_viewport_debug: true, ..ViewportPreferences::default() };
+
+    assert_eq!(PreferenceGroup::changed_by([path.as_str()]), vec![PreferenceGroup::Viewport]);
+    assert_eq!(
+        PreferenceGroup::Viewport.action(&values),
+        Action::Interface(InterfaceAction::SetViewportPreferences { preferences })
+    );
+}

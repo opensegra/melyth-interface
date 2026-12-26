@@ -35,6 +35,8 @@ const PIXELS_PER_POINT: f32 = 2.0;
 const PLACED_PIXELS_PER_POINT: f32 = 1.0;
 const UI_SCALE_PATH: &str = "Preferences.view.ui_scale";
 const CHANGED_UI_SCALE: f64 = 1.5;
+const DEVELOPER_EXTRAS_PATH: &str = "Preferences.view.show_developer_ui";
+const VIEWPORT_DEBUG_PATH: &str = "Preferences.experimental.use_viewport_debug";
 const CHOSEN_SECTION: PreferencesSection = PreferencesSection::Keymap;
 const INTERACTION_BUDGET: Duration = Duration::from_millis(1);
 const DRAW_BUDGET: Duration = Duration::from_millis(2);
@@ -307,4 +309,21 @@ fn save_preferences_without_auto_save_can_be_pressed() {
     };
 
     assert!(found.iter().any(|(_, row)| *row == expected), "the header holds Save Preferences: {found:?}");
+}
+
+#[test]
+fn developer_tools_offers_viewport_debug_only_with_developer_extras_on() {
+    let mut atlas = loaded_atlas();
+    let mut area = PreferencesArea::new();
+    let section = PreferencesSection::DeveloperTools.identifier().to_owned();
+
+    area.adopt_preference_value(ACTIVE_SECTION_PATH, &ShownValue::Choice(section));
+    area.laid_out(area_rect(), &mut atlas);
+    assert!(area.page_panel_titles().is_empty(), "the page is empty without Developer Extras");
+
+    area.adopt_preference_value(DEVELOPER_EXTRAS_PATH, &ShownValue::Flag(true));
+
+    let laid = area.laid_out(area_rect(), &mut atlas);
+
+    assert!(laid.hits.targets.iter().any(|target| target.control_id == VIEWPORT_DEBUG_PATH && target.enabled));
 }

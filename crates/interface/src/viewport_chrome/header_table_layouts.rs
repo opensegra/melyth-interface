@@ -302,3 +302,34 @@ pub fn insert_header_table_layouts(
         panels.table_layouts.insert(ViewportPopup::ToolOptions.popup_id().to_owned(), layout);
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::panels::panel_row::PanelLayout;
+    use crate::viewport_chrome::viewport_poll_reads::VIEWPORT_DEBUG_READ;
+
+    const VIEWPORT_DEBUG_PANEL: &str = "VIEW3D_PT_viewport_debug";
+
+    fn lists_panel(panels: &[PanelLayout], id: &str) -> bool {
+        panels.iter().any(|panel| panel.id == id || lists_panel(&panel.children, id))
+    }
+
+    fn overlays_list_viewport_debug(shown: bool) -> bool {
+        let mut panels = ViewportPanelsSnapshot::default();
+
+        panels.values.insert(VIEWPORT_DEBUG_READ.to_owned(), ShownValue::Flag(shown));
+        insert_header_table_layouts(&mut panels, PropertiesContent::default(), ChromeMode::Object);
+
+        panels
+            .table_layouts
+            .get(ViewportPopup::Overlays.popup_id())
+            .is_some_and(|layout| lists_panel(&layout.panels, VIEWPORT_DEBUG_PANEL))
+    }
+
+    #[test]
+    fn the_overlays_popover_lists_viewport_debug_only_while_the_preference_is_on() {
+        assert!(!overlays_list_viewport_debug(false));
+        assert!(overlays_list_viewport_debug(true));
+    }
+}
