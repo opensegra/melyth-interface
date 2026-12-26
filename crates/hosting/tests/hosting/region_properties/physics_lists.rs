@@ -2,6 +2,8 @@ use melyth_action_values::document::command::kinds::Command;
 use melyth_action_values::document::part::id::PartId;
 use melyth_action_values::io::export::property::PropertyPath;
 use melyth_action_values::io::export::property::PropertyValue;
+use melyth_action_values::modifiers::color_ramps::ModifierRamp;
+use melyth_action_values::sculpt_paint::physics_dynamic::DynamicPaintType;
 use melyth_actions::actions_physics::boid_action::BoidAction;
 use melyth_actions::actions_physics::dynamic_paint_action::DynamicPaintAction;
 use melyth_actions::actions_physics::particle_action::ParticleAction;
@@ -14,6 +16,9 @@ use melyth_actions::operator_ids::Action;
 use melyth_application::engine_connection::connect_application_engine;
 use melyth_application::session_client_core::job_runner::start_or_apply_action;
 use melyth_document_tools::history::execute::Source;
+use melyth_engine_session::physics_facts::{PartPhysicsFacts, ParticleSystemLists};
+use melyth_engine_session::snapshot_reads::SnapshotReads;
+use melyth_interface::operations::row_operation::RampEdit;
 use melyth_interface::panels::content_panels::panels_with_content;
 use melyth_interface::panels::list_site::card_list_key;
 use melyth_interface::panels::panel_row::PanelRow;
@@ -28,9 +33,8 @@ use melyth_interface::region::melyth_region_physics_lists::PARTICLES_CARD;
 use melyth_interface::region::melyth_region_physics_lists::POINT_CACHES;
 use melyth_interface::region::melyth_region_physics_lists::TARGETS;
 use melyth_interface::region::melyth_region_physics_lists::physics_card_row_request;
+use melyth_interface::region::melyth_region_widgets::ramp_stop_request;
 use melyth_operators::action_context::ActionContext;
-use melyth_engine_session::physics_facts::{PartPhysicsFacts, ParticleSystemLists};
-use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_operators::select_core::engine::engine_core::Engine;
 
 use melyth_hosting::interface_region_content::melyth_region_properties::melyth_region_content::properties_content_of;
@@ -223,7 +227,11 @@ fn picking_a_boid_rule_row_moves_the_active_states_own_rule_index() {
     let card = card_of_kind(&content, PARTICLES_CARD);
 
     assert_eq!(content.list(&card_list_key(Some(card), BOID_RULES)).map(|list| list.rows.len()), Some(3));
-    assert_eq!(first_system_of(&mut engine, cube).boid_rules.map(|rows| rows.active), Some(2), "the rule just added is active");
+    assert_eq!(
+        first_system_of(&mut engine, cube).boid_rules.map(|rows| rows.active),
+        Some(2),
+        "the rule just added is active"
+    );
 
     pick_row(&mut engine, &content, &ListRowOperator { list: card_list_key(Some(card), BOID_RULES), index: 0 });
 
@@ -286,4 +294,50 @@ fn picking_a_canvas_surface_row_moves_the_canvass_active_surface() {
 
     assert_eq!(physics_of(&mut engine, cube).canvas_surfaces.map(|rows| rows.active), Some(0));
     assert_eq!(content.physics[card].cache_slot, 1, "the card drew the surface that was active");
+}
+
+#[test]
+fn both_ramps_of_a_paint_brush_are_drawn_and_a_new_stop_goes_to_its_own_ramp() {
+    let (mut engine, cube) = cube_with_two_particle_systems();
+
+    apply(
+        &mut engine,
+        Action::Modifier(ModifierAction::AddModifier {
+            modifier_type: "DYNAMIC_PAINT".to_owned(),
+            use_selected_objects: false,
+        }),
+    );
+    apply(
+        &mut engine,
+        Action::DynamicPaint(DynamicPaintAction::TypeToggle { paint_type: Some(DynamicPaintType::Brush) }),
+    );
+
+    let content = properties_content_of(&*engine.published_snapshot(), Some(cube), None);
+    let mut ids = Vec::new();
+
+    for panel in panels_with_content("physics", &content) {
+        operator_ids(&panel.body, &mut ids);
+    }
+
+    for ramp in [ModifierRamp::PaintFalloff, ModifierRamp::PaintVelocity] {
+        assert!(ids.iter().any(|id| id.contains(ramp.field_path())), "{ramp:?} has its buttons: {ids:?}");
+    }
+
+    let Some((_, shown)) =
+        content.ramps.iter().find(|(family, _)| family.ends_with(ModifierRamp::PaintVelocity.field_path()))
+    else {
+        panic!("the velocity ramp is shown");
+    };
+    let request = ramp_stop_request(&content, &shown.control_id, RampEdit::AddStop)
+        .unwrap_or_else(|| panic!("the ramp takes a stop"));
+
+    apply(&mut engine, request);
+
+    let after = properties_content_of(&*engine.published_snapshot(), Some(cube), None);
+    let stops = |ramp: ModifierRamp| {
+        after.ramps.iter().find(|(family, _)| family.ends_with(ramp.field_path())).map(|(_, found)| found.stops.len())
+    };
+
+    assert_eq!(stops(ModifierRamp::PaintVelocity), Some(3));
+    assert_eq!(stops(ModifierRamp::PaintFalloff), Some(2));
 }

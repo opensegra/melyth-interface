@@ -162,7 +162,7 @@ pub fn with_active_tool_texts(content: &mut PropertiesContent, name: &str, icon:
     content.computed_texts.push((template_text(TemplateText::ActiveToolIconKey).to_owned(), icon.to_owned()));
 }
 
-fn ramp_nodes(control_id: &str, stops: Vec<RampStop>, active: Option<usize>) -> Vec<PanelRow> {
+pub fn ramp_nodes(control_id: &str, stops: Vec<RampStop>, active: Option<usize>) -> Vec<PanelRow> {
     let operator = |edit: RampEdit, icon: TemplateText, label: TemplateText| PanelRow::Operator {
         operation: PressedOperation::RampStop { ramp: control_id.to_owned(), edit },
         label: template_text(label).to_owned(),

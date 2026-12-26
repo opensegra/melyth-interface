@@ -339,7 +339,7 @@ subpanel	Texture	1	$fluid_type == "FLOW" && $flow_settings.flow_type == "SMOKE" 
 node	header	0		prop	flow_settings.use_texture	FluidFlowSettings.use_texture		
 node	body	0		column	0
 node	body	1		column	0
-node	body	2		prop	flow_settings.noise_texture	FluidFlowSettings.noise_texture	-	
+node	body	2		prop	flow_settings.noise_texture	FluidFlowSettings.noise_texture	-	pointer=Texture
 node	body	2		prop	flow_settings.texture_map_type	FluidFlowSettings.texture_map_type	Mapping	
 node	body	1		column	0
 node	body	2		column	0
@@ -368,7 +368,7 @@ node	body	0		column	0
 node	body	1		prop	domain_settings.color_ramp_field	FluidDomainSettings.color_ramp_field	-	
 node	body	1		prop	domain_settings.color_ramp_field_scale	FluidDomainSettings.color_ramp_field_scale	-	
 node	body	1	$domain_settings.domain_type == "GAS"	column	0
-node	body	2	$domain_settings.domain_type == "GAS"	operator	template.color_ramp	Color Ramp		#748
+node	body	2	$domain_settings.domain_type == "GAS"	ramp	domain_settings.color_ramp
 subpanel	Vector Display	21	$fluid_type == "DOMAIN"	1	PHYSICS_PT_viewport_display_debug
 node	header	0		prop	domain_settings.show_velocity	FluidDomainSettings.show_velocity		
 node	body	0		column	1
@@ -550,7 +550,7 @@ node	body	0	$brush_settings.paint_source == "VOLUME_DISTANCE"	prop	brush_setting
 node	body	0	$brush_settings.paint_source == "VOLUME_DISTANCE"	prop	brush_settings.use_negative_volume	DynamicPaintBrushSettings.use_negative_volume	Negate Volume	
 subpanel	Falloff Ramp	12	$brush_settings.paint_source == "DISTANCE"	0	PHYSICS_PT_dp_brush_source_color_ramp
 node	body	0		prop	brush_settings.use_proximity_ramp_alpha	DynamicPaintBrushSettings.use_proximity_ramp_alpha	Only Use Alpha	
-node	body	0		operator	template.color_ramp	Color Ramp		#748
+node	body	0		ramp	brush_settings.paint_ramp
 subpanel	Velocity	0	$ui_type == "BRUSH"	1	PHYSICS_PT_dp_brush_velocity
 node	body	0		column	0
 node	body	1		column	0
@@ -561,7 +561,7 @@ node	body	2		prop	brush_settings.use_velocity_depth	DynamicPaintBrushSettings.us
 node	body	2		column	0
 node	body	3		prop	brush_settings.velocity_max	DynamicPaintBrushSettings.velocity_max	-	
 subpanel	Ramp	14	$ui_type == "BRUSH"	1	PHYSICS_PT_dp_brush_velocity_color_ramp
-node	body	0		operator	template.color_ramp	Color Ramp		#748
+node	body	0		ramp	brush_settings.velocity_ramp
 subpanel	Smudge	14	$ui_type == "BRUSH"	1	PHYSICS_PT_dp_brush_velocity_smudge
 node	header	0		prop	brush_settings.use_smudge	DynamicPaintBrushSettings.use_smudge		
 node	body	0		prop	brush_settings.smudge_strength	DynamicPaintBrushSettings.smudge_strength	Strength	slider

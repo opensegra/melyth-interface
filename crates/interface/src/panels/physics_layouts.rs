@@ -64,6 +64,7 @@ pub fn physics_layout_sources() -> impl Iterator<Item = &'static str> {
 mod tests {
     use super::*;
     use crate::panels::panel_row::PanelRow;
+    use melyth_interface_draw::layout_tree::PropertyControl;
 
     const ROOT: &str = "objects[\"Cube\"].modifiers[\"Cloth\"]";
     const OBJECT: &str = "objects[\"Cube\"]";
@@ -112,6 +113,32 @@ mod tests {
         assert!(
             layout.subpanels.iter().flat_map(|subpanel| subpanel.body.iter()).any(|node| shows_on(node, &expected))
         );
+    }
+
+    #[test]
+    fn physics_textures_are_pointer_rows() {
+        for (kind, field) in [
+            ("FORCE_FIELD", "texture"),
+            ("FLUID", "flow_settings.noise_texture"),
+            ("PARTICLES", "settings.active_texture"),
+        ] {
+            let layout = physics_layout(kind, "", ROOT, OBJECT, 0, &PropertiesContent::default())
+                .unwrap_or_else(|| panic!("{kind} has a layout"));
+            let wanted = format!("{ROOT}.{field}");
+            let mut rows = layout.subpanels.iter().flat_map(|subpanel| subpanel.body.iter());
+
+            assert!(rows.any(|row| holds_pointer(row, &wanted)), "{kind}");
+        }
+    }
+
+    fn holds_pointer(node: &PanelRow, wanted: &str) -> bool {
+        match node {
+            PanelRow::Property { field, control: PropertyControl::IdPointer { .. }, .. } => field == wanted,
+            PanelRow::Row { children, .. } | PanelRow::Column { children, .. } | PanelRow::Shown { children, .. } => {
+                children.iter().any(|child| holds_pointer(child, wanted))
+            }
+            _ => false,
+        }
     }
 
     fn holds_quality_steps(node: &PanelRow) -> bool {

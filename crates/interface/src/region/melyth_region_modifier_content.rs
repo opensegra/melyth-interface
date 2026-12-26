@@ -1,5 +1,6 @@
 use crate::panels::modifier_widget_keys::{
-    CACHE_FILE_KEY, CACHE_LAYERS_KEY, FALLOFF_CURVE_KEY, PROFILE_KEY, PROJECTORS_KEY, modifier_widget_key,
+    CACHE_FILE_KEY, CACHE_LAYERS_KEY, FALLOFF_CURVE_KEY, PROFILE_KEY, PROJECTORS_KEY, modifier_ramp_key,
+    modifier_widget_key,
 };
 use crate::panels::properties_content::{CurveContent, CurveWidgetOwner, ListContent, PropertiesContent};
 use melyth_action_values::curve_mapping::tables::CurveMapping;
@@ -12,6 +13,7 @@ use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface_draw::layout_tree::CurvePoints;
 use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
 
+use crate::region::color_ramp_content::add_modifier_ramp;
 use crate::region::live_property_reading::live_property_of;
 use crate::region::path_key_quoting::quoted;
 
@@ -189,6 +191,12 @@ pub fn add_modifier_content(
     for shown in shown_modifiers_of(&facts) {
         if let Some(falloff) = falloff_curve_of(part, &shown) {
             content.curves.push((modifier_widget_key(shown.index, FALLOFF_CURVE_KEY), falloff));
+        }
+
+        for (ramp, band) in &shown.facts.color_ramps {
+            let family = modifier_ramp_key(&shown.path, ramp.field_path());
+
+            add_modifier_ramp(family, (part, shown.index as u32, *ramp), band, content);
         }
 
         match shown.facts.struct_name.as_str() {
