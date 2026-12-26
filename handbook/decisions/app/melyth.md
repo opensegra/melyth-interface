@@ -13485,3 +13485,17 @@ No row in the panel tables waits for #158 any more. Three other places do: the E
 Dope Sheet and the Grease Pencil data set of the Spreadsheet.
 
 **Proved by** nothing yet: no test was written for it.
+
+## D-22473 · The Effects tab shows an object's shader effects
+
+**Where:** `crates/interface/src/panels/effect_layouts.rs`, `crates/interface/data/interface/panels/effect_layouts.tsv`,
+`crates/interface/src/panels/stack_panels.rs`, `crates/screen/src/workspace/properties_tab_visibility.rs`
+
+2026-12-26: Grease Pencil objects have an Effects tab after Modifiers. It adds an effect of any of the nine kinds and
+shows one card for each effect, with its settings, viewport and render switches, and buttons to move, duplicate and
+delete it. The cards are the third use of the stack that modifiers and constraints have, so they behave the same. The
+name is a row in the card, as for strip modifiers. No effect can be shown in Edit Mode, so there is no switch for it.
+
+Cards cannot be dragged into another order, and Move to First and Move to Last are not offered yet.
+
+**Proved by** tests in `effect_layouts.rs` and `stack_panels.rs`: written, not yet run.

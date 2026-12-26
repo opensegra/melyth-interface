@@ -10,6 +10,7 @@ pub mod custom_property_rows;
 pub mod data_block_template;
 pub mod decorator_columns;
 pub mod drawn_keys;
+pub mod effect_layouts;
 pub mod enum_choices;
 pub mod exporter_panels;
 pub mod header_bars;

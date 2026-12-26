@@ -21,6 +21,7 @@ pub enum StackKind {
     ObjectConstraint,
     BoneConstraint,
     StripModifier,
+    ShaderEffect,
 }
 
 impl StackKind {
@@ -30,13 +31,20 @@ impl StackKind {
             StackKind::ObjectConstraint => "constraint",
             StackKind::BoneConstraint => "bone_constraint",
             StackKind::StripModifier => "strip_modifier",
+            StackKind::ShaderEffect => "shader_effect",
         }
     }
 
     pub fn of_id(id: &str) -> Option<Self> {
-        [StackKind::Modifier, StackKind::ObjectConstraint, StackKind::BoneConstraint, StackKind::StripModifier]
-            .into_iter()
-            .find(|kind| kind.id() == id)
+        [
+            StackKind::Modifier,
+            StackKind::ObjectConstraint,
+            StackKind::BoneConstraint,
+            StackKind::StripModifier,
+            StackKind::ShaderEffect,
+        ]
+        .into_iter()
+        .find(|kind| kind.id() == id)
     }
 }
 
@@ -172,6 +180,7 @@ pub struct PropertiesContent {
     pub object_constraints: Vec<StackEntry>,
     pub bone_constraints: Vec<StackEntry>,
     pub strip_modifiers: Vec<StackEntry>,
+    pub shader_effects: Vec<StackEntry>,
     pub lists: BTreeMap<String, ListContent>,
     pub panel_roots: Vec<(String, String)>,
     pub hidden_rows: Vec<String>,
@@ -283,6 +292,7 @@ impl PropertiesContent {
             StackKind::ObjectConstraint => &self.object_constraints,
             StackKind::BoneConstraint => &self.bone_constraints,
             StackKind::StripModifier => &self.strip_modifiers,
+            StackKind::ShaderEffect => &self.shader_effects,
         }
     }
 }
