@@ -28,13 +28,12 @@ pub fn parted_element_rows(panel_id: &str, rows: &[PanelRow]) -> (Vec<PanelRow>,
     rows.iter().cloned().partition(is_element_row)
 }
 
-fn number_row(row: &mut PanelRow, index: usize) {
+fn choose_operator(row: &mut PanelRow, choice_of: &dyn Fn(OperatorId) -> Option<OperatorChoice>) {
     match row {
-        PanelRow::Operator { operation: PressedOperation::Operator { operator, choice }, .. }
-            if NUMBERED_OPERATORS.contains(operator) =>
-        {
-            *choice =
-                OperatorChoice::of_parts(vec![ChoicePart::Number { word: ChoiceWord::Index, number: index as f64 }]);
+        PanelRow::Operator { operation: PressedOperation::Operator { operator, choice }, .. } => {
+            if let Some(chosen) = choice_of(*operator) {
+                *choice = chosen;
+            }
         }
         PanelRow::Row { children, .. }
         | PanelRow::Column { children, .. }
@@ -43,15 +42,23 @@ fn number_row(row: &mut PanelRow, index: usize) {
         | PanelRow::ActiveWhen { children, .. }
         | PanelRow::EnabledWhen { children, .. }
         | PanelRow::Tooltip { children, .. }
-        | PanelRow::Presented { children, .. } => number_rows(children, index),
+        | PanelRow::Presented { children, .. } => choose_operators(children, choice_of),
         _ => {}
     }
 }
 
-pub fn number_rows(rows: &mut [PanelRow], index: usize) {
+pub fn choose_operators(rows: &mut [PanelRow], choice_of: &dyn Fn(OperatorId) -> Option<OperatorChoice>) {
     for row in rows {
-        number_row(row, index);
+        choose_operator(row, choice_of);
     }
+}
+
+pub fn number_rows(rows: &mut [PanelRow], index: usize) {
+    choose_operators(rows, &|operator| {
+        NUMBERED_OPERATORS.contains(&operator).then(|| {
+            OperatorChoice::of_parts(vec![ChoicePart::Number { word: ChoiceWord::Index, number: index as f64 }])
+        })
+    });
 }
 
 #[cfg(test)]

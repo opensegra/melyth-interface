@@ -67,7 +67,7 @@ impl InterfaceSession {
                     _ => ModifierCopyType::Replace,
                 };
 
-                Some(self.applied_strip_action(SequencerAction::StripModifierCopy { kind: Some(kind) }))
+                Some(self.applied_strip_action(SequencerAction::StripModifierCopy { kind: Some(kind), modifier: None }))
             }
             OperatorId::SOUND_OPEN => {
                 let snapshot = self.melyth.engine.published_snapshot();

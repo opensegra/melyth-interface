@@ -8,6 +8,7 @@ use melyth_interface::panels::panel_state_context::PanelStateContext;
 use melyth_interface::panels::properties_content::PropertiesContent;
 use melyth_interface::region::animated_action_rows::add_action_rows;
 use melyth_interface::region::brush_texture_rows::add_brush_textures;
+use melyth_interface::region::constraint_cards::add_constraint_cards;
 use melyth_interface::region::custom_property_owners::shown_property_owners;
 use melyth_interface::region::custom_property_reading::custom_properties_content;
 use melyth_interface::region::line_style_content::add_freestyle_content;
@@ -164,6 +165,7 @@ pub fn properties_content_of(
     add_strip_tab_content(engine, &mut content);
     add_strip_modifier_content(engine, &mut content);
     add_pointer_pickers(engine, &mut content);
+    add_constraint_cards(engine, &mut content);
     if let Some(found) = &object {
         add_repeated_rows(engine, found, &mut content);
     }

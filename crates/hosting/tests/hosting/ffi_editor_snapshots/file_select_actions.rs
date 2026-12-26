@@ -58,6 +58,7 @@ fn link_and_append_carry_the_library_folder_the_chosen_blocks_and_the_operator_p
     assert_eq!(
         file_select_action(&FileSelectOperation::Link, &chosen, linking),
         Some(Action::Library(LibraryAction::Link {
+            pack: None,
             filepath: Some("/work/props.melyth/Object/Cube".to_owned()),
             directory: Some("/work/props.melyth/Object/".to_owned()),
             filename: Some("Cube".to_owned()),
@@ -149,8 +150,24 @@ fn changing_a_strip_path_names_the_folder_and_every_file() {
             directory: Some("/work/".to_owned()),
             files: Some(vec!["1.png".to_owned(), "2.png".to_owned()]),
             use_placeholders: None,
+            relative_path: Some(true),
         }))
     );
+}
+
+#[test]
+fn several_movies_are_added_by_one_action() {
+    let chosen = paths(&["/work/1.mov", "/work/2.mov"]);
+
+    let Some(Action::Sequencer(SequencerAction::MovieStripAdd { directory, files, relative_path, .. })) =
+        media_file_action(&MediaFileOperation::AddMovieStrip, &chosen, false)
+    else {
+        panic!("two movies give one movie strip action");
+    };
+
+    assert_eq!(directory.as_deref(), Some("/work/"));
+    assert_eq!(files, Some(vec!["1.mov".to_owned(), "2.mov".to_owned()]));
+    assert_eq!(relative_path, Some(false));
 }
 
 #[test]

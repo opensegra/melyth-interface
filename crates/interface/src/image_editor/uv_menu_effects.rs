@@ -131,7 +131,9 @@ fn align_effect(menu_item: ImageMenuItem, context: &MenuContext<'_>) -> Option<M
         ImageMenuItem::UvAlignAlignX => aligned(UvAlignAxis::AlignX),
         ImageMenuItem::UvAlignAlignY => aligned(UvAlignAxis::AlignY),
         ImageMenuItem::UvWeld => uv(UvAction::Weld),
-        ImageMenuItem::UvAlignRotation => uv(UvAction::AlignRotation { method: None, axis: None }),
+        ImageMenuItem::UvAlignRotation => {
+            uv(UvAction::AlignRotation { method: None, axis: None, correct_aspect: None, image_size: None })
+        }
         ImageMenuItem::UvRandomizeUvTransform => uv(UvAction::RandomizeUvTransform {
             random_seed: None,
             use_loc: None,

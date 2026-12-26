@@ -3,6 +3,7 @@ use melyth_interface_draw::layout_tree::PropertyControl;
 use crate::fields::panel_field::PanelField;
 use crate::hit_path::pressed_operation::PressedOperation;
 use crate::operations::row_operation::PanelTemplate;
+use crate::panels::constraint_card_rows::{card_condition, card_rows};
 use crate::panels::effect_layouts::effect_layout;
 use crate::panels::layout_table::{CardLayout, CardSubpanel};
 use crate::panels::line_style_layouts::line_style_layout;
@@ -13,6 +14,7 @@ use crate::panels::panel_row::PanelRow;
 use crate::panels::panel_tables::panels_of_tab;
 use crate::panels::properties_content::{PropertiesContent, StackEntry, StackKind};
 use crate::panels::property_definitions::definitions_of_owner;
+use crate::panels::rooted_rows::rooted_path;
 use crate::panels::shown_condition::Condition;
 use crate::panels::stack_operator::{StackOperator, StackVerb};
 use crate::panels::strip_modifier_layouts::{is_sound_modifier, strip_modifier_layout};
@@ -53,56 +55,6 @@ fn header_operators(kind: StackKind, index: usize, count: usize) -> Vec<PanelRow
         .collect()
 }
 
-pub fn rooted_path(path: &str, root: &str) -> String {
-    let identifier = path.split_once('.').map_or(path, |(_, identifier)| identifier);
-
-    format!("{root}.{identifier}")
-}
-
-pub fn rooted_nodes(nodes: &[PanelRow], root_of_path: &dyn Fn(&str) -> Option<String>) -> Vec<PanelRow> {
-    nodes
-        .iter()
-        .map(|node| match node {
-            PanelRow::Property { field: path, label, control, icon, enabled } => PanelRow::Property {
-                field: PanelField::of(root_of_path(path).unwrap_or_else(|| path.path().to_owned())),
-                label: label.clone(),
-                control: control.clone(),
-                icon: icon.clone(),
-                enabled: *enabled,
-            },
-            PanelRow::Row { children, aligned } => {
-                PanelRow::Row { children: rooted_nodes(children, root_of_path), aligned: *aligned }
-            }
-            PanelRow::Column { children, aligned, heading } => PanelRow::Column {
-                children: rooted_nodes(children, root_of_path),
-                aligned: *aligned,
-                heading: heading.clone(),
-            },
-            PanelRow::Split { factor, children } => {
-                PanelRow::Split { factor: *factor, children: rooted_nodes(children, root_of_path) }
-            }
-            PanelRow::Boxed { children } => PanelRow::Boxed { children: rooted_nodes(children, root_of_path) },
-            PanelRow::Shown { condition, children } => {
-                PanelRow::Shown { condition: condition.clone(), children: rooted_nodes(children, root_of_path) }
-            }
-            PanelRow::ActiveWhen { condition, children } => {
-                PanelRow::ActiveWhen { condition: condition.clone(), children: rooted_nodes(children, root_of_path) }
-            }
-            PanelRow::EnabledWhen { condition, children } => {
-                PanelRow::EnabledWhen { condition: condition.clone(), children: rooted_nodes(children, root_of_path) }
-            }
-            PanelRow::Tooltip { text, children } => {
-                PanelRow::Tooltip { text: text.clone(), children: rooted_nodes(children, root_of_path) }
-            }
-            PanelRow::Inactive { children } => PanelRow::Inactive { children: rooted_nodes(children, root_of_path) },
-            PanelRow::Indented { levels, children } => {
-                PanelRow::Indented { levels: *levels, children: rooted_nodes(children, root_of_path) }
-            }
-            other => other.clone(),
-        })
-        .collect()
-}
-
 pub fn stack_panels(kind: StackKind, content: &PropertiesContent, tab: &str) -> Vec<PanelDefinition> {
     let entries = content.stack(kind);
 
@@ -112,7 +64,7 @@ pub fn stack_panels(kind: StackKind, content: &PropertiesContent, tab: &str) -> 
         .flat_map(|(index, entry)| match kind {
             StackKind::Modifier => modifier_panels(entry, index, entries.len(), tab, content),
             StackKind::ObjectConstraint | StackKind::BoneConstraint => {
-                constraint_panels(kind, entry, index, entries.len(), tab)
+                constraint_panels((kind, entry, index, entries.len()), tab, content)
             }
             StackKind::StripModifier => strip_modifier_panels(entry, index, entries.len(), tab, content),
             StackKind::ShaderEffect => effect_panels(entry, index, entries.len(), tab, content),
@@ -270,15 +222,13 @@ fn listed_settings(entry: &StackEntry) -> Vec<PanelRow> {
 }
 
 fn constraint_panels(
-    kind: StackKind,
-    entry: &StackEntry,
-    index: usize,
-    count: usize,
+    (kind, entry, index, count): (StackKind, &StackEntry, usize, usize),
     tab: &str,
+    content: &PropertiesContent,
 ) -> Vec<PanelDefinition> {
     let table = format!("{}.{}", kind.id(), entry.type_identifier);
     let suffix = format!(".{index}");
-    let root_at_entry = |path: &str| path.contains('.').then(|| rooted_path(path, &entry.path));
+    let card = (kind, entry, index);
     let mut header = header_toggles(entry, TemplateText::StackConstraintToggles);
 
     header.extend(header_operators(kind, index, count));
@@ -295,13 +245,13 @@ fn constraint_panels(
                 parent: found.parent.as_ref().map(|parent| format!("{parent}{suffix}")),
                 closed_at_first: found.closed_at_first,
                 hides_header: false,
-                shown_when: found.shown_when.clone(),
+                shown_when: found.shown_when.as_ref().map(|condition| card_condition(condition, card, content)),
                 header: if is_main {
                     header.clone()
                 } else {
-                    rooted_nodes(&without_constraint_header(&found.header), &root_at_entry)
+                    card_rows(&without_constraint_header(&found.header), card, content)
                 },
-                body: rooted_nodes(&found.body, &root_at_entry),
+                body: card_rows(&found.body, card, content),
             }
         })
         .collect();

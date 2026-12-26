@@ -143,7 +143,13 @@ fn pick_commands(context: &GestureContext<'_>, point: RegionPoint) -> Vec<ImageE
     let request = match (context.modifiers.option, context.subtracts()) {
         (true, true) => UvAction::SelectEdgeRing { location, radius: Some(radius), extend: Some(extend) },
         (true, false) => UvAction::SelectLoop { location, radius: Some(radius), extend: Some(extend) },
-        (false, true) => UvAction::ShortestPathPick { location, radius: Some(radius) },
+        (false, true) => UvAction::ShortestPathPick {
+            location: Some(location),
+            radius: Some(radius),
+            object_index: None,
+            index: None,
+            options: Default::default(),
+        },
         _ => UvAction::Select {
             location,
             radius: Some(radius),
@@ -548,12 +554,9 @@ fn release_select(
             },
         ],
         BoxSelectKind::BoxPinned => {
-            vec![
-                apply(UvAction::SelectBox { low, high, mode: Some(UvSelectOperation::Set) }),
-                apply(UvAction::SelectPinned),
-            ]
+            vec![apply(UvAction::SelectBox { low, high, mode: Some(UvSelectOperation::Set), pinned: Some(true) })]
         }
-        BoxSelectKind::Box => vec![apply(UvAction::SelectBox { low, high, mode: Some(operation) })],
+        BoxSelectKind::Box => vec![apply(UvAction::SelectBox { low, high, mode: Some(operation), pinned: None })],
     }
 }
 

@@ -50,10 +50,10 @@ pub fn clip_header_action(operation: ClipHeaderOperation) -> Action {
 pub fn clip_widget_action(press: &MediaWidgetPress) -> Option<Action> {
     let action = match press {
         MediaWidgetPress::GraphKnot { frame, height } => {
-            ClipAction::GraphSelect { location: Some([*frame, *height]), extend: None, clip: None }
+            ClipAction::GraphSelect { location: Some([*frame, *height]), region_size: None, extend: None, clip: None }
         }
         MediaWidgetPress::ClipChannel { index } => {
-            ClipAction::DopesheetSelectChannel { channel: Some(*index), extend: None, clip: None }
+            ClipAction::DopesheetSelectChannel { channel: Some(*index), location: None, extend: None, clip: None }
         }
         _ => return None,
     };

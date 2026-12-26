@@ -18,30 +18,18 @@ use melyth_actions::data::file_actions::image_open_settings::ImageOpenSettings;
 use melyth_actions::grease_pencil_modifier_action::GreasePencilModifierAction;
 use melyth_actions::interface::interface_actions::InterfaceAction;
 use melyth_actions::interface::preset_actions::PresetAction;
-use melyth_actions::object::object_add_actions::image_plane_settings::{ImagePlaneMaterial, ImagePlanePlacement};
+use melyth_actions::object::object_add_actions::image_plane_settings::{
+    ImagePlaneFiles, ImagePlaneMaterial, ImagePlanePlacement,
+};
 use melyth_actions::object::object_add_actions::object_add_action::ObjectAddAction;
 use melyth_actions::operator_ids::Action;
 use melyth_actions::sound_action::SoundAction;
 use melyth_actions_core::uv::uv_action::UvAction;
 use melyth_engine_session::engine_session_error::EngineSessionError;
-use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_interface::region::strip_tab_reading::scene_frames_per_second;
 use melyth_interface::view_state::media_file_operation::MediaFileOperation;
 
 use crate::ffi_host::melyth_engine::MelythEngine;
 use crate::ffi_screen::file_select_actions::library_parts;
-
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub struct StripPlace {
-    pub frame_start: Option<i32>,
-    pub keeps_selection: bool,
-}
-
-impl StripPlace {
-    fn replaces_selection(self) -> Option<bool> {
-        self.keeps_selection.then_some(false)
-    }
-}
 
 fn image_open_action(paths: &[String], relative_path: bool) -> Option<Action> {
     if paths.is_empty() {
@@ -54,37 +42,48 @@ fn image_open_action(paths: &[String], relative_path: bool) -> Option<Action> {
     }))
 }
 
-fn movie_strip_action(filepath: String, place: StripPlace) -> Action {
+fn movie_strip_action(filepath: String, paths: &[String], relative_path: bool) -> Action {
+    let (directory, _, files) = library_parts(paths);
+
     Action::Sequencer(SequencerAction::MovieStripAdd {
         filepath,
+        directory,
+        files: Some(files),
+        relative_path: Some(relative_path),
         sound: None,
         use_framerate: None,
         adjust_playback_rate: None,
         fit_method: None,
-        frame_start: place.frame_start,
+        set_view_transform: None,
+        frame_start: None,
         channel: None,
-        replace_sel: place.replaces_selection(),
+        replace_sel: None,
         overlap: None,
         overlap_shuffle_override: None,
         skip_locked_or_muted_channels: None,
     })
 }
 
-fn sound_strip_action(filepath: String, place: StripPlace) -> Action {
+fn sound_strip_action(filepath: String, paths: &[String], relative_path: bool) -> Action {
+    let (directory, _, files) = library_parts(paths);
+
     Action::Sequencer(SequencerAction::SoundStripAdd {
         filepath,
+        directory,
+        files: Some(files),
+        relative_path: Some(relative_path),
         mono: None,
         cache: None,
-        frame_start: place.frame_start,
+        frame_start: None,
         channel: None,
-        replace_sel: place.replaces_selection(),
+        replace_sel: None,
         overlap: None,
         overlap_shuffle_override: None,
         skip_locked_or_muted_channels: None,
     })
 }
 
-fn image_strip_action(paths: &[String]) -> Option<Action> {
+fn image_strip_action(paths: &[String], relative_path: bool) -> Option<Action> {
     let (directory, _, files) = library_parts(paths);
 
     Some(Action::Sequencer(SequencerAction::ImageStripAdd {
@@ -93,7 +92,9 @@ fn image_strip_action(paths: &[String]) -> Option<Action> {
         length: None,
         fit_method: None,
         use_placeholders: None,
-        source_size: None,
+        image_import_type: None,
+        set_view_transform: None,
+        relative_path: Some(relative_path),
         frame_start: None,
         channel: None,
         replace_sel: None,
@@ -139,7 +140,7 @@ fn sound_action(operation: &MediaFileOperation, filepath: String) -> Option<Acti
     Some(Action::Sound(sound_action))
 }
 
-fn object_action(operation: &MediaFileOperation, paths: &[String]) -> Option<Action> {
+fn object_action(operation: &MediaFileOperation, paths: &[String], relative_path: bool) -> Option<Action> {
     let listed = paths.to_vec();
 
     match operation {
@@ -155,6 +156,7 @@ fn object_action(operation: &MediaFileOperation, paths: &[String]) -> Option<Act
         })),
         MediaFileOperation::ImportImagePlanes => Some(Action::ObjectAdd(ObjectAddAction::ImportImagesAsMeshPlanes {
             paths: listed,
+            files: ImagePlaneFiles { relative: relative_path, ..ImagePlaneFiles::default() },
             placement: ImagePlanePlacement::default(),
             material: ImagePlaneMaterial::default(),
             location_metres: None,
@@ -252,14 +254,15 @@ pub fn media_file_action(operation: &MediaFileOperation, paths: &[String], relat
             files: Some(files),
             relative_path: Some(relative_path),
         })),
-        MediaFileOperation::AddMovieStrip => Some(movie_strip_action(first, StripPlace::default())),
-        MediaFileOperation::AddSoundStrip => Some(sound_strip_action(first, StripPlace::default())),
-        MediaFileOperation::AddImageStrip => image_strip_action(paths),
+        MediaFileOperation::AddMovieStrip => Some(movie_strip_action(first, paths, relative_path)),
+        MediaFileOperation::AddSoundStrip => Some(sound_strip_action(first, paths, relative_path)),
+        MediaFileOperation::AddImageStrip => image_strip_action(paths, relative_path),
         MediaFileOperation::ChangeStripPath => Some(Action::Sequencer(SequencerAction::ChangePath {
             filepath: Some(first),
             directory,
             files: Some(files),
             use_placeholders: None,
+            relative_path: Some(relative_path),
         })),
         MediaFileOperation::OpenFont => {
             Some(Action::Curve(CurveAction::OpenFont { path: first, slot: regular_font_slot() }))
@@ -293,6 +296,8 @@ pub fn media_file_action(operation: &MediaFileOperation, paths: &[String], relat
                 filepath: first,
                 scale: None,
                 use_scene_unit: false,
+                resolution: None,
+                recenter_bounds: None,
             }))
         }
         MediaFileOperation::OpenSound
@@ -300,7 +305,7 @@ pub fn media_file_action(operation: &MediaFileOperation, paths: &[String], relat
         | MediaFileOperation::MixdownSound
         | MediaFileOperation::SoundToSamples => sound_action(operation, first),
         MediaFileOperation::AddEmptyImage { .. } | MediaFileOperation::ImportImagePlanes => {
-            object_action(operation, paths)
+            object_action(operation, paths, relative_path)
         }
         MediaFileOperation::InstallTheme
         | MediaFileOperation::InstallAddon
@@ -318,23 +323,6 @@ pub fn media_file_action(operation: &MediaFileOperation, paths: &[String], relat
     }
 }
 
-fn placed_strip_action(operation: &MediaFileOperation, filepath: &str, place: StripPlace) -> Option<Action> {
-    match operation {
-        MediaFileOperation::AddMovieStrip => Some(movie_strip_action(filepath.to_owned(), place)),
-        MediaFileOperation::AddSoundStrip => Some(sound_strip_action(filepath.to_owned(), place)),
-        _ => None,
-    }
-}
-
-fn place_after_active_strip(melyth: &MelythEngine) -> StripPlace {
-    let snapshot = melyth.engine.published_snapshot();
-    let frames_per_second = scene_frames_per_second(&*snapshot);
-    let active = snapshot.sequence_editor().and_then(|editor| editor.strip(editor.active_strip?));
-    let frame_start = active.map(|strip| strip.right_handle(frames_per_second));
-
-    StripPlace { frame_start, keeps_selection: true }
-}
-
 fn applied_creations(melyth: &mut MelythEngine, action: Action) -> Result<Vec<u64>, EngineSessionError> {
     let created = melyth.engine.apply_action(action)?.created().to_vec();
 
@@ -350,17 +338,8 @@ pub fn applied_media_files(
     relative_path: bool,
 ) -> Result<Vec<u64>, EngineSessionError> {
     let mut created = Vec::new();
-    let mut place = StripPlace::default();
 
     match operation {
-        MediaFileOperation::AddMovieStrip | MediaFileOperation::AddSoundStrip => {
-            for filepath in paths {
-                if let Some(action) = placed_strip_action(operation, filepath, place) {
-                    created.extend(applied_creations(melyth, action)?);
-                    place = place_after_active_strip(melyth);
-                }
-            }
-        }
         MediaFileOperation::InstallExtension => {
             for chosen in paths.chunks(1) {
                 if let Some(action) = media_file_action(operation, chosen, relative_path) {

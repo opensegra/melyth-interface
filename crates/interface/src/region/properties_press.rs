@@ -1,3 +1,4 @@
+use crate::region::constraint_cards::constraint_card_request;
 use crate::region::line_style_content::freestyle_action;
 use crate::region::path_key_quoting::quoted;
 use melyth_action_values::animation_core_values::keying_targets::KeyTarget;
@@ -120,6 +121,7 @@ fn press_action_of(
         PressedOperation::Cache(site) => physics_cache_request(editor.content(), site),
         PressedOperation::Operator { operator, choice } => physics_tab_operator_request(*operator, choice)
             .or_else(|| custom_property_operator_request(*operator, choice))
+            .or_else(|| constraint_card_request(engine, editor.content(), (*operator, choice)))
             .or_else(|| repeated_row_request(engine, *operator, choice)),
         _ => None,
     }
