@@ -7,6 +7,7 @@ use melyth_action_values::document::system_preferences::SystemPreferences;
 use melyth_action_values::rigging::preferences::animation::AnimationPreferences;
 use melyth_action_values::rigging::preferences::editing::EditingPreferences;
 use melyth_action_values::rigging::preferences::viewport::ViewportPreferences;
+use melyth_action_values::rigging::studio_light_library::StudioLightSettings;
 use melyth_action_values::text_buffer::text_editor_space::TextEditorSpace;
 use melyth_actions::actions_text::text_action::TextAction;
 use melyth_actions::actions_text::text_editor_settings::TextEditorSettingsChange;
@@ -30,9 +31,11 @@ pub enum PreferenceGroup {
     Save,
     Undo,
     Text,
+    SolidLights,
 }
 
 const AUTO_CLOSE_PATH: &str = "PreferencesEdit.use_text_edit_auto_close";
+const LIGHT_EDITING_PATH: &str = "PreferencesSystem.use_studio_light_edit";
 const KEY_CHANNELS_PATH: &str = "PreferencesEdit.key_insert_channels";
 const CHANNEL_SEPARATOR: char = '|';
 
@@ -133,8 +136,32 @@ static UNDO: [EngineField; 3] = [
 
 static TEXT: [EngineField; 1] = [(AUTO_CLOSE_PATH, "auto_close")];
 
+static SOLID_LIGHTS: [EngineField; 21] = [
+    ("PreferencesSystem.light_ambient", "ambient"),
+    ("Preferences.system.solid_lights[0].use", "lamps.0.used"),
+    ("Preferences.system.solid_lights[0].smooth", "lamps.0.smooth"),
+    ("Preferences.system.solid_lights[0].diffuse_color", "lamps.0.diffuse"),
+    ("Preferences.system.solid_lights[0].specular_color", "lamps.0.specular"),
+    ("Preferences.system.solid_lights[0].direction", "lamps.0.direction"),
+    ("Preferences.system.solid_lights[1].use", "lamps.1.used"),
+    ("Preferences.system.solid_lights[1].smooth", "lamps.1.smooth"),
+    ("Preferences.system.solid_lights[1].diffuse_color", "lamps.1.diffuse"),
+    ("Preferences.system.solid_lights[1].specular_color", "lamps.1.specular"),
+    ("Preferences.system.solid_lights[1].direction", "lamps.1.direction"),
+    ("Preferences.system.solid_lights[2].use", "lamps.2.used"),
+    ("Preferences.system.solid_lights[2].smooth", "lamps.2.smooth"),
+    ("Preferences.system.solid_lights[2].diffuse_color", "lamps.2.diffuse"),
+    ("Preferences.system.solid_lights[2].specular_color", "lamps.2.specular"),
+    ("Preferences.system.solid_lights[2].direction", "lamps.2.direction"),
+    ("Preferences.system.solid_lights[3].use", "lamps.3.used"),
+    ("Preferences.system.solid_lights[3].smooth", "lamps.3.smooth"),
+    ("Preferences.system.solid_lights[3].diffuse_color", "lamps.3.diffuse"),
+    ("Preferences.system.solid_lights[3].specular_color", "lamps.3.specular"),
+    ("Preferences.system.solid_lights[3].direction", "lamps.3.direction"),
+];
+
 impl PreferenceGroup {
-    pub const ALL: [PreferenceGroup; 8] = [
+    pub const ALL: [PreferenceGroup; 9] = [
         PreferenceGroup::Editing,
         PreferenceGroup::Animation,
         PreferenceGroup::Viewport,
@@ -143,6 +170,7 @@ impl PreferenceGroup {
         PreferenceGroup::Save,
         PreferenceGroup::Undo,
         PreferenceGroup::Text,
+        PreferenceGroup::SolidLights,
     ];
 
     fn fields(self) -> &'static [EngineField] {
@@ -155,13 +183,16 @@ impl PreferenceGroup {
             PreferenceGroup::Save => &SAVE,
             PreferenceGroup::Undo => &UNDO,
             PreferenceGroup::Text => &TEXT,
+            PreferenceGroup::SolidLights => &SOLID_LIGHTS,
         }
     }
 
     fn holds(self, rooted: &str) -> bool {
         let keys_channels = self == PreferenceGroup::Animation && rooted_preference_path(KEY_CHANNELS_PATH) == rooted;
 
-        keys_channels || self.fields().iter().any(|(path, _)| rooted_preference_path(path) == rooted)
+        let edits_lights = self == PreferenceGroup::SolidLights && rooted_preference_path(LIGHT_EDITING_PATH) == rooted;
+
+        keys_channels || edits_lights || self.fields().iter().any(|(path, _)| rooted_preference_path(path) == rooted)
     }
 
     pub fn changed_by<'path>(paths: impl IntoIterator<Item = &'path str>) -> Vec<PreferenceGroup> {
@@ -203,12 +234,22 @@ impl PreferenceGroup {
                     ..TextEditorSettingsChange::default()
                 },
             }),
+            PreferenceGroup::SolidLights => Action::Interface(InterfaceAction::SetSolidLights {
+                light: self.overlaid_on(StudioLightSettings::PREFERENCES_DEFAULT, values),
+                editing: values.get(&rooted_preference_path(LIGHT_EDITING_PATH)) == Some(&ShownValue::Flag(true)),
+            }),
         }
     }
 
     fn overlaid<Preferences: FieldReflect + Default>(self, values: &HashMap<String, ShownValue>) -> Preferences {
-        let mut preferences = Preferences::default();
+        self.overlaid_on(Preferences::default(), values)
+    }
 
+    fn overlaid_on<Preferences: FieldReflect>(
+        self,
+        mut preferences: Preferences,
+        values: &HashMap<String, ShownValue>,
+    ) -> Preferences {
         for (path, field) in self.fields() {
             if let Some(held) = values.get(&rooted_preference_path(path)) {
                 adopt_field(&mut preferences, field, held);
@@ -219,8 +260,10 @@ impl PreferenceGroup {
     }
 
     fn standard_values<Preferences: FieldReflect + Default>(self, values: &mut HashMap<String, ShownValue>) {
-        let preferences = Preferences::default();
+        self.insert_fields(&Preferences::default(), values);
+    }
 
+    fn insert_fields(self, preferences: &impl FieldReflect, values: &mut HashMap<String, ShownValue>) {
         for (path, field) in self.fields() {
             if let Some(standard) = preferences.field(field) {
                 values.insert(rooted_preference_path(path), preference_shown(standard));
@@ -277,6 +320,14 @@ fn preference_shown(standard: ShownValue) -> ShownValue {
     ShownValue::Text(renamed.unwrap_or_else(|| word.to_uppercase()))
 }
 
+pub fn solid_light_values(light: &StudioLightSettings) -> HashMap<String, ShownValue> {
+    let mut values = HashMap::new();
+
+    PreferenceGroup::SolidLights.insert_fields(light, &mut values);
+
+    values
+}
+
 pub fn engine_standard_preferences() -> HashMap<String, ShownValue> {
     let mut values = HashMap::new();
 
@@ -288,6 +339,8 @@ pub fn engine_standard_preferences() -> HashMap<String, ShownValue> {
     PreferenceGroup::Save.standard_values::<SavePreferences>(&mut values);
     PreferenceGroup::Undo.standard_values::<UndoLimits>(&mut values);
     values.insert(rooted_preference_path(AUTO_CLOSE_PATH), ShownValue::Flag(TextEditorSpace::default().auto_close));
+    values.extend(solid_light_values(&StudioLightSettings::PREFERENCES_DEFAULT));
+    values.insert(rooted_preference_path(LIGHT_EDITING_PATH), ShownValue::Flag(false));
 
     values
 }

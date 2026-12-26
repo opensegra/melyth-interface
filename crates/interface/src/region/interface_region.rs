@@ -199,6 +199,7 @@ impl InterfaceRegion {
             || self.content.decorators != content.decorators
             || self.content.custom_properties != content.custom_properties
             || self.content.keymap != content.keymap
+            || self.content.studio_lights != content.studio_lights
             || self.content.exporter_panels != content.exporter_panels
             || self.content.physics != content.physics
             || self.content.physics_buttons != content.physics_buttons;

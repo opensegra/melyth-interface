@@ -9,6 +9,7 @@ use crate::panels::palette_rows::palette_template_rows;
 use crate::panels::panel_row::PanelRow;
 use crate::panels::physics_add_grid::{physics_add_grid, rigid_body_world_button};
 use crate::panels::properties_content::PropertiesContent;
+use crate::panels::studio_light_rows::studio_light_rows;
 use crate::panels::template_texts::{TemplateText, template_pairs, template_text};
 use melyth_interface_draw::layout_tree::RampStop;
 
@@ -102,6 +103,7 @@ pub fn template_widget_nodes(site: &TemplateSite<'_>, content: &PropertiesConten
         PanelTemplate::KeymapLines => Some(keymap_line_rows(content.keymap.as_ref())),
         PanelTemplate::KeymapPresets => Some(keymap_preset_rows(content.keymap.as_ref())),
         PanelTemplate::KeymapSettings => Some(keymap_setting_rows(content.keymap.as_ref())),
+        PanelTemplate::StudioLights => Some(studio_light_rows(site.panel_id, &content.studio_lights)),
         PanelTemplate::IdPreview => Some(brush_texture_rows(site.panel_id, content)),
         PanelTemplate::PhysicsButtons => physics_add_grid(content),
         PanelTemplate::RigidBodyWorld => rigid_body_world_button(content),

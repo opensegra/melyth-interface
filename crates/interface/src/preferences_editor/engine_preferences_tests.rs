@@ -77,3 +77,22 @@ fn viewport_debug_and_developer_extras_are_sent_with_the_viewport_preferences() 
         Action::Interface(InterfaceAction::SetViewportPreferences { preferences })
     );
 }
+
+#[test]
+fn a_changed_lamp_keeps_the_rest_of_the_preferences_light() {
+    let path = "Preferences.system.solid_lights[1].diffuse_color";
+    let values = HashMap::from([
+        (path.to_owned(), ShownValue::Reals(vec![1.0, 0.5, 0.25])),
+        (rooted_preference_path(LIGHT_EDITING_PATH), ShownValue::Flag(true)),
+    ]);
+    let mut light = StudioLightSettings::PREFERENCES_DEFAULT;
+
+    light.lamps[1].diffuse = [1.0, 0.5, 0.25];
+
+    assert_eq!(PreferenceGroup::changed_by([path]), vec![PreferenceGroup::SolidLights]);
+    assert_eq!(
+        PreferenceGroup::SolidLights.action(&values),
+        Action::Interface(InterfaceAction::SetSolidLights { light, editing: true })
+    );
+    assert_eq!(solid_light_values(&light).get(path), values.get(path));
+}

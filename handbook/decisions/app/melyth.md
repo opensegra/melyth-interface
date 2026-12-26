@@ -13236,7 +13236,7 @@ connected yet.
 ## D-22460 · The Keymap page lists the keymap in use, one line per key
 
 **Where:** crates/interface/src/preferences_editor/{keymap_listing,keymap_search,keymap_hierarchy}.rs,
-crates/interface/src/panels/keymap_rows.rs, crates/interface/src/popup/keymap_preset_form.rs,
+crates/interface/src/panels/keymap_rows.rs, crates/interface/src/popup/name_dialog_form.rs,
 crates/interface/src/screen/preferences_area.rs, crates/hosting/src/part_hosts/preferences_host.rs,
 apps/melyth/src/interface_session/keymap_page.rs, apps/melyth/src/user_state.rs
 
@@ -13255,7 +13255,7 @@ keep them; which preset is active is saved with the preferences.
 A changed key publishes no data key, so the session asks the Preferences areas of every window to read again.
 
 **Proved by** the tests of `keymap_hierarchy.rs`, `keymap_search.rs`, `keymap_listing.rs`, `keymap_rows.rs`,
-`keymap_preset_form.rs`, `keymap_page.rs` and `changing_an_added_key_keeps_it_an_added_key` (`shortcut_edit.rs`):
+`name_dialog_form.rs`, `keymap_page.rs` and `changing_an_added_key_keeps_it_an_added_key` (`shortcut_edit.rs`):
 written, not yet run.
 
 ## D-22461 · The 3D cursor is drawn, and a workspace has its own scene pin and mode
@@ -13640,3 +13640,21 @@ collection, strip and marker colors, are not in the theme yet. A swatch inside a
 
 **Proved by** tests in `theme_values.rs`, `interface_operators.rs`, `preferences_part.rs` and
 `crates/interface/tests/interface/interface_widgets/widget_behaviour.rs`: written, not yet run.
+
+## D-22484 · The Lights section manages installed lights and edits the preferences' own light
+
+**Where:** `crates/interface/data/interface/panels/panels_preferences_lights.tsv`, `crates/interface/src/panels/studio_light_rows.rs`, `crates/interface/src/panels/solid_light_paths.rs`, `crates/interface/src/preferences_editor/engine_preferences.rs`, `apps/melyth/src/interface_session/studio_lights.rs`, `apps/melyth/src/interface_session/name_dialog.rs`
+
+2026-12-26: the Preferences editor's Lights section was empty. It lists the installed studio lights, MatCaps and HDRIs with
+their previews, installs and removes them, and has the light editor under Studio Lights.
+
+The editor's four lamps and ambient color are a preference group like the others: they are saved with the preferences and sent
+to the engine as one light when any of them changes. Copy Settings writes an installed light into the editor. Saving asks for a
+name in the dialog that also names a keymap preset, so that dialog is one form with two uses.
+
+The Experimental section stays empty on purpose: a released version has no experimental panels.
+
+Limits: a direction is three numbers, not a sphere to drag. Saving under a name in use replaces that light without asking.
+
+**Proved by** tests in `studio_light_rows.rs`, `solid_light_paths.rs`, `engine_preferences_tests.rs`, `name_dialog_form.rs` and
+`the_lights_section_lists_installed_lights_and_binds_the_light_editor`: written, not yet run.

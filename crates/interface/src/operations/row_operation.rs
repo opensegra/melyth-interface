@@ -90,6 +90,7 @@ pub enum PanelTemplate {
     ShaderEffects,
     ShapeKeyTree,
     StatusInfo,
+    StudioLights,
     TextureUser,
     Track,
     Transform,
@@ -99,7 +100,7 @@ pub enum PanelTemplate {
     Waveform,
 }
 
-const TEMPLATES: [(PanelTemplate, &str); 69] = [
+const TEMPLATES: [(PanelTemplate, &str); 70] = [
     (PanelTemplate::Id, "ID"),
     (PanelTemplate::IdPreview, "ID_preview"),
     (PanelTemplate::AnyId, "any_ID"),
@@ -154,6 +155,7 @@ const TEMPLATES: [(PanelTemplate, &str); 69] = [
     (PanelTemplate::Search, "search"),
     (PanelTemplate::ShaderEffects, "shaderfx"),
     (PanelTemplate::ShapeKeyTree, "shape_key_tree"),
+    (PanelTemplate::StudioLights, "studio_lights"),
     (PanelTemplate::TextureUser, "texture_user"),
     (PanelTemplate::Track, "track"),
     (PanelTemplate::Transform, "transform"),

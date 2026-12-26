@@ -3,6 +3,8 @@ use std::time::{Duration, Instant};
 
 use melyth_action_values::data_keys::key_field::FieldKey;
 use melyth_action_values::operator_connection::OperatorId;
+use melyth_action_values::rigging::studio_light_library::StudioLightKind;
+use melyth_engine_session::studio_light_entry::StudioLightEntry;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface::fields::panel_field::PanelField;
 use melyth_interface::glyph_atlas::GlyphAtlas;
@@ -13,6 +15,7 @@ use melyth_interface::hit_path::region_event::{KeyModifiers, LogicalPointerButto
 use melyth_interface::layout::region_frame::{PlacedRegion, RegionAlignment, RegionType};
 use melyth_interface::panels::panel_row::PanelRow;
 use melyth_interface::panels::recorded_tables::recorded_panels_of_tab;
+use melyth_interface::panels::studio_light_rows::{InstalledLight, light_operation};
 use melyth_interface::preferences_editor::preferences_header::{AUTO_SAVE_PATH, preferences_header_rows};
 use melyth_interface::preferences_editor::preferences_section::{
     ACTIVE_SECTION_PATH, NAVIGATION_TAB, PreferencesSection,
@@ -191,6 +194,39 @@ fn the_themes_section_binds_the_worn_theme() {
 
     for path in ["Theme.active_preset", "Theme.user_interface.wcol_regular.inner", "Theme.outliner.space.back"] {
         assert!(themes.iter().any(|bound| bound == path), "the Themes section binds {path}");
+    }
+}
+
+#[test]
+fn the_lights_section_lists_installed_lights_and_binds_the_light_editor() {
+    let mut atlas = loaded_atlas();
+    let mut area = PreferencesArea::new();
+    let lights = property_paths_of(&panels_of_tab(PreferencesSection::Lights.tab(), &preferences_content()));
+    let entry =
+        StudioLightEntry { name: "key.sl".to_owned(), kind: StudioLightKind::Studio, installed: true, light: None };
+
+    assert!(area.adopt_installed_lights(vec![InstalledLight { entry, picture: 7 }]));
+    assert!(area.shown_installed_lights().is_empty(), "only the Lights section draws them");
+
+    area.adopt_preference_value(
+        ACTIVE_SECTION_PATH,
+        &ShownValue::Choice(PreferencesSection::Lights.identifier().to_owned()),
+    );
+
+    let removal = light_operation(OperatorId::PREFERENCES_STUDIOLIGHT_UNINSTALL, StudioLightKind::Studio, "key.sl");
+    let laid = area.laid_out(area_rect(), &mut atlas);
+
+    assert!(
+        laid.hits.targets.iter().any(|target| target.action == HitAction::RunOperator { operation: removal.clone() })
+    );
+    assert_eq!(area.page_panel_titles(), ["Studio Lights", "MatCaps", "HDRIs"]);
+
+    for path in [
+        "Preferences.system.solid_lights[3].direction",
+        "Preferences.system.light_ambient",
+        "Preferences.system.use_studio_light_edit",
+    ] {
+        assert!(lights.iter().any(|bound| bound == path), "the Lights section binds {path}: {lights:?}");
     }
 }
 
