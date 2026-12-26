@@ -1,5 +1,8 @@
 use super::*;
+use melyth_action_values::grease_pencil::image::data::ImageId;
+use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_hosting::ffi_screen::file_select_actions::{asked_file_select_of, begun_file_select};
+use melyth_interface::region::property_press::property_action_of;
 use melyth_interface::view_state::file_select_operation::FileSelectReply;
 use melyth_interface::view_state::media_file_operation::MediaFileOperation;
 
@@ -34,6 +37,22 @@ impl InterfaceSession {
         }
     }
 
+    fn gave_opened_block_to_pointer(&mut self, operator: OperatorId, pointer: &str, created: Option<u64>) {
+        let snapshot = self.melyth.engine.published_snapshot();
+        let name = match operator {
+            OperatorId::IMAGE_OPEN => {
+                created.and_then(|image| snapshot.image(ImageId(image))).map(|image| image.name.clone())
+            }
+            OperatorId::CLIP_OPEN => snapshot.editors_movie_clip().map(|clip| clip.name.clone()),
+            _ => None,
+        };
+        let Some(name) = name else { return };
+
+        if let Some(action) = property_action_of(&*snapshot, pointer, &ShownValue::Text(name), None) {
+            self.applied_reported_action(action);
+        }
+    }
+
     pub fn finished_file_select(&mut self) -> bool {
         let Some(reply) = self.panel.as_mut().and_then(|panel| panel.hosts.file_select_reply.take()) else {
             return false;
@@ -65,6 +84,16 @@ impl InterfaceSession {
             && let Some(image) = created.first()
         {
             self.showed_opened_image(*image);
+        }
+
+        if let FileSelectReply::Executed {
+            operation: FileSelectOperation::Media(MediaFileOperation::OpenIntoPointer { operator, pointer }),
+            applied: true,
+            created,
+            ..
+        } = &reply
+        {
+            self.gave_opened_block_to_pointer(*operator, pointer, created.first().copied());
         }
 
         if let FileSelectReply::Executed {

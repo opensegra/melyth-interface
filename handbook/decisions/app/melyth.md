@@ -14068,3 +14068,20 @@ In Weight Paint the object is renamed, not the bone of its armature: the snapsho
 **Where:** `crates/interface/src/screen/node_tool_menu.rs`, `crates/interface/src/screen/colour_space_menu.rs`, `crates/interface/src/screen/tool_rows.rs`, `apps/melyth/src/interface_session/node_tools.rs`
 
 2026-12-26. The header of the 3D view offers a menu of the geometry node groups that are marked as tools and run on the active object's type in its mode. A tool that waits for a click runs at the next click; any other runs at once, with the pointer and the view it was started in. Only the project's own groups are listed, under Non-Assets: tools in asset libraries and their catalogs are not read yet. The engine runs a tool in Edit or Object mode only, so a tool started in a sculpt or paint mode runs as in Object mode. The color space menu held the names recorded with the reference's own configuration. It now lists the spaces the engine publishes and sets the space of the image, the clip or the active strip, whichever editor opened it. The list is flat, not grouped by family, and has no Working Space row. The tool group menu lists the tools of the pressed toolbar group and activates the one chosen.
+
+## D-23310 · One picker serves every data-block pointer, and list panels repeat a box per element
+
+**Where:** `crates/interface/src/region/pointer_pickers.rs`, `crates/interface/src/region/repeated_row_content.rs`, `crates/interface/src/panels/repeated_rows.rs`
+
+2026-12-26: the pickers for object data, a speaker's sound, fonts, particle settings, light linking, line styles, textures and camera
+background images were drawn but did nothing. Each pointer property now lists the names it accepts, so one picker reads the property and
+writes the chosen name back to the same path. New, Open and Unlink work beside it, and Open puts the opened file's block into the pointer.
+Opening and assigning are two undo steps, because the block's name is known only once the file is open.
+
+A camera's background images and a text's boxes are lists. The table holds one box, and the panel repeats it for each element with that
+element's own paths. Add Image adds an empty background without asking for a file. The Particles tab shows the active particle system only,
+and its type, settings and hair rows now have an address.
+
+**Proved by** `a_browsed_name_is_written_to_the_pointers_own_path`, `unlinking_clears_the_pointer_and_a_font_slot_returns_to_its_built_in_font`,
+`new_gives_each_side_of_light_linking_its_collection`, `each_background_image_has_its_own_box`, `a_remove_button_names_its_element`,
+`a_backgrounds_name_row_follows_its_source`, `a_picker_opens_a_file_into_its_pointer`: written, not yet run.

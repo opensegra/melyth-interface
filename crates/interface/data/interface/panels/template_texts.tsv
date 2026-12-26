@@ -76,6 +76,9 @@ DataBlockDuplicateIcon	DUPLICATE
 DataBlockNewIcon	ADD
 DataBlockUnlinkIcon	X
 DataBlockNewLabel	New
+DataBlockOpenIcon	FILEBROWSER
+DataBlockOpenLabel	Open
+DataBlockOpenTooltip	Open {title}
 DataBlockFakeUserTooltip	Fake User: save this data-block even if it has no users
 DataBlockBrowseTooltip	Browse {title} to be linked
 DataBlockNewTooltip	New {title}

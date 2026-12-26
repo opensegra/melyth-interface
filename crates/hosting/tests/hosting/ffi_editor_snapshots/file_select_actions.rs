@@ -3,6 +3,7 @@ use std::path::{Path, PathBuf};
 use melyth_actions::actions_library::library_action::LibraryAction;
 use melyth_actions::actions_sequencer::sequencer_action::SequencerAction;
 use melyth_actions::data::FileAction;
+use melyth_actions::data::file_actions::image_open_settings::ImageOpenSettings;
 use melyth_actions::operator_ids::Action;
 use melyth_hosting::ffi_screen::file_select_actions::{file_select_action, library_place};
 use melyth_hosting::ffi_screen::media_file_actions::media_file_action;
@@ -125,17 +126,17 @@ fn relocating_a_library_starts_in_its_folder_and_names_the_library() {
 }
 
 #[test]
-fn an_opened_image_is_one_action_and_several_images_are_one_action_too() {
-    assert_eq!(
-        media_file_action(&MediaFileOperation::OpenImages, &paths(&["/work/a.png"]), true),
-        Some(Action::File(FileAction::OpenImage { path: "/work/a.png".to_owned() }))
-    );
-    assert_eq!(
-        media_file_action(&MediaFileOperation::OpenImages, &paths(&["/work/a.png", "/work/b.png"]), true),
-        Some(Action::File(FileAction::OpenImages {
-            paths: vec![PathBuf::from("/work/a.png"), PathBuf::from("/work/b.png")]
-        }))
-    );
+fn every_chosen_image_opens_in_one_action() {
+    for chosen in [&["/work/a.png"][..], &["/work/a.png", "/work/b.png"][..]] {
+        assert_eq!(
+            media_file_action(&MediaFileOperation::OpenImages, &paths(chosen), true),
+            Some(Action::File(FileAction::OpenImage {
+                paths: chosen.iter().map(PathBuf::from).collect(),
+                settings: ImageOpenSettings::default(),
+            }))
+        );
+    }
+
     assert_eq!(media_file_action(&MediaFileOperation::OpenImages, &[], true), None);
 }
 

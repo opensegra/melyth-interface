@@ -41,7 +41,7 @@ struct PhysicsHolders {
     collision: bool,
     rigid_body: bool,
     rigid_body_constraint: bool,
-    particle_systems: usize,
+    active_particle_system: Option<usize>,
     kind: PhysicsHolderKind,
 }
 
@@ -58,7 +58,7 @@ pub fn add_physics_content(facts: &PhysicsFacts, content: &mut PropertiesContent
     }
 
     let holders = facts.part.as_ref().map(physics_holders_of);
-    let has_particle_system = holders.as_ref().is_some_and(|found| found.particle_systems > 0);
+    let has_particle_system = holders.as_ref().is_some_and(|found| found.active_particle_system.is_some());
 
     content.local_values.extend([
         (PARTICLE_SYSTEM_READ.to_owned(), ShownValue::Flag(has_particle_system)),
@@ -69,6 +69,18 @@ pub fn add_physics_content(facts: &PhysicsFacts, content: &mut PropertiesContent
 
     content.physics.extend(physics_cards_of(&holders));
     content.physics_buttons = enable_buttons_of(&holders);
+}
+
+pub fn particle_owner_roots(facts: &PartPhysicsFacts) -> Vec<(&'static str, String)> {
+    let holders = physics_holders_of(facts);
+    let system =
+        holders.active_particle_system.map(|index| format!("{}.physics.particle_systems[{index}]", holders.object));
+
+    system
+        .map(|system| {
+            vec![("particles:ParticleSettings", format!("{system}.settings")), ("particles:ParticleSystem", system)]
+        })
+        .unwrap_or_default()
 }
 
 fn physics_holders_of(found: &PartPhysicsFacts) -> PhysicsHolders {
@@ -94,7 +106,8 @@ fn physics_holders_of(found: &PartPhysicsFacts) -> PhysicsHolders {
         modifiers,
         rigid_body: found.has_rigid_body,
         rigid_body_constraint: found.has_rigid_body_constraint,
-        particle_systems: found.particle_systems.rows.len(),
+        active_particle_system: Some(found.particle_systems.active)
+            .filter(|active| *active < found.particle_systems.rows.len()),
         kind: found.holder_kind,
     }
 }
@@ -159,7 +172,7 @@ fn physics_cards_of(holders: &PhysicsHolders) -> Vec<PhysicsCard> {
         card(kind, struct_name, path.clone(), PHYSICS_TAB, cache_slot);
     }
 
-    for index in 0..holders.particle_systems {
+    if let Some(index) = holders.active_particle_system {
         card(
             "PARTICLES",
             "ParticleSystem",

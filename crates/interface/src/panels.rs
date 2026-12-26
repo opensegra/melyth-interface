@@ -54,6 +54,7 @@ pub mod properties_content;
 pub mod property_definitions;
 pub mod recorded_tables;
 mod render_state_conditions;
+pub mod repeated_rows;
 pub mod row_availability;
 pub mod row_look;
 pub mod scope_shape;

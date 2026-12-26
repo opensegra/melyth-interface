@@ -85,7 +85,7 @@ impl InterfaceSession {
         self.applied_reported_action(Action::Sequencer(action))
     }
 
-    fn applied_reported_action(&mut self, action: Action) -> bool {
+    pub(super) fn applied_reported_action(&mut self, action: Action) -> bool {
         let applied = self.melyth.engine.start_or_apply_action(action);
 
         if let Err(error) = &applied {

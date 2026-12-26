@@ -1,19 +1,24 @@
 object	OBJECT_DATA	Object	wired	0	absent	absent
-data	{KIND}_DATA	Data	arriving	1	absent	absent
+data	{KIND}_DATA	Data	wired	1	absent	absent
 material	MATERIAL	Material	wired	1	wired	wired
 world	WORLD	World	wired	1	wired	wired
 scene	SCENE_DATA	Scene	wired	0	wired	wired
 view_layer	RENDERLAYERS	View Layer	wired	0	wired	wired
-linestyle	LINE_DATA	Line Style	arriving	1	wired	arriving
-linestyle_texture	TEXTURE	Texture	arriving	1	wired	arriving
+linestyle	LINE_DATA	Line Style	wired	1	wired	wired
+linestyle_texture	TEXTURE	Texture	wired	1	wired	wired
 annotation	OUTLINER_DATA_GREASEPENCIL	Annotation	wired	0	wired	wired
 action	ACTION	Action	wired	1	wired	wired
 action_slot	ACTION_SLOT	Slot	wired	0	wired	wired
-texture	TEXTURE	Texture	arriving	1	arriving	arriving
+texture	TEXTURE	Texture	wired	1	wired	wired
 palette	COLOR	Palette	wired	0	wired	wired
 brush_texture	TEXTURE	Texture	wired	0	wired	wired
 brush_mask_texture	TEXTURE	Texture	wired	0	wired	wired
 paint_curve	CURVE_BEZCURVE	Paint Curve	wired	0	wired	wired
-light_linking	OUTLINER_COLLECTION	Collection	arriving	0	arriving	arriving
+light_linking	OUTLINER_COLLECTION	Collection	wired	0	wired	wired
+image	IMAGE_DATA	Image	wired	1	absent	wired	image.open
+movieclip	TRACKER	Movie Clip	wired	1	absent	wired	clip.open
+font	FONT_DATA	Font	wired	1	absent	wired	font.open
+sound	SOUND	Sound	wired	1	absent	wired	sound.open_mono
+particle	PARTICLE_DATA	Particle Settings	wired	1	wired	absent
 plane_track_image	IMAGE_DATA	Image	wired	0	arriving	wired
 *	OUTLINER_COLLECTION	Collection	arriving	0	absent	absent

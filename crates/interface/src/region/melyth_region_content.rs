@@ -16,7 +16,7 @@ pub const WORLD_FAMILY: &str = "world";
 
 const ARMATURE_EDIT_TOOL_TABLE: &str = "tool.armature_edit";
 
-pub const OBJECT_DATA_OWNERS: [&str; 20] = [
+pub const OBJECT_DATA_OWNERS: [&str; 21] = [
     "Mesh",
     "Camera",
     "Light",
@@ -37,6 +37,7 @@ pub const OBJECT_DATA_OWNERS: [&str; 20] = [
     "LightProbePlane",
     "LightProbeVolume",
     "PointCloud",
+    "Speaker",
 ];
 
 pub const TEXTURE_OWNERS: [&str; 11] = [
@@ -222,6 +223,7 @@ pub fn add_part_content(part: &ObjectFacts, content: &mut PropertiesContent, own
         ("AddonPreferences", GLTF_ADD_ON_ROOT.to_owned()),
         ("ObjectDisplay", format!("{object}.display")),
         ("ObjectLineArt", format!("{object}.lineart")),
+        ("ObjectLightLinking", format!("{object}.light_linking")),
         ("CyclesObjectSettings", format!("{object}.cycles")),
         ("Pose", format!("{object}.pose")),
         ("Itasc", format!("{object}.pose.ik_param")),
@@ -249,17 +251,6 @@ pub fn add_part_content(part: &ObjectFacts, content: &mut PropertiesContent, own
     }
     if part.kind.grease_pencil().is_some() {
         add_grease_pencil_content(&object_data, content, owner_roots);
-    }
-
-    for (pointer, linked) in [
-        ("light_linking.receiver_collection", &part.receiver_collection),
-        ("light_linking.blocker_collection", &part.blocker_collection),
-    ] {
-        if let Some(collection) = linked {
-            content
-                .data_block_names
-                .push((pointer.to_owned(), format!("collections[\"{}\"].name", quoted(collection))));
-        }
     }
 
     if let Some(collection) = &part.collection {

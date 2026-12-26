@@ -8,6 +8,9 @@ const MIXDOWN_EXTENSIONS: &[&str] = &["flac", "wav", "mp3", "ogg", "aac", "ac3",
 const LAYOUT_EXTENSIONS: &[&str] = &["png", "svg", "eps"];
 const SYSTEM_REPORT_NAME: &str = "system-info.txt";
 const KEYMAP_FILE_NAME: &str = "keymap.json";
+const ELEMENT_MARK: char = '[';
+const POINTER_OPENERS: [OperatorId; 4] =
+    [OperatorId::IMAGE_OPEN, OperatorId::CLIP_OPEN, OperatorId::SOUND_OPEN_MONO, OperatorId::FONT_OPEN];
 const BACKGROUND_CHOICE: &str = "background";
 const MATCAP_CHOICE: &str = "matcap";
 const WORLD_CHOICE: &str = "world";
@@ -28,7 +31,7 @@ pub enum MediaFileOperation {
     AddSoundStrip,
     ChangeStripPath,
     ExportSubtitles,
-    AddCameraBackground,
+    OpenIntoPointer { operator: OperatorId, pointer: String },
     AddEmptyImage { background: bool },
     ImportImagePlanes,
     ImportVolume,
@@ -82,6 +85,11 @@ impl MediaFileOperation {
             _ => {}
         }
 
+        let pointer = choice.text();
+
+        if POINTER_OPENERS.contains(&operator) && pointer.contains(ELEMENT_MARK) {
+            return Some(MediaFileOperation::OpenIntoPointer { operator, pointer });
+        }
         if choice.free_text().is_some() {
             return None;
         }
@@ -98,7 +106,6 @@ impl MediaFileOperation {
             OperatorId::SEQUENCER_IMAGE_STRIP_ADD => Some(MediaFileOperation::AddImageStrip),
             OperatorId::SEQUENCER_SOUND_STRIP_ADD => Some(MediaFileOperation::AddSoundStrip),
             OperatorId::SEQUENCER_EXPORT_SUBTITLES => Some(MediaFileOperation::ExportSubtitles),
-            OperatorId::VIEW3D_CAMERA_BACKGROUND_IMAGE_ADD => Some(MediaFileOperation::AddCameraBackground),
             OperatorId::IMAGE_IMPORT_AS_MESH_PLANES => Some(MediaFileOperation::ImportImagePlanes),
             OperatorId::OBJECT_VOLUME_IMPORT => Some(MediaFileOperation::ImportVolume),
             OperatorId::NODE_NW_SAVE_VIEWER => Some(MediaFileOperation::SaveViewerImage),
@@ -139,7 +146,7 @@ impl MediaFileOperation {
             MediaFileOperation::AddSoundStrip => OperatorId::SEQUENCER_SOUND_STRIP_ADD,
             MediaFileOperation::ChangeStripPath => OperatorId::SEQUENCER_CHANGE_PATH,
             MediaFileOperation::ExportSubtitles => OperatorId::SEQUENCER_EXPORT_SUBTITLES,
-            MediaFileOperation::AddCameraBackground => OperatorId::VIEW3D_CAMERA_BACKGROUND_IMAGE_ADD,
+            MediaFileOperation::OpenIntoPointer { operator, .. } => *operator,
             MediaFileOperation::AddEmptyImage { .. } => OperatorId::OBJECT_EMPTY_IMAGE_ADD,
             MediaFileOperation::ImportImagePlanes => OperatorId::IMAGE_IMPORT_AS_MESH_PLANES,
             MediaFileOperation::ImportVolume => OperatorId::OBJECT_VOLUME_IMPORT,
@@ -195,7 +202,6 @@ impl MediaFileOperation {
                 | MediaFileOperation::AddImageStrip
                 | MediaFileOperation::AddSoundStrip
                 | MediaFileOperation::ChangeStripPath
-                | MediaFileOperation::AddCameraBackground
                 | MediaFileOperation::AddEmptyImage { .. }
                 | MediaFileOperation::ImportImagePlanes
                 | MediaFileOperation::ImportVolume
@@ -205,7 +211,13 @@ impl MediaFileOperation {
     }
 
     pub fn offers_relative_path(&self) -> bool {
-        matches!(self, MediaFileOperation::OpenClip | MediaFileOperation::ImportVolume)
+        matches!(
+            self,
+            MediaFileOperation::OpenImages
+                | MediaFileOperation::OpenClip
+                | MediaFileOperation::OpenIntoPointer { operator: OperatorId::IMAGE_OPEN | OperatorId::CLIP_OPEN, .. }
+                | MediaFileOperation::ImportVolume
+        )
     }
 
     pub fn extensions(&self) -> &'static [&'static str] {
@@ -230,10 +242,16 @@ impl MediaFileOperation {
 
     pub fn kinds(&self) -> Vec<FileKind> {
         match self {
+            MediaFileOperation::OpenIntoPointer { operator: OperatorId::SOUND_OPEN_MONO, .. } => {
+                MediaFileOperation::OpenMonoSound.kinds()
+            }
+            MediaFileOperation::OpenIntoPointer { operator: OperatorId::FONT_OPEN, .. } => {
+                MediaFileOperation::OpenFont.kinds()
+            }
+            MediaFileOperation::OpenIntoPointer { .. } => MediaFileOperation::OpenImages.kinds(),
             MediaFileOperation::OpenImages
             | MediaFileOperation::ReplaceImage { .. }
             | MediaFileOperation::OpenClip
-            | MediaFileOperation::AddCameraBackground
             | MediaFileOperation::AddEmptyImage { .. }
             | MediaFileOperation::ImportImagePlanes => vec![FileKind::Image, FileKind::Movie],
             MediaFileOperation::AddImageStrip
@@ -275,6 +293,18 @@ mod tests {
 
     fn operation_of(operator: OperatorId, choice: &str) -> Option<MediaFileOperation> {
         MediaFileOperation::of_operator(operator, &OperatorChoice::parse_choice(choice))
+    }
+
+    #[test]
+    fn a_picker_opens_a_file_into_its_pointer() {
+        assert_eq!(
+            operation_of(OperatorId::FONT_OPEN, "objects[\"Text\"].data.font_bold"),
+            Some(MediaFileOperation::OpenIntoPointer {
+                operator: OperatorId::FONT_OPEN,
+                pointer: "objects[\"Text\"].data.font_bold".to_owned()
+            })
+        );
+        assert_eq!(operation_of(OperatorId::FONT_OPEN, ""), Some(MediaFileOperation::OpenFont));
     }
 
     #[test]
