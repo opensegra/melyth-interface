@@ -81,6 +81,7 @@ pub mod strip_tab_content;
 pub mod strip_tab_reading;
 pub mod stroke_brush_owner;
 pub mod stroke_layer_reading;
+pub mod symmetrize_rows;
 pub mod tab_layout;
 pub mod text_editor_rows;
 pub mod unified_paint_owner;

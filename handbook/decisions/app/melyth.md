@@ -14044,3 +14044,9 @@ Repositories lists the remote ones first, then the user's, then the system's, ea
 The rename panels take their subject from the editor under the pointer: a strip, a node, an animation strip, a bone or an object. They open with the name being edited and close when it is set. A marker is renamed in the action when the editor shows pose markers, otherwise in the scene. Joining nodes opens the same panel, so the new frame can be named.
 
 In Weight Paint the object is renamed, not the bone of its armature: the snapshot does not name the posed armature of a painted mesh.
+
+## D-23306 · Popovers run every operator, and the brush shelf's display settings open as their panel
+
+**Where:** `crates/hosting/src/ffi_screen/melyth_popup_hosted.rs`, `crates/interface/src/named_panels/shelf_display.rs`, `crates/interface/src/popup/shelf_tool_filter.rs`, `crates/interface/src/region/symmetrize_rows.rs`, `apps/melyth/src/interface_session/popups.rs`
+
+2026-12-26. A popover used to drop an operator that its own editor did not know: Symmetrize in the sculpt popover did nothing. Every popover now hands such operators to the session, and the session shows every open popover again when the project or a preference changed, so a popover never shows old values. The display button of a docked brush shelf opens the recorded Display Settings panel with the size, the names, the asset access and the filter by active tool. The Compositor's shelf keeps its menu, because its view is not a brush shelf's. With the filter on, a tool made for one type of brush lists only that type, and the Brush tool leaves out the types that another tool of the mode has; tools without brushes hide nothing. The filter applies to the docked shelf only. The merge distance of Symmetrize, the linear color space of the output, the Hydra export method and the active pixels of the viewport are read and written at their own paths.

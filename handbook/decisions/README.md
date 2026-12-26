@@ -1945,3 +1945,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-23303 | Text styles, UV editing and the scene strip range are drawn from the theme | [app/melyth.md](app/melyth.md) |
 | D-23304 | Stitch shows what it will do, and the last theme colors are drawn | [app/melyth.md](app/melyth.md) |
 | D-23305 | The repository list and the two rename panels open as one kind of popover | [app/melyth.md](app/melyth.md) |
+| D-23306 | Popovers run every operator, and the brush shelf's display settings open as their panel | [app/melyth.md](app/melyth.md) |

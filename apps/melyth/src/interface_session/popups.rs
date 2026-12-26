@@ -150,7 +150,7 @@ impl InterfaceSession {
 
         let mut answered = StackReply::default();
 
-        adopt_hosted_events(
+        let outcome = adopt_hosted_events(
             &mut self.melyth,
             &mut self.entry,
             &mut self.popups,
@@ -159,8 +159,31 @@ impl InterfaceSession {
             &mut answered,
         );
 
+        let asks_nothing = answered.operations.is_empty() && outcome.preferences.is_empty();
+
+        if asks_nothing && outcome.engine_changed && self.hosted.len() == 1 {
+            self.hosted_edits_read = self.melyth.edits_noted;
+        }
+
         for operation in answered.operations {
             self.run_operator(&operation);
+        }
+
+        let sets_preferences = !outcome.preferences.is_empty();
+
+        self.adopted_preference_sets(&outcome.preferences);
+
+        if sets_preferences || self.hosted_edits_read != self.melyth.edits_noted {
+            self.refreshed_hosted_popups();
+        }
+    }
+
+    fn refreshed_hosted_popups(&mut self) {
+        self.hosted_edits_read = self.melyth.edits_noted;
+
+        for (id, popover) in &mut self.hosted {
+            refresh_hosted_popover(&mut self.melyth, &mut self.entry, popover);
+            supply_hosted(&mut self.popups, PopupId(*id), popover, &mut self.atlas);
         }
     }
 

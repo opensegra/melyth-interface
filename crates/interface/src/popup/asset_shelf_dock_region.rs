@@ -4,6 +4,7 @@ use crate::hit_path::hit_list::HitList;
 use crate::hit_path::menu_choice::{ChoiceMenuOperation, MenuChoice};
 use crate::hit_path::pressed_operation::OperationChoice;
 use crate::hit_path::region_event::{CursorShape, LogicalPointerButton, RegionCommand, RegionEvent, RegionReply};
+use crate::named_panels::named_panel::NamedPanel;
 use crate::operations::shelf_pick::ShelfPick;
 use melyth_interface_draw::draw_list::DrawList;
 use melyth_interface_draw::layout_tree::ChoiceOption;
@@ -15,8 +16,10 @@ use crate::popup::asset_shelf_spec::AssetShelfSpec;
 use crate::popup::popup_event::PopupEvent;
 use crate::popup::popup_reply::{ChildPopupRequest, PickedValue};
 use crate::popup::popup_spec::PopupContent;
+use crate::popup::shelf_view::DISPLAY_CONTROL;
 
 pub const DRAG_THRESHOLD_POINTS: f32 = 3.0;
+const BRUSH_SHELVES: &str = "brush_";
 const CHECKED_MARK: &str = "\u{2713} ";
 
 #[derive(Clone, Debug, PartialEq)]
@@ -201,8 +204,20 @@ impl AssetShelfDockRegion {
             }
         }
 
-        if let Some(menu) = answered.opens_child.and_then(menu_command) {
-            reply.commands.push(menu);
+        if let Some(opened) = answered.opens_child.and_then(|child| self.child_command(child)) {
+            reply.commands.push(opened);
         }
+    }
+
+    fn child_command(&self, child: ChildPopupRequest) -> Option<RegionCommand> {
+        let holds_brushes = self.shelf.spec().shelf.as_deref().is_some_and(|shelf| shelf.starts_with(BRUSH_SHELVES));
+
+        if holds_brushes && child.owner_control == DISPLAY_CONTROL {
+            let panel = NamedPanel::ShelfDisplay.panel_id().to_owned();
+
+            return Some(RegionCommand::RunOperator { operation: PressedOperation::Popover { panel } });
+        }
+
+        menu_command(child)
     }
 }
