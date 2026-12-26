@@ -12,7 +12,7 @@ use crate::panels::panel_row::PanelRow;
 use crate::panels::properties_content::{PropertiesContent, StackKind};
 use crate::panels::property_definitions::property_definition;
 use crate::panels::template_texts::{TemplateText, template_text, template_words};
-use crate::panels::template_widgets::ramp_nodes;
+use crate::panels::template_widgets::{curve_node, ramp_nodes};
 
 const CACHE_ROOT_MARK: char = '@';
 const PATH_SEPARATOR: char = '.';
@@ -30,15 +30,7 @@ impl ModifierWidgetSite<'_> {
     }
 
     pub fn curve_node(&self, name: &str) -> Option<PanelRow> {
-        let curve = self.content.curve_of(&self.key(name))?;
-
-        Some(PanelRow::CurveMapping {
-            control_id: curve.control_id.clone(),
-            curves: curve.curves.clone(),
-            active_curve: curve.active_curve,
-            view: curve.view,
-            enabled: true,
-        })
+        self.content.curve_of(&self.key(name)).map(curve_node)
     }
 
     pub fn ramp_node(&self, name: &str) -> Option<PanelRow> {

@@ -8,7 +8,7 @@ use crate::panels::keymap_rows::{keymap_line_rows, keymap_preset_rows, keymap_se
 use crate::panels::palette_rows::palette_template_rows;
 use crate::panels::panel_row::PanelRow;
 use crate::panels::physics_add_grid::{physics_add_grid, rigid_body_world_button};
-use crate::panels::properties_content::PropertiesContent;
+use crate::panels::properties_content::{CurveContent, PropertiesContent};
 use crate::panels::studio_light_rows::studio_light_rows;
 use crate::panels::template_texts::{TemplateText, template_pairs, template_text};
 use melyth_interface_draw::layout_tree::RampStop;
@@ -17,6 +17,8 @@ const PREVIEW_HEIGHT_POINTS: f32 = 200.0;
 const ICON_TEMPLATE_POINTS: f32 = 100.0;
 const BRUSH_CARD_POINTS: f32 = 136.0;
 const TRACK_PREVIEW_POINTS: f32 = 120.0;
+
+pub const BEVEL_PROFILE_CURVE: &str = "bevel_profile";
 
 pub fn texture_user_path() -> &'static str {
     template_text(TemplateText::TextureUserPath)
@@ -68,6 +70,16 @@ pub fn curve_key_of(site: &TemplateSite<'_>) -> Option<&'static str> {
     by_panel.or_else(by_field).map(|(_, curve)| curve)
 }
 
+pub fn curve_node(curve: &CurveContent) -> PanelRow {
+    PanelRow::CurveMapping {
+        control_id: curve.control_id.clone(),
+        curves: curve.curves.clone(),
+        active_curve: curve.active_curve,
+        view: curve.view,
+        enabled: true,
+    }
+}
+
 pub fn template_widget_nodes(site: &TemplateSite<'_>, content: &PropertiesContent) -> Option<Vec<PanelRow>> {
     match site.template {
         PanelTemplate::Preview => {
@@ -93,17 +105,8 @@ pub fn template_widget_nodes(site: &TemplateSite<'_>, content: &PropertiesConten
 
             Some(ramp_nodes(&ramp.control_id, ramp.stops.clone(), ramp.active))
         }
-        PanelTemplate::CurveMapping => {
-            let curve = content.curve_of(curve_key_of(site)?)?;
-
-            Some(vec![PanelRow::CurveMapping {
-                control_id: curve.control_id.clone(),
-                curves: curve.curves.clone(),
-                active_curve: curve.active_curve,
-                view: curve.view,
-                enabled: true,
-            }])
-        }
+        PanelTemplate::CurveMapping => Some(vec![curve_node(content.curve_of(curve_key_of(site)?)?)]),
+        PanelTemplate::Curveprofile => Some(vec![curve_node(content.curve_of(BEVEL_PROFILE_CURVE)?)]),
         PanelTemplate::Metadata => Some(metadata_nodes(&content.picture_metadata)),
         PanelTemplate::Track => {
             let preview = content.picture_of(template_text(TemplateText::TrackPreviewKey));

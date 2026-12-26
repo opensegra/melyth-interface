@@ -76,6 +76,7 @@ pub mod property_field_menu;
 pub mod property_field_menu_spec;
 pub mod property_press;
 pub mod repeated_row_content;
+pub mod scene_curve_content;
 pub mod scene_list_rows;
 pub mod scene_rigid_body_world;
 pub mod selected_curve_rows;
