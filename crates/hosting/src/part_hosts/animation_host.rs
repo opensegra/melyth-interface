@@ -9,6 +9,7 @@ use melyth_interface::screen::snapshot_read::SnapshotRead;
 use crate::ffi_editor_snapshots::melyth_animation_editors_commands::{
     apply_animation_editors_property, apply_animation_editors_typed,
 };
+use crate::ffi_editor_snapshots::melyth_timeline_snapshot::apply_timeline_operation;
 use crate::part_hosts::part_host::{
     AreaCommandRun, AreaRefresh, OperatorPress, PartHost, PropertySet, RefreshEnd, applied_property,
     left_to_app_operator,
@@ -73,6 +74,14 @@ impl PartHost for AnimationPartHost {
         press: &OperatorPress<'_>,
     ) -> Vec<AreaCommand> {
         let Some(region) = area.typed_region::<AnimationEditorsRegion>() else { return Vec::new() };
+
+        if let PressedOperation::Timeline(operation) = press.operation {
+            let applied = apply_timeline_operation(run.melyth, *operation);
+
+            run.outcome.adopt_applied(applied, press.operation, press.area_id);
+
+            return Vec::new();
+        }
 
         let PressedOperation::Animation(command) = press.operation else { return left_to_app_operator(run, press) };
 

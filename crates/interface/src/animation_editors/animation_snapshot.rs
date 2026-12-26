@@ -1,6 +1,7 @@
 use crate::animation_editors::key_extremes::KeyExtreme;
 use crate::panels::header_menu::HeaderMenu;
 use crate::region::frame_clock::FrameClock;
+use crate::timeline::playback_state::PlaybackState;
 use melyth_action_values::animation_core_values::animation_channels::CurveRef;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface_draw::cache_strips::cache_strip::{CacheDisplaySettings, CacheStrip};
@@ -445,6 +446,7 @@ pub struct AnimationEditorsSnapshot {
     pub view_range: Option<FrameRange>,
     pub cache_display: CacheDisplaySettings,
     pub cache_strips: Vec<CacheStrip>,
+    pub playback: PlaybackState,
 }
 
 impl Default for AnimationEditorsSnapshot {
@@ -469,6 +471,7 @@ impl Default for AnimationEditorsSnapshot {
             view_range: None,
             cache_display: CacheDisplaySettings::default(),
             cache_strips: Vec::new(),
+            playback: PlaybackState::default(),
         }
     }
 }

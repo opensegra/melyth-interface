@@ -13,7 +13,9 @@ use crate::animation_editors::sidebar_facts::{
 };
 use crate::region::custom_property_panel::{ACTIVE_ACTION_MEMBER, CustomPropertyPanelShown};
 use melyth_action_values::animation::fcurve_modifier_choices::ModifierEditing;
-use melyth_action_values::animation_core_values::animation_channels::{AnimationEditorMode, ChannelRow};
+use melyth_action_values::animation_core_values::animation_channels::{
+    AnimationChannelKind, AnimationEditorMode, ChannelRow,
+};
 use melyth_action_values::document::id_type::IdType;
 use melyth_action_values::document::property_owner_part_record::PropertyOwner;
 use melyth_action_values::rigging::anim_data::AnimData;
@@ -248,7 +250,12 @@ pub fn fill_curve_facts(
     let name =
         rows.iter().find(|row| row.kind.curve() == Some(&reference)).map_or_else(String::new, |row| row.name.clone());
 
+    let is_owner =
+        |row: &&ChannelRow| matches!(&row.kind, AnimationChannelKind::Owner { owner } if *owner == reference.owner);
+    let owner_name = rows.iter().find(is_owner).map_or_else(String::new, |row| row.name.clone());
+
     facts.active_curve = Some(ActiveCurveFacts {
+        owner_name,
         name: name.clone(),
         path: reference.path.clone(),
         index: reference.index,

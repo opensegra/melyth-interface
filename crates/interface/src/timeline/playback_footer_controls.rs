@@ -1,3 +1,5 @@
+use melyth_interface_draw::point_rect::PointRect;
+
 use crate::hit_path::hit_list::{HitList, WidgetStates};
 use crate::hit_path::pressed_operation::PressedOperation;
 use crate::hit_path::region_event::{RegionCommand, RegionEvent, RegionReply};
@@ -44,6 +46,17 @@ impl FooterControls {
         let hovered = self.behaviour.states().hovered?;
 
         self.hits.targets.iter().find(|target| target.widget == hovered)?.tooltip.as_deref()
+    }
+
+    pub fn takes_press(&self, footer: Option<PointRect>, event: &RegionEvent) -> bool {
+        match event {
+            RegionEvent::PointerPressed { point, .. } => {
+                self.is_editing() || footer.is_some_and(|footer| footer.contains(*point))
+            }
+            RegionEvent::PointerReleased { .. } => self.holds_pointer(),
+            RegionEvent::KeyPressed { .. } | RegionEvent::TextTyped { .. } => self.is_editing(),
+            _ => false,
+        }
     }
 
     pub fn respond(&mut self, event: &RegionEvent) -> (RegionReply, bool) {

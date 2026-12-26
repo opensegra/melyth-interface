@@ -4,6 +4,7 @@ use melyth_interface_draw::layout_tree::ChoiceOption;
 
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct ActiveCurveFacts {
+    pub owner_name: String,
     pub name: String,
     pub path: String,
     pub index: u32,

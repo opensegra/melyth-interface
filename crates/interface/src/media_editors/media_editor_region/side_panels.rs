@@ -52,6 +52,7 @@ impl MediaEditorRegion {
         ShownRegions {
             toolbar: regions.toolbar && has_side_regions,
             sidebar: regions.sidebar && has_side_regions,
+            scrubbing: timing_of(&self.snapshot).is_some_and(|timing| timing.shows_scrubbing_region),
             ..regions
         }
     }

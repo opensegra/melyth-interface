@@ -1,4 +1,5 @@
 use crate::region::frame_clock::FrameClock;
+use crate::timeline::playback_state::PlaybackState;
 use crate::timeline::timeline_snapshot::{DEFAULT_FRAMES_PER_SECOND, FIRST_DEFAULT_FRAME, LAST_DEFAULT_FRAME};
 
 use crate::layout::region_frame::PreviewPlacement;
@@ -54,6 +55,7 @@ pub struct ShownRegions {
     pub footer: bool,
     pub footer_on_top: bool,
     pub header_on_bottom: bool,
+    pub scrubbing: bool,
 }
 
 impl Default for ShownRegions {
@@ -65,6 +67,7 @@ impl Default for ShownRegions {
             footer: false,
             footer_on_top: false,
             header_on_bottom: false,
+            scrubbing: false,
         }
     }
 }
@@ -136,6 +139,7 @@ pub struct FrameTiming {
     pub frame_end: i32,
     pub frames_per_second: f32,
     pub use_preview_range: bool,
+    pub shows_scrubbing_region: bool,
 }
 
 impl Default for FrameTiming {
@@ -149,15 +153,9 @@ impl Default for FrameTiming {
             frame_end: LAST_DEFAULT_FRAME,
             frames_per_second: DEFAULT_FRAMES_PER_SECOND,
             use_preview_range: false,
+            shows_scrubbing_region: false,
         }
     }
-}
-
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub struct PlaybackState {
-    pub playing: bool,
-    pub auto_keying: bool,
-    pub snap_playhead: bool,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]

@@ -11,8 +11,6 @@ pub mod clip_panel_content;
 pub mod clip_stable_picture;
 pub mod clip_track_preview;
 pub mod clip_view_navigation;
-mod footer_controls;
-pub mod footer_layout;
 pub mod media_area_settings;
 pub mod media_colours;
 pub mod media_editor_kind;

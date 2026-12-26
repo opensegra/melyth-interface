@@ -1,20 +1,19 @@
 use melyth_foundation::data_block_store::Store;
-use melyth_interface_draw::draw_list::{DrawItem, PictureId};
-use melyth_interface_draw::point_rect::RegionPoint;
 use melyth_interface::glyph_atlas::GlyphAtlas;
 use melyth_interface::hit_path::region_event::{KeyModifiers, RegionEvent};
 use melyth_interface::layout::region_frame::PreviewPlacement;
 use melyth_interface::layout::region_view::RegionView;
 use melyth_interface::media_editors::clip_canvas_snapshot::{ClipCanvas, ClipEditorView};
 use melyth_interface::media_editors::media_editor_region::MediaEditorRegion;
-use melyth_interface::media_editors::media_editor_snapshot::{
-    FrameTiming, MediaContent, MediaEditorSnapshot, PlaybackState,
-};
+use melyth_interface::media_editors::media_editor_snapshot::{FrameTiming, MediaContent, MediaEditorSnapshot};
 use melyth_interface::media_editors::sequencer_preview_snapshot::{
     GraticuleBlendShown, GraticuleLineShown, PreviewDisplayShown, PreviewFrameBox, PreviewGraticule, PreviewGuides,
     SequencerPreview, SequencerViewShown,
 };
 use melyth_interface::media_editors::sequencer_preview_view::PreviewView;
+use melyth_interface::timeline::playback_state::PlaybackState;
+use melyth_interface_draw::draw_list::{DrawItem, PictureId};
+use melyth_interface_draw::point_rect::RegionPoint;
 
 const SYSTEM_FONT_PATH: &str = "/System/Library/Fonts/SFNS.ttf";
 const REGION_VIEW: RegionView = RegionView { width_points: 1200.0, height_points: 400.0, scroll_y_points: 0.0 };

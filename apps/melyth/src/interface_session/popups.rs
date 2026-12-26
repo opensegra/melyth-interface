@@ -151,6 +151,10 @@ impl InterfaceSession {
         let mut answered = StackReply::default();
 
         adopt_hosted_events(&mut self.melyth, &mut self.popups, &mut self.hosted, &mut self.atlas, &mut answered);
+
+        for operation in answered.operations {
+            self.run_operator(&operation);
+        }
     }
 
     pub fn closed_popups(&mut self) -> usize {

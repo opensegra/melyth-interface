@@ -15,6 +15,8 @@ use melyth_interface::app_windows::app_window_reply::CLOSE_WINDOW_OPERATOR;
 use melyth_interface::hit_path::hit_list::HitAction;
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
 use melyth_interface::hit_path::region_event::{RegionCommand, RegionEvent};
+use melyth_interface::media_editors::media_editor_kind::MediaEditorKind;
+use melyth_interface::media_editors::media_popover_kind::MediaPopover;
 use melyth_interface::operations::node_editor_operator::NodeEditorOperator;
 use melyth_interface::operations::row_operation::AppWindowOperation;
 use melyth_interface::popup::hosted_key::{HostedKey, HostedPopoverOpening};
@@ -22,6 +24,7 @@ use melyth_interface::popup::melyth_brush_shelf::brush_shelf_content;
 use melyth_interface::popup::popup_identity::PopupIdentity;
 use melyth_interface::popup::popup_spec::PopupContent;
 use melyth_interface::popup::popup_spec::PopupSpec;
+use melyth_interface::screen::area_family::AreaFamily;
 use melyth_interface::screen::interface_screen::InterfaceScreen;
 use melyth_interface::screen::melyth_popup_hosted::hosted_popover_spec;
 use melyth_interface::screen::melyth_screen_commands::{
@@ -217,6 +220,16 @@ fn route_command(
                 PopupIdentity::Recorded { id } => Some(id.as_str()),
                 _ => None,
             };
+            let in_sequencer = area.region().family() == AreaFamily::Media(MediaEditorKind::Sequencer);
+
+            if let Some(popover) = recorded.and_then(|panel| MediaPopover::opened_from(panel, in_sequencer)) {
+                let hosted = HostedKey::Media { popover, area_key: editor_area_key(workspace, area_id) };
+
+                opened_popups.push((popup_id, hosted_popover_spec(hosted, *anchor, bounds)));
+
+                return Vec::new();
+            }
+
             let spec = host
                 .popup_spec(&*melyth.engine.published_snapshot(), area, popup, *anchor, bounds)
                 .or_else(|| reference_menu_popup_spec(recorded?, *anchor, bounds, false));

@@ -31,6 +31,7 @@ pub struct MediaGeometry {
     pub channel_column: PointRect,
     pub strip_area: PointRect,
     pub scrub_strip: PointRect,
+    pub scrubbing: Option<PointRect>,
     pub rows: PointRect,
 }
 
@@ -71,6 +72,9 @@ impl MediaGeometry {
 
             (footer, body)
         };
+        let shows_scrubbing = regions.scrubbing && editor == MediaEditor::Sequencer;
+        let scrubbing_height = if shows_scrubbing { SCRUB_HEIGHT_POINTS } else { 0.0 };
+        let (body, scrubbing) = split_off_top(body, (body.height - scrubbing_height).max(0.0));
         let shows_sidebar = regions.sidebar;
         let sidebar_width = if shows_sidebar { SIDEBAR_WIDTH_POINTS.min(0.5 * body.width) } else { 0.0 };
         let (main, sidebar) = split_off_left(body, (body.width - sidebar_width).max(0.0));
@@ -114,6 +118,7 @@ impl MediaGeometry {
             channel_column,
             strip_area,
             scrub_strip,
+            scrubbing: shows_scrubbing.then_some(scrubbing),
             rows,
         }
     }

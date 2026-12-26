@@ -14,6 +14,7 @@ use crate::layout::region_view::RegionView;
 use crate::panel_column_drag::sorted_panels::sort_panels;
 use crate::panel_column_drag::{PanelColumnDrag, PanelDragAnswer};
 use crate::popup::hosted_key::HostedPopoverOpening;
+use crate::timeline::playback_footer::FooterCanvas;
 use crate::tree::kept_region::KeptRegion;
 use crate::tree::section_cuts::SectionCuts;
 use crate::tree::sectioned_part_tree::SectionedPartTree;
@@ -32,6 +33,7 @@ use crate::animation_editors::canvas_gesture::{CIRCLE_RADIUS_POINTS, CanvasGestu
 use crate::animation_editors::channel_list_layout::{ChannelListFrame, lay_out_channel_list};
 use crate::animation_editors::dope_sheet_canvas::lay_out_dope_sheet;
 use crate::animation_editors::editor_colours::{BOX_SELECT_EDGE, BOX_SELECT_FILL, TRANSPARENT, canvas_back};
+use crate::animation_editors::editor_footer::EditorFooter;
 use crate::animation_editors::editor_geometry::EditorGeometry;
 use crate::animation_editors::editor_painter::EditorPainter;
 use crate::animation_editors::graph_canvas::{lay_out_graph, lay_out_local_view_name};
@@ -58,6 +60,7 @@ pub struct AnimationEditorsRegion {
     pub adopted_view_range: Option<FrameRange>,
     pub values: Option<ValueRange>,
     pub header: HeaderStrip,
+    pub(super) footer: EditorFooter,
     kept_header: KeptHeader,
     pub channel_scroll_points: f32,
     pub sidebar_shown: bool,
@@ -94,7 +97,7 @@ impl AnimationEditorsRegion {
     }
 
     pub fn header_trees(&self) -> Vec<&crate::tree::placed_tree::PlacedTree> {
-        vec![self.header.tree()]
+        vec![self.header.tree(), self.footer.controls.strip.tree()]
     }
 
     pub fn part_tree(&self) -> &SectionedPartTree {
@@ -110,6 +113,7 @@ impl AnimationEditorsRegion {
             adopted_view_range: None,
             values: None,
             header: HeaderStrip::default(),
+            footer: EditorFooter::hidden(),
             kept_header: KeptHeader::default(),
             channel_scroll_points: 0.0,
             sidebar_shown: false,
@@ -296,7 +300,7 @@ impl AnimationEditorsRegion {
     }
 
     pub fn hovered_tooltip(&self) -> Option<&str> {
-        let hovered = self.behaviour.states().hovered?;
+        let Some(hovered) = self.behaviour.states().hovered else { return self.footer.controls.hovered_tooltip() };
 
         find_target_with_widget(&self.laid_out.hits, hovered)?.tooltip.as_deref()
     }
@@ -320,7 +324,7 @@ impl AnimationEditorsRegion {
         let display = &self.snapshot.display;
         let markers_shown = display.show_markers && !self.snapshot.markers.is_empty();
 
-        EditorGeometry::of_region(
+        let geometry = EditorGeometry::of_region(
             self.editor,
             self.view.width_points,
             self.view.height_points,
@@ -328,7 +332,12 @@ impl AnimationEditorsRegion {
             self.sidebar_shown,
             markers_shown,
             self.header_side,
-        )
+        );
+
+        match self.footer.side() {
+            Some(side) => geometry.with_footer(self.editor, side, markers_shown),
+            None => geometry,
+        }
     }
 
     pub fn axes(&self, geometry: &EditorGeometry) -> CanvasAxes {
@@ -535,9 +544,16 @@ impl AnimationEditorsRegion {
             cuts.cut(RegionType::Ui, draw.items.len(), hits.targets.len());
         }
 
+        let mut canvas = FooterCanvas { draw: &mut draw, atlas, theme: &self.theme };
+
+        self.footer.lay_out(&mut canvas, geometry.footer, (self.editor, &self.snapshot));
+        hits.targets.extend(self.footer.controls.hits.targets.iter().cloned());
+        cuts.cut(RegionType::Footer, draw.items.len(), hits.targets.len());
+
         let laid_out = LaidOutRegion { draw, hits, content_height_points: self.view.height_points };
         let sections = cuts.into_sections();
-        let widgets = self.header.tree().widget_reads().chain(self.kept_sidebar.widget_reads());
+        let bars = self.header.tree().widget_reads().chain(self.footer.controls.strip.tree().widget_reads());
+        let widgets = bars.chain(self.kept_sidebar.widget_reads());
         let reads = crate::tree::sectioned_part_tree::SectionReads::of(widgets, &|region| self.reads_of(region));
 
         adopt_animation_sections(&mut self.part_tree, &laid_out, &sections, &reads);
@@ -550,6 +566,10 @@ impl AnimationEditorsRegion {
 
     pub fn respond(&mut self, event: &RegionEvent) -> RegionReply {
         if let Some(reply) = self.drag_sidebar_panel(event) {
+            return reply;
+        }
+
+        if let Some(reply) = self.respond_in_footer(event) {
             return reply;
         }
 

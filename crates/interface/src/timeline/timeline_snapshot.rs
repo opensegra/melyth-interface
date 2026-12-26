@@ -1,5 +1,6 @@
 use crate::animation_editors::animation_snapshot::FrameRange;
 use crate::region::frame_clock::FrameClock;
+use melyth_action_values::document::keyframe::KeyframeType;
 use melyth_interface_draw::cache_strips::cache_strip::{CacheDisplaySettings, CacheStrip};
 
 pub const FIRST_DEFAULT_FRAME: i32 = 1;
@@ -23,6 +24,8 @@ pub struct TimelineSnapshot {
     pub playing: bool,
     pub auto_keying: bool,
     pub snap_playhead: bool,
+    pub keyframe_type: KeyframeType,
+    pub keying_set: Option<String>,
     pub use_preview_range: bool,
     pub shows_markers: bool,
     pub shows_subframe: bool,
@@ -45,6 +48,8 @@ impl Default for TimelineSnapshot {
             playing: false,
             auto_keying: false,
             snap_playhead: false,
+            keyframe_type: KeyframeType::Keyframe,
+            keying_set: None,
             use_preview_range: false,
             shows_markers: true,
             shows_subframe: false,

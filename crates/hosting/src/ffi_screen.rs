@@ -1,6 +1,7 @@
 pub mod brush_shelf_popover;
 pub mod file_select_actions;
 pub mod media_file_actions;
+pub mod melyth_playback;
 pub mod melyth_popup_hosted;
 pub mod melyth_screen_app_operators;
 pub mod melyth_screen_commands;

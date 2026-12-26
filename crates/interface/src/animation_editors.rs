@@ -25,6 +25,8 @@ pub mod driver_facts;
 pub mod driver_popover_form;
 pub(crate) mod editor_colours;
 pub mod editor_field_path;
+pub mod editor_footer;
+mod editor_footer_events;
 pub mod editor_geometry;
 mod editor_painter;
 pub mod editor_property;

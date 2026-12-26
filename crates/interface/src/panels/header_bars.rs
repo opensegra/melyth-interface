@@ -24,6 +24,7 @@ const OPEN_PART: &str = "open";
 const EDIT_MODE_PARTS: [&str; 3] = ["VERTEXSEL", "EDGESEL", "FACESEL"];
 const IMAGE_LAYER_PARTS: [&str; 4] = ["slot", "layer", "pass", "view"];
 pub const DRAWN_LABEL_KEY: &str = "label";
+const NAMED_LABEL_MARK: char = '@';
 
 pub fn header_bar_tab(space: &str, region: &str) -> String {
     format!("{HEADER_BAR_FAMILY}.{space}.{region}")
@@ -220,13 +221,18 @@ fn resolved_row(row: &PanelRow, resolving: &Resolving<'_>) -> Vec<PanelRow> {
         PanelRow::Operator { operation, label, icon, enabled } => {
             bound_operation(operation, label, icon.as_deref(), *enabled, resolving)
         }
-        PanelRow::Label { text, icon } if text.is_empty() => vec![drawn_label(icon.as_deref(), values)],
+        PanelRow::Label { text, icon } if text.is_empty() => {
+            vec![drawn_label(DRAWN_LABEL_KEY, icon.as_deref(), values)]
+        }
+        PanelRow::Label { text, icon } if text.starts_with(NAMED_LABEL_MARK) => {
+            vec![drawn_label(text.trim_start_matches(NAMED_LABEL_MARK), icon.as_deref(), values)]
+        }
         other => vec![other.clone()],
     }
 }
 
-fn drawn_label(icon: Option<&str>, values: &BarValues<'_>) -> PanelRow {
-    let text = match values.read.get(DRAWN_LABEL_KEY) {
+fn drawn_label(key: &str, icon: Option<&str>, values: &BarValues<'_>) -> PanelRow {
+    let text = match values.read.get(key) {
         Some(ShownValue::Text(shown)) => shown.clone(),
         _ => String::new(),
     };
@@ -486,7 +492,6 @@ fn data_block_rows(block: &BarDataBlock, open: Option<&BarOperation>) -> Vec<Pan
 
     vec![aligned_row(children)]
 }
-
 
 pub fn operation_row(operation: PressedOperation, label: &str, icon: Option<&str>) -> PanelRow {
     PanelRow::Operator { operation, label: label.to_owned(), icon: icon.map(str::to_owned), enabled: true }

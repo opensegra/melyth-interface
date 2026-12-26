@@ -13863,3 +13863,24 @@ The Particle Edit panels show only the settings of the active tool. The Active S
 has, and appears only when a spline is active.
 
 **Proved by** tests in the two source files above: written, not yet run.
+
+## D-22496 · Playback runs from one clock, with its footers and popovers
+
+**Where:** `crates/interface/src/timeline/playback_clock.rs`, `crates/interface/src/timeline/playback_footer.rs`, `crates/interface/src/animation_editors/editor_footer.rs`, `crates/interface/src/media_editors/media_popover_kind.rs`, `crates/interface/src/region/playback_screen_rows.rs`, `crates/interface/src/media_editors/media_editor_region/scrubbing.rs`
+
+2026-12-26: Play starts a clock in the interface that steps the engine at the scene's frame rate, forwards or in reverse. The
+engine decides whether playback is on; the clock follows it.
+
+The Sequencer, Dope Sheet, Graph, Drivers and Nonlinear Animation editors draw one shared playback footer. The Drivers footer
+names the active driver's owner and expression.
+
+The Playback, Keyframing Settings, Auto Keyframing, Time Jump and Playhead popovers draw their recorded panels. The editors
+that play along and Follow Current Frame are kept as interface preferences. Playback does not read them yet.
+
+The Sequencer has the Scrubbing Region: a strip over the whole playback range, off at first, in which a press or a drag sets
+the frame.
+
+The rows an area keeps for itself (the clip display and overlay rows, and the timeline overlay rows of the Sequencer) now have
+a root. Without one they were left out of their popovers.
+
+**Proved by** tests in the source files above: written, not yet run.
