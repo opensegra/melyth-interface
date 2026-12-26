@@ -1,8 +1,8 @@
 use crate::hit_path::hit_list::HitTarget;
 use crate::hit_path::region_event::{RegionCommand, RegionEvent};
+use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface_draw::draw_list::{DrawItem, DrawList, RoundBox, RoundedCorners};
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
-use melyth_foundation::interface_draw_list::rgba::Rgba;
 
 pub fn append_translated(target: &mut Vec<DrawItem>, source: &DrawList, frame: PointRect) {
     target.push(DrawItem::ClipPush(frame));
@@ -123,9 +123,12 @@ pub fn command_in_screen(command: RegionCommand, content: PointRect) -> RegionCo
         RegionCommand::OpenHostedPopover { popover, below } => {
             RegionCommand::OpenHostedPopover { popover, below: translated_rect(below, content.x, content.y) }
         }
-        RegionCommand::OpenColourPicker { control_id, colour, below } => {
-            RegionCommand::OpenColourPicker { control_id, colour, below: translated_rect(below, content.x, content.y) }
-        }
+        RegionCommand::OpenColourPicker { control_id, colour, has_alpha, below } => RegionCommand::OpenColourPicker {
+            control_id,
+            colour,
+            has_alpha,
+            below: translated_rect(below, content.x, content.y),
+        },
         RegionCommand::StartDrag { payload, from } => {
             RegionCommand::StartDrag { payload, from: translated_rect(from, content.x, content.y) }
         }

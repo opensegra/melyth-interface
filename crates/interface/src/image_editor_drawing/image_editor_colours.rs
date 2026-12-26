@@ -25,8 +25,6 @@ pub fn header_edge() -> Rgba {
 pub fn canvas_back() -> Rgba {
     space_colours(SpaceKind::Image).back
 }
-pub const CHECKER_PRIMARY: Rgba = rgba_of_hex(0x3333_33ff);
-pub const CHECKER_SECONDARY: Rgba = rgba_of_hex(0x2626_26ff);
 pub fn sidebar_back() -> Rgba {
     default_theme().sidebar_back
 }

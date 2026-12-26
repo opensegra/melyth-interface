@@ -5,12 +5,14 @@ use std::collections::HashMap;
 
 use crate::panels::header_menu::HeaderMenu;
 use crate::panels::recorded_tables::{RecordedRowKind, RecordedRowRule, recorded_menu};
+use crate::popup::colour_picker_spec::{ColourPickerSpec, PickerMode};
 use crate::popup::menu_list_spec::{MenuListSpec, MenuRow, MenuSearchStart};
 use crate::popup::popup_geometry::{PopupPlacement, SpecRect};
 use crate::popup::popup_spec::{PopupContent, PopupSpec};
 use crate::viewport_chrome::chrome_press::menu_rows_scale_y;
 use crate::window_bars::workspace_operation::WorkspaceOperation;
 use melyth_actions::operator_names::app_shell_operators::{app_shell_operator_words, arrival_of};
+use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface_draw::layout_tree::ChoiceOption;
 use melyth_interface_draw::point_rect::PointRect;
 
@@ -39,6 +41,29 @@ pub fn menu_popup_spec(_control_id: &str, options: &[ChoiceOption], below: Point
         content: PopupContent::MenuList(MenuListSpec {
             rows: options.iter().map(menu_row_of).collect(),
             ..MenuListSpec::default()
+        }),
+    }
+}
+
+pub fn colour_picker_popup_spec(
+    control_id: &str,
+    colour: Rgba,
+    has_alpha: bool,
+    below: PointRect,
+    confine: PointRect,
+) -> PopupSpec {
+    PopupSpec {
+        anchor: spec_rect(below),
+        confine: spec_rect(confine),
+        placement: PopupPlacement::BelowAnchor,
+        opened_seconds: 0.0,
+        closes_on_leave: false,
+        anchor_shows_text: false,
+        content: PopupContent::ColourPicker(ColourPickerSpec {
+            control_id: control_id.to_owned(),
+            colour: [colour.red, colour.green, colour.blue, colour.alpha],
+            has_alpha,
+            mode: PickerMode::Hsv,
         }),
     }
 }

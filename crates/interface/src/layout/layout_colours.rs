@@ -12,7 +12,6 @@ pub const fn rgba_from_hex(packed: u32) -> Rgba {
 
 pub const TRANSPARENT: Rgba = Rgba::new(0.0, 0.0, 0.0, 0.0);
 pub const WIDGET_EMBOSS: Rgba = rgba_from_hex(0x0000_0026);
-pub const PANEL_SUB_BACK: Rgba = rgba_from_hex(0x0000_001f);
 pub const DRAG_SHADOW_ALPHA: f32 = 0.22;
 pub fn box_inner() -> Rgba {
     drawn_theme().boxed.inner

@@ -1,5 +1,6 @@
 use super::*;
 use melyth_hosting::ffi_screen::brush_shelf_popover::{applied_brush_shelf_pick, brush_shelf_popover_spec};
+use melyth_interface::hit_path::menu_choice::MenuChoice;
 
 const POINTER_ANCHOR_POINTS: f32 = 1.0;
 

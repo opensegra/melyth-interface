@@ -158,6 +158,10 @@ fn every_section_lays_out_the_panels_recorded_for_its_tab() {
         area.laid_out(area_rect(), &mut atlas);
 
         let panels = recorded_panels_of_tab(section.tab());
+        if panels.is_empty() {
+            continue;
+        }
+
         let recorded: Vec<&str> = panels.iter().map(|panel| panel.title.as_str()).collect();
         let always_shown = panels.iter().any(|panel| panel.shown_when.is_none() && panel.parent.is_none());
         let shown = area.page_panel_titles();
@@ -168,6 +172,25 @@ fn every_section_lays_out_the_panels_recorded_for_its_tab() {
             "{section:?} shows {shown:?}, recorded {recorded:?}"
         );
         assert!(!always_shown || !shown.is_empty(), "{section:?} shows none of {recorded:?}");
+    }
+}
+
+#[test]
+fn the_themes_section_binds_the_worn_theme() {
+    let mut atlas = loaded_atlas();
+    let mut area = PreferencesArea::new();
+    let themes = property_paths_of(&panels_of_tab(PreferencesSection::Themes.tab(), &preferences_content()));
+
+    area.adopt_preference_value(
+        ACTIVE_SECTION_PATH,
+        &ShownValue::Choice(PreferencesSection::Themes.identifier().to_owned()),
+    );
+    area.laid_out(area_rect(), &mut atlas);
+
+    assert!(!area.page_panel_titles().is_empty(), "the Themes section shows its panels");
+
+    for path in ["Theme.active_preset", "Theme.user_interface.wcol_regular.inner", "Theme.outliner.space.back"] {
+        assert!(themes.iter().any(|bound| bound == path), "the Themes section binds {path}");
     }
 }
 

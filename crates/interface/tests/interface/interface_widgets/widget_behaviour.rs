@@ -1,7 +1,6 @@
 use melyth_action_values::operator_connection::OperatorId;
-use melyth_interface_draw::layout_tree::{ChoiceOption, PropertyControl};
+use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_interface::hit_path::hit_list::{HitAction, HitList, HitTarget, WidgetId, WidgetKind};
 use melyth_interface::hit_path::menu_choice::MenuChoice;
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
@@ -9,6 +8,8 @@ use melyth_interface::hit_path::region_event::{
     CursorShape, KeyModifiers, LogicalPointerButton, RegionCommand, RegionEvent,
 };
 use melyth_interface::interface_widgets::widget_behaviour::WidgetBehaviour;
+use melyth_interface_draw::layout_tree::{ChoiceOption, PropertyControl};
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 const NUMBER_TOLERANCE: f64 = 1e-9;
 
@@ -751,4 +752,40 @@ fn a_click_right_after_a_long_hover_reaches_its_button() {
             operation: PressedOperation::of_operator(OperatorId::SCREEN_ANIMATION_PLAY)
         }]
     );
+}
+
+#[test]
+fn colours_picked_in_one_opening_are_one_gesture_and_keep_the_channel_count() {
+    let swatch = property_target(
+        1,
+        WidgetKind::Colour,
+        PropertyControl::Colour { has_alpha: false },
+        ShownValue::Reals(vec![0.1, 0.2, 0.3]),
+        PointRect::new(0.0, 0.0, 100.0, 20.0),
+    );
+    let hits = HitList { targets: vec![swatch] };
+    let mut behaviour = WidgetBehaviour::new();
+    let picked = |behaviour: &mut WidgetBehaviour, green: f32| {
+        let chosen =
+            RegionEvent::ColourChosen { control_id: "control.1".to_owned(), colour: Rgba::new(0.0, green, 0.0, 1.0) };
+
+        match behaviour.respond(&chosen, &hits).commands.as_slice() {
+            [RegionCommand::SetProperty { value: ShownValue::Reals(channels), gesture, .. }] => {
+                (channels.clone(), *gesture)
+            }
+            other => panic!("one color is set: {other:?}"),
+        }
+    };
+
+    let (channels, first) = picked(&mut behaviour, 1.0);
+    let (_, second) = picked(&mut behaviour, 0.5);
+
+    behaviour.respond(&RegionEvent::MenuDismissed { control_id: "control.1".to_owned() }, &hits);
+
+    let (_, reopened) = picked(&mut behaviour, 0.25);
+
+    assert_eq!(channels, vec![0.0, 1.0, 0.0]);
+    assert!(first.is_some());
+    assert_eq!(first, second);
+    assert_ne!(first, reopened);
 }

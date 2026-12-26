@@ -140,6 +140,7 @@ impl InterfaceScreen {
     }
 
     pub fn forget_painting(&mut self) {
+        self.theme.follow_drawn();
         self.window_painted = false;
         self.note_window_changed();
         for area in &mut self.window_areas {

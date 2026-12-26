@@ -85,6 +85,14 @@ pub struct HoveredControlFacts {
 }
 
 impl HitTarget {
+    pub fn picks_alpha(&self) -> bool {
+        match &self.action {
+            HitAction::SetProperty { control: PropertyControl::Colour { has_alpha }, .. } => *has_alpha,
+            HitAction::SetProperty { control: PropertyControl::PaletteSwatch { .. }, .. } => false,
+            _ => true,
+        }
+    }
+
     pub fn hovered_control_facts(&self) -> HoveredControlFacts {
         let property_path = match &self.action {
             HitAction::SetProperty { field, .. } => Some(field.path().to_owned()),

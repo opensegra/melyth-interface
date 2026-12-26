@@ -1,10 +1,10 @@
 use crate::image_editor_drawing::canvas_controls::{PRESENTED_ACTION, SHOWN_TEXT};
 use crate::image_editor_drawing::image_editor_colours::{
-    BOX_OUTLINE, CHECKER_PRIMARY, CHECKER_SECONDARY, GIZMO_BACK, GRID_EMPHASIS_OPACITY, GRID_LINE, GRID_LINE_OPACITY,
-    TILE_FRAME, TRANSPARENT, UV_CURSOR_ARM_DASH, UV_CURSOR_ARM_GAP, UV_CURSOR_DIAMOND_DASH, UV_CURSOR_DIAMOND_GAP,
-    canvas_back, faded,
+    BOX_OUTLINE, GIZMO_BACK, GRID_EMPHASIS_OPACITY, GRID_LINE, GRID_LINE_OPACITY, TILE_FRAME, TRANSPARENT,
+    UV_CURSOR_ARM_DASH, UV_CURSOR_ARM_GAP, UV_CURSOR_DIAMOND_DASH, UV_CURSOR_DIAMOND_GAP, canvas_back, faded,
 };
 use crate::image_editor_drawing::image_editor_painter::ImageEditorPainter;
+use crate::layout::default_theme::default_theme;
 use crate::mask_overlay::mask_overlay_picture::mask_overlay_mark;
 use crate::mask_overlay::mask_spline_drawing::mask_spline_items;
 use crate::panels::row_look::RowLook;
@@ -34,6 +34,7 @@ use melyth_interface_orchestrator::annotation_gesture::AnnotationGesture;
 use melyth_screen_values::image_view_geometry::image_grid_lines::{grid_levels, grid_positions, grid_steps};
 use melyth_screen_values::workspace::image_editor_mode::ImageEditorMode;
 
+const SMALLEST_CHECKER_POINTS: f32 = 2.0;
 const CURSOR_VIEW_POINTS: f32 = 256.0;
 const CURSOR_DIAMOND_SHARE: f32 = 0.05;
 const CURSOR_ARM_INNER_SHARE: f32 = 0.020;
@@ -47,7 +48,6 @@ const GIZMO_MARGIN_POINTS: f32 = 8.0;
 const GIZMO_GAP_POINTS: f32 = 4.0;
 const DASH_POINTS: f32 = 4.0;
 const CUSTOM_REGION_DASH_POINTS: f32 = 6.0;
-const CHECKER_POINTS: f32 = 8.0;
 
 pub struct CanvasInputs<'inputs> {
     pub snapshot: &'inputs ImageEditorSnapshot,
@@ -91,21 +91,23 @@ fn paint_checker(painter: &mut ImageEditorPainter<'_>, canvas: PointRect, rect: 
         return;
     }
 
-    let first_column = (shown.x / CHECKER_POINTS).floor() as i64;
-    let last_column = (shown.max_x() / CHECKER_POINTS).ceil() as i64;
-    let first_row = (shown.y / CHECKER_POINTS).floor() as i64;
-    let last_row = (shown.max_y() / CHECKER_POINTS).ceil() as i64;
+    let theme = default_theme();
+    let square_points = theme.checker_points.max(SMALLEST_CHECKER_POINTS);
+    let first_column = (shown.x / square_points).floor() as i64;
+    let last_column = (shown.max_x() / square_points).ceil() as i64;
+    let first_row = (shown.y / square_points).floor() as i64;
+    let last_row = (shown.max_y() / square_points).ceil() as i64;
 
-    painter.push_flat_box(shown, CHECKER_PRIMARY);
+    painter.push_flat_box(shown, theme.checker_primary);
 
     for row in first_row..last_row {
         for column in (first_column..last_column).filter(|column| (column + row).rem_euclid(2) == 1) {
-            let left = (column as f32 * CHECKER_POINTS).max(shown.x);
-            let top = (row as f32 * CHECKER_POINTS).max(shown.y);
-            let right = ((column + 1) as f32 * CHECKER_POINTS).min(shown.max_x());
-            let bottom = ((row + 1) as f32 * CHECKER_POINTS).min(shown.max_y());
+            let left = (column as f32 * square_points).max(shown.x);
+            let top = (row as f32 * square_points).max(shown.y);
+            let right = ((column + 1) as f32 * square_points).min(shown.max_x());
+            let bottom = ((row + 1) as f32 * square_points).min(shown.max_y());
 
-            painter.push_flat_box(PointRect::new(left, top, right - left, bottom - top), CHECKER_SECONDARY);
+            painter.push_flat_box(PointRect::new(left, top, right - left, bottom - top), theme.checker_secondary);
         }
     }
 }

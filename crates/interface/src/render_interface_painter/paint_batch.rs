@@ -2,9 +2,13 @@ use std::collections::{BTreeSet, HashMap};
 use std::ops::Range;
 
 use crate::glyph_atlas::GlyphAtlas;
-use melyth_interface_draw::draw_list::{DrawItem, DrawList, FilledPolygon, IconMark, LineSegment, MaskedPictureMark, PictureId, PictureMark, PictureMask, RoundBox, RoundedCorners, TextFace, TextRun};
-use melyth_interface_draw::point_rect::RegionPoint;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_foundation::interface_theme::drawn_theme::drawn_theme;
+use melyth_interface_draw::draw_list::{
+    DrawItem, DrawList, FilledPolygon, IconMark, LineSegment, MaskedPictureMark, PictureId, PictureMark, PictureMask,
+    RoundBox, RoundedCorners, TextFace, TextRun,
+};
+use melyth_interface_draw::point_rect::RegionPoint;
 
 use crate::render_interface_painter::colour_space::TargetColourSpace;
 use crate::render_interface_painter::menu_chevron_instances::chevron_triangles;
@@ -15,9 +19,6 @@ use crate::render_interface_painter::polygon_triangulation::PolygonTriangulation
 use crate::render_interface_painter::quarter_turns::QuarterTurns;
 
 const OUTLINE_WIDTH_POINTS: f32 = 1.0;
-const CHECKER_SIZE_POINTS: f32 = 8.0;
-const CHECKER_PRIMARY: Rgba = Rgba::new(0.2, 0.2, 0.2, 1.0);
-const CHECKER_SECONDARY: Rgba = Rgba::new(0.149, 0.149, 0.149, 1.0);
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct PaintFrame {
@@ -217,14 +218,15 @@ impl PaintBatch {
         let scale = frame.pixels_per_point;
         let rect = PixelClip::from_points(mark.rect, scale);
         let tint = frame.colour_space.shader_colour(mark.tint);
-        let checker_size_pixels = if shown.shows_transparency { CHECKER_SIZE_POINTS * scale } else { 0.0 };
+        let theme = drawn_theme();
+        let checker_size_pixels = if shown.shows_transparency { theme.checker_points * scale } else { 0.0 };
 
         Some(PaintInstance {
             shape_pixels: rect.as_shader_rect(),
             fill_top: tint,
             fill_bottom: tint,
-            outline: frame.colour_space.shader_colour(CHECKER_PRIMARY),
-            emboss: frame.colour_space.shader_colour(CHECKER_SECONDARY),
+            outline: frame.colour_space.shader_colour(theme.checker_primary),
+            emboss: frame.colour_space.shader_colour(theme.checker_secondary),
             atlas_uv: [0.0, 0.0, 1.0, 1.0],
             shape_parameters: [PaintShape::Picture.shader_code(), 0.0, checker_size_pixels, 0.0],
             ..PaintInstance::default()

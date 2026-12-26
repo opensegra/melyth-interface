@@ -5,3 +5,4 @@ pub mod keymap_search;
 pub mod preferences_header;
 pub mod preferences_section;
 pub mod preferences_values;
+pub mod theme_values;

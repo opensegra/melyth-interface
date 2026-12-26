@@ -1,11 +1,11 @@
 use crate::hit_path::hit_list::{HitAction, WidgetKind};
+use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface_draw::draw_list::RoundedCorners;
 use melyth_interface_draw::layout_tree::PropertyControl;
 use melyth_interface_draw::point_rect::PointRect;
-use melyth_foundation::interface_draw_list::rgba::Rgba;
 
 use crate::layout::aligned_neighbours::AlignedNeighbours;
-use crate::layout::layout_colours::{PANEL_SUB_BACK, TRANSPARENT};
+use crate::layout::layout_colours::TRANSPARENT;
 use crate::layout::layout_pass::{BoxPaint, HitSpec, LayoutPass};
 use crate::layout::node_placement::StackedPlacement;
 use crate::layout::node_size_estimate::{estimate_stacked_height, estimate_width};
@@ -161,7 +161,7 @@ impl LayoutPass<'_> {
                     body_rect.height - padding,
                 );
 
-                self.push_flat_box(sub_rect, radius, bottom_corners, PANEL_SUB_BACK);
+                self.push_flat_box(sub_rect, radius, bottom_corners, theme.panel_sub_back);
             }
 
             return;
@@ -192,7 +192,7 @@ impl LayoutPass<'_> {
 
     fn paint_panel_header(&mut self, panel: &PanelLayout, header_rect: PointRect, depth: u32) {
         let metrics = self.metrics;
-        let title_colour = self.theme.text;
+        let title_colour = self.theme.panel_title;
         let is_sub_panel = depth > 0;
         let indent = if is_sub_panel { metrics.sub_panel_indent } else { 0.0 };
         let widget_x = header_rect.x + indent;

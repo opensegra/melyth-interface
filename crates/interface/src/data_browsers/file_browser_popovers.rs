@@ -240,6 +240,7 @@ impl FileBrowserPopoverRegion {
     }
 
     fn forget_layout(&mut self) {
+        self.theme.follow_drawn();
         self.fresh = false;
         self.painted = false;
     }

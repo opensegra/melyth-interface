@@ -495,6 +495,7 @@ impl TimelineRegion {
     }
 
     pub fn forget_painting(&mut self) {
+        self.theme.follow_drawn();
         self.forget_layout();
     }
 

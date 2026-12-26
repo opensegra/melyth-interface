@@ -536,10 +536,9 @@ impl ViewportChromeRegion {
             return;
         }
 
-        reply.commands.push(RegionCommand::OpenButtonContextMenu {
-            choices,
-            below: PointRect::new(point.x, point.y, 0.0, 0.0),
-        });
+        reply
+            .commands
+            .push(RegionCommand::OpenButtonContextMenu { choices, below: PointRect::new(point.x, point.y, 0.0, 0.0) });
         reply.redraw = true;
     }
 
@@ -723,6 +722,7 @@ impl ViewportChromeRegion {
     }
 
     pub fn forget_painting(&mut self) {
+        self.theme.follow_drawn();
         self.forget_layout();
     }
 

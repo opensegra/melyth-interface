@@ -65,4 +65,5 @@ pub mod stroke_layer_rows;
 pub mod subject_condition;
 pub mod template_texts;
 pub mod template_widgets;
+pub mod theme_definition_keys;
 pub mod transform_lock_rows;

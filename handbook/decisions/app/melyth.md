@@ -13622,3 +13622,21 @@ the scene's own setting. The names come from the engine's reading of the propert
 Limits: the row edits the scene the Properties editor shows, also when the workspace's Sequencer shows another one.
 
 **Proved by** `the_startup_scene_shows_the_reference_values_that_were_missing`: extended, not yet run.
+
+## D-22483 · The Themes section edits the worn theme, and every color swatch opens the picker
+
+**Where:** `crates/interface/data/interface/panels/panels_preferences_themes.tsv`, `crates/interface/src/preferences_editor/theme_values.rs`, `crates/interface/src/panels/theme_definition_keys.rs`, `crates/interface/src/screen/melyth_screen_menus.rs`, `apps/melyth/src/interface_session/interface_choice.rs`
+
+2026-12-26: the Preferences editor's Themes section was empty. It now has the preset row and the panels of the user interface,
+the text style, the regions and each editor's colors. A row reads and writes the theme the interface is drawn with, and every
+window repaints when that theme changes, also after a preset is chosen or a theme file is installed. A new preset takes the
+first unused name, and Save writes the preset in use.
+
+Pressing a color swatch opens the color picker in every editor that shows its properties as rows; the request was dropped
+before. The colors picked in one opening are one undo step, and a color without alpha is written with three channels.
+
+Limits: a row whose value nothing draws with is disabled and names #3248. Colors that belong to one editor only, and bone,
+collection, strip and marker colors, are not in the theme yet. A swatch inside a popover does not open the picker.
+
+**Proved by** tests in `theme_values.rs`, `interface_operators.rs`, `preferences_part.rs` and
+`crates/interface/tests/interface/interface_widgets/widget_behaviour.rs`: written, not yet run.

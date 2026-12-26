@@ -24,7 +24,7 @@ use crate::panels::property_definitions::property_definition;
 
 const SWIFT_PANEL_COUNT: usize = 993;
 const RECORDED_MENU_BAR_COUNT: usize = 18;
-const SWIFT_ROWS_WITHOUT_DEFINITION: usize = 552;
+const SWIFT_ROWS_WITHOUT_DEFINITION: usize = 553;
 
 const RENDER_TAB_PANEL_IDS: [&str; 91] = [
     "RENDER_PT_context",

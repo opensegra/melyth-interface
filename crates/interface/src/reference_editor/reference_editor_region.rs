@@ -17,10 +17,10 @@ use crate::layout::panel_reordering::PanelReordering;
 use crate::layout::region_view::RegionView;
 use crate::tree::kept_region::{KeptRegion, RegionInputs};
 use melyth_action_values::document::reference::ReferenceId;
+use melyth_foundation::interface_theme::drawn_theme::DrawnTheme;
 use melyth_interface_draw::draw_list::DrawList;
 use melyth_interface_draw::layout_tree::ChoiceOption;
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
-use melyth_foundation::interface_theme::drawn_theme::DrawnTheme;
 
 use crate::reference_editor::reference_area_request::ReferenceAreaRequest;
 use crate::reference_editor::reference_canvas_layout::{CanvasLook, CanvasOverlay};
@@ -222,6 +222,7 @@ impl ReferenceEditorRegion {
     }
 
     pub fn forget_painting(&mut self) {
+        self.theme.follow_drawn();
         self.forget_layout();
     }
 
