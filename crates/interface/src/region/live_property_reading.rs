@@ -10,6 +10,7 @@ use crate::region::scene_list_rows::scene_list_check_property;
 use crate::region::selected_curve_rows::selected_curve_property;
 use crate::region::settings_row_reading::settings_row_property;
 use crate::region::strip_tab_reading::{strip_element_path, strip_info_property};
+use crate::region::stroke_layer_reading::stroke_mask_property;
 use crate::region::text_editor_rows::text_editor_property;
 use crate::region::workspace_rows::workspace_property;
 use melyth_action_values::io::export::property::PropertyKind;
@@ -61,6 +62,7 @@ pub fn live_property_of(engine: &dyn SnapshotReads, path: &str) -> LiveProperty 
         .or_else(|| clip_marker_property(engine, path))
         .or_else(|| workspace_property(engine, path))
         .or_else(|| scene_list_check_property(engine, path))
+        .or_else(|| stroke_mask_property(engine, path))
         .or_else(|| selected_curve_property(engine, path));
 
     if let Some(property) = mapped {

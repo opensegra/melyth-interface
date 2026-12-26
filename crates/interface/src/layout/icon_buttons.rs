@@ -14,6 +14,9 @@ use melyth_foundation::names::name_words::leads_with;
 const DECORATOR_ICON_WORD: &str = "DECORATE";
 const TOGGLED_SUFFIXES: [(&str, &str); 2] = [("_UNLOCKED", "_LOCKED"), ("_OFF", "_ON")];
 const RESTRICTION_WORDS: [&str; 2] = ["HIDE", "RESTRICT"];
+const HIDE_FIELD: &str = "hide";
+const TOGGLED_ICONS: [(&str, &str); 3] =
+    [("UNLOCKED", "LOCKED"), ("CLIPUV_HLT", "CLIPUV_DEHLT"), ("SELECT_INTERSECT", "SELECT_DIFFERENCE")];
 
 pub fn is_embossless_icon(icon: Option<&str>) -> bool {
     icon.is_some_and(|name| name.split('_').next() == Some(DECORATOR_ICON_WORD))
@@ -22,6 +25,10 @@ pub fn is_embossless_icon(icon: Option<&str>) -> bool {
 pub fn pick_toggle_icon(icon: &str, on: bool) -> String {
     let names_a_restriction = RESTRICTION_WORDS.iter().any(|word| leads_with(icon, &[word], '_'));
     let wants_toggled = on != names_a_restriction;
+
+    if let Some((plain, toggled)) = TOGGLED_ICONS.iter().find(|(plain, toggled)| icon == *plain || icon == *toggled) {
+        return if wants_toggled { *toggled } else { *plain }.to_owned();
+    }
 
     TOGGLED_SUFFIXES
         .iter()
@@ -33,19 +40,23 @@ pub fn pick_toggle_icon(icon: &str, on: bool) -> String {
         .unwrap_or_else(|| icon.to_owned())
 }
 
+fn sets_the_restriction(path: &str) -> bool {
+    path.rsplit('.').next() == Some(HIDE_FIELD)
+}
+
 impl LayoutPass<'_> {
     pub fn paint_icon_toggle(&mut self, property: &PropertyNode<'_>, icon: &str, shown: &ShownValue, rect: PointRect) {
         let theme = self.theme;
         let widget = widget_id_of(property.path);
         let checked = matches!(shown, ShownValue::Flag(true));
-        let embossless = is_embossless_icon(Some(icon));
+        let embossless = is_embossless_icon(Some(icon)) || self.presented.flat == Some(true);
         let flags = WidgetFlags {
             hovered: property.enabled && self.is_hovered(widget),
             selected: checked && !embossless,
             disabled: !property.enabled || self.inactive,
         };
         let look = WidgetLook::resolve(&theme.toggle, flags);
-        let shown_icon = pick_toggle_icon(icon, checked);
+        let shown_icon = pick_toggle_icon(icon, checked != sets_the_restriction(property.path));
         let painted = if embossless {
             LabelWithIcon::embossless("", Some(&shown_icon), rect, TextAlignment::Center, look.text)
         } else {
@@ -123,6 +134,20 @@ mod tests {
         assert_eq!(pick_toggle_icon("RESTRICT_SELECT_OFF", true), "RESTRICT_SELECT_OFF");
         assert_eq!(pick_toggle_icon("RESTRICT_SELECT_OFF", false), "RESTRICT_SELECT_ON");
         assert_eq!(pick_toggle_icon("RESTRICT_VIEW_OFF", true), "RESTRICT_VIEW_OFF");
+    }
+
+    #[test]
+    fn a_hide_field_shows_the_closed_eye_while_it_is_on() {
+        assert!(sets_the_restriction("grease_pencils[\"A\"].layers[\"B\"].hide"));
+        assert!(!sets_the_restriction("view.show_object_viewport_mesh"));
+        assert_eq!(pick_toggle_icon("HIDE_OFF", false), "HIDE_ON");
+    }
+
+    #[test]
+    fn icons_without_a_shared_stem_change_in_pairs() {
+        assert_eq!(pick_toggle_icon("UNLOCKED", true), "LOCKED");
+        assert_eq!(pick_toggle_icon("CLIPUV_HLT", true), "CLIPUV_DEHLT");
+        assert_eq!(pick_toggle_icon("SELECT_INTERSECT", false), "SELECT_INTERSECT");
     }
 
     #[test]

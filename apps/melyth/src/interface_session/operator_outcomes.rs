@@ -54,6 +54,7 @@ impl InterfaceSession {
             .or_else(|| self.ran_clear_recent(operation))
             .or_else(|| self.ran_menu_search(operation))
             .or_else(|| self.ran_web_operator(operation))
+            .or_else(|| self.ran_stroke_layer_operator(operation))
             .or_else(|| self.ran_context_setter(operation))
             .or_else(|| self.ran_value_drag(operation))
             .or_else(|| self.ran_size_edit(operation))

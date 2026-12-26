@@ -23,6 +23,7 @@ use crate::region::scene_list_rows::scene_list_check_request;
 use crate::region::selected_curve_rows::selected_curve_request;
 use crate::region::settings_row_reading::settings_row_request;
 use crate::region::strip_tab_reading::strip_element_path;
+use crate::region::stroke_layer_reading::stroke_mask_request;
 use crate::region::text_editor_rows::text_editor_request;
 use crate::region::workspace_rows::workspace_request;
 
@@ -55,6 +56,7 @@ pub fn property_action_of(
         .or_else(|| clip_marker_request(engine, path, shown))
         .or_else(|| workspace_request(engine, path, shown))
         .or_else(|| scene_list_check_request(path, shown))
+        .or_else(|| stroke_mask_request(engine, path, shown))
         .or_else(|| selected_curve_request(path, shown, gesture));
     if mapped.is_some() {
         return mapped;

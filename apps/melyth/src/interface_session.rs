@@ -148,6 +148,7 @@ mod shortcut_capture;
 mod size_edits;
 mod strip_operators;
 mod stroke_eyedropper;
+mod stroke_layer_operators;
 mod stroke_tool_modals;
 mod tool_modals;
 mod tool_rows;

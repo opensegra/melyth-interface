@@ -2,6 +2,7 @@ use super::*;
 use melyth_interface::popup::hosted_key::HostedKey;
 use melyth_interface::region::melyth_region_widgets::paint_mode_of;
 use melyth_interface::screen::melyth_popup_hosted::hosted_popover_spec;
+use melyth_interface::screen::stroke_layer_menus::list_stroke_layers;
 use melyth_interface::viewport_chrome::paint_context_panels::paint_context_panel_of;
 use melyth_interface::viewport_chrome::viewport_popup_kind::ViewportPopup;
 
@@ -33,6 +34,7 @@ impl InterfaceSession {
 
         list_recent_files(&mut spec, &self.user_state.recent_files);
         list_app_templates(&mut spec, || self.melyth.engine.installed_app_templates());
+        list_stroke_layers(&mut spec, &*self.melyth.engine.published_snapshot());
 
         self.popups.open(spec, &mut self.atlas).is_ok()
     }

@@ -2,7 +2,7 @@ DecoratorBlankIcon	BLANK1
 ListActiveRowIcon	RADIOBUT_ON
 ListRowIcon	RADIOBUT_OFF
 ListArrives	{title} arrives in {arrival}
-ListSideIcons	ADD REMOVE DOWNARROW_HLT TRIA_UP TRIA_DOWN X
+ListSideIcons	ADD NEWFOLDER REMOVE DOWNARROW_HLT TRIA_UP TRIA_DOWN X
 SceneTab	scene
 ViewLayerTab	view_layer
 ViewLayerTableTab	viewLayer
