@@ -3,6 +3,7 @@ use std::iter::once;
 
 use crate::ffi_host::melyth_engine::MelythEngine;
 use crate::interface_region_content::melyth_region_properties::melyth_region_content::properties_content_of;
+use melyth_interface::region::stroke_layer_reading::stroke_layer_reads;
 use melyth_interface::viewport_chrome::viewport_setting_press::{median_setting_plan, weight_setting_plan};
 
 use melyth_action_values::rigging::object::kind::ObjectType;
@@ -138,6 +139,8 @@ fn insert_stroke_header(
     insert_stroke_header_values(panels, engine);
 
     let content = with_popover_owners(content);
+    let layer_reads = content.stroke_layers.iter().flat_map(stroke_layer_reads);
+    let reads: Vec<_> = poll_reads.iter().cloned().chain(layer_reads).collect();
 
     for popup in stroke_header_popups_of(mode) {
         let Some(tab) = tab_of_panel(popup.panel_id) else { continue };
@@ -148,7 +151,7 @@ fn insert_stroke_header(
             engine,
             &mut panels.values,
             &content.states,
-            poll_reads,
+            &reads,
         );
 
         panels.table_layouts.insert(popup.panel_id.to_owned(), layout);

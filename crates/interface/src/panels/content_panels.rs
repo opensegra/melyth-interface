@@ -22,6 +22,7 @@ use crate::panels::panel_tables::panels_of_tab;
 use crate::panels::physics_panels::physics_panels;
 use crate::panels::properties_content::{PropertiesContent, StackKind};
 use crate::panels::stack_panels::{rooted_path, stack_panels};
+use crate::panels::stroke_layer_rows::{MASK_LAYERS_LIST, layer_tree_node, mask_list_node};
 use crate::panels::template_widgets::{TemplateSite, template_widget_nodes};
 use crate::panels::transform_lock_rows::with_lock_columns;
 
@@ -341,6 +342,7 @@ impl Expansion<'_> {
             PanelTemplate::ShapeKeyTree => {
                 Some(vec![list_node(SHAPE_KEY_LIST, SHAPE_KEY_TITLE, self.content.list(SHAPE_KEY_LIST), 0)])
             }
+            PanelTemplate::GreasePencilLayerTree => Some(vec![layer_tree_node(self.content.stroke_layers.as_ref())]),
             PanelTemplate::AssetShelfPopover => {
                 let site = TemplateSite {
                     template: PanelTemplate::AssetShelfPopover,
@@ -384,7 +386,10 @@ impl Expansion<'_> {
 
                 let key = site.key();
 
-                expanded.push(list_node(&key, label, content.list(&key), site.rows));
+                expanded.push(match &content.stroke_layers {
+                    Some(lists) if key == MASK_LAYERS_LIST => mask_list_node(lists, site.rows),
+                    _ => list_node(&key, label, content.list(&key), site.rows),
+                });
             }
             PanelRow::Operator {
                 operation: PressedOperation::Template { template: PanelTemplate::NodeView, choice },

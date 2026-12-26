@@ -13433,3 +13433,19 @@ unchanged frame is computed once. Markers, masks and annotations move with it. T
 overlay stay on the unmoved frame. Calibration bends only the strokes of the clip that are shown on the current frame.
 
 **Proved by** `clip_lens_overlays.rs` and the tests in `clip_stable_picture.rs`: written, not yet run.
+
+## D-22470 · Grease Pencil layers, masks and attributes are live lists
+
+**Where:** `crates/interface/src/panels/stroke_layer_rows.rs`, `crates/interface/src/region/stroke_layer_reading.rs`,
+`crates/interface/src/screen/stroke_layer_menus.rs`
+
+2026-12-26: The layer tree shows groups with their colour, nested layers, and switches for masks, onion skinning, hiding
+and locking. A switch the parent group turns off is dimmed. The masks list shows invert and hide. Clicking a row makes it
+active. The interface keeps no copy of the tree: every row comes from the engine's stroke layer lists.
+
+The Add Mask menu lists every layer except the active one and the ones already masking it, also layers in collapsed
+groups. Panels that need an active layer are hidden while a group is active, and the other way round.
+
+Renaming by double-click and dragging rows are not part of this.
+
+**Proved by** the tests in the three files above and in `icon_buttons.rs`: written, not yet run.

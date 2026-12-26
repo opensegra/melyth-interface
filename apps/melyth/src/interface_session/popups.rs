@@ -5,6 +5,7 @@ use melyth_interface::popup::popup_openers::PopupOpener;
 use melyth_interface::popup::popup_reply::StackReply;
 use melyth_interface::screen::menu_hover_switch::{MenuOpening, OpenMenu};
 use melyth_interface::screen::operator_enum_menus::{OpenedEnumMenu, operator_enum_popup_spec};
+use melyth_interface::screen::stroke_layer_menus::list_stroke_layers;
 
 impl InterfaceSession {
     pub(super) fn open_requested_popups(&mut self) {
@@ -17,6 +18,7 @@ impl InterfaceSession {
         for (control_id, mut spec) in std::mem::take(&mut self.entry.opened_popups) {
             list_recent_files(&mut spec, &self.user_state.recent_files);
             list_app_templates(&mut spec, || self.melyth.engine.installed_app_templates());
+            list_stroke_layers(&mut spec, &*self.melyth.engine.published_snapshot());
 
             let is_tooltip = matches!(spec.content, PopupContent::Tooltip(_));
 

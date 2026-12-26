@@ -63,6 +63,7 @@ pub mod screen_tooltips;
 pub mod silent_control_words;
 pub mod snapshot_read;
 pub mod spoken_scene;
+pub mod stroke_layer_menus;
 pub mod tool_rows;
 pub mod window_frames;
 pub mod window_requests;

@@ -178,6 +178,7 @@ impl InterfaceRegion {
             || self.content.object_constraints != content.object_constraints
             || self.content.bone_constraints != content.bone_constraints
             || self.content.lists != content.lists
+            || self.content.stroke_layers != content.stroke_layers
             || self.content.panel_roots != content.panel_roots
             || self.content.hidden_rows != content.hidden_rows
             || self.content.pictures != content.pictures

@@ -59,6 +59,7 @@ pub mod shown_rows;
 pub mod stack_operator;
 pub mod stack_panels;
 pub mod strip_modifier_layouts;
+pub mod stroke_layer_rows;
 pub mod subject_condition;
 pub mod template_texts;
 pub mod template_widgets;

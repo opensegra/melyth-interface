@@ -34,6 +34,7 @@ use melyth_interface::region::shape_key_rows::shape_key_owner_roots;
 use melyth_interface::region::strip_modifier_content::add_strip_modifier_content;
 use melyth_interface::region::strip_tab_content::add_strip_tab_content;
 use melyth_interface::region::stroke_brush_owner::{stroke_owner_roots, stroke_paint_root};
+use melyth_interface::region::stroke_layer_reading::stroke_layer_reads;
 use melyth_interface::region::unified_paint_owner::unified_row_roots;
 
 pub fn properties_content_of(
@@ -55,6 +56,13 @@ pub fn properties_content_of(
     let physics = engine.physics_facts(part);
     let texture = add_texture_users(engine, mode, part, chosen_texture_user, &mut content);
     let engine_lists = engine_lists_of(engine, part, mode, physics.part.as_ref());
+
+    content.stroke_layers = part.and_then(|id| engine.part_lists(id).stroke_layers);
+    if let Some(lists) = &content.stroke_layers {
+        let reads = stroke_layer_reads(lists).into_iter().map(|(path, shown)| (path.to_owned(), shown));
+
+        content.local_values.extend(reads);
+    }
 
     add_modifier_content(engine, part, mode, &mut content);
     add_node_modifier_content(engine, part, &mut content);

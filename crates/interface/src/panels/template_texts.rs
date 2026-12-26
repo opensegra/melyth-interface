@@ -313,7 +313,7 @@ mod tests {
         }
 
         assert_eq!(TEMPLATE_TEXTS_TABLE.lines().count(), EVERY_TEXT.len());
-        assert_eq!(template_words(TemplateText::ListSideIcons).count(), 6);
+        assert_eq!(template_words(TemplateText::ListSideIcons).count(), 7);
         assert_eq!(template_pairs(TemplateText::NodeViewPanelInputs).count(), 4);
     }
 }

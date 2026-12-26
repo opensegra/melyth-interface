@@ -882,20 +882,20 @@ panel	header.asset_shelf	ASSETSHELF_PT_catalog_selector	Catalog Selector		0	0	ne
 panel	header.asset_shelf	ASSETSHELF_PT_popover_panel	Asset Shelf Panel		0	0	never	
 node	body	0			property	property.search_filter		Display Filter	text		
 panel	header.grease_pencil.layers	TOPBAR_PT_grease_pencil_layers	Layers		0	0	when context.object && Object.type == "GREASEPENCIL"	
-node	body	0			operator	template.grease_pencil_layer_tree	Grease Pencil Layer Tree		#158
+node	body	0			operator	template.grease_pencil_layer_tree	Grease Pencil Layer Tree		
 node	body	0			operator	grease_pencil.layer_add	Add New Layer	ADD	
 node	body	0			operator	grease_pencil.layer_group_add	Add New Layer Group	NEWFOLDER	
 node	body	0			separator
-node	body	0			operator	grease_pencil.layer_remove	Remove Layer	REMOVE	
-node	body	0			operator	grease_pencil.layer_group_remove.keep_children	Remove Layer Group	REMOVE	
+node	body	0	when GreasePencilv3Layers.active		operator	grease_pencil.layer_remove	Remove Layer	REMOVE	
+node	body	0	when GreasePencilv3LayerGroup.active		operator	grease_pencil.layer_group_remove.keep_children	Remove Layer Group	REMOVE	
 node	body	0			separator
 node	body	0			submenu	GREASE_PENCIL_MT_grease_pencil_add_layer_extra	Add Extra	DOWNARROW_HLT	
 node	body	0			separator
 node	body	0			operator	grease_pencil.layer_move	Reorder Layer	TRIA_UP	
 node	body	0			operator	grease_pencil.layer_move.down	Reorder Layer	TRIA_DOWN	
-node	body	0			property	property.blend_mode	GreasePencilLayer.blend_mode	Blend Mode	choice	Regular	
-node	body	0			property	property.opacity	GreasePencilLayer.opacity	Opacity	number	0.000	
-node	body	0			property	property.use_lights	GreasePencilLayer.use_lights	Lights	toggle	0	
+node	body	0	when GreasePencilv3Layers.active		property	property.blend_mode	GreasePencilLayer.blend_mode	Blend Mode	choice	Regular	
+node	body	0	when GreasePencilv3Layers.active		property	property.opacity	GreasePencilLayer.opacity	Opacity	number	0.000	
+node	body	0	when GreasePencilv3Layers.active		property	property.use_lights	GreasePencilLayer.use_lights	Lights	toggle	0	
 panel	header.grease_pencil.layers	TOPBAR_PT_grease_pencil_materials	Materials		0	0	when context.object && Object.type == "GREASEPENCIL"	
 node	body	0	when context.object		list	material_slots		7
 node	body	0			list		List	5

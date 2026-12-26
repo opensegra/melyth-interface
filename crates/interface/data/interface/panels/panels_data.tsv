@@ -907,47 +907,46 @@ node	body	0			operator	wm.properties_add.object.data	New
 panel	data.grease_pencil	DATA_PT_context_grease_pencil			0	1		
 node	body	0			operator	template.ID	Data-Block		
 panel	data.grease_pencil	DATA_PT_grease_pencil_layers	Layers		0	0		
-node	body	0			operator	template.grease_pencil_layer_tree	Grease Pencil Layer Tree		#158
+node	body	0			operator	template.grease_pencil_layer_tree	Grease Pencil Layer Tree		
 node	body	0			operator	grease_pencil.layer_add	Add New Layer	ADD	
 node	body	0			operator	grease_pencil.layer_group_add	Add New Layer Group	NEWFOLDER	
 node	body	0			separator
-node	body	0			operator	grease_pencil.layer_remove	Remove Layer	REMOVE	
-node	body	0			operator	grease_pencil.layer_group_remove	Remove Layer Group	REMOVE	
+node	body	0	when GreasePencilv3Layers.active		operator	grease_pencil.layer_remove	Remove Layer	REMOVE	
+node	body	0	when GreasePencilv3LayerGroup.active		operator	grease_pencil.layer_group_remove.keep_children	Remove Layer Group	REMOVE	
 node	body	0			separator
-node	body	0			submenu	GREASE_PENCIL_MT_grease_pencil_add_layer_extra	Add Extra	DOWNARROW_HLT	#158
+node	body	0			submenu	GREASE_PENCIL_MT_grease_pencil_add_layer_extra	Add Extra	DOWNARROW_HLT	
 node	body	0			separator
 node	body	0			operator	grease_pencil.layer_move	Reorder Layer	TRIA_UP	
 node	body	0			operator	grease_pencil.layer_move.down	Reorder Layer	TRIA_DOWN	
-node	body	0			property	property.blend_mode	GreasePencilLayer.blend_mode	Blend Mode	choice	REGULAR	
-node	body	0			property	property.opacity	GreasePencilLayer.opacity	Opacity	number	0.000	
-node	body	0			property	property.use_lights	GreasePencilLayer.use_lights	Lights	toggle	0	
-panel	data.grease_pencil	DATA_PT_grease_pencil_layer_masks	Masks	DATA_PT_grease_pencil_layers	1	0		
+node	body	0	when GreasePencilv3Layers.active		property	property.blend_mode	GreasePencilLayer.blend_mode	Blend Mode	choice	REGULAR	
+node	body	0	when GreasePencilv3Layers.active		property	property.opacity	GreasePencilLayer.opacity	Opacity	number	0.000	
+node	body	0	when GreasePencilv3Layers.active		property	property.use_lights	GreasePencilLayer.use_lights	Lights	toggle	0	
+panel	data.grease_pencil	DATA_PT_grease_pencil_layer_masks	Masks	DATA_PT_grease_pencil_layers	1	0	when GreasePencilv3Layers.active	
 node	header	0	when		property	property.use_masks	GreasePencilTreeNode.use_masks		toggle	1	
 node	body	0	when		enabled	GreasePencilTreeNode.use_masks
-node	body	1	when GreasePencilv3Layers.active		list	mask_layers		4
-node	body	0	when		enabled	GreasePencilTreeNode.use_masks
-node	body	1	when GreasePencilv3Layers.active		submenu	GREASE_PENCIL_MT_layer_mask_add		ADD	
-node	body	0	when		enabled	GreasePencilTreeNode.use_masks
-node	body	1	when GreasePencilv3Layers.active		operator	grease_pencil.layer_mask_remove		REMOVE	
-node	body	0	when		enabled	GreasePencilTreeNode.use_masks
-node	body	1	when GreasePencilv3Layers.active		operator	grease_pencil.layer_mask_reorder		TRIA_UP	
-node	body	0	when		enabled	GreasePencilTreeNode.use_masks
-node	body	1	when GreasePencilv3Layers.active		operator	grease_pencil.layer_mask_reorder		TRIA_DOWN	
-panel	data.grease_pencil	DATA_PT_grease_pencil_layer_transform	Transform	DATA_PT_grease_pencil_layers	1	0		
+node	body	1			row	0
+node	body	2			list	mask_layers	Masks	4
+node	body	2			column	1
+node	body	3			submenu	GREASE_PENCIL_MT_layer_mask_add	Add Mask	ADD
+node	body	3			operator	grease_pencil.layer_mask_remove	Remove Mask Layer	REMOVE	
+node	body	3			separator
+node	body	3			operator	grease_pencil.layer_mask_reorder	Reorder Grease Pencil Layer Mask	TRIA_UP	
+node	body	3			operator	grease_pencil.layer_mask_reorder.down	Reorder Grease Pencil Layer Mask	TRIA_DOWN	
+panel	data.grease_pencil	DATA_PT_grease_pencil_layer_transform	Transform	DATA_PT_grease_pencil_layers	1	0	when GreasePencilv3Layers.active	
 node	body	0	when		active	!GreasePencilTreeNode.lock
 node	body	1	when		property	property.translation	GreasePencilLayer.translation	Translation	number	0.0,0.0,0.0	
 node	body	0	when		active	!GreasePencilTreeNode.lock
 node	body	1	when		property	property.rotation	GreasePencilLayer.rotation	Rotation	number	0.0,0.0,0.0	
 node	body	0	when		active	!GreasePencilTreeNode.lock
 node	body	1	when		property	property.scale	GreasePencilLayer.scale	Scale	number	1.0,1.0,1.0	
-panel	data.grease_pencil	DATA_PT_grease_pencil_layer_adjustments	Adjustments	DATA_PT_grease_pencil_layers	1	0		
+panel	data.grease_pencil	DATA_PT_grease_pencil_layer_adjustments	Adjustments	DATA_PT_grease_pencil_layers	1	0	when GreasePencilv3Layers.active	
 node	body	0	when		active	!GreasePencilTreeNode.lock
 node	body	1	when		property	property.tint_color	GreasePencilLayer.tint_color	Tint Color	number	0.0,0.0,0.0	
 node	body	0	when		active	!GreasePencilTreeNode.lock
 node	body	1	when		property	property.tint_factor	GreasePencilLayer.tint_factor	Factor	number	0.000	
 node	body	0	when		active	!GreasePencilTreeNode.lock
 node	body	1	when		property	property.radius_offset	GreasePencilLayer.radius_offset	Stroke Thickness	number	0.000	
-panel	data.grease_pencil	DATA_PT_grease_pencil_layer_relations	Relations	DATA_PT_grease_pencil_layers	1	0		
+panel	data.grease_pencil	DATA_PT_grease_pencil_layer_relations	Relations	DATA_PT_grease_pencil_layers	1	0	when GreasePencilv3Layers.active	
 node	body	0	when		active	!GreasePencilTreeNode.lock
 node	body	1	when		property	property.parent	GreasePencilLayer.parent	Parent	reference		
 node	body	0	when		active	!GreasePencilTreeNode.lock
@@ -959,9 +958,9 @@ node	body	1	when		property	property.viewlayer_render	GreasePencilLayer.viewlayer
 node	body	0	when		enabled	GreasePencilLayer.viewlayer_render
 node	body	1	when		active	!GreasePencilTreeNode.lock
 node	body	2	when		property	property.use_viewlayer_masks	GreasePencilLayer.use_viewlayer_masks	Use Masks in Render	toggle	1	
-panel	data.grease_pencil	DATA_PT_grease_pencil_layer_display	Display	DATA_PT_grease_pencil_layers	1	0		
+panel	data.grease_pencil	DATA_PT_grease_pencil_layer_display	Display	DATA_PT_grease_pencil_layers	1	0	when GreasePencilv3Layers.active	
 node	body	0	when		property	property.channel_color	GreasePencilTreeNode.channel_color	Channel Color	number	0.0,0.0,0.0	
-panel	data.grease_pencil	DATA_PT_grease_pencil_layer_group_display	Display		1	0		
+panel	data.grease_pencil	DATA_PT_grease_pencil_layer_group_display	Display		1	0	when GreasePencilv3LayerGroup.active	
 node	body	0			property	property.channel_color	GreasePencilTreeNode.channel_color	Channel Color	number	0.000|0.000|0.000	
 panel	data.grease_pencil	DATA_PT_grease_pencil_onion_skinning	Onion Skinning		0	0		
 node	body	0			property	property.onion_mode	GreasePencil.onion_mode	Mode	choice	ABSOLUTE	
@@ -979,9 +978,12 @@ node	body	0			property	property.use_onion_loop	GreasePencil.use_onion_loop	Show 
 panel	data.grease_pencil	DATA_PT_grease_pencil_settings	Settings		0	0		
 node	body	0			property	property.stroke_depth_order	GreasePencil.stroke_depth_order	Stroke Depth Order	choice	2D	
 panel	data.grease_pencil	DATA_PT_grease_pencil_attributes	Attributes		1	0		
-node	body	0			list	attributes	Attributes	3	#158
-node	body	0			operator	geometry.attribute_add	Add Attribute	ADD	
-node	body	0			operator	geometry.attribute_remove	Remove Attribute	REMOVE	
+node	body	0			row	0
+node	body	1			boxed
+node	body	2			list	attributes	Attributes	3
+node	body	1			column	1
+node	body	2			operator	geometry.attribute_add	Add Attribute	ADD	
+node	body	2			operator	geometry.attribute_remove	Remove Attribute	REMOVE	
 panel	data.grease_pencil	DATA_PT_grease_pencil_animation	Animation		1	0		
 node	body	0			operator	template.action	Action		
 panel	data.grease_pencil	DATA_PT_grease_pencil_custom_props	Custom Properties		1	0		

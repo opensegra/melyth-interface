@@ -10,6 +10,7 @@ use crate::region::melyth_region_list_rows::ListRowRequest;
 use crate::region::melyth_region_physics_lists::physics_card_row_request;
 use crate::region::scene_list_rows::{scene_list_row_request, scene_lists_of};
 use crate::region::strip_tab_content::{STRIP_CAMERAS, camera_cut_action};
+use crate::region::stroke_layer_reading::{stroke_layer_list_rows, stroke_list_row_action};
 use melyth_action_values::document::part::id::PartId;
 use melyth_action_values::rigging::mesh_marker_operations::ShapeKeyOperation;
 use melyth_actions::actions_paint::paint_action::PaintAction;
@@ -91,6 +92,8 @@ pub fn engine_lists_of(
         ]);
     }
 
+    lists.extend(found.stroke_layers.iter().flat_map(stroke_layer_list_rows));
+
     lists.extend(engine.part_shape_keys(part_id).map(|(_, keys)| {
         let names = keys.keys.iter().map(|key| key.name.clone()).collect();
 
@@ -127,6 +130,10 @@ pub fn list_row_request(
     }
 
     if let Some(built) = scene_list_row_request(engine, list, row.index) {
+        return Some(ListRowRequest::Action(Box::new(built)));
+    }
+
+    if let Some(built) = stroke_list_row_action(engine, list, (row.index, &name)) {
         return Some(ListRowRequest::Action(Box::new(built)));
     }
 
