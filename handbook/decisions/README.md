@@ -1914,3 +1914,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22472 | The last Grease Pencil render rows are live | [app/melyth.md](app/melyth.md) |
 | D-22473 | The Effects tab shows an object's shader effects | [app/melyth.md](app/melyth.md) |
 | D-22474 | The Dope Sheet's Grease Pencil mode is live | [app/melyth.md](app/melyth.md) |
+| D-22475 | The Spreadsheet's Grease Pencil data set is live | [app/melyth.md](app/melyth.md) |

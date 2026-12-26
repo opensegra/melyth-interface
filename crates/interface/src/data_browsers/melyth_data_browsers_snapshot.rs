@@ -1,22 +1,22 @@
 use crate::data_browsers::spreadsheet_commands::{SpreadsheetCommand, SpreadsheetFilterEdit};
 use crate::data_browsers::spreadsheet_snapshot::{
-    SpreadsheetCell, SpreadsheetCellShown, SpreadsheetColumnShape, SpreadsheetDatasetRow,
-    SpreadsheetFilterOperation, SpreadsheetFilterShown, SpreadsheetLoadedRows, SpreadsheetObject, SpreadsheetSnapshot,
+    SpreadsheetCell, SpreadsheetCellShown, SpreadsheetColumnShape, SpreadsheetDatasetRow, SpreadsheetFilterOperation,
+    SpreadsheetFilterShown, SpreadsheetLoadedRows, SpreadsheetObject, SpreadsheetSnapshot,
 };
 use crate::hit_path::region_event::RegionCommand;
 use crate::view_state::spreadsheet_view_settings::SpreadsheetViewSettings;
 use melyth_action_values::data_keys::DataKey;
 use melyth_action_values::data_keys::data_field::DataField;
 use melyth_action_values::document::part::id::PartId;
-use melyth_action_values::rigging::object::kind::ObjectKind;
-use melyth_actions::node_operations::mesh_spreadsheet::MeshDomain;
-use melyth_foundation::names::variant_names::named_variant;
-use melyth_foundation::names::variant_names::variant_name_or_empty;
-use melyth_action_values::geometry::mesh_spreadsheet::MeshSpreadsheet;
-use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_engine_session::spreadsheet_fetch::SpreadsheetFetch;
+use melyth_action_values::geometry::mesh_spreadsheet::{MeshSpreadsheet, StrokeLayerCounts};
 use melyth_action_values::geometry::spreadsheet_cell_text::SpreadsheetCellTooltip;
 use melyth_action_values::geometry::spreadsheet_columns::{ColumnValues, MixedCell, SpreadsheetColumn};
+use melyth_action_values::rigging::object::kind::ObjectKind;
+use melyth_actions::node_operations::mesh_spreadsheet::MeshDomain;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
+use melyth_engine_session::spreadsheet_fetch::SpreadsheetFetch;
+use melyth_foundation::names::variant_names::named_variant;
+use melyth_foundation::names::variant_names::variant_name_or_empty;
 use melyth_screen_values::workspace::spreadsheet_column_layout::{
     SpreadsheetColumn as LayoutColumn, SpreadsheetColumnLayout, SpreadsheetColumnPlacement,
 };
@@ -29,6 +29,9 @@ pub const NARROWEST_COLUMN_POINTS: f64 = 20.0;
 pub const BUNDLE_KEY_PREFIX: &str = "bundle_key:";
 
 pub const BUNDLE_KEY_SEPARATOR: char = '\u{1f}';
+
+const STROKE_POINT_PREFIX: &str = "stroke_point:";
+const STROKE_PREFIX: &str = "stroke:";
 const BYTE_COLOUR_HEADING: &str = "Byte Color (sRGB encoded):";
 
 struct SpreadsheetPage {
@@ -39,13 +42,26 @@ struct SpreadsheetPage {
     columns: Vec<SpreadsheetColumn>,
     counts: BTreeMap<String, usize>,
     bundle_keys: Vec<Vec<String>>,
+    stroke_layers: Vec<StrokeLayerCounts>,
 }
 
 fn domain_identifier(domain: MeshDomain) -> String {
-    variant_name_or_empty(&domain)
+    match domain {
+        MeshDomain::StrokePoint { layer } => format!("{STROKE_POINT_PREFIX}{layer}"),
+        MeshDomain::Stroke { layer } => format!("{STROKE_PREFIX}{layer}"),
+        _ => variant_name_or_empty(&domain),
+    }
 }
 
 fn domain_of_identifier(identifier: &str) -> Option<MeshDomain> {
+    if let Some(layer) = identifier.strip_prefix(STROKE_POINT_PREFIX) {
+        return layer.parse().ok().map(|layer| MeshDomain::StrokePoint { layer });
+    }
+
+    if let Some(layer) = identifier.strip_prefix(STROKE_PREFIX) {
+        return layer.parse().ok().map(|layer| MeshDomain::Stroke { layer });
+    }
+
     named_variant(identifier)
 }
 
@@ -80,6 +96,7 @@ fn page_of(sheet: &MeshSpreadsheet) -> SpreadsheetPage {
         columns: sheet.columns.clone(),
         counts,
         bundle_keys: sheet.bundle_keys.iter().map(|key| key.path.clone()).collect(),
+        stroke_layers: sheet.stroke_layers.clone(),
     }
 }
 
@@ -201,6 +218,31 @@ pub fn component_dataset(label: &str, icon: &str, present: bool) -> SpreadsheetD
     SpreadsheetDatasetRow { enabled: present, ..label_dataset(label, icon, 0, false) }
 }
 
+fn stroke_datasets(settings: &SpreadsheetViewSettings, layers: &[StrokeLayerCounts]) -> Vec<SpreadsheetDatasetRow> {
+    let mut datasets = vec![component_dataset("Grease Pencil", "OUTLINER_DATA_GREASEPENCIL", !layers.is_empty())];
+
+    if layers.is_empty() {
+        return datasets;
+    }
+
+    let counted = |domain: MeshDomain, icon: &str, depth: u32, count: usize| SpreadsheetDatasetRow {
+        count: Some(count),
+        ..domain_dataset(domain, icon, depth, settings, &BTreeMap::new())
+    };
+
+    datasets.push(counted(MeshDomain::StrokeLayer, "OUTLINER_DATA_GP_LAYER", 1, layers.len()));
+
+    for (layer, counts) in layers.iter().enumerate() {
+        datasets.extend([
+            label_dataset(&counts.name, "CURVE_DATA", 2, false),
+            counted(MeshDomain::StrokePoint { layer }, "CURVE_BEZCIRCLE", 3, counts.points),
+            counted(MeshDomain::Stroke { layer }, "CURVE_PATH", 3, counts.strokes),
+        ]);
+    }
+
+    datasets
+}
+
 fn spreadsheet_datasets(settings: &SpreadsheetViewSettings, page: &SpreadsheetPage) -> Vec<SpreadsheetDatasetRow> {
     let counts = &page.counts;
     let holds = |domain: MeshDomain| counts.get(&domain_identifier(domain)).is_some_and(|count| *count > 0);
@@ -234,7 +276,7 @@ fn spreadsheet_datasets(settings: &SpreadsheetViewSettings, page: &SpreadsheetPa
         ]);
     }
 
-    datasets.push(arriving_dataset("Grease Pencil", "OUTLINER_DATA_GREASEPENCIL", "#158"));
+    datasets.extend(stroke_datasets(settings, &page.stroke_layers));
     datasets.push(component_dataset("Point Cloud", "POINTCLOUD_DATA", holds_points));
 
     if holds_points {
@@ -293,7 +335,11 @@ pub fn shown_filters(settings: &SpreadsheetViewSettings, columns: &[SpreadsheetC
 }
 
 pub fn domain_key(settings: &SpreadsheetViewSettings) -> String {
-    domain_identifier(settings.domain)
+    match settings.domain {
+        MeshDomain::StrokePoint { .. } => STROKE_POINT_PREFIX.to_owned(),
+        MeshDomain::Stroke { .. } => STROKE_PREFIX.to_owned(),
+        _ => domain_identifier(settings.domain),
+    }
 }
 
 pub fn column_placements(
@@ -546,6 +592,7 @@ mod tests {
             columns: Vec::new(),
             counts: counts.iter().map(|(domain, count)| ((*domain).to_owned(), *count)).collect(),
             bundle_keys: Vec::new(),
+            stroke_layers: Vec::new(),
         }
     }
 
@@ -594,5 +641,39 @@ mod tests {
         assert!(!labels.contains(&"Vertex"));
         assert_eq!(labels[3..7], ["Mesh", "Curve", "Control Point", "Spline"]);
         assert!(rows.iter().find(|row| row.label == "Mesh").is_some_and(|row| !row.enabled));
+    }
+
+    #[test]
+    fn stroke_layers_list_their_points_and_strokes_and_can_be_chosen() {
+        let layer =
+            |name: &str, points: usize, strokes: usize| StrokeLayerCounts { name: name.to_owned(), points, strokes };
+        let page =
+            SpreadsheetPage { stroke_layers: vec![layer("Color", 0, 0), layer("Lines", 5, 2)], ..page_with(&[]) };
+        let mut settings = SpreadsheetViewSettings::default();
+        let rows = spreadsheet_datasets(&settings, &page);
+        let start = rows.iter().position(|row| row.label == "Grease Pencil").unwrap_or_default();
+        let shown: Vec<(&str, Option<usize>, u32)> =
+            rows[start..start + 8].iter().map(|row| (row.label.as_str(), row.count, row.depth)).collect();
+
+        assert_eq!(
+            shown,
+            [
+                ("Grease Pencil", None, 0),
+                ("Layer", Some(2), 1),
+                ("Color", None, 2),
+                ("Control Point", Some(0), 3),
+                ("Spline", Some(0), 3),
+                ("Lines", None, 2),
+                ("Control Point", Some(5), 3),
+                ("Spline", Some(2), 3),
+            ]
+        );
+
+        let points = rows[start + 6].id.clone().unwrap_or_default();
+
+        assert!(choose_dataset(&mut settings, &points));
+        assert_eq!(settings.domain, MeshDomain::StrokePoint { layer: 1 });
+        assert!(spreadsheet_datasets(&settings, &page)[start + 6].active);
+        assert!(!spreadsheet_datasets(&settings, &page)[start + 3].active);
     }
 }
