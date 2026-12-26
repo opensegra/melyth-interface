@@ -3,6 +3,7 @@ use melyth_engine_session::engine_host::EngineHost;
 use melyth_engine_session::next_steps::SuggestedNextSteps;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_engine_session::view_scope::ViewScope;
+use melyth_interface::timeline::playback_clock::PlaybackClock;
 use melyth_interface::view_state::active_tool_state::ActiveToolState;
 use melyth_interface::view_state::file_format_settings::FileFormatSettings;
 use melyth_interface::view_state::file_select_operation::FileSelectRequest;
@@ -34,6 +35,7 @@ pub struct MelythEngine {
     pub next_steps: Option<(u64, SuggestedNextSteps)>,
     pub file_select_wanted: Option<FileSelectRequest>,
     pub used_file_formats: HashMap<&'static str, FileFormatSettings>,
+    pub playback: PlaybackClock,
 }
 
 impl MelythEngine {
@@ -67,6 +69,7 @@ impl MelythEngine {
             active_tool: Default::default(),
             file_select_wanted: None,
             used_file_formats: HashMap::new(),
+            playback: PlaybackClock::default(),
         }
     }
 

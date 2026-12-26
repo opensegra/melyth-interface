@@ -6,10 +6,12 @@ pub const EDITOR_TYPE_MENU: &str = "menu.editor_type";
 pub const VIEW_MENU: &str = "menu.TIME_MT_view";
 pub const MARKER_MENU: &str = "menu.DOPESHEET_MT_marker";
 pub const PLAYBACK_POPOVER: &str = "popup.TIME_PT_playback";
+pub const KEYFRAMING_SETTINGS_POPOVER: &str = "popup.TIME_PT_keyframing_settings";
 pub const AUTO_KEYING_POPOVER: &str = "popup.TIME_PT_auto_keyframing";
 pub const TIME_JUMP_POPOVER: &str = "popup.TIME_PT_jump";
 pub const PLAYHEAD_SNAPPING_POPOVER: &str = "popup.TIME_PT_playhead_snapping";
 pub const PLAYBACK_PANEL: &str = "TIME_PT_playback";
+pub const KEYFRAMING_SETTINGS_PANEL: &str = "TIME_PT_keyframing_settings";
 pub const AUTO_KEYING_PANEL: &str = "TIME_PT_auto_keyframing";
 pub const TIME_JUMP_PANEL: &str = "TIME_PT_jump";
 pub const PLAYHEAD_SNAPPING_PANEL: &str = "TIME_PT_playhead_snapping";
@@ -81,6 +83,7 @@ pub const TIMELINE_ICONS: [&str; 20] = [
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum TimelinePopup {
     Playback,
+    KeyframingSettings,
     AutoKeying,
     TimeJump,
     PlayheadSnapping,
@@ -90,6 +93,7 @@ impl TimelinePopup {
     pub fn control_id(self) -> &'static str {
         match self {
             TimelinePopup::Playback => PLAYBACK_POPOVER,
+            TimelinePopup::KeyframingSettings => KEYFRAMING_SETTINGS_POPOVER,
             TimelinePopup::AutoKeying => AUTO_KEYING_POPOVER,
             TimelinePopup::TimeJump => TIME_JUMP_POPOVER,
             TimelinePopup::PlayheadSnapping => PLAYHEAD_SNAPPING_POPOVER,
@@ -99,6 +103,7 @@ impl TimelinePopup {
     pub fn panel_id(self) -> &'static str {
         match self {
             TimelinePopup::Playback => PLAYBACK_PANEL,
+            TimelinePopup::KeyframingSettings => KEYFRAMING_SETTINGS_PANEL,
             TimelinePopup::AutoKeying => AUTO_KEYING_PANEL,
             TimelinePopup::TimeJump => TIME_JUMP_PANEL,
             TimelinePopup::PlayheadSnapping => PLAYHEAD_SNAPPING_PANEL,
@@ -129,7 +134,7 @@ static TIMELINE_OPERATIONS_BY_ID: LazyLock<HashMap<&'static str, TimelineOperati
 });
 
 impl TimelineOperation {
-    pub const ALL: [TimelineOperation; 17] = [
+    pub const ALL: [TimelineOperation; 18] = [
         TimelineOperation::JumpToStart,
         TimelineOperation::JumpToEnd,
         TimelineOperation::JumpToPreviousKey,
@@ -144,6 +149,7 @@ impl TimelineOperation {
         TimelineOperation::ToggleOverlays,
         TimelineOperation::Overlays,
         TimelineOperation::Popup(TimelinePopup::Playback),
+        TimelineOperation::Popup(TimelinePopup::KeyframingSettings),
         TimelineOperation::Popup(TimelinePopup::AutoKeying),
         TimelineOperation::Popup(TimelinePopup::TimeJump),
         TimelineOperation::Popup(TimelinePopup::PlayheadSnapping),

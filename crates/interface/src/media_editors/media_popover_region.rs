@@ -8,7 +8,7 @@ use crate::hit_path::region_event::{RegionEvent, RegionReply};
 use crate::layout::laid_out_region::LaidOutRegion;
 use crate::layout::region_view::RegionView;
 use crate::media_editors::clip_panel_content::add_clip_panel_content;
-use crate::media_editors::media_area_settings::MediaAreaSettings;
+use crate::media_editors::media_area_settings::{MediaAreaFlag, MediaAreaSettings};
 use crate::media_editors::media_editor_kind::MediaEditorKind;
 use crate::media_editors::media_popover_kind::MediaPopover;
 use crate::media_editors::melyth_media_editors_poll_reads::insert_media_poll_reads;
@@ -21,6 +21,7 @@ use crate::panels::panel_tables::tab_of_panel;
 use crate::panels::properties_content::PropertiesContent;
 use crate::region::live_property::LiveProperty;
 use crate::region::live_property_reading::live_property_of;
+use crate::region::playback_screen_rows::{SCREEN_OWNER, screen_row_of};
 use crate::region::tab_layout::{panels_of_tab, property_paths_of, region_layout_of};
 use crate::viewport_chrome::popover_block::PopoverBlock;
 use melyth_screen_values::screen_layout::other_editor::OtherEditor;
@@ -31,16 +32,38 @@ pub struct MediaPopoverShown {
     pub values: HashMap<String, ShownValue>,
 }
 
-fn popover_content_of(engine: &dyn SnapshotReads, editor: MediaEditorKind) -> PropertiesContent {
+const PLAYBACK_OWNER_ROOTS: [(&str, &str); 4] = [
+    ("Scene", "scene"),
+    ("ToolSettings", "scene.tool_settings"),
+    ("KeyingSetsAll", "scene.keying_sets_all"),
+    (SCREEN_OWNER, SCREEN_OWNER),
+];
+
+const AREA_OWNERS: [&str; 4] =
+    ["SpaceClipEditor", "SpaceClipOverlay", "SequencerTimelineOverlay", "SequencerCacheOverlay"];
+
+fn popover_content_of(engine: &dyn SnapshotReads, popover: MediaPopover) -> PropertiesContent {
+    let held_by_area = |owner: &str| (owner.to_owned(), owner.to_owned());
     let mut content = PropertiesContent::default();
 
-    match editor {
-        MediaEditorKind::Clip => {
+    content.owner_roots.extend(AREA_OWNERS.map(held_by_area));
+
+    match popover.editor() {
+        Some(MediaEditorKind::Clip) => {
             if let Some(clip) = engine.editors_movie_clip() {
                 add_clip_panel_content(clip, &mut content);
             }
         }
-        MediaEditorKind::Sequencer => add_sequencer_panel_content(None, &mut content),
+        Some(MediaEditorKind::Sequencer) => add_sequencer_panel_content(None, &mut content),
+        None => {
+            let owned = |(owner, root): (&str, &str)| (owner.to_owned(), root.to_owned());
+
+            content.owner_roots.extend(PLAYBACK_OWNER_ROOTS.map(owned));
+        }
+    }
+
+    if popover == MediaPopover::SequencerPlayback {
+        content.row_roots.push((MediaAreaFlag::ScrubbingRegion.path().to_owned(), "SpaceSequenceEditor".to_owned()));
     }
 
     content
@@ -51,6 +74,10 @@ fn popover_panels(popover: MediaPopover, content: &PropertiesContent) -> Vec<Pan
 
     let mut panels = panels_of_tab(tab, content);
 
+    if popover.editor().is_none() {
+        panels.retain(|panel| panel.id == popover.panel_id());
+    }
+
     for panel in &mut panels {
         panel.hides_header |= panel.id == popover.panel_id();
     }
@@ -59,22 +86,26 @@ fn popover_panels(popover: MediaPopover, content: &PropertiesContent) -> Vec<Pan
 }
 
 pub fn media_popover_shown(engine: &dyn SnapshotReads, popover: MediaPopover, area: &str) -> MediaPopoverShown {
-    let panels = popover_panels(popover, &popover_content_of(engine, popover.editor()));
+    let panels = popover_panels(popover, &popover_content_of(engine, popover));
     let settings = MediaAreaSettings::of(engine, area);
-    let editor = match popover.editor() {
+    let editor = popover.editor().map(|editor| match editor {
         MediaEditorKind::Clip => OtherEditor::Clip,
         MediaEditorKind::Sequencer => OtherEditor::Sequencer,
-    };
+    });
+    let screen_defaults = &engine.animation_area().defaults;
     let mut live: HashMap<String, LiveProperty> = property_paths_of(&panels)
         .into_iter()
         .map(|path| {
-            let row = settings.row_at(&path).unwrap_or_else(|| live_property_of(engine, &path));
+            let held = settings.row_at(&path).or_else(|| screen_row_of(screen_defaults, &path));
+            let row = held.unwrap_or_else(|| live_property_of(engine, &path));
 
             (path, row)
         })
         .collect();
 
-    insert_media_poll_reads(&mut live, &media_poll_facts_of(engine, editor));
+    if let Some(editor) = editor {
+        insert_media_poll_reads(&mut live, &media_poll_facts_of(engine, editor));
+    }
 
     let values: HashMap<String, ShownValue> =
         live.iter().map(|(path, property)| (path.clone(), property.value.clone())).collect();
@@ -118,6 +149,14 @@ impl MediaPopoverRegion {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_playback_popover_shows_its_own_panel_alone() {
+        let panels = popover_panels(MediaPopover::AutoKeying, &PropertiesContent::default());
+        let ids: Vec<&str> = panels.iter().map(|panel| panel.id.as_str()).collect();
+
+        assert_eq!(ids, ["TIME_PT_auto_keyframing"]);
+    }
 
     #[test]
     fn every_popover_draws_its_recorded_panels_without_the_first_header() {

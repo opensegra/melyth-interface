@@ -13,6 +13,8 @@ use crate::layout::region_frame::RegionType;
 use crate::layout::region_view::RegionView;
 use crate::popup::hosted_key::HostedPopoverOpening;
 use crate::timeline::frame_view::FrameView;
+use crate::timeline::playback_footer::{FooterCanvas, FooterSpace, PlaybackFrames, lay_out_footer};
+use crate::timeline::playback_footer_controls::FooterControls;
 use crate::timeline::timeline_operators::FRAME_CURRENT_PATH;
 use crate::tree::section_cuts::SectionCuts;
 use crate::tree::sectioned_part_tree::SectionedPartTree;
@@ -22,11 +24,10 @@ use melyth_interface_orchestrator::annotation_gesture::AnnotationGesture;
 
 use self::annotation::{MediaAnnotation, lay_out_annotations};
 use self::mask_transform::MaskTransform;
+use self::scrubbing::lay_out_scrubbing_region;
 
 use crate::media_editors::canvas_layout::{lay_out_clip_canvas, lay_out_notice};
 use crate::media_editors::clip_view_navigation::ClipViewPlace;
-use crate::media_editors::footer_controls::FooterControls;
-use crate::media_editors::footer_layout::{FooterInputs, lay_out_footer};
 use crate::media_editors::media_editor_operators::MediaEditorOperator;
 use crate::media_editors::media_editor_snapshot::{FrameTiming, MediaContent, MediaEditor, MediaEditorSnapshot};
 use crate::media_editors::media_geometry::{CHANNEL_HEIGHT_POINTS, MediaGeometry};
@@ -46,14 +47,12 @@ use crate::media_editors::sidebar_panels::{PanelSide, SidebarPanels};
 use crate::tree::node_id::TreePartId;
 use melyth_foundation::interface_theme::drawn_theme::DrawnTheme;
 
-const SCRUB_GESTURE_BASE: u64 = 1 << 49;
-const LARGEST_FRAME: f32 = 1_048_574.0;
 const DRAG_THRESHOLD_POINTS: f32 = 3.0;
 const ZOOM_SCROLL_PER_DOUBLING: f32 = 100.0;
 
 #[derive(Clone, Debug, PartialEq)]
 enum PointerGesture {
-    Scrub { gesture: u64, frame: i64 },
+    Scrub { gesture: u64, frame: i64, across_range: bool },
     Pan { last: RegionPoint },
     StripPress { start: RegionPoint, offset: StripOffset, was_selected: bool, extend: bool, dragging: bool },
     BackgroundPress,
@@ -107,8 +106,8 @@ fn run_operator(reply: &mut RegionReply, operation: PressedOperation) {
     reply.redraw = true;
 }
 
-fn popover_opening(panel: &str, below: PointRect) -> Option<RegionCommand> {
-    let popover = HostedPopoverOpening::Media(MediaPopover::of_panel(panel)?);
+fn popover_opening(panel: &str, in_sequencer: bool, below: PointRect) -> Option<RegionCommand> {
+    let popover = HostedPopoverOpening::Media(MediaPopover::opened_from(panel, in_sequencer)?);
 
     Some(RegionCommand::OpenHostedPopover { popover, below })
 }
@@ -152,6 +151,7 @@ mod clip_view;
 mod mask_transform;
 mod media_editor_preview;
 mod media_part_tree;
+mod scrubbing;
 mod side_panels;
 mod strip_scrolling;
 mod timeline_framing;
@@ -386,6 +386,10 @@ impl MediaEditorRegion {
                     }
                 }
 
+                if let Some(strip) = geometry.scrubbing {
+                    lay_out_scrubbing_region(&mut painter, strip, timing);
+                }
+
                 if let Some(notice) = &self.snapshot.notice {
                     let area = if view.shows_timeline() { geometry.rows } else { geometry.main };
 
@@ -436,22 +440,23 @@ impl MediaEditorRegion {
 
         let placed = painter.placer.take();
 
-        let mut footer_hits = std::mem::take(&mut self.footer.hits);
-
-        footer_hits.targets.clear();
+        self.footer.hits.targets.clear();
         if let (Some(footer), MediaContent::Sequencer { timing, playback, .. }) =
             (geometry.footer, &self.snapshot.content)
         {
-            let states = self.footer.states().clone();
-            let inputs = FooterInputs { timing, playback: *playback, states: &states };
-            let mut painter =
-                MediaPainter::new(&mut draw, &mut footer_hits, atlas, &self.theme, states.hovered, states.pressed);
+            let frames = PlaybackFrames {
+                current_frame: timing.current_frame,
+                frame_start: timing.frame_start,
+                frame_end: timing.frame_end,
+                frames_per_second: timing.frames_per_second,
+                use_preview_range: timing.use_preview_range,
+            };
+            let mut canvas = FooterCanvas { draw: &mut draw, atlas, theme: &self.theme };
 
-            lay_out_footer(&mut painter, footer, &inputs, &mut self.footer.kept, &mut self.footer.strip);
+            lay_out_footer(&mut canvas, footer, &FooterSpace::Sequencer, (frames, playback), &mut self.footer);
         }
 
-        hits.targets.extend(footer_hits.targets.iter().cloned());
-        self.footer.hits = footer_hits;
+        hits.targets.extend(self.footer.hits.targets.iter().cloned());
         cuts.cut(RegionType::Footer, draw.items.len(), hits.targets.len());
 
         let targets: Vec<_> = hits.targets.iter().cloned().collect();
@@ -655,11 +660,16 @@ impl MediaEditorRegion {
             Some((_, true, PressedOperation::Popover { panel })) => {
                 let below = self.target_at(point).map_or_else(PointRect::default, |target| target.rect);
 
-                reply.commands.extend(popover_opening(&panel, below));
+                let in_sequencer = self.snapshot.editor() == MediaEditor::Sequencer;
+
+                reply.commands.extend(popover_opening(&panel, in_sequencer, below));
             }
             Some((_, true, operation)) => run_operator(reply, operation),
             Some(_) => {}
-            None if geometry.scrub_strip.contains(point) => self.begin_scrub(point, geometry, reply),
+            None if geometry.scrubbing.is_some_and(|strip| strip.contains(point)) => {
+                self.begin_scrub(point, true, geometry, reply)
+            }
+            None if geometry.scrub_strip.contains(point) => self.begin_scrub(point, false, geometry, reply),
             None if geometry.rows.contains(point) && in_strips => self.gesture = Some(PointerGesture::BackgroundPress),
             None => {}
         }
@@ -764,14 +774,10 @@ impl MediaEditorRegion {
 
                 self.respond_in_panels(side, event, reply);
             }
-            Some(PointerGesture::Scrub { gesture, frame }) => {
-                let (gesture, frame) = (*gesture, *frame);
-                let under = self.frame_under(point, geometry);
+            Some(PointerGesture::Scrub { gesture, frame, across_range }) => {
+                let scrubbed = (*gesture, *frame, *across_range);
 
-                if under != frame {
-                    self.gesture = Some(PointerGesture::Scrub { gesture, frame: under });
-                    self.scrub_to(under, gesture, reply);
-                }
+                self.continue_scrub(point, scrubbed, geometry, reply);
             }
             Some(PointerGesture::Pan { last }) => {
                 let delta = RegionPoint { x: point.x - last.x, y: point.y - last.y };
@@ -910,38 +916,6 @@ impl MediaEditorRegion {
             MediaWidgetPress::ToolbarTab { tab } => self.tool_panels.show_tab(tab),
             _ => false,
         };
-    }
-
-    fn begin_scrub(&mut self, point: RegionPoint, geometry: &MediaGeometry, reply: &mut RegionReply) {
-        self.scrub_count += 1;
-
-        let gesture = SCRUB_GESTURE_BASE + self.scrub_count;
-        let frame = self.frame_under(point, geometry);
-
-        self.gesture = Some(PointerGesture::Scrub { gesture, frame });
-        self.scrub_to(frame, gesture, reply);
-    }
-
-    fn scrub_to(&mut self, frame: i64, gesture: u64, reply: &mut RegionReply) {
-        let MediaContent::Sequencer { timing, .. } = &mut self.snapshot.content else { return };
-        if timing.current_frame == frame as f32 {
-            return;
-        }
-
-        timing.current_frame = frame as f32;
-        self.forget_layout();
-        reply.redraw = true;
-        reply.commands.push(RegionCommand::SetProperty {
-            field: FRAME_CURRENT_PATH.to_owned().into(),
-            value: ShownValue::Whole(frame),
-            gesture: Some(gesture),
-        });
-    }
-
-    fn frame_under(&self, point: RegionPoint, geometry: &MediaGeometry) -> i64 {
-        let frame = self.frame_view(geometry).frame_at_x(point.x - geometry.rows.x);
-
-        frame.round().clamp(-LARGEST_FRAME, LARGEST_FRAME) as i64
     }
 
     fn pan_by(&mut self, delta: RegionPoint, geometry: &MediaGeometry, reply: &mut RegionReply) {

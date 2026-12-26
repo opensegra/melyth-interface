@@ -514,11 +514,11 @@ node	body	2	when		active	ToolSettings.use_proportional_fcurve
 node	body	3	when		property	property.proportional_edit_falloff	ToolSettings.proportional_edit_falloff		choice	Smooth	
 panel	bar.graph_editor.footer	GRAPH_HT_playback_controls	GRAPH_HT_playback_controls		0	0		
 node	body	0	when SpaceGraphEditor.mode == "DRIVERS" && context.active_editable_fcurve && FCurve.driver		spacer
-node	body	0	when SpaceGraphEditor.mode == "DRIVERS" && context.active_editable_fcurve && FCurve.driver		label	
+node	body	0	when SpaceGraphEditor.mode == "DRIVERS" && context.active_editable_fcurve && FCurve.driver		label	@driver.path
 node	body	0	when SpaceGraphEditor.mode == "DRIVERS" && context.active_editable_fcurve && FCurve.driver && Driver.variables		separator
-node	body	0	when SpaceGraphEditor.mode == "DRIVERS" && context.active_editable_fcurve && FCurve.driver && Driver.variables		label	
+node	body	0	when SpaceGraphEditor.mode == "DRIVERS" && context.active_editable_fcurve && FCurve.driver && Driver.variables		label	@driver.variables
 node	body	0	when SpaceGraphEditor.mode == "DRIVERS" && context.active_editable_fcurve && FCurve.driver && Driver.type == "SCRIPTED" && Driver.expression		separator
-node	body	0	when SpaceGraphEditor.mode == "DRIVERS" && context.active_editable_fcurve && FCurve.driver && Driver.type == "SCRIPTED" && Driver.expression		label	
+node	body	0	when SpaceGraphEditor.mode == "DRIVERS" && context.active_editable_fcurve && FCurve.driver && Driver.type == "SCRIPTED" && Driver.expression		label	@driver.expression
 node	body	0	when SpaceGraphEditor.mode != "DRIVERS" && Space.type != "SEQUENCE_EDITOR" && context.scene || SpaceGraphEditor.mode != "DRIVERS" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		operator	popover.TIME_PT_playback	Playback		
 node	body	0	when SpaceGraphEditor.mode != "DRIVERS" && Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.tool_settings && Space.type != "DOPESHEET_EDITOR" || SpaceGraphEditor.mode != "DRIVERS" && Space.type != "SEQUENCE_EDITOR" && context.scene && Scene.tool_settings && SpaceGraphEditor.mode != "TIMELINE" || SpaceGraphEditor.mode != "DRIVERS" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.tool_settings || SpaceGraphEditor.mode != "DRIVERS" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene && Scene.tool_settings && SpaceGraphEditor.mode != "TIMELINE"		operator	popover.TIME_PT_keyframing_settings			
 node	body	0	when SpaceGraphEditor.mode != "DRIVERS" && Space.type == "SEQUENCE_EDITOR" && context.sequencer_scene		property	property.use_scene_time_sync	WorkSpace.use_scene_time_sync	Sync Scene Time	toggle	0	

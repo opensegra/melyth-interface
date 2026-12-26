@@ -3,9 +3,10 @@ use melyth_interface::glyph_atlas::GlyphAtlas;
 use melyth_interface::layout::region_view::RegionView;
 use melyth_interface::media_editors::media_editor_region::MediaEditorRegion;
 use melyth_interface::media_editors::media_editor_snapshot::{
-    FrameTiming, MediaContent, MediaEditorSnapshot, MediaHeaderShown, PlaybackState, ShownRegions,
+    FrameTiming, MediaContent, MediaEditorSnapshot, MediaHeaderShown, ShownRegions,
 };
 use melyth_interface::media_editors::sequencer_preview_snapshot::SequencerViewShown;
+use melyth_interface::timeline::playback_state::PlaybackState;
 use melyth_interface_draw::draw_list::DrawItem;
 
 const SYSTEM_FONT_PATH: &str = "/System/Library/Fonts/SFNS.ttf";

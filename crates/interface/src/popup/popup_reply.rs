@@ -1,6 +1,7 @@
 use melyth_interface_draw::point_rect::PointRect;
 
 use crate::hit_path::menu_choice::ChoiceMenuOperation;
+use crate::hit_path::pressed_operation::PressedOperation;
 use crate::popup::popup_geometry::PopupPlacement;
 use crate::popup::popup_spec::PopupContent;
 
@@ -76,6 +77,7 @@ pub struct StackReply {
     pub opened: Vec<PopupId>,
     pub closed: Vec<PopupId>,
     pub choices: Vec<PopupChoice>,
+    pub operations: Vec<PressedOperation>,
     pub tooltip: Option<String>,
     pub frame: Option<PointRect>,
     pub animating: bool,

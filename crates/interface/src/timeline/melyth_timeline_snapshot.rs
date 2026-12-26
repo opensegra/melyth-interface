@@ -2,6 +2,7 @@ use crate::app_windows::app_window_snapshot::AppWindowSnapshot;
 use crate::region::frame_clock::FrameClock;
 use crate::region::property_press::property_action_of;
 use crate::timeline::melyth_editor_cache_strips::{active_object_cache_strips, cache_display_in, stored_flag};
+use crate::timeline::playback_state::active_keying_set_name;
 use crate::timeline::timeline_operators::{KEYS_FROM_SELECTED_ONLY_PATH, TimelineOperation};
 use crate::timeline::timeline_snapshot::{MarkedKey, TimelineSnapshot};
 use crate::tree::changed_fields::changes_stay_within;
@@ -81,6 +82,8 @@ pub fn timeline_snapshot(engine: &dyn SnapshotReads, preferences: Option<&AppWin
         playing: engine.is_playing(),
         auto_keying: keyframing.auto_keying,
         snap_playhead: keyframing.snap_playhead,
+        keyframe_type: keyframing.keyframe_type,
+        keying_set: active_keying_set_name(engine),
         use_preview_range: timing.use_preview_range,
         shows_markers: shows_markers_in(preferences),
         shows_subframe: timing.show_subframe,
@@ -135,6 +138,15 @@ pub fn timeline_action_of(engine: &dyn SnapshotReads, operation: TimelineOperati
         }
 
         return Some(Action::Data(DataAction::SetToolSettings { settings: Box::new(settings) }));
+    }
+
+    if matches!(operation, TimelineOperation::Play | TimelineOperation::PlayReverse) {
+        let reverse = operation == TimelineOperation::PlayReverse;
+
+        return Some(match engine.is_playing() {
+            true => AnimationAction::EndPlayback { restore_frame: false }.into(),
+            false => AnimationAction::StartPlayback { reverse }.into(),
+        });
     }
 
     if operation == TimelineOperation::ToggleKeysFromSelectedOnly {

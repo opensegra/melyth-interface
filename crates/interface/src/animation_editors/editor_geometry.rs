@@ -1,6 +1,6 @@
 use crate::layout::header_side::HeaderSide;
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_foundation::interface_theme::interface_scale::reference_scale_roots;
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::animation_editors::animation_editor_kind::AnimationEditorKind;
 use melyth_screen_values::screen_geometry::header_metrics::HEADER_POINTS;
@@ -124,6 +124,7 @@ pub struct EditorGeometry {
     pub rows: PointRect,
     pub marker_band: Option<PointRect>,
     pub sidebar: Option<PointRect>,
+    pub footer: Option<PointRect>,
     pub row_height_points: f32,
     pub row_step_points: f32,
 }
@@ -141,6 +142,24 @@ impl EditorGeometry {
         let width = width_points.max(0.0);
         let whole = PointRect::new(0.0, 0.0, width, height_points.max(0.0));
         let (header, body) = side.split(whole, HEADER_HEIGHT_POINTS);
+
+        Self { header, ..Self::of_body(editor, body, (channels_shown, sidebar_shown, markers_shown)) }
+    }
+
+    pub fn with_footer(self, editor: AnimationEditorKind, side: HeaderSide, markers_shown: bool) -> Self {
+        let body = PointRect::new(0.0, self.canvas.y, self.header.width, self.canvas.height);
+        let (footer, body) = side.split(body, HEADER_HEIGHT_POINTS);
+        let regions = (self.channel_list.width > 0.0, self.sidebar.is_some(), markers_shown);
+
+        Self { header: self.header, footer: Some(footer), ..Self::of_body(editor, body, regions) }
+    }
+
+    fn of_body(
+        editor: AnimationEditorKind,
+        body: PointRect,
+        (channels_shown, sidebar_shown, markers_shown): (bool, bool, bool),
+    ) -> Self {
+        let width = body.width;
         let (body_y, body_height) = (body.y, body.height);
         let list_width = if channels_shown { CHANNEL_LIST_WIDTH_POINTS.min(width * 0.5) } else { 0.0 };
         let sidebar_width = if sidebar_shown { SIDEBAR_WIDTH_POINTS.min((width - list_width) * 0.5) } else { 0.0 };
@@ -156,7 +175,8 @@ impl EditorGeometry {
         let rows_height = (body_height - scrub_height - first_row_skip).max(0.0);
 
         Self {
-            header,
+            header: PointRect::default(),
+            footer: None,
             channel_list: PointRect::new(0.0, body_y, list_width, body_height),
             canvas,
             scrub_strip,

@@ -66,7 +66,7 @@ fn area_type(editor: AnimationEditorKind) -> &'static str {
     }
 }
 
-fn reference_mode(editor: AnimationEditorKind, header: &HeaderFacts) -> &'static str {
+pub fn reference_mode(editor: AnimationEditorKind, header: &HeaderFacts) -> &'static str {
     match editor {
         AnimationEditorKind::Graph => "FCURVES",
         AnimationEditorKind::Drivers => "DRIVERS",

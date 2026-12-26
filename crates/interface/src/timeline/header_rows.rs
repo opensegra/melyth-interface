@@ -1,5 +1,6 @@
 use std::collections::HashMap;
 
+use melyth_action_values::document::keyframe::KeyframeType;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_foundation::interface_theme::space_colours::SpaceKind;
 use melyth_interface_draw::layout_tree::PropertyControl;
@@ -40,6 +41,8 @@ const RANGE_FIELD_WIDTH: BarWidth = BarWidth::LabelFit { pad_units: LABEL_PAD_UN
 const FRAME_FIELD_WIDTH: BarWidth = BarWidth::LabelFit { pad_units: FRAME_PAD_UNITS, value_units: NUMBER_FIELD_UNITS };
 const FRAME_FLOAT_PATH: &str = "scene.frame_float";
 const SUBFRAME_PLACES: u8 = 2;
+
+const NO_KEYING_SET_LABEL: &str = "Keying";
 
 const FRAME_JUMP: &str = "screen.frame_jump";
 const KEYFRAME_JUMP: &str = "screen.keyframe_jump";
@@ -241,6 +244,28 @@ fn pressed(operation: TimelineOperation, icon: Option<&str>, tooltip: &str, look
     }
 }
 
+fn keyframe_type_icon(keyframe_type: KeyframeType) -> &'static str {
+    match keyframe_type {
+        KeyframeType::Keyframe => "KEYTYPE_KEYFRAME_VEC",
+        KeyframeType::Breakdown => "KEYTYPE_BREAKDOWN_VEC",
+        KeyframeType::MovingHold => "KEYTYPE_MOVING_HOLD_VEC",
+        KeyframeType::Extreme => "KEYTYPE_EXTREME_VEC",
+        KeyframeType::Jitter => "KEYTYPE_JITTER_VEC",
+        KeyframeType::Generated => "KEYTYPE_GENERATED_VEC",
+    }
+}
+
+fn keyframing_settings_opener(snapshot: &TimelineSnapshot) -> BarOperation {
+    BarOperation::Pressed {
+        operation: PressedOperation::Timeline(TimelineOperation::Popup(TimelinePopup::KeyframingSettings)),
+        icon: Some(keyframe_type_icon(snapshot.keyframe_type).to_owned()),
+        tooltip: "Active keying set and keyframing settings".to_owned(),
+        look: Some(RowLook::PLAIN.menu()),
+        label: Some(snapshot.keying_set.clone().unwrap_or_else(|| NO_KEYING_SET_LABEL.to_owned())),
+        enabled: true,
+    }
+}
+
 fn arriving(operation: BarOperation) -> BarOperation {
     match operation {
         BarOperation::Pressed { operation, icon, tooltip, look, label, .. } => {
@@ -267,6 +292,12 @@ impl PlaybackBar {
             shown: shown_values(snapshot),
             states: PanelStateContext::default(),
         }
+    }
+
+    pub fn reading(mut self, reads: impl IntoIterator<Item = (&'static str, ShownValue)>) -> PlaybackBar {
+        self.read.extend(reads.into_iter().map(|(path, shown)| (path.to_owned(), shown)));
+
+        self
     }
 
     pub fn rows(&self, space: &str, region: &str) -> Vec<PanelRow> {
@@ -345,6 +376,7 @@ fn bar_operations(snapshot: &TimelineSnapshot) -> HashMap<String, BarOperation> 
         (recorded.to_owned(), pressed(TimelineOperation::Popup(popup), None, tooltip, look))
     }));
     operations.extend([
+        ("popover.TIME_PT_keyframing_settings".to_owned(), keyframing_settings_opener(snapshot)),
         (
             "ToolSettings.use_keyframe_insert_auto".to_owned(),
             pressed(
@@ -408,6 +440,8 @@ pub fn playback_shape(snapshot: &TimelineSnapshot, unit: f32) -> u64 {
         snapshot.snap_playhead,
         snapshot.shows_subframe,
         snapshot.use_preview_range,
+        keyframe_type_icon(snapshot.keyframe_type),
+        snapshot.keying_set.as_deref(),
     ))
 }
 

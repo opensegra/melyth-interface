@@ -3,12 +3,21 @@ use crate::animation_editors::animation_snapshot::FrameRange;
 use crate::animation_editors::editor_colours::canvas_back;
 use crate::hit_path::region_event::RegionReply;
 use crate::layout::header_side::HeaderSide;
-use crate::layout::region_frame::{PlacedRegion, RegionType};
+use crate::layout::region_frame::{PlacedRegion, RegionAlignment, RegionType};
 use crate::screen::area_family::AreaFamily;
 use crate::screen::part_region::{PartRegion, is_region_placed};
 use crate::screen::part_tree_view::PartTreeView;
 use crate::tree::kept_region::KeptRegion;
 use crate::tree::placed_tree::PlacedTree;
+
+fn footer_side_of(placed: &[PlacedRegion]) -> Option<HeaderSide> {
+    let footer = placed.iter().find(|shown| shown.region == RegionType::Footer && shown.rect.is_some())?;
+
+    Some(match footer.alignment == RegionAlignment::Top {
+        true => HeaderSide::Top,
+        false => HeaderSide::Bottom,
+    })
+}
 
 impl PartRegion for AnimationEditorsRegion {
     part_region_identity!();
@@ -50,6 +59,7 @@ impl PartRegion for AnimationEditorsRegion {
         let shows_sidebar = is_region_placed(placed, RegionType::Ui);
 
         self.set_header_side(HeaderSide::of_placed(placed));
+        self.set_footer_side(footer_side_of(placed));
 
         if AnimationEditorsRegion::sidebar_shown(self) != shows_sidebar {
             self.set_sidebar_shown(shows_sidebar);

@@ -5,8 +5,8 @@ use crate::media_editors::cache_marks::CacheMarks;
 use crate::media_editors::media_area_settings::{MediaAreaFlag, MediaAreaSettings};
 use crate::media_editors::media_editor_operators::MediaEditorOperator;
 use crate::media_editors::media_editor_snapshot::{
-    ContentNotice, FrameTiming, MediaContent, MediaEditorSnapshot, MediaHeaderShown, PlaybackState, ShownRegions,
-    SidebarTab, ToolButton,
+    ContentNotice, FrameTiming, MediaContent, MediaEditorSnapshot, MediaHeaderShown, ShownRegions, SidebarTab,
+    ToolButton,
 };
 use crate::media_editors::melyth_media_editors_clip_commands::clip_header_action;
 use crate::media_editors::melyth_media_editors_clip_content::{clip_canvas_of, shown_view};
@@ -19,6 +19,7 @@ use crate::media_editors::melyth_media_editors_sidebar::{
     clip_sidebar_tabs, clip_toolbar_tabs, sequencer_sidebar_tabs, shows_the_editors_clip, shows_the_sequencer_picture,
 };
 use crate::region::property_press::property_action_of;
+use crate::timeline::playback_state::playback_state_of;
 use melyth_action_values::animation_core_values::marker_operations::MarkerOperation;
 use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::sequencer::strip::view::OverlayFrameType;
@@ -207,16 +208,7 @@ pub fn frame_timing_of(engine: &dyn SnapshotReads, settings: &MediaAreaSettings<
         frame_end,
         frames_per_second,
         use_preview_range: timing.use_preview_range,
-    }
-}
-
-pub fn playback_state_of(engine: &dyn SnapshotReads) -> PlaybackState {
-    let keyframing = &engine.tool_settings().keyframing;
-
-    PlaybackState {
-        playing: engine.is_playing(),
-        auto_keying: keyframing.auto_keying,
-        snap_playhead: keyframing.snap_playhead,
+        shows_scrubbing_region: settings.shows(MediaAreaFlag::ScrubbingRegion),
     }
 }
 

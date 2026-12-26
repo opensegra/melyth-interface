@@ -48,6 +48,7 @@ pub mod panel_engine_reads;
 pub mod path_key_quoting;
 pub mod physics_card_kind;
 pub mod plane_track_image_rows;
+pub mod playback_screen_rows;
 pub mod properties_area_state;
 pub mod properties_context_row;
 pub mod properties_editor;

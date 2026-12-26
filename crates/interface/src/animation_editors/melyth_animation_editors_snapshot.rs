@@ -21,6 +21,7 @@ use crate::app_windows::app_window_snapshot::AppWindowSnapshot;
 use crate::panels::header_menu::HeaderMenu;
 use crate::region::frame_clock::FrameClock;
 use crate::timeline::melyth_editor_cache_strips::{active_object_cache_strips, cache_display_in};
+use crate::timeline::playback_state::playback_state_of;
 use melyth_action_values::animation_core_values::animation_channels::AnimationChannelKind;
 use melyth_action_values::animation_core_values::animation_channels::shown_rows_of;
 use melyth_action_values::animation_core_values::animation_channels::{
@@ -462,6 +463,7 @@ pub fn animation_editors_snapshot(
         cursor_value: area_state.defaults.real(&cursor_value_key(area), 0.0) as f32,
         cache_display,
         cache_strips,
+        playback: playback_state_of(engine),
         ..AnimationEditorsSnapshot::default()
     };
 

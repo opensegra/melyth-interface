@@ -8,6 +8,7 @@ use glam::Vec2;
 use melyth_actions::keymap_requests::keymap_spaces::KeymapSpaces;
 use melyth_hosting::ffi_host::melyth_engine::MelythEngine;
 use melyth_hosting::ffi_screen::file_select_actions::opened_project_file;
+use melyth_hosting::ffi_screen::melyth_playback::advanced_playback;
 use melyth_hosting::ffi_screen::melyth_popup_hosted::{adopt_hosted_events, hosted_popover_of};
 use melyth_hosting::ffi_screen::melyth_screen_app_operators::{PointerPlace, pointer_place_of, ran_app_operator};
 use melyth_hosting::ffi_screen::melyth_screen_commands::{advanced_screen, drop_node_asset, routed_event};
@@ -797,6 +798,7 @@ impl InterfaceSession {
     pub fn advance(&mut self, elapsed_seconds: f32) -> bool {
         let views_moved = self.advanced_views();
         let jobs_advanced = self.melyth.engine.advance_jobs();
+        let played = advanced_playback(&mut self.melyth, elapsed_seconds);
 
         self.auto_saved_when_due(Instant::now());
 
@@ -805,7 +807,7 @@ impl InterfaceSession {
         let redraws = self.advanced_popups(elapsed_seconds);
         let others_redraw = self.advanced_secondary_windows(elapsed_seconds);
 
-        views_moved || jobs_advanced || published || redraws || others_redraw
+        views_moved || jobs_advanced || played || published || redraws || others_redraw
     }
 
     pub fn wants_frames(&self) -> bool {
@@ -814,6 +816,7 @@ impl InterfaceSession {
             || self.blinks_a_caret()
             || self.secondary_windows_want_frames()
             || self.views_animating
+            || self.melyth.playback.is_running()
             || self.melyth.engine.evaluation_pending()
             || self.melyth.engine.jobs_running()
             || any_part_preparing()

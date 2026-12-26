@@ -24,12 +24,6 @@ pub fn clip_metadata_back() -> Rgba {
 }
 
 pub const TRANSPARENT: Rgba = rgba_of_hex(0x0000_0000);
-pub fn header_back() -> Rgba {
-    space_colours(SpaceKind::Sequencer).header
-}
-pub fn header_edge() -> Rgba {
-    default_theme().regular.outline
-}
 pub fn region_edge() -> Rgba {
     default_theme().regular.outline
 }
