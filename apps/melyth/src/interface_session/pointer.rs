@@ -85,7 +85,10 @@ impl InterfaceSession {
             RegionEvent::PointerPressed { point, button, modifiers, clicks } => {
                 if let Some(operation) = self.waiting_region_operation.take() {
                     if *button == LogicalPointerButton::Primary {
-                        self.began_region_gesture_at(&operation, *point, *point, *modifiers);
+                        match &operation {
+                            PressedOperation::NodeTool(tool) => self.ran_node_tool_at(tool, Some(*point)),
+                            _ => self.began_region_gesture_at(&operation, *point, *point, *modifiers),
+                        };
                     }
 
                     return true;

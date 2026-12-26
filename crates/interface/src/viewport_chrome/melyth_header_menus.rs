@@ -1,6 +1,8 @@
 use crate::panels::header_menu::HeaderMenu;
 use crate::viewport_chrome::chrome_mode::{ChromeMode, ChromeObjectKind};
 
+pub const NODE_TOOLS_MENU: &str = "GEO_MT_node_operator_unassigned";
+const NODE_TOOLS_TITLE: &str = "Unassigned Node Tools";
 const VIEW_MENU: (&str, &str) = ("View", "VIEW3D_MT_view");
 
 pub fn header_menus_of(mode: ChromeMode, object_kind: Option<ChromeObjectKind>) -> Vec<HeaderMenu> {
@@ -46,6 +48,10 @@ pub fn header_menus_of(mode: ChromeMode, object_kind: Option<ChromeObjectKind>) 
     }
 
     menus
+}
+
+pub fn node_tools_menu() -> HeaderMenu {
+    header_menu(NODE_TOOLS_TITLE, NODE_TOOLS_MENU)
 }
 
 fn push_edit_menus(menus: &mut Vec<HeaderMenu>, kind: ChromeObjectKind) {

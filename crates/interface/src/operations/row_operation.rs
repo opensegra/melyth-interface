@@ -173,12 +173,11 @@ const TEMPLATES: [(PanelTemplate, &str); 70] = [
     (PanelTemplate::StatusInfo, "status_info"),
 ];
 
-const ARRIVING_TEMPLATES: [(PanelTemplate, &str); 6] = [
+const ARRIVING_TEMPLATES: [(PanelTemplate, &str); 5] = [
     (PanelTemplate::CollectionImporter, "#2300"),
     (PanelTemplate::Icon, "#2300"),
     (PanelTemplate::ImageStereo3d, "#2300"),
     (PanelTemplate::LightLinkingCollection, "#2300"),
-    (PanelTemplate::NodeOperatorAssetRootItems, "#156"),
     (PanelTemplate::NodeOperatorRegistrationErrors, "#156"),
 ];
 

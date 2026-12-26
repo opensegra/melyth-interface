@@ -39,6 +39,7 @@ impl InterfaceSession {
         list_named_rows(&mut spec, &*self.melyth.engine.published_snapshot());
         self.listed_node_menus(&mut spec);
         self.connected_menu_settings(&mut spec);
+        self.listed_tool_group(&mut spec);
 
         self.popups.open(spec, &mut self.atlas).is_ok()
     }

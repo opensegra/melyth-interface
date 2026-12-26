@@ -5,6 +5,7 @@ pub mod l16_adaptive_ui;
 pub mod menu_setting;
 pub mod new_node;
 pub mod node_editor_operator;
+pub mod node_tool_run;
 pub mod operation_parsing;
 pub mod operator_routes;
 pub mod place_modifiers;

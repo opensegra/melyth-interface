@@ -28,6 +28,7 @@ use crate::preferences_editor::preferences_header::AUTO_SAVE_PATH;
 use crate::preferences_editor::preferences_values::preference_value;
 use crate::region::live_property_reading::live_property_of;
 use crate::screen::area_family::AreaFamily;
+use crate::screen::colour_space_menu::{COLOUR_SPACE_MENU, colour_space_rows};
 use crate::screen::screen_area::ScreenArea;
 use crate::text_editors::text_editor_region::TextEditorRegion;
 use crate::text_editors::view_flag::ViewFlag;
@@ -478,6 +479,16 @@ impl MenuSettingSite<'_> {
 
     pub fn connect_menu(&self, spec: &mut PopupSpec) {
         if let PopupContent::MenuList(list) = &mut spec.content {
+            if list.searched_menu.as_deref() == Some(COLOUR_SPACE_MENU) {
+                let spaces = colour_space_rows(self.area, self.engine);
+
+                if !spaces.is_empty() {
+                    list.rows = spaces;
+
+                    return;
+                }
+            }
+
             self.connect_rows(&mut list.rows);
         }
     }
