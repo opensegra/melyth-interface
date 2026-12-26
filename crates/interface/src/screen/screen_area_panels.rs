@@ -17,6 +17,9 @@ impl InterfaceScreen {
             if region == RegionType::Hud {
                 self.ask_area(area_id);
             }
+            if region == RegionType::AssetShelf {
+                self.sync_docks();
+            }
 
             return true;
         }

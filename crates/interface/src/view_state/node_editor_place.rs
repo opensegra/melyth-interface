@@ -39,4 +39,8 @@ impl NodeEditorPlace {
     pub fn tree(&self) -> Option<u64> {
         self.path.last().copied()
     }
+
+    pub fn root_tree(&self) -> Option<u64> {
+        self.path.first().copied()
+    }
 }

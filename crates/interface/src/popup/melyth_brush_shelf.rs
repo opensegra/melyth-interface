@@ -1,5 +1,6 @@
 use crate::popup::asset_shelf_spec::AssetShelfSpec;
 use crate::popup::melyth_shelf_spec::shelf_spec_of;
+use crate::popup::shelf_listing::listed_shelf_entries;
 use crate::popup::shelf_view::ShelfView;
 use crate::popup::stroke_brush_shelf::stroke_shelf_content;
 use crate::region::stroke_brush_owner::stroke_brush_name;
@@ -22,10 +23,17 @@ pub fn brush_shelf_content(engine: &dyn SnapshotReads) -> Option<AssetShelfConte
 }
 
 pub fn brush_shelf_spec(engine: &dyn SnapshotReads, content: &AssetShelfContent, view: &ShelfView) -> AssetShelfSpec {
-    let chosen = match engine.mode_facts().grease_pencil_mode {
-        Some(mode) => stroke_brush_name(engine, mode),
-        None => engine.active_paint_mode().and_then(|mode| engine.active_brush(mode)?.bundled),
-    };
+    if let Some(mode) = engine.mode_facts().grease_pencil_mode {
+        return shelf_spec_of(engine, content, stroke_brush_name(engine, mode), view);
+    }
 
-    shelf_spec_of(engine, content, chosen, view)
+    let chosen = engine
+        .active_paint_mode()
+        .and_then(|mode| engine.active_brush(mode))
+        .map(|brush| brush.bundled.unwrap_or(brush.name));
+    let mut spec = shelf_spec_of(engine, content, chosen, view);
+
+    spec.list_assets(listed_shelf_entries(engine));
+
+    spec
 }

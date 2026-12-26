@@ -9,7 +9,7 @@ use melyth_render_core::interface_icons::brush_previews::brush_preview_picture;
 use crate::hit_path::menu_choice::ChoiceMenuOperation;
 use crate::hit_path::pressed_operation::PressedOperation;
 use crate::operations::shelf_pick::ShelfPick;
-use crate::popup::asset_shelf_spec::{AssetShelfSpec, ShelfEntry};
+use crate::popup::asset_shelf_spec::{AssetShelfSpec, LOCAL_SHELF_LIBRARY, ShelfEntry};
 use crate::popup::menu_list_spec::{MenuListSpec, MenuRow};
 use crate::popup::popup_colours::{
     BUTTON_INNER_HOVER, DISABLED_ALPHA, PREVIEW_TINT, TILE_OUTLINE_ACTIVE, TRANSPARENT, button_outline, field_inner,
@@ -115,10 +115,6 @@ impl AssetShelfRegion {
     }
 
     pub fn shown_entries(&self) -> Vec<usize> {
-        if self.spec.library == "local" {
-            return Vec::new();
-        }
-
         let search = self.search.to_lowercase();
 
         self.spec
@@ -126,7 +122,8 @@ impl AssetShelfRegion {
             .iter()
             .enumerate()
             .filter(|(_, entry)| {
-                (self.spec.tab.is_empty() || entry.catalog == self.spec.tab)
+                entry.is_in_library(&self.spec.library)
+                    && (self.spec.tab.is_empty() || entry.catalog == self.spec.tab)
                     && !self.spec.hidden_catalogs.contains(&entry.catalog)
                     && (search.is_empty() || entry.name.to_lowercase().contains(&search))
             })
@@ -134,8 +131,16 @@ impl AssetShelfRegion {
             .collect()
     }
 
+    fn library_catalogs(&self) -> impl Iterator<Item = &String> {
+        let library = &self.spec.library;
+
+        self.spec.catalogs.iter().filter(move |catalog| {
+            self.spec.entries.iter().any(|entry| entry.catalog == **catalog && entry.is_in_library(library))
+        })
+    }
+
     fn shown_catalogs(&self) -> Vec<String> {
-        self.spec.catalogs.iter().filter(|catalog| !self.spec.hidden_catalogs.contains(catalog)).cloned().collect()
+        self.library_catalogs().filter(|catalog| !self.spec.hidden_catalogs.contains(catalog)).cloned().collect()
     }
 
     fn top_inset(&self) -> f32 {
@@ -343,7 +348,10 @@ impl AssetShelfRegion {
             ShelfPart::Tile(index) => match self.spec.entries.get(index) {
                 Some(entry) if entry.enabled => RegionPopupReply::picked(
                     entry.name.clone(),
-                    shelf_picked(ShelfPick::Brush(entry.name.clone())),
+                    shelf_picked(match &entry.asset {
+                        Some(asset) => ShelfPick::BrushAsset(asset.clone()),
+                        None => ShelfPick::Brush(entry.name.clone()),
+                    }),
                     true,
                 ),
                 _ => RegionPopupReply::default(),
@@ -382,7 +390,7 @@ impl AssetShelfRegion {
             tooltip: None,
             ..MenuRow::default()
         });
-        let catalogs = self.spec.catalogs.iter().enumerate().map(|(index, catalog)| MenuRow {
+        let catalogs = self.library_catalogs().enumerate().map(|(index, catalog)| MenuRow {
             key: format!("catalog.{catalog}"),
             operation: Some(shelf_operation(ShelfPick::Catalog(catalog.clone()))),
             label: catalog.clone(),
@@ -583,7 +591,8 @@ impl AssetShelfRegion {
         let preview = self.spec.preview_points;
 
         if shown.is_empty() {
-            let message = if self.spec.library == "local" { "No assets in this file" } else { "No assets match" };
+            let message =
+                if self.spec.library == LOCAL_SHELF_LIBRARY { "No assets in this file" } else { "No assets match" };
 
             painter.text_centred_in(area, message, menu_text_dimmed());
 

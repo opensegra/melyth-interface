@@ -151,6 +151,16 @@ fn catalogue_paths_into(entry: &CatalogTreeItem, parent: &str, paths: &mut Vec<(
     paths.push((entry.catalog_id, path));
 }
 
+pub fn catalogue_paths(tree: &CatalogTree) -> Vec<(CatalogId, String)> {
+    let mut paths = Vec::new();
+
+    for entry in tree.root_items.values() {
+        catalogue_paths_into(entry, "", &mut paths);
+    }
+
+    paths
+}
+
 fn sort_assets(assets: &mut [AssetListEntry], sort: BrowserSortColumn, tree: &CatalogTree) {
     if sort != BrowserSortColumn::AssetCatalog {
         assets.sort_by(|first, second| natural_order(&first.name, &second.name));
@@ -158,12 +168,7 @@ fn sort_assets(assets: &mut [AssetListEntry], sort: BrowserSortColumn, tree: &Ca
         return;
     }
 
-    let mut paths = Vec::new();
-
-    for entry in tree.root_items.values() {
-        catalogue_paths_into(entry, "", &mut paths);
-    }
-
+    let paths = catalogue_paths(tree);
     let path_of = |asset: &AssetListEntry| {
         paths.iter().find(|(id, _)| *id == asset.metadata.catalog_id && !id.is_nil()).map(|(_, path)| path.as_str())
     };

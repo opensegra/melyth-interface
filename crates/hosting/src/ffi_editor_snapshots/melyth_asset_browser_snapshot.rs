@@ -33,6 +33,7 @@ pub fn adopt_asset_browser_read(
 ) {
     adopt_asset_browser_facts(state, &facts);
     state.active_block = facts.active.active_data_block();
+    state.active_asset = facts.active.asset.clone();
     engine.note_active_asset_browser(facts.active);
 }
 

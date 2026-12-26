@@ -1,5 +1,6 @@
 use crate::data_browsers::asset_browser_settings::AssetBrowserSettings;
 use crate::data_browsers::file_browser_snapshot::{BrowserDisplayMode, BrowserSortColumn};
+use melyth_action_values::asset_catalog::active_asset_browser::BrowsedAsset;
 use melyth_action_values::asset_catalog::data_block::AssetDataBlock;
 use melyth_action_values::document::preview_subject::PreviewSubject;
 use melyth_foundation::file_browser_view::file_selection::FileSelection;
@@ -25,6 +26,7 @@ pub struct AssetBrowserViewState {
     pub toggled_details: BTreeSet<String>,
     pub shows_catalogue_details: bool,
     pub active_block: Option<AssetDataBlock>,
+    pub active_asset: Option<BrowsedAsset>,
     pub selection: FileSelection,
     pub listed_keys: Vec<String>,
     pub preview_sources: Vec<(PictureId, PreviewSubject)>,
@@ -51,6 +53,7 @@ impl AssetBrowserViewState {
             toggled_details: BTreeSet::new(),
             shows_catalogue_details: false,
             active_block: None,
+            active_asset: None,
             selection: FileSelection::new(),
             listed_keys: Vec::new(),
             preview_sources: Vec::new(),

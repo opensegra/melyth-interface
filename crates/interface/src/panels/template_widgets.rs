@@ -20,6 +20,8 @@ const BRUSH_CARD_POINTS: f32 = 136.0;
 const TRACK_PREVIEW_POINTS: f32 = 120.0;
 
 pub const IMAGE_INFORMATION: &str = "image_information";
+pub const REGISTRATION_ERRORS: &str = "node_operator_registration_errors";
+const ERROR_ICON: &str = "ERROR";
 pub const BEVEL_PROFILE_CURVE: &str = "bevel_profile";
 
 pub fn texture_user_path() -> &'static str {
@@ -119,6 +121,7 @@ pub fn template_widget_nodes(site: &TemplateSite<'_>, content: &PropertiesConten
         PanelTemplate::MovieclipInformation => {
             Some(information_nodes(template_text(TemplateText::ClipInformationKey), content))
         }
+        PanelTemplate::NodeOperatorRegistrationErrors => Some(registration_error_nodes(content)),
         PanelTemplate::ImageInformation => Some(information_nodes(IMAGE_INFORMATION, content)),
         PanelTemplate::TextureUser => Some(texture_user_nodes(content)),
         PanelTemplate::Palette => Some(palette_template_rows(content.palette)),
@@ -147,6 +150,15 @@ fn metadata_nodes(fields: &[(String, String)]) -> Vec<PanelRow> {
     fields
         .iter()
         .map(|(name, text)| PanelRow::Row { children: vec![labelled(name), labelled(text)], aligned: false })
+        .collect()
+}
+
+fn registration_error_nodes(content: &PropertiesContent) -> Vec<PanelRow> {
+    content
+        .computed_texts
+        .iter()
+        .filter(|(found, _)| found == REGISTRATION_ERRORS)
+        .map(|(_, text)| PanelRow::Label { text: text.clone(), icon: Some(ERROR_ICON.to_owned()) })
         .collect()
 }
 

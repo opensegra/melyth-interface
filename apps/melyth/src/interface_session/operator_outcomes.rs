@@ -50,6 +50,7 @@ impl InterfaceSession {
             .or_else(|| self.ran_keymap_operator(operation))
             .or_else(|| self.ran_studio_light_operator(operation))
             .or_else(|| self.ran_pose_asset_operator(operation))
+            .or_else(|| self.ran_asset_file_operator(operation))
             .or_else(|| self.ran_repeat_operator(operation))
             .or_else(|| self.ran_window_operator(operation))
             .or_else(|| self.ran_batch_rename(operation))

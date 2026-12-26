@@ -1,5 +1,6 @@
 use super::*;
 use melyth_interface::popup::hosted_key::HostedKey;
+use melyth_interface::popup::pose_asset_menu::ASSET_BROWSER_CONTEXT_MENU;
 use melyth_interface::region::melyth_region_widgets::paint_mode_of;
 use melyth_interface::screen::melyth_popup_hosted::hosted_popover_spec;
 use melyth_interface::screen::named_row_menus::list_named_rows;
@@ -38,6 +39,9 @@ impl InterfaceSession {
         list_stroke_layers(&mut spec, &*self.melyth.engine.published_snapshot());
         list_named_rows(&mut spec, &*self.melyth.engine.published_snapshot());
         self.listed_node_menus(&mut spec);
+        if menu == ASSET_BROWSER_CONTEXT_MENU {
+            self.listed_pose_rows(&mut spec);
+        }
         self.connected_menu_settings(&mut spec);
         self.listed_tool_group(&mut spec);
 

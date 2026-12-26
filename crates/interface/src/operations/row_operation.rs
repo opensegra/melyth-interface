@@ -181,11 +181,8 @@ const TEMPLATES: [(PanelTemplate, &str); 74] = [
     (PanelTemplate::StatusInfo, "status_info"),
 ];
 
-const ARRIVING_TEMPLATES: [(PanelTemplate, &str); 3] = [
-    (PanelTemplate::CollectionImporter, "#2300"),
-    (PanelTemplate::Icon, "#2300"),
-    (PanelTemplate::NodeOperatorRegistrationErrors, "#156"),
-];
+const ARRIVING_TEMPLATES: [(PanelTemplate, &str); 2] =
+    [(PanelTemplate::CollectionImporter, "#2300"), (PanelTemplate::Icon, "#2300")];
 
 impl PanelTemplate {
     pub fn arrival(self) -> Option<&'static str> {

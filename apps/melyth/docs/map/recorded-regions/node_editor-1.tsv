@@ -13,7 +13,7 @@ node_editor	header.node.overlays	NODE_PT_overlay	Overlays	table	crates/interface
 node_editor	header.node.gizmos	NODE_PT_gizmo_display	Gizmos	table	crates/interface/data/interface/panels/panels_header.tsv
 node_editor	header.node.slots	NODE_PT_material_slots	Slot	table	crates/interface/data/interface/panels/panels_header.tsv
 node_editor	header.node.tool	NODE_PT_geometry_node_tool_mode	Modes	table	crates/interface/data/interface/panels/panels_header.tsv
-node_editor	header.node.tool	NODE_PT_geometry_node_tool_options	Options	table	crates/interface/data/interface/panels/panels_header.tsv
+node_editor	header.node.tool_options	NODE_PT_geometry_node_tool_options	Options	table	crates/interface/data/interface/panels/panels_header.tsv
 node_editor	header.node.tool_object_types	NODE_PT_geometry_node_tool_object_types	Object Types	table	crates/interface/data/interface/panels/panels_header.tsv
 node_editor	header.node.color_presets	NODE_PT_node_color_presets	Color Presets	table	crates/interface/data/interface/panels/panels_header.tsv
 node_editor	toolbar.node.tools	NODE_PT_tools_active	Tools	unbuilt	

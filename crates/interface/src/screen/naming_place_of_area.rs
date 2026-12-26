@@ -14,7 +14,10 @@ fn naming_space_of(entry: &ScreenEntry, workspace: &str, area: i64) -> NamingSpa
         ScreenEditor::Nodes { .. } => {
             let place = entry.hosts.node_places.get(&(workspace.to_owned(), area));
 
-            NamingSpace::Nodes { tree: place.and_then(|place| place.tree()) }
+            NamingSpace::Nodes {
+                root: place.and_then(|place| place.root_tree()),
+                tree: place.and_then(|place| place.tree()),
+            }
         }
         ScreenEditor::Animation { kind } => NamingSpace::Animation(*kind),
         _ => NamingSpace::Scene,

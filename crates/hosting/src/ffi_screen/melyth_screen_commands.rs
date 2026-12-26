@@ -21,10 +21,10 @@ use melyth_interface::media_editors::media_popover_kind::MediaPopover;
 use melyth_interface::operations::node_editor_operator::NodeEditorOperator;
 use melyth_interface::operations::row_operation::AppWindowOperation;
 use melyth_interface::popup::hosted_key::{HostedKey, HostedPopoverOpening};
-use melyth_interface::popup::melyth_brush_shelf::brush_shelf_content;
 use melyth_interface::popup::popup_identity::PopupIdentity;
 use melyth_interface::popup::popup_spec::PopupContent;
 use melyth_interface::popup::popup_spec::PopupSpec;
+use melyth_interface::popup::viewport_shelf::viewport_shelf_content;
 use melyth_interface::screen::area_family::AreaFamily;
 use melyth_interface::screen::interface_screen::InterfaceScreen;
 use melyth_interface::screen::melyth_popup_hosted::hosted_popover_spec;
@@ -356,7 +356,7 @@ fn route_operator(
     }
 
     if let PressedOperation::AssetShelf(pick) = operation
-        && let Some(content) = brush_shelf_content(&*run.melyth.engine.published_snapshot())
+        && let Some(content) = viewport_shelf_content(&*run.melyth.engine.published_snapshot())
         && area.dock.as_ref().and_then(|dock| dock.shelf_id()) == Some(content.id.as_str())
     {
         run.outcome.engine_changed |= applied_brush_shelf_pick(run.melyth, run.hosts, pick);

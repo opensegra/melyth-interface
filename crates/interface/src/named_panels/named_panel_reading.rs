@@ -7,6 +7,7 @@ use melyth_interface_draw::layout_tree::PropertyControl;
 
 use crate::named_panels::active_name::{active_name_plan, active_name_reads, marker_name_plan, marker_name_reads};
 use crate::named_panels::named_panel::{NamedPanel, NamingPlace};
+use crate::named_panels::node_tool_panels::{node_tool_errors, node_tool_plan, node_tool_reads};
 use crate::named_panels::repository_rows::{
     DIRECTORY_FIELD, SOURCE_FIELD, repository_list, repository_reads, repository_rename, repository_request,
     repository_row_action, source_control,
@@ -18,10 +19,11 @@ use crate::panels::panel_row::RegionLayout;
 use crate::panels::panel_state_context::PanelStateContext;
 use crate::panels::panel_tables::tab_of_panel;
 use crate::panels::properties_content::{ListRowOperator, PropertiesContent};
+use crate::panels::template_widgets::REGISTRATION_ERRORS;
 use crate::region::live_property::LiveProperty;
 use crate::region::tab_layout::{panels_of_tab, property_paths_of, region_layout_of};
 
-const OWN_ROOTS: [&str; 9] = [
+const OWN_ROOTS: [&str; 11] = [
     "UserExtensionRepo",
     "Strip",
     "Node",
@@ -31,6 +33,8 @@ const OWN_ROOTS: [&str; 9] = [
     "TimelineMarker",
     "AssetShelf",
     "PreferencesView",
+    "NodeTree",
+    "GeometryNodeTree",
 ];
 
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -39,7 +43,7 @@ pub struct NamedPanelShown {
     pub values: HashMap<String, ShownValue>,
 }
 
-fn panel_content(engine: &dyn SnapshotReads, panel: NamedPanel) -> PropertiesContent {
+fn panel_content(engine: &dyn SnapshotReads, panel: NamedPanel, place: &NamingPlace) -> PropertiesContent {
     let mut content = PropertiesContent::default();
 
     content.owner_roots.extend(OWN_ROOTS.map(|owner| (owner.to_owned(), owner.to_owned())));
@@ -51,6 +55,11 @@ fn panel_content(engine: &dyn SnapshotReads, panel: NamedPanel) -> PropertiesCon
             .unwrap_or_default();
 
         content.add_list((REPOSITORIES.to_owned(), listed));
+    }
+    if panel == NamedPanel::NodeToolOptions {
+        let errors = node_tool_errors(engine, place.space);
+
+        content.computed_texts.extend(errors.into_iter().map(|error| (REGISTRATION_ERRORS.to_owned(), error)));
     }
 
     content
@@ -74,6 +83,9 @@ fn panel_reads(
 ) -> Vec<(String, ShownValue)> {
     match panel {
         NamedPanel::ExtensionRepositories => repository_reads(engine.active_extension_repository().as_ref()),
+        NamedPanel::NodeToolModes | NamedPanel::NodeToolOptions | NamedPanel::NodeToolTypes => {
+            node_tool_reads(engine, place.space)
+        }
         NamedPanel::RenameActive => active_name_reads(engine, place.space),
         NamedPanel::RenameMarker => marker_name_reads(engine, place),
         NamedPanel::ShelfDisplay => shelf.reads(),
@@ -94,7 +106,7 @@ pub fn named_panel_shown(
     place: &NamingPlace,
     shelf: &ShelfDisplayShown,
 ) -> NamedPanelShown {
-    let panels = shown_panels(panel, &panel_content(engine, panel));
+    let panels = shown_panels(panel, &panel_content(engine, panel, place));
     let read: HashMap<String, ShownValue> = panel_reads(engine, panel, place, shelf).into_iter().collect();
     let mut paths = property_paths_of(&panels);
 
@@ -128,6 +140,9 @@ pub fn named_panel_plan(
     shown: &ShownValue,
 ) -> Option<PressPlan> {
     match panel {
+        NamedPanel::NodeToolModes | NamedPanel::NodeToolOptions | NamedPanel::NodeToolTypes => {
+            node_tool_plan(engine, place.space, path, shown)
+        }
         NamedPanel::RenameActive => active_name_plan(engine, place.space, shown),
         NamedPanel::RenameMarker => marker_name_plan(engine, place, shown),
         NamedPanel::ShelfDisplay => None,
@@ -162,6 +177,13 @@ mod tests {
             let first = panels.iter().find(|shown| shown.id == panel.panel_id());
 
             assert!(first.is_some_and(|shown| shown.hides_header), "{}", panel.panel_id());
+        }
+    }
+
+    #[test]
+    fn a_node_tool_popover_shows_its_own_panel_alone() {
+        for panel in NamedPanel::ALL.into_iter().filter(|panel| panel.edits_a_node_tool()) {
+            assert_eq!(shown_panels(panel, &PropertiesContent::default()).len(), 1, "{}", panel.panel_id());
         }
     }
 

@@ -5,6 +5,10 @@ use melyth_actions::operator_ids::Action;
 
 impl InterfaceSession {
     pub(super) fn ran_pose_asset_operator(&mut self, operation: &PressedOperation) -> Option<bool> {
+        if let PressedOperation::PoseAsset(press) = operation {
+            return Some(self.ran_pose_asset_press(press));
+        }
+
         let PressedOperation::Operator { operator, choice } = operation else { return None };
 
         let asks_for_a_name = *operator == OperatorId::POSELIB_CREATE_POSE_ASSET && choice.text().is_empty();
