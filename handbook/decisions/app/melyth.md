@@ -13470,3 +13470,18 @@ it alone, because a drop moves the selected keys.
 Annotation layers and masks cannot be renamed in their lists yet.
 
 **Proved by** the tests in `list_row_names.rs` and `list_row_dragging.rs`: written, not yet run.
+
+## D-22472 · The last Grease Pencil render rows are live
+
+**Where:** `crates/interface/src/region/melyth_region_scene_tab_roots.rs`,
+`crates/interface/data/interface/panels/panels_render.tsv`, `panels_viewlayer.tsv`, `panels_material.tsv`
+
+2026-12-26: the scene's stroke render settings (both smoothing thresholds, samples and motion blur steps), the Grease
+Pencil pass of the view layer and the preview of a stroke material can be used, because the engine now draws strokes in
+final renders. Motion Blur Steps in the Grease Pencil panel changed the real-time renderer's value until now; it has its
+own.
+
+No row in the panel tables waits for #158 any more. Three other places do: the Effects tab, the Grease Pencil mode of the
+Dope Sheet and the Grease Pencil data set of the Spreadsheet.
+
+**Proved by** nothing yet: no test was written for it.

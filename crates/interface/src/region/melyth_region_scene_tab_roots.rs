@@ -13,6 +13,7 @@ const SCENE_OWNERS: [(&str, &str); 18] = [
     ("CyclesRenderSettings", "scene.cycles"),
     ("CyclesCurveRenderSettings", "scene.cycles_curves"),
     ("SceneEEVEE", "scene.eevee"),
+    ("SceneGpencil", "scene.grease_pencil_settings"),
     ("RaytraceEEVEE", "scene.eevee.ray_tracing_options"),
     ("UnitSettings", "scene.unit_settings"),
     ("ColorManagedViewSettings", "scene.view_settings"),

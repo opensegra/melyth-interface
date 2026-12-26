@@ -429,11 +429,11 @@ node	body	0	when		separator
 node	body	0	when with_debug		property	property.direct_light_sampling_type	CyclesRenderSettings.direct_light_sampling_type	Direct Light Sampling	choice	Multiple Importance Sampling	
 panel	render	RENDER_PT_gpencil	Grease Pencil		1	0		
 panel	render	RENDER_PT_grease_pencil_viewport	Viewport	RENDER_PT_gpencil	1	0		
-node	body	0			property	property.antialias_threshold	SceneGpencil.antialias_threshold	SMAA Threshold	number	1.000	#158
+node	body	0			property	property.antialias_threshold	SceneGpencil.antialias_threshold	SMAA Threshold	number	1.000	
 panel	render	RENDER_PT_grease_pencil_render	Render	RENDER_PT_gpencil	1	0		
-node	body	0			property	property.antialias_threshold_render	SceneGpencil.antialias_threshold_render	SMAA Threshold	number	0.250	#158
-node	body	0			property	property.aa_samples	SceneGpencil.aa_samples	SSAA Samples	number	8	#158
-node	body	0			property	property.motion_blur_steps	SceneEEVEE.motion_blur_steps	Motion Blur Steps	number	8	
+node	body	0			property	property.antialias_threshold_render	SceneGpencil.antialias_threshold_render	SMAA Threshold	number	0.250	
+node	body	0			property	property.aa_samples	SceneGpencil.aa_samples	SSAA Samples	number	8	
+node	body	0			property	property.motion_blur_steps	SceneGpencil.motion_blur_steps	Motion Blur Steps	number	8	
 panel	render	RENDER_PT_freestyle	Freestyle		1	0		
 node	header	0			property	property.use_freestyle	RenderSettings.use_freestyle	Use Freestyle	toggle	0	
 node	body	0			property	property.line_thickness_mode	RenderSettings.line_thickness_mode	Line Thickness Mode	choice	Absolute	

@@ -133,7 +133,7 @@ node	body	0	when context.object && Object.mode == "EDIT"		operator	grease_pencil
 node	body	0	when context.object && Object.mode == "EDIT"		operator	grease_pencil.material_select	Deselect		
 node	body	0	when !context.object		operator	template.ID	Id		
 panel	material.grease_pencil	MATERIAL_PT_gpencil_preview	Preview		1	0		
-node	body	0			operator	template.preview	Preview		#158
+node	body	0			operator	template.preview	Preview		
 panel	material.grease_pencil	MATERIAL_PT_gpencil_surface	Surface		0	0		
 node	header	0			choices	Material Presets	PRESET		preset.MATERIAL_PT_gpencil_material_presets.fill_only	Fill Only	preset.MATERIAL_PT_gpencil_material_presets.stroke_and_fill	Stroke and Fill	preset.MATERIAL_PT_gpencil_material_presets.stroke_only	Stroke Only
 panel	material.grease_pencil	MATERIAL_PT_gpencil_strokecolor	Stroke	MATERIAL_PT_gpencil_surface	0	0		
