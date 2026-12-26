@@ -68,6 +68,7 @@ pub enum PanelTemplate {
     KeymapPresets,
     KeymapSettings,
     LightLinkingCollection,
+    LineStyleModifiers,
     Marker,
     Matrix,
     Metadata,
@@ -91,6 +92,7 @@ pub enum PanelTemplate {
     ShapeKeyTree,
     StatusInfo,
     StudioLights,
+    StyleModules,
     TextureUser,
     Track,
     Transform,
@@ -100,7 +102,7 @@ pub enum PanelTemplate {
     Waveform,
 }
 
-const TEMPLATES: [(PanelTemplate, &str); 70] = [
+const TEMPLATES: [(PanelTemplate, &str); 72] = [
     (PanelTemplate::Id, "ID"),
     (PanelTemplate::IdPreview, "ID_preview"),
     (PanelTemplate::AnyId, "any_ID"),
@@ -137,6 +139,7 @@ const TEMPLATES: [(PanelTemplate, &str); 70] = [
     (PanelTemplate::KeymapPresets, "keymap_presets"),
     (PanelTemplate::KeymapSettings, "keymap_settings"),
     (PanelTemplate::LightLinkingCollection, "light_linking_collection"),
+    (PanelTemplate::LineStyleModifiers, "line_style_modifiers"),
     (PanelTemplate::Marker, "marker"),
     (PanelTemplate::Matrix, "matrix"),
     (PanelTemplate::Modifiers, "modifiers"),
@@ -156,6 +159,7 @@ const TEMPLATES: [(PanelTemplate, &str); 70] = [
     (PanelTemplate::ShaderEffects, "shaderfx"),
     (PanelTemplate::ShapeKeyTree, "shape_key_tree"),
     (PanelTemplate::StudioLights, "studio_lights"),
+    (PanelTemplate::StyleModules, "style_modules"),
     (PanelTemplate::TextureUser, "texture_user"),
     (PanelTemplate::Track, "track"),
     (PanelTemplate::Transform, "transform"),

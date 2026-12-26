@@ -21,6 +21,7 @@ pub mod itasc_panel_state;
 pub mod keymap_rows;
 pub mod layout_leaves;
 pub mod layout_table;
+pub mod line_style_layouts;
 mod list_box_node;
 pub mod list_row_names;
 mod list_side_buttons;

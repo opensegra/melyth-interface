@@ -110,7 +110,13 @@ pub fn panels_with_content(tab: &str, content: &PropertiesContent) -> Vec<PanelD
         });
 
         if let Some(kind) = expansion.stack {
-            panels.extend(stack_panels(kind, content, tab));
+            let mut cards = stack_panels(kind, content, tab);
+
+            if matches!(kind, StackKind::LineStyle(_) | StackKind::StyleModule) {
+                cards.iter_mut().for_each(|card| card.parent = Some(found.id.clone()));
+            }
+
+            panels.extend(cards);
         }
         if found.id == EXPORTERS_PANEL {
             panels.extend(exporter_panels(&content.exporter_panels, tab));
@@ -265,7 +271,12 @@ fn root_rows(rows: &mut Vec<PanelRow>, root_of_path: &dyn Fn(&str) -> Option<Str
 }
 
 fn stack_kind_of(operation: &PressedOperation, family: &str) -> Option<StackKind> {
+    if let PressedOperation::Template { template: PanelTemplate::LineStyleModifiers, choice } = operation {
+        return LineStyleModifierStack::named(&choice.text()).map(StackKind::LineStyle);
+    }
+
     match operation.template()? {
+        PanelTemplate::StyleModules => Some(StackKind::StyleModule),
         PanelTemplate::Modifiers if family == STRIP_MODIFIERS_TAB => Some(StackKind::StripModifier),
         PanelTemplate::Modifiers => Some(StackKind::Modifier),
         PanelTemplate::ShaderEffects => Some(StackKind::ShaderEffect),
@@ -539,6 +550,7 @@ mod tests {
     use crate::panels::panel_state_context::PanelStateContext;
     use crate::panels::properties_content::{ListContent, ListRowOperator, StackEntry};
     use crate::panels::template_texts::{TemplateText, template_text};
+    use melyth_action_values::rigging::line_style::data::LineStyleModifierStack;
     use melyth_foundation::interface_draw_list::shown_value::ShownValue;
     use std::collections::BTreeMap;
 

@@ -1,3 +1,4 @@
+use crate::region::line_style_content::freestyle_action;
 use crate::region::path_key_quoting::quoted;
 use melyth_action_values::animation_core_values::keying_targets::KeyTarget;
 use melyth_action_values::assets::library::data::block_key::DataBlockKind;
@@ -202,6 +203,10 @@ fn stack_request_of(engine: &dyn SnapshotReads, editor: &PropertiesEditor, opera
         return strip_modifier_action(operator.verb, name);
     }
 
+    if matches!(operator.kind, StackKind::LineStyle(_) | StackKind::StyleModule) {
+        return freestyle_action(operator, name);
+    }
+
     if operator.kind == StackKind::ShaderEffect {
         return effect_action(operator.verb, name);
     }
@@ -215,7 +220,7 @@ fn stack_request_of(engine: &dyn SnapshotReads, editor: &PropertiesEditor, opera
 
 fn effect_action(verb: StackVerb, shaderfx: String) -> Option<Action> {
     Some(Action::GreasePencilModifier(match verb {
-        StackVerb::Apply | StackVerb::Activate => return None,
+        StackVerb::Apply | StackVerb::Activate | StackVerb::FillRange => return None,
         StackVerb::MoveUp => GreasePencilModifierAction::ShaderfxMoveUp { shaderfx },
         StackVerb::MoveDown => GreasePencilModifierAction::ShaderfxMoveDown { shaderfx },
         StackVerb::Duplicate => GreasePencilModifierAction::ShaderfxCopy { shaderfx },
@@ -228,7 +233,7 @@ fn stack_action_request(operator: StackOperator, part: u64, name: &str, bone: Op
 
     if operator.kind == StackKind::Modifier {
         return Some(Action::Modifier(match operator.verb {
-            StackVerb::Activate => return None,
+            StackVerb::Activate | StackVerb::FillRange => return None,
             StackVerb::Apply => ModifierAction::ApplyModifier { part, modifier },
             StackVerb::MoveUp => ModifierAction::MoveModifierUp { part, modifier },
             StackVerb::MoveDown => ModifierAction::MoveModifierDown { part, modifier },
@@ -241,7 +246,7 @@ fn stack_action_request(operator: StackOperator, part: u64, name: &str, bone: Op
     let constraint = modifier;
 
     Some(Action::Modifier(match operator.verb {
-        StackVerb::Activate => return None,
+        StackVerb::Activate | StackVerb::FillRange => return None,
         StackVerb::Apply => ModifierAction::ApplyConstraint { part, bone, constraint },
         StackVerb::MoveUp => {
             ModifierAction::MoveConstraint { part, bone, constraint, direction: ConstraintDirection::Up, index: 0 }

@@ -13831,3 +13831,17 @@ Exclude, Holdout and Indirect Only of the active collection.
 
 **Proved by** tests in `mask_panel_rows.rs` and `image_sidebar_tables_behaviour.rs` for the mask rows: written, not yet run.
 The other rows have no test.
+
+## D-22494 · Freestyle modifiers and style modules are cards
+
+**Where:** `crates/interface/data/interface/panels/line_style_layouts.tsv`, `crates/interface/src/panels/line_style_layouts.rs`, `crates/interface/src/region/line_style_content.rs`
+
+2026-12-26: each modifier of the active line style is a card below its Color, Alpha, Thickness or Geometry panel, with its
+settings, color ramp or curve, and buttons to use, move, duplicate and remove it. Distance modifiers have Fill Range by
+Selection. Before, the panels held one recorded example of each setting and none of them did anything.
+
+The style modules are cards in the same way. Opening a file sets the script of the module whose button was pressed.
+
+A card opens and closes like every other panel, so it does not use the modifier's stored Expanded setting.
+
+**Proved by** tests in the two source files above and in `stack_operator.rs`: written, not yet run.

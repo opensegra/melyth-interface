@@ -1,0 +1,335 @@
+linestyle	LineStyleColorModifier_AlongStroke	ALONG_STROKE
+node	body	0		active	scene.view_layer.use_freestyle
+node	body	1		prop	name	Name	
+node	body	1		prop	blend	Blend Mode	
+node	body	1		prop	influence	-	
+node	body	1		ramp	color_ramp
+linestyle	LineStyleColorModifier_CreaseAngle	CREASE_ANGLE
+node	body	0		active	scene.view_layer.use_freestyle
+node	body	1		prop	name	Name	
+node	body	1		prop	blend	Blend Mode	
+node	body	1		prop	influence	-	
+node	body	1		prop	angle_min	Angle Min	
+node	body	1		prop	angle_max	Max	
+node	body	1		ramp	color_ramp
+linestyle	LineStyleColorModifier_Curvature_3D	CURVATURE_3D
+node	body	0		active	scene.view_layer.use_freestyle
+node	body	1		prop	name	Name	
+node	body	1		prop	blend	Blend Mode	
+node	body	1		prop	influence	-	
+node	body	1		prop	curvature_min	Curvature Min	
+node	body	1		prop	curvature_max	Max	
+node	body	1		ramp	color_ramp
+node	body	1	!scene.view_layer.freestyle_settings.use_smoothness	label	Enable Face Smoothness to use this modifier
+linestyle	LineStyleColorModifier_DistanceFromCamera	DISTANCE_FROM_CAMERA
+node	body	0		active	scene.view_layer.use_freestyle
+node	body	1		prop	name	Name	
+node	body	1		prop	blend	Blend Mode	
+node	body	1		prop	influence	-	
+node	body	1		ramp	color_ramp
+node	body	1		prop	range_min	Range Min	
+node	body	1		prop	range_max	Max	
+node	body	1		operator	properties_stack.line_style_color.fill_range.#	Fill Range by Selection		
+linestyle	LineStyleColorModifier_DistanceFromObject	DISTANCE_FROM_OBJECT
+node	body	0		active	scene.view_layer.use_freestyle
+node	body	1		prop	name	Name	
+node	body	1		prop	blend	Blend Mode	
+node	body	1		prop	influence	-	
+node	body	1		prop	target	-	pointer=Object
+node	body	1		ramp	color_ramp
+node	body	1		prop	range_min	Range Min	
+node	body	1		prop	range_max	Max	
+node	body	1		operator	properties_stack.line_style_color.fill_range.#	Fill Range by Selection		
+linestyle	LineStyleColorModifier_Material	MATERIAL
+node	body	0		active	scene.view_layer.use_freestyle
+node	body	1		prop	name	Name	
+node	body	1		prop	blend	Blend Mode	
+node	body	1		prop	influence	-	
+node	body	1		prop	material_attribute	Material Attribute	
+node	body	1		active	$material_attribute == "LINE" || $material_attribute == "DIFF" || $material_attribute == "SPEC"
+node	body	2		prop	use_ramp	-	
+node	body	1	$use_ramp || $material_attribute != "LINE" && $material_attribute != "DIFF" && $material_attribute != "SPEC"	ramp	color_ramp
+linestyle	LineStyleColorModifier_Noise	NOISE
+node	body	0		active	scene.view_layer.use_freestyle
+node	body	1		prop	name	Name	
+node	body	1		prop	blend	Blend Mode	
+node	body	1		prop	influence	-	
+node	body	1		prop	amplitude	-	
+node	body	1		prop	period	-	
+node	body	1		prop	seed	-	
+node	body	1		ramp	color_ramp
+linestyle	LineStyleColorModifier_Tangent	TANGENT
+node	body	0		active	scene.view_layer.use_freestyle
+node	body	1		prop	name	Name	
+node	body	1		prop	blend	Blend Mode	
+node	body	1		prop	influence	-	
+node	body	1		ramp	color_ramp
+linestyle	LineStyleAlphaModifier_AlongStroke	ALONG_STROKE
+node	body	0		active	scene.view_layer.use_freestyle
+node	body	1		prop	name	Name	
+node	body	1		prop	blend	Blend Mode	
+node	body	1		prop	influence	-	
+node	body	1		prop	mapping	Mapping	
+node	body	1	$mapping == "LINEAR"	prop	invert	-	
+node	body	1	$mapping == "CURVE"	mapping	line_style_alpha
+linestyle	LineStyleAlphaModifier_CreaseAngle	CREASE_ANGLE
+node	body	0		active	scene.view_layer.use_freestyle
+node	body	1		prop	name	Name	
+node	body	1		prop	blend	Blend Mode	
+node	body	1		prop	influence	-	
+node	body	1		prop	angle_min	Angle Min	
+node	body	1		prop	angle_max	Max	
+node	body	1		prop	mapping	Mapping	
+node	body	1	$mapping == "LINEAR"	prop	invert	-	
+node	body	1	$mapping == "CURVE"	mapping	line_style_alpha
+linestyle	LineStyleAlphaModifier_Curvature_3D	CURVATURE_3D
+node	body	0		active	scene.view_layer.use_freestyle
+node	body	1		prop	name	Name	
+node	body	1		prop	blend	Blend Mode	
+node	body	1		prop	influence	-	
+node	body	1		prop	mapping	Mapping	
+node	body	1	$mapping == "LINEAR"	prop	invert	-	
+node	body	1	$mapping == "CURVE"	mapping	line_style_alpha
+node	body	1		prop	curvature_min	Curvature Min	
+node	body	1		prop	curvature_max	Max	
+node	body	1	!scene.view_layer.freestyle_settings.use_smoothness	label	Enable Face Smoothness to use this modifier
+linestyle	LineStyleAlphaModifier_DistanceFromCamera	DISTANCE_FROM_CAMERA
+node	body	0		active	scene.view_layer.use_freestyle
+node	body	1		prop	name	Name	
+node	body	1		prop	blend	Blend Mode	
+node	body	1		prop	influence	-	
+node	body	1		prop	mapping	Mapping	
+node	body	1	$mapping == "LINEAR"	prop	invert	-	
+node	body	1		prop	range_min	Range Min	
+node	body	1		prop	range_max	Max	
+node	body	1	$mapping == "CURVE"	mapping	line_style_alpha
+node	body	1		operator	properties_stack.line_style_alpha.fill_range.#	Fill Range by Selection		
+linestyle	LineStyleAlphaModifier_DistanceFromObject	DISTANCE_FROM_OBJECT
+node	body	0		active	scene.view_layer.use_freestyle
+node	body	1		prop	name	Name	
+node	body	1		prop	blend	Blend Mode	
+node	body	1		prop	influence	-	
+node	body	1		prop	target	-	pointer=Object
+node	body	1		prop	mapping	Mapping	
+node	body	1	$mapping == "LINEAR"	prop	invert	-	
+node	body	1		prop	range_min	Range Min	
+node	body	1		prop	range_max	Max	
+node	body	1	$mapping == "CURVE"	mapping	line_style_alpha
+node	body	1		operator	properties_stack.line_style_alpha.fill_range.#	Fill Range by Selection		
+linestyle	LineStyleAlphaModifier_Material	MATERIAL
+node	body	0		active	scene.view_layer.use_freestyle
+node	body	1		prop	name	Name	
+node	body	1		prop	blend	Blend Mode	
+node	body	1		prop	influence	-	
+node	body	1		prop	material_attribute	Material Attribute	
+node	body	1		prop	mapping	Mapping	
+node	body	1	$mapping == "LINEAR"	prop	invert	-	
+node	body	1	$mapping == "CURVE"	mapping	line_style_alpha
+linestyle	LineStyleAlphaModifier_Noise	NOISE
+node	body	0		active	scene.view_layer.use_freestyle
+node	body	1		prop	name	Name	
+node	body	1		prop	blend	Blend Mode	
+node	body	1		prop	influence	-	
+node	body	1		prop	amplitude	-	
+node	body	1		prop	period	-	
+node	body	1		prop	seed	-	
+node	body	1		prop	mapping	Mapping	
+node	body	1	$mapping == "LINEAR"	prop	invert	-	
+node	body	1	$mapping == "CURVE"	mapping	line_style_alpha
+linestyle	LineStyleAlphaModifier_Tangent	TANGENT
+node	body	0		active	scene.view_layer.use_freestyle
+node	body	1		prop	name	Name	
+node	body	1		prop	blend	Blend Mode	
+node	body	1		prop	influence	-	
+node	body	1		prop	mapping	Mapping	
+node	body	1	$mapping == "LINEAR"	prop	invert	-	
+node	body	1	$mapping == "CURVE"	mapping	line_style_alpha
+linestyle	LineStyleThicknessModifier_AlongStroke	ALONG_STROKE
+node	body	0		active	scene.view_layer.use_freestyle
+node	body	1		prop	name	Name	
+node	body	1		prop	blend	Blend Mode	
+node	body	1		prop	influence	-	
+node	body	1		prop	mapping	Mapping	
+node	body	1	$mapping == "LINEAR"	prop	invert	-	
+node	body	1		prop	value_min	Value Min	
+node	body	1		prop	value_max	Max	
+node	body	1	$mapping == "CURVE"	mapping	line_style_thickness
+linestyle	LineStyleThicknessModifier_Calligraphy	CALLIGRAPHY
+node	body	0		active	scene.view_layer.use_freestyle
+node	body	1		prop	name	Name	
+node	body	1		prop	blend	Blend Mode	
+node	body	1		prop	influence	-	
+node	body	1		prop	orientation	-	
+node	body	1		prop	thickness_min	Thickness Min	
+node	body	1		prop	thickness_max	Max	
+linestyle	LineStyleThicknessModifier_CreaseAngle	CREASE_ANGLE
+node	body	0		active	scene.view_layer.use_freestyle
+node	body	1		prop	name	Name	
+node	body	1		prop	blend	Blend Mode	
+node	body	1		prop	influence	-	
+node	body	1		prop	thickness_min	Thickness Min	
+node	body	1		prop	thickness_max	Max	
+node	body	1		prop	angle_min	Angle Min	
+node	body	1		prop	angle_max	Max	
+node	body	1		prop	mapping	Mapping	
+node	body	1	$mapping == "LINEAR"	prop	invert	-	
+node	body	1	$mapping == "CURVE"	mapping	line_style_thickness
+linestyle	LineStyleThicknessModifier_Curvature_3D	CURVATURE_3D
+node	body	0		active	scene.view_layer.use_freestyle
+node	body	1		prop	name	Name	
+node	body	1		prop	blend	Blend Mode	
+node	body	1		prop	influence	-	
+node	body	1		prop	thickness_min	Thickness Min	
+node	body	1		prop	thickness_max	Max	
+node	body	1		prop	curvature_min	-	
+node	body	1		prop	curvature_max	-	
+node	body	1		prop	mapping	Mapping	
+node	body	1	$mapping == "LINEAR"	prop	invert	-	
+node	body	1	$mapping == "CURVE"	mapping	line_style_thickness
+node	body	1	!scene.view_layer.freestyle_settings.use_smoothness	label	Enable Face Smoothness to use this modifier
+linestyle	LineStyleThicknessModifier_DistanceFromCamera	DISTANCE_FROM_CAMERA
+node	body	0		active	scene.view_layer.use_freestyle
+node	body	1		prop	name	Name	
+node	body	1		prop	blend	Blend Mode	
+node	body	1		prop	influence	-	
+node	body	1		prop	mapping	Mapping	
+node	body	1	$mapping == "LINEAR"	prop	invert	-	
+node	body	1		prop	range_min	Range Min	
+node	body	1		prop	range_max	Max	
+node	body	1		prop	value_min	Value Min	
+node	body	1		prop	value_max	Max	
+node	body	1	$mapping == "CURVE"	mapping	line_style_thickness
+node	body	1		operator	properties_stack.line_style_thickness.fill_range.#	Fill Range by Selection		
+linestyle	LineStyleThicknessModifier_DistanceFromObject	DISTANCE_FROM_OBJECT
+node	body	0		active	scene.view_layer.use_freestyle
+node	body	1		prop	name	Name	
+node	body	1		prop	blend	Blend Mode	
+node	body	1		prop	influence	-	
+node	body	1		prop	target	-	pointer=Object
+node	body	1		prop	mapping	Mapping	
+node	body	1	$mapping == "LINEAR"	prop	invert	-	
+node	body	1		prop	range_min	Range Min	
+node	body	1		prop	range_max	Max	
+node	body	1		prop	value_min	Value Min	
+node	body	1		prop	value_max	Max	
+node	body	1	$mapping == "CURVE"	mapping	line_style_thickness
+node	body	1		operator	properties_stack.line_style_thickness.fill_range.#	Fill Range by Selection		
+linestyle	LineStyleThicknessModifier_Material	MATERIAL
+node	body	0		active	scene.view_layer.use_freestyle
+node	body	1		prop	name	Name	
+node	body	1		prop	blend	Blend Mode	
+node	body	1		prop	influence	-	
+node	body	1		prop	material_attribute	Material Attribute	
+node	body	1		prop	mapping	Mapping	
+node	body	1	$mapping == "LINEAR"	prop	invert	-	
+node	body	1		prop	value_min	Value Min	
+node	body	1		prop	value_max	Max	
+node	body	1	$mapping == "CURVE"	mapping	line_style_thickness
+linestyle	LineStyleThicknessModifier_Noise	NOISE
+node	body	0		active	scene.view_layer.use_freestyle
+node	body	1		prop	name	Name	
+node	body	1		prop	blend	Blend Mode	
+node	body	1		prop	influence	-	
+node	body	1		prop	amplitude	-	
+node	body	1		prop	period	-	
+node	body	1		prop	seed	-	
+node	body	1		prop	use_asymmetric	-	
+linestyle	LineStyleThicknessModifier_Tangent	TANGENT
+node	body	0		active	scene.view_layer.use_freestyle
+node	body	1		prop	name	Name	
+node	body	1		prop	blend	Blend Mode	
+node	body	1		prop	influence	-	
+node	body	1		prop	thickness_min	Thickness Min	
+node	body	1		prop	thickness_max	Max	
+node	body	1		prop	mapping	Mapping	
+node	body	1	$mapping == "LINEAR"	prop	invert	-	
+node	body	1	$mapping == "CURVE"	mapping	line_style_thickness
+linestyle	LineStyleGeometryModifier_2DOffset	2D_OFFSET
+node	body	0		active	scene.view_layer.use_freestyle
+node	body	1		prop	name	Name	
+node	body	1		prop	start	-	
+node	body	1		prop	end	-	
+node	body	1		prop	x	-	
+node	body	1		prop	y	-	
+linestyle	LineStyleGeometryModifier_2DTransform	2D_TRANSFORM
+node	body	0		active	scene.view_layer.use_freestyle
+node	body	1		prop	name	Name	
+node	body	1		prop	pivot	-	
+node	body	1	$pivot == "PARAM"	prop	pivot_u	-	
+node	body	1	$pivot == "ABSOLUTE"	prop	pivot_x	Pivot X	
+node	body	1	$pivot == "ABSOLUTE"	prop	pivot_y	Y	
+node	body	1		prop	scale_x	Scale X	
+node	body	1		prop	scale_y	Y	
+node	body	1		prop	angle	-	
+linestyle	LineStyleGeometryModifier_BackboneStretcher	BACKBONE_STRETCHER
+node	body	0		active	scene.view_layer.use_freestyle
+node	body	1		prop	name	Name	
+node	body	1		prop	backbone_length	-	
+linestyle	LineStyleGeometryModifier_BezierCurve	BEZIER_CURVE
+node	body	0		active	scene.view_layer.use_freestyle
+node	body	1		prop	name	Name	
+node	body	1		prop	error	-	
+linestyle	LineStyleGeometryModifier_Blueprint	BLUEPRINT
+node	body	0		active	scene.view_layer.use_freestyle
+node	body	1		prop	name	Name	
+node	body	1		prop	shape	-	expands
+node	body	1		prop	rounds	-	
+node	body	1	$shape == "CIRCLES" || $shape == "ELLIPSES"	prop	random_radius	Random Radius	
+node	body	1	$shape == "CIRCLES" || $shape == "ELLIPSES"	prop	random_center	Center	
+node	body	1	$shape == "SQUARES"	prop	backbone_length	Backbone Length	
+node	body	1	$shape == "SQUARES"	prop	random_backbone	Randomness	
+linestyle	LineStyleGeometryModifier_GuidingLines	GUIDING_LINES
+node	body	0		active	scene.view_layer.use_freestyle
+node	body	1		prop	name	Name	
+node	body	1		prop	offset	-	
+linestyle	LineStyleGeometryModifier_PerlinNoise1D	PERLIN_NOISE_1D
+node	body	0		active	scene.view_layer.use_freestyle
+node	body	1		prop	name	Name	
+node	body	1		prop	frequency	-	
+node	body	1		prop	amplitude	-	
+node	body	1		prop	seed	-	
+node	body	1		prop	octaves	-	
+node	body	1		prop	angle	-	
+linestyle	LineStyleGeometryModifier_PerlinNoise2D	PERLIN_NOISE_2D
+node	body	0		active	scene.view_layer.use_freestyle
+node	body	1		prop	name	Name	
+node	body	1		prop	frequency	-	
+node	body	1		prop	amplitude	-	
+node	body	1		prop	seed	-	
+node	body	1		prop	octaves	-	
+node	body	1		prop	angle	-	
+linestyle	LineStyleGeometryModifier_Polygonalization	POLYGONIZATION
+node	body	0		active	scene.view_layer.use_freestyle
+node	body	1		prop	name	Name	
+node	body	1		prop	error	-	
+linestyle	LineStyleGeometryModifier_Sampling	SAMPLING
+node	body	0		active	scene.view_layer.use_freestyle
+node	body	1		prop	name	Name	
+node	body	1		prop	sampling	-	
+linestyle	LineStyleGeometryModifier_Simplification	SIMPLIFICATION
+node	body	0		active	scene.view_layer.use_freestyle
+node	body	1		prop	name	Name	
+node	body	1		prop	tolerance	-	
+linestyle	LineStyleGeometryModifier_SinusDisplacement	SINUS_DISPLACEMENT
+node	body	0		active	scene.view_layer.use_freestyle
+node	body	1		prop	name	Name	
+node	body	1		prop	wavelength	-	
+node	body	1		prop	amplitude	-	
+node	body	1		prop	phase	-	
+linestyle	LineStyleGeometryModifier_SpatialNoise	SPATIAL_NOISE
+node	body	0		active	scene.view_layer.use_freestyle
+node	body	1		prop	name	Name	
+node	body	1		prop	amplitude	-	
+node	body	1		prop	scale	-	
+node	body	1		prop	octaves	-	
+node	body	1		prop	smooth	-	
+node	body	1		prop	use_pure_random	-	
+linestyle	LineStyleGeometryModifier_TipRemover	TIP_REMOVER
+node	body	0		active	scene.view_layer.use_freestyle
+node	body	1		prop	name	Name	
+node	body	1		prop	tip_length	-	
+linestyle	FreestyleModuleSettings	
+node	body	0		active	scene.view_layer.use_freestyle
+node	body	1		row	1
+node	body	2		prop	script		pointer=Text
+node	body	2		operator	scene.freestyle_module_open.#		FILEBROWSER	

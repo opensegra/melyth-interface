@@ -2,7 +2,7 @@ use melyth_action_values::io::export::property::PropertyPath;
 const SCENE_TAB_FAMILIES: [&str; 4] = ["render", "output", "scene", "viewLayer"];
 const WORLD_FAMILY: &str = "world";
 const NAME_ATTRIBUTE: &str = "name";
-const ACTIVE_LINE_SET: &str = "scene.view_layer.freestyle_settings.linesets.active";
+pub const ACTIVE_LINE_SET: &str = "scene.view_layer.freestyle_settings.linesets.active";
 
 const SCENE_OWNERS: [(&str, &str); 20] = [
     ("Scene", "scene"),
@@ -27,11 +27,7 @@ const SCENE_OWNERS: [(&str, &str); 20] = [
     ("FreestyleSettings", "scene.view_layer.freestyle_settings"),
 ];
 
-const LINE_SET_OWNERS: [(&str, &str); 3] = [
-    ("FreestyleLineSet", ""),
-    ("FreestyleLineStyle", ".linestyle"),
-    ("LineStyleGeometryModifier_Sampling", ".linestyle.geometry_modifiers[\"Sampling\"]"),
-];
+const LINE_SET_OWNERS: [(&str, &str); 2] = [("FreestyleLineSet", ""), ("FreestyleLineStyle", ".linestyle")];
 
 const WORLD_OWNERS: [(&str, &str); 4] = [
     ("World", ""),

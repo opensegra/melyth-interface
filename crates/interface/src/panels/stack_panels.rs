@@ -5,6 +5,7 @@ use crate::hit_path::pressed_operation::PressedOperation;
 use crate::operations::row_operation::PanelTemplate;
 use crate::panels::effect_layouts::effect_layout;
 use crate::panels::layout_table::{CardLayout, CardSubpanel};
+use crate::panels::line_style_layouts::line_style_layout;
 use crate::panels::modifier_layouts::modifier_layout;
 use crate::panels::node_modifier_panel::node_modifier_nodes;
 use crate::panels::panel_definition::PanelDefinition;
@@ -115,6 +116,9 @@ pub fn stack_panels(kind: StackKind, content: &PropertiesContent, tab: &str) -> 
             }
             StackKind::StripModifier => strip_modifier_panels(entry, index, entries.len(), tab, content),
             StackKind::ShaderEffect => effect_panels(entry, index, entries.len(), tab, content),
+            StackKind::LineStyle(_) | StackKind::StyleModule => {
+                line_style_panels((kind, entry, index, entries.len()), tab, content)
+            }
         })
         .collect()
 }
@@ -203,6 +207,19 @@ fn effect_panels(
     let layout = effect_layout(entry, index, content);
 
     card_panels((StackKind::ShaderEffect, entry, index, count), tab, TemplateText::StackEffectToggles, layout)
+}
+
+fn line_style_panels(
+    (kind, entry, index, count): (StackKind, &StackEntry, usize, usize),
+    tab: &str,
+    content: &PropertiesContent,
+) -> Vec<PanelDefinition> {
+    let toggles = match kind {
+        StackKind::StyleModule => TemplateText::StackModuleToggles,
+        _ => TemplateText::StackLineStyleToggles,
+    };
+
+    card_panels((kind, entry, index, count), tab, toggles, line_style_layout(entry, index, content))
 }
 
 fn card_panels(

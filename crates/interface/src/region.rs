@@ -14,6 +14,7 @@ pub mod draw_translation;
 pub mod frame_clock;
 pub mod image_paint_requests;
 pub mod interface_region;
+pub mod line_style_content;
 pub mod list_row_dragging;
 pub mod list_row_edits;
 pub mod live_property;

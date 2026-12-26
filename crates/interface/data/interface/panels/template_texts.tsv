@@ -64,6 +64,9 @@ StackConstraintToggles	enabled=HIDE_OFF
 StackStripModifierToggles	show_preview=RESTRICT_VIEW_OFF|enable=RESTRICT_RENDER_OFF
 StackSoundModifierToggles	enable=RESTRICT_RENDER_OFF
 StackEffectToggles	show_viewport=RESTRICT_VIEW_OFF|show_render=RESTRICT_RENDER_OFF
+StackLineStyleToggles	use=RESTRICT_RENDER_OFF
+StackModuleToggles	use=CHECKBOX_HLT
+StackModuleTitle	Style Module
 StackConstraintOwner	Constraint
 BrowsePrefix	template_id
 DataBlockFakeUserIcon	FAKE_USER_OFF

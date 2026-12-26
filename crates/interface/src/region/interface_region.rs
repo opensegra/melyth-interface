@@ -181,6 +181,8 @@ impl InterfaceRegion {
             || self.content.animated_owners != content.animated_owners
             || self.content.modifiers != content.modifiers
             || self.content.shader_effects != content.shader_effects
+            || self.content.line_style_modifiers != content.line_style_modifiers
+            || self.content.style_modules != content.style_modules
             || self.content.object_constraints != content.object_constraints
             || self.content.bone_constraints != content.bone_constraints
             || self.content.lists != content.lists

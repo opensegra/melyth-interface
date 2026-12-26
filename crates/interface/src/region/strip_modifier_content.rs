@@ -76,7 +76,7 @@ pub fn add_strip_modifier_content(engine: &dyn SnapshotReads, content: &mut Prop
 
 pub fn strip_modifier_action(verb: StackVerb, name: String) -> Option<Action> {
     Some(Action::Sequencer(match verb {
-        StackVerb::Apply => return None,
+        StackVerb::Apply | StackVerb::FillRange => return None,
         StackVerb::Activate => SequencerAction::StripModifierSetActive { modifier: name },
         StackVerb::MoveUp => SequencerAction::StripModifierMove { name, direction: Some(ModifierMoveDirection::Up) },
         StackVerb::MoveDown => {
