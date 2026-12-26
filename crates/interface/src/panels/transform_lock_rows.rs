@@ -12,7 +12,9 @@ const LABEL_SPLIT_FACTOR: f32 = 0.4;
 const WORD_SEPARATOR: char = '_';
 
 fn lock_of(identifier: &str) -> Option<&'static str> {
-    template_pairs(TemplateText::LockedValues).find(|(locked_value, _)| *locked_value == identifier).map(|(_, lock)| lock)
+    template_pairs(TemplateText::LockedValues)
+        .find(|(locked_value, _)| *locked_value == identifier)
+        .map(|(_, lock)| lock)
 }
 
 fn is_locked_name(identifier: &str) -> bool {
@@ -33,6 +35,9 @@ pub fn keyframe_decorator(path: &str, state: KeyframeDecorator, enabled: bool) -
         }
         KeyframeDecorator::Keyed => {
             (KeyframeEdit::Delete, TemplateText::DecorateKeyedIcon, TemplateText::KeyframeDeleteTooltip, true)
+        }
+        KeyframeDecorator::Overridden => {
+            (KeyframeEdit::Insert, TemplateText::DecorateOverrideIcon, TemplateText::KeyframeInsertTooltip, true)
         }
         KeyframeDecorator::Driven => {
             (KeyframeEdit::Insert, TemplateText::DecorateDrivenIcon, TemplateText::KeyframeDrivenTooltip, false)

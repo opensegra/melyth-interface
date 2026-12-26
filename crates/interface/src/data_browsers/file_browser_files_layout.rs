@@ -1,4 +1,5 @@
 use crate::hit_path::hit_list::{HitAction, HitTarget, WidgetKind};
+use crate::layout::icon_classes::{IDLE_ICON_ALPHA, folder_icon_colour, typed_icon_colour};
 use crate::layout::widget_identity::widget_id_of;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_theme::interface_scale::reference_scale_roots;
@@ -8,8 +9,8 @@ use melyth_interface_draw::point_rect::PointRect;
 
 use crate::components::cell_widget::{CellShown, CellWidget, cell_row};
 use crate::data_browsers::browser_colours::{
-    BOX_SELECT_FILL, BOX_SELECT_OUTLINE, FILE_TYPE_MARK, FOLDER_IMAGE, HOVER_HIGHLIGHT, active_outline, header_edge,
-    panel_back, panel_outline, text_dimmed, with_alpha,
+    BOX_SELECT_FILL, BOX_SELECT_OUTLINE, FILE_TYPE_MARK, HOVER_HIGHLIGHT, active_outline, header_edge, panel_back,
+    panel_outline, text_dimmed, with_alpha,
 };
 use crate::data_browsers::file_browser_colours::{
     hovered_selected_highlight, region_back, row_alternate, row_text, row_text_highlight, selected_highlight,
@@ -27,7 +28,7 @@ use crate::data_browsers::file_browser_snapshot::{
 use crate::data_browsers::region_painter::{ICON_SIDE_POINTS, RegionPainter};
 use crate::hit_path::pressed_operation::PressedOperation;
 use crate::image_editor::image_forms::recorded_tooltip;
-use crate::layout::layout_colours::ALERT_FILL;
+use crate::layout::layout_colours::alert_fill;
 use crate::layout::layout_leaf::LeafNeighbours;
 use melyth_action_values::sequencer::strip::effect::TextAlignment;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
@@ -203,7 +204,12 @@ fn place_list_entry(
             picture,
             tint: dimmed_if_hidden(PICTURE_TINT, entry),
         })),
-        None => painter.push_icon(icon_rect, &entry.icon, dimmed_if_hidden(colour, entry)),
+        None => {
+            let tint = typed_icon_colour(&entry.icon)
+                .map_or(colour, |typed| if entry.selected { typed } else { with_alpha(typed, IDLE_ICON_ALPHA) });
+
+            painter.push_icon(icon_rect, &entry.icon, dimmed_if_hidden(tint, entry));
+        }
     }
     if !renamed {
         painter.push_text(&entry.name, list_name_rect(rect, columns, unit), TextAlignment::Left, colour);
@@ -274,7 +280,7 @@ fn place_large_file_image(
 ) {
     let side = image_rect.width;
     let (large_icon, tint, large_drop, mark_scale, mark_drop) = if entry.is_directory {
-        (FOLDER_LARGE_ICON, FOLDER_IMAGE, 0.02, 0.375, 0.035)
+        (FOLDER_LARGE_ICON, folder_icon_colour(), 0.02, 0.375, 0.035)
     } else {
         (FILE_LARGE_ICON, row_text(), 0.0, 0.5, 0.135)
     };
@@ -389,7 +395,7 @@ pub fn lay_out_entries(
             ICON_SIDE_POINTS,
         );
 
-        painter.push_text(warning, warning_rect, TextAlignment::Left, ALERT_FILL);
+        painter.push_text(warning, warning_rect, TextAlignment::Left, alert_fill());
     }
 
     let note = snapshot

@@ -756,10 +756,7 @@ impl InterfaceScreen {
             None => under,
         };
 
-        if under != self.hovered_area {
-            self.leave_hovered_area();
-            self.hovered_area = under;
-        }
+        self.enter_area(under);
 
         self.pointer_place = match (edge, corner, line, under) {
             (Some(_), _, _, _) | (_, _, Some(_), _) => ScreenPlace::Border,
@@ -907,12 +904,6 @@ impl InterfaceScreen {
         let area = self.shown_screen()?.area_at(point)?;
 
         area.receives_pointer_at(point).then_some(area.id)
-    }
-
-    pub fn leave_hovered_area(&mut self) {
-        if let Some(area) = self.hovered_area.take() {
-            self.route_to_area(area, &RegionEvent::PointerLeft);
-        }
     }
 
     fn route_to_area(&mut self, area_id: i64, event: &RegionEvent) -> ScreenReply {

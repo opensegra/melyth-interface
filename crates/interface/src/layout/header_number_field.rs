@@ -1,10 +1,10 @@
 use crate::glyph_atlas::text_measure::TextMeasure;
 use crate::hit_path::hit_list::TextEditing;
 use crate::interface_widgets::text_editing::selected_char_range;
-use melyth_interface_draw::draw_list::{DrawItem, DrawList, IconMark, LineSegment, RoundBox, RoundedCorners, TextRun};
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_draw_list::widget_colours::InterfaceTheme;
+use melyth_interface_draw::draw_list::{DrawItem, DrawList, IconMark, LineSegment, RoundBox, RoundedCorners, TextRun};
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::layout::header_widget::{HeaderControl, NumberFace, NumberFill, number_colours_of, widget_box_of};
 use crate::layout::layout_colours::TRANSPARENT;
@@ -108,8 +108,8 @@ fn push_steppers(list: &mut DrawList, rect: PointRect, tint: Rgba) {
     let left = PointRect::new((rect.x + 0.5 * (handle_width - icon_side)).floor(), icon_y, icon_side, icon_side);
     let right = PointRect::new((rect.max_x() - 0.5 * (handle_width + icon_side)).floor(), icon_y, icon_side, icon_side);
 
-    list.push(DrawItem::Icon(IconMark { rect: left, icon: STEPPER_LEFT_ICON.to_owned(), tint }));
-    list.push(DrawItem::Icon(IconMark { rect: right, icon: STEPPER_RIGHT_ICON.to_owned(), tint }));
+    list.push(DrawItem::Icon(IconMark { rect: left, icon: STEPPER_LEFT_ICON.to_owned(), tint, is_idle_tool: false }));
+    list.push(DrawItem::Icon(IconMark { rect: right, icon: STEPPER_RIGHT_ICON.to_owned(), tint, is_idle_tool: false }));
 }
 
 fn push_edited_number(
@@ -120,7 +120,8 @@ fn push_edited_number(
     atlas: &mut TextMeasure,
 ) {
     let colours = &theme.text_field;
-    let look = WidgetLook::resolve(colours, WidgetFlags { hovered: false, selected: true, disabled: false });
+    let look =
+        WidgetLook::resolve(colours, WidgetFlags { hovered: false, selected: true, disabled: false, standing: None });
     let rect = painted.rect;
     let padding = TEXT_PADDING_FACTOR * rect.height;
     let text_x = rect.x + padding;
@@ -167,7 +168,7 @@ pub fn push_number(list: &mut DrawList, painted: &PaintedNumber<'_>, theme: &Int
     let control = painted.control;
     let colours = number_colours_of(control, theme);
     let hovered = painted.hovered && control.enabled;
-    let flags = WidgetFlags { hovered, selected: painted.held, disabled: !control.enabled };
+    let flags = WidgetFlags { hovered, selected: painted.held, disabled: !control.enabled, standing: None };
     let look = WidgetLook::resolve(colours, flags);
     let rect = painted.rect;
     let padding = TEXT_PADDING_FACTOR * rect.height;

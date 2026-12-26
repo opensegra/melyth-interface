@@ -1,8 +1,12 @@
 use crate::glyph_atlas::text_measure::TextMeasure;
 use crate::hit_path::hit_list::{HitAction, HitList, HitTarget, WidgetId, WidgetKind};
-use melyth_interface_draw::draw_list::{DrawItem, DrawList, FilledPolygon, IconMark, LineSegment, PictureId, PictureMark, RoundBox, RoundedCorners, StyledTextRun, TextFace, TextRun};
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_foundation::interface_theme::drawn_values::DrawnNumber;
+use melyth_interface_draw::draw_list::{
+    DrawItem, DrawList, FilledPolygon, IconMark, LineSegment, PictureId, PictureMark, RoundBox, RoundedCorners,
+    StyledTextRun, TextFace, TextRun,
+};
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::popup::popup_colours::{SHADOW, TRANSPARENT, with_alpha};
 
@@ -13,12 +17,17 @@ pub const CHECKED_ICON: &str = "CHECKBOX_HLT";
 pub const UNCHECKED_ICON: &str = "CHECKBOX_DEHLT";
 pub const CHOSEN_ICON: &str = "RADIOBUT_ON";
 pub const UNCHOSEN_ICON: &str = "RADIOBUT_OFF";
-pub const SHADOW_ROOM_POINTS: f32 = 6.0;
 pub const ICON_TRIANGLE_TIP_SHARE: f32 = 0.05;
 pub const ICON_TRIANGLE_HALF_BASE_SHARE: f32 = 0.15;
 pub const ICON_TRIANGLE_BACK_SHARE: f32 = 0.25;
 pub const SHADOW_STEPS: usize = 6;
-pub const SHADOW_STRENGTH: f32 = 0.2;
+
+static SHADOW_WIDTH: DrawnNumber = DrawnNumber::new("user_interface.menu_shadow_width", 6.0);
+static SHADOW_STRENGTH: DrawnNumber = DrawnNumber::new("user_interface.menu_shadow_fac", 0.2);
+
+pub fn shadow_room_points() -> f32 {
+    SHADOW_WIDTH.drawn()
+}
 
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct LaidOutPopup {
@@ -91,7 +100,7 @@ impl<'atlas> PopupPainter<'atlas> {
         let mut covered = 0.0;
 
         for step in 0..SHADOW_STEPS {
-            let spread = SHADOW_ROOM_POINTS * (1.0 - step as f32 / SHADOW_STEPS as f32);
+            let spread = shadow_room_points() * (1.0 - step as f32 / SHADOW_STEPS as f32);
             let coverage = shadow_coverage((step + 1) as f32 / SHADOW_STEPS as f32);
             let ring = PointRect::new(rect.x - spread, rect.y, rect.width + 2.0 * spread, rect.height + spread);
             let alpha = 1.0 - (1.0 - coverage) / (1.0 - covered);
@@ -186,7 +195,7 @@ impl<'atlas> PopupPainter<'atlas> {
     }
 
     pub fn icon(&mut self, rect: PointRect, icon: &str, tint: Rgba) {
-        self.draw.push(DrawItem::Icon(IconMark { rect, icon: icon.to_owned(), tint }));
+        self.draw.push(DrawItem::Icon(IconMark { rect, icon: icon.to_owned(), tint, is_idle_tool: false }));
     }
 
     pub fn icon_centred_in(&mut self, rect: PointRect, icon: &str, side_points: f32, tint: Rgba) {
@@ -258,5 +267,5 @@ impl<'atlas> PopupPainter<'atlas> {
 }
 
 fn shadow_coverage(reach: f32) -> f32 {
-    SHADOW_STRENGTH * (0.722 * reach * reach + 0.277 * reach)
+    SHADOW_STRENGTH.drawn() * (0.722 * reach * reach + 0.277 * reach)
 }

@@ -1,28 +1,20 @@
 use crate::hit_path::hit_list::{HitAction, WidgetKind};
-use melyth_interface_draw::draw_list::{DrawItem, FilledPolygon, LineSegment, PictureId, PictureMark, RoundedCorners};
-use melyth_interface_draw::layout_tree::{CurvePoints, RampStop};
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_interface_draw::draw_list::{DrawItem, FilledPolygon, LineSegment, PictureId, PictureMark, RoundedCorners};
+use melyth_interface_draw::layout_tree::RampStop;
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
-use crate::layout::layout_colours::{box_inner, box_outline, rgba_from_hex};
+use crate::layout::layout_colours::rgba_from_hex;
 use crate::layout::layout_pass::{BoxPaint, HitSpec, LayoutPass};
 use crate::layout::widget_identity::widget_id_of;
 use crate::panels::scope_shape::{ScopeCurve, ScopeShape};
 
 const RAMP_TOOLTIP: &str = "Drag a stop to move it along the ramp";
-const CURVE_TOOLTIP: &str = "Drag a point to shape the curve";
 const RAMP_SLICES: usize = 64;
 const RAMP_MARKER_POINTS: f32 = 5.0;
-const CURVE_POINT_POINTS: f32 = 3.0;
-const CURVE_GRID_LINES: usize = 4;
 const WHITE: Rgba = Rgba::new(1.0, 1.0, 1.0, 1.0);
 const BLACK: Rgba = Rgba::new(0.0, 0.0, 0.0, 1.0);
 const ACTIVE_MARKER: Rgba = rgba_from_hex(0xffaf_29ff);
-const GRID_LINE: Rgba = rgba_from_hex(0x5858_58ff);
-const CURVE_LINE: Rgba = rgba_from_hex(0xe6e6_e6ff);
-const INACTIVE_CURVE_LINE: Rgba = rgba_from_hex(0x8080_80ff);
-const SELECTED_POINT: Rgba = rgba_from_hex(0xffff_ffff);
-const POINT: Rgba = rgba_from_hex(0x0000_00ff);
 const SCOPE_BACK: Rgba = rgba_from_hex(0x0000_0066);
 const SCOPE_FILL_ALPHA: f32 = 0.55;
 
@@ -33,14 +25,6 @@ pub struct RampWidget<'node> {
     pub control_id: &'node str,
     pub stops: &'node [RampStop],
     pub active: Option<usize>,
-    pub enabled: bool,
-}
-
-pub struct CurveWidget<'node> {
-    pub control_id: &'node str,
-    pub curves: &'node [CurvePoints],
-    pub active_curve: usize,
-    pub view: [f32; 4],
     pub enabled: bool,
 }
 
@@ -202,83 +186,7 @@ impl LayoutPass<'_> {
         self.push_area_hit(ramp.control_id, RAMP_TOOLTIP, rect, ramp.enabled);
     }
 
-    pub fn paint_curve_mapping(&mut self, curve: &CurveWidget<'_>, rect: PointRect) {
-        let radius = self.theme.regular.roundness * self.metrics.unit;
-
-        self.push_round_box(BoxPaint {
-            rect,
-            radius,
-            corners: RoundedCorners::ALL,
-            fill_top: box_inner(),
-            fill_bottom: box_inner(),
-            outline: box_outline(),
-            emboss: None,
-        });
-
-        let shown = self.region_rect(rect);
-        let [x_min, y_min, x_max, y_max] = curve.view;
-        let width_units = (x_max - x_min).max(f32::EPSILON);
-        let height_units = (y_max - y_min).max(f32::EPSILON);
-        let to_region = |point: [f32; 2]| RegionPoint {
-            x: shown.x + (point[0] - x_min) / width_units * shown.width,
-            y: shown.max_y() - (point[1] - y_min) / height_units * shown.height,
-        };
-
-        for line in 1..CURVE_GRID_LINES {
-            let fraction = line as f32 / CURVE_GRID_LINES as f32;
-            let x = shown.x + fraction * shown.width;
-            let y = shown.y + fraction * shown.height;
-
-            self.draw.push(DrawItem::Line(LineSegment {
-                from: RegionPoint { x, y: shown.y },
-                to: RegionPoint { x, y: shown.max_y() },
-                width_points: 1.0,
-                colour: GRID_LINE,
-            }));
-            self.draw.push(DrawItem::Line(LineSegment {
-                from: RegionPoint { x: shown.x, y },
-                to: RegionPoint { x: shown.max_x(), y },
-                width_points: 1.0,
-                colour: GRID_LINE,
-            }));
-        }
-
-        for (index, points) in curve.curves.iter().enumerate() {
-            let is_active = index == curve.active_curve;
-            let colour = if is_active { CURVE_LINE } else { INACTIVE_CURVE_LINE };
-
-            for pair in points.points.windows(2) {
-                self.draw.push(DrawItem::Line(LineSegment {
-                    from: to_region(pair[0]),
-                    to: to_region(pair[1]),
-                    width_points: 1.5,
-                    colour,
-                }));
-            }
-
-            if !is_active {
-                continue;
-            }
-
-            for (point_index, point) in points.points.iter().enumerate() {
-                let centre = to_region(*point);
-                let selected = points.selected.get(point_index).copied().unwrap_or(false);
-                let size = CURVE_POINT_POINTS;
-
-                self.draw.push(quad(
-                    centre.x - size,
-                    centre.y - size,
-                    centre.x + size,
-                    centre.y + size,
-                    if selected { SELECTED_POINT } else { POINT },
-                ));
-            }
-        }
-
-        self.push_area_hit(curve.control_id, CURVE_TOOLTIP, rect, curve.enabled);
-    }
-
-    fn push_area_hit(&mut self, control_id: &str, tooltip: &str, rect: PointRect, enabled: bool) {
+    pub fn push_area_hit(&mut self, control_id: &str, tooltip: &str, rect: PointRect, enabled: bool) {
         self.push_hit(HitSpec {
             rect,
             widget: widget_id_of(control_id),

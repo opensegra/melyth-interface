@@ -7,11 +7,8 @@ use std::time::Instant;
 
 use melyth_action_values::data_keys::DataKey;
 use melyth_foundation::data_block_store::Store;
-use melyth_interface_draw::draw_list::DrawItem;
-use melyth_interface_draw::layout_tree::{ChoiceOption, CurvePoints, LabelAlignment, LabelTone, PropertyControl, RampStop};
-use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_interface_draw::point_rect::PointRect;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface::components::component_kind::{ComponentKind, component_of_leaf};
 use melyth_interface::components::component_paint_context::ComponentPaintContext;
 use melyth_interface::components::leaf_widget::LeafWidget;
@@ -32,6 +29,11 @@ use melyth_interface::tree::interface_node::InterfaceNodeKind;
 use melyth_interface::tree::interface_tree::InterfaceTree;
 use melyth_interface::tree::node_id::TreePartId;
 use melyth_interface::tree::node_rect::TreeNodeRect;
+use melyth_interface_draw::draw_list::DrawItem;
+use melyth_interface_draw::layout_tree::{
+    ChoiceOption, CurvePoints, LabelAlignment, LabelTone, PropertyControl, RampStop,
+};
+use melyth_interface_draw::point_rect::PointRect;
 
 const SYSTEM_FONT_PATH: &str = "/System/Library/Fonts/SFNS.ttf";
 const REFERENCE_BUTTON_TYPES: [&str; 49] = [
@@ -167,7 +169,11 @@ fn every_leaf_kind() -> Vec<PanelRow> {
         },
         PanelRow::CurveMapping {
             control_id: "curve".to_owned(),
-            curves: vec![CurvePoints { points: vec![[0.0, 0.0], [1.0, 1.0]], selected: vec![false, true] }],
+            curves: vec![CurvePoints {
+                points: vec![[0.0, 0.0], [1.0, 1.0]],
+                selected: vec![false, true],
+                ..CurvePoints::default()
+            }],
             active_curve: 0,
             view: [0.0, 0.0, 1.0, 1.0],
             enabled: true,

@@ -1,6 +1,11 @@
-use crate::hit_path::hit_list::{HitAction, HitList, HitTarget, TextEditing, WidgetKind, WidgetStates};
+use std::collections::HashMap;
+
+use crate::hit_path::hit_list::{
+    HitAction, HitList, HitTarget, SearchedPanels, TextEditing, WidgetId, WidgetKind, WidgetStates,
+};
 use crate::hit_path::list_row_drop::RowLanding;
 use crate::hit_path::menu_choice::MenuChoice;
+use crate::hit_path::property_standing::PropertyStanding;
 use crate::hit_path::region_event::{
     CursorShape, KeyModifiers, LogicalPointerButton, RegionCommand, RegionEvent, RegionReply,
 };
@@ -99,6 +104,24 @@ impl WidgetBehaviour {
 
     pub fn states(&self) -> &WidgetStates {
         &self.states
+    }
+
+    pub fn adopt_standings(&mut self, standings: HashMap<WidgetId, PropertyStanding>) -> bool {
+        if self.states.standings == standings {
+            return false;
+        }
+
+        self.states.standings = standings;
+
+        true
+    }
+
+    pub fn note_active_panels(&mut self, active: Vec<WidgetId>) {
+        self.states.active_panels = active;
+    }
+
+    pub fn note_searched_panels(&mut self, searched: SearchedPanels) {
+        self.states.searched = searched;
     }
 
     pub fn hovered_control_facts(&self, hits: &HitList) -> Option<crate::hit_path::hit_list::HoveredControlFacts> {

@@ -3,14 +3,16 @@ use std::collections::HashMap;
 use std::sync::Arc;
 
 use crate::glyph_atlas::text_measure::TextMeasure;
-use crate::hit_path::hit_list::{HitAction, HitTarget, WidgetKind};
+use crate::hit_path::hit_list::{HitAction, HitTarget, SearchedPanels, WidgetId, WidgetKind};
 use crate::hit_path::pressed_operation::PressedOperation;
+use crate::hit_path::property_standing::PropertyStanding;
 use crate::hit_path::region_event::{CursorShape, LogicalPointerButton, RegionCommand, RegionEvent, RegionReply};
 use crate::interface_widgets::widget_behaviour::WidgetBehaviour;
 use crate::layout::default_theme::default_theme;
 use crate::layout::laid_out_region::LaidOutRegion;
 use crate::layout::panel_reordering::PanelReordering;
 use crate::layout::region_view::RegionView;
+use crate::layout::widget_identity::{standings_by_widget, widget_id_of};
 use crate::panel_column_drag::sorted_panels::sort_panels;
 use crate::panel_column_drag::{PanelColumnDrag, PanelDragAnswer};
 use crate::panels::panel_definition::PanelDefinition;
@@ -21,6 +23,7 @@ use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface_draw::point_rect::PointRect;
 
 use crate::panels::panel_row::RegionLayout;
+use crate::region::active_stack_panels::ActiveStackPanels;
 use crate::region::list_row_dragging::{ListRowDrag, RowDragStep, row_menu_at};
 use crate::region::live_property::LiveProperty;
 use crate::region::properties_search::{searched_panel, unmatched_panel_ids};
@@ -72,6 +75,10 @@ pub struct InterfaceRegion {
     layout_revision: u64,
     values_revision: u64,
     unplaced_values: UnplacedValues,
+    standings: HashMap<String, PropertyStanding>,
+    in_preferences: bool,
+    stack_panels: ActiveStackPanels,
+    unmatched_choices: Vec<WidgetId>,
 }
 
 impl InterfaceRegion {
@@ -108,7 +115,48 @@ impl InterfaceRegion {
             layout_revision: 0,
             values_revision: 0,
             unplaced_values: UnplacedValues::Every,
+            standings: HashMap::new(),
+            in_preferences: false,
+            stack_panels: ActiveStackPanels::default(),
+            unmatched_choices: Vec::new(),
         }
+    }
+
+    pub fn new_for_preferences() -> Self {
+        Self { in_preferences: true, ..Self::new(0.0, 0.0) }
+    }
+
+    pub fn adopt_unmatched_choices(&mut self, unmatched: Vec<WidgetId>) {
+        if self.unmatched_choices == unmatched {
+            return;
+        }
+
+        self.unmatched_choices = unmatched;
+        self.note_searched_panels();
+        self.forget_layout();
+    }
+
+    pub fn adopt_standings(&mut self, standings: HashMap<String, PropertyStanding>) -> bool {
+        if self.standings == standings {
+            return false;
+        }
+
+        self.behaviour.adopt_standings(standings_by_widget(&standings));
+        self.standings = standings;
+        self.forget_layout();
+
+        true
+    }
+
+    fn note_searched_panels(&mut self) {
+        let is_searching = !self.search_query.trim().is_empty();
+        let matching = self.panels.iter().filter(|_| is_searching).map(|panel| widget_id_of(&panel.id)).collect();
+
+        self.behaviour.note_searched_panels(SearchedPanels {
+            matching,
+            in_preferences: self.in_preferences,
+            unmatched_choices: self.unmatched_choices.clone(),
+        });
     }
 
     pub(super) fn new_for_tab(
@@ -260,7 +308,12 @@ impl InterfaceRegion {
         }
 
         self.panels = kept.into();
+        self.note_searched_panels();
+        self.stack_panels = ActiveStackPanels::of(&self.panels, &self.content);
         self.paths = property_paths_of(&self.panels);
+        self.paths.extend(self.stack_panels.paths());
+        self.paths.sort();
+        self.paths.dedup();
         self.read_revision = None;
         self.engine_reads.forget();
         self.forget_layout();
@@ -378,11 +431,18 @@ impl InterfaceRegion {
     }
 
     pub fn refreshed_layout(&mut self) -> &RegionLayout {
+        self.behaviour.note_active_panels(self.stack_panels.active_among(&self.values));
+
         if self.laid_out_is_stale {
             let searching = !self.search_query.trim().is_empty();
             let opened = if searching { &HashMap::new() } else { &self.opened };
-            let mut fresh =
-                visible_region_layout_of(&self.panels, opened, &self.live, &self.values, &self.content.states);
+            let mut fresh = visible_region_layout_of(
+                &self.panels,
+                opened,
+                &self.live,
+                &self.values,
+                (&self.content.states, &self.standings),
+            );
 
             sort_panels(&mut fresh, &self.panels_drag);
             if fresh != self.layout {
@@ -483,11 +543,23 @@ impl InterfaceRegion {
         }
 
         let states_before = self.behaviour.states().clone();
-        let Self { kept, placed, behaviour, .. } = self;
+        let Self { kept, placed, behaviour, stack_panels, values, .. } = self;
+        let mut activation = None;
+
+        if let (RegionEvent::PointerPressed { point, button: LogicalPointerButton::Primary, .. }, Some(laid)) =
+            (event, placed.as_ref().or_else(|| kept.current()))
+        {
+            activation = stack_panels.activation_at(*point, &laid.hits.targets, values);
+        }
+
         let mut reply = match placed.as_ref().or_else(|| kept.current()) {
             Some(laid) => behaviour.respond(event, &laid.hits),
             None => RegionReply::default(),
         };
+        if let Some(activation) = activation {
+            reply.commands.insert(0, activation);
+        }
+
         let scrolled = self.behaviour.take_scroll();
 
         self.hovered_tooltip = self.tooltip_of_hovered();

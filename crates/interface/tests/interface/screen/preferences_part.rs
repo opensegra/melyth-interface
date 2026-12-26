@@ -38,6 +38,7 @@ const PIXELS_PER_POINT: f32 = 2.0;
 const PLACED_PIXELS_PER_POINT: f32 = 1.0;
 const UI_SCALE_PATH: &str = "Preferences.view.ui_scale";
 const CHANGED_UI_SCALE: f64 = 1.5;
+const SEARCH_FILTER_PATH: &str = "SpacePreferences.search_filter";
 const DEVELOPER_EXTRAS_PATH: &str = "Preferences.view.show_developer_ui";
 const VIEWPORT_DEBUG_PATH: &str = "Preferences.experimental.use_viewport_debug";
 const CHOSEN_SECTION: PreferencesSection = PreferencesSection::Keymap;
@@ -392,4 +393,22 @@ fn developer_tools_offers_viewport_debug_only_with_developer_extras_on() {
     let laid = area.laid_out(area_rect(), &mut atlas);
 
     assert!(laid.hits.targets.iter().any(|target| target.control_id == VIEWPORT_DEBUG_PATH && target.enabled));
+}
+
+#[test]
+fn a_search_moves_to_the_section_that_holds_a_match_and_stays_when_nothing_matches() {
+    let mut atlas = loaded_atlas();
+    let mut area = PreferencesArea::new();
+
+    area.laid_out(area_rect(), &mut atlas);
+
+    let opened = area.section();
+
+    area.adopt_preference_value(SEARCH_FILTER_PATH, &ShownValue::Text("no preference has this name".to_owned()));
+    assert_eq!(area.section(), opened);
+
+    area.adopt_preference_value(SEARCH_FILTER_PATH, &ShownValue::Text("Undo Steps".to_owned()));
+    area.laid_out(area_rect(), &mut atlas);
+    assert_ne!(area.section(), opened, "the section with the match is shown");
+    assert!(!area.page_panel_titles().is_empty());
 }

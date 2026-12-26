@@ -29,12 +29,34 @@ impl InterfaceScreen {
     }
 
     pub fn point_at_area(&mut self, area_id: i64) {
-        if self.hovered_area == Some(area_id) {
+        self.enter_area(Some(area_id));
+    }
+
+    pub(super) fn enter_area(&mut self, area: Option<i64>) {
+        if self.hovered_area == area {
             return;
         }
 
         self.leave_hovered_area();
-        self.hovered_area = Some(area_id);
+        self.hovered_area = area;
+        self.show_hovered_area();
+    }
+
+    pub fn leave_hovered_area(&mut self) {
+        if let Some(area) = self.hovered_area.take() {
+            self.route_to_area(area, &RegionEvent::PointerLeft);
+            self.show_hovered_area();
+        }
+    }
+
+    fn show_hovered_area(&mut self) {
+        let hovered = self.hovered_area;
+
+        if let Some(screen) = self.shown.as_ref().and_then(|shown| self.screens.get_mut(shown)) {
+            screen.show_active_area(hovered);
+        }
+
+        self.note_window_changed();
     }
 
     pub fn ask_area(&mut self, area_id: i64) {

@@ -3,28 +3,28 @@ use crate::hit_path::hit_list::WidgetKind;
 use crate::hit_path::region_event::{LogicalPointerButton, RegionEvent};
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
+use crate::layout::widget_look::{WidgetFlags, WidgetLook};
 use crate::popup::pie_menu_spec::{PieAccelerator, PieEntry, PieMenuSpec};
-use crate::popup::popup_colours::{
-    DISABLED_ALPHA, PIE_POINTED, PIE_RING, menu_text, menu_text_dimmed, menu_text_selected, pie_inner, pie_outline,
-    with_alpha,
-};
+use crate::popup::popup_colours::{DISABLED_ALPHA, menu_text_dimmed, with_alpha};
 use crate::popup::popup_event::PopupEvent;
 use crate::popup::popup_geometry::{outset, union_of};
 use crate::popup::popup_painter::{CHECKED_ICON, LaidOutPopup, PopupPainter, TEXT_POINTS, UNIT_POINTS};
 use crate::popup::popup_reply::{PickedValue, RegionPopupReply};
-use melyth_foundation::interface_draw_list::rgba::Rgba;
-use melyth_screen_values::screen_geometry::pie_menu::{PieDirection, PieOffset, PiePlacement};
 use melyth_action_values::screen_rect::{ScreenPoint, ScreenRect, ScreenSize};
+use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_foundation::interface_theme::drawn_theme::drawn_theme;
+use melyth_screen_values::screen_geometry::pie_menu::{PieDirection, PieOffset, PiePlacement};
 
 const ITEM_PADDING_POINTS: f32 = 10.0;
 const ITEM_GAP_POINTS: f32 = 8.0;
 const CHECK_SIDE_POINTS: f32 = 12.0;
 const RING_GAP_POINTS: f32 = 2.0;
 const RING_WIDTH_POINTS: f32 = 6.0;
+const RING_EDGE_POINTS: f32 = 1.0;
 const RING_SEGMENTS: usize = 48;
 const POINTED_ARC_RADIANS: f32 = std::f32::consts::FRAC_PI_4;
 const POINTED_ARC_SEGMENTS: usize = 8;
-const SHADOW_ROOM_POINTS: f32 = 8.0;
+const EDGE_ROOM_POINTS: f32 = 8.0;
 const UNDERLINE_DROP_POINTS: f32 = 2.0;
 
 pub struct PieMenuRegion {
@@ -124,7 +124,7 @@ impl PieMenuRegion {
         let centre = RegionPoint { x: centre_up.x as f32, y: -centre_up.y as f32 };
         let rect = outset(
             PointRect::new(bounds.x + centre.x, bounds.y + centre.y, bounds.width, bounds.height),
-            SHADOW_ROOM_POINTS,
+            EDGE_ROOM_POINTS,
         );
         let local = |point: RegionPoint| RegionPoint { x: point.x - rect.x, y: point.y - rect.y };
         let centre_local = local(centre);
@@ -323,6 +323,23 @@ impl PieMenuRegion {
         painter.finish()
     }
 
+    fn paint_ring_edges(&self, painter: &mut PopupPainter) {
+        let inner_radius = ring_radius_points(&self.spec);
+        let outline = drawn_theme().pie_menu.outline;
+
+        for radius in [inner_radius, inner_radius + RING_WIDTH_POINTS] {
+            let point_at = |segment: usize| {
+                let angle = std::f32::consts::TAU * segment as f32 / RING_SEGMENTS as f32;
+
+                RegionPoint { x: self.centre.x + radius * angle.cos(), y: self.centre.y + radius * angle.sin() }
+            };
+
+            for segment in 0..RING_SEGMENTS {
+                painter.line(point_at(segment), point_at(segment + 1), RING_EDGE_POINTS, outline);
+            }
+        }
+    }
+
     fn paint_ring(&self, painter: &mut PopupPainter) {
         let radius = ring_radius_points(&self.spec) + RING_WIDTH_POINTS * 0.5;
         let point_at = |angle: f32| RegionPoint {
@@ -330,13 +347,18 @@ impl PieMenuRegion {
             y: self.centre.y + radius * angle.sin(),
         };
         let full_turn = std::f32::consts::TAU;
+        let colours = drawn_theme().pie_menu;
+        let ring = WidgetLook::resolve(&colours, WidgetFlags::default());
+        let pointed = WidgetLook { inner: colours.inner_selected, ..ring };
 
         for segment in 0..RING_SEGMENTS {
             let start = full_turn * segment as f32 / RING_SEGMENTS as f32;
             let end = full_turn * (segment + 1) as f32 / RING_SEGMENTS as f32;
 
-            painter.line(point_at(start), point_at(end), RING_WIDTH_POINTS, PIE_RING);
+            painter.line(point_at(start), point_at(end), RING_WIDTH_POINTS, ring_colour_at(&ring, start));
         }
+
+        self.paint_ring_edges(painter);
 
         if length_points(self.pointer) <= self.spec.threshold_points {
             return;
@@ -349,20 +371,31 @@ impl PieMenuRegion {
             let start = first + POINTED_ARC_RADIANS * segment as f32 / POINTED_ARC_SEGMENTS as f32;
             let end = first + POINTED_ARC_RADIANS * (segment + 1) as f32 / POINTED_ARC_SEGMENTS as f32;
 
-            painter.line(point_at(start), point_at(end), RING_WIDTH_POINTS, PIE_POINTED);
+            painter.line(point_at(start), point_at(end), RING_WIDTH_POINTS, ring_colour_at(&pointed, start));
         }
     }
+}
+
+fn ring_colour_at(look: &WidgetLook, angle: f32) -> Rgba {
+    look.fill_at(0.5 + 0.5 * angle.sin())
 }
 
 fn paint_item(painter: &mut PopupPainter, entry: &PieEntry, rect: PointRect, highlighted: bool, unfold_share: f32) {
     let lit = highlighted && entry.enabled;
     let alpha = unfold_share * if entry.enabled { 1.0 } else { DISABLED_ALPHA };
-    let fill = with_alpha(if lit { PIE_POINTED } else { pie_inner() }, unfold_share);
-    let text = with_alpha(if lit { menu_text_selected() } else { menu_text() }, alpha);
+    let colours = drawn_theme().pie_menu;
+    let look = WidgetLook::resolve(&colours, WidgetFlags { selected: lit, ..WidgetFlags::default() });
+    let text = with_alpha(look.text, alpha);
     let dimmed = with_alpha(menu_text_dimmed(), alpha);
     let mut x = rect.x + ITEM_PADDING_POINTS;
 
-    painter.round_box(rect, rect.height * 0.5, fill, with_alpha(pie_outline(), unfold_share));
+    painter.gradient_box(
+        rect,
+        colours.roundness * rect.height,
+        with_alpha(look.fill_top(), unfold_share),
+        with_alpha(look.fill_bottom(), unfold_share),
+        with_alpha(look.outline, unfold_share),
+    );
 
     if let Some(drawn) = slot_icon(entry) {
         let slot = PointRect::new(x, rect.y, CHECK_SIDE_POINTS, rect.height);

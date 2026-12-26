@@ -1,6 +1,9 @@
+use std::collections::HashMap;
+
 use crate::fields::panel_field::PanelField;
 use crate::hit_path::list_row_drop::RowLanding;
 use crate::hit_path::pressed_operation::OperationChoice;
+use crate::hit_path::property_standing::PropertyStanding;
 use melyth_foundation::data_block_store::Store;
 use melyth_foundation::data_block_store::StoredBlock;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
@@ -202,12 +205,22 @@ pub struct TextEditing {
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]
+pub struct SearchedPanels {
+    pub matching: Vec<WidgetId>,
+    pub in_preferences: bool,
+    pub unmatched_choices: Vec<WidgetId>,
+}
+
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct WidgetStates {
     pub hovered: Option<WidgetId>,
     pub pressed: Option<WidgetId>,
     pub dragging: Option<WidgetId>,
     pub landing: Option<RowLanding>,
     pub editing: TextEditing,
+    pub standings: HashMap<WidgetId, PropertyStanding>,
+    pub searched: SearchedPanels,
+    pub active_panels: Vec<WidgetId>,
 }
 
 #[cfg(test)]

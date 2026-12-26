@@ -50,6 +50,7 @@ DecoratePlainIcon	DECORATE
 DecorateAnimatedIcon	DECORATE_ANIMATE
 DecorateKeyedIcon	DECORATE_KEYFRAME
 DecorateDrivenIcon	DECORATE_DRIVER
+DecorateOverrideIcon	DECORATE_OVERRIDE
 PhysicsWorldCard	RIGID_BODY_WORLD
 PhysicsWorldAddLabel	Add Rigid Body World
 PhysicsWorldAddIcon	RIGID_BODY

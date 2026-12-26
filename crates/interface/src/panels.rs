@@ -5,6 +5,7 @@ pub mod collapsed_menus_icon;
 pub mod condition_clause;
 pub mod content_panels;
 pub mod cpu_device_rows;
+pub mod curve_lines;
 pub mod custom_property_content;
 pub mod custom_property_rows;
 pub mod data_block_template;

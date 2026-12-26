@@ -1,5 +1,6 @@
 use std::collections::HashMap;
 
+use crate::hit_path::property_standing::PropertyStanding;
 use crate::panels::panel_row::RegionLayout;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
@@ -101,6 +102,7 @@ pub struct InfoRow {
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct ViewportPanelsSnapshot {
     pub values: HashMap<String, ShownValue>,
+    pub standings: HashMap<String, PropertyStanding>,
     pub choices: HashMap<String, Vec<ChoiceOption>>,
     pub table_layouts: HashMap<String, RegionLayout>,
     pub option_pictures: HashMap<String, Vec<u64>>,

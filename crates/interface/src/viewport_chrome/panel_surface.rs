@@ -3,17 +3,19 @@ use std::collections::{HashMap, HashSet};
 
 use crate::glyph_atlas::text_measure::TextMeasure;
 use crate::hit_path::hit_list::{HitList, HitTarget, WidgetStates};
+use crate::hit_path::property_standing::PropertyStanding;
 use crate::hit_path::region_event::{RegionCommand, RegionEvent, RegionReply};
 use crate::interface_widgets::widget_behaviour::WidgetBehaviour;
 use crate::layout::panel_reordering::PanelReordering;
 use crate::layout::region_view::RegionView;
+use crate::layout::widget_identity::standings_by_widget;
 use crate::panel_column_drag::sorted_panels::sort_panels;
 use crate::panel_column_drag::{PanelColumnDrag, PanelDragAnswer};
 use crate::tree::kept_region::{KeptRegion, RegionInputs};
-use melyth_interface_draw::draw_list::DrawList;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_foundation::interface_draw_list::widget_colours::InterfaceTheme;
+use melyth_interface_draw::draw_list::DrawList;
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::panels::panel_row::{PanelLayout, RegionLayout};
 use crate::viewport_chrome::setting_path::{SettingChange, SettingOwner};
@@ -59,6 +61,10 @@ impl PanelSurface {
 
     pub fn states(&self) -> &WidgetStates {
         self.behaviour.states()
+    }
+
+    pub fn adopt_standings(&mut self, standings: &HashMap<String, PropertyStanding>) {
+        self.behaviour.adopt_standings(standings_by_widget(standings));
     }
 
     pub fn content_height_points(&self) -> f32 {

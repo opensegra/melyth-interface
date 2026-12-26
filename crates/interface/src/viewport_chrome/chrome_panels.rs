@@ -170,6 +170,7 @@ pub fn lay_out_sidebar(
     let values = shown_values_of(snapshot);
 
     canvas.push_fill(body, 0.0, RoundedCorners::NONE, tool_backdrop());
+    panels.sidebar.adopt_standings(&snapshot.panels.standings);
     panels.sidebar.lay_out_into(
         SurfacePlacement { layout: &layout, values: &values, theme: canvas.theme, rect: body },
         canvas.atlas,

@@ -1,3 +1,4 @@
+use crate::panels::curve_lines::profile_points;
 use crate::view_state::active_tool_state::{ActiveToolState, ChosenToolNames};
 use crate::viewport_chrome::bevel_profile::ProfileCurveFacts;
 use crate::viewport_chrome::chrome_mode::ChromeMode;
@@ -252,9 +253,5 @@ pub fn bevel_profile_of(settings: &ToolSettings) -> Option<ProfileCurveFacts> {
     let profile = &settings.custom_bevel_profile;
     let [x_min, x_max, y_min, y_max] = profile.view;
 
-    Some(ProfileCurveFacts {
-        points: profile.points.iter().map(|point| point.position.to_array()).collect(),
-        selected: profile.points.iter().map(|point| point.select).collect(),
-        view: [x_min, y_min, x_max, y_max],
-    })
+    Some(ProfileCurveFacts { curve: profile_points(profile), view: [x_min, y_min, x_max, y_max] })
 }

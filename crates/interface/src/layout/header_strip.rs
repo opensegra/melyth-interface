@@ -333,7 +333,7 @@ fn lit_flags_of(placed: &HeaderItem, flags: WidgetFlags) -> WidgetFlags {
         return flags;
     }
 
-    WidgetFlags { hovered: false, selected: flags.selected || flags.hovered, disabled: flags.disabled }
+    WidgetFlags { hovered: false, selected: flags.selected || flags.hovered, disabled: flags.disabled, standing: None }
 }
 
 fn colours_for<'theme>(placed: &HeaderItem, theme: &'theme InterfaceTheme) -> &'theme WidgetColours {
@@ -354,7 +354,7 @@ fn flags_of(placed: &HeaderItem, hovered: bool) -> WidgetFlags {
         || matches!(placed, HeaderItem::Toggle { on: true, .. })
         || matches!(placed, HeaderItem::Field { editing: Some(_), .. });
 
-    WidgetFlags { hovered: hovered && control.enabled, selected, disabled: !control.enabled }
+    WidgetFlags { hovered: hovered && control.enabled, selected, disabled: !control.enabled, standing: None }
 }
 
 fn menu_chevron_of(placed: &HeaderItem, rect: PointRect, colour: Rgba) -> Option<MenuChevron> {
@@ -440,6 +440,7 @@ fn push_control(list: &mut DrawList, painted: &PaintedControl<'_>, theme: &Inter
             rect: square_in(rect, icon_x, ICON_POINTS),
             icon: icon.to_owned(),
             tint: look.mark,
+            is_idle_tool: false,
         }));
         text_x += ICON_POINTS;
     }
@@ -528,6 +529,7 @@ fn push_choice(laid: &mut LaidOutHeader, painted: &PaintedChoice<'_>, theme: &In
             hovered: painted.hovered_option == Some(index),
             selected: option.identifier == painted.current,
             disabled: !painted.control.enabled,
+            standing: None,
         };
         let look = WidgetLook::resolve(colours, flags);
         let group = HeaderGroup::in_row(index, count);
@@ -539,6 +541,7 @@ fn push_choice(laid: &mut LaidOutHeader, painted: &PaintedChoice<'_>, theme: &In
                 rect: square_in(rect, rect.x + (rect.width - ICON_POINTS) / 2.0, ICON_POINTS),
                 icon: icon.to_owned(),
                 tint: look.mark,
+                is_idle_tool: false,
             })),
             None => {
                 let text_width = atlas.measure_width_points(&option.label, theme.text_size_points);
@@ -618,7 +621,12 @@ fn push_clear(laid: &mut LaidOutHeader, placed: &HeaderItem, clear: PointRect, t
     let control_id = format!("{}{CLEAR_SUFFIX}", control.control_id);
     let unset = PressedOperation::UnsetProperty { path: field.path().to_owned() };
 
-    laid.draw.push(DrawItem::Icon(IconMark { rect: clear, icon: CLEAR_ICON.to_owned(), tint: theme.text_field.text }));
+    laid.draw.push(DrawItem::Icon(IconMark {
+        rect: clear,
+        icon: CLEAR_ICON.to_owned(),
+        tint: theme.text_field.text,
+        is_idle_tool: false,
+    }));
     laid.targets.push(HitTarget {
         rect: clear,
         widget: widget_id_of(&control_id),

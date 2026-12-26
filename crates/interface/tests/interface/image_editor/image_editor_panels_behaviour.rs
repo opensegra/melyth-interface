@@ -208,8 +208,11 @@ fn custom_falloff_draws_the_curve_widget_and_edits_it() -> TestOutcome {
     let mut snapshot = uv_snapshot();
 
     snapshot.uv_sculpt.falloff = "custom".to_owned();
-    snapshot.uv_sculpt.falloff_curve =
-        vec![CurvePoints { points: vec![[0.0, 1.0], [1.0, 0.0]], selected: vec![false, false] }];
+    snapshot.uv_sculpt.falloff_curve = vec![CurvePoints {
+        points: vec![[0.0, 1.0], [1.0, 0.0]],
+        selected: vec![false, false],
+        ..CurvePoints::default()
+    }];
 
     let mut region = picked_uv_tool(UvEditorTool::Relax, &mut atlas, snapshot);
 

@@ -1,5 +1,6 @@
 use crate::hit_path::hit_list::{HitAction, WidgetKind};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_foundation::interface_theme::drawn_values::DrawnColour;
 use melyth_interface_draw::draw_list::RoundedCorners;
 use melyth_interface_draw::layout_tree::PropertyControl;
 use melyth_interface_draw::point_rect::PointRect;
@@ -13,6 +14,10 @@ use crate::layout::widget_identity::widget_id_of;
 use crate::panels::panel_property_split::drawn_property_split;
 use crate::panels::panel_row::{PanelLayout, PanelRow};
 use melyth_action_values::sequencer::strip::effect::TextAlignment;
+
+static PROPERTIES_MATCH: DrawnColour = DrawnColour::new("properties.match");
+static PREFERENCES_MATCH: DrawnColour = DrawnColour::new("preferences.match");
+static ACTIVE_PANEL_OUTLINE: DrawnColour = DrawnColour::new("user_interface.panel_active");
 
 const OPEN_PANEL_ICON: &str = "DOWNARROW_HLT";
 const CLOSED_PANEL_ICON: &str = "RIGHTARROW";
@@ -177,7 +182,12 @@ impl LayoutPass<'_> {
         };
         let header_rect = PointRect::new(panel_rect.x, panel_rect.y, panel_rect.width, header_height);
 
-        self.push_flat_box(header_rect, radius, header_corners, theme.panel_header);
+        let header_back = self.searched_header_back(&panel.id).unwrap_or(theme.panel_header);
+
+        self.push_flat_box(header_rect, radius, header_corners, header_back);
+
+        let is_active = self.states.active_panels.contains(&widget_id_of(&panel.id));
+        let outline = if is_active { ACTIVE_PANEL_OUTLINE.rgba() } else { theme.panel_outline };
 
         self.push_round_box(BoxPaint {
             rect: panel_rect,
@@ -185,9 +195,18 @@ impl LayoutPass<'_> {
             corners: RoundedCorners::ALL,
             fill_top: TRANSPARENT,
             fill_bottom: TRANSPARENT,
-            outline: theme.panel_outline,
+            outline,
             emboss: None,
         });
+    }
+
+    fn searched_header_back(&self, panel_id: &str) -> Option<Rgba> {
+        let searched = &self.states.searched;
+        if !searched.matching.contains(&widget_id_of(panel_id)) {
+            return None;
+        }
+
+        Some(if searched.in_preferences { PREFERENCES_MATCH.rgba() } else { PROPERTIES_MATCH.rgba() })
     }
 
     fn paint_panel_header(&mut self, panel: &PanelLayout, header_rect: PointRect, depth: u32) {

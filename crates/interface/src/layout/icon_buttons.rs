@@ -4,8 +4,9 @@ use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface_draw::point_rect::PointRect;
 
 use crate::layout::aligned_neighbours::AlignedNeighbours;
+use crate::layout::label_with_icon::LabelWithIcon;
 use crate::layout::layout_pass::{HitSpec, LayoutPass};
-use crate::layout::property_widgets::{LabelWithIcon, PropertyNode};
+use crate::layout::property_widgets::PropertyNode;
 use crate::layout::widget_identity::widget_id_of;
 use crate::layout::widget_look::{WidgetFlags, WidgetLook, off_state_icon_tint};
 use melyth_action_values::sequencer::strip::effect::TextAlignment;
@@ -54,6 +55,7 @@ impl LayoutPass<'_> {
             hovered: property.enabled && self.is_hovered(widget),
             selected: checked && !embossless,
             disabled: !property.enabled || self.inactive,
+            standing: if embossless { None } else { self.states.standings.get(&widget).copied() },
         };
         let look = WidgetLook::resolve(&theme.toggle, flags);
         let shown_icon = pick_toggle_icon(icon, checked != sets_the_restriction(property.path));
@@ -97,6 +99,7 @@ impl LayoutPass<'_> {
             hovered: enabled && self.is_hovered(widget),
             selected: false,
             disabled: !enabled || self.inactive,
+            standing: None,
         };
         let look = WidgetLook::resolve(&theme.regular, flags);
         let painted = LabelWithIcon::embossless("", Some(icon), rect, TextAlignment::Center, look.text);

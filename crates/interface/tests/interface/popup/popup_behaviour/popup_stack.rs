@@ -1,13 +1,13 @@
-use melyth_interface_draw::draw_list::DrawItem;
-use melyth_json_edge::embedded_data::decoded_document;
 use melyth_interface::popup::form_rows::FormRow;
 use melyth_interface::popup::form_rows::FormSpec;
 use melyth_interface::popup::popup_error::PopupError;
 use melyth_interface::popup::popup_geometry::{POPUP_REGION_MARGIN_POINTS, PopupPlacement, SpecRect};
-use melyth_interface::popup::popup_painter::SHADOW_ROOM_POINTS;
+use melyth_interface::popup::popup_painter::shadow_room_points;
 use melyth_interface::popup::popup_spec::{PopupContent, PopupSpec};
 use melyth_interface::popup::popup_stack::PopupStack;
 use melyth_interface::popup::text_bubble_region::TextBubbleSpec;
+use melyth_interface_draw::draw_list::DrawItem;
+use melyth_json_edge::embedded_data::decoded_document;
 
 use crate::support::{TestOutcome, at, load_system_atlas, open_in, screen, spec_of};
 
@@ -157,7 +157,7 @@ fn the_shadow_fades_outwards_and_stays_inside_the_shadow_room() -> TestOutcome {
     assert_eq!(shadow.len(), 6, "the shadow is drawn as six rings");
     assert!(shadow.windows(2).all(|pair| pair[0].0 < pair[1].0), "each ring sits inside the one before it");
     assert!(shadow.windows(2).all(|pair| pair[0].1 < pair[1].1), "and is fainter than it");
-    assert!(shadow[0].0 >= form.x - frame.x - SHADOW_ROOM_POINTS, "no ring reaches past the room the frame leaves");
+    assert!(shadow[0].0 >= form.x - frame.x - shadow_room_points(), "no ring reaches past the room the frame leaves");
     assert!(shadow[5].1 < 0.1, "the strongest ring is a shadow, not a border");
 
     Ok(())

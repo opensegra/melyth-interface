@@ -40,6 +40,7 @@ pub struct IconMark {
     pub rect: PointRect,
     pub icon: String,
     pub tint: Rgba,
+    pub is_idle_tool: bool,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]

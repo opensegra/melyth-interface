@@ -1,6 +1,10 @@
 use melyth_foundation::interface_draw_list::widget_colours::InterfaceTheme;
+use melyth_foundation::interface_theme::drawn_values::DrawnNumber;
 use melyth_foundation::interface_theme::interface_scale::{InterfaceScaleRoots, reference_scale_roots};
 use melyth_foundation::interface_theme::reference_metric_factors::measured_unit_factor;
+
+static PANEL_ROUNDNESS: DrawnNumber = DrawnNumber::new("user_interface.panel_roundness", 0.4);
+const PANEL_RADIUS_UNITS: f32 = 0.5;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum SeparatorPlacement {
@@ -68,7 +72,7 @@ impl InterfaceMetrics {
             panel_header: unit_points_of("panel_header", unit_points),
             panel_space: truncated_points_of("panel_space", ui_scale_factor),
             panelouter: truncated_points_of("panelouter", ui_scale_factor),
-            panel_radius: unit_points_of("panel_radius", unit_points),
+            panel_radius: PANEL_ROUNDNESS.drawn() * PANEL_RADIUS_UNITS * unit_points,
             sub_panel_padding: unit_points_of("sub_panel_padding", unit_points),
             sub_panel_indent: unit_points_of("sub_panel_indent", unit_points),
             template_space: truncated_points_of("template_space", ui_scale_factor),
@@ -127,7 +131,7 @@ fn truncated_points_of(metric: &str, ui_scale_factor: f32) -> f32 {
 mod tests {
     use super::*;
 
-    const MEASURED_METRICS: [&str; 25] = [
+    const MEASURED_METRICS: [&str; 24] = [
         "fixed_button_width",
         "screen_margin",
         "popup_top_margin",
@@ -139,7 +143,6 @@ mod tests {
         "panel_header",
         "panel_space",
         "panelouter",
-        "panel_radius",
         "sub_panel_padding",
         "sub_panel_indent",
         "template_space",

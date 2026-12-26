@@ -1,10 +1,10 @@
 use crate::hit_path::pressed_operation::PressedOperation;
 use crate::layout::header_strip::HeaderStrip;
+use crate::layout::layout_colours::editor_border;
 use crate::panels::row_look::RowLook;
 use crate::tree::read_keys::LOG_READS;
 use crate::window_bars::status_bar_shown_reads::{STATUS_HINT_READS, STATUS_JOB_READS, status_info_reads};
 use crate::window_bars::window_bar_icons::{MOUSE_LEFT_DRAG_ICON, MOUSE_MIDDLE_DRAG_ICON, MOUSE_RIGHT_DRAG_ICON};
-use melyth_foundation::interface_theme::space_colours::EDITOR_BORDER;
 use melyth_interface_draw::point_rect::PointRect;
 
 use crate::window_bars::bar_cells::BarCell;
@@ -105,7 +105,7 @@ pub fn lay_out_status_bar(
     let band = EDGE_BAND_POINTS.min(whole.height);
 
     painter.push_flat_box(PointRect::new(0.0, band, whole.width, whole.height - band), status_back());
-    painter.push_flat_box(PointRect::new(0.0, 0.0, whole.width, band), EDITOR_BORDER);
+    painter.push_flat_box(PointRect::new(0.0, 0.0, whole.width, band), editor_border());
     painter.push_clip(whole);
 
     let hints_area = PointRect::new(whole.x - shift, whole.y, whole.width, whole.height);

@@ -5,5 +5,6 @@ pub mod list_row_drop;
 pub mod menu_choice;
 pub mod menu_ids;
 pub mod pressed_operation;
+pub mod property_standing;
 pub mod region_event;
 pub mod shortcut_edit;

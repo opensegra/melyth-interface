@@ -9,11 +9,13 @@ use crate::layout::layout_colours::emboss_under;
 use crate::layout::layout_pass::{BoxPaint, LayoutPass};
 use crate::layout::property_widgets::{DISABLED_COLOUR_ALPHA_FACTOR, PropertyNode};
 use crate::layout::widget_identity::widget_id_of;
+use crate::layout::widget_look::{WidgetFlags, WidgetLook};
 
 const ALPHA_CHECKER_DARK: f32 = 100.0 / 255.0;
 const ALPHA_CHECKER_LIGHT: f32 = 160.0 / 255.0;
 const ALPHA_CHECKER_SQUARE_POINTS: f32 = 8.0;
 
+const KEYED_BORDER_POINTS: f32 = 3.0;
 const ACTIVE_MARK_SHARE: f32 = 0.35;
 const LIGHT_COLOUR_SUM: f32 = 1.5;
 
@@ -76,10 +78,18 @@ impl LayoutPass<'_> {
         let alpha_factor = if property.enabled && !self.inactive { 1.0 } else { DISABLED_COLOUR_ALPHA_FACTOR };
         let shown_alpha = if has_alpha { channel(3, 1.0) } else { 1.0 };
         let colour = Rgba::new(channel(0, 0.0), channel(1, 0.0), channel(2, 0.0), shown_alpha * alpha_factor);
-        let stitched = neighbours.stitched_rect(rect, self.metrics.pixel);
+        let whole = neighbours.stitched_rect(rect, self.metrics.pixel);
         let radius = theme.regular.roundness * self.metrics.unit;
         let corners = neighbours.rounded_corners();
         let emboss = emboss_under(neighbours.below, theme.regular.outline);
+        let standing = self.states.standings.get(&widget).copied();
+        let stitched = if standing.is_some() { whole.inset(KEYED_BORDER_POINTS) } else { whole };
+
+        if standing.is_some() {
+            let look = WidgetLook::resolve(&theme.regular, WidgetFlags { standing, ..WidgetFlags::default() });
+
+            self.paint_widget_box(rect, &look, &theme.regular, neighbours);
+        }
 
         if shown_alpha < 1.0 {
             self.paint_alpha_checkers(stitched, radius, corners);

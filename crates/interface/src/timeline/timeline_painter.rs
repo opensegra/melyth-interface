@@ -65,7 +65,7 @@ impl<'frame> TimelinePainter<'frame> {
     }
 
     pub fn push_icon(&mut self, rect: PointRect, icon: &str, tint: Rgba) {
-        self.draw.push(DrawItem::Icon(IconMark { rect, icon: icon.to_owned(), tint }));
+        self.draw.push(DrawItem::Icon(IconMark { rect, icon: icon.to_owned(), tint, is_idle_tool: false }));
     }
 
     pub fn push_clip(&mut self, rect: PointRect) {

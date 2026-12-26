@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-use crate::app_windows::form_table::{CURVE_POINTS, CURVE_SELECTED, CURVE_VIEW};
+use crate::app_windows::form_table::{CURVE_GROUND, CURVE_LINE, CURVE_POINTS, CURVE_SELECTED, CURVE_VIEW};
 use crate::image_editor_drawing::canvas_controls::{TOOL_SETTINGS_BAR, control_layout};
 use crate::image_editor_drawing::image_editor_colours::{TOOL_SETTINGS_BACK, header_edge};
 use crate::image_editor_drawing::image_editor_painter::ImageEditorPainter;
@@ -67,14 +67,20 @@ fn named_choice(names: &[(&str, &str)]) -> PropertyControl {
 fn sculpt_form(form: ImageForm, snapshot: &ImageEditorSnapshot) -> ImageForm {
     let sculpt = &snapshot.uv_sculpt;
     let curve: Option<&CurvePoints> = sculpt.falloff_curve.first();
-    let points = curve.map(|points| points.points.iter().flat_map(|point| point.map(f64::from)).collect());
+    let axes_of = |points: fn(&CurvePoints) -> &Vec<[f32; 2]>| -> ShownValue {
+        let axes = curve.map(|curve| points(curve).iter().flat_map(|point| point.map(f64::from)).collect());
+
+        ShownValue::Reals(axes.unwrap_or_default())
+    };
     let selected = curve.map(|points| points.selected.clone()).unwrap_or_default();
 
     form.controlled(SCULPT_SIZE, number_control(1.0, LARGEST_SCULPT_SIZE, true), ShownValue::Real(sculpt.size_pixels))
         .controlled(SCULPT_STRENGTH, number_control(0.0, 1.0, false), ShownValue::Real(sculpt.strength))
         .controlled(SCULPT_FALLOFF, named_choice(&SCULPT_FALLOFFS), ShownValue::Choice(sculpt.falloff.clone()))
         .controlled(SCULPT_RELAX_METHOD, named_choice(&RELAX_METHODS), ShownValue::Choice(sculpt.relax_method.clone()))
-        .read(&format!("{SCULPT_FALLOFF_CURVE}{CURVE_POINTS}"), ShownValue::Reals(points.unwrap_or_default()))
+        .read(&format!("{SCULPT_FALLOFF_CURVE}{CURVE_POINTS}"), axes_of(|curve| &curve.points))
+        .read(&format!("{SCULPT_FALLOFF_CURVE}{CURVE_LINE}"), axes_of(|curve| &curve.line))
+        .read(&format!("{SCULPT_FALLOFF_CURVE}{CURVE_GROUND}"), axes_of(|curve| &curve.ground))
         .read(&format!("{SCULPT_FALLOFF_CURVE}{CURVE_SELECTED}"), ShownValue::Flags(selected))
         .read(
             &format!("{SCULPT_FALLOFF_CURVE}{CURVE_VIEW}"),

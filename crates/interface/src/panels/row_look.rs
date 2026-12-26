@@ -22,6 +22,7 @@ pub struct RowLook {
     pub text_quarter_turns: u8,
     pub text_left: bool,
     pub toolbar_item: bool,
+    pub typed_icon: bool,
     pub clears_text: bool,
 }
 
@@ -42,6 +43,7 @@ impl RowLook {
         text_quarter_turns: 0,
         text_left: false,
         toolbar_item: false,
+        typed_icon: false,
         clears_text: false,
     };
 
@@ -113,6 +115,10 @@ impl RowLook {
         RowLook { toolbar_item: true, ..self }
     }
 
+    pub const fn typed_icon(self) -> RowLook {
+        RowLook { typed_icon: true, ..self }
+    }
+
     pub const fn clearing_text(self) -> RowLook {
         RowLook { clears_text: true, ..self }
     }
@@ -141,6 +147,7 @@ impl RowLook {
             tab: self.tab || outer.tab,
             text_left: self.text_left || outer.text_left,
             toolbar_item: self.toolbar_item || outer.toolbar_item,
+            typed_icon: self.typed_icon || outer.typed_icon,
             clears_text: self.clears_text || outer.clears_text,
             text_quarter_turns: if self.text_quarter_turns != 0 {
                 self.text_quarter_turns
