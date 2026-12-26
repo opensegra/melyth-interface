@@ -1,9 +1,10 @@
 use crate::fields::panel_field::PanelField;
+use crate::hit_path::list_row_drop::RowLanding;
 use crate::hit_path::pressed_operation::OperationChoice;
 use melyth_foundation::data_block_store::Store;
 use melyth_foundation::data_block_store::StoredBlock;
-use melyth_interface_draw::layout_tree::PropertyControl;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
+use melyth_interface_draw::layout_tree::PropertyControl;
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
@@ -197,6 +198,7 @@ pub struct WidgetStates {
     pub hovered: Option<WidgetId>,
     pub pressed: Option<WidgetId>,
     pub dragging: Option<WidgetId>,
+    pub landing: Option<RowLanding>,
     pub editing: TextEditing,
 }
 

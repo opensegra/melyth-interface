@@ -1,5 +1,6 @@
-use crate::hit_path::hit_list::{HitAction, WidgetKind};
+use crate::hit_path::hit_list::{HitAction, WidgetId, WidgetKind};
 use crate::hit_path::pressed_operation::PressedOperation;
+use melyth_actions::grease_pencil_data_action::LayerDropPlace;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface_draw::draw_list::{DrawItem, RoundedCorners, StyledTextRun, TextFace, TextRun};
 use melyth_interface_draw::layout_tree::{LabelAlignment, LabelTone};
@@ -26,6 +27,7 @@ use melyth_action_values::sequencer::strip::effect::TextAlignment;
 
 const INACTIVE_ALPHA_FACTOR: f32 = 0.5;
 const UPWARD_QUARTER_TURNS: u8 = 3;
+const LANDING_LINE_PIXELS: f32 = 2.0;
 const TOOLBAR_ICON_FACTOR: f32 = 2.0;
 const TOOLBAR_COLUMN_FACTOR: f32 = 1.25;
 pub const TURNED_LABEL_PADDING_POINTS: f32 = 8.0;
@@ -372,6 +374,21 @@ impl LayoutPass<'_> {
             return;
         }
 
+        if self.is_editing(widget) {
+            self.paint_editing_field(rect, neighbours);
+            self.push_hit(HitSpec {
+                rect,
+                widget,
+                kind: WidgetKind::TextField,
+                control_id: id,
+                tooltip: label,
+                action: HitAction::RunOperator { operation: operation.clone() },
+                enabled,
+            });
+
+            return;
+        }
+
         let boxless = presented.flat == Some(true) || presented.opens_menu;
         let shows_box = !boxless || flags.hovered || flags.selected;
 
@@ -404,6 +421,7 @@ impl LayoutPass<'_> {
             self.push_menu_chevron(chevron);
         }
 
+        self.paint_row_landing(widget, rect, look.text);
         self.push_hit(HitSpec {
             rect,
             widget,
@@ -413,6 +431,35 @@ impl LayoutPass<'_> {
             action: HitAction::RunOperator { operation: operation.clone() },
             enabled,
         });
+    }
+
+    fn paint_row_landing(&mut self, widget: WidgetId, rect: PointRect, colour: Rgba) {
+        let Some(landing) = self.states.landing.filter(|landing| landing.widget == widget) else { return };
+        let thickness = LANDING_LINE_PIXELS * self.metrics.pixel;
+        let line = |y: f32| PointRect::new(rect.x, y, rect.width, thickness);
+
+        match landing.place {
+            LayerDropPlace::Above => self.push_flat_box(line(rect.y), 0.0, RoundedCorners::NONE, colour),
+            LayerDropPlace::Below => {
+                self.push_flat_box(line(rect.max_y() - thickness), 0.0, RoundedCorners::NONE, colour);
+            }
+            LayerDropPlace::Into => {
+                self.push_flat_box(line(rect.y), 0.0, RoundedCorners::NONE, colour);
+                self.push_flat_box(line(rect.max_y() - thickness), 0.0, RoundedCorners::NONE, colour);
+                self.push_flat_box(
+                    PointRect::new(rect.x, rect.y, thickness, rect.height),
+                    0.0,
+                    RoundedCorners::NONE,
+                    colour,
+                );
+                self.push_flat_box(
+                    PointRect::new(rect.max_x() - thickness, rect.y, thickness, rect.height),
+                    0.0,
+                    RoundedCorners::NONE,
+                    colour,
+                );
+            }
+        }
     }
 
     fn paint_pulldown_item(

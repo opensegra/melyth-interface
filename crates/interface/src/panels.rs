@@ -21,6 +21,7 @@ pub mod keymap_rows;
 pub mod layout_leaves;
 pub mod layout_table;
 mod list_box_node;
+pub mod list_row_names;
 mod list_side_buttons;
 pub mod list_site;
 pub mod menu_hidden_operations;

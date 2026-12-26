@@ -96,6 +96,7 @@ fn states_of(states: HeaderStates) -> WidgetStates {
         hovered: states.hovered.or(states.menu_opener),
         pressed: states.pressed,
         dragging: None,
+        landing: None,
         editing: TextEditing::default(),
     }
 }

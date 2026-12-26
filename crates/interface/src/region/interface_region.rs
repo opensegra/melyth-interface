@@ -4,7 +4,8 @@ use std::sync::Arc;
 
 use crate::glyph_atlas::text_measure::TextMeasure;
 use crate::hit_path::hit_list::{HitAction, HitTarget, WidgetKind};
-use crate::hit_path::region_event::{LogicalPointerButton, RegionCommand, RegionEvent, RegionReply};
+use crate::hit_path::pressed_operation::PressedOperation;
+use crate::hit_path::region_event::{CursorShape, LogicalPointerButton, RegionCommand, RegionEvent, RegionReply};
 use crate::interface_widgets::widget_behaviour::WidgetBehaviour;
 use crate::layout::default_theme::default_theme;
 use crate::layout::laid_out_region::LaidOutRegion;
@@ -17,8 +18,10 @@ use crate::panels::properties_content::PropertiesContent;
 use crate::tree::kept_region::{ChangedValues, InputRevision, KeptRegion, RegionInputs};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
+use melyth_interface_draw::point_rect::PointRect;
 
 use crate::panels::panel_row::RegionLayout;
+use crate::region::list_row_dragging::{ListRowDrag, RowDragStep, row_menu_at};
 use crate::region::live_property::LiveProperty;
 use crate::region::properties_search::{searched_panel, unmatched_panel_ids};
 use crate::region::tab_layout::{panels_of_tab, property_paths_of, visible_region_layout_of};
@@ -61,6 +64,7 @@ pub struct InterfaceRegion {
     hidden_panels: Vec<String>,
     search_query: String,
     panels_drag: PanelColumnDrag,
+    rows_drag: ListRowDrag,
     view: RegionView,
     theme: DrawnTheme,
     painted: bool,
@@ -93,6 +97,7 @@ impl InterfaceRegion {
             laid_out_is_stale: true,
             behaviour: WidgetBehaviour::new(),
             panels_drag: PanelColumnDrag::default(),
+            rows_drag: ListRowDrag::default(),
             hovered_tooltip: None,
             hidden_panels: Vec::new(),
             search_query: String::new(),
@@ -469,6 +474,10 @@ impl InterfaceRegion {
             return reply;
         }
 
+        if let Some(reply) = self.drag_row(event).or_else(|| self.open_row_menu(event)) {
+            return reply;
+        }
+
         let states_before = self.behaviour.states().clone();
         let Self { kept, placed, behaviour, .. } = self;
         let mut reply = match placed.as_ref().or_else(|| kept.current()) {
@@ -513,6 +522,55 @@ impl InterfaceRegion {
         }
 
         Some(RegionReply { redraw: answer != PanelDragAnswer::Hovering, cursor, ..RegionReply::default() })
+    }
+
+    fn drag_row(&mut self, event: &RegionEvent) -> Option<RegionReply> {
+        let Self { kept, placed, rows_drag, content, behaviour, .. } = self;
+        let hits = &placed.as_ref().or_else(|| kept.current())?.hits;
+        let step = rows_drag.respond(event, hits, content)?;
+        let operation = match step {
+            RowDragStep::Started(row) => {
+                behaviour.forget_press();
+
+                Some(PressedOperation::ListRow(row))
+            }
+            RowDragStep::Dropped(dropped) => dropped.map(PressedOperation::ListRowDrop),
+            RowDragStep::Moved | RowDragStep::Cancelled => None,
+        };
+
+        behaviour.show_landing(rows_drag.landing());
+        self.painted = false;
+
+        Some(RegionReply {
+            redraw: true,
+            cursor: if self.rows_drag.is_moving() { CursorShape::Hand } else { CursorShape::Arrow },
+            commands: operation.map(|operation| RegionCommand::RunOperator { operation }).into_iter().collect(),
+            ..RegionReply::default()
+        })
+    }
+
+    fn open_row_menu(&self, event: &RegionEvent) -> Option<RegionReply> {
+        let RegionEvent::PointerPressed { point, button: LogicalPointerButton::Secondary, .. } = event else {
+            return None;
+        };
+
+        if self.behaviour.states().editing.widget.is_some() {
+            return None;
+        }
+
+        let (row, menu) = row_menu_at(&self.laid_out_so_far()?.hits, &self.content, *point)?;
+
+        Some(RegionReply {
+            redraw: true,
+            commands: vec![
+                RegionCommand::RunOperator { operation: PressedOperation::ListRow(row.clone()) },
+                RegionCommand::OpenRecordedMenu {
+                    menu: menu.to_owned(),
+                    below: PointRect::new(point.x, point.y, 0.0, 0.0),
+                },
+            ],
+            ..RegionReply::default()
+        })
     }
 
     fn colour_picker_at(&self, event: &RegionEvent) -> Option<RegionCommand> {

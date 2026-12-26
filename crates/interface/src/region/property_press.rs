@@ -5,6 +5,7 @@ use melyth_actions::operator_ids::Action;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 
+use crate::panels::list_row_names::ROW_NAME_PREFIX;
 use crate::region::animated_action_rows::action_row_request;
 use crate::region::annotation_rows::annotation_request;
 use crate::region::brush_texture_rows::brush_texture_request;
@@ -12,6 +13,7 @@ use crate::region::clip_editor_rows::clip_editor_request;
 use crate::region::clip_marker_rows::clip_marker_request;
 use crate::region::collection_exporter_rows::exporter_request;
 use crate::region::custom_property_reading::custom_property_request;
+use crate::region::list_row_edits::list_row_rename;
 use crate::region::live_property_reading::parse_engine_path;
 use crate::region::melyth_region_data_blocks::data_block_browse_request;
 use crate::region::melyth_region_node_modifier::node_modifier_property_request;
@@ -33,6 +35,10 @@ pub fn property_action_of(
     shown: &ShownValue,
     gesture: Option<u64>,
 ) -> Option<Action> {
+    if path.starts_with(ROW_NAME_PREFIX) {
+        return list_row_rename(engine, path, shown);
+    }
+
     let element = strip_element_path(engine, path);
     let path = element.as_deref().unwrap_or(path);
 

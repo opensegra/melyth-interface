@@ -13449,3 +13449,24 @@ groups. Panels that need an active layer are hidden while a group is active, and
 Renaming by double-click and dragging rows are not part of this.
 
 **Proved by** the tests in the three files above and in `icon_buttons.rs`: written, not yet run.
+
+## D-22471 · List rows are renamed by double-click, and layers and shape keys are dragged
+
+**Where:** `crates/interface/src/panels/list_row_names.rs`, `crates/interface/src/region/list_row_edits.rs`,
+`crates/interface/src/region/list_row_dragging.rs`
+
+2026-12-26: A double-click on a row turns its name into a text field in place. It works for stroke layers and groups,
+vertex groups, UV maps, color attributes, attributes, shape keys, selection sets, particle systems, material slots,
+render views and line sets, in every panel that shows these lists. An empty or unchanged name is not written. The left
+and right render views keep their names.
+
+Only stroke layers and shape keys can be dragged. A row lands above or below another; the middle of a group, or the lower
+part of a group with shown layers, takes the row inside. The first shape key stays first. Dragging works in the
+Properties editor, not in the viewport popovers. Escape and the right button cancel it.
+
+Right-click on a layer group or a shape key makes it active and opens its menu. A click on a shape key now also selects
+it alone, because a drop moves the selected keys.
+
+Annotation layers and masks cannot be renamed in their lists yet.
+
+**Proved by** the tests in `list_row_names.rs` and `list_row_dragging.rs`: written, not yet run.

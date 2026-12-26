@@ -251,6 +251,7 @@ pub fn shown_states(canvas: &ChromeCanvas<'_>) -> WidgetStates {
         hovered: canvas.states.hovered.or(canvas.states.menu_opener),
         pressed: canvas.states.pressed,
         dragging: None,
+        landing: None,
         editing: TextEditing::default(),
     }
 }

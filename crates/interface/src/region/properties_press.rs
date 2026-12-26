@@ -24,6 +24,7 @@ use crate::panels::stack_operator::{StackOperator, StackVerb};
 use crate::region::animated_action_rows::action_row_operator_request;
 use crate::region::brush_texture_rows::brush_texture_operator_request;
 use crate::region::custom_property_reading::custom_property_operator_request;
+use crate::region::list_row_edits::list_row_drop_action;
 use crate::region::live_property_reading::parse_engine_path;
 use crate::region::melyth_region_data_blocks::data_block_operator_request;
 use crate::region::melyth_region_list_rows::ListRowRequest;
@@ -108,6 +109,7 @@ fn press_action_of(
         PressedOperation::PropertyAnimation { path, edit } if !needs_the_app(*edit) => {
             property_animation_action(path, *edit).map(Action::Animation)
         }
+        PressedOperation::ListRowDrop(dropped) => list_row_drop_action(engine, dropped),
         PressedOperation::Cache(site) => physics_cache_request(editor.content(), site),
         PressedOperation::Operator { operator, choice } => physics_tab_operator_request(*operator, choice)
             .or_else(|| custom_property_operator_request(*operator, choice)),
