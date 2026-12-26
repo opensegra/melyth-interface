@@ -6,8 +6,8 @@ node	body	0			property	property.radial_symmetry	Mesh.radial_symmetry	Radial	numb
 panel	tool.vertex_paint	WORKSPACE_PT_main	Workspace		1	0		
 node	body	0			property	property.use_pin_scene	workspace.use_pin_scene	Pin Scene	toggle	0	
 node	body	0			property	property.object_mode	workspace.object_mode	Mode	choice	Object Mode	
-node	body	0			property	property.sequencer_scene		Sequencer Scene	reference	None	#159
-node	body	0			property	property.use_scene_time_sync		Sync Scene Time	toggle	0	#159
+node	body	0			property	property.sequencer_scene	workspace.sequencer_scene	Sequencer Scene	reference	None	
+node	body	0			property	property.use_scene_time_sync	workspace.use_scene_time_sync	Sync Scene Time	toggle	0	
 panel	tool.vertex_paint	WORKSPACE_PT_addons	Filter Add-ons	WORKSPACE_PT_main	0	0		
 node	header	0			property	property.use_filter_by_owner		Use UI Tags	toggle	0	
 node	body	0			row	0
@@ -184,8 +184,8 @@ node	body	0			property	property.use_group_restrict	VertexPaint.use_group_restric
 panel	tool.weight_paint	WORKSPACE_PT_main	Workspace		1	0		
 node	body	0			property	property.use_pin_scene	workspace.use_pin_scene	Pin Scene	toggle	0	
 node	body	0			property	property.object_mode	workspace.object_mode	Mode	choice	Object Mode	
-node	body	0			property	property.sequencer_scene		Sequencer Scene	reference	None	#159
-node	body	0			property	property.use_scene_time_sync		Sync Scene Time	toggle	0	#159
+node	body	0			property	property.sequencer_scene	workspace.sequencer_scene	Sequencer Scene	reference	None	
+node	body	0			property	property.use_scene_time_sync	workspace.use_scene_time_sync	Sync Scene Time	toggle	0	
 panel	tool.weight_paint	WORKSPACE_PT_addons	Filter Add-ons	WORKSPACE_PT_main	0	0		
 node	header	0			property	property.use_filter_by_owner		Use UI Tags	toggle	0	
 node	body	0			row	0

@@ -187,7 +187,7 @@ pub fn media_poll_facts_of(engine: &dyn SnapshotReads, editor: OtherEditor) -> M
 }
 
 pub fn frame_timing_of(engine: &dyn SnapshotReads) -> FrameTiming {
-    let Some(timing) = engine.scene_timing() else { return FrameTiming::default() };
+    let Some(timing) = engine.sequencer_timing() else { return FrameTiming::default() };
 
     let (frame_start, frame_end) = if timing.use_preview_range {
         (timing.preview_start, timing.preview_end)

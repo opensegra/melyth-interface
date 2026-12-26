@@ -13566,3 +13566,16 @@ other debug preferences of that page are not recorded in the panel table and sta
 take the video sequence and its metadata. No row of the tab waits for an issue.
 
 **Proved by** `every_row_of_the_output_tab_is_live`: written, not yet run.
+
+## D-22479 · Sequencer Scene and Sync Scene Time are live, and the Sequencer moves its own scene's time
+
+**Where:** `crates/interface/src/region/workspace_rows.rs`, `crates/interface/src/media_editors/sequencer_time_actions.rs`, `crates/hosting/src/part_hosts/media_host.rs`, `crates/interface/data/interface/panels/panels_tool.tsv`
+
+2026-12-26: the Workspace panel picks the scene the Sequencer shows, or None to follow the active one, and switches Sync
+Scene Time. The Sequencer reads the frame, range and rate of the scene it shows. Its scrub, Current Frame field and jump
+buttons move that scene's time and leave the active scene's alone unless Sync Scene Time is on.
+
+Limits: the footer's range fields, and frame jumps from the keyboard, still act on the active scene.
+
+**Proved by** `the_sequencer_scene_is_picked_from_the_scenes_or_none`, `scene_time_sync_is_a_switch_of_the_active_workspace`
+and `only_the_current_frame_and_the_jumps_move_the_sequencers_time`: written, not yet run.

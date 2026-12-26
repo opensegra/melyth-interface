@@ -62,8 +62,8 @@ node	body	1			property	property.use_transform_skip_children	ToolSettings.use_tra
 panel	sidebar.tool	WORKSPACE_PT_main	Workspace		1	0		
 node	body	0			property	property.use_pin_scene	WorkSpace.use_pin_scene	Pin Scene	toggle	0	
 node	body	0			property	property.object_mode	WorkSpace.object_mode	Mode	choice	Object Mode	
-node	body	0			property	property.sequencer_scene	WorkSpace.sequencer_scene	Sequencer Scene	reference	None	#159
-node	body	0			property	property.use_scene_time_sync	WorkSpace.use_scene_time_sync	Sync Scene Time	toggle	0	#159
+node	body	0			property	property.sequencer_scene	WorkSpace.sequencer_scene	Sequencer Scene	reference	None	
+node	body	0			property	property.use_scene_time_sync	WorkSpace.use_scene_time_sync	Sync Scene Time	toggle	0	
 panel	sidebar.tool	WORKSPACE_PT_addons	Filter Add-ons	WORKSPACE_PT_main	0	0		
 node	header	0			property	property.use_filter_by_owner	WorkSpace.use_filter_by_owner		toggle	0	#157
 node	body	0			list	addons	Add-on	8
