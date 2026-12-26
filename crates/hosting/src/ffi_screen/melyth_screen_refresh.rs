@@ -1,3 +1,4 @@
+use crate::ffi_editor_snapshots::melyth_brush_shelf::prepare_viewport_shelf;
 use crate::ffi_host::melyth_engine::MelythEngine;
 use crate::ffi_screen::operation_panels::{claim_last_operation, place_operation_panel};
 use crate::part_hosts::part_host::{AreaRefresh, RefreshEnd, WindowBarRefresh, WindowBarShown};
@@ -6,9 +7,8 @@ use melyth_action_values::preference_values::playback_editors::PlayInEditor;
 use melyth_action_values::rigging::anim_data_scene_timing::SceneTiming;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_interface::popup::asset_shelf_spec::AssetShelfSpec;
-use melyth_interface::popup::melyth_brush_shelf::brush_shelf_content;
-use melyth_interface::popup::melyth_brush_shelf::brush_shelf_spec;
 use melyth_interface::popup::shelf_tool_filter::ShelfToolFilter;
+use melyth_interface::popup::viewport_shelf::{viewport_shelf_content, viewport_shelf_spec};
 use melyth_interface::region::playback_screen_rows::{follows_current_frame, plays_in};
 use melyth_interface::screen::area_family::AreaFamily;
 use melyth_interface::screen::interface_screen::InterfaceScreen;
@@ -138,7 +138,7 @@ pub fn refresh_reached_areas(melyth: &mut MelythEngine, entry: &mut ScreenEntry)
     entry.hosts.unpinned_image = None;
 
     if shelf_stale {
-        entry.screen.set_asset_shelf(docked_brush_shelf(melyth, &mut entry.hosts));
+        entry.screen.set_asset_shelf(docked_viewport_shelf(melyth, &mut entry.hosts));
     }
     if shelf_stale || entry.screen.has_settling_dock() {
         entry.screen.sync_docks();
@@ -147,19 +147,21 @@ pub fn refresh_reached_areas(melyth: &mut MelythEngine, entry: &mut ScreenEntry)
     entry.hosts.view_stamp.note_read(ScreenViewInputs { snapshot: melyth.engine.snapshot_revision(), ..view_inputs });
 }
 
-fn docked_brush_shelf(melyth: &mut MelythEngine, hosts: &mut ScreenHosts) -> Option<AssetShelfSpec> {
+fn docked_viewport_shelf(melyth: &mut MelythEngine, hosts: &mut ScreenHosts) -> Option<AssetShelfSpec> {
+    prepare_viewport_shelf(&mut melyth.engine);
+
     let snapshot = melyth.engine.published_snapshot();
-    let content = brush_shelf_content(&*snapshot)?;
+    let content = viewport_shelf_content(&*snapshot)?;
     let view = hosts.shelf_view(&content.id, content.default_preview_size as f32).clone();
 
-    let mut spec = brush_shelf_spec(&*snapshot, &content, &view);
+    let mut spec = viewport_shelf_spec(&*snapshot, &content, &view);
 
     if let Some(tool) = hosts.shelf_tool.clone() {
         let mode = chrome_mode_of(&*snapshot);
         let groups = tool_groups_of(mode, chrome_object_kind_of(&*snapshot), snapshot.tool_mode_facts());
         let filter = ShelfToolFilter { tool, groups };
 
-        spec.entries.retain(|entry| filter.offers(&content.id, &entry.name));
+        spec.entries.retain(|entry| entry.asset.is_some() || filter.offers(&content.id, &entry.name));
     }
 
     Some(spec)

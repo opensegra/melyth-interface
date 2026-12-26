@@ -1156,19 +1156,23 @@ node	body	1			operator	object.material_slot_select	Select
 node	body	1			operator	object.material_slot_deselect	Deselect		
 panel	header.node.tool	NODE_PT_geometry_node_tool_mode	Modes		0	0		
 node	body	0	when		active	NodeTree.is_tool
-node	body	1	when		property	property.is_mode_object	GeometryNodeTree.is_mode_object		toggle	0	
-node	body	0	when		active	NodeTree.is_tool
-node	body	1	when		property	property.is_mode_edit	GeometryNodeTree.is_mode_edit		toggle	0	
-node	body	0	when		active	NodeTree.is_tool
-node	body	1	when		property	property.is_mode_sculpt	GeometryNodeTree.is_mode_sculpt		toggle	0	
-node	body	0			label	Draw Mode
-node	body	0	when		active	NodeTree.is_tool
-node	body	1			property	property.is_mode_paint	GeometryNodeTree.is_mode_paint	Paint	toggle	0	
-panel	header.node.tool	NODE_PT_geometry_node_tool_options	Options		0	0		
+node	body	1			row	1
+node	body	2			label	Object Mode	OBJECT_DATAMODE
+node	body	2			property	property.is_mode_object	GeometryNodeTree.is_mode_object		toggle	0	
+node	body	1			row	1
+node	body	2			label	Edit Mode	EDITMODE_HLT
+node	body	2			property	property.is_mode_edit	GeometryNodeTree.is_mode_edit		toggle	0	
+node	body	1			row	1
+node	body	2			label	Sculpt Mode	SCULPTMODE_HLT
+node	body	2			property	property.is_mode_sculpt	GeometryNodeTree.is_mode_sculpt		toggle	0	
+node	body	1	when GeometryNodeTree.is_type_grease_pencil		row	1
+node	body	2			label	Draw Mode	GREASEPENCIL
+node	body	2			property	property.is_mode_paint	GeometryNodeTree.is_mode_paint		toggle	0	
+panel	header.node.tool_options	NODE_PT_geometry_node_tool_options	Options		0	0		
 node	body	0			property	property.use_wait_for_click	GeometryNodeTree.use_wait_for_click	Wait for Click	toggle	0	
 node	body	0			property	property.node_tool_idname	GeometryNodeTree.node_tool_idname	Identifier	text		
-node	body	0			operator	template.node_operator_registration_errors	Node Operator Registration Errors		#156
-node	body	0			label	Missing operator identifier
+node	body	0			operator	template.node_operator_registration_errors	Node Operator Registration Errors		
+node	body	0	when !GeometryNodeTree.node_tool_idname		label	Missing operator identifier	ERROR
 panel	header.sequencer.overlays	SEQUENCER_PT_overlay	Overlays		0	0		
 panel	header.sequencer.overlays	SEQUENCER_PT_preview_overlay	Preview Overlays	SEQUENCER_PT_overlay	0	0	when SpaceSequenceEditor.view_type == "PREVIEW" && context.sequencer_scene || SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW" && context.sequencer_scene	
 node	body	0			property	property.show_image_outline	SequencerPreviewOverlay.show_image_outline	Image Outline	toggle	0	
@@ -1827,13 +1831,18 @@ node	body	1	state not in objectMeshModeSculpt|objectMeshModeVertexPaint|objectMe
 node	body	1	state not in objectMeshModeSculpt|objectMeshModeVertexPaint|objectMeshModeWeightPaint|objectMeshModeTexturePaint|objectMeshParentModeSculpt|objectMeshParentModeVertexPaint|objectMeshParentModeWeightPaint|objectMeshParentModeTexturePaint|objectFontModeEdit|objectFontModeEditParent		operator	wm.tool_set_by_id.as_fallback.builtin.select_lasso.view_3d	Select Lasso		
 panel	header.node.tool_object_types	NODE_PT_geometry_node_tool_object_types	Object Types		0	0		
 node	body	0	when		active	NodeTree.is_tool
-node	body	1	when		property	property.is_type_mesh	GeometryNodeTree.is_type_mesh		toggle	0	
-node	body	0	when		active	NodeTree.is_tool
-node	body	1	when		property	property.is_type_curve	GeometryNodeTree.is_type_curve		toggle	0	
-node	body	0	when		active	NodeTree.is_tool
-node	body	1	when		property	property.is_type_grease_pencil	GeometryNodeTree.is_type_grease_pencil		toggle	0	
-node	body	0	when		active	NodeTree.is_tool
-node	body	1	when		property	property.is_type_pointcloud	GeometryNodeTree.is_type_pointcloud		toggle	0	
+node	body	1			row	1
+node	body	2			label	Mesh	MESH_DATA
+node	body	2			property	property.is_type_mesh	GeometryNodeTree.is_type_mesh		toggle	0	
+node	body	1			row	1
+node	body	2			label	Hair Curves	CURVES_DATA
+node	body	2			property	property.is_type_curve	GeometryNodeTree.is_type_curve		toggle	0	
+node	body	1			row	1
+node	body	2			label	Grease Pencil	OUTLINER_OB_GREASEPENCIL
+node	body	2			property	property.is_type_grease_pencil	GeometryNodeTree.is_type_grease_pencil		toggle	0	
+node	body	1			row	1
+node	body	2			label	Point Cloud	POINTCLOUD_DATA
+node	body	2			property	property.is_type_pointcloud	GeometryNodeTree.is_type_pointcloud		toggle	0	
 panel	header.preferences.addons_filter	USERPREF_PT_addons_filter	Add-ons Filter		0	0		
 node	body	0			row	0
 node	body	1			property	property.addon_support	WindowManager.addon_support	Support	expanded		

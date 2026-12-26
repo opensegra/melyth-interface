@@ -1,3 +1,4 @@
+use melyth_action_values::asset_catalog::weak_reference::AssetWeakReference;
 use melyth_interface::hit_path::drag_payload::DragPayload;
 use melyth_interface::hit_path::menu_choice::MenuChoice;
 use melyth_interface::hit_path::region_event::{
@@ -11,7 +12,9 @@ use melyth_interface_draw::point_rect::RegionPoint;
 use crate::support::{TestOutcome, load_system_atlas};
 use melyth_interface::glyph_atlas::GlyphAtlas;
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
+use melyth_interface::operations::pose_asset_press::{PoseAssetEdit, PoseAssetPress};
 use melyth_interface::operations::shelf_pick::ShelfPick;
+use melyth_interface::popup::viewport_shelf::POSE_SHELF;
 
 fn node_entry(name: &str) -> ShelfEntry {
     ShelfEntry {
@@ -22,6 +25,7 @@ fn node_entry(name: &str) -> ShelfEntry {
         enabled: true,
         tooltip: None,
         drag_payload: Some(format!("node_group:{name}")),
+        asset: None,
     }
 }
 
@@ -107,6 +111,48 @@ fn dragging_a_tile_hands_its_payload_to_the_host() -> TestOutcome {
         dragged.commands,
         vec![RegionCommand::StartDrag { payload: DragPayload::Named("node_group:Array".to_owned()), from: tile }]
     );
+
+    Ok(())
+}
+
+fn pose_shelf(asset: &AssetWeakReference) -> AssetShelfSpec {
+    let pose = ShelfEntry { drag_payload: None, asset: Some(asset.clone()), ..node_entry("Fist") };
+
+    AssetShelfSpec { entries: vec![pose], shelf: Some(POSE_SHELF.to_owned()), ..shelf() }
+}
+
+#[test]
+fn a_pose_is_applied_by_a_click_blended_by_a_drag_and_offers_a_menu() -> TestOutcome {
+    let mut atlas = load_system_atlas()?;
+    let asset = AssetWeakReference { relative_asset_identifier: "Action/Fist".to_owned(), ..Default::default() };
+    let mut dock = AssetShelfDockRegion::new(pose_shelf(&asset));
+    let (_, hits) = dock.laid_out(&mut atlas);
+    let tile = hits.targets.iter().find(|target| target.control_id == "Fist").ok_or("no tile")?.rect;
+    let (x, y) = (tile.x + tile.width * 0.5, tile.y + tile.height * 0.5);
+    let asked = |edit: PoseAssetEdit| {
+        vec![RegionCommand::RunOperator {
+            operation: PressedOperation::PoseAsset(PoseAssetPress { asset: asset.clone(), edit }),
+        }]
+    };
+
+    assert!(dock.respond(&pressed(x, y)).commands.is_empty());
+    assert_eq!(dock.respond(&released(x, y)).commands, asked(PoseAssetEdit::Apply { flipped: false }));
+
+    dock.respond(&pressed(x, y));
+
+    let dragged = dock.respond(&moved(x + DRAG_THRESHOLD_POINTS * 2.0, y));
+
+    assert_eq!(dragged.commands, asked(PoseAssetEdit::Blend { flipped: false, held: true }));
+    assert!(dock.respond(&released(x, y)).commands.is_empty());
+
+    let menu = dock.respond(&RegionEvent::PointerPressed {
+        point: RegionPoint { x, y },
+        button: LogicalPointerButton::Secondary,
+        modifiers: KeyModifiers::default(),
+        clicks: 1,
+    });
+
+    assert_eq!(menu.commands, asked(PoseAssetEdit::OpenMenu));
 
     Ok(())
 }

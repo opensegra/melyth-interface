@@ -132,6 +132,7 @@ pub fn opened_window(seconds: Option<f64>) -> Result<(), HostError> {
 
     session.show_workspace(&opened, None);
     session.set_chrome(chrome_of(&WorkspaceLayoutStore::default(), &opened, false));
+    session.open_file_of_arguments(&std::env::args().collect::<Vec<String>>());
 
     let control_directory = std::env::var_os("MELYTH_CONTROL_DIRECTORY")
         .map(std::path::PathBuf::from)

@@ -104,6 +104,7 @@ mod animation_framing;
 mod annotation_modal;
 mod area_refresh;
 mod area_tree_runs;
+mod asset_files;
 mod batch_rename;
 mod canvas_views;
 pub mod child_window_store;
@@ -138,6 +139,7 @@ mod pointer;
 mod pointer_popovers;
 mod popups;
 mod pose_assets;
+mod pose_blends;
 mod preferences_file;
 mod preset_popover;
 pub mod project_files;
@@ -447,6 +449,7 @@ impl InterfaceSession {
             || self.responded_stroke_eyedropper(event)
             || self.responded_value_drag(event)
             || self.responded_marker_drag(event)
+            || self.responded_pose_blend(event)
             || self.responded_first_person(event)
             || self.responded_modal_transform(event)
             || self.responded_tool_modal(event)
@@ -804,7 +807,7 @@ impl InterfaceSession {
 
     pub fn advance(&mut self, elapsed_seconds: f32) -> bool {
         let views_moved = self.advanced_views();
-        let jobs_advanced = self.melyth.engine.advance_jobs();
+        let jobs_advanced = self.melyth.engine.advance_jobs() | self.refreshed_edited_assets();
         let played = advanced_playback(&mut self.melyth, elapsed_seconds);
 
         self.auto_saved_when_due(Instant::now());

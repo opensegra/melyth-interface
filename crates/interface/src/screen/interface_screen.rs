@@ -350,7 +350,9 @@ impl InterfaceScreen {
                     None => continue,
                 };
 
-                changed |= area.adopt_shelf(shelf, height_points);
+                let shown = area.offers_shelf(shelf.map(|(spec, _)| spec));
+
+                changed |= area.adopt_shelf(shelf.filter(|_| shown), height_points);
             }
         }
 

@@ -116,7 +116,7 @@ fn names_a_bone(engine: &dyn SnapshotReads) -> bool {
 fn active_name(engine: &dyn SnapshotReads, space: NamingSpace) -> (NamedKind, Option<HeldName>) {
     match space {
         NamingSpace::Strips => (NamedKind::Strip, strip_name(engine)),
-        NamingSpace::Nodes { tree } => (NamedKind::Node, node_name(engine, tree)),
+        NamingSpace::Nodes { tree, .. } => (NamedKind::Node, node_name(engine, tree)),
         NamingSpace::Animation(AnimationEditorKind::NonlinearAnimation) => {
             let held = engine
                 .active_nla_strip()

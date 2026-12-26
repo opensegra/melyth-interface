@@ -12,7 +12,9 @@ use crate::interface_session::stroke_eyedropper::OpenStrokeEyedropper;
 use crate::interface_session::window_commands::WindowCommands;
 use melyth_interface::popup::popup_reply::StackReply;
 use melyth_interface_orchestrator::marker_drag::MarkerDrag;
+use melyth_interface_orchestrator::pose_blend_drag::PoseBlendDrag;
 use melyth_interface_orchestrator::value_drag::ValueDrag;
+use std::process::Child;
 
 #[derive(Default)]
 pub(super) struct SessionDialogs {
@@ -28,6 +30,8 @@ pub(super) struct SessionDialogs {
     pub(super) menu_search: MenuSearchDialog,
     pub(super) value_drag: Option<ValueDrag>,
     pub(super) marker_drag: Option<MarkerDrag>,
+    pub(super) pose_blend: Option<PoseBlendDrag>,
+    pub(super) asset_file_windows: Vec<Child>,
     pub(super) stroke_eyedropper: Option<OpenStrokeEyedropper>,
     pub(super) image_open_area: Option<(String, i64)>,
     pub(super) sound_open_strip: Option<String>,

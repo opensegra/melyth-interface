@@ -22,6 +22,7 @@ fn entry(name: &str, catalog: &str) -> ShelfEntry {
         enabled: true,
         tooltip: None,
         drag_payload: None,
+        asset: None,
     }
 }
 

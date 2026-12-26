@@ -20,6 +20,7 @@ use crate::operations::editor_switch::EditorSwitch;
 use crate::operations::menu_setting::MenuSetting;
 use crate::operations::node_editor_operator::{NodeEditorOperator, NodeEditorViewOperation};
 use crate::operations::node_tool_run::NodeToolRun;
+use crate::operations::pose_asset_press::PoseAssetPress;
 use crate::operations::properties_tab_id::tab_control_id;
 use crate::operations::property_animation::PropertyAnimation;
 use crate::operations::property_button_ids::{file_open_id, keyframe_decorator_id, unkey_decorator_id};
@@ -115,6 +116,7 @@ pub enum PressedOperation {
     Keyframe { path: String, edit: KeyframeEdit },
     PropertyAnimation { path: String, edit: PropertyAnimation },
     AssetShelf(ShelfPick),
+    PoseAsset(PoseAssetPress),
     StatusBarDisplay(StatusBarDisplay),
     PropertyManual { path: String },
     UnsetProperty { path: String },
@@ -236,6 +238,7 @@ impl PressedOperation {
             PressedOperation::CopyDataPath { path, with_root } => copy_data_path_operator_id(path, *with_root),
             PressedOperation::Shortcut(edit) => edit.control_id(),
             PressedOperation::AssetShelf(pick) => format!("{SHELF_OPERATOR_PREFIX}{}", pick.key()),
+            PressedOperation::PoseAsset(press) => press.control_id(),
             PressedOperation::StatusBarDisplay(display) => display.path().to_owned(),
             PressedOperation::RegionContextMenu { .. } => OperatorId::SCREEN_REGION_CONTEXT_MENU.idname().to_owned(),
             PressedOperation::ButtonContextMenu { .. } => BUTTON_CONTEXT_MENU_ID.to_owned(),

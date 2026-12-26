@@ -19,9 +19,10 @@ use melyth_action_values::data_keys::DataKey;
 use melyth_foundation::part_workers::parts_prepare_off_thread;
 use melyth_interface_draw::draw_list::DrawItem;
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 use crate::popup::asset_shelf_spec::AssetShelfSpec;
+use crate::popup::viewport_shelf::is_shelf_shown_at_first;
 use crate::viewport_chrome::viewport_panels_snapshot::ViewportPanelsSnapshot;
 
 use crate::screen::area_dock::{AreaDock, DOCK_KEEPS_AREA_POINTS, resized_height};
@@ -47,6 +48,8 @@ pub struct ScreenArea {
     pub has_read: bool,
     pub bound_view: Option<u32>,
     pub dock: Option<AreaDock>,
+    offered_shelf: Option<String>,
+    shelf_visibility: BTreeMap<String, bool>,
     operation_panel: Option<AreaOperationPanel>,
     workspace_id: String,
     frames: RegionFrames,
@@ -90,6 +93,8 @@ impl ScreenArea {
             has_read: false,
             bound_view: None,
             dock: None,
+            offered_shelf: None,
+            shelf_visibility: BTreeMap::new(),
             operation_panel: None,
             workspace_id: workspace_id.to_owned(),
             frames,
@@ -226,7 +231,12 @@ impl ScreenArea {
             self.region_mut().toggle_sidebar();
         }
         if region == RegionType::AssetShelf {
-            self.frames.set_shown(RegionType::AssetShelfHeader, self.frames.is_shown(RegionType::AssetShelf));
+            let shown = self.frames.is_shown(RegionType::AssetShelf);
+
+            self.frames.set_shown(RegionType::AssetShelfHeader, shown);
+            if let Some(shelf) = self.offered_shelf.clone() {
+                self.shelf_visibility.insert(shelf, shown);
+            }
         }
 
         self.place_regions();
@@ -470,6 +480,23 @@ impl ScreenArea {
     fn local_dock_rect(&self) -> Option<PointRect> {
         self.dock_rect()
             .map(|rect| PointRect::new(rect.x - self.content.x, rect.y - self.content.y, rect.width, rect.height))
+    }
+
+    pub fn offers_shelf(&mut self, shelf: Option<&AssetShelfSpec>) -> bool {
+        self.offered_shelf = shelf.and_then(|spec| spec.shelf.clone());
+
+        let Some(offered) = self.offered_shelf.clone() else { return shelf.is_some() };
+
+        let shown = self.shelf_visibility.get(&offered).copied().unwrap_or_else(|| is_shelf_shown_at_first(&offered));
+
+        if self.frames.frame(RegionType::AssetShelf).is_some() && self.frames.is_shown(RegionType::AssetShelf) != shown
+        {
+            self.frames.set_shown(RegionType::AssetShelf, shown);
+            self.frames.set_shown(RegionType::AssetShelfHeader, shown);
+            self.place_regions();
+        }
+
+        shown
     }
 
     pub fn adopt_shelf(&mut self, shelf: Option<(&AssetShelfSpec, u64)>, height_points: f32) -> bool {

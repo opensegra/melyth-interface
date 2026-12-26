@@ -1,8 +1,6 @@
 use melyth_interface::image_editor::image_menu_item::ImageMenuItem;
 use std::time::{Duration, Instant};
 
-use melyth_interface_draw::draw_list::DrawItem;
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_foundation::interface_theme::interface_scale::REFERENCE_DEFAULT_TEXT_POINTS;
 use melyth_interface::glyph_atlas::GlyphAtlas;
 use melyth_interface::hit_path::hit_list::{HitAction, HitTarget, WidgetId, WidgetKind};
@@ -26,6 +24,8 @@ use melyth_interface::screen::window_frames::{
     INSPECTOR_OUTLINER_AREA, INSPECTOR_PROPERTIES_AREA, STATUS_BAR_AREA, TOP_BAR_AREA, WORKSPACE_SIDEBAR_AREA,
     WindowChrome, WindowEdge,
 };
+use melyth_interface_draw::draw_list::DrawItem;
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 const SYSTEM_FONT_PATH: &str = "/System/Library/Fonts/SFNS.ttf";
 const SCREEN_EDGE_GROWTH_POINTS: f32 = AREA_GAP_POINTS / 2.0 - SCREEN_SIDE_MARGIN_POINTS;
@@ -569,10 +569,7 @@ fn an_image_editor_painting_textures_docks_the_brush_shelf() -> TestOutcome {
 fn switching_from_a_paint_workspace_to_shading_leaves_no_brush_shelf_docked() -> TestOutcome {
     let mut atlas = load_system_atlas()?;
     let mut screen = shown_screen(
-        &[
-            ("texture-paint", area(1, ScreenEditor::Viewport)),
-            ("shading", area(2, ScreenEditor::Viewport)),
-        ],
+        &[("texture-paint", area(1, ScreenEditor::Viewport)), ("shading", area(2, ScreenEditor::Viewport))],
         &mut atlas,
     );
 
@@ -663,6 +660,7 @@ fn a_tab_pressed_on_the_compositor_shelf_shows_only_its_catalog() -> TestOutcome
         enabled: true,
         tooltip: None,
         drag_payload: Some(format!("nodes/{name}")),
+        asset: None,
     };
     let shelf = AssetShelfSpec {
         entries: vec![entry("Sepia", "Creative"), entry("Retime", "Utilities")],

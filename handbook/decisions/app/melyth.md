@@ -14215,3 +14215,24 @@ The Info editor lists debug reports with their own icon and theme colors, and th
 
 **Proved by** `a_press_near_an_end_finds_that_handle_even_just_outside_the_strip`, `a_press_between_two_touching_strips_takes_both_handles`,
 `a_locked_or_a_very_short_strip_offers_no_handle`, `dragging_an_end_of_a_strip_selects_its_handle_and_moves_only_that_end`: written, not yet run.
+
+## D-23318 · The pose shelf applies and blends poses, shelves list every asset library, and node tool popovers open
+
+**Where:** `crates/interface/src/popup/viewport_shelf.rs`, `crates/interface/src/popup/shelf_listing.rs`, `apps/melyth/src/interface_session/pose_blends.rs`, `apps/melyth/src/interface_session/asset_files.rs`, `crates/interface/src/named_panels/node_tool_panels.rs`
+
+2026-12-26: Pose Mode docks the pose shelf. A click applies the pose (Ctrl: flipped), a drag blends it, and a right click opens its menu. Each press names the pressed asset itself, so
+the shelf never acts on the asset that is active in an Asset Browser. The Asset Browser's menu starts with the same rows when a pose is active.
+
+A blend is previewed within one gesture and then run once, so a canceled blend leaves nothing to undo or redo. Tab shows the original pose, E allows overshoot, Shift is precise, and pressing or
+releasing Ctrl flips the pose. When a drag started the blend, releasing the button confirms it.
+
+Brush shelves also list the brushes of this file and of the asset libraries in the Preferences. Such a brush is always offered, whichever tool is active, because its asset names only
+its mode. Shelves of Grease Pencil brushes and of compositor node groups still list only the built-in assets.
+
+View ▸ Asset Shelf now hides and shows the docked shelf, and each area remembers it for each shelf. The pose shelf starts hidden, as in the reference. Pose tiles show an icon, because the engine renders no
+preview of an action.
+
+Open Melyth File starts a second Melyth with the asset's file and refreshes the asset libraries when that one is closed. Open File Location shows the file in Finder. Both used to report only the path.
+
+The Types, Modes and Options popovers of a node tool open from the node editor's header, and the registration errors of a node tool are shown there. Duplicate identifiers are found among
+this file's tools, not among those of asset libraries.

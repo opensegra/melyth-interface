@@ -1,15 +1,17 @@
-use crate::popup::asset_shelf_spec::{AssetShelfSpec, ShelfEntry, ShelfLibrary};
+use crate::popup::asset_shelf_spec::{
+    ALL_SHELF_LIBRARIES, AssetShelfSpec, ESSENTIALS_SHELF_LIBRARY, LOCAL_SHELF_LIBRARY, ONLINE_SHELF_LIBRARY,
+    ShelfEntry, ShelfLibrary,
+};
 use crate::popup::shelf_view::ShelfView;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_screen_values::screen_layout::asset_shelf_content::AssetShelfContent;
 
-const ALL_LIBRARIES: &str = "all";
 const LISTED_LIBRARIES_ARRIVE: &str = "#156";
 const SHELF_LIBRARIES: [(&str, &str); 4] = [
-    (ALL_LIBRARIES, "All Libraries"),
-    ("local", "Current File"),
-    ("essentials", "Essentials"),
-    ("online", "Online Essentials"),
+    (ALL_SHELF_LIBRARIES, "All Libraries"),
+    (LOCAL_SHELF_LIBRARY, "Current File"),
+    (ESSENTIALS_SHELF_LIBRARY, "Essentials"),
+    (ONLINE_SHELF_LIBRARY, "Online Essentials"),
 ];
 
 pub fn shelf_libraries(engine: &dyn SnapshotReads) -> Vec<ShelfLibrary> {
@@ -48,13 +50,14 @@ pub fn shelf_spec_of(
             enabled: entry.arrives.is_none(),
             tooltip: entry.arrives.as_ref().map(|arrives| format!("{} arrives with {arrives}", entry.name)),
             drag_payload: entry.drag_payload(content.drag_prefix.as_deref()),
+            asset: None,
         })
         .collect();
     let mut spec = AssetShelfSpec {
         entries,
         catalogs: content.catalogs(),
         libraries: shelf_libraries(engine),
-        library: ALL_LIBRARIES.to_owned(),
+        library: ALL_SHELF_LIBRARIES.to_owned(),
         hidden_catalogs: Vec::new(),
         tab: String::new(),
         preview_points: content.default_preview_size as f32,

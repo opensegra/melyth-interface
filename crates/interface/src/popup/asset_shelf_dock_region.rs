@@ -5,7 +5,9 @@ use crate::hit_path::menu_choice::{ChoiceMenuOperation, MenuChoice};
 use crate::hit_path::pressed_operation::OperationChoice;
 use crate::hit_path::region_event::{CursorShape, LogicalPointerButton, RegionCommand, RegionEvent, RegionReply};
 use crate::named_panels::named_panel::NamedPanel;
+use crate::operations::pose_asset_press::{PoseAssetEdit, PoseAssetPress};
 use crate::operations::shelf_pick::ShelfPick;
+use melyth_action_values::asset_catalog::weak_reference::AssetWeakReference;
 use melyth_interface_draw::draw_list::DrawList;
 use melyth_interface_draw::layout_tree::ChoiceOption;
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
@@ -17,6 +19,7 @@ use crate::popup::popup_event::PopupEvent;
 use crate::popup::popup_reply::{ChildPopupRequest, PickedValue};
 use crate::popup::popup_spec::PopupContent;
 use crate::popup::shelf_view::DISPLAY_CONTROL;
+use crate::popup::viewport_shelf::POSE_SHELF;
 
 pub const DRAG_THRESHOLD_POINTS: f32 = 3.0;
 const BRUSH_SHELVES: &str = "brush_";
@@ -37,6 +40,10 @@ pub struct AssetShelfDockRegion {
 
 fn shelf_operator(pick: ShelfPick) -> RegionCommand {
     RegionCommand::RunOperator { operation: PressedOperation::AssetShelf(pick) }
+}
+
+fn pose_operator(asset: AssetWeakReference, edit: PoseAssetEdit) -> RegionCommand {
+    RegionCommand::RunOperator { operation: PressedOperation::PoseAsset(PoseAssetPress { asset, edit }) }
 }
 
 fn menu_command(child: ChildPopupRequest) -> Option<RegionCommand> {
@@ -120,7 +127,14 @@ impl AssetShelfDockRegion {
                 self.press_at(*point, event, &mut reply);
             }
             RegionEvent::PointerMoved { point, .. } => self.move_to(*point, event, &mut reply),
-            RegionEvent::PointerReleased { button: LogicalPointerButton::Primary, .. } => self.release(&mut reply),
+            RegionEvent::PointerPressed { point, button: LogicalPointerButton::Secondary, .. } => {
+                if let Some(pose) = self.shelf.tile_entry_at(*point).and_then(|(entry, _)| self.pose_of(entry)) {
+                    reply.commands.push(pose_operator(pose, PoseAssetEdit::OpenMenu));
+                }
+            }
+            RegionEvent::PointerReleased { button: LogicalPointerButton::Primary, modifiers, .. } => {
+                self.release(modifiers.control, &mut reply);
+            }
             RegionEvent::MenuChosen { choice: MenuChoice::Region(PressedOperation::AssetShelf(pick)), .. } => {
                 reply.redraw = self.shelf.adopt_shelf_pick(pick);
                 reply.commands.push(shelf_operator(pick.clone()));
@@ -142,6 +156,14 @@ impl AssetShelfDockRegion {
         reply
     }
 
+    fn shows_poses(&self) -> bool {
+        self.shelf.spec().shelf.as_deref() == Some(POSE_SHELF)
+    }
+
+    fn pose_of(&self, entry: usize) -> Option<AssetWeakReference> {
+        self.shelf.entry(entry).filter(|_| self.shows_poses())?.asset.clone()
+    }
+
     fn press_at(&mut self, point: RegionPoint, event: &RegionEvent, reply: &mut RegionReply) {
         if self.shelf.grab_rect().is_some_and(|grab| grab.contains(point)) {
             self.gesture = Some(DockGesture::Resizing);
@@ -150,7 +172,8 @@ impl AssetShelfDockRegion {
         }
 
         if let Some((entry, rect)) = self.shelf.tile_entry_at(point)
-            && self.shelf.entry(entry).is_some_and(|shown| shown.drag_payload.is_some())
+            && (self.pose_of(entry).is_some()
+                || self.shelf.entry(entry).is_some_and(|shown| shown.drag_payload.is_some()))
         {
             self.gesture = Some(DockGesture::PressedTile { entry, rect, from: point });
 
@@ -175,6 +198,12 @@ impl AssetShelfDockRegion {
 
                 self.gesture = None;
 
+                if let Some(pose) = self.pose_of(entry) {
+                    reply.commands.push(pose_operator(pose, PoseAssetEdit::Blend { flipped: false, held: true }));
+
+                    return;
+                }
+
                 if let Some(payload) = self.shelf.entry(entry).and_then(|shown| shown.drag_payload.clone()) {
                     reply.commands.push(RegionCommand::StartDrag { payload: DragPayload::Named(payload), from: rect });
                 }
@@ -183,8 +212,13 @@ impl AssetShelfDockRegion {
         }
     }
 
-    fn release(&mut self, reply: &mut RegionReply) {
-        self.gesture = None;
+    fn release(&mut self, flipped: bool, reply: &mut RegionReply) {
+        if let Some(DockGesture::PressedTile { entry, .. }) = self.gesture.take()
+            && let Some(pose) = self.pose_of(entry)
+        {
+            reply.commands.push(pose_operator(pose, PoseAssetEdit::Apply { flipped }));
+        }
+
         reply.redraw = true;
     }
 
@@ -210,9 +244,10 @@ impl AssetShelfDockRegion {
     }
 
     fn child_command(&self, child: ChildPopupRequest) -> Option<RegionCommand> {
-        let holds_brushes = self.shelf.spec().shelf.as_deref().is_some_and(|shelf| shelf.starts_with(BRUSH_SHELVES));
+        let has_settings = self.shows_poses()
+            || self.shelf.spec().shelf.as_deref().is_some_and(|shelf| shelf.starts_with(BRUSH_SHELVES));
 
-        if holds_brushes && child.owner_control == DISPLAY_CONTROL {
+        if has_settings && child.owner_control == DISPLAY_CONTROL {
             let panel = NamedPanel::ShelfDisplay.panel_id().to_owned();
 
             return Some(RegionCommand::RunOperator { operation: PressedOperation::Popover { panel } });

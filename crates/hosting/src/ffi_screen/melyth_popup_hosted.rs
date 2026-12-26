@@ -29,10 +29,10 @@ use melyth_interface::named_panels::named_panel_region::NamedPanelRegion;
 use melyth_interface::named_panels::shelf_display::{SHELF_PREFERENCES, ShelfDisplayShown, shelf_display_pick};
 use melyth_interface::popup::hosted_key::HostedKey;
 use melyth_interface::popup::hosted_region::{choice_menu_of, operation_menu_of};
-use melyth_interface::popup::melyth_brush_shelf::brush_shelf_content;
 use melyth_interface::popup::popup_reply::{PopupId, StackReply};
 use melyth_interface::popup::popup_spec::PopupContent;
 use melyth_interface::popup::popup_stack::PopupStack;
+use melyth_interface::popup::viewport_shelf::viewport_shelf_content;
 use melyth_interface::preferences_editor::preferences_values::{preference_value, rooted_preference_path};
 use melyth_interface::region::playback_screen_rows::changed_screen_row;
 use melyth_interface::screen::melyth_popup_hosted::{
@@ -89,7 +89,7 @@ fn shelf_display_shown(melyth: &mut MelythEngine, hosts: &mut ScreenHosts, panel
         return ShelfDisplayShown::default();
     }
 
-    let view = brush_shelf_content(&*melyth.engine.published_snapshot())
+    let view = viewport_shelf_content(&*melyth.engine.published_snapshot())
         .map(|content| hosts.shelf_view(&content.id, content.default_preview_size as f32).clone());
     let preferences = hosts
         .preferences_values

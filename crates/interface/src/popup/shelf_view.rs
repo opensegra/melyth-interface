@@ -20,7 +20,7 @@ impl ShelfView {
 
     pub fn adopt(&mut self, pick: &ShelfPick) -> bool {
         match pick {
-            ShelfPick::Brush(_) => false,
+            ShelfPick::Brush(_) | ShelfPick::BrushAsset(_) => false,
             ShelfPick::Tab(catalog) => self.show_tab(catalog),
             ShelfPick::Library(library) => {
                 self.library = library.clone();
