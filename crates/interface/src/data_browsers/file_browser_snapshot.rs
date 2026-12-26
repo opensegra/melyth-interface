@@ -217,6 +217,12 @@ pub struct AssetTagShown {
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]
+pub struct AssetCatalogueShown {
+    pub identifier: String,
+    pub simple_name: String,
+}
+
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct AssetDetails {
     pub name: String,
     pub name_is_editable: bool,
@@ -226,6 +232,8 @@ pub struct AssetDetails {
     pub fields: Vec<AssetMetadataField>,
     pub import: Option<AssetImportShown>,
     pub preview: Option<PictureId>,
+    pub kind_icon: String,
+    pub catalogue: Option<AssetCatalogueShown>,
     pub tags: Vec<AssetTagShown>,
     pub import_expanded: bool,
     pub preview_expanded: bool,

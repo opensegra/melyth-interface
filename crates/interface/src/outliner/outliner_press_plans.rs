@@ -5,17 +5,17 @@ use melyth_action_values::document::part::id::PartId;
 use melyth_action_values::rigging::collection::CollectionId;
 use melyth_action_values::rigging::outliner_drops::DroppedRow;
 use melyth_action_values::rigging::part_selection::{OutlinerRowElement, RegionSelect};
+use melyth_actions::actions_library::library_action::LibraryAction;
 use melyth_actions::data::{CollectionAction, DataAction};
-use melyth_actions::outliner_view::{OutlinerShownRow, OutlinerView};
 use melyth_actions::outliner_view::outliner_data_blocks::OutlinerDataBlockKind;
 use melyth_actions::outliner_view::outliner_drop::{OutlinerDragItem, OutlinerDropModifiers};
 use melyth_actions::outliner_view::outliner_element::OutlinerElement;
 use melyth_actions::outliner_view::outliner_settings::OutlinerViewRequest;
-use melyth_actions::production::production_action::{OutlinerSelectAllAction, ProductionAction};
+use melyth_actions::outliner_view::{OutlinerShownRow, OutlinerView};
 use melyth_actions::press_plan::PressPlan;
-use melyth_actions::actions_library::library_action::LibraryAction;
-use melyth_foundation::interface_draw_list::shown_value::ShownValue;
+use melyth_actions::production::production_action::{OutlinerSelectAllAction, ProductionAction};
 use melyth_engine_session::snapshot_reads::SnapshotReads;
+use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 
 use crate::outliner::outliner_actions::object_data_block;
 use crate::outliner::outliner_commands::{
@@ -288,7 +288,7 @@ fn restrict_row_plan(
     }
 }
 
-fn rename_data_block_plan(engine: &dyn SnapshotReads, renamed: DataBlockKey, name: &str) -> PressPlan {
+pub fn rename_data_block_plan(engine: &dyn SnapshotReads, renamed: DataBlockKey, name: &str) -> PressPlan {
     let id = renamed.id;
 
     match renamed.kind {

@@ -13922,3 +13922,23 @@ property field is taken only by a material slot.
 
 **Proved by** tests in `asset_browser_settings.rs`, `drag_payload.rs`, `dropped_asset.rs` and `file_browser_region_behaviour.rs`: written,
 not yet run.
+
+## D-22499 · The Asset Browser's sidebar shows and edits the active asset
+
+**Where:** `crates/interface/src/data_browsers/asset_detail_edits.rs`, `crates/hosting/src/ffi_editor_snapshots/melyth_asset_browser_snapshot.rs`
+
+2026-12-26: the Asset Metadata, Preview, Tags and Import panels follow the active asset. Before this nothing filled them, so they
+always said that no asset was active.
+
+An asset of the open project can be renamed, and its description, licence, copyright, author, import method and tags can be
+changed there. An asset of a library is shown but not edited. A double click on a tag renames it. Each area remembers which
+panels are open; Import starts closed.
+
+The catalogue id and its simple name are shown when Developer Extras is on. The specification also asks for a second switch that has
+no row in the Preferences, so that switch is left out.
+
+Objects, collections and scenes of the open project have a preview picture now. Only materials had one.
+
+**Limits:** a kind without a preview picture, and every library asset, shows its icon (engine issue #3281).
+
+**Proved by** tests in `asset_detail_edits.rs`: written, not yet run.
