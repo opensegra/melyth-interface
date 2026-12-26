@@ -24,11 +24,12 @@ use crate::image_editor::image_field::ImageField;
 use crate::image_editor::image_menu_effect::{ImageCursorSnapTarget, LocalToggle, MenuEffect};
 use crate::image_editor::image_menu_item::ImageMenuItem;
 use crate::image_editor::image_view_actions::{ImageViewAction, apply_view_action, navigates, pan_view, zoom_view};
+use crate::image_editor::mask_gestures::MaskGesture;
 use crate::image_editor::menu_operations::menu_effect;
 use crate::image_editor::paint_header_layout::{colour_of, paint_row_of};
 use crate::image_editor::popover_layout::{OpenPopover, PopoverKind};
 use crate::image_editor::uv_editor_tools::{OneShotSelect, UvModalKind};
-use crate::image_editor::uv_modal::{PICK_RADIUS_POINTS, UvModal, begin_gesture};
+use crate::image_editor::uv_modal::{PICK_RADIUS_POINTS, UvModal, begin_gesture, end_gesture};
 use crate::image_editor::uv_sculpt_radial::{begin_sculpt_radial, confirm_sculpt_radial, sculpt_radial_target_of};
 use crate::image_editor::uv_stitch_modal::stitched;
 use crate::image_editor::widget_commands::{
@@ -52,6 +53,20 @@ fn redraw_with(commands: Vec<RegionCommand>) -> RegionReply {
 
 impl ImageEditorRegion {
     pub fn respond_to_event(&mut self, event: &RegionEvent) -> RegionReply {
+        if matches!(event, RegionEvent::PointerPressed { .. }) {
+            self.mask_press = None;
+        }
+
+        let reply = self.answer_event(event);
+
+        if matches!(event, RegionEvent::PointerReleased { .. } | RegionEvent::PointerLeft) {
+            self.mask_press = None;
+        }
+
+        reply
+    }
+
+    fn answer_event(&mut self, event: &RegionEvent) -> RegionReply {
         if let Some(reply) = self.respond_while_renaming(event) {
             return reply;
         }
@@ -151,7 +166,7 @@ impl ImageEditorRegion {
         Some(redraw_with(vec![engine(&ImageEditorCommand::Apply(Box::new(Action::Interface(cycled))))]))
     }
 
-    fn gesture_context(&mut self) -> GestureContext<'_> {
+    pub(super) fn gesture_context(&mut self) -> GestureContext<'_> {
         let view = self.view_transform();
         let shows_node_gizmo = self.shows_node_gizmo();
 
@@ -170,6 +185,7 @@ impl ImageEditorRegion {
         matches!(&self.gesture, Some(CanvasGesture::Modal(modal)) if modal.follows_pointer)
             || matches!(&self.gesture, Some(CanvasGesture::Annotate(annotation)) if annotation.is_polygon())
             || matches!(&self.gesture, Some(CanvasGesture::Radial(_) | CanvasGesture::Stitch(_)))
+            || self.follows_mask_drag()
     }
 
     fn move_pointer(&mut self, event: &RegionEvent, point: RegionPoint) -> RegionReply {
@@ -235,6 +251,9 @@ impl ImageEditorRegion {
 
             return self.finish_modal(cancels);
         }
+        if let Some(commands) = self.press_waiting_mask(point, button) {
+            return redraw_with(commands.iter().map(engine).collect());
+        }
         if let Some(rect) = self.popover_rect {
             if rect.contains(point) {
                 return self.press_widget(event, point);
@@ -266,6 +285,7 @@ impl ImageEditorRegion {
                 let (gesture, commands) = press_canvas(&mut context, point);
 
                 self.gesture = gesture;
+                self.leave_mask_press(point);
                 self.forget_layout();
 
                 redraw_with(commands.iter().map(engine).collect())
@@ -282,6 +302,17 @@ impl ImageEditorRegion {
                 self.forget_layout();
 
                 RegionReply::default()
+            }
+            LogicalPointerButton::Secondary
+                if in_canvas
+                    && !on_widget
+                    && self.edits_masks()
+                    && self.gesture.is_none()
+                    && (self.modifiers.option || !(self.modifiers.command || self.modifiers.control)) =>
+            {
+                self.mask_press = Some(point);
+
+                self.press_widget(event, point)
             }
             LogicalPointerButton::Secondary
                 if in_canvas
@@ -405,10 +436,12 @@ impl ImageEditorRegion {
     }
 
     fn release_pointer(&mut self, point: RegionPoint) -> RegionReply {
-        if self.follows_pointer() {
+        if self.follows_pointer() || self.waiting_mask_pick().is_some() {
             return RegionReply::default();
         }
         let Some(gesture) = self.gesture.take() else { return RegionReply::default() };
+
+        self.wait_for_next_circle(&gesture);
 
         let mut context = self.gesture_context();
         let commands = release_canvas(&mut context, gesture, point);
@@ -427,6 +460,9 @@ impl ImageEditorRegion {
                 })))]
             }
             Some(CanvasGesture::Annotate(annotation)) => finish_annotate(&self.gesture_context(), &annotation),
+            Some(CanvasGesture::Mask(MaskGesture::Drag { drag, .. })) if !cancels => {
+                vec![end_gesture(drag.gesture(), false)]
+            }
             Some(CanvasGesture::Radial(radial)) if !cancels => confirm_sculpt_radial(&radial),
             Some(CanvasGesture::Stitch(stitch)) if !cancels => {
                 vec![stitched(&stitch, self.snapshot.uv_stitch.as_ref())]
@@ -607,6 +643,9 @@ impl ImageEditorRegion {
         if let Some(reply) = self.scroll_stitch_limit(delta_y) {
             return reply;
         }
+        if self.scroll_mask_circle(delta_y) {
+            return redraw_with(Vec::new());
+        }
 
         let geometry = self.geometry();
         if let Some(sidebar) = geometry.sidebar.filter(|sidebar| sidebar.contains(point)) {
@@ -715,6 +754,11 @@ impl ImageEditorRegion {
         }
         if (key == "return" || key == "enter") && self.follows_pointer() {
             return self.finish_modal(false);
+        }
+        if self.holds_mask_keys() {
+            let ends = key == "return" || key == "enter";
+
+            return if ends { self.finish_modal(true) } else { RegionReply::default() };
         }
         if let Some(reply) = self.press_stitch_key(key, modifiers) {
             return reply;

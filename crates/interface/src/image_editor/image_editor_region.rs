@@ -3,6 +3,7 @@ use crate::image_editor::image_field::ImageField;
 use crate::image_editor::image_menu_item::ImageMenuItem;
 use crate::image_editor::image_menu_table::ImageMenuName;
 use crate::image_editor::mask_editor_tools::MaskEditorTool;
+use crate::image_editor::mask_gestures::MaskGesture;
 use crate::tree::kept_region::KeptRegion;
 use std::collections::BTreeSet;
 
@@ -88,6 +89,7 @@ pub struct ImageEditorRegion {
     pub gesture_count: u64,
     pub pointer: Option<RegionPoint>,
     pub modifiers: KeyModifiers,
+    pub mask_press: Option<RegionPoint>,
     pub pixels_per_point: f64,
     pub uv_vertex_sent: Option<(u64, usize, f64)>,
     pub popover: Option<OpenPopover>,
@@ -139,6 +141,7 @@ impl ImageEditorRegion {
             snapshot: ImageEditorSnapshot { is_uv_editor, ..ImageEditorSnapshot::default() },
             snapshot_generation: 0,
             settings: ImageAreaSettings::default(),
+            mask_press: None,
             closed_panels: panels_closed_at_first(),
             behaviour: WidgetBehaviour::new(),
             gesture: None,
@@ -492,6 +495,9 @@ impl ImageEditorRegion {
         if let Some(CanvasGesture::Sculpt { radius_points, .. }) = &self.gesture {
             return Some((pointer, *radius_points));
         }
+        if let Some(radius_points) = self.mask_circle_points() {
+            return Some((pointer, radius_points));
+        }
         if !self.snapshot.shows_uv_editing() || self.popover.is_some() {
             return None;
         }
@@ -512,7 +518,10 @@ impl ImageEditorRegion {
         let (drawn_box, drawn_lasso, drawn_line) = match &self.gesture {
             Some(CanvasGesture::Select { start, current, moved: true, .. }) => (Some((*start, *current)), None, None),
             Some(CanvasGesture::Boxing { start, current, .. }) => (Some((*start, *current)), None, None),
-            Some(CanvasGesture::Lasso { points, .. }) => (None, Some(points.as_slice()), None),
+            Some(CanvasGesture::Lasso { points, .. } | CanvasGesture::Mask(MaskGesture::Lasso { points, .. })) => {
+                (None, Some(points.as_slice()), None)
+            }
+            Some(CanvasGesture::Mask(_)) => (self.mask_box_corners(), None, None),
             Some(CanvasGesture::SampleLine { start, current }) => (None, None, Some((*start, *current))),
             _ => (None, None, None),
         };

@@ -2,6 +2,7 @@ mod clip_canvas_presses;
 mod clip_lens_overlays;
 mod clip_mask_transform;
 mod laid_out_media_region;
+mod mask_canvas_presses;
 mod media_annotation;
 mod media_editor_clip_canvas;
 mod media_editor_clip_navigation;

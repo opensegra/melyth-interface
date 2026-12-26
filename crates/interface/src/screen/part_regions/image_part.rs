@@ -1,9 +1,11 @@
-use crate::screen::docked_shelf::DockedShelf;
+use melyth_interface_draw::point_rect::RegionPoint;
+
 use crate::hit_path::region_event::RegionReply;
 use crate::image_editor::image_editor_region::ImageEditorRegion;
 use crate::layout::header_side::HeaderSide;
 use crate::layout::region_frame::{PlacedRegion, RegionType};
 use crate::screen::area_family::AreaFamily;
+use crate::screen::docked_shelf::DockedShelf;
 use crate::screen::part_region::PartRegion;
 use crate::screen::part_tree_view::PartTreeView;
 use crate::tree::kept_region::KeptRegion;
@@ -69,6 +71,14 @@ impl PartRegion for ImageEditorRegion {
 
     fn docked_shelf(&self) -> Option<DockedShelf> {
         ImageEditorRegion::shows_paint_shelf(self).then_some(DockedShelf::Scene)
+    }
+
+    fn passes_through(&self) -> bool {
+        self.edits_masks()
+    }
+
+    fn takes_pointer_at(&self, point: RegionPoint) -> bool {
+        !self.leaves_press_at(point)
     }
 
     fn wants_frames(&self) -> bool {

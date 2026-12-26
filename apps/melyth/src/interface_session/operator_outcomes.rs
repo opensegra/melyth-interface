@@ -118,8 +118,11 @@ impl InterfaceSession {
     ) -> OperatorEventOutcome {
         self.areas_asked = true;
         self.matched_clip_picking();
+        self.matched_mask_frame();
 
-        if let Some(outcome) = self.clip_canvas_outcome(operation) {
+        let answered = self.clip_canvas_outcome(operation).or_else(|| self.mask_canvas_outcome(operation));
+
+        if let Some(outcome) = answered {
             return outcome;
         }
 

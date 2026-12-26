@@ -1,6 +1,7 @@
 use melyth_actions::actions_clip::clip_action::ClipAction;
 use melyth_actions::actions_clip::clip_action_choices::ClipSelectMode;
 use melyth_actions::interface::interface_actions::InterfaceAction;
+use melyth_actions::mask::mask_action::MaskAction;
 use melyth_actions::operator_ids::Action;
 use melyth_foundation::interface_theme::interface_scale::reference_scale_roots;
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
@@ -11,6 +12,7 @@ use crate::media_editors::media_colours::PREVIEW_CURSOR_WHITE;
 use crate::media_editors::media_painter::MediaPainter;
 
 use super::canvas_modal::send_action;
+use super::mask_canvas_presses::mask_mode_of;
 use super::{MediaEditorRegion, PointerGesture};
 
 const STARTING_RADIUS_POINTS: f32 = 25.0;
@@ -86,12 +88,23 @@ impl MediaEditorRegion {
     }
 
     fn circle_action(&self, centre: RegionPoint, radius_points: f32, mode: ClipSelectMode) -> Option<Action> {
+        let radius = Some(radius_points / reference_scale_roots().ui_scale_factor);
+
+        if let Some([x, y]) = self.mask_position_at(centre) {
+            return Some(Action::Mask(MaskAction::SelectCircle {
+                x: Some(x),
+                y: Some(y),
+                radius,
+                mode: Some(mask_mode_of(mode)),
+            }));
+        }
+
         let [x, y] = self.frame_position_at(centre)?;
 
         Some(Action::Clip(ClipAction::SelectCircle {
             x: Some(x),
             y: Some(y),
-            radius: Some(radius_points / reference_scale_roots().ui_scale_factor),
+            radius,
             mode: Some(mode),
             clip: None,
             frame: None,
@@ -100,13 +113,25 @@ impl MediaEditorRegion {
 
     fn box_action(&self, start: RegionPoint, corner: RegionPoint, mode: ClipSelectMode) -> Option<Action> {
         let in_graph = self.shown_clip()?.view == ClipEditorView::Graph;
+        let masks = self.masked_clip().is_some();
         let place_of = |point: RegionPoint| match self.graph_frame() {
             Some(graph) => Some(graph.position_at(point)),
+            None if masks => self.mask_position_at(point),
             None => self.frame_position_at(point),
         };
         let (first, second) = (place_of(start)?, place_of(corner)?);
         let along = |axis: usize| (Some(first[axis].min(second[axis])), Some(first[axis].max(second[axis])));
         let ((xmin, xmax), (ymin, ymax)) = (along(0), along(1));
+
+        if masks {
+            return Some(Action::Mask(MaskAction::SelectBox {
+                xmin,
+                xmax,
+                ymin,
+                ymax,
+                mode: Some(mask_mode_of(mode)),
+            }));
+        }
 
         Some(Action::Clip(if in_graph {
             ClipAction::GraphSelectBox {
@@ -126,6 +151,12 @@ impl MediaEditorRegion {
     fn lasso_action(&self, points: &[RegionPoint], mode: ClipSelectMode) -> Option<Action> {
         if points.len() < 3 {
             return None;
+        }
+
+        if self.masked_clip().is_some() {
+            let path = points.iter().filter_map(|point| self.mask_position_at(*point)).collect();
+
+            return Some(Action::Mask(MaskAction::SelectLasso { path: Some(path), mode: Some(mask_mode_of(mode)) }));
         }
 
         let path = points.iter().filter_map(|point| self.frame_position_at(*point)).collect();

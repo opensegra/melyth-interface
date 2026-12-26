@@ -4,6 +4,7 @@ use melyth_actions::keymap::shortcut::ModifierFlags;
 use melyth_actions::keymap_requests::held_keymap::HeldKeymap;
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
 use melyth_interface::hit_path::region_event::LogicalPointerButton;
+use melyth_interface::image_editor::image_editor_region::ImageEditorRegion;
 use melyth_interface::screen::area_family::AreaFamily;
 use melyth_interface::screen::bound_presses::pressed_operation_of_bound;
 use melyth_interface::screen::interface_screen::InterfaceScreen;
@@ -48,16 +49,19 @@ pub fn drag_direction_of_row(row: &PointerBinding) -> Option<&str> {
     event.rsplit('.').next().filter(|last| DRAG_DIRECTIONS.contains(last))
 }
 
-fn clip_canvas_keymaps(screen: &InterfaceScreen, family: AreaFamily) -> Option<Vec<String>> {
+fn shown_canvas_keymaps(screen: &InterfaceScreen, family: AreaFamily) -> Option<Vec<String>> {
     let area = screen.hovered_area().and_then(|area_id| screen.shown_area(area_id))?;
-    let media = typed_part::<MediaPartRegion>(area.region()).filter(|_| area.region().family() == family)?;
-    let shown = media.region.pointer_keymaps()?;
+    let region = Some(area.region()).filter(|region| region.family() == family)?;
+    let shown = match typed_part::<ImageEditorRegion>(region) {
+        Some(image) => image.mask_pointer_keymaps(),
+        None => typed_part::<MediaPartRegion>(region)?.region.pointer_keymaps(),
+    }?;
 
     Some(shown.iter().chain(&PointerKeymaps::WINDOW_KEYMAPS).map(|named| (*named).to_owned()).collect())
 }
 
 pub fn pointer_keymaps_of(screen: &InterfaceScreen, family: AreaFamily) -> Vec<String> {
-    if let Some(keymaps) = clip_canvas_keymaps(screen, family) {
+    if let Some(keymaps) = shown_canvas_keymaps(screen, family) {
         return keymaps;
     }
 

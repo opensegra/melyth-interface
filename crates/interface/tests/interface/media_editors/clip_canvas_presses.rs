@@ -13,8 +13,8 @@ use melyth_interface::media_editors::clip_canvas_snapshot::{
 use melyth_interface::media_editors::clip_frame_strip::ClipFrameStrip;
 use melyth_interface::media_editors::media_editor_operators::MediaEditorOperator;
 use melyth_interface::media_editors::media_editor_region::MediaEditorRegion;
-use melyth_interface::media_editors::media_editor_region::clip_canvas_presses::CanvasAnswer;
 use melyth_interface::media_editors::media_editor_snapshot::{MediaContent, MediaEditorSnapshot, ShownRegions};
+use melyth_interface::region::canvas_answer::CanvasAnswer;
 use melyth_interface_draw::point_rect::RegionPoint;
 
 use crate::laid_out_media_region::TestOutcome;
@@ -103,7 +103,7 @@ fn answer(region: &mut MediaEditorRegion, operator: OperatorId) -> Option<Canvas
 }
 
 #[test]
-fn a_press_on_the_canvas_reaches_the_keymap_and_one_in_mask_mode_stays() -> TestOutcome {
+fn a_press_on_the_canvas_reaches_the_keymap_in_either_mode() -> TestOutcome {
     let mut tracking = clip_region();
     let mut masking = region_showing(ClipEditorView::Clip, true);
     let point = point_of(&tracking, [0.2, 0.2])?;
@@ -113,7 +113,7 @@ fn a_press_on_the_canvas_reaches_the_keymap_and_one_in_mask_mode_stays() -> Test
     masking.respond(&pressed(point));
 
     assert!(!tracking.takes_pointer_at(point));
-    assert!(masking.takes_pointer_at(point));
+    assert!(!masking.takes_pointer_at(point));
 
     tracking.respond(&released(point));
 

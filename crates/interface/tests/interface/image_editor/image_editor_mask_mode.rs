@@ -1,5 +1,7 @@
 use std::collections::{BTreeMap, HashMap};
 
+use melyth_action_values::operator_connection::OperatorId;
+use melyth_action_values::operator_connection::choice::OperatorChoice;
 use melyth_actions::keymap::pointer_binding::generated_pointer_bindings;
 use melyth_actions::keymap::shortcut::ModifierFlags;
 use melyth_actions::mask::mask_action::{MaskAction, MaskSelectMode};
@@ -23,6 +25,7 @@ use melyth_interface::image_editor::sidebar_layout::sidebar_tabs;
 use melyth_interface::image_editor::tool_column::{active_tool_title, tool_groups};
 use melyth_interface::layout::region_view::RegionView;
 use melyth_interface::mask_overlay::mask_canvas_shown::MaskCanvasShown;
+use melyth_interface::region::canvas_answer::CanvasAnswer;
 use melyth_interface::screen::editor_part::ImageMode;
 use melyth_interface_draw::draw_list::DrawItem;
 use melyth_interface_draw::layout_tree::PropertyControl;
@@ -428,6 +431,76 @@ fn mask_mode_draws_the_splines_and_hides_them_with_their_setting() -> TestOutcom
     let without = drawn_lines(&mut region_in_mask_mode(hidden, &mut atlas), &mut atlas);
 
     assert_eq!(with_spline, without + 2, "an outlined segment is one wide black line and one coloured line");
+
+    Ok(())
+}
+
+fn mask_operator(operator: OperatorId) -> PressedOperation {
+    PressedOperation::Operator { operator, choice: OperatorChoice::default() }
+}
+
+#[test]
+fn a_press_with_select_box_can_slide_a_point_instead() -> TestOutcome {
+    let mut atlas = load_system_atlas()?;
+    let mut region = region_in_mask_mode(mask_snapshot(), &mut atlas);
+    let view = region.view_transform();
+    let (from, to) = (view.point_of_uv([0.25, 0.25]), view.point_of_uv([0.75, 0.5]));
+
+    region.respond(&press(from));
+    assert!(region.leaves_press_at(from), "the press reaches the keymap");
+
+    let Some(CanvasAnswer::Tried { slide }) = region.answer_mask_operator(&mask_operator(OperatorId::MASK_SLIDE_POINT))
+    else {
+        return Err("the slide waits for the engine's answer".into());
+    };
+
+    region.hold_mask_slide(slide);
+
+    let mut commands = region.respond(&moved(to)).commands;
+
+    commands.extend(region.respond(&release(to)).commands);
+    assert!(matches!(mask_actions(&commands).as_slice(), [MaskAction::SlidePoint { to: Some(_), .. }]));
+
+    Ok(())
+}
+
+#[test]
+fn the_box_select_key_waits_for_a_press() -> TestOutcome {
+    let mut atlas = load_system_atlas()?;
+    let mut region = region_in_mask_mode(mask_snapshot(), &mut atlas);
+    let view = region.view_transform();
+    let path = [view.point_of_uv([0.25, 0.25]), view.point_of_uv([0.75, 0.5])];
+
+    pick_mask_tool(&mut region, &mut atlas, MaskEditorTool::Move)?;
+    region.respond(&moved(path[0]));
+    assert_eq!(region.answer_mask_operator(&mask_operator(OperatorId::MASK_SELECT_BOX)), Some(CanvasAnswer::Taken));
+    assert!(region.holds_mask_keys());
+
+    let actions = mask_actions(&drag(&mut region, &mut atlas, &path));
+
+    assert!(matches!(actions.as_slice(), [MaskAction::SelectBox { .. }]), "{actions:?}");
+
+    Ok(())
+}
+
+#[test]
+fn the_move_key_follows_the_pointer_until_a_press() -> TestOutcome {
+    let mut atlas = load_system_atlas()?;
+    let mut region = region_in_mask_mode(mask_snapshot(), &mut atlas);
+    let view = region.view_transform();
+    let (from, to) = (view.point_of_uv([0.5, 0.5]), view.point_of_uv([0.6, 0.5]));
+
+    region.respond(&moved(from));
+
+    let started = region.answer_mask_operator(&mask_operator(OperatorId::TRANSFORM_TRANSLATE));
+
+    assert!(matches!(started, Some(CanvasAnswer::Applied { passes_on: false, .. })), "{started:?}");
+
+    let steps = mask_actions(&region.respond(&moved(to)).commands);
+
+    assert!(matches!(steps.as_slice(), [MaskAction::Transform { translate: Some(_), .. }]), "{steps:?}");
+    region.respond(&press(to));
+    assert!(!region.holds_mask_keys(), "a press confirms the move");
 
     Ok(())
 }
