@@ -110,7 +110,7 @@ pub fn tagged_owners(pins: &WorkspaceScenePins) -> ListContent {
     let rows = WorkspaceShelf::active_id(pins).map(|active| pins.owner_tags(&active)).unwrap_or_default();
     let checks = rows.iter().map(|owner_id| format!("{OWNER_TAG_CHECK}{owner_id}")).collect();
 
-    ListContent { rows, active: None, arrival: None, checks }
+    ListContent { rows, active: None, arrival: None, checks, icons: Vec::new() }
 }
 
 pub fn workspace_property(engine: &dyn SnapshotReads, path: &str) -> Option<LiveProperty> {

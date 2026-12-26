@@ -1794,21 +1794,29 @@ node	body	0			column	0	Instance Collections
 node	body	1	when		property	property.instance_collections_on_link	FileAssetSelectParams.instance_collections_on_link	When Linking	toggle	0	
 node	body	1	when		property	property.instance_collections_on_append	FileAssetSelectParams.instance_collections_on_append	When Appending	toggle	0	
 panel	header.topbar.name	TOPBAR_PT_name	Rename Active Item		0	0		
-node	body	0			label	Sequence Strip Name
-node	body	0			row	0
-node	body	1			property	property.name	Object.name		text	Scene	
-node	body	1			label	Node Label	ERROR
-node	body	0			property	property.label	Node.label	Label	text		
-node	body	0			row	0
-node	body	1			label	NLA Strip Name
-node	body	1			label	Bone Name	BONE_DATA
-node	body	0			label	Object Name
-node	body	0			label	No active item
+node	body	0	when NamedItem.kind == "STRIP"		label	Sequence Strip Name
+node	body	0	when NamedItem.kind == "STRIP" && NamedItem.found		row	0
+node	body	1			property	property.name	Strip.name		text			SEQUENCE
+node	body	0	when NamedItem.kind == "NODE"		label	Node Label
+node	body	0	when NamedItem.kind == "NODE" && NamedItem.found		row	0
+node	body	1			property	property.label	Node.label		text			NODE
+node	body	0	when NamedItem.kind == "NLA_STRIP"		label	NLA Strip Name
+node	body	0	when NamedItem.kind == "NLA_STRIP" && NamedItem.found		row	0
+node	body	1			property	property.name	NlaStrip.name		text			NLA
+node	body	0	when NamedItem.kind == "BONE"		label	Bone Name
+node	body	0	when NamedItem.kind == "BONE" && NamedItem.found		row	0
+node	body	1			property	property.name	Bone.name		text			BONE_DATA
+node	body	0	when NamedItem.kind == "OBJECT"		label	Object Name
+node	body	0	when NamedItem.kind == "OBJECT" && NamedItem.found		row	0
+node	body	1			property	property.name	Object.name		text			OBJECT_DATA
+node	body	0	when !NamedItem.found		label	No active item	ERROR
 panel	header.topbar.name_marker	TOPBAR_PT_name_marker	Rename Marker		0	0		
 node	body	0			label	Marker Name
-node	body	0			row	0
-node	body	1			label	No active marker	ERROR
-node	body	0			property	property.name	TimelineMarker.name	Name	text	Scene	
+node	body	0	when NamedMarker.locked		label	Markers are locked	ERROR
+node	body	0	when !NamedMarker.locked && !NamedMarker.found		label	No active marker	ERROR
+node	body	0	when !NamedMarker.locked && NamedMarker.found && NamedMarker.kind == "SCENE"		property	property.name	TimelineMarker.name		text			TIME
+node	body	0	when !NamedMarker.locked && NamedMarker.found && NamedMarker.kind == "CAMERA"		property	property.name	TimelineMarker.name		text			CAMERA_DATA
+node	body	0	when !NamedMarker.locked && NamedMarker.found && NamedMarker.kind == "POSE"		property	property.name	TimelineMarker.name		text			ARMATURE_DATA
 panel	header.topbar.tool_settings_extra	TOPBAR_PT_tool_settings_extra	Extra Options		0	0		
 panel	header.topbar.tool_fallback	TOPBAR_PT_tool_fallback	Layers		0	0		
 node	body	0	when		property	property.workspace_tool_type	ToolSettings.workspace_tool_type	Active Tool	choice	Select	
@@ -1835,31 +1843,28 @@ node	body	0			row	0
 node	body	1			operator	preferences.addon_install	Install...	IMPORT	
 node	body	1			operator	preferences.addon_refresh	Refresh	FILE_REFRESH	
 panel	header.preferences.extensions_repos	USERPREF_PT_extensions_repos	Repositories		0	1		
-node	body	0	when		list	repos		3
 node	body	0			row	0
-node	body	1			list		List	5
-node	body	0			choices	Add Extension Repository	ADD		preferences.extension_repo_add	Add Remote Repository	preferences.extension_repo_add.local	Add Local Repository
-node	body	0			row	0
+node	body	1			list	repos	List	5
 node	body	1			column	1
-node	body	2			submenu	USERPREF_MT_extensions_active_repo_remove	Remove Extension Repository	REMOVE	
-node	body	2			separator
-node	body	0			row	0
-node	body	1			row	0
-node	body	2	when		contents	USERPREF_MT_extensions_active_repo
-node	body	2			property	property.remote_url	UserExtensionRepo.remote_url		text			INTERNET
-node	body	0			property	property.access_token	UserExtensionRepo.access_token	Secret	text		
-node	body	0			property	property.use_sync_on_startup	UserExtensionRepo.use_sync_on_startup	Check for Updates on Startup	toggle	0	
-node	body	0			label	Advanced
-node	body	0			property	property.use_custom_directory	UserExtensionRepo.use_custom_directory	Custom Directory	toggle	0	
-node	body	0	when		active	UserExtensionRepo.use_custom_directory
-node	body	1			property	property.custom_directory	UserExtensionRepo.custom_directory	Custom Directory	text		
-node	body	0	when		active	UserExtensionRepo.use_custom_directory
-node	body	1			property	property.directory	UserExtensionRepo.directory	Directory	text		
-node	body	0			property	property.use_access_token	UserExtensionRepo.use_access_token	Requires Access Token	toggle	0	
-node	body	0			property	property.use_cache	UserExtensionRepo.use_cache	Clean Files After Install	toggle	0	
-node	body	0			property	property.source	UserExtensionRepo.source	Source	choice	User	
+node	body	2			choices	Add Extension Repository	ADD		preferences.extension_repo_add	Add Remote Repository	preferences.extension_repo_add.local	Add Local Repository
+node	body	2	when UserExtensionRepo.name		submenu	USERPREF_MT_extensions_active_repo_remove		REMOVE
+node	body	0	when UserExtensionRepo.use_remote_url && UserExtensionRepo.remote_url		property	property.remote_url	UserExtensionRepo.remote_url		text			INTERNET
+node	body	0	when UserExtensionRepo.use_remote_url && !UserExtensionRepo.remote_url		alert
+node	body	1			property	property.remote_url	UserExtensionRepo.remote_url		text			INTERNET
+node	body	0	when UserExtensionRepo.use_remote_url && UserExtensionRepo.use_access_token && UserExtensionRepo.access_token		property	property.access_token	UserExtensionRepo.access_token	Secret	text			LOCKED
+node	body	0	when UserExtensionRepo.use_remote_url && UserExtensionRepo.use_access_token && !UserExtensionRepo.access_token		property	property.access_token	UserExtensionRepo.access_token	Secret	text			UNLOCKED
+node	body	0	when UserExtensionRepo.use_remote_url		property	property.use_sync_on_startup	UserExtensionRepo.use_sync_on_startup	Check for Updates on Startup	toggle	0		
+panel	header.preferences.extensions_repos	USERPREF_PT_extensions_repos_advanced	Advanced	USERPREF_PT_extensions_repos	1	0	when UserExtensionRepo.name	
+node	body	0			property	property.use_custom_directory	UserExtensionRepo.use_custom_directory	Custom Directory	toggle	0		
+node	body	0	when UserExtensionRepo.use_custom_directory && UserExtensionRepo.custom_directory		property	property.custom_directory	UserExtensionRepo.custom_directory		text			
+node	body	0	when UserExtensionRepo.use_custom_directory && !UserExtensionRepo.custom_directory		alert
+node	body	1			property	property.custom_directory	UserExtensionRepo.custom_directory		text			
+node	body	0	when !UserExtensionRepo.use_custom_directory		property	property.directory	UserExtensionRepo.directory		text			
+node	body	0	when UserExtensionRepo.use_remote_url		property	property.use_access_token	UserExtensionRepo.use_access_token	Requires Access Token	toggle	0		
+node	body	0	when UserExtensionRepo.use_remote_url		property	property.use_cache	UserExtensionRepo.use_cache	Clean Files After Install	toggle	0		
+node	body	0	when !UserExtensionRepo.use_remote_url		property	property.source	UserExtensionRepo.source	Source	choice	User		
 node	body	0			separator
-node	body	0			property	property.module	UserExtensionRepo.module	Module	text		
+node	body	0			property	property.module	UserExtensionRepo.module	Module	text			
 panel	header.preferences.ndof	USERPREF_PT_ndof_settings	3D Mouse Settings		0	0		
 node	body	0			column	0
 node	body	1			row	0

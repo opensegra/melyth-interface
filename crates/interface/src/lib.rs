@@ -12,6 +12,7 @@ pub mod interface_widgets;
 pub mod layout;
 pub mod mask_overlay;
 pub mod media_editors;
+pub mod named_panels;
 pub mod node_editor;
 pub mod operations;
 pub mod outliner;

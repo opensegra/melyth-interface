@@ -284,6 +284,7 @@ fn layer_list(facts: &AnnotationFacts) -> ListContent {
         active: facts.active_layer.and_then(|index| listed_index(facts.layers.len(), index)),
         arrival: None,
         checks: Vec::new(),
+        icons: Vec::new(),
     }
 }
 

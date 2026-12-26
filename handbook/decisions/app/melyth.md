@@ -14032,3 +14032,15 @@ A strip that shows its retiming draws its keys and segments. A press selects a k
 OSL, GLSL, POV and POV settings files are colored with their own words, which are listed in `syntax_words.tsv`. The language comes from the engine's reading of the file name; the interface's own copy of that rule is gone. A file of an unknown kind is drawn plain.
 
 A changed property is reported in the Info editor as `path = setting`, once per drag, and shows no banner. The two debug colors of the Info editor stay disabled: Melyth writes no debug reports.
+
+## D-23305 · The repository list and the two rename panels open as one kind of popover
+
+**Where:** `crates/interface/src/named_panels/named_panel_reading.rs`, `crates/interface/src/named_panels/repository_rows.rs`, `crates/interface/src/named_panels/active_name.rs`, `crates/interface/src/screen/naming_place_of_area.rs`, `apps/melyth/src/interface_session/named_panels.rs`
+
+2026-12-26: Three recorded panels had rows but no opener: Repositories in the Preferences, Rename Active Item and Rename Marker. They share one popover, which lays out the recorded rows and reads and writes them by name.
+
+Repositories lists the remote ones first, then the user's, then the system's, each group by name. A row shows an error icon when an enabled repository lacks its address or its custom folder. The folder that is worked out from the module is shown and cannot be typed.
+
+The rename panels take their subject from the editor under the pointer: a strip, a node, an animation strip, a bone or an object. They open with the name being edited and close when it is set. A marker is renamed in the action when the editor shows pose markers, otherwise in the scene. Joining nodes opens the same panel, so the new frame can be named.
+
+In Weight Paint the object is renamed, not the bone of its armature: the snapshot does not name the posed armature of a painted mesh.

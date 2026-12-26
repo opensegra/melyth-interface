@@ -114,7 +114,7 @@ fn add_projectors(engine: &dyn SnapshotReads, shown: &ShownModifier<'_>, content
     content.local_values.push((format!("{}.{PROJECTOR_CAMERA_FIELD}", shown.path), ShownValue::Flag(has_camera)));
     content.add_list((
         modifier_widget_key(shown.index, PROJECTORS_KEY),
-        ListContent { rows: names, active: None, arrival: None, checks: Vec::new() },
+        ListContent { rows: names, active: None, arrival: None, checks: Vec::new(), icons: Vec::new() },
     ));
 }
 
@@ -132,6 +132,7 @@ fn add_cache_file(engine: &dyn SnapshotReads, shown: &ShownModifier<'_>, content
             active: cache_file.layers.active,
             arrival: None,
             checks: Vec::new(),
+            icons: Vec::new(),
         },
     ));
 }

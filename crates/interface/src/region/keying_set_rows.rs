@@ -31,7 +31,7 @@ fn active_path_index(set: &KeyingSet) -> Option<usize> {
 }
 
 fn row_list(rows: Vec<String>, active: Option<usize>) -> ListContent {
-    ListContent { rows, active, arrival: None, checks: Vec::new() }
+    ListContent { rows, active, arrival: None, checks: Vec::new(), icons: Vec::new() }
 }
 
 pub fn keying_set_lists_of(timing: &SceneTiming) -> Vec<(String, ListContent)> {

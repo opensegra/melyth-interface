@@ -128,6 +128,7 @@ mod menu_settings;
 mod modal_status;
 mod modal_transform;
 mod name_dialog;
+mod named_panels;
 mod opening_mode;
 mod operator_outcomes;
 mod painting;
@@ -645,6 +646,9 @@ impl InterfaceSession {
 
     pub(crate) fn open_named_menu(&mut self, menu: &str, area: Option<i64>) -> bool {
         if let Some(opened) = self.opened_paint_context_panel(menu) {
+            return opened;
+        }
+        if let Some(opened) = self.opened_named_panel(menu, area) {
             return opened;
         }
 

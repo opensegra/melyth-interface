@@ -35,7 +35,13 @@ pub fn clip_path(clip: &MovieClip, holder: &str) -> String {
 }
 
 fn listed(rows: Vec<String>, active: usize) -> ListContent {
-    ListContent { active: (active < rows.len()).then_some(active), rows, arrival: None, checks: Vec::new() }
+    ListContent {
+        active: (active < rows.len()).then_some(active),
+        rows,
+        arrival: None,
+        checks: Vec::new(),
+        icons: Vec::new(),
+    }
 }
 
 fn stabilizing_tracks(clip: &MovieClip, for_rotation: bool) -> Vec<String> {

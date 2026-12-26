@@ -192,7 +192,7 @@ fn adopt_node_outcome(
             }
         }
         NodeEditorAreaRequest::TogglePin => place.pinned = !place.pinned,
-        NodeEditorAreaRequest::OpenMenu(_) => {}
+        NodeEditorAreaRequest::OpenMenu(menu) => outcome.operator = Some((PressedOperation::Menu { menu }, area_id)),
         NodeEditorAreaRequest::RunAppOperator(operator) => outcome.operator = Some((operator, area_id)),
         NodeEditorAreaRequest::SetShaderKind(shader_kind) => place.shader_kind = shader_kind,
         NodeEditorAreaRequest::SetTextureKind(texture_kind) => place.texture_kind = texture_kind,

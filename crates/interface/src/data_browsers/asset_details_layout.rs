@@ -69,6 +69,7 @@ fn details_content(details: Option<&AssetDetails>) -> PropertiesContent {
                 active: details.tags.iter().position(|tag| tag.active),
                 arrival: None,
                 checks: Vec::new(),
+                icons: Vec::new(),
             },
         ));
     }

@@ -699,6 +699,7 @@ fn parsed_node(kind: &str, columns: &[&str]) -> Option<PanelRow> {
             PanelRow::Column { children: Vec::new(), aligned: column(0) == "1", heading: optional_text(column(1)) }
         }
         "boxed" => PanelRow::Boxed { children: Vec::new() },
+        "alert" if columns.is_empty() => PanelRow::Presented { look: RowLook::PLAIN.alert(true), children: Vec::new() },
         "spacer" if columns.is_empty() => PanelRow::FlexibleSpace,
         "width" if columns.len() == 1 => {
             PanelRow::Presented { look: RowLook::units(column(0).parse().ok()?), children: Vec::new() }
