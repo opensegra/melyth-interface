@@ -54,6 +54,7 @@ fn shows_gltf_variants(melyth: &mut MelythEngine, hosts: &ScreenHosts) -> bool {
 impl PartHost for ViewportPartHost {
     fn refresh_values(&self, area: &mut ScreenArea, refresh: &mut AreaRefresh<'_>) -> RefreshEnd {
         let bound_view = area.bound_view;
+        let shows_operation_panel = area.shows_operation_panel();
         let Some(region) = viewport_chrome_of_mut(area) else { return RefreshEnd::ReadRevision };
 
         let melyth = &mut *refresh.melyth;
@@ -85,7 +86,8 @@ impl PartHost for ViewportPartHost {
 
         let key = refresh.key;
         let hosts = &mut *refresh.hosts;
-        let owns_last_operation = hosts.last_operation_owner.as_ref().map(|(_, owner)| owner) == Some(key);
+        let owns_last_operation =
+            hosts.last_operation_owner.as_ref().map(|(_, owner)| owner) == Some(key) && shows_operation_panel;
         let digest =
             bound_view.and_then(|view| chrome_inputs_digest(melyth, view, refresh.active_tool, owns_last_operation));
 

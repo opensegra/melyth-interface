@@ -8,7 +8,7 @@ use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 pub enum MenuSettingTarget {
     AnimationView(AnimationViewToggle),
     GraphCursor { shown: bool },
-    Preference { path: &'static str, shown: bool },
+    Preference { path: String, shown: ShownValue },
     MediaArea { flag: MediaAreaFlag, shown: bool },
     Document { path: String, shown: ShownValue },
     TextView(ViewFlag),

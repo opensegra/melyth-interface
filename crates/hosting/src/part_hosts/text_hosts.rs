@@ -10,6 +10,7 @@ use melyth_interface::text_editors::info_region::InfoRegion;
 use melyth_interface::text_editors::text_editor_region::TextEditorRegion;
 use melyth_interface::text_editors::text_operator_ids::TextOperator;
 use melyth_interface::text_editors::text_reads::changes_patch_shown_text_only;
+use melyth_interface::text_editors::view_flag::ViewFlag;
 
 use crate::ffi_editor_snapshots::melyth_text_editors_snapshot::{
     apply_console_operator, apply_text_operator, console_snapshot,
@@ -118,8 +119,15 @@ impl PartHost for TextPartHost {
             PressedOperation::Text(operator) => apply_text_operator(run.melyth, operator.clone()),
             _ => None,
         };
+        let runs_script = matches!(edited, Some(TextEditorsCommandOutcome::Applied(true)))
+            && matches!(press.operation, PressedOperation::Text(operator) if reruns_a_live_script(operator))
+            && area.typed_region::<TextEditorRegion>().is_some_and(|region| region.shows_view(ViewFlag::LiveEdit));
 
         adopt_text_outcome(edited, press, run.outcome);
+
+        if runs_script {
+            apply_text_operator(run.melyth, TextOperator::RunScript);
+        }
 
         if !matches!(press.operation, PressedOperation::Text(TextOperator::StartFind)) {
             return Vec::new();
@@ -204,6 +212,18 @@ impl PartHost for InfoPartHost {
     }
 }
 
+fn reruns_a_live_script(operator: &TextOperator) -> bool {
+    matches!(
+        operator,
+        TextOperator::Insert { .. }
+            | TextOperator::Delete { .. }
+            | TextOperator::Cut
+            | TextOperator::Paste { .. }
+            | TextOperator::DuplicateLine
+            | TextOperator::MoveLines { .. }
+    )
+}
+
 fn adopt_text_outcome(
     text_outcome: Option<TextEditorsCommandOutcome>,
     press: &OperatorPress<'_>,
@@ -217,5 +237,19 @@ fn adopt_text_outcome(
         Some(TextEditorsCommandOutcome::Applied(applied)) => outcome.adopt_applied(applied, operation, area),
         Some(TextEditorsCommandOutcome::FileRequested) => outcome.file_open = Some(area),
         None => outcome.operator = Some((operation.clone(), area)),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn typing_and_pasting_rerun_a_live_script_and_moving_the_cursor_does_not() {
+        assert!(reruns_a_live_script(&TextOperator::Insert { text: "a".to_owned() }));
+        assert!(reruns_a_live_script(&TextOperator::Paste { text: Some("a".to_owned()) }));
+        assert!(reruns_a_live_script(&TextOperator::Cut));
+        assert!(!reruns_a_live_script(&TextOperator::SelectAll));
+        assert!(!reruns_a_live_script(&TextOperator::RunScript));
     }
 }

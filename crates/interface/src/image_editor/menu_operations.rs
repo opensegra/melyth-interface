@@ -8,6 +8,7 @@ use crate::image_editor::image_tool_field::ImageToolField;
 use crate::image_editor::image_view_actions::ImageViewAction;
 use crate::image_editor::uv_editor_tools::BoxPurpose;
 use crate::image_editor::uv_menu_effects::uv_effect;
+use crate::layout::region_frame::RegionType;
 use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::operator_connection::choice::OperatorChoice;
 use melyth_action_values::operator_connection::choice_words::ChoiceWord;
@@ -113,6 +114,9 @@ fn view_effect(menu_item: ImageMenuItem, context: &MenuContext<'_>) -> Option<Me
 
 fn host_effect(menu_item: ImageMenuItem) -> MenuEffect {
     match menu_item {
+        ImageMenuItem::PropertyShowRegionHud => {
+            MenuEffect::Host(PressedOperation::ToggleAreaRegion { region: RegionType::Hud })
+        }
         ImageMenuItem::ImageOpen => host(OperatorId::IMAGE_OPEN, None),
         ImageMenuItem::ImageReplace => host(OperatorId::IMAGE_REPLACE, None),
         ImageMenuItem::ImageExternalEdit => host(OperatorId::IMAGE_EXTERNAL_EDIT, None),

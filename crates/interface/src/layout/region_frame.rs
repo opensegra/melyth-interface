@@ -213,6 +213,10 @@ impl RegionFrame {
         }
     }
 
+    pub fn operation_panel() -> Self {
+        Self { hidden: true, ..Self::new(RegionType::Hud, RegionAlignment::Float, 0) }
+    }
+
     pub fn overlapping(mut self) -> Self {
         self.overlaps = true;
         self
@@ -327,6 +331,22 @@ impl RegionFrames {
 
     fn frame_mut(&mut self, region: RegionType) -> Option<&mut RegionFrame> {
         self.frames.iter_mut().find(|frame| frame.region == region)
+    }
+
+    pub fn hides_operation_panel(&self) -> bool {
+        self.frame(RegionType::Hud).is_some_and(|frame| frame.hidden_by_user)
+    }
+
+    pub fn toggle_operation_panel(&mut self) {
+        if let Some(frame) = self.frame_mut(RegionType::Hud) {
+            frame.hidden_by_user = !frame.hidden_by_user;
+
+            return;
+        }
+
+        let before_window = self.frames.len().saturating_sub(1);
+
+        self.frames.insert(before_window, RegionFrame { hidden_by_user: true, ..RegionFrame::operation_panel() });
     }
 
     pub fn is_shown(&self, region: RegionType) -> bool {

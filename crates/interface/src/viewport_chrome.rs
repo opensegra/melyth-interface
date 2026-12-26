@@ -53,6 +53,7 @@ pub mod melyth_viewport_typed_commands;
 pub mod mesh_analysis_settings;
 pub mod mode_overlay;
 mod navigation_axes_layout;
+mod operation_surface;
 mod outlined_text;
 pub mod paint_context_panels;
 pub mod panel_surface;

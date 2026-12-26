@@ -22,8 +22,10 @@ use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use std::collections::BTreeSet;
 
 use crate::popup::asset_shelf_spec::AssetShelfSpec;
+use crate::viewport_chrome::viewport_panels_snapshot::ViewportPanelsSnapshot;
 
 use crate::screen::area_dock::{AreaDock, DOCK_KEEPS_AREA_POINTS, resized_height};
+use crate::screen::area_operation_panel::AreaOperationPanel;
 use crate::screen::area_spacing::{AREA_GAP_POINTS, AREA_TOP_INSET_POINTS};
 use crate::screen::draw_list_translation::moved_event;
 use crate::screen::part_region::{PartRegion, typed_part, typed_part_mut};
@@ -45,6 +47,7 @@ pub struct ScreenArea {
     pub has_read: bool,
     pub bound_view: Option<u32>,
     pub dock: Option<AreaDock>,
+    operation_panel: Option<AreaOperationPanel>,
     workspace_id: String,
     frames: RegionFrames,
     placed_regions: Vec<PlacedRegion>,
@@ -87,6 +90,7 @@ impl ScreenArea {
             has_read: false,
             bound_view: None,
             dock: None,
+            operation_panel: None,
             workspace_id: workspace_id.to_owned(),
             frames,
             placed_regions: Vec::new(),
@@ -151,7 +155,69 @@ impl ScreenArea {
         self.frames.frame(region).is_some()
     }
 
+    pub fn shows_operation_panel(&self) -> bool {
+        self.region.family().hosts_operation_panel() && !self.frames.hides_operation_panel()
+    }
+
+    fn toggle_operation_panel(&mut self) -> bool {
+        if !self.region.family().hosts_operation_panel() {
+            return false;
+        }
+
+        self.frames.toggle_operation_panel();
+        self.read_revision = None;
+        self.place_regions();
+
+        true
+    }
+
+    pub fn has_operation_panel_of(&self, revision: u64) -> bool {
+        self.operation_panel.as_ref().is_some_and(|panel| panel.revision() == revision)
+    }
+
+    pub fn adopt_operation_panel(&mut self, panels: Option<ViewportPanelsSnapshot>, revision: u64) -> bool {
+        match (panels, self.operation_panel.as_mut()) {
+            (None, None) => false,
+            (None, Some(_)) => {
+                self.operation_panel = None;
+                self.unprepared_change = true;
+
+                true
+            }
+            (Some(panels), Some(panel)) => panel.adopt(panels, revision),
+            (Some(panels), None) => {
+                self.operation_panel = Some(AreaOperationPanel::new(panels, revision));
+
+                true
+            }
+        }
+    }
+
+    fn operation_panel_rect(&self) -> PointRect {
+        let window = self.placed_regions.iter().find(|placed| placed.region == RegionType::Window);
+        let mut free = window.and_then(|placed| placed.rect).unwrap_or(self.content);
+
+        for placed in self.placed_regions.iter().filter(|placed| placed.overlaps) {
+            let Some(taken) = placed.rect else { continue };
+            let (left, top, right, bottom) = (free.x, free.y, free.max_x(), free.max_y());
+            let (left, top, right, bottom) = match placed.alignment {
+                RegionAlignment::Left => (left.max(taken.max_x()), top, right, bottom),
+                RegionAlignment::Right => (left, top, right.min(taken.x), bottom),
+                RegionAlignment::Top => (left, top.max(taken.max_y()), right, bottom),
+                RegionAlignment::Bottom => (left, top, right, bottom.min(taken.y)),
+                RegionAlignment::None | RegionAlignment::Float => continue,
+            };
+
+            free = PointRect::new(left, top, (right - left).max(0.0), (bottom - top).max(0.0));
+        }
+
+        PointRect::new(free.x - self.content.x, free.y - self.content.y, free.width, free.height)
+    }
+
     pub fn toggle_region(&mut self, region: RegionType) -> bool {
+        if region == RegionType::Hud {
+            return self.toggle_operation_panel();
+        }
         if !self.frames.toggled(region) {
             return false;
         }
@@ -277,6 +343,10 @@ impl ScreenArea {
         self.region_generation += 1;
         self.region.adopt_region_rects(&self.placed_regions);
         self.translated = None;
+
+        if let Some(panel) = self.operation_panel.as_mut() {
+            panel.forget_layout();
+        }
     }
 
     fn scale(&self) -> f32 {
@@ -468,6 +538,7 @@ impl ScreenArea {
             || self.part_work.is_preparing()
             || !self.pending_reads.is_empty()
             || self.dock.as_ref().is_some_and(AreaDock::needs_paint)
+            || self.operation_panel.as_ref().is_some_and(AreaOperationPanel::needs_paint)
     }
 
     pub fn read_snapshot_on_part(&mut self, read: SnapshotRead) {
@@ -489,6 +560,9 @@ impl ScreenArea {
 
         if let Some(dock) = self.dock.as_mut() {
             dock.forget_painting();
+        }
+        if let Some(panel) = self.operation_panel.as_mut() {
+            panel.forget_painting();
         }
     }
 
@@ -552,7 +626,8 @@ impl ScreenArea {
         let preparing = self.part_work.is_preparing();
         let dock_stale = self.dock.as_ref().is_some_and(AreaDock::needs_paint);
         let seated = self.widgets.area_node().is_some() && window.area_node(self.id) == self.widgets.area_node();
-        let kept = !dock_stale && self.widgets.is_built() && seated;
+        let panel_stale = self.operation_panel.as_ref().is_some_and(AreaOperationPanel::needs_paint);
+        let kept = !dock_stale && !panel_stale && self.widgets.is_built() && seated;
 
         if !region_stale && !preparing && kept {
             return false;
@@ -579,6 +654,12 @@ impl ScreenArea {
 
         if let (Some(rect), Some(dock)) = (dock_rect, self.dock.as_mut()) {
             dock.append_items(rect, &mut self.drawn, atlas);
+        }
+
+        let (content, panel_rect) = (self.content, self.operation_panel_rect());
+
+        if let Some(panel) = self.operation_panel.as_mut() {
+            panel.append_items(content, panel_rect, &mut self.drawn, atlas);
         }
 
         let targets = self.targets();
@@ -723,18 +804,25 @@ impl ScreenArea {
         if let Some(dock) = &self.dock {
             targets.extend_from_slice(dock.targets());
         }
+        if let Some(panel) = &self.operation_panel {
+            targets.extend_from_slice(panel.targets());
+        }
 
         targets
     }
 
     pub fn target_with_control(&self, control_id: &str) -> Option<&HitTarget> {
-        self.targets.by_name(control_id).or_else(|| self.dock.as_ref()?.target_with_control(control_id))
+        self.targets
+            .by_name(control_id)
+            .or_else(|| self.dock.as_ref()?.target_with_control(control_id))
+            .or_else(|| self.operation_panel.as_ref()?.target_with_control(control_id))
     }
 
     pub fn hovered_tooltip(&self) -> Option<String> {
         self.dock
             .as_ref()
             .and_then(AreaDock::hovered_tooltip)
+            .or_else(|| self.operation_panel.as_ref()?.hovered_tooltip())
             .map(str::to_owned)
             .or_else(|| self.region.hovered_tooltip())
     }
@@ -751,6 +839,7 @@ impl ScreenArea {
         self.frames.scaling().is_some()
             || self.region_edge_at(point).is_some()
             || self.dock_rect().is_some_and(|rect| rect.contains(point))
+            || self.operation_panel.as_ref().is_some_and(|panel| panel.contains(self.local_point(point)))
             || (self.content.contains(point) && self.region.takes_pointer_at(self.local_point(point)))
     }
 
@@ -775,7 +864,20 @@ impl ScreenArea {
             return answered;
         }
 
+        let mut left_panel = false;
+
+        if let Some(panel) = self.operation_panel.as_mut() {
+            if panel.takes(&local) {
+                return panel.respond(&local);
+            }
+
+            left_panel = panel.forget_pointer();
+        }
+
         let mut answered = self.region_mut().respond(&local);
+
+        answered.redraw |= left_panel;
+
         let toggled: Vec<RegionType> = answered
             .commands
             .iter()

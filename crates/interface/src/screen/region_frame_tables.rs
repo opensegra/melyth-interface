@@ -92,10 +92,6 @@ fn navigation_bar(workspace_id: &str) -> RegionFrame {
     }
 }
 
-fn hud() -> RegionFrame {
-    RegionFrame::new(RegionType::Hud, RegionAlignment::Float, 0).hidden_at_start(true)
-}
-
 fn toolbar_of_width(start: ToolbarStartWidth) -> RegionFrame {
     match start {
         ToolbarStartWidth::Preferred(points) => RegionFrame { preferred_points: points, ..toolbar() },
@@ -126,7 +122,7 @@ pub(crate) fn viewport_frames(workspace_id: &str) -> Vec<RegionFrame> {
     frames.push(sidebar().overlapping().sized(SIDEBAR_SIZE_POINTS).hidden_at_start(true));
 
     if has_hud {
-        frames.push(hud());
+        frames.push(RegionFrame::operation_panel());
     }
 
     frames.push(window());

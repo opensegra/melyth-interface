@@ -104,6 +104,12 @@ impl InterfaceSession {
     pub(super) fn responded_splash_choice(&mut self, operation: &PressedOperation) -> bool {
         let PressedOperation::Operator { operator, .. } = operation else { return false };
 
+        if *operator == OperatorId::WM_CALL_MENU {
+            self.closed_popups();
+
+            return self.open_quick_setup();
+        }
+
         if !matches!(
             *operator,
             OperatorId::WM_READ_HOMEFILE | OperatorId::WM_RECOVER_LAST_SESSION | OperatorId::WM_OPEN_MAINFILE
@@ -117,10 +123,17 @@ impl InterfaceSession {
         true
     }
 
+    pub(super) fn open_quick_setup(&mut self) -> bool {
+        let bounds = self.entry.screen.bounds();
+        let top = PointRect::new(bounds.x + 0.4 * bounds.width, bounds.y + 0.25 * bounds.height, 0.0, 0.0);
+
+        self.open_menu_at(QUICK_SETUP_MENU, top)
+    }
+
     pub fn open_splash(&mut self) -> bool {
         let bounds = self.entry.screen.bounds();
         let templates = self.melyth.engine.installed_app_templates();
-        let rows = splash_rows(&templates, &self.user_state.recent_files);
+        let rows = splash_rows(&templates, &self.user_state.recent_files, !self.has_saved_preferences());
         let line_count = rows.len();
         let (width_points, height_points) = splash_size_points(bounds.width, line_count);
         let spec = splash_popup_spec(bounds.width, bounds.height, line_count);

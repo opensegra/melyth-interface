@@ -653,12 +653,14 @@ impl TextEditorRegion {
             ViewFlag::SyntaxHighlight => self.settings.highlights_syntax,
             ViewFlag::WordWrap => self.settings.wraps_words,
             ViewFlag::LineHighlight => self.settings.highlights_line,
+            ViewFlag::LiveEdit => self.settings.runs_while_edited,
         }
     }
 
     pub fn flip_view(&mut self, flag: ViewFlag) {
         match flag {
             ViewFlag::LineHighlight => self.settings.highlights_line = !self.settings.highlights_line,
+            ViewFlag::LiveEdit => self.settings.runs_while_edited = !self.settings.runs_while_edited,
             ViewFlag::LineNumbers => self.settings.shows_line_numbers = !self.settings.shows_line_numbers,
             ViewFlag::SyntaxHighlight => self.settings.highlights_syntax = !self.settings.highlights_syntax,
             ViewFlag::WordWrap => {

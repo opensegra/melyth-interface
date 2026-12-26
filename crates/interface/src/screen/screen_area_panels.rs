@@ -14,6 +14,10 @@ impl InterfaceScreen {
         };
 
         if area.toggle_region(region) {
+            if region == RegionType::Hud {
+                self.ask_area(area_id);
+            }
+
             return true;
         }
 
