@@ -26,7 +26,7 @@ const DOPE_SHEET_MODES: [(&str, &str, Option<&str>); 6] = [
     ("dope_sheet", "Dope Sheet", None),
     ("action", "Action Editor", None),
     ("shape_key", "Shape Key Editor", None),
-    ("grease_pencil", "Grease Pencil", Some("#158")),
+    ("grease_pencil", "Grease Pencil", None),
     ("mask", "Mask", Some("#1211")),
     ("cache_file", "Cache File", Some("#1659")),
 ];

@@ -110,6 +110,9 @@ pub enum ChannelLineKind {
     Group,
     Curve,
     ShapeKey,
+    StrokeData,
+    Layer,
+    LayerGroup,
     NlaTrack,
     NlaAction,
 }
@@ -122,6 +125,8 @@ impl ChannelLineKind {
             "action" => Self::Action,
             "group" => Self::Group,
             "shape_key" => Self::ShapeKey,
+            "layer" => Self::Layer,
+            "layer_group" => Self::LayerGroup,
             "nla_track" => Self::NlaTrack,
             "nla_action" => Self::NlaAction,
             _ => Self::Curve,
@@ -216,7 +221,12 @@ impl ChannelLine {
     pub fn is_expandable(&self) -> bool {
         matches!(
             self.kind,
-            ChannelLineKind::Summary | ChannelLineKind::Owner | ChannelLineKind::Action | ChannelLineKind::Group
+            ChannelLineKind::Summary
+                | ChannelLineKind::Owner
+                | ChannelLineKind::StrokeData
+                | ChannelLineKind::Action
+                | ChannelLineKind::Group
+                | ChannelLineKind::LayerGroup
         )
     }
 

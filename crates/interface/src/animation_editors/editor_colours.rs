@@ -183,11 +183,12 @@ pub fn row_background_of(kind: ChannelLineKind, expanded: bool) -> Rgba {
         ChannelLineKind::Summary => SUMMARY_ROW,
         ChannelLineKind::Owner => OWNER_ROW,
         ChannelLineKind::Action
+        | ChannelLineKind::StrokeData
         | ChannelLineKind::ShapeKey
         | ChannelLineKind::NlaTrack
         | ChannelLineKind::NlaAction => SUB_OWNER_ROW,
-        ChannelLineKind::Group => GROUP_ROW,
-        ChannelLineKind::Curve => CHANNEL_ROW,
+        ChannelLineKind::Group | ChannelLineKind::LayerGroup => GROUP_ROW,
+        ChannelLineKind::Curve | ChannelLineKind::Layer => CHANNEL_ROW,
     }
 }
 

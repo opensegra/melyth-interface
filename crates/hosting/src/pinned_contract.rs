@@ -1,6 +1,6 @@
 use melyth_engine_session::contract_schema_hash::CONTRACT_SCHEMA_HASH;
 
-pub const PINNED_SCHEMA_HASH: u64 = 0x736b_1d24_dfd0_a07e;
+pub const PINNED_SCHEMA_HASH: u64 = 0x1b64_c6cd_dde9_e0f0;
 
 const _: () = assert!(
     PINNED_SCHEMA_HASH == CONTRACT_SCHEMA_HASH,

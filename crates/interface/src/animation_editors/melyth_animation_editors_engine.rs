@@ -1,17 +1,19 @@
 use crate::animation_editors::animation_editor_kind::AnimationEditorKind;
+use melyth_action_values::animation_core_values::animation_channels::{
+    AnimationChannelKind, ChannelFilter, ChannelRow, CurveRef,
+};
 use melyth_action_values::assets::library::data::block_key::DataBlockKind;
-use melyth_action_values::rigging::drivers::action::ActionId;
-use melyth_action_values::rigging::property_catalogue::property_definition;
-use melyth_interface_draw::layout_tree::ChoiceOption;
-use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_foundation::interface_draw_list::rgba::Rgba;
-use melyth_foundation::names::variant_names::named_variant;
-use melyth_foundation::names::variant_names::variant_name_or_empty;
-use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_action_values::animation_core_values::animation_channels::{AnimationChannelKind, ChannelFilter, ChannelRow, CurveRef};
 use melyth_action_values::rigging::animation_area::animation_editor::AnimationEditor;
 use melyth_action_values::rigging::animation_area::animation_view_toggles::AnimationViewToggle;
 use melyth_action_values::rigging::animation_area::marker_target::MarkerTarget;
+use melyth_action_values::rigging::drivers::action::ActionId;
+use melyth_action_values::rigging::property_catalogue::property_definition;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
+use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_foundation::interface_draw_list::shown_value::ShownValue;
+use melyth_foundation::names::variant_names::named_variant;
+use melyth_foundation::names::variant_names::variant_name_or_empty;
+use melyth_interface_draw::layout_tree::ChoiceOption;
 use melyth_screen_values::screen_layout::other_editor::OtherEditor;
 
 pub const RENAMED_CHOICES: [(&str, &str); 1] = [("CONT_ACCEL", "continuous_acceleration")];
@@ -76,8 +78,8 @@ pub fn rgba_of(colour: [f32; 3]) -> Rgba {
 
 pub fn curves_of_row(rows: &[ChannelRow], index: usize) -> Vec<CurveRef> {
     let Some(row) = rows.get(index) else { return Vec::new() };
-    if let AnimationChannelKind::Curve { curve } = &row.kind {
-        return vec![curve.clone()];
+    if let Some(curve) = row.kind.key_curve() {
+        return vec![curve];
     }
 
     let summary = matches!(row.kind, AnimationChannelKind::Summary);
@@ -85,7 +87,7 @@ pub fn curves_of_row(rows: &[ChannelRow], index: usize) -> Vec<CurveRef> {
     rows[index + 1..]
         .iter()
         .take_while(|following| summary || following.depth > row.depth)
-        .filter_map(|following| following.kind.curve().cloned())
+        .filter_map(|following| following.kind.key_curve())
         .collect()
 }
 

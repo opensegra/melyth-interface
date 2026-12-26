@@ -13499,3 +13499,19 @@ name is a row in the card, as for strip modifiers. No effect can be shown in Edi
 Cards cannot be dragged into another order, and Move to First and Move to Last are not offered yet.
 
 **Proved by** tests in `effect_layouts.rs` and `stack_panels.rs`: written, not yet run.
+
+## D-22474 · The Dope Sheet's Grease Pencil mode is live
+
+**Where:** `crates/interface/src/animation_editors/`
+
+2026-12-26: the mode lists each Grease Pencil data-block with its layer groups and layers, and their keyframes are
+selected, moved, duplicated and deleted like other keys. Layers have a lock and a mute switch, groups only a lock. The
+bar between two keyframes shows that the first drawing is held, and a gap shows that it ends earlier. Layer keyframes
+have no handles or interpolation, so those marks are not drawn for them.
+
+Not shown yet: the colour of a layer, the colour tag of a group's icon, and layers in the main Dope Sheet.
+
+The object type filter's Grease Pencil row is live too, without a change here: the engine says which rows are available.
+Only the Grease Pencil data set of the Spreadsheet still waits for #158.
+
+**Proved by** tests in `animation_channel_row_parity.rs` and `stroke_layer_rows.rs`: written, not yet run.
