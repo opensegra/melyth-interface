@@ -23,7 +23,7 @@ use crate::media_editors::clip_canvas_snapshot::{ClipCanvas, ClipEditorView, DOP
 use crate::media_editors::clip_header_operation::{
     ClipDopesheetDisplayChange, ClipGraphDisplayFlag, ClipHeaderOperation, clip_mode_identifier,
 };
-use crate::media_editors::media_area_settings::MediaAreaFlag;
+use crate::media_editors::media_area_settings::{CLIP_PIVOTS, MediaAreaFlag, PIVOT_PATH};
 use crate::media_editors::media_editor_operators::MediaEditorOperator;
 use crate::media_editors::media_editor_snapshot::{MediaContent, MediaEditor, MediaEditorSnapshot, MediaHeaderShown};
 use crate::media_editors::media_painter::MediaPainter;
@@ -577,6 +577,15 @@ fn clip_operations(snapshot: &MediaEditorSnapshot) -> BarOperations {
         (CLIP_TEMPLATE.to_owned(), open_clip),
         (MASK_TEMPLATE.to_owned(), mask_controls(header)),
         (CLIP_OVERLAYS_PATH.to_owned(), overlays),
+        (
+            PIVOT_PATH.to_owned(),
+            named_choices(
+                "clip_pivot",
+                (&CLIP_PIVOTS, header.clip_pivot),
+                "Pivot Point: pivot center for rotation and scaling",
+                |pivot| MediaEditorOperator::SetClipPivot { pivot },
+            ),
+        ),
         (
             CLIP_VIEW_PATH.to_owned(),
             choices_opener("clip_view", (view.title(), Some(view.icon())), "View: type of the clip editor view", views),

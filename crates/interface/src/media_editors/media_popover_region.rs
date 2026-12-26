@@ -104,7 +104,7 @@ pub fn media_popover_shown(engine: &dyn SnapshotReads, popover: MediaPopover, ar
         .collect();
 
     if let Some(editor) = editor {
-        insert_media_poll_reads(&mut live, &media_poll_facts_of(engine, editor));
+        insert_media_poll_reads(&mut live, &media_poll_facts_of(engine, editor, &settings));
     }
 
     let values: HashMap<String, ShownValue> =

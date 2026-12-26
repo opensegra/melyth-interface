@@ -248,6 +248,18 @@ fn mask_mode_draws_the_recorded_masking_menus_and_no_view_menu() {
 }
 
 #[test]
+fn the_pivot_control_offers_the_four_pivots() {
+    let snapshot = clip_snapshot(ClipCanvas { masking: true, ..ClipCanvas::default() });
+    let offered = choices_of(&snapshot, "media.header_choices.clip_pivot");
+
+    assert_eq!(offered.len(), 4);
+    assert_eq!(
+        offered[1].operation,
+        PressedOperation::MediaEditor(MediaEditorOperator::SetClipPivot { pivot: "CURSOR" })
+    );
+}
+
+#[test]
 fn the_mask_picker_offers_every_mask_beside_the_new_button() {
     let mut snapshot = clip_snapshot(ClipCanvas { masking: true, ..ClipCanvas::default() });
 

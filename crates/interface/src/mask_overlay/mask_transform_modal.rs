@@ -4,6 +4,7 @@ use melyth_actions::mask::mask_action::MaskAction;
 use melyth_interface_draw::point_rect::RegionPoint;
 
 use crate::hit_path::pressed_operation::PressedOperation;
+use crate::mask_overlay::mask_pivot::MaskPivot;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum MaskModalKind {
@@ -32,7 +33,7 @@ pub struct MaskModal {
     pub gesture: u64,
     kind: MaskModalKind,
     start: RegionPoint,
-    pivot: RegionPoint,
+    pivot: MaskPivot,
     applied_move: [f32; 2],
     applied_angle: f32,
     applied_scale: f32,
@@ -43,7 +44,7 @@ fn angle_from(pivot: RegionPoint, point: RegionPoint) -> f32 {
 }
 
 impl MaskModal {
-    pub fn starting(kind: MaskModalKind, gesture: u64, start: RegionPoint, pivot: RegionPoint) -> Self {
+    pub fn starting(kind: MaskModalKind, gesture: u64, start: RegionPoint, pivot: MaskPivot) -> Self {
         Self { gesture, kind, start, pivot, applied_move: [0.0, 0.0], applied_angle: 0.0, applied_scale: 1.0 }
     }
 
@@ -60,7 +61,7 @@ impl MaskModal {
                 (step != [0.0, 0.0]).then(|| self.transform(Some(step), None, None, None))
             }
             MaskModalKind::Rotate => {
-                let total = angle_from(self.pivot, location) - angle_from(self.pivot, self.start);
+                let total = angle_from(self.pivot.place, location) - angle_from(self.pivot.place, self.start);
                 let step = total - self.applied_angle;
 
                 self.applied_angle = total;
@@ -87,9 +88,10 @@ impl MaskModal {
     }
 
     fn ratio_at(&self, location: RegionPoint) -> f32 {
-        let before = (self.start.x - self.pivot.x).hypot(self.start.y - self.pivot.y).max(1.0);
+        let pivot = self.pivot.place;
+        let before = (self.start.x - pivot.x).hypot(self.start.y - pivot.y).max(1.0);
 
-        (location.x - self.pivot.x).hypot(location.y - self.pivot.y) / before
+        (location.x - pivot.x).hypot(location.y - pivot.y) / before
     }
 
     fn transform(
@@ -99,7 +101,15 @@ impl MaskModal {
         scale: Option<[f32; 2]>,
         feather: Option<f32>,
     ) -> MaskAction {
-        MaskAction::Transform { translate, rotate, scale, feather, pivot: None, gesture: Some(self.gesture) }
+        MaskAction::Transform {
+            translate,
+            rotate,
+            scale,
+            feather,
+            pivot: self.pivot.position,
+            individual_origins: self.pivot.individual_origins.then_some(true),
+            gesture: Some(self.gesture),
+        }
     }
 }
 
@@ -114,8 +124,9 @@ mod tests {
     #[test]
     fn scale_feather_sends_the_whole_ratio_and_scale_sends_the_step() {
         let mask_at = |found: RegionPoint| [found.x, found.y];
-        let mut feather = MaskModal::starting(MaskModalKind::Feather, 7, point(10.0, 0.0), point(0.0, 0.0));
-        let mut scale = MaskModal::starting(MaskModalKind::Scale, 8, point(10.0, 0.0), point(0.0, 0.0));
+        let mut feather =
+            MaskModal::starting(MaskModalKind::Feather, 7, point(10.0, 0.0), MaskPivot::at(point(0.0, 0.0)));
+        let mut scale = MaskModal::starting(MaskModalKind::Scale, 8, point(10.0, 0.0), MaskPivot::at(point(0.0, 0.0)));
 
         for modal in [&mut feather, &mut scale] {
             modal.step_to(point(20.0, 0.0), &mask_at);

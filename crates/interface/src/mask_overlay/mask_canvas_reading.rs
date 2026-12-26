@@ -1,4 +1,4 @@
-use melyth_action_values::mask::point_queries::selected_points_median;
+use melyth_action_values::mask::point_queries::{selected_points_median, selected_points_middle};
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 
 use crate::mask_overlay::mask_canvas_shown::MaskCanvasShown;
@@ -24,5 +24,6 @@ pub fn mask_canvas_shown(engine: &dyn SnapshotReads, frame_size: Option<[u32; 2]
         blend_factor: editing.blend_factor,
         overlay,
         selection_median: engine.edited_mask().and_then(selected_points_median).map(|median| median.to_array()),
+        selection_middle: engine.edited_mask().and_then(selected_points_middle).map(|middle| middle.to_array()),
     }
 }

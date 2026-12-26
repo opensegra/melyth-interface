@@ -27,6 +27,7 @@ pub struct MaskCanvasShown {
     pub blend_factor: f32,
     pub overlay: Option<MaskOverlayPicture>,
     pub selection_median: Option<[f32; 2]>,
+    pub selection_middle: Option<[f32; 2]>,
 }
 
 impl Default for MaskCanvasShown {
@@ -40,6 +41,7 @@ impl Default for MaskCanvasShown {
             blend_factor: DEFAULT_BLEND_FACTOR,
             overlay: None,
             selection_median: None,
+            selection_middle: None,
         }
     }
 }

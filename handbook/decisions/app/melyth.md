@@ -14269,3 +14269,13 @@ A menu opened with a key now opens at the pointer instead of the area's corner.
 
 The recording joins the two titles of a row that changes its title. Such a row now shows the title that fits: the preview or scene range, and the three dots only when there are more than ten entries to choose from.
 The backdrop zoom has a row for each way, and the strip Mirror menu lists its four direct mirrors.
+
+## D-23321 · The Movie Clip Editor keeps its own pivot point
+
+**Where:** `crates/interface/src/media_editors/media_area_settings.rs`, `crates/interface/src/mask_overlay/mask_pivot.rs`, `crates/interface/src/screen/pie_menus.rs`
+
+2026-12-26: The pivot of the Movie Clip Editor was shown disabled in the header and the pivot pie, and a mask always turned about its median. Each Movie Clip Editor now keeps its pivot with its other area settings, so two editors can differ.
+The header control, the pie and the 2D Cursor panel read that one setting.
+
+Moving, turning and scaling mask points follows the pivot in both the Movie Clip and Image Editors: the median, the middle of the bounding box, the 2D cursor, or each point about itself.
+The cursor is drawn in Tracking mode too when it is the pivot.
