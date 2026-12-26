@@ -14,6 +14,7 @@ pub const INFO_LOG_CAPACITY: usize = 500;
 pub enum InfoReportKind {
     Operation,
     Property,
+    Debug,
     Info,
     Warning,
     Error,
@@ -22,6 +23,7 @@ pub enum InfoReportKind {
 impl InfoReportKind {
     pub fn of_level(level: ReportLevel) -> InfoReportKind {
         match level {
+            ReportLevel::Debug => InfoReportKind::Debug,
             ReportLevel::Info => InfoReportKind::Info,
             ReportLevel::Warning => InfoReportKind::Warning,
             ReportLevel::Error => InfoReportKind::Error,
@@ -32,6 +34,7 @@ impl InfoReportKind {
         match self {
             InfoReportKind::Operation => "CHECKMARK",
             InfoReportKind::Property => "OPTIONS",
+            InfoReportKind::Debug => "SYSTEM",
             InfoReportKind::Info => "STATUS_INFO_FILLED",
             InfoReportKind::Warning => "STATUS_WARNING_FILLED",
             InfoReportKind::Error => "STATUS_ERROR_FILLED",
@@ -44,6 +47,7 @@ impl InfoReportKind {
         match self {
             InfoReportKind::Operation => "CHECKMARK",
             InfoReportKind::Property => "OPTIONS",
+            InfoReportKind::Debug => "SYSTEM",
             InfoReportKind::Info => "INFO",
             InfoReportKind::Warning => "ERROR",
             InfoReportKind::Error => "CANCEL",
@@ -138,7 +142,7 @@ impl InfoLog {
         let report = InfoReport { id: self.next_id, kind, text: text.to_owned() };
 
         self.reports.push(report.clone());
-        if !matches!(kind, InfoReportKind::Operation | InfoReportKind::Property) {
+        if !matches!(kind, InfoReportKind::Operation | InfoReportKind::Property | InfoReportKind::Debug) {
             self.banner = Some(report);
         }
 

@@ -14,7 +14,9 @@ use crate::media_editors::melyth_media_editors_poll_reads::{
     ClipPollFacts, MediaPollFacts, SequencerPollFacts, display_mode_identifier, preview_channels_identifier,
 };
 use crate::media_editors::melyth_media_editors_preview_content::{preview_content_of, sequencer_view_shown};
-use crate::media_editors::melyth_media_editors_sequencer_content::{drawn_channels, drawn_strips, strip_named_by_id};
+use crate::media_editors::melyth_media_editors_sequencer_content::{
+    drawn_channels, drawn_strips, selected_handle_limits, strip_named_by_id,
+};
 use crate::media_editors::melyth_media_editors_sidebar::{
     clip_sidebar_tabs, clip_toolbar_tabs, sequencer_sidebar_tabs, shows_the_editors_clip, shows_the_sequencer_picture,
 };
@@ -28,6 +30,7 @@ use melyth_action_values::sequencer::strip::view::PreviewDisplayMode;
 use melyth_action_values::sequencer::strip::view::ProxyRenderSize;
 use melyth_action_values::sequencer::strip::view::SequencerViewType;
 use melyth_action_values::video_editing::clip_editor_kinds::{ClipEditorMode, ClipEditorViewType};
+use melyth_action_values::video_editing::strip_side::StripSide;
 use melyth_actions::actions_animation::AnimationAction;
 use melyth_actions::actions_sequencer::sequencer_action::SequencerAction;
 use melyth_actions::actions_sequencer::sequencer_select_action::SequencerSelectAction;
@@ -286,6 +289,7 @@ pub fn media_editor_snapshot(
     let (content, notice) = content_of(engine, editor, &settings);
     let header = header_shown_of(engine, editor, &settings);
     let timeline_overlays = settings.timeline_overlays(header.shows_overlays);
+    let handle_limits = selected_handle_limits(engine);
     let cache_marks = CacheMarks::of(engine.sequencer_cached_frames(), &settings, header.shows_overlays);
 
     Some(MediaEditorSnapshot {
@@ -299,6 +303,7 @@ pub fn media_editor_snapshot(
         content,
         timeline_overlays,
         cache_marks,
+        handle_limits,
     })
 }
 
@@ -320,6 +325,17 @@ fn clicked_strip(strip: Option<String>, retiming_key_frame: Option<i32>, extend:
     }
 }
 
+fn clicked_handle(strip: String, side: StripSide, with_neighbour: bool, extend: bool) -> SequencerSelectAction {
+    let mut clicked = clicked_strip(Some(strip), None, extend);
+
+    if let SequencerSelectAction::Select { handle, with_neighbour: takes_neighbour, .. } = &mut clicked {
+        *handle = Some(side);
+        *takes_neighbour = Some(with_neighbour);
+    }
+
+    clicked
+}
+
 pub fn sequencer_action_of(engine: &dyn SnapshotReads, operator: MediaEditorOperator) -> Option<Action> {
     let select = |action: SequencerSelectAction| Some(Action::SequencerSelect(action));
     let edit = |action: SequencerAction| Some(Action::Sequencer(action));
@@ -329,6 +345,11 @@ pub fn sequencer_action_of(engine: &dyn SnapshotReads, operator: MediaEditorOper
             let named = strip_named_by_id(engine.sequence_editor()?, &strip)?;
 
             select(clicked_strip(Some(named), None, extend))
+        }
+        MediaEditorOperator::SelectHandle { strip, side, with_neighbour, extend } => {
+            let named = strip_named_by_id(engine.sequence_editor()?, &strip)?;
+
+            select(clicked_handle(named, side, with_neighbour, extend))
         }
         MediaEditorOperator::DeselectAllStrips => select(clicked_strip(None, None, false)),
         MediaEditorOperator::SelectRetimingKey { strip, frame, extend } => {
@@ -432,7 +453,9 @@ pub fn sequencer_action_of(engine: &dyn SnapshotReads, operator: MediaEditorOper
         }
         MediaEditorOperator::EditMask { mask } => Some(Action::Mask(MaskAction::SetActiveMask { mask: Some(mask) })),
         MediaEditorOperator::NewMask => Some(Action::Mask(MaskAction::New { name: None })),
-        MediaEditorOperator::OpenMenu { .. } | MediaEditorOperator::SetAreaFlag { .. } => None,
+        MediaEditorOperator::OpenMenu { .. }
+        | MediaEditorOperator::SetAreaFlag { .. }
+        | MediaEditorOperator::PreviewHandles { .. } => None,
     }
 }
 

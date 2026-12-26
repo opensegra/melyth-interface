@@ -211,6 +211,9 @@ impl MenuSettingSite<'_> {
             ("show_locked_time", MediaEditorKind::Sequencer) => {
                 Some(self.media_flag_row(field, MediaAreaFlag::LockedTime))
             }
+            ("show_transform_preview", MediaEditorKind::Sequencer) => {
+                Some(self.media_flag_row(field, MediaAreaFlag::TransformPreview))
+            }
             ("show_metadata", MediaEditorKind::Clip) => Some(self.media_flag_row(field, MediaAreaFlag::ClipMetadata)),
             ("use_clamp_view", MediaEditorKind::Sequencer) => {
                 Some(self.media_flag_row(field, MediaAreaFlag::ClampedView))

@@ -195,6 +195,17 @@ pub fn info_operator_colour() -> Rgba {
 
     HELD.drawn()
 }
+pub fn info_debug_colour() -> Rgba {
+    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Info, "info_debug", rgba_from_hex(0x6b32_93ff));
+
+    HELD.drawn()
+}
+pub fn info_debug_text_colour() -> Rgba {
+    static HELD: SpaceThemeColour =
+        SpaceThemeColour::new(SpaceKind::Info, "info_debug_text", rgba_from_hex(0xffff_ffff));
+
+    HELD.drawn()
+}
 pub fn info_property_colour() -> Rgba {
     static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Info, "info_property", rgba_from_hex(0x2366_66ff));
 

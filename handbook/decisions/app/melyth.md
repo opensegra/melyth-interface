@@ -14197,3 +14197,21 @@ The viewport's Statistics row read and wrote a path that the header did not supp
 **Proved by** `every_import_format_has_a_name_and_an_unknown_one_says_so`, `an_importer_shows_its_format_and_the_file_it_reads`,
 `the_importer_menu_offers_every_format`, `every_rotation_mode_is_named_as_its_choice`,
 `a_mirrored_matrix_has_a_negative_scale_on_every_axis`, `the_numbers_follow_the_rotation_mode`, `a_shear_is_named`: written, not yet run.
+
+## D-23317 · A strip's ends can be dragged, and the preview shows the frame at the dragged end
+
+**Where:** `crates/interface/src/media_editors/strip_handles.rs`, `crates/interface/src/media_editors/media_editor_region/strip_press.rs`
+
+2026-12-26: a press within 15 points of a strip's end, or just outside it, selects that handle. Between two strips that touch it selects both.
+Dragging moves only the selected ends, within the engine's limits, and the strip keeps its channel. A selected handle is drawn in the
+outline's color, and the frame numbers of the ends show at the bottom of the strip. A locked strip, an effect with inputs and a strip
+narrower than 25 points offer no handles. The pointer over a handle has the horizontal resize shape; there are no separate shapes for left and right.
+
+View ▸ Preview During Transform belongs to the area whose strips are dragged and is on at first. While it is on, the preview shows the
+frame at the dragged end. While it is off, the preview keeps showing the current frame as it was until the release; the reference also
+draws the moved strips at the current frame there.
+
+The Info editor lists debug reports with their own icon and theme colors, and they never show as a banner.
+
+**Proved by** `a_press_near_an_end_finds_that_handle_even_just_outside_the_strip`, `a_press_between_two_touching_strips_takes_both_handles`,
+`a_locked_or_a_very_short_strip_offers_no_handle`, `dragging_an_end_of_a_strip_selects_its_handle_and_moves_only_that_end`: written, not yet run.

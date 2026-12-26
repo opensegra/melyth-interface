@@ -5,6 +5,7 @@ use crate::layout::widget_identity::widget_id_of;
 use crate::media_editors::media_widget_press::MediaWidgetPress;
 use crate::panels::row_look::RowLook;
 use crate::timeline::frame_view::{FrameView, visible_multiples};
+use melyth_action_values::video_editing::strip_side::StripSide;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_theme::space_colours::SpaceKind;
 use melyth_interface_draw::draw_list::{RoundBox, RoundedCorners};
@@ -31,6 +32,7 @@ use crate::media_editors::media_geometry::{
 };
 use crate::media_editors::media_painter::MediaPainter;
 use crate::media_editors::retiming_keys::{StripPlace, paint_retiming};
+use crate::media_editors::strip_handles::{HandlesShown, paint_handles};
 use crate::media_editors::time_strip::{SMALLEST_GRID_GAP_POINTS, TimeStrip, paint_playhead, paint_ruler};
 use crate::region::frame_clock::FrameClock;
 use crate::window_bars::bar_cells::BarCell;
@@ -52,6 +54,7 @@ const SOURCE_CACHE_HEIGHT_POINTS: f32 = 4.0;
 pub struct StripOffset {
     pub pressed_strip: String,
     pub only_pressed: bool,
+    pub handle: Option<StripSide>,
     pub frames: i64,
     pub channels: i64,
 }
@@ -61,6 +64,32 @@ impl StripOffset {
         let pressed = strip.id == self.pressed_strip;
 
         !is_locked(strip, channels) && (pressed || (!self.only_pressed && strip.selected))
+    }
+
+    pub fn is_moving(&self) -> bool {
+        self.frames != 0 || self.channels != 0
+    }
+
+    fn moved_handles(&self, strip: &SequencerStrip) -> (bool, bool) {
+        if self.only_pressed {
+            return (false, false);
+        }
+
+        let pressed = self.handle.filter(|_| strip.id == self.pressed_strip);
+
+        (
+            strip.left_handle_selected || pressed == Some(StripSide::Left),
+            strip.right_handle_selected || pressed == Some(StripSide::Right),
+        )
+    }
+
+    fn moved_frames(&self, strip: &SequencerStrip) -> (f32, f32) {
+        let frames = self.frames as f32;
+
+        match self.moved_handles(strip) {
+            (false, false) => (frames, frames),
+            (left, right) => (if left { frames } else { 0.0 }, if right { frames } else { 0.0 }),
+        }
     }
 }
 
@@ -96,17 +125,28 @@ pub fn is_locked(strip: &SequencerStrip, channels: &[SequencerChannel]) -> bool 
     strip.locked || channel_in(channels, strip.channel).is_some_and(|channel| channel.locked)
 }
 
+fn offset_of<'shown>(strip: &SequencerStrip, view: &SequencerView<'shown>) -> Option<&'shown StripOffset> {
+    view.offset.filter(|offset| offset.moves(strip, view.channels))
+}
+
+fn moved_content_frames(strip: &SequencerStrip, view: &SequencerView<'_>) -> f32 {
+    offset_of(strip, view)
+        .filter(|offset| offset.moved_handles(strip) == (false, false))
+        .map_or(0.0, |offset| offset.frames as f32)
+}
+
 fn shown_channel(strip: &SequencerStrip, view: &SequencerView<'_>) -> u32 {
-    let moved = view.offset.filter(|offset| offset.moves(strip, view.channels)).map_or(0, |offset| offset.channels);
+    let moved = offset_of(strip, view)
+        .filter(|offset| offset.moved_handles(strip) == (false, false))
+        .map_or(0, |offset| offset.channels);
 
     (i64::from(strip.channel) + moved).clamp(1, i64::from(LARGEST_CHANNEL)) as u32
 }
 
 fn shown_frames(strip: &SequencerStrip, view: &SequencerView<'_>) -> (f32, f32) {
-    let moved =
-        view.offset.filter(|offset| offset.moves(strip, view.channels)).map_or(0.0, |offset| offset.frames as f32);
+    let (start, end) = offset_of(strip, view).map_or((0.0, 0.0), |offset| offset.moved_frames(strip));
 
-    (strip.frame_start + moved, strip.frame_end + moved)
+    (strip.frame_start + start, strip.frame_end + end)
 }
 
 pub fn strip_rect_of(geometry: &MediaGeometry, view: &SequencerView<'_>, strip: &SequencerStrip) -> PointRect {
@@ -379,6 +419,22 @@ fn paint_strip(
     }
 }
 
+fn handles_shown(strip: &SequencerStrip, view: &SequencerView<'_>) -> HandlesShown {
+    let offset = offset_of(strip, view);
+    let (left, right) =
+        offset.map_or((strip.left_handle_selected, strip.right_handle_selected), |offset| offset.moved_handles(strip));
+
+    HandlesShown {
+        left,
+        right,
+        strip_selected: strip.selected || offset.is_some(),
+        takes_handles: strip.takes_handles && !is_locked(strip, view.channels),
+        moving: offset.is_some_and(StripOffset::is_moving),
+        frames: shown_frames(strip, view),
+        outline: strip_outline_of(strip, strip.selected || offset.is_some(), offset.is_some()),
+    }
+}
+
 fn paint_strips(painter: &mut MediaPainter<'_>, geometry: &MediaGeometry, view: &SequencerView<'_>) {
     let rows = geometry.rows;
 
@@ -388,10 +444,11 @@ fn paint_strips(painter: &mut MediaPainter<'_>, geometry: &MediaGeometry, view: 
             continue;
         }
 
-        let pressed = view.offset.is_some_and(|offset| offset.moves(strip, view.channels));
+        let pressed = offset_of(strip, view).is_some();
         let settings = (is_muted(strip, view.channels), is_locked(strip, view.channels));
 
         paint_strip(painter, rect, strip, pressed, settings, view.overlays);
+        paint_handles(painter, rect, &handles_shown(strip, view));
 
         let press = MediaWidgetPress::Strip { strip: strip.id.clone() };
         let control_id = press.control_id();
@@ -410,6 +467,7 @@ fn paint_strips(painter: &mut MediaPainter<'_>, geometry: &MediaGeometry, view: 
         if view.overlays.retiming {
             let place = StripPlace {
                 rect,
+                first_frame: shown_frames(strip, view).0 - moved_content_frames(strip, view),
                 points_per_frame: view.frames.points_per_frame(),
                 moved_key_frames: view.moved_key_frames,
             };
@@ -450,7 +508,7 @@ fn paint_cache_marks(painter: &mut MediaPainter<'_>, geometry: &MediaGeometry, v
     for strip in view.strips.iter().filter(|strip| strip.kind != ShownStripKind::Sound) {
         let rect = strip_rect_of(geometry, view, strip);
         let top = rect.max_y() - 1.5 * SOURCE_CACHE_HEIGHT_POINTS;
-        let moved_frames = shown_frames(strip, view).0 - strip.frame_start;
+        let moved_frames = moved_content_frames(strip, view);
 
         painter.push_flat_box(PointRect::new(rect.x, top, rect.width, SOURCE_CACHE_HEIGHT_POINTS), SOURCE_CACHE_BACK);
 

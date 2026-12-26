@@ -20,9 +20,10 @@ use crate::text_editors::editor_scroll_bar::{ScrollerBar, scroll_bar_width_point
 use crate::text_editors::header_press::HeaderPress;
 use crate::text_editors::info_snapshot::{InfoRow, InfoRowKind, InfoSnapshot};
 use crate::text_editors::text_editors_colours::{
-    info_back, info_empty_text, info_error_colour, info_error_text_colour, info_info_colour, info_info_text_colour,
-    info_operator_colour, info_operator_text_colour, info_property_colour, info_property_text_colour,
-    info_selected_colour, info_selected_text_colour, info_text, info_warning_colour, info_warning_text_colour, shaded,
+    info_back, info_debug_colour, info_debug_text_colour, info_empty_text, info_error_colour, info_error_text_colour,
+    info_info_colour, info_info_text_colour, info_operator_colour, info_operator_text_colour, info_property_colour,
+    info_property_text_colour, info_selected_colour, info_selected_text_colour, info_text, info_warning_colour,
+    info_warning_text_colour, shaded,
 };
 use crate::text_editors::text_editors_operators::{INFO_CONTEXT_MENU, InfoOperator, InfoSelectAll};
 use crate::text_editors::text_part_tree::adopt_text_sections;
@@ -60,6 +61,7 @@ fn icon_back_of(kind: InfoRowKind) -> Rgba {
     match kind {
         InfoRowKind::Operation => info_operator_colour(),
         InfoRowKind::Property => info_property_colour(),
+        InfoRowKind::Debug => info_debug_colour(),
         InfoRowKind::Info => info_info_colour(),
         InfoRowKind::Warning => info_warning_colour(),
         InfoRowKind::Error => info_error_colour(),
@@ -70,6 +72,7 @@ fn icon_text_of(kind: InfoRowKind) -> Rgba {
     match kind {
         InfoRowKind::Operation => info_operator_text_colour(),
         InfoRowKind::Property => info_property_text_colour(),
+        InfoRowKind::Debug => info_debug_text_colour(),
         InfoRowKind::Info => info_info_text_colour(),
         InfoRowKind::Warning => info_warning_text_colour(),
         InfoRowKind::Error => info_error_text_colour(),

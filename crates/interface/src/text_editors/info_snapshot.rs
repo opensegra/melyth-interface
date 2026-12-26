@@ -3,6 +3,7 @@ pub enum InfoRowKind {
     #[default]
     Operation,
     Property,
+    Debug,
     Info,
     Warning,
     Error,
@@ -13,6 +14,7 @@ impl InfoRowKind {
         match self {
             InfoRowKind::Operation => "CHECKMARK",
             InfoRowKind::Property => "OPTIONS",
+            InfoRowKind::Debug => "SYSTEM",
             InfoRowKind::Info => "INFO",
             InfoRowKind::Warning => "ERROR",
             InfoRowKind::Error => "CANCEL",

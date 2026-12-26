@@ -56,6 +56,7 @@ fn sequencer_header() -> MediaEditorSnapshot {
         toolbar_tabs: Vec::new(),
         notice: None,
         content: MediaContent::default(),
+        ..MediaEditorSnapshot::default()
     }
 }
 

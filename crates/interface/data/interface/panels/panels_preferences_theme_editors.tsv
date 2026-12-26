@@ -210,8 +210,8 @@ node	body	4			property	property.info_selected_text	Theme.info.info_selected_text
 node	body	4			property	property.info_error_text	Theme.info.info_error_text	Error Icon Foreground	color		
 node	body	4			property	property.info_warning_text	Theme.info.info_warning_text	Warning Icon Foreground	color		
 node	body	4			property	property.info_info_text	Theme.info.info_info_text	Info Icon Foreground	color		
-node	body	4			property	property.info_debug	Theme.info.info_debug	Debug Icon Background	color		#3248
-node	body	4			property	property.info_debug_text	Theme.info.info_debug_text	Debug Icon Foreground	color		#3248
+node	body	4			property	property.info_debug	Theme.info.info_debug	Debug Icon Background	color		
+node	body	4			property	property.info_debug_text	Theme.info.info_debug_text	Debug Icon Foreground	color		
 node	body	4			property	property.info_property	Theme.info.info_property	Property Icon Background	color		
 node	body	4			property	property.info_property_text	Theme.info.info_property_text	Property Icon Foreground	color		
 node	body	4			property	property.info_operator	Theme.info.info_operator	Operator Icon Background	color		

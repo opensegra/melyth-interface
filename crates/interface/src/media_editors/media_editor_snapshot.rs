@@ -8,6 +8,7 @@ use crate::media_editors::clip_canvas_snapshot::{ClipCanvas, ClipEditorView};
 use crate::media_editors::media_area_settings::TimelineOverlays;
 use crate::media_editors::retiming_keys::StripRetiming;
 use crate::media_editors::sequencer_preview_snapshot::{SequencerPreview, SequencerViewShown};
+use melyth_action_values::sequencer::strip::strip_drag::HandleLimits;
 use melyth_foundation::data_block_store::Store;
 use melyth_foundation::data_block_store::StoredBlock;
 
@@ -116,6 +117,9 @@ pub struct SequencerStrip {
     pub frame_start: f32,
     pub frame_end: f32,
     pub selected: bool,
+    pub takes_handles: bool,
+    pub left_handle_selected: bool,
+    pub right_handle_selected: bool,
     pub active: bool,
     pub muted: bool,
     pub locked: bool,
@@ -216,6 +220,7 @@ pub struct MediaEditorSnapshot {
     pub content: MediaContent,
     pub timeline_overlays: TimelineOverlays,
     pub cache_marks: CacheMarks,
+    pub handle_limits: Option<HandleLimits>,
 }
 
 impl MediaEditorSnapshot {
