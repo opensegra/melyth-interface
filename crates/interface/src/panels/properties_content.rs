@@ -8,6 +8,7 @@ use crate::panels::keymap_rows::KeymapContent;
 use crate::panels::palette_rows::PaletteContent;
 use crate::panels::panel_row::PanelLayout;
 use crate::panels::panel_state_context::PanelStateContext;
+use crate::panels::studio_light_rows::InstalledLight;
 use melyth_action_values::document::preferences::mapping_edits::{ColorRampOwner, CurveMappingOwner};
 use melyth_action_values::document::preferences::profile_edits::ProfileOwner;
 use melyth_foundation::data_block_store::Store;
@@ -199,6 +200,7 @@ pub struct PropertiesContent {
     pub picture_metadata: Vec<(String, String)>,
     pub palette: Option<PaletteContent>,
     pub keymap: Option<KeymapContent>,
+    pub studio_lights: Vec<InstalledLight>,
     pub exporter_panels: Vec<PanelLayout>,
     pub stroke_layers: Option<StrokeLayerLists>,
 }

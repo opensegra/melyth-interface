@@ -17,6 +17,7 @@ use crate::layout::header_strip::{HeaderStrip, apply_widget_states};
 use crate::layout::laid_out_region::LaidOutRegion;
 use crate::layout::region_frame::{PlacedRegion, RegionFrames, RegionType};
 use crate::panels::properties_content::PropertiesContent;
+use crate::panels::studio_light_rows::InstalledLight;
 use crate::preferences_editor::keymap_listing::KeymapListing;
 use crate::preferences_editor::preferences_header::preferences_header_rows;
 use crate::preferences_editor::preferences_section::{
@@ -76,6 +77,7 @@ pub struct PreferencesArea {
     values_revision: u64,
     theme_revision: u64,
     keymap: KeymapListing,
+    installed_lights: Vec<InstalledLight>,
     placed: Vec<PlacedRegion>,
     rects: PreferencesRegionRects,
     pointer_region: Option<RegionType>,
@@ -150,6 +152,7 @@ impl PreferencesArea {
             values_revision: 0,
             theme_revision: 0,
             keymap: KeymapListing::default(),
+            installed_lights: Vec::new(),
             placed: Vec::new(),
             rects: PreferencesRegionRects::default(),
             pointer_region: None,
@@ -203,11 +206,29 @@ impl PreferencesArea {
         }
     }
 
+    pub fn shown_installed_lights(&self) -> &[InstalledLight] {
+        if self.section == PreferencesSection::Lights { &self.installed_lights } else { &[] }
+    }
+
+    pub fn adopt_installed_lights(&mut self, installed: Vec<InstalledLight>) -> bool {
+        if self.installed_lights == installed {
+            return false;
+        }
+
+        self.installed_lights = installed;
+        if self.section == PreferencesSection::Lights {
+            self.refresh_values();
+        }
+
+        true
+    }
+
     fn shown_page_content(&mut self) -> PropertiesContent {
         let mut content = preferences_content();
         let shows_developer_extras = preference_value(DEVELOPER_EXTRAS_PATH, &self.values) == ShownValue::Flag(true);
 
         content.states = content.states.with_developer_extras(shows_developer_extras);
+        content.studio_lights = self.shown_installed_lights().to_vec();
 
         if self.section == PreferencesSection::Keymap {
             if !self.keymap.is_current() {

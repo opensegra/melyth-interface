@@ -11,13 +11,12 @@ use crate::panels::list_site::ListSite;
 use crate::panels::panel_definition::PanelDefinition;
 use crate::panels::panel_row::PanelRow;
 use crate::panels::preset_lists::preset_list_of;
-use crate::panels::property_definitions::property_definition;
+use crate::panels::property_definitions::{block_definition_key, property_definition};
 use crate::panels::render_state_conditions::{RenderStateConditions, StateDomain};
 use crate::panels::row_availability::arriving_tooltip;
 use crate::panels::row_look::RowLook;
 use crate::panels::shown_condition::Condition;
 use crate::panels::template_widgets::header_preset_nodes;
-use crate::panels::theme_definition_keys::theme_definition_key;
 
 #[cfg(test)]
 #[path = "panel_tables_tests.rs"]
@@ -60,6 +59,7 @@ const PANEL_FAMILIES: [(&str, &[&str]); 28] = [
         &[
             include_str!("../../data/interface/panels/panels_preferences.tsv"),
             include_str!("../../data/interface/panels/panels_preferences_themes.tsv"),
+            include_str!("../../data/interface/panels/panels_preferences_lights.tsv"),
         ],
     ),
     ("render", &[include_str!("../../data/interface/panels/panels_render.tsv")]),
@@ -749,7 +749,7 @@ fn property_node(columns: &[&str]) -> PanelRow {
     let definition = property_definition(columns[1]);
 
     let path = match definition {
-        Some(_) if theme_definition_key(columns[1]).is_some() => unescaped_field(columns[1]),
+        Some(_) if block_definition_key(columns[1]).is_some() => unescaped_field(columns[1]),
         Some(found) => found.path.clone(),
         None if reads_through_a_pointer(columns[1]) => unescaped_field(columns[1]),
         None => unescaped_field(key.strip_prefix("property.").unwrap_or(key)),

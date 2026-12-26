@@ -3,8 +3,8 @@ use crate::interface_session::batch_rename::BatchRenameDialog;
 use crate::interface_session::clear_recent::ClearRecentDialog;
 use crate::interface_session::custom_property_edit::CustomPropertyDialog;
 use crate::interface_session::extension_repositories::RepositoryDialog;
-use crate::interface_session::keymap_page::KeymapPresetDialog;
 use crate::interface_session::menu_search::MenuSearchDialog;
+use crate::interface_session::name_dialog::NameDialog;
 use crate::interface_session::preset_popover::PresetPopover;
 use crate::interface_session::property_drivers::DriverPopover;
 use crate::interface_session::save_prompt::SavePrompt;
@@ -23,7 +23,7 @@ pub(super) struct SessionDialogs {
     pub(super) driver_popover: Option<DriverPopover>,
     pub(super) custom_property: Option<CustomPropertyDialog>,
     pub(super) preset_popover: Option<PresetPopover>,
-    pub(super) keymap_preset: Option<KeymapPresetDialog>,
+    pub(super) name_dialog: Option<NameDialog>,
     pub(super) menu_search: MenuSearchDialog,
     pub(super) value_drag: Option<ValueDrag>,
     pub(super) stroke_eyedropper: Option<OpenStrokeEyedropper>,
@@ -40,7 +40,7 @@ impl InterfaceSession {
             || self.answered_driver_popover(reply)
             || self.answered_custom_property_edit(reply)
             || self.answered_preset_popover(reply)
-            || self.answered_keymap_preset(reply)
+            || self.answered_name_dialog(reply)
             || self.answered_menu_search(reply)
     }
 }

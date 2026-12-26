@@ -1,8 +1,8 @@
 use super::*;
 use std::path::Path;
 
+use crate::interface_session::name_dialog::NamedThing;
 use crate::interface_session::preferences_file::SHORTCUTS_PATH;
-use crate::interface_session::shortcut_capture::centred_popup_spec;
 use melyth_actions::interface::PresetAction;
 use melyth_actions::keymap::keymap_binding::{BlenderKeymap, KeymapBinding, KeymapPreferences};
 use melyth_actions::keymap_requests::held_keymap::HeldKeymap;
@@ -13,23 +13,15 @@ use melyth_actions::operator_ids::Action;
 use melyth_actions::operator_names::shell_operator_confirmations::ShellOperatorConfirmation;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface::panels::keymap_rows::{KEYMAP_ACTIVE_PREFIX, KEYMAP_PREFERENCE_PREFIX, KEYMAP_PRESET_PATH};
-use melyth_interface::popup::keymap_preset_form::{KeymapPresetAnswer, keymap_preset_form, typed_preset_name};
-use melyth_interface::popup::popup_reply::StackReply;
 use melyth_interface::popup::text_bubble_region::TextBubbleSpec;
 use melyth_interface::screen::screen_command_outcome::PreferenceSet;
 use melyth_interface::view_state::media_file_operation::MediaFileOperation;
 use melyth_json_edge::json_files::{read_json_file, write_json_file};
 
-const NEW_PRESET_NAME: &str = "New Preset";
 const REMOVE_PROMPT: &str = "Remove Keymap Configuration";
 const REMOVE_ACTION: &str = "Delete";
 const EVERY_KEYMAP: &str = "all";
 const KEYMAP_EXTENSION: &str = "json";
-
-pub(super) struct KeymapPresetDialog {
-    popup: PopupId,
-    name: String,
-}
 
 pub(super) fn keymap_preset_confirmation(operator: OperatorId) -> Option<ShellOperatorConfirmation> {
     if operator != OperatorId::WM_KEYCONFIG_PRESET_REMOVE {
@@ -107,7 +99,7 @@ impl InterfaceSession {
         true
     }
 
-    fn reported_keymap(&mut self, icon: &str, sentence: String) -> bool {
+    pub(super) fn reported_sentence(&mut self, icon: &str, sentence: String) -> bool {
         self.opened_centred_report(TextBubbleSpec {
             lines: vec![sentence],
             icon: Some(icon.to_owned()),
@@ -119,7 +111,7 @@ impl InterfaceSession {
 
     fn changed_presets(&mut self, change: PresetAction) -> bool {
         if let Err(refusal) = self.melyth.engine.apply_action(Action::Preset(change)) {
-            return self.reported_keymap("ERROR", refusal.to_string());
+            return self.reported_sentence("ERROR", refusal.to_string());
         }
 
         self.melyth.note_unpublished_change();
@@ -146,40 +138,8 @@ impl InterfaceSession {
         true
     }
 
-    fn opened_keymap_preset_dialog(&mut self) -> bool {
-        self.closed_popups();
-
-        let bounds = self.entry.screen.bounds();
-        let content = PopupContent::Form(keymap_preset_form(NEW_PRESET_NAME));
-        let spec = centred_popup_spec(bounds.width, bounds.height, content);
-        let Ok((popup, _)) = self.popups.open(spec, &mut self.atlas) else { return false };
-
-        self.dialogs.keymap_preset = Some(KeymapPresetDialog { popup, name: NEW_PRESET_NAME.to_owned() });
-
-        true
-    }
-
-    pub(super) fn answered_keymap_preset(&mut self, reply: &StackReply) -> bool {
-        let Some(mut dialog) = self.dialogs.keymap_preset.take() else { return false };
-        let mut answer = None;
-
-        for choice in reply.choices.iter().filter(|choice| choice.popup == dialog.popup) {
-            dialog.name = typed_preset_name(&choice.control_id, &choice.picked).unwrap_or(dialog.name);
-            answer = answer.or(KeymapPresetAnswer::of_control(&choice.control_id));
-        }
-
-        if answer.is_none() && !reply.closed.contains(&dialog.popup) {
-            self.dialogs.keymap_preset = Some(dialog);
-
-            return false;
-        }
-
-        self.repaint_every_region();
-        if answer == Some(KeymapPresetAnswer::Add) {
-            self.changed_presets(PresetAction::AddKeyconfigPreset { name: dialog.name });
-        }
-
-        true
+    pub(super) fn added_keymap_preset(&mut self, name: String) -> bool {
+        self.changed_presets(PresetAction::AddKeyconfigPreset { name })
     }
 
     pub(super) fn ran_keymap_operator(&mut self, operation: &PressedOperation) -> Option<bool> {
@@ -187,10 +147,10 @@ impl InterfaceSession {
         let named = choice.text();
 
         match *operator {
-            OperatorId::WM_KEYCONFIG_PRESET_ADD if named.is_empty() => Some(self.opened_keymap_preset_dialog()),
-            OperatorId::WM_KEYCONFIG_PRESET_ADD => {
-                Some(self.changed_presets(PresetAction::AddKeyconfigPreset { name: named }))
+            OperatorId::WM_KEYCONFIG_PRESET_ADD if named.is_empty() => {
+                Some(self.opened_name_dialog(NamedThing::KeymapPreset))
             }
+            OperatorId::WM_KEYCONFIG_PRESET_ADD => Some(self.added_keymap_preset(named)),
             OperatorId::WM_KEYCONFIG_PRESET_REMOVE => {
                 let name = if named.is_empty() { HeldKeymap::active_preset() } else { named };
 
@@ -212,7 +172,7 @@ impl InterfaceSession {
             OperatorId::PREFERENCES_KEYCONFIG_TEST => {
                 let sentence = HeldKeymap::read(|keymap| conflict_sentence(&keymap_conflicts(keymap)));
 
-                Some(self.reported_keymap("INFO", sentence))
+                Some(self.reported_sentence("INFO", sentence))
             }
             _ => None,
         }
@@ -230,14 +190,14 @@ impl InterfaceSession {
         let read = match read_json_file::<KeymapFile>(Path::new(path)) {
             Ok(read) => read,
             Err(error) => {
-                self.reported_keymap("ERROR", format!("The keymap was not read: {error}"));
+                self.reported_sentence("ERROR", format!("The keymap was not read: {error}"));
 
                 return;
             }
         };
 
         if let Err(refusal) = HeldKeymap::import_preset(&preset_name_of(path), &read) {
-            self.reported_keymap("ERROR", refusal.to_string());
+            self.reported_sentence("ERROR", refusal.to_string());
 
             return;
         }
@@ -250,7 +210,7 @@ impl InterfaceSession {
         let written = Path::new(path).with_extension(KEYMAP_EXTENSION);
 
         if let Err(error) = write_json_file(&written, &HeldKeymap::exported_file()) {
-            self.reported_keymap("ERROR", format!("The keymap was not written: {error}"));
+            self.reported_sentence("ERROR", format!("The keymap was not written: {error}"));
         }
     }
 }

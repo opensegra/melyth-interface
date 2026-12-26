@@ -1,0 +1,49 @@
+panel	preferences.lights	USERPREF_PT_studiolight_lights	Studio Lights		0	0		
+node	header	0			separator
+node	header	0			operator	preferences.studiolight_install.studio	Install...	IMPORT	
+node	body	0			operator	template.studio_lights	Studio Lights		
+panel	preferences.lights	USERPREF_PT_studiolight_light_editor	Editor	USERPREF_PT_studiolight_lights	1	0		
+node	body	0			row	0
+node	body	1			property	property.use_studio_light_edit	PreferencesSystem.use_studio_light_edit	Edit Studio Light	toggle		
+node	body	1			operator	preferences.studiolight_new	Save as Studio light	FILE_TICK	
+node	body	0			separator
+node	body	0	when		active	PreferencesSystem.use_studio_light_edit
+node	body	1			row	0
+node	body	2	when		active	Preferences.system.solid_lights[0].use
+node	body	3			boxed
+node	body	4			property	property.use	Preferences.system.solid_lights[0].use	Use Light	toggle		
+node	body	4			property	property.diffuse_color	Preferences.system.solid_lights[0].diffuse_color	Diffuse	color		
+node	body	4			property	property.specular_color	Preferences.system.solid_lights[0].specular_color	Specular	color		
+node	body	4			property	property.smooth	Preferences.system.solid_lights[0].smooth	Smooth	number		
+node	body	4			property	property.direction	Preferences.system.solid_lights[0].direction	Direction	number		
+node	body	2	when		active	Preferences.system.solid_lights[1].use
+node	body	3			boxed
+node	body	4			property	property.use	Preferences.system.solid_lights[1].use	Use Light	toggle		
+node	body	4			property	property.diffuse_color	Preferences.system.solid_lights[1].diffuse_color	Diffuse	color		
+node	body	4			property	property.specular_color	Preferences.system.solid_lights[1].specular_color	Specular	color		
+node	body	4			property	property.smooth	Preferences.system.solid_lights[1].smooth	Smooth	number		
+node	body	4			property	property.direction	Preferences.system.solid_lights[1].direction	Direction	number		
+node	body	1			row	0
+node	body	2	when		active	Preferences.system.solid_lights[2].use
+node	body	3			boxed
+node	body	4			property	property.use	Preferences.system.solid_lights[2].use	Use Light	toggle		
+node	body	4			property	property.diffuse_color	Preferences.system.solid_lights[2].diffuse_color	Diffuse	color		
+node	body	4			property	property.specular_color	Preferences.system.solid_lights[2].specular_color	Specular	color		
+node	body	4			property	property.smooth	Preferences.system.solid_lights[2].smooth	Smooth	number		
+node	body	4			property	property.direction	Preferences.system.solid_lights[2].direction	Direction	number		
+node	body	2	when		active	Preferences.system.solid_lights[3].use
+node	body	3			boxed
+node	body	4			property	property.use	Preferences.system.solid_lights[3].use	Use Light	toggle		
+node	body	4			property	property.diffuse_color	Preferences.system.solid_lights[3].diffuse_color	Diffuse	color		
+node	body	4			property	property.specular_color	Preferences.system.solid_lights[3].specular_color	Specular	color		
+node	body	4			property	property.smooth	Preferences.system.solid_lights[3].smooth	Smooth	number		
+node	body	4			property	property.direction	Preferences.system.solid_lights[3].direction	Direction	number		
+node	body	0			property	property.light_ambient	PreferencesSystem.light_ambient	Ambient Color	color		
+panel	preferences.lights	USERPREF_PT_studiolight_matcaps	MatCaps		0	0		
+node	header	0			separator
+node	header	0			operator	preferences.studiolight_install.matcap	Install...	IMPORT	
+node	body	0			operator	template.studio_lights	Studio Lights		
+panel	preferences.lights	USERPREF_PT_studiolight_world	HDRIs		0	0		
+node	header	0			separator
+node	header	0			operator	preferences.studiolight_install.world	Install...	IMPORT	
+node	body	0			operator	template.studio_lights	Studio Lights		
