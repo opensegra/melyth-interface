@@ -41,4 +41,5 @@ pub mod sequencer_preview_view;
 pub mod sequencer_time_actions;
 mod side_columns_layout;
 mod sidebar_panels;
+pub mod strip_handles;
 mod time_strip;

@@ -1,3 +1,4 @@
+use melyth_action_values::sequencer::strip::strip_drag::StripDrag;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
 use std::collections::HashMap;
@@ -206,6 +207,13 @@ impl PartHost for MediaPartHost {
             return Vec::new();
         }
 
+        if let PressedOperation::MediaEditor(MediaEditorOperator::PreviewHandles { frames }) = press.operation {
+            show_dragged_handles(run, *frames);
+            run.outcome.adopt_applied(true, press.operation, press.area_id);
+
+            return Vec::new();
+        }
+
         if let PressedOperation::Timeline(operation) = press.operation
             && let Some(action) = sequencer_jump_action(*operation).filter(|_| shows_the_sequencer(area))
         {
@@ -264,6 +272,16 @@ impl PartHost for MediaPartHost {
             }
         }
     }
+}
+
+fn show_dragged_handles(run: &mut AreaCommandRun<'_>, frames: Option<i64>) {
+    let area_key = editor_area_key(&run.key.0, run.key.1);
+    let published = run.melyth.engine.published_snapshot();
+    let previews = MediaAreaSettings::of(&*published, &area_key).shows(MediaAreaFlag::TransformPreview);
+    let drag = frames.filter(|_| previews).map(|frames| StripDrag::Handles { frames: frames as i32 });
+
+    run.melyth.engine.preview_strip_drag(drag);
+    run.melyth.note_unpublished_change();
 }
 
 fn is_uploaded(surface: &RetainedWindow, picture: PictureId) -> bool {

@@ -13,6 +13,7 @@ use melyth_action_values::sequencer::strip::effect::EffectSettings;
 use melyth_action_values::sequencer::strip::kind::StripKind as EngineStripKind;
 use melyth_action_values::sequencer::strip::retiming_key::RetimingKey;
 use melyth_action_values::sequencer::strip::sequence_editor::SequenceEditor;
+use melyth_action_values::sequencer::strip::strip_drag::HandleLimits;
 use melyth_action_values::sequencer::strip::timeline_channel::MAX_CHANNELS;
 use melyth_action_values::sequencer::strip::timeline_channel::clamp_channel;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
@@ -181,6 +182,9 @@ fn drawn_strip(
         frame_start: strip.left_handle() as f32,
         frame_end: strip.right_handle(frames_per_second) as f32,
         selected: strip.flags.selected,
+        takes_handles: !strip.is_effect_with_inputs(),
+        left_handle_selected: strip.flags.left_handle_selected,
+        right_handle_selected: strip.flags.right_handle_selected,
         active: editor.active_strip == Some(strip.id),
         muted: strip.flags.muted,
         locked: strip.flags.locked,
@@ -193,6 +197,18 @@ pub fn drawn_strips(engine: &dyn SnapshotReads, editor: &SequenceEditor) -> Vec<
     let frames_per_second = scene_frames_per_second(engine);
 
     editor.current_strips().iter().map(|strip| drawn_strip(engine, editor, strip, frames_per_second)).collect()
+}
+
+pub fn selected_handle_limits(engine: &dyn SnapshotReads) -> Option<HandleLimits> {
+    let editor = engine.sequence_editor()?;
+    let channels = &editor.current_channels().channels;
+    let moved = editor.current_strips().iter().filter(|strip| {
+        let in_locked_channel = channels.get(&strip.channel).is_some_and(|channel| channel.locked);
+
+        strip.flags.selected && !strip.flags.locked && !in_locked_channel
+    });
+
+    Some(HandleLimits::of_strips(moved, scene_frames_per_second(engine)))
 }
 
 pub fn drawn_channels(editor: &SequenceEditor) -> Vec<SequencerChannel> {

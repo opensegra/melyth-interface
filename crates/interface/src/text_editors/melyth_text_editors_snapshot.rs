@@ -101,6 +101,7 @@ pub fn info_row_kind_of(kind: InfoReportKind) -> InfoRowKind {
     match kind {
         InfoReportKind::Operation => InfoRowKind::Operation,
         InfoReportKind::Property => InfoRowKind::Property,
+        InfoReportKind::Debug => InfoRowKind::Debug,
         InfoReportKind::Info => InfoRowKind::Info,
         InfoReportKind::Warning => InfoRowKind::Warning,
         InfoReportKind::Error => InfoRowKind::Error,

@@ -43,13 +43,14 @@ pub struct StripRetiming {
 #[derive(Clone, Copy, Debug)]
 pub struct StripPlace {
     pub rect: PointRect,
+    pub first_frame: f32,
     pub points_per_frame: f32,
     pub moved_key_frames: i64,
 }
 
 impl StripPlace {
-    fn x_of(&self, strip: &SequencerStrip, frame: i32) -> f32 {
-        self.rect.x + (frame as f32 - strip.frame_start) * self.points_per_frame
+    fn x_of(&self, frame: i32) -> f32 {
+        self.rect.x + (frame as f32 - self.first_frame) * self.points_per_frame
     }
 
     fn key_centre_y(&self) -> f32 {
@@ -77,8 +78,8 @@ fn paint_segments(
     let text_colour = if strip.selected { STRIP_TEXT } else { STRIP_TEXT_IDLE };
 
     for segment in &retiming.segments {
-        let left = place.x_of(strip, segment.from).max(rect.x);
-        let right = place.x_of(strip, segment.to).min(rect.max_x());
+        let left = place.x_of(segment.from).max(rect.x);
+        let right = place.x_of(segment.to).min(rect.max_x());
 
         if right <= left {
             continue;
@@ -102,7 +103,7 @@ fn paint_key(painter: &mut MediaPainter<'_>, strip: &SequencerStrip, key: &Retim
     let rect = place.rect;
     let reach = 0.5 * KEY_SIDE_POINTS;
     let moved = if key.selected { place.moved_key_frames as i32 } else { 0 };
-    let shown = place.x_of(strip, key.frame + moved);
+    let shown = place.x_of(key.frame + moved);
 
     if shown < rect.x || shown > rect.max_x() {
         return;

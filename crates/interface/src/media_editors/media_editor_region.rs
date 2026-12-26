@@ -26,12 +26,13 @@ use self::annotation::{MediaAnnotation, lay_out_annotations};
 use self::mask_transform::MaskTransform;
 use self::retiming_press::RetimingPress;
 use self::scrubbing::lay_out_scrubbing_region;
+use self::strip_press::StripPress;
 
 use crate::media_editors::canvas_layout::{lay_out_clip_canvas, lay_out_notice};
 use crate::media_editors::clip_view_navigation::ClipViewPlace;
 use crate::media_editors::media_editor_operators::MediaEditorOperator;
 use crate::media_editors::media_editor_snapshot::{FrameTiming, MediaContent, MediaEditor, MediaEditorSnapshot};
-use crate::media_editors::media_geometry::{CHANNEL_HEIGHT_POINTS, MediaGeometry};
+use crate::media_editors::media_geometry::MediaGeometry;
 use crate::media_editors::media_header_rows::lay_out_header;
 use crate::media_editors::media_painter::MediaPainter;
 use crate::media_editors::media_popover_kind::MediaPopover;
@@ -39,7 +40,7 @@ use crate::media_editors::media_widget_press::MediaWidgetPress;
 use crate::media_editors::sequencer_key_bindings::{
     EDITOR_SCOPE, PREVIEW_SCOPE, SEQUENCER_SCOPE, SequencerKeyOperation, sequencer_key_operation,
 };
-use crate::media_editors::sequencer_layout::{SequencerView, StripOffset, lay_out_sequencer};
+use crate::media_editors::sequencer_layout::{SequencerView, lay_out_sequencer};
 use crate::media_editors::sequencer_preview_layout::{lay_out_preview_border, lay_out_sequencer_preview};
 use crate::media_editors::sequencer_preview_view::PreviewBorderPurpose;
 use crate::media_editors::sequencer_preview_view::{PreviewView, SequencerViewNavigation};
@@ -55,7 +56,7 @@ const ZOOM_SCROLL_PER_DOUBLING: f32 = 100.0;
 enum PointerGesture {
     Scrub { gesture: u64, frame: i64, across_range: bool },
     Pan { last: RegionPoint },
-    StripPress { start: RegionPoint, offset: StripOffset, was_selected: bool, extend: bool, dragging: bool },
+    StripPress(StripPress),
     RetimingPress(RetimingPress),
     BackgroundPress,
     Widget { widget: WidgetId, press: MediaWidgetPress },
@@ -156,6 +157,7 @@ mod media_part_tree;
 mod retiming_press;
 mod scrubbing;
 mod side_panels;
+mod strip_press;
 mod strip_scrolling;
 mod timeline_framing;
 
@@ -354,7 +356,7 @@ impl MediaEditorRegion {
             _ => None,
         };
         let offset = match &self.gesture {
-            Some(PointerGesture::StripPress { offset, .. }) => Some(offset),
+            Some(PointerGesture::StripPress(press)) => Some(&press.offset),
             _ => None,
         };
 
@@ -655,8 +657,10 @@ impl MediaEditorRegion {
         let pressed = self.target_at(point).and_then(press_of);
 
         match pressed {
-            Some((_, _, PressedOperation::MediaWidget(MediaWidgetPress::Strip { strip }))) => {
-                self.press_strip(point, strip, modifiers.shift, reply);
+            Some((_, _, PressedOperation::MediaWidget(MediaWidgetPress::Strip { .. }))) => {
+                if let Some(pointed) = self.strip_pointed_at(point, geometry) {
+                    self.press_strip(point, pointed, modifiers.shift, reply);
+                }
             }
             Some((_, _, PressedOperation::MediaWidget(MediaWidgetPress::RetimingKey { strip, frame }))) => {
                 self.press_retiming_key(point, (strip, frame), modifiers.shift, reply);
@@ -687,16 +691,16 @@ impl MediaEditorRegion {
                 self.begin_scrub(point, true, geometry, reply)
             }
             None if geometry.scrub_strip.contains(point) => self.begin_scrub(point, false, geometry, reply),
-            None if geometry.rows.contains(point) && in_strips => self.gesture = Some(PointerGesture::BackgroundPress),
+            None if geometry.rows.contains(point) && in_strips => match self.strip_pointed_at(point, geometry) {
+                Some(pointed) => self.press_strip(point, pointed, modifiers.shift, reply),
+                None => self.gesture = Some(PointerGesture::BackgroundPress),
+            },
             None => {}
         }
     }
 
     fn press_key(&mut self, key: &str, modifiers: KeyModifiers, geometry: &MediaGeometry, reply: &mut RegionReply) {
-        if key == "escape" && self.gesture.take().is_some() {
-            self.forget_layout();
-            reply.redraw = true;
-
+        if key == "escape" && self.cancel_gesture(reply) {
             return;
         }
 
@@ -747,30 +751,6 @@ impl MediaEditorRegion {
         reply.redraw = true;
     }
 
-    fn moves_a_strip(&self, offset: &StripOffset) -> bool {
-        let MediaContent::Sequencer { strips, channels, .. } = &self.snapshot.content else { return false };
-
-        strips.iter().any(|strip| offset.moves(strip, channels))
-    }
-
-    fn press_strip(&mut self, point: RegionPoint, strip_id: String, extend: bool, reply: &mut RegionReply) {
-        let MediaContent::Sequencer { strips, .. } = &self.snapshot.content else { return };
-        let Some(strip) = strips.by_name(strip_id.as_str()) else { return };
-
-        let was_selected = strip.selected;
-
-        if !was_selected || extend {
-            run_operator(reply, MediaEditorOperator::SelectStrip { strip: strip_id.clone(), extend }.into());
-        }
-
-        let offset =
-            StripOffset { pressed_strip: strip_id, only_pressed: !was_selected && !extend, frames: 0, channels: 0 };
-
-        self.gesture = Some(PointerGesture::StripPress { start: point, offset, was_selected, extend, dragging: false });
-        self.forget_layout();
-        reply.redraw = true;
-    }
-
     fn move_pointer(
         &mut self,
         event: &RegionEvent,
@@ -802,24 +782,8 @@ impl MediaEditorRegion {
                 *last = point;
                 self.pan_by(delta, geometry, reply);
             }
-            Some(PointerGesture::StripPress { start, offset, dragging, .. }) => {
-                let delta_x = point.x - start.x;
-                let delta_y = point.y - start.y;
-                if !*dragging && delta_x.hypot(delta_y) < DRAG_THRESHOLD_POINTS {
-                    return;
-                }
-
-                *dragging = true;
-
-                let frames = (delta_x / points_per_frame.max(f32::EPSILON)).round() as i64;
-                let channels = (-delta_y / CHANNEL_HEIGHT_POINTS).round() as i64;
-
-                if frames != offset.frames || channels != offset.channels {
-                    offset.frames = frames;
-                    offset.channels = channels;
-                    self.forget_layout();
-                    reply.redraw = true;
-                }
+            Some(PointerGesture::StripPress(_)) => {
+                self.drag_strips(point, points_per_frame, reply);
             }
             Some(PointerGesture::RetimingPress(pressed)) => {
                 if pressed.moved_to(point, points_per_frame) {
@@ -861,6 +825,7 @@ impl MediaEditorRegion {
                 self.set_hovered(hovered, reply);
 
                 self.respond_in_panels_at(point, event, reply);
+                self.show_handle_cursor(point, geometry, reply);
             }
         }
     }
@@ -881,21 +846,7 @@ impl MediaEditorRegion {
             PointerGesture::PreviewBorder { start: Some(start), corner, purpose } => {
                 self.finish_preview_border((start, corner), purpose, reply);
             }
-            PointerGesture::StripPress { offset, was_selected, extend, dragging, .. } => {
-                if dragging && (offset.frames != 0 || offset.channels != 0) && self.moves_a_strip(&offset) {
-                    let operator = MediaEditorOperator::MoveStrips { frames: offset.frames, channels: offset.channels };
-
-                    run_operator(reply, operator.into());
-                } else if !dragging && was_selected && !extend {
-                    run_operator(
-                        reply,
-                        MediaEditorOperator::SelectStrip { strip: offset.pressed_strip, extend: false }.into(),
-                    );
-                }
-
-                self.forget_layout();
-                reply.redraw = true;
-            }
+            PointerGesture::StripPress(press) => self.release_strip(press, reply),
             PointerGesture::RetimingPress(pressed) => self.release_retiming_key(pressed, reply),
             PointerGesture::BackgroundPress => {
                 if self.target_at(point).is_none() {

@@ -1,5 +1,6 @@
 use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::sequencer::strip::view::SequencerViewType;
+use melyth_action_values::video_editing::strip_side::StripSide;
 use melyth_actions::operator_ids::Action;
 use melyth_foundation::names::name_words::words_after;
 
@@ -17,6 +18,8 @@ pub const CLIP_CHANNEL_PREFIX: &str = "clip.channel.";
 
 const SELECT: &str = "sequencer.select:";
 const SELECT_EXTEND: &str = "sequencer.select_extend:";
+const SELECT_HANDLE: &str = "sequencer.select.handle:";
+const PREVIEW_HANDLES: &str = "sequencer.strip_handles_preview:";
 const DESELECT_ALL: &str = "sequencer.select_all:deselect";
 const DISPLAY_MODE_PREFIX: &str = "sequencer.display_mode_set:";
 const PREVIEW_CHANNELS_PREFIX: &str = "sequencer.preview_channels_set:";
@@ -32,8 +35,10 @@ pub enum MediaEditorOperator {
     OpenMenu { menu_id: String },
     ClipHeader(ClipHeaderOperation),
     SelectStrip { strip: String, extend: bool },
+    SelectHandle { strip: String, side: StripSide, with_neighbour: bool, extend: bool },
     DeselectAllStrips,
     MoveStrips { frames: i64, channels: i64 },
+    PreviewHandles { frames: Option<i64> },
     SelectRetimingKey { strip: String, frame: i32, extend: bool },
     MoveRetimingKeys { frames: i64 },
     SetChannelMute { channel: u32, muted: bool },
@@ -63,8 +68,13 @@ impl MediaEditorOperator {
             Self::ClipHeader(operation) => operation.operator_id(),
             Self::SelectStrip { strip, extend: false } => format!("{SELECT}{strip}"),
             Self::SelectStrip { strip, extend: true } => format!("{SELECT_EXTEND}{strip}"),
+            Self::SelectHandle { strip, side, with_neighbour, extend } => {
+                format!("{SELECT_HANDLE}{strip}:{side:?}:{with_neighbour}:{extend}")
+            }
             Self::DeselectAllStrips => DESELECT_ALL.to_owned(),
             Self::MoveStrips { frames, channels } => format!("{SLIDE}{frames}:{channels}"),
+            Self::PreviewHandles { frames: Some(frames) } => format!("{PREVIEW_HANDLES}{frames}"),
+            Self::PreviewHandles { frames: None } => PREVIEW_HANDLES.to_owned(),
             Self::SelectRetimingKey { strip, frame, extend } => {
                 format!("{SELECT_RETIMING_KEY}{strip}:{frame}:{extend}")
             }
