@@ -36,6 +36,7 @@ pub mod melyth_region_properties;
 pub mod melyth_region_scene_tab_roots;
 pub mod melyth_region_texture_users;
 pub mod melyth_region_widgets;
+pub mod metadata_boxes_drawing;
 pub mod modifier_panel_commands;
 pub mod navigation_chrome;
 pub mod paint_curve_requests;

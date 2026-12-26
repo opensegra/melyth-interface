@@ -950,3 +950,35 @@ fn sequencer_key_bindings_route_to_media_editor_operators() -> TestOutcome {
 
     Ok(())
 }
+
+#[test]
+fn a_view_limited_to_its_contents_scrolls_no_further_than_one_channel_above_them() -> TestOutcome {
+    let mut atlas = load_system_atlas()?;
+    let free = sequencer_with(vec![strip("a", 20, 1.0, 50.0, false)]);
+    let mut limited = free.clone();
+    let mut region = region_with(free, &mut atlas);
+    let far = RegionEvent::ModifiedScroll {
+        point: point(600.0, 200.0),
+        delta_x_points: 0.0,
+        delta_y_points: 10_000.0,
+        modifiers: KeyModifiers { shift: true, ..KeyModifiers::default() },
+    };
+
+    region.respond(&far);
+
+    let unlimited = region.channel_scroll_points();
+
+    if let MediaContent::Sequencer { timing, .. } = &mut limited.content {
+        timing.clamps_view = true;
+    }
+
+    region.adopt(limited);
+
+    let held = region.channel_scroll_points();
+
+    region.respond(&far);
+    assert_eq!(unlimited - held, (128.0 - 21.0) * CHANNEL_HEIGHT_POINTS);
+    assert_eq!(region.channel_scroll_points(), held);
+
+    Ok(())
+}

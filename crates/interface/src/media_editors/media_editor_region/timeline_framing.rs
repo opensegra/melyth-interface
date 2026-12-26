@@ -53,7 +53,7 @@ impl MediaEditorRegion {
 
         self.frame_range = Some(FrameRange { first, last: last.max(first + 1.0) });
         self.channel_scroll_points = ((lowest_channel.saturating_sub(1)) as f32 * CHANNEL_HEIGHT_POINTS)
-            .clamp(0.0, geometry.furthest_channel_scroll());
+            .clamp(0.0, self.furthest_channel_scroll(geometry));
     }
 
     pub(super) fn centre_on_current_frame(&mut self, geometry: &MediaGeometry) {

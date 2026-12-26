@@ -7,6 +7,7 @@ use melyth_interface::popup::hosted_region::menu_choice_of;
 use melyth_interface::popup::popup_openers::PopupOpener;
 use melyth_interface::popup::popup_reply::{PopupChoice, StackReply};
 use melyth_interface::screen::menu_hover_switch::{MenuOpening, OpenMenu};
+use melyth_interface::screen::named_row_menus::list_named_rows;
 use melyth_interface::screen::operator_enum_menus::{OpenedEnumMenu, operator_enum_popup_spec};
 use melyth_interface::screen::stroke_layer_menus::list_stroke_layers;
 
@@ -36,6 +37,7 @@ impl InterfaceSession {
             list_recent_files(&mut spec, &self.user_state.recent_files);
             list_app_templates(&mut spec, || self.melyth.engine.installed_app_templates());
             list_stroke_layers(&mut spec, &*self.melyth.engine.published_snapshot());
+            list_named_rows(&mut spec, &*self.melyth.engine.published_snapshot());
             self.listed_node_menus(&mut spec);
             self.connected_menu_settings(&mut spec);
 

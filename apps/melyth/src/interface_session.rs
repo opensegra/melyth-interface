@@ -133,6 +133,7 @@ mod panels;
 mod pointer;
 mod pointer_popovers;
 mod popups;
+mod pose_assets;
 mod preferences_file;
 mod preset_popover;
 pub mod project_files;

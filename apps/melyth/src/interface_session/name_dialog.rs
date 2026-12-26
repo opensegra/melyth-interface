@@ -7,6 +7,7 @@ use melyth_interface::popup::popup_reply::StackReply;
 pub(super) enum NamedThing {
     KeymapPreset,
     StudioLight,
+    PoseAsset,
 }
 
 pub(super) struct NameDialog {
@@ -20,6 +21,7 @@ impl NamedThing {
         match self {
             Self::KeymapPreset => "Add Custom Keymap Configuration",
             Self::StudioLight => "Save Custom Studio Light",
+            Self::PoseAsset => "Create Pose Asset",
         }
     }
 
@@ -27,6 +29,7 @@ impl NamedThing {
         match self {
             Self::KeymapPreset => "New Preset",
             Self::StudioLight => "StudioLight",
+            Self::PoseAsset => "Pose",
         }
     }
 }
@@ -65,6 +68,7 @@ impl InterfaceSession {
             match dialog.thing {
                 NamedThing::KeymapPreset => self.added_keymap_preset(dialog.name),
                 NamedThing::StudioLight => self.saved_studio_light(dialog.name),
+                NamedThing::PoseAsset => self.created_pose_asset(dialog.name),
             };
         }
 

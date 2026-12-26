@@ -1,4 +1,4 @@
-use melyth_interface_draw::draw_list::{DrawItem, PictureId};
+use melyth_engine_session::render_slots_view::MetadataBoxes;
 use melyth_interface::glyph_atlas::GlyphAtlas;
 use melyth_interface::media_editors::clip_canvas_snapshot::{
     ClipCanvas, ClipMarker, ClipMarkerDisplayShown, ClipPathPoint, ClipPlaneTrack, ClipTrack,
@@ -7,6 +7,7 @@ use melyth_interface::media_editors::media_editor_region::MediaEditorRegion;
 use melyth_interface::media_editors::media_editor_snapshot::{
     ContentNotice, MediaContent, MediaEditorSnapshot, ShownRegions,
 };
+use melyth_interface_draw::draw_list::{DrawItem, PictureId};
 
 use crate::laid_out_media_region::{REGION_VIEW, TestOutcome, load_system_atlas, point, region_with, target, texts_in};
 
@@ -152,6 +153,48 @@ fn the_clip_canvas_draws_its_markers_its_paths_and_its_plane_tracks() -> TestOut
     );
     assert!(marker_target.is_some(), "a marker names its track on hover");
     assert!(plane_target.is_some(), "a plane track names itself on hover");
+
+    Ok(())
+}
+
+#[test]
+fn the_clip_s_metadata_stands_above_and_below_its_picture() -> TestOutcome {
+    let mut atlas = load_system_atlas()?;
+    let clip = ClipCanvas {
+        name: "shot".to_owned(),
+        picture: Some(PictureId(7)),
+        width_pixels: 1920,
+        height_pixels: 1080,
+        metadata: MetadataBoxes {
+            top_right: Some("Strip: A".to_owned()),
+            top_lines: vec!["Date: today".to_owned()],
+            bottom_lines: vec!["Lens: 50".to_owned(), "Stop: 2.8".to_owned()],
+            bottom_row: vec!["Frame: 001".to_owned(), "Scene: Scene".to_owned()],
+            ..MetadataBoxes::default()
+        },
+        ..ClipCanvas::default()
+    };
+    let snapshot = MediaEditorSnapshot {
+        editor_icon: "TRACKER".to_owned(),
+        content: MediaContent::Clip { clip: Some(clip) },
+        ..MediaEditorSnapshot::default()
+    };
+    let mut region = region_with(snapshot, &mut atlas);
+    let picture = region.clip_picture_rect().ok_or("no picture")?;
+    let laid = region.laid_out(&REGION_VIEW, &mut atlas);
+    let place_of = |text: &str| {
+        laid.draw.items.iter().find_map(|drawn| match drawn {
+            DrawItem::StyledText(styled) if styled.run.text == text => Some(styled.run.baseline_origin),
+            _ => None,
+        })
+    };
+    let place = |text: &str| place_of(text).ok_or_else(|| format!("{text} is not drawn"));
+
+    assert!(place("Strip: A")?.y < place("Date: today")?.y && place("Date: today")?.y < picture.y);
+    assert!(place("Frame: 001")?.y > picture.max_y());
+    assert!(place("Frame: 001")?.y < place("Stop: 2.8")?.y && place("Stop: 2.8")?.y < place("Lens: 50")?.y);
+    assert_eq!(place("Frame: 001")?.y, place("Scene: Scene")?.y);
+    assert!(place("Scene: Scene")?.x > place("Frame: 001")?.x);
 
     Ok(())
 }

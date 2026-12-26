@@ -47,10 +47,12 @@ pub enum MediaAreaFlag {
     SequencerTimecode,
     ClipTimecode,
     LockedTime,
+    ClampedView,
+    ClipMetadata,
 }
 
 impl MediaAreaFlag {
-    pub const EVERY: [MediaAreaFlag; 29] = [
+    pub const EVERY: [MediaAreaFlag; 31] = [
         MediaAreaFlag::MarkerPattern,
         MediaAreaFlag::MarkerSearch,
         MediaAreaFlag::TrackPath,
@@ -80,6 +82,8 @@ impl MediaAreaFlag {
         MediaAreaFlag::SequencerTimecode,
         MediaAreaFlag::ClipTimecode,
         MediaAreaFlag::LockedTime,
+        MediaAreaFlag::ClampedView,
+        MediaAreaFlag::ClipMetadata,
     ];
 
     pub const fn path(self) -> &'static str {
@@ -113,6 +117,8 @@ impl MediaAreaFlag {
             MediaAreaFlag::SequencerTimecode => "SpaceSequenceEditor.show_seconds",
             MediaAreaFlag::ClipTimecode => "SpaceClipEditor.show_seconds",
             MediaAreaFlag::LockedTime => "Space.show_locked_time",
+            MediaAreaFlag::ClampedView => "SpaceSequenceEditor.use_clamp_view",
+            MediaAreaFlag::ClipMetadata => "SpaceClipEditor.show_metadata",
         }
     }
 
@@ -131,6 +137,8 @@ impl MediaAreaFlag {
                 | MediaAreaFlag::SourceCache
                 | MediaAreaFlag::ClipTimecode
                 | MediaAreaFlag::LockedTime
+                | MediaAreaFlag::ClampedView
+                | MediaAreaFlag::ClipMetadata
         )
     }
 

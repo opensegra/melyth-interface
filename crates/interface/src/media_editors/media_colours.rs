@@ -17,6 +17,12 @@ pub const fn rgba_of_hex(packed: u32) -> Rgba {
     )
 }
 
+pub fn clip_metadata_back() -> Rgba {
+    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Clip, "metadatabg", rgba_of_hex(0x0000_00ff));
+
+    HELD.drawn()
+}
+
 pub const TRANSPARENT: Rgba = rgba_of_hex(0x0000_0000);
 pub fn header_back() -> Rgba {
     space_colours(SpaceKind::Sequencer).header

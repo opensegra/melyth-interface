@@ -13742,3 +13742,27 @@ listed with the others, not in a menu of their own. Names that start with a dot 
 added node and its move are two undo steps.
 
 **Proved by** tests in `node_add_menus.rs` and `node_editor_tools_behaviour.rs`: written, not yet run.
+
+## D-22489 · Menus that list names show the names of the open file
+
+**Where:** `crates/interface/src/screen/named_row_menus.rs`, `crates/interface/src/region/metadata_boxes_drawing.rs`, `crates/interface/src/media_editors/media_editor_region/strip_scrolling.rs`, `apps/melyth/src/interface_session/pose_assets.rs`
+
+2026-12-26: five menus listed the UV maps and materials of a recorded example file. The Clone Layer, Mask Layer and UV map menus
+now list the active mesh's UV maps. The Active Material and Assign Material menus list the active object's materials, and Assign
+Material marks the active one. This holds when the menu is opened inside another menu too.
+
+**Rows that did nothing now act.** Show Viewer changes the viewport's own overlay setting. Sync Markers is stored with the
+sequencer's view settings and the engine moves the markers. Limit View to Contents stops the sequencer's scrolling one channel
+above the highest strip, and never below seven channels. It takes hold when it is turned on or the view is scrolled; deleting a
+strip does not move the view. Show Metadata draws the clip's metadata above and below its picture.
+
+**One drawing for metadata.** The Image Editor and the Movie Clip Editor share it. It puts File and Strip on one line, wraps the
+note, stacks the picture's own fields from the bottom up, and puts the row with the frame, camera and scene above them. The Image
+Editor drew the last two the other way round before.
+
+Create Pose Asset asks for a name first, then makes the asset in the open file.
+
+Limits: the extra room below the first channel is left out. Material rows show no preview pictures.
+
+**Proved by** tests in `named_row_menus.rs`, `media_editor_region_behaviour.rs` and `media_editor_clip_canvas.rs`: written, not
+yet run.

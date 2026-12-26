@@ -222,8 +222,13 @@ impl MediaEditorRegion {
             self.preview_view = None;
         }
 
+        let was_clamped = self.clamps_view();
+
         self.keep_shown_tabs(&snapshot.sidebar_tabs, &snapshot.toolbar_tabs);
         self.snapshot = snapshot;
+        if !was_clamped {
+            self.scroll_into_contents();
+        }
         self.forget_layout();
     }
 
@@ -941,7 +946,7 @@ impl MediaEditorRegion {
         frame_view.pan_by_points(delta.x);
         self.frame_range = Some(frame_view.range);
         self.channel_scroll_points =
-            (self.channel_scroll_points + delta.y).clamp(0.0, geometry.furthest_channel_scroll());
+            (self.channel_scroll_points + delta.y).clamp(0.0, self.furthest_channel_scroll(geometry));
         self.forget_layout();
         reply.redraw = true;
     }

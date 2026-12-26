@@ -18,7 +18,7 @@ const NO_LAYERS: &str = "No layers to add";
 const AUTOLOCK_ROW: &str = "property.use_autolock_layers";
 const MATERIAL_LOCK_ROW: &str = "property.ignore_locked_materials";
 
-fn text_operation(operator: OperatorId, text: &str) -> Option<ChoiceMenuOperation> {
+pub(super) fn text_operation(operator: OperatorId, text: &str) -> Option<ChoiceMenuOperation> {
     let choice = OperatorChoice::of_parts(vec![ChoicePart::Text(text.to_owned())]);
 
     Some(ChoiceMenuOperation::Session(PressedOperation::of_choice(operator, choice)))

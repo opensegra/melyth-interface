@@ -21,6 +21,8 @@ use melyth_action_values::video_editing::tracking::movie_clip::MovieClip;
 use melyth_action_values::video_editing::tracking::movie_clip::MovieClipId;
 use melyth_action_values::video_editing::tracking_tracker_movie_clip_object::TrackingObject;
 use melyth_engine_session::clip_lens_view::ClipLensView;
+use melyth_engine_session::metadata_picture::MetadataPicture;
+use melyth_engine_session::render_slots_view::MetadataBoxes;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_interface_draw::draw_list::PictureId;
 
@@ -447,7 +449,12 @@ pub fn clip_canvas_of(
     let tracks = object.map(|object| drawn_tracks(object, shown_clip_frame, &display)).unwrap_or_default();
     let plane_tracks = object.map(|object| drawn_plane_tracks(object, shown_clip_frame)).unwrap_or_default();
 
+    let shows_metadata = picture.is_some() && settings.shows(MediaAreaFlag::ClipMetadata);
+    let metadata =
+        if shows_metadata { engine.metadata_boxes(MetadataPicture::ClipFrame) } else { MetadataBoxes::default() };
+
     let canvas = ClipCanvas {
+        metadata,
         name: clip.name.clone(),
         picture,
         width_pixels,

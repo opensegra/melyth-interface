@@ -1,11 +1,43 @@
 use crate::hit_path::region_event::RegionReply;
-use crate::media_editors::media_editor_snapshot::MediaEditor;
-use crate::media_editors::media_geometry::MediaGeometry;
+use crate::media_editors::media_editor_snapshot::{MediaContent, MediaEditor};
+use crate::media_editors::media_geometry::{LARGEST_CHANNEL, MediaGeometry};
 use melyth_interface_draw::point_rect::RegionPoint;
 
-use super::MediaEditorRegion;
+use super::{MediaEditorRegion, timing_of};
+
+const LEAST_SHOWN_CHANNELS: u32 = 7;
+const CHANNELS_ABOVE_THE_CONTENTS: u32 = 1;
 
 impl MediaEditorRegion {
+    pub(super) fn clamps_view(&self) -> bool {
+        timing_of(&self.snapshot).is_some_and(|timing| timing.clamps_view)
+    }
+
+    fn reachable_channels(&self) -> u32 {
+        let MediaContent::Sequencer { timing, strips, .. } = &self.snapshot.content else { return LARGEST_CHANNEL };
+        if !timing.clamps_view {
+            return LARGEST_CHANNEL;
+        }
+
+        let used = strips.iter().fold(LEAST_SHOWN_CHANNELS, |highest, strip| highest.max(strip.channel));
+
+        (used + CHANNELS_ABOVE_THE_CONTENTS).min(LARGEST_CHANNEL)
+    }
+
+    pub(super) fn furthest_channel_scroll(&self, geometry: &MediaGeometry) -> f32 {
+        geometry.furthest_channel_scroll(self.reachable_channels())
+    }
+
+    pub(super) fn scroll_into_contents(&mut self) {
+        if !self.clamps_view() {
+            return;
+        }
+
+        let furthest = self.furthest_channel_scroll(&self.geometry());
+
+        self.channel_scroll_points = self.channel_scroll_points.min(furthest);
+    }
+
     pub(super) fn scroll(
         &mut self,
         point: RegionPoint,
@@ -92,7 +124,7 @@ impl MediaEditorRegion {
             return;
         }
 
-        let scrolled = (self.channel_scroll_points + delta_y).clamp(0.0, geometry.furthest_channel_scroll());
+        let scrolled = (self.channel_scroll_points + delta_y).clamp(0.0, self.furthest_channel_scroll(geometry));
         if scrolled == self.channel_scroll_points {
             return;
         }
