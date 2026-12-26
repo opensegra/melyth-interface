@@ -130,7 +130,7 @@ node	body	1	when		label	Transform:
 node	body	1	when		operator	transform.translate	Move		
 node	body	1	when		operator	transform.rotate	Rotate		
 node	body	1	when		operator	transform.resize	Scale		
-node	body	1	when		operator	transform.transform.mask_shrinkfatten	Scale Feather		#159
+node	body	1	when		operator	transform.transform.mask_shrinkfatten	Scale Feather		
 panel	toolbar.clip.mask	CLIP_PT_tools_mask_tools	Mask Tools		0	0	when SpaceClipEditor.mask && SpaceClipEditor.mode == "MASK"	
 node	body	0			column	1
 node	body	1	when		label	Spline:

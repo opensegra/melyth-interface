@@ -1,5 +1,4 @@
 use crate::animation_editors::animation_snapshot::FrameRange;
-use crate::animation_editors::view_framing::with_key_margin;
 use crate::glyph_atlas::text_measure::TextMeasure;
 use crate::hit_path::hit_list::{HitAction, HitTarget, WidgetId};
 use crate::hit_path::menu_choice::MenuChoice;
@@ -22,15 +21,14 @@ use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_interface_orchestrator::annotation_gesture::AnnotationGesture;
 
 use self::annotation::{MediaAnnotation, lay_out_annotations};
+use self::mask_transform::MaskTransform;
 
 use crate::media_editors::canvas_layout::{lay_out_clip_canvas, lay_out_notice};
 use crate::media_editors::clip_view_navigation::ClipViewPlace;
 use crate::media_editors::footer_controls::FooterControls;
 use crate::media_editors::footer_layout::{FooterInputs, lay_out_footer};
 use crate::media_editors::media_editor_operators::MediaEditorOperator;
-use crate::media_editors::media_editor_snapshot::{
-    FrameTiming, MediaContent, MediaEditor, MediaEditorSnapshot, SequencerStrip,
-};
+use crate::media_editors::media_editor_snapshot::{FrameTiming, MediaContent, MediaEditor, MediaEditorSnapshot};
 use crate::media_editors::media_geometry::{CHANNEL_HEIGHT_POINTS, MediaGeometry};
 use crate::media_editors::media_header_rows::lay_out_header;
 use crate::media_editors::media_painter::MediaPainter;
@@ -51,7 +49,6 @@ const SCRUB_GESTURE_BASE: u64 = 1 << 49;
 const LARGEST_FRAME: f32 = 1_048_574.0;
 const DRAG_THRESHOLD_POINTS: f32 = 3.0;
 const ZOOM_SCROLL_PER_DOUBLING: f32 = 100.0;
-const FRAME_SELECTED_MARGIN_SECONDS: f32 = 1.0;
 
 #[derive(Clone, Debug, PartialEq)]
 enum PointerGesture {
@@ -66,6 +63,7 @@ enum PointerGesture {
     ClipPan { last: RegionPoint },
     ClipZoom { start: RegionPoint, view: ImageViewTransform },
     Annotate(AnnotationGesture),
+    MaskTransform(MaskTransform),
 }
 
 #[derive(Clone)]
@@ -150,10 +148,12 @@ fn timing_of(snapshot: &MediaEditorSnapshot) -> Option<&FrameTiming> {
 
 mod annotation;
 mod clip_view;
+mod mask_transform;
 mod media_editor_preview;
 mod media_part_tree;
 mod side_panels;
 mod strip_scrolling;
+mod timeline_framing;
 
 impl MediaEditorRegion {
     pub fn body_trees(&self) -> Vec<&crate::tree::placed_tree::PlacedTree> {
@@ -454,6 +454,10 @@ impl MediaEditorRegion {
                 self.forget_layout();
                 reply.redraw = true;
             }
+            RegionEvent::KeyPressed { key, modifiers }
+                if !self.footer.is_editing() && self.pressed_mask_key(key, *modifiers, &mut reply) => {}
+            RegionEvent::Scrolled { .. } | RegionEvent::ModifiedScroll { .. } | RegionEvent::Magnified { .. }
+                if self.transforms_a_mask() => {}
             RegionEvent::KeyPressed { .. } | RegionEvent::Scrolled { .. } | RegionEvent::ModifiedScroll { .. }
                 if !self.footer.is_editing() && self.annotation_event(event, &mut reply) => {}
             RegionEvent::PointerPressed { point, .. }
@@ -564,6 +568,7 @@ impl MediaEditorRegion {
     ) {
         if self.pressed_preview_border(point, button, geometry, reply)
             || self.pressed_open_annotation(point, button, modifiers, reply)
+            || self.pressed_mask_transform(point, button, reply)
         {
             return;
         }
@@ -689,63 +694,6 @@ impl MediaEditorRegion {
         reply.redraw = true;
     }
 
-    fn timeline_bounds(&self) -> Option<(f32, f32)> {
-        let MediaContent::Sequencer { timing, strips, .. } = &self.snapshot.content else { return None };
-
-        let mut first = timing.frame_start as f32;
-        let mut last = timing.frame_end as f32 + 1.0;
-
-        for strip in strips {
-            first = first.min(strip.frame_start - 1.0);
-            last = last.max(strip.frame_end + 1.0);
-        }
-
-        Some((first, last))
-    }
-
-    fn frame_every_strip(&mut self) {
-        let Some((first, last)) = self.timeline_bounds() else { return };
-
-        self.frame_range = Some(FrameRange { first, last: last.max(first + 1.0) });
-        self.channel_scroll_points = 0.0;
-    }
-
-    fn frame_scene_range(&mut self, geometry: &MediaGeometry) {
-        let Some(timing) = timing_of(&self.snapshot) else { return };
-
-        let first = timing.frame_start as f32;
-        let last = (timing.frame_end as f32).max(first + 1.0);
-
-        self.frame_range = Some(with_key_margin(FrameRange { first, last }, geometry.rows.width));
-    }
-
-    fn frame_selected_strips(&mut self, geometry: &MediaGeometry) {
-        let MediaContent::Sequencer { timing, strips, .. } = &self.snapshot.content else { return };
-
-        let selected: Vec<&SequencerStrip> = strips.iter().filter(|strip| strip.selected).collect();
-        if selected.is_empty() {
-            return;
-        }
-
-        let margin = FRAME_SELECTED_MARGIN_SECONDS * timing.frames_per_second.max(1.0);
-        let first = selected.iter().fold(f32::MAX, |low, strip| low.min(strip.frame_start)) - margin;
-        let last = selected.iter().fold(f32::MIN, |high, strip| high.max(strip.frame_end)) + margin;
-        let lowest_channel = selected.iter().fold(u32::MAX, |low, strip| low.min(strip.channel));
-
-        self.frame_range = Some(FrameRange { first, last: last.max(first + 1.0) });
-        self.channel_scroll_points = ((lowest_channel.saturating_sub(1)) as f32 * CHANNEL_HEIGHT_POINTS)
-            .clamp(0.0, geometry.furthest_channel_scroll());
-    }
-
-    fn centre_on_current_frame(&mut self, geometry: &MediaGeometry) {
-        let Some(timing) = timing_of(&self.snapshot).copied() else { return };
-
-        let view = self.frame_view(geometry);
-        let half = 0.5 * view.range.span();
-
-        self.frame_range = Some(FrameRange { first: timing.current_frame - half, last: timing.current_frame + half });
-    }
-
     fn moves_a_strip(&self, offset: &StripOffset) -> bool {
         let MediaContent::Sequencer { strips, channels, .. } = &self.snapshot.content else { return false };
 
@@ -777,7 +725,7 @@ impl MediaEditorRegion {
         geometry: &MediaGeometry,
         reply: &mut RegionReply,
     ) {
-        if self.moved_open_annotation(event, point, reply) {
+        if self.moved_open_annotation(event, point, reply) || self.moved_mask_transform(point, reply) {
             return;
         }
 
@@ -850,7 +798,8 @@ impl MediaEditorRegion {
                     reply.redraw = true;
                 }
             }
-            Some(PointerGesture::BackgroundPress | PointerGesture::Widget { .. } | PointerGesture::Annotate(_)) => {}
+            Some(PointerGesture::BackgroundPress | PointerGesture::Widget { .. }) => {}
+            Some(PointerGesture::Annotate(_) | PointerGesture::MaskTransform(_)) => {}
             None => {
                 let hovered = self.target_at(point).map(|target| target.widget);
 
@@ -872,6 +821,7 @@ impl MediaEditorRegion {
             | PointerGesture::ClipPan { .. }
             | PointerGesture::ClipZoom { .. } => {}
             PointerGesture::Annotate(annotation) => self.release_annotation(annotation, reply),
+            PointerGesture::MaskTransform(transform) => self.release_mask_transform(transform, event, reply),
             PointerGesture::PreviewBorder { start: None, .. } => self.gesture = Some(gesture),
             PointerGesture::PreviewBorder { start: Some(start), corner } => {
                 self.finish_preview_border(start, corner, reply);

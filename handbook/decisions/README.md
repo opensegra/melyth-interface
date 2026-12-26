@@ -1920,3 +1920,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22478 | Every row of the Output tab is live | [app/melyth.md](app/melyth.md) |
 | D-22479 | Sequencer Scene and Sync Scene Time are live, and the Sequencer moves its own scene's time | [app/melyth.md](app/melyth.md) |
 | D-22480 | The Sequencer marks its kept frames, and scene strips have their own preview shading | [app/melyth.md](app/melyth.md) |
+| D-22481 | The Texture tab reaches every texture slot, and the Clip editor transforms mask points | [app/melyth.md](app/melyth.md) |

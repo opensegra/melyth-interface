@@ -164,7 +164,6 @@ pub struct MaskShown {
     pub frame_end: i32,
     pub layers: Vec<MaskLayerShown>,
     pub active_layer: Option<usize>,
-    pub selection_median: Option<[f32; 2]>,
     pub has_active_spline: bool,
     pub has_active_point: bool,
     pub canvas: MaskCanvasShown,

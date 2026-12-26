@@ -72,10 +72,9 @@ fn mask_snapshot() -> ImageEditorSnapshot {
             frame_end: 100,
             layers: vec![MaskLayerShown { name: "MaskLayer".to_owned(), alpha: 1.0, invert: false }],
             active_layer: Some(0),
-            selection_median: Some([0.5, 0.5]),
             has_active_spline: true,
             has_active_point: true,
-            canvas: MaskCanvasShown::default(),
+            canvas: MaskCanvasShown { selection_median: Some([0.5, 0.5]), ..MaskCanvasShown::default() },
         },
         ..ImageEditorSnapshot::default()
     }

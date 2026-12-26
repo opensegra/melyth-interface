@@ -275,6 +275,15 @@ pub fn mask_point_in(picture: PointRect, position: [f32; 2]) -> RegionPoint {
     }
 }
 
+pub fn mask_position_in(picture: PointRect, point: RegionPoint) -> [f32; 2] {
+    let longest = picture.width.max(picture.height).max(1.0);
+
+    [
+        (point.x - picture.x - 0.5 * picture.width) / longest + 0.5,
+        (picture.y + 0.5 * picture.height - point.y) / longest + 0.5,
+    ]
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -356,5 +365,6 @@ mod tests {
 
         assert_eq!((centre.x, centre.y), (100.0, 50.0));
         assert_eq!((corner.x, corner.y), (0.0, 100.0));
+        assert_eq!(mask_position_in(picture, corner), [0.0, 0.25]);
     }
 }

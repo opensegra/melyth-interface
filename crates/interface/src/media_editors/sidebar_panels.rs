@@ -100,6 +100,10 @@ impl SidebarPanels {
         self.panels.adopt_values(revision, live);
     }
 
+    pub fn edits_a_field(&self) -> bool {
+        self.panels.edits_a_field()
+    }
+
     pub fn needs_paint(&self) -> bool {
         self.panels.needs_paint()
     }

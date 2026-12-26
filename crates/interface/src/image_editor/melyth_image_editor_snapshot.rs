@@ -35,7 +35,6 @@ use melyth_action_values::grease_pencil::tool::ProportionalFalloff;
 use melyth_action_values::grease_pencil::tool::SnapBase;
 use melyth_action_values::grease_pencil::tool::uv::UvSelectMode;
 use melyth_action_values::grease_pencil::tool::uv::UvStickySelect;
-use melyth_action_values::mask::point_queries::selected_points_median;
 use melyth_action_values::node_editor::compositor_gizmo_drag::CompositorGizmoSurface;
 use melyth_action_values::sculpt_paint::brush::common_choices::BrushImageBrushType;
 use melyth_action_values::sculpt_paint::modes::PaintMode;
@@ -507,7 +506,6 @@ pub fn mask_shown(engine: &dyn SnapshotReads, frame_size: Option<[u32; 2]>) -> M
             .map(|layer| MaskLayerShown { name: layer.name.clone(), alpha: layer.alpha, invert: layer.invert })
             .collect(),
         active_layer,
-        selection_median: selected_points_median(mask).map(|median| median.to_array()),
         has_active_spline: layer.is_some_and(|layer| layer.active_spline.is_some()),
         has_active_point: layer.is_some_and(|layer| layer.active_point.is_some()),
         canvas,

@@ -3,25 +3,15 @@ use glam::Vec2;
 use crate::image_editor::engine_request::ImageEditorCommand;
 use crate::image_editor::gesture_context::{BOX_THRESHOLD_POINTS, GestureContext};
 use crate::image_editor::image_view_transform::ImageViewTransform;
-use crate::image_editor::mask_editor_tools::{MaskEditorTool, MaskModalKind, mask_select_mode};
+use crate::image_editor::mask_editor_tools::{MaskEditorTool, mask_select_mode};
 use crate::image_editor::uv_modal::{begin_gesture, end_gesture};
-use melyth_actions::mask::mask_action::{MaskAction, MaskSelectAllAction, MaskSelectMode};
-use melyth_interface_draw::point_rect::RegionPoint;
-use melyth_actions::operator_ids::Action;
+use crate::mask_overlay::mask_transform_modal::{MaskModal, MaskModalKind};
 use melyth_action_values::mask::point_queries::coord_from_frame;
+use melyth_actions::mask::mask_action::{MaskAction, MaskSelectAllAction, MaskSelectMode};
+use melyth_actions::operator_ids::Action;
+use melyth_interface_draw::point_rect::RegionPoint;
 
 pub const MASK_CIRCLE_RADIUS_PIXELS: f32 = 25.0;
-
-#[derive(Clone, Debug, PartialEq)]
-pub struct MaskModal {
-    pub kind: MaskModalKind,
-    pub gesture: u64,
-    pub start: RegionPoint,
-    pub pivot: RegionPoint,
-    pub applied_move: [f32; 2],
-    pub applied_angle: f32,
-    pub applied_scale: f32,
-}
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum MaskGesture {
@@ -83,7 +73,7 @@ fn circle(context: &GestureContext<'_>, point: RegionPoint, mode: MaskSelectMode
 }
 
 fn modal_pivot(context: &GestureContext<'_>, start: RegionPoint) -> RegionPoint {
-    context.snapshot.mask.selection_median.map_or(start, |median| point_of_mask(&context.view, median))
+    context.snapshot.mask.canvas.selection_median.map_or(start, |median| point_of_mask(&context.view, median))
 }
 
 pub fn press_mask(
@@ -131,62 +121,13 @@ fn start_modal(
     kind: MaskModalKind,
 ) -> (MaskModal, Vec<ImageEditorCommand>) {
     let gesture = context.next_gesture();
-    let modal = MaskModal {
-        kind,
-        gesture,
-        start,
-        pivot: modal_pivot(context, start),
-        applied_move: [0.0, 0.0],
-        applied_angle: 0.0,
-        applied_scale: 1.0,
-    };
+    let modal = MaskModal::starting(kind, gesture, start, modal_pivot(context, start));
 
     (modal, begin_gesture(gesture, context.area_key))
 }
 
-fn transform(
-    gesture: u64,
-    translate: Option<[f32; 2]>,
-    rotate: Option<f32>,
-    scale: Option<[f32; 2]>,
-) -> ImageEditorCommand {
-    applied(MaskAction::Transform { translate, rotate, scale, pivot: None, gesture: Some(gesture) })
-}
-
-fn angle_from(pivot: RegionPoint, point: RegionPoint) -> f32 {
-    (-(point.y - pivot.y)).atan2(point.x - pivot.x)
-}
-
 fn modal_step(modal: &mut MaskModal, view: &ImageViewTransform, location: RegionPoint) -> Option<ImageEditorCommand> {
-    match modal.kind {
-        MaskModalKind::Move => {
-            let from = mask_at(view, modal.start);
-            let to = mask_at(view, location);
-            let total = [to[0] - from[0], to[1] - from[1]];
-            let step = [total[0] - modal.applied_move[0], total[1] - modal.applied_move[1]];
-
-            modal.applied_move = total;
-
-            (step != [0.0, 0.0]).then(|| transform(modal.gesture, Some(step), None, None))
-        }
-        MaskModalKind::Rotate => {
-            let total = angle_from(modal.pivot, location) - angle_from(modal.pivot, modal.start);
-            let step = total - modal.applied_angle;
-
-            modal.applied_angle = total;
-
-            (step != 0.0).then(|| transform(modal.gesture, None, Some(step), None))
-        }
-        MaskModalKind::Scale => {
-            let before = (modal.start.x - modal.pivot.x).hypot(modal.start.y - modal.pivot.y).max(1.0);
-            let total = (location.x - modal.pivot.x).hypot(location.y - modal.pivot.y) / before;
-            let step = if modal.applied_scale == 0.0 { total } else { total / modal.applied_scale };
-
-            modal.applied_scale = total;
-
-            (step != 1.0).then(|| transform(modal.gesture, None, None, Some([step, step])))
-        }
-    }
+    modal.step_to(location, &|point| mask_at(view, point)).map(applied)
 }
 
 fn moved_past_threshold(start: RegionPoint, point: RegionPoint) -> bool {

@@ -1,4 +1,5 @@
 mod clip_lens_overlays;
+mod clip_mask_transform;
 mod laid_out_media_region;
 mod media_annotation;
 mod media_editor_clip_canvas;

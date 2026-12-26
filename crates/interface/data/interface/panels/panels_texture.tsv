@@ -124,7 +124,7 @@ node	body	0			separator
 node	body	0		244	property	property.distortion	DistortedNoiseTexture.distortion	Amount	number	1.000	
 node	body	0		244	property	property.noise_scale	CloudsTexture.noise_scale	Size	number	0.25	
 node	body	0		244	property	property.nabla	CloudsTexture.nabla	Nabla	number	0.03	
-panel	texture	TEXTURE_PT_influence	Influence		1	0	1fff800000000000000000008000080	
+panel	texture	TEXTURE_PT_influence	Influence		1	0	when context.texture_slot && !context.brush	
 node	body	0	when		active	LineStyleTextureSlot.use_map_time
 node	body	1	when !context.brush && !context.line_style && context.particle_system		property	property.time_factor	ParticleSettingsTextureSlot.time_factor	General Time	number	1.000	
 node	body	0	when		active	LineStyleTextureSlot.use_map_time
@@ -189,10 +189,10 @@ node	body	0	when		active	LineStyleTextureSlot.use_map_alpha
 node	body	1	when !context.brush && context.line_style || !context.brush && !context.line_style && !context.particle_system		property	property.alpha_factor	LineStyleTextureSlot.alpha_factor	Alpha	number	1.000	
 node	body	0	when		active	LineStyleTextureSlot.use_map_alpha
 node	body	1	when !context.brush && context.line_style || !context.brush && !context.line_style && !context.particle_system		property	property.use_map_alpha	LineStyleTextureSlot.use_map_alpha		toggle	0	
-node	body	0			property	property.blend_type	TextureSlot.blend_type	Blend	choice	Mix	
-node	body	0			property	property.color	TextureSlot.color	Color	number	1.000|0.000|1.000	#155
-panel	texture	TEXTURE_PT_mapping	Mapping		0	0	1fff800000000000000000008000080	
-node	body	0			property	property.texture_coords	LineStyleTextureSlot.texture_coords	Coordinates	text		#155
+node	body	0	when context.line_style		property	property.blend_type	TextureSlot.blend_type	Blend	choice	Mix	
+node	body	0	when context.line_style		property	property.color	TextureSlot.color	Color	number	1.000|0.000|1.000	
+panel	texture	TEXTURE_PT_mapping	Mapping		0	0	when context.texture_slot && !context.brush || context.texture_slot && context.sculpt_object	
+node	body	0	when !context.brush		property	property.texture_coords	LineStyleTextureSlot.texture_coords	Coordinates	choice		
 node	body	0	when !context.brush && context.line_style && LineStyleTextureSlot.texture_coords == "UV" && context.object && Object.type == "MESH" || !context.brush && !context.line_style && context.particle_system && LineStyleTextureSlot.texture_coords == "UV" && context.object && Object.type == "MESH" || !context.brush && !context.line_style && !context.particle_system && LineStyleTextureSlot.texture_coords == "UV" && context.object && Object.type == "MESH"		property	property.uv_layer	ParticleSettingsTextureSlot.uv_layer	Map	search		
 node	body	0	when !context.brush && context.line_style && LineStyleTextureSlot.texture_coords == "UV" && !context.object || !context.brush && context.line_style && LineStyleTextureSlot.texture_coords == "UV" && Object.type != "MESH" || !context.brush && !context.line_style && context.particle_system && LineStyleTextureSlot.texture_coords == "UV" && !context.object || !context.brush && !context.line_style && context.particle_system && LineStyleTextureSlot.texture_coords == "UV" && Object.type != "MESH" || !context.brush && !context.line_style && !context.particle_system && LineStyleTextureSlot.texture_coords == "UV" && !context.object || !context.brush && !context.line_style && !context.particle_system && LineStyleTextureSlot.texture_coords == "UV" && Object.type != "MESH"		property	property.uv_layer	ParticleSettingsTextureSlot.uv_layer	Map	text		
 node	body	0	when !context.brush && context.line_style && LineStyleTextureSlot.texture_coords == "OBJECT" || !context.brush && !context.line_style && context.particle_system && LineStyleTextureSlot.texture_coords == "OBJECT" || !context.brush && !context.line_style && !context.particle_system && LineStyleTextureSlot.texture_coords == "OBJECT"		property	property.object	ParticleSettingsTextureSlot.object	Object	reference		
@@ -202,6 +202,14 @@ node	body	0	when !context.brush && context.line_style || !context.brush && !cont
 node	body	0	when !context.brush && context.line_style || !context.brush && !context.line_style && !context.particle_system		property	property.mapping_z	LineStyleTextureSlot.mapping_z	Z	choice	Z	
 node	body	0	when !context.brush && context.line_style || !context.brush && !context.line_style && context.particle_system || !context.brush && !context.line_style && !context.particle_system		property	property.offset	TextureSlot.offset	Offset	number	0.0,0.0,0.0	
 node	body	0	when !context.brush && context.line_style || !context.brush && !context.line_style && context.particle_system || !context.brush && !context.line_style && !context.particle_system		property	property.scale	TextureSlot.scale	Size	number	1.0,1.0,1.0	
+node	body	0	when context.brush		property	property.map_mode	BrushTextureSlot.map_mode	Mapping	choice	Area Plane	
+node	body	0	when context.brush		separator
+node	body	0	when context.brush		property	property.angle	BrushTextureSlot.angle	Angle	number	0°	
+node	body	0	when context.brush		property	property.use_rake	BrushTextureSlot.use_rake	Rake	toggle	0	
+node	body	0	when context.brush		property	property.use_random	BrushTextureSlot.use_random	Random	toggle	0	
+node	body	0	when context.brush		property	property.offset	TextureSlot.offset	Offset	number	0.0,0.0,0.0	
+node	body	0	when context.brush		property	property.scale	TextureSlot.scale	Size	number	1.0,1.0,1.0	
+node	body	0	when context.brush		property	property.texture_sample_bias	Brush.texture_sample_bias	Sample Bias	number	0.000	
 panel	texture	TEXTURE_PT_colors	Colors		1	0	1fff800000000000000000008000085	
 node	body	0			property	property.use_clamp	Texture.use_clamp	Clamp	toggle	0	
 node	body	0			property	property.factor_red	Texture.factor_red	Multiply R	number	1.000	
