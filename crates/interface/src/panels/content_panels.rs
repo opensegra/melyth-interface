@@ -265,6 +265,7 @@ fn stack_kind_of(operation: &PressedOperation, family: &str) -> Option<StackKind
     match operation.template()? {
         PanelTemplate::Modifiers if family == STRIP_MODIFIERS_TAB => Some(StackKind::StripModifier),
         PanelTemplate::Modifiers => Some(StackKind::Modifier),
+        PanelTemplate::ShaderEffects => Some(StackKind::ShaderEffect),
         PanelTemplate::Constraints if family == BONE_CONSTRAINTS_TAB => Some(StackKind::BoneConstraint),
         PanelTemplate::Constraints => Some(StackKind::ObjectConstraint),
         _ => None,

@@ -3,7 +3,8 @@ use melyth_interface_draw::layout_tree::PropertyControl;
 use crate::fields::panel_field::PanelField;
 use crate::hit_path::pressed_operation::PressedOperation;
 use crate::operations::row_operation::PanelTemplate;
-use crate::panels::layout_table::CardSubpanel;
+use crate::panels::effect_layouts::effect_layout;
+use crate::panels::layout_table::{CardLayout, CardSubpanel};
 use crate::panels::modifier_layouts::modifier_layout;
 use crate::panels::node_modifier_panel::node_modifier_nodes;
 use crate::panels::panel_definition::PanelDefinition;
@@ -113,6 +114,7 @@ pub fn stack_panels(kind: StackKind, content: &PropertiesContent, tab: &str) -> 
                 constraint_panels(kind, entry, index, entries.len(), tab)
             }
             StackKind::StripModifier => strip_modifier_panels(entry, index, entries.len(), tab, content),
+            StackKind::ShaderEffect => effect_panels(entry, index, entries.len(), tab, content),
         })
         .collect()
 }
@@ -186,12 +188,34 @@ fn strip_modifier_panels(
     } else {
         TemplateText::StackStripModifierToggles
     };
+    let layout = strip_modifier_layout(entry, index, content);
+
+    card_panels((StackKind::StripModifier, entry, index, count), tab, toggles, layout)
+}
+
+fn effect_panels(
+    entry: &StackEntry,
+    index: usize,
+    count: usize,
+    tab: &str,
+    content: &PropertiesContent,
+) -> Vec<PanelDefinition> {
+    let layout = effect_layout(entry, index, content);
+
+    card_panels((StackKind::ShaderEffect, entry, index, count), tab, TemplateText::StackEffectToggles, layout)
+}
+
+fn card_panels(
+    (kind, entry, index, count): (StackKind, &StackEntry, usize, usize),
+    tab: &str,
+    toggles: TemplateText,
+    layout: Option<CardLayout>,
+) -> Vec<PanelDefinition> {
     let mut header = header_toggles(entry, toggles);
 
-    header.extend(header_operators(StackKind::StripModifier, index, count));
+    header.extend(header_operators(kind, index, count));
 
-    let panel_id = format!("{}.{index}", StackKind::StripModifier.id());
-    let layout = strip_modifier_layout(entry, index, content);
+    let panel_id = format!("{}.{index}", kind.id());
     let (body, subpanels) = layout.map_or_else(Default::default, |found| (found.body, found.subpanels));
     let mut panels = vec![PanelDefinition {
         id: panel_id.clone(),
@@ -350,5 +374,20 @@ mod tests {
         assert_eq!(panels.len(), 3);
         assert_eq!(panels.first().map(|panel| panel.title.as_str()), Some("Action"));
         assert_eq!(panels.get(1).and_then(|panel| panel.parent.as_deref()), Some("OBJECT_PT_bActionConstraint.0"));
+    }
+
+    #[test]
+    fn an_effect_panel_shows_its_settings_and_its_buttons() {
+        let shadow = entry("Shadow", "FX_SHADOW", "ShaderFxShadow", "objects[\"Stroke\"].shader_effects[\"Shadow\"]");
+        let content = PropertiesContent { shader_effects: vec![shadow], ..PropertiesContent::default() };
+        let panels = stack_panels(StackKind::ShaderEffect, &content, "shaderfx");
+
+        assert_eq!(panels.len(), 3);
+        assert_eq!(panels[0].title, "Shadow");
+        assert!(
+            format!("{:?}", panels[0].body)
+                .contains("objects[\\\"Stroke\\\"].shader_effects[\\\"Shadow\\\"].shadow_color")
+        );
+        assert!(!format!("{:?}", panels[0].header).contains("Apply"));
     }
 }

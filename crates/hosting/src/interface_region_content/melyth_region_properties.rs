@@ -158,6 +158,7 @@ fn properties_context_of(
     let holds_bone = part.armature.as_ref().is_some_and(|armature| armature.active_bone.is_some());
     let facts = PropertiesObjectFacts {
         holds_modifiers: kind.holds_modifiers(),
+        holds_shader_effects: kind.grease_pencil().is_some(),
         holds_particles: kind.holds_particles(),
         holds_materials: kind.holds_materials(),
         is_light_or_camera: kind.is_light_or_camera(),

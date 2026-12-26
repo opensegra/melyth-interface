@@ -266,6 +266,7 @@ pub fn add_part_content(part: &ObjectFacts, content: &mut PropertiesContent, own
     }
 
     content.modifiers = stack_entries(&part.modifiers, &format!("{object}.modifiers"));
+    content.shader_effects = stack_entries(&part.shader_effects, &format!("{object}.shader_effects"));
     content.object_constraints = stack_entries(&part.constraints, &format!("{object}.constraints"));
 
     if let Some(material) = &part.active_material {

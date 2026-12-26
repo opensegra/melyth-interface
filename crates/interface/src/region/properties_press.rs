@@ -6,6 +6,7 @@ use melyth_action_values::rigging::cache_file_users::CacheFileUser;
 use melyth_action_values::rigging::constraint_choices::ConstraintDirection;
 use melyth_actions::actions_animation::AnimationAction;
 use melyth_actions::data::DataAction;
+use melyth_actions::grease_pencil_modifier_action::GreasePencilModifierAction;
 use melyth_actions::object::modifier_actions::modifier_action::ModifierAction;
 use melyth_actions::operator_ids::Action;
 use melyth_actions::press_plan::PressPlan;
@@ -199,11 +200,25 @@ fn stack_request_of(engine: &dyn SnapshotReads, editor: &PropertiesEditor, opera
         return strip_modifier_action(operator.verb, name);
     }
 
+    if operator.kind == StackKind::ShaderEffect {
+        return effect_action(operator.verb, name);
+    }
+
     let part = engine.active_part()?;
     let bone =
         engine.object_facts(part).and_then(|object| object.armature?.active_bone).map(|active_bone| active_bone.name);
 
     stack_action_request(operator, part.0, &name, bone.as_deref())
+}
+
+fn effect_action(verb: StackVerb, shaderfx: String) -> Option<Action> {
+    Some(Action::GreasePencilModifier(match verb {
+        StackVerb::Apply | StackVerb::Activate => return None,
+        StackVerb::MoveUp => GreasePencilModifierAction::ShaderfxMoveUp { shaderfx },
+        StackVerb::MoveDown => GreasePencilModifierAction::ShaderfxMoveDown { shaderfx },
+        StackVerb::Duplicate => GreasePencilModifierAction::ShaderfxCopy { shaderfx },
+        StackVerb::Remove => GreasePencilModifierAction::ShaderfxRemove { shaderfx },
+    }))
 }
 
 fn stack_action_request(operator: StackOperator, part: u64, name: &str, bone: Option<&str>) -> Option<Action> {

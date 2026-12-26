@@ -87,6 +87,7 @@ pub enum PanelTemplate {
     RigidBodyWorld,
     RunningJobs,
     Search,
+    ShaderEffects,
     ShapeKeyTree,
     StatusInfo,
     TextureUser,
@@ -98,7 +99,7 @@ pub enum PanelTemplate {
     Waveform,
 }
 
-const TEMPLATES: [(PanelTemplate, &str); 68] = [
+const TEMPLATES: [(PanelTemplate, &str); 69] = [
     (PanelTemplate::Id, "ID"),
     (PanelTemplate::IdPreview, "ID_preview"),
     (PanelTemplate::AnyId, "any_ID"),
@@ -151,6 +152,7 @@ const TEMPLATES: [(PanelTemplate, &str); 68] = [
     (PanelTemplate::Preview, "preview"),
     (PanelTemplate::RigidBodyWorld, "rigid_body_world"),
     (PanelTemplate::Search, "search"),
+    (PanelTemplate::ShaderEffects, "shaderfx"),
     (PanelTemplate::ShapeKeyTree, "shape_key_tree"),
     (PanelTemplate::TextureUser, "texture_user"),
     (PanelTemplate::Track, "track"),

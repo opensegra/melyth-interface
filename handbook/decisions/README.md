@@ -1912,3 +1912,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22470 | Grease Pencil layers, masks and attributes are live lists | [app/melyth.md](app/melyth.md) |
 | D-22471 | List rows are renamed by double-click, and layers and shape keys are dragged | [app/melyth.md](app/melyth.md) |
 | D-22472 | The last Grease Pencil render rows are live | [app/melyth.md](app/melyth.md) |
+| D-22473 | The Effects tab shows an object's shader effects | [app/melyth.md](app/melyth.md) |

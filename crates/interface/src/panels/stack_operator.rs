@@ -27,7 +27,7 @@ impl StackVerb {
 
     pub fn is_offered_by(self, kind: StackKind) -> bool {
         match self {
-            StackVerb::Apply => kind != StackKind::StripModifier,
+            StackVerb::Apply => !matches!(kind, StackKind::StripModifier | StackKind::ShaderEffect),
             StackVerb::Activate => kind == StackKind::StripModifier,
             StackVerb::MoveUp | StackVerb::MoveDown | StackVerb::Duplicate | StackVerb::Remove => true,
         }
@@ -114,5 +114,6 @@ mod tests {
         assert!(StackVerb::Activate.is_offered_by(StackKind::StripModifier));
         assert!(!StackVerb::Activate.is_offered_by(StackKind::Modifier));
         assert!(!StackVerb::Apply.is_offered_by(StackKind::StripModifier));
+        assert!(!StackVerb::Apply.is_offered_by(StackKind::ShaderEffect));
     }
 }

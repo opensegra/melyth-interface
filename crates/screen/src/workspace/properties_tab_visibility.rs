@@ -42,7 +42,6 @@ impl PropertiesTabVisibilityRow {
         }
 
         match self.property.as_str() {
-            "show_properties_effects" => "Effects",
             "show_properties_strip" => "Strip",
             "show_properties_strip_modifier" => "Strip Modifiers",
             _ => &self.property,
@@ -55,7 +54,6 @@ impl PropertiesTabVisibilityRow {
         }
 
         match self.property.as_str() {
-            "show_properties_effects" => "SHADERFX",
             "show_properties_strip_modifier" => "SEQ_STRIP_MODIFIER",
             _ => UNTABBED_ICON,
         }
@@ -63,10 +61,6 @@ impl PropertiesTabVisibilityRow {
 
     pub fn shown(tab: PropertiesTab, property: &str) -> Self {
         Self { property: format!("show_properties_{property}"), tab: Some(tab), arrives: None }
-    }
-
-    pub fn planned(property: &str, arrives: &str) -> Self {
-        Self { property: format!("show_properties_{property}"), tab: None, arrives: Some(arrives.to_owned()) }
     }
 
     pub fn all() -> Vec<PropertiesTabVisibilityRow> {
@@ -80,7 +74,7 @@ impl PropertiesTabVisibilityRow {
             Self::shown(PropertiesTab::Collection, "collection"),
             Self::shown(PropertiesTab::Object, "object"),
             Self::shown(PropertiesTab::Modifiers, "modifiers"),
-            Self::planned("effects", "#158"),
+            Self::shown(PropertiesTab::ShaderEffects, "effects"),
             Self::shown(PropertiesTab::Particles, "particles"),
             Self::shown(PropertiesTab::Physics, "physics"),
             Self::shown(PropertiesTab::Constraints, "constraints"),
