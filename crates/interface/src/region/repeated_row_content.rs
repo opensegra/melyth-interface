@@ -1,5 +1,4 @@
 use melyth_action_values::assets::library::data::block_key::DataBlockKind;
-use melyth_action_values::io::export::property::PropertyValue;
 use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::operator_connection::choice::OperatorChoice;
 use melyth_action_values::operator_connection::choice_words::ChoiceWord;
@@ -14,18 +13,12 @@ use melyth_engine_session::snapshot_reads::SnapshotReads;
 
 use crate::panels::properties_content::{ElementRoots, PropertiesContent};
 use crate::panels::repeated_rows::{CAMERA_BACKGROUND_PANEL, TEXT_BOX_PANEL};
+use crate::region::image_form_content::read_name;
 use crate::region::path_key_quoting::quoted;
 use crate::region::pointer_pickers::{CLIP_POINTER, IMAGE_POINTER, add_pointer_picker};
 use crate::region::strip_tab_reading::read_property;
 
 const IMAGE_SOURCE: &str = "IMAGE";
-
-fn read_name(engine: &dyn SnapshotReads, path: &str) -> Option<String> {
-    match read_property(engine, path)? {
-        PropertyValue::Text(name) | PropertyValue::Choice(name) if !name.is_empty() => Some(name),
-        _ => None,
-    }
-}
 
 fn camera_backgrounds_path(engine: &dyn SnapshotReads, object: &str) -> Option<String> {
     let camera = read_name(engine, &format!("objects[\"{}\"].data.name", quoted(object)))?;
@@ -38,7 +31,8 @@ fn background_roots(root: &str, source: &str, image: Option<&str>, clip: Option<
     let clip = clip.map(|name| format!("movieclips[\"{}\"]", quoted(name)));
     let shown = if source == IMAGE_SOURCE { &image } else { &clip };
     let named = |owner: &str, root: &Option<String>| root.clone().map(|root| (owner.to_owned(), root));
-    let color_space = clip.as_ref().map(|clip| format!("{clip}.colorspace_settings"));
+    let color_space = shown.as_ref().map(|shown| format!("{shown}.colorspace_settings"));
+    let stereo_format = image.as_ref().map(|image| format!("{image}.stereo_3d_format"));
 
     [
         Some(("CameraBackgroundImage".to_owned(), root.to_owned())),
@@ -47,6 +41,7 @@ fn background_roots(root: &str, source: &str, image: Option<&str>, clip: Option<
         named("ID", shown),
         named("Image", &image),
         named("MovieClip", &clip),
+        named("Stereo3dFormat", &stereo_format),
         named("ColorManagedInputColorspaceSettings", &color_space),
     ]
     .into_iter()

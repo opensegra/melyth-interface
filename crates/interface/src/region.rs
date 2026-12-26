@@ -17,6 +17,8 @@ pub mod custom_property_reading;
 pub mod draw_translation;
 pub mod frame_clock;
 pub mod gltf_variant_rows;
+pub mod image_form_content;
+pub mod image_form_requests;
 pub mod image_paint_requests;
 pub mod interface_region;
 pub mod keying_set_rows;

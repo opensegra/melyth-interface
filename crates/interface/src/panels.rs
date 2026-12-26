@@ -72,6 +72,7 @@ pub mod strip_modifier_layouts;
 pub mod stroke_layer_rows;
 pub mod studio_light_rows;
 pub mod subject_condition;
+pub mod template_form_rows;
 pub mod template_texts;
 pub mod template_widgets;
 pub mod theme_definition_keys;

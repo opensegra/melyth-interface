@@ -43,12 +43,13 @@ node	body	0	3ff36dfffffffffffffffffffffffffff		property	property.use_placeholder
 panel	output	RENDER_PT_output_views	Views	RENDER_PT_output	0	0	1a48000000000000000000000000000	
 node	body	0			operator	template.image_views	Image Views		
 panel	output	RENDER_PT_output_color_management	Color Management	RENDER_PT_output	1	0		
-node	body	0			property	property.color_management	ImageFormatSettings.color_management	 	choice	Follow Scene	
-node	body	0	when		active	render.save_output
+node	body	0			active	render.save_output
+node	body	1			property	property.color_management	ImageFormatSettings.color_management	 	expanded	Follow Scene	
 node	body	1	when render.image_settings.has_linear_colorspace && render.image_settings.color_management == "OVERRIDE"		property	property.name	ColorManagedInputColorspaceSettings.name	Color Space	choice		
-node	body	0			property	property.display_device	ColorManagedDisplaySettings.display_device	Display	choice	sRGB	
-node	body	0			separator
-node	body	0			operator	template.colormanaged_view_settings	Colormanaged View Settings		
+node	body	1	when !render.image_settings.has_linear_colorspace		enabled	render.image_settings.color_management == "OVERRIDE"
+node	body	2			property	property.display_device	ColorManagedDisplaySettings.display_device	Display	choice	sRGB	
+node	body	2			separator
+node	body	2			operator	template.colormanaged_view_settings	Colormanaged View Settings		
 panel	output	RENDER_PT_output_pixel_density	Pixel Density	RENDER_PT_output	1	0		
 node	body	0			property	property.ppm_factor	RenderSettings.ppm_factor	Pixels	number	72.00	
 node	body	0			label	Unit

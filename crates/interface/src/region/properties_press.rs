@@ -21,6 +21,7 @@ use crate::region::animated_action_rows::action_row_operator_request;
 use crate::region::brush_texture_rows::brush_texture_operator_request;
 use crate::region::cache_file_cards::{cache_file_request, is_cache_file_command};
 use crate::region::custom_property_reading::custom_property_operator_request;
+use crate::region::image_form_requests::image_form_request;
 use crate::region::light_link_reading::light_link_unlink_request;
 use crate::region::list_row_edits::list_row_drop_action;
 use crate::region::live_property_reading::parse_engine_path;
@@ -100,6 +101,7 @@ fn press_action_of(
             .or_else(|| custom_property_operator_request(*operator, choice))
             .or_else(|| constraint_card_request(engine, editor.content(), (*operator, choice)))
             .or_else(|| light_link_unlink_request(engine, *operator, choice))
+            .or_else(|| image_form_request(engine, *operator, choice))
             .or_else(|| repeated_row_request(engine, *operator, choice)),
         _ => None,
     }

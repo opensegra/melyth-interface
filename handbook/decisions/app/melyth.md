@@ -14153,3 +14153,24 @@ order in it, are not covered.
 
 **Proved by** `a_child_collection_is_indented_and_marks_its_bones`, `a_bone_collection_lands_inside_any_other_but_not_its_own_child`,
 `the_remove_button_names_the_active_member`, `the_chosen_member_stays_active_when_the_list_changes`: written, not yet run.
+
+## D-23315 · A form that several panels share is a table, and output color overrides edit the output
+
+**Where:** `crates/interface/src/panels/template_form_rows.rs`, `crates/interface/data/interface/panels/panels_template_forms.tsv`, `crates/interface/src/region/image_form_content.rs`
+
+2026-12-26: the image, image format, views, stereo and view settings forms were template rows that drew nothing. Each form is now a panel of its
+own table family, and `template_form_rows.rs` lists which panel puts which form in the place of its template row. The rows are rooted like the
+rows of the panel that holds them, so one image form serves the image texture, an image empty and a camera's background images. A form whose
+owner is missing draws nothing.
+
+The buttons of an image form name the image, or the image user, whose rows they stand beside: Save, Discard, Pack, Unpack, Reload, the file
+browser and Match Movie Length. They do not depend on an Image Editor being open.
+
+The rows of Output's Color Management edited the scene's settings even when Override was chosen. With Override they now read and write the
+output's own view and display settings; with Follow Scene they show the scene's and cannot be changed. The Encoding panel's Display row follows
+the same choice.
+
+Not covered: the curve of the output's own view settings has no owner in the engine yet, and the layer and pass choice of a multilayer image.
+
+**Proved by** `every_form_has_rows`, `an_empty_image_shows_the_settings_of_its_image`, `the_output_panel_draws_the_format_settings`,
+`a_loaded_image_names_its_size_and_channels`: written, not yet run.
