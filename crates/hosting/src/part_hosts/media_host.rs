@@ -12,6 +12,7 @@ use melyth_interface::media_editors::media_editor_operators::MediaEditorOperator
 use melyth_interface::media_editors::media_editor_snapshot::MediaContent;
 use melyth_interface::media_editors::melyth_media_editors_poll_reads::{insert_media_poll_reads, insert_shown_reads};
 use melyth_interface::media_editors::sequencer_panel_content::add_sequencer_panel_content;
+use melyth_interface::media_editors::sequencer_time_actions::{sequencer_frame_action, sequencer_jump_action};
 use melyth_interface::panels::properties_content::PropertiesContent;
 use melyth_interface::region::annotation_canvas::AnnotationCanvasShown;
 use melyth_interface::region::annotation_panel::side_panel_annotation_content;
@@ -50,6 +51,10 @@ use melyth_interface_draw::draw_list::PictureId;
 const PREVIEW_ANNOTATIONS_PATH: &str = "scene.sequence_editor.view.preview_overlay.show_annotation";
 
 pub struct MediaPartHost;
+
+fn shows_the_sequencer(area: &ScreenArea) -> bool {
+    area.typed_region::<MediaPartRegion>().is_some_and(|media| media.kind == MediaEditorKind::Sequencer)
+}
 
 impl PartHost for MediaPartHost {
     fn refresh_values(&self, area: &mut ScreenArea, refresh: &mut AreaRefresh<'_>) -> RefreshEnd {
@@ -143,10 +148,18 @@ impl PartHost for MediaPartHost {
 
     fn set_property(
         &self,
-        _area: &mut ScreenArea,
+        area: &mut ScreenArea,
         run: &mut AreaCommandRun<'_>,
         property: &PropertySet<'_>,
     ) -> Vec<AreaCommand> {
+        if let Some(action) =
+            sequencer_frame_action(property.path, property.value).filter(|_| shows_the_sequencer(area))
+        {
+            run.outcome.engine_changed |= run.melyth.engine.start_or_apply_action(action).is_ok();
+
+            return Vec::new();
+        }
+
         let area_key = editor_area_key(&run.key.0, run.key.1);
         let Some(changed) = changed_area_row(&area_key, property.path, property.value) else {
             return applied_property(run, property);
@@ -160,7 +173,7 @@ impl PartHost for MediaPartHost {
 
     fn run_operator(
         &self,
-        _area: &mut ScreenArea,
+        area: &mut ScreenArea,
         run: &mut AreaCommandRun<'_>,
         press: &OperatorPress<'_>,
     ) -> Vec<AreaCommand> {
@@ -170,6 +183,16 @@ impl PartHost for MediaPartHost {
 
             run.melyth.note_unpublished_change();
             run.outcome.adopt_applied(stored, press.operation, press.area_id);
+
+            return Vec::new();
+        }
+
+        if let PressedOperation::Timeline(operation) = press.operation
+            && let Some(action) = sequencer_jump_action(*operation).filter(|_| shows_the_sequencer(area))
+        {
+            let applied = run.melyth.engine.start_or_apply_action(action).is_ok();
+
+            run.outcome.adopt_applied(applied, press.operation, press.area_id);
 
             return Vec::new();
         }
