@@ -1,9 +1,10 @@
-use melyth_interface_draw::draw_list::DrawItem;
-use melyth_interface_draw::point_rect::PointRect;
 use melyth_foundation::interface_theme::drawn_theme::drawn_theme;
 use melyth_interface::glyph_atlas::GlyphAtlas;
+use melyth_interface::hit_path::drag_payload::DragPayload;
 use melyth_interface::screen::interface_screen::InterfaceScreen;
 use melyth_interface::screen::screen_area_tree::{ScreenAreaTree, ScreenEditor};
+use melyth_interface_draw::draw_list::DrawItem;
+use melyth_interface_draw::point_rect::PointRect;
 
 const SYSTEM_FONT_PATH: &str = "/System/Library/Fonts/SFNS.ttf";
 const WINDOW_WIDTH_POINTS: f32 = 1200.0;
@@ -48,7 +49,7 @@ fn a_carried_drag_accents_the_target_under_the_pointer_and_forgets_it_on_release
         return Err("no shown screen".into());
     };
 
-    state.carry_drag("node_group:Array".to_owned(), PointRect::new(10.0, 10.0, 40.0, 40.0));
+    state.carry_drag(DragPayload::Named("node_group:Array".to_owned()), PointRect::new(10.0, 10.0, 40.0, 40.0));
 
     assert!(state.carry_drag_over(Some(OVER)), "the first target under the pointer is a change");
     assert!(!state.carry_drag_over(Some(OVER)), "the same target again is not");

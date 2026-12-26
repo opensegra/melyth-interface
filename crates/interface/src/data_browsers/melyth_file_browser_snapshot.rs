@@ -237,7 +237,7 @@ fn sort_of(sort: FileSortMethod) -> BrowserSortColumn {
 
 fn file_sort_of(sort: BrowserSortColumn) -> FileSortMethod {
     match sort {
-        BrowserSortColumn::Name => FileSortMethod::Name,
+        BrowserSortColumn::Name | BrowserSortColumn::AssetCatalog => FileSortMethod::Name,
         BrowserSortColumn::Extension => FileSortMethod::FileExtension,
         BrowserSortColumn::Modified => FileSortMethod::Modified,
         BrowserSortColumn::Size => FileSortMethod::Size,
@@ -355,6 +355,7 @@ fn browser_entry(entry: &FileBrowserEntry, index: usize, state: &mut FileBrowser
 
     BrowserEntry {
         thumbnail,
+        dragged: None,
         path: entry.path.clone(),
         name: entry.name.clone(),
         icon: kind_icon(entry.kind).to_owned(),

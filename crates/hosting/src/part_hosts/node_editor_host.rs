@@ -211,7 +211,7 @@ pub fn drop_on_node_area(
     melyth: &mut MelythEngine,
     entry: &mut ScreenEntry,
     point: RegionPoint,
-    operator_at: impl FnOnce([f32; 2]) -> NodeEditorOperator,
+    operator_at: impl FnOnce([f32; 2]) -> Option<NodeEditorOperator>,
 ) -> bool {
     let ScreenEntry { screen, hosts, .. } = entry;
     let Some(workspace) = screen.shown_workspace().map(str::to_owned) else { return false };
@@ -224,7 +224,8 @@ pub fn drop_on_node_area(
     let Some(animated) = area.typed_region_mut::<AnimatedNodeEditor>() else { return false };
 
     let place = hosts.node_place(&(workspace, area_id), animated.kind).clone();
-    let operator = operator_at(animated.region.node_view().tree_point(local));
+    let Some(operator) = operator_at(animated.region.node_view().tree_point(local)) else { return false };
+
     let added = matches!(apply_node_editor_operator(melyth, &place, operator), NodeEditorOutcome::Applied(true));
 
     if added {

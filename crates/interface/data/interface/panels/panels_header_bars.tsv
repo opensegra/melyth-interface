@@ -467,7 +467,7 @@ node	body	0	when context.space_data && Space.type == "FILE_BROWSER" && SpaceFile
 node	body	0	when context.space_data && Space.type == "FILE_BROWSER" && SpaceFileBrowser.browse_mode == "ASSETS"		spacer
 node	body	0	when context.space_data && Space.type == "FILE_BROWSER" && SpaceFileBrowser.browse_mode == "ASSETS" && FileSelectParams.asset_library_reference != "LOCAL" && FileSelectParams.asset_library_reference != "ESSENTIALS"		operator	popover.ASSETBROWSER_PT_import_settings	Import Settings		
 node	body	0	when context.space_data && Space.type == "FILE_BROWSER" && SpaceFileBrowser.browse_mode == "ASSETS"		spacer
-node	body	0	when context.space_data && Space.type == "FILE_BROWSER" && SpaceFileBrowser.browse_mode == "ASSETS"		property	property.display_type	FileSelectParams.display_type		choice	Vertical List	
+node	body	0	when context.space_data && Space.type == "FILE_BROWSER" && SpaceFileBrowser.browse_mode == "ASSETS"		operator	popover.ASSETBROWSER_PT_display		IMGDISPLAY	
 node	body	0			row	0
 node	body	1	when		width	8
 node	body	2	when context.space_data && Space.type == "FILE_BROWSER" && SpaceFileBrowser.browse_mode == "ASSETS"		property	property.filter_search	FileSelectParams.filter_search		text			VIEWZOOM

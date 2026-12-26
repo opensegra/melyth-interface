@@ -281,14 +281,6 @@ fn header_read(snapshot: &FileBrowserSnapshot, shows_menus: bool) -> HashMap<Str
 }
 
 fn header_fields(snapshot: &FileBrowserSnapshot) -> HashMap<String, BarField> {
-    let display = BarField {
-        label: Some(String::new()),
-        icon: Some(snapshot.display_mode.icon().to_owned()),
-        options: Some(DISPLAY_MODE_OPTIONS.clone()),
-        tooltip: Some("Display Mode".to_owned()),
-        enabled: snapshot.unavailable_note.is_none(),
-        ..BarField::bound(DISPLAY_MODE_PATH)
-    };
     let search = BarField {
         label: Some("Search".to_owned()),
         tooltip: Some("Filter by name".to_owned()),
@@ -297,24 +289,20 @@ fn header_fields(snapshot: &FileBrowserSnapshot) -> HashMap<String, BarField> {
         ..BarField::bound(SEARCH_PATH)
     };
 
-    HashMap::from([
-        ("FileSelectParams.display_type".to_owned(), display),
-        ("FileSelectParams.filter_search".to_owned(), search),
-    ])
+    HashMap::from([("FileSelectParams.filter_search".to_owned(), search)])
 }
 
 fn header_operations(snapshot: &FileBrowserSnapshot, options_shown: bool) -> HashMap<String, BarOperation> {
     let available = snapshot.unavailable_note.is_none();
-    let filter = BarOperation::Pressed {
-        operation: PressedOperation::FileBrowser(FileBrowserCommand::OpenPopup {
-            popup: FileBrowserPopover::FilterSettings,
-        }),
-        icon: Some("FILTER".to_owned()),
-        tooltip: "Filter Settings".to_owned(),
+    let popover = |popup: FileBrowserPopover, icon: Option<&str>, tooltip: &str| BarOperation::Pressed {
+        operation: PressedOperation::FileBrowser(FileBrowserCommand::OpenPopup { popup }),
+        icon: icon.map(str::to_owned),
+        tooltip: tooltip.to_owned(),
         look: Some(RowLook::PLAIN.menu()),
         label: None,
         enabled: available,
     };
+    let display_icon = snapshot.display_mode.icon();
     let details = BarOperation::Pressed {
         operation: PressedOperation::FileBrowser(FileBrowserCommand::ToggleAssetDetails),
         icon: Some("PREFERENCES".to_owned()),
@@ -325,7 +313,18 @@ fn header_operations(snapshot: &FileBrowserSnapshot, options_shown: bool) -> Has
     };
 
     HashMap::from([
-        ("popover.ASSETBROWSER_PT_filter".to_owned(), filter),
+        (
+            "popover.ASSETBROWSER_PT_display".to_owned(),
+            popover(FileBrowserPopover::AssetDisplay, Some(display_icon), "Display Settings"),
+        ),
+        (
+            "popover.ASSETBROWSER_PT_filter".to_owned(),
+            popover(FileBrowserPopover::AssetFilter, Some("FILTER"), "Filter"),
+        ),
+        (
+            "popover.ASSETBROWSER_PT_import_settings".to_owned(),
+            popover(FileBrowserPopover::AssetImport, None, "Import Settings"),
+        ),
         (icon_keyed(REGION_TOGGLE, "PREFERENCES"), details),
     ])
 }
@@ -349,10 +348,7 @@ fn area_header_rows(snapshot: &FileBrowserSnapshot, shows_menus: bool, options_s
 }
 
 fn area_header_shown(snapshot: &FileBrowserSnapshot) -> HashMap<String, ShownValue> {
-    HashMap::from([
-        (SEARCH_PATH.to_owned(), ShownValue::Text(snapshot.search.to_owned())),
-        (DISPLAY_MODE_PATH.to_owned(), ShownValue::Choice(snapshot.display_mode.identifier().to_owned())),
-    ])
+    HashMap::from([(SEARCH_PATH.to_owned(), ShownValue::Text(snapshot.search.to_owned()))])
 }
 
 pub fn lay_out_area_header(

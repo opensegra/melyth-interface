@@ -1,4 +1,5 @@
 use crate::glyph_atlas::text_measure::TextMeasure;
+use crate::hit_path::drag_payload::DragPayload;
 use crate::hit_path::hit_list::HitList;
 use crate::hit_path::menu_choice::{ChoiceMenuOperation, MenuChoice};
 use crate::hit_path::pressed_operation::OperationChoice;
@@ -172,7 +173,7 @@ impl AssetShelfDockRegion {
                 self.gesture = None;
 
                 if let Some(payload) = self.shelf.entry(entry).and_then(|shown| shown.drag_payload.clone()) {
-                    reply.commands.push(RegionCommand::StartDrag { payload, from: rect });
+                    reply.commands.push(RegionCommand::StartDrag { payload: DragPayload::Named(payload), from: rect });
                 }
             }
             None => self.forward(event, reply),

@@ -13901,3 +13901,24 @@ playback is stopped centres it.
 call always plays forwards here.
 
 **Proved by** tests in the first three source files above: written, not yet run.
+
+## D-22498 · The Asset Browser's settings, filters, sorting and drag and drop
+
+**Where:** `crates/interface/src/data_browsers/asset_browser_settings.rs`, `crates/interface/src/hit_path/drag_payload.rs`, `crates/hosting/src/ffi_screen/dropped_asset.rs`, `crates/hosting/src/ffi_screen/melyth_popup_hosted.rs`
+
+2026-12-26: the Asset Browser has its three header popovers: Display Settings, Filter and Import Settings. Each area holds its own
+settings. Assets are filtered by kind and by access, and sorted by name or by catalogue. An asset without a catalogue comes
+last.
+
+A click selects an asset and a drag carries it. The drop follows what is under the pointer: a property field, a 3D view or a node
+editor. A library asset is imported by the chosen method first, and the import and the placement are one undo step. If nothing can
+take the placement, the import stays.
+
+The popovers of the File Browser and the Asset Browser open through one hosted popover kind, `HostedKey::Browser`. Before this, the
+Display and Filter arrows of the File Browser opened nothing.
+
+**Limits:** a brush or an action cannot be dropped. An asset that exists only online cannot be dragged. A library asset dropped on a
+property field is taken only by a material slot.
+
+**Proved by** tests in `asset_browser_settings.rs`, `drag_payload.rs`, `dropped_asset.rs` and `file_browser_region_behaviour.rs`: written,
+not yet run.

@@ -28,8 +28,7 @@ fn the_asset_browser_header_draws_its_recorded_rows_in_the_reference_s_order() {
         ..FileBrowserSnapshot::default()
     };
     let ids = drawn_ids(&area_header_rows(&snapshot, true, false));
-    let filter =
-        PressedOperation::FileBrowser(FileBrowserCommand::OpenPopup { popup: FileBrowserPopover::FilterSettings });
+    let opens = |popup| PressedOperation::FileBrowser(FileBrowserCommand::OpenPopup { popup }).control_id();
     let details = PressedOperation::FileBrowser(FileBrowserCommand::ToggleAssetDetails);
 
     assert_eq!(
@@ -40,9 +39,9 @@ fn the_asset_browser_header_draws_its_recorded_rows_in_the_reference_s_order() {
             "menu.ASSETBROWSER_MT_select".to_owned(),
             "menu.ASSETBROWSER_MT_library".to_owned(),
             "menu.ASSETBROWSER_MT_catalog".to_owned(),
-            DISPLAY_MODE_PATH.to_owned(),
+            opens(FileBrowserPopover::AssetDisplay),
             SEARCH_PATH.to_owned(),
-            filter.control_id(),
+            opens(FileBrowserPopover::AssetFilter),
             details.control_id(),
         ]
     );

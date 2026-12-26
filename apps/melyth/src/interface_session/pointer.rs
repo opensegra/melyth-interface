@@ -1,13 +1,15 @@
 use super::*;
+use melyth_hosting::ffi_screen::dropped_asset::{dropped_asset_in_area, dropped_asset_on_property};
 use melyth_hosting::ffi_screen::melyth_screen_pointer_keys::{
     PointerRowEvent, pointer_operations_of, smart_zoom_operation_of, wheel_operation_of,
 };
+use melyth_interface::hit_path::drag_payload::DragPayload;
 use melyth_interface::hit_path::region_event::LogicalPointerButton;
 use melyth_interface::screen::melyth_screen_operator::OperatorEventOutcome;
 use melyth_interface::screen::melyth_screen_pointer_keys::{PRESS_VALUE, drag_direction_of};
 
 impl InterfaceSession {
-    pub fn carry_drag(&mut self, payload: String, from: PointRect) {
+    pub fn carry_drag(&mut self, payload: DragPayload, from: PointRect) {
         if let Some(screen) = self.entry.screen.shown_screen_mut() {
             screen.carry_drag(payload, from);
         }
@@ -44,9 +46,14 @@ impl InterfaceSession {
         let Some(screen) = self.entry.screen.shown_screen_mut() else { return false };
         let Some(carried) = screen.take_carried_drag() else { return false };
 
-        let dropped = match target.and_then(|target| target.property_path) {
-            Some(path) => dropped_on_property(&mut self.melyth, &path, &carried.payload),
-            None => drop_node_asset(&mut self.melyth, &mut self.entry, point, &carried.payload),
+        let property_path = target.and_then(|target| target.property_path);
+        let dropped = match (&carried.payload, property_path) {
+            (DragPayload::Named(name), Some(path)) => dropped_on_property(&mut self.melyth, &path, name),
+            (DragPayload::Named(name), None) => drop_node_asset(&mut self.melyth, &mut self.entry, point, name),
+            (DragPayload::Asset(asset), Some(path)) => dropped_asset_on_property(&mut self.melyth, &path, asset),
+            (DragPayload::Asset(asset), None) => {
+                dropped_asset_in_area(&mut self.melyth, &mut self.entry, point, self.pixels_per_point, asset)
+            }
         };
 
         if dropped {

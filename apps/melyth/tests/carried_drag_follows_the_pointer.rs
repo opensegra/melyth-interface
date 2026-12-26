@@ -1,8 +1,9 @@
 use melyth_app::component_shot::offscreen_surface;
 use melyth_app::interface_session::InterfaceSession;
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
+use melyth_interface::hit_path::drag_payload::DragPayload;
 use melyth_interface::hit_path::region_event::{KeyModifiers, LogicalPointerButton, RegionEvent};
 use melyth_interface::screen::screen_area_tree::{ScreenAreaTree, ScreenEditor};
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 const WIDTH_POINTS: f32 = 1280.0;
 const HEIGHT_POINTS: f32 = 772.0;
@@ -55,7 +56,7 @@ fn a_carried_drag_accents_the_field_under_the_pointer_and_lets_go_on_release() {
 
     assert_eq!(session.carried_drag_over(), None, "nothing is carried before a drag starts");
 
-    session.carry_drag(CARRIED.to_owned(), PointRect::new(0.0, 0.0, 40.0, 40.0));
+    session.carry_drag(DragPayload::Named(CARRIED.to_owned()), PointRect::new(0.0, 0.0, 40.0, 40.0));
     session.respond(&moved(over));
 
     assert_eq!(session.carried_drag_over(), Some(rect), "the field under the pointer is the accented target: {field}");

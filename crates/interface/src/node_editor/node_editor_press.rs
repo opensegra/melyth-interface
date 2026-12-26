@@ -13,6 +13,7 @@ use melyth_action_values::rigging::node_tree::id::NodeTreeId;
 use melyth_action_values::rigging::node_tree_data::ShaderOwner;
 use melyth_action_values::rigging::part_selection::SelectAllAction;
 use melyth_actions::actions_nodes::NodeAction;
+use melyth_actions::actions_nodes::added_node_subject::AddedNodeSubject;
 use melyth_actions::actions_nodes::nodes_actions::NodeRead;
 use melyth_actions::actions_sculpt::SculptAction;
 use melyth_actions::data::DataAction;
@@ -51,7 +52,7 @@ use crate::node_editor::new_node_press::{
 };
 use crate::node_editor::node_editor_snapshot::{GeometryNodesContext, NodeEditorKind, TextureTreeKind};
 use crate::node_editor::node_value_path::{HeaderField, NodeValuePath, SocketSideWord};
-use crate::operations::node_editor_operator::{GizmoDrag, InsertRequest, NodeEditorOperator};
+use crate::operations::node_editor_operator::{DroppedDataBlock, GizmoDrag, InsertRequest, NodeEditorOperator};
 use crate::view_state::node_editor_place::NodeEditorPlace;
 
 pub struct NodeTranslation {
@@ -518,6 +519,15 @@ fn tree_operator_press(
         NodeEditorOperator::AddGroupAsset { asset, location } => {
             PressPlan::of_action(NodeAction::AddNodeGroupAsset { tree, asset: asset.clone(), location: *location })
         }
+        NodeEditorOperator::AddDataBlock { block, location } => PressPlan::of_action(NodeAction::AddDataBlockNode {
+            tree,
+            location: *location,
+            added: match *block {
+                DroppedDataBlock::Object(object) => AddedNodeSubject::Object { object },
+                DroppedDataBlock::Collection(collection) => AddedNodeSubject::Collection { collection },
+                DroppedDataBlock::Material(material) => AddedNodeSubject::Material { material },
+            },
+        }),
         NodeEditorOperator::AddGroupInputNode { location, shown_sockets } => edit_nodes_plan(
             tree,
             NodeOperation::AddGroupInputNode { location: *location, shown_sockets: shown_sockets.clone() },

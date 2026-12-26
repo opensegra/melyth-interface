@@ -1,5 +1,8 @@
 use crate::app_windows::app_window_snapshot::AppWindowSnapshot;
+use crate::data_browsers::asset_browser_settings::AssetBrowserSettings;
+use crate::hit_path::drag_payload::DraggedAsset;
 use melyth_interface_draw::draw_list::PictureId;
+use std::sync::Arc;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
 pub enum BrowserKind {
@@ -65,11 +68,21 @@ pub enum BrowserSortColumn {
     Extension,
     Modified,
     Size,
+    AssetCatalog,
 }
 
 impl BrowserSortColumn {
     pub const ALL: [BrowserSortColumn; 4] =
         [BrowserSortColumn::Name, BrowserSortColumn::Extension, BrowserSortColumn::Modified, BrowserSortColumn::Size];
+
+    const OF_ASSETS: [BrowserSortColumn; 2] = [BrowserSortColumn::Name, BrowserSortColumn::AssetCatalog];
+
+    pub fn listed_for(kind: BrowserKind) -> &'static [BrowserSortColumn] {
+        match kind {
+            BrowserKind::Files => &BrowserSortColumn::ALL,
+            BrowserKind::Assets => &BrowserSortColumn::OF_ASSETS,
+        }
+    }
 
     pub fn identifier(self) -> &'static str {
         match self {
@@ -77,6 +90,7 @@ impl BrowserSortColumn {
             BrowserSortColumn::Extension => "FILE_SORT_EXTENSION",
             BrowserSortColumn::Modified => "FILE_SORT_TIME",
             BrowserSortColumn::Size => "FILE_SORT_SIZE",
+            BrowserSortColumn::AssetCatalog => "ASSET_CATALOG",
         }
     }
 
@@ -86,11 +100,15 @@ impl BrowserSortColumn {
             BrowserSortColumn::Extension => "Extension",
             BrowserSortColumn::Modified => "Modified Date",
             BrowserSortColumn::Size => "Size",
+            BrowserSortColumn::AssetCatalog => "Asset Catalog",
         }
     }
 
     pub fn of_identifier(identifier: &str) -> Option<BrowserSortColumn> {
-        BrowserSortColumn::ALL.into_iter().find(|sort| sort.identifier() == identifier)
+        BrowserSortColumn::ALL
+            .into_iter()
+            .chain([BrowserSortColumn::AssetCatalog])
+            .find(|sort| sort.identifier() == identifier)
     }
 }
 
@@ -138,6 +156,7 @@ pub struct BrowserEntry {
     pub tooltip: String,
     pub selected: bool,
     pub thumbnail: Option<PictureId>,
+    pub dragged: Option<Arc<DraggedAsset>>,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -254,6 +273,8 @@ pub struct FileBrowserSnapshot {
     pub data_block_filters: Vec<BrowserKindFilter>,
     pub shows_asset_details: bool,
     pub asset_details: Option<AssetDetails>,
+    pub asset_settings: AssetBrowserSettings,
+    pub links_assets: bool,
 }
 
 impl FileBrowserSnapshot {

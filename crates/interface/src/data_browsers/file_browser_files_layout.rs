@@ -154,13 +154,14 @@ fn tile_padding_points(unit: f32) -> f32 {
     TILE_PADDING_UNITS * unit
 }
 
+fn list_image_side(rect: PointRect, unit: f32) -> f32 {
+    if rect.height > unit { rect.height - 2.0 * tile_padding_points(unit) } else { ICON_SIDE_POINTS }
+}
+
 fn list_icon_rect(rect: PointRect, unit: f32) -> PointRect {
-    PointRect::new(
-        rect.x + tile_padding_points(unit),
-        rect.y + 0.5 * (rect.height - ICON_SIDE_POINTS),
-        ICON_SIDE_POINTS,
-        ICON_SIDE_POINTS,
-    )
+    let side = list_image_side(rect, unit);
+
+    PointRect::new(rect.x + tile_padding_points(unit), rect.y + 0.5 * (rect.height - side), side, side)
 }
 
 fn list_name_rect(rect: PointRect, columns: Option<DetailColumns>, unit: f32) -> PointRect {
@@ -192,7 +193,14 @@ fn place_list_entry(
     let unit = painter.unit();
     let icon_rect = list_icon_rect(rect, unit);
 
-    painter.push_icon(icon_rect, &entry.icon, dimmed_if_hidden(colour, entry));
+    match entry.thumbnail.filter(|_| rect.height > unit) {
+        Some(picture) => painter.draw.push(DrawItem::Picture(PictureMark {
+            rect: icon_rect,
+            picture,
+            tint: dimmed_if_hidden(PICTURE_TINT, entry),
+        })),
+        None => painter.push_icon(icon_rect, &entry.icon, dimmed_if_hidden(colour, entry)),
+    }
     if !renamed {
         painter.push_text(&entry.name, list_name_rect(rect, columns, unit), TextAlignment::Left, colour);
     }
@@ -359,7 +367,10 @@ pub fn lay_out_entries(
             let entry_name_label = recorded_tooltip(ENTRY_NAME_PATH).unwrap_or_default();
 
             painter.place_row(
-                &cell_row(CellWidget::field(RENAME_PATH, &entry_name_label, PropertyControl::Text), &CellShown::described(&entry_name_label)),
+                &cell_row(
+                    CellWidget::field(RENAME_PATH, &entry_name_label, PropertyControl::Text),
+                    &CellShown::described(&entry_name_label),
+                ),
                 field_rect,
                 LeafNeighbours::default(),
             );

@@ -1,3 +1,4 @@
+pub mod asset_browser_settings;
 pub mod asset_details_layout;
 pub(crate) mod browser_colours;
 pub mod browser_reads;
