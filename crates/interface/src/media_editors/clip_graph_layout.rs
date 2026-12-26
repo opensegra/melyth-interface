@@ -2,14 +2,15 @@ use crate::hit_path::hit_list::{HitAction, HitTarget, WidgetKind};
 use crate::hit_path::pressed_operation::PressedOperation;
 use crate::layout::widget_identity::widget_id_of;
 use crate::media_editors::media_widget_press::MediaWidgetPress;
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::media_editors::clip_canvas_snapshot::{
     ClipCanvas, ClipGraphCanvas, ClipGraphCurve, ClipGraphCurveKind, ClipGraphKnot,
 };
 use crate::media_editors::media_colours::{clip_back, rgba_of_hex};
 use crate::media_editors::media_painter::MediaPainter;
+use crate::media_editors::time_strip::paint_clip_time;
 
 const GRID_STEPS: usize = 10;
 const ACTIVE_LINE_WIDTH_POINTS: f32 = 2.0;
@@ -180,4 +181,5 @@ pub fn lay_out_clip_graph(painter: &mut MediaPainter<'_>, area: PointRect, canva
     }
 
     painter.pop_clip();
+    paint_clip_time(painter, area, canvas.graph.frame_range, canvas.scene_clock);
 }

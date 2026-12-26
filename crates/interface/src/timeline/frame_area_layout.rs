@@ -1,9 +1,10 @@
+use crate::region::frame_clock::FrameClock;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface_draw::draw_list::{RoundBox, RoundedCorners};
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::timeline::cache_strip_layout::paint_cache_strips;
-use crate::timeline::frame_view::FrameView;
+use crate::timeline::frame_view::{FrameView, visible_multiples};
 use crate::timeline::timeline_colours::{
     MINOR_GRID, OUTSIDE_RANGE, PLAYHEAD_SHADOW, RANGE_EDGE, frame_area_back, key_fill_colour, major_grid,
     outside_preview_colour, playhead_colour, playhead_text, scrub_back, scrub_text, selected_key_fill_colour,
@@ -35,7 +36,7 @@ pub fn grid_steps_of(
     snapshot: &TimelineSnapshot,
     view: &FrameView,
 ) -> FrameGridSteps {
-    let label_width = painter.ruler_label_width(view.range.first, view.range.last);
+    let label_width = painter.ruler_label_width(&snapshot.clock, [view.range.first, view.range.last]);
     let smallest_gap = SMALLEST_GRID_GAP_POINTS.max(label_width);
     let base = snapshot.frames_per_second.round().max(1.0) as i64;
     let points_per_frame = view.points_per_frame();
@@ -44,14 +45,6 @@ pub fn grid_steps_of(
         .filter(|minor| points_per_frame * (*minor as f32) > SMALLEST_GRID_GAP_POINTS / MINOR_GAP_DIVISOR);
 
     FrameGridSteps { major, minor }
-}
-
-fn visible_multiples(view: &FrameView, step: i64) -> std::ops::RangeInclusive<i64> {
-    let step_frames = step.max(1) as f32;
-    let first = (view.range.first / step_frames).ceil() as i64;
-    let last = (view.range.last / step_frames).floor() as i64;
-
-    first..=last
 }
 
 pub fn lay_out_frame_area(
@@ -71,7 +64,7 @@ pub fn lay_out_frame_area(
     painter.push_clip(area);
     paint_range_shading(painter, geometry, snapshot, view);
     paint_grid(painter, geometry, view, &steps);
-    paint_ruler(painter, geometry, view, &steps);
+    paint_ruler(painter, geometry, &snapshot.clock, view, &steps);
     paint_cache_strips(painter, geometry, snapshot, view);
     paint_keys(painter, geometry, snapshot, view);
     paint_playhead(painter, geometry, snapshot, view);
@@ -143,6 +136,7 @@ fn paint_grid(
 fn paint_ruler(
     painter: &mut TimelinePainter<'_>,
     geometry: &TimelineGeometry,
+    clock: &FrameClock,
     view: &FrameView,
     steps: &FrameGridSteps,
 ) {
@@ -157,7 +151,7 @@ fn paint_ruler(
 
     for multiple in visible_multiples(view, steps.major) {
         let frame = multiple * steps.major;
-        let label = frame.to_string();
+        let label = clock.ruler_label(frame, steps.major);
         let width = painter.measure(&label);
         let x = strip.x + view.x_of_frame(frame as f32) - (0.5 * width).trunc();
 
@@ -210,7 +204,7 @@ fn paint_playhead(
     let area = geometry.frame_area;
     let strip = geometry.scrub_strip;
     let x = area.x + view.x_of_frame(snapshot.current_frame);
-    let label = (snapshot.current_frame as i64).to_string();
+    let label = snapshot.clock.playhead_label(snapshot.current_frame);
     let text_width = painter.measure(&label);
     let box_width = playhead_box_width_points(text_width);
     if x + 0.5 * box_width < area.x || x - 0.5 * box_width > area.max_x() {

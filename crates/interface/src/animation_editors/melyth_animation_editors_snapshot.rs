@@ -6,6 +6,7 @@ use crate::animation_editors::animation_snapshot::{
 use crate::animation_editors::animation_snapshot::{AnimationEditorsSnapshot, KeySliderFacts, MarkerFlag};
 use crate::animation_editors::animation_snapshot::{ChannelSlider, DisplayFacts, FrameRange, GhostLine};
 use crate::animation_editors::editor_property::dope_sheet_mode_options;
+use crate::animation_editors::key_extremes::KeyExtreme;
 use crate::animation_editors::melyth_animation_editors_engine::action_identifier;
 use crate::animation_editors::melyth_animation_editors_engine::action_options;
 use crate::animation_editors::melyth_animation_editors_engine::animation_editor_of;
@@ -18,6 +19,7 @@ use crate::animation_editors::melyth_animation_editors_engine::serde_name_of;
 use crate::animation_editors::melyth_animation_editors_sidebar::sidebar_of;
 use crate::app_windows::app_window_snapshot::AppWindowSnapshot;
 use crate::panels::header_menu::HeaderMenu;
+use crate::region::frame_clock::FrameClock;
 use crate::timeline::melyth_editor_cache_strips::{active_object_cache_strips, cache_display_in};
 use melyth_action_values::animation_core_values::animation_channels::AnimationChannelKind;
 use melyth_action_values::animation_core_values::animation_channels::shown_rows_of;
@@ -29,6 +31,7 @@ use melyth_action_values::document::keyframe::Keyframe;
 use melyth_action_values::preference_values::animation_display_preferences::{
     only_selected_curve_keyframes, unselected_opacity,
 };
+use melyth_action_values::rigging::anim_data::{NlaStrip, NlaStripKind};
 use melyth_action_values::rigging::animated_owner::AnimatedOwner;
 use melyth_action_values::rigging::animation_area::animation_area_settings::cursor_value_key;
 use melyth_action_values::rigging::animation_area::animation_area_settings::{AnimationAreaSettings, GraphPivot};
@@ -96,6 +99,10 @@ pub fn display_of(engine: &dyn SnapshotReads, area: &str) -> DisplayFacts {
     let defaults = &state.defaults;
 
     DisplayFacts {
+        clock: FrameClock::of_scene(engine, state.is_on(AnimationViewToggle::ShowSeconds, area)),
+        locks_time: state.is_on(AnimationViewToggle::LockedTime, area),
+        show_extremes: state.is_on(AnimationViewToggle::ShowExtremes, area),
+        show_local_markers: state.is_on(AnimationViewToggle::ShowLocalMarkers, area),
         show_sliders: state.is_on(AnimationViewToggle::ShowSliders, area),
         show_interpolation: state.is_on(AnimationViewToggle::ShowInterpolation, area),
         show_markers: state.is_on(AnimationViewToggle::ShowMarkers, area),
@@ -179,6 +186,11 @@ pub fn diamonds_of(engine: &dyn SnapshotReads, rows: &[ChannelRow], index: usize
                 DiamondKey {
                     handle: KeyHandle::of_name(&serde_name_of(&key.right_handle)),
                     interpolation: KeyframeInterpolation::of_name(&serde_name_of(&key.interpolation)),
+                    extreme: KeyExtreme::of_key(
+                        position.checked_sub(1).and_then(|before| curve.keys.get(before)),
+                        key,
+                        curve.keys.get(position + 1),
+                    ),
                     ..placed
                 }
             };
@@ -187,6 +199,7 @@ pub fn diamonds_of(engine: &dyn SnapshotReads, rows: &[ChannelRow], index: usize
                 .entry(slot)
                 .and_modify(|(kept, all_hold, kept_next)| {
                     kept.selected |= shown.selected;
+                    kept.extreme = kept.extreme.joined_with(shown.extreme);
                     if kept.kind != shown.kind {
                         kept.kind = KeyKind::Keyframe;
                     }
@@ -215,6 +228,19 @@ pub fn diamonds_of(engine: &dyn SnapshotReads, rows: &[ChannelRow], index: usize
         .collect()
 }
 
+fn local_marker_frames_of(engine: &dyn SnapshotReads, strip: &NlaStrip) -> Vec<f32> {
+    let clip = strip.action.filter(|_| strip.kind == NlaStripKind::Clip).and_then(|action| engine.action(action));
+    let Some(action) = clip else { return Vec::new() };
+
+    action
+        .markers
+        .iter()
+        .map(|marker| marker.frame as f32)
+        .filter(|frame| *frame > strip.action_start && *frame < strip.action_end)
+        .map(|frame| strip.scene_frame_of(frame))
+        .collect()
+}
+
 pub fn strips_of(engine: &dyn SnapshotReads, kind: &AnimationChannelKind) -> Vec<StripBox> {
     let AnimationChannelKind::NlaTrack { owner, track } = kind else { return Vec::new() };
     let Some(found) = engine.animation_data(*owner).and_then(|animation| animation.tracks.get(*track)) else {
@@ -238,6 +264,7 @@ pub fn strips_of(engine: &dyn SnapshotReads, kind: &AnimationChannelKind) -> Vec
                 .find(|curve| curve.path == "influence")
                 .map(|curve| curve.keys.iter().map(|key| key.point).collect())
                 .unwrap_or_default(),
+            local_marker_frames: local_marker_frames_of(engine, strip),
         })
         .collect()
 }

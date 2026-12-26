@@ -365,6 +365,7 @@ impl InterfaceSession {
     pub fn refreshed_areas(&mut self) {
         self.repainted_changed_theme();
         refresh_reached_areas(&mut self.melyth, &mut self.entry);
+        self.entry.screen.share_visible_frames();
     }
 
     pub fn respond(&mut self, event: &RegionEvent) -> bool {

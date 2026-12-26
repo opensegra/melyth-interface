@@ -19,6 +19,7 @@ use crate::animation_editors::editor_geometry::{
 };
 use crate::animation_editors::editor_painter::EditorPainter;
 use crate::animation_editors::grid_steps::{value_label, value_step};
+use crate::region::frame_clock::FrameClock;
 use melyth_action_values::sequencer::strip::effect::TextAlignment;
 
 const MINOR_GAP_DIVISOR: f32 = 5.0;
@@ -44,7 +45,7 @@ pub fn x_steps_of(
         return XSteps::Values { step: value_step(points_per_frame, SMALLEST_GRID_GAP_POINTS) };
     }
 
-    let label_width = painter.ruler_label_width(axes.frames.first, axes.frames.last);
+    let label_width = painter.ruler_label_width(&snapshot.display.clock, [axes.frames.first, axes.frames.last]);
     let smallest_gap = SMALLEST_GRID_GAP_POINTS.max(label_width);
     let base = snapshot.frames_per_second.round().max(1.0) as i64;
     let major = major_step_frames(base, points_per_frame, smallest_gap);
@@ -174,7 +175,13 @@ fn paint_value_grid(
     }
 }
 
-pub fn lay_out_ruler(painter: &mut EditorPainter<'_>, geometry: &EditorGeometry, axes: &CanvasAxes, steps: &XSteps) {
+pub fn lay_out_ruler(
+    painter: &mut EditorPainter<'_>,
+    geometry: &EditorGeometry,
+    clock: &FrameClock,
+    axes: &CanvasAxes,
+    steps: &XSteps,
+) {
     let strip = geometry.scrub_strip;
     if strip.height <= 0.0 {
         return;
@@ -186,7 +193,7 @@ pub fn lay_out_ruler(painter: &mut EditorPainter<'_>, geometry: &EditorGeometry,
 
     let labels: Vec<(f32, String)> = match *steps {
         XSteps::Frames { major, .. } => visible_multiples(axes.frames.first, axes.frames.last, major as f32)
-            .map(|multiple| ((multiple * major) as f32, (multiple * major).to_string()))
+            .map(|multiple| ((multiple * major) as f32, clock.ruler_label(multiple * major, major)))
             .collect(),
         XSteps::Values { step } => visible_multiples(axes.frames.first, axes.frames.last, step)
             .map(|multiple| (multiple as f32 * step, value_label(multiple as f32 * step, step)))
@@ -243,7 +250,7 @@ pub fn lay_out_playhead(
     let canvas = geometry.canvas;
     let strip = geometry.scrub_strip;
     let x = axes.x_of_frame(snapshot.current_frame);
-    let label = (snapshot.current_frame as i64).to_string();
+    let label = snapshot.display.clock.playhead_label(snapshot.current_frame);
     let text_width = painter.measure(&label);
     let box_width = playhead_box_width_points(text_width);
     if x + 0.5 * box_width < canvas.x || x - 0.5 * box_width > canvas.max_x() {

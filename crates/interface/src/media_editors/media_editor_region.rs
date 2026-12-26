@@ -227,6 +227,18 @@ impl MediaEditorRegion {
         self.forget_layout();
     }
 
+    pub fn shared_frames(&self) -> Option<FrameRange> {
+        let shares = self.snapshot.sequencer_view().shows_timeline()
+            && timing_of(&self.snapshot).is_some_and(|timing| timing.locks_time);
+
+        shares.then(|| self.view_range())
+    }
+
+    pub fn adopt_shared_frames(&mut self, frames: FrameRange) {
+        self.frame_range = Some(frames);
+        self.forget_layout();
+    }
+
     pub fn view_range(&self) -> FrameRange {
         self.frame_view(&self.geometry()).range
     }

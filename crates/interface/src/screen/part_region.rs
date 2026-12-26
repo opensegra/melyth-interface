@@ -1,3 +1,4 @@
+use crate::animation_editors::animation_snapshot::FrameRange;
 use melyth_screen_values::screen_layout::editor_kind::PropertiesTab;
 use std::any::Any;
 use std::collections::HashMap;
@@ -115,6 +116,12 @@ pub trait PartRegion: Any + Send {
     fn wants_frames(&self) -> bool {
         false
     }
+
+    fn shared_frames(&self) -> Option<FrameRange> {
+        None
+    }
+
+    fn adopt_shared_frames(&mut self, _frames: FrameRange) {}
 
     fn advance_time(&mut self, _elapsed_seconds: f32) -> RegionReply {
         RegionReply::default()

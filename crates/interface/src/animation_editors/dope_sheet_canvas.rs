@@ -4,7 +4,7 @@ use crate::animation_editors::animation_snapshot::{AnimationEditorsSnapshot, Cha
 use crate::animation_editors::canvas_axes::CanvasAxes;
 use crate::animation_editors::editor_colours::{
     interpolation_colour_of, key_border_colour, key_fill_of, key_scale_of, long_key_colour, long_key_selected_colour,
-    row_background_of, selected_row_colour,
+    row_background_of, selected_row_colour, with_alpha,
 };
 use crate::animation_editors::editor_geometry::{EditorGeometry, key_icon_side_points};
 use crate::animation_editors::editor_painter::EditorPainter;
@@ -19,6 +19,10 @@ const KEY_OUTLINE_SIZE_SLOPE: f32 = 0.04;
 const KEY_OUTLINE_SIZE_ORIGIN_POINTS: f32 = 10.0;
 const KEY_LINE_FALLOFF_POINTS: f32 = 1.0;
 const INNER_DOT_LINE_FACTOR: f32 = 1.6;
+const EXTREME_ROW_POINTS: f32 = 0.5;
+const EXTREME_ARROW_SLOPE: f32 = 0.7;
+const EXTREME_ALPHA: f32 = 0.85;
+const MIXED_EXTREME_ALPHA: f32 = 0.55;
 
 fn inner_dot_radius_points(side_points: f32) -> f32 {
     let half_width = KEY_OUTLINE_BASE_POINTS + (side_points - KEY_OUTLINE_SIZE_ORIGIN_POINTS) * KEY_OUTLINE_SIZE_SLOPE;
@@ -50,10 +54,21 @@ pub fn lay_out_dope_sheet(
         let row_height = geometry.row_height_points;
 
         paint_row_band(painter, line, PointRect::new(canvas.x, top, canvas.width, row_height));
-        paint_key_row(painter, &line.keys, top + 0.5 * row_height, axes, snapshot.display.show_interpolation);
+        let marks = KeyRowMarks {
+            interpolation: snapshot.display.show_interpolation,
+            extremes: snapshot.display.show_extremes,
+        };
+
+        paint_key_row(painter, &line.keys, top + 0.5 * row_height, axes, marks);
     }
 
     painter.pop_clip();
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct KeyRowMarks {
+    pub interpolation: bool,
+    pub extremes: bool,
 }
 
 pub fn paint_key_row(
@@ -61,7 +76,7 @@ pub fn paint_key_row(
     keys: &[DiamondKey],
     centre_y: f32,
     axes: &CanvasAxes,
-    show_interpolation: bool,
+    marks: KeyRowMarks,
 ) {
     let canvas = axes.plot;
     let side = key_icon_side_points();
@@ -80,7 +95,9 @@ pub fn paint_key_row(
             let colour = if key.selected && next.selected { long_key_selected_colour() } else { long_key_colour() };
 
             painter.push_flat_box(PointRect::new(x, centre_y - 0.5 * height, next_x - x, height), colour);
-        } else if show_interpolation && let Some(colour) = interpolation_colour_of(key.interpolation) {
+        } else if marks.interpolation
+            && let Some(colour) = interpolation_colour_of(key.interpolation)
+        {
             let height = INTERPOLATION_HEIGHT_FACTOR * side;
             painter.push_flat_box(PointRect::new(x, centre_y - 0.5 * height, next_x - x, height), colour);
         }
@@ -93,7 +110,50 @@ pub fn paint_key_row(
                 continue;
             }
 
-            paint_key_mark(painter, key, RegionPoint { x: x.round(), y: centre_y.round() });
+            let centre = RegionPoint { x: x.round(), y: centre_y.round() };
+
+            paint_key_mark(painter, key, centre);
+
+            if marks.extremes && key.extreme.is_drawn() {
+                paint_extreme(painter, key, centre);
+            }
+        }
+    }
+}
+
+fn half_width_at(handle: KeyHandle, half: f32, away: f32) -> f32 {
+    let clamp_reach = DIAGONAL_SCALE * half;
+
+    match handle {
+        KeyHandle::AutoClamped | KeyHandle::Auto => (CIRCLE_SCALE_AREA * half * half - away * away).max(0.0).sqrt(),
+        KeyHandle::Vector if away > clamp_reach => 0.0,
+        KeyHandle::Vector => clamp_reach,
+        KeyHandle::Aligned if away > clamp_reach => 0.0,
+        KeyHandle::Aligned | KeyHandle::Free => (half - away).max(0.0),
+    }
+}
+
+fn paint_extreme(painter: &mut EditorPainter<'_>, key: &DiamondKey, centre: RegionPoint) {
+    let half = 0.5 * key_icon_side_points() * key_scale_of(key.kind);
+    let shade = with_alpha(key_border_colour(), if key.extreme.mixed { MIXED_EXTREME_ALPHA } else { EXTREME_ALPHA });
+    let rows = (half / EXTREME_ROW_POINTS).ceil() as usize;
+
+    for row in 0..rows {
+        let away = (row as f32 + 0.5) * EXTREME_ROW_POINTS;
+        let arrow = (away + KEY_LINE_FALLOFF_POINTS) / EXTREME_ARROW_SLOPE;
+        let reach = half_width_at(key.handle, half, away).min(arrow);
+
+        if reach <= 0.0 {
+            break;
+        }
+
+        for (shown, top) in [
+            (key.extreme.maximum, centre.y + away - 0.5 * EXTREME_ROW_POINTS),
+            (key.extreme.minimum, centre.y - away - 0.5 * EXTREME_ROW_POINTS),
+        ] {
+            if shown {
+                painter.push_flat_box(PointRect::new(centre.x - reach, top, 2.0 * reach, EXTREME_ROW_POINTS), shade);
+            }
         }
     }
 }

@@ -248,6 +248,15 @@ impl AnimationEditorsRegion {
         self.forget_layout();
     }
 
+    pub fn shared_frames(&self) -> Option<FrameRange> {
+        self.frames.filter(|_| self.snapshot.display.locks_time && self.editor != AnimationEditorKind::Drivers)
+    }
+
+    pub fn adopt_shared_frames(&mut self, frames: FrameRange) {
+        self.frames = Some(frames);
+        self.forget_layout();
+    }
+
     pub fn view_range(&self) -> FrameRange {
         self.axes(&self.geometry()).frames
     }
@@ -447,7 +456,7 @@ impl AnimationEditorsRegion {
                 }
 
                 lay_out_markers(&mut painter, &geometry, &self.snapshot, &axes);
-                lay_out_ruler(&mut painter, &geometry, &axes, &steps);
+                lay_out_ruler(&mut painter, &geometry, &self.snapshot.display.clock, &axes, &steps);
                 if self.editor == AnimationEditorKind::DopeSheet {
                     lay_out_cache_strips(&mut painter, &geometry, &self.snapshot, &axes);
                 }

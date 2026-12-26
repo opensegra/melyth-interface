@@ -31,6 +31,7 @@ pub mod editor_property;
 mod graph_canvas;
 pub mod grid_steps;
 mod header_rows;
+pub mod key_extremes;
 mod key_slider_layout;
 pub mod local_curves;
 pub mod melyth_animation_editors_commands;

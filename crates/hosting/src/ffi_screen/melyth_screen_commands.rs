@@ -77,6 +77,7 @@ pub fn routed_event(melyth: &mut MelythEngine, entry: &mut ScreenEntry, event: &
     let outcome = routed_outcome(melyth, entry, &answered);
 
     take_chosen_tabs(&mut entry.screen);
+    entry.screen.share_visible_frames();
 
     outcome
 }
@@ -86,6 +87,7 @@ pub fn advanced_screen(melyth: &mut MelythEngine, entry: &mut ScreenEntry, elaps
     let outcome = routed_outcome(melyth, entry, &answered);
 
     take_chosen_tabs(&mut entry.screen);
+    entry.screen.share_visible_frames();
 
     outcome
 }

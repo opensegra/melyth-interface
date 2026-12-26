@@ -13692,8 +13692,32 @@ tables still name an arrival for rows that have arrived since; `menu_row_arrival
 
 Zoom Region in the Sequencer's preview zooms to the box that is dragged and keeps the aspect of the view.
 
-Limits: Use Timecode, Sync Visible Range, Show Curve Extremes, Show Local Markers and Only Show Errors stay disabled until
-something draws with them. Adjust Last Operation is disabled in editors that have no such region.
+Limits: Use Timecode, Sync Visible Range, Show Curve Extremes, Show Local Markers and Only Show Errors arrived with D-22487.
+Adjust Last Operation is disabled in editors that have no such region.
 
 **Proved by** tests in `menu_setting_rows.rs`, `menu_row_arrivals.rs`, `melyth_screen_menus.rs` and
 `sequencer_preview_view.rs`: written, not yet run.
+
+## D-22487 · Time editors draw timecode, share their visible range and mark extremes, local markers and errors
+
+**Where:** `crates/interface/src/region/frame_clock.rs`, `crates/interface/src/animation_editors/key_extremes.rs`, `crates/interface/src/media_editors/time_strip.rs`, `crates/interface/src/screen/interface_screen/shared_frames.rs`
+
+2026-12-26: five settings of the View menus were stored and nothing drew with them. They act now.
+
+**Use Timecode** writes the ruler and the playhead in the Timecode Style of the Preferences. `FrameClock` holds what a label
+needs, and every time editor asks it. The ruler leaves the frames out when it marks whole seconds in the Minimal Info style.
+The Sequencer starts with timecode on, the others with frames. The playhead also shows the subframe when the scene shows
+subframes. The Movie Clip editor's Graph and Dope Sheet had no ruler or playhead; they share the Sequencer's now.
+
+**Sync Visible Range** makes the areas that have it on show the same frames. After each event the screen compares their ranges
+with the one held last; the area that differs is the one that moved, and the others follow it. The Drivers editor never takes
+part, because its horizontal axis is not time.
+
+**Show Curve Extremes** shades a key as an arrow where its curve turns: up at a maximum, down at a minimum, fainter where a
+handle overshoots or curves on the same frame disagree. **Show Local Markers** draws an action's own markers as dashed lines on
+its strips. **Only Show Errors** leaves the Timeline the keys of disabled curves only, since an action's curves have no drivers.
+
+Limits: the Movie Clip editor's Graph and Dope Sheet always show their whole range, so Sync Visible Range stays disabled there.
+Their ruler cannot be dragged yet. A strip that repeats marks its first repeat only, as the reference does.
+
+**Proved by** tests in `frame_clock.rs`, `key_extremes.rs` and `shared_frames.rs`: written, not yet run.

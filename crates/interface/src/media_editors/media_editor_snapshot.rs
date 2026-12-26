@@ -1,3 +1,4 @@
+use crate::region::frame_clock::FrameClock;
 use crate::timeline::timeline_snapshot::{DEFAULT_FRAMES_PER_SECOND, FIRST_DEFAULT_FRAME, LAST_DEFAULT_FRAME};
 
 use crate::layout::region_frame::PreviewPlacement;
@@ -127,6 +128,8 @@ pub struct SequencerChannel {
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct FrameTiming {
+    pub clock: FrameClock,
+    pub locks_time: bool,
     pub current_frame: f32,
     pub frame_start: i32,
     pub frame_end: i32,
@@ -137,6 +140,8 @@ pub struct FrameTiming {
 impl Default for FrameTiming {
     fn default() -> Self {
         Self {
+            clock: FrameClock::default(),
+            locks_time: false,
             current_frame: FIRST_DEFAULT_FRAME as f32,
             frame_start: FIRST_DEFAULT_FRAME,
             frame_end: LAST_DEFAULT_FRAME,

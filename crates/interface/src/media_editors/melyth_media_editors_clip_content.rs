@@ -1,3 +1,4 @@
+use crate::media_editors::clip_canvas_snapshot::ClipSceneClock;
 use crate::media_editors::clip_canvas_snapshot::{
     ClipCanvas, ClipCoverage, ClipCoverageBand, ClipDopesheetCanvas, ClipDopesheetChannel, ClipDopesheetDisplayShown,
     ClipDopesheetStrip, ClipEditorView, ClipGraphCanvas, ClipGraphCurve, ClipGraphCurveKind, ClipGraphDisplayShown,
@@ -8,6 +9,7 @@ use crate::media_editors::clip_stable_picture::{FramePixels, StableSampling, sta
 use crate::media_editors::media_area_settings::{ClipPictureLook, MediaAreaFlag, MediaAreaSettings};
 use crate::media_editors::media_editor_snapshot::ContentNotice;
 use crate::region::clip_marker_rows::current_clip_frame;
+use crate::region::frame_clock::FrameClock;
 use melyth_action_values::tracking::tracker::DopesheetSort;
 use melyth_action_values::tracking::tracker::marker::TrackingMarker;
 use melyth_action_values::tracking::tracker::track::TrackingTrack;
@@ -463,6 +465,10 @@ pub fn clip_canvas_of(
         graph_display: shown_graph_display(&clip_editor.graph_display),
         solve_error_pixels: clip.solve_error_pixels(),
         lens,
+        scene_clock: engine.scene_timing().map(|timing| ClipSceneClock {
+            clock: FrameClock::of_scene(engine, settings.shows(MediaAreaFlag::ClipTimecode)),
+            current_frame: timing.frame(),
+        }),
     };
 
     (Some(canvas), notice)

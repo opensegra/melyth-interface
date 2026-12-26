@@ -52,7 +52,7 @@ fn only_show_selected_is_on_at_first_and_lists_the_selected_cube_s_keys() {
 
     assert!(shows_keys_from_selected_only(&*snapshot), "the reference's scene shows only the selected objects' keys");
     assert!(timeline_snapshot(&*snapshot, None).shows_keys_from_selected_only);
-    assert!(!marked_keys_of(&*snapshot).is_empty(), "the keyed cube is selected, so its keys are drawn");
+    assert!(!marked_keys_of(&*snapshot, false).is_empty(), "the keyed cube is selected, so its keys are drawn");
 }
 
 #[test]
@@ -75,12 +75,15 @@ fn the_view_menu_toggle_is_one_undo_step_and_lists_every_object_s_keys_when_off(
     let every_object = melyth.engine.published_snapshot();
 
     assert!(!shows_keys_from_selected_only(&*every_object));
-    assert!(!marked_keys_of(&*every_object).is_empty(), "with the switch off the unselected cube's keys are drawn");
+    assert!(
+        !marked_keys_of(&*every_object, false).is_empty(),
+        "with the switch off the unselected cube's keys are drawn"
+    );
 
     assert!(apply_timeline_operation(&mut melyth, TimelineOperation::ToggleKeysFromSelectedOnly));
 
     let selected_only = melyth.engine.published_snapshot();
 
     assert!(shows_keys_from_selected_only(&*selected_only));
-    assert!(marked_keys_of(&*selected_only).is_empty(), "with the switch on nothing selected draws no keys");
+    assert!(marked_keys_of(&*selected_only, false).is_empty(), "with the switch on nothing selected draws no keys");
 }

@@ -1,4 +1,5 @@
 use crate::image_editor::image_menu_item::ImageMenuItem;
+use crate::media_editors::media_area_settings::MediaAreaFlag;
 use crate::text_editors::view_flag::ViewFlag;
 use melyth_action_values::rigging::animation_area::animation_view_toggles::AnimationViewToggle;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
@@ -8,6 +9,7 @@ pub enum MenuSettingTarget {
     AnimationView(AnimationViewToggle),
     GraphCursor { shown: bool },
     Preference { path: &'static str, shown: bool },
+    MediaArea { flag: MediaAreaFlag, shown: bool },
     Document { path: String, shown: ShownValue },
     TextView(ViewFlag),
     TextRegisters { registers: bool },

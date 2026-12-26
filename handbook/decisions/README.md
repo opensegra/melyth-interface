@@ -1926,3 +1926,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22484 | The Lights section manages installed lights and edits the preferences' own light | [app/melyth.md](app/melyth.md) |
 | D-22485 | Every editor's own colors, and the shared ones, follow the worn theme | [app/melyth.md](app/melyth.md) |
 | D-22486 | A menu's setting rows and choice rows act when picked | [app/melyth.md](app/melyth.md) |
+| D-22487 | Time editors draw timecode, share their visible range and mark extremes, local markers and errors | [app/melyth.md](app/melyth.md) |

@@ -6,12 +6,14 @@ use melyth_engine_session::animation_area_engine_requests::AnimationAreaEngineRe
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_hosting::ffi_editor_snapshots::melyth_animation_editors_commands::apply_animation_editors_property;
 use melyth_hosting::ffi_editor_snapshots::melyth_animation_editors_engine::answer_area_request;
+use melyth_hosting::ffi_editor_snapshots::melyth_media_editors_snapshot::store_media_area_settings;
 use melyth_hosting::interface_region_content::property_apply::apply_property;
 use melyth_interface::animation_editors::animation_editor_kind::AnimationEditorKind;
 use melyth_interface::animation_editors::animation_editor_paths::SHOW_CURSOR;
 use melyth_interface::hit_path::region_event::RegionCommand;
 use melyth_interface::image_editor::image_editor_region::ImageEditorRegion;
 use melyth_interface::image_editor::image_menu_item::ImageMenuItem;
+use melyth_interface::media_editors::media_area_settings::changed_area_flag;
 use melyth_interface::operations::menu_setting::{MenuSetting, MenuSettingTarget};
 use melyth_interface::popup::popup_spec::PopupSpec;
 use melyth_interface::screen::melyth_screen_operator::operator_area_of_screen;
@@ -95,6 +97,11 @@ impl InterfaceSession {
                 }]);
 
                 true
+            }
+            MenuSettingTarget::MediaArea { flag, shown } => {
+                let changed = changed_area_flag(&area, *flag, *shown);
+
+                self.noted_change(|session| store_media_area_settings(&mut session.melyth, changed))
             }
             MenuSettingTarget::Document { path, shown } => {
                 self.noted_change(|session| apply_property(&mut session.melyth, path, shown, None))
