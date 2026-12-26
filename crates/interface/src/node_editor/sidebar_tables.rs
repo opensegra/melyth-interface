@@ -93,6 +93,7 @@ enum SidebarField {
     GroupShowsManagePanel,
     GroupIsModifier,
     GroupIsTool,
+    GroupIsStripModifier,
     View(ViewOption),
 }
 
@@ -109,7 +110,7 @@ const QUALITY_FIELDS: [(&str, SidebarField); 2] = [
     ("compositor_device", SidebarField::CompositorDevice),
     ("compositor_precision", SidebarField::CompositorPrecision),
 ];
-const GROUP_FIELDS: [(&str, SidebarField); 7] = [
+const GROUP_FIELDS: [(&str, SidebarField); 8] = [
     ("name", SidebarField::GroupName),
     ("description", SidebarField::GroupDescription),
     ("color_tag", SidebarField::GroupColourTag),
@@ -117,6 +118,7 @@ const GROUP_FIELDS: [(&str, SidebarField); 7] = [
     ("show_modifier_manage_panel", SidebarField::GroupShowsManagePanel),
     ("is_modifier", SidebarField::GroupIsModifier),
     ("is_tool", SidebarField::GroupIsTool),
+    ("is_strip_modifier", SidebarField::GroupIsStripModifier),
 ];
 const PROPAGATION_CHOICES: [(&str, &str); 4] =
     [("ALL", "All Messages"), ("ERRORS_AND_WARNINGS", "Errors and Warnings"), ("ERRORS", "Errors"), ("NONE", "None")];
@@ -463,6 +465,16 @@ fn resolved_row(table_path: &str, field: SidebarField, facts: &SidebarFacts) -> 
             };
 
             shown(group_path("boolean", property), ShownValue::Flag(flag), Some(PropertyControl::Toggle), settable)
+        }
+        SidebarField::GroupIsStripModifier => {
+            let group = group?;
+            if !group.is_compositor {
+                return Some(ResolvedRow::Dropped);
+            }
+
+            let path = group_path("boolean", "is_strip_modifier");
+
+            shown(path, ShownValue::Flag(group.is_strip_modifier), Some(PropertyControl::Toggle), true)
         }
         SidebarField::View(option) => view_row(table_path, option, facts.options),
     }

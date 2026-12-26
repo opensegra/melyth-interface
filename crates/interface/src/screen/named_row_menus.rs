@@ -7,6 +7,8 @@ use crate::hit_path::pressed_operation::PressedOperation;
 use crate::popup::menu_list_spec::MenuRow;
 use crate::popup::popup_spec::{PopupContent, PopupSpec};
 use crate::region::collection_importer_rows::{IMPORTER_HANDLERS, importer_title};
+use crate::screen::menu_row_states::drop_rows_of_other_states;
+use crate::screen::modifier_add_menus::place_modifier_rows;
 use crate::screen::node_tool_menu::node_tool_rows;
 use crate::screen::stroke_layer_menus::text_operation;
 use crate::viewport_chrome::melyth_header_menus::NODE_TOOLS_MENU;
@@ -135,13 +137,20 @@ fn fill_submenus(rows: &mut [MenuRow], rows_of: &dyn Fn(NamedMenu) -> Vec<MenuRo
     }
 }
 
+pub fn list_engine_rows(menu: Option<&str>, rows: &mut Vec<MenuRow>, engine: &dyn SnapshotReads) {
+    drop_rows_of_other_states(rows, engine);
+    place_modifier_rows(menu, rows, engine);
+
+    match menu.and_then(NamedMenu::of_id) {
+        Some(named) => *rows = named.rows(engine),
+        None => fill_submenus(rows, &|named| named.rows(engine)),
+    }
+}
+
 pub fn list_named_rows(spec: &mut PopupSpec, engine: &dyn SnapshotReads) {
     let PopupContent::MenuList(list) = &mut spec.content else { return };
 
-    match list.searched_menu.as_deref().and_then(NamedMenu::of_id) {
-        Some(menu) => list.rows = menu.rows(engine),
-        None => fill_submenus(&mut list.rows, &|menu| menu.rows(engine)),
-    }
+    list_engine_rows(list.searched_menu.as_deref(), &mut list.rows, engine);
 }
 
 #[cfg(test)]

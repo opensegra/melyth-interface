@@ -19,6 +19,7 @@ use crate::operations::cache_operator_site::CacheOperatorSite;
 use crate::operations::editor_switch::EditorSwitch;
 use crate::operations::menu_setting::MenuSetting;
 use crate::operations::node_editor_operator::{NodeEditorOperator, NodeEditorViewOperation};
+use crate::operations::node_group_modifier::NodeGroupModifier;
 use crate::operations::node_tool_run::NodeToolRun;
 use crate::operations::pose_asset_press::PoseAssetPress;
 use crate::operations::properties_tab_id::tab_control_id;
@@ -132,6 +133,7 @@ pub enum PressedOperation {
     ToggleVisibleTab { tab: PropertiesTab },
     MenuSetting(MenuSetting),
     NodeTool(NodeToolRun),
+    NodeGroupModifier(NodeGroupModifier),
     InArea { area: i64, operation: Box<PressedOperation> },
 }
 
@@ -247,6 +249,7 @@ impl PressedOperation {
             PressedOperation::ToggleVisibleTab { tab } => visible_tab_control_id(*tab),
             PressedOperation::MenuSetting(setting) => setting.key.clone(),
             PressedOperation::NodeTool(tool) => tool.identifier.clone(),
+            PressedOperation::NodeGroupModifier(group) => group.control_id(),
             PressedOperation::InArea { operation, .. } => operation.control_id(),
         }
     }

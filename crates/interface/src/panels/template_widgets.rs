@@ -21,7 +21,9 @@ const TRACK_PREVIEW_POINTS: f32 = 120.0;
 
 pub const IMAGE_INFORMATION: &str = "image_information";
 pub const REGISTRATION_ERRORS: &str = "node_operator_registration_errors";
+pub const SPLINE_MESSAGES: &str = "spline_messages";
 const ERROR_ICON: &str = "ERROR";
+const INFORMATION_ICON: &str = "INFO";
 pub const BEVEL_PROFILE_CURVE: &str = "bevel_profile";
 
 pub fn texture_user_path() -> &'static str {
@@ -122,6 +124,7 @@ pub fn template_widget_nodes(site: &TemplateSite<'_>, content: &PropertiesConten
             Some(information_nodes(template_text(TemplateText::ClipInformationKey), content))
         }
         PanelTemplate::NodeOperatorRegistrationErrors => Some(registration_error_nodes(content)),
+        PanelTemplate::SplineMessages => Some(spline_message_nodes(content)),
         PanelTemplate::ImageInformation => Some(information_nodes(IMAGE_INFORMATION, content)),
         PanelTemplate::TextureUser => Some(texture_user_nodes(content)),
         PanelTemplate::Palette => Some(palette_template_rows(content.palette)),
@@ -160,6 +163,21 @@ fn registration_error_nodes(content: &PropertiesContent) -> Vec<PanelRow> {
         .filter(|(found, _)| found == REGISTRATION_ERRORS)
         .map(|(_, text)| PanelRow::Label { text: text.clone(), icon: Some(ERROR_ICON.to_owned()) })
         .collect()
+}
+
+fn spline_message_nodes(content: &PropertiesContent) -> Vec<PanelRow> {
+    let messages: Vec<PanelRow> = content
+        .computed_texts
+        .iter()
+        .filter(|(found, _)| found == SPLINE_MESSAGES)
+        .map(|(_, text)| PanelRow::Label { text: text.clone(), icon: Some(INFORMATION_ICON.to_owned()) })
+        .collect();
+
+    if messages.is_empty() {
+        return messages;
+    }
+
+    std::iter::once(PanelRow::Separator).chain(messages).collect()
 }
 
 fn information_nodes(key: &str, content: &PropertiesContent) -> Vec<PanelRow> {

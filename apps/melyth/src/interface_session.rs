@@ -128,6 +128,7 @@ mod menu_search;
 mod menu_settings;
 mod modal_status;
 mod modal_transform;
+mod modifier_additions;
 mod name_dialog;
 mod named_panels;
 mod node_tools;

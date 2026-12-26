@@ -96,7 +96,7 @@ impl InterfaceScreen {
         ToolKey { workspace: self.shown.clone().unwrap_or_default(), family, mode }
     }
 
-    fn focused_tool_family(&self) -> AreaFamily {
+    pub fn focused_tool_family(&self) -> AreaFamily {
         let focused = self.focused_area.and_then(|id| self.every_shown_area().find(|area| area.id == id));
         let family = focused.map(|area| area.region().family()).filter(|family| !family.belongs_to_window());
 
