@@ -3,6 +3,7 @@ pub mod editor_switch;
 pub mod interface_operators;
 pub mod l16_adaptive_ui;
 pub mod menu_setting;
+pub mod new_node;
 pub mod node_editor_operator;
 pub mod operation_parsing;
 pub mod operator_routes;

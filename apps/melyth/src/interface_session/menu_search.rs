@@ -1,15 +1,18 @@
 use super::*;
 use melyth_hosting::ffi_viewport_chrome::melyth_viewport_chrome_snapshot::viewport_chrome_snapshot;
+use melyth_interface::panels::recorded_tables::recorded_menu;
 use melyth_interface::popup::menu_list_region::searched_menu_of;
 use melyth_interface::popup::menu_list_spec::MenuRow;
 use melyth_interface::popup::menu_search_spec::MenuSearchSpec;
 use melyth_interface::popup::popup_geometry::{PopupPlacement, SpecRect};
 use melyth_interface::popup::popup_reply::StackReply;
 use melyth_interface::popup::popup_spec::PopupSpec;
+use melyth_interface::screen::melyth_screen_menus::rows_of_recorded_menu;
 use melyth_interface::screen::menu_search::{
     FoundCommand, SearchedEditor, TOP_BAR_PREFIX, commands_of_editors, commands_of_menu, commands_of_operators,
     editor_menu_bar_of, editor_title_of, menu_id_of_word, menus_of_bar,
 };
+use melyth_interface::screen::node_add_menus::searched_node_menu;
 use melyth_interface::top_bar::top_bar_header_rows::TOP_BAR_EDITOR_MENUS;
 
 const ROW_PREFIX: &str = "search_row.";
@@ -38,15 +41,39 @@ impl InterfaceSession {
         let PressedOperation::Operator { operator, choice } = operation else { return None };
 
         let commands = match *operator {
-            OperatorId::WM_SEARCH_MENU => commands_of_editors(&self.searched_editors()),
-            OperatorId::WM_SEARCH_SINGLE_MENU => {
-                commands_of_menu(&menu_id_of_word(&choice.text()), self.entry.screen.hovered_area())
+            OperatorId::WM_SEARCH_MENU => {
+                let editors = self.searched_editors();
+
+                commands_of_editors(&editors, |menu, area| {
+                    let mut rows = rows_of_recorded_menu(menu);
+
+                    self.placed_node_menus(&mut rows, area);
+
+                    rows
+                })
             }
+            OperatorId::WM_SEARCH_SINGLE_MENU => self.commands_of_shown_menu(&menu_id_of_word(&choice.text())),
             OperatorId::WM_SEARCH_OPERATOR => commands_of_operators(self.entry.screen.hovered_area()),
             _ => return None,
         };
 
         Some(self.opened_menu_search(commands, ""))
+    }
+
+    fn commands_of_shown_menu(&mut self, menu: &str) -> Vec<FoundCommand> {
+        let area = self.entry.screen.hovered_area();
+        let of_nodes = self.node_menus_of(area).and_then(|menus| searched_node_menu(&menus, menu));
+
+        if let Some((title, rows)) = of_nodes {
+            return commands_of_menu(menu, &title, rows, area);
+        }
+
+        let Some(recorded) = recorded_menu(menu) else { return Vec::new() };
+        let mut rows = rows_of_recorded_menu(menu);
+
+        self.placed_node_menus(&mut rows, area);
+
+        commands_of_menu(menu, &recorded.title, rows, area)
     }
 
     fn searched_areas(&self) -> Vec<SearchedArea> {
@@ -143,7 +170,7 @@ impl InterfaceSession {
 
     pub(super) fn answered_menu_search(&mut self, reply: &StackReply) -> bool {
         if let Some((menu, typed)) = self.typed_into_a_menu(reply) {
-            let commands = commands_of_menu(&menu, self.entry.screen.hovered_area());
+            let commands = self.commands_of_shown_menu(&menu);
 
             return self.opened_menu_search(commands, &typed);
         }

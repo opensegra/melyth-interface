@@ -13,6 +13,7 @@ pub mod melyth_node_editor_snapshot;
 pub mod melyth_node_editor_texture_values;
 pub mod melyth_node_editor_values;
 pub mod melyth_texture_node_editor;
+pub mod new_node_press;
 pub mod node_area_options;
 mod node_canvas_layout;
 pub mod node_editor_colours;

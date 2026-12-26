@@ -491,11 +491,17 @@ impl NodeEditorRegion {
             self.options.backdrop_offset = original_offset;
         }
 
+        let mut reply = RegionReply { redraw: true, ..RegionReply::default() };
+
+        if matches!(self.gesture, Some(CanvasGesture::Moving { added: true, .. })) {
+            run_operators(&mut reply, vec![NodeEditorOperator::Delete]);
+        }
+
         self.gesture = None;
         self.backdrop_readout = None;
         self.forget_layout();
 
-        RegionReply { redraw: true, ..RegionReply::default() }
+        reply
     }
 
     pub fn shift_backdrop(&mut self, delta_points: [f32; 2]) {

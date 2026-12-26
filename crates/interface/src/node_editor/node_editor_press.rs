@@ -46,6 +46,9 @@ use crate::node_editor::melyth_node_editor_values::{
     socket_ref,
 };
 use crate::node_editor::melyth_texture_node_editor::{texture_of_place, texture_tree_of_place};
+use crate::node_editor::new_node_press::{
+    TexturePlace, new_node_plan, new_texture_node_action, swapped_node_plan, swapped_texture_node_action,
+};
 use crate::node_editor::node_editor_snapshot::{GeometryNodesContext, NodeEditorKind, TextureTreeKind};
 use crate::node_editor::node_value_path::{HeaderField, NodeValuePath, SocketSideWord};
 use crate::operations::node_editor_operator::{GizmoDrag, InsertRequest, NodeEditorOperator};
@@ -264,7 +267,20 @@ fn texture_tree_operator_press(
 
     let (texture, group) = (texture.0, place.path.last().copied());
     let active = texture_tree_of_place(engine, place).and_then(|tree| tree.active).map(|node| node.0);
+    let texture_place = TexturePlace { texture, group };
     let action = match operator {
+        NodeEditorOperator::AddNew { node, location } => {
+            match new_texture_node_action(texture_place, node, location.unwrap_or_default()) {
+                Some(action) => action,
+                None => return failed(),
+            }
+        }
+        NodeEditorOperator::SwapFor { node } => {
+            match active.and_then(|active| swapped_texture_node_action(texture_place, node, vec![active])) {
+                Some(action) => action,
+                None => return failed(),
+            }
+        }
         NodeEditorOperator::SelectClick { node, .. } => {
             ProductionAction::TextureNodeActivate { texture, node: node.map(texture_node_number), group }
         }
@@ -497,6 +513,8 @@ fn tree_operator_press(
             PressPlan::of_action(NodeAction::UpdateScriptNode { tree, node: *node })
         }
         NodeEditorOperator::DefaultGroupWidthSet => default_group_width_plan(engine, tree),
+        NodeEditorOperator::AddNew { node, location } => new_node_plan(tree, node, location.unwrap_or_default()),
+        NodeEditorOperator::SwapFor { node } => swapped_node_plan(tree, node),
         NodeEditorOperator::AddGroupAsset { asset, location } => {
             PressPlan::of_action(NodeAction::AddNodeGroupAsset { tree, asset: asset.clone(), location: *location })
         }

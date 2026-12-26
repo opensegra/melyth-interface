@@ -13721,3 +13721,24 @@ Limits: the Movie Clip editor's Graph and Dope Sheet always show their whole ran
 Their ruler cannot be dragged yet. A strip that repeats marks its first repeat only, as the reference does.
 
 **Proved by** tests in `frame_clock.rs`, `key_extremes.rs` and `shared_frames.rs`: written, not yet run.
+
+## D-22488 · The node editor's menus act on the tree that is shown
+
+**Where:** `crates/interface/src/screen/node_add_menus.rs`, `crates/interface/src/operations/new_node.rs`, `crates/interface/src/node_editor/new_node_press.rs`, `apps/melyth/src/interface_session/canvas_views.rs`
+
+2026-12-26: the Add and Swap menus of the node editors showed four untitled submenus, one for each kind of tree, and none of
+their rows did anything. They now show the contents for the shown tree, read from the engine: the nodes with their settings, the
+zones, the node groups, and the node group assets in their catalogs. The Swap menu lists the same rows and swaps the selected
+nodes. Menu search finds the same rows.
+
+A new node is added at the pointer and follows it until a click. Escape or the other mouse button removes it again.
+
+**A pressed operator now reaches the node region.** The region knew how to run Select Box, Duplicate and Move, Paste, Link to
+Viewer, the wrangler rows and others that need the pointer or a gesture, but only tests called it. A menu row or a key now asks
+the region of the node editor first, and what the region does not know goes on to the engine as before.
+
+Limits: the texture editor has no frames and reroutes, so its menus leave out Layout. Node groups linked from another file are
+listed with the others, not in a menu of their own. Names that start with a dot stay hidden whatever the preference says. An
+added node and its move are two undo steps.
+
+**Proved by** tests in `node_add_menus.rs` and `node_editor_tools_behaviour.rs`: written, not yet run.

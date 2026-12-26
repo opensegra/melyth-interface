@@ -8,7 +8,6 @@ use crate::hit_path::menu_choice::ChoiceMenuOperation;
 use crate::hit_path::pressed_operation::PressedOperation;
 use crate::media_editors::media_editor_kind::MediaEditorKind;
 use crate::panels::header_menu::HeaderMenu;
-use crate::panels::recorded_tables::recorded_menu;
 use crate::popup::menu_list_spec::MenuRow;
 use crate::popup::popup_painter::{CHECKED_ICON, UNCHECKED_ICON};
 use crate::popup::text_search::MENU_PATH_ARROW;
@@ -143,7 +142,10 @@ impl MenuWalk {
     }
 }
 
-pub fn commands_of_editors(editors: &[SearchedEditor]) -> Vec<FoundCommand> {
+pub fn commands_of_editors(
+    editors: &[SearchedEditor],
+    mut rows_of: impl FnMut(&str, Option<i64>) -> Vec<MenuRow>,
+) -> Vec<FoundCommand> {
     let mut walk = MenuWalk { seen: HashSet::new(), found: Vec::new() };
 
     for editor in editors {
@@ -152,19 +154,18 @@ pub fn commands_of_editors(editors: &[SearchedEditor]) -> Vec<FoundCommand> {
         for menu in editor.menus.iter().filter(|menu| !is_left_out(&menu.menu_id)) {
             let path = format!("{prefix}{} {MENU_PATH_ARROW} ", menu.title);
 
-            walk.add_menu(&menu.menu_id, &path, editor.area, rows_of_recorded_menu(&menu.menu_id));
+            walk.add_menu(&menu.menu_id, &path, editor.area, rows_of(&menu.menu_id, editor.area));
         }
     }
 
     walk.sorted()
 }
 
-pub fn commands_of_menu(menu: &str, area: Option<i64>) -> Vec<FoundCommand> {
-    let Some(recorded) = recorded_menu(menu) else { return Vec::new() };
+pub fn commands_of_menu(menu: &str, title: &str, rows: Vec<MenuRow>, area: Option<i64>) -> Vec<FoundCommand> {
     let mut walk = MenuWalk { seen: HashSet::new(), found: Vec::new() };
-    let path = format!("{} {MENU_PATH_ARROW} ", recorded.title);
+    let path = format!("{title} {MENU_PATH_ARROW} ");
 
-    walk.add_menu(menu, &path, area, rows_of_recorded_menu(menu));
+    walk.add_menu(menu, &path, area, rows);
 
     walk.sorted()
 }
@@ -204,7 +205,7 @@ mod tests {
 
     #[test]
     fn an_entry_carries_the_path_that_leads_to_it() {
-        let commands = commands_of_editors(&[top_bar()]);
+        let commands = commands_of_editors(&[top_bar()], |menu, _| rows_of_recorded_menu(menu));
 
         assert!(commands.iter().any(|command| command.row.label.starts_with("Edit \u{25b8} ")));
         assert!(commands.windows(2).all(|pair| pair[0].row.label <= pair[1].row.label));
@@ -213,7 +214,7 @@ mod tests {
     #[test]
     fn a_search_of_the_whole_window_names_each_editor() {
         let bar = SearchedEditor { prefix: Some(TOP_BAR_PREFIX.to_owned()), ..top_bar() };
-        let commands = commands_of_editors(&[bar]);
+        let commands = commands_of_editors(&[bar], |menu, _| rows_of_recorded_menu(menu));
 
         assert!(!commands.is_empty());
         assert!(commands.iter().all(|command| command.row.label.starts_with("Top Bar: ")));
