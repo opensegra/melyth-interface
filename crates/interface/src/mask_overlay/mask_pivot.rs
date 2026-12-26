@@ -1,7 +1,5 @@
 use melyth_interface_draw::point_rect::RegionPoint;
 
-use crate::mask_overlay::mask_canvas_shown::MaskCanvasShown;
-
 pub const BOUNDS_PIVOT: &str = "BOUNDING_BOX_CENTER";
 pub const CURSOR_PIVOT: &str = "CURSOR";
 pub const ORIGINS_PIVOT: &str = "INDIVIDUAL_ORIGINS";
@@ -20,16 +18,16 @@ impl MaskPivot {
     }
 
     pub fn of_selection(
-        mask: &MaskCanvasShown,
+        (selection_median, selection_middle): (Option<[f32; 2]>, Option<[f32; 2]>),
         (pivot, cursor): (&str, RegionPoint),
         point_of: &dyn Fn([f32; 2]) -> RegionPoint,
         mask_at: &dyn Fn(RegionPoint) -> [f32; 2],
     ) -> Option<Self> {
-        let median = Self::at(point_of(mask.selection_median?));
+        let median = Self::at(point_of(selection_median?));
 
         Some(match pivot {
             CURSOR_PIVOT => Self { place: cursor, position: Some(mask_at(cursor)), ..median },
-            BOUNDS_PIVOT => mask.selection_middle.map_or(median, |middle| Self {
+            BOUNDS_PIVOT => selection_middle.map_or(median, |middle| Self {
                 place: point_of(middle),
                 position: Some(middle),
                 ..median
@@ -45,15 +43,11 @@ mod tests {
     use super::*;
 
     fn pivot_of(pivot: &str) -> Option<MaskPivot> {
-        let mask = MaskCanvasShown {
-            selection_median: Some([0.4, 0.5]),
-            selection_middle: Some([0.5, 0.5]),
-            ..MaskCanvasShown::default()
-        };
+        let selection = (Some([0.4, 0.5]), Some([0.5, 0.5]));
         let point_of = |place: [f32; 2]| RegionPoint { x: place[0] * 100.0, y: place[1] * 100.0 };
         let mask_at = |point: RegionPoint| [point.x / 100.0, point.y / 100.0];
 
-        MaskPivot::of_selection(&mask, (pivot, RegionPoint { x: 10.0, y: 20.0 }), &point_of, &mask_at)
+        MaskPivot::of_selection(selection, (pivot, RegionPoint { x: 10.0, y: 20.0 }), &point_of, &mask_at)
     }
 
     #[test]
@@ -71,9 +65,6 @@ mod tests {
         let at = |_: [f32; 2]| RegionPoint::default();
         let back = |_: RegionPoint| [0.0, 0.0];
 
-        assert!(
-            MaskPivot::of_selection(&MaskCanvasShown::default(), (CURSOR_PIVOT, RegionPoint::default()), &at, &back)
-                .is_none()
-        );
+        assert!(MaskPivot::of_selection((None, None), (CURSOR_PIVOT, RegionPoint::default()), &at, &back).is_none());
     }
 }

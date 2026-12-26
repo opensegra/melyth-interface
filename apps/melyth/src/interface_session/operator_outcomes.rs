@@ -117,6 +117,11 @@ impl InterfaceSession {
         place: Option<PointerPlace>,
     ) -> OperatorEventOutcome {
         self.areas_asked = true;
+        self.matched_clip_picking();
+
+        if let Some(outcome) = self.clip_canvas_outcome(operation) {
+            return outcome;
+        }
 
         if RegionGesture::names_region_operation(operation) {
             self.waiting_region_operation = Some(operation.clone());

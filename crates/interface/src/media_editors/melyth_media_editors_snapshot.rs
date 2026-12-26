@@ -399,7 +399,7 @@ pub fn sequencer_action_of(engine: &dyn SnapshotReads, operator: MediaEditorOper
                 select_text: None,
             }))
         }
-        MediaEditorOperator::Annotate { action } | MediaEditorOperator::TransformMask { action } => Some(*action),
+        MediaEditorOperator::Annotate { action } | MediaEditorOperator::EditCanvas { action } => Some(*action),
         MediaEditorOperator::ViewGhostBorder { region } => edit(SequencerAction::ViewGhostBorder { region }),
         MediaEditorOperator::ToggleSnapPlayhead => {
             let mut settings = engine.tool_settings().clone();

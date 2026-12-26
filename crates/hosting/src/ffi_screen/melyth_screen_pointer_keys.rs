@@ -8,6 +8,8 @@ use melyth_interface::screen::area_family::AreaFamily;
 use melyth_interface::screen::bound_presses::pressed_operation_of_bound;
 use melyth_interface::screen::interface_screen::InterfaceScreen;
 use melyth_interface::screen::melyth_screen_pointer_keys::{DRAG_DIRECTIONS, event_type_of};
+use melyth_interface::screen::part_region::typed_part;
+use melyth_interface::screen::part_regions::media_part::MediaPartRegion;
 use melyth_screen_values::screen_layout::viewport_mode::EditedData;
 use melyth_screen_values::workspace::pointer_keymaps::PointerKeymaps;
 
@@ -46,7 +48,19 @@ pub fn drag_direction_of_row(row: &PointerBinding) -> Option<&str> {
     event.rsplit('.').next().filter(|last| DRAG_DIRECTIONS.contains(last))
 }
 
+fn clip_canvas_keymaps(screen: &InterfaceScreen, family: AreaFamily) -> Option<Vec<String>> {
+    let area = screen.hovered_area().and_then(|area_id| screen.shown_area(area_id))?;
+    let media = typed_part::<MediaPartRegion>(area.region()).filter(|_| area.region().family() == family)?;
+    let shown = media.region.pointer_keymaps()?;
+
+    Some(shown.iter().chain(&PointerKeymaps::WINDOW_KEYMAPS).map(|named| (*named).to_owned()).collect())
+}
+
 pub fn pointer_keymaps_of(screen: &InterfaceScreen, family: AreaFamily) -> Vec<String> {
+    if let Some(keymaps) = clip_canvas_keymaps(screen, family) {
+        return keymaps;
+    }
+
     let Some(editor) = family.editor_family() else {
         return Vec::new();
     };
@@ -200,7 +214,9 @@ mod tests {
                 .pointer_bindings()
                 .rows_of_keymap("Sculpt")
                 .filter(|row| {
-                    row.event_type == RIGHT_MOUSE && row.event_value == PRESS_VALUE && row.modifiers == ModifierFlags::SHIFT
+                    row.event_type == RIGHT_MOUSE
+                        && row.event_value == PRESS_VALUE
+                        && row.modifiers == ModifierFlags::SHIFT
                 })
                 .map(|row| row.operation().to_owned())
                 .collect()

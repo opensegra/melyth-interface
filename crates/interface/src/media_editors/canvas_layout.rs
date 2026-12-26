@@ -3,6 +3,7 @@ use melyth_interface_draw::point_rect::PointRect;
 
 use crate::media_editors::clip_canvas_snapshot::{ClipCanvas, ClipEditorView};
 use crate::media_editors::clip_dopesheet_layout::lay_out_clip_dopesheet;
+use crate::media_editors::clip_frame_strip_layout::paint_frame_strip;
 use crate::media_editors::clip_graph_layout::lay_out_clip_graph;
 use crate::media_editors::clip_overlay_layout::lay_out_clip_overlays;
 use crate::media_editors::media_colours::{
@@ -63,6 +64,7 @@ pub fn lay_out_clip_canvas(
     painter.push_vertical_line(picture.x - 0.5, picture.y, picture.max_y(), 1.0, CLIP_FRAME_EDGE);
     painter.push_vertical_line(picture.max_x() + 0.5, picture.y, picture.max_y(), 1.0, CLIP_FRAME_EDGE);
     lay_out_clip_overlays(painter, canvas, picture, clip);
+    paint_frame_strip(painter, canvas, &clip.frame_strip);
     painter.pop_clip();
 }
 

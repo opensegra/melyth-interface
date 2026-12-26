@@ -87,6 +87,7 @@ fn slide_of(area: MarkerArea, offset: Option<[f32; 2]>) -> Action {
         track: None,
         clip: None,
         frame: None,
+        gesture: None,
     })
 }
 

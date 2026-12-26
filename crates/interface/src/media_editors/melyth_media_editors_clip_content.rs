@@ -3,8 +3,9 @@ use crate::media_editors::clip_canvas_snapshot::ClipSceneClock;
 use crate::media_editors::clip_canvas_snapshot::{
     ClipCanvas, ClipCoverage, ClipCoverageBand, ClipDopesheetCanvas, ClipDopesheetChannel, ClipDopesheetDisplayShown,
     ClipDopesheetStrip, ClipEditorView, ClipGraphCanvas, ClipGraphCurve, ClipGraphCurveKind, ClipGraphDisplayShown,
-    ClipGraphKnot, ClipMarker, ClipMarkerDisplayShown, ClipPathPoint, ClipPlaneTrack, ClipTrack,
+    ClipGraphKnot, ClipMarker, ClipMarkerDisplayShown, ClipPathPoint, ClipPlaneTrack, ClipTrack, ShownTransformCenters,
 };
+use crate::media_editors::clip_frame_strip::ClipFrameStrip;
 use crate::media_editors::clip_lens_reading::shown_lens_parts;
 use crate::media_editors::clip_stable_picture::{FramePixels, StableSampling, stabilized_pixels};
 use crate::media_editors::media_area_settings::{ClipPictureLook, MediaAreaFlag, MediaAreaSettings};
@@ -17,6 +18,7 @@ use melyth_action_values::tracking::tracker::track::TrackingTrack;
 use melyth_action_values::video_editing::clip_editor_kinds::{ClipEditorMode, ClipEditorViewType};
 use melyth_action_values::video_editing::clip_editor_state::ClipMarkerDisplay;
 use melyth_action_values::video_editing::clip_graph_display::{ClipGraphDisplay, ClipGraphValueSource};
+use melyth_action_values::video_editing::clip_transform_centers::{marker_transform_centers, speed_transform_centers};
 use melyth_action_values::video_editing::dopesheet_rows::Coverage;
 use melyth_action_values::video_editing::tracking::movie_clip::MovieClip;
 use melyth_action_values::video_editing::tracking::movie_clip::MovieClipId;
@@ -70,6 +72,7 @@ fn shown_display(display: &ClipMarkerDisplay) -> ClipMarkerDisplayShown {
         show_track_path: display.show_track_path,
         show_tiny_markers: display.show_tiny_markers,
         show_names: display.show_names,
+        hides_disabled: display.hide_disabled,
     }
 }
 
@@ -149,7 +152,7 @@ fn drawn_track(
         marker: marker.map(|marker| drawn_marker(track, marker)),
         path,
         path_current_index,
-        selected: track.is_selected(),
+        selected: display.shows_selection(track),
         active,
         locked: track.locked,
         custom_colour: track.use_custom_color.then_some(track.color),
@@ -456,8 +459,16 @@ pub fn clip_canvas_of(
     let metadata =
         if shows_metadata { engine.metadata_boxes(MetadataPicture::ClipFrame) } else { MetadataBoxes::default() };
 
+    let timing = engine.scene_timing();
+    let scene_frames = timing.map_or([1, 1], |timing| [timing.frame_start, timing.frame_end]);
+    let current_frame = timing.map_or(1, |timing| timing.frame().floor() as i32);
+
     let canvas = ClipCanvas {
         metadata,
+        marker_centers: ShownTransformCenters::of_centers(marker_transform_centers(clip, &display, shown_clip_frame)),
+        speed_centers: ShownTransformCenters::of_centers(speed_transform_centers(clip, &display)),
+        frames_before_clip: clip.scene_frame_from_clip_frame(0) as f32,
+        frame_strip: ClipFrameStrip::of_clip(clip, scene_frames, current_frame),
         name: clip.name.clone(),
         picture,
         width_pixels,
@@ -477,7 +488,7 @@ pub fn clip_canvas_of(
         graph_display: shown_graph_display(&clip_editor.graph_display),
         solve_error_pixels: clip.solve_error_pixels(),
         lens,
-        scene_clock: engine.scene_timing().map(|timing| ClipSceneClock {
+        scene_clock: timing.map(|timing| ClipSceneClock {
             clock: FrameClock::of_scene(engine, settings.shows(MediaAreaFlag::ClipTimecode)),
             current_frame: timing.frame(),
         }),

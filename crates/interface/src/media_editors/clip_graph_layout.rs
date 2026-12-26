@@ -1,7 +1,5 @@
 use crate::hit_path::hit_list::{HitAction, HitTarget, WidgetKind};
-use crate::hit_path::pressed_operation::PressedOperation;
 use crate::layout::widget_identity::widget_id_of;
-use crate::media_editors::media_widget_press::MediaWidgetPress;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
@@ -9,6 +7,7 @@ use crate::media_editors::clip_canvas_snapshot::{
     ClipCanvas, ClipGraphCanvas, ClipGraphCurve, ClipGraphCurveKind, ClipGraphKnot,
 };
 use crate::media_editors::media_colours::{clip_back, clip_grid, rgba_of_hex};
+use crate::media_editors::media_editor_operators::CLIP_GRAPH_KNOT_PREFIX;
 use crate::media_editors::media_painter::MediaPainter;
 use crate::media_editors::time_strip::paint_clip_time;
 
@@ -67,6 +66,13 @@ impl GraphFrame {
             x: self.area.x + (frame - self.frame_min) / self.frame_span * self.area.width,
             y: self.area.max_y() - (height - self.value_min) / self.value_span * self.area.height,
         }
+    }
+
+    pub fn position_at(&self, point: RegionPoint) -> [f32; 2] {
+        let across = (point.x - self.area.x) / self.area.width.max(1.0);
+        let up = (self.area.max_y() - point.y) / self.area.height.max(1.0);
+
+        [self.frame_min + across * self.frame_span, self.value_min + up * self.value_span]
     }
 }
 
@@ -138,15 +144,14 @@ fn lay_out_knots(painter: &mut MediaPainter<'_>, frame: &GraphFrame, curve: &Cli
 
 fn push_knot_hit(painter: &mut MediaPainter<'_>, at: RegionPoint, knot: &ClipGraphKnot, track_name: &str) {
     let half = 0.5 * KNOT_HIT_SIDE_POINTS;
-    let press = MediaWidgetPress::GraphKnot { frame: knot.frame, height: knot.value };
-    let control_id = press.control_id();
+    let control_id = format!("{CLIP_GRAPH_KNOT_PREFIX}{}:{}", knot.frame, knot.value);
     let widget = widget_id_of(&control_id);
 
     painter.push_hit(HitTarget {
         rect: PointRect::new(at.x - half, at.y - half, KNOT_HIT_SIDE_POINTS, KNOT_HIT_SIDE_POINTS),
         widget,
         kind: WidgetKind::Button,
-        action: HitAction::RunOperator { operation: PressedOperation::MediaWidget(press) },
+        action: HitAction::ShowTooltip,
         control_id,
         tooltip: Some(format!("{track_name} · frame {} · {:.2} px/frame", knot.frame, knot.value)),
         enabled: true,

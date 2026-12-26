@@ -143,18 +143,13 @@ fn the_graph_view_draws_a_polyline_for_every_curve_and_a_ring_for_every_knot_of_
 }
 
 #[test]
-fn a_knot_names_its_own_frame_and_value_so_the_click_selects_it() -> TestOutcome {
+fn a_knot_names_its_track_and_leaves_the_press_to_the_keymap() -> TestOutcome {
     let mut atlas = load_system_atlas()?;
     let mut region = region_with(snapshot_in(ClipEditorView::Graph), &mut atlas);
     let laid = region.laid_out(&REGION_VIEW, &mut atlas);
-    let wanted = MediaWidgetPress::GraphKnot { frame: 2.0, height: 4.0 }.control_id();
-    let found = target(&laid.hits.targets, &wanted).ok_or("the selected knot has no hit target")?;
+    let found = target(&laid.hits.targets, "clip.graph_knot.2:4").ok_or("the selected knot has no hit target")?;
 
-    assert!(
-        matches!(&found.action, HitAction::RunOperator { operation } if operation.control_id() == *wanted),
-        "a knot runs its own selection: {:?}",
-        found.action
-    );
+    assert!(matches!(&found.action, HitAction::ShowTooltip), "a knot is selected by the keymap: {:?}", found.action);
     assert!(found.tooltip.as_ref().is_some_and(|text| text.contains("Track")), "the knot names its track");
 
     Ok(())

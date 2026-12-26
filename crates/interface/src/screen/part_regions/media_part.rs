@@ -1,7 +1,7 @@
 use crate::animation_editors::animation_snapshot::FrameRange;
 use melyth_action_values::data_keys::DataKey;
 use melyth_interface_draw::draw_list::DrawItem;
-use melyth_interface_draw::point_rect::PointRect;
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::glyph_atlas::text_measure::TextMeasure;
 use crate::hit_path::hit_list::HitTarget;
@@ -85,6 +85,14 @@ impl PartRegion for MediaPartRegion {
 
     fn header_trees(&self) -> Vec<&PlacedTree> {
         self.region.header_trees()
+    }
+
+    fn passes_through(&self) -> bool {
+        self.kind == MediaEditorKind::Clip
+    }
+
+    fn takes_pointer_at(&self, point: RegionPoint) -> bool {
+        self.region.takes_pointer_at(point)
     }
 
     fn hovered_tooltip(&self) -> Option<String> {

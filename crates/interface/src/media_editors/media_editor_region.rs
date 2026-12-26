@@ -23,7 +23,9 @@ use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_interface_orchestrator::annotation_gesture::AnnotationGesture;
 
 use self::annotation::{MediaAnnotation, lay_out_annotations};
-use self::mask_transform::MaskTransform;
+use self::canvas_modal::CanvasModal;
+use self::clip_canvas_presses::CanvasPress;
+use self::clip_pick::{ClipPick, lay_out_clip_pick};
 use self::retiming_press::RetimingPress;
 use self::scrubbing::lay_out_scrubbing_region;
 use self::strip_press::StripPress;
@@ -66,7 +68,8 @@ enum PointerGesture {
     ClipPan { last: RegionPoint },
     ClipZoom { start: RegionPoint, view: ImageViewTransform },
     Annotate(AnnotationGesture),
-    MaskTransform(MaskTransform),
+    CanvasModal(CanvasModal),
+    ClipPick(ClipPick),
 }
 
 #[derive(Clone)]
@@ -96,6 +99,7 @@ pub struct MediaEditorRegion {
     last_pointer: Option<RegionPoint>,
     part_tree: SectionedPartTree,
     annotation: MediaAnnotation,
+    canvas_press: Option<CanvasPress>,
 }
 
 impl Default for MediaEditorRegion {
@@ -150,8 +154,10 @@ fn timing_of(snapshot: &MediaEditorSnapshot) -> Option<&FrameTiming> {
 }
 
 mod annotation;
+mod canvas_modal;
+pub mod clip_canvas_presses;
+mod clip_pick;
 mod clip_view;
-mod mask_transform;
 mod media_editor_preview;
 mod media_part_tree;
 mod retiming_press;
@@ -197,6 +203,7 @@ impl MediaEditorRegion {
             last_pointer: None,
             part_tree: SectionedPartTree::new(TreePartId::MEDIA),
             annotation: MediaAnnotation::default(),
+            canvas_press: None,
         }
     }
 
@@ -342,6 +349,8 @@ impl MediaEditorRegion {
         let clip_picture = self.clip_picture_rect();
         let frame_view = self.frame_view(&geometry);
         let annotations = self.shown_annotations();
+        let pick_outline = self.shown_pick_outline();
+        let waiting_corner = self.waiting_box_corner();
         let mut draw = std::mem::take(&mut self.laid_out.draw);
         let mut hits = std::mem::take(&mut self.laid_out.hits);
 
@@ -414,6 +423,7 @@ impl MediaEditorRegion {
             }
             MediaContent::Clip { clip } => {
                 lay_out_clip_canvas(&mut painter, geometry.main, clip.as_ref(), clip_picture);
+                lay_out_clip_pick(&mut painter, geometry.main, (&pick_outline, waiting_corner));
                 if let Some(notice) = &self.snapshot.notice {
                     lay_out_notice(&mut painter, geometry.main, notice);
                 }
@@ -491,6 +501,10 @@ impl MediaEditorRegion {
         let geometry = self.geometry();
         let mut reply = RegionReply::default();
 
+        if matches!(event, RegionEvent::PointerPressed { .. }) {
+            self.canvas_press = None;
+        }
+
         match event {
             RegionEvent::Resized { width_points, height_points, pixels_per_point } => {
                 self.pixels_per_point = f64::from(*pixels_per_point);
@@ -500,9 +514,13 @@ impl MediaEditorRegion {
                 reply.redraw = true;
             }
             RegionEvent::KeyPressed { key, modifiers }
-                if !self.footer.is_editing() && self.pressed_mask_key(key, *modifiers, &mut reply) => {}
-            RegionEvent::Scrolled { .. } | RegionEvent::ModifiedScroll { .. } | RegionEvent::Magnified { .. }
-                if self.transforms_a_mask() => {}
+                if !self.footer.is_editing() && self.pressed_canvas_key(key, *modifiers, &mut reply) => {}
+            RegionEvent::Scrolled { delta_y_points, .. } | RegionEvent::ModifiedScroll { delta_y_points, .. }
+                if self.holds_keys() =>
+            {
+                self.scroll_clip_pick(*delta_y_points, &mut reply)
+            }
+            RegionEvent::Magnified { .. } if self.holds_keys() => {}
             RegionEvent::KeyPressed { .. } | RegionEvent::Scrolled { .. } | RegionEvent::ModifiedScroll { .. }
                 if !self.footer.is_editing() && self.annotation_event(event, &mut reply) => {}
             RegionEvent::PointerPressed { point, .. }
@@ -573,6 +591,9 @@ impl MediaEditorRegion {
             | RegionEvent::MenuDismissed { .. } => self.respond_in_panels(self.pressed_panels, event, &mut reply),
         }
 
+        if matches!(event, RegionEvent::PointerReleased { .. } | RegionEvent::PointerLeft) {
+            self.canvas_press = None;
+        }
         if self.side_panels_need_paint() {
             self.forget_layout();
             reply.redraw = true;
@@ -613,7 +634,8 @@ impl MediaEditorRegion {
     ) {
         if self.pressed_preview_border(point, button, geometry, reply)
             || self.pressed_open_annotation(point, button, modifiers, reply)
-            || self.pressed_mask_transform(point, button, reply)
+            || self.pressed_canvas_modal((point, button), modifiers, reply)
+            || self.pressed_clip_pick((point, button), modifiers, reply)
         {
             return;
         }
@@ -651,6 +673,7 @@ impl MediaEditorRegion {
             return;
         }
         if button != LogicalPointerButton::Primary {
+            self.leave_press_to_keymap(point, button);
             return;
         }
 
@@ -687,6 +710,7 @@ impl MediaEditorRegion {
             }
             Some((_, true, operation)) => run_operator(reply, operation),
             Some(_) => {}
+            None if self.snapshot.editor() == MediaEditor::Clip => self.leave_press_to_keymap(point, button),
             None if geometry.scrubbing.is_some_and(|strip| strip.contains(point)) => {
                 self.begin_scrub(point, true, geometry, reply)
             }
@@ -758,7 +782,10 @@ impl MediaEditorRegion {
         geometry: &MediaGeometry,
         reply: &mut RegionReply,
     ) {
-        if self.moved_open_annotation(event, point, reply) || self.moved_mask_transform(point, reply) {
+        if self.moved_open_annotation(event, point, reply)
+            || self.moved_canvas_modal(event, point, reply)
+            || self.moved_clip_pick(point, reply)
+        {
             return;
         }
 
@@ -818,7 +845,7 @@ impl MediaEditorRegion {
                 }
             }
             Some(PointerGesture::BackgroundPress | PointerGesture::Widget { .. }) => {}
-            Some(PointerGesture::Annotate(_) | PointerGesture::MaskTransform(_)) => {}
+            Some(PointerGesture::Annotate(_) | PointerGesture::CanvasModal(_) | PointerGesture::ClipPick(_)) => {}
             None => {
                 let hovered = self.target_at(point).map(|target| target.widget);
 
@@ -841,7 +868,8 @@ impl MediaEditorRegion {
             | PointerGesture::ClipPan { .. }
             | PointerGesture::ClipZoom { .. } => {}
             PointerGesture::Annotate(annotation) => self.release_annotation(annotation, reply),
-            PointerGesture::MaskTransform(transform) => self.release_mask_transform(transform, event, reply),
+            PointerGesture::CanvasModal(open) => self.release_canvas_modal(open, event, reply),
+            PointerGesture::ClipPick(pick) => self.release_clip_pick(pick, reply),
             PointerGesture::PreviewBorder { start: None, .. } => self.gesture = Some(gesture),
             PointerGesture::PreviewBorder { start: Some(start), corner, purpose } => {
                 self.finish_preview_border((start, corner), purpose, reply);

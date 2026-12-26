@@ -1961,3 +1961,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-23319 | Menus show the rows of the active object and mode, and Add Modifier lists node groups and Grease Pencil kinds | [app/melyth.md](app/melyth.md) |
 | D-23320 | Pie menus open as pies, and a menu row shows one title | [app/melyth.md](app/melyth.md) |
 | D-23321 | The Movie Clip Editor keeps its own pivot point | [app/melyth.md](app/melyth.md) |
+| D-23322 | The Movie Clip Editor's canvas answers the pointer | [app/melyth.md](app/melyth.md) |
