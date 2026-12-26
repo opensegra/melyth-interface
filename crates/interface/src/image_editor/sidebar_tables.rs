@@ -1,6 +1,7 @@
 use std::collections::{BTreeSet, HashMap};
 use std::sync::LazyLock;
 
+use crate::fields::panel_field::PanelField;
 use crate::hit_path::hit_list::TextEditing;
 use crate::hit_path::pressed_operation::PressedOperation;
 use crate::image_editor_drawing::image_editor_widgets::choice_option;
@@ -12,6 +13,7 @@ use crate::panels::panel_state_context::PanelStateContext;
 use crate::panels::panel_tables::panels_of_tab;
 use crate::panels::row_look::RowLook;
 use crate::region::live_property::LiveProperty;
+use crate::region::mask_panel_rows::mask_field_path;
 use crate::region::tab_layout::{panels_of_tabs, region_layout_of};
 use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::operator_connection::choice::OperatorChoice;
@@ -22,8 +24,8 @@ use melyth_screen_values::workspace::image_editor_mode::ImageEditorMode;
 use crate::image_editor::image_area_settings::{ScopeChannel, SidebarTab};
 use crate::image_editor::image_editor_controls::{
     DISPLAY_ASPECT_X, DISPLAY_ASPECT_Y, HISTOGRAM_LINE, HISTOGRAM_MODE, ImageEditorPress, MASK_FRAME_END,
-    MASK_FRAME_START, MASK_LAYER_ALPHA, MASK_LAYER_INVERT, MASK_MENUS_ARRIVE, MaskPress, SAMPLE_LINE_LINE,
-    SAMPLE_LINE_MODE, SCOPE_ACCURACY, SCOPE_FULL_SAMPLE, SHOW_PIXEL_COORDINATES, SHOW_REPEAT, UV_CURSOR_X, UV_CURSOR_Y,
+    MASK_FRAME_START, MASK_LAYER_ALPHA, MASK_LAYER_INVERT, MaskPress, SAMPLE_LINE_LINE, SAMPLE_LINE_MODE,
+    SCOPE_ACCURACY, SCOPE_FULL_SAMPLE, SHOW_PIXEL_COORDINATES, SHOW_REPEAT, UV_CURSOR_X, UV_CURSOR_Y,
     VECTORSCOPE_ALPHA, WAVEFORM_ALPHA, WAVEFORM_MODE,
 };
 use crate::image_editor::image_editor_shown::{ImageSourceShown, WaveformModeShown};
@@ -287,20 +289,27 @@ fn panel_reads(facts: &SidebarFacts<'_>) -> [(&'static str, ShownValue); 17] {
         (SHOW_MASK_EDIT_READ, ShownValue::Flag(mode == ImageEditorMode::Mask)),
         (MODE_READ, ShownValue::Choice(if snapshot.is_uv_editor { UV_MODE } else { mode.raw_value() }.to_owned())),
         (MASK_READ, ShownValue::Flag(mask.active.is_some())),
-        (ACTIVE_LAYER_READ, ShownValue::Flag(mask.active.is_some())),
+        (ACTIVE_LAYER_READ, ShownValue::Flag(mask.active_layer.is_some())),
         (ACTIVE_SPLINE_READ, ShownValue::Flag(mask.has_active_spline)),
         (ACTIVE_POINT_READ, ShownValue::Flag(mask.has_active_point)),
     ]
 }
 
-fn arrival_of(poll: ImageSidebarPanel) -> Option<String> {
-    match poll {
-        ImageSidebarPanel::MaskLayers
-        | ImageSidebarPanel::MaskSpline
-        | ImageSidebarPanel::MaskPoint
-        | ImageSidebarPanel::MaskAnimation => Some(MASK_MENUS_ARRIVE.to_owned()),
-        _ => None,
-    }
+fn mask_row(row: &PanelRow, facts: &SidebarFacts<'_>, resolved: &mut ResolvedRows) -> Option<PanelRow> {
+    let PanelRow::Property { field, label, control, icon, enabled } = row else { return None };
+    let mask = &facts.snapshot.mask;
+    let path = mask_field_path(mask.active_name()?, field.path())?;
+    let shown = mask.live.get(&path)?.clone();
+
+    resolved.live.insert(path.clone(), shown);
+
+    Some(PanelRow::Property {
+        field: PanelField::of(path),
+        label: label.clone(),
+        control: control.clone(),
+        icon: icon.clone(),
+        enabled: *enabled,
+    })
 }
 
 fn collect_fields(poll: ImageSidebarPanel, rows: &[PanelRow], fields: &mut HashMap<String, SidebarField>) {
@@ -605,12 +614,12 @@ fn resolve_row(
                 resolved.placed(drawn)
             }
             None => {
-                let unvalued = LiveProperty {
-                    value: ShownValue::Missing,
-                    control: None,
-                    settable: false,
-                    arrives: arrival_of(panel.poll),
-                };
+                if let Some(shown) = mask_row(row, facts, resolved) {
+                    return vec![shown];
+                }
+
+                let unvalued =
+                    LiveProperty { value: ShownValue::Missing, control: None, settable: false, arrives: None };
 
                 resolved.live.insert(field.path().to_owned(), unvalued);
 

@@ -1,4 +1,4 @@
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashMap};
 
 use crate::image_editor::image_area_settings::ShownChannels;
 use crate::image_editor::image_editor_shown::{
@@ -8,6 +8,7 @@ use crate::image_editor::image_editor_shown::{
 use crate::image_editor::node_gizmo_shown::NodeGizmoShown;
 use crate::mask_overlay::mask_canvas_shown::MaskCanvasShown;
 use crate::region::annotation_panel::AnnotationPanelShown;
+use crate::region::live_property::LiveProperty;
 use melyth_foundation::data_block_store::Store;
 use melyth_foundation::data_block_store::StoredBlock;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
@@ -166,6 +167,7 @@ pub struct MaskShown {
     pub active_layer: Option<usize>,
     pub has_active_spline: bool,
     pub has_active_point: bool,
+    pub live: HashMap<String, LiveProperty>,
     pub canvas: MaskCanvasShown,
 }
 

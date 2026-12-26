@@ -14,6 +14,7 @@ use crate::region::tab_layout::{property_paths_of, region_layout_of};
 use crate::viewport_chrome::automasking_settings::{AUTOMASKING_FIELDS, automasking_path};
 use crate::viewport_chrome::chrome_mode::ChromeMode;
 use crate::viewport_chrome::chrome_mode::{ChromeObjectKind, MeshSelectKind};
+use crate::viewport_chrome::mesh_analysis_settings::{MESH_ANALYSIS_FIELDS, mesh_analysis_path};
 use crate::viewport_chrome::popover_view_options::DEFAULT_ORIENTATION;
 use crate::viewport_chrome::setting_path::{CUSTOM_ORIENTATION_PREFIX, ORIENTATION_SLOT_TYPE, ORIENTATION_SLOTS_FIELD};
 use crate::viewport_chrome::setting_path::{ViewAreaField, parse_view_area_field};
@@ -33,15 +34,15 @@ use melyth_action_values::grease_pencil::tool::TransformOrientation;
 use melyth_action_values::rigging::element::median::MedianChange;
 use melyth_action_values::rigging::object::kind::ObjectType;
 use melyth_action_values::rigging::studio_light_library::StudioLightKind;
+use melyth_engine_session::object_statistics::ObjectStatistics;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
+use melyth_engine_session::statistics_rows::{ActiveObject, StatisticsCount, statistics_rows};
 use melyth_foundation::interface_draw_list::field_reflect::FieldReflect;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_foundation::names::variant_names::named_variant;
 use melyth_foundation::names::variant_names::variant_name_or_empty;
 use melyth_interface_draw::layout_tree::ChoiceOption;
 use melyth_interface_orchestrator::ffi_view::view::view_core::View;
-use melyth_engine_session::object_statistics::ObjectStatistics;
-use melyth_engine_session::statistics_rows::{ActiveObject, StatisticsCount, statistics_rows};
-use melyth_engine_session::snapshot_reads::SnapshotReads;
 use std::collections::HashMap;
 use std::hash::{DefaultHasher, Hash, Hasher};
 
@@ -216,6 +217,15 @@ pub fn insert_texture_masking(
 pub fn insert_automasking_values(panels: &mut ViewportPanelsSnapshot, engine: &dyn SnapshotReads) {
     for field in AUTOMASKING_FIELDS {
         let path = automasking_path(field);
+        let shown = live_property_of(engine, &path).value;
+
+        panels.values.insert(path, shown);
+    }
+}
+
+pub fn insert_mesh_analysis_values(panels: &mut ViewportPanelsSnapshot, engine: &dyn SnapshotReads) {
+    for field in MESH_ANALYSIS_FIELDS {
+        let path = mesh_analysis_path(field);
         let shown = live_property_of(engine, &path).value;
 
         panels.values.insert(path, shown);

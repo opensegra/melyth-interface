@@ -224,6 +224,7 @@ pub fn add_part_content(part: &ObjectFacts, content: &mut PropertiesContent, own
         ("Pose", format!("{object}.pose")),
         ("Itasc", format!("{object}.pose.ik_param")),
         ("CameraDOFSettings", format!("{object_data}.dof")),
+        ("CyclesLightSettings", format!("{object_data}.cycles")),
         ("TextCharacterFormat", format!("{object_data}.edit_format")),
         ("VolumeDisplay", format!("{object_data}.display")),
         ("VolumeRender", format!("{object_data}.render")),

@@ -1,4 +1,4 @@
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashMap};
 
 use melyth_actions::keymap::pointer_binding::generated_pointer_bindings;
 use melyth_actions::keymap::shortcut::ModifierFlags;
@@ -82,6 +82,7 @@ fn mask_snapshot() -> ImageEditorSnapshot {
             active_layer: Some(0),
             has_active_spline: false,
             has_active_point: false,
+            live: HashMap::new(),
             canvas: MaskCanvasShown { selection_median: Some([0.5, 0.5]), ..MaskCanvasShown::default() },
         },
         ..ImageEditorSnapshot::default()

@@ -42,6 +42,7 @@ use melyth_interface::viewport_chrome::viewport_setting_press::{operation_settin
 use melyth_interface::viewport_chrome::melyth_viewport_panels_glue::StudioLightPicture;
 use melyth_interface::viewport_chrome::melyth_viewport_panels_glue::insert_automasking_values;
 use melyth_interface::viewport_chrome::melyth_viewport_panels_glue::insert_median;
+use melyth_interface::viewport_chrome::melyth_viewport_panels_glue::insert_mesh_analysis_values;
 use melyth_interface::viewport_chrome::melyth_viewport_panels_glue::insert_render_passes;
 use melyth_interface::viewport_chrome::melyth_viewport_panels_glue::insert_studio_lights;
 use melyth_interface::viewport_chrome::melyth_viewport_panels_glue::insert_tool_extras;
@@ -222,6 +223,8 @@ pub fn built_viewport_chrome(engine: &dyn SnapshotReads, read: &ChromeViewRead) 
 
     let active_tool = snapshot.active_tool_entry().map(|entry| (entry.title.clone(), entry.icon.clone()));
     let render_engine = engine.scene_facts().map(|scene| scene.render_engine).unwrap_or_default();
+    insert_mesh_analysis_values(&mut snapshot.panels, engine);
+
     let mut poll_reads = viewport_poll_reads(&snapshot, render_engine);
 
     poll_reads.extend(annotation_poll_reads(engine, Some(AnnotationSubject::Scene)));

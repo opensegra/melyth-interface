@@ -5,6 +5,7 @@ use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 
 use crate::hit_path::pressed_operation::PressedOperation;
 use crate::panels::properties_content::{ListContent, PropertiesContent};
+use crate::region::mask_panel_rows::{MASK_LAYERS_LIST, active_mask_layer_path};
 use crate::region::path_key_quoting::quoted;
 use crate::region::property_press::property_action_of;
 
@@ -93,7 +94,11 @@ fn active_row_path(clip: &MovieClip, list: &str) -> Option<String> {
 
 pub fn clip_list_action(engine: &dyn SnapshotReads, operation: &PressedOperation) -> Option<Action> {
     let PressedOperation::ListRow(row) = operation else { return None };
-    let path = active_row_path(engine.editors_movie_clip()?, &row.list)?;
+    let path = if row.list == MASK_LAYERS_LIST {
+        active_mask_layer_path(&engine.edited_mask()?.name)
+    } else {
+        active_row_path(engine.editors_movie_clip()?, &row.list)?
+    };
     let index = i64::try_from(row.index).ok()?;
 
     property_action_of(engine, &path, &ShownValue::Whole(index), None)

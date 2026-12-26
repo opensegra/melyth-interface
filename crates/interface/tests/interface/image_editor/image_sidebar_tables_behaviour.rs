@@ -1,4 +1,4 @@
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 use melyth_actions::mask::mask_action::{MaskAction, MaskPropertyOwner};
 use melyth_actions::operator_ids::Action;
@@ -24,6 +24,7 @@ use melyth_interface::layout::region_view::RegionView;
 use melyth_interface::mask_overlay::mask_canvas_shown::MaskCanvasShown;
 use melyth_interface::panels::panel_row::PanelRow;
 use melyth_interface::panels::recorded_tables::recorded_panels_of_tab;
+use melyth_interface::region::live_property::LiveProperty;
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_screen_values::workspace::image_editor_mode::ImageEditorMode;
 
@@ -74,6 +75,7 @@ fn mask_snapshot() -> ImageEditorSnapshot {
             active_layer: Some(0),
             has_active_spline: true,
             has_active_point: true,
+            live: HashMap::new(),
             canvas: MaskCanvasShown { selection_median: Some([0.5, 0.5]), ..MaskCanvasShown::default() },
         },
         ..ImageEditorSnapshot::default()
@@ -239,6 +241,24 @@ fn the_scopes_and_mask_tabs_show_their_recorded_panels() {
     assert!(panel_paths(&mask, "IMAGE_PT_mask").contains(&MASK_FRAME_START.to_owned()));
     assert!(panel_paths(&mask, "IMAGE_PT_mask_layers").contains(&MASK_LAYER_INVERT.to_owned()));
     assert_eq!(mask.values.get(MASK_FRAME_START), Some(&ShownValue::Real(1.0)));
+}
+
+#[test]
+fn the_mask_s_other_rows_show_the_active_layer_and_spline() {
+    let mut snapshot = mask_snapshot();
+    let blend = r#"masks["Mask"].layers.active.blend"#;
+    let fill = r#"masks["Mask"].layers.active.splines.active.use_fill"#;
+    let shown = |value: ShownValue| LiveProperty { value, control: None, settable: true, arrives: None };
+
+    snapshot.mask.live = HashMap::from([
+        (blend.to_owned(), shown(ShownValue::Choice("ADD".to_owned()))),
+        (fill.to_owned(), shown(ShownValue::Flag(true))),
+    ]);
+
+    let mask = content_of(&snapshot, &ImageAreaSettings::default(), SidebarTab::Mask);
+
+    assert!(panel_paths(&mask, "IMAGE_PT_mask_layers").contains(&blend.to_owned()));
+    assert!(panel_paths(&mask, "IMAGE_PT_active_mask_spline").contains(&fill.to_owned()));
 }
 
 #[test]

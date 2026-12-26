@@ -21,6 +21,7 @@ use melyth_interface::region::annotation_panel::side_panel_annotation_content;
 use melyth_interface::region::annotation_rows::annotation_poll_reads;
 use melyth_interface::region::live_property::LiveProperty;
 use melyth_interface::region::live_property_reading::live_property_of;
+use melyth_interface::region::mask_panel_rows::{add_mask_panel_content, mask_panel_reads, parent_clip_property};
 use melyth_interface::region::plane_track_image_rows::add_plane_track_image;
 use melyth_interface::region::properties_press::template_operator_request;
 use melyth_interface::region::strip_tab_reading::active_strip_of;
@@ -108,6 +109,11 @@ impl PartHost for MediaPartHost {
                 add_clip_frame_content(engine, clip, &mut content);
                 add_plane_track_image(engine, clip, &mut content);
             }
+            let shown_mask = engine.edited_mask().filter(|_| part.kind == MediaEditorKind::Clip);
+
+            if let Some(mask) = shown_mask {
+                add_mask_panel_content(mask, &mut content);
+            }
             if part.kind == MediaEditorKind::Sequencer {
                 add_sequencer_panel_content(active_strip_of(engine).map(|strip| strip.kind), &mut content);
             }
@@ -146,6 +152,11 @@ impl PartHost for MediaPartHost {
                 live.extend(clip_panel_reads(clip).map(|(path, shown)| {
                     (path, LiveProperty { value: shown, control: None, settable: false, arrives: None })
                 }));
+            }
+
+            if let Some(mask) = shown_mask {
+                insert_shown_reads(&mut live, mask_panel_reads(mask));
+                live.extend(parent_clip_property(engine, mask));
             }
 
             media.adopt_side_panel_values(revision, live);
