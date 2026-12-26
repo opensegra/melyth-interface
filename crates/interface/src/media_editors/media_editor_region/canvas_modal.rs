@@ -5,6 +5,7 @@ use melyth_interface_draw::point_rect::RegionPoint;
 use crate::hit_path::region_event::{KeyModifiers, LogicalPointerButton, RegionEvent, RegionReply};
 use crate::image_editor::image_view_transform::ImageViewTransform;
 use crate::mask_overlay::mask_pivot::{CURSOR_PIVOT, MEDIAN_PIVOT, MaskPivot};
+use crate::mask_overlay::mask_slide::MaskSlide;
 use crate::mask_overlay::mask_spline_drawing::{mask_point_in, mask_position_in};
 use crate::mask_overlay::mask_transform_modal::{MaskModal, MaskModalKind};
 use crate::media_editors::clip_canvas_snapshot::{ClipCanvas, ClipEditorView};
@@ -22,6 +23,7 @@ const CANVAS_GESTURE_BASE: u64 = 1 << 52;
 #[derive(Clone, Debug, PartialEq)]
 enum OpenModal {
     Mask(MaskModal),
+    MaskSlide(MaskSlide),
     Markers(MarkerModal),
     Slide(MarkerSlide),
 }
@@ -30,6 +32,7 @@ impl OpenModal {
     fn gesture(&self) -> u64 {
         match self {
             Self::Mask(modal) => modal.gesture,
+            Self::MaskSlide(slide) => slide.gesture,
             Self::Markers(modal) => modal.gesture,
             Self::Slide(slide) => slide.gesture,
         }
@@ -75,7 +78,7 @@ fn kind_of_key(key: &str, modifiers: KeyModifiers) -> Option<MaskModalKind> {
 }
 
 impl MediaEditorRegion {
-    fn masked_clip(&self) -> Option<&ClipCanvas> {
+    pub(super) fn masked_clip(&self) -> Option<&ClipCanvas> {
         self.shown_clip().filter(|clip| clip.masking && clip.view == ClipEditorView::Clip)
     }
 
@@ -94,6 +97,16 @@ impl MediaEditorRegion {
         let view = self.clip_view_transform()?;
 
         Some(clip.stored_position(view.uv_at(point)))
+    }
+
+    pub(super) fn mask_position_at(&self, point: RegionPoint) -> Option<[f32; 2]> {
+        let (clip, view) = self.masked_clip().zip(self.clip_view_transform())?;
+
+        Some(mask_at(&view, clip, point))
+    }
+
+    pub fn hold_mask_slide(&mut self, slide: MaskSlide) {
+        self.open_canvas_modal(OpenModal::MaskSlide(slide), true);
     }
 
     pub(super) fn graph_frame(&self) -> Option<GraphFrame> {
@@ -240,6 +253,7 @@ impl MediaEditorRegion {
 
                 modal.step_to(point, &|shown| mask_at(&view, clip, shown)).map(Action::Mask)
             }
+            OpenModal::MaskSlide(slide) => slide.step_to(self.mask_position_at(point)?, modifiers).map(Action::Mask),
             OpenModal::Markers(modal) => {
                 modal.step_to(self.marker_spot_at(modal.speed_curves, point)?).map(Action::Clip)
             }

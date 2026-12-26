@@ -15,6 +15,7 @@ use crate::media_editors::clip_view_keymaps::{clip_pointer_keymaps, unread_clip_
 use crate::media_editors::marker_slide::SlideHandle;
 use crate::media_editors::media_editor_snapshot::MediaEditor;
 use crate::media_editors::media_geometry::SCRUB_HEIGHT_POINTS;
+use crate::region::canvas_answer::CanvasAnswer;
 
 use super::MediaEditorRegion;
 use super::clip_pick::ClipPick;
@@ -23,13 +24,6 @@ use super::clip_pick::ClipPick;
 pub(super) struct CanvasPress {
     pub(super) point: RegionPoint,
     pub(super) button: LogicalPointerButton,
-}
-
-#[derive(Clone, Debug, PartialEq)]
-pub enum CanvasAnswer {
-    PassedOn,
-    Taken,
-    Applied { actions: Vec<Action>, passes_on: bool },
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -70,7 +64,7 @@ const fn is_canvas_operator(operator: OperatorId) -> bool {
 impl MediaEditorRegion {
     pub(super) fn leave_press_to_keymap(&mut self, point: RegionPoint, button: LogicalPointerButton) {
         let reaches = self.snapshot.editor() == MediaEditor::Clip
-            && self.shown_clip().is_some_and(|clip| !clip.masking || clip.view != ClipEditorView::Clip)
+            && self.shown_clip().is_some()
             && self.geometry().main.contains(point);
 
         self.canvas_press = reaches.then_some(CanvasPress { point, button });
@@ -81,7 +75,7 @@ impl MediaEditorRegion {
     }
 
     pub fn pointer_keymaps(&self) -> Option<&'static [&'static str]> {
-        self.shown_clip().map(|clip| clip_pointer_keymaps(clip.view))
+        self.shown_clip().map(|clip| clip_pointer_keymaps(clip.view, clip.masking))
     }
 
     pub fn unread_keymaps(&self) -> &'static [&'static str] {
@@ -97,7 +91,7 @@ impl MediaEditorRegion {
         Some(ClipPickView { display: clip.display, points_per_pixel })
     }
 
-    fn canvas_pointer(&self) -> Option<RegionPoint> {
+    pub(super) fn canvas_pointer(&self) -> Option<RegionPoint> {
         let point = self.canvas_press.map(|press| press.point).or(self.last_pointer)?;
 
         (self.geometry().main.contains(point) && self.panels_at(point).is_none()).then_some(point)
@@ -124,7 +118,7 @@ impl MediaEditorRegion {
         if actions.is_empty() { CanvasAnswer::Taken } else { CanvasAnswer::Applied { actions, passes_on: false } }
     }
 
-    fn picked(&mut self, pick: ClipPick) -> CanvasAnswer {
+    pub(super) fn picked(&mut self, pick: ClipPick) -> CanvasAnswer {
         self.open_clip_pick(pick);
 
         CanvasAnswer::Taken
@@ -177,10 +171,13 @@ impl MediaEditorRegion {
     }
 
     pub fn answer_clip_operator(&mut self, operator: OperatorId, choice: &OperatorChoice) -> Option<CanvasAnswer> {
-        let (view, masking) = self.shown_clip().map(|clip| (clip.view, clip.masking))?;
+        let view = self.shown_clip().map(|clip| clip.view)?;
 
-        if self.holds_keys() || (masking && view == ClipEditorView::Clip) {
+        if self.holds_keys() {
             return None;
+        }
+        if let Some(answer) = self.answer_mask_operator(operator, choice) {
+            return Some(answer);
         }
         if is_canvas_operator(operator) && view != ClipEditorView::Clip {
             return Some(CanvasAnswer::PassedOn);

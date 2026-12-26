@@ -14293,3 +14293,17 @@ Before an operator runs, the engine is told which marker areas the hovered edito
 
 Presses in mask mode stay with the region until the mask operators take a place from the canvas, because the engine would otherwise apply them at their default places.
 A double click with no row of its own runs the row of a single press, in every editor.
+
+## D-23323 · Mask mode answers the pointer in the Movie Clip and Image Editors
+
+**Where:** `crates/interface/src/mask_overlay/mask_slide.rs`, `crates/interface/src/mask_overlay/mask_canvas_picks.rs`, `crates/interface/src/media_editors/media_editor_region/mask_canvas_presses.rs`, `crates/interface/src/image_editor/mask_canvas_presses.rs`, `apps/melyth/src/interface_session/mask_canvas.rs`
+
+2026-12-26: In mask mode a press on the canvas never reached the Mask Editing keymap, so points could not be slid or added with the pointer, and the selection keys ran at the engine's default place. Both editors now pass the press on and answer the mask operators with the pointer's place.
+
+A slide is tried at the press. If the engine finds nothing under the pointer, the gesture is dropped and the next row of the keymap runs, so the region needs no hit test of its own.
+Shift slows only the travel made while it is held. The Shift that is part of the Add Feather Vertex and Slide shortcut does not slow that slide until it is released and pressed again.
+
+In the Image Editor the active tool begins its own gesture first, and a slide that finds a point replaces it. The Circle, Cursor and Annotate tools keep their presses, and so does Shift with Tweak, because its toggle would otherwise run twice.
+Selecting a shape with the circle is one undo step.
+
+Before a mask operator runs, the engine is told the frame size, pixel aspect and zoom of the hovered editor, only when they differ from what it holds. The Image Editor's mask positions now include the image's pixel aspect.

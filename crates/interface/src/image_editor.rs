@@ -29,6 +29,7 @@ mod image_template_rows;
 pub mod image_tool_field;
 pub mod image_view_actions;
 pub mod image_view_transform;
+pub mod mask_canvas_presses;
 pub mod mask_editor_tools;
 pub mod mask_gestures;
 mod mask_header_values;

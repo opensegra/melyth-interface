@@ -66,6 +66,17 @@ impl InterfaceSession {
         applied
     }
 
+    pub(super) fn finished_setter_action(&mut self, action: Action) -> bool {
+        let performed = self.melyth.engine.start_or_apply_action(action).ok().flatten();
+        let finished = performed.is_some_and(|performed| performed.is_finished());
+
+        if finished {
+            self.melyth.note_unpublished_change();
+        }
+
+        finished
+    }
+
     fn applied_sequencer_view(&mut self, operator: MediaEditorOperator) -> bool {
         let applied = apply_media_editor_operator(&mut self.melyth, operator);
 

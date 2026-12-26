@@ -158,6 +158,7 @@ mod canvas_modal;
 pub mod clip_canvas_presses;
 mod clip_pick;
 mod clip_view;
+mod mask_canvas_presses;
 mod media_editor_preview;
 mod media_part_tree;
 mod retiming_press;

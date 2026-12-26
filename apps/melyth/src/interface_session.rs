@@ -124,6 +124,7 @@ mod interface_choice;
 pub mod key_route;
 mod keymap_page;
 mod marker_drags;
+mod mask_canvas;
 mod menu_search;
 mod menu_settings;
 mod modal_status;
@@ -433,7 +434,12 @@ impl InterfaceSession {
             return ran;
         }
 
-        let keys_held = matches!(event, RegionEvent::KeyPressed { .. }) && self.clip_canvas_holds_keys();
+        if let RegionEvent::PointerPressed { .. } = event {
+            self.matched_mask_frame();
+        }
+
+        let keys_held = matches!(event, RegionEvent::KeyPressed { .. })
+            && (self.clip_canvas_holds_keys() || self.mask_canvas_holds_keys());
         let outcome = routed_event(&mut self.melyth, &mut self.entry, event);
 
         self.cursor = outcome.cursor;

@@ -3,7 +3,6 @@ use melyth_actions::actions_clip::clip_action::ClipAction;
 use melyth_actions::operator_ids::Action;
 use melyth_interface::mask_overlay::mask_transform_modal::MaskModalKind;
 use melyth_interface::media_editors::clip_view_navigation::ClipViewNavigation;
-use melyth_interface::media_editors::media_editor_region::clip_canvas_presses::CanvasAnswer;
 use melyth_interface::region::annotation_canvas::annotate_mode_of;
 use melyth_interface::screen::melyth_screen_operator::{OperatorEventOutcome, operator_area_of_screen};
 use melyth_interface::screen::part_regions::media_part::MediaPartRegion;
@@ -29,7 +28,7 @@ impl InterfaceSession {
         area.typed_region_mut::<MediaPartRegion>()?.region.start_canvas_transform(kind)
     }
 
-    fn operated_media(&mut self) -> Option<&mut MediaPartRegion> {
+    pub(super) fn operated_media(&mut self) -> Option<&mut MediaPartRegion> {
         let area = operator_area_of_screen(&self.entry.screen).and_then(|area| self.entry.screen.area_mut(area))?;
 
         area.typed_region_mut::<MediaPartRegion>()
@@ -68,21 +67,7 @@ impl InterfaceSession {
         let area = operator_area_of_screen(&self.entry.screen).and_then(|area| self.entry.screen.area_mut(area))?;
         let answer = area.typed_region_mut::<MediaPartRegion>()?.region.answer_clip_operator(*operator, choice)?;
 
-        area.region_mut().forget_painting();
-
-        Some(match answer {
-            CanvasAnswer::PassedOn => OperatorEventOutcome::PassedThrough,
-            CanvasAnswer::Taken => OperatorEventOutcome::Finished,
-            CanvasAnswer::Applied { actions, passes_on } => {
-                for action in actions {
-                    self.applied_setter_action(action);
-                }
-
-                self.refreshed_areas();
-
-                if passes_on { OperatorEventOutcome::PassedThrough } else { OperatorEventOutcome::Finished }
-            }
-        })
+        Some(self.answered_canvas(answer))
     }
 
     pub(super) fn ran_clip_view(&mut self, operation: &PressedOperation) -> Option<bool> {

@@ -1962,3 +1962,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-23320 | Pie menus open as pies, and a menu row shows one title | [app/melyth.md](app/melyth.md) |
 | D-23321 | The Movie Clip Editor keeps its own pivot point | [app/melyth.md](app/melyth.md) |
 | D-23322 | The Movie Clip Editor's canvas answers the pointer | [app/melyth.md](app/melyth.md) |
+| D-23323 | Mask mode answers the pointer in the Movie Clip and Image Editors | [app/melyth.md](app/melyth.md) |
