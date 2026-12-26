@@ -342,6 +342,7 @@ impl MediaEditorRegion {
                         channel_scroll_points: self.channel_scroll_points,
                         offset,
                         overlays: self.snapshot.timeline_overlays,
+                        cache_marks: &self.snapshot.cache_marks,
                     };
 
                     lay_out_sequencer(&mut painter, &geometry, &shown);

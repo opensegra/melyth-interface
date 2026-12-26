@@ -4,7 +4,8 @@ use crate::panels::properties_content::PropertiesContent;
 use crate::region::strip_tab_reading::ACTIVE_STRIP;
 
 const ACTIVE_STRIP_PROXY: &str = "scene.sequence_editor.active_strip.proxy";
-const SEQUENCER_OWNER_ROOTS: [(&str, &str); 4] = [
+const SEQUENCER_OWNER_ROOTS: [(&str, &str); 5] = [
+    ("RenderSettings", "scene.render"),
     ("SequenceEditor", "scene.sequence_editor"),
     ("SpaceSequenceEditor", "scene.sequence_editor.view"),
     ("SequencerPreviewOverlay", "scene.sequence_editor.view.preview_overlay"),
@@ -37,5 +38,6 @@ mod tests {
         assert_eq!(movie.root_of("sidebar", "StripProxy"), Some(ACTIVE_STRIP_PROXY));
         assert_eq!(sound.root_of("sidebar", "StripProxy"), None);
         assert_eq!(sound.root_of("sidebar", "SequenceEditor"), Some("scene.sequence_editor"));
+        assert_eq!(sound.root_of("sidebar", "RenderSettings"), Some("scene.render"));
     }
 }

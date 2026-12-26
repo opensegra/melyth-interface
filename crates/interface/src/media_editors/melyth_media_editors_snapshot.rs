@@ -1,5 +1,6 @@
 use std::iter;
 
+use crate::media_editors::cache_marks::CacheMarks;
 use crate::media_editors::media_area_settings::{MediaAreaFlag, MediaAreaSettings};
 use crate::media_editors::media_editor_operators::MediaEditorOperator;
 use crate::media_editors::media_editor_snapshot::{
@@ -286,6 +287,7 @@ pub fn media_editor_snapshot(
     let (content, notice) = content_of(engine, editor, &settings);
     let header = header_shown_of(engine, editor, &settings);
     let timeline_overlays = settings.timeline_overlays(header.shows_overlays);
+    let cache_marks = CacheMarks::of(engine.sequencer_cached_frames(), &settings, header.shows_overlays);
 
     Some(MediaEditorSnapshot {
         regions,
@@ -297,6 +299,7 @@ pub fn media_editor_snapshot(
         notice,
         content,
         timeline_overlays,
+        cache_marks,
     })
 }
 

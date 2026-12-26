@@ -10,7 +10,9 @@ use melyth_interface::media_editors::media_area_settings::{
 use melyth_interface::media_editors::media_editor_kind::MediaEditorKind;
 use melyth_interface::media_editors::media_editor_operators::MediaEditorOperator;
 use melyth_interface::media_editors::media_editor_snapshot::MediaContent;
-use melyth_interface::media_editors::melyth_media_editors_poll_reads::{insert_media_poll_reads, insert_shown_reads};
+use melyth_interface::media_editors::melyth_media_editors_poll_reads::{
+    DEVELOPER_EXTRAS_READ, insert_media_poll_reads, insert_shown_reads,
+};
 use melyth_interface::media_editors::sequencer_panel_content::add_sequencer_panel_content;
 use melyth_interface::media_editors::sequencer_time_actions::{sequencer_frame_action, sequencer_jump_action};
 use melyth_interface::panels::properties_content::PropertiesContent;
@@ -61,6 +63,7 @@ impl PartHost for MediaPartHost {
         let published = refresh.melyth.engine.published_snapshot();
         let revision = refresh.revision;
         let area_key = editor_area_key(&refresh.key.0, refresh.key.1);
+        let developer = refresh.melyth.engine.session().viewport_preferences().show_developer_ui;
 
         if refresh.stale {
             if let Some(media) = area.typed_region::<MediaPartRegion>() {
@@ -77,7 +80,8 @@ impl PartHost for MediaPartHost {
                 let regions = media.region.snapshot().regions;
                 let editor = other_editor_of_media(media.kind);
 
-                if let Some(snapshot) = media_editor_snapshot(engine, editor, regions, &area_key) {
+                if let Some(mut snapshot) = media_editor_snapshot(engine, editor, regions, &area_key) {
+                    snapshot.cache_marks = std::mem::take(&mut snapshot.cache_marks).shown_to(developer);
                     media.region.adopt(snapshot);
                 }
             }));
@@ -133,6 +137,7 @@ impl PartHost for MediaPartHost {
                 .collect();
 
             insert_media_poll_reads(&mut live, &media_poll_facts_of(engine, editor));
+            insert_shown_reads(&mut live, [(DEVELOPER_EXTRAS_READ, ShownValue::Flag(developer))]);
             insert_shown_reads(&mut live, annotation_poll_reads(engine, subject));
             if let Some(clip) = shown_clip {
                 live.extend(clip_panel_reads(clip).map(|(path, shown)| {

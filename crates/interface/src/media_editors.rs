@@ -1,3 +1,4 @@
+pub mod cache_marks;
 pub mod canvas_layout;
 pub mod clip_canvas_snapshot;
 mod clip_dopesheet_layout;
@@ -13,7 +14,7 @@ pub mod clip_view_navigation;
 mod footer_controls;
 pub mod footer_layout;
 pub mod media_area_settings;
-mod media_colours;
+pub mod media_colours;
 pub mod media_editor_kind;
 pub mod media_editor_operators;
 pub mod media_editor_region;

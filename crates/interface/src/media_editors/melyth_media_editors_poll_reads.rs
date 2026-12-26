@@ -37,6 +37,7 @@ const UNSHOWN_CLIP_READS: [&str; 5] = [
     "MaskSplines.active",
     "MaskSplines.active_point",
 ];
+pub const DEVELOPER_EXTRAS_READ: &str = "PreferencesView.show_developer_ui";
 const SPACE_TYPE_READ: &str = "Space.type";
 const CLIP_SPACE: &str = "CLIP_EDITOR";
 const SEQUENCER_SPACE: &str = "SEQUENCE_EDITOR";

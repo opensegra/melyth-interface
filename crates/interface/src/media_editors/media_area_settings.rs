@@ -41,10 +41,13 @@ pub enum MediaAreaFlag {
     LensCalibration,
     DistortionGrid,
     SolvedMarkers,
+    CacheMarks,
+    ComposedCache,
+    SourceCache,
 }
 
 impl MediaAreaFlag {
-    pub const EVERY: [MediaAreaFlag; 23] = [
+    pub const EVERY: [MediaAreaFlag; 26] = [
         MediaAreaFlag::MarkerPattern,
         MediaAreaFlag::MarkerSearch,
         MediaAreaFlag::TrackPath,
@@ -68,6 +71,9 @@ impl MediaAreaFlag {
         MediaAreaFlag::LensCalibration,
         MediaAreaFlag::DistortionGrid,
         MediaAreaFlag::SolvedMarkers,
+        MediaAreaFlag::CacheMarks,
+        MediaAreaFlag::ComposedCache,
+        MediaAreaFlag::SourceCache,
     ];
 
     pub const fn path(self) -> &'static str {
@@ -95,6 +101,9 @@ impl MediaAreaFlag {
             MediaAreaFlag::LensCalibration => "SpaceClipEditor.use_manual_calibration",
             MediaAreaFlag::DistortionGrid => "SpaceClipEditor.show_grid",
             MediaAreaFlag::SolvedMarkers => "SpaceClipEditor.show_bundles",
+            MediaAreaFlag::CacheMarks => "SequencerCacheOverlay.show_cache",
+            MediaAreaFlag::ComposedCache => "SequencerCacheOverlay.show_cache_final_out",
+            MediaAreaFlag::SourceCache => "SequencerCacheOverlay.show_cache_raw",
         }
     }
 
@@ -110,6 +119,7 @@ impl MediaAreaFlag {
                 | MediaAreaFlag::LensCalibration
                 | MediaAreaFlag::DistortionGrid
                 | MediaAreaFlag::SolvedMarkers
+                | MediaAreaFlag::SourceCache
         )
     }
 
