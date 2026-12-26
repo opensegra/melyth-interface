@@ -10,7 +10,7 @@ use crate::animation_editors::animation_editors_region::{AnimationEditorsRegion,
 use crate::animation_editors::animation_popover_kind::AnimationPopover;
 use crate::animation_editors::animation_snapshot::FrameRange;
 use crate::animation_editors::canvas_axes::{CanvasAxes, ValueRange};
-use crate::animation_editors::canvas_gesture::{CanvasGesture, moved_far};
+use crate::animation_editors::canvas_gesture::{BoxArea, CanvasGesture, moved_far};
 use crate::animation_editors::canvas_picking::CanvasPicker;
 use crate::animation_editors::editor_geometry::EditorGeometry;
 use crate::animation_editors::view_framing::ViewFraming;
@@ -129,6 +129,18 @@ impl AnimationEditorsRegion {
 
                 RegionReply::default()
             }
+            RegionEvent::KeyPressed { key, .. } if key == "escape" && self.box_armed => {
+                self.box_armed = false;
+
+                RegionReply::default()
+            }
+            RegionEvent::KeyPressed { key, modifiers }
+                if !editing_text && key == "b" && *modifiers == KeyModifiers::default() =>
+            {
+                self.box_armed = true;
+
+                RegionReply::default()
+            }
             RegionEvent::KeyPressed { key, modifiers }
                 if !editing_text
                     && key == "c"
@@ -152,7 +164,7 @@ impl AnimationEditorsRegion {
         }
     }
 
-    fn polls_key_selection(&self) -> bool {
+    pub fn polls_key_selection(&self) -> bool {
         !self.editor.uses_values() || self.snapshot.shows_visible_keyframes()
     }
 
@@ -172,6 +184,9 @@ impl AnimationEditorsRegion {
             self.gesture = None;
             return commands_of(vec![AnimationEditorCommand::FinishDrag { cancelled: true }]);
         }
+        if self.box_armed {
+            return self.press_armed_box(point, button, &geometry);
+        }
         if find_enabled_target_at(self.hits(), point).is_some()
             || self.point_in_sidebar(point)
             || geometry.header.contains(point)
@@ -179,33 +194,33 @@ impl AnimationEditorsRegion {
             return self.respond_with_widgets(event);
         }
 
+        let held_control = self.modifiers.control || self.modifiers.command;
+
         match button {
+            LogicalPointerButton::Primary if self.zoom_border_armed && geometry.in_canvas_body(point) => {
+                self.zoom_border_armed = false;
+                self.gesture = Some(CanvasGesture::ZoomBox { start: point, current: point });
+
+                RegionReply { redraw: true, ..RegionReply::default() }
+            }
             LogicalPointerButton::Primary if self.editor.scrubs_frames() && geometry.scrub_strip.contains(point) => {
                 self.begin_scrub(point, &geometry)
             }
             LogicalPointerButton::Primary if geometry.marker_band.is_some_and(|band| band.contains(point)) => {
-                self.press_marker(point, &geometry)
+                self.press_marker(point, &geometry, clicks)
             }
             LogicalPointerButton::Primary if geometry.in_canvas_body(point) && self.polls_key_selection() => {
                 self.press_canvas(point, &geometry)
             }
-            LogicalPointerButton::Primary
-                if geometry.channel_list.contains(point) && self.modifiers.control && clicks < 2 =>
-            {
-                self.start_rename(point, &geometry)
-            }
             LogicalPointerButton::Primary if geometry.channel_list.contains(point) => {
-                self.click_channel(point, &geometry, clicks)
+                self.press_channel(point, &geometry, clicks)
             }
             LogicalPointerButton::Secondary
-                if self.modifiers.control
+                if held_control
                     && geometry.in_canvas_body(point)
-                    && self.editor != AnimationEditorKind::NonlinearAnimation
-                    && self.polls_key_selection() =>
+                    && self.editor != AnimationEditorKind::NonlinearAnimation =>
             {
-                self.gesture = Some(CanvasGesture::Lasso { points: vec![point], deselect: self.modifiers.shift });
-
-                RegionReply { redraw: true, ..RegionReply::default() }
+                self.press_lasso(point, &geometry)
             }
             LogicalPointerButton::Middle if self.modifiers.option && geometry.channel_list.contains(point) => {
                 self.view_channel_at(point, &geometry)
@@ -216,24 +231,8 @@ impl AnimationEditorsRegion {
                 RegionReply::default()
             }
             LogicalPointerButton::Secondary
-                if (self.modifiers.control || self.modifiers.command)
-                    && geometry.in_canvas_body(point)
-                    && matches!(self.editor, AnimationEditorKind::Graph | AnimationEditorKind::Drivers)
-                    && self.snapshot.has_active_curve() =>
-            {
-                self.click_insert_at(point, &geometry)
-            }
-            LogicalPointerButton::Secondary
-                if (self.modifiers.control || self.modifiers.command)
-                    && geometry.in_canvas_body(point)
-                    && self.editor.uses_values() =>
-            {
-                RegionReply::default()
-            }
-            LogicalPointerButton::Secondary
                 if self.modifiers.shift
-                    && !self.modifiers.control
-                    && !self.modifiers.command
+                    && !held_control
                     && !self.modifiers.option
                     && geometry.in_canvas_body(point)
                     && matches!(
@@ -250,12 +249,6 @@ impl AnimationEditorsRegion {
             {
                 self.set_cursor_at(point, &geometry)
             }
-            LogicalPointerButton::Primary if self.zoom_border_armed && geometry.in_canvas_body(point) => {
-                self.zoom_border_armed = false;
-                self.gesture = Some(CanvasGesture::ZoomBox { start: point, current: point });
-
-                RegionReply { redraw: true, ..RegionReply::default() }
-            }
             LogicalPointerButton::Secondary if geometry.canvas.contains(point) => {
                 menu_at(self.editor.context_menu(), point)
             }
@@ -266,22 +259,17 @@ impl AnimationEditorsRegion {
         }
     }
 
-    fn click_channel(&mut self, point: RegionPoint, geometry: &EditorGeometry, clicks: u8) -> RegionReply {
-        let Some(row) = geometry.row_at(point.y, self.channel_scroll_points) else { return RegionReply::default() };
-        let Some(line) = self.snapshot.channels.get(row) else { return RegionReply::default() };
+    fn press_lasso(&mut self, point: RegionPoint, geometry: &EditorGeometry) -> RegionReply {
+        let inserts = self.editor.uses_values() && self.snapshot.has_active_curve();
+        let click = inserts.then(|| self.click_insert_at(point, geometry));
 
-        let channel = line.key.clone();
-        let command = if clicks >= 2 {
-            AnimationEditorCommand::SelectChannelKeys { channel, extend: self.modifiers.shift }
-        } else {
-            AnimationEditorCommand::ClickChannel {
-                channel,
-                extend: self.modifiers.shift,
-                children_only: self.modifiers.command,
-            }
-        };
+        if click.is_none() && !self.polls_key_selection() {
+            return RegionReply::default();
+        }
 
-        commands_of(vec![command])
+        self.gesture = Some(CanvasGesture::Lasso { points: vec![point], deselect: self.modifiers.shift, click });
+
+        RegionReply { redraw: true, ..RegionReply::default() }
     }
 
     fn begin_scrub(&mut self, point: RegionPoint, geometry: &EditorGeometry) -> RegionReply {
@@ -385,12 +373,12 @@ impl AnimationEditorsRegion {
         RegionReply { redraw: self.frame_view(framing), ..RegionReply::default() }
     }
 
-    fn click_insert_at(&mut self, point: RegionPoint, geometry: &EditorGeometry) -> RegionReply {
+    fn click_insert_at(&self, point: RegionPoint, geometry: &EditorGeometry) -> AnimationEditorCommand {
         let axes = self.axes(geometry);
         let frame = axes.frame_at_x(point.x);
         let channel_value = axes.value_at_y(point.y);
 
-        commands_of(vec![AnimationEditorCommand::ClickInsertKey { frame, channel_value, extend: self.modifiers.shift }])
+        AnimationEditorCommand::ClickInsertKey { frame, channel_value, extend: self.modifiers.shift }
     }
 
     fn set_cursor_at(&mut self, point: RegionPoint, geometry: &EditorGeometry) -> RegionReply {
@@ -452,18 +440,32 @@ impl AnimationEditorsRegion {
             return commands_of(command.into_iter().collect());
         }
 
-        if matches!(self.editor, AnimationEditorKind::DopeSheet | AnimationEditorKind::NonlinearAnimation)
-            && !column
-            && (self.modifiers.command || self.modifiers.control)
-        {
-            let before = axes.frame_at_x(point.x) < self.snapshot.current_frame;
-
-            self.gesture = Some(CanvasGesture::Box {
-                start: point,
-                current: point,
+        if self.editor.uses_values() && column && (self.modifiers.command || self.modifiers.control) {
+            let command = picker.curve_point_at(point).map(|pick| AnimationEditorCommand::ClickWholeCurve {
+                curve: self.snapshot.curves[pick.curve].key.clone(),
                 extend,
-                deselect: true,
-                click: Some(AnimationEditorCommand::SelectSideKeys { before, extend }),
+            });
+
+            self.gesture = None;
+
+            return commands_of(command.into_iter().collect());
+        }
+
+        if !column && (self.modifiers.command || self.modifiers.control) {
+            let before = axes.frame_at_x(point.x) < self.snapshot.current_frame;
+            let click = AnimationEditorCommand::SelectSideKeys { before, extend };
+
+            self.gesture = Some(if extend || picker.element_at(self.editor, point) {
+                CanvasGesture::Click { start: point, click }
+            } else {
+                CanvasGesture::Box {
+                    area: BoxArea::Canvas,
+                    start: point,
+                    current: point,
+                    extend,
+                    deselect: true,
+                    click: Some(click),
+                }
             });
 
             return RegionReply::default();
@@ -520,8 +522,14 @@ impl AnimationEditorsRegion {
                     None
                 };
 
-                self.gesture =
-                    Some(CanvasGesture::Box { start: point, current: point, extend, deselect, click: on_release });
+                self.gesture = Some(CanvasGesture::Box {
+                    area: BoxArea::Canvas,
+                    start: point,
+                    current: point,
+                    extend,
+                    deselect,
+                    click: on_release,
+                });
             }
         }
 
@@ -583,8 +591,8 @@ impl AnimationEditorsRegion {
 
                 RegionReply { redraw: true, ..RegionReply::default() }
             }
-            Some(CanvasGesture::Box { start, extend, deselect, click, .. }) => {
-                self.gesture = Some(CanvasGesture::Box { start, current: point, extend, deselect, click });
+            Some(CanvasGesture::Box { area, start, extend, deselect, click, .. }) => {
+                self.gesture = Some(CanvasGesture::Box { area, start, current: point, extend, deselect, click });
                 self.forget_layout();
 
                 RegionReply { redraw: true, ..RegionReply::default() }
@@ -607,14 +615,14 @@ impl AnimationEditorsRegion {
                 reply
             }
             Some(CanvasGesture::Dragging { .. }) => self.update_drag(point, &geometry),
-            Some(CanvasGesture::Lasso { mut points, deselect }) => {
+            Some(CanvasGesture::Lasso { mut points, deselect, click }) => {
                 points.push(point);
-                self.gesture = Some(CanvasGesture::Lasso { points, deselect });
+                self.gesture = Some(CanvasGesture::Lasso { points, deselect, click });
                 self.forget_layout();
 
                 RegionReply { redraw: true, ..RegionReply::default() }
             }
-            None => RegionReply::default(),
+            Some(CanvasGesture::Click { .. }) | None => RegionReply::default(),
         }
     }
 
@@ -645,16 +653,32 @@ impl AnimationEditorsRegion {
                 commands_of(vec![AnimationEditorCommand::FinishDrag { cancelled: false }])
             }
             Some(CanvasGesture::PendingDrag { click, .. }) => commands_of(click.into_iter().collect()),
-            Some(CanvasGesture::Box { start, extend, deselect, click, .. }) => {
+            Some(CanvasGesture::Click { start, click }) => {
+                commands_of((!moved_far(start, point)).then_some(click).into_iter().collect())
+            }
+            Some(CanvasGesture::Box { area, start, extend, deselect, click, .. }) => {
                 self.forget_layout();
                 if !moved_far(start, point) {
                     return commands_of(click.into_iter().collect());
                 }
 
-                commands_of(self.box_command(&geometry, start, point, extend, deselect).into_iter().collect())
+                let command = match area {
+                    BoxArea::Canvas => self.box_command(&geometry, start, point, extend, deselect),
+                    BoxArea::Markers => self.marker_box_command(&geometry, [start, point], extend, deselect),
+                    BoxArea::Channels => Some(self.channel_box_command(&geometry, [start, point], extend, deselect)),
+                };
+
+                commands_of(command.into_iter().collect())
             }
-            Some(CanvasGesture::Lasso { points, deselect }) => {
+            Some(CanvasGesture::Lasso { points, deselect, click }) => {
                 self.forget_layout();
+                if !points.iter().any(|passed| moved_far(points[0], *passed)) {
+                    return commands_of(click.into_iter().collect());
+                }
+                if !self.polls_key_selection() {
+                    return RegionReply::default();
+                }
+
                 self.lasso_command(&geometry, &points, deselect)
             }
             Some(CanvasGesture::ZoomBox { start, .. }) => self.zoom_to_box(&geometry, start, point),

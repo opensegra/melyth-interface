@@ -20,6 +20,7 @@ mod canvas_gesture;
 mod canvas_gestures;
 mod canvas_picking;
 mod channel_list_layout;
+mod channel_presses;
 mod dope_sheet_canvas;
 pub mod driver_facts;
 pub mod driver_popover_form;

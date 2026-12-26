@@ -215,6 +215,7 @@ fn every_command_survives_its_operator_id() -> TestOutcome {
         AnimationEditorCommand::ClickChannel {
             channel: "{\"kind\":\"summary\"}".to_owned(),
             extend: true,
+            extend_range: false,
             children_only: false,
         },
         AnimationEditorCommand::SelectChannelKeys { channel: "a|b".to_owned(), extend: false },
@@ -364,6 +365,7 @@ fn channel_rows_click_double_click_and_toggle() -> TestOutcome {
         vec![AnimationEditorCommand::ClickChannel {
             channel: "curve.x".to_owned(),
             extend: false,
+            extend_range: false,
             children_only: false
         }]
     );
@@ -374,7 +376,8 @@ fn channel_rows_click_double_click_and_toggle() -> TestOutcome {
         editor_commands(&extended),
         vec![AnimationEditorCommand::ClickChannel {
             channel: "curve.x".to_owned(),
-            extend: true,
+            extend: false,
+            extend_range: true,
             children_only: false
         }]
     );

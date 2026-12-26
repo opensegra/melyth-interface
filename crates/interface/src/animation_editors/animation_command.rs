@@ -81,13 +81,15 @@ pub struct StripPick {
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum AnimationEditorCommand {
-    ClickChannel { channel: String, extend: bool, children_only: bool },
+    ClickChannel { channel: String, extend: bool, extend_range: bool, children_only: bool },
+    BoxSelectChannels { channels: Vec<String>, extend: bool, deselect: bool },
     SelectChannelKeys { channel: String, extend: bool },
     FlipChannelSetting { channel: String, setting: ChannelToggle },
     PushDown { channel: String },
     ClickKeys { channel: String, frame: f32, threshold_frames: f32, extend: bool, column: bool },
     SelectSideKeys { before: bool, extend: bool },
     ClickCurvePoint { curve: String, frame: f32, part: CurvePart, extend: bool, column: bool },
+    ClickWholeCurve { curve: String, extend: bool },
     ClickInsertKey { frame: f32, channel_value: f32, extend: bool },
     SetGraphCursor { frame: f32, cursor_value: f32 },
     DuplicateStrips { linked: bool },
@@ -102,6 +104,8 @@ pub enum AnimationEditorCommand {
     ApplyKeySlider,
     CancelKeySlider,
     SelectMarker { frame: Option<i32>, extend: bool, camera: bool },
+    SelectSideMarkers { before: bool, extend: bool },
+    BoxSelectMarkers { frames: [i32; 2], extend: bool, deselect: bool },
     PickKeys { keys: Vec<KeyPick>, extend: bool, deselect: bool },
     UnassignStripSlot,
     RemoveModifier { owner: ModifierOwner, index: usize },
@@ -131,12 +135,14 @@ impl AnimationEditorCommand {
     pub fn verb(&self) -> &'static str {
         match self {
             Self::ClickChannel { .. } => "click_channel",
+            Self::BoxSelectChannels { .. } => "box_select_channels",
             Self::SelectChannelKeys { .. } => "select_channel_keys",
             Self::FlipChannelSetting { .. } => "flip_channel_setting",
             Self::PushDown { .. } => "push_down",
             Self::ClickKeys { .. } => "click_keys",
             Self::SelectSideKeys { .. } => "select_side_keys",
             Self::ClickCurvePoint { .. } => "click_curve_point",
+            Self::ClickWholeCurve { .. } => "click_whole_curve",
             Self::ClickInsertKey { .. } => "click_insert_key",
             Self::SetGraphCursor { .. } => "set_graph_cursor",
             Self::DuplicateStrips { .. } => "duplicate_strips",
@@ -150,6 +156,8 @@ impl AnimationEditorCommand {
             Self::FinishDrag { .. } => "finish_drag",
             Self::ApplyKeySlider => "apply_key_slider",
             Self::SelectMarker { .. } => "select_marker",
+            Self::SelectSideMarkers { .. } => "select_side_markers",
+            Self::BoxSelectMarkers { .. } => "box_select_markers",
             Self::PickKeys { .. } => "pick_keys",
             Self::UnassignStripSlot => "unassign_strip_slot",
             Self::RemoveModifier { .. } => "remove_modifier",
@@ -163,10 +171,20 @@ impl AnimationEditorCommand {
 
     fn fields(&self) -> Vec<String> {
         match self {
-            Self::ClickChannel { channel, extend, children_only } => {
-                vec![flag_text(*extend).to_owned(), flag_text(*children_only).to_owned(), channel.clone()]
+            Self::ClickChannel { channel, extend, extend_range, children_only } => vec![
+                flag_text(*extend).to_owned(),
+                flag_text(*extend_range).to_owned(),
+                flag_text(*children_only).to_owned(),
+                channel.clone(),
+            ],
+            Self::BoxSelectChannels { channels, extend, deselect } => vec![
+                flag_text(*extend).to_owned(),
+                flag_text(*deselect).to_owned(),
+                channels.join(&LIST_SEPARATOR.to_string()),
+            ],
+            Self::SelectChannelKeys { channel, extend } | Self::ClickWholeCurve { curve: channel, extend } => {
+                vec![flag_text(*extend).to_owned(), channel.clone()]
             }
-            Self::SelectChannelKeys { channel, extend } => vec![flag_text(*extend).to_owned(), channel.clone()],
             Self::FlipChannelSetting { channel, setting } => vec![setting.setting_name().to_owned(), channel.clone()],
             Self::PushDown { channel } => vec![channel.clone()],
             Self::ClickKeys { channel, frame, threshold_frames, extend, column } => vec![
@@ -176,7 +194,7 @@ impl AnimationEditorCommand {
                 flag_text(*column).to_owned(),
                 channel.clone(),
             ],
-            Self::SelectSideKeys { before, extend } => {
+            Self::SelectSideKeys { before, extend } | Self::SelectSideMarkers { before, extend } => {
                 vec![flag_text(*before).to_owned(), flag_text(*extend).to_owned()]
             }
             Self::ClickCurvePoint { curve, frame, part, extend, column } => vec![
@@ -203,6 +221,12 @@ impl AnimationEditorCommand {
 
                 fields
             }
+            Self::BoxSelectMarkers { frames, extend, deselect } => vec![
+                frames[0].to_string(),
+                frames[1].to_string(),
+                flag_text(*extend).to_owned(),
+                flag_text(*deselect).to_owned(),
+            ],
             Self::PickKeys { keys, extend, deselect } => {
                 let joined: Vec<String> =
                     keys.iter().map(|pick| format!("{}{PAIR_SEPARATOR}{}", pick.channel, pick.frame)).collect();
@@ -310,6 +334,12 @@ impl FieldReader<'_> {
         text.parse::<f32>().map_err(|_| AnimationEditorsError::BadNumber { verb: self.verb.to_owned(), text })
     }
 
+    fn frame(&self, position: usize) -> Result<i32, AnimationEditorsError> {
+        let text = self.text(position)?;
+
+        text.parse::<i32>().map_err(|_| AnimationEditorsError::BadNumber { verb: self.verb.to_owned(), text })
+    }
+
     fn strip(&self, text: &str) -> Result<StripPick, AnimationEditorsError> {
         let Some((channel, index)) = text.rsplit_once(PAIR_SEPARATOR) else {
             return Err(AnimationEditorsError::MissingField { verb: self.verb.to_owned(), position: 1 });
@@ -359,8 +389,18 @@ impl FieldReader<'_> {
         use AnimationEditorCommand as Command;
 
         let command = match self.verb {
-            "click_channel" => {
-                Command::ClickChannel { extend: self.flag(0)?, children_only: self.flag(1)?, channel: self.text(2)? }
+            "click_channel" => Command::ClickChannel {
+                extend: self.flag(0)?,
+                extend_range: self.flag(1)?,
+                children_only: self.flag(2)?,
+                channel: self.text(3)?,
+            },
+            "box_select_channels" => {
+                let listed = self.text(2)?;
+                let channels =
+                    listed.split(LIST_SEPARATOR).filter(|text| !text.is_empty()).map(str::to_owned).collect();
+
+                Command::BoxSelectChannels { extend: self.flag(0)?, deselect: self.flag(1)?, channels }
             }
             "select_channel_keys" => Command::SelectChannelKeys { extend: self.flag(0)?, channel: self.text(1)? },
             "flip_channel_setting" => {
@@ -386,6 +426,7 @@ impl FieldReader<'_> {
                 column: self.flag(3)?,
                 curve: self.text(4)?,
             },
+            "click_whole_curve" => Command::ClickWholeCurve { extend: self.flag(0)?, curve: self.text(1)? },
             "click_insert_key" => Command::ClickInsertKey {
                 frame: self.number(0)?,
                 channel_value: self.number(1)?,
@@ -439,6 +480,12 @@ impl FieldReader<'_> {
                     Some(_) => Some(self.number(2)? as i32),
                     None => None,
                 },
+            },
+            "select_side_markers" => Command::SelectSideMarkers { before: self.flag(0)?, extend: self.flag(1)? },
+            "box_select_markers" => Command::BoxSelectMarkers {
+                frames: [self.frame(0)?, self.frame(1)?],
+                extend: self.flag(2)?,
+                deselect: self.flag(3)?,
             },
             "pick_keys" => {
                 let listed = self.text(2)?;

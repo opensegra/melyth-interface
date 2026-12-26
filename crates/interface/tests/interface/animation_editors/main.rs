@@ -1,3 +1,4 @@
+mod animation_canvas_presses;
 mod animation_channel_metrics_parity;
 mod animation_channel_row_parity;
 mod animation_editors_behaviour;

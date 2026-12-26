@@ -1,5 +1,4 @@
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_interface_draw::point_rect::RegionPoint;
 use melyth_interface::animation_editors::animation_command::{AnimationEditorCommand, DragTarget, KeyPick};
 use melyth_interface::animation_editors::animation_editor_kind::AnimationEditorKind;
 use melyth_interface::animation_editors::animation_editor_paths::{
@@ -18,6 +17,7 @@ use melyth_interface::animation_editors::sidebar_facts::{
 use melyth_interface::glyph_atlas::GlyphAtlas;
 use melyth_interface::hit_path::region_event::{KeyModifiers, LogicalPointerButton, RegionCommand, RegionEvent};
 use melyth_interface::layout::region_view::RegionView;
+use melyth_interface_draw::point_rect::RegionPoint;
 
 const SYSTEM_FONT_PATH: &str = "/System/Library/Fonts/SFNS.ttf";
 const REGION_VIEW: RegionView = RegionView { width_points: 1200.0, height_points: 400.0, scroll_y_points: 0.0 };
@@ -102,6 +102,12 @@ fn press(at: RegionPoint) -> RegionEvent {
     press_button(at, LogicalPointerButton::Primary, KeyModifiers::default())
 }
 
+fn double_press(at: RegionPoint) -> RegionEvent {
+    let modifiers = KeyModifiers::default();
+
+    RegionEvent::PointerPressed { point: at, button: LogicalPointerButton::Primary, modifiers, clicks: 2 }
+}
+
 fn release_button(at: RegionPoint, button: LogicalPointerButton) -> RegionEvent {
     RegionEvent::PointerReleased { point: at, button, modifiers: KeyModifiers::default() }
 }
@@ -168,22 +174,22 @@ fn picked_frames(commands: &[AnimationEditorCommand]) -> Vec<(String, f32)> {
 }
 
 #[test]
-fn control_click_on_a_channel_renames_it_in_place() -> TestOutcome {
+fn a_double_click_on_a_channel_renames_it_in_place() -> TestOutcome {
     let mut atlas = load_system_atlas()?;
-    let mut region = region_with(AnimationEditorKind::DopeSheet, dope_sheet_snapshot(), &mut atlas);
+    let mut snapshot = dope_sheet_snapshot();
+
+    snapshot.channels[1].editable_name = Some("location".to_owned());
+
+    let mut region = region_with(AnimationEditorKind::DopeSheet, snapshot, &mut atlas);
     let name_path = FieldPath::ChannelName { channel: "curve.x".to_owned() }.path();
 
-    let started = send_events(
-        &mut region,
-        &mut atlas,
-        &[press_button(point(60.0, row_y(1)), LogicalPointerButton::Primary, control())],
-    );
+    let started = send_events(&mut region, &mut atlas, &[double_press(point(60.0, row_y(1)))]);
 
     assert!(
         started.iter().any(
             |command| matches!(command, RegionCommand::StartTextEditing { control_id } if *control_id == name_path)
         ),
-        "control-click starts editing the row's name: {started:?}"
+        "a double click starts editing the row's name: {started:?}"
     );
     assert!(editor_commands(&started).is_empty(), "renaming does not select the channel");
 
@@ -202,11 +208,7 @@ fn control_click_on_a_channel_renames_it_in_place() -> TestOutcome {
     assert!(renamed.is_some_and(|text| text.ends_with("Slide")), "commit names the channel: {committed:?}");
     assert!(committed.iter().any(|command| matches!(command, RegionCommand::EndTextEditing)));
 
-    let summary = send_events(
-        &mut region,
-        &mut atlas,
-        &[press_button(point(60.0, row_y(0)), LogicalPointerButton::Primary, control())],
-    );
+    let summary = send_events(&mut region, &mut atlas, &[double_press(point(60.0, row_y(0)))]);
 
     assert!(
         summary.iter().all(|command| !matches!(command, RegionCommand::StartTextEditing { .. })),
@@ -266,8 +268,8 @@ fn control_secondary_drag_lassoes_keys() -> TestOutcome {
     assert!(
         commands
             .iter()
-            .any(|command| matches!(command, AnimationEditorCommand::PickKeys { extend: false, deselect: false, .. })),
-        "a plain lasso replaces the selection"
+            .any(|command| matches!(command, AnimationEditorCommand::PickKeys { extend: true, deselect: false, .. })),
+        "a lasso adds to the selection"
     );
 
     Ok(())

@@ -80,6 +80,7 @@ pub struct AnimationEditorsRegion {
     pub pointer: Option<RegionPoint>,
     pub view_flight: Option<crate::animation_editors::view_flight::ViewFlight>,
     pub zoom_border_armed: bool,
+    pub box_armed: bool,
     pub local_curves: Option<LocalCurves>,
     pub theme: DrawnTheme,
     pub view: RegionView,
@@ -133,6 +134,7 @@ impl AnimationEditorsRegion {
             pointer: None,
             view_flight: None,
             zoom_border_armed: false,
+            box_armed: false,
             local_curves: None,
             theme: default_theme(),
             view: RegionView::default(),
@@ -440,7 +442,8 @@ impl AnimationEditorsRegion {
         draw.background = Some(canvas_back(self.editor));
         hits.targets.clear();
 
-        let box_rect = self.gesture.as_ref().and_then(CanvasGesture::box_rect);
+        let box_rect = self.gesture.as_ref().and_then(|gesture| gesture.box_rect_in(false));
+        let channel_box = self.gesture.as_ref().and_then(|gesture| gesture.box_rect_in(true));
         let mut cuts = SectionCuts::default();
 
         {
@@ -513,6 +516,12 @@ impl AnimationEditorsRegion {
             };
 
             lay_out_channel_list(&mut painter, &list_frame);
+            if let Some(rect) = channel_box {
+                painter.push_clip(geometry.channel_list);
+                painter.push_flat_box(rect, BOX_SELECT_FILL);
+                painter.push_frame_outline(rect, 1.0, BOX_SELECT_EDGE);
+                painter.pop_clip();
+            }
             cuts.cut(RegionType::Channels, painter.draw.items.len(), painter.hits.targets.len());
 
             lay_out_header(

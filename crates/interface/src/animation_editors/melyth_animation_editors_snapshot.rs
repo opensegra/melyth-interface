@@ -301,6 +301,18 @@ pub fn strips_of(engine: &dyn SnapshotReads, kind: &AnimationChannelKind) -> Vec
         .collect()
 }
 
+fn editable_name_of(row: &ChannelRow, kind: AnimationEditorKind) -> Option<String> {
+    match &row.kind {
+        AnimationChannelKind::Summary => None,
+        AnimationChannelKind::Curve { curve } => {
+            let is_disabled = row.error.is_some() && kind != AnimationEditorKind::Drivers;
+
+            is_disabled.then(|| curve.path.clone())
+        }
+        _ => Some(row.name.clone()),
+    }
+}
+
 pub fn channel_lines_of(
     engine: &dyn SnapshotReads,
     rows: &[ChannelRow],
@@ -334,6 +346,7 @@ pub fn channel_lines_of(
                 strips: strips_of(engine, &row.kind),
                 slider: if kind == AnimationEditorKind::DopeSheet { slider_of(engine, &row.kind) } else { None },
                 can_push_down: can_push_down(engine, &row.kind),
+                editable_name: editable_name_of(row, kind),
             }
         })
         .collect()

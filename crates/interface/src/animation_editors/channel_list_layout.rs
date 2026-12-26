@@ -231,7 +231,7 @@ pub fn rename_target_of(
         action: HitAction::SetProperty {
             field: path.into(),
             control: PropertyControl::Text,
-            current: ShownValue::Text(line.name.clone()),
+            current: ShownValue::Text(line.editable_name.clone().unwrap_or_default()),
             element: None,
         },
         enabled: true,
