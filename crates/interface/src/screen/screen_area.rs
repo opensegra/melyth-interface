@@ -147,6 +147,10 @@ impl ScreenArea {
         self.frames.is_shown(region)
     }
 
+    pub fn has_region(&self, region: RegionType) -> bool {
+        self.frames.frame(region).is_some()
+    }
+
     pub fn toggle_region(&mut self, region: RegionType) -> bool {
         if !self.frames.toggled(region) {
             return false;
@@ -201,9 +205,8 @@ impl ScreenArea {
             return;
         };
 
-        let button_menu = commands.iter().position(|command| {
-            matches!(command, RegionCommand::OpenButtonContextMenu { .. })
-        });
+        let button_menu =
+            commands.iter().position(|command| matches!(command, RegionCommand::OpenButtonContextMenu { .. }));
 
         if let Some(index) = button_menu {
             if let RegionCommand::OpenButtonContextMenu { choices, .. } = commands.remove(index) {

@@ -1,0 +1,24 @@
+use crate::image_editor::image_menu_item::ImageMenuItem;
+use crate::text_editors::view_flag::ViewFlag;
+use melyth_action_values::rigging::animation_area::animation_view_toggles::AnimationViewToggle;
+use melyth_foundation::interface_draw_list::shown_value::ShownValue;
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum MenuSettingTarget {
+    AnimationView(AnimationViewToggle),
+    GraphCursor { shown: bool },
+    Preference { path: &'static str, shown: bool },
+    Document { path: String, shown: ShownValue },
+    TextView(ViewFlag),
+    TextRegisters { registers: bool },
+    Image(ImageMenuItem),
+    InternalAttributes { shown: bool },
+    StatusBar,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct MenuSetting {
+    pub key: String,
+    pub area: i64,
+    pub target: MenuSettingTarget,
+}

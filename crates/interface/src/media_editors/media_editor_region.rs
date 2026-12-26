@@ -39,6 +39,7 @@ use crate::media_editors::sequencer_key_bindings::{
 };
 use crate::media_editors::sequencer_layout::{SequencerView, StripOffset, lay_out_sequencer};
 use crate::media_editors::sequencer_preview_layout::{lay_out_preview_border, lay_out_sequencer_preview};
+use crate::media_editors::sequencer_preview_view::PreviewBorderPurpose;
 use crate::media_editors::sequencer_preview_view::{PreviewView, SequencerViewNavigation};
 use crate::media_editors::side_columns_layout::{lay_out_tab_strip, lay_out_tool_column};
 use crate::media_editors::sidebar_panels::{PanelSide, SidebarPanels};
@@ -59,7 +60,7 @@ enum PointerGesture {
     Widget { widget: WidgetId, press: MediaWidgetPress },
     Panels(PanelSide),
     PreviewPan { last: RegionPoint },
-    PreviewBorder { start: Option<[f32; 2]>, corner: [f32; 2] },
+    PreviewBorder { start: Option<[f32; 2]>, corner: [f32; 2], purpose: PreviewBorderPurpose },
     ClipPan { last: RegionPoint },
     ClipZoom { start: RegionPoint, view: ImageViewTransform },
     Annotate(AnnotationGesture),
@@ -351,7 +352,9 @@ impl MediaEditorRegion {
                 if let (Some(area), Some(shown)) = (geometry.preview, preview.as_ref()) {
                     let placed = self.preview_view.unwrap_or_else(|| PreviewView::fitted_to(area, shown));
                     let drawn_border = match &self.gesture {
-                        Some(PointerGesture::PreviewBorder { start: Some(start), corner }) => Some((*start, *corner)),
+                        Some(PointerGesture::PreviewBorder { start: Some(start), corner, .. }) => {
+                            Some((*start, *corner))
+                        }
                         _ => None,
                     };
 
@@ -656,7 +659,9 @@ impl MediaEditorRegion {
         let Some(key_operation) = sequencer_key_operation(scopes, key, modifiers) else { return };
 
         match key_operation {
-            SequencerKeyOperation::DrawPreviewBorder => self.begin_preview_border(geometry, reply),
+            SequencerKeyOperation::DrawPreviewBorder => {
+                self.begin_preview_border(geometry, PreviewBorderPurpose::Ghost, reply);
+            }
             SequencerKeyOperation::Navigate(navigation) => self.run_view_navigation(navigation, geometry, reply),
             SequencerKeyOperation::Run(operation) => run_operator(reply, operation),
         }
@@ -823,8 +828,8 @@ impl MediaEditorRegion {
             PointerGesture::Annotate(annotation) => self.release_annotation(annotation, reply),
             PointerGesture::MaskTransform(transform) => self.release_mask_transform(transform, event, reply),
             PointerGesture::PreviewBorder { start: None, .. } => self.gesture = Some(gesture),
-            PointerGesture::PreviewBorder { start: Some(start), corner } => {
-                self.finish_preview_border(start, corner, reply);
+            PointerGesture::PreviewBorder { start: Some(start), corner, purpose } => {
+                self.finish_preview_border((start, corner), purpose, reply);
             }
             PointerGesture::StripPress { offset, was_selected, extend, dragging, .. } => {
                 if dragging && (offset.frames != 0 || offset.channels != 0) && self.moves_a_strip(&offset) {

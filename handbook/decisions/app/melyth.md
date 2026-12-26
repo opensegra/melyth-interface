@@ -13675,3 +13675,25 @@ the sizes, and some others. The scroll bar color of the Text editor has no row.
 
 **Proved by** `a_theme_path_takes_the_definition_of_the_block_it_names` and `the_themes_section_binds_the_worn_theme`:
 written, not yet run.
+
+## D-22486 · A menu's setting rows and choice rows act when picked
+
+**Where:** `crates/interface/src/screen/menu_setting_rows.rs`, `crates/interface/src/screen/menu_row_arrivals.rs`, `crates/interface/src/operations/menu_setting.rs`, `apps/melyth/src/interface_session/menu_settings.rs`
+
+2026-12-26: menu rows that show a setting, such as Sidebar or Show Handles, did nothing in most editors, and rows that open a
+list of choices, such as Snap or Mirror, opened nothing. When a menu opens, each setting row is now connected to the setting of
+the area the menu was opened from: it shows a check mark while the setting is on, and picking it flips the setting. A row with
+choices opens them as a submenu.
+
+The connection is made when the menu opens, not when a row is picked, because the pointer has left the area by then.
+
+A row that has no setting behind it in that editor is disabled. Before, it looked usable and did nothing. The recorded menu
+tables still name an arrival for rows that have arrived since; `menu_row_arrivals.rs` lists those rows.
+
+Zoom Region in the Sequencer's preview zooms to the box that is dragged and keeps the aspect of the view.
+
+Limits: Use Timecode, Sync Visible Range, Show Curve Extremes, Show Local Markers and Only Show Errors stay disabled until
+something draws with them. Adjust Last Operation is disabled in editors that have no such region.
+
+**Proved by** tests in `menu_setting_rows.rs`, `menu_row_arrivals.rs`, `melyth_screen_menus.rs` and
+`sequencer_preview_view.rs`: written, not yet run.

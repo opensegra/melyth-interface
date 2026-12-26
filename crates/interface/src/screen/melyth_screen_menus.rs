@@ -9,9 +9,10 @@ use crate::popup::colour_picker_spec::{ColourPickerSpec, PickerMode};
 use crate::popup::menu_list_spec::{MenuListSpec, MenuRow, MenuSearchStart};
 use crate::popup::popup_geometry::{PopupPlacement, SpecRect};
 use crate::popup::popup_spec::{PopupContent, PopupSpec};
+use crate::screen::menu_row_arrivals::row_arrival;
 use crate::viewport_chrome::chrome_press::menu_rows_scale_y;
 use crate::window_bars::workspace_operation::WorkspaceOperation;
-use melyth_actions::operator_names::app_shell_operators::{app_shell_operator_words, arrival_of};
+use melyth_actions::operator_names::app_shell_operators::app_shell_operator_words;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface_draw::layout_tree::ChoiceOption;
 use melyth_interface_draw::point_rect::PointRect;
@@ -117,22 +118,24 @@ fn parse_recorded_menu_rows(rows: &[RecordedRowRule], titles: &HashMap<String, S
         }
 
         let label = labelled(row, titles);
-        let arrives = row.arrives.clone().or_else(|| arrival_of(&row.key));
+        let arrives = row_arrival(row);
         let submenu = match row.kind {
             RecordedRowKind::Submenu if depth < DEEPEST_SUBMENU => {
                 let inner = recorded_menu(&row.key).map(|menu| menu.rows.as_slice()).unwrap_or_default();
 
                 parse_recorded_menu_rows(inner, titles, depth + 1)
             }
+            RecordedRowKind::Choices => parse_recorded_menu_rows(&row.choices, titles, depth + 1),
             _ => Vec::new(),
         };
 
-        let empty_submenu = row.kind == RecordedRowKind::Submenu && submenu.is_empty();
+        let opens_a_submenu = matches!(row.kind, RecordedRowKind::Submenu | RecordedRowKind::Choices);
+        let empty_submenu = opens_a_submenu && submenu.is_empty();
 
         let operation = match row.kind {
-            RecordedRowKind::Operation | RecordedRowKind::Property => {
-                PressedOperation::parsed(&row.key).map(ChoiceMenuOperation::Session)
-            }
+            RecordedRowKind::Operation | RecordedRowKind::Property => PressedOperation::parsed(&row.key)
+                .or_else(|| PressedOperation::parsed(&row.key.to_lowercase()))
+                .map(ChoiceMenuOperation::Session),
             _ => None,
         };
 
@@ -393,6 +396,20 @@ mod tests {
 
         assert_eq!(row.operation, Some(ChoiceMenuOperation::Session(toggle)));
         assert!(row.enabled);
+    }
+
+    #[test]
+    fn a_choices_row_opens_its_choices_and_each_runs_its_own_operation() {
+        let rows = rows_of_recorded_menu("VIEW3D_MT_edit_lattice");
+        let flip = rows
+            .iter()
+            .find(|row| row.label == "Flip (Distortion Free)")
+            .unwrap_or_else(|| panic!("the Lattice menu holds the flip row"));
+
+        assert!(flip.enabled);
+        assert_eq!(flip.submenu.len(), 3);
+        assert_eq!(flip.submenu[1].key, "lattice.flip.v");
+        assert!(flip.submenu.iter().all(|row| row.enabled && row.operation.is_some()));
     }
 
     #[test]

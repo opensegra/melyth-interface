@@ -57,6 +57,7 @@ impl InterfaceSession {
             .or_else(|| self.ran_web_operator(operation))
             .or_else(|| self.ran_stroke_layer_operator(operation))
             .or_else(|| self.ran_context_setter(operation))
+            .or_else(|| self.ran_menu_setting(operation))
             .or_else(|| self.ran_value_drag(operation))
             .or_else(|| self.ran_size_edit(operation))
             .or_else(|| self.ran_stroke_eyedropper(operation))

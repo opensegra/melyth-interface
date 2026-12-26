@@ -17,6 +17,7 @@ use crate::media_editors::media_widget_press::MediaWidgetPress;
 use crate::media_editors::sequencer_preview_view::SequencerViewNavigation;
 use crate::operations::cache_operator_site::CacheOperatorSite;
 use crate::operations::editor_switch::EditorSwitch;
+use crate::operations::menu_setting::MenuSetting;
 use crate::operations::node_editor_operator::{NodeEditorOperator, NodeEditorViewOperation};
 use crate::operations::properties_tab_id::tab_control_id;
 use crate::operations::property_animation::PropertyAnimation;
@@ -126,6 +127,7 @@ pub enum PressedOperation {
     ToggleAreaRegion { region: RegionType },
     FlipRegion { region: RegionType },
     ToggleVisibleTab { tab: PropertiesTab },
+    MenuSetting(MenuSetting),
     InArea { area: i64, operation: Box<PressedOperation> },
 }
 
@@ -238,6 +240,7 @@ impl PressedOperation {
             PressedOperation::ToggleAreaRegion { region } => region_toggle_control_id(*region),
             PressedOperation::FlipRegion { region } => region_flip_control_id(*region),
             PressedOperation::ToggleVisibleTab { tab } => visible_tab_control_id(*tab),
+            PressedOperation::MenuSetting(setting) => setting.key.clone(),
             PressedOperation::InArea { operation, .. } => operation.control_id(),
         }
     }

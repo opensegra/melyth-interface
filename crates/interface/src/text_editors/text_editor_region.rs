@@ -645,8 +645,18 @@ impl TextEditorRegion {
         }
     }
 
-    fn flip_view(&mut self, flag: ViewFlag) {
+    pub fn shows_view(&self, flag: ViewFlag) -> bool {
         match flag {
+            ViewFlag::LineNumbers => self.settings.shows_line_numbers,
+            ViewFlag::SyntaxHighlight => self.settings.highlights_syntax,
+            ViewFlag::WordWrap => self.settings.wraps_words,
+            ViewFlag::LineHighlight => self.settings.highlights_line,
+        }
+    }
+
+    pub fn flip_view(&mut self, flag: ViewFlag) {
+        match flag {
+            ViewFlag::LineHighlight => self.settings.highlights_line = !self.settings.highlights_line,
             ViewFlag::LineNumbers => self.settings.shows_line_numbers = !self.settings.shows_line_numbers,
             ViewFlag::SyntaxHighlight => self.settings.highlights_syntax = !self.settings.highlights_syntax,
             ViewFlag::WordWrap => {

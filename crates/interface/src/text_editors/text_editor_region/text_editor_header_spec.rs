@@ -130,11 +130,7 @@ impl TextEditorRegion {
         ]);
 
         for (path, flag, icon, title) in VIEW_TOGGLES {
-            let on = match flag {
-                ViewFlag::LineNumbers => self.settings.shows_line_numbers,
-                ViewFlag::WordWrap => self.settings.wraps_words,
-                ViewFlag::SyntaxHighlight => self.settings.highlights_syntax,
-            };
+            let on = self.shows_view(flag);
             let toggle = BarOperation::Pressed {
                 operation: PressedOperation::TextView(flag),
                 label: None,

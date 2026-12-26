@@ -3,6 +3,7 @@ use melyth_actions::actions_clip::clip_action::ClipAction;
 use melyth_actions::actions_script::extension_action::ExtensionAction;
 use melyth_actions::interface::InterfaceAction;
 use melyth_actions::operator_ids::Action;
+use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_hosting::ffi_editor_snapshots::melyth_media_editors_snapshot::apply_media_editor_operator;
 use melyth_interface::media_editors::media_editor_operators::MediaEditorOperator;
 use melyth_interface::media_editors::melyth_media_editors_snapshot::sequencer_view_type_of;
@@ -15,7 +16,6 @@ use melyth_interface::text_editors::text_editor_region::TextEditorRegion;
 use melyth_interface::viewport_chrome::chrome_command::ChromeCommand;
 use melyth_interface::viewport_chrome::melyth_viewport_chrome_snapshot::chrome_shading_of;
 use melyth_interface::viewport_chrome::viewport_shading::ViewportShading;
-use melyth_engine_session::snapshot_reads::SnapshotReads;
 
 const TEXT_SIZE_STEP_POINTS: f32 = 1.0;
 
@@ -56,7 +56,7 @@ impl InterfaceSession {
         Some(ran)
     }
 
-    fn applied_setter_action(&mut self, action: Action) -> bool {
+    pub(super) fn applied_setter_action(&mut self, action: Action) -> bool {
         let applied = self.melyth.engine.start_or_apply_action(action).is_ok();
 
         if applied {
