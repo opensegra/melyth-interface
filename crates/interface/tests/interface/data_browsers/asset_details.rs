@@ -59,6 +59,8 @@ fn details() -> AssetDetails {
             method_is_editable: true,
         }),
         preview: None,
+        kind_icon: "OBJECT_DATA".to_owned(),
+        catalogue: None,
         tags: vec![AssetTagShown { name: "head".to_owned(), active: true }],
         import_expanded: true,
         preview_expanded: true,

@@ -6,8 +6,8 @@ use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::data_browsers::browser_colours::{header_edge, side_back};
 use crate::data_browsers::file_browser_commands::{
-    ASSET_FIELD_PREFIX, ASSET_IMPORT_METHOD_PATH, ASSET_METADATA_ROOT, ASSET_NAME_PATH, ASSET_PREFERS_OWN_IMPORT_PATH,
-    ASSET_ROOT, ASSET_SOURCE_PATH,
+    ASSET_CATALOG_ID_PATH, ASSET_CATALOG_NAME_PATH, ASSET_FIELD_PREFIX, ASSET_IMPORT_METHOD_PATH, ASSET_METADATA_ROOT,
+    ASSET_NAME_PATH, ASSET_PREFERS_OWN_IMPORT_PATH, ASSET_ROOT, ASSET_SOURCE_PATH,
 };
 use crate::data_browsers::file_browser_snapshot::{AssetDetails, AssetImportShown, BrowserKind, FileBrowserSnapshot};
 use crate::data_browsers::region_painter::RegionPainter;
@@ -19,6 +19,7 @@ use crate::panels::panel_definition::PanelDefinition;
 use crate::panels::panel_row::RegionLayout;
 use crate::panels::panel_state_context::PanelStateContext;
 use crate::panels::properties_content::{ListContent, PropertiesContent};
+use crate::panels::template_texts::{TemplateText, template_text};
 use crate::region::draw_translation::moved_target;
 use crate::region::live_property::LiveProperty;
 use crate::region::tab_layout::{panels_of_tab, region_layout_of};
@@ -29,7 +30,7 @@ pub const METADATA_PANEL: &str = "ASSETBROWSER_PT_metadata";
 pub const PREVIEW_PANEL: &str = "ASSETBROWSER_PT_metadata_preview";
 pub const TAGS_PANEL: &str = "ASSETBROWSER_PT_metadata_tags";
 pub const IMPORT_PANEL: &str = "ASSETBROWSER_PT_import";
-const TAGS_LIST: &str = "tags";
+pub const TAGS_LIST: &str = "tags";
 const ACTIVE_ASSET: &str = "context.asset";
 const ACTIVE_FILE: &str = "context.active_file";
 const FILE_ASSET: &str = "FileSelectEntry.asset_data";
@@ -54,6 +55,13 @@ fn details_content(details: Option<&AssetDetails>) -> PropertiesContent {
     };
 
     if let Some(details) = details {
+        let icon_key = template_text(TemplateText::AssetIconKey).to_owned();
+
+        match details.preview {
+            Some(picture) => content.pictures.push((icon_key, picture.0)),
+            None => content.computed_texts.push((icon_key, details.kind_icon.clone())),
+        }
+
         content.add_list((
             TAGS_LIST.to_owned(),
             ListContent {
@@ -104,13 +112,14 @@ fn detail_values(
     kind: BrowserKind,
     details: Option<&AssetDetails>,
 ) -> (HashMap<String, ShownValue>, HashMap<String, LiveProperty>) {
+    let shows_catalogue = details.is_some_and(|details| details.catalogue.is_some());
     let mut values = HashMap::from([
         (ACTIVE_ASSET.to_owned(), ShownValue::Flag(details.is_some())),
         (ACTIVE_FILE.to_owned(), ShownValue::Flag(details.is_some())),
         (FILE_ASSET.to_owned(), ShownValue::Flag(details.is_some())),
         (BROWSE_MODE.to_owned(), ShownValue::Choice(kind.browse_mode().to_owned())),
-        (DEVELOPER_INTERFACE.to_owned(), ShownValue::Flag(false)),
-        (ASSET_DEBUG_INFO.to_owned(), ShownValue::Flag(false)),
+        (DEVELOPER_INTERFACE.to_owned(), ShownValue::Flag(shows_catalogue)),
+        (ASSET_DEBUG_INFO.to_owned(), ShownValue::Flag(shows_catalogue)),
     ]);
     let mut live = HashMap::new();
     let Some(details) = details else { return (values, live) };
@@ -119,6 +128,11 @@ fn detail_values(
     values.insert(ONLINE_ASSET.to_owned(), ShownValue::Flag(details.is_online));
     live.insert(ASSET_NAME_PATH.to_owned(), text_property(&details.name, details.name_is_editable));
     live.insert(ASSET_SOURCE_PATH.to_owned(), text_property(&details.source_path, false));
+
+    if let Some(catalogue) = &details.catalogue {
+        live.insert(ASSET_CATALOG_ID_PATH.to_owned(), text_property(&catalogue.identifier, details.is_local));
+        live.insert(ASSET_CATALOG_NAME_PATH.to_owned(), text_property(&catalogue.simple_name, false));
+    }
 
     for field in &details.fields {
         let recorded = format!("{RECORDED_METADATA}.{}", field.identifier);

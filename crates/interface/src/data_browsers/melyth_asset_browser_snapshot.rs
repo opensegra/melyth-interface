@@ -1,4 +1,5 @@
 use crate::data_browsers::asset_browser_settings::links_from;
+use crate::data_browsers::asset_detail_edits::asset_details_of;
 use crate::data_browsers::file_browser_commands::{BrowserBoxMode, BrowserWalkDirection};
 use crate::data_browsers::file_browser_snapshot::{
     BrowserChoice, BrowserEntry, BrowserKind, BrowserPlace, BrowserPlaceSection, BrowserSortColumn, FileBrowserSnapshot,
@@ -14,7 +15,10 @@ use melyth_action_values::asset_catalog::library_listing::AssetListEntry;
 use melyth_action_values::asset_catalog::library_reference::AssetLibraryReference;
 use melyth_action_values::asset_catalog::list_filter::{AssetListFilter, CatalogChoice};
 use melyth_action_values::document::material_id::MaterialId;
+use melyth_action_values::document::part::id::PartId;
 use melyth_action_values::document::preview_subject::PreviewSubject;
+use melyth_action_values::document::scene_id::SceneId;
+use melyth_action_values::rigging::collection::CollectionId;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::file_browser_view::file_selection::{FileBoxMode, FileWalkDirection};
 use melyth_foundation::names::natural_order;
@@ -243,16 +247,20 @@ pub fn catalogue_places(tree: &CatalogTree, chosen: &str) -> Vec<BrowserPlaceSec
     vec![BrowserPlaceSection { title: String::new(), places: rows, adds_bookmark: false }]
 }
 
-pub fn material_preview_subject(engine: &dyn SnapshotReads, entry: &AssetListEntry) -> Option<PreviewSubject> {
+pub fn asset_preview_subject(engine: &dyn SnapshotReads, entry: &AssetListEntry) -> Option<PreviewSubject> {
     let block = entry.local_data_block.as_ref()?;
 
-    if block.id_type != AssetIdType::Material {
-        return None;
+    match block.id_type {
+        AssetIdType::Material => {
+            let found = engine.material(MaterialId(block.id))?;
+
+            Some(PreviewSubject::Material { material: found.id, shape: found.preview_render_type })
+        }
+        AssetIdType::Object => Some(PreviewSubject::Object { part: PartId(block.id) }),
+        AssetIdType::Collection => Some(PreviewSubject::Collection { collection: CollectionId(block.id) }),
+        AssetIdType::Scene => Some(PreviewSubject::Scene { scene: SceneId(block.id) }),
+        AssetIdType::Brush | AssetIdType::Action | AssetIdType::World | AssetIdType::NodeTree => None,
     }
-
-    let found = engine.material(MaterialId(block.id))?;
-
-    Some(PreviewSubject::Material { material: found.id, shape: found.preview_render_type })
 }
 
 pub fn browser_entry(
@@ -261,7 +269,7 @@ pub fn browser_entry(
     index: usize,
     state: &mut AssetBrowserViewState,
 ) -> BrowserEntry {
-    let thumbnail = material_preview_subject(engine, entry).map(|subject| {
+    let thumbnail = asset_preview_subject(engine, entry).map(|subject| {
         let picture = PictureId(state.next_picture);
 
         state.next_picture += 1;
@@ -321,14 +329,17 @@ pub fn built_asset_browser(
     let active = active_asset_browser(&shown, &listed.assets);
     let choices = engine.asset_libraries();
     let links_assets = links_from(&parse_library_identifier(&shown.library), &choices);
-    let entries = listed
+    let entries: Vec<BrowserEntry> = listed
         .assets
         .iter()
         .enumerate()
         .map(|(index, entry)| browser_entry(engine, (entry, &choices), index, &mut shown))
         .collect();
+    let shown_asset = shown.selection.active().and_then(|index| Some((listed.assets.get(index)?, entries.get(index)?)));
+    let asset_details = shown_asset.map(|(asset, entry)| asset_details_of(asset, entry, &shown));
     let snapshot = FileBrowserSnapshot {
         kind: BrowserKind::Assets,
+        asset_details,
         search: shown.search.clone(),
         display_mode: shown.display_mode,
         thumbnail_points: shown.thumbnail_points,

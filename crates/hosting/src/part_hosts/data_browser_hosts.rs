@@ -11,6 +11,7 @@ use crate::ffi_editor_snapshots::melyth_asset_browser_snapshot::{
 use crate::ffi_editor_snapshots::melyth_data_browsers_snapshot::prepare_spreadsheet;
 use crate::ffi_screen::file_select_actions::{cancelled_file_select, finished_file_select};
 use crate::part_hosts::part_host::{AreaCommandRun, AreaRefresh, PartHost, PictureRun, RefreshEnd, left_to_app};
+use melyth_engine_session::picture_source::PictureSource;
 use melyth_interface::data_browsers::melyth_asset_browser_snapshot::AssetBrowserOutcome;
 use melyth_interface::data_browsers::melyth_asset_browser_snapshot::asset_browser_preview_sources;
 use melyth_interface::data_browsers::melyth_asset_browser_snapshot::built_asset_browser;
@@ -20,7 +21,6 @@ use melyth_interface::data_browsers::melyth_file_browser_snapshot::{
     FileBrowserOutcome, apply_file_browser_command, file_browser_snapshot, file_browser_thumbnail_sources,
     refresh_file_browser_listing,
 };
-use melyth_engine_session::picture_source::PictureSource;
 
 pub struct SpreadsheetPartHost;
 
@@ -130,6 +130,7 @@ impl PartHost for AssetBrowserPartHost {
             return RefreshEnd::ReadRevision;
         }
 
+        state.shows_catalogue_details = refresh.melyth.engine.session().viewport_preferences().show_developer_ui;
         prepare_asset_browser(&mut refresh.melyth.engine, state);
 
         let published = refresh.melyth.engine.published_snapshot();

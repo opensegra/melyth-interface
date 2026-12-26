@@ -29,6 +29,7 @@ pub enum TemplateText {
     RampPositionSuffix,
     RampColourSuffix,
     BrushCardKey,
+    AssetIconKey,
     ActiveToolNameKey,
     ActiveToolIconKey,
     ActiveToolIconSpacing,
@@ -170,7 +171,7 @@ pub fn template_pairs(text: TemplateText) -> impl Iterator<Item = (&'static str,
 mod tests {
     use super::*;
 
-    const EVERY_TEXT: [TemplateText; 141] = [
+    const EVERY_TEXT: [TemplateText; 142] = [
         TemplateText::DecoratorBlankIcon,
         TemplateText::ListActiveRowIcon,
         TemplateText::ListRowIcon,
@@ -192,6 +193,7 @@ mod tests {
         TemplateText::RampPositionSuffix,
         TemplateText::RampColourSuffix,
         TemplateText::BrushCardKey,
+        TemplateText::AssetIconKey,
         TemplateText::ActiveToolNameKey,
         TemplateText::ActiveToolIconKey,
         TemplateText::ActiveToolIconSpacing,

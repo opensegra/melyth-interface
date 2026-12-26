@@ -14,6 +14,7 @@ use crate::panels::template_texts::{TemplateText, template_pairs, template_text}
 use melyth_interface_draw::layout_tree::RampStop;
 
 const PREVIEW_HEIGHT_POINTS: f32 = 200.0;
+const ICON_TEMPLATE_POINTS: f32 = 100.0;
 const BRUSH_CARD_POINTS: f32 = 136.0;
 const TRACK_PREVIEW_POINTS: f32 = 120.0;
 
@@ -73,6 +74,19 @@ pub fn template_widget_nodes(site: &TemplateSite<'_>, content: &PropertiesConten
             let picture = content.picture_of(site.family)?;
 
             Some(vec![PanelRow::Picture { picture, height_points: PREVIEW_HEIGHT_POINTS }])
+        }
+        PanelTemplate::Icon => {
+            let key = template_text(TemplateText::AssetIconKey);
+            let picture = content
+                .picture_of(key)
+                .map(|picture| PanelRow::Picture { picture, height_points: ICON_TEMPLATE_POINTS });
+            let icon = || {
+                content
+                    .computed_text_of(key)
+                    .map(|icon| PanelRow::Label { text: String::new(), icon: Some(icon.to_owned()) })
+            };
+
+            Some(vec![picture.or_else(icon)?])
         }
         PanelTemplate::ColorRamp => {
             let ramp = content.ramp_of(site.family)?;

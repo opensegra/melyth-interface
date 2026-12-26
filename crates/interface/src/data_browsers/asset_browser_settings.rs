@@ -152,6 +152,16 @@ impl AssetImportChoice {
     }
 }
 
+pub fn preferred_import_methods() -> [(AssetImportMethod, &'static str, &'static str); 4] {
+    [AssetImportMethod::Link, AssetImportMethod::Append, AssetImportMethod::AppendReuse, AssetImportMethod::Pack].map(
+        |method| {
+            let choice = AssetImportChoice::Method(method);
+
+            (method, choice.identifier(), choice.title())
+        },
+    )
+}
+
 pub fn import_method_options(links: bool) -> Vec<ChoiceOption> {
     AssetImportChoice::ALL
         .into_iter()

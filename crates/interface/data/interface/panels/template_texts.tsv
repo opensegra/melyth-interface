@@ -19,6 +19,7 @@ TextureUserPath	properties_editor.texture_user
 RampPositionSuffix	.active_position
 RampColourSuffix	.active_colour
 BrushCardKey	brush_card
+AssetIconKey	asset_icon
 ActiveToolNameKey	active_tool.name
 ActiveToolIconKey	active_tool.icon
 ActiveToolIconSpacing	    
