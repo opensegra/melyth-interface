@@ -6,6 +6,7 @@ use crate::media_editors::media_widget_press::MediaWidgetPress;
 use crate::panels::row_look::RowLook;
 use crate::timeline::frame_view::{FrameView, visible_multiples};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_foundation::interface_theme::space_colours::SpaceKind;
 use melyth_interface_draw::draw_list::{RoundBox, RoundedCorners};
 use melyth_interface_draw::frame_ruler::frame_steps::minor_step_frames;
 use melyth_interface_draw::point_rect::PointRect;
@@ -259,6 +260,7 @@ fn time_strip_of(geometry: &MediaGeometry, view: &SequencerView<'_>) -> TimeStri
         frames: view.frames,
         clock,
         current_frame: view.timing.current_frame,
+        space: SpaceKind::Sequencer,
     }
 }
 

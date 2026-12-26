@@ -1,5 +1,6 @@
 use crate::layout::default_theme::default_theme;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_foundation::interface_theme::drawn_values::DrawnNumber;
 use melyth_foundation::interface_theme::space_colours::{SpaceKind, space_colours};
 use melyth_foundation::interface_theme::space_theme_colour::SpaceThemeColour;
 
@@ -12,6 +13,9 @@ pub const fn rgba_of_hex(packed: u32) -> Rgba {
     )
 }
 
+const FALLBACK_DASH_ALPHA: f32 = 0.5;
+const FALLBACK_NOODLE_CURVING: f32 = 4.0;
+const FALLBACK_GRID_LEVELS: f32 = 3.0;
 pub const TRANSPARENT: Rgba = rgba_of_hex(0x0000_0000);
 pub fn canvas_back() -> Rgba {
     space_colours(SpaceKind::Node).back
@@ -59,7 +63,22 @@ pub fn node_active_colour() -> Rgba {
     HELD.drawn()
 }
 pub fn node_text() -> Rgba {
-    default_theme().text
+    space_colours(SpaceKind::Node).text
+}
+pub fn dash_gap_opacity() -> f32 {
+    static HELD: DrawnNumber = DrawnNumber::new("node_editor.dash_alpha", FALLBACK_DASH_ALPHA);
+
+    HELD.drawn()
+}
+pub fn noodle_curving() -> f64 {
+    static HELD: DrawnNumber = DrawnNumber::new("node_editor.noodle_curving", FALLBACK_NOODLE_CURVING);
+
+    f64::from(HELD.drawn())
+}
+pub fn grid_levels() -> usize {
+    static HELD: DrawnNumber = DrawnNumber::new("node_editor.grid_levels", FALLBACK_GRID_LEVELS);
+
+    HELD.drawn().max(0.0) as usize
 }
 pub fn muted_text() -> Rgba {
     default_theme().text_dimmed

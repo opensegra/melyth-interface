@@ -1940,3 +1940,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22498 | The Asset Browser's settings, filters, sorting and drag and drop | [app/melyth.md](app/melyth.md) |
 | D-22499 | The Asset Browser's sidebar shows and edits the active asset | [app/melyth.md](app/melyth.md) |
 | D-23300 | The 3D view draws the camera's frame, and its colors follow the theme | [app/melyth.md](app/melyth.md) |
+| D-23301 | Every editor draws its text, background and markers from its own theme colors | [app/melyth.md](app/melyth.md) |

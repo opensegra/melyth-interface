@@ -6,7 +6,9 @@ use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface_draw::point_rect::PointRect;
 
 use crate::media_editors::clip_canvas_snapshot::{ClipCanvas, ClipCoverage, ClipDopesheetCanvas, ClipDopesheetChannel};
-use crate::media_editors::media_colours::{clip_back, rgba_of_hex};
+use crate::media_editors::media_colours::{
+    clip_back, clip_channel_back, clip_header, clip_keyframe_fill, clip_segment_fill, clip_text,
+};
 use crate::media_editors::media_editor_operators::{CHANNEL_LOCKED_ICON, CHANNEL_UNLOCKED_ICON};
 use crate::media_editors::media_painter::MediaPainter;
 use crate::media_editors::time_strip::paint_clip_time;
@@ -53,26 +55,6 @@ impl DopesheetMetrics {
     }
 }
 
-fn channel_back() -> Rgba {
-    rgba_of_hex(0x1212_1299)
-}
-
-fn channel_back_selected() -> Rgba {
-    rgba_of_hex(0x60c0_4044)
-}
-
-fn strip_fill() -> Rgba {
-    rgba_of_hex(0xffff_ff1f)
-}
-
-fn strip_fill_selected() -> Rgba {
-    rgba_of_hex(0xff8c_0099)
-}
-
-fn keyframe_fill(selected: bool) -> Rgba {
-    if selected { rgba_of_hex(0xffbe_33ff) } else { rgba_of_hex(0xbfbf_bfff) }
-}
-
 fn coverage_band_fill(coverage: ClipCoverage) -> Rgba {
     match coverage {
         ClipCoverage::Bad => Rgba::new(1.0, 0.0, 0.0, 0.07),
@@ -90,10 +72,10 @@ fn mixed_with_back(custom: [f32; 3], back: Rgba) -> Rgba {
 
 fn channel_colour(channel: &ClipDopesheetChannel, selected_shade: bool) -> Rgba {
     let Some(custom) = channel.custom_colour else {
-        return if selected_shade { channel_back_selected() } else { channel_back() };
+        return clip_channel_back(selected_shade);
     };
 
-    mixed_with_back(custom, channel_back())
+    mixed_with_back(custom, clip_header())
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -154,7 +136,7 @@ fn lay_out_channel_row(
         );
     }
 
-    let strip = if channel.selected { strip_fill_selected() } else { strip_fill() };
+    let strip = clip_segment_fill(channel.selected);
 
     for held in &channel.strips {
         let left = frame.x_of(held.start_frame as f32);
@@ -168,13 +150,13 @@ fn lay_out_channel_row(
             lay_out_keyframe(
                 painter,
                 (left, centre_y),
-                faded_by(keyframe_fill(channel.selected), alpha_factor),
+                faded_by(clip_keyframe_fill(channel.selected), alpha_factor),
                 metrics.strip_height_points(),
             );
             lay_out_keyframe(
                 painter,
                 (right, centre_y),
-                faded_by(keyframe_fill(channel.selected), alpha_factor),
+                faded_by(clip_keyframe_fill(channel.selected), alpha_factor),
                 metrics.strip_height_points(),
             );
             continue;
@@ -183,7 +165,7 @@ fn lay_out_channel_row(
         lay_out_keyframe(
             painter,
             (left, centre_y),
-            faded_by(keyframe_fill(channel.selected), alpha_factor),
+            faded_by(clip_keyframe_fill(channel.selected), alpha_factor),
             metrics.strip_height_points(),
         );
     }
@@ -192,7 +174,7 @@ fn lay_out_channel_row(
         lay_out_keyframe(
             painter,
             (frame.x_of(*keyed as f32), centre_y),
-            faded_by(keyframe_fill(channel.selected), alpha_factor),
+            faded_by(clip_keyframe_fill(channel.selected), alpha_factor),
             metrics.strip_height_points(),
         );
     }
@@ -209,7 +191,7 @@ fn lay_out_channel_name(
     let press = MediaWidgetPress::ClipChannel { index };
     let control_id = press.control_id();
     let widget = widget_id_of(&control_id);
-    let text_colour = if channel.selected { painter.theme.text } else { painter.theme.text_dimmed };
+    let text_colour = clip_text(channel.selected);
 
     painter.push_flat_box(row, channel_colour(channel, channel.selected));
     painter.push_text(

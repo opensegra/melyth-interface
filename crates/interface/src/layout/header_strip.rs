@@ -385,6 +385,7 @@ struct PaintedControl<'painted> {
     rect: PointRect,
     bar: PointRect,
     hovered: bool,
+    space: SpaceKind,
 }
 
 fn push_control(list: &mut DrawList, painted: &PaintedControl<'_>, theme: &InterfaceTheme, atlas: &mut TextMeasure) {
@@ -392,6 +393,14 @@ fn push_control(list: &mut DrawList, painted: &PaintedControl<'_>, theme: &Inter
 
     let flags = flags_of(painted.placed, painted.hovered);
     let mut look = WidgetLook::resolve(colours_for(painted.placed, theme), lit_flags_of(painted.placed, flags));
+
+    if matches!(painted.placed, HeaderItem::Mark(_)) {
+        let colours = space_colours(painted.space);
+        let label = if flags.selected { colours.header_text_highlighted } else { colours.header_text };
+
+        look.text = label;
+        look.mark = label;
+    }
 
     if control.dim {
         look.mark.alpha *= DIMMED_ALPHA;
@@ -911,7 +920,7 @@ pub fn place_measured_items(
             continue;
         }
 
-        push_control(&mut laid.draw, &PaintedControl { placed, rect, bar, hovered }, theme, atlas);
+        push_control(&mut laid.draw, &PaintedControl { placed, rect, bar, hovered, space: shown.space }, theme, atlas);
 
         let clear = clear_rect_of(placed, rect);
         let field_touch = match clear {

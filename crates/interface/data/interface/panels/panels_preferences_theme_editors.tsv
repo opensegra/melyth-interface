@@ -72,13 +72,13 @@ node	body	0			row	0
 node	body	1			column	0
 node	body	2			column	0
 node	body	3			column	1
-node	body	4			property	property.title	Theme.view_3d.space.title	Title	color		#3248
+node	body	4			property	property.title	Theme.view_3d.space.title	Title	color		
 node	body	4			property	property.text	Theme.view_3d.space.text	Text	color		
 node	body	4			property	property.text_hi	Theme.view_3d.space.text_hi	Text Highlight	color		
 node	body	3			column	1
 node	body	4			property	property.header	Theme.view_3d.space.header	Header	color		
-node	body	4			property	property.header_text	Theme.view_3d.space.header_text	Header Text	color		#3248
-node	body	4			property	property.header_text_hi	Theme.view_3d.space.header_text_hi	Header Text Highlight	color		#3248
+node	body	4			property	property.header_text	Theme.view_3d.space.header_text	Header Text	color		
+node	body	4			property	property.header_text_hi	Theme.view_3d.space.header_text_hi	Header Text Highlight	color		
 panel	preferences.themes	USERPREF_PT_theme_view_3d_space_gradients	Gradient Colors	USERPREF_PT_theme_view_3d_space	1	0		
 node	body	0			row	0
 node	body	1			column	0
@@ -93,47 +93,47 @@ node	body	2			column	0
 node	body	3			column	1
 node	body	4			property	property.grid	Theme.dopesheet_editor.grid	Grid	color		
 node	body	4			property	property.keyframe_border	Theme.dopesheet_editor.keyframe_border	Keyframe Border	color		
-node	body	4			property	property.keyframe_border_selected	Theme.dopesheet_editor.keyframe_border_selected	Keyframe Border Selected	color		#3248
+node	body	4			property	property.keyframe_border_selected	Theme.dopesheet_editor.keyframe_border_selected	Keyframe Border Selected	color		
 node	body	4			property	property.summary	Theme.dopesheet_editor.summary	Summary	color		
 node	body	4			property	property.anim_interpolation_linear	Theme.dopesheet_editor.anim_interpolation_linear	Linear Interpolation	color		
 node	body	4			property	property.anim_interpolation_constant	Theme.dopesheet_editor.anim_interpolation_constant	Constant Interpolation	color		
 node	body	4			property	property.anim_interpolation_other	Theme.dopesheet_editor.anim_interpolation_other	Other Interpolation	color		
 node	body	4			property	property.simulated_frames	Theme.dopesheet_editor.simulated_frames	Simulated Frames	color		
 node	body	3			column	1
-node	body	4			property	property.keyframe_scale_factor	Theme.dopesheet_editor.keyframe_scale_factor	Keyframe Scale Factor	number		#3248
+node	body	4			property	property.keyframe_scale_factor	Theme.dopesheet_editor.keyframe_scale_factor	Keyframe Scale Factor	number		
 panel	preferences.themes	USERPREF_PT_theme_dopesheet_editor_space	Theme Space	USERPREF_PT_theme_dopesheet_editor	1	0		
 node	body	0			row	0
 node	body	1			column	0
 node	body	2			column	0
 node	body	3			column	1
 node	body	4			property	property.back	Theme.dopesheet_editor.space.back	Window Background	color		
-node	body	4			property	property.title	Theme.dopesheet_editor.space.title	Title	color		#3248
+node	body	4			property	property.title	Theme.dopesheet_editor.space.title	Title	color		
 node	body	4			property	property.text	Theme.dopesheet_editor.space.text	Text	color		
-node	body	4			property	property.text_hi	Theme.dopesheet_editor.space.text_hi	Text Highlight	color		#3248
+node	body	4			property	property.text_hi	Theme.dopesheet_editor.space.text_hi	Text Highlight	color		
 node	body	3			column	1
 node	body	4			property	property.header	Theme.dopesheet_editor.space.header	Header	color		
-node	body	4			property	property.header_text	Theme.dopesheet_editor.space.header_text	Header Text	color		#3248
-node	body	4			property	property.header_text_hi	Theme.dopesheet_editor.space.header_text_hi	Header Text Highlight	color		#3248
+node	body	4			property	property.header_text	Theme.dopesheet_editor.space.header_text	Header Text	color		
+node	body	4			property	property.header_text_hi	Theme.dopesheet_editor.space.header_text_hi	Header Text Highlight	color		
 panel	preferences.themes	USERPREF_PT_theme_file_browser	File/Asset Browser		1	0		
 node	body	0			row	0
 node	body	1			column	0
 node	body	2			column	0
 node	body	3			column	1
-node	body	4			property	property.selected_file	Theme.file_browser.selected_file	Selected File	color		#3248
-node	body	4			property	property.row_alternate	Theme.file_browser.row_alternate	Alternate Rows	color		#3248
+node	body	4			property	property.selected_file	Theme.file_browser.selected_file	Selected File	color		
+node	body	4			property	property.row_alternate	Theme.file_browser.row_alternate	Alternate Rows	color		
 panel	preferences.themes	USERPREF_PT_theme_file_browser_space	Theme Space	USERPREF_PT_theme_file_browser	1	0		
 node	body	0			row	0
 node	body	1			column	0
 node	body	2			column	0
 node	body	3			column	1
-node	body	4			property	property.back	Theme.file_browser.space.back	Window Background	color		#3248
-node	body	4			property	property.title	Theme.file_browser.space.title	Title	color		#3248
-node	body	4			property	property.text	Theme.file_browser.space.text	Text	color		#3248
-node	body	4			property	property.text_hi	Theme.file_browser.space.text_hi	Text Highlight	color		#3248
+node	body	4			property	property.back	Theme.file_browser.space.back	Window Background	color		
+node	body	4			property	property.title	Theme.file_browser.space.title	Title	color		
+node	body	4			property	property.text	Theme.file_browser.space.text	Text	color		
+node	body	4			property	property.text_hi	Theme.file_browser.space.text_hi	Text Highlight	color		
 node	body	3			column	1
 node	body	4			property	property.header	Theme.file_browser.space.header	Header	color		
-node	body	4			property	property.header_text	Theme.file_browser.space.header_text	Header Text	color		#3248
-node	body	4			property	property.header_text_hi	Theme.file_browser.space.header_text_hi	Header Text Highlight	color		#3248
+node	body	4			property	property.header_text	Theme.file_browser.space.header_text	Header Text	color		
+node	body	4			property	property.header_text_hi	Theme.file_browser.space.header_text_hi	Header Text Highlight	color		
 panel	preferences.themes	USERPREF_PT_theme_graph_editor	Graph Editor/Drivers		1	0		
 node	body	0			row	0
 node	body	1			column	0
@@ -142,28 +142,28 @@ node	body	3			column	1
 node	body	4			property	property.grid	Theme.graph_editor.grid	Grid	color		
 node	body	4			property	property.vertex	Theme.graph_editor.vertex	Vertex	color		
 node	body	4			property	property.vertex_select	Theme.graph_editor.vertex_select	Vertex Select	color		
-node	body	4			property	property.vertex_active	Theme.graph_editor.vertex_active	Active Vertex	color		#3248
+node	body	4			property	property.vertex_active	Theme.graph_editor.vertex_active	Active Vertex	color		
 node	body	3			column	1
-node	body	4			property	property.vertex_size	Theme.graph_editor.vertex_size	Vertex Size	number		#3248
+node	body	4			property	property.vertex_size	Theme.graph_editor.vertex_size	Vertex Size	number		
 panel	preferences.themes	USERPREF_PT_theme_graph_editor_space	Theme Space	USERPREF_PT_theme_graph_editor	1	0		
 node	body	0			row	0
 node	body	1			column	0
 node	body	2			column	0
 node	body	3			column	1
-node	body	4			property	property.back	Theme.graph_editor.space.back	Window Background	color		#3248
-node	body	4			property	property.title	Theme.graph_editor.space.title	Title	color		#3248
+node	body	4			property	property.back	Theme.graph_editor.space.back	Window Background	color		
+node	body	4			property	property.title	Theme.graph_editor.space.title	Title	color		
 node	body	4			property	property.text	Theme.graph_editor.space.text	Text	color		#3248
 node	body	4			property	property.text_hi	Theme.graph_editor.space.text_hi	Text Highlight	color		#3248
 node	body	3			column	1
 node	body	4			property	property.header	Theme.graph_editor.space.header	Header	color		
-node	body	4			property	property.header_text	Theme.graph_editor.space.header_text	Header Text	color		#3248
-node	body	4			property	property.header_text_hi	Theme.graph_editor.space.header_text_hi	Header Text Highlight	color		#3248
+node	body	4			property	property.header_text	Theme.graph_editor.space.header_text	Header Text	color		
+node	body	4			property	property.header_text_hi	Theme.graph_editor.space.header_text_hi	Header Text Highlight	color		
 panel	preferences.themes	USERPREF_PT_theme_image_editor	Image/UV Editor		1	0		
 node	body	0			row	0
 node	body	1			column	0
 node	body	2			column	0
 node	body	3			column	1
-node	body	4			property	property.grid	Theme.image_editor.grid	Grid	color		#3248
+node	body	4			property	property.grid	Theme.image_editor.grid	Grid	color		
 node	body	4			property	property.vertex	Theme.image_editor.vertex	Vertex	color		
 node	body	4			property	property.vertex_select	Theme.image_editor.vertex_select	Vertex Select	color		
 node	body	4			property	property.face	Theme.image_editor.face	Face	color		
@@ -172,16 +172,16 @@ node	body	4			property	property.face_mode_select	Theme.image_editor.face_mode_se
 node	body	4			property	property.editmesh_active	Theme.image_editor.editmesh_active	Active Vertex/Edge/Face	color		#3248
 node	body	4			property	property.wire_edit	Theme.image_editor.wire_edit	Wire Edit	color		
 node	body	4			property	property.edge_select	Theme.image_editor.edge_select	Edge Select	color		
-node	body	4			property	property.scope_back	Theme.image_editor.scope_back	Scope Region Background	color		#3248
+node	body	4			property	property.scope_back	Theme.image_editor.scope_back	Scope Region Background	color		
 node	body	4			property	property.preview_stitch_face	Theme.image_editor.preview_stitch_face	Stitch Preview Face	color		#3248
 node	body	4			property	property.preview_stitch_edge	Theme.image_editor.preview_stitch_edge	Stitch Preview Edge	color		#3248
-node	body	4			property	property.preview_stitch_vert	Theme.image_editor.preview_stitch_vert	Stitch Preview Vertex	color		#3248
+node	body	4			property	property.preview_stitch_vert	Theme.image_editor.preview_stitch_vert	Stitch Preview Vertex	color		
 node	body	4			property	property.preview_stitch_stitchable	Theme.image_editor.preview_stitch_stitchable	Stitch Preview Stitchable	color		#3248
 node	body	4			property	property.preview_stitch_unstitchable	Theme.image_editor.preview_stitch_unstitchable	Stitch Preview Unstitchable	color		#3248
 node	body	4			property	property.preview_stitch_active	Theme.image_editor.preview_stitch_active	Stitch Preview Active Island	color		#3248
 node	body	4			property	property.uv_shadow	Theme.image_editor.uv_shadow	Texture Paint/Modifier UVs	color		
 node	body	4			property	property.metadatabg	Theme.image_editor.metadatabg	Metadata Background	color		
-node	body	4			property	property.metadatatext	Theme.image_editor.metadatatext	Metadata Text	color		#3248
+node	body	4			property	property.metadatatext	Theme.image_editor.metadatatext	Metadata Text	color		
 node	body	3			column	1
 node	body	4			property	property.vertex_size	Theme.image_editor.vertex_size	Vertex Size	number		#3248
 node	body	4			property	property.facedot_size	Theme.image_editor.facedot_size	Face Dot Size	number		#3248
@@ -192,13 +192,13 @@ node	body	1			column	0
 node	body	2			column	0
 node	body	3			column	1
 node	body	4			property	property.back	Theme.image_editor.space.back	Window Background	color		
-node	body	4			property	property.title	Theme.image_editor.space.title	Title	color		#3248
-node	body	4			property	property.text	Theme.image_editor.space.text	Text	color		#3248
-node	body	4			property	property.text_hi	Theme.image_editor.space.text_hi	Text Highlight	color		#3248
+node	body	4			property	property.title	Theme.image_editor.space.title	Title	color		
+node	body	4			property	property.text	Theme.image_editor.space.text	Text	color		
+node	body	4			property	property.text_hi	Theme.image_editor.space.text_hi	Text Highlight	color		
 node	body	3			column	1
 node	body	4			property	property.header	Theme.image_editor.space.header	Header	color		
-node	body	4			property	property.header_text	Theme.image_editor.space.header_text	Header Text	color		#3248
-node	body	4			property	property.header_text_hi	Theme.image_editor.space.header_text_hi	Header Text Highlight	color		#3248
+node	body	4			property	property.header_text	Theme.image_editor.space.header_text	Header Text	color		
+node	body	4			property	property.header_text_hi	Theme.image_editor.space.header_text_hi	Header Text Highlight	color		
 panel	preferences.themes	USERPREF_PT_theme_info	Info		1	0		
 node	body	0			row	0
 node	body	1			column	0
@@ -221,19 +221,19 @@ node	body	1			column	0
 node	body	2			column	0
 node	body	3			column	1
 node	body	4			property	property.back	Theme.info.space.back	Window Background	color		
-node	body	4			property	property.title	Theme.info.space.title	Title	color		#3248
+node	body	4			property	property.title	Theme.info.space.title	Title	color		
 node	body	4			property	property.text	Theme.info.space.text	Text	color		
-node	body	4			property	property.text_hi	Theme.info.space.text_hi	Text Highlight	color		#3248
+node	body	4			property	property.text_hi	Theme.info.space.text_hi	Text Highlight	color		
 node	body	3			column	1
 node	body	4			property	property.header	Theme.info.space.header	Header	color		
-node	body	4			property	property.header_text	Theme.info.space.header_text	Header Text	color		#3248
-node	body	4			property	property.header_text_hi	Theme.info.space.header_text_hi	Header Text Highlight	color		#3248
+node	body	4			property	property.header_text	Theme.info.space.header_text	Header Text	color		
+node	body	4			property	property.header_text_hi	Theme.info.space.header_text_hi	Header Text Highlight	color		
 panel	preferences.themes	USERPREF_PT_theme_clip_editor	Movie Clip Editor		1	0		
 node	body	0			row	0
 node	body	1			column	0
 node	body	2			column	0
 node	body	3			column	1
-node	body	4			property	property.grid	Theme.clip_editor.grid	Grid	color		#3248
+node	body	4			property	property.grid	Theme.clip_editor.grid	Grid	color		
 node	body	4			property	property.marker_outline	Theme.clip_editor.marker_outline	Marker Outline	color		
 node	body	4			property	property.marker	Theme.clip_editor.marker	Marker	color		
 node	body	4			property	property.active_marker	Theme.clip_editor.active_marker	Active Marker	color		
@@ -244,21 +244,21 @@ node	body	4			property	property.path_before	Theme.clip_editor.path_before	Path B
 node	body	4			property	property.path_after	Theme.clip_editor.path_after	Path After	color		
 node	body	4			property	property.path_keyframe_before	Theme.clip_editor.path_keyframe_before	Path Keyframe Before	color		
 node	body	4			property	property.path_keyframe_after	Theme.clip_editor.path_keyframe_after	Path Keyframe After	color		
-node	body	4			property	property.metadatabg	Theme.clip_editor.metadatabg	Metadata Background	color		#3248
-node	body	4			property	property.metadatatext	Theme.clip_editor.metadatatext	Metadata Text	color		#3248
+node	body	4			property	property.metadatabg	Theme.clip_editor.metadatabg	Metadata Background	color		
+node	body	4			property	property.metadatatext	Theme.clip_editor.metadatatext	Metadata Text	color		
 panel	preferences.themes	USERPREF_PT_theme_clip_editor_space	Theme Space	USERPREF_PT_theme_clip_editor	1	0		
 node	body	0			row	0
 node	body	1			column	0
 node	body	2			column	0
 node	body	3			column	1
-node	body	4			property	property.back	Theme.clip_editor.space.back	Window Background	color		#3248
-node	body	4			property	property.title	Theme.clip_editor.space.title	Title	color		#3248
-node	body	4			property	property.text	Theme.clip_editor.space.text	Text	color		#3248
-node	body	4			property	property.text_hi	Theme.clip_editor.space.text_hi	Text Highlight	color		#3248
+node	body	4			property	property.back	Theme.clip_editor.space.back	Window Background	color		
+node	body	4			property	property.title	Theme.clip_editor.space.title	Title	color		
+node	body	4			property	property.text	Theme.clip_editor.space.text	Text	color		
+node	body	4			property	property.text_hi	Theme.clip_editor.space.text_hi	Text Highlight	color		
 node	body	3			column	1
-node	body	4			property	property.header	Theme.clip_editor.space.header	Header	color		#3248
-node	body	4			property	property.header_text	Theme.clip_editor.space.header_text	Header Text	color		#3248
-node	body	4			property	property.header_text_hi	Theme.clip_editor.space.header_text_hi	Header Text Highlight	color		#3248
+node	body	4			property	property.header	Theme.clip_editor.space.header	Header	color		
+node	body	4			property	property.header_text	Theme.clip_editor.space.header_text	Header Text	color		
+node	body	4			property	property.header_text_hi	Theme.clip_editor.space.header_text_hi	Header Text Highlight	color		
 panel	preferences.themes	USERPREF_PT_theme_node_editor	Node Editor		1	0		
 node	body	0			row	0
 node	body	1			column	0
@@ -293,23 +293,23 @@ node	body	4			property	property.repeat_zone	Theme.node_editor.repeat_zone	Repeat
 node	body	4			property	property.foreach_geometry_element_zone	Theme.node_editor.foreach_geometry_element_zone	For Each Geometry Element Zone	color		
 node	body	4			property	property.closure_zone	Theme.node_editor.closure_zone	Closure Zone	color		
 node	body	3			column	1
-node	body	4			property	property.dash_alpha	Theme.node_editor.dash_alpha	Dashed Lines Opacity	number		#3248
+node	body	4			property	property.dash_alpha	Theme.node_editor.dash_alpha	Dashed Lines Opacity	number		
 node	body	3			column	1
-node	body	4			property	property.noodle_curving	Theme.node_editor.noodle_curving	Noodle Curving	number		#3248
-node	body	4			property	property.grid_levels	Theme.node_editor.grid_levels	Grid Levels	number		#3248
+node	body	4			property	property.noodle_curving	Theme.node_editor.noodle_curving	Noodle Curving	number		
+node	body	4			property	property.grid_levels	Theme.node_editor.grid_levels	Grid Levels	number		
 panel	preferences.themes	USERPREF_PT_theme_node_editor_space	Theme Space	USERPREF_PT_theme_node_editor	1	0		
 node	body	0			row	0
 node	body	1			column	0
 node	body	2			column	0
 node	body	3			column	1
 node	body	4			property	property.back	Theme.node_editor.space.back	Window Background	color		
-node	body	4			property	property.title	Theme.node_editor.space.title	Title	color		#3248
-node	body	4			property	property.text	Theme.node_editor.space.text	Text	color		#3248
-node	body	4			property	property.text_hi	Theme.node_editor.space.text_hi	Text Highlight	color		#3248
+node	body	4			property	property.title	Theme.node_editor.space.title	Title	color		
+node	body	4			property	property.text	Theme.node_editor.space.text	Text	color		
+node	body	4			property	property.text_hi	Theme.node_editor.space.text_hi	Text Highlight	color		
 node	body	3			column	1
 node	body	4			property	property.header	Theme.node_editor.space.header	Header	color		
-node	body	4			property	property.header_text	Theme.node_editor.space.header_text	Header Text	color		#3248
-node	body	4			property	property.header_text_hi	Theme.node_editor.space.header_text_hi	Header Text Highlight	color		#3248
+node	body	4			property	property.header_text	Theme.node_editor.space.header_text	Header Text	color		
+node	body	4			property	property.header_text_hi	Theme.node_editor.space.header_text_hi	Header Text Highlight	color		
 panel	preferences.themes	USERPREF_PT_theme_nla_editor	Nonlinear Animation		1	0		
 node	body	0			row	0
 node	body	1			column	0
@@ -324,25 +324,25 @@ node	body	4			property	property.transition_strips	Theme.nla_editor.transition_st
 node	body	4			property	property.transition_strips_selected	Theme.nla_editor.transition_strips_selected	Transitions Selected	color		
 node	body	4			property	property.meta_strips	Theme.nla_editor.meta_strips	Meta Strips	color		
 node	body	4			property	property.meta_strips_selected	Theme.nla_editor.meta_strips_selected	Meta Strips Selected	color		
-node	body	4			property	property.sound_strips	Theme.nla_editor.sound_strips	Sound Strips	color		#3248
-node	body	4			property	property.sound_strips_selected	Theme.nla_editor.sound_strips_selected	Sound Strips Selected	color		#3248
-node	body	4			property	property.tweak	Theme.nla_editor.tweak	Tweak	color		#3248
-node	body	4			property	property.tweak_duplicate	Theme.nla_editor.tweak_duplicate	Tweak Duplicate Flag	color		#3248
-node	body	4			property	property.keyframe_border	Theme.nla_editor.keyframe_border	Keyframe Border	color		#3248
-node	body	4			property	property.keyframe_border_selected	Theme.nla_editor.keyframe_border_selected	Keyframe Border Selected	color		#3248
+node	body	4			property	property.sound_strips	Theme.nla_editor.sound_strips	Sound Strips	color		
+node	body	4			property	property.sound_strips_selected	Theme.nla_editor.sound_strips_selected	Sound Strips Selected	color		
+node	body	4			property	property.tweak	Theme.nla_editor.tweak	Tweak	color		
+node	body	4			property	property.tweak_duplicate	Theme.nla_editor.tweak_duplicate	Tweak Duplicate Flag	color		
+node	body	4			property	property.keyframe_border	Theme.nla_editor.keyframe_border	Keyframe Border	color		
+node	body	4			property	property.keyframe_border_selected	Theme.nla_editor.keyframe_border_selected	Keyframe Border Selected	color		
 panel	preferences.themes	USERPREF_PT_theme_nla_editor_space	Theme Space	USERPREF_PT_theme_nla_editor	1	0		
 node	body	0			row	0
 node	body	1			column	0
 node	body	2			column	0
 node	body	3			column	1
-node	body	4			property	property.back	Theme.nla_editor.space.back	Window Background	color		#3248
-node	body	4			property	property.title	Theme.nla_editor.space.title	Title	color		#3248
-node	body	4			property	property.text	Theme.nla_editor.space.text	Text	color		#3248
-node	body	4			property	property.text_hi	Theme.nla_editor.space.text_hi	Text Highlight	color		#3248
+node	body	4			property	property.back	Theme.nla_editor.space.back	Window Background	color		
+node	body	4			property	property.title	Theme.nla_editor.space.title	Title	color		
+node	body	4			property	property.text	Theme.nla_editor.space.text	Text	color		
+node	body	4			property	property.text_hi	Theme.nla_editor.space.text_hi	Text Highlight	color		
 node	body	3			column	1
 node	body	4			property	property.header	Theme.nla_editor.space.header	Header	color		
-node	body	4			property	property.header_text	Theme.nla_editor.space.header_text	Header Text	color		#3248
-node	body	4			property	property.header_text_hi	Theme.nla_editor.space.header_text_hi	Header Text Highlight	color		#3248
+node	body	4			property	property.header_text	Theme.nla_editor.space.header_text	Header Text	color		
+node	body	4			property	property.header_text_hi	Theme.nla_editor.space.header_text_hi	Header Text Highlight	color		
 panel	preferences.themes	USERPREF_PT_theme_outliner	Outliner		1	0		
 node	body	0			row	0
 node	body	1			column	0
@@ -361,13 +361,13 @@ node	body	1			column	0
 node	body	2			column	0
 node	body	3			column	1
 node	body	4			property	property.back	Theme.outliner.space.back	Window Background	color		
-node	body	4			property	property.title	Theme.outliner.space.title	Title	color		#3248
+node	body	4			property	property.title	Theme.outliner.space.title	Title	color		
 node	body	4			property	property.text	Theme.outliner.space.text	Text	color		
 node	body	4			property	property.text_hi	Theme.outliner.space.text_hi	Text Highlight	color		
 node	body	3			column	1
 node	body	4			property	property.header	Theme.outliner.space.header	Header	color		
-node	body	4			property	property.header_text	Theme.outliner.space.header_text	Header Text	color		#3248
-node	body	4			property	property.header_text_hi	Theme.outliner.space.header_text_hi	Header Text Highlight	color		#3248
+node	body	4			property	property.header_text	Theme.outliner.space.header_text	Header Text	color		
+node	body	4			property	property.header_text_hi	Theme.outliner.space.header_text_hi	Header Text Highlight	color		
 panel	preferences.themes	USERPREF_PT_theme_preferences	Preferences		1	0		
 node	body	0			row	0
 node	body	1			column	0
@@ -380,13 +380,13 @@ node	body	1			column	0
 node	body	2			column	0
 node	body	3			column	1
 node	body	4			property	property.back	Theme.preferences.space.back	Window Background	color		#3248
-node	body	4			property	property.title	Theme.preferences.space.title	Title	color		#3248
-node	body	4			property	property.text	Theme.preferences.space.text	Text	color		#3248
-node	body	4			property	property.text_hi	Theme.preferences.space.text_hi	Text Highlight	color		#3248
+node	body	4			property	property.title	Theme.preferences.space.title	Title	color		
+node	body	4			property	property.text	Theme.preferences.space.text	Text	color		
+node	body	4			property	property.text_hi	Theme.preferences.space.text_hi	Text Highlight	color		
 node	body	3			column	1
 node	body	4			property	property.header	Theme.preferences.space.header	Header	color		
-node	body	4			property	property.header_text	Theme.preferences.space.header_text	Header Text	color		#3248
-node	body	4			property	property.header_text_hi	Theme.preferences.space.header_text_hi	Header Text Highlight	color		#3248
+node	body	4			property	property.header_text	Theme.preferences.space.header_text	Header Text	color		
+node	body	4			property	property.header_text_hi	Theme.preferences.space.header_text_hi	Header Text Highlight	color		
 panel	preferences.themes	USERPREF_PT_theme_properties	Properties		1	0		
 node	body	0			row	0
 node	body	1			column	0
@@ -399,13 +399,13 @@ node	body	1			column	0
 node	body	2			column	0
 node	body	3			column	1
 node	body	4			property	property.back	Theme.properties.space.back	Window Background	color		
-node	body	4			property	property.title	Theme.properties.space.title	Title	color		#3248
+node	body	4			property	property.title	Theme.properties.space.title	Title	color		
 node	body	4			property	property.text	Theme.properties.space.text	Text	color		
-node	body	4			property	property.text_hi	Theme.properties.space.text_hi	Text Highlight	color		#3248
+node	body	4			property	property.text_hi	Theme.properties.space.text_hi	Text Highlight	color		
 node	body	3			column	1
 node	body	4			property	property.header	Theme.properties.space.header	Header	color		
-node	body	4			property	property.header_text	Theme.properties.space.header_text	Header Text	color		#3248
-node	body	4			property	property.header_text_hi	Theme.properties.space.header_text_hi	Header Text Highlight	color		#3248
+node	body	4			property	property.header_text	Theme.properties.space.header_text	Header Text	color		
+node	body	4			property	property.header_text_hi	Theme.properties.space.header_text_hi	Header Text Highlight	color		
 panel	preferences.themes	USERPREF_PT_theme_console	Console		1	0		
 node	body	0			row	0
 node	body	1			column	0
@@ -423,13 +423,13 @@ node	body	1			column	0
 node	body	2			column	0
 node	body	3			column	1
 node	body	4			property	property.back	Theme.console.space.back	Window Background	color		
-node	body	4			property	property.title	Theme.console.space.title	Title	color		#3248
-node	body	4			property	property.text	Theme.console.space.text	Text	color		#3248
-node	body	4			property	property.text_hi	Theme.console.space.text_hi	Text Highlight	color		#3248
+node	body	4			property	property.title	Theme.console.space.title	Title	color		
+node	body	4			property	property.text	Theme.console.space.text	Text	color		
+node	body	4			property	property.text_hi	Theme.console.space.text_hi	Text Highlight	color		
 node	body	3			column	1
 node	body	4			property	property.header	Theme.console.space.header	Header	color		
-node	body	4			property	property.header_text	Theme.console.space.header_text	Header Text	color		#3248
-node	body	4			property	property.header_text_hi	Theme.console.space.header_text_hi	Header Text Highlight	color		#3248
+node	body	4			property	property.header_text	Theme.console.space.header_text	Header Text	color		
+node	body	4			property	property.header_text_hi	Theme.console.space.header_text_hi	Header Text Highlight	color		
 panel	preferences.themes	USERPREF_PT_theme_spreadsheet	Spreadsheet		1	0		
 node	body	0			row	0
 node	body	1			column	0
@@ -442,23 +442,23 @@ node	body	1			column	0
 node	body	2			column	0
 node	body	3			column	1
 node	body	4			property	property.back	Theme.spreadsheet.space.back	Window Background	color		
-node	body	4			property	property.title	Theme.spreadsheet.space.title	Title	color		#3248
+node	body	4			property	property.title	Theme.spreadsheet.space.title	Title	color		
 node	body	4			property	property.text	Theme.spreadsheet.space.text	Text	color		
 node	body	4			property	property.text_hi	Theme.spreadsheet.space.text_hi	Text Highlight	color		
 node	body	3			column	1
 node	body	4			property	property.header	Theme.spreadsheet.space.header	Header	color		
-node	body	4			property	property.header_text	Theme.spreadsheet.space.header_text	Header Text	color		#3248
-node	body	4			property	property.header_text_hi	Theme.spreadsheet.space.header_text_hi	Header Text Highlight	color		#3248
+node	body	4			property	property.header_text	Theme.spreadsheet.space.header_text	Header Text	color		
+node	body	4			property	property.header_text_hi	Theme.spreadsheet.space.header_text_hi	Header Text Highlight	color		
 panel	preferences.themes	USERPREF_PT_theme_statusbar	Status Bar		1	0		
 panel	preferences.themes	USERPREF_PT_theme_statusbar_space	Theme Space	USERPREF_PT_theme_statusbar	1	0		
 node	body	0			row	0
 node	body	1			column	0
 node	body	2			column	0
 node	body	3			column	1
-node	body	4			property	property.back	Theme.statusbar.space.back	Window Background	color		#3248
-node	body	4			property	property.title	Theme.statusbar.space.title	Title	color		#3248
-node	body	4			property	property.text	Theme.statusbar.space.text	Text	color		#3248
-node	body	4			property	property.text_hi	Theme.statusbar.space.text_hi	Text Highlight	color		#3248
+node	body	4			property	property.back	Theme.statusbar.space.back	Window Background	color		
+node	body	4			property	property.title	Theme.statusbar.space.title	Title	color		
+node	body	4			property	property.text	Theme.statusbar.space.text	Text	color		
+node	body	4			property	property.text_hi	Theme.statusbar.space.text_hi	Text Highlight	color		
 node	body	3			column	1
 node	body	4			property	property.header	Theme.statusbar.space.header	Header	color		
 node	body	4			property	property.header_text	Theme.statusbar.space.header_text	Header Text	color		
@@ -486,13 +486,13 @@ node	body	1			column	0
 node	body	2			column	0
 node	body	3			column	1
 node	body	4			property	property.back	Theme.text_editor.space.back	Window Background	color		
-node	body	4			property	property.title	Theme.text_editor.space.title	Title	color		#3248
+node	body	4			property	property.title	Theme.text_editor.space.title	Title	color		
 node	body	4			property	property.text	Theme.text_editor.space.text	Text	color		
-node	body	4			property	property.text_hi	Theme.text_editor.space.text_hi	Text Highlight	color		#3248
+node	body	4			property	property.text_hi	Theme.text_editor.space.text_hi	Text Highlight	color		
 node	body	3			column	1
 node	body	4			property	property.header	Theme.text_editor.space.header	Header	color		
-node	body	4			property	property.header_text	Theme.text_editor.space.header_text	Header Text	color		#3248
-node	body	4			property	property.header_text_hi	Theme.text_editor.space.header_text_hi	Header Text Highlight	color		#3248
+node	body	4			property	property.header_text	Theme.text_editor.space.header_text	Header Text	color		
+node	body	4			property	property.header_text_hi	Theme.text_editor.space.header_text_hi	Header Text Highlight	color		
 panel	preferences.themes	USERPREF_PT_theme_topbar	Top Bar		1	0		
 panel	preferences.themes	USERPREF_PT_theme_topbar_space	Theme Space	USERPREF_PT_theme_topbar	1	0		
 node	body	0			row	0
@@ -500,13 +500,13 @@ node	body	1			column	0
 node	body	2			column	0
 node	body	3			column	1
 node	body	4			property	property.back	Theme.topbar.space.back	Window Background	color		
-node	body	4			property	property.title	Theme.topbar.space.title	Title	color		#3248
-node	body	4			property	property.text	Theme.topbar.space.text	Text	color		#3248
-node	body	4			property	property.text_hi	Theme.topbar.space.text_hi	Text Highlight	color		#3248
+node	body	4			property	property.title	Theme.topbar.space.title	Title	color		
+node	body	4			property	property.text	Theme.topbar.space.text	Text	color		
+node	body	4			property	property.text_hi	Theme.topbar.space.text_hi	Text Highlight	color		
 node	body	3			column	1
 node	body	4			property	property.header	Theme.topbar.space.header	Header	color		
-node	body	4			property	property.header_text	Theme.topbar.space.header_text	Header Text	color		#3248
-node	body	4			property	property.header_text_hi	Theme.topbar.space.header_text_hi	Header Text Highlight	color		#3248
+node	body	4			property	property.header_text	Theme.topbar.space.header_text	Header Text	color		
+node	body	4			property	property.header_text_hi	Theme.topbar.space.header_text_hi	Header Text Highlight	color		
 panel	preferences.themes	USERPREF_PT_theme_sequence_editor	Video Sequencer		1	0		
 node	body	0			row	0
 node	body	1			column	0
@@ -540,10 +540,10 @@ node	body	1			column	0
 node	body	2			column	0
 node	body	3			column	1
 node	body	4			property	property.back	Theme.sequence_editor.space.back	Window Background	color		
-node	body	4			property	property.title	Theme.sequence_editor.space.title	Title	color		#3248
+node	body	4			property	property.title	Theme.sequence_editor.space.title	Title	color		
 node	body	4			property	property.text	Theme.sequence_editor.space.text	Text	color		
-node	body	4			property	property.text_hi	Theme.sequence_editor.space.text_hi	Text Highlight	color		#3248
+node	body	4			property	property.text_hi	Theme.sequence_editor.space.text_hi	Text Highlight	color		
 node	body	3			column	1
 node	body	4			property	property.header	Theme.sequence_editor.space.header	Header	color		
-node	body	4			property	property.header_text	Theme.sequence_editor.space.header_text	Header Text	color		#3248
-node	body	4			property	property.header_text_hi	Theme.sequence_editor.space.header_text_hi	Header Text Highlight	color		#3248
+node	body	4			property	property.header_text	Theme.sequence_editor.space.header_text	Header Text	color		
+node	body	4			property	property.header_text_hi	Theme.sequence_editor.space.header_text_hi	Header Text Highlight	color		

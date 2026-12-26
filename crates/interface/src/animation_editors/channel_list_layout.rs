@@ -15,7 +15,7 @@ use crate::animation_editors::animation_editor_kind::AnimationEditorKind;
 use crate::animation_editors::animation_snapshot::{AnimationEditorsSnapshot, ChannelLine, ChannelLineKind};
 use crate::animation_editors::canvas_controls::{CHANNEL_SLIDER, ICON_ACTION, TEXT_FIELD};
 use crate::animation_editors::editor_colours::{
-    CHANNEL_ICON, CHANNEL_TEXT_SELECTED, DISABLED_ALPHA, ERROR_TEXT, channel_list_back, channel_text, region_edge,
+    CHANNEL_ICON, DISABLED_ALPHA, ERROR_TEXT, channel_list_back, channel_text, channel_text_selected, region_edge,
     row_background_of, selected_row_colour, with_alpha,
 };
 use crate::animation_editors::editor_field_path::FieldPath;
@@ -244,7 +244,7 @@ fn name_colour_of(line: &ChannelLine) -> Rgba {
         return ERROR_TEXT;
     }
 
-    let colour = if line.selected { CHANNEL_TEXT_SELECTED } else { channel_text() };
+    let colour = if line.selected { channel_text_selected() } else { channel_text() };
 
     if line.muted { with_alpha(colour, DISABLED_ALPHA) } else { colour }
 }
@@ -292,7 +292,7 @@ fn place_row(painter: &mut EditorPainter<'_>, frame: &ChannelListFrame<'_>, line
     let shows_slider = frame.editor == AnimationEditorKind::DopeSheet && frame.snapshot.display.show_sliders;
     let parts = row_parts_of(frame.editor, line, row, shows_slider);
 
-    painter.push_flat_box(row, row_background_of(line.kind, line.expanded));
+    painter.push_flat_box(row, row_background_of(line));
     if line.selected {
         painter.push_flat_box(row, selected_row_colour());
     }

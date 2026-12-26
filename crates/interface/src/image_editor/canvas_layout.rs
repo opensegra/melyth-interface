@@ -1,7 +1,7 @@
 use crate::image_editor_drawing::canvas_controls::{PRESENTED_ACTION, SHOWN_TEXT};
 use crate::image_editor_drawing::image_editor_colours::{
-    BOX_OUTLINE, GIZMO_BACK, GRID_EMPHASIS_OPACITY, GRID_LINE, GRID_LINE_OPACITY, TILE_FRAME, TRANSPARENT,
-    UV_CURSOR_ARM_DASH, UV_CURSOR_ARM_GAP, UV_CURSOR_DIAMOND_DASH, UV_CURSOR_DIAMOND_GAP, canvas_back, faded,
+    BOX_OUTLINE, GIZMO_BACK, GRID_EMPHASIS_OPACITY, GRID_LINE_OPACITY, TILE_FRAME, TRANSPARENT, UV_CURSOR_ARM_DASH,
+    UV_CURSOR_ARM_GAP, UV_CURSOR_DIAMOND_DASH, UV_CURSOR_DIAMOND_GAP, canvas_back, faded, grid_line,
 };
 use crate::image_editor_drawing::image_editor_painter::ImageEditorPainter;
 use crate::layout::default_theme::default_theme;
@@ -174,7 +174,7 @@ fn paint_grid(painter: &mut ImageEditorPainter<'_>, inputs: &CanvasInputs<'_>) {
         let opacity = (f64::from(GRID_LINE_OPACITY)
             + f64::from(GRID_EMPHASIS_OPACITY - GRID_LINE_OPACITY) * level.emphasis)
             * level.alpha;
-        let colour = faded(GRID_LINE, opacity as f32);
+        let colour = faded(grid_line(), opacity as f32);
 
         for u in grid_positions(level.step.width_uv, tiles[0]) {
             let x = rect.x + u as f32 * rect.width;
@@ -209,7 +209,7 @@ fn paint_grid(painter: &mut ImageEditorPainter<'_>, inputs: &CanvasInputs<'_>) {
                 rect.width,
                 rect.height,
             );
-            painter.push_outline_box(tile, faded(GRID_LINE, GRID_EMPHASIS_OPACITY));
+            painter.push_outline_box(tile, faded(grid_line(), GRID_EMPHASIS_OPACITY));
         }
     }
 }

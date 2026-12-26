@@ -10,8 +10,8 @@ use crate::animation_editors::animation_editor_kind::AnimationEditorKind;
 use crate::animation_editors::animation_snapshot::AnimationEditorsSnapshot;
 use crate::animation_editors::canvas_axes::CanvasAxes;
 use crate::animation_editors::editor_colours::{
-    MARKER_TEXT, OUTSIDE_RANGE, PLAYHEAD_SHADOW, PLAYHEAD_TEXT, canvas_back, grid_of, marker_colour,
-    marker_selected_colour, minor_grid_of, outside_preview_colour, playhead_colour, scrub_back, scrub_text,
+    MARKER_TEXT, OUTSIDE_RANGE, PLAYHEAD_SHADOW, canvas_back, grid_of, marker_colour, marker_selected_colour,
+    minor_grid_of, outside_preview_colour, playhead_colour, playhead_text, scrub_back, scrub_text,
 };
 use crate::animation_editors::editor_geometry::{
     EditorGeometry, RULER_BASELINE_BELOW_CENTRE_POINTS, SMALLEST_GRID_GAP_POINTS, SMALLEST_VALUE_GAP_POINTS,
@@ -72,7 +72,7 @@ pub fn lay_out_backdrop(
     steps: &XSteps,
 ) {
     let canvas = geometry.canvas;
-    let back = canvas_back();
+    let back = canvas_back(editor);
 
     painter.push_flat_box(canvas, back);
     if editor.scrubs_frames() {
@@ -243,6 +243,7 @@ pub fn lay_out_markers(
 
 pub fn lay_out_playhead(
     painter: &mut EditorPainter<'_>,
+    editor: AnimationEditorKind,
     geometry: &EditorGeometry,
     snapshot: &AnimationEditorsSnapshot,
     axes: &CanvasAxes,
@@ -282,5 +283,5 @@ pub fn lay_out_playhead(
 
     let baseline = strip.y + 0.5 * strip.height + PLAYHEAD_TEXT_DROP_FACTOR * painter.text_size();
 
-    painter.push_text_at(label, RegionPoint { x: x - 0.5 * text_width, y: baseline }, PLAYHEAD_TEXT);
+    painter.push_text_at(label, RegionPoint { x: x - 0.5 * text_width, y: baseline }, playhead_text(editor));
 }

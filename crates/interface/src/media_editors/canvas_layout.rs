@@ -6,7 +6,7 @@ use crate::media_editors::clip_dopesheet_layout::lay_out_clip_dopesheet;
 use crate::media_editors::clip_graph_layout::lay_out_clip_graph;
 use crate::media_editors::clip_overlay_layout::lay_out_clip_overlays;
 use crate::media_editors::media_colours::{
-    CLIP_FRAME_EDGE, PICTURE_TINT, clip_back, clip_metadata_back, notice_text, notice_title,
+    CLIP_FRAME_EDGE, PICTURE_TINT, clip_back, clip_metadata_back, clip_metadata_text, notice_text, notice_title,
 };
 use crate::media_editors::media_editor_snapshot::ContentNotice;
 use crate::media_editors::media_painter::MediaPainter;
@@ -21,6 +21,7 @@ fn paint_clip_metadata(painter: &mut MediaPainter<'_>, picture: PointRect, clip:
         atlas: &mut *painter.atlas,
         theme: painter.theme,
         back: clip_metadata_back(),
+        text: clip_metadata_text(),
     };
 
     metadata.paint(picture, &clip.metadata);

@@ -4,6 +4,7 @@ mod animation_editors_behaviour;
 mod animation_editors_selection_behaviour;
 mod animation_pointer_polls;
 mod animation_popover_behaviour;
+mod editor_theme_colours;
 mod graph_local_view;
 mod retained_parts;
 mod sidebar_card_table;

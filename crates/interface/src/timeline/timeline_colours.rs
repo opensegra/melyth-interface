@@ -43,7 +43,7 @@ pub fn playhead_colour() -> Rgba {
 }
 pub const PLAYHEAD_SHADOW: Rgba = rgba_of_hex(0x1c1c_1cff);
 pub fn playhead_text() -> Rgba {
-    default_theme().regular.text_selected
+    space_colours(SpaceKind::DopeSheet).header_text_highlighted
 }
 pub fn key_fill_colour() -> Rgba {
     static HELD: NamedThemeColour = NamedThemeColour::new("common.anim.keyframe", rgba_of_hex(0xbfbf_bfff));

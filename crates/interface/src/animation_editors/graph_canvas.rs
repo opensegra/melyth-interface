@@ -1,4 +1,5 @@
 use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_foundation::interface_theme::drawn_values::DrawnNumber;
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::animation_editors::animation_editor_kind::AnimationEditorKind;
@@ -8,18 +9,31 @@ use crate::animation_editors::animation_snapshot::{
 use crate::animation_editors::canvas_axes::CanvasAxes;
 use crate::animation_editors::editor_colours::{
     CURVE_DEFAULT, LOCAL_VIEW_TEXT, TRANSPARENT, cursor_line_colour, handle_vertex_colour,
-    handle_vertex_selected_colour, key_handle_colour_of, vertex_colour, vertex_selected_colour, with_alpha,
+    handle_vertex_selected_colour, key_handle_colour_of, vertex_active_colour, vertex_colour, vertex_selected_colour,
+    with_alpha,
 };
 use crate::animation_editors::editor_geometry::EditorGeometry;
 use crate::animation_editors::editor_painter::EditorPainter;
 
 const CURVE_WIDTH_POINTS: f32 = 1.0;
 const SELECTED_CURVE_WIDTH_POINTS: f32 = 1.5;
-const VERTEX_HALF_POINTS: f32 = 3.0;
-const HANDLE_RADIUS_POINTS: f32 = 2.5;
+const FALLBACK_VERTEX_POINTS: f32 = 6.0;
+const FALLBACK_HANDLE_VERTEX_POINTS: f32 = 5.0;
 const HANDLE_ARM_POINTS: f32 = 1.0;
 const GHOST_ALPHA: f32 = 0.4;
 const MUTED_DASH_SAMPLES: usize = 2;
+
+fn vertex_half_points() -> f32 {
+    static HELD: DrawnNumber = DrawnNumber::new("graph_editor.vertex_size", FALLBACK_VERTEX_POINTS);
+
+    0.5 * HELD.drawn()
+}
+
+fn handle_radius_points() -> f32 {
+    static HELD: DrawnNumber = DrawnNumber::new("common.curves.handle_vertex_size", FALLBACK_HANDLE_VERTEX_POINTS);
+
+    0.5 * HELD.drawn()
+}
 
 pub fn sample_frame(sampled: FrameRange, count: usize, sample: usize) -> f32 {
     if count < 2 {
@@ -136,7 +150,12 @@ fn paint_curve(painter: &mut EditorPainter<'_>, axes: &CanvasAxes, curve: &Curve
 
     let plot = axes.plot;
 
-    for point in &curve.points {
+    let vertex_half = vertex_half_points();
+    let handle_radius = handle_radius_points();
+    let active_key = curve.active_key();
+
+    for (index, point) in curve.points.iter().enumerate() {
+        let active = active_key == Some(index);
         let centre = RegionPoint { x: axes.x_of_frame(point.frame), y: axes.y_of_value(point.key_value) };
 
         if handles_shown(curve, point, display) {
@@ -149,23 +168,26 @@ fn paint_curve(painter: &mut EditorPainter<'_>, axes: &CanvasAxes, curve: &Curve
 
                 painter.push_line(centre, end, HANDLE_ARM_POINTS, key_handle_colour_of(handle, picked));
 
-                let fill = if picked { handle_vertex_selected_colour() } else { handle_vertex_colour() };
+                let fill = match (picked, active) {
+                    (true, true) => vertex_active_colour(),
+                    (true, false) => handle_vertex_selected_colour(),
+                    (false, _) => handle_vertex_colour(),
+                };
 
-                painter.push_disc(end, HANDLE_RADIUS_POINTS, fill, TRANSPARENT);
+                painter.push_disc(end, handle_radius, fill, TRANSPARENT);
             }
         }
-        if centre.x < plot.x - VERTEX_HALF_POINTS || centre.x > plot.max_x() + VERTEX_HALF_POINTS {
+        if centre.x < plot.x - vertex_half || centre.x > plot.max_x() + vertex_half {
             continue;
         }
 
-        let fill = if point.selected { vertex_selected_colour() } else { vertex_colour() };
-        let rect = PointRect::new(
-            centre.x - VERTEX_HALF_POINTS,
-            centre.y - VERTEX_HALF_POINTS,
-            2.0 * VERTEX_HALF_POINTS,
-            2.0 * VERTEX_HALF_POINTS,
-        );
+        let fill = match (point.selected, active) {
+            (true, true) => vertex_active_colour(),
+            (true, false) => vertex_selected_colour(),
+            (false, _) => vertex_colour(),
+        };
+        let rect = PointRect::new(centre.x - vertex_half, centre.y - vertex_half, 2.0 * vertex_half, 2.0 * vertex_half);
 
-        painter.push_outlined_box(rect, VERTEX_HALF_POINTS, fill, TRANSPARENT);
+        painter.push_outlined_box(rect, vertex_half, fill, TRANSPARENT);
     }
 }

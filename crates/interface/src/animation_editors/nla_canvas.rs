@@ -1,15 +1,17 @@
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
+use crate::animation_editors::animation_editor_kind::AnimationEditorKind;
 use crate::animation_editors::animation_snapshot::{
-    AnimationEditorsSnapshot, ChannelLine, ChannelLineKind, DisplayFacts, StripBox, StripLook,
+    AnimationEditorsSnapshot, ChannelLine, ChannelLineKind, DisplayFacts, StripBox, StripLook, StripTweak,
 };
 use crate::animation_editors::canvas_axes::CanvasAxes;
 use crate::animation_editors::dope_sheet_canvas::{KeyRowMarks, paint_key_row, paint_row_band};
 use crate::animation_editors::editor_colours::{
     INFLUENCE_LINE, STRIP_ACTIVE_OUTLINE, STRIP_OUTLINE, STRIP_TEXT, active_action_colour, active_action_unset_colour,
-    strip_colour, strip_meta_colour, strip_meta_selected_colour, strip_selected_colour, strip_text_muted,
-    strip_transition_colour, strip_transition_selected_colour, with_alpha,
+    strip_colour, strip_meta_colour, strip_meta_selected_colour, strip_selected_colour, strip_sound_colour,
+    strip_text_muted, strip_transition_colour, strip_transition_selected_colour, strip_tweak_duplicate_colour,
+    strip_tweaked_colour, tweaked_action_colour, with_alpha,
 };
 use crate::animation_editors::editor_geometry::EditorGeometry;
 use crate::animation_editors::editor_painter::EditorPainter;
@@ -92,6 +94,28 @@ fn paint_local_markers(painter: &mut EditorPainter<'_>, rect: PointRect, strip: 
     }
 }
 
+fn action_line_colour(line: &ChannelLine) -> Rgba {
+    if line.tweaked {
+        return tweaked_action_colour();
+    }
+
+    if line.keys.is_empty() { active_action_unset_colour() } else { active_action_colour() }
+}
+
+pub fn strip_fill_of(strip: &StripBox) -> Rgba {
+    match (strip.look, strip.tweak, strip.selected) {
+        (StripLook::Clip, StripTweak::Tweaked, _) => strip_tweaked_colour(),
+        (StripLook::Clip, StripTweak::SharesTheTweakedAction, _) => strip_tweak_duplicate_colour(),
+        (StripLook::Clip, StripTweak::None, true) => strip_selected_colour(),
+        (StripLook::Clip, StripTweak::None, false) => strip_colour(),
+        (StripLook::Transition, _, true) => strip_transition_selected_colour(),
+        (StripLook::Transition, _, false) => strip_transition_colour(),
+        (StripLook::Meta, _, true) => strip_meta_selected_colour(),
+        (StripLook::Meta, _, false) => strip_meta_colour(),
+        (StripLook::Sound, _, selected) => strip_sound_colour(selected),
+    }
+}
+
 fn paint_nla_row(
     painter: &mut EditorPainter<'_>,
     line: &ChannelLine,
@@ -104,10 +128,7 @@ fn paint_nla_row(
     if line.kind == ChannelLineKind::NlaAction {
         let row = PointRect::new(axes.plot.x, top, axes.plot.width, height_points);
 
-        painter.push_flat_box(
-            row,
-            if line.keys.is_empty() { active_action_unset_colour() } else { active_action_colour() },
-        );
+        painter.push_flat_box(row, action_line_colour(line));
         if let (Some(first), Some(last)) = (line.keys.first(), line.keys.last()) {
             let left = axes.x_of_frame(first.frame);
             let right = axes.x_of_frame(last.frame);
@@ -118,10 +139,13 @@ fn paint_nla_row(
                 (height_points - 2.0 * ACTIVE_ACTION_BAND_INSET_POINTS).max(0.0),
             );
 
-            painter.push_flat_box(band, active_action_colour());
+            painter.push_flat_box(band, action_line_colour(line));
         }
 
-        paint_key_row(painter, &line.keys, top + 0.5 * height_points, axes, KeyRowMarks::default());
+        let marks =
+            KeyRowMarks { interpolation: false, extremes: false, editor: AnimationEditorKind::NonlinearAnimation };
+
+        paint_key_row(painter, &line.keys, top + 0.5 * height_points, axes, marks);
     }
 
     let plot = axes.plot;
@@ -132,14 +156,7 @@ fn paint_nla_row(
             continue;
         }
 
-        let fill = match (strip.selected, strip.look) {
-            (true, StripLook::Clip) => strip_selected_colour(),
-            (true, StripLook::Transition) => strip_transition_selected_colour(),
-            (true, StripLook::Meta) => strip_meta_selected_colour(),
-            (false, StripLook::Clip) => strip_colour(),
-            (false, StripLook::Transition) => strip_transition_colour(),
-            (false, StripLook::Meta) => strip_meta_colour(),
-        };
+        let fill = strip_fill_of(strip);
         let shown_fill = if strip.muted { with_alpha(fill, MUTED_STRIP_ALPHA) } else { fill };
         let outline = if strip.active { STRIP_ACTIVE_OUTLINE } else { STRIP_OUTLINE };
 

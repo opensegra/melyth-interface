@@ -543,7 +543,7 @@ node	body	3			column	1
 node	body	4			property	property.axis_x	Theme.user_interface.axis_x	Axis X	color		
 node	body	4			property	property.axis_y	Theme.user_interface.axis_y	Y	color		
 node	body	4			property	property.axis_z	Theme.user_interface.axis_z	Z	color		
-node	body	4			property	property.axis_w	Theme.user_interface.axis_w	W	color		#3248
+node	body	4			property	property.axis_w	Theme.user_interface.axis_w	W	color		
 node	body	3			column	1
 node	body	4			property	property.gizmo_primary	Theme.user_interface.gizmo_primary	Gizmo Primary	color		#3248
 node	body	4			property	property.gizmo_secondary	Theme.user_interface.gizmo_secondary	Secondary	color		#3248
@@ -754,16 +754,16 @@ node	body	0			row	0
 node	body	1			column	0
 node	body	2			column	0
 node	body	3			column	1
-node	body	4			property	property.back	Theme.regions.asset_shelf.back	Background	color		#3248
-node	body	4			property	property.header_back	Theme.regions.asset_shelf.header_back	Header Background	color		#3248
+node	body	4			property	property.back	Theme.regions.asset_shelf.back	Background	color		
+node	body	4			property	property.header_back	Theme.regions.asset_shelf.header_back	Header Background	color		
 panel	preferences.themes	USERPREF_PT_theme_regions_channels	Channels	USERPREF_PT_theme_regions	1	0		
 node	body	0			row	0
 node	body	1			column	0
 node	body	2			column	0
 node	body	3			column	1
-node	body	4			property	property.back	Theme.regions.channels.back	Background	color		#3248
-node	body	4			property	property.text	Theme.regions.channels.text	Text	color		#3248
-node	body	4			property	property.text_selected	Theme.regions.channels.text_selected	Selected Text	color		#3248
+node	body	4			property	property.back	Theme.regions.channels.back	Background	color		
+node	body	4			property	property.text	Theme.regions.channels.text	Text	color		
+node	body	4			property	property.text_selected	Theme.regions.channels.text_selected	Selected Text	color		
 panel	preferences.themes	USERPREF_PT_theme_regions_scrubbing	Scrubbing / Markers	USERPREF_PT_theme_regions	1	0		
 node	body	0			row	0
 node	body	1			column	0
@@ -792,7 +792,7 @@ node	body	4			property	property.scene_strip_range	Theme.common.anim.scene_strip_
 node	body	4			property	property.channels	Theme.common.anim.channels	Channels	color		
 node	body	4			property	property.channels_sub	Theme.common.anim.channels_sub	Sub-channels	color		
 node	body	4			property	property.channel_group	Theme.common.anim.channel_group	Channel Group	color		
-node	body	4			property	property.channel_group_active	Theme.common.anim.channel_group_active	Active Channel Group	color		#3248
+node	body	4			property	property.channel_group_active	Theme.common.anim.channel_group_active	Active Channel Group	color		
 node	body	4			property	property.channel	Theme.common.anim.channel	Channel	color		
 node	body	4			property	property.channel_selected	Theme.common.anim.channel_selected	Selected Channel	color		
 node	body	4			property	property.keyframe	Theme.common.anim.keyframe	Keyframe	color		
@@ -827,4 +827,4 @@ node	body	4			property	property.handle_sel_auto_clamped	Theme.common.curves.hand
 node	body	4			property	property.handle_vertex	Theme.common.curves.handle_vertex	Handle Vertex	color		
 node	body	4			property	property.handle_vertex_select	Theme.common.curves.handle_vertex_select	Handle Vertex Select	color		
 node	body	3			column	1
-node	body	4			property	property.handle_vertex_size	Theme.common.curves.handle_vertex_size	Handle Vertex Size	number		#3248
+node	body	4			property	property.handle_vertex_size	Theme.common.curves.handle_vertex_size	Handle Vertex Size	number		

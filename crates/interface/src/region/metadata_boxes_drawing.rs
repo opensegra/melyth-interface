@@ -26,6 +26,7 @@ pub struct MetadataPainter<'frame> {
     pub atlas: &'frame mut TextMeasure,
     pub theme: &'frame InterfaceTheme,
     pub back: Rgba,
+    pub text: Rgba,
 }
 
 impl MetadataPainter<'_> {
@@ -92,7 +93,7 @@ impl MetadataPainter<'_> {
             baseline_origin: RegionPoint { x, y },
             text: text.to_owned(),
             size_points: pitch.size_points,
-            colour: self.theme.text,
+            colour: self.text,
             clip: None,
         };
 

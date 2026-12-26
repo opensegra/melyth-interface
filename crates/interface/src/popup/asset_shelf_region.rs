@@ -13,7 +13,7 @@ use crate::popup::menu_list_spec::{MenuListSpec, MenuRow};
 use crate::popup::popup_colours::{
     BUTTON_INNER_HOVER, DISABLED_ALPHA, PREVIEW_TINT, TILE_OUTLINE_ACTIVE, TRANSPARENT, button_outline, field_inner,
     field_outline, field_radius, menu_back_inner, menu_back_outline, menu_item_selected, menu_text, menu_text_dimmed,
-    widget_unit_points, with_alpha,
+    shelf_back, shelf_header_back, widget_unit_points, with_alpha,
 };
 use crate::popup::popup_event::{DELETE_KEY, PopupEvent};
 use crate::popup::popup_geometry::PopupPlacement;
@@ -21,7 +21,6 @@ use crate::popup::popup_painter::{LaidOutPopup, PopupPainter, TEXT_POINTS};
 use crate::popup::popup_reply::{ChildPopupRequest, PickedValue, PopupPick, RegionPopupReply};
 use crate::popup::popup_spec::PopupContent;
 use crate::popup::shelf_view::{CATALOGS_CONTROL, DISPLAY_CONTROL, TAB_CONTROL};
-use melyth_foundation::interface_draw_list::rgba::Rgba;
 
 pub const SHELF_HEADER_POINTS: f32 = 24.0;
 pub const SHELF_PADDING_POINTS: f32 = 6.0;
@@ -47,7 +46,6 @@ const SEARCH_ICON_POINTS: f32 = 11.0;
 const TILE_RADIUS_POINTS: f32 = 6.0;
 const ICON_SHARE: f32 = 0.45;
 pub const DOCK_GRAB_POINTS: f32 = 4.0;
-const DOCK_BACKGROUND: Rgba = Rgba::new(0.188, 0.188, 0.188, 1.0);
 
 pub fn snapped_dock_height_points(spec: &AssetShelfSpec, requested_points: f32) -> f32 {
     let tile_points = spec.preview_points + if spec.shows_names { TILE_NAME_POINTS } else { 0.0 };
@@ -458,7 +456,12 @@ impl AssetShelfRegion {
         let (width, height) = self.size_points();
 
         if self.spec.docked {
-            painter.round_box(PointRect::new(0.0, 0.0, width, height), 0.0, DOCK_BACKGROUND, DOCK_BACKGROUND);
+            let header_bottom = (self.top_inset() + SHELF_HEADER_POINTS).min(height);
+            let header = PointRect::new(0.0, 0.0, width, header_bottom);
+            let tiles = PointRect::new(0.0, header_bottom, width, height - header_bottom);
+
+            painter.round_box(tiles, 0.0, shelf_back(), shelf_back());
+            painter.round_box(header, 0.0, shelf_header_back(), shelf_header_back());
             painter.line(RegionPoint { x: 0.0, y: 0.5 }, RegionPoint { x: width, y: 0.5 }, 1.0, menu_back_outline());
         } else {
             painter.panel(

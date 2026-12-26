@@ -1,5 +1,6 @@
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_theme::drawn_theme::drawn_theme;
+use melyth_foundation::interface_theme::drawn_values::DrawnColour;
 
 pub const fn rgba_from_hex(packed: u32) -> Rgba {
     Rgba::new(
@@ -41,6 +42,16 @@ pub fn menu_back_inner() -> Rgba {
 }
 pub fn menu_back_outline() -> Rgba {
     drawn_theme().menu_back.outline
+}
+pub fn shelf_back() -> Rgba {
+    static HELD: DrawnColour = DrawnColour::new("regions.asset_shelf.back");
+
+    HELD.rgba()
+}
+pub fn shelf_header_back() -> Rgba {
+    static HELD: DrawnColour = DrawnColour::new("regions.asset_shelf.header_back");
+
+    HELD.rgba()
 }
 pub fn menu_text() -> Rgba {
     drawn_theme().menu_item.text

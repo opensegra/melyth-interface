@@ -1,5 +1,6 @@
 use crate::image_editor_drawing::image_editor_colours::{
-    BOX_OUTLINE, BRUSH_RING, READOUT_BACK, READOUT_SWATCH_OUTLINE, WHITE, faded, metadata_back_colour,
+    BOX_OUTLINE, BRUSH_RING, READOUT_BACK, READOUT_SWATCH_OUTLINE, WHITE, canvas_text, faded, metadata_back_colour,
+    metadata_text_colour,
 };
 use crate::image_editor_drawing::image_editor_painter::ImageEditorPainter;
 use melyth_engine_session::render_slots_view::MetadataBoxes;
@@ -73,7 +74,7 @@ pub fn paint_readout(painter: &mut ImageEditorPainter<'_>, canvas: PointRect, sa
     let size = readout_text_points();
     let band = PointRect::new(canvas.x, canvas.max_y() - unit, canvas.width, unit);
     let baseline_y = band.max_y() - READOUT_BASELINE_SHARE * unit;
-    let text_colour = painter.theme.text;
+    let text_colour = canvas_text();
     let leading = sample.readout_before_swatch();
     let trailing = sample.readout_after_swatch();
 
@@ -110,6 +111,7 @@ pub fn paint_metadata(painter: &mut ImageEditorPainter<'_>, image_rect: PointRec
         atlas: &mut *painter.atlas,
         theme: painter.theme,
         back: metadata_back_colour(),
+        text: metadata_text_colour(),
     };
 
     metadata.paint(image_rect, boxes);

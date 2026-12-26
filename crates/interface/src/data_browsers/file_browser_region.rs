@@ -22,7 +22,7 @@ use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::data_browsers::asset_details_layout::lay_out_asset_details;
-use crate::data_browsers::browser_colours::region_back;
+use crate::data_browsers::file_browser_colours::region_back;
 use crate::data_browsers::file_browser_commands::{
     BrowserBoxMode, BrowserWalk, BrowserWalkDirection, FILENAME_PATH, RENAME_PATH, SOURCE_LIST_PATH,
 };
