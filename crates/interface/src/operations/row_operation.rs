@@ -63,6 +63,7 @@ pub enum PanelTemplate {
     Image,
     ImageLayers,
     ImageSettings,
+    ImageInformation,
     ImageStereo3d,
     ImageViews,
     InputStatus,
@@ -103,7 +104,7 @@ pub enum PanelTemplate {
     Waveform,
 }
 
-const TEMPLATES: [(PanelTemplate, &str); 73] = [
+const TEMPLATES: [(PanelTemplate, &str); 74] = [
     (PanelTemplate::Id, "ID"),
     (PanelTemplate::IdPreview, "ID_preview"),
     (PanelTemplate::Action, "action"),
@@ -136,6 +137,7 @@ const TEMPLATES: [(PanelTemplate, &str); 73] = [
     (PanelTemplate::Image, "image"),
     (PanelTemplate::ImageLayers, "image_layers"),
     (PanelTemplate::ImageSettings, "image_settings"),
+    (PanelTemplate::ImageInformation, "image_information"),
     (PanelTemplate::ImageStereo3d, "image_stereo_3d"),
     (PanelTemplate::ImageViews, "image_views"),
     (PanelTemplate::KeymapLines, "keymap_lines"),
@@ -179,10 +181,9 @@ const TEMPLATES: [(PanelTemplate, &str); 73] = [
     (PanelTemplate::StatusInfo, "status_info"),
 ];
 
-const ARRIVING_TEMPLATES: [(PanelTemplate, &str); 4] = [
+const ARRIVING_TEMPLATES: [(PanelTemplate, &str); 3] = [
     (PanelTemplate::CollectionImporter, "#2300"),
     (PanelTemplate::Icon, "#2300"),
-    (PanelTemplate::ImageStereo3d, "#2300"),
     (PanelTemplate::NodeOperatorRegistrationErrors, "#156"),
 ];
 

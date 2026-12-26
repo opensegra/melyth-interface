@@ -26,6 +26,7 @@ use crate::panels::repeated_rows::{number_rows, parted_element_rows};
 use crate::panels::rooted_rows::{root_conditions, rooted_path};
 use crate::panels::stack_panels::stack_panels;
 use crate::panels::stroke_layer_rows::{MASK_LAYERS_LIST, layer_tree_node, mask_list_node};
+use crate::panels::template_form_rows::with_template_forms;
 use crate::panels::template_widgets::{TemplateSite, template_widget_nodes};
 use crate::panels::transform_lock_rows::with_lock_columns;
 
@@ -44,7 +45,7 @@ const PANEL_TEMPLATES: [(&str, &str, &str, &str); 5] = [
 const DATA_TAB: &str = "data";
 const EMPTY_TABLE: &str = "data.empty";
 const EMPTY_IMAGE_PANEL: &str = "DATA_PT_empty_image";
-const BOUND_TEMPLATES: [(&str, &str, &str, &str, &str); 13] = [
+const BOUND_TEMPLATES: [(&str, &str, &str, &str, &str); 14] = [
     ("DATA_PT_camera_background_image", "source", "image", "CameraBackgroundImage", "image"),
     ("DATA_PT_camera_background_image", "use_camera_clip", "movieclip", "CameraBackgroundImage", "clip"),
     ("DATA_PT_font", "Regular", "font", "Curve", "font"),
@@ -55,6 +56,7 @@ const BOUND_TEMPLATES: [(&str, &str, &str, &str, &str); 13] = [
     ("DATA_PT_speaker", "", "sound", "Speaker", "sound"),
     ("OBJECT_PT_light_linking", "", "light_linking", "Object", "light_linking.receiver_collection"),
     ("OBJECT_PT_shadow_linking", "", "light_linking", "Object", "light_linking.blocker_collection"),
+    ("TEXTURE_PT_image_settings", "", "image", "ImageTexture", "image"),
     ("PARTICLE_PT_context_particles", "", "particle", "ParticleSystem", "settings"),
     ("VIEWLAYER_PT_freestyle_lineset", "", "linestyle", "FreestyleLineSet", "linestyle"),
     ("VIEWLAYER_PT_freestyle_linestyle_texture", "", "linestyle_texture", "FreestyleLineStyle", "active_texture"),
@@ -112,6 +114,7 @@ pub fn panels_with_content(tab: &str, content: &PropertiesContent) -> Vec<PanelD
         };
         let mut header = visible_rows(&found.header, content);
         let (element_rows, body_rows) = parted_element_rows(&found.id, &found.body);
+        let body_rows = with_template_forms(&found.id, family, body_rows, content);
         let mut body = visible_rows(&body_rows, content);
 
         choose_unlinked_row(&found.id, &mut body, content);
@@ -164,7 +167,8 @@ fn drawn_element_rows(
     (panel_id, family, index): (&str, &str, usize),
     content: &PropertiesContent,
 ) -> Vec<PanelRow> {
-    let mut drawn = visible_rows(rows, content);
+    let formed = with_template_forms(panel_id, family, rows.to_vec(), content);
+    let mut drawn = visible_rows(&formed, content);
 
     root_rows(&mut drawn, &|path| rooted_row_path(content, family, None, path), true);
     root_conditions(&mut drawn, &|path| rooted_read_path(content, family, None, &HashSet::new(), path));

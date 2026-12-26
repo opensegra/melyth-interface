@@ -18,6 +18,7 @@ const ICON_TEMPLATE_POINTS: f32 = 100.0;
 const BRUSH_CARD_POINTS: f32 = 136.0;
 const TRACK_PREVIEW_POINTS: f32 = 120.0;
 
+pub const IMAGE_INFORMATION: &str = "image_information";
 pub const BEVEL_PROFILE_CURVE: &str = "bevel_profile";
 
 pub fn texture_user_path() -> &'static str {
@@ -114,7 +115,10 @@ pub fn template_widget_nodes(site: &TemplateSite<'_>, content: &PropertiesConten
 
             Some(shown.into_iter().collect())
         }
-        PanelTemplate::MovieclipInformation => Some(clip_information_nodes(content)),
+        PanelTemplate::MovieclipInformation => {
+            Some(information_nodes(template_text(TemplateText::ClipInformationKey), content))
+        }
+        PanelTemplate::ImageInformation => Some(information_nodes(IMAGE_INFORMATION, content)),
         PanelTemplate::TextureUser => Some(texture_user_nodes(content)),
         PanelTemplate::Palette => Some(palette_template_rows(content.palette)),
         PanelTemplate::KeymapLines => Some(keymap_line_rows(content.keymap.as_ref())),
@@ -144,9 +148,7 @@ fn metadata_nodes(fields: &[(String, String)]) -> Vec<PanelRow> {
         .collect()
 }
 
-fn clip_information_nodes(content: &PropertiesContent) -> Vec<PanelRow> {
-    let key = template_text(TemplateText::ClipInformationKey);
-
+fn information_nodes(key: &str, content: &PropertiesContent) -> Vec<PanelRow> {
     content
         .computed_texts
         .iter()

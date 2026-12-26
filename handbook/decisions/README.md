@@ -1954,3 +1954,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-23312 | A cache file card belongs to a stack entry, and name fields of modifiers open as lists | [app/melyth.md](app/melyth.md) |
 | D-23313 | Every curve panel draws its own curve, and curves in 3D view popovers can be dragged | [app/melyth.md](app/melyth.md) |
 | D-23314 | Bone collections are a tree, and light linking shows its members | [app/melyth.md](app/melyth.md) |
+| D-23315 | A form that several panels share is a table, and output color overrides edit the output | [app/melyth.md](app/melyth.md) |

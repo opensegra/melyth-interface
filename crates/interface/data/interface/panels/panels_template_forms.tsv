@@ -1,0 +1,130 @@
+panel	form	FORM_image	Image		0	0		
+node	body	0			operator	template.ID	Data-Block		
+node	body	0	when ImageTexture.image		separator
+node	body	0	when ImageTexture.image		column	0
+node	body	1	when Image.is_dirty		row	1
+node	body	2			operator	image.save	Save		
+node	body	2			operator	image.reload	Discard		
+node	body	1	when Image.is_dirty		separator
+node	body	1			enabled	!Image.is_dirty
+node	body	2			property	property.source	Image.source	Source	choice		
+node	body	2	when Image.source != "GENERATED" && !Image.packed_file || Image.source != "GENERATED" && Image.filepath		separator
+node	body	2	when Image.source != "GENERATED" && !Image.packed_file || Image.source != "GENERATED" && Image.filepath		row	1
+node	body	3	when Image.packed_file		operator	image.unpack		PACKAGE	
+node	body	3	when !Image.packed_file		operator	image.pack		UGLYPACKAGE	
+node	body	3			enabled	!Image.packed_file
+node	body	4			row	1
+node	body	5			property	property.filepath	Image.filepath		text		
+node	body	5			operator	image.file_browse		FILEBROWSER	
+node	body	5			operator	image.reload		FILE_REFRESH	
+node	body	2	when Image.source == "GENERATED"		separator
+node	body	2	when Image.source == "GENERATED"		column	0
+node	body	3			column	1
+node	body	4			property	property.generated_width	Image.generated_width	X	number		
+node	body	4			property	property.generated_height	Image.generated_height	Y	number		
+node	body	3			property	property.use_generated_float	Image.use_generated_float	Float Buffer	toggle		
+node	body	3			separator
+node	body	3			property	property.generated_type	Image.generated_type	Type	expanded		
+node	body	3	when Image.generated_type == "BLANK"		property	property.generated_color	Image.generated_color	Color	color		
+node	body	2	when Image.source != "GENERATED"		operator	template.image_information	Image Information		
+node	body	2	when Image.source == "SEQUENCE" || Image.source == "MOVIE"		separator
+node	body	2	when Image.source == "SEQUENCE" || Image.source == "MOVIE"		column	1
+node	body	3			row	1
+node	body	4			property	property.frame_duration	ImageUser.frame_duration	Frames	number		
+node	body	4			operator	image.match_movie_length		FILE_REFRESH	
+node	body	3			property	property.frame_start	ImageUser.frame_start	Start	number		
+node	body	3			property	property.frame_offset	ImageUser.frame_offset	Offset	number		
+node	body	3			property	property.use_cyclic	ImageUser.use_cyclic	Cyclic	toggle		
+node	body	3			property	property.use_auto_refresh	ImageUser.use_auto_refresh	Auto Refresh	toggle		
+node	body	3	when Image.source == "MOVIE"		property	property.use_deinterlace	Image.use_deinterlace	Deinterlace	toggle		
+node	body	2			separator
+node	body	2			property	property.name	ColorManagedInputColorspaceSettings.name	Color Space	choice		
+node	body	2	when Image.source != "GENERATED" && ImageForm.has_alpha		active	ColorManagedInputColorspaceSettings.name != "Non-Color"
+node	body	3			property	property.alpha_mode	Image.alpha_mode	Alpha	choice		
+node	body	2	when Image.source != "GENERATED" && Image.is_float && Image.has_data		property	property.use_half_precision	Image.use_half_precision	Half Float Precision	toggle		
+node	body	2			property	property.use_view_as_render	Image.use_view_as_render	View as Render	toggle		
+node	body	2			property	property.seam_margin	Image.seam_margin	Seam Margin	number		
+panel	form	FORM_image_compact	Image		0	0		
+node	body	0	when Image.is_dirty		row	1
+node	body	1			operator	image.save	Save		
+node	body	1			operator	image.reload	Discard		
+node	body	0	when Image.is_dirty		separator
+node	body	0			enabled	!Image.is_dirty
+node	body	1			property	property.source	Image.source	Source	choice		
+node	body	1	when Image.source != "GENERATED" && !Image.packed_file || Image.source != "GENERATED" && Image.filepath		separator
+node	body	1	when Image.source != "GENERATED" && !Image.packed_file || Image.source != "GENERATED" && Image.filepath		row	1
+node	body	2	when Image.packed_file		operator	image.unpack		PACKAGE	
+node	body	2	when !Image.packed_file		operator	image.pack		UGLYPACKAGE	
+node	body	2			enabled	!Image.packed_file
+node	body	3			row	1
+node	body	4			property	property.filepath	Image.filepath		text		
+node	body	4			operator	image.file_browse		FILEBROWSER	
+node	body	4			operator	image.reload		FILE_REFRESH	
+node	body	1	when Image.source == "GENERATED"		separator
+node	body	1	when Image.source == "GENERATED"		column	0
+node	body	2			column	1
+node	body	3			property	property.generated_width	Image.generated_width	X	number		
+node	body	3			property	property.generated_height	Image.generated_height	Y	number		
+node	body	2			property	property.use_generated_float	Image.use_generated_float	Float Buffer	toggle		
+node	body	2			separator
+node	body	2			property	property.generated_type	Image.generated_type	Type	expanded		
+node	body	2	when Image.generated_type == "BLANK"		property	property.generated_color	Image.generated_color	Color	color		
+node	body	1	when Image.source == "SEQUENCE" || Image.source == "MOVIE"		separator
+node	body	1	when Image.source == "SEQUENCE" || Image.source == "MOVIE"		column	1
+node	body	2			row	1
+node	body	3			property	property.frame_duration	ImageUser.frame_duration	Frames	number		
+node	body	3			operator	image.match_movie_length		FILE_REFRESH	
+node	body	2			property	property.frame_start	ImageUser.frame_start	Start	number		
+node	body	2			property	property.frame_offset	ImageUser.frame_offset	Offset	number		
+node	body	2			property	property.use_cyclic	ImageUser.use_cyclic	Cyclic	toggle		
+node	body	2			property	property.use_auto_refresh	ImageUser.use_auto_refresh	Auto Refresh	toggle		
+node	body	1			separator
+node	body	1			property	property.name	ColorManagedInputColorspaceSettings.name	Color Space	choice		
+panel	form	FORM_stereo_format	Stereo 3D Format		0	0		
+node	body	0			column	0
+node	body	1			property	property.display_mode	Stereo3dFormat.display_mode	Stereo Mode	choice		
+node	body	1	when Stereo3dFormat.display_mode == "ANAGLYPH"		property	property.anaglyph_type	Stereo3dFormat.anaglyph_type	Anaglyph Type	choice		
+node	body	1	when Stereo3dFormat.display_mode == "INTERLACE"		property	property.interlace_type	Stereo3dFormat.interlace_type	Interlace Type	choice		
+node	body	1	when Stereo3dFormat.display_mode == "INTERLACE"		property	property.use_interlace_swap	Stereo3dFormat.use_interlace_swap	Swap Left/Right	toggle		
+node	body	1	when Stereo3dFormat.display_mode == "SIDEBYSIDE"		property	property.use_sidebyside_crosseyed	Stereo3dFormat.use_sidebyside_crosseyed	Cross-Eyed	toggle		
+node	body	1	when Stereo3dFormat.display_mode == "SIDEBYSIDE" || Stereo3dFormat.display_mode == "TOPBOTTOM"		property	property.use_squeezed_frame	Stereo3dFormat.use_squeezed_frame	Squeezed Frame	toggle		
+panel	form	FORM_image_views	Views		0	0		
+node	body	0			property	property.views_format	ImageFormatSettings.views_format	Views Format	expanded		
+node	body	0	when ImageFormatSettings.views_format == "STEREO_3D" && ImageFormatSettings.file_format != "OPEN_EXR_MULTILAYER"		column	0
+node	body	1			property	property.display_mode	Stereo3dFormat.display_mode	Stereo Mode	choice		
+node	body	1	when Stereo3dFormat.display_mode == "ANAGLYPH"		property	property.anaglyph_type	Stereo3dFormat.anaglyph_type	Anaglyph Type	choice		
+node	body	1	when Stereo3dFormat.display_mode == "INTERLACE"		property	property.interlace_type	Stereo3dFormat.interlace_type	Interlace Type	choice		
+node	body	1	when Stereo3dFormat.display_mode == "INTERLACE"		property	property.use_interlace_swap	Stereo3dFormat.use_interlace_swap	Swap Left/Right	toggle		
+node	body	1	when Stereo3dFormat.display_mode == "SIDEBYSIDE"		property	property.use_sidebyside_crosseyed	Stereo3dFormat.use_sidebyside_crosseyed	Cross-Eyed	toggle		
+node	body	1	when Stereo3dFormat.display_mode == "SIDEBYSIDE" || Stereo3dFormat.display_mode == "TOPBOTTOM"		property	property.use_squeezed_frame	Stereo3dFormat.use_squeezed_frame	Squeezed Frame	toggle		
+panel	form	FORM_image_settings	Image Settings		0	0		
+node	body	0			property	property.media_type	ImageFormatSettings.media_type	Media Type	choice		
+node	body	0	when ImageFormatSettings.media_type == "IMAGE"		property	property.file_format	ImageFormatSettings.file_format	File Format	choice		
+node	body	0	when ImageFormatSettings.file_format != "OPEN_EXR_MULTILAYER"		property	property.color_mode	ImageFormatSettings.color_mode	Color	expanded		
+node	body	0	when ImageFormatSettings.file_format == "PNG" || ImageFormatSettings.file_format == "TIFF" || ImageFormatSettings.file_format == "OPEN_EXR" || ImageFormatSettings.file_format == "OPEN_EXR_MULTILAYER" || ImageFormatSettings.file_format == "DPX" || ImageFormatSettings.file_format == "JPEG2000" || ImageFormatSettings.file_format == "AVIF"		property	property.color_depth	ImageFormatSettings.color_depth	Color Depth	expanded		
+node	body	0	when ImageFormatSettings.file_format == "JPEG" || ImageFormatSettings.file_format == "JPEG2000" || ImageFormatSettings.file_format == "AVIF" || ImageFormatSettings.file_format == "WEBP"		property	property.quality	ImageFormatSettings.quality	Quality	slider		
+node	body	0	when ImageFormatSettings.file_format == "PNG"		property	property.compression	ImageFormatSettings.compression	Compression	slider		
+node	body	0	when ImageFormatSettings.file_format == "OPEN_EXR" || ImageFormatSettings.file_format == "OPEN_EXR_MULTILAYER"		property	property.exr_codec	ImageFormatSettings.exr_codec	Codec	choice		
+node	body	0	when ImageFormatSettings.file_format == "OPEN_EXR" && ImageFormatSettings.exr_codec == "DWAA" || ImageFormatSettings.file_format == "OPEN_EXR" && ImageFormatSettings.exr_codec == "DWAB" || ImageFormatSettings.file_format == "OPEN_EXR_MULTILAYER" && ImageFormatSettings.exr_codec == "DWAA" || ImageFormatSettings.file_format == "OPEN_EXR_MULTILAYER" && ImageFormatSettings.exr_codec == "DWAB"		property	property.quality	ImageFormatSettings.quality	Quality	slider		
+node	body	0	when ImageFormatSettings.file_format == "OPEN_EXR_MULTILAYER"		property	property.use_exr_interleave	ImageFormatSettings.use_exr_interleave	Interleave	toggle		
+node	body	0	when ImageFormatSettings.file_format == "OPEN_EXR" || ImageFormatSettings.file_format == "OPEN_EXR_MULTILAYER"		property	property.use_preview	ImageFormatSettings.use_preview	Preview	toggle		
+node	body	0	when ImageFormatSettings.file_format == "JPEG2000"		property	property.jpeg2k_codec	ImageFormatSettings.jpeg2k_codec	Codec	choice		
+node	body	0	when ImageFormatSettings.file_format == "JPEG2000"		property	property.use_jpeg2k_cinema_preset	ImageFormatSettings.use_jpeg2k_cinema_preset	Cinema	toggle		
+node	body	0	when ImageFormatSettings.file_format == "JPEG2000"		property	property.use_jpeg2k_cinema_48	ImageFormatSettings.use_jpeg2k_cinema_48	Cinema (48)	toggle		
+node	body	0	when ImageFormatSettings.file_format == "JPEG2000"		property	property.use_jpeg2k_ycc	ImageFormatSettings.use_jpeg2k_ycc	YCC	toggle		
+node	body	0	when ImageFormatSettings.file_format == "DPX"		property	property.use_cineon_log	ImageFormatSettings.use_cineon_log	Log	toggle		
+node	body	0	when ImageFormatSettings.file_format == "CINEON"		label	Hard coded Non-Linear, Gamma:1.7
+node	body	0	when ImageFormatSettings.file_format == "TIFF"		property	property.tiff_codec	ImageFormatSettings.tiff_codec	Compression	choice		
+panel	form	FORM_view_settings	View Settings		0	0		
+node	body	0			column	0
+node	body	1			property	property.view_transform	ColorManagedViewSettings.view_transform	View	choice		
+node	body	1			property	property.look	ColorManagedViewSettings.look	Look	choice		
+node	body	0			column	0
+node	body	1			property	property.exposure	ColorManagedViewSettings.exposure	Exposure	number		
+node	body	1			property	property.gamma	ColorManagedViewSettings.gamma	Gamma	number		
+node	body	0			column	0
+node	body	1			property	property.use_curve_mapping	ColorManagedViewSettings.use_curve_mapping	Use Curves	toggle		
+node	body	0			column	0
+node	body	1			property	property.use_white_balance	ColorManagedViewSettings.use_white_balance	Use White Balance	toggle		
+node	body	1	when ColorManagedViewSettings.use_white_balance		property	property.white_balance_temperature	ColorManagedViewSettings.white_balance_temperature	Temperature	number		
+node	body	1	when ColorManagedViewSettings.use_white_balance		property	property.white_balance_tint	ColorManagedViewSettings.white_balance_tint	Tint	number		

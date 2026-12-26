@@ -11,6 +11,7 @@ use melyth_interface::region::brush_texture_rows::add_brush_textures;
 use melyth_interface::region::constraint_cards::add_constraint_cards;
 use melyth_interface::region::custom_property_owners::shown_property_owners;
 use melyth_interface::region::custom_property_reading::custom_properties_content;
+use melyth_interface::region::image_form_content::{add_texture_image, empty_image_roots, output_colour_roots};
 use melyth_interface::region::line_style_content::add_freestyle_content;
 use melyth_interface::region::melyth_region_content::{
     COLLECTION_FLAG_ROWS, HIDDEN_ROWS, TEXTURE_OWNERS, WORLD_FAMILY, active_collection_name, add_part_content,
@@ -123,6 +124,7 @@ pub fn properties_content_of(
         ("ParticleBrush", "scene.tool_settings.particle_edit.brush".to_owned()),
     ];
 
+    owner_roots.extend(output_colour_roots(engine));
     if let Some(settings) = paint_settings_name(mode) {
         owner_roots.extend(paint_owner_roots(settings));
     }
@@ -145,6 +147,7 @@ pub fn properties_content_of(
 
         content.data_block_names.push(("texture".to_owned(), format!("{root}.name")));
         content.pictures.push(("texture".to_owned(), preview_picture_id(PropertiesPreview::Texture(shown.id))));
+        owner_roots.extend(add_texture_image(engine, &root, &mut content));
         owner_roots.extend(TEXTURE_OWNERS.iter().map(|owner| (*owner, root.clone())));
     }
     if let Some(found) = &object {
@@ -152,6 +155,7 @@ pub fn properties_content_of(
 
         content.pointers.push((DATA_POINTER.to_owned(), object_data.clone()));
         add_part_content(found, &mut content, &mut owner_roots);
+        owner_roots.extend(empty_image_roots(engine, found));
         owner_roots.push(("CameraStereoData", format!("{object_data}.stereo")));
         owner_roots.extend(part.map(|id| shape_key_owner_roots(engine, id)).unwrap_or_default());
     }

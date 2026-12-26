@@ -11,6 +11,7 @@ use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_foundation::raster::image_display::{DisplayChannels, display_bytes};
 use melyth_hosting::ffi_screen::file_select_actions::{asked_file_select_near, located_path};
 use melyth_interface::image_editor::image_editor_region::ImageEditorRegion;
+use melyth_interface::region::image_form_requests::image_of_root;
 use melyth_interface::screen::melyth_screen_operator::operator_area_of_screen;
 use melyth_interface::text_editors::info_log::InfoReportKind;
 use melyth_interface::view_state::media_file_operation::MediaFileOperation;
@@ -41,6 +42,7 @@ impl InterfaceSession {
         let ran = match operation.operator()? {
             OperatorId::IMAGE_OPEN => return self.noted_image_open_area(),
             OperatorId::IMAGE_REPLACE => Ok(self.asked_replacement_image()),
+            OperatorId::IMAGE_FILE_BROWSE => Ok(self.asked_form_image_file(operation)),
             OperatorId::IMAGE_SAVE_AS => Ok(self.asked_image_save(operation)),
             OperatorId::IMAGE_CLIPBOARD_COPY => self.copied_shown_image(),
             OperatorId::IMAGE_EXTERNAL_EDIT => self.edited_image_externally(),
@@ -82,12 +84,25 @@ impl InterfaceSession {
         Some((image.0, filepath))
     }
 
+    fn asked_form_image_file(&mut self, operation: &PressedOperation) -> bool {
+        let PressedOperation::Operator { choice, .. } = operation else { return false };
+        let snapshot = self.melyth.engine.published_snapshot();
+        let Some(image) = image_of_root(&*snapshot, &choice.text()) else { return false };
+        let Some(filepath) = snapshot.image(ImageId(image)).map(|shown| shown.filepath.clone()) else { return false };
+
+        self.asked_image_file(image, &filepath)
+    }
+
     fn asked_replacement_image(&mut self) -> bool {
         let Some((image, filepath)) = self.shown_image_path() else { return false };
 
+        self.asked_image_file(image, &filepath)
+    }
+
+    fn asked_image_file(&mut self, image: u64, filepath: &str) -> bool {
         let replacing = FileSelectOperation::Media(MediaFileOperation::ReplaceImage { image });
 
-        asked_file_select_near(&mut self.melyth, replacing, &filepath);
+        asked_file_select_near(&mut self.melyth, replacing, filepath);
 
         true
     }
