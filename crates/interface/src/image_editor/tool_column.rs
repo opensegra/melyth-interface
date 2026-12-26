@@ -7,7 +7,7 @@ use crate::image_editor_drawing::image_editor_painter::ImageEditorPainter;
 use crate::image_editor_drawing::image_editor_widgets::{DISABLED_OPACITY, choice_option};
 use crate::layout::widget_identity::widget_id_of;
 use crate::panels::row_look::RowLook;
-use melyth_interface_draw::draw_list::{DrawItem, RoundBox, RoundedCorners};
+use melyth_interface_draw::draw_list::{DrawItem, IconMark, RoundBox, RoundedCorners};
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::layout::widget_shape_presets::hold_action_polygon;
@@ -233,11 +233,12 @@ fn place_slot(painter: &mut ImageEditorPainter<'_>, inputs: &ToolColumnInputs<'_
     let texts = [("tooltip", tooltip.as_str()), ("enabled", if enabled { SHOWN_TEXT } else { "" })];
 
     painter.place_table_control(PRESENTED_ACTION, &texts, Some(press.into()), look, rect);
-    painter.push_icon(
-        centred_square(rect, TOOL_ICON_POINTS),
-        shown.icon,
-        if enabled { tint } else { faded(tint, DISABLED_OPACITY) },
-    );
+    painter.draw.push(DrawItem::Icon(IconMark {
+        rect: centred_square(rect, TOOL_ICON_POINTS),
+        icon: shown.icon.to_owned(),
+        tint: if enabled { tint } else { faded(tint, DISABLED_OPACITY) },
+        is_idle_tool: !selected,
+    }));
     if slot.members.len() < 2 || slot.members.iter().all(|member| member.arrives.is_some()) {
         return;
     }

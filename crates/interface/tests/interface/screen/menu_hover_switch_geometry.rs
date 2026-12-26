@@ -1,9 +1,9 @@
-use melyth_interface_draw::draw_list::{DrawItem, IconMark, TextRun};
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface::hit_path::hit_list::{HitAction, HitTarget, WidgetId, WidgetKind};
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
 use melyth_interface::screen::menu_hover_switch::{MenuOpening, OpenMenu, switches_menu};
+use melyth_interface_draw::draw_list::{DrawItem, IconMark, TextRun};
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 const WHITE: Rgba = Rgba::new(1.0, 1.0, 1.0, 1.0);
 
@@ -35,6 +35,7 @@ fn icon_in(rect: PointRect) -> DrawItem {
         rect: PointRect::new(rect.x + 1.0, rect.y + 1.0, 14.0, 14.0),
         icon: "OBJECT_DATA".to_owned(),
         tint: WHITE,
+        is_idle_tool: false,
     })
 }
 

@@ -17,6 +17,7 @@ use crate::image_editor::image_menus::ImageMenuRow;
 use crate::image_editor::image_pictures::picture_id_of;
 use crate::image_editor::node_gizmo_shown::{GizmoHandleShown, NodeGizmoShown};
 use crate::mask_overlay::mask_canvas_reading::mask_canvas_shown;
+use crate::panels::curve_lines::mapping_points;
 use crate::popup::menu_list_spec::{MenuListSpec, MenuRow};
 use crate::popup::popup_geometry::{PopupPlacement, SpecRect};
 use crate::popup::popup_spec::{PopupContent, PopupSpec};
@@ -54,7 +55,6 @@ use melyth_foundation::names::variant_names::variant_name_or_empty;
 use melyth_foundation::raster::Histogram;
 use melyth_interface_draw::draw_list::PictureId;
 use melyth_interface_draw::layout_tree::ChoiceOption;
-use melyth_interface_draw::layout_tree::CurvePoints;
 use melyth_interface_draw::point_rect::PointRect;
 use melyth_screen_values::screen_layout::other_editor::OtherEditor;
 use std::collections::HashMap;
@@ -381,14 +381,7 @@ pub fn uv_sculpt_shown(engine: &dyn SnapshotReads) -> UvSculptShown {
         locks_borders: settings.lock_borders,
         sculpts_all_islands: settings.all_islands,
         relax_method: variant_name(&settings.relax_method).unwrap_or(defaults.relax_method),
-        falloff_curve: mapping
-            .curves
-            .iter()
-            .map(|map| CurvePoints {
-                points: map.points.iter().map(|point| [point.x, point.y]).collect(),
-                selected: map.points.iter().map(|point| point.selected).collect(),
-            })
-            .collect(),
+        falloff_curve: mapping.curves.iter().map(|map| mapping_points(mapping, map)).collect(),
         falloff_view: [mapping.view.x_min, mapping.view.y_min, mapping.view.x_max, mapping.view.y_max],
     }
 }

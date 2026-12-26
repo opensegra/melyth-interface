@@ -5,7 +5,8 @@ use melyth_foundation::interface_draw_list::widget_colours::InterfaceTheme;
 use melyth_interface_draw::draw_list::{DrawItem, DrawList};
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
-use crate::screen::area_spacing::{AREA_EDGE_REACH_POINTS, SCREEN_GAP_COLOUR};
+use crate::layout::layout_colours::{editor_border, editor_outline};
+use crate::screen::area_spacing::AREA_EDGE_REACH_POINTS;
 use crate::screen::draw_list_translation::filled_box;
 use crate::screen::screen_area::ScreenArea;
 use crate::screen::screen_area_tree::{CORNER_REACH_POINTS, ScreenAreaTree, ScreenEditor, SplitLine, corner_zones_of};
@@ -16,6 +17,7 @@ use melyth_interface_draw::draw_list::RoundedCorners;
 
 pub const SPLIT_REACH_POINTS: f32 = AREA_EDGE_REACH_POINTS;
 const SEE_THROUGH: Rgba = Rgba::new(0.0, 0.0, 0.0, 0.0);
+const EDITOR_OUTLINE_POINTS: f32 = 1.0;
 const DROP_ACCENT_RADIUS_POINTS: f32 = 2.0;
 const DROP_ACCENT_FILL_ALPHA: f32 = 0.25;
 
@@ -39,6 +41,7 @@ pub struct ScreenState {
     composed_current: bool,
     painted: bool,
     carried: Option<CarriedDrag>,
+    active_area: Option<i64>,
 }
 
 impl ScreenState {
@@ -56,6 +59,7 @@ impl ScreenState {
             composed_current: false,
             painted: false,
             carried: None,
+            active_area: None,
         };
 
         screen.place_areas();
@@ -226,6 +230,13 @@ impl ScreenState {
         carried
     }
 
+    pub fn show_active_area(&mut self, area: Option<i64>) {
+        if self.active_area != area {
+            self.active_area = area;
+            self.note_changed();
+        }
+    }
+
     pub fn carry_drag_over(&mut self, over: Option<PointRect>) -> bool {
         let Some(carried) = &mut self.carried else { return false };
         if carried.over == over {
@@ -246,7 +257,7 @@ impl ScreenState {
         let mut items = std::mem::take(&mut self.composed.items);
 
         items.clear();
-        items.extend(gap_items_of(&self.areas, theme));
+        items.extend(gap_items_of(&self.areas, self.active_area, theme));
         for area in &mut self.areas {
             area.append_items(window, &mut items, atlas);
         }
@@ -262,7 +273,7 @@ impl ScreenState {
     }
 
     pub fn overlay_items(&self, theme: &InterfaceTheme) -> Vec<DrawItem> {
-        let mut items = gap_items_of(&self.areas, theme);
+        let mut items = gap_items_of(&self.areas, self.active_area, theme);
 
         if let Some(over) = self.carried.as_ref().and_then(|carried| carried.over) {
             items.push(drop_accent_of(over, theme));
@@ -322,7 +333,14 @@ impl ScreenState {
     }
 }
 
-pub fn gap_items_of(areas: &[ScreenArea], theme: &InterfaceTheme) -> Vec<DrawItem> {
+fn outline_of(area: &ScreenArea, active_area: Option<i64>) -> DrawItem {
+    DrawItem::RoundBox(RoundBox {
+        outline: editor_outline(active_area == Some(area.id)),
+        ..filled_box(area.frame.inset(-EDITOR_OUTLINE_POINTS), SEE_THROUGH)
+    })
+}
+
+pub fn gap_items_of(areas: &[ScreenArea], active_area: Option<i64>, theme: &InterfaceTheme) -> Vec<DrawItem> {
     let mut items = Vec::new();
 
     for area in areas {
@@ -338,12 +356,14 @@ pub fn gap_items_of(areas: &[ScreenArea], theme: &InterfaceTheme) -> Vec<DrawIte
             strips
                 .into_iter()
                 .filter(|strip| strip.width > 0.0 && strip.height > 0.0)
-                .map(|strip| DrawItem::RoundBox(filled_box(strip, SCREEN_GAP_COLOUR))),
+                .map(|strip| DrawItem::RoundBox(filled_box(strip, editor_border()))),
         );
 
         if !area.region().draws_scene_view() {
             items.push(DrawItem::RoundBox(filled_box(frame, theme.region_background)));
         }
+
+        items.push(outline_of(area, active_area));
     }
 
     items
@@ -362,4 +382,40 @@ fn drop_accent_of(over: PointRect, theme: &InterfaceTheme) -> DrawItem {
         outline: theme.regular.outline_selected,
         emboss: None,
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::layout::default_theme::default_theme;
+    use crate::screen::screen_area_tree::{ScreenAreaFrame, ScreenEditor};
+
+    #[test]
+    fn every_area_is_outlined_and_the_active_one_has_its_own_colour() {
+        let areas = [1, 2].map(|id| {
+            let left = 200.0 * id as f32;
+            let placed = ScreenAreaFrame {
+                id,
+                editor: ScreenEditor::Outliner,
+                rect: PointRect::new(left, 0.0, 200.0, 100.0),
+                meets_window_top: false,
+            };
+
+            ScreenArea::new(&placed, 1.0, "layout")
+        });
+        let outlines_of = |active: Option<i64>| -> Vec<Rgba> {
+            gap_items_of(&areas, active, &default_theme())
+                .iter()
+                .filter_map(|drawn| match drawn {
+                    DrawItem::RoundBox(shape) if shape.fill_top == SEE_THROUGH => Some(shape.outline),
+                    _ => None,
+                })
+                .collect()
+        };
+        let idle = outlines_of(None);
+        let pointed = outlines_of(Some(1));
+
+        assert_eq!(idle.len(), areas.len());
+        assert_eq!(idle.iter().zip(&pointed).filter(|(before, after)| before != after).count(), 1);
+    }
 }

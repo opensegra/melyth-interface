@@ -19,7 +19,7 @@ use melyth_interface::viewport_chrome::viewport_chrome_snapshot::ViewportChromeS
 use melyth_interface::viewport_chrome::viewport_popup_kind::ViewportPopup;
 use melyth_interface::viewport_chrome::viewport_popup_kind::{TOOL_HEADER_PANEL_ID, TOOL_HEADER_POPUP};
 use melyth_interface::viewport_chrome::viewport_tool_header_snapshot::LiveHeaderRow;
-use melyth_interface_draw::layout_tree::PropertyControl;
+use melyth_interface_draw::layout_tree::{CurvePoints, PropertyControl};
 use melyth_interface_draw::point_rect::RegionPoint;
 
 const SYSTEM_FONT_PATH: &str = "/System/Library/Fonts/SFNS.ttf";
@@ -276,8 +276,11 @@ fn custom_bevel_profile_shows_the_curve_and_routes_its_drags() -> TestOutcome {
     let mut snapshot = header_snapshot(ChromeMode::Edit, &["edit_mesh.bevel"]);
 
     snapshot.panels.tool_header.bevel_profile = Some(ProfileCurveFacts {
-        points: vec![[0.0, 1.0], [1.0, 0.0]],
-        selected: vec![false, true],
+        curve: CurvePoints {
+            points: vec![[0.0, 1.0], [1.0, 0.0]],
+            selected: vec![false, true],
+            ..CurvePoints::default()
+        },
         view: [0.0, 0.0, 1.0, 1.0],
     });
 

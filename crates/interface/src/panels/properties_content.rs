@@ -159,6 +159,7 @@ pub enum KeyframeDecorator {
     Animated,
     Keyed,
     Driven,
+    Overridden,
 }
 
 #[derive(Clone, Debug, PartialEq)]

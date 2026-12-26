@@ -1,7 +1,7 @@
 use crate::layout::header_strip::HeaderStrip;
+use crate::layout::layout_colours::editor_border;
 use crate::panels::row_look::RowLook;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
-use melyth_foundation::interface_theme::space_colours::EDITOR_BORDER;
 use melyth_interface_draw::point_rect::PointRect;
 
 use crate::hit_path::pressed_operation::OperationChoice;
@@ -134,7 +134,7 @@ pub fn lay_out_top_bar(
     };
 
     painter.push_flat_box(PointRect::new(0.0, 0.0, width, band_top), bar_back());
-    painter.push_flat_box(PointRect::new(0.0, band_top, width, height - band_top), EDITOR_BORDER);
+    painter.push_flat_box(PointRect::new(0.0, band_top, width, height - band_top), editor_border());
     place_right_group(painter, snapshot, &mut cursor);
 
     let left_region = PointRect::new(left_edge, 0.0, (cursor.region_left_x(width) - left_edge).max(0.0), band_top);

@@ -59,7 +59,7 @@ impl InterfaceScreen {
         let mut items = std::mem::take(&mut self.composed.items);
 
         items.clear();
-        items.extend(gap_items_of(&self.window_areas, &self.theme));
+        items.extend(gap_items_of(&self.window_areas, self.hovered_area, &self.theme));
         if let Some(screen) = self.shown.as_ref().and_then(|id| self.screens.get_mut(id)) {
             items.extend_from_slice(&screen.composed(&mut self.window_tree, &self.theme, atlas).items);
         }
@@ -79,7 +79,7 @@ impl InterfaceScreen {
 
     pub fn painted_groups(&mut self, atlas: &mut TextMeasure) -> ScreenPaint {
         let mut paint = ScreenPaint::default();
-        let mut gaps = gap_items_of(&self.window_areas, &self.theme);
+        let mut gaps = gap_items_of(&self.window_areas, self.hovered_area, &self.theme);
 
         if let Some(screen) = self.shown.as_ref().and_then(|id| self.screens.get(id)) {
             gaps.extend(screen.overlay_items(&self.theme));

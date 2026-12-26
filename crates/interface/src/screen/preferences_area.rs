@@ -4,7 +4,8 @@ use std::collections::HashMap;
 use melyth_action_values::data_keys::key_field::FieldKey;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_foundation::interface_theme::drawn_theme::{DrawnTheme, drawn_revision};
-use melyth_foundation::interface_theme::space_colours::SpaceKind;
+use melyth_foundation::interface_theme::space_colours::{SpaceKind, space_colours};
+use melyth_interface_draw::draw_list::{DrawItem, RoundBox, RoundedCorners};
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::glyph_atlas::text_measure::TextMeasure;
@@ -15,7 +16,9 @@ use crate::layout::bar_items::bar_items_of;
 use crate::layout::default_theme::default_theme;
 use crate::layout::header_strip::{HeaderStrip, apply_widget_states};
 use crate::layout::laid_out_region::LaidOutRegion;
+use crate::layout::layout_colours::TRANSPARENT;
 use crate::layout::region_frame::{PlacedRegion, RegionFrames, RegionType};
+use crate::layout::widget_identity::widget_id_of_element;
 use crate::panels::properties_content::PropertiesContent;
 use crate::panels::studio_light_rows::InstalledLight;
 use crate::preferences_editor::keymap_listing::KeymapListing;
@@ -25,6 +28,8 @@ use crate::preferences_editor::preferences_section::{
 };
 use crate::preferences_editor::preferences_values::{live_preferences_of, preference_value, preferences_content};
 use crate::region::interface_region::InterfaceRegion;
+use crate::region::properties_search::has_search_match;
+use crate::region::tab_layout::panels_of_tab;
 use crate::screen::draw_list_translation::{append_translated, moved_event, pointer_point_of, translated_targets};
 use crate::screen::region_frame_tables::preferences_frames;
 use crate::tree::blast_radius::BlastRadius;
@@ -34,6 +39,7 @@ use crate::tree::section_cuts::{DrawnSection, SectionCuts};
 use crate::tree::sectioned_part_tree::{SectionedPartTree, SectionsLaidOut};
 
 const FALLBACK_PIXELS_PER_POINT: f32 = 1.0;
+const SEARCH_FILTER_PATH: &str = "SpacePreferences.search_filter";
 const DEVELOPER_EXTRAS_PATH: &str = "PreferencesView.show_developer_ui";
 
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
@@ -94,13 +100,45 @@ impl Default for PreferencesArea {
     }
 }
 
+fn sections_matching(query: &str, content: &PropertiesContent) -> Vec<PreferencesSection> {
+    PreferencesSection::ALL
+        .into_iter()
+        .filter(|section| query.is_empty() || has_search_match(&panels_of_tab(section.tab(), content), query))
+        .collect()
+}
+
+fn section_with_match(shown: PreferencesSection, matching: &[PreferencesSection]) -> Option<PreferencesSection> {
+    if matching.contains(&shown) {
+        return None;
+    }
+
+    let position = PreferencesSection::ALL.iter().position(|section| *section == shown)?;
+    let (before, after) = PreferencesSection::ALL.split_at(position);
+
+    after.iter().chain(before).find(|section| matching.contains(section)).copied()
+}
+
 fn tab_region(content: &PropertiesContent, tab: &str) -> InterfaceRegion {
-    let mut region = InterfaceRegion::new(0.0, 0.0);
+    let mut region = InterfaceRegion::new_for_preferences();
 
     region.adopt_content(content);
     region.show_tab(tab);
 
     region
+}
+
+fn area_back(content: PointRect) -> DrawItem {
+    let back = space_colours(SpaceKind::Preferences).back;
+
+    DrawItem::RoundBox(RoundBox {
+        rect: PointRect::new(0.0, 0.0, content.width, content.height),
+        radius_points: 0.0,
+        corners: RoundedCorners::NONE,
+        fill_top: back,
+        fill_bottom: back,
+        outline: TRANSPARENT,
+        emboss: None,
+    })
 }
 
 fn append_region(laid: &mut LaidOutRegion, region: &mut InterfaceRegion, rect: PointRect, atlas: &mut TextMeasure) {
@@ -289,6 +327,8 @@ impl PreferencesArea {
         let mut laid = LaidOutRegion::default();
         let mut cuts = SectionCuts::default();
 
+        laid.draw.push(area_back(content));
+
         if let Some(rect) = rects.window {
             append_region(&mut laid, &mut self.page, rect, atlas);
         }
@@ -403,18 +443,53 @@ impl PreferencesArea {
             self.page.show_tab(section.tab());
         }
 
+        self.show_search_matches();
+
         let content = self.shown_page_content();
 
         self.page.adopt_content(&content);
         self.values_revision += 1;
         self.theme_revision = drawn_revision();
+
+        let mut shown_values = self.values.clone();
+
+        shown_values.insert(ACTIVE_SECTION_PATH.to_owned(), ShownValue::Choice(self.section.identifier().to_owned()));
+
         for region in [&mut self.navigation, &mut self.page, &mut self.execute] {
-            let live = live_preferences_of(region.property_paths(), &self.values);
+            let live = live_preferences_of(region.property_paths(), &shown_values);
 
             region.adopt_values(self.values_revision, live);
         }
 
         self.painted = false;
+    }
+
+    fn search_query(&self) -> String {
+        match self.values.get(SEARCH_FILTER_PATH) {
+            Some(ShownValue::Text(query)) => query.trim().to_owned(),
+            _ => String::new(),
+        }
+    }
+
+    fn show_search_matches(&mut self) {
+        let query = self.search_query();
+        let content = preferences_content();
+        let matching = sections_matching(&query, &content);
+        let unmatched = PreferencesSection::ALL
+            .into_iter()
+            .enumerate()
+            .filter(|(_, section)| !matching.contains(section))
+            .filter_map(|(index, _)| u8::try_from(index).ok())
+            .map(|index| widget_id_of_element(ACTIVE_SECTION_PATH, index))
+            .collect();
+
+        if let Some(section) = section_with_match(self.section, &matching) {
+            self.section = section;
+            self.page.show_tab(section.tab());
+        }
+
+        self.navigation.adopt_unmatched_choices(unmatched);
+        self.page.set_search_query(&query);
     }
 
     fn local_rects(&self, content: PointRect) -> PreferencesRegionRects {

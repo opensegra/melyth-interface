@@ -1,3 +1,4 @@
+use crate::panels::curve_lines::{mapping_points, profile_points};
 use crate::panels::modifier_widget_keys::{
     CACHE_FILE_KEY, CACHE_LAYERS_KEY, FALLOFF_CURVE_KEY, PROFILE_KEY, PROJECTORS_KEY, modifier_ramp_key,
     modifier_widget_key,
@@ -10,7 +11,6 @@ use melyth_action_values::document::preferences::profile_edits::ProfileOwner;
 use melyth_engine_session::part_modifier_facts::{ModifierFacts, PartModifierFacts};
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_interface_draw::layout_tree::CurvePoints;
 use melyth_screen_values::screen_layout::viewport_mode::ViewportMode;
 
 use crate::region::color_ramp_content::add_modifier_ramp;
@@ -80,10 +80,7 @@ fn profile_curve_of(part: PartId, shown: &ShownModifier<'_>) -> Option<CurveCont
     Some(CurveContent {
         control_id: modifier_control_id(CURVE_PROFILE_PREFIX, part, index),
         owner: CurveWidgetOwner::Profile(owner),
-        curves: vec![CurvePoints {
-            points: profile.points.iter().map(|point| [point.position.x, point.position.y]).collect(),
-            selected: profile.points.iter().map(|point| point.select).collect(),
-        }],
+        curves: vec![profile_points(profile)],
         active_curve: 0,
         view: [x_min, y_min, x_max, y_max],
     })
@@ -93,14 +90,7 @@ pub fn mapping_curve_content(control_id: String, owner: CurveMappingOwner, mappi
     CurveContent {
         control_id,
         owner: CurveWidgetOwner::Mapping(owner),
-        curves: mapping
-            .curves
-            .iter()
-            .map(|map| CurvePoints {
-                points: map.points.iter().map(|point| [point.x, point.y]).collect(),
-                selected: map.points.iter().map(|point| point.selected).collect(),
-            })
-            .collect(),
+        curves: mapping.curves.iter().map(|map| mapping_points(mapping, map)).collect(),
         active_curve: mapping.active_curve,
         view: [mapping.view.x_min, mapping.view.y_min, mapping.view.x_max, mapping.view.y_max],
     }

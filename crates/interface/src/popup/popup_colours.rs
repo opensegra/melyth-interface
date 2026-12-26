@@ -68,14 +68,6 @@ pub fn menu_item_selected() -> Rgba {
 pub fn menu_separator() -> Rgba {
     with_alpha(drawn_theme().menu_item.text, SEPARATOR_ALPHA)
 }
-pub fn pie_inner() -> Rgba {
-    drawn_theme().menu_back.inner
-}
-pub fn pie_outline() -> Rgba {
-    drawn_theme().menu_back.outline
-}
-pub const PIE_RING: Rgba = rgba_from_hex(0x2828_28ff);
-pub const PIE_POINTED: Rgba = rgba_from_hex(0x4772_b3ff);
 pub fn bubble_inner() -> Rgba {
     drawn_theme().tooltip.inner
 }

@@ -3,6 +3,7 @@ use melyth_action_values::data_keys::key_field::FieldKey;
 use melyth_action_values::document::part::id::PartId;
 use melyth_action_values::io::export::property::PropertyPath;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
+use melyth_interface::outliner::shown_property_standings::shown_property_standings;
 use melyth_interface::region::live_property::LiveProperty;
 use melyth_interface::region::live_property_reading::live_property_of;
 use melyth_interface::region::melyth_region_content::{active_collection_name, viewport_mode_of};
@@ -56,6 +57,8 @@ pub fn read_every_shown_value(editor: &mut PropertiesEditor, engine: &dyn Snapsh
     resolve_path_reads(editor, engine);
     editor.note_values_read_through(revision);
 
+    refresh_shown_standings(editor, engine);
+
     let Some(panels) = editor.active_panels_mut() else { return };
 
     if !panels.needs_values(revision) {
@@ -86,6 +89,8 @@ pub fn read_changed_values(
     resolve_path_reads(editor, engine);
     editor.note_values_read_through(revision);
 
+    refresh_shown_standings(editor, engine);
+
     let reached = editor.paths_reached_by(changed);
     if reached.is_empty() {
         return;
@@ -101,6 +106,14 @@ pub fn read_changed_values(
         .collect();
 
     editor.adopt_changed_values(revision, live, changed);
+}
+
+fn refresh_shown_standings(editor: &mut PropertiesEditor, engine: &dyn SnapshotReads) {
+    let Some(panels) = editor.active_panels_mut() else { return };
+
+    let paths = panels.property_paths().to_vec();
+
+    panels.adopt_standings(shown_property_standings(engine, paths));
 }
 
 fn resolve_path_reads(editor: &mut PropertiesEditor, engine: &dyn SnapshotReads) {

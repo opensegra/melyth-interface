@@ -59,4 +59,9 @@ pub struct RampStop {
 pub struct CurvePoints {
     pub points: Vec<[f32; 2]>,
     pub selected: Vec<bool>,
+    pub active: Option<usize>,
+    pub line: Vec<[f32; 2]>,
+    pub ground: Vec<[f32; 2]>,
+    pub limits: Option<[f32; 4]>,
+    pub spans_hues: bool,
 }

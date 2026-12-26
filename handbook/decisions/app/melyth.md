@@ -13984,3 +13984,15 @@ The clip editor's rows and keys and the background of Info reports ignored theme
 them now.
 
 **Proved by** `editor_theme_colours.rs` and the tests in `link_curve.rs`: written, not yet run.
+
+## D-23302 · Every widget color of the theme reaches the drawing
+
+**Where:** `crates/interface/src/layout/widget_look.rs`, `crates/interface/src/layout/curve_widget_painting.rs`, `crates/interface/src/layout/icon_classes.rs`, `crates/interface/src/panels/curve_lines.rs`, `crates/interface/src/outliner/shown_property_standings.rs`, `crates/interface/src/screen/preferences_area.rs`
+
+2026-12-26: A number, a toggle, a slider or a color swatch is tinted by the state of its property (changed, keyed, animated, driven or overridden), in every editor that shows the property and not only for object transforms. The tint is mixed by the theme's state blend, before the hover and selection colors. Panels that match a search, the active modifier's panel, the borders and outlines of the editors, the menu shadow, the widget emboss and the panel corners read the theme. The pie menu is drawn from the pie menu's own colors.
+
+The curve widget draws the evaluated curve instead of straight lines between its points: fill, line, grid, axes, clipping limits and points use the theme's curve colors, only the active curve is shown, a disabled curve fades to a third, and a curve over hues has the hues behind it. A bevel profile is drawn through its table and filled to its corner.
+
+An icon's type decides its color in the outliner, the Properties tabs and the file list, and nowhere else. The colors, the overall alpha, the saturation of idle tool icons, the outline of colored icons and the auto keying color are applied where icons are painted, so no editor holds its own copy.
+
+The search in the Preferences accepted text and did nothing. It now filters the panels, dims the sections without a match and moves to the next section that has one.

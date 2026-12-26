@@ -32,11 +32,13 @@ struct PaintVarying {
     @location(7) @interpolate(flat) emboss: vec4<f32>,
     @location(8) @interpolate(flat) clip_pixels: vec4<f32>,
     @location(9) @interpolate(flat) shape_parameters: vec4<f32>,
+    @location(10) @interpolate(flat) icon_pixel: vec2<f32>,
 }
 
 const SHAPE_ROUND_BOX: u32 = 0u;
 const SHAPE_LINE: u32 = 1u;
 const SHAPE_GLYPH: u32 = 2u;
+const SHAPE_ICON: u32 = 3u;
 const SHAPE_PICTURE: u32 = 4u;
 const SHAPE_TRIANGLE: u32 = 5u;
 const SHAPE_PICTURE_TRIANGLE: u32 = 6u;
@@ -137,6 +139,10 @@ fn interface_vs(@builtin(vertex_index) vertex_index: u32, instance: PaintInstanc
     if shape_code(instance.shape_parameters) == SHAPE_PICTURE_TRIANGLE {
         let inside = picture_rect_point(instance.fill_bottom, pixel_point);
         painted.atlas_point = mix(instance.atlas_uv.xy, instance.atlas_uv.zw, inside);
+    }
+    if shape_code(instance.shape_parameters) == SHAPE_ICON {
+        let size_pixels = max(instance.shape_pixels.zw - instance.shape_pixels.xy, vec2<f32>(1.0));
+        painted.icon_pixel = (instance.atlas_uv.zw - instance.atlas_uv.xy) / size_pixels;
     }
     painted.shape_pixels = instance.shape_pixels;
     painted.corner_radii_pixels = instance.corner_radii_pixels;
@@ -243,6 +249,43 @@ fn picture_colour(painted: PaintVarying, origin: vec2<f32>) -> vec4<f32> {
     return shown + under * (1.0 - shown.a);
 }
 
+fn desaturated(colour: vec3<f32>, amount: f32) -> vec3<f32> {
+    return mix(colour, vec3<f32>(dot(colour, vec3<f32>(0.2126, 0.7152, 0.0722))), amount);
+}
+
+fn icon_coverage_around(atlas_point: vec2<f32>, pixel: vec2<f32>) -> f32 {
+    var widest = 0.0;
+    for (var row = -1; row <= 1; row++) {
+        for (var column = -1; column <= 1; column++) {
+            let neighbour = atlas_point + pixel * vec2<f32>(f32(column), f32(row));
+            widest = max(widest, textureSampleLevel(icon_atlas, atlas_sampler, neighbour, 0.0).a);
+        }
+    }
+
+    return widest;
+}
+
+fn icon_colour(painted: PaintVarying) -> vec4<f32> {
+    let texel = textureSampleLevel(icon_atlas, atlas_sampler, painted.atlas_point, 0.0);
+    let colouring = painted.shape_parameters.z;
+    var shown = tinted_icon(texel, painted.fill_top);
+    if colouring < 0.0 {
+        shown = vec4<f32>(painted.fill_top.rgb, texel.a * painted.fill_top.a);
+    } else {
+        shown = vec4<f32>(desaturated(shown.rgb, colouring), shown.a);
+    }
+
+    let front = premultiplied(shown);
+    let outline_strength = painted.shape_parameters.y;
+    if outline_strength <= 0.0 {
+        return front;
+    }
+
+    let border = icon_coverage_around(painted.atlas_point, painted.icon_pixel) * outline_strength;
+
+    return front + vec4<f32>(0.0, 0.0, 0.0, border * (1.0 - front.a));
+}
+
 fn tinted_icon(texel: vec4<f32>, tint: vec4<f32>) -> vec4<f32> {
     let brightest = max(texel.r, max(texel.g, texel.b));
     let dimmest = min(texel.r, min(texel.g, texel.b));
@@ -291,7 +334,5 @@ fn interface_fs(painted: PaintVarying) -> @location(0) vec4<f32> {
         return premultiplied(painted.fill_top) * glyph_coverage;
     }
 
-    let icon_texel = textureSampleLevel(icon_atlas, atlas_sampler, painted.atlas_point, 0.0);
-
-    return premultiplied(tinted_icon(icon_texel, painted.fill_top));
+    return icon_colour(painted);
 }

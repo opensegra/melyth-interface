@@ -5,10 +5,10 @@ use crate::layout::layout_leaf::LeafNeighbours;
 use crate::layout::shown_row_values::{RowPaint, ShownRowValues};
 use crate::layout::widget_identity::widget_id_of;
 use crate::panels::panel_row::PanelRow;
-use melyth_interface_draw::draw_list::{DrawItem, DrawList, IconMark, RoundBox, RoundedCorners, TextRun};
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_draw_list::widget_colours::InterfaceTheme;
+use melyth_interface_draw::draw_list::{DrawItem, DrawList, IconMark, RoundBox, RoundedCorners, TextRun};
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::viewport_chrome::chrome_colours::TRANSPARENT;
 use crate::viewport_chrome::chrome_command::ChromeCommand;
@@ -59,7 +59,7 @@ impl<'pass> ChromeCanvas<'pass> {
     }
 
     pub fn push_icon(&mut self, rect: PointRect, icon: &str, tint: Rgba) {
-        self.draw.push(DrawItem::Icon(IconMark { rect, icon: icon.to_owned(), tint }));
+        self.draw.push(DrawItem::Icon(IconMark { rect, icon: icon.to_owned(), tint, is_idle_tool: false }));
     }
 
     pub fn push_centred_icon(&mut self, area: PointRect, size_points: f32, icon: &str, tint: Rgba) {

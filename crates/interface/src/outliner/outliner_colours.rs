@@ -76,14 +76,6 @@ pub fn hierarchy_line() -> Rgba {
         1.0,
     )
 }
-pub fn icon_scene() -> Rgba {
-    space_colours(SpaceKind::Outliner).text
-}
-pub fn icon_collection() -> Rgba {
-    space_colours(SpaceKind::Outliner).text_highlighted
-}
-pub const ICON_OBJECT: Rgba = rgba_from_hex(0xe196_58ff);
-pub const ICON_OBJECT_DATA: Rgba = rgba_from_hex(0x00d4_a3ff);
 pub const FADED_ALPHA: f32 = 0.5;
 pub fn field_inner() -> Rgba {
     default_theme().text_field.inner

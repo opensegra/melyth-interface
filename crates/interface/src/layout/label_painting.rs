@@ -1,12 +1,12 @@
 use crate::hit_path::hit_list::{HitAction, WidgetKind};
+use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface_draw::draw_list::RoundedCorners;
 use melyth_interface_draw::layout_tree::{LabelAlignment, LabelTone};
 use melyth_interface_draw::point_rect::PointRect;
-use melyth_foundation::interface_draw_list::rgba::Rgba;
 
+use crate::layout::label_with_icon::LabelWithIcon;
 use crate::layout::layout_pass::{HitSpec, LayoutPass};
 use crate::layout::node_placement::faded;
-use crate::layout::property_widgets::LabelWithIcon;
 use crate::layout::widget_identity::widget_id_of;
 use melyth_action_values::sequencer::strip::effect::TextAlignment;
 

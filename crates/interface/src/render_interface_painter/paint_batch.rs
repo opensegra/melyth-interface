@@ -10,6 +10,9 @@ use melyth_interface_draw::draw_list::{
 };
 use melyth_interface_draw::point_rect::RegionPoint;
 
+use crate::layout::icon_classes::{
+    AUTO_KEYING_ICON, auto_keying_colour, icon_alpha, icon_outline_strength, idle_tool_desaturation,
+};
 use crate::render_interface_painter::colour_space::TargetColourSpace;
 use crate::render_interface_painter::menu_chevron_instances::chevron_triangles;
 use crate::render_interface_painter::paint_instance::{PaintInstance, PaintShape};
@@ -19,6 +22,7 @@ use crate::render_interface_painter::polygon_triangulation::PolygonTriangulation
 use crate::render_interface_painter::quarter_turns::QuarterTurns;
 
 const OUTLINE_WIDTH_POINTS: f32 = 1.0;
+const RECOLOURED_ICON: f32 = -1.0;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct PaintFrame {
@@ -375,13 +379,23 @@ impl PaintBatch {
         };
 
         let rect = PixelClip::from_points(icon_mark.rect, frame.pixels_per_point);
-        let tint = frame.colour_space.shader_colour(icon_mark.tint);
+        let is_recoloured = icon_mark.icon == AUTO_KEYING_ICON;
+        let worn_tint =
+            if is_recoloured { Rgba { alpha: icon_mark.tint.alpha, ..auto_keying_colour() } } else { icon_mark.tint };
+        let shown_tint = Rgba { alpha: worn_tint.alpha * icon_alpha(), ..worn_tint };
+        let tint = frame.colour_space.shader_colour(shown_tint);
+        let colouring = match (is_recoloured, icon_mark.is_idle_tool) {
+            (true, _) => RECOLOURED_ICON,
+            (false, true) => idle_tool_desaturation(),
+            (false, false) => 0.0,
+        };
+        let outline_strength = icon_outline_strength(&icon_mark.icon, shown_tint);
         let instance = PaintInstance {
             shape_pixels: rect.as_shader_rect(),
             fill_top: tint,
             fill_bottom: tint,
             atlas_uv: *atlas_uv,
-            shape_parameters: [PaintShape::Icon.shader_code(), 0.0, 0.0, 0.0],
+            shape_parameters: [PaintShape::Icon.shader_code(), outline_strength, colouring, 0.0],
             ..PaintInstance::default()
         };
 

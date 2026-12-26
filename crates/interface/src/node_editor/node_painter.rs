@@ -3,11 +3,11 @@ use crate::hit_path::hit_list::{HitList, HitTarget, WidgetId, WidgetStates};
 use crate::layout::layout_leaf::LeafNeighbours;
 use crate::layout::shown_row_values::{RowOutput, RowPaint, ShownRowValues};
 use crate::panels::panel_row::PanelRow;
-use melyth_interface_draw::draw_list::{DrawItem, DrawList, IconMark, LineSegment, RoundBox, RoundedCorners, TextRun};
-use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_foundation::interface_draw_list::widget_colours::InterfaceTheme;
+use melyth_interface_draw::draw_list::{DrawItem, DrawList, IconMark, LineSegment, RoundBox, RoundedCorners, TextRun};
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::node_editor::node_editor_colours::TRANSPARENT;
 use melyth_action_values::sequencer::strip::effect::TextAlignment;
@@ -111,7 +111,7 @@ impl<'frame> NodePainter<'frame> {
     }
 
     pub fn push_icon(&mut self, rect: PointRect, icon: &str, tint: Rgba) {
-        self.draw.push(DrawItem::Icon(IconMark { rect, icon: icon.to_owned(), tint }));
+        self.draw.push(DrawItem::Icon(IconMark { rect, icon: icon.to_owned(), tint, is_idle_tool: false }));
     }
 
     pub fn push_clip(&mut self, rect: PointRect) {

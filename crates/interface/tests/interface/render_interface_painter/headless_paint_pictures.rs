@@ -1,8 +1,6 @@
 use std::collections::HashMap;
 use std::time::{Duration, Instant};
 
-use melyth_interface_draw::draw_list::{DrawItem, DrawList, FilledPolygon, IconMark, MaskedPictureMark, PictureId, PictureMark, PictureMask, RoundBox, RoundedCorners, StyledTextRun, TextFace, TextRun};
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface::glyph_atlas::GlyphAtlas;
 use melyth_interface::render_interface_painter::colour_space::TargetColourSpace;
@@ -10,6 +8,11 @@ use melyth_interface::render_interface_painter::interface_painter::{InterfacePai
 use melyth_interface::render_interface_painter::paint_batch::{PaintBatch, PaintFrame, PaintSources};
 use melyth_interface::render_interface_painter::picture_textures::{PicturePixels, PictureTextures};
 use melyth_interface::render_interface_painter::pixel_clip::PixelClip;
+use melyth_interface_draw::draw_list::{
+    DrawItem, DrawList, FilledPolygon, IconMark, MaskedPictureMark, PictureId, PictureMark, PictureMask, RoundBox,
+    RoundedCorners, StyledTextRun, TextFace, TextRun,
+};
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 const TARGET_WIDTH: u32 = 256;
 const TARGET_HEIGHT: u32 = 128;
@@ -406,18 +409,23 @@ fn a_dark_tint_darkens_the_white_of_an_icon_and_keeps_its_green_green() {
         texels.extend([90, 220, 120, 255].repeat(8));
     }
 
-    let cells = HashMap::from([
-        ("WHITE".to_owned(), [0.0, 0.0, 0.5, 1.0]),
-        ("GREEN".to_owned(), [0.5, 0.0, 1.0, 1.0]),
-    ]);
+    let cells = HashMap::from([("WHITE".to_owned(), [0.0, 0.0, 0.5, 1.0]), ("GREEN".to_owned(), [0.5, 0.0, 1.0, 1.0])]);
 
     painter.set_icon_atlas(&device, &queue, &texels, 16, 8, cells).expect("the atlas uploads");
 
     let ink = Rgba::new(0.05, 0.05, 0.05, 1.0);
     let icon = |name: &str, x: f32| {
-        DrawItem::Icon(IconMark { rect: PointRect::new(x, 0.0, 32.0, 32.0), icon: name.to_owned(), tint: ink })
+        DrawItem::Icon(IconMark {
+            rect: PointRect::new(x, 0.0, 32.0, 32.0),
+            icon: name.to_owned(),
+            tint: ink,
+            is_idle_tool: false,
+        })
     };
-    let list = DrawList { background: Some(Rgba::new(1.0, 1.0, 1.0, 1.0)), items: vec![icon("WHITE", 0.0), icon("GREEN", 64.0)] };
+    let list = DrawList {
+        background: Some(Rgba::new(1.0, 1.0, 1.0, 1.0)),
+        items: vec![icon("WHITE", 0.0), icon("GREEN", 64.0)],
+    };
     let Some(pixels) = painted_pixels(&device, &queue, &mut painter, &list, &mut atlas) else { return };
     let pixel_at = |x: usize| {
         let offset = (16 * TARGET_WIDTH as usize + x) * 4;

@@ -8,17 +8,20 @@ use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::components::column_heading::headed_children;
 use crate::layout::aligned_neighbours::AlignedNeighbours;
+use crate::layout::curve_widget_painting::CurveWidget;
 use crate::layout::icon_buttons::is_embossless_icon;
+use crate::layout::icon_classes::{IDLE_ICON_ALPHA, typed_icon_colour};
+use crate::layout::label_with_icon::LabelWithIcon;
 use crate::layout::layout_colours::{
-    ALERT_FILL, box_inner, box_outline, emboss_under, pulldown_item_selected, pulldown_text_selected,
+    alert_fill, box_inner, box_outline, emboss_under, pulldown_item_selected, pulldown_text_selected,
 };
 use crate::layout::layout_leaf::is_layout_leaf;
 use crate::layout::layout_pass::{BoxPaint, HitSpec, LayoutPass};
 use crate::layout::node_size_estimate::{
     RowSlicer, column_space, estimate_height, estimate_width, fixed_width, row_space, splits_in_row,
 };
-use crate::layout::property_widgets::{LabelWithIcon, PropertyNode};
-use crate::layout::template_widget_placement::{CurveWidget, RampWidget};
+use crate::layout::property_widgets::PropertyNode;
+use crate::layout::template_widget_placement::RampWidget;
 use crate::layout::widget_identity::widget_id_of;
 use crate::layout::widget_look::{DISABLED_ALPHA_FACTOR, WidgetFlags, WidgetLook};
 use crate::layout::widget_shape_presets::menu_chevron;
@@ -340,6 +343,7 @@ impl LayoutPass<'_> {
             hovered: enabled && self.is_hovered(widget),
             selected: enabled && (self.is_pressed(widget) || shown_selected),
             disabled: !enabled || self.inactive,
+            standing: None,
         };
         let colours = match (presented.tab, presented.opens_menu, presented.toolbar_item) {
             (true, _, _) => &theme.tab,
@@ -350,7 +354,7 @@ impl LayoutPass<'_> {
         let mut look = WidgetLook::resolve(colours, flags);
 
         if presented.alert {
-            look.inner = ALERT_FILL;
+            look.inner = Rgba { alpha: look.inner.alpha, ..alert_fill() };
         }
         if presented.dimmed {
             look.text.alpha *= DISABLED_ALPHA_FACTOR;
@@ -405,10 +409,19 @@ impl LayoutPass<'_> {
         }
 
         match presented.text_quarter_turns {
-            _ if presented.toolbar_item => self.paint_toolbar_label(label, icon, rect, look.text),
+            _ if presented.toolbar_item => {
+                self.paint_toolbar_label(label, icon, rect, (look.text, !flags.hovered && !flags.selected));
+            }
             0 => {
                 let alignment = if presented.text_left { TextAlignment::Left } else { TextAlignment::Center };
-                let painted = LabelWithIcon::embossed(label, icon, rect, alignment, look.text);
+                let typed = icon.filter(|_| presented.typed_icon).and_then(typed_icon_colour);
+                let icon_colour = typed.map_or(look.text, |colour| {
+                    let is_idle = !flags.hovered && !flags.selected;
+                    let alpha = if is_idle { look.text.alpha * IDLE_ICON_ALPHA } else { look.text.alpha };
+
+                    Rgba { alpha, ..colour }
+                });
+                let painted = LabelWithIcon::embossed(label, icon, rect, alignment, look.text).tinted(icon_colour);
 
                 self.paint_label_with_icon(&painted);
             }
@@ -491,7 +504,8 @@ impl LayoutPass<'_> {
         self.paint_label_with_icon(&painted);
     }
 
-    fn paint_toolbar_label(&mut self, label: &str, icon: Option<&str>, rect: PointRect, colour: Rgba) {
+    fn paint_toolbar_label(&mut self, label: &str, icon: Option<&str>, rect: PointRect, drawn: (Rgba, bool)) {
+        let (colour, is_idle) = drawn;
         let side = TOOLBAR_ICON_FACTOR * self.metrics.icon_size;
         let column = (TOOLBAR_COLUMN_FACTOR * side).min(rect.width);
 
@@ -503,7 +517,7 @@ impl LayoutPass<'_> {
                 side,
             );
 
-            self.push_icon(icon_rect, icon, colour);
+            self.push_tool_icon(icon_rect, icon, colour, is_idle);
         }
         if !label.is_empty() {
             let text_rect = PointRect::new(rect.x + column, rect.y, (rect.width - column).max(0.0), rect.height);

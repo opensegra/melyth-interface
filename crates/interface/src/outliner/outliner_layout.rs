@@ -2,6 +2,7 @@ use crate::components::cell_widget::{CellShown, CellWidget, cell_row};
 use crate::glyph_atlas::text_measure::TextMeasure;
 use crate::hit_path::hit_list::{HitList, TextEditing, WidgetKind};
 use crate::layout::default_theme::default_theme;
+use crate::layout::icon_classes::{IDLE_ICON_ALPHA, typed_icon_colour};
 use crate::layout::kept_header::KeptHeader;
 use crate::layout::laid_out_region::LaidOutRegion;
 use crate::layout::region_frame::RegionType;
@@ -19,10 +20,10 @@ use melyth_interface_draw::layout_tree::PropertyControl;
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::outliner::outliner_colours::{
-    ACTIVE_HIGHLIGHT_OUTLINE, ALERT, BOX_FILL, DROP_MARK, FADED_ALPHA, HOVER_HIGHLIGHT, ICON_OBJECT, ICON_OBJECT_DATA,
-    active_highlight, active_icon_back, active_icon_border, active_member_back, active_member_border,
-    active_object_text, background, collection_tag_colour, hierarchy_line, icon_collection, icon_scene, row_alternate,
-    search_match, selected_highlight, selected_object_text, text, text_dimmed, text_highlight, with_alpha,
+    ACTIVE_HIGHLIGHT_OUTLINE, ALERT, BOX_FILL, DROP_MARK, FADED_ALPHA, HOVER_HIGHLIGHT, active_highlight,
+    active_icon_back, active_icon_border, active_member_back, active_member_border, active_object_text, background,
+    collection_tag_colour, hierarchy_line, row_alternate, search_match, selected_highlight, selected_object_text, text,
+    text_dimmed, text_highlight, with_alpha,
 };
 use crate::outliner::outliner_geometry::{
     DISCLOSURE_TOP_POINTS, HIGHLIGHT_PADDING_X_POINTS, ICON_INSET_POINTS, ICON_POINTS, ROW_HEIGHT_POINTS,
@@ -37,7 +38,6 @@ use crate::outliner::outliner_painter::{OutlinerPainter, OutlinerRowPaint};
 use crate::outliner::outliner_row_value::{RowValue, RowValueShown};
 use crate::outliner::outliner_snapshot::{OutlinerRowKind, OutlinerSnapshot, ShownOutlinerRow};
 use melyth_foundation::data_block_store::Store;
-use melyth_foundation::names::name_words::leads_with;
 
 const HIGHLIGHT_RADIUS_POINTS: f32 = ROW_HEIGHT_POINTS / 8.0;
 const ACTIVE_ICON_RADIUS_POINTS: f32 = ROW_HEIGHT_POINTS / 4.0;
@@ -99,46 +99,14 @@ fn visible_row_span(view: &RegionView, total_rows: usize) -> (usize, usize) {
     (first.min(total_rows), last.max(first).min(total_rows))
 }
 
-const OBJECT_ICON_FAMILY: [&str; 2] = ["OUTLINER", "OB"];
-const DATA_ICON_FAMILIES: [&[&str]; 2] = [&["OUTLINER", "DATA"], &["LIGHT"]];
-const OBJECT_ICONS: [&str; 1] = ["OBJECT_DATA"];
-const DATA_ICONS: [&str; 14] = [
-    "MESH_DATA",
-    "CURVE_DATA",
-    "CURVES_DATA",
-    "SURFACE_DATA",
-    "FONT_DATA",
-    "LATTICE_DATA",
-    "META_DATA",
-    "CAMERA_DATA",
-    "POINTCLOUD_DATA",
-    "VOLUME_DATA",
-    "ARMATURE_DATA",
-    "BONE_DATA",
-    "GROUP_BONE",
-    "POSE_HLT",
-];
-const COLLECTION_ICONS: [&str; 1] = ["OUTLINER_COLLECTION"];
-const SCENE_ICONS: [&str; 3] = ["SCENE_DATA", "RENDERLAYERS", "WORLD_DATA"];
-
 fn icon_tint_of(icon: &str) -> Rgba {
     if let Some(tagged) = collection_tag_colour(icon) {
         return tagged;
     }
 
-    let in_family = |family: &[&str]| leads_with(icon, family, '_');
+    let colour = typed_icon_colour(icon).unwrap_or_else(text);
 
-    if in_family(&OBJECT_ICON_FAMILY) || OBJECT_ICONS.contains(&icon) {
-        ICON_OBJECT
-    } else if DATA_ICON_FAMILIES.iter().any(|family| in_family(family)) || DATA_ICONS.contains(&icon) {
-        ICON_OBJECT_DATA
-    } else if COLLECTION_ICONS.contains(&icon) {
-        icon_collection()
-    } else if SCENE_ICONS.contains(&icon) {
-        icon_scene()
-    } else {
-        text()
-    }
+    with_alpha(colour, IDLE_ICON_ALPHA)
 }
 
 fn name_colour_of(row: &ShownOutlinerRow) -> Rgba {
@@ -388,7 +356,7 @@ impl RowPass<'_, '_> {
             }
 
             let rect = PointRect::new(x, top + ICON_INSET_POINTS, ICON_POINTS, ICON_POINTS);
-            let tint = if member.is_data { ICON_OBJECT_DATA } else { ICON_OBJECT };
+            let tint = icon_tint_of(&member.icon);
 
             if member.holds_active {
                 let mark = PointRect::new(

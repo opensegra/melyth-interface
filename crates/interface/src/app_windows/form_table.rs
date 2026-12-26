@@ -49,6 +49,8 @@ const DIMMED_WORD: &str = "dimmed";
 pub const CURVE_POINTS: &str = ".points";
 pub const CURVE_SELECTED: &str = ".selected";
 pub const CURVE_VIEW: &str = ".view";
+pub const CURVE_LINE: &str = ".line";
+pub const CURVE_GROUND: &str = ".ground";
 
 struct FormLine<'table> {
     header: bool,
@@ -514,12 +516,14 @@ fn reals_of(snapshot: &AppWindowSnapshot, key: &str) -> Vec<f64> {
 }
 
 fn curve_of(snapshot: &AppWindowSnapshot, control_id: &str, key: &str) -> PanelRow {
-    let points = reals_of(snapshot, &format!("{key}{CURVE_POINTS}"))
-        .as_chunks::<2>()
-        .0
-        .iter()
-        .map(|pair| [pair[0] as f32, pair[1] as f32])
-        .collect();
+    let points_at = |part: &str| -> Vec<[f32; 2]> {
+        reals_of(snapshot, &format!("{key}{part}"))
+            .as_chunks::<2>()
+            .0
+            .iter()
+            .map(|pair| [pair[0] as f32, pair[1] as f32])
+            .collect()
+    };
     let selected = match snapshot.values.get(&format!("{key}{CURVE_SELECTED}")) {
         Some(ShownValue::Flags(flags)) => flags.clone(),
         _ => Vec::new(),
@@ -533,7 +537,13 @@ fn curve_of(snapshot: &AppWindowSnapshot, control_id: &str, key: &str) -> PanelR
 
     PanelRow::CurveMapping {
         control_id: control_id.to_owned(),
-        curves: vec![CurvePoints { points, selected }],
+        curves: vec![CurvePoints {
+            points: points_at(CURVE_POINTS),
+            selected,
+            line: points_at(CURVE_LINE),
+            ground: points_at(CURVE_GROUND),
+            ..CurvePoints::default()
+        }],
         active_curve: 0,
         view,
         enabled: true,

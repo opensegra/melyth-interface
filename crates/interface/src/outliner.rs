@@ -41,3 +41,4 @@ pub mod outliner_snapshot;
 pub mod outliner_view_request;
 pub mod outliner_view_rows;
 pub mod outliner_view_state;
+pub mod shown_property_standings;

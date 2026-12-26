@@ -60,6 +60,7 @@ pub enum TemplateText {
     DecorateAnimatedIcon,
     DecorateKeyedIcon,
     DecorateDrivenIcon,
+    DecorateOverrideIcon,
     PhysicsWorldCard,
     PhysicsWorldAddLabel,
     PhysicsWorldAddIcon,
@@ -171,7 +172,7 @@ pub fn template_pairs(text: TemplateText) -> impl Iterator<Item = (&'static str,
 mod tests {
     use super::*;
 
-    const EVERY_TEXT: [TemplateText; 142] = [
+    const EVERY_TEXT: [TemplateText; 143] = [
         TemplateText::DecoratorBlankIcon,
         TemplateText::ListActiveRowIcon,
         TemplateText::ListRowIcon,
@@ -224,6 +225,7 @@ mod tests {
         TemplateText::DecorateAnimatedIcon,
         TemplateText::DecorateKeyedIcon,
         TemplateText::DecorateDrivenIcon,
+        TemplateText::DecorateOverrideIcon,
         TemplateText::PhysicsWorldCard,
         TemplateText::PhysicsWorldAddLabel,
         TemplateText::PhysicsWorldAddIcon,

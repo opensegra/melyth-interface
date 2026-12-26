@@ -9,10 +9,10 @@ use crate::outliner::outliner_operator::OutlinerOperator;
 use crate::panels::panel_row::PanelRow;
 use crate::tree::placed_tree::PlacedWidget;
 use crate::tree::section_cuts::{DrawnSection, SectionCuts};
-use melyth_interface_draw::draw_list::{DrawItem, DrawList, IconMark, LineSegment, RoundBox, RoundedCorners, TextRun};
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_draw_list::widget_colours::InterfaceTheme;
+use melyth_interface_draw::draw_list::{DrawItem, DrawList, IconMark, LineSegment, RoundBox, RoundedCorners, TextRun};
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::outliner::outliner_colours::{
     TEXT_SELECTION, TRANSPARENT, field_inner, field_outline, text, text_highlight,
@@ -128,7 +128,7 @@ impl OutlinerPainter<'_> {
     }
 
     pub fn push_icon(&mut self, rect: PointRect, icon: &str, tint: Rgba) {
-        self.draw.push(DrawItem::Icon(IconMark { rect, icon: icon.to_owned(), tint }));
+        self.draw.push(DrawItem::Icon(IconMark { rect, icon: icon.to_owned(), tint, is_idle_tool: false }));
     }
 
     pub fn push_line(&mut self, from: RegionPoint, to: RegionPoint, width_points: f32, colour: Rgba) {

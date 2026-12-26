@@ -36,23 +36,23 @@ node	body	0			row	0
 node	body	1			column	0
 node	body	2			column	0
 node	body	3			column	1
-node	body	4			property	property.text	Theme.user_interface.wcol_curve.text	Text	color		#3248
-node	body	4			property	property.text_sel	Theme.user_interface.wcol_curve.text_sel	Selected	color		#3248
-node	body	4			property	property.item	Theme.user_interface.wcol_curve.item	Item	color		#3248
+node	body	4			property	property.text	Theme.user_interface.wcol_curve.text	Text	color		
+node	body	4			property	property.text_sel	Theme.user_interface.wcol_curve.text_sel	Selected	color		
+node	body	4			property	property.item	Theme.user_interface.wcol_curve.item	Item	color		
 node	body	3			column	1
-node	body	4			property	property.inner	Theme.user_interface.wcol_curve.inner	Inner	color		#3248
-node	body	4			property	property.inner_sel	Theme.user_interface.wcol_curve.inner_sel	Selected	color		#3248
+node	body	4			property	property.inner	Theme.user_interface.wcol_curve.inner	Inner	color		
+node	body	4			property	property.inner_sel	Theme.user_interface.wcol_curve.inner_sel	Selected	color		
 node	body	3			column	1
-node	body	4			property	property.outline	Theme.user_interface.wcol_curve.outline	Outline	color		#3248
-node	body	4			property	property.outline_sel	Theme.user_interface.wcol_curve.outline_sel	Selected	color		#3248
+node	body	4			property	property.outline	Theme.user_interface.wcol_curve.outline	Outline	color		
+node	body	4			property	property.outline_sel	Theme.user_interface.wcol_curve.outline_sel	Selected	color		
 node	body	3			column	1
-node	body	4			property	property.roundness	Theme.user_interface.wcol_curve.roundness	Roundness	number		#3248
+node	body	4			property	property.roundness	Theme.user_interface.wcol_curve.roundness	Roundness	number		
 panel	preferences.themes	USERPREF_PT_theme_interface_shade_wcol_curve	Shaded	USERPREF_PT_theme_interface_wcol_curve	1	0		
-node	header	0			property	property.show_shaded	Theme.user_interface.wcol_curve.show_shaded		toggle		#3248
+node	header	0			property	property.show_shaded	Theme.user_interface.wcol_curve.show_shaded		toggle		
 node	body	0	when		active	Theme.user_interface.wcol_curve.show_shaded
 node	body	1			column	1
-node	body	2			property	property.shadetop	Theme.user_interface.wcol_curve.shadetop	Shade Top	number		#3248
-node	body	2			property	property.shadedown	Theme.user_interface.wcol_curve.shadedown	Down	number		#3248
+node	body	2			property	property.shadetop	Theme.user_interface.wcol_curve.shadetop	Shade Top	number		
+node	body	2			property	property.shadedown	Theme.user_interface.wcol_curve.shadedown	Down	number		
 panel	preferences.themes	USERPREF_PT_theme_interface_wcol_list_item	List Item	USERPREF_PT_theme_user_interface	1	0		
 node	body	0			row	0
 node	body	1			column	0
@@ -190,23 +190,23 @@ node	body	0			row	0
 node	body	1			column	0
 node	body	2			column	0
 node	body	3			column	1
-node	body	4			property	property.text	Theme.user_interface.wcol_pie_menu.text	Text	color		#3248
-node	body	4			property	property.text_sel	Theme.user_interface.wcol_pie_menu.text_sel	Selected	color		#3248
-node	body	4			property	property.item	Theme.user_interface.wcol_pie_menu.item	Item	color		#3248
+node	body	4			property	property.text	Theme.user_interface.wcol_pie_menu.text	Text	color		
+node	body	4			property	property.text_sel	Theme.user_interface.wcol_pie_menu.text_sel	Selected	color		
+node	body	4			property	property.item	Theme.user_interface.wcol_pie_menu.item	Item	color		
 node	body	3			column	1
-node	body	4			property	property.inner	Theme.user_interface.wcol_pie_menu.inner	Inner	color		#3248
-node	body	4			property	property.inner_sel	Theme.user_interface.wcol_pie_menu.inner_sel	Selected	color		#3248
+node	body	4			property	property.inner	Theme.user_interface.wcol_pie_menu.inner	Inner	color		
+node	body	4			property	property.inner_sel	Theme.user_interface.wcol_pie_menu.inner_sel	Selected	color		
 node	body	3			column	1
-node	body	4			property	property.outline	Theme.user_interface.wcol_pie_menu.outline	Outline	color		#3248
-node	body	4			property	property.outline_sel	Theme.user_interface.wcol_pie_menu.outline_sel	Selected	color		#3248
+node	body	4			property	property.outline	Theme.user_interface.wcol_pie_menu.outline	Outline	color		
+node	body	4			property	property.outline_sel	Theme.user_interface.wcol_pie_menu.outline_sel	Selected	color		
 node	body	3			column	1
-node	body	4			property	property.roundness	Theme.user_interface.wcol_pie_menu.roundness	Roundness	number		#3248
+node	body	4			property	property.roundness	Theme.user_interface.wcol_pie_menu.roundness	Roundness	number		
 panel	preferences.themes	USERPREF_PT_theme_interface_shade_wcol_pie_menu	Shaded	USERPREF_PT_theme_interface_wcol_pie_menu	1	0		
-node	header	0			property	property.show_shaded	Theme.user_interface.wcol_pie_menu.show_shaded		toggle		#3248
+node	header	0			property	property.show_shaded	Theme.user_interface.wcol_pie_menu.show_shaded		toggle		
 node	body	0	when		active	Theme.user_interface.wcol_pie_menu.show_shaded
 node	body	1			column	1
-node	body	2			property	property.shadetop	Theme.user_interface.wcol_pie_menu.shadetop	Shade Top	number		#3248
-node	body	2			property	property.shadedown	Theme.user_interface.wcol_pie_menu.shadedown	Down	number		#3248
+node	body	2			property	property.shadetop	Theme.user_interface.wcol_pie_menu.shadetop	Shade Top	number		
+node	body	2			property	property.shadedown	Theme.user_interface.wcol_pie_menu.shadedown	Down	number		
 panel	preferences.themes	USERPREF_PT_theme_interface_wcol_progress	Progress Bar	USERPREF_PT_theme_user_interface	1	0		
 node	body	0			row	0
 node	body	1			column	0
@@ -479,12 +479,12 @@ node	body	3			column	1
 node	body	4			property	property.panel_header	Theme.user_interface.panel_header	Header	color		
 node	body	4			property	property.panel_back	Theme.user_interface.panel_back	Background	color		
 node	body	4			property	property.panel_sub_back	Theme.user_interface.panel_sub_back	Sub-Panel	color		
-node	body	4			property	property.panel_active	Theme.user_interface.panel_active	Active	color		#3248
+node	body	4			property	property.panel_active	Theme.user_interface.panel_active	Active	color		
 node	body	3			column	1
 node	body	4			property	property.panel_title	Theme.user_interface.panel_title	Title	color		
 node	body	4			property	property.panel_text	Theme.user_interface.panel_text	Text	color		#3248
 node	body	4			property	property.panel_outline	Theme.user_interface.panel_outline	Outline	color		
-node	body	4			property	property.panel_roundness	Theme.user_interface.panel_roundness	Roundness	number		#3248
+node	body	4			property	property.panel_roundness	Theme.user_interface.panel_roundness	Roundness	number		
 panel	preferences.themes	USERPREF_PT_theme_interface_state	State	USERPREF_PT_theme_user_interface	1	0		
 node	body	0			row	0
 node	body	1			column	0
@@ -493,37 +493,37 @@ node	body	3			column	1
 node	body	4			property	property.error	Theme.user_interface.wcol_state.error	Error	color		
 node	body	4			property	property.warning	Theme.user_interface.wcol_state.warning	Warning	color		
 node	body	4			property	property.info	Theme.user_interface.wcol_state.info	Info	color		
-node	body	4			property	property.success	Theme.user_interface.wcol_state.success	Success	color		#3248
+node	body	4			property	property.success	Theme.user_interface.wcol_state.success	Success	color		
 node	body	3			column	1
-node	body	4			property	property.inner_anim	Theme.user_interface.wcol_state.inner_anim	Animated	color		#3248
-node	body	4			property	property.inner_anim_sel	Theme.user_interface.wcol_state.inner_anim_sel	Selected	color		#3248
+node	body	4			property	property.inner_anim	Theme.user_interface.wcol_state.inner_anim	Animated	color		
+node	body	4			property	property.inner_anim_sel	Theme.user_interface.wcol_state.inner_anim_sel	Selected	color		
 node	body	3			column	1
-node	body	4			property	property.inner_driven	Theme.user_interface.wcol_state.inner_driven	Driven	color		#3248
-node	body	4			property	property.inner_driven_sel	Theme.user_interface.wcol_state.inner_driven_sel	Selected	color		#3248
+node	body	4			property	property.inner_driven	Theme.user_interface.wcol_state.inner_driven	Driven	color		
+node	body	4			property	property.inner_driven_sel	Theme.user_interface.wcol_state.inner_driven_sel	Selected	color		
 node	body	3			column	1
-node	body	4			property	property.inner_key	Theme.user_interface.wcol_state.inner_key	Keyframe	color		#3248
-node	body	4			property	property.inner_key_sel	Theme.user_interface.wcol_state.inner_key_sel	Selected	color		#3248
+node	body	4			property	property.inner_key	Theme.user_interface.wcol_state.inner_key	Keyframe	color		
+node	body	4			property	property.inner_key_sel	Theme.user_interface.wcol_state.inner_key_sel	Selected	color		
 node	body	3			column	1
-node	body	4			property	property.inner_overridden	Theme.user_interface.wcol_state.inner_overridden	Overridden	color		#3248
-node	body	4			property	property.inner_overridden_sel	Theme.user_interface.wcol_state.inner_overridden_sel	Selected	color		#3248
+node	body	4			property	property.inner_overridden	Theme.user_interface.wcol_state.inner_overridden	Overridden	color		
+node	body	4			property	property.inner_overridden_sel	Theme.user_interface.wcol_state.inner_overridden_sel	Selected	color		
 node	body	3			column	1
-node	body	4			property	property.inner_changed	Theme.user_interface.wcol_state.inner_changed	Changed	color		#3248
-node	body	4			property	property.inner_changed_sel	Theme.user_interface.wcol_state.inner_changed_sel	Selected	color		#3248
+node	body	4			property	property.inner_changed	Theme.user_interface.wcol_state.inner_changed	Changed	color		
+node	body	4			property	property.inner_changed_sel	Theme.user_interface.wcol_state.inner_changed_sel	Selected	color		
 node	body	3			column	1
-node	body	4			property	property.blend	Theme.user_interface.wcol_state.blend	Blend	number		#3248
+node	body	4			property	property.blend	Theme.user_interface.wcol_state.blend	Blend	number		
 panel	preferences.themes	USERPREF_PT_theme_interface_styles	Editor & Widgets	USERPREF_PT_theme_user_interface	1	0		
 node	body	0			row	0
 node	body	1			column	0
 node	body	2			column	0
 node	body	3			column	1
-node	body	4			property	property.editor_border	Theme.user_interface.editor_border	Editor Border	color		#3248
-node	body	4			property	property.editor_outline	Theme.user_interface.editor_outline	Editor Outline	color		#3248
-node	body	4			property	property.editor_outline_active	Theme.user_interface.editor_outline_active	Active Editor Outline	color		#3248
+node	body	4			property	property.editor_border	Theme.user_interface.editor_border	Editor Border	color		
+node	body	4			property	property.editor_outline	Theme.user_interface.editor_outline	Editor Outline	color		
+node	body	4			property	property.editor_outline_active	Theme.user_interface.editor_outline_active	Active Editor Outline	color		
 node	body	3			column	1
-node	body	4			property	property.menu_shadow_fac	Theme.user_interface.menu_shadow_fac	Panel/Menu Shadow	number		#3248
-node	body	4			property	property.menu_shadow_width	Theme.user_interface.menu_shadow_width	Shadow Width	number		#3248
+node	body	4			property	property.menu_shadow_fac	Theme.user_interface.menu_shadow_fac	Panel/Menu Shadow	number		
+node	body	4			property	property.menu_shadow_width	Theme.user_interface.menu_shadow_width	Shadow Width	number		
 node	body	3			column	1
-node	body	4			property	property.widget_emboss	Theme.user_interface.widget_emboss	Widget Emboss	color		#3248
+node	body	4			property	property.widget_emboss	Theme.user_interface.widget_emboss	Widget Emboss	color		
 node	body	3			column	1
 node	body	4			property	property.widget_text_cursor	Theme.user_interface.widget_text_cursor	Text Cursor	color		
 panel	preferences.themes	USERPREF_PT_theme_interface_transparent_checker	Transparent Checkerboard	USERPREF_PT_theme_interface_styles	1	0		
@@ -557,18 +557,18 @@ node	body	0			row	0
 node	body	1			column	0
 node	body	2			column	0
 node	body	3			column	1
-node	body	4			property	property.icon_scene	Theme.user_interface.icon_scene	Scene	color		#3248
-node	body	4			property	property.icon_collection	Theme.user_interface.icon_collection	Collection	color		#3248
-node	body	4			property	property.icon_object	Theme.user_interface.icon_object	Object	color		#3248
-node	body	4			property	property.icon_object_data	Theme.user_interface.icon_object_data	Object Data	color		#3248
-node	body	4			property	property.icon_modifier	Theme.user_interface.icon_modifier	Modifier	color		#3248
-node	body	4			property	property.icon_shading	Theme.user_interface.icon_shading	Shading	color		#3248
-node	body	4			property	property.icon_folder	Theme.user_interface.icon_folder	File Folders	color		#3248
-node	body	4			property	property.icon_autokey	Theme.user_interface.icon_autokey	Auto Keying Indicator	color		#3248
+node	body	4			property	property.icon_scene	Theme.user_interface.icon_scene	Scene	color		
+node	body	4			property	property.icon_collection	Theme.user_interface.icon_collection	Collection	color		
+node	body	4			property	property.icon_object	Theme.user_interface.icon_object	Object	color		
+node	body	4			property	property.icon_object_data	Theme.user_interface.icon_object_data	Object Data	color		
+node	body	4			property	property.icon_modifier	Theme.user_interface.icon_modifier	Modifier	color		
+node	body	4			property	property.icon_shading	Theme.user_interface.icon_shading	Shading	color		
+node	body	4			property	property.icon_folder	Theme.user_interface.icon_folder	File Folders	color		
+node	body	4			property	property.icon_autokey	Theme.user_interface.icon_autokey	Auto Keying Indicator	color		
 node	body	3			column	1
-node	body	4			property	property.icon_border_intensity	Theme.user_interface.icon_border_intensity	Icon Border	number		#3248
-node	body	4			property	property.icon_alpha	Theme.user_interface.icon_alpha	Icon Alpha	number		#3248
-node	body	4			property	property.icon_saturation	Theme.user_interface.icon_saturation	Toolbar Saturation	number		#3248
+node	body	4			property	property.icon_border_intensity	Theme.user_interface.icon_border_intensity	Icon Border	number		
+node	body	4			property	property.icon_alpha	Theme.user_interface.icon_alpha	Icon Alpha	number		
+node	body	4			property	property.icon_saturation	Theme.user_interface.icon_saturation	Toolbar Saturation	number		
 panel	preferences.themes	USERPREF_PT_theme_text_style	Text Style	USERPREF_PT_theme_user_interface	1	0		
 node	body	0			label	Panel Title
 node	body	0			column	1

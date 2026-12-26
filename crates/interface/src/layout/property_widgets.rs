@@ -1,6 +1,7 @@
 use crate::fields::panel_field::PanelField;
 use crate::hit_path::hit_list::{HitAction, WidgetId, WidgetKind};
 use crate::hit_path::menu_choice::parse_operation_choices;
+use crate::hit_path::property_standing::PropertyStanding;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_foundation::interface_draw_list::widget_colours::WidgetColours;
@@ -10,6 +11,7 @@ use melyth_interface_draw::point_rect::PointRect;
 
 use crate::components::column_heading::takes_split_heading;
 use crate::layout::aligned_neighbours::AlignedNeighbours;
+use crate::layout::label_with_icon::{LabelWithIcon, WidgetEmboss};
 use crate::layout::layout_colours::{DRAG_SHADOW_ALPHA, TRANSPARENT, emboss_under};
 use crate::layout::layout_pass::{BoxPaint, HitSpec, LayoutPass};
 use crate::layout::node_size_estimate::{RowSlicer, grid_row_count};
@@ -35,50 +37,6 @@ const ICON_PADDING_FACTOR: f32 = 2.0;
 const ICON_ONLY_POPOVER_SLACK_POINTS: f32 = 2.0;
 const SELECTION_RIGHT_SLACK_POINTS: f32 = 2.0;
 pub const DISABLED_COLOUR_ALPHA_FACTOR: f32 = 0.5;
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum WidgetEmboss {
-    On,
-    Off,
-}
-
-pub struct LabelWithIcon<'paint> {
-    pub label: &'paint str,
-    pub icon: Option<&'paint str>,
-    pub rect: PointRect,
-    pub alignment: TextAlignment,
-    pub text_colour: Rgba,
-    pub icon_tint: Rgba,
-    pub emboss: WidgetEmboss,
-}
-
-impl<'paint> LabelWithIcon<'paint> {
-    pub fn embossed(
-        label: &'paint str,
-        icon: Option<&'paint str>,
-        rect: PointRect,
-        alignment: TextAlignment,
-        colour: Rgba,
-    ) -> Self {
-        Self { label, icon, rect, alignment, text_colour: colour, icon_tint: colour, emboss: WidgetEmboss::On }
-    }
-
-    pub fn embossless(
-        label: &'paint str,
-        icon: Option<&'paint str>,
-        rect: PointRect,
-        alignment: TextAlignment,
-        colour: Rgba,
-    ) -> Self {
-        Self { label, icon, rect, alignment, text_colour: colour, icon_tint: colour, emboss: WidgetEmboss::Off }
-    }
-
-    pub fn tinted(mut self, icon_tint: Rgba) -> Self {
-        self.icon_tint = icon_tint;
-
-        self
-    }
-}
 
 struct IdPointerLook<'node> {
     placeholder: &'node str,
@@ -276,6 +234,7 @@ impl LayoutPass<'_> {
             hovered: enabled && self.is_hovered(widget),
             selected: selected_by_value || (enabled && self.is_pressed(widget)),
             disabled: !enabled || self.inactive,
+            standing: self.states.standings.get(&widget).copied(),
         }
     }
 
@@ -380,7 +339,9 @@ impl LayoutPass<'_> {
         }
 
         match (cell.slider_factor, flags.hovered) {
-            (Some(factor), _) => self.paint_slider_body(rect, factor, &look, colours, cell.neighbours),
+            (Some(factor), _) => {
+                self.paint_slider_body(rect, (factor, flags.standing), &look, colours, cell.neighbours);
+            }
             (None, true) => self.paint_number_zones(rect, &look, colours, cell.neighbours),
             (None, false) => self.paint_widget_box(rect, &look, colours, cell.neighbours),
         }
@@ -484,7 +445,7 @@ impl LayoutPass<'_> {
     fn paint_slider_body(
         &mut self,
         rect: PointRect,
-        factor: f32,
+        (factor, standing): (f32, Option<PropertyStanding>),
         look: &WidgetLook,
         colours: &WidgetColours,
         neighbours: AlignedNeighbours,
@@ -513,7 +474,7 @@ impl LayoutPass<'_> {
             } else {
                 (least_width, left_corners, filled_width / least_width)
             };
-            let (fill_top, fill_bottom) = look.mark_fills();
+            let (fill_top, fill_bottom) = look.slider_fills(standing);
             let shown = |colour: Rgba| Rgba { alpha: colour.alpha * shown_share, ..colour };
 
             self.push_round_box(BoxPaint {
@@ -731,7 +692,8 @@ impl LayoutPass<'_> {
             let Ok(element) = u8::try_from(first_element + index) else { break };
 
             let widget = widget_id_of_element(property.path, element);
-            let usable = property.enabled && option.arrives.is_none();
+            let is_unmatched = self.states.searched.unmatched_choices.contains(&widget);
+            let usable = property.enabled && option.arrives.is_none() && !is_unmatched;
             let flags = self.widget_flags(widget, usable, chosen == Some(index));
             let look = WidgetLook::resolve(&theme.radio, flags);
 

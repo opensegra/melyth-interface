@@ -129,10 +129,16 @@ impl<'frame> LayoutPass<'frame> {
         self.draw.push(DrawItem::ClipPop);
     }
 
+    pub fn push_tool_icon(&mut self, content_rect: PointRect, icon: &str, tint: Rgba, is_idle_tool: bool) {
+        let rect = self.region_rect(content_rect);
+
+        self.draw.push(DrawItem::Icon(IconMark { rect, icon: icon.to_owned(), tint, is_idle_tool }));
+    }
+
     pub fn push_icon(&mut self, content_rect: PointRect, icon: &str, tint: Rgba) {
         let rect = self.region_rect(content_rect);
 
-        self.draw.push(DrawItem::Icon(IconMark { rect, icon: icon.to_owned(), tint }));
+        self.draw.push(DrawItem::Icon(IconMark { rect, icon: icon.to_owned(), tint, is_idle_tool: false }));
     }
 
     pub fn push_vertical_line(&mut self, x: f32, top: f32, bottom: f32, width_points: f32, colour: Rgba) {

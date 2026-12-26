@@ -373,13 +373,13 @@ node	body	0			row	0
 node	body	1			column	0
 node	body	2			column	0
 node	body	3			column	1
-node	body	4			property	property.match	Theme.preferences.match	Search Match	color		#3248
+node	body	4			property	property.match	Theme.preferences.match	Search Match	color		
 panel	preferences.themes	USERPREF_PT_theme_preferences_space	Theme Space	USERPREF_PT_theme_preferences	1	0		
 node	body	0			row	0
 node	body	1			column	0
 node	body	2			column	0
 node	body	3			column	1
-node	body	4			property	property.back	Theme.preferences.space.back	Window Background	color		#3248
+node	body	4			property	property.back	Theme.preferences.space.back	Window Background	color		
 node	body	4			property	property.title	Theme.preferences.space.title	Title	color		
 node	body	4			property	property.text	Theme.preferences.space.text	Text	color		
 node	body	4			property	property.text_hi	Theme.preferences.space.text_hi	Text Highlight	color		
@@ -392,7 +392,7 @@ node	body	0			row	0
 node	body	1			column	0
 node	body	2			column	0
 node	body	3			column	1
-node	body	4			property	property.match	Theme.properties.match	Search Match	color		#3248
+node	body	4			property	property.match	Theme.properties.match	Search Match	color		
 panel	preferences.themes	USERPREF_PT_theme_properties_space	Theme Space	USERPREF_PT_theme_properties	1	0		
 node	body	0			row	0
 node	body	1			column	0

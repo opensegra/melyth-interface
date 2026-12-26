@@ -1,3 +1,4 @@
+use crate::components::tab_button::{TabButton, tab_button_row};
 use crate::glyph_atlas::text_measure::TextMeasure;
 use crate::hit_path::hit_list::WidgetStates;
 use crate::hit_path::pressed_operation::PressedOperation;
@@ -7,12 +8,11 @@ use crate::layout::layout_leaf::LeafNeighbours;
 use crate::layout::shown_row_values::{RowPaint, ShownRowValues};
 use crate::layout::widget_identity::widget_id_of;
 use crate::operations::properties_tab_id::tab_control_id;
-use crate::components::tab_button::{TabButton, tab_button_row};
 use crate::panels::panel_row::PanelRow;
 use crate::panels::row_look::RowLook;
+use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface_draw::draw_list::{DrawItem, LineSegment, RoundBox, RoundedCorners};
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
-use melyth_foundation::interface_draw_list::rgba::Rgba;
 
 use crate::layout::header_side::HeaderSide;
 use crate::region::properties_header::HEADER_HEIGHT_POINTS;
@@ -201,7 +201,7 @@ pub fn lay_out_rail(
 }
 
 fn rail_tab_row(tab: &NavigationTab, shown: &RailShown<'_>) -> PanelRow {
-    let look = RowLook::PLAIN.tab().flat().pressed(tab.id == shown.shown_tab);
+    let look = RowLook::PLAIN.tab().typed_icon().flat().pressed(tab.id == shown.shown_tab);
 
     tab_button_row(&TabButton {
         operation: PressedOperation::PropertiesTab { tab: tab.tab },

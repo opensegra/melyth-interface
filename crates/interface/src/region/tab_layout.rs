@@ -1,14 +1,17 @@
 use std::collections::HashMap;
 
+use crate::hit_path::pressed_operation::PressedOperation;
+use crate::hit_path::property_standing::PropertyStanding;
 use crate::panels::content_panels::panels_with_content;
 use crate::panels::data_block_template::with_static_templates;
 use crate::panels::panel_definition::PanelDefinition;
 use crate::panels::panel_state_context::PanelStateContext;
-use crate::panels::properties_content::PropertiesContent;
+use crate::panels::properties_content::{KeyframeDecorator, PropertiesContent};
 use crate::panels::row_availability::arriving_tooltip;
 use crate::panels::shown_condition::{condition_paths, is_condition_met};
 use crate::panels::shown_panels::shown_panel_ids_of;
 use crate::panels::template_texts::{TemplateText, template_text};
+use crate::panels::transform_lock_rows::keyframe_decorator;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface_draw::layout_tree::PropertyControl;
 
@@ -93,7 +96,7 @@ pub fn region_layout_of(
     values: &HashMap<String, ShownValue>,
     states: &PanelStateContext,
 ) -> RegionLayout {
-    build_region_layout(panels, opened, &LiveValues { live, values, states, keeps_closed_rows: true })
+    build_region_layout(panels, opened, &LiveValues { live, values, states, standings: None, keeps_closed_rows: true })
 }
 
 pub fn visible_region_layout_of(
@@ -101,9 +104,13 @@ pub fn visible_region_layout_of(
     opened: &HashMap<String, bool>,
     live: &HashMap<String, LiveProperty>,
     values: &HashMap<String, ShownValue>,
-    states: &PanelStateContext,
+    (states, standings): (&PanelStateContext, &HashMap<String, PropertyStanding>),
 ) -> RegionLayout {
-    build_region_layout(panels, opened, &LiveValues { live, values, states, keeps_closed_rows: false })
+    build_region_layout(
+        panels,
+        opened,
+        &LiveValues { live, values, states, standings: Some(standings), keeps_closed_rows: false },
+    )
 }
 
 fn build_region_layout(
@@ -126,6 +133,7 @@ struct LiveValues<'live> {
     live: &'live HashMap<String, LiveProperty>,
     values: &'live HashMap<String, ShownValue>,
     states: &'live PanelStateContext,
+    standings: Option<&'live HashMap<String, PropertyStanding>>,
     keeps_closed_rows: bool,
 }
 
@@ -204,6 +212,20 @@ fn live_control_in_table_shape(live: PropertyControl, table: &PropertyControl) -
     }
 }
 
+fn decorator_shown_now(children: &[PanelRow], live_values: &LiveValues) -> Option<PanelRow> {
+    let [PanelRow::Operator { operation: PressedOperation::Keyframe { path, .. }, .. }] = children else { return None };
+    let standing = live_values.standings?.get(path).copied()?;
+    let settable = live_values.live.get(path).is_none_or(|property| property.settable);
+    let state = match standing {
+        PropertyStanding::Changed | PropertyStanding::Animated => KeyframeDecorator::Animated,
+        PropertyStanding::Keyed => KeyframeDecorator::Keyed,
+        PropertyStanding::Driven => KeyframeDecorator::Driven,
+        PropertyStanding::Overridden => KeyframeDecorator::Overridden,
+    };
+
+    Some(keyframe_decorator(path, state, settable))
+}
+
 fn place_live_node(node: &PanelRow, live_values: &LiveValues, placed: &mut Vec<PanelRow>) {
     let live_node = match node {
         PanelRow::Shown { condition, children } => {
@@ -248,9 +270,9 @@ fn place_live_node(node: &PanelRow, live_values: &LiveValues, placed: &mut Vec<P
             PanelRow::Split { factor: *factor, children: with_live_controls(children, live_values) }
         }
         PanelRow::Boxed { children } => PanelRow::Boxed { children: with_live_controls(children, live_values) },
-        PanelRow::Tooltip { text, children } => {
+        PanelRow::Tooltip { text, children } => decorator_shown_now(children, live_values).unwrap_or_else(|| {
             PanelRow::Tooltip { text: text.clone(), children: with_live_controls(children, live_values) }
-        }
+        }),
         PanelRow::Inactive { children } => PanelRow::Inactive { children: with_live_controls(children, live_values) },
         PanelRow::Pulldown { children } => PanelRow::Pulldown { children: with_live_controls(children, live_values) },
         PanelRow::Indented { levels, children } => {
@@ -348,8 +370,10 @@ mod tests {
         let live = HashMap::new();
         let states = PanelStateContext::default();
 
-        let cycles_values = LiveValues { live: &live, values: &cycles, states: &states, keeps_closed_rows: false };
-        let eevee_values = LiveValues { live: &live, values: &eevee, states: &states, keeps_closed_rows: false };
+        let cycles_values =
+            LiveValues { live: &live, values: &cycles, states: &states, standings: None, keeps_closed_rows: false };
+        let eevee_values =
+            LiveValues { live: &live, values: &eevee, states: &states, standings: None, keeps_closed_rows: false };
 
         assert_eq!(with_live_controls(&nodes, &cycles_values), vec![flag("device")]);
         assert!(with_live_controls(&nodes, &eevee_values).is_empty());
