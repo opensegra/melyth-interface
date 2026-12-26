@@ -44,10 +44,13 @@ pub enum MediaAreaFlag {
     CacheMarks,
     ComposedCache,
     SourceCache,
+    SequencerTimecode,
+    ClipTimecode,
+    LockedTime,
 }
 
 impl MediaAreaFlag {
-    pub const EVERY: [MediaAreaFlag; 26] = [
+    pub const EVERY: [MediaAreaFlag; 29] = [
         MediaAreaFlag::MarkerPattern,
         MediaAreaFlag::MarkerSearch,
         MediaAreaFlag::TrackPath,
@@ -74,6 +77,9 @@ impl MediaAreaFlag {
         MediaAreaFlag::CacheMarks,
         MediaAreaFlag::ComposedCache,
         MediaAreaFlag::SourceCache,
+        MediaAreaFlag::SequencerTimecode,
+        MediaAreaFlag::ClipTimecode,
+        MediaAreaFlag::LockedTime,
     ];
 
     pub const fn path(self) -> &'static str {
@@ -104,6 +110,9 @@ impl MediaAreaFlag {
             MediaAreaFlag::CacheMarks => "SequencerCacheOverlay.show_cache",
             MediaAreaFlag::ComposedCache => "SequencerCacheOverlay.show_cache_final_out",
             MediaAreaFlag::SourceCache => "SequencerCacheOverlay.show_cache_raw",
+            MediaAreaFlag::SequencerTimecode => "SpaceSequenceEditor.show_seconds",
+            MediaAreaFlag::ClipTimecode => "SpaceClipEditor.show_seconds",
+            MediaAreaFlag::LockedTime => "Space.show_locked_time",
         }
     }
 
@@ -120,6 +129,8 @@ impl MediaAreaFlag {
                 | MediaAreaFlag::DistortionGrid
                 | MediaAreaFlag::SolvedMarkers
                 | MediaAreaFlag::SourceCache
+                | MediaAreaFlag::ClipTimecode
+                | MediaAreaFlag::LockedTime
         )
     }
 

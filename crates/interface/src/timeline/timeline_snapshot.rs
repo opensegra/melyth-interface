@@ -1,4 +1,5 @@
 use crate::animation_editors::animation_snapshot::FrameRange;
+use crate::region::frame_clock::FrameClock;
 use melyth_interface_draw::cache_strips::cache_strip::{CacheDisplaySettings, CacheStrip};
 
 pub const FIRST_DEFAULT_FRAME: i32 = 1;
@@ -13,6 +14,8 @@ pub struct MarkedKey {
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct TimelineSnapshot {
+    pub clock: FrameClock,
+    pub locks_time: bool,
     pub current_frame: f32,
     pub frame_start: i32,
     pub frame_end: i32,
@@ -33,6 +36,8 @@ pub struct TimelineSnapshot {
 impl Default for TimelineSnapshot {
     fn default() -> Self {
         Self {
+            clock: FrameClock::default(),
+            locks_time: false,
             current_frame: FIRST_DEFAULT_FRAME as f32,
             frame_start: FIRST_DEFAULT_FRAME,
             frame_end: LAST_DEFAULT_FRAME,

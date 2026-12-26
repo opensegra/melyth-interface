@@ -4,24 +4,20 @@ use crate::layout::header_strip::arrives_tooltip;
 use crate::layout::widget_identity::widget_id_of;
 use crate::media_editors::media_widget_press::MediaWidgetPress;
 use crate::panels::row_look::RowLook;
-use crate::timeline::frame_view::FrameView;
+use crate::timeline::frame_view::{FrameView, visible_multiples};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface_draw::draw_list::{RoundBox, RoundedCorners};
-use melyth_interface_draw::frame_ruler::frame_steps::{major_step_frames, minor_step_frames};
-use melyth_interface_draw::frame_ruler::playhead_measures::{
-    PLAYHEAD_BOX_MARGIN_POINTS, PLAYHEAD_BOX_RADIUS_POINTS, PLAYHEAD_STALK_POINTS, PLAYHEAD_TEXT_DROP_FACTOR,
-    playhead_box_height_points, playhead_box_width_points, playhead_stalk_shadow_width_points,
-};
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
+use melyth_interface_draw::frame_ruler::frame_steps::minor_step_frames;
+use melyth_interface_draw::point_rect::PointRect;
 
 use crate::layout::layout_leaf::LeafNeighbours;
 use crate::media_editors::cache_marks::{CacheMarks, FrameSpan};
 use crate::media_editors::media_area_settings::TimelineOverlays;
 use crate::media_editors::media_colours::{
-    COMPOSED_CACHE, COMPOSED_CACHE_BACK, DISABLED_ALPHA, MINOR_GRID, MUTED_TEXT_ALPHA, OUTSIDE_RANGE, PLAYHEAD_SHADOW,
-    PLAYHEAD_TEXT, SOURCE_CACHE, SOURCE_CACHE_BACK, STRIP_TEXT, STRIP_TEXT_IDLE, STRIP_TEXT_MUTED, active_strip,
-    channel_back, channel_text, faded, lifted, major_grid, outside_preview_colour, playhead_colour, region_edge,
-    row_alternate, scrub_back, scrub_text, selected_strip, sequencer_back, strip_colour_of,
+    COMPOSED_CACHE, COMPOSED_CACHE_BACK, DISABLED_ALPHA, MINOR_GRID, MUTED_TEXT_ALPHA, OUTSIDE_RANGE, SOURCE_CACHE,
+    SOURCE_CACHE_BACK, STRIP_TEXT, STRIP_TEXT_IDLE, STRIP_TEXT_MUTED, active_strip, channel_back, channel_text, faded,
+    lifted, major_grid, outside_preview_colour, region_edge, row_alternate, selected_strip, sequencer_back,
+    strip_colour_of,
 };
 use crate::media_editors::media_editor_operators::{
     CHANNEL_LOCKED_ICON, CHANNEL_MUTED_ICON, CHANNEL_UNLOCKED_ICON, CHANNEL_UNMUTED_ICON, STRIP_LOCKED_ICON,
@@ -33,10 +29,10 @@ use crate::media_editors::media_geometry::{
     CHANNEL_HEIGHT_POINTS, LARGEST_CHANNEL, MediaGeometry, SCRUB_HEIGHT_POINTS,
 };
 use crate::media_editors::media_painter::MediaPainter;
+use crate::media_editors::time_strip::{SMALLEST_GRID_GAP_POINTS, TimeStrip, paint_playhead, paint_ruler};
+use crate::region::frame_clock::FrameClock;
 use crate::window_bars::bar_cells::BarCell;
 
-const SMALLEST_GRID_GAP_POINTS: f32 = 45.0;
-const RULER_BASELINE_BELOW_CENTRE_POINTS: f32 = 4.0;
 const MINOR_GAP_DIVISOR: f32 = 5.0;
 const CHANNEL_TEXT_INSET_POINTS: f32 = 8.0;
 const CHANNEL_WIDGET_POINTS: f32 = 20.0;
@@ -95,12 +91,6 @@ pub fn is_muted(strip: &SequencerStrip, channels: &[SequencerChannel]) -> bool {
 
 pub fn is_locked(strip: &SequencerStrip, channels: &[SequencerChannel]) -> bool {
     strip.locked || channel_in(channels, strip.channel).is_some_and(|channel| channel.locked)
-}
-
-fn visible_multiples(view: &FrameView, step: i64) -> std::ops::RangeInclusive<i64> {
-    let step_frames = step.max(1) as f32;
-
-    (view.range.first / step_frames).ceil() as i64..=(view.range.last / step_frames).floor() as i64
 }
 
 fn shown_channel(strip: &SequencerStrip, view: &SequencerView<'_>) -> u32 {
@@ -260,14 +250,24 @@ fn paint_rows_and_range(painter: &mut MediaPainter<'_>, geometry: &MediaGeometry
     painter.push_flat_box(PointRect::new(rows.x + end_x, rows.y, rows.width - end_x, rows.height), shade);
 }
 
+fn time_strip_of(geometry: &MediaGeometry, view: &SequencerView<'_>) -> TimeStrip {
+    let clock = FrameClock { frames_per_second: view.timing.frames_per_second, ..view.timing.clock };
+
+    TimeStrip {
+        strip: geometry.scrub_strip,
+        body: geometry.rows,
+        frames: view.frames,
+        clock,
+        current_frame: view.timing.current_frame,
+    }
+}
+
 fn paint_grid_and_ruler(painter: &mut MediaPainter<'_>, geometry: &MediaGeometry, view: &SequencerView<'_>) {
     let frames = &view.frames;
     let rows = geometry.rows;
-    let strip = geometry.scrub_strip;
-    let label_width = painter.ruler_label_width(frames.range.first, frames.range.last);
-    let base = view.timing.frames_per_second.round().max(1.0) as i64;
+    let strip = time_strip_of(geometry, view);
     let points_per_frame = frames.points_per_frame();
-    let major = major_step_frames(base, points_per_frame, SMALLEST_GRID_GAP_POINTS.max(label_width));
+    let major = strip.major_step(painter);
     let minor = minor_step_frames(major)
         .filter(|minor| points_per_frame * (*minor as f32) > SMALLEST_GRID_GAP_POINTS / MINOR_GAP_DIVISOR);
 
@@ -286,21 +286,7 @@ fn paint_grid_and_ruler(painter: &mut MediaPainter<'_>, geometry: &MediaGeometry
         }
     }
 
-    if strip.height <= 0.0 {
-        return;
-    }
-
-    let baseline = strip.y + 0.5 * strip.height + RULER_BASELINE_BELOW_CENTRE_POINTS;
-
-    painter.push_flat_box(strip, scrub_back());
-
-    for multiple in visible_multiples(frames, major) {
-        let label = (multiple * major).to_string();
-        let width = painter.measure(&label);
-        let x = strip.x + frames.x_of_frame((multiple * major) as f32) - (0.5 * width).trunc();
-
-        painter.push_text_at(label, RegionPoint { x, y: baseline }, scrub_text());
-    }
+    paint_ruler(painter, &strip, major);
 }
 
 fn strip_outline_of(strip: &SequencerStrip, selected: bool, moving: bool) -> Rgba {
@@ -460,47 +446,6 @@ fn paint_cache_marks(painter: &mut MediaPainter<'_>, geometry: &MediaGeometry, v
     }
 }
 
-fn paint_playhead(painter: &mut MediaPainter<'_>, geometry: &MediaGeometry, view: &SequencerView<'_>) {
-    let strip = geometry.scrub_strip;
-    let rows = geometry.rows;
-    let x = rows.x + view.frames.x_of_frame(view.timing.current_frame);
-    let label = (view.timing.current_frame as i64).to_string();
-    let text_width = painter.measure(&label);
-    let box_width = playhead_box_width_points(text_width);
-    if x + 0.5 * box_width < rows.x || x - 0.5 * box_width > rows.max_x() {
-        return;
-    }
-
-    let stalk_x = x.floor() + 0.5;
-
-    painter.push_vertical_line(
-        stalk_x,
-        strip.max_y(),
-        rows.max_y(),
-        playhead_stalk_shadow_width_points(),
-        PLAYHEAD_SHADOW,
-    );
-    painter.push_vertical_line(stalk_x, strip.max_y(), rows.max_y(), PLAYHEAD_STALK_POINTS, playhead_colour());
-    painter.push_round_box(RoundBox {
-        rect: PointRect::new(
-            x - 0.5 * box_width,
-            strip.y + PLAYHEAD_BOX_MARGIN_POINTS,
-            box_width + 1.0,
-            playhead_box_height_points(strip.height),
-        ),
-        radius_points: PLAYHEAD_BOX_RADIUS_POINTS,
-        corners: RoundedCorners::ALL,
-        fill_top: playhead_colour(),
-        fill_bottom: playhead_colour(),
-        outline: PLAYHEAD_SHADOW,
-        emboss: None,
-    });
-
-    let baseline = strip.y + 0.5 * strip.height + PLAYHEAD_TEXT_DROP_FACTOR * painter.text_size();
-
-    painter.push_text_at(label, RegionPoint { x: x - 0.5 * text_width, y: baseline }, PLAYHEAD_TEXT);
-}
-
 pub fn lay_out_sequencer(painter: &mut MediaPainter<'_>, geometry: &MediaGeometry, view: &SequencerView<'_>) {
     let area = geometry.strip_area;
     if area.width <= 0.0 || area.height <= 0.0 {
@@ -515,7 +460,7 @@ pub fn lay_out_sequencer(painter: &mut MediaPainter<'_>, geometry: &MediaGeometr
     paint_strips(painter, geometry, view);
     paint_cache_marks(painter, geometry, view);
     painter.pop_clip();
-    paint_playhead(painter, geometry, view);
+    paint_playhead(painter, &time_strip_of(geometry, view));
     painter.pop_clip();
 }
 

@@ -11,6 +11,7 @@ pub mod custom_property_owners;
 pub mod custom_property_panel;
 pub mod custom_property_reading;
 pub mod draw_translation;
+pub mod frame_clock;
 pub mod image_paint_requests;
 pub mod interface_region;
 pub mod list_row_dragging;

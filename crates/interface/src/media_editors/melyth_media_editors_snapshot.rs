@@ -1,3 +1,4 @@
+use crate::region::frame_clock::FrameClock;
 use std::iter;
 
 use crate::media_editors::cache_marks::CacheMarks;
@@ -187,7 +188,7 @@ pub fn media_poll_facts_of(engine: &dyn SnapshotReads, editor: OtherEditor) -> M
     }
 }
 
-pub fn frame_timing_of(engine: &dyn SnapshotReads) -> FrameTiming {
+pub fn frame_timing_of(engine: &dyn SnapshotReads, settings: &MediaAreaSettings<'_>) -> FrameTiming {
     let Some(timing) = engine.sequencer_timing() else { return FrameTiming::default() };
 
     let (frame_start, frame_end) = if timing.use_preview_range {
@@ -198,6 +199,8 @@ pub fn frame_timing_of(engine: &dyn SnapshotReads) -> FrameTiming {
     let frames_per_second = if timing.fps_base > 0.0 { timing.fps as f32 / timing.fps_base } else { timing.fps as f32 };
 
     FrameTiming {
+        clock: FrameClock::of_scene(engine, settings.shows(MediaAreaFlag::SequencerTimecode)),
+        locks_time: settings.shows(MediaAreaFlag::LockedTime),
         current_frame: timing.frame(),
         frame_start,
         frame_end,
@@ -216,10 +219,13 @@ pub fn playback_state_of(engine: &dyn SnapshotReads) -> PlaybackState {
     }
 }
 
-pub fn sequencer_content_of(engine: &dyn SnapshotReads) -> (MediaContent, Option<ContentNotice>) {
+pub fn sequencer_content_of(
+    engine: &dyn SnapshotReads,
+    settings: &MediaAreaSettings<'_>,
+) -> (MediaContent, Option<ContentNotice>) {
     let view = sequencer_view_shown(sequencer_view_type_of(engine));
     let preview = preview_content_of(engine).map(|content| content.shown);
-    let timing = frame_timing_of(engine);
+    let timing = frame_timing_of(engine, settings);
     let playback = playback_state_of(engine);
     let Some(editor) = engine.sequence_editor() else {
         return (
@@ -269,7 +275,7 @@ pub fn content_of(
 ) -> (MediaContent, Option<ContentNotice>) {
     match editor {
         OtherEditor::Clip => clip_content_of(engine, settings),
-        _ => sequencer_content_of(engine),
+        _ => sequencer_content_of(engine, settings),
     }
 }
 

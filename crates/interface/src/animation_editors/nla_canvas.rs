@@ -1,10 +1,11 @@
+use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::animation_editors::animation_snapshot::{
-    AnimationEditorsSnapshot, ChannelLine, ChannelLineKind, StripBox, StripLook,
+    AnimationEditorsSnapshot, ChannelLine, ChannelLineKind, DisplayFacts, StripBox, StripLook,
 };
 use crate::animation_editors::canvas_axes::CanvasAxes;
-use crate::animation_editors::dope_sheet_canvas::{paint_key_row, paint_row_band};
+use crate::animation_editors::dope_sheet_canvas::{KeyRowMarks, paint_key_row, paint_row_band};
 use crate::animation_editors::editor_colours::{
     INFLUENCE_LINE, STRIP_ACTIVE_OUTLINE, STRIP_OUTLINE, STRIP_TEXT, active_action_colour, active_action_unset_colour,
     strip_colour, strip_meta_colour, strip_meta_selected_colour, strip_selected_colour, strip_text_muted,
@@ -19,6 +20,11 @@ const STRIP_TEXT_INSET_POINTS: f32 = 4.0;
 const SMALLEST_LABELLED_STRIP_POINTS: f32 = 30.0;
 const GROUP_TINT_ALPHA: f32 = 0.15;
 const MUTED_STRIP_ALPHA: f32 = 0.5;
+const LOCAL_MARKER_SHADE: f32 = -40.0 / 255.0;
+const SELECTED_LOCAL_MARKER_SHADE: f32 = -60.0 / 255.0;
+const LOCAL_MARKER_INSET_POINTS: f32 = 1.0;
+const LOCAL_MARKER_LINE_POINTS: f32 = 2.0;
+const LOCAL_MARKER_DASH_POINTS: f32 = 6.0;
 
 pub fn strip_rect(axes: &CanvasAxes, strip: &StripBox, row_top: f32, row_height_points: f32) -> PointRect {
     let left = axes.x_of_frame(strip.start);
@@ -50,7 +56,7 @@ pub fn lay_out_nla(
 
         let row_band = NlaRow { top, height_points: geometry.row_height_points };
 
-        paint_nla_row(painter, line, row_band, axes, snapshot.display.show_strip_curves);
+        paint_nla_row(painter, line, row_band, axes, &snapshot.display);
     }
 
     painter.pop_clip();
@@ -62,12 +68,36 @@ pub struct NlaRow {
     pub height_points: f32,
 }
 
+fn paint_local_markers(painter: &mut EditorPainter<'_>, rect: PointRect, strip: &StripBox, axes: &CanvasAxes) {
+    let base = strip_selected_colour();
+    let shade = if strip.selected { SELECTED_LOCAL_MARKER_SHADE } else { LOCAL_MARKER_SHADE };
+    let shaded = |channel: f32| (channel + shade).clamp(0.0, 1.0);
+    let colour = Rgba::new(shaded(base.red), shaded(base.green), shaded(base.blue), base.alpha);
+    let bottom = rect.max_y() - LOCAL_MARKER_INSET_POINTS;
+
+    for frame in &strip.local_marker_frames {
+        let x = axes.x_of_frame(*frame);
+        let mut top = rect.y + LOCAL_MARKER_INSET_POINTS;
+
+        if x < axes.plot.x || x > axes.plot.max_x() {
+            continue;
+        }
+
+        while top < bottom {
+            let dash_end = (top + 0.5 * LOCAL_MARKER_DASH_POINTS).min(bottom);
+
+            painter.push_vertical_line(x, top, dash_end, LOCAL_MARKER_LINE_POINTS, colour);
+            top += LOCAL_MARKER_DASH_POINTS;
+        }
+    }
+}
+
 fn paint_nla_row(
     painter: &mut EditorPainter<'_>,
     line: &ChannelLine,
     row_band: NlaRow,
     axes: &CanvasAxes,
-    show_strip_curves: bool,
+    display: &DisplayFacts,
 ) {
     let NlaRow { top, height_points } = row_band;
 
@@ -91,7 +121,7 @@ fn paint_nla_row(
             painter.push_flat_box(band, active_action_colour());
         }
 
-        paint_key_row(painter, &line.keys, top + 0.5 * height_points, axes, false);
+        paint_key_row(painter, &line.keys, top + 0.5 * height_points, axes, KeyRowMarks::default());
     }
 
     let plot = axes.plot;
@@ -115,7 +145,7 @@ fn paint_nla_row(
 
         painter.push_outlined_box(rect, STRIP_RADIUS_POINTS, shown_fill, outline);
 
-        if show_strip_curves && strip.influence.len() > 1 {
+        if display.show_strip_curves && strip.influence.len() > 1 {
             let mut previous: Option<RegionPoint> = None;
             for [frame, weight] in &strip.influence {
                 let point =
@@ -127,6 +157,9 @@ fn paint_nla_row(
 
                 previous = Some(point);
             }
+        }
+        if display.show_local_markers {
+            paint_local_markers(painter, rect, strip, axes);
         }
         if rect.width > SMALLEST_LABELLED_STRIP_POINTS {
             let text_rect = PointRect::new(

@@ -15,6 +15,8 @@ use crate::image_editor::image_editor_region::ImageEditorRegion;
 use crate::image_editor::image_menu_item::ImageMenuItem;
 use crate::layout::region_frame::RegionType;
 use crate::media_editors::clip_panel_content::clip_path;
+use crate::media_editors::media_area_settings::{MediaAreaFlag, MediaAreaSettings};
+use crate::media_editors::media_editor_kind::MediaEditorKind;
 use crate::operations::menu_setting::{MenuSetting, MenuSettingTarget};
 use crate::popup::menu_list_spec::MenuRow;
 use crate::popup::popup_spec::{PopupContent, PopupSpec};
@@ -60,11 +62,10 @@ const TIMELINE_PREFERENCES: [(&str, &str); 9] = [
     ("show_markers", timeline::SHOWS_MARKERS_KEY),
 ];
 
-const UNDRAWN_VIEW_TOGGLES: [AnimationViewToggle; 4] = [
-    AnimationViewToggle::ShowExtremes,
-    AnimationViewToggle::ShowSeconds,
-    AnimationViewToggle::LockedTime,
-    AnimationViewToggle::ShowLocalMarkers,
+const TIMELINE_VIEW_PREFERENCES: [(&str, &str); 3] = [
+    ("show_locked_time", timeline::LOCKS_TIME_KEY),
+    ("show_only_errors", timeline::ONLY_ERRORS_KEY),
+    ("show_seconds", timeline::SHOWS_SECONDS_KEY),
 ];
 
 pub struct MenuSettingSite<'read> {
@@ -165,6 +166,31 @@ impl MenuSettingSite<'_> {
         self.engine.editors_movie_clip().map(|clip| clip_path(clip, holder))
     }
 
+    fn timeline_row(&self, field: &str) -> Option<ConnectedRow> {
+        let (_, path) = TIMELINE_VIEW_PREFERENCES.into_iter().find(|(named, _)| *named == field)?;
+        let on = preference_value(path, self.preferences) == ShownValue::Flag(true);
+
+        Some(self.setting(field, MenuSettingTarget::Preference { path, shown: !on }, on))
+    }
+
+    fn media_flag_row(&self, field: &str, flag: MediaAreaFlag) -> ConnectedRow {
+        let on = MediaAreaSettings::of(self.engine, &self.area_key).shows(flag);
+
+        self.setting(field, MenuSettingTarget::MediaArea { flag, shown: !on }, on)
+    }
+
+    fn media_row(&self, field: &str, editor: MediaEditorKind) -> Option<ConnectedRow> {
+        match (field, editor) {
+            ("show_seconds", MediaEditorKind::Clip) => Some(self.media_flag_row(field, MediaAreaFlag::ClipTimecode)),
+            ("show_seconds", _) => Some(self.media_flag_row(field, MediaAreaFlag::SequencerTimecode)),
+            ("show_locked_time", MediaEditorKind::Sequencer) => {
+                Some(self.media_flag_row(field, MediaAreaFlag::LockedTime))
+            }
+            ("show_markers", _) => self.document_row(field, format!("{SEQUENCER_VIEW}.{field}")),
+            _ => self.clip_row(field),
+        }
+    }
+
     fn preference_row(&self, field: &str, path: &'static str) -> ConnectedRow {
         let on = preference_value(path, self.preferences) != ShownValue::Flag(false);
 
@@ -203,8 +229,7 @@ impl MenuSettingSite<'_> {
 
         let toggle = AnimationViewToggle::ALL
             .into_iter()
-            .find(|toggle| toggle.property_id().strip_prefix(PROPERTY_PREFIX) == Some(field))
-            .filter(|toggle| !UNDRAWN_VIEW_TOGGLES.contains(toggle))?;
+            .find(|toggle| toggle.property_id().strip_prefix(PROPERTY_PREFIX) == Some(field))?;
 
         Some(self.setting(field, MenuSettingTarget::AnimationView(toggle), state.is_on(toggle, &self.area_key)))
     }
@@ -255,10 +280,8 @@ impl MenuSettingSite<'_> {
 
                 Some(self.setting(field, MenuSettingTarget::InternalAttributes { shown: !on }, on))
             }
-            AreaFamily::Media(_) if field == "show_markers" => {
-                self.document_row(field, format!("{SEQUENCER_VIEW}.{field}"))
-            }
-            AreaFamily::Media(_) => self.clip_row(field),
+            AreaFamily::Timeline => self.timeline_row(field),
+            AreaFamily::Media(editor) => self.media_row(field, editor),
             _ => None,
         }
     }

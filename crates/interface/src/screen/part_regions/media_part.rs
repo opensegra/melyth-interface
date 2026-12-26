@@ -1,3 +1,4 @@
+use crate::animation_editors::animation_snapshot::FrameRange;
 use melyth_action_values::data_keys::DataKey;
 use melyth_interface_draw::draw_list::DrawItem;
 use melyth_interface_draw::point_rect::PointRect;
@@ -92,6 +93,14 @@ impl PartRegion for MediaPartRegion {
 
     fn hide_header(&mut self) {
         self.region.hide_header()
+    }
+
+    fn shared_frames(&self) -> Option<FrameRange> {
+        self.region.shared_frames()
+    }
+
+    fn adopt_shared_frames(&mut self, frames: FrameRange) {
+        self.region.adopt_shared_frames(frames);
     }
 
     fn set_shows_menus(&mut self, shows_menus: bool) {

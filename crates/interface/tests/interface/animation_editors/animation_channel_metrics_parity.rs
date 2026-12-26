@@ -1,5 +1,3 @@
-use melyth_interface_draw::draw_list::DrawItem;
-use melyth_interface_draw::point_rect::PointRect;
 use melyth_interface::animation_editors::animation_editor_kind::AnimationEditorKind;
 use melyth_interface::animation_editors::animation_editors_region::AnimationEditorsRegion;
 use melyth_interface::animation_editors::animation_snapshot::{
@@ -13,10 +11,13 @@ use melyth_interface::animation_editors::editor_geometry::{
     key_icon_side_points, marker_name_offset_points, nla_track_points, rename_least_width_points, row_step_points_of,
     scroll_bar_width_points, slider_width_points,
 };
+use melyth_interface::animation_editors::key_extremes::KeyExtreme;
 use melyth_interface::glyph_atlas::GlyphAtlas;
 use melyth_interface::hit_path::region_event::RegionEvent;
 use melyth_interface::layout::header_side::HeaderSide;
 use melyth_interface::layout::region_view::RegionView;
+use melyth_interface_draw::draw_list::DrawItem;
+use melyth_interface_draw::point_rect::PointRect;
 
 const SYSTEM_FONT_PATH: &str = "/System/Library/Fonts/SFNS.ttf";
 const REGION_VIEW: RegionView = RegionView { width_points: 1200.0, height_points: 400.0, scroll_y_points: 0.0 };
@@ -259,6 +260,7 @@ fn an_nla_strip_fills_its_track_with_no_inset_and_no_corner_radius() -> TestOutc
         muted: false,
         look: StripLook::Clip,
         influence: Vec::new(),
+        local_marker_frames: Vec::new(),
     };
     let channels =
         vec![ChannelLine { strips: vec![strip], ..ChannelLine::new("track.0", "NlaTrack", ChannelLineKind::NlaTrack) }];
@@ -292,6 +294,7 @@ fn key_with(handle: KeyHandle, frame: f32) -> DiamondKey {
         kind: KeyKind::Keyframe,
         handle,
         interpolation: KeyframeInterpolation::Bezier,
+        extreme: KeyExtreme::default(),
         holds_to_next: false,
     }
 }

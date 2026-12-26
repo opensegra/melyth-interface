@@ -165,6 +165,15 @@ impl TimelineRegion {
         self.forget_layout();
     }
 
+    pub fn shared_frames(&self) -> Option<FrameRange> {
+        self.frame_range.filter(|_| self.snapshot.locks_time)
+    }
+
+    pub fn adopt_shared_frames(&mut self, frames: FrameRange) {
+        self.frame_range = Some(frames);
+        self.forget_layout();
+    }
+
     pub fn view_range(&self) -> FrameRange {
         self.frame_view().range
     }

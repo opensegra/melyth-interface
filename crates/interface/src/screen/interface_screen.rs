@@ -1,3 +1,4 @@
+use crate::animation_editors::animation_snapshot::FrameRange;
 use std::collections::{BTreeSet, HashMap};
 
 use crate::hit_path::hit_list::WidgetKind;
@@ -45,6 +46,7 @@ mod focus_mode;
 mod region_context;
 pub mod render_view;
 mod screen_painting;
+mod shared_frames;
 mod text_entry;
 mod window_opening;
 mod workspace_tools;
@@ -87,6 +89,7 @@ pub struct InterfaceScreen {
     window_painted: bool,
     tally: PaintTally,
     clock_seconds: f64,
+    shared_frames: Option<FrameRange>,
     tooltips: ScreenTooltips,
     shelf: Option<AssetShelfSpec>,
     shelf_revision: u64,
@@ -138,6 +141,7 @@ impl InterfaceScreen {
             window_painted: false,
             tally: PaintTally::default(),
             clock_seconds: 0.0,
+            shared_frames: None,
             tooltips: ScreenTooltips::default(),
             shelf: None,
             shelf_revision: 0,

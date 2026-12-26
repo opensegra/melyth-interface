@@ -5,12 +5,13 @@ use crate::layout::layout_leaf::LeafNeighbours;
 use crate::layout::region_frame::RegionType;
 use crate::layout::shown_row_values::{RowPaint, ShownRowValues};
 use crate::panels::panel_row::PanelRow;
+use crate::region::frame_clock::FrameClock;
 use crate::tree::section_cuts::SectionCuts;
 use crate::window_bars::bar_cells::{BarCell, bar_cell_layout};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_draw_list::widget_colours::InterfaceTheme;
 use melyth_interface_draw::draw_list::{DrawItem, DrawList, IconMark, LineSegment, RoundBox, RoundedCorners, TextRun};
-use melyth_interface_draw::frame_ruler::ruler_labels::ruler_label_width_points;
+use melyth_interface_draw::frame_ruler::ruler_labels::widest_label_points;
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::media_editors::media_colours::TRANSPARENT;
@@ -163,10 +164,11 @@ impl<'frame> MediaPainter<'frame> {
         self.atlas.measure_width_points(text, size)
     }
 
-    pub fn ruler_label_width(&mut self, first_frame: f32, last_frame: f32) -> f32 {
+    pub fn ruler_label_width(&mut self, clock: &FrameClock, [first_frame, last_frame]: [f32; 2]) -> f32 {
         let pixels_per_point = self.atlas.pixels_per_point();
+        let labels = [first_frame, last_frame].map(|frame| clock.widest_label(frame));
 
-        ruler_label_width_points(first_frame, last_frame, pixels_per_point, |text| self.measure(text))
+        widest_label_points(&labels, pixels_per_point, |text| self.measure(text))
     }
 
     pub fn baseline_in(&self, rect: PointRect) -> f32 {

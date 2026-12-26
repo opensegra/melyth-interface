@@ -1,4 +1,5 @@
 use crate::animation_editors::animation_editors_region::AnimationEditorsRegion;
+use crate::animation_editors::animation_snapshot::FrameRange;
 use crate::animation_editors::editor_colours::canvas_back;
 use crate::hit_path::region_event::RegionReply;
 use crate::layout::header_side::HeaderSide;
@@ -71,6 +72,14 @@ impl PartRegion for AnimationEditorsRegion {
 
     fn hovered_tooltip(&self) -> Option<String> {
         AnimationEditorsRegion::hovered_tooltip(self).map(str::to_owned)
+    }
+
+    fn shared_frames(&self) -> Option<FrameRange> {
+        AnimationEditorsRegion::shared_frames(self)
+    }
+
+    fn adopt_shared_frames(&mut self, frames: FrameRange) {
+        AnimationEditorsRegion::adopt_shared_frames(self, frames);
     }
 
     fn set_shows_menus(&mut self, shows_menus: bool) {

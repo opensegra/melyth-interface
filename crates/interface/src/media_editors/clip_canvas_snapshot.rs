@@ -1,3 +1,4 @@
+use crate::region::frame_clock::FrameClock;
 use melyth_engine_session::clip_lens_view::ClipLensView;
 use melyth_interface_draw::draw_list::PictureId;
 
@@ -204,6 +205,12 @@ pub struct ClipGraphDisplayShown {
     pub show_hidden: bool,
 }
 
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct ClipSceneClock {
+    pub clock: FrameClock,
+    pub current_frame: f32,
+}
+
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct ClipCanvas {
     pub name: String,
@@ -223,6 +230,7 @@ pub struct ClipCanvas {
     pub graph_display: ClipGraphDisplayShown,
     pub solve_error_pixels: Option<f32>,
     pub lens: ClipLensView,
+    pub scene_clock: Option<ClipSceneClock>,
 }
 
 impl ClipCanvas {

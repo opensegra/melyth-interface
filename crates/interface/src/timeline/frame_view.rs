@@ -53,3 +53,11 @@ impl FrameView {
         self.range = FrameRange { first, last: first + span };
     }
 }
+
+pub fn visible_multiples(view: &FrameView, step: i64) -> std::ops::RangeInclusive<i64> {
+    let step_frames = step.max(1) as f32;
+    let first = (view.range.first / step_frames).ceil() as i64;
+    let last = (view.range.last / step_frames).floor() as i64;
+
+    first..=last
+}

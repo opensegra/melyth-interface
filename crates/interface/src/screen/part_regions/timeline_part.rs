@@ -1,3 +1,4 @@
+use crate::animation_editors::animation_snapshot::FrameRange;
 use crate::layout::header_side::HeaderSide;
 use crate::layout::region_frame::PlacedRegion;
 use crate::screen::area_family::AreaFamily;
@@ -25,6 +26,14 @@ impl PartRegion for TimelineRegion {
 
     fn header_trees(&self) -> Vec<&PlacedTree> {
         TimelineRegion::header_trees(self)
+    }
+
+    fn shared_frames(&self) -> Option<FrameRange> {
+        TimelineRegion::shared_frames(self)
+    }
+
+    fn adopt_shared_frames(&mut self, frames: FrameRange) {
+        TimelineRegion::adopt_shared_frames(self, frames);
     }
 
     fn set_shows_menus(&mut self, shows_menus: bool) {

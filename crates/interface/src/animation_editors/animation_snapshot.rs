@@ -1,4 +1,6 @@
+use crate::animation_editors::key_extremes::KeyExtreme;
 use crate::panels::header_menu::HeaderMenu;
+use crate::region::frame_clock::FrameClock;
 use melyth_action_values::animation_core_values::animation_channels::CurveRef;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface_draw::cache_strips::cache_strip::{CacheDisplaySettings, CacheStrip};
@@ -99,6 +101,7 @@ pub struct DiamondKey {
     pub kind: KeyKind,
     pub handle: KeyHandle,
     pub interpolation: KeyframeInterpolation,
+    pub extreme: KeyExtreme,
     pub holds_to_next: bool,
 }
 
@@ -162,6 +165,7 @@ pub struct StripBox {
     pub muted: bool,
     pub look: StripLook,
     pub influence: Vec<[f32; 2]>,
+    pub local_marker_frames: Vec<f32>,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -371,6 +375,10 @@ impl Default for HeaderFacts {
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct DisplayFacts {
+    pub clock: FrameClock,
+    pub locks_time: bool,
+    pub show_extremes: bool,
+    pub show_local_markers: bool,
     pub show_sliders: bool,
     pub show_interpolation: bool,
     pub show_markers: bool,
@@ -388,6 +396,10 @@ pub struct DisplayFacts {
 impl Default for DisplayFacts {
     fn default() -> Self {
         Self {
+            clock: FrameClock::default(),
+            locks_time: false,
+            show_extremes: false,
+            show_local_markers: true,
             show_sliders: false,
             show_interpolation: false,
             show_markers: true,

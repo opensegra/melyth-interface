@@ -1,24 +1,27 @@
 use crate::app_windows::app_window_snapshot::AppWindowSnapshot;
+use crate::region::frame_clock::FrameClock;
 use crate::region::property_press::property_action_of;
-use crate::timeline::melyth_editor_cache_strips::{active_object_cache_strips, cache_display_in};
+use crate::timeline::melyth_editor_cache_strips::{active_object_cache_strips, cache_display_in, stored_flag};
 use crate::timeline::timeline_operators::{KEYS_FROM_SELECTED_ONLY_PATH, TimelineOperation};
 use crate::timeline::timeline_snapshot::{MarkedKey, TimelineSnapshot};
 use crate::tree::changed_fields::changes_stay_within;
+use melyth_action_values::animation_core_values::keying_targets::FrameJump;
 use melyth_action_values::data_keys::data_field::DataField;
 use melyth_action_values::data_keys::key_field::FieldKey;
-use melyth_actions::data::DataAction;
-use melyth_action_values::animation_core_values::keying_targets::FrameJump;
+use melyth_action_values::preference_values::timeline_settings::{
+    LOCKS_TIME_KEY, ONLY_ERRORS_KEY, SHOWS_MARKERS_KEY, SHOWS_SECONDS_KEY,
+};
 use melyth_actions::actions_animation::AnimationAction;
-use melyth_foundation::interface_draw_list::shown_value::ShownValue;
+use melyth_actions::data::DataAction;
 use melyth_actions::operator_ids::Action;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_action_values::preference_values::timeline_settings::SHOWS_MARKERS_KEY;
+use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 
 pub fn shows_keys_from_selected_only(engine: &dyn SnapshotReads) -> bool {
     engine.scene_timing().is_none_or(|timing| timing.show_keys_from_selected_only)
 }
 
-pub fn marked_keys_of(engine: &dyn SnapshotReads) -> Vec<MarkedKey> {
+pub fn marked_keys_of(engine: &dyn SnapshotReads, only_errors: bool) -> Vec<MarkedKey> {
     let mut marked: Vec<MarkedKey> = Vec::new();
 
     for owner in engine.timeline_owners() {
@@ -32,7 +35,9 @@ pub fn marked_keys_of(engine: &dyn SnapshotReads) -> Vec<MarkedKey> {
             continue;
         };
 
-        for key in slot.curves.iter().flat_map(|curve| curve.keys.iter()) {
+        let shown = slot.curves.iter().filter(|curve| !only_errors || curve.disabled);
+
+        for key in shown.flat_map(|curve| curve.keys.iter()) {
             marked.push(MarkedKey { frame: key.point[0], selected: key.selected });
         }
     }
@@ -52,7 +57,7 @@ pub fn marked_keys_of(engine: &dyn SnapshotReads) -> Vec<MarkedKey> {
 }
 
 pub fn shows_markers_in(preferences: Option<&AppWindowSnapshot>) -> bool {
-    crate::timeline::melyth_editor_cache_strips::stored_flag(preferences, SHOWS_MARKERS_KEY, true)
+    stored_flag(preferences, SHOWS_MARKERS_KEY, true)
 }
 
 pub fn timeline_snapshot(engine: &dyn SnapshotReads, preferences: Option<&AppWindowSnapshot>) -> TimelineSnapshot {
@@ -67,6 +72,8 @@ pub fn timeline_snapshot(engine: &dyn SnapshotReads, preferences: Option<&AppWin
     let frames_per_second = if timing.fps_base > 0.0 { timing.fps as f32 / timing.fps_base } else { timing.fps as f32 };
 
     TimelineSnapshot {
+        clock: FrameClock::of_scene(engine, stored_flag(preferences, SHOWS_SECONDS_KEY, false)),
+        locks_time: stored_flag(preferences, LOCKS_TIME_KEY, false),
         current_frame: timing.frame(),
         frame_start,
         frame_end,
@@ -78,7 +85,7 @@ pub fn timeline_snapshot(engine: &dyn SnapshotReads, preferences: Option<&AppWin
         shows_markers: shows_markers_in(preferences),
         shows_subframe: timing.show_subframe,
         shows_keys_from_selected_only: timing.show_keys_from_selected_only,
-        key_frames: marked_keys_of(engine),
+        key_frames: marked_keys_of(engine, stored_flag(preferences, ONLY_ERRORS_KEY, false)),
         view_range: None,
         cache_display: cache_display_in(preferences),
         cache_strips: active_object_cache_strips(engine),
