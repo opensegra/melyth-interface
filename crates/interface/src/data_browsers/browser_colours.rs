@@ -68,7 +68,6 @@ pub fn panel_outline() -> Rgba {
     default_theme().panel_outline
 }
 pub const FOLDER_IMAGE: Rgba = rgba_of_hex(0xccad_63ff);
-pub const DOCUMENT_IMAGE: Rgba = rgba_of_hex(0xe6e6_e6ff);
 pub const FILE_TYPE_MARK: Rgba = rgba_of_hex(0x0000_0066);
 
 pub fn shaded(colour: Rgba, steps: f32) -> Rgba {

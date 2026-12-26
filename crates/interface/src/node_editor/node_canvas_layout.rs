@@ -6,7 +6,7 @@ use crate::node_editor::canvas_extras::{BackdropPlacement, SweepShape};
 use crate::node_editor::canvas_gesture::DraggedLink;
 use crate::node_editor::link_curve::{LinkLook, link_look};
 use crate::node_editor::node_editor_colours::{
-    TRANSPARENT, canvas_back, faded, frame_body_colour, grid_dot, muted_collapsed_outline, muted_text,
+    TRANSPARENT, canvas_back, faded, frame_body_colour, grid_dot, grid_levels, muted_collapsed_outline, muted_text,
     node_active_colour, node_backdrop_colour, node_body_colour, node_header_colour, node_outline, node_selected_colour,
     node_text, notice_text, socket_colour, socket_outline,
 };
@@ -18,7 +18,6 @@ use crate::node_editor::node_view::NodeView;
 use melyth_action_values::rigging::driver::node_socket::SocketShape;
 use melyth_action_values::sequencer::strip::effect::TextAlignment;
 
-const GRID_LEVELS: usize = 3;
 const GRID_LEVEL_SCALE: f32 = 5.0;
 const GRID_DOT_SIZE_FACTOR: f32 = 1.5;
 const GRID_SMALLEST_DOT_PIXELS: f32 = 2.0;
@@ -159,7 +158,9 @@ impl NodePainter<'_> {
         let view_level = (minimum_step / view.zoom).ln() / GRID_LEVEL_SCALE.ln();
         let largest_level = view_level as i32;
 
-        for level_offset in 0..=GRID_LEVELS {
+        let levels = grid_levels();
+
+        for level_offset in 0..=levels {
             let level = largest_level - level_offset as i32;
             if level < 0 {
                 break;
@@ -174,7 +175,7 @@ impl NodePainter<'_> {
             }
 
             let lifted_alpha = ((1.0 + GRID_ALPHA_CUTOFF) * alpha - GRID_ALPHA_CUTOFF).clamp(0.0, 1.0);
-            let level_fade = if level_offset == GRID_LEVELS { 1.0 - (view_level - view_level.floor()) } else { 1.0 };
+            let level_fade = if level_offset == levels { 1.0 - (view_level - view_level.floor()) } else { 1.0 };
 
             self.paint_grid_level(
                 view,

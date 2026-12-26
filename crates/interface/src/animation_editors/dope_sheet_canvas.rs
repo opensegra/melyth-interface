@@ -1,12 +1,13 @@
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
+use crate::animation_editors::animation_editor_kind::AnimationEditorKind;
 use crate::animation_editors::animation_snapshot::{AnimationEditorsSnapshot, ChannelLine, DiamondKey, KeyHandle};
 use crate::animation_editors::canvas_axes::CanvasAxes;
 use crate::animation_editors::editor_colours::{
     interpolation_colour_of, key_border_colour, key_fill_of, key_scale_of, long_key_colour, long_key_selected_colour,
     row_background_of, selected_row_colour, with_alpha,
 };
-use crate::animation_editors::editor_geometry::{EditorGeometry, key_icon_side_points};
+use crate::animation_editors::editor_geometry::{EditorGeometry, key_icon_side_points, plain_key_icon_side_points};
 use crate::animation_editors::editor_painter::EditorPainter;
 
 const KEY_BORDER_POINTS: f32 = 1.0;
@@ -31,7 +32,7 @@ fn inner_dot_radius_points(side_points: f32) -> f32 {
 }
 
 pub fn paint_row_band(painter: &mut EditorPainter<'_>, line: &ChannelLine, band: PointRect) {
-    painter.push_flat_box(band, row_background_of(line.kind, line.expanded));
+    painter.push_flat_box(band, row_background_of(line));
     if line.selected {
         painter.push_flat_box(band, selected_row_colour());
     }
@@ -57,6 +58,7 @@ pub fn lay_out_dope_sheet(
         let marks = KeyRowMarks {
             interpolation: snapshot.display.show_interpolation,
             extremes: snapshot.display.show_extremes,
+            editor: AnimationEditorKind::DopeSheet,
         };
 
         paint_key_row(painter, &line.keys, top + 0.5 * row_height, axes, marks);
@@ -65,10 +67,20 @@ pub fn lay_out_dope_sheet(
     painter.pop_clip();
 }
 
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct KeyRowMarks {
     pub interpolation: bool,
     pub extremes: bool,
+    pub editor: AnimationEditorKind,
+}
+
+impl KeyRowMarks {
+    pub fn key_side_points(self) -> f32 {
+        match self.editor {
+            AnimationEditorKind::NonlinearAnimation => plain_key_icon_side_points(),
+            _ => key_icon_side_points(),
+        }
+    }
 }
 
 pub fn paint_key_row(
@@ -79,7 +91,7 @@ pub fn paint_key_row(
     marks: KeyRowMarks,
 ) {
     let canvas = axes.plot;
-    let side = key_icon_side_points();
+    let side = marks.key_side_points();
     let reach = side;
 
     for (position, key) in keys.iter().enumerate() {
@@ -112,10 +124,10 @@ pub fn paint_key_row(
 
             let centre = RegionPoint { x: x.round(), y: centre_y.round() };
 
-            paint_key_mark(painter, key, centre);
+            paint_key_mark(painter, key, centre, marks);
 
             if marks.extremes && key.extreme.is_drawn() {
-                paint_extreme(painter, key, centre);
+                paint_extreme(painter, key, centre, marks);
             }
         }
     }
@@ -133,9 +145,12 @@ fn half_width_at(handle: KeyHandle, half: f32, away: f32) -> f32 {
     }
 }
 
-fn paint_extreme(painter: &mut EditorPainter<'_>, key: &DiamondKey, centre: RegionPoint) {
-    let half = 0.5 * key_icon_side_points() * key_scale_of(key.kind);
-    let shade = with_alpha(key_border_colour(), if key.extreme.mixed { MIXED_EXTREME_ALPHA } else { EXTREME_ALPHA });
+fn paint_extreme(painter: &mut EditorPainter<'_>, key: &DiamondKey, centre: RegionPoint, marks: KeyRowMarks) {
+    let half = 0.5 * marks.key_side_points() * key_scale_of(key.kind);
+    let shade = with_alpha(
+        key_border_colour(marks.editor, key.selected),
+        if key.extreme.mixed { MIXED_EXTREME_ALPHA } else { EXTREME_ALPHA },
+    );
     let rows = (half / EXTREME_ROW_POINTS).ceil() as usize;
 
     for row in 0..rows {
@@ -158,26 +173,27 @@ fn paint_extreme(painter: &mut EditorPainter<'_>, key: &DiamondKey, centre: Regi
     }
 }
 
-fn paint_key_mark(painter: &mut EditorPainter<'_>, key: &DiamondKey, centre: RegionPoint) {
-    let side = key_icon_side_points() * key_scale_of(key.kind);
+fn paint_key_mark(painter: &mut EditorPainter<'_>, key: &DiamondKey, centre: RegionPoint, marks: KeyRowMarks) {
+    let border = key_border_colour(marks.editor, key.selected);
+    let side = marks.key_side_points() * key_scale_of(key.kind);
     let half = 0.5 * side;
     let fill = key_fill_of(key.kind, key.selected);
     let inner = half - KEY_BORDER_POINTS * std::f32::consts::SQRT_2;
     let clamp_reach = DIAGONAL_SCALE * half;
 
     match key.handle {
-        KeyHandle::AutoClamped => painter.push_disc(centre, CIRCLE_SCALE_AREA.sqrt() * half, fill, key_border_colour()),
+        KeyHandle::AutoClamped => painter.push_disc(centre, CIRCLE_SCALE_AREA.sqrt() * half, fill, border),
         KeyHandle::Auto => {
-            painter.push_disc(centre, CIRCLE_SCALE_AREA.sqrt() * half, fill, key_border_colour());
-            painter.push_disc(centre, inner_dot_radius_points(side), key_border_colour(), key_border_colour());
+            painter.push_disc(centre, CIRCLE_SCALE_AREA.sqrt() * half, fill, border);
+            painter.push_disc(centre, inner_dot_radius_points(side), border, border);
         }
-        KeyHandle::Vector => painter.push_square(centre, clamp_reach, fill, key_border_colour()),
+        KeyHandle::Vector => painter.push_square(centre, clamp_reach, fill, border),
         KeyHandle::Aligned => {
-            painter.push_clipped_diamond(centre, half, clamp_reach, key_border_colour());
+            painter.push_clipped_diamond(centre, half, clamp_reach, border);
             painter.push_clipped_diamond(centre, inner, clamp_reach, fill);
         }
         KeyHandle::Free => {
-            painter.push_diamond(centre, half, key_border_colour());
+            painter.push_diamond(centre, half, border);
             painter.push_diamond(centre, inner, fill);
         }
     }

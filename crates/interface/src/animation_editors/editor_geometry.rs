@@ -1,4 +1,5 @@
 use crate::layout::header_side::HeaderSide;
+use melyth_foundation::interface_theme::drawn_values::DrawnNumber;
 use melyth_foundation::interface_theme::interface_scale::reference_scale_roots;
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
@@ -13,6 +14,7 @@ pub const NLA_TRACK_HEIGHT_UNITS: f32 = 1.2;
 pub const CHANNEL_LIST_WIDTH_POINTS: f32 = 200.0;
 pub const SIDEBAR_WIDTH_POINTS: f32 = 220.0;
 pub const MARKER_BAND_POINTS: f32 = 34.0;
+const SMALLEST_KEYFRAME_SCALE: f32 = 0.1;
 pub const KEY_ICON_UNITS: f32 = 0.5;
 pub const CURVE_PICK_RADIUS_POINTS: f32 = 8.0;
 pub const CHANNEL_ICON_UNITS: f32 = 0.8;
@@ -35,8 +37,18 @@ pub fn widget_unit_points() -> f32 {
     reference_scale_roots().widget_unit_points()
 }
 
+pub fn usable_keyframe_scale(factor: f32) -> f32 {
+    if factor < SMALLEST_KEYFRAME_SCALE { 1.0 } else { factor }
+}
+
+pub fn keyframe_scale_factor() -> f32 {
+    static HELD: DrawnNumber = DrawnNumber::new("dopesheet_editor.keyframe_scale_factor", 1.0);
+
+    usable_keyframe_scale(HELD.drawn())
+}
+
 pub fn channel_row_points() -> f32 {
-    CHANNEL_HEIGHT_UNITS * widget_unit_points()
+    CHANNEL_HEIGHT_UNITS * keyframe_scale_factor() * widget_unit_points()
 }
 
 pub fn channel_skip_points() -> f32 {
@@ -64,8 +76,12 @@ pub fn row_step_points_of(editor: AnimationEditorKind) -> f32 {
     row_height_points_of(editor) + channel_skip_points()
 }
 
-pub fn key_icon_side_points() -> f32 {
+pub fn plain_key_icon_side_points() -> f32 {
     KEY_ICON_UNITS * widget_unit_points()
+}
+
+pub fn key_icon_side_points() -> f32 {
+    keyframe_scale_factor() * plain_key_icon_side_points()
 }
 
 pub fn channel_icon_width_points() -> f32 {

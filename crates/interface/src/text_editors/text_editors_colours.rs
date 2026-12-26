@@ -1,5 +1,6 @@
 use crate::layout::default_theme::default_theme;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_foundation::interface_theme::drawn_values::DrawnColour;
 use melyth_foundation::interface_theme::space_colours::{SpaceKind, space_colours};
 use melyth_foundation::interface_theme::space_theme_colour::SpaceThemeColour;
 
@@ -189,9 +190,20 @@ pub fn info_operator_colour() -> Rgba {
 
     HELD.drawn()
 }
-pub const INFO_INFO: Rgba = rgba_from_hex(0x2848_7dff);
-pub const INFO_WARNING: Rgba = rgba_from_hex(0xac87_37ff);
-pub const INFO_ERROR: Rgba = rgba_from_hex(0x9916_16ff);
+static INFO_BACK_OF: [DrawnColour; 3] = [
+    DrawnColour::new("user_interface.wcol_state.info"),
+    DrawnColour::new("user_interface.wcol_state.warning"),
+    DrawnColour::new("user_interface.wcol_state.error"),
+];
+pub fn info_info_colour() -> Rgba {
+    INFO_BACK_OF[0].rgba()
+}
+pub fn info_warning_colour() -> Rgba {
+    INFO_BACK_OF[1].rgba()
+}
+pub fn info_error_colour() -> Rgba {
+    INFO_BACK_OF[2].rgba()
+}
 pub fn info_empty_text() -> Rgba {
     default_theme().text_dimmed
 }

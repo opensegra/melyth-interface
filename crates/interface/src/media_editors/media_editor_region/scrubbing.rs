@@ -2,6 +2,7 @@ use super::*;
 use crate::animation_editors::animation_snapshot::FrameRange as ShownFrames;
 use crate::media_editors::time_strip::{TimeStrip, paint_playhead, paint_ruler};
 use crate::region::frame_clock::FrameClock;
+use melyth_foundation::interface_theme::space_colours::SpaceKind;
 
 const SCRUB_GESTURE_BASE: u64 = 1 << 49;
 const LARGEST_FRAME: f32 = 1_048_574.0;
@@ -24,6 +25,7 @@ pub(super) fn lay_out_scrubbing_region(painter: &mut MediaPainter<'_>, strip: Po
         frames: whole_range_view(strip, timing),
         clock: FrameClock { frames_per_second: timing.frames_per_second, ..timing.clock },
         current_frame: timing.current_frame,
+        space: SpaceKind::Sequencer,
     };
     let major = shown.major_step(painter);
 

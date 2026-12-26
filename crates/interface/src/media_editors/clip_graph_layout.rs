@@ -8,7 +8,7 @@ use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use crate::media_editors::clip_canvas_snapshot::{
     ClipCanvas, ClipGraphCanvas, ClipGraphCurve, ClipGraphCurveKind, ClipGraphKnot,
 };
-use crate::media_editors::media_colours::{clip_back, rgba_of_hex};
+use crate::media_editors::media_colours::{clip_back, clip_grid, rgba_of_hex};
 use crate::media_editors::media_painter::MediaPainter;
 use crate::media_editors::time_strip::paint_clip_time;
 
@@ -21,10 +21,6 @@ const HANDLE_VERTEX_SIZE_POINTS: f32 = 5.0;
 const KNOT_RADIUS_FRACTION: f32 = 0.7;
 const KNOT_SEGMENTS: usize = 8;
 const KNOT_HIT_SIDE_POINTS: f32 = 9.0;
-
-fn clip_grid() -> Rgba {
-    rgba_of_hex(0x1818_18ff)
-}
 
 fn curve_colour(kind: ClipGraphCurveKind) -> Rgba {
     match kind {

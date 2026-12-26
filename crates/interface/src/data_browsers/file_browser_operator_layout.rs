@@ -4,7 +4,8 @@ use melyth_interface_draw::layout_tree::PropertyControl;
 use melyth_interface_draw::point_rect::PointRect;
 
 use crate::components::cell_widget::{CellShown, CellWidget, cell_row};
-use crate::data_browsers::browser_colours::{header_edge, panel_back, panel_outline, row_text, side_back, text_dimmed};
+use crate::data_browsers::browser_colours::{header_edge, panel_back, panel_outline, side_back, text_dimmed};
+use crate::data_browsers::file_browser_colours::row_text;
 use crate::data_browsers::file_browser_snapshot::OperatorPanelShown;
 use crate::data_browsers::file_format_form::FileFormatForm;
 use crate::data_browsers::region_painter::RegionPainter;

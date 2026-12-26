@@ -144,6 +144,15 @@ pub enum StripLook {
     Clip,
     Transition,
     Meta,
+    Sound,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum StripTweak {
+    #[default]
+    None,
+    Tweaked,
+    SharesTheTweakedAction,
 }
 
 impl StripLook {
@@ -151,6 +160,7 @@ impl StripLook {
         match name {
             "transition" => Self::Transition,
             "meta" => Self::Meta,
+            "sound" => Self::Sound,
             _ => Self::Clip,
         }
     }
@@ -165,6 +175,7 @@ pub struct StripBox {
     pub active: bool,
     pub muted: bool,
     pub look: StripLook,
+    pub tweak: StripTweak,
     pub influence: Vec<[f32; 2]>,
     pub local_marker_frames: Vec<f32>,
 }
@@ -182,6 +193,7 @@ pub struct ChannelLine {
     pub kind: ChannelLineKind,
     pub depth: u32,
     pub selected: bool,
+    pub active: bool,
     pub expanded: bool,
     pub muted: bool,
     pub locked: bool,
@@ -206,6 +218,7 @@ impl ChannelLine {
             kind,
             depth: 0,
             selected: false,
+            active: false,
             expanded: true,
             muted: false,
             locked: false,
@@ -301,6 +314,14 @@ pub struct CurveLine {
 }
 
 impl CurveLine {
+    pub fn active_key(&self) -> Option<usize> {
+        if !self.active {
+            return None;
+        }
+
+        self.points.iter().position(|point| point.selected)
+    }
+
     pub fn keys_editable(&self, only_selected_curves: bool) -> bool {
         !self.hidden && !self.locked && (!only_selected_curves || self.selected)
     }

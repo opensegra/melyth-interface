@@ -1,11 +1,14 @@
 use crate::layout::default_theme::default_theme;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_foundation::interface_theme::drawn_values::DrawnColour;
 use melyth_foundation::interface_theme::named_theme_colour::NamedThemeColour;
 use melyth_foundation::interface_theme::space_colours::{SpaceKind, space_colours};
 use melyth_foundation::interface_theme::space_theme_colour::SpaceThemeColour;
 
 use crate::animation_editors::animation_editor_kind::AnimationEditorKind;
-use crate::animation_editors::animation_snapshot::{ChannelLineKind, KeyHandle, KeyKind, KeyframeInterpolation};
+use crate::animation_editors::animation_snapshot::{
+    ChannelLine, ChannelLineKind, KeyHandle, KeyKind, KeyframeInterpolation,
+};
 
 pub const fn rgba_of_hex(packed: u32) -> Rgba {
     Rgba::new(
@@ -33,11 +36,16 @@ pub const TRANSPARENT: Rgba = rgba_of_hex(0x0000_0000);
 pub fn header_back() -> Rgba {
     space_colours(SpaceKind::DopeSheet).header
 }
-pub fn canvas_back() -> Rgba {
-    space_colours(SpaceKind::DopeSheet).back
+pub fn canvas_back(editor: AnimationEditorKind) -> Rgba {
+    space_colours(editor.space()).back
+}
+pub fn playhead_text(editor: AnimationEditorKind) -> Rgba {
+    space_colours(editor.space()).header_text_highlighted
 }
 pub fn channel_list_back() -> Rgba {
-    default_theme().panel_header
+    static HELD: DrawnColour = DrawnColour::new("regions.channels.back");
+
+    HELD.rgba()
 }
 pub fn region_edge() -> Rgba {
     default_theme().regular.outline
@@ -76,7 +84,6 @@ pub fn playhead_colour() -> Rgba {
     HELD.drawn()
 }
 pub const PLAYHEAD_SHADOW: Rgba = rgba_of_hex(0x1c1c_1cff);
-pub const PLAYHEAD_TEXT: Rgba = rgba_of_hex(0xffff_ffff);
 pub fn marker_colour() -> Rgba {
     static HELD: NamedThemeColour = NamedThemeColour::new("regions.scrubbing.time_marker", rgba_of_hex(0xffff_ff80));
 
@@ -111,6 +118,11 @@ pub fn group_row_colour() -> Rgba {
 
     HELD.drawn()
 }
+pub fn active_group_row_colour() -> Rgba {
+    static HELD: DrawnColour = DrawnColour::new("common.anim.channel_group_active");
+
+    HELD.rgba()
+}
 pub fn channel_row_colour() -> Rgba {
     static HELD: NamedThemeColour = NamedThemeColour::new("common.anim.channel", rgba_of_hex(0x1212_1299));
 
@@ -122,17 +134,30 @@ pub fn selected_row_colour() -> Rgba {
     HELD.drawn()
 }
 pub fn channel_text() -> Rgba {
-    space_colours(SpaceKind::DopeSheet).text
+    static HELD: DrawnColour = DrawnColour::new("regions.channels.text");
+
+    HELD.rgba()
 }
-pub const CHANNEL_TEXT_SELECTED: Rgba = rgba_of_hex(0xffaf_23ff);
+pub fn channel_text_selected() -> Rgba {
+    static HELD: DrawnColour = DrawnColour::new("regions.channels.text_selected");
+
+    HELD.rgba()
+}
 pub const CHANNEL_ICON: Rgba = rgba_of_hex(0xb8b8_b8ff);
 pub const DISABLED_ALPHA: f32 = 0.5;
 pub const ERROR_TEXT: Rgba = rgba_of_hex(0xff00_00ff);
 
-pub fn key_border_colour() -> Rgba {
-    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::DopeSheet, "keyborder", rgba_of_hex(0x0000_00ff));
+static KEY_BORDER_OF: [DrawnColour; 4] = [
+    DrawnColour::new("dopesheet_editor.keyframe_border"),
+    DrawnColour::new("dopesheet_editor.keyframe_border_selected"),
+    DrawnColour::new("nla_editor.keyframe_border"),
+    DrawnColour::new("nla_editor.keyframe_border_selected"),
+];
 
-    HELD.drawn()
+pub fn key_border_colour(editor: AnimationEditorKind, selected: bool) -> Rgba {
+    let row = usize::from(editor == AnimationEditorKind::NonlinearAnimation);
+
+    KEY_BORDER_OF[2 * row + usize::from(selected)].rgba()
 }
 pub fn long_key_colour() -> Rgba {
     static HELD: NamedThemeColour = NamedThemeColour::new("common.anim.long_key", rgba_of_hex(0xffff_ff1f));
@@ -180,6 +205,11 @@ pub fn vertex_selected_colour() -> Rgba {
 
     HELD.drawn()
 }
+pub fn vertex_active_colour() -> Rgba {
+    static HELD: DrawnColour = DrawnColour::new("graph_editor.vertex_active");
+
+    HELD.rgba()
+}
 pub fn handle_vertex_colour() -> Rgba {
     static HELD: NamedThemeColour = NamedThemeColour::new("common.curves.handle_vertex", rgba_of_hex(0x0000_00ff));
 
@@ -222,6 +252,25 @@ pub fn strip_meta_selected_colour() -> Rgba {
     static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Nla, "nla_meta_sel", rgba_of_hex(0x6921_96ff));
 
     HELD.drawn()
+}
+pub fn strip_sound_colour(selected: bool) -> Rgba {
+    static IDLE: DrawnColour = DrawnColour::new("nla_editor.sound_strips");
+    static SELECTED: DrawnColour = DrawnColour::new("nla_editor.sound_strips_selected");
+
+    if selected { SELECTED.rgba() } else { IDLE.rgba() }
+}
+pub fn tweaked_action_colour() -> Rgba {
+    static HELD: DrawnColour = DrawnColour::new("nla_editor.tweak");
+
+    HELD.rgba()
+}
+pub fn strip_tweaked_colour() -> Rgba {
+    Rgba { alpha: 1.0, ..tweaked_action_colour() }
+}
+pub fn strip_tweak_duplicate_colour() -> Rgba {
+    static HELD: DrawnColour = DrawnColour::new("nla_editor.tweak_duplicate");
+
+    HELD.rgba()
 }
 pub const STRIP_OUTLINE: Rgba = rgba_of_hex(0x0000_00ff);
 pub const STRIP_ACTIVE_OUTLINE: Rgba = rgba_of_hex(0xffff_ffff);
@@ -326,9 +375,10 @@ pub fn key_scale_of(kind: KeyKind) -> f32 {
     }
 }
 
-pub fn row_background_of(kind: ChannelLineKind, expanded: bool) -> Rgba {
-    match kind {
-        ChannelLineKind::Summary if !expanded => header_back(),
+pub fn row_background_of(line: &ChannelLine) -> Rgba {
+    match line.kind {
+        ChannelLineKind::Group if line.active => active_group_row_colour(),
+        ChannelLineKind::Summary if !line.expanded => header_back(),
         ChannelLineKind::Summary => summary_row_colour(),
         ChannelLineKind::Owner => owner_row_colour(),
         ChannelLineKind::Action

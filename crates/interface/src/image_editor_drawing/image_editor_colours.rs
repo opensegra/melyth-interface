@@ -1,5 +1,6 @@
 use crate::layout::default_theme::default_theme;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_foundation::interface_theme::drawn_values::DrawnColour;
 use melyth_foundation::interface_theme::space_colours::{SpaceKind, space_colours};
 use melyth_foundation::interface_theme::space_theme_colour::SpaceThemeColour;
 
@@ -41,7 +42,22 @@ pub fn panel_back() -> Rgba {
 pub fn tab_column_back() -> Rgba {
     default_theme().sidebar_tab_back
 }
-pub const GRID_LINE: Rgba = rgba_of_hex(0x8c8c_8cff);
+pub fn grid_line() -> Rgba {
+    static HELD: DrawnColour = DrawnColour::new("image_editor.grid");
+
+    HELD.rgba()
+}
+pub fn canvas_text() -> Rgba {
+    space_colours(SpaceKind::Image).text
+}
+pub fn canvas_text_highlighted() -> Rgba {
+    space_colours(SpaceKind::Image).text_highlighted
+}
+pub fn metadata_text_colour() -> Rgba {
+    static HELD: DrawnColour = DrawnColour::new("image_editor.metadatatext");
+
+    HELD.rgba()
+}
 pub const GRID_LINE_OPACITY: f32 = 0.075;
 pub const GRID_EMPHASIS_OPACITY: f32 = 0.15;
 pub const TILE_FRAME: Rgba = rgba_of_hex(0xffff_ff40);

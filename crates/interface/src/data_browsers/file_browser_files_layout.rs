@@ -8,9 +8,12 @@ use melyth_interface_draw::point_rect::PointRect;
 
 use crate::components::cell_widget::{CellShown, CellWidget, cell_row};
 use crate::data_browsers::browser_colours::{
-    BOX_SELECT_FILL, BOX_SELECT_OUTLINE, DOCUMENT_IMAGE, FILE_TYPE_MARK, FOLDER_IMAGE, HOVER_HIGHLIGHT, active_outline,
-    header_edge, panel_back, panel_outline, region_back, row_alternate, row_text, row_text_highlight,
-    selected_highlight, table_top_row_colour, text_dimmed, with_alpha,
+    BOX_SELECT_FILL, BOX_SELECT_OUTLINE, FILE_TYPE_MARK, FOLDER_IMAGE, HOVER_HIGHLIGHT, active_outline, header_edge,
+    panel_back, panel_outline, text_dimmed, with_alpha,
+};
+use crate::data_browsers::file_browser_colours::{
+    hovered_selected_highlight, region_back, row_alternate, row_text, row_text_highlight, selected_highlight,
+    table_top_row_colour,
 };
 use crate::data_browsers::file_browser_commands::FileBrowserCommand;
 use crate::data_browsers::file_browser_commands::{RENAME_PATH, sort_column_operator_id};
@@ -142,9 +145,10 @@ fn entry_background(
     active: bool,
 ) {
     if entry.selected {
-        let outline = if active { active_outline() } else { selected_highlight() };
+        let fill = if hovered { hovered_selected_highlight() } else { selected_highlight() };
+        let outline = if active { active_outline() } else { fill };
 
-        painter.push_rounded_fill(rect, HIGHLIGHT_RADIUS_POINTS, selected_highlight(), outline);
+        painter.push_rounded_fill(rect, HIGHLIGHT_RADIUS_POINTS, fill, outline);
     } else if hovered {
         painter.push_rounded_fill(rect, HIGHLIGHT_RADIUS_POINTS, HOVER_HIGHLIGHT, HOVER_HIGHLIGHT);
     }
@@ -272,7 +276,7 @@ fn place_large_file_image(
     let (large_icon, tint, large_drop, mark_scale, mark_drop) = if entry.is_directory {
         (FOLDER_LARGE_ICON, FOLDER_IMAGE, 0.02, 0.375, 0.035)
     } else {
-        (FILE_LARGE_ICON, DOCUMENT_IMAGE, 0.0, 0.5, 0.135)
+        (FILE_LARGE_ICON, row_text(), 0.0, 0.5, 0.135)
     };
 
     painter.push_icon(centred_square(image_rect, side, large_drop * side), large_icon, dimmed_if_hidden(tint, entry));

@@ -13961,3 +13961,26 @@ and the header text stay off until they are drawn.
 
 **Proved by** `a_camera_view_draws_its_frame_guides_and_name` in `viewport_guides_behaviour.rs` and `shade_repaint.rs`: written,
 not yet run.
+
+## D-23301 · Every editor draws its text, background and markers from its own theme colors
+
+**Where:** `crates/interface/src/animation_editors/editor_colours.rs`, `crates/interface/src/data_browsers/file_browser_colours.rs`, `crates/interface/src/node_editor/link_curve.rs`, `crates/interface/src/layout/header_strip.rs`, `crates/interface/src/media_editors/media_colours.rs`
+
+2026-12-26: the Graph Editor and the Nonlinear Animation editor used the Dope Sheet's background, the File Browser used the
+Spreadsheet's colors, and the clip editor used a panel's. Each now reads its own theme. Labels in a header take the header text
+color of their editor, and the frame number on the playhead takes its highlight.
+
+The animation editors gained what the theme colors need: the active channel group, the active key, sound strips, the strip that is
+being tweaked and the other strips of the same action. The keyframe scale factor changes the row height and the key size of the
+Dope Sheet; the Nonlinear Animation editor keeps its own. A factor below 0.1 counts as 1.
+
+The node editor follows Noodle Curving, Dashed Lines Opacity and Grid Levels. Links are cut and picked on the curve that is drawn.
+
+Colors that the reference stores and never draws can be edited and are saved: the title color of every space, the text colors of
+the top bar and the status bar, the highlighted text of the editors that have none, `axis_w`, `scope_back` and
+`preview_stitch_vert`.
+
+The clip editor's rows and keys and the background of Info reports ignored theme rows that could already be edited. They follow
+them now.
+
+**Proved by** `editor_theme_colours.rs` and the tests in `link_curve.rs`: written, not yet run.

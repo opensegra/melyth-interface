@@ -5,10 +5,10 @@ use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::image_editor::image_view_transform::ImageViewTransform;
 use crate::image_editor::tool_column::TOOL_COLUMN_WIDTH_POINTS;
+use crate::image_editor_drawing::image_editor_colours::{canvas_text, canvas_text_highlighted};
 use crate::image_editor_drawing::image_editor_painter::ImageEditorPainter;
 
 const TEXT_SHADOW: Rgba = Rgba::new(0.0, 0.0, 0.0, 0.8);
-const INFO_TEXT: Rgba = Rgba::new(1.0, 1.0, 1.0, 1.0);
 const SHADOW_OFFSETS: [(f32, f32); 4] = [(-1.0, 0.0), (1.0, 0.0), (0.0, -1.0), (0.0, 1.0)];
 const INFO_LEFT_UNITS: f32 = 0.5;
 const INFO_TOP_UNITS: f32 = 0.1;
@@ -51,7 +51,7 @@ pub fn paint_render_region(
 ) {
     let image_size = [view.image_width_pixels, view.image_height_pixels];
     let frame = render_region_rect(view.image_rect(), image_size, render_size);
-    let wire = painter.theme.text;
+    let wire = canvas_text();
 
     if passepartout_alpha > 0.0 {
         for area in areas_outside(view.canvas, frame) {
@@ -78,7 +78,7 @@ fn push_shadowed_text(painter: &mut ImageEditorPainter<'_>, text: &str, origin: 
         painter.push_text_at(text.to_owned(), RegionPoint { x: origin.x + x, y: origin.y + y }, TEXT_SHADOW);
     }
 
-    painter.push_text_at(text.to_owned(), origin, INFO_TEXT);
+    painter.push_text_at(text.to_owned(), origin, canvas_text_highlighted());
 }
 
 pub fn paint_text_info(

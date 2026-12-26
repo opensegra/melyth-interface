@@ -437,7 +437,7 @@ impl AnimationEditorsRegion {
         let mut hits = std::mem::take(&mut self.laid_out.hits);
 
         draw.items.clear();
-        draw.background = Some(canvas_back());
+        draw.background = Some(canvas_back(self.editor));
         hits.targets.clear();
 
         let box_rect = self.gesture.as_ref().and_then(CanvasGesture::box_rect);
@@ -474,7 +474,7 @@ impl AnimationEditorsRegion {
                     lay_out_cache_strips(&mut painter, &geometry, &self.snapshot, &axes);
                 }
                 if self.editor.scrubs_frames() {
-                    lay_out_playhead(&mut painter, &geometry, &self.snapshot, &axes);
+                    lay_out_playhead(&mut painter, self.editor, &geometry, &self.snapshot, &axes);
                 }
                 if let Some(rect) = box_rect {
                     painter.push_flat_box(rect, BOX_SELECT_FILL);

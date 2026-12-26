@@ -1,7 +1,7 @@
 use crate::animation_editors::animation_editor_kind::AnimationEditorKind;
 use crate::animation_editors::animation_snapshot::{
     ActionChoice, ChannelLine, ChannelLineKind, CurveKeyPoint, CurveLine, DiamondKey, HeaderFacts, KeyHandle, KeyKind,
-    KeyframeInterpolation, SnapshotRequest, StripBox, StripLook,
+    KeyframeInterpolation, SnapshotRequest, StripBox, StripLook, StripTweak,
 };
 use crate::animation_editors::animation_snapshot::{AnimationEditorsSnapshot, KeySliderFacts, MarkerFlag};
 use crate::animation_editors::animation_snapshot::{ChannelSlider, DisplayFacts, FrameRange, GhostLine};
@@ -85,6 +85,12 @@ pub struct TrackSoloFacts {
 }
 
 pub fn track_solo_facts(engine: &dyn SnapshotReads, kind: &AnimationChannelKind) -> TrackSoloFacts {
+    if let AnimationChannelKind::NlaAction { owner } = kind {
+        let tweaked = engine.animation_data(*owner).is_some_and(|animation| animation.is_tweaking());
+
+        return TrackSoloFacts { tweaked, ..TrackSoloFacts::default() };
+    }
+
     let AnimationChannelKind::NlaTrack { owner, track } = kind else { return TrackSoloFacts::default() };
     let Some(animation) = engine.animation_data(*owner) else { return TrackSoloFacts::default() };
 
@@ -242,11 +248,35 @@ fn local_marker_frames_of(engine: &dyn SnapshotReads, strip: &NlaStrip) -> Vec<f
         .collect()
 }
 
+fn strip_tweak_of(tweaked: Option<&NlaStrip>, strip: &NlaStrip) -> StripTweak {
+    let Some(tweaked) = tweaked else { return StripTweak::None };
+
+    if std::ptr::eq(tweaked, strip) {
+        return StripTweak::Tweaked;
+    }
+
+    if strip.action.is_some() && strip.action == tweaked.action {
+        StripTweak::SharesTheTweakedAction
+    } else {
+        StripTweak::None
+    }
+}
+
+fn is_the_active_group(engine: &dyn SnapshotReads, kind: &AnimationChannelKind) -> bool {
+    let AnimationChannelKind::Group { action, slot, group, .. } = kind else { return false };
+
+    engine
+        .action(*action)
+        .and_then(|found| found.slot(*slot))
+        .and_then(|found| found.groups.iter().find(|candidate| candidate.name == *group))
+        .is_some_and(|found| found.active)
+}
+
 pub fn strips_of(engine: &dyn SnapshotReads, kind: &AnimationChannelKind) -> Vec<StripBox> {
     let AnimationChannelKind::NlaTrack { owner, track } = kind else { return Vec::new() };
-    let Some(found) = engine.animation_data(*owner).and_then(|animation| animation.tracks.get(*track)) else {
-        return Vec::new();
-    };
+    let Some(animation) = engine.animation_data(*owner) else { return Vec::new() };
+    let Some(found) = animation.tracks.get(*track) else { return Vec::new() };
+    let tweaked = animation.tweaked_strip();
 
     found
         .strips
@@ -259,6 +289,7 @@ pub fn strips_of(engine: &dyn SnapshotReads, kind: &AnimationChannelKind) -> Vec
             active: strip.active,
             muted: strip.muted,
             look: StripLook::of_name(&serde_name_of(&strip.kind)),
+            tweak: strip_tweak_of(tweaked, strip),
             influence: strip
                 .curves
                 .iter()
@@ -288,6 +319,7 @@ pub fn channel_lines_of(
                 kind: line_kind_of(&row.kind),
                 depth: row.depth,
                 selected: row.selected,
+                active: is_the_active_group(engine, &row.kind),
                 expanded: row.expanded,
                 muted: row.muted,
                 locked: row.locked,

@@ -28,7 +28,7 @@ impl PartRegion for AnimationEditorsRegion {
     }
 
     fn part_tree(&self) -> Option<PartTreeView<'_>> {
-        Some(PartTreeView::of_sections(AnimationEditorsRegion::part_tree(self), Some(canvas_back())))
+        Some(PartTreeView::of_sections(AnimationEditorsRegion::part_tree(self), Some(canvas_back(self.editor()))))
     }
 
     fn panel_trees(&self) -> Vec<&KeptRegion> {

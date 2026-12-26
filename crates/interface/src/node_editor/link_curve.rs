@@ -4,8 +4,8 @@ use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface_draw::point_rect::RegionPoint;
 
 use crate::node_editor::node_editor_colours::{
-    WIRE_INVALID, WIRE_MUTED, WIRE_SELECTED, edge_select, faded, mixed, socket_colour, wire_plain_colour,
-    wire_shadow_colour,
+    WIRE_INVALID, WIRE_MUTED, WIRE_SELECTED, dash_gap_opacity, edge_select, faded, mixed, noodle_curving,
+    socket_colour, wire_plain_colour, wire_shadow_colour,
 };
 use crate::node_editor::node_editor_snapshot::DrawnLink;
 use crate::node_editor::node_metrics::NodeMetrics;
@@ -16,7 +16,10 @@ const LINK_WIDTH_POINTS: f32 = 2.5;
 const FIELD_WIDTH_FACTOR: f32 = 0.7;
 const DASH_LENGTH_PIXELS: f32 = 10.0;
 const DASH_DRAWN_SHARE: f32 = 0.75;
-const DASH_GAP_OPACITY: f32 = 0.5;
+const FLATTEST_CURVING: f64 = 1.0;
+const SLOPE_CLAMP_START: f64 = 4.5;
+const SLOPE_CLAMP_PER_CURVING: f64 = 0.25;
+const HANDLE_SHARE_PER_CURVING: f64 = 0.1;
 const SHADOW_WIDTH_POINTS: f32 = 2.0;
 const SMALLEST_DASH_STEP_POINTS: f32 = 0.25;
 
@@ -28,8 +31,24 @@ fn along_segment(pair: &[RegionPoint], t: f32) -> RegionPoint {
     RegionPoint { x: pair[0].x + (pair[1].x - pair[0].x) * t, y: pair[0].y + (pair[1].y - pair[0].y) * t }
 }
 
+pub fn control_points_of(start: ScreenPoint, end: ScreenPoint, curving: f64) -> [ScreenPoint; 4] {
+    if curving < FLATTEST_CURVING {
+        let between = |t: f64| ScreenPoint::new(start.x + (end.x - start.x) * t, start.y + (end.y - start.y) * t);
+
+        return [start, between(1.0 / 3.0), between(2.0 / 3.0), end];
+    }
+
+    let distance_x = (end.x - start.x).abs();
+    let distance_y = (end.y - start.y).abs();
+    let slope = if distance_x > 0.0 { distance_y / distance_x } else { 0.0 };
+    let clamp = (slope * (SLOPE_CLAMP_START - SLOPE_CLAMP_PER_CURVING * curving)).min(1.0);
+    let handle = curving * HANDLE_SHARE_PER_CURVING * distance_x * clamp;
+
+    [start, ScreenPoint::new(start.x + handle, start.y), ScreenPoint::new(end.x - handle, end.y), end]
+}
+
 pub fn link_points(start: RegionPoint, end: RegionPoint) -> [RegionPoint; LINK_SEGMENTS + 1] {
-    let handle = NodeLinkCurve::control_points(screen_point_of(start), screen_point_of(end));
+    let handle = control_points_of(screen_point_of(start), screen_point_of(end), noodle_curving());
 
     std::array::from_fn(|step| {
         let sampled = NodeLinkCurve::point_at(&handle, step as f64 / LINK_SEGMENTS as f64);
@@ -78,7 +97,7 @@ pub fn link_look(
         end_colour,
         width_points,
         dash_length_points,
-        dash_gap_opacity: if link.field { DASH_GAP_OPACITY } else { 1.0 },
+        dash_gap_opacity: if link.field { dash_gap_opacity() } else { 1.0 },
     }
 }
 
@@ -130,5 +149,32 @@ impl NodePainter<'_> {
 
             walked += length;
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn no_curving_lays_a_link_straight_and_more_curving_reaches_further() {
+        let start = ScreenPoint::new(0.0, 0.0);
+        let end = ScreenPoint::new(30.0, 60.0);
+        let straight = control_points_of(start, end, 0.0);
+        let gentle = control_points_of(start, end, 2.0);
+        let strong = control_points_of(start, end, 4.0);
+
+        assert_eq!((straight[1].x, straight[1].y), (10.0, 20.0));
+        assert_eq!((straight[2].x, straight[2].y), (20.0, 40.0));
+        assert_eq!((gentle[1].x, gentle[1].y), (6.0, 0.0));
+        assert_eq!((strong[1].x, strong[1].y), (12.0, 0.0));
+    }
+
+    #[test]
+    fn the_default_curving_is_the_curve_the_engine_picks_links_on() {
+        let start = ScreenPoint::new(3.0, 8.0);
+        let end = ScreenPoint::new(90.0, 41.0);
+
+        assert_eq!(control_points_of(start, end, NodeLinkCurve::CURVING), NodeLinkCurve::control_points(start, end));
     }
 }

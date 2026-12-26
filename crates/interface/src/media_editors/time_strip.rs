@@ -8,11 +8,12 @@ use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::animation_editors::animation_snapshot::FrameRange;
 use crate::media_editors::clip_canvas_snapshot::ClipSceneClock;
-use crate::media_editors::media_colours::{PLAYHEAD_SHADOW, PLAYHEAD_TEXT, playhead_colour, scrub_back, scrub_text};
+use crate::media_editors::media_colours::{PLAYHEAD_SHADOW, playhead_colour, playhead_text, scrub_back, scrub_text};
 use crate::media_editors::media_geometry::SCRUB_HEIGHT_POINTS;
 use crate::media_editors::media_painter::MediaPainter;
 use crate::region::frame_clock::FrameClock;
 use crate::timeline::frame_view::{FrameView, visible_multiples};
+use melyth_foundation::interface_theme::space_colours::SpaceKind;
 
 pub const SMALLEST_GRID_GAP_POINTS: f32 = 45.0;
 const RULER_BASELINE_BELOW_CENTRE_POINTS: f32 = 4.0;
@@ -24,6 +25,7 @@ pub struct TimeStrip {
     pub frames: FrameView,
     pub clock: FrameClock,
     pub current_frame: f32,
+    pub space: SpaceKind,
 }
 
 impl TimeStrip {
@@ -51,6 +53,7 @@ pub fn paint_clip_time(
         frames: FrameView { range: FrameRange { first, last }, width_points: body.width },
         clock,
         current_frame,
+        space: SpaceKind::Clip,
     };
     let major = shown.major_step(painter);
 
@@ -118,5 +121,5 @@ pub fn paint_playhead(painter: &mut MediaPainter<'_>, shown: &TimeStrip) {
 
     let baseline = strip.y + 0.5 * strip.height + PLAYHEAD_TEXT_DROP_FACTOR * painter.text_size();
 
-    painter.push_text_at(label, RegionPoint { x: x - 0.5 * text_width, y: baseline }, PLAYHEAD_TEXT);
+    painter.push_text_at(label, RegionPoint { x: x - 0.5 * text_width, y: baseline }, playhead_text(shown.space));
 }

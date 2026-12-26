@@ -2,6 +2,7 @@ use crate::layout::default_theme::default_theme;
 use glam::Vec3;
 use melyth_foundation::color_models::{hsv_to_rgb, rgb_to_hsv};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_foundation::interface_theme::drawn_values::DrawnColour;
 use melyth_foundation::interface_theme::named_theme_colour::NamedThemeColour;
 use melyth_foundation::interface_theme::space_colours::{SpaceKind, space_colours};
 use melyth_foundation::interface_theme::space_theme_colour::SpaceThemeColour;
@@ -34,10 +35,14 @@ pub fn sequencer_back() -> Rgba {
     space_colours(SpaceKind::Sequencer).back
 }
 pub fn channel_back() -> Rgba {
-    default_theme().panel_header
+    static HELD: DrawnColour = DrawnColour::new("regions.channels.back");
+
+    HELD.rgba()
 }
 pub fn channel_text() -> Rgba {
-    space_colours(SpaceKind::Sequencer).text
+    static HELD: DrawnColour = DrawnColour::new("regions.channels.text");
+
+    HELD.rgba()
 }
 pub fn row_alternate() -> Rgba {
     static HELD: SpaceThemeColour =
@@ -73,7 +78,9 @@ pub fn playhead_colour() -> Rgba {
     HELD.drawn()
 }
 pub const PLAYHEAD_SHADOW: Rgba = rgba_of_hex(0x1c1c_1cff);
-pub const PLAYHEAD_TEXT: Rgba = rgba_of_hex(0xffff_ffff);
+pub fn playhead_text(space: SpaceKind) -> Rgba {
+    space_colours(space).header_text_highlighted
+}
 pub fn active_strip() -> Rgba {
     static HELD: SpaceThemeColour =
         SpaceThemeColour::new(SpaceKind::Sequencer, "active_strip", rgba_of_hex(0xffff_ffff));
@@ -116,7 +123,42 @@ pub const PREVIEW_CURSOR_WHITE: Rgba = rgba_of_hex(0xffff_ffff);
 pub const PREVIEW_CURSOR_RED: Rgba = rgba_of_hex(0xff00_00ff);
 
 pub fn clip_back() -> Rgba {
-    default_theme().panel_back
+    space_colours(SpaceKind::Clip).back
+}
+pub fn clip_text(highlighted: bool) -> Rgba {
+    let drawn = space_colours(SpaceKind::Clip);
+
+    if highlighted { drawn.text_highlighted } else { drawn.text }
+}
+pub fn clip_header() -> Rgba {
+    space_colours(SpaceKind::Clip).header
+}
+pub fn clip_grid() -> Rgba {
+    static HELD: DrawnColour = DrawnColour::new("clip_editor.grid");
+
+    HELD.rgba()
+}
+pub fn clip_metadata_text() -> Rgba {
+    static HELD: DrawnColour = DrawnColour::new("clip_editor.metadatatext");
+
+    HELD.rgba()
+}
+static CLIP_ROW_OF: [DrawnColour; 6] = [
+    DrawnColour::new("common.anim.channel"),
+    DrawnColour::new("common.anim.channel_selected"),
+    DrawnColour::new("common.anim.long_key"),
+    DrawnColour::new("common.anim.long_key_selected"),
+    DrawnColour::new("common.anim.keyframe"),
+    DrawnColour::new("common.anim.keyframe_selected"),
+];
+pub fn clip_channel_back(selected: bool) -> Rgba {
+    CLIP_ROW_OF[usize::from(selected)].rgba()
+}
+pub fn clip_segment_fill(selected: bool) -> Rgba {
+    CLIP_ROW_OF[2 + usize::from(selected)].rgba()
+}
+pub fn clip_keyframe_fill(selected: bool) -> Rgba {
+    CLIP_ROW_OF[4 + usize::from(selected)].rgba()
 }
 pub const CLIP_FRAME_EDGE: Rgba = rgba_of_hex(0x0000_00ff);
 

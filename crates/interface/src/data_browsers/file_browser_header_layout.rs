@@ -16,10 +16,8 @@ use crate::panels::row_look::RowLook;
 use melyth_foundation::interface_theme::space_colours::SpaceKind;
 use melyth_interface_draw::point_rect::PointRect;
 
-use crate::data_browsers::browser_colours::{
-    HOVER_HIGHLIGHT, active_outline, header_back, header_edge, row_text, row_text_highlight, selected_highlight,
-    side_back, text_dimmed,
-};
+use crate::data_browsers::browser_colours::{HOVER_HIGHLIGHT, active_outline, header_edge, side_back, text_dimmed};
+use crate::data_browsers::file_browser_colours::{header_back, row_text, row_text_highlight, selected_highlight};
 use crate::data_browsers::file_browser_commands::FileBrowserCommand;
 use crate::data_browsers::file_browser_commands::{
     ASSET_LIBRARY_PATH, DIRECTORY_PATH, DISPLAY_MODE_PATH, SEARCH_PATH, USE_FILTER_PATH, go_to_operator_id,
