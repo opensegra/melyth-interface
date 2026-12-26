@@ -407,8 +407,8 @@ node	body	2		prop	settings.clump_factor	ParticleSettings.clump_factor	-	slider
 node	body	2		prop	settings.clump_shape	ParticleSettings.clump_shape	-	slider
 node	body	1	$settings.child_type == "SIMPLE"	prop	settings.twist	ParticleSettings.twist	-	
 node	body	1	$settings.child_type == "SIMPLE"	prop	settings.use_twist_curve	ParticleSettings.use_twist_curve	-	
-node	body	0	$settings.use_clump_curve	operator	template.curve_mapping	Curve Mapping		
-node	body	0	$settings.child_type == "SIMPLE" && $settings.use_twist_curve	operator	template.curve_mapping	Curve Mapping		
+node	body	0	$settings.use_clump_curve	operator	template.curve_mapping.particle_clump	Curve Mapping		
+node	body	0	$settings.child_type == "SIMPLE" && $settings.use_twist_curve	operator	template.curve_mapping.particle_twist	Curve Mapping		
 subpanel	Clump Noise	34	$settings.child_type == "SIMPLE" || $settings.child_type == "INTERPOLATED"	1	PARTICLE_PT_children_clumping_noise
 node	header	0		prop	settings.use_clump_noise	ParticleSettings.use_clump_noise		
 node	body	0		prop	settings.clump_noise_size	ParticleSettings.clump_noise_size	-	

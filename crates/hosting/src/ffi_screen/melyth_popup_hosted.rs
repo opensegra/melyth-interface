@@ -339,6 +339,7 @@ fn deliver_viewport_events(
                     PressedOperation::Chrome(_)
                     | PressedOperation::Setting(_)
                     | PressedOperation::AreaDrag(_)
+                    | PressedOperation::RampStop { .. }
                     | PressedOperation::ListRow(_) => {
                         changed |= applied_pressed_in_chrome(melyth, host.view, &operation);
                     }

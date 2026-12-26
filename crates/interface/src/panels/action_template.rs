@@ -5,9 +5,12 @@ use crate::operations::row_operation::PanelTemplate;
 use crate::panels::data_block_template::data_block_template;
 use crate::panels::panel_row::PanelRow;
 use crate::panels::properties_content::PropertiesContent;
+use crate::panels::template_widgets::curve_node;
 
 pub const ACTION_FAMILY: &str = "action";
 pub const ACTION_SLOT_FAMILY: &str = "action_slot";
+pub const PARTICLE_CLUMP_CURVE: &str = "particle_clump";
+pub const PARTICLE_TWIST_CURVE: &str = "particle_twist";
 
 pub fn action_row_key(family: &str, owner: &str) -> String {
     format!("{family}.{owner}")
@@ -17,7 +20,7 @@ pub fn tab_subject(tab_family: &str, subject: &str) -> String {
     format!("{tab_family}.{subject}")
 }
 
-pub fn with_action_rows(rows: Vec<PanelRow>, tab_family: &str, content: &PropertiesContent) -> Vec<PanelRow> {
+pub fn with_card_templates(rows: Vec<PanelRow>, tab_family: &str, content: &PropertiesContent) -> Vec<PanelRow> {
     rows.into_iter()
         .flat_map(|row| match row {
             PanelRow::Operator {
@@ -25,14 +28,22 @@ pub fn with_action_rows(rows: Vec<PanelRow>, tab_family: &str, content: &Propert
                 enabled: true,
                 ..
             } => action_template_rows(tab_family, &choice, content),
+            PanelRow::Operator {
+                operation: PressedOperation::Template { template: PanelTemplate::CurveMapping, choice },
+                ..
+            } if !choice.is_empty() => content.curve_of(&choice.text()).map(curve_node).into_iter().collect(),
             PanelRow::Row { children, aligned } => {
-                vec![PanelRow::Row { children: with_action_rows(children, tab_family, content), aligned }]
+                vec![PanelRow::Row { children: with_card_templates(children, tab_family, content), aligned }]
             }
             PanelRow::Column { children, aligned, heading } => {
-                vec![PanelRow::Column { children: with_action_rows(children, tab_family, content), aligned, heading }]
+                vec![PanelRow::Column {
+                    children: with_card_templates(children, tab_family, content),
+                    aligned,
+                    heading,
+                }]
             }
             PanelRow::Shown { condition, children } => {
-                vec![PanelRow::Shown { condition, children: with_action_rows(children, tab_family, content) }]
+                vec![PanelRow::Shown { condition, children: with_card_templates(children, tab_family, content) }]
             }
             other => vec![other],
         })
@@ -59,6 +70,7 @@ pub fn action_template_rows(tab_family: &str, choice: &OperatorChoice, content: 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::panels::properties_content::CurveContent;
 
     fn content_with(names: &[(&str, &str)]) -> PropertiesContent {
         PropertiesContent {
@@ -131,9 +143,30 @@ mod tests {
             enabled: true,
         };
         let column = PanelRow::Column { children: vec![row], aligned: true, heading: None };
-        let expanded = with_action_rows(vec![column], "particles", &content_with(&[]));
+        let expanded = with_card_templates(vec![column], "particles", &content_with(&[]));
 
         assert!(format!("{expanded:?}").contains("template_id.action.shape_keys.2"));
+    }
+
+    #[test]
+    fn a_particle_card_draws_the_curve_its_row_names() {
+        let row = |name: &str| PanelRow::Operator {
+            operation: PressedOperation::Template {
+                template: PanelTemplate::CurveMapping,
+                choice: OperatorChoice::parse_choice(name),
+            },
+            label: String::new(),
+            icon: None,
+            enabled: true,
+        };
+        let content = PropertiesContent {
+            curves: vec![(PARTICLE_CLUMP_CURVE.to_owned(), CurveContent::default())],
+            ..PropertiesContent::default()
+        };
+        let drawn = |name: &str| with_card_templates(vec![row(name)], "particles", &content);
+
+        assert!(matches!(drawn(PARTICLE_CLUMP_CURVE).as_slice(), [PanelRow::CurveMapping { .. }]));
+        assert!(drawn(PARTICLE_TWIST_CURVE).is_empty());
     }
 
     #[test]

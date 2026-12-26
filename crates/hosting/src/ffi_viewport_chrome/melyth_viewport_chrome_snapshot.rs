@@ -268,6 +268,9 @@ pub fn applied_pressed_in_chrome(melyth: &mut MelythEngine, view: Option<u32>, o
             ChromeCommand::EditProfile { drag: drag.clone(), adjusts_last_operation: false }
         }
         PressedOperation::ListRow(row) => return melyth_viewport_panels_glue::applied_list_row(melyth, row),
+        PressedOperation::RampStop { ramp, edit } => {
+            return melyth_viewport_tool_header_glue::apply_ramp_stop(melyth, ramp, *edit);
+        }
         PressedOperation::Template { .. } => {
             let asked = template_operator_request(&*melyth.engine.published_snapshot(), operation);
 
@@ -295,7 +298,7 @@ pub fn applied_chrome_command(melyth: &mut MelythEngine, command: ChromeCommand)
             melyth_viewport_suggestions_glue::applied_suggested_step(melyth, index)
         }
         ChromeCommand::EditProfile { drag, adjusts_last_operation } => {
-            melyth_viewport_tool_header_glue::apply_profile_edit(melyth, &drag, adjusts_last_operation)
+            melyth_viewport_tool_header_glue::apply_area_drag(melyth, &drag, adjusts_last_operation)
         }
         _ => false,
     }
@@ -306,7 +309,7 @@ pub fn applied_chrome_command_in_view(melyth: &mut MelythEngine, view: u32, comm
         return apply_mode(melyth, *mode);
     }
     if let ChromeCommand::EditProfile { drag, adjusts_last_operation } = &command {
-        return melyth_viewport_tool_header_glue::apply_profile_edit(melyth, drag, *adjusts_last_operation);
+        return melyth_viewport_tool_header_glue::apply_area_drag(melyth, drag, *adjusts_last_operation);
     }
     if let ChromeCommand::ChangeSetting { change } = &command {
         return apply_setting_change(melyth, Some(view), change);

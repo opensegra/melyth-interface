@@ -1,4 +1,6 @@
 use crate::ffi_host::melyth_engine::MelythEngine;
+use crate::ffi_viewport_chrome::melyth_viewport_chrome_snapshot::melyth_viewport_panels_glue::apply_chrome_action;
+use crate::interface_region_content::melyth_region_properties::melyth_region_content::properties_content_of;
 use melyth_action_values::document::workspace_tool_type::WorkspaceToolType;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_interface::viewport_chrome::viewport_setting_press::{profile_edit_plan, tool_settings_plan};
@@ -13,6 +15,10 @@ use melyth_foundation::names::variant_names::variant_name;
 use melyth_interface_draw::area_drag::AreaDrag;
 use melyth_interface_draw::layout_tree::PropertyControl;
 
+use melyth_interface::operations::row_operation::RampEdit;
+use melyth_interface::region::color_ramp_content::RAMP_PREFIX;
+use melyth_interface::region::melyth_region_modifier_content::CURVE_MAPPING_PREFIX;
+use melyth_interface::region::melyth_region_widgets::{area_drag_request, ramp_stop_request};
 use melyth_interface::region::stroke_brush_owner::{stroke_brush_name, stroke_brush_type};
 use melyth_interface::region::unified_paint_owner::paint_owner_root_of;
 use melyth_interface::viewport_chrome::annotation_tool_header::annotation_header_rows;
@@ -186,8 +192,25 @@ pub fn apply_tool_header_setting(melyth: &mut MelythEngine, key: &str, shown: &S
     }
 }
 
-pub fn apply_profile_edit(melyth: &mut MelythEngine, drag: &AreaDrag, adjusts_last_operation: bool) -> bool {
-    let plan = profile_edit_plan(&*melyth.engine.published_snapshot(), drag, adjusts_last_operation);
+pub fn apply_ramp_stop(melyth: &mut MelythEngine, ramp: &str, edit: RampEdit) -> bool {
+    let snapshot = melyth.engine.published_snapshot();
+    let content = properties_content_of(&*snapshot, snapshot.active_part(), None);
+
+    ramp_stop_request(&content, ramp, edit).is_some_and(|action| apply_chrome_action(melyth, action))
+}
+
+pub fn apply_area_drag(melyth: &mut MelythEngine, drag: &AreaDrag, adjusts_last_operation: bool) -> bool {
+    let snapshot = melyth.engine.published_snapshot();
+    let edits_shown_curve =
+        [CURVE_MAPPING_PREFIX, RAMP_PREFIX].iter().any(|prefix| drag.control_id.starts_with(prefix));
+
+    if edits_shown_curve && !adjusts_last_operation {
+        let content = properties_content_of(&*snapshot, snapshot.active_part(), None);
+
+        return area_drag_request(&content, drag).is_some_and(|action| apply_chrome_action(melyth, action));
+    }
+
+    let plan = profile_edit_plan(&*snapshot, drag, adjusts_last_operation);
 
     melyth.engine.perform_press_plan(plan)
 }

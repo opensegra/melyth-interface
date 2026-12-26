@@ -34,6 +34,7 @@ use melyth_interface::region::palette_requests::add_palette;
 use melyth_interface::region::path_key_quoting::quoted;
 use melyth_interface::region::pointer_pickers::{DATA_POINTER, TEXTURE_POINTER, add_pointer_pickers};
 use melyth_interface::region::repeated_row_content::add_repeated_rows;
+use melyth_interface::region::scene_curve_content::add_scene_curves;
 use melyth_interface::region::shape_key_rows::shape_key_owner_roots;
 use melyth_interface::region::strip_modifier_content::add_strip_modifier_content;
 use melyth_interface::region::strip_tab_content::add_strip_tab_content;
@@ -109,6 +110,7 @@ pub fn properties_content_of(
 
     add_collection_exporters(engine, &mut content);
     add_widget_content(engine, mode, None, texture.as_ref().map(|shown| shown.id), &mut content);
+    add_scene_curves(engine, mode, part, &mut content);
 
     let mut owner_roots: Vec<(&str, String)> = vec![
         ("ToolSettings", "scene.tool_settings".to_owned()),

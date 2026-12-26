@@ -14121,3 +14121,18 @@ A modifier field that names a vertex group, UV map, bone, layer or object path i
 Action constraint's Slot is a search list as well.
 
 **Proved by** `a_transform_cache_card_shows_its_file_and_scale`, `a_widget_key_names_its_stack_and_place`: written, not yet run.
+
+## D-23313 · Every curve panel draws its own curve, and curves in 3D view popovers can be dragged
+
+**Where:** `crates/interface/src/region/scene_curve_content.rs`, `crates/interface/src/panels/template_widgets.rs`, `crates/hosting/src/ffi_viewport_chrome/melyth_viewport_chrome_snapshot/melyth_viewport_tool_header_glue.rs`
+
+2026-12-26: seven panels had a curve row and no curve: both motion blur shutter curves, the color management curves, the cavity curves of
+auto-masking and of texture paint masking, the weight gradient falloff and the Multi Frame falloff. The particle Clump and Twist curves and a
+curve object's custom bevel profile were empty as well. Their curves come from the engine's `widget_curves`, the paint settings and the tool
+settings, and each names its owner, so a drag edits that curve. A particle card's row says which of the two curves it draws.
+
+In the 3D view's header and popovers every curve drag edited the Bevel tool's custom profile, whichever curve was dragged. A drag now goes to
+the curve or color ramp its control names; only the profile widget edits the profile. The add and remove buttons of a ramp work there too.
+
+**Proved by** `a_press_on_a_particle_curve_edits_the_curve_of_its_settings`, `a_press_on_the_bevel_profile_edits_the_profile_of_its_curve`,
+`a_particle_card_draws_the_curve_its_row_names`: written, not yet run.
