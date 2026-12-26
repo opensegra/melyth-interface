@@ -106,12 +106,42 @@ pub fn footer_text() -> Rgba {
 pub fn console_back() -> Rgba {
     space_colours(SpaceKind::Console).back
 }
-pub const CONSOLE_OUTPUT: Rgba = rgba_from_hex(0x71a8_ffff);
-pub const CONSOLE_INPUT: Rgba = rgba_from_hex(0xf2f2_f2ff);
-pub const CONSOLE_INFO: Rgba = rgba_from_hex(0x95d6_00ff);
-pub const CONSOLE_ERROR: Rgba = rgba_from_hex(0xff4d_84ff);
-pub const CONSOLE_CURSOR: Rgba = rgba_from_hex(0x71a8_ffff);
-pub const CONSOLE_SELECT: Rgba = rgba_from_hex(0xffff_ff30);
+pub fn console_output_colour() -> Rgba {
+    static HELD: SpaceThemeColour =
+        SpaceThemeColour::new(SpaceKind::Console, "console_output", rgba_from_hex(0x71a8_ffff));
+
+    HELD.drawn()
+}
+pub fn console_input_colour() -> Rgba {
+    static HELD: SpaceThemeColour =
+        SpaceThemeColour::new(SpaceKind::Console, "console_input", rgba_from_hex(0xf2f2_f2ff));
+
+    HELD.drawn()
+}
+pub fn console_info_colour() -> Rgba {
+    static HELD: SpaceThemeColour =
+        SpaceThemeColour::new(SpaceKind::Console, "console_info", rgba_from_hex(0x95d6_00ff));
+
+    HELD.drawn()
+}
+pub fn console_error_colour() -> Rgba {
+    static HELD: SpaceThemeColour =
+        SpaceThemeColour::new(SpaceKind::Console, "console_error", rgba_from_hex(0xff4d_84ff));
+
+    HELD.drawn()
+}
+pub fn console_cursor_colour() -> Rgba {
+    static HELD: SpaceThemeColour =
+        SpaceThemeColour::new(SpaceKind::Console, "console_cursor", rgba_from_hex(0x71a8_ffff));
+
+    HELD.drawn()
+}
+pub fn console_select_colour() -> Rgba {
+    static HELD: SpaceThemeColour =
+        SpaceThemeColour::new(SpaceKind::Console, "console_select", rgba_from_hex(0xffff_ff30));
+
+    HELD.drawn()
+}
 
 pub fn info_back() -> Rgba {
     space_colours(SpaceKind::Info).back
@@ -119,10 +149,46 @@ pub fn info_back() -> Rgba {
 pub fn info_text() -> Rgba {
     space_colours(SpaceKind::Info).text
 }
-pub const INFO_SELECTED: Rgba = rgba_from_hex(0x3b56_89ff);
-pub const INFO_SELECTED_TEXT: Rgba = rgba_from_hex(0xffff_ffff);
-pub const INFO_ICON_TEXT: Rgba = rgba_from_hex(0xffff_ffff);
-pub const INFO_OPERATOR: Rgba = rgba_from_hex(0x2352_66ff);
+pub fn info_selected_colour() -> Rgba {
+    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Info, "info_selected", rgba_from_hex(0x3b56_89ff));
+
+    HELD.drawn()
+}
+pub fn info_selected_text_colour() -> Rgba {
+    static HELD: SpaceThemeColour =
+        SpaceThemeColour::new(SpaceKind::Info, "info_selected_text", rgba_from_hex(0xffff_ffff));
+
+    HELD.drawn()
+}
+pub fn info_operator_text_colour() -> Rgba {
+    static HELD: SpaceThemeColour =
+        SpaceThemeColour::new(SpaceKind::Info, "info_operator_text", rgba_from_hex(0xffff_ffff));
+
+    HELD.drawn()
+}
+pub fn info_info_text_colour() -> Rgba {
+    static HELD: SpaceThemeColour =
+        SpaceThemeColour::new(SpaceKind::Info, "info_info_text", rgba_from_hex(0xffff_ffff));
+
+    HELD.drawn()
+}
+pub fn info_warning_text_colour() -> Rgba {
+    static HELD: SpaceThemeColour =
+        SpaceThemeColour::new(SpaceKind::Info, "info_warning_text", rgba_from_hex(0xffff_ffff));
+
+    HELD.drawn()
+}
+pub fn info_error_text_colour() -> Rgba {
+    static HELD: SpaceThemeColour =
+        SpaceThemeColour::new(SpaceKind::Info, "info_error_text", rgba_from_hex(0xffff_ffff));
+
+    HELD.drawn()
+}
+pub fn info_operator_colour() -> Rgba {
+    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Info, "info_operator", rgba_from_hex(0x2352_66ff));
+
+    HELD.drawn()
+}
 pub const INFO_INFO: Rgba = rgba_from_hex(0x2848_7dff);
 pub const INFO_WARNING: Rgba = rgba_from_hex(0xac87_37ff);
 pub const INFO_ERROR: Rgba = rgba_from_hex(0x9916_16ff);

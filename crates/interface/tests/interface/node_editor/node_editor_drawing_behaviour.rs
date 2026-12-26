@@ -1,5 +1,3 @@
-use melyth_interface_draw::draw_list::{DrawItem, LineSegment, PictureId, RoundBox, RoundedCorners};
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_draw_list::widget_colours::InterfaceTheme;
 use melyth_interface::glyph_atlas::GlyphAtlas;
@@ -12,6 +10,8 @@ use melyth_interface::node_editor::node_editor_snapshot::{
     DrawnLink, DrawnNode, DrawnSocket, NodeEditorKind, NodeEditorSnapshot, NodeHeaderSnapshot, TreeRect, ZoneShape,
 };
 use melyth_interface::node_editor::node_metrics::{FILL_PADDING_VIEW_UNITS, NodeMetrics, PREVIEW_OUTLINE_VIEW_UNITS};
+use melyth_interface_draw::draw_list::{DrawItem, LineSegment, PictureId, RoundBox, RoundedCorners};
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 const SYSTEM_FONT_PATH: &str = "/System/Library/Fonts/SFNS.ttf";
 const REGION_VIEW: RegionView = RegionView { width_points: 800.0, height_points: 600.0, scroll_y_points: 0.0 };
@@ -410,6 +410,7 @@ fn a_zone_is_filled_once_and_lends_its_outline_to_the_nodes_inside_it() -> TestO
     snapshot.zones = vec![ZoneShape {
         outline: vec![[-40.0, 40.0], [200.0, 40.0], [200.0, -160.0], [-40.0, -160.0]],
         colour: zone_colour,
+        theme_path: "",
         invalid: false,
     }];
 

@@ -2,6 +2,7 @@ use crate::layout::default_theme::default_theme;
 use glam::Vec3;
 use melyth_foundation::color_models::{hsv_to_rgb, rgb_to_hsv};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_foundation::interface_theme::named_theme_colour::NamedThemeColour;
 use melyth_foundation::interface_theme::space_colours::{SpaceKind, space_colours};
 use melyth_foundation::interface_theme::space_theme_colour::SpaceThemeColour;
 
@@ -61,8 +62,16 @@ pub const COMPOSED_CACHE: Rgba = rgba_of_hex(0x6c6c_d2ff);
 pub const SOURCE_CACHE_BACK: Rgba = rgba_of_hex(0xff19_0519);
 pub const SOURCE_CACHE: Rgba = rgba_of_hex(0xff19_0564);
 pub const OUTSIDE_RANGE: Rgba = rgba_of_hex(0x0000_0040);
-pub const OUTSIDE_PREVIEW: Rgba = rgba_of_hex(0x8834_0048);
-pub const PLAYHEAD: Rgba = rgba_of_hex(0x4772_b3ff);
+pub fn outside_preview_colour() -> Rgba {
+    static HELD: NamedThemeColour = NamedThemeColour::new("common.anim.preview_range", rgba_of_hex(0x8834_0048));
+
+    HELD.drawn()
+}
+pub fn playhead_colour() -> Rgba {
+    static HELD: NamedThemeColour = NamedThemeColour::new("common.anim.playhead", rgba_of_hex(0x4772_b3ff));
+
+    HELD.drawn()
+}
 pub const PLAYHEAD_SHADOW: Rgba = rgba_of_hex(0x1c1c_1cff);
 pub const PLAYHEAD_TEXT: Rgba = rgba_of_hex(0xffff_ffff);
 pub fn active_strip() -> Rgba {
@@ -177,37 +186,67 @@ pub fn tab_strip_back() -> Rgba {
     default_theme().sidebar_tab_back
 }
 
+static STRIP_FILLS: [SpaceThemeColour; 11] = [
+    SpaceThemeColour::new(SpaceKind::Sequencer, "movie", rgba_of_hex(0x6282_a3ff)),
+    SpaceThemeColour::new(SpaceKind::Sequencer, "movieclip", rgba_of_hex(0x8f6e_56ff)),
+    SpaceThemeColour::new(SpaceKind::Sequencer, "mask", rgba_of_hex(0x8f56_56ff)),
+    SpaceThemeColour::new(SpaceKind::Sequencer, "image", rgba_of_hex(0x8c54_8cff)),
+    SpaceThemeColour::new(SpaceKind::Sequencer, "scene", rgba_of_hex(0x9999_99ff)),
+    SpaceThemeColour::new(SpaceKind::Sequencer, "audio", rgba_of_hex(0x568f_6dff)),
+    SpaceThemeColour::new(SpaceKind::Sequencer, "effect", rgba_of_hex(0x7b5f_80ff)),
+    SpaceThemeColour::new(SpaceKind::Sequencer, "transition", rgba_of_hex(0x867a_ccff)),
+    SpaceThemeColour::new(SpaceKind::Sequencer, "meta", rgba_of_hex(0x7b99_5cff)),
+    SpaceThemeColour::new(SpaceKind::Sequencer, "text_strip", rgba_of_hex(0x9f92_6fff)),
+    SpaceThemeColour::new(SpaceKind::Sequencer, "color_strip", rgba_of_hex(0x9999_5cff)),
+];
+
 pub fn strip_fill_of(kind: ShownStripKind) -> Rgba {
-    match kind {
-        ShownStripKind::Movie => rgba_of_hex(0x6282_a3ff),
-        ShownStripKind::MovieClip => rgba_of_hex(0x8f6e_56ff),
-        ShownStripKind::Mask => rgba_of_hex(0x8f56_56ff),
-        ShownStripKind::Image => rgba_of_hex(0x8c54_8cff),
-        ShownStripKind::Scene => rgba_of_hex(0x9999_99ff),
-        ShownStripKind::Sound => rgba_of_hex(0x568f_6dff),
-        ShownStripKind::Effect => rgba_of_hex(0x7b5f_80ff),
-        ShownStripKind::Transition => rgba_of_hex(0x867a_ccff),
-        ShownStripKind::Meta => rgba_of_hex(0x7b99_5cff),
-        ShownStripKind::Text => rgba_of_hex(0x9f92_6fff),
-        ShownStripKind::Colour => rgba_of_hex(0x9999_5cff),
-    }
+    let row = match kind {
+        ShownStripKind::Movie => 0,
+        ShownStripKind::MovieClip => 1,
+        ShownStripKind::Mask => 2,
+        ShownStripKind::Image => 3,
+        ShownStripKind::Scene => 4,
+        ShownStripKind::Sound => 5,
+        ShownStripKind::Effect => 6,
+        ShownStripKind::Transition => 7,
+        ShownStripKind::Meta => 8,
+        ShownStripKind::Text => 9,
+        ShownStripKind::Colour => 10,
+    };
+
+    STRIP_FILLS[row].drawn()
 }
 
 const CURRENT_SCENE_SHADE: f32 = 20.0 / 255.0;
 
+static STRIP_TAG_FILLS: [NamedThemeColour; 9] = [
+    NamedThemeColour::new("strip_color.0.color", rgba_of_hex(0xcc5a_52ff)),
+    NamedThemeColour::new("strip_color.1.color", rgba_of_hex(0xcc8a_48ff)),
+    NamedThemeColour::new("strip_color.2.color", rgba_of_hex(0xb3a3_3fff)),
+    NamedThemeColour::new("strip_color.3.color", rgba_of_hex(0x5c99_5cff)),
+    NamedThemeColour::new("strip_color.4.color", rgba_of_hex(0x519f_ccff)),
+    NamedThemeColour::new("strip_color.5.color", rgba_of_hex(0x8d59_daff)),
+    NamedThemeColour::new("strip_color.6.color", rgba_of_hex(0xc673_b8ff)),
+    NamedThemeColour::new("strip_color.7.color", rgba_of_hex(0x9969_52ff)),
+    NamedThemeColour::new("strip_color.8.color", rgba_of_hex(0x8080_80ff)),
+];
+
 pub fn colour_tag_fill(tag: StripColourTag) -> Option<Rgba> {
-    match tag {
-        StripColourTag::None => None,
-        StripColourTag::Colour01 => Some(rgba_of_hex(0xcc5a_52ff)),
-        StripColourTag::Colour02 => Some(rgba_of_hex(0xcc8a_48ff)),
-        StripColourTag::Colour03 => Some(rgba_of_hex(0xb3a3_3fff)),
-        StripColourTag::Colour04 => Some(rgba_of_hex(0x5c99_5cff)),
-        StripColourTag::Colour05 => Some(rgba_of_hex(0x519f_ccff)),
-        StripColourTag::Colour06 => Some(rgba_of_hex(0x8d59_daff)),
-        StripColourTag::Colour07 => Some(rgba_of_hex(0xc673_b8ff)),
-        StripColourTag::Colour08 => Some(rgba_of_hex(0x9969_52ff)),
-        StripColourTag::Colour09 => Some(rgba_of_hex(0x8080_80ff)),
-    }
+    let row = match tag {
+        StripColourTag::None => return None,
+        StripColourTag::Colour01 => 0,
+        StripColourTag::Colour02 => 1,
+        StripColourTag::Colour03 => 2,
+        StripColourTag::Colour04 => 3,
+        StripColourTag::Colour05 => 4,
+        StripColourTag::Colour06 => 5,
+        StripColourTag::Colour07 => 6,
+        StripColourTag::Colour08 => 7,
+        StripColourTag::Colour09 => 8,
+    };
+
+    Some(STRIP_TAG_FILLS[row].drawn())
 }
 
 pub fn hue_offset_applied(colour: Rgba, hue_offset_turns: f32) -> Rgba {

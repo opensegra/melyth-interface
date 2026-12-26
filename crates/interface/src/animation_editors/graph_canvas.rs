@@ -7,8 +7,8 @@ use crate::animation_editors::animation_snapshot::{
 };
 use crate::animation_editors::canvas_axes::CanvasAxes;
 use crate::animation_editors::editor_colours::{
-    CURSOR_LINE, CURVE_DEFAULT, HANDLE_VERTEX, HANDLE_VERTEX_SELECTED, LOCAL_VIEW_TEXT, TRANSPARENT, VERTEX,
-    VERTEX_SELECTED, key_handle_colour_of, with_alpha,
+    CURVE_DEFAULT, LOCAL_VIEW_TEXT, TRANSPARENT, cursor_line_colour, handle_vertex_colour,
+    handle_vertex_selected_colour, key_handle_colour_of, vertex_colour, vertex_selected_colour, with_alpha,
 };
 use crate::animation_editors::editor_geometry::EditorGeometry;
 use crate::animation_editors::editor_painter::EditorPainter;
@@ -67,7 +67,7 @@ pub fn lay_out_graph(
 
     if editor == AnimationEditorKind::Graph && display.show_cursor {
         let y = axes.y_of_value(snapshot.cursor_value).floor() + 0.5;
-        painter.push_horizontal_line(y, plot.x, plot.max_x(), 1.0, CURSOR_LINE);
+        painter.push_horizontal_line(y, plot.x, plot.max_x(), 1.0, cursor_line_colour());
     }
 
     painter.pop_clip();
@@ -149,7 +149,7 @@ fn paint_curve(painter: &mut EditorPainter<'_>, axes: &CanvasAxes, curve: &Curve
 
                 painter.push_line(centre, end, HANDLE_ARM_POINTS, key_handle_colour_of(handle, picked));
 
-                let fill = if picked { HANDLE_VERTEX_SELECTED } else { HANDLE_VERTEX };
+                let fill = if picked { handle_vertex_selected_colour() } else { handle_vertex_colour() };
 
                 painter.push_disc(end, HANDLE_RADIUS_POINTS, fill, TRANSPARENT);
             }
@@ -158,7 +158,7 @@ fn paint_curve(painter: &mut EditorPainter<'_>, axes: &CanvasAxes, curve: &Curve
             continue;
         }
 
-        let fill = if point.selected { VERTEX_SELECTED } else { VERTEX };
+        let fill = if point.selected { vertex_selected_colour() } else { vertex_colour() };
         let rect = PointRect::new(
             centre.x - VERTEX_HALF_POINTS,
             centre.y - VERTEX_HALF_POINTS,

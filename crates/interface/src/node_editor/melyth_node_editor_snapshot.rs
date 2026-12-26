@@ -275,6 +275,7 @@ fn node_of(node: &DrawnTreeNode) -> DrawnNode {
         shape,
         rect: TreeRect { left: node.rect[0], top: node.rect[1], width: node.rect[2], height: node.rect[3] },
         header_colour: Rgba::new(red, green, blue, 1.0),
+        header_theme_path: node.header_theme_path,
         custom_colour: node.custom_color.map(|[red, green, blue]| Rgba::new(red, green, blue, 1.0)),
         selected: node.selected,
         active: node.active,
@@ -327,7 +328,12 @@ fn link_of(link: &DrawnTreeLink) -> DrawnLink {
 fn zone_of(zone: &DrawnZone) -> ZoneShape {
     let [red, green, blue, share] = zone.color;
 
-    ZoneShape { outline: zone.outline.clone(), colour: Rgba::new(red, green, blue, share), invalid: zone.is_invalid }
+    ZoneShape {
+        outline: zone.outline.clone(),
+        colour: Rgba::new(red, green, blue, share),
+        theme_path: zone.theme_path,
+        invalid: zone.is_invalid,
+    }
 }
 
 fn group_of(drawing: &TreeDrawing, tree_type: NodeTreeType) -> GroupSnapshot {

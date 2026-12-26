@@ -13658,3 +13658,20 @@ Limits: a direction is three numbers, not a sphere to drag. Saving under a name 
 
 **Proved by** tests in `studio_light_rows.rs`, `solid_light_paths.rs`, `engine_preferences_tests.rs`, `name_dialog_form.rs` and
 `the_lights_section_lists_installed_lights_and_binds_the_light_editor`: written, not yet run.
+
+## D-22485 · Every editor's own colors, and the shared ones, follow the worn theme
+
+2026-12-26: the Themes section showed seven colors for each editor. It now also has the colors only one editor uses, a Common
+section for animation and curves, the marker colors, and the color sets of bones, collections and strips. Each row reads and
+writes the theme by its path.
+
+The editors drew most of these from fixed values. The dope sheet, Graph editor, nonlinear animation, timeline, sequencer,
+console, Info, UV and node editors and the Outliner's collection tags now read the theme, and so do node headers and zones.
+Three built-in values change with that: the preview range of the timeline and sequencer, the frame node's body and the
+selected UV vertex take the theme's colors.
+
+Limits: a row whose value nothing draws with is disabled and names issue #3248: the 3D Viewport's colors, the bone color sets,
+the sizes, and some others. The scroll bar color of the Text editor has no row.
+
+**Proved by** `a_theme_path_takes_the_definition_of_the_block_it_names` and `the_themes_section_binds_the_worn_theme`:
+written, not yet run.

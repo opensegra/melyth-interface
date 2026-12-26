@@ -6,9 +6,9 @@ use crate::animation_editors::animation_snapshot::{
 use crate::animation_editors::canvas_axes::CanvasAxes;
 use crate::animation_editors::dope_sheet_canvas::{paint_key_row, paint_row_band};
 use crate::animation_editors::editor_colours::{
-    ACTIVE_ACTION, ACTIVE_ACTION_UNSET, INFLUENCE_LINE, STRIP, STRIP_ACTIVE_OUTLINE, STRIP_META, STRIP_META_SELECTED,
-    STRIP_OUTLINE, STRIP_SELECTED, STRIP_TEXT, STRIP_TRANSITION, STRIP_TRANSITION_SELECTED, strip_text_muted,
-    with_alpha,
+    INFLUENCE_LINE, STRIP_ACTIVE_OUTLINE, STRIP_OUTLINE, STRIP_TEXT, active_action_colour, active_action_unset_colour,
+    strip_colour, strip_meta_colour, strip_meta_selected_colour, strip_selected_colour, strip_text_muted,
+    strip_transition_colour, strip_transition_selected_colour, with_alpha,
 };
 use crate::animation_editors::editor_geometry::EditorGeometry;
 use crate::animation_editors::editor_painter::EditorPainter;
@@ -74,7 +74,10 @@ fn paint_nla_row(
     if line.kind == ChannelLineKind::NlaAction {
         let row = PointRect::new(axes.plot.x, top, axes.plot.width, height_points);
 
-        painter.push_flat_box(row, if line.keys.is_empty() { ACTIVE_ACTION_UNSET } else { ACTIVE_ACTION });
+        painter.push_flat_box(
+            row,
+            if line.keys.is_empty() { active_action_unset_colour() } else { active_action_colour() },
+        );
         if let (Some(first), Some(last)) = (line.keys.first(), line.keys.last()) {
             let left = axes.x_of_frame(first.frame);
             let right = axes.x_of_frame(last.frame);
@@ -85,7 +88,7 @@ fn paint_nla_row(
                 (height_points - 2.0 * ACTIVE_ACTION_BAND_INSET_POINTS).max(0.0),
             );
 
-            painter.push_flat_box(band, ACTIVE_ACTION);
+            painter.push_flat_box(band, active_action_colour());
         }
 
         paint_key_row(painter, &line.keys, top + 0.5 * height_points, axes, false);
@@ -100,12 +103,12 @@ fn paint_nla_row(
         }
 
         let fill = match (strip.selected, strip.look) {
-            (true, StripLook::Clip) => STRIP_SELECTED,
-            (true, StripLook::Transition) => STRIP_TRANSITION_SELECTED,
-            (true, StripLook::Meta) => STRIP_META_SELECTED,
-            (false, StripLook::Clip) => STRIP,
-            (false, StripLook::Transition) => STRIP_TRANSITION,
-            (false, StripLook::Meta) => STRIP_META,
+            (true, StripLook::Clip) => strip_selected_colour(),
+            (true, StripLook::Transition) => strip_transition_selected_colour(),
+            (true, StripLook::Meta) => strip_meta_selected_colour(),
+            (false, StripLook::Clip) => strip_colour(),
+            (false, StripLook::Transition) => strip_transition_colour(),
+            (false, StripLook::Meta) => strip_meta_colour(),
         };
         let shown_fill = if strip.muted { with_alpha(fill, MUTED_STRIP_ALPHA) } else { fill };
         let outline = if strip.active { STRIP_ACTIVE_OUTLINE } else { STRIP_OUTLINE };

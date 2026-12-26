@@ -19,8 +19,9 @@ use crate::text_editors::editor_scroll_bar::{ScrollerBar, scroll_bar_width_point
 use crate::text_editors::header_press::HeaderPress;
 use crate::text_editors::info_snapshot::{InfoRow, InfoRowKind, InfoSnapshot};
 use crate::text_editors::text_editors_colours::{
-    INFO_ERROR, INFO_ICON_TEXT, INFO_INFO, INFO_OPERATOR, INFO_SELECTED, INFO_SELECTED_TEXT, INFO_WARNING, info_back,
-    info_empty_text, info_text, shaded,
+    INFO_ERROR, INFO_INFO, INFO_WARNING, info_back, info_empty_text, info_error_text_colour, info_info_text_colour,
+    info_operator_colour, info_operator_text_colour, info_selected_colour, info_selected_text_colour, info_text,
+    info_warning_text_colour, shaded,
 };
 use crate::text_editors::text_editors_operators::{INFO_CONTEXT_MENU, InfoOperator, InfoSelectAll};
 use crate::text_editors::text_part_tree::adopt_text_sections;
@@ -57,10 +58,19 @@ fn info_text_points() -> f32 {
 
 fn icon_back_of(kind: InfoRowKind) -> Rgba {
     match kind {
-        InfoRowKind::Operation => INFO_OPERATOR,
+        InfoRowKind::Operation => info_operator_colour(),
         InfoRowKind::Info => INFO_INFO,
         InfoRowKind::Warning => INFO_WARNING,
         InfoRowKind::Error => INFO_ERROR,
+    }
+}
+
+fn icon_text_of(kind: InfoRowKind) -> Rgba {
+    match kind {
+        InfoRowKind::Operation => info_operator_text_colour(),
+        InfoRowKind::Info => info_info_text_colour(),
+        InfoRowKind::Warning => info_warning_text_colour(),
+        InfoRowKind::Error => info_error_text_colour(),
     }
 }
 
@@ -554,12 +564,15 @@ impl InfoRegion {
 
 fn paint_row(painter: &mut EditorPainter<'_>, row: &InfoRow, rect: PointRect, from_newest: usize, ascent: f32) {
     let shade = if from_newest % 2 == 1 { ZEBRA_SHADE_STEPS } else { -ZEBRA_SHADE_STEPS };
-    let back = if row.selected { INFO_SELECTED } else { info_back() };
+    let back = if row.selected { info_selected_colour() } else { info_back() };
 
     painter.push_fill(rect, shaded(back, shade));
 
-    let (icon_back, icon_tint) =
-        if row.selected { (INFO_SELECTED_TEXT, INFO_SELECTED) } else { (icon_back_of(row.kind), INFO_ICON_TEXT) };
+    let (icon_back, icon_tint) = if row.selected {
+        (info_selected_text_colour(), info_selected_colour())
+    } else {
+        (icon_back_of(row.kind), icon_text_of(row.kind))
+    };
     let icon_left = INFO_TEXT_LEFT_POINTS - 1.2 * ICON_BACK_POINTS;
     let icon_top = rect.y + 0.5 * (info_line_height_points() + 2.0 * info_row_padding_points() - ICON_BACK_POINTS);
     let back_rect = PointRect::new(icon_left, icon_top, ICON_BACK_POINTS, ICON_BACK_POINTS);
@@ -574,7 +587,7 @@ fn paint_row(painter: &mut EditorPainter<'_>, row: &InfoRow, rect: PointRect, fr
         icon_tint,
     );
 
-    let text_colour = if row.selected { INFO_SELECTED_TEXT } else { info_text() };
+    let text_colour = if row.selected { info_selected_text_colour() } else { info_text() };
 
     for (line_index, line) in row.text.split('\n').enumerate() {
         let top = rect.y + info_row_padding_points() + line_index as f32 * info_line_height_points();

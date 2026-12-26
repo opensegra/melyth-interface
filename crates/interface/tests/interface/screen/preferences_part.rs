@@ -192,7 +192,14 @@ fn the_themes_section_binds_the_worn_theme() {
 
     assert!(!area.page_panel_titles().is_empty(), "the Themes section shows its panels");
 
-    for path in ["Theme.active_preset", "Theme.user_interface.wcol_regular.inner", "Theme.outliner.space.back"] {
+    for path in [
+        "Theme.active_preset",
+        "Theme.user_interface.wcol_regular.inner",
+        "Theme.outliner.space.back",
+        "Theme.node_editor.geometry_node",
+        "Theme.common.anim.playhead",
+        "Theme.strip_color.8.color",
+    ] {
         assert!(themes.iter().any(|bound| bound == path), "the Themes section binds {path}");
     }
 }

@@ -605,6 +605,149 @@ node	body	0			column	1
 node	body	1			property	property.shadow	Theme.style.tooltip.shadow	Shadow Size	number		#3248
 node	body	1			property	property.shadow_alpha	Theme.style.tooltip.shadow_alpha	Alpha	number		#3248
 node	body	1			property	property.shadow_value	Theme.style.tooltip.shadow_value	Brightness	number		#3248
+panel	preferences.themes	USERPREF_PT_theme_color_sets	Color Sets		1	0		
+panel	preferences.themes	USERPREF_PT_theme_bone_color_sets	Bone Color Sets	USERPREF_PT_theme_color_sets	1	0		
+node	body	0			label	Color Set 1
+node	body	0			column	1
+node	body	1			property	property.normal	Theme.bone_color_sets.0.normal	Regular	color		#3248
+node	body	1			property	property.select	Theme.bone_color_sets.0.select	Selected	color		#3248
+node	body	1			property	property.active	Theme.bone_color_sets.0.active	Active	color		#3248
+node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.0.show_colored_constraints	Colored Constraints	toggle		#3248
+node	body	0			label	Color Set 2
+node	body	0			column	1
+node	body	1			property	property.normal	Theme.bone_color_sets.1.normal	Regular	color		#3248
+node	body	1			property	property.select	Theme.bone_color_sets.1.select	Selected	color		#3248
+node	body	1			property	property.active	Theme.bone_color_sets.1.active	Active	color		#3248
+node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.1.show_colored_constraints	Colored Constraints	toggle		#3248
+node	body	0			label	Color Set 3
+node	body	0			column	1
+node	body	1			property	property.normal	Theme.bone_color_sets.2.normal	Regular	color		#3248
+node	body	1			property	property.select	Theme.bone_color_sets.2.select	Selected	color		#3248
+node	body	1			property	property.active	Theme.bone_color_sets.2.active	Active	color		#3248
+node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.2.show_colored_constraints	Colored Constraints	toggle		#3248
+node	body	0			label	Color Set 4
+node	body	0			column	1
+node	body	1			property	property.normal	Theme.bone_color_sets.3.normal	Regular	color		#3248
+node	body	1			property	property.select	Theme.bone_color_sets.3.select	Selected	color		#3248
+node	body	1			property	property.active	Theme.bone_color_sets.3.active	Active	color		#3248
+node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.3.show_colored_constraints	Colored Constraints	toggle		#3248
+node	body	0			label	Color Set 5
+node	body	0			column	1
+node	body	1			property	property.normal	Theme.bone_color_sets.4.normal	Regular	color		#3248
+node	body	1			property	property.select	Theme.bone_color_sets.4.select	Selected	color		#3248
+node	body	1			property	property.active	Theme.bone_color_sets.4.active	Active	color		#3248
+node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.4.show_colored_constraints	Colored Constraints	toggle		#3248
+node	body	0			label	Color Set 6
+node	body	0			column	1
+node	body	1			property	property.normal	Theme.bone_color_sets.5.normal	Regular	color		#3248
+node	body	1			property	property.select	Theme.bone_color_sets.5.select	Selected	color		#3248
+node	body	1			property	property.active	Theme.bone_color_sets.5.active	Active	color		#3248
+node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.5.show_colored_constraints	Colored Constraints	toggle		#3248
+node	body	0			label	Color Set 7
+node	body	0			column	1
+node	body	1			property	property.normal	Theme.bone_color_sets.6.normal	Regular	color		#3248
+node	body	1			property	property.select	Theme.bone_color_sets.6.select	Selected	color		#3248
+node	body	1			property	property.active	Theme.bone_color_sets.6.active	Active	color		#3248
+node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.6.show_colored_constraints	Colored Constraints	toggle		#3248
+node	body	0			label	Color Set 8
+node	body	0			column	1
+node	body	1			property	property.normal	Theme.bone_color_sets.7.normal	Regular	color		#3248
+node	body	1			property	property.select	Theme.bone_color_sets.7.select	Selected	color		#3248
+node	body	1			property	property.active	Theme.bone_color_sets.7.active	Active	color		#3248
+node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.7.show_colored_constraints	Colored Constraints	toggle		#3248
+node	body	0			label	Color Set 9
+node	body	0			column	1
+node	body	1			property	property.normal	Theme.bone_color_sets.8.normal	Regular	color		#3248
+node	body	1			property	property.select	Theme.bone_color_sets.8.select	Selected	color		#3248
+node	body	1			property	property.active	Theme.bone_color_sets.8.active	Active	color		#3248
+node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.8.show_colored_constraints	Colored Constraints	toggle		#3248
+node	body	0			label	Color Set 10
+node	body	0			column	1
+node	body	1			property	property.normal	Theme.bone_color_sets.9.normal	Regular	color		#3248
+node	body	1			property	property.select	Theme.bone_color_sets.9.select	Selected	color		#3248
+node	body	1			property	property.active	Theme.bone_color_sets.9.active	Active	color		#3248
+node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.9.show_colored_constraints	Colored Constraints	toggle		#3248
+node	body	0			label	Color Set 11
+node	body	0			column	1
+node	body	1			property	property.normal	Theme.bone_color_sets.10.normal	Regular	color		#3248
+node	body	1			property	property.select	Theme.bone_color_sets.10.select	Selected	color		#3248
+node	body	1			property	property.active	Theme.bone_color_sets.10.active	Active	color		#3248
+node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.10.show_colored_constraints	Colored Constraints	toggle		#3248
+node	body	0			label	Color Set 12
+node	body	0			column	1
+node	body	1			property	property.normal	Theme.bone_color_sets.11.normal	Regular	color		#3248
+node	body	1			property	property.select	Theme.bone_color_sets.11.select	Selected	color		#3248
+node	body	1			property	property.active	Theme.bone_color_sets.11.active	Active	color		#3248
+node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.11.show_colored_constraints	Colored Constraints	toggle		#3248
+node	body	0			label	Color Set 13
+node	body	0			column	1
+node	body	1			property	property.normal	Theme.bone_color_sets.12.normal	Regular	color		#3248
+node	body	1			property	property.select	Theme.bone_color_sets.12.select	Selected	color		#3248
+node	body	1			property	property.active	Theme.bone_color_sets.12.active	Active	color		#3248
+node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.12.show_colored_constraints	Colored Constraints	toggle		#3248
+node	body	0			label	Color Set 14
+node	body	0			column	1
+node	body	1			property	property.normal	Theme.bone_color_sets.13.normal	Regular	color		#3248
+node	body	1			property	property.select	Theme.bone_color_sets.13.select	Selected	color		#3248
+node	body	1			property	property.active	Theme.bone_color_sets.13.active	Active	color		#3248
+node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.13.show_colored_constraints	Colored Constraints	toggle		#3248
+node	body	0			label	Color Set 15
+node	body	0			column	1
+node	body	1			property	property.normal	Theme.bone_color_sets.14.normal	Regular	color		#3248
+node	body	1			property	property.select	Theme.bone_color_sets.14.select	Selected	color		#3248
+node	body	1			property	property.active	Theme.bone_color_sets.14.active	Active	color		#3248
+node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.14.show_colored_constraints	Colored Constraints	toggle		#3248
+node	body	0			label	Color Set 16
+node	body	0			column	1
+node	body	1			property	property.normal	Theme.bone_color_sets.15.normal	Regular	color		#3248
+node	body	1			property	property.select	Theme.bone_color_sets.15.select	Selected	color		#3248
+node	body	1			property	property.active	Theme.bone_color_sets.15.active	Active	color		#3248
+node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.15.show_colored_constraints	Colored Constraints	toggle		#3248
+node	body	0			label	Color Set 17
+node	body	0			column	1
+node	body	1			property	property.normal	Theme.bone_color_sets.16.normal	Regular	color		#3248
+node	body	1			property	property.select	Theme.bone_color_sets.16.select	Selected	color		#3248
+node	body	1			property	property.active	Theme.bone_color_sets.16.active	Active	color		#3248
+node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.16.show_colored_constraints	Colored Constraints	toggle		#3248
+node	body	0			label	Color Set 18
+node	body	0			column	1
+node	body	1			property	property.normal	Theme.bone_color_sets.17.normal	Regular	color		#3248
+node	body	1			property	property.select	Theme.bone_color_sets.17.select	Selected	color		#3248
+node	body	1			property	property.active	Theme.bone_color_sets.17.active	Active	color		#3248
+node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.17.show_colored_constraints	Colored Constraints	toggle		#3248
+node	body	0			label	Color Set 19
+node	body	0			column	1
+node	body	1			property	property.normal	Theme.bone_color_sets.18.normal	Regular	color		#3248
+node	body	1			property	property.select	Theme.bone_color_sets.18.select	Selected	color		#3248
+node	body	1			property	property.active	Theme.bone_color_sets.18.active	Active	color		#3248
+node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.18.show_colored_constraints	Colored Constraints	toggle		#3248
+node	body	0			label	Color Set 20
+node	body	0			column	1
+node	body	1			property	property.normal	Theme.bone_color_sets.19.normal	Regular	color		#3248
+node	body	1			property	property.select	Theme.bone_color_sets.19.select	Selected	color		#3248
+node	body	1			property	property.active	Theme.bone_color_sets.19.active	Active	color		#3248
+node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.19.show_colored_constraints	Colored Constraints	toggle		#3248
+panel	preferences.themes	USERPREF_PT_theme_collection_colors	Collection Colors	USERPREF_PT_theme_color_sets	1	0		
+node	body	0			column	0
+node	body	1			property	property.color	Theme.collection_color.0.color	Color 1	color		
+node	body	1			property	property.color	Theme.collection_color.1.color	Color 2	color		
+node	body	1			property	property.color	Theme.collection_color.2.color	Color 3	color		
+node	body	1			property	property.color	Theme.collection_color.3.color	Color 4	color		
+node	body	1			property	property.color	Theme.collection_color.4.color	Color 5	color		
+node	body	1			property	property.color	Theme.collection_color.5.color	Color 6	color		
+node	body	1			property	property.color	Theme.collection_color.6.color	Color 7	color		
+node	body	1			property	property.color	Theme.collection_color.7.color	Color 8	color		
+panel	preferences.themes	USERPREF_PT_theme_strip_colors	Sequencer Strip Color Tags	USERPREF_PT_theme_color_sets	1	0		
+node	body	0			column	0
+node	body	1			property	property.color	Theme.strip_color.0.color	Color 1	color		
+node	body	1			property	property.color	Theme.strip_color.1.color	Color 2	color		
+node	body	1			property	property.color	Theme.strip_color.2.color	Color 3	color		
+node	body	1			property	property.color	Theme.strip_color.3.color	Color 4	color		
+node	body	1			property	property.color	Theme.strip_color.4.color	Color 5	color		
+node	body	1			property	property.color	Theme.strip_color.5.color	Color 6	color		
+node	body	1			property	property.color	Theme.strip_color.6.color	Color 7	color		
+node	body	1			property	property.color	Theme.strip_color.7.color	Color 8	color		
+node	body	1			property	property.color	Theme.strip_color.8.color	Color 9	color		
 panel	preferences.themes	USERPREF_PT_theme_regions	Regions		1	0		
 panel	preferences.themes	USERPREF_PT_theme_regions_asset_shelf	Asset Shelf	USERPREF_PT_theme_regions	1	0		
 node	body	0			row	0
@@ -628,6 +771,8 @@ node	body	2			column	0
 node	body	3			column	1
 node	body	4			property	property.back	Theme.regions.scrubbing.back	Background	color		
 node	body	4			property	property.text	Theme.regions.scrubbing.text	Timestamp	color		
+node	body	4			property	property.time_marker	Theme.regions.scrubbing.time_marker	Marker	color		
+node	body	4			property	property.time_marker_selected	Theme.regions.scrubbing.time_marker_selected	Marker Selected	color		
 panel	preferences.themes	USERPREF_PT_theme_regions_sidebars	Toolbar / Sidebar	USERPREF_PT_theme_regions	1	0		
 node	body	0			row	0
 node	body	1			column	0
@@ -635,260 +780,51 @@ node	body	2			column	0
 node	body	3			column	1
 node	body	4			property	property.back	Theme.regions.sidebars.back	Background	color		
 node	body	4			property	property.tab_back	Theme.regions.sidebars.tab_back	Navigation/Tabs Background	color		
-panel	preferences.themes	USERPREF_PT_theme_view_3d	3D Viewport		1	0		
-panel	preferences.themes	USERPREF_PT_theme_view_3d_space	Theme Space	USERPREF_PT_theme_view_3d	1	0		
+panel	preferences.themes	USERPREF_PT_theme_common	Common		1	0		
+panel	preferences.themes	USERPREF_PT_theme_common_anim	Animation	USERPREF_PT_theme_common	1	0		
 node	body	0			row	0
 node	body	1			column	0
 node	body	2			column	0
 node	body	3			column	1
-node	body	4			property	property.title	Theme.view_3d.space.title	Title	color		#3248
-node	body	4			property	property.text	Theme.view_3d.space.text	Text	color		
-node	body	4			property	property.text_hi	Theme.view_3d.space.text_hi	Text Highlight	color		
-node	body	3			column	1
-node	body	4			property	property.header	Theme.view_3d.space.header	Header	color		
-node	body	4			property	property.header_text	Theme.view_3d.space.header_text	Header Text	color		#3248
-node	body	4			property	property.header_text_hi	Theme.view_3d.space.header_text_hi	Header Text Highlight	color		#3248
-panel	preferences.themes	USERPREF_PT_theme_view_3d_space_gradients	Gradient Colors	USERPREF_PT_theme_view_3d_space	1	0		
+node	body	4			property	property.playhead	Theme.common.anim.playhead	Playhead	color		
+node	body	4			property	property.preview_range	Theme.common.anim.preview_range	Preview Range	color		
+node	body	4			property	property.scene_strip_range	Theme.common.anim.scene_strip_range	Scene Strip Range	color		#3248
+node	body	4			property	property.channels	Theme.common.anim.channels	Channels	color		
+node	body	4			property	property.channels_sub	Theme.common.anim.channels_sub	Sub-channels	color		
+node	body	4			property	property.channel_group	Theme.common.anim.channel_group	Channel Group	color		
+node	body	4			property	property.channel_group_active	Theme.common.anim.channel_group_active	Active Channel Group	color		#3248
+node	body	4			property	property.channel	Theme.common.anim.channel	Channel	color		
+node	body	4			property	property.channel_selected	Theme.common.anim.channel_selected	Selected Channel	color		
+node	body	4			property	property.keyframe	Theme.common.anim.keyframe	Keyframe	color		
+node	body	4			property	property.keyframe_selected	Theme.common.anim.keyframe_selected	Keyframe Selected	color		
+node	body	4			property	property.keyframe_extreme	Theme.common.anim.keyframe_extreme	Extreme Keyframe	color		
+node	body	4			property	property.keyframe_extreme_selected	Theme.common.anim.keyframe_extreme_selected	Extreme Keyframe Selected	color		
+node	body	4			property	property.keyframe_breakdown	Theme.common.anim.keyframe_breakdown	Breakdown Keyframe	color		
+node	body	4			property	property.keyframe_breakdown_selected	Theme.common.anim.keyframe_breakdown_selected	Breakdown Keyframe Selected	color		
+node	body	4			property	property.keyframe_jitter	Theme.common.anim.keyframe_jitter	Jitter Keyframe	color		
+node	body	4			property	property.keyframe_jitter_selected	Theme.common.anim.keyframe_jitter_selected	Jitter Keyframe Selected	color		
+node	body	4			property	property.keyframe_moving_hold	Theme.common.anim.keyframe_moving_hold	Moving Hold Keyframe	color		
+node	body	4			property	property.keyframe_moving_hold_selected	Theme.common.anim.keyframe_moving_hold_selected	Moving Hold Keyframe Selected	color		
+node	body	4			property	property.keyframe_generated	Theme.common.anim.keyframe_generated	Generated Keyframe	color		
+node	body	4			property	property.keyframe_generated_selected	Theme.common.anim.keyframe_generated_selected	Generated Keyframe Selected	color		
+node	body	4			property	property.long_key	Theme.common.anim.long_key	Long Key	color		
+node	body	4			property	property.long_key_selected	Theme.common.anim.long_key_selected	Long Key Selected	color		
+panel	preferences.themes	USERPREF_PT_theme_common_curves	Curves	USERPREF_PT_theme_common	1	0		
 node	body	0			row	0
 node	body	1			column	0
 node	body	2			column	0
 node	body	3			column	1
-node	body	4			property	property.high_gradient	Theme.view_3d.space.gradients.high_gradient	Gradient High/Off	color		
-panel	preferences.themes	USERPREF_PT_theme_dopesheet_editor	Dope Sheet/Timeline		1	0		
-panel	preferences.themes	USERPREF_PT_theme_dopesheet_editor_space	Theme Space	USERPREF_PT_theme_dopesheet_editor	1	0		
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			column	0
+node	body	4			property	property.handle_free	Theme.common.curves.handle_free	Free Handle	color		
+node	body	4			property	property.handle_sel_free	Theme.common.curves.handle_sel_free	Free Handle Selected	color		
+node	body	4			property	property.handle_auto	Theme.common.curves.handle_auto	Auto Handle	color		
+node	body	4			property	property.handle_sel_auto	Theme.common.curves.handle_sel_auto	Auto Handle Selected	color		
+node	body	4			property	property.handle_vect	Theme.common.curves.handle_vect	Vector Handle	color		
+node	body	4			property	property.handle_sel_vect	Theme.common.curves.handle_sel_vect	Vector Handle Selected	color		
+node	body	4			property	property.handle_align	Theme.common.curves.handle_align	Align Handle	color		
+node	body	4			property	property.handle_sel_align	Theme.common.curves.handle_sel_align	Align Handle Selected	color		
+node	body	4			property	property.handle_auto_clamped	Theme.common.curves.handle_auto_clamped	Auto-Clamped Handle	color		
+node	body	4			property	property.handle_sel_auto_clamped	Theme.common.curves.handle_sel_auto_clamped	Auto-Clamped Handle Selected	color		
+node	body	4			property	property.handle_vertex	Theme.common.curves.handle_vertex	Handle Vertex	color		
+node	body	4			property	property.handle_vertex_select	Theme.common.curves.handle_vertex_select	Handle Vertex Select	color		
 node	body	3			column	1
-node	body	4			property	property.back	Theme.dopesheet_editor.space.back	Window Background	color		
-node	body	4			property	property.title	Theme.dopesheet_editor.space.title	Title	color		#3248
-node	body	4			property	property.text	Theme.dopesheet_editor.space.text	Text	color		
-node	body	4			property	property.text_hi	Theme.dopesheet_editor.space.text_hi	Text Highlight	color		#3248
-node	body	3			column	1
-node	body	4			property	property.header	Theme.dopesheet_editor.space.header	Header	color		
-node	body	4			property	property.header_text	Theme.dopesheet_editor.space.header_text	Header Text	color		#3248
-node	body	4			property	property.header_text_hi	Theme.dopesheet_editor.space.header_text_hi	Header Text Highlight	color		#3248
-panel	preferences.themes	USERPREF_PT_theme_file_browser	File/Asset Browser		1	0		
-panel	preferences.themes	USERPREF_PT_theme_file_browser_space	Theme Space	USERPREF_PT_theme_file_browser	1	0		
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			column	0
-node	body	3			column	1
-node	body	4			property	property.back	Theme.file_browser.space.back	Window Background	color		#3248
-node	body	4			property	property.title	Theme.file_browser.space.title	Title	color		#3248
-node	body	4			property	property.text	Theme.file_browser.space.text	Text	color		#3248
-node	body	4			property	property.text_hi	Theme.file_browser.space.text_hi	Text Highlight	color		#3248
-node	body	3			column	1
-node	body	4			property	property.header	Theme.file_browser.space.header	Header	color		
-node	body	4			property	property.header_text	Theme.file_browser.space.header_text	Header Text	color		#3248
-node	body	4			property	property.header_text_hi	Theme.file_browser.space.header_text_hi	Header Text Highlight	color		#3248
-panel	preferences.themes	USERPREF_PT_theme_graph_editor	Graph Editor/Drivers		1	0		
-panel	preferences.themes	USERPREF_PT_theme_graph_editor_space	Theme Space	USERPREF_PT_theme_graph_editor	1	0		
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			column	0
-node	body	3			column	1
-node	body	4			property	property.back	Theme.graph_editor.space.back	Window Background	color		#3248
-node	body	4			property	property.title	Theme.graph_editor.space.title	Title	color		#3248
-node	body	4			property	property.text	Theme.graph_editor.space.text	Text	color		#3248
-node	body	4			property	property.text_hi	Theme.graph_editor.space.text_hi	Text Highlight	color		#3248
-node	body	3			column	1
-node	body	4			property	property.header	Theme.graph_editor.space.header	Header	color		
-node	body	4			property	property.header_text	Theme.graph_editor.space.header_text	Header Text	color		#3248
-node	body	4			property	property.header_text_hi	Theme.graph_editor.space.header_text_hi	Header Text Highlight	color		#3248
-panel	preferences.themes	USERPREF_PT_theme_image_editor	Image/UV Editor		1	0		
-panel	preferences.themes	USERPREF_PT_theme_image_editor_space	Theme Space	USERPREF_PT_theme_image_editor	1	0		
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			column	0
-node	body	3			column	1
-node	body	4			property	property.back	Theme.image_editor.space.back	Window Background	color		
-node	body	4			property	property.title	Theme.image_editor.space.title	Title	color		#3248
-node	body	4			property	property.text	Theme.image_editor.space.text	Text	color		#3248
-node	body	4			property	property.text_hi	Theme.image_editor.space.text_hi	Text Highlight	color		#3248
-node	body	3			column	1
-node	body	4			property	property.header	Theme.image_editor.space.header	Header	color		
-node	body	4			property	property.header_text	Theme.image_editor.space.header_text	Header Text	color		#3248
-node	body	4			property	property.header_text_hi	Theme.image_editor.space.header_text_hi	Header Text Highlight	color		#3248
-panel	preferences.themes	USERPREF_PT_theme_info	Info		1	0		
-panel	preferences.themes	USERPREF_PT_theme_info_space	Theme Space	USERPREF_PT_theme_info	1	0		
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			column	0
-node	body	3			column	1
-node	body	4			property	property.back	Theme.info.space.back	Window Background	color		
-node	body	4			property	property.title	Theme.info.space.title	Title	color		#3248
-node	body	4			property	property.text	Theme.info.space.text	Text	color		
-node	body	4			property	property.text_hi	Theme.info.space.text_hi	Text Highlight	color		#3248
-node	body	3			column	1
-node	body	4			property	property.header	Theme.info.space.header	Header	color		
-node	body	4			property	property.header_text	Theme.info.space.header_text	Header Text	color		#3248
-node	body	4			property	property.header_text_hi	Theme.info.space.header_text_hi	Header Text Highlight	color		#3248
-panel	preferences.themes	USERPREF_PT_theme_clip_editor	Movie Clip Editor		1	0		
-panel	preferences.themes	USERPREF_PT_theme_clip_editor_space	Theme Space	USERPREF_PT_theme_clip_editor	1	0		
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			column	0
-node	body	3			column	1
-node	body	4			property	property.back	Theme.clip_editor.space.back	Window Background	color		#3248
-node	body	4			property	property.title	Theme.clip_editor.space.title	Title	color		#3248
-node	body	4			property	property.text	Theme.clip_editor.space.text	Text	color		#3248
-node	body	4			property	property.text_hi	Theme.clip_editor.space.text_hi	Text Highlight	color		#3248
-node	body	3			column	1
-node	body	4			property	property.header	Theme.clip_editor.space.header	Header	color		#3248
-node	body	4			property	property.header_text	Theme.clip_editor.space.header_text	Header Text	color		#3248
-node	body	4			property	property.header_text_hi	Theme.clip_editor.space.header_text_hi	Header Text Highlight	color		#3248
-panel	preferences.themes	USERPREF_PT_theme_node_editor	Node Editor		1	0		
-panel	preferences.themes	USERPREF_PT_theme_node_editor_space	Theme Space	USERPREF_PT_theme_node_editor	1	0		
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			column	0
-node	body	3			column	1
-node	body	4			property	property.back	Theme.node_editor.space.back	Window Background	color		
-node	body	4			property	property.title	Theme.node_editor.space.title	Title	color		#3248
-node	body	4			property	property.text	Theme.node_editor.space.text	Text	color		#3248
-node	body	4			property	property.text_hi	Theme.node_editor.space.text_hi	Text Highlight	color		#3248
-node	body	3			column	1
-node	body	4			property	property.header	Theme.node_editor.space.header	Header	color		
-node	body	4			property	property.header_text	Theme.node_editor.space.header_text	Header Text	color		#3248
-node	body	4			property	property.header_text_hi	Theme.node_editor.space.header_text_hi	Header Text Highlight	color		#3248
-panel	preferences.themes	USERPREF_PT_theme_nla_editor	Nonlinear Animation		1	0		
-panel	preferences.themes	USERPREF_PT_theme_nla_editor_space	Theme Space	USERPREF_PT_theme_nla_editor	1	0		
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			column	0
-node	body	3			column	1
-node	body	4			property	property.back	Theme.nla_editor.space.back	Window Background	color		#3248
-node	body	4			property	property.title	Theme.nla_editor.space.title	Title	color		#3248
-node	body	4			property	property.text	Theme.nla_editor.space.text	Text	color		#3248
-node	body	4			property	property.text_hi	Theme.nla_editor.space.text_hi	Text Highlight	color		#3248
-node	body	3			column	1
-node	body	4			property	property.header	Theme.nla_editor.space.header	Header	color		
-node	body	4			property	property.header_text	Theme.nla_editor.space.header_text	Header Text	color		#3248
-node	body	4			property	property.header_text_hi	Theme.nla_editor.space.header_text_hi	Header Text Highlight	color		#3248
-panel	preferences.themes	USERPREF_PT_theme_outliner	Outliner		1	0		
-panel	preferences.themes	USERPREF_PT_theme_outliner_space	Theme Space	USERPREF_PT_theme_outliner	1	0		
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			column	0
-node	body	3			column	1
-node	body	4			property	property.back	Theme.outliner.space.back	Window Background	color		
-node	body	4			property	property.title	Theme.outliner.space.title	Title	color		#3248
-node	body	4			property	property.text	Theme.outliner.space.text	Text	color		
-node	body	4			property	property.text_hi	Theme.outliner.space.text_hi	Text Highlight	color		
-node	body	3			column	1
-node	body	4			property	property.header	Theme.outliner.space.header	Header	color		
-node	body	4			property	property.header_text	Theme.outliner.space.header_text	Header Text	color		#3248
-node	body	4			property	property.header_text_hi	Theme.outliner.space.header_text_hi	Header Text Highlight	color		#3248
-panel	preferences.themes	USERPREF_PT_theme_preferences	Preferences		1	0		
-panel	preferences.themes	USERPREF_PT_theme_preferences_space	Theme Space	USERPREF_PT_theme_preferences	1	0		
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			column	0
-node	body	3			column	1
-node	body	4			property	property.back	Theme.preferences.space.back	Window Background	color		#3248
-node	body	4			property	property.title	Theme.preferences.space.title	Title	color		#3248
-node	body	4			property	property.text	Theme.preferences.space.text	Text	color		#3248
-node	body	4			property	property.text_hi	Theme.preferences.space.text_hi	Text Highlight	color		#3248
-node	body	3			column	1
-node	body	4			property	property.header	Theme.preferences.space.header	Header	color		
-node	body	4			property	property.header_text	Theme.preferences.space.header_text	Header Text	color		#3248
-node	body	4			property	property.header_text_hi	Theme.preferences.space.header_text_hi	Header Text Highlight	color		#3248
-panel	preferences.themes	USERPREF_PT_theme_properties	Properties		1	0		
-panel	preferences.themes	USERPREF_PT_theme_properties_space	Theme Space	USERPREF_PT_theme_properties	1	0		
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			column	0
-node	body	3			column	1
-node	body	4			property	property.back	Theme.properties.space.back	Window Background	color		
-node	body	4			property	property.title	Theme.properties.space.title	Title	color		#3248
-node	body	4			property	property.text	Theme.properties.space.text	Text	color		
-node	body	4			property	property.text_hi	Theme.properties.space.text_hi	Text Highlight	color		#3248
-node	body	3			column	1
-node	body	4			property	property.header	Theme.properties.space.header	Header	color		
-node	body	4			property	property.header_text	Theme.properties.space.header_text	Header Text	color		#3248
-node	body	4			property	property.header_text_hi	Theme.properties.space.header_text_hi	Header Text Highlight	color		#3248
-panel	preferences.themes	USERPREF_PT_theme_console	Console		1	0		
-panel	preferences.themes	USERPREF_PT_theme_console_space	Theme Space	USERPREF_PT_theme_console	1	0		
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			column	0
-node	body	3			column	1
-node	body	4			property	property.back	Theme.console.space.back	Window Background	color		
-node	body	4			property	property.title	Theme.console.space.title	Title	color		#3248
-node	body	4			property	property.text	Theme.console.space.text	Text	color		#3248
-node	body	4			property	property.text_hi	Theme.console.space.text_hi	Text Highlight	color		#3248
-node	body	3			column	1
-node	body	4			property	property.header	Theme.console.space.header	Header	color		
-node	body	4			property	property.header_text	Theme.console.space.header_text	Header Text	color		#3248
-node	body	4			property	property.header_text_hi	Theme.console.space.header_text_hi	Header Text Highlight	color		#3248
-panel	preferences.themes	USERPREF_PT_theme_spreadsheet	Spreadsheet		1	0		
-panel	preferences.themes	USERPREF_PT_theme_spreadsheet_space	Theme Space	USERPREF_PT_theme_spreadsheet	1	0		
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			column	0
-node	body	3			column	1
-node	body	4			property	property.back	Theme.spreadsheet.space.back	Window Background	color		
-node	body	4			property	property.title	Theme.spreadsheet.space.title	Title	color		#3248
-node	body	4			property	property.text	Theme.spreadsheet.space.text	Text	color		
-node	body	4			property	property.text_hi	Theme.spreadsheet.space.text_hi	Text Highlight	color		
-node	body	3			column	1
-node	body	4			property	property.header	Theme.spreadsheet.space.header	Header	color		
-node	body	4			property	property.header_text	Theme.spreadsheet.space.header_text	Header Text	color		#3248
-node	body	4			property	property.header_text_hi	Theme.spreadsheet.space.header_text_hi	Header Text Highlight	color		#3248
-panel	preferences.themes	USERPREF_PT_theme_statusbar	Status Bar		1	0		
-panel	preferences.themes	USERPREF_PT_theme_statusbar_space	Theme Space	USERPREF_PT_theme_statusbar	1	0		
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			column	0
-node	body	3			column	1
-node	body	4			property	property.back	Theme.statusbar.space.back	Window Background	color		#3248
-node	body	4			property	property.title	Theme.statusbar.space.title	Title	color		#3248
-node	body	4			property	property.text	Theme.statusbar.space.text	Text	color		#3248
-node	body	4			property	property.text_hi	Theme.statusbar.space.text_hi	Text Highlight	color		#3248
-node	body	3			column	1
-node	body	4			property	property.header	Theme.statusbar.space.header	Header	color		
-node	body	4			property	property.header_text	Theme.statusbar.space.header_text	Header Text	color		
-node	body	4			property	property.header_text_hi	Theme.statusbar.space.header_text_hi	Header Text Highlight	color		
-panel	preferences.themes	USERPREF_PT_theme_text_editor	Text Editor		1	0		
-panel	preferences.themes	USERPREF_PT_theme_text_editor_space	Theme Space	USERPREF_PT_theme_text_editor	1	0		
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			column	0
-node	body	3			column	1
-node	body	4			property	property.back	Theme.text_editor.space.back	Window Background	color		
-node	body	4			property	property.title	Theme.text_editor.space.title	Title	color		#3248
-node	body	4			property	property.text	Theme.text_editor.space.text	Text	color		
-node	body	4			property	property.text_hi	Theme.text_editor.space.text_hi	Text Highlight	color		#3248
-node	body	3			column	1
-node	body	4			property	property.header	Theme.text_editor.space.header	Header	color		
-node	body	4			property	property.header_text	Theme.text_editor.space.header_text	Header Text	color		#3248
-node	body	4			property	property.header_text_hi	Theme.text_editor.space.header_text_hi	Header Text Highlight	color		#3248
-panel	preferences.themes	USERPREF_PT_theme_topbar	Top Bar		1	0		
-panel	preferences.themes	USERPREF_PT_theme_topbar_space	Theme Space	USERPREF_PT_theme_topbar	1	0		
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			column	0
-node	body	3			column	1
-node	body	4			property	property.back	Theme.topbar.space.back	Window Background	color		
-node	body	4			property	property.title	Theme.topbar.space.title	Title	color		#3248
-node	body	4			property	property.text	Theme.topbar.space.text	Text	color		#3248
-node	body	4			property	property.text_hi	Theme.topbar.space.text_hi	Text Highlight	color		#3248
-node	body	3			column	1
-node	body	4			property	property.header	Theme.topbar.space.header	Header	color		
-node	body	4			property	property.header_text	Theme.topbar.space.header_text	Header Text	color		#3248
-node	body	4			property	property.header_text_hi	Theme.topbar.space.header_text_hi	Header Text Highlight	color		#3248
-panel	preferences.themes	USERPREF_PT_theme_sequence_editor	Video Sequencer		1	0		
-panel	preferences.themes	USERPREF_PT_theme_sequence_editor_space	Theme Space	USERPREF_PT_theme_sequence_editor	1	0		
-node	body	0			row	0
-node	body	1			column	0
-node	body	2			column	0
-node	body	3			column	1
-node	body	4			property	property.back	Theme.sequence_editor.space.back	Window Background	color		
-node	body	4			property	property.title	Theme.sequence_editor.space.title	Title	color		#3248
-node	body	4			property	property.text	Theme.sequence_editor.space.text	Text	color		
-node	body	4			property	property.text_hi	Theme.sequence_editor.space.text_hi	Text Highlight	color		#3248
-node	body	3			column	1
-node	body	4			property	property.header	Theme.sequence_editor.space.header	Header	color		
-node	body	4			property	property.header_text	Theme.sequence_editor.space.header_text	Header Text	color		#3248
-node	body	4			property	property.header_text_hi	Theme.sequence_editor.space.header_text_hi	Header Text Highlight	color		#3248
+node	body	4			property	property.handle_vertex_size	Theme.common.curves.handle_vertex_size	Handle Vertex Size	number		#3248

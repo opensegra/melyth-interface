@@ -29,8 +29,8 @@ use crate::text_editors::editor_scroll_bar::{ScrollerBar, scroll_bar_width_point
 use crate::text_editors::header_press::HeaderPress;
 use crate::text_editors::text_buffer::INDENT_COLUMNS;
 use crate::text_editors::text_editors_colours::{
-    CONSOLE_CURSOR, CONSOLE_ERROR, CONSOLE_INFO, CONSOLE_INPUT, CONSOLE_OUTPUT, CONSOLE_SELECT, DISABLED_ALPHA,
-    console_back, with_alpha,
+    DISABLED_ALPHA, console_back, console_cursor_colour, console_error_colour, console_info_colour,
+    console_input_colour, console_output_colour, console_select_colour, with_alpha,
 };
 use crate::text_editors::text_editors_operators::{CONSOLE_CONTEXT_MENU, CONSOLE_PROMPT_CONTROL, ConsoleOperator};
 use crate::text_editors::text_part_tree::adopt_text_sections;
@@ -51,10 +51,10 @@ const CURSOR_LINES_EACH_SIDE: f32 = 1.0;
 
 fn colour_of(kind: ConsoleLineKind) -> Rgba {
     match kind {
-        ConsoleLineKind::Output => CONSOLE_OUTPUT,
-        ConsoleLineKind::Input => CONSOLE_INPUT,
-        ConsoleLineKind::Info => CONSOLE_INFO,
-        ConsoleLineKind::Error => CONSOLE_ERROR,
+        ConsoleLineKind::Output => console_output_colour(),
+        ConsoleLineKind::Input => console_input_colour(),
+        ConsoleLineKind::Info => console_info_colour(),
+        ConsoleLineKind::Error => console_error_colour(),
     }
 }
 
@@ -403,7 +403,7 @@ impl ConsoleRegion {
         let right = self.advances.width_of_chars(&row_text, to - row.start_chars);
         let rect = PointRect::new(console_margin_points() + left, row.top, right - left, self.line_height_points());
 
-        painter.push_fill(rect, CONSOLE_SELECT);
+        painter.push_fill(rect, console_select_colour());
     }
 
     fn paint_prompt_selection(&self, painter: &mut EditorPainter<'_>, top: f32, from_chars: usize, to_chars: usize) {
@@ -421,7 +421,7 @@ impl ConsoleRegion {
 
             painter.push_fill(
                 PointRect::new(console_margin_points() + left, row_top, right - left, self.line_height_points()),
-                CONSOLE_SELECT,
+                console_select_colour(),
             );
         }
     }
@@ -429,7 +429,7 @@ impl ConsoleRegion {
     fn paint_prompt(&self, painter: &mut EditorPainter<'_>, top: f32, ascent: f32) {
         let alpha = if self.snapshot.executes { 1.0 } else { DISABLED_ALPHA };
         let text_points = self.advances.size_points();
-        let colour = with_alpha(CONSOLE_INPUT, alpha);
+        let colour = with_alpha(console_input_colour(), alpha);
         let prompt_chars = self.snapshot.prompt.chars().count();
 
         if let Some((start, end)) = selected_char_range(&self.input) {
@@ -445,7 +445,11 @@ impl ConsoleRegion {
 
         if self.snapshot.executes {
             let (row, cursor_x) = self.prompt_spot_of(prompt_chars + self.input.cursor_chars);
-            let resting = if self.focused { CONSOLE_CURSOR } else { with_alpha(CONSOLE_CURSOR, DISABLED_ALPHA) };
+            let resting = if self.focused {
+                console_cursor_colour()
+            } else {
+                with_alpha(console_cursor_colour(), DISABLED_ALPHA)
+            };
             let colour = caret_colour(resting);
             let pixel_points = f32::from(reference_scale_roots().pixel_size_lines);
             let rect = PointRect::new(

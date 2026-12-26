@@ -18,10 +18,10 @@ use crate::layout::layout_leaf::LeafNeighbours;
 use crate::media_editors::cache_marks::{CacheMarks, FrameSpan};
 use crate::media_editors::media_area_settings::TimelineOverlays;
 use crate::media_editors::media_colours::{
-    COMPOSED_CACHE, COMPOSED_CACHE_BACK, DISABLED_ALPHA, MINOR_GRID, MUTED_TEXT_ALPHA, OUTSIDE_PREVIEW, OUTSIDE_RANGE,
-    PLAYHEAD, PLAYHEAD_SHADOW, PLAYHEAD_TEXT, SOURCE_CACHE, SOURCE_CACHE_BACK, STRIP_TEXT, STRIP_TEXT_IDLE,
-    STRIP_TEXT_MUTED, active_strip, channel_back, channel_text, faded, lifted, major_grid, region_edge, row_alternate,
-    scrub_back, scrub_text, selected_strip, sequencer_back, strip_colour_of,
+    COMPOSED_CACHE, COMPOSED_CACHE_BACK, DISABLED_ALPHA, MINOR_GRID, MUTED_TEXT_ALPHA, OUTSIDE_RANGE, PLAYHEAD_SHADOW,
+    PLAYHEAD_TEXT, SOURCE_CACHE, SOURCE_CACHE_BACK, STRIP_TEXT, STRIP_TEXT_IDLE, STRIP_TEXT_MUTED, active_strip,
+    channel_back, channel_text, faded, lifted, major_grid, outside_preview_colour, playhead_colour, region_edge,
+    row_alternate, scrub_back, scrub_text, selected_strip, sequencer_back, strip_colour_of,
 };
 use crate::media_editors::media_editor_operators::{
     CHANNEL_LOCKED_ICON, CHANNEL_MUTED_ICON, CHANNEL_UNLOCKED_ICON, CHANNEL_UNMUTED_ICON, STRIP_LOCKED_ICON,
@@ -250,7 +250,7 @@ fn paint_rows_and_range(painter: &mut MediaPainter<'_>, geometry: &MediaGeometry
 
     let start_x = view.frames.x_of_frame(timing.frame_start as f32).clamp(0.0, rows.width);
     let end_x = view.frames.x_of_frame(timing.frame_end as f32).clamp(0.0, rows.width);
-    let shade = if timing.use_preview_range { OUTSIDE_PREVIEW } else { OUTSIDE_RANGE };
+    let shade = if timing.use_preview_range { outside_preview_colour() } else { OUTSIDE_RANGE };
     if timing.frame_start >= timing.frame_end {
         painter.push_flat_box(rows, shade);
         return;
@@ -480,7 +480,7 @@ fn paint_playhead(painter: &mut MediaPainter<'_>, geometry: &MediaGeometry, view
         playhead_stalk_shadow_width_points(),
         PLAYHEAD_SHADOW,
     );
-    painter.push_vertical_line(stalk_x, strip.max_y(), rows.max_y(), PLAYHEAD_STALK_POINTS, PLAYHEAD);
+    painter.push_vertical_line(stalk_x, strip.max_y(), rows.max_y(), PLAYHEAD_STALK_POINTS, playhead_colour());
     painter.push_round_box(RoundBox {
         rect: PointRect::new(
             x - 0.5 * box_width,
@@ -490,8 +490,8 @@ fn paint_playhead(painter: &mut MediaPainter<'_>, geometry: &MediaGeometry, view
         ),
         radius_points: PLAYHEAD_BOX_RADIUS_POINTS,
         corners: RoundedCorners::ALL,
-        fill_top: PLAYHEAD,
-        fill_bottom: PLAYHEAD,
+        fill_top: playhead_colour(),
+        fill_bottom: playhead_colour(),
         outline: PLAYHEAD_SHADOW,
         emboss: None,
     });
