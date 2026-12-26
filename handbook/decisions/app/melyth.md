@@ -13515,3 +13515,15 @@ The object type filter's Grease Pencil row is live too, without a change here: t
 Only the Grease Pencil data set of the Spreadsheet still waits for #158.
 
 **Proved by** tests in `animation_channel_row_parity.rs` and `stroke_layer_rows.rs`: written, not yet run.
+
+## D-22475 · The Spreadsheet's Grease Pencil data set is live
+
+**Where:** `crates/interface/src/data_browsers/melyth_data_browsers_snapshot.rs`
+
+2026-12-26: the data set lists the layers, and under each layer its control points and its splines, with their counts.
+Column widths and order are kept once for all layers, because every layer has the same columns. A chosen layer is kept
+by its place in the list, as in the reference, so deleting a layer above it moves the choice to the next one.
+
+Nothing waits for #158 in the interface any more.
+
+**Proved by** a test in the same file: written, not yet run.

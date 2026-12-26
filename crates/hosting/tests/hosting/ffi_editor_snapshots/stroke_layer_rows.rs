@@ -50,7 +50,7 @@ fn hosted_strokes() -> MelythEngine {
     melyth
 }
 
-fn listed_lines(melyth: &MelythEngine) -> Vec<ChannelLine> {
+fn listed_lines(melyth: &mut MelythEngine) -> Vec<ChannelLine> {
     let snapshot = melyth.engine.published_snapshot();
     let rows = snapshot.channel_rows(&layer_filter());
     let shown: Vec<usize> = (0..rows.len()).collect();
@@ -60,7 +60,7 @@ fn listed_lines(melyth: &MelythEngine) -> Vec<ChannelLine> {
 
 #[test]
 fn the_grease_pencil_mode_lists_the_data_and_its_layers() {
-    let lines = listed_lines(&hosted_strokes());
+    let lines = listed_lines(&mut hosted_strokes());
     let kinds: Vec<ChannelLineKind> = lines.iter().map(|line| line.kind).collect();
 
     assert_eq!(kinds[..2], [ChannelLineKind::Summary, ChannelLineKind::StrokeData]);
@@ -77,7 +77,7 @@ fn a_layer_keyframe_is_held_until_the_next_one() {
     edit_keys(&mut melyth, KeyOperation::Duplicate);
     edit_keys(&mut melyth, KeyOperation::Move { frames: 6.0, values: 0.0, merge: true, snap: false });
 
-    let lines = listed_lines(&melyth);
+    let lines = listed_lines(&mut melyth);
     let layer =
         lines.iter().find(|line| line.kind == ChannelLineKind::Layer).unwrap_or_else(|| panic!("a layer is listed"));
 
