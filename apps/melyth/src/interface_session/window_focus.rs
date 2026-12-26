@@ -3,6 +3,7 @@ use std::mem::swap;
 
 use super::*;
 use melyth_interface::preferences_editor::engine_preferences::PreferenceGroup;
+use melyth_interface::preferences_editor::theme_values::{is_theme_path, write_theme_value};
 use melyth_interface::screen::screen_command_outcome::PreferenceSet;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord)]
@@ -206,6 +207,12 @@ impl InterfaceSession {
 
         for entry in sets {
             if self.changed_keymap_setting(entry) {
+                continue;
+            }
+
+            if is_theme_path(&entry.path) {
+                write_theme_value(&entry.path, &entry.value);
+
                 continue;
             }
 

@@ -3,7 +3,7 @@ use std::collections::HashMap;
 
 use melyth_action_values::data_keys::key_field::FieldKey;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_foundation::interface_theme::drawn_theme::DrawnTheme;
+use melyth_foundation::interface_theme::drawn_theme::{DrawnTheme, drawn_revision};
 use melyth_foundation::interface_theme::space_colours::SpaceKind;
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
@@ -74,6 +74,7 @@ pub struct PreferencesArea {
     shows_menus: bool,
     values: HashMap<String, ShownValue>,
     values_revision: u64,
+    theme_revision: u64,
     keymap: KeymapListing,
     placed: Vec<PlacedRegion>,
     rects: PreferencesRegionRects,
@@ -147,6 +148,7 @@ impl PreferencesArea {
             shows_menus: true,
             values: HashMap::new(),
             values_revision: 0,
+            theme_revision: 0,
             keymap: KeymapListing::default(),
             placed: Vec::new(),
             rects: PreferencesRegionRects::default(),
@@ -339,6 +341,11 @@ impl PreferencesArea {
     }
 
     pub fn forget_painting(&mut self) {
+        self.theme.follow_drawn();
+        if self.section == PreferencesSection::Themes && self.theme_revision != drawn_revision() {
+            self.refresh_values();
+        }
+
         self.painted = false;
         self.navigation.forget_painting();
         self.page.forget_painting();
@@ -379,6 +386,7 @@ impl PreferencesArea {
 
         self.page.adopt_content(&content);
         self.values_revision += 1;
+        self.theme_revision = drawn_revision();
         for region in [&mut self.navigation, &mut self.page, &mut self.execute] {
             let live = live_preferences_of(region.property_paths(), &self.values);
 

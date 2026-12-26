@@ -1922,3 +1922,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22480 | The Sequencer marks its kept frames, and scene strips have their own preview shading | [app/melyth.md](app/melyth.md) |
 | D-22481 | The Texture tab reaches every texture slot, and the Clip editor transforms mask points | [app/melyth.md](app/melyth.md) |
 | D-22482 | Color Management chooses the color space the Sequencer works in | [app/melyth.md](app/melyth.md) |
+| D-22483 | The Themes section edits the worn theme, and every color swatch opens the picker | [app/melyth.md](app/melyth.md) |

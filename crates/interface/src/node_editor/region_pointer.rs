@@ -153,6 +153,7 @@ impl NodeEditorRegion {
         Some(RegionCommand::OpenColourPicker {
             control_id: target.control_id.clone(),
             colour: Rgba::new(component(0), component(1), component(2), component(3)),
+            has_alpha: target.picks_alpha(),
             below: target.rect,
         })
     }

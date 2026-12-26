@@ -125,6 +125,7 @@ impl PopoverBlock {
     }
 
     pub fn forget_layout(&mut self) {
+        self.theme.follow_drawn();
         self.laid_out = None;
         self.painted = false;
     }

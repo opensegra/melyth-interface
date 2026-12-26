@@ -59,8 +59,8 @@ fn command_in_browser(command: RegionCommand) -> RegionCommand {
             chosen,
             below,
         },
-        RegionCommand::OpenColourPicker { control_id, colour, below } => {
-            RegionCommand::OpenColourPicker { control_id: format_setting_path(&control_id), colour, below }
+        RegionCommand::OpenColourPicker { control_id, colour, has_alpha, below } => {
+            RegionCommand::OpenColourPicker { control_id: format_setting_path(&control_id), colour, has_alpha, below }
         }
         RegionCommand::StartTextEditing { control_id } => {
             RegionCommand::StartTextEditing { control_id: format_setting_path(&control_id) }

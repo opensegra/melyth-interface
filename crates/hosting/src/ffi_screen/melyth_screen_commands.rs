@@ -31,7 +31,7 @@ use melyth_interface::screen::melyth_screen_commands::{
 use melyth_interface::screen::melyth_screen_editor_types::editor_type_menu_control_id;
 use melyth_interface::screen::melyth_screen_editor_types::editor_type_menu_spec;
 use melyth_interface::screen::melyth_screen_menus::{
-    menu_popup_spec, operation_menu_popup_spec, reference_menu_popup_spec,
+    colour_picker_popup_spec, menu_popup_spec, operation_menu_popup_spec, reference_menu_popup_spec,
 };
 use melyth_interface::screen::melyth_screen_refresh::editor_area_key;
 use melyth_interface::screen::screen_area::ScreenArea;
@@ -264,7 +264,13 @@ fn route_command(
 
             return Vec::new();
         }
-        RegionCommand::OpenColourPicker { .. } => return Vec::new(),
+        RegionCommand::OpenColourPicker { control_id, colour, has_alpha, below } => {
+            let spec = colour_picker_popup_spec(control_id, *colour, *has_alpha, *below, bounds);
+
+            opened_popups.push((control_id.clone(), spec));
+
+            return Vec::new();
+        }
         RegionCommand::StartDrag { payload, from } => {
             outcome.drag = Some(StartedDrag { payload: payload.clone(), from: *from, area: area_id });
 

@@ -104,7 +104,7 @@ pub fn laid_out_splash(
     rows: &[SplashRow],
 ) -> LaidOutPopup {
     let theme = drawn_theme();
-    let mut context = PaintContext { theme, atlas, pixels_per_point };
+    let mut context = PaintContext { theme: &theme, atlas, pixels_per_point };
     let inside = PointRect::new(0.0, 0.0, width_points, height_points);
     let properties = splash_properties(rows);
     let layout = SplashScreen::laid_out(&properties, inside, &mut context);

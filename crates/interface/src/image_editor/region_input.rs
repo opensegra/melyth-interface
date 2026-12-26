@@ -314,16 +314,16 @@ impl ImageEditorRegion {
     fn press_widget(&mut self, event: &RegionEvent, point: RegionPoint) -> RegionReply {
         let colour_target = find_enabled_target_at(&self.laid_out.hits, point)
             .filter(|target| target.kind == WidgetKind::Colour)
-            .map(|target| (target.control_id.clone(), target.rect, colour_field_of(target)));
+            .map(|target| (target.control_id.clone(), target.rect, target.picks_alpha(), colour_field_of(target)));
 
         match colour_target {
-            Some((control_id, rect, field)) => {
+            Some((control_id, rect, has_alpha, field)) => {
                 self.picked_colour_field = field;
 
                 let colour = self.colour_of(field, &control_id);
 
                 RegionReply {
-                    commands: vec![RegionCommand::OpenColourPicker { control_id, colour, below: rect }],
+                    commands: vec![RegionCommand::OpenColourPicker { control_id, colour, has_alpha, below: rect }],
                     ..RegionReply::default()
                 }
             }

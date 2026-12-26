@@ -1,5 +1,6 @@
 use super::*;
 use melyth_actions::keymap::shortcut::Shortcut;
+use melyth_interface::hit_path::menu_choice::MenuChoice;
 use melyth_interface::hit_path::shortcut_edit::SHORTCUT_ICON;
 use melyth_interface::popup::popup_geometry::{PopupPlacement, SpecRect};
 use melyth_interface::popup::popup_spec::PopupSpec;

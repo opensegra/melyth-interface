@@ -17,6 +17,7 @@ use crate::panels::row_availability::arriving_tooltip;
 use crate::panels::row_look::RowLook;
 use crate::panels::shown_condition::Condition;
 use crate::panels::template_widgets::header_preset_nodes;
+use crate::panels::theme_definition_keys::theme_definition_key;
 
 #[cfg(test)]
 #[path = "panel_tables_tests.rs"]
@@ -54,7 +55,13 @@ const PANEL_FAMILIES: [(&str, &[&str]); 28] = [
     ("output", &[include_str!("../../data/interface/panels/panels_output.tsv")]),
     ("particles", &[include_str!("../../data/interface/panels/panels_particles.tsv")]),
     ("physics", &[include_str!("../../data/interface/panels/panels_physics.tsv")]),
-    ("preferences", &[include_str!("../../data/interface/panels/panels_preferences.tsv")]),
+    (
+        "preferences",
+        &[
+            include_str!("../../data/interface/panels/panels_preferences.tsv"),
+            include_str!("../../data/interface/panels/panels_preferences_themes.tsv"),
+        ],
+    ),
     ("render", &[include_str!("../../data/interface/panels/panels_render.tsv")]),
     ("scene", &[include_str!("../../data/interface/panels/panels_scene.tsv")]),
     ("shaderfx", &[include_str!("../../data/interface/panels/panels_shaderfx.tsv")]),
@@ -742,6 +749,7 @@ fn property_node(columns: &[&str]) -> PanelRow {
     let definition = property_definition(columns[1]);
 
     let path = match definition {
+        Some(_) if theme_definition_key(columns[1]).is_some() => unescaped_field(columns[1]),
         Some(found) => found.path.clone(),
         None if reads_through_a_pointer(columns[1]) => unescaped_field(columns[1]),
         None => unescaped_field(key.strip_prefix("property.").unwrap_or(key)),

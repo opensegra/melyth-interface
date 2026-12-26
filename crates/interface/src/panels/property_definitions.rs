@@ -4,6 +4,8 @@ use std::sync::OnceLock;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface_draw::layout_tree::PropertyControl;
 
+use crate::panels::theme_definition_keys::theme_definition_key;
+
 #[derive(Clone, Debug, PartialEq)]
 pub struct PanelPropertyDefinition {
     pub path: String,
@@ -45,7 +47,11 @@ struct DefinitionSlot {
 static DEFINITION_SLOTS_BY_PATH: OnceLock<HashMap<&'static str, DefinitionSlot>> = OnceLock::new();
 
 pub fn property_definition(path: &str) -> Option<&'static PanelPropertyDefinition> {
-    let slot = DEFINITION_SLOTS_BY_PATH.get_or_init(indexed_definition_lines).get(path)?;
+    let slots = DEFINITION_SLOTS_BY_PATH.get_or_init(indexed_definition_lines);
+    let slot = match slots.get(path) {
+        Some(slot) => slot,
+        None => slots.get(theme_definition_key(path)?.as_str())?,
+    };
 
     slot.parsed.get_or_init(|| parsed_definition(slot.line)).as_ref()
 }

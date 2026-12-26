@@ -655,6 +655,7 @@ impl PropertiesEditor {
     }
 
     pub fn forget_painting(&mut self) {
+        self.theme.follow_drawn();
         for region in self.regions.values_mut() {
             region.forget_painting();
         }

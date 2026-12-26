@@ -1,4 +1,5 @@
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
+use melyth_foundation::interface_theme::drawn_theme::drawn_revision;
 use melyth_interface::app_windows::preferences_pages::interface_page::{ICON_SET_PATH, INTERFACE_STYLE_PATH};
 use melyth_interface::screen::preferences_area::PreferencesArea;
 use melyth_interface::screen::screen_command_outcome::PreferenceSet;
@@ -97,6 +98,18 @@ impl InterfaceSession {
         self.repaint_every_window();
 
         Ok(())
+    }
+
+    pub(super) fn repainted_changed_theme(&mut self) {
+        let revision = drawn_revision();
+
+        if self.entry.drawn_theme_revision == revision {
+            return;
+        }
+
+        self.entry.drawn_theme_revision = revision;
+        self.repaint_every_window();
+        self.popups.forget_painting();
     }
 
     pub(super) fn repaint_every_window(&mut self) {

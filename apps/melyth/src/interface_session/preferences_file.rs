@@ -6,7 +6,7 @@ use melyth_actions::keymap::keymap_binding::{BlenderKeymap, KeymapChoices};
 use melyth_actions::keymap_requests::held_keymap::HeldKeymap;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_foundation::interface_theme::editable_theme::ThemePresetStore;
-use melyth_foundation::interface_theme::theme_store::with_theme_store;
+use melyth_foundation::interface_theme::theme_store::{read_theme_store, with_theme_store};
 use melyth_interface::app_windows::preferences_pages::interface_page::{ICON_SET_PATH, INTERFACE_STYLE_PATH};
 use melyth_interface::preferences_editor::engine_preferences::PreferenceGroup;
 use melyth_interface::preferences_editor::preferences_header::{AUTO_SAVE_PATH, DIRTY_PATH, SKIP_SAVE_ON_EXIT_PATH};
@@ -45,7 +45,7 @@ fn changed_settings(values: &HashMap<String, ShownValue>) -> BTreeMap<String, Sh
 }
 
 fn changed_theme() -> Option<ThemePresetStore> {
-    with_theme_store(|store, shade| (*store != ThemePresetStore::new(shade)).then(|| store.clone())).ok().flatten()
+    read_theme_store(|store, shade| (*store != ThemePresetStore::new(shade)).then(|| store.clone())).ok().flatten()
 }
 
 fn adopted_theme(theme: Option<ThemePresetStore>) {

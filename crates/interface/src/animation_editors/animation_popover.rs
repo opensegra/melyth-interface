@@ -15,9 +15,9 @@ use crate::animation_editors::animation_editor_paths::{
 };
 use crate::animation_editors::animation_popover_kind::AnimationPopover;
 use crate::animation_editors::animation_snapshot::{AnimationEditorsSnapshot, HeaderFacts};
+use crate::animation_editors::canvas_controls::{POPOVER_TOGGLE, TEXT_FIELD};
 use crate::animation_editors::editor_colours::header_back;
 use crate::animation_editors::editor_painter::EditorPainter;
-use crate::animation_editors::canvas_controls::{POPOVER_TOGGLE, TEXT_FIELD};
 use melyth_foundation::interface_theme::drawn_theme::DrawnTheme;
 use melyth_foundation::interface_theme::interface_scale::reference_scale_roots;
 
@@ -249,6 +249,7 @@ impl AnimationPopoverRegion {
     }
 
     fn forget_layout(&mut self) {
+        self.theme.follow_drawn();
         self.fresh = false;
         self.painted = false;
     }

@@ -597,7 +597,12 @@ impl InterfaceRegion {
         let colour =
             Rgba { red: channel(0, 0.0), green: channel(1, 0.0), blue: channel(2, 0.0), alpha: channel(3, 1.0) };
 
-        Some(RegionCommand::OpenColourPicker { control_id: target.control_id.clone(), colour, below: target.rect })
+        Some(RegionCommand::OpenColourPicker {
+            control_id: target.control_id.clone(),
+            colour,
+            has_alpha: target.picks_alpha(),
+            below: target.rect,
+        })
     }
 
     fn scroll_by(&mut self, delta_points: f32) {
@@ -637,6 +642,7 @@ impl InterfaceRegion {
     }
 
     pub fn forget_painting(&mut self) {
+        self.theme.follow_drawn();
         self.forget_layout();
     }
 

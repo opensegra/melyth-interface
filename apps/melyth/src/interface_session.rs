@@ -55,6 +55,7 @@ use crate::component_shot::offscreen_surface_with_alpha;
 use crate::engine_start::{EngineControl, started_melyth_engine};
 use crate::host_shot_composite::{ViewportPixels, composed_shot};
 use crate::host_shown_area::ShownArea;
+use crate::interface_session::popups::chosen_event_of;
 use crate::interface_session::session_dialogs::SessionDialogs;
 use crate::interface_session::session_recovery::SessionRecovery;
 use crate::interface_session::window_focus::WindowFocus;
@@ -62,10 +63,9 @@ use crate::splash_popup::{laid_out_splash, splash_popup_spec, splash_rows, splas
 use crate::user_state::{UserState, read_default_user_state, write_default_user_state};
 use melyth_actions::render_gpu_core::camera::orbit_camera_startup::{OrbitSettings, ZoomSettings};
 use melyth_foundation::interface_theme::text_caret::note_caret_phase;
-use melyth_interface::hit_path::menu_choice::{ChoiceMenuOperation, MenuChoice};
+use melyth_interface::hit_path::menu_choice::ChoiceMenuOperation;
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
 use melyth_interface::hit_path::shortcut_edit::ShortcutEdit;
-use melyth_interface::popup::hosted_region::menu_choice_of;
 use melyth_interface::popup::popup_event::PopupEvent;
 use melyth_interface::popup::popup_openers::PopupOpeners;
 use melyth_interface::popup::popup_reply::{PickedValue, PopupId};
@@ -355,6 +355,7 @@ impl InterfaceSession {
     }
 
     pub fn refreshed_areas(&mut self) {
+        self.repainted_changed_theme();
         refresh_reached_areas(&mut self.melyth, &mut self.entry);
     }
 
@@ -412,15 +413,7 @@ impl InterfaceSession {
                 .choices
                 .iter()
                 .filter(|choice| self.splash_popup != Some(choice.popup))
-                .filter_map(|choice| {
-                    let chosen = match &choice.picked {
-                        PickedValue::Pressed => Some(MenuChoice::Value(choice.control_id.clone())),
-                        picked => menu_choice_of(picked),
-                    };
-
-                    chosen
-                        .map(|chosen| RegionEvent::MenuChosen { control_id: choice.control_id.clone(), choice: chosen })
-                })
+                .filter_map(chosen_event_of)
                 .collect();
 
             self.ran_chosen_menu_rows(chosen);

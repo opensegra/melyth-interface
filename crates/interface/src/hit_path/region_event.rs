@@ -4,10 +4,10 @@ use crate::hit_path::pressed_operation::OperationChoice;
 use crate::hit_path::pressed_operation::PressedOperation;
 use crate::popup::hosted_key::HostedPopoverOpening;
 use crate::popup::popup_identity::PopupIdentity;
-use melyth_interface_draw::layout_tree::ChoiceOption;
-use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_foundation::interface_draw_list::shown_value::ShownValue;
+use melyth_interface_draw::layout_tree::ChoiceOption;
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum LogicalPointerButton {
@@ -117,6 +117,7 @@ pub enum RegionCommand {
     OpenColourPicker {
         control_id: String,
         colour: Rgba,
+        has_alpha: bool,
         below: PointRect,
     },
 }

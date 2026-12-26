@@ -37,6 +37,7 @@ pub struct WidgetBehaviour {
     pointer: Option<RegionPoint>,
     press_point: Option<RegionPoint>,
     last_gesture: u64,
+    picked_colour_gesture: Option<u64>,
     scroll_points: f32,
     tooltips_held_from: Option<RegionPoint>,
     thresholds: PointerThresholds,
@@ -81,6 +82,16 @@ fn rgba_of_shown(shown: &ShownValue) -> Rgba {
     Rgba { red: channel(0, 0.0), green: channel(1, 0.0), blue: channel(2, 0.0), alpha: channel(3, 1.0) }
 }
 
+fn picked_channels(colour: Rgba, current: &ShownValue) -> ShownValue {
+    let mut channels = [colour.red, colour.green, colour.blue, colour.alpha].map(f64::from).to_vec();
+
+    if matches!(current, ShownValue::Reals(held) if held.len() == 3) {
+        channels.pop();
+    }
+
+    ShownValue::Reals(channels)
+}
+
 impl WidgetBehaviour {
     pub fn new() -> Self {
         Self::default()
@@ -114,6 +125,7 @@ impl WidgetBehaviour {
         match event {
             RegionEvent::PointerMoved { point, modifiers } => self.move_pointer(*point, *modifiers, hits, &mut reply),
             RegionEvent::PointerPressed { point, button, modifiers, clicks } => {
+                self.picked_colour_gesture = None;
                 self.press_pointer(*point, *button, *modifiers, *clicks, hits, &mut reply)
             }
             RegionEvent::PointerReleased { point, button, .. } => {
@@ -130,14 +142,12 @@ impl WidgetBehaviour {
             RegionEvent::Magnified { .. } => {}
             RegionEvent::ColourChosen { control_id, colour } => {
                 if let Some(target) = find_target_with_control(hits, control_id)
-                    && let HitAction::SetProperty { field: path, .. } = &target.action
+                    && let HitAction::SetProperty { field: path, current, .. } = &target.action
                 {
                     reply.commands.push(RegionCommand::SetProperty {
                         field: path.clone(),
-                        value: ShownValue::Reals(
-                            [colour.red, colour.green, colour.blue, colour.alpha].map(f64::from).to_vec(),
-                        ),
-                        gesture: None,
+                        value: picked_channels(*colour, current),
+                        gesture: Some(self.gesture_of_open_picker()),
                     });
                 }
             }
@@ -151,7 +161,8 @@ impl WidgetBehaviour {
                 self.choose_menu_option(control_id, identifier, hits, &mut reply)
             }
             RegionEvent::MenuChosen { choice: MenuChoice::Session(_), .. } | RegionEvent::MenuDismissed { .. } => {
-                reply.redraw = true
+                self.picked_colour_gesture = None;
+                reply.redraw = true;
             }
         }
 
@@ -285,6 +296,7 @@ impl WidgetBehaviour {
                 reply.commands.push(RegionCommand::OpenColourPicker {
                     control_id: target.control_id.clone(),
                     colour: rgba_of_shown(current),
+                    has_alpha: target.picks_alpha(),
                     below: target.rect,
                 });
             }
@@ -345,6 +357,17 @@ impl WidgetBehaviour {
         self.states.pressed = Some(target.widget);
         self.states.dragging = Some(target.widget);
         self.number_drag = Some(drag);
+    }
+
+    fn gesture_of_open_picker(&mut self) -> u64 {
+        if let Some(gesture) = self.picked_colour_gesture {
+            return gesture;
+        }
+
+        self.last_gesture += 1;
+        self.picked_colour_gesture = Some(self.last_gesture);
+
+        self.last_gesture
     }
 
     fn begin_colour_drag(&mut self, target: &HitTarget, point: RegionPoint, reply: &mut RegionReply) {

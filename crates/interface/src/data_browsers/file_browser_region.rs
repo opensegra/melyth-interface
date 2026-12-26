@@ -842,6 +842,7 @@ impl FileBrowserRegion {
     }
 
     pub fn forget_painting(&mut self) {
+        self.theme.follow_drawn();
         if let Some(form) = self.format_form.as_mut() {
             form.forget_painting();
         }

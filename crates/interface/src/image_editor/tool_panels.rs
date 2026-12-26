@@ -38,8 +38,8 @@ pub fn moved_command(command: RegionCommand, by: RegionPoint) -> RegionCommand {
         RegionCommand::OpenHostedPopover { popover, below } => {
             RegionCommand::OpenHostedPopover { popover, below: moved_rect(below, by) }
         }
-        RegionCommand::OpenColourPicker { control_id, colour, below } => {
-            RegionCommand::OpenColourPicker { control_id, colour, below: moved_rect(below, by) }
+        RegionCommand::OpenColourPicker { control_id, colour, has_alpha, below } => {
+            RegionCommand::OpenColourPicker { control_id, colour, has_alpha, below: moved_rect(below, by) }
         }
         other => other,
     }

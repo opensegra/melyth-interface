@@ -13,8 +13,8 @@ use crate::layout::kept_header::KeptHeader;
 use crate::layout::laid_out_region::LaidOutRegion;
 use crate::layout::region_frame::RegionType;
 use crate::layout::region_view::RegionView;
-use melyth_interface_draw::point_rect::RegionPoint;
 use melyth_foundation::interface_draw_list::widget_colours::InterfaceTheme;
+use melyth_interface_draw::point_rect::RegionPoint;
 
 use crate::data_browsers::browser_colours::region_back;
 use crate::data_browsers::region_painter::RegionPainter;
@@ -565,6 +565,7 @@ impl SpreadsheetRegion {
     }
 
     pub fn forget_painting(&mut self) {
+        self.theme.follow_drawn();
         self.forget_layout();
     }
 

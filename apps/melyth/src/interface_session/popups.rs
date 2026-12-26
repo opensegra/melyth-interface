@@ -1,11 +1,28 @@
 use super::*;
 use crate::host_window::system_reduces_motion;
+use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_interface::hit_path::menu_choice::MenuChoice;
 use melyth_interface::hit_path::region_event::LogicalPointerButton;
+use melyth_interface::popup::hosted_region::menu_choice_of;
 use melyth_interface::popup::popup_openers::PopupOpener;
-use melyth_interface::popup::popup_reply::StackReply;
+use melyth_interface::popup::popup_reply::{PopupChoice, StackReply};
 use melyth_interface::screen::menu_hover_switch::{MenuOpening, OpenMenu};
 use melyth_interface::screen::operator_enum_menus::{OpenedEnumMenu, operator_enum_popup_spec};
 use melyth_interface::screen::stroke_layer_menus::list_stroke_layers;
+
+pub(super) fn chosen_event_of(choice: &PopupChoice) -> Option<RegionEvent> {
+    let control_id = choice.control_id.clone();
+
+    match &choice.picked {
+        PickedValue::Pressed => {
+            Some(RegionEvent::MenuChosen { choice: MenuChoice::Value(control_id.clone()), control_id })
+        }
+        PickedValue::Colour([red, green, blue, alpha]) => {
+            Some(RegionEvent::ColourChosen { control_id, colour: Rgba::new(*red, *green, *blue, *alpha) })
+        }
+        picked => menu_choice_of(picked).map(|chosen| RegionEvent::MenuChosen { control_id, choice: chosen }),
+    }
+}
 
 impl InterfaceSession {
     pub(super) fn open_requested_popups(&mut self) {
