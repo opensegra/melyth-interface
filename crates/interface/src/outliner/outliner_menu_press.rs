@@ -7,6 +7,7 @@ use melyth_action_values::document::preferences::restriction_columns::Restrictio
 use melyth_action_values::io::export::property::PropertyPath;
 use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::operator_connection::choice_words::ChoiceWord;
+use melyth_action_values::operator_connection::operator_values::NamedValue;
 use melyth_action_values::rigging::collection::CollectionId;
 use melyth_actions::actions_animation::AnimationAction;
 use melyth_actions::actions_library::library_action::{
@@ -25,6 +26,7 @@ use melyth_foundation::names::variant_names::named_variant;
 
 use crate::outliner::outliner_area_request::OutlinerAreaRequest;
 use crate::outliner::outliner_file_rows::blocks_of_kind;
+use crate::outliner::outliner_id_operands::{asset_plan, chosen_blocks, is_make_local, make_local_values};
 use crate::outliner::outliner_library_commands::{override_targets, rna_path_of, selection_set_of};
 use crate::outliner::outliner_menu_commands::{
     NO_COLOR_TAG, each_collection_action_plan, new_collection_plan, opening_of, own_selection_targets, unlink_plan,
@@ -45,6 +47,7 @@ pub enum OutlinerMenuPress {
     Outcome(OutlinerReplyOutcome),
     Plan(PressPlan),
     Walk { plan: PressPlan, reveal: OutlinerAreaRequest },
+    Operator { operator: OperatorId, named: Vec<NamedValue> },
     RelocateLibrary { library: String, filepath: String },
     RelocateLinkedBlock { target: DataBlockKey, filepath: String },
 }
@@ -451,6 +454,14 @@ pub fn outliner_menu_press(
         targets.collections = collections;
     }
 
+    let blocks = chosen_blocks(&target, &targets);
+
+    if let Some(plan) = asset_plan(pick, &blocks) {
+        return OutlinerMenuPress::Plan(plan);
+    }
+    if is_make_local(pick) {
+        return OutlinerMenuPress::Operator { operator: pick.operator, named: make_local_values(engine, &blocks) };
+    }
     if id_operation(ChoiceWord::Unlink) {
         return OutlinerMenuPress::Plan(unlink_plan(&target, &targets));
     }

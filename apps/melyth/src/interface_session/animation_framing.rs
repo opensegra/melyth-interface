@@ -8,12 +8,16 @@ use melyth_interface::animation_editors::view_framing::ViewFraming;
 use melyth_interface::data_browsers::file_browser_region::FileBrowserRegion;
 use melyth_interface::screen::melyth_screen_operator::operator_area_of_screen;
 use melyth_interface::screen::melyth_screen_refresh::editor_area_key;
+use melyth_interface::timeline::timeline_region::TimelineRegion;
 
 impl InterfaceSession {
     pub(super) fn ran_animation_framing(&mut self, operation: &PressedOperation) -> Option<bool> {
         let framing = ViewFraming::of_operator(operation.operator()?)?;
         let area = operator_area_of_screen(&self.entry.screen).and_then(|area| self.entry.screen.area_mut(area))?;
-        let framed = area.typed_region_mut::<AnimationEditorsRegion>()?.frame_view(framing);
+        let framed = match area.typed_region_mut::<TimelineRegion>() {
+            Some(timeline) => timeline.frame_timeline(framing),
+            None => area.typed_region_mut::<AnimationEditorsRegion>()?.frame_view(framing),
+        };
 
         if framed {
             area.region_mut().forget_painting();

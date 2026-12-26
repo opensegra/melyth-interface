@@ -35,7 +35,7 @@ impl InterfaceSession {
                 self.startup_file().is_some_and(|path| saved_startup_file(&mut self.melyth, path))
             }
             OperatorId::WM_READ_HOMEFILE => self.started_project(choice),
-            OperatorId::WM_READ_FACTORY_SETTINGS => self.loaded_factory_settings(),
+            OperatorId::WM_READ_FACTORY_SETTINGS => self.loaded_factory_settings(choice),
             OperatorId::WM_OPEN_MAINFILE => self.opened_recent_project(choice.free_text()?),
             _ => return None,
         };
@@ -66,8 +66,8 @@ impl InterfaceSession {
         }
     }
 
-    fn loaded_factory_settings(&mut self) -> bool {
-        self.loaded_factory_preferences();
+    fn loaded_factory_settings(&mut self, choice: &OperatorChoice) -> bool {
+        self.loaded_factory_preferences_of(choice);
 
         started_project_from(&mut self.melyth, None, None)
     }

@@ -5,6 +5,7 @@ pub mod header_rows;
 pub mod melyth_editor_cache_strips;
 pub mod melyth_timeline_snapshot;
 pub(crate) mod timeline_colours;
+pub mod timeline_framing;
 mod timeline_geometry;
 pub mod timeline_operators;
 mod timeline_painter;

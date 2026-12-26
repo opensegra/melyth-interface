@@ -1,6 +1,7 @@
 use melyth_action_values::assets::library::data::block_key::DataBlockKind;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_interface::outliner::outliner_context_menu::OutlinerPopup;
+use melyth_interface::outliner::outliner_id_operands::offers_id_operand;
 use melyth_interface::outliner::outliner_menu_press::offers_library_pick;
 use melyth_interface::outliner::outliner_menu_tables::{
     MenuEntry, RELOCATE_LIBRARY, RELOCATE_LINKED_BLOCK, has_shared_tail, menu_table, shared_tail,
@@ -18,7 +19,9 @@ fn is_available(key: &str, facts: &MenuFacts) -> bool {
     if key == RELOCATE_LINKED_BLOCK {
         return facts.clicked_linked_block.as_ref().is_some_and(|linked| !linked.is_indirect);
     }
-    if let Some(offered) = OutlinerPick::parse_pick(key).and_then(|pick| offers_library_pick(&pick, &facts.target)) {
+    if let Some(offered) = OutlinerPick::parse_pick(key).and_then(|pick| {
+        offers_library_pick(&pick, &facts.target).or_else(|| offers_id_operand(&pick, &facts.target, &facts.targets))
+    }) {
         return offered;
     }
 

@@ -248,6 +248,10 @@ impl MediaEditorRegion {
         self.frame_view(&self.geometry()).range
     }
 
+    pub fn points_per_frame(&self) -> f32 {
+        self.frame_view(&self.geometry()).points_per_frame()
+    }
+
     pub fn channel_scroll_points(&self) -> f32 {
         self.channel_scroll_points
     }

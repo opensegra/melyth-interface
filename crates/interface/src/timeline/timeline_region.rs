@@ -178,6 +178,10 @@ impl TimelineRegion {
         self.frame_view().range
     }
 
+    pub fn points_per_frame(&self) -> f32 {
+        self.frame_view().points_per_frame()
+    }
+
     pub fn needs_paint(&self) -> bool {
         !self.fresh || !self.painted
     }

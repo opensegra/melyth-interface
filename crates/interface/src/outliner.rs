@@ -12,6 +12,7 @@ pub mod outliner_file_rows;
 pub mod outliner_filter_entries;
 pub mod outliner_geometry;
 mod outliner_header_layout;
+pub mod outliner_id_operands;
 mod outliner_layout;
 pub mod outliner_library_commands;
 pub mod outliner_library_rows;

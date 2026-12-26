@@ -2,6 +2,7 @@ use super::*;
 use std::collections::{BTreeMap, HashMap};
 use std::path::PathBuf;
 
+use melyth_action_values::operator_connection::choice::OperatorChoice;
 use melyth_actions::keymap::keymap_binding::{BlenderKeymap, KeymapChoices};
 use melyth_actions::keymap_requests::held_keymap::HeldKeymap;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
@@ -16,6 +17,7 @@ use melyth_json_edge::json_files::{read_json_file, write_json_file};
 use serde::{Deserialize, Serialize};
 
 pub(super) const SHORTCUTS_PATH: &str = "Preferences.keymap";
+const TEMPLATE_ONLY: &str = "use_factory_startup_app_template_only";
 const PREFERENCES_FILE: &str = "preferences.json";
 const UNSAVED_ROOTS: [&str; 3] = ["SpacePreferences.", "WindowManager.", "KeyMap."];
 const UNSAVED_PATHS: [&str; 4] = [DIRTY_PATH, SKIP_SAVE_ON_EXIT_PATH, INTERFACE_STYLE_PATH, ICON_SET_PATH];
@@ -181,6 +183,18 @@ impl InterfaceSession {
         true
     }
 
+    pub(super) fn loaded_factory_preferences_of(&mut self, choice: &OperatorChoice) -> bool {
+        if choice.free_text() != Some(TEMPLATE_ONLY) {
+            return self.loaded_factory_preferences();
+        }
+
+        let reverted = self.reverted_preferences();
+
+        self.marked_preferences(DIRTY_PATH, true);
+
+        reverted
+    }
+
     pub(super) fn loaded_factory_preferences(&mut self) -> bool {
         self.adopted_preferences(SavedPreferences::default());
         self.marked_preferences(DIRTY_PATH, true);
@@ -196,7 +210,7 @@ impl InterfaceSession {
         match *operator {
             OperatorId::WM_SAVE_USERPREF => Some(self.saved_preferences()),
             OperatorId::WM_READ_USERPREF => Some(self.reverted_preferences()),
-            OperatorId::WM_READ_FACTORY_USERPREF if choice.is_empty() => Some(self.loaded_factory_preferences()),
+            OperatorId::WM_READ_FACTORY_USERPREF => Some(self.loaded_factory_preferences_of(choice)),
             _ => None,
         }
     }
@@ -219,6 +233,14 @@ mod tests {
         let changed = changed_settings(&values);
 
         assert_eq!(changed.keys().collect::<Vec<_>>(), vec!["Preferences.view.ui_scale"]);
+    }
+
+    #[test]
+    fn the_template_only_row_is_told_from_the_plain_one() {
+        let choice = OperatorChoice::parse_choice(TEMPLATE_ONLY);
+
+        assert_eq!(choice.free_text(), Some(TEMPLATE_ONLY));
+        assert_eq!(OperatorChoice::NONE.free_text(), None);
     }
 
     #[test]

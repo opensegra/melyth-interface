@@ -121,6 +121,7 @@ pub mod image_host_operators;
 mod interface_choice;
 pub mod key_route;
 mod keymap_page;
+mod marker_drags;
 mod menu_search;
 mod menu_settings;
 mod modal_status;
@@ -440,6 +441,7 @@ impl InterfaceSession {
         if self.responded_eyedropper(event)
             || self.responded_stroke_eyedropper(event)
             || self.responded_value_drag(event)
+            || self.responded_marker_drag(event)
             || self.responded_first_person(event)
             || self.responded_modal_transform(event)
             || self.responded_tool_modal(event)
