@@ -25,7 +25,7 @@ use melyth_interface::region::melyth_region_physics_content::add_physics_content
 use melyth_interface::region::melyth_region_physics_lists::add_physics_card_lists;
 use melyth_interface::region::melyth_region_previews::{PropertiesPreview, preview_picture_id};
 use melyth_interface::region::melyth_region_scene_tab_roots::scene_tab_owner_roots;
-use melyth_interface::region::melyth_region_texture_users::add_texture_users;
+use melyth_interface::region::melyth_region_texture_users::{TextureTab, add_texture_users};
 use melyth_interface::region::melyth_region_widgets::{add_widget_content, paint_mode_of};
 use melyth_interface::region::paint_curve_requests::add_paint_curves;
 use melyth_interface::region::palette_requests::add_palette;
@@ -54,7 +54,8 @@ pub fn properties_content_of(
     };
     let scene = engine.scene_facts();
     let physics = engine.physics_facts(part);
-    let texture = add_texture_users(engine, mode, part, chosen_texture_user, &mut content);
+    let TextureTab { texture, slot_roots } =
+        add_texture_users(engine, mode, part, physics.part.as_ref(), chosen_texture_user, &mut content);
     let engine_lists = engine_lists_of(engine, part, mode, physics.part.as_ref());
 
     content.stroke_layers = part.and_then(|id| engine.part_lists(id).stroke_layers);
@@ -126,6 +127,7 @@ pub fn properties_content_of(
             .extend(COLLECTION_FLAG_ROWS.iter().map(|flag| (format!("collection:{flag}"), format!("{root}.{flag}"))));
         owner_roots.push(("collection:Collection", root));
     }
+    owner_roots.extend(slot_roots);
     if let Some(shown) = &texture {
         let root = format!("textures[\"{}\"]", quoted(&shown.name));
 

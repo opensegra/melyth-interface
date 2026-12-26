@@ -851,7 +851,7 @@ node	body	0	when !MovieTrackingPlaneTracks.active		label	No active plane track
 node	body	0	when MovieTrackingPlaneTracks.active		property	property.name	MovieTrackingPlaneTrack.name	Name	text		
 node	body	0	when MovieTrackingPlaneTracks.active		property	property.use_auto_keying	MovieTrackingPlaneTrack.use_auto_keying	Auto Keyframe	toggle	0	
 node	body	0			row	0
-node	body	1	when MovieTrackingPlaneTracks.active		operator	template.ID	Data-Block		#159
+node	body	1	when MovieTrackingPlaneTracks.active		operator	template.ID	Data-Block		
 node	body	1	when MovieTrackingPlaneTracks.active		submenu	CLIP_MT_plane_track_image_context_menu		DOWNARROW_HLT	
 node	body	0	when		active	MovieTrackingPlaneTrack.image
 node	body	1	when MovieTrackingPlaneTracks.active		property	property.image_opacity	MovieTrackingPlaneTrack.image_opacity	Opacity	number	0.000	

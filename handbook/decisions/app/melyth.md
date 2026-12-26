@@ -13595,3 +13595,19 @@ Overlays popover still waits for its issue.
 
 **Proved by** tests in `cache_marks.rs` and `crates/interface/tests/interface/media_editors/sequencer_cache_marks.rs`: written,
 not yet run.
+
+## D-22481 · The Texture tab reaches every texture slot, and the Clip editor transforms mask points
+
+**Where:** `crates/interface/src/region/melyth_region_texture_users.rs`, `crates/interface/src/mask_overlay/mask_transform_modal.rs`, `crates/interface/src/media_editors/media_editor_region/mask_transform.rs`, `crates/interface/src/region/plane_track_image_rows.rs`
+
+2026-12-26: the Texture tab lists the active line style's textures, modifiers, the active particle system's slots, a texture
+force field and the brush, in that order. Mapping and Influence edit the chosen slot and are drawn only when the user has one.
+In the Clip editor's Mask mode, Move, Rotate, Scale and Scale Feather start from the toolbar, or with G, R, S and Alt S over
+the clip. A press or Return keeps the change, a secondary press or Escape undoes it. The Image editor uses the same modal.
+A plane track's image is chosen and cleared in its panel.
+
+Limits: a particle slot without a texture is not listed. A new or opened image is not offered for a plane track yet. Typed
+numbers, axis locks and snapping do not reach mask transforms. Scale Feather has no control in the Image editor.
+
+**Proved by** tests in `mask_transform_modal.rs`, `melyth_region_texture_users.rs`, `plane_track_image_rows.rs` and
+`crates/interface/tests/interface/media_editors/clip_mask_transform.rs`: written, not yet run.

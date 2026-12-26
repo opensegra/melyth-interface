@@ -47,7 +47,9 @@ const BOUND_TEMPLATES: [(&str, &str, &str, &str, &str); 7] = [
     ("DATA_PT_font", "Bold & Italic", "font", "Curve", "font_bold_italic"),
     ("PARTICLE_PT_context_particles", "", "particle", "ParticleSystem", "settings"),
 ];
-const BRUSH_BLOCK_PANELS: [(&str, &str); 8] = [
+pub const PLANE_TRACK_IMAGE_FAMILY: &str = "plane_track_image";
+
+const NAMED_BLOCK_PANELS: [(&str, &str); 9] = [
     ("TOPBAR_PT_grease_pencil_vertex_color", PALETTE_FAMILY),
     ("VIEW3D_PT_tools_brush_swatches", PALETTE_FAMILY),
     ("VIEW3D_PT_tools_grease_pencil_brush_vertex_palette", PALETTE_FAMILY),
@@ -56,6 +58,7 @@ const BRUSH_BLOCK_PANELS: [(&str, &str); 8] = [
     ("IMAGE_PT_paint_swatches", PALETTE_FAMILY),
     ("VIEW3D_PT_tools_brush_stroke", PAINT_CURVE_FAMILY),
     ("IMAGE_PT_paint_stroke", PAINT_CURVE_FAMILY),
+    ("CLIP_PT_plane_track", PLANE_TRACK_IMAGE_FAMILY),
 ];
 const LINKED_COLLECTION_TEMPLATES: [(&str, &str); 2] = [
     ("OBJECT_PT_light_linking", "light_linking.receiver_collection"),
@@ -414,12 +417,12 @@ impl Expansion<'_> {
                     });
 
                 let bound = bound_template_of(self.panel_id, self.previous_word.as_deref());
-                let brush_block = BRUSH_BLOCK_PANELS.iter().find(|(panel, _)| *panel == self.panel_id);
+                let named_block = NAMED_BLOCK_PANELS.iter().find(|(panel, _)| *panel == self.panel_id);
                 let (template_family, name_path) = match bound.or_else(|| PANEL_MAP.get(self.panel_id).copied()) {
                     Some((key, owner, identifier)) => {
                         (key, content.root_of(family, owner).map(|root| format!("{root}.{identifier}.name")))
                     }
-                    None => match (brush_block, LINKED_MAP.get(self.panel_id).copied()) {
+                    None => match (named_block, LINKED_MAP.get(self.panel_id).copied()) {
                         (Some((_, block)), _) => (*block, content.data_block_name_of(block).map(str::to_owned)),
                         (None, Some(pointer)) => {
                             (LINKED_COLLECTION_FAMILY, content.data_block_name_of(pointer).map(str::to_owned))

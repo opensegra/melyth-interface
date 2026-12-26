@@ -34,6 +34,7 @@ use crate::region::melyth_region_node_modifier::node_modifier_command_request;
 use crate::region::melyth_region_physics_commands::{physics_cache_request, physics_tab_operator_request};
 use crate::region::melyth_region_widgets::{area_drag_request, ramp_stop_request};
 use crate::region::modifier_panel_commands::modifier_panel_action;
+use crate::region::plane_track_image_rows::plane_track_image_operator_request;
 use crate::region::properties_editor::PropertiesEditor;
 use crate::region::property_curves::property_animation_action;
 use crate::region::property_press::property_action_of;
@@ -67,6 +68,7 @@ fn needs_the_app(edit: PropertyAnimation) -> bool {
 pub fn template_operator_request(engine: &dyn SnapshotReads, operation: &PressedOperation) -> Option<Action> {
     action_row_operator_request(operation)
         .or_else(|| data_block_operator_request(None, operation))
+        .or_else(|| plane_track_image_operator_request(engine, operation))
         .or_else(|| brush_texture_operator_request(engine, None, operation))
 }
 

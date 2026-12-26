@@ -550,12 +550,16 @@ impl InterfaceRegion {
         })
     }
 
+    pub fn edits_a_field(&self) -> bool {
+        self.behaviour.states().editing.widget.is_some()
+    }
+
     fn open_row_menu(&self, event: &RegionEvent) -> Option<RegionReply> {
         let RegionEvent::PointerPressed { point, button: LogicalPointerButton::Secondary, .. } = event else {
             return None;
         };
 
-        if self.behaviour.states().editing.widget.is_some() {
+        if self.edits_a_field() {
             return None;
         }
 

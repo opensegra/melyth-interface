@@ -40,6 +40,10 @@ impl MediaEditorRegion {
         self.forget_layout();
     }
 
+    pub(super) fn edits_a_panel_field(&self) -> bool {
+        self.sidebar.edits_a_field() || self.tool_panels.edits_a_field()
+    }
+
     pub(super) fn regions_in_view(&self) -> ShownRegions {
         let regions = self.snapshot.regions;
         let has_side_regions =

@@ -1,5 +1,7 @@
-use melyth_actions::mask::mask_action::MaskSelectMode;
 use melyth_actions::annotation_action::AnnotateMode;
+use melyth_actions::mask::mask_action::MaskSelectMode;
+
+use crate::mask_overlay::mask_transform_modal::MaskModalKind;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum MaskEditorTool {
@@ -17,13 +19,6 @@ pub enum MaskEditorTool {
     AnnotateLine,
     AnnotatePolygon,
     AnnotateEraser,
-}
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum MaskModalKind {
-    Move,
-    Rotate,
-    Scale,
 }
 
 impl MaskEditorTool {

@@ -135,7 +135,6 @@ pub fn paint_owner_roots(settings: &str) -> Vec<(&'static str, String)> {
     let mut owner_roots: Vec<(&str, String)> = PAINT_MODE_OWNERS.iter().map(|owner| (*owner, paint.clone())).collect();
 
     owner_roots.extend([
-        ("texture:TextureSlot", format!("{paint}.brush.texture_slot")),
         ("Brush", format!("{paint}.brush")),
         ("BrushCurvesSculptSettings", format!("{paint}.brush.curves_sculpt_settings")),
         ("BrushTextureSlot", format!("{paint}.brush.texture_slot")),

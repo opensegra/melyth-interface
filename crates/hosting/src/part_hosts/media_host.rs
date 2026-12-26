@@ -21,6 +21,8 @@ use melyth_interface::region::annotation_panel::side_panel_annotation_content;
 use melyth_interface::region::annotation_rows::annotation_poll_reads;
 use melyth_interface::region::live_property::LiveProperty;
 use melyth_interface::region::live_property_reading::live_property_of;
+use melyth_interface::region::plane_track_image_rows::add_plane_track_image;
+use melyth_interface::region::properties_press::template_operator_request;
 use melyth_interface::region::strip_tab_reading::active_strip_of;
 use melyth_interface::render_interface_region::retained_window::RetainedWindow;
 use melyth_interface::screen::melyth_screen_refresh::editor_area_key;
@@ -104,6 +106,7 @@ impl PartHost for MediaPartHost {
             if let Some(clip) = shown_clip {
                 add_clip_panel_content(clip, &mut content);
                 add_clip_frame_content(engine, clip, &mut content);
+                add_plane_track_image(engine, clip, &mut content);
             }
             if part.kind == MediaEditorKind::Sequencer {
                 add_sequencer_panel_content(active_strip_of(engine).map(|strip| strip.kind), &mut content);
@@ -270,12 +273,19 @@ fn applied_clip_list_press(run: &mut AreaCommandRun<'_>, operation: &PressedOper
     action.is_some_and(|action| run.melyth.engine.start_or_apply_action(action).is_ok())
 }
 
+fn applied_template_press(run: &mut AreaCommandRun<'_>, operation: &PressedOperation) -> bool {
+    let action = template_operator_request(&*run.melyth.engine.published_snapshot(), operation);
+
+    action.is_some_and(|action| run.melyth.engine.start_or_apply_action(action).is_ok())
+}
+
 pub fn applied_media_operator(run: &mut AreaCommandRun<'_>, press: &OperatorPress<'_>) -> Vec<AreaCommand> {
     let applied = match press.operation {
         PressedOperation::MediaEditor(operator) => apply_media_editor_operator(run.melyth, operator.clone()),
         PressedOperation::MediaWidget(widget) => apply_media_widget_press(run.melyth, widget),
         PressedOperation::Timeline(operation) => apply_timeline_operation(run.melyth, *operation),
         PressedOperation::ListRow(_) => applied_clip_list_press(run, press.operation),
+        PressedOperation::Template { .. } => applied_template_press(run, press.operation),
         _ => false,
     };
 
