@@ -1947,3 +1947,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-23305 | The repository list and the two rename panels open as one kind of popover | [app/melyth.md](app/melyth.md) |
 | D-23306 | Popovers run every operator, and the brush shelf's display settings open as their panel | [app/melyth.md](app/melyth.md) |
 | D-23307 | The glTF material variants have their sidebar tab, their lists and their setting | [app/melyth.md](app/melyth.md) |
+| D-23308 | Adjust Last Operation shows in every editor that runs undoable operators, and the quick setup is in the splash | [app/melyth.md](app/melyth.md) |

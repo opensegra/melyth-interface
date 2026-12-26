@@ -1,10 +1,10 @@
-use melyth_interface_draw::point_rect::PointRect;
 use melyth_interface::layout::region_frame::{
     HEADER_SIZE_POINTS, PREVIEW_HEIGHT_SHARE, PlacedRegion, PreviewPlacement, RegionAlignment, RegionType,
 };
 use melyth_interface::screen::interface_screen::InterfaceScreen;
 use melyth_interface::screen::part_region_factory::region_frames_of;
 use melyth_interface::screen::screen_area_tree::{ScreenAreaTree, ScreenEditor};
+use melyth_interface_draw::point_rect::PointRect;
 
 const PIXELS_PER_POINT: f32 = 2.0;
 const HEADER_PIXELS: i32 = 52;
@@ -150,11 +150,7 @@ fn each_editor_lists_the_reference_regions_in_order_with_their_hidden_flags() {
             "sculpting",
             "HEADER TOOL_HEADER ASSET_SHELF ASSET_SHELF_HEADER TOOLS UI:H HUD:H WINDOW",
         ),
-        (
-            ScreenEditor::Viewport,
-            "shading",
-            "HEADER TOOL_HEADER ASSET_SHELF ASSET_SHELF_HEADER TOOLS:H UI:H WINDOW",
-        ),
+        (ScreenEditor::Viewport, "shading", "HEADER TOOL_HEADER ASSET_SHELF ASSET_SHELF_HEADER TOOLS:H UI:H WINDOW"),
         (
             ScreenEditor::Image { uv: true },
             "uv",
@@ -205,7 +201,8 @@ fn the_sequencer_preview_frame_follows_its_view_type() {
 
     let area = PointRect::new(0.0, 30.0, 1000.0, 700.0);
     let below_header_points = area.height - HEADER_SIZE_POINTS as f32;
-    let mut frames = region_frames_of(&ScreenEditor::Media { editor: MediaEditorKind::Sequencer }, "video-editing", None);
+    let mut frames =
+        region_frames_of(&ScreenEditor::Media { editor: MediaEditorKind::Sequencer }, "video-editing", None);
 
     assert!(frames.place_preview(PreviewPlacement::AboveMain, area.height));
     assert!(!frames.place_preview(PreviewPlacement::AboveMain, area.height), "placing it again changes nothing");
@@ -275,11 +272,7 @@ fn every_editor_can_toggle_its_header_region() {
             "sculpting",
             "HEADER TOOL_HEADER ASSET_SHELF ASSET_SHELF_HEADER TOOLS UI:H HUD:H WINDOW",
         ),
-        (
-            ScreenEditor::Viewport,
-            "shading",
-            "HEADER TOOL_HEADER ASSET_SHELF ASSET_SHELF_HEADER TOOLS:H UI:H WINDOW",
-        ),
+        (ScreenEditor::Viewport, "shading", "HEADER TOOL_HEADER ASSET_SHELF ASSET_SHELF_HEADER TOOLS:H UI:H WINDOW"),
         (
             ScreenEditor::Image { uv: false },
             "rendering",
@@ -315,11 +308,7 @@ fn every_editor_can_toggle_its_header_region() {
             "video-editing",
             "HEADER TOOL_HEADER:H FOOTER:H TOOLS:H CHANNELS:H UI:H WINDOW",
         ),
-        (
-            ScreenEditor::Media { editor: MediaEditorKind::Clip },
-            "layout",
-            "HEADER CHANNELS:H TOOLS:H UI:H WINDOW",
-        ),
+        (ScreenEditor::Media { editor: MediaEditorKind::Clip }, "layout", "HEADER CHANNELS:H TOOLS:H UI:H WINDOW"),
         (ScreenEditor::Spreadsheet, "geometry-nodes", "HEADER FOOTER TOOLS UI:H WINDOW"),
         (ScreenEditor::Text, "scripting", "HEADER FOOTER UI:H WINDOW"),
         (ScreenEditor::Info, "scripting", "HEADER:H WINDOW"),
@@ -407,20 +396,38 @@ fn viewport_hud_toggles_flag_without_failing() {
 
     let before = screen.shown_area(1).unwrap_or_else(|| panic!("missing viewport area"));
 
-    assert!(!before.is_region_shown(RegionType::Hud));
+    assert!(before.shows_operation_panel());
     assert!(placed_of(before.placed_regions(), RegionType::Hud).rect.is_none());
 
     assert!(screen.toggle_area_region(1, RegionType::Hud));
 
     let after = screen.shown_area(1).unwrap_or_else(|| panic!("missing viewport area"));
 
-    assert!(after.is_region_shown(RegionType::Hud));
+    assert!(!after.shows_operation_panel());
+    assert!(screen.toggle_area_region(1, RegionType::Hud));
+    assert!(screen.shown_area(1).is_some_and(|area| area.shows_operation_panel()));
+}
+
+#[test]
+fn only_areas_with_a_last_operation_panel_toggle_it() {
+    let shown_after_toggle = |editor: ScreenEditor| {
+        let mut screen = InterfaceScreen::new(1280.0, 720.0, PIXELS_PER_POINT);
+
+        screen.show("layout", Some(ScreenAreaTree::Area { id: 1, editor }));
+
+        let toggled = screen.toggle_area_region(1, RegionType::Hud);
+
+        (toggled, screen.shown_area(1).is_some_and(|area| area.shows_operation_panel()))
+    };
+
+    assert_eq!(shown_after_toggle(ScreenEditor::Viewport), (true, false));
+    assert_eq!(shown_after_toggle(ScreenEditor::Outliner), (false, false));
 }
 
 #[test]
 fn dragging_the_timeline_channels_edge_resizes_channels() {
-    use melyth_interface_draw::point_rect::RegionPoint;
     use melyth_interface::hit_path::region_event::{CursorShape, KeyModifiers, LogicalPointerButton, RegionEvent};
+    use melyth_interface_draw::point_rect::RegionPoint;
 
     let mut screen = InterfaceScreen::new(1280.0, 720.0, PIXELS_PER_POINT);
 

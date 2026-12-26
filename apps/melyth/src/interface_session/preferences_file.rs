@@ -77,6 +77,10 @@ impl InterfaceSession {
         self.beside_recovery_folder(PREFERENCES_FILE)
     }
 
+    pub(super) fn has_saved_preferences(&self) -> bool {
+        self.preferences_file().is_some_and(|path| path.exists())
+    }
+
     fn preference_flag(&self, path: &str) -> bool {
         self.shown_preference(path) == ShownValue::Flag(true)
     }

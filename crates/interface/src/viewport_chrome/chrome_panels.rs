@@ -13,7 +13,7 @@ use melyth_interface_draw::point_rect::PointRect;
 use crate::viewport_chrome::chrome_canvas::ChromeCanvas;
 use crate::viewport_chrome::chrome_colours::tool_backdrop;
 use crate::viewport_chrome::chrome_header_rows::KeptChromeHeader;
-use crate::viewport_chrome::last_operation_layout::{last_operation_layout, last_operation_values};
+use crate::viewport_chrome::operation_surface::{OperationSurfacePlace, lay_out_operation_surface};
 use crate::viewport_chrome::panel_surface::{PanelSurface, SurfacePlacement};
 use crate::viewport_chrome::sidebar_panels::sidebar_layout;
 use crate::viewport_chrome::sidebar_tab::SidebarTab;
@@ -27,9 +27,6 @@ pub const TOOLBAR_REGION_WIDTH_POINTS: f32 = 56.0;
 pub const SIDEBAR_REGION_NAME: &str = "UI";
 pub const SIDEBAR_TAB_WIDTH_POINTS: f32 = 20.0;
 pub const SIDEBAR_WIDTH_POINTS: f32 = SIDEBAR_REGION_WIDTH_POINTS - SIDEBAR_TAB_WIDTH_POINTS;
-const REDO_WIDTH_POINTS: f32 = 260.0;
-const REDO_MARGIN_POINTS: f32 = 10.0;
-const REDO_MAXIMUM_HEIGHT_POINTS: f32 = 420.0;
 pub const SIDEBAR_OPENER_POINTS: f32 = 16.0;
 const SIDEBAR_OPENER_ICON: &str = "LEFTARROW";
 const SIDEBAR_OPENER_TOOLTIP: &str = "Sidebar (N)";
@@ -194,39 +191,8 @@ pub fn lay_out_last_operation(
     snapshot: &ViewportChromeSnapshot,
     area: PointRect,
 ) {
-    if snapshot.panels.last_operation.is_none() {
-        panels.last_operation.hide();
-        panels.shows_last_operation = false;
+    let place = OperationSurfacePlace { snapshot, area, theme: canvas.theme };
 
-        return;
-    }
-
-    let width = REDO_WIDTH_POINTS.min(area.width - 2.0 * REDO_MARGIN_POINTS);
-    if width <= 0.0 {
-        panels.last_operation.hide();
-        panels.shows_last_operation = false;
-
-        return;
-    }
-
-    let values = last_operation_values(snapshot);
-    let Some(layout) = last_operation_layout(snapshot, &values) else {
-        panels.last_operation.hide();
-        panels.shows_last_operation = false;
-
-        return;
-    };
-
-    let height = panels
-        .last_operation
-        .measure_height_at(&layout, width, canvas.theme, canvas.atlas)
-        .min(REDO_MAXIMUM_HEIGHT_POINTS);
-    let rect = PointRect::new(area.x + REDO_MARGIN_POINTS, area.max_y() - REDO_MARGIN_POINTS - height, width, height);
-
-    panels.last_operation.lay_out_into(
-        SurfacePlacement { layout: &layout, values: &values, theme: canvas.theme, rect },
-        canvas.atlas,
-        &mut canvas.draw,
-    );
-    panels.shows_last_operation = true;
+    panels.shows_last_operation =
+        lay_out_operation_surface(&mut panels.last_operation, &place, canvas.atlas, &mut canvas.draw);
 }

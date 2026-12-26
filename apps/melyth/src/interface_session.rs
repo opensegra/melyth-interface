@@ -60,7 +60,7 @@ use crate::interface_session::popups::chosen_event_of;
 use crate::interface_session::session_dialogs::SessionDialogs;
 use crate::interface_session::session_recovery::SessionRecovery;
 use crate::interface_session::window_focus::WindowFocus;
-use crate::splash_popup::{laid_out_splash, splash_popup_spec, splash_rows, splash_size_points};
+use crate::splash_popup::{QUICK_SETUP_MENU, laid_out_splash, splash_popup_spec, splash_rows, splash_size_points};
 use crate::user_state::{UserState, read_default_user_state, write_default_user_state};
 use melyth_actions::render_gpu_core::camera::orbit_camera_startup::{OrbitSettings, ZoomSettings};
 use melyth_foundation::interface_theme::text_caret::note_caret_phase;

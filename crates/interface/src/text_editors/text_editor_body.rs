@@ -44,6 +44,7 @@ pub struct TextViewSettings {
     pub highlights_syntax: bool,
     pub wraps_words: bool,
     pub highlights_line: bool,
+    pub runs_while_edited: bool,
     pub shows_margin: bool,
     pub margin_column: usize,
 }
@@ -55,6 +56,7 @@ impl Default for TextViewSettings {
             highlights_syntax: true,
             wraps_words: false,
             highlights_line: true,
+            runs_while_edited: false,
             shows_margin: false,
             margin_column: DEFAULT_MARGIN_COLUMN,
         }

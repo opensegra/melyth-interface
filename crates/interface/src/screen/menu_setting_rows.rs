@@ -1,13 +1,16 @@
-use std::collections::HashMap;
-
 use melyth_action_values::preference_values::timeline_settings as timeline;
 use melyth_action_values::rigging::animation_area::animation_area_settings::shows_cursor_key;
 use melyth_action_values::rigging::animation_area::animation_view_toggles::AnimationViewToggle;
+use melyth_actions::keymap::keymap_binding::KeymapPreferences;
+use melyth_actions::keymap_requests::held_keymap::HeldKeymap;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface_draw::layout_tree::{ChoiceOption, PropertyControl};
 
 use crate::animation_editors::animation_editor_kind::AnimationEditorKind;
+use crate::app_windows::app_window_snapshot::AppWindowSnapshot;
+use crate::app_windows::preferences_pages::interface_page::LANGUAGE_PATH;
+use crate::app_windows::preferences_pages::listed_choices::choices_list_name;
 use crate::data_browsers::spreadsheet_region::SpreadsheetRegion;
 use crate::hit_path::menu_choice::ChoiceMenuOperation;
 use crate::hit_path::pressed_operation::PressedOperation;
@@ -18,6 +21,7 @@ use crate::media_editors::clip_panel_content::clip_path;
 use crate::media_editors::media_area_settings::{MediaAreaFlag, MediaAreaSettings};
 use crate::media_editors::media_editor_kind::MediaEditorKind;
 use crate::operations::menu_setting::{MenuSetting, MenuSettingTarget};
+use crate::panels::keymap_rows::KEYMAP_PREFERENCE_PREFIX;
 use crate::popup::menu_list_spec::MenuRow;
 use crate::popup::popup_spec::{PopupContent, PopupSpec};
 use crate::preferences_editor::preferences_header::AUTO_SAVE_PATH;
@@ -50,6 +54,8 @@ const MOTION_MODELS: [(&str, &str); 6] = [
     ("perspective", "Perspective"),
 ];
 
+const QUICK_SETUP_ROWS: [&str; 3] = ["property.language", "property.select_mouse", "property.spacebar_action"];
+
 const PATTERN_MATCHES: [(&str, &str); 2] = [("keyframe", "KEYFRAME"), ("prev_frame", "PREV_FRAME")];
 
 const TIMELINE_PREFERENCES: [(&str, &str); 9] = [
@@ -74,9 +80,15 @@ pub struct MenuSettingSite<'read> {
     pub area: &'read ScreenArea,
     pub area_key: String,
     pub engine: &'read dyn SnapshotReads,
-    pub preferences: &'read HashMap<String, ShownValue>,
+    pub preferences: &'read AppWindowSnapshot,
     pub spreadsheet_shows_internal: bool,
     pub shows_status_bar: bool,
+}
+
+struct PreferenceChoices {
+    path: String,
+    chosen: ShownValue,
+    choices: Vec<(String, String)>,
 }
 
 struct ConnectedRow {
@@ -100,7 +112,8 @@ fn document_path(field: &str) -> Option<String> {
         | "use_automasking_layer_stroke"
         | "use_automasking_material_active"
         | "use_automasking_material_stroke"
-        | "use_automasking_stroke" => format!("{STROKE_AUTOMASKING}.{field}"),
+        | "use_automasking_stroke"
+        | "use_scale_thickness" => format!("{STROKE_AUTOMASKING}.{field}"),
         _ if field.starts_with("use_automasking_") => format!("{AUTOMASKING_PATH}.{field}"),
         "use_zoom_to_fit" | "proxy_render_size" => format!("{SEQUENCER_VIEW}.{field}"),
         _ => return None,
@@ -115,6 +128,7 @@ fn text_flag(field: &str) -> Option<ViewFlag> {
         "show_line_numbers" => Some(ViewFlag::LineNumbers),
         "show_syntax_highlight" => Some(ViewFlag::SyntaxHighlight),
         "show_word_wrap" => Some(ViewFlag::WordWrap),
+        "use_live_edit" => Some(ViewFlag::LiveEdit),
         _ => None,
     }
 }
@@ -143,11 +157,15 @@ impl MenuSettingSite<'_> {
 
     fn region_row(&self, region: RegionType) -> ConnectedRow {
         let toggled = PressedOperation::ToggleAreaRegion { region };
+        let (shown, enabled) = match region {
+            RegionType::Hud => (self.area.shows_operation_panel(), self.area.region().family().hosts_operation_panel()),
+            _ => (self.area.is_region_shown(region), self.area.has_region(region)),
+        };
 
         ConnectedRow {
             operation: PressedOperation::InArea { area: self.area.id, operation: Box::new(toggled) },
-            checked: Some(self.area.is_region_shown(region)),
-            enabled: self.area.has_region(region),
+            checked: Some(shown),
+            enabled,
         }
     }
 
@@ -170,9 +188,13 @@ impl MenuSettingSite<'_> {
 
     fn timeline_row(&self, field: &str) -> Option<ConnectedRow> {
         let (_, path) = TIMELINE_VIEW_PREFERENCES.into_iter().find(|(named, _)| *named == field)?;
-        let on = preference_value(path, self.preferences) == ShownValue::Flag(true);
+        let on = preference_value(path, &self.preferences.values) == ShownValue::Flag(true);
 
-        Some(self.setting(field, MenuSettingTarget::Preference { path, shown: !on }, on))
+        Some(self.setting(
+            field,
+            MenuSettingTarget::Preference { path: path.to_owned(), shown: ShownValue::Flag(!on) },
+            on,
+        ))
     }
 
     fn media_flag_row(&self, field: &str, flag: MediaAreaFlag) -> ConnectedRow {
@@ -200,9 +222,9 @@ impl MenuSettingSite<'_> {
     }
 
     fn preference_row(&self, field: &str, path: &'static str) -> ConnectedRow {
-        let on = preference_value(path, self.preferences) != ShownValue::Flag(false);
+        let on = preference_value(path, &self.preferences.values) != ShownValue::Flag(false);
 
-        self.setting(field, MenuSettingTarget::Preference { path, shown: !on }, on)
+        self.setting(field, MenuSettingTarget::Preference { path: path.to_owned(), shown: ShownValue::Flag(!on) }, on)
     }
 
     fn clip_row(&self, field: &str) -> Option<ConnectedRow> {
@@ -331,7 +353,67 @@ impl MenuSettingSite<'_> {
         }
     }
 
+    fn keymap_choices(&self, field: &str) -> Option<PreferenceChoices> {
+        let preference = KeymapPreferences::all().iter().find(|preference| preference.id == field)?;
+        let chosen = HeldKeymap::read(|keymap| KeymapPreferences::value_of(preference, keymap.choices()));
+
+        Some(PreferenceChoices {
+            path: format!("{KEYMAP_PREFERENCE_PREFIX}{field}"),
+            chosen: ShownValue::Choice(chosen),
+            choices: preference.choices.iter().map(|choice| (choice.id.clone(), choice.title.clone())).collect(),
+        })
+    }
+
+    fn language_choices(&self) -> Option<PreferenceChoices> {
+        let listed = self.preferences.lists.get(&choices_list_name(LANGUAGE_PATH))?;
+
+        Some(PreferenceChoices {
+            path: LANGUAGE_PATH.to_owned(),
+            chosen: preference_value(LANGUAGE_PATH, &self.preferences.values),
+            choices: listed.iter().map(|entry| (entry.id.clone(), entry.label.clone())).collect(),
+        })
+    }
+
+    fn preference_choice_rows(&self, key: &str) -> Vec<MenuRow> {
+        if !is_quick_setup_row(key) {
+            return Vec::new();
+        }
+
+        let field = key.strip_prefix(PROPERTY_PREFIX).unwrap_or_default();
+        let found = if field == "language" { self.language_choices() } else { self.keymap_choices(field) };
+        let Some(PreferenceChoices { path, chosen, choices }) = found else { return Vec::new() };
+
+        choices
+            .into_iter()
+            .map(|(identifier, label)| {
+                let on = match &chosen {
+                    ShownValue::Choice(word) | ShownValue::Text(word) => *word == identifier,
+                    _ => false,
+                };
+                let target =
+                    MenuSettingTarget::Preference { path: path.clone(), shown: ShownValue::Choice(identifier.clone()) };
+                let connected = self.setting(field, target, on);
+
+                MenuRow {
+                    key: format!("{key}.{identifier}"),
+                    label,
+                    enabled: true,
+                    checked: connected.checked,
+                    one_of_many: true,
+                    operation: Some(ChoiceMenuOperation::Session(connected.operation)),
+                    ..MenuRow::default()
+                }
+            })
+            .collect()
+    }
+
     fn choice_rows(&self, key: &str) -> Vec<MenuRow> {
+        let preference_rows = self.preference_choice_rows(key);
+
+        if !preference_rows.is_empty() {
+            return preference_rows;
+        }
+
         let field = key.strip_prefix(PROPERTY_PREFIX).unwrap_or_default();
         let Some(path) = document_path(field) else { return Vec::new() };
         let Some(PropertyControl::Choice { options, .. }) = live_property_of(self.engine, &path).control else {
@@ -401,6 +483,10 @@ impl MenuSettingSite<'_> {
     }
 }
 
+pub fn is_quick_setup_row(key: &str) -> bool {
+    QUICK_SETUP_ROWS.contains(&key)
+}
+
 pub fn holds_setting_rows(spec: &PopupSpec) -> bool {
     fn holds(rows: &[MenuRow]) -> bool {
         rows.iter().any(|row| row.key.starts_with(PROPERTY_PREFIX) || holds(&row.submenu))
@@ -427,6 +513,10 @@ mod tests {
             Some("scene.tool_settings.gpencil_sculpt.use_automasking_layer_active".to_owned())
         );
         assert_eq!(document_path("show_transform_preview"), None);
+        assert_eq!(
+            document_path("use_scale_thickness").as_deref(),
+            Some("scene.tool_settings.gpencil_sculpt.use_scale_thickness")
+        );
     }
 
     #[test]

@@ -4,6 +4,7 @@ pub enum ViewFlag {
     SyntaxHighlight,
     WordWrap,
     LineHighlight,
+    LiveEdit,
 }
 
 impl ViewFlag {
@@ -13,6 +14,7 @@ impl ViewFlag {
             ViewFlag::SyntaxHighlight => "text.show_syntax_highlight",
             ViewFlag::WordWrap => "text.show_word_wrap",
             ViewFlag::LineHighlight => "text.show_line_highlight",
+            ViewFlag::LiveEdit => "text.use_live_edit",
         }
     }
 }

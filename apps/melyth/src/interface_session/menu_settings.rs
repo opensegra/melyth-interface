@@ -18,7 +18,7 @@ use melyth_interface::operations::menu_setting::{MenuSetting, MenuSettingTarget}
 use melyth_interface::popup::popup_spec::PopupSpec;
 use melyth_interface::screen::melyth_screen_operator::operator_area_of_screen;
 use melyth_interface::screen::melyth_screen_refresh::editor_area_key;
-use melyth_interface::screen::menu_setting_rows::{MenuSettingSite, holds_setting_rows};
+use melyth_interface::screen::menu_setting_rows::{MenuSettingSite, holds_setting_rows, is_quick_setup_row};
 use melyth_interface::screen::screen_command_outcome::PreferenceSet;
 use melyth_interface::text_editors::text_editor_region::TextEditorRegion;
 use melyth_interface::text_editors::view_flag::ViewFlag;
@@ -41,7 +41,7 @@ impl InterfaceSession {
             area,
             area_key,
             engine: &*snapshot,
-            preferences: &self.preferences_state.window.values,
+            preferences: &self.preferences_state.window,
             spreadsheet_shows_internal,
             shows_status_bar: self.entry.screen.chrome().shows_status_bar,
         };
@@ -92,9 +92,13 @@ impl InterfaceSession {
             MenuSettingTarget::Preference { path, shown } => {
                 self.adopted_preference_sets(&[PreferenceSet {
                     area: setting.area,
-                    path: (*path).to_owned(),
-                    value: ShownValue::Flag(*shown),
+                    path: path.clone(),
+                    value: shown.clone(),
                 }]);
+
+                if is_quick_setup_row(&setting.key) {
+                    self.open_quick_setup();
+                }
 
                 true
             }

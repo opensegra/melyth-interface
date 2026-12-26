@@ -67,6 +67,18 @@ impl AreaFamily {
         matches!(self, AreaFamily::TopBar | AreaFamily::WorkspaceSidebar | AreaFamily::StatusBar)
     }
 
+    pub fn hosts_operation_panel(self) -> bool {
+        matches!(
+            self,
+            AreaFamily::Viewport
+                | AreaFamily::Image
+                | AreaFamily::Uv
+                | AreaFamily::Timeline
+                | AreaFamily::Animation(_)
+                | AreaFamily::Media(_)
+        )
+    }
+
     pub fn uses_mode_tools(self) -> bool {
         matches!(self, AreaFamily::Viewport)
     }

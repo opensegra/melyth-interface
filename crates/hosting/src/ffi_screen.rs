@@ -16,6 +16,7 @@ pub mod melyth_screen_pointer_keys;
 pub mod melyth_screen_refresh;
 pub mod melyth_screen_tool_keys;
 pub mod melyth_screen_tree;
+pub mod operation_panels;
 pub mod project_files;
 pub mod repeated_operations;
 pub mod screen_command_outcome;

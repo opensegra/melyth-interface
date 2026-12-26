@@ -1,4 +1,5 @@
 use crate::ffi_host::melyth_engine::MelythEngine;
+use crate::ffi_screen::operation_panels::{claim_last_operation, place_operation_panel};
 use crate::part_hosts::part_host::{AreaRefresh, RefreshEnd, WindowBarRefresh, WindowBarShown};
 use crate::part_hosts::part_host_factory::part_host_of;
 use melyth_action_values::preference_values::playback_editors::PlayInEditor;
@@ -10,7 +11,6 @@ use melyth_interface::popup::melyth_brush_shelf::brush_shelf_spec;
 use melyth_interface::popup::shelf_tool_filter::ShelfToolFilter;
 use melyth_interface::region::playback_screen_rows::{follows_current_frame, plays_in};
 use melyth_interface::screen::area_family::AreaFamily;
-use melyth_interface::screen::editor_part::EditorPart;
 use melyth_interface::screen::interface_screen::InterfaceScreen;
 use melyth_interface::screen::playback_areas::plays_along;
 use melyth_interface::screen::screen_area::ScreenArea;
@@ -24,26 +24,6 @@ use melyth_interface::viewport_chrome::chrome_readings::{chrome_mode_of, chrome_
 use melyth_interface::viewport_chrome::default_tool::DefaultToolContext;
 use melyth_interface::viewport_chrome::melyth_tool_tables::tool_groups_of;
 use std::collections::BTreeSet;
-
-fn claim_last_operation(melyth: &mut MelythEngine, screen: &InterfaceScreen, hosts: &mut ScreenHosts, workspace: &str) {
-    let snapshot = melyth.engine.published_snapshot();
-    let Some(marker) = snapshot.shown_operation().map(|shown| shown.marker) else {
-        hosts.last_operation_owner = None;
-        return;
-    };
-    if hosts.last_operation_owner.as_ref().is_some_and(|(owned, _)| *owned == marker) {
-        return;
-    }
-
-    let is_viewport = |area: &&ScreenArea| area.part() == EditorPart::Viewport;
-    let viewports: Vec<&ScreenArea> = screen.shown_areas().iter().filter(is_viewport).collect();
-    let owner = screen
-        .hovered_area()
-        .filter(|hovered| screen.shown_area(*hovered).is_some_and(|area| is_viewport(&area)))
-        .or_else(|| viewports.first().map(|area| area.id));
-
-    hosts.last_operation_owner = owner.map(|area| (marker, (workspace.to_owned(), area)));
-}
 
 fn still_areas(melyth: &MelythEngine, screen: &InterfaceScreen, workspace: &str) -> BTreeSet<i64> {
     let snapshot = melyth.engine.published_snapshot();
@@ -134,6 +114,7 @@ pub fn refresh_reached_areas(melyth: &mut MelythEngine, entry: &mut ScreenEntry)
     reached.extend(freed);
     reached.retain(|area_id| !hosts.playback_hold.is_still(*area_id));
     claim_last_operation(melyth, screen, hosts, &shown_workspace);
+    place_operation_panel(melyth, screen, hosts, revision);
     follow_current_frame(melyth, screen, &mut hosts.playback_hold);
 
     for area_id in reached {
