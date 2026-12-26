@@ -15,11 +15,11 @@ use super::canvas_modal::send_action;
 use super::mask_canvas_presses::mask_mode_of;
 use super::{MediaEditorRegion, PointerGesture};
 
-const STARTING_RADIUS_POINTS: f32 = 25.0;
-const SMALLEST_RADIUS_POINTS: f32 = 2.0;
-const RADIUS_STEP_POINTS: f32 = 3.0;
+pub(super) const STARTING_RADIUS_POINTS: f32 = 25.0;
+pub(super) const SMALLEST_RADIUS_POINTS: f32 = 2.0;
+pub(super) const RADIUS_STEP_POINTS: f32 = 3.0;
 const CIRCLE_SEGMENTS: usize = 32;
-const LASSO_STEP_POINTS: f32 = 2.0;
+pub(super) const LASSO_STEP_POINTS: f32 = 2.0;
 const OUTLINE_WIDTH_POINTS: f32 = 1.0;
 
 #[derive(Clone, Debug, PartialEq)]
@@ -29,6 +29,20 @@ pub(super) enum ClipPick {
     Lasso { points: Vec<RegionPoint>, mode: ClipSelectMode, waiting: bool },
     PlaceMarker,
     Frame { sent: Option<i32> },
+}
+
+pub(super) fn box_outline(start: RegionPoint, corner: RegionPoint) -> Vec<RegionPoint> {
+    vec![start, RegionPoint { x: corner.x, y: start.y }, corner, RegionPoint { x: start.x, y: corner.y }]
+}
+
+pub(super) fn circle_outline(centre: RegionPoint, radius_points: f32) -> Vec<RegionPoint> {
+    (0..CIRCLE_SEGMENTS)
+        .map(|segment| {
+            let angle = std::f32::consts::TAU * segment as f32 / CIRCLE_SEGMENTS as f32;
+
+            RegionPoint { x: centre.x + radius_points * angle.cos(), y: centre.y + radius_points * angle.sin() }
+        })
+        .collect()
 }
 
 fn held_mode(modifiers: KeyModifiers, standard: ClipSelectMode) -> ClipSelectMode {
@@ -313,22 +327,16 @@ impl MediaEditorRegion {
             *radius_points = (*radius_points + step).max(SMALLEST_RADIUS_POINTS);
             self.redraw_pick(reply);
         }
+
+        self.scroll_timeline_pick(scrolled_points, reply);
     }
 
     pub(super) fn shown_pick_outline(&self) -> Vec<RegionPoint> {
-        let Some(PointerGesture::ClipPick(pick)) = &self.gesture else { return Vec::new() };
+        let Some(PointerGesture::ClipPick(pick)) = &self.gesture else { return self.timeline_pick_outline() };
 
         match pick {
-            ClipPick::Box { start: Some(start), corner, .. } => {
-                vec![*start, RegionPoint { x: corner.x, y: start.y }, *corner, RegionPoint { x: start.x, y: corner.y }]
-            }
-            ClipPick::Circle { centre, radius_points, .. } => (0..CIRCLE_SEGMENTS)
-                .map(|segment| {
-                    let angle = std::f32::consts::TAU * segment as f32 / CIRCLE_SEGMENTS as f32;
-
-                    RegionPoint { x: centre.x + radius_points * angle.cos(), y: centre.y + radius_points * angle.sin() }
-                })
-                .collect(),
+            ClipPick::Box { start: Some(start), corner, .. } => box_outline(*start, *corner),
+            ClipPick::Circle { centre, radius_points, .. } => circle_outline(*centre, *radius_points),
             ClipPick::Lasso { points, .. } => points.clone(),
             ClipPick::Box { start: None, .. } | ClipPick::PlaceMarker | ClipPick::Frame { .. } => Vec::new(),
         }
@@ -337,7 +345,7 @@ impl MediaEditorRegion {
     pub(super) fn waiting_box_corner(&self) -> Option<RegionPoint> {
         match &self.gesture {
             Some(PointerGesture::ClipPick(ClipPick::Box { start: None, corner, .. })) => Some(*corner),
-            _ => None,
+            _ => self.waiting_timeline_corner(),
         }
     }
 }

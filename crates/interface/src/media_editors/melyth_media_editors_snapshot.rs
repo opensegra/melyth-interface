@@ -366,9 +366,11 @@ pub fn sequencer_action_of(engine: &dyn SnapshotReads, operator: MediaEditorOper
         MediaEditorOperator::MoveRetimingKeys { frames } => {
             edit(SequencerAction::RetimingKeyMove { frames: frames as i32 })
         }
-        MediaEditorOperator::MoveStrips { frames, channels } => {
-            edit(SequencerAction::StripsMove { frames: Some(frames as i32), channels: Some(channels as i32) })
-        }
+        MediaEditorOperator::MoveStrips { frames, channels } => edit(SequencerAction::StripsMove {
+            frames: Some(frames as i32),
+            channels: Some(channels as i32),
+            extend_side: None,
+        }),
         MediaEditorOperator::SetChannelMute { channel, muted } => {
             edit(SequencerAction::SetChannelFlags { channel: channel as i32, lock: None, mute: Some(muted) })
         }
@@ -462,6 +464,7 @@ pub fn sequencer_action_of(engine: &dyn SnapshotReads, operator: MediaEditorOper
         MediaEditorOperator::OpenMenu { .. }
         | MediaEditorOperator::SetClipPivot { .. }
         | MediaEditorOperator::SetAreaFlag { .. }
+        | MediaEditorOperator::RenameChannel { .. }
         | MediaEditorOperator::PreviewHandles { .. } => None,
     }
 }

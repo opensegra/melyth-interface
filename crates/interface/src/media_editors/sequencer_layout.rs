@@ -5,6 +5,7 @@ use crate::layout::widget_identity::widget_id_of;
 use crate::media_editors::media_widget_press::MediaWidgetPress;
 use crate::panels::row_look::RowLook;
 use crate::timeline::frame_view::{FrameView, visible_multiples};
+use melyth_action_values::video_editing::strip_select_kinds::FrameSide;
 use melyth_action_values::video_editing::strip_side::StripSide;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_theme::space_colours::SpaceKind;
@@ -57,13 +58,35 @@ pub struct StripOffset {
     pub handle: Option<StripSide>,
     pub frames: i64,
     pub channels: i64,
+    pub extends: Option<(FrameSide, f32)>,
+    pub leaves_original: bool,
 }
 
 impl StripOffset {
+    fn keeps_beside_the_frame(&self, strip: &SequencerStrip) -> bool {
+        self.extends.is_some_and(|(side, frame)| match side {
+            FrameSide::Right => strip.frame_end <= frame,
+            FrameSide::Left => strip.frame_start >= frame,
+            FrameSide::Current => true,
+        })
+    }
+
+    fn extended_handles(&self, strip: &SequencerStrip) -> Option<(bool, bool)> {
+        let (side, frame) = self.extends?;
+        let crosses = match side {
+            FrameSide::Left => strip.frame_end >= frame,
+            _ => strip.frame_start <= frame,
+        };
+
+        Some((crosses && side == FrameSide::Left, crosses && side == FrameSide::Right))
+    }
+
     pub fn moves(&self, strip: &SequencerStrip, channels: &[SequencerChannel]) -> bool {
         let pressed = strip.id == self.pressed_strip;
 
-        !is_locked(strip, channels) && (pressed || (!self.only_pressed && strip.selected))
+        !is_locked(strip, channels)
+            && !self.keeps_beside_the_frame(strip)
+            && (pressed || (!self.only_pressed && strip.selected))
     }
 
     pub fn is_moving(&self) -> bool {
@@ -73,6 +96,9 @@ impl StripOffset {
     fn moved_handles(&self, strip: &SequencerStrip) -> (bool, bool) {
         if self.only_pressed {
             return (false, false);
+        }
+        if let Some(extended) = self.extended_handles(strip) {
+            return extended;
         }
 
         let pressed = self.handle.filter(|_| strip.id == self.pressed_strip);
@@ -529,6 +555,10 @@ pub fn lay_out_sequencer(painter: &mut MediaPainter<'_>, geometry: &MediaGeometr
     paint_rows_and_range(painter, geometry, view);
     paint_grid_and_ruler(painter, geometry, view);
     painter.push_clip(geometry.rows);
+    if view.offset.is_some_and(|offset| offset.leaves_original) {
+        paint_strips(painter, geometry, &SequencerView { offset: None, ..*view });
+    }
+
     paint_strips(painter, geometry, view);
     paint_cache_marks(painter, geometry, view);
     painter.pop_clip();

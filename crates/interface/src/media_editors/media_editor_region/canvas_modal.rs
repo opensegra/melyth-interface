@@ -364,7 +364,11 @@ impl MediaEditorRegion {
 
             return true;
         }
-        if self.pressed_pick_key(key, reply) {
+        if self.pressed_pick_key(key, reply)
+            || self.pressed_timeline_pick_key(key, reply)
+            || self.pressed_strip_slide_key(key, reply)
+            || self.pressed_strip_slip_key(key, reply)
+        {
             return true;
         }
 
@@ -379,6 +383,10 @@ impl MediaEditorRegion {
     }
 
     pub fn holds_keys(&self) -> bool {
-        self.holds_canvas_modal() || self.holds_clip_pick()
+        self.holds_canvas_modal()
+            || self.holds_clip_pick()
+            || self.holds_timeline_pick()
+            || self.holds_strip_slide()
+            || self.holds_strip_slip()
     }
 }
