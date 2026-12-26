@@ -20,9 +20,13 @@ use crate::interface_region_content::melyth_region_properties::{
     read_changed_values, read_every_shown_value, refresh_properties_editor,
 };
 use crate::interface_region_content::properties_commands::apply_properties_command;
-use crate::part_hosts::part_host::{AreaCommandRun, AreaRefresh, OperatorPress, PartHost, PictureRun, RefreshEnd};
+use crate::part_hosts::part_host::{
+    AreaCommandRun, AreaRefresh, OperatorPress, PartHost, PictureRun, PropertySet, RefreshEnd, applied_property,
+};
+use melyth_interface::region::properties_preference_rows::is_preference_path;
 use melyth_interface::region::property_animation_rows::property_animation_facts;
 use melyth_interface::region::property_field_menu_spec::property_field_menu_spec;
+use melyth_interface::screen::screen_command_outcome::PreferenceSet;
 
 pub struct PropertiesPartHost;
 
@@ -49,6 +53,10 @@ pub fn take_properties_report(area: &mut ScreenArea) {
 impl PartHost for PropertiesPartHost {
     fn refresh_values(&self, area: &mut ScreenArea, refresh: &mut AreaRefresh<'_>) -> RefreshEnd {
         let Some(editor) = properties_editor_of_mut(area) else { return RefreshEnd::ReadRevision };
+
+        if let Some(preferences) = &refresh.hosts.preferences_values {
+            editor.adopt_preferences(&preferences.values);
+        }
 
         let content_stale = editor.take_content_stale();
         let tab_changed = editor.chosen_properties_tab() != editor.shown_properties_tab();
@@ -99,6 +107,25 @@ impl PartHost for PropertiesPartHost {
         let PopupIdentity::PropertyField { path } = popup else { return None };
 
         Some(property_field_menu_spec(path, property_animation_facts(engine, path), anchor, bounds))
+    }
+
+    fn set_property(
+        &self,
+        area: &mut ScreenArea,
+        run: &mut AreaCommandRun<'_>,
+        property: &PropertySet<'_>,
+    ) -> Vec<AreaCommand> {
+        if !is_preference_path(property.path) {
+            return applied_property(run, property);
+        }
+
+        run.outcome.preference_sets.push(PreferenceSet {
+            area: area.id,
+            path: property.path.to_owned(),
+            value: property.value.clone(),
+        });
+
+        Vec::new()
     }
 
     fn run_operator(

@@ -4,7 +4,7 @@ const WORLD_FAMILY: &str = "world";
 const NAME_ATTRIBUTE: &str = "name";
 pub const ACTIVE_LINE_SET: &str = "scene.view_layer.freestyle_settings.linesets.active";
 
-const SCENE_OWNERS: [(&str, &str); 20] = [
+const SCENE_OWNERS: [(&str, &str); 26] = [
     ("Scene", "scene"),
     ("RenderSettings", "scene.render"),
     ("BakeSettings", "scene.render.bake"),
@@ -25,6 +25,12 @@ const SCENE_OWNERS: [(&str, &str); 20] = [
     ("ViewLayerEEVEE", "scene.view_layer.eevee"),
     ("CyclesRenderLayerSettings", "scene.view_layer.cycles"),
     ("FreestyleSettings", "scene.view_layer.freestyle_settings"),
+    ("KeyingSetsAll", "scene.keying_sets_all"),
+    ("KeyingSets", "scene.keying_sets"),
+    ("KeyingSet", "scene.keying_sets.active"),
+    ("KeyingSetPaths", "scene.keying_sets.active.paths"),
+    ("KeyingSetPath", "scene.keying_sets.active.paths.active"),
+    ("PreferencesEdit", "Preferences.edit"),
 ];
 
 const LINE_SET_OWNERS: [(&str, &str); 2] = [("FreestyleLineSet", ""), ("FreestyleLineStyle", ".linestyle")];

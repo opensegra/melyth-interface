@@ -1,3 +1,4 @@
+use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface_draw::layout_tree::ChoiceOption;
 
 use crate::hit_path::pressed_operation::{OperationChoice, PressedOperation};
@@ -9,8 +10,9 @@ use crate::viewport_chrome::chrome_header_rows::{ChromePress, chrome_pressed, ic
 use crate::viewport_chrome::chrome_mode::{ChromeMode, ChromeObjectKind, MeshSelectKind};
 use crate::viewport_chrome::chrome_press::MODE_MENU_ID;
 use crate::viewport_chrome::header_transform_controls::flip_command;
+use crate::viewport_chrome::setting_path::SettingChange;
 use crate::viewport_chrome::viewport_chrome_snapshot::ViewportChromeSnapshot;
-use crate::viewport_chrome::viewport_panels_snapshot::object_path;
+use crate::viewport_chrome::viewport_panels_snapshot::{PARTICLE_SELECT_MODE_PATH, object_path};
 
 const MODE_SET_OPERATOR: &str = "object.mode_set";
 const MODE_TOOLTIP: &str = "Object Interaction Mode: sets the object interaction mode";
@@ -23,6 +25,13 @@ const VERTEX_MASK: PaintMask = PaintMask {
 };
 const TEXTURE_PAINT_MASKS: [PaintMask; 1] = [FACE_MASK];
 const VERTEX_PAINT_MASKS: [PaintMask; 2] = [FACE_MASK, VERTEX_MASK];
+
+const PARTICLE_SELECT_MODE_FIELD: &str = "ParticleEdit.select_mode";
+const PARTICLE_SELECT_MODES: [(&str, &str, &str); 3] = [
+    ("PATH", "PARTICLE_PATH", "Path: Path edit mode"),
+    ("POINT", "PARTICLE_POINT", "Point: Point select mode"),
+    ("TIP", "PARTICLE_TIP", "Tip: Tip select mode"),
+];
 
 #[derive(Clone, Copy)]
 struct PaintMask {
@@ -128,8 +137,30 @@ fn header_3d_mode(snapshot: &ViewportChromeSnapshot) -> Option<BarOperation> {
     Some(BarOperation::Each { operations: shown })
 }
 
+fn particle_select_modes(snapshot: &ViewportChromeSnapshot) -> BarOperation {
+    let chosen = snapshot.panels.choice(PARTICLE_SELECT_MODE_PATH);
+    let operations = PARTICLE_SELECT_MODES
+        .into_iter()
+        .map(|(mode, icon, tooltip)| {
+            let change = SettingChange::new(PARTICLE_SELECT_MODE_PATH, ShownValue::Choice(mode.to_owned()));
+
+            icon_toggle_pressed(
+                ChromeCommand::ChangeSetting { change }.into(),
+                icon,
+                tooltip,
+                chosen.is_some_and(|chosen| chosen == mode),
+            )
+        })
+        .collect();
+
+    BarOperation::Each { operations }
+}
+
 pub fn left_operations(snapshot: &ViewportChromeSnapshot) -> Vec<(String, BarOperation)> {
-    let mut operations = vec![(MODE_SET_OPERATOR.to_owned(), mode_dropdown(snapshot))];
+    let mut operations = vec![
+        (MODE_SET_OPERATOR.to_owned(), mode_dropdown(snapshot)),
+        (PARTICLE_SELECT_MODE_FIELD.to_owned(), particle_select_modes(snapshot)),
+    ];
     let header_3d_mode_key = PressedOperation::of_template(PanelTemplate::Header3dMode).control_id();
 
     operations.extend(header_3d_mode(snapshot).map(|modes| (header_3d_mode_key, modes)));

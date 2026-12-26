@@ -13845,3 +13845,21 @@ The style modules are cards in the same way. Opening a file sets the script of t
 A card opens and closes like every other panel, so it does not use the modifier's stored Expanded setting.
 
 **Proved by** tests in the two source files above and in `stack_operator.rs`: written, not yet run.
+
+## D-22495 · Keying sets, Particle Edit and the active spline have live rows
+
+**Where:** `crates/interface/src/region/keying_set_rows.rs`, `crates/interface/src/region/properties_preference_rows.rs`, `crates/interface/data/interface/panels/panels_scene.tsv`, `crates/interface/data/interface/panels/panels_sidebar.tsv`
+
+2026-12-26: the Scene tab lists the scene's keying sets and the paths of the active one. A row press chooses it, and a set can be
+renamed in the list. The active path has its data-block type, data-block, data path, array and group rows.
+
+Needed and Visual show the value that applies: the path's own, else the set's, else the preference, greyed when it is
+inherited. For this the Properties editor holds those two preferences and sets them as preferences.
+
+A change to the scene's timing now rebuilds the lists of the Properties editor and the Outliner, because keying sets are
+stored there. The Outliner's Data API header names the active keying set and offers the others.
+
+The Particle Edit panels show only the settings of the active tool. The Active Spline panel shows only what its spline type
+has, and appears only when a spline is active.
+
+**Proved by** tests in the two source files above: written, not yet run.

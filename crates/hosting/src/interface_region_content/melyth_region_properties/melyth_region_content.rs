@@ -111,6 +111,8 @@ pub fn properties_content_of(
         ("ToolSettings", "scene.tool_settings".to_owned()),
         ("DisplaySafeAreas", "scene.safe_areas".to_owned()),
         ("SceneRenderView", "scene.render.views.active".to_owned()),
+        ("ParticleEdit", "scene.tool_settings.particle_edit".to_owned()),
+        ("ParticleBrush", "scene.tool_settings.particle_edit.brush".to_owned()),
     ];
 
     if let Some(settings) = paint_settings_name(mode) {

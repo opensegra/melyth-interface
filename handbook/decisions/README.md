@@ -1934,3 +1934,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22492 | Brush texture rows reach their own slot | [app/melyth.md](app/melyth.md) |
 | D-22493 | Mask, Mesh Analysis, light, world and collection rows reach their settings | [app/melyth.md](app/melyth.md) |
 | D-22494 | Freestyle modifiers and style modules are cards | [app/melyth.md](app/melyth.md) |
+| D-22495 | Keying sets, Particle Edit and the active spline have live rows | [app/melyth.md](app/melyth.md) |

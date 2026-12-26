@@ -229,6 +229,7 @@ pub fn add_part_content(part: &ObjectFacts, content: &mut PropertiesContent, own
         ("VolumeDisplay", format!("{object_data}.display")),
         ("VolumeRender", format!("{object_data}.render")),
         ("MetaElement", format!("{object_data}.elements.active")),
+        ("Spline", format!("{object_data}.splines.active")),
     ]);
     owner_roots.extend(OBJECT_DATA_OWNERS.iter().map(|owner| (*owner, object_data.clone())));
     content.panel_roots.extend(

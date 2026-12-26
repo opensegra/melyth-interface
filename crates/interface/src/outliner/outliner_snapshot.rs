@@ -163,6 +163,8 @@ pub struct OutlinerHeaderShown {
     pub shows_purge: bool,
     pub shows_edit_menu: bool,
     pub override_form: Option<String>,
+    pub active_keying_set: Option<String>,
+    pub keying_sets: Vec<ChoiceOption>,
 }
 
 pub const OVERRIDE_FORM_PROPERTIES: &str = "PROPERTIES";

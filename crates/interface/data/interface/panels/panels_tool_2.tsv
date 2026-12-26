@@ -18,7 +18,7 @@ node	body	0			operator	wm.properties_add.workspace	New
 panel	tool.weight_paint	VIEW3D_PT_tools_brush_select	Brush Asset		0	0	1fff800000000000000000078000780	
 node	body	0	1fff800000000000000000078000780		operator	template.asset_shelf_popover	Asset Shelf Popover		
 node	body	0	1fff800000000000000000078000780		submenu	VIEW3D_MT_brush_context_menu	Brush Specials	DOWNARROW_HLT
-node	body	0	1fff800000000000000000020000200		property	property.name		Name	text	Paint	
+node	body	0	1fff800000000000000000020000200		property	property.name	Brush.name	Name	text	Paint	
 panel	tool.weight_paint	VIEW3D_PT_tools_brush_settings	Brush Settings		0	0	1fff800000000000000000078000780	
 node	body	0	1fff800000000000000000040000400		separator
 node	body	0	1fff800000000000000000020000200	206	property	property.size	Brush.size	Size	number	100	

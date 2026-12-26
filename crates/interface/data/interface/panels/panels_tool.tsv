@@ -97,7 +97,7 @@ node	body	0			operator	wm.properties_add.workspace	New
 panel	tool.sculpt	VIEW3D_PT_tools_brush_select	Brush Asset		0	0	1fff800000000000000000078000780	
 node	body	0	1fff800000000000000000078000780		operator	template.asset_shelf_popover	Asset Shelf Popover		
 node	body	0	1fff800000000000000000078000780		submenu	VIEW3D_MT_brush_context_menu	Brush Specials	DOWNARROW_HLT
-node	body	0	1fff800000000000000000008000080		property	property.name		Name	text	Draw	
+node	body	0	1fff800000000000000000008000080		property	property.name	Brush.name	Name	text	Draw	
 panel	tool.sculpt	VIEW3D_PT_tools_brush_settings	Brush Settings		0	0	1fff800000000000000000078000780	
 node	body	0	1fff800000000000000000040000400		separator
 node	body	0	1fff800000000000000000020000200		separator
@@ -606,7 +606,7 @@ panel	tool.sculpt	WORKSPACE_PT_custom_props	Custom Properties	WORKSPACE_PT_main	
 node	body	0			operator	wm.properties_add.workspace	New		
 panel	tool.texture_paint	VIEW3D_PT_tools_brush_select	Brush Asset		0	0	1fff800000000000000000078000780	
 node	body	0	1fff800000000000000000078000780		operator	template.asset_shelf_popover	Asset Shelf Popover		
-node	body	0	1fff800000000000000000050000500		property	property.name		Name	text	Paint Hard	
+node	body	0	1fff800000000000000000050000500		property	property.name	Brush.name	Name	text	Paint Hard	
 node	body	0	1fff800000000000000000078000780		submenu	VIEW3D_MT_brush_context_menu	Brush Specials	DOWNARROW_HLT
 panel	tool.texture_paint	VIEW3D_PT_tools_brush_settings	Brush Settings		0	0	1fff800000000000000000078000780	
 node	body	0	1fff800000000000000000040000400	150	property	property.size	Brush.size	Size	number	100	
@@ -847,7 +847,7 @@ panel	tool.texture_paint	WORKSPACE_PT_custom_props	Custom Properties	WORKSPACE_P
 node	body	0			operator	wm.properties_add.workspace	New		
 panel	tool.vertex_paint	VIEW3D_PT_tools_brush_select	Brush Asset		0	0	1fff800000000000000000078000780	
 node	body	0	1fff800000000000000000078000780		operator	template.asset_shelf_popover	Asset Shelf Popover		
-node	body	0	1fff800000000000000000050000500		property	property.name		Name	text	Paint Hard	
+node	body	0	1fff800000000000000000050000500		property	property.name	Brush.name	Name	text	Paint Hard	
 node	body	0	1fff800000000000000000078000780		submenu	VIEW3D_MT_brush_context_menu	Brush Specials	DOWNARROW_HLT
 panel	tool.vertex_paint	VIEW3D_PT_tools_brush_settings	Brush Settings		0	0	1fff800000000000000000078000780	
 node	body	0	1fff800000000000000000040000400		separator

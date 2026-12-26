@@ -1,10 +1,10 @@
 use std::collections::HashMap;
 
 use crate::panels::panel_row::RegionLayout;
+use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface_draw::draw_list::LineSegment;
 use melyth_interface_draw::layout_tree::ChoiceOption;
-use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_foundation::interface_draw_list::rgba::Rgba;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum PanelLabelAnchor {
@@ -146,6 +146,8 @@ impl ViewportPanelsSnapshot {
         }
     }
 }
+
+pub const PARTICLE_SELECT_MODE_PATH: &str = "scene.tool_settings.particle_edit.select_mode";
 
 pub fn object_path(name: &str, attribute: &str) -> String {
     format!("objects[\"{}\"].{attribute}", name.replace('\\', "\\\\").replace('"', "\\\""))

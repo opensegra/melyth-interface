@@ -43,6 +43,7 @@ pub enum HeaderControl {
     EditMenu,
     CollapsedMenus,
     OverrideForm,
+    KeyingSet,
 }
 
 impl HeaderControl {
@@ -60,6 +61,7 @@ impl HeaderControl {
             Self::EditMenu => "menu.OUTLINER_MT_edit_datablocks",
             Self::CollapsedMenus => "menu.OUTLINER_MT_editor_menus",
             Self::OverrideForm => "lib_override_view_mode",
+            Self::KeyingSet => "keying_set",
         }
     }
 }
