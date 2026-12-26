@@ -2,6 +2,7 @@ pub mod annotation_tool_header;
 pub mod automasking_settings;
 pub mod bevel_profile;
 pub mod brush_capability_reads;
+mod camera_frame_layout;
 mod chrome_canvas;
 mod chrome_colours;
 pub mod chrome_command;

@@ -168,7 +168,7 @@ impl View {
             transforming: self.scene_options.transforming,
             depth_of_field: self.depth_of_field,
             render_region: self.shown_render_region(session),
-            ..super::viewport_shade::drawn_shade_frame_settings()
+            ..FrameSettings::themed()
         };
 
         session.view_frame_settings(ViewFrameLook {

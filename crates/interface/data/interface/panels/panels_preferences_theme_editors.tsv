@@ -3,70 +3,70 @@ node	body	0			row	0
 node	body	1			column	0
 node	body	2			column	0
 node	body	3			column	1
-node	body	4			property	property.grid	Theme.view_3d.grid	Grid	color		#3248
-node	body	4			property	property.grid_major	Theme.view_3d.grid_major	Major Grid Lines	color		#3248
+node	body	4			property	property.grid	Theme.view_3d.grid	Grid	color		
+node	body	4			property	property.grid_major	Theme.view_3d.grid_major	Major Grid Lines	color		
 node	body	4			property	property.clipping_border_3d	Theme.view_3d.clipping_border_3d	Clipping Border	color		#3248
-node	body	4			property	property.wire	Theme.view_3d.wire	Wire	color		#3248
-node	body	4			property	property.wire_edit	Theme.view_3d.wire_edit	Wire Edit	color		#3248
-node	body	4			property	property.gp_wire_edit	Theme.view_3d.gp_wire_edit	Grease Pencil Wire Edit	color		#3248
-node	body	4			property	property.gp_vertex	Theme.view_3d.gp_vertex	Grease Pencil Vertex	color		#3248
-node	body	4			property	property.gp_vertex_select	Theme.view_3d.gp_vertex_select	Grease Pencil Vertex Select	color		#3248
-node	body	4			property	property.text_grease_pencil	Theme.view_3d.text_grease_pencil	Grease Pencil Keyframe	color		#3248
-node	body	4			property	property.object_selected	Theme.view_3d.object_selected	Object Selected	color		#3248
-node	body	4			property	property.object_active	Theme.view_3d.object_active	Active Object	color		#3248
-node	body	4			property	property.camera	Theme.view_3d.camera	Camera	color		#3248
-node	body	4			property	property.empty	Theme.view_3d.empty	Empty	color		#3248
-node	body	4			property	property.light	Theme.view_3d.light	Light	color		#3248
-node	body	4			property	property.speaker	Theme.view_3d.speaker	Speaker	color		#3248
-node	body	4			property	property.vertex	Theme.view_3d.vertex	Vertex	color		#3248
-node	body	4			property	property.vertex_select	Theme.view_3d.vertex_select	Vertex Select	color		#3248
-node	body	4			property	property.edge_select	Theme.view_3d.edge_select	Edge Selection	color		#3248
-node	body	4			property	property.edge_mode_select	Theme.view_3d.edge_mode_select	Edge Mode Selection	color		#3248
-node	body	4			property	property.face	Theme.view_3d.face	Face	color		#3248
-node	body	4			property	property.face_select	Theme.view_3d.face_select	Face Selection	color		#3248
-node	body	4			property	property.face_mode_select	Theme.view_3d.face_mode_select	Face Mode Selection	color		#3248
-node	body	4			property	property.face_back	Theme.view_3d.face_back	Face Orientation Back	color		#3248
-node	body	4			property	property.face_front	Theme.view_3d.face_front	Face Orientation Front	color		#3248
-node	body	4			property	property.bevel	Theme.view_3d.bevel	Bevel	color		#3248
-node	body	4			property	property.seam	Theme.view_3d.seam	Seam	color		#3248
-node	body	4			property	property.sharp	Theme.view_3d.sharp	Sharp	color		#3248
-node	body	4			property	property.crease	Theme.view_3d.crease	Crease	color		#3248
-node	body	4			property	property.freestyle	Theme.view_3d.freestyle	Freestyle	color		#3248
-node	body	4			property	property.extra_edge_len	Theme.view_3d.extra_edge_len	Edge Length Text	color		#3248
-node	body	4			property	property.extra_edge_angle	Theme.view_3d.extra_edge_angle	Edge Angle Text	color		#3248
-node	body	4			property	property.extra_face_angle	Theme.view_3d.extra_face_angle	Face Angle Text	color		#3248
-node	body	4			property	property.extra_face_area	Theme.view_3d.extra_face_area	Face Area Text	color		#3248
-node	body	4			property	property.editmesh_active	Theme.view_3d.editmesh_active	Active Vertex/Edge/Face	color		#3248
-node	body	4			property	property.normal	Theme.view_3d.normal	Face Normal	color		#3248
-node	body	4			property	property.vertex_normal	Theme.view_3d.vertex_normal	Vertex Normal	color		#3248
-node	body	4			property	property.split_normal	Theme.view_3d.split_normal	Custom Normal	color		#3248
-node	body	4			property	property.vertex_unreferenced	Theme.view_3d.vertex_unreferenced	Vertex Group Unreferenced	color		#3248
-node	body	4			property	property.face_retopology	Theme.view_3d.face_retopology	Face Retopology	color		#3248
-node	body	4			property	property.nurb_uline	Theme.view_3d.nurb_uline	NURBS U Lines	color		#3248
-node	body	4			property	property.nurb_vline	Theme.view_3d.nurb_vline	NURBS V Lines	color		#3248
-node	body	4			property	property.nurb_sel_uline	Theme.view_3d.nurb_sel_uline	NURBS Active U Lines	color		#3248
-node	body	4			property	property.nurb_sel_vline	Theme.view_3d.nurb_sel_vline	NURBS Active V Lines	color		#3248
-node	body	4			property	property.bone_pose	Theme.view_3d.bone_pose	Bone Pose Selected	color		#3248
-node	body	4			property	property.bone_pose_active	Theme.view_3d.bone_pose_active	Bone Pose Active	color		#3248
-node	body	4			property	property.bone_solid	Theme.view_3d.bone_solid	Bone Solid	color		#3248
-node	body	4			property	property.bone_locked_weight	Theme.view_3d.bone_locked_weight	Bone Locked Weight	color		#3248
-node	body	4			property	property.before_current_frame	Theme.view_3d.before_current_frame	Before Current Frame	color		#3248
-node	body	4			property	property.after_current_frame	Theme.view_3d.after_current_frame	After Current Frame	color		#3248
-node	body	4			property	property.bundle_solid	Theme.view_3d.bundle_solid	Bundle Solid	color		#3248
-node	body	4			property	property.camera_path	Theme.view_3d.camera_path	Camera Path	color		#3248
-node	body	4			property	property.camera_passepartout	Theme.view_3d.camera_passepartout	Camera Passepartout	color		#3248
-node	body	4			property	property.skin_root	Theme.view_3d.skin_root	Skin Root	color		#3248
-node	body	4			property	property.view_overlay	Theme.view_3d.view_overlay	View Overlay	color		#3248
-node	body	4			property	property.transform	Theme.view_3d.transform	Transform	color		#3248
+node	body	4			property	property.wire	Theme.view_3d.wire	Wire	color		
+node	body	4			property	property.wire_edit	Theme.view_3d.wire_edit	Wire Edit	color		
+node	body	4			property	property.gp_wire_edit	Theme.view_3d.gp_wire_edit	Grease Pencil Wire Edit	color		
+node	body	4			property	property.gp_vertex	Theme.view_3d.gp_vertex	Grease Pencil Vertex	color		
+node	body	4			property	property.gp_vertex_select	Theme.view_3d.gp_vertex_select	Grease Pencil Vertex Select	color		
+node	body	4			property	property.text_grease_pencil	Theme.view_3d.text_grease_pencil	Grease Pencil Keyframe	color		
+node	body	4			property	property.object_selected	Theme.view_3d.object_selected	Object Selected	color		
+node	body	4			property	property.object_active	Theme.view_3d.object_active	Active Object	color		
+node	body	4			property	property.camera	Theme.view_3d.camera	Camera	color		
+node	body	4			property	property.empty	Theme.view_3d.empty	Empty	color		
+node	body	4			property	property.light	Theme.view_3d.light	Light	color		
+node	body	4			property	property.speaker	Theme.view_3d.speaker	Speaker	color		
+node	body	4			property	property.vertex	Theme.view_3d.vertex	Vertex	color		
+node	body	4			property	property.vertex_select	Theme.view_3d.vertex_select	Vertex Select	color		
+node	body	4			property	property.edge_select	Theme.view_3d.edge_select	Edge Selection	color		
+node	body	4			property	property.edge_mode_select	Theme.view_3d.edge_mode_select	Edge Mode Selection	color		
+node	body	4			property	property.face	Theme.view_3d.face	Face	color		
+node	body	4			property	property.face_select	Theme.view_3d.face_select	Face Selection	color		
+node	body	4			property	property.face_mode_select	Theme.view_3d.face_mode_select	Face Mode Selection	color		
+node	body	4			property	property.face_back	Theme.view_3d.face_back	Face Orientation Back	color		
+node	body	4			property	property.face_front	Theme.view_3d.face_front	Face Orientation Front	color		
+node	body	4			property	property.bevel	Theme.view_3d.bevel	Bevel	color		
+node	body	4			property	property.seam	Theme.view_3d.seam	Seam	color		
+node	body	4			property	property.sharp	Theme.view_3d.sharp	Sharp	color		
+node	body	4			property	property.crease	Theme.view_3d.crease	Crease	color		
+node	body	4			property	property.freestyle	Theme.view_3d.freestyle	Freestyle	color		
+node	body	4			property	property.extra_edge_len	Theme.view_3d.extra_edge_len	Edge Length Text	color		
+node	body	4			property	property.extra_edge_angle	Theme.view_3d.extra_edge_angle	Edge Angle Text	color		
+node	body	4			property	property.extra_face_angle	Theme.view_3d.extra_face_angle	Face Angle Text	color		
+node	body	4			property	property.extra_face_area	Theme.view_3d.extra_face_area	Face Area Text	color		
+node	body	4			property	property.editmesh_active	Theme.view_3d.editmesh_active	Active Vertex/Edge/Face	color		
+node	body	4			property	property.normal	Theme.view_3d.normal	Face Normal	color		
+node	body	4			property	property.vertex_normal	Theme.view_3d.vertex_normal	Vertex Normal	color		
+node	body	4			property	property.split_normal	Theme.view_3d.split_normal	Custom Normal	color		
+node	body	4			property	property.vertex_unreferenced	Theme.view_3d.vertex_unreferenced	Vertex Group Unreferenced	color		
+node	body	4			property	property.face_retopology	Theme.view_3d.face_retopology	Face Retopology	color		
+node	body	4			property	property.nurb_uline	Theme.view_3d.nurb_uline	NURBS U Lines	color		
+node	body	4			property	property.nurb_vline	Theme.view_3d.nurb_vline	NURBS V Lines	color		
+node	body	4			property	property.nurb_sel_uline	Theme.view_3d.nurb_sel_uline	NURBS Active U Lines	color		
+node	body	4			property	property.nurb_sel_vline	Theme.view_3d.nurb_sel_vline	NURBS Active V Lines	color		
+node	body	4			property	property.bone_pose	Theme.view_3d.bone_pose	Bone Pose Selected	color		
+node	body	4			property	property.bone_pose_active	Theme.view_3d.bone_pose_active	Bone Pose Active	color		
+node	body	4			property	property.bone_solid	Theme.view_3d.bone_solid	Bone Solid	color		
+node	body	4			property	property.bone_locked_weight	Theme.view_3d.bone_locked_weight	Bone Locked Weight	color		
+node	body	4			property	property.before_current_frame	Theme.view_3d.before_current_frame	Before Current Frame	color		
+node	body	4			property	property.after_current_frame	Theme.view_3d.after_current_frame	After Current Frame	color		
+node	body	4			property	property.bundle_solid	Theme.view_3d.bundle_solid	Bundle Solid	color		
+node	body	4			property	property.camera_path	Theme.view_3d.camera_path	Camera Path	color		
+node	body	4			property	property.camera_passepartout	Theme.view_3d.camera_passepartout	Camera Passepartout	color		
+node	body	4			property	property.skin_root	Theme.view_3d.skin_root	Skin Root	color		
+node	body	4			property	property.view_overlay	Theme.view_3d.view_overlay	View Overlay	color		
+node	body	4			property	property.transform	Theme.view_3d.transform	Transform	color		
 node	body	3			column	1
-node	body	4			property	property.grid_axis_brightness	Theme.view_3d.grid_axis_brightness	Grid Axis Brightness	number		#3248
+node	body	4			property	property.grid_axis_brightness	Theme.view_3d.grid_axis_brightness	Grid Axis Brightness	number		
 node	body	3			column	1
-node	body	4			property	property.edge_width	Theme.view_3d.edge_width	Edge Width	number		#3248
-node	body	4			property	property.gp_vertex_size	Theme.view_3d.gp_vertex_size	Grease Pencil Vertex Size	number		#3248
-node	body	4			property	property.vertex_size	Theme.view_3d.vertex_size	Vertex Size	number		#3248
-node	body	4			property	property.facedot_size	Theme.view_3d.facedot_size	Face Dot Size	number		#3248
-node	body	4			property	property.outline_width	Theme.view_3d.outline_width	Outline Width	number		#3248
-node	body	4			property	property.object_origin_size	Theme.view_3d.object_origin_size	Object Origin Size	number		#3248
+node	body	4			property	property.edge_width	Theme.view_3d.edge_width	Edge Width	number		
+node	body	4			property	property.gp_vertex_size	Theme.view_3d.gp_vertex_size	Grease Pencil Vertex Size	number		
+node	body	4			property	property.vertex_size	Theme.view_3d.vertex_size	Vertex Size	number		
+node	body	4			property	property.facedot_size	Theme.view_3d.facedot_size	Face Dot Size	number		
+node	body	4			property	property.outline_width	Theme.view_3d.outline_width	Outline Width	number		
+node	body	4			property	property.object_origin_size	Theme.view_3d.object_origin_size	Object Origin Size	number		
 panel	preferences.themes	USERPREF_PT_theme_view_3d_space	Theme Space	USERPREF_PT_theme_view_3d	1	0		
 node	body	0			row	0
 node	body	1			column	0

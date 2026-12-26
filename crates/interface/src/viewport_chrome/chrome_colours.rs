@@ -1,6 +1,8 @@
 use crate::layout::default_theme::default_theme;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_foundation::interface_theme::drawn_values::DrawnColour;
 use melyth_foundation::interface_theme::space_colours::{SpaceKind, space_colours};
+use melyth_foundation::interface_theme::view_theme;
 
 pub const fn rgba_from_hex(packed: u32) -> Rgba {
     Rgba::new(
@@ -9,6 +11,26 @@ pub const fn rgba_from_hex(packed: u32) -> Rgba {
         ((packed >> 8) & 0xff) as f32 / 255.0,
         (packed & 0xff) as f32 / 255.0,
     )
+}
+
+static ALARM: DrawnColour = DrawnColour::new("user_interface.wcol_state.error");
+
+pub fn rgba_of_bytes(bytes: [u8; 4]) -> Rgba {
+    let [red, green, blue, alpha] = bytes.map(|channel| f32::from(channel) / 255.0);
+
+    Rgba::new(red, green, blue, alpha)
+}
+
+pub fn theme_rgba(colour: &DrawnColour) -> Rgba {
+    rgba_of_bytes(colour.bytes())
+}
+
+pub fn overlay_colour() -> Rgba {
+    Rgba { alpha: 1.0, ..theme_rgba(&view_theme::VIEW_OVERLAY) }
+}
+
+pub fn alarm_colour() -> Rgba {
+    Rgba { alpha: 1.0, ..theme_rgba(&ALARM) }
 }
 
 pub const TRANSPARENT: Rgba = Rgba::new(0.0, 0.0, 0.0, 0.0);

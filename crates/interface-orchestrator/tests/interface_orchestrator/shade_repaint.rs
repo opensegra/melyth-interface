@@ -1,4 +1,3 @@
-use melyth_interface_orchestrator::ffi_view::view::viewport_shade::drawn_shade_frame_settings;
 use melyth_foundation::interface_theme::drawn_theme::{draw_with, drawn_revision};
 use melyth_foundation::interface_theme::theme_choice::{ThemeChoice, ThemeShade};
 use melyth_render::renderer_core_viewport_new::renderer::FrameSettings;
@@ -8,7 +7,7 @@ const VIEWPORTS_ATTACHED: usize = 3;
 fn viewports_painting(wanted: &FrameSettings) -> usize {
     (0..VIEWPORTS_ATTACHED)
         .filter(|_| {
-            let painted = drawn_shade_frame_settings();
+            let painted = FrameSettings::themed();
 
             painted.background == wanted.background && painted.grid_color == wanted.grid_color
         })
@@ -17,12 +16,13 @@ fn viewports_painting(wanted: &FrameSettings) -> usize {
 
 #[test]
 fn every_attached_viewport_paints_the_new_shade_in_the_turn_the_theme_changed() {
-    let dark = FrameSettings::default();
-    let light = FrameSettings::light();
-
-    assert_ne!(dark.background, light.background, "the shades differ, so a surface left behind is visible");
+    draw_with(ThemeChoice::Light, ThemeShade::Dark);
+    let light = FrameSettings::themed();
 
     draw_with(ThemeChoice::Dark, ThemeShade::Dark);
+    let dark = FrameSettings::themed();
+
+    assert_ne!(dark.background, light.background, "the shades differ, so a surface left behind is visible");
 
     let revision_before = drawn_revision();
 

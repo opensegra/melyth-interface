@@ -1,15 +1,14 @@
+use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_foundation::interface_theme::drawn_values::DrawnColour;
+use melyth_foundation::interface_theme::view_theme;
 use melyth_interface_draw::draw_list::{DrawItem, LineSegment, RoundedCorners, TextRun};
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
-use melyth_foundation::interface_draw_list::rgba::Rgba;
 
 use crate::viewport_chrome::chrome_canvas::ChromeCanvas;
-use crate::viewport_chrome::chrome_colours::rgba_from_hex;
+use crate::viewport_chrome::chrome_colours::theme_rgba;
 use crate::viewport_chrome::viewport_panels_snapshot::{ConstraintLineFacts, MotionPathFacts, ViewportPanelsSnapshot};
 
-const RECEDED_ALPHA: f32 = 0.45;
-const OVERLAY_TEXT_ALPHA: f32 = 0.9;
-const CURRENT_FRAME_COLOUR: Rgba = rgba_from_hex(0x5399_2eff);
-const KEYFRAME_COLOUR: Rgba = rgba_from_hex(0xffbe_33ff);
+static CURRENT_FRAME: DrawnColour = DrawnColour::new("common.anim.playhead");
 const CURRENT_DOT_POINTS: f32 = 8.0;
 const KEY_DOT_POINTS: f32 = 7.0;
 const STEP_DOT_POINTS: f32 = 3.0;
@@ -18,10 +17,6 @@ const FRAME_NUMBER_POINTS: f32 = 9.0;
 const CONSTRAINT_LINE_POINTS: f32 = 2.0;
 const DASHED_LINE_POINTS: f32 = 1.0;
 const DASH_POINTS: f32 = 4.0;
-
-fn with_alpha(colour: Rgba, alpha: f32) -> Rgba {
-    Rgba::new(colour.red, colour.green, colour.blue, alpha)
-}
 
 fn push_line(canvas: &mut ChromeCanvas<'_>, from: RegionPoint, to: RegionPoint, width_points: f32, colour: Rgba) {
     canvas.draw.push(DrawItem::Line(LineSegment { from, to, width_points, colour }));
@@ -38,7 +33,10 @@ fn point_of(pair: Option<(f32, f32)>) -> Option<RegionPoint> {
 }
 
 fn lay_out_motion_path(canvas: &mut ChromeCanvas<'_>, path: &MotionPathFacts) {
-    let base = path.colour.unwrap_or(Rgba::grey(1.0));
+    let dot_colour = path.colour.unwrap_or_else(|| theme_rgba(&view_theme::VERTEX));
+    let current_colour = theme_rgba(&CURRENT_FRAME);
+    let key_colour = theme_rgba(&view_theme::VERTEX_SELECTED);
+    let number_colour = theme_rgba(&view_theme::TEXT_HIGHLIGHTED);
     let step = path.frame_step.max(1);
 
     if path.draws_lines {
@@ -46,9 +44,10 @@ fn lay_out_motion_path(canvas: &mut ChromeCanvas<'_>, path: &MotionPathFacts) {
             let (Some(from), Some(to)) = (point_of(pair[0]), point_of(pair[1])) else { continue };
 
             let frame = path.start_frame + index as i64;
-            let alpha = if frame < path.current_frame { RECEDED_ALPHA } else { OVERLAY_TEXT_ALPHA };
+            let half = if frame < path.current_frame { &view_theme::BEFORE_FRAME } else { &view_theme::AFTER_FRAME };
+            let line_colour = Rgba { alpha: 1.0, ..path.colour.unwrap_or_else(|| theme_rgba(half)) };
 
-            push_line(canvas, from, to, path.line_thickness_points.max(1.0), with_alpha(base, alpha));
+            push_line(canvas, from, to, path.line_thickness_points.max(1.0), line_colour);
         }
     }
 
@@ -60,11 +59,11 @@ fn lay_out_motion_path(canvas: &mut ChromeCanvas<'_>, path: &MotionPathFacts) {
         let on_step = (frame - path.start_frame) % step == 0;
 
         if frame == path.current_frame {
-            push_dot(canvas, at, CURRENT_DOT_POINTS, CURRENT_FRAME_COLOUR);
+            push_dot(canvas, at, CURRENT_DOT_POINTS, current_colour);
         } else if is_key && path.shows_keyframe_highlight {
-            push_dot(canvas, at, KEY_DOT_POINTS, KEYFRAME_COLOUR);
+            push_dot(canvas, at, KEY_DOT_POINTS, key_colour);
         } else if on_step {
-            push_dot(canvas, at, STEP_DOT_POINTS, base);
+            push_dot(canvas, at, STEP_DOT_POINTS, dot_colour);
         }
 
         if (path.shows_frame_numbers && on_step) || (is_key && path.shows_keyframe_numbers) {
@@ -75,7 +74,7 @@ fn lay_out_motion_path(canvas: &mut ChromeCanvas<'_>, path: &MotionPathFacts) {
                 },
                 text: frame.to_string(),
                 size_points: FRAME_NUMBER_POINTS,
-                colour: if is_key { KEYFRAME_COLOUR } else { base },
+                colour: if is_key && path.shows_keyframe_numbers { key_colour } else { number_colour },
                 clip: None,
             }));
         }

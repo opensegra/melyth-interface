@@ -1,14 +1,14 @@
 use crate::viewport_chrome::viewport_guides_snapshot::{
-    FirstPersonFacts, HelplineFacts, HelplineShape, NdofAxisFacts, NdofGuideFacts, ScreenAxisFacts,
+    CameraFrameFacts, FirstPersonFacts, HelplineFacts, HelplineShape, NdofAxisFacts, NdofGuideFacts, ScreenAxisFacts,
 };
 use glam::Vec2;
-use melyth_actions::render_gpu_core::AXIS_THEME_SRGB;
+use melyth_action_values::area_view_settings::QuadViewSettings;
+use melyth_actions::render_gpu_core::axis_color_encoded;
 use melyth_actions::render_viewport_tools::first_person_navigation::FirstPersonMode;
 use melyth_engine_session::transform_shown::{HelplineKind, TransformHelpline};
-use melyth_action_values::area_view_settings::QuadViewSettings;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_interface_draw::point_rect::RegionPoint;
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_interface_orchestrator::ffi_view::first_person_state::FirstPersonViewStatus;
 use melyth_interface_orchestrator::ffi_view::ndof_view::ndof_settings_from;
 use melyth_interface_orchestrator::ffi_view::view::view_core::View;
@@ -85,6 +85,23 @@ pub fn ndof_of(shown: &View, pixels_per_point: f32) -> Option<NdofGuideFacts> {
     Some(NdofGuideFacts { axis, centre: guide.centre.map(|centre| point_of(centre, pixels_per_point)) })
 }
 
+pub fn camera_frame_of(shown: &View, pixels_per_point: f32) -> Option<CameraFrameFacts> {
+    let frame = shown.shown_frame()?;
+    let overlays = &shown.scene_options.overlays;
+    let size = shown.size_pixels() / pixels_per_point;
+    let low = (frame.low + Vec2::ONE) * 0.5 * size;
+    let high = (frame.high + Vec2::ONE) * 0.5 * size;
+    let shows_guides = overlays.shown && overlays.camera_guides;
+
+    Some(CameraFrameFacts {
+        frame: PointRect::new(low.x, size.y - high.y, high.x - low.x, high.y - low.y),
+        passepartout_alpha: frame.passepartout_alpha.filter(|alpha| *alpha > 0.0 && overlays.camera_passepartout),
+        guides: shows_guides.then(|| frame.guides.clone()),
+        name: frame.name.clone().filter(|_| shows_guides && overlays.text),
+        locks_camera: shown.moves_camera_object(),
+    })
+}
+
 pub fn axes_of(shown: &View) -> Vec<ScreenAxisFacts> {
     let rotation = shown.camera.rotation;
     let basis: Vec<Vec<f64>> = [glam::Vec3::X, glam::Vec3::Y, glam::Vec3::Z]
@@ -96,7 +113,7 @@ pub fn axes_of(shown: &View) -> Vec<ScreenAxisFacts> {
         .into_iter()
         .map(|axis| {
             let index = axis.axis.axis_index();
-            let [red, green, blue] = AXIS_THEME_SRGB.get(index).copied().unwrap_or([1.0, 1.0, 1.0]);
+            let [red, green, blue] = axis_color_encoded(index);
 
             ScreenAxisFacts {
                 axis_index: index,

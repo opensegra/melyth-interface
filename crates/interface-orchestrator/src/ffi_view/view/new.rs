@@ -20,6 +20,7 @@ use melyth_engine_session::view_overlays::ViewOverlays;
 use melyth_engine_session::view_projection::{ViewProjection, project};
 use melyth_engine_session::view_scene_options::{SceneOptions, shows_attribute_colors, sliced_view_axis};
 use melyth_engine_session::view_session_ids::ViewId;
+use melyth_foundation::interface_theme::drawn_theme::drawn_revision;
 use melyth_foundation::own_frame::in_own_frame;
 use melyth_render::render::SMOOTH_VIEW_SECONDS;
 use melyth_render::renderer_core_viewport_new::renderer::DEFAULT_SAMPLES;
@@ -64,6 +65,7 @@ impl View {
             smooth_view_seconds: SMOOTH_VIEW_SECONDS,
             uploaded: HashSet::new(),
             synced_revision: None,
+            synced_theme: 0,
             synced_epoch: 0,
             gizmo: GizmoControl::default(),
             hovered_handle: None,
@@ -207,7 +209,9 @@ impl View {
         }
 
         let revision = session.display_revision();
-        if self.synced_revision == Some(revision) {
+        let theme_revision = drawn_revision();
+
+        if self.synced_revision == Some(revision) && self.synced_theme == theme_revision {
             return;
         }
 
@@ -229,6 +233,7 @@ impl View {
         self.light_shadows = drawn.light_shadows;
         self.skeleton = drawn.skeleton;
         self.synced_revision = Some(revision);
+        self.synced_theme = theme_revision;
     }
 
     pub fn configure_surface(&mut self, extended: bool) {

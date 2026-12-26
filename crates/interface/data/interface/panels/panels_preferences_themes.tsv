@@ -540,9 +540,9 @@ node	body	0			row	0
 node	body	1			column	0
 node	body	2			column	0
 node	body	3			column	1
-node	body	4			property	property.axis_x	Theme.user_interface.axis_x	Axis X	color		#3248
-node	body	4			property	property.axis_y	Theme.user_interface.axis_y	Y	color		#3248
-node	body	4			property	property.axis_z	Theme.user_interface.axis_z	Z	color		#3248
+node	body	4			property	property.axis_x	Theme.user_interface.axis_x	Axis X	color		
+node	body	4			property	property.axis_y	Theme.user_interface.axis_y	Y	color		
+node	body	4			property	property.axis_z	Theme.user_interface.axis_z	Z	color		
 node	body	4			property	property.axis_w	Theme.user_interface.axis_w	W	color		#3248
 node	body	3			column	1
 node	body	4			property	property.gizmo_primary	Theme.user_interface.gizmo_primary	Gizmo Primary	color		#3248
@@ -609,124 +609,124 @@ panel	preferences.themes	USERPREF_PT_theme_color_sets	Color Sets		1	0
 panel	preferences.themes	USERPREF_PT_theme_bone_color_sets	Bone Color Sets	USERPREF_PT_theme_color_sets	1	0		
 node	body	0			label	Color Set 1
 node	body	0			column	1
-node	body	1			property	property.normal	Theme.bone_color_sets.0.normal	Regular	color		#3248
-node	body	1			property	property.select	Theme.bone_color_sets.0.select	Selected	color		#3248
-node	body	1			property	property.active	Theme.bone_color_sets.0.active	Active	color		#3248
-node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.0.show_colored_constraints	Colored Constraints	toggle		#3248
+node	body	1			property	property.normal	Theme.bone_color_sets.0.normal	Regular	color		
+node	body	1			property	property.select	Theme.bone_color_sets.0.select	Selected	color		
+node	body	1			property	property.active	Theme.bone_color_sets.0.active	Active	color		
+node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.0.show_colored_constraints	Colored Constraints	toggle		
 node	body	0			label	Color Set 2
 node	body	0			column	1
-node	body	1			property	property.normal	Theme.bone_color_sets.1.normal	Regular	color		#3248
-node	body	1			property	property.select	Theme.bone_color_sets.1.select	Selected	color		#3248
-node	body	1			property	property.active	Theme.bone_color_sets.1.active	Active	color		#3248
-node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.1.show_colored_constraints	Colored Constraints	toggle		#3248
+node	body	1			property	property.normal	Theme.bone_color_sets.1.normal	Regular	color		
+node	body	1			property	property.select	Theme.bone_color_sets.1.select	Selected	color		
+node	body	1			property	property.active	Theme.bone_color_sets.1.active	Active	color		
+node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.1.show_colored_constraints	Colored Constraints	toggle		
 node	body	0			label	Color Set 3
 node	body	0			column	1
-node	body	1			property	property.normal	Theme.bone_color_sets.2.normal	Regular	color		#3248
-node	body	1			property	property.select	Theme.bone_color_sets.2.select	Selected	color		#3248
-node	body	1			property	property.active	Theme.bone_color_sets.2.active	Active	color		#3248
-node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.2.show_colored_constraints	Colored Constraints	toggle		#3248
+node	body	1			property	property.normal	Theme.bone_color_sets.2.normal	Regular	color		
+node	body	1			property	property.select	Theme.bone_color_sets.2.select	Selected	color		
+node	body	1			property	property.active	Theme.bone_color_sets.2.active	Active	color		
+node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.2.show_colored_constraints	Colored Constraints	toggle		
 node	body	0			label	Color Set 4
 node	body	0			column	1
-node	body	1			property	property.normal	Theme.bone_color_sets.3.normal	Regular	color		#3248
-node	body	1			property	property.select	Theme.bone_color_sets.3.select	Selected	color		#3248
-node	body	1			property	property.active	Theme.bone_color_sets.3.active	Active	color		#3248
-node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.3.show_colored_constraints	Colored Constraints	toggle		#3248
+node	body	1			property	property.normal	Theme.bone_color_sets.3.normal	Regular	color		
+node	body	1			property	property.select	Theme.bone_color_sets.3.select	Selected	color		
+node	body	1			property	property.active	Theme.bone_color_sets.3.active	Active	color		
+node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.3.show_colored_constraints	Colored Constraints	toggle		
 node	body	0			label	Color Set 5
 node	body	0			column	1
-node	body	1			property	property.normal	Theme.bone_color_sets.4.normal	Regular	color		#3248
-node	body	1			property	property.select	Theme.bone_color_sets.4.select	Selected	color		#3248
-node	body	1			property	property.active	Theme.bone_color_sets.4.active	Active	color		#3248
-node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.4.show_colored_constraints	Colored Constraints	toggle		#3248
+node	body	1			property	property.normal	Theme.bone_color_sets.4.normal	Regular	color		
+node	body	1			property	property.select	Theme.bone_color_sets.4.select	Selected	color		
+node	body	1			property	property.active	Theme.bone_color_sets.4.active	Active	color		
+node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.4.show_colored_constraints	Colored Constraints	toggle		
 node	body	0			label	Color Set 6
 node	body	0			column	1
-node	body	1			property	property.normal	Theme.bone_color_sets.5.normal	Regular	color		#3248
-node	body	1			property	property.select	Theme.bone_color_sets.5.select	Selected	color		#3248
-node	body	1			property	property.active	Theme.bone_color_sets.5.active	Active	color		#3248
-node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.5.show_colored_constraints	Colored Constraints	toggle		#3248
+node	body	1			property	property.normal	Theme.bone_color_sets.5.normal	Regular	color		
+node	body	1			property	property.select	Theme.bone_color_sets.5.select	Selected	color		
+node	body	1			property	property.active	Theme.bone_color_sets.5.active	Active	color		
+node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.5.show_colored_constraints	Colored Constraints	toggle		
 node	body	0			label	Color Set 7
 node	body	0			column	1
-node	body	1			property	property.normal	Theme.bone_color_sets.6.normal	Regular	color		#3248
-node	body	1			property	property.select	Theme.bone_color_sets.6.select	Selected	color		#3248
-node	body	1			property	property.active	Theme.bone_color_sets.6.active	Active	color		#3248
-node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.6.show_colored_constraints	Colored Constraints	toggle		#3248
+node	body	1			property	property.normal	Theme.bone_color_sets.6.normal	Regular	color		
+node	body	1			property	property.select	Theme.bone_color_sets.6.select	Selected	color		
+node	body	1			property	property.active	Theme.bone_color_sets.6.active	Active	color		
+node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.6.show_colored_constraints	Colored Constraints	toggle		
 node	body	0			label	Color Set 8
 node	body	0			column	1
-node	body	1			property	property.normal	Theme.bone_color_sets.7.normal	Regular	color		#3248
-node	body	1			property	property.select	Theme.bone_color_sets.7.select	Selected	color		#3248
-node	body	1			property	property.active	Theme.bone_color_sets.7.active	Active	color		#3248
-node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.7.show_colored_constraints	Colored Constraints	toggle		#3248
+node	body	1			property	property.normal	Theme.bone_color_sets.7.normal	Regular	color		
+node	body	1			property	property.select	Theme.bone_color_sets.7.select	Selected	color		
+node	body	1			property	property.active	Theme.bone_color_sets.7.active	Active	color		
+node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.7.show_colored_constraints	Colored Constraints	toggle		
 node	body	0			label	Color Set 9
 node	body	0			column	1
-node	body	1			property	property.normal	Theme.bone_color_sets.8.normal	Regular	color		#3248
-node	body	1			property	property.select	Theme.bone_color_sets.8.select	Selected	color		#3248
-node	body	1			property	property.active	Theme.bone_color_sets.8.active	Active	color		#3248
-node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.8.show_colored_constraints	Colored Constraints	toggle		#3248
+node	body	1			property	property.normal	Theme.bone_color_sets.8.normal	Regular	color		
+node	body	1			property	property.select	Theme.bone_color_sets.8.select	Selected	color		
+node	body	1			property	property.active	Theme.bone_color_sets.8.active	Active	color		
+node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.8.show_colored_constraints	Colored Constraints	toggle		
 node	body	0			label	Color Set 10
 node	body	0			column	1
-node	body	1			property	property.normal	Theme.bone_color_sets.9.normal	Regular	color		#3248
-node	body	1			property	property.select	Theme.bone_color_sets.9.select	Selected	color		#3248
-node	body	1			property	property.active	Theme.bone_color_sets.9.active	Active	color		#3248
-node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.9.show_colored_constraints	Colored Constraints	toggle		#3248
+node	body	1			property	property.normal	Theme.bone_color_sets.9.normal	Regular	color		
+node	body	1			property	property.select	Theme.bone_color_sets.9.select	Selected	color		
+node	body	1			property	property.active	Theme.bone_color_sets.9.active	Active	color		
+node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.9.show_colored_constraints	Colored Constraints	toggle		
 node	body	0			label	Color Set 11
 node	body	0			column	1
-node	body	1			property	property.normal	Theme.bone_color_sets.10.normal	Regular	color		#3248
-node	body	1			property	property.select	Theme.bone_color_sets.10.select	Selected	color		#3248
-node	body	1			property	property.active	Theme.bone_color_sets.10.active	Active	color		#3248
-node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.10.show_colored_constraints	Colored Constraints	toggle		#3248
+node	body	1			property	property.normal	Theme.bone_color_sets.10.normal	Regular	color		
+node	body	1			property	property.select	Theme.bone_color_sets.10.select	Selected	color		
+node	body	1			property	property.active	Theme.bone_color_sets.10.active	Active	color		
+node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.10.show_colored_constraints	Colored Constraints	toggle		
 node	body	0			label	Color Set 12
 node	body	0			column	1
-node	body	1			property	property.normal	Theme.bone_color_sets.11.normal	Regular	color		#3248
-node	body	1			property	property.select	Theme.bone_color_sets.11.select	Selected	color		#3248
-node	body	1			property	property.active	Theme.bone_color_sets.11.active	Active	color		#3248
-node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.11.show_colored_constraints	Colored Constraints	toggle		#3248
+node	body	1			property	property.normal	Theme.bone_color_sets.11.normal	Regular	color		
+node	body	1			property	property.select	Theme.bone_color_sets.11.select	Selected	color		
+node	body	1			property	property.active	Theme.bone_color_sets.11.active	Active	color		
+node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.11.show_colored_constraints	Colored Constraints	toggle		
 node	body	0			label	Color Set 13
 node	body	0			column	1
-node	body	1			property	property.normal	Theme.bone_color_sets.12.normal	Regular	color		#3248
-node	body	1			property	property.select	Theme.bone_color_sets.12.select	Selected	color		#3248
-node	body	1			property	property.active	Theme.bone_color_sets.12.active	Active	color		#3248
-node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.12.show_colored_constraints	Colored Constraints	toggle		#3248
+node	body	1			property	property.normal	Theme.bone_color_sets.12.normal	Regular	color		
+node	body	1			property	property.select	Theme.bone_color_sets.12.select	Selected	color		
+node	body	1			property	property.active	Theme.bone_color_sets.12.active	Active	color		
+node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.12.show_colored_constraints	Colored Constraints	toggle		
 node	body	0			label	Color Set 14
 node	body	0			column	1
-node	body	1			property	property.normal	Theme.bone_color_sets.13.normal	Regular	color		#3248
-node	body	1			property	property.select	Theme.bone_color_sets.13.select	Selected	color		#3248
-node	body	1			property	property.active	Theme.bone_color_sets.13.active	Active	color		#3248
-node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.13.show_colored_constraints	Colored Constraints	toggle		#3248
+node	body	1			property	property.normal	Theme.bone_color_sets.13.normal	Regular	color		
+node	body	1			property	property.select	Theme.bone_color_sets.13.select	Selected	color		
+node	body	1			property	property.active	Theme.bone_color_sets.13.active	Active	color		
+node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.13.show_colored_constraints	Colored Constraints	toggle		
 node	body	0			label	Color Set 15
 node	body	0			column	1
-node	body	1			property	property.normal	Theme.bone_color_sets.14.normal	Regular	color		#3248
-node	body	1			property	property.select	Theme.bone_color_sets.14.select	Selected	color		#3248
-node	body	1			property	property.active	Theme.bone_color_sets.14.active	Active	color		#3248
-node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.14.show_colored_constraints	Colored Constraints	toggle		#3248
+node	body	1			property	property.normal	Theme.bone_color_sets.14.normal	Regular	color		
+node	body	1			property	property.select	Theme.bone_color_sets.14.select	Selected	color		
+node	body	1			property	property.active	Theme.bone_color_sets.14.active	Active	color		
+node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.14.show_colored_constraints	Colored Constraints	toggle		
 node	body	0			label	Color Set 16
 node	body	0			column	1
-node	body	1			property	property.normal	Theme.bone_color_sets.15.normal	Regular	color		#3248
-node	body	1			property	property.select	Theme.bone_color_sets.15.select	Selected	color		#3248
-node	body	1			property	property.active	Theme.bone_color_sets.15.active	Active	color		#3248
-node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.15.show_colored_constraints	Colored Constraints	toggle		#3248
+node	body	1			property	property.normal	Theme.bone_color_sets.15.normal	Regular	color		
+node	body	1			property	property.select	Theme.bone_color_sets.15.select	Selected	color		
+node	body	1			property	property.active	Theme.bone_color_sets.15.active	Active	color		
+node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.15.show_colored_constraints	Colored Constraints	toggle		
 node	body	0			label	Color Set 17
 node	body	0			column	1
-node	body	1			property	property.normal	Theme.bone_color_sets.16.normal	Regular	color		#3248
-node	body	1			property	property.select	Theme.bone_color_sets.16.select	Selected	color		#3248
-node	body	1			property	property.active	Theme.bone_color_sets.16.active	Active	color		#3248
-node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.16.show_colored_constraints	Colored Constraints	toggle		#3248
+node	body	1			property	property.normal	Theme.bone_color_sets.16.normal	Regular	color		
+node	body	1			property	property.select	Theme.bone_color_sets.16.select	Selected	color		
+node	body	1			property	property.active	Theme.bone_color_sets.16.active	Active	color		
+node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.16.show_colored_constraints	Colored Constraints	toggle		
 node	body	0			label	Color Set 18
 node	body	0			column	1
-node	body	1			property	property.normal	Theme.bone_color_sets.17.normal	Regular	color		#3248
-node	body	1			property	property.select	Theme.bone_color_sets.17.select	Selected	color		#3248
-node	body	1			property	property.active	Theme.bone_color_sets.17.active	Active	color		#3248
-node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.17.show_colored_constraints	Colored Constraints	toggle		#3248
+node	body	1			property	property.normal	Theme.bone_color_sets.17.normal	Regular	color		
+node	body	1			property	property.select	Theme.bone_color_sets.17.select	Selected	color		
+node	body	1			property	property.active	Theme.bone_color_sets.17.active	Active	color		
+node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.17.show_colored_constraints	Colored Constraints	toggle		
 node	body	0			label	Color Set 19
 node	body	0			column	1
-node	body	1			property	property.normal	Theme.bone_color_sets.18.normal	Regular	color		#3248
-node	body	1			property	property.select	Theme.bone_color_sets.18.select	Selected	color		#3248
-node	body	1			property	property.active	Theme.bone_color_sets.18.active	Active	color		#3248
-node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.18.show_colored_constraints	Colored Constraints	toggle		#3248
+node	body	1			property	property.normal	Theme.bone_color_sets.18.normal	Regular	color		
+node	body	1			property	property.select	Theme.bone_color_sets.18.select	Selected	color		
+node	body	1			property	property.active	Theme.bone_color_sets.18.active	Active	color		
+node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.18.show_colored_constraints	Colored Constraints	toggle		
 node	body	0			label	Color Set 20
 node	body	0			column	1
-node	body	1			property	property.normal	Theme.bone_color_sets.19.normal	Regular	color		#3248
-node	body	1			property	property.select	Theme.bone_color_sets.19.select	Selected	color		#3248
-node	body	1			property	property.active	Theme.bone_color_sets.19.active	Active	color		#3248
-node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.19.show_colored_constraints	Colored Constraints	toggle		#3248
+node	body	1			property	property.normal	Theme.bone_color_sets.19.normal	Regular	color		
+node	body	1			property	property.select	Theme.bone_color_sets.19.select	Selected	color		
+node	body	1			property	property.active	Theme.bone_color_sets.19.active	Active	color		
+node	body	1			property	property.show_colored_constraints	Theme.bone_color_sets.19.show_colored_constraints	Colored Constraints	toggle		
 panel	preferences.themes	USERPREF_PT_theme_collection_colors	Collection Colors	USERPREF_PT_theme_color_sets	1	0		
 node	body	0			column	0
 node	body	1			property	property.color	Theme.collection_color.0.color	Color 1	color		

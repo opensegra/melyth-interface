@@ -11,6 +11,7 @@ use crate::hit_path::hit_list::WidgetKind;
 
 use crate::layout::header_strip::HeaderStrip;
 use crate::tree::section_cuts::{DrawnSection, SectionCuts};
+use crate::viewport_chrome::camera_frame_layout::lay_out_camera_frame;
 use crate::viewport_chrome::chrome_canvas::{ButtonSpec, ChromeCanvas};
 use crate::viewport_chrome::chrome_command::{ChromeCommand, ChromeDragKind};
 use crate::viewport_chrome::chrome_panels::{
@@ -109,6 +110,10 @@ pub fn lay_out_chrome(
 
     let guides = &snapshot.panels.guides;
     let scene_area = PointRect::new(0.0, top, width, (bottom - top).max(0.0));
+
+    if let Some(camera_frame) = &guides.camera_frame {
+        lay_out_camera_frame(&mut canvas, camera_frame, PointRect::new(0.0, top, width, (height - top).max(0.0)));
+    }
 
     if let Some(cursor) = &guides.cursor {
         lay_out_cursor(&mut canvas, cursor);

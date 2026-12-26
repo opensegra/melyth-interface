@@ -13942,3 +13942,22 @@ Objects, collections and scenes of the open project have a preview picture now. 
 **Limits:** a kind without a preview picture, and every library asset, shows its icon (engine issue #3281).
 
 **Proved by** tests in `asset_detail_edits.rs`: written, not yet run.
+
+## D-23300 · The 3D view draws the camera's frame, and its colors follow the theme
+
+**Where:** `crates/interface/src/viewport_chrome/camera_frame_layout.rs`, `crates/interface/src/viewport_chrome/view_paths_layout.rs`, `crates/interface-orchestrator/src/ffi_view/view/new.rs`
+
+2026-12-26: looking through a camera now shows the area outside the frame darkened by the camera's passepartout, the frame, the
+render region, the composition guides, the safe areas, the sensor and the camera's name. The view already worked these out and
+nothing drew them. Hidden overlays or hidden camera guides leave only the passepartout and the frame's edge. A camera locked to
+the view has a second frame in the alarm color.
+
+The frame, the 3D cursor's arms, the fly and walk marks and the motion paths take their colors from the theme. A theme change
+rebuilds the overlays of every open view, which until now followed only changes to the project.
+
+The Theme settings of the 3D view, the bone color sets and the three axes can be edited. `text_grease_pencil` and
+`bundle_solid` are stored and saved; nothing is drawn with them. The clipping border, the low gradient color, the panel title
+and the header text stay off until they are drawn.
+
+**Proved by** `a_camera_view_draws_its_frame_guides_and_name` in `viewport_guides_behaviour.rs` and `shade_repaint.rs`: written,
+not yet run.
