@@ -78,7 +78,7 @@ node	body	0			property	property.use_bump_map_correction	CyclesMaterialSettings.u
 panel	material	CYCLES_MATERIAL_PT_settings_volume	Volume	CYCLES_MATERIAL_PT_settings	0	0	1fff800000000000000000000000000	
 node	body	0			property	property.volume_sampling	CyclesMaterialSettings.volume_sampling	Sampling	choice	Multiple Importance	
 node	body	0			property	property.volume_interpolation	CyclesMaterialSettings.volume_interpolation	Interpolation	choice	Linear	
-node	body	0	when CyclesRenderSettings.volume_biased		property	property.volume_step_rate		Step Rate	text		
+node	body	0	when CyclesRenderSettings.volume_biased		property	property.volume_step_rate	CyclesMaterialSettings.volume_step_rate	Step Rate	text		
 panel	material	MATERIAL_PT_lineart	Line Art		1	0	3fffffc000000000000000001ffffffff	
 node	body	0			property	property.use_material_mask	MaterialLineArt.use_material_mask	Material Mask	toggle	0	
 node	body	0			active	MaterialLineArt.use_material_mask

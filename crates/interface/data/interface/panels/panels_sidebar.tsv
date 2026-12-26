@@ -428,20 +428,20 @@ panel	sidebar.image.paint	IMAGE_PT_tools_brush_texture	Texture	IMAGE_PT_paint_se
 node	body	0		125	operator	template.ID_preview	ID Preview		
 node	body	0		125	property	property.map_mode	BrushTextureSlot.map_mode	Mapping	choice	Area Plane	
 node	body	0			separator
-node	body	0		125	property	property.angle		Angle	number	0°	
+node	body	0		125	property	property.angle	Brush.texture_slot.angle	Angle	number	0°	
 node	body	0		126	property	property.use_rake	BrushTextureSlot.use_rake	Rake	toggle	0	
 node	body	0		127	property	property.use_random	BrushTextureSlot.use_random	Random	toggle	0	
-node	body	0		125	property	property.offset		Offset	number	0 m|0 m|0 m	
-node	body	0		125	property	property.scale		Size	number	1.00|1.00|1.00	
+node	body	0		125	property	property.offset	Brush.texture_slot.offset	Offset	number	0 m|0 m|0 m	
+node	body	0		125	property	property.scale	Brush.texture_slot.scale	Size	number	1.00|1.00|1.00	
 panel	sidebar.image.paint	IMAGE_PT_tools_mask_texture	Texture Mask	IMAGE_PT_paint_settings	1	0	1fff800000000000000000040000400	
 node	body	0			operator	template.ID_preview	ID Preview		
-node	body	0			property	property.mask_map_mode	BrushTextureSlot.mask_map_mode	Mask Mapping	choice	View Plane	
+node	body	0			property	property.mask_map_mode	Brush.mask_texture_slot.mask_map_mode	Mask Mapping	choice	View Plane	
 node	body	0			property	property.use_pressure_masking	Brush.use_pressure_masking	Pressure Masking	choice	Off	
-node	body	0			property	property.angle		Angle	number	0°	
-node	body	0			property	property.use_rake	BrushTextureSlot.use_rake	Rake	toggle	0	
-node	body	0		181	property	property.use_random	BrushTextureSlot.use_random	Random	toggle	0	
-node	body	0			property	property.offset		Offset	number	0 m|0 m|0 m	
-node	body	0			property	property.scale		Size	number	1.00|1.00|1.00	
+node	body	0			property	property.angle	Brush.mask_texture_slot.angle	Angle	number	0°	
+node	body	0			property	property.use_rake	Brush.mask_texture_slot.use_rake	Rake	toggle	0	
+node	body	0		181	property	property.use_random	Brush.mask_texture_slot.use_random	Random	toggle	0	
+node	body	0			property	property.offset	Brush.mask_texture_slot.offset	Offset	number	0 m|0 m|0 m	
+node	body	0			property	property.scale	Brush.mask_texture_slot.scale	Size	number	1.00|1.00|1.00	
 panel	sidebar.image.paint	IMAGE_PT_paint_stroke	Stroke	IMAGE_PT_paint_settings	1	0	1fff800000000000000000078000780	
 node	body	0	1fff800000000000000000078000780		property	property.stroke_method	Brush.stroke_method	Stroke Method	choice	Space	
 node	body	0	1fff800000000000000000078000780		separator

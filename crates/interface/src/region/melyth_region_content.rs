@@ -224,6 +224,7 @@ pub fn add_part_content(part: &ObjectFacts, content: &mut PropertiesContent, own
         ("Pose", format!("{object}.pose")),
         ("Itasc", format!("{object}.pose.ik_param")),
         ("CameraDOFSettings", format!("{object_data}.dof")),
+        ("TextCharacterFormat", format!("{object_data}.edit_format")),
         ("VolumeDisplay", format!("{object_data}.display")),
         ("VolumeRender", format!("{object_data}.render")),
         ("MetaElement", format!("{object_data}.elements.active")),
@@ -353,4 +354,29 @@ fn add_bone_content(
         ("PoseBone", pose_bone_root.clone()),
     ]);
     content.bone_constraints = stack_entries(&bone.constraints, &format!("{pose_bone_root}.constraints"));
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_mask_texture_rows_reach_the_mask_slot_and_the_texture_rows_the_colour_slot() {
+        use crate::panels::content_panels::rooted_row_path;
+
+        let content = PropertiesContent {
+            owner_roots: roots(&paint_owner_roots(IMAGE_PAINT_SETTINGS)),
+            ..PropertiesContent::default()
+        };
+        let rooted = |path: &str| rooted_row_path(&content, "tool", None, path);
+
+        assert_eq!(
+            rooted("Brush.mask_texture_slot.angle").as_deref(),
+            Some("scene.tool_settings.image_paint.brush.mask_texture_slot.angle")
+        );
+        assert_eq!(
+            rooted("Brush.texture_slot.offset").as_deref(),
+            Some("scene.tool_settings.image_paint.brush.texture_slot.offset")
+        );
+    }
 }
