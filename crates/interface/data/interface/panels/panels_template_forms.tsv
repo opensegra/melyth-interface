@@ -124,6 +124,7 @@ node	body	1			property	property.exposure	ColorManagedViewSettings.exposure	Expos
 node	body	1			property	property.gamma	ColorManagedViewSettings.gamma	Gamma	number		
 node	body	0			column	0
 node	body	1			property	property.use_curve_mapping	ColorManagedViewSettings.use_curve_mapping	Use Curves	toggle		
+node	body	1	when ColorManagedViewSettings.use_curve_mapping		operator	template.curve_mapping	Curve Mapping		
 node	body	0			column	0
 node	body	1			property	property.use_white_balance	ColorManagedViewSettings.use_white_balance	Use White Balance	toggle		
 node	body	1	when ColorManagedViewSettings.use_white_balance		property	property.white_balance_temperature	ColorManagedViewSettings.white_balance_temperature	Temperature	number		

@@ -39,7 +39,7 @@ fn exporter_values(exporter: &CollectionExporter, default_file: &str) -> AppWind
         .with_text(EXPORTER_DEFAULT_FILE, default_file)
 }
 
-fn named_apart(layouts: Vec<PanelLayout>, suffix: &str) -> Vec<PanelLayout> {
+pub fn named_apart(layouts: Vec<PanelLayout>, suffix: &str) -> Vec<PanelLayout> {
     layouts
         .into_iter()
         .map(|layout| PanelLayout {

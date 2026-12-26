@@ -10,6 +10,7 @@ use melyth_interface::region::melyth_region_content::{active_collection_name, vi
 use melyth_interface::region::melyth_region_properties::{
     BRUSH_ICON, OBJECT_STRUCT_ICON, active_strip_crumb, navigation_of, shown_part_of,
 };
+use melyth_interface::region::parent_inverse_content::add_parent_inverse;
 use melyth_interface::region::properties_editor::PropertiesEditor;
 use melyth_interface::view_state::properties_subject::PropertiesSubject;
 use melyth_interface::viewport_chrome::melyth_viewport_chrome_snapshot::SCENE_COLLECTION_NAME;
@@ -138,7 +139,10 @@ pub fn refresh_properties_editor(
 ) -> bool {
     let part = shown_part_of(engine, editor, subject);
     let chosen_texture_user = editor.chosen_texture_user().map(str::to_owned);
-    let content = melyth_region_content::properties_content_of(engine, part, chosen_texture_user.as_deref());
+    let mut content = melyth_region_content::properties_content_of(engine, part, chosen_texture_user.as_deref());
+
+    add_parent_inverse(engine, part, editor.matrix_rotation_mode(), &mut content);
+
     let context = properties_context_of(engine, part, !content.texture_users.is_empty());
     let navigation = navigation_of(&context, subject);
     let content_changed = editor.set_content(content);

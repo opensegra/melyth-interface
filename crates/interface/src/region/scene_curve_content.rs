@@ -11,12 +11,14 @@ use crate::panels::action_template::{PARTICLE_CLUMP_CURVE, PARTICLE_TWIST_CURVE}
 use crate::panels::curve_lines::profile_points;
 use crate::panels::properties_content::{CurveContent, CurveWidgetOwner, PropertiesContent};
 use crate::panels::template_widgets::BEVEL_PROFILE_CURVE;
+use crate::region::image_form_content::output_overrides_colours;
 use crate::region::melyth_region_modifier_content::{
     CURVE_MAPPING_PREFIX, CURVE_PROFILE_PREFIX, mapping_curve_content,
 };
 
 const SCENE_SHUTTER: &str = "scene_shutter";
 const SCENE_VIEW: &str = "scene_view";
+const OUTPUT_VIEW: &str = "output_view";
 const AUTOMASKING_CAVITY: &str = "automasking_cavity";
 const PAINT_CAVITY: &str = "paint_cavity";
 const MULTI_FRAME: &str = "multi_frame";
@@ -52,6 +54,16 @@ pub fn add_scene_curves(
     }
     if let Some(view) = &found.view {
         push_curve(SCENE_VIEW, CurveMappingOwner::SceneView, view, content);
+    }
+
+    let output = if output_overrides_colours(engine) {
+        found.output_view.as_ref().map(|curve| (CurveMappingOwner::OutputView, curve))
+    } else {
+        found.view.as_ref().map(|curve| (CurveMappingOwner::SceneView, curve))
+    };
+
+    if let Some((owner, curve)) = output {
+        push_curve(OUTPUT_VIEW, owner, curve, content);
     }
     if let Some(particles) = &found.particles {
         let settings = particles.settings;

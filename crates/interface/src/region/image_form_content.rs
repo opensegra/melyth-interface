@@ -23,12 +23,14 @@ pub fn read_name(engine: &dyn SnapshotReads, path: &str) -> Option<String> {
     }
 }
 
+pub fn output_overrides_colours(engine: &dyn SnapshotReads) -> bool {
+    read_name(engine, &format!("{OUTPUT_SETTINGS}.color_management")).is_some_and(|choice| choice == OVERRIDE)
+}
+
 pub fn output_colour_roots(engine: &dyn SnapshotReads) -> Vec<(&'static str, String)> {
     let mut roots = vec![("output:Stereo3dFormat", format!("{OUTPUT_SETTINGS}.stereo_3d_format"))];
-    let overrides =
-        read_name(engine, &format!("{OUTPUT_SETTINGS}.color_management")).is_some_and(|chosen| chosen == OVERRIDE);
 
-    if overrides {
+    if output_overrides_colours(engine) {
         roots.push(("output:ColorManagedViewSettings", format!("{OUTPUT_SETTINGS}.view_settings")));
         roots.push(("output:ColorManagedDisplaySettings", format!("{OUTPUT_SETTINGS}.display_settings")));
     }

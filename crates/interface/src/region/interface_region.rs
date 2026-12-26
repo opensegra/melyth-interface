@@ -252,6 +252,8 @@ impl InterfaceRegion {
             || self.content.keymap != content.keymap
             || self.content.studio_lights != content.studio_lights
             || self.content.exporter_panels != content.exporter_panels
+            || self.content.importer_panels != content.importer_panels
+            || self.content.parent_inverse != content.parent_inverse
             || self.content.physics != content.physics
             || self.content.physics_buttons != content.physics_buttons;
 

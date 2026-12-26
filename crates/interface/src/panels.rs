@@ -30,6 +30,7 @@ mod list_box_node;
 pub mod list_row_names;
 mod list_side_buttons;
 pub mod list_site;
+pub mod matrix_rows;
 pub mod menu_hidden_operations;
 pub mod modifier_command;
 pub mod modifier_layouts;

@@ -1,12 +1,19 @@
 use crate::panels::panel_definition::PanelDefinition;
 use crate::panels::panel_row::PanelLayout;
+use crate::panels::properties_content::PropertiesContent;
 
-pub const EXPORTERS_PANEL: &str = "COLLECTION_PT_exporters";
+const EXPORTERS_PANEL: &str = "COLLECTION_PT_exporters";
+const IMPORTER_PANEL: &str = "COLLECTION_PT_importer";
 
-pub fn exporter_panels(layouts: &[PanelLayout], tab: &str) -> Vec<PanelDefinition> {
+pub fn file_format_panels(panel_id: &str, tab: &str, content: &PropertiesContent) -> Vec<PanelDefinition> {
+    let layouts = match panel_id {
+        EXPORTERS_PANEL => &content.exporter_panels,
+        IMPORTER_PANEL => &content.importer_panels,
+        _ => return Vec::new(),
+    };
     let mut panels = Vec::new();
 
-    add_nested_panels(layouts, tab, EXPORTERS_PANEL, &mut panels);
+    add_nested_panels(layouts, tab, panel_id, &mut panels);
 
     panels
 }

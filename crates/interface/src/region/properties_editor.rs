@@ -1,4 +1,5 @@
 use crate::hit_path::menu_choice::MenuChoice;
+use melyth_action_values::grease_pencil::object_rotation::RotationMode;
 use melyth_action_values::operator_connection::OperatorId;
 use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
@@ -9,6 +10,7 @@ use crate::hit_path::region_event::{CursorShape, LogicalPointerButton, RegionCom
 use crate::layout::default_theme::default_theme;
 use crate::layout::header_side::HeaderSide;
 use crate::panels::light_link_rows::is_light_link_list;
+use crate::panels::matrix_rows::{MATRIX_ROTATION_MODE, rotation_mode_named};
 use crate::panels::properties_content::PropertiesContent;
 use crate::panels::template_widgets::texture_user_path;
 use melyth_action_values::data_keys::key_field::FieldKey;
@@ -49,6 +51,7 @@ pub struct PropertiesEditor {
     pub(super) navigation: Option<PropertiesNavigation>,
     pub(super) content: Arc<PropertiesContent>,
     pub(super) chosen_texture_user: Option<String>,
+    pub(super) matrix_rotation_mode: RotationMode,
     pub(super) chosen_links: ChosenLinks,
     pub(super) content_stale: bool,
     pub(super) header_side: HeaderSide,
@@ -108,6 +111,7 @@ impl PropertiesEditor {
             navigation: None,
             content: Arc::default(),
             chosen_texture_user: None,
+            matrix_rotation_mode: RotationMode::default(),
             chosen_links: ChosenLinks::default(),
             content_stale: false,
             header_side: HeaderSide::Top,
@@ -245,6 +249,10 @@ impl PropertiesEditor {
 
     pub fn chosen_texture_user(&self) -> Option<&str> {
         self.chosen_texture_user.as_deref()
+    }
+
+    pub fn matrix_rotation_mode(&self) -> RotationMode {
+        self.matrix_rotation_mode
     }
 
     pub fn take_content_stale(&mut self) -> bool {
@@ -560,6 +568,7 @@ impl PropertiesEditor {
 
         let mut reply = region.respond(&moved_event(event, RegionPoint { x: -origin.x, y: -origin.y }));
         let mut chosen_user = None;
+        let mut chosen_mode = None;
         let mut chosen_link = None;
 
         reply.commands.retain(|command| match command {
@@ -567,6 +576,13 @@ impl PropertiesEditor {
                 if path == texture_user_path() =>
             {
                 chosen_user = Some(user.clone());
+
+                false
+            }
+            RegionCommand::SetProperty { field: path, value: ShownValue::Choice(mode), .. }
+                if path == MATRIX_ROTATION_MODE =>
+            {
+                chosen_mode = rotation_mode_named(mode);
 
                 false
             }
@@ -581,6 +597,11 @@ impl PropertiesEditor {
         });
         if let Some(user) = chosen_user {
             self.chosen_texture_user = Some(user);
+            self.content_stale = true;
+            reply.redraw = true;
+        }
+        if let Some(mode) = chosen_mode {
+            self.matrix_rotation_mode = mode;
             self.content_stale = true;
             reply.redraw = true;
         }

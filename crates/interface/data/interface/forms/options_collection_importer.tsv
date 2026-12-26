@@ -1,0 +1,3 @@
+form	split
+panel	importer.active_importer	{text:importer.title}	closed_when:!importer_file.is_open
+node	body	0		text	importer_file.filepath	File Path

@@ -14174,3 +14174,26 @@ Not covered: the curve of the output's own view settings has no owner in the eng
 
 **Proved by** `every_form_has_rows`, `an_empty_image_shows_the_settings_of_its_image`, `the_output_panel_draws_the_format_settings`,
 `a_loaded_image_names_its_size_and_channels`: written, not yet run.
+
+## D-23316 · The importer panel, the parent inverse matrix and the output's curve are drawn
+
+**Where:** `crates/interface/src/region/collection_importer_rows.rs`, `crates/interface/src/data_browsers/collection_importer_content.rs`, `crates/interface/src/panels/matrix_rows.rs`
+
+2026-12-26: a collection's Importer panel offers Add Importer with the seven formats while there is none, and otherwise Remove Importer and a
+nested panel titled with the format that holds the file path. The panel shows only while Preferences ▸ Experimental ▸ New Features ▸
+Collection Import is on; that section now holds the setting. An importer written by any side refreshes the panel through its own key.
+
+Object ▸ Transform ▸ Parent Inverse Transform shows the matrix as location, rotation and scale, and says when it has a shear. Mode changes
+only how the rotation is written there; it belongs to the editor, not to the project. A mirrored matrix shows a negative scale on all three
+axes.
+
+With Use Curves, Output's Color Management shows a curve: the output's own while it overrides the scene, the scene's while it follows it.
+
+A control that can hold several choices lit none of them and could not be set. It now lights each one held, and a click switches one on or off.
+Holding Shift is not needed; this differs from the reference, where a plain click leaves only the clicked choice. Playhead snapping uses it.
+
+The viewport's Statistics row read and wrote a path that the header did not supply. Both now use the row's own path.
+
+**Proved by** `every_import_format_has_a_name_and_an_unknown_one_says_so`, `an_importer_shows_its_format_and_the_file_it_reads`,
+`the_importer_menu_offers_every_format`, `every_rotation_mode_is_named_as_its_choice`,
+`a_mirrored_matrix_has_a_negative_scale_on_every_axis`, `the_numbers_follow_the_rotation_mode`, `a_shear_is_named`: written, not yet run.

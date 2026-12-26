@@ -5,6 +5,7 @@ use std::collections::BTreeMap;
 
 use crate::panels::custom_property_content::CustomPropertiesContent;
 use crate::panels::keymap_rows::KeymapContent;
+use crate::panels::matrix_rows::ShownMatrix;
 use crate::panels::palette_rows::PaletteContent;
 use crate::panels::panel_row::PanelLayout;
 use crate::panels::panel_state_context::PanelStateContext;
@@ -220,6 +221,8 @@ pub struct PropertiesContent {
     pub keymap: Option<KeymapContent>,
     pub studio_lights: Vec<InstalledLight>,
     pub exporter_panels: Vec<PanelLayout>,
+    pub importer_panels: Vec<PanelLayout>,
+    pub parent_inverse: Option<ShownMatrix>,
     pub stroke_layers: Option<StrokeLayerLists>,
     pub bone_collections: Option<BoneCollectionTree>,
 }

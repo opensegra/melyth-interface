@@ -727,3 +727,5 @@ panel	preferences.save	USERPREF_PT_save_preferences	Save Preferences		0	1
 node	body	0			row	0
 node	body	1			submenu	USERPREF_MT_save_load	Save & Load	COLLAPSEMENU	
 node	body	1			operator	wm.save_userpref	* Save Preferences		
+panel	preferences.experimental	USERPREF_PT_experimental_new_features	New Features		0	0		
+node	body	0			property	property.use_collection_importer	PreferencesExperimental.use_collection_importer	Collection Import	toggle	0	

@@ -6,6 +6,7 @@ use crate::hit_path::menu_choice::ChoiceMenuOperation;
 use crate::hit_path::pressed_operation::PressedOperation;
 use crate::popup::menu_list_spec::MenuRow;
 use crate::popup::popup_spec::{PopupContent, PopupSpec};
+use crate::region::collection_importer_rows::{IMPORTER_HANDLERS, importer_title};
 use crate::screen::node_tool_menu::node_tool_rows;
 use crate::screen::stroke_layer_menus::text_operation;
 use crate::viewport_chrome::melyth_header_menus::NODE_TOOLS_MENU;
@@ -21,6 +22,7 @@ enum NamedMenu {
     ActiveMaterial,
     AssignMaterial,
     NodeTools,
+    AddImporter,
 }
 
 impl NamedMenu {
@@ -32,6 +34,7 @@ impl NamedMenu {
             "VIEW3D_MT_greasepencil_material_active" => Some(Self::ActiveMaterial),
             "VIEW3D_MT_grease_pencil_assign_material" => Some(Self::AssignMaterial),
             NODE_TOOLS_MENU => Some(Self::NodeTools),
+            "COLLECTION_MT_importer_add" => Some(Self::AddImporter),
             _ => None,
         }
     }
@@ -42,8 +45,21 @@ impl NamedMenu {
             Self::ActiveMaterial => active_material_rows(&material_slots_of(engine)),
             Self::AssignMaterial => assign_material_rows(&material_slots_of(engine)),
             Self::NodeTools => node_tool_rows(engine),
+            Self::AddImporter => importer_rows(),
         }
     }
+}
+
+fn importer_rows() -> Vec<MenuRow> {
+    IMPORTER_HANDLERS
+        .into_iter()
+        .map(|handler| MenuRow {
+            key: format!("{}.{handler}", OperatorId::COLLECTION_IMPORTER_ADD.idname()),
+            label: importer_title(handler),
+            operation: text_operation(OperatorId::COLLECTION_IMPORTER_ADD, handler),
+            ..MenuRow::default()
+        })
+        .collect()
 }
 
 fn uv_maps_of(engine: &dyn SnapshotReads) -> NamedRows {
@@ -146,6 +162,16 @@ mod tests {
 
         assert_eq!(labels(&rows), ["Base", "Decal"]);
         assert_eq!(rows[1].key, "wm.context_set_int.active_object.data.uv_layer_clone_index.value_1");
+        assert!(rows.iter().all(|row| row.enabled && row.operation.is_some()));
+    }
+
+    #[test]
+    fn the_importer_menu_offers_every_format() {
+        let rows = importer_rows();
+
+        assert_eq!(rows.len(), IMPORTER_HANDLERS.len());
+        assert_eq!(rows[2].key, "collection.importer_add.IO_FH_obj");
+        assert_eq!(rows[2].label, "Wavefront OBJ");
         assert!(rows.iter().all(|row| row.enabled && row.operation.is_some()));
     }
 

@@ -16,7 +16,8 @@ use crate::layout::layout_colours::{DRAG_SHADOW_ALPHA, TRANSPARENT, emboss_under
 use crate::layout::layout_pass::{BoxPaint, HitSpec, LayoutPass};
 use crate::layout::node_size_estimate::{RowSlicer, grid_row_count};
 use crate::layout::shown_value_text::{
-    chosen_option_index, element_number_of, element_suffix, number_of, write_number_text, write_shown_number_text,
+    chosen_option_index, element_number_of, element_suffix, is_chosen_option, number_of, write_number_text,
+    write_shown_number_text,
 };
 use crate::layout::widget_identity::{widget_id_of, widget_id_of_element};
 use crate::layout::widget_look::{WidgetFlags, WidgetLook, off_state_icon_tint};
@@ -679,7 +680,6 @@ impl LayoutPass<'_> {
         neighbours: AlignedNeighbours,
     ) {
         let theme = self.theme;
-        let chosen = chosen_option_index(options, shown);
         let count = options.len();
         let mut slicer = RowSlicer::new(rect.width, count as f32);
         let mut x = rect.x;
@@ -694,7 +694,7 @@ impl LayoutPass<'_> {
             let widget = widget_id_of_element(property.path, element);
             let is_unmatched = self.states.searched.unmatched_choices.contains(&widget);
             let usable = property.enabled && option.arrives.is_none() && !is_unmatched;
-            let flags = self.widget_flags(widget, usable, chosen == Some(index));
+            let flags = self.widget_flags(widget, usable, is_chosen_option(option, shown));
             let look = WidgetLook::resolve(&theme.radio, flags);
 
             self.paint_widget_box(option_rect, &look, &theme.radio, neighbours.in_row(index, count));
