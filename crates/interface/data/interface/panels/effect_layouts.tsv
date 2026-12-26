@@ -1,0 +1,80 @@
+effect	ShaderFxBlur
+node	body	0		prop	name	Name	
+node	body	0		prop	samples	-	
+node	body	0		prop	use_dof_mode	Use Depth of Field	
+node	body	0		active	!$use_dof_mode
+node	body	1		prop	size	-	
+node	body	1		prop	rotation	-	
+effect	ShaderFxColorize
+node	body	0		prop	name	Name	
+node	body	0		prop	mode	-	
+node	body	0	$mode == "DUOTONE"	prop	low_color	Low Color	
+node	body	0	$mode == "CUSTOM"	prop	low_color	Color	
+node	body	0	$mode == "DUOTONE"	prop	high_color	-	
+node	body	0		prop	factor	-	
+effect	ShaderFxFlip
+node	body	0		prop	name	Name	
+node	body	0		row	1
+node	body	1		label	Axis
+node	body	1		prop	use_flip_x	-	
+node	body	1		prop	use_flip_y	-	
+effect	ShaderFxGlow
+node	body	0		prop	name	Name	
+node	body	0		prop	mode	-	
+node	body	0		prop	threshold	-	
+node	body	0	$mode == "COLOR"	prop	select_color	-	
+node	body	0		prop	glow_color	-	
+node	body	0		separator
+node	body	0		prop	blend_mode	-	
+node	body	0		prop	opacity	-	
+node	body	0		prop	size	-	
+node	body	0		prop	rotation	-	
+node	body	0		prop	samples	-	
+node	body	0		prop	use_glow_under	-	
+effect	ShaderFxPixel
+node	body	0		prop	name	Name	
+node	body	0		prop	size	-	
+node	body	0		prop	use_antialiasing	-	
+effect	ShaderFxRim
+node	body	0		prop	name	Name	
+node	body	0		prop	rim_color	-	
+node	body	0		prop	mask_color	-	
+node	body	0		prop	mode	Blend Mode	
+node	body	0		prop	offset	-	
+subpanel	Blur			1
+node	body	0		prop	blur	-	
+node	body	0		prop	samples	-	
+endsubpanel
+effect	ShaderFxShadow
+node	body	0		prop	name	Name	
+node	body	0		prop	shadow_color	-	
+node	body	0		prop	offset	-	
+node	body	0		prop	scale	-	
+node	body	0		prop	rotation	-	
+node	body	0		row	1
+node	body	1		label	Object Pivot
+node	body	1		prop	use_object		
+node	body	1		prop	object		
+subpanel	Blur			1
+node	body	0		prop	blur	-	
+node	body	0		prop	samples	-	
+endsubpanel
+subpanel				1
+node	header	0		prop	use_wave	Wave Effect	
+node	body	0		active	$use_wave
+node	body	1		prop	orientation	-	expands
+node	body	1		prop	amplitude	-	
+node	body	1		prop	period	-	
+node	body	1		prop	phase	-	
+endsubpanel
+effect	ShaderFxSwirl
+node	body	0		prop	name	Name	
+node	body	0		prop	object	-	
+node	body	0		prop	radius	-	
+node	body	0		prop	angle	-	
+effect	ShaderFxWave
+node	body	0		prop	name	Name	
+node	body	0		prop	orientation	-	expands
+node	body	0		prop	amplitude	-	
+node	body	0		prop	period	-	
+node	body	0		prop	phase	-	
