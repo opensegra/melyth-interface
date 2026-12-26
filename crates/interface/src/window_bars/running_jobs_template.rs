@@ -5,6 +5,7 @@ use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use crate::app_windows::app_window_snapshot::AppWindowSnapshot;
 use crate::app_windows::form_table::form_of_table;
 use crate::glyph_atlas::text_measure::TextMeasure;
+use crate::glyph_atlas::text_style_look::widget_text_points;
 use crate::hit_path::pressed_operation::PressedOperation;
 use crate::panels::panel_row::PanelRow;
 use crate::panels::row_look::RowLook;
@@ -16,7 +17,6 @@ use melyth_action_values::document::running_work_ids::{JobId, JobKind};
 use melyth_action_values::operator_connection::OperatorId;
 
 const WIDGET_UNIT_POINTS: f32 = 20.0;
-const TEXT_POINTS: f32 = 11.0;
 const JOB_GAP_POINTS: f32 = 6.0;
 const JOB_TITLE_PADDING_POINTS: f32 = 1.5 * WIDGET_UNIT_POINTS;
 const PROGRESS_WIDTH_POINTS: f32 = 6.0 * WIDGET_UNIT_POINTS;
@@ -125,7 +125,7 @@ pub fn running_job_rows(job: &RunningJob, measure: &mut TextMeasure) -> Vec<Plac
         let (width_points, square, gap_after) = match panel.id.as_str() {
             "job.show_render" => (WIDGET_UNIT_POINTS, true, 0.0),
             "job.title" => {
-                let title_width = measure.measure_width_points(job_title(job), TEXT_POINTS).ceil();
+                let title_width = measure.measure_width_points(job_title(job), widget_text_points()).ceil();
 
                 (
                     title_width + JOB_TITLE_PADDING_POINTS + label_icon.map_or(0.0, |_| WIDGET_UNIT_POINTS),
@@ -134,9 +134,11 @@ pub fn running_job_rows(job: &RunningJob, measure: &mut TextMeasure) -> Vec<Plac
                 )
             }
             "job.progress" => (PROGRESS_WIDTH_POINTS, false, JOB_GAP_POINTS),
-            "job.others" => {
-                (measure.measure_width_points(values.text("job.others"), TEXT_POINTS).ceil(), false, JOB_GAP_POINTS)
-            }
+            "job.others" => (
+                measure.measure_width_points(values.text("job.others"), widget_text_points()).ceil(),
+                false,
+                JOB_GAP_POINTS,
+            ),
             _ => (CANCEL_BUTTON_SIDE_POINTS, true, 0.0),
         };
 

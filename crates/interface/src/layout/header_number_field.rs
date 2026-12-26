@@ -3,7 +3,9 @@ use crate::hit_path::hit_list::TextEditing;
 use crate::interface_widgets::text_editing::selected_char_range;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_draw_list::widget_colours::InterfaceTheme;
-use melyth_interface_draw::draw_list::{DrawItem, DrawList, IconMark, LineSegment, RoundBox, RoundedCorners, TextRun};
+use melyth_interface_draw::draw_list::{
+    DrawItem, DrawList, IconMark, LineSegment, RoundBox, RoundedCorners, TextRun, TextStyle,
+};
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::layout::header_widget::{HeaderControl, NumberFace, NumberFill, number_colours_of, widget_box_of};
@@ -58,6 +60,7 @@ fn push_tinted_text(
         size_points,
         colour,
         clip: Some(clip),
+        style: TextStyle::Widget,
     }));
 }
 

@@ -7,7 +7,7 @@ use melyth_interface_draw::layout_tree::PropertyControl;
 
 use crate::hit_path::pressed_operation::PressedOperation;
 use crate::layout::bar_items::bar_items_of;
-use crate::layout::header_strip::{HeaderShown, HeaderStrip, arrives_tooltip};
+use crate::layout::header_strip::{HeaderShown, HeaderStrip};
 use crate::layout::kept_header::{KeptHeader, header_shape_of, lay_out_kept_header};
 use crate::panels::header_bars::{BarField, BarOperation, BarValues, header_bar_rows, icon_keyed};
 use crate::panels::panel_row::PanelRow;
@@ -16,7 +16,7 @@ use crate::panels::row_look::{BarWidth, RowLook};
 use crate::timeline::timeline_geometry::TimelineGeometry;
 use crate::timeline::timeline_operators::{
     AUTO_KEYING_OFF_ICON, AUTO_KEYING_ON_ICON, FRAME_CURRENT_PATH, JUMP_TO_END_ICON, JUMP_TO_START_ICON, NEXT_KEY_ICON,
-    OVERLAYS_ARRIVES, OVERLAYS_ICON, PAUSE_ICON, PLAY_ICON, PLAY_REVERSE_ICON, PREVIEW_RANGE_ICON, PREVIOUS_KEY_ICON,
+    OVERLAYS_ICON, PAUSE_ICON, PLAY_ICON, PLAY_REVERSE_ICON, PREVIEW_RANGE_ICON, PREVIOUS_KEY_ICON,
     SNAP_PLAYHEAD_OFF_ICON, SNAP_PLAYHEAD_ON_ICON, TIME_BACKWARD_ICON, TIME_FORWARD_ICON, TIMELINE_EDITOR_ICON,
     TimelineOperation, TimelinePopup, USE_PREVIEW_RANGE_PATH,
 };
@@ -266,15 +266,6 @@ fn keyframing_settings_opener(snapshot: &TimelineSnapshot) -> BarOperation {
     }
 }
 
-fn arriving(operation: BarOperation) -> BarOperation {
-    match operation {
-        BarOperation::Pressed { operation, icon, tooltip, look, label, .. } => {
-            BarOperation::Pressed { operation, icon, tooltip, look, label, enabled: false }
-        }
-        other => other,
-    }
-}
-
 pub struct PlaybackBar {
     read: HashMap<String, ShownValue>,
     fields: HashMap<String, BarField>,
@@ -335,7 +326,7 @@ fn read_values(snapshot: &TimelineSnapshot, shows_menus: bool, space_type: &str)
         ("ToolSettings.use_keyframe_insert_auto", ShownValue::Flag(snapshot.auto_keying)),
         ("Scene.show_subframe", ShownValue::Flag(snapshot.shows_subframe)),
         ("Scene.use_preview_range", ShownValue::Flag(snapshot.use_preview_range)),
-        ("SpaceDopeSheetOverlay.show_overlays", ShownValue::Flag(true)),
+        ("SpaceDopeSheetOverlay.show_overlays", ShownValue::Flag(snapshot.shows_overlays)),
     ];
 
     pairs.into_iter().map(|(path, shown)| (path.to_owned(), shown)).collect()
@@ -397,21 +388,16 @@ fn bar_operations(snapshot: &TimelineSnapshot) -> HashMap<String, BarOperation> 
         ),
         (
             "SpaceDopeSheetOverlay.show_overlays".to_owned(),
-            arriving(pressed(
+            pressed(
                 TimelineOperation::ToggleOverlays,
                 Some(OVERLAYS_ICON),
-                &arrives_tooltip("Show Overlays", OVERLAYS_ARRIVES),
-                RowLook::units(1.0),
-            )),
+                "Show Overlays",
+                RowLook::units(1.0).pressed(snapshot.shows_overlays),
+            ),
         ),
         (
             "popover.DOPESHEET_PT_overlay".to_owned(),
-            arriving(pressed(
-                TimelineOperation::Overlays,
-                None,
-                &arrives_tooltip("Timeline overlays", OVERLAYS_ARRIVES),
-                RowLook::units(ICON_LESS_POPOVER_UNITS).menu(),
-            )),
+            pressed(TimelineOperation::Overlays, None, "Overlays", RowLook::units(ICON_LESS_POPOVER_UNITS).menu()),
         ),
     ]);
 

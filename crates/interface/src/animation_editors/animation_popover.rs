@@ -10,8 +10,8 @@ use melyth_interface_draw::point_rect::PointRect;
 
 use crate::animation_editors::animation_editor_kind::AnimationEditorKind;
 use crate::animation_editors::animation_editor_paths::{
-    AREA_ONLY_ERRORS, AREA_ONLY_SELECTED, AREA_SEARCH, AREA_SHOW_HIDDEN, AREA_SHOW_MISSING_NLA, AREA_SHOWS_OVERLAYS,
-    PROPORTIONAL_ACTION, PROPORTIONAL_CURVES, SNAP_DRIVER_KEYS, SNAP_KEYS,
+    AREA_ONLY_ERRORS, AREA_ONLY_SELECTED, AREA_SEARCH, AREA_SHOW_HIDDEN, AREA_SHOW_MISSING_NLA,
+    AREA_SHOWS_SCENE_STRIP_RANGE, PROPORTIONAL_ACTION, PROPORTIONAL_CURVES, SNAP_DRIVER_KEYS, SNAP_KEYS,
 };
 use crate::animation_editors::animation_popover_kind::AnimationPopover;
 use crate::animation_editors::animation_snapshot::{AnimationEditorsSnapshot, HeaderFacts};
@@ -70,10 +70,10 @@ impl AnimationPopover {
                 enabled: true,
             }],
             Self::DopeSheetOverlays => vec![PopoverRow {
-                path: AREA_SHOWS_OVERLAYS,
-                label: "Show Overlays",
-                tooltip: "Display overlays",
-                on: header.shows_overlays,
+                path: AREA_SHOWS_SCENE_STRIP_RANGE,
+                label: "Show Scene Strip Range",
+                tooltip: "Display the range of the scene strip that scene time synchronization follows",
+                on: header.shows_scene_strip_range,
                 enabled: true,
             }],
         }

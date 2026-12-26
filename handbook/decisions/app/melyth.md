@@ -13996,3 +13996,27 @@ The curve widget draws the evaluated curve instead of straight lines between its
 An icon's type decides its color in the outliner, the Properties tabs and the file list, and nowhere else. The colors, the overall alpha, the saturation of idle tool icons, the outline of colored icons and the auto keying color are applied where icons are painted, so no editor holds its own copy.
 
 The search in the Preferences accepted text and did nothing. It now filters the panels, dims the sections without a match and moves to the next section that has one.
+
+## 23303 · Text styles, UV editing and the scene strip range are drawn from the theme
+
+**Where:** `crates/interface/src/glyph_atlas/text_style_look.rs`, `crates/interface-draw/src/draw_list.rs`, `crates/interface/src/image_editor/uv_layout_painter.rs`, `crates/interface/src/animation_editors/canvas_backdrop.rs`, `crates/interface/src/timeline/frame_area_layout.rs`
+
+2026-12-26: A text run names its style: widget, panel title, tooltip or plain. The painter takes the size, the weight and the shadow of that style from the theme. The shadow is drawn in the glyph's own instance, so a shadow adds no draw call. Text inside a canvas is plain and has no style of its own.
+
+The UV editor takes the vertex, face dot and edge sizes from the theme, fills the active face with the active color, and draws a dot on each face in face mode. A vertex that is both selected and pinned shows both colors; before, the pin hid the selection. The face mode selection color of the image editor is stored but drawn nowhere, as in the reference.
+
+While scene time sync is on, the Dope Sheet and the Timeline shade the frames outside the scene strip that is followed. The overlay popover offers that switch, not a second copy of the header's overlay toggle. The Timeline's two overlay controls were disabled; they now use the same area settings and the same popover as the Dope Sheet.
+
+The 3D view's background type is a choice in the theme preferences.
+
+## D-23303 · Text styles, UV editing and the scene strip range are drawn from the theme
+
+**Where:** `crates/interface/src/glyph_atlas/text_style_look.rs`, `crates/interface-draw/src/draw_list.rs`, `crates/interface/src/image_editor/uv_layout_painter.rs`, `crates/interface/src/animation_editors/canvas_backdrop.rs`, `crates/interface/src/timeline/frame_area_layout.rs`
+
+2026-12-26: A text run names its style: widget, panel title, tooltip or plain. The painter takes the size, the weight and the shadow of that style from the theme. The shadow is drawn in the glyph's own instance, so a shadow adds no draw call. Text inside a canvas is plain and has no style of its own.
+
+The UV editor takes the vertex, face dot and edge sizes from the theme, fills the active face with the active color, and draws a dot on each face in face mode. A vertex that is both selected and pinned shows both colors; before, the pin hid the selection. The face mode selection color of the image editor is stored but drawn nowhere, as in the reference.
+
+While scene time sync is on, the Dope Sheet and the Timeline shade the frames outside the scene strip that is followed. The overlay popover offers that switch, not a second copy of the header's overlay toggle. The Timeline's two overlay controls were disabled; they now use the same area settings and the same popover as the Dope Sheet.
+
+The 3D view's background type is a choice in the theme preferences.

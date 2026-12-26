@@ -9,7 +9,9 @@ use crate::tree::section_cuts::SectionCuts;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_foundation::interface_draw_list::widget_colours::InterfaceTheme;
-use melyth_interface_draw::draw_list::{DrawItem, DrawList, IconMark, LineSegment, RoundBox, RoundedCorners, TextRun};
+use melyth_interface_draw::draw_list::{
+    DrawItem, DrawList, IconMark, LineSegment, RoundBox, RoundedCorners, TextRun, TextStyle,
+};
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::data_browsers::browser_colours::TRANSPARENT;
@@ -191,7 +193,14 @@ impl<'frame> RegionPainter<'frame> {
     pub fn push_text_at(&mut self, text: String, baseline_origin: RegionPoint, colour: Rgba) {
         let size_points = self.text_size();
 
-        self.draw.push(DrawItem::Text(TextRun { baseline_origin, text, size_points, colour, clip: None }));
+        self.draw.push(DrawItem::Text(TextRun {
+            baseline_origin,
+            text,
+            size_points,
+            colour,
+            clip: None,
+            style: TextStyle::Widget,
+        }));
     }
 
     pub fn push_clipped_text(&mut self, text: &str, rect: PointRect, alignment: TextAlignment, colour: Rgba) -> f32 {
@@ -214,6 +223,7 @@ impl<'frame> RegionPainter<'frame> {
             size_points,
             colour,
             clip: Some(rect),
+            style: TextStyle::Widget,
         }));
 
         text_width

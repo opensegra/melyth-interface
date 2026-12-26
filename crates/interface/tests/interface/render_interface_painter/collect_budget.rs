@@ -1,13 +1,13 @@
 use std::collections::HashMap;
 use std::time::{Duration, Instant};
 
-use melyth_interface_draw::draw_list::{DrawItem, DrawList, RoundBox, RoundedCorners, TextRun};
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface::glyph_atlas::GlyphAtlas;
 use melyth_interface::render_interface_painter::colour_space::TargetColourSpace;
 use melyth_interface::render_interface_painter::paint_batch::{PaintBatch, PaintFrame, PaintSources};
 use melyth_interface::render_interface_painter::picture_textures::PictureTextures;
+use melyth_interface_draw::draw_list::{DrawItem, DrawList, RoundBox, RoundedCorners, TextRun, TextStyle};
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 const INTER_FONT: &[u8] = include_bytes!("../../../../../../melyth-engine/crates/io-formats/assets/fonts/Inter.ttf");
 
@@ -45,6 +45,7 @@ fn screenful() -> DrawList {
             size_points: 11.0,
             colour: Rgba::grey(0.9),
             clip: None,
+            style: TextStyle::Plain,
         }));
     }
 

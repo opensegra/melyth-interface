@@ -8,7 +8,9 @@ use crate::window_bars::bar_cells::{BarCell, bar_cell_layout};
 use crate::window_bars::bar_pointer::BarPointerStates;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_theme::drawn_theme::DrawnTheme;
-use melyth_interface_draw::draw_list::{DrawItem, DrawList, IconMark, LineSegment, RoundBox, RoundedCorners, TextRun};
+use melyth_interface_draw::draw_list::{
+    DrawItem, DrawList, IconMark, LineSegment, RoundBox, RoundedCorners, TextRun, TextStyle,
+};
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::tree::shown_reads::ShownReads;
@@ -155,7 +157,14 @@ impl<'frame> BarPainter<'frame> {
         };
         let baseline_origin = RegionPoint { x, y: self.baseline_in(rect, size_points) };
 
-        self.draw.push(DrawItem::Text(TextRun { baseline_origin, text: fitted, size_points, colour, clip: None }));
+        self.draw.push(DrawItem::Text(TextRun {
+            baseline_origin,
+            text: fitted,
+            size_points,
+            colour,
+            clip: None,
+            style: TextStyle::Widget,
+        }));
 
         text_width
     }

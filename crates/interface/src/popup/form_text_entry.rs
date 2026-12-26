@@ -1,12 +1,13 @@
+use crate::glyph_atlas::text_style_look::widget_text_points;
 use crate::hit_path::hit_list::TextEditing;
 use crate::interface_widgets::text_editing::selected_char_range;
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_foundation::interface_theme::text_caret::caret_colour;
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::popup::popup_colours::{
     FIELD_INNER_HOVER, button_outline, field_inner, menu_item_selected, menu_text, with_alpha,
 };
-use crate::popup::popup_painter::{PopupPainter, TEXT_POINTS};
+use crate::popup::popup_painter::PopupPainter;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 
 pub const TEXT_FIELD_INSET_POINTS: f32 = 6.0;
@@ -26,8 +27,8 @@ fn prefix_of(text: &str, chars: usize) -> String {
 
 pub fn paint_edited_field(painter: &mut PopupPainter, rect: PointRect, editing: &TextEditing) {
     let left = rect.x + TEXT_FIELD_INSET_POINTS;
-    let baseline = painter.baseline_in(rect, TEXT_POINTS);
-    let metrics = painter.atlas.line_metrics(TEXT_POINTS);
+    let baseline = painter.baseline_in(rect, widget_text_points());
+    let metrics = painter.atlas.line_metrics(widget_text_points());
     let top = baseline - metrics.ascent_points;
     let bottom = baseline - metrics.descent_points;
 
@@ -35,8 +36,8 @@ pub fn paint_edited_field(painter: &mut PopupPainter, rect: PointRect, editing: 
     painter.clip_push(rect);
 
     if let Some((start, end)) = selected_char_range(editing) {
-        let from = left + painter.measure(&prefix_of(&editing.text, start), TEXT_POINTS);
-        let to = left + painter.measure(&prefix_of(&editing.text, end), TEXT_POINTS);
+        let from = left + painter.measure(&prefix_of(&editing.text, start), widget_text_points());
+        let to = left + painter.measure(&prefix_of(&editing.text, end), widget_text_points());
         let selection = PointRect::new(from, top, (to - from).max(0.0), bottom - top);
 
         painter.round_box(
@@ -47,9 +48,9 @@ pub fn paint_edited_field(painter: &mut PopupPainter, rect: PointRect, editing: 
         );
     }
 
-    painter.text_at(left, baseline, &editing.text, TEXT_POINTS, menu_text());
+    painter.text_at(left, baseline, &editing.text, widget_text_points(), menu_text());
 
-    let cursor_x = left + painter.measure(&prefix_of(&editing.text, editing.cursor_chars), TEXT_POINTS);
+    let cursor_x = left + painter.measure(&prefix_of(&editing.text, editing.cursor_chars), widget_text_points());
 
     painter.line(
         RegionPoint { x: cursor_x, y: top },

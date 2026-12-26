@@ -1,9 +1,7 @@
-use melyth_interface_draw::draw_list::DrawItem;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
-use melyth_interface_draw::point_rect::RegionPoint;
 use melyth_interface::animation_editors::animation_editor_kind::AnimationEditorKind;
 use melyth_interface::animation_editors::animation_editor_paths::{
-    AREA_ONLY_ERRORS, AREA_ONLY_SELECTED, AREA_SHOW_HIDDEN, AREA_SHOW_MISSING_NLA, AREA_SHOWS_OVERLAYS,
+    AREA_ONLY_ERRORS, AREA_ONLY_SELECTED, AREA_SHOW_HIDDEN, AREA_SHOW_MISSING_NLA, AREA_SHOWS_SCENE_STRIP_RANGE,
     OVERLAYS_POPOVER, PROPORTIONAL_ACTION, PROPORTIONAL_CURVES, SNAP_KEYS,
 };
 use melyth_interface::animation_editors::animation_editors_region::AnimationEditorsRegion;
@@ -15,6 +13,8 @@ use melyth_interface::hit_path::pressed_operation::PressedOperation;
 use melyth_interface::hit_path::region_event::{KeyModifiers, LogicalPointerButton, RegionCommand, RegionEvent};
 use melyth_interface::layout::region_view::RegionView;
 use melyth_interface::popup::hosted_key::HostedPopoverOpening;
+use melyth_interface_draw::draw_list::DrawItem;
+use melyth_interface_draw::point_rect::RegionPoint;
 
 const SYSTEM_FONT_PATH: &str = "/System/Library/Fonts/SFNS.ttf";
 const REGION_VIEW: RegionView = RegionView { width_points: 1200.0, height_points: 400.0, scroll_y_points: 0.0 };
@@ -196,14 +196,14 @@ fn the_snapping_overlay_and_proportional_popovers_drive_their_settings() -> Test
     let mut action = popover_with(AnimationPopover::DopeSheetProportional, header_snapshot());
     let mut curves = popover_with(AnimationPopover::GraphProportional, header_snapshot());
     let snapped = click_row(&mut snapping, &mut atlas, SNAP_KEYS)?;
-    let shown = click_row(&mut overlays, &mut atlas, AREA_SHOWS_OVERLAYS)?;
+    let shown = click_row(&mut overlays, &mut atlas, AREA_SHOWS_SCENE_STRIP_RANGE)?;
     let proportional_action = click_row(&mut action, &mut atlas, PROPORTIONAL_ACTION)?;
     let proportional_curves = click_row(&mut curves, &mut atlas, PROPORTIONAL_CURVES)?;
 
     assert_eq!(row_labels(&snapping), vec!["Snap Keys"]);
-    assert_eq!(row_labels(&overlays), vec!["Show Overlays"]);
+    assert_eq!(row_labels(&overlays), vec!["Show Scene Strip Range"]);
     assert_eq!(set_properties(&snapped), vec![(SNAP_KEYS.to_owned(), ShownValue::Flag(false))]);
-    assert_eq!(set_properties(&shown), vec![(AREA_SHOWS_OVERLAYS.to_owned(), ShownValue::Flag(false))]);
+    assert_eq!(set_properties(&shown), vec![(AREA_SHOWS_SCENE_STRIP_RANGE.to_owned(), ShownValue::Flag(false))]);
     assert_eq!(set_properties(&proportional_action), vec![(PROPORTIONAL_ACTION.to_owned(), ShownValue::Flag(false))]);
     assert_eq!(set_properties(&proportional_curves), vec![(PROPORTIONAL_CURVES.to_owned(), ShownValue::Flag(false))]);
 

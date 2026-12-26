@@ -1,6 +1,6 @@
-use melyth_interface_draw::draw_list::{DrawItem, DrawList, TextRun};
-use melyth_interface_draw::point_rect::RegionPoint;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_interface_draw::draw_list::{DrawItem, DrawList, TextRun, TextStyle};
+use melyth_interface_draw::point_rect::RegionPoint;
 
 const OUTLINE_OFFSETS: [(f32, f32); 8] =
     [(-1.0, -1.0), (0.0, -1.0), (1.0, -1.0), (-1.0, 0.0), (1.0, 0.0), (-1.0, 1.0), (0.0, 1.0), (1.0, 1.0)];
@@ -20,6 +20,7 @@ pub fn push_outlined_text(
             size_points,
             colour: outline,
             clip: None,
+            style: TextStyle::Plain,
         }));
     }
 
@@ -29,5 +30,6 @@ pub fn push_outlined_text(
         size_points,
         colour,
         clip: None,
+        style: TextStyle::Plain,
     }));
 }

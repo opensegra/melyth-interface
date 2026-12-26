@@ -1,3 +1,4 @@
+use crate::glyph_atlas::text_style_look::widget_text_points;
 use crate::hit_path::hit_list::{HitAction, HitTarget, WidgetKind};
 use crate::layout::widget_identity::widget_id_of;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
@@ -13,7 +14,7 @@ use crate::node_editor::node_editor_colours::{
 use crate::node_editor::node_editor_snapshot::{DrawnNode, WarningLevel, ZoneShape};
 use crate::node_editor::node_metrics::PREVIEW_OUTLINE_VIEW_UNITS;
 use crate::node_editor::node_painter::NodePainter;
-use crate::node_editor::node_row_widgets::{DETAILS_ZOOM_FLOOR, FONT_POINTS};
+use crate::node_editor::node_row_widgets::DETAILS_ZOOM_FLOOR;
 use crate::node_editor::node_view::NodeView;
 use crate::operations::node_editor_operator::{NodeEditorOperator, PathTool};
 use melyth_action_values::sequencer::strip::effect::TextAlignment;
@@ -266,7 +267,7 @@ impl NodePainter<'_> {
     pub fn paint_node_notes(&mut self, node: &DrawnNode, view: &NodeView, timings: bool, named_attributes: bool) {
         let row_height = self.metrics().row_height_points();
         let rect = view.region_rect(&node.rect);
-        let size = FONT_POINTS * view.zoom;
+        let size = widget_text_points() * view.zoom;
         let mut lines: Vec<String> = Vec::new();
 
         if timings && let Some(milliseconds) = node.timing_ms {
@@ -319,7 +320,7 @@ impl NodePainter<'_> {
         let height = self.metrics().row_height_points() * view.zoom;
         let rect = PointRect::new(centre.x - 100.0 * view.zoom, centre.y - 1.25 * height, 200.0 * view.zoom, height);
 
-        self.push_text(&text, rect, FONT_POINTS * view.zoom, TextAlignment::Center, muted_text());
+        self.push_text(&text, rect, widget_text_points() * view.zoom, TextAlignment::Center, muted_text());
     }
 
     pub fn paint_sweep(&mut self, sweep: &SweepShape) {

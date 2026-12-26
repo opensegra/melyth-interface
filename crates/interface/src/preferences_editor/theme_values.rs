@@ -3,6 +3,7 @@ use melyth_foundation::interface_theme::editable_theme::{EditableTheme, ThemePre
 use melyth_foundation::interface_theme::theme_choice::ThemeShade;
 use melyth_foundation::interface_theme::theme_slots::ThemeValue;
 use melyth_foundation::interface_theme::theme_store::{read_theme_store, with_theme_store};
+use melyth_foundation::interface_theme::view_background::ViewBackgroundKind;
 use melyth_interface_draw::layout_tree::{ChoiceOption, PropertyControl};
 
 use crate::panels::property_definitions::property_definition;
@@ -87,6 +88,7 @@ impl WornThemeValues {
             ThemeValue::Number(number) => ShownValue::Real(f64::from(number)),
             ThemeValue::Whole(whole) => ShownValue::Whole(i64::from(whole)),
             ThemeValue::Flag(flag) => ShownValue::Flag(flag),
+            ThemeValue::ViewBackground(kind) => ShownValue::Choice(kind.token().to_owned()),
         };
 
         Some(LiveProperty { value: shown, control: None, settable: true, arrives: None })
@@ -121,6 +123,10 @@ fn store_shown(theme: &mut EditableTheme, field: &str, shown: &ShownValue) -> bo
         ThemeValue::Whole(_) => number_of(shown).map(|number| ThemeValue::Whole(number.round() as i32)),
         ThemeValue::Flag(_) => match shown {
             ShownValue::Flag(flag) => Some(ThemeValue::Flag(*flag)),
+            _ => None,
+        },
+        ThemeValue::ViewBackground(_) => match shown {
+            ShownValue::Choice(token) => ViewBackgroundKind::of_token(token).map(ThemeValue::ViewBackground),
             _ => None,
         },
     };
@@ -171,6 +177,12 @@ mod tests {
         assert_eq!(theme.user_interface.boxed.inner, ThemeRgba::new(1.0, 0.5, 0.0, 0.25));
         assert!(store_shown(&mut theme, OUTLINER_BACK, &ShownValue::Reals(vec![1.0, 0.5, 0.0])));
         assert_eq!(theme.spaces["outliner"].back, ThemeRgba::new(1.0, 0.5, 0.0, 1.0), "the alpha stays");
+        assert!(store_shown(
+            &mut theme,
+            "view_3d.space.gradients.background_type",
+            &ShownValue::Choice("RADIAL".to_owned())
+        ));
+        assert_eq!(theme.view_background, ViewBackgroundKind::Vignette);
         assert!(store_shown(&mut theme, checker_size, &ShownValue::Real(12.0)));
         assert_eq!(theme.user_interface.transparent_checker_size, 12);
         assert!(!store_shown(&mut theme, BOX_INNER, &ShownValue::Flag(true)));

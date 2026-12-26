@@ -208,6 +208,9 @@ pub fn shown_picture(engine: &dyn SnapshotReads, image: u64) -> Option<(ShownPic
     Some((picture, buffer.is_float(), buffer.planes >= 32))
 }
 
+const FACE_SELECTED: u8 = 1;
+const FACE_ACTIVE: u8 = 1 << 1;
+
 pub fn uv_mesh_of(mesh: UvLayoutMesh) -> UvMeshShown {
     let stretch = mesh.stretch_colours.unwrap_or_default();
     let edges = mesh.modified_edges.unwrap_or_default();
@@ -217,7 +220,8 @@ pub fn uv_mesh_of(mesh: UvLayoutMesh) -> UvMeshShown {
         corner_counts: mesh.corner_counts.into_iter().map(|count| u32::try_from(count).unwrap_or(u32::MAX)).collect(),
         uvs: mesh.uvs.as_chunks::<2>().0.to_vec(),
         corner_flags: mesh.corner_flags,
-        face_selected: mesh.face_flags.into_iter().map(|flags| flags != 0).collect(),
+        active_face: mesh.face_flags.iter().position(|flags| flags & FACE_ACTIVE != 0),
+        face_selected: mesh.face_flags.into_iter().map(|flags| flags & FACE_SELECTED != 0).collect(),
         modified_edges: edges.as_chunks::<4>().0.to_vec(),
         stretch_colours: stretch.as_chunks::<3>().0.to_vec(),
     }

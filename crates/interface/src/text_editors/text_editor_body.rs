@@ -1,3 +1,4 @@
+use crate::glyph_atlas::text_style_look::widget_text_points;
 use crate::layout::header_side::HeaderSide;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_theme::text_caret::caret_colour;
@@ -20,7 +21,6 @@ pub const SMALLEST_TEXT_POINTS: f32 = 8.0;
 pub const LARGEST_TEXT_POINTS: f32 = 32.0;
 const LINE_SPACING_FACTOR: f32 = 0.3;
 const FOOTER_HEIGHT_POINTS: f32 = 26.0;
-const FOOTER_TEXT_POINTS: f32 = 11.0;
 const FOOTER_PADDING_POINTS: f32 = 8.0;
 pub const SIDEBAR_WIDTH_POINTS: f32 = 280.0;
 const NUMBER_COLUMN_PAD_CHARS: f32 = 1.0;
@@ -462,12 +462,12 @@ pub fn lay_out_text_footer(painter: &mut EditorPainter<'_>, footer: PointRect, c
 
     let Some(caption) = caption else { return };
 
-    let baseline = painter.baseline_centred_in(footer, FOOTER_TEXT_POINTS);
+    let baseline = painter.baseline_centred_in(footer, widget_text_points());
 
     painter.push_text(
         caption.to_owned(),
         RegionPoint { x: footer.x + FOOTER_PADDING_POINTS, y: baseline },
-        FOOTER_TEXT_POINTS,
+        widget_text_points(),
         footer_text(),
     );
 }

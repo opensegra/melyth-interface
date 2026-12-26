@@ -1,3 +1,4 @@
+use crate::glyph_atlas::text_style_look::widget_text_points;
 use crate::image_editor_drawing::image_editor_colours::{
     BOX_OUTLINE, BRUSH_RING, READOUT_BACK, READOUT_SWATCH_OUTLINE, WHITE, canvas_text, faded, metadata_back_colour,
     metadata_text_colour,
@@ -15,7 +16,6 @@ use crate::region::metadata_boxes_drawing::MetadataPainter;
 
 const RING_SEGMENTS: usize = 48;
 const READOUT_EDGE_POINTS: f32 = 6.0;
-const READOUT_TEXT_POINTS: f32 = 11.0;
 const READOUT_BASELINE_SHARE: f32 = 0.3;
 const SWATCH_ADVANCE_UNITS: f32 = 0.25;
 const SWATCH_WIDTH_UNITS: f32 = 1.5;
@@ -66,7 +66,7 @@ pub fn paint_tinted_picture(painter: &mut ImageEditorPainter<'_>, rect: PointRec
 }
 
 fn readout_text_points() -> f32 {
-    READOUT_TEXT_POINTS * reference_scale_roots().ui_scale_factor
+    widget_text_points() * reference_scale_roots().ui_scale_factor
 }
 
 pub fn paint_readout(painter: &mut ImageEditorPainter<'_>, canvas: PointRect, sample: &ShownSampledPixel) {

@@ -6,7 +6,7 @@ use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_foundation::interface_draw_list::widget_colours::{InterfaceTheme, WidgetColours};
 use melyth_interface_draw::draw_list::{
-    DrawItem, DrawList, IconMark, LineSegment, MenuChevron, RoundBox, RoundedCorners, TextRun,
+    DrawItem, DrawList, IconMark, LineSegment, MenuChevron, RoundBox, RoundedCorners, TextRun, TextStyle,
 };
 use melyth_interface_draw::layout_tree::{ChoiceOption, PropertyControl};
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
@@ -456,6 +456,7 @@ fn push_control(list: &mut DrawList, painted: &PaintedControl<'_>, theme: &Inter
             size_points: theme.text_size_points,
             colour: if dimmed { theme.text_dimmed } else { look.text },
             clip: Some(clip),
+            style: TextStyle::Widget,
         }));
     }
 
@@ -556,6 +557,7 @@ fn push_choice(laid: &mut LaidOutHeader, painted: &PaintedChoice<'_>, theme: &In
                     size_points: theme.text_size_points,
                     colour: look.text,
                     clip: Some(rect),
+                    style: TextStyle::Widget,
                 }));
             }
         }

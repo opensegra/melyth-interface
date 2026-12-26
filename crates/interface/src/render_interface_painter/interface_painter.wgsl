@@ -32,7 +32,7 @@ struct PaintVarying {
     @location(7) @interpolate(flat) emboss: vec4<f32>,
     @location(8) @interpolate(flat) clip_pixels: vec4<f32>,
     @location(9) @interpolate(flat) shape_parameters: vec4<f32>,
-    @location(10) @interpolate(flat) icon_pixel: vec2<f32>,
+    @location(10) @interpolate(flat) atlas_steps: vec4<f32>,
 }
 
 const SHAPE_ROUND_BOX: u32 = 0u;
@@ -108,14 +108,6 @@ fn picture_rect_point(picture_rect: vec4<f32>, pixel_point: vec2<f32>) -> vec2<f
     return (pixel_point - picture_rect.xy) / size;
 }
 
-fn atlas_corner(instance: PaintInstance, corner: vec2<f32>) -> vec2<f32> {
-    if shape_code(instance.shape_parameters) != SHAPE_GLYPH {
-        return corner;
-    }
-
-    return turned_corner(corner, u32(instance.shape_parameters.y + 0.5));
-}
-
 @vertex
 fn interface_vs(@builtin(vertex_index) vertex_index: u32, instance: PaintInstance) -> PaintVarying {
     let corner = vec2<f32>(f32(vertex_index & 1u), f32(vertex_index >> 1u));
@@ -128,7 +120,18 @@ fn interface_vs(@builtin(vertex_index) vertex_index: u32, instance: PaintInstanc
     var painted: PaintVarying;
     painted.clip_position = vec4<f32>(device_point, 0.0, 1.0);
     painted.pixel_point = pixel_point;
-    painted.atlas_point = mix(instance.atlas_uv.xy, instance.atlas_uv.zw, atlas_corner(instance, corner));
+    painted.atlas_point = mix(instance.atlas_uv.xy, instance.atlas_uv.zw, corner);
+    if shape_code(instance.shape_parameters) == SHAPE_GLYPH {
+        let size_pixels = max(instance.shape_pixels.zw - instance.shape_pixels.xy, vec2<f32>(1.0));
+        let turns = u32(instance.shape_parameters.y + 0.5);
+        let atlas_size = instance.atlas_uv.zw - instance.atlas_uv.xy;
+        let origin = turned_corner(vec2<f32>(0.0), turns);
+        let across = turned_corner(vec2<f32>(1.0 / size_pixels.x, 0.0), turns) - origin;
+        let down = turned_corner(vec2<f32>(0.0, 1.0 / size_pixels.y), turns) - origin;
+        let reached = turned_corner((pixel_point - instance.shape_pixels.xy) / size_pixels, turns);
+        painted.atlas_point = instance.atlas_uv.xy + atlas_size * reached;
+        painted.atlas_steps = vec4<f32>(atlas_size * across, atlas_size * down);
+    }
     if shape_code(instance.shape_parameters) == SHAPE_MENU_CHEVRON {
         painted.atlas_point = select(
             mix(instance.atlas_uv.xy, instance.atlas_uv.zw, corner.x),
@@ -142,7 +145,8 @@ fn interface_vs(@builtin(vertex_index) vertex_index: u32, instance: PaintInstanc
     }
     if shape_code(instance.shape_parameters) == SHAPE_ICON {
         let size_pixels = max(instance.shape_pixels.zw - instance.shape_pixels.xy, vec2<f32>(1.0));
-        painted.icon_pixel = (instance.atlas_uv.zw - instance.atlas_uv.xy) / size_pixels;
+        let pixel = (instance.atlas_uv.zw - instance.atlas_uv.xy) / size_pixels;
+        painted.atlas_steps = vec4<f32>(pixel.x, 0.0, 0.0, pixel.y);
     }
     painted.shape_pixels = instance.shape_pixels;
     painted.corner_radii_pixels = instance.corner_radii_pixels;
@@ -249,6 +253,63 @@ fn picture_colour(painted: PaintVarying, origin: vec2<f32>) -> vec4<f32> {
     return shown + under * (1.0 - shown.a);
 }
 
+fn glyph_coverage_at(painted: PaintVarying, offset_pixels: vec2<f32>) -> f32 {
+    let steps = painted.atlas_steps;
+    let atlas_point = painted.atlas_point + steps.xy * offset_pixels.x + steps.zw * offset_pixels.y;
+    let slot = painted.corner_radii_pixels;
+    if any(atlas_point < slot.xy) || any(atlas_point > slot.zw) {
+        return 0.0;
+    }
+
+    return textureSampleLevel(glyph_atlas, atlas_sampler, atlas_point, 0.0).r;
+}
+
+fn small_blur_weight(column: i32, row: i32) -> f32 {
+    return f32((2 - abs(column)) * (2 - abs(row))) / 16.0;
+}
+
+fn large_blur_weight(column: i32, row: i32) -> f32 {
+    let near = min(abs(column), abs(row));
+    let far = max(abs(column), abs(row));
+    if far == 0 {
+        return 8.0 / 80.0;
+    }
+    if far == 1 {
+        return select(5.0, 6.0, near == 0) / 80.0;
+    }
+
+    return select(2.0, 1.0, near == 2) / 80.0;
+}
+
+fn shadow_coverage(painted: PaintVarying) -> f32 {
+    let kind = u32(painted.shape_parameters.z + 0.5);
+    let is_outline = kind >= 6u;
+    let is_large = kind == 5u;
+    let radius = select(1, 2, is_large);
+    var blurred = 0.0;
+    var widest = 0.0;
+    for (var row = -radius; row <= radius; row++) {
+        for (var column = -radius; column <= radius; column++) {
+            let neighbour = vec2<f32>(f32(column), f32(row)) - painted.emboss.xy;
+            let coverage = glyph_coverage_at(painted, neighbour);
+            let weight = select(small_blur_weight(column, row), large_blur_weight(column, row), is_large);
+            blurred += coverage * weight;
+            widest = max(widest, coverage);
+        }
+    }
+
+    return select(blurred, widest, is_outline);
+}
+
+fn glyph_colour(painted: PaintVarying) -> vec4<f32> {
+    let front = premultiplied(painted.fill_top) * glyph_coverage_at(painted, vec2<f32>(0.0));
+    if painted.shape_parameters.z < 0.5 {
+        return front;
+    }
+
+    return front + premultiplied(painted.outline) * (shadow_coverage(painted) * (1.0 - front.a));
+}
+
 fn desaturated(colour: vec3<f32>, amount: f32) -> vec3<f32> {
     return mix(colour, vec3<f32>(dot(colour, vec3<f32>(0.2126, 0.7152, 0.0722))), amount);
 }
@@ -281,7 +342,7 @@ fn icon_colour(painted: PaintVarying) -> vec4<f32> {
         return front;
     }
 
-    let border = icon_coverage_around(painted.atlas_point, painted.icon_pixel) * outline_strength;
+    let border = icon_coverage_around(painted.atlas_point, vec2<f32>(painted.atlas_steps.x, painted.atlas_steps.w)) * outline_strength;
 
     return front + vec4<f32>(0.0, 0.0, 0.0, border * (1.0 - front.a));
 }
@@ -330,8 +391,7 @@ fn interface_fs(painted: PaintVarying) -> @location(0) vec4<f32> {
         return picture_colour(painted, painted.fill_bottom.xy);
     }
     if shape == SHAPE_GLYPH {
-        let glyph_coverage = textureSampleLevel(glyph_atlas, atlas_sampler, painted.atlas_point, 0.0).r;
-        return premultiplied(painted.fill_top) * glyph_coverage;
+        return glyph_colour(painted);
     }
 
     return icon_colour(painted);

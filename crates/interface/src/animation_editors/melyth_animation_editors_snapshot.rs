@@ -443,6 +443,7 @@ pub fn header_of(
         normalize: settings.normalize,
         auto_normalize: settings.auto_normalize,
         shows_overlays: settings.shows_overlays,
+        shows_scene_strip_range: settings.shows_scene_strip_range,
         snaps,
         proportional,
         has_ghosts: engine.animation_area().store.ghosts.contains_key(area),
@@ -473,6 +474,7 @@ pub fn animation_editors_snapshot(
     let header = header_of(engine, kind, area, &settings);
     let sidebar = sidebar_of(engine, kind, settings.mode, &rows);
     let display = display_of(engine, area);
+    let scene_strip_range = engine.scene_strip_frame_range().filter(|_| kind == AnimationEditorKind::DopeSheet);
     let shown = shown_rows_of(&rows);
     let channels = channel_lines_of(engine, &rows, &shown, kind);
     let curves = if kind.uses_values() { curve_lines_of(engine, &filter, &rows, request) } else { Vec::new() };
@@ -495,6 +497,7 @@ pub fn animation_editors_snapshot(
         cursor_value: area_state.defaults.real(&cursor_value_key(area), 0.0) as f32,
         cache_display,
         cache_strips,
+        scene_strip_range,
         playback: playback_state_of(engine),
         ..AnimationEditorsSnapshot::default()
     };

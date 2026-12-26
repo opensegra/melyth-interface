@@ -1,3 +1,4 @@
+use crate::animation_editors::editor_colours::outside_scene_strip_colour;
 use crate::region::frame_clock::FrameClock;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface_draw::draw_list::{RoundBox, RoundedCorners};
@@ -63,6 +64,7 @@ pub fn lay_out_frame_area(
     painter.push_flat_box(area, frame_area_back());
     painter.push_clip(area);
     paint_range_shading(painter, geometry, snapshot, view);
+    paint_scene_strip_range(painter, geometry, snapshot, view);
     paint_grid(painter, geometry, view, &steps);
     paint_ruler(painter, geometry, &snapshot.clock, view, &steps);
     paint_cache_strips(painter, geometry, snapshot, view);
@@ -96,6 +98,26 @@ fn paint_range_shading(
         painter.push_vertical_line(area.x + start_x + 0.5, top, area.max_y(), 1.0, RANGE_EDGE);
         painter.push_vertical_line(area.x + end_x + 0.5, top, area.max_y(), 1.0, RANGE_EDGE);
     }
+}
+
+fn paint_scene_strip_range(
+    painter: &mut TimelinePainter<'_>,
+    geometry: &TimelineGeometry,
+    snapshot: &TimelineSnapshot,
+    view: &FrameView,
+) {
+    let shown = snapshot.shows_overlays && snapshot.shows_scene_strip_range;
+    let Some([first, last]) = snapshot.scene_strip_range.filter(|_| shown) else { return };
+
+    let area = geometry.frame_area;
+    let top = geometry.scrub_strip.max_y();
+    let height = (area.max_y() - top).max(0.0);
+    let start_x = view.x_of_frame(first).clamp(0.0, area.width);
+    let end_x = view.x_of_frame(last).clamp(0.0, area.width);
+    let shade = outside_scene_strip_colour();
+
+    painter.push_flat_box(PointRect::new(area.x, top, start_x, height), shade);
+    painter.push_flat_box(PointRect::new(area.x + end_x, top, area.width - end_x, height), shade);
 }
 
 fn paint_grid_lines(

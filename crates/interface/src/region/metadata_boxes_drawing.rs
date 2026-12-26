@@ -3,7 +3,7 @@ use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_draw_list::widget_colours::InterfaceTheme;
 use melyth_foundation::interface_theme::interface_scale::reference_scale_roots;
 use melyth_interface_draw::draw_list::{
-    DrawItem, DrawList, RoundBox, RoundedCorners, StyledTextRun, TextFace, TextRun,
+    DrawItem, DrawList, RoundBox, RoundedCorners, StyledTextRun, TextFace, TextRun, TextStyle,
 };
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
@@ -95,6 +95,7 @@ impl MetadataPainter<'_> {
             size_points: pitch.size_points,
             colour: self.text,
             clip: None,
+            style: TextStyle::Plain,
         };
 
         self.draw.push(DrawItem::StyledText(StyledTextRun {

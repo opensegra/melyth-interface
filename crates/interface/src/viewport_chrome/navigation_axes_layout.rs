@@ -1,7 +1,7 @@
 use crate::hit_path::hit_list::WidgetKind;
-use melyth_interface_draw::draw_list::{DrawItem, LineSegment, RoundBox, RoundedCorners, TextRun};
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_interface_draw::draw_list::{DrawItem, LineSegment, RoundBox, RoundedCorners, TextRun, TextStyle};
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::viewport_chrome::chrome_canvas::{ButtonSpec, ChromeCanvas};
 use crate::viewport_chrome::chrome_colours::TRANSPARENT;
@@ -70,6 +70,7 @@ fn push_centred_label(canvas: &mut ChromeCanvas<'_>, text: &str, centre: RegionP
         size_points: canvas.theme.text_size_points,
         colour,
         clip: None,
+        style: TextStyle::Plain,
     }));
 }
 

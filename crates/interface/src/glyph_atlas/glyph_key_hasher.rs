@@ -26,6 +26,10 @@ impl Hasher for GlyphKeyHasher {
         }
     }
 
+    fn write_u16(&mut self, word: u16) {
+        self.mix_word(u64::from(word));
+    }
+
     fn write_u32(&mut self, word: u32) {
         self.mix_word(u64::from(word));
     }

@@ -13,8 +13,8 @@ use crate::animation_editors::animation_editor_icons::{
 use crate::animation_editors::animation_editor_kind::AnimationEditorKind;
 use crate::animation_editors::animation_editor_paths::{
     AREA_AUTO_NORMALIZE, AREA_MODE, AREA_NORMALIZE, AREA_ONLY_ERRORS, AREA_ONLY_SELECTED, AREA_ONLY_SLOT_OF_ACTIVE,
-    AREA_PIVOT, AREA_SHOW_HIDDEN, AREA_SHOW_MISSING_NLA, AREA_SHOWS_OVERLAYS, ASSIGNED_ACTION, PROPORTIONAL_ACTION,
-    PROPORTIONAL_CURVES, SNAP_DRIVER_KEYS, SNAP_KEYS,
+    AREA_PIVOT, AREA_SHOW_HIDDEN, AREA_SHOW_MISSING_NLA, AREA_SHOWS_OVERLAYS, AREA_SHOWS_SCENE_STRIP_RANGE,
+    ASSIGNED_ACTION, PROPORTIONAL_ACTION, PROPORTIONAL_CURVES, SNAP_DRIVER_KEYS, SNAP_KEYS,
 };
 use crate::animation_editors::animation_popover_kind::AnimationPopover;
 use crate::animation_editors::animation_snapshot::{AnimationEditorsSnapshot, HeaderFacts};
@@ -292,6 +292,7 @@ fn shown_values(header: &HeaderFacts) -> ShownValues {
         (PROPORTIONAL_ACTION, header.proportional),
         (PROPORTIONAL_CURVES, header.proportional),
         (AREA_SHOWS_OVERLAYS, header.shows_overlays),
+        (AREA_SHOWS_SCENE_STRIP_RANGE, header.shows_scene_strip_range),
         (AREA_NORMALIZE, header.normalize),
         (AREA_AUTO_NORMALIZE, header.auto_normalize),
     ];

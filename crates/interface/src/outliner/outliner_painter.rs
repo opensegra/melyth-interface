@@ -1,4 +1,5 @@
 use crate::glyph_atlas::text_measure::TextMeasure;
+use crate::glyph_atlas::text_style_look::widget_text_points;
 use crate::hit_path::hit_list::{HitAction, HitList, HitTarget, TextEditing, WidgetKind, WidgetStates};
 use crate::interface_widgets::text_editing::selected_char_range;
 use crate::layout::layout_leaf::LeafNeighbours;
@@ -11,7 +12,9 @@ use crate::tree::placed_tree::PlacedWidget;
 use crate::tree::section_cuts::{DrawnSection, SectionCuts};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_draw_list::widget_colours::InterfaceTheme;
-use melyth_interface_draw::draw_list::{DrawItem, DrawList, IconMark, LineSegment, RoundBox, RoundedCorners, TextRun};
+use melyth_interface_draw::draw_list::{
+    DrawItem, DrawList, IconMark, LineSegment, RoundBox, RoundedCorners, TextRun, TextStyle,
+};
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::outliner::outliner_colours::{
@@ -21,9 +24,7 @@ use crate::outliner::outliner_geometry::{
     ROW_HEIGHT_POINTS, TEXT_BASELINE_FROM_BOTTOM_POINTS, TEXT_GAP_POINTS, UNIT_POINTS,
 };
 
-pub const OUTLINER_TEXT_POINTS: f32 = 11.0;
 const COUNT_TEXT_FACTOR: f32 = 0.8;
-pub const COUNT_TEXT_POINTS: f32 = COUNT_TEXT_FACTOR * OUTLINER_TEXT_POINTS;
 const FIELD_RADIUS_POINTS: f32 = 4.0;
 
 pub struct OutlinerPainter<'atlas> {
@@ -144,7 +145,7 @@ impl OutlinerPainter<'_> {
     }
 
     pub fn measure(&mut self, text: &str) -> f32 {
-        self.atlas.measure_width_points(text, OUTLINER_TEXT_POINTS)
+        self.atlas.measure_width_points(text, widget_text_points())
     }
 
     pub fn push_text_in_row(&mut self, left: f32, row_top: f32, room: f32, text: &str, colour: Rgba) {
@@ -168,29 +169,31 @@ impl OutlinerPainter<'_> {
             return 0.0;
         }
 
-        let shown = self.atlas.fitted_text(text, OUTLINER_TEXT_POINTS, room);
-        let width = if measures { self.atlas.measure_width_points(&shown, OUTLINER_TEXT_POINTS) } else { 0.0 };
+        let shown = self.atlas.fitted_text(text, widget_text_points(), room);
+        let width = if measures { self.atlas.measure_width_points(&shown, widget_text_points()) } else { 0.0 };
 
         self.draw.push(DrawItem::Text(TextRun {
             baseline_origin: RegionPoint { x: left, y: row_top + ROW_HEIGHT_POINTS - TEXT_BASELINE_FROM_BOTTOM_POINTS },
             text: shown,
-            size_points: OUTLINER_TEXT_POINTS,
+            size_points: widget_text_points(),
             colour,
             clip: None,
+            style: TextStyle::Widget,
         }));
 
         width
     }
 
     pub fn push_count_overlay(&mut self, icon_rect: PointRect, count_text: &str, colour: Rgba) {
-        let text_points = self.atlas.measure_width_points(count_text, COUNT_TEXT_POINTS);
+        let text_points = self.atlas.measure_width_points(count_text, COUNT_TEXT_FACTOR * widget_text_points());
 
         self.draw.push(DrawItem::Text(TextRun {
             baseline_origin: RegionPoint { x: icon_rect.x + UNIT_POINTS - text_points, y: icon_rect.max_y() },
             text: count_text.to_owned(),
-            size_points: COUNT_TEXT_POINTS,
+            size_points: COUNT_TEXT_FACTOR * widget_text_points(),
             colour,
             clip: None,
+            style: TextStyle::Widget,
         }));
     }
 

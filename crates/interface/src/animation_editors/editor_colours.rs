@@ -78,6 +78,22 @@ pub fn outside_preview_colour() -> Rgba {
 
     HELD.drawn()
 }
+fn darker_and_clearer(colour: Rgba) -> Rgba {
+    const DARKER: f32 = 25.0 / 255.0;
+    const CLEARER: f32 = 30.0 / 255.0;
+
+    Rgba::new(
+        (colour.red - DARKER).max(0.0),
+        (colour.green - DARKER).max(0.0),
+        (colour.blue - DARKER).max(0.0),
+        (colour.alpha - CLEARER).max(0.0),
+    )
+}
+pub fn outside_scene_strip_colour() -> Rgba {
+    static HELD: NamedThemeColour = NamedThemeColour::new("common.anim.scene_strip_range", rgba_of_hex(0x0000_0080));
+
+    darker_and_clearer(HELD.drawn())
+}
 pub fn playhead_colour() -> Rgba {
     static HELD: NamedThemeColour = NamedThemeColour::new("common.anim.playhead", rgba_of_hex(0x4772_b3ff));
 

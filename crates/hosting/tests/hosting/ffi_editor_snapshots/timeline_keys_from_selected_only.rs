@@ -51,7 +51,7 @@ fn only_show_selected_is_on_at_first_and_lists_the_selected_cube_s_keys() {
     let snapshot = melyth.engine.published_snapshot();
 
     assert!(shows_keys_from_selected_only(&*snapshot), "the reference's scene shows only the selected objects' keys");
-    assert!(timeline_snapshot(&*snapshot, None).shows_keys_from_selected_only);
+    assert!(timeline_snapshot(&*snapshot, "timeline", None).shows_keys_from_selected_only);
     assert!(!marked_keys_of(&*snapshot, false).is_empty(), "the keyed cube is selected, so its keys are drawn");
 }
 

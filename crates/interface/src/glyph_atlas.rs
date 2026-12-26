@@ -12,12 +12,12 @@ pub mod line_metrics;
 mod printable_characters;
 mod stand_in_glyph;
 pub mod text_measure;
+pub mod text_style_look;
 
 use std::collections::HashMap;
 
-use melyth_interface_draw::draw_list::{TextFace, TextRun};
+use melyth_interface_draw::draw_list::{TextFace, TextRun, TextStyle};
 use melyth_interface_draw::point_rect::PointRect;
-use melyth_foundation::interface_theme::interface_scale::REFERENCE_DEFAULT_TEXT_POINTS;
 
 use crate::glyph_atlas::atlas_shelf_packer::AtlasShelfPacker;
 use crate::glyph_atlas::cached_glyph::GlyphKey;
@@ -28,6 +28,7 @@ use crate::glyph_atlas::glyph_size::GlyphSize;
 use crate::glyph_atlas::interface_font::EMOJI_FONT_BYTES;
 use crate::glyph_atlas::printable_characters::drawn_character;
 use crate::glyph_atlas::text_measure::TextMeasure;
+use crate::glyph_atlas::text_style_look::widget_text_points;
 
 const RASTERISE_ATTEMPTS: usize = 2;
 const POSITION_NUDGE: f32 = 0.1;
@@ -74,6 +75,7 @@ impl GlyphAtlas {
                 monospace_face: None,
                 emoji_face,
                 pixels_per_point,
+                worn_style: TextStyle::Widget,
                 glyphs: HashMap::default(),
                 kerning: HashMap::default(),
             },
@@ -82,7 +84,7 @@ impl GlyphAtlas {
             atlas_clear_count: 0,
         };
 
-        atlas.measure.prepare_printable_metrics(TextFace::Interface, REFERENCE_DEFAULT_TEXT_POINTS);
+        atlas.measure.prepare_printable_metrics(TextFace::Interface, widget_text_points());
 
         Ok(atlas)
     }
@@ -106,7 +108,7 @@ impl GlyphAtlas {
         self.measure.glyphs.clear();
         self.measure.kerning.clear();
         self.clear_atlas();
-        self.measure.prepare_printable_metrics(TextFace::Interface, REFERENCE_DEFAULT_TEXT_POINTS);
+        self.measure.prepare_printable_metrics(TextFace::Interface, widget_text_points());
     }
 
     pub fn glyph_quads(&mut self, run: &TextRun) -> Vec<GlyphQuad> {
@@ -114,7 +116,7 @@ impl GlyphAtlas {
     }
 
     pub fn glyph_quads_in(&mut self, face: TextFace, run: &TextRun) -> Vec<GlyphQuad> {
-        let Some(size) = self.glyph_size(run.size_points) else { return Vec::new() };
+        let Some(size) = self.styled_glyph_size(run.style, run.size_points) else { return Vec::new() };
 
         self.ensure_text_rasterised(face, &run.text, size);
 

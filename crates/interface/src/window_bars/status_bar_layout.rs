@@ -1,3 +1,4 @@
+use crate::glyph_atlas::text_style_look::widget_text_points;
 use crate::hit_path::pressed_operation::PressedOperation;
 use crate::layout::header_strip::HeaderStrip;
 use crate::layout::layout_colours::editor_border;
@@ -22,7 +23,6 @@ pub const STATUS_BAR_HEIGHT_POINTS: f32 = 22.0;
 
 const WIDGET_UNIT_POINTS: f32 = 20.0;
 const SIDE_MARGIN_POINTS: f32 = 4.0;
-const TEXT_POINTS: f32 = 11.0;
 const ICON_SIDE_POINTS: f32 = 16.0;
 const KEY_GAP_POINTS: f32 = 3.0;
 const LABEL_GAP_POINTS: f32 = 5.0;
@@ -141,13 +141,13 @@ pub fn lay_out_status_bar(
 
 fn info_group_width_points(painter: &mut BarPainter<'_>, snapshot: &StatusBarSnapshot) -> f32 {
     let Some(updates) = snapshot.extensions_updates else {
-        return painter.measure(&snapshot.info_text(), TEXT_POINTS).ceil();
+        return painter.measure(&snapshot.info_text(), widget_text_points()).ceil();
     };
 
     let before = snapshot.info_text_before_updates();
     let version = snapshot.version.clone().unwrap_or_default();
-    let separator = painter.measure(INFO_SEPARATOR, TEXT_POINTS).ceil();
-    let mut width = painter.measure(&before, TEXT_POINTS).ceil();
+    let separator = painter.measure(INFO_SEPARATOR, widget_text_points()).ceil();
+    let mut width = painter.measure(&before, widget_text_points()).ceil();
 
     if width > 0.0 {
         width += separator;
@@ -156,11 +156,11 @@ fn info_group_width_points(painter: &mut BarPainter<'_>, snapshot: &StatusBarSna
     width += ICON_SIDE_POINTS;
 
     if let Some(count) = updates.count_text() {
-        width += LABEL_GAP_POINTS + painter.measure(&count, TEXT_POINTS).ceil();
+        width += LABEL_GAP_POINTS + painter.measure(&count, widget_text_points()).ceil();
     }
 
     if !version.is_empty() {
-        width += separator + painter.measure(&version, TEXT_POINTS).ceil();
+        width += separator + painter.measure(&version, widget_text_points()).ceil();
     }
 
     width
@@ -225,7 +225,7 @@ fn place_extensions_updates(
 }
 
 fn warning_width_points(painter: &mut BarPainter<'_>, warning: &str) -> f32 {
-    ICON_SIDE_POINTS + LABEL_GAP_POINTS + painter.measure(warning, TEXT_POINTS).ceil()
+    ICON_SIDE_POINTS + LABEL_GAP_POINTS + painter.measure(warning, widget_text_points()).ceil()
 }
 
 fn place_job_rows(painter: &mut BarPainter<'_>, rows: &[PlacedJobRow], states: BarPointerStates, group: PointRect) {
@@ -281,7 +281,7 @@ fn separator_points(painter: &BarPainter<'_>, factor: f32) -> f32 {
 
 fn label_width_points(painter: &mut BarPainter<'_>, text: &str) -> f32 {
     let pixels_per_point = painter.atlas.pixels_per_point();
-    let text_pixels = (painter.measure(text, TEXT_POINTS) * pixels_per_point).trunc();
+    let text_pixels = (painter.measure(text, widget_text_points()) * pixels_per_point).trunc();
     let pad_pixels = (WIDGET_UNIT_POINTS * pixels_per_point * LABEL_PAD_UNITS).ceil();
 
     (text_pixels + pad_pixels) / pixels_per_point
@@ -306,7 +306,7 @@ fn place_hint(painter: &mut BarPainter<'_>, hint: &StatusHint, left: f32, area: 
             }
             HintInput::Key(key) => {
                 let rect = PointRect::new(x, area.y, (area.max_x() - x).max(0.0), area.height);
-                x += painter.push_text(key, rect, TextAlignment::Left, TEXT_POINTS, status_text_bright())
+                x += painter.push_text(key, rect, TextAlignment::Left, widget_text_points(), status_text_bright())
                     + KEY_GAP_POINTS;
             }
         }
@@ -320,5 +320,5 @@ fn place_hint(painter: &mut BarPainter<'_>, hint: &StatusHint, left: f32, area: 
 fn place_left_text(painter: &mut BarPainter<'_>, text: &str, x: f32, area: PointRect) -> f32 {
     let rect = PointRect::new(x, area.y, (area.max_x() - x).max(0.0), area.height);
 
-    painter.push_text(text, rect, TextAlignment::Left, TEXT_POINTS, status_text())
+    painter.push_text(text, rect, TextAlignment::Left, widget_text_points(), status_text())
 }

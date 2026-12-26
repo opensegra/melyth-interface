@@ -5,7 +5,7 @@ node	body	2			column	0
 node	body	3			column	1
 node	body	4			property	property.grid	Theme.view_3d.grid	Grid	color		
 node	body	4			property	property.grid_major	Theme.view_3d.grid_major	Major Grid Lines	color		
-node	body	4			property	property.clipping_border_3d	Theme.view_3d.clipping_border_3d	Clipping Border	color		#3248
+node	body	4			property	property.clipping_border_3d	Theme.view_3d.clipping_border_3d	Clipping Border	color		
 node	body	4			property	property.wire	Theme.view_3d.wire	Wire	color		
 node	body	4			property	property.wire_edit	Theme.view_3d.wire_edit	Wire Edit	color		
 node	body	4			property	property.gp_wire_edit	Theme.view_3d.gp_wire_edit	Grease Pencil Wire Edit	color		
@@ -84,8 +84,9 @@ node	body	0			row	0
 node	body	1			column	0
 node	body	2			column	0
 node	body	3			column	1
+node	body	4			property	property.background_type	Theme.view_3d.space.gradients.background_type	Background Type	choice	Single Color	
 node	body	4			property	property.high_gradient	Theme.view_3d.space.gradients.high_gradient	Gradient High/Off	color		
-node	body	4			property	property.gradient	Theme.view_3d.space.gradients.gradient	Gradient Low	color		#3248
+node	body	4			property	property.gradient	Theme.view_3d.space.gradients.gradient	Gradient Low	color		
 panel	preferences.themes	USERPREF_PT_theme_dopesheet_editor	Dope Sheet/Timeline		1	0		
 node	body	0			row	0
 node	body	1			column	0
@@ -168,8 +169,8 @@ node	body	4			property	property.vertex	Theme.image_editor.vertex	Vertex	color
 node	body	4			property	property.vertex_select	Theme.image_editor.vertex_select	Vertex Select	color		
 node	body	4			property	property.face	Theme.image_editor.face	Face	color		
 node	body	4			property	property.face_select	Theme.image_editor.face_select	Face Selection	color		
-node	body	4			property	property.face_mode_select	Theme.image_editor.face_mode_select	Face Mode Selection	color		#3248
-node	body	4			property	property.editmesh_active	Theme.image_editor.editmesh_active	Active Vertex/Edge/Face	color		#3248
+node	body	4			property	property.face_mode_select	Theme.image_editor.face_mode_select	Face Mode Selection	color		
+node	body	4			property	property.editmesh_active	Theme.image_editor.editmesh_active	Active Vertex/Edge/Face	color		
 node	body	4			property	property.wire_edit	Theme.image_editor.wire_edit	Wire Edit	color		
 node	body	4			property	property.edge_select	Theme.image_editor.edge_select	Edge Select	color		
 node	body	4			property	property.scope_back	Theme.image_editor.scope_back	Scope Region Background	color		
@@ -183,9 +184,9 @@ node	body	4			property	property.uv_shadow	Theme.image_editor.uv_shadow	Texture P
 node	body	4			property	property.metadatabg	Theme.image_editor.metadatabg	Metadata Background	color		
 node	body	4			property	property.metadatatext	Theme.image_editor.metadatatext	Metadata Text	color		
 node	body	3			column	1
-node	body	4			property	property.vertex_size	Theme.image_editor.vertex_size	Vertex Size	number		#3248
-node	body	4			property	property.facedot_size	Theme.image_editor.facedot_size	Face Dot Size	number		#3248
-node	body	4			property	property.edge_width	Theme.image_editor.edge_width	Edge Width	number		#3248
+node	body	4			property	property.vertex_size	Theme.image_editor.vertex_size	Vertex Size	number		
+node	body	4			property	property.facedot_size	Theme.image_editor.facedot_size	Face Dot Size	number		
+node	body	4			property	property.edge_width	Theme.image_editor.edge_width	Edge Width	number		
 panel	preferences.themes	USERPREF_PT_theme_image_editor_space	Theme Space	USERPREF_PT_theme_image_editor	1	0		
 node	body	0			row	0
 node	body	1			column	0

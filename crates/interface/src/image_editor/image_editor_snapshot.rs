@@ -131,6 +131,7 @@ pub struct UvMeshShown {
     pub uvs: Vec<[f32; 2]>,
     pub corner_flags: Vec<u8>,
     pub face_selected: Vec<bool>,
+    pub active_face: Option<usize>,
     pub modified_edges: Vec<[f32; 4]>,
     pub stretch_colours: Vec<[f32; 3]>,
 }

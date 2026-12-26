@@ -7,7 +7,7 @@ use crate::tree::section_cuts::{DrawnSection, SectionCuts};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_draw_list::widget_colours::InterfaceTheme;
 use melyth_interface_draw::draw_list::{
-    DrawItem, DrawList, IconMark, LineSegment, RoundBox, RoundedCorners, StyledTextRun, TextFace, TextRun,
+    DrawItem, DrawList, IconMark, LineSegment, RoundBox, RoundedCorners, StyledTextRun, TextFace, TextRun, TextStyle,
 };
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
@@ -142,7 +142,14 @@ impl<'pass> EditorPainter<'pass> {
             return;
         }
 
-        self.draw.push(DrawItem::Text(TextRun { baseline_origin: origin, text, size_points, colour, clip: None }));
+        self.draw.push(DrawItem::Text(TextRun {
+            baseline_origin: origin,
+            text,
+            size_points,
+            colour,
+            clip: None,
+            style: TextStyle::Plain,
+        }));
     }
 
     pub fn push_mono_text(&mut self, text: String, origin: RegionPoint, size_points: f32, colour: Rgba) {
@@ -150,7 +157,7 @@ impl<'pass> EditorPainter<'pass> {
             return;
         }
 
-        let run = TextRun { baseline_origin: origin, text, size_points, colour, clip: None };
+        let run = TextRun { baseline_origin: origin, text, size_points, colour, clip: None, style: TextStyle::Plain };
 
         self.draw.push(DrawItem::StyledText(StyledTextRun { run, face: TextFace::Monospace, quarter_turns: 0 }));
     }

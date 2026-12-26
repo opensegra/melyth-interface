@@ -1,4 +1,5 @@
 use crate::glyph_atlas::text_measure::TextMeasure;
+use crate::glyph_atlas::text_style_look::widget_text_points;
 use crate::hit_path::hit_list::HitList;
 use crate::hit_path::region_event::{KeyModifiers, LogicalPointerButton, RegionCommand, RegionEvent, RegionReply};
 use crate::layout::default_theme::default_theme;
@@ -35,7 +36,6 @@ const INFO_ICON: &str = "INFO";
 const INFO_LINE_HEIGHT_UNSCALED_POINTS: f32 = 17.0;
 const INFO_ROW_PADDING_SHARE: f32 = 0.4;
 const INFO_TEXT_SHARE: f32 = 0.8;
-const INFO_EMPTY_TEXT_POINTS: f32 = 11.0;
 const INFO_MARGIN_POINTS: f32 = 9.0;
 const INFO_TEXT_LEFT_POINTS: f32 = INFO_MARGIN_POINTS + 20.0;
 const ICON_POINTS: f32 = 16.0;
@@ -259,11 +259,11 @@ impl InfoRegion {
 
         if self.snapshot.reports.is_empty() {
             let message = self.snapshot.empty_message.clone();
-            let width = painter.measure(&message, INFO_EMPTY_TEXT_POINTS);
-            let baseline = painter.baseline_centred_in(body, INFO_EMPTY_TEXT_POINTS);
+            let width = painter.measure(&message, widget_text_points());
+            let baseline = painter.baseline_centred_in(body, widget_text_points());
             let x = (body.x + 0.5 * (body.width - width)).max(body.x + INFO_MARGIN_POINTS).round();
 
-            painter.push_text(message, RegionPoint { x, y: baseline }, INFO_EMPTY_TEXT_POINTS, info_empty_text());
+            painter.push_text(message, RegionPoint { x, y: baseline }, widget_text_points(), info_empty_text());
         }
 
         let mut drawn_scroller = None;

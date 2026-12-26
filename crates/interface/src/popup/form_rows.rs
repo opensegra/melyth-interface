@@ -1,10 +1,10 @@
 use crate::glyph_atlas::text_measure::TextMeasure;
+use crate::glyph_atlas::text_style_look::widget_text_points;
 use melyth_interface_draw::point_rect::PointRect;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
 use crate::popup::popup_block_metrics::{PopupBlockMetrics, popup_block_metrics};
-use crate::popup::popup_painter::TEXT_POINTS;
 
 const DEFAULT_PRECISION: u8 = 2;
 
@@ -187,7 +187,7 @@ fn wrapped(atlas: &mut TextMeasure, text: &str, room_points: f32) -> Vec<String>
         for word in paragraph.split_whitespace() {
             let candidate = if current.is_empty() { word.to_owned() } else { format!("{current} {word}") };
 
-            if !current.is_empty() && atlas.measure_width_points(&candidate, TEXT_POINTS) > room_points {
+            if !current.is_empty() && atlas.measure_width_points(&candidate, widget_text_points()) > room_points {
                 lines.push(std::mem::replace(&mut current, word.to_owned()));
             } else {
                 current = candidate;

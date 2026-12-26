@@ -1,6 +1,6 @@
 use crate::layout::default_theme::default_theme;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
-use melyth_foundation::interface_theme::drawn_values::DrawnColour;
+use melyth_foundation::interface_theme::drawn_values::{DrawnColour, DrawnNumber};
 use melyth_foundation::interface_theme::space_colours::{SpaceKind, space_colours};
 use melyth_foundation::interface_theme::space_theme_colour::SpaceThemeColour;
 
@@ -98,6 +98,23 @@ pub fn uv_face_selected_colour() -> Rgba {
 
     HELD.drawn()
 }
+pub fn uv_face_active_colour() -> Rgba {
+    static HELD: SpaceThemeColour =
+        SpaceThemeColour::new(SpaceKind::Image, "editmesh_active", rgba_of_hex(0xffff_ff33));
+
+    HELD.drawn()
+}
+pub fn uv_face_dot_selected_colour() -> Rgba {
+    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Image, "face_select", rgba_of_hex(0xff85_003d));
+
+    faded_to_solid(HELD.drawn())
+}
+const fn faded_to_solid(colour: Rgba) -> Rgba {
+    Rgba::new(colour.red, colour.green, colour.blue, 1.0)
+}
+pub static UV_VERTEX_SIZE: DrawnNumber = DrawnNumber::new("image_editor.vertex_size", 3.0);
+pub static UV_FACE_DOT_SIZE: DrawnNumber = DrawnNumber::new("image_editor.facedot_size", 3.0);
+pub static UV_EDGE_WIDTH: DrawnNumber = DrawnNumber::new("image_editor.edge_width", 1.0);
 pub const UV_PIN: Rgba = rgba_of_hex(0xff00_00ff);
 pub const UV_CURSOR_DIAMOND_DASH: Rgba = rgba_of_hex(0xff00_00ff);
 pub const UV_CURSOR_DIAMOND_GAP: Rgba = rgba_of_hex(0xffff_ffff);

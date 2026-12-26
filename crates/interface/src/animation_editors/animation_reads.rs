@@ -11,7 +11,7 @@ impl AnimationEditorsRegion {
             RegionType::Footer => joined_reads(&[&FRAME_READS, &MODE_READS, &[TOOL_SETTINGS, ACTIVE_OBJECT]]),
             _ => reads_of_fields(
                 &[&ANIMATION_FIELDS[..], &SELECTION_FIELDS[..]].concat(),
-                &joined_reads(&[&FRAME_READS, &[ACTIVE_OBJECT, SCENE_SELECTION, PREFERENCES]]),
+                &joined_reads(&[&FRAME_READS, &[ACTIVE_OBJECT, SCENE_SELECTION, PREFERENCES, ACTIVE_WORKSPACE]]),
             ),
         }
     }

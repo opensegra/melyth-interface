@@ -12,6 +12,7 @@ pub const AREA_ONLY_SLOT_OF_ACTIVE: &str = "animation_area.only_slot_of_active";
 pub const AREA_NORMALIZE: &str = "animation_area.normalize";
 pub const AREA_AUTO_NORMALIZE: &str = "animation_area.auto_normalize";
 pub const AREA_SHOWS_OVERLAYS: &str = "animation_area.shows_overlays";
+pub const AREA_SHOWS_SCENE_STRIP_RANGE: &str = "animation_area.shows_scene_strip_range";
 pub const AREA_PIVOT: &str = "animation_area.pivot";
 
 pub const ASSIGNED_ACTION: &str = "animation_editor.action";

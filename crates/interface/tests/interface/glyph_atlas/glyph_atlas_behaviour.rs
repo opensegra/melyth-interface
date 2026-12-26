@@ -1,12 +1,12 @@
 use std::time::{Duration, Instant};
 
-use melyth_interface_draw::draw_list::TextRun;
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface::glyph_atlas::GlyphAtlas;
 use melyth_interface::glyph_atlas::glyph_atlas_error::GlyphAtlasError;
 use melyth_interface::glyph_atlas::interface_font::INTERFACE_FONT_BYTES;
 use melyth_interface::glyph_raster::reference_gamma::gamma_corrected_coverage;
+use melyth_interface_draw::draw_list::{TextRun, TextStyle};
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 const LABEL_SIZE_POINTS: f32 = 13.0;
 
@@ -38,6 +38,7 @@ fn label_run(text: &str, clip: Option<PointRect>) -> TextRun {
         size_points: LABEL_SIZE_POINTS,
         colour: Rgba::grey(1.0),
         clip,
+        style: TextStyle::Plain,
     }
 }
 
@@ -206,6 +207,7 @@ fn a_drawn_glyph_carries_freetypes_gamma_corrected_coverage_at_the_reference_pos
         size_points: 11.0,
         colour: Rgba::grey(1.0),
         clip: None,
+        style: TextStyle::Plain,
     };
     let reference = reference_bitmap_line(22, 'a').ok_or("the reference data has no 22 px a")?;
     let (left, top, width, rows) = (reference[0], reference[1], reference[2] as usize, reference[3] as usize);

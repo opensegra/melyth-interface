@@ -1,4 +1,5 @@
 use crate::glyph_atlas::text_measure::TextMeasure;
+use crate::glyph_atlas::text_style_look::widget_text_points;
 use crate::hit_path::hit_list::WidgetKind;
 use crate::hit_path::region_event::{LogicalPointerButton, RegionEvent};
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
@@ -8,7 +9,7 @@ use crate::popup::pie_menu_spec::{PieAccelerator, PieEntry, PieMenuSpec};
 use crate::popup::popup_colours::{DISABLED_ALPHA, menu_text_dimmed, with_alpha};
 use crate::popup::popup_event::PopupEvent;
 use crate::popup::popup_geometry::{outset, union_of};
-use crate::popup::popup_painter::{CHECKED_ICON, LaidOutPopup, PopupPainter, TEXT_POINTS, UNIT_POINTS};
+use crate::popup::popup_painter::{CHECKED_ICON, LaidOutPopup, PopupPainter, UNIT_POINTS};
 use crate::popup::popup_reply::{PickedValue, RegionPopupReply};
 use melyth_action_values::screen_rect::{ScreenPoint, ScreenRect, ScreenSize};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
@@ -48,12 +49,12 @@ fn slot_icon(entry: &PieEntry) -> Option<&str> {
 
 fn item_width_points(atlas: &mut TextMeasure, entry: &PieEntry) -> f32 {
     let check = if slot_icon(entry).is_some() { CHECK_SIDE_POINTS + ITEM_GAP_POINTS } else { 0.0 };
-    let title = atlas.measure_width_points(&entry.title, TEXT_POINTS);
+    let title = atlas.measure_width_points(&entry.title, widget_text_points());
     let arrives = entry
         .arrives
         .as_deref()
-        .map_or(0.0, |arrives| ITEM_GAP_POINTS + atlas.measure_width_points(arrives, TEXT_POINTS));
-    let digit = atlas.measure_width_points(&entry.direction.digit().to_string(), TEXT_POINTS);
+        .map_or(0.0, |arrives| ITEM_GAP_POINTS + atlas.measure_width_points(arrives, widget_text_points()));
+    let digit = atlas.measure_width_points(&entry.direction.digit().to_string(), widget_text_points());
 
     (2.0 * ITEM_PADDING_POINTS + check + title + arrives + ITEM_GAP_POINTS + digit).ceil()
 }
@@ -92,7 +93,7 @@ impl PieMenuRegion {
     pub fn new(spec: PieMenuSpec, pointer: RegionPoint, confine: PointRect, atlas: &mut TextMeasure) -> Self {
         let ring = ring_radius_points(&spec) + RING_WIDTH_POINTS;
         let ring_rect = PointRect::new(-ring, -ring, 2.0 * ring, 2.0 * ring);
-        let title_width = atlas.measure_width_points(&spec.title, TEXT_POINTS).ceil();
+        let title_width = atlas.measure_width_points(&spec.title, widget_text_points()).ceil();
         let title_size = ScreenSize::new(f64::from(title_width), f64::from(UNIT_POINTS));
         let radius = f64::from(spec.radius_points);
         let item_sizes: Vec<ScreenSize> = spec
@@ -434,9 +435,9 @@ fn underline_accelerator(
         return;
     }
 
-    let start = title_left + painter.measure(&before, TEXT_POINTS);
-    let width = painter.measure(&marked, TEXT_POINTS);
-    let underline_y = painter.baseline_in(rect, TEXT_POINTS) + UNDERLINE_DROP_POINTS;
+    let start = title_left + painter.measure(&before, widget_text_points());
+    let width = painter.measure(&marked, widget_text_points());
+    let underline_y = painter.baseline_in(rect, widget_text_points()) + UNDERLINE_DROP_POINTS;
 
     painter.line(
         RegionPoint { x: start, y: underline_y },
