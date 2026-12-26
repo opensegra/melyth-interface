@@ -14085,3 +14085,25 @@ and its type, settings and hair rows now have an address.
 **Proved by** `a_browsed_name_is_written_to_the_pointers_own_path`, `unlinking_clears_the_pointer_and_a_font_slot_returns_to_its_built_in_font`,
 `new_gives_each_side_of_light_linking_its_collection`, `each_background_image_has_its_own_box`, `a_remove_button_names_its_element`,
 `a_backgrounds_name_row_follows_its_source`, `a_picker_opens_a_file_into_its_pointer`: written, not yet run.
+
+## D-23311 · A constraint card reads, repeats and answers for its own constraint
+
+**Where:** `crates/interface/src/panels/constraint_card_rows.rs`, `crates/interface/src/panels/rooted_rows.rs`, `crates/interface/src/region/constraint_cards.rs`
+
+2026-12-26: a constraint card addressed its fields to its own constraint, but not the conditions that show, gray or hide its rows. Rows that
+belong to one setting were therefore shown for every setting. Conditions now get the same address as the fields. A row that depends on the
+type of a target reads the type of that constraint's target, not of the active object.
+
+The buttons on a card did not say which constraint they belong to, and the engine refused them. Each button now carries the place of its card
+in the stack, whether the stack is a bone's, and, in an Armature constraint, the number of the target. Animate Path starts at frame 1 and
+lasts 100 frames, the operation's own defaults.
+
+An Armature constraint shows a box for each target bone. "No target bones added" is shown only when there are none.
+
+The same change brings six callers in line with the engine's actions: box selection of pinned UV points is one action, and all chosen movies
+or sounds are added by one action with one undo step.
+
+**Proved by** `a_cards_conditions_read_the_cards_own_constraint`, `a_targets_type_is_read_from_the_target`,
+`an_armature_constraint_has_a_box_for_each_target_bone`, `a_cards_button_names_its_constraint_and_its_target`,
+`every_card_operator_names_its_constraint`, `a_targets_button_removes_that_target`, `several_movies_are_added_by_one_action`: written, not
+yet run.

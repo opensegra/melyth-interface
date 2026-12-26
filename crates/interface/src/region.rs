@@ -8,6 +8,7 @@ pub mod clip_editor_rows;
 pub mod clip_marker_rows;
 pub mod collection_exporter_rows;
 pub mod color_ramp_content;
+pub mod constraint_cards;
 pub mod custom_property_owners;
 pub mod custom_property_panel;
 pub mod custom_property_reading;

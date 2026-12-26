@@ -21,7 +21,8 @@ use crate::panels::panel_tables::panels_of_tab;
 use crate::panels::physics_panels::physics_panels;
 use crate::panels::properties_content::{PropertiesContent, StackKind};
 use crate::panels::repeated_rows::{number_rows, parted_element_rows};
-use crate::panels::stack_panels::{rooted_path, stack_panels};
+use crate::panels::rooted_rows::{root_conditions, rooted_path};
+use crate::panels::stack_panels::stack_panels;
 use crate::panels::stroke_layer_rows::{MASK_LAYERS_LIST, layer_tree_node, mask_list_node};
 use crate::panels::template_widgets::{TemplateSite, template_widget_nodes};
 use crate::panels::transform_lock_rows::with_lock_columns;
@@ -235,30 +236,6 @@ fn rooted_read_path(
     let shared_root = panel_root.filter(|_| row_owners.contains(owner));
 
     rooted_row_path(content, family, shared_root, path)
-}
-
-fn root_conditions(rows: &mut [PanelRow], root_of_read: &dyn Fn(&str) -> Option<String>) {
-    for row in rows {
-        match row {
-            PanelRow::Shown { condition, children }
-            | PanelRow::ActiveWhen { condition, children }
-            | PanelRow::EnabledWhen { condition, children } => {
-                *condition = condition.rooted(root_of_read);
-                root_conditions(children, root_of_read);
-            }
-            PanelRow::Row { children, .. }
-            | PanelRow::Column { children, .. }
-            | PanelRow::Split { children, .. }
-            | PanelRow::Boxed { children }
-            | PanelRow::Tooltip { children, .. }
-            | PanelRow::Inactive { children }
-            | PanelRow::Pulldown { children }
-            | PanelRow::Bar { children }
-            | PanelRow::Presented { children, .. }
-            | PanelRow::Indented { children, .. } => root_conditions(children, root_of_read),
-            _ => {}
-        }
-    }
 }
 
 fn visible_rows(nodes: &[PanelRow], content: &PropertiesContent) -> Vec<PanelRow> {

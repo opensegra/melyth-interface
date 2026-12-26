@@ -683,6 +683,7 @@ impl ImageEditorRegion {
                     radius: Some(radius),
                     extend: None,
                     deselect: Some(modifiers.shift),
+                    delimit: Vec::new(),
                 };
 
                 return Some(vec![engine(&ImageEditorCommand::Apply(Box::new(Action::Uv(picked))))]);

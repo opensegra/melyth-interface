@@ -472,7 +472,7 @@ fn canvas_drag_box_selects_between_the_corners() -> TestOutcome {
         return Err(format!("expected one box, got {commands:?}").into());
     };
 
-    let Action::Uv(UvAction::SelectBox { low, high, mode }) = selected else {
+    let Action::Uv(UvAction::SelectBox { low, high, mode, .. }) = selected else {
         return Err(format!("expected a box select, got {selected:?}").into());
     };
 
