@@ -14307,3 +14307,19 @@ In the Image Editor the active tool begins its own gesture first, and a slide th
 Selecting a shape with the circle is one undo step.
 
 Before a mask operator runs, the engine is told the frame size, pixel aspect and zoom of the hovered editor, only when they differ from what it holds. The Image Editor's mask positions now include the image's pixel aspect.
+
+## D-23324 · Animation editors answer every recorded mouse row of channels, markers and curves
+
+**Where:** `crates/interface/src/animation_editors/channel_presses.rs`, `crates/interface/src/animation_editors/selection_gestures.rs`, `crates/interface/src/animation_editors/canvas_gestures.rs`, `crates/interface/src/animation_editors/animation_command_press.rs`
+
+2026-12-26: The engine takes range and box selection of channels, box and side selection of markers, and whole-curve clicks. The Dope Sheet, Graph, Drivers and NLA editors never sent them, and the channel click left out the range field that the engine's action requires.
+
+A click that shares its button with a drag is decided at the release, as the keymap records it: Shift and Control clicks in the channel list, Control clicks on the canvas, and Control with the right button. A press without modifiers still selects at once.
+A Control drag that begins on a key, a point or a strip starts no box, because the recorded box rows pass over an element.
+Renaming a channel moved from a Control click to the double click. A channel without a name to edit selects its keys instead, and a disabled curve offers its data path.
+
+- Channel list: Shift click selects the range, Control toggles, Control with Shift takes the children of a group, and a drag boxes the rows it crosses. In the NLA Editor, Shift toggles a track.
+- Marker band: a drag over empty space boxes markers, Control click takes one side of the current frame, and a double click opens Rename Marker.
+- Graph and Drivers: Control click selects one side of the frame, Control with Alt selects the whole curve, and Control with the right button inserts a key on a click and lassos on a drag.
+- Lasso adds to the selection, or takes from it with Shift, and Command works as Control does.
+- B boxes from the next drag in the canvas, the marker band or the channel list. Shift with B zooms again; the canvas press had been taking its drag.

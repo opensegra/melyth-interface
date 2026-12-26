@@ -5,6 +5,13 @@ use crate::animation_editors::animation_command::{AnimationEditorCommand, DragTa
 pub const CIRCLE_RADIUS_POINTS: f32 = 25.0;
 const DRAG_THRESHOLD_POINTS: f32 = 3.0;
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum BoxArea {
+    Canvas,
+    Markers,
+    Channels,
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub enum CanvasGesture {
     Scrub {
@@ -14,7 +21,12 @@ pub enum CanvasGesture {
     Pan {
         last: RegionPoint,
     },
+    Click {
+        start: RegionPoint,
+        click: AnimationEditorCommand,
+    },
     Box {
+        area: BoxArea,
         start: RegionPoint,
         current: RegionPoint,
         extend: bool,
@@ -34,6 +46,7 @@ pub enum CanvasGesture {
     Lasso {
         points: Vec<RegionPoint>,
         deselect: bool,
+        click: Option<AnimationEditorCommand>,
     },
     ZoomBox {
         start: RegionPoint,
@@ -49,7 +62,13 @@ impl CanvasGesture {
         }
     }
 
-    pub fn box_rect(&self) -> Option<PointRect> {
+    pub fn box_rect_in(&self, channels: bool) -> Option<PointRect> {
+        let in_channels = matches!(self, Self::Box { area: BoxArea::Channels, .. });
+
+        if in_channels == channels { self.box_rect() } else { None }
+    }
+
+    fn box_rect(&self) -> Option<PointRect> {
         let (Self::Box { start, current, .. } | Self::ZoomBox { start, current }) = self else { return None };
         if (current.x - start.x).abs() < DRAG_THRESHOLD_POINTS && (current.y - start.y).abs() < DRAG_THRESHOLD_POINTS {
             return None;

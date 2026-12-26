@@ -1,6 +1,7 @@
 use melyth_interface_draw::point_rect::RegionPoint;
 
 use crate::animation_editors::animation_command::{KeyPick, StripPick};
+use crate::animation_editors::animation_editor_kind::AnimationEditorKind;
 use crate::animation_editors::animation_snapshot::{AnimationEditorsSnapshot, ChannelLineKind, CurvePart};
 use crate::animation_editors::canvas_axes::CanvasAxes;
 use crate::animation_editors::editor_geometry::{CURVE_PICK_RADIUS_POINTS, EditorGeometry, key_icon_side_points};
@@ -108,6 +109,14 @@ impl CanvasPicker<'_> {
         let strip = line.strips.iter().position(|strip| frame >= strip.start && frame <= strip.end)?;
 
         Some(StripHit { row, strip, selected: line.strips[strip].selected })
+    }
+
+    pub fn element_at(&self, editor: AnimationEditorKind, point: RegionPoint) -> bool {
+        match editor {
+            AnimationEditorKind::DopeSheet => self.key_at(point).is_some(),
+            AnimationEditorKind::Graph | AnimationEditorKind::Drivers => self.curve_point_at(point).is_some(),
+            AnimationEditorKind::NonlinearAnimation => self.strip_at(point).is_some(),
+        }
     }
 
     pub fn rows_between(&self, top_y: f32, bottom_y: f32) -> Option<(usize, usize)> {

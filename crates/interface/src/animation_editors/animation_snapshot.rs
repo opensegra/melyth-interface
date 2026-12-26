@@ -208,6 +208,7 @@ pub struct ChannelLine {
     pub strips: Vec<StripBox>,
     pub slider: Option<ChannelSlider>,
     pub can_push_down: bool,
+    pub editable_name: Option<String>,
 }
 
 impl ChannelLine {
@@ -233,6 +234,8 @@ impl ChannelLine {
             strips: Vec::new(),
             slider: None,
             can_push_down: false,
+            editable_name: (!matches!(kind, ChannelLineKind::Summary | ChannelLineKind::Curve))
+                .then(|| name.to_owned()),
         }
     }
 

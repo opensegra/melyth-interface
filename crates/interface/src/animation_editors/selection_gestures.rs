@@ -1,17 +1,18 @@
 use crate::hit_path::hit_list::HitList;
-use crate::hit_path::region_event::{KeyModifiers, LogicalPointerButton, RegionEvent, RegionReply};
+use crate::hit_path::pressed_operation::PressedOperation;
+use crate::hit_path::region_event::{KeyModifiers, LogicalPointerButton, RegionCommand, RegionEvent, RegionReply};
 use melyth_interface_draw::point_rect::RegionPoint;
 
 use crate::animation_editors::animation_command::{AnimationEditorCommand, DragTarget};
 use crate::animation_editors::animation_editors_region::AnimationEditorsRegion;
-use crate::animation_editors::animation_snapshot::ChannelLineKind;
-use crate::animation_editors::canvas_gesture::{CIRCLE_RADIUS_POINTS, CanvasGesture, CircleSelect};
+use crate::animation_editors::canvas_gesture::{BoxArea, CIRCLE_RADIUS_POINTS, CanvasGesture, CircleSelect};
 use crate::animation_editors::canvas_gestures::commands_of;
 use crate::animation_editors::canvas_picking::CanvasPicker;
 use crate::animation_editors::channel_list_layout::{rename_target_of, row_rect};
 use crate::animation_editors::editor_geometry::EditorGeometry;
 
 const MARKER_PICK_POINTS: f32 = 6.0;
+const RENAME_MARKER_PANEL: &str = "TOPBAR_PT_name_marker";
 
 fn inside_polygon(polygon: &[RegionPoint], point: RegionPoint) -> bool {
     let mut inside = false;
@@ -111,15 +112,26 @@ impl AnimationEditorsRegion {
             CanvasPicker { snapshot: &self.snapshot, geometry, axes: &axes, scroll_points: self.channel_scroll_points };
         let keys = picker.keys_where(self.editor.uses_values(), |at| inside_polygon(points, at));
 
-        commands_of(vec![AnimationEditorCommand::PickKeys { keys, extend: deselect, deselect }])
+        commands_of(vec![AnimationEditorCommand::PickKeys { keys, extend: true, deselect }])
     }
 
-    pub fn press_marker(&mut self, point: RegionPoint, geometry: &EditorGeometry) -> RegionReply {
+    pub fn press_marker(&mut self, point: RegionPoint, geometry: &EditorGeometry, clicks: u8) -> RegionReply {
+        if clicks >= 2 && self.modifiers == KeyModifiers::default() {
+            let operation = PressedOperation::Popover { panel: RENAME_MARKER_PANEL.to_owned() };
+
+            return RegionReply {
+                redraw: true,
+                commands: vec![RegionCommand::RunOperator { operation }],
+                ..RegionReply::default()
+            };
+        }
+
         let axes = self.axes(geometry);
         let threshold_frames = MARKER_PICK_POINTS / axes.points_per_frame();
         let frame = axes.frame_at_x(point.x);
         let extend = self.modifiers.shift;
-        let camera = self.modifiers.control && !self.snapshot.pose_markers;
+        let held_control = self.modifiers.control || self.modifiers.command;
+        let camera = held_control && !self.snapshot.pose_markers;
         let nearest = self
             .snapshot
             .markers
@@ -127,7 +139,9 @@ impl AnimationEditorsRegion {
             .min_by(|first, second| (first.frame as f32 - frame).abs().total_cmp(&(second.frame as f32 - frame).abs()))
             .filter(|marker| (marker.frame as f32 - frame).abs() <= threshold_frames);
         let Some(marker) = nearest else {
-            return commands_of(vec![AnimationEditorCommand::SelectMarker { frame: None, extend, camera: false }]);
+            self.gesture = Some(self.empty_marker_gesture(point, frame < self.snapshot.current_frame));
+
+            return RegionReply::default();
         };
 
         let select = AnimationEditorCommand::SelectMarker { frame: Some(marker.frame), extend, camera };
@@ -149,10 +163,57 @@ impl AnimationEditorsRegion {
         commands_of(immediate)
     }
 
+    fn empty_marker_gesture(&self, point: RegionPoint, before: bool) -> CanvasGesture {
+        let extend = self.modifiers.shift;
+        let held_control = self.modifiers.control || self.modifiers.command;
+
+        if held_control && extend {
+            return CanvasGesture::Click {
+                start: point,
+                click: AnimationEditorCommand::SelectSideMarkers { before, extend },
+            };
+        }
+
+        let click = if held_control {
+            AnimationEditorCommand::SelectSideMarkers { before, extend }
+        } else {
+            AnimationEditorCommand::SelectMarker { frame: None, extend: false, camera: false }
+        };
+
+        CanvasGesture::Box {
+            area: BoxArea::Markers,
+            start: point,
+            current: point,
+            extend,
+            deselect: held_control,
+            click: Some(click),
+        }
+    }
+
+    pub fn marker_box_command(
+        &self,
+        geometry: &EditorGeometry,
+        corners: [RegionPoint; 2],
+        extend: bool,
+        deselect: bool,
+    ) -> Option<AnimationEditorCommand> {
+        let axes = self.axes(geometry);
+        let passed = corners.map(|corner| axes.frame_at_x(corner.x));
+        let frames = [passed[0].min(passed[1]).ceil() as i32, passed[0].max(passed[1]).floor() as i32];
+
+        if frames[0] <= frames[1] {
+            return Some(AnimationEditorCommand::BoxSelectMarkers { frames, extend, deselect });
+        }
+
+        let replaces = !extend && !deselect;
+
+        replaces.then_some(AnimationEditorCommand::SelectMarker { frame: None, extend: false, camera: false })
+    }
+
     pub fn start_rename(&mut self, point: RegionPoint, geometry: &EditorGeometry) -> RegionReply {
         let Some(index) = geometry.row_at(point.y, self.channel_scroll_points) else { return RegionReply::default() };
         let Some(line) = self.snapshot.channels.get(index) else { return RegionReply::default() };
-        if line.kind == ChannelLineKind::Summary {
+        if line.editable_name.is_none() {
             return RegionReply::default();
         }
 

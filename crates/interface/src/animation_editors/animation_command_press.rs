@@ -92,13 +92,20 @@ fn list_command_plan(
     use AnimationEditorCommand as Command;
 
     let plan = match command {
-        Command::ClickChannel { channel, extend, children_only } => {
-            let channel = channel_kind_of_key(engine, filter, channel)?;
+        Command::ClickChannel { channel, extend, extend_range, children_only } => {
+            let operation = ChannelOperation::Click {
+                channel: channel_kind_of_key(engine, filter, channel)?,
+                extend: *extend,
+                children_only: *children_only,
+                extend_range: *extend_range,
+            };
 
-            edit_channels_plan(
-                filter,
-                ChannelOperation::Click { channel, extend: *extend, children_only: *children_only },
-            )
+            edit_channels_plan(filter, operation)
+        }
+        Command::BoxSelectChannels { channels, extend, deselect } => {
+            let channels = channels.iter().filter_map(|key| channel_kind_of_key(engine, filter, key)).collect();
+
+            edit_channels_plan(filter, ChannelOperation::Box { channels, extend: *extend, deselect: *deselect })
         }
         Command::SelectChannelKeys { channel, extend } => {
             let channel = channel_kind_of_key(engine, filter, channel)?;
@@ -126,6 +133,14 @@ fn list_command_plan(
             area,
             MarkerOperation::Select { frame: *frame, extend: *extend, camera: *camera },
         ),
+        Command::SelectSideMarkers { before, extend } => {
+            select_markers_plan(engine, kind, area, MarkerOperation::SelectSide { left: *before, extend: *extend })
+        }
+        Command::BoxSelectMarkers { frames, extend, deselect } => {
+            let operation = MarkerOperation::SelectBox { frames: *frames, extend: *extend, deselect: *deselect };
+
+            select_markers_plan(engine, kind, area, operation)
+        }
         Command::UnassignStripSlot => change_active_strip_plan(engine, &StripEdit::UnassignSlot)?,
         Command::RemoveModifier { owner: ModifierOwner::Curve, index } => {
             change_active_curve_plan(engine, kind, area, &AnimationCurveEdit::RemoveModifier(*index))?
@@ -207,6 +222,13 @@ fn canvas_command_press(
             };
 
             select_keys_plan(&filter, selection)
+        }
+        Command::ClickWholeCurve { curve, extend } => {
+            let Some(AnimationChannelKind::Curve { curve }) = channel_kind_of_key(engine, &filter, &curve) else {
+                return AnimationPress::Plan(PressPlan::default());
+            };
+
+            select_keys_plan(&filter, KeySelection::WholeCurve { curve, extend })
         }
         Command::DeselectAllKeys => select_keys_plan(&filter, KeySelection::All { action: SelectAllAction::Deselect }),
         Command::BoxSelectKeys { first_channel, last_channel, frames, extend, deselect } => {
