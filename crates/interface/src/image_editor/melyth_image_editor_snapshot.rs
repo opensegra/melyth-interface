@@ -5,7 +5,7 @@ use crate::image_editor::image_editor_controls::ImageEditorPress;
 use crate::image_editor::image_editor_region::ImageEditorRegion;
 use crate::image_editor::image_editor_shown::{
     AnimatedImageShown, GeneratedKindShown, GeneratedShown, HistogramShown, ImageDetails, ImageSourceShown,
-    ImageViewsShown, MetadataShown, MultiViewShown, RenderSlotShown, RenderSlotsShown, ScopesShown, ShownSampledPixel,
+    ImageViewsShown, MultiViewShown, RenderSlotShown, RenderSlotsShown, ScopesShown, ShownSampledPixel,
     StereoFormatShown, TileShown, UvSculptShown, WaveformModeShown,
 };
 use crate::image_editor::image_editor_snapshot::{
@@ -329,7 +329,6 @@ pub fn image_details(
 
 pub fn render_slots_shown(engine: &dyn SnapshotReads) -> RenderSlotsShown {
     let view = engine.render_slots_view();
-    let metadata = view.metadata;
     let slots: Vec<RenderSlotShown> =
         view.slots.into_iter().map(|slot| RenderSlotShown { name: slot.name, is_rendered: slot.rendered }).collect();
     let last_rendered = slots.iter().any(|slot| slot.is_rendered).then_some(engine.last_rendered_slot());
@@ -344,14 +343,7 @@ pub fn render_slots_shown(engine: &dyn SnapshotReads) -> RenderSlotsShown {
         shown_view: view.shown_view,
         is_stereo: view.is_stereo,
         shows_stereo: view.shows_stereo,
-        metadata: MetadataShown {
-            top_left: metadata.top_left,
-            top_right: metadata.top_right,
-            top_lines: metadata.top_lines,
-            note: metadata.note,
-            bottom_lines: metadata.bottom_lines,
-            bottom_row: metadata.bottom_row,
-        },
+        metadata: view.metadata,
     }
 }
 

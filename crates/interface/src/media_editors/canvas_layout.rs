@@ -5,12 +5,26 @@ use crate::media_editors::clip_canvas_snapshot::{ClipCanvas, ClipEditorView};
 use crate::media_editors::clip_dopesheet_layout::lay_out_clip_dopesheet;
 use crate::media_editors::clip_graph_layout::lay_out_clip_graph;
 use crate::media_editors::clip_overlay_layout::lay_out_clip_overlays;
-use crate::media_editors::media_colours::{CLIP_FRAME_EDGE, PICTURE_TINT, clip_back, notice_text, notice_title};
+use crate::media_editors::media_colours::{
+    CLIP_FRAME_EDGE, PICTURE_TINT, clip_back, clip_metadata_back, notice_text, notice_title,
+};
 use crate::media_editors::media_editor_snapshot::ContentNotice;
 use crate::media_editors::media_painter::MediaPainter;
+use crate::region::metadata_boxes_drawing::MetadataPainter;
 use melyth_action_values::sequencer::strip::effect::TextAlignment;
 
 const NOTICE_LINE_GAP_POINTS: f32 = 6.0;
+
+fn paint_clip_metadata(painter: &mut MediaPainter<'_>, picture: PointRect, clip: &ClipCanvas) {
+    let mut metadata = MetadataPainter {
+        draw: &mut *painter.draw,
+        atlas: &mut *painter.atlas,
+        theme: painter.theme,
+        back: clip_metadata_back(),
+    };
+
+    metadata.paint(picture, &clip.metadata);
+}
 
 pub fn lay_out_clip_canvas(
     painter: &mut MediaPainter<'_>,
@@ -40,6 +54,8 @@ pub fn lay_out_clip_canvas(
     if let Some(drawn) = clip.picture {
         painter.push_item(DrawItem::Picture(PictureMark { rect: picture, picture: drawn, tint: PICTURE_TINT }));
     }
+
+    paint_clip_metadata(painter, picture, clip);
 
     painter.push_horizontal_line(picture.y - 0.5, picture.x - 1.0, picture.max_x() + 1.0, CLIP_FRAME_EDGE);
     painter.push_horizontal_line(picture.max_y() + 0.5, picture.x - 1.0, picture.max_x() + 1.0, CLIP_FRAME_EDGE);

@@ -201,6 +201,7 @@ pub fn frame_timing_of(engine: &dyn SnapshotReads, settings: &MediaAreaSettings<
     FrameTiming {
         clock: FrameClock::of_scene(engine, settings.shows(MediaAreaFlag::SequencerTimecode)),
         locks_time: settings.shows(MediaAreaFlag::LockedTime),
+        clamps_view: settings.shows(MediaAreaFlag::ClampedView),
         current_frame: timing.frame(),
         frame_start,
         frame_end,

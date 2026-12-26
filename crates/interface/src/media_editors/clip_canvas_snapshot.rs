@@ -1,5 +1,6 @@
 use crate::region::frame_clock::FrameClock;
 use melyth_engine_session::clip_lens_view::ClipLensView;
+use melyth_engine_session::render_slots_view::MetadataBoxes;
 use melyth_interface_draw::draw_list::PictureId;
 
 use crate::mask_overlay::mask_canvas_shown::MaskCanvasShown;
@@ -231,6 +232,7 @@ pub struct ClipCanvas {
     pub solve_error_pixels: Option<f32>,
     pub lens: ClipLensView,
     pub scene_clock: Option<ClipSceneClock>,
+    pub metadata: MetadataBoxes,
 }
 
 impl ClipCanvas {

@@ -6,11 +6,10 @@ use std::time::{Duration, Instant};
 use melyth_action_values::grease_pencil::image::data::GeneratedImageType;
 use melyth_actions::data::FileAction;
 use melyth_actions::mesh::MeshSelectAction;
+use melyth_actions::operator_ids::Action;
 use melyth_actions::production::production_action::ProductionAction;
 use melyth_actions_core::uv::uv_action::{UvAction, UvSelectAllAction, UvSelectOperation as UvSelectMode};
-use melyth_interface_draw::draw_list::{DrawItem, LineSegment, PictureId, TextFace};
-use melyth_interface_draw::layout_tree::ChoiceOption;
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
+use melyth_engine_session::render_slots_view::MetadataBoxes;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_theme::interface_scale::{REFERENCE_DEFAULT_TEXT_POINTS, reference_scale_roots};
 use melyth_foundation::mesh::ElementKind;
@@ -27,7 +26,7 @@ use melyth_interface::image_editor::image_editor_controls::{
 };
 use melyth_interface::image_editor::image_editor_geometry::{HEADER_HEIGHT_POINTS, SIDEBAR_WIDTH_POINTS};
 use melyth_interface::image_editor::image_editor_region::ImageEditorRegion;
-use melyth_interface::image_editor::image_editor_shown::{ImageDetails, MetadataShown};
+use melyth_interface::image_editor::image_editor_shown::ImageDetails;
 use melyth_interface::image_editor::image_editor_snapshot::{
     CORNER_VERTEX_SELECTED, ImageEditorSnapshot, ImageEntry, ShownPicture, UvMeshShown, UvSelectModeShown, UvToolsShown,
 };
@@ -41,7 +40,9 @@ use melyth_interface::image_editor_drawing::image_editor_colours::{
     UV_CURSOR_ARM_DASH, UV_CURSOR_ARM_GAP, UV_CURSOR_DIAMOND_DASH, UV_CURSOR_DIAMOND_GAP,
 };
 use melyth_interface::layout::region_view::RegionView;
-use melyth_actions::operator_ids::Action;
+use melyth_interface_draw::draw_list::{DrawItem, LineSegment, PictureId, TextFace};
+use melyth_interface_draw::layout_tree::ChoiceOption;
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 const SYSTEM_FONT_PATH: &str = "/System/Library/Fonts/SFNS.ttf";
 const REGION_VIEW: RegionView = RegionView { width_points: 1200.0, height_points: 700.0, scroll_y_points: 0.0 };
@@ -930,9 +931,9 @@ fn the_metadata_overlay_steps_its_lines_by_the_font_s_own_height() -> TestOutcom
     snapshot.images =
         vec![ImageEntry { id: 7, name: "Render Result".to_owned(), is_render_result: true, ..ImageEntry::default() }]
             .into();
-    snapshot.render_slots.metadata = MetadataShown {
+    snapshot.render_slots.metadata = MetadataBoxes {
         top_lines: vec!["Date: 2026-11-28".to_owned(), "RenderTime: 00:12.34".to_owned()],
-        ..MetadataShown::default()
+        ..MetadataBoxes::default()
     };
 
     let mut region = region_with(false, snapshot, &mut atlas);

@@ -128,7 +128,7 @@ impl MediaGeometry {
         ((from_bottom / CHANNEL_HEIGHT_POINTS).floor() as i64 + 1).clamp(1, i64::from(LARGEST_CHANNEL)) as u32
     }
 
-    pub fn furthest_channel_scroll(&self) -> f32 {
-        (LARGEST_CHANNEL as f32 * CHANNEL_HEIGHT_POINTS - self.rows.height).max(0.0)
+    pub fn furthest_channel_scroll(&self, channels: u32) -> f32 {
+        (channels as f32 * CHANNEL_HEIGHT_POINTS - self.rows.height).max(0.0)
     }
 }

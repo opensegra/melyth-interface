@@ -2,14 +2,15 @@ use crate::image_editor_drawing::image_editor_colours::{
     BOX_OUTLINE, BRUSH_RING, READOUT_BACK, READOUT_SWATCH_OUTLINE, WHITE, faded, metadata_back_colour,
 };
 use crate::image_editor_drawing::image_editor_painter::ImageEditorPainter;
+use melyth_engine_session::render_slots_view::MetadataBoxes;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_theme::interface_scale::reference_scale_roots;
 use melyth_interface_draw::draw_list::{DrawItem, PictureId, PictureMark};
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
-use crate::image_editor::image_editor_shown::{MetadataShown, ShownSampledPixel};
+use crate::image_editor::image_editor_shown::ShownSampledPixel;
 use crate::image_editor::image_view_transform::ImageViewTransform;
-use melyth_action_values::sequencer::strip::effect::TextAlignment;
+use crate::region::metadata_boxes_drawing::MetadataPainter;
 
 const RING_SEGMENTS: usize = 48;
 const READOUT_EDGE_POINTS: f32 = 6.0;
@@ -20,7 +21,6 @@ const SWATCH_WIDTH_UNITS: f32 = 1.5;
 const SWATCH_BOTTOM_SHARE: f32 = 0.15;
 const SWATCH_TOP_SHARE: f32 = 0.85;
 const PAST_SWATCH_UNITS: f32 = 1.75;
-const METADATA_MARGIN_SHARE: f32 = 0.125;
 const LASSO_DASH_POINTS: f32 = 4.0;
 const SAMPLE_LINE_WIDTH_POINTS: f32 = 1.0;
 
@@ -104,85 +104,15 @@ pub fn paint_readout(painter: &mut ImageEditorPainter<'_>, canvas: PointRect, sa
     );
 }
 
-struct MetadataPitch {
-    size_points: f32,
-    margin_points: f32,
-    descent_points: f32,
-    step_points: f32,
-}
+pub fn paint_metadata(painter: &mut ImageEditorPainter<'_>, image_rect: PointRect, boxes: &MetadataBoxes) {
+    let mut metadata = MetadataPainter {
+        draw: &mut *painter.draw,
+        atlas: &mut *painter.atlas,
+        theme: painter.theme,
+        back: metadata_back_colour(),
+    };
 
-fn metadata_pitch(painter: &ImageEditorPainter<'_>) -> MetadataPitch {
-    let size_points = painter.theme.text_size_points * reference_scale_roots().ui_scale_factor;
-    let height_points = painter.monospaced_line_height_points(size_points);
-    let margin_points = METADATA_MARGIN_SHARE * height_points;
-
-    MetadataPitch {
-        size_points,
-        margin_points,
-        descent_points: painter.monospaced_descent_points(size_points),
-        step_points: height_points + margin_points,
-    }
-}
-
-fn paint_metadata_block(
-    painter: &mut ImageEditorPainter<'_>,
-    lines: &[String],
-    rect: PointRect,
-    alignment: TextAlignment,
-) {
-    let text_colour = painter.theme.text;
-    let pitch = metadata_pitch(painter);
-
-    for (index, line) in lines.iter().enumerate() {
-        let x = match alignment {
-            TextAlignment::Right => {
-                rect.x + rect.width - pitch.margin_points - painter.measure_monospaced(line, pitch.size_points)
-            }
-            TextAlignment::Left | TextAlignment::Center => rect.x + pitch.margin_points,
-        };
-        let baseline_y = rect.y + pitch.margin_points + pitch.descent_points + (index + 1) as f32 * pitch.step_points;
-
-        painter.push_monospaced_text_at(line.clone(), RegionPoint { x, y: baseline_y }, pitch.size_points, text_colour);
-    }
-}
-
-pub fn paint_metadata(painter: &mut ImageEditorPainter<'_>, image_rect: PointRect, metadata: &MetadataShown) {
-    if metadata.is_empty() {
-        return;
-    }
-
-    let mut top: Vec<String> = Vec::new();
-
-    top.extend(metadata.top_left.iter().cloned());
-    top.extend(metadata.top_lines.iter().cloned());
-    top.extend(metadata.note.iter().cloned());
-
-    let mut bottom = metadata.bottom_lines.clone();
-
-    if !metadata.bottom_row.is_empty() {
-        bottom.push(metadata.bottom_row.join("  "));
-    }
-
-    let step = metadata_pitch(painter).step_points;
-    let box_height = |count: usize| count as f32 * step;
-
-    if !top.is_empty() || metadata.top_right.is_some() {
-        let height = box_height(top.len().max(1));
-        let rect = PointRect::new(image_rect.x, image_rect.y - height, image_rect.width, height);
-
-        painter.push_flat_box(rect, faded(metadata_back_colour(), 0.6));
-        paint_metadata_block(painter, &top, rect, TextAlignment::Left);
-
-        if let Some(top_right) = &metadata.top_right {
-            paint_metadata_block(painter, std::slice::from_ref(top_right), rect, TextAlignment::Right);
-        }
-    }
-    if !bottom.is_empty() {
-        let rect = PointRect::new(image_rect.x, image_rect.max_y(), image_rect.width, box_height(bottom.len()));
-
-        painter.push_flat_box(rect, faded(metadata_back_colour(), 0.6));
-        paint_metadata_block(painter, &bottom, rect, TextAlignment::Left);
-    }
+    metadata.paint(image_rect, boxes);
 }
 
 pub fn paint_sample_square(

@@ -35,6 +35,7 @@ pub mod menu_hover_switch;
 pub mod menu_row_arrivals;
 pub mod menu_search;
 pub mod menu_setting_rows;
+pub mod named_row_menus;
 pub mod node_add_menus;
 pub mod notice_region;
 pub mod operator_enum_menu;

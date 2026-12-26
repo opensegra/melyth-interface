@@ -1,3 +1,4 @@
+use melyth_engine_session::render_slots_view::MetadataBoxes;
 use melyth_interface_draw::layout_tree::CurvePoints;
 
 shown_choice!(ImageSourceShown default File {
@@ -171,27 +172,6 @@ impl ImageDetails {
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]
-pub struct MetadataShown {
-    pub top_left: Option<String>,
-    pub top_right: Option<String>,
-    pub top_lines: Vec<String>,
-    pub note: Option<String>,
-    pub bottom_lines: Vec<String>,
-    pub bottom_row: Vec<String>,
-}
-
-impl MetadataShown {
-    pub fn is_empty(&self) -> bool {
-        self.top_left.is_none()
-            && self.top_right.is_none()
-            && self.top_lines.is_empty()
-            && self.note.is_none()
-            && self.bottom_lines.is_empty()
-            && self.bottom_row.is_empty()
-    }
-}
-
-#[derive(Clone, Debug, Default, PartialEq)]
 pub struct RenderSlotShown {
     pub name: String,
     pub is_rendered: bool,
@@ -208,7 +188,7 @@ pub struct RenderSlotsShown {
     pub shown_view: String,
     pub is_stereo: bool,
     pub shows_stereo: bool,
-    pub metadata: MetadataShown,
+    pub metadata: MetadataBoxes,
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]

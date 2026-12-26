@@ -29,6 +29,7 @@ use crate::text_editors::text_editor_region::TextEditorRegion;
 use crate::text_editors::view_flag::ViewFlag;
 use crate::viewport_chrome::automasking_settings::AUTOMASKING_PATH;
 use crate::viewport_chrome::chrome_command::ChromeCommand;
+use crate::viewport_chrome::setting_path::SettingChange;
 use crate::viewport_chrome::viewport_chrome_region::ViewportChromeRegion;
 
 const PROPERTY_PREFIX: &str = "property.";
@@ -37,6 +38,7 @@ const PATTERN_MATCH_PREFIX: &str = "active.pattern_match.";
 const ACTIVE_TRACK: &str = "tracking.tracks.active";
 const SEQUENCER_VIEW: &str = "scene.sequence_editor.view";
 const STROKE_AUTOMASKING: &str = "scene.tool_settings.gpencil_sculpt";
+const SHOWN_VIEWER: &str = "view.overlays.viewer";
 const UNCONNECTED_ISSUE: &str = "#2300";
 
 const MOTION_MODELS: [(&str, &str); 6] = [
@@ -186,7 +188,13 @@ impl MenuSettingSite<'_> {
             ("show_locked_time", MediaEditorKind::Sequencer) => {
                 Some(self.media_flag_row(field, MediaAreaFlag::LockedTime))
             }
-            ("show_markers", _) => self.document_row(field, format!("{SEQUENCER_VIEW}.{field}")),
+            ("show_metadata", MediaEditorKind::Clip) => Some(self.media_flag_row(field, MediaAreaFlag::ClipMetadata)),
+            ("use_clamp_view", MediaEditorKind::Sequencer) => {
+                Some(self.media_flag_row(field, MediaAreaFlag::ClampedView))
+            }
+            ("show_markers", _) | ("use_marker_sync", MediaEditorKind::Sequencer) => {
+                self.document_row(field, format!("{SEQUENCER_VIEW}.{field}"))
+            }
             _ => self.clip_row(field),
         }
     }
@@ -255,8 +263,18 @@ impl MenuSettingSite<'_> {
         Some(ConnectedRow { enabled: state.enabled, ..row })
     }
 
+    fn viewer_row(&self) -> Option<ConnectedRow> {
+        let shown = self.area.typed_region::<ViewportChromeRegion>()?.snapshot();
+        let ShownValue::Flag(on) = *shown.panels.values.get(SHOWN_VIEWER)? else { return None };
+        let change = SettingChange::new(SHOWN_VIEWER, ShownValue::Flag(!on));
+        let operation = PressedOperation::Chrome(ChromeCommand::ChangeSetting { change });
+
+        Some(ConnectedRow { operation, checked: Some(on), enabled: true })
+    }
+
     fn viewport_row(&self, field: &str) -> Option<ConnectedRow> {
         let command = match field {
+            "show_viewer" => return self.viewer_row(),
             "show_gizmo" => ChromeCommand::ToggleGizmos,
             "show_overlays" => ChromeCommand::ToggleOverlays,
             _ => return None,
