@@ -5,6 +5,7 @@ use crate::viewport_chrome::chrome_mode::{ChromeMode, ChromeObjectKind};
 use crate::viewport_chrome::viewport_chrome_snapshot::ViewportChromeSnapshot;
 use crate::viewport_chrome::viewport_panels_snapshot::object_path;
 
+pub const VIEWPORT_DEBUG_READ: &str = "PreferencesExperimental.use_viewport_debug";
 pub const PAINT_MASK_VERTEX_FIELD: &str = "data.use_paint_mask_vertex";
 
 const SHADING_TYPE_PATH: &str = "view.shading.type";
@@ -14,11 +15,8 @@ const EDIT_MODE_PREFIX: &str = "EDIT_";
 
 const ACTIVE_OBJECT_READS: [&str; 3] = ["context.active_base", "context.active_object", "context.object"];
 const UNSHOWN_BONE_READS: [&str; 4] = ["context.active_pose_bone", "PoseBone.keys", "context.active_bone", "Bone.keys"];
-const ABSENT_EXPERIMENTS: [&str; 3] = [
-    "PreferencesExperimental.use_viewport_debug",
-    "PreferencesExperimental.use_cycles_debug",
-    "PreferencesExperimental.use_sculpt_texture_paint",
-];
+const ABSENT_EXPERIMENTS: [&str; 2] =
+    ["PreferencesExperimental.use_cycles_debug", "PreferencesExperimental.use_sculpt_texture_paint"];
 const ALWAYS_PRESENT: [&str; 6] = [
     "context.workspace",
     "context.asset_shelf",
@@ -113,6 +111,7 @@ pub fn viewport_poll_reads(
         ("SpaceView3D.region_quadviews", ShownValue::Flag(panels.guides.quad.is_some())),
         ("View3DShading.type", panels.value(SHADING_TYPE_PATH).clone()),
         ("render.engine", choice(render_engine.identifier())),
+        (VIEWPORT_DEBUG_READ, ShownValue::Flag(panels.flag(VIEWPORT_DEBUG_READ))),
     ];
 
     reads.extend(ACTIVE_OBJECT_READS.map(|read| (read, ShownValue::Flag(active.is_some()))));
@@ -145,6 +144,19 @@ mod tests {
 
         snapshot.active_tool = Some("Brush".to_owned());
         assert_eq!(shape_read(&snapshot), Some(ShownValue::Flag(false)));
+    }
+
+    #[test]
+    fn viewport_debug_reads_as_the_preference_the_view_supplies() {
+        let mut snapshot = ViewportChromeSnapshot::of_mode(ChromeMode::Object, None);
+        let debug_read = |snapshot: &ViewportChromeSnapshot| {
+            read(&viewport_poll_reads(snapshot, RenderEngine::RealTime), VIEWPORT_DEBUG_READ).cloned()
+        };
+
+        assert_eq!(debug_read(&snapshot), Some(ShownValue::Flag(false)));
+
+        snapshot.panels.values.insert(VIEWPORT_DEBUG_READ.to_owned(), ShownValue::Flag(true));
+        assert_eq!(debug_read(&snapshot), Some(ShownValue::Flag(true)));
     }
 
     #[test]

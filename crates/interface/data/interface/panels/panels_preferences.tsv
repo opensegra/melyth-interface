@@ -705,6 +705,7 @@ node	body	2			operator	wm.url_open.https://projects.blender.org/blender/blender/
 node	body	0			row	0
 node	body	1			row	0
 node	body	2			operator	wm.url_open.https://projects.blender.org/blender/blender/issues/83811	#83811	URL	#1267
+node	body	0			property	property.use_viewport_debug	PreferencesExperimental.use_viewport_debug	Viewport Debug	toggle	0	
 node	body	0			row	0
 node	body	1			row	0
 node	body	2			operator	wm.url_open.https://projects.blender.org//blender/blender/issues/119521	#119521	URL	#1267
