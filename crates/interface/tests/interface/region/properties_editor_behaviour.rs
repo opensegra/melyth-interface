@@ -2,14 +2,15 @@ use melyth_screen_values::screen_layout::editor_kind::PropertiesTab;
 use std::collections::HashMap;
 use std::time::Instant;
 
-use melyth_interface_draw::draw_list::DrawItem;
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_interface::glyph_atlas::GlyphAtlas;
 use melyth_interface::hit_path::region_event::{KeyModifiers, LogicalPointerButton, RegionEvent};
+use melyth_interface::panels::panel_tables::panels_of_tab;
 use melyth_interface::region::properties_editor::{PropertiesEditor, TabReport};
 use melyth_interface::region::properties_navigation::{
     ContextCrumb, NavigationTab, PropertiesNavigation, SWIFTUI_HOST_DRAWN_TABS,
 };
+use melyth_interface_draw::draw_list::DrawItem;
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 const SYSTEM_FONT_PATH: &str = "/System/Library/Fonts/SFNS.ttf";
 const REVISION: u64 = 7;
@@ -402,4 +403,17 @@ fn the_rail_is_drawn_inside_its_own_frame() -> TestOutcome {
     assert!(clips >= 2, "a scrolled rail is clipped, so no tab icon is drawn over the header or the panels");
 
     Ok(())
+}
+
+#[test]
+fn every_row_of_the_output_tab_is_live() {
+    let panels = panels_of_tab("output");
+
+    assert!(!panels.is_empty());
+
+    for panel in panels {
+        let rows = format!("{:?}{:?}", panel.header, panel.body);
+
+        assert!(!rows.contains("rrives in"), "{} still has a row that waits for an issue", panel.id);
+    }
 }

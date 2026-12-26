@@ -13557,3 +13557,12 @@ other debug preferences of that page are not recorded in the panel table and sta
 
 **Proved by** tests in `header_table_layouts.rs`, `viewport_poll_reads.rs`, `engine_preferences_tests.rs` and
 `crates/interface/tests/interface/screen/preferences_part.rs`: written, not yet run.
+
+## D-22478 · Every row of the Output tab is live
+
+**Where:** `crates/interface/data/interface/panels/panels_output.tsv`
+
+2026-12-26: Metadata Input, Strip Name and the Sequencer switch of both Post Processing panels are live, because renders now
+take the video sequence and its metadata. No row of the tab waits for an issue.
+
+**Proved by** `every_row_of_the_output_tab_is_live`: written, not yet run.
