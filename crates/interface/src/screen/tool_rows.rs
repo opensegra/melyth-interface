@@ -1,5 +1,10 @@
+use crate::hit_path::menu_choice::ChoiceMenuOperation;
 use crate::hit_path::pressed_operation::PressedOperation;
+use crate::popup::menu_list_spec::MenuRow;
 use melyth_action_values::operator_connection::OperatorId;
+use melyth_action_values::operator_connection::choice::{ChoicePart, OperatorChoice};
+
+pub const TOOL_GROUP_MENU: &str = "WM_MT_toolsystem_submenu";
 
 const TOOL_PREFIX: &str = "wm.tool_set_by_id.";
 const CYCLE_PREFIX: &str = "cycle.";
@@ -56,6 +61,28 @@ impl ToolRow {
     }
 }
 
+pub fn tool_group_rows(groups: &[Vec<IdentifiedTool>], active: Option<&str>) -> Vec<MenuRow> {
+    let is_active = |member: &IdentifiedTool| Some(member.title.as_str()) == active;
+    let Some(group) = groups.iter().find(|group| group.iter().any(is_active)) else { return Vec::new() };
+
+    group
+        .iter()
+        .map(|member| {
+            let choice = OperatorChoice::of_parts(vec![ChoicePart::Text(member.tool.clone())]);
+            let operation = PressedOperation::of_choice(OperatorId::WM_TOOL_SET_BY_ID, choice);
+
+            MenuRow {
+                key: operation.control_id(),
+                label: member.title.clone(),
+                checked: Some(is_active(member)),
+                one_of_many: true,
+                operation: Some(ChoiceMenuOperation::Session(operation)),
+                ..MenuRow::default()
+            }
+        })
+        .collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -80,6 +107,16 @@ mod tests {
         assert_eq!(title_of(row, "Move").as_deref(), Some("Select Box"));
         assert_eq!(title_of(row, "Select Box").as_deref(), Some("Select Circle"));
         assert_eq!(title_of(row, "Select Circle").as_deref(), Some("Select Box"));
+    }
+
+    #[test]
+    fn the_tool_group_menu_lists_the_active_tool_s_group() {
+        let rows = tool_group_rows(&select_group(), Some("Select Circle"));
+        let shown: Vec<(&str, Option<bool>)> = rows.iter().map(|row| (row.label.as_str(), row.checked)).collect();
+
+        assert_eq!(shown, [("Select Box", Some(false)), ("Select Circle", Some(true))]);
+        assert_eq!(rows[0].key, "wm.tool_set_by_id.builtin.select_box");
+        assert!(tool_group_rows(&select_group(), Some("Knife")).is_empty());
     }
 
     #[test]

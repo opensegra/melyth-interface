@@ -129,6 +129,7 @@ mod modal_status;
 mod modal_transform;
 mod name_dialog;
 mod named_panels;
+mod node_tools;
 mod opening_mode;
 mod operator_outcomes;
 mod painting;

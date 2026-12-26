@@ -19,6 +19,7 @@ use crate::operations::cache_operator_site::CacheOperatorSite;
 use crate::operations::editor_switch::EditorSwitch;
 use crate::operations::menu_setting::MenuSetting;
 use crate::operations::node_editor_operator::{NodeEditorOperator, NodeEditorViewOperation};
+use crate::operations::node_tool_run::NodeToolRun;
 use crate::operations::properties_tab_id::tab_control_id;
 use crate::operations::property_animation::PropertyAnimation;
 use crate::operations::property_button_ids::{file_open_id, keyframe_decorator_id, unkey_decorator_id};
@@ -128,6 +129,7 @@ pub enum PressedOperation {
     FlipRegion { region: RegionType },
     ToggleVisibleTab { tab: PropertiesTab },
     MenuSetting(MenuSetting),
+    NodeTool(NodeToolRun),
     InArea { area: i64, operation: Box<PressedOperation> },
 }
 
@@ -241,6 +243,7 @@ impl PressedOperation {
             PressedOperation::FlipRegion { region } => region_flip_control_id(*region),
             PressedOperation::ToggleVisibleTab { tab } => visible_tab_control_id(*tab),
             PressedOperation::MenuSetting(setting) => setting.key.clone(),
+            PressedOperation::NodeTool(tool) => tool.identifier.clone(),
             PressedOperation::InArea { operation, .. } => operation.control_id(),
         }
     }

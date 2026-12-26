@@ -2,9 +2,10 @@ use super::*;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_hosting::ffi_screen::melyth_screen_tool_keys::shown_tool_record_mode;
 use melyth_hosting::ffi_viewport_chrome::melyth_viewport_chrome_snapshot::melyth_viewport_tool_header_glue::apply_tool_header_setting;
+use melyth_interface::popup::popup_spec::{PopupContent, PopupSpec};
 use melyth_interface::screen::melyth_screen_operator::operator_area_of_screen;
 use melyth_interface::screen::screen_area::ScreenArea;
-use melyth_interface::screen::tool_rows::{IdentifiedTool, ToolRow};
+use melyth_interface::screen::tool_rows::{IdentifiedTool, TOOL_GROUP_MENU, ToolRow, tool_group_rows};
 use melyth_interface::viewport_chrome::chrome_command::ChromeCommand;
 use melyth_interface::viewport_chrome::melyth_viewport_tool_header_glue::DRAG_KEY;
 use melyth_interface::viewport_chrome::viewport_chrome_region::ViewportChromeRegion;
@@ -41,6 +42,28 @@ fn tools_shown_in(area: &ScreenArea, viewport_mode: Option<&str>) -> Vec<Vec<Ide
 }
 
 impl InterfaceSession {
+    pub(super) fn listed_tool_group(&mut self, spec: &mut PopupSpec) {
+        let PopupContent::MenuList(list) = &mut spec.content else { return };
+
+        if list.searched_menu.as_deref() != Some(TOOL_GROUP_MENU) {
+            return;
+        }
+
+        let screen = &self.entry.screen;
+        let shown = operator_area_of_screen(screen)
+            .and_then(|area_id| screen.every_shown_area().find(|area| area.id == area_id))
+            .map(|area| {
+                let groups = tools_shown_in(area, shown_tool_record_mode(screen));
+
+                tool_group_rows(&groups, screen.active_tool_of(area.region().family()))
+            })
+            .unwrap_or_default();
+
+        if !shown.is_empty() {
+            list.rows = shown;
+        }
+    }
+
     pub(super) fn ran_tool_row(&mut self, operation: &PressedOperation) -> Option<bool> {
         let row = ToolRow::of_operation(operation)?;
         let area_id = operator_area_of_screen(&self.entry.screen)?;

@@ -59,6 +59,8 @@ use melyth_interface_draw::point_rect::RegionPoint;
 use melyth_action_values::assets::library::data::block_key::{DataBlockKey, DataBlockKind};
 use melyth_action_values::document::part::id::PartId;
 use melyth_action_values::grease_pencil::onion_skinning::OnionSkinningSettings;
+use melyth_interface::screen::node_tool_menu::offers_node_tools;
+use melyth_interface::viewport_chrome::melyth_header_menus::node_tools_menu;
 use melyth_interface::viewport_chrome::melyth_viewport_chrome_snapshot::insert_tool_values;
 use melyth_interface::viewport_chrome::melyth_viewport_chrome_snapshot::{
     LABEL_OFFSET_PIXELS, apply_view_struct_setting, chrome_shading_of, insert_active_object, insert_engine_value,
@@ -88,6 +90,7 @@ pub fn viewport_chrome_snapshot(engine: &dyn SnapshotReads) -> ViewportChromeSna
 
     snapshot.adopt_tool_facts(engine.tool_mode_facts());
     snapshot.view_info_lines = vec![object_line_of(engine)];
+    snapshot.header_menus.extend(offers_node_tools(engine).then(node_tools_menu));
 
     snapshot
 }

@@ -11,6 +11,7 @@ use crate::popup::popup_geometry::{PopupPlacement, SpecRect};
 use crate::popup::popup_spec::{PopupContent, PopupSpec};
 use crate::screen::menu_row_arrivals::row_arrival;
 use crate::viewport_chrome::chrome_press::menu_rows_scale_y;
+use crate::viewport_chrome::melyth_header_menus::NODE_TOOLS_MENU;
 use crate::window_bars::workspace_operation::WorkspaceOperation;
 use melyth_actions::operator_names::app_shell_operators::app_shell_operator_words;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
@@ -203,7 +204,7 @@ pub fn reference_menu_popup_spec(
     let menu = recorded_menu(menu)?;
     let rows = parse_recorded_menu_rows(&menu.rows, &operator_titles(), 0);
 
-    if rows.is_empty() {
+    if rows.is_empty() && menu.id != NODE_TOOLS_MENU {
         return None;
     }
 

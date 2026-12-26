@@ -64,6 +64,7 @@ impl InterfaceSession {
             .or_else(|| self.ran_size_edit(operation))
             .or_else(|| self.ran_stroke_eyedropper(operation))
             .or_else(|| self.ran_tool_row(operation))
+            .or_else(|| self.ran_node_tool(operation))
             .or_else(|| self.ran_workspace_row(operation))
             .or_else(|| self.ran_animation_framing(operation))
             .or_else(|| self.ran_graph_cursor_snap(operation))

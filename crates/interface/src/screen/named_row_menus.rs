@@ -6,7 +6,9 @@ use crate::hit_path::menu_choice::ChoiceMenuOperation;
 use crate::hit_path::pressed_operation::PressedOperation;
 use crate::popup::menu_list_spec::MenuRow;
 use crate::popup::popup_spec::{PopupContent, PopupSpec};
+use crate::screen::node_tool_menu::node_tool_rows;
 use crate::screen::stroke_layer_menus::text_operation;
+use crate::viewport_chrome::melyth_header_menus::NODE_TOOLS_MENU;
 
 const ACTIVE_MATERIAL_ICON: &str = "LAYER_ACTIVE";
 const OTHER_MATERIAL_ICON: &str = "BLANK1";
@@ -18,6 +20,7 @@ enum NamedMenu {
     UvMaps { index_path: &'static str },
     ActiveMaterial,
     AssignMaterial,
+    NodeTools,
 }
 
 impl NamedMenu {
@@ -28,6 +31,7 @@ impl NamedMenu {
             "VIEW3D_MT_tools_projectpaint_uvlayer" => Some(Self::UvMaps { index_path: "uv_layers.active_index" }),
             "VIEW3D_MT_greasepencil_material_active" => Some(Self::ActiveMaterial),
             "VIEW3D_MT_grease_pencil_assign_material" => Some(Self::AssignMaterial),
+            NODE_TOOLS_MENU => Some(Self::NodeTools),
             _ => None,
         }
     }
@@ -37,6 +41,7 @@ impl NamedMenu {
             Self::UvMaps { index_path } => uv_map_rows(&uv_maps_of(engine), index_path),
             Self::ActiveMaterial => active_material_rows(&material_slots_of(engine)),
             Self::AssignMaterial => assign_material_rows(&material_slots_of(engine)),
+            Self::NodeTools => node_tool_rows(engine),
         }
     }
 }
