@@ -4,10 +4,18 @@ use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_foundation::preference_defaults::PreferenceDefaults;
 use melyth_interface_draw::layout_tree::PropertyControl;
 
+use crate::mask_overlay::mask_pivot::{BOUNDS_PIVOT, CURSOR_PIVOT, MEDIAN_PIVOT, ORIGINS_PIVOT};
 use crate::region::clip_editor_rows::choice_row;
 use crate::region::live_property::LiveProperty;
 use crate::region::text_editor_rows::{settable_row, whole_number_of};
 
+pub const PIVOT_PATH: &str = "SpaceClipEditor.pivot_point";
+pub const CLIP_PIVOTS: [(&str, &str, &str); 4] = [
+    (BOUNDS_PIVOT, "Bounding Box Center", "PIVOT_BOUNDBOX"),
+    (CURSOR_PIVOT, "2D Cursor", "PIVOT_CURSOR"),
+    (ORIGINS_PIVOT, "Individual Origins", "PIVOT_INDIVIDUAL"),
+    (MEDIAN_PIVOT, "Median Point", "PIVOT_MEDIAN"),
+];
 const PATH_LENGTH_PATH: &str = "SpaceClipEditor.path_length";
 pub const ANNOTATION_SOURCE_PATH: &str = "SpaceClipEditor.annotation_source";
 const CLIP_SOURCE: &str = "CLIP";
@@ -196,6 +204,18 @@ pub struct MediaAreaSettings<'read> {
     area: &'read str,
 }
 
+fn pivot_word(stored: &str) -> Option<&'static str> {
+    CLIP_PIVOTS.into_iter().map(|(word, ..)| word).find(|word| *word == stored)
+}
+
+pub fn changed_area_pivot(area: &str, pivot: &str) -> Option<PreferenceDefaults> {
+    let mut changed = PreferenceDefaults::default();
+
+    changed.set(&stored_key(area, PIVOT_PATH), pivot_word(pivot)?);
+
+    Some(changed)
+}
+
 fn stored_key(area: &str, path: &str) -> String {
     format!("media.{area}.{path}")
 }
@@ -215,6 +235,12 @@ impl<'read> MediaAreaSettings<'read> {
 
     pub fn annotates_track(&self) -> bool {
         self.defaults.flag(&stored_key(self.area, ANNOTATION_SOURCE_PATH), false)
+    }
+
+    pub fn pivot(&self) -> &'static str {
+        let stored = self.defaults.text(&stored_key(self.area, PIVOT_PATH));
+
+        stored.and_then(pivot_word).unwrap_or(MEDIAN_PIVOT)
     }
 
     pub fn marker_display(&self) -> ClipMarkerDisplay {
@@ -267,6 +293,12 @@ impl<'read> MediaAreaSettings<'read> {
             return Some(choice_row(&ANNOTATION_SOURCES, self.annotates_track()));
         }
 
+        if path == PIVOT_PATH {
+            let options = CLIP_PIVOTS.map(|(word, label, _)| (word, label, word));
+
+            return Some(choice_row(&options, self.pivot()));
+        }
+
         let flag = MediaAreaFlag::of_path(path)?;
 
         Some(settable_row(ShownValue::Flag(self.shows(flag)), PropertyControl::Toggle))
@@ -297,6 +329,12 @@ pub fn changed_area_row(area: &str, path: &str, shown: &ShownValue) -> Option<Pr
         changed.set(&stored_key(area, path), source == TRACK_SOURCE);
 
         return Some(changed);
+    }
+
+    if path == PIVOT_PATH {
+        let ShownValue::Choice(pivot) = shown else { return None };
+
+        return changed_area_pivot(area, pivot);
     }
 
     let (Some(flag), ShownValue::Flag(on)) = (MediaAreaFlag::of_path(path), shown) else { return None };
@@ -357,6 +395,16 @@ mod tests {
 
         assert!(MediaAreaSettings { defaults: &changed, area: AREA }.annotates_track());
         assert!(!MediaAreaSettings { defaults: &changed, area: "Editing#5" }.annotates_track());
+    }
+
+    #[test]
+    fn the_pivot_is_kept_for_each_area_and_starts_at_the_median() {
+        let changed = changed_area_row(AREA, PIVOT_PATH, &ShownValue::Choice(CURSOR_PIVOT.to_owned()))
+            .unwrap_or_else(|| panic!("the row is a setting of the area"));
+
+        assert_eq!(MediaAreaSettings { defaults: &changed, area: AREA }.pivot(), CURSOR_PIVOT);
+        assert_eq!(MediaAreaSettings { defaults: &changed, area: "Editing#5" }.pivot(), MEDIAN_PIVOT);
+        assert!(changed_area_row(AREA, PIVOT_PATH, &ShownValue::Choice("ACTIVE_ELEMENT".to_owned())).is_none());
     }
 
     #[test]

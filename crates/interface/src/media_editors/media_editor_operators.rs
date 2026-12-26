@@ -24,6 +24,7 @@ const DESELECT_ALL: &str = "sequencer.select_all:deselect";
 const DISPLAY_MODE_PREFIX: &str = "sequencer.display_mode_set:";
 const PREVIEW_CHANNELS_PREFIX: &str = "sequencer.preview_channels_set:";
 const SEQUENCER_OVERLAYS_PREFIX: &str = "sequencer.show_overlays_set:";
+const CLIP_PIVOT_PREFIX: &str = "media.clip_pivot_set:";
 const AREA_FLAG_PREFIX: &str = "media.area_flag_set:";
 const EDIT_MASK_PREFIX: &str = "mask.active_mask_set:";
 const SLIDE: &str = "transform.seq_slide:";
@@ -56,6 +57,7 @@ pub enum MediaEditorOperator {
     SetDisplayMode { mode: &'static str },
     SetPreviewChannels { channels: &'static str },
     ShowSequencerOverlays { shown: bool },
+    SetClipPivot { pivot: &'static str },
     SetAreaFlag { flag: MediaAreaFlag, shown: bool },
     EditMask { mask: u64 },
     NewMask,
@@ -94,6 +96,7 @@ impl MediaEditorOperator {
             Self::SetDisplayMode { mode } => format!("{DISPLAY_MODE_PREFIX}{mode}"),
             Self::SetPreviewChannels { channels } => format!("{PREVIEW_CHANNELS_PREFIX}{channels}"),
             Self::ShowSequencerOverlays { shown } => format!("{SEQUENCER_OVERLAYS_PREFIX}{shown}"),
+            Self::SetClipPivot { pivot } => format!("{CLIP_PIVOT_PREFIX}{pivot}"),
             Self::SetAreaFlag { flag, shown } => format!("{AREA_FLAG_PREFIX}{}:{shown}", flag.path()),
             Self::EditMask { mask } => format!("{EDIT_MASK_PREFIX}{mask}"),
             Self::NewMask => OperatorId::MASK_NEW.idname().to_owned(),

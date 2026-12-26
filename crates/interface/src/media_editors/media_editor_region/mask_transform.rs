@@ -4,6 +4,7 @@ use melyth_interface_draw::point_rect::RegionPoint;
 
 use crate::hit_path::region_event::{KeyModifiers, LogicalPointerButton, RegionEvent, RegionReply};
 use crate::image_editor::image_view_transform::ImageViewTransform;
+use crate::mask_overlay::mask_pivot::MaskPivot;
 use crate::mask_overlay::mask_spline_drawing::{mask_point_in, mask_position_in};
 use crate::mask_overlay::mask_transform_modal::{MaskModal, MaskModalKind};
 use crate::media_editors::clip_canvas_snapshot::{ClipCanvas, ClipEditorView};
@@ -63,14 +64,20 @@ impl MediaEditorRegion {
     pub fn start_mask_transform(&mut self, kind: MaskModalKind) -> Option<bool> {
         let clip = self.masked_clip()?;
         let view = self.clip_view_transform()?;
-        let Some(median) = clip.mask.selection_median else { return Some(false) };
+        let cursor = view.point_of_uv(clip.stable_position(clip.cursor_place));
+        let selected = MaskPivot::of_selection(
+            &clip.mask,
+            (clip.pivot, cursor),
+            &|position| point_of_mask(&view, clip, position),
+            &|point| mask_at(&view, clip, point),
+        );
+        let Some(pivot) = selected else { return Some(false) };
 
         if self.transforms_a_mask() {
             return Some(false);
         }
 
-        let pivot = point_of_mask(&view, clip, median);
-        let start = self.last_pointer.unwrap_or(pivot);
+        let start = self.last_pointer.unwrap_or(pivot.place);
         let pressed_panels = match self.gesture {
             Some(PointerGesture::Panels(side)) => Some(side),
             _ => None,

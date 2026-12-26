@@ -6,7 +6,7 @@ use std::collections::HashMap;
 use melyth_interface::media_editors::clip_panel_content::{add_clip_panel_content, clip_list_action, clip_panel_reads};
 use melyth_interface::media_editors::clip_track_preview::{add_clip_frame_content, track_preview_pixels};
 use melyth_interface::media_editors::media_area_settings::{
-    MediaAreaFlag, MediaAreaSettings, changed_area_flag, changed_area_row,
+    MediaAreaFlag, MediaAreaSettings, changed_area_flag, changed_area_pivot, changed_area_row,
 };
 use melyth_interface::media_editors::media_editor_kind::MediaEditorKind;
 use melyth_interface::media_editors::media_editor_operators::MediaEditorOperator;
@@ -146,7 +146,7 @@ impl PartHost for MediaPartHost {
                 })
                 .collect();
 
-            insert_media_poll_reads(&mut live, &media_poll_facts_of(engine, editor));
+            insert_media_poll_reads(&mut live, &media_poll_facts_of(engine, editor, &settings));
             insert_shown_reads(&mut live, [(DEVELOPER_EXTRAS_READ, ShownValue::Flag(developer))]);
             insert_shown_reads(&mut live, annotation_poll_reads(engine, subject));
             if let Some(clip) = shown_clip {
@@ -200,6 +200,16 @@ impl PartHost for MediaPartHost {
         if let PressedOperation::MediaEditor(MediaEditorOperator::SetAreaFlag { flag, shown }) = press.operation {
             let changed = changed_area_flag(&editor_area_key(&run.key.0, run.key.1), *flag, *shown);
             let stored = store_media_area_settings(run.melyth, changed);
+
+            run.melyth.note_unpublished_change();
+            run.outcome.adopt_applied(stored, press.operation, press.area_id);
+
+            return Vec::new();
+        }
+
+        if let PressedOperation::MediaEditor(MediaEditorOperator::SetClipPivot { pivot }) = press.operation {
+            let stored = changed_area_pivot(&editor_area_key(&run.key.0, run.key.1), pivot)
+                .is_some_and(|changed| store_media_area_settings(run.melyth, changed));
 
             run.melyth.note_unpublished_change();
             run.outcome.adopt_applied(stored, press.operation, press.area_id);

@@ -5,6 +5,7 @@ use crate::image_editor::gesture_context::{BOX_THRESHOLD_POINTS, GestureContext}
 use crate::image_editor::image_view_transform::ImageViewTransform;
 use crate::image_editor::mask_editor_tools::{MaskEditorTool, mask_select_mode};
 use crate::image_editor::uv_modal::{begin_gesture, end_gesture};
+use crate::mask_overlay::mask_pivot::MaskPivot;
 use crate::mask_overlay::mask_transform_modal::{MaskModal, MaskModalKind};
 use melyth_action_values::mask::point_queries::coord_from_frame;
 use melyth_actions::mask::mask_action::{MaskAction, MaskSelectAllAction, MaskSelectMode};
@@ -72,8 +73,17 @@ fn circle(context: &GestureContext<'_>, point: RegionPoint, mode: MaskSelectMode
     })
 }
 
-fn modal_pivot(context: &GestureContext<'_>, start: RegionPoint) -> RegionPoint {
-    context.snapshot.mask.canvas.selection_median.map_or(start, |median| point_of_mask(&context.view, median))
+fn modal_pivot(context: &GestureContext<'_>, start: RegionPoint) -> MaskPivot {
+    let view = &context.view;
+    let cursor = view.point_of_uv(context.settings.uv_cursor);
+
+    MaskPivot::of_selection(
+        &context.snapshot.mask.canvas,
+        (&context.snapshot.uv_tools.pivot, cursor),
+        &|position| point_of_mask(view, position),
+        &|point| mask_at(view, point),
+    )
+    .unwrap_or_else(|| MaskPivot::at(start))
 }
 
 pub fn press_mask(

@@ -18,6 +18,8 @@ use crate::hit_path::menu_choice::ChoiceMenuOperation;
 use crate::hit_path::pressed_operation::PressedOperation;
 use crate::image_editor::image_editor_region::ImageEditorRegion;
 use crate::layout::region_frame::{RegionAlignment, RegionType};
+use crate::media_editors::media_area_settings::{CLIP_PIVOTS, MediaAreaSettings};
+use crate::media_editors::media_editor_operators::MediaEditorOperator;
 use crate::operations::menu_setting::{MenuSetting, MenuSettingTarget};
 use crate::panels::recorded_tables::recorded_menu;
 use crate::popup::menu_accelerator_keys::assigned_accelerators;
@@ -44,7 +46,6 @@ const SHADING_PATH: &str = "view.shading.type";
 const CANVAS_PIVOT_PATH: &str = "scene.tool_settings.transform_pivot_point";
 const STROKE_THICKNESS_KEY: &str = "property.use_scale_thickness";
 const ONLY_LOCATIONS_KEY: &str = "property.use_transform_pivot_point_align";
-const CLIP_PIVOT_ARRIVES: &str = "#1211";
 const SEQUENCER_PIVOT_ARRIVES: &str = "#3149";
 const CHECKED_ICON: &str = "CHECKBOX_HLT";
 const UNCHECKED_ICON: &str = "CHECKBOX_DEHLT";
@@ -260,6 +261,28 @@ impl MenuSettingSite<'_> {
             .collect()
     }
 
+    fn clip_pivots(&self) -> Vec<MenuRow> {
+        let chosen = MediaAreaSettings::of(self.engine, &self.area_key).pivot();
+
+        CLIP_PIVOTS
+            .into_iter()
+            .map(|(pivot, label, icon)| {
+                let chooses = PressedOperation::MediaEditor(MediaEditorOperator::SetClipPivot { pivot });
+                let operation = PressedOperation::InArea { area: self.area.id, operation: Box::new(chooses) };
+
+                MenuRow {
+                    key: format!("{PROPERTY_PREFIX}pivot_point.{pivot}"),
+                    label: label.to_owned(),
+                    icon: Some(icon.to_owned()),
+                    checked: Some(pivot == chosen),
+                    one_of_many: true,
+                    operation: Some(ChoiceMenuOperation::Session(operation)),
+                    ..MenuRow::default()
+                }
+            })
+            .collect()
+    }
+
     fn animation_pivots(&self, editor: AnimationEditorKind) -> Vec<MenuRow> {
         let chosen = self.engine.animation_area().settings(&self.area_key, animation_editor_of(editor)).pivot;
 
@@ -341,7 +364,7 @@ impl MenuSettingSite<'_> {
                 _ => None,
             },
             "IMAGE_MT_pivot_pie" => Some(self.canvas_pivots()),
-            "CLIP_MT_pivot_pie" => Some(arriving_pivots(CLIP_PIVOT_ARRIVES)),
+            "CLIP_MT_pivot_pie" => Some(self.clip_pivots()),
             "SEQUENCER_MT_pivot_pie" => Some(arriving_pivots(SEQUENCER_PIVOT_ARRIVES)),
             "FILEBROWSER_MT_view_pie" => Some(self.display_rows()),
             "WM_MT_region_toggle_pie" => Some(self.region_toggles()),

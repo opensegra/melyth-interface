@@ -29,6 +29,7 @@ pub struct MediaHeaderShown {
     pub snaps: bool,
     pub masks_the_clip: bool,
     pub clip_view: ClipEditorView,
+    pub clip_pivot: &'static str,
     pub shows_overlays: bool,
     pub display_mode: &'static str,
     pub preview_channels: &'static str,

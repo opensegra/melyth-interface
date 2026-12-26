@@ -107,6 +107,7 @@ pub fn header_shown_of(
         snaps: engine.tool_settings().snap,
         masks_the_clip,
         clip_view: shown_view(clip_editor.view_type),
+        clip_pivot: settings.pivot(),
         shows_overlays,
         display_mode: display_mode_identifier(view.display_mode),
         preview_channels: preview_channels_identifier(view.preview_channels),
@@ -164,7 +165,11 @@ pub fn toolbar_tabs_of(engine: &dyn SnapshotReads, editor: OtherEditor) -> Vec<S
     }
 }
 
-pub fn media_poll_facts_of(engine: &dyn SnapshotReads, editor: OtherEditor) -> MediaPollFacts {
+pub fn media_poll_facts_of(
+    engine: &dyn SnapshotReads,
+    editor: OtherEditor,
+    settings: &MediaAreaSettings<'_>,
+) -> MediaPollFacts {
     match editor {
         OtherEditor::Clip => {
             let clip_editor = engine.clip_editor();
@@ -174,6 +179,7 @@ pub fn media_poll_facts_of(engine: &dyn SnapshotReads, editor: OtherEditor) -> M
                 shows_a_mask: engine.edited_mask().is_some(),
                 view_type: clip_editor.view_type,
                 mode: clip_editor.mode,
+                pivot: settings.pivot(),
             })
         }
         _ => {
@@ -454,6 +460,7 @@ pub fn sequencer_action_of(engine: &dyn SnapshotReads, operator: MediaEditorOper
         MediaEditorOperator::EditMask { mask } => Some(Action::Mask(MaskAction::SetActiveMask { mask: Some(mask) })),
         MediaEditorOperator::NewMask => Some(Action::Mask(MaskAction::New { name: None })),
         MediaEditorOperator::OpenMenu { .. }
+        | MediaEditorOperator::SetClipPivot { .. }
         | MediaEditorOperator::SetAreaFlag { .. }
         | MediaEditorOperator::PreviewHandles { .. } => None,
     }

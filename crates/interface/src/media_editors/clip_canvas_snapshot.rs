@@ -222,6 +222,8 @@ pub struct ClipCanvas {
     pub tracks: Vec<ClipTrack>,
     pub plane_tracks: Vec<ClipPlaneTrack>,
     pub cursor: Option<[f32; 2]>,
+    pub cursor_place: [f32; 2],
+    pub pivot: &'static str,
     pub display: ClipMarkerDisplayShown,
     pub masking: bool,
     pub mask: MaskCanvasShown,

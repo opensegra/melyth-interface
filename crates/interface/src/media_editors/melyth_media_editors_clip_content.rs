@@ -1,3 +1,4 @@
+use crate::mask_overlay::mask_pivot::CURSOR_PIVOT;
 use crate::media_editors::clip_canvas_snapshot::ClipSceneClock;
 use crate::media_editors::clip_canvas_snapshot::{
     ClipCanvas, ClipCoverage, ClipCoverageBand, ClipDopesheetCanvas, ClipDopesheetChannel, ClipDopesheetDisplayShown,
@@ -415,7 +416,9 @@ pub fn clip_canvas_of(
     let look = settings.picture_look();
     let shows_overlays = settings.shows(MediaAreaFlag::ClipOverlays);
     let masks = clip_editor.mode == ClipEditorMode::Mask;
-    let shows_cursor = masks && shows_overlays && settings.shows(MediaAreaFlag::ClipCursor);
+    let pivot = settings.pivot();
+    let places_cursor = masks || pivot == CURSOR_PIVOT;
+    let shows_cursor = places_cursor && shows_overlays && settings.shows(MediaAreaFlag::ClipCursor);
     let cursor = shows_cursor.then_some([clip_editor.cursor.x, clip_editor.cursor.y]);
     let view = shown_view(clip_editor.view_type);
     let draws_picture = view == ClipEditorView::Clip;
@@ -463,6 +466,8 @@ pub fn clip_canvas_of(
         tracks,
         plane_tracks,
         cursor,
+        cursor_place: [clip_editor.cursor.x, clip_editor.cursor.y],
+        pivot,
         display: shown_display(&display),
         masking: masks,
         mask: mask_canvas_shown(engine, mask_frame),

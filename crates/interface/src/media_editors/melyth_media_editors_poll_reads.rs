@@ -5,6 +5,7 @@ use melyth_action_values::sequencer::strip::view::{PreviewChannels, PreviewDispl
 use melyth_action_values::video_editing::clip_editor_kinds::{ClipEditorMode, ClipEditorViewType};
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 
+use crate::media_editors::media_area_settings::PIVOT_PATH;
 use crate::region::live_property::LiveProperty;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -19,6 +20,7 @@ pub struct ClipPollFacts {
     pub shows_a_mask: bool,
     pub view_type: ClipEditorViewType,
     pub mode: ClipEditorMode,
+    pub pivot: &'static str,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -30,13 +32,8 @@ pub struct SequencerPollFacts {
     pub active_strip: Option<StripKind>,
 }
 
-const UNSHOWN_CLIP_READS: [&str; 5] = [
-    "SpaceClipEditor.pivot_point",
-    "MovieTrackingTracks.active",
-    "MaskLayers.active",
-    "MaskSplines.active",
-    "MaskSplines.active_point",
-];
+const UNSHOWN_CLIP_READS: [&str; 4] =
+    ["MovieTrackingTracks.active", "MaskLayers.active", "MaskSplines.active", "MaskSplines.active_point"];
 pub const DEVELOPER_EXTRAS_READ: &str = "PreferencesView.show_developer_ui";
 const SPACE_TYPE_READ: &str = "Space.type";
 const CLIP_SPACE: &str = "CLIP_EDITOR";
@@ -93,6 +90,7 @@ fn clip_poll_reads(facts: &ClipPollFacts) -> Vec<(&'static str, ShownValue)> {
         ("SpaceClipEditor.mask", ShownValue::Flag(facts.shows_a_mask)),
         ("SpaceClipEditor.view", choice(clip_view_identifier(facts.view_type))),
         ("SpaceClipEditor.mode", choice(clip_mode_identifier(facts.mode))),
+        (PIVOT_PATH, choice(facts.pivot)),
     ];
 
     reads.extend(UNSHOWN_CLIP_READS.map(|read| (read, ShownValue::Missing)));
@@ -170,9 +168,11 @@ mod tests {
             shows_a_mask: true,
             view_type: ClipEditorViewType::Graph,
             mode: ClipEditorMode::Mask,
+            pivot: "CURSOR",
         });
 
         assert_eq!(shown_at(&facts, "SpaceClipEditor.mode"), Some(ShownValue::Choice("MASK".to_owned())));
+        assert_eq!(shown_at(&facts, PIVOT_PATH), Some(ShownValue::Choice("CURSOR".to_owned())));
         assert_eq!(shown_at(&facts, "SpaceClipEditor.clip"), Some(ShownValue::Flag(true)));
         assert_eq!(shown_at(&facts, "SpaceClipEditor.mask"), Some(ShownValue::Flag(true)));
         assert_eq!(shown_at(&facts, "context.sequencer_scene"), None);
