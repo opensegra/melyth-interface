@@ -746,13 +746,14 @@ node	body	0			column	1	Cache
 node	body	1			property	property.use_cache_raw	SequenceEditor.use_cache_raw	Raw	toggle	0	
 node	body	1			property	property.use_cache_final	SequenceEditor.use_cache_final	Final	toggle	1	
 panel	sidebar.sequencer.cache	SEQUENCER_PT_cache_view_settings	Display	SEQUENCER_PT_cache_settings	0	0	when SpaceSequenceEditor.view_type == "SEQUENCER" && context.sequencer_scene && Scene.sequence_editor || SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW" && context.sequencer_scene && Scene.sequence_editor	
-node	header	0			property	property.show_cache			toggle	0	#159
-node	body	0			column	1	Cache
-node	body	1			property	property.show_cache_raw		Raw	toggle	0	#159
-node	body	1			property	property.show_cache_final_out		Final	toggle	0	#159
+node	header	0			property	property.show_cache	SequencerCacheOverlay.show_cache		toggle	0	
+node	body	0	when		active	SequencerCacheOverlay.show_cache
+node	body	1			column	1	Cache
+node	body	2	when PreferencesView.show_developer_ui		property	property.show_cache_raw	SequencerCacheOverlay.show_cache_raw	Raw	toggle	0	
+node	body	2			property	property.show_cache_final_out	SequencerCacheOverlay.show_cache_final_out	Final	toggle	1	
 panel	sidebar.sequencer.view	SEQUENCER_PT_preview	Scene Strip Display		1	0	when SpaceSequenceEditor.view_type == "PREVIEW" && context.sequencer_scene || SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW" && context.sequencer_scene	
-node	body	0			property	property.sequencer_gl_preview		Shading	choice	Solid	#159
-node	body	0			property	property.use_sequencer_override_scene_strip		Override Render Settings	toggle	0	#159
+node	body	0			property	property.sequencer_gl_preview	RenderSettings.sequencer_gl_preview	Shading	choice	Solid	
+node	body	0			property	property.use_sequencer_override_scene_strip	RenderSettings.use_sequencer_override_scene_strip	Override Render Settings	toggle	0	
 panel	sidebar.sequencer.view	SEQUENCER_PT_view	View Settings		0	0	when SpaceSequenceEditor.view_type == "PREVIEW" || SpaceSequenceEditor.view_type == "SEQUENCER_PREVIEW"	
 node	body	0			property	property.proxy_render_size	SpaceSequenceEditor.proxy_render_size	Proxy Render Size	choice	Scene size	
 node	body	0			enabled	SpaceSequenceEditor.proxy_render_size != "NONE" && SpaceSequenceEditor.proxy_render_size != "SCENE"

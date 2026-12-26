@@ -1,6 +1,7 @@
 use crate::timeline::timeline_snapshot::{DEFAULT_FRAMES_PER_SECOND, FIRST_DEFAULT_FRAME, LAST_DEFAULT_FRAME};
 
 use crate::layout::region_frame::PreviewPlacement;
+use crate::media_editors::cache_marks::CacheMarks;
 use crate::media_editors::clip_canvas_snapshot::{ClipCanvas, ClipEditorView};
 use crate::media_editors::media_area_settings::TimelineOverlays;
 use crate::media_editors::sequencer_preview_snapshot::{SequencerPreview, SequencerViewShown};
@@ -207,6 +208,7 @@ pub struct MediaEditorSnapshot {
     pub notice: Option<ContentNotice>,
     pub content: MediaContent,
     pub timeline_overlays: TimelineOverlays,
+    pub cache_marks: CacheMarks,
 }
 
 impl MediaEditorSnapshot {

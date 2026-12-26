@@ -15,20 +15,23 @@ use melyth_interface_draw::frame_ruler::playhead_measures::{
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::layout::layout_leaf::LeafNeighbours;
+use crate::media_editors::cache_marks::{CacheMarks, FrameSpan};
 use crate::media_editors::media_area_settings::TimelineOverlays;
 use crate::media_editors::media_colours::{
-    DISABLED_ALPHA, MINOR_GRID, MUTED_TEXT_ALPHA, OUTSIDE_PREVIEW, OUTSIDE_RANGE, PLAYHEAD, PLAYHEAD_SHADOW,
-    PLAYHEAD_TEXT, STRIP_TEXT, STRIP_TEXT_IDLE, STRIP_TEXT_MUTED, active_strip, channel_back, channel_text, faded,
-    lifted, major_grid, region_edge, row_alternate, scrub_back, scrub_text, selected_strip, sequencer_back,
-    strip_colour_of,
+    COMPOSED_CACHE, COMPOSED_CACHE_BACK, DISABLED_ALPHA, MINOR_GRID, MUTED_TEXT_ALPHA, OUTSIDE_PREVIEW, OUTSIDE_RANGE,
+    PLAYHEAD, PLAYHEAD_SHADOW, PLAYHEAD_TEXT, SOURCE_CACHE, SOURCE_CACHE_BACK, STRIP_TEXT, STRIP_TEXT_IDLE,
+    STRIP_TEXT_MUTED, active_strip, channel_back, channel_text, faded, lifted, major_grid, region_edge, row_alternate,
+    scrub_back, scrub_text, selected_strip, sequencer_back, strip_colour_of,
 };
 use crate::media_editors::media_editor_operators::{
     CHANNEL_LOCKED_ICON, CHANNEL_MUTED_ICON, CHANNEL_UNLOCKED_ICON, CHANNEL_UNMUTED_ICON, STRIP_LOCKED_ICON,
 };
 use crate::media_editors::media_editor_snapshot::{
-    FrameTiming, STRIP_TEXT_SEPARATOR, SequencerChannel, SequencerStrip,
+    FrameTiming, STRIP_TEXT_SEPARATOR, SequencerChannel, SequencerStrip, ShownStripKind,
 };
-use crate::media_editors::media_geometry::{CHANNEL_HEIGHT_POINTS, LARGEST_CHANNEL, MediaGeometry};
+use crate::media_editors::media_geometry::{
+    CHANNEL_HEIGHT_POINTS, LARGEST_CHANNEL, MediaGeometry, SCRUB_HEIGHT_POINTS,
+};
 use crate::media_editors::media_painter::MediaPainter;
 use crate::window_bars::bar_cells::BarCell;
 
@@ -44,6 +47,8 @@ const STRIP_INSET_FACTOR: f32 = 0.06;
 const STRIP_RADIUS_POINTS: f32 = 3.0;
 const STRIP_TEXT_INSET_POINTS: f32 = 5.0;
 const STRIP_ICON_SIDE_POINTS: f32 = 12.0;
+const COMPOSED_CACHE_HEIGHT_POINTS: f32 = SCRUB_HEIGHT_POINTS / 6.0;
+const SOURCE_CACHE_HEIGHT_POINTS: f32 = 4.0;
 
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct StripOffset {
@@ -70,6 +75,7 @@ pub struct SequencerView<'shown> {
     pub channel_scroll_points: f32,
     pub offset: Option<&'shown StripOffset>,
     pub overlays: TimelineOverlays,
+    pub cache_marks: &'shown CacheMarks,
 }
 
 fn channel_in(channels: &[SequencerChannel], index: u32) -> Option<&SequencerChannel> {
@@ -413,6 +419,47 @@ fn paint_strips(painter: &mut MediaPainter<'_>, geometry: &MediaGeometry, view: 
     }
 }
 
+fn paint_spans(
+    painter: &mut MediaPainter<'_>,
+    (geometry, view): (&MediaGeometry, &SequencerView<'_>),
+    (top, height): (f32, f32),
+    (spans, moved_frames): (&[FrameSpan], f32),
+    fill: Rgba,
+) {
+    for span in spans {
+        let left = view.frames.x_of_frame(span.first as f32 + moved_frames);
+        let right = view.frames.x_of_frame(span.end as f32 + moved_frames);
+
+        painter.push_flat_box(PointRect::new(geometry.rows.x + left, top, right - left, height), fill);
+    }
+}
+
+fn paint_cache_marks(painter: &mut MediaPainter<'_>, geometry: &MediaGeometry, view: &SequencerView<'_>) {
+    let shown = (geometry, view);
+
+    if let Some(composed) = &view.cache_marks.composed {
+        let line = (geometry.rows.y, COMPOSED_CACHE_HEIGHT_POINTS);
+        let range = FrameSpan { first: view.timing.frame_start, end: view.timing.frame_end };
+
+        paint_spans(painter, shown, line, (&[range], 0.0), COMPOSED_CACHE_BACK);
+        paint_spans(painter, shown, line, (composed, 0.0), COMPOSED_CACHE);
+    }
+
+    let Some(of_strips) = &view.cache_marks.of_strips else { return };
+
+    for strip in view.strips.iter().filter(|strip| strip.kind != ShownStripKind::Sound) {
+        let rect = strip_rect_of(geometry, view, strip);
+        let top = rect.max_y() - 1.5 * SOURCE_CACHE_HEIGHT_POINTS;
+        let moved_frames = shown_frames(strip, view).0 - strip.frame_start;
+
+        painter.push_flat_box(PointRect::new(rect.x, top, rect.width, SOURCE_CACHE_HEIGHT_POINTS), SOURCE_CACHE_BACK);
+
+        if let Some(spans) = of_strips.get(&strip.id) {
+            paint_spans(painter, shown, (top, SOURCE_CACHE_HEIGHT_POINTS), (spans, moved_frames), SOURCE_CACHE);
+        }
+    }
+}
+
 fn paint_playhead(painter: &mut MediaPainter<'_>, geometry: &MediaGeometry, view: &SequencerView<'_>) {
     let strip = geometry.scrub_strip;
     let rows = geometry.rows;
@@ -466,6 +513,7 @@ pub fn lay_out_sequencer(painter: &mut MediaPainter<'_>, geometry: &MediaGeometr
     paint_grid_and_ruler(painter, geometry, view);
     painter.push_clip(geometry.rows);
     paint_strips(painter, geometry, view);
+    paint_cache_marks(painter, geometry, view);
     painter.pop_clip();
     paint_playhead(painter, geometry, view);
     painter.pop_clip();

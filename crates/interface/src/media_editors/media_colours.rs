@@ -56,6 +56,10 @@ pub fn major_grid() -> Rgba {
     HELD.drawn()
 }
 pub const MINOR_GRID: Rgba = rgba_of_hex(0x2424_24ff);
+pub const COMPOSED_CACHE_BACK: Rgba = rgba_of_hex(0x4e4e_91ff);
+pub const COMPOSED_CACHE: Rgba = rgba_of_hex(0x6c6c_d2ff);
+pub const SOURCE_CACHE_BACK: Rgba = rgba_of_hex(0xff19_0519);
+pub const SOURCE_CACHE: Rgba = rgba_of_hex(0xff19_0564);
 pub const OUTSIDE_RANGE: Rgba = rgba_of_hex(0x0000_0040);
 pub const OUTSIDE_PREVIEW: Rgba = rgba_of_hex(0x8834_0048);
 pub const PLAYHEAD: Rgba = rgba_of_hex(0x4772_b3ff);

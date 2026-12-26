@@ -13579,3 +13579,19 @@ Limits: the footer's range fields, and frame jumps from the keyboard, still act 
 
 **Proved by** `the_sequencer_scene_is_picked_from_the_scenes_or_none`, `scene_time_sync_is_a_switch_of_the_active_workspace`
 and `only_the_current_frame_and_the_jumps_move_the_sequencers_time`: written, not yet run.
+
+## D-22480 · The Sequencer marks its kept frames, and scene strips have their own preview shading
+
+**Where:** `crates/interface/src/media_editors/cache_marks.rs`, `crates/interface/src/media_editors/sequencer_layout.rs`, `crates/hosting/src/part_hosts/media_host.rs`, `crates/interface/data/interface/panels/panels_sidebar.tsv`
+
+2026-12-26: the Cache tab's Display panel switches the marks of each Sequencer area. A band under the frame ruler covers the
+scene's range and lights up where a composed frame is kept. Raw, offered only with Developer Extras on, marks the kept
+source frames at the foot of every strip that makes a picture. The marks go away with the area's overlays. Scene Strip
+Display chooses the shading of scene strips in the preview and whether the Sequencer's scene overrides theirs.
+
+Limits: a full HD frame is larger than the engine's whole frame cache, so at full size no frame is kept and none is marked;
+a smaller Proxy Render Size keeps some. While the preview range is on, the band covers that range. The Cache switch of the
+Overlays popover still waits for its issue.
+
+**Proved by** tests in `cache_marks.rs` and `crates/interface/tests/interface/media_editors/sequencer_cache_marks.rs`: written,
+not yet run.
