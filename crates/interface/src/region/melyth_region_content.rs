@@ -297,6 +297,7 @@ pub fn add_part_content(part: &ObjectFacts, content: &mut PropertiesContent, own
             rows: part.material_slots.names.clone(),
             arrival: None,
             checks: Vec::new(),
+            icons: Vec::new(),
         },
     ));
 

@@ -40,9 +40,8 @@ fn files_of(repository: &ExtensionRepository, extensions_root: &str) -> Reposito
 
 impl RepositoryRemoval {
     pub fn of_active(active: ActiveExtensionRepository<'_>, wants_files_removed: bool) -> Self {
-        let ActiveExtensionRepository { index, repository, extensions_root } = active;
-        let files =
-            if wants_files_removed { files_of(repository, extensions_root) } else { RepositoryFiles::Kept };
+        let ActiveExtensionRepository { index, repository, extensions_root, .. } = active;
+        let files = if wants_files_removed { files_of(repository, extensions_root) } else { RepositoryFiles::Kept };
 
         Self { index, name: repository.name.clone(), files }
     }

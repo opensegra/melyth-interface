@@ -67,6 +67,10 @@ impl PanelSurface {
         self.behaviour.adopt_standings(standings_by_widget(standings));
     }
 
+    pub fn edit_named_field(&mut self, control_id: &str) -> RegionReply {
+        self.behaviour.edit_named_field(control_id, &self.hits)
+    }
+
     pub fn content_height_points(&self) -> f32 {
         self.content_height_points
     }

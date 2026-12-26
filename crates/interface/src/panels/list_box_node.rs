@@ -16,6 +16,10 @@ fn row_icon_of(active: bool) -> TemplateText {
     }
 }
 
+fn row_icon(list: &ListContent, index: usize) -> String {
+    list.icons.get(index).cloned().unwrap_or_else(|| template_text(row_icon_of(list.active == Some(index))).to_owned())
+}
+
 fn checked_row(row: PanelRow, check: &str) -> PanelRow {
     let toggle = PanelRow::Property {
         field: PanelField::of(check.to_owned()),
@@ -46,7 +50,7 @@ pub fn list_node(list_id: &str, title: &str, list: Option<&ListContent>, least_r
                 let row = PanelRow::Operator {
                     operation: PressedOperation::ListRow(ListRowOperator { list: list_id.to_owned(), index }),
                     label: name.clone(),
-                    icon: Some(template_text(row_icon_of(found.active == Some(index))).to_owned()),
+                    icon: Some(row_icon(found, index)),
                     enabled: true,
                 };
 

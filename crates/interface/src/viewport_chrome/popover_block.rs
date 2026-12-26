@@ -7,6 +7,7 @@ use melyth_interface_draw::draw_list::{DrawItem, DrawList, RoundBox, RoundedCorn
 use melyth_interface_draw::point_rect::PointRect;
 
 use crate::glyph_atlas::text_measure::TextMeasure;
+use crate::hit_path::hit_list::HitList;
 use crate::hit_path::region_event::{RegionEvent, RegionReply};
 use crate::layout::default_theme::default_theme;
 use crate::layout::laid_out_region::LaidOutRegion;
@@ -106,6 +107,18 @@ impl PopoverBlock {
         if reply.redraw {
             self.forget_layout();
         }
+
+        reply
+    }
+
+    pub fn hits(&self) -> &HitList {
+        self.surface.hits()
+    }
+
+    pub fn edit_named_field(&mut self, control_id: &str) -> RegionReply {
+        let reply = self.surface.edit_named_field(control_id);
+
+        self.forget_layout();
 
         reply
     }

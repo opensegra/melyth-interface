@@ -50,7 +50,7 @@ pub const GRIDS: &str = "grids";
 pub fn listed(rows: Vec<String>, active: Option<usize>) -> ListContent {
     let active = active.filter(|index| *index < rows.len());
 
-    ListContent { rows, active, arrival: None, checks: Vec::new() }
+    ListContent { rows, active, arrival: None, checks: Vec::new(), icons: Vec::new() }
 }
 
 fn listed_rows(rows: NamedRows) -> ListContent {

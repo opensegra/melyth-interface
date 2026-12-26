@@ -65,7 +65,10 @@ pub fn add_mask_panel_content(mask: &MaskData, content: &mut PropertiesContent) 
     let active = mask.active_layer_index.filter(|index| *index < rows.len());
 
     content.owner_roots.extend(MASK_OWNERS.map(|(owner, suffix)| (owner.to_owned(), mask_root(&mask.name, suffix))));
-    content.add_list((MASK_LAYERS_LIST.to_owned(), ListContent { active, rows, arrival: None, checks: Vec::new() }));
+    content.add_list((
+        MASK_LAYERS_LIST.to_owned(),
+        ListContent { active, rows, arrival: None, checks: Vec::new(), icons: Vec::new() },
+    ));
 }
 
 pub fn mask_panel_reads(mask: &MaskData) -> [(&'static str, ShownValue); 3] {

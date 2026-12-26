@@ -65,7 +65,7 @@ fn camera_rows(strip: &Strip) -> Option<ListContent> {
     let rows: Vec<String> = (1..strip.channel).map(|camera| camera.to_string()).collect();
     let active = usize::try_from(strip.multicam_source - 1).ok().filter(|index| *index < rows.len());
 
-    Some(ListContent { rows, active, arrival: None, checks: Vec::new() })
+    Some(ListContent { rows, active, arrival: None, checks: Vec::new(), icons: Vec::new() })
 }
 
 pub fn add_strip_tab_content(engine: &dyn SnapshotReads, content: &mut PropertiesContent) {

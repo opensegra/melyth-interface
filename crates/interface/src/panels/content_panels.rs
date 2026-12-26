@@ -569,7 +569,13 @@ mod tests {
             }],
             lists: BTreeMap::from([(
                 "vertex_groups".to_owned(),
-                ListContent { rows: vec!["Group".to_owned()], active: Some(0), arrival: None, checks: Vec::new() },
+                ListContent {
+                    rows: vec!["Group".to_owned()],
+                    active: Some(0),
+                    arrival: None,
+                    checks: Vec::new(),
+                    icons: Vec::new(),
+                },
             )]),
             ..PropertiesContent::default()
         }
@@ -663,7 +669,13 @@ mod tests {
 
         content.add_list((
             "shape_keys".to_owned(),
-            ListContent { rows: vec!["Basis".to_owned()], active: Some(0), arrival: None, checks: Vec::new() },
+            ListContent {
+                rows: vec!["Basis".to_owned()],
+                active: Some(0),
+                arrival: None,
+                checks: Vec::new(),
+                icons: Vec::new(),
+            },
         ));
 
         let panels = panels_with_content("data", &content);
@@ -741,7 +753,7 @@ mod tests {
 
         content.lists = BTreeMap::from([(
             list_id.to_owned(),
-            ListContent { rows, active: None, arrival: None, checks: Vec::new() },
+            ListContent { rows, active: None, arrival: None, checks: Vec::new(), icons: Vec::new() },
         )]);
 
         let panels = panels_with_content("data", &content);

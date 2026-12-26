@@ -48,7 +48,13 @@ fn object_content(object: &str, recorded: &str, data_table: &str, tool_table: &s
         data_block_names: vec![("data".to_owned(), format!("{data_root}.name"))],
         lists: BTreeMap::from([(
             "material_slots".to_owned(),
-            ListContent { rows: vec!["Material".to_owned()], active: Some(0), arrival: None, checks: Vec::new() },
+            ListContent {
+                rows: vec!["Material".to_owned()],
+                active: Some(0),
+                arrival: None,
+                checks: Vec::new(),
+                icons: Vec::new(),
+            },
         )]),
         ..PropertiesContent::default()
     }

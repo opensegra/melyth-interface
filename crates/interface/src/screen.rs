@@ -36,6 +36,7 @@ pub mod menu_row_arrivals;
 pub mod menu_search;
 pub mod menu_setting_rows;
 pub mod named_row_menus;
+pub mod naming_place_of_area;
 pub mod node_add_menus;
 pub mod notice_region;
 pub mod operator_enum_menu;

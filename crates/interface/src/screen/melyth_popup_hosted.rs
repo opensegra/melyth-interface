@@ -23,6 +23,8 @@ pub const POPOVER_SAMPLE_COUNT: u32 = 2;
 pub enum PickerRequest {
     Choices { owner: PopupId, control_id: String, options: Vec<ChoiceOption>, below: PointRect },
     Operations { owner: PopupId, control_id: String, choices: Vec<OperationChoice>, below: PointRect },
+    RecordedMenu { owner: PopupId, control_id: String, menu: String, below: PointRect },
+    Close { popup: PopupId },
     IconGrid { owner: PopupId, control_id: String, cells: Vec<IconGridCell>, chosen: Option<String>, below: PointRect },
 }
 
@@ -65,6 +67,7 @@ pub fn hosted_size(popover: &HostedPopover, atlas: &mut GlyphAtlas) -> (f32, f32
         HostedPopover::Animation(host) => host.region.preferred_size_points(),
         HostedPopover::Media(host) => host.region.preferred_size(atlas),
         HostedPopover::Browser(host) => host.region.preferred_size_points(),
+        HostedPopover::Panel(host) => host.region.preferred_size(atlas),
     }
 }
 
@@ -80,6 +83,7 @@ pub fn laid_out_hosted<'host>(
         HostedPopover::Animation(host) => host.region.laid_out(&view, atlas),
         HostedPopover::Media(host) => host.region.laid_out(&view, atlas),
         HostedPopover::Browser(host) => host.region.laid_out(&view, atlas),
+        HostedPopover::Panel(host) => host.region.laid_out(&view, atlas),
     }
 }
 

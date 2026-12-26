@@ -29,6 +29,7 @@ fn checked_list(listed: &CheckedRows, indices: &[usize], check: &str) -> ListCon
         active: listed.rows.active.and_then(|active| indices.iter().position(|index| *index == active)),
         arrival: None,
         checks: indices.iter().map(|index| format!("{check}{index}")).collect(),
+        icons: Vec::new(),
     }
 }
 

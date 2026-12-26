@@ -338,6 +338,8 @@ node	body	2			property	property.extension_type	WindowManager.extension_type		cho
 node	body	2			separator
 node	body	2			property	property.extension_use_filter	WindowManager.extension_use_filter		toggle	0		FILTER
 node	body	2			separator
+node	body	2			operator	popover.USERPREF_PT_extensions_repos	Repositories		
+node	body	2			separator
 node	body	2			submenu	USERPREF_MT_extensions_settings	Extension Settings	DOWNARROW_HLT	
 node	body	0			label	Online Extensions
 node	body	0			label	Internet access is required to install and update online extensions. 

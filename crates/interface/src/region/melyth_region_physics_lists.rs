@@ -27,7 +27,7 @@ pub const DYNAMIC_PAINT_CARD: &str = "DYNAMIC_PAINT";
 pub fn listed(rows: PhysicsListRows) -> ListContent {
     let active = Some(rows.active).filter(|index| *index < rows.rows.len());
 
-    ListContent { rows: rows.rows, active, arrival: None, checks: Vec::new() }
+    ListContent { rows: rows.rows, active, arrival: None, checks: Vec::new(), icons: Vec::new() }
 }
 
 pub fn add_physics_card_lists(part: Option<&PartPhysicsFacts>, content: &mut PropertiesContent) {

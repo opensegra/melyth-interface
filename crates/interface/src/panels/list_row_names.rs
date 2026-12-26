@@ -15,8 +15,9 @@ use crate::region::melyth_region_lists::{
 use crate::region::scene_list_rows::{LINE_SETS, RENDER_VIEWS};
 
 pub const ROW_NAME_PREFIX: &str = "list_row_name.";
+pub const REPOSITORIES: &str = "repos";
 const ASSET_TAGS: &str = "tags";
-const RENAMED_LISTS: [&str; 13] = [
+const RENAMED_LISTS: [&str; 14] = [
     LAYER_TREE_LIST,
     VERTEX_GROUPS,
     UV_LAYERS,
@@ -30,6 +31,7 @@ const RENAMED_LISTS: [&str; 13] = [
     LINE_SETS,
     KEYING_SETS,
     ASSET_TAGS,
+    REPOSITORIES,
 ];
 
 pub fn row_name_path(row: &ListRowOperator) -> String {
