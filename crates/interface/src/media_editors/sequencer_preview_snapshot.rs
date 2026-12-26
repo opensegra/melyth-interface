@@ -1,3 +1,5 @@
+use melyth_engine_session::preview_pictures::StripTextEditMarks;
+use melyth_engine_session::render_slots_view::MetadataBoxes;
 use melyth_interface_draw::draw_list::PictureId;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
@@ -125,6 +127,8 @@ pub struct SequencerPreview {
     pub frame_overlay: Option<PreviewFrameOverlay>,
     pub zooms_to_fit: bool,
     pub edits_text: bool,
+    pub text_marks: Option<StripTextEditMarks>,
+    pub metadata: MetadataBoxes,
 }
 
 impl SequencerPreview {

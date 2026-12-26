@@ -6,7 +6,11 @@ use melyth_interface::animation_editors::animation_editors_region::AnimationEdit
 use melyth_interface::animation_editors::animation_snapshot::{
     AnimationEditorsSnapshot, ChannelLine, ChannelLineKind, CurveKeyPoint, CurveLine, FrameRange,
 };
+use melyth_interface::animation_editors::editor_colours::baked_end_colour;
+use melyth_interface::glyph_atlas::GlyphAtlas;
 use melyth_interface::hit_path::region_event::RegionEvent;
+use melyth_interface::layout::region_view::RegionView;
+use melyth_interface_draw::draw_list::DrawItem;
 
 fn curve(key: &str, index: u32, selected: bool) -> CurveLine {
     let reference = CurveRef {
@@ -30,6 +34,7 @@ fn curve(key: &str, index: u32, selected: bool) -> CurveLine {
         points: vec![CurveKeyPoint { frame: 40.0, ..CurveKeyPoint::default() }],
         samples: Vec::new(),
         sampled: FrameRange { first: 0.0, last: 100.0 },
+        baked_ends: None,
     }
 }
 
@@ -131,4 +136,25 @@ fn local_view_needs_a_selected_curve_and_is_not_for_drivers() {
 
     assert!(!region_of(AnimationEditorKind::Graph, unselected).toggle_local_view(true));
     assert!(!region_of(AnimationEditorKind::Drivers, two_curves()).toggle_local_view(true));
+}
+
+#[test]
+fn a_baked_curve_shows_a_cross_at_both_ends() -> Result<(), Box<dyn std::error::Error>> {
+    let mut atlas = GlyphAtlas::new(&std::fs::read("/System/Library/Fonts/SFNS.ttf")?, 2.0)?;
+    let mut baked = two_curves();
+
+    for line in &mut baked.curves {
+        line.points.clear();
+        line.baked_ends = Some([[10.0, 0.0], [90.0, 0.0]]);
+    }
+
+    let mut region = region_of(AnimationEditorKind::Graph, baked);
+    let view = RegionView { width_points: 1200.0, height_points: 400.0, scroll_y_points: 0.0 };
+    let diagonals = |colour| move |shown: &&DrawItem| matches!(shown, DrawItem::Line(line) if line.colour == colour && line.from.x != line.to.x && line.from.y != line.to.y);
+    let items = region.laid_out(&view, &mut atlas).draw.items.clone();
+
+    assert_eq!(items.iter().filter(diagonals(baked_end_colour(true))).count(), 4);
+    assert_eq!(items.iter().filter(diagonals(baked_end_colour(false))).count(), 4);
+
+    Ok(())
 }

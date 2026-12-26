@@ -30,6 +30,7 @@ use crate::image_editor::popover_layout::{OpenPopover, PopoverKind};
 use crate::image_editor::uv_editor_tools::{OneShotSelect, UvModalKind};
 use crate::image_editor::uv_modal::{PICK_RADIUS_POINTS, UvModal, begin_gesture};
 use crate::image_editor::uv_sculpt_radial::{begin_sculpt_radial, confirm_sculpt_radial, sculpt_radial_target_of};
+use crate::image_editor::uv_stitch_modal::stitched;
 use crate::image_editor::widget_commands::{
     WidgetCommandContext, open_new_image_dialog, open_resize_dialog, translate_widget_command,
 };
@@ -168,7 +169,7 @@ impl ImageEditorRegion {
     fn follows_pointer(&self) -> bool {
         matches!(&self.gesture, Some(CanvasGesture::Modal(modal)) if modal.follows_pointer)
             || matches!(&self.gesture, Some(CanvasGesture::Annotate(annotation)) if annotation.is_polygon())
-            || matches!(&self.gesture, Some(CanvasGesture::Radial(_)))
+            || matches!(&self.gesture, Some(CanvasGesture::Radial(_) | CanvasGesture::Stitch(_)))
     }
 
     fn move_pointer(&mut self, event: &RegionEvent, point: RegionPoint) -> RegionReply {
@@ -224,6 +225,10 @@ impl ImageEditorRegion {
                 self.forget_layout();
 
                 return redraw_with(Vec::new());
+            }
+
+            if button == LogicalPointerButton::Middle && self.stitch_request().is_some() {
+                return RegionReply::default();
             }
 
             let cancels = button != LogicalPointerButton::Primary;
@@ -423,6 +428,9 @@ impl ImageEditorRegion {
             }
             Some(CanvasGesture::Annotate(annotation)) => finish_annotate(&self.gesture_context(), &annotation),
             Some(CanvasGesture::Radial(radial)) if !cancels => confirm_sculpt_radial(&radial),
+            Some(CanvasGesture::Stitch(stitch)) if !cancels => {
+                vec![stitched(&stitch, self.snapshot.uv_stitch.as_ref())]
+            }
             Some(other) if cancels => cancel_canvas(&mut self.settings, other),
             _ => Vec::new(),
         };
@@ -572,6 +580,7 @@ impl ImageEditorRegion {
             MenuEffect::Toggle(toggle) => self.toggle_local(toggle),
             MenuEffect::Command(command) => return vec![engine(&command)],
             MenuEffect::StartModal(kind) => return self.start_modal(kind, false),
+            MenuEffect::Stitch => self.start_stitch(),
             MenuEffect::RipMove => return self.start_modal(UvModalKind::Move, true),
             MenuEffect::OneShot(one_shot) => self.settings.one_shot_select = one_shot,
             MenuEffect::Box(purpose) => self.settings.boxing = Some(purpose),
@@ -595,6 +604,10 @@ impl ImageEditorRegion {
     }
 
     fn scroll(&mut self, point: RegionPoint, delta_x: f32, delta_y: f32) -> RegionReply {
+        if let Some(reply) = self.scroll_stitch_limit(delta_y) {
+            return reply;
+        }
+
         let geometry = self.geometry();
         if let Some(sidebar) = geometry.sidebar.filter(|sidebar| sidebar.contains(point)) {
             let largest = (self.sidebar_content_points - sidebar.height).max(0.0);
@@ -648,6 +661,7 @@ impl ImageEditorRegion {
             "g" if !commanded => ImageMenuItem::TransformTranslate,
             "r" if !commanded => ImageMenuItem::TransformRotate,
             "s" if !commanded => ImageMenuItem::TransformResize,
+            "v" if modifiers.option => ImageMenuItem::UvStitch,
             "v" if !commanded => ImageMenuItem::UvRipMove,
             "a" if modifiers.option => ImageMenuItem::UvSelectAllDeselect,
             "a" => ImageMenuItem::UvSelectAllSelect,
@@ -700,6 +714,9 @@ impl ImageEditorRegion {
         }
         if (key == "return" || key == "enter") && self.follows_pointer() {
             return self.finish_modal(false);
+        }
+        if let Some(reply) = self.press_stitch_key(key, modifiers) {
+            return reply;
         }
 
         let view_item = match key {

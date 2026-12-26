@@ -1,4 +1,5 @@
 use melyth_action_values::data_keys::DataKey;
+use melyth_action_values::text_buffer::syntax_language::SyntaxLanguage;
 
 use crate::text_editors::char_advances::DEFAULT_TAB_WIDTH;
 
@@ -20,7 +21,7 @@ pub struct ShownText {
     pub body: String,
     pub revision: u64,
     pub file_path: Option<String>,
-    pub is_python: bool,
+    pub language: Option<SyntaxLanguage>,
     pub caret: TextSpot,
     pub anchor: TextSpot,
 }

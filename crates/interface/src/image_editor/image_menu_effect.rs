@@ -24,6 +24,7 @@ pub enum MenuEffect {
     Command(ImageEditorCommand),
     StartModal(UvModalKind),
     RipMove,
+    Stitch,
     OneShot(OneShotSelect),
     Box(BoxPurpose),
     NewImage,

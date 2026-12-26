@@ -311,6 +311,7 @@ pub struct CurveLine {
     pub points: Vec<CurveKeyPoint>,
     pub samples: Vec<f32>,
     pub sampled: FrameRange,
+    pub baked_ends: Option<[[f32; 2]; 2]>,
 }
 
 impl CurveLine {
@@ -553,6 +554,7 @@ mod tests {
             points,
             samples: Vec::new(),
             sampled: FrameRange { first: 0.0, last: 1.0 },
+            baked_ends: None,
         }
     }
 

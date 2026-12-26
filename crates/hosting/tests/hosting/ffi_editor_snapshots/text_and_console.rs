@@ -1,6 +1,7 @@
 use crate::hosted_engine::engine_of;
 use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::scrollback_line::ScrollbackKind;
+use melyth_action_values::text_buffer::syntax_language::SyntaxLanguage;
 use melyth_actions::actions_text::console_action::ConsoleAction;
 use melyth_actions::operator_ids::Action;
 use melyth_application::action_composition::apply_action;
@@ -129,7 +130,11 @@ fn the_text_editors_new_button_adds_a_text_and_the_snapshot_shows_it() {
     let text = shown.text.expect("New shows the text it added");
 
     assert_eq!(text.name, "Text");
-    assert!(text.is_python, "an unnamed text takes Python highlighting, as language_of_text_name defaults to Python");
+    assert_eq!(
+        text.language,
+        Some(SyntaxLanguage::Python),
+        "an unnamed text takes Python highlighting, as language_of_text_name defaults to Python"
+    );
     assert_eq!(text.caret, TextSpot::default(), "a new text's curl/curc start at the top (text.cc BKE_text_add)");
     assert_eq!(hosted_project_of(melyth.engine.as_ref()).expect("the host holds an engine").texts().len(), 1);
 }

@@ -4,6 +4,7 @@ use melyth_action_values::sequencer::strip::Strip;
 use melyth_action_values::sequencer::strip::StripColorTag;
 use melyth_action_values::sequencer::strip::id::StripId;
 use melyth_action_values::sequencer::strip::kind::StripKind as EngineStripKind;
+use melyth_action_values::sequencer::strip::retiming_key::RetimingKey;
 use melyth_action_values::sequencer::strip::sequence_editor::SequenceEditor;
 use melyth_application::engine_connection::connect_application_engine;
 use melyth_application::engine_host::hosted_project_of;
@@ -224,4 +225,32 @@ fn a_channel_widget_sets_the_channels_mute_and_lock() {
 
     assert!(!channels.is_muted(3), "the mute widget unmutes a muted channel");
     assert!(channels.is_locked(1), "the lock widget locks an unlocked channel");
+}
+
+#[test]
+fn a_strip_that_shows_retiming_brings_its_keys_and_segments() {
+    let mut melyth = with_two_strips();
+    let mut editor = editor_of(&melyth).clone();
+    let key = |strip_frame_index: f64, retiming_factor: f32, selected: bool| RetimingKey {
+        strip_frame_index,
+        retiming_factor,
+        selected,
+        ..RetimingKey::default()
+    };
+    let mut strips = editor.strips.into_vec();
+
+    strips[0].flags.show_retiming = true;
+    strips[0].retiming_keys = vec![key(0.0, 0.0, false), key(10.0, 0.5, true)];
+    editor.strips = strips.into();
+
+    engine_of(&mut melyth)
+        .execute(Command::SetSequenceEditor { editor: Some(Box::new(editor)) }, Source::User, None)
+        .unwrap_or_else(|error| panic!("{error}"));
+
+    let (shown, _, _) = shown_strips(&mut melyth);
+    let retiming = shown[0].retiming.as_ref().unwrap_or_else(|| panic!("the first strip shows its retiming"));
+
+    assert!(retiming.keys.iter().any(|key| key.frame == 20 && key.selected), "{:?}", retiming.keys);
+    assert!(retiming.segments.iter().any(|segment| (segment.from, segment.to) == (10, 20) && segment.selected));
+    assert_eq!(shown[1].retiming, None, "an effect that hides its keys has none");
 }

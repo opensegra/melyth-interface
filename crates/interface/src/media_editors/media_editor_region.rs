@@ -24,6 +24,7 @@ use melyth_interface_orchestrator::annotation_gesture::AnnotationGesture;
 
 use self::annotation::{MediaAnnotation, lay_out_annotations};
 use self::mask_transform::MaskTransform;
+use self::retiming_press::RetimingPress;
 use self::scrubbing::lay_out_scrubbing_region;
 
 use crate::media_editors::canvas_layout::{lay_out_clip_canvas, lay_out_notice};
@@ -55,6 +56,7 @@ enum PointerGesture {
     Scrub { gesture: u64, frame: i64, across_range: bool },
     Pan { last: RegionPoint },
     StripPress { start: RegionPoint, offset: StripOffset, was_selected: bool, extend: bool, dragging: bool },
+    RetimingPress(RetimingPress),
     BackgroundPress,
     Widget { widget: WidgetId, press: MediaWidgetPress },
     Panels(PanelSide),
@@ -151,6 +153,7 @@ mod clip_view;
 mod mask_transform;
 mod media_editor_preview;
 mod media_part_tree;
+mod retiming_press;
 mod scrubbing;
 mod side_panels;
 mod strip_scrolling;
@@ -355,6 +358,10 @@ impl MediaEditorRegion {
             _ => None,
         };
 
+        let moved_key_frames = match &self.gesture {
+            Some(PointerGesture::RetimingPress(pressed)) => pressed.frames,
+            _ => 0,
+        };
         let mut painter = MediaPainter::new(&mut draw, &mut hits, atlas, &self.theme, self.hovered, pressed);
         let mut cuts = SectionCuts::default();
 
@@ -369,6 +376,7 @@ impl MediaEditorRegion {
                         frames: frame_view,
                         channel_scroll_points: self.channel_scroll_points,
                         offset,
+                        moved_key_frames,
                         overlays: self.snapshot.timeline_overlays,
                         cache_marks: &self.snapshot.cache_marks,
                     };
@@ -650,6 +658,9 @@ impl MediaEditorRegion {
             Some((_, _, PressedOperation::MediaWidget(MediaWidgetPress::Strip { strip }))) => {
                 self.press_strip(point, strip, modifiers.shift, reply);
             }
+            Some((_, _, PressedOperation::MediaWidget(MediaWidgetPress::RetimingKey { strip, frame }))) => {
+                self.press_retiming_key(point, (strip, frame), modifiers.shift, reply);
+            }
             Some((widget, true, PressedOperation::MediaWidget(press))) if is_chosen_in_region(&press) => {
                 self.gesture = Some(PointerGesture::Widget { widget, press });
                 self.forget_layout();
@@ -810,6 +821,12 @@ impl MediaEditorRegion {
                     reply.redraw = true;
                 }
             }
+            Some(PointerGesture::RetimingPress(pressed)) => {
+                if pressed.moved_to(point, points_per_frame) {
+                    self.forget_layout();
+                    reply.redraw = true;
+                }
+            }
             Some(PointerGesture::PreviewPan { last }) => {
                 let delta = RegionPoint { x: point.x - last.x, y: point.y - last.y };
 
@@ -879,6 +896,7 @@ impl MediaEditorRegion {
                 self.forget_layout();
                 reply.redraw = true;
             }
+            PointerGesture::RetimingPress(pressed) => self.release_retiming_key(pressed, reply),
             PointerGesture::BackgroundPress => {
                 if self.target_at(point).is_none() {
                     run_operator(reply, MediaEditorOperator::DeselectAllStrips.into());

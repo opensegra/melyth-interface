@@ -354,6 +354,7 @@ impl ImageEditorRegion {
             channels: self.settings.channels,
             wants_uv_layout: self.is_uv_editor || mode == ImageEditorMode::Paint,
             modified_edges: self.settings.shows_overlays && self.settings.shows_modified_edges,
+            stitch: self.stitch_request(),
             stretch: self.shows_stretch().then_some(StretchRequest { kind: self.settings.stretch_kind, aspect }),
             sample_pixel: self.settings.sample_pixel,
             sample_size: self.settings.sample_size,
@@ -397,6 +398,7 @@ impl ImageEditorRegion {
 
         self.snapshot = snapshot;
         self.snapshot_generation += 1;
+        self.end_stitch_without_preview();
         self.forget_layout();
     }
 

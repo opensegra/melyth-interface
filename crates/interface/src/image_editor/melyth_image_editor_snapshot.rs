@@ -45,7 +45,7 @@ use melyth_engine_session::compositor_gizmo_shown::CompositorGizmoView;
 use melyth_engine_session::metadata_picture::MetadataPicture;
 use melyth_engine_session::part_lists::NamedRows;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
-use melyth_engine_session::uv_layout::UvLayoutMesh;
+use melyth_engine_session::uv_layout::{UvLayoutMesh, UvStitchPreview};
 use melyth_engine_session::uv_layout_request::LayoutRequest;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_foundation::names::shown_fields::ShownField;
@@ -240,14 +240,19 @@ pub fn uv_layout_request(request: &SnapshotRequest, in_edit_mode: bool) -> Optio
         stretch: stretch.and_then(|wanted| named_variant::<UvStretchKind>(wanted.kind.identifier())),
         aspect: stretch.map_or(Vec2::ONE, |wanted| Vec2::from_array(wanted.aspect)),
         modified: editing && request.modified_edges,
+        stitch: request.stitch.filter(|_| editing),
     })
 }
 
-pub fn uv_meshes_of(engine: &dyn SnapshotReads, request: &SnapshotRequest, in_edit_mode: bool) -> Vec<UvMeshShown> {
-    let Some(layout_request) = uv_layout_request(request, in_edit_mode) else { return Vec::new() };
-    let Some(layout) = engine.uv_layout(&layout_request) else { return Vec::new() };
+pub fn uv_layout_shown(
+    engine: &dyn SnapshotReads,
+    request: &SnapshotRequest,
+    in_edit_mode: bool,
+) -> (Vec<UvMeshShown>, Option<UvStitchPreview>) {
+    let Some(layout_request) = uv_layout_request(request, in_edit_mode) else { return Default::default() };
+    let Some(layout) = engine.uv_layout(&layout_request) else { return Default::default() };
 
-    layout.meshes.iter().cloned().map(uv_mesh_of).collect()
+    (layout.meshes.iter().cloned().map(uv_mesh_of).collect(), layout.stitch.clone())
 }
 
 pub fn source_shown(source: ImageSource) -> ImageSourceShown {

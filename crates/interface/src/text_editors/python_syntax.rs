@@ -17,6 +17,7 @@ pub enum SyntaxKind {
     Comment,
     Decorator,
     Symbol,
+    Reserved,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -31,6 +32,8 @@ pub enum LineOpening {
     #[default]
     Code,
     InTripleQuote(char),
+    InString(char),
+    InBlockComment,
 }
 
 struct LineScanner<'line> {

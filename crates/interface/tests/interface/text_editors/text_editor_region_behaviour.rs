@@ -1,4 +1,5 @@
 use melyth_action_values::operator_connection::OperatorId;
+use melyth_action_values::text_buffer::syntax_language::SyntaxLanguage;
 use std::time::{Duration, Instant};
 
 use melyth_actions::actions_text::text_action::TextAction;
@@ -38,7 +39,7 @@ fn snapshot_with(body: &str) -> TextEditorSnapshot {
             body: body.to_owned(),
             revision: 1,
             file_path: None,
-            is_python: true,
+            language: Some(SyntaxLanguage::Python),
             caret: TextSpot::default(),
             anchor: TextSpot::default(),
         }),
@@ -709,7 +710,11 @@ fn run_script_without_the_python_driver_names_the_driver_rather_than_an_arrival(
     region.adopt(TextEditorSnapshot {
         runs_scripts: false,
         needs_python: Some(reason.clone()),
-        text: Some(ShownText { name: "script.py".to_owned(), is_python: true, ..ShownText::default() }),
+        text: Some(ShownText {
+            name: "script.py".to_owned(),
+            language: Some(SyntaxLanguage::Python),
+            ..ShownText::default()
+        }),
         ..snapshot_with("")
     });
 

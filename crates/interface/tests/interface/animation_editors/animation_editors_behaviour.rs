@@ -112,6 +112,7 @@ fn graph_snapshot() -> AnimationEditorsSnapshot {
             points,
             samples,
             sampled: FrameRange { first: -50.0, last: 150.0 },
+            baked_ends: None,
         }],
         view_range: Some(FrameRange { first: 0.0, last: 100.0 }),
         ..AnimationEditorsSnapshot::default()

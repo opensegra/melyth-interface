@@ -171,11 +171,19 @@ pub struct TimelineOverlays {
     pub strip_sources: bool,
     pub strip_durations: bool,
     pub strip_colour_tags: bool,
+    pub retiming: bool,
 }
 
 impl Default for TimelineOverlays {
     fn default() -> Self {
-        Self { grid: true, strip_names: true, strip_sources: true, strip_durations: true, strip_colour_tags: true }
+        Self {
+            grid: true,
+            strip_names: true,
+            strip_sources: true,
+            strip_durations: true,
+            strip_colour_tags: true,
+            retiming: true,
+        }
     }
 }
 
@@ -234,6 +242,7 @@ impl<'read> MediaAreaSettings<'read> {
             strip_sources: shows_overlays && self.shows(MediaAreaFlag::StripSources),
             strip_durations: shows_overlays && self.shows(MediaAreaFlag::StripDurations),
             strip_colour_tags: self.shows(MediaAreaFlag::StripColourTags),
+            retiming: shows_overlays,
         }
     }
 

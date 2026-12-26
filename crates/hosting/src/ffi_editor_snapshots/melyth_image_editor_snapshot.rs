@@ -22,8 +22,8 @@ use melyth_interface::image_editor::image_editor_snapshot::{
 use melyth_interface::image_editor::melyth_image_editor_snapshot::{
     COMPOSITING_WORKSPACE, RENDERING_WORKSPACE, active_paint_tool, clones_from_image, image_details,
     image_metadata_shown, image_views_shown, mask_shown, node_gizmo_of, paint_popovers, render_slots_shown, sampled,
-    scopes_of, shown_field_of, shown_line_histogram, shown_picture, uv_layout_request, uv_meshes_of, uv_sculpt_shown,
-    uv_tools_shown,
+    scopes_of, shown_field_of, shown_line_histogram, shown_picture, uv_layout_request, uv_layout_shown,
+    uv_sculpt_shown, uv_tools_shown,
 };
 use melyth_interface::region::annotation_panel::annotation_panel_shown;
 use melyth_interface::region::annotation_rows::AnnotationSubject;
@@ -146,7 +146,7 @@ pub fn image_editor_tool_patch(
     let mut next = previous.clone();
 
     next.uv_tools = uv_tools_shown(engine, in_edit_mode);
-    next.uv_meshes = uv_meshes_of(engine, &request, in_edit_mode);
+    (next.uv_meshes, next.uv_stitch) = uv_layout_shown(engine, &request, in_edit_mode);
     next.uv_sculpt = if in_edit_mode { uv_sculpt_shown(engine) } else { UvSculptShown::default() };
     next.active_paint_tool = paints.then(|| active_paint_tool(engine)).flatten();
     next.paint_header = if paints { paint_header_of(engine) } else { Vec::new() };
@@ -181,7 +181,7 @@ pub fn image_editor_snapshot(engine: &dyn SnapshotReads, area: &str, request: Sn
     });
     let picture = shown.map(|(picture, _, _)| picture);
     let uv_tools = uv_tools_shown(engine, in_edit_mode);
-    let uv_meshes = uv_meshes_of(engine, &request, in_edit_mode);
+    let (uv_meshes, uv_stitch) = uv_layout_shown(engine, &request, in_edit_mode);
     let paints = request.in_paint_mode;
     let image = picture.as_ref().map(|found| found.image);
     let mask_frame = request
@@ -203,6 +203,7 @@ pub fn image_editor_snapshot(engine: &dyn SnapshotReads, area: &str, request: Sn
         picture,
         uv_tools,
         uv_meshes,
+        uv_stitch,
         details,
         views,
         render_slots: render_slots_shown(engine),

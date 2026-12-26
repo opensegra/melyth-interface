@@ -22,6 +22,7 @@ use melyth_actions::operator_ids::Action;
 use melyth_actions::workflow::WorkflowAction;
 use melyth_actions_core::uv::uv_action::{UvAction, UvSculptTool, UvSelectOperation};
 use melyth_engine_session::radial_control::RadialControl;
+use melyth_engine_session::uv_layout_request::StitchPreviewRequest;
 use melyth_interface_orchestrator::annotation_gesture::AnnotationGesture;
 use melyth_screen_values::workspace::image_editor_mode::ImageEditorMode;
 
@@ -54,6 +55,7 @@ pub enum CanvasGesture {
     NodeGizmo(NodeGizmoPointerDrag),
     Mask(MaskGesture),
     Radial(RadialControl),
+    Stitch(StitchPreviewRequest),
     Ignored,
 }
 
@@ -511,7 +513,7 @@ pub fn move_canvas(
 
             Vec::new()
         }
-        CanvasGesture::Pan { .. } | CanvasGesture::Ignored => Vec::new(),
+        CanvasGesture::Pan { .. } | CanvasGesture::Stitch(_) | CanvasGesture::Ignored => Vec::new(),
     }
 }
 
@@ -654,6 +656,7 @@ pub fn release_canvas(
         | CanvasGesture::Cursor { .. }
         | CanvasGesture::Pan { .. }
         | CanvasGesture::Radial(_)
+        | CanvasGesture::Stitch(_)
         | CanvasGesture::Ignored => Vec::new(),
     }
 }

@@ -12,7 +12,7 @@ use melyth_action_values::document::text_buffer_block::TextPosition;
 use melyth_action_values::modeling::text_buffer_editing::DeleteKind;
 use melyth_action_values::scrollback_line::ScrollbackKind;
 use melyth_action_values::text_buffer::line_edit_kinds::LineMoveDirection;
-use melyth_action_values::text_buffer::syntax_language::{SyntaxLanguage, language_of_text_name};
+use melyth_action_values::text_buffer::syntax_language::{is_syntax_highlight_supported, language_of_text_name};
 use melyth_action_values::text_buffer::text_cursor::CursorMove;
 use melyth_actions::actions_text::text_action::TextAction;
 use melyth_actions::actions_text::text_editor_settings::TextEditorSettingsChange;
@@ -55,7 +55,7 @@ pub fn shown_text_of(text: &TextBlock) -> ShownText {
         name: text.name.clone(),
         revision: body_revision_of(&body),
         file_path: text.filepath.clone(),
-        is_python: language_of_text_name(&text.name) == SyntaxLanguage::Python,
+        language: is_syntax_highlight_supported(&text.name).then(|| language_of_text_name(&text.name)),
         caret: spot_of(text.caret),
         anchor: spot_of(text.anchor),
         body,
@@ -100,6 +100,7 @@ pub fn console_line_kind_of(kind: ScrollbackKind) -> ConsoleLineKind {
 pub fn info_row_kind_of(kind: InfoReportKind) -> InfoRowKind {
     match kind {
         InfoReportKind::Operation => InfoRowKind::Operation,
+        InfoReportKind::Property => InfoRowKind::Property,
         InfoReportKind::Info => InfoRowKind::Info,
         InfoReportKind::Warning => InfoRowKind::Warning,
         InfoReportKind::Error => InfoRowKind::Error,

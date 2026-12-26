@@ -153,8 +153,8 @@ node	body	2			column	0
 node	body	3			column	1
 node	body	4			property	property.back	Theme.graph_editor.space.back	Window Background	color		
 node	body	4			property	property.title	Theme.graph_editor.space.title	Title	color		
-node	body	4			property	property.text	Theme.graph_editor.space.text	Text	color		#3248
-node	body	4			property	property.text_hi	Theme.graph_editor.space.text_hi	Text Highlight	color		#3248
+node	body	4			property	property.text	Theme.graph_editor.space.text	Text	color		
+node	body	4			property	property.text_hi	Theme.graph_editor.space.text_hi	Text Highlight	color		
 node	body	3			column	1
 node	body	4			property	property.header	Theme.graph_editor.space.header	Header	color		
 node	body	4			property	property.header_text	Theme.graph_editor.space.header_text	Header Text	color		
@@ -174,12 +174,12 @@ node	body	4			property	property.editmesh_active	Theme.image_editor.editmesh_acti
 node	body	4			property	property.wire_edit	Theme.image_editor.wire_edit	Wire Edit	color		
 node	body	4			property	property.edge_select	Theme.image_editor.edge_select	Edge Select	color		
 node	body	4			property	property.scope_back	Theme.image_editor.scope_back	Scope Region Background	color		
-node	body	4			property	property.preview_stitch_face	Theme.image_editor.preview_stitch_face	Stitch Preview Face	color		#3248
-node	body	4			property	property.preview_stitch_edge	Theme.image_editor.preview_stitch_edge	Stitch Preview Edge	color		#3248
+node	body	4			property	property.preview_stitch_face	Theme.image_editor.preview_stitch_face	Stitch Preview Face	color		
+node	body	4			property	property.preview_stitch_edge	Theme.image_editor.preview_stitch_edge	Stitch Preview Edge	color		
 node	body	4			property	property.preview_stitch_vert	Theme.image_editor.preview_stitch_vert	Stitch Preview Vertex	color		
-node	body	4			property	property.preview_stitch_stitchable	Theme.image_editor.preview_stitch_stitchable	Stitch Preview Stitchable	color		#3248
-node	body	4			property	property.preview_stitch_unstitchable	Theme.image_editor.preview_stitch_unstitchable	Stitch Preview Unstitchable	color		#3248
-node	body	4			property	property.preview_stitch_active	Theme.image_editor.preview_stitch_active	Stitch Preview Active Island	color		#3248
+node	body	4			property	property.preview_stitch_stitchable	Theme.image_editor.preview_stitch_stitchable	Stitch Preview Stitchable	color		
+node	body	4			property	property.preview_stitch_unstitchable	Theme.image_editor.preview_stitch_unstitchable	Stitch Preview Unstitchable	color		
+node	body	4			property	property.preview_stitch_active	Theme.image_editor.preview_stitch_active	Stitch Preview Active Island	color		
 node	body	4			property	property.uv_shadow	Theme.image_editor.uv_shadow	Texture Paint/Modifier UVs	color		
 node	body	4			property	property.metadatabg	Theme.image_editor.metadatabg	Metadata Background	color		
 node	body	4			property	property.metadatatext	Theme.image_editor.metadatatext	Metadata Text	color		
@@ -212,8 +212,8 @@ node	body	4			property	property.info_warning_text	Theme.info.info_warning_text	W
 node	body	4			property	property.info_info_text	Theme.info.info_info_text	Info Icon Foreground	color		
 node	body	4			property	property.info_debug	Theme.info.info_debug	Debug Icon Background	color		#3248
 node	body	4			property	property.info_debug_text	Theme.info.info_debug_text	Debug Icon Foreground	color		#3248
-node	body	4			property	property.info_property	Theme.info.info_property	Property Icon Background	color		#3248
-node	body	4			property	property.info_property_text	Theme.info.info_property_text	Property Icon Foreground	color		#3248
+node	body	4			property	property.info_property	Theme.info.info_property	Property Icon Background	color		
+node	body	4			property	property.info_property_text	Theme.info.info_property_text	Property Icon Foreground	color		
 node	body	4			property	property.info_operator	Theme.info.info_operator	Operator Icon Background	color		
 node	body	4			property	property.info_operator_text	Theme.info.info_operator_text	Operator Icon Foreground	color		
 panel	preferences.themes	USERPREF_PT_theme_info_space	Theme Space	USERPREF_PT_theme_info	1	0		
@@ -477,7 +477,7 @@ node	body	4			property	property.syntax_builtin	Theme.text_editor.syntax_builtin	
 node	body	4			property	property.syntax_symbols	Theme.text_editor.syntax_symbols	Syntax Symbols	color		
 node	body	4			property	property.syntax_special	Theme.text_editor.syntax_special	Syntax Special	color		
 node	body	4			property	property.syntax_preprocessor	Theme.text_editor.syntax_preprocessor	Syntax Preprocessor	color		
-node	body	4			property	property.syntax_reserved	Theme.text_editor.syntax_reserved	Syntax Reserved	color		#3248
+node	body	4			property	property.syntax_reserved	Theme.text_editor.syntax_reserved	Syntax Reserved	color		
 node	body	4			property	property.syntax_comment	Theme.text_editor.syntax_comment	Syntax Comment	color		
 node	body	4			property	property.syntax_string	Theme.text_editor.syntax_string	Syntax String	color		
 node	body	4			property	property.syntax_numbers	Theme.text_editor.syntax_numbers	Syntax Numbers	color		
@@ -527,14 +527,14 @@ node	body	4			property	property.mask_strip	Theme.sequence_editor.mask_strip	Mask
 node	body	4			property	property.text_strip	Theme.sequence_editor.text_strip	Text Strip	color		
 node	body	4			property	property.active_strip	Theme.sequence_editor.active_strip	Active Strip	color		
 node	body	4			property	property.selected_strip	Theme.sequence_editor.selected_strip	Selected Strips	color		
-node	body	4			property	property.keyframe_border	Theme.sequence_editor.keyframe_border	Keyframe Border	color		#3248
-node	body	4			property	property.keyframe_border_selected	Theme.sequence_editor.keyframe_border_selected	Keyframe Border Selected	color		#3248
+node	body	4			property	property.keyframe_border	Theme.sequence_editor.keyframe_border	Keyframe Border	color		
+node	body	4			property	property.keyframe_border_selected	Theme.sequence_editor.keyframe_border_selected	Keyframe Border Selected	color		
 node	body	4			property	property.preview_back	Theme.sequence_editor.preview_back	Preview Background	color		
-node	body	4			property	property.metadatabg	Theme.sequence_editor.metadatabg	Metadata Background	color		#3248
-node	body	4			property	property.metadatatext	Theme.sequence_editor.metadatatext	Metadata Text	color		#3248
+node	body	4			property	property.metadatabg	Theme.sequence_editor.metadatabg	Metadata Background	color		
+node	body	4			property	property.metadatatext	Theme.sequence_editor.metadatatext	Metadata Text	color		
 node	body	4			property	property.row_alternate	Theme.sequence_editor.row_alternate	Alternate Rows	color		
-node	body	4			property	property.text_strip_cursor	Theme.sequence_editor.text_strip_cursor	Text Strip Cursor	color		#3248
-node	body	4			property	property.selected_text	Theme.sequence_editor.selected_text	Selected Text	color		#3248
+node	body	4			property	property.text_strip_cursor	Theme.sequence_editor.text_strip_cursor	Text Strip Cursor	color		
+node	body	4			property	property.selected_text	Theme.sequence_editor.selected_text	Selected Text	color		
 panel	preferences.themes	USERPREF_PT_theme_sequence_editor_space	Theme Space	USERPREF_PT_theme_sequence_editor	1	0		
 node	body	0			row	0
 node	body	1			column	0

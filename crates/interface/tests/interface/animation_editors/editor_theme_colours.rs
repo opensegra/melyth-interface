@@ -25,6 +25,7 @@ fn curve(active: bool, selected: [bool; 3]) -> CurveLine {
         points: selected.map(|selected| CurveKeyPoint { selected, ..CurveKeyPoint::default() }).to_vec(),
         samples: Vec::new(),
         sampled: FrameRange { first: 0.0, last: 1.0 },
+        baked_ends: None,
     }
 }
 

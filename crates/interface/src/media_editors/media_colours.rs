@@ -93,6 +93,35 @@ pub fn selected_strip() -> Rgba {
 
     HELD.drawn()
 }
+pub const RETIMING_SEGMENT: Rgba = rgba_of_hex(0x0000_0019);
+pub const RETIMING_SEGMENT_SELECTED: Rgba = rgba_of_hex(0xa67f_33ff);
+
+static RETIMING_KEY_BORDER_OF: [DrawnColour; 2] =
+    [DrawnColour::new("sequence_editor.keyframe_border"), DrawnColour::new("sequence_editor.keyframe_border_selected")];
+
+pub fn retiming_key_border(selected: bool) -> Rgba {
+    RETIMING_KEY_BORDER_OF[usize::from(selected)].rgba()
+}
+pub fn preview_metadata_back() -> Rgba {
+    static HELD: DrawnColour = DrawnColour::new("sequence_editor.metadatabg");
+
+    HELD.rgba()
+}
+pub fn preview_metadata_text() -> Rgba {
+    static HELD: DrawnColour = DrawnColour::new("sequence_editor.metadatatext");
+
+    HELD.rgba()
+}
+pub fn text_strip_cursor() -> Rgba {
+    static HELD: DrawnColour = DrawnColour::new("sequence_editor.text_strip_cursor");
+
+    HELD.rgba()
+}
+pub fn text_strip_selection() -> Rgba {
+    static HELD: DrawnColour = DrawnColour::new("sequence_editor.selected_text");
+
+    HELD.rgba()
+}
 pub const STRIP_TEXT: Rgba = rgba_of_hex(0xffff_ffff);
 pub const STRIP_TEXT_IDLE: Rgba = rgba_of_hex(0x0000_00ff);
 pub const STRIP_TEXT_MUTED: Rgba = rgba_of_hex(0xc0c0_c0ff);

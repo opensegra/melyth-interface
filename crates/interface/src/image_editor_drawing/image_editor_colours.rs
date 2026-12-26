@@ -78,6 +78,31 @@ pub fn uv_edge_selected_colour() -> Rgba {
 
     HELD.drawn()
 }
+pub fn stitch_face_colour() -> Rgba {
+    static HELD: DrawnColour = DrawnColour::new("image_editor.preview_stitch_face");
+
+    HELD.rgba()
+}
+pub fn stitch_edge_colour() -> Rgba {
+    static HELD: DrawnColour = DrawnColour::new("image_editor.preview_stitch_edge");
+
+    HELD.rgba()
+}
+pub fn stitch_stitchable_colour() -> Rgba {
+    static HELD: DrawnColour = DrawnColour::new("image_editor.preview_stitch_stitchable");
+
+    HELD.rgba()
+}
+pub fn stitch_unstitchable_colour() -> Rgba {
+    static HELD: DrawnColour = DrawnColour::new("image_editor.preview_stitch_unstitchable");
+
+    HELD.rgba()
+}
+pub fn stitch_active_colour() -> Rgba {
+    static HELD: DrawnColour = DrawnColour::new("image_editor.preview_stitch_active");
+
+    HELD.rgba()
+}
 pub fn uv_vertex_colour() -> Rgba {
     static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Image, "vertex", rgba_of_hex(0x0000_00ff));
 

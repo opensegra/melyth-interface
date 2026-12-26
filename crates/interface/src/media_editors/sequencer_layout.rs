@@ -30,6 +30,7 @@ use crate::media_editors::media_geometry::{
     CHANNEL_HEIGHT_POINTS, LARGEST_CHANNEL, MediaGeometry, SCRUB_HEIGHT_POINTS,
 };
 use crate::media_editors::media_painter::MediaPainter;
+use crate::media_editors::retiming_keys::{StripPlace, paint_retiming};
 use crate::media_editors::time_strip::{SMALLEST_GRID_GAP_POINTS, TimeStrip, paint_playhead, paint_ruler};
 use crate::region::frame_clock::FrameClock;
 use crate::window_bars::bar_cells::BarCell;
@@ -71,6 +72,7 @@ pub struct SequencerView<'shown> {
     pub frames: FrameView,
     pub channel_scroll_points: f32,
     pub offset: Option<&'shown StripOffset>,
+    pub moved_key_frames: i64,
     pub overlays: TimelineOverlays,
     pub cache_marks: &'shown CacheMarks,
 }
@@ -404,6 +406,16 @@ fn paint_strips(painter: &mut MediaPainter<'_>, geometry: &MediaGeometry, view: 
             enabled: true,
             ..HitTarget::default()
         });
+
+        if view.overlays.retiming {
+            let place = StripPlace {
+                rect,
+                points_per_frame: view.frames.points_per_frame(),
+                moved_key_frames: view.moved_key_frames,
+            };
+
+            paint_retiming(painter, strip, &place);
+        }
     }
 }
 

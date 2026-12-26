@@ -1,6 +1,7 @@
 use std::collections::BTreeSet;
 
 use melyth_actions_core::action_performed::report::ReportLevel;
+use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
@@ -12,6 +13,7 @@ pub const INFO_LOG_CAPACITY: usize = 500;
 #[serde(rename_all = "snake_case")]
 pub enum InfoReportKind {
     Operation,
+    Property,
     Info,
     Warning,
     Error,
@@ -29,6 +31,7 @@ impl InfoReportKind {
     pub fn banner_icon(self) -> &'static str {
         match self {
             InfoReportKind::Operation => "CHECKMARK",
+            InfoReportKind::Property => "OPTIONS",
             InfoReportKind::Info => "STATUS_INFO_FILLED",
             InfoReportKind::Warning => "STATUS_WARNING_FILLED",
             InfoReportKind::Error => "STATUS_ERROR_FILLED",
@@ -40,6 +43,7 @@ impl InfoReportKind {
     pub fn icon(self) -> &'static str {
         match self {
             InfoReportKind::Operation => "CHECKMARK",
+            InfoReportKind::Property => "OPTIONS",
             InfoReportKind::Info => "INFO",
             InfoReportKind::Warning => "ERROR",
             InfoReportKind::Error => "CANCEL",
@@ -91,6 +95,30 @@ pub struct InfoLog {
     selected: BTreeSet<i64>,
     banner: Option<InfoReport>,
     next_id: i64,
+    #[serde(skip)]
+    property_path: String,
+    #[serde(skip)]
+    property_gesture: Option<u64>,
+}
+
+fn listed(words: impl Iterator<Item = String>) -> String {
+    format!("({})", words.collect::<Vec<_>>().join(", "))
+}
+
+fn flag_word(on: bool) -> String {
+    if on { "True" } else { "False" }.to_owned()
+}
+
+fn assigned_text(shown: &ShownValue) -> String {
+    match shown {
+        ShownValue::Flag(on) => flag_word(*on),
+        ShownValue::Whole(whole) => whole.to_string(),
+        ShownValue::Real(real) => real.to_string(),
+        ShownValue::Flags(flags) => listed(flags.iter().map(|on| flag_word(*on))),
+        ShownValue::Reals(reals) => listed(reals.iter().map(f64::to_string)),
+        ShownValue::Choice(text) | ShownValue::Text(text) => format!("{text:?}"),
+        ShownValue::Missing => "None".to_owned(),
+    }
 }
 
 impl InfoLog {
@@ -110,7 +138,7 @@ impl InfoLog {
         let report = InfoReport { id: self.next_id, kind, text: text.to_owned() };
 
         self.reports.push(report.clone());
-        if kind != InfoReportKind::Operation {
+        if !matches!(kind, InfoReportKind::Operation | InfoReportKind::Property) {
             self.banner = Some(report);
         }
 
@@ -124,6 +152,23 @@ impl InfoLog {
                 self.selected.remove(&id);
             }
         }
+    }
+
+    pub fn record_property(&mut self, path: &str, shown: &ShownValue, gesture: Option<u64>) {
+        let text = format!("{path} = {}", assigned_text(shown));
+
+        if gesture.is_some()
+            && gesture == self.property_gesture
+            && path == self.property_path
+            && let Some(last) = self.reports.last_mut().filter(|last| last.kind == InfoReportKind::Property)
+        {
+            last.text = text;
+            return;
+        }
+
+        self.record(InfoReportKind::Property, &text);
+        path.clone_into(&mut self.property_path);
+        self.property_gesture = gesture;
     }
 
     pub fn pick(&mut self, id: Option<i64>, extend: bool) {

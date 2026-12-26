@@ -7,12 +7,13 @@ use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use crate::text_editors::char_advances::{CharAdvances, column_after, with_tabs_as_spaces};
 use crate::text_editors::editor_header::HEADER_HEIGHT_POINTS;
 use crate::text_editors::editor_painter::EditorPainter;
-use crate::text_editors::python_syntax::{LineOpening, SyntaxKind, colour_python_line};
+use crate::text_editors::language_syntax::colour_line;
+use crate::text_editors::python_syntax::{LineOpening, SyntaxKind};
 use crate::text_editors::text_buffer::{CharacterTextPosition, TextBuffer};
 use crate::text_editors::text_editors_colours::{
     LINE_NUMBER_CURRENT, TEXT_CURRENT_LINE, footer_text, header_back, header_rule, line_number_back, line_number_text,
-    syntax_comment, syntax_decorator, syntax_keyword, syntax_number, syntax_special, syntax_string, syntax_symbol,
-    text_back, text_cursor, text_plain, text_selection, with_alpha,
+    syntax_comment, syntax_decorator, syntax_keyword, syntax_number, syntax_reserved, syntax_special, syntax_string,
+    syntax_symbol, text_back, text_cursor, text_plain, text_selection, with_alpha,
 };
 use crate::text_editors::text_rows::{TextRow, TextRows};
 
@@ -179,7 +180,7 @@ pub struct TextBodyView<'view> {
     pub scroll_x: f32,
     pub scroll_y: f32,
     pub has_text: bool,
-    pub colours_python: bool,
+    pub language: Option<SyntaxLanguage>,
     pub focused: bool,
 }
 
@@ -193,6 +194,7 @@ fn colour_of(kind: SyntaxKind) -> Rgba {
         SyntaxKind::Comment => syntax_comment(),
         SyntaxKind::Decorator => syntax_decorator(),
         SyntaxKind::Symbol => syntax_symbol(),
+        SyntaxKind::Reserved => syntax_reserved(),
     }
 }
 
@@ -263,7 +265,7 @@ impl TextBodyView<'_> {
         let baseline = self.baseline_of(painter, index);
         let characters: Vec<char> = text.chars().collect();
         let start_x = self.text_x();
-        if !(self.settings.highlights_syntax && self.colours_python) {
+        let Some(language) = self.language.filter(|_| self.settings.highlights_syntax) else {
             painter.push_mono_text(
                 span_text(&characters, row.start_chars, row.end_chars, self.advances.tab_width()),
                 RegionPoint { x: start_x, y: baseline },
@@ -271,10 +273,10 @@ impl TextBodyView<'_> {
                 text_plain(),
             );
             return;
-        }
+        };
 
         let opening = self.openings.get(row.line).copied().unwrap_or_default();
-        let (spans, _) = colour_python_line(text, opening);
+        let (spans, _) = colour_line(language, text, opening);
 
         for span in spans {
             let from = span.start_chars.max(row.start_chars);

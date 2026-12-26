@@ -387,6 +387,11 @@ pub fn curve_lines_of(
                 points: found.keys.iter().map(|key| curve_point_of(key, shown)).collect(),
                 samples: engine.curve_values(reference, &frames).into_iter().map(shown).collect(),
                 sampled,
+                baked_ends: found
+                    .samples
+                    .first()
+                    .zip(found.samples.last())
+                    .map(|(first, last)| [first, last].map(|sample| [sample.point[0], shown(sample.point[1])])),
             })
         })
         .collect()

@@ -53,6 +53,8 @@ fn preview_of(display_mode: PreviewDisplayShown) -> SequencerPreview {
         frame_overlay: None,
         zooms_to_fit: false,
         edits_text: false,
+        text_marks: None,
+        metadata: Default::default(),
     }
 }
 

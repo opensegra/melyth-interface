@@ -302,6 +302,24 @@ pub fn media_editor_snapshot(
     })
 }
 
+fn clicked_strip(strip: Option<String>, retiming_key_frame: Option<i32>, extend: bool) -> SequencerSelectAction {
+    SequencerSelectAction::Select {
+        strip,
+        handle: None,
+        with_neighbour: None,
+        pointer_frame: None,
+        retiming_key_frame,
+        extend: None,
+        deselect: None,
+        toggle: extend.then_some(true),
+        deselect_all: (!extend).then_some(true),
+        linked_handle: None,
+        linked_time: None,
+        side_of_frame: None,
+        ignore_connections: None,
+    }
+}
+
 pub fn sequencer_action_of(engine: &dyn SnapshotReads, operator: MediaEditorOperator) -> Option<Action> {
     let select = |action: SequencerSelectAction| Some(Action::SequencerSelect(action));
     let edit = |action: SequencerAction| Some(Action::Sequencer(action));
@@ -310,31 +328,17 @@ pub fn sequencer_action_of(engine: &dyn SnapshotReads, operator: MediaEditorOper
         MediaEditorOperator::SelectStrip { strip, extend } => {
             let named = strip_named_by_id(engine.sequence_editor()?, &strip)?;
 
-            select(SequencerSelectAction::Select {
-                strip: Some(named),
-                handle: None,
-                extend: None,
-                deselect: None,
-                toggle: extend.then_some(true),
-                deselect_all: (!extend).then_some(true),
-                linked_handle: None,
-                linked_time: None,
-                side_of_frame: None,
-                ignore_connections: None,
-            })
+            select(clicked_strip(Some(named), None, extend))
         }
-        MediaEditorOperator::DeselectAllStrips => select(SequencerSelectAction::Select {
-            strip: None,
-            handle: None,
-            extend: None,
-            deselect: None,
-            toggle: None,
-            deselect_all: Some(true),
-            linked_handle: None,
-            linked_time: None,
-            side_of_frame: None,
-            ignore_connections: None,
-        }),
+        MediaEditorOperator::DeselectAllStrips => select(clicked_strip(None, None, false)),
+        MediaEditorOperator::SelectRetimingKey { strip, frame, extend } => {
+            let named = strip_named_by_id(engine.sequence_editor()?, &strip)?;
+
+            select(clicked_strip(Some(named), Some(frame), extend))
+        }
+        MediaEditorOperator::MoveRetimingKeys { frames } => {
+            edit(SequencerAction::RetimingKeyMove { frames: frames as i32 })
+        }
         MediaEditorOperator::MoveStrips { frames, channels } => {
             edit(SequencerAction::StripsMove { frames: Some(frames as i32), channels: Some(channels as i32) })
         }
@@ -439,10 +443,6 @@ pub const PREVIEW_OVERLAY_PROPERTIES: &str = "sequencer.preview_overlay_properti
 pub const VIEW_GHOST_BORDER: &str = OperatorId::SEQUENCER_VIEW_GHOST_BORDER.idname();
 
 pub const TEXT_CURSOR_SET: &str = OperatorId::SEQUENCER_TEXT_CURSOR_SET.idname();
-
-pub const RETIMING_KEY_SELECT: &str = "sequencer.retiming_key_select";
-
-pub const RETIMING_KEY_MOVE: &str = "sequencer.retiming_key_move";
 
 pub fn named_value(id: &str, prefix: &str) -> Option<(String, String)> {
     let rest = id.strip_prefix(prefix)?.strip_prefix(':')?;
@@ -618,18 +618,5 @@ pub fn parse_sequencer_preview_action(id: &str) -> Option<Action> {
         }));
     }
 
-    if let Some(numbers) = numbers_after(id, RETIMING_KEY_MOVE) {
-        let [frames] = numbers[..] else { return None };
-
-        return edit(SequencerAction::RetimingKeyMove { frames: frames.round() as i32 });
-    }
-
-    let rest = id.strip_prefix(RETIMING_KEY_SELECT)?.strip_prefix(':')?;
-    let (strip, frame) = rest.rsplit_once(':')?;
-
-    edit(SequencerAction::RetimingKeySelect {
-        strip: strip.to_owned(),
-        timeline_frame: frame.parse().ok()?,
-        extend: None,
-    })
+    None
 }

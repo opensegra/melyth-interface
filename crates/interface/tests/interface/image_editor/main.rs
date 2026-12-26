@@ -13,3 +13,4 @@ mod image_sidebar_tables_behaviour;
 mod image_view_operators;
 mod retained_parts;
 mod uv_layout_theme;
+mod uv_stitch_modal;
