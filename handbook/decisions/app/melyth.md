@@ -13803,3 +13803,18 @@ takes the tag off. The separate row that removed a tag without naming one is gon
 Limit: no panel belongs to an add-on yet, so the filter hides nothing.
 
 **Proved by** tests in `workspace_rows.rs`: written, not yet run. Continue Offline and the two renders have no interface test.
+
+## D-22492 · Brush texture rows reach their own slot
+
+**Where:** `crates/interface/data/interface/panels/panels_tool.tsv`, `panels_tool_2.tsv`, `panels_sidebar.tsv`, `crates/interface/src/region/melyth_region_content.rs`
+
+2026-12-26: Angle, Offset and Size of a brush's texture had no path and did nothing. They now reach the brush's texture slot in
+Sculpt, Texture Paint, Vertex Paint and the Image editor.
+
+**Defect fixed:** Mask Mapping, Rake and Random in the Texture Mask panel changed the colour texture's slot. All rows of that
+panel now reach the mask's slot.
+
+Also connected: Mirror Vertex Groups in Weight Paint, the material's volume Step Rate, and Bold, Italic, Underline and Small Caps
+for newly typed text.
+
+**Proved by** a test in `melyth_region_content.rs` for the two texture slots: written, not yet run. The other rows have no test.

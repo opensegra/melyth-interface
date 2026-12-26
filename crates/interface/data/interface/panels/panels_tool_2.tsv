@@ -170,7 +170,7 @@ node	body	0			property	property.cursor_overlay_alpha	Brush.cursor_overlay_alpha	
 node	body	0			property	property.use_cursor_overlay_override	Brush.use_cursor_overlay_override	Override Overlay	toggle	0	
 node	body	0			property	property.use_cursor_overlay	Brush.use_cursor_overlay	Use Cursor Overlay	toggle	0	
 panel	tool.weight_paint	VIEW3D_PT_tools_weightpaint_symmetry	Symmetry		1	0	1fff800000000000000000020000200	
-node	body	0			property	property.use_mirror_vertex_groups		Mirror Vertex Groups	toggle	0	
+node	body	0			property	property.use_mirror_vertex_groups	Mesh.use_mirror_vertex_groups	Mirror Vertex Groups	toggle	0	
 node	body	0			property	property.use_mesh_mirror_x	Object.use_mesh_mirror_x	X	toggle	0	
 node	body	0			property	property.use_mesh_mirror_y	Object.use_mesh_mirror_y	Y	toggle	0	
 node	body	0			property	property.use_mesh_mirror_z	Object.use_mesh_mirror_z	Z	toggle	0	

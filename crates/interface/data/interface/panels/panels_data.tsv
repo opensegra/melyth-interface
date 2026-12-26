@@ -969,7 +969,7 @@ node	body	0			property	property.onion_keyframe_type	GreasePencil.onion_keyframe_
 node	body	0			property	property.ghost_before_range	GreasePencil.ghost_before_range	Frames Before	number	1	
 node	body	0			property	property.ghost_after_range	GreasePencil.ghost_after_range	Frames After	number	1	
 panel	data.grease_pencil	DATA_PT_grease_pencil_onion_skinning_custom_colors	Custom Colors	DATA_PT_grease_pencil_onion_skinning	1	0		
-node	body	0			property	property.use_ghost_custom_colors		Use Custom Ghost Colors	toggle	0	
+node	body	0			property	property.use_ghost_custom_colors	GreasePencil.use_ghost_custom_colors	Use Custom Ghost Colors	toggle	0	
 node	body	0			property	property.before_color	GreasePencil.before_color	Before	number	0.145|0.420|0.137	
 node	body	0			property	property.after_color	GreasePencil.after_color	After	number	0.125|0.082|0.529	
 panel	data.grease_pencil	DATA_PT_grease_pencil_onion_skinning_display	Display	DATA_PT_grease_pencil_onion_skinning	1	0		
