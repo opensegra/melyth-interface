@@ -3,7 +3,6 @@ use melyth_hosting::part_hosts::viewport_host::viewport_chrome_of;
 use melyth_interface::layout::region_frame::{PlacedRegion, RegionPixelRect, RegionType};
 use melyth_interface::layout::toolbar_width_rule::toolbar_arrangement_of;
 use melyth_interface::screen::screen_area::ScreenArea;
-use melyth_interface::viewport_chrome::sidebar_tab::SidebarTab;
 
 use super::InterfaceSession;
 use super::twin_digest::{pixel_rect, reference_types_of};
@@ -52,7 +51,7 @@ fn region_reading(
 
     match (viewport_chrome_of(area), placed.region) {
         (Some(chrome), RegionType::Ui) if !hidden => {
-            let mut tabs: Vec<&str> = SidebarTab::ALL.iter().map(|tab| tab.title()).collect();
+            let mut tabs: Vec<&str> = chrome.shown_sidebar_tabs().iter().map(|tab| tab.title()).collect();
 
             tabs.sort_unstable();
             reading.tabs = Some(tabs);

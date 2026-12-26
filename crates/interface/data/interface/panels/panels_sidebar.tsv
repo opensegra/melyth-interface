@@ -282,6 +282,16 @@ node	body	1			property	property.anim_fix_to_cam_use_scale	ToolSettings.anim_fix_
 node	body	0			row	1
 node	body	1			operator	object.fix_to_camera	Fix to Scene Camera		
 node	body	1			operator	object.delete_fix_to_camera_keys	Delete Generated Keys	TRASH	
+panel	sidebar.gltf_variants	SCENE_PT_gltf2_variants	glTF Material Variants		0	0		
+node	body	0	when scene.gltf2_has_variants		list	gltf_variants		5
+node	body	0	when scene.gltf2_has_variants		operator	scene.gltf2_variant_add		ADD	
+node	body	0	when scene.gltf2_has_variants		operator	scene.gltf2_variant_remove		REMOVE	
+node	body	0	when scene.gltf2_has_variants		operator	scene.gltf2_display_variant	Display Variant		
+node	body	0	when scene.gltf2_has_variants		operator	scene.gltf2_assign_to_variant	Assign To Variant		
+node	body	0	when scene.gltf2_has_variants		row	0
+node	body	1			operator	scene.gltf2_reset_to_original	Reset To Original		
+node	body	1			operator	scene.gltf2_assign_as_original	Assign as Original		
+node	body	0	when !scene.gltf2_has_variants		operator	scene.gltf2_variant_add	Add Material Variant		
 panel	sidebar.image.tool	IMAGE_PT_active_tool	Active Tool		0	0		
 node	body	0			operator	template.icon	Icon		
 panel	sidebar.image.paint	IMAGE_PT_active_tool	Active Tool		0	0		

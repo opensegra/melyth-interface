@@ -6,6 +6,7 @@ use crate::panels::properties_content::ListContent;
 use crate::panels::properties_content::{ListRowOperator, PropertiesContent};
 use crate::region::annotation_rows::{ANNOTATION_LAYERS, AnnotationSubject, annotation_layer_request};
 use crate::region::collection_exporter_rows::{EXPORTERS, exporter_row_action};
+use crate::region::gltf_variant_rows::{gltf_variant_lists_of, gltf_variant_row_request};
 use crate::region::keying_set_rows::{keying_set_lists_of, keying_set_row_request};
 use crate::region::melyth_region_list_rows::ListRowRequest;
 use crate::region::melyth_region_physics_lists::physics_card_row_request;
@@ -66,6 +67,13 @@ pub fn engine_lists_of(
     let mut lists = vec![(ADD_ONS.to_owned(), tagged_owners(engine.workspace_pins()))];
 
     lists.extend(engine.scene_facts().iter().flat_map(scene_lists_of));
+    lists.extend(
+        engine
+            .scene_facts()
+            .iter()
+            .flat_map(gltf_variant_lists_of)
+            .map(|(list, rows)| (list.to_owned(), listed_rows(rows))),
+    );
     lists.extend(engine.scene_timing().into_iter().flat_map(keying_set_lists_of));
 
     let Some(part_id) = part else { return lists };
@@ -129,7 +137,8 @@ pub fn list_row_request(
         return camera_cut_action(row.index).map(|built| ListRowRequest::Action(Box::new(built)));
     }
 
-    let scene_row = scene_list_row_request(engine, list, row.index);
+    let scene_row =
+        scene_list_row_request(engine, list, row.index).or_else(|| gltf_variant_row_request(list, row.index));
 
     if let Some(built) = scene_row.or_else(|| keying_set_row_request(engine, list, row.index)) {
         return Some(ListRowRequest::Action(Box::new(built)));

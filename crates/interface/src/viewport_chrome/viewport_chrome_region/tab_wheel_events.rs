@@ -12,7 +12,7 @@ impl ViewportChromeRegion {
             return None;
         }
 
-        let stepped = self.tab_wheel.rolled(self.panels.sidebar_tab, *delta_y_points);
+        let stepped = self.tab_wheel.rolled(self.panels.sidebar_tab, &self.panels.shown_tabs(), *delta_y_points);
 
         self.passes_through = false;
 

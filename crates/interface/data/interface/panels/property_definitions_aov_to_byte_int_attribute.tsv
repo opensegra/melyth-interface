@@ -64,6 +64,7 @@ AddStrip.input_1	Input 1	First input for the effect strip	Pointer	NONE	NONE	0	-1
 AddStrip.input_2	Input 2	Second input for the effect strip	Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
 Addon.module	Module	Module name	String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
 Addon.preferences	preferences		Pointer	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	none
+AddonPreferences.KHR_materials_variants_ui	Material Variants	Displays glTF UI to manage material variants	Boolean	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	b:0
 AddonPreferences.mel_idname	mel_idname		String	NONE	NONE	0	-1.7976931348623157e308	1.7976931348623157e308	-1.7976931348623157e308	1.7976931348623157e308	1.0	0	t:
 AdjustmentStrip.input_count			Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0
 AdjustmentStrip.animation_offset_start	Animation Start Offset	Animation start offset (trim start)	Int	UNSIGNED	NONE	0	0.0	2147483647.0	0.0	10000.0	1.0	0	i:0

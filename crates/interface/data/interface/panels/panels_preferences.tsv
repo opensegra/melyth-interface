@@ -381,6 +381,7 @@ node	body	4			operator	preferences.addon_expand.io_scene_gltf2		RIGHTARROW
 node	body	4			operator	preferences.addon_disable.io_scene_gltf2	Disable Add-on	CHECKBOX_HLT	
 node	body	4			row	0
 node	body	5			label	 glTF 2.0 format
+node	body	2			property	property.KHR_materials_variants_ui	AddonPreferences.KHR_materials_variants_ui	Material Variants	toggle	0	
 node	body	0			column	0
 node	body	1			boxed
 node	body	2			column	0

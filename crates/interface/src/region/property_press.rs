@@ -13,6 +13,7 @@ use crate::region::clip_editor_rows::clip_editor_request;
 use crate::region::clip_marker_rows::clip_marker_request;
 use crate::region::collection_exporter_rows::exporter_request;
 use crate::region::custom_property_reading::custom_property_request;
+use crate::region::gltf_variant_rows::gltf_variant_request;
 use crate::region::list_row_edits::list_row_rename;
 use crate::region::live_property_reading::parse_engine_path;
 use crate::region::melyth_region_data_blocks::data_block_browse_request;
@@ -67,7 +68,8 @@ pub fn property_action_of(
         .or_else(|| scene_list_check_request(path, shown))
         .or_else(|| stroke_mask_request(engine, path, shown))
         .or_else(|| selected_curve_request(path, shown, gesture))
-        .or_else(|| symmetrize_request(engine, path, shown));
+        .or_else(|| symmetrize_request(engine, path, shown))
+        .or_else(|| gltf_variant_request(path, shown));
     if mapped.is_some() {
         return mapped;
     }

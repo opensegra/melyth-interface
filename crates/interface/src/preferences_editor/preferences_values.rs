@@ -5,9 +5,10 @@ use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use crate::panels::properties_content::PropertiesContent;
 use crate::panels::property_definitions::property_definition;
 use crate::preferences_editor::theme_values::{WornThemeValues, is_theme_path};
+use crate::region::gltf_variant_rows::GLTF_ADD_ON_ROOT;
 use crate::region::live_property::LiveProperty;
 
-const OWNER_ROOTS: [(&str, &str); 18] = [
+const OWNER_ROOTS: [(&str, &str); 19] = [
     ("Preferences", "Preferences"),
     ("PreferencesView", "Preferences.view"),
     ("PreferencesEdit", "Preferences.edit"),
@@ -26,6 +27,7 @@ const OWNER_ROOTS: [(&str, &str); 18] = [
     ("CyclesPreferences", "CyclesPreferences"),
     ("CyclesDeviceSettings", "CyclesDeviceSettings"),
     ("Theme", "Theme"),
+    ("AddonPreferences", GLTF_ADD_ON_ROOT),
 ];
 
 pub fn preferences_content() -> PropertiesContent {

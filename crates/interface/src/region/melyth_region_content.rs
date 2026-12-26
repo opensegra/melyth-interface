@@ -1,6 +1,7 @@
 use crate::panels::active_part_panel_context::{ActivePartPanelFacts, PanelObjectKind, ScenePanelFacts};
 use crate::panels::itasc_panel_state::ItascPanelState;
 use crate::panels::properties_content::{ListContent, PropertiesContent, StackEntry};
+use crate::region::gltf_variant_rows::GLTF_ADD_ON_ROOT;
 use crate::region::melyth_region_previews::{PropertiesPreview, preview_picture_id};
 use crate::region::path_key_quoting::quoted;
 use melyth_action_values::assets::library::data::block_key::{DataBlockKey, DataBlockKind};
@@ -218,6 +219,7 @@ pub fn add_part_content(part: &ObjectFacts, content: &mut PropertiesContent, own
         .extend([("object".to_owned(), format!("{object}.name")), ("data".to_owned(), format!("{object_data}.name"))]);
     owner_roots.extend([
         ("Object", object.clone()),
+        ("AddonPreferences", GLTF_ADD_ON_ROOT.to_owned()),
         ("ObjectDisplay", format!("{object}.display")),
         ("ObjectLineArt", format!("{object}.lineart")),
         ("CyclesObjectSettings", format!("{object}.cycles")),

@@ -5,10 +5,15 @@ pub enum SidebarTab {
     Tool,
     View,
     Animation,
+    GltfVariants,
 }
 
 impl SidebarTab {
-    pub const ALL: [Self; 4] = [Self::Item, Self::Tool, Self::View, Self::Animation];
+    pub const ALL: [Self; 5] = [Self::Item, Self::Tool, Self::View, Self::Animation, Self::GltfVariants];
+
+    pub fn shown_tabs(shows_gltf_variants: bool) -> Vec<Self> {
+        Self::ALL.into_iter().filter(|tab| *tab != Self::GltfVariants || shows_gltf_variants).collect()
+    }
 
     pub fn title(self) -> &'static str {
         match self {
@@ -16,6 +21,7 @@ impl SidebarTab {
             Self::Tool => "Tool",
             Self::View => "View",
             Self::Animation => "Animation",
+            Self::GltfVariants => "glTF Variants",
         }
     }
 
