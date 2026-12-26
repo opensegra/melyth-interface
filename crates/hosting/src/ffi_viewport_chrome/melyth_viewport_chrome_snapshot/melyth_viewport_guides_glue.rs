@@ -9,7 +9,7 @@ use melyth_interface::viewport_chrome::chrome_command::{GesturePhase, Navigation
 use melyth_interface::viewport_chrome::chrome_readings::chrome_mode_of;
 use melyth_interface::viewport_chrome::cursor_guide::{cursor_facts, hides_cursor};
 use melyth_interface::viewport_chrome::melyth_viewport_guides_glue::{
-    BEHIND_MARGIN_FPS, FRACTION_STEPS, axes_of, first_person_of, helpline_of, ndof_of,
+    BEHIND_MARGIN_FPS, FRACTION_STEPS, axes_of, camera_frame_of, first_person_of, helpline_of, ndof_of,
 };
 use melyth_interface::viewport_chrome::viewport_guides_snapshot::{
     AxesStyle, CursorFacts, PlaybackRateFacts, QuadFacts, ViewGuidesFacts,
@@ -73,6 +73,7 @@ pub fn guides_of(melyth: &mut MelythEngine, view: u32) -> ViewGuidesFacts {
     let snapshot = melyth.engine.published_snapshot();
 
     ViewGuidesFacts {
+        camera_frame: camera_frame_of(shown, pixels_per_point),
         cursor: cursor_of(&*snapshot, shown, pixels_per_point),
         helpline: helpline_of(helpline, pointer_pixel, pixels_per_point),
         first_person: shown

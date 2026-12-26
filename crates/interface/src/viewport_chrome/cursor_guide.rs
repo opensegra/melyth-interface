@@ -2,11 +2,12 @@ use glam::{Mat3, Vec3};
 use melyth_action_values::document::part::transform_reference_axes::{melyth_vector, reference_euler_matrix};
 use melyth_action_values::grease_pencil::cursor::Cursor3d;
 use melyth_action_values::grease_pencil::object_rotation::{RotationMode, quaternion_from_scalar_first};
-use melyth_actions::render_gpu_core::AXIS_THEME_SRGB;
+use melyth_actions::render_gpu_core::axis_color_encoded;
 use melyth_engine_session::view_projection::ViewProjection;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface_draw::point_rect::RegionPoint;
 
+use crate::viewport_chrome::chrome_colours::overlay_colour;
 use crate::viewport_chrome::chrome_mode::ChromeMode;
 use crate::viewport_chrome::viewport_guides_snapshot::{CursorFacts, CursorStroke};
 
@@ -14,7 +15,6 @@ const WIDGET_UNIT_POINTS: f32 = 20.0;
 const LINE_START: f32 = 0.25;
 const COLOUR_START: f32 = 0.85;
 const LINE_END: f32 = 1.0;
-const OVERLAY_COLOUR: Rgba = Rgba::new(0.0, 0.0, 0.0, 1.0);
 const NEGATIVE_WHITE_SHARE: f32 = 0.25;
 const NEGATIVE_SHADE: f32 = 60.0 / 255.0;
 
@@ -38,7 +38,7 @@ fn reference_rotation(cursor: &Cursor3d) -> Mat3 {
 }
 
 fn axis_colour(axis: usize, positive: bool) -> Rgba {
-    let shown = AXIS_THEME_SRGB[axis].map(|channel| {
+    let shown = axis_color_encoded(axis).map(|channel| {
         if positive {
             channel
         } else {
@@ -66,7 +66,7 @@ pub fn cursor_facts(cursor: &Cursor3d, projection: &ViewProjection, pixels_per_p
             let along = melyth_vector(rotation.col(axis)) * sign * unit_metres;
             let reached = |share: f32| point_at(location + along * share);
             let parts =
-                [(LINE_START, COLOUR_START, OVERLAY_COLOUR), (COLOUR_START, LINE_END, axis_colour(axis, positive))];
+                [(LINE_START, COLOUR_START, overlay_colour()), (COLOUR_START, LINE_END, axis_colour(axis, positive))];
 
             strokes.extend(parts.into_iter().filter_map(|(from, to, colour)| {
                 Some(CursorStroke { from: reached(from)?, to: reached(to)?, colour })
@@ -96,7 +96,7 @@ mod tests {
         let facts = facts_of(&Cursor3d::default(), 1.0);
 
         assert_eq!(facts.strokes.len(), 12);
-        assert_eq!(facts.strokes.iter().filter(|stroke| stroke.colour == OVERLAY_COLOUR).count(), 6);
+        assert_eq!(facts.strokes.iter().filter(|stroke| stroke.colour == overlay_colour()).count(), 6);
     }
 
     #[test]

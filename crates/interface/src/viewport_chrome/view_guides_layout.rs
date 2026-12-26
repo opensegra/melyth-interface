@@ -3,6 +3,7 @@ use melyth_interface_draw::draw_list::{DrawItem, LineSegment, RoundedCorners};
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::viewport_chrome::chrome_canvas::ChromeCanvas;
+use crate::viewport_chrome::chrome_colours::overlay_colour;
 use crate::viewport_chrome::viewport_guides_snapshot::{
     CursorFacts, FirstPersonFacts, HelplineFacts, HelplineShape, NdofGuideFacts, QuadFacts,
 };
@@ -13,8 +14,7 @@ const ARROW_LENGTH_POINTS: f32 = 10.0;
 const ARROW_HEAD_POINTS: f32 = 5.0;
 const ARROW_POINTS: f32 = 2.0;
 const ARROW_BACKGROUND_POINTS: f32 = 4.0;
-const HELPLINE_DASH_POINTS: f32 = 4.0;
-const HELPLINE_POINTS: f32 = 0.5;
+const HELPLINE_DASH: DashStyle = DashStyle { dash_points: 4.0, width_points: 0.5 };
 const HELPLINE_SHIFT_POINTS: f32 = 1.0;
 const HELPLINE_SHADOW: Rgba = Rgba::new(0.0, 0.0, 0.0, 0.5);
 const GUIDE_WHITE: Rgba = Rgba::new(1.0, 1.0, 1.0, 1.0);
@@ -90,16 +90,22 @@ fn push_arrow(
     }
 }
 
-fn push_dashed(canvas: &mut ChromeCanvas<'_>, from: RegionPoint, to: RegionPoint, colour: Rgba) {
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct DashStyle {
+    pub dash_points: f32,
+    pub width_points: f32,
+}
+
+pub fn push_dashed(canvas: &mut ChromeCanvas<'_>, from: RegionPoint, to: RegionPoint, colour: Rgba, style: DashStyle) {
     let length = (to.x - from.x).hypot(to.y - from.y);
     let direction = normalized(to.x - from.x, to.y - from.y);
     let mut start = 0.0;
 
     while start < length {
-        let end = (start + HELPLINE_DASH_POINTS).min(length);
+        let end = (start + style.dash_points).min(length);
 
-        push_line(canvas, along(from, direction, start), along(from, direction, end), HELPLINE_POINTS, colour);
-        start += 2.0 * HELPLINE_DASH_POINTS;
+        push_line(canvas, along(from, direction, start), along(from, direction, end), style.width_points, colour);
+        start += 2.0 * style.dash_points;
     }
 }
 
@@ -121,12 +127,13 @@ fn arrow_directions(helpline: &HelplineFacts) -> Vec<(f32, f32)> {
 
 pub fn lay_out_helpline(canvas: &mut ChromeCanvas<'_>, helpline: &HelplineFacts) {
     if helpline.shape.draws_dashed_line() {
-        push_dashed(canvas, helpline.centre, helpline.pointer, HELPLINE_SHADOW);
+        push_dashed(canvas, helpline.centre, helpline.pointer, HELPLINE_SHADOW, HELPLINE_DASH);
         push_dashed(
             canvas,
             shifted(helpline.centre, -HELPLINE_SHIFT_POINTS),
             shifted(helpline.pointer, -HELPLINE_SHIFT_POINTS),
             GUIDE_WHITE,
+            HELPLINE_DASH,
         );
     }
     if helpline.shape == HelplineShape::Trackball {
@@ -155,7 +162,13 @@ pub fn lay_out_first_person(canvas: &mut ChromeCanvas<'_>, status: &FirstPersonF
             let (inner, outer) = (CROSS_INNER_PIXELS / scale, CROSS_OUTER_PIXELS / scale);
 
             for direction in [(0.0, -1.0), (1.0, 0.0), (0.0, 1.0), (-1.0, 0.0)] {
-                push_line(canvas, along(centre, direction, inner), along(centre, direction, outer), 1.0, GUIDE_WHITE);
+                push_line(
+                    canvas,
+                    along(centre, direction, inner),
+                    along(centre, direction, outer),
+                    1.0,
+                    overlay_colour(),
+                );
             }
         }
         FirstPersonMode::Fly => {
@@ -170,8 +183,8 @@ pub fn lay_out_first_person(canvas: &mut ChromeCanvas<'_>, status: &FirstPersonF
             {
                 let corner = RegionPoint { x, y };
 
-                push_line(canvas, RegionPoint { x, y: y + step_y }, corner, 1.0, GUIDE_WHITE);
-                push_line(canvas, corner, RegionPoint { x: x + step_x, y }, 1.0, GUIDE_WHITE);
+                push_line(canvas, RegionPoint { x, y: y + step_y }, corner, 1.0, overlay_colour());
+                push_line(canvas, corner, RegionPoint { x: x + step_x, y }, 1.0, overlay_colour());
             }
         }
     }

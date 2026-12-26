@@ -18,4 +18,3 @@ pub mod view_gizmos_shown;
 pub mod view_picks;
 pub mod view_reads;
 pub mod view_tagged_redraw;
-pub mod viewport_shade;

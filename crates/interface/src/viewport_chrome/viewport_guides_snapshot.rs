@@ -1,4 +1,5 @@
 use melyth_actions::render_viewport_tools::first_person_navigation::FirstPersonMode;
+use melyth_engine_session::camera_guides::CameraGuides;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
@@ -155,7 +156,17 @@ pub struct CursorFacts {
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]
+pub struct CameraFrameFacts {
+    pub frame: PointRect,
+    pub passepartout_alpha: Option<f32>,
+    pub guides: Option<CameraGuides>,
+    pub name: Option<String>,
+    pub locks_camera: bool,
+}
+
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct ViewGuidesFacts {
+    pub camera_frame: Option<CameraFrameFacts>,
     pub cursor: Option<CursorFacts>,
     pub helpline: Option<HelplineFacts>,
     pub first_person: Option<FirstPersonFacts>,

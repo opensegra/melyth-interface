@@ -64,6 +64,7 @@ pub struct View {
     pub smooth_view_seconds: f32,
     pub uploaded: HashSet<u64>,
     pub synced_revision: Option<(u64, u64)>,
+    pub synced_theme: u64,
     pub synced_epoch: u64,
     pub gizmo: GizmoControl,
     pub hovered_handle: Option<ViewGizmoPart>,

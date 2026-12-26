@@ -1,6 +1,7 @@
 use std::time::{Duration, Instant};
 
 use melyth_action_values::engine::render_engine::RenderEngine;
+use melyth_engine_session::camera_guides::CameraGuides;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface::glyph_atlas::GlyphAtlas;
@@ -24,8 +25,8 @@ use melyth_interface::viewport_chrome::slot_lists::{SlotRow, slot_list_layout, s
 use melyth_interface::viewport_chrome::viewport_chrome_region::ViewportChromeRegion;
 use melyth_interface::viewport_chrome::viewport_chrome_snapshot::ViewportChromeSnapshot;
 use melyth_interface::viewport_chrome::viewport_guides_snapshot::{
-    AxesStyle, CursorFacts, CursorStroke, HelplineFacts, HelplineShape, ModalPointer, PlaybackRateFacts, QuadFacts,
-    ScreenAxisFacts, ViewportQuadCorner,
+    AxesStyle, CameraFrameFacts, CursorFacts, CursorStroke, HelplineFacts, HelplineShape, ModalPointer,
+    PlaybackRateFacts, QuadFacts, ScreenAxisFacts, ViewportQuadCorner,
 };
 use melyth_interface::viewport_chrome::viewport_poll_reads::viewport_poll_reads;
 use melyth_interface::viewport_chrome::viewport_popup::mode_popups_of;
@@ -504,6 +505,54 @@ fn a_guide_change_rebuilds_no_kept_part_and_redraws_the_guide() -> TestOutcome {
 
     assert_eq!(region.snapshot(), &snapshot, "a change outside the guides is adopted whole");
     assert!(region.header_item_builds() > builds.0, "a change outside the guides rebuilds the header items");
+
+    Ok(())
+}
+
+fn painted_with(region: &mut ViewportChromeRegion, atlas: &mut GlyphAtlas, wanted: Rgba) -> usize {
+    region
+        .laid_out(&VIEW, atlas)
+        .draw
+        .items
+        .iter()
+        .filter(|draw_item| match draw_item {
+            DrawItem::Line(line) => line.colour == wanted,
+            DrawItem::Text(run) => run.colour == wanted,
+            _ => false,
+        })
+        .count()
+}
+
+#[test]
+fn a_camera_view_draws_its_frame_guides_and_name() -> TestOutcome {
+    let mut atlas = load_system_atlas()?;
+    let mut snapshot = guided_snapshot();
+    let mut plain = region_with(snapshot.clone(), &mut atlas);
+    let lines_without = line_count(&mut plain, &mut atlas);
+
+    snapshot.panels.guides.camera_frame = Some(CameraFrameFacts {
+        frame: PointRect::new(200.0, 200.0, 800.0, 450.0),
+        passepartout_alpha: Some(0.5),
+        guides: Some(CameraGuides {
+            composition: vec![[[0.0, 0.5], [1.0, 0.5]]],
+            composition_color: [0.25, 0.5, 0.75, 1.0],
+            ..CameraGuides::default()
+        }),
+        name: Some("Camera".to_owned()),
+        locks_camera: false,
+    });
+
+    let mut region = region_with(snapshot, &mut atlas);
+    let shows_name = region
+        .laid_out(&VIEW, &mut atlas)
+        .draw
+        .items
+        .iter()
+        .any(|draw_item| matches!(draw_item, DrawItem::Text(run) if run.text == "Camera"));
+
+    assert!(shows_name, "the camera's name stands under its frame");
+    assert!(painted_with(&mut region, &mut atlas, Rgba::new(0.25, 0.5, 0.75, 1.0)) > 10, "the guide is dashed");
+    assert!(line_count(&mut region, &mut atlas) > lines_without + 100, "the frame is dashed on all four sides");
 
     Ok(())
 }
