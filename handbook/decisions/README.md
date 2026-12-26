@@ -1951,3 +1951,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-23309 | Node groups marked as tools run from the 3D view's header, and the color space and tool group menus list live choices | [app/melyth.md](app/melyth.md) |
 | D-23310 | One picker serves every data-block pointer, and list panels repeat a box per element | [app/melyth.md](app/melyth.md) |
 | D-23311 | A constraint card reads, repeats and answers for its own constraint | [app/melyth.md](app/melyth.md) |
+| D-23312 | A cache file card belongs to a stack entry, and name fields of modifiers open as lists | [app/melyth.md](app/melyth.md) |

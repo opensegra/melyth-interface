@@ -24,7 +24,7 @@ node	body	0			property	property.min	ActionConstraint.min	Range Min	number	0.000
 node	body	0			property	property.max	ActionConstraint.max	Max	number	0.000	
 panel	constraint.ACTION	OBJECT_PT_bActionConstraint_action	Action	OBJECT_PT_bActionConstraint	0	0		
 node	body	0			property	property.action	ActionConstraint.action	Action	reference	None	
-node	body	0	when ActionConstraint.action		operator	template.search	Slot		
+node	body	0	when ActionConstraint.action		property	property.action_slot	ActionConstraint.action_slot	Slot	search		
 node	body	0			property	property.use_bone_object_action	ActionConstraint.use_bone_object_action	Object Action	toggle	0	
 node	body	0			property	property.frame_start	ActionConstraint.frame_start	Frame Start	number	0	
 node	body	0			property	property.frame_end	ActionConstraint.frame_end	End	number	0	
@@ -492,8 +492,11 @@ node	body	0			property	property.influence	Constraint.influence	Influence	number	
 node	body	0			operator	constraint.disable_keep_transform	Disable and Keep Transform		
 node	body	0	when TransformCacheConstraint.cache_file		property	property.object_path	TransformCacheConstraint.object_path	Object Path	search		
 panel	constraint.TRANSFORM_CACHE	OBJECT_PT_bTransformCacheConstraint_time	Time	OBJECT_PT_bTransformCacheConstraint	0	0		
+node	body	0			operator	template.cache_file_time_settings	Time		
 panel	constraint.TRANSFORM_CACHE	OBJECT_PT_bTransformCacheConstraint_velocity	Velocity	OBJECT_PT_bTransformCacheConstraint	0	0		
+node	body	0			operator	template.cache_file_velocity	Velocity		
 panel	constraint.TRANSFORM_CACHE	OBJECT_PT_bTransformCacheConstraint_layers	Override Layers	OBJECT_PT_bTransformCacheConstraint	0	0		
+node	body	0			operator	template.cache_file_layers	Override Layers		
 panel	constraint.IK	OBJECT_PT_bKinematicConstraint			0	0		
 node	header	0	when		operator	template.constraint_header	Constraint Header		
 node	body	0	when		property	property.target	KinematicConstraint.target	Target	reference		

@@ -34,6 +34,9 @@ pub enum PanelTemplate {
     AssetShelfPopover,
     BoneCollectionTree,
     CacheFile,
+    CacheFileLayers,
+    CacheFileTimeSettings,
+    CacheFileVelocity,
     CollectionExporters,
     CollectionImporter,
     Collections,
@@ -100,7 +103,7 @@ pub enum PanelTemplate {
     Waveform,
 }
 
-const TEMPLATES: [(PanelTemplate, &str); 70] = [
+const TEMPLATES: [(PanelTemplate, &str); 73] = [
     (PanelTemplate::Id, "ID"),
     (PanelTemplate::IdPreview, "ID_preview"),
     (PanelTemplate::Action, "action"),
@@ -111,6 +114,9 @@ const TEMPLATES: [(PanelTemplate, &str); 70] = [
     (PanelTemplate::AssetShelfPopover, "asset_shelf_popover"),
     (PanelTemplate::BoneCollectionTree, "bone_collection_tree"),
     (PanelTemplate::CacheFile, "cache_file"),
+    (PanelTemplate::CacheFileLayers, "cache_file_layers"),
+    (PanelTemplate::CacheFileTimeSettings, "cache_file_time_settings"),
+    (PanelTemplate::CacheFileVelocity, "cache_file_velocity"),
     (PanelTemplate::CollectionExporters, "collection_exporters"),
     (PanelTemplate::CollectionImporter, "collection_importer"),
     (PanelTemplate::Collections, "collections"),

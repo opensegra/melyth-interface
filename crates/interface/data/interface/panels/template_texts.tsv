@@ -144,3 +144,6 @@ CacheLayerDownIcon	TRIA_DOWN
 CacheDirectionField	direction
 CacheDirectionUp	up
 CacheDirectionDown	down
+CacheConstraintOwner	TransformCacheConstraint
+CacheScaleField	scale
+CacheScaleLabel	Manual Scale

@@ -6,10 +6,10 @@ use crate::panels::list_box_node::list_node;
 use crate::panels::modifier_command::ModifierCommand;
 use crate::panels::modifier_widget_keys::{
     CACHE_FILE_KEY, CACHE_FILE_OPEN, CACHE_FILE_RELOAD, CACHE_FILE_UNLINK, CACHE_LAYER_ADD, CACHE_LAYER_MOVE,
-    CACHE_LAYER_REMOVE, CACHE_LAYERS_KEY, PROJECTORS_KEY, modifier_ramp_key, modifier_widget_key,
+    CACHE_LAYER_REMOVE, CACHE_LAYERS_KEY, PROJECTORS_KEY, STACK_FIELD, modifier_ramp_key, stack_widget_key,
 };
 use crate::panels::panel_row::PanelRow;
-use crate::panels::properties_content::PropertiesContent;
+use crate::panels::properties_content::{PropertiesContent, StackKind};
 use crate::panels::property_definitions::property_definition;
 use crate::panels::template_texts::{TemplateText, template_text, template_words};
 use crate::panels::template_widgets::ramp_nodes;
@@ -19,13 +19,14 @@ const PATH_SEPARATOR: char = '.';
 
 pub struct ModifierWidgetSite<'site> {
     pub root: &'site str,
+    pub stack: StackKind,
     pub index: usize,
     pub content: &'site PropertiesContent,
 }
 
 impl ModifierWidgetSite<'_> {
     fn key(&self, name: &str) -> String {
-        modifier_widget_key(self.index, name)
+        stack_widget_key(self.stack, self.index, name)
     }
 
     pub fn curve_node(&self, name: &str) -> Option<PanelRow> {
@@ -75,10 +76,11 @@ impl ModifierWidgetSite<'_> {
     }
 
     fn command(&self, action: &str, icon: TemplateText, extras: &[(&str, &str)]) -> PanelRow {
+        let stack = [(STACK_FIELD, self.stack.id())];
         let command = ModifierCommand {
             action: action.to_owned(),
             index: self.index,
-            fields: extras.iter().map(|(key, shown)| ((*key).to_owned(), (*shown).to_owned())).collect(),
+            fields: stack.iter().chain(extras).map(|(key, shown)| ((*key).to_owned(), (*shown).to_owned())).collect(),
             part_only: false,
         };
 
@@ -97,18 +99,26 @@ impl ModifierWidgetSite<'_> {
         });
 
         PanelRow::Operator {
-            operation: PressedOperation::FileOpen { kind: kind.to_owned(), index: self.index },
+            operation: PressedOperation::FileOpen { kind: kind.to_owned(), stack: self.stack, index: self.index },
             label: label.to_owned(),
             icon: Some(icon.to_owned()),
             enabled: true,
         }
     }
 
+    fn is_constraint(&self) -> bool {
+        matches!(self.stack, StackKind::ObjectConstraint | StackKind::BoneConstraint)
+    }
+
     pub fn cache_file_nodes(&self) -> PanelRow {
+        let pointer_owner = template_text(match self.is_constraint() {
+            true => TemplateText::CacheConstraintOwner,
+            false => TemplateText::CacheModifierOwner,
+        });
         let Some(cache_root) = self.cache_root() else {
             return PanelRow::Row {
                 children: vec![
-                    cache_property(self.root, template_text(TemplateText::CacheModifierOwner), CACHE_FILE_KEY, None),
+                    cache_property(self.root, pointer_owner, CACHE_FILE_KEY, None),
                     self.file_open(CACHE_FILE_OPEN, template_text(TemplateText::CacheOpenLabel)),
                 ],
                 aligned: true,
@@ -142,7 +152,20 @@ impl ModifierWidgetSite<'_> {
             aligned: true,
         };
 
-        PanelRow::Column { children: vec![chooser, file], aligned: false, heading: None }
+        let mut children = vec![chooser, file];
+
+        if self.is_constraint() {
+            let label = template_text(TemplateText::CacheScaleLabel);
+
+            children.push(cache_property(
+                cache_root,
+                file_owner,
+                template_text(TemplateText::CacheScaleField),
+                Some(label),
+            ));
+        }
+
+        PanelRow::Column { children, aligned: false, heading: None }
     }
 
     pub fn cache_time_nodes(&self) -> Option<PanelRow> {

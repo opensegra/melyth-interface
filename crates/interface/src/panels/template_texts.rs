@@ -154,6 +154,9 @@ pub enum TemplateText {
     CacheDirectionField,
     CacheDirectionUp,
     CacheDirectionDown,
+    CacheConstraintOwner,
+    CacheScaleField,
+    CacheScaleLabel,
 }
 
 static TEMPLATE_TEXTS: LazyLock<HashMap<&'static str, &'static str>> =
@@ -175,7 +178,7 @@ pub fn template_pairs(text: TemplateText) -> impl Iterator<Item = (&'static str,
 mod tests {
     use super::*;
 
-    const EVERY_TEXT: [TemplateText; 146] = [
+    const EVERY_TEXT: [TemplateText; 149] = [
         TemplateText::DecoratorBlankIcon,
         TemplateText::ListActiveRowIcon,
         TemplateText::ListRowIcon,
@@ -322,6 +325,9 @@ mod tests {
         TemplateText::CacheDirectionField,
         TemplateText::CacheDirectionUp,
         TemplateText::CacheDirectionDown,
+        TemplateText::CacheConstraintOwner,
+        TemplateText::CacheScaleField,
+        TemplateText::CacheScaleLabel,
     ];
 
     #[test]

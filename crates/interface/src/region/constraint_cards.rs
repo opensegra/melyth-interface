@@ -10,12 +10,14 @@ use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 
 use crate::panels::constraint_card_rows::{CARD_OPERATORS, CONSTRAINT_TARGET_OWNER};
 use crate::panels::properties_content::{PropertiesContent, StackKind};
+use crate::region::cache_file_cards::add_cache_file;
 use crate::region::path_key_quoting::quoted;
 use crate::region::strip_tab_reading::read_property;
 
 const TARGET_FIELDS: [&str; 3] = ["target", "pole_target", "space_object"];
 const HAS_TARGETS_FIELD: &str = "has_targets";
 const ARMATURE_CONSTRAINT: &str = "ARMATURE";
+const CACHE_CONSTRAINT: &str = "TRANSFORM_CACHE";
 const PATH_FIRST_FRAME: i32 = 1;
 const PATH_LENGTH: i32 = 100;
 
@@ -37,6 +39,21 @@ pub fn add_constraint_cards(engine: &dyn SnapshotReads, content: &mut Properties
         .chain(&content.bone_constraints)
         .map(|entry| (entry.path.clone(), entry.type_identifier.clone()))
         .collect();
+    let cached: Vec<(StackKind, usize, String)> = [StackKind::ObjectConstraint, StackKind::BoneConstraint]
+        .into_iter()
+        .flat_map(|stack| {
+            content
+                .stack(stack)
+                .iter()
+                .enumerate()
+                .filter(|(_, entry)| entry.type_identifier == CACHE_CONSTRAINT)
+                .map(move |(index, entry)| (stack, index, entry.path.clone()))
+        })
+        .collect();
+
+    for (stack, index, path) in cached {
+        add_cache_file(engine, (stack, index, &path), content);
+    }
 
     for (path, type_identifier) in entries {
         for field in TARGET_FIELDS {

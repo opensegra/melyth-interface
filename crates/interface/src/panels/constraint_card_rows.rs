@@ -2,6 +2,9 @@ use melyth_action_values::operator_connection::OperatorId;
 use melyth_action_values::operator_connection::choice::{ChoicePart, OperatorChoice};
 use melyth_action_values::operator_connection::choice_words::ChoiceWord;
 
+use crate::hit_path::pressed_operation::PressedOperation;
+use crate::operations::row_operation::PanelTemplate;
+use crate::panels::modifier_widget_nodes::ModifierWidgetSite;
 use crate::panels::panel_row::PanelRow;
 use crate::panels::properties_content::{ElementRoots, PropertiesContent, StackEntry, StackKind};
 use crate::panels::repeated_rows::choose_operators;
@@ -86,7 +89,26 @@ fn element_rows(
     root_conditions(&mut drawn, &|path| read_path(path, card, roots, content));
     choose_operators(&mut drawn, &|operator| CARD_OPERATORS.contains(&operator).then(|| choice.clone()));
 
-    drawn
+    drawn.into_iter().filter_map(|row| with_cache_file(row, card, content)).collect()
+}
+
+fn with_cache_file(
+    row: PanelRow,
+    (stack, entry, index): ConstraintCard<'_>,
+    content: &PropertiesContent,
+) -> Option<PanelRow> {
+    let PanelRow::Operator { operation: PressedOperation::Template { template, .. }, .. } = &row else {
+        return Some(row);
+    };
+    let site = ModifierWidgetSite { root: &entry.path, stack, index, content };
+
+    match template {
+        PanelTemplate::CacheFile => Some(site.cache_file_nodes()),
+        PanelTemplate::CacheFileTimeSettings => site.cache_time_nodes(),
+        PanelTemplate::CacheFileVelocity => site.cache_velocity_nodes(),
+        PanelTemplate::CacheFileLayers => site.cache_layer_nodes(),
+        _ => Some(row),
+    }
 }
 
 fn is_target_row(row: &PanelRow) -> bool {
@@ -157,6 +179,28 @@ mod tests {
         assert!(card.contains(&format!("{PATH}.targets[0].weight")));
         assert!(card.contains(&format!("{PATH}.targets[1].weight")));
         assert!(!drawn("ARMATURE", "ArmatureConstraint", 0).contains(".weight"));
+    }
+
+    #[test]
+    fn a_transform_cache_card_shows_its_file_and_scale() {
+        let entry = StackEntry {
+            name: "Hold".to_owned(),
+            type_identifier: "TRANSFORM_CACHE".to_owned(),
+            struct_name: "TransformCacheConstraint".to_owned(),
+            path: PATH.to_owned(),
+        };
+        let mut content = PropertiesContent { object_constraints: vec![entry], ..PropertiesContent::default() };
+        let empty = format!("{:?}", stack_panels(StackKind::ObjectConstraint, &content, "constraints"));
+
+        assert!(empty.contains("FileOpen") && !empty.contains("cache_files["));
+
+        content.panel_roots.push(("constraint.0.cache_file".to_owned(), "cache_files[\"Path\"]".to_owned()));
+
+        let filled = format!("{:?}", stack_panels(StackKind::ObjectConstraint, &content, "constraints"));
+
+        for field in ["filepath", "scale", "override_frame", "velocity_name"] {
+            assert!(filled.contains(&format!("].{field}")), "{field}");
+        }
     }
 
     #[test]

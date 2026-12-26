@@ -1,7 +1,5 @@
 use crate::panels::list_site::list_of_key;
-use crate::panels::modifier_widget_keys::{
-    CACHE_FILE_KEY, CACHE_LAYERS_KEY, modifier_index_of_key, modifier_widget_key,
-};
+use crate::panels::modifier_widget_keys::{CACHE_FILE_KEY, CACHE_LAYERS_KEY, stack_place_of_key, stack_widget_key};
 use crate::panels::properties_content::ListContent;
 use crate::panels::properties_content::{ListRowOperator, PropertiesContent};
 use crate::region::annotation_rows::{ANNOTATION_LAYERS, AnnotationSubject, annotation_layer_request};
@@ -152,8 +150,8 @@ pub fn list_row_request(
     let found = engine.object_facts(part)?;
     let object = format!("objects[\"{}\"]", found.name.replace('\\', "\\\\").replace('"', "\\\""));
 
-    if let Some(modifier) = modifier_index_of_key(&row.list, CACHE_LAYERS_KEY) {
-        let root = content.panel_root_of(&modifier_widget_key(modifier, CACHE_FILE_KEY))?;
+    if let Some((stack, place)) = stack_place_of_key(&row.list, CACHE_LAYERS_KEY) {
+        let root = content.panel_root_of(&stack_widget_key(stack, place, CACHE_FILE_KEY))?;
 
         return Some(ListRowRequest::Property {
             path: format!("{root}.active_index"),
