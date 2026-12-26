@@ -132,7 +132,7 @@ pub fn chrome_view_read(
     let mut view_values = HashMap::new();
 
     insert_view_values(&mut view_values, shown, lock_name);
-    view_values.insert("view.statistics".to_owned(), ShownValue::Flag(shown.shows_statistics));
+    view_values.insert("view.overlays.show_stats".to_owned(), ShownValue::Flag(shown.shows_statistics));
     view_values.insert(
         VIEWPORT_DEBUG_READ.to_owned(),
         ShownValue::Flag(melyth.engine.session().viewport_preferences().use_viewport_debug),
@@ -586,7 +586,7 @@ fn apply_view_setting(melyth: &mut MelythEngine, view: u32, field: &str, shown_v
             shown.set_lock(lock_object, *flag, lock_rotation);
             true
         }
-        ("statistics", _, ShownValue::Flag(flag)) => {
+        ("overlays.show_stats", _, ShownValue::Flag(flag)) => {
             shown.shows_statistics = *flag;
             true
         }

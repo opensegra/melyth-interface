@@ -7,10 +7,11 @@ use crate::region::live_property::LiveProperty;
 use crate::region::properties_editor::PropertiesEditor;
 
 const PREFERENCE_ROOT: &str = "Preferences.";
-const SHOWN_PREFERENCES: [&str; 3] = [
+const SHOWN_PREFERENCES: [&str; 4] = [
     "Preferences.edit.use_auto_keyframe_insert_needed",
     "Preferences.edit.use_visual_keying",
     "Preferences.addons.io_scene_gltf2.KHR_materials_variants_ui",
+    "Preferences.experimental.use_collection_importer",
 ];
 
 pub fn is_preference_path(path: &str) -> bool {

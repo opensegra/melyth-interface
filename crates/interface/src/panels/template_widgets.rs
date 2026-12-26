@@ -5,6 +5,7 @@ use crate::hit_path::pressed_operation::PressedOperation;
 use crate::operations::row_operation::{PanelTemplate, RampEdit};
 use crate::panels::brush_texture_template::brush_texture_rows;
 use crate::panels::keymap_rows::{keymap_line_rows, keymap_preset_rows, keymap_setting_rows};
+use crate::panels::matrix_rows::matrix_rows;
 use crate::panels::palette_rows::palette_template_rows;
 use crate::panels::panel_row::PanelRow;
 use crate::panels::physics_add_grid::{physics_add_grid, rigid_body_world_button};
@@ -128,6 +129,7 @@ pub fn template_widget_nodes(site: &TemplateSite<'_>, content: &PropertiesConten
         PanelTemplate::IdPreview => Some(brush_texture_rows(site.panel_id, content)),
         PanelTemplate::PhysicsButtons => physics_add_grid(content),
         PanelTemplate::RigidBodyWorld => rigid_body_world_button(content),
+        PanelTemplate::Matrix => Some(vec![matrix_rows(content.parent_inverse.as_ref()?)]),
         PanelTemplate::AssetShelfPopover | PanelTemplate::ActiveToolName => {
             let (picture, text, icon) = computed_label_of(site.template, content);
             let label = text.map(|text| PanelRow::Label { text, icon });

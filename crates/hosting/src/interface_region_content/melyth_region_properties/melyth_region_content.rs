@@ -3,6 +3,7 @@ use melyth_action_values::document::part::id::PartId;
 use melyth_action_values::rigging::object::kind::ObjectType;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_interface::data_browsers::collection_exporter_content::add_collection_exporters;
+use melyth_interface::data_browsers::collection_importer_content::add_collection_importer;
 use melyth_interface::panels::active_part_panel_context::{active_part_panel_states, scene_panel_states};
 use melyth_interface::panels::panel_state_context::PanelStateContext;
 use melyth_interface::panels::properties_content::PropertiesContent;
@@ -113,12 +114,14 @@ pub fn properties_content_of(
     }
 
     add_collection_exporters(engine, &mut content);
+    add_collection_importer(engine, &mut content);
     add_widget_content(engine, mode, None, texture.as_ref().map(|shown| shown.id), &mut content);
     add_scene_curves(engine, mode, part, &mut content);
 
     let mut owner_roots: Vec<(&str, String)> = vec![
         ("ToolSettings", "scene.tool_settings".to_owned()),
         ("DisplaySafeAreas", "scene.safe_areas".to_owned()),
+        ("PreferencesExperimental", "Preferences.experimental".to_owned()),
         ("SceneRenderView", "scene.render.views.active".to_owned()),
         ("ParticleEdit", "scene.tool_settings.particle_edit".to_owned()),
         ("ParticleBrush", "scene.tool_settings.particle_edit.brush".to_owned()),

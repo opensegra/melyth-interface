@@ -2,6 +2,7 @@ use melyth_action_values::io::export::property::PropertyKind;
 use melyth_action_values::io::export::property::PropertyValue;
 use melyth_actions::data::DataAction;
 use melyth_actions::operator_ids::Action;
+use melyth_engine_session::property_reading::PropertyReading;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 
@@ -12,6 +13,7 @@ use crate::region::brush_texture_rows::brush_texture_request;
 use crate::region::clip_editor_rows::clip_editor_request;
 use crate::region::clip_marker_rows::clip_marker_request;
 use crate::region::collection_exporter_rows::exporter_request;
+use crate::region::collection_importer_rows::importer_request;
 use crate::region::custom_property_reading::custom_property_request;
 use crate::region::gltf_variant_rows::gltf_variant_request;
 use crate::region::light_link_reading::light_link_request;
@@ -55,6 +57,7 @@ pub fn property_action_of(
         .or_else(|| settings_row_request(engine, path, shown))
         .or_else(|| annotation_request(engine, path, shown, gesture))
         .or_else(|| exporter_request(engine, path, shown))
+        .or_else(|| importer_request(engine, path, shown))
         .or_else(|| custom_property_request(engine, path, shown, gesture))
         .or_else(|| parse_widget_property_request(None, path, shown, gesture))
         .or_else(|| node_view_request(engine, engine.active_part(), path, shown, gesture))
@@ -79,10 +82,33 @@ pub fn property_action_of(
     }
 
     let path = parse_engine_path(path).ok()?;
-    let element_kind = engine.property_reading(&path).map(|reading| reading.kind);
-    let property_value = property_value_of(shown, element_kind)?;
+    let reading = engine.property_reading(&path);
+    let property_value = match (&reading, shown) {
+        (Some(reading), ShownValue::Choice(member)) if reading.kind == PropertyKind::EnumFlags => {
+            flags_with_switched(reading, member)
+        }
+        _ => property_value_of(shown, reading.as_ref().map(|reading| reading.kind))?,
+    };
 
     Some(Action::Data(DataAction::SetProperty { path, value: property_value, scope: Default::default(), gesture }))
+}
+
+fn flags_with_switched(reading: &PropertyReading, member: &str) -> PropertyValue {
+    let held = match &reading.value {
+        Some(PropertyValue::Flags(held)) => held.as_slice(),
+        _ => &[],
+    };
+    let is_held = |identifier: &str| held.iter().any(|flag| flag.eq_ignore_ascii_case(identifier));
+
+    PropertyValue::Flags(
+        reading
+            .choices
+            .iter()
+            .map(|choice| &choice.identifier)
+            .filter(|identifier| is_held(identifier) != identifier.eq_ignore_ascii_case(member))
+            .cloned()
+            .collect(),
+    )
 }
 
 fn property_value_of(shown: &ShownValue, element_kind: Option<PropertyKind>) -> Option<PropertyValue> {

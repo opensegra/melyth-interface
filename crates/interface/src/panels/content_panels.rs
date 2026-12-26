@@ -10,7 +10,7 @@ use crate::panels::bone_collection_rows::bone_collection_node;
 use crate::panels::custom_property_rows::with_custom_property_rows;
 use crate::panels::data_block_template::{data_block_template, pointer_key};
 use crate::panels::decorator_columns::with_decorator_columns;
-use crate::panels::exporter_panels::{EXPORTERS_PANEL, exporter_panels};
+use crate::panels::exporter_panels::file_format_panels;
 use crate::panels::light_link_rows::{choose_unlinked_row, light_link_node};
 use crate::panels::list_box_node::list_node;
 use crate::panels::list_side_buttons::{is_list_button, list_side_column, list_with_side_column};
@@ -151,9 +151,9 @@ pub fn panels_with_content(tab: &str, content: &PropertiesContent) -> Vec<PanelD
 
             panels.extend(cards);
         }
-        if found.id == EXPORTERS_PANEL {
-            panels.extend(exporter_panels(&content.exporter_panels, tab));
-        }
+
+        panels.extend(file_format_panels(&found.id, tab, content));
+
         if expansion.shows_physics {
             panels.extend(physics_panels(content, tab));
         }

@@ -1,6 +1,8 @@
-use melyth_interface_draw::layout_tree::ChoiceOption;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
+use melyth_interface_draw::layout_tree::ChoiceOption;
 use melyth_interface_draw::property_units::DisplayUnit;
+
+const MEMBER_SEPARATOR: char = ',';
 
 pub fn write_number_text(text: &mut String, number: f64, precision: u8, unit: Option<&str>) {
     text.clear();
@@ -37,6 +39,16 @@ pub fn chosen_option_index(options: &[ChoiceOption], shown: &ShownValue) -> Opti
     let ShownValue::Choice(identifier) = shown else { return None };
 
     options.iter().position(|option| option.identifier == *identifier)
+}
+
+pub fn is_chosen_option(option: &ChoiceOption, shown: &ShownValue) -> bool {
+    match shown {
+        ShownValue::Choice(identifier) => option.identifier == *identifier,
+        ShownValue::Text(members) => {
+            members.split(MEMBER_SEPARATOR).any(|member| member.trim().eq_ignore_ascii_case(&option.identifier))
+        }
+        _ => false,
+    }
 }
 
 pub fn element_suffix(element: usize) -> &'static str {

@@ -8,8 +8,9 @@ node	body	0			property	property.indirect_only	LayerCollection.indirect_only	Indi
 panel	collection	COLLECTION_PT_instancing	Instancing		0	0	when properties_editor.shows_a_collection	
 node	body	0			property	property.instance_offset	Collection.instance_offset	Instance Offset	number	0 m|0 m|0 m	
 node	body	0			submenu	COLLECTION_MT_context_menu_instance_offset	Instance Offset	DOWNARROW_HLT
-panel	collection	COLLECTION_PT_importer	Importer		0	0	when properties_editor.shows_a_collection	
-node	body	0	when		operator	template.collection_importer	Collection Importer		
+panel	collection	COLLECTION_PT_importer	Importer		0	0	when properties_editor.shows_a_collection && PreferencesExperimental.use_collection_importer	
+node	body	0	when !properties_editor.collection_has_importer		submenu	COLLECTION_MT_importer_add	Add Importer	ADD
+node	body	0	when properties_editor.collection_has_importer		operator	collection.importer_remove	Remove Importer	REMOVE	
 panel	collection	COLLECTION_PT_exporters	Exporters		0	0		
 node	body	0			row	0
 node	body	1			boxed
