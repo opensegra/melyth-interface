@@ -36,6 +36,10 @@ impl PartRegion for TimelineRegion {
         TimelineRegion::adopt_shared_frames(self, frames);
     }
 
+    fn visible_frames(&self) -> Option<FrameRange> {
+        Some(self.view_range())
+    }
+
     fn set_shows_menus(&mut self, shows_menus: bool) {
         TimelineRegion::set_shows_menus(self, shows_menus);
     }

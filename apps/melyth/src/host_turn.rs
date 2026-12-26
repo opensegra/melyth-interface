@@ -462,6 +462,7 @@ impl HostTurn {
 
         self.touched_viewports.extend(moved);
         self.touched_viewports.extend(reading);
+        self.touched_viewports.extend(self.session.take_released_viewports());
         self.engine_revision = self.session.engine_revision();
 
         for area_id in std::mem::take(&mut self.touched_viewports) {

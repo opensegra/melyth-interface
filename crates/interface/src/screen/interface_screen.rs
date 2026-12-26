@@ -43,6 +43,7 @@ mod area_readers;
 mod area_tree_operations;
 mod corner_drags;
 mod focus_mode;
+mod frame_follow;
 mod region_context;
 pub mod render_view;
 mod screen_painting;

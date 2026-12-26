@@ -48,6 +48,7 @@ pub mod part_region_factory;
 pub mod part_regions;
 pub mod part_tree_view;
 pub mod part_work;
+pub mod playback_areas;
 pub mod preferences_area;
 pub mod recent_files_menu;
 pub mod region_context_menu;

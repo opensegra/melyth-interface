@@ -36,6 +36,7 @@ pub struct MelythEngine {
     pub file_select_wanted: Option<FileSelectRequest>,
     pub used_file_formats: HashMap<&'static str, FileFormatSettings>,
     pub playback: PlaybackClock,
+    pub edits_noted: u64,
 }
 
 impl MelythEngine {
@@ -46,6 +47,8 @@ impl MelythEngine {
     }
 
     pub fn note_unpublished_change(&mut self) {
+        self.edits_noted += 1;
+
         if !self.delivered_published_keys() {
             self.shown_changes.deliver(vec![interface_change_key()]);
         }
@@ -70,6 +73,7 @@ impl MelythEngine {
             file_select_wanted: None,
             used_file_formats: HashMap::new(),
             playback: PlaybackClock::default(),
+            edits_noted: 0,
         }
     }
 

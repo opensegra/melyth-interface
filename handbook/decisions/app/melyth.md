@@ -13884,3 +13884,20 @@ The rows an area keeps for itself (the clip display and overlay rows, and the ti
 a root. Without one they were left out of their popovers.
 
 **Proved by** tests in the source files above: written, not yet run.
+
+## D-22497 · Playback refreshes the chosen editors and follows the current frame
+
+**Where:** `crates/interface/src/screen/playback_areas.rs`, `crates/interface/src/view_state/playback_hold.rs`, `crates/interface/src/screen/interface_screen/frame_follow.rs`, `crates/hosting/src/ffi_screen/melyth_screen_refresh.rs`
+
+2026-12-26: while the animation plays, an editor whose setting is off keeps what it shows. It is neither read nor drawn. Playback
+begun in an animation editor also reaches the views that show time, and the area it began in follows its own setting.
+
+An edit, or an input inside the editor, refreshes it at once. All of them are refreshed when playback ends.
+
+With Follow Current Frame on, a frame that leaves the view turns the page to its edge. A jump of more than one frame while
+playback is stopped centres it.
+
+**Limits:** an editor is kept still as a whole, so the frame number in its footer waits too. An animation that starts through a remote
+call always plays forwards here.
+
+**Proved by** tests in the first three source files above: written, not yet run.

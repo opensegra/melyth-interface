@@ -1,5 +1,5 @@
-use melyth_actions::render_gpu_core::OrbitCamera;
 use melyth_action_values::document::history_marker::HistoryMarker;
+use melyth_actions::render_gpu_core::OrbitCamera;
 use std::collections::{BTreeSet, HashMap, HashSet};
 use std::ops::Range;
 
@@ -19,6 +19,7 @@ use crate::view_state::file_browser_view_state::FileBrowserViewState;
 use crate::view_state::file_select_operation::{FileSelectReply, PROJECT_EXTENSION};
 use crate::view_state::l16_tools_host_state::L16ToolsHostState;
 use crate::view_state::node_editor_place::NodeEditorPlace;
+use crate::view_state::playback_hold::PlaybackHold;
 use crate::view_state::screen_view_inputs::ScreenViewStamp;
 use crate::view_state::spreadsheet_view_settings::SpreadsheetViewSettings;
 
@@ -58,6 +59,7 @@ pub struct ScreenHosts {
     pub view_stamp: ScreenViewStamp,
     pub file_select_reply: Option<FileSelectReply>,
     pub l16_tools: HashMap<AreaKey, L16ToolsHostState>,
+    pub playback_hold: PlaybackHold,
 }
 
 impl Default for ScreenHosts {
@@ -82,6 +84,7 @@ impl Default for ScreenHosts {
             view_stamp: ScreenViewStamp::default(),
             file_select_reply: None,
             l16_tools: HashMap::new(),
+            playback_hold: PlaybackHold::default(),
         }
     }
 }

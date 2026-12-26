@@ -261,6 +261,10 @@ impl AnimationEditorsRegion {
         self.forget_layout();
     }
 
+    pub fn visible_frames(&self) -> Option<FrameRange> {
+        (self.editor != AnimationEditorKind::Drivers).then(|| self.view_range())
+    }
+
     pub fn view_range(&self) -> FrameRange {
         self.axes(&self.geometry()).frames
     }
