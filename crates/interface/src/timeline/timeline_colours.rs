@@ -1,5 +1,6 @@
 use crate::layout::default_theme::default_theme;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_foundation::interface_theme::named_theme_colour::NamedThemeColour;
 use melyth_foundation::interface_theme::space_colours::{SpaceKind, space_colours};
 use melyth_foundation::interface_theme::space_theme_colour::SpaceThemeColour;
 
@@ -30,11 +31,27 @@ pub fn major_grid() -> Rgba {
 pub const MINOR_GRID: Rgba = rgba_of_hex(0x2626_26ff);
 pub const OUTSIDE_RANGE: Rgba = rgba_of_hex(0x1717_179b);
 pub const RANGE_EDGE: Rgba = rgba_of_hex(0x0000_00ff);
-pub const OUTSIDE_PREVIEW: Rgba = rgba_of_hex(0x8834_0048);
-pub const PLAYHEAD: Rgba = rgba_of_hex(0x4772_b3ff);
+pub fn outside_preview_colour() -> Rgba {
+    static HELD: NamedThemeColour = NamedThemeColour::new("common.anim.preview_range", rgba_of_hex(0x8834_0048));
+
+    HELD.drawn()
+}
+pub fn playhead_colour() -> Rgba {
+    static HELD: NamedThemeColour = NamedThemeColour::new("common.anim.playhead", rgba_of_hex(0x4772_b3ff));
+
+    HELD.drawn()
+}
 pub const PLAYHEAD_SHADOW: Rgba = rgba_of_hex(0x1c1c_1cff);
 pub fn playhead_text() -> Rgba {
     default_theme().regular.text_selected
 }
-pub const KEY_FILL: Rgba = rgba_of_hex(0xbfbf_bfff);
-pub const SELECTED_KEY_FILL: Rgba = rgba_of_hex(0xffbe_33ff);
+pub fn key_fill_colour() -> Rgba {
+    static HELD: NamedThemeColour = NamedThemeColour::new("common.anim.keyframe", rgba_of_hex(0xbfbf_bfff));
+
+    HELD.drawn()
+}
+pub fn selected_key_fill_colour() -> Rgba {
+    static HELD: NamedThemeColour = NamedThemeColour::new("common.anim.keyframe_selected", rgba_of_hex(0xffbe_33ff));
+
+    HELD.drawn()
+}

@@ -1,6 +1,7 @@
 use crate::layout::default_theme::default_theme;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_theme::space_colours::{SpaceKind, space_colours};
+use melyth_foundation::interface_theme::space_theme_colour::SpaceThemeColour;
 
 pub const fn rgba_of_hex(packed: u32) -> Rgba {
     Rgba::new(
@@ -44,15 +45,43 @@ pub const GRID_LINE: Rgba = rgba_of_hex(0x8c8c_8cff);
 pub const GRID_LINE_OPACITY: f32 = 0.075;
 pub const GRID_EMPHASIS_OPACITY: f32 = 0.15;
 pub const TILE_FRAME: Rgba = rgba_of_hex(0xffff_ff40);
-pub const UV_WIRE: Rgba = rgba_of_hex(0xc0c0_c0ff);
-pub const UV_WIRE_DIMMED: Rgba = rgba_of_hex(0xc0c0_c080);
+pub fn uv_wire_colour() -> Rgba {
+    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Image, "wire_edit", rgba_of_hex(0xc0c0_c0ff));
+
+    HELD.drawn()
+}
+pub const UV_WIRE_DIMMED_OPACITY: f32 = 128.0 / 255.0;
 pub const UV_DASH: Rgba = rgba_of_hex(0x5959_59ff);
-pub const UV_SHADOW: Rgba = rgba_of_hex(0x7070_70ff);
-pub const UV_EDGE_SELECTED: Rgba = rgba_of_hex(0xffa0_00ff);
-pub const UV_VERTEX: Rgba = rgba_of_hex(0x0000_00ff);
-pub const UV_VERTEX_SELECTED: Rgba = rgba_of_hex(0xff7a_00ff);
-pub const UV_FACE: Rgba = rgba_of_hex(0xffff_ff0a);
-pub const UV_FACE_SELECTED: Rgba = rgba_of_hex(0xff85_003d);
+pub fn uv_shadow_colour() -> Rgba {
+    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Image, "uv_shadow", rgba_of_hex(0x7070_70ff));
+
+    HELD.drawn()
+}
+pub fn uv_edge_selected_colour() -> Rgba {
+    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Image, "edge_select", rgba_of_hex(0xffa0_00ff));
+
+    HELD.drawn()
+}
+pub fn uv_vertex_colour() -> Rgba {
+    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Image, "vertex", rgba_of_hex(0x0000_00ff));
+
+    HELD.drawn()
+}
+pub fn uv_vertex_selected_colour() -> Rgba {
+    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Image, "vertex_select", rgba_of_hex(0xff7a_00ff));
+
+    HELD.drawn()
+}
+pub fn uv_face_colour() -> Rgba {
+    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Image, "face", rgba_of_hex(0xffff_ff0a));
+
+    HELD.drawn()
+}
+pub fn uv_face_selected_colour() -> Rgba {
+    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Image, "face_select", rgba_of_hex(0xff85_003d));
+
+    HELD.drawn()
+}
 pub const UV_PIN: Rgba = rgba_of_hex(0xff00_00ff);
 pub const UV_CURSOR_DIAMOND_DASH: Rgba = rgba_of_hex(0xff00_00ff);
 pub const UV_CURSOR_DIAMOND_GAP: Rgba = rgba_of_hex(0xffff_ffff);
@@ -70,7 +99,11 @@ pub fn popover_outline() -> Rgba {
     default_theme().menu_back.outline
 }
 pub const READOUT_BACK: Rgba = rgba_of_hex(0x0000_00a6);
-pub const METADATA_BACK: Rgba = rgba_of_hex(0x0000_00ff);
+pub fn metadata_back_colour() -> Rgba {
+    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Image, "metadatabg", rgba_of_hex(0x0000_00ff));
+
+    HELD.drawn()
+}
 pub const TOOL_BACKDROP: Rgba = rgba_of_hex(0x1d1d_1dcc);
 pub const TOOL_SEPARATOR: Rgba = rgba_of_hex(0x5959_59ff);
 pub const TOOL_SETTINGS_BACK: Rgba = rgba_of_hex(0x2b2b_2bff);

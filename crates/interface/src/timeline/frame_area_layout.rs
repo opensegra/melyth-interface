@@ -1,12 +1,12 @@
+use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface_draw::draw_list::{RoundBox, RoundedCorners};
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
-use melyth_foundation::interface_draw_list::rgba::Rgba;
 
 use crate::timeline::cache_strip_layout::paint_cache_strips;
 use crate::timeline::frame_view::FrameView;
 use crate::timeline::timeline_colours::{
-    KEY_FILL, MINOR_GRID, OUTSIDE_PREVIEW, OUTSIDE_RANGE, PLAYHEAD, PLAYHEAD_SHADOW, RANGE_EDGE, SELECTED_KEY_FILL,
-    frame_area_back, major_grid, playhead_text, scrub_back, scrub_text,
+    MINOR_GRID, OUTSIDE_RANGE, PLAYHEAD_SHADOW, RANGE_EDGE, frame_area_back, key_fill_colour, major_grid,
+    outside_preview_colour, playhead_colour, playhead_text, scrub_back, scrub_text, selected_key_fill_colour,
 };
 use crate::timeline::timeline_geometry::{
     HEADER_HEIGHT_POINTS, KEY_SIDE_POINTS, RULER_BASELINE_BELOW_CENTRE_POINTS, SMALLEST_GRID_GAP_POINTS,
@@ -16,7 +16,11 @@ use crate::timeline::timeline_operators::{KEY_ICON, SELECTED_KEY_ICON};
 use crate::timeline::timeline_painter::TimelinePainter;
 use crate::timeline::timeline_snapshot::TimelineSnapshot;
 use melyth_interface_draw::frame_ruler::frame_steps::{major_step_frames, minor_step_frames};
-use melyth_interface_draw::frame_ruler::playhead_measures::{PLAYHEAD_BOX_MARGIN_POINTS, PLAYHEAD_BOX_RADIUS_POINTS, PLAYHEAD_STALK_POINTS, PLAYHEAD_TEXT_DROP_FACTOR, PLAYHEAD_TIP_OVERLAP_POINTS, playhead_box_height_points, playhead_box_width_points, playhead_stalk_shadow_width_points, playhead_tip_rows};
+use melyth_interface_draw::frame_ruler::playhead_measures::{
+    PLAYHEAD_BOX_MARGIN_POINTS, PLAYHEAD_BOX_RADIUS_POINTS, PLAYHEAD_STALK_POINTS, PLAYHEAD_TEXT_DROP_FACTOR,
+    PLAYHEAD_TIP_OVERLAP_POINTS, playhead_box_height_points, playhead_box_width_points,
+    playhead_stalk_shadow_width_points, playhead_tip_rows,
+};
 
 const MINOR_GAP_DIVISOR: f32 = 5.0;
 const SHORTEST_STALKED_REGION_HEADERS: f32 = 1.1;
@@ -85,7 +89,7 @@ fn paint_range_shading(
     let height = (area.max_y() - top).max(0.0);
     let start_x = view.x_of_frame(snapshot.frame_start as f32).clamp(0.0, area.width);
     let end_x = view.x_of_frame(snapshot.frame_end as f32).clamp(0.0, area.width);
-    let shade = if snapshot.use_preview_range { OUTSIDE_PREVIEW } else { OUTSIDE_RANGE };
+    let shade = if snapshot.use_preview_range { outside_preview_colour() } else { OUTSIDE_RANGE };
 
     if snapshot.frame_start >= snapshot.frame_end {
         painter.push_flat_box(PointRect::new(area.x, top, area.width, height), shade);
@@ -186,7 +190,11 @@ fn paint_keys(
                 KEY_SIDE_POINTS,
                 KEY_SIDE_POINTS,
             );
-            let (icon, tint) = if key.selected { (SELECTED_KEY_ICON, SELECTED_KEY_FILL) } else { (KEY_ICON, KEY_FILL) };
+            let (icon, tint) = if key.selected {
+                (SELECTED_KEY_ICON, selected_key_fill_colour())
+            } else {
+                (KEY_ICON, key_fill_colour())
+            };
 
             painter.push_icon(rect, icon, tint);
         }
@@ -216,7 +224,7 @@ fn paint_playhead(
         let shadow_width = playhead_stalk_shadow_width_points();
 
         painter.push_vertical_line(stalk_x, strip.max_y(), area.max_y(), shadow_width, PLAYHEAD_SHADOW);
-        painter.push_vertical_line(stalk_x, strip.max_y(), area.max_y(), PLAYHEAD_STALK_POINTS, PLAYHEAD);
+        painter.push_vertical_line(stalk_x, strip.max_y(), area.max_y(), PLAYHEAD_STALK_POINTS, playhead_colour());
     }
 
     let box_rect = PointRect::new(
@@ -230,8 +238,8 @@ fn paint_playhead(
         rect: box_rect,
         radius_points: PLAYHEAD_BOX_RADIUS_POINTS,
         corners: RoundedCorners::ALL,
-        fill_top: PLAYHEAD,
-        fill_bottom: PLAYHEAD,
+        fill_top: playhead_colour(),
+        fill_bottom: playhead_colour(),
         outline: PLAYHEAD_SHADOW,
         emboss: None,
     });
@@ -250,7 +258,7 @@ fn paint_playhead(
                 RegionPoint { x: stalk_x - row.half_width_points, y },
                 RegionPoint { x: stalk_x + row.half_width_points, y },
                 1.0,
-                PLAYHEAD,
+                playhead_colour(),
             );
         }
     }

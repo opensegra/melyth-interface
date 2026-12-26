@@ -59,6 +59,7 @@ const PANEL_FAMILIES: [(&str, &[&str]); 28] = [
         &[
             include_str!("../../data/interface/panels/panels_preferences.tsv"),
             include_str!("../../data/interface/panels/panels_preferences_themes.tsv"),
+            include_str!("../../data/interface/panels/panels_preferences_theme_editors.tsv"),
             include_str!("../../data/interface/panels/panels_preferences_lights.tsv"),
         ],
     ),

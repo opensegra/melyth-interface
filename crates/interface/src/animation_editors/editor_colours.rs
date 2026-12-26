@@ -1,5 +1,6 @@
 use crate::layout::default_theme::default_theme;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_foundation::interface_theme::named_theme_colour::NamedThemeColour;
 use melyth_foundation::interface_theme::space_colours::{SpaceKind, space_colours};
 use melyth_foundation::interface_theme::space_theme_colour::SpaceThemeColour;
 
@@ -52,24 +53,74 @@ pub fn dope_sheet_grid() -> Rgba {
 
     HELD.drawn()
 }
-pub const GRAPH_GRID: Rgba = rgba_of_hex(0x1a1a_1aff);
-pub const NLA_GRID: Rgba = rgba_of_hex(0x2a2a_2aff);
+pub fn graph_grid_colour() -> Rgba {
+    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Graph, "grid", rgba_of_hex(0x1a1a_1aff));
+
+    HELD.drawn()
+}
+pub fn nla_grid_colour() -> Rgba {
+    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Nla, "grid", rgba_of_hex(0x2a2a_2aff));
+
+    HELD.drawn()
+}
 pub const MINOR_GRID_LIFT: f32 = 16.0 / 255.0;
 pub const OUTSIDE_RANGE: Rgba = rgba_of_hex(0x1717_179b);
-pub const OUTSIDE_PREVIEW: Rgba = rgba_of_hex(0xa14d_0066);
-pub const PLAYHEAD: Rgba = rgba_of_hex(0x4772_b3ff);
+pub fn outside_preview_colour() -> Rgba {
+    static HELD: NamedThemeColour = NamedThemeColour::new("common.anim.preview_range", rgba_of_hex(0xa14d_0066));
+
+    HELD.drawn()
+}
+pub fn playhead_colour() -> Rgba {
+    static HELD: NamedThemeColour = NamedThemeColour::new("common.anim.playhead", rgba_of_hex(0x4772_b3ff));
+
+    HELD.drawn()
+}
 pub const PLAYHEAD_SHADOW: Rgba = rgba_of_hex(0x1c1c_1cff);
 pub const PLAYHEAD_TEXT: Rgba = rgba_of_hex(0xffff_ffff);
-pub const MARKER: Rgba = rgba_of_hex(0xffff_ff80);
-pub const MARKER_SELECTED: Rgba = rgba_of_hex(0xffff_ffff);
+pub fn marker_colour() -> Rgba {
+    static HELD: NamedThemeColour = NamedThemeColour::new("regions.scrubbing.time_marker", rgba_of_hex(0xffff_ff80));
+
+    HELD.drawn()
+}
+pub fn marker_selected_colour() -> Rgba {
+    static HELD: NamedThemeColour =
+        NamedThemeColour::new("regions.scrubbing.time_marker_selected", rgba_of_hex(0xffff_ffff));
+
+    HELD.drawn()
+}
 pub const MARKER_TEXT: Rgba = rgba_of_hex(0x8080_80ff);
 
-pub const SUMMARY_ROW: Rgba = rgba_of_hex(0x4d27_2766);
-pub const OWNER_ROW: Rgba = rgba_of_hex(0x194e_8080);
-pub const SUB_OWNER_ROW: Rgba = rgba_of_hex(0x0f2c_4d80);
-pub const GROUP_ROW: Rgba = rgba_of_hex(0x1a33_2d37);
-pub const CHANNEL_ROW: Rgba = rgba_of_hex(0x1212_1299);
-pub const SELECTED_ROW: Rgba = rgba_of_hex(0x60c0_4044);
+pub fn summary_row_colour() -> Rgba {
+    static HELD: SpaceThemeColour =
+        SpaceThemeColour::new(SpaceKind::DopeSheet, "anim_active", rgba_of_hex(0x4d27_2766));
+
+    HELD.drawn()
+}
+pub fn owner_row_colour() -> Rgba {
+    static HELD: NamedThemeColour = NamedThemeColour::new("common.anim.channels", rgba_of_hex(0x194e_8080));
+
+    HELD.drawn()
+}
+pub fn sub_owner_row_colour() -> Rgba {
+    static HELD: NamedThemeColour = NamedThemeColour::new("common.anim.channels_sub", rgba_of_hex(0x0f2c_4d80));
+
+    HELD.drawn()
+}
+pub fn group_row_colour() -> Rgba {
+    static HELD: NamedThemeColour = NamedThemeColour::new("common.anim.channel_group", rgba_of_hex(0x1a33_2d37));
+
+    HELD.drawn()
+}
+pub fn channel_row_colour() -> Rgba {
+    static HELD: NamedThemeColour = NamedThemeColour::new("common.anim.channel", rgba_of_hex(0x1212_1299));
+
+    HELD.drawn()
+}
+pub fn selected_row_colour() -> Rgba {
+    static HELD: NamedThemeColour = NamedThemeColour::new("common.anim.channel_selected", rgba_of_hex(0x60c0_4044));
+
+    HELD.drawn()
+}
 pub fn channel_text() -> Rgba {
     space_colours(SpaceKind::DopeSheet).text
 }
@@ -78,35 +129,116 @@ pub const CHANNEL_ICON: Rgba = rgba_of_hex(0xb8b8_b8ff);
 pub const DISABLED_ALPHA: f32 = 0.5;
 pub const ERROR_TEXT: Rgba = rgba_of_hex(0xff00_00ff);
 
-pub const KEY_BORDER: Rgba = rgba_of_hex(0x0000_00ff);
-pub const LONG_KEY: Rgba = rgba_of_hex(0xffff_ff1f);
-pub const LONG_KEY_SELECTED: Rgba = rgba_of_hex(0xff8c_0099);
-pub const CONSTANT_INTERPOLATION: Rgba = rgba_of_hex(0xe59c_7bcc);
-pub const LINEAR_INTERPOLATION: Rgba = rgba_of_hex(0x94e5_75cc);
-pub const OTHER_INTERPOLATION: Rgba = rgba_of_hex(0x5dba_beb3);
+pub fn key_border_colour() -> Rgba {
+    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::DopeSheet, "keyborder", rgba_of_hex(0x0000_00ff));
+
+    HELD.drawn()
+}
+pub fn long_key_colour() -> Rgba {
+    static HELD: NamedThemeColour = NamedThemeColour::new("common.anim.long_key", rgba_of_hex(0xffff_ff1f));
+
+    HELD.drawn()
+}
+pub fn long_key_selected_colour() -> Rgba {
+    static HELD: NamedThemeColour = NamedThemeColour::new("common.anim.long_key_selected", rgba_of_hex(0xff8c_0099));
+
+    HELD.drawn()
+}
+pub fn constant_interpolation_colour() -> Rgba {
+    static HELD: SpaceThemeColour =
+        SpaceThemeColour::new(SpaceKind::DopeSheet, "anim_interpolation_constant", rgba_of_hex(0xe59c_7bcc));
+
+    HELD.drawn()
+}
+pub fn linear_interpolation_colour() -> Rgba {
+    static HELD: SpaceThemeColour =
+        SpaceThemeColour::new(SpaceKind::DopeSheet, "anim_interpolation_linear", rgba_of_hex(0x94e5_75cc));
+
+    HELD.drawn()
+}
+pub fn other_interpolation_colour() -> Rgba {
+    static HELD: SpaceThemeColour =
+        SpaceThemeColour::new(SpaceKind::DopeSheet, "anim_interpolation_other", rgba_of_hex(0x5dba_beb3));
+
+    HELD.drawn()
+}
 
 pub const CURVE_DEFAULT: Rgba = rgba_of_hex(0xb3b3_b3ff);
 pub const LOCAL_VIEW_TEXT: Rgba = rgba_of_hex(0xffff_ffff);
-pub const CURSOR_LINE: Rgba = rgba_of_hex(0x4772_b3ff);
-pub const VERTEX: Rgba = rgba_of_hex(0x0000_00ff);
-pub const VERTEX_SELECTED: Rgba = rgba_of_hex(0xff85_00ff);
-pub const HANDLE_VERTEX: Rgba = rgba_of_hex(0x0000_00ff);
-pub const HANDLE_VERTEX_SELECTED: Rgba = rgba_of_hex(0xff85_00ff);
+pub fn cursor_line_colour() -> Rgba {
+    static HELD: NamedThemeColour = NamedThemeColour::new("common.anim.playhead", rgba_of_hex(0x4772_b3ff));
 
-pub const STRIP: Rgba = rgba_of_hex(0x0d0d_0dff);
-pub const STRIP_SELECTED: Rgba = rgba_of_hex(0xff8c_00ff);
-pub const STRIP_TRANSITION: Rgba = rgba_of_hex(0x1c26_30ff);
-pub const STRIP_TRANSITION_SELECTED: Rgba = rgba_of_hex(0x2e75_dbff);
-pub const STRIP_META: Rgba = rgba_of_hex(0x3326_42ff);
-pub const STRIP_META_SELECTED: Rgba = rgba_of_hex(0x6921_96ff);
+    HELD.drawn()
+}
+pub fn vertex_colour() -> Rgba {
+    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Graph, "vertex", rgba_of_hex(0x0000_00ff));
+
+    HELD.drawn()
+}
+pub fn vertex_selected_colour() -> Rgba {
+    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Graph, "vertex_select", rgba_of_hex(0xff85_00ff));
+
+    HELD.drawn()
+}
+pub fn handle_vertex_colour() -> Rgba {
+    static HELD: NamedThemeColour = NamedThemeColour::new("common.curves.handle_vertex", rgba_of_hex(0x0000_00ff));
+
+    HELD.drawn()
+}
+pub fn handle_vertex_selected_colour() -> Rgba {
+    static HELD: NamedThemeColour =
+        NamedThemeColour::new("common.curves.handle_vertex_select", rgba_of_hex(0xff85_00ff));
+
+    HELD.drawn()
+}
+
+pub fn strip_colour() -> Rgba {
+    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Nla, "strip", rgba_of_hex(0x0d0d_0dff));
+
+    Rgba { alpha: 1.0, ..HELD.drawn() }
+}
+pub fn strip_selected_colour() -> Rgba {
+    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Nla, "strip_select", rgba_of_hex(0xff8c_00ff));
+
+    HELD.drawn()
+}
+pub fn strip_transition_colour() -> Rgba {
+    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Nla, "nla_transition", rgba_of_hex(0x1c26_30ff));
+
+    HELD.drawn()
+}
+pub fn strip_transition_selected_colour() -> Rgba {
+    static HELD: SpaceThemeColour =
+        SpaceThemeColour::new(SpaceKind::Nla, "nla_transition_sel", rgba_of_hex(0x2e75_dbff));
+
+    HELD.drawn()
+}
+pub fn strip_meta_colour() -> Rgba {
+    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Nla, "nla_meta", rgba_of_hex(0x3326_42ff));
+
+    HELD.drawn()
+}
+pub fn strip_meta_selected_colour() -> Rgba {
+    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Nla, "nla_meta_sel", rgba_of_hex(0x6921_96ff));
+
+    HELD.drawn()
+}
 pub const STRIP_OUTLINE: Rgba = rgba_of_hex(0x0000_00ff);
 pub const STRIP_ACTIVE_OUTLINE: Rgba = rgba_of_hex(0xffff_ffff);
 pub const STRIP_TEXT: Rgba = rgba_of_hex(0xffff_ffff);
 pub fn strip_text_muted() -> Rgba {
     default_theme().text_dimmed
 }
-pub const ACTIVE_ACTION: Rgba = rgba_of_hex(0x9954_1366);
-pub const ACTIVE_ACTION_UNSET: Rgba = rgba_of_hex(0x4d3b_174d);
+pub fn active_action_colour() -> Rgba {
+    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Nla, "anim_active", rgba_of_hex(0x9954_1366));
+
+    HELD.drawn()
+}
+pub fn active_action_unset_colour() -> Rgba {
+    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Nla, "anim_non_active", rgba_of_hex(0x4d3b_174d));
+
+    HELD.drawn()
+}
 pub const INFLUENCE_LINE: Rgba = rgba_of_hex(0xffff_ffff);
 
 pub const BOX_SELECT_FILL: Rgba = rgba_of_hex(0xffff_ff14);
@@ -121,48 +253,65 @@ pub fn sidebar_edge() -> Rgba {
     default_theme().regular.outline
 }
 
+static KEY_FILL_OF: [NamedThemeColour; 12] = [
+    NamedThemeColour::new("common.anim.keyframe", rgba_of_hex(0xbfbf_bfff)),
+    NamedThemeColour::new("common.anim.keyframe_selected", rgba_of_hex(0xffbe_33ff)),
+    NamedThemeColour::new("common.anim.keyframe_breakdown", rgba_of_hex(0xb3db_e8ff)),
+    NamedThemeColour::new("common.anim.keyframe_breakdown_selected", rgba_of_hex(0x54bf_edff)),
+    NamedThemeColour::new("common.anim.keyframe_moving_hold", rgba_of_hex(0x8080_80ff)),
+    NamedThemeColour::new("common.anim.keyframe_moving_hold_selected", rgba_of_hex(0xffaf_23ff)),
+    NamedThemeColour::new("common.anim.keyframe_extreme", rgba_of_hex(0xe8b3_ccff)),
+    NamedThemeColour::new("common.anim.keyframe_extreme_selected", rgba_of_hex(0xf280_80ff)),
+    NamedThemeColour::new("common.anim.keyframe_jitter", rgba_of_hex(0x94e5_75ff)),
+    NamedThemeColour::new("common.anim.keyframe_jitter_selected", rgba_of_hex(0x61c0_42ff)),
+    NamedThemeColour::new("common.anim.keyframe_generated", rgba_of_hex(0x5858_58ff)),
+    NamedThemeColour::new("common.anim.keyframe_generated_selected", rgba_of_hex(0xa289_62ff)),
+];
+
 pub fn key_fill_of(kind: KeyKind, selected: bool) -> Rgba {
-    let packed = match (kind, selected) {
-        (KeyKind::Keyframe, false) => 0xbfbf_bfff,
-        (KeyKind::Keyframe, true) => 0xffbe_33ff,
-        (KeyKind::Breakdown, false) => 0xb3db_e8ff,
-        (KeyKind::Breakdown, true) => 0x54bf_edff,
-        (KeyKind::MovingHold, false) => 0x8080_80ff,
-        (KeyKind::MovingHold, true) => 0xffaf_23ff,
-        (KeyKind::Extreme, false) => 0xe8b3_ccff,
-        (KeyKind::Extreme, true) => 0xf280_80ff,
-        (KeyKind::Jitter, false) => 0x94e5_75ff,
-        (KeyKind::Jitter, true) => 0x61c0_42ff,
-        (KeyKind::Generated, false) => 0x5858_58ff,
-        (KeyKind::Generated, true) => 0xa289_62ff,
+    let row = match kind {
+        KeyKind::Keyframe => 0,
+        KeyKind::Breakdown => 1,
+        KeyKind::MovingHold => 2,
+        KeyKind::Extreme => 3,
+        KeyKind::Jitter => 4,
+        KeyKind::Generated => 5,
     };
 
-    rgba_of_hex(packed)
+    KEY_FILL_OF[2 * row + usize::from(selected)].drawn()
 }
 
+static KEY_HANDLE_COLOUR_OF: [NamedThemeColour; 10] = [
+    NamedThemeColour::new("common.curves.handle_free", rgba_of_hex(0x7459_00ff)),
+    NamedThemeColour::new("common.curves.handle_sel_free", rgba_of_hex(0xffc3_00ff)),
+    NamedThemeColour::new("common.curves.handle_auto", rgba_of_hex(0x740d_00ff)),
+    NamedThemeColour::new("common.curves.handle_sel_auto", rgba_of_hex(0xff19_00ff)),
+    NamedThemeColour::new("common.curves.handle_auto_clamped", rgba_of_hex(0x8030_60ff)),
+    NamedThemeColour::new("common.curves.handle_sel_auto_clamped", rgba_of_hex(0xf090_a0ff)),
+    NamedThemeColour::new("common.curves.handle_vect", rgba_of_hex(0x2323_74ff)),
+    NamedThemeColour::new("common.curves.handle_sel_vect", rgba_of_hex(0x4444_ffff)),
+    NamedThemeColour::new("common.curves.handle_align", rgba_of_hex(0x1570_00ff)),
+    NamedThemeColour::new("common.curves.handle_sel_align", rgba_of_hex(0x72ff_57ff)),
+];
+
 pub fn key_handle_colour_of(handle: KeyHandle, selected: bool) -> Rgba {
-    let packed = match (handle, selected) {
-        (KeyHandle::Free, false) => 0x7459_00ff,
-        (KeyHandle::Free, true) => 0xffc3_00ff,
-        (KeyHandle::Auto, false) => 0x740d_00ff,
-        (KeyHandle::Auto, true) => 0xff19_00ff,
-        (KeyHandle::AutoClamped, false) => 0x8030_60ff,
-        (KeyHandle::AutoClamped, true) => 0xf090_a0ff,
-        (KeyHandle::Vector, false) => 0x2323_74ff,
-        (KeyHandle::Vector, true) => 0x4444_ffff,
-        (KeyHandle::Aligned, false) => 0x1570_00ff,
-        (KeyHandle::Aligned, true) => 0x72ff_57ff,
+    let row = match handle {
+        KeyHandle::Free => 0,
+        KeyHandle::Auto => 1,
+        KeyHandle::AutoClamped => 2,
+        KeyHandle::Vector => 3,
+        KeyHandle::Aligned => 4,
     };
 
-    rgba_of_hex(packed)
+    KEY_HANDLE_COLOUR_OF[2 * row + usize::from(selected)].drawn()
 }
 
 pub fn interpolation_colour_of(interpolation: KeyframeInterpolation) -> Option<Rgba> {
     match interpolation {
         KeyframeInterpolation::Bezier => None,
-        KeyframeInterpolation::Constant => Some(CONSTANT_INTERPOLATION),
-        KeyframeInterpolation::Linear => Some(LINEAR_INTERPOLATION),
-        KeyframeInterpolation::Eased => Some(OTHER_INTERPOLATION),
+        KeyframeInterpolation::Constant => Some(constant_interpolation_colour()),
+        KeyframeInterpolation::Linear => Some(linear_interpolation_colour()),
+        KeyframeInterpolation::Eased => Some(other_interpolation_colour()),
     }
 }
 
@@ -180,23 +329,23 @@ pub fn key_scale_of(kind: KeyKind) -> f32 {
 pub fn row_background_of(kind: ChannelLineKind, expanded: bool) -> Rgba {
     match kind {
         ChannelLineKind::Summary if !expanded => header_back(),
-        ChannelLineKind::Summary => SUMMARY_ROW,
-        ChannelLineKind::Owner => OWNER_ROW,
+        ChannelLineKind::Summary => summary_row_colour(),
+        ChannelLineKind::Owner => owner_row_colour(),
         ChannelLineKind::Action
         | ChannelLineKind::StrokeData
         | ChannelLineKind::ShapeKey
         | ChannelLineKind::NlaTrack
-        | ChannelLineKind::NlaAction => SUB_OWNER_ROW,
-        ChannelLineKind::Group | ChannelLineKind::LayerGroup => GROUP_ROW,
-        ChannelLineKind::Curve | ChannelLineKind::Layer => CHANNEL_ROW,
+        | ChannelLineKind::NlaAction => sub_owner_row_colour(),
+        ChannelLineKind::Group | ChannelLineKind::LayerGroup => group_row_colour(),
+        ChannelLineKind::Curve | ChannelLineKind::Layer => channel_row_colour(),
     }
 }
 
 pub fn grid_of(editor: AnimationEditorKind) -> Rgba {
     match editor {
         AnimationEditorKind::DopeSheet => dope_sheet_grid(),
-        AnimationEditorKind::Graph | AnimationEditorKind::Drivers => GRAPH_GRID,
-        AnimationEditorKind::NonlinearAnimation => NLA_GRID,
+        AnimationEditorKind::Graph | AnimationEditorKind::Drivers => graph_grid_colour(),
+        AnimationEditorKind::NonlinearAnimation => nla_grid_colour(),
     }
 }
 

@@ -1,10 +1,11 @@
-use melyth_interface_draw::point_rect::RegionPoint;
-use melyth_foundation::interface_draw_list::rgba::Rgba;
-use melyth_action_values::screen_rect::ScreenPoint;
 use melyth_action_values::node_editor::node_link_curve::NodeLinkCurve;
+use melyth_action_values::screen_rect::ScreenPoint;
+use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_interface_draw::point_rect::RegionPoint;
 
 use crate::node_editor::node_editor_colours::{
-    WIRE_INVALID, WIRE_MUTED, WIRE_PLAIN, WIRE_SELECTED, WIRE_SHADOW, edge_select, faded, mixed, socket_colour,
+    WIRE_INVALID, WIRE_MUTED, WIRE_SELECTED, edge_select, faded, mixed, socket_colour, wire_plain_colour,
+    wire_shadow_colour,
 };
 use crate::node_editor::node_editor_snapshot::DrawnLink;
 use crate::node_editor::node_metrics::NodeMetrics;
@@ -62,7 +63,7 @@ pub fn link_look(
     } else if shows_wire_colours {
         (socket_colour(&link.from_type), socket_colour(&link.to_type))
     } else {
-        plain(WIRE_PLAIN)
+        plain(wire_plain_colour())
     };
     let (start_colour, end_colour) = if on_selected_node {
         (mixed(start_colour, edge_select(), edge_select().alpha), mixed(end_colour, edge_select(), edge_select().alpha))
@@ -86,7 +87,7 @@ impl NodePainter<'_> {
         let points = link_points(start, end);
 
         for pair in points.windows(2) {
-            self.push_line(pair[0], pair[1], look.width_points + SHADOW_WIDTH_POINTS, WIRE_SHADOW);
+            self.push_line(pair[0], pair[1], look.width_points + SHADOW_WIDTH_POINTS, wire_shadow_colour());
         }
 
         if look.dash_length_points <= 0.0 {

@@ -1,14 +1,14 @@
 use crate::hit_path::hit_list::{HitAction, HitTarget, WidgetKind};
 use crate::layout::widget_identity::widget_id_of;
+use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface_draw::draw_list::{DrawItem, PictureId, PictureMark};
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
-use melyth_foundation::interface_draw_list::rgba::Rgba;
 
 use crate::node_editor::backdrop_snapshot::{BackdropSnapshot, CompositorGizmoShape};
 use crate::node_editor::canvas_gesture::SweepKind;
 use crate::node_editor::node_editor_colours::{
-    BOX_SELECT_EDGE, BOX_SELECT_FILL, CHECKER_DARK, CHECKER_LIGHT, NODE_ACTIVE, NODE_SELECTED, PREVIEW_OUTLINE,
-    TRANSPARENT, WIRE_INVALID, faded, muted_text, node_text,
+    BOX_SELECT_EDGE, BOX_SELECT_FILL, CHECKER_DARK, CHECKER_LIGHT, PREVIEW_OUTLINE, TRANSPARENT, WIRE_INVALID, faded,
+    muted_text, node_active_colour, node_selected_colour, node_text,
 };
 use crate::node_editor::node_editor_snapshot::{DrawnNode, WarningLevel, ZoneShape};
 use crate::node_editor::node_metrics::PREVIEW_OUTLINE_VIEW_UNITS;
@@ -173,15 +173,11 @@ impl NodePainter<'_> {
             .collect();
 
         for (zone, outline) in zones.iter().zip(&shapes) {
-            self.paint_polygon_fill(outline, zone.colour);
+            self.paint_polygon_fill(outline, zone.drawn_colour());
         }
 
         for (zone, outline) in zones.iter().zip(&shapes) {
-            let stroke = if zone.invalid {
-                WIRE_INVALID
-            } else {
-                Rgba::new(zone.colour.red, zone.colour.green, zone.colour.blue, 1.0)
-            };
+            let stroke = if zone.invalid { WIRE_INVALID } else { Rgba { alpha: 1.0, ..zone.drawn_colour() } };
             self.paint_outline(outline, view.zoom.max(1.0), stroke, true);
         }
     }
@@ -340,7 +336,7 @@ impl NodePainter<'_> {
             }
             SweepKind::Circle => {}
             SweepKind::Path(tool) => {
-                let colour = if tool == PathTool::CutLinks { CUT_PATH } else { NODE_ACTIVE };
+                let colour = if tool == PathTool::CutLinks { CUT_PATH } else { node_active_colour() };
                 for (from, to) in dashed(&sweep.points) {
                     self.push_line(from, to, 1.5, colour);
                 }
@@ -359,7 +355,7 @@ impl NodePainter<'_> {
 
         for (index, pair) in points.windows(2).enumerate() {
             if index % 2 == 0 {
-                self.push_line(pair[0], pair[1], 1.0, NODE_ACTIVE);
+                self.push_line(pair[0], pair[1], 1.0, node_active_colour());
             }
         }
     }
@@ -422,7 +418,7 @@ impl NodePainter<'_> {
         let width = self.measure(readout, size) + 16.0;
         let rect = PointRect::new(canvas.x + 0.5 * (canvas.width - width), canvas.max_y() - 40.0, width, 24.0);
 
-        self.push_rounded(rect, 4.0, Rgba::new(0.1, 0.1, 0.1, 0.85), NODE_SELECTED);
+        self.push_rounded(rect, 4.0, Rgba::new(0.1, 0.1, 0.1, 0.85), node_selected_colour());
         self.push_text(readout, rect, size, TextAlignment::Center, node_text());
     }
 }

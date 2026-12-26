@@ -1,14 +1,17 @@
-use melyth_interface_draw::frame_ruler::frame_steps::{major_step_frames, minor_step_frames};
-use melyth_interface_draw::frame_ruler::playhead_measures::{PLAYHEAD_BOX_MARGIN_POINTS, PLAYHEAD_BOX_RADIUS_POINTS, PLAYHEAD_STALK_POINTS, PLAYHEAD_TEXT_DROP_FACTOR, playhead_box_height_points, playhead_box_width_points, playhead_stalk_shadow_width_points};
 use melyth_interface_draw::draw_list::{RoundBox, RoundedCorners};
+use melyth_interface_draw::frame_ruler::frame_steps::{major_step_frames, minor_step_frames};
+use melyth_interface_draw::frame_ruler::playhead_measures::{
+    PLAYHEAD_BOX_MARGIN_POINTS, PLAYHEAD_BOX_RADIUS_POINTS, PLAYHEAD_STALK_POINTS, PLAYHEAD_TEXT_DROP_FACTOR,
+    playhead_box_height_points, playhead_box_width_points, playhead_stalk_shadow_width_points,
+};
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::animation_editors::animation_editor_kind::AnimationEditorKind;
 use crate::animation_editors::animation_snapshot::AnimationEditorsSnapshot;
 use crate::animation_editors::canvas_axes::CanvasAxes;
 use crate::animation_editors::editor_colours::{
-    MARKER, MARKER_SELECTED, MARKER_TEXT, OUTSIDE_PREVIEW, OUTSIDE_RANGE, PLAYHEAD, PLAYHEAD_SHADOW, PLAYHEAD_TEXT,
-    canvas_back, grid_of, minor_grid_of, scrub_back, scrub_text,
+    MARKER_TEXT, OUTSIDE_RANGE, PLAYHEAD_SHADOW, PLAYHEAD_TEXT, canvas_back, grid_of, marker_colour,
+    marker_selected_colour, minor_grid_of, outside_preview_colour, playhead_colour, scrub_back, scrub_text,
 };
 use crate::animation_editors::editor_geometry::{
     EditorGeometry, RULER_BASELINE_BELOW_CENTRE_POINTS, SMALLEST_GRID_GAP_POINTS, SMALLEST_VALUE_GAP_POINTS,
@@ -93,7 +96,7 @@ fn paint_range_shading(
     let height = (canvas.max_y() - top).max(0.0);
     let start_x = axes.x_of_frame(snapshot.frame_start as f32).clamp(canvas.x, canvas.max_x());
     let end_x = axes.x_of_frame(snapshot.frame_end as f32).clamp(canvas.x, canvas.max_x());
-    let shade = if snapshot.use_preview_range { OUTSIDE_PREVIEW } else { OUTSIDE_RANGE };
+    let shade = if snapshot.use_preview_range { outside_preview_colour() } else { OUTSIDE_RANGE };
 
     if snapshot.frame_start >= snapshot.frame_end {
         painter.push_flat_box(PointRect::new(canvas.x, top, canvas.width, height), shade);
@@ -217,13 +220,17 @@ pub fn lay_out_markers(
             continue;
         }
 
-        let colour = if marker.selected { MARKER_SELECTED } else { MARKER };
+        let colour = if marker.selected { marker_selected_colour() } else { marker_colour() };
 
         painter.push_vertical_line(x, geometry.scrub_strip.max_y(), band.max_y(), MARKER_LINE_POINTS, colour);
 
         let text_rect = PointRect::new(x + marker_name_offset_points(), band.y, 120.0, band.height);
 
-        painter.push_clipped_text(&marker.name, text_rect, if marker.selected { MARKER_SELECTED } else { MARKER_TEXT });
+        painter.push_clipped_text(
+            &marker.name,
+            text_rect,
+            if marker.selected { marker_selected_colour() } else { MARKER_TEXT },
+        );
     }
 }
 
@@ -247,7 +254,7 @@ pub fn lay_out_playhead(
     let shadow_width = playhead_stalk_shadow_width_points();
 
     painter.push_vertical_line(stalk_x, strip.max_y(), canvas.max_y(), shadow_width, PLAYHEAD_SHADOW);
-    painter.push_vertical_line(stalk_x, strip.max_y(), canvas.max_y(), PLAYHEAD_STALK_POINTS, PLAYHEAD);
+    painter.push_vertical_line(stalk_x, strip.max_y(), canvas.max_y(), PLAYHEAD_STALK_POINTS, playhead_colour());
 
     let box_rect = PointRect::new(
         x - 0.5 * box_width,
@@ -260,8 +267,8 @@ pub fn lay_out_playhead(
         rect: box_rect,
         radius_points: PLAYHEAD_BOX_RADIUS_POINTS,
         corners: RoundedCorners::ALL,
-        fill_top: PLAYHEAD,
-        fill_bottom: PLAYHEAD,
+        fill_top: playhead_colour(),
+        fill_bottom: playhead_colour(),
         outline: PLAYHEAD_SHADOW,
         emboss: None,
     });

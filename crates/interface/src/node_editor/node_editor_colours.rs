@@ -24,8 +24,17 @@ pub fn grid_dot() -> Rgba {
 
     HELD.drawn()
 }
-pub const NODE_BODY: Rgba = Rgba::new(0.188, 0.188, 0.188, 1.0);
-pub const FRAME_BODY: Rgba = Rgba::new(0.16, 0.16, 0.16, 0.8);
+pub fn node_backdrop_colour() -> Rgba {
+    static HELD: SpaceThemeColour =
+        SpaceThemeColour::new(SpaceKind::Node, "syntaxl", Rgba::new(0.188, 0.188, 0.188, 1.0));
+
+    HELD.drawn()
+}
+pub fn frame_body_colour() -> Rgba {
+    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Node, "movie", Rgba::new(0.16, 0.16, 0.16, 0.8));
+
+    HELD.drawn()
+}
 pub fn node_outline() -> Rgba {
     static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Node, "node_outline", rgba_of_hex(0xffff_ff26));
 
@@ -39,8 +48,16 @@ pub fn socket_outline() -> Rgba {
 pub const PREVIEW_OUTLINE: Rgba = rgba_of_hex(0x0000_00ff);
 pub const CHECKER_DARK: Rgba = rgba_of_hex(0x6464_64ff);
 pub const CHECKER_LIGHT: Rgba = rgba_of_hex(0xa0a0_a0ff);
-pub const NODE_SELECTED: Rgba = rgba_of_hex(0xed57_00ff);
-pub const NODE_ACTIVE: Rgba = Rgba::new(1.0, 1.0, 1.0, 1.0);
+pub fn node_selected_colour() -> Rgba {
+    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Node, "select", rgba_of_hex(0xed57_00ff));
+
+    HELD.drawn()
+}
+pub fn node_active_colour() -> Rgba {
+    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Node, "active", Rgba::new(1.0, 1.0, 1.0, 1.0));
+
+    HELD.drawn()
+}
 pub fn node_text() -> Rgba {
     default_theme().text
 }
@@ -50,8 +67,16 @@ pub fn muted_text() -> Rgba {
 pub fn menu_field_back() -> Rgba {
     default_theme().menu.inner
 }
-pub const WIRE_SHADOW: Rgba = Rgba::new(0.11, 0.11, 0.11, 1.0);
-pub const WIRE_PLAIN: Rgba = rgba_of_hex(0x8d8d_8dff);
+pub fn wire_shadow_colour() -> Rgba {
+    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Node, "wire", Rgba::new(0.11, 0.11, 0.11, 1.0));
+
+    HELD.drawn()
+}
+pub fn wire_plain_colour() -> Rgba {
+    static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Node, "syntaxr", rgba_of_hex(0x8d8d_8dff));
+
+    HELD.drawn()
+}
 pub const WIRE_SELECTED: Rgba = Rgba::new(1.0, 1.0, 1.0, 1.0);
 pub fn edge_select() -> Rgba {
     static HELD: SpaceThemeColour = SpaceThemeColour::new(SpaceKind::Node, "edge_select", rgba_of_hex(0xffff_ffb3));

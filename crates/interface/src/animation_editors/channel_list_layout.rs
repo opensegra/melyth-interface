@@ -15,8 +15,8 @@ use crate::animation_editors::animation_editor_kind::AnimationEditorKind;
 use crate::animation_editors::animation_snapshot::{AnimationEditorsSnapshot, ChannelLine, ChannelLineKind};
 use crate::animation_editors::canvas_controls::{CHANNEL_SLIDER, ICON_ACTION, TEXT_FIELD};
 use crate::animation_editors::editor_colours::{
-    CHANNEL_ICON, CHANNEL_TEXT_SELECTED, DISABLED_ALPHA, ERROR_TEXT, SELECTED_ROW, channel_list_back, channel_text,
-    region_edge, row_background_of, with_alpha,
+    CHANNEL_ICON, CHANNEL_TEXT_SELECTED, DISABLED_ALPHA, ERROR_TEXT, channel_list_back, channel_text, region_edge,
+    row_background_of, selected_row_colour, with_alpha,
 };
 use crate::animation_editors::editor_field_path::FieldPath;
 use crate::animation_editors::editor_geometry::{
@@ -294,7 +294,7 @@ fn place_row(painter: &mut EditorPainter<'_>, frame: &ChannelListFrame<'_>, line
 
     painter.push_flat_box(row, row_background_of(line.kind, line.expanded));
     if line.selected {
-        painter.push_flat_box(row, SELECTED_ROW);
+        painter.push_flat_box(row, selected_row_colour());
     }
     if let (Some(cell), Some(icon)) = (parts.type_icon, type_icon_of(line.kind)) {
         painter.push_icon(cell, icon, CHANNEL_ICON);

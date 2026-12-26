@@ -1,5 +1,6 @@
 use crate::layout::default_theme::default_theme;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_foundation::interface_theme::named_theme_colour::NamedThemeColour;
 use melyth_foundation::interface_theme::space_colours::{SpaceKind, space_colours};
 use melyth_foundation::interface_theme::space_theme_colour::SpaceThemeColour;
 use melyth_foundation::names::name_words::words_after;
@@ -123,19 +124,19 @@ pub fn active_member_border() -> Rgba {
     with_alpha(text(), ACTIVE_MEMBER_BORDER_ALPHA)
 }
 
-const COLLECTION_TAG_COLOURS: [Rgba; 8] = [
-    rgba_from_hex(0xe260_5bff),
-    rgba_from_hex(0xf1a3_55ff),
-    rgba_from_hex(0xf1dc_55ff),
-    rgba_from_hex(0x7bcc_7bff),
-    rgba_from_hex(0x5db6_eaff),
-    rgba_from_hex(0x8d59_daff),
-    rgba_from_hex(0xc673_b8ff),
-    rgba_from_hex(0x7a54_41ff),
+static COLLECTION_TAG_COLOURS: [NamedThemeColour; 8] = [
+    NamedThemeColour::new("collection_color.0.color", rgba_from_hex(0xe260_5bff)),
+    NamedThemeColour::new("collection_color.1.color", rgba_from_hex(0xf1a3_55ff)),
+    NamedThemeColour::new("collection_color.2.color", rgba_from_hex(0xf1dc_55ff)),
+    NamedThemeColour::new("collection_color.3.color", rgba_from_hex(0x7bcc_7bff)),
+    NamedThemeColour::new("collection_color.4.color", rgba_from_hex(0x5db6_eaff)),
+    NamedThemeColour::new("collection_color.5.color", rgba_from_hex(0x8d59_daff)),
+    NamedThemeColour::new("collection_color.6.color", rgba_from_hex(0xc673_b8ff)),
+    NamedThemeColour::new("collection_color.7.color", rgba_from_hex(0x7a54_41ff)),
 ];
 
 pub fn collection_tag_colour(icon: &str) -> Option<Rgba> {
     let number: usize = words_after(icon, &["COLLECTION", "COLOR"], '_')?.parse().ok()?;
 
-    COLLECTION_TAG_COLOURS.get(number.checked_sub(1)?).copied()
+    COLLECTION_TAG_COLOURS.get(number.checked_sub(1)?).map(NamedThemeColour::drawn)
 }

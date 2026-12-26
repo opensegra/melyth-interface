@@ -1,11 +1,11 @@
 use crate::image_editor_drawing::image_editor_colours::{
-    BLACK, UV_DASH, UV_EDGE_SELECTED, UV_FACE, UV_FACE_SELECTED, UV_PIN, UV_SHADOW, UV_VERTEX, UV_VERTEX_SELECTED,
-    UV_WIRE, UV_WIRE_DIMMED, WHITE, faded,
+    BLACK, UV_DASH, UV_PIN, UV_WIRE_DIMMED_OPACITY, WHITE, faded, uv_edge_selected_colour, uv_face_colour,
+    uv_face_selected_colour, uv_shadow_colour, uv_vertex_colour, uv_vertex_selected_colour, uv_wire_colour,
 };
 use crate::image_editor_drawing::image_editor_painter::ImageEditorPainter;
+use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_interface_draw::draw_list::{DrawItem, FilledPolygon};
 use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
-use melyth_foundation::interface_draw_list::rgba::Rgba;
 
 use crate::image_editor::image_area_settings::{ImageAreaSettings, UvEdgeDisplay};
 use crate::image_editor::image_editor_snapshot::{
@@ -93,7 +93,7 @@ fn fill_polygon(painter: &mut ImageEditorPainter<'_>, points: &[RegionPoint], cl
 fn paint_faces(painter: &mut ImageEditorPainter<'_>, placed: &PlacedMesh<'_>, clip: PointRect, style: &UvLayoutStyle) {
     for (face, points) in placed.faces() {
         let selected = placed.mesh.face_selected.get(face).copied().unwrap_or(false);
-        let colour = if selected { UV_FACE_SELECTED } else { UV_FACE };
+        let colour = if selected { uv_face_selected_colour() } else { uv_face_colour() };
 
         fill_polygon(painter, points, clip, faded(colour, style.uv_opacity));
     }
@@ -101,7 +101,7 @@ fn paint_faces(painter: &mut ImageEditorPainter<'_>, placed: &PlacedMesh<'_>, cl
 
 fn paint_edges(painter: &mut ImageEditorPainter<'_>, placed: &PlacedMesh<'_>, style: &UvLayoutStyle) {
     let opacity = if style.shows_vertices { style.uv_opacity } else { 1.0 };
-    let wire = if style.selects_edges { UV_WIRE_DIMMED } else { UV_WIRE };
+    let wire = if style.selects_edges { faded(uv_wire_colour(), UV_WIRE_DIMMED_OPACITY) } else { uv_wire_colour() };
     let passes: &[(f32, Rgba, bool)] = match style.edge_display {
         UvEdgeDisplay::Outline => &[(OUTLINE_WIDTH_POINTS, BLACK, false), (1.0, wire, false)],
         UvEdgeDisplay::Dash => &[(1.0, BLACK, false), (1.0, UV_DASH, true)],
@@ -138,9 +138,9 @@ fn paint_edges(painter: &mut ImageEditorPainter<'_>, placed: &PlacedMesh<'_>, st
                 continue;
             };
             if dashed_selection {
-                painter.push_dashed_line(*from, *to, DASH_POINTS, faded(UV_EDGE_SELECTED, opacity));
+                painter.push_dashed_line(*from, *to, DASH_POINTS, faded(uv_edge_selected_colour(), opacity));
             } else {
-                painter.push_line(*from, *to, 1.0, faded(UV_EDGE_SELECTED, opacity));
+                painter.push_line(*from, *to, 1.0, faded(uv_edge_selected_colour(), opacity));
             }
         }
     }
@@ -164,8 +164,8 @@ impl VertexLook {
 
     fn side_and_colour(self) -> (f32, Rgba) {
         match self {
-            Self::Plain => (VERTEX_SIDE_POINTS, UV_VERTEX),
-            Self::Selected => (VERTEX_SIDE_POINTS, UV_VERTEX_SELECTED),
+            Self::Plain => (VERTEX_SIDE_POINTS, uv_vertex_colour()),
+            Self::Selected => (VERTEX_SIDE_POINTS, uv_vertex_selected_colour()),
             Self::Pinned => (PINNED_SIDE_POINTS, UV_PIN),
         }
     }
@@ -193,7 +193,7 @@ fn paint_modified_edges(
         let from = view.point_of_uv([edge[0], edge[1]]);
         let to = view.point_of_uv([edge[2], edge[3]]);
 
-        painter.push_line(from, to, 1.0, faded(UV_SHADOW, opacity));
+        painter.push_line(from, to, 1.0, faded(uv_shadow_colour(), opacity));
     }
 }
 
@@ -237,7 +237,7 @@ pub fn paint_uv_guide(
 
         if face_opacity > 0.0 {
             for (_, points) in placed.faces() {
-                fill_polygon(painter, points, clip, faded(UV_FACE, face_opacity));
+                fill_polygon(painter, points, clip, faded(uv_face_colour(), face_opacity));
             }
         }
 
@@ -246,7 +246,7 @@ pub fn paint_uv_guide(
                 if let (Some(from), Some(to)) =
                     (placed.points.get(start + offset), placed.points.get(start + (offset + 1) % count))
                 {
-                    painter.push_line(*from, *to, 1.0, faded(UV_SHADOW, edge_opacity));
+                    painter.push_line(*from, *to, 1.0, faded(uv_shadow_colour(), edge_opacity));
                 }
             }
         }

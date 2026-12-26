@@ -6,9 +6,9 @@ use crate::node_editor::canvas_extras::{BackdropPlacement, SweepShape};
 use crate::node_editor::canvas_gesture::DraggedLink;
 use crate::node_editor::link_curve::{LinkLook, link_look};
 use crate::node_editor::node_editor_colours::{
-    FRAME_BODY, NODE_ACTIVE, NODE_BODY, NODE_SELECTED, TRANSPARENT, canvas_back, faded, grid_dot,
-    muted_collapsed_outline, muted_text, node_body_colour, node_header_colour, node_outline, node_text, notice_text,
-    socket_colour, socket_outline,
+    TRANSPARENT, canvas_back, faded, frame_body_colour, grid_dot, muted_collapsed_outline, muted_text,
+    node_active_colour, node_backdrop_colour, node_body_colour, node_header_colour, node_outline, node_selected_colour,
+    node_text, notice_text, socket_colour, socket_outline,
 };
 use crate::node_editor::node_editor_snapshot::{DrawnNode, DrawnSocket, NodeEditorSnapshot, NodeShape, ZoneShape};
 use crate::node_editor::node_metrics::{FILL_PADDING_VIEW_UNITS, NodeMetrics};
@@ -88,7 +88,7 @@ fn opaque(colour: Rgba) -> Rgba {
 }
 
 pub fn zone_colour_at(zones: &[ZoneShape], tree_x: f32, tree_y: f32) -> Option<Rgba> {
-    zones.iter().rev().find(|zone| encloses(&zone.outline, tree_x, tree_y)).map(|zone| zone.colour)
+    zones.iter().rev().find(|zone| encloses(&zone.outline, tree_x, tree_y)).map(ZoneShape::drawn_colour)
 }
 
 fn encloses(outline: &[[f32; 2]], tree_x: f32, tree_y: f32) -> bool {
@@ -109,13 +109,13 @@ fn encloses(outline: &[[f32; 2]], tree_x: f32, tree_y: f32) -> bool {
 
 fn node_outline_colour(node: &DrawnNode, zone_colour: Option<Rgba>) -> Rgba {
     if node.selected && node.active {
-        return NODE_ACTIVE;
+        return node_active_colour();
     }
     if node.selected {
-        return NODE_SELECTED;
+        return node_selected_colour();
     }
     if node.collapsed && node.muted {
-        return muted_collapsed_outline(node.header_colour);
+        return muted_collapsed_outline(node.drawn_header_colour());
     }
 
     zone_colour.map(opaque).unwrap_or(node_outline())
@@ -196,7 +196,7 @@ impl NodePainter<'_> {
         let metrics = self.metrics();
         let rect = view.region_rect(&node.rect);
         let radius = metrics.corner_radius_points() * view.zoom;
-        let body = node.custom_colour.unwrap_or(FRAME_BODY);
+        let body = node.custom_colour.unwrap_or(frame_body_colour());
 
         self.push_rounded(rect, radius, body, TRANSPARENT);
         self.paint_node_outline(rect, radius, node_outline_colour(node, None));
@@ -409,9 +409,10 @@ impl NodePainter<'_> {
         let fill_radius = radius + padding;
         let header_height = (metrics.row_height_points() * zoom).min(rect.height);
         let header = PointRect::new(rect.x, rect.y, rect.width, header_height);
-        let class_colour = node.custom_colour.filter(|_| node.collapsed).unwrap_or(node.header_colour);
-        let body_fill = node_body_colour(node.custom_colour.unwrap_or(NODE_BODY), node.muted, node.selected);
-        let header_fill = node_header_colour(class_colour, NODE_BODY.alpha, node.muted, node.selected);
+        let class_colour = node.custom_colour.filter(|_| node.collapsed).unwrap_or_else(|| node.drawn_header_colour());
+        let body_fill =
+            node_body_colour(node.custom_colour.unwrap_or(node_backdrop_colour()), node.muted, node.selected);
+        let header_fill = node_header_colour(class_colour, node_backdrop_colour().alpha, node.muted, node.selected);
         let padded_header = grown_by(header, padding);
         let padded_body = grown_by(rect, padding);
 
@@ -560,8 +561,8 @@ pub fn lay_out_canvas(
         let mut shown = link_look(link, view.zoom, look.shows_wire_colours, on_selected, painter.metrics());
 
         if overlay.insert_link == Some(index) {
-            shown.start_colour = NODE_ACTIVE;
-            shown.end_colour = NODE_ACTIVE;
+            shown.start_colour = node_active_colour();
+            shown.end_colour = node_active_colour();
         }
 
         painter.paint_link(start, end, &shown);

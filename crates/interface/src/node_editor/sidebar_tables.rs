@@ -338,7 +338,7 @@ fn resolved_row(table_path: &str, field: SidebarField, facts: &SidebarFacts) -> 
         }
         SidebarField::NodeCustomColour => {
             let node = node?;
-            let colour = node.custom_colour.unwrap_or(node.header_colour);
+            let colour = node.custom_colour.unwrap_or_else(|| node.drawn_header_colour());
 
             shown(
                 NodeValuePath::CustomColour { node: node.identifier }.to_path(),

@@ -3,8 +3,8 @@ use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use crate::animation_editors::animation_snapshot::{AnimationEditorsSnapshot, ChannelLine, DiamondKey, KeyHandle};
 use crate::animation_editors::canvas_axes::CanvasAxes;
 use crate::animation_editors::editor_colours::{
-    KEY_BORDER, LONG_KEY, LONG_KEY_SELECTED, SELECTED_ROW, interpolation_colour_of, key_fill_of, key_scale_of,
-    row_background_of,
+    interpolation_colour_of, key_border_colour, key_fill_of, key_scale_of, long_key_colour, long_key_selected_colour,
+    row_background_of, selected_row_colour,
 };
 use crate::animation_editors::editor_geometry::{EditorGeometry, key_icon_side_points};
 use crate::animation_editors::editor_painter::EditorPainter;
@@ -29,7 +29,7 @@ fn inner_dot_radius_points(side_points: f32) -> f32 {
 pub fn paint_row_band(painter: &mut EditorPainter<'_>, line: &ChannelLine, band: PointRect) {
     painter.push_flat_box(band, row_background_of(line.kind, line.expanded));
     if line.selected {
-        painter.push_flat_box(band, SELECTED_ROW);
+        painter.push_flat_box(band, selected_row_colour());
     }
 }
 
@@ -77,7 +77,7 @@ pub fn paint_key_row(
         }
         if key.holds_to_next {
             let height = LONG_KEY_HEIGHT_FACTOR * side;
-            let colour = if key.selected && next.selected { LONG_KEY_SELECTED } else { LONG_KEY };
+            let colour = if key.selected && next.selected { long_key_selected_colour() } else { long_key_colour() };
 
             painter.push_flat_box(PointRect::new(x, centre_y - 0.5 * height, next_x - x, height), colour);
         } else if show_interpolation && let Some(colour) = interpolation_colour_of(key.interpolation) {
@@ -106,18 +106,18 @@ fn paint_key_mark(painter: &mut EditorPainter<'_>, key: &DiamondKey, centre: Reg
     let clamp_reach = DIAGONAL_SCALE * half;
 
     match key.handle {
-        KeyHandle::AutoClamped => painter.push_disc(centre, CIRCLE_SCALE_AREA.sqrt() * half, fill, KEY_BORDER),
+        KeyHandle::AutoClamped => painter.push_disc(centre, CIRCLE_SCALE_AREA.sqrt() * half, fill, key_border_colour()),
         KeyHandle::Auto => {
-            painter.push_disc(centre, CIRCLE_SCALE_AREA.sqrt() * half, fill, KEY_BORDER);
-            painter.push_disc(centre, inner_dot_radius_points(side), KEY_BORDER, KEY_BORDER);
+            painter.push_disc(centre, CIRCLE_SCALE_AREA.sqrt() * half, fill, key_border_colour());
+            painter.push_disc(centre, inner_dot_radius_points(side), key_border_colour(), key_border_colour());
         }
-        KeyHandle::Vector => painter.push_square(centre, clamp_reach, fill, KEY_BORDER),
+        KeyHandle::Vector => painter.push_square(centre, clamp_reach, fill, key_border_colour()),
         KeyHandle::Aligned => {
-            painter.push_clipped_diamond(centre, half, clamp_reach, KEY_BORDER);
+            painter.push_clipped_diamond(centre, half, clamp_reach, key_border_colour());
             painter.push_clipped_diamond(centre, inner, clamp_reach, fill);
         }
         KeyHandle::Free => {
-            painter.push_diamond(centre, half, KEY_BORDER);
+            painter.push_diamond(centre, half, key_border_colour());
             painter.push_diamond(centre, inner, fill);
         }
     }

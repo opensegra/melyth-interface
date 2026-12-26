@@ -1,5 +1,6 @@
 use melyth_action_values::engine::render_engine::RenderEngine;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
+use melyth_foundation::interface_theme::named_colours::named_colour;
 use melyth_interface_draw::draw_list::PictureId;
 use melyth_screen_values::node_editor_tools::ShaderTreeKind;
 
@@ -105,7 +106,14 @@ pub enum WarningLevel {
 pub struct ZoneShape {
     pub outline: Vec<[f32; 2]>,
     pub colour: Rgba,
+    pub theme_path: &'static str,
     pub invalid: bool,
+}
+
+impl ZoneShape {
+    pub fn drawn_colour(&self) -> Rgba {
+        named_colour(self.theme_path).unwrap_or(self.colour)
+    }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -117,6 +125,7 @@ pub struct DrawnNode {
     pub shape: NodeShape,
     pub rect: TreeRect,
     pub header_colour: Rgba,
+    pub header_theme_path: &'static str,
     pub custom_colour: Option<Rgba>,
     pub selected: bool,
     pub active: bool,
@@ -143,6 +152,12 @@ pub struct DrawnNode {
     pub file_output: Option<FileOutputSnapshot>,
 }
 
+impl DrawnNode {
+    pub fn drawn_header_colour(&self) -> Rgba {
+        named_colour(self.header_theme_path).unwrap_or(self.header_colour)
+    }
+}
+
 impl Default for DrawnNode {
     fn default() -> Self {
         Self {
@@ -153,6 +168,7 @@ impl Default for DrawnNode {
             shape: NodeShape::Node,
             rect: TreeRect::default(),
             header_colour: Rgba::grey(0.3),
+            header_theme_path: "",
             custom_colour: None,
             selected: false,
             active: false,

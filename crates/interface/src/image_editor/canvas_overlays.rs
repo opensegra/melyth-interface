@@ -1,11 +1,11 @@
 use crate::image_editor_drawing::image_editor_colours::{
-    BOX_OUTLINE, BRUSH_RING, METADATA_BACK, READOUT_BACK, READOUT_SWATCH_OUTLINE, WHITE, faded,
+    BOX_OUTLINE, BRUSH_RING, READOUT_BACK, READOUT_SWATCH_OUTLINE, WHITE, faded, metadata_back_colour,
 };
 use crate::image_editor_drawing::image_editor_painter::ImageEditorPainter;
-use melyth_interface_draw::draw_list::{DrawItem, PictureId, PictureMark};
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_theme::interface_scale::reference_scale_roots;
+use melyth_interface_draw::draw_list::{DrawItem, PictureId, PictureMark};
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::image_editor::image_editor_shown::{MetadataShown, ShownSampledPixel};
 use crate::image_editor::image_view_transform::ImageViewTransform;
@@ -170,7 +170,7 @@ pub fn paint_metadata(painter: &mut ImageEditorPainter<'_>, image_rect: PointRec
         let height = box_height(top.len().max(1));
         let rect = PointRect::new(image_rect.x, image_rect.y - height, image_rect.width, height);
 
-        painter.push_flat_box(rect, faded(METADATA_BACK, 0.6));
+        painter.push_flat_box(rect, faded(metadata_back_colour(), 0.6));
         paint_metadata_block(painter, &top, rect, TextAlignment::Left);
 
         if let Some(top_right) = &metadata.top_right {
@@ -180,7 +180,7 @@ pub fn paint_metadata(painter: &mut ImageEditorPainter<'_>, image_rect: PointRec
     if !bottom.is_empty() {
         let rect = PointRect::new(image_rect.x, image_rect.max_y(), image_rect.width, box_height(bottom.len()));
 
-        painter.push_flat_box(rect, faded(METADATA_BACK, 0.6));
+        painter.push_flat_box(rect, faded(metadata_back_colour(), 0.6));
         paint_metadata_block(painter, &bottom, rect, TextAlignment::Left);
     }
 }
