@@ -1,3 +1,4 @@
+use crate::data_browsers::asset_browser_settings::AssetSettingChange;
 use crate::data_browsers::file_browser_popover_kind::FileBrowserPopover;
 use crate::view_state::file_format_settings::{FORMAT_SETTING_PREFIX, format_setting_path};
 use crate::view_state::file_select_operation::FileSelectFlag;
@@ -220,6 +221,7 @@ pub enum FileBrowserCommand {
     SetFiltersDataBlocks(bool),
     SetShowsAssetsOnly(bool),
     SetDataBlockKindShown { identifier: String, shown: bool },
+    SetAssetSetting(AssetSettingChange),
     SetFilename(String),
     ExecuteSelect,
     CancelSelect,
@@ -380,6 +382,10 @@ pub(crate) fn parse_property(path: &str, shown: &ShownValue) -> Option<FileBrows
         return Some(FileBrowserCommand::SetFormatSetting { field: field.to_owned(), shown: shown.clone() });
     }
 
+    if let Some(change) = AssetSettingChange::of_property(path, shown) {
+        return Some(FileBrowserCommand::SetAssetSetting(change));
+    }
+
     match (path, shown) {
         (DIRECTORY_PATH, ShownValue::Text(text)) => Some(FileBrowserCommand::SetDirectory(text.clone())),
         (SEARCH_PATH, ShownValue::Text(text)) => Some(FileBrowserCommand::SetSearch(text.clone())),
@@ -499,6 +505,7 @@ impl FileBrowserCommand {
             FileBrowserCommand::SetFiltersDataBlocks(_) => DATA_BLOCK_FILTER_PATH.to_owned(),
             FileBrowserCommand::SetShowsAssetsOnly(_) => ASSETS_ONLY_PATH.to_owned(),
             FileBrowserCommand::SetDataBlockKindShown { identifier, .. } => data_block_kind_path(identifier),
+            FileBrowserCommand::SetAssetSetting(change) => change.path(),
             FileBrowserCommand::SetFilename(_) => FILENAME_PATH.to_owned(),
             FileBrowserCommand::SetOperatorFlag { flag, .. } => flag.path(),
             FileBrowserCommand::SelectAll(all) => format!("{SELECT_ALL}.{}", all.word()),

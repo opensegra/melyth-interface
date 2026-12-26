@@ -2,9 +2,9 @@ use crate::layout::header_side::HeaderSide;
 use std::collections::BTreeSet;
 use std::ops::Range;
 
-use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use melyth_foundation::interface_theme::interface_scale::{REFERENCE_DEFAULT_TEXT_POINTS, reference_scale_roots};
 use melyth_foundation::interface_theme::reference_metric_factors::measured_unit_factor;
+use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 
 use crate::data_browsers::file_browser_snapshot::{BrowserDisplayMode, BrowserKind};
 use crate::screen::region_frame_tables::FILE_TOOL_PROPS_POINTS;
@@ -232,13 +232,15 @@ pub struct EntryGrid {
     pub mode: BrowserDisplayMode,
     pub area: PointRect,
     pub thumbnail_points: f32,
+    pub row_points: f32,
+    pub column_points: f32,
     pub scroll_points: f32,
     pub tile: TileMetrics,
 }
 
 impl EntryGrid {
     pub fn rows_per_column(&self) -> usize {
-        (((self.area.height - 2.0 * LIST_PADDING_POINTS) / row_points()).floor() as usize).max(1)
+        (((self.area.height - 2.0 * LIST_PADDING_POINTS) / self.row_points).floor() as usize).max(1)
     }
 
     pub fn tile_width(&self) -> f32 {
@@ -268,11 +270,11 @@ impl EntryGrid {
 
     pub fn content_extent(&self, count: usize) -> f32 {
         match self.mode {
-            BrowserDisplayMode::VerticalList => count as f32 * row_points(),
+            BrowserDisplayMode::VerticalList => count as f32 * self.row_points,
             BrowserDisplayMode::HorizontalList => {
                 let columns = count.div_ceil(self.rows_per_column());
 
-                2.0 * LIST_PADDING_POINTS + columns as f32 * (HORIZONTAL_COLUMN_POINTS + GRID_SPACING_POINTS)
+                2.0 * LIST_PADDING_POINTS + columns as f32 * (self.column_points + GRID_SPACING_POINTS)
             }
             BrowserDisplayMode::Thumbnails => {
                 let rows = count.div_ceil(self.thumbnail_columns());
@@ -295,7 +297,7 @@ impl EntryGrid {
 
         match self.mode {
             BrowserDisplayMode::VerticalList => {
-                let row = row_points();
+                let row = self.row_points;
 
                 PointRect::new(area.x, area.y + index as f32 * row - self.scroll_points, area.width, row)
             }
@@ -305,11 +307,11 @@ impl EntryGrid {
                 let row = index % rows;
 
                 PointRect::new(
-                    area.x + LIST_PADDING_POINTS + column as f32 * (HORIZONTAL_COLUMN_POINTS + GRID_SPACING_POINTS)
+                    area.x + LIST_PADDING_POINTS + column as f32 * (self.column_points + GRID_SPACING_POINTS)
                         - self.scroll_points,
-                    area.y + LIST_PADDING_POINTS + row as f32 * row_points(),
-                    HORIZONTAL_COLUMN_POINTS,
-                    row_points(),
+                    area.y + LIST_PADDING_POINTS + row as f32 * self.row_points,
+                    self.column_points,
+                    self.row_points,
                 )
             }
             BrowserDisplayMode::Thumbnails => {
@@ -331,13 +333,13 @@ impl EntryGrid {
     pub fn visible_entries(&self, count: usize) -> Range<usize> {
         let (first, last) = match self.mode {
             BrowserDisplayMode::VerticalList => {
-                let first = (self.scroll_points / row_points()).floor().max(0.0) as usize;
-                let last = ((self.scroll_points + self.area.height) / row_points()).ceil().max(0.0) as usize;
+                let first = (self.scroll_points / self.row_points).floor().max(0.0) as usize;
+                let last = ((self.scroll_points + self.area.height) / self.row_points).ceil().max(0.0) as usize;
 
                 (first, last)
             }
             BrowserDisplayMode::HorizontalList => {
-                let step = HORIZONTAL_COLUMN_POINTS + GRID_SPACING_POINTS;
+                let step = self.column_points + GRID_SPACING_POINTS;
                 let first_column = ((self.scroll_points - LIST_PADDING_POINTS) / step).floor().max(0.0) as usize;
                 let last_column = ((self.scroll_points + self.area.width) / step).ceil().max(0.0) as usize;
                 let rows = self.rows_per_column();

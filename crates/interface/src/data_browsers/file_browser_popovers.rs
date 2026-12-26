@@ -11,13 +11,14 @@ use crate::layout::region_view::RegionView;
 use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface_draw::layout_tree::{ChoiceOption, PropertyControl};
 
+use crate::data_browsers::asset_browser_settings::{ASSET_FILTER_ROOT, IMPORT_METHOD_PATH, import_method_options};
 use crate::data_browsers::browser_colours::panel_back;
 use crate::data_browsers::file_browser_commands::{
     ASSETS_ONLY_PATH, DATA_BLOCK_FILTER_PATH, DATA_BLOCK_KIND_ROOT, DISPLAY_MODE_PATH, DISPLAY_SIZE_PATH,
     FILE_BROWSER_ROOT, RECURSION_PATH, REVERSED_PATH, SHOW_HIDDEN_PATH, SHOWS_DATE_PATH, SHOWS_SIZE_PATH, SORT_PATH,
     USE_FILTER_PATH, data_block_kind_path, kind_filter_path,
 };
-use crate::data_browsers::file_browser_snapshot::FileBrowserSnapshot;
+use crate::data_browsers::file_browser_snapshot::{BrowserKind, BrowserSortColumn, FileBrowserSnapshot};
 use crate::layout::interface_metrics::InterfaceMetrics;
 use crate::layout::node_size_estimate::estimate_stacked_height;
 use crate::layout::panel_reordering::PanelReordering;
@@ -34,6 +35,8 @@ use melyth_foundation::interface_theme::interface_scale::reference_scale_roots;
 
 const RECORDED_OWNER: &str = "header:FileSelectParams";
 const RECORDED_FILTER_OWNER: &str = "header:FileSelectIDFilter";
+const RECORDED_ASSET_OWNER: &str = "header:FileAssetSelectParams";
+const RECORDED_ASSET_FILTER_OWNER: &str = "header:FileAssetSelectIDFilter";
 const FILTER_GLOB_PATH: &str = "file_browser.filter_glob";
 const LIBRARY_BROWSING_PATH: &str = "file_browser.use_library_browsing";
 const BROWSE_MODE_READ: &str = "SpaceFileBrowser.browse_mode";
@@ -44,6 +47,8 @@ fn popover_content() -> PropertiesContent {
         owner_roots: vec![
             (RECORDED_OWNER.to_owned(), FILE_BROWSER_ROOT.to_owned()),
             (RECORDED_FILTER_OWNER.to_owned(), DATA_BLOCK_KIND_ROOT.to_owned()),
+            (RECORDED_ASSET_OWNER.to_owned(), FILE_BROWSER_ROOT.to_owned()),
+            (RECORDED_ASSET_FILTER_OWNER.to_owned(), ASSET_FILTER_ROOT.to_owned()),
         ],
         ..PropertiesContent::default()
     }
@@ -61,7 +66,10 @@ fn popover_values(snapshot: &FileBrowserSnapshot) -> HashMap<String, ShownValue>
         (USE_FILTER_PATH.to_owned(), ShownValue::Flag(snapshot.filters_files)),
         (FILTER_GLOB_PATH.to_owned(), ShownValue::Text(String::new())),
         (LIBRARY_BROWSING_PATH.to_owned(), ShownValue::Flag(snapshot.browses_library)),
-        (DATA_BLOCK_FILTER_PATH.to_owned(), ShownValue::Flag(snapshot.filters_data_blocks)),
+        (
+            DATA_BLOCK_FILTER_PATH.to_owned(),
+            ShownValue::Flag(snapshot.filters_data_blocks || snapshot.kind == BrowserKind::Assets),
+        ),
         (ASSETS_ONLY_PATH.to_owned(), ShownValue::Flag(snapshot.shows_assets_only)),
         (SHOW_HIDDEN_PATH.to_owned(), ShownValue::Flag(snapshot.shows_hidden)),
         (BROWSE_MODE_READ.to_owned(), ShownValue::Choice(snapshot.kind.browse_mode().to_owned())),
@@ -80,6 +88,10 @@ fn popover_values(snapshot: &FileBrowserSnapshot) -> HashMap<String, ShownValue>
             .iter()
             .map(|filter| (data_block_kind_path(&filter.identifier), ShownValue::Flag(filter.shown))),
     );
+
+    if snapshot.kind == BrowserKind::Assets {
+        values.extend(snapshot.asset_settings.shown_values());
+    }
 
     values
 }
@@ -105,6 +117,38 @@ fn recursion_property(snapshot: &FileBrowserSnapshot) -> LiveProperty {
     }
 }
 
+fn sort_property(snapshot: &FileBrowserSnapshot) -> LiveProperty {
+    let options = BrowserSortColumn::listed_for(snapshot.kind)
+        .iter()
+        .map(|sort| ChoiceOption {
+            identifier: sort.identifier().to_owned(),
+            label: sort.title().to_owned(),
+            icon: None,
+            tooltip: None,
+            arrives: None,
+        })
+        .collect();
+
+    LiveProperty {
+        value: ShownValue::Choice(snapshot.sort.identifier().to_owned()),
+        control: Some(PropertyControl::Choice { options, expanded: true }),
+        settable: true,
+        arrives: None,
+    }
+}
+
+fn import_method_property(snapshot: &FileBrowserSnapshot) -> LiveProperty {
+    LiveProperty {
+        value: ShownValue::Choice(snapshot.asset_settings.import.identifier().to_owned()),
+        control: Some(PropertyControl::Choice {
+            options: import_method_options(snapshot.links_assets),
+            expanded: false,
+        }),
+        settable: true,
+        arrives: None,
+    }
+}
+
 fn popover_layout(
     popover: FileBrowserPopover,
     snapshot: &FileBrowserSnapshot,
@@ -118,10 +162,14 @@ fn popover_layout(
         .map(|panel| PanelDefinition { hides_header: true, ..panel })
         .collect();
     let values = popover_values(snapshot);
-    let live = HashMap::from([(RECURSION_PATH.to_owned(), recursion_property(snapshot))]);
+    let live = HashMap::from([
+        (RECURSION_PATH.to_owned(), recursion_property(snapshot)),
+        (SORT_PATH.to_owned(), sort_property(snapshot)),
+        (IMPORT_METHOD_PATH.to_owned(), import_method_property(snapshot)),
+    ]);
 
     let layout = region_layout_of(&panels, &HashMap::new(), &live, &values, &PanelStateContext::default());
-    let property_split = popover == FileBrowserPopover::DisplaySettings;
+    let property_split = popover.splits_properties();
 
     (RegionLayout { property_split, ..layout }, values)
 }

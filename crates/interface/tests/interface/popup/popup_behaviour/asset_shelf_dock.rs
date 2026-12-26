@@ -1,4 +1,4 @@
-use melyth_interface_draw::point_rect::RegionPoint;
+use melyth_interface::hit_path::drag_payload::DragPayload;
 use melyth_interface::hit_path::menu_choice::MenuChoice;
 use melyth_interface::hit_path::region_event::{
     CursorShape, KeyModifiers, LogicalPointerButton, RegionCommand, RegionEvent,
@@ -6,6 +6,7 @@ use melyth_interface::hit_path::region_event::{
 use melyth_interface::popup::asset_shelf_dock_region::{AssetShelfDockRegion, DRAG_THRESHOLD_POINTS};
 use melyth_interface::popup::asset_shelf_region::snapped_dock_height_points;
 use melyth_interface::popup::asset_shelf_spec::{AssetShelfSpec, ShelfEntry};
+use melyth_interface_draw::point_rect::RegionPoint;
 
 use crate::support::{TestOutcome, load_system_atlas};
 use melyth_interface::glyph_atlas::GlyphAtlas;
@@ -102,7 +103,10 @@ fn dragging_a_tile_hands_its_payload_to_the_host() -> TestOutcome {
     let dragged = dock.respond(&moved(centre.0 + DRAG_THRESHOLD_POINTS * 2.0, centre.1));
 
     assert!(pressed_reply.commands.is_empty() && small.commands.is_empty());
-    assert_eq!(dragged.commands, vec![RegionCommand::StartDrag { payload: "node_group:Array".to_owned(), from: tile }]);
+    assert_eq!(
+        dragged.commands,
+        vec![RegionCommand::StartDrag { payload: DragPayload::Named("node_group:Array".to_owned()), from: tile }]
+    );
 
     Ok(())
 }

@@ -140,7 +140,7 @@ impl InterfaceSession {
             if self.hosted.contains_key(&id.0) {
                 continue;
             }
-            let Some(mut popover) = hosted_popover_of(&mut self.melyth, &host_key) else {
+            let Some(mut popover) = hosted_popover_of(&mut self.melyth, &mut self.entry, &host_key) else {
                 continue;
             };
 
@@ -150,7 +150,14 @@ impl InterfaceSession {
 
         let mut answered = StackReply::default();
 
-        adopt_hosted_events(&mut self.melyth, &mut self.popups, &mut self.hosted, &mut self.atlas, &mut answered);
+        adopt_hosted_events(
+            &mut self.melyth,
+            &mut self.entry,
+            &mut self.popups,
+            &mut self.hosted,
+            &mut self.atlas,
+            &mut answered,
+        );
 
         for operation in answered.operations {
             self.run_operator(&operation);

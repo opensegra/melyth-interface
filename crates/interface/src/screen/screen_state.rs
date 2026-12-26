@@ -1,4 +1,5 @@
 use crate::glyph_atlas::text_measure::TextMeasure;
+use crate::hit_path::drag_payload::DragPayload;
 use melyth_foundation::interface_draw_list::rgba::Rgba;
 use melyth_foundation::interface_draw_list::widget_colours::InterfaceTheme;
 use melyth_interface_draw::draw_list::{DrawItem, DrawList};
@@ -20,7 +21,7 @@ const DROP_ACCENT_FILL_ALPHA: f32 = 0.25;
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct CarriedDrag {
-    pub payload: String,
+    pub payload: DragPayload,
     pub from: PointRect,
     pub over: Option<PointRect>,
 }
@@ -206,7 +207,7 @@ impl ScreenState {
         }
     }
 
-    pub fn carry_drag(&mut self, payload: String, from: PointRect) {
+    pub fn carry_drag(&mut self, payload: DragPayload, from: PointRect) {
         self.carried = Some(CarriedDrag { payload, from, over: None });
         self.note_changed();
     }

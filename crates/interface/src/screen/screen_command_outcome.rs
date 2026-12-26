@@ -1,3 +1,4 @@
+use crate::hit_path::drag_payload::DragPayload;
 use crate::hit_path::pressed_operation::PressedOperation;
 use crate::hit_path::region_event::CursorShape;
 use crate::region::melyth_region_file_open::FileOpenRequest;
@@ -5,7 +6,7 @@ use melyth_foundation::interface_draw_list::shown_value::ShownValue;
 use melyth_interface_draw::point_rect::PointRect;
 
 pub struct StartedDrag {
-    pub payload: String,
+    pub payload: DragPayload,
     pub from: PointRect,
     pub area: i64,
 }

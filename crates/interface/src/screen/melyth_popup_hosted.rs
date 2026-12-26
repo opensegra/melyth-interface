@@ -64,6 +64,7 @@ pub fn hosted_size(popover: &HostedPopover, atlas: &mut GlyphAtlas) -> (f32, f32
         HostedPopover::Viewport(host) => host.region.preferred_size(atlas),
         HostedPopover::Animation(host) => host.region.preferred_size_points(),
         HostedPopover::Media(host) => host.region.preferred_size(atlas),
+        HostedPopover::Browser(host) => host.region.preferred_size_points(),
     }
 }
 
@@ -78,6 +79,7 @@ pub fn laid_out_hosted<'host>(
         HostedPopover::Viewport(host) => host.region.laid_out(&view, atlas),
         HostedPopover::Animation(host) => host.region.laid_out(&view, atlas),
         HostedPopover::Media(host) => host.region.laid_out(&view, atlas),
+        HostedPopover::Browser(host) => host.region.laid_out(&view, atlas),
     }
 }
 

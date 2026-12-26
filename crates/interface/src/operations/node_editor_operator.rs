@@ -78,6 +78,23 @@ pub struct GizmoDrag {
     pub gesture: u64,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum DroppedDataBlock {
+    Object(u64),
+    Collection(u64),
+    Material(u64),
+}
+
+impl DroppedDataBlock {
+    fn words(self) -> (OperatorId, u64) {
+        match self {
+            DroppedDataBlock::Object(object) => (OperatorId::NODE_ADD_OBJECT, object),
+            DroppedDataBlock::Collection(collection) => (OperatorId::NODE_ADD_COLLECTION, collection),
+            DroppedDataBlock::Material(material) => (OperatorId::NODE_ADD_MATERIAL, material),
+        }
+    }
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub enum NodeEditorOperator {
     Annotate { action: Box<Action> },
@@ -146,6 +163,7 @@ pub enum NodeEditorOperator {
     AddNew { node: NewNode, location: Option<[f32; 2]> },
     SwapFor { node: NewNode },
     AddGroupAsset { asset: String, location: [f32; 2] },
+    AddDataBlock { block: DroppedDataBlock, location: [f32; 2] },
     AddImageFiles { paths: Vec<String>, location: [f32; 2] },
     AddImportNodes { paths: Vec<String>, location: [f32; 2] },
     AddGroupInputNode { location: [f32; 2], shown_sockets: Vec<String> },
@@ -544,6 +562,16 @@ impl NodeEditorOperator {
                     asset.clone(),
                 ]
             }
+            Self::AddDataBlock { block, location } => {
+                let (operator, data_block) = block.words();
+
+                vec![
+                    operator.idname().to_owned(),
+                    location[0].to_string(),
+                    location[1].to_string(),
+                    data_block.to_string(),
+                ]
+            }
             Self::AddImageFiles { paths, location } => {
                 let mut words = vec![
                     OperatorId::NODE_ADD_IMAGE.idname().to_owned(),
@@ -714,6 +742,17 @@ impl NodeEditorOperator {
             ("node.add_group_asset", _) if count >= 4 => {
                 Some(Self::AddGroupAsset { location: words.pair(1)?, asset: words.rest(3)? })
             }
+            ("node.add_object", 4) => {
+                Some(Self::AddDataBlock { location: words.pair(1)?, block: DroppedDataBlock::Object(words.number(3)?) })
+            }
+            ("node.add_collection", 4) => Some(Self::AddDataBlock {
+                location: words.pair(1)?,
+                block: DroppedDataBlock::Collection(words.number(3)?),
+            }),
+            ("node.add_material", 4) => Some(Self::AddDataBlock {
+                location: words.pair(1)?,
+                block: DroppedDataBlock::Material(words.number(3)?),
+            }),
             ("node.add_import_node", _) if count >= 4 => Some(Self::AddImportNodes {
                 location: words.pair(1)?,
                 paths: words.rest(3)?.split('|').map(str::to_owned).collect(),

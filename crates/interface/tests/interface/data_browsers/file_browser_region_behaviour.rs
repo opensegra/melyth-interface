@@ -1,5 +1,7 @@
+use melyth_action_values::asset_catalog::data_block::AssetIdType;
 use melyth_action_values::operator_connection::OperatorId;
 use std::collections::BTreeSet;
+use std::sync::Arc;
 use std::time::Instant;
 
 use melyth_interface::data_browsers::file_browser_commands::{
@@ -11,6 +13,7 @@ use melyth_interface::data_browsers::file_browser_snapshot::{
     BrowserSortColumn, FileBrowserSnapshot,
 };
 use melyth_interface::glyph_atlas::GlyphAtlas;
+use melyth_interface::hit_path::drag_payload::{DragPayload, DraggedAsset, DraggedAssetSource};
 use melyth_interface::hit_path::hit_list::{HitAction, HitTarget, WidgetKind};
 use melyth_interface::hit_path::pressed_operation::PressedOperation;
 use melyth_interface::hit_path::region_event::{KeyModifiers, LogicalPointerButton, RegionCommand, RegionEvent};
@@ -49,6 +52,7 @@ fn entry(index: usize) -> BrowserEntry {
         tooltip: if is_directory { "Double-click to open this folder".to_owned() } else { format!("item {index}") },
         selected: index == 1,
         thumbnail: (!is_directory).then_some(PictureId(index as u64)),
+        dragged: None,
     }
 }
 
@@ -265,6 +269,34 @@ fn a_drag_box_selects_the_entries_it_touches() -> TestOutcome {
         parsed(&released.commands),
         vec![FileBrowserCommand::BoxSelect { indices: BTreeSet::from([2, 3, 4, 5]), mode: BrowserBoxMode::Add }]
     );
+
+    Ok(())
+}
+
+#[test]
+fn an_asset_is_selected_by_a_click_and_carried_by_a_drag() -> TestOutcome {
+    let mut atlas = load_system_atlas()?;
+    let chair = Arc::new(DraggedAsset {
+        name: "Chair".to_owned(),
+        id_type: AssetIdType::Object,
+        source: DraggedAssetSource::ThisProject { data_block: 7 },
+    });
+    let mut snapshot = files_snapshot(30);
+
+    snapshot.kind = BrowserKind::Assets;
+    snapshot.entries[4].dragged = Some(chair.clone());
+
+    let mut region = region_with(snapshot, &mut atlas);
+    let clicked = click(&mut region, &mut atlas, entry_centre(3));
+
+    region.respond(&press(entry_centre(4), KeyModifiers::default(), 1));
+
+    let dragged = region.respond(&moved(point(entry_centre(4).x + 60.0, entry_centre(4).y)));
+
+    assert_eq!(clicked, vec![FileBrowserCommand::Select { index: 3, extend: false, fill: false }]);
+    assert!(dragged.commands.iter().any(|command| {
+        matches!(command, RegionCommand::StartDrag { payload: DragPayload::Asset(carried), .. } if *carried == chair)
+    }));
 
     Ok(())
 }

@@ -1,5 +1,6 @@
 use crate::animation_editors::animation_popover::AnimationPopoverRegion;
 use crate::animation_editors::animation_popover_kind::AnimationPopover;
+use crate::data_browsers::file_browser_popovers::FileBrowserPopoverRegion;
 use crate::media_editors::media_popover_kind::MediaPopover;
 use crate::media_editors::media_popover_region::MediaPopoverRegion;
 use crate::viewport_chrome::viewport_popover_region::ViewportPopoverRegion;
@@ -21,8 +22,15 @@ pub struct MediaHost {
     pub area_key: String,
 }
 
+pub struct BrowserHost {
+    pub region: FileBrowserPopoverRegion,
+    pub workspace: String,
+    pub area: i64,
+}
+
 pub enum HostedPopover {
     Viewport(Box<ViewportHost>),
     Animation(Box<AnimationHost>),
     Media(Box<MediaHost>),
+    Browser(Box<BrowserHost>),
 }

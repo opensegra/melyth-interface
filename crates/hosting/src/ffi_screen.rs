@@ -1,4 +1,5 @@
 pub mod brush_shelf_popover;
+pub mod dropped_asset;
 pub mod file_select_actions;
 pub mod media_file_actions;
 pub mod melyth_playback;

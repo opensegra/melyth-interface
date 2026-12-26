@@ -230,6 +230,14 @@ fn route_command(
                 return Vec::new();
             }
 
+            if let PopupIdentity::FileBrowser(popover) = popup {
+                let hosted = HostedKey::Browser { popover: *popover, workspace: workspace.to_owned(), area: area_id };
+
+                opened_popups.push((popup_id, hosted_popover_spec(hosted, *anchor, bounds)));
+
+                return Vec::new();
+            }
+
             let spec = host
                 .popup_spec(&*melyth.engine.published_snapshot(), area, popup, *anchor, bounds)
                 .or_else(|| reference_menu_popup_spec(recorded?, *anchor, bounds, false));
@@ -359,9 +367,8 @@ fn route_operator(
 }
 
 pub fn drop_node_asset(melyth: &mut MelythEngine, entry: &mut ScreenEntry, point: RegionPoint, asset: &str) -> bool {
-    drop_on_node_area(melyth, entry, point, |location| NodeEditorOperator::AddGroupAsset {
-        asset: asset.to_owned(),
-        location,
+    drop_on_node_area(melyth, entry, point, |location| {
+        Some(NodeEditorOperator::AddGroupAsset { asset: asset.to_owned(), location })
     })
 }
 

@@ -71,6 +71,8 @@ pub fn apply_asset_browser_command(
         FileBrowserCommand::SetSearch(text) => state.search = text,
         FileBrowserCommand::SetDisplayMode(mode) => state.display_mode = mode,
         FileBrowserCommand::SetDisplaySizePoints(points) => state.thumbnail_points = points as f32,
+        FileBrowserCommand::SetSortMethod(sort) => state.sort = sort,
+        FileBrowserCommand::SetAssetSetting(change) => state.settings.adopt(change),
         FileBrowserCommand::SetShowsPlaces(shown) => state.shows_places = shown,
         FileBrowserCommand::Select { index, extend, fill } => {
             state.selection.click(Some(index), extend, fill, count);

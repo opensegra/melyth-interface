@@ -1,5 +1,6 @@
 use crate::data_browsers::melyth_asset_browser_snapshot::SnapshotAssetBrowserFacts;
 use crate::glyph_atlas::text_measure::TextMeasure;
+use crate::hit_path::drag_payload::DragPayload;
 use crate::hit_path::hit_list::HitAction;
 use crate::hit_path::pressed_operation::PressedOperation;
 use crate::hit_path::region_event::{KeyModifiers, LogicalPointerButton, RegionCommand, RegionEvent, RegionReply};
@@ -28,7 +29,7 @@ use crate::data_browsers::file_browser_commands::{
 use crate::data_browsers::file_browser_execute_layout::lay_out_execute_bar;
 use crate::data_browsers::file_browser_files_layout::{lay_out_column_heads, lay_out_entries};
 use crate::data_browsers::file_browser_geometry::{
-    BrowserRegionsShown, EntryGrid, FileBrowserGeometry, TileMetrics, box_between,
+    BrowserRegionsShown, EntryGrid, FileBrowserGeometry, HORIZONTAL_COLUMN_POINTS, TileMetrics, box_between, row_points,
 };
 use crate::data_browsers::file_browser_operator_layout::lay_out_operator_panel;
 use crate::data_browsers::file_format_form::FileFormatForm;
@@ -38,9 +39,10 @@ use crate::data_browsers::file_browser_commands::FileBrowserCommand;
 use crate::data_browsers::file_browser_header_layout::{
     lay_out_area_header, lay_out_path_bar, lay_out_places, places_content_height,
 };
-use crate::data_browsers::file_browser_snapshot::{BrowserKind, FileBrowserSnapshot};
+use crate::data_browsers::file_browser_snapshot::{BrowserDisplayMode, BrowserKind, FileBrowserSnapshot};
 use crate::data_browsers::region_painter::RegionPainter;
 use melyth_foundation::interface_theme::drawn_theme::DrawnTheme;
+use melyth_foundation::interface_theme::interface_scale::reference_scale_roots;
 
 const DRAG_THRESHOLD_POINTS: f32 = 3.0;
 
@@ -112,6 +114,30 @@ fn set_flag(path: &str, flag: bool) -> RegionReply {
             gesture: None,
         }],
         ..RegionReply::default()
+    }
+}
+
+fn list_row_points(snapshot: &FileBrowserSnapshot) -> f32 {
+    let shows_previews =
+        snapshot.kind == BrowserKind::Assets && snapshot.display_mode == BrowserDisplayMode::HorizontalList;
+
+    match shows_previews {
+        true => {
+            let preview_points =
+                snapshot.asset_settings.list_display_size as f32 * reference_scale_roots().ui_scale_factor;
+
+            preview_points.max(row_points())
+        }
+        false => row_points(),
+    }
+}
+
+fn list_column_points(snapshot: &FileBrowserSnapshot) -> f32 {
+    match snapshot.kind {
+        BrowserKind::Files => HORIZONTAL_COLUMN_POINTS,
+        BrowserKind::Assets => {
+            snapshot.asset_settings.list_column_size as f32 * reference_scale_roots().ui_scale_factor
+        }
     }
 }
 
@@ -322,6 +348,8 @@ impl FileBrowserRegion {
             mode: self.snapshot.display_mode,
             area: geometry.entries,
             thumbnail_points: self.snapshot.thumbnail_points,
+            row_points: list_row_points(&self.snapshot),
+            column_points: list_column_points(&self.snapshot),
             scroll_points: self.entries_scroll_points,
             tile: TileMetrics::of_kind(self.snapshot.kind),
         }
@@ -502,7 +530,6 @@ impl FileBrowserRegion {
     fn respond_to_event(&mut self, event: &RegionEvent) -> RegionReply {
         let geometry = self.geometry();
         let editing_text = self.behaviour.states().editing.widget.is_some();
-        let lists_files = self.snapshot.kind == BrowserKind::Files;
 
         match event {
             RegionEvent::Resized { width_points, height_points, .. } => {
@@ -514,8 +541,7 @@ impl FileBrowserRegion {
                 RegionReply { redraw: true, ..RegionReply::default() }
             }
             RegionEvent::PointerPressed { point, button: LogicalPointerButton::Primary, clicks, .. }
-                if lists_files
-                    && !editing_text
+                if !editing_text
                     && self.snapshot.prompt.is_none()
                     && geometry.entries.contains(*point)
                     && !self.widget_at(*point) =>
@@ -544,7 +570,7 @@ impl FileBrowserRegion {
                     _ => self.respond_to_browsing_key(event),
                 }
             }
-            _ if matches!(event, RegionEvent::KeyPressed { .. }) && lists_files && !editing_text => {
+            _ if matches!(event, RegionEvent::KeyPressed { .. }) && !editing_text => {
                 self.respond_to_browsing_key(event)
             }
             RegionEvent::Scrolled { point, delta_x_points, delta_y_points }
@@ -577,10 +603,14 @@ impl FileBrowserRegion {
         let geometry = self.geometry();
         let RegionEvent::KeyPressed { key, modifiers } = event else { return self.respond_with_widgets(event) };
 
+        let lists_files = self.snapshot.kind == BrowserKind::Files;
+
         match (BrowserWalkDirection::of_key(key), key.as_str()) {
             (Some(direction), _) => self.walk(direction, *modifiers, &geometry),
-            (None, "f2") if self.snapshot.active.is_some() => run_operators(vec![FileBrowserCommand::StartRename]),
-            (None, "delete" | "forward_delete" | "x") if *modifiers == KeyModifiers::default() => {
+            (None, "f2") if lists_files && self.snapshot.active.is_some() => {
+                run_operators(vec![FileBrowserCommand::StartRename])
+            }
+            (None, "delete" | "forward_delete" | "x") if lists_files && *modifiers == KeyModifiers::default() => {
                 run_operators(vec![FileBrowserCommand::Delete])
             }
             (None, "t") if *modifiers == KeyModifiers::default() => {
@@ -649,7 +679,7 @@ impl FileBrowserRegion {
     fn press_entries(&mut self, point: RegionPoint, clicks: u8, geometry: &FileBrowserGeometry) -> RegionReply {
         let index = self.grid(geometry).entry_at(point, self.snapshot.entries.len());
 
-        if let (Some(index), true) = (index, clicks >= 2) {
+        if let (Some(index), true) = (index, clicks >= 2 && self.snapshot.kind == BrowserKind::Files) {
             self.pointer = None;
 
             return run_operators(vec![
@@ -667,10 +697,15 @@ impl FileBrowserRegion {
         let Some(pointer) = self.pointer else { return RegionReply::default() };
 
         let start = match pointer {
-            EntryPointer::Pressed { start, .. } => {
+            EntryPointer::Pressed { start, index } => {
                 let travel = ((point.x - start.x).powi(2) + (point.y - start.y).powi(2)).sqrt();
                 if travel < DRAG_THRESHOLD_POINTS {
                     return RegionReply::default();
+                }
+                if let Some(reply) = index.and_then(|index| self.started_asset_drag(index)) {
+                    self.pointer = None;
+
+                    return reply;
                 }
 
                 start
@@ -682,6 +717,20 @@ impl FileBrowserRegion {
         self.forget_layout();
 
         RegionReply { redraw: true, ..RegionReply::default() }
+    }
+
+    fn started_asset_drag(&self, index: usize) -> Option<RegionReply> {
+        let entry = self.snapshot.entries.get(index)?;
+        let payload = DragPayload::Asset(entry.dragged.clone()?);
+        let from = self.grid(&self.geometry()).entry_rect(index);
+        let mut reply = match entry.selected {
+            true => RegionReply::default(),
+            false => run_operators(vec![FileBrowserCommand::Select { index, extend: false, fill: false }]),
+        };
+
+        reply.commands.push(RegionCommand::StartDrag { payload, from });
+
+        Some(reply)
     }
 
     fn release_entries(&mut self, modifiers: KeyModifiers, geometry: &FileBrowserGeometry) -> RegionReply {

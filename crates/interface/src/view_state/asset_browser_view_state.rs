@@ -1,7 +1,8 @@
-use crate::data_browsers::file_browser_snapshot::BrowserDisplayMode;
+use crate::data_browsers::asset_browser_settings::AssetBrowserSettings;
+use crate::data_browsers::file_browser_snapshot::{BrowserDisplayMode, BrowserSortColumn};
+use melyth_action_values::document::preview_subject::PreviewSubject;
 use melyth_foundation::file_browser_view::file_selection::FileSelection;
 use melyth_interface_draw::draw_list::PictureId;
-use melyth_action_values::document::preview_subject::PreviewSubject;
 
 pub const ALL_LIBRARIES: &str = "ALL";
 
@@ -16,6 +17,8 @@ pub struct AssetBrowserViewState {
     pub search: String,
     pub display_mode: BrowserDisplayMode,
     pub thumbnail_points: f32,
+    pub sort: BrowserSortColumn,
+    pub settings: AssetBrowserSettings,
     pub shows_places: bool,
     pub selection: FileSelection,
     pub listed_keys: Vec<String>,
@@ -37,6 +40,8 @@ impl AssetBrowserViewState {
             search: String::new(),
             display_mode: BrowserDisplayMode::Thumbnails,
             thumbnail_points: ASSET_THUMBNAIL_POINTS,
+            sort: BrowserSortColumn::AssetCatalog,
+            settings: AssetBrowserSettings::default(),
             shows_places: true,
             selection: FileSelection::new(),
             listed_keys: Vec::new(),

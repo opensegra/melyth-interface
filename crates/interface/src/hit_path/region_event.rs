@@ -1,4 +1,5 @@
 use crate::fields::panel_field::PanelField;
+use crate::hit_path::drag_payload::DragPayload;
 use crate::hit_path::menu_choice::MenuChoice;
 use crate::hit_path::pressed_operation::OperationChoice;
 use crate::hit_path::pressed_operation::PressedOperation;
@@ -108,7 +109,7 @@ pub enum RegionCommand {
         below: PointRect,
     },
     StartDrag {
-        payload: String,
+        payload: DragPayload,
         from: PointRect,
     },
     ResizeRegion {

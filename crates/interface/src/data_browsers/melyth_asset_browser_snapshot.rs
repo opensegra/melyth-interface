@@ -1,21 +1,26 @@
+use crate::data_browsers::asset_browser_settings::links_from;
 use crate::data_browsers::file_browser_commands::{BrowserBoxMode, BrowserWalkDirection};
 use crate::data_browsers::file_browser_snapshot::{
-    BrowserChoice, BrowserEntry, BrowserKind, BrowserPlace, BrowserPlaceSection, FileBrowserSnapshot,
+    BrowserChoice, BrowserEntry, BrowserKind, BrowserPlace, BrowserPlaceSection, BrowserSortColumn, FileBrowserSnapshot,
 };
 use crate::view_state::asset_browser_view_state::{ALL_CATALOGUES, ALL_LIBRARIES, AssetBrowserViewState};
-use melyth_action_values::asset_catalog::data_block::AssetIdType;
-use melyth_action_values::asset_catalog::id::CatalogId;
-use melyth_action_values::document::material_id::MaterialId;
-use melyth_action_values::asset_catalog::library_reference::AssetLibraryReference;
-use melyth_action_values::asset_catalog::catalog_tree::{CatalogTree, CatalogTreeItem};
 use melyth_action_values::asset_catalog::active_asset_browser::ActiveAssetBrowser;
 use melyth_action_values::asset_catalog::active_asset_browser::browsed_asset_of_listed;
+use melyth_action_values::asset_catalog::catalog_tree::{CatalogTree, CatalogTreeItem};
+use melyth_action_values::asset_catalog::data_block::AssetIdType;
+use melyth_action_values::asset_catalog::id::CatalogId;
+use melyth_action_values::asset_catalog::library_choices::AssetLibraryChoices;
 use melyth_action_values::asset_catalog::library_listing::AssetListEntry;
+use melyth_action_values::asset_catalog::library_reference::AssetLibraryReference;
 use melyth_action_values::asset_catalog::list_filter::{AssetListFilter, CatalogChoice};
+use melyth_action_values::document::material_id::MaterialId;
+use melyth_action_values::document::preview_subject::PreviewSubject;
 use melyth_engine_session::snapshot_reads::SnapshotReads;
 use melyth_foundation::file_browser_view::file_selection::{FileBoxMode, FileWalkDirection};
+use melyth_foundation::names::natural_order;
 use melyth_interface_draw::draw_list::PictureId;
-use melyth_action_values::document::preview_subject::PreviewSubject;
+use std::cmp::Ordering;
+use std::sync::Arc;
 
 pub const UNASSIGNED_CATALOGUE: &str = "UNASSIGNED";
 
@@ -132,13 +137,57 @@ pub fn listing_request(state: &AssetBrowserViewState) -> (AssetLibraryReference,
     (parse_library_identifier(&state.library), filter)
 }
 
+fn catalogue_paths_into(entry: &CatalogTreeItem, parent: &str, paths: &mut Vec<(CatalogId, String)>) {
+    let path = if parent.is_empty() { entry.name.clone() } else { format!("{parent}/{}", entry.name) };
+
+    for child in entry.children.values() {
+        catalogue_paths_into(child, &path, paths);
+    }
+
+    paths.push((entry.catalog_id, path));
+}
+
+fn sort_assets(assets: &mut [AssetListEntry], sort: BrowserSortColumn, tree: &CatalogTree) {
+    if sort != BrowserSortColumn::AssetCatalog {
+        assets.sort_by(|first, second| natural_order(&first.name, &second.name));
+
+        return;
+    }
+
+    let mut paths = Vec::new();
+
+    for entry in tree.root_items.values() {
+        catalogue_paths_into(entry, "", &mut paths);
+    }
+
+    let path_of = |asset: &AssetListEntry| {
+        paths.iter().find(|(id, _)| *id == asset.metadata.catalog_id && !id.is_nil()).map(|(_, path)| path.as_str())
+    };
+
+    assets.sort_by(|first, second| {
+        let by_catalogue = match (path_of(first), path_of(second)) {
+            (Some(first_path), Some(second_path)) => natural_order(first_path, second_path),
+            (Some(_), None) => Ordering::Less,
+            (None, Some(_)) => Ordering::Greater,
+            (None, None) => Ordering::Equal,
+        };
+
+        by_catalogue.then_with(|| natural_order(&first.name, &second.name))
+    });
+}
+
 pub fn listed_assets(engine: &dyn SnapshotReads, state: &AssetBrowserViewState) -> ListedAssets {
     let Some(listing) = engine.asset_listing(&listing_request(state)) else {
         return ListedAssets::default();
     };
 
+    let mut assets: Vec<AssetListEntry> =
+        listing.assets.iter().filter(|entry| state.settings.shows(entry)).cloned().collect();
+
+    sort_assets(&mut assets, state.sort, &listing.catalog_tree);
+
     ListedAssets {
-        assets: listing.assets.clone(),
+        assets,
         catalog_tree: listing.catalog_tree.clone(),
         warnings: listing.warnings.clone(),
         is_read_only: listing.is_read_only,
@@ -208,7 +257,7 @@ pub fn material_preview_subject(engine: &dyn SnapshotReads, entry: &AssetListEnt
 
 pub fn browser_entry(
     engine: &dyn SnapshotReads,
-    entry: &AssetListEntry,
+    (entry, libraries): (&AssetListEntry, &AssetLibraryChoices),
     index: usize,
     state: &mut AssetBrowserViewState,
 ) -> BrowserEntry {
@@ -232,6 +281,7 @@ pub fn browser_entry(
         tooltip: asset_tooltip(entry),
         selected: state.selection.contains(index),
         thumbnail,
+        dragged: state.settings.dragged_asset(entry, libraries).map(Arc::new),
     }
 }
 
@@ -269,11 +319,13 @@ pub fn built_asset_browser(
     shown.preview_sources.clear();
 
     let active = active_asset_browser(&shown, &listed.assets);
+    let choices = engine.asset_libraries();
+    let links_assets = links_from(&parse_library_identifier(&shown.library), &choices);
     let entries = listed
         .assets
         .iter()
         .enumerate()
-        .map(|(index, entry)| browser_entry(engine, entry, index, &mut shown))
+        .map(|(index, entry)| browser_entry(engine, (entry, &choices), index, &mut shown))
         .collect();
     let snapshot = FileBrowserSnapshot {
         kind: BrowserKind::Assets,
@@ -289,6 +341,9 @@ pub fn built_asset_browser(
         libraries,
         library: shown.library.clone(),
         library_is_editable: !listed.is_read_only,
+        sort: shown.sort,
+        asset_settings: shown.settings.clone(),
+        links_assets,
         warning: listed.warnings.first().cloned(),
         ..FileBrowserSnapshot::default()
     };
@@ -300,6 +355,18 @@ pub fn built_asset_browser(
     };
 
     (snapshot, facts)
+}
+
+pub fn asset_popover_snapshot(engine: &dyn SnapshotReads, state: &AssetBrowserViewState) -> FileBrowserSnapshot {
+    FileBrowserSnapshot {
+        kind: BrowserKind::Assets,
+        display_mode: state.display_mode,
+        thumbnail_points: state.thumbnail_points,
+        sort: state.sort,
+        asset_settings: state.settings.clone(),
+        links_assets: links_from(&parse_library_identifier(&state.library), &engine.asset_libraries()),
+        ..FileBrowserSnapshot::default()
+    }
 }
 
 pub fn adopt_asset_browser_facts(state: &mut AssetBrowserViewState, facts: &SnapshotAssetBrowserFacts) {

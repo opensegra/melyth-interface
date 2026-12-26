@@ -211,6 +211,7 @@ fn library_action(
 
     match operation {
         FileSelectOperation::Link => Some(Action::Library(LibraryAction::Link {
+            pack: None,
             filepath,
             directory,
             filename,
