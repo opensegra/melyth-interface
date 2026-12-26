@@ -122,6 +122,7 @@ mod interface_choice;
 pub mod key_route;
 mod keymap_page;
 mod menu_search;
+mod menu_settings;
 mod modal_status;
 mod modal_transform;
 mod name_dialog;
@@ -210,6 +211,7 @@ pub struct InterfaceSession {
     sculpt_stroke: Option<u32>,
     user_state: UserState,
     preferences_state: PreferencesState,
+    hides_status_bar: bool,
     interface_style: InterfaceStyle,
     areas_asked: bool,
     areas_refreshed_through: u64,
@@ -280,6 +282,7 @@ impl InterfaceSession {
             sculpt_stroke: None,
             user_state: read_default_user_state(),
             preferences_state,
+            hides_status_bar: false,
             interface_style: InterfaceStyle::default(),
             areas_asked: true,
             areas_refreshed_through: 0,
@@ -310,6 +313,9 @@ impl InterfaceSession {
     }
 
     pub fn set_chrome(&mut self, chrome: WindowChrome) -> bool {
+        let shows_status_bar = chrome.shows_status_bar && !self.hides_status_bar;
+        let chrome = WindowChrome { shows_status_bar, ..chrome };
+
         if !self.entry.screen.set_chrome(chrome) {
             return false;
         }

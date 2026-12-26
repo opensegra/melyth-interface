@@ -5,7 +5,7 @@ use melyth_interface_draw::point_rect::{PointRect, RegionPoint};
 use crate::media_editors::media_editor_operators::MediaEditorOperator;
 use crate::media_editors::media_geometry::MediaGeometry;
 use crate::media_editors::sequencer_preview_snapshot::SequencerPreview;
-use crate::media_editors::sequencer_preview_view::PreviewView;
+use crate::media_editors::sequencer_preview_view::{PreviewBorderPurpose, PreviewView};
 
 use super::MediaEditorRegion;
 
@@ -103,22 +103,27 @@ impl MediaEditorRegion {
         reply.redraw = true;
     }
 
-    pub fn begin_preview_border(&mut self, geometry: &MediaGeometry, reply: &mut RegionReply) {
+    pub fn begin_preview_border(
+        &mut self,
+        geometry: &MediaGeometry,
+        purpose: PreviewBorderPurpose,
+        reply: &mut RegionReply,
+    ) {
         let Some(area) = geometry.preview else { return };
 
         let placed = self.preview_view_in(area);
         let centre = placed.centre();
 
-        self.gesture = Some(PointerGesture::PreviewBorder { start: None, corner: centre });
+        self.gesture = Some(PointerGesture::PreviewBorder { start: None, corner: centre, purpose });
         self.forget_layout();
         reply.redraw = true;
     }
 
-    pub fn start_preview_border(&mut self) -> bool {
+    pub fn start_preview_border(&mut self, purpose: PreviewBorderPurpose) -> bool {
         let geometry = self.geometry();
         let mut reply = RegionReply::default();
 
-        self.begin_preview_border(&geometry, &mut reply);
+        self.begin_preview_border(&geometry, purpose, &mut reply);
 
         reply.redraw
     }
@@ -130,7 +135,7 @@ impl MediaEditorRegion {
         geometry: &MediaGeometry,
         reply: &mut RegionReply,
     ) -> bool {
-        let Some(PointerGesture::PreviewBorder { start: None, .. }) = self.gesture else { return false };
+        let Some(PointerGesture::PreviewBorder { start: None, purpose, .. }) = self.gesture else { return false };
 
         let pressed_area = geometry.preview.filter(|area| area.contains(point));
 
@@ -138,7 +143,7 @@ impl MediaEditorRegion {
             (LogicalPointerButton::Primary, Some(area)) => {
                 let pressed = self.preview_view_in(area).frame_point_at(area, point);
 
-                Some(PointerGesture::PreviewBorder { start: Some(pressed), corner: pressed })
+                Some(PointerGesture::PreviewBorder { start: Some(pressed), corner: pressed, purpose })
             }
             _ => None,
         };
@@ -148,7 +153,23 @@ impl MediaEditorRegion {
         true
     }
 
-    pub fn finish_preview_border(&mut self, start: [f32; 2], corner: [f32; 2], reply: &mut RegionReply) {
+    pub fn finish_preview_border(
+        &mut self,
+        (start, corner): ([f32; 2], [f32; 2]),
+        purpose: PreviewBorderPurpose,
+        reply: &mut RegionReply,
+    ) {
+        self.forget_layout();
+        reply.redraw = true;
+
+        if purpose == PreviewBorderPurpose::Zoom {
+            if let Some(area) = self.geometry().preview {
+                self.preview_view = Some(self.preview_view_in(area).zoomed_to_border(start, corner));
+            }
+
+            return;
+        }
+
         let region = [
             start[0].min(corner[0]).clamp(0.0, 1.0),
             start[1].min(corner[1]).clamp(0.0, 1.0),
@@ -161,9 +182,6 @@ impl MediaEditorRegion {
 
             reply.commands.push(RegionCommand::RunOperator { operation });
         }
-
-        self.forget_layout();
-        reply.redraw = true;
     }
 
     pub fn zoom_preview_to_ratio(&mut self, geometry: &MediaGeometry, ratio: f32) {

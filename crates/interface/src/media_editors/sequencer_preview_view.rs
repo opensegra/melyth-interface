@@ -17,6 +17,12 @@ pub struct PreviewView {
     pub max: [f32; 2],
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PreviewBorderPurpose {
+    Ghost,
+    Zoom,
+}
+
 impl Default for PreviewView {
     fn default() -> Self {
         PreviewView { min: [0.0, 0.0], max: [1.0, 1.0] }
@@ -130,6 +136,19 @@ impl PreviewView {
         let height = area.height / (ratio * preview.frame_height_pixels as f32);
 
         PreviewView::of_centre(self.centre(), width, height)
+    }
+
+    pub fn zoomed_to_border(&self, start: [f32; 2], corner: [f32; 2]) -> Self {
+        let (width, height) = ((corner[0] - start[0]).abs(), (corner[1] - start[1]).abs());
+
+        if width <= 0.0 || height <= 0.0 {
+            return *self;
+        }
+
+        let scale = (width / self.width()).max(height / self.height());
+        let centre = [0.5 * (start[0] + corner[0]), 0.5 * (start[1] + corner[1])];
+
+        PreviewView::of_centre(centre, self.width() * scale, self.height() * scale)
     }
 
     pub fn panned_by_points(&mut self, area: PointRect, delta: RegionPoint) {
@@ -261,6 +280,17 @@ mod tests {
         assert!((view.height() - 1.0).abs() < 1.0e-5);
         assert!((view.min[0] - -0.1).abs() < 1.0e-5);
         assert!((view.min[1] - 0.1).abs() < 1.0e-5);
+    }
+
+    #[test]
+    fn a_zoom_border_centres_the_view_and_keeps_its_aspect() {
+        let view = PreviewView::default().zoomed_to_border([0.5, 0.25], [0.75, 0.75]);
+
+        assert!((view.width() - 0.5).abs() < 1.0e-5);
+        assert!((view.height() - 0.5).abs() < 1.0e-5);
+        assert!((view.centre()[0] - 0.625).abs() < 1.0e-5);
+        assert!((view.centre()[1] - 0.5).abs() < 1.0e-5);
+        assert_eq!(PreviewView::default().zoomed_to_border([0.5, 0.5], [0.5, 0.5]), PreviewView::default());
     }
 
     #[test]

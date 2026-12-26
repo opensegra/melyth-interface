@@ -279,6 +279,7 @@ mod tests {
             arrives: None,
             icon: None,
             shown_when: None,
+            choices: Vec::new(),
         };
         let planned = RecordedRowRule {
             kind: RecordedRowKind::Label,
@@ -288,6 +289,7 @@ mod tests {
             arrives: Some("#157".to_owned()),
             icon: None,
             shown_when: None,
+            choices: Vec::new(),
         };
         let kept = RecordedRowRule {
             kind: RecordedRowKind::Operation,
@@ -297,6 +299,7 @@ mod tests {
             arrives: None,
             icon: None,
             shown_when: None,
+            choices: Vec::new(),
         };
 
         assert!(row_is_hidden(&splash, &shown));
@@ -315,6 +318,7 @@ mod tests {
             arrives: None,
             icon: None,
             shown_when: None,
+            choices: Vec::new(),
         };
 
         assert_eq!(shown_label(&unnamed, &titles), "Reference Images…");

@@ -3,6 +3,7 @@ pub enum ViewFlag {
     LineNumbers,
     SyntaxHighlight,
     WordWrap,
+    LineHighlight,
 }
 
 impl ViewFlag {
@@ -11,6 +12,7 @@ impl ViewFlag {
             ViewFlag::LineNumbers => "text.show_line_numbers",
             ViewFlag::SyntaxHighlight => "text.show_syntax_highlight",
             ViewFlag::WordWrap => "text.show_word_wrap",
+            ViewFlag::LineHighlight => "text.show_line_highlight",
         }
     }
 }

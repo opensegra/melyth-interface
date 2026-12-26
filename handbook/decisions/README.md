@@ -1925,3 +1925,4 @@ constrain. The file may move as the code moves; the ID never changes.
 | D-22483 | The Themes section edits the worn theme, and every color swatch opens the picker | [app/melyth.md](app/melyth.md) |
 | D-22484 | The Lights section manages installed lights and edits the preferences' own light | [app/melyth.md](app/melyth.md) |
 | D-22485 | Every editor's own colors, and the shared ones, follow the worn theme | [app/melyth.md](app/melyth.md) |
+| D-22486 | A menu's setting rows and choice rows act when picked | [app/melyth.md](app/melyth.md) |

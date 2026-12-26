@@ -42,6 +42,7 @@ pub struct TextViewSettings {
     pub shows_line_numbers: bool,
     pub highlights_syntax: bool,
     pub wraps_words: bool,
+    pub highlights_line: bool,
     pub shows_margin: bool,
     pub margin_column: usize,
 }
@@ -52,6 +53,7 @@ impl Default for TextViewSettings {
             shows_line_numbers: true,
             highlights_syntax: true,
             wraps_words: false,
+            highlights_line: true,
             shows_margin: false,
             margin_column: DEFAULT_MARGIN_COLUMN,
         }
@@ -417,7 +419,7 @@ pub fn lay_out_text_body(painter: &mut EditorPainter<'_>, view: &TextBodyView<'_
     let cursor = view.buffer.cursor();
     let cursor_row = view.rows.row_of(cursor);
 
-    if view.buffer.selection().is_none() {
+    if view.settings.highlights_line && view.buffer.selection().is_none() {
         for index in visible.clone().filter(|index| view.rows.row(*index).line == cursor.line) {
             let top = view.geometry.row_top(index, view.scroll_y);
 

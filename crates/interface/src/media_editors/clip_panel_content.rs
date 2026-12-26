@@ -26,7 +26,7 @@ const CLIP_OWNER_ROOTS: [(&str, &str); 11] = [
     ("MovieTrackingPlaneTrack", PLANE_TRACK_ROOT),
 ];
 
-fn clip_path(clip: &MovieClip, holder: &str) -> String {
+pub fn clip_path(clip: &MovieClip, holder: &str) -> String {
     let name = quoted(&clip.name);
     let separator = if holder.is_empty() { "" } else { "." };
 

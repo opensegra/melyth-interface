@@ -35,6 +35,7 @@ impl InterfaceSession {
         list_recent_files(&mut spec, &self.user_state.recent_files);
         list_app_templates(&mut spec, || self.melyth.engine.installed_app_templates());
         list_stroke_layers(&mut spec, &*self.melyth.engine.published_snapshot());
+        self.connected_menu_settings(&mut spec);
 
         self.popups.open(spec, &mut self.atlas).is_ok()
     }

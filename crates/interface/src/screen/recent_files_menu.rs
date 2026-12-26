@@ -8,7 +8,7 @@ use crate::hit_path::pressed_operation::PressedOperation;
 use crate::popup::menu_list_spec::MenuRow;
 use crate::popup::popup_spec::{PopupContent, PopupSpec};
 
-const RECENT_FILES_ROW: &str = "menu.TOPBAR_MT_file_open_recent";
+const RECENT_FILES_ROWS: [&str; 2] = ["menu.TOPBAR_MT_file_open_recent", "template.recent_files"];
 const CLEAR_RECENT_FILES: &str = "Clear Recent Files List...";
 const CLEAR_RECENT_ICON: &str = "TRASH";
 const NO_RECENT_FILES: &str = "No Recent Files";
@@ -52,7 +52,7 @@ fn recent_file_rows(recent_files: &[String]) -> Vec<MenuRow> {
 }
 
 fn listed_in_rows(rows: &mut Vec<MenuRow>, recent_files: &[String]) {
-    if let Some(at) = rows.iter().position(|row| row.key == RECENT_FILES_ROW) {
+    if let Some(at) = rows.iter().position(|row| RECENT_FILES_ROWS.contains(&row.key.as_str())) {
         rows.splice(at..=at, recent_file_rows(recent_files));
     }
 

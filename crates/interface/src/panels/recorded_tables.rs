@@ -22,6 +22,9 @@ static RECORDED_MENU_SOURCES: [&str; 5] = [
     include_str!("../../../../../melyth-engine/crates/engine/reference-record/panels/recorded_menus_viewport.tsv"),
 ];
 
+const FIRST_CHOICE_COLUMN: usize = 9;
+const CHOICE_COLUMNS: usize = 4;
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum RecordedRowKind {
     Operation,
@@ -43,6 +46,7 @@ pub struct RecordedRowRule {
     pub arrives: Option<String>,
     pub icon: Option<String>,
     pub shown_when: Option<String>,
+    pub choices: Vec<RecordedRowRule>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -295,9 +299,35 @@ fn parsed_recorded_row(fields: &[&'static str]) -> Option<(RecordedSection, Reco
         arrives: optional_text(column(5)),
         icon: optional_text(column(6)),
         shown_when: condition_with_subject(column(7), column(8)),
+        choices: match kind {
+            RecordedRowKind::Choices => fields.get(FIRST_CHOICE_COLUMN..).map(recorded_choices).unwrap_or_default(),
+            _ => Vec::new(),
+        },
     };
 
     Some((section, row))
+}
+
+fn recorded_choices(columns: &[&'static str]) -> Vec<RecordedRowRule> {
+    columns
+        .chunks(CHOICE_COLUMNS)
+        .filter(|choice| choice.first().is_some_and(|key| !key.is_empty()))
+        .map(|choice| {
+            let column = |index: usize| choice.get(index).copied().unwrap_or_default();
+            let key = unescaped_field(column(0));
+
+            RecordedRowRule {
+                kind: RecordedRowKind::Operation,
+                operator: OperatorId::split_call(&key).map(|(id, _)| id),
+                key,
+                title: unescaped_field(column(1)),
+                arrives: optional_text(column(2)),
+                icon: optional_text(column(3)),
+                shown_when: None,
+                choices: Vec::new(),
+            }
+        })
+        .collect()
 }
 
 fn recorded_section(name: &str) -> Option<RecordedSection> {
@@ -426,6 +456,7 @@ mod tests {
                 arrives: None,
                 icon: None,
                 shown_when: None,
+                choices: Vec::new(),
             },
             RecordedRowRule {
                 kind: RecordedRowKind::Submenu,
@@ -435,6 +466,7 @@ mod tests {
                 arrives: None,
                 icon: None,
                 shown_when: None,
+                choices: Vec::new(),
             },
             RecordedRowRule {
                 kind: RecordedRowKind::Separator,
@@ -444,6 +476,7 @@ mod tests {
                 arrives: None,
                 icon: None,
                 shown_when: None,
+                choices: Vec::new(),
             },
         ];
         let rules = row_rules_of_recorded_rows(&rows);
